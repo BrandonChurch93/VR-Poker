@@ -8,13 +8,13 @@ import { bookFromManifest, lineSecondsFrom, readManifest, urlOfFile, urlOfProbe 
 import { FakeAudio, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, type SiteOptions } from "../src/sound/testing/night";
 
-const make = (options: SiteOptions = {}, decodes: string[] = ["opus", "mp3"]) => {
+const make = (options: SiteOptions = {}, decodes: string[] = ["opus", "mp3"], decodedLinesMb?: number) => {
   const site = madeUpSite(options);
   const audio = new FakeAudio();
   audio.decodes.clear();
   for (const d of decodes) audio.decodes.add(d);
   const said: string[] = [];
-  const loader = createLoader({ fetchBytes: site.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: (t) => said.push(t) });
+  const loader = createLoader({ fetchBytes: site.fetchBytes, decode: (b) => audio.decodeAudioData(b), log: (t) => said.push(t) }, { decodedLinesMb, decodedLineBytesPerSecond: audio.sampleRate * 4 });
   return { site, audio, said, loader };
 };
 
@@ -137,6 +137,39 @@ describe("is this line loaded", () => {
     expect(loader.isLineLoaded("A1.02")).toBe(true);
     expect(loader.lineReady("A1.02")).toBe(true);
     expect(loader.buffer("A1.02")).toBeDefined();
+  });
+  it("keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted", async () => {
+    // Each line of 1.5 s is 288,000 bytes decoded (48 kHz, one channel, 4 bytes a sample): room for two.
+    const { audio, loader } = make({ sounds: [], music: [] }, undefined, 0.56);
+    loader.begin();
+    await loader.idle();
+    // The order of loading is the order of need: the first two are decoded, the third is kept as it came.
+    expect(["A1.01", "A1.02", "D2.01"].map((id) => loader.fileState(id))).toEqual(["loaded", "loaded", "fetched"]);
+    expect(loader.isLineLoaded("D2.01")).toBe(false);
+    expect(loader.buffer("D2.01")).toBeUndefined();
+    expect(loader.lineReady("D2.01")).toBe(true);
+    expect(loader.stats().fetched).toBe(1);
+    expect(loader.stats().decodedLineMegabytes).toBeCloseTo((2 * 288000) / (1024 * 1024), 9);
+    const before = audio.decoded;
+    // The first line is played; then the talk comes to the third.
+    expect(loader.buffer("A1.01")).toBeDefined();
+    loader.want(["D2.01"]);
+    loader.want(["D2.01"]);
+    expect(loader.isLineLoaded("D2.01")).toBe(false);
+    await loader.idle();
+    expect(loader.isLineLoaded("D2.01")).toBe(true);
+    // Asked twice, decoded once. The line already played was let go, not the one still to come.
+    expect(audio.decoded).toBe(before + 1);
+    expect(["A1.01", "A1.02", "D2.01"].map((id) => loader.fileState(id))).toEqual(["fetched", "loaded", "loaded"]);
+    expect(loader.stats().decodedLineMegabytes).toBeLessThanOrEqual(0.56);
+    // A line that was let go comes back from the bytes the loader kept: the site is not asked again.
+    const asked = loader.stats().megabytes;
+    loader.want(["A1.01"]);
+    await loader.idle();
+    expect(loader.isLineLoaded("A1.01")).toBe(true);
+    expect(loader.stats().megabytes).toBe(asked);
+    // With no played line left to let go, the line last in the order of loading goes first.
+    expect(["A1.01", "A1.02", "D2.01"].map((id) => loader.fileState(id))).toEqual(["loaded", "loaded", "fetched"]);
   });
   it("is no for a line the list does not hold; such a line may be called and plays silent", async () => {
     const { loader } = make();

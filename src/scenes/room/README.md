@@ -1,0 +1,21 @@
+# The room (unit `room`), Phase 2 blockout
+
+Stand-ins only. The layout, the sizes and the timing are real; the look is `src/world`'s, in Phase 3.
+
+| File | What it holds |
+| --- | --- |
+| `layout.ts` | The one data file: every place, size and timing, each with how it was read (MEASURED on picture T, READ ROUGHLY from V1 to V3, or a STATED real size), and the list of where the pictures disagree. |
+| `room.ts` | The system's logic, no three.js: `initRoom`, `stepRoom`, the lamp, fan, beads, neon and radio as a function of the tick, the seed and what was done; the places sounds come from. |
+| `solids.ts` | The floor, walls, ceiling and big things as boxes; `stopAtSolids`, `restUnder`, `solidAt`. |
+| `views.ts` | V1, V2, V3 as named cameras, `stillViews` (`room.v1` to `room.v3`), `seenIn`. |
+| `build.ts` | The shapes (three.js), every one flagged as a stand-in of a part of `parts/PARTS.json`, and the plain stand-in light. Loaded only inside `system.build()`. |
+| `index.ts` | What other folders import; `system` for `src/core/systems.ts`. |
+
+## What other folders read
+
+- Light groups (Phase 3): `lampState(world.room)` gives `level` 0 to 1, `light` (`on`, `dimming`, `off`, `brightening`), and the bulb's place; `world.room.neon.level` is the neon's. Both move over ticks, never in one frame.
+- Sound: one writer for each row. `system` (the one to register beside the sound system) writes only what the room alone sees happen: `lamp.chain`, `lamp.swing`, `beads.click`, `neon.flicker`, each with its place. The sound system (`src/sound/system.ts`) derives the rest from `world.room`: the beds, `fan.tick` from `fan.angle` (kept inside one turn; `fan.turns` counts them), the level of `bed.neon` from `lamp.on`, the radio's piece from `radio.pieceId` and `radio.since`. `radio.since` is the tick the piece's first sample sounded, or would have: the first piece of the night began before tick 0, so `tick - since` is always the place in the piece (`radioPlaceInPiece`). `systemAlone` is the same room writing those three kinds itself (`fan.tick`; a `set` on key `bed.neon` at each pull; the radio's `play` and `stop` with key `radio`, source `radio`, kind `music`), for a build with no sound system and for the room's own tests of them; never register it beside the sound system. `soundPlace(id)` gives where a bed sounds from (`bed.fan_motor` the fan, `bed.neon` the neon, `bed.street` the outside wall, `bed.radio_static` the radio; `bed.room_tone` has no place); `bedGain("bed.neon", world.room)` is the room's own reading of the hum's level, which rises as the lamp goes out.
+- Hands: a hand that holds the pull chain sets `holds` to `lamp.chain` (`CHAIN_THING`); until then the room takes a pinch within `timing.lamp.grabM` of the handle. `stopAtSolids(p, radius)` keeps a hand out of the walls.
+- Table and loose things: `stopAtSolids`, `restUnder` and `solids`. A thing passes through the beads (kind `curtain`) and stops in the alcove; the lamp's shade (kind `hanging`) gives way and swings.
+- Scripts and tests: the presses `lamp.chain`, `lamp.knock`, `beads.pass` (`PRESS`).
+- Stills: `views.V1`, `views.V2`, `views.V3` from `eye`; `stillViews` under the frame interface's names.

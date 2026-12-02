@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
 //                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions] [--sounds DIR] [--chunk N]
-//                 [--name NAME] [--attached | --detached] [--max-chunks N]
+//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]
 //                 --status NAME
 // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
 // A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
@@ -18,18 +18,21 @@
 //     the take, the view, the tier, the size, the stretch and the code are the same (else it starts over);
 //   - when the second frame's time says the whole clip will outrun one step (work.stepMinutes) it carries on detached,
 //     with a log, and says so; --attached keeps it here, --detached sends it off at once;
+//   - no more clips are drawn at once on one machine than work.renderProcessesPerMachine;
 //     --status NAME says how far a clip is; --max-chunks N draws at most N chunks in this run and stops.
-// The clip is out/work/clips/<name>.mp4 with its record; its working folder is out/work/clips/<name>/.
+// The clip is out/work/clips/<name>.mp4 with its record; its working folder is out/work/clips/<name>/
+// (--dir DIR puts both somewhere else).
 // Only `keep` writes to a tracked folder.
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { UsageError, main, parse, whole, ffmpeg, probe, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
+import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
+import { git } from "./lib/paths.mjs";
 import { mixTake } from "./mix.mjs";
 import { RATE, wavBytes } from "./lib/mixer.mjs";
 
-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--attached | --detached] [--max-chunks N]\n       node tools/clip.mjs --status NAME";
+export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N]\n       node tools/clip.mjs --status NAME [--dir DIR]";
 
 /** The chunks of a run of frames. Pure. */
 export const chunksOf = (from, frames, chunk) => {
@@ -48,7 +51,9 @@ export const planOf = ({ ticks, tickHz, fps, from = 0, seconds = null, chunk = n
   const frames = Math.round(exact);
   if (!(length > 0) || Math.abs(exact - frames) > 1e-9 || frames < 1) throw new UsageError(`${length} s at ${fps} frames a second is not a whole number of frames.`);
   if ((from + frames) * ticksPerFrame > ticks) throw new UsageError(`The take is ${ticks / tickHz} s long (${ticks / ticksPerFrame} frames of sound and motion); frames ${from} to ${from + frames - 1} are not all inside it.`);
-  const size = chunk ?? fps * 2;
+  // Half a second of clip to a chunk, unless told: at preview size in software a frame takes seconds, and a
+  // chunk is what is lost when a run is stopped.
+  const size = chunk ?? Math.max(1, Math.round(fps / 2));
   return { from, frames, fps, seconds: frames / fps, ticksPerFrame, fromTick: from * ticksPerFrame, ticks: frames * ticksPerFrame, chunk: size, chunks: chunksOf(from, frames, size) };
 };
 
@@ -65,7 +70,8 @@ export const signatureOf = (parts) => sha256(JSON.stringify(parts));
 
 const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
 const chunkName = (c) => `chunk-${String(c.index).padStart(4, "0")}`;
-const clipsDir = () => at("out", "work", "clips");
+let clipsAt = at("out", "work", "clips");
+const clipsDir = () => clipsAt;
 const alive = (pid) => {
   try {
     process.kill(pid, 0);
@@ -82,6 +88,15 @@ const readState = (dir) => {
   }
 };
 
+/** The clips other than this one that a living process is drawing now. */
+export const busyClips = (dir, but = null, isAlive = alive) => {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((n) => n !== but).filter((n) => {
+    const s = readState(join(dir, n));
+    return !!s && !s.finished && Number.isInteger(s.pid) && isAlive(s.pid);
+  });
+};
+
 const status = (name) => {
   const dir = join(clipsDir(), safeName(name));
   const s = readState(dir);
@@ -91,7 +106,7 @@ const status = (name) => {
     return log ? 0 : 1;
   }
   const done = s.done.length, all = s.plan.chunks.length;
-  const frames = s.done.reduce((a, d) => a + d.frames, 0);
+  const frames = s.done.reduce((a, d) => a + d.frames, 0) + (s.now && !s.finished ? s.now.frames : 0);
   const state = s.finished ? `finished at ${s.finished}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
   console.log(`Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
   if (s.log) console.log(`Log: ${s.log}`);
@@ -99,8 +114,10 @@ const status = (name) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks"], switches: ["captions", "attached", "detached"] });
+  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
+  // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
+  if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
   if (o.status) return status(o.status);
   if (o.take && (o.preset || o.seed)) throw new UsageError("Give --take, or --preset with --seed, not both.");
   if (o.attached && o.detached) throw new UsageError("Give --attached or --detached, not both.");
@@ -137,7 +154,7 @@ const run = async (argv) => {
     child.unref();
     console.log(`Clip ${name}: ${why}; it carries on detached as process ${child.pid}.`);
     console.log(`Log: ${shown(log)}`);
-    console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}`);
+    console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}${o.dir ? ` --dir ${o.dir}` : ""}`);
     return 0;
   };
   // --detached with a name sends it off before a page is opened.
@@ -172,7 +189,11 @@ const run = async (argv) => {
     const out = join(clipsDir(), `${name}.mp4`);
     const base = await recordOf(import.meta.url, {}, { browser: true });
     const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
-    const signature = signatureOf({ take: takeSha256, view, tier, width: format.width, height: format.height, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, chunk: plan.chunk, commit: base.commit, code: base.code, config: base.configSha256, look: base.lookSha256, browser: base.browser, samples: info.samples });
+    // What a picture is made from: the take, the plan, this command, the config, the look, the browser, and
+    // the game's own code and files (the tree of src and public at the commit, and any change not committed).
+    // A commit that touches none of them leaves the finished chunks good.
+    const drawn = { src: git("rev-parse", "HEAD:src"), public: git("rev-parse", "HEAD:public"), changes: sha256(git("status", "--porcelain", "--", "src", "public", "config", "index.html")) };
+    const signature = signatureOf({ take: takeSha256, view, tier, width: format.width, height: format.height, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, chunk: plan.chunk, drawn, code: base.code, config: base.configSha256, look: base.lookSha256, browser: base.browser, samples: info.samples });
     state = readState(dir);
     if (state && state.signature === signature && state.pid && state.pid !== process.pid && alive(state.pid) && !state.finished) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
     if (!state || state.signature !== signature) {
@@ -181,7 +202,7 @@ const run = async (argv) => {
       for (const f of readdirSync(dir)) if (f !== "clip.log") rmSync(join(dir, f), { recursive: true, force: true });
       rmSync(out, { force: true });
       rmSync(`${out}.record.json`, { force: true });
-      state = { name, signature, plan, done: [], started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
+      state = { name, signature, plan, done: [], now: null, started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
     }
     // A chunk counts as done only while its file is there with every frame.
     state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
@@ -189,7 +210,10 @@ const run = async (argv) => {
       console.log(`Clip: ${shown(out)} is already made from the same take, view, tier, size, stretch and code (${plan.frames} frames).`);
       return 0;
     }
-    Object.assign(state, { pid: process.pid, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
+    // No more clips at once on one machine than work.renderProcessesPerMachine.
+    const others = busyClips(clipsDir(), name);
+    if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
+    Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
     writeFileSync(join(dir, "take.json"), made.text);
     save();
     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
@@ -216,6 +240,8 @@ const run = async (argv) => {
       for (let k = 0; k < c.count; k++) {
         const f0 = now();
         writeFileSync(join(frames, frameName(k)), await draw(c.from + k));
+        state.now = { chunk: c.index, frames: k + 1, of: c.count };
+        save();
         if (where === null && k === Math.min(1, c.count - 1)) {
           // The second frame drawn says how long the rest will take (the first one also warms the page up).
           frameSeconds = seconds(f0);
@@ -237,6 +263,7 @@ const run = async (argv) => {
       const got = probe(join(dir, file)).video;
       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
       rmSync(frames, { recursive: true, force: true });
+      state.now = null;
       state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)) });
       state.done.sort((a, b) => a.index - b.index);
       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));

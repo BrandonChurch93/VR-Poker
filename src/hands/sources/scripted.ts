@@ -68,6 +68,8 @@ export interface ScriptedHands extends InputSource {
   add(steps: readonly ScriptStep[]): void;
   /** True when every line has been played out. */
   idle(): boolean;
+  /** What the script believes a hand holds (the hands system may have let it go: the thing was taken away). */
+  holding(side: HandSide): string | null;
   /** Lines that could not be played (the thing was not there), for the report of a run. */
   skipped: string[];
   save(): unknown;
@@ -120,10 +122,11 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         if (!shape) return skip(step);
         // from above the fan: fingers down, the palm to the card's face, on the card's far edge
         const face = rot(shape.q, [0, 1, 0]);
-        const edge = add(shape.p, rot(shape.q, [0, 0, -0.022]));
+        const edge = add(shape.p, rot(shape.q, [0, 0, -(shape.radius + 0.018)]));
         const q = qFacing(norm(sub(shape.p, edge)), face);
         const grip = gripFor(step.hand, shape);
-        return take(step.hand, shape, { p: wristFor(q, grip.thingInHand.p, edge), q, pinch: 0, curl: CURLS.open });
+        // down onto it from over the fan, never through the hand that holds it
+        return take(step.hand, shape, { p: wristFor(q, grip.thingInHand.p, edge), q, pinch: 0, curl: CURLS.open }, scale(norm(sub(edge, shape.p)), 0.13));
       }
       case "put": {
         const shape = heldShape(world, step.hand);
@@ -196,14 +199,17 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       }
       case "press": {
         const wrist: Pose = { p: s.left.p, q: s.left.q };
+        const ready = pressPose(c, wrist, step.item, 0.05, true);
         const over = pressPose(c, wrist, step.item, 0.05);
         const on = pressPose(c, wrist, step.item, 0);
         return [
           eyesFirst("right", on.p),
-          reach("right", s.right.p, over),
+          reach("right", s.right.p, ready),
+          reach("right", ready.p, over),
           { hand: "right", to: on, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
           pause("right", step.seconds),
           { hand: "right", to: over, ticks: ticks(stream.range(0.16, 0.22)), ease: "both", lift: 0.003 },
+          reach("right", over.p, ready),
         ];
       }
     }
@@ -212,20 +218,22 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
   };
-  const take = (hand: HandSide, shape: ThingShape, pose: HandPose): Phase[] => {
+  const take = (hand: HandSide, shape: ThingShape, pose: HandPose, from?: Vec3): Phase[] => {
+    const over: HandPose | null = from ? { ...pose, p: add(pose.p, from) } : null;
     const grip = gripFor(hand, shape);
     const closed = closedFor(grip);
     const settle = stream.range(0.004, 0.008);
     const up: Vec3 = [0, 1, 0];
     return [
       eyesFirst(hand, shape.p),
-      reach(hand, s[hand].p, pose),
+      ...(over ? [reach(hand, s[hand].p, over), reach(hand, over.p, pose, { lift: 0.002, bow: [0, 0, 0] })] : [reach(hand, s[hand].p, pose)]),
       pause(hand, stream.range(c.hands.motion.holdBeforeGrabSeconds[0], c.hands.motion.holdBeforeGrabSeconds[1])),
       { hand, ticks: ticks(0.1), to: { ...pose, ...closed }, holds: shape.id, ease: "both" },
       pause(hand, c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)),
       // the settle: the hand gives a little under the new weight and comes back
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, settle + 0.012)) }, ease: "both", bow: [stream.range(-0.002, 0.002), 0, stream.range(-0.002, 0.002)] },
       { hand, ticks: ticks(stream.range(0.1, 0.14)), to: { ...pose, ...closed, p: add(pose.p, scale(up, 0.012)) }, ease: "both" },
+      ...(over ? [reach(hand, pose.p, { ...over, ...closed }, { lift: 0.002, bow: [0, 0, 0] })] : []),
     ];
   };
   const letGo = (hand: HandSide, pose: HandPose): Phase[] => [
@@ -297,6 +305,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       steps.push(...more);
     },
     idle: () => s.phases.length === 0 && s.step >= steps.length,
+    holding: (side) => s[side].holds,
     save: () => JSON.parse(JSON.stringify({ s, steps })),
     load(state) {
       const loaded = JSON.parse(JSON.stringify(state)) as { s: State; steps: ScriptStep[] };

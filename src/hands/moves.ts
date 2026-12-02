@@ -9,7 +9,9 @@ import type { PlayerInput } from "../game/game";
 type ManName = "Donnie" | "Vince" | "Sal";
 import { standIn } from "../core/parts";
 import type { Ctx, System, World } from "../core/world";
-import { dot, norm, sub } from "./math";
+import { dist, dot, norm, sub, toRoom } from "./math";
+import { HAND_SIDES } from "../core/world";
+import { pinchPointLocal } from "./skeleton";
 import type { TablePort } from "./port";
 import { emptyReader } from "./state";
 import { moreOf } from "./system";
@@ -75,7 +77,20 @@ export const movesSystem = (port: TablePort): System => ({
     {
       const there = past.cards.filter((c) => !(showing && c.faceUp));
       const seen = there.map((c) => c.id).sort().join(",");
-      const busy = cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
+      // forgiving: a free hand at the fan is still choosing; the count waits until it has come away
+      const atFan = HAND_SIDES.some((side) => {
+        const hand = world.hands[side];
+        if (hand.holds !== null) return false;
+        const at = toRoom(hand.wrist, pinchPointLocal(side));
+        const v = more[side].v;
+        return cards.some((c) => {
+          if (!c.inFan || c.heldBy === null || c.heldBy === side) return false;
+          const to = sub(port.shape(world, c.id)?.p ?? [0, -9, 0], at);
+          // at the fan, or on its way back to it for another card
+          return dist(to, [0, 0, 0]) <= T.fanReachM || dot(v, norm(to)) >= T.fanApproachMetresPerSecond;
+        });
+      });
+      const busy = atFan || cards.some((c) => !c.inFan && (c.heldBy !== null || !c.atRest)) || cards.some((c) => c.inFan && c.heldBy === null && !c.atRest);
       r.toldCards = r.toldCards.filter((id) => there.some((c) => c.id === id));
       if (seen !== r.seenCards || busy || r.cardsSince < 0) r.cardsSince = tick;
       r.seenCards = seen;
@@ -113,7 +128,7 @@ export const movesSystem = (port: TablePort): System => ({
         for (const man of told) r.seenByGiven[man] = true;
       }
       const laid = cards.length > 0 && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
-      const turned = showing && held.length > 0 && held.length === cards.length && seenNow.length >= 2;
+      const turned = showing && held.length > 0 && held.length === cards.length && seenNow.length >= 1;
       if (!laid && !turned) {
         r.showSince = -1;
         r.showGiven = false;

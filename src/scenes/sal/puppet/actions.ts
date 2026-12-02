@@ -129,7 +129,7 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
     seconds: fixed(P.manAnte * 0.9),
     variants: 1,
     look: "You",
-    keys: (_v, _a, ch) => [{ at: 0.55, move: 0.12, R: R("line", 0.01), lean: 0.06 * ch.gesture, mark: "knock" }],
+    keys: (_v, _a, ch) => [{ at: 0.55, move: 0.12, R: R("knock", 0.01), lean: 0.06 * ch.gesture, mark: "knock" }],
   },
   shuffle: {
     kind: "game",
@@ -420,7 +420,7 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
         // dropped, with a shrug
         return [
           { at: 0.3, L: R("fan", 0.06), shrug: 0.8, tilt: 0.12 },
-          { at: 0.55, L: R("cards", 0.05), holdL: null, mark: "release", shrug: 0.3 },
+          { at: 0.55, L: R("line", 0.07, -0.08), holdL: null, mark: "release", shrug: 0.3, lean: 0.08 * g },
           { at: 0.8, lean: -0.14 * g, shrug: 0 },
         ];
       // tossed at the discards
@@ -564,6 +564,7 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
     },
   },
   "lean in": { kind: "react", seconds: fixed(1), variants: 1, look: "You", keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.25 * ch.gesture, nod: -0.05, brow: 0.5 }, { at: 0.8, lean: 0.2 * ch.gesture }] },
+  nod: { kind: "react", seconds: fixed(0.8), variants: 1, keys: () => [{ at: 0.4, move: 0.15, nod: 0.22 }, { at: 0.75, nod: 0.04 }] },
   "good night": {
     kind: "react",
     seconds: fixed(P.goodNight * 0.5),

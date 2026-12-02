@@ -4,7 +4,7 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { gripFor, type Grip } from "./grips";
-import { add, norm, rot, sub } from "./math";
+import { add, cross, norm, rot, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
 import { handsTuning as T } from "./tuning";
@@ -18,10 +18,11 @@ export interface HandPose {
 export const CURLS = {
   rest: [0.25, 0.3, 0.32, 0.34, 0.36] as FiveFingers,
   open: [0.05, 0.08, 0.1, 0.1, 0.1] as FiveFingers,
-  pinchRest: [0.3, 0.3, 0.55, 0.55, 0.55] as FiveFingers,
+  pinchRest: [0.3, 0.3, 0.9, 0.9, 0.9] as FiveFingers,
   fist: [0.6, 0.9, 0.9, 0.9, 0.9] as FiveFingers,
   knock: [0.5, 0.85, 0.85, 0.85, 0.85] as FiveFingers,
   point: [0.6, 0, 0.85, 0.85, 0.85] as FiveFingers,
+  loose: [0.5, 0.7, 0.7, 0.7, 0.7] as FiveFingers,
 };
 const sideX = (side: HandSide) => (side === "left" ? -1 : 1);
 const shoulder = (side: HandSide, c: ShowcaseConfig): Vec3 => [sideX(side) * 0.2, c.seat.tableHeightM + 0.3, c.seat.tableDiameterM / 2 + 0.3];
@@ -82,18 +83,22 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
 };
 /** The left wrist raised, the back of the hand (the watch) to the eyes. */
 export const watchPose = (c: ShowcaseConfig, eyes: Vec3): HandPose => {
-  const p: Vec3 = [-0.08, c.seat.tableHeightM + 0.3, 0.6];
+  const p: Vec3 = [-0.17, c.seat.tableHeightM + 0.26, 0.52];
   const toEyes = norm(sub(eyes, p));
-  return { p, q: qFacing([1, 0, 0], [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.rest };
+  return { p, q: qFacing([1, 0, 0], [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.loose };
 };
-/** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). */
-export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: keyof typeof T.watchSpots, off: number): HandPose => {
+/** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
+export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: keyof typeof T.watchSpots, off: number, ready = false): HandPose => {
   const spot = T.watchSpots[item];
   const target = add(leftWrist.p, rot(leftWrist.q, [spot[0], spot[1] + 0.01 + off, spot[2]]));
   const back = rot(leftWrist.q, [0, 1, 0]);
-  // the finger comes down onto the back of the wrist from above it, the hand out to the right
-  const fingers = norm(add([-0.5, 0, -0.2], [-back[0] * 1.2, -back[1] * 1.2, -back[2] * 1.2]));
-  const q = qFacing(fingers, [0, -1, 0]);
+  const along = rot(leftWrist.q, [0, 0, -1]);
+  // The finger comes onto the back of the wrist from the side of the eyes; the curled fingers hang on the
+  // player's side of the watch, clear of the left hand's own fingers.
+  const fingers = norm(add([-0.15, 0, 0], [-back[0], -back[1], -back[2]]));
+  const hang = cross(along, back);
+  const q = qFacing(fingers, hang[1] < 0 ? hang : [-hang[0], -hang[1], -hang[2]]);
   const tip = handPoints("right", { p: [0, 0, 0], q }, 0, CURLS.point).tips[1];
-  return { p: sub(target, tip), q, pinch: 0, curl: CURLS.point };
+  const p = sub(target, tip);
+  return { p: ready ? add(p, [0.22, -0.05, -0.1]) : p, q, pinch: 0, curl: CURLS.point };
 };

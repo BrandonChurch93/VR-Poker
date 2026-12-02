@@ -78,7 +78,6 @@ describe("the generic grips, by scripted hands", () => {
       expect(seen.hands).toBeGreaterThan(0);
       expect(seen.head).toBeGreaterThan(0);
       expect(seen.lagAfter * 1000).toBeLessThanOrEqual(checks.returnToleranceMm);
-      console.log(kind, JSON.stringify(seen));
     });
   }
 });
