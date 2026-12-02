@@ -9,8 +9,12 @@
 
 /** The key of the radio sampler in the table. It is not a group of sound/sounds.json. */
 export const RADIO = "the radio";
+/** The radio sampler made again with the manager's call M57 in it (kit/addenda/012, section 3.5): a new film, so a new number. */
+export const RADIO_M57 = "the radio, with M57";
+/** The sampler of the pieces bought again (the manager's calls M56 and M59). It is not a group of sound/sounds.json. */
+export const REMADE = "remade pieces";
 
-/** Each sampler's number: a group's key of sound/sounds.json, or RADIO. Delivered: 01 to 08. */
+/** Each sampler's number: a group's key of sound/sounds.json, or RADIO, RADIO_M57, REMADE. Delivered: 01 to 09. */
 export const SAMPLER_NUMBERS = Object.freeze({
   beds: 1,
   cards: 2,
@@ -21,7 +25,22 @@ export const SAMPLER_NUMBERS = Object.freeze({
   hands: 7,
   [RADIO]: 8,
   shop: 9,
+  [RADIO_M57]: 10,
+  [REMADE]: 11,
 });
+
+/**
+ * THE PIECES BOUGHT AGAIN (the manager's call M56, kit/addenda/012; the film is M59's, section 3.5): each row
+ * of sound/sounds.json and the numbers of its pieces, in the order played. Piece 2 of peanut.ashtray is not
+ * bought again and is not in it. tools/sampler.mjs --remade plays these, each once, under REMADE_NAME.
+ */
+export const REMADE_PIECES = Object.freeze([
+  Object.freeze({ row: "cigar.ash", pieces: Object.freeze([1, 2, 3]) }),
+  Object.freeze({ row: "watch.button", pieces: Object.freeze([1, 2, 3]) }),
+  Object.freeze({ row: "peanut.ashtray", pieces: Object.freeze([1]) }),
+]);
+/** The words of that sampler's name, in <Group>'s place of export.files.soundSampler. */
+export const REMADE_NAME = "Remade Pieces";
 
 /** What is wrong with a table of numbers, in plain words; an empty list when nothing is. Pure. */
 export const numberFaults = (numbers = SAMPLER_NUMBERS) => {

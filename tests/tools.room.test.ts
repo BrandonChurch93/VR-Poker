@@ -80,7 +80,7 @@ describe.runIf(withRoom)("M36's room in the mix (renderMix with the game's two e
     expect(LIVE_ROOM).toBe(true);
     expect(args.room.ears.left.length).toBe(Math.round(2 * cfg.mix.roomReverbSeconds * RATE));
     expect(args.room.ears.right.length).toBe(args.room.ears.left.length);
-    expect(args).not.toHaveProperty("roomSendDb");
+    expect(Object.keys(args)).toEqual(["room"]);
   });
   it("holds the tail of a test click against mix.roomTailBelowDryDb within mix.roomTailToleranceDb", () => {
     const r = roomOf(cfg.mix);

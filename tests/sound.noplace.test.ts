@@ -55,12 +55,14 @@ describe("which rows the page plays with no place is read from the game's own so
     for (const r of rows) expect(placeOf(r.source, world, config) === null).toBe(!r.at);
     for (const r of none) expect(r.source).toBe("room");
     expect([...NO_PLACE_ROWS.keys()].sort()).toEqual(none.map((r) => r.id).sort());
-    // Today (M42's own words): bed.room_tone. The four beds the fan, the neon, the street and the radio play are placed.
+    // Today (M42's own words): bed.room_tone. The three beds the fan, the neon and the street play are placed.
+    // The radio's static is not among a night's first rows: it plays only in the radio's gap between two pieces (M57).
     expect(noPlace({ id: "bed.room_tone" })).toBe(true);
-    for (const id of ["bed.fan_motor", "bed.neon", "bed.street", "bed.radio_static"]) {
+    for (const id of ["bed.fan_motor", "bed.neon", "bed.street"]) {
       expect(rows.find((r) => r.id === id)?.at).toHaveLength(3);
       expect(noPlace({ id })).toBe(false);
     }
+    expect(noPlace({ id: "bed.radio_static" })).toBe(false);
     // A row the log does not show is not taken to have no place.
     expect(noPlace({ id: "made.up" })).toBe(false);
   });

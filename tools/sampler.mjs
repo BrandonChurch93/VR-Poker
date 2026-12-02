@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sampler -- [--group KEY] [--list] [--no-deliver] [--replace] [--mark "WORDS"] [--out DIR]
+// npm run sampler -- [--group KEY | --remade] [--list] [--no-deliver] [--replace] [--mark "WORDS"] [--out DIR]
 // Run it as: node tools/sampler.mjs --group cards
 // The sound samplers (kit/12-SOUND.md, section 9): one short video for each group of sound/sounds.json that has
 // kept sounds, named by export.files.soundSampler. Each kept sound plays once (every piece of a row, so both
@@ -23,6 +23,11 @@
 // - A row of the group with no kept file (no piece in the list of what ships) is not played: it is named on
 //   one silent card at the end, with what the ledger (audio/LEDGER.csv) says it cost and which check it failed
 //   (M48). The check `heldNamed` of the record holds it. A card's foot names the bought take where the list does.
+// - --remade: one sampler that is not a group's (kit/addenda/012, section 3.5; the manager's calls M56 and M59):
+//   the pieces named in REMADE_PIECES of tools/lib/samplers.mjs, each once, in that order, under the name
+//   "Remade Pieces" with the number written for it there. A named piece that does not ship stops the run. Each
+//   card's foot names the file the piece was made from (the list's `take_file`). No piece is marked "listen
+//   first" in it: that mark and its words stay on the group's own sampler.
 // - --out DIR (under out/work/): a trial. The video and its record go there and nothing goes to deliver/.
 // Videos go to out/work/samplers/, with copies in deliver/ made by tools/keep.mjs. Nobody in the build can
 // hear: nothing here says how a sound sounds.
@@ -35,11 +40,11 @@ import { bedIdsOf, classOf, fallsWithDistance, gainDbOf } from "./mix.mjs"; // w
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCardsWhole, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
 import { heldVoicesOf } from "./lib/levels.mjs";
-import { SAMPLER_NUMBERS, samplerNumberOf, LEDGER, heldRowsOf, heldCostsOf, heldWordsOf } from "./lib/samplers.mjs";
+import { SAMPLER_NUMBERS, REMADE, REMADE_NAME, REMADE_PIECES, samplerNumberOf, LEDGER, heldRowsOf, heldCostsOf, heldWordsOf } from "./lib/samplers.mjs";
 
 export { twoChannels };
 
-export const USAGE = "Usage: node tools/sampler.mjs [--group KEY] [--list] [--no-deliver] [--replace] [--mark \"WORDS\"] [--out DIR under out/work/, a trial: nothing goes to deliver/]";
+export const USAGE = "Usage: node tools/sampler.mjs [--group KEY | --remade] [--list] [--no-deliver] [--replace] [--mark \"WORDS\"] [--out DIR under out/work/, a trial: nothing goes to deliver/]";
 
 // Numbers the kit and the config do not hold; each is this command's own and is written in every record.
 export const OWN = {
@@ -72,6 +77,51 @@ export const whyOf = (entry, id) => {
   return own.length ? own.map((w) => w.slice(id.length + 2)) : entry.why ?? [];
 };
 
+/** The file each piece was made from, as the list's record names it (`take_file`): piece id -> name. Pure. */
+export const takeFilesOf = (manifest) => new Map((Array.isArray(manifest.record?.sfx) ? manifest.record.sfx : []).filter((x) => typeof x.take_file === "string").map((x) => [x.id, x.take_file]));
+
+/** One piece of a row as a sampler plays it: `row` of sound/sounds.json, `item` and its piece `p` of the list. Pure. */
+export const pieceOf = (row, item, p, manifest, takeFileOf) => {
+  const loop = p.loop && p.loop.end > p.loop.start ? { start: p.loop.start, end: p.loop.end } : null;
+  return { id: p.id, row: row.id, index: p.index, take: p.take, ...(takeFileOf.has(p.id) ? { takeFile: takeFileOf.get(p.id) } : {}), kind: item.kind, file: shippedPath(manifest, p), seconds: Number((loop ? loop.end - loop.start : p.seconds).toFixed(4)), loop, soundsLike: row.sounds_like, listPeakDb: p.peakDb ?? null, listed: { ...(typeof p.lufs === "number" ? { lufs: p.lufs } : {}), ...(typeof p.peakDb === "number" ? { peakDb: p.peakDb } : {}), ...(typeof p.measure === "string" ? { measure: p.measure } : {}), ...(p.lufsChannels === 2 ? { lufsChannels: 2, ...(typeof p.foldLufs === "number" ? { foldLufs: p.foldLufs } : {}) } : {}) } };
+};
+
+/**
+ * THE SAMPLER OF NAMED PIECES (kit/addenda/012, section 3.5): the pieces of `list` ([{ row, pieces: [1, ...] }],
+ * REMADE_PIECES of tools/lib/samplers.mjs), each once, in the list's order. It is not a group of
+ * sound/sounds.json: its number is the one written for `key` in the samplers' table. A named row or piece that
+ * is not in the list of what ships throws: a named piece is never left out in silence. No piece is marked
+ * "listen first" here. Pure. Returns one entry in the shape of planOf's, with `named: true` and `names`, the
+ * list as given.
+ */
+export const namedPlanOf = (sounds, manifest, list = REMADE_PIECES, { key = REMADE, name = REMADE_NAME, numbers = SAMPLER_NUMBERS } = {}) => {
+  const takeFileOf = takeFilesOf(manifest);
+  const items = [];
+  for (const want of list) {
+    const row = sounds.sounds.find((s) => s.id === want.row);
+    if (!row) throw new Error(`${want.row} is not a row of sound/sounds.json: the sampler "${name}" cannot be made.`);
+    const item = manifest.items?.[row.id];
+    if (!item || item.kind === "line" || item.kind === "music") throw new Error(`${want.row} has no kept sound in the list of what ships: the sampler "${name}" cannot be made.`);
+    for (const n of want.pieces) {
+      const p = item.pieces.find((x) => x.index === n - 1);
+      if (!p) throw new Error(`${want.row} has no piece ${n} in the list of what ships (it has ${item.pieces.length}): the sampler "${name}" cannot be made.`);
+      items.push({ n: items.length + 1, ...pieceOf(row, item, p, manifest, takeFileOf), listenFirst: null });
+    }
+  }
+  if (new Set(items.map((i) => i.id)).size !== items.length) throw new Error(`The sampler "${name}" names a piece twice; each is played once.`);
+  return { nn: samplerNumberOf(key, numbers), key, name, label: name, items, held: [], named: true, names: list.map((w) => ({ row: w.row, pieces: [...w.pieces] })) };
+};
+
+/**
+ * Whether a file's name is a take bought again on a note of Brandon's: ROW.pieceN.note.wav, or its one remake
+ * ROW.pieceN.note.remake.wav. STATED by the sound's buyer (sound_buyer_five, Dec 2, 2026, 1:40 PM MT): the
+ * name's `.note` is the mark, and the list holds no other field for it. Pure.
+ */
+export const onANote = (file) => typeof file === "string" && /\.note(\.remake)?\.wav$/.test(file);
+
+/** Whether a card's foot names the file a piece was made from: a bought take's name, or any `take_file` on the sampler of named pieces. Pure. */
+export const takeShown = (item, group = null) => takeNamed(item.takeFile) || (!!group?.named && typeof item.takeFile === "string" && item.takeFile !== "");
+
 /**
  * What every sampler holds and in which order. Pure: `sounds` is sound/sounds.json, `manifest` the list of what
  * ships. Returns one entry for each group that has kept sounds, each with the number written for it in
@@ -83,7 +133,7 @@ export const planOf = (sounds, manifest, numbers = SAMPLER_NUMBERS) => {
   // The file each piece was made from, as the list's record names it (`take_file`). Where it is a bought take
   // (and not a cut out of one) the card's foot names it (the lead, Dec 2, 2026, 10:56 AM MT: a row that ships
   // by a remake or by its second take says so on its card, so that the take heard can be read).
-  const takeFileOf = new Map((Array.isArray(manifest.record?.sfx) ? manifest.record.sfx : []).filter((x) => typeof x.take_file === "string").map((x) => [x.id, x.take_file]));
+  const takeFileOf = takeFilesOf(manifest);
   const first = new Map(); // piece id -> its entry of listenFirst and the entry's place in the list
   (manifest.listenFirst ?? []).forEach((entry, i) => {
     for (const id of entry.ids ?? [entry.id]) if (!first.has(id)) first.set(id, { entry, place: i + 1 });
@@ -94,10 +144,7 @@ export const planOf = (sounds, manifest, numbers = SAMPLER_NUMBERS) => {
     for (const row of sounds.sounds.filter((s) => s.group === key)) {
       const item = manifest.items?.[row.id];
       if (!item || item.kind === "line" || item.kind === "music") continue;
-      for (const p of [...item.pieces].sort((a, b) => a.index - b.index)) {
-        const loop = p.loop && p.loop.end > p.loop.start ? { start: p.loop.start, end: p.loop.end } : null;
-        pieces.push({ id: p.id, row: row.id, index: p.index, take: p.take, ...(takeFileOf.has(p.id) ? { takeFile: takeFileOf.get(p.id) } : {}), kind: item.kind, file: shippedPath(manifest, p), seconds: Number((loop ? loop.end - loop.start : p.seconds).toFixed(4)), loop, soundsLike: row.sounds_like, listPeakDb: p.peakDb ?? null, listed: { ...(typeof p.lufs === "number" ? { lufs: p.lufs } : {}), ...(typeof p.peakDb === "number" ? { peakDb: p.peakDb } : {}), ...(typeof p.measure === "string" ? { measure: p.measure } : {}), ...(p.lufsChannels === 2 ? { lufsChannels: 2, ...(typeof p.foldLufs === "number" ? { foldLufs: p.foldLufs } : {}) } : {}) } });
-      }
+      for (const p of [...item.pieces].sort((a, b) => a.index - b.index)) pieces.push(pieceOf(row, item, p, manifest, takeFileOf));
     }
     if (!pieces.length) continue;
     // Those to listen to first, in the list's order (a stable sort: pieces of one entry keep the order the entry gives).
@@ -185,8 +232,8 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
   const cards = [{
     out: join(dir, "000.png"), header, counter: `${group.items.length} sounds`, title: group.label,
     blocks: [
-      { style: "body", text: `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}${group.held?.length ? ` ${group.held.length === 1 ? "One row of this group has" : `${group.held.length} rows of this group have`} no kept file and ${group.held.length === 1 ? "is" : "are"} not played: the last card names ${group.held.length === 1 ? "it" : "them"}.` : ""}` },
-      { style: "dim", text: "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
+      { style: "body", text: group.named ? `${group.items.length} sounds of the game, each played once: the pieces the manager's call M56 names to be bought again (kit/addenda/012), as they ship on this tree.` : `${group.items.length} sounds of the game, each played once.${firsts ? ` The first ${firsts} are those to listen to first, in the order of the list of what ships.` : ""}${group.held?.length ? ` ${group.held.length === 1 ? "One row of this group has" : `${group.held.length} rows of this group have`} no kept file and ${group.held.length === 1 ? "is" : "are"} not played: the last card names ${group.held.length === 1 ? "it" : "them"}.` : ""}` },
+      { style: "dim", text: group.named ? "Each card: the sound's name, then what it is meant to sound like. Its foot names the file it was made from, as the list of what ships names it. Nobody in the build has heard any of these sounds." : "Each card: the sound's name, then what it is meant to sound like. Under \"Why first\" are a tool's words, not a hearing. Nobody in the build has heard any of these sounds." },
       // --mark: words on the file as a whole, set by whoever runs the command. They lead the block of the
       // levels: a block of their own takes room from the others and the card's first words are then cut.
       ...(level || mark ? [{ style: "small", accent: true, text: [mark ? `Mark: ${mark}.` : "", level ? levelWords(level) : ""].filter(Boolean).join(" ") }] : []),
@@ -203,7 +250,7 @@ export const cardsOf = (group, timeline, dir, level = null, mark = "") => {
         // The tool's words are never cut (the lead's B145): what the card cannot hold goes on, on a next card.
         ...(lf ? [{ style: "small", accent: true, runOn: true, runOnHead: WHY_GOES_ON, text: `Why first (a tool's words, not a hearing; place ${lf.place} of ${lf.places} in the list): ${lf.order}.\n${lf.why.join("\n")}` }] : []),
       ],
-      footer: `${item.file}  |  ${item.loop ? `a loop, its stretch of ${seconds(item.seconds)} played once` : seconds(item.seconds)}  |  starts at ${item.startSeconds.toFixed(2)} s${takeNamed(item.takeFile) ? `  |  bought take: ${item.takeFile}` : ""}`,
+      footer: `${item.file}  |  ${item.loop ? `a loop, its stretch of ${seconds(item.seconds)} played once` : seconds(item.seconds)}  |  starts at ${item.startSeconds.toFixed(2)} s${takeShown(item, group) ? `  |  bought take: ${item.takeFile}` : ""}`,
     });
   }
   return cards;
@@ -314,7 +361,7 @@ export const cardsListOf = (record) => {
     `opening | ${t(0)} | ${t(record.order.length ? record.order[0].cardFromSeconds : record.format.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | what this video is, the mark, the levels`,
   ];
   for (const o of record.order) {
-    const notes = [o.loop ? "a loop, its stretch played once" : "", o.takeFile && takeNamed(o.takeFile) ? `bought take: ${o.takeFile}` : "", o.listenFirst ? `listen first ${o.listenFirst.n} of ${o.listenFirst.of}` : "", o.cards > 1 ? `${o.cards} cards, its words go on` : ""].filter(Boolean).join("; ");
+    const notes = [o.loop ? "a loop, its stretch played once" : "", o.takeFile && (takeNamed(o.takeFile) || o.takeShown) ? `bought take: ${o.takeFile}` : "", o.listenFirst ? `listen first ${o.listenFirst.n} of ${o.listenFirst.of}` : "", o.cards > 1 ? `${o.cards} cards, its words go on` : ""].filter(Boolean).join("; ");
     lines.push(`${String(o.n).padStart(3)} of ${record.order.length} | ${t(o.cardFromSeconds)} | ${t(o.cardSeconds)} | ${t(o.startSeconds)} | ${t(o.seconds)} | ${o.id} | ${o.file} | ${notes || "-"}`);
   }
   if (record.held) lines.push(`waiting | ${t(record.held.card.fromSeconds)} | ${t(record.held.card.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | silent; names the rows with no kept file: ${record.held.rows.map((r) => r.id).join(", ")}`);
@@ -370,9 +417,18 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
   checks.cardsWhole = drawn.cards.every((c) => !c.shortened);
   // The rows with no kept file are named, each with what the ledger says it cost (M48). Only a group that has such rows has this check.
   const heldText = heldCard ? heldCard.blocks.map((b) => b.text).join("\n") : "";
+  // The sampler of named pieces: every piece named is in it, once, in the order named, and every card's foot names the file it was made from.
+  if (group.named) {
+    const wanted = group.names.flatMap((w) => w.pieces.map((n) => `${w.row}|${n - 1}`));
+    checks.everyNamedPiece = wanted.length === timeline.items.length && timeline.items.every((item, i) => `${item.row}|${item.index}` === wanted[i]);
+    checks.everyFootNamesItsTake = timeline.items.every((item) => takeShown(item, group));
+    // The film is named for pieces bought again: a piece whose file is still the one of before fails here.
+    checks.everyPieceBoughtOnANote = timeline.items.every((item) => onANote(item.takeFile));
+  }
   if (heldCard) checks.heldNamed = heldPngs.length > 0 && group.held.every((r) => heldText.includes(`${r.id}: waiting.`) && (heldCosts?.get(r.id)?.calls ?? 0) > 0 && heldText.includes(`${heldCosts.get(r.id).creditsCharged} credit`));
   const record = await recordOf(import.meta.url, {
-    what: "sound sampler", ...(mark ? { mark } : {}), group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
+    what: group.named ? "sound sampler of named pieces" : "sound sampler", ...(mark ? { mark } : {}), group: group.key, label: group.label, nn: group.nn, name: `${name}.mp4`,
+    ...(group.named ? { named: { pieces: group.names, from: "REMADE_PIECES of tools/lib/samplers.mjs", rule: "kit/addenda/012, section 3.5 (the manager's calls M56 and M59): the pieces named to be bought again, each once, in the order named. It is not a group of sound/sounds.json. Each piece is played as it ships on the tree the tool runs on: `order[].file` and its sha256 say which file that is, `order[].takeFile` what the list says it was made from. The check everyPieceBoughtOnANote holds that each piece's `take_file` is a take bought on a note (its name ends .note.wav or .note.remake.wav: STATED by the sound's buyer, Dec 2, 2026, 1:40 PM MT); `order[].boughtOnANote` says it piece by piece. No piece is marked listen first here.", notBoughtOnANote: timeline.items.filter((item) => !onANote(item.takeFile)).map((item) => item.id) } } : {}),
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, sounds: { file: "sound/sounds.json", sha256: sha256Of(at("sound", "sounds.json")) },
     format: { width, height, fps, frames: timeline.frames, seconds: num(timeline.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
     levels: "Each sound through renderMix of tools/lib/mixer.mjs with no place and no room: a bed (class bed) is set to mix.voiceLufs - mix.bedsBelowVoiceDb by the list's loudness of its piece (classLufsFrom; a list's number that is not of the sound as played here is in listNotUsed), every other sound (class sound) plays as its shipped file; then one gain for the whole video to mix.programLufs, held under mix.truePeakMaxDb.",
@@ -392,7 +448,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
     fonts: drawn.fonts,
     listenFirst: { count: group.items.filter((i) => i.listenFirst).length, note: "They are the first cards of the video, in the order of `listenFirst` in the list of what ships (kit/addenda/009, section 6). The words in `why` are a tool's (STATED by a tool), not a hearing." },
     order: timeline.items.map((item, i) => ({
-      n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, ...(item.takeFile ? { takeFile: item.takeFile } : {}), kind: item.kind,
+      n: item.n, id: item.id, row: item.row, piece: item.index + 1, take: item.take, ...(item.takeFile ? { takeFile: item.takeFile } : {}), ...(group.named ? { ...(takeShown(item, group) ? { takeShown: true } : {}), boughtOnANote: onANote(item.takeFile) } : {}), kind: item.kind,
       file: item.file, sha256: sha256Of(at(...item.file.split("/"))),
       startSeconds: item.startSeconds, seconds: item.seconds, loop: item.loop, cardFromSeconds: num(item.cardFrame / fps, 4), cardSeconds: num(item.cardFrames / fps, 4), ...(parts[i].length > 1 ? { cards: parts[i].length, eachCardSeconds: shareFrames(item.cardFrames, parts[i].length).map((n) => num(n / fps, 4)) } : {}),
       class: sound.pieces[i].class, classGainDb: sound.pieces[i].classGainDb, classMeasure: sound.pieces[i].classMeasure, classLufsFrom: sound.pieces[i].classLufsFrom,
@@ -407,6 +463,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
   console.log(`Sampler ${String(group.nn).padStart(2, "0")} ${group.name}: ${shown(out)}, ${group.items.length} sounds (${record.listenFirst.count} to listen to first), ${record.format.seconds} s, ${timeline.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB${held.trimDb ? ` (${held.trimDb.toFixed(2)} dB of it taken off to hold the peak after the coder)` : ""}${stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
   if (record.cardsRunOn.length) console.log(`  ${record.cardsRunOn.length} sound(s) have the tool's words on more than one card: ${record.cardsRunOn.map((c) => c.cards.length).join(", ")} cards.`);
+  if (group.named && record.named.notBoughtOnANote.length) console.log(`  ${record.named.notBoughtOnANote.length} of the ${timeline.items.length} pieces ship from a file that is not a take bought on a note: ${record.named.notBoughtOnANote.join(", ")}. The check everyPieceBoughtOnANote fails.`);
   if (record.cardsShortened.length) console.log(`  ${record.cardsShortened.length} card(s) could not hold all of their words: ${record.cardsShortened.join(", ")}. The check cardsWhole fails.`);
   if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
   if (deliver) {
@@ -419,7 +476,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["group", "mark", "out"], switches: ["list", "no-deliver", "replace"] });
+  const o = parse(argv, { valued: ["group", "mark", "out"], switches: ["list", "no-deliver", "replace", "remade"] });
   const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
   const cfg = config();
@@ -430,14 +487,15 @@ const run = async (argv) => {
   const plan = planOf(sounds, manifest);
   const without = Object.keys(sounds.groups).filter((k) => !plan.some((g) => g.key === k));
   if (o.group && !plan.some((g) => g.key === o.group)) throw new UsageError(`--group is one of ${plan.map((g) => g.key).join(", ")}${without.includes(o.group) ? ` (${o.group} has no kept sound)` : ""}, not ${o.group}.`);
-  const chosen = plan.filter((g) => !o.group || g.key === o.group);
+  if (o.remade && o.group) throw new UsageError("--remade makes the sampler of the pieces bought again; --group one group's. Give one of the two.");
+  const chosen = o.remade ? [namedPlanOf(sounds, manifest)] : plan.filter((g) => !o.group || g.key === o.group);
   if (o.list) {
     for (const g of chosen) {
       console.log(`${nameOf(cfg, g)}.mp4: ${g.items.length} sounds, ${g.items.filter((i) => i.listenFirst).length} to listen to first`);
-      for (const i of g.items) console.log(`  ${String(i.n).padStart(3)}  ${i.id}${i.listenFirst ? `  [listen first, place ${i.listenFirst.place} of the list]` : ""}  ${i.file}${takeNamed(i.takeFile) ? `  (bought take: ${i.takeFile})` : ""}`);
+      for (const i of g.items) console.log(`  ${String(i.n).padStart(3)}  ${i.id}${i.listenFirst ? `  [listen first, place ${i.listenFirst.place} of the list]` : ""}  ${i.file}${takeShown(i, g) ? `  (bought take: ${i.takeFile})` : ""}`);
       if (g.held.length) console.log(`  not played, no kept file (named on one silent card at the end): ${g.held.map((r) => r.id).join(", ")}`);
     }
-    if (without.length) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
+    if (without.length && !o.remade) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
     return 0;
   }
   needDisk(cfg);
@@ -449,8 +507,8 @@ const run = async (argv) => {
   const bedIds = bedIdsOf();
   const made = [];
   for (const g of chosen) made.push(await make(g, cfg, { dir, manifestFile, manifest, bedIds, deliver: !trial && !o["no-deliver"], replace: !!o.replace, mark }));
-  if (without.length) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
-  if (!o.group) {
+  if (without.length && !o.remade) console.log(`No sampler, no kept sound: ${without.join(", ")}`);
+  if (!o.group && !o.remade) {
     // Those to listen to first, across the groups, in the list's own order: where each is.
     const where = new Map();
     for (const m of made) for (const row of m.record.order) if (row.listenFirst) where.set(row.id, { video: m.record.name, n: row.n, startSeconds: row.startSeconds });
