@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper
 import { RADIO, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -592,5 +592,30 @@ describe("the rows of a group with no kept file (M48): found by the tool, named 
     expect(foot("camera.shot.1")).toMatch(/^public\/audio\/opus\/sfx\/camera\.shot\.1\.ogg {2}\| .* \| {2}bought take: camera\.shot\.take1\.remake\.wav$/);
     expect(foot("camera.shot.2")).toMatch(/bought take: camera\.shot\.take2\.wav$/);
     expect(foot("coins.single.3")).not.toContain("bought take");
+  });
+});
+
+describe("the list of a video's cards, as text beside its record", () => {
+  it("has one line a card in the order played, with the numbers of the record, and the silent card last", () => {
+    const record = {
+      name: "VR Poker - Sound Sampler 09 - Shop - 1280x720.mp4", format: { seconds: 20 },
+      order: [
+        { n: 1, id: "a.1", file: "public/audio/opus/sfx/a.1.ogg", cardFromSeconds: 3, cardSeconds: 4.5, startSeconds: 3.5, seconds: 0.9, loop: null, listenFirst: { n: 1, of: 1 } },
+        { n: 2, id: "b.1", file: "public/audio/opus/sfx/b.1.ogg", cardFromSeconds: 7.5, cardSeconds: 4.5, startSeconds: 8, seconds: 3, loop: null, listenFirst: null, takeFile: "b.take1.remake.wav" },
+      ],
+      held: { rows: [{ id: "c" }, { id: "d" }], card: { cards: ["held.png"], fromSeconds: 12, seconds: 8 } },
+    };
+    const lines = cardsListOf(record).split("\n");
+    expect(lines[0]).toBe(record.name);
+    expect(lines[1]).toContain("4 cards, 2 sounds, 20 s");
+    expect(lines.slice(3, 8)).toEqual([
+      "opening |    0.00 |    3.00 |       - |       - | no sound | - | what this video is, the mark, the levels",
+      "  1 of 2 |    3.00 |    4.50 |    3.50 |    0.90 | a.1 | public/audio/opus/sfx/a.1.ogg | listen first 1 of 1",
+      "  2 of 2 |    7.50 |    4.50 |    8.00 |    3.00 | b.1 | public/audio/opus/sfx/b.1.ogg | bought take: b.take1.remake.wav",
+      "waiting |   12.00 |    8.00 |       - |       - | no sound | - | silent; names the rows with no kept file: c, d",
+      "end |   20.00",
+    ]);
+    // A video with no held row has no such line.
+    expect(cardsListOf({ ...record, held: undefined })).not.toContain("waiting");
   });
 });

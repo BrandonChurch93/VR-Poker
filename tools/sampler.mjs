@@ -299,6 +299,29 @@ export const soundOf = (timeline, cfg, { fps, read, bedIds }) => {
   return { ...mixed, pieces, listNotUsed };
 };
 
+/**
+ * The cards of a video in the order played, as plain text: one line a card, with the second it comes up, how
+ * long it is up, the second its sound starts and the sound's length. Pure: `record` is the video's record, so
+ * the list holds the same numbers the video was made from. It is written beside the record (NAME.mp4.cards.txt)
+ * so that the video can be checked against it card by card (the lead, Dec 2, 2026, 11:18 AM MT).
+ */
+export const cardsListOf = (record) => {
+  const t = (v) => v.toFixed(2).padStart(7);
+  const lines = [
+    record.name,
+    `The cards in the order played: ${1 + record.order.length + (record.held ? record.held.card.cards.length : 0)} cards, ${record.order.length} sounds, ${record.format.seconds} s. Made by tools/sampler.mjs from the video's record.`,
+    "Each line: card | comes up at (s) | is up for (s) | its sound starts at (s) | the sound's length (s) | piece | shipped file | notes",
+    `opening | ${t(0)} | ${t(record.order.length ? record.order[0].cardFromSeconds : record.format.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | what this video is, the mark, the levels`,
+  ];
+  for (const o of record.order) {
+    const notes = [o.loop ? "a loop, its stretch played once" : "", o.takeFile && takeNamed(o.takeFile) ? `bought take: ${o.takeFile}` : "", o.listenFirst ? `listen first ${o.listenFirst.n} of ${o.listenFirst.of}` : "", o.cards > 1 ? `${o.cards} cards, its words go on` : ""].filter(Boolean).join("; ");
+    lines.push(`${String(o.n).padStart(3)} of ${record.order.length} | ${t(o.cardFromSeconds)} | ${t(o.cardSeconds)} | ${t(o.startSeconds)} | ${t(o.seconds)} | ${o.id} | ${o.file} | ${notes || "-"}`);
+  }
+  if (record.held) lines.push(`waiting | ${t(record.held.card.fromSeconds)} | ${t(record.held.card.seconds)} | ${"-".padStart(7)} | ${"-".padStart(7)} | no sound | - | silent; names the rows with no kept file: ${record.held.rows.map((r) => r.id).join(", ")}`);
+  lines.push(`end | ${t(record.format.seconds)}`);
+  return `${lines.join("\n")}\n`;
+};
+
 /** Makes one group's video and its record. */
 const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, replace, mark = "" }) => {
   const { width, height, fps } = cfg.formats.preview;
@@ -380,6 +403,7 @@ const make = async (group, cfg, { dir, manifestFile, manifest, bedIds, deliver, 
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
   });
   writeJson(`${out}.record.json`, record);
+  writeFileSync(`${out}.cards.txt`, cardsListOf(record));
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
   console.log(`Sampler ${String(group.nn).padStart(2, "0")} ${group.name}: ${shown(out)}, ${group.items.length} sounds (${record.listenFirst.count} to listen to first), ${record.format.seconds} s, ${timeline.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB${held.trimDb ? ` (${held.trimDb.toFixed(2)} dB of it taken off to hold the peak after the coder)` : ""}${stats.heldByPeak ? " (held under mix.programLufs by the peak)" : ""}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
   if (record.cardsRunOn.length) console.log(`  ${record.cardsRunOn.length} sound(s) have the tool's words on more than one card: ${record.cardsRunOn.map((c) => c.cards.length).join(", ")} cards.`);
