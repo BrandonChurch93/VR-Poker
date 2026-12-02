@@ -10,78 +10,85 @@ import type { ManName } from "../game/events";
 import { MEN } from "./names";
 import type { Accent, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
+/** A mix of shapes: a value for each shape name it moves. */
+type Mix = Record<string, number>;
+
 /**
- * The numbers of the live layer that the config does not hold yet. STATED starting numbers, none of
- * them measured against a picture. They belong in `faces.live` of config/showcase.json under these
- * same names; the config is the lead's to edit (CONTRACT, section 10, request 4).
+ * THE NUMBERS OF THE LIVE LAYER: `faces.live` of config/showcase.json, and nowhere else.
+ * Until Dec 2, 2026 the last 37 of them stood in this file as `LIVE`; they went to the config under
+ * the same names, value for value (kit/REQUESTS.md, row 4; Decision B76). Each one's unit and reason
+ * is in `faces.live.notes` of the config. All are STATED starting numbers: none measured against a
+ * picture, none judged by a reviewer.
  */
-export const LIVE = {
-  /** faces.live.blinkParts: the shares of a blink spent closing and held shut; the rest opens. */
-  blinkCloseShare: 1 / 3,
-  blinkShutTicks: 2,
-  /** faces.live.bigLookDegrees: a look that turns further than this brings a blink with it. */
-  bigLookDegrees: 35,
-  /** faces.live.lookBlinkDelaySeconds: how long after the look begins that blink starts. */
-  lookBlinkDelaySeconds: 0.05,
-  /** faces.live.eyeSeconds, headDelaySeconds, headSeconds, shoulderDelaySeconds, shoulderSeconds: the eyes lead, the head follows, the shoulders last. */
-  eyeSeconds: 0.13,
-  headDelaySeconds: 0.1,
-  headSeconds: 0.5,
-  shoulderDelaySeconds: 0.25,
-  shoulderSeconds: 0.9,
-  /** faces.live.headShare: the share of a look the head takes; the eyes take the rest, up to eyeComfortDegrees. */
-  headShare: 0.6,
-  eyeComfortDegrees: { yaw: 22, up: 14, down: 18 },
-  headMaxDegrees: { yaw: 60, up: 20, down: 28 },
-  /** faces.live.shoulders: past fromDegrees of yaw the shoulders take `share` of the rest, up to maxDegrees. */
-  shoulderFromDegrees: 30,
-  shoulderShare: 0.35,
-  shoulderMaxDegrees: 20,
-  /** faces.live.eyeUse: the most of an eyeLook shape a look may use, so the iris never leaves the lids. */
-  eyeUse: 0.9,
-  /** faces.live.dartDegrees: the size of a small dart of the eyes. Every second dart comes back. */
-  dartDegrees: { yaw: 4, pitch: 2.5 },
-  /** faces.live.glanceAway: after holdSeconds on the player he looks off for awaySeconds. */
-  glanceHoldSeconds: [3.5, 7] as [number, number],
-  glanceAwaySeconds: [0.4, 1] as [number, number],
-  glanceDegrees: { yaw: 11, pitch: 5 },
-  /** faces.live.listen: when a man reacts to a line of another, and for how long. */
-  listenDelaySeconds: [0.4, 1.5] as [number, number],
-  listenRiseSeconds: 0.3,
-  listenHoldSeconds: 1.0,
-  listenFallSeconds: 0.5,
-  listenShakeDegrees: 4,
-  /** faces.live.laughBreath: how much deeper he breathes after a laugh, and for how long. */
-  laughBreath: 0.6,
-  laughBreathSeconds: 4,
-  /** faces.live.lineEaseSeconds: the way from the last frame of a line to the face between lines. */
-  lineEaseSeconds: 0.2,
-  /** faces.live.accentSettle: the small settle after a nod, as a share of the nod. */
-  accentSettle: 0.15,
-  /** faces.live.listenMixes: the small faces of a man who listens. */
-  listenMixes: [
-    {},
-    { mouthSmileLeft: 0.25, cheekSquintLeft: 0.15 },
-    { browOuterUpLeft: 0.3, browOuterUpRight: 0.2, browInnerUp: 0.15 },
-    { eyeSquintLeft: 0.3, eyeSquintRight: 0.3, mouthPressLeft: 0.15, mouthPressRight: 0.15 },
-    { mouthFrownLeft: 0.15, mouthFrownRight: 0.15 },
-  ] as Record<string, number>[],
-  /** faces.live.temper: the face at the top temper step; a lower step shows its share. */
-  temperMix: { browDownLeft: 0.6, browDownRight: 0.6, eyeSquintLeft: 0.3, eyeSquintRight: 0.3, noseSneerLeft: 0.25, noseSneerRight: 0.25, mouthFrownLeft: 0.3, mouthFrownRight: 0.3, mouthPressLeft: 0.25, mouthPressRight: 0.25 } as Record<string, number>,
-  /** faces.live.tells: what each tell of game.men puts in the face. Small. */
-  tellMixes: {
-    sal_puffs_faster: { cheekSquintLeft: 0.15, cheekSquintRight: 0.15, eyeSquintLeft: 0.12, eyeSquintRight: 0.12 },
-    vince_toothpick_stops: { mouthPressLeft: 0.25, mouthPressRight: 0.25, eyeSquintLeft: 0.15, eyeSquintRight: 0.15 },
-    donnie_grins: { mouthSmileLeft: 0.35, mouthSmileRight: 0.35, cheekSquintLeft: 0.25, cheekSquintRight: 0.25 },
-    donnie_goes_quiet: { mouthPressLeft: 0.3, mouthPressRight: 0.3, browInnerUp: 0.2 },
-  } as Record<string, Record<string, number>>,
-  /** faces.live.stillTells: tells under which the eyes stop darting. */
-  stillTells: ["vince_toothpick_stops", "donnie_goes_quiet"],
-  /** faces.live.bodyMixes: what the scene's body numbers put in the face at 1. */
-  puffMix: { mouthPucker: 0.5, cheekSquintLeft: 0.2, cheekSquintRight: 0.2 } as Record<string, number>,
-  smileMix: { mouthSmileLeft: 0.7, mouthSmileRight: 0.7, cheekSquintLeft: 0.4, cheekSquintRight: 0.4 } as Record<string, number>,
-  browUpMix: { browInnerUp: 0.6, browOuterUpLeft: 0.6, browOuterUpRight: 0.6 } as Record<string, number>,
-  browDownMix: { browDownLeft: 0.7, browDownRight: 0.7 } as Record<string, number>,
+export interface LiveNumbers {
+  blinkEverySeconds: [number, number];
+  blinkSeconds: number;
+  eyeDartEverySeconds: [number, number];
+  breathsPerMinute: Record<string, number>;
+  blinkCloseShare: number;
+  blinkShutTicks: number;
+  bigLookDegrees: number;
+  lookBlinkDelaySeconds: number;
+  eyeSeconds: number;
+  headDelaySeconds: number;
+  headSeconds: number;
+  shoulderDelaySeconds: number;
+  shoulderSeconds: number;
+  headShare: number;
+  eyeComfortDegrees: { yaw: number; up: number; down: number };
+  headMaxDegrees: { yaw: number; up: number; down: number };
+  shoulderFromDegrees: number;
+  shoulderShare: number;
+  shoulderMaxDegrees: number;
+  eyeUse: number;
+  dartDegrees: { yaw: number; pitch: number };
+  glanceHoldSeconds: [number, number];
+  glanceAwaySeconds: [number, number];
+  glanceDegrees: { yaw: number; pitch: number };
+  listenDelaySeconds: [number, number];
+  listenRiseSeconds: number;
+  listenHoldSeconds: number;
+  listenFallSeconds: number;
+  listenShakeDegrees: number;
+  laughBreath: number;
+  laughBreathSeconds: number;
+  lineEaseSeconds: number;
+  accentSettle: number;
+  listenMixes: Mix[];
+  temperMix: Mix;
+  tellMixes: Record<string, Mix>;
+  stillTells: string[];
+  puffMix: Mix;
+  smileMix: Mix;
+  browUpMix: Mix;
+  browDownMix: Mix;
+}
+
+/** The 37 names that came from `LIVE`. The engine's start-up check holds them too (src/core/required-keys.json). */
+export const LIVE_KEYS = [
+  "blinkCloseShare", "blinkShutTicks", "bigLookDegrees", "lookBlinkDelaySeconds", "eyeSeconds", "headDelaySeconds", "headSeconds",
+  "shoulderDelaySeconds", "shoulderSeconds", "headShare", "eyeComfortDegrees", "headMaxDegrees", "shoulderFromDegrees", "shoulderShare",
+  "shoulderMaxDegrees", "eyeUse", "dartDegrees", "glanceHoldSeconds", "glanceAwaySeconds", "glanceDegrees", "listenDelaySeconds",
+  "listenRiseSeconds", "listenHoldSeconds", "listenFallSeconds", "listenShakeDegrees", "laughBreath", "laughBreathSeconds",
+  "lineEaseSeconds", "accentSettle", "listenMixes", "temperMix", "tellMixes", "stillTells", "puffMix", "smileMix", "browUpMix", "browDownMix",
+] as const;
+
+const checked = new WeakMap<object, LiveNumbers>();
+/**
+ * The live layer's numbers of a config. A config that lacks one of them is refused at the first face,
+ * with the key's name: a number is never made up here.
+ */
+export const liveOf = (c: ShowcaseConfig): LiveNumbers => {
+  const live = c.faces.live as unknown as LiveNumbers;
+  let ok = checked.get(live);
+  if (!ok) {
+    for (const name of LIVE_KEYS) {
+      if ((live as unknown as Record<string, unknown>)[name] === undefined) throw new Error(`config/showcase.json lacks faces.live.${name}: the live layer reads its numbers from the config and holds none itself`);
+    }
+    ok = live;
+    checked.set(live, ok);
+  }
+  return ok;
 };
 
 /** STATED in config/look.json and pipeline/blender/look: the head file does not carry these yet (CONTRACT, section 10). */
@@ -115,10 +122,11 @@ export const manSeed = (seed: number, man: ManName): number => {
 export const blinkTicks = (c: ShowcaseConfig): number => Math.max(3, Math.round(c.faces.live.blinkSeconds * c.clock.tickHz));
 
 /** How shut the lids are `t` ticks into a blink: closes fast, stays shut, opens slower. */
-export const blinkShape = (t: number, ticks: number): number => {
+export const blinkShape = (t: number, ticks: number, c: ShowcaseConfig): number => {
   if (t < 0 || t >= ticks) return 0;
-  const close = Math.max(1, Math.round(ticks * LIVE.blinkCloseShare));
-  const shut = LIVE.blinkShutTicks;
+  const L = liveOf(c);
+  const close = Math.max(1, Math.round(ticks * L.blinkCloseShare));
+  const shut = L.blinkShutTicks;
   if (t < close) return (t + 1) / close;
   if (t < close + shut) return 1;
   const open = ticks - close - shut;
@@ -215,13 +223,14 @@ export const lookBlinkStart = (world: Readonly<FaceWorld>, man: ManName, c: Show
   const eyes = seat?.eyes;
   // Without his seat the size of the turn is not known: no look-blink.
   if (!eyes) return null;
-  if (angleBetween(m.lookPoint, m.lookFromPoint, eyes) < LIVE.bigLookDegrees * RAD) return null;
+  const L = liveOf(c);
+  if (angleBetween(m.lookPoint, m.lookFromPoint, eyes) < L.bigLookDegrees * RAD) return null;
   const b = blinkTicks(c);
   const rank = MEN.indexOf(man);
   // Each man has his own places on a grid of the night's ticks, one blink's length and a tick apart,
   // so the look-blinks of two men can never fall together, whenever their looks began.
   const cell = MEN.length * (b + 1);
-  const first = m.lookSince + Math.round(LIVE.lookBlinkDelaySeconds * c.clock.tickHz);
+  const first = m.lookSince + Math.round(L.lookBlinkDelaySeconds * c.clock.tickHz);
   const at = Math.ceil((first - rank * (b + 1)) / cell) * cell + rank * (b + 1);
   for (const other of MEN) {
     if (Math.abs(nearest(blinkStarts(world.seed, other, at + b, c), at) - at) <= b) return null;
@@ -242,9 +251,9 @@ export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, 
     if (starts[mid]! <= tick) a = mid + 1;
     else z = mid;
   }
-  if (a > 0) v = blinkShape(tick - starts[a - 1]!, b);
+  if (a > 0) v = blinkShape(tick - starts[a - 1]!, b, c);
   const extra = lookBlinkStart(world, man, c, seat);
-  if (extra !== null) v = Math.max(v, blinkShape(tick - extra, b));
+  if (extra !== null) v = Math.max(v, blinkShape(tick - extra, b, c));
   return v;
 };
 
@@ -282,9 +291,10 @@ export const dartAt = (seed: number, man: ManName, tick: number, c: ShowcaseConf
   const { index } = dartOf(seed, man, tick, c);
   if (index % 2 === 0) return { yaw: 0, pitch: 0 };
   const ms = manSeed(seed, man);
+  const L = liveOf(c);
   return {
-    yaw: (valueAt(ms, 3, index) * 2 - 1) * LIVE.dartDegrees.yaw * RAD,
-    pitch: (valueAt(ms, 4, index) * 2 - 1) * LIVE.dartDegrees.pitch * RAD,
+    yaw: (valueAt(ms, 3, index) * 2 - 1) * L.dartDegrees.yaw * RAD,
+    pitch: (valueAt(ms, 4, index) * 2 - 1) * L.dartDegrees.pitch * RAD,
   };
 };
 
@@ -311,9 +321,9 @@ export const turnTo = (seat: Seat, point: Vec3): Turn & { x: number; z: number }
   return { yaw: Math.atan2(x, z), pitch: Math.atan2(-y, Math.hypot(x, z)), x, z };
 };
 
-const headShareOf = (g: number, comfort: number, max: number): number => {
+const headShareOf = (g: number, comfort: number, max: number, share: number): number => {
   const mag = Math.abs(g);
-  return Math.sign(g) * Math.min(max, Math.max(LIVE.headShare * mag, mag - comfort));
+  return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
 };
 
 export interface LookOut {
@@ -329,15 +339,16 @@ export interface LookOut {
 export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat: Seat | undefined, numbers: HeadNumbers): LookOut => {
   const m = world.men[man];
   const hz = c.clock.tickHz;
+  const L = liveOf(c);
   const none: LookOut = { eyes: { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } }, head: { yaw: 0, pitch: 0 }, shoulders: { yaw: 0 }, point: [0, 0, 0], held: true, away: false };
-  const still = (m?.tells ?? []).some((t) => LIVE.stillTells.includes(t));
+  const still = (m?.tells ?? []).some((t) => L.stillTells.includes(t));
   const dart = still ? { yaw: 0, pitch: 0 } : dartAt(world.seed, man, tick, c);
   const lim = numbers.eyeTurnDegrees;
   const eyeOf = (yaw: number, pitch: number, left: boolean): Turn => {
     // Yaw to his left is "out" for the left eye and "in" for the right.
     const outward = left ? yaw > 0 : yaw < 0;
-    const top = (outward ? lim.out : lim.in) * RAD * LIVE.eyeUse;
-    return { yaw: clamp(yaw, -top, top), pitch: clamp(pitch, -lim.up * RAD * LIVE.eyeUse, lim.down * RAD * LIVE.eyeUse) };
+    const top = (outward ? lim.out : lim.in) * RAD * L.eyeUse;
+    return { yaw: clamp(yaw, -top, top), pitch: clamp(pitch, -lim.up * RAD * L.eyeUse, lim.down * RAD * L.eyeUse) };
   };
   if (!m || !seat || !m.lookPoint) {
     return { ...none, eyes: { left: eyeOf(dart.yaw, dart.pitch, true), right: eyeOf(dart.yaw, dart.pitch, false) } };
@@ -345,18 +356,18 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   const since = tick - (m.lookSince ?? 0);
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
-  const ke = ease(since / Math.max(1, LIVE.eyeSeconds * hz));
-  const kh = ease((since - LIVE.headDelaySeconds * hz) / Math.max(1, LIVE.headSeconds * hz));
-  const ks = ease((since - LIVE.shoulderDelaySeconds * hz) / Math.max(1, LIVE.shoulderSeconds * hz));
+  const ke = ease(since / Math.max(1, L.eyeSeconds * hz));
+  const kh = ease((since - L.headDelaySeconds * hz) / Math.max(1, L.headSeconds * hz));
+  const ks = ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz));
   const shouldersOf = (yaw: number) => {
-    const over = Math.abs(yaw) - LIVE.shoulderFromDegrees * RAD;
-    return over > 0 ? Math.sign(yaw) * Math.min(LIVE.shoulderMaxDegrees * RAD, over * LIVE.shoulderShare) : 0;
+    const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
+    return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
   };
   const headOf = (g: Turn) => {
     const s = shouldersOf(g.yaw);
     return {
-      yaw: headShareOf(g.yaw - s, LIVE.eyeComfortDegrees.yaw * RAD, LIVE.headMaxDegrees.yaw * RAD),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, LIVE.eyeComfortDegrees.down * RAD, LIVE.headMaxDegrees.down * RAD) : headShareOf(g.pitch, LIVE.eyeComfortDegrees.up * RAD, LIVE.headMaxDegrees.up * RAD),
+      yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, L.headShare),
     };
   };
   const h0 = headOf(g0);
@@ -369,13 +380,13 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   let away = false;
   if (m.lookAt === "You" && since > 0) {
     const ms = manSeed(world.seed, man);
-    const hold = lerp(LIVE.glanceHoldSeconds[0], LIVE.glanceHoldSeconds[1], valueAt(ms, 5, m.lookSince)) * hz;
-    const off = lerp(LIVE.glanceAwaySeconds[0], LIVE.glanceAwaySeconds[1], valueAt(ms, 6, m.lookSince)) * hz;
+    const hold = lerp(L.glanceHoldSeconds[0], L.glanceHoldSeconds[1], valueAt(ms, 5, m.lookSince)) * hz;
+    const off = lerp(L.glanceAwaySeconds[0], L.glanceAwaySeconds[1], valueAt(ms, 6, m.lookSince)) * hz;
     const round = Math.floor(since / (hold + off));
     if (since - round * (hold + off) >= hold) {
       away = true;
-      gy += (valueAt(ms, 7, m.lookSince, round) < 0.5 ? -1 : 1) * LIVE.glanceDegrees.yaw * RAD;
-      gp += LIVE.glanceDegrees.pitch * RAD;
+      gy += (valueAt(ms, 7, m.lookSince, round) < 0.5 ? -1 : 1) * L.glanceDegrees.yaw * RAD;
+      gp += L.glanceDegrees.pitch * RAD;
     }
   }
   const ey = gy - head.yaw - shoulders.yaw + dart.yaw;
@@ -415,36 +426,39 @@ export const listenAt = (world: Readonly<FaceWorld>, man: ManName, tick: number,
   const line = world.talk.speaking.find((l) => l.speaker !== man && l.cutTick === null && l.startTick <= tick && l.endTick > tick);
   if (!line || world.men[man]?.lineId) return nothing;
   const hz = c.clock.tickHz;
+  const L = liveOf(c);
   const ms = manSeed(world.seed, man);
-  const which = Math.floor(valueAt(ms, 8, line.startTick) * (LIVE.listenMixes.length + 1));
-  const begin = line.startTick + lerp(LIVE.listenDelaySeconds[0], LIVE.listenDelaySeconds[1], valueAt(ms, 9, line.startTick)) * hz;
+  const which = Math.floor(valueAt(ms, 8, line.startTick) * (L.listenMixes.length + 1));
+  const begin = line.startTick + lerp(L.listenDelaySeconds[0], L.listenDelaySeconds[1], valueAt(ms, 9, line.startTick)) * hz;
   const t = tick - begin;
-  const rise = LIVE.listenRiseSeconds * hz;
-  const hold = LIVE.listenHoldSeconds * hz;
-  const fall = LIVE.listenFallSeconds * hz;
+  const rise = L.listenRiseSeconds * hz;
+  const hold = L.listenHoldSeconds * hz;
+  const fall = L.listenFallSeconds * hz;
   if (t < 0 || t > rise + hold + fall) return nothing;
   const amount = t < rise ? ease(t / rise) : t < rise + hold ? 1 : 1 - ease((t - rise - hold) / fall);
-  if (which >= LIVE.listenMixes.length) {
+  if (which >= L.listenMixes.length) {
     // A slow shake of the head: two swings.
-    return { mix: {}, amount, headYaw: Math.sin((t / (rise + hold + fall)) * Math.PI * 4) * amount * LIVE.listenShakeDegrees * RAD };
+    return { mix: {}, amount, headYaw: Math.sin((t / (rise + hold + fall)) * Math.PI * 4) * amount * L.listenShakeDegrees * RAD };
   }
-  return { mix: LIVE.listenMixes[which]!, amount, headYaw: 0 };
+  return { mix: L.listenMixes[which]!, amount, headYaw: 0 };
 };
 
 // ---- accents ----
 /** How far into an accent a frame is: up quickly, down, and a small settle the other way. */
-export const accentAt = (a: Accent, frame: number): number => {
+export const accentAt = (a: Accent, frame: number, c: ShowcaseConfig): number => {
+  const L = liveOf(c);
   const t = frame - a.frame;
   if (t <= -a.rise || t >= a.fall * 1.5) return 0;
   if (t <= 0) return ease(1 + t / Math.max(1, a.rise));
-  if (t <= a.fall) return 1 - ease(t / Math.max(1, a.fall)) * (1 + LIVE.accentSettle);
-  return -LIVE.accentSettle * (1 - ease((t - a.fall) / Math.max(1, a.fall * 0.5)));
+  if (t <= a.fall) return 1 - ease(t / Math.max(1, a.fall)) * (1 + L.accentSettle);
+  return -L.accentSettle * (1 - ease((t - a.fall) / Math.max(1, a.fall * 0.5)));
 };
 
 // ---- breathing ----
 /** chest: -1 out to 1 in, at faces.live.breathsPerMinute, each man on his own beat. depth: deeper after a laugh. */
 export const breathAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, laughLine: Performance | null | undefined): { chest: number; depth: number; beat: number } => {
   const hz = c.clock.tickHz;
+  const L = liveOf(c);
   const perMinute = (c.faces.live.breathsPerMinute as Record<string, number>)[man] ?? 14;
   const start = valueAt(manSeed(world.seed, man), 10, 0);
   const chest = Math.sin(2 * Math.PI * ((tick / hz) * (perMinute / 60) + start));
@@ -456,8 +470,8 @@ export const breathAt = (world: Readonly<FaceWorld>, man: ManName, tick: number,
     for (const a of laughLine.accents) {
       if (a.kind !== "beat") continue;
       const after = (frame - a.frame) / laughLine.hz;
-      if (after >= 0 && after < LIVE.laughBreathSeconds) depth = Math.max(depth, 1 + LIVE.laughBreath * a.amount * (1 - after / LIVE.laughBreathSeconds));
-      beat = Math.max(beat, a.amount * Math.max(0, accentAt(a, frame)));
+      if (after >= 0 && after < L.laughBreathSeconds) depth = Math.max(depth, 1 + L.laughBreath * a.amount * (1 - after / L.laughBreathSeconds));
+      beat = Math.max(beat, a.amount * Math.max(0, accentAt(a, frame, c)));
     }
   }
   return { chest, depth, beat };
@@ -472,19 +486,20 @@ const add = (out: Record<string, number>, mix: Readonly<Record<string, number>>,
 /** What the tell, the temper, the listening and the scene's body numbers add to the face. */
 export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, body: BodyFace | undefined): { adds: Record<string, number>; headYaw: number } => {
   const adds: Record<string, number> = {};
+  const L = liveOf(c);
   const m = world.men[man];
   if (m) {
     const steps = Math.max(1, c.shop.tempers.steps);
-    add(adds, LIVE.temperMix, clamp((m.temper ?? 0) / steps, 0, 1));
-    for (const tell of m.tells ?? []) add(adds, LIVE.tellMixes[tell] ?? {}, 1);
+    add(adds, L.temperMix, clamp((m.temper ?? 0) / steps, 0, 1));
+    for (const tell of m.tells ?? []) add(adds, L.tellMixes[tell] ?? {}, 1);
   }
   const listen = listenAt(world, man, tick, c);
   add(adds, listen.mix, listen.amount);
   if (body) {
-    add(adds, LIVE.puffMix, clamp(body.puff ?? 0, 0, 1));
-    add(adds, LIVE.smileMix, clamp(body.smile ?? 0, 0, 1));
+    add(adds, L.puffMix, clamp(body.puff ?? 0, 0, 1));
+    add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
     const brow = clamp(body.brow ?? 0, -1, 1);
-    add(adds, brow >= 0 ? LIVE.browUpMix : LIVE.browDownMix, Math.abs(brow));
+    add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }
   return { adds, headYaw: listen.headYaw };
 };
