@@ -650,37 +650,37 @@
    "kind": "perf",
    "group": "cards",
    "take": 1,
-   "source": "audio/sfx/source/cards.deal.take1.wav",
-   "machineChecks": "not passed: its one remake is due",
+   "source": "audio/sfx/source/cards.deal.take1.remake.wav",
+   "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
    "gainDb": 0,
    "piece": 1,
    "cut": {
-    "start": 0.08,
-    "end": 5.61
+    "start": 0.22,
+    "end": 5.35
    },
    "sounding": {
     "start": 0.01,
-    "end": 5.5
+    "end": 5.1
    },
-   "seconds": 5.53,
+   "seconds": 5.13,
    "files": {
     "opus": {
      "file": "public/audio/opus/sfx/cards.deal.1.ogg",
-     "bytes": 95028,
-     "sha256": "3296b8625f1bee83",
-     "seconds": 5.53,
+     "bytes": 82342,
+     "sha256": "adab8b8337d62063",
+     "seconds": 5.13,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -7.9
+     "peakDb": -5.3
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.deal.1.mp3",
-     "bytes": 134228,
-     "sha256": "8094d3bd72b26992",
-     "seconds": 5.53,
+     "bytes": 124436,
+     "sha256": "50f0cda7e3402471",
+     "seconds": 5.13,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -8.1
+     "peakDb": -5.6
     }
    }
   }
