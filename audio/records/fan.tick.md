@@ -23,3 +23,22 @@
 - Pieces (cut at silences of 0.3 s or longer): 1: 0.15 to 0.30 s; 2: 0.66 to 3.82 s
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Take 1, the remake (Dec 1, 2026, 11:36:01 PM MT)
+
+- Why this call: remake of take 1 of 1: separate pieces: 2 pieces found at silences of 0.3 s or longer, the row keeps 3 (eight ticks half a second apart over a floor about 40 dB under the peaks)
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "Three separate single ticks from a loose ceiling fan mount: one small dry metal tick, then complete silence for a full second, then the next tick. Close-up Foley recording, very dry, no room tone, no hum, no echo, no music, no voices." (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)
+- Settings: duration_seconds 4, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 44, charged 44 by the API's character-cost header; running total 88 of 25000. The account read 100271 before and 100271 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 06:35:35 GMT; character-cost: 44; content-type: audio/pcm; content-length: 768000
+- File kept: `audio/sfx/source/fan.tick.take1.remake.wav` (768044 bytes, sha256 efc3cc503da08352); raw 16-bit PCM at 48000 Hz, read as 2 channels (4.000 s that way; raw sound carries no header, so the channel count is told from the length asked for)
+- Measured: 4.000 s, 48000 Hz, 2 channels; loudest sample -6.1 dB; true peak -6.1 dB; loudness -26.1 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 4.000 s against the row's 4 s (off by 0.000 s; allowed 0.400 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -6.2 dB (must be above -30 dB)
+  - PASS: separate pieces: 4 pieces found at silences of 0.3 s or longer (the row keeps 3): 0.00 to 0.13 s, 0.98 to 1.13 s, 1.98 to 2.12 s, 2.98 to 3.57 s
+- Pieces (cut at silences of 0.3 s or longer): 1: 0.00 to 0.13 s; 2: 0.98 to 1.13 s; 3: 1.98 to 2.12 s; 4: 2.98 to 3.57 s
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

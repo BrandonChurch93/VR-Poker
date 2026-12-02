@@ -225,6 +225,7 @@ const cmdCheck = () => {
 const closeCutOff = (rows) => {
   let out = rows;
   for (const { r, index } of openRows(rows)) {
+    if (!dry) spawnSync("sleep", ["20"]); // the account's counter lags a call by some seconds
     const now = readAccount();
     const before = Number((r.note.match(/account before (\d+)/) || [])[1]);
     const drop = Number.isFinite(before) ? before - now.left : NaN;
@@ -283,7 +284,9 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const body = { text: row.prompt, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
+    const ownWords = remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
+    const promptSent = ownWords ?? row.prompt;
+    const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
     rows = planned_.rows;
     writeLedger(P.ledger, rows);
@@ -297,9 +300,15 @@ const cmdBuy = () => {
       dryLeft -= planned;
       res = { status: 200, headers: { "character-cost": String(planned) }, curlExit: 0, curlError: "" };
     } else res = post(`/v1/sound-generation?output_format=${format}`, body, raw);
-    const after = readAccount();
-    const drop = before.left - after.left;
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
+    // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
+    // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
+    let after = readAccount();
+    for (let i = 0; i < 4 && !dry && res.status === 200 && before.left - after.left === 0; i++) {
+      spawnSync("sleep", ["4"]);
+      after = readAccount();
+    }
+    const drop = before.left - after.left;
 
     if (res.status !== 200) {
       const message = res.status ? errorText(raw) : `no answer (curl exit ${res.curlExit}: ${res.curlError})`;
@@ -372,7 +381,7 @@ const cmdBuy = () => {
       "",
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
-      `- Prompt as sent: "${row.prompt}"`,
+      `- Prompt as sent: "${promptSent}"${ownWords ? " (the remake's own words, written here only; the row's prompt in `sound/sounds.json` is unchanged)" : ""}`,
       `- Settings: duration_seconds ${row.seconds}, prompt_influence ${row.prompt_influence}, loop ${row.loop === true}, output_format ${format}`,
       `- Credits: planned ${planned}, charged ${charged} by ${how}; running total ${runningTotal(rows)} of ${E.cap}. The account read ${before.left} before and ${after.left} after (a drop of ${drop}). That is ${f(perAsked, 2)} credits a second asked for, ${f(perSecond, 2)} a second as measured; the stated price is ${E.statedPrices.soundCreditsPerSecond}`,
       `- Answer headers kept: ${Object.entries(res.headers).map(([k, v]) => `${k}: ${v}`).join("; ") || "none"}`,
