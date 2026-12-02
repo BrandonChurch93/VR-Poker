@@ -37,14 +37,26 @@ describe("the seated page at a desktop", () => {
       return { tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, holds: [w.hands.left.holds, w.hands.right.holds] };
     });
   const step = (n: number) => page.evaluate((k) => void (window as any).vrPoker.step(k), n);
-  const until = async (what: string) => {
-    let s = await read();
-    for (let i = 0; i < 400 && !(s.actor === "You" && s.what === what); i++) {
-      await step(30);
-      s = await read();
-    }
-    return s;
-  };
+  // Steps the night 30 ticks at a time, at most 400 times, until the game waits on the player for `what`.
+  // One trip to the page: the wait is then the game's steps alone, not the frames the page draws between
+  // two trips. (MEASURED Dec 2, 2026, alone on 4 cores, with a trip for every 30 ticks: this file took 51 s
+  // on main and 155 s with the room's look pass of agent/world 8cbfbbd merged, and it timed out at 240 s in
+  // the lead's whole run on 2 cores. The steps and what is asked of them are the same as before.)
+  const until = (what: string): Promise<Read> =>
+    page.evaluate((want) => {
+      const v = (window as any).vrPoker;
+      const look = () => {
+        const w = v.state();
+        const p = w.game.pending;
+        return { tick: w.tick, actor: p ? p.actor : null, what: p ? p.what : null, holds: [w.hands.left.holds, w.hands.right.holds] as [string | null, string | null] };
+      };
+      let s = look();
+      for (let i = 0; i < 400 && !(s.actor === "You" && s.what === want); i++) {
+        v.step(30);
+        s = look();
+      }
+      return s;
+    }, what);
 
   beforeAll(async () => {
     const port = await freePort();
