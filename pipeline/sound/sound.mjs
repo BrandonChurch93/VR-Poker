@@ -39,7 +39,7 @@ import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
 import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
 import { checksFor } from "./lib/shape.mjs";
-import { madeAs, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
+import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
 import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept } from "./lib/plan.mjs";
 import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
@@ -641,6 +641,9 @@ const cmdScene = () => {
     // The first line voiced alone gives the price a character of a line; over 1 credit a character the piece stops.
     const dear = readLedger(P.ledger).find((r) => r.kind === "voice" && r.note.includes(LINE_NOTE) && num(r.credits_charged) > 0 && num(r.credits_charged) / Math.max(1, num(r.seconds_or_characters)) > LINE_PRICE_STOP);
     if (dear && dear.row_id !== lineId) fail(`A line voiced alone (${dear.row_id}) cost ${dear.credits_charged} credits for ${dear.seconds_or_characters} characters, more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5). Nothing was bought.`);
+    // The proof first (Decision B23): the shortest row alone, and no other row until its proof is written down.
+    const proof = proofLine(whole, all);
+    if (!LINE_PROOF[key] && lineId !== proof) fail(`The proof of the shape and the price comes first: the row ${proof} of ${key}, made alone, its checks passed on the file that ships (Decision B23). Only then the other rows. Nothing was bought.`);
     lineOf = key;
     piece = { key: lineId, name: `${whole.name}: the row ${lineId}, made alone`, ids: [lineId], characters: chars(lineId) - (row.kind !== "line" ? wordlessFiller.length : 0) };
     key = lineId;

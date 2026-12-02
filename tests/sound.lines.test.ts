@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { madeAs, momentOf, isConversation, LINE_NOTE, LINE_PRICE_STOP, LINES_SUM_OVER_SCENE } from "../pipeline/sound/lib/lines.mjs";
+import { madeAs, momentOf, isConversation, proofLine, LINE_NOTE, LINE_PRICE_STOP, LINES_SUM_OVER_SCENE } from "../pipeline/sound/lib/lines.mjs";
 // @ts-expect-error a plain module with no types
 import { makePlan, guard, callCost } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
@@ -26,7 +26,8 @@ const add = (ledger: Ledger, id: string, kind: string, amount: number, charged: 
   const p = planRow(ledger, { time_mt: "Dec 2, 2026, 1:00:00 AM MT", row_id: id, kind, model: kind === "sound" ? "eleven_text_to_sound_v3" : "eleven_v4", seconds_or_characters: String(amount), planned_credits: String(charged || 1), note: why });
   return closeRow(p.rows, p.index, { charged, accountRemaining: 99000, note: close });
 };
-const voiceUnits = (ledger: Ledger) => (makePlan({ config, sounds, pieces, lines, ledger, moments }).rows as { units: Unit[] }[]).flatMap((r) => r.units).filter((u) => u.kind === "voice");
+const proved = { hand: "made up for the test" };
+const voiceUnits = (ledger: Ledger, lineProof: Record<string, string> = proved) => (makePlan({ config, sounds, pieces, lines, ledger, moments, lineProof }).rows as { units: Unit[] }[]).flatMap((r) => r.units).filter((u) => u.kind === "voice");
 const before10 = new Date("2026-12-02T09:00:00Z");
 
 describe("how a piece of the review set is voiced (kit/11-TALK.md, section 7; kit/addenda/004, section 5)", () => {
@@ -51,7 +52,7 @@ describe("how a piece of the review set is voiced (kit/11-TALK.md, section 7; ki
   it("plans one call a row for `hand`, each rounded up, and the sum stays inside the piece's price as a scene and 7 in 100", () => {
     const hand = pieces.find((p) => p.key === "hand") as Piece;
     const units = voiceUnits([]).filter((u) => u.of === "hand");
-    expect(units.map((u) => u.id)).toEqual(hand.ids);
+    expect(units.map((u) => u.id)).toEqual(["A6.34", ...hand.ids.filter((id) => id !== "A6.34")]);
     expect(units.every((u) => u.line && u.state === "waiting")).toBe(true);
     // The scene bought for it before the rule is no unit of the order any more.
     expect(voiceUnits([]).some((u) => u.id === "hand")).toBe(false);
@@ -60,6 +61,25 @@ describe("how a piece of the review set is voiced (kit/11-TALK.md, section 7; ki
     const sum = units.reduce((t, u) => t + callCost(u.amount, price), 0);
     expect(sum).toBeLessThanOrEqual(Math.floor(callCost(hand.characters, price) * LINES_SUM_OVER_SCENE));
     expect(sum).toBeLessThanOrEqual(470);
+  });
+  it("the proof comes first: the shortest row of the piece alone, and no other row of it until the proof is written down (Decision B23)", () => {
+    const hand = pieces.find((p) => p.key === "hand") as Piece;
+    expect(proofLine(hand, lines)).toBe("A6.34");
+    expect(proofLine({ ids: ["x", "y", "z"] }, [{ id: "x", v4: "abc" }, { id: "y", v4: "ab" }, { id: "z", v4: "ab" }])).toBe("y");
+    const units = voiceUnits([], {}).filter((u) => u.of === "hand");
+    expect(units[0]).toMatchObject({ id: "A6.34", state: "waiting" });
+    expect(units.slice(1).every((u) => u.state === "held")).toBe(true);
+    const plan = makePlan({ config, sounds, pieces, lines, ledger: [], moments, lineProof: {} });
+    expect(guard(plan, { kind: "voice", id: "A1.02", take: 1 }, before10).ok).toBe(false);
+    // The proof line bought and passed is not enough by itself: the proof is the checks on the file that ships, written down.
+    const l = add([], "A6.34", "voice", 18, 8, `take 1 of 1; ${LINE_NOTE}, of the piece hand (A6.34); format pcm_48000`, "kept A6.34.take1.wav; checks passed");
+    expect(voiceUnits(l, {}).filter((u) => u.of === "hand" && u.id !== "A6.34").every((u) => u.state === "held")).toBe(true);
+    expect(voiceUnits(l).filter((u) => u.of === "hand" && u.id !== "A6.34").every((u) => u.state === "waiting")).toBe(true);
+    // The scene bought before the rule is in the row's spend and is never due again.
+    const old = add([], "hand", "voice", 997, 439, "take 1 of 1; one scene of 23 rows", "kept hand.take1.wav; check not passed: each cut is placed in silence");
+    const scene = voiceUnits(old, {}).find((u) => u.id === "hand") as Unit;
+    expect(scene.state).toBe("replaced");
+    expect(guard(makePlan({ config, sounds, pieces, lines, ledger: old, moments, lineProof: {} }), { kind: "voice", id: "hand", take: 1 }, before10).ok).toBe(false);
   });
   it("a first line that costs more than one credit a character stops the piece: no second line is bought", () => {
     let l: Ledger = add([], "fan.tick", "sound", 4, 44, "take 1 of 1; format pcm_48000", "kept fan.tick.take1.wav; checks passed");

@@ -30,3 +30,17 @@ export const LINES_SUM_OVER_SCENE = 1.07;
 export const LINE_PRICE_STOP = 1;
 /** The words a ledger note of a line made alone carries. */
 export const LINE_NOTE = "one line alone";
+
+/**
+ * The one row that is made first as the proof of the shape and the price (Decision B23: "first ONE row as the
+ * proof of the shape and the price, the shortest"): the row of the piece with the fewest characters in its `v4`,
+ * the first of them in the piece's order where two are as short.
+ */
+export const proofLine = (piece, lines) =>
+  piece.ids.map((id) => ({ id, n: String(lines.find((l) => l.id === id)?.v4 ?? "").length })).reduce((a, b) => (b.n < a.n ? b : a)).id;
+/**
+ * The pieces whose proof passed, each with what was measured (written by the buyer after the proof line's checks
+ * passed on the file that ships). Until a piece is here, no other row of it is bought (Decision B23: "Only when
+ * its checks pass on the shipped file do the other 22 go").
+ */
+export const LINE_PROOF = {};

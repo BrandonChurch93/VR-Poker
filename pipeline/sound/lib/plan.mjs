@@ -4,7 +4,7 @@
 import { num, runningTotal, measuredPrice } from "./ledger.mjs";
 import { wordlessFiller } from "./scene.mjs";
 import { waitsOnNoCostRoads } from "./shape.mjs";
-import { madeAs, LINE_PRICE_STOP, LINE_NOTE } from "./lines.mjs";
+import { madeAs, proofLine, LINE_PROOF, LINE_PRICE_STOP, LINE_NOTE } from "./lines.mjs";
 import { THIRD_BUY_ROWS, THIRD_BUY_CAP, THIRD_BUY_READY, callSecondsAt } from "./pieces.mjs";
 
 /**
@@ -114,7 +114,7 @@ export const pieceCharacters = (piece, lines) => {
  * `data`: { config, sounds, pieces, lines, ledger, holds }. `holds` is HOLDS unless a test gives its own.
  * `oneEventACall` is true in the build; the tests of the order as the kit counted it (whole takes) pass false.
  */
-export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY, moments = null }) => {
+export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS, oneEventACall = true, thirdReady = THIRD_BUY_READY, moments = null, lineProof = LINE_PROOF }) => {
   const E = config.elevenlabs;
   const prices = {
     sound: measuredPrice(ledger, "sound") ?? E.statedPrices.soundCreditsPerSecond,
@@ -185,14 +185,24 @@ export const makePlan = ({ config, sounds, pieces, lines, ledger, holds = HOLDS,
   const lineUnits = (p) => {
     const alone = ledger.filter((r) => r.kind === "voice" && r.note.includes(LINE_NOTE) && num(r.credits_charged) > 0 && !BAD.test(r.note));
     const dear = alone.find((r) => num(r.credits_charged) / Math.max(1, num(r.seconds_or_characters)) > LINE_PRICE_STOP);
-    return p.ids.map((id) => {
+    // The proof first (Decision B23): the shortest row, and no other row of the piece until its proof is written down.
+    const first = proofLine(p, lines);
+    const proved = Boolean(lineProof[p.key]);
+    // The scene bought for the piece before the rule: in the ledger, among the takes not kept, never made again.
+    const scene = ledger.some((r) => r.kind === "voice" && r.row_id === p.key)
+      ? [{ kind: "voice", id: p.key, take: 1, takes: 1, amount: pieceCharacters(p, lines).characters, wordless: 0, cost: 0, ...unitState(ledger, p.key, "voice", 1, E.paidRetries), state: "replaced", why: "the piece was sent as one scene before kit/addenda/004, section 5; it is not a conversation, its rows are made one line at a time, and nothing of the scene ships" }]
+      : [];
+    return [...scene, ...[first, ...p.ids.filter((id) => id !== first)].map((id) => {
       const row = lines.find((l) => l.id === id) ?? {};
       const characters = String(row.v4 ?? "").length + (row.kind !== "line" ? wordlessFiller.length : 0);
       const st = unitState(ledger, id, "voice", 1, E.paidRetries);
       const due = st.state === "waiting" || st.state === "retry due" || st.state === "remake due";
       const u = { kind: "voice", id, take: 1, takes: 1, line: true, of: p.key, amount: characters, wordless: row.kind !== "line" ? 1 : 0, cost: callCost(characters, prices.voice), ...st };
-      return dear && due ? { ...u, was: st.state, state: "held", decision: "M17", why: `a line voiced alone (${dear.row_id}) cost more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5)` } : u;
-    });
+      return dear && due ? { ...u, was: st.state, state: "held", decision: "M17", why: `a line voiced alone (${dear.row_id}) cost more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5)` }
+        : !proved && due && id !== first
+          ? { ...u, was: st.state, state: "held", decision: "B23", why: `the proof of the shape and the price comes first: the row ${first} made alone, its checks passed on the file that ships (Decision B23); only then the other rows of ${p.key}` }
+          : u;
+    })];
   };
   const voiceUnits = (list) =>
     list.flatMap((p) => {
