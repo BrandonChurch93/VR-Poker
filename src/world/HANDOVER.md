@@ -1,6 +1,6 @@
 # src/world and the room's light: hand-over from the fourth builder of the look
 
-Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:04 AM at the end of this part. Branch `agent/world`. My start
+Written 11:00 AM, Dec 2, 2026 (Mountain Time); last words at 11:14 AM at the end of this part. Branch `agent/world`. My start
 was 9:59 AM, my limit 11:59 AM. Read first: `pipeline/look/bench/MEN-LIGHT-BUILT.md` (the whole record of this
 part, every table), then `src/world/README.md` ("Lights", the men's light). Nothing here has been judged: every line
 says what was MEASURED (on my machine: 4 cores, software drawing, no headset), what is STATED, and what is UNKNOWN.
@@ -24,8 +24,11 @@ as written; I only put "(third owner)" in front of the third's first heading.
   - The record `pipeline/look/bench/MEN-LIGHT-BUILT.md` and its files in `pipeline/look/bench/m46/`.
 - `29a957fb` and the merge `452de949` (main bee133db), pushed 11:01 AM: `insideOut()` out of `src/world/bench.ts`,
   the record's two added parts, `m46/eyes.lamp-on.jpg`, this file's first form.
-- The last push of this part (see "Last words"): `census.sh` and `census.patch` deleted on the lead's word,
-  `pipeline/blender/room/same_light.py` (new), the proof's commands and my word on the looks in this file.
+- `c82b8572` and `41b21360`, pushed 11:04 AM: `census.sh` and `census.patch` deleted on the lead's word,
+  `pipeline/blender/room/same_light.py` (new), the proof's commands and my word on the looks in this file, and
+  what the code says of the table's things.
+- The last push of this part (see "Last words"): words in this file only (the second whole test run, and the
+  line that none of the first owner's steps could be done).
 
 ## What was measured (a worse number first; the whole tables are in the record)
 
@@ -101,6 +104,10 @@ the stand-in head's middle plus 0.020 m; the lead's 1.370 and 1.310 are these ro
   `tests/look.winding.test.ts` holds it. So `insideOut()` is out of `src/world/bench.ts`: three close stills before
   and after, 0 pixels differ. "Check the lamp's highlight from a seat": it is seen from the seat on the built
   head at Sal's place (point 2 above). The other steps: not started.
+  The lead asked at 11:07 AM whether one of the first owner's steps 3 and 5 to 9 needs no Blender, no bake and
+  no reading of the manager's. NONE DOES: 3 (the clay's marks) and 7 (the smoke) are changes of the look read by
+  eye; 5 waits on the table's and the hands' owners; 6 (the neon) is a bake; 8 names where to cut the cost "if it
+  has to come down", and nobody has said so; 9 is the push rule. So none was done.
 - Step 6, `npm run draws` is on main: I ran it (47 s, exit 0). At the player's turn the page drew 236 draws at the
   rough tier; the six moments give 202 to 236; the room's own parts are 16 of them (walls 1, floor 1, door 1,
   kegs 1, lamp 3, chain 1, fan 2, beads 1, neon 1, smoke 4). `src/world/bench/census.sh` still runs (9 s; 234
@@ -152,7 +159,11 @@ MEASURED on `adf7c048` (the pushed tip, a clean tree), started 10:45:27 AM, noth
 passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 430 s. After it I changed `src/world/bench.ts`
 (`insideOut()` out), deleted `census.sh` and `census.patch`, added `same_light.py` (Python, no test reads it),
 words and one JPEG, and merged main's bee133db (two files of the kit's records); then `tsc` and the look's 65
-tests again, no whole run again.
+tests again.
+
+Second whole run, MEASURED on `41b21360` (the pushed tip with all of that in it, a clean tree), started 11:07:24
+AM, nothing else running: 0 failed, 1,424 passed, 22 skipped (1,446 tests; 128 files passed, 3 skipped), 409 s.
+After it only this file's words changed.
 
 ## Commands, with their minutes (MEASURED on this machine unless said)
 
@@ -171,7 +182,7 @@ tests again, no whole run again.
 | `python3 pipeline/blender/room/same_light.py A.png B.png` (two light pictures, texel for texel; no Blender) | under 1 s |
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/world tests/room` | 2.6 s (65 tests in 9 files) |
-| `npx vitest run` (alone) | 430 s: 1,424 passed, 22 skipped, 0 failed |
+| `npx vitest run` (alone) | 409 and 430 s: 1,424 passed, 22 skipped, 0 failed, both times |
 
 Before the stills: copy the approved pictures once (`mkdir -p out/work/world/refs; cp references/approved/V1.png
 out/work/world/refs/` and so on) and hand tools only the copies. `tools/measure.mjs patches --key V1` opens the
@@ -215,7 +226,7 @@ approved file itself: use `--picture` with the copy. The two head files stay in 
 
 ## Last words
 
-Written 11:04 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
+Written 11:14 AM. The last commit of this part is the one that holds this file: `git log -1 --format=%h --
 src/world/HANDOVER.md`. Its mail to the lead says the commit, the whole test count and what is not done. The work
 files of this part (`out/work/world/m46/`, `out/work/world/eye/`, `out/work/world/mixwhy/`, the logs) are local
 and go with this machine; every still that a table rests on has its sheet in `pipeline/look/bench/m46/`, and
