@@ -1,6 +1,6 @@
 # Phase 0: helper machine record
 
-Written by the helper agent `sandbox_tester` on its own fresh cloud machine, Dec 1, 2026, 9:17 to 9:25 PM MT. Every line below is MEASURED on that machine unless it says otherwise. No key, token or password appears in this file.
+Written by the helper agent `sandbox_tester` on its own fresh cloud machine, Dec 1, 2026, 9:17 to 9:20 PM MT. Every line below is MEASURED on that machine unless it says otherwise. No key, token or password appears in this file.
 
 ## 1. Machine
 
