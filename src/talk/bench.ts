@@ -30,7 +30,9 @@ export const strengthOf = (k: HandKind): Strength => (k === "nothing" ? "weak" :
 /** A memory of a man who has played here before, so the first-night teaching is out of the way. */
 export const secondNightMemory = (): TalkMemory => ({ ...firstNightMemory(), nightsPlayed: 1 });
 
-export const createBench = (options: { seed?: number; memory?: TalkMemory; config?: ShowcaseConfig; startNight?: boolean } = {}): Bench => {
+export const createBench = (
+  options: { seed?: number; memory?: TalkMemory; config?: ShowcaseConfig; startNight?: boolean; lineSeconds?: (lineId: string) => number | undefined; lineReady?: (lineId: string) => boolean } = {},
+): Bench => {
   const cfg = options.config ?? defaultConfig;
   const hz = cfg.clock.tickHz;
   const table: Bench["table"] = { kind: {}, bluffing: {}, stillIn: ["Donnie", "You", "Vince", "Sal"], salBald: true, donnieMustacheWhole: true };
@@ -43,7 +45,7 @@ export const createBench = (options: { seed?: number; memory?: TalkMemory; confi
     donnieMustacheWhole: () => table.donnieMustacheWhole,
   };
   const memory = options.memory ?? secondNightMemory();
-  const talk = createTalk({ seed: options.seed ?? 1, view, memory, config: cfg });
+  const talk = createTalk({ seed: options.seed ?? 1, view, memory, config: cfg, lineSeconds: options.lineSeconds, lineReady: options.lineReady });
   let tick = 0;
   const bench: Bench = {
     talk,

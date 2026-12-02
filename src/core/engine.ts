@@ -5,7 +5,7 @@
 import { clockNumbers, config as showcase, type ShowcaseConfig } from "./config";
 import { createRandom } from "./random";
 import { TickClock, type ClockNumbers } from "./tick";
-import { SYSTEM_ORDER, emptyWorld, stillInputs, type Ctx, type InputSource, type Inputs, type Mode, type System, type World } from "./world";
+import { SYSTEM_ORDER, emptyWorld, stillInputs, type Ctx, type FrameInfo, type InputSource, type Inputs, type Mode, type Stage, type System, type World } from "./world";
 
 export interface EngineOptions {
   seed: number;
@@ -34,7 +34,20 @@ export interface Engine {
   step(ticks?: number): World;
   /** Live play: the real milliseconds since the last drawn frame become whole ticks, at most clock.maxCatchUpTicks. Returns how many were stepped. */
   follow(elapsedMs: number): number;
+  /** Calls build() of every system that has one, in the fixed order, once: the shapes go into the stage. Resolves when all are built. */
+  build(stage: Stage): Promise<void>;
+  /** Calls draw() of every system that has one, in the fixed order, for one drawn sample. Reads the given world (this night's, unless a take's frame is given) and writes nothing to it. */
+  draw(frame: FrameInfo, of?: Readonly<World>): void;
 }
+
+/** build() of every system in a list, in the fixed order. For a page that draws a take with no night of its own. */
+export const buildSystems = async (systems: readonly System[], stage: Stage, ctx: Ctx): Promise<void> => {
+  for (const s of inOrder(systems)) await s.build?.(stage, ctx);
+};
+/** draw() of every system in a list, in the fixed order, for one drawn sample. */
+export const drawSystems = (systems: readonly System[], world: Readonly<World>, frame: FrameInfo): void => {
+  for (const s of systems) s.draw?.(world, frame);
+};
 
 export const inOrder = (systems: readonly System[]): System[] => {
   const names = new Set<string>();
@@ -88,5 +101,7 @@ export const createEngine = (o: EngineOptions): Engine => {
       for (let i = 0; i < owed; i++) one();
       return owed;
     },
+    build: (stage) => buildSystems(systems, stage, ctx),
+    draw: (frame, of = world) => drawSystems(systems, of, frame),
   };
 };

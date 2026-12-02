@@ -12,8 +12,10 @@ export interface NightTalkOptions {
   /** What the browser kept from earlier nights on this device. Left out, this is a first night. */
   memory?: TalkMemory;
   config?: ShowcaseConfig;
-  /** Seconds a row lasts once it has a voice file. */
+  /** Seconds a row lasts once it has a voice file (the sound's `lineSeconds`). */
   lineSeconds?: (lineId: string) => number | undefined;
+  /** May this line be called now (the sound's `lineReady`)? Never given in a capture. See TalkOptions. */
+  lineReady?: (lineId: string) => boolean;
 }
 
 /** The hook a night takes, with the talk behind it for whoever wants more than the printed lines. */
@@ -23,6 +25,12 @@ export interface NightTalk extends Required<NightHookObject> {
   takeSaid(): Said[];
   takeNotes(): TalkNote[];
   memory(): TalkMemory;
+  /**
+   * One line on request, at this tick (the address's `line`, the review menu): see Talk.sayLine.
+   * False for an id that is no row of script/lines.json said by one of the three men.
+   * What it starts is in the next `takeSaid()`, and the night is handed it with the talk's next answer.
+   */
+  sayLine(lineId: string, tick: number): boolean;
   /** Names the game raised that the talk does not know. Should stay empty. */
   readonly unknownNames: string[];
 }
@@ -159,18 +167,22 @@ const factsFrom = (latest: () => GameView | null): TableView => ({
  */
 export const talkForANight = (options: NightTalkOptions): NightTalk => {
   let view: GameView | null = null;
-  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, view: factsFrom(() => view) });
+  const talk = createTalk({ seed: options.seed, memory: options.memory, config: options.config, lineSeconds: options.lineSeconds, lineReady: options.lineReady, view: factsFrom(() => view) });
   const stackValue = (options.config?.game.stackValue ?? 0) || 10;
   let log: Said[] = [];
   let waiting: Said[] = [];
+  // What a line on request started: already in the log, and still owed to the night for its printed lines.
+  let owed: Said[] = [];
   const unknownNames: string[] = [];
   const lines = (said: Said[]): HookLine[] => {
-    const all = [...waiting, ...said];
+    const fresh = [...waiting, ...said];
+    const all = [...owed, ...fresh];
     waiting = [];
-    log.push(...all);
+    owed = [];
+    log.push(...fresh);
     return all
       .filter((s) => s.lineId && (s.what === "line" || s.what === "sound" || s.what === "cue"))
-      .map((s) => ({ speaker: s.speaker, lineId: s.lineId as string, words: wordsOf(s.lineId as string), why: s.reason, momentId: s.moment, startTick: s.tick }));
+      .map((s) => ({ speaker: s.speaker, lineId: s.lineId as string, words: wordsOf(s.lineId as string), why: s.reason, ...(s.moment ? { momentId: s.moment } : {}), startTick: s.tick }));
   };
   return {
     talk,
@@ -198,5 +210,11 @@ export const talkForANight = (options: NightTalkOptions): NightTalk => {
     },
     takeNotes: () => talk.takeNotes(),
     memory: () => talk.memory(),
+    sayLine: (lineId, tick) => {
+      const answer = talk.sayLine(lineId, Math.max(tick, talk.tick));
+      log.push(...answer.said);
+      owed.push(...answer.said);
+      return answer.ok;
+    },
   };
 };

@@ -315,7 +315,8 @@ that record (and tests the mapping in node).
   anchor `wrist`), the pose is `open`, each finger is blended toward `fist` by its curl (`setFingerPose`),
   and the pinch is the emulator's pinch value. The emulator's skeleton is its own: `fit` in the record
   shows what the tracked-hand reader reads off it for a few set hands.
-- The game is the real one (`src/game`). The table is the FAKE one of `src/hands/fake-table.ts` until
-  `src/scenes/table` is merged: the run then needs the table's functions behind `TablePort` and nothing
-  else in this folder.
+- The game is the real one (`src/game`). The table is the real one (`src/scenes/table`, read through
+  `src/hands/table-port.ts`); `--table fake` stands the run on `src/hands/fake-table.ts` instead.
+- The record's `gate` block is what the Phase 2 gate reads: `aWholeHandReachedItsEnd`, the seeds, the
+  device profile, the table, the commit, and its line "emulator, not a headset".
 - The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.
