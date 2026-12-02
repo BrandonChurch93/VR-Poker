@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LIVE, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
+import { HEAD_NUMBERS_STATED, accentAt, addsAt, blinkAt, breathAt, eyeShapes, lookAtTick } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { lookMarkedAt } from "./performance";
 import { restOf } from "./rest";
@@ -75,8 +75,8 @@ export const faceAt = (input: FaceInput): Face => {
   if (accentsOf) {
     const at = line.at;
     for (const a of accentsOf.accents) {
-      if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at);
-      else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at);
+      if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
+      else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
     }
   }
   const laughLine = line.file ?? input.performance ?? input.lastPerformance ?? null;
@@ -105,4 +105,4 @@ export const blinkFace = (input: Omit<FaceInput, "tick"> & { tick?: number }): R
   return { ...face.shapes, eyeBlinkLeft: numbers.blinkShutAt.left, eyeBlinkRight: numbers.blinkShutAt.right, eyeWideLeft: 0, eyeWideRight: 0 };
 };
 
-export { LIVE, isBlink };
+export { isBlink };

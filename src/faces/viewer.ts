@@ -12,7 +12,7 @@ import type { ManName } from "../game/events";
 import { faceAt } from "./face";
 import { applyFace, headFile, loadHead } from "./head";
 import type { Head } from "./head";
-import { MEN } from "./names";
+import { MEN, shippedHeadUrl } from "./names";
 import { loadFaceIndex, loadPerformance } from "./store";
 import type { FaceIndex } from "./store";
 import type { Face, Performance, Seat } from "./types";
@@ -30,7 +30,7 @@ export interface FaceViewerOptions {
   stepped: boolean;
   /** The base of the site, ending in "/": performance files are read from `<url>faces/`, sound from `<url>audio/`. */
   url: string;
-  /** Where a man's head file is, without ".film.glb". Left out: `<url>models/<man>/<man>-head`, all in small letters. */
+  /** Where a man's head file is, without ".film.glb". Left out: `<url>assets/men/<man>-head`, the man in small letters (kit/14, section 3; ruling B91). */
   headUrl?: (man: ManName) => string;
   /** The folder of the performance files. Left out: `<url>faces`. */
   facesUrl?: string;
@@ -67,7 +67,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   const tickHz = c.clock.tickHz;
   const base = options.url.endsWith("/") ? options.url : `${options.url}/`;
   const facesUrl = options.facesUrl ?? `${base}faces`;
-  const headUrl = options.headUrl ?? ((man: ManName) => `${base}models/${man.toLowerCase()}/${man.toLowerCase()}-head`);
+  const headUrl = options.headUrl ?? ((man: ManName) => shippedHeadUrl(base, man));
 
   // ---- the picture ----
   const ownRenderer = !options.renderer;

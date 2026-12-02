@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { config, shapeNames } from "../src/core/config";
-import { LIVE, closedAt, curveAt, digitsOf, faceAt, framesOfDigits, isMouthShape, phaseOf, pickSteps, readPerformance, shownFrame, stepCount, stepSpan } from "../src/faces";
+import { closedAt, curveAt, digitsOf, faceAt, framesOfDigits, isMouthShape, phaseOf, pickSteps, readPerformance, shownFrame, stepCount, stepSpan } from "../src/faces";
 import type { Performance } from "../src/faces";
 import { HZ, PER, SEAT, STEP_HZ, TICKS_PER_STEP, TOP, row, rowJson, seededRow, worldWith } from "./faces.helpers";
 
@@ -171,7 +171,7 @@ describe("a line that is cut off, over, or has no file", () => {
     world.men.Sal.lineId = null;
     const first = faceAt({ man: "Sal", world, tick: until, config, lastPerformance: p });
     expect(first.line.state).toBe("over");
-    const later = faceAt({ man: "Sal", world, tick: until + Math.ceil(LIVE.lineEaseSeconds * config.clock.tickHz) + TICKS_PER_STEP, config, lastPerformance: p });
+    const later = faceAt({ man: "Sal", world, tick: until + Math.ceil(config.faces.live.lineEaseSeconds * config.clock.tickHz) + TICKS_PER_STEP, config, lastPerformance: p });
     expect(later.line.state).toBe("none");
     expect(later.layers.mouth).toBe("live");
     expect(later.shapes.sal_cigarClench).toBe(1);

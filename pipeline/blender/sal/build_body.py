@@ -38,10 +38,11 @@ T0 = time.time()
 REC = {'man': 'Sal', 'pose': POSE, 'level': LEVEL, 'blender': bpy.app.version_string, 'notes': []}
 
 # ---------------------------------------------------------------- sizes
-H = B['sources']['vinceStandingM'] * C['seat']['heightsRelativeToVince']['Sal']
+# the config's own keys since 81120be (seat.vinceStandingM, seat.seatHeightM); body.json's copies are only for an older config
+H = C['seat'].get('vinceStandingM', B['sources']['vinceStandingM']) * C['seat']['heightsRelativeToVince']['Sal']
 TABLE_Z = C['seat']['tableHeightM']
 TABLE_R = C['seat']['tableDiameterM'] / 2
-SEAT_Z = B['sources']['seatHeightM']
+SEAT_Z = C['seat'].get('seatHeightM', B['sources']['seatHeightM'])
 LEG = B['legs']
 DZ = 0.0 if POSE == 'standing' else (SEAT_Z + B['hipAboveSeatM']) - LEG['hipZ']   # the trunk's move when seated
 

@@ -35,7 +35,17 @@ const seated = (options: MouseOptions) => {
       return [man, { top: mouse.screenOf([middle[0], middle[1] + r, middle[2]])!, middle: mouse.screenOf(middle)!, bottom: mouse.screenOf([middle[0], middle[1] - r, middle[2]])! }];
     }),
   );
-  return { mouse, head, forward: rot(head.q, [0, 0, -1]) as Vec3, tops };
+  // The eight corners of each man's head box in the picture (the box no caption may cover), and its middle.
+  const boxes = Object.fromEntries(
+    MEN.map((man) => {
+      const box = headBox(bench.world, man);
+      const corners: ([number, number] | null)[] = [];
+      for (const x of [box.min[0], box.max[0]]) for (const y of [box.min[1], box.max[1]]) for (const z of [box.min[2], box.max[2]]) corners.push(mouse.screenOf([x, y, z]));
+      const inside = corners.filter((c) => c !== null && Math.abs(c[0]) <= 1 && Math.abs(c[1]) <= 1).length;
+      return [man, { inside, middle: mouse.screenOf([(box.min[0] + box.max[0]) / 2, (box.min[1] + box.max[1]) / 2, (box.min[2] + box.max[2]) / 2])! }];
+    }),
+  );
+  return { mouse, head, forward: rot(head.q, [0, 0, -1]) as Vec3, tops, boxes };
 };
 
 describe("the desktop view from the seat", () => {
@@ -75,6 +85,24 @@ describe("the desktop view from the seat", () => {
     expect(cards[1]).toBeLessThan(-0.9);
     expect(Math.abs(money[0])).toBeLessThan(1);
     expect(money[1]).toBeGreaterThan(-1);
+  });
+
+  // The lead's ruling B86, point 1 (Dec 2, 2026). "Every corner of the head box inside the frame" is not a
+  // pass line for the two side men at rest: MEASURED at 16:9, Sal 8 of 8 corners, Vince 5 of 8, Donnie 5 of 8;
+  // it is the view's width (B29) and how near the two men sit (their seats from T), and room.v1 stays (B36,
+  // B78). What is held: the middle of each man's head box is inside the frame, and Sal's box is whole.
+  it("at rest on room.v1 the middle of each man's head box is inside the frame and Sal's box is whole", () => {
+    const { boxes } = seated({ ahead });
+    for (const man of MEN) {
+      expect(Math.abs(boxes[man].middle[0]), `${man}'s middle across`).toBeLessThan(1);
+      expect(Math.abs(boxes[man].middle[1]), `${man}'s middle up`).toBeLessThan(1);
+    }
+    // MEASURED with the men at rest: Vince -0.79 across, Donnie 0.82, Sal 0.00.
+    expect(boxes.Vince.middle[0]).toBeCloseTo(-0.79, 1);
+    expect(boxes.Donnie.middle[0]).toBeCloseTo(0.82, 1);
+    expect(boxes.Sal.middle[0]).toBeCloseTo(0, 1);
+    expect(boxes.Sal.inside).toBe(8);
+    console.log(`head box corners inside the frame at rest, 16:9: Sal ${boxes.Sal.inside}, Vince ${boxes.Vince.inside}, Donnie ${boxes.Donnie.inside} of 8; middles across ${MEN.map((m) => boxes[m].middle[0].toFixed(2)).join(", ")}`);
   });
 
   it("a drag on empty space still turns the eyes down to the line to the middle of the table and past it", () => {
