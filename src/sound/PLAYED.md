@@ -6,7 +6,7 @@ MADE BY A TOOL, never by hand: `npm run sound:played` (src/sound/testing/played.
 
 "The unit and phase that will": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So each such row says UNKNOWN. The list's own words for the source and the moment are beside it; they are STATED by the list, and they are not an answer to who builds it or when.
 
-Rows: 88. Played today by a line of the code: 19. UNKNOWN: 69. Files read: 174.
+Rows: 88. Played today by a line of the code: 19. UNKNOWN: 69.
 
 The last column is what the kit and the script STATE of a row nothing plays, found by this tool: the lines of `kit/NN-*.md` and `script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that names the id is in that phase's "Read first" line or where the name of the row's group stands in that phase's heading. It is what those pages say, not what the code does, and it is not an order to anyone. No page names a unit for a sound. The addenda are not read (they speak of how files are bought and cut).
 

@@ -277,7 +277,8 @@ export const playedText = (t) => {
   o.push("MADE BY A TOOL, never by hand: `npm run sound:played` (src/sound/testing/played.mjs) reads `sound/sounds.json` and every `.ts` file of `src/` but `src/sound/testing/`, and writes this file. Do not edit it: run the tool. `tests/livesound.played.test.ts` holds that every row of the list is here once and that the rows marked as played are those the code plays now.", "");
   o.push("\"The game's own\" is every row of the list that is not in the group `shop`. \"Plays it today\" is READ in the code: a line that writes that sound into the log (`sounding`, `addSound`, `startBed`), or a stretch of code whose ids reach one (named in the cell). It is not MEASURED in a night: a line may stand in code that no night reaches. A line that only names the id and writes no sound is in its own column.", "");
   o.push("\"The unit and phase that will\": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So each such row says UNKNOWN. The list's own words for the source and the moment are beside it; they are STATED by the list, and they are not an answer to who builds it or when.", "");
-  o.push(`Rows: ${t.rows.length}. Played today by a line of the code: ${t.played.length}. UNKNOWN: ${t.unknown.length}. Files read: ${t.files}.`, "");
+  // The count of files read is on the tool's own line and not in the file (the lead's ruling B225): a join that adds a .ts file does not make the file stale.
+  o.push(`Rows: ${t.rows.length}. Played today by a line of the code: ${t.played.length}. UNKNOWN: ${t.unknown.length}.`, "");
   const unplayed = t.rows.filter((r) => !r.plays.length);
   const withPhase = unplayed.filter((r) => r.stated && r.stated.phases.length);
   const withName = unplayed.filter((r) => r.stated && (r.stated.kit.length || r.stated.script.length));
@@ -319,7 +320,7 @@ const main = () => {
   const file = join(ROOT, OUT);
   if (process.argv.includes("--check")) {
     const same = existsSync(file) && readFileSync(file, "utf8") === text;
-    console.log(same ? `sound:played: ${OUT} is what the tool writes now (${t.rows.length} rows, ${t.played.length} played today, ${t.unknown.length} UNKNOWN).` : `sound:played: ${OUT} is NOT what the tool writes now. Run npm run sound:played.`);
+    console.log(same ? `sound:played: ${OUT} is what the tool writes now (${t.rows.length} rows, ${t.played.length} played today, ${t.unknown.length} UNKNOWN; ${t.files} files read).` : `sound:played: ${OUT} is NOT what the tool writes now. Run npm run sound:played.`);
     return same ? 0 : 1;
   }
   writeFileSync(file, text);

@@ -203,6 +203,14 @@ describe("the tool, on a made-up tree", () => {
     expect(faults([{ ...first, mark: "RULED" }, ...good.slice(1)]).join("\n")).toContain('the mark "RULED" is not one of PROPOSED, UNKNOWN');
   });
 
+  it("B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was", () => {
+    const one = playedTable(rows, files);
+    const more = playedTable(rows, [...files, ["src/z/new.ts", "export const nothing = 1;\n"]]);
+    expect(more.files).toBe(one.files + 1);
+    expect(playedText(more)).toBe(playedText(one));
+    expect(file).not.toContain("Files read");
+  });
+
   it("a road that is no longer in the code is a failure of the tool, not a silence", () => {
     const t = playedTable(rows, files.filter(([p]) => p !== "src/sound/system.ts"));
     expect(t.missingRoads.length).toBe(ROADS.length);
