@@ -1572,6 +1572,31 @@
     }
    ]
   },
+  "peanut.ashtray": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/peanut.ashtray.1",
+     "seconds": 0.67,
+     "loop": null,
+     "peakDb": -2.2,
+     "index": 0,
+     "id": "peanut.ashtray.1",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.ashtray.piece1.wav"
+    },
+    {
+     "file": "sfx/peanut.ashtray.2",
+     "seconds": 0.27,
+     "loop": null,
+     "peakDb": -0.8,
+     "index": 1,
+     "id": "peanut.ashtray.2",
+     "take": 1,
+     "source": "audio/sfx/source/peanut.ashtray.piece2.wav"
+    }
+   ]
+  },
   "dice.roll": {
    "kind": "sound",
    "pieces": [
@@ -2157,11 +2182,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut.ashtray",
-   "take": 1,
-   "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -2241,6 +2261,13 @@
    "id": "peanut.bowl.2",
    "why": [
     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file"
+   ]
+  },
+  {
+   "row": "peanut.ashtray",
+   "id": "peanut.ashtray.1",
+   "why": [
+    "its length 0.64 s against the row's middle 0.23 s"
    ]
   },
   {
@@ -9933,6 +9960,131 @@
     }
    },
    {
+    "id": "peanut.ashtray.1",
+    "row": "peanut.ashtray",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.ashtray.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.4,
+    "cut": {
+     "start": 0,
+     "end": 0.67
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.64
+    },
+    "seconds": 0.67,
+    "held": 1,
+    "loudDb": -16.9,
+    "brightHz": 1993,
+    "listenFirst": [
+     "its length 0.64 s against the row's middle 0.23 s"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.ashtray.1.ogg",
+      "bytes": 14833,
+      "sha256": "2865d1d9fab74135",
+      "seconds": 0.67,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.ashtray.1.mp3",
+      "bytes": 17300,
+      "sha256": "d92f7cb1e2aef6fa",
+      "seconds": 0.67,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "peanut.ashtray.2",
+    "row": "peanut.ashtray",
+    "kind": "perf",
+    "group": "small",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/peanut.ashtray.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.12,
+     "end": 0.39
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.24
+    },
+    "seconds": 0.27,
+    "held": 1,
+    "loudDb": -18.3,
+    "brightHz": 3293,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/peanut.ashtray.2.ogg",
+      "bytes": 6638,
+      "sha256": "a5ae6032066728b8",
+      "seconds": 0.27,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.7 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/peanut.ashtray.2.mp3",
+      "bytes": 8084,
+      "sha256": "7d6f3260c98298b0",
+      "seconds": 0.27,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.7 dB in the source (allowed 3 dB under); read in 5 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "dice.roll.1",
     "row": "dice.roll",
     "kind": "perf",
@@ -12466,11 +12618,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut.ashtray",
-    "take": 1,
-    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
