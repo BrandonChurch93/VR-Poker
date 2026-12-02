@@ -126,7 +126,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:01:10 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:14:46 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - Take 1: NOTHING SHIPS: take 1 and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: `beer.cap.take1.wav` and `beer.cap.take1.remake.wav`): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it
 - Take 2: NOTHING SHIPS: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in

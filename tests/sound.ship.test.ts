@@ -122,7 +122,10 @@ describe("every file written under public/audio/ is read back from disk", () => 
     expect(e.listenFirst?.[0]).toContain("crossfade of 0.25 s");
     expect(lines.some((l) => l.includes("LISTEN TO FIRST"))).toBe(true);
     // The kept take is named as the source, the loop is shorter than the take and at least half the row's seconds.
-    expect(e.source.endsWith("test.drift.take1.wav")).toBe(true);
+    // The kept take is named as the take's file; the source is the loop's own cut, in a folder named cuts.
+    expect((e as unknown as { take_file: string }).take_file).toBe("test.drift.take1.wav");
+    expect(e.source).toBe("audio/sfx/cuts/test.drift.piece1.wav");
+    expect(Math.abs(decode(join(dir, e.source)).seconds - e.loop.seconds)).toBeLessThanOrEqual(0.03);
     expect(e.loop.seconds).toBeLessThan(8);
     expect(e.loop.seconds).toBeGreaterThanOrEqual(4 - 0.25);
     expect(e.loop.source.pass).toBe(true);
@@ -145,6 +148,55 @@ describe("every file written under public/audio/ is read back from disk", () => 
     const half = Float32Array.from(shipped.mono);
     half.fill(0, Math.round(half.length / 2));
     expect(checkReadBack(source.mono, source.rate, half, shipped.rate, checks).every((l: { pass: boolean }) => l.pass)).toBe(false);
+  });
+});
+
+describe("each piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 3)", () => {
+  type Cut = Entry & { source: string; take_file: string; seconds: number; gainDb?: number; loop?: { seconds: number } };
+  const lengthOf = (e: Cut) => decode(join(dir, e.source)).seconds;
+  it("a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships", () => {
+    writeWav(join(ctx.sourceDir, "test.loud.take1.wav"), noise(1, 0.99, 21), 2);
+    const { entries, lines } = shipSound({ id: "test.loud", kind: "one", group: "test", takes: 1, keep: 1, seconds: 1 }, ctx) as { entries: Cut[]; lines: string[] };
+    const e = entries[0];
+    expect(e.source).toBe("audio/sfx/cuts/test.loud.piece1.wav");
+    expect(e.take_file).toBe("test.loud.take1.wav");
+    expect(Math.abs(lengthOf(e) - e.files[ctx.sets[0].name].seconds)).toBeLessThanOrEqual(0.03);
+    expect(lines.some((l) => l.includes("its own lossless cut") && l.includes("audio/sfx/cuts/test.loud.piece1.wav"))).toBe(true);
+    // The level is in the cut: it was turned down, and the cut's loudest sample is the take's less that much.
+    const g = (e as unknown as { gainDb: number }).gainDb;
+    expect(g).toBeLessThan(0);
+    const take = decode(join(ctx.sourceDir, "test.loud.take1.wav"));
+    const cut = decode(join(dir, e.source));
+    const top = (x: Float32Array) => 20 * Math.log10(x.reduce((m, v) => Math.max(m, Math.abs(v)), 0));
+    expect(Math.abs(top(cut.mono) - (top(take.mono) + g))).toBeLessThanOrEqual(0.2);
+    for (const set of ctx.sets) expect(e.files[set.name].readBack.pass).toBe(true);
+  });
+  it("a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length", () => {
+    const take = new Float32Array(4 * rate);
+    for (const at of [0.5, 1.5, 2.5]) take.set(noise(0.3, 0.4, Math.round(at * 10) + 30), Math.round(at * rate));
+    writeWav(join(ctx.sourceDir, "test.cuts.take1.wav"), take, 2);
+    const { entries } = shipSound({ id: "test.cuts", kind: "perf", group: "test", takes: 1, keep: 3, seconds: 4 }, ctx) as { entries: Cut[] };
+    expect(entries.map((e) => e.source)).toEqual([1, 2, 3].map((n) => `audio/sfx/cuts/test.cuts.piece${n}.wav`));
+    for (const e of entries) {
+      expect(e.take_file).toBe("test.cuts.take1.wav");
+      expect(Math.abs(lengthOf(e) - e.files[ctx.sets[0].name].seconds)).toBeLessThanOrEqual(0.03);
+      const cut = decode(join(dir, e.source)).mono;
+      expect(Math.abs(cut[0])).toBeLessThan(0.001); // faded in from nothing
+      expect(Math.abs(cut[cut.length - 1])).toBeLessThan(0.001); // and out to nothing
+    }
+  });
+  it("a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind", () => {
+    const row = { id: "test.loop", kind: "loop", loop: true, group: "test", takes: 1, keep: 1, seconds: 3 };
+    writeWav(join(dir, "audio/sfx/cuts/test.loop.piece7.wav"), noise(0.2, 0.1, 3), 2);
+    const { entries } = shipSound(row, ctx) as { entries: Cut[] };
+    expect(entries[0].source).toBe("audio/sfx/cuts/test.loop.piece1.wav");
+    expect(Math.abs(lengthOf(entries[0]) - entries[0].loop!.seconds)).toBeLessThanOrEqual(0.03);
+    expect(readdirSync(join(dir, "audio/sfx/cuts")).filter((f) => f.startsWith("test.loop.piece"))).toEqual(["test.loop.piece1.wav"]);
+  });
+  it("a line: the cut under audio/voice/cuts is the source while it ships at its own level", () => {
+    const e = shipVoice("T1.01", ctx) as unknown as { source: string; gainDb: number };
+    expect(e.gainDb).toBe(0);
+    expect(e.source).toBe("audio/voice/cuts/T1.01.wav");
   });
 });
 

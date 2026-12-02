@@ -40,6 +40,40 @@ const encode = (src, out, set, what, { start = null, seconds = null, filters = [
 };
 
 /**
+ * A piece's own lossless cut (the lead, Dec 2, 2026, 2:50 AM MT, job 3): `audio/sfx/cuts/<row id>.piece<N>.wav`,
+ * 16-bit PCM at the take's own rate and channels. It holds exactly what ships: the stretch, the fades, the level,
+ * and for a loop the crossfade of its two ends. Both sets are encoded from it with no filter of their own, and the
+ * manifest's `source` points at it. The folder's name matters: the mix (tools/mix.mjs) plays a source whole, with no
+ * gain and no fade of its own, only when it lies in a folder named `cuts` and has the piece's length.
+ */
+export const sfxCutsDir = (ctx) => ctx.sfxCutsDir ?? path.join(ctx.root, "audio", "sfx", "cuts");
+export const cutFile = (ctx, rowId, n) => path.join(sfxCutsDir(ctx), `${rowId}.piece${n}.wav`);
+const renderCut = (src, out, { start = null, seconds = null, filters = [] } = {}) => {
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const cut = start === null ? [] : ["-ss", String(start), "-t", String(seconds)];
+  const af = filters.length ? ["-af", filters.join(",")] : [];
+  run([...cut, "-i", src, ...af, "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", out]);
+  return out;
+};
+/** The cuts of a row that lie on disk from an earlier run: removed before the row is shipped again. */
+const clearCuts = (ctx, rowId) => {
+  const dir = sfxCutsDir(ctx);
+  if (!fs.existsSync(dir)) return;
+  for (const f of fs.readdirSync(dir)) if (f.startsWith(`${rowId}.piece`) && /^\.piece\d+\.wav$/.test(f.slice(rowId.length))) fs.rmSync(path.join(dir, f), { force: true });
+};
+/** Where a WAV's samples start, and how many bytes of them there are (the `data` chunk). */
+const wavData = (buf) => {
+  let at = 12;
+  while (at + 8 <= buf.length) {
+    const size = buf.readUInt32LE(at + 4);
+    if (buf.toString("latin1", at, at + 4) === "data") return { at: at + 8, bytes: Math.min(size, buf.length - at - 8) };
+    at += 8 + size + (size % 2);
+  }
+  throw new Error("The WAV has no data chunk.");
+};
+const cutWords = (ctx, file, what) => `its own lossless cut, holding what ships (${what}): \`${path.relative(ctx.root, file)}\` (${fs.statSync(file).size} bytes, sha256 ${sha(file).slice(0, 16)}); both sets are encoded from it with no filter added`;
+
+/**
  * A file that was just written under public/audio/, read back from disk (the manager's mail of Dec 2, 2026,
  * 1:08 AM MT: "A check reads the file that ships"): it decodes, its length is its source's as near as the format
  * allows, and it is not silent where its source is not. `want`: { mono, rate, gainDb } is the stretch of the
@@ -148,17 +182,19 @@ const shipPieces = (row, ctx) => {
     for (let k = 0; k < Math.min(fo, want.length); k++) want[want.length - 1 - k] *= k / fo;
     // A piece whose loudest sample lies inside a fade at its edge: the sound may begin with the file or be cut off by its end.
     const edgeFlag = loudestAt < fi ? [`its loudest sample is in its first ${PIECE.fadeIn} s, inside the fade in: the sound may begin with the call's file`] : loudestAt >= want.length - fo ? [`its loudest sample is in its last ${PIECE.fadeOut} s, inside the fade out (${((want.length - loudestAt) / p.d.rate).toFixed(4)} s before the end of the cut): the sound may be cut off by the end of the call's file, or end in a click`] : [];
+    const own = renderCut(p.src, cutFile(ctx, row.id, p.n), { start, seconds, filters });
     for (const set of ctx.sets) {
       const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
-      encode(p.src, out, set, set.sfx, { start, seconds, filters });
+      encode(own, out, set, set.sfx);
       files[set.name] = fileFacts(ctx.root, out, { mono: want, rate: p.d.rate, gainDb }, ctx.checks);
     }
     // A shipped file whose read-back from disk did not pass is named to listen to first; no number is changed for it
     // (the lead, Dec 2, 2026, 2:39 AM MT: MEASURED on peanut.bowl.2.ogg and peanut.leather.1.ogg, a quiet tail the Opus set holds 7 to 8 dB lower).
     const readBackFlag = ctx.sets.filter((set) => files[set.name] && files[set.name].readBack && !files[set.name].readBack.pass).map((set) => `the read-back of its ${set.name} file from disk did not pass (${files[set.name].readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ").slice(0, 400)}); the take itself passed the kit's machine checks`);
     const listenFirst = [...(far[i] ?? []), ...edgeFlag, ...readBackFlag];
-    entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
+    entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, own), take_file: path.basename(p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
     lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (a number of the piece stands out; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
+    lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
   });
   return { entries, lines, notShipped };
 };
@@ -172,6 +208,7 @@ export const shipSound = (row, ctx) => {
   const lines = [];
   const notShipped = [];
   let pieceNumber = 0;
+  clearCuts(ctx, row.id);
   // A row bought one event a call (Decision B19): its pieces are their own files.
   if (row.kind === "perf" && Array.from({ length: row.keep ?? 0 }, (_, i) => keptPieceFile(ctx.sourceDir, row.id, i + 1)).some(Boolean)) {
     const byPieces = shipPieces(row, ctx);
@@ -222,12 +259,14 @@ export const shipSound = (row, ctx) => {
         const id = `${row.id}.${pieceNumber}`;
         const filters = [...g.filters, `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
         const files = {};
+        const own = renderCut(src, cutFile(ctx, row.id, pieceNumber), { start, seconds, filters });
         for (const set of ctx.sets) {
           const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
-          encode(src, out, set, set.sfx, { start, seconds, filters });
+          encode(own, out, set, set.sfx);
           files[set.name] = fileFacts(ctx.root, out, { mono: d.mono.subarray(Math.round(start * d.rate), Math.round(end * d.rate)), rate: d.rate, gainDb: g.gainDb }, ctx.checks);
         }
-        entries.push({ id, ...base, piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files });
+        lines.push(`- \`${id}\`: ${cutWords(ctx, own, "the stretch, the two fades, the level")}`);
+        entries.push({ id, ...base, source: path.relative(ctx.root, own), take_file: path.basename(src), piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files });
         lines.push(`- \`${id}\`: take ${take}, piece ${p.n}, its sounding part ${p.start.toFixed(3)} to ${p.end.toFixed(3)} s; cut ${start.toFixed(3)} to ${end.toFixed(3)} s (${seconds.toFixed(3)} s: ${PIECE.lead} s of the silence before it and ${PIECE.tail} s after), faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
       });
       continue;
@@ -238,6 +277,7 @@ export const shipSound = (row, ctx) => {
     const isLoop = row.loop === true || row.kind === "loop";
     const files = {};
     let loop = null;
+    let ownCut = null;
     // kit/addenda/008, section 3.3 (Decision B20): a loop whose whole take fails only its two ends ships the
     // stretch that passes, its ends joined by a crossfade. The cut is made again here from the kept take, the
     // same way the check made it; the kept take itself is not changed.
@@ -268,10 +308,10 @@ export const shipSound = (row, ctx) => {
     if (!isLoop) {
       const cutSeconds = stray ? Math.min(d.seconds, stray.end + STRAY_TAIL_SECONDS) : null;
       const want = cutSeconds === null ? d.mono : d.mono.subarray(0, Math.round(cutSeconds * d.rate));
+      ownCut = renderCut(src, cutFile(ctx, row.id, take), cutSeconds === null ? { filters: g.filters } : { start: 0, seconds: cutSeconds, filters: [...g.filters, `afade=t=out:st=${Math.max(0, cutSeconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`] });
       for (const set of ctx.sets) {
         const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
-        if (cutSeconds === null) encode(src, out, set, set.sfx, { filters: g.filters });
-        else encode(src, out, set, set.sfx, { start: 0, seconds: cutSeconds, filters: [...g.filters, `afade=t=out:st=${Math.max(0, cutSeconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`] });
+        encode(ownCut, out, set, set.sfx);
         files[set.name] = fileFacts(ctx.root, out, { mono: want, rate: d.rate, gainDb: g.gainDb }, ctx.checks);
       }
       if (stray) {
@@ -288,9 +328,14 @@ export const shipSound = (row, ctx) => {
       const wrapN = Math.round(WRAP_SECONDS * d.rate);
       fs.mkdirSync(ctx.workDir, { recursive: true });
       const wrappedWav = path.join(ctx.workDir, `${id}.wrapped.wav`);
-      const raw = fs.readFileSync(src);
+      // The loop's own cut: the loop itself (the stretch of Decision B20 with its crossfade, where there is one) at
+      // the level that ships. The wrapped file each set is encoded from is made from it, so no filter is added there.
+      ownCut = renderCut(src, cutFile(ctx, row.id, take), { filters: g.filters });
+      const raw = fs.readFileSync(ownCut);
       const frame = d.channels * 2;
-      const data = raw.subarray(44, 44 + n * frame);
+      const where = wavData(raw);
+      if (where.bytes !== n * frame) throw new Error(`The cut of the loop ${id} holds ${where.bytes / frame} samples, not the loop's ${n}.`);
+      const data = raw.subarray(where.at, where.at + n * frame);
       fs.writeFileSync(wrappedWav, Buffer.concat([wavHeader((n + 2 * wrapN) * frame, d.rate, d.channels), data.subarray((n - wrapN) * frame), data, data.subarray(0, wrapN * frame)]));
       loop = { seconds: r3(d.seconds), source: { pass: sourcePass, lines: sourceLines.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`) }, sets: {} };
       lines.push(`- \`${id}\`: take ${take}, a loop of ${d.seconds.toFixed(3)} s; ${gainNote}. The loop check on the source: ${loop.source.lines.join("; ")}`);
@@ -299,7 +344,7 @@ export const shipSound = (row, ctx) => {
         const tried = [];
         let shipped = null;
         if (!set.wrapLoops) {
-          encode(src, out, set, set.sfx, { filters: g.filters });
+          encode(ownCut, out, set, set.sfx);
           const back = decode(out);
           const res = checkLoop(back.mono, back.rate, ctx.checks);
           const sameLength = back.mono.length === n;
@@ -308,7 +353,7 @@ export const shipSound = (row, ctx) => {
           if (pass) shipped = { wrapped: false, start: 0, end: r3(d.seconds) };
         }
         if (!shipped) {
-          encode(wrappedWav, out, set, set.sfx, { filters: g.filters });
+          encode(wrappedWav, out, set, set.sfx);
           const back = decode(out);
           const scale = back.rate / d.rate;
           const inner = back.mono.subarray(Math.round(wrapN * scale), Math.round((wrapN + n) * scale));
@@ -339,7 +384,8 @@ export const shipSound = (row, ctx) => {
     if (ownFlag.length) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${ownFlag[0]}; the take is not cut inside`);
     const flags = [...ownFlag, ...strayFlag, ...loopFlag];
     if (loopFlag.length) fs.rmSync(src, { force: true });
-    entries.push({ id, ...base, sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files });
+    lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : "the whole take at the level that ships")}`);
+    entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files });
   }
   return { entries, lines, notShipped };
 };
@@ -353,16 +399,21 @@ export const shipVoice = (rowId, ctx) => {
   const g = gainFor(wav, ctx.truePeakMaxDb);
   const d = decode(wav);
   const files = {};
+  // The line's own lossless cut is the cut itself while it ships at its own level. A cut that is turned down to
+  // ship gets a second file at that level, in a folder named `cuts` too, and the list's `source` names that one.
+  const levelled = path.join(ctx.cutsDir, "levelled", `${rowId}.wav`);
+  fs.rmSync(levelled, { force: true });
+  const own = g.gainDb ? renderCut(wav, levelled, { filters: g.filters }) : wav;
   for (const set of ctx.sets) {
     const out = path.join(ctx.shipDir, set.name, "voice", `${rowId}.${set.ext}`);
-    encode(wav, out, set, set.talk, { filters: g.filters });
+    encode(own, out, set, set.talk);
     fs.copyFileSync(json, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`));
     // The loudness of the file that ships, measured on it (ffmpeg's ebur128): the game brings a line to
     // mix.voiceLufs by it. A file too short for the measure (under 0.4 s) has none, and the list gives none.
     const l = loudness(out).lufs;
     files[set.name] = { ...fileFacts(ctx.root, out, { mono: d.mono, rate: d.rate, gainDb: g.gainDb }, ctx.checks), ...(Number.isFinite(l) && l > -70 ? { lufs: r1(l) } : {}), timing: path.relative(ctx.root, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`)) };
   }
-  return { id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, wav), gainDb: g.gainDb, seconds: timing.seconds, files };
+  return { id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, own), gainDb: g.gainDb, seconds: timing.seconds, files };
 };
 
 /** One short shipped file a set for the decode test at the start (kit/addenda/005): a copy of a kept piece. */

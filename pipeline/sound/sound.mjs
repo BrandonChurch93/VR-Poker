@@ -1003,6 +1003,8 @@ const cmdRecheck = () => {
   const why = args[1] && !args[1].startsWith("--") ? args[1] : null;
   if (!why) fail('recheck needs its reason: npm run sound -- recheck "<why>".');
   const rows = readLedger(P.ledger).map((r) => ({ ...r }));
+  // The records' folder is made where it is not there yet (a run with --dry writes under out/work/sound/dry/).
+  fs.mkdirSync(P.records, { recursive: true });
   const changed = [];
   let looked = 0;
   for (const r of rows) {
