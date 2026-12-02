@@ -2,86 +2,88 @@
  "id": "A6.66",
  "speaker": "Sal",
  "kind": "line",
- "piece": "hand",
- "take": "hand.take1",
+ "piece": "A6.66",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.66.take1",
  "model": "eleven_v4",
  "voice_id": "KYrdQDcRTyzpYpK3dMOX",
  "text_sent": "[disgusted, under his breath] [groans] Damn, fold.",
  "scene": {
-  "file": "audio/voice/source/hand.take1.wav",
-  "start": 27.46,
-  "end": 29.62
+  "file": "audio/voice/source/A6.66.take1.wav",
+  "start": 0.05,
+  "end": 2.8
  },
- "seconds": 2.16,
+ "seconds": 2.75,
  "words": {
-  "start": 0.301,
-  "end": 1.768
+  "start": 0.91,
+  "end": 2.75
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.459,
-   "end": -0.439
+   "start": 0.814,
+   "end": 0.83
   },
   {
    "c": " ",
-   "start": 0.141,
-   "end": 0.301
+   "start": 0.894,
+   "end": 0.91
   },
   {
    "c": "D",
-   "start": 0.301,
-   "end": 0.401
+   "start": 0.91,
+   "end": 1.03
   },
   {
    "c": "a",
-   "start": 0.401,
-   "end": 0.501
+   "start": 1.03,
+   "end": 1.15
   },
   {
    "c": "m",
-   "start": 0.501,
-   "end": 0.601
+   "start": 1.15,
+   "end": 1.27
   },
   {
    "c": "n",
-   "start": 0.601,
-   "end": 0.701
+   "start": 1.27,
+   "end": 1.39
   },
   {
    "c": ",",
-   "start": 0.701,
-   "end": 0.901
+   "start": 1.39,
+   "end": 1.63
   },
   {
    "c": " ",
-   "start": 0.901,
-   "end": 1.101
+   "start": 1.63,
+   "end": 1.87
   },
   {
    "c": "f",
-   "start": 1.101,
-   "end": 1.261
+   "start": 1.87,
+   "end": 1.99
   },
   {
    "c": "o",
-   "start": 1.261,
-   "end": 1.421
+   "start": 1.99,
+   "end": 2.11
   },
   {
    "c": "l",
-   "start": 1.421,
-   "end": 1.581
+   "start": 2.11,
+   "end": 2.23
   },
   {
    "c": "d",
-   "start": 1.581,
-   "end": 1.741
+   "start": 2.23,
+   "end": 2.35
   },
   {
    "c": ".",
-   "start": 1.741,
-   "end": 1.768
+   "start": 2.35,
+   "end": 2.75
   }
  ],
  "matched": "letter for letter",
