@@ -49,6 +49,7 @@
     "sound:dealtable": "node src/sound/testing/dealtable.mjs",
     "sound:played": "node src/sound/testing/played.mjs",
     "sound:peakplaces": "node src/sound/testing/peakplaces.mjs",
+    "sound:ranked": "node src/sound/testing/ranked.mjs",
     "clip": "node tools/clip.mjs",
     "sampler": "node tools/sampler.mjs",
     "talkreview": "node tools/talkreview.mjs",
