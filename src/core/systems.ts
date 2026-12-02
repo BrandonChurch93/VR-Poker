@@ -5,13 +5,13 @@ import { gameSystem, type GameSetup } from "../game/system";
 import { system as donnie } from "../scenes/donnie";
 import { system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
+import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { system as sound } from "../sound";
 import { system as ui } from "../ui/system";
 import { handsStandIn } from "./standins/hands";
 import { movesStandIn } from "./standins/moves";
 import { talkJoin, type TalkJoin } from "./standins/talk";
-import { thingsStandIn } from "./standins/things";
 import type { System } from "./world";
 
 
@@ -29,7 +29,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> = {}): SystemSet => {
   const game = gameSystem({ ...setup, hook: talk.hook });
   const systems: System[] = [
     handsStandIn(), //                      src/hands
-    thingsStandIn(), //                     src/scenes/table
+    things, //                              src/scenes/table (real: every loose thing of the table)
     movesStandIn(), //                      src/hands (the move reader)
     game, //                                src/game (real)
     sal, //                                  src/scenes/sal (real)
@@ -40,5 +40,5 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> = {}): SystemSet => {
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
-  return { systems, talk, game, standIns: ["hands", "things", "moves"] };
+  return { systems, talk, game, standIns: ["hands", "moves"] };
 };

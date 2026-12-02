@@ -160,6 +160,13 @@ const makeStage = (): Api => {
 
 /** The start. Resolves with the frame interface once the first view can be drawn; rejects when no game may run here. */
 const start = async (): Promise<Api> => {
+  // Where the game cannot be drawn nothing of the sound is made: the page says so and stops (kit/02).
+  const probe = document.createElement("canvas").getContext("webgl2");
+  if (!probe) {
+    showNoWebgl();
+    throw new Error("no-webgl2");
+  }
+  probe.getExtension("WEBGL_lose_context")?.loseContext();
   if (mode === "capture") {
     // A capture plays no sound and makes no audio context; it reads the list so a line lasts what it lasts in live play.
     await sound.prepareList();

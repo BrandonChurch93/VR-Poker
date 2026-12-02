@@ -1,5 +1,5 @@
 // The engine, the takes, the storage and the address (kit/05-ARCHITECTURE.md). Every test steps ticks itself.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
 import { readAddress, nearestName, readCards, type Known } from "../src/core/address";
@@ -13,12 +13,13 @@ import { firstNightMemory, writeMemory } from "../src/talk";
 import { nightHook } from "../src/talk/hook";
 
 const text = (v: unknown) => JSON.stringify(v);
-/** What a man's eyes write of his slice: where he looks, and the places that follow his head. */
-const LOOKS = ["lookAt", "lookPoint", "lookFromPoint", "lookSince", "lookUntil", "lookVariant", "head", "mouth", "handL", "handR"];
 /** A test that steps a whole night, or to a late preset, only counts ticks and waits on nothing. With the real
  *  men, room, sound and ui in the list that is several seconds of stepping (MEASURED 7 to 12 s beside the other
  *  test files on the shared machine, Dec 2, 2026), so these get their own limit, well clear of it. */
 const LONG = 180_000;
+// With the real table in the list as well, a test that steps a few thousand ticks three times over passed
+// 5 s (MEASURED 5.5 s in the whole run): every test of this file gets the limit, none of them waits.
+vi.setConfig({ testTimeout: LONG });
 const night = (seed: number, autoplay = true) => {
   const set = makeSystems();
   return { set, engine: createEngine({ seed, mode: "capture", preset: "night.first", config, systems: set.systems, autoplay }) };
@@ -80,7 +81,9 @@ describe("the engine", () => {
     // The player's own moves came through the move reader's list, not from inside the game.
     expect(world.sound.events.length).toBeGreaterThan(0);
     expect(world.talk.said).toBeGreaterThan(0);
-    expect(world.things.list.some((t) => t.id === "pot")).toBe(true);
+    // The table laid its things out: the cards of the deck are there, and the hand's pot was pushed to its winner.
+    expect(world.things.list.filter((t) => t.kind === "card").length).toBeGreaterThanOrEqual(52);
+    expect(seen).toContain("pot_pushed");
   });
 
   it("plays a hand from moves a script names by tick, with no made-up player", () => {
@@ -100,16 +103,8 @@ describe("the engine", () => {
     expect(again.autoplay).toBe(false);
     again.engine.step(ended);
     // A night told by named moves has no move reading: world.hands.reading stays empty, because nothing was
-    // read off a hand. The men look at the player while a move is being read (src/scenes/sal/puppet/system.ts),
-    // so in such a night a man's eyes may be elsewhere. Where each man looks, and the places of his head, mouth
-    // and hands that follow his eyes, are left out here. Everything else of each man (what he does, until when,
-    // his temper, his tells, his line) and every other slice of the world must be the same to the byte.
-    const strip = (w: typeof again.engine.world) =>
-      text({
-        ...w,
-        hands: { ...w.hands, autoplay: false, reading: [] },
-        men: Object.fromEntries(Object.entries(w.men).map(([name, man]) => [name, Object.fromEntries(Object.entries(man).filter(([key]) => !LOOKS.includes(key)))])),
-      });
+    // read off a hand. Everything else of the world, every slice of every man with it, is the same to the byte.
+    const strip = (w: typeof again.engine.world) => text({ ...w, hands: { ...w.hands, autoplay: false, reading: [] } });
     expect(strip(again.engine.world)).toBe(strip(first.engine.world));
     // The game itself is the same, happening for happening.
     expect(text(again.set.game.night()!.events)).toBe(text(first.set.game.night()!.events));
