@@ -16,6 +16,7 @@
     "clock": "node tools/clock.mjs",
     "caps": "node tools/caps.mjs",
     "look": "node tools/look.mjs",
+    "sal:body": "bash pipeline/blender/sal/make_body.sh",
     "still": "node tools/still.mjs",
     "sheet": "node tools/sheet.mjs",
     "take": "node tools/take.mjs",

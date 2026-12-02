@@ -1,0 +1,47 @@
+#!/bin/bash
+# Sal's body, everything from text, with one command (from the repo's root):
+#
+#   bash pipeline/blender/sal/make_body.sh            everything: both levels, stills, action strips, sheets
+#   bash pipeline/blender/sal/make_body.sh quick      the two files and the checks only, no pictures (about 20 s)
+#
+# Reads config/showcase.json, pipeline/blender/sal/body.json, actions.json, and (read only) sal.json and the head's
+# file. Writes out/work/sal/ (git-ignored). Needs Blender: bash pipeline/blender/install.sh
+# Needs copies of the approved pictures for the sheets; they are made here, the originals are only read.
+set -euo pipefail
+cd "$(dirname "$0")/../../.."
+BL=.tools/blender/blender
+HERE=pipeline/blender/sal
+OUT=out/work/sal
+HEAD=out/work/look/ict_facekit
+MODE="${1:-all}"
+run() { "$BL" --background --factory-startup --python "$HERE/build_body.py" -- config/showcase.json "$HERE/body.json" "$OUT" "$@" 2>&1 | grep -E "RECORD|Error|Traceback|  File|CARDS" || true; }
+
+mkdir -p "$OUT/ref"
+# the head (the head builder's script): built only when its file is missing; the body measures it, never changes it
+if [ ! -f "$HEAD/sal-head.film.glb" ]; then
+  "$BL" --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit "$HEAD" --export | tail -2
+fi
+# copies of the approved pictures (never the originals)
+python3 - <<'PY'
+import json, os, shutil
+c = json.load(open('config/showcase.json'))
+for k in ('P1', 'L', 'V1', 'T', 'F1'):
+    src = c['keys'][k]['file']
+    dst = f'out/work/sal/ref/{k}.png'
+    if os.path.exists(src) and not os.path.exists(dst):
+        shutil.copyfile(src, dst)
+PY
+if [ "$MODE" = quick ]; then
+  run --pose=seated --level=film --export --actions=$HERE/actions.json
+  run --pose=seated --level=rough --export --actions=$HERE/actions.json
+  exit 0
+fi
+run --pose=standing --level=film --stills
+run --pose=seated --level=film --export --stills --strips --samples=12 --actions=$HERE/actions.json
+run --pose=seated --level=rough --export --actions=$HERE/actions.json
+run --pose=seated --level=film --stills --hipAboveSeat=0.023 --actions=$HERE/actions.json
+python3 $HERE/outline.py $OUT | head -8
+python3 $HERE/eyes_v1.py $OUT > /dev/null
+python3 $HERE/make_sheets.py $OUT body
+python3 $HERE/make_sheets.py $OUT actions
+ls -la $OUT/*.glb $OUT/sheets
