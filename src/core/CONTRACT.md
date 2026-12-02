@@ -1,0 +1,134 @@
+# The contract of the engine
+
+Written by `rules_builder` for Phase 2, Dec 2, 2026 MT. The types are in `src/core/world.ts`; this file says what they mean. If the two disagree, the types win and this file is the fault. Change either only through the lead.
+
+One rule over all of it: **the state changes only at a tick, from the seed and that tick's inputs** (`kit/05-ARCHITECTURE.md`). No system reads a wall clock, `Math.random`, storage or the network. A system gets the world, the inputs, the tick and `ctx`, and nothing else.
+
+## A. The world
+
+`World` is plain data only: numbers, strings, booleans, null, arrays, plain objects. No class, `Map`, `Set`, function or three.js object. `JSON.stringify(world)` must hold all of it, because a take writes it down and `state()` returns it. Anything a system keeps outside the world (a mesh, a cache) must be rebuildable from the world alone.
+
+`world.tick` is the tick the state is at. `world.seed`, `world.mode`, `world.preset` are set by the engine.
+
+| Slice | Owner folder (the only writer) | Holds |
+| --- | --- | --- |
+| `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
+| `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
+| `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses` |
+| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells` |
+| `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |
+| `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
+| `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
+| `world.ui` | `src/ui` | `captionsOn`, `captions`, `helpOpen`, `handName`, `watchUp`, `screen` |
+| `world.shop` | `src/shop` (Phase 6) | `cardOpen`, `bought` |
+
+Lists marked "this tick" (`game.happenings`, `hands.moves`, `hands.presses`, `talk.started`) are emptied by their owner at the start of its own step, then filled. Because of the fixed order below, every later system sees them the same tick; an earlier system sees them the next tick.
+
+Space: metres, room space. Origin on the floor under the centre of the table, y up. The player sits at +z looking toward -z; Sal at -z, Vince at -x (the player's left), Donnie at +x. The felt is at y = `seat.tableHeightM`. Rotations are `[x, y, z, w]`.
+
+Need a field your slice does not have? Add it to your slice's type in `world.ts` in your own branch (additive only, filled in `emptyWorld`) and say so in your report. Never add to another owner's slice.
+
+## B. The inputs of one tick
+
+`Inputs`: `tick`, `head` (pose of the eyes), `hands.left` and `hands.right`, `presses`.
+
+`HandInput`: `tracked`; `wrist` (pose); `pinch` 0 to 1; `curl` of five fingers 0 to 1, thumb first; `joints` (25 WebXR joints, 7 numbers each, or null); `holds`.
+
+- Tracked hands fill `joints` and also `pinch` and `curl`. Controllers, the mouse and scripts leave `joints` null: trigger or mouse button is `pinch`, squeeze curls the last three fingers.
+- `holds` is what the source says the hand holds: left out = the hands system decides from the pose and reach (tracked, mouse, controller); a thing id = the hand holds that thing in its authored grip (scripted hands); null = let go now.
+- `presses` are names (`watch.leave`, `watch.help`, `shop.buy:<item>`) for a script that presses without a finger path. Live sources leave it empty.
+
+Every source implements `InputSource.at(tick, world)`. The engine calls it once a tick, before any system steps. The same shape goes into a take. `stillInputs(tick, config)` is the head and hands at rest.
+
+## C. A system
+
+```ts
+interface System {
+  name: string;          // unique; also the first word of its random streams
+  slot: SystemSlot;      // where it steps
+  init(world, ctx): void;                 // fill your slice of a fresh world, once a night
+  step(world, inputs, tick, ctx): void;   // from the state at `tick` to the state at `tick + 1`
+  build?(stage, ctx): void | Promise<void>;  // browser only: make your meshes under stage.root
+  draw?(world, frameInfo): void;             // browser only: pose your meshes from the world alone
+}
+```
+
+The order every tick, fixed: **inputs, hands, things, moves, game, men, room, talk, sound, ui** (`SYSTEM_ORDER`). `moves` is the move reader of `src/hands`; `sound` is the sound events. Several systems may share a slot (the three men: sal, vince, donnie, in that order). The engine sets `world.tick = tick + 1` after the last system.
+
+`ctx` is `{ config, random, clock }` and nothing else. `ctx.random.stream("<your system name>.<anything>")` is yours; never take another system's stream. `ctx.clock` holds the numbers (`tickHz` and the rest); seconds become ticks with `Math.round(seconds * ctx.clock.tickHz)`, at least 1.
+
+`step` never draws and `draw` never changes the world. `draw(world, frameInfo)` must give the same picture for the same world and frame info whatever was drawn before it: a take is drawn one frame alone, in any order. `frameInfo`: `tick`, `shutter` (0 to 1 inside the open shutter), `next` (the world a tick later, to place moving things inside the shutter; the men do not blur and pose by `puppetStep`), `frame`, `seed`, `tier`, `diagnostic`, `captions`.
+
+`init` and `step` must run in Node with no browser (the tests and the takes do). Import three.js only inside `build` and `draw` code paths, or in a file only they import.
+
+## D. How a move reaches the game
+
+The move reader (slot `moves`, in `src/hands`) hands the game a `PlayerInput` of `src/game/game.ts`, by pushing it onto `world.hands.moves` on the tick it commits. The game (slot `game`) takes every entry of `world.hands.moves` that same tick, in order, and calls `game.player(input)`. The reader never asks whether it is the player's turn or whether the move is legal: it reports what the hands did; the game counts or refuses it and says so as a happening (`move`, `move_refused`, `stacks_returned`, ...), which the table and the men answer.
+
+When: a move commits when the hand has let go and **nothing about it has changed for `game.commitSeconds`** (1.2 s; in ticks `Math.round(1.2 * tickHz)`). While waiting it sits in `world.hands.reading` with its `commitTick`; any change (another stack crosses the line, a stack is pulled back, a card is added) updates the entry's `input` and pushes `commitTick` forward again. A thing picked back up before the commit removes it from the move.
+
+| `PlayerInput` | The reader gives it when |
+| --- | --- |
+| `{ do: "push_stacks", stacks }` | Stacks of the player's lie past the line, let go, unchanged for the commit time. `stacks` is the count past the line that were not there at his last committed move (a roll counts as `rollValue / stackValue` stacks). This is the ante, a bet, a call, a raise, all in |
+| `{ do: "knock" }` | Knuckles or fingertips of an empty hand strike the felt or rail on his side. Commits on the tick of the strike: a knock has nothing to let go of |
+| `{ do: "cards_past_line", cards }` | Cards of his lie face down past the line, let go, unchanged for the commit time. `cards` is their places 0 to 4 in his hand as dealt (`world.game.view.player.cards` order). The game reads it as a fold in a betting round and a swap at the draw |
+| `{ do: "show" }` | His cards lie face up on the felt, or the fan is turned to face the men, for the commit time |
+| `{ do: "stake_keys" }` | The car keys lie past the line, let go, for the commit time |
+| `{ do: "leave" }` | The press `watch.leave` |
+| `{ do: "show_cards_to", men }` | The faces of his held cards are turned to these men for longer than `game.cardsSeenSeconds`; given once each time it starts |
+
+After a refusal or a `stacks_returned` happening the table system slides the things back; the reader then forgets them. The game never moves for the player: with nothing in `world.hands.moves` it waits, and the nudges come due by themselves.
+
+Things the player does that are not a move of the hand (a drink, the lighter, a thing bought) reach the game and the talk as the names of `script/shop_events.json` and `script/moments.json`: the system that sees it pushes `{ name, man }` onto `world.things.done` (added in Phase 4 to 6; not in the Phase 2 world).
+
+## E. The sound event log
+
+`events()` of the frame interface returns `world.sound.events`: every row of the night or take, in tick order. A row (`SoundEvent`):
+
+| Field | Meaning |
+| --- | --- |
+| `tick` | when it starts or takes effect |
+| `action` | `play`, `stop` (ends the playing sound with the same `key`), `set` (new gain or place for the same `key`) |
+| `id` | a sound id of `sound/sounds.json` (or one of its music pieces), or a line id of `script/lines.json` |
+| `kind` | `sound`, `line`, `music` |
+| `at` | the point it sounds from, room space, at that tick; null for a bed with no place |
+| `source` | a named source that may move: `Sal.mouth`, `Vince.mouth`, `Donnie.mouth`, `radio`, `thing:<id>`, `hand:left`, `hand:right`, `room`; or null |
+| `gain` | 0 to 1, before the levels of `config.mix` |
+| `take` | which kept take of the file, from 0, picked by the seed by whoever adds the row |
+| `rate` | playing speed, 1 as recorded |
+| `loop` | loops until a `stop` with its `key` |
+| `key` | names one playing sound for a later `stop` or `set`; null for a one-shot |
+| `offsetTicks`, `fadeTicks` | where in the file it starts; the fade in or out |
+
+Add a row only with `addSound(world, { id, ... })`; left-out fields get the plain values (play, sound, no place, gain 1, take 0, rate 1). A line that is cut off is a `stop` row with the line's `key` (`line:<speaker>`). Sound never changes a pixel or a decision: no system reads the log to decide anything.
+
+## F. Parts and stand-ins
+
+`parts/PARTS.json` is `{ note, made, rows }`. A row:
+
+```json
+{ "id": "sal.action.push-a-bet", "unit": "sal", "group": "action", "what": "Sal: push a bet",
+  "from": "config acting.frequentActions", "state": "stand-in",
+  "files": [], "standInHash": "<sha256>", "history": [{ "state": "stand-in", "at": "Dec 2, 2026, 1:05 AM MT", "by": "rules_builder" }] }
+```
+
+- `unit` is a key of `config.units`, or `code`, `sound`.
+- `state` is `stand-in`, `built` or `fallback`. `files` are the files that make the part as it stands, repo paths. `standInHash` is the sha256 over those files (each as its path, a newline, its bytes; sorted by path) taken while the part was a stand-in; with no file yet it is the hash of nothing.
+- Nothing is ever removed: `node parts/make-parts.mjs` makes the list again from `script/`, `sound/sounds.json`, `config` (`hands`, `shop`, `acting`, `units`), `kit/13-SHOP.md` and `kit/14-FACES.md`, keeps every row already there with its state, files and history, and only adds. `--check` fails if the file is not what the sources give.
+- Changing a row's state: edit `state` and `files`, add a `history` entry (`state`, `at` in MT, `by`, `commit`, `note`); never touch `standInHash` once the state is not `stand-in`. While it is still `stand-in`, `node parts/make-parts.mjs --rehash` brings `standInHash` up to date with `files`.
+
+A stand-in flags itself in code with the part's id as a plain string, exactly one of:
+
+```ts
+import { standIn } from "../../core/parts";
+standIn("sal.action.push-a-bet");          // a code path standing in for a part that is not a shape
+stage.standIn("sal.body", mesh);           // a shape, in build(): marks it and everything under it
+```
+
+Stand-in shapes are plain and unlit (`MeshBasicMaterial`), in any flat colour. The `standins` diagnostic view paints every marked object in `STAND_IN_COLOUR` and everything else black; `info().standIns` lists the flagged ids. `npm run parts` passes a part only when its state is not `stand-in`, its files' hash differs from `standInHash`, and no `standIn("<id>"` or `.standIn("<id>"` call with its id is left in `src/`. A relabel never passes.
+
+## G. Registering a folder, and starting the game
+
+- A scene or system folder exports its system from its `index.ts`: `export const system: System` (or `export const systems: System[]` for more than one). It registers nothing itself. The one list is `src/core/systems.ts`, kept by the lead: it imports each folder's `system` and gives the engine the array; the engine sorts by slot. Until a folder is merged, `src/core/standins/` holds a small marked stand-in system for its slot, behind the same interface.
+- `src/ui/index.ts` exports `mountPage(page: Page): void`. `src/main.ts` calls it once with the `Page` of `world.ts`: `mode`, `ready`, `canHeadset()`, `sitDown({ headset })`, `standUp()`, `world()`. "Sit down" on the page calls `page.sitDown(...)` from the press itself; it draws the night's seed (the one outside draw, unless the address names a seed), reads the memory of earlier nights, starts the night at tick 0 and the loop, and resolves with `{ seed, nightNumber }`.
+- The frame interface is `window.vrPoker` (`src/capture/api.ts`): `ready`, `info`, `setFormat`, `setTier`, `setDiagnostic`, `setCaptions`, `loadTake`, `frame`, `still`, `setCamera`, `step`, `state`, `events`, `hands`. `state()` is the `World`. `hands(script)` takes scripted `Inputs` by tick.
