@@ -157,7 +157,9 @@ room (19) are next after that.
 
 The whole vitest, alone (MEASURED), on the tree that is pushed (join 28 merged, f1a71aa8, with B114's new
 test file), 9:13 to 9:20 AM MT: 125 test files passed and 2 skipped (127); 1,393 tests passed and 14
-skipped (1,407); none failed; 404 s. After it only this file changed. Before join 28, at 579b2dd0 (8:51
+skipped (1,407); none failed; 404 s. After it: this file, and a merge of main that brings the kit's
+records and one line of addendum 011 (2d3cd43a; no line of `src/`, `tests/` or `tools/`). The ten files
+and B114's file were run after that merge, 9:24 to 9:28 AM MT: 98 tests passed, none failed, 219 s. Before join 28, at 579b2dd0 (8:51
 to 8:58 AM MT): 111 files passed and 2 skipped (113); 1,263 tests passed and 14 skipped (1,277); none
 failed; 383 s.
 
