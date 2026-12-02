@@ -50,8 +50,8 @@ REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
 SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
 CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
-        "gums": (0.55, 0.25, 0.25), "tongue": (0.62, 0.3, 0.3), "teeth_upper": (0.86, 0.82, 0.70),
-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.10, 0.06, 0.04),
+        "gums": (0.55, 0.25, 0.25), "tongue": (0.40, 0.15, 0.15), "teeth_upper": (0.86, 0.82, 0.70),
+        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.10, 0.06, 0.04), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
 
 
@@ -395,7 +395,7 @@ def builder_teeth(H, spec):
             c, w = (pos(a0) + pos(a1)) / 2, np.linalg.norm(pos(a1) - pos(a0))
             tan = (pos(a1) - pos(a0)) / w
             nor = np.array([tan[1], -tan[0], 0.0])
-            h = spec["heightM"] * (1.0 if abs((a0 + a1) / 2) < 0.5 else 0.85)
+            h = spec["heightM"] * (1.0 if abs((a0 + a1) / 2) < 0.5 else spec.get("sideHeightShare", 0.85))
             c[2] = edge + (h / 2 if up else -h / 2)
             base = len(V)
             pts = [(0, 0, -1.0)] + [(math.cos(ph) * math.cos(lm), math.cos(ph) * math.sin(lm), math.sin(ph))
@@ -639,20 +639,25 @@ def build_objects(H, names, one_material=False, extra=None):
         kb = head.shape_key_add(name=k, from_mix=False)
         kb.data.foreach_set("co", (H["verts"] + d).ravel())
     objs = {"head": head}
-    em = [clay("clay_eye", CLAY["eye"], rough=0.35), clay("clay_iris", CLAY["iris"], rough=0.3)]
+    # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
+    # the rings are set where the colours change, so the edge of the iris is a true circle
+    er = MANCFG.get("eyeRoughness", 0.35)
+    em = [clay("clay_eye", CLAY["eye"], rough=er), clay("clay_iris", CLAY["iris"], rough=er), clay("clay_pupil", CLAY["pupil"], rough=er)]
+    ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
+    pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
+    rings = ([pa * 0.5, pa] if pa > 0 else []) + [pa + (ia - pa) * f for f in ((0.5, 1.0) if pa > 0 else (0.34, 0.67, 1.0))]
+    rings = [0.0] + rings + [ia + (math.pi - ia) * (i + 1) / 11 for i in range(11)]
     for side, e in H["eyes"].items():
         V, P, M = [], [], []
-        rows, cols = 14, 20
-        iris_rows = max(1, round(MANCFG.get("irisHalfAngleDeg", 26) / (180 / rows)))
-        for i in range(rows + 1):
-            th = math.pi * i / rows            # pole on -Y: the way he looks
+        rows, cols = len(rings) - 1, 24
+        for th in rings:                       # pole on -Y: the way he looks
             for j in range(cols):
                 ph = 2 * math.pi * j / cols
                 V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
         for i in range(rows):
             for j in range(cols):
                 P.append((i * cols + j, i * cols + (j + 1) % cols, (i + 1) * cols + (j + 1) % cols, (i + 1) * cols + j))
-                M.append(1 if i < iris_rows else 0)
+                M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
         ob = new_object("eyeball_" + side, V, P, None, em, M)
         ob.location = e["c"]
         ob.parent = head
