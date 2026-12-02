@@ -53,7 +53,9 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 - Music (`kind: "music"`) of the radio is one piece at a time. Its row is the room's (key
   `radio.music`) where the room writes it, and this folder's (key `radio`) where it does not; either
   way `offsetTicks` is how far into the file the radio is. `bed.radio_static` (key
-  `bed.radio_static`) runs under it and through the gaps.
+  `bed.radio_static`) sounds only in the gap between two pieces, never under a piece (the manager's
+  call M57): a `play` row with a fade on the tick the piece ends, a `stop` row with a fade that ends
+  on the tick the next piece starts.
 - A `source` of `thing:<id>`, `hand:left` or `hand:right` moves: `at` is where it was on the row's
   tick, and the live player follows it after that (`placeOf`). The player's head is not in the log:
   a mix that places sounds reads the head from the world of each tick.
@@ -88,7 +90,20 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   span (`radioGapSeconds()`), never a number of its own.
 - A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
   "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
-- `bed.radio_static` runs under the music and through the gaps.
+- `bed.radio_static` does not sound while a piece plays (the manager's call M57, kit/addenda/012,
+  section 3.3). It sounds only in the gap between two pieces (`timing.radio.gapSeconds` of the room):
+  up as the piece ends, gone on the tick the next piece starts (`world.room.radioQueue.nextAt`), both
+  fades config `mix.radioStaticFadeSeconds` (0.3 s). None before the night's first piece, none when no
+  next piece is due, none while music that is not the radio's plays (Donnie's tape). Its level is its
+  trim of config `mix.trimDb` (-6 dB). `TUNING.radioStaticAfterSeconds` is gone: nothing holds the
+  static on after the last piece. `tape.hiss` is not changed.
+- THE TRIMS (the manager's calls M57 and M58): config `mix.trimDb` holds decibels by a sound's id
+  (`bed.room_tone` -6, `bed.fan_motor` -3, `bed.neon` -3, `bed.street` -3, `bed.radio_static` -6,
+  `fan.tick` -3). `trimDbOf` and `trimGainOf` of `levels.ts` read it. `system.ts` (the beds, the
+  static, the neon's level by the lamp) and `sounding` of `log.ts` (the fan's tick, and any id the
+  config names) write the trim into the row's `gain`. The page's player and the offline mixer both
+  play a row at its gain, so both play the same number with no line of their own
+  (tests/livesound.trim.test.ts). The neon still rises with the lamp off, from its trimmed level.
 - Music is never in the first load: the list marks it `firstLoad: false`, and the loader starts no
   such item while any of the button's share is still to come.
 
@@ -152,7 +167,8 @@ The room (src/scenes/room) may write some rows itself: the fan's tick, the neon'
 the chain, the radio's piece. Each is in the log once whoever writes it: where the tick already holds
 the room's row, `system.ts` adds none; where the room writes none, `system.ts` writes it on the same
 tick from the same place (tests/livesound.engine.test.ts, "beside the real room"). The beds and the
-static under the radio are always this folder's.
+static of the radio's gap are always this folder's. A row the room writes itself (only a build with
+no sound system asks it to) holds no trim of `mix.trimDb`.
 
 ## The room (the manager's call M36, addendum 010; decisions B73, B84)
 
