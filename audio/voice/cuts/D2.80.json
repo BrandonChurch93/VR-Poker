@@ -1,0 +1,159 @@
+{
+ "id": "D2.80",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] I had fifty on that horse.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 33.805,
+  "end": 35.515
+ },
+ "seconds": 1.71,
+ "words": {
+  "start": 0.038,
+  "end": 1.645
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.018,
+   "end": 0.038
+  },
+  {
+   "c": "I",
+   "start": 0.038,
+   "end": 0.078
+  },
+  {
+   "c": " ",
+   "start": 0.078,
+   "end": 0.118
+  },
+  {
+   "c": "h",
+   "start": 0.118,
+   "end": 0.198
+  },
+  {
+   "c": "a",
+   "start": 0.198,
+   "end": 0.278
+  },
+  {
+   "c": "d",
+   "start": 0.278,
+   "end": 0.358
+  },
+  {
+   "c": " ",
+   "start": 0.358,
+   "end": 0.438
+  },
+  {
+   "c": "f",
+   "start": 0.438,
+   "end": 0.598
+  },
+  {
+   "c": "i",
+   "start": 0.598,
+   "end": 0.638
+  },
+  {
+   "c": "f",
+   "start": 0.638,
+   "end": 0.678
+  },
+  {
+   "c": "t",
+   "start": 0.678,
+   "end": 0.718
+  },
+  {
+   "c": "y",
+   "start": 0.718,
+   "end": 0.758
+  },
+  {
+   "c": " ",
+   "start": 0.758,
+   "end": 0.838
+  },
+  {
+   "c": "o",
+   "start": 0.838,
+   "end": 0.918
+  },
+  {
+   "c": "n",
+   "start": 0.918,
+   "end": 0.998
+  },
+  {
+   "c": " ",
+   "start": 0.998,
+   "end": 1.078
+  },
+  {
+   "c": "t",
+   "start": 1.078,
+   "end": 1.098
+  },
+  {
+   "c": "h",
+   "start": 1.098,
+   "end": 1.118
+  },
+  {
+   "c": "a",
+   "start": 1.118,
+   "end": 1.138
+  },
+  {
+   "c": "t",
+   "start": 1.138,
+   "end": 1.158
+  },
+  {
+   "c": " ",
+   "start": 1.158,
+   "end": 1.238
+  },
+  {
+   "c": "h",
+   "start": 1.238,
+   "end": 1.318
+  },
+  {
+   "c": "o",
+   "start": 1.318,
+   "end": 1.398
+  },
+  {
+   "c": "r",
+   "start": 1.398,
+   "end": 1.478
+  },
+  {
+   "c": "s",
+   "start": 1.478,
+   "end": 1.558
+  },
+  {
+   "c": "e",
+   "start": 1.558,
+   "end": 1.638
+  },
+  {
+   "c": ".",
+   "start": 1.638,
+   "end": 1.645
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

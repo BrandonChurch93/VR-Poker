@@ -1,0 +1,314 @@
+{
+ "id": "D2.72",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[talks over him, smaller each time] Fastest horse you ever saw — in the morning, in practice.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 7.625,
+  "end": 11.32
+ },
+ "seconds": 3.695,
+ "words": {
+  "start": 0.055,
+  "end": 3.895
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.051,
+   "end": 0.055
+  },
+  {
+   "c": "F",
+   "start": 0.055,
+   "end": 0.135
+  },
+  {
+   "c": "a",
+   "start": 0.135,
+   "end": 0.215
+  },
+  {
+   "c": "s",
+   "start": 0.215,
+   "end": 0.295
+  },
+  {
+   "c": "t",
+   "start": 0.295,
+   "end": 0.375
+  },
+  {
+   "c": "e",
+   "start": 0.375,
+   "end": 0.428
+  },
+  {
+   "c": "s",
+   "start": 0.428,
+   "end": 0.482
+  },
+  {
+   "c": "t",
+   "start": 0.482,
+   "end": 0.535
+  },
+  {
+   "c": " ",
+   "start": 0.535,
+   "end": 0.615
+  },
+  {
+   "c": "h",
+   "start": 0.615,
+   "end": 0.663
+  },
+  {
+   "c": "o",
+   "start": 0.663,
+   "end": 0.711
+  },
+  {
+   "c": "r",
+   "start": 0.711,
+   "end": 0.759
+  },
+  {
+   "c": "s",
+   "start": 0.759,
+   "end": 0.807
+  },
+  {
+   "c": "e",
+   "start": 0.807,
+   "end": 0.855
+  },
+  {
+   "c": " ",
+   "start": 0.855,
+   "end": 0.895
+  },
+  {
+   "c": "y",
+   "start": 0.895,
+   "end": 0.908
+  },
+  {
+   "c": "o",
+   "start": 0.908,
+   "end": 0.922
+  },
+  {
+   "c": "u",
+   "start": 0.922,
+   "end": 0.935
+  },
+  {
+   "c": " ",
+   "start": 0.935,
+   "end": 1.055
+  },
+  {
+   "c": "e",
+   "start": 1.055,
+   "end": 1.085
+  },
+  {
+   "c": "v",
+   "start": 1.085,
+   "end": 1.115
+  },
+  {
+   "c": "e",
+   "start": 1.115,
+   "end": 1.145
+  },
+  {
+   "c": "r",
+   "start": 1.145,
+   "end": 1.175
+  },
+  {
+   "c": " ",
+   "start": 1.175,
+   "end": 1.255
+  },
+  {
+   "c": "s",
+   "start": 1.255,
+   "end": 1.335
+  },
+  {
+   "c": "a",
+   "start": 1.335,
+   "end": 1.455
+  },
+  {
+   "c": "w",
+   "start": 1.455,
+   "end": 1.575
+  },
+  {
+   "c": " ",
+   "start": 1.575,
+   "end": 1.895
+  },
+  {
+   "c": "—",
+   "start": 1.895,
+   "end": 1.935
+  },
+  {
+   "c": " ",
+   "start": 1.935,
+   "end": 1.975
+  },
+  {
+   "c": "i",
+   "start": 1.975,
+   "end": 2.015
+  },
+  {
+   "c": "n",
+   "start": 2.015,
+   "end": 2.055
+  },
+  {
+   "c": " ",
+   "start": 2.055,
+   "end": 2.095
+  },
+  {
+   "c": "t",
+   "start": 2.095,
+   "end": 2.108
+  },
+  {
+   "c": "h",
+   "start": 2.108,
+   "end": 2.122
+  },
+  {
+   "c": "e",
+   "start": 2.122,
+   "end": 2.135
+  },
+  {
+   "c": " ",
+   "start": 2.135,
+   "end": 2.215
+  },
+  {
+   "c": "m",
+   "start": 2.215,
+   "end": 2.268
+  },
+  {
+   "c": "o",
+   "start": 2.268,
+   "end": 2.322
+  },
+  {
+   "c": "r",
+   "start": 2.322,
+   "end": 2.375
+  },
+  {
+   "c": "n",
+   "start": 2.375,
+   "end": 2.415
+  },
+  {
+   "c": "i",
+   "start": 2.415,
+   "end": 2.455
+  },
+  {
+   "c": "n",
+   "start": 2.455,
+   "end": 2.495
+  },
+  {
+   "c": "g",
+   "start": 2.495,
+   "end": 2.535
+  },
+  {
+   "c": ",",
+   "start": 2.535,
+   "end": 2.655
+  },
+  {
+   "c": " ",
+   "start": 2.655,
+   "end": 2.775
+  },
+  {
+   "c": "i",
+   "start": 2.775,
+   "end": 2.855
+  },
+  {
+   "c": "n",
+   "start": 2.855,
+   "end": 2.935
+  },
+  {
+   "c": " ",
+   "start": 2.935,
+   "end": 3.215
+  },
+  {
+   "c": "p",
+   "start": 3.215,
+   "end": 3.25
+  },
+  {
+   "c": "r",
+   "start": 3.25,
+   "end": 3.285
+  },
+  {
+   "c": "a",
+   "start": 3.285,
+   "end": 3.32
+  },
+  {
+   "c": "c",
+   "start": 3.32,
+   "end": 3.355
+  },
+  {
+   "c": "t",
+   "start": 3.355,
+   "end": 3.39
+  },
+  {
+   "c": "i",
+   "start": 3.39,
+   "end": 3.425
+  },
+  {
+   "c": "c",
+   "start": 3.425,
+   "end": 3.46
+  },
+  {
+   "c": "e",
+   "start": 3.46,
+   "end": 3.495
+  },
+  {
+   "c": ".",
+   "start": 3.495,
+   "end": 3.895
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

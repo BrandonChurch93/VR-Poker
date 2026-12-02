@@ -1,6 +1,7 @@
 // The caption placer (kit/05-ARCHITECTURE.md, Tests, "The page"; kit/11-TALK.md, section 6): over a
 // few thousand seeded cases a caption is never over a man's face or the player's cards, never outside
-// the view, and its letters are never smaller than captions.textHeightDegrees. The checks here do not
+// the view, and its letters are never smaller than captions.textHeightDegrees. The view is
+// THE VIEW THAT IS DRAWN (Decision B29: 70 degrees upright, 102.4 wide at 16:9). The checks here do not
 // use the placer's own arithmetic: the view is a three.js camera and "over" is a ray from the eyes.
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
@@ -10,7 +11,8 @@ import type { Quat, Vec3 } from "../src/core/world";
 import { LINES } from "../src/talk/data";
 import { captionParts } from "../src/talk/captions";
 import { captionSize } from "../src/ui/cards";
-import { placeCaption, seatView, stillGood, type Box, type PlacerInput, type Placement } from "../src/ui/placer";
+import { eyesFovDegrees, gameViews } from "../src/capture/views";
+import { capDegreesAtMiddle, eyesView, placeCaption, seatView, stillGood, stillInView, type Box, type PlacerInput, type Placement } from "../src/ui/placer";
 import { ui } from "../src/ui/tuning";
 
 const CASES = 4000;
@@ -120,9 +122,9 @@ const capDegreesMiddle = (input: PlacerInput, placed: Placement): number => {
 };
 
 describe("the caption placer", () => {
-  it(`over ${CASES} seeded cases: inside the view, never over a face or the cards, letters at least captions.textHeightDegrees high`, () => {
+  it(`over ${CASES} seeded cases: always a place, inside the view, never over a face or the cards unless forced, letters at least captions.textHeightDegrees high`, () => {
     const faults: string[] = [];
-    let none = 0;
+    let forced = 0;
     let atEdge = 0;
     let smallest = Infinity;
     let tallest = 0;
@@ -130,26 +132,34 @@ describe("the caption placer", () => {
       const input = makeCase(seed);
       const placed = placeCaption(input);
       if (!placed) {
-        none++;
+        faults.push(`seed ${seed}: no place`);
         continue;
       }
       if (placed.atEdge) atEdge++;
-      const wrong = fault(input, placed);
-      if (wrong) faults.push(`seed ${seed}: ${wrong}`);
+      if (placed.forced) {
+        // No free place: the one that covers least, still wholly in the view.
+        forced++;
+        if (!stillInView(input.view, placed)) faults.push(`seed ${seed}: a forced place outside the view`);
+      } else {
+        const wrong = fault(input, placed);
+        if (wrong) faults.push(`seed ${seed}: ${wrong}`);
+        if (!stillGood(input, placed)) faults.push(`seed ${seed}: the placer does not call its own place good`);
+      }
       const degrees = capDegreesSeen(input, placed);
+      const middle = capDegreesMiddle(input, placed);
       smallest = Math.min(smallest, degrees);
-      tallest = Math.max(tallest, capDegreesMiddle(input, placed));
+      tallest = Math.max(tallest, middle);
       if (degrees < config.captions.textHeightDegrees - 1e-6) faults.push(`seed ${seed}: letters ${degrees.toFixed(3)} degrees high`);
       if (Math.abs(placed.capDegrees - degrees) > 1e-6) faults.push(`seed ${seed}: says ${placed.capDegrees} degrees, is ${degrees}`);
-      if (!stillGood(input, placed)) faults.push(`seed ${seed}: the placer does not call its own place good`);
+      if (Math.abs(capDegreesAtMiddle(placed.distanceM, placed.capM) - middle) > 1e-6) faults.push(`seed ${seed}: the middle is ${middle} degrees, the placer says another`);
     }
-    console.log(`caption placer: ${CASES} cases, ${none} with no free place (${((100 * none) / CASES).toFixed(2)} percent), ${atEdge} at the edge of view, smallest letters ${smallest.toFixed(4)} degrees (a capital in a far corner of the card), tallest ${tallest.toFixed(4)} degrees (in the middle)`);
+    console.log(`caption placer: ${CASES} cases, ${forced} forced for want of a free place (${((100 * forced) / CASES).toFixed(2)} percent), ${atEdge} at the edge of view, smallest letters ${smallest.toFixed(4)} degrees (a capital in a far corner of the card), tallest ${tallest.toFixed(4)} degrees (in the middle)`);
     expect(faults).toEqual([]);
     expect(smallest).toBeGreaterThanOrEqual(config.captions.textHeightDegrees - 1e-6);
     // The card is no bigger than the far corner needs: the middle letters are within a tenth of the set height.
     expect(tallest).toBeLessThan(config.captions.textHeightDegrees * 1.1);
-    // No free place is rare: the caption is then not shown rather than laid over a face or the cards.
-    expect(none / CASES).toBeLessThan(0.05);
+    // No free place is rare.
+    expect(forced / CASES).toBeLessThan(0.05);
     expect(atEdge).toBeGreaterThan(0);
   }, 120000);
 
@@ -225,17 +235,69 @@ describe("the caption placer", () => {
     }
   });
 
-  it("gives no place, rather than a bad one, when the view has no free place", () => {
-    const eye: Vec3 = [0, 1.2, 0.9];
-    const wall: Box = { min: [-5, -5, -1], max: [5, 5, -0.9] };
-    const input: PlacerInput = { view: seatView(eye, [0, 0, 0, 1]), speaker: wall, faces: [wall], cards: null, ...captionSize(["Ante up."]) };
-    expect(placeCaption(input)).toBe(null);
+  it("a hung caption is held: hung captions.heldDegrees inside the edge of view, it keeps its place while the eyes turn less than that", () => {
+    const eye: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+    const box = (mid: Vec3): Box => ({ min: [mid[0] - 0.11, mid[1] - 0.11, mid[2] - 0.11], max: [mid[0] + 0.11, mid[1] + 0.11, mid[2] + 0.11] });
+    const faces = [box([0, 1.25, -0.9]), box([-0.9, 1.2, 0]), box([0.9, 1.2, 0])];
+    const turned = (yawDegrees: number) => {
+      const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, THREE.MathUtils.degToRad(yawDegrees), 0, "YXZ"));
+      return seatView(eye, [q.x, q.y, q.z, q.w]);
+    };
+    // The player looks hard right; Vince, on the left, is out of view: his caption hangs at the left edge.
+    const input: PlacerInput = { view: turned(-60), speaker: faces[1], faces, cards: null, ...captionSize(["Ante up."]) };
+    const placed = placeCaption(input);
+    expect(placed.atEdge).toBe(true);
+    expect(placed.forced).toBe(false);
+    expect(config.captions.heldDegrees).toBeGreaterThanOrEqual(4);
+    // Turning further right moves the caption toward the left edge and past it. Short of the held angle it stays.
+    for (const more of [1, 2, 3, config.captions.heldDegrees - 1.5]) expect(stillGood({ ...input, view: turned(-60 - more) }, placed), `${more} degrees more`).toBe(true);
+    expect(stillGood({ ...input, view: turned(-60 - config.captions.heldDegrees - 2) }, placed)).toBe(false);
+    // And hung again there, it is held again.
+    const again = placeCaption({ ...input, view: turned(-60 - config.captions.heldDegrees - 2) });
+    expect(stillGood({ ...input, view: turned(-60 - 2 * config.captions.heldDegrees) }, again)).toBe(true);
   });
 
-  it("the seat's view is formats.seatFovDegrees wide in the shape of the preview frame", () => {
+  it("always gives a place: with no free one, the place that covers least, marked forced and inside the view", () => {
+    const eye: Vec3 = [0, 1.2, 0.9];
+    // A face as big as a wall: no place is free.
+    const wall: Box = { min: [-5, -5, -1], max: [5, 5, -0.9] };
+    const view = seatView(eye, [0, 0, 0, 1]);
+    const input: PlacerInput = { view, speaker: wall, faces: [wall], cards: null, ...captionSize(["Ante up."]) };
+    const placed = placeCaption(input);
+    expect(placed.forced).toBe(true);
+    expect(stillInView(view, placed)).toBe(true);
+    expect(placeCaption(input)).toEqual(placed);
+    // The player's cards fill the middle and the low half of the view, and the speaker's face the top: the cards are covered before the face.
+    const box = (mid: Vec3, half: Vec3): Box => ({ min: [mid[0] - half[0], mid[1] - half[1], mid[2] - half[2]], max: [mid[0] + half[0], mid[1] + half[1], mid[2] + half[2]] });
+    const face = box([0, 2.2, -1], [4, 0.8, 0.05]);
+    const cards = box([0, 0.4, -1], [4, 1, 0.05]);
+    const tight: PlacerInput = { view, speaker: face, faces: [face], cards, ...captionSize(["You gonna bet, or you waiting for the", "cards to change?"]) };
+    const low = placeCaption(tight);
+    expect(low.forced).toBe(true);
+    expect(stillInView(view, low)).toBe(true);
+    expect(fault(tight, low)).toBe("over the cards");
+    // A free place, when there is one, is never called forced.
+    expect(placeCaption({ ...tight, cards: null }).forced).toBe(false);
+  });
+
+  it("the seat's view is the view that is drawn: eyesFovDegrees upright (formats.seatFovDegrees, Decision B29), as wide as the preview frame makes it", () => {
     const view = seatView([0, 1, 0], [0, 0, 0, 1]);
-    expect(view.fovXDegrees).toBe(config.formats.seatFovDegrees);
+    const aspect = config.formats.preview.width / config.formats.preview.height;
+    expect(view.fovYDegrees).toBe(eyesFovDegrees(config, aspect));
+    expect(view.fovYDegrees).toBe(config.formats.seatFovDegrees);
+    expect(view.fovXDegrees).toBeCloseTo(102.448, 3);
     const camera = cameraOf({ view } as PlacerInput);
-    expect(camera.aspect).toBeCloseTo(config.formats.preview.width / config.formats.preview.height, 9);
+    expect(camera.aspect).toBeCloseTo(aspect, 9);
+    expect(camera.fov).toBe(70);
+    // A head that is not turned looks the way of room.v1, as the capture's camera does; a turned head looks its own way.
+    const v1 = gameViews["room.v1"];
+    const straight = eyesView({ p: v1.from, q: [0, 0, 0, 1] });
+    const drawn = new THREE.PerspectiveCamera(70, aspect, 0.01, 100);
+    drawn.position.set(...v1.from);
+    drawn.lookAt(...v1.aim);
+    const same = new THREE.Quaternion(...straight.q).angleTo(drawn.quaternion);
+    expect(same).toBeLessThan(1e-6);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, 0.5, 0, "YXZ"));
+    expect(eyesView({ p: [0, 1.2, 0.9], q: [q.x, q.y, q.z, q.w] }).q).toEqual([q.x, q.y, q.z, q.w]);
   });
 });

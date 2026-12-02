@@ -1,0 +1,384 @@
+{
+ "id": "D2.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[earnest, explaining the obvious] Like if she pointed at the coast, that meant she was thinking about me.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 15.99,
+  "end": 19.405
+ },
+ "seconds": 3.415,
+ "words": {
+  "start": 0,
+  "end": 3.375
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.01,
+   "end": 0
+  },
+  {
+   "c": "L",
+   "start": 0,
+   "end": 0.002
+  },
+  {
+   "c": "i",
+   "start": 0.002,
+   "end": 0.005
+  },
+  {
+   "c": "k",
+   "start": 0.005,
+   "end": 0.008
+  },
+  {
+   "c": "e",
+   "start": 0.008,
+   "end": 0.01
+  },
+  {
+   "c": " ",
+   "start": 0.01,
+   "end": 0.05
+  },
+  {
+   "c": "i",
+   "start": 0.05,
+   "end": 0.07
+  },
+  {
+   "c": "f",
+   "start": 0.07,
+   "end": 0.09
+  },
+  {
+   "c": " ",
+   "start": 0.09,
+   "end": 0.17
+  },
+  {
+   "c": "s",
+   "start": 0.17,
+   "end": 0.223
+  },
+  {
+   "c": "h",
+   "start": 0.223,
+   "end": 0.277
+  },
+  {
+   "c": "e",
+   "start": 0.277,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.45
+  },
+  {
+   "c": "p",
+   "start": 0.45,
+   "end": 0.474
+  },
+  {
+   "c": "o",
+   "start": 0.474,
+   "end": 0.498
+  },
+  {
+   "c": "i",
+   "start": 0.498,
+   "end": 0.522
+  },
+  {
+   "c": "n",
+   "start": 0.522,
+   "end": 0.546
+  },
+  {
+   "c": "t",
+   "start": 0.546,
+   "end": 0.57
+  },
+  {
+   "c": "e",
+   "start": 0.57,
+   "end": 0.61
+  },
+  {
+   "c": "d",
+   "start": 0.61,
+   "end": 0.65
+  },
+  {
+   "c": " ",
+   "start": 0.65,
+   "end": 0.69
+  },
+  {
+   "c": "a",
+   "start": 0.69,
+   "end": 0.71
+  },
+  {
+   "c": "t",
+   "start": 0.71,
+   "end": 0.73
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "t",
+   "start": 0.81,
+   "end": 0.837
+  },
+  {
+   "c": "h",
+   "start": 0.837,
+   "end": 0.863
+  },
+  {
+   "c": "e",
+   "start": 0.863,
+   "end": 0.89
+  },
+  {
+   "c": " ",
+   "start": 0.89,
+   "end": 0.97
+  },
+  {
+   "c": "c",
+   "start": 0.97,
+   "end": 1.05
+  },
+  {
+   "c": "o",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "c": "a",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "c": "s",
+   "start": 1.21,
+   "end": 1.29
+  },
+  {
+   "c": "t",
+   "start": 1.29,
+   "end": 1.37
+  },
+  {
+   "c": ",",
+   "start": 1.37,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.61
+  },
+  {
+   "c": "t",
+   "start": 1.61,
+   "end": 1.65
+  },
+  {
+   "c": "h",
+   "start": 1.65,
+   "end": 1.69
+  },
+  {
+   "c": "a",
+   "start": 1.69,
+   "end": 1.73
+  },
+  {
+   "c": "t",
+   "start": 1.73,
+   "end": 1.77
+  },
+  {
+   "c": " ",
+   "start": 1.77,
+   "end": 1.81
+  },
+  {
+   "c": "m",
+   "start": 1.81,
+   "end": 1.83
+  },
+  {
+   "c": "e",
+   "start": 1.83,
+   "end": 1.85
+  },
+  {
+   "c": "a",
+   "start": 1.85,
+   "end": 1.877
+  },
+  {
+   "c": "n",
+   "start": 1.877,
+   "end": 1.903
+  },
+  {
+   "c": "t",
+   "start": 1.903,
+   "end": 1.93
+  },
+  {
+   "c": " ",
+   "start": 1.93,
+   "end": 2.01
+  },
+  {
+   "c": "s",
+   "start": 2.01,
+   "end": 2.037
+  },
+  {
+   "c": "h",
+   "start": 2.037,
+   "end": 2.063
+  },
+  {
+   "c": "e",
+   "start": 2.063,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.17
+  },
+  {
+   "c": "w",
+   "start": 2.17,
+   "end": 2.197
+  },
+  {
+   "c": "a",
+   "start": 2.197,
+   "end": 2.223
+  },
+  {
+   "c": "s",
+   "start": 2.223,
+   "end": 2.25
+  },
+  {
+   "c": " ",
+   "start": 2.25,
+   "end": 2.33
+  },
+  {
+   "c": "t",
+   "start": 2.33,
+   "end": 2.36
+  },
+  {
+   "c": "h",
+   "start": 2.36,
+   "end": 2.39
+  },
+  {
+   "c": "i",
+   "start": 2.39,
+   "end": 2.42
+  },
+  {
+   "c": "n",
+   "start": 2.42,
+   "end": 2.45
+  },
+  {
+   "c": "k",
+   "start": 2.45,
+   "end": 2.48
+  },
+  {
+   "c": "i",
+   "start": 2.48,
+   "end": 2.51
+  },
+  {
+   "c": "n",
+   "start": 2.51,
+   "end": 2.54
+  },
+  {
+   "c": "g",
+   "start": 2.54,
+   "end": 2.57
+  },
+  {
+   "c": " ",
+   "start": 2.57,
+   "end": 2.65
+  },
+  {
+   "c": "a",
+   "start": 2.65,
+   "end": 2.698
+  },
+  {
+   "c": "b",
+   "start": 2.698,
+   "end": 2.746
+  },
+  {
+   "c": "o",
+   "start": 2.746,
+   "end": 2.794
+  },
+  {
+   "c": "u",
+   "start": 2.794,
+   "end": 2.842
+  },
+  {
+   "c": "t",
+   "start": 2.842,
+   "end": 2.89
+  },
+  {
+   "c": " ",
+   "start": 2.89,
+   "end": 2.97
+  },
+  {
+   "c": "m",
+   "start": 2.97,
+   "end": 3.17
+  },
+  {
+   "c": "e",
+   "start": 3.17,
+   "end": 3.37
+  },
+  {
+   "c": ".",
+   "start": 3.37,
+   "end": 3.375
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

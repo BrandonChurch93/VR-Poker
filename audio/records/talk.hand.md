@@ -1,0 +1,144 @@
+# talk.hand: One hand at the table
+
+- Piece: `script/review_set.json`, `hand`: 23 rows (A1.02, A2.01, A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A6.66, A6.79, A7.01, A9.16, A7.09, A10.18, A10.41), 997 characters, voiced as one scene (`kit/11-TALK.md`, section 7)
+- Voices: Sal `KYrdQDcRTyzpYpK3dMOX` (Sal - VR Poker); Donnie `WnFy9dfFzwMz87nythQR` (Donnie - VR Poker); Vince `C9irrDLknTy8Zt3d9QPK` (Vince - VR Poker)
+
+## Take 1 (Dec 2, 2026, 1:36:24 AM MT)
+
+- Why this call: take 1 of 1
+- Tool: ElevenLabs Text to Dialogue with timestamps, `POST /v1/text-to-dialogue/with-timestamps`; settings: none sent (the service's own), output_format pcm_48000
+- Model: sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (Op7jwwZKdkc74Z5hAdQG, found by the request id) (MEASURED)
+- Text as sent, one input a row:
+  - A1.02 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, brisk] Ante up, gentlemen."
+  - A2.01 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[easy, routine, thrown away] Five-card draw, nothing wild."
+  - A6.27 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[excited, sure of it] I'm betting, I got a feeling!"
+  - A3.07 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[plain, a prompt] Ten to you."
+  - A6.38 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, a little curious] I'll pay to look."
+  - A6.48 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[firm, lordly] Raise, it's my table."
+  - A6.43 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[helpless, cheerful] Call, I can't help it."
+  - A6.34 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, even] Call."
+  - A5.01 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, brisk] Cards, how many?"
+  - A5.16 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[dithering out loud] Gimme three — no, two... three."
+  - A5.27 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, plain] Two for the new guy."
+  - A5.07 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, no hurry] One."
+  - A5.20 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, plain] Dealer takes one."
+  - A5.33 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, brisk] Bets are twenty now."
+  - A6.11 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[sly, then panicked] Check, I'm setting a trap — forget I said that."
+  - A6.22 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, a quiet dare] Let's find out."
+  - A6.66 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[disgusted, under his breath] [groans] Damn, fold."
+  - A6.79 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[whining, blaming the cards] [groans] Aw, come on — out."
+  - A7.01 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[a dealer's call, expectant] Show 'em."
+  - A9.16 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, mock innocent] Two pair. Is that good?"
+  - A7.09 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[tired, sour] [sighs] Vince, again."
+  - A10.18 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[dry, quietly pleased] That pays for the jacket."
+  - A10.41 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[stricken, then sinking] Damn! [groans] That was rent."
+- Credits: planned 439, charged 439 by the API's character-cost header; running total 4599 of 25000. The account read 96244 before and 96244 after (a drop of 0). That is 0.440 credits a character; the stated price is 1
+- Answer headers kept: date: Wed, 02 Dec 2026 08:36:06 GMT; request-id: awqH4ouOYZgtZCRx1j4h; history-item-id: Op7jwwZKdkc74Z5hAdQG; character-cost: 439; content-type: application/json; content-length: 5472525
+- Scene kept: `audio/voice/source/hand.take1.wav` (4070444 bytes, sha256 417621584419d184); raw 16-bit PCM at 48000 Hz, read as 1 channel: 42.400 s that way, and the timing data's last moment is at 41.681 s (as two channels it would be 21.200 s); channel ratio 1.00 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio. Timing data kept: `audio/voice/source/hand.take1.json`
+- Measured: 42.400 s, 48000 Hz, 1 channel; loudest sample -1.1 dB; true peak -1.0 dB; loudness -19.4 LUFS
+- Rows matched to the timing data by the answer's voice_segments over its alignment; each row's characters: letter for letter
+- The cuts (seconds in the scene): 
+  - A1.02 (Sal): cut 0.020 to 1.245 (1.225 s); words 0.080 to 1.360; then a silence of 0.390 s, cut at 1.245; file `audio/voice/cuts/A1.02.wav`
+  - A2.01 (Sal): cut 1.410 to 3.373 (1.963 s); words 1.441 to 3.373; then a silence of 0.150 s, cut at 3.390; file `audio/voice/cuts/A2.01.wav`
+  - A6.27 (Donnie): cut 3.390 to 5.361 (1.971 s); words 3.521 to 5.289; then NO SILENCE, cut at the quietest slice, 5.361; file `audio/voice/cuts/A6.27.wav`
+  - A3.07 (Sal): cut 5.361 to 6.365 (1.004 s); words 5.361 to 6.327; then a silence of 0.200 s, cut at 6.365; file `audio/voice/cuts/A3.07.wav`
+  - A6.38 (Vince): cut 6.401 to 7.441 (1.040 s); words 6.401 to 7.370; then NO SILENCE, cut at the quietest slice, 7.441; file `audio/voice/cuts/A6.38.wav`
+  - A6.48 (Sal): cut 7.441 to 9.345 (1.904 s); words 7.441 to 9.288; then NO SILENCE, cut at the quietest slice, 9.345; file `audio/voice/cuts/A6.48.wav`
+  - A6.43 (Donnie): cut 9.345 to 11.700 (2.355 s); words 9.361 to 11.217; then a silence of 0.200 s, cut at 11.700; file `audio/voice/cuts/A6.43.wav`
+  - A6.34 (Vince): cut 11.770 to 12.055 (0.285 s); words 11.821 to 12.007; then NO SILENCE, cut at the quietest slice, 12.055; file `audio/voice/cuts/A6.34.wav`
+  - A5.01 (Sal): cut 12.055 to 13.434 (1.379 s); words 12.081 to 13.368; then NO SILENCE, cut at the quietest slice, 13.434; file `audio/voice/cuts/A5.01.wav`
+  - A5.16 (Donnie): cut 13.434 to 16.805 (3.371 s); words 13.434 to 16.808; then NO SILENCE, cut at the quietest slice, 16.805; file `audio/voice/cuts/A5.16.wav`
+  - A5.27 (Sal): cut 16.805 to 18.590 (1.785 s); words 16.881 to 18.171; then a silence of 0.250 s, cut at 18.595; file `audio/voice/cuts/A5.27.wav`
+  - A5.07 (Vince): cut 18.690 to 19.761 (1.071 s); words 19.041 to 19.688; then NO SILENCE, cut at the quietest slice, 19.761; file `audio/voice/cuts/A5.07.wav`
+  - A5.20 (Sal): cut 19.761 to 20.985 (1.224 s); words 19.761 to 20.961; then NO SILENCE, cut at the quietest slice, 20.985; file `audio/voice/cuts/A5.20.wav`
+  - A5.33 (Sal): cut 20.985 to 22.515 (1.530 s); words 21.201 to 22.488; then NO SILENCE, cut at the quietest slice, 22.515; file `audio/voice/cuts/A5.33.wav`
+  - A6.11 (Donnie): cut 22.515 to 25.605 (3.090 s); words 22.561 to 25.607; then NO SILENCE, cut at the quietest slice, 25.605; file `audio/voice/cuts/A6.11.wav`
+  - A6.22 (Vince): cut 25.605 to 27.370 (1.765 s); words 25.681 to 26.888; then a silence of 0.240 s, cut at 27.370; file `audio/voice/cuts/A6.22.wav`
+  - A6.66 (Sal): cut 27.460 to 29.620 (2.160 s); words 27.761 to 29.228; then a silence of 0.200 s, cut at 29.620; file `audio/voice/cuts/A6.66.wav`
+  - A6.79 (Donnie): cut 29.690 to 32.465 (2.775 s); words 30.001 to 32.338; then a silence of 0.030 s, cut at 32.465; file `audio/voice/cuts/A6.79.wav`
+  - A7.01 (Sal): cut 32.465 to 32.808 (0.343 s); words 32.544 to 32.808; then a silence of 0.140 s, cut at 32.820; file `audio/voice/cuts/A7.01.wav`
+  - A9.16 (Vince): cut 32.820 to 35.515 (2.695 s); words 32.881 to 34.894; then a silence of 0.210 s, cut at 35.515; file `audio/voice/cuts/A9.16.wav`
+  - A7.09 (Sal): cut 35.601 to 37.275 (1.674 s); words 35.601 to 37.208; then a silence of 0.040 s, cut at 37.275; file `audio/voice/cuts/A7.09.wav`
+  - A10.18 (Vince): cut 37.275 to 38.895 (1.620 s); words 37.281 to 38.888; then NO SILENCE, cut at the quietest slice, 38.895; file `audio/voice/cuts/A10.18.wav`
+  - A10.41 (Donnie): cut 38.895 to 42.390 (3.495 s); words 38.961 to 41.681; file `audio/voice/cuts/A10.41.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -1.1 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 23 of 23 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - FAIL: each cut is placed in silence: 11 of 22 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: after A6.27, after A6.38, after A6.48, after A6.34, after A5.01, after A5.16, after A5.07, after A5.20, after A5.33, after A6.11, after A10.18; the shortest silence that was cut in is 0.000 s; a file that starts or ends on sound: A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41
+  - FAIL: no word is clipped: by the timing data every word of 23 of 23 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 47.9 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41)
+  - PASS: the timing data covers the words that are said: 375 of 375 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a time outside the scene's 42.400 s: none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 23 of 23 rows (another voice named: none)
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): A1.02 0.03 s against 1.60 s; A2.01 0.00 s against 1.87 s; A6.27 0.10 s against 1.40 s; A3.07 0.00 s against 1.13 s; A6.38 0.00 s against 1.60 s; A6.48 0.00 s against 0.93 s; A6.43 0.02 s against 1.33 s; A6.34 0.02 s against 0.80 s; A5.01 0.03 s against 1.60 s; A5.16 0.00 s against 1.33 s; A5.27 0.08 s against 1.60 s; A5.07 0.32 s against 1.07 s; A5.20 0.00 s against 1.60 s; A5.33 0.22 s against 1.60 s; A6.11 0.05 s against 1.33 s; A6.22 0.08 s against 1.33 s; A6.66 0.00 s against 1.93 s; A6.79 0.01 s against 1.87 s; A7.01 0.06 s against 1.87 s; A9.16 0.04 s against 1.40 s; A7.09 0.00 s against 0.87 s; A10.18 0.00 s against 1.47 s; A10.41 0.07 s against 1.60 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 23 of 23 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-41.1 dB: 40 dB under the scene's peak) where the scene is not (A1.02 -2.5 dB against -2.5 dB; A2.01 -3.4 dB against -3.4 dB; A6.27 -2.3 dB against -2.3 dB; A3.07 -3.7 dB against -3.7 dB; A6.38 -3.4 dB against -3.4 dB; A6.48 -1.5 dB against -1.5 dB; A6.43 -2.5 dB against -2.5 dB; A6.34 -1.6 dB against -1.6 dB; A5.01 -2.2 dB against -2.2 dB; A5.16 -1.1 dB against -1.1 dB; A5.27 -2.6 dB against -2.6 dB; A5.07 -1.2 dB against -1.2 dB; A5.20 -2.5 dB against -2.5 dB; A5.33 -2.3 dB against -2.3 dB; A6.11 -2.3 dB against -2.3 dB; A6.22 -5.3 dB against -5.3 dB; A6.66 -9.6 dB against -9.6 dB; A6.79 -4.7 dB against -4.7 dB; A7.01 -7.8 dB against -7.8 dB; A9.16 -2.0 dB against -2.0 dB; A7.09 -1.9 dB against -1.9 dB; A10.18 -4.7 dB against -4.7 dB; A10.41 -3.8 dB against -3.8 dB); files that do not: none
+- Rows that failed a check: A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41
+- The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence, kept under `audio/voice/cuts/` (they do not ship). `npm run sound -- ship` encodes each into the two sets the game loads (`audio/FORMAT.json`, key `game`)
+- Wrong words by a speech-to-text check: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Take 1, cut again (Dec 2, 2026, 1:38:25 AM MT)
+
+- Why: the take's first cut left 11 of 22 boundaries on sound: cut again from the kept timing data (kit/addenda/004: a fault of the cut is mended by a second cut, never a remake)
+- No call was made and no credits were spent. The kept scene and its kept timing data were measured and cut again: `npm run sound -- scene --piece hand --recut "<why>"`
+- Scene: `audio/voice/source/hand.take1.wav` (4070444 bytes, sha256 417621584419d184), 42.400 s
+- Rows cut again, with their times before and after (seconds in the scene; `kit/addenda/004-voice-cuts.md`): none
+- Rows whose cut did not move: A1.02, A2.01, A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A6.66, A6.79, A7.01, A9.16, A7.09, A10.18, A10.41
+- The cuts as they are now (seconds in the scene): 
+  - A1.02 (Sal): cut 0.020 to 1.245 (1.225 s); words 0.080 to 1.360; then a silence of 0.390 s, cut at 1.245; file `audio/voice/cuts/A1.02.wav`
+  - A2.01 (Sal): cut 1.410 to 3.373 (1.963 s); words 1.441 to 3.373; then a silence of 0.150 s, cut at 3.390; file `audio/voice/cuts/A2.01.wav`
+  - A6.27 (Donnie): cut 3.390 to 5.361 (1.971 s); words 3.521 to 5.289; then NO SILENCE, cut at the quietest slice, 5.361; file `audio/voice/cuts/A6.27.wav`
+  - A3.07 (Sal): cut 5.361 to 6.365 (1.004 s); words 5.361 to 6.327; then a silence of 0.200 s, cut at 6.365; file `audio/voice/cuts/A3.07.wav`
+  - A6.38 (Vince): cut 6.401 to 7.441 (1.040 s); words 6.401 to 7.370; then NO SILENCE, cut at the quietest slice, 7.441; file `audio/voice/cuts/A6.38.wav`
+  - A6.48 (Sal): cut 7.441 to 9.345 (1.904 s); words 7.441 to 9.288; then NO SILENCE, cut at the quietest slice, 9.345; file `audio/voice/cuts/A6.48.wav`
+  - A6.43 (Donnie): cut 9.345 to 11.700 (2.355 s); words 9.361 to 11.217; then a silence of 0.200 s, cut at 11.700; file `audio/voice/cuts/A6.43.wav`
+  - A6.34 (Vince): cut 11.770 to 12.055 (0.285 s); words 11.821 to 12.007; then NO SILENCE, cut at the quietest slice, 12.055; file `audio/voice/cuts/A6.34.wav`
+  - A5.01 (Sal): cut 12.055 to 13.434 (1.379 s); words 12.081 to 13.368; then NO SILENCE, cut at the quietest slice, 13.434; file `audio/voice/cuts/A5.01.wav`
+  - A5.16 (Donnie): cut 13.434 to 16.805 (3.371 s); words 13.434 to 16.808; then NO SILENCE, cut at the quietest slice, 16.805; file `audio/voice/cuts/A5.16.wav`
+  - A5.27 (Sal): cut 16.805 to 18.590 (1.785 s); words 16.881 to 18.171; then a silence of 0.250 s, cut at 18.595; file `audio/voice/cuts/A5.27.wav`
+  - A5.07 (Vince): cut 18.690 to 19.761 (1.071 s); words 19.041 to 19.688; then NO SILENCE, cut at the quietest slice, 19.761; file `audio/voice/cuts/A5.07.wav`
+  - A5.20 (Sal): cut 19.761 to 20.985 (1.224 s); words 19.761 to 20.961; then NO SILENCE, cut at the quietest slice, 20.985; file `audio/voice/cuts/A5.20.wav`
+  - A5.33 (Sal): cut 20.985 to 22.515 (1.530 s); words 21.201 to 22.488; then NO SILENCE, cut at the quietest slice, 22.515; file `audio/voice/cuts/A5.33.wav`
+  - A6.11 (Donnie): cut 22.515 to 25.605 (3.090 s); words 22.561 to 25.607; then NO SILENCE, cut at the quietest slice, 25.605; file `audio/voice/cuts/A6.11.wav`
+  - A6.22 (Vince): cut 25.605 to 27.370 (1.765 s); words 25.681 to 26.888; then a silence of 0.240 s, cut at 27.370; file `audio/voice/cuts/A6.22.wav`
+  - A6.66 (Sal): cut 27.460 to 29.620 (2.160 s); words 27.761 to 29.228; then a silence of 0.200 s, cut at 29.620; file `audio/voice/cuts/A6.66.wav`
+  - A6.79 (Donnie): cut 29.690 to 32.465 (2.775 s); words 30.001 to 32.338; then a silence of 0.030 s, cut at 32.465; file `audio/voice/cuts/A6.79.wav`
+  - A7.01 (Sal): cut 32.465 to 32.808 (0.343 s); words 32.544 to 32.808; then a silence of 0.140 s, cut at 32.820; file `audio/voice/cuts/A7.01.wav`
+  - A9.16 (Vince): cut 32.820 to 35.515 (2.695 s); words 32.881 to 34.894; then a silence of 0.210 s, cut at 35.515; file `audio/voice/cuts/A9.16.wav`
+  - A7.09 (Sal): cut 35.601 to 37.275 (1.674 s); words 35.601 to 37.208; then a silence of 0.040 s, cut at 37.275; file `audio/voice/cuts/A7.09.wav`
+  - A10.18 (Vince): cut 37.275 to 38.895 (1.620 s); words 37.281 to 38.888; then NO SILENCE, cut at the quietest slice, 38.895; file `audio/voice/cuts/A10.18.wav`
+  - A10.41 (Donnie): cut 38.895 to 42.390 (3.495 s); words 38.961 to 41.681; file `audio/voice/cuts/A10.41.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -1.1 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 23 of 23 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - FAIL: each cut is placed in silence: 11 of 22 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: after A6.27, after A6.38, after A6.48, after A6.34, after A5.01, after A5.16, after A5.07, after A5.20, after A5.33, after A6.11, after A10.18; the shortest silence that was cut in is 0.000 s; a file that starts or ends on sound: A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41
+  - FAIL: no word is clipped: by the timing data every word of 23 of 23 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 47.9 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41)
+  - PASS: the timing data covers the words that are said: 375 of 375 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a time outside the scene's 42.400 s: none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 23 of 23 rows (another voice named: none)
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): A1.02 0.03 s against 1.60 s; A2.01 0.00 s against 1.87 s; A6.27 0.10 s against 1.40 s; A3.07 0.00 s against 1.13 s; A6.38 0.00 s against 1.60 s; A6.48 0.00 s against 0.93 s; A6.43 0.02 s against 1.33 s; A6.34 0.02 s against 0.80 s; A5.01 0.03 s against 1.60 s; A5.16 0.00 s against 1.33 s; A5.27 0.08 s against 1.60 s; A5.07 0.32 s against 1.07 s; A5.20 0.00 s against 1.60 s; A5.33 0.22 s against 1.60 s; A6.11 0.05 s against 1.33 s; A6.22 0.08 s against 1.33 s; A6.66 0.00 s against 1.93 s; A6.79 0.01 s against 1.87 s; A7.01 0.06 s against 1.87 s; A9.16 0.04 s against 1.40 s; A7.09 0.00 s against 0.87 s; A10.18 0.00 s against 1.47 s; A10.41 0.07 s against 1.60 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 23 of 23 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-41.1 dB: 40 dB under the scene's peak) where the scene is not (A1.02 -2.5 dB against -2.5 dB; A2.01 -3.4 dB against -3.4 dB; A6.27 -2.3 dB against -2.3 dB; A3.07 -3.7 dB against -3.7 dB; A6.38 -3.4 dB against -3.4 dB; A6.48 -1.5 dB against -1.5 dB; A6.43 -2.5 dB against -2.5 dB; A6.34 -1.6 dB against -1.6 dB; A5.01 -2.2 dB against -2.2 dB; A5.16 -1.1 dB against -1.1 dB; A5.27 -2.6 dB against -2.6 dB; A5.07 -1.2 dB against -1.2 dB; A5.20 -2.5 dB against -2.5 dB; A5.33 -2.3 dB against -2.3 dB; A6.11 -2.3 dB against -2.3 dB; A6.22 -5.3 dB against -5.3 dB; A6.66 -9.6 dB against -9.6 dB; A6.79 -4.7 dB against -4.7 dB; A7.01 -7.8 dB against -7.8 dB; A9.16 -2.0 dB against -2.0 dB; A7.09 -1.9 dB against -1.9 dB; A10.18 -4.7 dB against -4.7 dB; A10.41 -3.8 dB against -3.8 dB); files that do not: none
+- Rows that failed a check: A6.27, A3.07, A6.38, A6.48, A6.43, A6.34, A5.01, A5.16, A5.27, A5.07, A5.20, A5.33, A6.11, A6.22, A10.18, A10.41
+- Wrong words by a speech-to-text check: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## What this take is now (Dec 2, 2026, 2:05 AM MT; no call, no credits)
+
+- `hand` was never a scene (`kit/addenda/004-voice-cuts.md`, section 5: the manager's call M17; the lead's Decision B23). Its 23 rows come from 19 moments of `script/moments.json`, every one of them `pick` or `who`: none is a `sequence`, none has a `reply_to` (MEASURED by the rule in `pipeline/sound/lib/lines.mjs`, which reads the moments and holds no list of ids). The seven other pieces of `script/review_set.json` are each one `sequence` moment and stay scenes.
+- This call was made the wrong way and is not made again. Its 439 credits went to a take not kept: the ledger's count of credits to takes not kept holds them (`npm run sound -- plan`).
+- None of the 23 cuts ships, the rows whose cuts were clean included: a row said inside a run of 23 was performed as an answer to the row before it. The cut files and their shipped copies were removed; `public/audio/manifest.json` names the piece under `notShipped`.
+- Kept as the record: `audio/voice/source/hand.take1.wav` and its timing data `audio/voice/source/hand.take1.json`.
+- Each of the 23 rows is made alone, one call a row (Text to Dialogue with timestamps, one input, the row's `v4` exactly). Their records are `audio/records/talk.<row id>.md`; the ledger row of each names the row id.
+- The 11 joins of this take with no silence (MEASURED, no call; `out/work/sound/handjoins.mjs`, which runs the cut of `pipeline/sound/lib/scene.mjs` on the kept take). The gap is from the end of one row's last letter to the start of the next row's first letter by the timing data (punctuation marks not counted). The level is that of the quietest 0.01 s slice between those two moments, in dB under the scene's loudest slice; silence is 40 dB under it (`elevenlabs.checks.silenceBelowPeakDb`):
+  - A6.27 to A3.07: the gap between the words is 0.080 s; the quietest slice is 36.6 dB under the scene's peak
+  - A6.38 to A6.48: the gap between the words is 0.080 s; the quietest slice is 25.4 dB under the scene's peak
+  - A6.48 to A6.43: the gap between the words is 0.080 s; the quietest slice is 18.5 dB under the scene's peak
+  - A6.34 to A5.01: the gap between the words is 0.080 s; the quietest slice is 5.3 dB under the scene's peak
+  - A5.01 to A5.16: the gap between the words is 0.073 s; the quietest slice is 11.1 dB under the scene's peak
+  - A5.16 to A5.27: the gap between the words is 0.080 s; the quietest slice is 22.3 dB under the scene's peak
+  - A5.07 to A5.20: the gap between the words is 0.080 s; the quietest slice is 11.1 dB under the scene's peak
+  - A5.20 to A5.33: the gap between the words is 0.400 s; the quietest slice is 27.5 dB under the scene's peak
+  - A5.33 to A6.11: the gap between the words is 0.080 s; the quietest slice is 22.8 dB under the scene's peak
+  - A6.11 to A6.22: the gap between the words is 0.080 s; the quietest slice is 36.8 dB under the scene's peak
+  - A10.18 to A10.41: the gap between the words is 0.080 s; the quietest slice is 37.7 dB under the scene's peak
+- Read (MEASURED): ten of the eleven gaps are 0.073 to 0.080 s by the timing data, and in none of them does the level fall 40 dB under the peak; between A6.34 and A5.01 it falls only 5.3 dB. The service ran the rows into each other with no pause. The other eleven joins have a measured silence of 0.030 to 0.390 s.
+- Listening: UNKNOWN (nobody in the build can hear).

@@ -1,0 +1,76 @@
+{
+ "id": "A7.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.01",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A7.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, expectant] Show 'em.",
+ "scene": {
+  "file": "audio/voice/source/A7.01.take1.wav",
+  "start": 0.19,
+  "end": 1.12
+ },
+ "seconds": 0.93,
+ "words": {
+  "start": 0.13,
+  "end": 0.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.13
+  },
+  {
+   "c": "S",
+   "start": 0.13,
+   "end": 0.17
+  },
+  {
+   "c": "h",
+   "start": 0.17,
+   "end": 0.21
+  },
+  {
+   "c": "o",
+   "start": 0.21,
+   "end": 0.25
+  },
+  {
+   "c": "w",
+   "start": 0.25,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "'",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "e",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "m",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": ".",
+   "start": 0.61,
+   "end": 0.93
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

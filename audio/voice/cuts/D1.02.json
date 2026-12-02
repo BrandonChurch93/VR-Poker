@@ -1,0 +1,59 @@
+{
+ "id": "D1.02",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "debt",
+ "take": "debt.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a correction] Sixty.",
+ "scene": {
+  "file": "audio/voice/source/debt.take1.wav",
+  "start": 3.505,
+  "end": 4.315
+ },
+ "seconds": 0.81,
+ "words": {
+  "start": 0.122,
+  "end": 0.669
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.068,
+   "end": 0.122
+  },
+  {
+   "c": "S",
+   "start": 0.122,
+   "end": 0.139
+  },
+  {
+   "c": "i",
+   "start": 0.139,
+   "end": 0.157
+  },
+  {
+   "c": "x",
+   "start": 0.157,
+   "end": 0.175
+  },
+  {
+   "c": "t",
+   "start": 0.175,
+   "end": 0.415
+  },
+  {
+   "c": "y",
+   "start": 0.415,
+   "end": 0.655
+  },
+  {
+   "c": ".",
+   "start": 0.655,
+   "end": 0.669
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

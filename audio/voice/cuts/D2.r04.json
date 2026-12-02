@@ -1,0 +1,26 @@
+{
+ "id": "D2.r04",
+ "speaker": "Vince",
+ "kind": "cue",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[one breath out through the nose] ...",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 27.013,
+  "end": 27.985
+ },
+ "seconds": 0.972,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.912,
+   "end": 0.917
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

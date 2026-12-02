@@ -1,0 +1,109 @@
+{
+ "id": "D2.11",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, almost fond] You're an idiot.",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 35.825,
+  "end": 37.043
+ },
+ "seconds": 1.218,
+ "words": {
+  "start": 0.018,
+  "end": 0.995
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.011,
+   "end": 0.018
+  },
+  {
+   "c": "Y",
+   "start": 0.018,
+   "end": 0.045
+  },
+  {
+   "c": "o",
+   "start": 0.045,
+   "end": 0.071
+  },
+  {
+   "c": "u",
+   "start": 0.071,
+   "end": 0.098
+  },
+  {
+   "c": "'",
+   "start": 0.098,
+   "end": 0.125
+  },
+  {
+   "c": "r",
+   "start": 0.125,
+   "end": 0.151
+  },
+  {
+   "c": "e",
+   "start": 0.151,
+   "end": 0.178
+  },
+  {
+   "c": " ",
+   "start": 0.178,
+   "end": 0.258
+  },
+  {
+   "c": "a",
+   "start": 0.258,
+   "end": 0.298
+  },
+  {
+   "c": "n",
+   "start": 0.298,
+   "end": 0.338
+  },
+  {
+   "c": " ",
+   "start": 0.338,
+   "end": 0.418
+  },
+  {
+   "c": "i",
+   "start": 0.418,
+   "end": 0.498
+  },
+  {
+   "c": "d",
+   "start": 0.498,
+   "end": 0.578
+  },
+  {
+   "c": "i",
+   "start": 0.578,
+   "end": 0.711
+  },
+  {
+   "c": "o",
+   "start": 0.711,
+   "end": 0.845
+  },
+  {
+   "c": "t",
+   "start": 0.845,
+   "end": 0.978
+  },
+  {
+   "c": ".",
+   "start": 0.978,
+   "end": 0.995
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

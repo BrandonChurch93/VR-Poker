@@ -10,6 +10,14 @@
 //   pplx credentials run <handle> -- node pipeline/sound/sound.mjs scene --piece <key>   one conversation as one scene, cut a file a row (PAID)
 //   node pipeline/sound/sound.mjs ledger       the ledger as it stands
 //   node pipeline/sound/sound.mjs check        does the ledger add up, is every kept file in it
+//   node pipeline/sound/sound.mjs plan         the projection: every row of elevenlabs.order, spent, left, the cap, the megabytes that ship
+//   node pipeline/sound/sound.mjs next         the next call the order allows, as one line of JSON
+//   node pipeline/sound/sound.mjs ship [--id <sound id> | --piece <key>]   encode the kept takes into the two sets under public/audio/ (no call)
+//   node pipeline/sound/buyer.mjs --calls <n>  buys down the order: one call, ship, commit, push, then the next
+//
+// The order guard (kit/addenda/002; the manager's call M7): buy and scene refuse anything that is not in the
+// next open row of elevenlabs.order, named by its words; a take that failed a check is remade before anything
+// else; nothing below the stop row is ever bought; the shop's row waits for its hour and for the cap.
 //
 // buy takes: --take <n> (default: the row's next take), --remake "<reason>" (the one remake after a failed
 // check), --retry "<reason>" (the one retry after a failed call), --dry <raw pcm or mp3 file> (no network and
@@ -23,12 +31,20 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import crypto from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
-import { checkSound, cutPerf, clipRuns, peak, db } from "../../tools/lib/audiochecks.mjs";
+import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
+import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
+import { rowsInScene } from "./lib/words.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
+import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
+import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
+import { pieceRow, checkPiece, keptOf, eventKind, loudDb, brightHz, LOUD_WINDOW_SECONDS } from "./lib/pieces.mjs";
+import { checksFor, NO_CUT_PASSES } from "./lib/shape.mjs";
+import { madeAs, proofLine, LINE_PROOF, LINES_SUM_OVER_SCENE, LINE_PRICE_STOP, LINE_NOTE } from "./lib/lines.mjs";
+import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept, keptTake, keptFileId, BAD as BAD_CALL } from "./lib/plan.mjs";
+import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const args = process.argv.slice(2);
@@ -47,7 +63,8 @@ const P = {
   records: path.join(base, "audio/records"),
   format: path.join(base, "audio/FORMAT.json"),
   voiceSource: path.join(base, "audio/voice/source"),
-  voiceCuts: path.join(base, "public/audio/voice"),
+  voiceCuts: path.join(base, "audio/voice/cuts"),
+  ship: path.join(base, "public/audio"),
 };
 const config = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8"));
 const E = config.elevenlabs;
@@ -69,7 +86,17 @@ const needWrapper = () => {
   if (!dry && !wrapped()) fail("This command calls the API. Run it through the saved credential: pplx credentials run <handle> -- node pipeline/sound/sound.mjs ...");
 };
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "vrpoker-sound-"));
-process.on("exit", () => fs.rmSync(tmpDir, { recursive: true, force: true }));
+process.on("exit", () => {
+  try {
+    if (unkept && fs.existsSync(unkept.file)) {
+      const dir = path.join(root, "out/work/sound/unkept");
+      fs.mkdirSync(dir, { recursive: true });
+      fs.copyFileSync(unkept.file, path.join(dir, `${unkept.name}.${Date.now()}${path.extname(unkept.file)}`));
+      console.error(`An answer that was paid for and not yet kept is saved under out/work/sound/unkept/ (${unkept.name}).`);
+    }
+  } catch {}
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+});
 
 const KEEP_HEADERS = ["content-type", "character-cost", "request-id", "history-item-id", "content-length", "date"];
 const readHeaders = (file) => {
@@ -116,61 +143,49 @@ const post = (route, body, outFile) => {
 };
 
 let dryLeft = 100000;
-const readAccount = () => {
-  if (dry) return { tier: "dry run", used: 0, limit: 100000, left: dryLeft };
+/**
+ * The account's reading. The service answers HTTP 429 when it is read too often (MEASURED Dec 2, 2026, 1:08 and
+ * 1:28 AM MT, 23 and 17 calls into a run), so a read is tried again, 6 s apart. `readAccount` is the read BEFORE
+ * a call: with no reading nothing is bought. `readAccountAfter` is the read AFTER a call: the answer is already
+ * here and paid for, so no failed read may stop the command (the take of glass.smash, take 2, was lost that way).
+ */
+const readAccountOnce = () => {
+  if (dry) return { ok: true, tier: "dry run", used: 0, limit: 100000, left: dryLeft };
   const { status, json, curlError } = getJson("/v1/user/subscription");
-  if (status !== 200 || !json || typeof json.character_limit !== "number") fail(`The account could not be read (HTTP ${status}${curlError ? `; ${curlError}` : ""}). Nothing was bought.`);
-  return { tier: json.tier, used: json.character_count, limit: json.character_limit, left: json.character_limit - json.character_count };
+  if (status !== 200 || !json || typeof json.character_limit !== "number") return { ok: false, status, curlError };
+  return { ok: true, tier: json.tier, used: json.character_count, limit: json.character_limit, left: json.character_limit - json.character_count };
 };
+const readAccount = (tries = 5) => {
+  let a = readAccountOnce();
+  for (let i = 1; i < tries && !a.ok; i++) {
+    spawnSync("sleep", ["6"]);
+    a = readAccountOnce();
+  }
+  if (!a.ok) fail(`The account could not be read (HTTP ${a.status}${a.curlError ? `; ${a.curlError}` : ""}), tried ${tries} times. Nothing was bought.`);
+  return a;
+};
+const readAccountAfter = (before, tries = 1) => {
+  let a = readAccountOnce();
+  for (let i = 1; i < tries && !a.ok; i++) {
+    spawnSync("sleep", ["6"]);
+    a = readAccountOnce();
+  }
+  if (a.ok) return a;
+  console.log(`The account could not be read after the call (HTTP ${a.status}); the call's answer is kept all the same and the reading is left empty.`);
+  return { ok: false, tier: before.tier, used: null, limit: before.limit, left: null };
+};
+/** An answer that came back and is not yet kept: saved from the temporary folder if the command stops before it is. */
+let unkept = null;
 
 // ---- sound files ----
 
-const wavHeader = (bytes, rate, channels) => {
-  const h = Buffer.alloc(44);
-  h.write("RIFF", 0);
-  h.writeUInt32LE(36 + bytes, 4);
-  h.write("WAVEfmt ", 8);
-  h.writeUInt32LE(16, 16);
-  h.writeUInt16LE(1, 20);
-  h.writeUInt16LE(channels, 22);
-  h.writeUInt32LE(rate, 24);
-  h.writeUInt32LE(rate * channels * 2, 28);
-  h.writeUInt16LE(channels * 2, 32);
-  h.writeUInt16LE(16, 34);
-  h.write("data", 36);
-  h.writeUInt32LE(bytes, 40);
-  return h;
-};
-/** Decodes any kept file to its channels as Float32Arrays, at its own rate. */
 const decode = (file) => {
-  const probe = spawnSync("ffprobe", ["-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate,channels", "-of", "json", file], { encoding: "utf8" });
-  const stream = JSON.parse(probe.stdout || "{}").streams?.[0];
-  if (!stream) fail(`The file does not decode: ${rel(file)}`, 3);
-  const rate = Number(stream.sample_rate);
-  const channels = Number(stream.channels);
-  const r = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-f", "f32le", "-acodec", "pcm_f32le", "pipe:1"], { maxBuffer: 1 << 30 });
-  if (r.status !== 0) fail(`The file does not decode: ${rel(file)}`, 3);
-  const all = new Float32Array(r.stdout.buffer, r.stdout.byteOffset, Math.floor(r.stdout.byteLength / 4));
-  const n = Math.floor(all.length / channels);
-  const chans = Array.from({ length: channels }, () => new Float32Array(n));
-  for (let i = 0; i < n; i++) for (let c = 0; c < channels; c++) chans[c][i] = all[i * channels + c];
-  const mono = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    let s = 0;
-    for (let c = 0; c < channels; c++) s += chans[c][i];
-    mono[i] = s / channels;
+  try {
+    return decodeFile(file);
+  } catch (e) {
+    return fail(`The file does not decode: ${rel(file)}`, 3);
   }
-  return { rate, channels, chans, mono, seconds: n / rate };
 };
-const loudness = (file) => {
-  const r = spawnSync("ffmpeg", ["-nostats", "-i", file, "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" });
-  const text = r.stderr || "";
-  const tail = text.slice(text.lastIndexOf("Summary:"));
-  const lufs = Number((tail.match(/I:\s*(-?[\d.]+) LUFS/) || [])[1]);
-  const truePeak = Number((tail.match(/Peak:\s*(-?[\d.]+) dBFS/) || [])[1]);
-  return { lufs, truePeak };
-};
-const sha = (file) => crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 
 // ---- commands ----
 
@@ -217,7 +232,7 @@ const cmdCheck = () => {
   const kept = [];
   for (const dir of [P.source, path.join(base, "audio/voice/source")]) if (fs.existsSync(dir)) for (const name of fs.readdirSync(dir)) kept.push(name);
   for (const name of kept) {
-    const id = name.replace(/(\.take\d+(\.remake)?)?\.[a-z0-9]+$/i, "");
+    const id = keptFileId(name);
     if (!rows.some((r) => r.row_id === id && num(r.credits_charged) !== null)) faults.push(`the kept file ${name} has no closed row in the ledger`);
   }
   console.log(`Ledger: ${rows.length} rows, ${total} of ${E.cap} credits, ${kept.length} kept files.`);
@@ -243,40 +258,60 @@ const closeCutOff = (rows) => {
   return out;
 };
 
-const orderGuard = (rows, id) => {
-  if (flag("order-open")) return;
-  const bought = (rowId) => rows.some((r) => r.row_id === rowId && num(r.credits_charged) > 0 && !/failed|refused|cut off/i.test(r.note));
-  if (id === E.priceTest.sound) return;
-  if (!bought(E.priceTest.sound)) fail(`The order (elevenlabs.order): the price test, the sound ${E.priceTest.sound}, is bought first. Nothing was bought.`);
-  fail(`The order (elevenlabs.order): after the price test come the two early talk pieces (${config.faces.earlyPieces.join(", ")}), and nothing else is bought in Phase 0. The rest of the order is opened by the owner of pipeline/sound/ from Phase 2. Nothing was bought.`);
+const scriptLines = () => JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
+const allPieces = () => JSON.parse(fs.readFileSync(path.join(root, config.talk.reviewSet), "utf8")).pieces;
+const scriptMoments = () => JSON.parse(fs.readFileSync(path.join(root, "script/moments.json"), "utf8")).moments;
+const planNow = (rows) => makePlan({ config, sounds: sounds(), pieces: allPieces(), lines: scriptLines(), ledger: rows, moments: scriptMoments() });
+/** The order guard (kit/addenda/002; the manager's call M7): only the next open row of elevenlabs.order, named by its words. */
+const orderGuard = (rows, ask) => {
+  const g = guard(planNow(rows), ask, new Date());
+  if (!g.ok) fail(g.why, 7);
+  return g;
+};
+/** Writes what the machine checks said on the take's own ledger row, so the order can be read from the ledger alone. */
+const noteChecks = (rows, index, lines) => {
+  const failed = lines.filter((l) => !l.pass).map((l) => l.name);
+  const out = rows.map((r) => ({ ...r }));
+  // A shape check that tried its own cut at no cost and found none says so: the one remake is then due (M16).
+  const ruledOut = lines.some((l) => !l.pass && l.detail.includes(NO_CUT_PASSES));
+  out[index].note = `${out[index].note}; ${failed.length ? `check not passed: ${failed.join(" + ")}${ruledOut ? `; ${NO_CUT_PASSES} (tried by the check itself, at no cost)` : ""}` : "checks passed"}`;
+  writeLedger(P.ledger, out);
+  return out;
 };
 
 const cmdBuy = () => {
   needWrapper();
   const id = flag("id");
-  const row = sounds().find((s) => s.id === id);
-  if (!row) fail(`No sound row "${id}" in sound/sounds.json. Nothing was bought.`);
+  const baseRow = sounds().find((s) => s.id === id);
+  if (!baseRow) fail(`No sound row "${id}" in sound/sounds.json. Nothing was bought.`);
   let rows = closeCutOff(readLedger(P.ledger));
-  orderGuard(rows, id);
+  // One event a call (Decision B19): --piece <n> buys piece n of a row of several pieces, with the row's own
+  // words made to ask for one event (pipeline/sound/lib/pieces.mjs). sound/sounds.json is not edited.
+  const pieceN = Number(flag("piece", 0)) || 0;
+  if (pieceN && !(baseRow.kind === "perf" && baseRow.keep > 1 && pieceN <= baseRow.keep)) fail(`"${id}" has no piece ${pieceN}: --piece is for a row that keeps several pieces. Nothing was bought.`);
+  const row = pieceN ? pieceRow(baseRow, pieceN, soundPrice(rows)) : baseRow;
+  const label = pieceN ? "piece" : "take";
 
   // Which take this is, and whether it may be bought (kit/12-SOUND.md, sections 4 and 5).
   const mine = rows.filter((r) => r.row_id === id);
-  const good = mine.filter((r) => num(r.credits_charged) > 0 && !/failed call|refused/i.test(r.note));
+  const good = mine.filter((r) => new RegExp(`\\b${label} \\d+ of\\b`).test(r.note) && num(r.credits_charged) > 0 && !/failed call|refused/i.test(r.note));
   const remake = flag("remake");
   const retry = flag("retry");
-  let take = Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
-  let why = `take ${take} of ${row.takes}`;
+  let take = pieceN || Number(flag("take", 0)) || good.filter((r) => !/remake/i.test(r.note)).length + 1;
+  let why = `${label} ${take} of ${row.takes}`;
   if (remake) {
-    take = Number(flag("take", 0)) || Math.max(1, good.filter((r) => !/remake/i.test(r.note)).length);
+    take = pieceN || Number(flag("take", 0)) || Math.max(1, good.filter((r) => !/remake/i.test(r.note)).length);
     if (remake === true) fail('A remake needs its reason: --remake "<which check failed>". Nothing was bought.');
-    if (mine.some((r) => new RegExp(`remake of take ${take}\\b`).test(r.note))) fail(`Take ${take} of ${id} has had its one remake. It is marked failed and the manager is told (kit/12-SOUND.md, section 4). Nothing was bought.`);
-    why = `remake of take ${take} of ${row.takes}: ${remake}`;
+    if (mine.some((r) => new RegExp(`remake of ${label} ${take}\\b`).test(r.note) && !/failed call|refused|cut off/i.test(r.note))) fail(`Take ${take} of ${id} has had its one remake. It is marked failed and the manager is told (kit/12-SOUND.md, section 4). Nothing was bought.`);
+    why = `remake of ${label} ${take} of ${row.takes}: ${remake}`;
   } else if (retry) {
     if (retry === true) fail('A retry needs its reason: --retry "<what failed>". Nothing was bought.');
-    const tries = mine.filter((r) => new RegExp(`retry of take ${take}\\b`).test(r.note)).length;
+    const tries = mine.filter((r) => new RegExp(`retry of ${label} ${take}\\b`).test(r.note)).length;
     if (tries >= E.paidRetries) fail(`Take ${take} of ${id} has had its ${E.paidRetries} retry. The manager is told (kit/12-SOUND.md, section 5). Nothing was bought.`);
-    why = `retry of take ${take} of ${row.takes}: ${retry}`;
-  } else if (take > row.takes) fail(`${id} names ${row.takes} take(s) and the ledger has them. Extra takes are only the ones Brandon asks for at Review stop 2. Nothing was bought.`);
+    why = `retry of ${label} ${take} of ${row.takes}: ${retry}`;
+  }
+  if (!remake && !retry && take > row.takes) fail(`${id} names ${row.takes} take(s) and the ledger has them. Extra takes are only the ones Brandon asks for at Review stop 2. Nothing was bought.`);
+  orderGuard(rows, { kind: "sound", id, take, remake: Boolean(remake), piece: Boolean(pieceN) });
 
   let format = formatNow().soundFormat;
   for (let attempt = 1; attempt <= 2; attempt++) {
@@ -289,7 +324,7 @@ const cmdBuy = () => {
     if (last && before.left !== num(last.account_remaining)) console.log(`Cross-check: the account has moved by ${before.left - num(last.account_remaining)} since the last ledger row (other projects spend from it too).`);
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
-    const ownWords = remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
+    const ownWords = !pieceN && remake && typeof flag("prompt") === "string" ? flag("prompt") : null;
     const promptSent = ownWords ?? row.prompt;
     const body = { text: promptSent, duration_seconds: row.seconds, prompt_influence: row.prompt_influence, loop: row.loop === true, model_id: E.soundModel };
     const planned_ = planRow(rows, { time_mt: mtNow(), row_id: id, kind: "sound", model: E.soundModel, seconds_or_characters: String(row.seconds), planned_credits: String(planned), note: `${why}; format ${format}; account before ${before.left}` });
@@ -308,12 +343,15 @@ const cmdBuy = () => {
     const headerCost = res.headers["character-cost"] !== undefined ? Number(res.headers["character-cost"]) : null;
     // The account's counter lags a few seconds behind a call (MEASURED Dec 1, 2026, 11:33 PM MT: 0 at once,
     // 44 a minute later). So a drop of 0 after an answered call is read again, up to four times, 4 s apart.
-    let after = readAccount();
-    for (let i = 0; i < 4 && !dry && res.status === 200 && before.left - after.left === 0; i++) {
+    if (res.status === 200) unkept = { file: raw, name: `${id}.${label}${take}${remake ? ".remake" : ""}` };
+    // Where the API's header gives the charge it is the charge of record: the account is read once and not waited for.
+    let after = readAccountAfter(before, headerCost === null ? 5 : 1);
+    for (let i = 0; i < 4 && !dry && res.status === 200 && headerCost === null && after.left !== null && before.left - after.left === 0; i++) {
       spawnSync("sleep", ["4"]);
-      after = readAccount();
+      after = readAccountAfter(before, 5);
     }
-    const drop = before.left - after.left;
+    const drop = after.left === null ? 0 : before.left - after.left;
+    const chargeUnknown = res.status === 200 && headerCost === null && after.left === null;
 
     if (res.status !== 200) {
       const message = res.status ? errorText(raw) : `no answer (curl exit ${res.curlExit}: ${res.curlError})`;
@@ -327,7 +365,7 @@ const cmdBuy = () => {
         fs.mkdirSync(path.dirname(P.format), { recursive: true });
         fs.writeFileSync(P.format, JSON.stringify({ soundFormat: next, measured: true, when: mtNow(), note: `The account (tier ${after.tier}) refused ${format}: ${message.replace(/\s+/g, " ")}. Nothing was charged. The next of elevenlabs.soundFormats is asked for from here on.` }, null, 1) + "\n");
         console.log(`The account does not allow ${format}; nothing was charged. Asking once more with ${next} (the one retry).`);
-        why = `retry of take ${take} of ${row.takes}: the account refused the format ${format}`;
+        why = `retry of ${label} ${take} of ${row.takes}: the account refused the format ${format}`;
         format = next;
         continue;
       }
@@ -345,15 +383,16 @@ const cmdBuy = () => {
       const channels = Math.abs(monoSeconds - 2 * row.seconds) < Math.abs(monoSeconds - row.seconds) ? 2 : 1;
       const ratio = channelRatio(bytes);
       shape = `raw 16-bit PCM at ${rate} Hz, read as ${channels} channel${channels > 1 ? "s" : ""} (${f(monoSeconds / channels, 3)} s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio ${f(ratio, 2)} (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): ${ratioSays(ratio)}`;
-      kept = path.join(P.source, `${id}.take${take}${remake ? ".remake" : ""}.wav`);
+      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.wav`);
       fs.writeFileSync(kept, Buffer.concat([wavHeader(bytes.length, rate, channels), bytes]));
     } else {
-      kept = path.join(P.source, `${id}.take${take}${remake ? ".remake" : ""}.${ext}`);
+      kept = path.join(P.source, `${id}.${label}${take}${remake ? ".remake" : ""}.${ext}`);
       fs.writeFileSync(kept, bytes);
       shape = `${format}, kept as it came`;
     }
-    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : Math.max(0, drop);
-    const how = headerCost !== null ? "the API's character-cost header" : "the drop between the two account reads (the API reported no cost)";
+    unkept = null;
+    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : chargeUnknown ? planned : Math.max(0, drop);
+    const how = headerCost !== null ? "the API's character-cost header" : chargeUnknown ? "the planned cost (the API reported no cost and the account could not be read: the charge is UNKNOWN)" : "the drop between the two account reads (the API reported no cost)";
     rows = closeRow(rows, planned_.index, { charged, accountRemaining: after.left, note: `charged by ${headerCost !== null ? "the API's header" : "the drop between the two reads"}; the account dropped ${drop}; kept ${path.basename(kept)}` });
     writeLedger(P.ledger, rows);
     if (!fs.existsSync(P.format) || !formatNow().measured) {
@@ -362,7 +401,7 @@ const cmdBuy = () => {
     }
 
     const d = decode(kept);
-    const lines = checkSound(d.mono, d.rate, row, E.checks);
+    const lines = pieceN ? checkPiece(d.mono, d.rate, row, E.checks) : checkSound(d.mono, d.rate, row, E.checks);
     if (d.channels > 1) {
       const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
       const i = lines.findIndex((l) => l.name === "no clipping");
@@ -371,7 +410,18 @@ const cmdBuy = () => {
     const top = Math.max(...d.chans.map((c) => peak(c)));
     const loud = loudness(kept);
     const pieces = row.kind === "perf" ? cutPerf(d.mono, d.rate, E.checks) : [];
+    const keptPart = pieceN ? keptOf(d.mono, d.rate, E.checks, row.eventKind) : null;
+    const keptSamples = keptPart ? d.mono.subarray(Math.round(keptPart.start * d.rate), Math.round(keptPart.end * d.rate)) : null;
+    const ek = pieceN ? eventKind(baseRow) : null;
+    const pieceLines = pieceN
+      ? [
+          `- One event a call (Decision B19; \`kit/addenda/007\`, sections 3.3 to 3.6). The row's planned take is ${row.wholeSeconds} s; this call asks for ${row.seconds} s and one event: "${row.event}". The words are the row's own made to ask for one event; \`sound/sounds.json\` is not edited`,
+          `- Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). ${ek.kind === "one sound" ? "Where a call holds more than one stretch, the loudest whole stretch is kept" : "Nothing is cut at a silence inside the call: only its head and tail are trimmed, and it is checked as a `one` take"}`,
+          keptPart ? `- The piece: starts ${f(keptPart.start, 3)} s, length ${f(keptPart.end - keptPart.start, 3)} s; the call held ${keptPart.held} whole stretch${keptPart.held === 1 ? "" : "es"}; loudness ${f(loudDb(keptSamples, d.rate), 1)} dB (the RMS of its loudest ${LOUD_WINDOW_SECONDS} s); brightness ${Math.round(brightHz(keptSamples, d.rate))} Hz (spectral centroid)` : "- The piece: the call holds no whole stretch",
+        ]
+      : [];
     const passed = lines.every((l) => l.pass);
+    rows = noteChecks(rows, planned_.index, lines);
     const perSecond = charged / d.seconds;
     const perAsked = charged / row.seconds;
     const overPeak = Number.isFinite(loud.truePeak) && loud.truePeak > config.mix.truePeakMaxDb;
@@ -383,7 +433,7 @@ const cmdBuy = () => {
       : [`# ${id}`, "", `- Row: \`sound/sounds.json\`, \`${id}\` (group ${row.group}, order ${row.order}, kind ${row.kind}, ${row.seconds} s, takes ${row.takes}${row.keep ? `, keep ${row.keep}` : ""})`, `- Source: ${row.source}. When: ${row.when}`, `- Sounds like (the spec, not edited in the build): ${row.sounds_like}`, `- Must not: ${row.must_not}`, ""].join("\n");
     const section = [
       "",
-      `## Take ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
+      `## ${pieceN ? "Piece" : "Take"} ${take}${remake ? ", the remake" : ""} (${mtNow()})`,
       "",
       `- Why this call: ${why}`,
       `- Tool and model: ElevenLabs sound effects, \`POST /v1/sound-generation\`, model \`${E.soundModel}\` sent as \`model_id\`${dry ? " (DRY RUN: no call was made)" : ""}`,
@@ -396,6 +446,7 @@ const cmdBuy = () => {
       "- Checks that need no ears (`kit/12-SOUND.md`, section 6):",
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       ...(pieces.length ? [`- Pieces (cut at silences of ${E.checks.perfGapMinSeconds} s or longer): ${pieces.map((p, i) => `${i + 1}: ${f(p.start, 2)} to ${f(p.end, 2)} s`).join("; ")}`] : []),
+      ...pieceLines,
       "- Blind description by a tool: not run",
       "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
       "",
@@ -414,7 +465,7 @@ const cmdBuy = () => {
 
 // ---- a conversation as one scene (kit/11-TALK.md, section 7) ----
 
-const pieces = () => JSON.parse(fs.readFileSync(path.join(root, config.talk.reviewSet), "utf8")).pieces;
+const pieces = () => allPieces();
 const voicePrice = (rows) => measuredPrice(rows, "voice") ?? E.statedPrices.voiceCreditsPerCharacter;
 
 /** The service's own history item of a call (free to read): which model it says made the sound, and its charge. */
@@ -430,37 +481,77 @@ const historyOf = (requestId, sinceUnix, firstText) => {
 };
 
 /** Measures a kept scene, plans and checks its cuts, and writes one file a row with its timing data. No call is made. */
-const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
+/** The name of the way a take is cut since kit/addenda/009, section 3 (M22): kept on the take's record, so a later check cuts it the same way. */
+const CUT_BY_WORDS = "the sound, and the words heard (kit/addenda/009, section 3)";
+
+/**
+ * What the speech-to-text tool heard on a kept scene, with the times of its words (kit/addenda/009, sections 3 and 5).
+ * Both models where the first does not hear every row's words; the hearing that finds more of the rows' words is used.
+ * A scene heard before (same sha256, same model) is read from audio/records/words-heard.json and the tool is not needed.
+ */
+const sceneHeard = (kept, sceneRows, data) => {
+  const { same } = sameWords();
+  const rowsOf = sceneRows.map((r) => ({ id: r.id, spoken: r.kind === "line" ? r.spoken ?? "" : "" }));
+  let best = null;
+  for (const model of STT_MODELS) {
+    let h;
+    try {
+      h = hearFiles([kept], model, data).get(kept);
+    } catch (e) {
+      fail(`${rel(kept)} has not been heard by ${model} and the speech-to-text tool is not set up here. Set it up (${STT_SETUP}) and run this again. ${String(e.message).slice(0, 200)}`, 3);
+    }
+    const place = rowsInScene(rowsOf, h.words, same);
+    const found = place.reduce((t, x) => t + x.heard, 0);
+    const whole = place.every((x) => x.heard === x.of);
+    if (!best || found > best.found) best = { model, words: h.words, text: h.text, same, found, of: place.reduce((t, x) => t + x.of, 0), place };
+    if (whole) break;
+  }
+  return best;
+};
+
+const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts, byWords = false }) => {
   const d = decode(kept);
-  const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks);
+  const heardData = byWords ? readHeard() : null;
+  const heardBefore = byWords ? JSON.stringify(heardData) : "";
+  const heard = byWords ? sceneHeard(kept, sceneRows, heardData) : null;
+  const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks, undefined, heard);
   const lines = checkCuts(cuts, d.seconds, E.checks);
   const top = Math.max(...d.chans.map((c) => peak(c)));
   const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
-  lines.unshift({ name: "not silent", pass: db(top) > E.checks.peakMinDb, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (must be above ${E.checks.peakMinDb} dB)` });
+  lines.unshift({ name: "not silent", pass: db(top) >= NOT_SILENT_MIN_DB, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (not silent at or above ${NOT_SILENT_MIN_DB} dB; kit/addenda/007, M13)` });
   lines.unshift({ name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale` });
   const evidence = directionEvidence(cuts, config.talk.silentCharactersPerSecond);
   const aloud = evidence.filter((x) => x.verdict === "read aloud");
   const cannot = evidence.filter((x) => x.verdict === "cannot be told by timing");
-  lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: aloud.length === 0, detail: `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
+  lines.push({ name: "no bracketed direction is spoken aloud, as far as timing can tell", pass: byWords || aloud.length === 0, detail: (byWords ? "A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; " : "") + `before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (${config.talk.silentCharactersPerSecond}): ${evidence.map((x) => `${x.id} ${f(x.soundBeforeFirstWord, 2)} s against ${f(x.ifReadAloud, 2)} s`).join("; ")}; read aloud by this measure: ${aloud.length ? aloud.map((x) => x.id).join(", ") : "none"}; cannot be told by timing (the line opens with a wordless sound): ${cannot.length ? cannot.map((x) => x.id).join(", ") : "none"}. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears` });
   const clipped = clippedRows(cuts);
-  const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || clipped.includes(c.id) || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)).map((c) => c.id))];
+  // kit/addenda/009, section 3: where the cuts are placed by the words heard, the service's letters fail no row.
+  const failedRows = [...new Set(cuts.filter((c) => !c.sounding || !c.edgeStartQuiet || !c.edgeEndQuiet || (c.boundaryAfter && !c.boundaryAfter.silent) || c.strays > 0 || (!byWords && (clipped.includes(c.id) || c.sent.some((x) => x.kind === "w" && !Number.isFinite(x.s)) || aloud.some((x) => x.id === c.id)))).map((c) => c.id))];
   const passed = lines.every((l) => l.pass);
   const loud = loudness(kept);
 
   // One file a row, each cut in silence, with a 5 ms fade at each end (in the silence, so no word is touched).
-  fs.mkdirSync(P.voiceCuts, { recursive: true });
+  fs.mkdirSync(cutsDir, { recursive: true });
   const made = [];
   for (const c of cuts) {
-    const out = path.join(P.voiceCuts, `${c.id}.wav`);
+    const out = path.join(cutsDir, `${c.id}.wav`);
     const len = Math.max(0.02, c.cut.end - c.cut.start);
-    const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", kept, "-ss", String(c.cut.start), "-t", String(len), "-af", `afade=t=in:st=0:d=0.005,afade=t=out:st=${Math.max(0, len - 0.005)}:d=0.005`, "-c:a", "pcm_s16le", out]);
+    // -ss and -t stand BEFORE -i: the cut is then read from its own start and the fades count from 0 of the cut.
+    // MEASURED Dec 2, 2026, 1:03 AM MT: with -ss after -i the fade-out counted in the scene's time, and every
+    // row but a scene's first was written silent (6 of the first 9 cut files; a seventh, D1.80, in part).
+    const r = spawnSync("ffmpeg", ["-v", "error", "-y", "-ss", String(c.cut.start), "-t", String(len), "-i", kept, "-af", `afade=t=in:st=0:d=0.005,afade=t=out:st=${Math.max(0, len - 0.005)}:d=0.005`, "-c:a", "pcm_s16le", out]);
     if (r.status !== 0) fail(`The cut of ${c.id} could not be written: ${String(r.stderr).slice(0, 200)}`, 3);
+    // The file as written is read back: its loudest sample against the loudest of the same stretch of the scene.
+    const back = decode(out);
+    const a0 = Math.round(c.cut.start * d.rate);
+    c.written = { seconds: back.seconds, peakDb: db(peak(back.mono)), scenePeakDb: db(peak(d.mono.subarray(a0, a0 + Math.round(len * d.rate)))) };
     const rel0 = (t) => (Number.isFinite(t) ? Math.round((t - c.cut.start) * 1000) / 1000 : null);
     const timing = {
       id: c.id,
       speaker: c.speaker,
       kind: c.kind,
       piece: key,
+      ...(lineOf ? { of: lineOf, made: "one line alone" } : {}),
       take: stem,
       model: E.voiceModel,
       voice_id: c.voice_id,
@@ -472,18 +563,52 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
       matched: c.matched,
       note: "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
     };
-    fs.writeFileSync(path.join(P.voiceCuts, `${c.id}.json`), JSON.stringify(timing, null, 1) + "\n");
+    fs.writeFileSync(path.join(cutsDir, `${c.id}.json`), JSON.stringify(timing, null, 1) + "\n");
     made.push({ c, out, len });
   }
-  return { d, cuts, lines, top, failedRows, passed, loud, made };
+  // Each file as it was written holds its cut: the same length, and its loudest sample within 1 dB of the scene's over the same stretch.
+  // And no written file lies under the silence line of kit/12-SOUND.md, section 6, when its stretch of the scene does not (the lead, Dec 2, 2026, 1:04 AM MT).
+  const silenceLine = db(top) - E.checks.silenceBelowPeakDb;
+  const wrong = cuts.filter((c) => !c.written || Math.abs(c.written.seconds - Math.max(0.02, c.cut.end - c.cut.start)) > 0.002 || !(Math.abs(c.written.peakDb - c.written.scenePeakDb) <= 1) || (c.written.scenePeakDb > silenceLine && !(c.written.peakDb > silenceLine))).map((c) => c.id);
+  lines.push({ name: "each file written holds its cut", pass: wrong.length === 0, detail: `${cuts.length - wrong.length} of ${cuts.length} files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (${f(silenceLine, 1)} dB: ${E.checks.silenceBelowPeakDb} dB under the scene's peak) where the scene is not (${cuts.map((c) => `${c.id} ${f(c.written?.peakDb, 1)} dB against ${f(c.written?.scenePeakDb, 1)} dB`).join("; ")}); files that do not: ${wrong.length ? wrong.join(", ") : "none"}` });
+  for (const id of wrong) if (!failedRows.includes(id)) failedRows.push(id);
+  // kit/addenda/009, section 5 (M24): each cut file is heard by itself, twice where the first hearing is not the row's own words.
+  let words = null;
+  if (byWords) {
+    const real = path.resolve(cutsDir) === path.resolve(P.voiceCuts);
+    const { rows } = hearCuts({ cutsDir, ids: cuts.map((c) => c.id), data: heardData, record: real });
+    const list = cuts.map((c) => rows.get(c.id)).filter(Boolean);
+    const faults = list.filter((r) => r.fault);
+    const blind = cuts.flatMap((c, i) => (c.boundaryAfter?.withoutWords ? [c.id, cuts[i + 1].id] : []));
+    const listen = list.filter((r) => !r.fault && (r.listenFirst || r.remake || blind.includes(r.id)));
+    for (const id of blind) if (!listen.some((r) => r.id === id) && rows.get(id) && !rows.get(id).fault) listen.push(rows.get(id));
+    const said = (r) => `${r.id}: the row "${r.spoken}"; ${r.first.model} heard "${r.first.heard}"${r.second ? `; ${r.second.model} heard "${r.second.heard}"` : ""} (${r.verdict})${blind.includes(r.id) ? "; a join of this row was placed without proof by words" : ""}`;
+    lines.push({ name: "the words heard in each cut file are the row's own words (speech-to-text, two hearings)", pass: faults.length === 0, detail: `STATED by a tool (${STT_TOOL}; ${STT_MODELS.join(" then ")}); the scene's words were placed by ${heard.model}, which heard ${heard.found} of the rows' ${heard.of} words in order. ${list.filter((r) => r.pass === true).length} of ${list.length} cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: ${faults.length ? faults.map(said).join(" | ") : "none"}. Not failed, to listen to first: ${listen.length ? listen.map(said).join(" | ") : "none"}.` });
+    for (const r of faults) if (!failedRows.includes(r.id)) failedRows.push(r.id);
+    words = { model: heard.model, sceneText: heard.text, faults: faults.map((r) => r.id), listen: listen.map((r) => ({ id: r.id, why: said(r) })), remake: list.filter((r) => !r.fault && r.remake).map((r) => r.id), rows: list };
+    if (JSON.stringify(heardData) !== heardBefore) writeHeard(heardData);
+  }
+  return { d, cuts, lines, top, failedRows, passed: lines.every((l) => l.pass), loud, made, words };
 };
 
 /** One row's cut, as the record writes it. */
-const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}`}` : ""}; file \`public/audio/voice/${c.id}.wav\``;
+const cutLine = ({ c, len }) => `  - ${c.id} (${c.speaker}): cut ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.words ? `; words ${f(c.words.start, 3)} to ${f(c.words.end, 3)}` : "; no words (a wordless sound)"}${c.boundaryAfter ? `; then ${c.boundaryAfter.silent ? `a silence of ${f(c.boundaryAfter.silence, 3)} s, cut at ${f(c.boundaryAfter.t, 3)}` : `NO SILENCE, cut at the quietest slice, ${f(c.boundaryAfter.t, 3)}: that slice (${E.checks.levelWindowSeconds} s) is ${f(c.boundaryAfter.quietestDb, 1)} dB under the scene's peak (silence is ${E.checks.silenceBelowPeakDb} dB under it), and the gap between the two rows' words by the timing data is ${f(c.boundaryAfter.wordsGap, 3)} s`}` : ""}; file \`audio/voice/cuts/${c.id}.wav\``;
+
+/**
+ * The kept take a scene's (or a line's) cuts are made from. Decision B30 (the lead, Dec 2, 2026, 2:50 AM MT): where
+ * the take and its remake both pass, the first take is kept and the remake is a take not kept. So: the first take
+ * if the last word of its ledger row is a pass; else the remake if it has one; else the first take.
+ */
+const stemToCut = (key, ledger = readLedger(P.ledger)) => {
+  const has = (x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`));
+  const first = `${key}.take1`;
+  const remake = `${key}.take1.remake`;
+  return keptTake([first, remake].filter(has), ledger);
+};
 
 /** Cuts a kept scene again with no call: for when the cutting or a check was at fault and not the take. */
 const recutScene = ({ key, sceneRows, inputs, reason }) => {
-  const stem = [`${key}.take1.remake`, `${key}.take1`].find((x) => fs.existsSync(path.join(P.voiceSource, `${x}.json`)));
+  const stem = stemToCut(key);
   if (!stem) fail(`${key} has no kept take to cut again.`);
   const takeFile = path.join(P.voiceSource, `${stem}.json`);
   const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
@@ -500,7 +625,10 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
       }
     }),
   );
-  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows });
+  // Since kit/addenda/009, section 3 (M22), a scene is cut by its sound and the words heard, and the take's record says so.
+  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true });
+  take.cutBy = CUT_BY_WORDS;
+  take.wordsHeard = { tool: STT_TOOL, model: m.words.model, scene: m.words.sceneText, faults: m.words.faults, listenFirst: m.words.listen, remakeOfALineAlone: m.words.remake };
   const r3 = (x) => Math.round(x * 1000) / 1000;
   const moved = m.made.filter(({ c }) => !before[c.id] || before[c.id].start !== r3(c.cut.start) || before[c.id].end !== r3(c.cut.end));
   const still = m.made.filter((x) => !moved.includes(x)).map(({ c }) => c.id);
@@ -524,11 +652,28 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
     "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):",
     ...m.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
     `- Rows that failed a check: ${m.failedRows.length ? m.failedRows.join(", ") : "none"}`,
-    "- Wrong words by a speech-to-text check: not run",
+    `- How the cuts were placed: by the scene's measured silences, found by the words ${m.words.model} heard on the scene (\`kit/addenda/009\`, section 3, M22). The scene as heard (STATED by a tool): "${m.words.sceneText.trim()}"`,
+    ...m.cuts.filter((c) => c.boundaryAfter).map((c) => `  - after ${c.id}: ${c.boundaryAfter.how}; ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silenceAt.from, 3)} to ${f(c.boundaryAfter.silenceAt.to, 3)}` : "NO MEASURED SILENCE"}${c.boundaryAfter.withoutWords ? "; PLACED WITHOUT PROOF BY WORDS, both rows to listen to first" : ""}`),
+    `- Wrong words by a speech-to-text check (\`kit/addenda/009\`, section 5, M24; ${STT_TOOL}; ${STT_MODELS.join(" then ")}; a tool's word, not a hearing): ${m.words.faults.length ? `a fault by both hearings: ${m.words.faults.join(", ")}` : "no fault"}; to listen to first: ${m.words.listen.length ? "" : "none"}`,
+    ...m.words.listen.map((x) => `  - ${x.why}`),
     "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
     "",
   ].join("\n");
   fs.writeFileSync(recordFile, (fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" : "") + section);
+  {
+    // The second cut's verdict goes on the take's own ledger row: the order reads the ledger.
+    const rows = readLedger(P.ledger);
+    let index = -1;
+    rows.forEach((r, i) => {
+      // The row of the take that was cut (its note names the kept file); a ledger before the names were kept: the last row.
+      if (r.row_id === key && r.kind === "voice" && num(r.credits_charged) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note) && (r.note.includes(`kept ${stem}.wav`) || !/\bkept [^\s;]+\.wav/.test(r.note))) index = i;
+    });
+    if (index >= 0) {
+      const failed = m.lines.filter((l) => !l.pass).map((l) => l.name);
+      rows[index].note = `${rows[index].note}; cut again with no call (${mtNow()}): ${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}`;
+      writeLedger(P.ledger, rows);
+    }
+  }
   console.log(`Cut the kept scene ${stem} again. No call, no credits. Why: ${reason}`);
   for (const { c, len } of m.made) console.log(`  ${c.id} ${c.speaker}: ${f(c.cut.start, 3)} to ${f(c.cut.end, 3)} (${f(len, 3)} s)${c.boundaryAfter ? `, then ${c.boundaryAfter.silent ? `silence ${f(c.boundaryAfter.silence, 3)} s` : "NO SILENCE"}` : ""}`);
   for (const l of m.lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
@@ -539,12 +684,42 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
   process.exit(m.passed ? 0 : 3);
 };
 
+/** The piece a line made alone belongs to, while the scene command works on that line (kit/addenda/004, section 5). */
+let lineOf = null;
 const cmdScene = () => {
   if (!flag("recut")) needWrapper();
-  const key = flag("piece");
-  const piece = pieces().find((p) => p.key === key);
+  let key = flag("piece");
+  let piece = pieces().find((p) => p.key === key);
   if (!piece) fail(`No piece "${key}" in ${config.talk.reviewSet}. Nothing was bought.`);
   const all = JSON.parse(fs.readFileSync(path.join(root, "script/lines.json"), "utf8"));
+  // kit/addenda/004, section 5 (M17; Decision B23): a piece that is not a conversation is made one line at a time.
+  const lineId = flag("line");
+  const how = madeAs(piece, scriptMoments());
+  if (lineId) {
+    if (lineId === true || !piece.ids.includes(lineId)) fail(`--line needs a row of the piece ${key}. Nothing was bought.`);
+    if (how !== "lines") fail(`The piece ${key} is a conversation (a \`sequence\` moment or a reply chain, script/moments.json): it is made as one scene, not one line at a time (kit/11-TALK.md, section 7). Nothing was bought.`);
+    const row = all.find((l) => l.id === lineId);
+    if (!row) fail(`The row ${lineId} is not in script/lines.json. Nothing was bought.`);
+    const whole = piece;
+    const chars = (id) => {
+      const r = all.find((l) => l.id === id);
+      return sceneCharacters(sceneInputs([r], E.voices));
+    };
+    // The planned calls of the whole piece, each rounded up, against what the piece cost as one scene.
+    const price = voicePrice(readLedger(P.ledger));
+    const sum = whole.ids.reduce((t, id) => t + Math.ceil(chars(id) * price), 0);
+    const most = Math.floor(Math.ceil(whole.ids.reduce((t, id) => t + chars(id), 0) * price) * LINES_SUM_OVER_SCENE);
+    if (sum > most) fail(`The ${whole.ids.length} rows of ${key}, each made alone and rounded up, are planned at ${sum} credits, over ${most} (the piece as one scene and ${Math.round((LINES_SUM_OVER_SCENE - 1) * 100)} in 100 for rounding; Decision B23). Nothing was bought.`);
+    // The first line voiced alone gives the price a character of a line; over 1 credit a character the piece stops.
+    const dear = readLedger(P.ledger).find((r) => r.kind === "voice" && r.note.includes(LINE_NOTE) && num(r.credits_charged) > 0 && num(r.credits_charged) / Math.max(1, num(r.seconds_or_characters)) > LINE_PRICE_STOP);
+    if (dear && dear.row_id !== lineId) fail(`A line voiced alone (${dear.row_id}) cost ${dear.credits_charged} credits for ${dear.seconds_or_characters} characters, more than ${LINE_PRICE_STOP} credit a character: no further line is bought until the lead answers (kit/addenda/004, section 5). Nothing was bought.`);
+    // The proof first (Decision B23): the shortest row alone, and no other row until its proof is written down.
+    const proof = proofLine(whole, all);
+    if (!LINE_PROOF[key] && lineId !== proof) fail(`The proof of the shape and the price comes first: the row ${proof} of ${key}, made alone, its checks passed on the file that ships (Decision B23). Only then the other rows. Nothing was bought.`);
+    lineOf = key;
+    piece = { key: lineId, name: `${whole.name}: the row ${lineId}, made alone`, ids: [lineId], characters: chars(lineId) - (row.kind !== "line" ? wordlessFiller.length : 0) };
+    key = lineId;
+  } else if (how === "lines" && !flag("recut")) fail(`The piece ${key} is not a conversation: every one of its rows sits in a moment that is neither a \`sequence\` nor a reply chain (script/moments.json). Its rows are made one line at a time: --piece ${key} --line <row id> (kit/addenda/004, section 5). Nothing was bought.`);
   const sceneRows = piece.ids.map((id) => all.find((l) => l.id === id));
   const missing = piece.ids.filter((_, i) => !sceneRows[i]);
   if (missing.length) fail(`The piece ${key} names rows that are not in script/lines.json: ${missing.join(", ")}. Nothing was bought.`);
@@ -566,7 +741,6 @@ const cmdScene = () => {
   let rows = closeCutOff(readLedger(P.ledger));
   const bought = (rowId) => rows.some((r) => r.row_id === rowId && num(r.credits_charged) > 0 && !/failed|refused|cut off|thrown away/i.test(r.note));
   if (!bought(E.priceTest.sound)) fail(`The order (elevenlabs.order): the price test, the sound ${E.priceTest.sound}, is bought first. Nothing was bought.`);
-  if (!config.faces.earlyPieces.includes(key) && !flag("order-open")) fail(`The order (elevenlabs.order): after the price test come the two early talk pieces (${config.faces.earlyPieces.join(", ")}); the rest of the review talking comes after the game's sounds. Nothing was bought.`);
   if (rows.some((r) => r.kind === "voice" && /named another model/i.test(r.note))) fail(`A voice answer named a model other than ${E.voiceModel}. Nothing more is asked of the voices until the manager answers (kit/12-SOUND.md, section 5). Nothing was bought.`);
 
   // Takes: one. The one remake is the scene's whole call again (kit/11-TALK.md, section 7).
@@ -588,6 +762,8 @@ const cmdScene = () => {
   } else if (good.length) fail(`${key} has its one take in the ledger. A second is only the one remake after a failed check (--remake "<reason>"). Nothing was bought.`);
   else if (mine.some((r) => /failed call/.test(r.note) && num(r.credits_charged) > 0)) fail(`${key} has a failed call that was charged. One retry at most, once the failure is understood: --retry "<what failed>". Nothing was bought.`);
 
+  orderGuard(rows, { kind: "voice", id: key, take: 1, remake: Boolean(remake) });
+
   // The model must be one the account lists for voices (costs nothing to ask).
   if (!dry) {
     const { status, json } = getJson("/v1/models");
@@ -608,7 +784,7 @@ const cmdScene = () => {
     if (before.left < planned) fail(`Not bought: the account has ${before.left} credits left and this call is planned at ${planned}. The manager is told.`, 4);
 
     const body = { inputs, model_id: E.voiceModel };
-    const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; one scene of ${sceneRows.length} rows (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
+    const planned_ = planRow(rows, { time_mt: mtNow(), row_id: key, kind: "voice", model: E.voiceModel, seconds_or_characters: String(characters), planned_credits: String(planned), note: `${why}; ${lineOf ? `${LINE_NOTE}, of the piece ${lineOf}` : `one scene of ${sceneRows.length} rows`} (${piece.ids.join(" ")}); format ${format}; account before ${before.left}` });
     rows = planned_.rows;
     writeLedger(P.ledger, rows);
     console.log(`Planned ${planned} credits for the scene ${key} (${why}; ${characters} characters in ${sceneRows.length} rows); running total ${may.total} of ${E.cap}; the account has ${before.left}. Calling.`);
@@ -642,14 +818,14 @@ const cmdScene = () => {
     }
     // The account's counter lags a call by up to a minute: where neither the header nor the history gives
     // the charge, a drop of 0 after an answered call is read again for up to 75 s.
-    let after = readAccount();
     const told = (headerCost !== null && Number.isFinite(headerCost)) || (hist.found && Number.isFinite(hist.charged));
-    for (let i = 0; i < 15 && !dry && res.status === 200 && !told && before.left - after.left === 0; i++) {
+    let after = readAccountAfter(before, told ? 1 : 5);
+    for (let i = 0; i < 15 && !dry && res.status === 200 && !told && after.left !== null && before.left - after.left === 0; i++) {
       spawnSync("sleep", ["5"]);
-      after = readAccount();
+      after = readAccountAfter(before, 5);
     }
-    const drop = before.left - after.left;
-    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : hist.found && Number.isFinite(hist.charged) ? hist.charged : Math.max(0, drop);
+    const drop = after.left === null ? 0 : before.left - after.left;
+    const charged = headerCost !== null && Number.isFinite(headerCost) ? headerCost : hist.found && Number.isFinite(hist.charged) ? hist.charged : answered && after.left === null ? planned : Math.max(0, drop);
     const how = headerCost !== null && Number.isFinite(headerCost) ? "the API's character-cost header" : hist.found && Number.isFinite(hist.charged) ? "the service's history item of the call" : "the drop between the two account reads (the API reported no cost)";
 
     if (!answered) {
@@ -712,6 +888,7 @@ const cmdScene = () => {
     if (formatNow().voiceMeasured !== true) fs.writeFileSync(P.format, JSON.stringify({ ...formatNow(), voiceFormat: format, voiceMeasured: true, voiceWhen: mtNow(), voiceNote: `The account (tier ${after.tier}) answered a voice scene in ${format}.` }, null, 1) + "\n");
 
     const { d, cuts, lines, top, failedRows, passed, loud, made } = measureScene({ key, stem, kept, answer, inputs, sceneRows });
+    rows = noteChecks(rows, planned_.index, lines);
     const { audio_base64: _sound, ...rest } = answer;
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify({ piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows, answer: rest }, null, 1) + "\n");
 
@@ -740,7 +917,7 @@ const cmdScene = () => {
       "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):",
       ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`),
       `- Rows that failed a check: ${failedRows.length ? failedRows.join(", ") : "none"}`,
-      "- The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence. The format the game loads is chosen by measurement later, and each file is made again from the same cut then",
+      "- The files a row are 16-bit WAV at the scene's own rate, each with a 5 ms fade at both ends placed in the silence, kept under `audio/voice/cuts/` (they do not ship). `npm run sound -- ship` encodes each into the two sets the game loads (`audio/FORMAT.json`, key `game`)",
       "- Wrong words by a speech-to-text check: not run",
       "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)",
       "",
@@ -759,6 +936,323 @@ const cmdScene = () => {
   }
 };
 
-const commands = { account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, buy: cmdBuy, scene: cmdScene };
+
+// ---- the plan, the next call, shipping (no call is made by any of these) ----
+
+const MANIFEST = () => path.join(P.ship, "manifest.json");
+const shipContext = () => {
+  const format = formatNow();
+  if (!format.game) fail("audio/FORMAT.json has no key `game`: the format the game loads is not chosen yet. Nothing was shipped.");
+  const ledger = readLedger(P.ledger);
+  // The takes of a unit that failed two of three blind descriptions, by file name (kit/addenda/006).
+  const byDescription = (id, n, unit = "take") => ledger.filter((r) => r.row_id === id && r.kind === "sound" && failedByDescription(r.note)).map((r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1]).filter((f) => f && new RegExp(`\\.${unit}${n}(\\.remake)?\\.wav$`).test(f));
+  return { byDescription, firstTakeShips: (id, take) => firstTakeShips(ledger, id, take), state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, pieceState: (id, n) => unitState(ledger, id, "sound", n, E.paidRetries, "piece").state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+};
+
+/** The credits that went to takes not kept, from the ledger and the list of what ships. */
+const notKeptNow = (rows) => {
+  const m = readManifest(MANIFEST());
+  // The take a shipped cut was made from, as the cut's own timing file names it (Decision B30).
+  const voiceTakes = new Map();
+  for (const e of m.voice) {
+    try {
+      const t = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${e.id}.json`), "utf8"));
+      if (t.take) voiceTakes.set(e.piece, `${t.take}.wav`);
+    } catch {}
+  }
+  return notKept(rows, { soundFiles: new Set(m.sfx.map((e) => e.take_file ?? path.basename(e.source))), voicePieces: new Set(m.voice.map((e) => e.piece)), voiceTakes });
+};
+
+const cmdPlan = () => {
+  const rows = readLedger(P.ledger);
+  const plan = planNow(rows);
+  const now = new Date();
+  console.log(`The plan, ${mtNow()}: kit/12-SOUND.md, section 5, from the counted lists (sound/sounds.json, ${config.talk.reviewSet}) at the prices the ledger gives.`);
+  console.log(`Prices: sounds ${f(plan.prices.sound, 2)} credits a second (${plan.prices.soundMeasured ? "MEASURED from the ledger" : "STATED"}; stated ${E.statedPrices.soundCreditsPerSecond}); voice ${f(plan.prices.voice, 4)} credits a character (${plan.prices.voiceMeasured ? "MEASURED from the ledger" : "STATED"}; stated ${E.statedPrices.voiceCreditsPerCharacter}). Each call is rounded up; a cue or wordless row sends ${wordlessFiller.length} characters more.`);
+  console.log("");
+  for (const r of plan.rows) {
+    if (r.key === "stop") {
+      console.log(`---- ${r.words} ----`);
+      continue;
+    }
+    const what = r.units.length ? `${r.ids.length} ${r.units[0].kind === "sound" ? "sound rows" : "scenes"}, ${r.calls} calls, ${f(r.amount, 1)} ${r.units[0].kind === "sound" ? "s" : "characters"}, ${r.atPrice} credits at the price` : "not counted here: never bought by this command";
+    const state = !r.above ? "below the stop: not bought" : r.open ? (plan.nextOpen === r ? "OPEN: the next to buy" : "waiting its turn") : r.held ? `NOT WHOLE: ${r.held} calls held${r.failed ? ", and failed takes" : ""}` : r.failed ? "closed, with failed takes" : "bought";
+    console.log(`${r.above ? "" : "  (below) "}"${r.words}"`);
+    console.log(`    ${what}`);
+    if (r.units.length) console.log(`    bought ${r.bought}, failed ${r.failed}, still to make ${r.waiting}${r.held ? `, held ${r.held} (${r.heldCost} credits at the price)` : ""}; spent ${r.spent} (remakes and failed calls counted); left ${r.left}. ${state}`);
+    if (r.key === "shop" && r.above) {
+      const may = shopMayOpen(plan, now);
+      console.log(`    the manager's call M7: ${may.ok ? `may be bought (it is after ${SHOP_NOT_BEFORE.words}, and the projection ${plan.projection} is at or under the cap)` : `REFUSED now: ${may.why}`}`);
+    }
+    const held = r.units.filter((u) => u.state === "held");
+    if (held.length) console.log(`    held, ${[...new Set(held.map((u) => u.decision))].join(", ")}: ${held[0].why}: ${[...new Set(held.map((u) => u.id))].join(", ")}${held.some((u) => u.was === "remake due") ? `. Of these, a failed take with no remake bought: ${held.filter((u) => u.was === "remake due").map((u) => u.id).join(", ")}` : ""}`);
+    const failed = r.units.filter((u) => u.state === "failed");
+    if (failed.length) console.log(`    failed: ${failed.map((u) => `${u.id}${u.takes > 1 ? ` take ${u.take}` : ""} (${u.why})`).join("; ")}`);
+  }
+  console.log("");
+  const sound = plan.rows.filter((r) => r.above && r.units[0]?.kind === "sound");
+  const voice = plan.rows.filter((r) => r.above && r.units[0]?.kind === "voice");
+  const sum = (list, k) => list.reduce((t, r) => t + r[k], 0);
+  console.log(`Above the stop at the price, one call a take and no remake: sounds ${sum(sound, "atPrice")} (${sum(sound, "calls")} calls, ${f(sum(sound, "amount"), 1)} s); talking ${sum(voice, "atPrice")} (${sum(voice, "calls")} scenes, ${sum(voice, "amount")} characters); together ${sum(sound, "atPrice") + sum(voice, "atPrice")}.`);
+  console.log(`Spent: ${plan.spent} of ${plan.cap} (the ledger). Left to buy above the stop: ${plan.left}${plan.held ? `, and ${plan.held} held (kept in the projection: a hold is not a saving)` : ""}. Projection: ${plan.projection} of ${plan.cap}${plan.projection <= plan.cap ? `; ${plan.cap - plan.projection} of the cap stays unspent ("The cap is a ceiling, not a target")` : ": OVER THE CAP"}. Without the buy menu's sounds: ${plan.projectionWithoutShop}.`);
+  const nk = notKeptNow(rows);
+  console.log(`Credits that went to takes not kept: ${nk.credits} of the ${plan.spent} spent, in ${nk.rows.length} ledger rows (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5).`);
+  for (const r of nk.rows) console.log(`    ${r.credits}: ${r.row_id}${r.file ? ` (${r.file})` : ""}: ${r.why}`);
+  const next = nextCall(plan, now);
+  console.log(next.unit ? `Next call: ${next.unit.kind} ${next.unit.id}, take ${next.unit.take}${next.remake ? ", its one remake" : next.retry ? ", its one retry" : ""}, ${next.unit.cost} credits, in the row "${next.row.words}".` : `Next call: none: ${next.why}.`);
+
+  // What ships (kit/addenda/005, road A): both sets against budgets.site.
+  console.log("");
+  const format = formatNow();
+  if (!format.game) return console.log("What ships: the game's format is not chosen (audio/FORMAT.json has no key `game`).");
+  const sets = setsOf(format);
+  const m = readManifest(MANIFEST());
+  const now_ = megabytes(m);
+  // Sounds: every take's whole seconds at the set's bit rate (an upper bound: a `perf` row ships only its pieces; a wrapped loop ships one second more).
+  const soundSeconds = sum(plan.rows.filter((r) => r.above && r.units[0]?.kind === "sound"), "amount");
+  const loops = sounds().filter((x) => x.loop === true || x.kind === "loop").length;
+  // Talk: seconds a character, from the scenes that are kept.
+  let cutSeconds = 0;
+  let cutCharacters = 0;
+  for (const v of m.voice) {
+    cutSeconds += v.seconds;
+  }
+  for (const r of rows) if (r.kind === "voice" && num(r.credits_charged) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note)) cutCharacters += num(r.seconds_or_characters);
+  const perCharacter = cutCharacters > 0 && cutSeconds > 0 ? cutSeconds / cutCharacters : null;
+  const reviewCharacters = sum(voice, "amount");
+  const scriptCharacters = scriptLines().reduce((t, l) => t + (l.kind === "line" ? String(l.v4 ?? "").length : `[${l.text}]`.length + wordlessFiller.length), 0);
+  console.log(`What ships (road A of kit/addenda/005: both sets ship, a player downloads one). 1 MB is 1,000,000 bytes. budgets.site: ${config.budgets.site.totalMb} MB in all, ${config.budgets.site.largestFileMb} MB the largest file.`);
+  for (const set of sets) {
+    const soundMb = (soundSeconds * set.sfx.kbps * 1000) / 8 / 1e6 + (set.wrapLoops ? (loops * 2 * 0.5 * set.sfx.kbps * 1000) / 8 / 1e6 : 0);
+    const talkMb = (chars) => (perCharacter === null ? NaN : (chars * perCharacter * set.talk.kbps * 1000) / 8 / 1e6);
+    const longest = Math.max(...sounds().map((x) => x.seconds));
+    console.log(`  Set public/audio/${set.name}/ (${set.ext}; sounds ${set.sfx.kbps} kb/s, talk ${set.talk.kbps} kb/s): on disk now ${f(now_[set.name]?.mb ?? 0, 3)} MB in ${m.sfx.length + m.voice.length} files (MEASURED). Projected: sounds above the stop ${f(soundMb, 1)} MB (${f(soundSeconds, 1)} s; an upper bound), review talking ${f(talkMb(reviewCharacters), 1)} MB, the whole script's talking ${f(talkMb(scriptCharacters), 1)} MB (${scriptCharacters} characters at ${perCharacter === null ? "an unknown" : f(perCharacter, 4)} s a character, MEASURED on the kept cuts); the longest sound (${longest} s) ${f((longest * set.sfx.kbps * 1000) / 8 / 1e6, 2)} MB.`);
+  }
+  const total = sets.reduce((t, set) => t + (soundSeconds * set.sfx.kbps * 1000) / 8 / 1e6 + (perCharacter === null ? 0 : (scriptCharacters * perCharacter * set.talk.kbps * 1000) / 8 / 1e6), 0);
+  console.log(`  Both sets, every sound above the stop and the whole script's talking: about ${f(total, 1)} MB of budgets.site.totalMb ${config.budgets.site.totalMb} MB (a projection; music is not in it).`);
+};
+
+const cmdNext = () => {
+  const rows = readLedger(P.ledger);
+  const plan = planNow(rows);
+  const next = nextCall(plan, new Date());
+  console.log(JSON.stringify(next.unit ? { kind: next.unit.kind, id: next.unit.id, take: next.unit.take, cost: next.unit.cost, remake: next.remake, retry: Boolean(next.retry), row: next.row.words, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection } : { kind: null, why: next.why, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection }));
+};
+
+const MARK = { start: "<!-- shipped: written by `npm run sound -- ship`; made again each time -->", end: "<!-- end of shipped -->" };
+const putShipped = (recordFile, title, lines) => {
+  const old = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8") : `# ${title}\n`;
+  const a = old.indexOf(MARK.start);
+  const b = old.indexOf(MARK.end);
+  const bare = (a >= 0 && b > a ? old.slice(0, a) + old.slice(b + MARK.end.length) : old).trimEnd();
+  fs.writeFileSync(recordFile, `${bare}\n\n${MARK.start}\n## What ships\n\n${lines.join("\n")}\n${MARK.end}\n`);
+};
+
+/**
+ * Every kept sound take checked again with no call, as the checks stand now (a check's rule may change after a
+ * take is bought: kit/addenda/007, M13 and M14). Where the verdict is not what the ledger's row says, the row's
+ * note gets the new word (the last word on the checks wins: pipeline/sound/lib/plan.mjs, checksSay) and the
+ * row's record gets the lines. No call is made and no credits are spent.
+ *   npm run sound -- recheck "<why the takes are checked again>"
+ */
+const cmdRecheck = () => {
+  const why = args[1] && !args[1].startsWith("--") ? args[1] : null;
+  if (!why) fail('recheck needs its reason: npm run sound -- recheck "<why>".');
+  const rows = readLedger(P.ledger).map((r) => ({ ...r }));
+  // The records' folder is made where it is not there yet (a run with --dry writes under out/work/sound/dry/).
+  fs.mkdirSync(P.records, { recursive: true });
+  const changed = [];
+  let looked = 0;
+  for (const r of rows) {
+    const kept = /\bkept ([^\s;]+\.wav)/.exec(r.note);
+    const row = sounds().find((x) => x.id === r.row_id);
+    if (r.kind !== "sound" || !kept || !row || !fs.existsSync(path.join(P.source, kept[1]))) continue;
+    looked++;
+    const d = decode(path.join(P.source, kept[1]));
+    // A file bought one event a call is one piece: it gets the checks of a piece, as when it was bought, and never
+    // the checks of the whole row (which would read it as a row with its pieces missing).
+    const isPiece = /\.piece(\d+)(\.remake)?\.wav$/.exec(kept[1]);
+    const lines = isPiece ? checkPiece(d.mono, d.rate, pieceRow(row, Number(isPiece[1]), soundPrice(rows)), E.checks) : checkSound(d.mono, d.rate, row, checksFor(row, E.checks, kept[1]));
+    if (d.channels > 1) {
+      const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
+      const i = lines.findIndex((l) => l.name === "no clipping");
+      if (i >= 0) lines[i] = { name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale in the worse of ${d.channels} channels` };
+    }
+    const failed = lines.filter((l) => !l.pass).map((l) => l.name);
+    const now = failed.length ? "not passed" : "passed";
+    const was = checksSay(r.note);
+    if (was === now) continue;
+    // A take that failed two of three blind descriptions stays failed: the measured checks are not the last word
+    // on it (kit/addenda/006), and measuring them again never lifts a description's verdict.
+    if (now === "passed" && failedByDescription(r.note)) continue;
+    r.note = `${r.note}; checked again with no call (${mtNow()}: ${why}): ${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}`;
+    changed.push(`${kept[1]}: was ${was}, now ${now}${failed.length ? ` (${failed.join(" + ")})` : ""}`);
+    const recordFile = path.join(P.records, `${row.id}.md`);
+    const old = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8") : `# ${row.id}\n`;
+    const at = old.indexOf(MARK.start);
+    const section = [`## \`${kept[1]}\` checked again with no call (${mtNow()})`, "", `- Why: ${why}`, `- The ledger's row said the checks were ${was}; they are now ${now.toUpperCase()}. No call was made and no credits were spent`, ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`), ""].join("\n");
+    fs.writeFileSync(recordFile, at >= 0 ? `${old.slice(0, at).trimEnd()}\n\n${section}\n${old.slice(at)}` : `${old.trimEnd()}\n\n${section}`);
+  }
+  // Every kept voice take (a scene, or a line voiced alone; a take and its remake each by itself), measured and cut
+  // into a scratch folder with no call. The cuts under audio/voice/cuts/ are made again only for a row whose
+  // verdict changed, from the take that is kept (stemToCut).
+  const all = scriptLines();
+  const voiceChanged = [];
+  const recut = new Map();
+  let voiceLooked = 0;
+  const scratch = path.join(tmpDir, "recheck-cuts");
+  for (const r of rows) {
+    const keptName = /\bkept ([^\s;]+)\.wav/.exec(r.note);
+    if (r.kind !== "voice" || !keptName || BAD_CALL.test(r.note)) continue;
+    const stem = keptName[1];
+    const takeFile = path.join(P.voiceSource, `${stem}.json`);
+    const kept = path.join(P.voiceSource, `${stem}.wav`);
+    if (!fs.existsSync(takeFile) || !fs.existsSync(kept)) continue;
+    const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
+    const key = r.row_id;
+    const piece = pieces().find((p) => p.key === key);
+    const ids = piece ? piece.ids : [key];
+    const sceneRows = ids.map((id) => all.find((l) => l.id === id));
+    if (sceneRows.some((x) => !x)) continue;
+    const inputs = sceneInputs(sceneRows, E.voices);
+    if (JSON.stringify(take.inputs) !== JSON.stringify(inputs)) {
+      console.log(`  ${stem}: the texts of the kept take are not the texts of the script as it is now; not checked again.`);
+      continue;
+    }
+    voiceLooked++;
+    const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, cutsDir: scratch, byWords: take.cutBy === CUT_BY_WORDS });
+    const failed = m.lines.filter((l) => !l.pass).map((l) => l.name);
+    const now = failed.length ? "not passed" : "passed";
+    const was = checksSay(r.note);
+    const lineOfPiece = (/one line alone, of the piece ([^\s;(]+)/.exec(r.note) ?? [])[1] ?? null;
+    console.log(`  ${stem}: ${now}${failed.length ? ` (${failed.join(" + ")}; rows: ${m.failedRows.join(", ") || "none named"})` : ""}`);
+    // What the row's note last said failed, by name: a take that still fails, but on other checks than before, has
+    // changed too, and its row and its record say so.
+    const said = was === "not passed" ? ([...r.note.matchAll(/check not passed: ([^;]*)/g)].pop() ?? [])[1] : "";
+    const saidNames = String(said ?? "").split(" + ").map((x) => x.trim()).filter(Boolean).sort().join(" + ");
+    const sameNames = saidNames === [...failed].sort().join(" + ");
+    if (was === now && (now === "passed" || sameNames)) continue;
+    r.note = `${r.note}; checked again with no call (${mtNow()}: ${why}): ${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}`;
+    voiceChanged.push(`${stem}.wav: was ${was}${was === "not passed" ? ` (${saidNames})` : ""}, now ${now}${failed.length ? ` (${failed.join(" + ")})` : ""}`);
+    take.failedRows = m.failedRows;
+    take.rechecks = [...(take.rechecks ?? []), { when: mtNow(), why, was, now, failed }];
+    fs.writeFileSync(takeFile, JSON.stringify(take, null, 1) + "\n");
+    const recordFile = path.join(P.records, `talk.${key}.md`);
+    const section = ["", `## \`${stem}.wav\` checked again with no call (${mtNow()})`, "", `- Why: ${why}`, `- The ledger's row said the checks were ${was}${was === "not passed" ? ` (${saidNames})` : ""}; they are now ${now.toUpperCase()}${failed.length ? ` (${failed.join(" + ")})` : ""}. No call was made and no credits were spent. The kept take and its kept timing data were measured again as the checks stand now: \`npm run sound -- recheck "<why>"\``, "- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):", ...m.lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`), `- Rows that failed a check: ${m.failedRows.length ? m.failedRows.join(", ") : "none"}`, "- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)", ""].join("\n");
+    fs.writeFileSync(recordFile, (fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8").trimEnd() + "\n" : `# talk.${key}\n`) + section);
+    if (was !== now) recut.set(key, { sceneRows, inputs, lineOfPiece });
+  }
+  writeLedger(P.ledger, rows);
+  // The cuts of every row whose verdict changed are made again from the take that is kept: the first take where it
+  // passes, the remake where only the remake does (Decision B30).
+  const cutFrom = [];
+  for (const [key, x] of recut) {
+    const stem = stemToCut(key, rows);
+    const take = JSON.parse(fs.readFileSync(path.join(P.voiceSource, `${stem}.json`), "utf8"));
+    lineOf = x.lineOfPiece;
+    measureScene({ key, stem, kept: path.join(P.voiceSource, `${stem}.wav`), answer: take.answer, inputs: x.inputs, sceneRows: x.sceneRows, byWords: take.cutBy === CUT_BY_WORDS });
+    lineOf = null;
+    const others = rows.filter((r) => r.row_id === key && r.kind === "voice" && /\bkept ([^\s;]+)\.wav/.test(r.note) && !r.note.includes(`kept ${stem}.wav`) && !BAD_CALL.test(r.note)).map((r) => /\bkept ([^\s;]+\.wav)/.exec(r.note)[1]);
+    const line = `${key}: the cuts under audio/voice/cuts/ are made from \`${stem}.wav\`${others.length ? `; not kept: ${others.map((o) => `\`${o}\``).join(", ")}` : ""}`;
+    cutFrom.push(line);
+    const recordFile = path.join(P.records, `talk.${key}.md`);
+    fs.writeFileSync(recordFile, fs.readFileSync(recordFile, "utf8").trimEnd() + `\n\n- After the check above (${mtNow()}): ${line}. Where a take and its remake both pass, the first take is kept and the remake is a take not kept (Decision B30); the cause of a remake that is not kept for that reason: the build's own check misread the last full stop's time.\n`);
+  }
+  console.log(`Checked again, no call: ${looked} kept sound takes; ${changed.length} verdicts changed.`);
+  for (const c of changed) console.log(`  ${c}`);
+  console.log(`Checked again, no call: ${voiceLooked} kept voice takes; ${voiceChanged.length} verdicts changed.`);
+  for (const c of voiceChanged) console.log(`  ${c}`);
+  for (const c of cutFrom) console.log(`  ${c}`);
+};
+
+const cmdShip = () => {
+  const ctx = shipContext();
+  const only = flag("id");
+  const onlyPiece = flag("piece");
+  const m = readManifest(MANIFEST());
+  const g = ctx.format.game;
+  m.note = "The sound files that ship, written by `npm run sound -- ship` (pipeline/sound/lib/ship.mjs). Two sets (kit/addenda/005, road A): the game loads the first and, if its decode test fails at the start, the second. Sources are the WAV files under audio/, which do not ship. Seconds are measured on the shipped file decoded by ffmpeg. A loop's `start` and `end` are the stretch the game repeats; `proven` is the loop check of kit/12-SOUND.md, section 6, on the decoded shipped file.";
+  m.sets = Object.fromEntries(ctx.sets.map((s, i) => [s.name, { choice: i === 0 ? "first" : "second", folder: `public/audio/${s.name}`, extension: s.ext, encoder: s.codec[1], sampleRate: s.rate, effectsAndLoops: s.sfx, talk: s.talk, loops: s.wrapLoops ? "always wrapped" : "as they are when the loop check passes on the decoded file; wrapped when it does not" }]));
+  const all = sounds();
+  const rowsToShip = all.filter((s) => (only ? s.id === only : !onlyPiece) && Array.from({ length: s.takes }, (_, i) => i + 1).some((t) => fs.existsSync(path.join(P.source, `${s.id}.take${t}.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.take${t}.remake.wav`)) || fs.existsSync(path.join(P.source, `${s.id}.piece${t}.wav`))));
+  const loopFaults = [];
+  const readFaults = [];
+  const readBackOf = (id, files) => {
+    for (const [name, x] of Object.entries(files ?? {})) if (!x.readBack?.pass) readFaults.push(`${x.file} (${id}, set ${name}): ${(x.readBack?.lines ?? ["no read-back"]).filter((l) => !l.startsWith("PASS")).join("; ")}`);
+  };
+  for (const row of rowsToShip) {
+    for (const old of m.sfx.filter((e) => e.row === row.id)) for (const set of ctx.sets) fs.rmSync(path.join(root, old.files?.[set.name]?.file ?? "none"), { force: true });
+    const { entries, lines, notShipped } = shipSound(row, ctx);
+    m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
+    m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
+    const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
+    putShipped(path.join(P.records, `${row.id}.md`), row.id, [...head, ...lines, "- Listening: UNKNOWN (nobody in the build can hear)"]);
+    for (const e of entries) readBackOf(e.id, e.files);
+    for (const e of entries) if (e.loop) for (const [name, s] of Object.entries(e.loop.sets)) if (!s.proven) loopFaults.push(`${e.id} in the set ${name}${e.loop.source.pass ? "" : " (the source fails the loop check too)"}`);
+    console.log(`Shipped ${row.id}: ${entries.map((e) => `${e.id}${e.loop ? ` (loop: ${Object.entries(e.loop.sets).map(([n, s]) => `${n} ${s.wrapped ? "wrapped" : "as it is"} ${s.proven ? "PASS" : "FAIL"}`).join(", ")})` : ""}`).join(", ") || "nothing kept"}`);
+  }
+  const order = new Map(all.map((s, i) => [s.id, i]));
+  m.sfx.sort((a, b) => order.get(a.row) - order.get(b.row) || a.id.localeCompare(b.id, "en", { numeric: true }));
+
+  // Voice: every cut under audio/voice/cuts/ (or one piece's rows).
+  if (!only && fs.existsSync(P.voiceCuts)) {
+    const ids = fs.readdirSync(P.voiceCuts).filter((n) => n.endsWith(".wav")).map((n) => n.slice(0, -4)).sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    const wanted = onlyPiece ? ids.filter((id) => JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")).piece === onlyPiece) : ids;
+    // A scene whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT; kit/addenda/004, section 5).
+    const voiceLedger = readLedger(P.ledger);
+    const sceneOf = (id) => JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")).piece;
+    const sceneOk = new Map();
+    for (const id of wanted) {
+      const scene = sceneOf(id);
+      if (!sceneOk.has(scene)) {
+        const ok = unitState(voiceLedger, scene, "voice", 1, E.paidRetries).state === "bought";
+        sceneOk.set(scene, ok);
+        m.notShipped = (m.notShipped ?? []).filter((x) => x.row !== scene);
+        if (!ok) m.notShipped.push({ row: scene, take: 1, why: `the scene \`${scene}\` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins` });
+      }
+      if (!sceneOk.get(scene)) {
+        const old = m.voice.find((v) => v.id === id);
+        for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
+        for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
+        m.voice = m.voice.filter((v) => v.id !== id);
+        continue;
+      }
+      const e = shipVoice(id, ctx);
+      if (e) m.voice = [...m.voice.filter((v) => v.id !== id), e];
+      if (e) readBackOf(e.id, e.files);
+    }
+    m.voice.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
+    console.log(`Shipped ${wanted.length} voice cuts${onlyPiece ? ` of the scene ${onlyPiece}` : ""}.`);
+  }
+
+  // The decode test of kit/addenda/005: one short shipped file a set, a copy of the first kept piece of the price test's sound.
+  const testOf = m.sfx.find((e) => e.row === E.priceTest.sound) ?? m.sfx.filter((e) => !e.loop).sort((a, b) => a.seconds - b.seconds)[0];
+  if (testOf) m.decodeTest = shipDecodeTest(testOf, ctx);
+  if (m.decodeTest) readBackOf("decode-test", m.decodeTest);
+  // The takes a tool's blind description names to listen to first (Decision B34, point 4; kit/addenda/006), with the
+  // tool's words, on every sound that ships, as audio/records/sounds-heard.json stands now.
+  {
+    const heardFile = path.join(P.records, "sounds-heard.json");
+    m.sfx = withDescribedFlags(m.sfx, fs.existsSync(heardFile) ? JSON.parse(fs.readFileSync(heardFile, "utf8")) : []);
+  }
+  writeManifest(MANIFEST(), m);
+
+  // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).
+  const format = formatNow();
+  format.game.road = format.game.road ?? { road: "A", by: "lead (Decision B14)", when: "Dec 2, 2026, 12:54 AM MT", rule: "kit/addenda/005-sound-that-does-not-decode.md (the manager's call M11)", what: "The second-choice set ships beside the first and is loaded in its place when the first does not decode at the start; if the second does not decode either, it is a failed start (road B).", why: "Both sets together are far under budgets.site.totalMb (counted by `npm run sound -- plan`); a player downloads one set only; the second encode costs no credits; the headset is where the game must play." };
+  format.game.sets = { first: { folder: ctx.sets[0].name, path: `public/audio/${ctx.sets[0].name}`, extension: ctx.sets[0].ext }, second: { folder: ctx.sets[1].name, path: `public/audio/${ctx.sets[1].name}`, extension: ctx.sets[1].ext }, layout: "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/manifest.json lists every file of both", loops: "Each loop is proven on both files that ship: the loop check on the decoded file (ffmpeg's decoder). The first set ships a loop as it is when that passes and wrapped when it does not; the second set ships every loop wrapped. A wrapped loop's `start` and `end` in the manifest are the stretch the game repeats." };
+  if (m.decodeTest) format.game.decodeTest = { first: m.decodeTest[ctx.sets[0].name].file, second: m.decodeTest[ctx.sets[1].name].file, note: "One short shipped file a set for the decode at the start (kit/addenda/005, section 2): a copy of a kept piece, made with no call." };
+  fs.writeFileSync(P.format, JSON.stringify(format, null, 1) + "\n");
+  const mb = megabytes(m);
+  console.log(`On disk: ${ctx.sets.map((s) => `public/audio/${s.name}/ ${f(mb[s.name].mb, 3)} MB`).join("; ")}; ${m.sfx.length} sound files and ${m.voice.length} voice files a set.`);
+  // Every file written by this run was read back from disk (it decodes, has its source's length, sounds where its source does).
+  const written = [...m.sfx.filter((e) => rowsToShip.some((r) => r.id === e.row)), ...m.voice].flatMap((e) => Object.values(e.files ?? {}));
+  console.log(`Read back from disk: ${written.filter((x) => x.readBack?.pass).length} of ${written.length} files written or kept by this run pass${readFaults.length ? "" : " (decodes, length, sounds where its source does)"}.`);
+  if (readFaults.length) console.log(`READ BACK NOT PASSED: ${readFaults.join(" || ")}`);
+  if (loopFaults.length) console.log(`LOOP NOT PROVEN on the shipped file: ${loopFaults.join("; ")}`);
+  process.exit(readFaults.length ? 5 : loopFaults.length ? 3 : 0);
+};
+
+const commands = { recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();

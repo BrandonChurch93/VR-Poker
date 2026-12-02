@@ -5,7 +5,8 @@
 // { ok, detail } and decides nothing beyond what the record or the text says. A record that is missing or
 // cannot be read is a failure, never a pass.
 // Tests: tests/tools.gate.test.ts (made-up records and made-up PROGRESS text in a temp folder).
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
 const short = (s, n = 170) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 const readRecord = (file) => {
@@ -119,6 +120,27 @@ export const captureLine = (file, { preset, seed, exit = 0 } = {}) => {
 export const emulatorFresh = (file, head) => {
   const { record } = readRecord(file);
   return !!record && sameCommit(bare(record.commit), head);
+};
+/**
+ * Runs a command that writes a tracked file, keeps what it wrote at `kept` (under out/work/) and puts the
+ * tracked file back byte for byte as it was (or takes it away if it was not there), also when the run throws.
+ * Gives back what `run` gave.
+ */
+export const asItWas = (tracked, kept, run) => {
+  const before = existsSync(tracked) ? readFileSync(tracked) : null;
+  rmSync(kept, { force: true });
+  try {
+    return run();
+  } finally {
+    const after = existsSync(tracked) ? readFileSync(tracked) : null;
+    if (after && !(before && before.equals(after))) {
+      mkdirSync(dirname(kept), { recursive: true });
+      writeFileSync(kept, after);
+    }
+    if (before) {
+      if (!after || !before.equals(after)) writeFileSync(tracked, before);
+    } else rmSync(tracked, { force: true });
+  }
 };
 /** g. tools/emulator/records/emulator_hands.json: a hand reached its end by emulated tracked hands. */
 export const emulatorLine = (file, { head, ran, exit = 0 }) => {

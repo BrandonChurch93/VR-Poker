@@ -1,0 +1,264 @@
+{
+ "id": "D1.79",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "bottle",
+ "take": "bottle.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[grand, the generous host] This is the good bottle. I save it for company.",
+ "scene": {
+  "file": "audio/voice/source/bottle.take1.wav",
+  "start": 0.04,
+  "end": 3.5
+ },
+ "seconds": 3.46,
+ "words": {
+  "start": 0.12,
+  "end": 3.427
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.108,
+   "end": 0.12
+  },
+  {
+   "c": "T",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "c": "h",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "i",
+   "start": 0.28,
+   "end": 0.36
+  },
+  {
+   "c": "s",
+   "start": 0.36,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "c": "i",
+   "start": 0.52,
+   "end": 0.6
+  },
+  {
+   "c": "s",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.76
+  },
+  {
+   "c": "t",
+   "start": 0.76,
+   "end": 0.787
+  },
+  {
+   "c": "h",
+   "start": 0.787,
+   "end": 0.813
+  },
+  {
+   "c": "e",
+   "start": 0.813,
+   "end": 0.84
+  },
+  {
+   "c": " ",
+   "start": 0.84,
+   "end": 1
+  },
+  {
+   "c": "g",
+   "start": 1,
+   "end": 1.06
+  },
+  {
+   "c": "o",
+   "start": 1.06,
+   "end": 1.12
+  },
+  {
+   "c": "o",
+   "start": 1.12,
+   "end": 1.18
+  },
+  {
+   "c": "d",
+   "start": 1.18,
+   "end": 1.24
+  },
+  {
+   "c": " ",
+   "start": 1.24,
+   "end": 1.32
+  },
+  {
+   "c": "b",
+   "start": 1.32,
+   "end": 1.4
+  },
+  {
+   "c": "o",
+   "start": 1.4,
+   "end": 1.464
+  },
+  {
+   "c": "t",
+   "start": 1.464,
+   "end": 1.528
+  },
+  {
+   "c": "t",
+   "start": 1.528,
+   "end": 1.592
+  },
+  {
+   "c": "l",
+   "start": 1.592,
+   "end": 1.656
+  },
+  {
+   "c": "e",
+   "start": 1.656,
+   "end": 1.72
+  },
+  {
+   "c": ".",
+   "start": 1.72,
+   "end": 1.92
+  },
+  {
+   "c": " ",
+   "start": 1.92,
+   "end": 2.12
+  },
+  {
+   "c": "I",
+   "start": 2.12,
+   "end": 2.2
+  },
+  {
+   "c": " ",
+   "start": 2.2,
+   "end": 2.36
+  },
+  {
+   "c": "s",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "c": "a",
+   "start": 2.4,
+   "end": 2.44
+  },
+  {
+   "c": "v",
+   "start": 2.44,
+   "end": 2.48
+  },
+  {
+   "c": "e",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "c": " ",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "c": "i",
+   "start": 2.56,
+   "end": 2.58
+  },
+  {
+   "c": "t",
+   "start": 2.58,
+   "end": 2.6
+  },
+  {
+   "c": " ",
+   "start": 2.6,
+   "end": 2.68
+  },
+  {
+   "c": "f",
+   "start": 2.68,
+   "end": 2.707
+  },
+  {
+   "c": "o",
+   "start": 2.707,
+   "end": 2.733
+  },
+  {
+   "c": "r",
+   "start": 2.733,
+   "end": 2.76
+  },
+  {
+   "c": " ",
+   "start": 2.76,
+   "end": 2.84
+  },
+  {
+   "c": "c",
+   "start": 2.84,
+   "end": 2.909
+  },
+  {
+   "c": "o",
+   "start": 2.909,
+   "end": 2.977
+  },
+  {
+   "c": "m",
+   "start": 2.977,
+   "end": 3.046
+  },
+  {
+   "c": "p",
+   "start": 3.046,
+   "end": 3.114
+  },
+  {
+   "c": "a",
+   "start": 3.114,
+   "end": 3.183
+  },
+  {
+   "c": "n",
+   "start": 3.183,
+   "end": 3.251
+  },
+  {
+   "c": "y",
+   "start": 3.251,
+   "end": 3.32
+  },
+  {
+   "c": ".",
+   "start": 3.32,
+   "end": 3.427
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

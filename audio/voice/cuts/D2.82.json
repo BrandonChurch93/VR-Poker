@@ -1,0 +1,124 @@
+{
+ "id": "D2.82",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, almost kind] I was being polite.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 36.815,
+  "end": 39.24
+ },
+ "seconds": 2.425,
+ "words": {
+  "start": 0.148,
+  "end": 1.641
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.128,
+   "end": 0.148
+  },
+  {
+   "c": "I",
+   "start": 0.148,
+   "end": 0.188
+  },
+  {
+   "c": " ",
+   "start": 0.188,
+   "end": 0.228
+  },
+  {
+   "c": "w",
+   "start": 0.228,
+   "end": 0.308
+  },
+  {
+   "c": "a",
+   "start": 0.308,
+   "end": 0.388
+  },
+  {
+   "c": "s",
+   "start": 0.388,
+   "end": 0.468
+  },
+  {
+   "c": " ",
+   "start": 0.468,
+   "end": 0.588
+  },
+  {
+   "c": "b",
+   "start": 0.588,
+   "end": 0.612
+  },
+  {
+   "c": "e",
+   "start": 0.612,
+   "end": 0.636
+  },
+  {
+   "c": "i",
+   "start": 0.636,
+   "end": 0.66
+  },
+  {
+   "c": "n",
+   "start": 0.66,
+   "end": 0.684
+  },
+  {
+   "c": "g",
+   "start": 0.684,
+   "end": 0.708
+  },
+  {
+   "c": " ",
+   "start": 0.708,
+   "end": 0.788
+  },
+  {
+   "c": "p",
+   "start": 0.788,
+   "end": 0.895
+  },
+  {
+   "c": "o",
+   "start": 0.895,
+   "end": 1.001
+  },
+  {
+   "c": "l",
+   "start": 1.001,
+   "end": 1.108
+  },
+  {
+   "c": "i",
+   "start": 1.108,
+   "end": 1.268
+  },
+  {
+   "c": "t",
+   "start": 1.268,
+   "end": 1.428
+  },
+  {
+   "c": "e",
+   "start": 1.428,
+   "end": 1.588
+  },
+  {
+   "c": ".",
+   "start": 1.588,
+   "end": 1.641
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

@@ -1,0 +1,91 @@
+{
+ "id": "A6.66",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.66",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.66.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[disgusted, under his breath] [groans] Damn, fold.",
+ "scene": {
+  "file": "audio/voice/source/A6.66.take1.wav",
+  "start": 0.05,
+  "end": 2.8
+ },
+ "seconds": 2.75,
+ "words": {
+  "start": 0.91,
+  "end": 2.75
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.814,
+   "end": 0.83
+  },
+  {
+   "c": " ",
+   "start": 0.894,
+   "end": 0.91
+  },
+  {
+   "c": "D",
+   "start": 0.91,
+   "end": 1.03
+  },
+  {
+   "c": "a",
+   "start": 1.03,
+   "end": 1.15
+  },
+  {
+   "c": "m",
+   "start": 1.15,
+   "end": 1.27
+  },
+  {
+   "c": "n",
+   "start": 1.27,
+   "end": 1.39
+  },
+  {
+   "c": ",",
+   "start": 1.39,
+   "end": 1.63
+  },
+  {
+   "c": " ",
+   "start": 1.63,
+   "end": 1.87
+  },
+  {
+   "c": "f",
+   "start": 1.87,
+   "end": 1.99
+  },
+  {
+   "c": "o",
+   "start": 1.99,
+   "end": 2.11
+  },
+  {
+   "c": "l",
+   "start": 2.11,
+   "end": 2.23
+  },
+  {
+   "c": "d",
+   "start": 2.23,
+   "end": 2.35
+  },
+  {
+   "c": ".",
+   "start": 2.35,
+   "end": 2.75
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

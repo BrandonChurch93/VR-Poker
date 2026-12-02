@@ -1,0 +1,5 @@
+{
+  "note": "A row's own oneSilenceMaxSeconds (the lead's Decision B22, Dec 2, 2026, 1:38 AM MT; the manager's call M16). config/showcase.json's number (elevenlabs.checks.oneSilenceMaxSeconds) is not changed. A row is here only if its sounds_like names an event of more than one sound, the take's one hole over the config's number is no longer than maxSeconds, and the whole take, described blind (kit/addenda/006), misses nothing in sounds_like and names nothing in must_not. The number is the measured hole rounded up to the next 0.05 s and holds only for the files named. Read by pipeline/sound/lib/shape.mjs; tests/sound.shape.test.ts holds that no row's number is above maxSeconds. No row has a number now: dice.floor's takes passed by kit/addenda/008, section 3.2 (stray ticks trimmed with the tail), and beer.cap take 2's descriptions failed.",
+  "maxSeconds": 1.5,
+  "rows": {}
+}

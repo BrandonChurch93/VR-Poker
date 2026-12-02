@@ -1,0 +1,106 @@
+{
+ "id": "A6.22",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.22",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A6.22.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a quiet dare] Let's find out.",
+ "scene": {
+  "file": "audio/voice/source/A6.22.take1.wav",
+  "start": 0.03,
+  "end": 1.52
+ },
+ "seconds": 1.49,
+ "words": {
+  "start": 0.21,
+  "end": 1.49
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.199,
+   "end": 0.21
+  },
+  {
+   "c": "L",
+   "start": 0.21,
+   "end": 0.237
+  },
+  {
+   "c": "e",
+   "start": 0.237,
+   "end": 0.263
+  },
+  {
+   "c": "t",
+   "start": 0.263,
+   "end": 0.29
+  },
+  {
+   "c": "'",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "s",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": " ",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "c": "f",
+   "start": 0.61,
+   "end": 0.65
+  },
+  {
+   "c": "i",
+   "start": 0.65,
+   "end": 0.69
+  },
+  {
+   "c": "n",
+   "start": 0.69,
+   "end": 0.73
+  },
+  {
+   "c": "d",
+   "start": 0.73,
+   "end": 0.77
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.85
+  },
+  {
+   "c": "o",
+   "start": 0.85,
+   "end": 0.93
+  },
+  {
+   "c": "u",
+   "start": 0.93,
+   "end": 1.01
+  },
+  {
+   "c": "t",
+   "start": 1.01,
+   "end": 1.09
+  },
+  {
+   "c": ".",
+   "start": 1.09,
+   "end": 1.49
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

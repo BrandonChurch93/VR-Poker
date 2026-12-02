@@ -80,7 +80,7 @@
     "agentsAtOnce": 10,
     "renderProcessesPerMachine": 2,
     "stepMinutes": 8,
-    "freeDiskGb": 10,
+    "freeDiskGb": 5,
     "takesPerAsset": 4,
     "studySources": 30,
     "tuningLooksPerPartPerRound": 12,
@@ -590,10 +590,11 @@
     "maxLines": 2,
     "charactersPerLine": 38,
     "textHeightDegrees": 1.4,
+    "heldDegrees": 6,
     "readingPixelsPerDegree": 25,
     "facePicture": true,
     "captureSwitch": "captions=0",
-    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice. readingPixelsPerDegree is the size of a reading-test frame, in pixels for each degree of view. STATED: Meta gives the Quest 3 display as 25 pixels per degree (https://www.meta.com/quest/quest-3/). The planner's starting number (Dec 1, 2026)."
+    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice. readingPixelsPerDegree is the size of a reading-test frame, in pixels for each degree of view. STATED: Meta gives the Quest 3 display as 25 pixels per degree (https://www.meta.com/quest/quest-3/). The planner's starting number (Dec 1, 2026). heldDegrees (the engine's owner by the lead's word, Dec 2, 2026): a caption is hung this many degrees inside the edge of view beyond its plain margin, and keeps its place until the eyes have turned that far past it."
   },
   "faces": {
     "words": "Brandon, Dec 1, 2026, about 6:10 PM MT: \"I think probably the biggest part of this application is going to be animating the people correctly I mean their facial expressions have to be really good then laughing, smiling, and just in general all the different facial expressions that they're going to use while talking. If we need to build this in blender, that's totally OK. I'm gonna let you research and figure out the best way to do this whether we do it with code or blender first\"",

@@ -31,6 +31,7 @@ mountPage({
   canHeadset: async () => false,
   sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return { seed: 1, nightNumber: 1 }; },
   standUp: () => { calls.push(["standUp"]); world.ui.screen = "page"; },
+  onSessionEnd: (listener) => { window.fake.sessionEnd = listener; },
   world: () => world,
 });`;
 /** A start that throws before the Page is handed over, marked the way src/main.ts marks it. */
@@ -266,6 +267,22 @@ describe("the page, by keyboard only", () => {
     expect(p.state).toBe("first");
     expect(p.say).toBe(copy.page.over);
     expect(p.active).toBe("sit");
+
+    // Seated again, and the engine says a headset session ended (Page.onSessionEnd; the page's own frames do
+    // not run while a session draws): back to the page with no frame stepped, "Sit down" usable again.
+    await page.click("#sit");
+    await page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+    expect((await read(page)).state).toBe("seated");
+    await page.evaluate(() => (window as unknown as { fake: { sessionEnd(): void } }).fake.sessionEnd());
+    p = await read(page);
+    expect(p.calls.slice(2)).toEqual([["sitDown", { headset: false }], ["standUp"]]);
+    expect(p.state).toBe("first");
+    expect(p.say).toBe("");
+    expect(p.active).toBe("sit");
+    expect(p.controls.map((c) => c.id)).toContain("sit");
+    // Told again while not seated: nothing happens.
+    await page.evaluate(() => (window as unknown as { fake: { sessionEnd(): void } }).fake.sessionEnd());
+    expect((await read(page)).calls).toHaveLength(4);
     await page.context().browser()!.close();
   }, 120000);
 

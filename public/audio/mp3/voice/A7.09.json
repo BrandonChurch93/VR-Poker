@@ -1,0 +1,101 @@
+{
+ "id": "A7.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.09",
+ "of": "hand",
+ "made": "one line alone",
+ "take": "A7.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[tired, sour] [sighs] Vince, again.",
+ "scene": {
+  "file": "audio/voice/source/A7.09.take1.wav",
+  "start": 0.03,
+  "end": 2.56
+ },
+ "seconds": 2.53,
+ "words": {
+  "start": 0.81,
+  "end": 2.61
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.343
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.81
+  },
+  {
+   "c": "V",
+   "start": 0.81,
+   "end": 0.85
+  },
+  {
+   "c": "i",
+   "start": 0.85,
+   "end": 0.97
+  },
+  {
+   "c": "n",
+   "start": 0.97,
+   "end": 1.09
+  },
+  {
+   "c": "c",
+   "start": 1.09,
+   "end": 1.21
+  },
+  {
+   "c": "e",
+   "start": 1.21,
+   "end": 1.33
+  },
+  {
+   "c": ",",
+   "start": 1.33,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.65
+  },
+  {
+   "c": "a",
+   "start": 1.65,
+   "end": 1.778
+  },
+  {
+   "c": "g",
+   "start": 1.778,
+   "end": 1.906
+  },
+  {
+   "c": "a",
+   "start": 1.906,
+   "end": 2.034
+  },
+  {
+   "c": "i",
+   "start": 2.034,
+   "end": 2.162
+  },
+  {
+   "c": "n",
+   "start": 2.162,
+   "end": 2.29
+  },
+  {
+   "c": ".",
+   "start": 2.29,
+   "end": 2.61
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

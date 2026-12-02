@@ -1,0 +1,149 @@
+{
+ "id": "D1.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "mustache",
+ "take": "mustache.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[wounded, voice jumps up] It took me eight months!",
+ "scene": {
+  "file": "audio/voice/source/mustache.take1.wav",
+  "start": 8.33,
+  "end": 10.515
+ },
+ "seconds": 2.185,
+ "words": {
+  "start": 0.07,
+  "end": 2.017
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.064,
+   "end": 0.07
+  },
+  {
+   "c": "I",
+   "start": 0.07,
+   "end": 0.15
+  },
+  {
+   "c": "t",
+   "start": 0.15,
+   "end": 0.23
+  },
+  {
+   "c": " ",
+   "start": 0.23,
+   "end": 0.31
+  },
+  {
+   "c": "t",
+   "start": 0.31,
+   "end": 0.37
+  },
+  {
+   "c": "o",
+   "start": 0.37,
+   "end": 0.43
+  },
+  {
+   "c": "o",
+   "start": 0.43,
+   "end": 0.49
+  },
+  {
+   "c": "k",
+   "start": 0.49,
+   "end": 0.55
+  },
+  {
+   "c": " ",
+   "start": 0.55,
+   "end": 0.63
+  },
+  {
+   "c": "m",
+   "start": 0.63,
+   "end": 0.75
+  },
+  {
+   "c": "e",
+   "start": 0.75,
+   "end": 0.87
+  },
+  {
+   "c": " ",
+   "start": 0.87,
+   "end": 0.95
+  },
+  {
+   "c": "e",
+   "start": 0.95,
+   "end": 0.998
+  },
+  {
+   "c": "i",
+   "start": 0.998,
+   "end": 1.046
+  },
+  {
+   "c": "g",
+   "start": 1.046,
+   "end": 1.094
+  },
+  {
+   "c": "h",
+   "start": 1.094,
+   "end": 1.142
+  },
+  {
+   "c": "t",
+   "start": 1.142,
+   "end": 1.19
+  },
+  {
+   "c": " ",
+   "start": 1.19,
+   "end": 1.43
+  },
+  {
+   "c": "m",
+   "start": 1.43,
+   "end": 1.523
+  },
+  {
+   "c": "o",
+   "start": 1.523,
+   "end": 1.617
+  },
+  {
+   "c": "n",
+   "start": 1.617,
+   "end": 1.71
+  },
+  {
+   "c": "t",
+   "start": 1.71,
+   "end": 1.803
+  },
+  {
+   "c": "h",
+   "start": 1.803,
+   "end": 1.897
+  },
+  {
+   "c": "s",
+   "start": 1.897,
+   "end": 1.99
+  },
+  {
+   "c": "!",
+   "start": 1.99,
+   "end": 2.017
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

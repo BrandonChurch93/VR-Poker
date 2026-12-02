@@ -1,0 +1,319 @@
+{
+ "id": "D2.75",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slowing down, ominous] Then he sees a lady in the stands. Big hat, flowers on it.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 16.081,
+  "end": 20.481
+ },
+ "seconds": 4.4,
+ "words": {
+  "start": 0,
+  "end": 4.2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.007,
+   "end": 0
+  },
+  {
+   "c": "T",
+   "start": 0,
+   "end": 0.02
+  },
+  {
+   "c": "h",
+   "start": 0.02,
+   "end": 0.04
+  },
+  {
+   "c": "e",
+   "start": 0.04,
+   "end": 0.06
+  },
+  {
+   "c": "n",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.16
+  },
+  {
+   "c": "h",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": "e",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "s",
+   "start": 0.32,
+   "end": 0.36
+  },
+  {
+   "c": "e",
+   "start": 0.36,
+   "end": 0.4
+  },
+  {
+   "c": "e",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "c": "s",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "a",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "l",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "a",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "d",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "y",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "c": "i",
+   "start": 1.08,
+   "end": 1.1
+  },
+  {
+   "c": "n",
+   "start": 1.1,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "t",
+   "start": 1.2,
+   "end": 1.227
+  },
+  {
+   "c": "h",
+   "start": 1.227,
+   "end": 1.253
+  },
+  {
+   "c": "e",
+   "start": 1.253,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.44
+  },
+  {
+   "c": "s",
+   "start": 1.44,
+   "end": 1.52
+  },
+  {
+   "c": "t",
+   "start": 1.52,
+   "end": 1.6
+  },
+  {
+   "c": "a",
+   "start": 1.6,
+   "end": 1.68
+  },
+  {
+   "c": "n",
+   "start": 1.68,
+   "end": 1.76
+  },
+  {
+   "c": "d",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": "s",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "c": ".",
+   "start": 1.92,
+   "end": 2.16
+  },
+  {
+   "c": " ",
+   "start": 2.16,
+   "end": 2.4
+  },
+  {
+   "c": "B",
+   "start": 2.4,
+   "end": 2.453
+  },
+  {
+   "c": "i",
+   "start": 2.453,
+   "end": 2.507
+  },
+  {
+   "c": "g",
+   "start": 2.507,
+   "end": 2.56
+  },
+  {
+   "c": " ",
+   "start": 2.56,
+   "end": 2.72
+  },
+  {
+   "c": "h",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "c": "a",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "c": "t",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "c": ",",
+   "start": 2.96,
+   "end": 3.16
+  },
+  {
+   "c": " ",
+   "start": 3.16,
+   "end": 3.36
+  },
+  {
+   "c": "f",
+   "start": 3.36,
+   "end": 3.417
+  },
+  {
+   "c": "l",
+   "start": 3.417,
+   "end": 3.474
+  },
+  {
+   "c": "o",
+   "start": 3.474,
+   "end": 3.531
+  },
+  {
+   "c": "w",
+   "start": 3.531,
+   "end": 3.589
+  },
+  {
+   "c": "e",
+   "start": 3.589,
+   "end": 3.646
+  },
+  {
+   "c": "r",
+   "start": 3.646,
+   "end": 3.703
+  },
+  {
+   "c": "s",
+   "start": 3.703,
+   "end": 3.76
+  },
+  {
+   "c": " ",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "c": "o",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "c": "n",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "c": " ",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "c": "i",
+   "start": 4.08,
+   "end": 4.12
+  },
+  {
+   "c": "t",
+   "start": 4.12,
+   "end": 4.16
+  },
+  {
+   "c": ".",
+   "start": 4.16,
+   "end": 4.2
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

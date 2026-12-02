@@ -1,0 +1,144 @@
+{
+ "id": "D2.81",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "pride",
+ "take": "pride.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[surprised, softer] You never told me that.",
+ "scene": {
+  "file": "audio/voice/source/pride.take1.wav",
+  "start": 35.515,
+  "end": 36.815
+ },
+ "seconds": 1.3,
+ "words": {
+  "start": 0.008,
+  "end": 1.301
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.001,
+   "end": 0.008
+  },
+  {
+   "c": "Y",
+   "start": 0.008,
+   "end": 0.035
+  },
+  {
+   "c": "o",
+   "start": 0.035,
+   "end": 0.061
+  },
+  {
+   "c": "u",
+   "start": 0.061,
+   "end": 0.088
+  },
+  {
+   "c": " ",
+   "start": 0.088,
+   "end": 0.208
+  },
+  {
+   "c": "n",
+   "start": 0.208,
+   "end": 0.232
+  },
+  {
+   "c": "e",
+   "start": 0.232,
+   "end": 0.256
+  },
+  {
+   "c": "v",
+   "start": 0.256,
+   "end": 0.28
+  },
+  {
+   "c": "e",
+   "start": 0.28,
+   "end": 0.304
+  },
+  {
+   "c": "r",
+   "start": 0.304,
+   "end": 0.328
+  },
+  {
+   "c": " ",
+   "start": 0.328,
+   "end": 0.408
+  },
+  {
+   "c": "t",
+   "start": 0.408,
+   "end": 0.488
+  },
+  {
+   "c": "o",
+   "start": 0.488,
+   "end": 0.515
+  },
+  {
+   "c": "l",
+   "start": 0.515,
+   "end": 0.541
+  },
+  {
+   "c": "d",
+   "start": 0.541,
+   "end": 0.568
+  },
+  {
+   "c": " ",
+   "start": 0.568,
+   "end": 0.648
+  },
+  {
+   "c": "m",
+   "start": 0.648,
+   "end": 0.688
+  },
+  {
+   "c": "e",
+   "start": 0.688,
+   "end": 0.728
+  },
+  {
+   "c": " ",
+   "start": 0.728,
+   "end": 0.808
+  },
+  {
+   "c": "t",
+   "start": 0.808,
+   "end": 0.928
+  },
+  {
+   "c": "h",
+   "start": 0.928,
+   "end": 1.048
+  },
+  {
+   "c": "a",
+   "start": 1.048,
+   "end": 1.168
+  },
+  {
+   "c": "t",
+   "start": 1.168,
+   "end": 1.288
+  },
+  {
+   "c": ".",
+   "start": 1.288,
+   "end": 1.301
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
