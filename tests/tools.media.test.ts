@@ -349,23 +349,19 @@ describe("the mixer", () => {
     expect((OWN as Record<string, unknown>).reverbSendDb).toBeUndefined();
     const bank = { tap: sine(1000, 0.1, -20) };
     const base = { events: [{ tick: 0, id: "tap" }], ticks: 120, tickHz: 60, mix: cfg.mix, load: load(bank) };
-    expect(() => renderMix(base)).toThrow("roomSendDb");
+    expect(() => renderMix(base)).toThrow("The room needs its two ears");
     expect(() => renderMix({ ...base, ...roomArgsOf(cfg.mix) })).not.toThrow();
     const files = ["mix.mjs", "clip.mjs", "sampler.mjs", "talkreview.mjs", "lib/mixer.mjs", "lib/levels.mjs", "lib/loader.mjs", "lib/cardvideo.mjs"];
     for (const f of files) expect(readFileSync(join(repo, "tools", f), "utf8"), f).not.toMatch(/send\w*\s*[:=]\s*-\s*(20|14)\b/i);
     const room = roomOf(cfg.mix);
-    if (LIVE_ROOM) {
-      // M36 (kit/addenda/010): the room is the game's two ears with no send; the one number is the game's own
-      // measure, held against the config's. tests/tools.room.test.ts holds the rest.
-      expect(room.sendDb).toBeUndefined();
-      expect(room.ears).toBe(2);
-      expect(room.askedDb).toBe(-cfg.mix.roomTailBelowDryDb);
-      expect(room.holds).toBe(true);
-    } else {
-      expect(room.sendDb).toBe(SOUND_TUNING.roomSendDb);
-      expect(room.click).toEqual(CLICK);
-      expect(room.tailOverDryDb).toBeCloseTo(roomTailOverDryDb(cfg.mix.roomReverbSeconds, SOUND_TUNING.roomSendDb), 1);
-    }
+    // M36 (kit/addenda/010): the room is the game's two ears with no send; the one number is the game's own
+    // measure, held against the config's. tests/tools.room.test.ts holds the rest. The mixer's older room, at
+    // a send of the game's tuning, went out after join 30.
+    expect(LIVE_ROOM).toBe(true);
+    expect(room.sendDb).toBeUndefined();
+    expect(room.ears).toBe(2);
+    expect(room.askedDb).toBe(-cfg.mix.roomTailBelowDryDb);
+    expect(room.holds).toBe(true);
     // 6 dB more send is 6 dB more tail; no room, no tail.
     expect(roomTailOverDryDb(0.5, -8) - roomTailOverDryDb(0.5, -14)).toBeCloseTo(6, 3);
     expect(Number.isFinite(room.tailOverDryDb)).toBe(true);
