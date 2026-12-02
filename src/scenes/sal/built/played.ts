@@ -161,6 +161,51 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
   return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
 };
 
+/**
+ * THE FIELDS OF A CUT on his slice (the engine's, src/core/CONTRACT.md, section K), read here by name so that
+ * this folder also stands on a tree whose slice does not carry them yet: there no ease is made, as before.
+ * `cut`: his action started over one that had not run out. `cutOf`: that one, with the tick it began and the
+ * line as it stood on its first tick. Both are set on the puppet step an action starts and stay until the next.
+ */
+export interface CutSlice {
+  cut?: boolean;
+  cutOf?: { action: string; variant: number; since: number; line?: string | null; lineSince?: number } | null;
+}
+/** One frame of the ease out of a cut. */
+export interface Ease {
+  /** The pose he stood in when he was cut: the old performance and the step it had reached (HOLD: the home pose). */
+  from: Now;
+  /** Puppet steps since the cut, from 0, and the steps the ease lasts. */
+  step: number;
+  steps: number;
+  /** 0 to 1: how much of the new action's pose is shown. 0 on the cut's own step. */
+  w: number;
+}
+/**
+ * THE EASE OUT OF A CUT (the lead, B249 and B259: no part of him and no thing he holds may jump at a cut).
+ * For `steps` puppet steps from the tick the new action began he is shown between the pose he stood in when he
+ * was cut and the new action's pose at this tick, by 3u² − 2u³ of the steps gone by, as the stand-in eases
+ * (src/scenes/sal/puppet/pose.ts). A function of his slice and the tick alone: no history is kept.
+ * Null when he was not cut, when the ease is over, or when the slice carries no such field.
+ */
+export const easeAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows, steps: number): Ease | null => {
+  const c = s as Readonly<ManState> & CutSlice;
+  if (c.cut !== true || !c.cutOf || !(steps > 0)) return null;
+  if (s.action === "idle" || tick >= s.actionUntil || tick < s.actionSince) return null;
+  const step = Math.floor((tick - s.actionSince) / k);
+  if (step >= steps) return null;
+  const of = c.cutOf;
+  const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+  let from = hold;
+  if (of.action !== "idle") {
+    const act = actFor({ action: of.action, actionSince: of.since, lineId: of.line ?? null, lineSince: of.lineSince ?? Number.NEGATIVE_INFINITY, lastLineId: null }, k, names);
+    const name = act ?? playedFor(of.action, of.variant, names, shows).name;
+    if (name !== null) from = { name, step: Math.max(0, Math.floor((s.actionSince - of.since) / k)), as: "PLAYS" };
+  }
+  const u = step / steps;
+  return { from, step, steps, w: u * u * (3 - 2 * u) };
+};
+
 /** One row of cigar.json: the hand that takes the cigar, the step it leaves his mouth, the step it is back, the steps of the performance. */
 export interface CigarStepsRow {
   hand: "L" | "R";

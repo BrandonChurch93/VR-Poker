@@ -15,9 +15,10 @@ import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
+import * as puppetPose from "../puppet/pose";
 import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
-import { performanceAt, type CigarStepsRow, type Now, type Shows } from "./played";
+import { easeAt, performanceAt, type CigarStepsRow, type Ease, type Now, type Shows } from "./played";
 import showsFile from "./shows.json";
 
 /**
@@ -64,6 +65,13 @@ export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefine
   return t * t * (3 - 2 * t);
 };
 
+/**
+ * THE EASE OUT OF A CUT, its length in seconds: the stand-in's own number, `CUT_MOVE_MOST_SECONDS` of
+ * src/scenes/sal/puppet/pose.ts (the engine's), read by name. This folder holds no number for it: on a tree
+ * whose puppet does not export it the length is 0 and no ease is made.
+ */
+export const CUT_EASE_SECONDS: number = ((puppetPose as unknown as Record<string, unknown>).CUT_MOVE_MOST_SECONDS as number | undefined) ?? 0;
+
 export interface JoinOptions {
   config: ShowcaseConfig;
   /** The body file's scene and its performances, as GLTFLoader gives them. */
@@ -78,6 +86,10 @@ export interface JoinOptions {
   shows?: Shows;
   /** Face steps (true, and left out) or smooth (false): what a capture sets (kit/14; src/faces/HANDOVER.md, section 8). */
   stepped?: boolean;
+  /** For a test that states the move with no ease: false makes none. Left out: the ease is made. */
+  ease?: boolean;
+  /** For a test on a tree whose puppet exports no length yet: the ease's seconds. Left out: CUT_EASE_SECONDS. */
+  cutSeconds?: number;
 }
 export interface DrawOptions {
   /** For a bench: play this performance at this step, whatever world.men.Sal says. */
@@ -93,6 +105,11 @@ export interface Shown {
   look: number;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
+  /**
+   * The ease out of a cut, when this frame is inside one: the pose he was cut in, how much of the new pose is
+   * shown, and what held the cigar in the old pose. Null on every other frame.
+   */
+  ease: (Ease & { cigarFrom: "head" | "L" | "R" }) | null;
 }
 export interface BuiltSal {
   /** Everything of his hangs under this; place it in the room with `seatSal`. */
@@ -122,6 +139,14 @@ const _want = new THREE.Quaternion();
 const _v = new THREE.Vector3();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
+const _m = new THREE.Matrix4();
+const _n = new THREE.Matrix4();
+const _p0 = new THREE.Vector3();
+const _p1 = new THREE.Vector3();
+const _s0 = new THREE.Vector3();
+const _s1 = new THREE.Vector3();
+const _q0 = new THREE.Quaternion();
+const _q1 = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -230,6 +255,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return now.step >= steps.out && now.step < steps.back ? steps.hand : "head";
   };
 
+  // THE EASE OUT OF A CUT (played.ts, easeAt). Its steps, from the one number both men read.
+  const easeSteps = options.ease === false ? 0 : Math.round((options.cutSeconds ?? CUT_EASE_SECONDS) * clock.puppetStepHz);
+  /** The pose he was cut in, bone by bone, kept for this one frame. */
+  const cutPose = bones.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }));
+  /**
+   * Where the cigar sits in a hand in the performance `name`, under the hold node: as the take puts it (the pose
+   * of the step the record names, the cigar at its rest place in his mouth). A word of the two files alone, so it
+   * is worked out once for each performance.
+   */
+  const inHand = new Map<string, THREE.Matrix4>();
+  const cigarInHand = (name: string): THREE.Matrix4 => {
+    let m = inHand.get(name);
+    if (!m) {
+      const own = head.own!;
+      const row = cigar[name]!;
+      pose(name, row.out);
+      root.updateMatrixWorld(true);
+      // the cigar at its rest place under its own parent in the head, wherever its node hangs now
+      _n.compose(_p0.set(own.rest[0], own.rest[1], own.rest[2]), own.restTurn, own.restSize);
+      m = new THREE.Matrix4().copy(body.holds[row.hand].matrixWorld).invert().multiply(own.home.matrixWorld).multiply(_n);
+      inHand.set(name, m);
+    }
+    return m;
+  };
+
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Sal;
     const order: string[] = [];
@@ -239,6 +289,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // which frames were drawn before.
     const own = head.own;
     const want = own ? cigarWanted(now) : "head";
+    // The ease out of a cut: the pose he was cut in, and what held the cigar in it.
+    const cut = o.play ? null : easeAt(s, tick, k, names, shows, easeSteps);
+    const cutClip = cut ? clips.get(cut.from.name) : undefined;
+    const from: Now | null = cut ? { ...cut.from, step: Math.min(cut.from.step, (cutClip?.steps ?? 1) - 1) } : null;
+    const cigarFrom = own && from ? cigarWanted(from) : "head";
+    // The cigar went from a hand to his mouth at the cut: it is carried there over the ease (below), from where
+    // it sat in that hand, kept here as its place under the chest in the pose he was cut in.
+    const carry = own && from && cigarFrom !== "head" && want === "head" ? new THREE.Matrix4() : null;
+    if (carry) carry.copy(cigarInHand(from!.name));
+    if (own && own.heldBy === null) {
+      // In his mouth it starts every frame from its rest: the ease below may have moved it on the frame before.
+      own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
+      own.node.quaternion.copy(own.restTurn);
+      own.node.scale.copy(own.restSize);
+    }
     if (own && want !== (own.heldBy ?? "head")) {
       if (want === "head") moveOwnThing(body, head, "head");
       else {
@@ -250,8 +315,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       order.push(`cigar to ${want}`);
     }
-    // 1. The action writes every bone.
-    pose(now.name, now.step);
+    // 1. The action writes every bone. Inside the ease out of a cut: the pose he was cut in first, then the new
+    // action's pose, and every bone is shown between the two.
+    if (cut && from) {
+      pose(from.name, from.step);
+      for (let i = 0; i < bones.length; i++) {
+        const b = bones[i]!;
+        const c0 = cutPose[i]!;
+        c0.p.copy(b.position);
+        c0.q.copy(b.quaternion);
+        c0.s.copy(b.scale);
+      }
+      if (carry) {
+        root.updateMatrixWorld(true);
+        carry.premultiply(body.holds[cigarFrom as "L" | "R"].matrixWorld).premultiply(_m.copy(chest.matrixWorld).invert());
+      }
+      pose(now.name, now.step);
+      for (let i = 0; i < bones.length; i++) {
+        const b = bones[i]!;
+        const c0 = cutPose[i]!;
+        b.position.lerpVectors(c0.p, b.position, cut.w);
+        b.quaternion.copy(_q0.copy(c0.q).slerp(b.quaternion, cut.w));
+        b.scale.lerpVectors(c0.s, b.scale, cut.w);
+      }
+    } else pose(now.name, now.step);
     root.updateMatrixWorld(true);
     order.push("action");
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
@@ -284,7 +371,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL): by this step of this performance alone.
-    const look = now.as === "PLAYS" && clips.get(now.name)?.steps === cigar[now.name]?.steps ? lookWeight(now.step, cigar[now.name]) : 1;
+    const lookOf = (n: Now): number => (n.as === "PLAYS" && clips.get(n.name)?.steps === cigar[n.name]?.steps ? lookWeight(n.step, cigar[n.name]) : 1);
+    // Inside the ease the look's weight goes from the old pose's to the new one's with the bones.
+    const look = cut && from ? lookOf(from) + (lookOf(now) - lookOf(from)) * cut.w : lookOf(now);
     if (look < 1) {
       const from: Face = face;
       const lim = head.numbers.eyeTurnDegrees;
@@ -312,7 +401,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
     root.updateMatrixWorld(true);
-    return { now, face, cigar: want, look, order };
+    // 6. The cigar's own move at a cut: from where it sat in the hand (riding the chest as it stands now) to
+    // where it is drawn in his mouth on this frame, by the ease's weight. It is in his mouth's care from the
+    // cut's tick (`cigar` says "head"); only its place is carried.
+    if (carry && cut && own) {
+      _m.multiplyMatrices(chest.matrixWorld, carry).decompose(_p0, _q0, _s0);
+      own.node.matrixWorld.decompose(_p1, _q1, _s1);
+      _p0.lerp(_p1, cut.w);
+      _q0.slerp(_q1, cut.w);
+      _s0.lerp(_s1, cut.w);
+      _n.compose(_p0, _q0, _s0).premultiply(_m.copy(own.node.parent!.matrixWorld).invert()).decompose(own.node.position, own.node.quaternion, own.node.scale);
+      own.node.updateMatrixWorld(true);
+    }
+    return { now, face, cigar: want, look, order, ease: cut && from ? { ...cut, from, cigarFrom } : null };
   };
 
   const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };
