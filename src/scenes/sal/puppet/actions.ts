@@ -56,14 +56,12 @@ export interface ActionDef {
 export const PLAIN_MOVE = 0.2;
 
 /**
- * The most seconds a run of actions of the game takes when the game asks one man for several on one tick
- * (he tops up and calls; Sal folds the last hand and the pot is his to push): two of a man's quickest
- * moves, or the longest of the run when that is longer. The run is squeezed to fit.
+ * The seconds a run of actions of the game takes when the game asks one man for several on one tick (he
+ * tops up and calls; Sal folds the last hand and the pot is his to push): the seconds of the last of them,
+ * because the game's pace runs on from the last thing it asked and gives no more time for the ones before.
+ * The run is squeezed to fit, each action by its share.
  */
-export const runMostSeconds = (seconds: readonly number[]): number => {
-  const sum = seconds.reduce((a, b) => a + b, 0);
-  return Math.max(...seconds, Math.min(sum, low(P.manMove) * 1.8));
-};
+export const runMostSeconds = (seconds: readonly number[]): number => seconds[seconds.length - 1] ?? 0;
 
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
@@ -174,7 +172,8 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
   },
   "deal the draw": {
     kind: "game",
-    seconds: fixed(low(P.manDraw) * 0.9),
+    // The last draw of a hand that Sal is out of is followed by the betting, not by another draw: the shorter of the two waits.
+    seconds: fixed(Math.min(low(P.manDraw), low(P.beforeBetting)) * 0.9),
     variants: 1,
     look: "arg0",
     keys: (v, args, ch) => {
