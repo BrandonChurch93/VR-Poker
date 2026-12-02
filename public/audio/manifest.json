@@ -2793,6 +2793,41 @@
     }
    ]
   },
+  "shop.slide": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/shop.slide.1",
+     "seconds": 1.24,
+     "loop": null,
+     "peakDb": -19.6,
+     "index": 0,
+     "id": "shop.slide.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/shop.slide.piece1.wav"
+    },
+    {
+     "file": "sfx/shop.slide.2",
+     "seconds": 1.18,
+     "loop": null,
+     "peakDb": -21.7,
+     "index": 1,
+     "id": "shop.slide.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/shop.slide.piece2.wav"
+    },
+    {
+     "file": "sfx/shop.slide.3",
+     "seconds": 1.31,
+     "loop": null,
+     "peakDb": -22.4,
+     "index": 2,
+     "id": "shop.slide.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/shop.slide.piece3.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7148,11 +7183,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "shop.slide",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -23523,6 +23553,192 @@
      "steps": 1,
      "held": true
     }
+   },
+   {
+    "id": "shop.slide.1",
+    "row": "shop.slide",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/shop.slide.piece1.wav",
+    "take_file": "shop.slide.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0.08,
+     "end": 1.32
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.21
+    },
+    "seconds": 1.24,
+    "held": 1,
+    "loudDb": -34.4,
+    "brightHz": 674,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/shop.slide.1.ogg",
+      "bytes": 18988,
+      "sha256": "fbe20c0825212778",
+      "seconds": 1.24,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -19.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -23.3 dB against -23.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/shop.slide.1.mp3",
+      "bytes": 31124,
+      "sha256": "ce325f4e4555a2ec",
+      "seconds": 1.24,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -20,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -23.5 dB against -23.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "shop.slide.2",
+    "row": "shop.slide",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/shop.slide.piece2.wav",
+    "take_file": "shop.slide.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.6,
+    "cut": {
+     "start": 0.06,
+     "end": 1.24
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.15
+    },
+    "seconds": 1.18,
+    "held": 1,
+    "loudDb": -35,
+    "brightHz": 540,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/shop.slide.2.ogg",
+      "bytes": 17976,
+      "sha256": "aae18fc12a34d03a",
+      "seconds": 1.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -21.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.180 s on disk against 1.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.2 dB against -24.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/shop.slide.2.mp3",
+      "bytes": 29972,
+      "sha256": "fabb4201a2ae1d11",
+      "seconds": 1.18,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -22.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.180 s on disk against 1.180 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.9 dB against -24.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "shop.slide.3",
+    "row": "shop.slide",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "several sounds",
+    "source": "audio/sfx/cuts/shop.slide.piece3.wav",
+    "take_file": "shop.slide.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.2,
+    "cut": {
+     "start": 0.09,
+     "end": 1.4
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 1.28
+    },
+    "seconds": 1.31,
+    "held": 1,
+    "loudDb": -33.2,
+    "brightHz": 474,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/shop.slide.3.ogg",
+      "bytes": 19617,
+      "sha256": "72e920ebdbb066bb",
+      "seconds": 1.31,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -22.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.310 s on disk against 1.310 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.3 dB against -25.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/shop.slide.3.mp3",
+      "bytes": 32852,
+      "sha256": "f63e8ee7fee57210",
+      "seconds": 1.31,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -22.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.310 s on disk against 1.310 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.4 dB against -25.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -31856,11 +32072,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "shop.slide",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
