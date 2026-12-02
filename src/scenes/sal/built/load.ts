@@ -7,7 +7,7 @@ import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
 import { cullByBounds, type Bounds } from "./bounds";
 import BOUNDS from "./bounds.json";
-import { joinSal, type BuiltSal } from "./man";
+import { joinSal, type BeatAcross, type BuiltSal } from "./man";
 import { eyesTakeBulb, wearWorld } from "./wear";
 
 export interface BuiltFiles {
@@ -26,6 +26,10 @@ export interface LoadOptions {
   fileMaterials?: boolean;
   /** True: his eyeballs take the wide light from the bulb's place, as the world's eye does, when the look's key asks it (wear.ts, eyesTakeBulb). Left out: they are left as the file has them. */
   eyesFromBulb?: boolean;
+  /** For a bench's reading: true lays no shoulder beat on (man.ts, JoinOptions.beat null). Left out: beat.json. */
+  noBeat?: boolean;
+  /** For a bench's reading: how the beat is laid across the face's step. Left out: BEAT_ACROSS (man.ts). */
+  beatAcross?: BeatAcross;
 }
 
 export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
@@ -37,7 +41,7 @@ export const loadBuiltSal = async (o: LoadOptions): Promise<BuiltSal> => {
     const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
     lines = await loadPerformances({ url: o.facesUrl, ids });
   }
-  const man = joinSal({ config: o.config, body: gltf.scene, animations: gltf.animations, head, lines, stepped: o.stepped });
+  const man = joinSal({ config: o.config, body: gltf.scene, animations: gltf.animations, head, lines, stepped: o.stepped, ...(o.noBeat ? { beat: null } : {}), ...(o.beatAcross ? { beatAcross: o.beatAcross } : {}) });
   man.root.userData.set = headSetOf(o.tier);
   // He wears the look's materials (wear.ts): the body's suit and skin are changed for the world's wool and clay by name.
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);

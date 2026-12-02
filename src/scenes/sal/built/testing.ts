@@ -42,7 +42,7 @@ export const beatOnDisk = (set: FileSet): ReturnType<typeof beatOf> => {
   return beatOf(paths.record, join(dirname(paths.body), "body.json"));
 };
 
-export const joinFromDisk = async (set: FileSet, options: { lines?: readonly string[]; stepped?: boolean; ease?: boolean; cutSeconds?: number; beat?: Beat | null; beatAcross?: BeatAcross } = {}): Promise<BuiltSal> => {
+export const joinFromDisk = async (set: FileSet, options: { lines?: readonly string[]; stepped?: boolean; ease?: boolean; cutSeconds?: number; beat?: Beat | null; beatAcross?: BeatAcross; beatAtMarks?: boolean } = {}): Promise<BuiltSal> => {
   const paths = builtPaths(set);
   const [body, headFile] = await Promise.all([parse(paths.body), parse(paths.head)]);
   const held = new Map<string, Performance | null>((options.lines ?? []).map((id) => [id, lineOnDisk(id)]));
@@ -56,7 +56,7 @@ export const joinFromDisk = async (set: FileSet, options: { lines?: readonly str
   };
   // The cigar's steps from the record beside this body file, so a new body brings its own; with no record, cigar.json.
   const record = existsSync(paths.record) ? (JSON.parse(readFileSync(paths.record, "utf8")) as { actions: { performances: Parameters<typeof cigarOf>[0] } }) : null;
-  return joinSal({ config, body: body.scene, animations: body.animations, head: headOf("Sal", set, headFile.scene), lines, stepped: options.stepped, ease: options.ease, cutSeconds: options.cutSeconds, beatAcross: options.beatAcross, beat: options.beat !== undefined ? options.beat : (beatOnDisk(set)?.beat ?? undefined), cigar: record ? cigarOf(record.actions.performances) : undefined, shows: record ? showsOf(record.actions.performances, body.animations.map((a) => a.name)) : undefined });
+  return joinSal({ config, body: body.scene, animations: body.animations, head: headOf("Sal", set, headFile.scene), lines, stepped: options.stepped, ease: options.ease, cutSeconds: options.cutSeconds, beatAcross: options.beatAcross, beatAtMarks: options.beatAtMarks, beat: options.beat !== undefined ? options.beat : (beatOnDisk(set)?.beat ?? undefined), cigar: record ? cigarOf(record.actions.performances) : undefined, shows: record ? showsOf(record.actions.performances, body.animations.map((a) => a.name)) : undefined });
 };
 
 /** Every bone's place and turn (its own, under its parent), as plain numbers in the bones' order: for a sha256 over a pose. */

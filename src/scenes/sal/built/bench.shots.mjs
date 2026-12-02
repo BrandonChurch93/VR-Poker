@@ -32,7 +32,7 @@ const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cw
 const stop = () => { try { process.kill(-vite.pid); } catch { /* gone already */ } };
 process.on("exit", stop);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1${args.cloth ? `&cloth=${args.cloth}` : ""}${args.grade ? `&grade=${args.grade}` : ""}${args.eyes ? `&eyes=${args.eyes}` : ""}`;
+const url = `http://localhost:${port}/src/scenes/sal/built/bench.html?files=${encodeURIComponent(files)}&still=1${args.cloth ? `&cloth=${args.cloth}` : ""}${args.grade ? `&grade=${args.grade}` : ""}${args.eyes ? `&eyes=${args.eyes}` : ""}${args.beat ? `&beat=${args.beat}` : ""}${args.across ? `&across=${args.across}` : ""}`;
 let up = false;
 for (let i = 0; i < 120 && !up; i++) { try { up = (await fetch(url)).ok; } catch { /* not up yet */ } if (!up) await wait(250); }
 if (!up) { console.error("bench.shots: the dev server did not come up"); process.exit(1); }

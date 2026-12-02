@@ -258,6 +258,12 @@ describe("the beat across a face step (no file read)", () => {
 
 /** What is asked of things in his hands (the lead, Dec 2, 2026, 4:16 PM MT): at a take and at a let-go the beat may not move a wrist 2 mm. */
 const HELD_M = 0.002;
+/**
+ * A take or a let-go, by the mark's own word (src/scenes/sal/puppet/api.ts, ActionMark): a thing goes into his
+ * hand or out of it, or moves with it. "knock" (a hand on the felt) and "riffle" (a sound of the deck he already
+ * holds) take nothing and let nothing go: they are counted and printed, and not held.
+ */
+const HELD = (mark: string): boolean => mark === "grab" || mark === "release" || mark === "show" || mark.startsWith("card:") || mark.startsWith("pot:");
 describe("the built Sal: the shoulder beat in three nights", () => {
   const SEEDS = [config.seed, 2, 3];
   const TICKS = 60 * 240;
@@ -272,6 +278,11 @@ describe("the built Sal: the shoulder beat in three nights", () => {
     joint: number[];
     off: THREE.Vector3[];
     marks: string[];
+    /** The face's own beat at this tick, and the share of it his action's marks let through (man.ts, beatAtMarks). */
+    face: number;
+    weight: number;
+    /** Puppet steps from this tick's step to the nearest take or let-go of his action; null with none. */
+    near: number | null;
     action: string;
     variant: number;
   }
@@ -304,7 +315,7 @@ describe("the built Sal: the shoulder beat in three nights", () => {
           if (across === WAYS[0] && wasOff && world.tick % K !== 0 && numbersOff.some((n, i) => n !== wasOff![i])) betweenOff++;
           wasOff = numbersOff;
           const d = (name: string): THREE.Vector3 => placeOf(on, name).sub(placeOf(off, name));
-          out.push({ seed, tick: world.tick, beat: shown.beat, row: `${shown.now.name} step ${shown.now.step}`, line: s.lineId ?? s.lastLineId ?? null, wrist: [d("hand_L").length(), d("hand_R").length()], joint: [d("upper_arm_L").length(), d("upper_arm_R").length()], off: [d("hand_L"), d("hand_R"), d("upper_arm_L"), d("upper_arm_R")], marks: marksOf(s, "Sal").filter((m) => m.tick === world.tick).map((m) => m.mark), action: s.action, variant: s.variant });
+          out.push({ seed, tick: world.tick, beat: shown.beat, row: `${shown.now.name} step ${shown.now.step}`, line: s.lineId ?? s.lastLineId ?? null, wrist: [d("hand_L").length(), d("hand_R").length()], joint: [d("upper_arm_L").length(), d("upper_arm_R").length()], off: [d("hand_L"), d("hand_R"), d("upper_arm_L"), d("upper_arm_R")], marks: marksOf(s, "Sal").filter((m) => m.tick === world.tick).map((m) => m.mark), face: shown.face.breath.beat, weight: shown.beatAtMarks, near: marksOf(s, "Sal").filter((m) => HELD(m.mark)).reduce<number | null>((a, m) => { const d = Math.abs(Math.floor(world.tick / K) - Math.floor(m.tick / K)); return a === null || d < a ? d : a; }, null), action: s.action, variant: s.variant });
         },
       });
       nights.set(across, [...(nights.get(across) ?? []), out]);
@@ -314,7 +325,7 @@ describe("the built Sal: the shoulder beat in three nights", () => {
   built("where the beat fell, the beat laid each of the three ways: no tick turns a shoulder further than its way allows; MEASURED the largest turn and the largest move of a joint and of a wrist by the beat in one tick, and the ticks between two puppet steps on which a bone changed", () => {
    for (const across of WAYS) {
     const all = nights.get(across)!;
-    const most = { turn: 0, turnAt: "", joint: 0, jointAt: "", wrist: 0, wristAt: "", ticks: 0 };
+    const most = { turn: 0, turnAt: "", joint: 0, jointAt: "", wrist: 0, wristAt: "", ticks: 0, away: 0 };
     const under = new Map<string, number>();
     for (const night of all)
       for (let i = 1; i < night.length; i++) {
@@ -326,6 +337,8 @@ describe("the built Sal: the shoulder beat in three nights", () => {
         const at = `seed ${b.seed} tick ${b.tick}, ${b.row}, line ${b.line}, beat ${a.beat.toFixed(4)} to ${b.beat.toFixed(4)}`;
         const turn = Math.abs(b.beat - a.beat) * BEAT.shoulderTurnDegAtBeat1;
         if (turn > most.turn) [most.turn, most.turnAt] = [turn, at];
+        // the way's own most is held where no mark has a share in it (the marks' share is the next test's)
+        if (a.weight === 1 && b.weight === 1 && turn > most.away) most.away = turn;
         for (let n = 0; n < 2; n++) {
           const w = b.off[n]!.distanceTo(a.off[n]!);
           const j = b.off[n + 2]!.distanceTo(a.off[n + 2]!);
@@ -335,28 +348,61 @@ describe("the built Sal: the shoulder beat in three nights", () => {
       }
     console.log(`MEASURED the beat laid "${across}"${across === BEAT_ACROSS ? " (AS DRAWN)" : ""}: a bone changed on ${between.get(across) ?? 0} ticks between two puppet steps (${betweenOff} with no beat at all). Over ${SEEDS.length} nights of ${TICKS} ticks, the ${most.ticks} ticks where the beat laid on is above 0 or has just fallen to 0 (${[...under].map(([k, n]) => `${k}: ${n} ticks`).join("; ")}): the largest turn of a shoulder bone in one tick ${most.turn.toFixed(3)} degrees (${most.turnAt}); the beat alone moves a shoulder's joint at most ${mm(most.joint)} in one tick (${most.jointAt}) and a wrist at most ${mm(most.wrist)} (${most.wristAt})`);
     expect(most.ticks, "ticks with the beat in these nights").toBeGreaterThan(0);
-    expect(most.turn, `the beat laid "${across}"`).toBeLessThanOrEqual(MOST_TURN(across, BEAT.shoulderTurnDegAtBeat1, PER) + 1e-9);
+    expect(most.away, `the beat laid "${across}", away from every take and let-go`).toBeLessThanOrEqual(MOST_TURN(across, BEAT.shoulderTurnDegAtBeat1, PER) + 1e-9);
     if (across !== "ticks") expect(between.get(across) ?? 0, `the beat laid "${across}": the beat changes no bone on a tick between two puppet steps`).toBe(betweenOff);
    }
   });
 
-  // NOT MET on Dec 2, 2026 (4:30 PM MT), and nothing was mended: the lead asked to be told first. `it.fails` runs
-  // the check and passes only while it does NOT hold; the day it holds, this line fails and `.fails` comes off.
+  // MENDED Dec 2, 2026 (the lead's yes, 4:38 PM MT): man.ts, beatAtMarks. Before the mend (tip c92e151a, the beat
+  // laid "none") 3 marks fell under the beat and all 3 missed: 28.86 mm (seed 2 tick 9482, deal 3, a take),
+  // 27.30 mm (seed 3 tick 6397, fold 1, a let-go), 22.84 mm (seed 1987 tick 13834, deal 2, a take).
   // The measure is the built man's wrist with the beat against the same wrist without it. The things themselves
   // are drawn by the table at the puppet's hand points (src/scenes/sal/puppet/api.ts, handPoints), not at his bones.
-  (there ? it.fails : it.skip)("NOT MET in the three nights (the marks are printed). THINGS IN HIS HANDS: at every mark of an action of his (a take, a let-go: the tick the table moves a thing) the beat moves neither wrist 2 mm", () => {
-    const rows: { d: number; text: string }[] = [];
-    let marks = 0;
-    for (const night of nights.get(BEAT_ACROSS)!)
-      for (const t of night) {
-        if (t.marks.length === 0) continue;
-        marks++;
-        if (t.beat === 0) continue;
-        rows.push({ d: Math.max(...t.wrist), text: `seed ${t.seed} tick ${t.tick}, action "${t.action}" #${t.variant}, mark ${t.marks.join(" and ")}, line ${t.line}, beat ${t.beat.toFixed(4)}: the beat moves his left wrist ${mm(t.wrist[0]!)} and his right ${mm(t.wrist[1]!)}` });
-      }
-    rows.sort((a, b) => b.d - a.d);
-    console.log(`MEASURED over ${SEEDS.length} nights, the beat laid "${BEAT_ACROSS}": ${marks} marks of his actions; ${rows.length} of them fall on a tick with the beat above 0${rows.length ? `, a worse one first: ${rows.map((r) => r.text).join(" | ")}` : ""}`);
-    const misses = rows.filter((r) => r.d >= HELD_M);
-    expect(misses.map((r) => r.text), "marks where the beat moves a wrist 2 mm or more").toEqual([]);
+  built("THINGS IN HIS HANDS: at every take and every let-go of an action of his (the tick the table moves a thing), whichever way the beat is laid, the beat moves neither wrist 2 mm", () => {
+    for (const across of WAYS) {
+      const rows: { d: number; text: string }[] = [];
+      const others: { d: number; text: string }[] = [];
+      let marks = 0;
+      let held = 0;
+      for (const night of nights.get(across)!)
+        for (const t of night) {
+          if (t.marks.length === 0) continue;
+          marks++;
+          const isHeld = t.marks.some(HELD);
+          if (isHeld) held++;
+          if (t.face === 0) continue;
+          (isHeld ? rows : others).push({ d: Math.max(...t.wrist), text: `seed ${t.seed} tick ${t.tick}, action "${t.action}" #${t.variant}, mark ${t.marks.join(" and ")}, line ${t.line}, the face's beat ${t.face.toFixed(4)}, laid on ${t.beat.toFixed(4)}: the beat moves his left wrist ${mm(t.wrist[0]!)} and his right ${mm(t.wrist[1]!)}` });
+        }
+      rows.sort((a, b) => b.d - a.d);
+      others.sort((a, b) => b.d - a.d);
+      console.log(`MEASURED over ${SEEDS.length} nights, the beat laid "${across}"${across === BEAT_ACROSS ? " (AS DRAWN)" : ""}, the mend at the marks on: ${marks} mark ticks of his actions, ${held} of them a take or a let-go; ${rows.length} takes and let-goes fall on a tick with the face's beat above 0${rows.length ? `, a worse one first: ${rows.map((r) => r.text).join(" | ")}` : ""}. Marks that take nothing and let nothing go (not held) under the face's beat: ${others.length}${others.length ? `: ${others.map((r) => r.text).join(" | ")}` : ""}`);
+      const misses = rows.filter((r) => r.d >= HELD_M);
+      expect(misses.map((r) => r.text), `the beat laid "${across}": takes and let-goes where the beat moves a wrist 2 mm or more`).toEqual([]);
+    }
+  });
+
+  built("MEASURED what the shoulders do in the steps beside a take or a let-go: the largest turn of a shoulder bone in one tick there, with the face's own change on that tick (stated; held only to the beat's whole turn)", () => {
+    for (const across of WAYS) {
+      let most = { turn: 0, at: "" };
+      let drop = { turn: 0, at: "" };
+      let ticks = 0;
+      let dead = 0;
+      for (const night of nights.get(across)!)
+        for (let i = 1; i < night.length; i++) {
+          const [a, b] = [night[i - 1]!, night[i]!];
+          if (b.near === null && a.near === null) continue;
+          if (a.face === 0 && b.face === 0) continue;
+          ticks++;
+          if (b.face > 0 && b.beat === 0) dead++;
+          const turn = Math.abs(b.beat - a.beat) * BEAT.shoulderTurnDegAtBeat1;
+          const at = `seed ${b.seed} tick ${b.tick}, ${b.row}, action "${b.action}" #${b.variant}, line ${b.line}, ${b.near ?? "no"} steps from a take or let-go: the face's beat ${a.face.toFixed(4)} to ${b.face.toFixed(4)}, the marks' share ${a.weight.toFixed(4)} to ${b.weight.toFixed(4)}, laid on ${a.beat.toFixed(4)} to ${b.beat.toFixed(4)}`;
+          if (turn > most.turn) most = { turn, at };
+          // the marks' share alone: what the turn would not have been had the share stood still
+          const alone = Math.abs(b.weight - a.weight) * Math.max(a.face, b.face) * BEAT.shoulderTurnDegAtBeat1;
+          if (alone > drop.turn) drop = { turn: alone, at };
+        }
+      console.log(`MEASURED the beat laid "${across}"${across === BEAT_ACROSS ? " (AS DRAWN)" : ""}, the ${ticks} ticks of the three nights in an action of his that has a take or a let-go, with the face's beat above 0 or just fallen to 0: the largest turn of a shoulder bone in one tick ${most.turn.toFixed(3)} degrees (${most.at || "none"}); the share of the takes and let-goes, changing alone under the larger beat of the two ticks, would turn it at most ${drop.turn.toFixed(3)} degrees (${drop.at || "none"}); on ${dead} of those ticks the face's beat is above 0 and none is laid on (the step of a mark)`);
+      expect(most.turn).toBeLessThanOrEqual(BEAT.shoulderTurnDegAtBeat1 + 1e-9);
+    }
   });
 });

@@ -19,7 +19,7 @@ import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
 import * as puppetPose from "../puppet/pose";
-import { frameOf, poseOf } from "../puppet/pose";
+import { frameOf, keysOf, poseOf } from "../puppet/pose";
 import beatFile from "./beat.json";
 import cigarSteps from "./cigar.json";
 import { easeAt, IDLE_ROWS_DRAWN, performanceAt, type CigarStepsRow, type Ease, type Now, type Shows } from "./played";
@@ -66,6 +66,37 @@ export const beatLaid = (was: number, now: number, tick: number, per: number, ac
   if (!(per > 1)) return now;
   const inStep = tick - Math.floor(tick / per) * per;
   return inStep + 1 >= per ? now : was + ((now - was) * (inStep + 1)) / per;
+};
+/**
+ * THE BEAT AT A TAKE AND AT A LET-GO (the lead, Dec 2, 2026, 4:38 PM MT). A mark of his action is a tick the table
+ * and the sound go by (src/scenes/sal/puppet/api.ts, marksOf). At a take and at a let-go the table moves a thing
+ * to or from his hand: those are the marks whose key sets what a hand holds (holdR, holdL: "grab", "release",
+ * "card:<seat>", "show") and the pot's ("pot:<seat>": it goes with his hands). A "knock" and a "riffle" take
+ * nothing and let nothing go, and keep their beat (a laugh that slaps the felt keeps its shoulders). The
+ * table draws the thing at the puppet's hand point, not at his bones, so a beat on that tick lifts his hand off
+ * it (MEASURED before this: 28.86 mm at a take of deal 3). So the beat's weight is 0 through the puppet step a
+ * mark falls in, and it eases back to 1 over `easeSteps` puppet steps each side, by the curve and the length of
+ * the ease out of a cut (CUT_EASE_SECONDS: no new number). It is a function of the slice and the tick alone, and
+ * it changes on puppet steps only. The marks are known from the tick the action starts and are gone when it
+ * ends: the weight can step there, and tests/scene.sal.beat.test.ts states by how much.
+ */
+export const beatAtMarks = (marks: readonly number[], tick: number, k: number, easeSteps: number): number => {
+  const step = Math.floor(tick / k);
+  let w = 1;
+  for (const at of marks) {
+    const d = Math.abs(step - Math.floor(at / k));
+    const u = easeSteps > 0 ? Math.min(1, d / easeSteps) : d === 0 ? 0 : 1;
+    w = Math.min(w, u * u * (3 - 2 * u));
+  }
+  return w;
+};
+/** The ticks of the takes and let-goes of the action his slice holds (as marksOf times a mark: from the tick the action starts). */
+export const takesAndLetGoes = (s: Readonly<Pick<FaceWorld["men"]["Sal"], "action" | "variant" | "args" | "actionSince" | "actionUntil">>): number[] => {
+  if (s.action === "idle") return [];
+  const length = s.actionUntil - s.actionSince;
+  return keysOf(SAL, s.action, s.variant, s.args)
+    .filter((key) => key.mark !== undefined && (key.holdR !== undefined || key.holdL !== undefined || key.mark.startsWith("pot:")))
+    .map((key) => s.actionSince + Math.round(key.at * length));
 };
 export const BEAT: Beat = { shoulderTurnDegAtBeat1: beatFile.shoulderTurnDegAtBeat1, bones: beatFile.bones };
 
@@ -154,6 +185,8 @@ export interface JoinOptions {
   beat?: Beat | null;
   /** How the beat is laid across the face's step (BEAT_ACROSS says the three ways). Left out: BEAT_ACROSS. */
   beatAcross?: BeatAcross;
+  /** For a test that states the move with no mend at the marks: false lays the beat on at a mark too (beatAtMarks). Left out: the beat is 0 at a mark. */
+  beatAtMarks?: boolean;
 }
 export interface DrawOptions {
   /** For a bench: play this performance at this step, whatever world.men.Sal says. */
@@ -170,10 +203,12 @@ export interface Shown {
   /** 0 to 1: how much of the look's head turn was laid on (LOOK_STILL); 1 away from the cigar's take. */
   look: number;
   /**
-   * 0 to 1: the laugh's beat as it was laid on the shoulders at this tick (BEAT_ACROSS, beatLaid). As drawn today
-   * it is `face.breath.beat` itself; so it is with a smooth face or a face handed in, whatever the way.
+   * 0 to 1: the laugh's beat as it was laid on the shoulders at this tick (BEAT_ACROSS, beatLaid, beatAtMarks). As
+   * drawn today it is `face.breath.beat` times the share his action's takes and let-goes let through; 0 with no beat's table.
    */
   beat: number;
+  /** 0 to 1: the share of the beat that was laid on, by his action's marks (beatAtMarks): 0 through the step of a mark, 1 away from every mark. */
+  beatAtMarks: number;
   /** The seat as this frame gave it to faceAt (his eyes' point, half the distance between them, his forward and up); null when a face was handed in. */
   seat: Seat | null;
   /** What was done, in the order it was done: the tests read it. */
@@ -277,6 +312,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // The laugh's beat: the bones it names, each with its turn at beat 1 (radians). A name the file does not hold is said aloud.
   const beat = options.beat === undefined ? BEAT : options.beat;
   const beatAcross = options.beatAcross ?? BEAT_ACROSS;
+  const markSteps = Math.round((options.cutSeconds ?? CUT_EASE_SECONDS) * clock.puppetStepHz);
   const beatBones = Object.entries(beat?.bones ?? {}).map(([name, share]) => {
     const bone = options.body.getObjectByName(name);
     if (!bone) throw new Error(`built Sal: the body's file holds no bone named ${name} (the laugh's beat, beat.json)`);
@@ -527,7 +563,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
     // The laugh's beat: each shoulder bone about its own X axis, on top of the action's turn. No beat: no bone is touched.
-    const laid = beatWas === null ? face.breath.beat : beatLaid(beatWas, face.breath.beat, tick, c.clock.tickHz / c.faces.stepHz, beatAcross);
+    // At a mark of his action the hand is on a thing: no beat through that step, eased each side (beatAtMarks).
+    const atMarks = o.play || options.beatAtMarks === false || beatBones.length === 0 ? 1 : beatAtMarks(takesAndLetGoes(s), tick, k, markSteps);
+    // With no beat's table (JoinOptions.beat null) no bone is turned and the beat laid on is 0.
+    const laid = beatBones.length === 0 ? 0 : (beatWas === null ? face.breath.beat : beatLaid(beatWas, face.breath.beat, tick, c.clock.tickHz / c.faces.stepHz, beatAcross)) * atMarks;
     if (laid !== 0) for (const b of beatBones) b.bone.quaternion.multiply(_about.setFromAxisAngle(X_AXIS, laid * b.rad));
     order.push("beat");
     root.updateMatrixWorld(true);
@@ -543,7 +582,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _n.compose(_p0, _q0, _s0).premultiply(_m.copy(own.node.parent!.matrixWorld).invert()).decompose(own.node.position, own.node.quaternion, own.node.scale);
       own.node.updateMatrixWorld(true);
     }
-    return { now, face, cigar: want, thingOut, look, beat: laid, seat, order, ease: cut && from ? { ...cut, from, cigarFrom } : null };
+    return { now, face, cigar: want, thingOut, look, beat: laid, beatAtMarks: atMarks, seat, order, ease: cut && from ? { ...cut, from, cigarFrom } : null };
   };
 
   const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };

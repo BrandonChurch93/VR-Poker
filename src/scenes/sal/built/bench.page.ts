@@ -67,6 +67,8 @@ interface BenchNumbers {
   breath: number;
   /** face.breath.beat of the frame drawn last: 0 to 1, a pulse of a laugh now. */
   beat: number;
+  /** The beat as it was laid on his shoulders at that draw (man.ts, Shown.beat): 0 with `beat=off`. */
+  beatLaid: number;
   stepped: boolean;
   size: [number, number];
 }
@@ -391,6 +393,7 @@ const bench = {
       shoulders: shown.face.shoulders.yaw,
       breath: shown.face.breath.chest * shown.face.breath.depth,
       beat: shown.face.breath.beat,
+      beatLaid: shown.beat,
       stepped: man.stepped,
       size: [size.x, size.y],
     };
@@ -403,8 +406,10 @@ bench.ready = (async () => {
   const index = await loadFaceIndex("/faces");
   const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
   lines = await loadPerformances({ url: "/faces", ids });
+  // Address words `beat=off` (no shoulder beat is laid on) and `across=none|ticks|steps` (how it is laid across the face's step; left out: as the game draws it).
+  const across = ask.get("across");
   // Address word `cloth=file`, for a reading: the files' own materials. Left out: the look's, as the game draws him (wear.ts).
-  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file", eyesFromBulb: ask.get("eyes") !== "file" });
+  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file", eyesFromBulb: ask.get("eyes") !== "file", noBeat: ask.get("beat") === "off", ...(across === "none" || across === "ticks" || across === "steps" ? { beatAcross: across } : {}) });
   seatSal(man, config);
   scene.add(man.root);
   tip = cigarTipOf(man.head);
