@@ -3113,6 +3113,41 @@
     }
    ]
   },
+  "coins.single": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/coins.single.1",
+     "seconds": 0.29,
+     "loop": null,
+     "peakDb": -8.6,
+     "index": 0,
+     "id": "coins.single.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/coins.single.piece1.wav"
+    },
+    {
+     "file": "sfx/coins.single.2",
+     "seconds": 0.26,
+     "loop": null,
+     "peakDb": -7.4,
+     "index": 1,
+     "id": "coins.single.2",
+     "take": 1,
+     "source": "audio/sfx/cuts/coins.single.piece2.wav"
+    },
+    {
+     "file": "sfx/coins.single.3",
+     "seconds": 0.93,
+     "loop": null,
+     "peakDb": -10.8,
+     "index": 2,
+     "id": "coins.single.3",
+     "take": 1,
+     "source": "audio/sfx/cuts/coins.single.piece3.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -7468,11 +7503,6 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "coins.single",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -7752,6 +7782,14 @@
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "cut again at no cost (kit/addenda/008, section 3.2): 1 stray tick after the main sound trimmed away with the tail (2.06 s for 0.020 s); the main sound ends at 0.76 s, 1.30 s of silence follow, and the file ships as 0 to 0.79 s of the take's 2.48 s"
+   ]
+  },
+  {
+   "row": "coins.single",
+   "id": "coins.single.3",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
+   "why": [
+    "its length 0.90 s against the row's middle 0.26 s"
    ]
   },
   {
@@ -25543,6 +25581,195 @@
      "steps": 1,
      "held": true
     }
+   },
+   {
+    "id": "coins.single.1",
+    "row": "coins.single",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "two events",
+    "source": "audio/sfx/cuts/coins.single.piece1.wav",
+    "take_file": "coins.single.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "cut": {
+     "start": 0,
+     "end": 0.29
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.26
+    },
+    "seconds": 0.29,
+    "held": 1,
+    "loudDb": -28.4,
+    "brightHz": 12315,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/coins.single.1.ogg",
+      "bytes": 6859,
+      "sha256": "6b0c760f18fa6608",
+      "seconds": 0.29,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 13920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.290 s on disk against 0.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -13.4 dB against -11.1 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 3.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 3.2 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/coins.single.1.mp3",
+      "bytes": 8660,
+      "sha256": "0e0fc94a1d72508c",
+      "seconds": 0.29,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 13920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.290 s on disk against 0.290 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.5 dB against -11.1 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "coins.single.2",
+    "row": "coins.single",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "two events",
+    "source": "audio/sfx/cuts/coins.single.piece2.wav",
+    "take_file": "coins.single.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 2.5,
+    "cut": {
+     "start": 0.05,
+     "end": 0.31
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.23
+    },
+    "seconds": 0.26,
+    "held": 1,
+    "loudDb": -31,
+    "brightHz": 10838,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/coins.single.2.ogg",
+      "bytes": 6758,
+      "sha256": "dcfa8c042a6163a6",
+      "seconds": 0.26,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 12480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.260 s on disk against 0.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.8 dB against -11.7 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/coins.single.2.mp3",
+      "bytes": 7508,
+      "sha256": "30a05164456ba31b",
+      "seconds": 0.26,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -7.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 12480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.260 s on disk against 0.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.6 dB against -11.7 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "coins.single.3",
+    "row": "coins.single",
+    "kind": "perf",
+    "group": "shop",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "two events",
+    "source": "audio/sfx/cuts/coins.single.piece3.wav",
+    "take_file": "coins.single.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.1,
+    "cut": {
+     "start": 0,
+     "end": 0.93
+    },
+    "sounding": {
+     "start": 0,
+     "end": 0.9
+    },
+    "seconds": 0.93,
+    "held": 1,
+    "loudDb": -27.3,
+    "brightHz": 5552,
+    "listenFirst": [
+     "its length 0.90 s against the row's middle 0.26 s"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/coins.single.3.ogg",
+      "bytes": 17684,
+      "sha256": "b6524bd730e2f66f",
+      "seconds": 0.93,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 44640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.930 s on disk against 0.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.9 dB against -11.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/coins.single.3.mp3",
+      "bytes": 23636,
+      "sha256": "ab2d2a3d703d301d",
+      "seconds": 0.93,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -10.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 44640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.930 s on disk against 0.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.2 dB against -11.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
    }
   ],
   "voice": [
@@ -33876,11 +34103,6 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "coins.single",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
