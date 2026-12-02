@@ -1,6 +1,6 @@
 # src/world and the room's light: hand-over from the sixth builder of the look
 
-Written 2:16 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 12:59 PM, my limit 2:59 PM.
+Written 2:16 PM, Dec 2, 2026 (Mountain Time); the frame time's table added at 2:39 PM. Branch `agent/world`. My start was 12:59 PM, my limit 2:59 PM.
 Nothing here has been judged: every line says what was MEASURED (on my machine: 4 cores, software drawing, no
 headset), what is STATED, and what is UNKNOWN. The fifth builder's hand-over (12:58 PM) and the older ones are
 kept below this one, as written; I only put "(fifth builder)" in front of the fifth's first heading.
@@ -23,9 +23,9 @@ kept below this one, as written; I only put "(fifth builder)" in front of the fi
 
 - Ways (a) `farM` 1.37 and (c) `fadeM` 0.14: OUT by the lead's word, on the numbers below. `fadeM` stays a key in
   the code, unset.
-- NOT DONE: the rough tier's frame time in the page's own loop over 300 frames, tip against way b (the lead's
-  word of 1:50 PM). The page's own loop is `?mode=probe` (`src/ui/page/page.ts`, `meter.ts`); it wants a sit-down
-  in a live page. I did not write the script. It is the next owner's first measure.
+- DONE AFTER THIS PART WAS FIRST PUSHED (2:17 to 2:37 PM): the rough tier's frame time in the page's own loop
+  over 300 frames (the lead's word of 1:50 PM). The table is under "The frame time in the page's own loop"
+  below; the bench is `src/world/bench/frametime.mjs`. A worse number first: the keys read slower than the tip.
 - NOT REACHED: job 4 (the draws, `npm run draws`, three cuts), job 6 (the kegs' steel; no look was spent), and
   job 5 beyond the eyes' table below.
 - Job 3 (the casters with the built Sal on the scene's bounds): read, but on a body file of my own quick
@@ -130,6 +130,41 @@ and more over the box's width.
   reads of `df83c136`: film 13.15 s (NOT alone) and 12.74 s; rough 1.96, 1.92, 2.05, 1.97 s. Whether the eyes'
   key costs on the rough tier is NOT settled by these reads: the frame time over 300 frames would say.
 
+## The frame time in the page's own loop (the lead's word of 1:50 PM; all MEASURED; a worse number first)
+
+`node src/world/bench/frametime.mjs NAME` in each tree's root, alone, one after the other, 2:17 to 2:37 PM, in
+this order: both keys, tip, way b, then the three again. The tree's own built page at
+`?mode=probe&tier=rough&stats=1`, 1280 x 720, the browser's frame limit on, Sit down pressed; 300 gaps between
+the browser's own frame stamps after 30 left out. The page's own probe (240 frames after 30) is beside it.
+
+| tree | mean of 300, read 1 | read 2 | the two reads' mean | median | 95 in 100 under | worst | the page's own probe (240) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| both keys (`4dce027a`: way b and the eyes) | 542.42 ms | 539.81 ms | 541.1 ms | 533.3, 533.3 | 600.0, 583.4 | 683.3, 666.7 | 541.9, 537.9 ms |
+| way b alone (`1b07a353` + `takeBelow`) | 538.20 ms | 535.53 ms | 536.9 ms | 533.3, 533.3 | 583.4, 583.4 | 750.0, 699.9 | 537.5, 535.0 ms |
+| as the tip (`1b07a353`, no key) | 531.42 ms | 521.59 ms | 526.5 ms | 533.2, 516.7 | 583.2, 550.1 | 683.3, 666.6 | 531.9, 521.6 ms |
+
+- WORSE: both keys read +14.6 ms a frame over the tip on the means (2.8 in 100); between single reads +8.4 to
+  +20.8 ms. Way b alone read +10.4 ms on the means (2.0 in 100); between single reads +4.1 to +16.6 ms. The tip's
+  own two reads differ by 9.8 ms, way b's by 2.7 ms, both keys' by 2.6 ms. So the sign is the same in every pair
+  of reads, and the size is not settled to better than the tip's own 9.8 ms.
+- WHAT THESE NUMBERS ARE NOT: this machine draws in software (the probe's text says so itself: SwiftShader), at
+  1.8 to 1.9 frames a second, and the stamps come on a 16.7 ms grid. They are no graphics card's and no
+  headset's. In a headset: UNKNOWN. The same bench on a machine with a graphics card is the measure that counts.
+- A LIMIT OF MINE: the tree with both keys also holds main's commits after `1b07a353` (to `bf4e5d24`); the other
+  two do not. I did not read the tip's own tree at `4dce027a` with both keys false.
+- The bench in the form that is pushed was run once, short (60 frames after 10, both keys, 2:37 to 2:39 PM):
+  mean 522.48 ms, the page's own probe 523.8 ms. The six reads of the table were made with the same lines from
+  my scratch folder; the pushed file differs only in where the still goes.
+- STATED by the scene's third owner at 2:39 PM (their measure, not mine; their trial tree with `4dce027a`): with
+  the eyes' word put on the built Sal's `clay_eye`, `clay_iris`, `clay_pupil`, no point of light is drawn; the
+  eye's white is made lighter (a joined spot of L* 90 and more, 335 and 337 px, lightest 91.8, against 85.5 and
+  87.6 as the file has them). They left his eyeballs as the file has them; a switch `eyesTakeBulb` is on
+  `agent/scene-sal` d56b6bc7 for the lead to rule. So `df83c136` holds the stand-ins' point and does not give
+  the built Sal one: why his eye draws no point is UNKNOWN.
+- SEEN on the still of the page with both keys (`out/frame`, not pushed): the game's page seated at the table,
+  the three stand-ins, the readout's line "540.7 ms a frame, worst 683.3 ms, 1.8 frames a second, tier rough",
+  the probe's box with its text, and "252 draws" in the page's own line.
+
 ## The casters with the built Sal (job 3; MEASURED on a scratch tree; the answer is not the one asked for)
 
 `node src/world/bench/casters.mjs` (rough) on the scratch tree, before and after merging the scene's bounds
@@ -152,6 +187,7 @@ the trousers are culled, the cut shadow walks 2 draws and 1,784 triangles fewer.
 
 | what | command | time |
 | --- | --- | --- |
+| the frame time in the page's own loop, one tree | `node src/world/bench/frametime.mjs NAME` | 3 min 20 s |
 | set-up | `npm ci`; `npx tsc --noEmit`; `npx vitest run tests/world tests/room` | tsc 2 s; 11 files, 81 tests, 4 s |
 | Blender, and the body rebuilt quick (scratch only) | as the fifth wrote below | 60 s; 2 min |
 | one film still 1920x1080 of the built Sal from a camera of my own | scratch script, one page | 24 to 28 s a still; the page up in 35 s |
@@ -182,7 +218,8 @@ the rule is written whole above.
 
 ## Next steps for a fresh owner, in order
 
-1. The rough tier's frame time over 300 frames in the page's own loop, tip (`takeBelow` false) against way b.
+1. The frame time again on a machine with a graphics card, or in the headset: `node src/world/bench/frametime.mjs NAME`
+   in the tip's tree and in this one (3 min 20 s a read here). On this machine the keys read 2.0 to 2.8 in 100 slower.
 2. The lead's ruling on `df83c136` (the eye's box is lighter by 7.6 to 14.5 L*). If it is not wanted: the key
    false. Then the built Sal's own eye materials: a request to the scene's owner or the head's builder.
 3. Job 3 again with the scene's own body file, so that `cullByBounds` matches: `node src/world/bench/casters.mjs`.
