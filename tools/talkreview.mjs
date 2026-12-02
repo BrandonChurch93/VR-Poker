@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // npm run talkreview -- --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark "WORDS"]
 // npm run talkreview -- --list [--piece KEY]
-// npm run talkreview -- --again --one-gain DB --take FILE.take.json [--piece KEY] [--out DIR] [--no-deliver] [--replace] [--mark "WORDS"]
+// npm run talkreview -- --again --one-gain DB --take FILE.take.json [--piece KEY [--laugh short|whole]] [--out DIR] [--no-deliver] [--replace] [--mark "WORDS"]
 // Run it as: node tools/talkreview.mjs
 // The test talking Brandon receives at Review stop 2 (kit/11-TALK.md, section 8; kit/08-BUILD-ORDER.md,
 // Phase 5): the eight pieces of script/review_set.json, each DRY (no room, no beds, no place), on a plain card
@@ -61,7 +61,7 @@ import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the 
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 
-export const USAGE = "Usage: node tools/talkreview.mjs --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark \"WORDS\"] [--out DIR under out/work/, a trial]   or   --again --one-gain DB --take FILE.take.json [--piece KEY]: a file made again under its new number (without --piece the hand in the room), at the smaller of the gain given and the hand's own   or   --list [--piece KEY]";
+export const USAGE = "Usage: node tools/talkreview.mjs --take FILE.take.json [--piece KEY | --all] [--no-deliver] [--replace] [--mark \"WORDS\"] [--out DIR under out/work/, a trial]   or   --again --one-gain DB --take FILE.take.json [--piece KEY [--laugh short|whole]]: a file made again under its new number (without --piece the hand in the room), at the smaller of the gain given and the hand's own   or   --list [--piece KEY]";
 
 /** The block that carries --mark on an opening card: words on the file as a whole, set by whoever runs the command. */
 export const markBlock = (mark) => (mark ? [{ style: "small", accent: true, text: `Mark: ${mark}.` }] : []);
@@ -103,6 +103,87 @@ export const againFault = (pieces, again = AGAIN) => {
 
 /** The file a file made again follows: its number among the nine, and the new number. Pure. */
 export const followsOf = (pieces, key = null, again = AGAIN) => (key ? { nn: again.dry[key], follows: pieces.find((p) => p.key === key).nn } : { nn: again.inRoom, follows: pieces.length + 1 });
+
+/**
+ * VINCE'S LAUGH, TWO CUTS FOR BRANDON'S EAR (the manager's call M75, Dec 2, 2026, 3:38 PM MT): the piece
+ * "peanut" whole, as Test Talk 07 played it, with the sound of one row (`id`) taken from a cut of the laugh's
+ * new take that is NOT SHIPPED: a file outside public/audio, in a folder the sound's buyer laid out
+ * (pipeline/sound/trialcuts.mjs; its record.json beside it). `short` is Test Talk 11, `whole` Test Talk 12.
+ * Nothing under public/audio is read for that row and nothing there is changed. --again --piece peanut
+ * --laugh short|whole makes one of the two; the film's record names the file, its sha256 and its seconds.
+ */
+export const LAUGH = Object.freeze({ piece: "peanut", id: "C6.21", cardSeconds: 8, cuts: Object.freeze({ short: Object.freeze({ nn: 11, dir: "audio/trials/laugh/short" }), whole: Object.freeze({ nn: 12, dir: "audio/trials/laugh/whole" }) }) });
+
+/**
+ * What a film of the laugh reads of a cut's record.json (the buyer's), or what is wrong with it. Pure.
+ * `rec`: that record, parsed. Returns { key, nn, id, dir, record, file, sha256, seconds, lufs, peakDb,
+ * cutSeconds, marks: [{ name, pass, value, detail }], marksPass, missed, take, takeSha256, start, end }.
+ * The sound is the record's `files.opus.file`; the mix sets the row from that entry's `lufs` and `peakDb`, as
+ * it sets a shipped row from the list's. Throws, naming every fault: a film is never made from a record that
+ * is not whole, and never from a file under public/audio (that would be a shipped file, not a trial's).
+ */
+export const laughSwapOf = (key, rec, laugh = LAUGH) => {
+  const cut = laugh.cuts[key];
+  if (!cut) throw new UsageError(`--laugh is one of ${Object.keys(laugh.cuts).join(", ")}, not ${key}.`);
+  const f = rec?.files?.opus;
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const faults = [
+    rec?.row === laugh.id ? "" : `its \`row\` is ${JSON.stringify(rec?.row)}, not ${laugh.id}`,
+    typeof f?.file === "string" && f.file.startsWith(`${cut.dir}/`) ? "" : `\`files.opus.file\` is not a file of ${cut.dir}/`,
+    typeof f?.file === "string" && f.file.startsWith("public/audio/") ? "`files.opus.file` is under public/audio" : "",
+    typeof f?.sha256Whole === "string" && /^[0-9a-f]{64}$/.test(f.sha256Whole) ? "" : "`files.opus.sha256Whole` is not a sha256",
+    ...["seconds", "lufs", "peakDb"].map((k) => (isNum(f?.[k]) ? "" : `\`files.opus.${k}\` is not a number`)),
+    isNum(rec?.seconds) ? "" : "`seconds` is not a number",
+    typeof rec?.marksPass === "boolean" ? "" : "`marksPass` is not true or false",
+    Array.isArray(rec?.marks) && rec.marks.length > 0 && rec.marks.every((m) => typeof m?.name === "string" && typeof m.pass === "boolean" && isNum(m.value) && typeof m.detail === "string" && m.detail.trim() !== "") ? "" : "`marks` is not a list of marks, each with `name`, `pass`, `value` and `detail`",
+  ].filter(Boolean);
+  if (!faults.length && rec.marksPass !== rec.marks.every((m) => m.pass)) faults.push("`marksPass` is not what `marks` say");
+  if (faults.length) throw new Error(`${cut.dir}/record.json cannot be read for the laugh's ${key} cut: ${faults.join("; ")}. Nothing was made.`);
+  const marks = rec.marks.map((m) => ({ name: m.name, pass: m.pass, value: m.value, detail: m.detail }));
+  return { key, nn: cut.nn, id: laugh.id, dir: cut.dir, record: `${cut.dir}/record.json`, file: f.file, sha256: f.sha256Whole, seconds: f.seconds, lufs: f.lufs, peakDb: f.peakDb, cutSeconds: rec.seconds, marks, marksPass: rec.marksPass, missed: marks.filter((m) => !m.pass), take: rec.take ?? null, takeSha256: rec.takeSha256 ?? null, start: rec.start ?? null, end: rec.end ?? null };
+};
+
+/** The piece with the laugh's row taken from the cut: its file, seconds and listed numbers are the cut's. Pure. */
+export const withLaughOf = (piece, swap) => {
+  if (!piece.rows.some((r) => r.id === swap.id)) throw new Error(`The piece ${piece.key} has no row ${swap.id}: the laugh's cut has no place in it.`);
+  return { ...piece, nn: swap.nn, laugh: swap, rows: piece.rows.map((r) => (r.id === swap.id ? { ...r, file: swap.file, seconds: swap.seconds, listLufs: swap.lufs, listPeakDb: swap.peakDb, shipped: { file: r.file, seconds: r.seconds, listLufs: r.listLufs, listPeakDb: r.listPeakDb } } : r)) };
+};
+
+/**
+ * The words of the opening card on the laugh (M75, point 7). The frame is the manager's: "Vince's laugh made
+ * again; not in the game; here for his ear; how it sounds is UNKNOWN until he has heard it"; SHORT: "the first
+ * burst of the new take, its length, and that it passes the manager's three marks"; WHOLE: "the new take
+ * whole, its length, and that it misses two of the manager's three marks, naming the two with their numbers".
+ * Every number is the cut's record's: its length (`seconds`), the count of marks, and of each mark missed the
+ * first clause of the buyer's own `detail` (up to its first ";"), which holds the number. Pure.
+ */
+export const LAUGH_SAYS = Object.freeze({ short: "the first burst of the new take", whole: "the new take whole" });
+const countWord = (n) => ["no", "one", "two", "three", "four", "five", "six"][n] ?? String(n);
+export const laughLines = (swap) => {
+  const all = swap.marks.length;
+  return [
+    `Row ${swap.id}: ${LAUGH_SAYS[swap.key]}, ${swap.cutSeconds.toFixed(3)} s.`,
+    swap.marksPass
+      ? `It passes the manager's ${countWord(all)} marks.`
+      : `It misses ${countWord(swap.missed.length)} of the manager's ${countWord(all)} marks: ${swap.missed.map((m) => m.detail.split(";")[0].trim()).join("; ")}.`,
+    "Not in the game: here for Brandon's ear.",
+    "How it sounds is UNKNOWN until he has heard it.",
+  ];
+};
+export const LAUGH_TITLE = "Vince's laugh made again";
+export const laughWords = (swap) => `${LAUGH_TITLE}. ${laughLines(swap).join(" ")}`;
+
+/**
+ * The laugh's card: a card of its own after the opening card, in silence, `laugh.cardSeconds` long (the
+ * opening card cannot hold its words and the levels whole). `shown` is stretchesOf's, made with an opening
+ * that long the longer; the opening stretch is split in two. Pure.
+ */
+export const withLaughCard = (shown, fps, laugh = LAUGH) => {
+  const [open, ...rest] = shown.stretches;
+  const frames = Math.round(laugh.cardSeconds * fps);
+  if (!open?.open || open.frames <= frames) throw new Error("The opening is not long enough to hold the laugh's card.");
+  return { ...shown, stretches: [{ ...open, frames: open.frames - frames }, { laughCard: true, fromFrame: open.frames - frames, frames, line: null, sounds: [] }, ...rest] };
+};
 
 /**
  * THE ONE GAIN OF THE FILES MADE AGAIN (the lead's ruling of Dec 2, 2026, 1:50 PM MT): the smaller of the gain
@@ -357,6 +438,16 @@ export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", he
         footer: "Each card names the row at its foot, so a note like \"row 3\" can be found in the record beside this file.",
       };
     }
+    if (s.laughCard) {
+      // The laugh's cut for Brandon's ear (M75, point 7): the manager's words, the numbers of the cut's record.
+      const lr = piece.schedule.rows.find((r) => r.id === piece.laugh.id);
+      const [first, marks, ...last] = laughLines(piece.laugh);
+      return {
+        out, header, counter: `row ${lr.n} of ${count}`, title: LAUGH_TITLE,
+        blocks: [{ style: "body", text: first }, { style: "dim", text: marks }, { style: "dim", text: last.join(" ") }],
+        footer: `row ${lr.n}  |  ${lr.id}  |  ${lr.speaker}  |  starts at ${(lr.startTick / tickHz).toFixed(2)} s  |  ${piece.laugh.file}, not shipped`,
+      };
+    }
     const row = s.line ? piece.schedule.rows[s.line.n - 1] : null;
     const sounds = s.sounds.map((x) => `${x.speaker}: a sound without words (row ${x.n}, ${x.id}); the game shows no caption for it`).join("\n");
     return {
@@ -462,10 +553,17 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const tickHz = cfg.clock.tickHz;
   const name = nameOf(cfg, piece);
   const out = join(dir, `${name}.mp4`);
-  const work = join(dir, "work", safeName(piece.key));
-  const schedule = scheduleOf(piece.rows, cfg.talk, eng.TUNING, tickHz);
-  const shownAt = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b));
-  const sound = once(`dry:${piece.key}`, () => soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))), (row) => manifest.items[row.id]?.pieces?.[0] ?? null));
+  const laugh = piece.laugh ?? null;
+  const mixKey = laugh ? `${piece.key}.${laugh.key}` : piece.key;
+  const work = join(dir, "work", safeName(mixKey));
+  // A film of the laugh opens with one card more (M75): the opening is that card's seconds the longer.
+  const ownOf = laugh ? { ...OWN, openSeconds: OWN.openSeconds + LAUGH.cardSeconds } : OWN;
+  const schedule = scheduleOf(piece.rows, cfg.talk, eng.TUNING, tickHz, ownOf);
+  const shownAll = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b), ownOf);
+  const shownAt = laugh ? withLaughCard(shownAll, fps) : shownAll;
+  // The list's numbers for a row are the list's; for the laugh's row they are the cut's record's (M75).
+  const listedOf = (id) => (laugh && id === laugh.id ? { ...(manifest.items[id]?.pieces?.[0] ?? {}), file: laugh.file, seconds: laugh.seconds, lufs: laugh.lufs, peakDb: laugh.peakDb } : manifest.items[id]?.pieces?.[0] ?? null);
+  const sound = once(`dry:${mixKey}`, () => soundOf(schedule, cfg, (file) => decode(at(...file.split("/"))), (row) => listedOf(row.id)));
   const heldRows = sound.rows.filter((r) => r.heldByItsPeakDb > 0).map((r) => ({ n: schedule.rows.find((x) => x.id === r.id).n, id: r.id, heldDb: r.heldByItsPeakDb, gainDb: r.classGainDb, reason: heldWords(r.heldByItsPeakDb) }));
   // The sound is as long as the frames: the last frame may reach past the last tick.
   const length = Math.round((shownAt.frames / fps) * RATE);
@@ -474,7 +572,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   // The limit is the finished file's: the sound is tried through the coder and the one gain lowered until the peak read back holds.
   // The file's own gain, as the mix worked it out, and (M38) how far under it the one gain of the nine lies.
   const ownDb = 20 * Math.log10(sound.programGain);
-  const own = () => once(`own:dry:${piece.key}`, () => holdPeak({ left: fit(sound.left), right: fit(sound.right), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "own.wav") }));
+  const own = () => once(`own:dry:${mixKey}`, () => holdPeak({ left: fit(sound.left), right: fit(sound.right), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "own.wav") }));
   if (gainOnly) return gainRow(piece.nn, name, ownDb, own());
   const { lower, held } = heldAt({ shared, ownDb, own, sound: () => [fit(sound.left), fit(sound.right)], maxDb: cfg.mix.truePeakMaxDb, wav });
   // How far under the mix's own gain the file is made: the peak hold's trim, and the step down to the one gain.
@@ -503,13 +601,27 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
   const backPeak = truePeakDb(back);
   checks.truePeak = Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb;
   checks.cardsWhole = cardsWholeOf(drawn);
+  // The laugh's row (M75): its sound is the cut's file, byte for byte the file the cut's record names, as long
+  // as that record says, and no file of public/audio.
+  const laughRow = laugh ? schedule.rows.find((r) => r.id === laugh.id) : null;
+  const laughDecoded = laugh ? sound.rows.find((r) => r.id === laugh.id)?.decodedSeconds ?? null : null;
+  if (laugh) checks.laughFromItsCut = !!laughRow && laughRow.file === laugh.file && !laugh.file.startsWith("public/audio/") && sha256Of(at(...laugh.file.split("/"))) === laugh.sha256 && laughDecoded !== null && Math.abs(laughDecoded - laugh.seconds) <= 0.03;
   const readBack = { truePeakDb: num(backPeak), truePeakDbExact: num(backPeak, 4), lufs: num(integratedLufs(back)), seconds: num(back[0].length / RATE, 3), note: "MEASURED on the two channels of the finished file, decoded again after AAC" };
-  const timing = (id) => manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null;
+  const timing = (id) => (laugh && id === laugh.id ? `not the list's: this row's sound is the laugh's ${laugh.key} cut, and its timing record lies beside the cut (${laugh.record})` : manifest.items[id]?.pieces?.[0]?.timing ?? manifest.items[id]?.timing ?? null);
+  const shippedRow = laugh ? piece.rows.find((r) => r.id === laugh.id)?.shipped ?? null : null;
   const record = await recordOf(import.meta.url, {
     what: "test talking, dry", ...(mark ? { mark } : {}), piece: piece.key, pieceName: piece.name, nn: piece.nn, name: `${name}.mp4`,
     ...(shared?.given ? { madeAgain: { follows: `Test Talk ${String(shared.follows.follows).padStart(2, "0")}`, rule: "kit/addenda/012, section 3.5 (the manager's call M59): the same piece of script/review_set.json, made the same way, with the voice files that ship on the tree the tool ran on. Which rows have a new file is not this tool's to say: `rows[].sha256` names each file." } } : {}),
+    ...(laugh ? { laugh: {
+      by: "the manager's call M75 (Dec 2, 2026, 3:38 PM MT): a film for Brandon's ear. NOT SHIPPED and not in the game: nothing under public/audio is read for this row and nothing there is changed by this film.",
+      cut: laugh.key, row: laugh.id, file: laugh.file, sha256: laugh.sha256, seconds: laugh.seconds, decodedSeconds: laughDecoded, lufs: laugh.lufs, peakDb: laugh.peakDb,
+      record: { file: laugh.record, sha256: sha256Of(at(...laugh.record.split("/"))) }, cutSeconds: laugh.cutSeconds, ofTheTake: { file: laugh.take, sha256: laugh.takeSha256, fromSeconds: laugh.start, toSeconds: laugh.end },
+      marks: laugh.marks, marksPass: laugh.marksPass, words: laughWords(laugh), card: { title: LAUGH_TITLE, lines: laughLines(laugh), seconds: LAUGH.cardSeconds, note: "a card of its own after the opening card, in silence; the opening of this file is that many seconds longer than Test Talk 07's" },
+      theRowThatShips: shippedRow ? { file: shippedRow.file, sha256: shippedRow.file ? sha256Of(at(...shippedRow.file.split("/"))) : null, seconds: shippedRow.seconds, listLufs: shippedRow.listLufs, listPeakDb: shippedRow.listPeakDb, note: "the row as the list of what ships has it: not played in this film" } : null,
+      note: "Every other row is the file that ships on the tree the tool ran on. The mix sets this row from the cut's record (files.opus.lufs and files.opus.peakDb), as it sets a shipped row from the list. The caption on the row's card is the game's own for the row, from the script, not from this cut. How it sounds is UNKNOWN.",
+    } } : {}),
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) }, lines: { file: "script/lines.json", sha256: sha256Of(at("script", "lines.json")) },
-    format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4) }, own: OWN, mixOwn: MIX_OWN, mix: cfg.mix,
+    format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4) }, own: ownOf, mixOwn: MIX_OWN, mix: cfg.mix,
     talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt },
     waits: "Inside one sequence of the game (script/moments.json, play \"sequence\") the engine's own waits (src/talk/engine.ts); between two rows that are not of one sequence, where the game waits for an action, talk.reviewBetweenCallsSeconds of silence. Each row's `wait` says which.",
     captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied): shared out by characters over the row's length. No voice file's word times are used: none is marked checked (kit/addenda/009, section 4) and the engine does not read them. Positions in the row's words are recorded, never the words.",
@@ -522,7 +634,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
     readBack, checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     rows: schedule.rows.map((r, i) => ({
       n: r.n, id: r.id, speaker: r.speaker, kind: r.kind, lands: r.lands, moment: r.moment,
-      file: r.file, sha256: sha256Of(at(...r.file.split("/"))),
+      file: r.file, sha256: sha256Of(at(...r.file.split("/"))), ...(laugh && r.id === laugh.id ? { notShipped: `the laugh's ${laugh.key} cut (M75): see \`laugh\`` } : {}),
       startSeconds: num(r.startTick / tickHz, 4), endSeconds: num(r.endTick / tickHz, 4), seconds: r.seconds, startTick: r.startTick, endTick: r.endTick, wait: r.wait,
       caption: r.kind === "line" ? (shownAt.parts.get(r.id) ?? []).map((c) => ({ from: c.from, to: c.to, rows: c.rows, fromSeconds: num(c.startTick / tickHz, 4), toSeconds: num(c.endTick / tickHz, 4) })) : "none: a sound without words has no caption in the game",
       timing: timing(r.id) ?? "the list of what ships gives no checked timing for this row",
@@ -675,7 +787,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["piece", "take", "mark", "one-gain", "out"], switches: ["list", "all", "no-deliver", "replace", "again"] });
+  const o = parse(argv, { valued: ["piece", "take", "mark", "one-gain", "out", "laugh"], switches: ["list", "all", "no-deliver", "replace", "again"] });
   const mark = typeof o.mark === "string" ? o.mark.trim().replace(/\.$/, "") : "";
   if (o._.length) throw new UsageError("Nothing is given without a name.");
   if (o.all && o.piece) throw new UsageError("--all makes the nine; --piece makes one of the eight dry ones. Give one of the two.");
@@ -687,6 +799,8 @@ export const run = async (argv) => {
   const given = o.again ? Number(o["one-gain"]) : null;
   if (o.again && (String(o["one-gain"]).trim() === "" || !Number.isFinite(given))) throw new UsageError(`--one-gain is a number of decibels, not ${o["one-gain"]}.`);
   if (o.again && o.piece && !(o.piece in AGAIN.dry)) throw new UsageError(`--again --piece is one of ${Object.keys(AGAIN.dry).join(", ")} (the dry pieces with a number to be made again under), not ${o.piece}.`);
+  if (o.laugh !== undefined && !(o.again && o.piece === LAUGH.piece)) throw new UsageError(`--laugh goes with --again --piece ${LAUGH.piece} only: it takes the sound of row ${LAUGH.id} from a cut of the laugh's new take that is not shipped (the manager's call M75).`);
+  if (o.laugh !== undefined && !(o.laugh in LAUGH.cuts)) throw new UsageError(`--laugh is one of ${Object.keys(LAUGH.cuts).join(", ")}, not ${o.laugh}.`);
   if (!o.list && !o.take) throw new UsageError(o.again ? "--again needs --take FILE.take.json (npm run take -- --preset review.hand): the files made again share one gain, and the hand in the room's own gain is one of the two numbers it is the smaller of. Without --piece the hand in the room is made, with --piece KEY that dry piece." : "The nine files of test talking share one gain, so every run needs the take of the ninth: --take FILE.take.json (npm run take -- --preset review.hand). With it alone the ninth is made, with --piece KEY that dry piece, with --all the nine.");
   // --out: a trial. It stays under out/work/ and nothing of it goes to deliver/.
   const trial = typeof o.out === "string";
@@ -718,9 +832,21 @@ export const run = async (argv) => {
   if (o.again) {
     const fault = againFault(pieces);
     if (fault) throw new Error(fault);
-    const follows = followsOf(pieces, o.piece ?? null);
+    // The laugh's cut (M75): Test Talk 11 is the peanut with the SHORT cut and Test Talk 12 with the WHOLE one.
+    // The peanut with the row that ships is no longer a film of its own: no name is used twice.
+    if (o.piece === LAUGH.piece && o.laugh === undefined) throw new Error(`Test Talk ${String(AGAIN.dry[LAUGH.piece]).padStart(2, "0")}: NOT MADE. By the manager's call M75 the peanut is made again with the laugh's cut: give --laugh short (Test Talk ${LAUGH.cuts.short.nn}) or --laugh whole (Test Talk ${LAUGH.cuts.whole.nn}).`);
+    let swap = null;
+    if (o.laugh !== undefined) {
+      const recFile = at(...LAUGH.cuts[o.laugh].dir.split("/"), "record.json");
+      if (!existsSync(recFile)) throw new Error(`There is no ${LAUGH.cuts[o.laugh].dir}/record.json on this tree: the laugh's ${o.laugh} cut cannot be read. Nothing was made.`);
+      swap = laughSwapOf(o.laugh, JSON.parse(readFileSync(recFile, "utf8")));
+      const cutFile = at(...swap.file.split("/"));
+      if (!existsSync(cutFile)) throw new Error(`${swap.file}, named by ${swap.record}, is not on disk. Nothing was made.`);
+      if (sha256Of(cutFile) !== swap.sha256) throw new Error(`${swap.file} is not the file ${swap.record} names: its sha256 is ${sha256Of(cutFile)}, the record's ${swap.sha256}. Nothing was made.`);
+    }
+    const follows = swap ? { ...followsOf(pieces, o.piece), nn: swap.nn } : followsOf(pieces, o.piece ?? null);
     const nn = String(follows.nn).padStart(2, "0");
-    const piece = o.piece ? { ...chosen[0], nn: follows.nn } : inRoom;
+    const piece = o.piece ? (swap ? withLaughOf(chosen[0], swap) : { ...chosen[0], nn: follows.nn }) : inRoom;
     // A piece with a row that does not ship is never filled with silence. For the hand in the room the take's own rows decide.
     if (o.piece && piece.missing.length) throw new Error(`Test Talk ${nn} ${piece.name}: NOT MADE. ${piece.missing.length} of its ${piece.rows.length} rows ${piece.missing.length === 1 ? "does" : "do"} not ship: ${piece.missing.map((m) => `${m.id} (${m.why})`).join("; ")}. A piece is never filled with silence.`);
     needDisk(cfg);

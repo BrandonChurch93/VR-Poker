@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault } from "../tools/talkreview.mjs";
+import { OWN, piecesOf, nameOf, scheduleOf, stretchesOf, cardsOf, soundOf, levelWords, shippedPath, voiceRowsOf, takeFault, sharedGainOf, oneGainWords, duckWords, heldByPeakWords, inRoomLevelWords, run, AGAIN, againFault, followsOf, givenGainOf, noSentenceFault, LAUGH, LAUGH_SAYS, LAUGH_TITLE, laughSwapOf, withLaughOf, laughLines, laughWords, withLaughCard } from "../tools/talkreview.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { exportName } from "../tools/keep.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -446,5 +446,126 @@ describe("a file of test talking made again: its new number and the gain given",
     await expect(run(["--again", "--one-gain", "-1.78", "--take", join(repo, "out", "work", "no-such.take.json")])).rejects.toThrow(/There is no take/);
     await expect(run(["--again", "--one-gain", "-1.78", "--piece", "peanut", "--take", "x.take.json", "--out", "deliver"])).rejects.toThrow(/--out is a folder under out\/work\//);
     await expect(run(["--take", "x.take.json", "--out", "../elsewhere"])).rejects.toThrow(/--out is a folder under out\/work\//);
+  });
+});
+
+// The manager's call M75 (Dec 2, 2026): Vince's laugh made again, two cuts for Brandon's ear, neither shipped.
+describe("the laugh's two cuts for Brandon's ear (M75): Test Talk 11 and Test Talk 12", () => {
+  const pieces = piecesOf(reviewSet, lines, manifest, momentOf);
+  const peanut = pieces.find((p: any) => p.key === "peanut");
+  const sha = (c: string) => c.repeat(64);
+  // A cut's record as the sound's buyer lays it out (pipeline/sound/trialcuts.mjs): made up here, not its numbers.
+  const rec = (key: "short" | "whole", over: any = {}) => ({
+    row: "C6.21", take: "audio/voice/source/x.wav", takeSha256: sha("a"), start: 1, end: key === "short" ? 1.5 : 6.25, seconds: key === "short" ? 0.5 : 5.25,
+    marks: [
+      { name: "laugh: one unbroken run", pass: true, value: 0.4, detail: "the longest unbroken run is 0.40 s (at least 0.3 s asked); 1 run" },
+      { name: "laugh: no silence inside", pass: key === "short", value: key === "short" ? 0.1 : 0.9, detail: key === "short" ? "the widest silence is 0.10 s (under 0.3 s asked); the silences: 0.10 s" : "the widest silence is 0.90 s (under 0.3 s asked); the silences: 0.90 s" },
+      { name: "laugh: length", pass: key === "short", value: key === "short" ? 0.5 : 5.25, detail: key === "short" ? "the cut is 0.500 s long (no longer than 4 s asked)" : "the cut is 5.250 s long (no longer than 4 s asked)" },
+    ],
+    marksPass: key === "short",
+    files: { opus: { file: `audio/trials/laugh/${key}/opus/voice/C6.21.ogg`, seconds: key === "short" ? 0.5 : 5.25, lufs: -18.5, peakDb: -1.5, sha256: "b".repeat(16), sha256Whole: sha("b") } },
+    ...over,
+  });
+
+  it("the numbers and the folders are written once: short is 11, whole is 12, the row is C6.21 of the peanut", () => {
+    expect(LAUGH).toEqual({ piece: "peanut", id: "C6.21", cardSeconds: 8, cuts: { short: { nn: 11, dir: "audio/trials/laugh/short" }, whole: { nn: 12, dir: "audio/trials/laugh/whole" } } });
+    expect(peanut.rows.some((r: any) => r.id === LAUGH.id)).toBe(true);
+    // Neither folder is under public/audio: a cut for his ear is not shipped.
+    for (const c of Object.values(LAUGH.cuts) as any[]) expect(c.dir.startsWith("public/")).toBe(false);
+    expect(AGAIN.dry[LAUGH.piece]).toBe(LAUGH.cuts.short.nn);
+  });
+
+  it("reads the file, its sha256, its seconds and its listed numbers from the cut's record, never from the list", () => {
+    const swap = laughSwapOf("short", rec("short"));
+    expect(swap).toMatchObject({ key: "short", nn: 11, id: "C6.21", record: "audio/trials/laugh/short/record.json", file: "audio/trials/laugh/short/opus/voice/C6.21.ogg", sha256: sha("b"), seconds: 0.5, lufs: -18.5, peakDb: -1.5, cutSeconds: 0.5, marksPass: true, missed: [] });
+    expect(laughSwapOf("whole", rec("whole")).missed.map((m: any) => m.name)).toEqual(["laugh: no silence inside", "laugh: length"]);
+    const made = withLaughOf(peanut, swap);
+    const shipped = peanut.rows.find((r: any) => r.id === "C6.21");
+    const row = made.rows.find((r: any) => r.id === "C6.21");
+    expect(made.nn).toBe(11);
+    expect(withLaughOf(peanut, laughSwapOf("whole", rec("whole"))).nn).toBe(12);
+    expect(row).toMatchObject({ file: swap.file, seconds: 0.5, listLufs: -18.5, listPeakDb: -1.5, shipped: { file: shipped.file, seconds: shipped.seconds, listLufs: shipped.listLufs, listPeakDb: shipped.listPeakDb } });
+    expect(row.file.startsWith("public/audio/")).toBe(false);
+    // Every other row is the row that ships, untouched; the piece given is not changed.
+    expect(made.rows.filter((r: any) => r.id !== "C6.21")).toEqual(peanut.rows.filter((r: any) => r.id !== "C6.21"));
+    expect(shipped.file.startsWith("public/audio/")).toBe(true);
+    expect(() => withLaughOf(pieces.find((p: any) => p.key !== "peanut" && !p.rows.some((r: any) => r.id === "C6.21")), swap)).toThrow(/has no row C6.21/);
+  });
+
+  it("makes nothing from a record that is not whole, and never from a file under public/audio", () => {
+    const bad = (over: any, key: "short" | "whole" = "short") => () => laughSwapOf(key, rec(key, over));
+    expect(bad({ row: "C6.20" })).toThrow(/its `row` is "C6.20", not C6.21.*Nothing was made/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, file: "public/audio/opus/voice/C6.21.ogg" } } })).toThrow(/is not a file of audio\/trials\/laugh\/short\/; `files.opus.file` is under public\/audio/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, file: "audio/trials/laugh/whole/opus/voice/C6.21.ogg" } } })).toThrow(/is not a file of audio\/trials\/laugh\/short\//);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, sha256Whole: "b".repeat(16) } } })).toThrow(/`files.opus.sha256Whole` is not a sha256/);
+    expect(bad({ files: { opus: { ...rec("short").files.opus, lufs: null } } })).toThrow(/`files.opus.lufs` is not a number/);
+    expect(bad({ files: {} })).toThrow(/`files.opus.seconds` is not a number; `files.opus.lufs` is not a number; `files.opus.peakDb` is not a number/);
+    expect(bad({ seconds: "0.5" })).toThrow(/`seconds` is not a number/);
+    expect(bad({ marks: [] })).toThrow(/`marks` is not a list of marks/);
+    expect(bad({ marksPass: false })).toThrow(/`marksPass` is not what `marks` say/);
+    expect(bad({ marksPass: true }, "whole")).toThrow(/`marksPass` is not what `marks` say/);
+    expect(() => laughSwapOf("long", rec("short"))).toThrow(/--laugh is one of short, whole, not long/);
+  });
+
+  it("the card's words are the manager's (M75, point 7); every number in them is the cut's record's", () => {
+    expect(LAUGH_TITLE).toBe("Vince's laugh made again");
+    expect(LAUGH_SAYS).toEqual({ short: "the first burst of the new take", whole: "the new take whole" });
+    expect(laughLines(laughSwapOf("short", rec("short")))).toEqual([
+      "Row C6.21: the first burst of the new take, 0.500 s.",
+      "It passes the manager's three marks.",
+      "Not in the game: here for Brandon's ear.",
+      "How it sounds is UNKNOWN until he has heard it.",
+    ]);
+    // WHOLE names the marks it misses, each by the first clause of the buyer's own detail, which holds the number.
+    expect(laughLines(laughSwapOf("whole", rec("whole")))).toEqual([
+      "Row C6.21: the new take whole, 5.250 s.",
+      "It misses two of the manager's three marks: the widest silence is 0.90 s (under 0.3 s asked); the cut is 5.250 s long (no longer than 4 s asked).",
+      "Not in the game: here for Brandon's ear.",
+      "How it sounds is UNKNOWN until he has heard it.",
+    ]);
+    expect(laughWords(laughSwapOf("short", rec("short")))).toBe("Vince's laugh made again. Row C6.21: the first burst of the new take, 0.500 s. It passes the manager's three marks. Not in the game: here for Brandon's ear. How it sounds is UNKNOWN until he has heard it.");
+    // Nothing in the words says how the laugh sounds.
+    for (const k of ["short", "whole"] as const) expect(laughWords(laughSwapOf(k, rec(k)))).not.toMatch(/\b(good|clear|right|natural|finished|better|worse)\b/i);
+  });
+
+  it("the laugh has a card of its own after the opening card, in silence; the opening card is the one of every dry file", () => {
+    const tickHz = 60;
+    const fps = 30;
+    const talk = { gapSeconds: {}, reviewBetweenCallsSeconds: 1.5 };
+    const made = withLaughOf(peanut, laughSwapOf("whole", rec("whole")));
+    const own = { ...OWN, openSeconds: OWN.openSeconds + LAUGH.cardSeconds };
+    const schedule = scheduleOf(made.rows, talk, TUNING, tickHz, own);
+    const plain = scheduleOf(peanut.rows, talk, TUNING, tickHz);
+    // No row sounds before the two cards are over; the first row keeps its lead after them.
+    expect(schedule.rows[0].startTick - plain.rows[0].startTick).toBe(LAUGH.cardSeconds * tickHz);
+    const all = stretchesOf(schedule, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b), own);
+    const shown = withLaughCard(all, fps);
+    expect(shown.stretches.length).toBe(all.stretches.length + 1);
+    expect(shown.stretches[0]).toMatchObject({ open: true, fromFrame: 0, frames: OWN.openSeconds * fps });
+    expect(shown.stretches[1]).toMatchObject({ laughCard: true, fromFrame: OWN.openSeconds * fps, frames: LAUGH.cardSeconds * fps, line: null, sounds: [] });
+    expect(shown.stretches.reduce((n: number, s: any) => n + s.frames, 0)).toBe(shown.frames);
+    expect(shown.stretches.slice(2)).toEqual(all.stretches.slice(1));
+    const cards = cardsOf({ ...made, schedule, betweenCalls: 1.5 }, shown, "/tmp/x", { spoken: (id: string) => LINE.get(id)!.spoken, tickHz, fps, level: "LEVEL", mark: "MARK" });
+    const before = cardsOf({ ...peanut, schedule: plain, betweenCalls: 1.5 }, stretchesOf(plain, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b)), "/tmp/x", { spoken: (id: string) => LINE.get(id)!.spoken, tickHz, fps, level: "LEVEL", mark: "MARK" });
+    // The opening card: the same blocks as the dry file's without the cut, but for the number in the header.
+    expect(cards[0].blocks).toEqual(before[0].blocks);
+    expect(cards[0].header).toBe(before[0].header.replace("Test Talk 07", "Test Talk 12"));
+    const n = made.rows.find((r: any) => r.id === "C6.21").n;
+    const lines4 = laughLines(made.laugh);
+    expect(cards[1]).toMatchObject({ title: "Vince's laugh made again", counter: `row ${n} of ${made.rows.length}`, blocks: [{ style: "body", text: lines4[0] }, { style: "dim", text: lines4[1] }, { style: "dim", text: `${lines4[2]} ${lines4[3]}` }] });
+    expect(cards[1].footer).toContain("audio/trials/laugh/whole/opus/voice/C6.21.ogg, not shipped");
+    expect(cards[1].footer).toContain(`row ${n}  |  C6.21`);
+    // The row's own card keeps the game's caption for the row: the cut changes the sound, not the script.
+    const rowCard = cards.find((c: any) => c.footer.startsWith(`row ${n}  |  C6.21`) && c.title === undefined);
+    expect(rowCard.blocks.find((b: any) => b.style === "caption").text).toBe(LINE.get("C6.21")!.spoken);
+    expect(() => withLaughCard(stretchesOf(plain, tickHz, fps, (id: string, a: number, b: number) => captionParts(id, a, b)), fps)).toThrow(/not long enough/);
+  });
+
+  it("the command: --laugh goes with --again --piece peanut only, and the peanut is not made again without it", async () => {
+    const take = join(repo, "package.json"); // any file on disk: these stops come before the take is read
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--laugh", "short"])).rejects.toThrow(/--laugh goes with --again --piece peanut only/);
+    await expect(run(["--take", take, "--piece", "peanut", "--laugh", "short"])).rejects.toThrow(/--laugh goes with --again --piece peanut only/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut", "--laugh", "long"])).rejects.toThrow(/--laugh is one of short, whole, not long/);
+    await expect(run(["--again", "--one-gain", "-1.78", "--take", take, "--piece", "peanut"])).rejects.toThrow(/Test Talk 11: NOT MADE.*M75.*--laugh short \(Test Talk 11\) or --laugh whole \(Test Talk 12\)/);
   });
 });
