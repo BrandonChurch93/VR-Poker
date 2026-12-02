@@ -29,8 +29,8 @@ import { decode } from "./lib/loader.mjs";
 import { SOUND_TUNING, candidates, mixTake, readManifest } from "./mix.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCards, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
-import { planOf } from "./sampler.mjs";
+import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { RADIO, samplerNumberOf } from "./lib/samplers.mjs";
 
 export const USAGE = "Usage: node tools/radiosampler.mjs [--list] [--no-deliver] [--replace] [--mark \"WORDS\"]";
 
@@ -186,8 +186,8 @@ const run = async (argv) => {
   const plan = planRadio(cfg.music, tickHz, OWN.gapSeconds);
   const manifestFile = at("public", "audio", "manifest.json");
   const manifest = existsSync(manifestFile) ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
-  // Its number follows the samplers of the groups that have kept sounds.
-  const nn = (manifest ? planOf(JSON.parse(readFileSync(at("sound", "sounds.json"), "utf8")), manifest).length : 0) + 1;
+  // Its number is the one written for it, once, beside the groups' (tools/lib/samplers.mjs; Decision B166).
+  const nn = samplerNumberOf(RADIO);
   const name = exportName(cfg, { key: "radioSampler", nn, resolution: `${width}x${height}` });
   if (o.list) {
     console.log(`${name}.mp4: ${plan.pieces.length} pieces, ${plan.seconds} s`);
@@ -254,7 +254,8 @@ const run = async (argv) => {
   const cards = cardsOf(plan, work, { nn, fps, tickHz, level, gapSeconds: OWN.gapSeconds, gameGapSeconds: g.roomGapSeconds, underMusic, mark });
   const cardFrames = cards.reduce((a, c) => a + c.frames, 0);
   if (cardFrames !== frames) cards[cards.length - 1].frames += frames - cardFrames;
-  const drawn = drawCards({ width, height, cards }, join(work, "cards.json"));
+  // No card is cut (the lead's B145, as on the groups' samplers): a card that could not hold its words fails the check cardsWhole.
+  const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c) => ({ png: c.out, frames: c.frames })), wav, out, width, height, fps });
   const p = video.probe;
   const read = twoChannels(out);
@@ -266,6 +267,7 @@ const run = async (argv) => {
     program: stats.lufs !== null && (Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
     truePeak: Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb,
     everyPiece: pieces.length === cfg.music.radio.length && pieces.every((x, i) => x.id === cfg.music.radio[i].id && mixed.played.some((r) => r.id === x.id && r.class === "radio")),
+    cardsWhole: cardsWholeOf(drawn),
     theSpeakersBand: mixed.played.filter((r) => r.class === "radio" || r.id === STATIC_ID).every((r) => Array.isArray(r.bandHz) && r.bandHz[0] === SOUND_TUNING.radioBandHz[0] && r.bandHz[1] === SOUND_TUNING.radioBandHz[1]),
   };
   const record = await recordOf(import.meta.url, {

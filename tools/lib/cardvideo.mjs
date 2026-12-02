@@ -45,7 +45,7 @@ export const nextCardOf = (card, block, rest, out) => ({
  */
 export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = {}) => {
   const first = draw(spec, specFile);
-  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, parts: [card.out], ranOn: null }));
+  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, ...(first.cards[i].cut?.length ? { cut: [...first.cards[i].cut] } : {}), parts: [card.out], ranOn: null }));
   let open = spec.cards.map((card, i) => ({ i, card, drawn: first.cards[i] })).filter((o) => o.drawn.runOn?.length);
   for (let k = 2; open.length; k++) {
     if (k > most) throw new Error(`A card's words still do not fit after ${most} cards: ${open.map((o) => spec.cards[o.i].out).join(", ")}.`);
@@ -61,12 +61,19 @@ export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = 
       n.drawn = res.cards[j]; // its `block` is the block's place on the next card (after the line that says it goes on)
       cards[n.i].parts.push(n.card.out);
       cards[n.i].shortened ||= !!n.drawn.shortened;
+      if (n.drawn.cut?.length) cards[n.i].cut = [...(cards[n.i].cut ?? []), ...n.drawn.cut];
       if (!n.drawn.runOn?.length) cards[n.i].ranOn.texts.push(n.rest);
     });
     open = next.filter((n) => n.drawn.runOn?.length);
   }
   return { fonts: first.fonts, cards };
 };
+
+/**
+ * Whether every card of a drawing is whole: none shortened, and each on its one picture (a tool that shows each
+ * card for a time of its own has no time for a second picture). Pure. `drawn` is drawCardsWhole's answer.
+ */
+export const cardsWholeOf = (drawn) => drawn.cards.length > 0 && drawn.cards.every((c) => !c.shortened && c.parts.length === 1);
 
 /** The sound coder of every card video: one place, so a trial of the sound alone meets the same coder as the finished file. */
 export const AUDIO = { codec: "aac", kbps: 192 };
