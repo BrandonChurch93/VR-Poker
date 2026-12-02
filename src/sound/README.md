@@ -12,6 +12,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
+| `limiter.ts` | The limiter in front of the fixed curve (M41): `limiterCore`, one pure function, and `limiterSource`, the same function as the text the sound's thread loads |
 | `levels.ts` | The one rule of levels (M31): the gain of a row from its class, the list's `lufs` and `peakDb`, and config `mix`. Pure. The mixer reads it too |
 | `room.ts` | The one room of both players (M36): its two ears as one pure function, `roomEars`, with `roomClick`, `roomTailOverDryDb` and `roomFold`. The mixer reads it too |
 | `manifest.ts` | The shape of `public/audio/manifest.json` and how it is read: pieces, `firstLoad`, a line's `timing` |
@@ -22,7 +23,8 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
 | `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph, its true peak against `mix.truePeakMaxDb` |
-| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off |
+| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)) |
+| `testing/guardtone.mjs` | `npm run sound:guardtone`: what the fixed curve, the limiter and the two together add to a steady tone driven over the threshold (M41, proof (i)) |
 | `testing/liveplaced.mjs` | `npm run sound:liveplaced`: how long the first placed sound after the press is silent, in a live context |
 | `HAND-OVER.md` | What is done, what is not, every number with MEASURED, STATED or UNKNOWN |
 
@@ -142,15 +144,65 @@ Held by tests, in plain numbers:
 
 What the room sounds like is UNKNOWN. Nobody in the build can hear.
 
-## The guard at the master (decision B74)
+## The guard at the master (decision B74; the manager's call M41, point 4)
 
-Between the master and the output stands one fixed curve (a WaveShaper). Up to
+The guard is two things in a row: THE LIMITER, then THE FIXED CURVE. The graph is
+master -> limiter -> curve -> output. The limiter is below. First the curve, which is as it was.
+
+Between the limiter and the output stands one fixed curve (a WaveShaper). Up to
 `mix.truePeakMaxDb` a sample leaves as it came. Over it, the sample is bent towards
 `TUNING.guardCeilingDb` and never reaches it. So a sum of many sounds cannot clip in the browser.
 The curve is `guardOut` and `guardCurve` of `player.ts`. It reads samples brought down by
 `TUNING.guardReachDb`, so a sum up to that far over full scale is still bent. `guardOversample`
 "4x" makes the browser run the curve between samples too; its filters delay the whole mix by 173
-frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves it out, for measures.
+frames at 48000 Hz (3.6 ms, MEASURED). `createPlayer({ guard: false })` leaves the whole guard out,
+`guard: "curve"` leaves the limiter out, `guard: "limiter"` leaves the curve out: all three are for
+measures only. The page has both.
+
+THE LIMITER (`limiter.ts`, M41 point 4). B74's sentence "the guard never works on a voice that sounds
+alone" is WITHDRAWN: A6.34 alone at Vince's mouth is over `mix.truePeakMaxDb` (MEASURED, below). In
+its stead: WHEN THE GUARD WORKS IT DOES NOT BEND THE WAVE. The limiter turns the whole sum down for a
+moment, by one gain for both ears, so the fixed curve behind it is left with nothing to bend.
+
+- How it is built. For every frame it asks what gain would hold the louder of the two ears at
+  `mix.truePeakMaxDb`. It looks `TUNING.limiterLookSeconds` ahead (5 ms): the sound is delayed by
+  that long, and the gain starts down that long before the loud sample leaves. The way down is a
+  smooth slope of that same length (the lowest of the frames ahead, then two running means), so the
+  attack is as long as the look-ahead. The way back up has the time constant
+  `TUNING.limiterReleaseSeconds` (100 ms) and aims a hair over 1 (`limiterLandOver`), so it lands on
+  exactly 1 and stays there. The last step is a plain hold at the threshold, for the last bit of a
+  float: no sample leaves over `mix.truePeakMaxDb`.
+- One gain for both ears: the two ears are turned by the same number in every frame, so a sound
+  does not move to one side while it is held.
+- Under `mix.truePeakMaxDb` nothing changes. MEASURED on the browser's graph: a 1 kHz tone at -20 dB
+  and one at -1.01 dB, 0 samples of 192,000 differ from the same render without the limiter, 240
+  frames later (tests/livesound.browser.test.ts).
+- It runs as a small program on the sound's thread (an AudioWorklet), made from the same function
+  the tests run in node. MEASURED: the browser's samples are those of `limiterCore` in node, bit for
+  bit (57,600 frames of a tone 6 dB over that starts and stops).
+- THE DELAY, MEASURED on a click on the browser's graph: the limiter 240 frames (5.000 ms), the
+  fixed curve 173 frames (3.604 ms), the page's guard 413 frames at 48000 Hz (8.604 ms). One tick is
+  16.67 ms, so it is inside one tick. A mouth leads its sound by 62 ms (B63); the delay is taken in
+  by that lead. Nothing was moved for it.
+- WHERE IT CANNOT LOAD (a browser with no `audioWorklet`, or a program that does not load or that
+  fails on the sound's thread): the graph is master -> curve -> output, as before M41, and
+  `sound.statsLine()` says `limiter NOT on (why): the fixed curve alone`. Where it is in, the line
+  says `limiter on, the fixed curve behind it`. `player.stats()` gives `limiter` ("on", "loading",
+  "late", "off") and `limiterWhy`. These words are in the stats line only. Nothing is said on the page.
+- It is joined only while the master is shut. If it loads after "Sit down" (state "late") it is not
+  put in under a sound, because its delay would be a step in that sound; it is put in at the next
+  "Sit down". It loads when the page loads, so this is only a press in the first moments.
+- The guard's count (M37) reads the master itself: BEFORE the limiter, as M41 point 5 asks. It
+  counts what comes over `mix.truePeakMaxDb`, as before.
+- PROOF (i), MEASURED (`npm run sound:guardtone`, and held by tests/livesound.browser.test.ts): tones
+  driven 3.4 dB over `mix.truePeakMaxDb`. All harmonics together, against the tone: the fixed curve
+  alone 110 Hz -17.0 dB, 1 kHz -17.0 dB; the limiter alone 110 Hz -138.2 dB, 1 kHz -149.1 dB; the
+  page's guard 110 Hz -137.3 dB, 1 kHz -136.3 dB. All that is not the tone (harmonics or not): the
+  limiter alone 110 Hz -102.9 dB, 1 kHz nothing; the page's guard 110 Hz -102.9 dB, 1 kHz -126.7 dB.
+  The need was at or under -37.0 dB.
+- Under about 100 Hz the gain follows the wave itself more and adds more: a steady 55 Hz tone 3.4 dB
+  over, harmonics together -54.1 dB; 40 Hz, -45.6 dB (MEASURED in node). That is the price of a
+  5 ms look-ahead. Whether it can be heard is UNKNOWN.
 
 WHOSE LIMIT IS WHOSE (the manager's call M41, point 3). `mix.truePeakMaxDb` (-1.0 dB) is the rule
 for a take and for a finished video (the mixer's hold), and it is the level over which the guard
@@ -198,8 +250,8 @@ MEASURED, 2 December 2026, the room on, the guard off:
   under -160 dB. With the guard off every harmonic is under -150 dB. This is the number M41's
   limiter has to beat by 20 dB (its proof (i)).
 - M41 (7:49 AM MT): zero is no longer expected in plain play. The count is kept as it is. No voice
-  is turned down for its place (B50 stands). A limiter goes in front of the curve; it is not built
-  yet. See HAND-OVER.md.
+  is turned down for its place (B50 stands). A limiter goes in front of the curve: it is built
+  (above).
 - Lines not on the list are silent in these renders (148, 172 and 212 ids in the three nights).
 
 ## Under a voice (the manager's call M35)
