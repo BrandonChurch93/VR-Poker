@@ -110,7 +110,9 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   let manifest: any = null;
   let soundNote = "";
   const clockTick = () => Math.floor(((performance.now() - began) / 1000) * tickHz);
-  const lineTicks = () => (file ? Math.ceil(((file.frames - 1) * tickHz) / file.hz) : 0);
+  // A row with no file still plays (a resting mouth, the state "no-file") for the length the index
+  // gives it, or for two seconds when the index does not know the row.
+  const lineTicks = () => (file ? Math.ceil(((file.frames - 1) * tickHz) / file.hz) : Math.ceil((index?.rows[lineId ?? ""]?.seconds ?? 2) * tickHz));
 
   const setWorld = (tick: number) => {
     for (const name of MEN) {

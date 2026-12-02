@@ -268,6 +268,40 @@ describe("the files of the bake, when they are there", () => {
     }
     expect(faults).toEqual([]);
   });
+  it.skipIf(files.length === 0)("every file cut at its widest mouth is on its own last frame at the next step, at all four starts, and that frame is no wider than its first", () => {
+    const faults: string[] = [];
+    let cuts = 0;
+    for (const file of files) {
+      const p = readPerformance(JSON.parse(readFileSync(`${dir}/${file}`, "utf8")), () => {});
+      if (!p) continue;
+      // A shape the file does not list is not moved by the line: 0 here.
+      const at = (name: string, frame: number): number => curveAt(p, name, frame) ?? 0;
+      // The frame where the jaw is widest: the worst place to be frozen.
+      let widest = 0;
+      for (let f = 1; f < p.frames; f++) if (at("jawOpen", f) > at("jawOpen", widest)) widest = f;
+      const last = p.frames - 1;
+      // The file's own end is a resting mouth (FORMAT, section 5): no wider than where the line began.
+      if (at("jawOpen", last) > at("jawOpen", 0) + 1 / 255) faults.push(`${p.id}: the jaw of the last frame (${at("jawOpen", last).toFixed(3)}) is wider than the first (${at("jawOpen", 0).toFixed(3)})`);
+      for (let start = 40; start < 40 + TICKS_PER_STEP; start++) {
+        const world = worldWith(3, p.man, p, start);
+        const cutTick = start + Math.round((widest * config.clock.tickHz) / p.hz);
+        // The scene clears the line on its next step; the face must be at rest on the first grid line at or after that.
+        world.men[p.man].lineId = null;
+        const next = Math.ceil(cutTick / TICKS_PER_STEP) * TICKS_PER_STEP;
+        cuts += 1;
+        for (let tick = next; tick < next + TICKS_PER_STEP; tick++) {
+          const face = faceAt({ man: p.man, world, tick, config, lastPerformance: p });
+          const wrong = Object.keys(p.curves).filter((name) => isMouthShape(name, p.man, config) && Math.abs(face.shapes[name]! - at(name, last)) > 1e-9);
+          if (face.line.frame !== last || wrong.length > 0) {
+            faults.push(`${p.id} start ${start}: cut at frame ${widest}, tick ${tick} shows frame ${face.line.frame} (${face.line.state}), not the last frame ${last}${wrong.length ? `; ${wrong[0]} differs` : ""}`);
+            break;
+          }
+        }
+      }
+    }
+    console.log(`faces: ${cuts} cuts at the widest mouth over ${files.length} files`);
+    expect(faults).toEqual([]);
+  });
   it("says how many files there were", () => {
     console.log(`faces: ${files.length} performance files under ${dir} at the time of this run`);
     expect(phaseOf(5, config.clock.tickHz, STEP_HZ, HZ)).toBe(1);

@@ -37,14 +37,15 @@ No line was added to `package.json`: this folder has no npm script. Nothing outs
 
 All on this machine, Dec 2, 2026, between 4:50 and 5:10 AM MT.
 
-- `npx vitest run tests/faces`: 28 tests; 26 pass, 1 skipped (no `public/faces/` on this branch), 1 fails (the rough head's right lid: 1 of 160 front points of the eyeball shows at `eyeBlinkRight` 1; the film head shows 0 and 0; open eyes show 51 and 53). With no head file built, the head tests skip and say so.
+- `npx vitest run tests/faces`: 29 tests; 26 pass, 2 skipped (no `public/faces/` on this branch), 1 fails (the rough head's right lid: 1 of 160 front points of the eyeball shows at `eyeBlinkRight` 1; the film head shows 0 and 0; open eyes show 51 and 53). With no head file built, the head tests skip and say so.
 - On the real bake (`origin/agent/pipeline-faces` 31aface, unpacked to a scratch folder): 657 files read, 0 refused; the files' step digits equal the player's own rule at all 4 starts, 0 differences; 653 closures at 4 starts = 2,612 cases, each with a whole step that shows a frame of the closure through `faceAt`, 0 lost.
+- On the same bake: every file cut at its widest jaw, at 4 starts = 2,628 cuts: at the next step the face is on the file's last frame, every mouth shape at that frame's value, 0 faults; and in no file is the jaw of the last frame wider than the first.
 - Blinks: gaps 2.10 to 5.90 s over 2,246 gaps (the config's range is 2 to 6); the nearest blinks of two men are 10 ticks apart (a blink is 9 ticks); in every blink the lids are fully shut for a whole face step.
 - The same seed and input give byte-equal faces: 3 men, 3,600 ticks, drawn in two orders.
 - Over 100,000 faces across the mood mixes, tempers, tells and body numbers: largest shape value 1.0, smallest 0.
 - A cut line: `jawOpen` over 0.5 one tick before the cut; 0 at the next step, state `cut`, the file's last frame.
 - `npx vitest run`, whole, alone on the machine, at 5:05 AM MT on 10d9ba1 plus this file: 77 files, 988 tests; 986 pass, 1 skipped, 1 fails. The one that fails is the rough head's right lid above, and no other. On a machine with no head file built that test skips.
-- The viewer on the bench page, film head, the build's browser drawing in software: 68 shapes found by name; a test row held on its closure gives `viseme_PP` 1 and `jawOpen` 0; row `D1.79` played from Play to its end went through the states playing, over, none; the face stayed between 0.012 and 0.089 s behind the page's clock (one face step is 0.067 s).
+- The viewer on the bench page, film head, the build's browser drawing in software: 68 shapes found by name; a test row held on its closure gives `viseme_PP` 1 and `jawOpen` 0; row `D1.79` played from Play to its end went through the states playing, over, none; a row with no file played as `no-file` with `jawOpen` 0 and Sal's clench at 1; the face stayed between 0.012 and 0.089 s behind the page's clock (one face step is 0.067 s).
 
 ## 4. Every command, with its time
 
