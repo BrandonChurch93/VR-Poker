@@ -86,6 +86,13 @@ The smoke is 2 draws (8 sheets as one, 2 threads as one). Textures on the page: 
 Against `budgets.rough` (200,000 triangles, 100 draw calls, 256 MB of textures; STATED starting numbers): the triangles are
 under; the draws are over as they were before the look (the room's and the stand-ins' shapes, not the materials).
 
+The room's still shapes joined by material (Dec 2 2026, `src/scenes/room/shapes.ts`): the twelve still objects of
+the room's file were 12 draws and are 5 (the wood's: door, crates and shelf as one; the plain's: fan, sign,
+dartboard, radio, phone and calendar as one; walls, floor and kegs as they were). MEASURED with
+`src/world/bench/census.sh` at the rough tier: 645 draws a sample before, 638 after; 55,291 triangles both times.
+MEASURED on film stills of V1, V2 and V3 (2720 by 1530) before and after: 0 of 4,161,600 pixels differ on each.
+The joined mesh hangs under the part of its first object, so the census gives 0 draws to the parts joined into it.
+
 Layers made in code at load, MEASURED at 1024 px, milliseconds: clay 222, plaster 457, wood 150, steel 342, floor 393, wool 305,
 leather 374, satin 259, knit 267, denim 223, backdrop 160, plain 204, smoke 206 (`enamel` is the same recipe kind as `plain`:
 not measured). None is over a second. The rough tier makes them at 512 px.
