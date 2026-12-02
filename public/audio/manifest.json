@@ -2768,6 +2768,21 @@
     }
    ]
   },
+  "shop.under": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/shop.under.1",
+     "seconds": 2.48,
+     "loop": null,
+     "peakDb": -14.7,
+     "index": 0,
+     "id": "shop.under.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/shop.under.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -23371,6 +23386,58 @@
         "PASS: the shipped file decodes: 5280 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.110 s on disk against 0.110 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.0 dB against -6.7 dB in the source (allowed 3 dB under); read in 2 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "shop.under.1",
+    "row": "shop.under",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/shop.under.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "shop.under.take1.wav",
+    "sounding": {
+     "start": 0.09,
+     "end": 2.37
+    },
+    "seconds": 2.48,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/shop.under.1.ogg",
+      "bytes": 33177,
+      "sha256": "a20246073e802a34",
+      "seconds": 2.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.7 dB against -14.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/shop.under.1.mp3",
+      "bytes": 61076,
+      "sha256": "a7568a94fda0d96c",
+      "seconds": 2.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -14.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 119040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.480 s on disk against 2.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.8 dB against -14.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
