@@ -118,6 +118,76 @@ try {
     job.seconds.front = (Date.now() - t0) / 1000;
     job.wear = await page.evaluate(() => window.bench.wear());
   }
+  // THE STRIPE ON MOVING CLOTH (the lead, Dec 2, 2026): one sleeve at two steps of one performance, the camera at the
+  // player's eye aimed at the forearm's middle, three points of the jacket's own mesh found at the first step and
+  // found again at the second. A reading tool: it says where the points are, not what the stripe does.
+  if (only.includes("cloth")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 780, height: 780 });
+    const found = await page.evaluate(({ name, side, steps }) => {
+      const b = window.bench;
+      const angle = (p, q) => (2 * Math.acos(Math.min(1, Math.abs(p[0] * q[0] + p[1] * q[1] + p[2] * q[2] + p[3] * q[3]))) * 180) / Math.PI;
+      const mid = () => {
+        const f = b.boneNow(`forearm_${side}`).at;
+        const h = b.boneNow(`hand_${side}`).at;
+        return [(f[0] + h[0]) / 2, (f[1] + h[1]) / 2, (f[2] + h[2]) / 2];
+      };
+      const aimAt = (step) => {
+        b.view("body", 38);
+        b.performance(name, step);
+        b.picture();
+        b.viewFrom(b.eye, mid(), 9);
+        b.performance(name, step);
+        return b.picture();
+      };
+      const a = aimAt(steps[0]);
+      const turn0 = b.boneNow(`forearm_${side}`).turn;
+      const marks = [0.3, 0.5, 0.7].map((share) => b.clothMark("sal_jacket", `forearm_${side}`, `hand_${side}`, share));
+      const at0 = marks.map((m) => (m === null ? null : b.clothPx("sal_jacket", m)));
+      const pictureB = aimAt(steps[1]);
+      const at1 = marks.map((m) => (m === null ? null : b.clothPx("sal_jacket", m)));
+      return { name, side, steps, degrees: angle(turn0, b.boneNow(`forearm_${side}`).turn), marks, at0, at1, a, b: pictureB };
+    }, { name: args.clothName || "sal.action.idle-at-the-table.2", side: args.clothSide || "R", steps: String(args.clothSteps || "0,8").split(",").map(Number) });
+    job.cloth = { ...found, a: undefined, b: undefined };
+    if (found.a) {
+      fs.mkdirSync(path.join(out, "cloth"), { recursive: true });
+      fs.writeFileSync(path.join(out, "cloth", "first.png"), Buffer.from(found.a.split(",")[1], "base64"));
+      fs.writeFileSync(path.join(out, "cloth", "second.png"), Buffer.from(found.b.split(",")[1], "base64"));
+    }
+    job.seconds.cloth = (Date.now() - t0) / 1000;
+  }
+  // HEAD AND HAND UNDER ONE LIGHT: the step the cigar leaves his mouth in a hand (the body's record), the head's view.
+  if (only.includes("hand")) {
+    await page.setViewportSize({ width: 780, height: 780 });
+    const steps = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/cigar.json"), "utf8"));
+    const rows = steps.performances ?? steps;
+    const [name, row] = Object.entries(rows).find(([, r]) => r && typeof r === "object" && "out" in r);
+    for (const step of [row.out - 1, row.out, row.out + 2]) {
+      await shot("hand", `${name}.step${step}`, ({ name, step }) => {
+        const b = window.bench;
+        b.view("head", 16);
+        const ok = b.performance(name, step);
+        return { ok, picture: ok ? b.picture() : "", numbers: b.numbers() };
+      }, { name, step, view: "head", degrees: 16, row });
+    }
+  }
+  // THE NECK AND THE COLLAR at rest: from the player's eye and from the front, level; with what a ray meets on a grid of pixels.
+  if (only.includes("neck")) {
+    await page.setViewportSize({ width: 780, height: 780 });
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
+    const neck = [places.mount[0], places.mount[1] - 0.115, places.mount[2] + 0.02];
+    for (const [name, from, degrees] of [["eye", null, 7], ["front", [0, neck[1] + 0.02, neck[2] + 1.2], 14], ["above", [0, neck[1] + 0.55, neck[2] + 0.75], 16]]) {
+      await shot("neck", name, ({ from, neck, degrees }) => {
+        const b = window.bench;
+        b.viewFrom(from ?? b.eye, neck, degrees);
+        b.rest();
+        const picture = b.picture();
+        const grid = [];
+        for (let y = 30; y < 780; y += 60) { const row = []; for (let x = 30; x < 780; x += 60) { const w = b.whatAt(x, y); row.push(w ? `${w.mesh}/${w.material}` : "-"); } grid.push(row); }
+        return { ok: true, picture, numbers: { grid } };
+      }, { from, neck, degrees });
+    }
+  }
   if (only.includes("hands")) {
     const t0 = Date.now();
     await page.setViewportSize({ width: 520, height: 520 });

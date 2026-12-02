@@ -2,7 +2,8 @@
 // does (src/scenes/sal/puppet/draw.ts), and not the flat colours of the body's file. The body's file is not
 // changed: its materials are changed for the world's by name when it is loaded. A material named in neither
 // list is kept as the file has it and said so; tests/scene.sal.loading.test.ts holds that every material
-// name of the body's and the head's file on the machine is in one of the two lists.
+// name of the body's and the head's file on the machine is in one of the two lists. The head's skin wears the
+// world's clay too, with the file's paint on its points (PAINTED).
 import * as THREE from "three";
 import type { Tier } from "../../../core/config";
 import { worldMaterial, type MaterialName } from "../../../world";
@@ -13,11 +14,20 @@ export const WORN: Readonly<Record<string, MaterialName>> = {
   sal_cloth_pinstripe: "wool",
   // the skin of the body: his hands and his neck
   sal_clay_skin: "clay",
+  // the skin of the head (ONE CLAY, the lead, Dec 2, 2026): the look's config is the one home of the skin's colour
+  clay_head: "clay",
 };
+/**
+ * Worn with the file's own paint: the head's skin carries painted colours on its points (brows, lips). Its clay
+ * is the world's with `vertexColors` on and `color` white, as src/world/bench.ts `addHead` does: the file's paint
+ * stands where colourA would, and the clay's marks, roughness and sheen go over it. A mesh with no painted
+ * points wears the plain clay.
+ */
+export const PAINTED: readonly string[] = ["clay_head"];
 /**
  * Kept as the file has them: config/look.json has no entry for a shirt, a tie, a pocket square, a button,
  * a ring or a shoe (its cloths are wool, leather, satin, knit and denim, each another man's or Sal's suit),
- * and the head's file is the head's own (its skin carries the painted points of the face; B202 names the body).
+ * nor for an eye or a cigar.
  */
 export const KEPT: readonly string[] = [
   "sal_cloth_shirt",
@@ -26,7 +36,6 @@ export const KEPT: readonly string[] = [
   "sal_button",
   "sal_metal_ring",
   "sal_leather_shoe",
-  "clay_head",
   "clay_eye",
   "clay_iris",
   "clay_pupil",
@@ -51,12 +60,14 @@ export interface Wear {
   kept: string[];
   /** file material names in neither list: left as the file has them. */
   neither: string[];
+  /** file material names worn with the file's own paint on the points (PAINTED). */
+  painted: string[];
 }
 /** Changes the materials under `root` by name. `make` is the world's `worldMaterial`; a test may give its own. */
 export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: MaterialName, tier: Tier, options: { name: string }) => THREE.Material = worldMaterial): Wear => {
-  const made = new Map<MaterialName, THREE.Material>();
-  const out: Wear = { worn: {}, kept: [], neither: [] };
-  const one = (m: THREE.Material): THREE.Material => {
+  const made = new Map<string, THREE.Material>();
+  const out: Wear = { worn: {}, kept: [], neither: [], painted: [] };
+  const one = (m: THREE.Material, mesh: THREE.Mesh): THREE.Material => {
     const how = wornAs(m.name);
     if (how.as === "KEPT") {
       if (!out.kept.includes(m.name)) out.kept.push(m.name);
@@ -67,17 +78,24 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
       return m;
     }
     out.worn[m.name] = how.world;
-    let world = made.get(how.world);
+    const paint = PAINTED.includes(plainName(m.name)) && mesh.geometry.getAttribute("color") !== undefined;
+    const key = paint ? `${how.world}.painted` : how.world;
+    let world = made.get(key);
     if (!world) {
-      world = make(how.world, tier, { name: `sal.built.${how.world}` });
-      made.set(how.world, world);
+      world = make(how.world, tier, { name: `sal.built.${key}` });
+      if (paint) {
+        world.vertexColors = true;
+        (world as THREE.MeshStandardMaterial).color?.set(0xffffff);
+      }
+      made.set(key, world);
     }
+    if (paint && !out.painted.includes(m.name)) out.painted.push(m.name);
     return world;
   };
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.material) return;
-    mesh.material = Array.isArray(mesh.material) ? mesh.material.map(one) : one(mesh.material);
+    mesh.material = Array.isArray(mesh.material) ? mesh.material.map((m) => one(m, mesh)) : one(mesh.material, mesh);
   });
   return out;
 };

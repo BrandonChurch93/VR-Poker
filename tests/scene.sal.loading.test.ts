@@ -87,7 +87,7 @@ import * as THREE from "three";
 import { materialNumbers } from "../src/world/look";
 import { glbJson } from "../src/scenes/sal/built/played.tool";
 import { builtOnDisk, builtPaths } from "../src/scenes/sal/built/testing";
-import { KEPT, WORN, plainName, wearWorld, wornAs } from "../src/scenes/sal/built/wear";
+import { KEPT, PAINTED, WORN, plainName, wearWorld, wornAs } from "../src/scenes/sal/built/wear";
 
 describe("what the built Sal wears", () => {
   it("every name of the map is a material of the world (config/look.json), no name is in both lists, and the loader wears the world's unless a bench asks for the file's", () => {
@@ -113,8 +113,27 @@ describe("what the built Sal wears", () => {
     root.add(...meshes);
     const made: string[] = [];
     const wear = wearWorld(root, "film", (name, _tier, options) => (made.push(name), Object.assign(new THREE.MeshBasicMaterial(), { name: options.name })));
-    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool", sal_clay_skin: "clay" }, kept: ["sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
+    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool", sal_clay_skin: "clay" }, kept: ["sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"], painted: [] });
     expect(made).toEqual(["wool", "clay"]);
+    // ONE CLAY: the head's skin wears the world's clay; with painted points its clay is its own, white, the paint on; with none it is the hands' clay
+    const painted = new THREE.BufferGeometry();
+    painted.setAttribute("color", new THREE.BufferAttribute(new Float32Array(9), 3));
+    const head = new THREE.Group();
+    const parts = [new THREE.Mesh(painted, named("clay_head")), new THREE.Mesh(new THREE.BufferGeometry(), named("sal_clay_skin")), new THREE.Mesh(new THREE.BufferGeometry(), named("clay_head"))];
+    head.add(...parts);
+    const worn = wearWorld(head, "film", (_name, _tier, options) => Object.assign(new THREE.MeshStandardMaterial({ color: 0x804020 }), { name: options.name }));
+    expect(worn.worn).toEqual({ clay_head: "clay", sal_clay_skin: "clay" });
+    expect(worn.painted).toEqual(["clay_head"]);
+    const skin = parts[0]!.material as THREE.MeshStandardMaterial;
+    expect(skin.name).toBe("sal.built.clay.painted");
+    expect(skin.vertexColors).toBe(true);
+    expect(skin.color.getHex()).toBe(0xffffff);
+    const hand = parts[1]!.material as THREE.MeshStandardMaterial;
+    expect(hand.vertexColors).toBe(false);
+    expect(hand.color.getHex()).toBe(0x804020);
+    expect(parts[2]!.material).toBe(hand);
+    expect(WORN.clay_head).toBe("clay");
+    expect(PAINTED).toEqual(["clay_head"]);
     expect((meshes[0]!.material as THREE.Material).name).toBe("sal.built.wool");
     expect(meshes[1]!.material).toBe(meshes[0]!.material);
     expect((meshes[2]!.material as THREE.Material).name).toBe("sal.built.clay");

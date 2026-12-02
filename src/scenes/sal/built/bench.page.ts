@@ -134,6 +134,57 @@ const bench = {
     free = { from, at };
     fov = degrees;
   },
+  /** After `picture`: how a bone is turned in the room now (a quaternion x, y, z, w) and where it is. */
+  boneNow(name: string): { turn: number[]; at: number[] } | null {
+    const bone = man?.root.getObjectByName(name);
+    if (!bone) return null;
+    bone.updateWorldMatrix(true, false);
+    return { turn: bone.getWorldQuaternion(new THREE.Quaternion()).toArray(), at: bone.getWorldPosition(new THREE.Vector3()).toArray() };
+  },
+  /**
+   * After `picture`: a point of one mesh's cloth, to find again at another step. A ray from the camera through the
+   * point `share` of the way from one bone to another; the answer is the number of the mesh's own point nearest
+   * to where the ray first meets that mesh, or null when it meets none.
+   */
+  clothMark(mesh: string, from: string, to: string, share: number): number | null {
+    const m = man?.root.getObjectByName(mesh) as THREE.Mesh | undefined;
+    const a = man?.root.getObjectByName(from)?.getWorldPosition(new THREE.Vector3());
+    const b = man?.root.getObjectByName(to)?.getWorldPosition(new THREE.Vector3());
+    if (!m?.isMesh || !a || !b) return null;
+    const target = a.lerp(b, share);
+    const ray = new THREE.Raycaster(camera.position.clone(), target.sub(camera.position).normalize());
+    const hit = ray.intersectObject(m, false)[0];
+    if (!hit?.face) return null;
+    const v = new THREE.Vector3();
+    let best = hit.face.a;
+    let near = Infinity;
+    for (const i of [hit.face.a, hit.face.b, hit.face.c]) {
+      const d = m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).distanceTo(hit.point);
+      if (d < near) [near, best] = [d, i];
+    }
+    return best;
+  },
+  /** After `picture`: where that point of the mesh is in the picture now, and whether the camera sees it (a ray to it meets nothing of the man first). */
+  clothPx(mesh: string, index: number): { px: [number, number]; seen: boolean; at: number[] } | null {
+    const m = man?.root.getObjectByName(mesh) as THREE.Mesh | undefined;
+    if (!m?.isMesh) return null;
+    const at = m.getVertexPosition(index, new THREE.Vector3()).applyMatrix4(m.matrixWorld);
+    const far = at.distanceTo(camera.position);
+    const ray = new THREE.Raycaster(camera.position.clone(), at.clone().sub(camera.position).normalize());
+    const first = ray.intersectObject(man!.root, true)[0];
+    return { px: pixel(at), seen: !first || first.distance > far - 0.004, at: at.toArray() };
+  },
+  /** After `picture`: the first mesh of the man a ray from the camera through this pixel meets: its name, its material's name and its file's material name. */
+  whatAt(x: number, y: number): { mesh: string; material: string; far: number } | null {
+    const size = renderer.getSize(new THREE.Vector2());
+    const ray = new THREE.Raycaster();
+    ray.setFromCamera(new THREE.Vector2((x / size.x) * 2 - 1, 1 - (y / size.y) * 2), camera);
+    const hit = ray.intersectObject(man!.root, true)[0];
+    if (!hit) return null;
+    const m = (hit.object as THREE.Mesh).material;
+    const one = Array.isArray(m) ? m[hit.face?.materialIndex ?? 0]! : m;
+    return { mesh: hit.object.name, material: one.name, far: hit.distance };
+  },
   /** What he wears: null with the files' own materials, else which names were changed and which kept. */
   wear(): unknown {
     return man?.root.userData.wear ?? null;
