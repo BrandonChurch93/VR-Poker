@@ -18,11 +18,20 @@ import { createStage, defaultGamePreset, defaultPreset, diagnostics, modeNames, 
 import { pageWords, tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { readAddress } from "./core/address";
+import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
 import type { PlayerInput } from "./game/game";
 import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
 import { LINE } from "./talk/data";
-import { mountPage, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
+import { mouseTakesKey } from "./hands/sources/mouse";
+import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
+
+// The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
+// address says ?xr=emulator, so a visitor's page never fetches it; a build made with VITE_XR_EMULATOR=off has
+// no emulator in it at all. It must be in place before the page asks whether a headset is there.
+// The emulator is not a headset.
+const emulated: Promise<unknown> | null =
+  new URLSearchParams(location.search).get("xr") === "emulator" && import.meta.env.VITE_XR_EMULATOR !== "off" ? import("./capture/emulated").then((m) => m.installEmulated()) : null;
 
 const noteBox = document.getElementById("note") as HTMLDivElement;
 const fail = (text: string, error: unknown) => {
@@ -61,10 +70,14 @@ const preset = address.presetNamed ? address.preset : mode === "capture" ? defau
 const drawnSeed = () => crypto.getRandomValues(new Uint32Array(1))[0];
 const seed = address.seed ?? (mode === "capture" ? config.seed : drawnSeed());
 
-// Live play on stand-ins: the keys stand in for the hands until src/hands is joined. Each key names a move outright.
+// Live play: the hands are the mouse hands of src/hands (or the headset's). FOR NOW a few keys still name a
+// move outright, beside the hands, while the table is stand-ins: A, B, D, S, Y and 1 to 5. The keys the mouse
+// hands own (src/hands/mouse-keys.json: Tab or Q, Space or K, F, the arrows, W, H, R, L) go to the mouse hands.
 const marked: number[] = [];
 let world: World | null = null;
-const moveOf = (key: string): PlayerInput | "help" | "leave" | null => {
+/** Who is told when a headset session ends (Page.onSessionEnd): the page of src/ui. */
+const sessionEnded: (() => void)[] = [];
+const moveOf = (key: string): PlayerInput | null => {
   const view = world?.game.view;
   if (!view) return null;
   const k = key.toLowerCase();
@@ -80,10 +93,6 @@ const moveOf = (key: string): PlayerInput | "help" | "leave" | null => {
       return { do: "push_stacks", stacks: view.stage === "ante" || view.toCallStacks === 0 ? config.game.anteStacks : view.toCallStacks };
     case "b":
       return { do: "push_stacks", stacks: view.toCallStacks + view.betStacks };
-    case "k":
-      return { do: "knock" };
-    case "f":
-      return { do: "cards_past_line", cards: [0, 1, 2, 3, 4] };
     case "d": {
       const cards = [...marked].sort();
       marked.length = 0;
@@ -93,10 +102,6 @@ const moveOf = (key: string): PlayerInput | "help" | "leave" | null => {
       return { do: "show" };
     case "y":
       return { do: "stake_keys" };
-    case "l":
-      return "leave";
-    case "h":
-      return "help";
     default:
       return null;
   }
@@ -123,8 +128,15 @@ const makeStage = (): Api => {
     view: address.camera,
     captions: address.captions,
     diagnostic: address.view,
-    onDrawn: (w) => {
+    onHeadsetEnd: () => {
+      sound.standUp();
+      // The page is told (Page.onSessionEnd): it shows "Sit down" again.
+      for (const told of sessionEnded) told();
+    },
+    onDrawn: (w, stampMs) => {
       world = w;
+      // Each drawn frame's own stamp, for ?stats=1 and ?mode=probe (in a headset the page's own frames stop).
+      noteFrame(stampMs);
       if (!w) return;
       // The first view is drawn: the page's stand-in picture gives way to the game's own.
       if (!shown) {
@@ -146,14 +158,63 @@ const makeStage = (): Api => {
   if (mode !== "capture") {
     noteBox.style.whiteSpace = "pre-line";
     noteBox.textContent = isGamePreset(preset) ? pageWords.gameNote : copy.phase0Note;
-    if (isGamePreset(preset))
+    if (isGamePreset(preset)) {
+      // A control of the page (a button, a link, a field) has the keyboard's focus: the key is the page's then.
+      const focused = () => {
+        const a = document.activeElement;
+        return !!a && a !== document.body && a !== canvas && /^(BUTTON|A|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(a.tagName);
+      };
+      const held = new Set<string>();
       window.addEventListener("keydown", (e) => {
-        if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || !api.seated()) return;
+        if (e.metaKey || e.ctrlKey || e.altKey || !api.seated() || !world) return;
+        if (mode === "live" && mouseTakesKey(world, e.code, focused())) {
+          // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
+          e.preventDefault();
+          if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true })) held.add(e.code);
+          return;
+        }
+        if (e.repeat || focused()) return;
         const move = moveOf(e.key);
-        if (move === "help") api.press("watch.help");
-        else if (move === "leave") api.press("watch.leave");
-        else if (move) api.press(`move:${JSON.stringify(move)}`);
+        if (move) api.press(`move:${JSON.stringify(move)}`);
       });
+      window.addEventListener("keyup", (e) => {
+        if (held.delete(e.code)) api.mouse({ type: "key", code: e.code, down: false });
+      });
+      if (mode === "live") {
+        // The mouse hands: the pointer over the picture, -1 to 1 across and -1 (bottom) to 1 (top).
+        const point = (e: PointerEvent | WheelEvent) => {
+          const box = canvas.getBoundingClientRect();
+          if (box.width > 0 && box.height > 0) api.mouse({ type: "move", x: ((e.clientX - box.left) / box.width) * 2 - 1, y: 1 - ((e.clientY - box.top) / box.height) * 2 });
+        };
+        let down = false;
+        canvas.addEventListener("pointermove", (e) => void (api.seated() && point(e)));
+        canvas.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || !api.seated()) return;
+          e.preventDefault();
+          canvas.setPointerCapture?.(e.pointerId);
+          point(e);
+          down = api.mouse({ type: "down" });
+        });
+        const up = (e: PointerEvent) => {
+          if (!down) return;
+          down = false;
+          point(e);
+          api.mouse({ type: "up" });
+        };
+        canvas.addEventListener("pointerup", up);
+        canvas.addEventListener("pointercancel", up);
+        canvas.addEventListener(
+          "wheel",
+          (e) => {
+            if (!api.seated()) return;
+            e.preventDefault();
+            api.mouse({ type: "wheel", dy: e.deltaY, shift: e.shiftKey });
+          },
+          { passive: false },
+        );
+        canvas.style.touchAction = "none";
+      }
+    }
   }
   return api;
 };
@@ -211,9 +272,13 @@ started.catch((e) => {
 const page: Page = {
   mode,
   ready: started,
-  // The headset session is not joined in this phase: the game plays on the page. FOR NOW.
-  canHeadset: async () => false,
-  async sitDown() {
+  // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
+  canHeadset: async () => {
+    if (mode !== "live") return false;
+    if (emulated) await emulated.catch(() => {});
+    return canHeadset((navigator as unknown as { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr);
+  },
+  async sitDown(options) {
     // In the press itself, before anything is awaited: a browser lets sound start only from a press.
     let sounds = sound.sitDown();
     const api = await started;
@@ -221,13 +286,31 @@ const page: Page = {
     if (!sounds) sounds = sound.sitDown();
     // With no sound files on main nothing was asked of the sound, and the game runs silent.
     if (!sounds && mode !== "capture" && SOUND_IS_SHIPPED) throw new NoSoundError(sound.started() ?? { state: "cannot-decode", set: null, reason: "the sound's start has not answered", probes: [] });
+    if (options?.headset) {
+      // The session is asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
+      try {
+        await api.headset.start((navigator as unknown as { xr: { requestSession(mode: string, init: unknown): Promise<unknown> } }).xr);
+      } catch (e) {
+        console.warn(`VR Poker: ${pageWords.noSession} ${e instanceof Error ? e.message : String(e)}`);
+      }
+    }
     api.sit();
     const w = api.state() as World;
     return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1 };
   },
+  onSessionEnd(listener) {
+    sessionEnded.push(listener);
+  },
   standUp() {
     sound.standUp();
-    void started.then((api) => api.stand(), () => {});
+    void started.then(
+      (api) => {
+        api.stand();
+        // The night ended while a headset session ran: the session ends with it.
+        void api.headset.end();
+      },
+      () => {},
+    );
   },
   world: () => {
     if (!world) throw new Error("VR Poker: the night has not been drawn yet.");

@@ -47,6 +47,11 @@ export const ui = {
     dropDegrees: 1.5,
     /** The search steps this far at a time, in degrees. */
     stepDegrees: 1,
+    /**
+     * When the view has no free place: what a place costs for each share of the card that lies outside the
+     * view, over a man's face, over the player's cards, over another caption, and for being far from the first choice.
+     */
+    forced: { outside: 100, face: 40, cards: 10, taken: 4, far: 0.05 },
   },
   /** Room kept around the player's cards, in metres. */
   cardPadM: 0.05,

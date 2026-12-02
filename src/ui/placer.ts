@@ -3,6 +3,7 @@
 // when he is out of view; never over a man's face or the player's cards, and never outside the view.
 // A pure function of what it is given: no state, no clock, no random number, no browser.
 import { config, type ShowcaseConfig } from "../core/config";
+import { eyesFovDegrees, gameViews } from "../capture/views";
 import type { Quat, Vec3 } from "../core/world";
 import { ui } from "./tuning";
 
@@ -53,6 +54,8 @@ export interface Placement {
   distanceM: number;
   /** True when the speaker is out of view and the caption sits at the edge of view on his side. */
   atEdge: boolean;
+  /** True when the view had no free place of this size and the place that covers least was taken. */
+  forced: boolean;
   /** The card as it lies on the view. */
   rect: Rect;
 }
@@ -175,6 +178,14 @@ export const stillGood = (input: PlacerInput, placed: Pick<Placement, "p" | "q" 
   return rect !== null && clearOf(input, rect);
 };
 
+/** Is a caption hanging at `placed` wholly inside this view, whatever it lies over? */
+export const stillInView = (view: SeatView, placed: Pick<Placement, "p" | "q" | "widthM" | "heightM">): boolean => {
+  const pts = cornersOfPlacement(placed);
+  if (pts.some((p) => seen(view, p)[2] <= NEAR)) return false;
+  const rect = rectOfPoints(view, pts);
+  return rect !== null && inside(rect, viewRect(view));
+};
+
 /** `room` is more free space kept around the faces, in degrees: asked for when a caption is first hung, so a head that sways does not at once push it away. */
 const clearOf = (input: PlacerInput, rect: Rect, room = 0): boolean => {
   const margin = Math.tan(rad(ui.caption.marginDegrees));
@@ -200,7 +211,9 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0): boolean => {
 /**
  * The height in metres of a capital letter on a flat card of words that faces the eyes from
  * distanceM away, so that the capital that looks smallest (the one in the card's far corner) still
- * stands `degrees` tall to the eyes. The letters in the middle of the card then stand a little taller.
+ * stands `degrees` tall to the eyes: no letter is under config captions.textHeightDegrees. A flat card's
+ * letters look bigger toward its middle (by the square of the cosine of the angle off it), so the letters
+ * in the middle of the card stand a little taller: capDegreesAtMiddle says how much.
  */
 export const capMetresFor = (widthCaps: number, heightCaps: number, distanceM: number, degrees: number): number => {
   const want = rad(degrees);
@@ -215,13 +228,17 @@ export const capMetresFor = (widthCaps: number, heightCaps: number, distanceM: n
   }
   return capM;
 };
+/** The height in degrees, as the eyes see it, of a capital in the middle of a card whose capitals are capM high. */
+export const capDegreesAtMiddle = (distanceM: number, capM: number): number => (2 * Math.atan(capM / 2 / distanceM) * 180) / Math.PI;
 
 /**
  * Where the caption goes. The first choice is just under the speaker's face; from there the nearest
- * free place is taken, a place lower down before one higher up. Null only when the view has no free
- * place of that size at all: then the caption is not shown rather than laid over a face or the cards.
+ * free place is taken, a place lower down before one higher up. A caption is always given a place: when
+ * the view has no free place of that size at all, the place that covers least is taken (`forced`), a man's
+ * face spared before the player's cards, the cards before another caption, and as much of the card inside
+ * the view as can be. A line that is spoken is never left unshown.
  */
-export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement | null => {
+export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
   const { view } = input;
   const t = ui.caption;
   const bounds = viewRect(view);
@@ -270,8 +287,37 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     }
     if (best) break;
   }
-  if (!best) return null;
-  const found = best as { cost: number; x: number; y: number };
+  const forced = !best;
+  if (!best) {
+    // No free place: the one that covers least. Every place of the same grid is weighed by what the card
+    // would lie over, as a share of the card's own area on the view.
+    const rects = {
+      faces: [...input.faces, input.speaker].map((f) => rectOfBox(view, f)).filter((r): r is Rect => r !== null),
+      cards: input.cards ? [rectOfBox(view, input.cards)].filter((r): r is Rect => r !== null) : [],
+      taken: (input.taken ?? []).map((o) => rectOfBox(view, o)).filter((r): r is Rect => r !== null),
+    };
+    const shared = (a: Rect, b: Rect) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+    const weigh = (x: number, y: number) => {
+      const r = hang(view, x, y, distanceM, widthM, heightM).rect;
+      const area = Math.max(1e-12, (r.x1 - r.x0) * (r.y1 - r.y0));
+      const over = (list: Rect[]) => Math.max(0, ...list.map((o) => shared(r, o))) / area;
+      const outside = 1 - shared(r, bounds) / area;
+      const dx = Math.abs(x - wantX);
+      const dy = y - wantY;
+      const cost = outside * t.forced.outside + over(rects.faces) * t.forced.face + over(rects.cards) * t.forced.cards + over(rects.taken) * t.forced.taken + (dx * 1.25 + (dy > 0 ? dy * 2.5 : -dy)) * t.forced.far;
+      if (!best || cost < best.cost) best = { cost, x, y };
+    };
+    // The card's middle is kept far enough inside the view for the whole card to be in it, where the view is big enough.
+    const halfW = widthM / 2 / distanceM;
+    const margin = Math.tan(rad(t.marginDegrees));
+    const x0 = Math.min(0, bounds.x0 + halfW + margin);
+    const x1 = Math.max(0, bounds.x1 - halfW - margin);
+    const y0 = Math.min(0, bounds.y0 + halfH + margin);
+    const y1 = Math.max(0, bounds.y1 - halfH - margin);
+    for (let y = y0; y <= y1 + 1e-9; y += step) for (let x = x0; x <= x1 + 1e-9; x += step) weigh(x, y);
+    weigh(Math.min(x1, Math.max(x0, wantX)), Math.min(y1, Math.max(y0, wantY)));
+  }
+  const found = best as unknown as { cost: number; x: number; y: number };
   const hung = hang(view, found.x, found.y, distanceM, widthM, heightM);
   return {
     p: hung.p,
@@ -282,15 +328,33 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     capDegrees: c.captions.textHeightDegrees,
     distanceM,
     atEdge: !inView,
+    forced,
     rect: hung.rect,
   };
 };
 
-/** The view a caption is placed for at the seat: formats.seatFovDegrees wide, in the shape of the preview frame. */
+/**
+ * The view a caption is placed for at the seat: THE VIEW THAT IS DRAWN (Decision B29). Its upright angle is
+ * eyesFovDegrees (src/capture/views.ts, the one place: formats.seatFovDegrees, 70) and its width follows from
+ * the shape of the preview frame (102.4 degrees at 16:9), exactly as the capture's camera is set.
+ */
 export const seatView = (eye: Vec3, q: Quat, c: ShowcaseConfig = config): SeatView => {
-  const fovX = c.formats.seatFovDegrees;
-  const fovY = (2 * Math.atan((Math.tan(rad(fovX) / 2) * c.formats.preview.height) / c.formats.preview.width) * 180) / Math.PI;
+  const aspect = c.formats.preview.width / c.formats.preview.height;
+  const fovY = eyesFovDegrees(c, aspect);
+  const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
   return { eye, q, fovXDegrees: fovX, fovYDegrees: fovY };
+};
+/**
+ * The same for the head of the world at a tick, as the capture draws it (src/capture/gamescene.ts, aim): a
+ * head that is not turned (no headset, no script) looks the way of room.v1, the view straight ahead from the seat.
+ */
+export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config): SeatView => {
+  const turned = head.q[0] !== 0 || head.q[1] !== 0 || head.q[2] !== 0;
+  if (turned) return seatView(head.p, head.q, c);
+  const v1 = gameViews["room.v1"];
+  const facing = unit(sub(v1.from, v1.aim));
+  const right = unit(cross([0, 1, 0], facing));
+  return seatView(head.p, quatOfAxes(right, cross(facing, right), facing), c);
 };
 
 /** The turn of a card at p that faces the eyes and stands upright in the room. */

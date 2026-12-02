@@ -8,8 +8,9 @@ import mouseKeys from "../src/hands/mouse-keys.json";
 import { LINES } from "../src/talk/data";
 import { nameOfScore } from "../src/game/cards";
 import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard } from "../src/ui/cards";
-import { hasGlyph, letters, missingLetters } from "../src/ui/lettering/glyphs";
-import { drawText, makePixels, measureText, wrapWords } from "../src/ui/lettering/lettering";
+import { CAP, hasGlyph, letters, missingLetters } from "../src/ui/lettering/glyphs";
+import { INK_UNITS, drawText, makePixels, measureText, wrapWords } from "../src/ui/lettering/lettering";
+import { capMetresFor } from "../src/ui/placer";
 import { ui } from "../src/ui/tuning";
 
 const sha = (bytes: Uint8ClampedArray) => createHash("sha256").update(bytes).digest("hex");
@@ -60,11 +61,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        360,
+        344,
         193,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"1533bbfaeafdc0839b86a542bc527504c8462e2585db04b3e96ead3b63b2db1c"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"63dba7a753bfe5bae1470d64f9a5839bf6ab32c44ff5db1ae28360a151236984"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
@@ -72,22 +73,61 @@ describe("the lettering", () => {
       expect(text, file).not.toMatch(/Math\.random|Date\.now|performance\.now|new Date|setTimeout|setInterval|requestAnimationFrame|fillText|document\.fonts/);
     }
   });
-  it("a capital letter is as many pixels high as asked, and the ink is the backing's ink", () => {
-    for (const capPx of [20, 35, 70]) {
-      const p = makePixels(capPx * 3, capPx * 3);
-      drawText(p, "H", capPx, capPx * 2, capPx, [255, 255, 255]);
-      let top = Infinity;
-      let bottom = -Infinity;
-      for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) if (p.data[(y * p.width + x) * 4 + 3] > 127) {
+  it("a drawn capital's ink is as many pixels high as asked, within a pixel, and stands on the baseline", () => {
+    // The lettering's own numbers: a capital's strokes run CAP glyph units up along their middles and the round
+    // pen adds half a stroke below and above, so the ink is INK_UNITS = CAP + strokeUnits high: that is capPx.
+    expect(INK_UNITS).toBe(CAP + ui.lettering.strokeUnits);
+    for (const capPx of [20, 28, 35, 42, 70, 100]) {
+      // Every drawing of every flat-topped capital: the hand's wobble moves a stroke's end by wobbleUnits at most.
+      const wobblePx = (ui.lettering.wobbleUnits * capPx) / INK_UNITS;
+      for (const letter of "HEFILTZ") for (let n = 0; n < 6; n++) {
+        const p = makePixels(capPx * 3, capPx * 3);
+        // The words before the letter change which of its drawings is drawn.
+        drawText(p, " ".repeat(n) + letter, 0, capPx * 2, capPx, [255, 255, 255]);
+        let top = Infinity;
+        let bottom = -Infinity;
+        for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) if (p.data[(y * p.width + x) * 4 + 3] > 127) {
+          top = Math.min(top, y);
+          bottom = Math.max(bottom, y);
+        }
+        const high = bottom - top + 1;
+        const slack = 1 + 2 * wobblePx + (ui.lettering.baselineWobbleUnits * capPx) / INK_UNITS;
+        expect(Math.abs(high - capPx), `${letter} at ${capPx}: ${high} pixels`).toBeLessThanOrEqual(slack);
+        // The ink's foot is on the baseline (row capPx * 2), within the same slack.
+        expect(Math.abs(bottom + 1 - capPx * 2), `${letter} at ${capPx}: foot at ${bottom + 1}`).toBeLessThanOrEqual(slack);
+      }
+    }
+  });
+  it("a drawn capital on a card in the room stands captions.textHeightDegrees to the eyes: the card's unit is the ink's height", () => {
+    // The card is sized in the unit capPx (widthCaps = pixels / capPx), the placer makes that unit
+    // textHeightDegrees high where it looks smallest (the card's far corner; on this small card the middle is
+    // the same within a thousandth), and the ink of a capital is capPx pixels high: so the ink is
+    // textHeightDegrees high. Measured here on a drawn card's own pixels.
+    const capPx = capPxFor("preview");
+    // The card under the fan has words alone on the caption's soft backing (a caption also has the speaker's round picture).
+    const card = handNameCard("H", capPx);
+    const ink = ui.backing.soft.ink;
+    let top = Infinity;
+    let bottom = -Infinity;
+    const d = card.pixels.data;
+    for (let y = 0; y < card.pixels.height; y++) for (let x = 0; x < card.pixels.width; x++) {
+      const i = (y * card.pixels.width + x) * 4;
+      // Nearer the ink's colour than the ground's.
+      if (d[i] > (ink[0] + ui.backing.soft.ground[0]) / 2 + 20 && d[i + 3] > 127) {
         top = Math.min(top, y);
         bottom = Math.max(bottom, y);
       }
-      const high = bottom - top + 1;
-      // The stroke's round ends reach half a stroke past the letter's top and bottom, and the hand wobbles a little.
-      const stroke = (ui.lettering.strokeUnits / 7) * capPx;
-      expect(high).toBeGreaterThanOrEqual(capPx);
-      expect(high).toBeLessThanOrEqual(Math.ceil(capPx + stroke + (ui.lettering.wobbleUnits * 4 * capPx) / 7 + 2));
     }
+    const inkPx = bottom - top + 1;
+    const distanceM = 1.5;
+    const capM = capMetresFor(card.widthCaps, card.heightCaps, distanceM, config.captions.textHeightDegrees);
+    // The card is heightCaps * capM metres high for pixels.height pixels: one pixel's size in metres, then the ink's angle.
+    const inkM = (inkPx * card.heightCaps * capM) / card.pixels.height;
+    const degrees = (2 * Math.atan(inkM / 2 / distanceM) * 180) / Math.PI;
+    const onePixel = config.captions.textHeightDegrees / capPx;
+    console.log(`a drawn capital: ${inkPx} pixels of ink for a unit of ${capPx}, ${degrees.toFixed(4)} degrees for captions.textHeightDegrees ${config.captions.textHeightDegrees}`);
+    // One pixel, and the hand's wobble at the stroke's two ends (wobbleUnits each, under a pixel at this size).
+    expect(Math.abs(degrees - config.captions.textHeightDegrees)).toBeLessThanOrEqual(onePixel * (1 + (2 * ui.lettering.wobbleUnits * capPx) / INK_UNITS));
   });
   it("every caption of the script fits its rows and its card's size is known without drawing it", () => {
     let widest = 0;

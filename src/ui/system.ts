@@ -10,7 +10,7 @@ import { headBox } from "../scenes/sal/puppet/api";
 import { captionParts } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
-import { boxOfPlacement, placeCaption, seatView, stillGood, turn, type Box, type PlacerInput } from "./placer";
+import { boxOfPlacement, eyesView, placeCaption, stillGood, stillInView, turn, type Box, type PlacerInput } from "./placer";
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
@@ -90,7 +90,8 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   const now: Caption[] = [];
   if (u.captionsOn && world.talk.speaking.length) {
     standIn("table.words.captions");
-    const eyes = seatView(inputs.head.p, inputs.head.q, c);
+    // The view that is drawn: the head of this tick, as the capture aims its camera (Decision B29).
+    const eyes = eyesView(inputs.head, c);
     const faces = MEN.map((man) => faceBox(world, man, c));
     const cards = playerCardsBox(world);
     // Two men may speak at once: a caption that already hangs keeps its place first, then each new
@@ -110,16 +111,25 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     // A caption stays where it hangs in the room. It is hung again only when it would leave the view
     // or come to lie over a face, the cards or another caption, or when its words change.
     const taken: Box[] = [];
+    const kept = new Map<Caption, NonNullable<Caption["place"]>>();
     for (const d of due) {
       const old = d.caption.place;
       if (old && stillGood({ ...d.input, taken }, old)) taken.push(boxOfPlacement(old));
-      else d.caption.place = null;
+      else {
+        if (old) kept.set(d.caption, old);
+        d.caption.place = null;
+      }
     }
     for (const d of due) {
       if (!d.caption.place) {
+        // Every caption gets a place (the placer never gives none). When the view has no free place the
+        // placer gives the one that covers least; a caption that already hangs in the view then stays where
+        // it hangs rather than being hung again every tick.
         const found = placeCaption({ ...d.input, taken }, c);
-        d.caption.place = found ? { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick } : null;
-        if (found) taken.push(boxOfPlacement(found));
+        const old = kept.get(d.caption);
+        if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
+        else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+        taken.push(boxOfPlacement(d.caption.place));
       }
       now.push(d.caption);
     }
