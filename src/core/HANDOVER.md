@@ -1,3 +1,342 @@
+# Hand-over of the engine's owner (the eighth one)
+
+Started Dec 2, 2026, 3:27 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+eighth owner's, written Dec 2, 2026, 4:55 PM Mountain Time. The seventh owner's hand-over stands below it,
+unchanged, then the sixth's, the fifth's and the fourth's, and each is right where this part does not say
+otherwise. Every number here is MEASURED on this machine by me unless it says STATED or UNKNOWN.
+
+## WHAT IS PUSHED (agent/core, on main 7c7f3f10)
+
+| Commit | What |
+| --- | --- |
+| 23baef02, inside cc5d6ad8 | `src/capture/testing/handseconds.ts`: the count of the seconds a hand takes (item 116's BEFORE). |
+| 4d96069d | M69, the siren and the table (kit/addenda/014): D1.m15 said, not drawn; the quiet; the fall; the door for the room's schedule. |
+| a40bd0c7 | THE KEY BUILD: `game.orderedRowsWhole` (false). Sal's ordered rows whole (A3) and the gate for a man's step (A4). Also the edge of `tests/men.sipcut.test.ts`. |
+| 1242a7fe | `befores: Before[]` (job 4, first half), and CONTRACT.md section N for the key. |
+| b51ed53a | `src/capture/testing/drawwait.ts`: the count from the player's press to his new cards (the manager's 1.5 s). |
+| 980b9402 | `tests/men.rowswhole.test.ts` names the key false in its own config. THE TIP I NAMED FOR JOIN 32. |
+| f6669c42 | The look's three from-points written whole (asked by the faces' fifth owner through the lead, 4:35 PM MT). ONE commit of its own, AFTER the tip of join 32, NOT in join 32. |
+| this hand-over | `src/core/HANDOVER.md`, this top part. |
+
+Two scratch branches are pushed too. Neither is for a join as it is.
+- `scratch/engine-116` (c0cef0e1): NEVER to be merged. The measure script of item 116
+  (`src/capture/testing/trial116.ts`, `--way=BEFORE|A1|A2|B1|B2|A3|A4`) on the scene's own seconds.json.
+- `scratch/engine-toldAt` (53bf6628, one commit on 1242a7fe): the bounds' `toldAt(s, T - k)`, TRIED, NOT
+  BUILT. See its part below.
+
+## WHAT IS NOT DONE
+
+1. THE KEY IS FALSE. It goes true only in the join that puts the built Sal on the page, by the lead's word
+   (M78). That join must read the key-true numbers again: they move with the scene's seconds.json.
+2. THE TABLE'S PART of the ruling (the player's swap kept waiting). Not my folder. The request is below.
+3. `faces.live.smileTakesAway` is NOT in `src/core/required-keys.json`. My call: add it only once agent/faces
+   is on main. A required key that is absent stops the night's start, so it cannot go in before.
+4. NO SIREN PLAYS TODAY. The room's schedule has no row of `street.siren_pass` (the sound engine's owner: "I
+   write no row of `street.siren_pass` myself"). The door is built and tested with the test's own schedules.
+5. `soundingSpanOf` is read BY NAME off `../sound/book` (src/core/systems.ts) until agent/sound-limiter is on
+   main (the function is on origin/agent/sound-limiter b06bdb84). After that join: import it plainly.
+6. THE BOUNDS' `toldAt(s, T - k)` (job 4, second half): TRIED on a scratch branch, NOT BUILT. Its part below.
+7. THE PLAYER'S DRAW IS OVER 1.5 s with the key true under the table's request as written: in 36 of 36 draws
+   by the engine's keys and by the built row 1 (the only one drawn today). The manager asked to hear the
+   number before the key is turned. He has it (the mails of 4:34 and 4:40 PM MT). NOT RULED when I left. Its
+   part below.
+8. `src/sound/PLAYED.md` is stale by one cell after M69 and `tests/livesound.played.test.ts` fails by it. The
+   sound engine's owner was told by the lead (4:35 PM MT) to run `npm run sound:played` on its branch.
+
+## THE KEY BUILD (a40bd0c7): what it is
+
+The lead's rulings: item 116 of 3:38 PM MT ("the gate is on the man who acts"), A4 of 4:00 PM MT ("a man's
+step waits while Sal is inside an ordered row; the player's step is never held"), the manager's M78. All of it
+stands behind ONE key, `game.orderedRowsWhole` in `config/showcase.json` (with its note line, and its name in
+`src/core/required-keys.json`). CONTRACT.md section N says the fields.
+
+With the key true:
+- An ordered action of Sal that has a built row keeps his hands for the longer of the engine's seconds and the
+  row's drawn seconds. The row's seconds are read through `drawnSeconds(unit, action, variant)` of
+  `src/scenes/sal/puppet/actions.ts`, so the scene's `seconds.json` is taken the moment agent/scene-sal is on
+  main. Every row of Sal in both copies of seconds.json is a whole number of puppet steps (59 rows on
+  agent/core, 56 on origin/agent/scene-sal), so no row loses a part of a step.
+- An order that comes inside such a row waits in his queue, first come first run. None is dropped.
+- A man's step waits while Sal is inside an ordered action (`mayMove` of `src/game/system.ts`). The player's
+  step is never asked.
+- `world.men[man].engineUntil` (optional) is the tick the engine's own seconds end. Absent with the key false.
+- `gameSystem().gateWaits()` gives the counts for tests. It is not in the world and not in a take.
+- Vince and Donnie keep the engine's seconds: `ROWS_WHOLE_MEN = ["Sal"]` in `src/core/world.ts`. M78: "When
+  Vince and Donnie get rows of their own, the same measure comes to me before their rows gate anything."
+- The three reactions and the sip are as they were.
+
+MEASURED by `tests/men.rowswhole.test.ts` (3 tests, 115 s alone; three whole nights each way; agent/core's
+seconds.json, which is main's):
+
+| | seed 2 | seed 3 | seed 1987 |
+| --- | --- | --- | --- |
+| key false: last tick, chained sha256 | 67059, e2a102439332e890… | 96524, a62cb5907cf039ee… | 113921, ce02366e72ee7eff… |
+| key false: steps held at the gate | 0 | 0 | 0 |
+| hands (both ways) | 13 | 18 | 23 |
+| seconds a hand, mean, key false to true | 88.5 to 96.0 | 89.1 to 98.7 | 82.6 to 91.4 |
+| key true: last tick | 72434 | 107310 | 125717 |
+| Sal's ordered rows whole, key true | 135 of 135 | 200 of 200 | 248 of 248 |
+| ... the row longer than the engine's seconds | 121 | 182 | 222 |
+| rows that held a man's step | 85 (117.2 s) | 135 (190.9 s) | 154 (211.2 s) |
+| the longest wait at the gate | 2.8 s | 2.97 s | 3.07 s |
+| orders that waited in Sal's queue | 3 (longest 1.4 s) | 6 (1.33 s) | 5 (1.07 s) |
+| ... for the player / for a man | 3 / 0 | 6 / 0 | 5 / 0 |
+| orders dropped | 0 | 0 | 0 |
+| the player's step held | 0 | 0 | 0 |
+
+Every longest wait at the gate was behind "deal the draw". Every order that waited in the queue was "deal the
+draw" for You: the player's step cannot be held, so his swap can come while Sal's hands are still in a row.
+With the key false the two takes did not move on a40bd0c7: hand.whole seed 1987
+f02d2151e25fd49db26043e5534ba417325cb2101c614fc2fc657e8e3c9ed6d6, review.hand seed 27
+03feea3e55f40fab80f9603e81c1222614f8b095b7b8fb71bb5826a993b870b2.
+
+THE SAME MEASURE ON THE SCENE'S seconds.json (the trial branch, 3:36 to 3:59 PM MT; mean / shortest / longest
+seconds a hand; seeds 2, 3, 1987):
+
+| Way | seed 2 (13 hands) | seed 3 (18) | seed 1987 (23) | The nights, minutes |
+| --- | --- | --- | --- | --- |
+| BEFORE (today) | 83.6 / 24.0 / 110.1 | 87.6 / 53.9 / 128.3 | 81.2 / 40.9 / 119.2 | 18.6, 26.8, 31.6 |
+| A3 (rows whole, no gate) | 89.8 / 24.0 / 120.3 | 96.0 / 63.9 / 123.0 | 89.1 / 44.5 / 126.3 | 20.0, 29.3, 34.7 |
+| A4 (rows whole and the gate; RULED) | 91.1 / 24.0 / 121.4 | 98.1 / 65.5 / 126.2 | 90.7 / 45.4 / 130.9 | 20.3, 29.9, 35.3 |
+
+A4 there: rows whole 135/135, 200/200, 248/248; gate waits 84 (124.1 s), 139 (203.5 s), 158 (228.9 s), the
+longest 2.8, 2.97, 3.02 s; orders still in Sal's queue 3, 6, 5, the longest 1.4 s, all "deal the draw" for
+You; none dropped; late first deals 0.
+
+## THE TABLE'S REQUEST (mailed to the lead at 4:09 PM MT; the table's folder is not mine)
+
+What I read in `src/scenes/table/index.ts` (main 7c7f3f10): `show()`, case "cards_swapped" (line 112), calls
+`matchHand(world, e.seat, tick, clock)` on the tick of the game's happening. The first deal does not: case
+"deal_done" (line 103) puts the hands in `world.things.waitingDeal`, and `dealWaiting` (line 175) deals them
+when `sal.action === "deal" && sal.actionSince >= w.since`, or after `DEAL_WAITS_AT_MOST_STEPS = 2` puppet
+steps.
+
+The request, word for word: "Keep the player's swap waiting, as `waitingDeal` keeps the first deal, until Sal's
+'deal the draw' for You begins. The engine gives the tick: `world.men.Sal.action === "deal the draw"`,
+`world.men.Sal.args[0] === "You"`, `world.men.Sal.actionSince >= the tick the swap was told`. Only for seat
+You; a man's swap is already held by the game with the key true."
+
+Two things for the table's owner. (1) The wait is longer than the first deal's: the order waited at most 1.4 s
+(21 puppet steps) in every night measured, so a limit of 2 steps is too short; a limit near 2 s holds every
+case. (2) With the key false nothing waits in Sal's queue, so the swap's wait should stand behind the same key,
+or the standing takes move. A new field of the world (say `things.waitingSwap`) is in `src/core/world.ts`, the
+engine's file: add it on the table owner's word, with its line in CONTRACT.md.
+
+## M69 (4d96069d): what is built
+
+Files: `src/talk/{engine,triggers,tuning,facts,adapter,system,index,bench}.ts`, `src/core/systems.ts`,
+`src/capture/worldtake.ts` (`NightOptions.soundingSpan`), `src/capture/testing/sirens.ts`,
+`tests/talk.siren.test.ts` (13 tests), `tests/talk-moments.test.ts` (a case made for D1.m15).
+THE ONE CALL agreed with the sound engine's owner (3:38 PM MT): `soundingSpanOf(id, piece = 0): { start; end;
+seconds } | null` from `../sound/book`; the siren today `{ start: 0.73, end: 10.19, seconds: 12 }`; null is "a
+fault to say, not as 12".
+
+MEASURED with the test's own schedules (the room has none):
+- Schedule A (sirens due at minutes 7 and 14): 2 sirens a night. Seed 2: ticks 31318 (hand 6), 50494 (hand
+  10). Seed 3: 26564 (hand 6), 54672 (hand 11). Seed 1987: 25212 (hand 5; D1.m15 set off and dropped unsaid),
+  58041 (hand 12; said). D1.m15 was said in 3 of 3 nights.
+- The siren's start was held 102.0 and 1.6 s (seed 2), 22.8 and 71.2 s (seed 3), 0.2 and 127.4 s (seed 1987).
+- Line starts held: 0 on schedule A; 4 on schedule B (a siren due every 24 s: 45, 61, 72 sirens a night, 178
+  quiets), the longest 5.3 s.
+- The rules' counts: A 6 quiets and 20 lines; B 178 quiets and 470 lines. Rule 3: 54 hands; 30 (A) and 21 (B)
+  with one exchange.
+- Chains with A's sirens: seed 2 e03ac2bcf37a023b… (last tick 66283), seed 3 2ca08f1efc7988cb… (97023), seed
+  1987 a70e834041c2e336… (114014). With no siren due the three standing chains and the two takes did not move.
+
+The choices I made and told the lead (4:02 PM MT; none was overruled when I wrote this): (a) no siren plays today; (b)
+the span is read by name until the sound's join; (c) a held line keeps the 4 s stale rule; (d) under-sounds in
+a quiet are not made; (e) the first man's turn does not wait for D1.m15; (f) `siren.pass` means "due"; (g) the
+talk-moments test got a directed case for D1.m15, which is no longer drawn by chance.
+
+## `befores` (1242a7fe)
+
+`world.men[man].befores` is a list in `before`'s shape, newest first; `befores[0]` is `before`. It holds every
+start that began less than 9 puppet steps (`BEFORES_STEPS`; the stand-in's longest eased move at a cut,
+`CUT_MOVE_MOST_SECONDS`, 0.6 s) before `actionSince`, and the one before those. Written with `before`, on the
+same starts. The stand-in does not read it. CONTRACT.md section K. The test is in `tests/men.cuts.test.ts`
+(the list held against the test's own list of his starts, every start of three whole nights).
+MEASURED: seed 2: Sal 510 starts, 59 with more than one entry; Vince 250, 4; Donnie 474, 19. Seed 1987: Sal
+891, 118; Vince 434, 11; Donnie 831, 34. Seed 3: Sal 778, 95; Vince 401, 9; Donnie 704, 28. The longest list
+is 3 entries.
+THE READINGS, before and after: the three chains did not move (e2a102439332e890…, a62cb5907cf039ee…,
+ce02366e72ee7eff…). The two takes moved, as with every new field: hand.whole seed 1987 from f02d2151… to
+ae218af905a41229b4bdc93b0607b383bec1705393446f0f2d6d107bdf340e6e (87,148,581 characters; every check passed in
+42 s); review.hand seed 27 from 03feea3e… to
+16adaede7ccc02f5c96c0c64c0528e2caddf03b14bcb217aae6dc72010957c29 (190,876,970 characters). In that take the
+field stands in 5,871 places.
+
+## PRESS TO CARDS (b51ed53a; the manager's word of 4:15 PM MT)
+
+The manager: "If in any hand of the three nights his new cards would start to move more than 1.5 s after his
+press, I hear the number before the key is turned." The script: `npx tsx src/capture/testing/drawwait.ts
+[seeds] [--key=false] [--each]`, 20 s a night. For every draw of the player with a card or more
+(`cards_swapped` for You) it counts from the tick the game tells the swap to the first `card:You` mark of
+Sal's "deal the draw" for You, by the engine's own keys (`marksOf`). MEASURED, main's seconds.json:
+
+| key true | seed 2 | seed 3 | seed 1987 |
+| --- | --- | --- | --- |
+| the player's draws | 9 | 12 | 15 |
+| press to the first card, shortest to longest | 2.47 to 3.90 s | 2.47 to 3.83 s | 2.47 to 4.18 s |
+| over 1.5 s | 9 of 9 | 12 of 12 | 15 of 15 |
+| the wait before the row begins, longest | 1.45 s | 1.38 s | 1.13 s |
+| over 1.5 s by the wait alone | 0 | 0 | 0 |
+| the row's own seconds before its first card | 2.45 s | 2.45 s | 2.45 s (3 cards), 3.63 s (1 card) |
+| a hand's seconds, mean / shortest / longest (every hand) | 90.5 / 24.0 / 123.8 | 97.6 / 65.5 / 125.7 | 89.7 / 44.9 / 129.2 |
+
+With the key false the same count gives 0.80 to 0.85 s, 0.80 to 0.85 s, 0.80 to 1.22 s; none over 1.5 s; a
+hand 83.6 / 87.6 / 81.2 s. (Today the table does not wait for the mark: the cards move on the press's tick.)
+
+The 36 waits before the row begins: 22 are one puppet step or less (0.02 to 0.07 s). The other 14 are 0.13,
+0.45, 0.55, 0.57, 0.57, 0.78, 0.88, 0.92, 1.03, 1.13, 1.32, 1.33, 1.38, 1.45 s, every one behind "deal the
+draw" for Donnie. Of the 36 draws 33 were 3 cards and 3 were 1 card.
+
+WITH THE BUILT ROWS' OWN TICKS (STATED by the scene's fourth owner, 4:38 PM MT, from its record
+out/work/sal/record.seated.film.json; the sums are mine): the card to You leaves 2.000 s into row 1 (the only
+row drawn today), 1.000 s into row 2, 1.400 s into row 3. Press to that card: row 1 2.02 to 3.45 s, 36 of 36
+over 1.5 s; row 2 1.02 to 2.45 s, 12 of 36 over; row 3 1.42 to 2.85 s, 14 of 36 over. The scene also says: no
+built row takes the old cards, and no built row gives You more than one card.
+
+TWO COUNTS OF A HAND'S SECONDS, so that no one mixes them again (the manager asked, 4:22 PM MT). The scripts
+(`handseconds.ts`, `drawwait.ts`, `trial116.ts`) count every hand, the night's last one to the night's end.
+The test (`tests/men.rowswhole.test.ts`) counts start to start, so the night's last hand is left out. The same
+key-false nights (last ticks 67059, 96524, 113921) read 83.6 / 87.6 / 81.2 by the scripts and 88.5 / 89.1 /
+82.6 by the test. Key true, main's seconds.json: 90.5 / 97.6 / 89.7 by the scripts, 96.0 / 98.7 / 91.4 by the
+test. Key true, the scene's seconds.json (the trial): 91.1 / 98.1 / 90.7 by the scripts.
+
+## THE LOOK'S FROM-POINTS, WHOLE (f6669c42; NOT in join 32)
+
+`src/scenes/sal/puppet/system.ts`, in `look()`: `lookFromEyes`, `lookFromPoint`, `lookFromShoulders` were
+written through `tidy3` (rounded to 0.1 mm). They are now written whole. `lookPoint` is as it was. WHY: a
+rounded from-point moved the part by up to 0.087 mm on the tick a look begins, and the faces' test of the
+largest turn in one tick failed by 0.00762 mm on the scene's branch (seed 1987, Sal, tick 53292; MEASURED by
+the faces' fifth owner, STATED to me by the lead). The rounding was the poses' house rule carried over; no
+hash needs it: `lookFromNow` and `ease` of `src/faces/live.ts` are plus, minus, times, one division and a
+clamp on doubles.
+MEASURED on agent/core: tsc 0; `tests/faces.look.night.test.ts` 4 of 4, 7 s. The takes moved, because the
+numbers in the text are longer: hand.whole seed 1987 from ae218af905a41229… to
+7619e196133a3768781e6942eb35ae3cf6d8c71146007c13331a3a2c2f0e62d7 (87,148,581 to 87,315,830 characters, every
+check passed, 45 s); review.hand seed 27 from 16adaede7ccc02f5… to
+766884fcfad1936769a80d480e7f61479ba5399bfc0a4372851844806186b6a1 (190,876,970 to 191,085,165 characters).
+The three chains did not move (e2a102439332e890…, a62cb5907cf039ee…, ce02366e72ee7eff…; held by the whole
+run below). ON THE SCENE'S seconds.json (a scratch copy of 980b9402 with that one file from
+origin/agent/scene-sal): `tests/faces.look.night.test.ts` failed 1 of 4 before (over by 0.0076248 mm, line
+121) and passed 4 of 4 with this commit.
+UNKNOWN: whether a test of the scene expects round numbers in these three fields; its tests of the built man
+are skipped on this machine.
+If a rounding is ever wanted back: at 1e-7 m a rounded from-point adds at most 0.000087 mm, against 0.087 mm
+at 1e-4 m; the faces' owner's room on the chord it named is 0.039 mm (STATED by it).
+
+## THE BOUNDS' `toldAt(s, T - k)`: TRIED, NOT BUILT (branch `scratch/engine-toldAt`, 53bf6628)
+
+The seventh owner's finding: `start` takes "where his hands are now" from the cut action's pose ON the cut's
+tick, so the step that ends on the cut's tick is one more whole step of the action that was cut, and the ease
+begins after it. The trial: at a cut, `start` reads the pose he was DRAWN in a puppet step ago (`seenAt = T -
+k` when the action that is cut began at or before it), for `from` and for the things he carries. Two places of
+`src/scenes/sal/puppet/system.ts`. `tests/men.cuts.test.ts` there prints the largest move on the cut's own
+tick (`onCut`).
+MEASURED on the branch: `tests/men.cuts.test.ts`, `tests/men.test.ts`, `tests/men.sipcut.test.ts`, 32 of 32.
+The largest move on the cut's own tick, mm, before and after the change:
+
+| | hands and glass before | after |
+| --- | --- | --- |
+| Sal, seeds 2 / 1987 / 3 | right hand 368 / 355 / 157; glass 232 / 232 / 47 | right hand 0.00 / 1.61 / 0.10; glass 0.00 |
+| Vince | right hand and glass 0 / 366 / 286 | 0.00 |
+| Donnie | right hand 630 / 399 / 374; glass 19 / 399 / 233 | 0.00 |
+
+The largest move at a cut (the bounds' table, one second after the cut) fell or stayed: Donnie's right hand
+630 to 416 (seed 2), Vince's 366 to 207 (seed 1987), Sal's glass 232 to 209 (seed 2); every bound still holds.
+The "cigar" column still moves on the cut's tick (Sal up to 101 mm): for a cigar in his teeth, and for Vince
+and Donnie always, that column is the mouth's point, which follows the head, not a hand.
+NOT READ: the three chains, the two takes (they will move: every cut's poses move), the men's other files,
+the whole run, Sal's 1.61 mm (seed 1987; UNKNOWN which cut). NOT ASKED: an `expect` that the cut's tick is
+still; the trial only prints it. UNKNOWN: what the built man's drawer makes of it; it reads `cutOf` and
+`before`, and the tests of the scene are skipped on this machine.
+TO BUILD IT: `git cherry-pick 53bf6628` on agent/core; run the men's 11 files; read the chains and the two
+takes; add the `expect` (hands and glass at most 0.01 mm on the cut's tick, after the 1.61 mm is understood);
+write the bounds' new table into this file; the whole run; push.
+
+
+## TWO TESTS THE SCENE'S FOURTH OWNER FOUND (3:59 PM MT, with the scene's seconds.json)
+
+1. `tests/men.sipcut.test.ts`, seed 2, one tick counted (Sal's puff of tick 19464 against his line A5.20 that
+   ends on 19464). MENDED in a40bd0c7: the count asks `t >= s.actionSince`, so an action that begins on the
+   tick after `t` is not counted as running at `t`. It asks no less of any tick the action runs on. MEASURED:
+   passed, 5 cases, all 5 cut. UNKNOWN: whether it passes on the scene's seconds.json; run it after that join.
+2. `tests/faces.look.night.test.ts`, seed 1987 (Sal, tick 53292, head, over by 0.0076 mm). The faces' test, not
+   mine. NOT touched. The faces' owner is `/root/faces_owner_four`.
+
+## THE WHOLE `npx vitest run`, ONCE, ALONE
+
+Run twice, each time alone.
+- On 1242a7fe (4:16 to 4:30 PM MT, 847 s): 164 files: 159 passed, 2 failed, 3 skipped. 1,724 tests: 1,684
+  passed, 2 failed, 38 skipped.
+- On f6669c42's tree (the look's from-points whole; 4:39 to 4:53 PM MT, 859 s): the same counts, the same
+  two failures, the same skips. 980b9402 itself was not run whole; it differs from 1242a7fe by one script
+  and one test (that test alone: 3 of 3, 114 s).
+
+FAILED, both runs:
+- `tests/sound.notebuy.test.ts`, "the laugh's string is the script's, and the two rows are in the scene's
+  order" (line 42). Known, not mine.
+- `tests/livesound.played.test.ts`, "B206, the plan: every row of the game's own is played today..." (line
+  191: `src/sound/PLAYED.md` is not what the tool writes now). THE CAUSE IS MINE: M69's `src/talk/tuning.ts`
+  line 27 names `street.siren_pass`, and PLAYED.md lists the lines that name an id. The mend is one run of
+  `npm run sound:played` by the file's owner (the sound engine's; told by the lead at 4:35 PM MT). I did not
+  write that file. `node src/sound/testing/played.mjs --check` says the same in 1 s.
+`tests/pipeline-faces.test.ts` did NOT fail here: 13 tests, 11 passed, 2 skipped.
+
+SKIPPED WHOLE: `tests/faces.body.sal.test.ts` (8), `tests/faces.head.test.ts` (8), `tests/look.winding.test.ts`
+(4). SKIPPED IN PART: `tests/scene.sal.joined.test.ts` (13 of 14, "no built file of Sal on this machine"),
+`tests/pipeline-faces.test.ts` (2), `tests/scene.sal.played.test.ts` (1), `tests/scene.sal.loading.test.ts`
+(1), `tests/scene.sal.places.test.ts` (1). 38 in all.
+
+## EVERY COMMAND, WITH ITS MINUTES
+
+| Command | Time |
+| --- | --- |
+| `npx tsc --noEmit` | 2 to 10 s |
+| the men's 11 files: `npx vitest run tests/men.test.ts tests/men.cuts.test.ts tests/men.sipcut.test.ts tests/men.idle.test.ts tests/men.rest.test.ts tests/men.seconds.test.ts tests/men.limit.test.ts tests/men.asked.test.ts tests/men.tells.test.ts tests/copy.note.test.ts tests/men.rowswhole.test.ts` | 2.5 min (63 tests) |
+| `npx vitest run tests/men.rowswhole.test.ts` | 1.9 min |
+| `npx vitest run tests/men.cuts.test.ts` | 2.1 min |
+| the talk's 7 files: `npx vitest run tests/talk-moments.test.ts tests/talk-parts.test.ts tests/talk-rules.test.ts tests/talk-system.test.ts tests/talk-table.test.ts tests/talk.wordtimes.test.ts tests/tools.talkreview.test.ts` | 38 s (126 tests) |
+| `npx vitest run tests/talk.siren.test.ts` | 3 min (13 tests) |
+| `npm run -s determinism -- --preset hand.whole` | 42 s (52 s beside another run) |
+| `npm run -s take -- --preset review.hand --out out/work/takes/<name>.take.json`, then `sha256sum` | 27 s |
+| `npx tsx src/capture/testing/handseconds.ts` | 15 s a night |
+| `npx tsx src/capture/testing/sirens.ts [seeds] [--due=min,min] [--none]` | 15 s a night |
+| `npx tsx src/capture/testing/drawwait.ts [seeds] [--key=false] [--each]` | 20 s a night |
+| `npx vitest run tests/faces.look.night.test.ts` | 7 s (4 tests) |
+| `node src/sound/testing/played.mjs --check` | 1 s |
+| the trial: `npx tsx src/capture/testing/trial116.ts --way=A4` (branch scratch/engine-116 only) | 45 s |
+| the whole `npx vitest run` | 14 to 14.5 min (847 s, 859 s) |
+
+A long job goes to the background with its log:
+`(set -m; sh -c '<cmd> > log 2>&1; echo "exit=$?" >> log' > /dev/null 2>&1 &)`. Do not edit `src/` while a
+reading runs on the tree.
+
+## EXACT NEXT STEPS
+
+1. When agent/scene-sal is on main: `git fetch origin`, merge main, run `npx vitest run
+   tests/men.rowswhole.test.ts tests/men.sipcut.test.ts` and read the key-true lines it prints. Those are the
+   numbers the join that turns the key must name (M78).
+2. When the lead names the join that turns the key: set `game.orderedRowsWhole` true in `config/showcase.json`
+   in that join only. The standing chains and the two takes WILL move then; say the new ones. The key-false
+   test of `tests/men.rowswhole.test.ts` passes its own config and still holds the old nights; its first
+   test, "the key is false today", is the one line that join changes.
+3. When the table's owner answers: add the world's field it asks for (`src/core/world.ts`, CONTRACT.md).
+4. When agent/faces is on main: add "faces.live.smileTakesAway" to `src/core/required-keys.json`.
+5. When agent/sound-limiter is on main: in `src/core/systems.ts` import `soundingSpanOf` plainly from
+   `../sound/book` and take out the read by name. A siren plays only when the room's owner writes a row of
+   `street.siren_pass` into the room's schedule; M69 reaches main only in a join the lead names to the manager.
+6. `src/sound/PLAYED.md`: after the sound engine's owner has run `npm run sound:played`, run
+   `npx vitest run tests/livesound.played.test.ts` (1 s). The one cell that changes: `street.siren_pass`,
+   the lines that name it, from "src/scenes/room/room.ts:21" to "src/scenes/room/room.ts:21;
+   src/talk/tuning.ts:27".
+7. The player's draw and the 1.5 s: wait for the lead's and the manager's ruling. The script is
+   `drawwait.ts`; run it again on the scene's seconds.json after that join.
+8. The bounds' `toldAt(s, T - k)`: the steps under "TO BUILD IT" above, if the lead still wants it.
+9. When Vince and Donnie get rows of their own: the measure first (`handseconds.ts`, and the key-true lines of
+   the rows' test with their names tried in `ROWS_WHOLE_MEN`), to the manager, before their names go in.
+
 # Hand-over of the engine's owner (the seventh one)
 
 Started Dec 2, 2026, 1:44 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
