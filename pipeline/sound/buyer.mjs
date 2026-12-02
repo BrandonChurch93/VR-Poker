@@ -67,12 +67,13 @@ for (;;) {
   let a;
   if (u.kind === "sound") {
     const row = sounds.find((s) => s.id === u.id);
-    a = ["buy", "--id", u.id, "--take", String(u.take)];
+    a = ["buy", "--id", u.id, u.piece ? "--piece" : "--take", String(u.take)];
     if (next.remake) {
-      const mine = ledger.filter((r) => r.row_id === u.id && r.kind === "sound" && new RegExp(`\\btake ${u.take} of\\b`).test(r.note) && num(r.credits_charged) > 0);
+      const mine = ledger.filter((r) => r.row_id === u.id && r.kind === "sound" && new RegExp(`\\b${u.piece ? "piece" : "take"} ${u.take} of\\b`).test(r.note) && num(r.credits_charged) > 0);
       const failed = ((mine.pop()?.note ?? "").match(/check not passed: ([^;]*)/) || [])[1] ?? "a machine check";
       a.push("--remake", `failed check, ${failed}`);
-      const words = remakeWords(row, failed);
+      // A piece bought one event a call is remade with the same words (kit/addenda/007, section 3.6).
+      const words = u.piece ? null : remakeWords(row, failed);
       if (words) a.push("--prompt", words);
     } else if (next.retry) a.push("--retry", "the call before gave no kept take, see its row");
   } else {
@@ -95,7 +96,7 @@ for (;;) {
   git("add", "-A", "audio", "public/audio");
   if (git("status", "--short", "references/approved").stdout.trim()) stop("references/approved shows a change: nothing is committed", 13);
   const total = runningTotal(after);
-  const what = `${u.id}${u.takes > 1 ? ` take ${u.take}` : ""}${next.remake ? ", the one remake" : next.retry ? ", the one retry" : ""}`;
+  const what = `${u.id}${u.takes > 1 ? ` ${u.piece ? "piece" : "take"} ${u.take}` : ""}${next.remake ? ", the one remake" : next.retry ? ", the one retry" : ""}`;
   const msg = `Sound: ${u.kind === "voice" ? "the scene " : ""}${what}: ${last.credits_charged} credits, ledger ${total} of ${config.elevenlabs.cap}\n\nRow of the order: "${next.row.words}".\n${last.note.slice(0, 600)}\n\nCo-authored-by: Perplexity <noreply@perplexity.ai>`;
   const c = git("commit", "-q", "-m", msg);
   if (c.status !== 0) stop(`the commit failed: ${(c.stderr || c.stdout).slice(0, 300)}`, 14);

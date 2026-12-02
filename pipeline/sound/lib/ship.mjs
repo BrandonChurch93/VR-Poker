@@ -7,6 +7,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { checkLoop, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
+import { eventKind, keptOf, loudDb, brightHz, levelGains, farFromOthers, LEVEL_WITHIN_DB, LOUD_WINDOW_SECONDS } from "./pieces.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -91,6 +92,60 @@ export const keptPieces = (mono, rate, row, checks) => {
   return { all, kept, total };
 };
 
+/** The kept file of one piece bought by its own call (Decision B19): the remake if there is one. */
+export const keptPieceFile = (sourceDir, id, n) => [`${id}.piece${n}.remake.wav`, `${id}.piece${n}.wav`].map((f) => path.join(sourceDir, f)).find((f) => fs.existsSync(f)) ?? null;
+
+/**
+ * Ships a row whose pieces were bought one event a call (Decision B19; kit/addenda/007, section 3.6). Each call
+ * is trimmed to its sound; the pieces are brought to one loudness at no cost; each piece's record gives its
+ * start, its length and how bright it is. No row ships with fewer pieces than it keeps.
+ */
+const shipPieces = (row, ctx) => {
+  const entries = [];
+  const lines = [];
+  const notShipped = [];
+  const ek = eventKind(row);
+  const found = [];
+  for (let n = 1; n <= row.keep; n++) {
+    const src = keptPieceFile(ctx.sourceDir, row.id, n);
+    const state = ctx.pieceState ? ctx.pieceState(row.id, n) : src ? "bought" : "waiting";
+    if (!src || state !== "bought") continue;
+    const d = decode(src);
+    const k = keptOf(d.mono, d.rate, ctx.checks, ek.kind);
+    if (!k) continue;
+    const part = d.mono.subarray(Math.round(k.start * d.rate), Math.round(k.end * d.rate));
+    found.push({ n, src, d, k, seconds: k.end - k.start, loudDb: loudDb(part, d.rate), peakDb: db(peak(part)), brightHz: brightHz(part, d.rate) });
+  }
+  if (found.length < row.keep) {
+    const why = `${found.length} of the ${row.keep} pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then`;
+    notShipped.push({ row: row.id, take: 1, why });
+    lines.push(`- NOTHING SHIPS: ${why}`);
+    return { entries, lines, notShipped };
+  }
+  // One loudness: the middle piece's, and lower where a peak would pass the ceiling (1 dB kept under it for the encoder).
+  const level = levelGains(found, ctx.truePeakMaxDb - 1);
+  const far = farFromOthers(found);
+  lines.push(`- Bought one event a call (Decision B19). Kind of event: ${ek.kind} (${ek.why}; ${ek.by}). The pieces are brought to one loudness at no cost (kit/addenda/007, section 3.6): the measure is the RMS of a piece's loudest ${LOUD_WINDOW_SECONDS} s (a whole-file loudness does not hold for a sound this short); every piece is set to ${level.targetDb.toFixed(1)} dB by that measure (the middle piece's, or lower where a peak would pass ${ctx.truePeakMaxDb - 1} dB), so they are within ${LEVEL_WITHIN_DB} dB of each other`);
+  found.forEach((p, i) => {
+    const gainDb = level.gains[i];
+    const start = Math.max(0, p.k.start - PIECE.lead);
+    const end = Math.min(p.d.seconds, p.k.end + PIECE.tail);
+    const seconds = end - start;
+    const id = `${row.id}.${p.n}`;
+    const filters = [...(gainDb ? [`volume=${gainDb}dB`] : []), `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
+    const files = {};
+    for (const set of ctx.sets) {
+      const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+      encode(p.src, out, set, set.sfx, { start, seconds, filters });
+      files[set.name] = fileFacts(ctx.root, out, { mono: p.d.mono.subarray(Math.round(start * p.d.rate), Math.round(end * p.d.rate)), rate: p.d.rate, gainDb }, ctx.checks);
+    }
+    const listenFirst = far[i];
+    entries.push({ id, row: row.id, kind: row.kind, group: row.group, take: 1, piece: p.n, road: "one event a call (B19)", eventKind: ek.kind, source: path.relative(ctx.root, p.src), machineChecks: "passed", gainDb, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.k.start - start), end: r3(p.k.end - start) }, seconds: r3(seconds), held: p.k.held, loudDb: r1(p.loudDb), brightHz: Math.round(p.brightHz), ...(listenFirst.length ? { listenFirst } : {}), files });
+    lines.push(`- \`${id}\`: from \`${path.basename(p.src)}\`; the piece starts ${p.k.start.toFixed(3)} s and is ${p.seconds.toFixed(3)} s long (the call held ${p.k.held} whole stretch${p.k.held === 1 ? "" : "es"}${p.k.cutInside ? "; the loudest is kept" : ""}); brightness ${Math.round(p.brightHz)} Hz (spectral centroid); loudness ${p.loudDb.toFixed(1)} dB, peak ${p.peakDb.toFixed(1)} dB, ${gainDb > 0 ? `turned up ${gainDb} dB` : gainDb < 0 ? `turned down ${-gainDb} dB` : "not turned up or down"}; cut ${start.toFixed(3)} to ${end.toFixed(3)} s, faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${ctx.sets.map((st) => `\`${files[st.name].file}\` (${files[st.name].bytes} bytes, decodes to ${files[st.name].seconds} s; ${readBackWords(files[st.name])})`).join("; ")}${listenFirst.length ? `. LISTEN TO FIRST at Review stop 2 (it stands far from the others of its row; that buys no remake): ${listenFirst.join("; ")}` : ""}`);
+  });
+  return { entries, lines, notShipped };
+};
+
 /**
  * Ships one sound row: every take it has on disk, into both sets. Returns the row's entries for the manifest
  * and the lines for its record. `ctx`: { root, sourceDir, shipDir, sets, checks, truePeakMaxDb, workDir }.
@@ -100,9 +155,25 @@ export const shipSound = (row, ctx) => {
   const lines = [];
   const notShipped = [];
   let pieceNumber = 0;
+  // A row bought one event a call (Decision B19): its pieces are their own files.
+  if (row.kind === "perf" && Array.from({ length: row.keep ?? 0 }, (_, i) => keptPieceFile(ctx.sourceDir, row.id, i + 1)).some(Boolean)) {
+    const byPieces = shipPieces(row, ctx);
+    if (byPieces.entries.length || !keptTake(ctx.sourceDir, row.id, 1)) return byPieces;
+    lines.push(...byPieces.lines);
+    notShipped.push(...byPieces.notShipped);
+    return { entries, lines, notShipped };
+  }
   for (let take = 1; take <= row.takes; take++) {
     const src = keptTake(ctx.sourceDir, row.id, take);
     if (!src) continue;
+    // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
+    // and so did its one remake. The source stays under audio/ for Brandon to hear at Review stop 2.
+    if (ctx.state && ctx.state(row.id, take) === "failed") {
+      const why = `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
+      notShipped.push({ row: row.id, take, why });
+      lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+      continue;
+    }
     const d = decode(src);
     // A row of several pieces whose kept take does not hold its pieces ships nothing: a whole take of many events
     // never ships as one event's file. The game treats the row as a stand-in until the row is mended.

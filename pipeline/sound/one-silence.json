@@ -1,0 +1,15 @@
+{
+  "note": "A row's own oneSilenceMaxSeconds (the lead's Decision B22, Dec 2, 2026, 1:38 AM MT; the manager's call M16). config/showcase.json's number (elevenlabs.checks.oneSilenceMaxSeconds) is not changed. A row is here only if its sounds_like names an event of more than one sound, the take's one hole over the config's number is no longer than maxSeconds, and the whole take, described blind (kit/addenda/006), misses nothing in sounds_like and names nothing in must_not. The number is the measured hole rounded up to the next 0.05 s and holds only for the files named. Read by pipeline/sound/lib/shape.mjs; tests/sound.shape.test.ts holds that no row's number is above maxSeconds.",
+  "maxSeconds": 1.5,
+  "rows": {
+    "dice.floor": {
+      "seconds": 1.3,
+      "files": {
+        "dice.floor.take1.remake.wav": { "hole": 1.16, "heard": ["Rolling dice"] },
+        "dice.floor.take2.remake.wav": { "hole": 1.3, "heard": ["Rolling dice"] }
+      },
+      "reason": "sounds_like names an event of more than one sound (\"one die bouncing on a wood floor and rolling off into a corner\"): the bounces end by 0.56 s and 0.76 s, then one silence of 1.16 s and 1.30 s, then ticks of 0.01 to 0.02 s near 2 s. Each take has one hole over 0.75 s and it is no longer than 1.5 s; the take is not cut inside (kit/addenda/007, section 3.6). The blind description of each whole take names dice and no marbles (must_not).",
+      "when": "Dec 2, 2026, 1:50 AM MT"
+    }
+  }
+}
