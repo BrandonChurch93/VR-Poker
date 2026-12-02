@@ -1,14 +1,15 @@
 # Hand-over of the engine's owner (the seventh one)
 
 Started Dec 2, 2026, 1:44 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
-seventh owner's, written Dec 2, 2026, 3:04 PM Mountain Time. The sixth owner's hand-over stands below it, unchanged, then the fifth's
-and the fourth's, and each is right where this part does not say otherwise. Every number here is MEASURED on
+seventh owner's, written Dec 2, 2026, 3:05 PM Mountain Time. The sixth owner's hand-over stands below it,
+unchanged, then the fifth's and the fourth's, and each is right where this part does not say otherwise. Every number here is MEASURED on
 this machine by me unless it says STATED or UNKNOWN.
 
 ## START HERE: YOUR FIRST STEPS, IN ORDER
 
 1. M54'S DOOR (the lead, 2:27 PM MT: only the door; the quiet is the manager's ruling, not built). NOT BUILT.
-   READ M69 FIRST (the manager's ruling of 2:56 PM MT, "the siren and the table"; the lead gives it whole).
+   READ M69 FIRST: `kit/addenda/014-the-siren-and-the-table.md` (the manager's ruling of 2:56 PM MT, on main
+   since 1432b70c and merged into this branch; its section 3 is the call).
    It adds to M54 and CHANGES THE PLAN (STATED by the lead, 2:58 PM MT): D1.m15 leaves the D1 draw and is set
    off by a siren in the middle of the night at a calm table; lines of level 3 and 4 are held back while they
    are quiet; the quiet ends when the siren's sound ends by the file's own numbers; `sirenSeconds` goes.
@@ -187,11 +188,11 @@ this machine by me unless it says STATED or UNKNOWN.
          99.3, 90.0, 75.7, 90.2, 128.3, 93.1, 53.9, 100.2, 63.0. Mean 87.6.
        - seed 1987: 23 hands, 31.6 min (113921 ticks): 108.6, 61.0, 112.6, 74.1, 84.8, 40.9, 119.2, 56.2,
          109.1, 82.8, 85.8, 89.9, 85.0, 107.3, 97.7, 67.6, 75.2, 58.7, 84.9, 64.9, 67.0, 84.2, 50.3. Mean 81.2.
-       The scratch is 18 lines; if it is gone, write it again from this description. The night on paper
+       The scratch is whole at the end of this part ("The three short scratch files"). The night on paper
        (`npm run -s night -- --seed 2`, 1 s, prints every happening with its tick) is NOT the same night: it
        has no talk joined and ends at tick 57533 for seed 2.
 
-6. `kit/PROGRESS.md` (the lead's) and this file's lines 535, 536, 563 and 726 (the sixth owner's part, its
+6. `kit/PROGRESS.md` (the lead's) and this file's lines 625, 626, 653 and 816 (the sixth owner's part, its
    lines 80, 81, 108 and 271) hold OLD take hashes. The new ones are in "The takes" below. No test holds a take's hash.
 
 7. Before any hand-over: the whole `npx vitest run` once, alone (count `pgrep -fc "bin/vitest run"` first).
@@ -450,6 +451,95 @@ Inside it the men's files, on the commit that was then pushed: men.test 27 passe
 
 Start a long job as `(set -m; sh -c '<command> > log 2>&1; echo "exit=$?" >> log' > /dev/null 2>&1 &)` and
 read the log; `sh` here has no `time`, use `date +%s` before and after.
+
+## THE THREE SHORT SCRATCH FILES, WHOLE
+
+They are not in the repo (`out/work/` is git-ignored) and are gone on a fresh machine. Put each into
+`out/work/scratch/` under its name (the imports count three folders up) and run it with `npx tsx`.
+
+`out/work/scratch/hands.ts <seed>`: the seconds of each hand in the game itself (step 5 c).
+
+```ts
+// SCRATCH (not in the repo): how long each hand of a night takes IN THE GAME ITSELF (startNight: every system,
+// the talk joined, a made-up player). npx tsx out/work/scratch/hands.ts <seed>
+import { startNight } from "../../../src/capture/worldtake";
+import { config } from "../../../src/core/config";
+import type { World } from "../../../src/core/world";
+const seed = Number(process.argv[2] ?? 2);
+const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+const world = night.engine.world as World;
+const starts: { hand: number; tick: number }[] = [];
+while (!world.game.over && world.tick < 200000) {
+  night.engine.step(1);
+  for (const e of world.game.happenings) if (e.kind === "hand_started") starts.push({ hand: (e as { hand: number }).hand, tick: e.tick });
+}
+const hz = config.clock.tickHz;
+const secs = starts.map((s, i) => ((starts[i + 1]?.tick ?? world.tick) - s.tick) / hz);
+const r = (v: number) => Math.round(v * 10) / 10;
+console.log(`seed ${seed}: ${starts.length} hands, last tick ${world.tick} (${r(world.tick / hz / 60)} min); seconds a hand, from its start to the next hand's start (the last one to the night's end): ${secs.map(r).join(", ")}; mean ${r(secs.reduce((a, b) => a + b, 0) / secs.length)}, shortest ${r(Math.min(...secs))}, longest ${r(Math.max(...secs))}`);
+```
+
+`out/work/scratch/lengths.ts`: the seconds the game plays beside Sal's built rows (step 5 b).
+
+```ts
+// SCRATCH (not in the repo): for each action the GAME orders (kind "game") and each reaction: the stand-in's
+// seconds and puppet steps (what the game plays), beside the built row's seconds for Sal where seconds.json has one.
+// npx tsx out/work/scratch/lengths.ts
+import { config } from "../../../src/core/config";
+import { ACTIONS, drawnSeconds } from "../../../src/scenes/sal/puppet/actions";
+const hz = config.clock.tickHz, k = hz / config.clock.puppetStepHz;
+const rows: string[] = [];
+for (const [name, def] of Object.entries(ACTIONS)) {
+  if (def.kind !== "game" && def.kind !== "react") continue;
+  const sec = def.seconds([]);
+  const steps = Math.max(1, Math.floor(Math.round(sec * hz) / k));
+  const drawn = Array.from({ length: def.variants }, (_, v) => drawnSeconds("sal", name, v));
+  rows.push(`${def.kind} | ${name} | ${Math.round(sec * 1000) / 1000} s | ${steps} steps | Sal's rows: ${drawn.map((d) => (d === null ? "none" : `${Math.round(d * 1000) / 1000} s = ${Math.round(d * config.clock.puppetStepHz)} steps`)).join("; ")}`);
+}
+console.log(rows.join("\n"));
+```
+
+`out/work/scratch/look.ts <seed>`: the largest turn in one tick of the drawn head and shoulders (the look).
+
+```ts
+// SCRATCH (not in the repo): the largest turn in one tick of each man's drawn head and shoulders (the faces' lookAtTick)
+// over a whole night of the game itself (startNight, every system). npx tsx out/work/scratch/look.ts <seed>
+import { startNight } from "../../../src/capture/worldtake";
+import { config } from "../../../src/core/config";
+import type { Vec3, World } from "../../../src/core/world";
+import { HEAD_NUMBERS_STATED, lookAtTick } from "../../../src/faces";
+import type { Seat } from "../../../src/faces";
+import { frameOf, plainSeatedHead as seatedHead } from "../../../src/scenes/sal/puppet/pose";
+const seed = Number(process.argv[2] ?? 2);
+const MEN3 = ["Sal", "Vince", "Donnie"] as const;
+const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+const world = night.engine.world as World;
+const seatOf = (man: (typeof MEN3)[number]): Seat => ({ eyes: seatedHead(man, config) as Vec3, forward: frameOf(man, config).f as Vec3, up: [0, 1, 0] });
+const last: Record<string, { y: number; p: number; s: number }> = {};
+const most: Record<string, { head: number; headAt: number; pitch: number; shoulders: number; shouldersAt: number; three: number; ticks: number }> = {};
+for (const m of MEN3) most[m] = { head: 0, headAt: 0, pitch: 0, shoulders: 0, shouldersAt: 0, three: 0, ticks: 0 };
+while (!world.game.over && world.tick < 200000) {
+  night.engine.step(1);
+  for (const m of MEN3) {
+    const l = lookAtTick(world as never, m, world.tick, config, seatOf(m), HEAD_NUMBERS_STATED);
+    const o = most[m];
+    const s = world.men[m] as unknown as { lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
+    if (s.lookFromEyes && s.lookFromShoulders) o.three++;
+    o.ticks++;
+    const p = last[m];
+    if (p) {
+      const dy = Math.abs(l.head.yaw - p.y);
+      if (dy > o.head) { o.head = dy; o.headAt = world.tick; }
+      o.pitch = Math.max(o.pitch, Math.abs(l.head.pitch - p.p));
+      const ds = Math.abs(l.shoulders.yaw - p.s);
+      if (ds > o.shoulders) { o.shoulders = ds; o.shouldersAt = world.tick; }
+    }
+    last[m] = { y: l.head.yaw, p: l.head.pitch, s: l.shoulders.yaw };
+  }
+}
+const r = (v: number) => Math.round(v * 10000) / 10000;
+console.log(`seed ${seed} last tick ${world.tick}: ` + MEN3.map((m) => `${m} head yaw ${r(most[m].head)} (tick ${most[m].headAt}) pitch ${r(most[m].pitch)} shoulders ${r(most[m].shoulders)} (tick ${most[m].shouldersAt}) three-point ticks ${most[m].three}/${most[m].ticks}`).join("; "));
+```
 
 ---
 
