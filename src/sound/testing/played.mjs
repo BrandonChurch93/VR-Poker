@@ -129,7 +129,7 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
   const stated = papers ? statedOf(rows, papers) : null;
   const out = rows.map((r) => {
     const p = plays.get(r.id).sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : a.line - b.line));
-    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN", stated: stated ? stated.get(r.id) : null, plan: plan ? (plan.entries.find((e) => e.id === r.id) ?? null) : null };
+    return { id: r.id, group: r.group, source: r.source ?? "", when: r.when ?? "", plays: p, named: named.get(r.id), will: p.length ? null : "UNKNOWN", stated: stated ? stated.get(r.id) : null, plan: plan ? (plan.entries.find((e) => e.id === r.id) ?? null) : null, planHolds: plan ? planHolds(plan.entries.find((e) => e.id === r.id) ?? null, plan) : null };
   });
   const faults = plan ? planFaults(out, plan, stated) : [];
   return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), unread, missingRoads, files: files.length, planned: !!plan, faults };
@@ -142,10 +142,68 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
  * the phase in which kit/08-BUILD-ORDER.md builds that unit. An entry is PROPOSED (with `says`, words
  * of the row, and `holds`, words of the unit, and a line of why) until the lead rules it, or UNKNOWN
  * with what is missing. The tool reads the file, checks it and prints it; nothing of it is typed here.
- * `plan` is { entries, units: { name: { what, lookSample } }, phaseOf: { name: phase } }.
+ * `plan` is { entries, units: { name: { what, lookSample } }, phaseOf: { name: phase }, kitWords: { name: [{ words, line, by }] } }.
+ *
+ * THE KIT'S OWN TABLE (the lead's ruling B215, 12:08 PM MT, Dec 2, 2026): kit/03-METHOD.md has the
+ * table "Part or group | Unit | Method section". It names the unit that builds each thing. The tool
+ * reads it (`kitTable`, `kitWordsOf`), and an entry's `holds` may stand in a row of that table for the
+ * unit: the kit's words first, config/showcase.json's `what` second. The cell says which it was.
+ * Where the row's thing is "the man", an entry may carry `units` (two or more of the seven) in place
+ * of `unit`. Its `phase` is then one number (the phase the kit states for the row, or the phase of
+ * every one of its units when they share one) or a list { unit: phase } with each unit's own.
  */
 export const PLAN = "src/sound/plan.json";
 export const MARKS = ["PROPOSED", "UNKNOWN"];
+export const KIT_TABLE = "kit/03-METHOD.md";
+
+/** The rows of the kit's table "Part or group | Unit | Method section": the first cell, the units in backticks of the second, the line. Pure. */
+export const kitTable = (text) => {
+  const lines = text.split("\n");
+  const head = lines.findIndex((l) => /^\|\s*Part or group\s*\|\s*Unit\s*\|/.test(l));
+  const out = [];
+  if (head < 0) return out;
+  for (let i = head + 2; i < lines.length && lines[i].startsWith("|"); i++) {
+    const cells = lines[i].split("|").slice(1, -1).map((c) => c.trim());
+    out.push({ words: cells[0] ?? "", units: [...(cells[1] ?? "").matchAll(/`([^`]+)`/g)].map((m) => m[1]), line: i + 1 });
+  }
+  return out;
+};
+
+/**
+ * The kit's words for each unit: { unit: [{ words, line, by }] }. A row that ends in "the same"
+ * ("Vince and Donnie, the same") stands for the row above it, so its units get that row's words too;
+ * `by` is then the line of the row that says "the same", and `line` is the line the words are on.
+ */
+export const kitWordsOf = (table) => {
+  const out = {};
+  const add = (unit, w) => (out[unit] ??= []).push(w);
+  table.forEach((row, i) => {
+    for (const u of row.units) {
+      add(u, { words: row.words, line: row.line, by: null });
+      if (/\bthe same$/.test(row.words) && i > 0) add(u, { words: table[i - 1].words, line: table[i - 1].line, by: row.line });
+    }
+  });
+  return out;
+};
+
+/** The units an entry names: its `units`, or its one `unit`. */
+export const unitsOf = (e) => (Array.isArray(e.units) ? e.units : [e.unit]);
+
+/**
+ * Where an entry's `holds` words stand for one unit: in the kit's table first ({ from: "kit", line, by }),
+ * in config/showcase.json's `what` second ({ from: "config" }); null when in neither. The kit's row is
+ * read without regard to capitals (a cell's first word has one); the config's words are read as they are.
+ */
+export const holdsWhere = (holds, unit, plan) => {
+  if (!holds) return null;
+  const k = (plan.kitWords?.[unit] ?? []).find((w) => w.words.toLowerCase().includes(String(holds).toLowerCase()));
+  if (k) return { unit, from: "kit", line: k.line, by: k.by };
+  if (plan.units[unit]?.what.includes(holds)) return { unit, from: "config" };
+  return null;
+};
+
+/** For the cell: where the `holds` of a PROPOSED entry stands, one answer a unit. */
+export const planHolds = (e, plan) => (e && e.mark !== "UNKNOWN" ? unitsOf(e).filter((u) => plan.units[u]).map((u) => holdsWhere(e.holds, u, plan) ?? { unit: u, from: "nowhere" }) : null);
 
 /** The phase that builds each unit, READ in the build order's headings: the look sample's unit in the phase of "the look sample", the shop in the phase of "the buy menu", the others in the phase of "the remaining units". */
 export const phaseOfUnits = (units, orderText) => {
@@ -174,35 +232,63 @@ export const planFaults = (rows, plan, stated = null) => {
     const kitPhases = stated?.get(r.id)?.phases.map((p) => p.n) ?? [];
     if (e.thing !== r.source) faults.push(`${r.id}: the plan's thing "${e.thing}" is not the row's own source "${r.source}"`);
     if (!MARKS.includes(e.mark)) faults.push(`${r.id}: the mark "${e.mark}" is not one of ${MARKS.join(", ")}`);
+    if (e.unit !== undefined && e.units !== undefined) faults.push(`${r.id}: names both \`unit\` and \`units\`; it may be one only`);
     if (e.mark === "UNKNOWN") {
-      if (e.unit !== "UNKNOWN") faults.push(`${r.id}: marked UNKNOWN and names the unit "${e.unit}"`);
+      if (e.units !== undefined) faults.push(`${r.id}: marked UNKNOWN and names units`);
+      else if (e.unit !== "UNKNOWN") faults.push(`${r.id}: marked UNKNOWN and names the unit "${e.unit}"`);
       if (!e.missing) faults.push(`${r.id}: marked UNKNOWN and does not say what is missing`);
       if (e.phase !== "UNKNOWN" && !kitPhases.includes(e.phase)) faults.push(`${r.id}: the phase ${e.phase} is stated for it by no page of the kit the tool reads`);
       continue;
     }
-    if (!names.includes(e.unit)) {
-      faults.push(`${r.id}: the unit "${e.unit}" is not one of the seven (${names.join(", ")})`);
+    if (e.units !== undefined && (!Array.isArray(e.units) || e.units.length < 2 || new Set(e.units).size !== e.units.length)) {
+      faults.push(`${r.id}: \`units\` is a list of two or more different units; one unit is written as \`unit\``);
       continue;
     }
-    if (e.phase !== plan.phaseOf[e.unit] && !kitPhases.includes(e.phase)) faults.push(`${r.id}: the phase ${e.phase} is not the phase that builds ${e.unit} (${plan.phaseOf[e.unit]}) and no page of the kit states it for the row`);
+    // More than one unit is for a row whose thing is "the man" (B215): the men whose units build it.
+    if (e.units !== undefined && !r.source.includes("the man")) faults.push(`${r.id}: names \`units\` and its thing "${r.source}" is not "the man"; one unit is written as \`unit\``);
+    const us = unitsOf(e);
+    const strange = us.filter((u) => !names.includes(u));
+    if (strange.length) {
+      for (const u of strange) faults.push(`${r.id}: the unit "${u}" is not one of the seven (${names.join(", ")})`);
+      continue;
+    }
+    if (e.phase !== null && typeof e.phase === "object") {
+      // A phase for each unit: every unit of the entry, and each one's own phase.
+      if (!e.units) faults.push(`${r.id}: a phase for each unit is for an entry with \`units\``);
+      else if (Object.keys(e.phase).length !== us.length || us.some((u) => e.phase[u] !== plan.phaseOf[u])) faults.push(`${r.id}: the phases ${JSON.stringify(e.phase)} are not each unit's own (${us.map((u) => `${u} ${plan.phaseOf[u]}`).join(", ")})`);
+    } else if (!us.every((u) => e.phase === plan.phaseOf[u]) && !kitPhases.includes(e.phase)) {
+      faults.push(e.units ? `${r.id}: the phase ${e.phase} is not the phase that builds every one of ${us.join(", ")} (${us.map((u) => `${u} ${plan.phaseOf[u]}`).join(", ")}) and no page of the kit states it for the row` : `${r.id}: the phase ${e.phase} is not the phase that builds ${e.unit} (${plan.phaseOf[e.unit]}) and no page of the kit states it for the row`);
+    }
     if (!e.says || !(r.source.includes(e.says) || r.when.includes(e.says))) faults.push(`${r.id}: "${e.says}" is not in the row's own words`);
-    if (!e.holds || !plan.units[e.unit].what.includes(e.holds)) faults.push(`${r.id}: "${e.holds}" is not in the words of the unit ${e.unit}`);
+    for (const u of us) if (!holdsWhere(e.holds, u, plan)) faults.push(`${r.id}: "${e.holds}" is not in a row of the kit's table for the unit ${u} (${KIT_TABLE}) and is not in the words of the unit ${u}`);
     if (!e.why) faults.push(`${r.id}: PROPOSED with no line of why`);
   }
   return faults;
 };
 
-export const planCell = (e) => {
+/** The plan's cell. `holds` is `planHolds` of the entry: with it the cell says where the entry's `holds` words stand. */
+export const planCell = (e, holds = null) => {
   if (!e) return "no entry";
   if (e.mark === "UNKNOWN") return `UNKNOWN. Thing: ${e.thing}. Unit: UNKNOWN. Phase: ${e.phase === "UNKNOWN" ? "UNKNOWN" : `${e.phase} (STATED by the kit, see the column before)`}. Missing: ${e.missing}`;
-  return `${e.mark}. Thing: ${e.thing}. Unit: ${e.unit}. Phase: ${e.phase}. Why: ${e.why}`;
+  const unit = e.units ? `Units: ${e.units.join(", ")}` : `Unit: ${e.unit}`;
+  const phase = e.phase !== null && typeof e.phase === "object" ? Object.entries(e.phase).map(([u, n]) => `${u} ${n}`).join(", ") : e.phase;
+  const one = (h) => (h.from === "kit" ? `${KIT_TABLE}:${h.line}${h.by ? `, by "the same" of line ${h.by}` : ""}` : h.from === "config" ? "config/showcase.json, not the kit's table" : "nowhere");
+  let where = "";
+  if (holds && holds.length) {
+    const same = holds.every((h) => one(h) === one(holds[0]));
+    const body = !e.units ? one(holds[0]) : same ? `every unit: ${one(holds[0])}` : holds.map((h) => `${h.unit}: ${one(h)}`).join("; ");
+    where = ` Holds "${e.holds}": ${holds.some((h) => h.from === "kit") ? "the kit's table" : "the unit's words"} (${body}).`;
+  }
+  return `${e.mark}. Thing: ${e.thing}. ${unit}. Phase: ${phase}.${where} Why: ${e.why}`;
 };
 
 export const readPlan = (root = ROOT) => {
   const units = JSON.parse(readFileSync(join(root, "config/showcase.json"), "utf8")).units;
   const order = readFileSync(join(root, "kit/08-BUILD-ORDER.md"), "utf8");
   const file = JSON.parse(readFileSync(join(root, PLAN), "utf8"));
-  return { entries: file.entries, units, phaseOf: phaseOfUnits(units, order) };
+  const table = kitTable(readFileSync(join(root, KIT_TABLE), "utf8"));
+  if (!table.length) throw new Error(`The table "Part or group | Unit | Method section" is not found in ${KIT_TABLE}: the kit's words for the units cannot be read.`);
+  return { entries: file.entries, units, phaseOf: phaseOfUnits(units, order), kitWords: kitWordsOf(table) };
 };
 
 /**
@@ -287,12 +373,15 @@ export const playedText = (t) => {
   if (t.planned) {
     const es = unplayed.map((r) => r.plan).filter(Boolean);
     const by = (f) => es.filter(f).length;
-    o.push(`THE PLAN, in a column of its own (the lead's ruling B206): \`${PLAN}\` holds an entry for each row nothing plays today: the thing that makes the sound (the row's own source), the unit of config/showcase.json's seven that builds that thing, and the phase in which kit/08-BUILD-ORDER.md builds that unit. This tool reads the file and checks it (a row is played today or has an entry, never both; a unit is one of the seven; the phase is the unit's own, or one the kit states for the row; the words quoted are in the row and in the unit). A PROPOSED entry is a proposal of the sound engine's fifth owner from the row's own words: nobody has ruled it, and it is not "plays today". The lead rules each. An UNKNOWN entry says what is missing.`, "");
-    o.push(`Plan entries: ${es.length}. PROPOSED: ${by((e) => e.mark === "PROPOSED")} (${[...new Set(es.filter((e) => e.mark === "PROPOSED").map((e) => e.unit))].sort().map((u) => `${u} ${by((e) => e.mark === "PROPOSED" && e.unit === u)}`).join(", ")}). UNKNOWN unit: ${by((e) => e.mark === "UNKNOWN")}, of them ${by((e) => e.mark === "UNKNOWN" && e.phase !== "UNKNOWN")} with a phase the kit states. Faults of the plan: ${t.faults.length}.`, "");
+    const key = (e) => (e.units ? e.units.join(" and ") : e.unit);
+    const proposed = es.filter((e) => e.mark === "PROPOSED");
+    const kitHeld = proposed.filter((e) => unitsOf(e).every((u) => t.rows.find((r) => r.plan === e)?.planHolds?.find((h) => h.unit === u)?.from === "kit")).length;
+    o.push(`THE PLAN, in a column of its own (the lead's rulings B206 and B215): \`${PLAN}\` holds an entry for each row nothing plays today: the thing that makes the sound (the row's own source), the unit of config/showcase.json's seven that builds that thing, and the phase in which kit/08-BUILD-ORDER.md builds that unit. Where the row's thing is "the man", an entry names more than one unit (\`units\`): the men whose units build it. This tool reads the file and checks it (a row is played today or has an entry, never both; a unit is one of the seven; the phase is the unit's own, or one the kit states for the row; the words quoted from the row are in the row; the words quoted for the unit, \`holds\`, are in a row of the kit's own table for that unit, \`${KIT_TABLE}\`, "Part or group / Unit / Method section", or, second, in the unit's words in config/showcase.json, and the cell says which). A PROPOSED entry is a proposal of the sound engine's owners (the fifth; the sixth after B215) from the row's own words: nobody has ruled it, and it is not "plays today". The lead rules each. An UNKNOWN entry says what is missing.`, "");
+    o.push(`Plan entries: ${es.length}. PROPOSED: ${proposed.length} (${[...new Set(proposed.map(key))].sort().map((u) => `${u} ${by((e) => e.mark === "PROPOSED" && key(e) === u)}`).join(", ")}); of them ${kitHeld} with their words in the kit's table and ${proposed.length - kitHeld} with them in config/showcase.json only. UNKNOWN unit: ${by((e) => e.mark === "UNKNOWN")}, of them ${by((e) => e.mark === "UNKNOWN" && e.phase !== "UNKNOWN")} with a phase the kit states. Faults of the plan: ${t.faults.length}.`, "");
   }
   o.push(`| sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it |${t.planned ? " the plan (PROPOSED or UNKNOWN; never \"plays today\") |" : ""}`, `|---|---|---|---|---|---|---|${t.planned ? "---|" : ""}`);
   for (const r of t.rows)
-    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} | ${r.plays.length ? "" : cell(statedText(r.stated))} |${t.planned ? ` ${r.plays.length ? "" : cell(planCell(r.plan))} |` : ""}`);
+    o.push(`| ${r.id} | ${r.group} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.will ?? "plays today"} | ${r.named.length ? r.named.map((p) => `${p.file}:${p.line}`).join("; ") : "none"} | ${cell(r.source)}; ${cell(r.when)} | ${r.plays.length ? "" : cell(statedText(r.stated))} |${t.planned ? ` ${r.plays.length ? "" : cell(planCell(r.plan, r.planHolds))} |` : ""}`);
   o.push("", "## The rows that say UNKNOWN", "", t.unknown.length ? t.unknown.join(", ") : "none", "");
   o.push("## The UNKNOWN rows with a phase stated by the kit", "");
   for (const r of withPhase) o.push(`- ${r.id}: ${r.stated.phases.map((p) => `Phase ${p.n}`).join(", ")}`);

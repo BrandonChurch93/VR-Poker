@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 // @ts-expect-error a plain script of node, with no types of its own
-import { gameRows, phaseOfUnits, planFaults, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText } from "../src/sound/testing/played.mjs";
+import { gameRows, holdsWhere, KIT_TABLE, kitTable, kitWordsOf, phaseOfUnits, planCell, planFaults, planHolds, playedTable, playedText, readPapers, readPlan, readTree, ROADS, statedOf, statedText, unitsOf } from "../src/sound/testing/played.mjs";
 
 const own = (soundsRaw as { sounds: { id: string; group: string }[] }).sounds.filter((r) => r.group !== "shop");
 const file = readFileSync("src/sound/PLAYED.md", "utf8");
@@ -171,7 +171,13 @@ describe("the tool, on a made-up tree", () => {
     expect(plan.phaseOf).toEqual({ sal: 3, room: 4, table: 4, hands: 4, vince: 4, donnie: 4, shop: 6 });
     for (const e of plan.entries) {
       expect(["PROPOSED", "UNKNOWN"], e.id).toContain(e.mark);
-      expect([...Object.keys(plan.units), "UNKNOWN"], e.id).toContain(e.unit);
+      // B215: an entry names one unit (`unit`) or, for "the man", two or more (`units`). Every name is still one of the seven or the word UNKNOWN.
+      for (const u of unitsOf(e)) expect([...Object.keys(plan.units), "UNKNOWN"], e.id).toContain(u);
+      if (e.units !== undefined) {
+        expect(e.unit, e.id).toBeUndefined();
+        expect(e.units.length, e.id).toBeGreaterThan(1);
+        for (const u of e.units) expect(Object.keys(plan.units), e.id).toContain(u);
+      }
     }
     // The file on disk is what the tool writes with the plan, and no plan entry is printed as "plays today".
     expect(playedText(t)).toBe(file);
@@ -201,6 +207,132 @@ describe("the tool, on a made-up tree", () => {
     expect(faults([{ id: first.id, thing: first.thing, mark: "UNKNOWN", unit: "UNKNOWN", phase: "UNKNOWN" }, ...good.slice(1)]).join("\n")).toContain("does not say what is missing");
     expect(faults([{ id: first.id, thing: first.thing, mark: "UNKNOWN", unit: "UNKNOWN", phase: 6, missing: "which man" }, ...good.slice(1)]).join("\n")).toContain("is stated for it by no page of the kit");
     expect(faults([{ ...first, mark: "RULED" }, ...good.slice(1)]).join("\n")).toContain('the mark "RULED" is not one of PROPOSED, UNKNOWN');
+  });
+
+  // B215: the kit's own table of parts, the words that may stand in it, and more than one unit for "the man".
+  const kitText = [
+    "Words before the table.",
+    "",
+    "| Part or group | Unit | Method section |",
+    "| --- | --- | --- |",
+    "| The lamp's light, the smoke | `sal`, then `room` | The room |",
+    "| Sal: body, head, cigar, every action | `sal` | The three men |",
+    "| Vince and Donnie, the same | `vince`, `donnie` | The three men |",
+    "| Table, felt, chairs | `table` | The table |",
+    "| The rules of the game | none (code) | The game |",
+    "| Every sound and voice file, the mix | none (sound) | Sound |",
+    "",
+    "| Another table | Unit | x |",
+    "| Piano | `table` | x |",
+  ].join("\n");
+  const kitUnits = {
+    sal: { lookSample: true, what: "Sal: cigar, clothes, acting" },
+    room: { lookSample: false, what: "walls, floor" },
+    table: { lookSample: false, what: "felt, cards" },
+    vince: { lookSample: false, what: "Vince: toothpick, clothes, acting" },
+    donnie: { lookSample: false, what: "Donnie: mustache, clothes, acting" },
+    shop: { lookSample: false, what: "the buy menu" },
+  };
+  const kitPhaseOf = { sal: 3, room: 4, table: 4, vince: 4, donnie: 4, shop: 6 };
+
+  it("B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; \"the same\" takes the row above with it", () => {
+    const table = kitTable(kitText);
+    expect(table.map((r: { line: number }) => r.line)).toEqual([5, 6, 7, 8, 9, 10]); // the table ends at the first line that is not a row
+    expect(table[0]).toEqual({ words: "The lamp's light, the smoke", units: ["sal", "room"], line: 5 });
+    expect(table[4].units).toEqual([]); // "none (code)" names no unit
+    expect(table[5].units).toEqual([]); // "none (sound)": no unit builds a sound
+    const words = kitWordsOf(table);
+    expect(Object.keys(words).sort()).toEqual(["donnie", "room", "sal", "table", "vince"]);
+    expect(words.sal).toEqual([{ words: "The lamp's light, the smoke", line: 5, by: null }, { words: "Sal: body, head, cigar, every action", line: 6, by: null }]);
+    expect(words.vince).toEqual([{ words: "Vince and Donnie, the same", line: 7, by: null }, { words: "Sal: body, head, cigar, every action", line: 6, by: 7 }]);
+    expect(words.donnie).toEqual(words.vince);
+    expect(words.table).toEqual([{ words: "Table, felt, chairs", line: 8, by: null }]); // "Piano" is a row of another table
+    expect(kitTable("no table here")).toEqual([]);
+    // The kit itself: the seven are all named by the table, and the lines are the lines of the file.
+    const plan = readPlan();
+    const lines = readFileSync(KIT_TABLE, "utf8").split("\n");
+    expect(Object.keys(plan.kitWords).sort()).toEqual(Object.keys(plan.units).sort());
+    for (const [unit, rowsOf] of Object.entries(plan.kitWords as Record<string, { words: string; line: number; by: number | null }[]>))
+      for (const w of rowsOf) {
+        expect(lines[w.line - 1], `${unit} at ${w.line}`).toContain(`| ${w.words} |`);
+        expect(lines[(w.by ?? w.line) - 1], `${unit} at ${w.by ?? w.line}`).toContain(`\`${unit}\``);
+        if (w.by) expect(lines[w.by - 1]).toContain("the same");
+      }
+    expect(plan.kitWords.table.map((w: { words: string }) => w.words)).toContain("Table, felt, rail, chairs, the two side spots");
+    expect(plan.kitWords.vince.some((w: { words: string; by: number | null }) => w.by && w.words.startsWith("Sal: body, head"))).toBe(true);
+  });
+
+  it("B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault", () => {
+    const plan = { entries: [], units: kitUnits, phaseOf: kitPhaseOf, kitWords: kitWordsOf(kitTable(kitText)) };
+    expect(holdsWhere("chairs", "table", plan)).toEqual({ unit: "table", from: "kit", line: 8, by: null });
+    expect(holdsWhere("table, felt", "table", plan)).toMatchObject({ from: "kit", line: 8 }); // a cell's first word has a capital
+    expect(holdsWhere("felt", "table", plan)).toMatchObject({ from: "kit" }); // in both: the kit's first
+    expect(holdsWhere("cards", "table", plan)).toEqual({ unit: "table", from: "config" });
+    expect(holdsWhere("Cards", "table", plan)).toBeNull(); // the config's words are read as they are
+    expect(holdsWhere("every action", "vince", plan)).toEqual({ unit: "vince", from: "kit", line: 6, by: 7 });
+    expect(holdsWhere("toothpick", "vince", plan)).toEqual({ unit: "vince", from: "config" });
+    expect(holdsWhere("chairs", "room", plan)).toBeNull(); // the words of another unit's row do not count
+    expect(holdsWhere("piano", "table", plan)).toBeNull();
+    expect(holdsWhere("", "table", plan)).toBeNull();
+    const table = playedTable(rows, files).rows;
+    const unplayed = table.filter((r: { plays: unknown[] }) => !r.plays.length);
+    const entry = (holds: string) => unplayed.map((r: { id: string; source: string }) => ({ id: r.id, thing: r.source, mark: "PROPOSED", unit: "table", phase: 4, says: r.source, holds, why: "made up" }));
+    const faults = (entries: unknown[]) => planFaults(table, { ...plan, entries });
+    expect(faults(entry("chairs"))).toEqual([]);
+    expect(faults(entry("cards"))).toEqual([]);
+    const bad = faults(entry("piano")).join("\n");
+    expect(bad).toContain(`"piano" is not in a row of the kit's table for the unit table (${KIT_TABLE}) and is not in the words of the unit table`);
+    // Without the kit's table the config's words alone decide, as before B215.
+    expect(planFaults(table, { entries: entry("chairs"), units: kitUnits, phaseOf: kitPhaseOf }).join("\n")).toContain("is not in the words of the unit table");
+    // The cell names the place.
+    const e = entry("chairs")[0];
+    expect(planCell(e, planHolds(e, plan))).toContain(`Unit: table. Phase: 4. Holds "chairs": the kit's table (${KIT_TABLE}:8). Why: made up`);
+    const c = entry("cards")[0];
+    expect(planCell(c, planHolds(c, plan))).toContain(`Holds "cards": the unit's words (config/showcase.json, not the kit's table).`);
+    const v = { ...e, unit: "vince", holds: "every action" };
+    expect(planCell(v, planHolds(v, plan))).toContain(`Holds "every action": the kit's table (${KIT_TABLE}:6, by "the same" of line 7).`);
+    expect(planCell(e)).toBe("PROPOSED. Thing: s. Unit: table. Phase: 4. Why: made up"); // with no places handed in, the cell is as it was
+    expect(planHolds({ id: "x", mark: "UNKNOWN", unit: "UNKNOWN" }, plan)).toBeNull();
+  });
+
+  it("B215 (c): an entry may name two or more units where the row's thing is \"the man\", each one of the seven, with a phase for each or the one the kit states", () => {
+    const plan = { entries: [], units: kitUnits, phaseOf: kitPhaseOf, kitWords: kitWordsOf(kitTable(kitText)) };
+    const men = rows.map((r) => ({ ...r, source: "the man's hand" }));
+    const table = playedTable(men, files).rows;
+    const unplayed = table.filter((r: { plays: unknown[] }) => !r.plays.length);
+    const first = { id: unplayed[0].id, thing: "the man's hand", mark: "PROPOSED", units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 }, says: "the man's hand", holds: "every action", why: "made up" };
+    const rest = unplayed.slice(1).map((r: { id: string; source: string }) => ({ id: r.id, thing: r.source, mark: "PROPOSED", unit: "table", phase: 4, says: r.source, holds: "felt", why: "made up" }));
+    const stated = new Map([[first.id, { kit: [], script: [], phases: [{ n: 6, title: "The buy menu and hands on the men", why: [] }] }]]);
+    const faults = (e: unknown, st: unknown = null) => planFaults(table, { ...plan, entries: [e, ...rest] }, st).join("\n");
+    expect(faults(first)).toBe("");
+    expect(faults({ ...first, units: ["vince", "donnie"], phase: 4 })).toBe(""); // one number, when it is the phase of every unit
+    expect(faults({ ...first, phase: 6 }, stated)).toBe(""); // the phase the kit states for the row
+    expect(faults({ ...first, phase: 6 })).toContain("the phase 6 is not the phase that builds every one of sal, vince, donnie (sal 3, vince 4, donnie 4) and no page of the kit states it for the row");
+    expect(faults({ ...first, phase: 4 })).toContain("is not the phase that builds every one of sal, vince, donnie");
+    expect(faults({ ...first, phase: { sal: 3, vince: 4 } })).toContain("are not each unit's own");
+    expect(faults({ ...first, phase: { sal: 4, vince: 4, donnie: 4 } })).toContain("are not each unit's own (sal 3, vince 4, donnie 4)");
+    expect(faults({ ...first, units: ["sal", "piano"], phase: 3 })).toContain(`${first.id}: the unit "piano" is not one of the seven`);
+    expect(faults({ ...first, units: ["sal"], phase: 3 })).toContain("`units` is a list of two or more different units");
+    expect(faults({ ...first, units: ["sal", "sal"], phase: 3 })).toContain("`units` is a list of two or more different units");
+    expect(faults({ ...first, units: "sal", phase: 3 })).toContain("`units` is a list of two or more different units");
+    expect(faults({ ...first, unit: "sal" })).toContain("names both `unit` and `units`");
+    // The words must stand for every unit named: "cigar" is in Sal's words and, by "the same", in Vince's; the room has neither.
+    expect(faults({ ...first, holds: "cigar" })).toBe("");
+    expect(faults({ ...first, units: ["sal", "room"], phase: { sal: 3, room: 4 }, holds: "cigar" })).toContain(`"cigar" is not in a row of the kit's table for the unit room`);
+    expect(faults({ ...first, says: "words of another row" })).toContain("is not in the row's own words");
+    expect(faults({ ...first, why: "" })).toContain("PROPOSED with no line of why");
+    expect(faults({ ...first, mark: "UNKNOWN", missing: "which man" })).toContain("marked UNKNOWN and names units");
+    expect(faults({ ...first, mark: "RULED" })).toContain('the mark "RULED" is not one of PROPOSED, UNKNOWN');
+    // An entry with one unit takes no list of phases; and a thing that is not "the man" takes no list of units.
+    expect(planFaults(table, { ...plan, entries: [first, { ...rest[0], phase: { table: 4 } }, ...rest.slice(1)] }).join("\n")).toContain("a phase for each unit is for an entry with `units`");
+    const plain = playedTable(rows, files).rows; // the thing of each row is "s"
+    expect(planFaults(plain, { ...plan, entries: [{ ...first, thing: "s", says: "s" }, ...rest.map((e: { thing: string }) => ({ ...e, thing: "s", says: "s" }))] }).join("\n")).toContain('names `units` and its thing "s" is not "the man"');
+    // The cell prints every unit and every phase.
+    expect(planCell(first, planHolds(first, plan))).toBe(`PROPOSED. Thing: the man's hand. Units: sal, vince, donnie. Phase: sal 3, vince 4, donnie 4. Holds "every action": the kit's table (sal: ${KIT_TABLE}:6; vince: ${KIT_TABLE}:6, by "the same" of line 7; donnie: ${KIT_TABLE}:6, by "the same" of line 7). Why: made up`);
+    const two = { ...first, units: ["vince", "donnie"], phase: 6 };
+    expect(planCell(two, planHolds(two, plan))).toBe(`PROPOSED. Thing: the man's hand. Units: vince, donnie. Phase: 6. Holds "every action": the kit's table (every unit: ${KIT_TABLE}:6, by "the same" of line 7). Why: made up`);
+    expect(unitsOf(first)).toEqual(["sal", "vince", "donnie"]);
+    expect(unitsOf(rest[0])).toEqual(["table"]);
   });
 
   it("B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was", () => {
