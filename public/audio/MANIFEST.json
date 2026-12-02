@@ -723,6 +723,126 @@
      "peakDb": -15.3
     }
    }
+  },
+  {
+   "id": "cards.flip.1",
+   "row": "cards.flip",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.flip.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 1,
+   "cut": {
+    "start": 0,
+    "end": 0.19
+   },
+   "sounding": {
+    "start": 0,
+    "end": 0.16
+   },
+   "seconds": 0.19,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.flip.1.ogg",
+     "bytes": 3680,
+     "sha256": "251bffbe0889b224",
+     "seconds": 0.19,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -43.5
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.flip.1.mp3",
+     "bytes": 5780,
+     "sha256": "7fcae0654214a2f6",
+     "seconds": 0.19,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -43.3
+    }
+   }
+  },
+  {
+   "id": "cards.flip.2",
+   "row": "cards.flip",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.flip.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 2,
+   "cut": {
+    "start": 0.94,
+    "end": 3.4
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 2.43
+   },
+   "seconds": 2.46,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.flip.2.ogg",
+     "bytes": 50913,
+     "sha256": "4badb327e1481f0c",
+     "seconds": 2.46,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -13.8
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.flip.2.mp3",
+     "bytes": 60500,
+     "sha256": "cc2c11256d9cfb00",
+     "seconds": 2.46,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -14
+    }
+   }
+  },
+  {
+   "id": "cards.flip.3",
+   "row": "cards.flip",
+   "kind": "perf",
+   "group": "cards",
+   "take": 1,
+   "source": "audio/sfx/source/cards.flip.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "piece": 3,
+   "cut": {
+    "start": 4.54,
+    "end": 5
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.46
+   },
+   "seconds": 0.46,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/cards.flip.3.ogg",
+     "bytes": 7758,
+     "sha256": "0d8ba89acc53b8e8",
+     "seconds": 0.46,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -35.4
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/cards.flip.3.mp3",
+     "bytes": 12692,
+     "sha256": "381a51b98e3b2ed6",
+     "seconds": 0.46,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -35.4
+    }
+   }
   }
  ],
  "voice": [
