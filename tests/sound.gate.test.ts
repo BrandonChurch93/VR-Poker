@@ -53,7 +53,9 @@ const ledger = (() => {
   const total = cols.indexOf("running_total");
   const id = cols.indexOf("row_id");
   const kind = cols.indexOf("kind");
-  return { count: rows.length, charged: rows.reduce((a, r) => a + (Number(r[charged]) || 0), 0), last: Number(rows[rows.length - 1][total]), cols, width: rows.every((r) => r.length === cols.length), soundIds: new Set(rows.filter((r) => r[kind] === "sound").map((r) => r[id])) };
+  const note = cols.indexOf("note");
+  const notes = rows.filter((r) => r[kind] === "sound" && Number(r[charged]) > 0).map((r) => ({ id: r[id], note: r[note] }));
+  return { notes, count: rows.length, charged: rows.reduce((a, r) => a + (Number(r[charged]) || 0), 0), last: Number(rows[rows.length - 1][total]), cols, width: rows.every((r) => r.length === cols.length), soundIds: new Set(rows.filter((r) => r[kind] === "sound").map((r) => r[id])) };
 })();
 
 let run = { code: -1 as number | null, out: "", err: "" };
@@ -117,10 +119,17 @@ describe("the Phase 5 gate's table, counted again", () => {
     const head = run.out.match(/group `shop`\): (\d+) rows of (\d+), (\d+) calls .*?, ([\d.]+) s\./);
     expect(head, "the line of the buy menu's sounds").toBeTruthy();
     expect(Number(head![2])).toBe(shop.length);
-    // No shop sound is bought (the ledger names none), so every row waits with every call of it.
-    const bought = shop.filter((s) => ledger.soundIds.has(s.id));
-    expect(Number(head![1])).toBe(shop.length - bought.length);
-    if (bought.length === 0) expect(Number(head![3])).toBe(shop.reduce((a, s) => a + (s.kind === "perf" && s.keep > 1 ? s.keep : s.takes), 0));
+    // A call of a row is through when the ledger holds a paid row for that take or piece whose note ends on
+    // "checks passed" (the last word on its checks). A row waits while one of its calls is not through: a row of
+    // two pieces with one bought still waits, with one call. Counted here from the ledger's notes, by this file.
+    const calls = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? s.keep : s.takes);
+    const label = (s: (typeof shop)[number]) => (s.kind === "perf" && s.keep > 1 ? "piece" : "take");
+    const passed = (n: string) => n.lastIndexOf("checks passed") > n.lastIndexOf("check not passed");
+    const through = (s: (typeof shop)[number]) => Array.from({ length: calls(s) }, (_, i) => i + 1).filter((n) => ledger.notes.some((r) => r.id === s.id && new RegExp(`\\b${label(s)} ${n} of\\b`).test(r.note) && passed(r.note))).length;
+    const waits = shop.filter((s) => through(s) < calls(s));
+    expect(Number(head![1])).toBe(waits.length);
+    expect(Number(head![3])).toBe(waits.reduce((a, s) => a + calls(s) - through(s), 0));
+    if (ledger.notes.every((r) => !shop.some((s) => s.id === r.id))) expect(Number(head![3])).toBe(shop.reduce((a, s) => a + calls(s), 0));
 
     // The per-row table adds up to the two lines above it.
     const start = run.out.indexOf("| Row | Kind | Calls |");
