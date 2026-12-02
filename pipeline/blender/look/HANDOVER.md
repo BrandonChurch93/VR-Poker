@@ -1,3 +1,285 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_eight
+
+FIRST LINE: THE FRINGE AND STEP 6 FOR THREE SHAPES ARE PUSHED (1755c4ee). No head is called passed. The game
+stays on the head of 5700592e.
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 12:54 PM to
+about 2:40 PM. The hand-overs of head_builder_seven, six, five and four are kept whole below this one. Every
+number is marked MEASURED (a command printed it), STATED (set by hand, read by eye or taken from a message)
+or UNKNOWN. Nothing here says a face is good or finished: the lead gives the sheets to fresh reviewers. No
+mouth shape is proven by a talking clip. The stills named here are Blender stills made by `pose_stills.py`
+or by the one command, not the game's frames.
+
+## Where it stands, in ten lines
+
+1. The head as pushed (the one command on 1755c4ee, MEASURED): film sha256
+   14d06cf9b8890fc9fa273553fc1dffd089a9fa182ff1b978b0742b68c21d304f, 17,777 points, 68 names; rough sha256
+   bee4e7039e32b69ed98950780ee7676704fd6d21add44d1c980df56d9a4f9a25, 7,899 points, 53 names. Names, their
+   order, the node extras, `_PART`, the paths and the one command are unchanged. The quick build gives the
+   same bytes.
+2. The tip before me (7f9ce8bc) built to the two sha256 the seventh wrote (MEASURED).
+3. The fringe (B169, B226): mended in shape and paint, pushed (4ceb752e, merge e6aa005a). It is a `patch`
+   relief with an outline, wavy edges and strokes. The lead shows the sheets to fresh reviewers. See "The
+   fringe".
+4. Step 6, the teeth for a shape alone: a new step, pushed for viseme_aa, viseme_FF and mouthLeft (2ce88fd7,
+   merge 1755c4ee). By ruling B245 jawOpen is OFF the list. See "Step 6".
+5. NOT MET (kit/14, section 9, every shape alone): 802 points in 39 rows. mouthRollLower 208 / 12.22 mm,
+   mouthRollUpper 98 / 7.06, jawOpen 56 / 6.69, mouthLeft 25 / 4.07. The teeth cannot mend the two rolls.
+6. The end seen (step 4 of my order): not tried. `end_seen.py` reads as before (film 38.2 mm2 at rest to
+   52.8 at frame 68).
+7. Step 5 (the lips at 068 and 170): not started; the lead has the proposal's numbers and said "not now".
+8. The laugh, the smile and the brows (the manager's words of 1:26 PM): MEASURED and PROPOSED, nothing built.
+   See "The laugh, the smile, the brows".
+9. The rough head's count went 7,902 to 7,899 with the fringe; the lead was told before the push. The cause
+   is found: see "The rough head's count".
+10. The scene's owner was told of both head files that changed (1:17 PM: e6aa005a; 1:44 PM: 1755c4ee).
+
+## What is pushed (all on `agent/blender-look`)
+
+| Commit | What |
+| --- | --- |
+| 4ceb752e | The fringe: `sculpt.py` (relief kind `patch`, `strokes`), `build_head.py` (the lift and the hair's paint use the strokes), `sal.json` (the `fringe` relief), `labelled_sheet.py` (new), README lines |
+| e6aa005a | Merge of main 5e51829b |
+| 2ce88fd7 | Step 6: `build_head.py` `teeth_clear_of_the_lip_by_shape`; `sal.json` `teethClearOfLipByShape`; a README line |
+| 1755c4ee | Merge of main 5786a043 |
+| (this commit) | This hand-over |
+
+Before every push: the approved folder clean, fetch, merge of origin/main as a command of its own with both
+`-m` lines, `npx tsc --noEmit` exit 0, the gate (3 files, 14 tests), `npm run faces -- check` with no FAIL
+(all MEASURED).
+
+## What is NOT pushed and not done
+
+- jawOpen in step 6: built and measured, taken off by ruling B245 (numbers in "Step 6").
+- The two rolls, and the 25 points left in mouthLeft: not met.
+- The end seen, step 5, the slit at rest, the hook at the nose's wing: not touched.
+- The brows: measured, a trial with `heightM` 0 on a crop, a proposal. Nothing of it is in `sal.json`.
+- The laugh and the smile: a proposal of weights. Nothing of it is in `sal.json` or the config.
+
+## The fringe (4ceb752e), all MEASURED unless marked
+
+What it is now: `sal.json`, relief `fringe`, kind `patch`: an `outline` of [y, z] points (front edge, top,
+bottom), `fadeM` 0.008, `edgeWaves` (3 mm tall; 21 mm long along z, 27 mm along y), the x cut 0.082 to 0.076
+only at z 0.012 to 0.004, `heightM` 0.008, and `strokes` (30 degrees, 16 mm long, depth share 0.45, light
+share 0.4, bend 4 mm in 70 mm) in the lift and in the hair's paint.
+
+Against the tip before me (7f9ce8bc), the worse first:
+- Stretch p99: browOuterUpRight 1.600 to 1.604, browInnerUp 1.469 to 1.470.
+- The rough head: 7,902 to 7,899 points. Its `cigar_hold.py` table moved in 25 rows (rest: in the flesh 14
+  to 15, rays 9 to 10; jawOpen 1 rays 9 to 10, 28.74 to 28.77 mm; frame 131 ring deepest 8.00 to 15.62 mm).
+  The film table is the same text.
+- 1,233 point moves differ in 39 shapes (most 0.469 mm, cheekSquintRight). Cause in part: the old band lay on
+  132 hidden skin points inside the eye sockets; the eyes' clearance now moves 618 points, not 661.
+- SEEN from the player's eye: the outline is stepped (the mesh at the temple is 4 to 5 mm).
+- The gains: film 3,053 positions (most 7.98 mm) and 3,036 colours differ; `_PART` 0; node extras equal;
+  through 881 in 41 rows, the same; stretch median 1.708 to 1.698; jawForward 1.575 to 1.511; mouthStretchLeft
+  2.612 to 2.594; jawOpen 3.375, viseme_aa 2.858, sal_cigarClench 2.129 the same; the mix jawOpen with
+  mouthClose 2.028 to 2.002. `held_end.py`, `cigar_inside.py`, `end_seen.py`: the same text.
+- Trials (work files, gone): A the outline alone; C the wavy edges with a lift of 8 mm and the x cut at the
+  ear only, no strokes; D strokes in the lift only (barely seen); E strokes in the lift and the paint (seen
+  as stripes): E is pushed. If reviewers name the stripes, C is the same relief with `strokes` taken out.
+
+## The rough head's count (the cause)
+
+`reduce()` in `build_head.py` uses Blender's collapse at a ratio of faces; the count is capped, not fixed. A
+change of the film head's shape changes which edges fall. MEASURED: distinct places 7,508 to 7,506; skin
+triangles 11,727 to 11,800; four trials gave 7,900, 7,897, 7,899, 7,899. Step 6 does not change it (it runs
+before `reduce` and moves no rest position): 7,899.
+
+## Step 6: the teeth give way in a shape alone (2ce88fd7)
+
+What it is: `teeth_clear_of_the_lip_by_shape(H, label)` in `build_head.py`, run after
+`teeth_clear_of_the_lip` on the film head and, for the rough head, before `reduce`. Numbers in `sal.json`,
+`teethClearOfLipByShape`: `shapes` [viseme_aa, viseme_FF, mouthLeft], `parts` [teeth_upper, teeth_lower],
+`ways` [back, in], `gapM` 0.0002, `mostM` 0.003. With a named shape at 1, a tooth (one island of the teeth's
+mesh) with a point in the flesh, by the pass-through table's own ray rule, is tried WHOLE, 0.1 mm at a time,
+straight back or toward the middle of the mouth, until no point of it counts and the points that counted are
+0.2 mm clear. The shortest way is added to that shape's own moves of that tooth. A tooth that needs more than
+3 mm is left where it was. No skin and no rest position is moved. The record's
+`teeth_cleared_of_the_lip_by_shape` says what was done.
+
+As pushed, against e6aa005a (MEASURED):
+- WORSE: no number of the reads, the stretch table or the pass-through table. NEW and not a gain by itself:
+  8 teeth move in each of the three shapes, each by its own amount (most 2.6 mm viseme_aa, 1.9 viseme_FF,
+  2.7 mouthLeft), so neighbours can step; 480 point moves differ, film and rough alike. The side look (it
+  holds mouthLeft 0.3) differs in 27 pixels of 268,800 on its still; rest, laugh, scowl in 0.
+- Gains: through 881 points in 41 rows to 802 in 39; viseme_aa 37 / 2.15 mm to 0; viseme_FF 15 / 1.38 to 0;
+  mouthLeft 52 / 4.07 to 25 / 4.07. `held_end.py`, upper teeth points in the held end (the ride with the
+  lower lip): viseme_aa 1: 4 / 2.43 mm to 2 / 0.91; frame 131: 2 / 0.69 to 0; frame 178: 2 / 1.23 to 0.
+  `cigar_hold.py` (film and rough), `cigar_inside.py`, `end_seen.py`: the same text. Stretch p99: 0 of 67
+  rows moved. Rest positions, colours, `_PART`, node extras, names, counts: the same.
+- SEEN on the teeth sheet (player's eye, before over after): no difference found by eye in viseme_aa and
+  mouthLeft; in viseme_FF the upper row is seen in both.
+
+One shape added at a time (the first variant: each tooth moved by the most any cleared point needs, back
+only; MEASURED, through sum after each): viseme_aa 846 (aa 2 / 0.02 left); viseme_FF 831; jawOpen 784
+(jawOpen 9 / 6.69); mouthLeft 748 (16 / 4.07); mouthRollUpper 729 (79 / 6.71; 5 teeth moved, 78 points not
+cleared); mouthRollLower 708 (187 / 12.22; 4 teeth moved, 163 not cleared). Stretch moved in no row at any
+step. That variant left teeth moved 3 mm and still in the flesh, so it was dropped for the whole-tooth rule.
+
+The whole-tooth rule with all six shapes (not pushed): through 761 in 39 rows; jawOpen 56 / 6.69 to 15 /
+2.81 (9 teeth: 6 back, 3 inward, most 3.0 mm); the two rolls: no tooth moved. WORSE with jawOpen in:
+`cigar_hold.py` at jawOpen 1, film and rough, the upper teeth's "least clear mm" from the cigar 3.64 to 9.08
+(the nearest upper tooth stands further from the cigar; B142 has the row ending at the cigar). SEEN: from
+the player's eye no upper tooth is seen at jawOpen 1 before or after. RULING B245 (1:36 PM): jawOpen off.
+
+Why the rolls are not met (MEASURED on the builder's dump, straight back to the mouth's inner wall):
+mouthRollUpper, upper teeth: median 5.8 mm, most 11.8. mouthRollLower: lower teeth median 8.5, most 15.2;
+upper teeth median 12.0, most 19.1; tongue median 6.2, most 7.2. My reading (STATED): the teeth cannot mend
+the rolls; the lip's own roll would have to stop at the teeth. That moves skin, so the stretch table and the
+faces' check must be read after it. Not started.
+
+The points left in jawOpen and mouthLeft are the outer points of the rearmost upper teeth (x about 44 to 47
+mm) against the cheek: straight back they need 6 to 140 mm; inward within 3 mm clears some.
+
+## The laugh, the smile, the brows (measured and proposed; nothing built)
+
+The mixes today. Laugh (`sal.json`, presets, "open laugh"): sal_cigarClench 0.7, jawOpen 0.78,
+mouthSmileLeft 0.9, mouthSmileRight 0.65, cheekSquint 0.8 and 0.8, eyeWide 0.7 and 0.7, browInnerUp 1.0,
+browOuterUp 1.0 and 1.0, mouthUpperUpLeft 0.2, mouthUpperUpRight 0.1. Smile (`config/showcase.json`,
+faces.live.smileMix, not this folder's): mouthSmile 0.7 and 0.7, cheekSquint 0.4 and 0.4, added to the face
+of the moment; on the rest face that is on top of mouthFrown 0.4 and 0.4, mouthShrugLower 0.6, clench 1.
+
+The laugh against F1's copy. Read by eye on ruled crops, within about 2 pixels (STATED); E is the distance
+between the eyes' middles (188 px on the copy, 130 px on the still from the player's eye).
+
+| Read | F1's copy | built laugh | the proposal's still |
+| --- | --- | --- | --- |
+| brow's inner end, lowest point, against its outer end | 0.06 E higher | 0.16 E lower | as built |
+| brow's thickness at the inner end | 0.14 E | 0.31 E | as built |
+| mouth's corner against the mouth's middle | 0.08 E higher | 0.02 E higher | 0.068 E higher |
+| eye's opening, tall | 0.106 E | 0.115 E | 0.09 E |
+| upper row seen, wide by tall | 0.73 by 0.10 E | 0.54 by 0.043 E | 0.81 by 0.09 E |
+| mouth's opening at the middle, tall | 0.27 E | 0.31 E | 0.24 E |
+
+The proposal's weights (stills only, from the pushed head's own shapes):
+- Laugh: jawOpen 0.55; mouthSmile 1.0 and 1.0; mouthUpperUp 0.6 and 0.6; cheekSquint 0.9 and 0.9; eyeWide
+  0.4 and 0.4; clench and brows as today. WORSE on its still, SEEN: a small dark dot at his right mouth
+  corner. Tried and dropped: cheekSquint 1.0 with eyeSquint 0.3 or 0.8 (the eyes shut to a line).
+- Smile: mouthSmile 1.0 and 1.0, cheekSquint 0.6, mouthUpperUp 0.3 and 0.3, with the rest face's frown and
+  shrug faded out while he smiles (the face player's or the config's, not this folder's). On its still: the
+  corner level with the middle, a strip of the upper row 0.02 E tall, the eye 0.07 E, the dark dot too.
+
+The brows. MEASURED on the mesh and the config at rest: eyes' middles 80.7 mm apart. The relief `brow` is a
+`line`: [x, z] (0.0155, 0.021), (0.029, 0.0265), (0.046, 0.0265), (0.061, 0.019), `halfWidth` 0.0065,
+`heightM` 0.0085, clay `hair`. So: inner end 24.8 mm inside the eye's middle (0.31 E; the copy 0.21 E,
+STATED), outer end 20.7 mm outside it (0.26 E; the copy 0.43 E), 13 mm thick (0.16 E; the copy 0.14 E), and
+it stands 8.5 mm off the skin. browInnerUp at 1 moves the skin there 18.5 mm (15.6 up).
+- A trial (not pushed, `sal.json` put back): `heightM` 0 and nothing else. SEEN on the crop from the
+  player's eye at rest: with 8.5 mm the brow is a thick block whose inner end hangs as a wedge with stepped
+  edges; with 0 it is a band about half as thick on the picture with no wedge; the stepped paint edge stays.
+- My naming of the dark band between the brows (the manager's M51; STATED, a reading): the brow's SHAPE.
+  The lift carries the dark paint down the ridge's wall, seen from above; a ridge 8.5 mm tall with inner ends
+  18 mm apart is what a light from above shades between. Whether the band at the light's height of 0.5 m is
+  that shade: UNKNOWN (not drawn with the game's light). The normal: UNKNOWN. The smudges at the eyes' outer
+  corners: none SEEN in the builder's light at rest; cause UNKNOWN.
+- Proposal (not built): `heightM` 0.0085 to about 0.002; `halfWidth` 0.0065 to about 0.0045; the line's
+  inner end from x 0.0155 to about 0.023 and its outer end from x 0.061 to about 0.072. It changes rest
+  positions and colours on the forehead and so the rough head's count may move by a few points (see above):
+  tell the lead the count before the push.
+
+## Head against shoulders: the roads from the head's side (the lead's question of 1:50 PM; no build)
+
+The numbers on the table (STATED by the lead and by the sixth's width read below): the scene's sheet 8,
+built 0.391 against P1's 0.471 (a factor of 1.205); the body's record by `shares.py`, built 0.3654 against
+P1's 0.5122 (a factor of 1.40). The two rules do not agree, so the factor is not settled.
+
+(a) The head made larger at its mount.
+- As a scale on the node `head` in the scene (the head's files untouched): the cigar and both eyeballs are
+  children of `head`, the shapes' moves and `rideM` are in the file's own axes, so all of it grows together.
+  Nothing of the head's tables moves: the cigar's hold, the eyes, the teeth, the hair, the faces' check (it
+  reads the file in the file's own metres), both point counts and both sha256 stay. No tool of mine runs
+  again. My minutes: 0. What does move is outside the file: the neck's cut grows by the same factor against
+  the collar (the body's to clear, B104, B186), the head's place over the collar, and the cigar's size in
+  the room (100 mm long and 15.6 mm in radius now).
+- As a scale inside the head's own file (one number in `sal.json`, applied at the end of the build to the
+  points, the shapes' moves, the cigar, the eyeballs and `rideM`): the point counts and names stay if it is
+  applied after `reduce` (before it: UNKNOWN). Every number read in millimetres moves by the factor: the
+  four reads' tables, the pass-through depths, the faces' check (its pass line holds the lips' opening and
+  the F and V distance in mm against 2aa71f1; the F and V distance would read worse by the factor), and any
+  mm number in the gate (which of them are absolute: UNKNOWN, not read). The stretch table is a ratio and
+  should stay. To run again: the one command, the four reads, the gate, the faces' check, `same_shape.py`,
+  the labelled sheets; and the lead, the scene and the body are told first (the head's box and the neck's
+  cut move). My minutes: about 40, if no test holds an absolute number; more if one does (a test is never
+  weakened).
+- My reading: the scale in the scene. It keeps every table of the head and the same bytes.
+
+(b) The head left as it is, the shoulders narrowed (the body's): the head's files need nothing, as long as
+the neck's cut and the head's place do not move. If the body's neck or collar is narrowed with the
+shoulders, the head's neck ring would stand wider than the collar: then tell this owner first.
+
+(c) Both by halves: from the head's side it is (a) by the scene's scale with a smaller factor (for the
+scene's pair about 1.10 on the head and 0.91 on the shoulders); the step at the neck's cut is half as large.
+
+The measure I would trust: WIDTHS ONLY, read the same way on F1, P1 and the built man: the widest row of the
+head's skin with the ears left out, over the widest row across the shoulder corners of the jacket, both on
+one picture from straight in front with the body upright. Why: a height needs the crown and the chin, and
+the sixth wrote that the rule did not find P1's chin (P1's head reads 1.2343 wide for its height, F1's head
+alone 0.844 and by `measure_face.py` 0.775, the built head 0.791: P1's height read is doubtful, STATED).
+Two cautions. First, the camera: the head stands nearer the player than the shoulders, so from 1.2 m the
+head reads wider than in a flat front view (10 cm nearer is about 9 per cent); read the built man both flat
+(orthographic) and from the player's eye and say which. Second, one rule for both teams: run `shares.py`
+(the body's rule, which gave 0.5122 and 0.3654) on the scene's picture too, or the scene's rule on the
+body's, before any scale is chosen.
+
+## What failed or was dropped (do not try again as it was)
+
+- Fringe trial D: strokes in the lift only. Barely seen.
+- Step 6, each tooth moved by the most any cleared point needs: teeth moved 3 mm and still in the flesh.
+- Step 6 on the two rolls within 3 mm: no tooth clears whole.
+- Step 6 on jawOpen: ruled off (B245) until the laugh is mended.
+- Laugh with cheekSquint 1.0 and any eyeSquint: the eyes shut.
+
+## Every command, with its minutes (MEASURED on this machine, 4 cores, 7 GB)
+
+| Command | Time |
+| --- | --- |
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (the one command) | 3 min 53 s |
+| `.tools/blender/blender --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal ict_facekit <out> --stills=presets --through --export` (a quick build with the four stills; the same sha256) | 33 s |
+| the gate: `FACES_HEAD_DIR=out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts tests/look.clay.test.ts` (3 files, 14 tests) | 2 s |
+| `npm run faces -- check` (needs `npm run faces -- fetch` once, free) | 10 s |
+| `cigar_hold.py` (film and rough), `held_end.py`, `cigar_inside.py`, `end_seen.py` on one head with the six frame mixes | 1 min 21 s together |
+| `pose_stills.py -- <glb> <out> "<tag>:<mix>" ... --views=player --height=0.16 --size=520`, six mixes | 54 s |
+| `python3 pipeline/blender/look/labelled_sheet.py presets <F1 copy> <stills 1> <stills 2> <out folder> <tag>` (the two blind JPEGs and the key) | 3 s |
+| `npx tsc --noEmit` | about 20 s |
+| `npx vitest run` (whole, alone) | WHOLE_RUN_TIME |
+
+Start a long command so that it lives on: `(set -m; (<command> > log 2>&1) &)`, then wait until
+`pgrep -f rebuild_all.sh` prints nothing before reading the files. To see the builder's own arrays, set
+`LOOK_DUMP=<file.npz>` on a quick build.
+
+WHOLE_RUN_TEXT
+
+## Exact next steps for a fresh owner
+
+1. Read this part, then "What failed" here and in the four parts below. Build with the one command and
+   check the two sha256 in line 1.
+2. The brows, by the proposal above, with the lead's word first (the manager: mended before Review stop 1).
+   On a labelled sheet beside F1's copy, the base row in the config's clay colour (B235). Tell the lead the
+   rough head's count before a push.
+3. The laugh's weights (`sal.json`, presets, "open laugh"), with the lead's word and r17's answer first. The
+   smile's mix is the config's: write the lead the request.
+4. Step 6 for the rows still open, one shape at a time, each read after it: mouthRight 32 / 3.38, viseme_E
+   29, viseme_O 26 / 4.21, viseme_U 25 / 4.32, the smiles 24 each, viseme_I 24, mouthFunnel 20, viseme_SS 16.
+   Add a name to `teethClearOfLipByShape.shapes`. jawOpen only after the laugh is mended (B245).
+5. The rolls: stop the lip's own roll at the teeth (skin). Read stretch first and last; if it rises, say so
+   first and do not push without the lead's word.
+6. The end seen: only when the teeth make room at the held end; the aim is `end_seen.py` 0 mm2 in every row.
+7. Step 5 (the lips at 068 and 170): the seventh's proposal below; the lead has its numbers; a ruling first.
+8. If the head's file changes, tell the scene's owner (copy the lead) with the commit and the two sha256.
+
+## Work files (git-ignored, on this builder's machine only; a fresh clone does not have them)
+
+`out/work/h8/`: builds `now` (7f9ce8bc), `E1` (e6aa005a), `T1` (1755c4ee), `S1` to `S7` (step 6, a shape
+at a time), `B0` (brow `heightM` 0), `base` and `base_clay` (5700592e, untouched and in the config's clay
+colour for the sheets, B235); tools `same_shape.py` (two files: positions, colours, `_PART`, every shape's
+moves), `stretch_diff.py` (two records: stretch rows worse first, the through sums), `reads.sh` (the four
+reads with the six frame mixes), `need.py` (how far each tooth point must go back), `six_sheet.py`,
+`ab_sheet.py`, `gridcrop.py` (a ruled crop to read places by eye); sheets in `sheets/`. The lead has the
+tools as files in the hand-over mail. None is needed to build the head.
+
+# The earlier hand-over, kept whole: head_builder_seven (11:28 AM to 1:13 PM)
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_seven
 
 FIRST LINE (the lead's point 4, B212): ONE CLAY IS DONE AND PUSHED. The skin's colour is read from
