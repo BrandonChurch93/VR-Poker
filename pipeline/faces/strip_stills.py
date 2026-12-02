@@ -9,7 +9,8 @@ the camera's places are those of its pose_stills.py:
   player  from the front, 1.2 m away and 8 degrees above (the builder's stand-in for the player's eye, STATED)
   front   straight from the front
 The picture is centred a little above the place where the cigar crosses the lips, so brows and chin are in it.
-For every still it also measures the cigar against the whole skin (see cigar_and_skin) and writes <folder>/cigar.json.
+For every still it also measures the cigar against the whole skin (see cigar_and_skin) and writes <folder>/cigar.json,
+and the eyes behind the lids (see eyes_and_lids) and writes <folder>/eyes.json. A job with "measureOnly": true draws nothing.
 It writes <folder>/<letter>_<view>.png and that file and nothing else, and reads no file under references/approved/.
 """
 import json, math, os, struct, sys
@@ -71,7 +72,58 @@ sc.render.image_settings.file_format = "PNG"
 centre = Vector((0.0, place.y + 0.02, place.z + 0.022))
 os.makedirs(JOB["folder"], exist_ok=True)
 kb = head.data.shape_keys.key_blocks
-measures = {}
+measures, eyes = {}, {}
+
+
+def eyes_and_lids():
+    """The eyes behind the lids in this mix, as numbers (no picture is read). For each eyeball (the file's own
+    `eyeball_L`, `eyeball_R`: the man's left and right) and each view of the job: of the faces of the pupil and of
+    the iris, how many the skin of the head hides from that view (a straight line from the face's middle to the
+    camera's side meets the head), and the lids' gap: the height in mm, by the world's up, between the highest and
+    the lowest face of the eyeball that the view sees. The eyes do not turn here, so a change between two stills
+    is the lids' and the cheeks' alone."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    he = head.evaluated_get(dg)
+    me = he.to_mesh()
+    mw = he.matrix_world
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    he.to_mesh_clear()
+    out = {}
+    for name in ("eyeball_L", "eyeball_R"):
+        o = bpy.data.objects.get(name)
+        if o is None:
+            continue
+        oe = o.evaluated_get(dg)
+        m = oe.to_mesh()
+        mats = [(sl.material.name if sl.material else "") for sl in oe.material_slots]
+        faces = [(oe.matrix_world @ p.center, mats[p.material_index] if p.material_index < len(mats) else "") for p in m.polygons]
+        oe.to_mesh_clear()
+        eye = {}
+        for v in JOB["views"]:
+            d = Vector(VIEWS[v][0]).normalized()
+            n = {"pupil": 0, "iris": 0}
+            hidden = {"pupil": 0, "iris": 0}
+            zs, pz = [], []
+            for c, mat in faces:
+                part = "pupil" if "pupil" in mat else "iris" if "iris" in mat else "white"
+                front = (c - oe.matrix_world.translation).dot(d) > 0
+                if not front:
+                    continue
+                hit = bvh.ray_cast(c + d * 1e-5, d, 0.5)[0] is not None
+                if part != "white":
+                    n[part] += 1
+                    hidden[part] += 1 if hit else 0
+                if not hit:
+                    zs.append(c.z)
+                    if part == "pupil":
+                        pz.append(c.z)
+            eye[v] = {"pupilFaces": n["pupil"], "pupilHidden": hidden["pupil"], "irisFaces": n["iris"], "irisHidden": hidden["iris"],
+                      "lidsGapMm": round((max(zs) - min(zs)) * 1000, 2) if zs else 0.0,
+                      "pupilSeenHeightMm": round((max(pz) - min(pz)) * 1000, 2) if pz else 0.0}
+        out[name] = eye
+    return out
+
 
 
 def cigar_and_skin():
@@ -141,9 +193,13 @@ for s in JOB["stills"]:
     cigar.location = home + mv
     measures[s["letter"]] = cigar_and_skin()
     print("CIGAR", s["letter"], json.dumps(measures[s["letter"]]))
+    eyes[s["letter"]] = eyes_and_lids()
+    print("EYES", s["letter"], json.dumps(eyes[s["letter"]]))
     cigar.hide_render = s.get("cigar") == "out"
     for ch in cigar.children_recursive:
         ch.hide_render = cigar.hide_render
+    if JOB.get("measureOnly"):  # numbers only, no picture drawn (a job key; strip.ts does not write it)
+        continue
     for v in JOB["views"]:
         d, dist = VIEWS[v]
         d = Vector(d).normalized()
@@ -155,3 +211,4 @@ for s in JOB["stills"]:
         bpy.ops.render.render(write_still=True)
         print("STILL", sc.render.filepath, "ride mm", [round(x * 1000, 1) for x in mv])
 json.dump(measures, open(os.path.join(ROOT, JOB["folder"], "cigar.json"), "w"), indent=1)
+json.dump(eyes, open(os.path.join(ROOT, JOB["folder"], "eyes.json"), "w"), indent=1)
