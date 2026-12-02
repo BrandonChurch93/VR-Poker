@@ -116,10 +116,12 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     const l = len(way);
     return l < d ? to : add(from, mul(way, d / l));
   };
-  const deckhand = toward(fr.tableR - 0.12, -0.06, 0.1);
+  const deckhand = (): V3 => toward(fr.tableR - 0.12, -0.06, 0.1);
   // Where the table helper holds a man's fan (its holdPointOf): his left hand is under it, at the cards' lower edge.
-  const hold = holdPointOf(ch.name);
-  const fan: V3 = [hold[0], hold[1] - FAN_HAND_BELOW_M, hold[2]];
+  const fan = (): V3 => {
+    const hold = holdPointOf(ch.name);
+    return [hold[0], hold[1] - FAN_HAND_BELOW_M, hold[2]];
+  };
   if (name.startsWith("seat:")) {
     const seat = name.slice(5);
     return isSeat(seat) ? seatCards(seat) : toward(0.1);
@@ -130,9 +132,9 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
   }
   if (name.startsWith("toss:")) {
     const what = name.slice(5);
-    if (what === "discards") return short(fan, onFelt("discards", y + 0.05), 0.24);
+    if (what === "discards") return short(fan(), onFelt("discards", y + 0.05), 0.24);
     const to = isSeat(what) ? seatCards(what) : toward(0.1);
-    const p = short(deckhand, to, 0.2);
+    const p = short(deckhand(), to, 0.2);
     return [p[0], y + 0.05, p[2]];
   }
   switch (name) {
@@ -144,10 +146,10 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "cards":
       return seatCards(ch.name);
     case "fan":
-      return fan;
+      return fan();
     case "fanUp":
       // Lifted to his eyes for a look: a little nearer to him and higher.
-      return add(fan, add(mul(fr.f, -0.03), [0, 0.13, 0]));
+      return add(fan(), add(mul(fr.f, -0.03), [0, 0.13, 0]));
     case "line":
       // Past his line: inside the ring, a little to the side of the pot's middle.
       return toward(LINE.radius - 0.07, 0.04, 0.01);
@@ -161,7 +163,7 @@ export const pointOf = (name: string, ch: Character, fr: Frame, sz: Sizes, tr: P
     case "deck":
       return onFelt("deck", y + 0.02);
     case "deckhand":
-      return deckhand;
+      return deckhand();
     case "discards":
       return onFelt("discards", y + 0.02);
     case "glass":
@@ -216,6 +218,30 @@ const blendHand = (a: V3, b: V3, u: number): V3 => {
   return p;
 };
 
+interface Said {
+  at: number;
+  v: number;
+  move: number | undefined;
+}
+const NONE: readonly Said[] = [];
+const NUMBER_NAMES = ["lean", "side", "twist", "nod", "tilt", "shrug", "open", "smile", "brow", "puff"] as const;
+const trackCache = new WeakMap<Key[], Record<string, Said[]>>();
+/** For each number a key may say (lean, nod, open, ...), the keys that say it, in order. */
+const tracksOf = (keys: Key[]): Record<string, Said[]> => {
+  let tracks = trackCache.get(keys);
+  if (!tracks) {
+    tracks = {};
+    for (const k of keys) {
+      for (const name of NUMBER_NAMES) {
+        const v = (k as unknown as Record<string, number | undefined>)[name];
+        if (v !== undefined) (tracks[name] ??= []).push({ at: k.at, v, move: k.move });
+      }
+    }
+    trackCache.set(keys, tracks);
+  }
+  return tracks;
+};
+
 const keyCache = new Map<string, Key[]>();
 export const keysOf = (ch: Character, action: string, variant: number, args: readonly (string | number)[]): Key[] => {
   const id = `${ch.name}|${action}|${variant}|${args.join(",")}`;
@@ -260,14 +286,13 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   const has = s.from.length >= 12;
   const kind = actionOf(s.action).kind;
 
+  // The keys that say a number, by its name: read off the keys once for each list of keys.
+  const said = tracksOf(keys);
   const numbers = <N extends string>(names: readonly N[], from: (n: N, i: number) => number): Record<N, number> => {
     const out = {} as Record<N, number>;
     names.forEach((name, i) => {
       const points: Point<number>[] = [{ time: 0, v: from(name, i), move: 0 }];
-      for (const k of keys) {
-        const v = (k as unknown as Record<string, number | undefined>)[name];
-        if (v !== undefined) points.push({ time: k.at * dur, v, move: k.move ?? plain });
-      }
+      for (const k of said[name] ?? NONE) points.push({ time: k.at * dur, v: k.v, move: k.move ?? plain });
       points.push({ time: dur, v: 0, move: plain });
       out[name] = along(points, t, blendNumber);
     });
@@ -279,16 +304,33 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   // Places on his own body move with his trunk, so the trunk comes first.
   const tr = trunkOf(fr, sz, body.lean, body.side, body.twist, body.shrug, 0, 0);
   const hand = (side: "L" | "R"): V3 => {
-    const from: V3 = has ? (side === "L" ? [s.from[0], s.from[1], s.from[2]] : [s.from[3], s.from[4], s.from[5]]) : reachPoint(rest[side], ch, fr, sz, tr);
-    const points: Point<V3>[] = [{ time: 0, v: from, move: 0 }];
     // The hand that holds his fan stays under it through his idle business and his reactions: only an action of the game moves his cards.
     const keeps = side === "L" && rest.holdL === "cards" && kind !== "game";
-    for (const k of keys) {
-      const reach = keeps ? undefined : k[side];
-      if (reach) points.push({ time: k.at * dur, v: reachPoint(reach, ch, fr, sz, tr), move: k.move ?? plain });
+    // Only the two places the hand is between at this tick are worked out.
+    const stops: { time: number; move: number; reach: Reach | null }[] = [{ time: 0, move: 0, reach: has ? null : rest[side] }];
+    if (!keeps) {
+      for (const k of keys) {
+        const reach = k[side];
+        if (reach) stops.push({ time: k.at * dur, move: k.move ?? plain, reach });
+      }
     }
-    points.push({ time: dur, v: reachPoint(rest[side], ch, fr, sz, tr), move: plain });
-    return along(points, t, blendHand);
+    stops.push({ time: dur, move: plain, reach: rest[side] });
+    let i = 0;
+    while (i + 1 < stops.length && stops[i + 1].time <= t) i++;
+    const at = (n: number): V3 => {
+      const reach = stops[n].reach;
+      if (reach) return reachPoint(reach, ch, fr, sz, tr);
+      return side === "L" ? [s.from[0], s.from[1], s.from[2]] : [s.from[3], s.from[4], s.from[5]];
+    };
+    if (i + 1 >= stops.length) return at(i);
+    return along(
+      [
+        { time: stops[i].time, v: at(i), move: stops[i].move },
+        { time: stops[i + 1].time, v: at(i + 1), move: stops[i + 1].move },
+      ],
+      t,
+      blendHand,
+    );
   };
   const hold = (side: "holdL" | "holdR", atRest: string | null): string | null => {
     if (t >= dur) return atRest;

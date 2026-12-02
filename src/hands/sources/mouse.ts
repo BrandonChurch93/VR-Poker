@@ -26,7 +26,16 @@ export type MouseEvent =
   | { type: "down" }
   | { type: "up" }
   | { type: "wheel"; dy: number; shift?: boolean }
-  | { type: "key"; code: string; down: boolean };
+  /** `focused`: a control of the page (a button, a link, a field) has the keyboard's focus; the key is the page's then. */
+  | { type: "key"; code: string; down: boolean; focused?: boolean };
+
+/**
+ * Whether the mouse hands take a key going down: only a key of mouse-keys.json, only while the player is
+ * seated (world.ui.screen), and never while a control of the page has the focus (Tab moves the focus and
+ * Space presses the focused control there). The page asks this before it stops the key's own doing.
+ */
+export const mouseTakesKey = (world: Readonly<World>, code: string, focused: boolean): boolean =>
+  !focused && world.ui.screen === "seated" && keys.keys.some((k) => k.codes.includes(code));
 
 interface Phase {
   to?: HandPose;
@@ -321,6 +330,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
         return;
       }
+      if (!mouseTakesKey(world, event.code, event.focused === true)) return;
       if (what === "switch") {
         if (s.watchUp) return; // the left hand is showing the watch
         if (h.holds !== null && h.line.length === 0) {

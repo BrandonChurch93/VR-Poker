@@ -6,6 +6,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Thing, type Vec3, type World } from "../src/core/world";
 import {
+  forgetWhatWasSeen, stepFreeThings,
   FAN_ID, HAND, ROOM, SEAT_NAMES, SIM, TABLE, cardsAt, cardsOf, dealHands, deckCards, cardOfThing, groundAt, halfOf, holdPoseOf, insideASolid, isFree, layAt, letFly, makeThing,
   pickUpRow, radiusOf, supportOf, system, thingById, undersideOf,
 } from "../src/scenes/table";
@@ -29,7 +30,7 @@ const setHand = (world: World, side: HandSide, grip: Vec3, holds: string | null)
 };
 
 /** One night of 10,000 ticks: the same script from the same seed. `watch` is called after every tick. */
-const play = (seed: number, ticks = TICKS): Run => {
+const play = (seed: number, ticks = TICKS, forget = false): Run => {
   const world = emptyWorld(config, seed);
   const ctx: Ctx = { config, random: createRandom(seed), clock };
   system.init(world, ctx);
@@ -116,6 +117,7 @@ const play = (seed: number, ticks = TICKS): Run => {
         setHand(world, side, mine && age === long ? world.things.handWas[side].p : grip[side], null);
       }
     }
+    if (forget) forgetWhatWasSeen(things);
     system.step(world, stillInputs(tick, config), tick, ctx);
     for (const h of things.happened) happened[h.what] = (happened[h.what] ?? 0) + 1;
 
@@ -171,6 +173,38 @@ describe("10,000 ticks of scripted knocking, throwing and dropping", () => {
     const short = play(config.seed, 2000);
     expect(JSON.stringify(other.world.things)).not.toBe(JSON.stringify(short.world.things));
   }, 120000);
+});
+
+describe("what a tick skips", () => {
+  it("changes nothing: 3,000 ticks of the script come out the same when every tick looks at every thing", () => {
+    const quick = play(config.seed, 3000);
+    const whole = play(config.seed, 3000, true);
+    expect(JSON.stringify(quick.world.things)).toBe(JSON.stringify(whole.world.things));
+    expect(quick.happened).toEqual(whole.happened);
+    expect(quick.problems).toEqual([]);
+  }, 120000);
+
+  it("looks at nothing when every thing sleeps and nothing was touched (counted, not timed)", () => {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    for (let tick = 0; tick < 600; tick++) system.step(world, stillInputs(tick, config), tick, ctx);
+    const things = world.things;
+    expect(things.list.every((t) => t.asleep || !isFree(t))).toBe(true);
+    // Every read of a thing's place is counted through a proxy of the list: a still tick reads each thing
+    // a small fixed number of times, not once for every other thing.
+    let reads = 0;
+    const real = things.list;
+    things.list = real.map((t) => new Proxy(t, { get: (o, k) => { if (k === "p") reads++; return Reflect.get(o, k); } }));
+    forgetWhatWasSeen(things);
+    stepFreeThings(things, clock);
+    const first = reads;
+    reads = 0;
+    stepFreeThings(things, clock);
+    things.list = real;
+    expect(first).toBeGreaterThan(real.length * 10);
+    expect(reads).toBeLessThanOrEqual(real.length * 3);
+  });
 });
 
 describe("things at rest", () => {

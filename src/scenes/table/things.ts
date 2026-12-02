@@ -416,13 +416,14 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
 
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
 const pushApart = (things: ThingsSlice) => {
-  const list = things.list;
+  // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
+  // free, so the pairs are the same pairs in the same order as over the whole list.
+  const list = things.list.filter((t) => isFree(t) && !isFlat(t));
   for (let i = 0; i < list.length; i++) {
     const a = list[i];
-    if (!isFree(a) || isFlat(a)) continue;
     for (let j = i + 1; j < list.length; j++) {
       const b = list[j];
-      if (!isFree(b) || isFlat(b) || (a.asleep && b.asleep)) continue;
+      if (a.asleep && b.asleep) continue;
       const ha = halfOf(a);
       const hb = halfOf(b);
       if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;
@@ -485,35 +486,107 @@ export const standUp = (t: Thing) => {
  * One tick of every free thing: clock.physicsSubsteps steps of the same length. Things on a computed path,
  * in a hand, with a man or put away are not touched here.
  */
+// ---- what a tick may skip ----
+// A night is hundreds of thousands of ticks, and in most of them every loose thing sleeps. What the step
+// last saw of each thing is kept here (its place, its turn, whether it sleeps, is held, is on a path, where it
+// is), so that the next step looks only at what has changed and at what lies near it. This memory is NOT
+// state: it is compared value by value with the things as they are, and a slice it has never seen (a
+// loaded take, a new world) is simply looked at whole. With it or without it the things come out the same.
+const SEEN_PER = 8;
+interface Seen {
+  ids: string[];
+  kinds: string[];
+  n: Float64Array;
+}
+const seen = new WeakMap<ThingsSlice, Seen>();
+const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
+const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data.path ? 4 : 0) + (t.data.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+const remember = (things: ThingsSlice) => {
+  const list = things.list;
+  let s = seen.get(things);
+  if (!s || s.ids.length !== list.length) {
+    s = { ids: new Array<string>(list.length), kinds: new Array<string>(list.length), n: new Float64Array(list.length * SEEN_PER) };
+    seen.set(things, s);
+  }
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const o = i * SEEN_PER;
+    s.ids[i] = t.id;
+    s.kinds[i] = t.kind;
+    s.n[o] = t.p[0]; s.n[o + 1] = t.p[1]; s.n[o + 2] = t.p[2];
+    s.n[o + 3] = t.q[0]; s.n[o + 4] = t.q[1]; s.n[o + 5] = t.q[2]; s.n[o + 6] = t.q[3];
+    s.n[o + 7] = flagsOf(t);
+  }
+};
+/**
+ * The places (x, z, old and new) where something is not as the last step left it; null when the slice
+ * was never seen or its list is another list (then everything is looked at).
+ */
+const changedSince = (things: ThingsSlice): number[] | null => {
+  const s = seen.get(things);
+  const list = things.list;
+  if (!s || s.ids.length !== list.length) return null;
+  const out: number[] = [];
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    const o = i * SEEN_PER;
+    if (s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
+    const n = s.n;
+    if (n[o] === t.p[0] && n[o + 1] === t.p[1] && n[o + 2] === t.p[2] && n[o + 3] === t.q[0] && n[o + 4] === t.q[1] && n[o + 5] === t.q[2] && n[o + 6] === t.q[3] && n[o + 7] === flagsOf(t)) continue;
+    out.push(n[o], n[o + 2], t.p[0], t.p[2]);
+  }
+  return out;
+};
+
+/** Forgets what the step last saw of a slice, so that the next step looks at everything: for the test that the memory changes nothing. */
+export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
+
+/** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
 export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
-  for (let s = 0; s < clock.physicsSubsteps; s++) {
-    for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
-    pushApart(things);
-  }
-  for (const t of list) {
-    if (!isFree(t) || t.asleep) continue;
-    const ground = groundAt(t.p[0], t.p[2]);
-    const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
-    const was = t.where;
-    t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
-    if (on) t.data.on = ground.name;
-    if (t.where === "floor" && was !== "floor") say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
-    const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
-    t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
-    if (slow && Number(t.data.rest) >= SIM.restTicks) {
-      t.v = [0, 0, 0];
-      settleTurn(t, kindOf(t.kind));
-      // Laid to rest by rule: on the top under it and on the flat things lying lower there.
-      t.p[1] = supportOf(list, t) + halfOf(t);
-      t.asleep = true;
+  // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
+  let awake = false;
+  for (let i = 0; i < list.length && !awake; i++) awake = !list[i].asleep && isFree(list[i]);
+  if (awake) {
+    for (let s = 0; s < clock.physicsSubsteps; s++) {
+      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
+      pushApart(things);
+    }
+    for (const t of list) {
+      if (!isFree(t) || t.asleep) continue;
+      const ground = groundAt(t.p[0], t.p[2]);
+      const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
+      const was = t.where;
+      t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
+      if (on) t.data.on = ground.name;
+      if (t.where === "floor" && was !== "floor") say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
+      t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
+      if (slow && Number(t.data.rest) >= SIM.restTicks) {
+        t.v = [0, 0, 0];
+        settleTurn(t, kindOf(t.kind));
+        // Laid to rest by rule: on the top under it and on the flat things lying lower there.
+        t.p[1] = supportOf(list, t) + halfOf(t);
+        t.asleep = true;
+      }
     }
   }
   // A thing at rest whose support has changed (the card under it was taken, a card slid in under it) wakes:
-  // after every tick nothing that sleeps is off what is under it.
-  for (const t of list) {
-    if (t.asleep && isFree(t) && Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
+  // after every tick nothing that sleeps is off what is under it. What holds a thing up lies within FAR of
+  // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
+  const changed = changedSince(things);
+  if (changed === null || changed.length > 0) {
+    for (const t of list) {
+      if (!t.asleep || !isFree(t)) continue;
+      if (changed !== null) {
+        let near = false;
+        for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;
+        if (!near) continue;
+      }
+      if (Math.abs(undersideOf(t) - supportOf(list, t)) > 1e-6) wake(t);
+    }
+    remember(things);
   }
 };
 

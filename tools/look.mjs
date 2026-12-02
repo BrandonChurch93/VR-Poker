@@ -5,9 +5,7 @@
 // work.tuningLooksPerPartPerRound looks of one part in one round it draws nothing and says so.
 import { writeFileSync, appendFileSync, existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { createServer as netServer } from "node:net";
-import { createServer } from "vite";
-import { launch } from "./lib/browser.mjs";
+import { openPage } from "./lib/page.mjs";
 import { root, config, workDir, mountainTime, commit, dirty, agentName } from "./lib/paths.mjs";
 
 const args = process.argv.slice(2);
@@ -45,25 +43,12 @@ if (used >= cap) {
   process.exit(3);
 }
 
-const freePort = () =>
-  new Promise((resolve, reject) => {
-    const s = netServer();
-    s.once("error", reject);
-    s.listen(0, "127.0.0.1", () => {
-      const { port } = s.address();
-      s.close(() => resolve(port));
-    });
-  });
-
-const port = await freePort();
-const server = await createServer({ root, logLevel: "error", clearScreen: false, server: { host: "127.0.0.1", port, strictPort: true } });
-await server.listen();
 let exitCode = 0;
-const { browser, page, consoleLines } = await launch({ width, height });
+let opened = { consoleLines: [], close: async () => {} };
 try {
-  await page.goto(`http://127.0.0.1:${port}/?mode=capture&tier=${tier}&w=${width}&h=${height}`, { waitUntil: "load" });
-  await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 120000 });
-  await page.evaluate(() => window.vrPoker.ready);
+  // The page is a built copy frozen for this look (tools/lib/page.mjs): a file saved under src/ meanwhile changes nothing.
+  opened = await openPage({ width, height, tier, timeoutMs: 120000 });
+  const { page } = opened;
   const started = process.hrtime.bigint();
   const dataUrl = await page.evaluate((v) => window.vrPoker.still(v), view);
   const seconds = Number(process.hrtime.bigint() - started) / 1e9;
@@ -81,9 +66,8 @@ try {
 } catch (e) {
   exitCode = 1;
   console.error(`Look failed: ${e.message}`);
-  for (const l of consoleLines.slice(-12)) console.error("  page " + l);
+  for (const l of opened.consoleLines.slice(-12)) console.error("  page " + l);
 } finally {
-  await browser.close();
-  await server.close();
+  await opened.close();
 }
 process.exit(exitCode);

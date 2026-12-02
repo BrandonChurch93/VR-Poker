@@ -13,7 +13,7 @@ import { LINE } from "../../../talk/data";
 import { DONNIE } from "../../donnie/character";
 import { VINCE } from "../../vince/character";
 import { SAL } from "../character";
-import { makeManSystem } from "./system";
+import { makeManSystem, type ManSystemOptions } from "./system";
 
 export interface MenNightOptions {
   seed: number;
@@ -21,6 +21,8 @@ export interface MenNightOptions {
   each?(world: Readonly<World>, happenings: readonly GameEvent[]): void;
   /** Stop the men after this many ticks (the night itself plays to its end). */
   maxTicks?: number;
+  /** False: the men's places are not written on their slices (the cheap step). */
+  places?: boolean;
 }
 export interface MenNight {
   night: NightResult;
@@ -29,14 +31,14 @@ export interface MenNight {
 }
 
 /** The three systems, new each call, in the order they step. */
-export const menSystems = (): System[] => [makeManSystem(SAL), makeManSystem(VINCE), makeManSystem(DONNIE)];
+export const menSystems = (options: ManSystemOptions = {}): System[] => [makeManSystem(SAL, options), makeManSystem(VINCE, options), makeManSystem(DONNIE, options)];
 
 export const playMenNight = (options: MenNightOptions): MenNight => {
   const seed = options.seed;
   const talk = talkForANight({ seed });
   const ctx: Ctx = { config, random: createRandom(seed), clock: clockNumbers(config) };
   const world = emptyWorld(config, seed);
-  const systems = menSystems();
+  const systems = menSystems({ places: options.places });
   for (const s of systems) s.init(world, ctx);
   world.game.started = true;
 

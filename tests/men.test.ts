@@ -6,12 +6,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
 import type { ManState, World } from "../src/core/world";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../src/game/events";
 import { paceSeconds } from "../src/game/gaps";
 import { ACTIONS, actionOf, LOOK_VARIANTS } from "../src/scenes/sal/puppet/actions";
 import { actionMarks, CHARACTERS, headBox, handPoints, isActing, isBusy, manSolids, marksNow, MEN, mouthPoint, mouthsAtRest } from "../src/scenes/sal/puppet/api";
-import { playMenNight } from "../src/scenes/sal/puppet/night";
+import { menSystems, playMenNight } from "../src/scenes/sal/puppet/night";
+import { IDLE_PLACES_WITHIN_M } from "../src/scenes/sal/puppet/system";
 import { HEAD_CIRCLE_PX, HEIGHT_PX, NOT_IN_CONFIG, PICTURE_T } from "../src/scenes/sal/puppet/picture";
 import { LINE, placeOf, ROWS, SEATS } from "../src/scenes/table/layout";
 import { FAN, holdPointOf } from "../src/scenes/table/cards";
@@ -210,9 +213,18 @@ const readNight = (seed: number): Read => {
               const d = Math.hypot(hand[0] - shoulder[0], hand[1] - shoulder[1], hand[2] - shoulder[2]);
               if (d > reach + 0.001) r.apiProblems.push(`${man} at ${tick}: a hand is ${d.toFixed(3)} m from its shoulder, the arm is ${reach.toFixed(3)} m`);
             }
-            // The same places as plain data on his slice, for the folders that read only the world.
-            const same = (p: readonly number[] | undefined, q: readonly number[]) => p !== undefined && p.every((v, i) => Math.abs(v - q[i]) < 1e-6);
-            if (!same(s.head, pose.head) || !same(s.mouth, mouth) || !same(s.handL, hands.left) || !same(s.handR, hands.right)) r.apiProblems.push(`${man} at ${tick}: the places on his slice are not the places of his pose`);
+            // The same places as plain data on his slice, for the folders that read only the world: exact while he acts, near while he only idles.
+            const off = (p: readonly number[] | undefined, q: readonly number[]) => (p === undefined ? 9 : Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]));
+            const idles = s.action === "idle";
+            const W = IDLE_PLACES_WITHIN_M;
+            for (const [what, d, within] of [
+              ["head", off(s.head, pose.head), W.head],
+              ["mouth", off(s.mouth, mouth), W.mouth],
+              ["left hand", off(s.handL, hands.left), W.hand],
+              ["right hand", off(s.handR, hands.right), W.hand],
+            ] as const) {
+              if (d > (idles ? within : 1e-6)) r.apiProblems.push(`${man} at ${tick} (${s.action}): the ${what} on his slice is ${d.toFixed(3)} m from the ${what} of his pose`);
+            }
             const solids = manSolids(world, man);
             if (solids.length < 8 || solids.some((x) => !(x.radius > 0))) r.apiProblems.push(`${man} at ${tick}: his solid is not whole`);
             if (JSON.stringify(JSON.parse(JSON.stringify(world.men[man]))) !== JSON.stringify(world.men[man])) r.jsonSafe = false;
@@ -625,6 +637,42 @@ describe("the men: what they do", () => {
       expect(night.fanFarthest).toBeLessThan(FAN.pivotM + 0.05);
     }
   });
+
+  it("put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick", () => {
+    // In the engine the game's mayMove also asks world.men.<man>.busyUntil (src/game/system.ts): a step of a
+    // man's, and a step of the dealer's, waits while he is in the middle of an action of the game. The men's
+    // actions fit inside the game's pace, so nothing ever waits on them: the night is the stand-ins' night.
+    const play = (seed: number, real: boolean) => {
+      const set = makeSystems();
+      // New systems each time: the engine wants each name once.
+      const systems = real ? [...set.systems.filter((x) => x.slot !== "men"), ...menSystems()] : set.systems;
+      const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: true });
+      const night = () => set.game.night()!;
+      for (let n = 0; n < 400 && !night().over; n++) engine.step(500);
+      return { events: night().events.map((e) => `${e.tick} ${e.kind}`), over: night().over, men: JSON.stringify(engine.world.men) };
+    };
+    for (const seed of SEEDS) {
+      const standIns = play(seed, false);
+      const men = play(seed, true);
+      expect(standIns.over).toBe(true);
+      expect(men.over).toBe(true);
+      expect(men.events.length).toBeGreaterThan(500);
+      const first = men.events.findIndex((e, i) => e !== standIns.events[i]);
+      expect(first === -1 ? "the same night" : `seed ${seed}: ${standIns.events[first]} became ${men.events[first]}`).toBe("the same night");
+      expect(men.events.length).toBe(standIns.events.length);
+      // And twice the same.
+      if (seed === config.seed) expect(play(seed, true).men).toBe(men.men);
+    }
+    // A man whose places are not written (the cheap step, for a night nobody draws) is the same man in everything else.
+    const texts = (places: boolean): string[] => {
+      const out: string[] = [];
+      playMenNight({ seed: 3, maxTicks: 12000, places, each: (w) => void (w.tick % 600 === 0 && out.push(JSON.stringify(MEN.map((m) => ({ ...w.men[m], head: 0, mouth: 0, handL: 0, handR: 0 }))))) });
+      return out;
+    };
+    const cheap = texts(false);
+    expect(cheap.length).toBe(20);
+    expect(cheap).toEqual(texts(true));
+  }, 120000);
 
   it("each man's mouth at rest is given by the sound's source names, inside his head box, on his side of the table", () => {
     const mouths = mouthsAtRest();
