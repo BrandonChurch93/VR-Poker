@@ -9,11 +9,13 @@ the camera's places are those of its pose_stills.py:
   player  from the front, 1.2 m away and 8 degrees above (the builder's stand-in for the player's eye, STATED)
   front   straight from the front
 The picture is centred a little above the place where the cigar crosses the lips, so brows and chin are in it.
-It writes <folder>/<letter>_<view>.png and nothing else, and reads no file under references/approved/.
+For every still it also measures the cigar against the whole skin (see cigar_and_skin) and writes <folder>/cigar.json.
+It writes <folder>/<letter>_<view>.png and that file and nothing else, and reads no file under references/approved/.
 """
 import json, math, os, struct, sys
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 JOB = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 ROOT = os.getcwd()
@@ -69,6 +71,38 @@ sc.render.image_settings.file_format = "PNG"
 centre = Vector((0.0, place.y + 0.02, place.z + 0.022))
 os.makedirs(JOB["folder"], exist_ok=True)
 kb = head.data.shape_keys.key_blocks
+measures = {}
+
+
+def cigar_and_skin():
+    """The cigar against the WHOLE skin of the head as it stands in this mix (every face of the mesh `head`, not the
+    ring of lip points the ride was made from): how many of the cigar's points are under the skin, how deep the
+    deepest is, and how far the points that are outside stand from it at the nearest."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    he = head.evaluated_get(dg)
+    me = he.to_mesh()
+    mw = he.matrix_world
+    bvh = BVHTree.FromPolygons([mw @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+    he.to_mesh_clear()
+    n = under = 0
+    deepest, nearest_out = 0.0, None
+    for o in [cigar] + list(cigar.children_recursive):
+        if o.type != "MESH":
+            continue
+        oe = o.evaluated_get(dg)
+        for v in oe.data.vertices:
+            p = oe.matrix_world @ v.co
+            loc, nor, _i, d = bvh.find_nearest(p)
+            n += 1
+            if (p - loc).dot(nor) < 0:
+                under += 1
+                deepest = max(deepest, d)
+            elif nearest_out is None or d < nearest_out:
+                nearest_out = d
+    return {"cigarPoints": n, "underTheSkin": under, "deepestUnderMm": round(deepest * 1000, 2), "nearestOutsideMm": None if nearest_out is None else round(nearest_out * 1000, 2)}
+
+
 for s in JOB["stills"]:
     wts = s["shapes"]
     missing = [k for k in wts if k not in kb]
@@ -83,6 +117,8 @@ for s in JOB["stills"]:
         if m:
             mv += x * Vector((m[0], -m[2], m[1]))  # the file's frame (Y up, +Z front) to Blender's (Z up, -Y front)
     cigar.location = home + mv
+    measures[s["letter"]] = cigar_and_skin()
+    print("CIGAR", s["letter"], json.dumps(measures[s["letter"]]))
     cigar.hide_render = s.get("cigar") == "out"
     for ch in cigar.children_recursive:
         ch.hide_render = cigar.hide_render
@@ -96,3 +132,4 @@ for s in JOB["stills"]:
         sc.render.filepath = os.path.join(ROOT, JOB["folder"], f"{s['letter']}_{v}.png")
         bpy.ops.render.render(write_still=True)
         print("STILL", sc.render.filepath, "ride mm", [round(x * 1000, 1) for x in mv])
+json.dump(measures, open(os.path.join(ROOT, JOB["folder"], "cigar.json"), "w"), indent=1)
