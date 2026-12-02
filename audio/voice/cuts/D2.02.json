@@ -9,99 +9,99 @@
  "text_sent": "[groaning, fond] [groans] Oh, here we go.",
  "scene": {
   "file": "audio/voice/source/weather.take1.wav",
-  "start": 4.64,
+  "start": 3.39,
   "end": 6.48
  },
- "seconds": 1.84,
+ "seconds": 3.09,
  "words": {
-  "start": 0,
-  "end": 1.84
+  "start": 1.25,
+  "end": 3.09
  },
  "characters": [
   {
    "c": " ",
-   "start": -0.446,
-   "end": -0.423
+   "start": 0.804,
+   "end": 0.827
   },
   {
    "c": " ",
-   "start": -0.08,
-   "end": 0
+   "start": 1.17,
+   "end": 1.25
   },
   {
    "c": "O",
-   "start": 0,
-   "end": 0.16
+   "start": 1.25,
+   "end": 1.41
   },
   {
    "c": "h",
-   "start": 0.16,
-   "end": 0.32
+   "start": 1.41,
+   "end": 1.57
   },
   {
    "c": ",",
-   "start": 0.32,
-   "end": 0.44
+   "start": 1.57,
+   "end": 1.69
   },
   {
    "c": " ",
-   "start": 0.44,
-   "end": 0.56
+   "start": 1.69,
+   "end": 1.81
   },
   {
    "c": "h",
-   "start": 0.56,
-   "end": 0.62
+   "start": 1.81,
+   "end": 1.87
   },
   {
    "c": "e",
-   "start": 0.62,
-   "end": 0.68
+   "start": 1.87,
+   "end": 1.93
   },
   {
    "c": "r",
-   "start": 0.68,
-   "end": 0.74
+   "start": 1.93,
+   "end": 1.99
   },
   {
    "c": "e",
-   "start": 0.74,
-   "end": 0.8
+   "start": 1.99,
+   "end": 2.05
   },
   {
    "c": " ",
-   "start": 0.8,
-   "end": 0.88
+   "start": 2.05,
+   "end": 2.13
   },
   {
    "c": "w",
-   "start": 0.88,
-   "end": 0.96
+   "start": 2.13,
+   "end": 2.21
   },
   {
    "c": "e",
-   "start": 0.96,
-   "end": 1.04
+   "start": 2.21,
+   "end": 2.29
   },
   {
    "c": " ",
-   "start": 1.04,
-   "end": 1.12
+   "start": 2.29,
+   "end": 2.37
   },
   {
    "c": "g",
-   "start": 1.12,
-   "end": 1.44
+   "start": 2.37,
+   "end": 2.69
   },
   {
    "c": "o",
-   "start": 1.44,
-   "end": 1.76
+   "start": 2.69,
+   "end": 3.01
   },
   {
    "c": ".",
-   "start": 1.76,
-   "end": 1.84
+   "start": 3.01,
+   "end": 3.09
   }
  ],
  "matched": "letter for letter",

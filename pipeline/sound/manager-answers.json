@@ -1,0 +1,9 @@
+{
+ "note": "The manager's written answers, row by row, on takes whose blind descriptions name something (kit/addenda/009, section 6; the call M28, his mail of Dec 2, 2026, 3:50 AM MT, passed on by the lead at 3:53 AM MT). Read by `ship`: each take named here carries the answer among its reasons to be listened to first; `head` puts it at the head of the list. Nothing here buys anything and `sound/sounds.json` is not edited.",
+ "answers": [
+  { "file": "liquid.thrown.take1.wav", "call": "M28", "head": true, "words": "no remake, by M25; it goes to the head of the list (two of three answers name breaking glass)" },
+  { "file": "table.knock.piece2.wav", "call": "M28", "words": "no remake; it ships, named with the tool's words" },
+  { "file": "cards.pickup.piece2.wav", "call": "M28", "words": "no remake; it ships, named with the tool's words" },
+  { "file": "cards.pickup.piece3.wav", "call": "M28", "words": "no remake; it ships, named with the tool's words" }
+ ]
+}

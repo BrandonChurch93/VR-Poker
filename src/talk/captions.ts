@@ -30,7 +30,9 @@ export interface CaptionPart {
 /**
  * The parts a line's caption is shown in. A line that fits captions.maxLines rows of
  * captions.charactersPerLine is one part. A longer one is shown in parts, each for its share
- * of the line's time by characters (with a voice file, the file's timing data sets the shares instead).
+ * of the line's time by characters (with a voice file, the file's timing data sets the shares instead:
+ * NOT BUILT, by the lead's word of Dec 2, 2026 it waits for the checked timing of kit/addenda/009, section 4,
+ * in the shipped manifest; nothing here may read the service's own letter times).
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
 export const captionParts = (lineId: string, startTick: number, endTick: number, c: ShowcaseConfig = config): CaptionPart[] => {
@@ -52,11 +54,15 @@ export const captionParts = (lineId: string, startTick: number, endTick: number,
     }
     if (end && rowStart < text.length) rows.push([rowStart, text.length]);
   }
-  const parts: CaptionPart[] = [];
-  for (let r = 0; r < rows.length; r += c.captions.maxLines) {
-    const group = rows.slice(r, r + c.captions.maxLines);
-    parts.push({ from: group[0][0], to: group[group.length - 1][1], rows: group, startTick: 0, endTick: 0 });
-  }
+  // The rows go into parts of captions.maxLines rows. No part is one word alone where the line has more
+  // than one row: when the last part would be a single row of a single word, the row before it goes with
+  // it (rows 1, 2 | 3 become 1 | 2, 3). The rows themselves and their length stay as they are.
+  const groups: [number, number][][] = [];
+  for (let r = 0; r < rows.length; r += c.captions.maxLines) groups.push(rows.slice(r, r + c.captions.maxLines));
+  const last = groups[groups.length - 1];
+  const before = groups[groups.length - 2];
+  if (before && before.length > 1 && last.length === 1 && last.length < c.captions.maxLines && !text.slice(last[0][0], last[0][1]).includes(" ")) last.unshift(before.pop()!);
+  const parts: CaptionPart[] = groups.map((group) => ({ from: group[0][0], to: group[group.length - 1][1], rows: group, startTick: 0, endTick: 0 }));
   const length = Math.max(1, text.length);
   const span = endTick - startTick;
   parts.forEach((p, i) => {

@@ -1,0 +1,119 @@
+{
+ "id": "D2.04",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "weather",
+ "take": "weather.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, can't help asking] A signal for what?",
+ "scene": {
+  "file": "audio/voice/source/weather.take1.wav",
+  "start": 14.64,
+  "end": 15.935
+ },
+ "seconds": 1.295,
+ "words": {
+  "start": -0.16,
+  "end": 1.21
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.166,
+   "end": -0.16
+  },
+  {
+   "c": "A",
+   "start": -0.16,
+   "end": -0.08
+  },
+  {
+   "c": " ",
+   "start": -0.08,
+   "end": 0
+  },
+  {
+   "c": "s",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "c": "i",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "c": "g",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "c": "n",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "c": "a",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "c": "l",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "f",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "c": "o",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "c": "r",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "c": "w",
+   "start": 0.64,
+   "end": 0.78
+  },
+  {
+   "c": "h",
+   "start": 0.78,
+   "end": 0.92
+  },
+  {
+   "c": "a",
+   "start": 0.92,
+   "end": 1.06
+  },
+  {
+   "c": "t",
+   "start": 1.06,
+   "end": 1.2
+  },
+  {
+   "c": "?",
+   "start": 1.2,
+   "end": 1.21
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

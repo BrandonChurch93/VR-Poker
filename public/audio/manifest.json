@@ -2731,6 +2731,22 @@
     }
    ]
   },
+  "A5.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.07",
+     "seconds": 0.85,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "A5.07",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.07.wav"
+    }
+   ]
+  },
   "A5.16": {
    "kind": "line",
    "pieces": [
@@ -2784,10 +2800,10 @@
    "pieces": [
     {
      "file": "voice/A5.33",
-     "seconds": 1.52,
+     "seconds": 1.59,
      "loop": null,
-     "lufs": -18,
-     "peakDb": -1.7,
+     "lufs": -17.5,
+     "peakDb": -3.3,
      "index": 0,
      "id": "A5.33",
      "take": 1,
@@ -3019,6 +3035,230 @@
     }
    ]
   },
+  "C6.19": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.19",
+     "seconds": 2.82,
+     "loop": null,
+     "lufs": -15.4,
+     "peakDb": -1,
+     "index": 0,
+     "id": "C6.19",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/C6.19.wav"
+    }
+   ]
+  },
+  "C6.20": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.20",
+     "seconds": 4.25,
+     "loop": null,
+     "lufs": -18.5,
+     "peakDb": -1,
+     "index": 0,
+     "id": "C6.20",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/C6.20.wav"
+    }
+   ]
+  },
+  "C6.21": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.21",
+     "seconds": 2.54,
+     "loop": null,
+     "lufs": -26.7,
+     "peakDb": -1.6,
+     "index": 0,
+     "id": "C6.21",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.21.wav"
+    }
+   ]
+  },
+  "C6.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.22",
+     "seconds": 1.64,
+     "loop": null,
+     "lufs": -19.3,
+     "peakDb": -5,
+     "index": 0,
+     "id": "C6.22",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.22.wav"
+    }
+   ]
+  },
+  "C6.23": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.23",
+     "seconds": 2.645,
+     "loop": null,
+     "lufs": -15.5,
+     "peakDb": -0.8,
+     "index": 0,
+     "id": "C6.23",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.23.wav"
+    }
+   ]
+  },
+  "C6.24": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.24",
+     "seconds": 0.94,
+     "loop": null,
+     "lufs": -16.1,
+     "peakDb": -1,
+     "index": 0,
+     "id": "C6.24",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.24.wav"
+    }
+   ]
+  },
+  "C14.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C14.01",
+     "seconds": 3.025,
+     "loop": null,
+     "lufs": -25.3,
+     "peakDb": -8.9,
+     "index": 0,
+     "id": "C14.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C14.01.wav"
+    }
+   ]
+  },
+  "C14.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C14.02",
+     "seconds": 3.47,
+     "loop": null,
+     "lufs": -18.8,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "C14.02",
+     "take": 1,
+     "source": "audio/voice/cuts/C14.02.wav"
+    }
+   ]
+  },
+  "C14.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C14.03",
+     "seconds": 1.56,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "C14.03",
+     "take": 1,
+     "source": "audio/voice/cuts/C14.03.wav"
+    }
+   ]
+  },
+  "C14.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C14.04",
+     "seconds": 1.11,
+     "loop": null,
+     "lufs": -23.5,
+     "peakDb": -6.5,
+     "index": 0,
+     "id": "C14.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C14.04.wav"
+    }
+   ]
+  },
+  "D1.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.01",
+     "seconds": 3.045,
+     "loop": null,
+     "lufs": -21.2,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "D1.01",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.01.wav"
+    }
+   ]
+  },
+  "D1.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.02",
+     "seconds": 0.84,
+     "loop": null,
+     "lufs": -16.6,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "D1.02",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.02.wav"
+    }
+   ]
+  },
+  "D1.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.03",
+     "seconds": 2.175,
+     "loop": null,
+     "lufs": -18.8,
+     "peakDb": -1,
+     "index": 0,
+     "id": "D1.03",
+     "take": 1,
+     "source": "audio/voice/cuts/levelled/D1.03.wav"
+    }
+   ]
+  },
+  "D1.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.04",
+     "seconds": 2.47,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "D1.04",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.04.wav"
+    }
+   ]
+  },
   "D1.11": {
    "kind": "line",
    "pieces": [
@@ -3147,6 +3387,22 @@
     }
    ]
   },
+  "D1.r01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D1.r01",
+     "seconds": 1.26,
+     "loop": null,
+     "lufs": -26.3,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "D1.r01",
+     "take": 1,
+     "source": "audio/voice/cuts/D1.r01.wav"
+    }
+   ]
+  },
   "D1.r03": {
    "kind": "line",
    "pieces": [
@@ -3162,6 +3418,470 @@
      "source": "audio/voice/cuts/D1.r03.wav"
     }
    ]
+  },
+  "D2.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.01",
+     "seconds": 3.3,
+     "loop": null,
+     "lufs": -19.7,
+     "peakDb": -3.2,
+     "index": 0,
+     "id": "D2.01",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.01.wav"
+    }
+   ]
+  },
+  "D2.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.02",
+     "seconds": 3.09,
+     "loop": null,
+     "lufs": -21.8,
+     "peakDb": -3,
+     "index": 0,
+     "id": "D2.02",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.02.wav"
+    }
+   ]
+  },
+  "D2.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.03",
+     "seconds": 5.72,
+     "loop": null,
+     "lufs": -22.3,
+     "peakDb": -6,
+     "index": 0,
+     "id": "D2.03",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.03.wav"
+    }
+   ]
+  },
+  "D2.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.04",
+     "seconds": 1.295,
+     "loop": null,
+     "lufs": -20.2,
+     "peakDb": -4.4,
+     "index": 0,
+     "id": "D2.04",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.04.wav"
+    }
+   ]
+  },
+  "D2.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.05",
+     "seconds": 3.435,
+     "loop": null,
+     "lufs": -21.8,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "D2.05",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.05.wav"
+    }
+   ]
+  },
+  "D2.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.06",
+     "seconds": 4.99,
+     "loop": null,
+     "lufs": -21.4,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "D2.06",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.06.wav"
+    }
+   ]
+  },
+  "D2.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.07",
+     "seconds": 2.415,
+     "loop": null,
+     "lufs": -27.5,
+     "peakDb": -9.1,
+     "index": 0,
+     "id": "D2.07",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.07.wav"
+    }
+   ]
+  },
+  "D2.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.08",
+     "seconds": 1.08,
+     "loop": null,
+     "lufs": -16.4,
+     "peakDb": -2.7,
+     "index": 0,
+     "id": "D2.08",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.08.wav"
+    }
+   ]
+  },
+  "D2.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.09",
+     "seconds": 4.275,
+     "loop": null,
+     "lufs": -25.9,
+     "peakDb": -6.9,
+     "index": 0,
+     "id": "D2.09",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.09.wav"
+    }
+   ]
+  },
+  "D2.10": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.10",
+     "seconds": 3.54,
+     "loop": null,
+     "lufs": -19.3,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "D2.10",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.10.wav"
+    }
+   ]
+  },
+  "D2.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.11",
+     "seconds": 1.02,
+     "loop": null,
+     "lufs": -19.2,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "D2.11",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.11.wav"
+    }
+   ]
+  },
+  "D2.12": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.12",
+     "seconds": 2.54,
+     "loop": null,
+     "lufs": -16.5,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "D2.12",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.12.wav"
+    }
+   ]
+  },
+  "D2.70": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.70",
+     "seconds": 4.885,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "D2.70",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.70.wav"
+    }
+   ]
+  },
+  "D2.71": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.71",
+     "seconds": 2.47,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -4.1,
+     "index": 0,
+     "id": "D2.71",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.71.wav"
+    }
+   ]
+  },
+  "D2.72": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.72",
+     "seconds": 3.74,
+     "loop": null,
+     "lufs": -19.2,
+     "peakDb": -0.9,
+     "index": 0,
+     "id": "D2.72",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.72.wav"
+    }
+   ]
+  },
+  "D2.73": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.73",
+     "seconds": 1.535,
+     "loop": null,
+     "lufs": -18,
+     "peakDb": -3.6,
+     "index": 0,
+     "id": "D2.73",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.73.wav"
+    }
+   ]
+  },
+  "D2.74": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.74",
+     "seconds": 2.93,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "D2.74",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.74.wav"
+    }
+   ]
+  },
+  "D2.75": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.75",
+     "seconds": 4.27,
+     "loop": null,
+     "lufs": -22.3,
+     "peakDb": -2.9,
+     "index": 0,
+     "id": "D2.75",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.75.wav"
+    }
+   ]
+  },
+  "D2.76": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.76",
+     "seconds": 0.97,
+     "loop": null,
+     "lufs": -27.7,
+     "peakDb": -14.5,
+     "index": 0,
+     "id": "D2.76",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.76.wav"
+    }
+   ]
+  },
+  "D2.77": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.77",
+     "seconds": 3.47,
+     "loop": null,
+     "lufs": -21.3,
+     "peakDb": -2.4,
+     "index": 0,
+     "id": "D2.77",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.77.wav"
+    }
+   ]
+  },
+  "D2.78": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.78",
+     "seconds": 1.95,
+     "loop": null,
+     "lufs": -18.7,
+     "peakDb": -1.4,
+     "index": 0,
+     "id": "D2.78",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.78.wav"
+    }
+   ]
+  },
+  "D2.79": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.79",
+     "seconds": 5.61,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "D2.79",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.79.wav"
+    }
+   ]
+  },
+  "D2.80": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.80",
+     "seconds": 1.94,
+     "loop": null,
+     "lufs": -20.5,
+     "peakDb": -3.4,
+     "index": 0,
+     "id": "D2.80",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.80.wav"
+    }
+   ]
+  },
+  "D2.81": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.81",
+     "seconds": 1.24,
+     "loop": null,
+     "lufs": -24.3,
+     "peakDb": -4.8,
+     "index": 0,
+     "id": "D2.81",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.81.wav"
+    }
+   ]
+  },
+  "D2.82": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.82",
+     "seconds": 1.47,
+     "loop": null,
+     "lufs": -20.3,
+     "peakDb": -4.4,
+     "index": 0,
+     "id": "D2.82",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.82.wav"
+    }
+   ]
+  },
+  "D2.83": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.83",
+     "seconds": 2.74,
+     "loop": null,
+     "lufs": -19.2,
+     "peakDb": -4.2,
+     "index": 0,
+     "id": "D2.83",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.83.wav"
+    }
+   ]
+  },
+  "D2.84": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.84",
+     "seconds": 2.51,
+     "loop": null,
+     "lufs": -19.9,
+     "peakDb": -1.7,
+     "index": 0,
+     "id": "D2.84",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.84.wav"
+    }
+   ]
+  },
+  "D2.r01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.r01",
+     "seconds": 1.7,
+     "loop": null,
+     "lufs": -31.7,
+     "peakDb": -17.8,
+     "index": 0,
+     "id": "D2.r01",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.r01.wav"
+    }
+   ]
+  },
+  "D2.r04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.r04",
+     "seconds": 0.74,
+     "loop": null,
+     "lufs": -29.4,
+     "peakDb": -11.4,
+     "index": 0,
+     "id": "D2.r04",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.r04.wav"
+    }
+   ]
   }
  },
  "notShipped": [
@@ -3169,36 +3889,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "A5.07",
-   "take": 1,
-   "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "peanut",
-   "take": 1,
-   "why": "the scene `peanut` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "head",
-   "take": 1,
-   "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "debt",
-   "take": 1,
-   "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "weather",
-   "take": 1,
-   "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "pride",
-   "take": 1,
-   "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   },
   {
    "row": "beer.cap",
@@ -3214,6 +3904,33 @@
    "why": [
     "the first take ships: `beer.cap.take1.wav` passed its measured checks and ships; its remake `beer.cap.take1.remake.wav`, bought on a blind description alone, is a take not kept (kit/addenda/009, sections 6 and 7, M25 and M26)",
     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Opening a bottle.\"; 2: \"Opening a soda can.\" (fails, a); 3: \"Opening a beverage can.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "glass.tip",
+   "id": "glass.tip.1",
+   "order": "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
+   "why": [
+    "no remake the manager answered for passed (M28): the first take ships as before, the row heads the list and goes back to the manager; no third buy. Its remake `glass.tip.take1.remake.wav`: PASS: its measured checks pass; PASS: its first sound lies within 0.3 s of the start (0.24 s); FAIL: its loudest slice lies in the first 1 s (2.85 s); PASS: at most 1 of 3 descriptions names breaking glass (0 of 3); the three descriptions (STATED by a tool): \"Shaking a pill bottle.\", \"Ice cubes rattling in a glass, then the glass is set down.\", \"Ice clinking in a glass.\"",
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "glass.tip",
+   "id": "glass.tip.2",
+   "order": "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
+   "why": [
+    "no remake the manager answered for passed (M28): the first take ships as before, the row heads the list and goes back to the manager; no third buy. Its remake `glass.tip.take2.remake.wav`: PASS: its measured checks pass; PASS: its first sound lies within 0.3 s of the start (0.23 s); FAIL: its loudest slice lies in the first 1 s (2.57 s); PASS: at most 1 of 3 descriptions names breaking glass (0 of 3); the three descriptions (STATED by a tool): \"A coin spinning and stopping.\", \"A coin spinning.\", \"A spinning top.\"",
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
+   ]
+  },
+  {
+   "row": "liquid.thrown",
+   "id": "liquid.thrown.1",
+   "order": "a take the manager's written answer puts at the head of the list (kit/addenda/009, section 6, M28)",
+   "why": [
+    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)",
+    "the manager's answer, to the head of the list (M28): no remake, by M25; it goes to the head of the list (two of three answers name breaking glass)"
    ]
   },
   {
@@ -3378,7 +4095,8 @@
    "id": "cards.pickup.2",
    "order": "two of three blind descriptions name something in must_not",
    "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)"
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)",
+    "the manager's answer (M28): no remake; it ships, named with the tool's words"
    ]
   },
   {
@@ -3386,7 +4104,8 @@
    "id": "cards.pickup.3",
    "order": "two of three blind descriptions name something in must_not",
    "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)"
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)",
+    "the manager's answer (M28): no remake; it ships, named with the tool's words"
    ]
   },
   {
@@ -3402,23 +4121,62 @@
    "id": "table.knock.2",
    "order": "two of three blind descriptions name something in must_not",
    "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)"
+    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
+    "the manager's answer (M28): no remake; it ships, named with the tool's words"
    ]
   },
   {
-   "row": "glass.tip",
-   "id": "glass.tip.1",
-   "order": "two of three blind descriptions name something in must_not",
+   "row": "A1.02",
+   "id": "A1.02",
+   "piece": "A1.02",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
    ]
   },
   {
-   "row": "glass.tip",
-   "id": "glass.tip.2",
-   "order": "two of three blind descriptions name something in must_not",
+   "row": "A5.07",
+   "id": "A5.07",
+   "piece": "A5.07",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+   ]
+  },
+  {
+   "row": "D1.82",
+   "id": "D1.82",
+   "piece": "bottle",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "D2.02",
+   "id": "D2.02",
+   "piece": "weather",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "D2.04",
+   "id": "D2.04",
+   "piece": "weather",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"A signal for what?\"; small.en heard \"The signal for what?\"; medium.en heard \"The signal for what?\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+   ]
+  },
+  {
+   "row": "D2.10",
+   "id": "D2.10",
+   "piece": "weather",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
    ]
   },
   {
@@ -3871,14 +4629,12 @@
   },
   {
    "row": "liquid.thrown",
-   "id": "liquid.thrown.1",
+   "id": "liquid.thrown.2",
    "ids": [
-    "liquid.thrown.1",
     "liquid.thrown.2"
    ],
    "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
    "why": [
-    "liquid.thrown.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)",
     "liquid.thrown.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A match being struck and dropping into water.\" (fails, b); 2: \"Lighting a match.\" (fails, b); 3: \"A click followed by fizzing.\" (fails, b)"
    ]
   },
@@ -4378,6 +5134,24 @@
    "why": [
     "hair.ruffle.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Someone snoring.\" (fails, b); 2: \"Snoring.\" (fails, b); 3: \"A person snoring.\" (fails, b)",
     "hair.ruffle.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A short burst of aerosol spray.\" (fails, b); 2: \"Striking a match\" (fails, b); 3: \"Scraping and scratching\""
+   ]
+  },
+  {
+   "row": "A6.66",
+   "id": "A6.66",
+   "piece": "A6.66",
+   "order": "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
+   "why": [
+    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+   ]
+  },
+  {
+   "row": "A7.09",
+   "id": "A7.09",
+   "piece": "A7.09",
+   "order": "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
+   "why": [
+    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
    ]
   }
  ],
@@ -6523,7 +7297,8 @@
      }
     },
     "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)"
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards\" (fails, a)",
+     "the manager's answer (M28): no remake; it ships, named with the tool's words"
     ]
    },
    {
@@ -6588,7 +7363,8 @@
      }
     },
     "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)"
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Shuffling cards.\" (fails, a); 2: \"Shuffling cards.\" (fails, a); 3: \"Shuffling cards.\" (fails, a)",
+     "the manager's answer (M28): no remake; it ships, named with the tool's words"
     ]
    },
    {
@@ -8166,7 +8942,8 @@
      }
     },
     "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)"
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Someone knocking on a door.\" (fails, a); 2: \"Knocking on a door.\" (fails, a); 3: \"Knocking on a door.\" (fails, a)",
+     "the manager's answer (M28): no remake; it ships, named with the tool's words"
     ]
    },
    {
@@ -10200,6 +10977,10 @@
      "end": 3.1
     },
     "seconds": 4,
+    "listenFirst": [
+     "no remake the manager answered for passed (M28): the first take ships as before, the row heads the list and goes back to the manager; no third buy. Its remake `glass.tip.take1.remake.wav`: PASS: its measured checks pass; PASS: its first sound lies within 0.3 s of the start (0.24 s); FAIL: its loudest slice lies in the first 1 s (2.85 s); PASS: at most 1 of 3 descriptions names breaking glass (0 of 3); the three descriptions (STATED by a tool): \"Shaking a pill bottle.\", \"Ice cubes rattling in a glass, then the glass is set down.\", \"Ice clinking in a glass.\"",
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/glass.tip.1.ogg",
@@ -10235,10 +11016,7 @@
        ]
       }
      }
-    },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A coin spinning, followed by glass breaking.\" (fails, a); 2: \"Coin spinning and glass breaking.\" (fails, a); 3: \"A coin spinning followed by glass breaking.\" (fails, a)"
-    ]
+    }
    },
    {
     "id": "glass.tip.2",
@@ -10255,6 +11033,10 @@
      "end": 3.26
     },
     "seconds": 4,
+    "listenFirst": [
+     "no remake the manager answered for passed (M28): the first take ships as before, the row heads the list and goes back to the manager; no third buy. Its remake `glass.tip.take2.remake.wav`: PASS: its measured checks pass; PASS: its first sound lies within 0.3 s of the start (0.23 s); FAIL: its loudest slice lies in the first 1 s (2.57 s); PASS: at most 1 of 3 descriptions names breaking glass (0 of 3); the three descriptions (STATED by a tool): \"A coin spinning and stopping.\", \"A coin spinning.\", \"A spinning top.\"",
+     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/glass.tip.2.ogg",
@@ -10290,10 +11072,7 @@
        ]
       }
      }
-    },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three answers name something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"Liquid bubbling and glass breaking.\" (fails, a); 2: \"Slurping and a glass clinking.\" (fails, b); 3: \"Glass being wiped, then shattering.\" (fails, a)"
-    ]
+    }
    },
    {
     "id": "bottle.down.1",
@@ -11287,7 +12066,8 @@
      }
     },
     "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)"
+     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A clapperboard snapping and glass shattering.\" (fails, b); 2: \"Glass breaking.\" (fails, b); 3: \"A sharp snap followed by a clatter.\" (fails, b)",
+     "the manager's answer, to the head of the list (M28): no remake, by M25; it goes to the head of the list (two of three answers name breaking glass)"
     ]
    },
    {
@@ -18562,7 +19342,10 @@
       "lufs": -17.6,
       "timing": "public/audio/mp3/voice/A1.02.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
    },
    {
     "id": "A2.01",
@@ -18710,6 +19493,58 @@
       "timing": "public/audio/mp3/voice/A5.01.json"
      }
     }
+   },
+   {
+    "id": "A5.07",
+    "piece": "A5.07",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.07.wav",
+    "gainDb": 0,
+    "seconds": 0.85,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.07.ogg",
+      "bytes": 7387,
+      "sha256": "38462945f3f1a1be",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/A5.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.07.mp3",
+      "bytes": 7316,
+      "sha256": "5c55980264c8bec7",
+      "seconds": 0.85,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.850 s on disk against 0.850 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/A5.07.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
    },
    {
     "id": "A5.16",
@@ -18865,44 +19700,44 @@
     "kind": "line",
     "source": "audio/voice/cuts/A5.33.wav",
     "gainDb": 0,
-    "seconds": 1.52,
+    "seconds": 1.59,
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.33.ogg",
-      "bytes": 13664,
-      "sha256": "de38efc889613bcf",
-      "seconds": 1.52,
+      "bytes": 14499,
+      "sha256": "98ca8b645a327836",
+      "seconds": 1.59,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -1.7,
+      "peakDb": -3.3,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
-        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 76320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.590 s on disk against 1.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18,
+      "lufs": -17.5,
       "timing": "public/audio/opus/voice/A5.33.json"
      },
      "mp3": {
       "file": "public/audio/mp3/voice/A5.33.mp3",
-      "bytes": 12692,
-      "sha256": "43b8db8ac66a48f9",
-      "seconds": 1.52,
+      "bytes": 13268,
+      "sha256": "095ded0e64ab233c",
+      "seconds": 1.59,
       "channels": 1,
       "rate": 48000,
-      "peakDb": -2.6,
+      "peakDb": -3.8,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 72960 samples at 48000 Hz",
-        "PASS: the shipped file's length: 1.520 s on disk against 1.520 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+        "PASS: the shipped file decodes: 76320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.590 s on disk against 1.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.8 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
        ]
       },
-      "lufs": -18.2,
+      "lufs": -17.8,
       "timing": "public/audio/mp3/voice/A5.33.json"
      }
     }
@@ -19297,7 +20132,10 @@
       "lufs": -25.8,
       "timing": "public/audio/mp3/voice/A6.66.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+    ]
    },
    {
     "id": "A6.79",
@@ -19444,7 +20282,10 @@
       "lufs": -21.4,
       "timing": "public/audio/mp3/voice/A7.09.json"
      }
-    }
+    },
+    "listenFirst": [
+     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+    ]
    },
    {
     "id": "A9.16",
@@ -19590,6 +20431,692 @@
       },
       "lufs": -22.3,
       "timing": "public/audio/mp3/voice/A10.41.json"
+     }
+    }
+   },
+   {
+    "id": "C6.19",
+    "piece": "peanut",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/C6.19.wav",
+    "gainDb": -0.1,
+    "seconds": 2.82,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.19.ogg",
+      "bytes": 25758,
+      "sha256": "da9553906045e9d1",
+      "seconds": 2.82,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 135360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.820 s on disk against 2.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -15.4,
+      "timing": "public/audio/opus/voice/C6.19.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.19.mp3",
+      "bytes": 23060,
+      "sha256": "70023421d75bfe2f",
+      "seconds": 2.82,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 135360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.820 s on disk against 2.820 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -15.6,
+      "timing": "public/audio/mp3/voice/C6.19.json"
+     }
+    }
+   },
+   {
+    "id": "C6.20",
+    "piece": "peanut",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/C6.20.wav",
+    "gainDb": -0.1,
+    "seconds": 4.25,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.20.ogg",
+      "bytes": 40278,
+      "sha256": "82010f77ff4be763",
+      "seconds": 4.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.250 s on disk against 4.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/opus/voice/C6.20.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.20.mp3",
+      "bytes": 34580,
+      "sha256": "91ff3ccc9b13f7a0",
+      "seconds": 4.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.250 s on disk against 4.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/mp3/voice/C6.20.json"
+     }
+    }
+   },
+   {
+    "id": "C6.21",
+    "piece": "peanut",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.21.wav",
+    "gainDb": 0,
+    "seconds": 2.54,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.21.ogg",
+      "bytes": 19042,
+      "sha256": "215623700d93199d",
+      "seconds": 2.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.540 s on disk against 2.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -26.7,
+      "timing": "public/audio/opus/voice/C6.21.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.21.mp3",
+      "bytes": 20756,
+      "sha256": "0dd040d9046ea85c",
+      "seconds": 2.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.540 s on disk against 2.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -27,
+      "timing": "public/audio/mp3/voice/C6.21.json"
+     }
+    }
+   },
+   {
+    "id": "C6.22",
+    "piece": "peanut",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.22.wav",
+    "gainDb": 0,
+    "seconds": 1.64,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.22.ogg",
+      "bytes": 14726,
+      "sha256": "c09716173895a4b7",
+      "seconds": 1.64,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 78720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.640 s on disk against 1.640 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/opus/voice/C6.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.22.mp3",
+      "bytes": 13652,
+      "sha256": "77e885ab6c33ca64",
+      "seconds": 1.64,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 78720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.640 s on disk against 1.640 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/C6.22.json"
+     }
+    }
+   },
+   {
+    "id": "C6.23",
+    "piece": "peanut",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.23.wav",
+    "gainDb": 0,
+    "seconds": 2.645,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.23.ogg",
+      "bytes": 24468,
+      "sha256": "70c2ef6fad15f9e5",
+      "seconds": 2.645,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -0.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 126960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.645 s on disk against 2.645 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.8 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -15.5,
+      "timing": "public/audio/opus/voice/C6.23.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.23.mp3",
+      "bytes": 21716,
+      "sha256": "1bd933624760fcd6",
+      "seconds": 2.645,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 126960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.645 s on disk against 2.645 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -15.9,
+      "timing": "public/audio/mp3/voice/C6.23.json"
+     }
+    }
+   },
+   {
+    "id": "C6.24",
+    "piece": "peanut",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.24.wav",
+    "gainDb": 0,
+    "seconds": 0.94,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.24.ogg",
+      "bytes": 10505,
+      "sha256": "d30f194a3adf6f3e",
+      "seconds": 0.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.1,
+      "timing": "public/audio/opus/voice/C6.24.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.24.mp3",
+      "bytes": 8084,
+      "sha256": "0fde9dee35aea858",
+      "seconds": 0.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -0.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 45120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.940 s on disk against 0.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.8 dB against -1.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/mp3/voice/C6.24.json"
+     }
+    }
+   },
+   {
+    "id": "C14.01",
+    "piece": "head",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C14.01.wav",
+    "gainDb": 0,
+    "seconds": 3.025,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C14.01.ogg",
+      "bytes": 25586,
+      "sha256": "e1c6b05ae473245f",
+      "seconds": 3.025,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 145200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.025 s on disk against 3.025 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -25.3,
+      "timing": "public/audio/opus/voice/C14.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C14.01.mp3",
+      "bytes": 24788,
+      "sha256": "feb43bc5fe84e82e",
+      "seconds": 3.025,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 145200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.025 s on disk against 3.025 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.1 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -25.4,
+      "timing": "public/audio/mp3/voice/C14.01.json"
+     }
+    }
+   },
+   {
+    "id": "C14.02",
+    "piece": "head",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C14.02.wav",
+    "gainDb": 0,
+    "seconds": 3.47,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C14.02.ogg",
+      "bytes": 28654,
+      "sha256": "f95857f04c53fcf5",
+      "seconds": 3.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 166560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.470 s on disk against 3.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/opus/voice/C14.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C14.02.mp3",
+      "bytes": 28244,
+      "sha256": "96f4dd9c1bba84f0",
+      "seconds": 3.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 166560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.470 s on disk against 3.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/mp3/voice/C14.02.json"
+     }
+    }
+   },
+   {
+    "id": "C14.03",
+    "piece": "head",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C14.03.wav",
+    "gainDb": 0,
+    "seconds": 1.56,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C14.03.ogg",
+      "bytes": 15237,
+      "sha256": "0a733279f937e6d3",
+      "seconds": 1.56,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 74880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.560 s on disk against 1.560 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/C14.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C14.03.mp3",
+      "bytes": 12884,
+      "sha256": "171c5084bec28a4d",
+      "seconds": 1.56,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 74880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.560 s on disk against 1.560 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/C14.03.json"
+     }
+    }
+   },
+   {
+    "id": "C14.04",
+    "piece": "head",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C14.04.wav",
+    "gainDb": 0,
+    "seconds": 1.11,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C14.04.ogg",
+      "bytes": 9223,
+      "sha256": "272059a4b6ae1997",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -23.5,
+      "timing": "public/audio/opus/voice/C14.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C14.04.mp3",
+      "bytes": 9428,
+      "sha256": "6676caf9a4253b64",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -23.9,
+      "timing": "public/audio/mp3/voice/C14.04.json"
+     }
+    }
+   },
+   {
+    "id": "D1.01",
+    "piece": "debt",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.01.wav",
+    "gainDb": 0,
+    "seconds": 3.045,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.01.ogg",
+      "bytes": 30988,
+      "sha256": "58a34e4c93a56d44",
+      "seconds": 3.045,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.045 s on disk against 3.045 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/opus/voice/D1.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.01.mp3",
+      "bytes": 24788,
+      "sha256": "d7dc48d73e7a8351",
+      "seconds": 3.045,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 146160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.045 s on disk against 3.045 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.2,
+      "timing": "public/audio/mp3/voice/D1.01.json"
+     }
+    }
+   },
+   {
+    "id": "D1.02",
+    "piece": "debt",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.02.wav",
+    "gainDb": 0,
+    "seconds": 0.84,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.02.ogg",
+      "bytes": 7940,
+      "sha256": "94a7bb4b4b50cf7d",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/opus/voice/D1.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.02.mp3",
+      "bytes": 7124,
+      "sha256": "3788394b4df87578",
+      "seconds": 0.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 40320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.840 s on disk against 0.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.6,
+      "timing": "public/audio/mp3/voice/D1.02.json"
+     }
+    }
+   },
+   {
+    "id": "D1.03",
+    "piece": "debt",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/levelled/D1.03.wav",
+    "gainDb": -0.1,
+    "seconds": 2.175,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.03.ogg",
+      "bytes": 20963,
+      "sha256": "bc556ec2a64117fc",
+      "seconds": 2.175,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 104400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.175 s on disk against 2.175 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/opus/voice/D1.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.03.mp3",
+      "bytes": 17876,
+      "sha256": "6af4b89ae6ab61c6",
+      "seconds": 2.175,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 104400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.175 s on disk against 2.175 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.9 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19,
+      "timing": "public/audio/mp3/voice/D1.03.json"
+     }
+    }
+   },
+   {
+    "id": "D1.04",
+    "piece": "debt",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D1.04.wav",
+    "gainDb": 0,
+    "seconds": 2.47,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.04.ogg",
+      "bytes": 23101,
+      "sha256": "294a2c74779fc1cb",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/D1.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.04.mp3",
+      "bytes": 20180,
+      "sha256": "ee0484ca8fdc8e90",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -1.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/mp3/voice/D1.04.json"
      }
     }
    },
@@ -19983,6 +21510,58 @@
       "lufs": -24,
       "timing": "public/audio/mp3/voice/D1.82.json"
      }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"New guy didn't hear that.\"; small.en heard \"Nuke, I didn't hear that.\"; medium.en heard \"No guy didn't hear that.\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "D1.r01",
+    "piece": "debt",
+    "speaker": "Sal",
+    "kind": "cue",
+    "source": "audio/voice/cuts/D1.r01.wav",
+    "gainDb": 0,
+    "seconds": 1.26,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D1.r01.ogg",
+      "bytes": 9833,
+      "sha256": "f35df075bdab5fdb",
+      "seconds": 1.26,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.260 s on disk against 1.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -26.3,
+      "timing": "public/audio/opus/voice/D1.r01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D1.r01.mp3",
+      "bytes": 10580,
+      "sha256": "02b3a9de43ab528d",
+      "seconds": 1.26,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 60480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.260 s on disk against 1.260 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -26.8,
+      "timing": "public/audio/mp3/voice/D1.r01.json"
+     }
     }
    },
    {
@@ -20033,6 +21612,1436 @@
       "timing": "public/audio/mp3/voice/D1.r03.json"
      }
     }
+   },
+   {
+    "id": "D2.01",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.01.wav",
+    "gainDb": 0,
+    "seconds": 3.3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.01.ogg",
+      "bytes": 33944,
+      "sha256": "4f45c022b31716eb",
+      "seconds": 3.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 158400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.300 s on disk against 3.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.7,
+      "timing": "public/audio/opus/voice/D2.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.01.mp3",
+      "bytes": 26900,
+      "sha256": "769829e2ca116ea7",
+      "seconds": 3.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 158400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.300 s on disk against 3.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/mp3/voice/D2.01.json"
+     }
+    }
+   },
+   {
+    "id": "D2.02",
+    "piece": "weather",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.02.wav",
+    "gainDb": 0,
+    "seconds": 3.09,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.02.ogg",
+      "bytes": 26002,
+      "sha256": "4f5f41e8392eb542",
+      "seconds": 3.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 148320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.090 s on disk against 3.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/opus/voice/D2.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.02.mp3",
+      "bytes": 25172,
+      "sha256": "1efd8a9da45c568a",
+      "seconds": 3.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 148320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.090 s on disk against 3.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -22.2,
+      "timing": "public/audio/mp3/voice/D2.02.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "D2.03",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.03.wav",
+    "gainDb": 0,
+    "seconds": 5.72,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.03.ogg",
+      "bytes": 49521,
+      "sha256": "1c42004eba1d6ae0",
+      "seconds": 5.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 274560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.720 s on disk against 5.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/opus/voice/D2.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.03.mp3",
+      "bytes": 46292,
+      "sha256": "9de51844de267837",
+      "seconds": 5.72,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 274560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.720 s on disk against 5.720 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -5.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -22.1,
+      "timing": "public/audio/mp3/voice/D2.03.json"
+     }
+    }
+   },
+   {
+    "id": "D2.04",
+    "piece": "weather",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.04.wav",
+    "gainDb": 0,
+    "seconds": 1.295,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.04.ogg",
+      "bytes": 12398,
+      "sha256": "979b284aade86c2f",
+      "seconds": 1.295,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.295 s on disk against 1.295 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.2,
+      "timing": "public/audio/opus/voice/D2.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.04.mp3",
+      "bytes": 10772,
+      "sha256": "553d4951f962db3e",
+      "seconds": 1.295,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 62160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.295 s on disk against 1.295 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -3.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/mp3/voice/D2.04.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"A signal for what?\"; small.en heard \"The signal for what?\"; medium.en heard \"The signal for what?\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "D2.05",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.05.wav",
+    "gainDb": 0,
+    "seconds": 3.435,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.05.ogg",
+      "bytes": 31867,
+      "sha256": "6d0520ec2a083b1b",
+      "seconds": 3.435,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 164880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.435 s on disk against 3.435 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/opus/voice/D2.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.05.mp3",
+      "bytes": 28052,
+      "sha256": "00e48adfbd761990",
+      "seconds": 3.435,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 164880 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.435 s on disk against 3.435 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.9,
+      "timing": "public/audio/mp3/voice/D2.05.json"
+     }
+    }
+   },
+   {
+    "id": "D2.06",
+    "piece": "weather",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.06.wav",
+    "gainDb": 0,
+    "seconds": 4.99,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.06.ogg",
+      "bytes": 47991,
+      "sha256": "99a871b4af88efec",
+      "seconds": 4.99,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 239520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.990 s on disk against 4.990 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.4,
+      "timing": "public/audio/opus/voice/D2.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.06.mp3",
+      "bytes": 40340,
+      "sha256": "c7ef7b7d6c757042",
+      "seconds": 4.99,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 239520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.990 s on disk against 4.990 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.7,
+      "timing": "public/audio/mp3/voice/D2.06.json"
+     }
+    }
+   },
+   {
+    "id": "D2.07",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.07.wav",
+    "gainDb": 0,
+    "seconds": 2.415,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.07.ogg",
+      "bytes": 21485,
+      "sha256": "8b34141fe2232598",
+      "seconds": 2.415,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -9.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 115920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.415 s on disk against 2.415 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.1 dB against -10.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -27.5,
+      "timing": "public/audio/opus/voice/D2.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.07.mp3",
+      "bytes": 19796,
+      "sha256": "b335c4ffa35a02e4",
+      "seconds": 2.415,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -9.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 115920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.415 s on disk against 2.415 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.8 dB against -10.0 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -27.5,
+      "timing": "public/audio/mp3/voice/D2.07.json"
+     }
+    }
+   },
+   {
+    "id": "D2.08",
+    "piece": "weather",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.08.wav",
+    "gainDb": 0,
+    "seconds": 1.08,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.08.ogg",
+      "bytes": 10838,
+      "sha256": "4a0dc1cabec1f8f7",
+      "seconds": 1.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.080 s on disk against 1.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.4,
+      "timing": "public/audio/opus/voice/D2.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.08.mp3",
+      "bytes": 9044,
+      "sha256": "3e9f79e8d716e30a",
+      "seconds": 1.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.080 s on disk against 1.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.7,
+      "timing": "public/audio/mp3/voice/D2.08.json"
+     }
+    }
+   },
+   {
+    "id": "D2.09",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.09.wav",
+    "gainDb": 0,
+    "seconds": 4.275,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.09.ogg",
+      "bytes": 40343,
+      "sha256": "0b523b9ecb7bfc27",
+      "seconds": 4.275,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 205200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.275 s on disk against 4.275 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -25.9,
+      "timing": "public/audio/opus/voice/D2.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.09.mp3",
+      "bytes": 34772,
+      "sha256": "3791d2cedacf334a",
+      "seconds": 4.275,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -7.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 205200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.275 s on disk against 4.275 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -26,
+      "timing": "public/audio/mp3/voice/D2.09.json"
+     }
+    }
+   },
+   {
+    "id": "D2.10",
+    "piece": "weather",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.10.wav",
+    "gainDb": 0,
+    "seconds": 3.54,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.10.ogg",
+      "bytes": 32088,
+      "sha256": "3e16bf3b18f947be",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.3,
+      "timing": "public/audio/opus/voice/D2.10.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.10.mp3",
+      "bytes": 28820,
+      "sha256": "72cdc8caa3583767",
+      "seconds": 3.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 169920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.540 s on disk against 3.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.6,
+      "timing": "public/audio/mp3/voice/D2.10.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    ]
+   },
+   {
+    "id": "D2.11",
+    "piece": "weather",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.11.wav",
+    "gainDb": 0,
+    "seconds": 1.02,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.11.ogg",
+      "bytes": 10109,
+      "sha256": "1bad03d7a4d6e74a",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/opus/voice/D2.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.11.mp3",
+      "bytes": 8660,
+      "sha256": "971055c78b63be5b",
+      "seconds": 1.02,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 48960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.020 s on disk against 1.020 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.7 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.5,
+      "timing": "public/audio/mp3/voice/D2.11.json"
+     }
+    }
+   },
+   {
+    "id": "D2.12",
+    "piece": "weather",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.12.wav",
+    "gainDb": 0,
+    "seconds": 2.54,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.12.ogg",
+      "bytes": 24411,
+      "sha256": "6ddf3d5db4b57cc4",
+      "seconds": 2.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.540 s on disk against 2.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.5,
+      "timing": "public/audio/opus/voice/D2.12.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.12.mp3",
+      "bytes": 20756,
+      "sha256": "f50851c7c17de773",
+      "seconds": 2.54,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 121920 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.540 s on disk against 2.540 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -16.8,
+      "timing": "public/audio/mp3/voice/D2.12.json"
+     }
+    }
+   },
+   {
+    "id": "D2.70",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.70.wav",
+    "gainDb": 0,
+    "seconds": 4.885,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.70.ogg",
+      "bytes": 43245,
+      "sha256": "174096e2fdb2bf98",
+      "seconds": 4.885,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 234480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.885 s on disk against 4.885 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/D2.70.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.70.mp3",
+      "bytes": 39572,
+      "sha256": "3a2e9a98b6700b1d",
+      "seconds": 4.885,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 234480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.885 s on disk against 4.885 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/mp3/voice/D2.70.json"
+     }
+    }
+   },
+   {
+    "id": "D2.71",
+    "piece": "pride",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.71.wav",
+    "gainDb": 0,
+    "seconds": 2.47,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.71.ogg",
+      "bytes": 22750,
+      "sha256": "e13aaa7505e2a21e",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/D2.71.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.71.mp3",
+      "bytes": 20180,
+      "sha256": "293be6c2b3ab367b",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -4.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/D2.71.json"
+     }
+    }
+   },
+   {
+    "id": "D2.72",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.72.wav",
+    "gainDb": 0,
+    "seconds": 3.74,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.72.ogg",
+      "bytes": 32999,
+      "sha256": "735e2ebd74e55bfe",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -0.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -0.9 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/opus/voice/D2.72.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.72.mp3",
+      "bytes": 30356,
+      "sha256": "5f70a087e3aa52f2",
+      "seconds": 3.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 179520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.740 s on disk against 3.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.7,
+      "timing": "public/audio/mp3/voice/D2.72.json"
+     }
+    }
+   },
+   {
+    "id": "D2.73",
+    "piece": "pride",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.73.wav",
+    "gainDb": 0,
+    "seconds": 1.535,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.73.ogg",
+      "bytes": 14793,
+      "sha256": "b725c87d1588b1a5",
+      "seconds": 1.535,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 73680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.535 s on disk against 1.535 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.6 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18,
+      "timing": "public/audio/opus/voice/D2.73.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.73.mp3",
+      "bytes": 12692,
+      "sha256": "268aaa5239cc8a83",
+      "seconds": 1.535,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 73680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.535 s on disk against 1.535 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/D2.73.json"
+     }
+    }
+   },
+   {
+    "id": "D2.74",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.74.wav",
+    "gainDb": 0,
+    "seconds": 2.93,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.74.ogg",
+      "bytes": 26142,
+      "sha256": "31afcff9508fe7fd",
+      "seconds": 2.93,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 140640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.930 s on disk against 2.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/D2.74.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.74.mp3",
+      "bytes": 24020,
+      "sha256": "d6dbee8fe3f52ead",
+      "seconds": 2.93,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 140640 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.930 s on disk against 2.930 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.3 dB against -1.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/D2.74.json"
+     }
+    }
+   },
+   {
+    "id": "D2.75",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.75.wav",
+    "gainDb": 0,
+    "seconds": 4.27,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.75.ogg",
+      "bytes": 37291,
+      "sha256": "289d043fb2c4690a",
+      "seconds": 4.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.270 s on disk against 4.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/opus/voice/D2.75.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.75.mp3",
+      "bytes": 34580,
+      "sha256": "3279bd51e69b516d",
+      "seconds": 4.27,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 204960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.270 s on disk against 4.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -22.5,
+      "timing": "public/audio/mp3/voice/D2.75.json"
+     }
+    }
+   },
+   {
+    "id": "D2.76",
+    "piece": "pride",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.76.wav",
+    "gainDb": 0,
+    "seconds": 0.97,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.76.ogg",
+      "bytes": 7711,
+      "sha256": "59e9ad0ed21dce76",
+      "seconds": 0.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -14.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 46560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.970 s on disk against 0.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.5 dB against -14.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -27.7,
+      "timing": "public/audio/opus/voice/D2.76.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.76.mp3",
+      "bytes": 8276,
+      "sha256": "6de72e5cf31f39d2",
+      "seconds": 0.97,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -14.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 46560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.970 s on disk against 0.970 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -14.7 dB against -14.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.6 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -28,
+      "timing": "public/audio/mp3/voice/D2.76.json"
+     }
+    }
+   },
+   {
+    "id": "D2.77",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.77.wav",
+    "gainDb": 0,
+    "seconds": 3.47,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.77.ogg",
+      "bytes": 30096,
+      "sha256": "3c1b1ff068160832",
+      "seconds": 3.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 166560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.470 s on disk against 3.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/opus/voice/D2.77.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.77.mp3",
+      "bytes": 28244,
+      "sha256": "aae4801d4bf2e38a",
+      "seconds": 3.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 166560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.470 s on disk against 3.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -21.3,
+      "timing": "public/audio/mp3/voice/D2.77.json"
+     }
+    }
+   },
+   {
+    "id": "D2.78",
+    "piece": "pride",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.78.wav",
+    "gainDb": 0,
+    "seconds": 1.95,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.78.ogg",
+      "bytes": 17646,
+      "sha256": "ddb00207360089b0",
+      "seconds": 1.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 93600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.950 s on disk against 1.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.4 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/opus/voice/D2.78.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.78.mp3",
+      "bytes": 16148,
+      "sha256": "2c1b106250aa5f01",
+      "seconds": 1.95,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 93600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.950 s on disk against 1.950 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.0 dB against -1.3 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/mp3/voice/D2.78.json"
+     }
+    }
+   },
+   {
+    "id": "D2.79",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.79.wav",
+    "gainDb": 0,
+    "seconds": 5.61,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.79.ogg",
+      "bytes": 50024,
+      "sha256": "0eb0de642e1b7267",
+      "seconds": 5.61,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 269280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.610 s on disk against 5.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/D2.79.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.79.mp3",
+      "bytes": 45332,
+      "sha256": "9b0be019d57f31cb",
+      "seconds": 5.61,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 269280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 5.610 s on disk against 5.610 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/mp3/voice/D2.79.json"
+     }
+    }
+   },
+   {
+    "id": "D2.80",
+    "piece": "pride",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.80.wav",
+    "gainDb": 0,
+    "seconds": 1.94,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.80.ogg",
+      "bytes": 17470,
+      "sha256": "4caa11076ab34646",
+      "seconds": 1.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 93120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.940 s on disk against 1.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/opus/voice/D2.80.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.80.mp3",
+      "bytes": 15956,
+      "sha256": "dd747a2f2f6f5488",
+      "seconds": 1.94,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 93120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.940 s on disk against 1.940 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.5 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/mp3/voice/D2.80.json"
+     }
+    }
+   },
+   {
+    "id": "D2.81",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.81.wav",
+    "gainDb": 0,
+    "seconds": 1.24,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.81.ogg",
+      "bytes": 11361,
+      "sha256": "64637dd2ce2cd3cb",
+      "seconds": 1.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.8 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -24.3,
+      "timing": "public/audio/opus/voice/D2.81.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.81.mp3",
+      "bytes": 10388,
+      "sha256": "60dcf4261c0bbd9a",
+      "seconds": 1.24,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.240 s on disk against 1.240 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.2 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -24.8,
+      "timing": "public/audio/mp3/voice/D2.81.json"
+     }
+    }
+   },
+   {
+    "id": "D2.82",
+    "piece": "pride",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.82.wav",
+    "gainDb": 0,
+    "seconds": 1.47,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.82.ogg",
+      "bytes": 13720,
+      "sha256": "1ed415f6bbab287b",
+      "seconds": 1.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 70560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.470 s on disk against 1.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/opus/voice/D2.82.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.82.mp3",
+      "bytes": 12308,
+      "sha256": "a0cd14ea8dea8a1a",
+      "seconds": 1.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 70560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.470 s on disk against 1.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/mp3/voice/D2.82.json"
+     }
+    }
+   },
+   {
+    "id": "D2.83",
+    "piece": "pride",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.83.wav",
+    "gainDb": 0,
+    "seconds": 2.74,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.83.ogg",
+      "bytes": 25168,
+      "sha256": "40c18bc3be083b76",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.2 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/opus/voice/D2.83.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.83.mp3",
+      "bytes": 22484,
+      "sha256": "4d0a22f99e9af9c5",
+      "seconds": 2.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 131520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.740 s on disk against 2.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.9 dB against -4.2 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.4,
+      "timing": "public/audio/mp3/voice/D2.83.json"
+     }
+    }
+   },
+   {
+    "id": "D2.84",
+    "piece": "pride",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/D2.84.wav",
+    "gainDb": 0,
+    "seconds": 2.51,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.84.ogg",
+      "bytes": 24427,
+      "sha256": "cd86576bfb4e6e49",
+      "seconds": 2.51,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.510 s on disk against 2.510 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -19.9,
+      "timing": "public/audio/opus/voice/D2.84.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.84.mp3",
+      "bytes": 20564,
+      "sha256": "529cae968724b716",
+      "seconds": 2.51,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 120480 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.510 s on disk against 2.510 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.7 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -20.3,
+      "timing": "public/audio/mp3/voice/D2.84.json"
+     }
+    }
+   },
+   {
+    "id": "D2.r01",
+    "piece": "weather",
+    "speaker": "Vince",
+    "kind": "cue",
+    "source": "audio/voice/cuts/D2.r01.wav",
+    "gainDb": 0,
+    "seconds": 1.7,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.r01.ogg",
+      "bytes": 12439,
+      "sha256": "0094971754d283a0",
+      "seconds": 1.7,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -17.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.700 s on disk against 1.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.8 dB against -18.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -31.7,
+      "timing": "public/audio/opus/voice/D2.r01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.r01.mp3",
+      "bytes": 14036,
+      "sha256": "02b3d5e24ef4492e",
+      "seconds": 1.7,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -17.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.700 s on disk against 1.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -17.9 dB against -18.1 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.4 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -31.9,
+      "timing": "public/audio/mp3/voice/D2.r01.json"
+     }
+    }
+   },
+   {
+    "id": "D2.r04",
+    "piece": "pride",
+    "speaker": "Vince",
+    "kind": "cue",
+    "source": "audio/voice/cuts/D2.r04.wav",
+    "gainDb": 0,
+    "seconds": 0.74,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.r04.ogg",
+      "bytes": 5907,
+      "sha256": "c8199c0c6ffc2aca",
+      "seconds": 0.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -11.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.4 dB against -11.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -29.4,
+      "timing": "public/audio/opus/voice/D2.r04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.r04.mp3",
+      "bytes": 6356,
+      "sha256": "8fec37209914d2df",
+      "seconds": 0.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -12.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 35520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.740 s on disk against 0.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -12.6 dB against -11.8 dB in the source (allowed 3 dB under); read in 10 parts, the part that lost most is 0.5 dB under its source (allowed 6 dB)"
+       ]
+      },
+      "lufs": -29.3,
+      "timing": "public/audio/mp3/voice/D2.r04.json"
+     }
+    }
    }
   ],
   "notShipped": [
@@ -20040,36 +23049,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "A5.07",
-    "take": 1,
-    "why": "the scene `A5.07` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "peanut",
-    "take": 1,
-    "why": "the scene `peanut` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "head",
-    "take": 1,
-    "why": "the scene `head` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "debt",
-    "take": 1,
-    "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "weather",
-    "take": 1,
-    "why": "the scene `weather` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "pride",
-    "take": 1,
-    "why": "the scene `pride` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    },
    {
     "row": "beer.cap",
