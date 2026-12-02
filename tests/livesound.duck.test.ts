@@ -58,6 +58,10 @@ const liveNight = async () => {
   sound.sitDown();
   await settle();
   const effects = (sound.parts().player?.buses as unknown as Record<string, FakeGain>).effects;
+  // What the table's sounds send to the room (M36 point 4): taken before the place, turned with them.
+  const feed = (sound.parts().player?.room as unknown as { feeds: Record<string, FakeGain> }).feeds.effects;
+  const feedBefore = feed.gain.calls.length;
+  const feedFirst = feed.gain.value;
   const before = effects.gain.calls.length;
   const firstGain = effects.gain.value;
   const startedAt = audio.currentTime;
@@ -72,7 +76,8 @@ const liveNight = async () => {
   });
   // The made-up clock stood at `startedAt` when tick 0 began: seconds from tick 0 are the clock's less that.
   const calls = effects.gain.calls.slice(before).map((c) => ({ ...c, time: c.time - startedAt }));
-  return { world, gain: gainOverTime(calls, firstGain), events: world.sound.events as readonly SoundEvent[] };
+  const feedCalls = feed.gain.calls.slice(feedBefore).map((c) => ({ ...c, time: c.time - startedAt }));
+  return { world, gain: gainOverTime(calls, firstGain), feed: gainOverTime(feedCalls, feedFirst), events: world.sound.events as readonly SoundEvent[] };
 };
 
 /** The instants both players are read at, in seconds from tick 0. */
@@ -118,6 +123,19 @@ describe("a plain sound under a line, in the live player (M35)", () => {
     expect(up.fromSeconds).toBeGreaterThanOrEqual(t.end - 1e-9);
     expect(up.fromSeconds).toBeLessThanOrEqual(t.end + 2 / hz + 1e-9);
     console.log(`Under a voice, the live player, MEASURED on the made-up graph: the line's row in tick ${LINE_TICK} (${t.start.toFixed(4)} s), its file ${LINE_SECONDS} s; down from ${down.fromSeconds.toFixed(4)} s over ${down.seconds.toFixed(3)} s to ${dbOf(down.to).toFixed(2)} dB; back from ${up.fromSeconds.toFixed(4)} s over ${up.seconds.toFixed(3)} s.`);
+  });
+  it("turns what the table's sounds send to the room with them: the same level at the same instants, the same ramps (M36 point 4)", async () => {
+    const { gain, feed } = await liveNight();
+    const t = instants();
+    expect(dbOf(feed.at(t.before))).toBeCloseTo(0, 6);
+    expect(dbOf(feed.at(t.inside))).toBeCloseTo(-config.mix.voiceOverRestMinDb, 6);
+    expect(dbOf(feed.at(t.after))).toBeCloseTo(0, 6);
+    expect(feed.ramps).toEqual(gain.ramps);
+    // Read every 10 ms over the whole night: the room's share never stands apart from the dry sound's.
+    let widest = 0;
+    for (let s = 0; s < TICKS / hz; s += 0.01) widest = Math.max(widest, Math.abs(dbOf(feed.at(s)) - dbOf(gain.at(s))));
+    expect(widest).toBe(0);
+    console.log(`Under a voice, the room's share in the live player, MEASURED on the made-up graph: the table's sounds ${dbOf(gain.at(t.before)).toFixed(2)} dB before the line, ${dbOf(gain.at(t.inside)).toFixed(2)} dB 0.2 s into it, ${dbOf(gain.at(t.after)).toFixed(2)} dB 0.2 s after it; what they send to the room ${dbOf(feed.at(t.before)).toFixed(2)}, ${dbOf(feed.at(t.inside)).toFixed(2)}, ${dbOf(feed.at(t.after)).toFixed(2)} dB; the widest the two stand apart over the night, read every 10 ms, ${widest.toFixed(2)} dB.`);
   });
   it("turns down the rows of its effects bus and no other: one rule, turnedDownUnderVoice of src/sound/levels.ts", () => {
     const rows = [

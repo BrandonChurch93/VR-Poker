@@ -68,14 +68,21 @@ export const TUNING = {
    * MEASURED 173 frames at 48000 Hz, 3.6 ms, under one tick.
    */
   guardOversample: "4x" as "none" | "2x" | "4x",
-  /** How much of every dry sound is sent to the one short room (mix.roomReverbSeconds). */
-  roomSendDb: -14,
   /**
-   * The length of the room's impulse, as a multiple of mix.roomReverbSeconds (no unit). The combs fall
-   * 60 dB in mix.roomReverbSeconds, and the tail goes on under that: at 2, what is cut off is 116 dB
-   * under the whole (MEASURED by the mixer's owner at 0.5 s), so the cut takes nothing away.
+   * The guard's count (M37). How many samples before the guard the player can look back over at each
+   * drawn frame: 4096 at 48000 Hz is 85 ms, five frames at 60 a second. A frame longer than that
+   * leaves sound unseen, and the stats say how much (`guardUnseenSeconds`).
    */
-  roomImpulseOverReverb: 2,
+  guardWatchFrames: 4096,
+  /** Two samples over the threshold less than this far apart, in seconds, are one hold of the guard. */
+  guardHoldJoinSeconds: 0.05,
+  /**
+   * READ BY NOTHING IN src/sound. The live player's send to the room is 1 (decision B84): the room's
+   * level is the function's own gain (mix.roomTailBelowDryDb). This line stands only because
+   * tools/mix.mjs and tests/tools.media.test.ts still read it; it goes in the join in which the
+   * mixer takes `roomEars` (the tools owner's word, 2 December 2026, 6:34 AM MT).
+   */
+  roomSendDb: -14,
   /** How a placed sound falls off with distance: the distance, in metres, at which it is at its own level. */
   pannerRefDistanceM: 1.0,
   pannerRolloff: 1.0,

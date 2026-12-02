@@ -22,12 +22,12 @@
 import type { ShowcaseConfig } from "../core/config";
 import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
-import type { AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
+import type { AnalyserLike, AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
 import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import { placeOf } from "./places";
-import { roomImpulse } from "./room";
+import { roomEars } from "./room";
 import { TUNING } from "./tuning";
 
 const db = gainOfDb;
@@ -69,6 +69,19 @@ export interface PlayerStats {
   skipped: SkippedRow[];
   /** Lines started with a gain held under mix.voiceLufs by their own peak (decision B50). */
   heldByPeak: number;
+  /**
+   * THE GUARD KEEPS COUNT (the manager's call M37). Read off the samples just before the guard:
+   * how many times it held, for how long in all, and the deepest it took a sample down, in decibels
+   * (0 when it never held; -0.35 means the highest sample left 0.35 dB lower than it came). In plain
+   * play all three are expected to be 0. See `guardCounter`.
+   */
+  guardHolds: number;
+  guardHeldSeconds: number;
+  guardDeepestDb: number;
+  /** Sound the count did not see: a drawn frame took longer than TUNING.guardWatchFrames. In seconds. */
+  guardUnseenSeconds: number;
+  /** false: this context cannot be watched, or the player was made without the guard. The four numbers above are then 0 and mean nothing. */
+  guardWatched: boolean;
 }
 
 export interface PlayerDeps {
@@ -124,6 +137,58 @@ export const guardOut = (sample: number, threshold: number, ceiling: number): nu
   return Math.sign(sample) * (threshold + room * (1 - Math.exp(-(v - threshold) / room)));
 };
 
+export interface GuardCounts {
+  holds: number;
+  heldSeconds: number;
+  deepestDb: number;
+  unseenSeconds: number;
+}
+/**
+ * The guard's count (the manager's call M37): pure, fed the samples just before the guard.
+ * A FRAME IS HELD when its sample on either side is over the threshold (mix.truePeakMaxDb): the
+ * guard changes that sample. A HOLD is a run of held frames with no gap of `joinSeconds` or more;
+ * it lasts from its first held frame to its last. HOW DEEP is the guard's answer over the sample
+ * that came, in decibels, for the highest sample: `guardOut(v) / v`.
+ * Frames are told apart by their number from the context's start, so a stretch handed over twice is
+ * counted once, and a stretch never handed over is added to `unseenSeconds`.
+ * What it does not see: the guard's finer steps between two samples (its oversampling).
+ */
+export const guardCounter = (threshold: number, ceiling: number, rate: number, joinSeconds: number) => {
+  const join = Math.round(joinSeconds * rate);
+  let holds = 0;
+  let closedFrames = 0;
+  let deepest = 1;
+  let first = -1;
+  let last = -1;
+  let seen = -1;
+  let unseen = 0;
+  let begun = false;
+  return {
+    /** `channels`: the sides' samples, one array each; `firstFrame`: the frame number of sample 0. */
+    take(channels: readonly ArrayLike<number>[], firstFrame: number) {
+      const n = channels.reduce((least, c) => Math.min(least, c.length), Infinity);
+      if (!Number.isFinite(n) || n === 0) return;
+      if (begun && firstFrame > seen + 1) unseen += firstFrame - seen - 1;
+      begun = true;
+      for (let i = Math.max(0, seen + 1 - firstFrame); i < n; i++) {
+        let top = 0;
+        for (const c of channels) top = Math.max(top, Math.abs(c[i]));
+        if (!(top > threshold)) continue;
+        const frame = firstFrame + i;
+        if (first < 0 || frame - last >= join) {
+          if (first >= 0) closedFrames += last - first + 1;
+          holds++;
+          first = frame;
+        }
+        last = frame;
+        deepest = Math.min(deepest, guardOut(top, threshold, ceiling) / top);
+      }
+      seen = Math.max(seen, firstFrame + n - 1);
+    },
+    counts: (): GuardCounts => ({ holds, heldSeconds: (closedFrames + (first >= 0 ? last - first + 1 : 0)) / rate, deepestDb: deepest < 1 ? 20 * Math.log10(deepest) : 0, unseenSeconds: unseen / rate }),
+  };
+};
+
 /**
  * The guard as a table for the browser's shaper. The shaper reads samples from -1 to 1, so the sum
  * is brought down by `reach` before it and the table answers in full-scale levels: entry i is the
@@ -176,6 +241,27 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
     reachDown.connect(shaper);
     shaper.connect(audio.destination);
   } else master.connect(audio.destination);
+  // The guard's count (M37): the master's two sides, each into a node that only reads. Nothing they
+  // read is played: they have no output. Read once a drawn frame, in `watchGuard`.
+  const counter = guardCounter(db(mix.truePeakMaxDb), db(TUNING.guardCeilingDb), audio.sampleRate, TUNING.guardHoldJoinSeconds);
+  const watchers: AnalyserLike[] = [];
+  if (shaper && audio.createAnalyser && audio.createChannelSplitter) {
+    const split = audio.createChannelSplitter(2);
+    master.connect(split);
+    for (const side of [0, 1]) {
+      const watcher = audio.createAnalyser();
+      watcher.fftSize = TUNING.guardWatchFrames;
+      split.connect(watcher, side);
+      watchers.push(watcher);
+    }
+  }
+  const watched = watchers.map(() => new Float32Array(TUNING.guardWatchFrames));
+  const watchGuard = () => {
+    if (watchers.length === 0) return;
+    watchers.forEach((w, i) => w.getFloatTimeDomainData(watched[i]));
+    // The newest sample read is the one just before the context's clock.
+    counter.take(watched, Math.round(audio.currentTime * audio.sampleRate) - TUNING.guardWatchFrames);
+  };
   const buses: Record<Bus, GainLike> = {
     voice: gainNode(1),
     effects: gainNode(1),
@@ -184,26 +270,41 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
     radio: gainNode(1),
   };
   for (const b of Object.values(buses)) b.connect(master);
-  // The one short room, the same in both players (decision B73, src/sound/room.ts): the mixer's own
-  // network as one impulse. The browser's scaling of the impulse is off, so the tail's level is the
-  // send's alone. One channel: the browser plays each side of a sound through it, so a tail keeps
-  // the place of its sound.
+  // The one short room, the same in both players (the manager's call M36, kit/addenda/010): the
+  // answer of `roomEars` (src/sound/room.ts) to one sample, one channel for each ear. The browser's
+  // scaling of the answer is off (`normalize` false, set before the buffer), the feeds and the return
+  // stand at 1: the tail's level is the function's own gain and nothing else (mix.roomTailBelowDryDb).
+  // The room is fed ONE channel. Fed two, the browser would play the left side through the left ear's
+  // answer only and the right side through the right ear's.
   const room = audio.createConvolver();
-  const impulse = roomImpulse(mix.roomReverbSeconds, audio.sampleRate, mix.roomReverbSeconds * TUNING.roomImpulseOverReverb);
-  const tail = audio.createBuffer(1, impulse.length, audio.sampleRate);
-  tail.getChannelData(0).set(impulse);
+  room.channelCount = 1;
+  room.channelCountMode = "explicit";
+  room.channelInterpretation = "speakers";
+  const ears = roomEars(mix.roomReverbSeconds, audio.sampleRate, mix.roomTailBelowDryDb);
+  const tail = audio.createBuffer(2, Math.max(1, ears.left.length), audio.sampleRate);
+  tail.getChannelData(0).set(ears.left);
+  tail.getChannelData(1).set(ears.right);
   room.normalize = false;
   room.buffer = tail;
   const roomReturn = gainNode(1);
   room.connect(roomReturn);
   roomReturn.connect(master);
-  const sends: Partial<Record<Bus, GainLike>> = {};
-  for (const name of ["voice", "effects", "radio"] as const) {
-    const send = gainNode(db(TUNING.roomSendDb));
-    buses[name].connect(send);
-    send.connect(room);
-    sends[name] = send;
-  }
+  // THE FEED (M36 point 4): a sound is sent to the room BEFORE it is given its place and before it
+  // falls with distance, so the tail has no place of its own and a far sound is roomier than a near
+  // one. Each sound runs into the feed of its kind; the beds have none and stay dry (010, 3.6).
+  // The feed of the table's sounds is turned with them under a voice (M35): see `turnTable`.
+  const feeds: Record<Exclude<Bus, "beds">, GainLike> = { voice: gainNode(1), effects: gainNode(1), radio: gainNode(1) };
+  for (const feed of Object.values(feeds)) feed.connect(room);
+  /** M35's turn: the table's sounds and what they send to the room, by one number over one time. */
+  const turnTable = (to: number, seconds: number) => {
+    ramp(buses.effects.gain, to, seconds);
+    ramp(feeds.effects.gain, to, seconds);
+  };
+
+  const guardStats = () => {
+    const c = counter.counts();
+    return { guardHolds: c.holds, guardHeldSeconds: c.heldSeconds, guardDeepestDb: c.deepestDb, guardUnseenSeconds: c.unseenSeconds, guardWatched: watchers.length > 0 };
+  };
 
   let running = false;
   let events: readonly SoundEvent[] | null = null;
@@ -297,6 +398,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
       out = lowpass;
       nodes.push(highpass, lowpass);
     }
+    // The feed to the room leaves here: after the row's own gain (and the speaker's band), before the place.
+    const unplaced = out;
     let panner: PannerLike | null = null;
     if (row.at) {
       panner = audio.createPanner();
@@ -311,6 +414,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
       nodes.push(panner);
     }
     out.connect(buses[bus]);
+    if (bus !== "beds") unplaced.connect(feeds[bus]);
 
     const now = audio.currentTime;
     const into = ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate;
@@ -451,7 +555,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
       silence(TUNING.stopFadeSeconds);
       events = null;
       cursor = 0;
-      if (ducked) ramp(buses.effects.gain, 1, 0);
+      if (ducked) turnTable(1, 0);
       ducked = false;
     },
     /**
@@ -460,6 +564,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
      */
     sync(world: Readonly<World>) {
       if (!running) return;
+      watchGuard();
       if (world.sound.events !== events || cursor > world.sound.events.length) {
         silence();
         events = world.sound.events;
@@ -487,16 +592,16 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true }: Pla
       const voice = [...keyed.values()].some((v) => v.bus === "voice");
       if (voice !== ducked) {
         ducked = voice;
-        ramp(buses.effects.gain, voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
+        turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], heldByPeak: counts.heldByPeak }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
     master,
-    /** For tests and measures: the room's sends, and its return (at 0 the room is out and the mix is dry). */
-    room: { sends, back: roomReturn },
+    /** For tests and measures: the room's feeds (taken before the place), the room itself, and its return (at 0 the room is out and the mix is dry). */
+    room: { feeds, node: room, back: roomReturn },
     /** For tests and measures: the guard at the master, or null when it was left out. */
     guard: shaper,
   };

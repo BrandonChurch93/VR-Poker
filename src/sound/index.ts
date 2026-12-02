@@ -217,7 +217,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
       const line = loader ? lineOf(loader.stats(), start) : `sound: NONE (${start.state}): ${start.reason}`;
       if (start.state === "nothing-shipped" && !shipped) return `${line} [the game runs silent: the sound files are not on main yet]`;
       const p = player?.stats();
-      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded${p.skipped.length ? ` (${p.skipped.map((r) => `${r.id} piece ${r.piece + 1} at tick ${r.tick}: its file was ${r.file}`).join("; ")})` : ""}` : ""}${p.noLevel ? `, ${p.noLevel} played with no listed level` : ""}${p.heldByPeak ? `, ${p.heldByPeak} lines held by their peak` : ""}` : line;
+      return p ? `${line}; ${p.running ? `playing ${p.playing}` : 'silent until "Sit down"'}${p.notLoaded ? `, ${p.notLoaded} skipped for a file not loaded${p.skipped.length ? ` (${p.skipped.map((r) => `${r.id} piece ${r.piece + 1} at tick ${r.tick}: its file was ${r.file}`).join("; ")})` : ""}` : ""}${p.noLevel ? `, ${p.noLevel} played with no listed level` : ""}${p.heldByPeak ? `, ${p.heldByPeak} lines held by their peak` : ""}${p.guardWatched ? `, guard held ${p.guardHolds} times, ${(p.guardHeldSeconds * 1000).toFixed(1)} ms in all, deepest ${p.guardDeepestDb.toFixed(2)} dB${p.guardUnseenSeconds > 0 ? ` (${p.guardUnseenSeconds.toFixed(2)} s not seen)` : ""}` : ""}` : line;
     },
     /** For tests. */
     parts: () => ({ audio, loader, player }),
