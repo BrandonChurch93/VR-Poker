@@ -24,7 +24,7 @@ import { config as theConfig, type ShowcaseConfig } from "../core/config";
 import { LINE } from "../talk/data";
 import type { BufferLike } from "./audio-types";
 import { SOUND } from "./book";
-import { lineSecondsFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
+import { lineSecondsFrom, lineTimingFrom, readManifest, SET_NAMES, urlOfFile, urlOfProbe, type Manifest, type Piece, type SetName } from "./manifest";
 import { TUNING } from "./tuning";
 
 export type StartState = "ready" | "cannot-decode" | "nothing-shipped";
@@ -432,6 +432,7 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
      * capture. Undefined: the list has no voice for the line, and it lasts its silent length.
      */
     lineSeconds: (lineId: string): number | undefined => lineSecondsFrom(manifest)(lineId),
+    lineTiming: (lineId: string) => lineTimingFrom(manifest)(lineId),
     /** Brings these ids to the front of the order (a thing just bought, the radio's piece), and decodes a
      *  fetched line (one the talk is coming to). */
     want(ids: readonly string[]) {

@@ -308,16 +308,79 @@ export const voicesOf = (events, ticks) => {
 const gainDb = (dbValue) => 10 ** (dbValue / 20);
 
 /**
+ * Where one line sounds, in seconds from tick 0, as the live player counts it (src/sound/player.ts): from the
+ * tick of its `play` row to the end of its decoded file, or to the tick of its `stop` row (or of the next
+ * `play` on its key) where that comes first. Not the checked start and end of the sound inside the file.
+ * `v` is a playing sound of voicesOf; `fileSeconds` the length of its decoded file. Pure.
+ */
+export const lineSpanOf = (v, fileSeconds, tickHz) => {
+  const r = v.row;
+  const fromSeconds = v.startTick / tickHz;
+  const natural = r.loop ? Infinity : fromSeconds + (fileSeconds - r.offsetTicks / tickHz) / r.rate;
+  return { fromSeconds, toSeconds: v.endTick !== null ? Math.min(v.endTick / tickHz, natural) : natural };
+};
+
+/**
+ * The gain of the plain sounds over time while lines sound (the manager's call M35), as the live player
+ * makes it: 1 with no line, 10 ** (-depthDb / 20) under a line. Each time the first line starts or the last
+ * one ends, the gain goes from where it then stands to its new value in a straight line of the gain's value
+ * over `rampSeconds` (the player's cancelAndHoldAtTime, then linearRampToValueAtTime). Lines that touch or
+ * overlap count as one. Pure: no number of its own.
+ * Returns { depthDb, rampSeconds, spans: [{ fromSeconds, toSeconds }], points: [{ seconds, gain }],
+ * gainAt(seconds), gainDbAt(seconds) }; seconds are from tick 0 and may be under 0.
+ */
+export const duckOf = ({ spans, depthDb, rampSeconds }) => {
+  if (!(depthDb >= 0) || !(rampSeconds >= 0)) throw new Error("The turn under a voice needs its depth (mix.voiceOverRestMinDb) and its ramp (TUNING.duckSeconds of src/sound/tuning.ts): it is never a number of tools/.");
+  const low = gainDb(-depthDb);
+  const merged = [];
+  for (const x of [...spans].filter((x) => x.toSeconds > x.fromSeconds).sort((a, b) => a.fromSeconds - b.fromSeconds)) {
+    const last = merged[merged.length - 1];
+    if (last && x.fromSeconds <= last.toSeconds) last.toSeconds = Math.max(last.toSeconds, x.toSeconds);
+    else merged.push({ fromSeconds: x.fromSeconds, toSeconds: x.toSeconds });
+  }
+  const points = [];
+  const gainAt = (seconds) => {
+    if (!points.length || seconds <= points[0].seconds) return 1;
+    let lo = 0, hi = points.length - 1;
+    if (seconds >= points[hi].seconds) return points[hi].gain;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (points[mid].seconds <= seconds) lo = mid;
+      else hi = mid;
+    }
+    const a = points[lo], b = points[hi];
+    return b.seconds > a.seconds ? a.gain + ((b.gain - a.gain) * (seconds - a.seconds)) / (b.seconds - a.seconds) : b.gain;
+  };
+  const turn = (seconds, target) => {
+    const from = gainAt(seconds);
+    while (points.length && points[points.length - 1].seconds > seconds) points.pop(); // a ramp still on its way is cut where it stands
+    points.push({ seconds, gain: from }, { seconds: seconds + rampSeconds, gain: target });
+  };
+  for (const x of merged) {
+    turn(x.fromSeconds, low);
+    if (Number.isFinite(x.toSeconds)) turn(x.toSeconds, 1);
+  }
+  return { depthDb, rampSeconds, spans: merged, points, gainAt, gainDbAt: (seconds) => 20 * Math.log10(gainAt(seconds)) };
+};
+
+/**
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound" }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null }) => {
   if (reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
   const perTick = RATE / tickHz;
   if (!Number.isInteger(perTick)) throw new Error(`${RATE} samples a second do not divide evenly by ${tickHz} ticks.`);
   const length = ticks * perTick;
-  const bus = { voice: [new Float32Array(length), new Float32Array(length)], rest: [new Float32Array(length), new Float32Array(length)] };
-  const send = { voice: new Float32Array(length), rest: new Float32Array(length) };
+  // `duck` is the turn under a voice (M35): { depthDb, rampSeconds, turned(row), off }. The rows it names are the
+  // plain sounds: they are mixed on a bus of their own, so that one gain can be laid on all of them and on what
+  // they send to the room, as the live player's effects bus does. With `off` they are kept apart and not turned.
+  if (duck && (typeof duck.turned !== "function" || !(duck.depthDb >= 0) || !(duck.rampSeconds >= 0))) throw new Error("The turn under a voice needs turned(row), depthDb (mix.voiceOverRestMinDb) and rampSeconds (TUNING.duckSeconds of src/sound/tuning.ts).");
+  const pair = () => [new Float32Array(length), new Float32Array(length)];
+  const bus = { voice: pair(), rest: pair(), plain: duck ? pair() : null };
+  const send = { voice: new Float32Array(length), rest: new Float32Array(length), plain: duck ? new Float32Array(length) : null };
+  const lines = [];
+  let turnedRows = 0;
   const { voices, notes } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
   const played = [];
@@ -326,7 +389,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   for (const v of voices) {
     const r = v.row;
     // Stopped before the stretch begins: nothing of it is heard, and its file is not asked for.
-    if (v.endTick !== null && v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) <= 0) continue;
+    if (v.endTick !== null && v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) <= 0) {
+      // A line stopped just before the stretch: the plain sounds may still be on their way back up at tick 0.
+      if (classOfRow(r, bedIds) === "voice") lines.push({ tick: r.tick, id: r.id, fromSeconds: v.startTick / tickHz, toSeconds: v.endTick / tickHz, heard: false });
+      continue;
+    }
     const samples = load(r);
     if (!samples || !samples.length) {
       skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: samples ? "its file is empty" : "its file is not there" });
@@ -344,9 +411,11 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const end = Math.min(length, v.endTick !== null ? v.endTick * perTick + Math.max(edge, v.fadeOutTicks * perTick) : start + natural);
     const fadeIn = Math.max(edge, r.fadeTicks * perTick);
     const fadeOut = v.endTick !== null || end === length ? Math.max(edge, v.fadeOutTicks * perTick) : edge;
-    const out = cls === "voice" ? bus.voice : bus.rest;
+    const turned = duck !== null && cls !== "voice" && duck.turned(r) === true;
+    const out = cls === "voice" ? bus.voice : turned ? bus.plain : bus.rest;
     // The room: the voices, the placed sounds and everything out of the radio's speaker (kit/12, section 8).
-    const wet = cls === "voice" ? send.voice : cls === "sound" || cls === "radio" || band ? send.rest : null;
+    const wet = cls === "voice" ? send.voice : turned ? send.plain : cls === "sound" || cls === "radio" || band ? send.rest : null;
+    if (cls === "voice") lines.push({ tick: r.tick, id: r.id, ...lineSpanOf(v, samples.length / RATE, tickHz), heard: end > 0 });
     // A row out of the speaker is laid down alone first, so that the band can be put on it before its place.
     const n0 = Math.max(0, start);
     const alone = band && end > n0 ? { s: new Float64Array(end - n0), left: new Float32Array(end - n0), right: new Float32Array(end - n0) } : null;
@@ -387,11 +456,34 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
         if (wet) wet[n0 + i] += narrow[i];
       }
     }
-    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
+    if (turned) turnedRows++;
+    played.push({ tick: r.tick, id: r.id, kind: r.kind, class: cls, take: r.take, key: r.key, ...(duck ? { turnedUnderAVoice: turned } : {}), seconds: Number(((end - Math.max(0, start)) / RATE).toFixed(4)), fileGainDb: Number((20 * Math.log10(fileGain)).toFixed(2)), gain: v.changes[0].gain, distanceM: place.distanceM === null ? null : Number(place.distanceM.toFixed(3)), ...(band ? { bandHz: band } : {}) });
   }
+  // The turn under a voice: one gain over time on the plain sounds and on what they send to the room.
+  const ducked = duck ? duckOf({ spans: lines, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds }) : null;
+  let secondsDown = 0;
+  if (ducked && !duck.off) {
+    const pts = ducked.points;
+    let k = 0;
+    for (let n = 0; n < length; n++) {
+      const t = n / RATE;
+      while (k + 1 < pts.length && pts[k + 1].seconds <= t) k++;
+      let g = 1;
+      if (pts.length && t > pts[0].seconds) {
+        const a = pts[k], b = pts[k + 1];
+        g = !b || !(b.seconds > a.seconds) ? a.gain : a.gain + ((b.gain - a.gain) * (t - a.seconds)) / (b.seconds - a.seconds);
+      }
+      if (g === 1) continue;
+      secondsDown += 1 / RATE;
+      bus.plain[0][n] *= g;
+      bus.plain[1][n] *= g;
+      send.plain[n] *= g;
+    }
+  }
+  const names = duck ? ["voice", "rest", "plain"] : ["voice", "rest"];
   if (reverb && mix.roomReverbSeconds > 0) {
     const g = gainDb(roomSendDb) * Math.SQRT1_2;
-    for (const name of ["voice", "rest"]) {
+    for (const name of names) {
       const room = reverbOf(send[name], mix.roomReverbSeconds);
       for (let n = 0; n < length; n++) {
         bus[name][0][n] += room[n] * g;
@@ -399,25 +491,68 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       }
     }
   }
-  // The voices over everything else, where a voice sounds.
+  // The voices over everything else, where a voice sounds: one number over all of it (as before), the same
+  // over the plain sounds alone, the share of the 0.4 s blocks with a voice in them that reach
+  // mix.voiceOverRestMinDb, and one number for each line over the time it sounds.
   let voiceOverRestDb = null;
+  let voiceOverPlainDb = null;
+  let blocks = null;
+  let lineLevels = [];
+  const dbOver = (voice, other) => (other > 0 ? 10 * Math.log10(voice / other) : Infinity);
   if (length >= 0.4 * RATE) {
-    const ve = blockEnergies(bus.voice.map(kWeighted));
-    const re = blockEnergies(bus.rest.map(kWeighted));
+    const kv = bus.voice.map(kWeighted);
+    const kp = duck ? bus.plain.map(kWeighted) : null;
+    // Everything else together: the plain sounds are added to the rest here, and only here.
+    const kr = bus.rest.map((ch, c) => kWeighted(duck ? ch.map((x, n) => x + bus.plain[c][n]) : ch));
+    const ve = blockEnergies(kv);
+    const re = blockEnergies(kr);
+    const pe = kp ? blockEnergies(kp) : null;
     const where = ve.map((e, i) => i).filter((i) => lufsOf(ve[i]) > -70);
     if (where.length) {
       const voice = meanOf(where.map((i) => ve[i]));
-      const rest = meanOf(where.map((i) => re[i]));
-      voiceOverRestDb = rest > 0 ? Number((10 * Math.log10(voice / rest)).toFixed(2)) : Infinity;
+      voiceOverRestDb = dbOver(voice, meanOf(where.map((i) => re[i])));
+      if (pe) voiceOverPlainDb = dbOver(voice, meanOf(where.map((i) => pe[i])));
+      const min = mix.voiceOverRestMinDb;
+      const shareOf = (other) => Number((where.filter((i) => dbOver(ve[i], other[i]) >= min).length / where.length).toFixed(4));
+      const lowest = where.reduce((a, i) => (dbOver(ve[i], re[i]) < dbOver(ve[a], re[a]) ? i : a), where[0]);
+      blocks = {
+        count: where.length, blockSeconds: 0.4, stepSeconds: 0.1, atOrOverDb: min,
+        shareOverRest: shareOf(re), ...(pe ? { shareOverPlain: shareOf(pe) } : {}),
+        lowestOverRest: { db: Number(dbOver(ve[lowest], re[lowest]).toFixed(2)), fromSeconds: Number((lowest * 0.1).toFixed(1)) },
+        insideLines: (() => {
+          // The same blocks, less those that reach past a line's start or end (where the room still rings, or the voice has not begun).
+          const spans = (ducked ? ducked.spans : duckOf({ spans: lines, depthDb: 0, rampSeconds: 0 }).spans);
+          const inside = where.filter((i) => spans.some((x) => x.fromSeconds <= i * 0.1 + 1e-9 && i * 0.1 + 0.4 <= x.toSeconds + 1e-9));
+          const share = (other) => (inside.length ? Number((inside.filter((i) => dbOver(ve[i], other[i]) >= min).length / inside.length).toFixed(4)) : null);
+          return { count: inside.length, shareOverRest: share(re), ...(pe ? { shareOverPlain: share(pe) } : {}) };
+        })(),
+        note: "MEASURED: a block counts where the voices in it are over -70 LUFS (the same blocks as voiceOverRestDb); for each, the voices' K-weighted energy over the other's in the same block. insideLines counts only the blocks that lie wholly between a line's first and last instant.",
+      };
     }
+    const energy = (chs, a, b) => chs.reduce((sum, ch) => { let e = 0; for (let n = a; n < b; n++) e += ch[n] * ch[n]; return sum + e; }, 0);
+    const two = (v) => (Number.isFinite(v) ? Number(v.toFixed(2)) : null);
+    lineLevels = lines.filter((l) => l.heard).map((l) => {
+      const a = Math.max(0, Math.round(l.fromSeconds * RATE));
+      const b = Math.min(length, Math.round(Math.min(l.toSeconds, length / RATE) * RATE));
+      const v = b > a ? energy(kv, a, b) : 0;
+      // The 0.4 s blocks wholly inside this line, voice or pause alike: how many reach the config's number, and the lowest.
+      const mine = ve.map((e, i) => i).filter((i) => l.fromSeconds <= i * 0.1 + 1e-9 && i * 0.1 + 0.4 <= l.toSeconds + 1e-9 && ve[i] > 0);
+      const low = mine.length ? mine.reduce((x, i) => (dbOver(ve[i], re[i]) < dbOver(ve[x], re[x]) ? i : x), mine[0]) : null;
+      return {
+        tick: l.tick, id: l.id, fromSeconds: Number(l.fromSeconds.toFixed(3)), toSeconds: Number(Math.min(l.toSeconds, length / RATE).toFixed(3)),
+        overRestDb: v > 0 ? two(dbOver(v, energy(kr, a, b))) : null, ...(kp ? { overPlainDb: v > 0 ? two(dbOver(v, energy(kp, a, b))) : null } : {}),
+        blocks: mine.length, blocksAtOrOver: mine.filter((i) => dbOver(ve[i], re[i]) >= mix.voiceOverRestMinDb).length,
+        lowestBlock: low === null ? null : { db: two(dbOver(ve[low], re[low])), fromSeconds: Number((low * 0.1).toFixed(1)) },
+      };
+    });
   }
   const left = new Float32Array(length);
   const right = new Float32Array(length);
   const endFade = Math.min(length, Math.round(OWN.endFadeSeconds * RATE));
   for (let n = 0; n < length; n++) {
     const fade = length - n <= endFade ? (length - n) / endFade : 1;
-    left[n] = (bus.voice[0][n] + bus.rest[0][n]) * fade;
-    right[n] = (bus.voice[1][n] + bus.rest[1][n]) * fade;
+    left[n] = (bus.voice[0][n] + bus.rest[0][n] + (duck ? bus.plain[0][n] : 0)) * fade;
+    right[n] = (bus.voice[1][n] + bus.rest[1][n] + (duck ? bus.plain[1][n] : 0)) * fade;
   }
   // The program: brought to mix.programLufs, then held under mix.truePeakMaxDb.
   const before = { lufs: integratedLufs([left, right]), truePeakDb: truePeakDb([left, right]) };
@@ -455,12 +590,19 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       heldByPeak,
       lufs: num(lufs),
       truePeakDb: num(peak),
-      voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : voiceOverRestDb,
+      voiceOverRestDb: voiceOverRestDb === Infinity ? "no other sound under the voices" : num(voiceOverRestDb),
+      ...(duck ? { voiceOverPlainDb: voiceOverPlainDb === Infinity ? "no plain sound under the voices" : num(voiceOverPlainDb) } : {}),
+      voiceBlocks: blocks,
+      lines: lineLevels,
+      duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
       levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
     skipped,
     notes,
+    // For a test: the turn under a voice as it was laid on the plain sounds (duckOf), and the one gain, exact.
+    duck: ducked,
+    programGain: g,
   };
 };
 

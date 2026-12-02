@@ -29,12 +29,37 @@ export interface Piece {
   lufs?: number;
   peakDb?: number;
 }
+/** One word of a line: when it starts and ends, in seconds from the top of the line's file. */
+export interface WordTime {
+  w: string;
+  start: number;
+  end: number;
+}
+/**
+ * The timing of a voice line, as the list carries it (pipeline/sound writes it; nothing is worked out
+ * here). `passed`: the list's own word that the times were checked and hold. `sound`: the checked
+ * start and end of the voice's sound in the file, in seconds, or null when the list has none.
+ */
+export interface LineTiming {
+  passed: boolean;
+  /** The list's own sentence of how the times stand ("timed again", "no words", ...). */
+  state: string;
+  /** Who made the times ("the forced aligner", ...). */
+  by: string;
+  sound: { from: number; to: number } | null;
+  /** Seconds from the start of the sound to the first word, or null when the list has none. */
+  firstWordAfterSound: number | null;
+  /** The words in the order they are said. Empty when the line has none or they could not be placed. */
+  words: WordTime[];
+}
 export type ItemKind = "sound" | "loop" | "line" | "music";
 export interface Item {
   kind: ItemKind;
   pieces: Piece[];
   /** False: never fetched in the first load. Not given: the loader's own order decides. */
   firstLoad?: false;
+  /** A voice line's word times and checked start and end, when the list carries them. */
+  timing?: LineTiming;
 }
 export interface Manifest {
   version: number;
@@ -44,6 +69,23 @@ export interface Manifest {
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const KINDS: readonly string[] = ["sound", "loop", "line", "music"];
+const isNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+/** The timing of a line as the list wrote it, or null when it cannot be read. A word that cannot be read is named. */
+const readTiming = (id: string, raw: unknown, problems: string[]): LineTiming | null => {
+  if (!isObject(raw) || typeof raw.passed !== "boolean") {
+    problems.push(`${id}: a timing that cannot be read; the line has none`);
+    return null;
+  }
+  const s = raw.sound;
+  const sound = isObject(s) && isNumber(s.from) && isNumber(s.to) && s.to >= s.from ? { from: s.from, to: s.to } : null;
+  const words: WordTime[] = [];
+  for (const w of Array.isArray(raw.words) ? (raw.words as unknown[]) : []) {
+    if (isObject(w) && typeof w.w === "string" && isNumber(w.start) && isNumber(w.end) && w.end >= w.start) words.push({ w: w.w, start: w.start, end: w.end });
+    else problems.push(`${id}: a word without its text or its times is left out`);
+  }
+  return { passed: raw.passed, state: typeof raw.state === "string" ? raw.state : "", by: typeof raw.by === "string" ? raw.by : "", sound, firstWordAfterSound: isNumber(raw.firstWordAfterSound) ? raw.firstWordAfterSound : null, words };
+};
 
 /**
  * Reads a manifest as it came off the wire. Never throws: what cannot be read is left out and named
@@ -85,7 +127,8 @@ export const readManifest = (raw: unknown): { manifest: Manifest; problems: stri
       if (typeof p.peakDb === "number") piece.peakDb = p.peakDb;
       pieces.push(piece);
     }
-    if (pieces.length) manifest.items[id] = { kind: item.kind as ItemKind, pieces, ...(item.firstLoad === false ? { firstLoad: false as const } : {}) };
+    const timing = item.kind === "line" && item.timing !== undefined ? readTiming(id, item.timing, problems) : null;
+    if (pieces.length) manifest.items[id] = { kind: item.kind as ItemKind, pieces, ...(item.firstLoad === false ? { firstLoad: false as const } : {}), ...(timing ? { timing } : {}) };
     else problems.push(`${id}: no piece that can be read`);
   }
   return { manifest, problems };
@@ -126,6 +169,12 @@ export const urlOfProbe = (manifest: Manifest, setName: SetName, manifestUrl: st
 export const lineSecondsFrom = (manifest: Manifest) => (lineId: string): number | undefined => {
   const item = manifest.items[lineId];
   return item && item.kind === "line" ? item.pieces[0]?.seconds : undefined;
+};
+
+/** A line's word times and checked start and end, from the list alone. Undefined: the list carries none for it. */
+export const lineTimingFrom = (manifest: Manifest) => (lineId: string): LineTiming | undefined => {
+  const item = manifest.items[lineId];
+  return item && item.kind === "line" ? item.timing : undefined;
 };
 
 /**

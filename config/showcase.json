@@ -489,6 +489,8 @@
     "radioBelowVoiceDb": 18,
     "voiceOverRestMinDb": 10,
     "roomReverbSeconds": 0.5,
+    "roomTailBelowDryDb": 18.0,
+    "roomTailToleranceDb": 0.5,
     "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking."
   },
   "game": {

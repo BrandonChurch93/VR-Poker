@@ -25,7 +25,7 @@ import type { ClockNumbers } from "../core/tick";
 import type { SoundEvent, Vec3, World } from "../core/world";
 import type { AudioLike, BufferLike, GainLike, NodeLike, PannerLike, ParamLike, SourceLike } from "./audio-types";
 import { BED_IDS } from "./book";
-import { classOf, fallsWithDistance, gainDbOf, gainOfDb, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
+import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
@@ -76,6 +76,8 @@ export interface PlayerDeps {
   loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
   config: ShowcaseConfig;
   clock: ClockNumbers;
+  /** false: the master goes straight to the output, with no guard. Only for a measure of the guard itself. */
+  guard?: boolean;
 }
 
 /** The rule of levels a row falls under (src/sound/levels.ts): the same answer as the mixer's. */
@@ -92,8 +94,9 @@ export const levelClassOf = (row: Pick<SoundEvent, "id" | "kind">): LevelClass =
 export const busOf = (row: Pick<SoundEvent, "id" | "kind">): Bus => {
   const cls = levelClassOf(row);
   if (cls === "voice") return "voice";
+  if (turnedDownUnderVoice(row, BED_IDS)) return "effects";
   if (cls === "radio" || row.id === "bed.radio_static" || row.id === "tape.hiss") return "radio";
-  return cls === "bed" ? "beds" : "effects";
+  return "beds";
 };
 const isTape = (row: Pick<SoundEvent, "id" | "source">) => row.id.startsWith("tape.") || (row.source !== null && row.source !== "radio" && row.source.startsWith("thing:"));
 
@@ -109,7 +112,31 @@ export const liveLevelOf = (row: Pick<SoundEvent, "id" | "kind" | "source">, pie
   return answer.class === "radio" && isTape(row) ? { ...answer, gainDb: answer.gainDb + TUNING.tapeAboveRadioDb, targetLufs: (answer.targetLufs as number) + TUNING.tapeAboveRadioDb } : answer;
 };
 
-export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
+/**
+ * The guard's answer to one sample (decision B74). Up to the threshold it is the sample itself. Over
+ * it, the sample is bent: it leaves the threshold at the same slope and comes ever nearer to the
+ * ceiling without reaching it. Pure; `threshold` and `ceiling` are plain levels (1 is full scale).
+ */
+export const guardOut = (sample: number, threshold: number, ceiling: number): number => {
+  const v = Math.abs(sample);
+  if (v <= threshold) return sample;
+  const room = ceiling - threshold;
+  return Math.sign(sample) * (threshold + room * (1 - Math.exp(-(v - threshold) / room)));
+};
+
+/**
+ * The guard as a table for the browser's shaper. The shaper reads samples from -1 to 1, so the sum
+ * is brought down by `reach` before it and the table answers in full-scale levels: entry i is the
+ * guard's answer to the sample `reach * (2 i / (points - 1) - 1)`.
+ */
+export const guardCurve = (thresholdDb: number, ceilingDb: number, reachDb: number, points: number): Float32Array => {
+  const [threshold, ceiling, reach] = [db(thresholdDb), db(ceilingDb), db(reachDb)];
+  const curve = new Float32Array(points);
+  for (let i = 0; i < points; i++) curve[i] = guardOut(reach * ((2 * i) / (points - 1) - 1), threshold, ceiling);
+  return curve;
+};
+
+export const createPlayer = ({ audio, loader, config, clock, guard = true }: PlayerDeps) => {
   const mix = config.mix;
   // Where each level was last sent. An AudioParam's own `value` is not read back or written while a
   // ramp runs: writing it would end the ramp at once.
@@ -137,7 +164,18 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
 
   // ---- the graph that never changes ----
   const master = gainNode(0);
-  master.connect(audio.destination);
+  // The guard (decision B74): a fixed curve between the master and the output. Under
+  // mix.truePeakMaxDb it changes nothing; over it, it holds the sum of many sounds under full scale.
+  const shaper = guard ? audio.createWaveShaper() : null;
+  if (shaper) {
+    // The shaper reads -1 to 1: the sum is brought down by the reach before it, and the table gives levels back.
+    const reachDown = gainNode(db(-TUNING.guardReachDb));
+    shaper.curve = guardCurve(mix.truePeakMaxDb, TUNING.guardCeilingDb, TUNING.guardReachDb, TUNING.guardPoints);
+    shaper.oversample = TUNING.guardOversample;
+    master.connect(reachDown);
+    reachDown.connect(shaper);
+    shaper.connect(audio.destination);
+  } else master.connect(audio.destination);
   const buses: Record<Bus, GainLike> = {
     voice: gainNode(1),
     effects: gainNode(1),
@@ -458,6 +496,10 @@ export const createPlayer = ({ audio, loader, config, clock }: PlayerDeps) => {
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,
     master,
+    /** For tests and measures: the room's sends, and its return (at 0 the room is out and the mix is dry). */
+    room: { sends, back: roomReturn },
+    /** For tests and measures: the guard at the master, or null when it was left out. */
+    guard: shaper,
   };
 };
 export type Player = ReturnType<typeof createPlayer>;

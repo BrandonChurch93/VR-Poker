@@ -28,7 +28,8 @@
     "film": 1.0,
     "rough": 0.5
   },
-  "hipAboveSeatM": 0.1,
+  "hipAboveSeatM": 0.023,
+  "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md.",
   "eyeForwardOfHipsM": 0.125,
   "headMount": {
     "node": "sal_head_mount",
@@ -54,7 +55,10 @@
       "hipsBelow": 0.6,
       "spine_1Below": 0.78,
       "spine_2Below": 0.96,
-      "blendM": 0.06
+      "blendM": 0.06,
+      "underSleeveDeeperM": 0.016,
+      "underSleeveWithinM": 0.13,
+      "underSleeveNote": "within this far of a shoulder joint the waistcoat and shirt lie this much deeper under the jacket (they are not seen there), so the set-in sleeve never cuts them when the arm reaches"
     },
     "layers": {
       "note": "how far under the outside of the jacket each layer's outside lies, and its thickness",
@@ -298,8 +302,8 @@
     "cards": {
       "note": "stand-in cards for the seated stills only (63 x 88 mm); the real cards are the table's",
       "sizeM": [0.063, 0.088],
-      "fanDeg": [-44, -22, 0],
-      "pivot": [-0.012, 0.0, 0.03],
+      "fanDeg": [-40, -20, 0],
+      "pivot": [-0.02, 0.0, 0.0],
       "colour": [0.42, 0.4, 0.55]
     }
   }
