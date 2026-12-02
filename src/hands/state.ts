@@ -66,6 +66,11 @@ export interface ReaderMore {
   /** The fan faces the men, or the cards lie face up, since this tick; -1 when not. And whether it was given. */
   showSince: number;
   showGiven: boolean;
+  /** The last tick a hand of his held a card of his; -1 when none has. */
+  cardsHeldTick: number;
+  /** Since which tick all his cards are face up with none in a hand (-1 when not), and whether a hand of his turned them: one held them within the commit time before. Cards the table turned for the game are no show of his. */
+  upSince: number;
+  upByHand: boolean;
   /** For each man: since which tick the faces of the held cards are turned to him (-1 when not), and whether it was given. */
   seenBySince: Record<string, number>;
   seenByGiven: Record<string, boolean>;
@@ -112,6 +117,9 @@ export const emptyReader = (): ReaderMore => ({
   keysSince: -1,
   showSince: -1,
   showGiven: false,
+  cardsHeldTick: -1,
+  upSince: -1,
+  upByHand: false,
   seenBySince: { Donnie: -1, Vince: -1, Sal: -1 },
   seenByGiven: { Donnie: false, Vince: false, Sal: false },
 });

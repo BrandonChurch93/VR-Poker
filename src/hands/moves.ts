@@ -134,7 +134,18 @@ export const movesSystem = (port: TablePort): System => ({
         out.push({ do: "show_cards_to", men: told });
         for (const man of told) r.seenByGiven[man] = true;
       }
-      const laid = cards.length > 0 && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
+      // Cards lying face up are his show only when a hand of his turned them up: one held them within the commit time
+      // before they were all up. Cards the table turned for the game (a show named by a script, the end of a hand) are not.
+      if (held.length > 0) r.cardsHeldTick = tick;
+      const up = cards.length > 0 && held.length === 0 && cards.every((c) => c.faceUp);
+      if (!up) {
+        r.upSince = -1;
+        r.upByHand = false;
+      } else if (!(r.upSince >= 0)) {
+        r.upSince = tick;
+        r.upByHand = r.cardsHeldTick >= 0 && tick - r.cardsHeldTick <= commitTicks;
+      }
+      const laid = r.upByHand === true && cards.every((c) => c.onFelt && c.faceUp && c.atRest && c.heldBy === null);
       // every card of his hand is up in his hands (a card lying on its own on his side, taken back from past the line, is not of the fan)
       const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
       if (!laid && !turned) {
@@ -142,6 +153,8 @@ export const movesSystem = (port: TablePort): System => ({
         r.showGiven = false;
       } else {
         if (r.showSince < 0) r.showSince = tick;
+        // a show a script named this tick is the show: the reader does not tell it a second time
+        if (out.some((move) => move.do === "show")) r.showGiven = true;
         if (!r.showGiven) {
           if (tick - r.showSince >= commitTicks) {
             out.push({ do: "show" });
