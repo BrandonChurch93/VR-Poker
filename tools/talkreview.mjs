@@ -109,6 +109,11 @@ export const followsOf = (pieces, key = null, again = AGAIN) => (key ? { nn: aga
  * given with --one-gain (`givenDb`: the one gain of the nine files delivered before them, the manager's call
  * M38) and the own gain of the hand in the room made again (`room`, a gainRow). Every file made again is made
  * with it. `own` is the row of the file being made (the hand's own row for the hand).
+ * WHERE THE GAIN GIVEN IS THE SMALLER, the hand is first tried at it through the AAC coder, and what the peak
+ * hold takes off there (`room.atTheGainGiven.trimDb`) comes off the one gain. MEASURED on the render of Dec 2,
+ * 2026 at 8aabb4d3: the hand's own gain was -1.65 dB (read back -1.35 dB), but at the smaller -1.78 dB the
+ * coder gave the peak back at -0.97 dB, over the limit, and the peak hold took 0.13 dB more. The tool had fixed
+ * the one gain before that try, so the file missed it and its check `program` was false.
  * - `underTheNineDb`: how far the gain lies under the one given, so how much lower a voice is in the files
  *   made again than in files 01 to 09. 0 when the given gain holds.
  * - `tooFarUnder`: the hand's own gain is more than `mostUnderDb` under the gain given. Nothing is made.
@@ -117,10 +122,14 @@ export const followsOf = (pieces, key = null, again = AGAIN) => (key ? { nn: aga
  */
 export const givenGainOf = (givenDb, room, own, follows, mostUnderDb = AGAIN.mostUnderDb) => {
   if (typeof givenDb !== "number" || !Number.isFinite(givenDb)) throw new Error("The gain given is not a number.");
-  const db = Math.min(givenDb, room.effectiveDb);
+  // Where the gain given is the smaller, the hand was tried at it through the coder (`room.atTheGainGiven`):
+  // what the peak hold took off there comes off the one gain, for every file made again.
+  const atTheGainGiven = givenDb < room.effectiveDb ? room.atTheGainGiven ?? null : null;
+  const takenOffAtTheGainGivenDb = atTheGainGiven ? atTheGainGiven.trimDb : 0;
+  const db = Number((Math.min(givenDb, room.effectiveDb) - takenOffAtTheGainGivenDb).toFixed(4));
   const floorDb = Number((givenDb - mostUnderDb).toFixed(4));
   return {
-    db, given: true, givenDb, roomOwnDb: room.effectiveDb, underTheNineDb: Number((givenDb - db).toFixed(4)), floorDb, tooFarUnder: room.effectiveDb < floorDb,
+    db, given: true, givenDb, roomOwnDb: room.effectiveDb, atTheGainGiven, takenOffAtTheGainGivenDb, underTheNineDb: Number((givenDb - db).toFixed(4)), floorDb, tooFarUnder: db < floorDb,
     follows, smallest: null, files: own === room ? [room] : [room, own], thisFile: own, fits: own.effectiveDb >= db,
     why: "the smaller of the one gain of the nine delivered files (the manager's call M38), given with --one-gain, and the own gain of the hand in the room made again",
     rule: `The files of test talking made again (kit/addenda/012, section 3.5) share one gain: the smaller of the one gain of the nine files delivered before them and the own gain of the hand in the room made again, on the tree the tool ran on (the lead's ruling of Dec 2, 2026, 1:50 PM MT). So mix.truePeakMaxDb is held, and a voice is as loud in them as in files 01 to 09 or lower by underTheNineDb. The nine's gain is GIVEN to the tool with --one-gain, as whoever runs it states it; this tool did not measure the nine. Each file's own gain is worked out as before and stands beside it. If the hand's own gain is more than ${mostUnderDb} dB under the gain given, nothing is made. No limiter.`,
@@ -291,7 +300,7 @@ export const sharedGainOf = (files) => {
 };
 
 /** The one sentence on the shared gain, for every card of the nine (M38). Pure. */
-export const oneGainWords = (shared) => shared.given ? `Made again, after Test Talk ${String(shared.follows.follows).padStart(2, "0")}. The files made again share one gain, ${signed(shared.db)} dB: the smaller of the nine's (${signed(shared.givenDb)} dB, given to this tool) and the new hand in the room's own (${signed(shared.roomOwnDb)} dB). So a voice is ${shared.underTheNineDb > 0 ? `${shared.underTheNineDb.toFixed(2)} dB lower in it than` : "as loud in it as"} in files 01 to 09.` : `The ${shared.files.length === 9 ? "nine" : shared.files.length} files of test talking share one gain, ${signed(shared.db)} dB (the smallest of them, file ${String(shared.smallest.nn).padStart(2, "0")}'s), so a voice is as loud in every file as it is against the others in the game.`;
+export const oneGainWords = (shared) => shared.given ? `Made again, after Test Talk ${String(shared.follows.follows).padStart(2, "0")}. The files made again share one gain, ${signed(shared.db)} dB: ${shared.takenOffAtTheGainGivenDb > 0 ? `the nine's (${signed(shared.givenDb)} dB, given to this tool) less ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB the peak limit took off the hand in the room` : `the smaller of the nine's (${signed(shared.givenDb)} dB, given to this tool) and the new hand in the room's own (${signed(shared.roomOwnDb)} dB)`}. So a voice is ${shared.underTheNineDb > 0 ? `${shared.underTheNineDb.toFixed(2)} dB lower in it than` : "as loud in it as"} in files 01 to 09.` : `The ${shared.files.length === 9 ? "nine" : shared.files.length} files of test talking share one gain, ${signed(shared.db)} dB (the smallest of them, file ${String(shared.smallest.nn).padStart(2, "0")}'s), so a voice is as loud in every file as it is against the others in the game.`;
 
 /** The words on the loudness of the ninth file, for its opening card and the record. Pure. Every number in them is measured or the config's. */
 export const inRoomLevelWords = (stats, mix, heldRows = 0, shared = null) => {
@@ -379,7 +388,7 @@ const gainRow = (nn, name, ownDb, held) => ({ nn, name: `${name}.mp4`, ownGainDb
 /** What a record says of the one gain a file was made with (M38): the nine's smallest, or the gain given for a file made again. Pure. */
 const oneGainOf = (shared, ownDb, lower, held) => (shared ? {
   sharedDb: shared.db, thisFilesOwnDb: num(ownDb, 4), underItsOwnDb: num(-lower, 4), trimAfterDb: held.trimDb,
-  ...(shared.given ? { given: true, why: shared.why, follows: `Test Talk ${String(shared.follows.follows).padStart(2, "0")}`, theNinesGainGivenDb: shared.givenDb, theHandInTheRoomsOwnDb: shared.roomOwnDb, thisFilesOwnAfterItsPeakHoldDb: shared.thisFile.effectiveDb, underFiles01To09Db: shared.underTheNineDb, floorDb: shared.floorDb, note: "sharedDb is the gain this file is made with: the smaller of theNinesGainGivenDb and theHandInTheRoomsOwnDb. theNinesGainGivenDb is GIVEN (--one-gain): the one gain of the nine delivered files, as whoever ran the tool states it; this run did not measure the nine. The others are MEASURED on this run: theHandInTheRoomsOwnDb is the gain the hand in the room made again would have alone (the mix's gain less what the peak hold took off after the AAC coder); thisFilesOwnDb the gain the mix worked out for this file alone; thisFilesOwnAfterItsPeakHoldDb the same less its peak hold's trim. underFiles01To09Db: how much lower a voice is in this file than in files 01 to 09 (0: as loud). floorDb: under it the hand's own gain makes nothing." } : {}),
+  ...(shared.given ? { given: true, why: shared.why, follows: `Test Talk ${String(shared.follows.follows).padStart(2, "0")}`, theNinesGainGivenDb: shared.givenDb, theHandInTheRoomsOwnDb: shared.roomOwnDb, takenOffAtTheGainGivenDb: shared.takenOffAtTheGainGivenDb, thisFilesOwnAfterItsPeakHoldDb: shared.thisFile.effectiveDb, underFiles01To09Db: shared.underTheNineDb, floorDb: shared.floorDb, note: "sharedDb is the gain this file is made with: the smaller of theNinesGainGivenDb and theHandInTheRoomsOwnDb, less takenOffAtTheGainGivenDb (where the gain given is the smaller, the hand is tried at it through the AAC coder first, and what the peak hold takes off there comes off the gain of every file made again; the tries are in files[0].atTheGainGiven). theNinesGainGivenDb is GIVEN (--one-gain): the one gain of the nine delivered files, as whoever ran the tool states it; this run did not measure the nine. The others are MEASURED on this run: theHandInTheRoomsOwnDb is the gain the hand in the room made again would have alone (the mix's gain less what the peak hold took off after the AAC coder); thisFilesOwnDb the gain the mix worked out for this file alone; thisFilesOwnAfterItsPeakHoldDb the same less its peak hold's trim. underFiles01To09Db: how much lower a voice is in this file than in files 01 to 09 (0: as loud). floorDb: under it the hand's own gain makes nothing." } : {}),
   smallest: shared.smallest, files: shared.files, rule: shared.rule, words: oneGainWords(shared),
 } : null);
 
@@ -395,8 +404,15 @@ const oneGainOf = (shared, ownDb, lower, held) => (shared ? {
  * The coder moves a peak by tenths of a dB on a rounding of samples (tools/HANDOVER.md, Part 4.3 item 5).
  * Returns { lower, held }: `lower` the step from the mix's gain to the one gain, `held` in holdPeak's shape.
  */
-const heldAt = ({ shared, ownDb, own, sound, maxDb, wav }) => {
+const heldAt = ({ shared, ownDb, own, sound, maxDb, wav, atGiven = null }) => {
   const lower = shared ? shared.db - ownDb : 0;
+  // The hand in the room where the gain given was the smaller: the very sound its try at that gain settled on.
+  if (shared?.atTheGainGiven && atGiven) {
+    const first = atGiven();
+    const last = first.tries[first.tries.length - 1];
+    writeFileSync(wav, wavBytes(first.left, first.right));
+    return { lower, held: { ...first, trimDb: 0, tries: [{ trimDb: 0, handedTruePeakDb: last.handedTruePeakDb, readBackTruePeakDb: last.readBackTruePeakDb, note: "the very sound this file's try at the gain given settled on, sample for sample: not tried again" }] } };
+  }
   if (shared && num(ownDb - own().trimDb, 4) === shared.db) {
     const first = own();
     const last = first.tries[first.tries.length - 1];
@@ -503,7 +519,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
 };
 
 /** The ninth file: the piece `hand` in the room, from a take of the game. */
-const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, deliver, replace, mark = "", shared = null, gainOnly = false }) => {
+const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, deliver, replace, mark = "", shared = null, gainOnly = false, atDb = null }) => {
   const { width, height, fps } = cfg.formats.preview;
   const tickHz = cfg.clock.tickHz;
   const text = readFileSync(takeFile, "utf8");
@@ -536,8 +552,15 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   // The file's own gain, as the mix worked it out, and (M38) how far under it the one gain of the nine lies.
   const ownDb = 20 * Math.log10(mixed.programGain);
   const ownHold = () => once(`own:take:${takeFile}`, () => holdPeak({ left: lay(mixed.left), right: lay(mixed.right), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "own.wav") }));
-  if (gainOnly) return gainRow(nn, name, ownDb, ownHold());
-  const { lower, held } = heldAt({ shared, ownDb, own: ownHold, sound: () => [lay(mixed.left), lay(mixed.right)], maxDb: cfg.mix.truePeakMaxDb, wav });
+  // The hand tried at the gain given, where that is smaller than its own: the peak hold may take more off there.
+  const givenHold = (db) => once(`given:take:${takeFile}:${db}`, () => { const by = 10 ** ((db - ownDb) / 20); return holdPeak({ left: lay(mixed.left).map((v) => v * by), right: lay(mixed.right).map((v) => v * by), maxDb: cfg.mix.truePeakMaxDb, wav: join(work, "given.wav") }); });
+  if (gainOnly) {
+    const row = gainRow(nn, name, ownDb, ownHold());
+    if (typeof atDb !== "number" || atDb >= row.effectiveDb) return row;
+    const tried = givenHold(atDb);
+    return { ...row, atTheGainGiven: { gainDb: atDb, trimDb: tried.trimDb, tries: tried.tries } };
+  }
+  const { lower, held } = heldAt({ shared, ownDb, own: ownHold, sound: () => [lay(mixed.left), lay(mixed.right)], maxDb: cfg.mix.truePeakMaxDb, wav, atGiven: shared?.atTheGainGiven ? () => givenHold(shared.givenDb) : null });
   const off = held.trimDb - lower;
   const stats = { ...mixed.stats, programGainDb: num(ownDb - off), lufs: num(held.readBack.lufs), truePeakDb: num(held.readBack.truePeakDb), heldByPeak: mixed.stats.heldByPeak || held.trimDb > 0 };
   const oneGain = oneGainOf(shared, ownDb, lower, held);
@@ -675,13 +698,13 @@ export const run = async (argv) => {
     const opts = { dir, manifestFile, manifest, nn: follows.nn, deliver, replace: !!o.replace, mark };
     // First the own gain of the hand in the room, and of the dry piece if one is made; then the file is made
     // with the smaller of the gain given and the hand's own.
-    const room = await makeInRoom(inRoom, takeFile, cfg, eng, { ...opts, nn: AGAIN.inRoom, gainOnly: true });
+    const room = await makeInRoom(inRoom, takeFile, cfg, eng, { ...opts, nn: AGAIN.inRoom, gainOnly: true, atDb: given });
     const own = o.piece ? await make(piece, cfg, eng, { ...opts, gainOnly: true }) : room;
     const shared = givenGainOf(given, room, own, follows);
     const gainFile = join(dir, `one-gain.${nn}.json`);
-    writeJson(gainFile, await recordOf(import.meta.url, { what: `the gain of Test Talk ${nn}, a file made again (kit/addenda/012, section 3.5)`, take: { file: shown(takeFile), sha256: sha256Of(takeFile) }, list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, gainDb: shared.db, theNinesGainGivenDb: shared.givenDb, theHandInTheRoomsOwnDb: shared.roomOwnDb, underFiles01To09Db: shared.underTheNineDb, floorDb: shared.floorDb, tooFarUnder: shared.tooFarUnder, fits: shared.fits, why: shared.why, follows: `Test Talk ${String(follows.follows).padStart(2, "0")}`, theHandInTheRoom: room, thisFile: own, rule: shared.rule, note: "theNinesGainGivenDb is GIVEN with --one-gain. The rest is MEASURED on this run: in a file's row ownGainDb is the gain the mix worked out for the file alone, trimDb what the peak hold took off it after the AAC coder, effectiveDb the first less the second. gainDb is the smaller of theNinesGainGivenDb and the hand in the room's effectiveDb." }));
-    console.log(`Test Talk ${nn}, made again after Test Talk ${String(follows.follows).padStart(2, "0")}: the one gain is ${signed(shared.db)} dB, the smaller of ${signed(shared.givenDb)} dB (given: the nine's) and ${signed(room.effectiveDb)} dB (the hand in the room's own: ${signed(room.ownGainDb)} dB by the mix, ${room.trimDb.toFixed(2)} dB taken off by the peak hold)${o.piece ? `; this file alone would have ${signed(own.effectiveDb)} dB` : ""}; ${shared.underTheNineDb.toFixed(2)} dB under files 01 to 09; ${shown(gainFile)}`);
-    if (shared.tooFarUnder) throw new Error(`Test Talk ${nn}: NOT MADE. The own gain of the hand in the room, ${signed(room.effectiveDb)} dB, is more than ${AGAIN.mostUnderDb} dB under the gain given, ${signed(shared.givenDb)} dB (the floor is ${signed(shared.floorDb)} dB). Both numbers are in ${shown(gainFile)}.`);
+    writeJson(gainFile, await recordOf(import.meta.url, { what: `the gain of Test Talk ${nn}, a file made again (kit/addenda/012, section 3.5)`, take: { file: shown(takeFile), sha256: sha256Of(takeFile) }, list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, gainDb: shared.db, theNinesGainGivenDb: shared.givenDb, theHandInTheRoomsOwnDb: shared.roomOwnDb, takenOffAtTheGainGivenDb: shared.takenOffAtTheGainGivenDb, underFiles01To09Db: shared.underTheNineDb, floorDb: shared.floorDb, tooFarUnder: shared.tooFarUnder, fits: shared.fits, why: shared.why, follows: `Test Talk ${String(follows.follows).padStart(2, "0")}`, theHandInTheRoom: room, thisFile: own, rule: shared.rule, note: "theNinesGainGivenDb is GIVEN with --one-gain. The rest is MEASURED on this run: in a file's row ownGainDb is the gain the mix worked out for the file alone, trimDb what the peak hold took off it after the AAC coder, effectiveDb the first less the second. gainDb is the smaller of theNinesGainGivenDb and the hand in the room's effectiveDb, less takenOffAtTheGainGivenDb: where the gain given is the smaller, the hand is tried at it through the coder (theHandInTheRoom.atTheGainGiven) and what the peak hold takes off there comes off the gain." }));
+    console.log(`Test Talk ${nn}, made again after Test Talk ${String(follows.follows).padStart(2, "0")}: the one gain is ${signed(shared.db)} dB, the smaller of ${signed(shared.givenDb)} dB (given: the nine's) and ${signed(room.effectiveDb)} dB (the hand in the room's own: ${signed(room.ownGainDb)} dB by the mix, ${room.trimDb.toFixed(2)} dB taken off by the peak hold)${shared.takenOffAtTheGainGivenDb > 0 ? `, less ${shared.takenOffAtTheGainGivenDb.toFixed(2)} dB that the peak hold took off the hand at the gain given` : ""}${o.piece ? `; this file alone would have ${signed(own.effectiveDb)} dB` : ""}; ${shared.underTheNineDb.toFixed(2)} dB under files 01 to 09; ${shown(gainFile)}`);
+    if (shared.tooFarUnder) throw new Error(`Test Talk ${nn}: NOT MADE. The gain the hand in the room holds the peak limit with, ${signed(shared.db)} dB (its own ${signed(room.effectiveDb)} dB), is more than ${AGAIN.mostUnderDb} dB under the gain given, ${signed(shared.givenDb)} dB (the floor is ${signed(shared.floorDb)} dB). Both numbers are in ${shown(gainFile)}.`);
     if (!shared.fits) throw new Error(`Test Talk ${nn}: NOT MADE. Its own gain, ${signed(own.effectiveDb)} dB, is smaller than the one gain of the files made again, ${signed(shared.db)} dB: made with it its true peak would stand over ${cfg.mix.truePeakMaxDb} dB. The numbers are in ${shown(gainFile)}.`);
     if (o.piece) await make(piece, cfg, eng, { ...opts, shared });
     else await makeInRoom(piece, takeFile, cfg, eng, { ...opts, shared });

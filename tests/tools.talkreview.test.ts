@@ -382,6 +382,31 @@ describe("a file of test talking made again: its new number and the gain given",
     expect(oneGainWords(sharedGainOf([own(1.3), own(0.15, 0.43)]))).toContain("share one gain, -0.28 dB (the smallest of them");
   });
 
+  it("where the gain given is the smaller, what the peak hold took off the hand at that gain comes off the one gain of both files", () => {
+    // The render of Dec 2 at 8aabb4d3: the hand's own gain -1.6541 dB, yet at -1.78 dB the coder gave the peak back over the limit and 0.1335 dB came off.
+    const tried = { gainDb: -1.78, trimDb: 0.1335, tries: [{ trimDb: 0, handedTruePeakDb: -1.592, readBackTruePeakDb: -0.966 }, { trimDb: 0.1335, handedTruePeakDb: -1.726, readBackTruePeakDb: -1.212 }] };
+    const room = { ...own(-1.1979, 0.4562), atTheGainGiven: tried };
+    const peanut = own(1.6474, 0, 11);
+    const ten = givenGainOf(-1.78, room, room, followsOf(pieces));
+    const eleven = givenGainOf(-1.78, room, peanut, followsOf(pieces, "peanut"));
+    expect([ten.db, eleven.db]).toEqual([-1.9135, -1.9135]);
+    expect([ten.underTheNineDb, eleven.underTheNineDb]).toEqual([0.1335, 0.1335]);
+    expect([ten.takenOffAtTheGainGivenDb, ten.givenDb, ten.roomOwnDb, ten.floorDb]).toEqual([0.1335, -1.78, -1.6541, -2.28]);
+    expect(ten.atTheGainGiven).toBe(tried);
+    expect([ten.fits, eleven.fits, ten.tooFarUnder, eleven.tooFarUnder]).toEqual([true, true, false, false]);
+    expect(oneGainWords(ten)).toBe("Made again, after Test Talk 09. The files made again share one gain, -1.91 dB: the nine's (-1.78 dB, given to this tool) less 0.13 dB the peak limit took off the hand in the room. So a voice is 0.13 dB lower in it than in files 01 to 09.");
+    // Nothing came off at the gain given: the gain given holds, as before.
+    const clean = givenGainOf(-1.78, { ...own(-1.1979, 0.4562), atTheGainGiven: { gainDb: -1.78, trimDb: 0, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect([clean.db, clean.underTheNineDb, clean.takenOffAtTheGainGivenDb]).toEqual([-1.78, 0, 0]);
+    expect(oneGainWords(clean)).toContain("So a voice is as loud in it as in files 01 to 09.");
+    // Where the hand's own gain is the smaller, a try at the gain given plays no part.
+    const low = givenGainOf(-1.78, { ...own(-1.4172, 0.4847), atTheGainGiven: tried }, peanut, followsOf(pieces, "peanut"));
+    expect([low.db, low.takenOffAtTheGainGivenDb, low.atTheGainGiven]).toEqual([-1.9019, 0, null]);
+    // The bound is on the gain the files are made with: more than 0.5 dB off at the gain given makes nothing.
+    const far = (trimDb: number) => givenGainOf(-1.78, { ...own(-1.2), atTheGainGiven: { gainDb: -1.78, trimDb, tries: [] } }, peanut, followsOf(pieces, "peanut"));
+    expect([far(0.5).tooFarUnder, far(0.5001).tooFarUnder]).toEqual([false, true]);
+  });
+
   it("makes nothing where the hand's own gain is more than 0.5 dB under the gain given, or a dry piece's own is under the shared one", () => {
     const peanut = own(1.6474, 0, 11);
     // -2.28 is the floor: at it the file is made, under it not.
