@@ -1,0 +1,124 @@
+{
+ "id": "A6.79",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[whining, blaming the cards] [groans] Aw, come on — out.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 29.69,
+  "end": 32.465
+ },
+ "seconds": 2.775,
+ "words": {
+  "start": 0.311,
+  "end": 2.648
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.031,
+   "end": 0.044
+  },
+  {
+   "c": " ",
+   "start": 0.271,
+   "end": 0.311
+  },
+  {
+   "c": "A",
+   "start": 0.311,
+   "end": 0.471
+  },
+  {
+   "c": "w",
+   "start": 0.471,
+   "end": 0.631
+  },
+  {
+   "c": ",",
+   "start": 0.631,
+   "end": 0.671
+  },
+  {
+   "c": " ",
+   "start": 0.671,
+   "end": 0.711
+  },
+  {
+   "c": "c",
+   "start": 0.711,
+   "end": 0.771
+  },
+  {
+   "c": "o",
+   "start": 0.771,
+   "end": 0.831
+  },
+  {
+   "c": "m",
+   "start": 0.831,
+   "end": 0.891
+  },
+  {
+   "c": "e",
+   "start": 0.891,
+   "end": 0.951
+  },
+  {
+   "c": " ",
+   "start": 0.951,
+   "end": 1.111
+  },
+  {
+   "c": "o",
+   "start": 1.111,
+   "end": 1.311
+  },
+  {
+   "c": "n",
+   "start": 1.311,
+   "end": 1.511
+  },
+  {
+   "c": " ",
+   "start": 1.511,
+   "end": 1.911
+  },
+  {
+   "c": "—",
+   "start": 1.911,
+   "end": 1.951
+  },
+  {
+   "c": " ",
+   "start": 1.951,
+   "end": 1.991
+  },
+  {
+   "c": "o",
+   "start": 1.991,
+   "end": 2.204
+  },
+  {
+   "c": "u",
+   "start": 2.204,
+   "end": 2.418
+  },
+  {
+   "c": "t",
+   "start": 2.418,
+   "end": 2.631
+  },
+  {
+   "c": ".",
+   "start": 2.631,
+   "end": 2.648
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

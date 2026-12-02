@@ -1,0 +1,54 @@
+{
+ "id": "A6.34",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, even] Call.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 11.77,
+  "end": 12.055
+ },
+ "seconds": 0.285,
+ "words": {
+  "start": 0.051,
+  "end": 0.237
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.129,
+   "end": 0.051
+  },
+  {
+   "c": "C",
+   "start": 0.051,
+   "end": 0.096
+  },
+  {
+   "c": "a",
+   "start": 0.096,
+   "end": 0.141
+  },
+  {
+   "c": "l",
+   "start": 0.141,
+   "end": 0.186
+  },
+  {
+   "c": "l",
+   "start": 0.186,
+   "end": 0.231
+  },
+  {
+   "c": ".",
+   "start": 0.231,
+   "end": 0.237
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

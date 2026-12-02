@@ -1,0 +1,84 @@
+{
+ "id": "A3.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "hand",
+ "take": "hand.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[plain, a prompt] Ten to you.",
+ "scene": {
+  "file": "audio/voice/source/hand.take1.wav",
+  "start": 5.361,
+  "end": 6.365
+ },
+ "seconds": 1.004,
+ "words": {
+  "start": 0,
+  "end": 0.966
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.008,
+   "end": 0
+  },
+  {
+   "c": "T",
+   "start": 0,
+   "end": 0.053
+  },
+  {
+   "c": "e",
+   "start": 0.053,
+   "end": 0.107
+  },
+  {
+   "c": "n",
+   "start": 0.107,
+   "end": 0.16
+  },
+  {
+   "c": " ",
+   "start": 0.16,
+   "end": 0.24
+  },
+  {
+   "c": "t",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "c": "o",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "y",
+   "start": 0.4,
+   "end": 0.587
+  },
+  {
+   "c": "o",
+   "start": 0.587,
+   "end": 0.773
+  },
+  {
+   "c": "u",
+   "start": 0.773,
+   "end": 0.96
+  },
+  {
+   "c": ".",
+   "start": 0.96,
+   "end": 0.966
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
