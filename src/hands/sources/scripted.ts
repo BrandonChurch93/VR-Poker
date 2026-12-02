@@ -68,6 +68,8 @@ export interface ScriptedHands extends InputSource {
   add(steps: readonly ScriptStep[]): void;
   /** True when every line has been played out. */
   idle(): boolean;
+  /** What the script believes a hand holds (the hands system may have let it go: the thing was taken away). */
+  holding(side: HandSide): string | null;
   /** Lines that could not be played (the thing was not there), for the report of a run. */
   skipped: string[];
   save(): unknown;
@@ -303,6 +305,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       steps.push(...more);
     },
     idle: () => s.phases.length === 0 && s.step >= steps.length,
+    holding: (side) => s[side].holds,
     save: () => JSON.parse(JSON.stringify({ s, steps })),
     load(state) {
       const loaded = JSON.parse(JSON.stringify(state)) as { s: State; steps: ScriptStep[] };
