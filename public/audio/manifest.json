@@ -2660,11 +2660,6 @@
  },
  "notShipped": [
   {
-   "row": "cards.flip",
-   "take": 1,
-   "why": "take 1 (`cards.flip.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
    "row": "cards.pickup",
    "take": 1,
    "why": "take 1 (`cards.pickup.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
@@ -2713,6 +2708,11 @@
    "row": "beer.cap",
    "take": 2,
    "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+  },
+  {
+   "row": "cards.flip",
+   "take": 1,
+   "why": "1 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -15793,11 +15793,6 @@
   ],
   "notShipped": [
    {
-    "row": "cards.flip",
-    "take": 1,
-    "why": "take 1 (`cards.flip.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
     "row": "cards.pickup",
     "take": 1,
     "why": "take 1 (`cards.pickup.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
@@ -15846,6 +15841,11 @@
     "row": "beer.cap",
     "take": 2,
     "why": "take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
+   },
+   {
+    "row": "cards.flip",
+    "take": 1,
+    "why": "1 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }

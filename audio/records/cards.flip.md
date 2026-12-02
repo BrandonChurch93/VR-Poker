@@ -45,14 +45,7 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
-<!-- shipped: written by `npm run sound -- ship`; made again each time -->
-## What ships
 
-- When: Dec 2, 2026, 2:17:41 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
-- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- Take 1: NOTHING SHIPS: take 1 (`cards.flip.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Listening: UNKNOWN (nobody in the build can hear)
-<!-- end of shipped -->
 
 ## Cut again at no cost before the third buy (Dec 2, 2026, 2:22 AM MT; kit/addenda/007, section 3.4)
 
@@ -72,3 +65,33 @@
 - A shorter silence does find 4 pieces or more: `cards.flip.take1.wav` at 0.05 s (5 pieces); `cards.flip.take1.remake.wav` at 0.15 s (4 pieces); `cards.flip.take1.remake.wav` at 0.1 s (4 pieces); `cards.flip.take1.remake.wav` at 0.05 s (6 pieces). It is not used: `perfGapMinSeconds` is a number of `elevenlabs.checks` and is not the buyer's to change, and stretches parted by less than 0.3 s are not proven to be whole events (nobody in the build can hear). The numbers are here for the manager.
 - So the cut at no cost does not mend the row, and the cause is the shape of the take, not the cutting. The third buy is made one event a call (Decision B19; one call for each piece the row keeps, the same words every call, each no longer than the kit's planned price for the row allows), under the 500 credits of section 3.4.
 - Listening: UNKNOWN (nobody in the build can hear).
+
+## Piece 1 (Dec 2, 2026, 2:37:42 AM MT)
+
+- Why this call: piece 1 of 4
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "One paper playing card turned face up onto a felt table with a small crisp snap. One time only: a single event, then silence. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices."
+- Settings: duration_seconds 1, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 12, charged 11 by the API's character-cost header; running total 7758 of 25000. The account read 92663 before and 92663 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 09:37:38 GMT; character-cost: 11; content-type: audio/pcm; content-length: 192000
+- File kept: `audio/sfx/source/cards.flip.piece1.wav` (192044 bytes, sha256 f9a18d507a64c49b); raw 16-bit PCM at 48000 Hz, read as 2 channels (1.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.44 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): two channels
+- Measured: 1.000 s, 48000 Hz, 2 channels; loudest sample -18.7 dB; true peak -18.6 dB; loudness -39.9 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 1.000 s against the row's 1 s (off by 0.000 s; allowed 0.100 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -18.9 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one event: the call holds 1 whole stretch at silences of 0.3 s or longer: 0.050 s for 0.900 s
+- One event a call (Decision B19; `kit/addenda/007`, sections 3.3 to 3.6). The row's planned take is 5 s; this call asks for 1 s and one event: "a card turned over and laid on felt with a small crisp snap". The words are the row's own made to ask for one event; `sound/sounds.json` is not edited
+- Kind of event: one sound (one event is one sound; the buyer's reading, the manager's too). Where a call holds more than one stretch, the loudest whole stretch is kept
+- The piece: starts 0.050 s, length 0.900 s; the call held 1 whole stretch; loudness -35.9 dB (the RMS of its loudest 0.05 s); brightness 3171 Hz (spectral centroid)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 2:37:42 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- NOTHING SHIPS: 1 of the 4 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->
