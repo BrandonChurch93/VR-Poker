@@ -31,3 +31,9 @@ export const manInfoOf = (scene: SceneState, puppet?: PuppetState): ManInfo => {
   const set = scene.man.root.userData.set;
   return { drawn: "built", why: scene.why, set: set === "rough" || set === "film" ? set : null };
 };
+
+/** `info().assets`: the set the men in the scene were really loaded from; with no built man in it, the set of the tier, as before. */
+export const assetsOf = (men: Readonly<Record<string, ManInfo>> | null, ofTier: AssetSet): AssetSet => {
+  for (const m of Object.values(men ?? {})) if (m.drawn === "built" && m.set) return m.set;
+  return ofTier;
+};

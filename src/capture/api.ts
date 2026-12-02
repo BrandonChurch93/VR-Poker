@@ -19,7 +19,7 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { manInfoOf, type ManInfo } from "./meninfo";
+import { assetsOf, manInfoOf, type ManInfo } from "./meninfo";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
@@ -400,7 +400,8 @@ export const createStage = (o: StageOptions) => {
       stub: stubModeNames.includes(o.mode) ? `mode=${o.mode} is not built yet; the page shows the live game.` : null,
       game: night && !take ? { startTick: night.startTick, tick: night.engine.world.tick, autoplay: night.engine.world.hands.autoplay, over: night.engine.world.game.over, standInSystems: night.set.standIns } : null,
       tier,
-      assets: stage?.set ?? setOf(tier),
+      /** The set the men in the game's scene were really loaded from (B208, 2b); with no built man in it, the set of the tier. */
+      assets: (night || worldTake) && gameScene ? assetsOf(gameMen, setOf(tier)) : (stage?.set ?? setOf(tier)),
       /** Which Sal the game's scene draws and why (B208, 4c). Null with no game's scene. */
       men: (night || worldTake) && gameScene ? gameMen : null,
       samples: config.tiers[tier].samples,
