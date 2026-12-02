@@ -3444,6 +3444,16 @@
      "id": "crackers.string.1",
      "take": 1,
      "source": "audio/sfx/cuts/crackers.string.piece1.wav"
+    },
+    {
+     "file": "sfx/crackers.string.2",
+     "seconds": 4,
+     "loop": null,
+     "peakDb": -4.9,
+     "index": 1,
+     "id": "crackers.string.2",
+     "take": 2,
+     "source": "audio/sfx/cuts/crackers.string.piece2.wav"
     }
    ]
   },
@@ -27596,6 +27606,58 @@
         "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
         "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -3.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "crackers.string.2",
+    "row": "crackers.string",
+    "kind": "one",
+    "group": "shop",
+    "take": 2,
+    "source": "audio/sfx/cuts/crackers.string.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "crackers.string.take2.wav",
+    "sounding": {
+     "start": 0.11,
+     "end": 2.93
+    },
+    "seconds": 4,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/crackers.string.2.ogg",
+      "bytes": 64984,
+      "sha256": "c198c7776239e7db",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.3 dB against -8.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/crackers.string.2.mp3",
+      "bytes": 97364,
+      "sha256": "5991cf5ffeea0bc2",
+      "seconds": 4,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 192000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.000 s on disk against 4.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.6 dB against -8.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
        ]
       }
      }
