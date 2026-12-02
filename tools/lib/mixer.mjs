@@ -520,7 +520,7 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0 }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0 }) => {
   // `aboveDb(row, class)` is what a row is played over its class's level, in dB: the tape over the radio (the
   // lead's B107). The number is the caller's, the page's own; nothing of it is kept here. 0 for every other row.
   // `noPlace` is how a row with no place is played: "middle" or "page" (NO_PLACE, above). `placedDb(at)` is the
@@ -538,9 +538,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   // `room` is the room of M36 (kit/addenda/010, section 3.6): { ears: { left, right }, fold(feed, ears) }, the
   // game's own roomEars and roomFold of src/sound/room.ts. With it a sound is sent to the room BEFORE it is
   // placed and before its fall with distance, and the room gives back its two ears, added at 1: no send.
-  // Without it the room is this file's older one, one channel for both ears, fed after the fall at roomSendDb.
+  // The mixer has no room of its own (the older one, one channel for both ears at a send, went out after join 30):
+  // a mix that asks for the room and hands none throws.
   if (room && (!(room.ears?.left?.length > 0) || room.ears.left.length !== room.ears?.right?.length)) throw new Error("The room of M36 needs its two ears, of one length: roomEars of src/sound/room.ts. They are never made in tools/.");
-  if (!room && reverb && mix.roomReverbSeconds > 0 && !Number.isFinite(roomSendDb)) throw new Error("The room needs its send: roomSendDb, the game's own TUNING.roomSendDb of src/sound/tuning.ts. It is never a number of tools/.");
+  if (!room && reverb && mix.roomReverbSeconds > 0) throw new Error("The room needs its two ears: `room`, the game's own roomEars of src/sound/room.ts (roomArgsOf of tools/mix.mjs). The mixer has no room of its own.");
   const perTick = RATE / tickHz;
   if (!Number.isInteger(perTick)) throw new Error(`${RATE} samples a second do not divide evenly by ${tickHz} ticks.`);
   const length = ticks * perTick;
@@ -683,15 +684,6 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
         bus[name][1][n] += back.right[n];
       }
     }
-  } else if (reverb && mix.roomReverbSeconds > 0) {
-    const g = gainDb(roomSendDb) * Math.SQRT1_2;
-    for (const name of names) {
-      const room = reverbOf(send[name], mix.roomReverbSeconds);
-      for (let n = 0; n < length; n++) {
-        bus[name][0][n] += room[n] * g;
-        bus[name][1][n] += room[n] * g;
-      }
-    }
   }
   // The voices over everything else, where a voice sounds: one number over all of it (as before), the same
   // over the plain sounds alone, the share of the 0.4 s blocks with a voice in them that reach
@@ -823,7 +815,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       lufs: num(lufs),
       truePeakDb: num(peak),
       highest,
-      room: !(reverb && mix.roomReverbSeconds > 0) ? { on: false } : room ? { on: true, kind: "two ears (M36, kit/addenda/010)", earSamples: room.ears.left.length, feed: "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice", back: "the two ears added at 1, the same wherever the sound is; no send" } : { on: true, kind: "one channel for both ears (before M36)", feed: "each sound after its fall with distance", sendDb: roomSendDb },
+      room: !(reverb && mix.roomReverbSeconds > 0) ? { on: false } : { on: true, kind: "two ears (M36, kit/addenda/010)", earSamples: room.ears.left.length, feed: "each sound before its place and before its fall with distance; the plain sounds after their turn under a voice", back: "the two ears added at 1, the same wherever the sound is; no send" },
       place: {
         placed: placedDb === placedDbOf ? { placedDb: OWN.placedDb, trims: OWN.placeTrims.map((t) => ({ place: t.place, db: t.db })), words: "a gain on every placed row, both ears alike, after the room is fed; the split between the ears is equal power (M40 (b))" } : { words: "the caller gave its own gain for a placed row" },
         noPlace: { how: noPlace, words: NO_PLACE[noPlace].words, rows: rowsWithNoPlace, ...(noPlace === "page" ? { foldUnderThePage: NO_PLACE.foldUnderThePage } : {}) },

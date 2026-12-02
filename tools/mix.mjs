@@ -46,7 +46,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { UsageError, main, parse, whole, ffmpeg, safeOutput, sha256, sha256Of, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
-import { CLICK, OWN, RATE, classOf as ownClassOf, duckOf, foldOf, levelOf, lineSpanOf, plainRow, renderMix, roomTailOverDryDb, voicesOf, wavBytes } from "./lib/mixer.mjs";
+import { OWN, RATE, classOf as ownClassOf, duckOf, foldOf, levelOf, lineSpanOf, plainRow, renderMix, voicesOf, wavBytes } from "./lib/mixer.mjs";
 import * as ownLevels from "./lib/levels.mjs";
 import { decode, bedIdsOf as ownBedIdsOf } from "./lib/loader.mjs";
 import { fromSrc } from "./lib/src.mjs";
@@ -320,21 +320,22 @@ export const tapeAboveRadioDbOf = (row, cls) => {
 
 // The room (the manager's call M36, kit/addenda/010). The game's own room is src/sound/room.ts. Once that file
 // gives `roomEars` the mix takes the room from it: two ears, fed before the place and before the fall with
-// distance, added at 1, with no send. Until then the mixer's older room stands in, one channel for both ears,
-// fed at the game's TUNING.roomSendDb. Every record says which one a render used (`room.by`).
+// distance, added at 1, with no send. The mixer's older room (one channel for both ears, fed at a send of the
+// game's tuning) went out after join 30, with the send itself: without the game's ears there is no room, and
+// a mix that asks for one throws. Every record says where the room came from (`room.by`).
 const liveRoomFile = join(root, "src", "sound", "room.ts");
 const liveRoom = existsSync(liveRoomFile) ? await fromSrc("sound", "room.ts") : null;
 /** True once the game gives the room of M36. */
 export const LIVE_ROOM = typeof liveRoom?.roomEars === "function";
-export const ROOM_BY = LIVE_ROOM ? `roomEars${typeof liveRoom.roomFold === "function" ? " and roomFold" : ""} of src/sound/room.ts (the game's own, read through tsx)` : "the mixer's own room of before M36 (reverbOf of tools/lib/mixer.mjs) at TUNING.roomSendDb of src/sound/tuning.ts: src/sound/room.ts gives no roomEars yet";
+export const ROOM_BY = LIVE_ROOM ? `roomEars${typeof liveRoom.roomFold === "function" ? " and roomFold" : ""} of src/sound/room.ts (the game's own, read through tsx)` : "no room: src/sound/room.ts gives no roomEars";
 const tailBelowDry = (mix) => {
   if (!Number.isFinite(mix.roomTailBelowDryDb)) throw new Error("The room needs mix.roomTailBelowDryDb of config/showcase.json. It is never a number of tools/.");
   return mix.roomTailBelowDryDb;
 };
 const earsBy = new Map();
-/** What renderMix needs for the room: M36's two ears and the fold once the game gives them, else the old send. */
+/** What renderMix needs for the room: M36's two ears and the fold, the game's own. It throws where the game gives none. */
 export const roomArgsOf = (mix) => {
-  if (!LIVE_ROOM) return { roomSendDb: SOUND_TUNING.roomSendDb };
+  if (!LIVE_ROOM) throw new Error("src/sound/room.ts gives no roomEars: the mix has no room of its own to stand in.");
   const key = `${mix.roomReverbSeconds}|${tailBelowDry(mix)}`;
   if (!earsBy.has(key)) earsBy.set(key, liveRoom.roomEars(mix.roomReverbSeconds, RATE, tailBelowDry(mix)));
   return { room: { ears: earsBy.get(key), fold: typeof liveRoom.roomFold === "function" ? liveRoom.roomFold : foldOf } };
@@ -344,15 +345,9 @@ export const roomArgsOf = (mix) => {
  * The room as this mix builds it, in one number for the record: a test click through the room, the energy of
  * the tail against the energy of the dry click, in decibels. With M36's room the click, the measure and the
  * ears are the game's own (ROOM_CLICK, roomTailOverDryDb and roomEars of src/sound/room.ts) and the number is
- * held against mix.roomTailBelowDryDb within mix.roomTailToleranceDb. Before it: CLICK of tools/lib/mixer.mjs
- * through the older room at the game's send.
+ * held against mix.roomTailBelowDryDb within mix.roomTailToleranceDb.
  */
 export const roomOf = (mix) => {
-  if (!LIVE_ROOM) return {
-    by: ROOM_BY, seconds: mix.roomReverbSeconds, sendDb: SOUND_TUNING.roomSendDb, sendFrom: "TUNING.roomSendDb of src/sound/tuning.ts, read through tsx",
-    click: CLICK, tailOverDryDb: Number(roomTailOverDryDb(mix.roomReverbSeconds, SOUND_TUNING.roomSendDb).toFixed(2)),
-    how: "MEASURED: one test click mixed dry and its tail from the room alone; 10 log10 of the tail's energy over the dry click's energy",
-  };
   const { ears } = roomArgsOf(mix).room;
   const tail = Number(liveRoom.roomTailOverDryDb(ears, mix.roomReverbSeconds, RATE).toFixed(2));
   const asked = -tailBelowDry(mix);

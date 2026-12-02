@@ -11,7 +11,8 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `system.ts` | The system of the slot "sound": the rows that follow from the world alone (beds, fan, radio, lines, the game's happenings) |
 | `log.ts` | `sounding(world, ctx, { id, speed or force, source or at })`: the one way a thing says it made a sound |
 | `deal.ts` | The cards dealt (M49): reads the table's `dealt` rows on every tick and sounds one piece of `cards.deal` a card, where it rests, timed to its landing |
-| `PLAYED.md` | What plays each of the 88 sounds of the game's own today, file and line. Made by `npm run sound:played`, never by hand |
+| `PLAYED.md` | The manager's table M49: for each of the 88 sounds of the game's own, what plays it today (file and line) or the unit and phase that will (the lead's ruling, with its number). Made by `npm run sound:played`, never by hand; `-- --check` writes nothing and says whether the file is what the tool writes now. Its counts (rows played today, rows planned, by unit and by phase) are in the file and on the tool's own lines. The count of files read is on the tool's line only (B225) |
+| `plan.json` | The plan for the sounds nothing plays today (B206, B215, B234): the thing, the unit of the seven (or, where the thing is "the man", `units`: the men's units), the phase. The lead ruled all 69 entries (B234): each is marked RULED with `ruling` (the decision's number) and, where he gave some, his own words in `lead`; an entry marked PROPOSED or UNKNOWN is a fault since then, and the tool writes nothing while there is one. Read, checked and printed by `npm run sound:played`, which also reads the kit's own table of parts (kit/03-METHOD.md) and says for each entry where its `holds` words stand: in that table first, in config/showcase.json second |
 | `DEALT.md`, `dealt/` | The counts of the cards dealt and their sounds, one line a take, then each take's table. Made by `npm run sound:dealtable -- --preset P --seed N --keep` from the records in `dealt/`, never by hand. Each line names the tree it was run on |
 | `loader.ts` | The start of addendum 005, the order of kit/02, "is this line loaded", a missing file logged once |
 | `player.ts` | Live playing on the browser's audio. Never made in a capture |
@@ -52,7 +53,9 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 - Music (`kind: "music"`) of the radio is one piece at a time. Its row is the room's (key
   `radio.music`) where the room writes it, and this folder's (key `radio`) where it does not; either
   way `offsetTicks` is how far into the file the radio is. `bed.radio_static` (key
-  `bed.radio_static`) runs under it and through the gaps.
+  `bed.radio_static`) sounds only in the gap between two pieces, never under a piece (the manager's
+  call M57): a `play` row with a fade on the tick the piece ends, a `stop` row with a fade that ends
+  on the tick the next piece starts.
 - A `source` of `thing:<id>`, `hand:left` or `hand:right` moves: `at` is where it was on the row's
   tick, and the live player follows it after that (`placeOf`). The player's head is not in the log:
   a mix that places sounds reads the head from the world of each tick.
@@ -87,7 +90,20 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   span (`radioGapSeconds()`), never a number of its own.
 - A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
   "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
-- `bed.radio_static` runs under the music and through the gaps.
+- `bed.radio_static` does not sound while a piece plays (the manager's call M57, kit/addenda/012,
+  section 3.3). It sounds only in the gap between two pieces (`timing.radio.gapSeconds` of the room):
+  up as the piece ends, gone on the tick the next piece starts (`world.room.radioQueue.nextAt`), both
+  fades config `mix.radioStaticFadeSeconds` (0.3 s). None before the night's first piece, none when no
+  next piece is due, none while music that is not the radio's plays (Donnie's tape). Its level is its
+  trim of config `mix.trimDb` (-6 dB). `TUNING.radioStaticAfterSeconds` is gone: nothing holds the
+  static on after the last piece. `tape.hiss` is not changed.
+- THE TRIMS (the manager's calls M57 and M58): config `mix.trimDb` holds decibels by a sound's id
+  (`bed.room_tone` -6, `bed.fan_motor` -3, `bed.neon` -3, `bed.street` -3, `bed.radio_static` -6,
+  `fan.tick` -3). `trimDbOf` and `trimGainOf` of `levels.ts` read it. `system.ts` (the beds, the
+  static, the neon's level by the lamp) and `sounding` of `log.ts` (the fan's tick, and any id the
+  config names) write the trim into the row's `gain`. The page's player and the offline mixer both
+  play a row at its gain, so both play the same number with no line of their own
+  (tests/livesound.trim.test.ts). The neon still rises with the lamp off, from its trimmed level.
 - Music is never in the first load: the list marks it `firstLoad: false`, and the loader starts no
   such item while any of the button's share is still to come.
 
@@ -151,7 +167,8 @@ The room (src/scenes/room) may write some rows itself: the fan's tick, the neon'
 the chain, the radio's piece. Each is in the log once whoever writes it: where the tick already holds
 the room's row, `system.ts` adds none; where the room writes none, `system.ts` writes it on the same
 tick from the same place (tests/livesound.engine.test.ts, "beside the real room"). The beds and the
-static under the radio are always this folder's.
+static of the radio's gap are always this folder's. A row the room writes itself (only a build with
+no sound system asks it to) holds no trim of `mix.trimDb`.
 
 ## The room (the manager's call M36, addendum 010; decisions B73, B84)
 

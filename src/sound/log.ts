@@ -9,6 +9,7 @@
 // audio clock. Nothing reads the log to decide anything in the game.
 import { addSound, type Ctx, type SoundEvent, type Vec3, type World } from "../core/world";
 import { plannedBook, SOUND, type Book } from "./book";
+import { trimDbOf } from "./levels";
 import { placeOf } from "./places";
 import { TUNING } from "./tuning";
 
@@ -145,7 +146,8 @@ export const sounding = (world: World, ctx: Ctx, s: Sounding): SoundEvent | null
   const force = s.force !== undefined ? clamp01(s.force) : s.speed !== undefined ? forceOfSpeed(s.id, s.speed) : TUNING.plainForce;
   const take = s.take !== undefined && ranked.includes(s.take) ? s.take : pieceOfForce(ranked, force, ix.lastPiece.get(s.id), () => ctx.random.stream(`sound.piece.${s.id}`).next());
   const spreadDb = (ctx.random.stream(`sound.level.${s.id}`).next() * 2 - 1) * TUNING.levelSpreadDb;
-  const gain = Math.min(1, gainOfForce(force) * Math.pow(10, spreadDb / 20));
+  // The sound's own trim (config mix.trimDb, by id; M58) is laid on here, so every row of the log holds it.
+  const gain = Math.min(1, gainOfForce(force) * Math.pow(10, (spreadDb + trimDbOf(s.id, ctx.config.mix)) / 20));
   const source = s.source ?? null;
   const event = addSound(world, {
     id: s.id,

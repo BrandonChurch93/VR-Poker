@@ -19,6 +19,10 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
+import { assetsOf, manInfoOf, type ManInfo } from "./meninfo";
+import { tierScenes } from "./tierscenes";
+import { builtState } from "../scenes/sal/built";
+import { menDrawn } from "../scenes/sal/puppet/limit";
 import { gradeNumbers } from "../world";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 import { allPresetNames, defaultGamePreset, defaultPreset, gamePresets, isGamePreset, presets } from "./presets";
@@ -93,7 +97,8 @@ export const createStage = (o: StageOptions) => {
   let worldTake: WorldTake | null = null;
   let remembered = false;
   let gameScene: GameScene | null = null;
-  let gameBuilding: Promise<GameScene> | null = null;
+  /** What info() says of the men of the scene in use (B208, 4c). */
+  let gameMen: Record<string, ManInfo> | null = null;
   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
   let seated = o.mode !== "live";
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
@@ -166,14 +171,35 @@ export const createStage = (o: StageOptions) => {
     stage = s;
     return s;
   };
-  /** Builds the game's scene once for the page: build() of every system, in the fixed order. */
-  const useGame = (): Promise<GameScene> => {
-    if (!gameBuilding) {
-      // The systems draw from the world they are given, so one set serves every night and every take of the page.
+  /**
+   * The game's scene, built at the tier in use (B208, 2a): build() of every system, in the fixed order, with
+   * that tier on the stage. It is built again when the tier in use is no longer the tier it was built at
+   * (tierscenes.ts says why not one scene kept for each tier). The systems draw from the world they are given,
+   * so one set serves every night and every take of the page until the next build.
+   */
+  const games = tierScenes(
+    async (t: Tier) => {
       const from = night ?? startNight({ preset: defaultGamePreset, seed, mode: engineMode, captions });
-      gameBuilding = buildGameScene(from.engine.systems, from.engine.ctx, tier).then((g) => (gameScene = g));
-    }
-    return gameBuilding;
+      const scene = await buildGameScene(from.engine.systems, from.engine.ctx, t);
+      // The scene's and the puppet's own word of which Sal this build drew, read before another build changes it.
+      return { scene, men: { Sal: manInfoOf(builtState(), menDrawn("Sal")) } };
+    },
+    (old) => {
+      // The scene that is no longer drawn gives back its shapes and its programs; a picture shared with the next scene is loaded again when it is used.
+      old.scene.scene.traverse((thing) => {
+        const mesh = thing as THREE.Mesh;
+        mesh.geometry?.dispose();
+        for (const m of Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : []) m.dispose();
+      });
+    },
+  );
+  /** The game's scene of the tier in use: built now if there is none, or if the one there was built at another tier. */
+  const useGame = async (): Promise<GameScene> => {
+    const built = await games.use(tier);
+    const now = games.current() ?? built;
+    gameScene = now.scene;
+    gameMen = now.men;
+    return now.scene;
   };
   // The grade's numbers come from the one place every folder reads them (src/world, kit/REQUESTS.md row 5).
   const grade = () => {
@@ -391,7 +417,11 @@ export const createStage = (o: StageOptions) => {
       stub: stubModeNames.includes(o.mode) ? `mode=${o.mode} is not built yet; the page shows the live game.` : null,
       game: night && !take ? { startTick: night.startTick, tick: night.engine.world.tick, autoplay: night.engine.world.hands.autoplay, over: night.engine.world.game.over, standInSystems: night.set.standIns } : null,
       tier,
-      assets: stage?.set ?? setOf(tier),
+      /** The set the men in the game's scene were really loaded from (B208, 2b); with no built man in it, the set of the tier. */
+      assets: (night || worldTake) && gameScene ? assetsOf(gameMen, setOf(tier)) : (stage?.set ?? setOf(tier)),
+      /** The tier the scene in use was built at (B208, 2a), and which Sal it draws and why (B208, 4c). Null with no game's scene. */
+      sceneTier: (night || worldTake) && gameScene ? games.currentTier() : null,
+      men: (night || worldTake) && gameScene ? gameMen : null,
       samples: config.tiers[tier].samples,
       seed: worldTake ? worldTake.seed : take ? take.seed : seed,
       preset: worldTake ? worldTake.preset : take ? take.preset : preset,
@@ -437,8 +467,10 @@ export const createStage = (o: StageOptions) => {
         return tier;
       }
       tier = t;
-      // The game's stand-ins are the same shapes on every tier; the tier still sets the samples of a frame.
+      // What the systems build reads the tier (the look's materials, a built man's files): the game's scene
+      // is built again at this tier if it was built at another (B208, 2a).
       if (stage) await useSet(setOf(t));
+      if (games.current()) await useGame();
       return tier;
     },
     setDiagnostic: (name: string) => {

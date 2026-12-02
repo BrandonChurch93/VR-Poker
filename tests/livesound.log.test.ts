@@ -6,6 +6,7 @@ import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { bedGain } from "../src/scenes/room/index";
 import { SOUND } from "../src/sound/book";
+import { trimGainOf } from "../src/sound/levels";
 import { forceOfSpeed, gainOfForce, indexOf, isSounding, pieceOfForce, quiet, sounding } from "../src/sound/log";
 import { radioAt, radioGapSeconds, radioRound } from "../src/sound/radio";
 import { lineKey, RADIO_KEY, STATIC_KEY } from "../src/sound/system";
@@ -67,8 +68,10 @@ describe("the event log", () => {
   it("makes the neon louder when the lamp goes off", () => {
     const { sound } = stepNight(1987, "capture", TICKS);
     const sets = sound.events.filter((e) => e.id === "bed.neon" && e.action === "set");
-    expect(sets.map((e) => [e.tick, e.gain])).toEqual([[TICKS / 2, 1]]);
-    expect(sound.events.find((e) => e.id === "bed.neon" && e.action === "play")?.gain).toBe(bedGain("bed.neon", { lamp: { ...emptyWorld(config, 1987, "capture").room.lamp, level: 1 } }));
+    // Both levels hold the neon's trim of config mix.trimDb (M58): the hum still rises, from its new level.
+    const trim = trimGainOf("bed.neon", config.mix);
+    expect(sets.map((e) => [e.tick, e.gain])).toEqual([[TICKS / 2, trim]]);
+    expect(sound.events.find((e) => e.id === "bed.neon" && e.action === "play")?.gain).toBe(Math.round(bedGain("bed.neon", { lamp: { ...emptyWorld(config, 1987, "capture").room.lamp, level: 1 } }) * trim * 1e6) / 1e6);
   });
 });
 
@@ -189,7 +192,7 @@ describe("the radio in the log", () => {
     const gap = Math.round(radioGapSeconds() * config.clock.tickHz);
     expect(radioAt(1987, length + gap, clock, config)).toEqual({ pieceId: radioRound(1987, 0, config)[1], since: length + gap });
   });
-  it("puts each piece in the log once, as music from the radio's place, with static under it", () => {
+  it("puts each piece in the log once, as music from the radio's place, with static only in the gap (M57)", () => {
     const first = radioRound(1987, 0, config)[0];
     const ticks = Math.round(((config.music.radio.find((p) => p.id === first)?.seconds ?? 0) + radioGapSeconds() + 2) * config.clock.tickHz);
     const { sound } = stepNight(1987, "capture", ticks, { quietTable: true });
@@ -202,7 +205,9 @@ describe("the radio in the log", () => {
     expect(music[0].source).toBe("radio");
     expect(music[0].at).not.toBeNull();
     const hiss = sound.events.filter((e) => e.id === STATIC_KEY);
-    expect(hiss.map((e) => e.action)).toEqual(["play"]);
-    expect(hiss[0].tick).toBeLessThanOrEqual(music[0].tick);
+    // None under the piece: it starts on the tick the first piece stops and is stopped before the next starts.
+    expect(hiss.map((e) => e.action)).toEqual(["play", "stop"]);
+    expect(hiss[0].tick).toBe(music[1].tick);
+    expect(hiss[1].tick + hiss[1].fadeTicks).toBe(music[2].tick);
   });
 });
