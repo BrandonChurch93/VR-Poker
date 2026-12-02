@@ -32,7 +32,9 @@ MEASURED with the same script. A bump is a slice of 0.01 s that is the loudest b
 | Remake, stretch 2 | 0 | 0 | 0 |
 | Remake, stretch 3 | 1 (24.1) | 0 | 0 |
 
-Corrected Dec 2, 2026, 6:39 AM MT. An earlier wording of this record, and the sound owner's message of 6:30 AM MT to the lead, said each whole event of take 1 holds one later bump. That was the count of the largest later bump only. The counts above are the measure. The lead's ruling B88, point 2 (6:36 AM MT: ship stretch 2, as the stretch nearest to the kept pieces by the count of later bumps) rests on the earlier wording. By the counts above stretch 2 is not the nearest by any of the three ways to count: with every bump counted stretch 3 is, with a floor of 15 or 12 dB stretch 1 is. The lead was told at 6:39 AM MT. Until the lead rules again nothing changes in what ships.
+Corrected Dec 2, 2026, 6:39 AM MT. An earlier wording of this record, and the sound owner's message of 6:30 AM MT to the lead, said each whole event of take 1 holds one later bump. That was the count of the largest later bump only. The counts above are the measure. The lead's ruling B88, point 2 (6:36 AM MT: ship stretch 2, as the stretch nearest to the kept pieces by the count of later bumps) rests on the earlier wording. By the counts above stretch 2 is not the nearest by any of the three ways to count: with every bump counted stretch 3 is, with a floor of 15 or 12 dB stretch 1 is. The lead was told at 6:39 AM MT.
+
+STATED by the lead, 6:41 AM MT: ruling B88, point 2, is withdrawn. No rule is written and no number is invented for it. Stretch 1 stays as `money.drop.4` by Decision B19 (the loudest), first on the list to listen to. Nothing changes in what ships.
 
 ## What ships, and why
 
@@ -54,4 +56,5 @@ The row asks for: a banded stack of bills landing on other bills: a dull papery 
 ## Open, for the lead and for Brandon
 
 - UNKNOWN whether stretch 1 is heard as the same kind of event as take 1's three. MEASURED, it holds 14 later bumps where they hold 3, 3 and 7.
-- Changing which stretch of the remake ships costs nothing: it is a rule in `pipeline/sound/lib/events.mjs` (`planWholeEvents`, loudest first) and one run of `sound.mjs ship --id money.drop`. It was not changed here, because the descriptions may not decide (009, section 6) and B19 names the loudest.
+- Changing which stretch of the remake ships would cost nothing (the rule is `planWholeEvents` in `pipeline/sound/lib/events.mjs`, the loudest first, and one run of `sound.mjs ship --id money.drop`). It is not changed: no measure names another stretch, and a description may not decide (009, section 6).
+- A third call for `money.drop` goes to the manager first (STATED by the lead, 6:36 AM MT); none is asked.
