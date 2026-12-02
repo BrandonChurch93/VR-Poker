@@ -121,8 +121,14 @@ say("| Row | Kind | Calls | Seconds in all | Credits at the measured price | At 
 say("| --- | --- | --- | --- | --- | --- |");
 for (const { s, units } of waitRows) say(`| \`${s.id}\` | ${s.kind} | ${units.length} | ${units.reduce((a, u) => a + u.amount, 0)} | ${units.reduce((a, u) => a + callCost(u.amount, price), 0)} | ${units.reduce((a, u) => a + callCost(u.amount, stated), 0)} |`);
 say();
-say(`- Held in the buy menu's sounds, no call owed: ${shopHeld.length} ${shopHeld.length === 1 ? "take" : "takes"} of ${new Set(shopHeld.map((u) => u.id)).size} ${new Set(shopHeld.map((u) => u.id)).size === 1 ? "row" : "rows"}, ${shopHeld.reduce((a, u) => a + u.spent, 0)} credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), there is no third buy (kit/12-SOUND.md, section 4), and the manager is told.`);
-for (const u of shopHeld) say(`  - \`${u.id}\` take ${u.take}: held; ${u.why || "both buys failed"}; no call owed; cost ${u.spent} credits. ${piecesOf(u.id).length ? `The row ships ${piecesOf(u.id).length} ${piecesOf(u.id).length === 1 ? "file" : "files"} from its other takes.` : "No file of the row ships."}`);
+// The manager's word (M48): a shop row is kept or logged as WAITING. A held row waits for the manager's word,
+// not for a call: a third buy of any call comes to the manager before it is bought, so no call is owed till then.
+const heldIds = [...new Set(shopHeld.map((u) => u.id))];
+say(`- Held and waiting in the buy menu's sounds: ${heldIds.length} ${heldIds.length === 1 ? "row" : "rows"} (${shopHeld.length} ${shopHeld.length === 1 ? "take" : "takes"}), ${shopHeld.reduce((a, u) => a + u.spent, 0)} credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed). Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.`);
+for (const id of heldIds) {
+  const mine = shopHeld.filter((u) => u.id === id);
+  say(`  - \`${id}\`: held and waiting for the manager's word; ${mine.map((u) => `take ${u.take}: ${u.why || "both buys failed"}`).join("; ")}; no call owed until then; cost ${mine.reduce((a, u) => a + u.spent, 0)} credits. ${piecesOf(id).length ? `The row ships ${piecesOf(id).length} ${piecesOf(id).length === 1 ? "file" : "files"} from its other takes.` : "No file of the row ships."}`);
+}
 say();
 say(`- Other calls above the stop that are not bought: ${otherOpen.length}.`);
 for (const { u } of otherOpen) say(`  - \`${u.id}\` take ${u.take}: ${u.state}${u.why ? ` (${u.why})` : ""}; a call would cost ${u.cost}. No call is owed: ${u.state === "failed" ? "the take and its one remake both failed a check (kit/12, section 4); the manager is told and the order moved on" : "see the plan"}.`);

@@ -458,8 +458,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     curtain.instanceMatrix.needsUpdate = true;
 
     // A still of the bench shows the room and the bench alone: whatever else is on the stage is hidden for that still.
-    if (bench) for (const child of stage.root.children) if (child !== bench.group && !(child.name in parts)) child.visible = false;
-    if (bench) parts["room.smoke-in-the-room"].visible = false;
+    // (Not when the still asked for heads at the men's places: then the stage stays as the game draws it.)
+    if (bench?.alone) for (const child of stage.root.children) if (child !== bench.group && !(child.name in parts)) child.visible = false;
+    if (bench?.alone) parts["room.smoke-in-the-room"].visible = false;
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
     // (A still of the bench may ask for a level in the address; play never does.)

@@ -136,18 +136,22 @@ describe("the Phase 5 gate's table, counted again", () => {
     expect(Number(head![1])).toBe(waits.length);
     expect(Number(head![3])).toBe(waits.reduce((a, s) => a + owed(s), 0));
     if (ledger.notes.every((r) => !shop.some((s) => s.id === r.id))) expect(Number(head![3])).toBe(shop.reduce((a, s) => a + calls(s), 0));
-    // Every held take is named as held, with what it cost, and whether the row ships a file all the same.
+    // Every held row is named as held and waiting, with its takes, what it cost, and whether it ships a file all the same.
     const held = shop.flatMap((s) => numbers(s).filter((n) => isHeld(s, n)).map((n) => ({ s, n, cost: mine(s, n).reduce((a, r) => a + r.charged, 0) })));
-    const heldLine = run.out.match(/Held in the buy menu's sounds, no call owed: (\d+) takes? of (\d+) rows?, (\d+) credits spent on them\./);
-    expect(heldLine, "the line of the held takes").toBeTruthy();
-    expect(Number(heldLine![1])).toBe(held.length);
-    expect(Number(heldLine![2])).toBe(new Set(held.map((h) => h.s.id)).size);
+    const heldRows = [...new Set(held.map((h) => h.s.id))];
+    const heldLine = run.out.match(/Held and waiting in the buy menu's sounds: (\d+) rows? \((\d+) takes?\), (\d+) credits spent on them\./);
+    expect(heldLine, "the line of the held rows").toBeTruthy();
+    expect(Number(heldLine![1])).toBe(heldRows.length);
+    expect(Number(heldLine![2])).toBe(held.length);
     expect(Number(heldLine![3])).toBe(held.reduce((a, h) => a + h.cost, 0));
-    for (const h of held) {
-      const line = run.out.split("\n").find((l) => l.startsWith(`  - \`${h.s.id}\` take ${h.n}: held;`));
-      expect(line, `${h.s.id} take ${h.n} is named as held`).toBeTruthy();
-      expect(line).toContain(`no call owed; cost ${h.cost} credits.`);
-      const ships = (m.items[h.s.id]?.pieces ?? []).length;
+    // The manager's word (M48): a held row is logged as waiting, for the manager's word, with its cost.
+    for (const id of heldRows) {
+      const mineHeld = held.filter((h) => h.s.id === id);
+      const line = run.out.split("\n").find((l) => l.startsWith(`  - \`${id}\`: held and waiting for the manager's word;`));
+      expect(line, `${id} is named as held and waiting`).toBeTruthy();
+      for (const h of mineHeld) expect(line).toContain(`take ${h.n}: `);
+      expect(line).toContain(`no call owed until then; cost ${mineHeld.reduce((a, h) => a + h.cost, 0)} credits.`);
+      const ships = (m.items[id]?.pieces ?? []).length;
       expect(line).toContain(ships ? `The row ships ${ships} ` : "No file of the row ships.");
     }
     // No row is said to wait and to be held at once.

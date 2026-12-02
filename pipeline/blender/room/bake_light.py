@@ -144,6 +144,9 @@ def finish(raw, kept, record, out_png):
         top = float(np.quantile(lit, 0.999)) if lit.size else 1.0
         record["groups"][kind].update({"top": round(top, 6), "mean": round(float(lit.mean()) if lit.size else 0.0, 6)})
         packed[:, :, k] = np.sqrt(np.clip(values / top, 0.0, 1.0))
+    # The record names the groups in the channels' order, whichever of them this run baked (a bake of the neon's
+    # group alone wrote the neon first, and tests/room.light.test.ts holds the order).
+    record["groups"] = {kind: record["groups"][kind] for kind in kinds}
     record["heldShare"] = round(float(held.mean()), 4)
     write_picture(packed, out_png)
     record["bytes"] = os.path.getsize(out_png)
