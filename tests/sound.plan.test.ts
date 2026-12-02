@@ -1,0 +1,186 @@
+// The order of buying, the projection and the guard (kit/12-SOUND.md, sections 4 and 5; kit/addenda/002; the manager's call M7).
+// The config and the counted lists are the repo's own; the ledgers are made here. Nothing is bought.
+import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error a plain module with no types
+import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE } from "../pipeline/sound/lib/plan.mjs";
+// @ts-expect-error a plain module with no types
+import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p: string) => JSON.parse(readFileSync(join(root, p), "utf8"));
+const config = read("config/showcase.json");
+const sounds = read("sound/sounds.json").sounds;
+const pieces = read(config.talk.reviewSet).pieces;
+const lines = read("script/lines.json");
+type Ledger = Record<string, string>[];
+type Unit = { kind: string; id: string; take: number; cost: number; amount: number; state: string };
+type PlanRow = { words: string; key: string; units: Unit[]; above: boolean; atPrice: number; calls: number; left: number; open: boolean };
+
+/** One closed ledger row. */
+const add = (ledger: Ledger, id: string, kind: string, amount: number, charged: number, why: string, close: string): Ledger => {
+  const p = planRow(ledger, { time_mt: "Dec 2, 2026, 1:00:00 AM MT", row_id: id, kind, model: kind === "sound" ? "eleven_text_to_sound_v3" : "eleven_v4", seconds_or_characters: String(amount), planned_credits: String(charged || 1), note: why });
+  return closeRow(p.rows, p.index, { charged, accountRemaining: 99000, note: close });
+};
+/** The ledger as it stood before the first bed: the price test with its remake and the two early scenes, one refused first. */
+const start = (): Ledger => {
+  let l: Ledger = [];
+  l = add(l, "fan.tick", "sound", 4, 44, "take 1 of 1; format pcm_48000", "charged by the API's header; kept fan.tick.take1.wav");
+  l = add(l, "fan.tick", "sound", 4, 44, "remake of take 1 of 1: separate pieces: 2 pieces found", "charged by the API's header; kept fan.tick.take1.remake.wav");
+  l = add(l, "bottle", "voice", 277, 122, "take 1 of 1; one scene of 4 rows", "charged by the API's character-cost header; kept bottle.take1.wav");
+  l = add(l, "mustache", "voice", 253, 0, "take 1 of 1; one scene of 5 rows", "failed call: HTTP 400, input_text_empty; charged by the drop between the two account reads");
+  l = add(l, "mustache", "voice", 257, 113, "retry of take 1 of 1: The first call was refused before any sound was made", "charged by the API's character-cost header; kept mustache.take1.wav");
+  return l;
+};
+const planOf = (ledger: Ledger, cfg = config) => makePlan({ config: cfg, sounds, pieces, lines, ledger });
+const row = (plan: { rows: PlanRow[] }, key: string) => plan.rows.find((r) => r.key === key) as PlanRow;
+/** Buys every unit of the rows named, each passing its checks. */
+const buyRows = (ledger: Ledger, keys: string[]): Ledger => {
+  let l = ledger;
+  for (const key of keys) for (const u of row(planOf(l), key).units) if (u.state !== "bought") l = add(l, u.id, u.kind, u.amount, u.cost, `take ${u.take} of ${u.take}; format pcm_48000`, "charged by the API's header; kept the file; checks passed");
+  return l;
+};
+const before10 = new Date("2026-12-02T16:59:59Z");
+const at10 = new Date(SHOP_NOT_BEFORE.utc);
+
+describe("the rows of elevenlabs.order, named by their words", () => {
+  it("knows every row of the config's order, and the stop", () => {
+    expect(config.elevenlabs.order.map(rowKey)).toEqual(["priceTest", "early", "order1", "order2", "order3", "review", "shop", "stop", "unknown", "unknown"]);
+  });
+  it("keeps the shop's sounds out of the game's rows and the price test out of the beds", () => {
+    const plan = planOf(start());
+    const shopIds = new Set(sounds.filter((s: { group: string }) => s.group === "shop").map((s: { id: string }) => s.id));
+    for (const key of ["order1", "order2", "order3"]) for (const u of row(plan, key).units) expect(shopIds.has(u.id)).toBe(false);
+    expect(row(plan, "order1").units.map((u) => u.id)).not.toContain(config.elevenlabs.priceTest.sound);
+    expect(row(plan, "shop").units.every((u) => shopIds.has(u.id))).toBe(true);
+    // Every take of every sound row is in one row of the order, once.
+    const all = plan.rows.flatMap((r: PlanRow) => r.units.filter((u) => u.kind === "sound"));
+    expect(all.length).toBe(sounds.reduce((t: number, s: { takes: number }) => t + s.takes, 0));
+  });
+});
+
+describe("the projection (kit/12-SOUND.md, section 5) at the measured prices", () => {
+  it("rounds each call up", () => {
+    expect(callCost(4, 11)).toBe(44);
+    expect(callCost(2.5, 11)).toBe(28);
+    expect(callCost(277, 0.44)).toBe(122);
+  });
+  it("counts the sounds as the manager did by hand: 7,611 in all", () => {
+    const plan = planOf(start());
+    expect(plan.prices.sound).toBe(11);
+    expect(row(plan, "priceTest").atPrice + row(plan, "order1").atPrice).toBe(1254);
+    expect(row(plan, "order2").atPrice).toBe(2278);
+    expect(row(plan, "order3").atPrice).toBe(1926);
+    expect(row(plan, "shop").atPrice).toBe(2153);
+    expect(row(plan, "review").units.reduce((t, u) => t + u.amount, 0)).toBe(3606 + 3 * 4);
+  });
+  it("adds what is spent to what is left above the stop, and leaves out what is below", () => {
+    const plan = planOf(start());
+    expect(plan.spent).toBe(323);
+    expect(plan.left).toBe(plan.rows.filter((r: PlanRow) => r.above).reduce((t: number, r: PlanRow) => t + r.left, 0));
+    expect(plan.projection).toBe(plan.spent + plan.left);
+    expect(plan.projection).toBeLessThanOrEqual(config.elevenlabs.cap);
+    for (const r of plan.rows.filter((x: PlanRow) => !x.above)) expect(r.left).toBe(0);
+  });
+});
+
+describe("the state of a take, read from the ledger alone", () => {
+  it("reads the last word on the checks; no word is a pass", () => {
+    expect(checksSay("take 1 of 1; kept x.wav")).toBe("passed");
+    expect(checksSay("take 1 of 1; kept x.wav; check not passed: the loop's join")).toBe("not passed");
+    expect(checksSay("take 1 of 1; check not passed: no word is clipped; cut again with no call: checks passed")).toBe("passed");
+  });
+  it("does not take a retry's reason for a failed call", () => {
+    expect(unitState(start(), "mustache", "voice", 1).state).toBe("bought");
+    expect(unitState(start(), "fan.tick", "sound", 1).state).toBe("bought");
+  });
+  it("allows one retry after a failed call, then marks the take failed", () => {
+    let l = add(start(), "bed.neon", "sound", 15, 0, "take 1 of 1", "failed call: HTTP 500, no answer");
+    expect(unitState(l, "bed.neon", "sound", 1).state).toBe("retry due");
+    l = add(l, "bed.neon", "sound", 15, 0, "retry of take 1 of 1: the first call did not come back", "failed call: HTTP 500, no answer");
+    expect(unitState(l, "bed.neon", "sound", 1).state).toBe("failed");
+  });
+});
+
+describe("the order guard", () => {
+  it("buys only in the next open row, and names it by its words", () => {
+    const plan = planOf(start());
+    expect(plan.nextOpen.key).toBe("order1");
+    expect(guard(plan, { kind: "sound", id: "bed.room_tone", take: 1, remake: false }, before10).ok).toBe(true);
+    const later = row(plan, "order2").units[0];
+    const no = guard(plan, { kind: "sound", id: later.id, take: 1, remake: false }, before10);
+    expect(no.ok).toBe(false);
+    expect(no.why).toContain("beds: the rest of the sounds of order 1");
+    expect(no.why).toContain("Nothing was bought");
+    expect(guard(plan, { kind: "voice", id: "hand", take: 1, remake: false }, before10).ok).toBe(false);
+    expect(guard(plan, { kind: "sound", id: "fan.tick", take: 1, remake: false }, before10).ok).toBe(false); // bought already
+    expect(guard(plan, { kind: "sound", id: "no.such.sound", take: 1, remake: false }, before10).ok).toBe(false);
+  });
+
+  it("moves to the next row when a row is bought", () => {
+    const l = buyRows(start(), ["order1"]);
+    const plan = planOf(l);
+    expect(plan.nextOpen.key).toBe("order2");
+    expect(nextCall(plan, before10).unit.id).toBe(row(plan, "order2").units[0].id);
+    expect(guard(plan, { kind: "sound", id: "bed.room_tone", take: 1, remake: false }, before10).ok).toBe(false);
+  });
+
+  it("puts a remake that is due before everything, once, and then moves on", () => {
+    let l = add(start(), "bed.room_tone", "sound", 30, 330, "take 1 of 1; format pcm_48000", "charged by the API's header; kept bed.room_tone.take1.wav; check not passed: the loop's join");
+    let plan = planOf(l);
+    expect(nextCall(plan, before10)).toMatchObject({ remake: true, unit: { id: "bed.room_tone" } });
+    expect(guard(plan, { kind: "sound", id: "bed.neon", take: 1, remake: false }, before10).ok).toBe(false);
+    expect(guard(plan, { kind: "sound", id: "bed.room_tone", take: 1, remake: false }, before10).ok).toBe(false);
+    expect(guard(plan, { kind: "sound", id: "bed.room_tone", take: 1, remake: true }, before10).ok).toBe(true);
+    l = add(l, "bed.room_tone", "sound", 30, 330, "remake of take 1 of 1: failed check, the loop's join", "charged by the API's header; kept bed.room_tone.take1.remake.wav; check not passed: the loop's join");
+    plan = planOf(l);
+    expect(unitState(l, "bed.room_tone", "sound", 1).state).toBe("failed");
+    expect(guard(plan, { kind: "sound", id: "bed.room_tone", take: 1, remake: true }, before10).ok).toBe(false);
+    expect(nextCall(plan, before10).unit.id).not.toBe("bed.room_tone");
+    expect(nextCall(plan, before10).row.key).toBe("order1");
+    expect(row(plan, "order1").left).toBe(1210 - 330);
+  });
+
+  it("refuses the buy menu's sounds before Dec 2, 2026, 10:00 AM MT, and whenever the projection with them would pass the cap (M7)", () => {
+    const l = buyRows(start(), ["order1", "order2", "order3", "review"]);
+    const plan = planOf(l);
+    expect(plan.nextOpen.key).toBe("shop");
+    const first = row(plan, "shop").units[0];
+    const ask = { kind: "sound", id: first.id, take: 1, remake: false };
+    const early = guard(plan, ask, before10);
+    expect(early.ok).toBe(false);
+    expect(early.why).toContain("10:00 AM MT");
+    expect(nextCall(plan, before10).unit).toBeNull();
+    expect(guard(plan, ask, at10).ok).toBe(true);
+    expect(nextCall(plan, at10).unit.id).toBe(first.id);
+    // The same ledger under a cap the shop's sounds would pass.
+    const tight = planOf(l, { ...config, elevenlabs: { ...config.elevenlabs, cap: plan.spent + row(plan, "shop").left - 1 } });
+    expect(shopMayOpen(tight, at10).ok).toBe(false);
+    const over = guard(tight, ask, at10);
+    expect(over.ok).toBe(false);
+    expect(over.why).toContain("over the cap");
+    expect(nextCall(tight, at10).unit).toBeNull();
+  });
+
+  it("never buys anything at or below the stop row", () => {
+    const l = buyRows(start(), ["order1", "order2", "order3", "review", "shop"]);
+    const plan = planOf(l);
+    expect(plan.nextOpen).toBeNull();
+    expect(nextCall(plan, at10).unit).toBeNull();
+    expect(plan.left).toBe(0);
+    // With the shop's row moved below the stop (what the manager does if Brandon says no), no shop sound is bought at any hour.
+    const order = [...config.elevenlabs.order];
+    const shopAt = order.findIndex((w: string) => rowKey(w) === "shop");
+    const [shopRow] = order.splice(shopAt, 1);
+    order.splice(order.findIndex((w: string) => rowKey(w) === "stop") + 1, 0, shopRow);
+    const moved = planOf(buyRows(start(), ["order1", "order2", "order3", "review"]), { ...config, elevenlabs: { ...config.elevenlabs, order } });
+    const first = row(moved, "shop").units[0];
+    const no = guard(moved, { kind: "sound", id: first.id, take: 1, remake: false }, at10);
+    expect(no.ok).toBe(false);
+    expect(no.why).toContain("below the stop row");
+    expect(row(moved, "shop").left).toBe(0);
+    expect(nextCall(moved, at10).unit).toBeNull();
+  });
+});

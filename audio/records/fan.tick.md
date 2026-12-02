@@ -42,3 +42,15 @@
 - Pieces (cut at silences of 0.3 s or longer): 1: 0.00 to 0.13 s; 2: 0.98 to 1.13 s; 3: 1.98 to 2.12 s; 4: 2.98 to 3.57 s
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 1:04:01 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- Take 1, piece 1 (0.00 to 0.13 s): not kept, it begins with the file, so its start may be cut off
+- `fan.tick.1`: take 1, piece 2, its sounding part 0.980 to 1.130 s; cut 0.970 to 1.160 s (0.190 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -6.1 dB); `public/audio/opus/sfx/fan.tick.1.ogg` (4214 bytes, decodes to 0.19 s); `public/audio/mp3/sfx/fan.tick.1.mp3` (5780 bytes, decodes to 0.19 s)
+- `fan.tick.2`: take 1, piece 3, its sounding part 1.980 to 2.120 s; cut 1.970 to 2.150 s (0.180 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -6.1 dB); `public/audio/opus/sfx/fan.tick.2.ogg` (4393 bytes, decodes to 0.18 s); `public/audio/mp3/sfx/fan.tick.2.mp3` (5780 bytes, decodes to 0.18 s)
+- `fan.tick.3`: take 1, piece 4, its sounding part 2.980 to 3.570 s; cut 2.970 to 3.600 s (0.630 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -6.1 dB); `public/audio/opus/sfx/fan.tick.3.ogg` (9631 bytes, decodes to 0.63 s); `public/audio/mp3/sfx/fan.tick.3.mp3` (16724 bytes, decodes to 0.63 s)
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->

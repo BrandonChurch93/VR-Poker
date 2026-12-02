@@ -1,0 +1,225 @@
+// Shipping: every kept take encoded into the two sets the game loads (audio/FORMAT.json, key `game`; road A
+// of kit/addenda/005, the lead's Decision B14). The WAV sources stay under audio/ and do not ship.
+// No call is made and no credits are spent here. A loop is proven on the files that ship, not on the source
+// (kit/12-SOUND.md, section 4): each shipped loop is decoded again and the loop check is run on what comes out.
+import fs from "node:fs";
+import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { checkLoop, cutPerf, soundingParts, peak, db } from "../../../tools/lib/audiochecks.mjs";
+import { decode, loudness, sha, wavHeader } from "./files.mjs";
+
+/** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
+export const WRAP_SECONDS = 0.5;
+/** A kept piece of a `perf` row: this much of the silence kept before and after its sounding part, and its fades. */
+export const PIECE = { lead: 0.01, tail: 0.03, fadeIn: 0.005, fadeOut: 0.02 };
+
+/** The two sets, from audio/FORMAT.json: the first choice and the second, each with its folder under public/audio/. */
+export const setsOf = (format) => {
+  const g = format.game;
+  const first = { name: g.sets?.first?.folder ?? "opus", ext: "ogg", codec: ["-c:a", g.effectsAndLoops.encoder, "-f", "ogg"], sfx: { kbps: g.effectsAndLoops.bitrateKbps, channels: g.effectsAndLoops.channels }, talk: { kbps: g.talk.bitrateKbps, channels: g.talk.channels }, rate: g.effectsAndLoops.sampleRate, wrapLoops: false };
+  const second = { name: g.sets?.second?.folder ?? "mp3", ext: "mp3", codec: ["-c:a", g.secondChoice.encoder], sfx: { kbps: g.secondChoice.effectsAndLoopsKbps, channels: 2 }, talk: { kbps: g.secondChoice.talkKbps, channels: 1 }, rate: g.effectsAndLoops.sampleRate, wrapLoops: true };
+  return [first, second];
+};
+
+const run = (args) => {
+  const r = spawnSync("ffmpeg", ["-v", "error", "-y", ...args], { encoding: "utf8" });
+  if (r.status !== 0) throw new Error(`ffmpeg failed: ${String(r.stderr).slice(0, 300)}`);
+};
+const r3 = (x) => Math.round(x * 1000) / 1000;
+const r1 = (x) => Math.round(x * 10) / 10;
+
+/** Encodes a stretch of a WAV into one set. `filters` is a list of ffmpeg audio filters. -bitexact keeps the file the same every time it is made. */
+const encode = (src, out, set, what, { start = null, seconds = null, filters = [] } = {}) => {
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const cut = start === null ? [] : ["-ss", String(start), "-t", String(seconds)];
+  const af = filters.length ? ["-af", filters.join(",")] : [];
+  // The cut stands before -i, so the filters' times count from 0 of the cut (after -i they count in the source's time, and a fade-out silences the rest).
+  run([...cut, "-i", src, ...af, ...set.codec, "-b:a", `${what.kbps}k`, "-ac", String(what.channels), "-ar", String(set.rate), "-map_metadata", "-1", "-fflags", "+bitexact", "-flags:a", "+bitexact", out]);
+};
+
+const fileFacts = (root, file) => {
+  const d = decode(file);
+  return { file: path.relative(root, file), bytes: fs.statSync(file).size, sha256: sha(file).slice(0, 16), seconds: r3(d.seconds), channels: d.channels, rate: d.rate, peakDb: r1(db(Math.max(...d.chans.map((c) => peak(c))))) };
+};
+
+/** The kept take of a sound row's take: the remake if there is one. */
+export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
+
+/** Turned down at no cost when the true peak is over mix.truePeakMaxDb (kit/12-SOUND.md); never turned up. */
+const gainFor = (file, maxDb) => {
+  const { truePeak, lufs } = loudness(file);
+  const gainDb = Number.isFinite(truePeak) && truePeak > maxDb ? Math.floor((maxDb - truePeak) * 10) / 10 : 0;
+  return { truePeak, lufs, gainDb, filters: gainDb ? [`volume=${gainDb}dB`] : [] };
+};
+
+/** The pieces of a `perf` take that are kept: cut at silences; a piece that begins with the file, or runs to its end, is left out while enough are left. */
+export const keptPieces = (mono, rate, row, checks) => {
+  const total = mono.length / rate;
+  const slice = checks.levelWindowSeconds;
+  const all = cutPerf(mono, rate, checks).map((p, i) => ({ ...p, n: i + 1, beginsWithFile: p.start < slice / 2, endsWithFile: p.end > total - slice / 2 }));
+  let kept = all;
+  const drop = (test, reason) => {
+    const rest = kept.filter((p) => !test(p));
+    if (rest.length < kept.length && rest.length >= (row.keep ?? 1)) {
+      for (const p of kept.filter(test)) p.leftOut = reason;
+      kept = rest;
+    }
+  };
+  drop((p) => p.beginsWithFile, "it begins with the file, so its start may be cut off");
+  drop((p) => p.endsWithFile, "it runs to the end of the file, so its end may be cut off");
+  return { all, kept, total };
+};
+
+/**
+ * Ships one sound row: every take it has on disk, into both sets. Returns the row's entries for the manifest
+ * and the lines for its record. `ctx`: { root, sourceDir, shipDir, sets, checks, truePeakMaxDb, workDir }.
+ */
+export const shipSound = (row, ctx) => {
+  const entries = [];
+  const lines = [];
+  let pieceNumber = 0;
+  for (let take = 1; take <= row.takes; take++) {
+    const src = keptTake(ctx.sourceDir, row.id, take);
+    if (!src) continue;
+    const d = decode(src);
+    const g = gainFor(src, ctx.truePeakMaxDb);
+    const gainNote = g.gainDb ? `turned down ${-g.gainDb} dB (true peak ${g.truePeak} dB, over ${ctx.truePeakMaxDb} dB)` : `not turned down (true peak ${g.truePeak} dB)`;
+    const base = { row: row.id, kind: row.kind, group: row.group, take, source: path.relative(ctx.root, src), machineChecks: ctx.state ? (ctx.state(row.id, take) === "failed" ? "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2" : ctx.state(row.id, take) === "remake due" ? "not passed: its one remake is due" : "passed") : "not read", gainDb: g.gainDb };
+    if (row.kind === "perf") {
+      const { all, kept } = keptPieces(d.mono, d.rate, row, ctx.checks);
+      for (const p of all.filter((x) => x.leftOut)) lines.push(`- Take ${take}, piece ${p.n} (${p.start.toFixed(2)} to ${p.end.toFixed(2)} s): not kept, ${p.leftOut}`);
+      kept.forEach((p, i) => {
+        pieceNumber++;
+        const before = i === 0 ? 0 : kept[i - 1].end;
+        const prevAll = all[all.indexOf(p) - 1];
+        const nextAll = all[all.indexOf(p) + 1];
+        const start = Math.max(prevAll ? (prevAll.end + p.start) / 2 : 0, before, p.start - PIECE.lead);
+        const end = Math.min(nextAll ? (p.end + nextAll.start) / 2 : d.seconds, p.end + PIECE.tail);
+        const seconds = end - start;
+        const id = `${row.id}.${pieceNumber}`;
+        const filters = [...g.filters, `afade=t=in:st=0:d=${PIECE.fadeIn}`, `afade=t=out:st=${Math.max(0, seconds - PIECE.fadeOut)}:d=${PIECE.fadeOut}`];
+        const files = {};
+        for (const set of ctx.sets) {
+          const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+          encode(src, out, set, set.sfx, { start, seconds, filters });
+          files[set.name] = fileFacts(ctx.root, out);
+        }
+        entries.push({ id, ...base, piece: p.n, cut: { start: r3(start), end: r3(end) }, sounding: { start: r3(p.start - start), end: r3(p.end - start) }, seconds: r3(seconds), files });
+        lines.push(`- \`${id}\`: take ${take}, piece ${p.n}, its sounding part ${p.start.toFixed(3)} to ${p.end.toFixed(3)} s; cut ${start.toFixed(3)} to ${end.toFixed(3)} s (${seconds.toFixed(3)} s: ${PIECE.lead} s of the silence before it and ${PIECE.tail} s after), faded in over ${PIECE.fadeIn} s and out over ${PIECE.fadeOut} s; ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s)`).join("; ")}`);
+      });
+      continue;
+    }
+    const id = row.takes > 1 ? `${row.id}.${take}` : row.id;
+    const parts = soundingParts(d.mono, d.rate, ctx.checks);
+    const sounding = parts.length ? { start: r3(parts[0].start), end: r3(parts[parts.length - 1].end) } : null;
+    const isLoop = row.loop === true || row.kind === "loop";
+    const files = {};
+    let loop = null;
+    if (!isLoop) {
+      for (const set of ctx.sets) {
+        const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+        encode(src, out, set, set.sfx, { filters: g.filters });
+        files[set.name] = fileFacts(ctx.root, out);
+      }
+      lines.push(`- \`${id}\`: take ${take}, the whole take (${d.seconds.toFixed(3)} s; its sound runs ${sounding ? `${sounding.start} to ${sounding.end} s` : "nowhere"}); ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s)`).join("; ")}`);
+    } else {
+      // The source's own loop check, then each set: as it is first (the first set only), wrapped if that fails.
+      const n = d.mono.length;
+      const sourceLines = checkLoop(d.mono, d.rate, ctx.checks);
+      const sourcePass = sourceLines.every((l) => l.pass);
+      const wrapN = Math.round(WRAP_SECONDS * d.rate);
+      fs.mkdirSync(ctx.workDir, { recursive: true });
+      const wrappedWav = path.join(ctx.workDir, `${id}.wrapped.wav`);
+      const raw = fs.readFileSync(src);
+      const frame = d.channels * 2;
+      const data = raw.subarray(44, 44 + n * frame);
+      fs.writeFileSync(wrappedWav, Buffer.concat([wavHeader((n + 2 * wrapN) * frame, d.rate, d.channels), data.subarray((n - wrapN) * frame), data, data.subarray(0, wrapN * frame)]));
+      loop = { seconds: r3(d.seconds), source: { pass: sourcePass, lines: sourceLines.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`) }, sets: {} };
+      lines.push(`- \`${id}\`: take ${take}, a loop of ${d.seconds.toFixed(3)} s; ${gainNote}. The loop check on the source: ${loop.source.lines.join("; ")}`);
+      for (const set of ctx.sets) {
+        const out = path.join(ctx.shipDir, set.name, "sfx", `${id}.${set.ext}`);
+        const tried = [];
+        let shipped = null;
+        if (!set.wrapLoops) {
+          encode(src, out, set, set.sfx, { filters: g.filters });
+          const back = decode(out);
+          const res = checkLoop(back.mono, back.rate, ctx.checks);
+          const sameLength = back.mono.length === n;
+          const pass = res.every((l) => l.pass) && sameLength;
+          tried.push({ how: "as it is", pass, decodedSamples: back.mono.length, lines: res.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`) });
+          if (pass) shipped = { wrapped: false, start: 0, end: r3(d.seconds) };
+        }
+        if (!shipped) {
+          encode(wrappedWav, out, set, set.sfx, { filters: g.filters });
+          const back = decode(out);
+          const scale = back.rate / d.rate;
+          const inner = back.mono.subarray(Math.round(wrapN * scale), Math.round((wrapN + n) * scale));
+          const res = checkLoop(inner, back.rate, ctx.checks);
+          const sameLength = back.mono.length === Math.round((n + 2 * wrapN) * scale);
+          const pass = res.every((l) => l.pass) && sameLength;
+          tried.push({ how: `wrapped (the loop's last ${WRAP_SECONDS} s in front, its first ${WRAP_SECONDS} s behind; the check is run on the stretch between)`, pass, decodedSamples: back.mono.length, lines: res.map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`) });
+          shipped = { wrapped: true, start: WRAP_SECONDS, end: r3(WRAP_SECONDS + d.seconds) };
+        }
+        const last = tried[tried.length - 1];
+        files[set.name] = fileFacts(ctx.root, out);
+        loop.sets[set.name] = { ...shipped, proven: last.pass, tried };
+        lines.push(`  - Set \`${set.name}\`: \`${files[set.name].file}\` (${files[set.name].bytes} bytes, decodes to ${files[set.name].seconds} s by ffmpeg), shipped ${shipped.wrapped ? `WRAPPED: the game loops the stretch ${shipped.start} to ${shipped.end} s` : "as it is: the game loops the whole file"}. The loop check on the decoded shipped file: ${last.pass ? "PASS" : "FAIL"}`);
+        for (const t of tried) lines.push(`    - ${t.how}: ${t.pass ? "PASS" : "FAIL"}; decoded to ${t.decodedSamples} samples; ${t.lines.join("; ")}`);
+      }
+      fs.rmSync(wrappedWav, { force: true });
+    }
+    entries.push({ id, ...base, sounding, seconds: r3(d.seconds), ...(loop ? { loop } : {}), files });
+  }
+  return { entries, lines };
+};
+
+/** Ships the cut of one voice row into both sets, with its timing data beside each file. */
+export const shipVoice = (rowId, ctx) => {
+  const wav = path.join(ctx.cutsDir, `${rowId}.wav`);
+  const json = path.join(ctx.cutsDir, `${rowId}.json`);
+  if (!fs.existsSync(wav) || !fs.existsSync(json)) return null;
+  const timing = JSON.parse(fs.readFileSync(json, "utf8"));
+  const g = gainFor(wav, ctx.truePeakMaxDb);
+  const files = {};
+  for (const set of ctx.sets) {
+    const out = path.join(ctx.shipDir, set.name, "voice", `${rowId}.${set.ext}`);
+    encode(wav, out, set, set.talk, { filters: g.filters });
+    fs.copyFileSync(json, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`));
+    files[set.name] = { ...fileFacts(ctx.root, out), timing: path.relative(ctx.root, path.join(ctx.shipDir, set.name, "voice", `${rowId}.json`)) };
+  }
+  return { id: rowId, piece: timing.piece, speaker: timing.speaker, kind: timing.kind, source: path.relative(ctx.root, wav), gainDb: g.gainDb, seconds: timing.seconds, files };
+};
+
+/** One short shipped file a set for the decode test at the start (kit/addenda/005): a copy of a kept piece. */
+export const shipDecodeTest = (entry, ctx) => {
+  const out = {};
+  for (const set of ctx.sets) {
+    const to = path.join(ctx.shipDir, set.name, `decode-test.${set.ext}`);
+    fs.copyFileSync(path.join(ctx.root, entry.files[set.name].file), to);
+    out[set.name] = { file: path.relative(ctx.root, to), bytes: fs.statSync(to).size, seconds: entry.files[set.name].seconds, copyOf: entry.files[set.name].file };
+  }
+  return out;
+};
+
+export const readManifest = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { note: "", sets: {}, decodeTest: null, sfx: [], voice: [] });
+export const writeManifest = (file, m) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(m, null, 1) + "\n");
+};
+
+/** The megabytes of each set as it stands on disk (1 MB = 1,000,000 bytes). */
+export const megabytes = (manifest) => {
+  const out = {};
+  for (const name of Object.keys(manifest.sets ?? {})) {
+    let bytes = 0;
+    let largest = 0;
+    for (const e of [...manifest.sfx, ...manifest.voice]) {
+      const b = e.files?.[name]?.bytes ?? 0;
+      bytes += b;
+      if (b > largest) largest = b;
+    }
+    bytes += manifest.decodeTest?.[name]?.bytes ?? 0;
+    out[name] = { bytes, mb: bytes / 1e6, largestMb: largest / 1e6 };
+  }
+  return out;
+};

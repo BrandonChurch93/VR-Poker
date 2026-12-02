@@ -1,0 +1,454 @@
+{
+ "note": "The sound files that ship, written by `npm run sound -- ship` (pipeline/sound/lib/ship.mjs). Two sets (kit/addenda/005, road A): the game loads the first and, if its decode test fails at the start, the second. Sources are the WAV files under audio/, which do not ship. Seconds are measured on the shipped file decoded by ffmpeg. A loop's `start` and `end` are the stretch the game repeats; `proven` is the loop check of kit/12-SOUND.md, section 6, on the decoded shipped file.",
+ "sets": {
+  "opus": {
+   "choice": "first",
+   "folder": "public/audio/opus",
+   "extension": "ogg",
+   "encoder": "libopus",
+   "sampleRate": 48000,
+   "effectsAndLoops": {
+    "kbps": 128,
+    "channels": 2
+   },
+   "talk": {
+    "kbps": 64,
+    "channels": 1
+   },
+   "loops": "as they are when the loop check passes on the decoded file; wrapped when it does not"
+  },
+  "mp3": {
+   "choice": "second",
+   "folder": "public/audio/mp3",
+   "extension": "mp3",
+   "encoder": "libmp3lame",
+   "sampleRate": 48000,
+   "effectsAndLoops": {
+    "kbps": 192,
+    "channels": 2
+   },
+   "talk": {
+    "kbps": 64,
+    "channels": 1
+   },
+   "loops": "always wrapped"
+  }
+ },
+ "decodeTest": {
+  "opus": {
+   "file": "public/audio/opus/decode-test.ogg",
+   "bytes": 4214,
+   "seconds": 0.19,
+   "copyOf": "public/audio/opus/sfx/fan.tick.1.ogg"
+  },
+  "mp3": {
+   "file": "public/audio/mp3/decode-test.mp3",
+   "bytes": 5780,
+   "seconds": 0.19,
+   "copyOf": "public/audio/mp3/sfx/fan.tick.1.mp3"
+  }
+ },
+ "sfx": [
+  {
+   "id": "fan.tick.1",
+   "row": "fan.tick",
+   "kind": "perf",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/fan.tick.take1.remake.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 2,
+   "cut": {
+    "start": 0.97,
+    "end": 1.16
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.16
+   },
+   "seconds": 0.19,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/fan.tick.1.ogg",
+     "bytes": 4214,
+     "sha256": "dadf9c1010060b42",
+     "seconds": 0.19,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -10.8
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/fan.tick.1.mp3",
+     "bytes": 5780,
+     "sha256": "283895f86c2c5a0a",
+     "seconds": 0.19,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -11
+    }
+   }
+  },
+  {
+   "id": "fan.tick.2",
+   "row": "fan.tick",
+   "kind": "perf",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/fan.tick.take1.remake.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 3,
+   "cut": {
+    "start": 1.97,
+    "end": 2.15
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.15
+   },
+   "seconds": 0.18,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/fan.tick.2.ogg",
+     "bytes": 4393,
+     "sha256": "357066ed5c49ece3",
+     "seconds": 0.18,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.2
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/fan.tick.2.mp3",
+     "bytes": 5780,
+     "sha256": "e3b7c0c5fe096c5a",
+     "seconds": 0.18,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -8.5
+    }
+   }
+  },
+  {
+   "id": "fan.tick.3",
+   "row": "fan.tick",
+   "kind": "perf",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/fan.tick.take1.remake.wav",
+   "machineChecks": "passed",
+   "gainDb": 0,
+   "piece": 4,
+   "cut": {
+    "start": 2.97,
+    "end": 3.6
+   },
+   "sounding": {
+    "start": 0.01,
+    "end": 0.6
+   },
+   "seconds": 0.63,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/fan.tick.3.ogg",
+     "bytes": 9631,
+     "sha256": "cfdfd95762777d0d",
+     "seconds": 0.63,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -6
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/fan.tick.3.mp3",
+     "bytes": 16724,
+     "sha256": "45c98b89533fa4d7",
+     "seconds": 0.63,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -6.3
+    }
+   }
+  }
+ ],
+ "voice": [
+  {
+   "id": "D1.11",
+   "piece": "mustache",
+   "speaker": "Donnie",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.11.wav",
+   "gainDb": 0,
+   "seconds": 3.205,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.11.ogg",
+     "bytes": 28838,
+     "sha256": "6872271027fdc640",
+     "seconds": 3.205,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -2.5,
+     "timing": "public/audio/opus/voice/D1.11.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.11.mp3",
+     "bytes": 26132,
+     "sha256": "6c6773665565c50a",
+     "seconds": 3.205,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -3,
+     "timing": "public/audio/mp3/voice/D1.11.json"
+    }
+   }
+  },
+  {
+   "id": "D1.12",
+   "piece": "mustache",
+   "speaker": "Vince",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.12.wav",
+   "gainDb": 0,
+   "seconds": 2.215,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.12.ogg",
+     "bytes": 21468,
+     "sha256": "1479af31f9193cb3",
+     "seconds": 2.215,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -4.4,
+     "timing": "public/audio/opus/voice/D1.12.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.12.mp3",
+     "bytes": 18260,
+     "sha256": "1e3b23c9d2a14a65",
+     "seconds": 2.215,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -4.7,
+     "timing": "public/audio/mp3/voice/D1.12.json"
+    }
+   }
+  },
+  {
+   "id": "D1.13",
+   "piece": "mustache",
+   "speaker": "Donnie",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.13.wav",
+   "gainDb": 0,
+   "seconds": 2.185,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.13.ogg",
+     "bytes": 20465,
+     "sha256": "9d23c1f39cdb1058",
+     "seconds": 2.185,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -2.2,
+     "timing": "public/audio/opus/voice/D1.13.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.13.mp3",
+     "bytes": 18068,
+     "sha256": "177d052e2886b5ff",
+     "seconds": 2.185,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -2.6,
+     "timing": "public/audio/mp3/voice/D1.13.json"
+    }
+   }
+  },
+  {
+   "id": "D1.14",
+   "piece": "mustache",
+   "speaker": "Sal",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.14.wav",
+   "gainDb": 0,
+   "seconds": 3.27,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.14.ogg",
+     "bytes": 28336,
+     "sha256": "88238f527dfb95e4",
+     "seconds": 3.27,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -1.3,
+     "timing": "public/audio/opus/voice/D1.14.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.14.mp3",
+     "bytes": 26708,
+     "sha256": "80cb33c200271593",
+     "seconds": 3.27,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -2,
+     "timing": "public/audio/mp3/voice/D1.14.json"
+    }
+   }
+  },
+  {
+   "id": "D1.79",
+   "piece": "bottle",
+   "speaker": "Sal",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.79.wav",
+   "gainDb": 0,
+   "seconds": 3.46,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.79.ogg",
+     "bytes": 31288,
+     "sha256": "c5b6a967725ab266",
+     "seconds": 3.46,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -2.2,
+     "timing": "public/audio/opus/voice/D1.79.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.79.mp3",
+     "bytes": 28244,
+     "sha256": "4bc563c323f237ef",
+     "seconds": 3.46,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -1.3,
+     "timing": "public/audio/mp3/voice/D1.79.json"
+    }
+   }
+  },
+  {
+   "id": "D1.80",
+   "piece": "bottle",
+   "speaker": "Vince",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.80.wav",
+   "gainDb": 0,
+   "seconds": 3.846,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.80.ogg",
+     "bytes": 35408,
+     "sha256": "ecd001a4bfcbf365",
+     "seconds": 3.846,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -1.4,
+     "timing": "public/audio/opus/voice/D1.80.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.80.mp3",
+     "bytes": 31316,
+     "sha256": "14a4fe33b02ca800",
+     "seconds": 3.846,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -1.9,
+     "timing": "public/audio/mp3/voice/D1.80.json"
+    }
+   }
+  },
+  {
+   "id": "D1.81",
+   "piece": "bottle",
+   "speaker": "Sal",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.81.wav",
+   "gainDb": 0,
+   "seconds": 2.29,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.81.ogg",
+     "bytes": 20247,
+     "sha256": "ad93544488a07756",
+     "seconds": 2.29,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -5.5,
+     "timing": "public/audio/opus/voice/D1.81.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.81.mp3",
+     "bytes": 18836,
+     "sha256": "7c62783efa839156",
+     "seconds": 2.29,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -5.9,
+     "timing": "public/audio/mp3/voice/D1.81.json"
+    }
+   }
+  },
+  {
+   "id": "D1.82",
+   "piece": "bottle",
+   "speaker": "Sal",
+   "kind": "line",
+   "source": "audio/voice/cuts/D1.82.wav",
+   "gainDb": 0,
+   "seconds": 1.22,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.82.ogg",
+     "bytes": 11562,
+     "sha256": "e7bf752762696593",
+     "seconds": 1.22,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -4.5,
+     "timing": "public/audio/opus/voice/D1.82.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.82.mp3",
+     "bytes": 10196,
+     "sha256": "4d8fc5ba7b836c98",
+     "seconds": 1.22,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -4.5,
+     "timing": "public/audio/mp3/voice/D1.82.json"
+    }
+   }
+  },
+  {
+   "id": "D1.r03",
+   "piece": "mustache",
+   "speaker": "Sal",
+   "kind": "cue",
+   "source": "audio/voice/cuts/D1.r03.wav",
+   "gainDb": 0,
+   "seconds": 2.28,
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/voice/D1.r03.ogg",
+     "bytes": 18816,
+     "sha256": "1d652c44ae667a6b",
+     "seconds": 2.28,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -3.6,
+     "timing": "public/audio/opus/voice/D1.r03.json"
+    },
+    "mp3": {
+     "file": "public/audio/mp3/voice/D1.r03.mp3",
+     "bytes": 18644,
+     "sha256": "e841631fbcd2ae4e",
+     "seconds": 2.28,
+     "channels": 1,
+     "rate": 48000,
+     "peakDb": -3.8,
+     "timing": "public/audio/mp3/voice/D1.r03.json"
+    }
+   }
+  }
+ ]
+}
