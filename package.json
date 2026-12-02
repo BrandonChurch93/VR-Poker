@@ -20,6 +20,7 @@
     "take": "node tools/take.mjs",
     "night": "node tools/night.mjs",
     "signedout": "node tools/signedout.mjs",
+    "sound": "node pipeline/sound/sound.mjs",
     "determinism": "node tools/determinism.mjs",
     "budget": "node tools/budget.mjs",
     "test": "vitest run",
