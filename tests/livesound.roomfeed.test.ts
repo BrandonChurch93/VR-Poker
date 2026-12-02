@@ -9,8 +9,8 @@
 //      voice and the radio send is not turned.
 // The live side is read off the made-up graph and worked out with the live player's own fold
 // (`roomFold`). The mixer's side is read from the mixer's exports (tools/mix.mjs) when they are on
-// main: `mixerRoomOf({ mix, at, listener, tickHz })` and `mixerDuckOf`. Where an export is not
-// there, the test is SKIPPED and says so by name. A skip is not a pass.
+// main: `mixerRoomOf({ mix, at, listener, tickHz })` and `mixerDuckOf`. They are on main since the
+// one sound join (join 28). Where an export is not there, the test FAILS and says so by name.
 // NOT held here, by the lead's word (B90): the dry sound at the ears. The two players place a sound
 // by different laws and the lead rules on that. Nobody in the build can hear: these are numbers.
 import { describe, expect, it } from "vitest";
@@ -218,15 +218,12 @@ describe("the room, the mixer beside the live player (M36)", () => {
   // @ts-expect-error tools/mix.mjs is plain JavaScript with no types of its own.
   const mixerModule = async (): Promise<Record<string, unknown>> => (await import("../tools/mix.mjs")) as Record<string, unknown>;
   type MixerRoomOf = (o: { mix: typeof mix; at: number[] | null; listener: number[]; tickHz: number }) => MixerRoom | null | Promise<MixerRoom | null>;
-  const NO_ROOM = "SKIPPED, AND A SKIP IS NOT A PASS: tools/mix.mjs on this tree does not export mixerRoomOf({ mix, at, listener, tickHz }). The mixer's room of M36 is not on main yet (it lands in the lead's room join). NOT compared with the mixer here";
+  const NO_ROOM = "tools/mix.mjs on this tree does not export mixerRoomOf({ mix, at, listener, tickHz }), the mixer's room of M36. It has been on main since the one sound join (join 28). NOT compared with the mixer here, and that is a failure";
 
-  it("the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place", async (ctx) => {
+  it("the send's level and the feed before the place: the mixer's tail of the click is the live player's, at every place", async () => {
     const mixerRoomOf = (await mixerModule()).mixerRoomOf as MixerRoomOf | undefined;
-    if (typeof mixerRoomOf !== "function") {
-      console.log(`${NO_ROOM}: the send's level; the feed before the place.`);
-      ctx.skip();
-      return;
-    }
+    expect(typeof mixerRoomOf, `${NO_ROOM}: the send's level; the feed before the place`).toBe("function");
+    if (typeof mixerRoomOf !== "function") return;
     const side = await liveRoom();
     const rooms: { name: string; room: MixerRoom }[] = [];
     for (const p of PLACES) {
@@ -240,16 +237,13 @@ describe("the room, the mixer beside the live player (M36)", () => {
 
   interface Duck { depthDb: number; rampSeconds: number; gainDbAt(seconds: number): number }
   type MixerDuckOf = (o: { events: readonly SoundEvent[]; ticks: number; secondsOf(row: SoundEvent): number }) => Duck | Promise<Duck>;
-  it("M35 on the send: what a plain sound sends to the room has the same level over time in both players, within 1.5 dB", async (ctx) => {
+  it("M35 on the send: what a plain sound sends to the room has the same level over time in both players, within 1.5 dB", async () => {
     const m = await mixerModule();
     const mixerDuckOf = m.mixerDuckOf as MixerDuckOf | undefined;
     // The mixer lays the one gain of M35 on the plain sounds and on what they send alike. That holds
     // only once its room of M36 is there: before it, mixerDuckOf says nothing about a send.
-    if (typeof mixerDuckOf !== "function" || typeof m.mixerRoomOf !== "function") {
-      console.log(`${NO_ROOM}: M35 on the send.`);
-      ctx.skip();
-      return;
-    }
+    expect([typeof mixerDuckOf, typeof m.mixerRoomOf], `${NO_ROOM}: M35 on the send`).toEqual(["function", "function"]);
+    if (typeof mixerDuckOf !== "function") return;
     const { feeds, events } = await liveNight();
     const duck = await mixerDuckOf({ events, ticks: TICKS, secondsOf: () => LINE_SECONDS });
     const c = feedApart((s) => dbOf(feeds.effects.at(s)), (s) => duck.gainDbAt(s));
