@@ -492,6 +492,87 @@
      "peakDb": -24.3
     }
    }
+  },
+  {
+   "id": "bed.radio_static",
+   "row": "bed.radio_static",
+   "kind": "loop",
+   "group": "beds",
+   "take": 1,
+   "source": "audio/sfx/source/bed.radio_static.take1.wav",
+   "machineChecks": "not passed: its one remake is due",
+   "gainDb": 0,
+   "sounding": {
+    "start": 0,
+    "end": 15
+   },
+   "seconds": 15,
+   "loop": {
+    "seconds": 15,
+    "source": {
+     "pass": true,
+     "lines": [
+      "PASS: the loop's join: the step from the last sample to the first is 0.00040; the largest step between neighbours within 0.05 s of the join is 0.00224 (allowed 1 times that)",
+      "PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.43 dB apart; allowed 1 dB)"
+     ]
+    },
+    "sets": {
+     "opus": {
+      "wrapped": false,
+      "start": 0,
+      "end": 15,
+      "proven": true,
+      "tried": [
+       {
+        "how": "as it is",
+        "pass": true,
+        "decodedSamples": 720000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00009; the largest step between neighbours within 0.05 s of the join is 0.00233 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.41 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     },
+     "mp3": {
+      "wrapped": true,
+      "start": 0.5,
+      "end": 15.5,
+      "proven": true,
+      "tried": [
+       {
+        "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
+        "pass": true,
+        "decodedSamples": 768000,
+        "lines": [
+         "PASS: the loop's join: the step from the last sample to the first is 0.00056; the largest step between neighbours within 0.05 s of the join is 0.00216 (allowed 1 times that)",
+         "PASS: the loop's two ends: the first second is -51.8 dB and the last -52.3 dB (0.42 dB apart; allowed 1 dB)"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "files": {
+    "opus": {
+     "file": "public/audio/opus/sfx/bed.radio_static.ogg",
+     "bytes": 222824,
+     "sha256": "7f933c967abbbbe4",
+     "seconds": 15,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -30.8
+    },
+    "mp3": {
+     "file": "public/audio/mp3/sfx/bed.radio_static.mp3",
+     "bytes": 385364,
+     "sha256": "3fadcd0ddc4658f6",
+     "seconds": 16,
+     "channels": 2,
+     "rate": 48000,
+     "peakDb": -30.9
+    }
+   }
   }
  ],
  "voice": [

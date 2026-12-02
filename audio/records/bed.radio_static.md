@@ -1,0 +1,38 @@
+# bed.radio_static
+
+- Row: `sound/sounds.json`, `bed.radio_static` (group beds, order 1, kind loop, 15 s, takes 1, keep 1)
+- Source: the radio on the shelf. When: always under the radio music, placed at the radio
+- Sounds like (the spec, not edited in the build): the soft hiss and faint crackle of an AM transistor radio between words
+- Must not: white noise blast, tuning squeals, digital artefacts
+
+## Take 1 (Dec 2, 2026, 1:06:10 AM MT)
+
+- Why this call: take 1 of 1
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "Soft AM transistor radio static, gentle hiss with faint crackle, steady and quiet. Steady field recording, no music, no voices, no sudden events."
+- Settings: duration_seconds 15, prompt_influence 0.5, loop true, output_format pcm_48000
+- Credits: planned 165, charged 165 by the API's character-cost header; running total 1698 of 25000. The account read 99992 before and 99992 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Wed, 02 Dec 2026 08:06:05 GMT; character-cost: 165; content-type: audio/pcm; content-length: 2880000
+- File kept: `audio/sfx/source/bed.radio_static.take1.wav` (2880044 bytes, sha256 3e3eee47bab0874b); raw 16-bit PCM at 48000 Hz, read as 2 channels (15.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 0.99 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 15.000 s, 48000 Hz, 2 channels; loudest sample -30.6 dB; true peak -30.6 dB; loudness -46.7 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 15.000 s against the row's 15 s (off by 0.000 s; allowed 1.500 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - FAIL: not silent: the loudest peak is -32.3 dB (must be above -30 dB)
+  - PASS: the loop's join: the step from the last sample to the first is 0.00040; the largest step between neighbours within 0.05 s of the join is 0.00224 (allowed 1 times that)
+  - PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.43 dB apart; allowed 1 dB)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 2, 2026, 1:06:11 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- `bed.radio_static`: take 1, a loop of 15.000 s; not turned down (true peak -30.6 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00040; the largest step between neighbours within 0.05 s of the join is 0.00224 (allowed 1 times that); PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.43 dB apart; allowed 1 dB)
+  - Set `opus`: `public/audio/opus/sfx/bed.radio_static.ogg` (222824 bytes, decodes to 15 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS
+    - as it is: PASS; decoded to 720000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00009; the largest step between neighbours within 0.05 s of the join is 0.00233 (allowed 1 times that); PASS: the loop's two ends: the first second is -51.6 dB and the last -52.0 dB (0.41 dB apart; allowed 1 dB)
+  - Set `mp3`: `public/audio/mp3/sfx/bed.radio_static.mp3` (385364 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS
+    - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 768000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00056; the largest step between neighbours within 0.05 s of the join is 0.00216 (allowed 1 times that); PASS: the loop's two ends: the first second is -51.8 dB and the last -52.3 dB (0.42 dB apart; allowed 1 dB)
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->
