@@ -33,9 +33,10 @@ const EVERY_TICK_AFTER = 3 * K;
 
 /**
  * The actions of the puppet's table that parts/PARTS.json has no row for (said to the lead, Dec 2, 2026):
- * the dealer's smaller steps, a man taking back stacks the round does not allow, and the good night.
+ * the dealer's smaller steps, a man taking back stacks the round does not allow, the good night, and the
+ * nod, which is only ever the act of a line (its part is that line's act row).
  */
-const NO_PART_OF_ITS_OWN = ["take a fold", "call for the cards", "read a hand", "gather the cards", "slide stacks back", "break a roll", "offer the keys hand", "take the keys", "take the money", "nudge", "wave it back", "take stacks back", "good night"];
+const NO_PART_OF_ITS_OWN = ["take a fold", "call for the cards", "read a hand", "gather the cards", "slide stacks back", "break a roll", "offer the keys hand", "take the keys", "take the money", "nudge", "wave it back", "take stacks back", "good night", "nod"];
 /** The actions that push stacks past the man's line. */
 const PUSHES = ["ante", "push a bet", "call", "raise", "match the keys"];
 
@@ -75,6 +76,8 @@ interface Read {
   marks: { man: ManName; action: string; mark: string; tick: number; since: number; until: number }[];
   /** Every time a man lets go of stacks he pushes: how far from the table's middle his hand is on that tick. */
   releases: { man: ManName; action: string; tick: number; fromCentreM: number }[];
+  /** Every line begun that has an act of the puppet's table, and whether the man began the act on that step. */
+  acts: { man: ManName; lineId: string; action: string; done: boolean }[];
   jsonSafe: boolean;
 }
 
@@ -101,6 +104,7 @@ const readNight = (seed: number): Read => {
     apiProblems: [],
     marks: [],
     releases: [],
+    acts: [],
     jsonSafe: true,
   };
   const lastState: Partial<Record<ManName, string>> = {};
@@ -166,6 +170,8 @@ const readNight = (seed: number): Read => {
             if (!now || now.id !== s.lineId || now.since !== s.lineSince) {
               line[man] = { id: s.lineId, since: s.lineSince, opened: false };
               r.spoke[man].lines++;
+              const act = CHARACTERS[man].flags.acts[s.lineId];
+              if (act) r.acts.push({ man, lineId: s.lineId, action: act.action, done: s.action === act.action && s.actionSince === tick });
             }
             const l = line[man];
             if (l && !l.opened && pose.mouthOpen > 0) {
@@ -546,6 +552,26 @@ describe("the men: what they do", () => {
       expect(night.started.some((s) => s.man === "Sal" && s.action === "puff his cigar")).toBe(true);
       expect(night.started.some((s) => s.action === "sip")).toBe(true);
     }
+  });
+
+  it("a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it as he begins the line", () => {
+    const lines = JSON.parse(readFileSync(join(__dirname, "..", "script", "lines.json"), "utf8")) as { id: string; speaker: string; detail: string | null }[];
+    const byId = new Map(lines.map((l) => [l.id, l]));
+    for (const man of MEN) {
+      const acts = CHARACTERS[man].flags.acts;
+      expect(Object.keys(acts).length).toBeGreaterThan(0);
+      for (const [lineId, act] of Object.entries(acts)) {
+        // The line is his, the script gives it something to do, and the action is one of the table.
+        expect(byId.get(lineId)?.speaker, lineId).toBe(man);
+        expect(byId.get(lineId)?.detail, lineId).toBeTruthy();
+        expect(ACTIONS[act.action], act.action).toBeDefined();
+        expect(ACTIONS[act.action].kind).not.toBe("game");
+      }
+    }
+    const begun = all().flatMap((n) => n.acts);
+    expect(begun.length).toBeGreaterThanOrEqual(6);
+    // He does it unless the game has him at something on that very step.
+    expect(begun.filter((x) => x.done).length).toBeGreaterThanOrEqual(begun.length - 2);
   });
 
   it("a man's mouth opens while he says a line and is shut when he has none", () => {

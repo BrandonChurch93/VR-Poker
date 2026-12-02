@@ -36,7 +36,19 @@ const ACTION: Record<string, () => string> = {
 const swap = ACTION["ask for cards"];
 ACTION["ask for cards"] = () => (standIn("donnie.action.swap-cards"), swap());
 
+/**
+ * The act that goes with one line of his (the detail of its row in script/lines.json), for the lines whose
+ * act is an action of the puppet's table. STAND-IN, and far from all of them: the other act rows of
+ * parts/PARTS.json are things he does to what the player does, which Phase 2 does not have yet.
+ */
+const ACTS: Flags["acts"] = {
+  "B13.02": { action: "laugh", flag: () => standIn("donnie.act.B13.02") }, // laughing
+  "C6.04": { action: "laugh", flag: () => standIn("donnie.act.C6.04") }, // laughing
+  "D2.78": { action: "laugh", flag: () => standIn("donnie.act.D2.78") }, // laughing
+};
+
 export const DONNIE_FLAGS: Flags = {
+  acts: ACTS,
   shapes(stage, { body, head, own }) {
     // The body marks everything under it; the head and his own thing then mark their own shapes.
     stage.standIn("donnie.body", body);

@@ -42,7 +42,22 @@ const ACTION: Record<string, () => string> = {
 const swap = ACTION["ask for cards"];
 ACTION["ask for cards"] = () => (standIn("sal.action.swap-cards"), swap());
 
+/**
+ * The act that goes with one line of his (the detail of its row in script/lines.json), for the lines whose
+ * act is an action of the puppet's table. STAND-IN, and far from all of them: the other act rows of
+ * parts/PARTS.json are things he does to what the player does, which Phase 2 does not have yet.
+ */
+const ACTS: Flags["acts"] = {
+  "C9.03": { action: "lean in", flag: () => standIn("sal.act.C9.03") }, // he leans in
+  "D2.10": { action: "laugh", flag: () => standIn("sal.act.D2.10") }, // a big laugh first
+  "D2.34": { action: "lean in", flag: () => standIn("sal.act.D2.34") }, // leaning in
+  "D2.38": { action: "laugh", flag: () => standIn("sal.act.D2.38") }, // laughing
+  "E8.06": { action: "puff his cigar", flag: () => standIn("sal.act.E8.06") }, // he puffs
+  "H1.04": { action: "lean back", flag: () => standIn("sal.act.H1.04") }, // he leans back out of reach
+};
+
 export const SAL_FLAGS: Flags = {
+  acts: ACTS,
   shapes(stage, { body, head, own }) {
     // The body marks everything under it; the head and his own thing then mark their own shapes.
     stage.standIn("sal.body", body);

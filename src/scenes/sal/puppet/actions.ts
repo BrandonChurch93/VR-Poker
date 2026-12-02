@@ -564,6 +564,7 @@ export const ACTIONS: Readonly<Record<string, ActionDef>> = {
     },
   },
   "lean in": { kind: "react", seconds: fixed(1), variants: 1, look: "You", keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.25 * ch.gesture, nod: -0.05, brow: 0.5 }, { at: 0.8, lean: 0.2 * ch.gesture }] },
+  nod: { kind: "react", seconds: fixed(0.8), variants: 1, keys: () => [{ at: 0.4, move: 0.15, nod: 0.22 }, { at: 0.75, nod: 0.04 }] },
   "good night": {
     kind: "react",
     seconds: fixed(P.goodNight * 0.5),

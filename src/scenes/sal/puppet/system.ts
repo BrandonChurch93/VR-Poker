@@ -139,6 +139,9 @@ export const makeManSystem = (ch: Character): System => {
         else if (!may) may = r;
       } else if (r.look !== undefined) lookTo = r.look;
     }
+    // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
+    const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
+    if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game");
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
@@ -155,6 +158,7 @@ export const makeManSystem = (ch: Character): System => {
       if (cards) s.cards = cards;
     } else if (free && may?.action) {
       start(s, may.action, may.args ?? [], T, world, ctx, k);
+      if (act && may.action === act.action) act.flag();
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
     } else if (cards && cards !== s.cards) {

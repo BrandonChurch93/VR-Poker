@@ -46,6 +46,8 @@ export interface Flags {
   look(at: "player" | "man"): void;
   /** One of his tells is showing. */
   tell(): void;
+  /** By the id of a line of his: the action he does as he begins to say it, and the flag of that act's part. */
+  acts: Readonly<Record<string, { action: string; flag(): string }>>;
 }
 
 export interface Character {
