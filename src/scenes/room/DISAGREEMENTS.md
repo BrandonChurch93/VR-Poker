@@ -229,21 +229,21 @@ place or size; "not yet" means nothing. No thing has its final material (decisio
 | --- | --- | --- |
 | Floor (worn boards) | V1, V2, V3, T | modelled (boards as shapes, no material) |
 | Walls, two-tone plaster with peeled patches | V1, V2, V3 | modelled (the dado line and the patches as relief; patches not re-read under the fitted views) |
-| Ceiling | V1 (top edge) | stand-in (a plane) |
+| Ceiling | V1 (top edge) | modelled (a plane with the walls' belly; no beam or stain) |
 | Doorway, frame and head | V1, V2 | modelled |
 | Alcove behind the door | V1 | stand-in (a box; what is behind the beads is not in any picture) |
 | Bead curtain | V1, V2 | modelled (strands) |
-| Pink neon sign | V1, V2 | stand-in (a tube and a plate; the letters are not shaped) |
+| Pink neon sign | V1 | modelled (a tube bent to a rounded box, on stand-offs; V1 shows the same closed loop with rounded ends and no letters, looked at 4:12 AM MT; V2 shows no sign, only pink light on the wall) |
 | Green lamp, shade, bulb, chain and pull | V1, T | modelled |
 | Ceiling fan | V1 | modelled (hub and blades; smaller than the picture's, see above) |
 | Shelf and brackets | V1, V3 | modelled |
-| Six bottles on the shelf | V1, V3 | stand-in (six equal cylinders; the pictures' six differ in shape and height) |
-| Calendar | V1, V3 | stand-in (a thin box) |
+| Six bottles on the shelf | V1, V3 | modelled (six different turned shapes read from V3 by the first owner, `BOTTLES` in `build_room.py`; the layout stands them 0.24 m high times each shape's share, 0.075 m across, z -0.68 to -0.18. READ ROUGHLY by the second owner on V1, on the plane x -1.2: 0.205 to 0.24 m high, 0.05 to 0.09 m across, z -0.50 to -0.15; not changed) |
+| Calendar | V1, V3 | modelled (a card above, the month's sheets curling below it; nothing printed) |
 | Dartboard | V1 | modelled (the picture shows no dart in it, looked at 3:50 AM MT) |
 | Wall phone and cord | V1, V2 | modelled |
 | Crates (corner column, back stacks, right wall) | V1, V2, V3 | modelled (slats as shapes) |
 | Kegs (two stacks left, one right) | V1, V2, V3 | modelled |
-| Radio and aerial | V1, V2 (behind Donnie's shoulder) | stand-in (a box with an aerial) |
+| Radio and aerial | V1, V2 (behind Donnie's shoulder) | modelled (the first owner's `build_radio`, turned toward the table; not compared piece by piece with V1 by the second owner) |
 | Windows | none | none to model: kit/02 says no window shows the outside, and no picture shows one |
 | Smoke in the lamp's light | V1 | not yet (not a shape; the light's and the quality owner's) |
 | Stains and cracks of the plaster, posters or papers on the wall | V1, V2, V3 | not yet |
@@ -290,3 +290,20 @@ The three largest differences seen on each pass-3 sheet (the look has no materia
   above): the lamp's group is too strong low on the left wall, or the picture's lamp throws less sideways. (3) The
   crate with the six-pack and the chair are other owners' stand-ins (plain blocks); the look's floor boards read
   as wide pale strips, the picture's as dark worn wood with gaps.
+
+## The neon's reach and the lamp's numbers (second owner, 4:16 AM MT)
+
+- The neon's pink on V2's right wall. MEASURED on stills of V2 (rough set, preview size), patch 0.62, 0.10 to 0.80,
+  0.30: with the neon's gain at 3 the look's wall is 107, 77, 44; at 8 it is 114, 77, 46; the picture's is 186, 138,
+  107. So the neon as V1 and `kit/02` place it (behind the beads, in the alcove of the doorway) puts about 1.4 of 255
+  of red on that wall for each unit of gain, and at 8 the path tracer's grain in the neon's group shows as blotches
+  on the wall (seen). With the lamp off the same patch is 38, 24, 13. V2's picture has its pink falling from high in
+  the corner, where V1 shows no light: the two pictures disagree about where the pink comes from, and no gain
+  closes it. Not done: a second pink light, which no picture shows. The gain stays at 3 (the doorway reads pink-red,
+  the wall smooth).
+- The look's numbers. `kit/03` and `config/showcase.json` (`look.note`) say the strength of each group lives in
+  `config/look.json` (lamp 9.0, neon 1.2, fill 0.5), which is the quality team's. `LIGHT_MAP` in `shapes.ts` holds
+  the room owner's own gains (lamp 1.0, neon 3.0, fill 0.6) because the bake's units are Blender's: STATED, from the
+  two programs' rules for a plain surface, a gain of 1 on a 100 W bake of grey 0.5 is a three.js lamp of
+  100 / (4 pi) x 0.5 = 3.98 candela, so the look's 9.0 would be a gain of 2.26. UNKNOWN whether 9.0 was meant for
+  this room's distances; the gains go to `config/look.json` when the quality team takes the light over.
