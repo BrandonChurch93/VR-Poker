@@ -7,6 +7,7 @@
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
 import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
@@ -14,7 +15,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { lampPlaces } from "./room";
-import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
+import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -304,6 +305,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const baked = light !== null;
   // The live lights that match the groups, for what moves and wears the shared materials.
   const lights = buildLights(stage.scene, [neon.at[0], neon.at[1], neon.at[2]]);
+  showLights(lights);
   const ask = benchAsk();
   // The look's bench (test ball, cloths, a head): only when a still's address asks for it.
   const bench = ask.things.length > 0 ? buildBench(stage.root, stage.tier, ask.things) : null;
@@ -334,7 +336,29 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     from.getWorldPosition(mesh.position);
     return mesh;
   };
-  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) parts[SHAPE_PARTS[name]].add(take(name));
+  // What stands still and wears one material is drawn as one mesh: one draw for each recipe, not one for each object.
+  // The file's still objects are all made in the room's own space (none is moved or turned), so their shapes are
+  // joined as they are and not one point changes. The joined mesh hangs under the part of its first object and keeps
+  // every object's name; an object that is alone in its material, or is not at the room's origin, stays as it was.
+  const stillByMaterial = new Map<THREE.Material, THREE.Mesh[]>();
+  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
+    const mesh = take(name);
+    const list = stillByMaterial.get(mesh.material as THREE.Material) ?? [];
+    list.push(mesh);
+    stillByMaterial.set(mesh.material as THREE.Material, list);
+  }
+  for (const list of stillByMaterial.values()) {
+    const joinable = list.length > 1 && list.every((m) => m.position.lengthSq() === 0 && m.receiveShadow === list[0].receiveShadow);
+    const joined = joinable ? mergeGeometries(list.map((m) => m.geometry), false) : null;
+    if (!joined) {
+      for (const mesh of list) parts[SHAPE_PARTS[mesh.name]].add(mesh);
+      continue;
+    }
+    const mesh = new THREE.Mesh(joined, list[0].material);
+    mesh.receiveShadow = list[0].receiveShadow;
+    mesh.name = list.map((m) => m.name).join("+");
+    parts[SHAPE_PARTS[list[0].name]].add(mesh);
+  }
   parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
 
   // The fan's blades turn about the hub, where the file put them.

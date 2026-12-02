@@ -53,6 +53,8 @@ export interface LiveNumbers {
   laughBreath: number;
   laughBreathSeconds: number;
   lineEaseSeconds: number;
+  /** 0 to 1: how much of the head's turn the bone `neck` takes (Decision B96). Read by `bodyOf` (body.ts), not by `faceAt`: it changes no face. */
+  neckShare: number;
   accentSettle: number;
   listenMixes: Mix[];
   temperMix: Mix;
@@ -64,13 +66,17 @@ export interface LiveNumbers {
   browDownMix: Mix;
 }
 
-/** The 37 names that came from `LIVE`. The engine's start-up check holds them too (src/core/required-keys.json). */
+/**
+ * The 37 names that came from `LIVE`, then `neckShare` (Decision B96, on main since join 27).
+ * The engine's start-up check holds them too (src/core/required-keys.json).
+ */
 export const LIVE_KEYS = [
   "blinkCloseShare", "blinkShutTicks", "bigLookDegrees", "lookBlinkDelaySeconds", "eyeSeconds", "headDelaySeconds", "headSeconds",
   "shoulderDelaySeconds", "shoulderSeconds", "headShare", "eyeComfortDegrees", "headMaxDegrees", "shoulderFromDegrees", "shoulderShare",
   "shoulderMaxDegrees", "eyeUse", "dartDegrees", "glanceHoldSeconds", "glanceAwaySeconds", "glanceDegrees", "listenDelaySeconds",
   "listenRiseSeconds", "listenHoldSeconds", "listenFallSeconds", "listenShakeDegrees", "laughBreath", "laughBreathSeconds",
   "lineEaseSeconds", "accentSettle", "listenMixes", "temperMix", "tellMixes", "stillTells", "puffMix", "smileMix", "browUpMix", "browDownMix",
+  "neckShare",
 ] as const;
 
 const checked = new WeakMap<object, LiveNumbers>();

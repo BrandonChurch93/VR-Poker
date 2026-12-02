@@ -6,9 +6,17 @@ Called by `npm run faces -- sheet`. The job names the head (.glb), the stills to
 the value of every shape by NAME. The camera looks straight at the mouth from the front; the mouth
 is found by the head's own shapes (mouthRollUpper, mouthRollLower), never by a point number, so the
 script holds for a new head. These are stills: nobody watches the motion here.
+
+THE CIGAR IS MOVED AS THE GAME MOVES IT, unless the job says `"ride": false`. The head file names, on
+the node of the man's own thing, how far each shape carries it (`extras.rideM`, metres a shape at 1);
+the face player adds those moves up for the face it shows (src/faces/head.ts, `applyFace`), and so does
+this script. Until Dec 2, 2026, 8:20 AM MT this script left the cigar where it lies at rest, which the
+game never draws: every review pair before that hour was drawn that way (README.md, "The cigar in the
+stills"). `"ride": false` draws the old way, for a like-for-like look at an old sheet.
 """
 import json
 import math
+import struct
 import sys
 
 import bpy
@@ -22,6 +30,20 @@ heads = [o for o in scene.objects if o.type == "MESH" and o.data.shape_keys]
 head = max(heads, key=lambda o: len(o.data.vertices))
 keys = head.data.shape_keys.key_blocks
 basis = keys[0].data
+
+# the own thing's ride, read from the file by NAME (the JSON part of the .glb), and its node here
+ride = {}
+thing = None
+if job.get("ride", True):
+    with open(job["glb"], "rb") as f:
+        f.read(12)
+        size, _kind = struct.unpack("<II", f.read(8))
+        doc = json.loads(f.read(size))
+    for node in doc.get("nodes", []):
+        if isinstance(node.get("extras", {}).get("rideM"), dict):
+            ride = node["extras"]["rideM"]
+            thing = scene.objects.get(node["name"])
+thing_rest = thing.location.copy() if thing else None
 
 # the middle of the mouth: the points the two lip rolls move most
 moved = []
@@ -65,12 +87,19 @@ missing = set()
 for still in job["stills"]:
     for block in keys[1:]:
         block.value = 0.0
+    move = Vector((0, 0, 0))
     for name, value in still["shapes"].items():
         if name in keys:
             keys[name].value = value
         else:
             missing.add(name)
+        if name in ride:
+            m = ride[name]
+            move += Vector((m[0], -m[2], m[1])) * value          # glTF (x, y, z) is Blender (x, -z, y)
+    if thing:
+        thing.location = thing_rest + move
     scene.render.filepath = still["file"]
     bpy.ops.render.render(write_still=True)
+print("THE OWN THING:", f"moved by the file's ride ({len(ride)} shapes)" if thing else "left at rest (the job says so, or the file names no ride)")
 if missing:
     print("SHAPES NOT ON THE HEAD:", sorted(missing))
