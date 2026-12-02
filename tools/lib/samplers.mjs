@@ -30,12 +30,17 @@ export const SAMPLER_NUMBERS = Object.freeze({
 });
 
 /**
- * THE PIECES BOUGHT AGAIN (the manager's call M56, kit/addenda/012; the film is M59's, section 3.5): each row
- * of sound/sounds.json and the numbers of its pieces, in the order played. Piece 2 of peanut.ashtray is not
- * bought again and is not in it. tools/sampler.mjs --remade plays these, each once, under REMADE_NAME.
+ * THE SEVEN CUT PIECES of the manager's calls M61 to M63 (kit/addenda/013, sections 3.1 to 3.3 and 3.6; the
+ * film is M59's): each row of sound/sounds.json and the numbers of its pieces, in the order played. Each is cut
+ * from a longer take bought again on a note (M56, kit/addenda/012). Piece 2 of peanut.ashtray is not one of
+ * them. tools/sampler.mjs --remade plays these BY NAME, each once, under REMADE_NAME, and draws on each card
+ * the line the sound's buyer wrote in its record (`cardLine`).
+ * `blindWords`: the cards of this row also show the blind tool's words on the cut, read from the record
+ * (kit/addenda/013, section 3.1, says it of the ash; the lead's ruling of Dec 2, 2026, 3:19 PM MT: on for
+ * cigar.ash, off for the other two rows).
  */
 export const REMADE_PIECES = Object.freeze([
-  Object.freeze({ row: "cigar.ash", pieces: Object.freeze([1, 2, 3]) }),
+  Object.freeze({ row: "cigar.ash", pieces: Object.freeze([1, 2, 3]), blindWords: true }),
   Object.freeze({ row: "watch.button", pieces: Object.freeze([1, 2, 3]) }),
   Object.freeze({ row: "peanut.ashtray", pieces: Object.freeze([1]) }),
 ]);

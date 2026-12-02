@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
-import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown, noteTakesOf, remadePlanOf } from "../tools/sampler.mjs";
+import { OWN, planOf, nameOf, timelineOf, shippedPath, whyOf, cardsOf, soundOf, levelOf, levelWords, shareFrames, settledTimelineOf, WHY_GOES_ON, heldCardOf, takeNamed, cardsListOf, namedPlanOf, onANote, takeShown, remadePlanOf, remadeCardFaultsOf, remadeChecksOf, cardLineFaultsOf, cardLineFaultWords, BLIND_HEAD } from "../tools/sampler.mjs";
 // @ts-expect-error plain JavaScript helper
 import { RADIO, RADIO_M57, REMADE, REMADE_NAME, REMADE_PIECES, SAMPLER_NUMBERS, numberFaults, nextFreeNumber, samplerNumberOf, csvRows, heldRowsOf, heldCostsOf, heldWordsOf } from "../tools/lib/samplers.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -623,7 +623,7 @@ describe("the list of a video's cards, as text beside its record", () => {
   });
 });
 
-describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; M56 and M59)", () => {
+describe("the sampler of the seven cut pieces, by name (kit/addenda/013, section 3.6; M59, M61 to M63)", () => {
   it("is named Sound Sampler 11 - Remade Pieces and holds the seven named pieces, each once, in the order named", () => {
     const g = namedPlanOf(sounds, manifest);
     expect(nameOf(cfg, g)).toBe("VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720");
@@ -631,8 +631,9 @@ describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; 
     expect(g.items.map((i: any) => i.id)).toEqual(["cigar.ash.1", "cigar.ash.2", "cigar.ash.3", "watch.button.1", "watch.button.2", "watch.button.3", "peanut.ashtray.1"]);
     expect(g.items.map((i: any) => i.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     // The list is written once, and piece 2 of peanut.ashtray is not in it.
-    expect(REMADE_PIECES).toEqual([{ row: "cigar.ash", pieces: [1, 2, 3] }, { row: "watch.button", pieces: [1, 2, 3] }, { row: "peanut.ashtray", pieces: [1] }]);
-    expect(g.names).toEqual(REMADE_PIECES);
+    // Only the ash's cards show the blind tool's words (kit/addenda/013, section 3.1; the lead, Dec 2, 2026, 3:19 PM MT).
+    expect(REMADE_PIECES).toEqual([{ row: "cigar.ash", pieces: [1, 2, 3], blindWords: true }, { row: "watch.button", pieces: [1, 2, 3] }, { row: "peanut.ashtray", pieces: [1] }]);
+    expect(g.names).toEqual(REMADE_PIECES.map((w: any) => ({ row: w.row, pieces: w.pieces })));
     // Each is the file that ships, and none is marked "listen first" here.
     for (const i of g.items) {
       expect(existsSync(join(repo, i.file))).toBe(true);
@@ -674,46 +675,138 @@ describe("the sampler of the pieces bought again (kit/addenda/012, section 3.5; 
     expect(takeShown(bare.items[0], bare)).toBe(false);
   });
 
-  // The lead's ruling of Dec 2, 2026, 1:50 PM MT: what is in the film is read from the tree.
-  const noted = (names: Record<string, string>) => ({ ...manifest, record: { ...manifest.record, sfx: manifest.record.sfx.map((x: any) => (names[x.id] ? { ...x, take_file: names[x.id] } : x)) } });
+  // MADE-UP RECORDS: a piece with a line, one without, a line too long. Nothing here is tonight's list.
+  const LINE = "Cut from a longer take (chip.one.piece1.note.wav, 0.11 to 0.44 s of 1.00 s), after one high-pass filter over the whole take (second order, 300 Hz, Q 0.707). A made-up line of a test, 013.";
+  const LINE_TWO = "Cut from a longer take (chip.one.piece2.note.remake.wav, 0.21 to 0.278 s of 0.48 s). A made-up line.";
+  const LINE_DEAL = "Cut from a longer take (an old file). A made-up line.";
+  const WORDS = "Someone shushing.";
+  const entry = (id: string, cardLine: unknown, words: unknown = undefined, take = `${id}.note.wav`) => ({ id, take_file: take, ...(cardLine === undefined ? {} : { cardLine }), ...(words === undefined ? {} : { wordCut: { described: { words } } }) });
+  const withRecord = (sfx: any[]) => ({ ...tinyManifest, record: { sfx } });
+  const three = [{ row: "chip.one", pieces: [2, 1], blindWords: true }, { row: "cards.deal", pieces: [1] }];
+  const whole = () => withRecord([entry("chip.one.1", LINE, WORDS), entry("chip.one.2", LINE_TWO, "No audio was provided."), entry("cards.deal.1", LINE_DEAL, "not shown: its row has no mark", "cards.deal.piece1.wav")]);
+  const { width, height, fps } = cfg.formats.preview;
+  const inTmp = <T,>(run: (dir: string) => T): T => {
+    const dir = mkdtempSync(join(tmpdir(), "vrp-remade-"));
+    try { return run(dir); } finally { rmSync(dir, { recursive: true, force: true }); }
+  };
 
-  it("holds every piece that ships from a take bought on a note, read from the tree: fewer than seven is a film of fewer", () => {
-    const two = noted({ "watch.button.1": "watch.button.piece1.note.wav", "cigar.ash.2": "cigar.ash.piece2.note.remake.wav" });
-    // In the order of sound/sounds.json, not of the list of the seven.
-    const rowAt = (id: string) => sounds.sounds.findIndex((r: any) => r.id === id);
-    const want = [{ row: "cigar.ash", pieces: [2] }, { row: "watch.button", pieces: [1] }].sort((a, b) => rowAt(a.row) - rowAt(b.row));
-    expect(noteTakesOf(sounds, two)).toEqual(want);
-    const g = remadePlanOf(sounds, two);
+  it("plays the pieces named, by name and in the list's order, each with the line of its record; no finder by the take's name", () => {
+    const g = remadePlanOf(tinySounds, whole(), three);
     expect(nameOf(cfg, g)).toBe("VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720");
-    expect(g.items.map((i: any) => i.id).sort()).toEqual(["cigar.ash.2", "watch.button.1"]);
-    expect(g.items.every((i: any) => onANote(i.takeFile) && takeShown(i, g))).toBe(true);
-    expect(g.asked.count).toBe(7);
-    expect(g.asked.notInIt).toEqual(["cigar.ash.1", "cigar.ash.3", "watch.button.2", "watch.button.3", "peanut.ashtray.1"]);
-    expect(g.asked.notAsked).toEqual([]);
-    expect(g.asked.pieces).toEqual(REMADE_PIECES);
-    // The opening card says in plain words which of the seven are not in it.
-    const opening = JSON.stringify(cardsOf(g, timelineOf(g.items, 30), "/tmp/x")[0]);
-    expect(opening).toContain("2 sounds of the game, each played once: every piece that ships from a take bought again on a note (kit/addenda/012, M56).");
-    expect(opening).toContain("M56 names 7. Not bought again on this tree, and not played: cigar.ash.1, cigar.ash.3, watch.button.2, watch.button.3, peanut.ashtray.1.");
-    // All seven bought again: seven, and nothing is named as left out.
-    const seven = remadePlanOf(sounds, noted(Object.fromEntries(REMADE_PIECES.flatMap((w: any) => w.pieces.map((n: number) => [`${w.row}.${n}`, `${w.row}.piece${n}.note.wav`])))));
-    expect(seven.items).toHaveLength(7);
-    expect(seven.asked.notInIt).toEqual([]);
-    expect(JSON.stringify(cardsOf(seven, timelineOf(seven.items, 30), "/tmp/x")[0])).not.toContain("not played");
-    // A piece bought on a note that is not one of the seven is played and named as such.
-    const other = remadePlanOf(sounds, noted({ "peanut.ashtray.2": "peanut.ashtray.piece2.note.wav" }));
-    expect(other.items.map((i: any) => i.id)).toEqual(["peanut.ashtray.2"]);
-    expect(other.asked.notAsked).toEqual(["peanut.ashtray.2"]);
-    expect(other.asked.notInIt).toHaveLength(7);
-    const otherOpening = JSON.stringify(cardsOf(other, timelineOf(other.items, 30), "/tmp/x")[0]);
-    expect(otherOpening).toContain("1 sound of the game, played once: every piece");
-    expect(otherOpening).toContain("Not among M56's 7: peanut.ashtray.2.");
+    expect([g.named, g.remade, g.asked]).toEqual([true, true, undefined]);
+    expect(g.items.map((i: any) => i.id)).toEqual(["chip.one.2", "chip.one.1", "cards.deal.1"]);
+    expect(g.items.map((i: any) => i.cardLine)).toEqual([LINE_TWO, LINE, LINE_DEAL]);
+    // The blind tool's words: only on the cards of a row marked for them, read from the record.
+    expect(g.items.map((i: any) => i.blindWords)).toEqual(["No audio was provided.", WORDS, undefined]);
+    // A named piece is played whatever its take's name is: cards.deal.1 is not from a take bought on a note.
+    expect(onANote(g.items[2].takeFile)).toBe(false);
+    // A piece whose take is bought on a note and that is not named is not played.
+    const more = withRecord([...whole().record.sfx, entry("cards.deal.3", "a line", undefined, "cards.deal.piece3.note.wav")]);
+    expect(remadePlanOf(tinySounds, more, three).items.map((i: any) => i.id)).toEqual(["chip.one.2", "chip.one.1", "cards.deal.1"]);
+    // The card: the record's line is a block of its own, the buyer's words and no other; the tool's words under their head.
+    const cards = cardsOf(g, timelineOf(g.items, fps), "/tmp/x");
+    expect(cards[2].title).toBe("chip.one.1");
+    expect(cards[2].blocks.map((b: any) => b.text)).toEqual(["one chip set down", LINE, `${BLIND_HEAD}${WORDS}`]);
+    expect(cards[2].blocks[1].runOn).toBeUndefined();
+    expect(cards[3].blocks.map((b: any) => b.text)).toEqual(["a card dealt", LINE_DEAL]);
+    expect(BLIND_HEAD).toBe("A tool's words on this cut, not a hearing: ");
+    // The opening card says what the film is, and nothing of a take bought again.
+    const opening = JSON.stringify(cards[0]);
+    expect(opening).toContain("3 sounds of the game, each played once: the cut pieces of M61 to M63, by name (kit/addenda/013, section 3.6).");
+    expect(opening).toContain("the line of its record, and at its foot the file it was made from");
+    expect(opening).not.toMatch(/bought again|not played|M56/);
   });
 
-  it("makes no film of nothing: with no piece bought on a note it stops and names the seven", () => {
-    const none = noted(Object.fromEntries(manifest.record.sfx.filter((x: any) => onANote(x.take_file)).map((x: any) => [x.id, "old.piece1.wav"])));
-    expect(noteTakesOf(sounds, none)).toEqual([]);
-    expect(() => remadePlanOf(sounds, none)).toThrow(/nothing to play, and nothing was made\. The manager's call M56 names 7: cigar\.ash\.1, cigar\.ash\.2, cigar\.ash\.3, watch\.button\.1, watch\.button\.2, watch\.button\.3, peanut\.ashtray\.1\./);
+  it("a piece with no line stops the tool: it names the piece, writes no line of its own and makes nothing", () => {
+    const without = (id: string, line: unknown) => withRecord(whole().record.sfx.map((x: any) => (x.id === id ? entry(id, line, WORDS) : x)));
+    for (const line of [undefined, "", "   ", 7, null]) expect(() => remadePlanOf(tinySounds, without("chip.one.1", line), three), String(line)).toThrow(/^chip\.one\.1: no line for the card \(`cardLine`\) in its entry of record\.sfx .* nothing was made\.$/);
+    // Every piece without one is named, in the order played.
+    const two = withRecord([entry("chip.one.1", undefined, WORDS), entry("chip.one.2", LINE_TWO, WORDS)]);
+    expect(() => remadePlanOf(tinySounds, two, three)).toThrow(/^chip\.one\.1, cards\.deal\.1: no line for the card \(`cardLine`\) in their entries/);
+    // No record at all: the same.
+    expect(() => remadePlanOf(tinySounds, tinyManifest, three)).toThrow(/^chip\.one\.2, chip\.one\.1, cards\.deal\.1: no line for the card/);
+    // A row marked for the blind tool's words: a piece without them stops the tool the same way; an unmarked row needs none.
+    const noWords = withRecord([entry("chip.one.1", LINE), entry("chip.one.2", LINE_TWO, " "), entry("cards.deal.1", LINE_DEAL)]);
+    expect(() => remadePlanOf(tinySounds, noWords, three)).toThrow(/^chip\.one\.2, chip\.one\.1: no words of the blind tool on the cut \(`wordCut\.described\.words`\).* nothing was made\.$/);
+    expect(remadePlanOf(tinySounds, noWords, [{ row: "chip.one", pieces: [1] }, { row: "cards.deal", pieces: [1] }]).items.map((i: any) => i.blindWords)).toEqual([undefined, undefined]);
+  });
+
+  it("drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit", () => {
+    inTmp((dir) => {
+      const g = remadePlanOf(tinySounds, whole(), three);
+      expect(remadeCardFaultsOf(g, { width, height, fps, dir })).toEqual([]);
+      // The line as drawn is told back by the drawer and is the record's.
+      const tl = timelineOf(g.items, fps);
+      const drawn = drawCardsWhole({ width, height, dry: true, cards: cardsOf(g, tl, dir).slice(1) }, join(dir, "cards.json"));
+      expect(drawn.cards.map((c: any) => c.told.map((t: any) => t.text))).toEqual([[LINE_TWO, `${BLIND_HEAD}No audio was provided.`], [LINE, `${BLIND_HEAD}${WORDS}`], [LINE_DEAL]]);
+      expect(drawn.cards.every((c: any) => !c.shortened && c.parts.length === 1)).toBe(true);
+      // A line too long: the tool does not shorten it in what it hands the drawer, and stops.
+      const long = Array.from({ length: 260 }, (_, n) => `word${n}`).join(" ");
+      const tooLong = remadePlanOf(tinySounds, withRecord(whole().record.sfx.map((x: any) => (x.id === "chip.one.1" ? entry(x.id, long, WORDS) : x))), three);
+      expect(cardsOf(tooLong, timelineOf(tooLong.items, fps), dir)[2].blocks[1].text).toBe(long);
+      const faults = remadeCardFaultsOf(tooLong, { width, height, fps, dir });
+      expect(faults.map((f: any) => [f.id, f.what, f.characters])).toEqual([["chip.one.1", "line", long.length]]);
+      expect(faults[0].fits).toBeGreaterThan(0);
+      expect(faults[0].fits).toBeLessThan(long.length);
+      expect(cardLineFaultWords(faults)).toMatch(new RegExp(`^chip\\.one\\.1: the line of its record \\(${long.length} characters\\) does not stand whole on its card: ${faults[0].fits} characters of it fit`));
+      // The blind tool's words too long: the same, named as the tool's words.
+      const wordy = remadePlanOf(tinySounds, withRecord(whole().record.sfx.map((x: any) => (x.id === "chip.one.2" ? entry(x.id, LINE_TWO, long) : x))), three);
+      expect(remadeCardFaultsOf(wordy, { width, height, fps, dir }).map((f: any) => [f.id, f.what])).toContainEqual(["chip.one.2", "tool's words"]);
+    });
+  });
+
+  it("the checks: every piece is one of the seven by name, every card shows its line whole, and the line is the record's character for character", () => {
+    inTmp((dir) => {
+      const record = whole();
+      const g = remadePlanOf(tinySounds, record, three);
+      const tl = timelineOf(g.items, fps);
+      const drawn = drawCardsWhole({ width, height, dry: true, cards: cardsOf(g, tl, dir).slice(1) }, join(dir, "cards.json")).cards;
+      const all = { everyPieceOneOfTheSeven: true, everyCardLineWhole: true, everyCardLineTheRecords: true, everyToolsWordsTheRecords: true };
+      expect(remadeChecksOf(tl.items, drawn, record, three)).toEqual(all);
+      // A piece played that is not one of those named.
+      expect(remadeChecksOf(tl.items, drawn, record, [three[0]])).toEqual({ ...all, everyPieceOneOfTheSeven: false });
+      // Against tonight's seven none of these made-up pieces is one.
+      expect(remadeChecksOf(tl.items, drawn, record).everyPieceOneOfTheSeven).toBe(false);
+      // The record's line differs from the card's by one character.
+      const moved = withRecord(record.record.sfx.map((x: any) => (x.id === "chip.one.1" ? { ...x, cardLine: LINE.replace("0.11", "0.12") } : x)));
+      expect(remadeChecksOf(tl.items, drawn, moved, three)).toEqual({ ...all, everyCardLineTheRecords: false });
+      // The record's words of the tool differ from the card's.
+      const said = withRecord(record.record.sfx.map((x: any) => (x.id === "chip.one.2" ? entry(x.id, LINE_TWO, "A person speaking.") : x)));
+      expect(remadeChecksOf(tl.items, drawn, said, three)).toEqual({ ...all, everyToolsWordsTheRecords: false });
+      // A card that was shortened, a card on two pictures, a line drawn with a word missing: not whole.
+      const withCard = (i: number, change: (c: any) => any) => drawn.map((c: any, k: number) => (k === i ? change({ ...c, told: c.told.map((t: any) => ({ ...t })) }) : c));
+      expect(remadeChecksOf(tl.items, withCard(1, (c) => ({ ...c, shortened: true })), record, three).everyCardLineWhole).toBe(false);
+      expect(remadeChecksOf(tl.items, withCard(1, (c) => ({ ...c, parts: [...c.parts, "next.png"] })), record, three).everyCardLineWhole).toBe(false);
+      const cut = withCard(1, (c) => { c.told[0].text = `${LINE.slice(0, 40)} ... (the rest is in the record)`; return c; });
+      expect(remadeChecksOf(tl.items, cut, record, three)).toEqual({ ...all, everyCardLineWhole: false, everyCardLineTheRecords: false });
+      expect(cardLineFaultsOf(tl.items, cut).map((f: any) => [f.id, f.fits])).toEqual([["chip.one.1", 40]]);
+      // With no row marked for the tool's words there is no such check.
+      const plain = [{ row: "chip.one", pieces: [2, 1] }, { row: "cards.deal", pieces: [1] }];
+      const gp = remadePlanOf(tinySounds, record, plain);
+      const tp = timelineOf(gp.items, fps);
+      const dp = drawCardsWhole({ width, height, dry: true, cards: cardsOf(gp, tp, dir).slice(1) }, join(dir, "plain.json")).cards;
+      expect(remadeChecksOf(tp.items, dp, record, plain)).toEqual({ everyPieceOneOfTheSeven: true, everyCardLineWhole: true, everyCardLineTheRecords: true });
+    });
+  });
+
+  it("the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven", () => {
+    // The lines are made up here, so this holds whatever the list of what ships says tonight.
+    const ids = REMADE_PIECES.flatMap((w: any) => w.pieces.map((n: number) => `${w.row}.${n}`));
+    const line = (id: string) => `Cut from a longer take (${id.replace(/\.(\d)$/, ".piece$1")}.note.remake.wav, 0.230 to 0.610 s of 1.00 s), after one high-pass filter over the whole take (second order, 300 Hz, Q 0.707). kit/addenda/013, section 3.1 (M61). Made up.`;
+    const words = "I cannot hear any audio. Please provide or attach the recording so I can tell you what is heard.";
+    const others = manifest.record.sfx.filter((x: any) => !ids.includes(x.id));
+    const madeUp = (withLine: boolean) => ({ ...manifest, record: { ...manifest.record, sfx: [...others, ...ids.map((id: string) => ({ id, take_file: `${id}.note.wav`, ...(withLine ? { cardLine: line(id) } : {}), wordCut: { described: { words } } }))] } });
+    expect(() => remadePlanOf(sounds, madeUp(false))).toThrow(new RegExp(`^${ids.join(", ").replace(/\./g, "\\.")}: no line for the card`));
+    const g = remadePlanOf(sounds, madeUp(true));
+    expect(g.items.map((i: any) => i.id)).toEqual(ids);
+    expect(g.items.map((i: any) => typeof i.blindWords)).toEqual(["string", "string", "string", "undefined", "undefined", "undefined", "undefined"]);
+    expect(Math.min(...g.items.map((i: any) => i.cardLine.length))).toBeGreaterThanOrEqual(200);
+    inTmp((dir) => {
+      expect(remadeCardFaultsOf(g, { width, height, fps, dir })).toEqual([]);
+      const tl = timelineOf(g.items, fps);
+      const drawn = drawCardsWhole({ width, height, dry: true, cards: cardsOf(g, tl, dir).slice(1) }, join(dir, "cards.json")).cards;
+      expect(remadeChecksOf(tl.items, drawn, madeUp(true))).toEqual({ everyPieceOneOfTheSeven: true, everyCardLineWhole: true, everyCardLineTheRecords: true, everyToolsWordsTheRecords: true });
+    });
   });
 
   it("knows a take bought on a note by its name, and nothing else as one", () => {

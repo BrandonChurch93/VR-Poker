@@ -45,7 +45,7 @@ export const nextCardOf = (card, block, rest, out) => ({
  */
 export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = {}) => {
   const first = draw(spec, specFile);
-  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, ...(first.cards[i].cut?.length ? { cut: [...first.cards[i].cut] } : {}), parts: [card.out], ranOn: null }));
+  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, ...(first.cards[i].cut?.length ? { cut: [...first.cards[i].cut] } : {}), ...(first.cards[i].told?.length ? { told: first.cards[i].told.map((t) => ({ ...t })) } : {}), parts: [card.out], ranOn: null }));
   let open = spec.cards.map((card, i) => ({ i, card, drawn: first.cards[i] })).filter((o) => o.drawn.runOn?.length);
   for (let k = 2; open.length; k++) {
     if (k > most) throw new Error(`A card's words still do not fit after ${most} cards: ${open.map((o) => spec.cards[o.i].out).join(", ")}.`);
