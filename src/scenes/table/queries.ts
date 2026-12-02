@@ -37,8 +37,9 @@ export const KNOCK = {
   /** Light things this near a knock hop. */
   hopRadiusM: 0.25,
   hopLightestKg: 0.07,
-  hopPerSpeed: 0.12,
-  hopMost: 0.6,
+  /** Upward speed given per metre a second of the knock, right at the knock. 0.3: a knock of 1.4 m/s a hand's breadth away lifts a die about 4 mm (0.12 was a hop too small to last a tick: MEASURED in tests/table.hands.test.ts). */
+  hopPerSpeed: 0.3,
+  hopMost: 0.9,
 } as const;
 
 /** The point of a hand that grabs, pushes and knocks. */
@@ -94,7 +95,17 @@ export interface Grabbable {
   grip: string;
 }
 const reachTo = (t: Thing, point: Vec3): number => {
-  const flatFar = Math.max(0, Math.hypot(point[0] - t.p[0], point[2] - t.p[2]) - Math.max(radiusOf(t), isFlat(t) ? kindOf(t.kind).size[0] / 2 : 0));
+  const kind = kindOf(t.kind);
+  const dx = point[0] - t.p[0];
+  const dz = point[2] - t.p[2];
+  let flatFar: number;
+  if (isFlat(t) && kind.shape === "box" && (t.where === "table" || t.where === "floor")) {
+    // A sheet lying down is its own rectangle, turned as it lies: a wide card does not reach over its neighbour.
+    const yaw = yawOf(t.q);
+    const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+    const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    flatFar = Math.hypot(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
+  } else flatFar = Math.max(0, Math.hypot(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
   return Math.hypot(flatFar, tall);
 };
