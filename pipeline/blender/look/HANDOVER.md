@@ -1,8 +1,10 @@
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_nine
 
-FIRST LINE: THREE TRIALS ARE PUSHED TO THIS BRANCH AND NONE IS JOINED (733d4ec4: the brows M1 and M2, the cheeks
-K1). TWO NUMBERS GOT WORSE WITH THE CHEEKS AND STAND OPEN. THE TEETH AND THE SMILE'S CORNERS ARE NOT TOUCHED.
-THE FINER STROKES UNDER THE BROW ARE NOT BUILT. No head is called passed. The game stays on main's head.
+FIRST LINE: THREE TRIALS ARE PUSHED TO THIS BRANCH AND NONE IS JOINED (the brows M1 and M2, the cheeks K1).
+RULED AT 3:31 PM: K1 IS NOT JOINED AS IT IS; THE FIRST JOB IS K2 (K1's lid gap with M1's pouch under the lid);
+M2's BROWS STAND AND ARE JOINED WITH K2. THEN THE OPEN LAUGH (the preset is this builder's again; sheet E is
+sent, nothing committed), THE TEETH, THE SMILE'S CORNERS, THE STROKES, THE SPECK. TWO NUMBERS GOT WORSE WITH
+K1 AND STAND OPEN. No head is called passed. The game stays on main's head.
 
 Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 2:19 PM to about
 4:00 PM. The hand-overs of head_builder_eight, seven, six, five and four are kept whole below this one. Every
@@ -42,7 +44,7 @@ quick build gives the same bytes. Film 68 names, rough 53 names. Only `pipeline/
 (no code, no test, no preset, no size, no place, not the neck's cut, not the eye materials).
 
 RULED by the lead: M1 "mends the hook and is not yet the brow"; K1 and M2 are trials "not joined". The reviewer's
-answer on `cheek_sheet_C` and `brow_sheet_D` had not reached me when this was written.
+answer on `cheek_sheet_C` and `brow_sheet_D` came at 3:28 and 3:31 PM: it is in the section "THE ORDER OF JOBS".
 
 ### The brows, M1 then M2 (sal.json: the relief "brow" near line 759; `shapeOps` `browOuterUp*` line 1494, `browInnerUp` line 1515)
 
@@ -154,7 +156,107 @@ moved (a face of the faces' sheet; which shapes it mixes I did not look up). Ful
 Lines outside the tables that moved:
 - cigar_hold rough : 11800 skin triangles / 11775 skin triangles / 11775 skin triangles / 11786 skin triangles
 
-## The exact next steps for a fresh owner, in the lead's order
+## THE ORDER OF JOBS AS THE LEAD RULED IT AT 3:28 AND 3:31 PM (read this before the list below)
+
+After my hand-over was sent, three fresh reviewers answered (r20 the laugh, r21 the smile, r22 the brows and
+the cheeks). Their files were NOT on my machine; every reviewer's word and number here is from the lead's two
+mails (STATED). The order is now: **K2, the open laugh, the teeth, the smile's corners, the strokes, the speck**
+(the last four are jobs 1 to 4 of the list below, unchanged).
+
+### FIRST: K2, the cheeks and lids again. RULED: "K1 IS NOT JOINED AS IT IS."
+
+- Nothing is reverted; the branch stays as pushed, unjoined. M2's brows stand (r22 Part A) and are joined WITH
+  K2, not before.
+- r22 Part B on `cheek_sheet_C` (D = K1, E = M1, the old cheeks), STATED: on the whole M1 stands nearer F1's
+  copy in all four pairs. K1 is nearer on two points only: the eye's height to width (F1 about 1 to 4.5 to 5;
+  K1 1 to 5.6, 6.1, 4.5 in rows W, X, Y; M1 1 to 8.0, 9.0, 6.0) and the iris and pupil (with M1 both lids cut
+  the pupil to a slit in rows W and X).
+- What K1 loses, STATED: the pouch under the lid (F1: one large soft pouch right under the lid; M1: a low pouch
+  and a soft line 1.5 eye heights below the lid; K1: flat skin, one fold 5 to 6 eye heights down, hard-edged,
+  ending in a sharp point with a hook on the viewer's left); the lower lid's line (F1 and M1 flat to slightly
+  up; K1 curved down); the outer corner (F1 2 to 3 soft folds; M1 one soft fold; K1 smooth). Cheek and the
+  wing-to-mouth fold: the reviewer could not tell. In both: the iris in hard blocks; in face C two hard dark
+  crease lines beside the cigar and a small dark dot at the viewer's-left mouth corner.
+- K2 IS: K1's lid gap (the eye about 1 to 5, the pupil whole) WITH M1's pouch under the lid, its lower lid's
+  line and its outer-corner fold, and no pointed fold end; judged by a fresh reviewer beside F1 on the same
+  three rows.
+- What I know for it (MEASURED): the two differ in three numbers of `sal.json` only. M1: the cheek blob of
+  `cheekSquint*` as the eighth left it and no `templateShare` for `cheekSquint*` (text copy
+  `out/work/h9/sal.M1c.json`); K1: the blob's move [0, -0.007, 0.005], radius [0.03, 0.03, 0.028], and
+  `templateShare` `cheekSquint*` 0.55 (`out/work/h9/sal.M1k.json`). The lids' gap at the eye's middle (rest
+  11.7 mm): face C 6.1 (M1), 8.0 (K1); cheekSquint 0.9 alone 5.2, 7.1. The template's own move makes the flat
+  fold at the eye's outer corner (x about 60 mm); Sal's blob makes the band under it. On the branch's head
+  (M2's brows on K1) face C reads 7.7 mm, not 8.0; I did not look for the cause of the 0.3 mm.
+- MY READING, NOT MEASURED (UNKNOWN until built): the wider lid gap comes from the template's share (0.55 of
+  the template's own cheek move in place of the whole of it), and the lost pouch from the blob's move, which
+  K1 turned forward and down ([0, -0.007, 0.005]). A K2 to try first: keep `templateShare` 0.55 for the lid,
+  give the blob back the move and radius of `sal.M1c.json`, and read `lid.py` (the gap), `fold.py` (the box)
+  and the stretch rows before and after. One change at a time.
+  `bash out/work/h9/trial.sh <tag> 'path=json' ...` builds one trial from `sal.M1c.json` in about 30 s.
+  MIND: that script ends by copying `sal.M1c.json` (M1's text, without M2's brows) over `sal.json`. Put the
+  branch's file back with `git checkout pipeline/blender/sal/sal.json` before any commit, and start K2 from the
+  branch's `sal.json`, not from that copy.
+- K1's worse numbers (the table at the top) belong to this job.
+
+### SECOND: THE OPEN LAUGH. The preset "open laugh" of `sal.json` (line 1357) is this builder's again (the lead, 3:28 PM; kit/14 line 44; the manager's reading M72). I committed NOTHING to it.
+
+- STATED by r20: F1's laughing mouth is about 1 high to 3 wide with the eyes thin crescents; the widest built
+  mouth was 1 to 3.5 (jaw 0.639), face C's 0.55 gives 1 to 4; built eyes about half open.
+- Sheet E (sent 3:32 PM: `out/work/h9/laugh_sheet_E.jpg`, `.png`, `.key.json`, `.table.md`; letters only; no
+  build, the branch's film head with K1 in it). Every face: sal_cigarClench 0.7, mouthSmile 1, mouthUpperUp
+  0.6, cheekSquint 0.9, the three brow raises 1. Lids as face C = eyeWide 0.4; LIDS NARROWED = eyeWide 0 and
+  eyeSquintLeft/Right 0.8. MEASURED:
+
+| letter | what | opening: width, tallest mm | height to width | lid gap mm (rest 11.7) | cigar: least clear mm; points in the flesh, deepest mm | cigar's ring: starts in the flesh of 360, deepest mm | open beside the cigar from the front: under; over mm2 | cheek box: highest stretch, p99 | cheek box: squeezed under half, sharpest fold deg, folds over 90 |
+|---|---|---|---|---|---|---|---|---|---|
+| C | jawOpen 0.55 (face C) | 89.5, 22.5 | 1 to 3.98 | 7.7 | 0.38; 17, -6.37 | 160, -9.94 | 2.5; 2.8 | 5.532, 3.148 | 30, 158.0, 28 |
+| F | jawOpen 0.65 | 89.0, 25.5 | 1 to 3.49 | 7.7 | 0.26; 16, -6.42 | 156, -10.27 | 3.8; 4.0 | 5.532, 3.177 | 28, 157.8, 29 |
+| D | jawOpen 0.75 | 89.0, 28.5 | 1 to 3.12 | 7.7 | 0.34; 16, -5.84 | 150, -10.58 | 5.5; 5.0 | 5.532, 3.188 | 27, 157.6, 29 |
+| B | jawOpen 0.85 | 88.5, 31.5 | 1 to 2.81 | 7.7 | 0.10; 14, -5.60 | 145, -10.76 | 7.5; 6.5 | 5.532, 3.193 | 24, 157.4, 28 |
+| E | jawOpen 0.75, lids narrowed | 89.0, 28.5 | 1 to 3.12 | 3.0 | 0.34; 16, -5.84 | 150, -10.58 | 5.5; 5.0 | 5.823, 3.629 | 452, 178.1, 53 |
+| A | jawOpen 0.85, lids narrowed | 88.5, 31.5 | 1 to 2.81 | 3.0 | 0.10; 14, -5.60 | 145, -10.76 | 7.5; 6.5 | 5.823, 3.635 | 451, 178.4, 52 |
+
+- WORSE with the narrowed lids: squeezed triangles 27 to 452, the sharpest fold 157.6 to 178.1 degrees, folds
+  over 90 degrees 29 to 53. eyeSquint 0.8 on cheekSquint 0.9 crumples the skin under the eye: the crescents
+  need K2's lids first, or a lower value (eyeSquint 0.6 with eyeWide 0 gives a gap of 3.8 mm, eyeWide 0 alone
+  6.4 mm; their folds were not read).
+- WORSE with the jaw: the cigar's least clearance 0.38 mm (0.55) to 0.10 mm (0.85); the open place beside the
+  cigar from the front, under it 2.5 to 7.5 mm2, over it 2.8 to 6.5 mm2.
+- The opening is read by `out/work/h9/opening.py` (rays from the player's eye that do not meet the skin's front
+  first; widest span, tallest column). It agrees with r20's reading of the pictures at 0.55 and 0.65. F1's
+  1 to 3 falls at a jaw of about 0.79 by a straight line between 0.75 and 0.85.
+- In all six the opening shows mostly gums (785 mm2 at 0.55 to 1,380 at 0.85) and no lower teeth to speak of
+  (0, 0, 3, 8 mm2): the laugh's size cannot be judged apart from the teeth job.
+- MIND when the preset changes: `npm run faces -- check` fails until the faces' owner bakes again (92 rows
+  differed when the eighth tried it); write to /root/faces_owner_four and the lead before the push.
+- The reviewer's answer on sheet E had not reached me.
+
+### THE BROWS: M2 stands as the branch's brow (r22 Part A: nearest F1's copy in every row and both views: M2, then M1, then main's). Where M2 is worse than M1 or than F1's copy (STATED), for the strokes job:
+
+- no strokes on M2 in rows W and Z (M1 shows streaks);
+- the inner end cut square (F1's is rounded; M1's feathered end is nearer);
+- two small nubs on the top edge near the inner end of each brow in rows X and Y;
+- thickness in rows Y and Z: M2 1.4 and 1.5 against F1's 1.05 and 1.1 (M1 1.15 and 1.2);
+- a small dark crease at the nose root in row Z on all three heads.
+
+### THE FAULTS BOTH REVIEWERS NAME ON EVERY PICTURE (STATED by the lead, in its order; none is mended)
+
+- (a) THE EYE: a hard-edged grey block in each iris, and the iris cut flat by the upper lid. The look's next
+  owner builds the eye's point of light first; what the eye meshes are is said below.
+- (b) THE MOUTH CORNER: the speck, a hook-shaped dark mark, a black wedge between the corner and the first tooth
+  when open. (Job 4 below has the speck's numbers. The wedge: the upper row ends 46.9 mm from the middle and
+  the opening is 89 mm wide, so about 2 mm a side at most lies beyond the last tooth by these two numbers; I
+  did not read what is met there.)
+- (c) THE TEETH: one even strip, the upper row running into the cigar's side, no lower teeth. (Job 1 below.)
+- (d) THE CIGAR: a step in its upper outline where the lip crosses it; with the clench at 0.7 skin through its
+  top with a ragged edge (the faces' owner is measuring which change brings that). My read at clench 0.7: the
+  held end has 14 to 17 points in the flesh, deepest 5.6 to 6.4 mm, in every row of sheet E's table.
+- (e) crumpled sharp folds beside the nose and under the eyes at smile 1 with cheeks 0.6 and more. (MEASURED in
+  the cheek box with face C: 28 folds over 90 degrees, the sharpest 158.0.)
+- (f) with the cigar out of his mouth: a square step in the lower lip and a long pointed fold at the corner.
+  (Not looked at by me.)
+
+## The next steps after K2 and the open laugh, in the lead's order (written before the 3:28 and 3:31 PM rulings)
 
 ### 1. THE TEETH (reviewer r19: "one flat level white band" above, "no lower teeth though mouth is open")
 
@@ -318,11 +420,13 @@ What I know (MEASURED unless marked):
 | `npx tsc --noEmit` | about 20 s |
 | `python3 out/work/h9/corner_draw.py <glb> <stem> R` | 16 s |
 | `python3 out/work/h9/mouth_seen.py <glb> <mix>` | about 25 s |
+| sheet E: `bash out/work/h9/sheetE_stills.sh` (12 stills) | 103 s |
+| sheet E's reads: `bash out/work/h9/sheetE_reads.sh`, `bash out/work/h9/sheetE_open.sh`, `python3 out/work/h9/sheetE.py` | about 1.5 min, 1 min, 5 s |
 | the whole `npx vitest run` | 703 s (11 min 43 s) |
 
 The tools of this turn are in `out/work/h9/` (git-ignored; sent to the lead as a tar): `quick.sh`, `trial.sh`,
 `trial2.sh`, `fold.py`, `lid.py`, `brow_ends.py`, `stage.py`, `corner.py`, `seen.py`, `corner_draw.py`,
-`mouth_seen.py`, `stretch_where.py`, `why.py`, `reads_table.py`, `blind_sheet.py`, `mixes.sh`. `setop.py` is for
+`mouth_seen.py`, `opening.py`, `sheetE*.sh`, `sheetE.py`, `speck_mend_toy.py`, `decim_toy.py`, `stretch_where.py`, `why.py`, `reads_table.py`, `blind_sheet.py`, `mixes.sh`. `setop.py` is for
 trials only (it breaks the file's layout): make the last edit of `sal.json` by hand.
 
 ## What failed in this turn (do not try again as it was)
