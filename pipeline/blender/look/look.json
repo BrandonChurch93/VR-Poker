@@ -5,7 +5,7 @@
   "deltaFloorM": 2e-05,
   "templates": {
     "ict_facekit": {
-      "mouthPartsShiftM": {"note": "round 2, third pass: the lower row sat high and showed under the cigar in the laugh", "teeth_lower": [0, 0, -0.008]},
+      "mouthPartsShiftM": {"note": "round 2, third pass: the lower row sat high and showed under the cigar in the laugh. Round 6: 3 mm back as well, the roots of the front lower teeth stood up to 2.95 mm inside the lower lip's inner wall at rest", "teeth_lower": [0, 0.003, -0.008]},
       "repo": "https://github.com/USC-ICT/ICT-FaceKit",
       "commit": "da5f95a607f5e6b37755b38d3385d7f2853732e5",
       "folder": "ICT-FaceKit",

@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard]
+// The peak of the live mix over a take, as the live player's own graph sums it: the take's sound
+// rows go through the real player (src/sound/player.ts) on the browser's own graph, rendered offline
+// in the build's headless browser (src/sound/testing/offline.ts), and the true peak of the samples is
+// read with the mixer's own measure (truePeakDb of tools/lib/mixer.mjs) and set against
+// mix.truePeakMaxDb. --base DIR reads the list and the files of another tree (DIR/public/audio).
+// Every file is loaded before the render starts. A row whose id the list does not hold is silent and
+// is named. Nobody in the build can hear: the answer is numbers. It goes to out/work/sound/.
+// Make the take first: npm run take -- --preset hand.whole
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, dirname, join, resolve } from "node:path";
+import { build } from "vite";
+import { launch } from "../../../tools/lib/browser.mjs";
+import { serveDirs } from "../../../tools/lib/frozen.mjs";
+import { levelLufs, truePeakDb } from "../../../tools/lib/mixer.mjs";
+
+const flag = (name, otherwise) => {
+  const i = process.argv.indexOf(`--${name}`);
+  return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : otherwise;
+};
+const root = resolve(dirname(new URL(import.meta.url).pathname), "../../..");
+const base = resolve(flag("base", root));
+const takeFile = resolve(flag("take", join(root, "out/work/takes/hand.whole.s1987.take.json")));
+const room = !process.argv.includes("--no-room");
+// --no-guard: the master straight to the output (decision B74), to set the guard against no guard.
+const guard = !process.argv.includes("--no-guard");
+if (!existsSync(takeFile)) {
+  console.error(`No take at ${takeFile}. Make it first: npm run take -- --preset hand.whole`);
+  process.exit(2);
+}
+const started = Date.now();
+const dir = mkdtempSync(join(tmpdir(), "sound-takepeak-"));
+let code = 0;
+try {
+  await build({ root, configFile: false, logLevel: "silent", publicDir: false, build: { outDir: dir, emptyOutDir: false, minify: false, lib: { entry: join(root, "src/sound/testing/offline.ts"), formats: ["iife"], name: "soundOfflinePage", fileName: () => "offline.js" } } });
+  writeFileSync(join(dir, "index.html"), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script src="offline.js"></script>');
+  const served = await serveDirs([dir, join(base, "public"), dirname(takeFile)]);
+  const { browser, page } = await launch({ width: 320, height: 200 });
+  try {
+    await page.goto(served.address, { waitUntil: "load" });
+    const a = await page.evaluate(([t, m, r, g]) => soundOffline.renderTake(t, m, { room: r, guard: g }), [basename(takeFile), "audio/manifest.json", room, guard]);
+    const channels = [];
+    for (let ch = 0; ch < 2; ch++) {
+      const x = new Float32Array(a.frames);
+      for (let from = 0; from < a.frames; from += 480000) {
+        const b = Buffer.from(await page.evaluate(([c, f, n]) => soundOffline.chunk(c, f, n), [ch, from, 480000]), "base64");
+        x.set(new Float32Array(b.buffer, b.byteOffset, b.length / 4), from);
+      }
+      channels.push(x);
+    }
+    const mix = await page.evaluate(() => soundOffline.mix);
+    const peak = truePeakDb(channels);
+    const loud = levelLufs(channels);
+    const answer = {
+      what: "the live player's own graph over a take, rendered offline in the headless browser",
+      take: takeFile, list: join(base, "public/audio/manifest.json"), room, guard,
+      ...a,
+      truePeakDb: Number(peak.toFixed(2)), truePeakDbFine: Number(peak.toFixed(4)), lufsFine: loud.lufs === null ? null : Number(loud.lufs.toFixed(4)), truePeakMaxDb: mix.truePeakMaxDb, over: peak > mix.truePeakMaxDb, underBy: Number((mix.truePeakMaxDb - peak).toFixed(2)),
+      lufs: loud.lufs === null ? null : Number(loud.lufs.toFixed(1)), lufsMeasure: loud.measure,
+      note: "MEASURED. Every file loaded before the render; the master open from the first sample; rows whose id the list does not hold are silent (notOnList). Nobody in the build can hear.",
+    };
+    mkdirSync(join(root, "out/work/sound"), { recursive: true });
+    const out = join(root, "out/work/sound", `takepeak.${a.preset}.s${a.seed}.json`);
+    writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");
+    console.log(`Take ${a.preset}, seed ${a.seed}, ${a.ticks} ticks, ${a.rows} sound rows, ${a.files} files loaded, ${a.notOnList.length} ids not on the list, ${a.notFetched.length} files not fetched.`);
+    console.log(`The player: ${a.stats.started} started, ${a.stats.late} too late to start, ${a.stats.unknown} rows of ids not on the list, ${a.stats.notLoaded} skipped, ${a.stats.noLevel} played with no listed level.`);
+    console.log(`Highest sample: left ${a.samplePeakDb[0].toFixed(2)} dB, right ${a.samplePeakDb[1].toFixed(2)} dB of full scale, in tick ${a.peakTick} of the take, while these sounded: ${a.soundingAtPeak.join(", ") || "nothing keyed"}.`);
+    console.log(`True peak ${answer.truePeakDb} dB; mix.truePeakMaxDb ${mix.truePeakMaxDb} dB: ${answer.over ? `OVER by ${(-answer.underBy).toFixed(2)} dB` : `under by ${answer.underBy} dB`}. Loudness of the whole render ${answer.lufs} LUFS (${loud.measure}).`);
+    console.log(`Record: ${out}. ${((Date.now() - started) / 1000).toFixed(1)} s.`);
+    code = answer.over ? 1 : 0;
+  } finally {
+    await browser.close();
+    await served.close();
+  }
+} catch (e) {
+  console.error(`The measure failed: ${e.message}`);
+  code = 2;
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}
+process.exit(code);

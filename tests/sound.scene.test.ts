@@ -241,3 +241,49 @@ describe("a cut is placed by the sound and proven by the words heard (kit/addend
     expect(passed(checkCuts(cuts, 2, checks), "each boundary lies in a measured silence found by the words heard")).toBe(false);
   });
 });
+
+describe("after a wordless row the join is placed by level, not by where the next word was heard (Decision B68)", () => {
+  const word = (w: string, start: number, end: number) => ({ w, start, end });
+  /** A scene's sound from stretches of a tone, each with its own level. */
+  const stretches = (seconds: number, list: [number, number, number][]) => {
+    const out = new Float32Array(Math.round(seconds * rate));
+    for (const [a, b, level] of list) for (let i = Math.round(a * rate); i < Math.round(b * rate) && i < out.length; i++) out[i] = level * Math.sin((2 * Math.PI * 440 * i) / rate);
+    return out;
+  };
+  // "Hello", then a laugh of four fading beats (silences of 0.15 to 0.18 s between them), 0.30 s of silence, "Yes".
+  const laugh: [number, number, number][] = [[1.3, 1.4, 0.5], [1.55, 1.65, 0.35], [1.8, 1.9, 0.25], [2.08, 2.2, 0.15]];
+  const mono = stretches(3.6, [[0.3, 0.9, 0.5], ...laugh, [2.5, 3.0, 0.5]]);
+  const sound: Row = { id: "b", speaker: "Vince", kind: "sound", text: "laughs", tag: null };
+  const rows = [line("a", "Sal", "Hello"), sound, line("c", "Sal", "Yes")];
+  const timed = [spread("Hello", 0.3, 0.9), spread(textSent(sound), 1.3, 2.2), spread("Yes", 2.5, 3.0)];
+  const cutsWith = (yesHeardAt: number) => planCuts(rows, sceneInputs(rows, voices), answerOf(rows, timed), mono, rate, checks, { lead: 0.03, tail: 0.12, reach: 0.1 }, { words: [word("Hello.", 0.3, 0.9), word("Yes.", yesHeardAt, 3.0)], same: [] });
+
+  it("a laugh of four fading beats followed by a word heard 0.5 s early keeps its last beat", () => {
+    const cuts = cutsWith(2.0); // the word sounds from 2.5 s; the tool heard it start at 2.0 s, inside the laugh
+    const join = cuts[1].boundaryAfter;
+    expect(join.silent).toBe(true);
+    expect(join.afterWordless).toBe(true);
+    expect(join.how).toContain("Decision B68");
+    expect(join.silenceAt.from).toBeGreaterThanOrEqual(2.19);
+    expect(join.silenceAt.to).toBeLessThanOrEqual(2.51);
+    expect(join.firstWordHeardAt).toBe(2.0);
+    // The laugh's file holds all four beats; the word's file holds none of them and all of the word.
+    expect(cuts[1].cut.start).toBeLessThanOrEqual(1.3);
+    expect(cuts[1].cut.end).toBeGreaterThanOrEqual(2.2);
+    expect(cuts[2].cut.start).toBeGreaterThanOrEqual(2.2);
+    expect(cuts[2].cut.start).toBeLessThanOrEqual(2.5);
+    expect(cuts[2].cut.end).toBeGreaterThanOrEqual(3.0);
+  });
+
+  it("the same join where the word was heard in its place", () => {
+    const cuts = cutsWith(2.5);
+    expect(cuts[1].boundaryAfter.silenceAt.from).toBeGreaterThanOrEqual(2.19);
+    expect(cuts[1].cut.end).toBeGreaterThanOrEqual(2.2);
+  });
+
+  it("a join after a row of words is placed as before, by the next row's first word", () => {
+    const cuts = cutsWith(2.0);
+    expect(cuts[0].boundaryAfter.afterWordless).toBeUndefined();
+    expect(cuts[0].boundaryAfter.how).toContain("first measured silence after the last word");
+  });
+});
