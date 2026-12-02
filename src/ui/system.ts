@@ -13,9 +13,8 @@ import { boxOfPlacement, placeCaption, seatView, stillGood, turn, type Box, type
 import { ui } from "./tuning";
 
 export const PRESS_HELP = "watch.help";
-/** While a fingertip rests on a press-and-hold item, the hands system gives one of these each tick. */
-export const PRESS_HOLD_SEAT = "watch.hold:setSeat";
-export const PRESS_HOLD_LEAVE = "watch.hold:leave";
+/** The names the hands' watch gives the two press-and-hold items (src/hands/system.ts), and the ui's names for them. */
+const HELD: Record<string, "setSeat" | "leave"> = { seat: "setSeat", leave: "leave" };
 
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 
@@ -86,9 +85,12 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
   }
-  const held = !u.helpOpen ? null : presses.includes(PRESS_HOLD_LEAVE) ? "leave" : presses.includes(PRESS_HOLD_SEAT) ? "setSeat" : null;
-  u.hold = held === null ? null : u.hold && u.hold.item === held ? u.hold : { item: held, fromTick: tick };
-  u.watchUp = watchIsUp(world, inputs.head.p);
+  // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
+  const watch = world.hands.more ? world.hands.more.watch : null;
+  const held = u.helpOpen && watch && watch.touching ? HELD[watch.touching] ?? null : null;
+  u.hold = held && watch ? { item: held, fromTick: watch.touchingSince } : null;
+  // The hands' own reading of the raised wrist is the one the watch answers to; with no hands state, the wrist's turn alone.
+  u.watchUp = watch ? watch.up : watchIsUp(world, inputs.head.p);
 
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
   u.handName = u.helpOpen && view ? view.seats.You.handName : null;

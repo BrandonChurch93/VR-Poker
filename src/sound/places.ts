@@ -3,12 +3,16 @@
 // room's own: "fan", "neon", "street", "radio". "room" has no place: it is everywhere.
 import type { ShowcaseConfig } from "../core/config";
 import type { Vec3, World } from "../core/world";
-import { STAND_IN_MOUTH, STAND_IN_PLACES, STAND_IN_SEAT_IN_FROM_RIM_M } from "./tuning";
+// The room's own places, read from the room and never repeated here (its index loads no three.js).
+import { fanAt, neonAt, radioAt, streetAt } from "../scenes/room/index";
+import { STAND_IN_MOUTH, STAND_IN_SEAT_IN_FROM_RIM_M } from "./tuning";
+
+const ROOM_PLACES: Record<string, Readonly<Vec3>> = { fan: fanAt, neon: neonAt, street: streetAt, radio: radioAt };
 
 const fixed = new Map<string, Vec3>();
 
-/** The room and the men hand in the real places of what never moves (a mouth, the fan, the radio).
- *  A place given here beats the stand-in number of src/sound/tuning.ts. Give them before the night
+/** The men hand in the real places of what never moves (a mouth). A place given here beats the
+ *  room's own place and the stand-in number of src/sound/tuning.ts. Give them before the night
  *  starts and the same in every mode: a place is written into the event log. */
 export const setPlaces = (places: Record<string, Vec3>): void => {
   for (const [name, p] of Object.entries(places)) fixed.set(name, [p[0], p[1], p[2]]);
@@ -50,6 +54,6 @@ export const placeOf = (source: string | null, world: Readonly<World>, c: Showca
     const r = c.seat.tableDiameterM / 2 - STAND_IN_SEAT_IN_FROM_RIM_M;
     return way ? [way[0] * r, c.seat.tableHeightM, way[1] * r] : null;
   }
-  const standIn = STAND_IN_PLACES[source];
-  return standIn ? [standIn[0], standIn[1], standIn[2]] : null;
+  const ofRoom = ROOM_PLACES[source];
+  return ofRoom ? [ofRoom[0], ofRoom[1], ofRoom[2]] : null;
 };

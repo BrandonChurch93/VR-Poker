@@ -33,3 +33,15 @@ Added Dec 2, 2026, after the second scene. This is the Builder's reading B11 (`k
 - So, wherever section 2 says "spoken character" or "word": the boundary between two rows lies in the longest measured silence between the last letter or digit of one row and the first letter or digit of the next, and the check "no word is clipped" reads letters and digits.
 - The level half of the rule is unchanged: nothing louder than the silence line of `kit/12-SOUND.md`, section 6, is left outside a cut.
 - A cue or a wordless sound has no spoken character. What is sent after its bracketed text (the Builder's B10) is part of its sound.
+
+## 5. Added: a piece of the review set is not a scene by itself
+
+Added Dec 2, 2026, after the piece `hand` was sent as one scene of 23 rows. This is the manager's call M17.
+
+- `kit/11-TALK.md`, section 7: a conversation is made as one scene, and a conversation is a `sequence` moment or a reply chain; single calls of the game are made one line at a time. A piece of `script/review_set.json` is a list of rows to play to Brandon in order. It does not say how they are voiced. `kit/11-TALK.md`, section 8, has a piece put together from "the rows in order with the waits the game would use", with a silence wherever the game would wait for an action between two lines.
+- MEASURED by the manager from `script/moments.json` and `script/review_set.json`: the 23 rows of `hand` come from 19 moments, every one of them `pick` or `who`; none is a `sequence`, none has a `reply_to`, and no entry among them has an `after`. Each of the seven other pieces is one `sequence` moment.
+- So the rows of `hand` are voiced one line at a time, each as the game will play it: after a bet or a deal, not as an answer to the row before it in the list. The seven other pieces are scenes, as they were made.
+- The scene bought as `hand` (439 credits) failed its cuts at 11 of its 22 joins (the buyer's numbers), and cutting again moved no cut. It was a call made the wrong way, and it is not made again. It counts among the takes not kept, and nothing of it ships, the rows whose cuts were clean included: a row said inside a run of 23 was performed as an answer to the row before it, and the piece must sound as the game will.
+- Each of the 23 rows voiced alone is that row's take as `kit/11-TALK.md`, section 7, means it. A row that fails a machine check is remade alone, once, as that section says.
+- The first line voiced alone is measured for its price a character, and the number goes in the credits line beside the price of a scene.
+- Below the stop nothing changes: `kit/11-TALK.md`, section 7, holds as written. A `sequence` moment or a reply chain (a moment with a `reply_to`, with the line it answers) is a scene; every other row is voiced alone.
