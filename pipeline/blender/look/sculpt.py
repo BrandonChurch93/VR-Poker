@@ -74,8 +74,12 @@ def mirrored(ops):
     out = []
     for op in ops:
         o = dict(op)
+        if o["op"] == "crease" and not o.get("mirror"):       # a groove on one side: its line is flipped
+            o["line"] = [[-x, z] for x, z in o["line"]]
+            out.append(o)
+            continue
         if o["op"] != "blob" or o.get("mirror"):
-            raise SystemExit("sculpt: only one-sided blobs can be mirrored")
+            raise SystemExit("sculpt: only one-sided blobs and grooves can be mirrored")
         o["at"] = [-o["at"][0], o["at"][1], o["at"][2]]
         if "move" in o:
             o["move"] = [-o["move"][0], o["move"][1], o["move"][2]]

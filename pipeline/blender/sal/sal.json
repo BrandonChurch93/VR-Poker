@@ -194,21 +194,67 @@
       },
       {
         "op": "blob",
+        "why": "jowls: each hangs as a lobe beside the chin, lower than the jaw line",
+        "mirror": true,
+        "at": [
+          0.045,
+          -0.012,
+          -0.118
+        ],
+        "radius": [
+          0.022,
+          0.03,
+          0.018
+        ],
+        "move": [
+          0.004,
+          -0.007,
+          -0.009
+        ]
+      },
+      {
+        "op": "crease",
+        "why": "the groove from the mouth corner down beside the chin: it parts the chin from the jowl",
+        "mirror": true,
+        "line": [
+          [
+            0.027,
+            -0.074
+          ],
+          [
+            0.03,
+            -0.088
+          ],
+          [
+            0.028,
+            -0.103
+          ],
+          [
+            0.022,
+            -0.115
+          ]
+        ],
+        "width": 0.004,
+        "depth": 0.005,
+        "frontUntilY": 0.0
+      },
+      {
+        "op": "blob",
         "why": "double chin: a soft roll under the chin, jowl to jowl (a wide, gentle push: nothing folds)",
         "at": [
           0,
-          0.0,
-          -0.136
+          -0.005,
+          -0.134
         ],
         "radius": [
-          0.055,
-          0.045,
-          0.026
+          0.05,
+          0.04,
+          0.02
         ],
         "move": [
           0,
-          -0.022,
-          -0.016
+          -0.02,
+          -0.008
         ]
       },
       {
@@ -236,21 +282,21 @@
         "why": "chin: a small round knob",
         "at": [
           0,
-          -0.03,
-          -0.117
+          -0.025,
+          -0.106
         ],
         "radius": [
-          0.021,
-          0.02,
-          0.016
+          0.019,
+          0.018,
+          0.014
         ],
         "move": [
           0,
           -0.012,
-          -0.002
+          -0.001
         ],
         "swell": [
-          0.1,
+          0.12,
           0.25,
           0.3
         ]
@@ -260,8 +306,8 @@
         "why": "chin: a dimple in the middle of the knob",
         "at": [
           0,
-          -0.046,
-          -0.119
+          -0.04,
+          -0.107
         ],
         "radius": [
           0.0045,
@@ -279,17 +325,17 @@
         "why": "the hollow between the lower lip and the chin",
         "at": [
           0,
-          -0.034,
-          -0.096
+          -0.028,
+          -0.091
         ],
         "radius": [
           0.022,
           0.012,
-          0.007
+          0.006
         ],
         "move": [
           0,
-          0.004,
+          0.0045,
           0
         ]
       },
@@ -307,7 +353,7 @@
           0.028
         ],
         "swell": [
-          -0.25,
+          -0.06,
           0,
           0
         ]
@@ -321,19 +367,19 @@
           -0.04
         ],
         "radius": [
-          0.017,
-          0.017,
-          0.016
+          0.018,
+          0.018,
+          0.018
         ],
         "move": [
           0,
-          -0.009,
-          -0.009
+          -0.01,
+          -0.012
         ],
         "swell": [
-          0.2,
-          0.4,
-          0.5
+          0.3,
+          0.45,
+          0.55
         ]
       },
       {
@@ -341,24 +387,24 @@
         "why": "nose: round wings that flare beside the bulb",
         "mirror": true,
         "at": [
-          0.0135,
+          0.0145,
           -0.031,
-          -0.045
+          -0.046
         ],
         "radius": [
-          0.009,
-          0.011,
-          0.009
+          0.01,
+          0.012,
+          0.01
         ],
         "move": [
-          0.0035,
-          -0.0025,
-          -0.001
+          0.004,
+          -0.003,
+          -0.002
         ],
         "swell": [
-          0.15,
-          0.15,
-          0.2
+          0.2,
+          0.2,
+          0.25
         ]
       },
       {
@@ -507,21 +553,58 @@
         "why": "the fold between the chin and the roll under it",
         "line": [
           [
-            -0.05,
-            -0.121
+            -0.058,
+            -0.106
+          ],
+          [
+            -0.032,
+            -0.117
           ],
           [
             0,
-            -0.127
+            -0.1215
           ],
           [
-            0.05,
-            -0.121
+            0.032,
+            -0.117
+          ],
+          [
+            0.058,
+            -0.106
           ]
         ],
-        "width": 0.005,
-        "depth": 0.006,
+        "width": 0.006,
+        "depth": 0.008,
         "frontUntilY": 0.01
+      },
+      {
+        "op": "crease",
+        "why": "the edge under the lower lip: the lip stands out from the chin",
+        "line": [
+          [
+            -0.025,
+            -0.081
+          ],
+          [
+            -0.013,
+            -0.086
+          ],
+          [
+            0,
+            -0.088
+          ],
+          [
+            0.013,
+            -0.086
+          ],
+          [
+            0.025,
+            -0.081
+          ]
+        ],
+        "width": 0.0045,
+        "depth": 0.004,
+        "frontUntilY": 0.0
       },
       {
         "op": "blob",
@@ -566,6 +649,64 @@
           0,
           0
         ]
+      },
+      {
+        "op": "crease",
+        "why": "forehead: a low wrinkle across",
+        "line": [
+          [
+            -0.045,
+            0.05
+          ],
+          [
+            -0.02,
+            0.054
+          ],
+          [
+            0,
+            0.053
+          ],
+          [
+            0.02,
+            0.054
+          ],
+          [
+            0.045,
+            0.05
+          ]
+        ],
+        "width": 0.003,
+        "depth": 0.0016,
+        "frontUntilY": 0.0
+      },
+      {
+        "op": "crease",
+        "why": "forehead: a second wrinkle above it",
+        "line": [
+          [
+            -0.04,
+            0.064
+          ],
+          [
+            -0.018,
+            0.068
+          ],
+          [
+            0,
+            0.067
+          ],
+          [
+            0.018,
+            0.068
+          ],
+          [
+            0.04,
+            0.064
+          ]
+        ],
+        "width": 0.003,
+        "depth": 0.0014,
+        "frontUntilY": 0.0
       }
     ],
     "eyeScale": 1.45,
@@ -630,6 +771,50 @@
         ],
         "heightM": 0.005,
         "clay": "hair"
+      },
+      {
+        "name": "lower lip",
+        "kind": "spot",
+        "at": [
+          0,
+          -0.03,
+          -0.0775
+        ],
+        "radius": [
+          0.027,
+          0.016,
+          0.0085
+        ],
+        "heightM": 0.0,
+        "clay": "tint",
+        "rgb": [
+          0.5,
+          0.21,
+          0.19
+        ],
+        "share": 0.75
+      },
+      {
+        "name": "upper lip",
+        "kind": "spot",
+        "at": [
+          0,
+          -0.031,
+          -0.0645
+        ],
+        "radius": [
+          0.027,
+          0.016,
+          0.0055
+        ],
+        "heightM": 0.0,
+        "clay": "tint",
+        "rgb": [
+          0.5,
+          0.21,
+          0.19
+        ],
+        "share": 0.6
       }
     ],
     "thumbMarks": {
@@ -683,14 +868,14 @@
           0.0062
         ],
         "radius": [
-          0.016,
+          0.017,
           0.01,
-          0.0032
+          0.0038
         ],
         "move": [
           0,
-          -0.003,
-          0
+          -0.0045,
+          -0.0004
         ]
       },
       {
@@ -700,17 +885,17 @@
         "at": [
           0.032,
           -0.015,
-          -0.0125
+          -0.0135
         ],
         "radius": [
-          0.017,
+          0.018,
           0.012,
-          0.0058
+          0.0065
         ],
         "move": [
           0,
-          -0.0055,
-          -0.0005
+          -0.0075,
+          -0.0008
         ]
       },
       {
@@ -719,20 +904,20 @@
         "mirror": true,
         "line": [
           [
-            0.014,
-            -0.021
+            0.02,
+            -0.024
           ],
           [
-            0.03,
-            -0.027
+            0.032,
+            -0.029
           ],
           [
             0.05,
-            -0.021
+            -0.023
           ]
         ],
-        "width": 0.003,
-        "depth": 0.0035,
+        "width": 0.0038,
+        "depth": 0.0036,
         "frontUntilY": 0.0
       }
     ],
@@ -770,21 +955,21 @@
     "shape": "sal_cigarClench",
     "side": "Left",
     "cornerFrom": "mouthSmile",
-    "inFromCornerM": 0.026,
+    "inFromCornerM": 0.024,
     "behindLipM": 0.006,
     "direction": [
       0.66,
       -0.74,
       -0.11
     ],
-    "radiusM": 0.0165,
+    "radiusM": 0.0155,
     "lengthM": 0.1,
-    "insideM": 0.03,
+    "insideM": 0.024,
     "reachRadii": 2.8,
     "lipReachM": 0.016,
-    "clearance": 1.0,
-    "taperRadii": 1.3,
-    "poutM": 0.002,
+    "clearance": 0.7,
+    "taperRadii": 1.2,
+    "poutM": 0.003,
     "aboveLipLineM": 0.001
   },
   "presets": {
@@ -803,8 +988,8 @@
       "mouthSmileRight": 0.65,
       "cheekSquintLeft": 0.8,
       "cheekSquintRight": 0.8,
-      "eyeSquintLeft": 0.1,
-      "eyeSquintRight": 0.1,
+      "eyeSquintLeft": 0.0,
+      "eyeSquintRight": 0.0,
       "eyeBlinkLeft": 0.0,
       "eyeBlinkRight": 0.0,
       "browOuterUpLeft": 1.0,
@@ -814,8 +999,8 @@
       "mouthUpperUpRight": 0.1,
       "mouthLowerDownLeft": 0.0,
       "mouthLowerDownRight": 0.0,
-      "eyeWideLeft": 0.4,
-      "eyeWideRight": 0.4
+      "eyeWideLeft": 0.7,
+      "eyeWideRight": 0.7
     },
     "scowl": {
       "sal_cigarClench": 1,
@@ -950,6 +1135,64 @@
           0,
           0.011
         ]
+      },
+      {
+        "op": "crease",
+        "why": "the forehead wrinkles deepen",
+        "line": [
+          [
+            -0.045,
+            0.05
+          ],
+          [
+            -0.02,
+            0.054
+          ],
+          [
+            0,
+            0.053
+          ],
+          [
+            0.02,
+            0.054
+          ],
+          [
+            0.045,
+            0.05
+          ]
+        ],
+        "width": 0.003,
+        "depth": 0.0025,
+        "frontUntilY": 0.0
+      },
+      {
+        "op": "crease",
+        "why": "the forehead wrinkles deepen",
+        "line": [
+          [
+            -0.04,
+            0.064
+          ],
+          [
+            -0.018,
+            0.068
+          ],
+          [
+            0,
+            0.067
+          ],
+          [
+            0.018,
+            0.068
+          ],
+          [
+            0.04,
+            0.064
+          ]
+        ],
+        "width": 0.003,
+        "depth": 0.0022,
+        "frontUntilY": 0.0
       }
     ],
     "browDown*": [
@@ -971,6 +1214,27 @@
           -0.001,
           -0.0085
         ]
+      },
+      {
+        "op": "crease",
+        "why": "an upright furrow between the brows",
+        "line": [
+          [
+            0.0065,
+            0.017
+          ],
+          [
+            0.008,
+            0.03
+          ],
+          [
+            0.0075,
+            0.043
+          ]
+        ],
+        "width": 0.0028,
+        "depth": 0.0045,
+        "frontUntilY": 0.0
       }
     ],
     "cheekSquint*": [
@@ -1009,7 +1273,7 @@
         "move": [
           0,
           0,
-          0.003
+          0.002
         ]
       }
     ],
@@ -1126,5 +1390,5 @@
     "belowEdgeM": 0.008
   },
   "pupilHalfAngleDeg": 10,
-  "eyeRoughness": 0.07
+  "eyeRoughness": 0.03
 }
