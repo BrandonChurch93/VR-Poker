@@ -27,6 +27,7 @@ import { BED_IDS } from "./book";
 import { classOf, fallsWithDistance, gainDbOf, gainOfDb, turnedDownUnderVoice, type LevelAnswer, type LevelClass, type LevelPiece, type MixLevels } from "./levels";
 import type { Loader } from "./loader";
 import type { Manifest } from "./manifest";
+import { LIMITER_NAME, limiterSource, type LimiterOptions } from "./limiter";
 import { placeOf } from "./places";
 import { roomEars } from "./room";
 import { TUNING } from "./tuning";
@@ -83,6 +84,17 @@ export interface PlayerStats {
   guardUnseenSeconds: number;
   /** false: this context cannot be watched, or the player was made without the guard. The four numbers above are then 0 and mean nothing. */
   guardWatched: boolean;
+  /**
+   * THE LIMITER in front of the fixed curve (the manager's call M41, point 4; src/sound/limiter.ts).
+   *   "on"       it stands between the master and the curve
+   *   "loading"  its program is on its way to the sound's thread; the fixed curve alone until it is in
+   *   "late"     it loaded after "Sit down": it is joined at the next "Sit down", so no step is made
+   *              in what plays; the fixed curve alone until then
+   *   "off"      it could not load on this device, or the player was made without it: the fixed
+   *              curve alone, as before M41. `limiterWhy` says why.
+   */
+  limiter: "on" | "loading" | "late" | "off";
+  limiterWhy: string | null;
 }
 
 export interface PlayerDeps {
@@ -90,8 +102,12 @@ export interface PlayerDeps {
   loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
   config: ShowcaseConfig;
   clock: ClockNumbers;
-  /** false: the master goes straight to the output, with no guard. Only for a measure of the guard itself. */
-  guard?: boolean;
+  /**
+   * true (and not given): the limiter, then the fixed curve. This is the page's.
+   * false: the master goes straight to the output, with no guard. "curve": the fixed curve alone.
+   * "limiter": the limiter alone. These three are only for measures of the guard itself.
+   */
+  guard?: boolean | "curve" | "limiter";
   /** false: no panner is made when the player is made. Only for the measure of that panner itself (sound:liveplaced). */
   tableAtLoad?: boolean;
 }
@@ -270,21 +286,25 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const masterLevel = gainOfDb(config.mix.pageMasterDb);
   // The guard (decision B74): a fixed curve between the master and the output. Under
   // mix.truePeakMaxDb it changes nothing; over it, it holds the sum of many sounds under full scale.
-  const shaper = guard ? audio.createWaveShaper() : null;
+  // From M41 it is the last stop: the limiter stands in front of it (below).
+  const shaper = guard === true || guard === "curve" ? audio.createWaveShaper() : null;
+  /** Where the master's sound goes first: the curve's own way in, or the output. The limiter is put in front of it. */
+  let afterMaster: NodeLike = audio.destination;
   if (shaper) {
     // The shaper reads -1 to 1: the sum is brought down by the reach before it, and the table gives levels back.
     const reachDown = gainNode(db(-TUNING.guardReachDb));
     shaper.curve = guardCurve(mix.truePeakMaxDb, TUNING.guardCeilingDb, TUNING.guardReachDb, TUNING.guardPoints);
     shaper.oversample = TUNING.guardOversample;
-    master.connect(reachDown);
     reachDown.connect(shaper);
     shaper.connect(audio.destination);
-  } else master.connect(audio.destination);
+    afterMaster = reachDown;
+  }
+  master.connect(afterMaster);
   // The guard's count (M37): the master's two sides, each into a node that only reads. Nothing they
   // read is played: they have no output. Read once a drawn frame, in `watchGuard`.
   const counter = guardCounter(db(mix.truePeakMaxDb), db(TUNING.guardCeilingDb), audio.sampleRate, TUNING.guardHoldJoinSeconds);
   const watchers: AnalyserLike[] = [];
-  if (shaper && audio.createAnalyser && audio.createChannelSplitter) {
+  if (guard !== false && audio.createAnalyser && audio.createChannelSplitter) {
     const split = audio.createChannelSplitter(2);
     master.connect(split);
     for (const side of [0, 1]) {
@@ -301,6 +321,60 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     // The newest sample read is the one just before the context's clock.
     counter.take(watched, Math.round(audio.currentTime * audio.sampleRate) - TUNING.guardWatchFrames);
   };
+  // THE LIMITER (the manager's call M41, point 4; src/sound/limiter.ts): one gain for both ears, in
+  // front of the fixed curve, so that a sum over mix.truePeakMaxDb is turned down and not bent. It
+  // runs on the sound's own thread, so its program has to be loaded there first. Until it is in, and
+  // on a device where it cannot load, the graph is the one above: the fixed curve alone, as before M41.
+  // The guard's count (M37) reads the master itself, so it reads BEFORE the limiter.
+  const limiter: { state: PlayerStats["limiter"]; why: string | null; node: NodeLike | null } = { state: "off", why: guard === false || guard === "curve" ? "the player was made without it" : null, node: null };
+  /** Puts the loaded limiter between the master and what followed it. Only while the master is shut. */
+  const joinLimiter = () => {
+    if (!limiter.node || limiter.state === "on") return;
+    master.disconnect(afterMaster);
+    master.connect(limiter.node);
+    limiter.node.connect(afterMaster);
+    limiter.state = "on";
+    limiter.why = null;
+  };
+  /** Takes it out again: the graph of before M41. For a limiter that failed on the sound's thread. */
+  const dropLimiter = (why: string) => {
+    if (limiter.node && limiter.state === "on") {
+      master.disconnect(limiter.node);
+      limiter.node.disconnect();
+      master.connect(afterMaster);
+    }
+    limiter.node = null;
+    limiter.state = "off";
+    limiter.why = why;
+  };
+  const loadLimiter = async (): Promise<void> => {
+    if (guard !== true && guard !== "limiter") return;
+    const worklet = audio.audioWorklet;
+    if (!worklet || typeof worklet.addModule !== "function") return dropLimiter("this browser has no program on the sound's thread (audioWorklet)");
+    limiter.state = "loading";
+    try {
+      const address = URL.createObjectURL(new Blob([limiterSource()], { type: "text/javascript" }));
+      try {
+        await worklet.addModule(address);
+      } finally {
+        URL.revokeObjectURL(address);
+      }
+      const options: LimiterOptions = { threshold: db(mix.truePeakMaxDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver };
+      const shape = { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: "explicit", channelInterpretation: "speakers", processorOptions: options };
+      const node = audio.createWorkletNode ? audio.createWorkletNode(LIMITER_NAME, shape) : new (globalThis as unknown as { AudioWorkletNode: new (context: unknown, name: string, options: unknown) => NodeLike }).AudioWorkletNode(audio, LIMITER_NAME, shape);
+      // A program that fails on the sound's thread gives silence from then on: it is taken out at once.
+      (node as { onprocessorerror?: unknown }).onprocessorerror = () => dropLimiter("its program failed on the sound's thread");
+      limiter.node = node;
+      // Joined only while nothing plays: put in under a sound, its delay would be a step in that sound.
+      if (running) {
+        limiter.state = "late";
+        limiter.why = 'it loaded after "Sit down"';
+      } else joinLimiter();
+    } catch (e) {
+      dropLimiter(`it did not load: ${(e as Error)?.message ?? String(e)}`);
+    }
+  };
+
   const buses: Record<Bus, GainLike> = {
     voice: gainNode(1),
     effects: gainNode(1),
@@ -342,10 +416,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
 
   const guardStats = () => {
     const c = counter.counts();
-    return { guardHolds: c.holds, guardHeldSeconds: c.heldSeconds, guardDeepestDb: c.deepestDb, guardUnseenSeconds: c.unseenSeconds, guardWatched: watchers.length > 0 };
+    return { guardHolds: c.holds, guardHeldSeconds: c.heldSeconds, guardDeepestDb: c.deepestDb, guardUnseenSeconds: c.unseenSeconds, guardWatched: watchers.length > 0, limiter: limiter.state, limiterWhy: limiter.why };
   };
 
   let running = false;
+  // Started here, once everything it reads is made. It never rejects.
+  const limiterReady: Promise<void> = loadLimiter();
   let events: readonly SoundEvent[] | null = null;
   let cursor = 0;
   const keyed = new Map<string, Voice>();
@@ -585,6 +661,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     tableFirst,
     /** "Sit down" was pressed: from the press itself. Until now the page was silent. */
     async resume() {
+      // A limiter that loaded during a night is joined now, while the master is shut.
+      if (!running && limiter.state === "late") joinLimiter();
       running = true;
       if (audio.state !== "running") await audio.resume();
       ramp(master.gain, masterLevel, TUNING.bedFadeSeconds);
@@ -647,6 +725,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     room: { feeds, node: room, back: roomReturn },
     /** For tests and measures: the guard at the master, or null when it was left out. */
     guard: shaper,
+    /** Settles when the limiter is in, or is known not to load (`stats().limiter`). It never rejects. A measure waits for it before it renders. */
+    limiterReady,
   };
 };
 export type Player = ReturnType<typeof createPlayer>;

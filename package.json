@@ -42,6 +42,7 @@
     "sound:liveplaced": "node src/sound/testing/liveplaced.mjs",
     "sound:nightguard": "node src/sound/testing/nightguard.mjs",
     "sound:guardtone": "node src/sound/testing/guardtone.mjs",
+    "sound:mouthguard": "node src/sound/testing/mouthguard.mjs",
     "clip": "node tools/clip.mjs",
     "sampler": "node tools/sampler.mjs",
     "talkreview": "node tools/talkreview.mjs",
