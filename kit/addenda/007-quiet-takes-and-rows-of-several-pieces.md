@@ -53,6 +53,15 @@ This is the manager's answer of `kit/12-SOUND.md`, section 4 ("stays silent in t
 
 - Every status and every mail that gives the credits spent gives beside it the credits that went to takes not kept (failed takes and the takes a remake replaced).
 
+### 3.6 Pieces bought by separate calls (added Dec 2, 2026, after the Builder's Decision B19; the manager's call M15)
+
+The Builder's Decision B19 stands: every `perf` row not yet bought, and each third buy of 3.4, goes by one event a call; a call that holds more than one stretch keeps its loudest whole stretch, and the record says how many it held. Four things go with it.
+
+- The same words are sent for every piece of a row.
+- The pieces of a row are brought to one loudness at no cost before they are kept. `kit/12-SOUND.md`, section 8, has the game set a piece's level by speed and force, and that holds only if the pieces start level. Two takes of one row came back 14 dB apart (MEASURED by the manager: `cards.slide`, -16.2 dB and -2.0 dB at the peak). The measure is the Builder's, one that holds for a sound this short, logged; a starting number: within 1 dB of each other.
+- The record gives each piece's length and one measure of how bright it is (the Builder's choice). A piece that stands far from the others of its row is named among those to listen to first at Review stop 2. That buys no remake by itself.
+- Where the service's shortest call makes the first calls of a row cost more than the row's planned take, the row may go over by the least it must. The record says by how much. No row is bought with fewer pieces than `keep` to save credits.
+
 ## 4. Why
 
 - A remake of a take that was only quiet buys nothing: turning a file up costs no credits and loses nothing a listener hears.
