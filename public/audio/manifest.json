@@ -2608,6 +2608,11 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+  },
+  {
+   "row": "debt",
+   "take": 1,
+   "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
   }
  ],
  "listenFirst": [
@@ -15228,6 +15233,11 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
+   },
+   {
+    "row": "debt",
+    "take": 1,
+    "why": "the scene `debt` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
    }
   ]
  }

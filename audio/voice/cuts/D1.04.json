@@ -1,0 +1,194 @@
+{
+ "id": "D1.04",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "debt",
+ "take": "debt.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, in no hurry] I know. I'm watching you lose it.",
+ "scene": {
+  "file": "audio/voice/source/debt.take1.wav",
+  "start": 6.27,
+  "end": 8.82
+ },
+ "seconds": 2.55,
+ "words": {
+  "start": 0.13,
+  "end": 2.61
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.123,
+   "end": 0.13
+  },
+  {
+   "c": "I",
+   "start": 0.13,
+   "end": 0.21
+  },
+  {
+   "c": " ",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": "k",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "n",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "o",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "w",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": ".",
+   "start": 0.61,
+   "end": 0.85
+  },
+  {
+   "c": " ",
+   "start": 0.85,
+   "end": 1.09
+  },
+  {
+   "c": "I",
+   "start": 1.09,
+   "end": 1.17
+  },
+  {
+   "c": "'",
+   "start": 1.17,
+   "end": 1.21
+  },
+  {
+   "c": "m",
+   "start": 1.21,
+   "end": 1.25
+  },
+  {
+   "c": " ",
+   "start": 1.25,
+   "end": 1.37
+  },
+  {
+   "c": "w",
+   "start": 1.37,
+   "end": 1.394
+  },
+  {
+   "c": "a",
+   "start": 1.394,
+   "end": 1.418
+  },
+  {
+   "c": "t",
+   "start": 1.418,
+   "end": 1.442
+  },
+  {
+   "c": "c",
+   "start": 1.442,
+   "end": 1.466
+  },
+  {
+   "c": "h",
+   "start": 1.466,
+   "end": 1.49
+  },
+  {
+   "c": "i",
+   "start": 1.49,
+   "end": 1.543
+  },
+  {
+   "c": "n",
+   "start": 1.543,
+   "end": 1.597
+  },
+  {
+   "c": "g",
+   "start": 1.597,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "c": "y",
+   "start": 1.73,
+   "end": 1.757
+  },
+  {
+   "c": "o",
+   "start": 1.757,
+   "end": 1.783
+  },
+  {
+   "c": "u",
+   "start": 1.783,
+   "end": 1.81
+  },
+  {
+   "c": " ",
+   "start": 1.81,
+   "end": 1.89
+  },
+  {
+   "c": "l",
+   "start": 1.89,
+   "end": 1.95
+  },
+  {
+   "c": "o",
+   "start": 1.95,
+   "end": 2.01
+  },
+  {
+   "c": "s",
+   "start": 2.01,
+   "end": 2.07
+  },
+  {
+   "c": "e",
+   "start": 2.07,
+   "end": 2.13
+  },
+  {
+   "c": " ",
+   "start": 2.13,
+   "end": 2.21
+  },
+  {
+   "c": "i",
+   "start": 2.21,
+   "end": 2.37
+  },
+  {
+   "c": "t",
+   "start": 2.37,
+   "end": 2.53
+  },
+  {
+   "c": ".",
+   "start": 2.53,
+   "end": 2.61
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

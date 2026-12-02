@@ -1,0 +1,189 @@
+{
+ "id": "D1.03",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "debt",
+ "take": "debt.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[quick, caught, eager to please] Sixty, right, I'm working on it.",
+ "scene": {
+  "file": "audio/voice/source/debt.take1.wav",
+  "start": 4.315,
+  "end": 6.27
+ },
+ "seconds": 1.955,
+ "words": {
+  "start": 0.071,
+  "end": 1.965
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.057,
+   "end": 0.071
+  },
+  {
+   "c": "S",
+   "start": 0.071,
+   "end": 0.076
+  },
+  {
+   "c": "i",
+   "start": 0.076,
+   "end": 0.08
+  },
+  {
+   "c": "x",
+   "start": 0.08,
+   "end": 0.085
+  },
+  {
+   "c": "t",
+   "start": 0.085,
+   "end": 0.165
+  },
+  {
+   "c": "y",
+   "start": 0.165,
+   "end": 0.245
+  },
+  {
+   "c": ",",
+   "start": 0.245,
+   "end": 0.365
+  },
+  {
+   "c": " ",
+   "start": 0.365,
+   "end": 0.485
+  },
+  {
+   "c": "r",
+   "start": 0.485,
+   "end": 0.533
+  },
+  {
+   "c": "i",
+   "start": 0.533,
+   "end": 0.581
+  },
+  {
+   "c": "g",
+   "start": 0.581,
+   "end": 0.629
+  },
+  {
+   "c": "h",
+   "start": 0.629,
+   "end": 0.677
+  },
+  {
+   "c": "t",
+   "start": 0.677,
+   "end": 0.725
+  },
+  {
+   "c": ",",
+   "start": 0.725,
+   "end": 0.885
+  },
+  {
+   "c": " ",
+   "start": 0.885,
+   "end": 1.045
+  },
+  {
+   "c": "I",
+   "start": 1.045,
+   "end": 1.085
+  },
+  {
+   "c": "'",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": "m",
+   "start": 1.105,
+   "end": 1.125
+  },
+  {
+   "c": " ",
+   "start": 1.125,
+   "end": 1.205
+  },
+  {
+   "c": "w",
+   "start": 1.205,
+   "end": 1.239
+  },
+  {
+   "c": "o",
+   "start": 1.239,
+   "end": 1.274
+  },
+  {
+   "c": "r",
+   "start": 1.274,
+   "end": 1.308
+  },
+  {
+   "c": "k",
+   "start": 1.308,
+   "end": 1.342
+  },
+  {
+   "c": "i",
+   "start": 1.342,
+   "end": 1.376
+  },
+  {
+   "c": "n",
+   "start": 1.376,
+   "end": 1.411
+  },
+  {
+   "c": "g",
+   "start": 1.411,
+   "end": 1.445
+  },
+  {
+   "c": " ",
+   "start": 1.445,
+   "end": 1.525
+  },
+  {
+   "c": "o",
+   "start": 1.525,
+   "end": 1.565
+  },
+  {
+   "c": "n",
+   "start": 1.565,
+   "end": 1.605
+  },
+  {
+   "c": " ",
+   "start": 1.605,
+   "end": 1.765
+  },
+  {
+   "c": "i",
+   "start": 1.765,
+   "end": 1.845
+  },
+  {
+   "c": "t",
+   "start": 1.845,
+   "end": 1.925
+  },
+  {
+   "c": ".",
+   "start": 1.925,
+   "end": 1.965
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}
