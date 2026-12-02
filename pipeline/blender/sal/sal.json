@@ -1235,7 +1235,9 @@
     "axisOnTheLipLine": true,
     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
     "acrossFromMiddleM": 0.0241,
-    "acrossFromMiddleNote": "the cigar's middle line crosses the lips 24.1 mm from the middle of the face, where it lay on 2aa71f1 (MEASURED on a build of it: 24.07 mm). Read from the corner (inFromCornerM) it had come to 21.4 mm, and the clench pushed the middle of the lower lip down 3.7 to 6.4 mm (0.2 to 3.6 mm on 2aa71f1)"
+    "acrossFromMiddleNote": "the cigar's middle line crosses the lips 24.1 mm from the middle of the face, where it lay on 2aa71f1 (MEASURED on a build of it: 24.07 mm). Read from the corner (inFromCornerM) it had come to 21.4 mm, and the clench pushed the middle of the lower lip down 3.7 to 6.4 mm (0.2 to 3.6 mm on 2aa71f1)",
+    "rideFromNearestSkinPoints": 24,
+    "rideFromNearestSkinPointsNote": "the cigar's ride (node cigar, rideM, and its place in the stills) is the mean move of the 24 skin points nearest the cigar's own surface, read on each head by itself. Before, it was the mean of a ring of BOTH lips' points; since the axis was raised to the lip line that was half the lower lip's move, and at jawOpen 1 the film cigar ended 10.4 mm from the skin beside it (MEASURED by the face player's test; 2.3 mm on 2490b8d). The face player's test reads the same 24 points, so its number is now near 0 by the way the ride is made and no longer checks the ride from outside"
   },
   "presets": {
     "neutral": {
