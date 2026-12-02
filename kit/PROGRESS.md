@@ -51,13 +51,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 1, 2026, 10:44 PM MT
+- Tick: Dec 1, 2026, 10:56 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 1 h 35 min (open).
-- Last status: Dec 1, 2026, 10:28 PM MT, 17 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 1 h 47 min (open).
+- Last status: Dec 1, 2026, 10:56 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -374,6 +374,9 @@ none
 - Dec 1, 2026, 10:02 PM MT: `75095f7` to `main` (the emulator's numbers logged). Pushed at the first try.
 - Dec 1, 2026, 10:10 PM MT: `98bb8c0` (the `iwer` pin), the merge `cb7b0c3` (the helper's `agent/tools-emulator` at `de275ab`) and `f009888` (take, determinism, budget) to `main`. Pushed at the first try.
 - Dec 1, 2026, 10:27 PM MT: `d46c917` to `main` (the render budget; `build`, `gate`, `status`; the sound checks). Pushed at the first try.
+- Dec 1, 2026, 10:28 PM MT: `6ba0d27` to `main` (Status 4 logged). Pushed at the first try.
+- Dec 1, 2026, 10:47 PM MT: `6ab76ac` on `main`, the manager's (addendum 001). Fetched and merged by the lead at 10:49 PM MT.
+- Dec 1, 2026, 10:56 PM MT: the merge `8530c98` (the helper's `agent/pipeline-faces` at `4500f0b`) and `4e8c3b6` to `main` (addendum 001 applied, the stand-in scene put right, the `night` script). Pushed at the first try.
 
 ## Session log
 
