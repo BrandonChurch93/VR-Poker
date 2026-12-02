@@ -227,6 +227,38 @@ if F and F.get('actions'):
                 cell = lambda k: f"{p['handInHeadM'][k]:.4f}, {p['handInHeadPoints'][k]}, {len(p['handInHeadSteps'][k])}"
                 w(f"| `{p['name']}` | {cell('L')} | {cell('R')} | {p['steps']} |")
         w('')
+    if ps and 'touch' in ps[0]:
+        w("### One part in another, in depth (the lead's rulings of Dec 2, 2026, 11:00 and 11:12 AM MT)")
+        w('')
+        w("MEASURED at every step of every performance: the points of one hand in the other hand; the points of the shirt (its")
+        w("collar), the tie, the waistcoat and the jacket in the mesh `head` of the head's file; the points of the trunk's cloth")
+        w("(pocket square, lapels, jacket, waistcoat, tie, shirt) in a hand; the stand-in cards of his left hand in the trunk and")
+        w("across the cloth. A point is inside as in the measure above; the depth is its distance to the nearest face. Crossing")
+        w("faces are pairs of faces of the two parts that cut each other, counted also where no point is inside. The limit the lead")
+        w("set is 0.002 m of depth. This count is not part of the Counts line above.")
+        w(f"The measure tried on cases whose answer is known (the build stops if one fails): {json.dumps(a.get('touchTried', {}))}.")
+        keys = {}
+        for p in ps:
+            for k, t in p['touch'].items():
+                r = keys.setdefault(k, [0.0, 0, 0, 0, ''])
+                if t[0] > r[0]:
+                    r[0], r[4] = t[0], p['name']
+                r[1], r[2], r[3] = max(r[1], t[1]), max(r[2], t[2]), r[3] + int(t[0] > 0.002)
+        w('')
+        w('| What in what | Deepest (m) | Most points deeper than 0.002 m at one step | Most crossing face pairs at one step | Performances over 0.002 m | Deepest in |')
+        w('| --- | --- | --- | --- | --- | --- |')
+        for k, r in sorted(keys.items(), key=lambda kv: -kv[1][0]):
+            w(f"| {k} | {r[0]:.4f} | {r[1]} | {r[2]} | {r[3]} of {len(ps)} | {('`' + r[4] + '`') if r[4] else ''} |")
+        if not keys:
+            w('| nothing in anything | 0 | 0 | 0 | 0 | |')
+        w('')
+        w("The wrist (no number is ruled; the lead, 11:12 AM MT): the record keeps for every performance `wristBendDeg` (the most the")
+        w("hand bends off the forearm's line) and `forearmTurnDeg` (the least and the most turn of the hand round that line, from the build pose).")
+        wb = max(ps, key=lambda p: max(p['wristBendDeg'].values()))
+        wt = max(ps, key=lambda p: max(abs(x) for sd in 'LR' for x in p['forearmTurnDeg'][sd]))
+        w(f"MEASURED: the largest bend is {max(wb['wristBendDeg'].values()):.1f} degrees (`{wb['name']}`), the largest turn "
+          f"{max(abs(x) for sd in 'LR' for x in wt['forearmTurnDeg'][sd]):.1f} degrees (`{wt['name']}`).")
+        w('')
     w("### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)")
     w('')
     w("The ruling: a row whose own words ask a hand or a thing at his face keeps it; where the words do not ask it, the hand")

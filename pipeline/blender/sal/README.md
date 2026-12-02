@@ -205,3 +205,34 @@ depth is its distance to the nearest skin. The record of each performance carrie
 two points whose answer is known (one in the skull, one over the head). The head stands as the chest carries it,
 looking straight ahead: where he looks is aimed live by the game and is not in this measure. The cigar and the
 eyeballs are not in it. It is not a count of the Counts line.
+
+## One part in another, in depth; `apart` and `lift`; the wrist (added Dec 2, 2026, the fourth builder)
+
+One part in another (`actions.py`, `_measure_touch`). At every step of every performance the build counts the points of
+one hand that stand inside the other hand, and the points of the shirt that stand inside the head (the mesh `head` of
+the head file the build reads, looking straight ahead, mouth shut; the cigar and the eyeballs are not in it). A point
+counts when it is deeper than 0.002 m. Each row of the record carries `touch`: for `hand L in hand R`, `hand R in hand
+L` and `shirt in head` a list: the deepest point in metres, the most points deeper than 0.002 m at one step, the most
+crossing faces at one step, the step of the deepest, and the count of steps with either. Before
+anything is measured the build tries the measure on 6 cases with a known answer (`touchTried` in the record: a point
+in the palm, a point off the palm, a card laid through the pocket square, a card over it, a point behind a face of the
+pocket square, a point before it) and stops if one fails. `RESULTS.md` section 5, "One part in another, in depth".
+
+`apart` and `lift` (a pose of `actions.json`). `apart: 0.05` moves each wrist 0.05 m outward (the left to his left,
+the right to his right) after the pose is worked out; `lift: 0.05` raises the right wrist 0.05 m. They are the pose's
+own: a pose that names this one as its `base` does not take them. The trial command with `--poses --spread` prints,
+for each pose with a hand in a hand over 0.002 m, the smallest `apart` and the smallest `lift` that clears it
+(`grep "^SPREAD"`).
+
+A beat's fourth number. A beat is `[pose, steps of change, steps held]`. After the change the timeline adds one step
+that stands past the pose by `rules.overshootShare` of the way. A fourth number sets that share for the beat; 0 puts
+that step on the pose itself. The step count does not change.
+
+The wrist. Each row of the record carries `wristBendDeg` (the largest angle between the forearm and the hand, each
+hand) and `forearmTurnDeg` (the smallest and the largest turn of the hand about the forearm's own line, each hand). No
+limit is ruled and the build stops on neither.
+
+Draw flags (the trial command): `--side` draws each strip from his right side too; `--stripSize=448` sets the size of
+one picture of a strip; `answer_strips.py <out> <out>/strips [part of an id] --first=<number>` writes the strips with
+`KEY.md` and `CHECKS.md` (a worse number first). The cards he lays down: `cardsDown` and `cardsUp` in a row of the
+record (`step`, `seconds`, `node`, `pose`).

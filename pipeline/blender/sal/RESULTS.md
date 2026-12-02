@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 11:01 AM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 11:54 AM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -8,8 +8,8 @@ the sheets go to fresh reviewers.
 
 | Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| film | 15280 | 29700 | 10 | 8 | 51 | 3890320 | 126 |
-| rough | 5313 | 10068 | 10 | 8 | 51 | 3111452 | 126 |
+| film | 15280 | 29700 | 10 | 8 | 51 | 3910952 | 126 |
+| rough | 5313 | 10068 | 10 | 8 | 51 | 3132080 | 126 |
 
 All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).
 
@@ -39,7 +39,7 @@ All MEASURED. The two levels come from one recipe: `density` in `body.json` (fil
 | Eyes, seated | 1.302 | MEASURED, with `hipAboveSeatM` 0.023 (this file's own number; see section 4) |
 | Top of head, seated | 1.407 | MEASURED |
 | Lowest point, seated (soles) | 0.1739 | MEASURED: his soles hang this far above the floor on a seat 0.45 high (config `seat.seatHeightM`) |
-| Collar over the head's neck cut | 0.0234 | MEASURED on the head's file at build time |
+| Collar over the head's neck cut | 0.0114 | MEASURED on the head's file at build time |
 
 ## 3. The outline against P1
 
@@ -134,15 +134,15 @@ The hand row is not like for like (see its notes).
 
 MEASURED on the exported film file, read back: 126 animations, 5166 samplers, 0 not STEP,
 0 keys off the grid of 1/15 s (config `clock.puppetStepHz`), 0 channels on `neck` or `head`,
-longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
+longest 4.8 s, 2175 keys. Keys are written only where a pose changes.
 
 | Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) | A hand over his chin's line before his face, from the player's eye: left m, steps; right m, steps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `sal.action.idle-at-the-table.1` | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | 44 | 2.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0173 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.idle-at-the-table.2` | idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back | 68 | 4.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 45, 0.0707 | 0.0000, 0; 0.2044, 16 |
+| `sal.action.idle-at-the-table.2` | idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back | 68 | 4.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 40, 0.0720 | 0.0000, 0; 0.2253, 16 |
 | `sal.action.idle-at-the-table.3` | idle: shifts his weight and drums his fingers | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0172 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.look-at-his-cards.1` | lifts the fan and reads it | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 22, 0.0274 | 0.0131, 26; 0.0000, 0 |
-| `sal.action.look-at-his-cards.2` | cards flat on the table: cups them and lifts their edge | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 54, 0.0440 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.look-at-his-cards.2` | cards flat on the table: cups them and lifts their edge | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0243 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.look-at-his-cards.3` | leans back with the fan, a second glance | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0293 | 0.0230, 22; 0.0000, 0 |
 | `sal.action.push-a-bet.1` | takes a stack and pushes it over the line | 39 | 2.6 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0161 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.push-a-bet.2` | lifts the chips and tosses them in | 35 | 2.333 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0199 | 0.0000, 0; 0.0000, 0 |
@@ -154,19 +154,19 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.action.raise.2` | calls, holds, then pushes more | 55 | 3.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0276 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.raise.3` | tosses chips in, then a second handful | 48 | 3.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0199 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.fold.1` | flicks the fan onto the discards | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0417 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.fold.2` | lays the cards down and shoves them away | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 38, 0.0532 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.fold.3` | drops the cards and opens both palms | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 36, 0.0422 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.fold.2` | lays the cards down and shoves them away | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 36, 0.0535 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.fold.3` | drops the cards and opens both palms | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 32, 0.0387 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.ask-for-cards.1` | holds up two fingers | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0223 | 0.0000, 0; 0.0438, 15 |
 | `sal.action.ask-for-cards.2` | taps the table by his cards twice | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 38, 0.0561 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.ask-for-cards.3` | beckons with an open palm | 44 | 2.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0276 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.pull-in-the-pot.1` | both arms out, rakes it home | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 22, 0.0201 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.pull-in-the-pot.1` | both arms out, rakes it home | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0201 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.pull-in-the-pot.2` | one arm, two pulls | 43 | 2.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0310 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.pull-in-the-pot.3` | both arms, rakes it home and pats the pile | 44 | 2.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 22, 0.0201 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.sip.1` | lays his cards down, takes the glass and takes the cigar out, a sip, puts both back, takes his cards | 55 | 3.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 38, 0.0724 | 0.1935, 21; 0.1855, 14 |
-| `sal.action.sip.2` | cigar out, swirls the glass, then a long sip | 72 | 4.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 38, 0.0724 | 0.1887, 25; 0.1855, 13 |
-| `sal.action.sip.3` | cigar out, a quick sip | 41 | 2.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 37, 0.0724 | 0.1935, 10; 0.1855, 11 |
+| `sal.action.pull-in-the-pot.3` | both arms, rakes it home and pats the pile | 44 | 2.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0201 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.sip.1` | lays his cards down, takes the glass and takes the cigar out, a sip, puts both back, takes his cards | 55 | 3.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0713 | 0.1820, 20; 0.2061, 14 |
+| `sal.action.sip.2` | cigar out, swirls the glass, then a long sip | 72 | 4.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0713 | 0.1770, 25; 0.2061, 13 |
+| `sal.action.sip.3` | cigar out, a quick sip | 41 | 2.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0713 | 0.1820, 9; 0.2061, 11 |
 | `sal.action.lean-back.1` | leans back, hands at the table's edge | 42 | 2.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0160 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.lean-back.2` | leans back, hands on his belly | 49 | 3.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 22, 0.0190 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.lean-back.2` | leans back, hands on his belly | 49 | 3.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 20, 0.0187 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.lean-back.3` | leans back, his right hand at his lapel | 44 | 2.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0219 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.laugh.1` | throws himself back, shoulders bounce, slaps the table | 43 | 2.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 47, 0.0276 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.laugh.2` | doubles over the table, shoulders bounce, two slaps | 49 | 3.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0251 | 0.0000, 0; 0.0000, 0 |
@@ -177,32 +177,32 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.action.look-at-another-man.1` | turns his chest to the man on his left | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0306 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.look-at-another-man.2` | turns his chest to the man on his right | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0378 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.look-at-another-man.3` | leans on his right forearm towards the man on his right | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0393 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.deal.1` | Sal's deal: picks up the deck, one round of four cards (left man, player, right man, himself). The round is played five times for five cards each. | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 48, 0.0655 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.deal.2` | Sal's deal, slow: he lays each card down flat in front of each man, then squares the deck | 73 | 4.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 61, 0.0713 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.deal.1` | Sal's deal: picks up the deck, one round of four cards (left man, player, right man, himself). The round is played five times for five cards each. | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0733 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.deal.2` | Sal's deal, slow: he lays each card down flat in front of each man, then squares the deck | 73 | 4.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0740 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal.3` | Sal's deal, fast: the deck hand turns to each man and the card is flicked off the top | 57 | 3.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 61, 0.0723 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.shuffle.1` | overhand: the deck in his left hand, the right lifts packets off and drops them back, four times, then squares it | 60 | 4.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 61, 0.0714 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.shuffle.2` | riffle on the felt: two halves under his hands, thumbs lift and let go twice, then he pushes the halves together | 59 | 3.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0593 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.shuffle.3` | a riffle and a cut: he riffles once, lifts the top half out to his right, sets it down and puts the rest on it | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 62, 0.0499 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.deal-the-draw.1` | the draw, flicked: two cards to the man on his left, one to the player, then his own | 62 | 4.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 48, 0.0655 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.deal-the-draw.2` | the draw, laid down: one card to the player, two to the man on his right, then his own | 66 | 4.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 49, 0.0657 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.deal-the-draw.3` | the draw, off the deck hand: one card each to the left man, the player and the right man, then two of his own | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 58, 0.0643 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.shuffle.1` | overhand: the deck in his left hand, the right lifts packets off and drops them back, four times, then squares it | 60 | 4.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0729 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.shuffle.2` | riffle on the felt: two halves under his hands, thumbs lift and let go twice, then he pushes the halves together | 59 | 3.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 36, 0.0463 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.shuffle.3` | a riffle and a cut: he riffles once, lifts the top half out to his right, sets it down and puts the rest on it | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 36, 0.0404 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.deal-the-draw.1` | the draw, flicked: two cards to the man on his left, one to the player, then his own | 62 | 4.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0733 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.deal-the-draw.2` | the draw, laid down: one card to the player, two to the man on his right, then his own | 66 | 4.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0740 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.deal-the-draw.3` | the draw, off the deck hand: one card each to the left man, the player and the right man, then two of his own | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 54, 0.0723 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.1` | points at the felt in front of him and holds it | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0242 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.2` | raps the table twice with his knuckles and opens a palm to the table | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0259 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.3` | his finger goes round the table, from the man on his left to the man on his right | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 29, 0.0260 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.top-up-his-money.1` | his right hand goes into his jacket, comes out with the notes and lays them on his money | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0209 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.show-his-cards.1` | lifts the fan, turns its faces to the table and lays it down | 45 | 3.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 33, 0.0410 | 0.0131, 4; 0.0000, 0 |
-| `sal.action.swap-cards.1` | picks cards out of his fan with his right hand and lays them face down on the felt | 47 | 3.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0673 | 0.0131, 15; 0.0000, 0 |
+| `sal.action.show-his-cards.1` | lifts the fan, turns its faces to the table and lays it down | 45 | 3.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0374 | 0.0131, 4; 0.0000, 0 |
+| `sal.action.swap-cards.1` | picks cards out of his fan with his right hand and lays them face down on the felt | 47 | 3.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0439 | 0.0131, 4; 0.0000, 0 |
 | `sal.action.check.1` | raps the table twice with his knuckles | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0235 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.his-tell.1` | his tell (he puffs faster when he is bluffing): the body's share is the small rise of his shoulders with each of four quick puffs; the puff itself is the face's | 37 | 2.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0168 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.push-the-pot.1` | to the player: both hands come down at the pile's near edge (0.1675 m from the pot's middle, Sal's side) and press it away from him | 37 | 2.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 22, 0.0193 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.push-the-pot.2` | to the man on his left: his right hand stands at the pile's edge on the side away from that man and sweeps it to his left | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0408 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.push-the-pot.3` | to the man on his right: his left hand stands at the pile's edge on the side away from that man and sweeps it to his right | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0408 | 0.0000, 0; 0.0000, 0 |
-| `sal.act.A9.13.1` | laying them down: lifts the fan and lays it on the felt | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 37, 0.0419 | 0.0131, 4; 0.0000, 0 |
+| `sal.action.push-the-pot.1` | to the player: both hands come down at the pile's near edge (0.1675 m from the pot's middle, Sal's side) and press it away from him | 37 | 2.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0189 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.push-the-pot.2` | to the man on his left: his right hand stands at the pile's edge on the side away from that man and sweeps it to his left | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 21, 0.0391 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.push-the-pot.3` | to the man on his right: his left hand stands at the pile's edge on the side away from that man and sweeps it to his right | 38 | 2.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 21, 0.0391 | 0.0000, 0; 0.0000, 0 |
+| `sal.act.A9.13.1` | laying them down: lifts the fan and lays it on the felt | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0384 | 0.0131, 4; 0.0000, 0 |
 | `sal.act.A11.07.1` | he sits back, slow, and holds (the body's part only: which man called is the game's, and where he looks is aimed live) | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0159 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.B5.01.1` | he slides the extra back: his right hand, flat on the felt, slides a card away from him | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0298 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.C2.09.1` | while you pour: his right hand beckons twice, palm up, then goes flat, palm down, at his last word | 43 | 2.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0294 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.C6.02.1` | he sits up, his shoulders rise and his right hand opens palm up over the table, held (the row names no move of the body; this is the smallest that carries its how: defensive) | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0259 | 0.0000, 0; 0.0000, 0 |
-| `sal.act.C6.20.1` | studying the glass: his left hand lifts the glass and turns it, sets it down; his right hand stays on the table (the row asks no hand at his face) | 57 | 3.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 23, 0.0208 | 0.0000, 0; 0.0000, 0 |
+| `sal.act.C6.20.1` | studying the glass: his left hand lifts the glass and turns it, sets it down; his right hand stays on the table (the row asks no hand at his face) | 57 | 3.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 21, 0.0199 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.C8.02.1` | in the dark: he leans over the table and his right hand shoots out to the near edge of the pot and stays there (his hand does not reach over the pile, as in E5.04; the pile is not moved by it) | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0310 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.C8.04.1` | Donnie is frozen with a hand over the pot: his trunk turns to the man on his right and holds | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0378 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.C9.03.1` | he leans in | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0181 | 0.0000, 0; 0.0000, 0 |
@@ -215,7 +215,7 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.act.D2.34.1` | leaning in: a quick lean over the table, held long | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0181 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.D2.38.1` | laughing: over the table, shoulders bounce four times | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0251 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.E2.01.1` | he points at the line: his right forefinger out towards the bet line, two jabs | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0265 | 0.0000, 0; 0.0000, 0 |
-| `sal.act.E5.04.1` | he covers the pot with both arms: both arms out, the hands at the near side of the pot, held (his hands do not reach past the pile) | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0197 | 0.0000, 0; 0.0000, 0 |
+| `sal.act.E5.04.1` | he covers the pot with both arms: both arms out, the hands at the near side of the pot, held (his hands do not reach past the pile) | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0189 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.E8.06.1` | he puffs: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md; the row asks no hand at his face) | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0173 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.G3.04.1` | he catches it: his right hand goes up open in front of his chest, under his chin's line, closes and comes down in front of him | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0284 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.G3.14.1` | he turns the other way: his chest turns to his left, then to his right and holds (the head's own turn is the head builder's) | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0401 | 0.0000, 0; 0.0000, 0 |
@@ -223,7 +223,7 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.act.G4.22.1` | frosted white: he does not move (the frost and the cigar gone out are the skin's and the room's; a hold in the home pose) | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0152 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.G5.04.1` | wiping his eyes: the flat of his right hand goes across in front of his eyes and back | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 41, 0.0752 | 0.0000, 0; 0.2612, 17 |
 | `sal.act.G5.07.1` | a hand goes to the side of his head: his right hand goes up round the outside and stands flat beside his head, held | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0181 | 0.0000, 0; 0.0000, 0 |
-| `sal.act.G5.13.1` | both hands go up to it: both hands go up round the outside of his head and stand open at the two sides of its top | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 28, 0.0272 | 0.0000, 0; 0.0000, 0 |
+| `sal.act.G5.13.1` | both hands go up to it: both hands go up round the outside of his head and stand open at the two sides of its top | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 26, 0.0272 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.G5.15.1` | he tosses his hair back first: the body's share is a quick small lean back with the shoulders up; the toss of the head is the face player's | 21 | 1.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0197 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.H1.04.1` | he leans back out of reach, and holds | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0160 | 0.0000, 0; 0.0000, 0 |
 | `sal.act.H1.10.1` | dripping, he has not moved: a hold in the home pose | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0152 | 0.0000, 0; 0.0000, 0 |
@@ -242,14 +242,14 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.answer.use.firecrackers.single.sal.1` | a firecracker goes off at him: he jolts at once, shoulders high, both hands off the table; then he bends over the table to look where it went off (kit/13-SHOP.md, section 6: 'The man flinches at once') | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0247 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.use.extinguisher.blast.sal.1` | the blast reaches him: he turns away to his left at once, his right shoulder into it, hunched, his right arm up before his chest, and holds so while it lasts; he comes back slowly (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G4.22 that follows is a hold) | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 34, 0.0410 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.use.clippers.sides.sal.1` | a hand goes to the side of his head, round the outside (the act of line G5.07: the same move) | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0181 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.use.clippers.bald.sal.1` | the clippers on his bald top: he jerks down and to his right at once, shoulders up, then sits up with both palms open (kit/13-SHOP.md, section 6: 'The man flinches at once'; section 6: 'they buzz, slide off and leave no mark'; the line G5.08 that follows is 'baffled, loud') | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0240 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.use.clippers.newhair.sal.1` | the clippers cut a strip of his new hair: he ducks at once, then both hands go up over the hair, round the outside, and he stays bent over it (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G5.09 that follows is 'real anguish, pleading') | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 28, 0.0233 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.use.clippers.bald.sal.1` | the clippers on his bald top: he jerks down and to his right at once, shoulders up, then sits up with both palms open (kit/13-SHOP.md, section 6: 'The man flinches at once'; section 6: 'they buzz, slide off and leave no mark'; the line G5.08 that follows is 'baffled, loud') | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0242 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.use.clippers.newhair.sal.1` | the clippers cut a strip of his new hair: he ducks at once, then both hands go up over the hair, round the outside, and he stays bent over it (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G5.09 that follows is 'real anguish, pleading') | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 21, 0.0204 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.use.clippers.skin.sal.1` | the clippers slide off him: he pulls away to his right at once, his left shoulder up and his cards hand lifted between; then he turns to his left to look at them (kit/13-SHOP.md, section 6: 'The man flinches at once'; 'they buzz, slide off and leave no mark'). the engine names no hand and no side yet (engine_owner_five, Dec 2, 10:44 AM MT), so it is built from the player's seat: the player's right hand, which reaches Sal's own left | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0250 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.use.tonic.grow.sal.1` | both hands go up to the hair, round the outside (the act of line G5.13: the same move) | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 28, 0.0272 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.use.tonic.grow.sal.1` | both hands go up to the hair, round the outside (the act of line G5.13: the same move) | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 26, 0.0272 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.use.tonic.nothing.sal.1` | the tonic on his whole new hair: he hunches under the drops at once, then sits back with his right palm turned up to the player (kit/13-SHOP.md, section 5: 'nothing grows; the man still answers') | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0268 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.hands.slap.sal.1` | a slap on his cheek: his trunk goes with it at once, to his right; he holds there, then turns back to the player slowly and a little forward (kit/13-SHOP.md, section 6: 'The man flinches at once'; section 6: 'Light, more insult than injury'; the line H1.01 that follows is 'low, slow, very calm'). the engine names no hand and no side yet (engine_owner_five, Dec 2, 10:44 AM MT), so it is built from the player's seat: the player's right hand, which reaches Sal's own left | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0434 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.slap.sal.1` | a slap on his cheek, built for his own LEFT cheek (the player's right hand): his trunk goes with it at once, to his own right; he holds there, then turns back to the player slowly and a little forward (kit/13-SHOP.md, section 6: 'The man flinches at once'; section 6: 'Light, more insult than injury'; the line H1.01 that follows is 'low, slow, very calm'). the engine names no hand and no side yet (engine_owner_five, Dec 2, 10:44 AM MT), so it is built from the player's seat: the player's right hand, which reaches Sal's own left | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0434 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.fist.sal.1` | a fast fist: he leans back out of reach (the act of line H1.04: the same move; section 6: 'dodged or blocked') | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0160 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.hands.pat.sal.1` | a poke or a pat: he turns to the player and comes back (kit/13-SHOP.md, section 6: 'The gentlest; often only a look') | 22 | 1.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0163 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.pat.sal.1` | a poke or a pat: he looks to the player, then his right hand comes up off the table and waves it off, twice, and goes back (kit/13-SHOP.md, section 6: 'The gentlest; often only a look'; the line H1.07 that follows is 'gruff, waving it off') | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0451 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.drink.sal.1` | a drink in his face: he holds still (the act of line H1.10, 'dripping, he has not moved': a hold at home) | 19 | 1.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0152 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.hair.sal.1` | both hands shield the hair, round the outside (the act of line H1.15: the same move) | 31 | 2.067 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 28, 0.0293 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.head.sal.1` | a pat or a rub on his bald head: he sinks under the hand at once, then draws back and to his right, out from under it, slowly, and holds there (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C14.01 that follows is 'very quiet, very slow') | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0205 | 0.0000, 0; 0.0000, 0 |
@@ -257,12 +257,12 @@ longest 4.8 s, 2144 keys. Keys are written only where a pose changes.
 | `sal.answer.hands.cards.sal.1` | thrown cards hit him: he jerks back at once, his own cards pulled up to his chest and his right hand up open before it; then he leans in with the right palm turned up over the table (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C10.07 that follows is 'dry, loud') | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 33, 0.0304 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.cash.sal.1` | thrown money reaches him: a small flinch, then his right hand goes to his own money (kit/13-SHOP.md, section 6: 'Money the player throws at a man is the man's to keep') | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 30, 0.0216 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.throw.sal.1` | any other thrown thing reaches him: he turns his right shoulder back from it at once, his left shoulder up and his cards lifted; then he leans in and looks at the player (kit/13-SHOP.md, section 6: 'The man flinches at once') | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 34, 0.0376 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.hands.cutter.sal.1` | the cutter held to his finger or cigar: he pulls back (kit/13-SHOP.md, section 6: 'he pulls back or pushes it away') | 23 | 1.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0159 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.cutter.sal.1` | the cutter held to his finger or cigar: he pulls back at once, his right hand closed and drawn up to his chest; then that hand goes out flat and pushes it away (kit/13-SHOP.md, section 6: 'held to a man's finger, cigar or toothpick it stays open, and he pulls back or pushes it away') | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 32, 0.0416 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.grab.cigar.sal.1` | he pulls his head back, the cigar in his teeth (the act of line H1.16: the same move) | 24 | 1.6 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0159 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.hands.grab.glass.sal.1` | the player takes hold of his glass: his left hand closes on the glass and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | 31 | 2.067 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 23, 0.0208 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.hands.grab.cards.sal.1` | the player takes hold of his cards: he pulls back with his cards (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | 25 | 1.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0159 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.grab.glass.sal.1` | the player takes hold of his glass: his left hand closes on the glass and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | 31 | 2.067 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 21, 0.0199 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.grab.cards.sal.1` | the player takes hold of his cards: he pulls back at once, then turns to his own left with the cards drawn up against his chest, away from the player, and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | 27 | 1.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 19, 0.0271 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.grab.money.sal.1` | the player takes hold of his money: his right hand comes down on his own money and holds on (kit/13-SHOP.md, section 6: 'He holds on, pulls back or covers them') | 25 | 1.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0156 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.temper.sal.2.1` | he warns: he turns to the player, holds, and comes back (kit/13-SHOP.md, section 6: 'Then he warns') | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0163 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.temper.sal.2.1` | he warns: he leans in to the player slowly, shoulders set, raises one finger of his right hand over the table toward the player and marks the warning with it twice, holds, and sits back (kit/13-SHOP.md, section 6: 'Then he warns'; the line H2.01 that follows is 'low, even, a warning') | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0357 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.temper.sal.3.1` | STAND-IN (the lead, B108): he has taken his fine: the reach toward the player's money as far as he can from his chair, and the hand drawn back (the same move as the stand-in of H2.02) | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0310 | 0.0000, 0; 0.0000, 0 |
 
 Counts, MEASURED, of 126 performances: 0 with a layer fault; 0 with a point 0.002 m or deeper in the table stand-in; 0 with a reach that stops short; 0 where the rule that keeps the sleeves out of the trunk moved a wrist off the place the pose asks (most 0.0000 m); 0 with a hand point deeper than 0.002 m in the trunk; 0 with a lower-sleeve point deeper than 0.002 m in the trunk; 0 with a hand or sleeve point in a thigh.
@@ -283,14 +283,27 @@ inside when a line from it crosses the skin an odd number of times; two of three
 to the nearest skin). The head stands as the chest carries it, looking straight ahead: where he looks is aimed live by the
 game and is not in this measure. The cigar and the eyeballs are not in it. This count is not part of the Counts line above.
 The measure tried on two points whose answer is known: {"aPointInTheSkullIsInside": true, "aPointOverTheHeadIsOutside": true}.
-4 of 126 performances have a step with a hand point deeper than 0.002 m inside his head:
+0 of 126 performances have a step with a hand point deeper than 0.002 m inside his head.
 
-| Performance | Left hand: deepest (m), most points at one step, steps | Right hand: deepest (m), most points at one step, steps | Of steps |
-| --- | --- | --- | --- |
-| `sal.action.idle-at-the-table.2` | 0.0000, 0, 0 | 0.0148, 32, 14 | 68 |
-| `sal.action.sip.1` | 0.0152, 46, 19 | 0.0192, 66, 12 | 55 |
-| `sal.action.sip.2` | 0.0152, 46, 23 | 0.0192, 66, 11 | 72 |
-| `sal.action.sip.3` | 0.0152, 46, 8 | 0.0192, 66, 9 | 41 |
+### One part in another, in depth (the lead's rulings of Dec 2, 2026, 11:00 and 11:12 AM MT)
+
+MEASURED at every step of every performance: the points of one hand in the other hand; the points of the shirt (its
+collar), the tie, the waistcoat and the jacket in the mesh `head` of the head's file; the points of the trunk's cloth
+(pocket square, lapels, jacket, waistcoat, tie, shirt) in a hand; the stand-in cards of his left hand in the trunk and
+across the cloth. A point is inside as in the measure above; the depth is its distance to the nearest face. Crossing
+faces are pairs of faces of the two parts that cut each other, counted also where no point is inside. The limit the lead
+set is 0.002 m of depth. This count is not part of the Counts line above.
+The measure tried on cases whose answer is known (the build stops if one fails): {"aPointInThePalmIsInsideTheHand": true, "aPointOffThePalmIsOutside": true, "aCardLaidThroughThePocketSquareCrossesIt": true, "aCardOverThePocketSquareDoesNot": true, "aPointBehindAFaceOfThePocketSquareCounts": true, "aPointBeforeThatFaceDoesNot": true}.
+
+| What in what | Deepest (m) | Most points deeper than 0.002 m at one step | Most crossing face pairs at one step | Performances over 0.002 m | Deepest in |
+| --- | --- | --- | --- | --- | --- |
+| hand R in hand L | 0.0008 | 0 | 0 | 0 of 126 | `sal.action.shuffle.1` |
+| hand L in hand R | 0.0006 | 0 | 16 | 0 of 126 | `sal.action.shuffle.1` |
+| shirt in head | 0.0000 | 0 | 93 | 0 of 126 |  |
+
+The wrist (no number is ruled; the lead, 11:12 AM MT): the record keeps for every performance `wristBendDeg` (the most the
+hand bends off the forearm's line) and `forearmTurnDeg` (the least and the most turn of the hand round that line, from the build pose).
+MEASURED: the largest bend is 81.8 degrees (`sal.action.deal.1`), the largest turn 172.0 degrees (`sal.answer.use.ball.head.sal.1`).
 
 ### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)
 
@@ -302,7 +315,7 @@ are read from `script/lines.json` by this script, word for word. Before: MEASURE
 | Row | Its own words | Do the words ask a hand at his face | Before: left m, steps; right m, steps | Now | What was done |
 | --- | --- | --- | --- | --- | --- |
 | `sal.action.idle-at-the-table.1` | "idle: a puff on the cigar" (`what` in actions.json; the row in parts/PARTS.json says "Sal: idle at the table"; kit/14-FACES.md: "each man's idle business (Sal with his cigar and ashtray" and "puffs are a face and chest action") | No | 0.0000, 0; 0.2044, 26 (of 44) | 0.0000, 0; 0.0000, 0 (of 44 steps) | the chest and shoulders rise and fall, both hands at home; same 44 steps |
-| `sal.action.idle-at-the-table.2` | "idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back" (`what` in actions.json; the row in parts/PARTS.json says "Sal: idle at the table"; kit/14-FACES.md: "each man's idle business (Sal with his cigar and ashtray" and "puffs are a face and chest action") | Yes: "takes the cigar out", "puts it back" | 0.0000, 0; 0.2044, 16 (of 68) | 0.0000, 0; 0.2044, 16 (of 68 steps) | kept as it was |
+| `sal.action.idle-at-the-table.2` | "idle: takes the cigar out, leans across, taps the ash twice towards the ashtray, puts it back" (`what` in actions.json; the row in parts/PARTS.json says "Sal: idle at the table"; kit/14-FACES.md: "each man's idle business (Sal with his cigar and ashtray" and "puffs are a face and chest action") | Yes: "takes the cigar out", "puts it back" | 0.0000, 0; 0.2044, 16 (of 68) | 0.0000, 0; 0.2253, 16 (of 68 steps) | kept as it was |
 | `sal.act.G5.04.1` | when "You cut Donnie's mullet"; text "Kid, you're gonna want a hat."; act "wiping his eyes"; how "still laughing, short of breath"; to "Donnie" | Yes: "wiping his eyes" | 0.0000, 0; 0.2612, 17 (of 30) | 0.0000, 0; 0.2612, 17 (of 30 steps) | kept as it was |
 | `sal.act.G5.07.1` | when "You cut the grey at the sides of Sal's head"; text "That's all I had! That was the whole collection!"; act "a hand goes to the side of his head"; how "outraged, voice climbing"; to "you" | No: "the side of his head" | 0.0000, 0; 0.2603, 12 (of 26) | 0.0000, 0; 0.0000, 0 (of 26 steps) | the hand goes up round the outside (pose act_head_side_out) and stands 0.03 m farther out; same 26 steps; the trunk rule moves no wrist now (was 0.0662 m) |
 | `sal.act.G5.13.1` | when "The tonic grows hair on Sal's head"; text "What is that? What's... is that hair? That's hair!"; act "both hands go up to it"; how "a whisper, then a shout"; to "himself" | No: "up to it" is the hair on the top of his head | 0.2608, 3; 0.2608, 3 (of 32) | 0.0000, 0; 0.0000, 0 (of 32 steps) | the hands go up and come down round the outside (pose act_hands_out); same 32 steps; the trunk rule moves no wrist now (was 0.0191 m) |
@@ -562,7 +575,7 @@ The pot does not move for his reach; the lead rules.
 | (a) `sal_head_mount` under the bone `head`, at the head file's origin, with the head file's axes | under `head`, at [-0.0, 1.302, 0.125] in the file at rest; its axes differ from the file's (+x his left, +y up, +z the way he faces) by at most 0.0. The body is built round the head file's origin: the head's top, cut and collar are measured from it | MEASURED |
 | (b) `sal_hold_L` under the hand | under `hand_L`, at [0.3106, 0.4947, 0.0495] at rest | MEASURED |
 | (b) `sal_hold_R` under the hand | under `hand_R`, at [-0.3106, 0.4947, 0.0495] at rest | MEASURED |
-| (b) which point of a held thing sits at the hold node | the middle of the grip: 0.07 m from the wrist along the fingers, 0.03 m off the palm (`actions.json` `rules.holdPointM`). For the cigar, at the frame the fingers close (pose `puff_reach`), the node stands 0.0649 m from its mouth end and 0.0412 m from its middle; both places are read from the head file at build time (MEASURED on the head file at build time). So the cigar must keep its place and turn when the hand takes it (the contract's first way); with `atTheHold` its mouth end would jump 0.0649 m | MEASURED |
+| (b) which point of a held thing sits at the hold node | the middle of the grip: 0.07 m from the wrist along the fingers, 0.03 m off the palm (`actions.json` `rules.holdPointM`). For the cigar, at the frame the fingers close (pose `puff_reach`), the node stands 0.0741 m from its mouth end and 0.049 m from its middle; both places are read from the head file at build time (MEASURED on the head file at build time). So the cigar must keep its place and turn when the hand takes it (the contract's first way); with `atTheHold` its mouth end would jump 0.0741 m | MEASURED |
 | (c) the action writes `neck` and `head` every drawn frame | it cannot: the file has 0 channels on `neck` or `head` (kit/14-FACES.md section 9 and the lead's word of 7:28); `applyBody` keeps the pose it is given | MEASURED |
 
 ## 6. The checks of kit/14-FACES.md, section 9, that are about the body
@@ -592,7 +605,7 @@ Measure 2, through: in every pose, a watched inner point counts when no face of 
 | sal_body under sal_shirt | 67 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_body under sal_jacket | 40 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_shirt under sal_waistcoat | 260 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_jacket | 344 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_jacket | 330 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_waistcoat under sal_jacket | 542 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_tie under sal_waistcoat | 9 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_trousers under sal_waistcoat | 84 | 0.0000, 0, none | 0.0000, 0, none,  |
@@ -613,7 +626,7 @@ The line of 0.002 m is this file's own (the same as the table's); the kit gives 
 | --- | --- | --- | --- | --- |
 | the clay hands and the ring | 1580 | 0.0001, 0, sal.answer.hands.grab.glass.sal.1 | 0.0000, 0, none | 0.0000 |
 | the cuffs and the sleeves below the elbow | 1052 | 0.0000, 0, none | 0.0000, 0, none | 0.0000 |
-| the sleeves above the elbow (deeper than at rest) | 564 | 0.0752, 62, sal.act.G5.04.1 | 0.0000, 0, none | 0.0666 |
+| the sleeves above the elbow (deeper than at rest) | 564 | 0.0752, 61, sal.act.G5.04.1 | 0.0000, 0, none | 0.0666 |
 
 The sleeves are set into the trunk at rest by the build (the last column): his arms hang against his sides and the
 sleeve passes into the jacket there. So the lower-sleeve number is not zero even before he moves.
@@ -653,5 +666,5 @@ other two men, the table and the room share it.
 
 ## 8. The same input gives the same file
 
-MEASURED: the film file built twice from the same text: sha256 `d908c2097466c36aaef53da2323483f61bfd8f01340260da02103af782db7255` and `d908c2097466c36aaef53da2323483f61bfd8f01340260da02103af782db7255`: the same.
+MEASURED: the film file built twice from the same text: sha256 `36ddc6814cc4cd3ca0613f43ab53b3a0693ce77eb3ca3eef8de46957dc159c81` and `36ddc6814cc4cd3ca0613f43ab53b3a0693ce77eb3ca3eef8de46957dc159c81`: the same.
 

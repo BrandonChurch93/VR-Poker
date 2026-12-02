@@ -128,6 +128,10 @@ def pose_vec(name):
         o = 7 + 27 * k
         v[o:o + 3], v[o + 3:o + 6], v[o + 6:o + 9], v[o + 9:o + 12] = at, d, pn, _unit(h['elbow'])
         v[o + 12:o + 27] = _curls(h['grip'])
+    ap = float(S['A']['poses'][name].get('apart', 0.0))      # each wrist this far outward from the place the pose names (so that no hand stands in the other)
+    v[7] += ap
+    v[34] -= ap
+    v[36] += float(S['A']['poses'][name].get('lift', 0.0))  # the right wrist this far up (the hand that works over the hand that holds)
     S['vec'][name] = v
     return v
 
@@ -283,7 +287,7 @@ def solve(v):
     R = S['A']['rules']
     rest, loc = S['rest'], S['loc']
     Q, M = _spine(*(math.radians(x) for x in v[0:3]), v[HIPS])
-    info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0], 'legs': Q.pop('@legs', {'how': 'as built', 'feetOffFloorM': 0.0, 'kneeOffSeatM': 0.0, 'kneeY': None})}
+    info = {'short': [0.0, 0.0], 'wrist': [None, None], 'moved': [0.0, 0.0], 'bend': [0.0, 0.0], 'turn': [0.0, 0.0], 'legs': Q.pop('@legs', {'how': 'as built', 'feetOffFloorM': 0.0, 'kneeOffSeatM': 0.0, 'kneeY': None})}
     for k, sd in enumerate(('_L', '_R')):
         sg = 1 if k == 0 else -1
         o = 7 + 27 * k
@@ -397,6 +401,8 @@ def solve(v):
         rel = (Rf.inverted() @ Rh).to_quaternion()
         tw = 2 * math.atan2(rel.y, rel.w)
         tw = (tw + math.pi) % (2 * math.pi) - math.pi
+        info['turn'][k] = math.degrees(tw)
+        info['bend'][k] = math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(_unit(W - E), d))))))
         Rf = Rf @ Quaternion((0, 1, 0), tw * R['forearmTwistShare']).to_matrix()
         Mf = _with_rot(F0, Rf)
         Q['forearm' + sd] = (F0.to_3x3().normalized().inverted() @ Rf).to_quaternion()
@@ -862,6 +868,238 @@ def _measure_head(v, ev):
     return out
 
 
+# ---------------------------------------------------------------- one part standing in another (the lead, Dec 2, 2026, 11:00 AM MT)
+TOUCH_CLOTH = ('sal_jacket', 'sal_shirt', 'sal_waistcoat', 'sal_tie', 'sal_pocket_square', 'sal_buttons')
+ARM_GROUPS = ('hand', 'thumb', 'index', 'middle', 'ring', 'little', 'forearm', 'upper')
+UP3 = (Vector((0.0, 0.0, 1.0)), Vector((0.31, 0.17, 0.93)).normalized(), Vector((-0.23, -0.29, 0.93)).normalized())
+
+
+def _inside(bvh, p, dirs):
+    """Is the point inside the mesh: a line from the point crosses the skin an odd number of times; two of three lines decide."""
+    votes = 0
+    for d in dirs:
+        n, o = 0, Vector(p)
+        for _ in range(40):
+            hit = bvh.ray_cast(o, d)
+            if hit[0] is None:
+                break
+            n += 1
+            o = hit[0] + d * 1e-5
+        votes += n % 2
+    return votes >= 2
+
+
+def _tris(ob):
+    ob.data.calc_loop_triangles()
+    return np.array([tuple(t.vertices) for t in ob.data.loop_triangles], int).reshape(-1, 3)
+
+
+def _sub_tree(co, tris):
+    """A search tree of some triangles of a mesh, from the points of this step."""
+    if not len(tris):
+        return None
+    uniq, inv = np.unique(tris, return_inverse=True)
+    return BVHTree.FromPolygons(co[uniq].tolist(), inv.reshape(-1, 3).tolist())
+
+
+def _touch_setup(G):
+    """For the checks 'does one part of him stand in another' that the layer checks and the trunk solid do not see:
+    a hand in the other hand; the collar, the tie, the waistcoat or the jacket in his head (the chin and the jaw);
+    the cloth of the trunk (lapel, pocket square, tie, waistcoat, shirt front, buttons) in a hand; the cards his left
+    hand holds in the trunk or across that cloth. Two numbers each: points of the one inside the solid of the other
+    (deepest, and how many deeper than 0.002 m), and faces of the one that cross faces of the other."""
+    S['touch'] = None
+    if S.get('face') is None:
+        return
+    OB = G['OBJS']
+    T = {'hand': {}, 'cloth': {}, 'all': {}}
+    bt = _tris(OB['sal_body'])
+    for sd in 'LR':
+        hv = S['face']['pick']['sal_body'][sd]
+        isin = np.zeros(len(OB['sal_body'].data.vertices), bool)
+        isin[hv] = True
+        tr = bt[isin[bt].all(1)]
+        remap = -np.ones(len(isin), int)
+        remap[hv] = np.arange(len(hv))
+        T['hand'][sd] = (hv, remap[tr].tolist())
+    for name in TOUCH_CLOTH:
+        if name not in OB:
+            continue
+        ob = OB[name]
+        gn = [g.name for g in ob.vertex_groups]
+        arm = np.array([bool(v.groups) and gn[max(v.groups, key=lambda g: g.weight).group].split('_')[0] in ARM_GROUPS for v in ob.data.vertices])
+        tr = _tris(ob)
+        T['all'][name] = tr
+        T['cloth'][name] = (np.where(~arm)[0], tr[(~arm)[tr].all(1)])
+    # the stand-in cards of the stills, as the left hand's hold point carries them (body.json stills.cards): corners and a grid of points
+    hold = [o for o in bpy.data.objects if o.name == 'sal_hold_L']
+    T['cards'] = None
+    if hold:
+        Q, _ = solve(pose_vec('home'))
+        apply(G, Q)
+        C = G['B']['stills']['cards']
+        h = hold[0].matrix_world.translation
+        inv = hold[0].matrix_world.inverted()
+        quads, grid = [], []
+        for i, deg in enumerate(C['fanDeg']):
+            a = math.radians(deg)
+            piv = Vector((h.x + C['pivot'][0], h.y + C['pivot'][1] - 0.002 * i, h.z + C['pivot'][2]))
+            up = Vector((math.sin(a), 0, math.cos(a)))
+            ac = Vector((math.cos(a), 0, -math.sin(a)))
+            c = piv + up * (C['sizeM'][1] / 2)
+            quads.append([inv @ (c + ac * sx * C['sizeM'][0] / 2 + up * sz * C['sizeM'][1] / 2) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+            for u in np.linspace(-0.5, 0.5, 9):
+                for w in np.linspace(-0.5, 0.5, 12):
+                    grid.append(inv @ (c + ac * u * C['sizeM'][0] + up * w * C['sizeM'][1]))
+        T['cards'] = {'hold': hold[0], 'quads': quads, 'grid': grid, 'homeCurl': np.asarray(pose_vec('home'))[19:34].copy()}
+        # the measure tried on cases whose answer is known, in the home pose
+        ev = _eval(G)
+        hv, tr = T['hand']['L']
+        co = ev['sal_body'][0][hv]
+        tree = BVHTree.FromPolygons(co.tolist(), tr)
+        hm = G['ARMO'].pose.bones['hand_L'].matrix
+        dirs = (Vector(hm.col[2][:3]), -Vector(hm.col[2][:3]), Vector(hm.col[0][:3]))
+        sq = ev['sal_pocket_square'][0]
+        c = sq.mean(0)
+        flat = lambda z: BVHTree.FromPolygons([(c[0] - 0.05, c[1] - 0.05, z), (c[0] + 0.05, c[1] - 0.05, z), (c[0] + 0.05, c[1] + 0.05, z), (c[0] - 0.05, c[1] + 0.05, z)], [(0, 1, 2, 3)])
+        sqt = _sub_tree(sq, T['all']['sal_pocket_square'])
+        fc = sq[T['all']['sal_pocket_square'][0]].mean(0)                      # the middle of one face of the pocket square
+        T['tried'] = {'aPointInThePalmIsInsideTheHand': bool(_inside(tree, hm @ Vector((0.0, 0.06, 0.0)), dirs)),
+                      'aPointOffThePalmIsOutside': not _inside(tree, hm @ Vector((0.0, 0.06, 0.1)), dirs),
+                      'aCardLaidThroughThePocketSquareCrossesIt': len(flat(float(c[2])).overlap(sqt)) > 0,
+                      'aCardOverThePocketSquareDoesNot': len(flat(float(c[2]) + 0.2).overlap(sqt)) == 0,
+                      'aPointBehindAFaceOfThePocketSquareCounts': _near_behind(sqt, [fc - 0.001 * np.array(sqt.find_nearest(Vector(fc))[1])])[0] > 0.0005,
+                      'aPointBeforeThatFaceDoesNot': _near_behind(sqt, [fc + 0.001 * np.array(sqt.find_nearest(Vector(fc))[1])])[0] == 0.0}
+        _rest_pose(G)
+        if not all(T['tried'].values()):
+            raise SystemExit(f"STOP: the measure of one part in another fails on a case whose answer is known: {T['tried']}")
+    S['touch'] = T
+
+
+def _near_behind(tree, pts):
+    """For points near a cloth: how far the deepest stands behind the cloth's face nearest to it (the face's own outward
+    side decides; only points that lie along that face's normal count, so that a point past the cloth's edge does not)."""
+    worst, n = 0.0, 0
+    for p in pts:
+        loc, nor, _i, dist = tree.find_nearest(Vector(p), 0.03)
+        if loc is None or dist < 1e-9:
+            continue
+        along = (Vector(p) - loc).dot(nor)
+        if along < 0 and -along > 0.9 * dist:
+            worst = max(worst, dist)
+            n += int(dist > 0.002)
+    return worst, n
+
+
+def _measure_touch(G, v, ev):
+    T = S.get('touch')
+    out = {}
+    if not T:
+        return out
+    pb = G['ARMO'].pose.bones
+    hands = {}
+    for sd in 'LR':
+        hv, tr = T['hand'][sd]
+        co = ev['sal_body'][0][hv]
+        m = np.array(pb['hand_' + sd].matrix.to_3x3())
+        hands[sd] = {'co': co, 'tr': tr, 'lo': co.min(0) - 0.003, 'hi': co.max(0) + 0.003, 'tree': None,
+                     'dirs': (Vector(m[:, 2]), -Vector(m[:, 2]), Vector(m[:, 0]))}
+
+    def tree_of(sd):
+        h = hands[sd]
+        if h['tree'] is None:
+            h['tree'] = BVHTree.FromPolygons(h['co'].tolist(), h['tr'])
+        return h['tree']
+
+    def points_in(pts, tree, dirs):
+        deep, n = 0.0, 0
+        for p in pts:
+            if _inside(tree, p, dirs):
+                d = float(tree.find_nearest(Vector(p))[3])
+                deep, n = max(deep, d), n + int(d > 0.002)
+        return deep, n
+
+    # 1. a hand in the other hand
+    L, R = hands['L'], hands['R']
+    if np.all(L['lo'] < R['hi']) and np.all(R['lo'] < L['hi']):
+        for a, b in (('L', 'R'), ('R', 'L')):
+            A, Bh = hands[a], hands[b]
+            pts = A['co'][np.all((A['co'] > Bh['lo']) & (A['co'] < Bh['hi']), axis=1)]
+            if len(pts):
+                d, n = points_in(pts, tree_of(b), Bh['dirs'])
+                out[f'hand {a} in hand {b}'] = [d, n, 0]
+        cross = len(tree_of('L').overlap(tree_of('R')))
+        if cross:
+            out.setdefault('hand L in hand R', [0.0, 0, 0])[2] = cross
+    # 2. the cloth of the trunk in a hand
+    for sd in 'LR':
+        h = hands[sd]
+        for name, (tv, tr) in T['cloth'].items():
+            co = ev[name][0]
+            inb = np.zeros(len(co), bool)
+            inb[tv] = np.all((co[tv] > h['lo']) & (co[tv] < h['hi']), axis=1)
+            if not inb.any():
+                continue
+            d, n = points_in(co[inb], tree_of(sd), h['dirs'])
+            ct = _sub_tree(co, tr[inb[tr].any(1)])
+            cross = len(tree_of(sd).overlap(ct)) if ct else 0
+            if d > 0 or cross:
+                out[f'{name[4:]} in hand {sd}'] = [d, n, cross]
+    # 3. the collar, the tie, the waistcoat, the jacket in his head
+    H = S.get('headIn')
+    if H:
+        _, M = _spine(math.radians(v[0]), math.radians(v[1]), math.radians(v[2]), v[HIPS])
+        Tm = np.array((M['chest'] @ S['rest']['chest'].inverted()).inverted())
+        for name in ('sal_shirt', 'sal_tie', 'sal_waistcoat', 'sal_jacket'):
+            q = ev[name][0] @ Tm[:3, :3].T + Tm[:3, 3]
+            inb = np.all((q > H['lo']) & (q < H['hi']), axis=1)
+            if not inb.any():
+                continue
+            deep, n, z = 0.0, 0, 0.0
+            for pt in q[inb]:
+                if _in_head(H['bvh'], pt):
+                    d = float(H['bvh'].find_nearest(Vector(pt))[3])
+                    if d > deep:
+                        deep, z = d, float(pt[2] - S['face']['chin'][2])
+                        S['touchAt'] = [round(float(c), 4) for c in (pt - S['face']['chin'])]
+                    n += int(d > 0.002)
+            tr = T['all'][name]
+            ct = _sub_tree(q, tr[inb[tr].any(1)])
+            pairs = H['bvh'].overlap(ct) if ct else []
+            cross = len(pairs)
+            if cross:
+                sub = tr[inb[tr].any(1)]
+                mid = q[sub[sorted({j for _, j in pairs})]].mean(1) - S['face']['chin']    # the crossing faces of the cloth, from the chin's lowest point
+                S.setdefault('crossAt', {})[name[4:]] = [[round(float(c), 4) for c in mid.min(0)], [round(float(c), 4) for c in mid.max(0)]]
+            if deep > 0 or cross:
+                out[f'{name[4:]} in head'] = [deep, n, cross, round(z, 4)]
+    # 4. the cards his left hand holds: in the trunk, and across the cloth
+    Cd = T['cards']
+    if Cd and np.allclose(np.asarray(v)[19:34], Cd['homeCurl']):
+        mw = Cd['hold'].matrix_world
+        grid = np.array([mw @ p for p in Cd['grid']])
+        trunk = _solid_depth(G, grid)[0]
+        if trunk.max() > 0:
+            out['cards in trunk'] = [float(trunk.max()), int((trunk > 0.002).sum()), 0]
+        quads = [[mw @ p for p in qd] for qd in Cd['quads']]
+        flat = [p for qd in quads for p in qd]
+        ctree = BVHTree.FromPolygons(flat, [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(len(quads))])
+        a = np.array(flat)
+        lo, hi = a.min(0) - 0.004, a.max(0) + 0.004
+        for name, (tv, tr) in T['cloth'].items():
+            co = ev[name][0]
+            inb = np.zeros(len(co), bool)
+            inb[tv] = np.all((co[tv] > lo) & (co[tv] < hi), axis=1)
+            if not inb.any():
+                continue
+            ct = _sub_tree(co, tr[inb[tr].any(1)])
+            cross = len(ctree.overlap(ct)) if ct else 0
+            if cross:
+                d, n = _near_behind(ct, grid)
+                out[f'cards across {name[4:]}'] = [d, n, cross]
+    return out
+
+
 def run(G):
     A = json.load(open(G['OPT']['actions'] if os.path.isabs(G['OPT']['actions']) else os.path.join(G['ROOT'], G['OPT']['actions'])))
     S.update(A=A, vec={}, G=G)
@@ -884,6 +1122,7 @@ def run(G):
     _arm_rings_setup(G)
     _face_setup(G)
     _head_setup(G)
+    _touch_setup(G)
     arm = G['ARMO']
     if G['OPT'].get('poses'):
         # a tool for the one who writes poses:  --poses  prints the checks of every pose on its own, held
@@ -903,7 +1142,32 @@ def run(G):
                                                                                         'none' if info['legs']['kneeY'] is None else '%.3f' % info['legs']['kneeY']),
                   '| trunk over the table: points %d, lowest %.4f over the top' % _over_table(ev),
                   '| before his face L %.4f R %.4f' % tuple(_measure_face(pose_vec(name), ev)[sd][1] for sd in ('L', 'R')),
+                  '| in head L %.4f R %.4f' % tuple(_measure_head(pose_vec(name), ev)[sd][0] for sd in ('L', 'R')),
+                  '| wrist bend L %.0f R %.0f, turn L %.0f R %.0f' % (info['bend'][0], info['bend'][1], info['turn'][0], info['turn'][1]),
+                  '| touch ' + json.dumps({k: [round(x, 4) for x in t] for k, t in _measure_touch(G, pose_vec(name), ev).items() if t[0] > 0 or t[2] > 0}) + ' at ' + str(S.get('touchAt')) + ' crossing faces from, to (x, y, z from the chin) ' + str(S.get('crossAt')),
                   '| table by part ' + ' '.join('%s %.4f' % (k[4:], d) for k, (d, n) in m['table'].items() if d > 0.0005))
+            if G['OPT'].get('spread'):
+                # a tool for the one who writes poses:  --poses --spread  for every pose with a hand in the other hand, how far
+                # each wrist must go outward (in steps of 0.004 m) until no point and no face of one hand stands in the other
+                hin = lambda t: max(t.get('hand L in hand R', [0, 0, 0])[0], t.get('hand R in hand L', [0, 0, 0])[0]) > 0.002
+                if hin(_measure_touch(G, pose_vec(name), ev)):
+                    need = {}
+                    for mode in ('apart', 'lift'):
+                        for kk in range(1, 26):
+                            v2 = pose_vec(name).copy()
+                            if mode == 'apart':
+                                v2[7] += 0.004 * kk
+                                v2[34] -= 0.004 * kk
+                            else:
+                                v2[36] += 0.004 * kk
+                            Q2, info2 = solve(v2)
+                            apply(G, Q2)
+                            if not hin(_measure_touch(G, v2, _eval(G))):
+                                need[mode] = '%.3f (short %.4f %.4f moved %.4f %.4f)' % (0.004 * kk + float(A['poses'][name].get(mode, 0.0)), *info2['short'], *info2['moved'])
+                                break
+                        else:
+                            need[mode] = 'not within 0.1'
+                    print('SPREAD', name, 'apart', need['apart'], '| lift', need['lift'])
         _rest_pose(G)
     perfs, count = [], {}
     worst_layers, worst_table = {}, {}
@@ -928,6 +1192,9 @@ def run(G):
         rec['handInHeadM'] = {'L': 0.0, 'R': 0.0}                # the deepest point of each hand inside the mesh of his head
         rec['handInHeadPoints'] = {'L': 0, 'R': 0}               # the most points of the hand deeper than 0.002 m in it at one step
         rec['handInHeadSteps'] = {'L': [], 'R': []}              # the steps at which a point of the hand stands deeper than that
+        rec['touch'] = {}                                        # one part in another: [deepest m, most points deeper than 0.002 m at one step, most crossing faces at one step, the step of the deepest, steps with either]
+        rec['wristBendDeg'] = {'L': 0.0, 'R': 0.0}               # the most the hand bends off the forearm's line
+        rec['forearmTurnDeg'] = {'L': [0.0, 0.0], 'R': [0.0, 0.0]}   # the least and the most turn of the hand round the forearm's line, from the build pose
         deep_up = 0.0
         for istep, (v, held) in enumerate(steps):
             key = v.tobytes()
@@ -942,6 +1209,7 @@ def run(G):
                 m['solid'] = _measure_solid(G, ev)
                 m['face'] = _measure_face(v, ev)
                 m['head'] = _measure_head(v, ev)
+                m['touch'] = _measure_touch(G, v, ev)
                 cachew[key] = dict(S['where'])
                 cache[key] = (Q, info, m)
             Q, info, m = cache[key]
@@ -994,6 +1262,17 @@ def run(G):
                 rec['handInHeadPoints'][sd] = max(rec['handInHeadPoints'][sd], nh)
                 if nh:
                     rec['handInHeadSteps'][sd].append(istep)
+            for k, t in m['touch'].items():
+                w = rec['touch'].setdefault(k, [0.0, 0, 0, istep, 0] + ([0.0] if len(t) > 3 else []))
+                if t[0] > w[0]:
+                    w[0], w[3] = round(t[0], 4), istep
+                    if len(t) > 3:
+                        w[5] = t[3]
+                w[1], w[2] = max(w[1], t[1]), max(w[2], t[2])
+                w[4] += int(t[1] > 0 or t[2] > 0)
+            for k, sd in enumerate('LR'):
+                rec['wristBendDeg'][sd] = round(max(rec['wristBendDeg'][sd], info['bend'][k]), 1)
+                rec['forearmTurnDeg'][sd] = [round(min(rec['forearmTurnDeg'][sd][0], info['turn'][k]), 1), round(max(rec['forearmTurnDeg'][sd][1], info['turn'][k]), 1)]
             rec['reachShortM'] = max(rec['reachShortM'], max(info['short']))
             rec['wristMovedByTrunkRuleM'] = max(rec['wristMovedByTrunkRuleM'], max(info['moved']))
             if max(info['moved']) > 0:                             # which steps, how far, and whether a pose is held there
@@ -1025,6 +1304,17 @@ def run(G):
             if steps[first][0].tobytes() != steps[end][0].tobytes():
                 raise SystemExit(f"STOP: the round of {name} does not end in the pose it starts in (steps {first} and {end}); it cannot be played again from its start.")
             rec['round'] = {'firstStep': int(first), 'endStep': int(end), 'steps': int(end - first), 'seconds': round((end - first) / S['hz'], 4), 'times': 5}
+        # the cards of his left hand (the lead, Dec 2, 2026, 11:00 AM MT): the file carries no cards. Where his left hand's fingers
+        # leave the cards grip the cards are laid on the table by the move, and where they take the grip again he has them
+        # again: the step, the node they leave or come back to, and the pose he goes to. The laying and the taking are the scene's.
+        cgrip = np.asarray(pose_vec('home'))[19:34]
+        inhand = [bool(np.allclose(np.asarray(v)[19:34], cgrip)) for v, _ in steps]
+        nxt = lambda i: next((h for _, h in steps[i:] if h), '')
+        down = [i for i in range(1, len(steps)) if inhand[i - 1] and not inhand[i]]
+        up = [i for i in range(1, len(steps)) if inhand[i] and not inhand[i - 1]]
+        if down:
+            rec['cardsDown'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_L', 'pose': nxt(i)} for i in down]
+            rec['cardsUp'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'node': 'sal_hold_L', 'pose': nxt(i)} for i in up]
         for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
             rec[k] = round(rec[k], 4)
         perfs.append((rec, qs, steps))
@@ -1083,6 +1373,7 @@ def run(G):
         'cigarPlace': S['cigarFrom'],
         'stepsSolved': len(cache),
         'handInHeadTried': (S.get('headIn') or {}).get('tried', {}),
+        'touchTried': (S.get('touch') or {}).get('tried', {}),
     }
     G['REC']['actions'] = S['record']
 
