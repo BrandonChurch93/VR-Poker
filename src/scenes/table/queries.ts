@@ -8,10 +8,10 @@ import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
-import { kindOf, qLying, qTurn, yawOf } from "./kinds";
+import { kindOf, qAxis, qLying, qMul, qTurn, yawOf } from "./kinds";
 import { SIM, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
 import { cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastTheLine, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 
 /**
@@ -37,8 +37,9 @@ export const KNOCK = {
   /** Light things this near a knock hop. */
   hopRadiusM: 0.25,
   hopLightestKg: 0.07,
-  hopPerSpeed: 0.12,
-  hopMost: 0.6,
+  /** Upward speed given per metre a second of the knock, right at the knock. 0.3: a knock of 1.4 m/s a hand's breadth away lifts a die about 4 mm (0.12 was a hop too small to last a tick: MEASURED in tests/table.hands.test.ts). */
+  hopPerSpeed: 0.3,
+  hopMost: 0.9,
 } as const;
 
 /** The point of a hand that grabs, pushes and knocks. */
@@ -68,11 +69,12 @@ export interface PastTheLine {
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
 /** What of a seat's lies past its line now. The move reader (src/hands) reads the player's moves from this. */
 export const pastTheLine = (things: ThingsSlice, seat: SeatName = "You"): PastTheLine => {
-  const money = moneyOf(things, seat).filter((t) => lies(t) && isPastTheLine([t.p[0], t.p[2]]));
+  const past = (t: Thing) => lies(t) && isPastLineOf(seat, [t.p[0], t.p[2]]);
+  const money = moneyOf(things, seat).filter(past);
   const cards = cardsOf(things)
-    .filter((t) => t.data.seat === seat && (spotOf(t) === "row" || spotOf(t) === "loose") && lies(t) && isPastTheLine([t.p[0], t.p[2]]))
+    .filter((t) => t.data.seat === seat && (spotOf(t) === "row" || spotOf(t) === "loose") && past(t))
     .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
-  const keys = things.list.filter((t) => t.kind === "keys" && lies(t) && isPastTheLine([t.p[0], t.p[2]]));
+  const keys = things.list.filter((t) => t.kind === "keys" && past(t));
   const all = [...money, ...cards, ...(seat === "You" ? keys : [])];
   return {
     stacks: money.reduce((sum, t) => sum + stacksWorth(t), 0),
@@ -94,7 +96,17 @@ export interface Grabbable {
   grip: string;
 }
 const reachTo = (t: Thing, point: Vec3): number => {
-  const flatFar = Math.max(0, Math.hypot(point[0] - t.p[0], point[2] - t.p[2]) - Math.max(radiusOf(t), isFlat(t) ? kindOf(t.kind).size[0] / 2 : 0));
+  const kind = kindOf(t.kind);
+  const dx = point[0] - t.p[0];
+  const dz = point[2] - t.p[2];
+  let flatFar: number;
+  if (isFlat(t) && kind.shape === "box" && (t.where === "table" || t.where === "floor")) {
+    // A sheet lying down is its own rectangle, turned as it lies: a wide card does not reach over its neighbour.
+    const yaw = yawOf(t.q);
+    const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+    const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    flatFar = Math.hypot(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
+  } else flatFar = Math.max(0, Math.hypot(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
   return Math.hypot(flatFar, tall);
 };
@@ -120,7 +132,7 @@ export const grabNear = (things: ThingsSlice, point: Vec3, radius: number = HAND
 const playersFan = (things: ThingsSlice) => cardsOf(things).filter((t) => t.data.seat === "You" && spotOf(t) === "fan");
 
 /** A hand takes a thing. The row of cards (FAN_ID) comes up as one fan; a card of the fan held by the other hand is pinched out. */
-export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose): boolean => {
+export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, asHeld = false): boolean => {
   if (id === FAN_ID) {
     for (const t of cardsOf(things)) if (t.data.seat === "You" && spotOf(t) === "row" && !t.data.path) t.data.spot = "fan";
     return poseFan(things, "You", grip, side).length > 0;
@@ -139,17 +151,25 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   wake(t);
-  carry(things, id, side, grip);
+  carry(things, id, side, grip, asHeld);
   return true;
 };
 
+/**
+ * The hands unit says where a held thing is (world.hands.more.<side>.thing): the thing's own pose, as the
+ * grip holds it. For the fan it gives a plate whose own y is the way the faces look and whose own -z runs
+ * up the cards; this folder's fan frame has z the way the faces look and y up the cards. The same fan, turned.
+ */
+export const fanHoldOf = (plate: Pose): Pose => ({ p: plate.p, q: qMul(plate.q, qAxis([1, 0, 0], -Math.PI / 2)) });
+
 /** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, asHeld = false) => {
   if (id === FAN_ID) return void poseFan(things, "You", grip, side);
   const t = thingById(things, id);
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
-  const pose = isCard(t) ? fanCardPose(grip, 0, 1) : grip;
+  // (`asHeld`: the pose is the thing's own, given by the hands unit's grip; nothing is added to it.)
+  const pose = isCard(t) && !asHeld ? fanCardPose(grip, 0, 1) : grip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
   t.p = keepOut(pose.p, half, radiusOf(t));
@@ -218,11 +238,19 @@ export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: V
   const ground = groundAt(now[0], now[2]);
   const speed = (was[1] - now[1]) * tickHz;
   if (!(was[1] - ground.y > KNOCK.nearM && now[1] - ground.y <= KNOCK.nearM && speed >= KNOCK.minSpeed)) return null;
-  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [now[0], ground.y, now[2]], speed, on: ground.name };
+  return knockAt(things, side, now, speed);
+};
+/**
+ * A knock that has been read (here, or by the hands unit from the real knuckles: world.hands.more.knocks):
+ * it is written into world.things.happened and the light things near it hop.
+ */
+export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: number): ThingHappening => {
+  const ground = groundAt(at[0], at[2]);
+  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [at[0], ground.y, at[2]], speed, on: ground.name };
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
-    const far = Math.hypot(t.p[0] - now[0], t.p[2] - now[2]);
+    const far = Math.hypot(t.p[0] - at[0], t.p[2] - at[2]);
     if (far > KNOCK.hopRadiusM) continue;
     wake(t);
     t.v[1] = Math.min(KNOCK.hopMost, speed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
