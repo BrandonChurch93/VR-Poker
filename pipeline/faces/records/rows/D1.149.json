@@ -1,0 +1,261 @@
+{
+ "id": "D1.149",
+ "man": "Donnie",
+ "route": "letters",
+ "silent": true,
+ "seconds": 2.133,
+ "frames": 129,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.249
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 0.305,
+   "end": 0.362
+  },
+  {
+   "word": "great",
+   "sounds": "G R EY1 T",
+   "from": "dictionary",
+   "start": 0.418,
+   "end": 0.7
+  },
+  {
+   "word": "dancer",
+   "sounds": "D AE1 N S ER0",
+   "from": "dictionary",
+   "start": 0.756,
+   "end": 1.094
+  },
+  {
+   "word": "ask",
+   "sounds": "AE1 S K",
+   "from": "dictionary",
+   "start": 1.207,
+   "end": 1.376
+  },
+  {
+   "word": "anybody",
+   "sounds": "EH1 N IY0 B AH0 D IY0",
+   "from": "dictionary",
+   "start": 1.433,
+   "end": 1.827
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.199
+  },
+  {
+   "word": 0,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.199,
+   "end": 0.249
+  },
+  {
+   "word": 1,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.305,
+   "end": 0.362
+  },
+  {
+   "word": 2,
+   "sound": "G",
+   "closed": false,
+   "teeth": false,
+   "start": 0.418,
+   "end": 0.467
+  },
+  {
+   "word": 2,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 0.467,
+   "end": 0.517
+  },
+  {
+   "word": 2,
+   "sound": "EY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.517,
+   "end": 0.651
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.651,
+   "end": 0.7
+  },
+  {
+   "word": 3,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 0.756,
+   "end": 0.803
+  },
+  {
+   "word": 3,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.803,
+   "end": 0.904
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.904,
+   "end": 0.957
+  },
+  {
+   "word": 3,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 0.957,
+   "end": 1.024
+  },
+  {
+   "word": 3,
+   "sound": "ER0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.024,
+   "end": 1.094
+  },
+  {
+   "word": 4,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.207,
+   "end": 1.286
+  },
+  {
+   "word": 4,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.286,
+   "end": 1.339
+  },
+  {
+   "word": 4,
+   "sound": "K",
+   "closed": false,
+   "teeth": false,
+   "start": 1.339,
+   "end": 1.376
+  },
+  {
+   "word": 5,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.433,
+   "end": 1.519
+  },
+  {
+   "word": 5,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.519,
+   "end": 1.565
+  },
+  {
+   "word": 5,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.565,
+   "end": 1.625
+  },
+  {
+   "word": 5,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 1.625,
+   "end": 1.666
+  },
+  {
+   "word": 5,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.666,
+   "end": 1.726
+  },
+  {
+   "word": 5,
+   "sound": "D",
+   "closed": false,
+   "teeth": false,
+   "start": 1.726,
+   "end": 1.767
+  },
+  {
+   "word": 5,
+   "sound": "IY0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.767,
+   "end": 1.827
+  }
+ ],
+ "closures": 2,
+ "lipToTeeth": 0,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "great",
+  "dancer",
+  "anybody"
+ ],
+ "mood": [
+  [
+   0,
+   "sly",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
+ "rules": 1
+}

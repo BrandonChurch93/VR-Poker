@@ -1,0 +1,347 @@
+{
+ "id": "D1.58",
+ "man": "Sal",
+ "route": "letters",
+ "silent": true,
+ "seconds": 3.267,
+ "frames": 197,
+ "timing": {
+  "from": "silent",
+  "checked": false,
+  "field": null,
+  "file": null,
+  "sha": null
+ },
+ "lead": {
+  "seconds": 0,
+  "wordsLed": 0,
+  "wordsHeldToTheSound": 0
+ },
+ "words": [
+  {
+   "word": "I'm",
+   "sounds": "AY1 M",
+   "from": "dictionary",
+   "start": 0.08,
+   "end": 0.26
+  },
+  {
+   "word": "eating",
+   "sounds": "IY1 T IH0 NG",
+   "from": "dictionary",
+   "start": 0.32,
+   "end": 0.679
+  },
+  {
+   "word": "peanuts",
+   "sounds": "P IY1 N AH0 T S",
+   "from": "dictionary",
+   "start": 0.739,
+   "end": 1.159
+  },
+  {
+   "word": "aren't",
+   "sounds": "AA1 R AH0 N T",
+   "from": "dictionary",
+   "start": 1.279,
+   "end": 1.638
+  },
+  {
+   "word": "I",
+   "sounds": "AY1",
+   "from": "dictionary",
+   "start": 1.698,
+   "end": 1.758
+  },
+  {
+   "word": "That's",
+   "sounds": "DH AE1 T S",
+   "from": "dictionary",
+   "start": 1.878,
+   "end": 2.238
+  },
+  {
+   "word": "a",
+   "sounds": "AH0",
+   "from": "dictionary",
+   "start": 2.297,
+   "end": 2.357
+  },
+  {
+   "word": "vegetable",
+   "sounds": "V EH1 JH T AH0 B AH0 L",
+   "from": "dictionary",
+   "start": 2.417,
+   "end": 2.957
+  }
+ ],
+ "sounds": [
+  {
+   "word": 0,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.08,
+   "end": 0.207
+  },
+  {
+   "word": 0,
+   "sound": "M",
+   "closed": true,
+   "teeth": false,
+   "start": 0.207,
+   "end": 0.26
+  },
+  {
+   "word": 1,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.32,
+   "end": 0.453
+  },
+  {
+   "word": 1,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 0.453,
+   "end": 0.515
+  },
+  {
+   "word": 1,
+   "sound": "IH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.515,
+   "end": 0.608
+  },
+  {
+   "word": 1,
+   "sound": "NG",
+   "closed": false,
+   "teeth": false,
+   "start": 0.608,
+   "end": 0.679
+  },
+  {
+   "word": 2,
+   "sound": "P",
+   "closed": true,
+   "teeth": false,
+   "start": 0.739,
+   "end": 0.79
+  },
+  {
+   "word": 2,
+   "sound": "IY1",
+   "closed": false,
+   "teeth": false,
+   "start": 0.79,
+   "end": 0.9
+  },
+  {
+   "word": 2,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 0.9,
+   "end": 0.958
+  },
+  {
+   "word": 2,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 0.958,
+   "end": 1.035
+  },
+  {
+   "word": 2,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.035,
+   "end": 1.086
+  },
+  {
+   "word": 2,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 1.086,
+   "end": 1.159
+  },
+  {
+   "word": 3,
+   "sound": "AA1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.279,
+   "end": 1.392
+  },
+  {
+   "word": 3,
+   "sound": "R",
+   "closed": false,
+   "teeth": false,
+   "start": 1.392,
+   "end": 1.445
+  },
+  {
+   "word": 3,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 1.445,
+   "end": 1.525
+  },
+  {
+   "word": 3,
+   "sound": "N",
+   "closed": false,
+   "teeth": false,
+   "start": 1.525,
+   "end": 1.585
+  },
+  {
+   "word": 3,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 1.585,
+   "end": 1.638
+  },
+  {
+   "word": 4,
+   "sound": "AY1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.698,
+   "end": 1.758
+  },
+  {
+   "word": 5,
+   "sound": "DH",
+   "closed": false,
+   "teeth": false,
+   "start": 1.878,
+   "end": 1.964
+  },
+  {
+   "word": 5,
+   "sound": "AE1",
+   "closed": false,
+   "teeth": false,
+   "start": 1.964,
+   "end": 2.092
+  },
+  {
+   "word": 5,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.092,
+   "end": 2.152
+  },
+  {
+   "word": 5,
+   "sound": "S",
+   "closed": false,
+   "teeth": false,
+   "start": 2.152,
+   "end": 2.238
+  },
+  {
+   "word": 6,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.297,
+   "end": 2.357
+  },
+  {
+   "word": 7,
+   "sound": "V",
+   "closed": false,
+   "teeth": true,
+   "start": 2.417,
+   "end": 2.487
+  },
+  {
+   "word": 7,
+   "sound": "EH1",
+   "closed": false,
+   "teeth": false,
+   "start": 2.487,
+   "end": 2.592
+  },
+  {
+   "word": 7,
+   "sound": "JH",
+   "closed": false,
+   "teeth": false,
+   "start": 2.592,
+   "end": 2.663
+  },
+  {
+   "word": 7,
+   "sound": "T",
+   "closed": false,
+   "teeth": false,
+   "start": 2.663,
+   "end": 2.712
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.712,
+   "end": 2.785
+  },
+  {
+   "word": 7,
+   "sound": "B",
+   "closed": true,
+   "teeth": false,
+   "start": 2.785,
+   "end": 2.834
+  },
+  {
+   "word": 7,
+   "sound": "AH0",
+   "closed": false,
+   "teeth": false,
+   "start": 2.834,
+   "end": 2.908
+  },
+  {
+   "word": 7,
+   "sound": "L",
+   "closed": false,
+   "teeth": false,
+   "start": 2.908,
+   "end": 2.957
+  }
+ ],
+ "closures": 3,
+ "lipToTeeth": 1,
+ "pastTop": 0,
+ "wordless": [],
+ "leanedOn": [
+  "peanuts",
+  "aren't",
+  "vegetable"
+ ],
+ "mood": [
+  [
+   0,
+   "stern",
+   0.6
+  ]
+ ],
+ "warnings": [],
+ "presets": "pipeline/blender/sal/sal.json",
+ "rules": 1
+}
