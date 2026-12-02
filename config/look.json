@@ -8,7 +8,7 @@
     "lamp": {
       "colour": "#ffd9a0",
       "strength": 9.0,
-      "angleDegrees": 58,
+      "angleDegrees": 72,
       "softness": 0.55,
       "shadowMapPx": 2048
     },
