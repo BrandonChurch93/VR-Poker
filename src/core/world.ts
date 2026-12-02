@@ -185,16 +185,84 @@ export interface ManState {
 }
 export type MenSlice = Record<ManName, ManState>;
 
-/** world.room, owned by src/scenes/room. */
+/**
+ * world.room, owned by src/scenes/room. What each field means, and the functions that read it for other
+ * folders (the lamp's place and light, the solids, the sound places, the views), is in src/scenes/room/index.ts.
+ */
 export interface RoomSlice {
-  lamp: { on: boolean; swing: number; swingSpeed: number; pulls: number };
-  fan: { on: boolean; angle: number; speed: number };
-  beads: { swing: number; swingSpeed: number };
-  neon: { on: boolean; flickerUntil: number };
-  /** The radio's piece (an id of sound/sounds.json music) and the tick it began; null when off. */
-  radio: { pieceId: string | null; since: number };
+  lamp: {
+    /** What the last pull of the chain asked for. The light follows it over several ticks: read `level`. */
+    on: boolean;
+    /** The swing toward +x, in radians from hanging straight, and its speed in radians a second. */
+    swing: number;
+    swingSpeed: number;
+    /** How many times the chain has been pulled this night. */
+    pulls: number;
+    /** The swing toward +z and its speed. */
+    swingZ: number;
+    swingZSpeed: number;
+    /** 0 dark to 1 full: what the lamp's light group is multiplied by. Never jumps: it ramps after a pull. */
+    level: number;
+    /** The tick of the last pull; -1 before the first. */
+    changedAt: number;
+    /** The hand that has hold of the pull chain, the height of its wrist when it took hold, and how far it has drawn the chain down, in metres. */
+    chainHeldBy: HandSide | null;
+    chainGrabY: number;
+    chainPull: number;
+    /** False after a pull until the chain has risen back: one draw of the hand is one pull. */
+    chainArmed: boolean;
+    /** True while a hand or a thrown thing touches the shade. */
+    touched: boolean;
+  };
+  fan: {
+    on: boolean;
+    /** The angle of the turn, radians, 0 up to 2 pi; and the speed in radians a second. */
+    angle: number;
+    speed: number;
+    /** Whole ticks into the present turn, and whole turns made this night. */
+    phase: number;
+    turns: number;
+  };
+  beads: {
+    /** The strands' swing through the opening (toward +z, into the room), radians, and its speed. */
+    swing: number;
+    swingSpeed: number;
+    /** True while a thing is passing through them. */
+    touched: boolean;
+    /** The tick a draught next stirs them. */
+    nextStirAt: number;
+  };
+  neon: {
+    on: boolean;
+    /** The tick its last stutter began. */
+    flickerFrom: number;
+    /** It stutters until this tick. */
+    flickerUntil: number;
+    /** 0 dark to 1 full: what the neon's light group is multiplied by. */
+    level: number;
+    /** The tick the next stutter is due. */
+    nextFlickerAt: number;
+  };
+  /** The radio's piece (an id of config.music.radio) and the tick it began; null in the gap of static between two pieces. */
+  radio: {
+    pieceId: string | null;
+    since: number;
+  };
+  /** What the radio plays next (the room's own; kept apart from `radio` so that `radio` stays as the contract first had it). */
+  radioQueue: {
+    /** The seeded order the pieces play in this time round, and which of them is playing or was last. */
+    order: string[];
+    index: number;
+    /** Ticks into the piece's file at `since` (only the night's first piece starts part way through). */
+    offsetTicks: number;
+    /** The tick the piece ends, and the tick the next begins. */
+    endsAt: number;
+    nextAt: number;
+  };
   /** Spills, soot and other marks, each a point and a size. */
   marks: { kind: string; at: Vec3; size: number; tick: number }[];
+  /** Where the player's wrists were a tick ago, to tell how fast a hand strikes the lamp. */
+  handsWas: Record<HandSide, Vec3>;
 }
 
 /** One line being said or just said. */
@@ -429,12 +497,14 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     hands: { left: stillHand("left", y), right: stillHand("right", y), head: stillInputs(0, c).head, reading: [], moves: [], presses: [], autoplay: false },
     men: { Donnie: stillMan(), Vince: stillMan(), Sal: stillMan() },
     room: {
-      lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0 },
-      fan: { on: true, angle: 0, speed: 0 },
-      beads: { swing: 0, swingSpeed: 0 },
-      neon: { on: true, flickerUntil: 0 },
+      lamp: { on: true, swing: 0, swingSpeed: 0, pulls: 0, swingZ: 0, swingZSpeed: 0, level: 1, changedAt: -1, chainHeldBy: null, chainGrabY: 0, chainPull: 0, chainArmed: true, touched: false },
+      fan: { on: true, angle: 0, speed: 0, phase: 0, turns: 0 },
+      beads: { swing: 0, swingSpeed: 0, touched: false, nextStirAt: 0 },
+      neon: { on: true, flickerFrom: 0, flickerUntil: 0, level: 1, nextFlickerAt: 0 },
       radio: { pieceId: null, since: 0 },
+      radioQueue: { order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
       marks: [],
+      handsWas: { left: [...stillHand("left", y).wrist.p], right: [...stillHand("right", y).wrist.p] },
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
