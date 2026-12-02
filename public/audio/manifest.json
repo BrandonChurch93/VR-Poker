@@ -3517,6 +3517,21 @@
     }
    ]
   },
+  "rocket.skitter": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/rocket.skitter",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "rocket.skitter",
+     "take": 1,
+     "source": "audio/sfx/cuts/rocket.skitter.piece1.wav"
+    }
+   ]
+  },
   "A1.02": {
    "kind": "line",
    "pieces": [
@@ -28033,6 +28048,72 @@
        ]
       }
      }
+    }
+   },
+   {
+    "id": "rocket.skitter",
+    "row": "rocket.skitter",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/rocket.skitter.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.4,
+    "take_file": "rocket.skitter.take1.wav",
+    "sounding": {
+     "start": 0.17,
+     "end": 2.6
+    },
+    "seconds": 3,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/rocket.skitter.ogg",
+      "bytes": 44725,
+      "sha256": "1d4ca76ef2004b2d",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.8 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/rocket.skitter.mp3",
+      "bytes": 73172,
+      "sha256": "f3f59ccbd5d3e4cd",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.9 dB against -6.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     }
+    },
+    "peakHold": {
+     "limitDb": -1,
+     "before": {
+      "opus": -1,
+      "mp3": -0.5
+     },
+     "turnedDownDb": 0.6,
+     "after": {
+      "opus": -1.5,
+      "mp3": -1.2
+     },
+     "steps": 1,
+     "held": true
     }
    }
   ],
