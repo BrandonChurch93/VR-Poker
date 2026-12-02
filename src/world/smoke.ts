@@ -1,0 +1,201 @@
+// The smoke (kit/03-METHOD.md, Smoke): a slow layer under the lamp, lit by it, and thin threads. A function of the
+// tick and the seed only: nothing is kept from one frame to the next, nothing is random at run time, no wall clock.
+// NOT DONE here, and written as not done: the smoke is not disturbed by a hand or a thrown thing, and it does not
+// thicken over the night. Every number is config/look.json's (smoke).
+import * as THREE from "three";
+import { look } from "../core/config";
+import { STAND_IN_COLOUR } from "../core/parts";
+import type { FrameInfo } from "../core/world";
+import type { LightsNow } from "./lights";
+import { liveStrengths } from "./look";
+import { layerOf, type Tier } from "./materials";
+
+/** The seed as places in the smoke's picture: the same seed, the same smoke. */
+export const smokeShift = (seed: number): [number, number, number, number] => {
+  const part = (n: number) => (((Math.imul(seed | 0, 0x9e3779b1) ^ Math.imul(n, 0x85ebca6b)) >>> 0) % 4096) / 4096;
+  return [part(1), part(2), part(3), part(4)];
+};
+/** The smoke's time in seconds at a tick and a place inside the shutter. */
+export const smokeSeconds = (tick: number, shutter: number, tickHz: number): number => (tick + shutter) / tickHz;
+
+const COMMON = /* glsl */ `
+uniform vec3 uColour;
+uniform vec3 uBulb;
+uniform vec3 uDown;
+uniform vec3 uNeonAt;
+uniform vec3 uLamp; // colour times strength
+uniform vec3 uNeon;
+uniform vec3 uFill;
+uniform vec4 uSoft; // lamp soft, neon soft, cone cosine, cone softness
+uniform float flagged;
+uniform vec3 uFlagColour;
+vec3 smokeLight(vec3 at) {
+  vec3 toBulb = at - uBulb;
+  float d2 = dot(toBulb, toBulb);
+  float cone = smoothstep(uSoft.z - uSoft.w, uSoft.z + uSoft.w, dot(normalize(toBulb), uDown));
+  vec3 toNeon = at - uNeonAt;
+  return uLamp * (mix(0.08, 1.0, cone) / (d2 + uSoft.x * uSoft.x)) + uNeon / (dot(toNeon, toNeon) + uSoft.y * uSoft.y) + uFill;
+}
+`;
+const SHEET_VERTEX = /* glsl */ `
+attribute vec3 aSheet; // height, share of the way up, own number
+varying vec3 vRoom;
+varying vec3 vSheet;
+varying vec2 vDisc;
+void main() {
+  vDisc = position.xz;
+  vSheet = aSheet;
+  vec4 room = modelMatrix * vec4(position.x, aSheet.x, position.z, 1.0);
+  vRoom = room.xyz;
+  gl_Position = projectionMatrix * viewMatrix * room;
+}`;
+const SHEET_FRAGMENT = /* glsl */ `
+${COMMON}
+uniform sampler2D uShapes;
+uniform vec4 uSheet; // density, 1 / cell, wisp, half across
+uniform vec4 uTime; // drift now, turn now, -, -
+uniform vec4 uShift;
+varying vec3 vRoom;
+varying vec3 vSheet;
+varying vec2 vDisc;
+void main() {
+  float n = vSheet.z;
+  float turn = uTime.y * (1.0 + 0.37 * n) + n * 2.4 + uShift.z * 6.2832;
+  mat2 spin = mat2(cos(turn), -sin(turn), sin(turn), cos(turn));
+  vec2 p = spin * vDisc * uSheet.y;
+  // Two slow pictures sliding over each other: the smoke's shapes come and go, and no sheet shows the same one.
+  float a = texture2D(uShapes, p + uShift.xy + vec2(n * 0.173, n * 0.291) + vec2(uTime.x, 0.0)).b;
+  float b = texture2D(uShapes, p * 2.3 + uShift.zw - vec2(n * 0.119, n * 0.07) - vec2(0.0, uTime.x * 1.7)).b;
+  float thick = smoothstep(uSheet.z * 0.5, uSheet.z * 0.5 + 0.45, a * 0.65 + b * 0.35);
+  float edge = 1.0 - smoothstep(0.55, 1.0, length(vDisc) / uSheet.w);
+  // Thickest in the middle of the layer, thin at its top and bottom.
+  float band = 4.0 * vSheet.y * (1.0 - vSheet.y);
+  float alpha = uSheet.x * thick * edge * (0.35 + 0.65 * band);
+  vec3 lit = uColour * smokeLight(vRoom);
+  gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.5 * edge, flagged));
+}`;
+const THREAD_VERTEX = /* glsl */ `
+${COMMON}
+attribute vec4 aStart; // where it starts, and its own number
+uniform vec4 uThread; // high, width at the foot, width at the top, sway
+uniform vec4 uWave; // waves a metre, rise now, -, -
+uniform vec4 uShift;
+varying vec3 vRoom;
+varying vec2 vAcross;
+void main() {
+  float up = uv.y;
+  float n = aStart.w + uShift.x * 7.0;
+  float y = up * uThread.x;
+  // The thread's bends travel up with the smoke: the same bend is higher a moment later.
+  float along = (y - uWave.y) * uWave.x;
+  float grow = up * up;
+  vec2 bend = uThread.w * grow * vec2(sin(along + n * 1.7) + 0.5 * sin(along * 2.3 + n * 4.1), cos(along * 0.8 + n * 2.9) + 0.5 * sin(along * 1.9 + n));
+  vec3 middle = aStart.xyz + vec3(bend.x, y, bend.y);
+  vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - middle));
+  vec3 room = middle + side * (uv.x - 0.5) * mix(uThread.y, uThread.z, grow);
+  vRoom = room;
+  vAcross = uv;
+  gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0);
+}`;
+const THREAD_FRAGMENT = /* glsl */ `
+${COMMON}
+uniform float uThick;
+varying vec3 vRoom;
+varying vec2 vAcross;
+void main() {
+  float across = 1.0 - abs(vAcross.x * 2.0 - 1.0);
+  float alpha = uThick * across * across * smoothstep(0.0, 0.06, vAcross.y) * (1.0 - smoothstep(0.45, 1.0, vAcross.y));
+  vec3 lit = uColour * smokeLight(vRoom);
+  gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.6 * across, flagged));
+}`;
+
+export interface Smoke {
+  group: THREE.Group;
+  set(now: LightsNow, frame: FrameInfo, tickHz: number): void;
+}
+
+export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly [number, number, number], neonAt: readonly [number, number, number]): Smoke => {
+  const s = look.smoke;
+  const g = look.lightGroups;
+  const group = new THREE.Group();
+  group.name = "world.smoke";
+  parent.add(group);
+  const shared = {
+    uColour: { value: new THREE.Color(s.colour) },
+    uBulb: { value: new THREE.Vector3() },
+    uDown: { value: new THREE.Vector3(0, -1, 0) },
+    uNeonAt: { value: new THREE.Vector3(neonAt[0], neonAt[1], neonAt[2]) },
+    uLamp: { value: new THREE.Color() },
+    uNeon: { value: new THREE.Color() },
+    uFill: { value: new THREE.Color() },
+    uSoft: { value: new THREE.Vector4(s.light.lampSoftM, s.light.neonSoftM, Math.cos(THREE.MathUtils.degToRad(g.lamp.angleDegrees)), 0.5 * g.lamp.softness * (1 - Math.cos(THREE.MathUtils.degToRad(g.lamp.angleDegrees)))) },
+    flagged: { value: 0 },
+    uFlagColour: { value: new THREE.Color(STAND_IN_COLOUR) },
+    uShift: { value: new THREE.Vector4() },
+  };
+  // The sheets: one flat disc drawn once for each sheet (one draw), each at its own height.
+  const disc = new THREE.CircleGeometry(s.sheet.acrossM / 2, 40);
+  disc.rotateX(-Math.PI / 2);
+  const sheetsGeometry = new THREE.InstancedBufferGeometry();
+  sheetsGeometry.index = disc.index;
+  sheetsGeometry.setAttribute("position", disc.getAttribute("position"));
+  const each = new Float32Array(s.sheet.sheets * 3);
+  for (let i = 0; i < s.sheet.sheets; i++) {
+    const share = s.sheet.sheets > 1 ? i / (s.sheet.sheets - 1) : 0.5;
+    each.set([s.sheet.fromY + (s.sheet.toY - s.sheet.fromY) * share, share, i], i * 3);
+  }
+  sheetsGeometry.setAttribute("aSheet", new THREE.InstancedBufferAttribute(each, 3));
+  sheetsGeometry.instanceCount = s.sheet.sheets;
+  const sheetUniforms = {
+    ...shared,
+    uShapes: { value: layerOf("smoke" as never, tier).texture },
+    uSheet: { value: new THREE.Vector4(s.sheet.density, 1 / s.sheet.cellM, s.sheet.wisp, s.sheet.acrossM / 2) },
+    uTime: { value: new THREE.Vector4() },
+  };
+  const sheets = new THREE.Mesh(sheetsGeometry, new THREE.ShaderMaterial({ name: "world.smoke.sheets", uniforms: sheetUniforms, vertexShader: SHEET_VERTEX, fragmentShader: SHEET_FRAGMENT, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  sheets.name = "world.smoke.sheets";
+  sheets.position.set(middle[0], 0, middle[2]);
+  sheets.frustumCulled = false;
+  sheets.renderOrder = 5;
+  group.add(sheets);
+  // The threads: one thin ribbon drawn once for each start (one draw), turned to face the eye.
+  const ribbon = new THREE.PlaneGeometry(1, 1, 1, s.thread.segments);
+  const threadsGeometry = new THREE.InstancedBufferGeometry();
+  threadsGeometry.index = ribbon.index;
+  threadsGeometry.setAttribute("position", ribbon.getAttribute("position"));
+  threadsGeometry.setAttribute("uv", ribbon.getAttribute("uv"));
+  const starts = new Float32Array(s.thread.starts.length * 4);
+  s.thread.starts.forEach((at, i) => starts.set([at[0], at[1], at[2], i * 1.37], i * 4));
+  threadsGeometry.setAttribute("aStart", new THREE.InstancedBufferAttribute(starts, 4));
+  threadsGeometry.instanceCount = s.thread.starts.length;
+  const threadUniforms = {
+    ...shared,
+    uThread: { value: new THREE.Vector4(s.thread.highM, s.thread.widthM[0], s.thread.widthM[1], s.thread.swayM) },
+    uWave: { value: new THREE.Vector4(s.thread.wavesPerM, 0, 0, 0) },
+    uThick: { value: s.thread.density },
+  };
+  const threads = new THREE.Mesh(threadsGeometry, new THREE.ShaderMaterial({ name: "world.smoke.threads", uniforms: threadUniforms, vertexShader: THREAD_VERTEX, fragmentShader: THREAD_FRAGMENT, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+  threads.name = "world.smoke.threads";
+  threads.frustumCulled = false;
+  threads.renderOrder = 6;
+  group.add(threads);
+
+  const lampColour = new THREE.Color(g.lamp.colour);
+  const neonColour = new THREE.Color(g.neon.colour);
+  const fillColour = new THREE.Color(g.fill.sky);
+  const set = (now: LightsNow, frame: FrameInfo, tickHz: number): void => {
+    const seconds = smokeSeconds(frame.tick, frame.next ? frame.shutter : 0, tickHz);
+    const live = liveStrengths(now);
+    const shift = smokeShift(frame.seed);
+    shared.uShift.value.set(shift[0], shift[1], shift[2], shift[3]);
+    shared.uBulb.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
+    shared.uDown.value.set(now.bulb[0] - now.pivot[0], now.bulb[1] - now.pivot[1], now.bulb[2] - now.pivot[2]).normalize();
+    shared.uLamp.value.copy(lampColour).multiplyScalar(live.lamp * s.light.lamp);
+    shared.uNeon.value.copy(neonColour).multiplyScalar(live.neon * s.light.neon);
+    shared.uFill.value.copy(fillColour).multiplyScalar(live.fill * s.light.fill);
+    shared.flagged.value = frame.diagnostic === "standins" ? 1 : 0;
+    sheetUniforms.uTime.value.set((seconds * s.sheet.driftMPerS) / s.sheet.cellM, seconds * s.sheet.turnPerS * Math.PI * 2, 0, 0);
+    threadUniforms.uWave.value.y = seconds * s.thread.riseMPerS;
+  };
+  return { group, set };
+};

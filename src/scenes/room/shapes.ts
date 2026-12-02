@@ -14,6 +14,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { lampPlaces } from "./room";
+import { addGroups, bakedLight, benchAsk, buildBench, buildLights, showBench, groupGains, worldMaterial, type MaterialName } from "../../world";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -86,17 +87,20 @@ export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight 
 
 /**
  * How the three groups of the light map are added (kit/03-METHOD.md: the app adds the groups, so the lamp can dim and
- * go out). Each group is white light of strength 1 in the map; its colour is config/look.json's, its level the
- * world's, and `gain` brings the bake's units to the screen. Starting numbers of the room's owner so that the three
- * groups can be seen and compared; not a look: the look's numbers are the quality team's at the Look lock.
+ * go out). The sum and each group's strength are the shared look's now (src/world, config/look.json: lightGroups.<group>.baked);
+ * this name stays for whoever read it here.
  */
-export const LIGHT_MAP = { lamp: 1.0, neon: 1.5, fill: 0.6, colour: 0xb8b0a0 } as const;
-/** What a point of the map is worth on the screen, by group: the sum the baked material draws, before the tone curve. */
-export const addGroups = (value: { lamp: number; neon: number; fill: number }, levels: { lamp: number; neon: number }): { lamp: number; neon: number; fill: number } => ({
-  lamp: levels.lamp * LIGHT_MAP.lamp * value.lamp,
-  neon: levels.neon * LIGHT_MAP.neon * value.neon,
-  fill: LIGHT_MAP.fill * value.fill,
-});
+export const LIGHT_MAP: { readonly lamp: number; readonly neon: number; readonly fill: number } = groupGains();
+export { addGroups };
+/** Which shared material each still object of the room wears (src/world, config/look.json: materials). `plain` has no material of its own yet. */
+export const ROOM_MATERIALS: Record<string, MaterialName> = {
+  "room.walls": "plaster",
+  "room.floor": "floor",
+  "room.door": "wood",
+  "room.kegs": "steel",
+  "room.crates": "wood",
+  "room.shelf": "wood",
+};
 
 /**
  * What the room may weigh in the rough set, of budgets.rough (200,000 triangles, 100 draw calls for the whole game).
@@ -259,21 +263,28 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   };
   /** The one plain stand-in material: every shape of the room wears it. */
   const plain = new THREE.ShaderMaterial({ name: "room.stand-in.plain", uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide });
-  /** The light map's material: the three groups added, each with its colour and its level. Still no material of a thing: one flat colour. */
-  const bakedUniforms = {
-    map: { value: light?.map ?? null },
-    tops: { value: light ? new THREE.Vector3(light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top) : new THREE.Vector3(1, 1, 1) },
-    gain: { value: new THREE.Vector3(LIGHT_MAP.lamp, LIGHT_MAP.neon, LIGHT_MAP.fill) },
-    colour: { value: new THREE.Color(LIGHT_MAP.colour) },
-    lampColour: { value: new THREE.Color(look.lightGroups.lamp.colour) },
-    neonColour: { value: new THREE.Color(look.lightGroups.neon.colour) },
-    fillColour: { value: new THREE.Color(look.lightGroups.fill.sky) },
-    lampLevel: { value: 1 },
-    neonLevel: { value: 1 },
-    flagged: { value: 0 },
+  /**
+   * The light map's materials: the shared look's (src/world), each taking its matte light from the three groups added.
+   * All keep the one name the stand-in rule knows them by: no part is built until its own checks pass.
+   */
+  const bakedUniforms = bakedLight(light?.map ?? null, light ? [light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top] : [1, 1, 1]);
+  const bakedOf = new Map<string, THREE.Material>();
+  const bakedFor = (name: string): THREE.Material => {
+    const wears = ROOM_MATERIALS[name] ?? "plain";
+    let material = bakedOf.get(wears);
+    if (!material) {
+      material = worldMaterial(wears, stage.tier, { space: "room", baked: bakedUniforms, name: "room.stand-in.baked" });
+      material.side = THREE.DoubleSide;
+      bakedOf.set(wears, material);
+    }
+    return material;
   };
-  const baked = light ? new THREE.ShaderMaterial({ name: "room.stand-in.baked", uniforms: bakedUniforms, vertexShader: BAKED_VERTEX, fragmentShader: BAKED_FRAGMENT, side: THREE.DoubleSide }) : null;
-  const bakedColour = new THREE.Color(LIGHT_MAP.colour);
+  const baked = light !== null;
+  // The live lights that match the groups, for what moves and wears the shared materials.
+  const lights = buildLights(stage.scene, [neon.at[0], neon.at[1], neon.at[2]]);
+  const ask = benchAsk();
+  // The look's bench (test ball, cloths, a head): only when a still's address asks for it.
+  if (ask.things.length > 0) showBench(buildBench(stage.root, stage.tier, ask.things));
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
   const bulbGlow = glow(0xffe9b0);
@@ -293,8 +304,10 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
-    const mapped = baked !== null && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
-    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? (baked as THREE.Material) : plain));
+    const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
+    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? bakedFor(name) : plain));
+    // What stands still takes the shadow of what moves; its own shadows are in the bake.
+    mesh.receiveShadow = mapped;
     mesh.name = name;
     from.getWorldPosition(mesh.position);
     return mesh;
@@ -404,8 +417,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     }
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
-    const lampLevel = at(room.lamp.level, next?.lamp.level);
-    const neonLevel = at(room.neon.level, next?.neon.level);
+    // (A still of the bench may ask for a level in the address; play never does.)
+    const lampLevel = ask.lamp ?? at(room.lamp.level, next?.lamp.level);
+    const neonLevel = ask.neon ?? at(room.neon.level, next?.neon.level);
     const flagged = frame.diagnostic === "standins";
     uniforms.lampAt.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]).normalize();
@@ -417,7 +431,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.lampLevel.value = lampLevel;
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
-    bakedUniforms.colour.value.copy(flagged ? flagColour : bakedColour);
+    bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
+    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : 0.12 + 0.88 * lampLevel);
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : 0.1 + 0.9 * neonLevel);
     smokeGlow.color.setHex(flagged ? STAND_IN_COLOUR : 0xcfc8b8);

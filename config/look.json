@@ -10,21 +10,85 @@
       "strength": 9.0,
       "angleDegrees": 72,
       "softness": 0.55,
-      "shadowMapPx": 2048
+      "shadowMapPx": 2048,
+      "baked": 3.4,
+      "candelaPerBaked": 3.98,
+      "reachM": 7,
+      "sourceRadiusM": 0.03,
+      "shadowBias": -0.0008,
+      "shadowRadius": 3,
+      "bounce": {
+        "sky": "#3a2a1c",
+        "ground": "#4a5a36",
+        "strength": 0.5,
+        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp."
+      }
     },
     "neon": {
       "colour": "#ff3b5c",
-      "strength": 1.2
+      "strength": 1.2,
+      "baked": 2.6,
+      "candelaPerBaked": 3.98,
+      "reachM": 6,
+      "tube": "#ff4fa8"
     },
     "fill": {
       "sky": "#6a5a4a",
       "ground": "#120c08",
-      "strength": 0.5
-    }
+      "strength": 0.5,
+      "baked": 1.0,
+      "live": 0.35
+    },
+    "note": "Each group has one number, `baked`, that sets both how strong its baked light is on the room and how strong its live light is on what moves (live = baked times candelaPerBaked), so the two stay together. `strength` is read only by the Phase 0 test scene. STATED by the room's second owner: a baked gain of 1 on the 100 W bake of grey 0.5 is 3.98 candela of a three.js lamp. Starting numbers; none judged."
   },
   "smoke": {
     "amount": 0.35,
-    "layers": 24
+    "layers": 24,
+    "note": "`amount` and `layers` are read by the Phase 0 test scene. The rest is the room's smoke (src/world/smoke.ts): a slow layer under the lamp made of `sheets` flat sheets between two heights, and thin threads that rise from fixed places. All of it is a function of the tick and the seed. Starting numbers; none judged.",
+    "colour": "#d8d0c4",
+    "sheet": {
+      "sheets": 14,
+      "fromY": 1.18,
+      "toY": 1.5,
+      "acrossM": 2.6,
+      "density": 0.11,
+      "cellM": 0.9,
+      "driftMPerS": 0.012,
+      "turnPerS": 0.006,
+      "wisp": 0.6
+    },
+    "light": {
+      "lamp": 0.55,
+      "lampSoftM": 0.35,
+      "neon": 0.35,
+      "neonSoftM": 0.5,
+      "fill": 0.3
+    },
+    "thread": {
+      "note": "Where a thread starts is a stand-in place read from V1 (Sal's cigar, the ashtray); the real place is the cigar's own tip, which is the men's.",
+      "starts": [
+        [
+          0.075,
+          1.165,
+          -0.78
+        ],
+        [
+          -0.33,
+          0.79,
+          -0.1
+        ]
+      ],
+      "highM": 0.55,
+      "widthM": [
+        0.006,
+        0.05
+      ],
+      "swayM": 0.035,
+      "wavesPerM": 5.5,
+      "riseMPerS": 0.09,
+      "density": 0.5,
+      "segments": 40
+    }
   },
   "background": "#0b0806",
   "grade": {
@@ -44,5 +108,646 @@
     "radiusM": 0.0015,
     "focusM": 1.25,
     "note": "A thin lens for the sampler: the radius of the opening in metres and the distance in focus from the seat. Starting numbers for the test scene; 0 is a pinhole."
+  },
+  "bake": {
+    "note": "How the baked groups are drawn on the room's own shapes. `relight`: how much the fine surface detail turns the baked lamp and neon light (0 none, 1 full), with `relightSoft` keeping the ratio gentle where the light grazes. `shine`: how much of the baked light a shiny surface throws back as a soft reflection, as there is no picture of the room to reflect.",
+    "relight": 1.0,
+    "relightSoft": 0.3,
+    "shine": 0.35
+  },
+  "materials": {
+    "note": "The shared materials of src/world (kit/03-METHOD.md, The clay and the cloth). Each has two colours (A, and B where its layer's tone shows), its roughness at A and at B, the size of one repeat of its layer in metres (tileM), how deep the layer's marks are in metres (depthM), how much its hollows darken (cavity), and a slow stain (stainTileM, stain). `layer` is the recipe of its surface picture, made in code from the seed (src/world/textures.ts; src/world/README.md says what each step is for). Sizes inside a layer are parts of one repeat. Starting numbers read from copies of F1, P1 and V1 to V3; none judged. `plain` is what a room shape wears that has no material of its own yet. `pixels`: the side of every layer's picture by tier; `anisotropy`: how many taps keep a layer sharp on a surface seen at a low angle.",
+    "pixels": {
+      "rough": 512,
+      "preview": 1024,
+      "film": 1024
+    },
+    "anisotropy": 4,
+    "clay": {
+      "colourA": "#d79a7e",
+      "colourB": "#a8604c",
+      "roughness": [
+        0.74,
+        0.86
+      ],
+      "metalness": 0,
+      "tileM": 0.08,
+      "depthM": 0.00045,
+      "cavity": 0.3,
+      "stainTileM": 0.37,
+      "stain": 0.1,
+      "sheen": 0.25,
+      "sheenColour": "#ffd8c0",
+      "layer": {
+        "seed": 1987,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 5,
+            "cellsV": 5,
+            "octaves": 3,
+            "amount": 0.3
+          },
+          {
+            "kind": "dots",
+            "cells": 110,
+            "share": 0.85,
+            "radius": [
+              0.35,
+              0.7
+            ],
+            "amount": -0.16,
+            "tone": 0.25,
+            "maskCells": 4,
+            "maskLow": 0.25,
+            "maskHigh": 0.6
+          },
+          {
+            "kind": "dots",
+            "cells": 7,
+            "share": 0.4,
+            "radius": [
+              0.12,
+              0.34
+            ],
+            "amount": -0.55,
+            "tone": 0.2
+          },
+          {
+            "kind": "strokes",
+            "count": 16,
+            "length": [
+              0.08,
+              0.3
+            ],
+            "width": [
+              0.004,
+              0.009
+            ],
+            "turn": 0.05,
+            "spread": 0.5,
+            "amount": -0.5,
+            "tone": 0.3
+          }
+        ]
+      }
+    },
+    "eye": {
+      "white": "#e6dfd2",
+      "iris": "#5b3a21",
+      "irisEdge": "#24150c",
+      "pupil": "#070504",
+      "irisRadians": 0.52,
+      "pupilRadians": 0.2,
+      "roughness": 0.05,
+      "clearcoat": 1.0
+    },
+    "plaster": {
+      "colourA": "#cdc3b6",
+      "colourB": "#978a80",
+      "roughness": [
+        0.9,
+        0.95
+      ],
+      "metalness": 0,
+      "tileM": 1.7,
+      "depthM": 0.004,
+      "cavity": 0.35,
+      "stainTileM": 4.3,
+      "stain": 0.25,
+      "bandY": 0.98,
+      "bandSoft": 0.02,
+      "bandColour": "#a8a591",
+      "layer": {
+        "seed": 4401,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 6,
+            "cellsV": 6,
+            "octaves": 5,
+            "amount": 0.18
+          },
+          {
+            "kind": "peel",
+            "cellsU": 9,
+            "cellsV": 9,
+            "octaves": 4,
+            "level": 0.73,
+            "amount": -0.6,
+            "tone": 1
+          },
+          {
+            "kind": "dots",
+            "cells": 90,
+            "share": 0.5,
+            "radius": [
+              0.3,
+              0.7
+            ],
+            "amount": -0.06
+          },
+          {
+            "kind": "strokes",
+            "count": 10,
+            "length": [
+              0.1,
+              0.35
+            ],
+            "width": [
+              0.0015,
+              0.003
+            ],
+            "turn": 0.25,
+            "spread": 0.3,
+            "amount": -0.5,
+            "tone": 0.5
+          }
+        ]
+      }
+    },
+    "wood": {
+      "colourA": "#a57a58",
+      "colourB": "#3a2418",
+      "roughness": [
+        0.7,
+        0.9
+      ],
+      "metalness": 0,
+      "tileM": 0.62,
+      "depthM": 0.003,
+      "cavity": 0.35,
+      "stainTileM": 1.9,
+      "stain": 0.3,
+      "layer": {
+        "seed": 5120,
+        "steps": [
+          {
+            "kind": "planks",
+            "lines": 4,
+            "lineWidth": 0.06,
+            "amount": -0.8,
+            "tone": 1
+          },
+          {
+            "kind": "noise",
+            "cellsU": 1,
+            "cellsV": 90,
+            "octaves": 2,
+            "amount": 0.2,
+            "tone": 0.3
+          },
+          {
+            "kind": "strokes",
+            "count": 40,
+            "length": [
+              0.03,
+              0.2
+            ],
+            "width": [
+              0.002,
+              0.004
+            ],
+            "turn": 0,
+            "spread": 0.06,
+            "amount": -0.4,
+            "tone": 0.4
+          },
+          {
+            "kind": "dots",
+            "cells": 9,
+            "share": 0.3,
+            "radius": [
+              0.08,
+              0.2
+            ],
+            "amount": -0.4,
+            "tone": 0.5
+          }
+        ]
+      }
+    },
+    "steel": {
+      "colourA": "#636160",
+      "colourB": "#383634",
+      "roughness": [
+        0.38,
+        0.6
+      ],
+      "metalness": 0.3,
+      "tileM": 0.5,
+      "depthM": 0.0012,
+      "cavity": 0.3,
+      "stainTileM": 1.3,
+      "stain": 0.3,
+      "layer": {
+        "seed": 6203,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 1,
+            "cellsV": 160,
+            "octaves": 2,
+            "amount": 0.12,
+            "tone": 0.25
+          },
+          {
+            "kind": "dots",
+            "cells": 6,
+            "share": 0.5,
+            "radius": [
+              0.15,
+              0.45
+            ],
+            "amount": -0.7,
+            "tone": 0.15
+          },
+          {
+            "kind": "strokes",
+            "count": 30,
+            "length": [
+              0.02,
+              0.15
+            ],
+            "width": [
+              0.0015,
+              0.003
+            ],
+            "turn": 0.1,
+            "spread": 1,
+            "amount": -0.3,
+            "tone": 0.5
+          },
+          {
+            "kind": "noise",
+            "cellsU": 7,
+            "cellsV": 7,
+            "octaves": 3,
+            "amount": 0,
+            "tone": 0.3,
+            "maskCells": 3,
+            "maskLow": 0.45,
+            "maskHigh": 0.7
+          }
+        ]
+      }
+    },
+    "floor": {
+      "colourA": "#857a72",
+      "colourB": "#3a322e",
+      "roughness": [
+        0.8,
+        0.92
+      ],
+      "metalness": 0,
+      "tileM": 1.1,
+      "depthM": 0.003,
+      "cavity": 0.35,
+      "stainTileM": 3.1,
+      "stain": 0.4,
+      "layer": {
+        "seed": 7307,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 80,
+            "cellsV": 1,
+            "octaves": 2,
+            "amount": 0.5,
+            "tone": 0.3
+          },
+          {
+            "kind": "noise",
+            "cellsU": 9,
+            "cellsV": 9,
+            "octaves": 4,
+            "amount": 0.2,
+            "tone": 0.4,
+            "maskCells": 3,
+            "maskLow": 0.4,
+            "maskHigh": 0.7
+          },
+          {
+            "kind": "strokes",
+            "count": 50,
+            "length": [
+              0.02,
+              0.12
+            ],
+            "width": [
+              0.001,
+              0.003
+            ],
+            "turn": 0.25,
+            "spread": 0.2,
+            "amount": -0.5,
+            "tone": 0.3
+          },
+          {
+            "kind": "dots",
+            "cells": 12,
+            "share": 0.3,
+            "radius": [
+              0.05,
+              0.15
+            ],
+            "amount": -0.4,
+            "tone": 0.4
+          }
+        ]
+      }
+    },
+    "wool": {
+      "colourA": "#5d4856",
+      "colourB": "#cbbccb",
+      "roughness": [
+        0.92,
+        0.9
+      ],
+      "metalness": 0,
+      "tileM": 0.1,
+      "depthM": 0.0003,
+      "cavity": 0.35,
+      "stainTileM": 0.43,
+      "stain": 0.08,
+      "sheen": 0.5,
+      "sheenColour": "#8a7890",
+      "layer": {
+        "seed": 8101,
+        "steps": [
+          {
+            "kind": "weave",
+            "pattern": "twill",
+            "threadsU": 150,
+            "threadsV": 150,
+            "amount": 0.6
+          },
+          {
+            "kind": "stripes",
+            "lines": 4,
+            "lineWidth": 0.07,
+            "amount": 0.25,
+            "tone": 1
+          },
+          {
+            "kind": "noise",
+            "cellsU": 40,
+            "cellsV": 40,
+            "octaves": 2,
+            "amount": 0.2
+          }
+        ]
+      }
+    },
+    "leather": {
+      "colourA": "#1d1715",
+      "colourB": "#4a3428",
+      "roughness": [
+        0.42,
+        0.7
+      ],
+      "metalness": 0,
+      "tileM": 0.12,
+      "depthM": 0.0006,
+      "cavity": 0.3,
+      "stainTileM": 0.5,
+      "stain": 0.15,
+      "layer": {
+        "seed": 8202,
+        "steps": [
+          {
+            "kind": "dots",
+            "cells": 70,
+            "share": 0.95,
+            "radius": [
+              0.5,
+              0.8
+            ],
+            "amount": 0.25
+          },
+          {
+            "kind": "strokes",
+            "count": 26,
+            "length": [
+              0.15,
+              0.5
+            ],
+            "width": [
+              0.004,
+              0.01
+            ],
+            "turn": 0.1,
+            "spread": 0.6,
+            "amount": -0.7,
+            "tone": 0.6
+          },
+          {
+            "kind": "noise",
+            "cellsU": 5,
+            "cellsV": 5,
+            "octaves": 3,
+            "amount": 0.25,
+            "tone": 0.25,
+            "maskCells": 3,
+            "maskLow": 0.5,
+            "maskHigh": 0.75
+          }
+        ]
+      }
+    },
+    "satin": {
+      "colourA": "#eadcbc",
+      "colourB": "#d8c8a4",
+      "roughness": [
+        0.3,
+        0.38
+      ],
+      "metalness": 0,
+      "tileM": 0.06,
+      "depthM": 8e-05,
+      "cavity": 0.1,
+      "stainTileM": 0.31,
+      "stain": 0.05,
+      "sheen": 1.0,
+      "sheenColour": "#fff4dc",
+      "anisotropy": 0.7,
+      "layer": {
+        "seed": 8303,
+        "steps": [
+          {
+            "kind": "weave",
+            "pattern": "satin",
+            "threadsU": 220,
+            "threadsV": 220,
+            "amount": 0.5,
+            "tone": 0.5
+          },
+          {
+            "kind": "noise",
+            "cellsU": 3,
+            "cellsV": 3,
+            "octaves": 3,
+            "amount": 0.5
+          }
+        ]
+      }
+    },
+    "knit": {
+      "colourA": "#b7a585",
+      "colourB": "#7f6f55",
+      "roughness": [
+        0.95,
+        0.95
+      ],
+      "metalness": 0,
+      "tileM": 0.08,
+      "depthM": 0.0011,
+      "cavity": 0.5,
+      "stainTileM": 0.29,
+      "stain": 0.06,
+      "sheen": 0.4,
+      "sheenColour": "#d8c8a8",
+      "layer": {
+        "seed": 8404,
+        "steps": [
+          {
+            "kind": "weave",
+            "pattern": "rib",
+            "threadsU": 22,
+            "threadsV": 44,
+            "amount": 0.8,
+            "tone": 0.6
+          },
+          {
+            "kind": "noise",
+            "cellsU": 90,
+            "cellsV": 90,
+            "octaves": 2,
+            "amount": 0.12
+          }
+        ]
+      }
+    },
+    "denim": {
+      "colourA": "#3c5884",
+      "colourB": "#c5cedb",
+      "roughness": [
+        0.9,
+        0.92
+      ],
+      "metalness": 0,
+      "tileM": 0.08,
+      "depthM": 0.00035,
+      "cavity": 0.4,
+      "stainTileM": 0.41,
+      "stain": 0.15,
+      "sheen": 0.2,
+      "sheenColour": "#8aa0c8",
+      "layer": {
+        "seed": 8505,
+        "steps": [
+          {
+            "kind": "weave",
+            "pattern": "twill",
+            "threadsU": 100,
+            "threadsV": 100,
+            "amount": 0.7,
+            "tone": 0.55
+          },
+          {
+            "kind": "noise",
+            "cellsU": 50,
+            "cellsV": 50,
+            "octaves": 2,
+            "amount": 0.15,
+            "tone": 0.1
+          }
+        ]
+      }
+    },
+    "backdrop": {
+      "colourA": "#8e8e8e",
+      "colourB": "#868686",
+      "roughness": [
+        0.95,
+        0.95
+      ],
+      "metalness": 0,
+      "tileM": 0.5,
+      "depthM": 0.0002,
+      "cavity": 0.05,
+      "stainTileM": 1.7,
+      "stain": 0.03,
+      "layer": {
+        "seed": 9001,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 40,
+            "cellsV": 40,
+            "octaves": 2,
+            "amount": 0.3
+          }
+        ]
+      }
+    },
+    "plain": {
+      "colourA": "#b8b0a0",
+      "colourB": "#a39b8c",
+      "roughness": [
+        0.85,
+        0.9
+      ],
+      "metalness": 0,
+      "tileM": 0.4,
+      "depthM": 0.0005,
+      "cavity": 0.1,
+      "stainTileM": 1.1,
+      "stain": 0.05,
+      "layer": {
+        "seed": 9002,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 30,
+            "cellsV": 30,
+            "octaves": 3,
+            "amount": 0.3,
+            "tone": 0.2
+          }
+        ]
+      }
+    },
+    "smoke": {
+      "note": "Not a surface: the smoke's slow shapes. Only the height of this layer is read, as how thick the smoke is.",
+      "layer": {
+        "seed": 9107,
+        "steps": [
+          {
+            "kind": "noise",
+            "cellsU": 4,
+            "cellsV": 4,
+            "octaves": 5,
+            "amount": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "bench": {
+    "note": "The look builder's bench: test things hung under the lamp's live light for stills (src/world/bench.ts). Drawn only when the page's address asks for it (bench=...); never in play.",
+    "at": [
+      0,
+      1.02,
+      0.45
+    ],
+    "ballRadiusM": 0.09,
+    "clothRadiusM": 0.055,
+    "clothGapM": 0.125,
+    "card": {
+      "behindM": 0.22,
+      "wide": 1.3,
+      "high": 1.0
+    }
   }
 }
