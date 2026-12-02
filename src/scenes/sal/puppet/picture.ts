@@ -37,6 +37,18 @@ export const THING_PX = {
   cards: { You: [789.4, 1032.8] },
 } as const;
 
+/**
+ * STAND-IN copies of two things the table helper places and picture T does not draw (src/scenes/table/layout.ts
+ * on agent/scenes-table at f6b2d9b: LINE.radius and ROWS): the ring a thing must be inside to be past a seat's
+ * line, and the middle of each seat's row of cards on the felt, room x and z in metres. Kept here, in one
+ * place, only until that folder is on main; then these two are read from it (tests/men.test.ts checks they
+ * agree with it as soon as it is there).
+ */
+export const TABLE_STAND_IN = {
+  lineRadiusM: 0.16,
+  rows: { You: [0, 0.418], Sal: [-0.03, -0.255], Vince: [-0.26, -0.11], Donnie: [0.255, -0.095] },
+} as const;
+
 /** A pixel of picture T as a place on the floor plan: room x (to the player's right) and z (toward the player). */
 export const fromPictureT = (px: readonly [number, number] | readonly number[]): [number, number] => [
   (px[0] - PICTURE_T.centre[0]) / PICTURE_T.pixelsPerMetre,
@@ -55,7 +67,7 @@ export const HEIGHT_PX: Readonly<Record<ManName, number>> = { Vince: 1597, Sal: 
  *   chairSeatM      the height of a chair's seat above the floor. Picture T only says the crate is "seat
  *                   height"; this is an ordinary chair.
  */
-export const NOT_IN_CONFIG = { vinceStandingM: 1.8, chairSeatM: 0.46 } as const;
+export const NOT_IN_CONFIG = { vinceStandingM: 1.8, chairSeatM: 0.45 } as const;
 
 /** How tall a man stands, in metres: Vince's height times seat.heightsRelativeToVince. */
 export const standingM = (man: ManName, c: ShowcaseConfig = config): number => NOT_IN_CONFIG.vinceStandingM * c.seat.heightsRelativeToVince[man];
