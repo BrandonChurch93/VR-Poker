@@ -83,13 +83,19 @@ varying vec3 wNormal;
 varying vec2 wUv;
 varying vec3 wRoom;
 `;
-const AT_VERTEX = /* glsl */ `
+// Where a pattern is cut from. It is put right after three.js's begin_vertex, where \`transformed\` is still the
+// point as the file has it: before morphtarget_vertex and skinning_vertex move it. The normal that picks which of
+// the three faces a point reads is the file's too (\`normal\`), not \`objectNormal\`: three.js has turned that one by
+// the morphs and the bones already (morphnormal_vertex, skinnormal_vertex stand before begin_vertex). So on a
+// mesh that bones or morphs move, a pattern stays on the cloth: the same point reads the same value at every pose.
+// On a still mesh \`objectNormal\` is \`normal\`, and nothing changes.
+export const AT_VERTEX = /* glsl */ `
 #ifdef W_ROOM
   wAt = (modelMatrix * vec4(transformed, 1.0)).xyz;
-  wNormal = normalize(mat3(modelMatrix) * objectNormal);
+  wNormal = normalize(mat3(modelMatrix) * vec3(normal));
 #else
   wAt = transformed;
-  wNormal = objectNormal;
+  wNormal = vec3(normal);
 #endif
   wUv = uv;
   wRoom = (modelMatrix * vec4(transformed, 1.0)).xyz;
