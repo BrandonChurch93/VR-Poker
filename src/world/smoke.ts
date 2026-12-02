@@ -116,6 +116,8 @@ void main() {
 const smokeMaterial = (name: string, uniforms: Record<string, THREE.IUniform>, vertex: string, fragment: string): THREE.MeshBasicMaterial => {
   const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   material.name = name;
+  // Kept on the material, so whoever holds it can read its numbers (the stand-in flag among them).
+  (material as unknown as { uniforms: typeof uniforms }).uniforms = uniforms;
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = vertex;

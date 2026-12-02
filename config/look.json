@@ -54,11 +54,11 @@
     "note": "`amount` and `layers` are read by the Phase 0 test scene. The rest is the room's smoke (src/world/smoke.ts): a slow layer under the lamp made of `sheets` flat sheets between two heights, and thin threads that rise from fixed places. All of it is a function of the tick and the seed. Starting numbers; none judged.",
     "colour": "#d8d0c4",
     "sheet": {
-      "sheets": 14,
-      "fromY": 1.18,
-      "toY": 1.5,
-      "acrossM": 2.6,
-      "density": 0.045,
+      "sheets": 8,
+      "fromY": 1.38,
+      "toY": 1.56,
+      "acrossM": 1.3,
+      "density": 0.03,
       "cellM": 0.9,
       "driftMPerS": 0.012,
       "turnPerS": 0.006,
@@ -211,7 +211,7 @@
     },
     "plaster": {
       "colourA": "#c6b08d",
-      "colourB": "#987f62",
+      "colourB": "#aba293",
       "roughness": [
         0.9,
         0.95
@@ -224,7 +224,7 @@
       "stain": 0.25,
       "bandY": 0.98,
       "bandSoft": 0.02,
-      "bandColour": "#7f7e68",
+      "bandColour": "#8c836b",
       "layer": {
         "seed": 4401,
         "steps": [

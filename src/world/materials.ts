@@ -117,9 +117,10 @@ uniform float neonLevel;
 uniform vec3 uBulb;
 uniform vec3 uTube;
 uniform vec3 uRelight;
+#endif
+// The stand-in flag: in the \`standins\` view a flagged material is the one stand-in colour, baked or not.
 uniform float flagged;
 uniform vec3 uFlagColour;
-#endif
 // Mikkelsen's surface gradient: turns the normal by a height's change across the screen, in metres.
 vec3 wTurned(vec3 at, vec3 n, vec2 dH, float face) {
   vec3 sx = dFdx(at);
@@ -210,6 +211,15 @@ const BAKED_LIGHTS = /* glsl */ `
   }
 `;
 
+/** The last word before the pixel is written: a flagged material is the stand-in colour and nothing else. */
+export const AT_FLAG = /* glsl */ `if (flagged > 0.5) outgoingLight = uFlagColour;`;
+
+/** Flags one of the shared materials (or takes the flag off): the \`standins\` view of a thing that wears it. */
+export const flagMaterial = (material: THREE.Material, on: boolean): void => {
+  const uniforms = (material as unknown as { uniforms?: { flagged?: { value: number } } }).uniforms;
+  if (uniforms?.flagged) uniforms.flagged.value = on ? 1 : 0;
+};
+
 export interface WorldMaterialOptions {
   space?: Space;
   /** The room's baked light: the material then takes its matte light from the bake. */
@@ -245,6 +255,8 @@ export const worldMaterial = (name: MaterialName, tier: Tier, options: WorldMate
     wRough: { value: new THREE.Vector2(n.roughness[0], n.roughness[1]) },
     wStain: { value: new THREE.Vector4(1 / n.stainTileM, n.stain, n.bandY ?? 0, n.bandSoft ?? 1) },
     wBand: { value: new THREE.Color(n.bandColour ?? "#000000") },
+    flagged: { value: 0 },
+    uFlagColour: { value: new THREE.Color(STAND_IN_COLOUR) },
     ...(options.baked ?? {}),
   };
   // The uniforms are kept on the material, so whoever holds it can read the levels the room hands on.
@@ -258,7 +270,8 @@ export const worldMaterial = (name: MaterialName, tier: Tier, options: WorldMate
       .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>\n${AT_ROUGH}`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${AT_NORMAL}`)
       .replace("#include <lights_fragment_begin>", `#ifdef W_BAKED\n${BAKED_LIGHTS}\n#else\n#include <lights_fragment_begin>`)
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n#endif");
+      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n#endif")
+      .replace("#include <opaque_fragment>", `${AT_FLAG}\n#include <opaque_fragment>`);
   };
   material.customProgramCacheKey = () => `world.${Object.keys(defines).sort().join(".")}`;
   return material;

@@ -14,7 +14,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { lampPlaces } from "./room";
-import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, groupGains, worldMaterial, type MaterialName } from "../../world";
+import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -452,6 +452,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.lampLevel.value = lampLevel;
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
+    flagMaterial(enamel, flagged);
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, 1, lampLevel));

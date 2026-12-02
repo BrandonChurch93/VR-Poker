@@ -72,6 +72,17 @@ The tiers name the samples (1, 4, 16) and the asset set (rough shapes and 512 px
 one shadow map (2048 px) and the live lights (one spot, one point, one sky light) are the same in all tiers.
 Triangles and draw calls for each sample are unchanged by the look: rough 51,878 triangles and 616 draws; film 386,508 and 616
 (MEASURED at c6512b9). With the smoke of this folder in the room (2 draws) and the shade's inside (1 draw): film 390,462 triangles and 614 draws (MEASURED, round 3).
+
+Measured again with the smoke in the room, alone on the machine, Dec 2, 2026, 6:17 AM MT (same frame, second drawing, seconds):
+
+| Tier | c9c370d | now (round 5) | triangles and draws a sample, now |
+| --- | --- | --- | --- |
+| rough | 0.2 | 0.5 | 53,696 and 615 (51,878 and 616 at c9c370d) |
+| preview | 0.9 | 2.6 | 390,014 and 615 (386,508 and 616 at c9c370d) |
+| film | 3.6 | 11.0 | 390,014 and 615 |
+
+(The same c9c370d film frame read 3.0 s at 5:29 and 3.6 s at 6:17: the machine's own spread is about a fifth.)
+The smoke is 2 draws (8 sheets as one, 2 threads as one). Textures on the page: 14 now, 4 at c9c370d.
 Against `budgets.rough` (200,000 triangles, 100 draw calls, 256 MB of textures; STATED starting numbers): the triangles are
 under; the draws are over as they were before the look (the room's and the stand-ins' shapes, not the materials).
 
@@ -97,18 +108,34 @@ The approved pictures are only ever read as copies under `out/work/`.
 
 ## Looks tried, by count
 
-Rounds 1 to 3 (Dec 2, 2026), all counted as one round against the limit of 12 a part: room light and materials 10 looks
-(r1, r2, r3 at full size and seven previews); clay and eye 10 looks; cloths 4 looks; smoke 3 looks.
+Rounds 1 to 5 (Dec 2, 2026), all counted as one round against the limit of 12 a part: room light and materials 12 looks
+(r1 to r4 at full size and eight previews; round 5 changed the smoke only); clay and eye 10 looks; cloths 4 looks;
+smoke 5 looks (one preview and round 5 for the sheets raised to the lamp).
 
 Patch distance, MEASURED (15 fixed patches, mean / largest), film tier, 2720x1530, frame 33, hand.before-draw, seed 1987:
 
-| View | c9c370d | round 1 | round 2 | round 3 |
-| --- | --- | --- | --- | --- |
-| V1 | 21.195 / 40.343 | 20.886 / 40.331 | 19.273 / 40.381 | 18.746 / 39.489 |
-| V2 | 18.139 / 36.249 | 30.685 / 54.585 | 17.998 / 36.249 | 20.953 / 36.249 |
-| V3 | 26.911 / 47.528 | 19.108 / 35.696 | 24.047 / 44.375 | 18.957 / 35.696 |
+| View | c9c370d | round 1 | round 2 | round 3 | round 4 | round 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| V1 | 21.195 / 40.343 | 20.886 / 40.331 | 19.273 / 40.381 | 18.746 / 39.489 | 18.748 / 39.489 | 18.473 / 40.352 |
+| V2 | 18.139 / 36.249 | 30.685 / 54.585 | 17.998 / 36.249 | 20.953 / 36.249 | 20.271 / 36.249 | 20.638 / 36.249 |
+| V3 | 26.911 / 47.528 | 19.108 / 35.696 | 24.047 / 44.375 | 18.957 / 35.696 | 19.490 / 35.696 | 19.559 / 35.696 |
 
+The three means together: 66.245 at c9c370d, 58.656 in round 3, 58.509 in round 4, 58.670 in round 5.
+Round 4 changed the plaster's second colour and the wall's lower band. Round 5 changed the smoke only: the sheets went from
+eye height (1.18 to 1.5 m, 14 sheets, 2.6 m across, density 0.045) up to the lamp (1.38 to 1.56 m, 8 sheets, 1.3 m across, density 0.03).
 Most of V1's patches lie on the men's stand-ins, which this folder does not draw.
+
+Wall crops of the first seat's frame, mean linear light (Y), MEASURED (V1's copy / c9c370d / round 5 / round 5 with the lamp off):
+wall beside the door 0.271 / 0.061 / 0.114 / 0.022; ceiling 0.080 / 0.081 / 0.127 / 0.015; wall upper right 0.095 / 0.024 / 0.064 / 0.008;
+the door's pink 0.130 / 0.119 / 0.166 / 0.076. (Round 3's 0.107 and 0.162 for the wall upper right and the ceiling had the smoke's
+sheets in front of them.)
+
+The `standins` view, MEASURED at the first seat (preview, 1360x765): 99.89% of the picture is one colour, #f71fcc (the stand-in
+colour after the grade), the smoke and every wall, floor and keg among it; 1,109 pixels are not: 13 small red marks on the table
+(#ea394b, about 14 by 7 pixels each), a row 2 pixels high at the door's top (#cb009f) and 25 pixels at the table's edge. Which
+shapes those are is UNKNOWN to this folder; none wears a material of `src/world/`. The scene swaps every marked mesh's material
+for one flagged material in that view (`src/capture/gamescene.ts`); the look's materials also take the flag themselves
+(`flagged`, `uFlagColour`; `flagMaterial`), tested in `tests/world.flag.test.ts`.
 
 ## Known gaps (said, not hidden)
 
@@ -116,8 +143,9 @@ Most of V1's patches lie on the men's stand-ins, which this folder does not draw
 - Smoke: NOT DONE: disturbance by hands and thrown things; thickening over the night. The threads start at stand-in places.
 - The men, the table, the hands and the loose things are still unlit stand-ins of other folders: they do not wear these materials yet.
 - The headset path applies no gain, lift or saturation; `gradeNumbers()` is the one place to ask (kit/REQUESTS.md row 5).
-- Sal's head file has its eyeballs inside out (MEASURED: every triangle and normal faces the middle); the bench draws their backs turned until the file is put right.
+- Sal's head file as this branch builds it has its eyeballs inside out (MEASURED: every triangle and normal faces the middle). The bench tests the file and draws an inside-out eyeball's back. The head's builder turned them out at `agent/blender-look` 54bcf06 (its measure: 696 of 696 triangles facing out); that head is not on `main` yet. When it is the one the bench loads, take `insideOut()` out of `bench.ts`.
 - The bulb hangs below the shade's rim in the room's shapes; V1 hides it.
-- The lamp's lit ceiling: the bake lights the ceiling above the shade more than V1 shows (crop `ceiling`, linear Y: V1 0.080, round 3 0.162). The bake is the pipeline's.
+- The bake lights the ceiling 1.6 times V1's and the wall beside the door 0.42 of V1's (round 5). One gain a group cannot move them apart: a request for the room's bake is written (HANDOVER.md).
+- The smoke's haze under the lamp is not seen as a haze in the first seat's still at round 5; one thread is seen.
 - The eye's highlight from the lamp is not seen from the front at the bench: the lamp is overhead and the lid covers where it falls.
 - The grade and the live lamp were not checked against a grey card.
