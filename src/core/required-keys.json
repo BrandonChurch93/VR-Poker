@@ -240,6 +240,7 @@
   "faces.live.shoulderDelaySeconds",
   "faces.live.shoulderSeconds",
   "faces.live.headShare",
+  "faces.live.neckShare",
   "faces.live.eyeComfortDegrees",
   "faces.live.headMaxDegrees",
   "faces.live.shoulderFromDegrees",
