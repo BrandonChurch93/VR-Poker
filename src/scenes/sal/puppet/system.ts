@@ -87,6 +87,12 @@ export const cutsForTest = { eased: true };
 
 /** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
 export const IDLE_PICKS = 720720;
+/**
+ * How many puppet steps back `befores` reaches: the stand-in's longest eased move at a cut
+ * (`CUT_MOVE_MOST_SECONDS`, three plain moves: 0.6 s, 9 puppet steps at 15 a second).
+ */
+export const BEFORES_STEPS = 9;
+
 /** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
 export const idlePickAfter = (before: number, drawn: number): number => {
   let pick = drawn;
@@ -174,7 +180,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
     // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
     // puppet step): `before` then stays the one before it.
-    if (s.before === null || s.actionSince !== T) s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+    if (s.before === null || s.actionSince !== T) {
+      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+      // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
+      // every start that began less than BEFORES_STEPS puppet steps before this tick, and the one before
+      // those, where the chain ends. A drawer that eases out of a row finds the rows it was still easing
+      // out of in it.
+      const list = [];
+      for (const b of [s.before, ...s.befores]) {
+        list.push(b);
+        if (T - b.since >= BEFORES_STEPS * k) break;
+      }
+      s.befores = list;
+    }
     // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
     s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
     s.lineSinceAtStart = s.lineSince;

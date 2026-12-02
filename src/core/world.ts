@@ -220,6 +220,15 @@ export interface HandsSlice {
  */
 export const ROWS_WHOLE_MEN: readonly ManName[] = ["Sal"];
 
+/** One start of a man's, as `before` and `cutOf` name it: the action, its variant, the tick it began, and the line as it stood on that tick. */
+export interface Before {
+  action: string;
+  variant: number;
+  since: number;
+  line: string | null;
+  lineSince: number;
+}
+
 export interface ManState {
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
@@ -280,7 +289,17 @@ export interface ManState {
    * an idle begins, so at the start that follows an idle it is still that idle's. An action that began and was
    * followed on one and the same tick was never drawn and is never named here. The stand-in does not read it.
    */
-  before: { action: string; variant: number; since: number; line: string | null; lineSince: number } | null;
+  before: Before | null;
+  /**
+   * The starts before the action he is doing now, newest first, each in `before`'s shape: `befores[0]` is
+   * `before`. It holds every start whose `since` is less than 9 puppet steps (the stand-in's longest eased
+   * move at a cut, `CUT_MOVE_MOST_SECONDS`) before `actionSince`, and the one before those, where the chain
+   * ends. For a drawer that eases out of a row: when an action starts inside the ease of the start before,
+   * it finds from this list the rows he was still easing out of, and keeps no history of its own (asked by
+   * the scene's third owner, Dec 2, 2026, 2:45 PM MT). Written with `before`, on the same starts; empty
+   * until his first start. The stand-in does not read it.
+   */
+  befores: Before[];
   /**
    * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
    * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
@@ -650,6 +669,7 @@ const stillMan = (): ManState => ({
   lineAtStart: null,
   lineSinceAtStart: 0,
   before: null,
+  befores: [],
   idlePick: 0,
   cards: "none",
   lineUntil: 0,

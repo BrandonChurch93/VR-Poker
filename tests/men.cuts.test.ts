@@ -16,8 +16,8 @@ import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
-import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest } from "../src/scenes/sal/puppet/pose";
-import { cutsForTest } from "../src/scenes/sal/puppet/system";
+import { CUT_MOVE_MOST_SECONDS, frameOf, pointOf, poseOf, sizesOf, trunkAtRest } from "../src/scenes/sal/puppet/pose";
+import { BEFORES_STEPS, cutsForTest } from "../src/scenes/sal/puppet/system";
 
 type V = readonly [number, number, number];
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -34,7 +34,7 @@ interface Read {
   lastTick: number;
   /** A hash of the game's and the talk's slices, chained tick by tick. */
   game: string;
-  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[] }>;
+  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
 }
 
 /** Where his hands and his two own things are: a thing is in the hand that holds it, on its way when a cut took it out, and else at its own place. */
@@ -54,10 +54,10 @@ const play = (seed: number, eased: boolean): Read => {
   cutsForTest.eased = eased;
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const men = {} as Read["men"];
-  const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean }>;
+  const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
   for (const m of MEN) {
-    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [] };
-    st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false };
+    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
+    st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
   }
   let chain = createHash("sha256").update(String(seed)).digest("hex");
   let last = 0;
@@ -84,6 +84,26 @@ const play = (seed: number, eased: boolean): Read => {
         const saidBefore = JSON.stringify(s.before ? { action: s.before.action, variant: s.before.variant, since: s.before.since } : null);
         const wantedBefore = JSON.stringify({ action: m.action, variant: m.variant, since: m.since });
         if (m.action !== "" && saidBefore !== wantedBefore) o.saidWrong.push(`${man} at tick ${w.tick}: before is ${saidBefore}, not ${wantedBefore}`);
+        // And `befores`, newest first: every start that began less than 9 puppet steps before this tick, and
+        // the one before those, where the chain ends. Held against this file's own list of his starts.
+        // At his first start this file has seen no start of his: the list is then the one entry `before`, his
+        // rest from the first tick (held two lines below), and this file's list begins with it.
+        if (m.action !== "") m.hist.unshift({ action: m.action, variant: m.variant, since: m.since });
+        else {
+          if (s.befores.length !== 1) o.saidWrong.push(`${man} at tick ${w.tick}: his first start has ${s.befores.length} entries in befores, not 1`);
+          m.hist = s.befores.map((b) => ({ action: b.action, variant: b.variant, since: b.since }));
+        }
+        const wantedList: typeof m.hist = [];
+        for (const b of m.hist) {
+          wantedList.push(b);
+          if (w.tick - b.since >= BEFORES_STEPS * k) break;
+        }
+        const saidList = JSON.stringify(s.befores.map((b) => ({ action: b.action, variant: b.variant, since: b.since })));
+        if (saidList !== JSON.stringify(wantedList)) o.saidWrong.push(`${man} at tick ${w.tick}: befores is ${saidList}, not ${JSON.stringify(wantedList)}`);
+        if (s.befores.length > 0 && JSON.stringify(s.befores[0]) !== JSON.stringify(s.before)) o.saidWrong.push(`${man} at tick ${w.tick}: befores[0] is not before`);
+        o.starts++;
+        if (s.befores.length > 1) o.beforesMany++;
+        o.beforesMost = Math.max(o.beforesMost, s.befores.length);
         if (wasCut) {
           o.cuts++;
           m.cutAt = w.tick;
@@ -175,6 +195,13 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
 
   it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start", () => {
     for (const seed of SEEDS) for (const man of MEN) for (const eased of [true, false]) expect(read(seed, eased).men[man].saidWrong, `seed ${seed}, eased ${eased}`).toEqual([]);
+    // `befores` reaches as far back as the stand-in's longest eased move at a cut: 9 puppet steps.
+    expect(BEFORES_STEPS).toBe(Math.round(CUT_MOVE_MOST_SECONDS * config.clock.puppetStepHz));
+    for (const seed of SEEDS) {
+      const men = read(seed, true).men;
+      for (const man of MEN) expect(men[man].starts, `seed ${seed}, ${man}: starts read`).toBeGreaterThan(0);
+      console.log(`MEASURED befores, seed ${seed}: ${MEN.map((man) => `${man} ${men[man].starts} starts, ${men[man].beforesMany} with more than one entry, the longest list ${men[man].beforesMost}`).join("; ")}`);
+    }
   }, 900_000);
 
   it("the game and the talk are the same on every tick with the cuts eased and as they were before", () => {
