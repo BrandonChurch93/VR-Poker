@@ -3496,21 +3496,11 @@
    "kind": "sound",
    "pieces": [
     {
-     "file": "sfx/rocket.launch.1",
-     "seconds": 3,
-     "loop": null,
-     "peakDb": -1.1,
-     "index": 0,
-     "id": "rocket.launch.1",
-     "take": 1,
-     "source": "audio/sfx/cuts/rocket.launch.piece1.wav"
-    },
-    {
      "file": "sfx/rocket.launch.2",
      "seconds": 3,
      "loop": null,
      "peakDb": -1.1,
-     "index": 1,
+     "index": 0,
      "id": "rocket.launch.2",
      "take": 2,
      "source": "audio/sfx/cuts/rocket.launch.piece2.wav"
@@ -7970,6 +7960,11 @@
    "row": "ext.down",
    "take": 1,
    "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+  },
+  {
+   "row": "rocket.launch",
+   "take": 1,
+   "why": "take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   }
  ],
  "listenFirst": [
@@ -28025,58 +28020,6 @@
     }
    },
    {
-    "id": "rocket.launch.1",
-    "row": "rocket.launch",
-    "kind": "one",
-    "group": "shop",
-    "take": 1,
-    "source": "audio/sfx/cuts/rocket.launch.piece1.wav",
-    "machineChecks": "not passed: its one remake is due",
-    "gainDb": -0.8,
-    "take_file": "rocket.launch.take1.wav",
-    "sounding": {
-     "start": 0.04,
-     "end": 2.39
-    },
-    "seconds": 3,
-    "files": {
-     "opus": {
-      "file": "public/audio/opus/sfx/rocket.launch.1.ogg",
-      "bytes": 46858,
-      "sha256": "47fac702ede6752a",
-      "seconds": 3,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -1.1,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
-       ]
-      }
-     },
-     "mp3": {
-      "file": "public/audio/mp3/sfx/rocket.launch.1.mp3",
-      "bytes": 73172,
-      "sha256": "b38da2d6084910da",
-      "seconds": 3,
-      "channels": 2,
-      "rate": 48000,
-      "peakDb": -1.2,
-      "readBack": {
-       "pass": true,
-       "lines": [
-        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.4 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
-       ]
-      }
-     }
-    }
-   },
-   {
     "id": "rocket.launch.2",
     "row": "rocket.launch",
     "kind": "one",
@@ -36876,6 +36819,11 @@
     "row": "ext.down",
     "take": 1,
     "why": "1 of the 2 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
+   },
+   {
+    "row": "rocket.launch",
+    "take": 1,
+    "why": "take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
    }
   ]
  }
