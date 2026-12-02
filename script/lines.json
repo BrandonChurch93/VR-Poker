@@ -6269,15 +6269,15 @@
   "trailer": true,
   "optional": false,
   "to": "the table",
-  "how": "one short laugh, it escapes him",
+  "how": "laughing, caught off guard, quick",
   "lands": "a beat",
   "gap_seconds": 0.75,
   "tone_shared": false,
-  "tag": "[one short laugh, it escapes him]",
+  "tag": "[laughing, caught off guard, quick]",
   "added": false,
-  "sound_lead": "chuckles",
+  "sound_lead": "laughs",
   "sound_mid": [],
-  "v4": "[one short laugh, it escapes him] [chuckles] Heh."
+  "v4": "[laughing, caught off guard, quick] [laughs] Heh."
  },
  {
   "id": "C6.22",
