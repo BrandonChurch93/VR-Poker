@@ -12,7 +12,7 @@ import { patchBoxes, meanLinear, labOf, deltaE, patchMeasure, trendOf, steppingO
 // @ts-expect-error plain JavaScript helper command
 import { MEASURES } from "../tools/measure.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { filesHash, flagsIn, shapeFaults, checkPart, STATES } from "../tools/parts.mjs";
+import { filesHash, flagsIn, shapeFaults, checkPart, STATES, flagNames } from "../tools/parts.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { packOrder, itemName, piecesOf } from "../tools/pack.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -163,6 +163,19 @@ describe("parts", () => {
       { id: "sal.action.push-a-bet", file: "x.ts", line: 2 },
       { id: "sal.body", file: "x.ts", line: 3 },
     ]);
+  });
+  it("reads a flag whose id is put together in the code as every part its fixed words fit", () => {
+    expect(flagNames("table.felt", "table.felt")).toBe(true);
+    expect(flagNames("table.felt", "table.felt.edge")).toBe(false);
+    expect(flagNames("${UNIT[man]}.body", "sal.body")).toBe(true);
+    expect(flagNames("${UNIT[man]}.body", "sal.head")).toBe(false);
+    expect(flagNames("${UNIT[man]}.${part}", "vince.head")).toBe(true);
+    expect(flagNames("${UNIT[man]}.action.idle-at-the-table", "donnie.action.idle-at-the-table")).toBe(true);
+    expect(flagNames("${UNIT[man]}.action.idle-at-the-table", "donnie.actionXidle-at-the-table")).toBe(false);
+    const [flag] = flagsIn("standIn(`${UNIT[man]}.body`);", "men.ts");
+    expect(flag.id).toBe("${UNIT[man]}.body");
+    const built = { id: "sal.body", unit: "sal", group: "body", state: "built", files: [], standInHash: "" };
+    expect(checkPart(built, [flag]).why.join(" ")).toContain("flagged as a stand-in in men.ts:1");
   });
   it("reads the register's shape", () => {
     expect(STATES).toEqual(["stand-in", "built", "fallback"]);
