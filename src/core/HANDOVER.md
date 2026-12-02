@@ -1,7 +1,7 @@
 # Hand-over of the engine's owner (the sixth one)
 
 Started Dec 2, 2026, 11:32 AM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
-sixth owner's, brought up to date at 12:46 PM MT, at the end of his time. The fifth owner's hand-over stands below it,
+sixth owner's, brought up to date at 12:58 PM MT, at the end of his time. The fifth owner's hand-over stands below it,
 unchanged, then the fourth's, and each is right where this part does not say otherwise.
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. "The browser" is headless Chromium on the build machine,
@@ -232,6 +232,59 @@ repo. It steps the same night, and for each of Sal's lines of `world.talk.starte
 of kind "business" it reads `manPose(world, "Sal")`: `holdsR`, and the distance of `handR` to `mouth`, at the
 start and on every tick the line and the action both still run.)
 
+## A TRIAL, NOT TO BE JOINED BEFORE THE LEAD'S WORD (his ruling B231, mail of 12:47 PM MT), commit d2e958ce
+
+Built, in src/scenes/sal/puppet/system.ts only (`CUT_BY_HIS_OWN_LINE`, and one line before the action's end is
+looked at): on the puppet step a line of a man's own starts while a sip he picked himself still runs, the sip
+is cut as an action of the game cuts it: `start` of his rest, from where his hands are. A puff and the deck
+are left alone. It is written for all three men (the file steps all three); a line, a wordless sound and a cue
+of his own all cut it (the talk calls all three his voice, src/talk/check.ts line 18). To take the trial out:
+revert d2e958ce. tests/men.sipcut.test.ts, 1 test, 5 s; it fails on the tree before ("Sal still sips at tick
+5366, line A6.04 of tick 5362"). MEASURED with it: 11 files of the men, the talk and the night, 97 passed, 138 s.
+
+MEASURED, the tree before (f1a03093) and the trial, whole nights (`npx tsx out/work/scratch/sipcut.ts <seed>`,
+scratch, not in the repo, 12 to 25 s each). "At his mouth" is within 0.05 m of the pose's mouth point, counted
+on every tick a line of his own is said.
+
+| Sal | Seed 2 before | after | Seed 1987 before | after | Seed 3 before | after |
+| --- | --- | --- | --- | --- | --- | --- |
+| The night's last tick | 67059 | 67059 | 113921 | 113921 | 96524 | 96524 |
+| Lines started in the night | 385 | 385 | 658 | 658 | 524 | 524 |
+| Lines said with the glass at his mouth, and their ticks | 2, 35 | 1, 3 | 3, 109 | 1, 1 | 2, 12 | 1, 4 |
+| Lines said with the right hand at his mouth, and their ticks | 5, 44 | 5, 58 | 8, 168 | 7, 60 | 6, 64 | 5, 60 |
+| Own-picked actions that ran whole | 30 | 26 | 41 | 36 | 38 | 35 |
+| Cut by the game, by a reaction, by his own line | 34, 2, 0 | 32, 2, 6 | 50, 3, 0 | 50, 3, 5 | 49, 7, 0 | 48, 7, 4 |
+
+The ticks left after the trial (3, 1 and 4) are the ticks between the line's start and the puppet step that
+sees it: the men step 15 times a second and read the talk as it stood a tick ago. The right hand's ticks in
+seed 2 went UP, 44 to 58: the cause is not measured (by the code, a man who is cut looks at the one he speaks
+to, and his later looks are drawn anew, so his mouth point stands elsewhere at his later puffs).
+Vince: glass at his mouth 0 and 0 lines (seed 2), 1 line of 4 ticks then 0 (seed 1987), 1 line of 28 ticks
+then 0 (seed 3); cut by his own line 0, 2 and 2. Donnie: 0 lines before and after on all three seeds; cut by
+his own line 3, 4 and 2.
+
+THE GLASS JUMPS, IT DOES NOT TRAVEL, and it does so at the game's cuts of today too. What "the glass" is here:
+the stand-in draws a mark in his hand while `holdsR` is set (src/scenes/sal/puppet/draw.ts line 151) and the
+men's code never moves the table's glass, which stays on the felt. So the move below is the distance from his
+hand to the glass's place on the table on the tick the hold ends. The largest move in one tick, in mm, over
+the 60 ticks from each cut of a sip with the glass in the hand:
+
+| | The game's and the reactions' cuts today (the tree before) | The cuts by his own line (the trial) |
+| --- | --- | --- |
+| Sal, the glass | 591 (seed 2), 591 (seed 1987), 581 (seed 3) | 597 (seed 2, 2 of 6 cuts held the glass), 591 (seed 1987, 4 of 5), 591 (seed 3, 4 of 4) |
+| Sal, the right hand | 790, 742, 486 | 403, 377, 377 |
+| Vince, the glass | 558, 558, none held | none, 558 (2 of 2), 246 (2 of 2) |
+| Vince, the right hand | 323, 385, none held | none, 366, 286 |
+| Donnie, the glass | 505, 505, 505 | 505 (2 of 3), none held (0 of 4), none held (0 of 2) |
+| Donnie, the right hand | 431, 399, 415 | 217, none held, none held |
+
+SO: THE CUT BY HIS OWN LINE MAKES THE GLASS JUMP 597 mm IN SEED 2, 6 mm FURTHER THAN THE FURTHEST OF THE GAME'S
+CUTS TODAY (591 mm). Not mended: the lead rules on the number. The right hand moves less in one tick at these
+cuts than at the game's.
+The takes do not move with the trial (MEASURED): determinism hand.whole seed 1987 76fe866b… twice, every check
+passed, 41 s; review.hand seed 27 6daa5376…, 26 s. No line of a man's own meets a sip of his in those ticks.
+NOT run on the trial: the whole `npx vitest run` (the run of record above is of 17ae3222).
+
 ## THE WHOLE RUN OF RECORD, AND WHAT IS PUSHED
 
 MEASURED: `npx vitest run` on 17ae3222, alone on the machine (0 other runs, 0 browsers of the owner's), 12:30:47
@@ -251,7 +304,8 @@ PUSHED on `agent/core`, on top of b9e4a1ad (step 2, the loss in the middle of a 
 e1adfa2c (B208 4c), 3fc35dcb (B208 2b), 61b3d108 (B208 2a), 3b99b8d1 (merge of main 5613a334), af6f1bfb (the
 limit's timer given by the page; 120 s), 043633f8 (merge of the scene's 558cbf8c), a1b0d97f (the seconds
 line), 365b494d (merge of main 02c76266, join 30), 17ae3222 (M45 in the emulator), 76db676a (merge of main
-d93f8f5d), then the commit of this file.
+d93f8f5d), f1a03093 (this file), d2e958ce (the trial B231, NOT to be joined before the lead's word), then this
+file again.
 NOT PUSHED: nothing of the work. Not in the repo: the scratch scripts named above, the logs in out/work/logs/
 and the takes in out/work/takes/ (all git-ignored, on the sixth owner's machine).
 NOT JOINED BY RULE: the places commit de3358a1 is named to the manager by the lead before it is joined, with
@@ -264,8 +318,9 @@ arithmetic by distance, logged by the lead as STATED: nobody measured the sound 
    `git fetch origin`, `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>"
    origin/main` as a command of its own, `git log -1`, `npx tsc --noEmit` (10 s), the five quick files of the
    table below (under 10 s), then push.
-2. The line under an own-picked action (the part above) waits for the lead's ruling with the scene's owner.
-   Change nothing in src/scenes/sal/puppet/ for it before that ruling. `puppet/actions.ts` stays lent.
+2. The line under an own-picked action (the part above): the trial d2e958ce is pushed and waits for the lead's
+   ruling, with the glass's 597 mm against 591 mm. If he rules it out, revert d2e958ce. Change nothing else in
+   src/scenes/sal/puppet/ for it. If it stays, run the whole `npx vitest run` once on it. `puppet/actions.ts` stays lent.
 3. (d) of B205 is not ruled: the captions' box and the table keep the puppet's live places (the two ways are
    written above).
 4. When the four built files of Sal are on main with `BUILT_FILES_ON_MAIN` (the lead names that commit): run
