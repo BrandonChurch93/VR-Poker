@@ -5,7 +5,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, holdOf } from "../pipeline/sound/lib/plan.mjs";
+import { rowKey, makePlan, guard, nextCall, unitState, checksSay, callCost, shopMayOpen, SHOP_NOT_BEFORE, HOLDS, holdOf, notKept } from "../pipeline/sound/lib/plan.mjs";
+// @ts-expect-error a plain module with no types
+import { descriptionVerdict, descriptionNote, mayDescribe, ASKS } from "../pipeline/sound/lib/described.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 
@@ -248,5 +250,88 @@ describe("Decision B17: a row that keeps more than one piece is held", () => {
     expect(held.left + held.held).toBe(free.left);
     // The price test (a row of three pieces) is bought: the hold does not unmake it.
     expect(row(held, "priceTest").units[0].state).toBe("bought");
+  });
+});
+
+describe("the order guard's clock (the manager's mail of Dec 2, 2026, 1:15 AM MT, check b)", () => {
+  it("with a clock passed in, no shop row gets through before Dec 2, 2026, 10:00 AM MT, whatever is asked", () => {
+    expect(SHOP_NOT_BEFORE.utc).toBe("2026-12-02T17:00:00Z");
+    const l = buyRows(start(), ["order1", "order2", "order3", "review"]);
+    const plan = planOf(l);
+    const shop = row(plan, "shop");
+    expect(shop.units.length).toBeGreaterThan(0);
+    const clocks = [new Date("2026-12-02T08:00:00Z"), new Date("2026-12-02T16:59:59Z"), new Date(Date.parse(SHOP_NOT_BEFORE.utc) - 1), new Date("2026-11-30T00:00:00Z")];
+    for (const now of clocks) {
+      expect(shopMayOpen(plan, now).ok).toBe(false);
+      expect(nextCall(plan, now).unit).toBeNull();
+      for (const u of shop.units) {
+        for (const remake of [false, true]) {
+          // Every key an ask could carry is tried; none of them is read by the guard.
+          const ask = { kind: u.kind, id: u.id, take: u.take, remake, force: true, orderOpen: true, open: true, now: at10, shop: true };
+          expect(guard(plan, ask, now).ok).toBe(false);
+        }
+      }
+    }
+    expect(guard(plan, { kind: "sound", id: shop.units[0].id, take: 1, remake: false }, new Date(SHOP_NOT_BEFORE.utc)).ok).toBe(true);
+  });
+  it("no flag and no environment value reaches the guard: the commands pass it the machine's clock and nothing else", () => {
+    const src = (f: string) => readFileSync(join(root, "pipeline", "sound", f), "utf8");
+    const all = ["sound.mjs", "buyer.mjs", "lib/plan.mjs"].map(src).join("\n");
+    // The only environment values read anywhere in the buying code: the proxy's (is the call wrapped) and the credential's handle.
+    const env = [...all.matchAll(/process\.env\.([A-Za-z_]+)/g)].map((m) => m[1]).sort();
+    expect([...new Set(env)]).toEqual(["HTTPS_PROXY", "SOUND_CREDENTIAL", "https_proxy"]);
+    expect(/order-open|orderOpen|--force|--now|--clock|--date/.test(all)).toBe(false);
+    // Every call of guard, shopMayOpen and nextCall in the commands passes `new Date()` or a `now` made from it.
+    const calls = [...(src("sound.mjs") + src("buyer.mjs")).matchAll(/\b(guard|nextCall|shopMayOpen)\(([^;]*);/g)].map((m) => m[0]);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const c of calls) expect(/new Date\(\)|\bnow\b/.test(c)).toBe(true);
+    expect(/const now = new Date\(\);/.test(src("sound.mjs"))).toBe(true);
+  });
+});
+
+describe("the blind description of a sound (kit/addenda/006, the manager's call M12)", () => {
+  const ok = { fails: false };
+  const bad = { fails: true };
+  it("a description that fails once and then passes twice starts no remake; one that fails twice starts one", () => {
+    expect(ASKS).toBe(3);
+    const once = descriptionVerdict([bad, ok, ok]);
+    expect(once.remake).toBe(false);
+    expect(once.pass).toBe(true);
+    expect(once.listenFirst).toBe(true); // named at Review stop 2 among those to listen to first
+    expect(descriptionNote(once, "x")).toBeNull();
+    for (const asks of [[bad, bad, ok], [bad, ok, bad], [bad, bad, bad]]) {
+      const v = descriptionVerdict(asks);
+      expect(v.remake).toBe(true);
+      expect(v.pass).toBe(false);
+      expect(checksSay(`kept a.wav; checks passed; ${descriptionNote(v, "Dec 2, 2026, 1:30 AM MT")}`)).toBe("not passed");
+    }
+  });
+  it("a first description that passes is asked once; a first that fails is asked twice more of the same file before any verdict", () => {
+    expect(descriptionVerdict([ok])).toMatchObject({ pass: true, askAgain: 0, remake: false });
+    expect(descriptionVerdict([bad])).toMatchObject({ pass: null, askAgain: 2, remake: false });
+    expect(descriptionVerdict([bad, bad])).toMatchObject({ pass: null, askAgain: 1, remake: false });
+    expect(descriptionVerdict([])).toMatchObject({ pass: null, remake: false });
+  });
+  it("a sound is described only after its measured checks pass", () => {
+    expect(mayDescribe("passed")).toBe(true);
+    expect(mayDescribe("not passed")).toBe(false);
+    expect(mayDescribe("not run")).toBe(false);
+  });
+});
+
+describe("credits that went to takes not kept (kit/addenda/007, section 3.5)", () => {
+  it("a take is kept if a file cut from it ships; a take a remake replaced and a failed take are not", () => {
+    let l: Ledger = [];
+    l = add(l, "bed.neon", "sound", 15, 165, "take 1 of 1", "charged by the API's header; kept bed.neon.take1.wav; check not passed: not silent");
+    l = add(l, "bed.neon", "sound", 15, 165, "remake of take 1 of 1: too quiet", "charged by the API's header; kept bed.neon.take1.remake.wav; checks passed");
+    l = add(l, "cards.deal", "sound", 6, 66, "take 1 of 1", "charged by the API's header; kept cards.deal.take1.wav; check not passed: separate pieces");
+    l = add(l, "money.drop", "sound", 5, 55, "take 1 of 1", "charged by the API's header; kept money.drop.take1.wav; checks passed");
+    l = add(l, "hand", "voice", 100, 44, "scene, take 1", "charged by the API's header; kept hand.take1.wav");
+    l = add(l, "hand", "voice", 100, 44, "scene, take 2", "charged by the API's header; kept hand.take2.wav");
+    l = add(l, "debt", "voice", 100, 40, "scene, take 1", "failed call: HTTP 500; the account dropped 40");
+    const shipped = { soundFiles: new Set(["bed.neon.take1.remake.wav", "money.drop.take1.wav"]), voicePieces: new Set(["hand"]) };
+    const nk = notKept(l, shipped);
+    expect(nk.credits).toBe(165 + 66 + 44 + 40);
+    expect(nk.rows.map((r: { file: string | null }) => r.file)).toEqual(["bed.neon.take1.wav", "cards.deal.take1.wav", "hand.take1.wav", null]);
   });
 });

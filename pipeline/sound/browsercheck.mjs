@@ -1,4 +1,4 @@
-// Every shipped file of public/audio/MANIFEST.json decoded in the build's own browser (decodeAudioData, the call
+// Every shipped file of public/audio/manifest.json decoded in the build's own browser (decodeAudioData, the call
 // the game's loader makes), and each loop's check run again on the samples the browser gave back.
 // No ElevenLabs call, no credits. ffmpeg's decoder is what `ship` measures with; this is the second decoder.
 //
@@ -11,7 +11,8 @@ import { checkLoop, peak, db } from "../../tools/lib/audiochecks.mjs";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const config = JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8"));
 const checks = config.elevenlabs.checks;
-const m = JSON.parse(fs.readFileSync(path.join(root, "public/audio/MANIFEST.json"), "utf8"));
+import { readManifest } from "./lib/ship.mjs";
+const m = readManifest(path.join(root, "public/audio/manifest.json"));
 const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date()) + " MT";
 
 const { browser, page } = await launch({ width: 320, height: 180 });
@@ -88,7 +89,7 @@ L.push("# The shipped files, decoded in the build's own browser");
 L.push("");
 L.push(`Written by \`node pipeline/sound/browsercheck.mjs\`, ${out.when}. Browser: ${JSON.stringify(out.browser)}. All MEASURED. No ElevenLabs call and no credits.`);
 L.push("");
-L.push("- Each file of `public/audio/MANIFEST.json`, in both sets, was handed to `decodeAudioData` on an `OfflineAudioContext` at the set's own rate: the call the game's loader makes.");
+L.push("- Each file of `public/audio/manifest.json`, in both sets, was handed to `decodeAudioData` on an `OfflineAudioContext` at the set's own rate: the call the game's loader makes.");
 L.push("- A loop's check (`kit/12-SOUND.md`, section 6) was run again on the samples the browser gave back, over the stretch the game repeats (`start` to `end` in the manifest).");
 L.push("- UNKNOWN: the Meta Quest browser and Safari; how any file sounds (nobody in the build can hear).");
 L.push("");

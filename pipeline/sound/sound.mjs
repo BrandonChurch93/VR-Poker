@@ -33,11 +33,11 @@ import os from "node:os";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { readLedger, writeLedger, runningTotal, openRows, mayBuy, planRow, closeRow, checkLedger, measuredPrice, num } from "./lib/ledger.mjs";
-import { checkSound, cutPerf, clipRuns, peak, db } from "../../tools/lib/audiochecks.mjs";
+import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB } from "../../tools/lib/audiochecks.mjs";
 import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { wavHeader, decode as decodeFile, loudness, sha } from "./lib/files.mjs";
-import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE } from "./lib/plan.mjs";
+import { makePlan, guard, nextCall, shopMayOpen, unitState, SHOP_NOT_BEFORE, checksSay, notKept } from "./lib/plan.mjs";
 import { shipSound, shipVoice, shipDecodeTest, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
@@ -421,7 +421,7 @@ const measureScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
   const lines = checkCuts(cuts, d.seconds, E.checks);
   const top = Math.max(...d.chans.map((c) => peak(c)));
   const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
-  lines.unshift({ name: "not silent", pass: db(top) > E.checks.peakMinDb, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (must be above ${E.checks.peakMinDb} dB)` });
+  lines.unshift({ name: "not silent", pass: db(top) >= NOT_SILENT_MIN_DB, detail: `the scene's loudest peak is ${f(db(top), 1)} dB (not silent at or above ${NOT_SILENT_MIN_DB} dB; kit/addenda/007, M13)` });
   lines.unshift({ name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale` });
   const evidence = directionEvidence(cuts, config.talk.silentCharactersPerSecond);
   const aloud = evidence.filter((x) => x.verdict === "read aloud");
@@ -775,12 +775,18 @@ const cmdScene = () => {
 
 // ---- the plan, the next call, shipping (no call is made by any of these) ----
 
-const MANIFEST = () => path.join(P.ship, "MANIFEST.json");
+const MANIFEST = () => path.join(P.ship, "manifest.json");
 const shipContext = () => {
   const format = formatNow();
   if (!format.game) fail("audio/FORMAT.json has no key `game`: the format the game loads is not chosen yet. Nothing was shipped.");
   const ledger = readLedger(P.ledger);
   return { state: (id, take) => unitState(ledger, id, "sound", take, E.paidRetries).state, root, sourceDir: P.source, cutsDir: P.voiceCuts, shipDir: P.ship, sets: setsOf(format), checks: E.checks, truePeakMaxDb: config.mix.truePeakMaxDb, workDir: path.join(root, "out/work/sound/ship"), format };
+};
+
+/** The credits that went to takes not kept, from the ledger and the list of what ships. */
+const notKeptNow = (rows) => {
+  const m = readManifest(MANIFEST());
+  return notKept(rows, { soundFiles: new Set(m.sfx.map((e) => path.basename(e.source))), voicePieces: new Set(m.voice.map((e) => e.piece)) });
 };
 
 const cmdPlan = () => {
@@ -815,6 +821,9 @@ const cmdPlan = () => {
   const sum = (list, k) => list.reduce((t, r) => t + r[k], 0);
   console.log(`Above the stop at the price, one call a take and no remake: sounds ${sum(sound, "atPrice")} (${sum(sound, "calls")} calls, ${f(sum(sound, "amount"), 1)} s); talking ${sum(voice, "atPrice")} (${sum(voice, "calls")} scenes, ${sum(voice, "amount")} characters); together ${sum(sound, "atPrice") + sum(voice, "atPrice")}.`);
   console.log(`Spent: ${plan.spent} of ${plan.cap} (the ledger). Left to buy above the stop: ${plan.left}${plan.held ? `, and ${plan.held} held (kept in the projection: a hold is not a saving)` : ""}. Projection: ${plan.projection} of ${plan.cap}${plan.projection <= plan.cap ? `; ${plan.cap - plan.projection} of the cap stays unspent ("The cap is a ceiling, not a target")` : ": OVER THE CAP"}. Without the buy menu's sounds: ${plan.projectionWithoutShop}.`);
+  const nk = notKeptNow(rows);
+  console.log(`Credits that went to takes not kept: ${nk.credits} of the ${plan.spent} spent, in ${nk.rows.length} ledger rows (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5).`);
+  for (const r of nk.rows) console.log(`    ${r.credits}: ${r.row_id}${r.file ? ` (${r.file})` : ""}: ${r.why}`);
   const next = nextCall(plan, now);
   console.log(next.unit ? `Next call: ${next.unit.kind} ${next.unit.id}, take ${next.unit.take}${next.remake ? ", its one remake" : next.retry ? ", its one retry" : ""}, ${next.unit.cost} credits, in the row "${next.row.words}".` : `Next call: none: ${next.why}.`);
 
@@ -852,7 +861,7 @@ const cmdPlan = () => {
 const cmdNext = () => {
   const plan = planNow(readLedger(P.ledger));
   const next = nextCall(plan, new Date());
-  console.log(JSON.stringify(next.unit ? { kind: next.unit.kind, id: next.unit.id, take: next.unit.take, cost: next.unit.cost, remake: next.remake, retry: Boolean(next.retry), row: next.row.words, spent: plan.spent, projection: plan.projection } : { kind: null, why: next.why, spent: plan.spent, projection: plan.projection }));
+  console.log(JSON.stringify(next.unit ? { kind: next.unit.kind, id: next.unit.id, take: next.unit.take, cost: next.unit.cost, remake: next.remake, retry: Boolean(next.retry), row: next.row.words, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection } : { kind: null, why: next.why, spent: plan.spent, notKept: notKeptNow(rows).credits, projection: plan.projection }));
 };
 
 const MARK = { start: "<!-- shipped: written by `npm run sound -- ship`; made again each time -->", end: "<!-- end of shipped -->" };
@@ -862,6 +871,48 @@ const putShipped = (recordFile, title, lines) => {
   const b = old.indexOf(MARK.end);
   const bare = (a >= 0 && b > a ? old.slice(0, a) + old.slice(b + MARK.end.length) : old).trimEnd();
   fs.writeFileSync(recordFile, `${bare}\n\n${MARK.start}\n## What ships\n\n${lines.join("\n")}\n${MARK.end}\n`);
+};
+
+/**
+ * Every kept sound take checked again with no call, as the checks stand now (a check's rule may change after a
+ * take is bought: kit/addenda/007, M13 and M14). Where the verdict is not what the ledger's row says, the row's
+ * note gets the new word (the last word on the checks wins: pipeline/sound/lib/plan.mjs, checksSay) and the
+ * row's record gets the lines. No call is made and no credits are spent.
+ *   npm run sound -- recheck "<why the takes are checked again>"
+ */
+const cmdRecheck = () => {
+  const why = args[1] && !args[1].startsWith("--") ? args[1] : null;
+  if (!why) fail('recheck needs its reason: npm run sound -- recheck "<why>".');
+  const rows = readLedger(P.ledger).map((r) => ({ ...r }));
+  const changed = [];
+  let looked = 0;
+  for (const r of rows) {
+    const kept = /\bkept ([^\s;]+\.wav)/.exec(r.note);
+    const row = sounds().find((x) => x.id === r.row_id);
+    if (r.kind !== "sound" || !kept || !row || !fs.existsSync(path.join(P.source, kept[1]))) continue;
+    looked++;
+    const d = decode(path.join(P.source, kept[1]));
+    const lines = checkSound(d.mono, d.rate, row, E.checks);
+    if (d.channels > 1) {
+      const runs = Math.max(...d.chans.map((c) => clipRuns(c, E.checks.clipRunSamples)));
+      const i = lines.findIndex((l) => l.name === "no clipping");
+      if (i >= 0) lines[i] = { name: "no clipping", pass: runs === 0, detail: `${runs} runs of ${E.checks.clipRunSamples} or more samples at full scale in the worse of ${d.channels} channels` };
+    }
+    const failed = lines.filter((l) => !l.pass).map((l) => l.name);
+    const now = failed.length ? "not passed" : "passed";
+    const was = checksSay(r.note);
+    if (was === now) continue;
+    r.note = `${r.note}; checked again with no call (${mtNow()}: ${why}): ${failed.length ? `check not passed: ${failed.join(" + ")}` : "checks passed"}`;
+    changed.push(`${kept[1]}: was ${was}, now ${now}${failed.length ? ` (${failed.join(" + ")})` : ""}`);
+    const recordFile = path.join(P.records, `${row.id}.md`);
+    const old = fs.existsSync(recordFile) ? fs.readFileSync(recordFile, "utf8") : `# ${row.id}\n`;
+    const at = old.indexOf(MARK.start);
+    const section = [`## \`${kept[1]}\` checked again with no call (${mtNow()})`, "", `- Why: ${why}`, `- The ledger's row said the checks were ${was}; they are now ${now.toUpperCase()}. No call was made and no credits were spent`, ...lines.map((l) => `  - ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`), ""].join("\n");
+    fs.writeFileSync(recordFile, at >= 0 ? `${old.slice(0, at).trimEnd()}\n\n${section}\n${old.slice(at)}` : `${old.trimEnd()}\n\n${section}`);
+  }
+  writeLedger(P.ledger, rows);
+  console.log(`Checked again, no call: ${looked} kept sound takes; ${changed.length} verdicts changed.`);
+  for (const c of changed) console.log(`  ${c}`);
 };
 
 const cmdShip = () => {
@@ -881,8 +932,9 @@ const cmdShip = () => {
   };
   for (const row of rowsToShip) {
     for (const old of m.sfx.filter((e) => e.row === row.id)) for (const set of ctx.sets) fs.rmSync(path.join(root, old.files?.[set.name]?.file ?? "none"), { force: true });
-    const { entries, lines } = shipSound(row, ctx);
+    const { entries, lines, notShipped } = shipSound(row, ctx);
     m.sfx = [...m.sfx.filter((e) => e.row !== row.id), ...entries];
+    m.notShipped = [...(m.notShipped ?? []).filter((e) => e.row !== row.id), ...notShipped];
     const head = [`- When: ${mtNow()}. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of \`audio/FORMAT.json\` (key \`game\`; road A of \`kit/addenda/005\`). The source WAV stays under \`audio/\` and does not ship`, `- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of \`pipeline/format/\` on other files`];
     putShipped(path.join(P.records, `${row.id}.md`), row.id, [...head, ...lines, "- Listening: UNKNOWN (nobody in the build can hear)"]);
     for (const e of entries) readBackOf(e.id, e.files);
@@ -914,7 +966,7 @@ const cmdShip = () => {
   // The road and the sets, in audio/FORMAT.json (the lead's Decision B14).
   const format = formatNow();
   format.game.road = format.game.road ?? { road: "A", by: "lead (Decision B14)", when: "Dec 2, 2026, 12:54 AM MT", rule: "kit/addenda/005-sound-that-does-not-decode.md (the manager's call M11)", what: "The second-choice set ships beside the first and is loaded in its place when the first does not decode at the start; if the second does not decode either, it is a failed start (road B).", why: "Both sets together are far under budgets.site.totalMb (counted by `npm run sound -- plan`); a player downloads one set only; the second encode costs no credits; the headset is where the game must play." };
-  format.game.sets = { first: { folder: ctx.sets[0].name, path: `public/audio/${ctx.sets[0].name}`, extension: ctx.sets[0].ext }, second: { folder: ctx.sets[1].name, path: `public/audio/${ctx.sets[1].name}`, extension: ctx.sets[1].ext }, layout: "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/MANIFEST.json lists every file of both", loops: "Each loop is proven on both files that ship: the loop check on the decoded file (ffmpeg's decoder). The first set ships a loop as it is when that passes and wrapped when it does not; the second set ships every loop wrapped. A wrapped loop's `start` and `end` in the manifest are the stretch the game repeats." };
+  format.game.sets = { first: { folder: ctx.sets[0].name, path: `public/audio/${ctx.sets[0].name}`, extension: ctx.sets[0].ext }, second: { folder: ctx.sets[1].name, path: `public/audio/${ctx.sets[1].name}`, extension: ctx.sets[1].ext }, layout: "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/manifest.json lists every file of both", loops: "Each loop is proven on both files that ship: the loop check on the decoded file (ffmpeg's decoder). The first set ships a loop as it is when that passes and wrapped when it does not; the second set ships every loop wrapped. A wrapped loop's `start` and `end` in the manifest are the stretch the game repeats." };
   if (m.decodeTest) format.game.decodeTest = { first: m.decodeTest[ctx.sets[0].name].file, second: m.decodeTest[ctx.sets[1].name].file, note: "One short shipped file a set for the decode at the start (kit/addenda/005, section 2): a copy of a kept piece, made with no call." };
   fs.writeFileSync(P.format, JSON.stringify(format, null, 1) + "\n");
   const mb = megabytes(m);
@@ -927,6 +979,6 @@ const cmdShip = () => {
   process.exit(readFaults.length ? 5 : loopFaults.length ? 3 : 0);
 };
 
-const commands = { account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
+const commands = { recheck: cmdRecheck, account: cmdAccount, models: cmdModels, ledger: cmdLedger, check: cmdCheck, plan: cmdPlan, next: cmdNext, ship: cmdShip, buy: cmdBuy, scene: cmdScene };
 if (!commands[command]) fail(`npm run sound -- <${Object.keys(commands).join(" | ")}>. Read the head of pipeline/sound/sound.mjs.`);
 commands[command]();

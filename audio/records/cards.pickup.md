@@ -48,9 +48,8 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:13:57 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:24:30 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `cards.pickup.1`: take 1, piece 1, its sounding part 0.330 to 1.080 s; cut 0.320 to 1.110 s (0.790 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; turned down 0.4 dB (true peak -0.7 dB, over -1 dB); `public/audio/opus/sfx/cards.pickup.1.ogg` (14455 bytes, decodes to 0.79 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.pickup.1.mp3` (20180 bytes, decodes to 0.79 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
-- `cards.pickup.2`: take 1, piece 2, its sounding part 1.440 to 4.450 s; cut 1.430 to 4.480 s (3.050 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; turned down 0.4 dB (true peak -0.7 dB, over -1 dB); `public/audio/opus/sfx/cards.pickup.2.ogg` (48854 bytes, decodes to 3.05 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.pickup.2.mp3` (74900 bytes, decodes to 3.05 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- Take 1: NOTHING SHIPS: the kept take 1 (`cards.pickup.take1.remake.wav`) holds 2 pieces of the 3 the row keeps (silence 40 dB under the peak for 0.3 s; a stretch under 0.05 s is not a piece): no piece ships and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

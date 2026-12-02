@@ -56,7 +56,7 @@
     "path": "public/audio/mp3",
     "extension": "mp3"
    },
-   "layout": "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/MANIFEST.json lists every file of both",
+   "layout": "each set holds sfx/<id>.<ext> and voice/<row id>.<ext> with voice/<row id>.json (the row's timing data); public/audio/manifest.json lists every file of both",
    "loops": "Each loop is proven on both files that ship: the loop check on the decoded file (ffmpeg's decoder). The first set ships a loop as it is when that passes and wrapped when it does not; the second set ships every loop wrapped. A wrapped loop's `start` and `end` in the manifest are the stretch the game repeats."
   },
   "decodeTest": {

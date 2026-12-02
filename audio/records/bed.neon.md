@@ -45,14 +45,24 @@
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+## `bed.neon.take1.wav` checked again with no call (Dec 2, 2026, 1:21:01 AM MT)
+
+- Why: kit/addenda/007: a take at or above -45 dB is not silent (M13); a stretch under 0.05 s is not a piece (M14)
+- The ledger's row said the checks were not passed; they are now PASSED. No call was made and no credits were spent
+  - PASS: length: 15.000 s against the row's 15 s (off by 0.000 s; allowed 1.500 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -30.5 dB (silent is under -45 dB: kit/addenda/007, M13); QUIET: under -30 dB, so it is turned up at no cost when it is kept, not remade
+  - PASS: the loop's join: the step from the last sample to the first is 0.00072; the largest step between neighbours within 0.05 s of the join is 0.01047 (allowed 1 times that)
+  - PASS: the loop's two ends: the first second is -42.1 dB and the last -42.0 dB (0.17 dB apart; allowed 1 dB)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:13:49 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:24:25 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `bed.neon`: take 1, a loop of 15.000 s; not turned down (true peak -29.1 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00012; the largest step between neighbours within 0.05 s of the join is 0.00369 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.0 dB and the last -39.7 dB (0.69 dB apart; allowed 1 dB)
-  - Set `opus`: `public/audio/opus/sfx/bed.neon.ogg` (222887 bytes, decodes to 15 s by ffmpeg), shipped as it is: the game loops the whole file. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
-    - as it is: PASS; decoded to 720000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00089; the largest step between neighbours within 0.05 s of the join is 0.00369 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.1 dB and the last -39.7 dB (0.62 dB apart; allowed 1 dB)
+- `bed.neon`: take 1, a loop of 15.000 s; not turned down or up (true peak -29.1 dB). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00012; the largest step between neighbours within 0.05 s of the join is 0.00369 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.0 dB and the last -39.7 dB (0.69 dB apart; allowed 1 dB)
+  - Set `opus`: `public/audio/opus/sfx/bed.neon.ogg` (236926 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
+    - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 768000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00022; the largest step between neighbours within 0.05 s of the join is 0.00375 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.1 dB and the last -39.7 dB (0.64 dB apart; allowed 1 dB)
   - Set `mp3`: `public/audio/mp3/sfx/bed.neon.mp3` (385364 bytes, decodes to 16 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 15.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
     - wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between): PASS; decoded to 768000 samples; PASS: the loop's join: the step from the last sample to the first is 0.00011; the largest step between neighbours within 0.05 s of the join is 0.00359 (allowed 1 times that); PASS: the loop's two ends: the first second is -39.3 dB and the last -40.0 dB (0.69 dB apart; allowed 1 dB)
 - Listening: UNKNOWN (nobody in the build can hear)

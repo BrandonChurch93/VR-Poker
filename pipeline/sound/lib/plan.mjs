@@ -223,3 +223,27 @@ export const nextCall = (plan, now = new Date()) => {
   const unit = row.units.find((u) => u.state === "retry due") ?? row.units.find((u) => u.state === "waiting");
   return { unit, remake: false, retry: unit.state === "retry due", row };
 };
+
+/**
+ * The credits that went to takes not kept (kit/addenda/007, section 3.5). One rule: a take is kept if a file cut
+ * from it ships. `shipped`: { soundFiles: the names of the source files the shipped sound files were cut from,
+ * voicePieces: the scenes that have a cut that ships }. For a scene, the take the cuts are made from is the last
+ * one kept. A call that was charged and kept no file is not kept either.
+ */
+export const notKept = (ledger, shipped) => {
+  const rows = [];
+  const keptName = (r) => (/\bkept ([^\s;]+\.wav)/.exec(r.note) ?? [])[1] ?? null;
+  const lastOfPiece = new Map();
+  for (const r of ledger) if (r.kind === "voice" && keptName(r) && !BAD.test(r.note)) lastOfPiece.set(r.row_id, r);
+  for (const r of ledger) {
+    const charged = num(r.credits_charged);
+    if (!charged || charged <= 0) continue;
+    const file = keptName(r);
+    let why = null;
+    if (!file || BAD.test(r.note)) why = "the call was charged and kept no file";
+    else if (r.kind === "sound" && !shipped.soundFiles.has(file)) why = "no file cut from it ships";
+    else if (r.kind === "voice" && !(shipped.voicePieces.has(r.row_id) && lastOfPiece.get(r.row_id) === r)) why = shipped.voicePieces.has(r.row_id) ? "a later take of the scene replaced it" : "no cut of it ships";
+    if (why) rows.push({ row_id: r.row_id, kind: r.kind, file, credits: charged, why });
+  }
+  return { credits: rows.reduce((t, r) => t + r.credits, 0), rows };
+};

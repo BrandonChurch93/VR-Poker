@@ -48,8 +48,8 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 1:13:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 1:24:30 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- `cards.deal.1`: take 1, piece 1, its sounding part 0.230 to 5.320 s; cut 0.220 to 5.350 s (5.130 s: 0.01 s of the silence before it and 0.03 s after), faded in over 0.005 s and out over 0.02 s; not turned down (true peak -4.9 dB); `public/audio/opus/sfx/cards.deal.1.ogg` (82342 bytes, decodes to 5.13 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cards.deal.1.mp3` (124436 bytes, decodes to 5.13 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- Take 1: NOTHING SHIPS: the kept take 1 (`cards.deal.take1.remake.wav`) holds 1 piece of the 5 the row keeps (silence 40 dB under the peak for 0.3 s; a stretch under 0.05 s is not a piece): no piece ships and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

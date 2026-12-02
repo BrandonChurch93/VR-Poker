@@ -3,7 +3,7 @@
 // silent where its source is not. Here a take made by arithmetic is shipped into a folder of the test's own with
 // the real encoder (ffmpeg), into both sets of audio/FORMAT.json. Nothing is bought.
 import { afterAll, describe, expect, it } from "vitest";
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -90,5 +90,47 @@ describe("every file written under public/audio/ is read back from disk", () => 
     const half = Float32Array.from(shipped.mono);
     half.fill(0, Math.round(half.length / 2));
     expect(checkReadBack(source.mono, source.rate, half, shipped.rate, checks).every((l: { pass: boolean }) => l.pass)).toBe(false);
+  });
+});
+
+describe("the manifest the game reads (the manager's mail of Dec 2, 2026, 1:15 AM MT, check a)", () => {
+  const dir = join(root, "public", "audio");
+  it("has one name, lower case: public/audio/manifest.json", () => {
+    const names = readdirSync(dir).filter((n) => n.toLowerCase() === "manifest.json");
+    expect(names).toEqual(["manifest.json"]);
+    const src = ["sound.mjs", "browsercheck.mjs", "lib/ship.mjs"].map((f) => readFileSync(join(root, "pipeline", "sound", f), "utf8")).join("\n");
+    expect(src.includes("MANIFEST.json")).toBe(false);
+  });
+  it("has `sets` (first and second, each a dir, an ext, a mime and a probe) and `items` keyed by row or line id", () => {
+    const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+    expect(m.version).toBe(1);
+    expect(Object.keys(m.sets).sort()).toEqual(["first", "second"]);
+    expect(m.sets.first).toEqual({ dir: "opus", ext: "ogg", mime: 'audio/ogg; codecs="opus"', probe: "decode-test" });
+    expect(m.sets.second).toEqual({ dir: "mp3", ext: "mp3", mime: "audio/mpeg", probe: "decode-test" });
+    const ids = Object.keys(m.items);
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const item = m.items[id];
+      expect(["sound", "loop", "line"]).toContain(item.kind);
+      expect(item.pieces.length).toBeGreaterThan(0);
+      for (const p of item.pieces) {
+        expect(/\.(ogg|mp3|wav|opus)$/.test(p.file)).toBe(false); // no extension: the set gives it
+        expect(p.seconds).toBeGreaterThan(0);
+        // The file named is on disk in both sets.
+        for (const s of [m.sets.first, m.sets.second]) expect(existsSync(join(dir, s.dir, `${p.file}.${s.ext}`))).toBe(true);
+        if (item.kind === "loop") expect(p.loop.end).toBeGreaterThan(p.loop.start);
+        else expect(p.loop).toBeNull();
+      }
+    }
+    for (const s of [m.sets.first, m.sets.second]) expect(existsSync(join(dir, s.dir, `${s.probe}.${s.ext}`))).toBe(true);
+  });
+  it("a whole take of many events never ships as one event's file: a row that holds fewer pieces than it keeps has no item", () => {
+    const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
+    const sounds = JSON.parse(readFileSync(join(root, "sound", "sounds.json"), "utf8")).sounds;
+    for (const row of sounds.filter((r: { kind: string }) => r.kind === "perf")) {
+      const item = m.items[row.id];
+      if (item) expect(item.pieces.length).toBeGreaterThanOrEqual(row.keep);
+    }
+    for (const n of m.notShipped) expect(m.items[n.row ?? n.id]).toBeUndefined();
   });
 });

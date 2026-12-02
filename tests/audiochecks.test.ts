@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper shared with the tools
-import { FULL_SCALE, READBACK, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
+import { FULL_SCALE, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS, READBACK, cutPerfAll, checkBasics, checkLoop, checkOne, checkPerf, checkReadBack, checkSound, clipRuns, cutPerf, db, peak, soundingParts } from "../tools/lib/audiochecks.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checks = JSON.parse(readFileSync(join(root, "config", "showcase.json"), "utf8")).elevenlabs.checks;
@@ -39,9 +39,18 @@ describe("the basics every take is checked for", () => {
     expect(passed(checkBasics(tone(4.5), rate, { seconds: 4 }, checks), "length")).toBe(false);
     expect(passed(checkBasics(tone(4.3), rate, { seconds: 4 }, checks), "length")).toBe(true);
   });
-  it("fails a silent take and a take that is far too quiet", () => {
+  it("fails a silent take and a take under -45 dB (kit/addenda/007, M13)", () => {
     expect(passed(checkBasics(silence(4), rate, { seconds: 4 }, checks), "not silent")).toBe(false);
-    expect(passed(checkBasics(tone(4, 440, 0.01), rate, { seconds: 4 }, checks), "not silent")).toBe(false);
+    expect(passed(checkBasics(tone(4, 440, 10 ** (-46 / 20)), rate, { seconds: 4 }, checks), "not silent")).toBe(false);
+  });
+  it("a take at -31 dB starts no remake: it is not silent, it is kept and turned up (kit/addenda/007, M13)", () => {
+    expect(NOT_SILENT_MIN_DB).toBe(-45);
+    const quiet = tone(4, 440, 10 ** (-31 / 20));
+    expect(db(peak(quiet))).toBeCloseTo(-31, 1);
+    const lines = checkBasics(quiet, rate, { seconds: 4 }, checks);
+    expect(passed(lines, "not silent")).toBe(true);
+    expect(lines.every((l: Line) => l.pass)).toBe(true); // every check passes, so the buyer asks for no remake
+    expect(passed(checkBasics(tone(4, 440, 10 ** (-44.5 / 20)), rate, { seconds: 4 }, checks), "not silent")).toBe(true);
   });
   it("finds a run of samples at full scale, and not a single one", () => {
     const clipped = tone(1);
@@ -160,5 +169,40 @@ describe("a shipped file is read back from disk (the manager's mail of Dec 2, 20
     const at44 = new Float32Array(44100);
     for (let i = 0; i < at44.length; i++) at44[i] = 0.5 * Math.sin((2 * Math.PI * 440 * i) / 44100);
     expect(checkReadBack(source, rate, at44, 44100, checks).every((l: Line) => l.pass)).toBe(true);
+  });
+});
+
+describe("a blip is not a piece (kit/addenda/007, the manager's call M14)", () => {
+  it("a stretch of 0.01 s is not counted", () => {
+    expect(PIECE_MIN_SECONDS).toBe(0.05);
+    // cards.slide's remake as it was measured: 0.01, 0.16, 0.32 and 0.15 s; the row keeps four.
+    const take = silence(5);
+    const put = (at: number, seconds: number) => {
+      const n = Math.round(seconds * rate);
+      const start = Math.round(at * rate);
+      for (let i = 0; i < n; i++) take[start + i] = 0.6 * Math.sin((2 * Math.PI * 2000 * i) / rate);
+    };
+    put(0.7, 0.01);
+    put(1.11, 0.16);
+    put(2.13, 0.32);
+    put(4.18, 0.15);
+    const all = cutPerfAll(take, rate, checks);
+    expect(all.length).toBe(4);
+    expect(all.filter((p: { blip: boolean }) => p.blip).length).toBe(1);
+    expect(cutPerf(take, rate, checks).length).toBe(3);
+    const line = checkPerf(take, rate, { seconds: 5, keep: 4 }, checks).find((l: Line) => l.name === "separate pieces");
+    expect(line.pass).toBe(false);
+    expect(line.detail).toContain("not counted");
+    expect(checkPerf(take, rate, { seconds: 5, keep: 3 }, checks).find((l: Line) => l.name === "separate pieces").pass).toBe(true);
+  });
+  it("a stretch of 0.05 s or longer is a piece", () => {
+    const take = ticks(4, [0.5, 1.5, 2.5], 0.06);
+    expect(cutPerf(take, rate, checks).length).toBe(3);
+  });
+  it("the kit's numbers stay the first test: 40 dB under the peak, 0.3 s (no second, shallower line)", () => {
+    expect(checks.silenceBelowPeakDb).toBe(40);
+    expect(checks.perfGapMinSeconds).toBe(0.3);
+    const src = readFileSync(join(root, "tools", "lib", "audiochecks.mjs"), "utf8") + readFileSync(join(root, "pipeline", "sound", "lib", "ship.mjs"), "utf8");
+    expect(/SECOND_LINE|secondLine/.test(src)).toBe(false);
   });
 });

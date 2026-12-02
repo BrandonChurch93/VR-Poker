@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { checkLoop, checkReadBack, cutPerf, soundingParts, peak, db } from "../../../tools/lib/audiochecks.mjs";
+import { checkLoop, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
@@ -16,7 +16,7 @@ export const PIECE = { lead: 0.01, tail: 0.03, fadeIn: 0.005, fadeOut: 0.02 };
 /** The two sets, from audio/FORMAT.json: the first choice and the second, each with its folder under public/audio/. */
 export const setsOf = (format) => {
   const g = format.game;
-  const first = { name: g.sets?.first?.folder ?? "opus", ext: "ogg", codec: ["-c:a", g.effectsAndLoops.encoder, "-f", "ogg"], sfx: { kbps: g.effectsAndLoops.bitrateKbps, channels: g.effectsAndLoops.channels }, talk: { kbps: g.talk.bitrateKbps, channels: g.talk.channels }, rate: g.effectsAndLoops.sampleRate, wrapLoops: false };
+  const first = { name: g.sets?.first?.folder ?? "opus", ext: "ogg", codec: ["-c:a", g.effectsAndLoops.encoder, "-f", "ogg"], sfx: { kbps: g.effectsAndLoops.bitrateKbps, channels: g.effectsAndLoops.channels }, talk: { kbps: g.talk.bitrateKbps, channels: g.talk.channels }, rate: g.effectsAndLoops.sampleRate, wrapLoops: true }; // both sets ship a loop wrapped: the game's list gives one stretch to loop for a piece, the same in both sets
   const second = { name: g.sets?.second?.folder ?? "mp3", ext: "mp3", codec: ["-c:a", g.secondChoice.encoder], sfx: { kbps: g.secondChoice.effectsAndLoopsKbps, channels: 2 }, talk: { kbps: g.secondChoice.talkKbps, channels: 1 }, rate: g.effectsAndLoops.sampleRate, wrapLoops: true };
   return [first, second];
 };
@@ -60,10 +60,16 @@ export const readBackWords = (facts) => (facts.readBack.pass ? `read back from d
 /** The kept take of a sound row's take: the remake if there is one. */
 export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
 
-/** Turned down at no cost when the true peak is over mix.truePeakMaxDb (kit/12-SOUND.md); never turned up. */
-const gainFor = (file, maxDb) => {
+/**
+ * Turned down at no cost when the true peak is over mix.truePeakMaxDb (kit/12-SOUND.md, section 6). Turned up at
+ * no cost when the take is quiet (kit/addenda/007, M13): its loudest sample is at or above NOT_SILENT_MIN_DB and
+ * under elevenlabs.checks.peakMinDb; it is brought up to that number and no further (the buyer's choice of level,
+ * Dec 2, 2026: the addendum names no number; the game's mix sets each sound's level after that).
+ */
+const gainFor = (file, maxDb, quietDb = null, samplePeakDb = null) => {
   const { truePeak, lufs } = loudness(file);
-  const gainDb = Number.isFinite(truePeak) && truePeak > maxDb ? Math.floor((maxDb - truePeak) * 10) / 10 : 0;
+  let gainDb = Number.isFinite(truePeak) && truePeak > maxDb ? Math.floor((maxDb - truePeak) * 10) / 10 : 0;
+  if (!gainDb && quietDb !== null && samplePeakDb !== null && samplePeakDb >= NOT_SILENT_MIN_DB && samplePeakDb < quietDb) gainDb = Math.ceil((quietDb - samplePeakDb) * 10) / 10;
   return { truePeak, lufs, gainDb, filters: gainDb ? [`volume=${gainDb}dB`] : [] };
 };
 
@@ -92,13 +98,24 @@ export const keptPieces = (mono, rate, row, checks) => {
 export const shipSound = (row, ctx) => {
   const entries = [];
   const lines = [];
+  const notShipped = [];
   let pieceNumber = 0;
   for (let take = 1; take <= row.takes; take++) {
     const src = keptTake(ctx.sourceDir, row.id, take);
     if (!src) continue;
     const d = decode(src);
-    const g = gainFor(src, ctx.truePeakMaxDb);
-    const gainNote = g.gainDb ? `turned down ${-g.gainDb} dB (true peak ${g.truePeak} dB, over ${ctx.truePeakMaxDb} dB)` : `not turned down (true peak ${g.truePeak} dB)`;
+    // A row of several pieces whose kept take does not hold its pieces ships nothing: a whole take of many events
+    // never ships as one event's file. The game treats the row as a stand-in until the row is mended.
+    if (row.kind === "perf" && cutPerf(d.mono, d.rate, ctx.checks).length < (row.keep ?? 1)) {
+      const found = cutPerf(d.mono, d.rate, ctx.checks).length;
+      const why = `the kept take ${take} (\`${path.basename(src)}\`) holds ${found} piece${found === 1 ? "" : "s"} of the ${row.keep} the row keeps (silence ${ctx.checks.silenceBelowPeakDb} dB under the peak for ${ctx.checks.perfGapMinSeconds} s; a stretch under ${PIECE_MIN_SECONDS} s is not a piece): no piece ships and the game treats the row as a stand-in`;
+      notShipped.push({ row: row.id, take, why });
+      lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+      continue;
+    }
+    const samplePeak = r1(db(peak(d.mono)));
+    const g = gainFor(src, ctx.truePeakMaxDb, ctx.checks.peakMinDb, samplePeak);
+    const gainNote = g.gainDb < 0 ? `turned down ${-g.gainDb} dB (true peak ${g.truePeak} dB, over ${ctx.truePeakMaxDb} dB)` : g.gainDb > 0 ? `TURNED UP ${g.gainDb} dB at no cost (a quiet take: its loudest sample is ${samplePeak} dB, under ${ctx.checks.peakMinDb} dB and not under ${NOT_SILENT_MIN_DB} dB; kit/addenda/007, M13)` : `not turned down or up (true peak ${g.truePeak} dB)`;
     const base = { row: row.id, kind: row.kind, group: row.group, take, source: path.relative(ctx.root, src), machineChecks: ctx.state ? (ctx.state(row.id, take) === "failed" ? "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2" : ctx.state(row.id, take) === "remake due" ? "not passed: its one remake is due" : "passed") : "not read", gainDb: g.gainDb };
     if (row.kind === "perf") {
       const { all, kept } = keptPieces(d.mono, d.rate, row, ctx.checks);
@@ -192,7 +209,7 @@ export const shipSound = (row, ctx) => {
     }
     entries.push({ id, ...base, sounding, seconds: r3(d.seconds), ...(loop ? { loop } : {}), files });
   }
-  return { entries, lines };
+  return { entries, lines, notShipped };
 };
 
 /** Ships the cut of one voice row into both sets, with its timing data beside each file. */
@@ -226,10 +243,40 @@ export const shipDecodeTest = (entry, ctx) => {
   return out;
 };
 
-export const readManifest = (file) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : { note: "", sets: {}, decodeTest: null, sfx: [], voice: [] });
+/**
+ * The list of what ships, public/audio/manifest.json. The game's sound engine (src/sound/manifest.ts) reads
+ * `version`, `sets` (first, second: dir, ext, mime, probe) and `items` (id: kind, pieces: file, seconds, loop);
+ * `file` and `probe` are paths inside a set's folder without the extension. Everything the pipeline itself needs
+ * (each file's bytes, hash, read-back, loop proof) is under `record`, which the game does not read.
+ */
+const MIME = { ogg: 'audio/ogg; codecs="opus"', mp3: "audio/mpeg" };
+const emptyRecord = () => ({ note: "", sets: {}, decodeTest: null, sfx: [], voice: [], notShipped: [] });
+export const readManifest = (file) => {
+  if (!fs.existsSync(file)) return emptyRecord();
+  const raw = JSON.parse(fs.readFileSync(file, "utf8"));
+  return { ...emptyRecord(), ...(raw.record ?? raw) };
+};
+export const gameManifest = (m) => {
+  const names = Object.keys(m.sets);
+  const first = names.find((n) => m.sets[n].choice === "first") ?? names[0];
+  const second = names.find((n) => m.sets[n].choice === "second") ?? names[1];
+  const probeOf = (name) => (m.decodeTest?.[name] ? path.basename(m.decodeTest[name].file).replace(/\.[^.]+$/, "") : "decode-test");
+  const setOf = (name) => (name ? { dir: name, ext: m.sets[name].extension, mime: MIME[m.sets[name].extension] ?? "", probe: probeOf(name) } : undefined);
+  const inSet = (file) => file.split("/").slice(3).join("/").replace(/\.[^.]+$/, ""); // public/audio/<set>/<path>.<ext>
+  const items = {};
+  for (const e of m.sfx) {
+    const f = e.files[first];
+    const L = e.loop?.sets?.[first];
+    const item = (items[e.row] ??= { kind: e.loop ? "loop" : "sound", pieces: [] });
+    item.pieces.push({ file: inSet(f.file), seconds: f.seconds, loop: L && L.wrapped ? { start: L.start, end: L.end } : null, peakDb: f.peakDb, id: e.id, take: e.take });
+  }
+  for (const e of m.voice) items[e.id] = { kind: "line", pieces: [{ file: inSet(e.files[first].file), seconds: e.files[first].seconds, loop: null, peakDb: e.files[first].peakDb }] };
+  return { version: 1, sets: { ...(first ? { first: setOf(first) } : {}), ...(second ? { second: setOf(second) } : {}) }, items };
+};
 export const writeManifest = (file, m) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, JSON.stringify(m, null, 1) + "\n");
+  const { note, ...record } = m;
+  fs.writeFileSync(file, JSON.stringify({ note, ...gameManifest(m), notShipped: m.notShipped ?? [], record }, null, 1) + "\n");
 };
 
 /** The megabytes of each set as it stands on disk (1 MB = 1,000,000 bytes). */

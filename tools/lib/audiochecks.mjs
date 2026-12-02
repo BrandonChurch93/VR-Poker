@@ -85,6 +85,18 @@ export const soundingParts = (samples, rate, checks, gapMinSeconds = 0) => {
 const line = (name, pass, detail) => ({ name, pass, detail });
 const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
+/**
+ * The manager's call M13 (kit/addenda/007, section 3.1): "`not silent` is failed only by a take whose loudest peak
+ * is under -45 dB. That number replaces `elevenlabs.checks.peakMinDb` for this check." A take at or above it and
+ * under `elevenlabs.checks.peakMinDb` is quiet, not silent: it is kept and turned up at no cost when it is kept.
+ */
+export const NOT_SILENT_MIN_DB = -45;
+/**
+ * The manager's call M14 (kit/addenda/007, section 3.2): "A stretch of sound shorter than 0.05 s is not a piece.
+ * It is not kept and does not count toward `keep`." A starting number.
+ */
+export const PIECE_MIN_SECONDS = 0.05;
+
 /** Checks every take gets: it decodes to something, its length, clipping, not silent. */
 export const checkBasics = (samples, rate, row, checks) => {
   const seconds = samples.length / rate;
@@ -96,7 +108,8 @@ export const checkBasics = (samples, rate, row, checks) => {
   }
   const runs = clipRuns(samples, checks.clipRunSamples);
   out.push(line("no clipping", runs === 0, `${runs} runs of ${checks.clipRunSamples} or more samples at full scale`));
-  out.push(line("not silent", db(top) > checks.peakMinDb, `the loudest peak is ${f(db(top), 1)} dB (must be above ${checks.peakMinDb} dB)`));
+  const quiet = db(top) >= NOT_SILENT_MIN_DB && db(top) < checks.peakMinDb;
+  out.push(line("not silent", db(top) >= NOT_SILENT_MIN_DB, `the loudest peak is ${f(db(top), 1)} dB (silent is under ${NOT_SILENT_MIN_DB} dB: kit/addenda/007, M13)${quiet ? `; QUIET: under ${checks.peakMinDb} dB, so it is turned up at no cost when it is kept, not remade` : ""}`));
   return out;
 };
 
@@ -108,11 +121,24 @@ export const checkOne = (samples, rate, checks) => {
   return [line("one sound, no hole", parts.length > 0 && worst <= checks.oneSilenceMaxSeconds, `${parts.length} sounding parts; the longest silence between two is ${f(worst, 3)} s (allowed ${checks.oneSilenceMaxSeconds} s)`)];
 };
 
-/** `perf`: cut at every silence of perfGapMinSeconds or longer; at least `keep` pieces. */
-export const cutPerf = (samples, rate, checks) => soundingParts(samples, rate, checks, checks.perfGapMinSeconds);
-export const checkPerf = (samples, rate, row, checks) => {
-  const pieces = cutPerf(samples, rate, checks);
-  return [line("separate pieces", pieces.length >= row.keep, `${pieces.length} pieces found at silences of ${checks.perfGapMinSeconds} s or longer (the row keeps ${row.keep}): ${pieces.map((p) => `${f(p.start)} to ${f(p.end)} s`).join(", ")}`)];
+/**
+ * `perf`: cut at every silence of perfGapMinSeconds or longer; at least `keep` pieces. A stretch shorter than
+ * PIECE_MIN_SECONDS is a blip, not a piece (M14): it is not kept and not counted. `gapSeconds` is the row's own
+ * shorter silence where one was allowed (kit/addenda/007, section 3.3); the kit's number otherwise.
+ */
+export const cutPerfAll = (samples, rate, checks, gapSeconds = checks.perfGapMinSeconds) => soundingParts(samples, rate, checks, gapSeconds).map((p) => ({ ...p, seconds: p.end - p.start, blip: p.end - p.start < PIECE_MIN_SECONDS - 1e-9 }));
+export const cutPerf = (samples, rate, checks, gapSeconds = checks.perfGapMinSeconds) => cutPerfAll(samples, rate, checks, gapSeconds).filter((p) => !p.blip);
+export const checkPerf = (samples, rate, row, checks, gapSeconds = checks.perfGapMinSeconds) => {
+  const all = cutPerfAll(samples, rate, checks, gapSeconds);
+  const pieces = all.filter((p) => !p.blip);
+  const blips = all.filter((p) => p.blip);
+  return [
+    line(
+      "separate pieces",
+      pieces.length >= row.keep,
+      `${pieces.length} pieces found at silences of ${gapSeconds} s or longer (the row keeps ${row.keep}): ${pieces.map((p) => `${f(p.start)} s for ${f(p.seconds)} s`).join(", ")}${blips.length ? `; not counted, shorter than ${PIECE_MIN_SECONDS} s (M14): ${blips.map((p) => `${f(p.start)} s for ${f(p.seconds, 3)} s`).join(", ")}` : ""}`,
+    ),
+  ];
 };
 
 /** `loop`: the join from the last sample to the first, and the loudness of the two ends. */
@@ -197,4 +223,38 @@ export const checkReadBack = (source, sourceRate, shipped, shippedRate, checks, 
     ),
   );
   return out;
+};
+
+/**
+ * The hits of a stretch, told apart by the dips between them. The level of each slice is taken over
+ * `levelWindowSeconds` and smoothed over three slices; a hit is a top no more than `withinDb` under the stretch's
+ * own loudest peak; two hits are separate when the level between them falls `dipDb` or more under them.
+ */
+export const hitsByDip = (samples, rate, checks, dipDb, withinDb = 20) => {
+  const top = peak(samples);
+  if (top === 0) return 0;
+  const { levels } = sliceLevels(samples, rate, checks.levelWindowSeconds);
+  const L = Array.from(levels, (v) => db(v / top));
+  const S = L.map((_, i) => Math.max(L[i - 1] ?? -Infinity, L[i], L[i + 1] ?? -Infinity));
+  let count = 0;
+  let up = false;
+  let curTop = -Infinity;
+  let curLow = -Infinity; // before the stretch there is silence: a stretch that begins loud begins with a hit
+  for (const v of S) {
+    if (!up) {
+      curLow = Math.min(curLow, v);
+      if (v > -withinDb && v - curLow >= dipDb) {
+        up = true;
+        curTop = v;
+        count++;
+      }
+    } else {
+      curTop = Math.max(curTop, v);
+      if (curTop - v >= dipDb) {
+        up = false;
+        curLow = v;
+      }
+    }
+  }
+  return count;
 };
