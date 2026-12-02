@@ -40,19 +40,19 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
-none
+- Status 1, the opening status, Dec 1, 2026, 9:20 PM MT. Attached to the delivered message: `VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg` (from `references/approved/`, 848,505 bytes); `VR Poker - Delivery Test 01 - Approved Pictures - 1280x720.mp4` (8 s, 886,978 bytes, made with `ffmpeg` from the contact sheet); `VR Poker - Phase 0 Test Page Look 01 - 1280x720.png` (the second look of the plain test page, rough tier, view `room.v1`; stand-in shapes only, not the game). No live address yet. No preview video of the game yet.
 
 ## Clock
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 1, 2026, 9:09 PM MT (start of a task or a restart: no time added)
+- Tick: Dec 1, 2026, 9:18 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 0 h 00 min (open).
-- Last status: none delivered yet.
+- Build time, a measurement only (no cap): phase 0 0 h 08 min (open).
+- Last status: Dec 1, 2026, 9:18 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -203,7 +203,14 @@ none
 
 ## Running agents
 
-none
+Each has a limit of `work.agentWaitMinutes` minutes and reports by message to the lead. Times in Mountain Time.
+
+| Agent | Machine | Started | Limit | Branch | Task | State |
+| --- | --- | --- | --- | --- | --- | --- |
+| `sandbox_tester` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/phase0-helper` | Step 7: clone, check the pictures, `npm ci`, `caps`, two looks with their hashes, return a video, push a branch, read the ElevenLabs credits at no cost | running |
+| `blender_route_builder` | its own | Dec 1, 9:18 PM | 11:18 PM | `agent/pipeline-blender` | Steps 6 and 11: install Blender with no window, build a test head with every name in `faces.shapes` at the film and rough point counts, export glTF dense and sparse, sizes and times | running |
+
+Six agents from the picture rounds (`look_a_painter` to `look_f_painter`) are idle and are not used by the build.
 
 ## Rounds
 
@@ -227,8 +234,9 @@ none
 
 ## Push log
 
-none
+- Dec 1, 2026, 9:07 PM MT: `f601962` to `main`. Pushed at the first try.
+- Dec 1, 2026, 9:16 PM MT: `189df37` to `main`. Pushed at the first try.
 
 ## Session log
 
-- Task 1, Dec 1, 2026. 8:59 PM MT: the opener arrived. Stop condition 1 checked: `MANIFEST.sha256` present, all 14 pictures of `keys` present, all 15 hashes match (MEASURED). Read `AGENTS.md`, `kit/00-README.md`, `kit/PROGRESS.md`, `kit/08-BUILD-ORDER.md`, `kit/shared/`, `config/showcase.json`, `kit/01-BRIEF.md`, `kit/05-ARCHITECTURE.md`. 9:07 PM: Phase 0 steps 1 to 3: opener checked, wake-up set, shared rules copied, first push.
+- Task 1, Dec 1, 2026. 8:59 PM MT: the opener arrived. Stop condition 1 checked: `MANIFEST.sha256` present, all 14 pictures of `keys` present, all 15 hashes match (MEASURED). Read `AGENTS.md`, `kit/00-README.md`, `kit/PROGRESS.md`, `kit/08-BUILD-ORDER.md`, `kit/shared/`, `config/showcase.json`, `kit/01-BRIEF.md`, `kit/05-ARCHITECTURE.md`. 9:07 PM: Phase 0 steps 1 to 3: opener checked, wake-up set, shared rules copied, first push. 9:09 to 9:16 PM: step 4: `ffmpeg` confirmed, `npm run clock`, `npm run caps` and `npm run look` built and run, packages pinned, pushed as `189df37`. 9:18 PM: two helpers started on their own machines (Running agents). 9:20 PM: the opening status delivered (step 5); the largest file each hand-off way carries is measured next and reported in the Phase 0 status.
