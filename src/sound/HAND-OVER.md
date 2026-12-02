@@ -34,6 +34,7 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 | d1b2fbce | `PLAYED.md` made again (one line: that `when`). PUSHED at 1:31 PM MT |
 | 0244d2cb | Merge of `origin/main` 090b0b93 (`kit/CLOCK.json` and `kit/PROGRESS.md` only). PUSHED at 1:34 PM MT. THE WHOLE RUN AND THE LAST MEASURES ARE ON THIS COMMIT |
 | 4eee0a42 | Merge of `origin/main` 99e57c88 (`kit/CLOCK.json` and `kit/PROGRESS.md` only). MEASURED on it: tsc exit 0; `sound:played -- --check` exit 0; my 20 files, 270 tests passed, 46 s |
+| the merge after fafdee6c | Merge of `origin/main` c2bd8de4 (`kit/PROGRESS.md` only); fafdee6c was this file's first push, at 2:07 PM MT, made before that merge (a slip: main had moved in the nine minutes since my merge of 99e57c88) |
 | the last one | This file. Read `git log -1 origin/agent/sound-limiter` for its hash |
 
 ## What was asked and what stands
@@ -524,7 +525,7 @@ Every command I ran, with its time (MEASURED on this machine: 4 cores, 7 GB of m
    manager). Its trial tree is measured in the section "JOIN 31's TREE" above. When join 31 is on
    main, run the same on main: the take `review.hand` seed 27 (`take`, then `sound:nightguard --
    --take ... --page`, then `sound:takepeak`) and the nights of seeds 2, 3 and 1987, and compare
-   with the join-31 rows. Any row marked NOT READ there is the first to run. Tell the lead at once
+   with the join-31 rows (all four are read). Tell the lead at once
    if a deepest change is more than 5 dB from main 02c76266 or a hold has no voice (M41).
 3. TWO THINGS MEASURED TODAY THAT ARE NOT MENDED AND NOT MINE TO RULE. Name them to the lead if
    they are still open: (a) `sound:takepeak` on the take `review.hand` reads a true peak of -0.87
