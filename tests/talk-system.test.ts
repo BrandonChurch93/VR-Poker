@@ -1,7 +1,7 @@
 // The talk's own system (slot "talk"), the list of line ids, one line on request, and what the sound
 // gives the talk: `lineSeconds` and `lineReady`. Nothing here waits on wall time: every tick is stepped.
 import { readFileSync, readdirSync } from "node:fs";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
@@ -14,6 +14,10 @@ import { LINE, MOMENT, MOMENT_OF_ENTRY } from "../src/talk/data";
 import type { Said } from "../src/talk/facts";
 import { nightHook } from "../src/talk/hook";
 import { playPaperNight } from "../src/talk/paper-night";
+
+// Some tests here step whole nights through the engine's real table, men, room, sound and ui. They wait on
+// nothing, but that is many ticks of work, so the file has its own limit in place of vitest's 5 seconds.
+vi.setConfig({ testTimeout: 180000 });
 
 const hz = config.clock.tickHz;
 const sec = (s: number) => Math.round(s * hz);
@@ -462,7 +466,9 @@ describe("one line on request (the address's `line`, the review menu)", () => {
     expect(world.talk.said).toBe(saidBefore + 1);
     expect(world.sound.events.some((e) => e.kind === "line" && e.id === "E2.02" && e.tick === tick)).toBe(true);
     expect(world.ui.captions.some((cap) => cap.lineId === "E2.02" && cap.text.length > 0)).toBe(true);
-    engine.step(2);
+    // A man takes a line up on a step of his puppet (clock.puppetStepHz times a second), from world.talk as it
+    // stood a tick before: one whole puppet step and a tick is the longest that can take.
+    engine.step(config.clock.tickHz / config.clock.puppetStepHz + 1);
     expect(world.men.Sal.lineId).toBe("E2.02");
     expect(world.men.Sal.lineSince).toBe(line.startTick);
     expect(text(join.talk()!.memory())).toBe(memoryBefore);
