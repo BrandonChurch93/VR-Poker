@@ -14,7 +14,8 @@ export const readWholeEvents = (file = WHOLE_EVENTS_FILE) => JSON.parse(fs.readF
 
 /**
  * A stretch of a filling take counts as a whole event only where its peak lies no more than this far under the
- * loudest stretch of the same take. The sound owner's starting number, logged; the lead may tune it. Why 15:
+ * loudest stretch of the same take. The build's number, not the kit's (the kit gives none; the lead's ruling
+ * B88, point 1, Dec 2, 2026, 6:36 AM MT: 15 stands). Why 15:
  * MEASURED on `money.drop.take1.wav`, the three whole events peak 0, 4.1 and 7.0 dB under the take's peak and the
  * stretch ruled not a piece (B82) 24.5 dB under; 15 lies between the two groups.
  */
