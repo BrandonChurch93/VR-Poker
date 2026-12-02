@@ -9,7 +9,7 @@
   "blend": 0.7747,
   "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"
  },
- "unwrapSeconds": 0.5,
+ "unwrapSeconds": 0.6,
  "channels": {
   "lamp": "r",
   "neon": "g",
@@ -32,6 +32,11 @@
  ],
  "uv": "TEXCOORD_0",
  "groups": {
+  "neon": {
+   "seconds": 239.3,
+   "top": 5.460573,
+   "mean": 0.040229
+  },
   "lamp": {
    "seconds": 434.6,
    "parts": {
@@ -73,17 +78,12 @@
    "top": 0.687346,
    "mean": 0.066658
   },
-  "neon": {
-   "seconds": 233.4,
-   "top": 5.490062,
-   "mean": 0.041864
-  },
   "fill": {
    "seconds": 79.2,
    "top": 0.99994,
    "mean": 0.416531
   }
  },
- "heldShare": 0.4205,
- "bytes": 1956977
+ "heldShare": 0.4203,
+ "bytes": 1939873
 }

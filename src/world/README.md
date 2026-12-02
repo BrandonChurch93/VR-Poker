@@ -162,7 +162,7 @@ What changed, and where it is written in full: `pipeline/blender/room/README.md`
   luminance to four places (0.4079 with `colourB`), so the bake's grey for the walls did not move.
 - The bulb: `lamp.bulbAboveRim` 0.04 -> 0.08 m (`src/scenes/room/layout.ts`); V1 hides the bulb.
 
-Looks in round 6, the room: 8 of 12 (looks 7 and 8 are below the table). Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
+Looks in round 6, the room: 9 of 12 (looks 7 to 9 are below the table). Patch distance, MEASURED (mean of 15 patches; film tier, 2720x1530, frame 33,
 hand.before-draw, seed 1987):
 
 | View | before (8cbfbbd) | bake1 | mix2 | mix3 | look 5 (bake4) | look 6 (bake5) |
@@ -201,6 +201,16 @@ L* 29.6 -> 21.5 (picture 44.8); V1 r2c1 31.6 -> 29.7 (picture 41.5); V1's crop o
 0.252 (copy 0.272); the back wall's top strip 0.078 -> 0.075 (copy 0.080). Still far on V3: r2c3 75.7 (picture
 37.2), r2c2 60.3 (40.0), r3c1 40.1 (4.3), r2c1 45.1 (18.0). Wall upper right 0.122 (copy 0.097), door's pink 0.130
 (0.134), the pass line 3.345 (3.382).
+
+From 9:00 AM MT the frames are made on the tree with join 27 in it (the stand-in men wear the world's materials and
+answer the live lights), which moved the means with no change to the room: look 8 reads V1 14.679, V2 15.294, V3
+19.132 there. Looks from 9 on are compared on that tree.
+
+Look 9: the neon's group baked again with the bake's bead strands in the doorway (the mend of 7:22 AM; no number of
+the config changed). MEASURED look 8 -> 9: V1 14.679 -> 14.686 and V2 15.294 -> 15.333 (both a little worse: V1 r2c2
+12.1 -> 12.3, V2 r1c1 33.3 -> 33.6), V3 19.132 -> 18.859. The door's pink 0.130 -> 0.136 (copy 0.134), the pass line
+3.345 -> 3.367 (copy 3.382), wall beside the door 0.252 -> 0.251 (copy 0.272), wall upper right 0.122 -> 0.121.
+Minutes: film 248 s, rough 328 s (stills beside it).
 
 The men's light at head height, on the bench only (B129; nothing of it is in the live groups or in `lights.ts`):
 `node src/world/bench/heads.mjs` puts a grey ball (and with `--balls grey,clay` a skin-like one) at each man's head
