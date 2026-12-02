@@ -130,5 +130,42 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Lou",
+   "start": 0.17,
+   "end": 0.41
+  },
+  {
+   "w": "touched",
+   "start": 0.49,
+   "end": 0.81
+  },
+  {
+   "w": "the",
+   "start": 0.89,
+   "end": 0.97
+  },
+  {
+   "w": "head.",
+   "start": 1.05,
+   "end": 1.29
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1c02a9113f98ae99",
+  "sound": {
+   "from": 0.03,
+   "to": 1.44
+  },
+  "firstWordAfterSound": 0.14
+ }
 }

@@ -152,5 +152,47 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That",
+   "start": 0.06,
+   "end": 0.3
+  },
+  {
+   "w": "pays",
+   "start": 0.38,
+   "end": 0.62
+  },
+  {
+   "w": "for",
+   "start": 0.7,
+   "end": 0.78
+  },
+  {
+   "w": "the",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "w": "jacket.",
+   "start": 1.02,
+   "end": 1.5
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "1998af282d511998",
+  "sound": {
+   "from": 0.03,
+   "to": 1.72
+  },
+  "firstWordAfterSound": 0.03
+ }
 }

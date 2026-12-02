@@ -1,0 +1,257 @@
+// kit/addenda/009, section 4 (M23): the timing data that ships beside a voice file is checked against that file's
+// own sound, and a row outside the tolerance is timed again with a free tool at no cost. This file is the rule
+// itself, with no file read and no tool run: every function here is pure, so the tests can hold it.
+//
+// The tool is a forced aligner (pipeline/sound/align/). It is given the words that are known to be said and lays
+// them over the sound. What it gives is a tool's word (STATED), never a claim about how a voice sounds.
+
+/** kit/addenda/009, section 4: "The tolerance starts at 0.1 s and is the Builder's number". Sound: 40 dB under the file's own peak, 10 ms slices (elevenlabs.checks). */
+export const TIMING = {
+  toleranceSeconds: 0.1,
+  sliceSeconds: 0.01,
+  silenceDbUnderPeak: 40,
+  edgeSlackSeconds: 0.02,
+  // The tool's own score for a word runs from 0 to 1 (the mean likelihood it gives the word's letters where it
+  // put them). Under this, the tool did not find the word and its answer for the row is not used. MEASURED on
+  // the 76 kept cuts (Dec 2, 2026): 2 of 423 words score under 0.1 (0.021 and 0.048), the next lowest is 0.136;
+  // the 0.048 is A5.07, a row of one word that the tool put at 0.546 to 0.607 s in a file that sounds from
+  // 0.15 to 0.72 s. The sound owner's number, not the kit's.
+  toolScoreMin: 0.1,
+};
+
+/** The words of the manifest's field `timing.state`. */
+export const STATE = {
+  none: "no words",
+  asCame: "within the tolerance as it came",
+  again: "timed again",
+  untimed: "not timed: the tool could not place the words",
+  unchecked: "not checked: no alignment of this file is kept and the tool is not on this machine",
+};
+export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time" };
+
+const isLetter = (c) => /[\p{L}\p{N}]/u.test(c);
+const r3 = (x) => Math.round(x * 1000) / 1000;
+const EPS = 1e-9;
+
+/** The words of a file's timing data: each run of characters between spaces that holds a letter, from its first letter to its last. Pure. */
+export const wordsOfTiming = (characters) => {
+  const out = [];
+  let cur = null;
+  for (const ch of characters) {
+    if (/\s/.test(ch.c)) {
+      if (cur) out.push(cur);
+      cur = null;
+      continue;
+    }
+    if (!cur) cur = { w: "", start: null, end: null };
+    cur.w += ch.c;
+    if (isLetter(ch.c)) {
+      if (cur.start === null) cur.start = ch.start;
+      cur.end = ch.end;
+    }
+  }
+  if (cur) out.push(cur);
+  return out.filter((w) => w.start !== null);
+};
+
+/**
+ * Where a file sounds, from its samples: the first and last sounding slice, and every sounding run between.
+ * A slice sounds when its loudest sample is no more than `silenceDbUnderPeak` dB under the file's own peak.
+ */
+export const soundOfSamples = (samples, rate, n = TIMING) => {
+  const step = Math.max(1, Math.round(rate * n.sliceSeconds));
+  let top = 0;
+  for (let i = 0; i < samples.length; i++) top = Math.max(top, Math.abs(samples[i]));
+  const line = top * 10 ** (-n.silenceDbUnderPeak / 20);
+  const runs = [];
+  for (let i = 0, k = 0; i < samples.length; i += step, k++) {
+    let m = 0;
+    for (let j = i; j < Math.min(samples.length, i + step); j++) m = Math.max(m, Math.abs(samples[j]));
+    if (top > 0 && m >= line) {
+      const a = r3(k * n.sliceSeconds);
+      const b = r3((k + 1) * n.sliceSeconds);
+      if (runs.length && Math.abs(runs[runs.length - 1][1] - a) < EPS) runs[runs.length - 1][1] = b;
+      else runs.push([a, b]);
+    }
+  }
+  return { from: runs.length ? runs[0][0] : 0, to: runs.length ? runs[runs.length - 1][1] : 0, runs, seconds: r3(samples.length / rate) };
+};
+
+/** The longest measured silence that lies wholly inside the stretch a to b. 0 where the runs are not given. */
+export const silenceInside = (sound, a, b) => {
+  let worst = 0;
+  const runs = sound.runs ?? [];
+  for (let i = 0; i + 1 < runs.length; i++) {
+    const from = Math.max(a, runs[i][1]);
+    const to = Math.min(b, runs[i + 1][0]);
+    if (to - from > worst) worst = to - from;
+  }
+  return r3(Math.max(0, worst));
+};
+
+/** True when the moment t lies on sound: inside a sounding run, with the edge slack. Without runs, inside the sounding stretch. */
+export const onSound = (sound, t, n = TIMING) => {
+  if (t < sound.from - n.edgeSlackSeconds - EPS || t > sound.to + n.edgeSlackSeconds + EPS) return false;
+  if (!sound.runs?.length) return true;
+  return sound.runs.some(([a, b]) => t >= a - n.edgeSlackSeconds - EPS && t <= b + n.edgeSlackSeconds + EPS);
+};
+
+/** The words that start or end outside the file's sounding stretch (with the edge slack). */
+export const outsideSound = (words, sound, n = TIMING) => words.filter((w) => w.start < sound.from - n.edgeSlackSeconds - EPS || w.end > sound.to + n.edgeSlackSeconds + EPS);
+
+/**
+ * One timing against the tool's, word by word in order: is every word inside the sounding stretch, and how far
+ * its start and its end lie from the tool's. `within` asks both the start and the end of every word.
+ */
+export const compareWords = (words, toolWords, sound, n = TIMING) => {
+  const outside = outsideSound(words, sound, n);
+  const paired = words.length === toolWords.length;
+  let worstStart = null;
+  let worstEnd = null;
+  if (paired) {
+    words.forEach((w, i) => {
+      const ds = Math.abs(w.start - toolWords[i].start);
+      const de = Math.abs(w.end - toolWords[i].end);
+      if (!worstStart || ds > worstStart.by) worstStart = { w: w.w, by: r3(ds), timing: r3(w.start), tool: r3(toolWords[i].start) };
+      if (!worstEnd || de > worstEnd.by) worstEnd = { w: w.w, by: r3(de), timing: r3(w.end), tool: r3(toolWords[i].end) };
+    });
+  }
+  const within = paired && words.length > 0 && worstStart.by <= n.toleranceSeconds + EPS && worstEnd.by <= n.toleranceSeconds + EPS;
+  return { inside: outside.length === 0, outside: outside.map((w) => w.w), paired, worstStart, worstEnd, within };
+};
+
+/**
+ * The tool's words kept inside the file's sounding stretch. The tool counts in slices of 0.02 s and must put every
+ * letter somewhere, a silent one too, so a word's edge can poke past the last sounding slice. Where the sound is
+ * MEASURED and the tool's edge is STATED, the sound wins: an edge that lies outside by no more than the tolerance
+ * is moved to the stretch's edge. Farther out it is left, and toolFault() names it. Returns { words, trimmed }.
+ */
+export const fitToSound = (toolWords, sound, n = TIMING) => {
+  const trimmed = [];
+  const lo = sound.from;
+  const hi = sound.to;
+  const words = (toolWords ?? []).map((w) => {
+    let { start, end } = w;
+    if (start < lo - EPS && lo - start <= n.toleranceSeconds + EPS && end > lo) {
+      trimmed.push({ w: w.w, edge: "start", from: r3(start), to: r3(lo) });
+      start = lo;
+    }
+    if (end > hi + EPS && end - hi <= n.toleranceSeconds + EPS && start < hi) {
+      trimmed.push({ w: w.w, edge: "end", from: r3(end), to: r3(hi) });
+      end = hi;
+    }
+    if (start === w.start && end === w.end) return w;
+    const clamp = (t) => Math.min(end, Math.max(start, t));
+    return { ...w, start, end, letters: (w.letters ?? []).map((l) => ({ ...l, start: clamp(l.start), end: clamp(l.end) })) };
+  });
+  return { words, trimmed };
+};
+
+/** Why the tool's own answer for a file cannot be used, or null. It is proven on the file's sound before it is trusted. */
+export const toolFault = (aligned, wordCount, sound, n = TIMING) => {
+  if (!aligned) return "no answer of the tool";
+  if (aligned.fault) return `the tool says: ${aligned.fault}`;
+  const words = aligned.words ?? [];
+  if (words.length !== wordCount) return `the tool placed ${words.length} of ${wordCount} words`;
+  const out = outsideSound(words, sound, n);
+  if (out.length) return `the tool puts ${out.map((w) => `"${w.w}" (${r3(w.start)} to ${r3(w.end)} s)`).join(", ")} outside the file's sound (${r3(sound.from)} to ${r3(sound.to)} s)`;
+  const unsure = words.filter((w) => typeof w.score === "number" && w.score < n.toolScoreMin);
+  if (unsure.length) return `the tool is not sure of ${unsure.map((w) => `"${w.w}" (score ${w.score}, at ${r3(w.start)} to ${r3(w.end)} s)`).join(", ")}: its own score for the word is under ${n.toolScoreMin}`;
+  const holed = words.map((w) => ({ w, hole: silenceInside(sound, w.start, w.end) })).filter((x) => x.hole > n.toleranceSeconds + EPS);
+  if (holed.length) return `the tool's ${holed.map((x) => `"${x.w.w}" (${r3(x.w.start)} to ${r3(x.w.end)} s) holds a measured silence of ${x.hole} s`).join(", ")}, longer than the tolerance: one word is not said across a silence`;
+  return null;
+};
+
+/**
+ * The letters of a row timed by the tool. `asCame` is the row's characters (letters, spaces and marks, in order);
+ * `toolWords` are the tool's words, each with `n` (its number among the runs between spaces) and its letters with
+ * `at` (the letter's place in that run). A letter runs from its own start to the start of the next letter of its
+ * word; the last letter of a word ends where the tool ends it. A mark has no length: the tool times no marks. A
+ * space runs from the end of the word before it to the start of the word after it.
+ */
+export const charactersFromAligned = (asCame, toolWords) => {
+  const letter = new Map();
+  const word = new Map();
+  for (const w of toolWords) {
+    word.set(w.n, w);
+    for (const l of w.letters) letter.set(`${w.n}:${l.at}`, l);
+  }
+  // Each character's run between spaces and its place in it.
+  const where = [];
+  let run = -1;
+  let at = 0;
+  let inRun = false;
+  for (const ch of asCame) {
+    if (/\s/.test(ch.c)) {
+      inRun = false;
+      where.push(null);
+    } else {
+      if (!inRun) {
+        run++;
+        at = 0;
+        inRun = true;
+      }
+      where.push([run, at++]);
+    }
+  }
+  const timedRuns = [...word.keys()].sort((a, b) => a - b);
+  const first = timedRuns.length ? word.get(timedRuns[0]).start : 0;
+  const last = timedRuns.length ? word.get(timedRuns[timedRuns.length - 1]).end : 0;
+  const endBefore = (r) => {
+    const k = timedRuns.filter((x) => x < r);
+    return k.length ? word.get(k[k.length - 1]).end : first;
+  };
+  const startAfter = (r) => {
+    const k = timedRuns.filter((x) => x > r);
+    return k.length ? word.get(k[0]).start : last;
+  };
+  let runBefore = -1; // the last run seen, for the spaces
+  return asCame.map((ch, i) => {
+    const w = where[i];
+    if (!w) return { c: ch.c, start: r3(runBefore < 0 ? first : endBefore(runBefore + 1)), end: r3(runBefore < 0 ? first : startAfter(runBefore)) };
+    const [r, place] = w;
+    runBefore = r;
+    const own = letter.get(`${r}:${place}`);
+    const tw = word.get(r);
+    if (!tw) return { c: ch.c, start: r3(endBefore(r)), end: r3(startAfter(r)) }; // a run with no letter (a dash alone): the gap it stands in
+    if (own) {
+      const next = tw.letters.find((l) => l.at > place);
+      return { c: ch.c, start: r3(own.start), end: r3(next ? Math.max(own.start, next.start) : own.end) };
+    }
+    const next = tw.letters.find((l) => l.at > place);
+    const t = next ? next.start : tw.end;
+    return { c: ch.c, start: r3(t), end: r3(t) };
+  });
+};
+
+/**
+ * The verdict for one row, and the timing that ships for it.
+ *   row:     { kind, characters }: the timing as it came (the service's letters, moved to the cut's start)
+ *   aligned: the tool's answer for this file ({ words, fault }), or null when none is kept and the tool is not there
+ *   sound:   where the file sounds ({ from, to, runs })
+ * Returns { passed, state, by, why, characters, wordTimes, came, moved, toolFault }.
+ */
+export const timeRow = (row, aligned, sound, n = TIMING) => {
+  const came = row.characters ?? [];
+  const cameWords = row.kind === "line" ? wordsOfTiming(came) : [];
+  const words3 = (ws) => ws.map((w) => ({ w: w.w, start: r3(w.start), end: r3(w.end) }));
+  if (!cameWords.length) return { passed: true, state: STATE.none, by: BY.none, why: "the row has no spoken word", characters: came, wordTimes: [], came: null, moved: null, toolFault: null };
+  if (!aligned) {
+    const out = outsideSound(cameWords, sound, n);
+    return { passed: false, state: STATE.unchecked, by: BY.service, why: "the check was not run", characters: came, wordTimes: words3(cameWords), came: { inside: out.length === 0, outside: out.map((w) => w.w) }, moved: null, toolFault: null };
+  }
+  const fit = fitToSound(aligned.words, sound, n);
+  const tool = { ...aligned, words: fit.words };
+  const fault = toolFault(tool, cameWords.length, sound, n);
+  if (fault) {
+    const out = outsideSound(cameWords, sound, n);
+    return { passed: false, state: STATE.untimed, by: BY.service, why: fault, characters: came, wordTimes: words3(cameWords), came: { inside: out.length === 0, outside: out.map((w) => w.w) }, moved: null, toolFault: fault };
+  }
+  const before = compareWords(cameWords, tool.words, sound, n);
+  if (before.inside && before.within) return { passed: true, state: STATE.asCame, by: BY.service, why: `every word inside the sound; its start and end within ${n.toleranceSeconds} s of the tool's`, characters: came, wordTimes: words3(cameWords), came: before, moved: null, toolFault: null };
+  const characters = charactersFromAligned(came, tool.words);
+  const wordTimes = wordsOfTiming(characters);
+  const after = compareWords(wordTimes, tool.words, sound, n);
+  const why = before.inside ? `as it came a word lay more than ${n.toleranceSeconds} s from where the tool finds it` : `as it came ${before.outside.length} word${before.outside.length === 1 ? "" : "s"} lay outside the file's sound`;
+  return { passed: after.inside && after.within, state: STATE.again, by: BY.tool, why, characters, wordTimes: words3(wordTimes), came: before, moved: { start: before.worstStart, end: before.worstEnd }, trimmed: fit.trimmed, toolFault: null };
+};

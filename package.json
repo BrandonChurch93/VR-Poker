@@ -22,6 +22,7 @@
     "night": "node tools/night.mjs",
     "signedout": "node tools/signedout.mjs",
     "sound": "node pipeline/sound/sound.mjs",
+    "sound:timing": "node pipeline/sound/timing.mjs",
     "faces": "node pipeline/faces/faces.mjs",
     "determinism": "node tools/determinism.mjs",
     "budget": "node tools/budget.mjs",
@@ -36,6 +37,8 @@
     "parts:made": "node parts/make-parts.mjs --check",
     "mix": "node tools/mix.mjs",
     "clip": "node tools/clip.mjs",
+    "sampler": "node tools/sampler.mjs",
+    "talkreview": "node tools/talkreview.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

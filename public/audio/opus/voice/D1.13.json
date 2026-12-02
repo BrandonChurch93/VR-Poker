@@ -145,5 +145,47 @@
   }
  ],
  "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It",
+   "start": 0.07,
+   "end": 0.23
+  },
+  {
+   "w": "took",
+   "start": 0.31,
+   "end": 0.55
+  },
+  {
+   "w": "me",
+   "start": 0.63,
+   "end": 0.87
+  },
+  {
+   "w": "eight",
+   "start": 0.95,
+   "end": 1.19
+  },
+  {
+   "w": "months!",
+   "start": 1.43,
+   "end": 1.99
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"It\" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e4c4ee8e79d92571",
+  "sound": {
+   "from": 0.03,
+   "to": 2.1
+  },
+  "firstWordAfterSound": 0.04
+ }
 }

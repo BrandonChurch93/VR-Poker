@@ -20,6 +20,255 @@
  "characters": [
   {
    "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "E",
+   "start": 0.08,
+   "end": 0.161
+  },
+  {
+   "c": "v",
+   "start": 0.161,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "n",
+   "start": 0.261,
+   "end": 0.341
+  },
+  {
+   "c": "t",
+   "start": 0.341,
+   "end": 0.382
+  },
+  {
+   "c": "u",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "c": "a",
+   "start": 0.462,
+   "end": 0.482
+  },
+  {
+   "c": "l",
+   "start": 0.482,
+   "end": 0.582
+  },
+  {
+   "c": "l",
+   "start": 0.582,
+   "end": 0.622
+  },
+  {
+   "c": "y",
+   "start": 0.622,
+   "end": 0.663
+  },
+  {
+   "c": ".",
+   "start": 0.663,
+   "end": 0.663
+  },
+  {
+   "c": " ",
+   "start": 0.663,
+   "end": 1.205
+  },
+  {
+   "c": "E",
+   "start": 1.205,
+   "end": 1.245
+  },
+  {
+   "c": "v",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "c": "e",
+   "start": 1.265,
+   "end": 1.305
+  },
+  {
+   "c": "r",
+   "start": 1.305,
+   "end": 1.345
+  },
+  {
+   "c": "y",
+   "start": 1.345,
+   "end": 1.386
+  },
+  {
+   "c": "b",
+   "start": 1.386,
+   "end": 1.466
+  },
+  {
+   "c": "o",
+   "start": 1.466,
+   "end": 1.506
+  },
+  {
+   "c": "d",
+   "start": 1.506,
+   "end": 1.546
+  },
+  {
+   "c": "y",
+   "start": 1.546,
+   "end": 1.586
+  },
+  {
+   "c": " ",
+   "start": 1.586,
+   "end": 1.626
+  },
+  {
+   "c": "h",
+   "start": 1.626,
+   "end": 1.667
+  },
+  {
+   "c": "a",
+   "start": 1.667,
+   "end": 1.687
+  },
+  {
+   "c": "d",
+   "start": 1.687,
+   "end": 1.707
+  },
+  {
+   "c": " ",
+   "start": 1.707,
+   "end": 1.767
+  },
+  {
+   "c": "g",
+   "start": 1.767,
+   "end": 1.888
+  },
+  {
+   "c": "o",
+   "start": 1.888,
+   "end": 1.928
+  },
+  {
+   "c": "n",
+   "start": 1.928,
+   "end": 1.948
+  },
+  {
+   "c": "e",
+   "start": 1.948,
+   "end": 1.988
+  },
+  {
+   "c": " ",
+   "start": 1.988,
+   "end": 2.048
+  },
+  {
+   "c": "h",
+   "start": 2.048,
+   "end": 2.189
+  },
+  {
+   "c": "o",
+   "start": 2.189,
+   "end": 2.209
+  },
+  {
+   "c": "m",
+   "start": 2.209,
+   "end": 2.249
+  },
+  {
+   "c": "e",
+   "start": 2.249,
+   "end": 2.349
+  },
+  {
+   "c": ".",
+   "start": 2.349,
+   "end": 2.349
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Eventually.",
+   "start": 0.08,
+   "end": 0.663
+  },
+  {
+   "w": "Everybody",
+   "start": 1.205,
+   "end": 1.586
+  },
+  {
+   "w": "had",
+   "start": 1.626,
+   "end": 1.707
+  },
+  {
+   "w": "gone",
+   "start": 1.767,
+   "end": 1.988
+  },
+  {
+   "w": "home.",
+   "start": 2.048,
+   "end": 2.349
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8345df0b86d6b65a",
+  "sound": {
+   "from": 0.03,
+   "to": 2.39
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "Everybody",
+    "by": 0.982,
+    "timing": 0.223,
+    "tool": 1.205
+   },
+   "end": {
+    "w": "gone",
+    "by": 0.965,
+    "timing": 1.023,
+    "tool": 1.988
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Eventually."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
    "start": -0.342,
    "end": -0.3
   },
@@ -203,7 +452,5 @@
    "start": 1.423,
    "end": 1.663
   }
- ],
- "matched": "letter for letter",
- "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+ ]
 }

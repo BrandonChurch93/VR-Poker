@@ -2681,7 +2681,34 @@
      "take": 1,
      "source": "audio/voice/cuts/A1.02.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.04,
+     "to": 1.09
+    },
+    "firstWordAfterSound": 0.102,
+    "words": [
+     {
+      "w": "Ante",
+      "start": 0.142,
+      "end": 0.304
+     },
+     {
+      "w": "up,",
+      "start": 0.406,
+      "end": 0.487
+     },
+     {
+      "w": "gentlemen.",
+      "start": 0.589,
+      "end": 1.015
+     }
+    ]
+   }
   },
   "A2.01": {
    "kind": "line",
@@ -2697,7 +2724,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A2.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.06
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Five-card",
+      "start": 0.061,
+      "end": 0.605
+     },
+     {
+      "w": "draw,",
+      "start": 0.666,
+      "end": 0.948
+     },
+     {
+      "w": "nothing",
+      "start": 1.351,
+      "end": 1.614
+     },
+     {
+      "w": "wild.",
+      "start": 1.694,
+      "end": 1.957
+     }
+    ]
+   }
   },
   "A3.07": {
    "kind": "line",
@@ -2713,7 +2772,34 @@
      "take": 1,
      "source": "audio/voice/cuts/A3.07.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.81
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Ten",
+      "start": 0.03,
+      "end": 0.27
+     },
+     {
+      "w": "to",
+      "start": 0.35,
+      "end": 0.43
+     },
+     {
+      "w": "you.",
+      "start": 0.51,
+      "end": 0.75
+     }
+    ]
+   }
   },
   "A5.01": {
    "kind": "line",
@@ -2729,7 +2815,34 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.22
+    },
+    "firstWordAfterSound": 0.011,
+    "words": [
+     {
+      "w": "Cards,",
+      "start": 0.041,
+      "end": 0.426
+     },
+     {
+      "w": "how",
+      "start": 0.75,
+      "end": 0.852
+     },
+     {
+      "w": "many?",
+      "start": 0.912,
+      "end": 1.176
+     }
+    ]
+   }
   },
   "A5.07": {
    "kind": "line",
@@ -2745,7 +2858,24 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.07.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.15,
+     "to": 0.72
+    },
+    "firstWordAfterSound": 0.08,
+    "words": [
+     {
+      "w": "One.",
+      "start": 0.23,
+      "end": 0.63
+     }
+    ]
+   }
   },
   "A5.16": {
    "kind": "line",
@@ -2761,7 +2891,44 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.16.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.43
+    },
+    "firstWordAfterSound": 0.211,
+    "words": [
+     {
+      "w": "Gimme",
+      "start": 0.241,
+      "end": 0.443
+     },
+     {
+      "w": "three",
+      "start": 0.684,
+      "end": 1.006
+     },
+     {
+      "w": "no,",
+      "start": 1.629,
+      "end": 1.71
+     },
+     {
+      "w": "two...",
+      "start": 2.112,
+      "end": 2.293
+     },
+     {
+      "w": "three.",
+      "start": 3.057,
+      "end": 3.279
+     }
+    ]
+   }
   },
   "A5.20": {
    "kind": "line",
@@ -2777,7 +2944,34 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.20.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.2
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "Dealer",
+      "start": 0.081,
+      "end": 0.405
+     },
+     {
+      "w": "takes",
+      "start": 0.547,
+      "end": 0.791
+     },
+     {
+      "w": "one.",
+      "start": 0.973,
+      "end": 1.155
+     }
+    ]
+   }
   },
   "A5.27": {
    "kind": "line",
@@ -2793,7 +2987,44 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.27.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.04
+    },
+    "firstWordAfterSound": 0.02,
+    "words": [
+     {
+      "w": "Two",
+      "start": 0.05,
+      "end": 0.13
+     },
+     {
+      "w": "for",
+      "start": 0.21,
+      "end": 0.29
+     },
+     {
+      "w": "the",
+      "start": 0.37,
+      "end": 0.41
+     },
+     {
+      "w": "new",
+      "start": 0.45,
+      "end": 0.61
+     },
+     {
+      "w": "guy.",
+      "start": 0.69,
+      "end": 1.01
+     }
+    ]
+   }
   },
   "A5.33": {
    "kind": "line",
@@ -2809,7 +3040,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A5.33.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.35
+    },
+    "firstWordAfterSound": 0.212,
+    "words": [
+     {
+      "w": "Bets",
+      "start": 0.242,
+      "end": 0.483
+     },
+     {
+      "w": "are",
+      "start": 0.584,
+      "end": 0.644
+     },
+     {
+      "w": "twenty",
+      "start": 0.684,
+      "end": 0.986
+     },
+     {
+      "w": "now.",
+      "start": 1.067,
+      "end": 1.248
+     }
+    ]
+   }
   },
   "A6.11": {
    "kind": "line",
@@ -2825,7 +3088,64 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.11.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.88
+    },
+    "firstWordAfterSound": 0.081,
+    "words": [
+     {
+      "w": "Check,",
+      "start": 0.101,
+      "end": 0.302
+     },
+     {
+      "w": "I'm",
+      "start": 0.644,
+      "end": 0.745
+     },
+     {
+      "w": "setting",
+      "start": 0.845,
+      "end": 1.107
+     },
+     {
+      "w": "a",
+      "start": 1.167,
+      "end": 1.188
+     },
+     {
+      "w": "trap",
+      "start": 1.268,
+      "end": 1.51
+     },
+     {
+      "w": "forget",
+      "start": 2.053,
+      "end": 2.295
+     },
+     {
+      "w": "I",
+      "start": 2.335,
+      "end": 2.355
+     },
+     {
+      "w": "said",
+      "start": 2.436,
+      "end": 2.577
+     },
+     {
+      "w": "that.",
+      "start": 2.637,
+      "end": 2.778
+     }
+    ]
+   }
   },
   "A6.22": {
    "kind": "line",
@@ -2841,7 +3161,34 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.22.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.27
+    },
+    "firstWordAfterSound": 0.191,
+    "words": [
+     {
+      "w": "Let's",
+      "start": 0.221,
+      "end": 0.403
+     },
+     {
+      "w": "find",
+      "start": 0.503,
+      "end": 0.725
+     },
+     {
+      "w": "out.",
+      "start": 0.926,
+      "end": 1.107
+     }
+    ]
+   }
   },
   "A6.27": {
    "kind": "line",
@@ -2857,7 +3204,49 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.27.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.02,
+     "to": 2.14
+    },
+    "firstWordAfterSound": 0.06,
+    "words": [
+     {
+      "w": "I'm",
+      "start": 0.08,
+      "end": 0.32
+     },
+     {
+      "w": "betting,",
+      "start": 0.4,
+      "end": 0.72
+     },
+     {
+      "w": "I",
+      "start": 1.04,
+      "end": 1.12
+     },
+     {
+      "w": "got",
+      "start": 1.2,
+      "end": 1.28
+     },
+     {
+      "w": "a",
+      "start": 1.36,
+      "end": 1.52
+     },
+     {
+      "w": "feeling!",
+      "start": 1.6,
+      "end": 2
+     }
+    ]
+   }
   },
   "A6.34": {
    "kind": "line",
@@ -2873,7 +3262,24 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.34.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.58
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Call.",
+      "start": 0.06,
+      "end": 0.46
+     }
+    ]
+   }
   },
   "A6.38": {
    "kind": "line",
@@ -2889,7 +3295,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.38.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.19
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "I'll",
+      "start": 0.141,
+      "end": 0.342
+     },
+     {
+      "w": "pay",
+      "start": 0.383,
+      "end": 0.544
+     },
+     {
+      "w": "to",
+      "start": 0.604,
+      "end": 0.665
+     },
+     {
+      "w": "look.",
+      "start": 0.725,
+      "end": 0.926
+     }
+    ]
+   }
   },
   "A6.43": {
    "kind": "line",
@@ -2905,7 +3343,44 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.43.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.07
+    },
+    "firstWordAfterSound": 0.061,
+    "words": [
+     {
+      "w": "Call,",
+      "start": 0.081,
+      "end": 0.505
+     },
+     {
+      "w": "I",
+      "start": 1.029,
+      "end": 1.049
+     },
+     {
+      "w": "can't",
+      "start": 1.17,
+      "end": 1.413
+     },
+     {
+      "w": "help",
+      "start": 1.453,
+      "end": 1.675
+     },
+     {
+      "w": "it.",
+      "start": 1.877,
+      "end": 1.998
+     }
+    ]
+   }
   },
   "A6.48": {
    "kind": "line",
@@ -2921,7 +3396,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.48.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.97
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "Raise,",
+      "start": 0.1,
+      "end": 0.422
+     },
+     {
+      "w": "it's",
+      "start": 0.924,
+      "end": 1.065
+     },
+     {
+      "w": "my",
+      "start": 1.226,
+      "end": 1.426
+     },
+     {
+      "w": "table.",
+      "start": 1.567,
+      "end": 1.97
+     }
+    ]
+   }
   },
   "A6.66": {
    "kind": "line",
@@ -2937,7 +3444,29 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.66.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.43
+    },
+    "firstWordAfterSound": 0.893,
+    "words": [
+     {
+      "w": "Damn,",
+      "start": 0.923,
+      "end": 1.285
+     },
+     {
+      "w": "fold.",
+      "start": 1.867,
+      "end": 2.268
+     }
+    ]
+   }
   },
   "A6.79": {
    "kind": "line",
@@ -2953,7 +3482,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A6.79.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.3
+    },
+    "firstWordAfterSound": 1.194,
+    "words": [
+     {
+      "w": "Aw,",
+      "start": 1.224,
+      "end": 1.304
+     },
+     {
+      "w": "come",
+      "start": 1.524,
+      "end": 1.785
+     },
+     {
+      "w": "on",
+      "start": 2.146,
+      "end": 2.247
+     },
+     {
+      "w": "out.",
+      "start": 2.828,
+      "end": 3.049
+     }
+    ]
+   }
   },
   "A7.01": {
    "kind": "line",
@@ -2969,7 +3530,29 @@
      "take": 1,
      "source": "audio/voice/cuts/A7.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.62
+    },
+    "firstWordAfterSound": 0.1,
+    "words": [
+     {
+      "w": "Show",
+      "start": 0.13,
+      "end": 0.29
+     },
+     {
+      "w": "'em.",
+      "start": 0.45,
+      "end": 0.61
+     }
+    ]
+   }
   },
   "A7.09": {
    "kind": "line",
@@ -2985,7 +3568,29 @@
      "take": 1,
      "source": "audio/voice/cuts/A7.09.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.38
+    },
+    "firstWordAfterSound": 0.813,
+    "words": [
+     {
+      "w": "Vince,",
+      "start": 0.843,
+      "end": 1.165
+     },
+     {
+      "w": "again.",
+      "start": 1.727,
+      "end": 2.329
+     }
+    ]
+   }
   },
   "A9.16": {
    "kind": "line",
@@ -3001,7 +3606,44 @@
      "take": 1,
      "source": "audio/voice/cuts/A9.16.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.97
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Two",
+      "start": 0.061,
+      "end": 0.182
+     },
+     {
+      "w": "pair.",
+      "start": 0.303,
+      "end": 0.545
+     },
+     {
+      "w": "Is",
+      "start": 1.211,
+      "end": 1.332
+     },
+     {
+      "w": "that",
+      "start": 1.474,
+      "end": 1.615
+     },
+     {
+      "w": "good?",
+      "start": 1.696,
+      "end": 1.97
+     }
+    ]
+   }
   },
   "A10.18": {
    "kind": "line",
@@ -3017,7 +3659,44 @@
      "take": 1,
      "source": "audio/voice/cuts/A10.18.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.72
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "That",
+      "start": 0.06,
+      "end": 0.3
+     },
+     {
+      "w": "pays",
+      "start": 0.38,
+      "end": 0.62
+     },
+     {
+      "w": "for",
+      "start": 0.7,
+      "end": 0.78
+     },
+     {
+      "w": "the",
+      "start": 0.86,
+      "end": 0.94
+     },
+     {
+      "w": "jacket.",
+      "start": 1.02,
+      "end": 1.5
+     }
+    ]
+   }
   },
   "A10.41": {
    "kind": "line",
@@ -3033,7 +3712,39 @@
      "take": 1,
      "source": "audio/voice/cuts/A10.41.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.21
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Damn!",
+      "start": 0.04,
+      "end": 0.461
+     },
+     {
+      "w": "That",
+      "start": 1.926,
+      "end": 2.046
+     },
+     {
+      "w": "was",
+      "start": 2.147,
+      "end": 2.247
+     },
+     {
+      "w": "rent.",
+      "start": 2.468,
+      "end": 2.889
+     }
+    ]
+   }
   },
   "C6.19": {
    "kind": "line",
@@ -3049,7 +3760,64 @@
      "take": 1,
      "source": "audio/voice/cuts/levelled/C6.19.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.7
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "In",
+      "start": 0.101,
+      "end": 0.161
+     },
+     {
+      "w": "the",
+      "start": 0.262,
+      "end": 0.342
+     },
+     {
+      "w": "glass!",
+      "start": 0.423,
+      "end": 0.886
+     },
+     {
+      "w": "He",
+      "start": 1.209,
+      "end": 1.269
+     },
+     {
+      "w": "got",
+      "start": 1.37,
+      "end": 1.571
+     },
+     {
+      "w": "it",
+      "start": 1.632,
+      "end": 1.692
+     },
+     {
+      "w": "in",
+      "start": 1.752,
+      "end": 1.793
+     },
+     {
+      "w": "the",
+      "start": 1.853,
+      "end": 1.914
+     },
+     {
+      "w": "glass!",
+      "start": 1.994,
+      "end": 2.558
+     }
+    ]
+   }
   },
   "C6.20": {
    "kind": "line",
@@ -3065,7 +3833,69 @@
      "take": 1,
      "source": "audio/voice/cuts/levelled/C6.20.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.13
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "That",
+      "start": 0.12,
+      "end": 0.381
+     },
+     {
+      "w": "is",
+      "start": 0.601,
+      "end": 0.662
+     },
+     {
+      "w": "now",
+      "start": 0.782,
+      "end": 1.002
+     },
+     {
+      "w": "a",
+      "start": 1.163,
+      "end": 1.183
+     },
+     {
+      "w": "three-dollar",
+      "start": 1.363,
+      "end": 2.025
+     },
+     {
+      "w": "whiskey",
+      "start": 2.105,
+      "end": 2.526
+     },
+     {
+      "w": "with",
+      "start": 2.867,
+      "end": 3.007
+     },
+     {
+      "w": "a",
+      "start": 3.087,
+      "end": 3.107
+     },
+     {
+      "w": "free",
+      "start": 3.268,
+      "end": 3.528
+     },
+     {
+      "w": "peanut.",
+      "start": 3.649,
+      "end": 4.13
+     }
+    ]
+   }
   },
   "C6.21": {
    "kind": "line",
@@ -3081,7 +3911,24 @@
      "take": 1,
      "source": "audio/voice/cuts/C6.21.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.42
+    },
+    "firstWordAfterSound": 2.14,
+    "words": [
+     {
+      "w": "Heh.",
+      "start": 2.17,
+      "end": 2.73
+     }
+    ]
+   }
   },
   "C6.22": {
    "kind": "line",
@@ -3097,7 +3944,39 @@
      "take": 1,
      "source": "audio/voice/cuts/C6.22.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.56
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "Did",
+      "start": 0.061,
+      "end": 0.202
+     },
+     {
+      "w": "Vince",
+      "start": 0.304,
+      "end": 0.547
+     },
+     {
+      "w": "just",
+      "start": 0.668,
+      "end": 0.871
+     },
+     {
+      "w": "laugh?",
+      "start": 1.033,
+      "end": 1.377
+     }
+    ]
+   }
   },
   "C6.23": {
    "kind": "line",
@@ -3113,7 +3992,49 @@
      "take": 1,
      "source": "audio/voice/cuts/C6.23.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.58
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "Vince",
+      "start": 0.12,
+      "end": 0.381
+     },
+     {
+      "w": "laughed!",
+      "start": 0.541,
+      "end": 1.002
+     },
+     {
+      "w": "Somebody",
+      "start": 1.302,
+      "end": 1.663
+     },
+     {
+      "w": "write",
+      "start": 1.703,
+      "end": 1.884
+     },
+     {
+      "w": "it",
+      "start": 1.944,
+      "end": 1.984
+     },
+     {
+      "w": "down!",
+      "start": 2.044,
+      "end": 2.545
+     }
+    ]
+   }
   },
   "C6.24": {
    "kind": "line",
@@ -3129,7 +4050,34 @@
      "take": 1,
      "source": "audio/voice/cuts/C6.24.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 0.85
+    },
+    "firstWordAfterSound": 0.11,
+    "words": [
+     {
+      "w": "No",
+      "start": 0.14,
+      "end": 0.22
+     },
+     {
+      "w": "I",
+      "start": 0.3,
+      "end": 0.38
+     },
+     {
+      "w": "didn't.",
+      "start": 0.46,
+      "end": 0.78
+     }
+    ]
+   }
   },
   "C14.01": {
    "kind": "line",
@@ -3145,7 +4093,49 @@
      "take": 1,
      "source": "audio/voice/cuts/C14.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.92
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Kid",
+      "start": 0.08,
+      "end": 0.381
+     },
+     {
+      "w": "your",
+      "start": 1.182,
+      "end": 1.342
+     },
+     {
+      "w": "friend",
+      "start": 1.482,
+      "end": 1.743
+     },
+     {
+      "w": "touched",
+      "start": 1.923,
+      "end": 2.244
+     },
+     {
+      "w": "the",
+      "start": 2.304,
+      "end": 2.404
+     },
+     {
+      "w": "head.",
+      "start": 2.504,
+      "end": 2.865
+     }
+    ]
+   }
   },
   "C14.02": {
    "kind": "line",
@@ -3161,7 +4151,44 @@
      "take": 1,
      "source": "audio/voice/cuts/C14.02.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.35
+    },
+    "firstWordAfterSound": 1.474,
+    "words": [
+     {
+      "w": "Nobody",
+      "start": 1.504,
+      "end": 1.926
+     },
+     {
+      "w": "touches",
+      "start": 2.026,
+      "end": 2.347
+     },
+     {
+      "w": "the",
+      "start": 2.427,
+      "end": 2.507
+     },
+     {
+      "w": "head,",
+      "start": 2.587,
+      "end": 2.788
+     },
+     {
+      "w": "pal!",
+      "start": 2.928,
+      "end": 3.35
+     }
+    ]
+   }
   },
   "C14.03": {
    "kind": "line",
@@ -3177,7 +4204,39 @@
      "take": 1,
      "source": "audio/voice/cuts/C14.03.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.44
+    },
+    "firstWordAfterSound": 0.14,
+    "words": [
+     {
+      "w": "Lou",
+      "start": 0.17,
+      "end": 0.41
+     },
+     {
+      "w": "touched",
+      "start": 0.49,
+      "end": 0.81
+     },
+     {
+      "w": "the",
+      "start": 0.89,
+      "end": 0.97
+     },
+     {
+      "w": "head.",
+      "start": 1.05,
+      "end": 1.29
+     }
+    ]
+   }
   },
   "C14.04": {
    "kind": "line",
@@ -3193,7 +4252,24 @@
      "take": 1,
      "source": "audio/voice/cuts/C14.04.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.01
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "Florida.",
+      "start": 0.161,
+      "end": 0.868
+     }
+    ]
+   }
   },
   "D1.01": {
    "kind": "line",
@@ -3209,7 +4285,54 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.93
+    },
+    "firstWordAfterSound": 0.21,
+    "words": [
+     {
+      "w": "Vince,",
+      "start": 0.24,
+      "end": 0.521
+     },
+     {
+      "w": "about",
+      "start": 1.102,
+      "end": 1.342
+     },
+     {
+      "w": "that",
+      "start": 1.402,
+      "end": 1.563
+     },
+     {
+      "w": "forty",
+      "start": 1.783,
+      "end": 2.144
+     },
+     {
+      "w": "I",
+      "start": 2.264,
+      "end": 2.284
+     },
+     {
+      "w": "owe",
+      "start": 2.444,
+      "end": 2.544
+     },
+     {
+      "w": "you.",
+      "start": 2.604,
+      "end": 2.865
+     }
+    ]
+   }
   },
   "D1.02": {
    "kind": "line",
@@ -3225,7 +4348,24 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.02.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.76
+    },
+    "firstWordAfterSound": 0.134,
+    "words": [
+     {
+      "w": "Sixty.",
+      "start": 0.164,
+      "end": 0.656
+     }
+    ]
+   }
   },
   "D1.03": {
    "kind": "line",
@@ -3241,7 +4381,49 @@
      "take": 1,
      "source": "audio/voice/cuts/levelled/D1.03.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.1
+    },
+    "firstWordAfterSound": 0.111,
+    "words": [
+     {
+      "w": "Sixty,",
+      "start": 0.141,
+      "end": 0.483
+     },
+     {
+      "w": "right,",
+      "start": 0.765,
+      "end": 0.987
+     },
+     {
+      "w": "I'm",
+      "start": 1.309,
+      "end": 1.41
+     },
+     {
+      "w": "working",
+      "start": 1.47,
+      "end": 1.732
+     },
+     {
+      "w": "on",
+      "start": 1.833,
+      "end": 1.893
+     },
+     {
+      "w": "it.",
+      "start": 1.953,
+      "end": 2.054
+     }
+    ]
+   }
   },
   "D1.04": {
    "kind": "line",
@@ -3257,7 +4439,54 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.04.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.37
+    },
+    "firstWordAfterSound": 0.131,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.161,
+      "end": 0.181
+     },
+     {
+      "w": "know.",
+      "start": 0.261,
+      "end": 0.502
+     },
+     {
+      "w": "I'm",
+      "start": 1.084,
+      "end": 1.185
+     },
+     {
+      "w": "watching",
+      "start": 1.265,
+      "end": 1.627
+     },
+     {
+      "w": "you",
+      "start": 1.687,
+      "end": 1.767
+     },
+     {
+      "w": "lose",
+      "start": 1.888,
+      "end": 2.149
+     },
+     {
+      "w": "it.",
+      "start": 2.229,
+      "end": 2.35
+     }
+    ]
+   }
   },
   "D1.11": {
    "kind": "line",
@@ -3273,7 +4502,54 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.11.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.03
+    },
+    "firstWordAfterSound": 0.17,
+    "words": [
+     {
+      "w": "Be",
+      "start": 0.2,
+      "end": 0.3
+     },
+     {
+      "w": "honest,",
+      "start": 0.381,
+      "end": 0.741
+     },
+     {
+      "w": "the",
+      "start": 1.082,
+      "end": 1.162
+     },
+     {
+      "w": "mustache",
+      "start": 1.202,
+      "end": 1.723
+     },
+     {
+      "w": "it's",
+      "start": 2.143,
+      "end": 2.264
+     },
+     {
+      "w": "working,",
+      "start": 2.304,
+      "end": 2.664
+     },
+     {
+      "w": "right?",
+      "start": 2.744,
+      "end": 3.005
+     }
+    ]
+   }
   },
   "D1.12": {
    "kind": "line",
@@ -3289,7 +4565,54 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.12.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.08
+    },
+    "firstWordAfterSound": 0.06,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.09,
+      "end": 0.25
+     },
+     {
+      "w": "looks",
+      "start": 0.33,
+      "end": 0.57
+     },
+     {
+      "w": "like",
+      "start": 0.65,
+      "end": 0.73
+     },
+     {
+      "w": "it's",
+      "start": 0.81,
+      "end": 0.97
+     },
+     {
+      "w": "trying",
+      "start": 1.05,
+      "end": 1.29
+     },
+     {
+      "w": "to",
+      "start": 1.37,
+      "end": 1.45
+     },
+     {
+      "w": "leave.",
+      "start": 1.53,
+      "end": 2.01
+     }
+    ]
+   }
   },
   "D1.13": {
    "kind": "line",
@@ -3305,7 +4628,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.13.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.1
+    },
+    "firstWordAfterSound": 0.04,
+    "words": [
+     {
+      "w": "It",
+      "start": 0.07,
+      "end": 0.23
+     },
+     {
+      "w": "took",
+      "start": 0.31,
+      "end": 0.55
+     },
+     {
+      "w": "me",
+      "start": 0.63,
+      "end": 0.87
+     },
+     {
+      "w": "eight",
+      "start": 0.95,
+      "end": 1.19
+     },
+     {
+      "w": "months!",
+      "start": 1.43,
+      "end": 1.99
+     }
+    ]
+   }
   },
   "D1.14": {
    "kind": "line",
@@ -3321,7 +4681,34 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.14.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.27
+    },
+    "firstWordAfterSound": 1.996,
+    "words": [
+     {
+      "w": "Take",
+      "start": 2.026,
+      "end": 2.287
+     },
+     {
+      "w": "eight",
+      "start": 2.427,
+      "end": 2.568
+     },
+     {
+      "w": "more.",
+      "start": 2.648,
+      "end": 3.029
+     }
+    ]
+   }
   },
   "D1.79": {
    "kind": "line",
@@ -3337,7 +4724,69 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.79.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.34
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "This",
+      "start": 0.101,
+      "end": 0.322
+     },
+     {
+      "w": "is",
+      "start": 0.603,
+      "end": 0.684
+     },
+     {
+      "w": "the",
+      "start": 0.785,
+      "end": 0.865
+     },
+     {
+      "w": "good",
+      "start": 1.026,
+      "end": 1.247
+     },
+     {
+      "w": "bottle.",
+      "start": 1.348,
+      "end": 1.69
+     },
+     {
+      "w": "I",
+      "start": 2.193,
+      "end": 2.213
+     },
+     {
+      "w": "save",
+      "start": 2.354,
+      "end": 2.555
+     },
+     {
+      "w": "it",
+      "start": 2.615,
+      "end": 2.655
+     },
+     {
+      "w": "for",
+      "start": 2.696,
+      "end": 2.796
+     },
+     {
+      "w": "company.",
+      "start": 2.877,
+      "end": 3.279
+     }
+    ]
+   }
   },
   "D1.80": {
    "kind": "line",
@@ -3353,7 +4802,74 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.80.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.06,
+     "to": 3.6
+    },
+    "firstWordAfterSound": 0.1,
+    "words": [
+     {
+      "w": "It's",
+      "start": 0.16,
+      "end": 0.28
+     },
+     {
+      "w": "the",
+      "start": 0.361,
+      "end": 0.441
+     },
+     {
+      "w": "cheap",
+      "start": 0.561,
+      "end": 0.801
+     },
+     {
+      "w": "stuff.",
+      "start": 0.921,
+      "end": 1.242
+     },
+     {
+      "w": "You",
+      "start": 1.743,
+      "end": 1.823
+     },
+     {
+      "w": "pour",
+      "start": 2.003,
+      "end": 2.324
+     },
+     {
+      "w": "it",
+      "start": 2.444,
+      "end": 2.504
+     },
+     {
+      "w": "into",
+      "start": 2.584,
+      "end": 2.744
+     },
+     {
+      "w": "the",
+      "start": 2.804,
+      "end": 2.864
+     },
+     {
+      "w": "good",
+      "start": 2.945,
+      "end": 3.105
+     },
+     {
+      "w": "bottle.",
+      "start": 3.205,
+      "end": 3.546
+     }
+    ]
+   }
   },
   "D1.81": {
    "kind": "line",
@@ -3369,7 +4885,39 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.81.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 2.18
+    },
+    "firstWordAfterSound": 0.121,
+    "words": [
+     {
+      "w": "And",
+      "start": 0.141,
+      "end": 0.221
+     },
+     {
+      "w": "company",
+      "start": 0.402,
+      "end": 0.904
+     },
+     {
+      "w": "never",
+      "start": 1.105,
+      "end": 1.366
+     },
+     {
+      "w": "knows.",
+      "start": 1.466,
+      "end": 1.888
+     }
+    ]
+   }
   },
   "D1.82": {
    "kind": "line",
@@ -3385,7 +4933,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.82.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.07
+    },
+    "firstWordAfterSound": 0.072,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.102,
+      "end": 0.203
+     },
+     {
+      "w": "guy",
+      "start": 0.244,
+      "end": 0.346
+     },
+     {
+      "w": "didn't",
+      "start": 0.427,
+      "end": 0.63
+     },
+     {
+      "w": "hear",
+      "start": 0.651,
+      "end": 0.793
+     },
+     {
+      "w": "that.",
+      "start": 0.854,
+      "end": 1.057
+     }
+    ]
+   }
   },
   "D1.r01": {
    "kind": "line",
@@ -3401,7 +4986,18 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.r01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 1.15
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
   },
   "D1.r03": {
    "kind": "line",
@@ -3417,7 +5013,18 @@
      "take": 1,
      "source": "audio/voice/cuts/D1.r03.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 2.16
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
   },
   "D2.01": {
    "kind": "line",
@@ -3433,7 +5040,84 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 3.22
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "Did",
+      "start": 0.04,
+      "end": 0.12
+     },
+     {
+      "w": "I",
+      "start": 0.16,
+      "end": 0.2
+     },
+     {
+      "w": "ever",
+      "start": 0.28,
+      "end": 0.36
+     },
+     {
+      "w": "tell",
+      "start": 0.44,
+      "end": 0.6
+     },
+     {
+      "w": "you",
+      "start": 0.68,
+      "end": 0.76
+     },
+     {
+      "w": "guys",
+      "start": 0.8,
+      "end": 0.92
+     },
+     {
+      "w": "I",
+      "start": 1,
+      "end": 1.08
+     },
+     {
+      "w": "dated",
+      "start": 1.16,
+      "end": 1.4
+     },
+     {
+      "w": "the",
+      "start": 1.44,
+      "end": 1.48
+     },
+     {
+      "w": "weather",
+      "start": 1.56,
+      "end": 1.8
+     },
+     {
+      "w": "girl?",
+      "start": 1.88,
+      "end": 2.12
+     },
+     {
+      "w": "Channel",
+      "start": 2.44,
+      "end": 2.68
+     },
+     {
+      "w": "nine.",
+      "start": 2.84,
+      "end": 3.16
+     }
+    ]
+   }
   },
   "D2.02": {
    "kind": "line",
@@ -3449,7 +5133,39 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.02.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.97
+    },
+    "firstWordAfterSound": 1.655,
+    "words": [
+     {
+      "w": "Oh,",
+      "start": 1.685,
+      "end": 1.766
+     },
+     {
+      "w": "here",
+      "start": 1.986,
+      "end": 2.247
+     },
+     {
+      "w": "we",
+      "start": 2.348,
+      "end": 2.448
+     },
+     {
+      "w": "go.",
+      "start": 2.588,
+      "end": 2.95
+     }
+    ]
+   }
   },
   "D2.03": {
    "kind": "line",
@@ -3465,7 +5181,114 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.03.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 5.61
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "True",
+      "start": 0.06,
+      "end": 0.261
+     },
+     {
+      "w": "story,",
+      "start": 0.301,
+      "end": 0.602
+     },
+     {
+      "w": "six",
+      "start": 0.903,
+      "end": 1.064
+     },
+     {
+      "w": "weeks.",
+      "start": 1.204,
+      "end": 1.485
+     },
+     {
+      "w": "And",
+      "start": 1.887,
+      "end": 1.947
+     },
+     {
+      "w": "when",
+      "start": 2.007,
+      "end": 2.087
+     },
+     {
+      "w": "she",
+      "start": 2.127,
+      "end": 2.228
+     },
+     {
+      "w": "pointed",
+      "start": 2.308,
+      "end": 2.569
+     },
+     {
+      "w": "at",
+      "start": 2.629,
+      "end": 2.669
+     },
+     {
+      "w": "the",
+      "start": 2.709,
+      "end": 2.79
+     },
+     {
+      "w": "map",
+      "start": 2.83,
+      "end": 2.97
+     },
+     {
+      "w": "on",
+      "start": 3.091,
+      "end": 3.131
+     },
+     {
+      "w": "TV?",
+      "start": 3.211,
+      "end": 3.412
+     },
+     {
+      "w": "That",
+      "start": 3.954,
+      "end": 4.074
+     },
+     {
+      "w": "was",
+      "start": 4.114,
+      "end": 4.235
+     },
+     {
+      "w": "a",
+      "start": 4.315,
+      "end": 4.335
+     },
+     {
+      "w": "signal",
+      "start": 4.436,
+      "end": 4.777
+     },
+     {
+      "w": "for",
+      "start": 5.138,
+      "end": 5.258
+     },
+     {
+      "w": "me.",
+      "start": 5.339,
+      "end": 5.439
+     }
+    ]
+   }
   },
   "D2.04": {
    "kind": "line",
@@ -3481,7 +5304,39 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.04.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.18
+    },
+    "firstWordAfterSound": 0.051,
+    "words": [
+     {
+      "w": "A",
+      "start": 0.081,
+      "end": 0.101
+     },
+     {
+      "w": "signal",
+      "start": 0.243,
+      "end": 0.567
+     },
+     {
+      "w": "for",
+      "start": 0.647,
+      "end": 0.749
+     },
+     {
+      "w": "what?",
+      "start": 0.87,
+      "end": 1.093
+     }
+    ]
+   }
   },
   "D2.05": {
    "kind": "line",
@@ -3497,7 +5352,89 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.05.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.34
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Like",
+      "start": 0.06,
+      "end": 0.201
+     },
+     {
+      "w": "if",
+      "start": 0.261,
+      "end": 0.301
+     },
+     {
+      "w": "she",
+      "start": 0.362,
+      "end": 0.442
+     },
+     {
+      "w": "pointed",
+      "start": 0.583,
+      "end": 0.864
+     },
+     {
+      "w": "at",
+      "start": 0.904,
+      "end": 0.964
+     },
+     {
+      "w": "the",
+      "start": 1.004,
+      "end": 1.085
+     },
+     {
+      "w": "coast,",
+      "start": 1.165,
+      "end": 1.507
+     },
+     {
+      "w": "that",
+      "start": 1.808,
+      "end": 1.949
+     },
+     {
+      "w": "meant",
+      "start": 2.009,
+      "end": 2.169
+     },
+     {
+      "w": "she",
+      "start": 2.23,
+      "end": 2.31
+     },
+     {
+      "w": "was",
+      "start": 2.37,
+      "end": 2.451
+     },
+     {
+      "w": "thinking",
+      "start": 2.531,
+      "end": 2.832
+     },
+     {
+      "w": "about",
+      "start": 2.893,
+      "end": 3.114
+     },
+     {
+      "w": "me.",
+      "start": 3.154,
+      "end": 3.234
+     }
+    ]
+   }
   },
   "D2.06": {
    "kind": "line",
@@ -3513,7 +5450,79 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.06.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.91
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Kid,",
+      "start": 0.08,
+      "end": 0.401
+     },
+     {
+      "w": "she",
+      "start": 0.882,
+      "end": 0.982
+     },
+     {
+      "w": "pointed",
+      "start": 1.142,
+      "end": 1.523
+     },
+     {
+      "w": "at",
+      "start": 1.623,
+      "end": 1.683
+     },
+     {
+      "w": "the",
+      "start": 1.743,
+      "end": 1.824
+     },
+     {
+      "w": "coast",
+      "start": 1.964,
+      "end": 2.385
+     },
+     {
+      "w": "because",
+      "start": 2.605,
+      "end": 2.926
+     },
+     {
+      "w": "that's",
+      "start": 3.066,
+      "end": 3.407
+     },
+     {
+      "w": "where",
+      "start": 3.487,
+      "end": 3.667
+     },
+     {
+      "w": "the",
+      "start": 3.727,
+      "end": 3.808
+     },
+     {
+      "w": "rain",
+      "start": 3.928,
+      "end": 4.228
+     },
+     {
+      "w": "was.",
+      "start": 4.349,
+      "end": 4.709
+     }
+    ]
+   }
   },
   "D2.07": {
    "kind": "line",
@@ -3529,7 +5538,59 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.07.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0,
+     "to": 2.32
+    },
+    "firstWordAfterSound": 0.04,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.04,
+      "end": 0.262
+     },
+     {
+      "w": "what",
+      "start": 0.342,
+      "end": 0.443
+     },
+     {
+      "w": "she",
+      "start": 0.523,
+      "end": 0.604
+     },
+     {
+      "w": "wanted",
+      "start": 0.725,
+      "end": 0.966
+     },
+     {
+      "w": "the",
+      "start": 1.046,
+      "end": 1.127
+     },
+     {
+      "w": "public",
+      "start": 1.248,
+      "end": 1.63
+     },
+     {
+      "w": "to",
+      "start": 1.731,
+      "end": 1.811
+     },
+     {
+      "w": "think.",
+      "start": 1.892,
+      "end": 2.113
+     }
+    ]
+   }
   },
   "D2.08": {
    "kind": "line",
@@ -3545,7 +5606,34 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.08.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.96
+    },
+    "firstWordAfterSound": 0.194,
+    "words": [
+     {
+      "w": "Why'd",
+      "start": 0.224,
+      "end": 0.469
+     },
+     {
+      "w": "it",
+      "start": 0.509,
+      "end": 0.571
+     },
+     {
+      "w": "end?",
+      "start": 0.713,
+      "end": 0.835
+     }
+    ]
+   }
   },
   "D2.09": {
    "kind": "line",
@@ -3561,7 +5649,84 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.09.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.19
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "She",
+      "start": 0.12,
+      "end": 0.201
+     },
+     {
+      "w": "got",
+      "start": 0.281,
+      "end": 0.421
+     },
+     {
+      "w": "transferred.",
+      "start": 0.502,
+      "end": 1.024
+     },
+     {
+      "w": "She",
+      "start": 1.525,
+      "end": 1.606
+     },
+     {
+      "w": "cried",
+      "start": 1.726,
+      "end": 2.027
+     },
+     {
+      "w": "on",
+      "start": 2.087,
+      "end": 2.127
+     },
+     {
+      "w": "the",
+      "start": 2.188,
+      "end": 2.268
+     },
+     {
+      "w": "air.",
+      "start": 2.429,
+      "end": 2.529
+     },
+     {
+      "w": "They",
+      "start": 3.031,
+      "end": 3.131
+     },
+     {
+      "w": "said",
+      "start": 3.191,
+      "end": 3.312
+     },
+     {
+      "w": "it",
+      "start": 3.352,
+      "end": 3.412
+     },
+     {
+      "w": "was",
+      "start": 3.432,
+      "end": 3.532
+     },
+     {
+      "w": "allergies.",
+      "start": 3.653,
+      "end": 4.054
+     }
+    ]
+   }
   },
   "D2.10": {
    "kind": "line",
@@ -3577,7 +5742,24 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.10.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 3.45
+    },
+    "firstWordAfterSound": 2.474,
+    "words": [
+     {
+      "w": "Allergies!",
+      "start": 2.494,
+      "end": 3.238
+     }
+    ]
+   }
   },
   "D2.11": {
    "kind": "line",
@@ -3593,7 +5775,34 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.11.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.93
+    },
+    "firstWordAfterSound": 0.052,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.082,
+      "end": 0.326
+     },
+     {
+      "w": "an",
+      "start": 0.388,
+      "end": 0.428
+     },
+     {
+      "w": "idiot.",
+      "start": 0.53,
+      "end": 0.857
+     }
+    ]
+   }
   },
   "D2.12": {
    "kind": "line",
@@ -3609,7 +5818,64 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.12.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.43
+    },
+    "firstWordAfterSound": 0.212,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.242,
+      "end": 0.262
+     },
+     {
+      "w": "got",
+      "start": 0.383,
+      "end": 0.544
+     },
+     {
+      "w": "it",
+      "start": 0.605,
+      "end": 0.665
+     },
+     {
+      "w": "on",
+      "start": 0.766,
+      "end": 0.806
+     },
+     {
+      "w": "tape!",
+      "start": 0.927,
+      "end": 1.25
+     },
+     {
+      "w": "I'll",
+      "start": 1.552,
+      "end": 1.653
+     },
+     {
+      "w": "bring",
+      "start": 1.673,
+      "end": 1.814
+     },
+     {
+      "w": "the",
+      "start": 1.895,
+      "end": 1.976
+     },
+     {
+      "w": "tape!",
+      "start": 2.036,
+      "end": 2.359
+     }
+    ]
+   }
   },
   "D2.70": {
    "kind": "line",
@@ -3625,7 +5891,94 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.70.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 4.78
+    },
+    "firstWordAfterSound": 0.06,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.08,
+      "end": 0.1
+     },
+     {
+      "w": "ever",
+      "start": 0.2,
+      "end": 0.34
+     },
+     {
+      "w": "tell",
+      "start": 0.42,
+      "end": 0.561
+     },
+     {
+      "w": "you",
+      "start": 0.601,
+      "end": 0.681
+     },
+     {
+      "w": "about",
+      "start": 0.741,
+      "end": 0.961
+     },
+     {
+      "w": "my",
+      "start": 1.041,
+      "end": 1.141
+     },
+     {
+      "w": "horse?",
+      "start": 1.261,
+      "end": 1.542
+     },
+     {
+      "w": "Sal's",
+      "start": 2.122,
+      "end": 2.543
+     },
+     {
+      "w": "Pride.",
+      "start": 2.683,
+      "end": 3.123
+     },
+     {
+      "w": "I",
+      "start": 3.644,
+      "end": 3.664
+     },
+     {
+      "w": "owned",
+      "start": 3.764,
+      "end": 3.904
+     },
+     {
+      "w": "a",
+      "start": 3.964,
+      "end": 3.984
+     },
+     {
+      "w": "quarter",
+      "start": 4.064,
+      "end": 4.425
+     },
+     {
+      "w": "of",
+      "start": 4.545,
+      "end": 4.585
+     },
+     {
+      "w": "him.",
+      "start": 4.665,
+      "end": 4.725
+     }
+    ]
+   }
   },
   "D2.71": {
    "kind": "line",
@@ -3641,7 +5994,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.71.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.41
+    },
+    "firstWordAfterSound": 0.753,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.783,
+      "end": 0.863
+     },
+     {
+      "w": "named",
+      "start": 1.024,
+      "end": 1.245
+     },
+     {
+      "w": "him",
+      "start": 1.305,
+      "end": 1.386
+     },
+     {
+      "w": "after",
+      "start": 1.486,
+      "end": 1.667
+     },
+     {
+      "w": "yourself?",
+      "start": 1.727,
+      "end": 2.209
+     }
+    ]
+   }
   },
   "D2.72": {
    "kind": "line",
@@ -3657,7 +6047,69 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.72.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.62
+    },
+    "firstWordAfterSound": 0.091,
+    "words": [
+     {
+      "w": "Fastest",
+      "start": 0.121,
+      "end": 0.603
+     },
+     {
+      "w": "horse",
+      "start": 0.684,
+      "end": 0.885
+     },
+     {
+      "w": "you",
+      "start": 0.925,
+      "end": 1.005
+     },
+     {
+      "w": "ever",
+      "start": 1.066,
+      "end": 1.206
+     },
+     {
+      "w": "saw",
+      "start": 1.307,
+      "end": 1.548
+     },
+     {
+      "w": "in",
+      "start": 2.071,
+      "end": 2.111
+     },
+     {
+      "w": "the",
+      "start": 2.172,
+      "end": 2.232
+     },
+     {
+      "w": "morning,",
+      "start": 2.312,
+      "end": 2.614
+     },
+     {
+      "w": "in",
+      "start": 2.895,
+      "end": 2.936
+     },
+     {
+      "w": "practice.",
+      "start": 3.036,
+      "end": 3.479
+     }
+    ]
+   }
   },
   "D2.73": {
    "kind": "line",
@@ -3673,7 +6125,39 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.73.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 1.44
+    },
+    "firstWordAfterSound": 0.323,
+    "words": [
+     {
+      "w": "And",
+      "start": 0.343,
+      "end": 0.465
+     },
+     {
+      "w": "in",
+      "start": 0.646,
+      "end": 0.687
+     },
+     {
+      "w": "the",
+      "start": 0.788,
+      "end": 0.868
+     },
+     {
+      "w": "race?",
+      "start": 0.929,
+      "end": 1.293
+     }
+    ]
+   }
   },
   "D2.74": {
    "kind": "line",
@@ -3689,7 +6173,59 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.74.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.81
+    },
+    "firstWordAfterSound": 0.09,
+    "words": [
+     {
+      "w": "First",
+      "start": 0.12,
+      "end": 0.381
+     },
+     {
+      "w": "race,",
+      "start": 0.482,
+      "end": 0.722
+     },
+     {
+      "w": "he's",
+      "start": 0.983,
+      "end": 1.164
+     },
+     {
+      "w": "out",
+      "start": 1.264,
+      "end": 1.365
+     },
+     {
+      "w": "in",
+      "start": 1.425,
+      "end": 1.465
+     },
+     {
+      "w": "front,",
+      "start": 1.585,
+      "end": 1.826
+     },
+     {
+      "w": "ten",
+      "start": 2.067,
+      "end": 2.268
+     },
+     {
+      "w": "lengths.",
+      "start": 2.388,
+      "end": 2.689
+     }
+    ]
+   }
   },
   "D2.75": {
    "kind": "line",
@@ -3705,7 +6241,84 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.75.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 4.15
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "Then",
+      "start": 0.03,
+      "end": 0.12
+     },
+     {
+      "w": "he",
+      "start": 0.18,
+      "end": 0.241
+     },
+     {
+      "w": "sees",
+      "start": 0.321,
+      "end": 0.521
+     },
+     {
+      "w": "a",
+      "start": 0.621,
+      "end": 0.642
+     },
+     {
+      "w": "lady",
+      "start": 0.742,
+      "end": 1.083
+     },
+     {
+      "w": "in",
+      "start": 1.143,
+      "end": 1.183
+     },
+     {
+      "w": "the",
+      "start": 1.243,
+      "end": 1.323
+     },
+     {
+      "w": "stands.",
+      "start": 1.383,
+      "end": 1.884
+     },
+     {
+      "w": "Big",
+      "start": 2.426,
+      "end": 2.586
+     },
+     {
+      "w": "hat,",
+      "start": 2.706,
+      "end": 2.987
+     },
+     {
+      "w": "flowers",
+      "start": 3.388,
+      "end": 3.829
+     },
+     {
+      "w": "on",
+      "start": 3.989,
+      "end": 4.029
+     },
+     {
+      "w": "it.",
+      "start": 4.11,
+      "end": 4.15
+     }
+    ]
+   }
   },
   "D2.76": {
    "kind": "line",
@@ -3721,7 +6334,24 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.76.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0,
+     "to": 0.93
+    },
+    "firstWordAfterSound": 0.222,
+    "words": [
+     {
+      "w": "No.",
+      "start": 0.222,
+      "end": 0.485
+     }
+    ]
+   }
   },
   "D2.77": {
    "kind": "line",
@@ -3737,7 +6367,54 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.77.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 3.35
+    },
+    "firstWordAfterSound": 0.04,
+    "words": [
+     {
+      "w": "He",
+      "start": 0.06,
+      "end": 0.14
+     },
+     {
+      "w": "stops.",
+      "start": 0.261,
+      "end": 0.682
+     },
+     {
+      "w": "Walks",
+      "start": 1.304,
+      "end": 1.565
+     },
+     {
+      "w": "over.",
+      "start": 1.725,
+      "end": 1.905
+     },
+     {
+      "w": "Eats",
+      "start": 2.628,
+      "end": 2.808
+     },
+     {
+      "w": "the",
+      "start": 2.888,
+      "end": 2.989
+     },
+     {
+      "w": "hat.",
+      "start": 3.049,
+      "end": 3.269
+     }
+    ]
+   }
   },
   "D2.78": {
    "kind": "line",
@@ -3753,7 +6430,34 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.78.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.83
+    },
+    "firstWordAfterSound": 0.754,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.784,
+      "end": 0.885
+     },
+     {
+      "w": "whole",
+      "start": 1.005,
+      "end": 1.266
+     },
+     {
+      "w": "hat?",
+      "start": 1.367,
+      "end": 1.669
+     }
+    ]
+   }
   },
   "D2.79": {
    "kind": "line",
@@ -3769,7 +6473,119 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.79.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 5.49
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.08,
+      "end": 0.2
+     },
+     {
+      "w": "whole",
+      "start": 0.381,
+      "end": 0.761
+     },
+     {
+      "w": "hat.",
+      "start": 0.942,
+      "end": 1.242
+     },
+     {
+      "w": "I",
+      "start": 1.763,
+      "end": 1.803
+     },
+     {
+      "w": "had",
+      "start": 1.863,
+      "end": 1.964
+     },
+     {
+      "w": "to",
+      "start": 2.024,
+      "end": 2.084
+     },
+     {
+      "w": "buy",
+      "start": 2.164,
+      "end": 2.344
+     },
+     {
+      "w": "her",
+      "start": 2.384,
+      "end": 2.464
+     },
+     {
+      "w": "a",
+      "start": 2.545,
+      "end": 2.565
+     },
+     {
+      "w": "new",
+      "start": 2.645,
+      "end": 2.805
+     },
+     {
+      "w": "one.",
+      "start": 2.945,
+      "end": 3.005
+     },
+     {
+      "w": "Cost",
+      "start": 3.426,
+      "end": 3.647
+     },
+     {
+      "w": "more",
+      "start": 3.727,
+      "end": 3.867
+     },
+     {
+      "w": "than",
+      "start": 3.907,
+      "end": 4.007
+     },
+     {
+      "w": "that",
+      "start": 4.047,
+      "end": 4.147
+     },
+     {
+      "w": "horse",
+      "start": 4.228,
+      "end": 4.448
+     },
+     {
+      "w": "made",
+      "start": 4.528,
+      "end": 4.728
+     },
+     {
+      "w": "in",
+      "start": 4.768,
+      "end": 4.809
+     },
+     {
+      "w": "his",
+      "start": 4.869,
+      "end": 4.989
+     },
+     {
+      "w": "life.",
+      "start": 5.089,
+      "end": 5.329
+     }
+    ]
+   }
   },
   "D2.80": {
    "kind": "line",
@@ -3785,7 +6601,49 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.80.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 1.83
+    },
+    "firstWordAfterSound": 0.101,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.121,
+      "end": 0.141
+     },
+     {
+      "w": "had",
+      "start": 0.242,
+      "end": 0.364
+     },
+     {
+      "w": "fifty",
+      "start": 0.566,
+      "end": 0.93
+     },
+     {
+      "w": "on",
+      "start": 1.031,
+      "end": 1.071
+     },
+     {
+      "w": "that",
+      "start": 1.152,
+      "end": 1.314
+     },
+     {
+      "w": "horse.",
+      "start": 1.394,
+      "end": 1.677
+     }
+    ]
+   }
   },
   "D2.81": {
    "kind": "line",
@@ -3801,7 +6659,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.81.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 1.14
+    },
+    "firstWordAfterSound": 0.021,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.041,
+      "end": 0.122
+     },
+     {
+      "w": "never",
+      "start": 0.203,
+      "end": 0.386
+     },
+     {
+      "w": "told",
+      "start": 0.468,
+      "end": 0.65
+     },
+     {
+      "w": "me",
+      "start": 0.711,
+      "end": 0.772
+     },
+     {
+      "w": "that.",
+      "start": 0.833,
+      "end": 1.098
+     }
+    ]
+   }
   },
   "D2.82": {
    "kind": "line",
@@ -3817,7 +6712,39 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.82.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 1.36
+    },
+    "firstWordAfterSound": 0.101,
+    "words": [
+     {
+      "w": "I",
+      "start": 0.121,
+      "end": 0.141
+     },
+     {
+      "w": "was",
+      "start": 0.222,
+      "end": 0.342
+     },
+     {
+      "w": "being",
+      "start": 0.443,
+      "end": 0.685
+     },
+     {
+      "w": "polite.",
+      "start": 0.805,
+      "end": 1.248
+     }
+    ]
+   }
   },
   "D2.83": {
    "kind": "line",
@@ -3833,7 +6760,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.83.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.66
+    },
+    "firstWordAfterSound": 1.441,
+    "words": [
+     {
+      "w": "Did",
+      "start": 1.471,
+      "end": 1.592
+     },
+     {
+      "w": "he",
+      "start": 1.632,
+      "end": 1.692
+     },
+     {
+      "w": "finish",
+      "start": 1.773,
+      "end": 2.015
+     },
+     {
+      "w": "the",
+      "start": 2.095,
+      "end": 2.176
+     },
+     {
+      "w": "race?",
+      "start": 2.236,
+      "end": 2.498
+     }
+    ]
+   }
   },
   "D2.84": {
    "kind": "line",
@@ -3849,7 +6813,44 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.84.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.39
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "Eventually.",
+      "start": 0.08,
+      "end": 0.663
+     },
+     {
+      "w": "Everybody",
+      "start": 1.205,
+      "end": 1.586
+     },
+     {
+      "w": "had",
+      "start": 1.626,
+      "end": 1.707
+     },
+     {
+      "w": "gone",
+      "start": 1.767,
+      "end": 1.988
+     },
+     {
+      "w": "home.",
+      "start": 2.048,
+      "end": 2.349
+     }
+    ]
+   }
   },
   "D2.r01": {
    "kind": "line",
@@ -3865,7 +6866,18 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.r01.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0,
+     "to": 1.7
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
   },
   "D2.r04": {
    "kind": "line",
@@ -3881,7 +6893,18 @@
      "take": 1,
      "source": "audio/voice/cuts/D2.r04.wav"
     }
-   ]
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0,
+     "to": 0.74
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
   }
  },
  "notShipped": [
@@ -4141,7 +7164,8 @@
    "piece": "A1.02",
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Ante\" starts at 0.142 s, the file sounds from 0.04 s, 0.102 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -4150,7 +7174,8 @@
    "piece": "A5.07",
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
    ]
   },
   {
@@ -4168,7 +7193,8 @@
    "piece": "weather",
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Oh,\" starts at 1.685 s, the file sounds from 0.03 s, 1.655 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -4186,7 +7212,8 @@
    "piece": "weather",
    "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
    "why": [
-    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+    "the first word starts late after the file's first sound (Decision B48): \"Allergies!\" starts at 2.494 s, the file sounds from 0.02 s, 2.474 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -5147,12 +8174,257 @@
    ]
   },
   {
+   "row": "A5.16",
+   "id": "A5.16",
+   "piece": "A5.16",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Gimme\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A5.33",
+   "id": "A5.33",
+   "piece": "A5.33",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Bets\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.22",
+   "id": "A6.22",
+   "piece": "A6.22",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Let's\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.38",
+   "id": "A6.38",
+   "piece": "A6.38",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A6.79",
+   "id": "A6.79",
+   "piece": "A6.79",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Aw,\" starts at 1.224 s, the file sounds from 0.03 s, 1.194 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C6.21",
+   "id": "C6.21",
+   "piece": "peanut",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Heh.\" starts at 2.17 s, the file sounds from 0.03 s, 2.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C6.24",
+   "id": "C6.24",
+   "piece": "peanut",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C14.02",
+   "id": "C14.02",
+   "piece": "head",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Nobody\" starts at 1.504 s, the file sounds from 0.03 s, 1.474 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C14.03",
+   "id": "C14.03",
+   "piece": "head",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Lou\" starts at 0.17 s, the file sounds from 0.03 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C14.04",
+   "id": "C14.04",
+   "piece": "head",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Florida.\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.01",
+   "id": "D1.01",
+   "piece": "debt",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.24 s, the file sounds from 0.03 s, 0.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.02",
+   "id": "D1.02",
+   "piece": "debt",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Sixty.\" starts at 0.164 s, the file sounds from 0.03 s, 0.134 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.03",
+   "id": "D1.03",
+   "piece": "debt",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Sixty,\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.04",
+   "id": "D1.04",
+   "piece": "debt",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.11",
+   "id": "D1.11",
+   "piece": "mustache",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Be\" starts at 0.2 s, the file sounds from 0.03 s, 0.17 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.13",
+   "id": "D1.13",
+   "piece": "mustache",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"It\" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+   ]
+  },
+  {
+   "row": "D1.14",
+   "id": "D1.14",
+   "piece": "mustache",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Take\" starts at 2.026 s, the file sounds from 0.03 s, 1.996 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D1.81",
+   "id": "D1.81",
+   "piece": "bottle",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.08",
+   "id": "D2.08",
+   "piece": "weather",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Why'd\" starts at 0.224 s, the file sounds from 0.03 s, 0.194 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.12",
+   "id": "D2.12",
+   "piece": "weather",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.71",
+   "id": "D2.71",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"You\" starts at 0.783 s, the file sounds from 0.03 s, 0.753 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.73",
+   "id": "D2.73",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.343 s, the file sounds from 0.02 s, 0.323 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.76",
+   "id": "D2.76",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"No.\" starts at 0.222 s, the file sounds from 0 s, 0.222 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.78",
+   "id": "D2.78",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.784 s, the file sounds from 0.03 s, 0.754 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.80",
+   "id": "D2.80",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.121 s, the file sounds from 0.02 s, 0.101 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.82",
+   "id": "D2.82",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.121 s, the file sounds from 0.02 s, 0.101 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D2.83",
+   "id": "D2.83",
+   "piece": "pride",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Did\" starts at 1.471 s, the file sounds from 0.03 s, 1.441 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
    "row": "A6.66",
    "id": "A6.66",
    "piece": "A6.66",
    "order": "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
    "why": [
-    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+    "the first word starts late after the file's first sound (Decision B48): \"Damn,\" starts at 0.923 s, the file sounds from 0.03 s, 0.893 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -5161,7 +8433,8 @@
    "piece": "A7.09",
    "order": "a voice row passed, a breath syllable heard where it asks for a wordless sound (Decision B39)",
    "why": [
-    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+    "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+    "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.843 s, the file sounds from 0.03 s, 0.813 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   }
  ],
@@ -19318,6 +22591,49 @@
     "source": "audio/voice/cuts/A1.02.wav",
     "gainDb": 0,
     "seconds": 1.36,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.04,
+      "to": 1.09
+     },
+     "firstWordAfterSound": 0.102,
+     "movedBy": {
+      "start": {
+       "w": "Ante",
+       "by": 0.142,
+       "timing": 0,
+       "tool": 0.142
+      },
+      "end": {
+       "w": "gentlemen.",
+       "by": 0.055,
+       "timing": 0.96,
+       "tool": 1.015
+      }
+     },
+     "words": [
+      {
+       "w": "Ante",
+       "start": 0.142,
+       "end": 0.304
+      },
+      {
+       "w": "up,",
+       "start": 0.406,
+       "end": 0.487
+      },
+      {
+       "w": "gentlemen.",
+       "start": 0.589,
+       "end": 1.015
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A1.02.ogg",
@@ -19359,7 +22675,8 @@
      }
     },
     "listenFirst": [
-     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Ante up, gentlemen.\"; small.en heard \"Handy up, gentlemen!\"; medium.en heard \"Annie up, gentlemen!\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Ante\" starts at 0.142 s, the file sounds from 0.04 s, 0.102 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -19370,6 +22687,54 @@
     "source": "audio/voice/cuts/A2.01.wav",
     "gainDb": 0,
     "seconds": 2.36,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.06
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "Five-card",
+       "by": 0.206,
+       "timing": 0.267,
+       "tool": 0.061
+      },
+      "end": {
+       "w": "wild.",
+       "by": 0.083,
+       "timing": 2.04,
+       "tool": 1.957
+      }
+     },
+     "words": [
+      {
+       "w": "Five-card",
+       "start": 0.061,
+       "end": 0.605
+      },
+      {
+       "w": "draw,",
+       "start": 0.666,
+       "end": 0.948
+      },
+      {
+       "w": "nothing",
+       "start": 1.351,
+       "end": 1.614
+      },
+      {
+       "w": "wild.",
+       "start": 1.694,
+       "end": 1.957
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A2.01.ogg",
@@ -19419,6 +22784,35 @@
     "source": "audio/voice/cuts/A3.07.wav",
     "gainDb": 0,
     "seconds": 0.99,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.81
+     },
+     "firstWordAfterSound": 0,
+     "words": [
+      {
+       "w": "Ten",
+       "start": 0.03,
+       "end": 0.27
+      },
+      {
+       "w": "to",
+       "start": 0.35,
+       "end": 0.43
+      },
+      {
+       "w": "you.",
+       "start": 0.51,
+       "end": 0.75
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A3.07.ogg",
@@ -19468,6 +22862,49 @@
     "source": "audio/voice/cuts/A5.01.wav",
     "gainDb": 0,
     "seconds": 1.48,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.22
+     },
+     "firstWordAfterSound": 0.011,
+     "movedBy": {
+      "start": {
+       "w": "Cards,",
+       "by": 0.439,
+       "timing": 0.48,
+       "tool": 0.041
+      },
+      "end": {
+       "w": "Cards,",
+       "by": 0.094,
+       "timing": 0.52,
+       "tool": 0.426
+      }
+     },
+     "words": [
+      {
+       "w": "Cards,",
+       "start": 0.041,
+       "end": 0.426
+      },
+      {
+       "w": "how",
+       "start": 0.75,
+       "end": 0.852
+      },
+      {
+       "w": "many?",
+       "start": 0.912,
+       "end": 1.176
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.01.ogg",
@@ -19517,6 +22954,25 @@
     "source": "audio/voice/cuts/A5.07.wav",
     "gainDb": 0,
     "seconds": 0.85,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.72
+     },
+     "firstWordAfterSound": 0.08,
+     "words": [
+      {
+       "w": "One.",
+       "start": 0.23,
+       "end": 0.63
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.07.ogg",
@@ -19558,7 +23014,8 @@
      }
     },
     "listenFirst": [
-     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first"
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"One.\"; small.en heard \"1\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"One.\" (score 0.048, at 0.546 to 0.607 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
     ]
    },
    {
@@ -19569,6 +23026,59 @@
     "source": "audio/voice/cuts/A5.16.wav",
     "gainDb": 0,
     "seconds": 3.54,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.43
+     },
+     "firstWordAfterSound": 0.211,
+     "movedBy": {
+      "start": {
+       "w": "three",
+       "by": 0.024,
+       "timing": 0.66,
+       "tool": 0.684
+      },
+      "end": {
+       "w": "three",
+       "by": 0.214,
+       "timing": 1.22,
+       "tool": 1.006
+      }
+     },
+     "words": [
+      {
+       "w": "Gimme",
+       "start": 0.241,
+       "end": 0.443
+      },
+      {
+       "w": "three",
+       "start": 0.684,
+       "end": 1.006
+      },
+      {
+       "w": "no,",
+       "start": 1.629,
+       "end": 1.71
+      },
+      {
+       "w": "two...",
+       "start": 2.112,
+       "end": 2.293
+      },
+      {
+       "w": "three.",
+       "start": 3.057,
+       "end": 3.279
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.16.ogg",
@@ -19608,7 +23118,10 @@
       "lufs": -21.9,
       "timing": "public/audio/mp3/voice/A5.16.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Gimme\" starts at 0.241 s, the file sounds from 0.03 s, 0.211 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A5.20",
@@ -19618,6 +23131,49 @@
     "source": "audio/voice/cuts/A5.20.wav",
     "gainDb": 0,
     "seconds": 1.5,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.2
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "Dealer",
+       "by": 0.277,
+       "timing": 0.358,
+       "tool": 0.081
+      },
+      "end": {
+       "w": "Dealer",
+       "by": 0.025,
+       "timing": 0.38,
+       "tool": 0.405
+      }
+     },
+     "words": [
+      {
+       "w": "Dealer",
+       "start": 0.081,
+       "end": 0.405
+      },
+      {
+       "w": "takes",
+       "start": 0.547,
+       "end": 0.791
+      },
+      {
+       "w": "one.",
+       "start": 0.973,
+       "end": 1.155
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.20.ogg",
@@ -19667,6 +23223,45 @@
     "source": "audio/voice/cuts/A5.27.wav",
     "gainDb": 0,
     "seconds": 1.25,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.04
+     },
+     "firstWordAfterSound": 0.02,
+     "words": [
+      {
+       "w": "Two",
+       "start": 0.05,
+       "end": 0.13
+      },
+      {
+       "w": "for",
+       "start": 0.21,
+       "end": 0.29
+      },
+      {
+       "w": "the",
+       "start": 0.37,
+       "end": 0.41
+      },
+      {
+       "w": "new",
+       "start": 0.45,
+       "end": 0.61
+      },
+      {
+       "w": "guy.",
+       "start": 0.69,
+       "end": 1.01
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.27.ogg",
@@ -19716,6 +23311,54 @@
     "source": "audio/voice/cuts/A5.33.wav",
     "gainDb": 0,
     "seconds": 1.59,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.35
+     },
+     "firstWordAfterSound": 0.212,
+     "movedBy": {
+      "start": {
+       "w": "twenty",
+       "by": 0.106,
+       "timing": 0.79,
+       "tool": 0.684
+      },
+      "end": {
+       "w": "now.",
+       "by": 0.102,
+       "timing": 1.35,
+       "tool": 1.248
+      }
+     },
+     "words": [
+      {
+       "w": "Bets",
+       "start": 0.242,
+       "end": 0.483
+      },
+      {
+       "w": "are",
+       "start": 0.584,
+       "end": 0.644
+      },
+      {
+       "w": "twenty",
+       "start": 0.684,
+       "end": 0.986
+      },
+      {
+       "w": "now.",
+       "start": 1.067,
+       "end": 1.248
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A5.33.ogg",
@@ -19755,7 +23398,10 @@
       "lufs": -17.8,
       "timing": "public/audio/mp3/voice/A5.33.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Bets\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A6.11",
@@ -19765,6 +23411,79 @@
     "source": "audio/voice/cuts/A6.11.wav",
     "gainDb": 0,
     "seconds": 3.12,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.88
+     },
+     "firstWordAfterSound": 0.081,
+     "movedBy": {
+      "start": {
+       "w": "trap",
+       "by": 0.145,
+       "timing": 1.413,
+       "tool": 1.268
+      },
+      "end": {
+       "w": "a",
+       "by": 0.119,
+       "timing": 1.307,
+       "tool": 1.188
+      }
+     },
+     "words": [
+      {
+       "w": "Check,",
+       "start": 0.101,
+       "end": 0.302
+      },
+      {
+       "w": "I'm",
+       "start": 0.644,
+       "end": 0.745
+      },
+      {
+       "w": "setting",
+       "start": 0.845,
+       "end": 1.107
+      },
+      {
+       "w": "a",
+       "start": 1.167,
+       "end": 1.188
+      },
+      {
+       "w": "trap",
+       "start": 1.268,
+       "end": 1.51
+      },
+      {
+       "w": "forget",
+       "start": 2.053,
+       "end": 2.295
+      },
+      {
+       "w": "I",
+       "start": 2.335,
+       "end": 2.355
+      },
+      {
+       "w": "said",
+       "start": 2.436,
+       "end": 2.577
+      },
+      {
+       "w": "that.",
+       "start": 2.637,
+       "end": 2.778
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.11.ogg",
@@ -19814,6 +23533,49 @@
     "source": "audio/voice/cuts/A6.22.wav",
     "gainDb": 0,
     "seconds": 1.49,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.27
+     },
+     "firstWordAfterSound": 0.191,
+     "movedBy": {
+      "start": {
+       "w": "find",
+       "by": 0.107,
+       "timing": 0.61,
+       "tool": 0.503
+      },
+      "end": {
+       "w": "Let's",
+       "by": 0.047,
+       "timing": 0.45,
+       "tool": 0.403
+      }
+     },
+     "words": [
+      {
+       "w": "Let's",
+       "start": 0.221,
+       "end": 0.403
+      },
+      {
+       "w": "find",
+       "start": 0.503,
+       "end": 0.725
+      },
+      {
+       "w": "out.",
+       "start": 0.926,
+       "end": 1.107
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.22.ogg",
@@ -19853,7 +23615,10 @@
       "lufs": -21,
       "timing": "public/audio/mp3/voice/A6.22.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Let's\" starts at 0.221 s, the file sounds from 0.03 s, 0.191 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A6.27",
@@ -19863,6 +23628,50 @@
     "source": "audio/voice/cuts/A6.27.wav",
     "gainDb": 0,
     "seconds": 2.4,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.14
+     },
+     "firstWordAfterSound": 0.06,
+     "words": [
+      {
+       "w": "I'm",
+       "start": 0.08,
+       "end": 0.32
+      },
+      {
+       "w": "betting,",
+       "start": 0.4,
+       "end": 0.72
+      },
+      {
+       "w": "I",
+       "start": 1.04,
+       "end": 1.12
+      },
+      {
+       "w": "got",
+       "start": 1.2,
+       "end": 1.28
+      },
+      {
+       "w": "a",
+       "start": 1.36,
+       "end": 1.52
+      },
+      {
+       "w": "feeling!",
+       "start": 1.6,
+       "end": 2
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.27.ogg",
@@ -19912,6 +23721,25 @@
     "source": "audio/voice/cuts/A6.34.wav",
     "gainDb": 0,
     "seconds": 0.86,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.58
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "Call.",
+       "start": 0.06,
+       "end": 0.46
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.34.ogg",
@@ -19961,6 +23789,54 @@
     "source": "audio/voice/cuts/A6.38.wav",
     "gainDb": 0,
     "seconds": 1.45,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.19
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "to",
+       "by": 0.034,
+       "timing": 0.57,
+       "tool": 0.604
+      },
+      "end": {
+       "w": "look.",
+       "by": 0.124,
+       "timing": 1.05,
+       "tool": 0.926
+      }
+     },
+     "words": [
+      {
+       "w": "I'll",
+       "start": 0.141,
+       "end": 0.342
+      },
+      {
+       "w": "pay",
+       "start": 0.383,
+       "end": 0.544
+      },
+      {
+       "w": "to",
+       "start": 0.604,
+       "end": 0.665
+      },
+      {
+       "w": "look.",
+       "start": 0.725,
+       "end": 0.926
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.38.ogg",
@@ -20000,7 +23876,10 @@
       "lufs": -17.3,
       "timing": "public/audio/mp3/voice/A6.38.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I'll\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A6.43",
@@ -20010,6 +23889,59 @@
     "source": "audio/voice/cuts/A6.43.wav",
     "gainDb": 0,
     "seconds": 2.24,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.07
+     },
+     "firstWordAfterSound": 0.061,
+     "movedBy": {
+      "start": {
+       "w": "it.",
+       "by": 0.117,
+       "timing": 1.76,
+       "tool": 1.877
+      },
+      "end": {
+       "w": "I",
+       "by": 0.071,
+       "timing": 1.12,
+       "tool": 1.049
+      }
+     },
+     "words": [
+      {
+       "w": "Call,",
+       "start": 0.081,
+       "end": 0.505
+      },
+      {
+       "w": "I",
+       "start": 1.029,
+       "end": 1.049
+      },
+      {
+       "w": "can't",
+       "start": 1.17,
+       "end": 1.413
+      },
+      {
+       "w": "help",
+       "start": 1.453,
+       "end": 1.675
+      },
+      {
+       "w": "it.",
+       "start": 1.877,
+       "end": 1.998
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.43.ogg",
@@ -20059,6 +23991,54 @@
     "source": "audio/voice/cuts/A6.48.wav",
     "gainDb": 0,
     "seconds": 2.21,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.97
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "Raise,",
+       "by": 0.334,
+       "timing": 0.434,
+       "tool": 0.1
+      },
+      "end": {
+       "w": "Raise,",
+       "by": 0.108,
+       "timing": 0.53,
+       "tool": 0.422
+      }
+     },
+     "words": [
+      {
+       "w": "Raise,",
+       "start": 0.1,
+       "end": 0.422
+      },
+      {
+       "w": "it's",
+       "start": 0.924,
+       "end": 1.065
+      },
+      {
+       "w": "my",
+       "start": 1.226,
+       "end": 1.426
+      },
+      {
+       "w": "table.",
+       "start": 1.567,
+       "end": 1.97
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.48.ogg",
@@ -20108,6 +24088,44 @@
     "source": "audio/voice/cuts/A6.66.wav",
     "gainDb": 0,
     "seconds": 2.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.43
+     },
+     "firstWordAfterSound": 0.893,
+     "movedBy": {
+      "start": {
+       "w": "Damn,",
+       "by": 0.013,
+       "timing": 0.91,
+       "tool": 0.923
+      },
+      "end": {
+       "w": "Damn,",
+       "by": 0.105,
+       "timing": 1.39,
+       "tool": 1.285
+      }
+     },
+     "words": [
+      {
+       "w": "Damn,",
+       "start": 0.923,
+       "end": 1.285
+      },
+      {
+       "w": "fold.",
+       "start": 1.867,
+       "end": 2.268
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.66.ogg",
@@ -20149,7 +24167,8 @@
      }
     },
     "listenFirst": [
-     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Damn, fold.\"; small.en heard \"Ah, damn, fold.\"; medium.en heard \"Damn. Fold.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+     "the first word starts late after the file's first sound (Decision B48): \"Damn,\" starts at 0.923 s, the file sounds from 0.03 s, 0.893 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -20160,6 +24179,54 @@
     "source": "audio/voice/cuts/A6.79.wav",
     "gainDb": 0,
     "seconds": 3.45,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.3
+     },
+     "firstWordAfterSound": 1.194,
+     "movedBy": {
+      "start": {
+       "w": "on",
+       "by": 0.216,
+       "timing": 1.93,
+       "tool": 2.146
+      },
+      "end": {
+       "w": "out.",
+       "by": 0.161,
+       "timing": 3.21,
+       "tool": 3.049
+      }
+     },
+     "words": [
+      {
+       "w": "Aw,",
+       "start": 1.224,
+       "end": 1.304
+      },
+      {
+       "w": "come",
+       "start": 1.524,
+       "end": 1.785
+      },
+      {
+       "w": "on",
+       "start": 2.146,
+       "end": 2.247
+      },
+      {
+       "w": "out.",
+       "start": 2.828,
+       "end": 3.049
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A6.79.ogg",
@@ -20199,7 +24266,10 @@
       "lufs": -17.3,
       "timing": "public/audio/mp3/voice/A6.79.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Aw,\" starts at 1.224 s, the file sounds from 0.03 s, 1.194 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A7.01",
@@ -20209,6 +24279,30 @@
     "source": "audio/voice/cuts/A7.01.wav",
     "gainDb": 0,
     "seconds": 0.93,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.62
+     },
+     "firstWordAfterSound": 0.1,
+     "words": [
+      {
+       "w": "Show",
+       "start": 0.13,
+       "end": 0.29
+      },
+      {
+       "w": "'em.",
+       "start": 0.45,
+       "end": 0.61
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A7.01.ogg",
@@ -20258,6 +24352,44 @@
     "source": "audio/voice/cuts/A7.09.wav",
     "gainDb": 0,
     "seconds": 2.53,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.38
+     },
+     "firstWordAfterSound": 0.813,
+     "movedBy": {
+      "start": {
+       "w": "again.",
+       "by": 0.077,
+       "timing": 1.65,
+       "tool": 1.727
+      },
+      "end": {
+       "w": "Vince,",
+       "by": 0.165,
+       "timing": 1.33,
+       "tool": 1.165
+      }
+     },
+     "words": [
+      {
+       "w": "Vince,",
+       "start": 0.843,
+       "end": 1.165
+      },
+      {
+       "w": "again.",
+       "start": 1.727,
+       "end": 2.329
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A7.09.ogg",
@@ -20299,7 +24431,8 @@
      }
     },
     "listenFirst": [
-     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first"
+     "a voice row passed with a breath heard where it asks for a wordless sound: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Vince, again.\"; small.en heard \"Ah, Vince, again.\"; medium.en heard \"Ah, Vince again.\": passed: \"ah\" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first",
+     "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.843 s, the file sounds from 0.03 s, 0.813 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -20310,6 +24443,59 @@
     "source": "audio/voice/cuts/A9.16.wav",
     "gainDb": 0,
     "seconds": 2.16,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.97
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "Is",
+       "by": 0.091,
+       "timing": 1.12,
+       "tool": 1.211
+      },
+      "end": {
+       "w": "pair.",
+       "by": 0.095,
+       "timing": 0.64,
+       "tool": 0.545
+      }
+     },
+     "words": [
+      {
+       "w": "Two",
+       "start": 0.061,
+       "end": 0.182
+      },
+      {
+       "w": "pair.",
+       "start": 0.303,
+       "end": 0.545
+      },
+      {
+       "w": "Is",
+       "start": 1.211,
+       "end": 1.332
+      },
+      {
+       "w": "that",
+       "start": 1.474,
+       "end": 1.615
+      },
+      {
+       "w": "good?",
+       "start": 1.696,
+       "end": 1.97
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A9.16.ogg",
@@ -20359,6 +24545,45 @@
     "source": "audio/voice/cuts/A10.18.wav",
     "gainDb": 0,
     "seconds": 1.82,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.72
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "That",
+       "start": 0.06,
+       "end": 0.3
+      },
+      {
+       "w": "pays",
+       "start": 0.38,
+       "end": 0.62
+      },
+      {
+       "w": "for",
+       "start": 0.7,
+       "end": 0.78
+      },
+      {
+       "w": "the",
+       "start": 0.86,
+       "end": 0.94
+      },
+      {
+       "w": "jacket.",
+       "start": 1.02,
+       "end": 1.5
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A10.18.ogg",
@@ -20408,6 +24633,54 @@
     "source": "audio/voice/cuts/A10.41.wav",
     "gainDb": 0,
     "seconds": 3.21,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.21
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "was",
+       "by": 0.063,
+       "timing": 2.21,
+       "tool": 2.147
+      },
+      "end": {
+       "w": "Damn!",
+       "by": 0.189,
+       "timing": 0.65,
+       "tool": 0.461
+      }
+     },
+     "words": [
+      {
+       "w": "Damn!",
+       "start": 0.04,
+       "end": 0.461
+      },
+      {
+       "w": "That",
+       "start": 1.926,
+       "end": 2.046
+      },
+      {
+       "w": "was",
+       "start": 2.147,
+       "end": 2.247
+      },
+      {
+       "w": "rent.",
+       "start": 2.468,
+       "end": 2.889
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/A10.41.ogg",
@@ -20457,6 +24730,79 @@
     "source": "audio/voice/cuts/levelled/C6.19.wav",
     "gainDb": -0.1,
     "seconds": 2.82,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.7
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "got",
+       "by": 0.07,
+       "timing": 1.44,
+       "tool": 1.37
+      },
+      "end": {
+       "w": "glass!",
+       "by": 0.402,
+       "timing": 2.96,
+       "tool": 2.558
+      }
+     },
+     "words": [
+      {
+       "w": "In",
+       "start": 0.101,
+       "end": 0.161
+      },
+      {
+       "w": "the",
+       "start": 0.262,
+       "end": 0.342
+      },
+      {
+       "w": "glass!",
+       "start": 0.423,
+       "end": 0.886
+      },
+      {
+       "w": "He",
+       "start": 1.209,
+       "end": 1.269
+      },
+      {
+       "w": "got",
+       "start": 1.37,
+       "end": 1.571
+      },
+      {
+       "w": "it",
+       "start": 1.632,
+       "end": 1.692
+      },
+      {
+       "w": "in",
+       "start": 1.752,
+       "end": 1.793
+      },
+      {
+       "w": "the",
+       "start": 1.853,
+       "end": 1.914
+      },
+      {
+       "w": "glass!",
+       "start": 1.994,
+       "end": 2.558
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.19.ogg",
@@ -20506,6 +24852,84 @@
     "source": "audio/voice/cuts/levelled/C6.20.wav",
     "gainDb": -0.1,
     "seconds": 4.25,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.13
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "is",
+       "by": 0.111,
+       "timing": 0.49,
+       "tool": 0.601
+      },
+      "end": {
+       "w": "peanut.",
+       "by": 0.28,
+       "timing": 4.41,
+       "tool": 4.13
+      }
+     },
+     "words": [
+      {
+       "w": "That",
+       "start": 0.12,
+       "end": 0.381
+      },
+      {
+       "w": "is",
+       "start": 0.601,
+       "end": 0.662
+      },
+      {
+       "w": "now",
+       "start": 0.782,
+       "end": 1.002
+      },
+      {
+       "w": "a",
+       "start": 1.163,
+       "end": 1.183
+      },
+      {
+       "w": "three-dollar",
+       "start": 1.363,
+       "end": 2.025
+      },
+      {
+       "w": "whiskey",
+       "start": 2.105,
+       "end": 2.526
+      },
+      {
+       "w": "with",
+       "start": 2.867,
+       "end": 3.007
+      },
+      {
+       "w": "a",
+       "start": 3.087,
+       "end": 3.107
+      },
+      {
+       "w": "free",
+       "start": 3.268,
+       "end": 3.528
+      },
+      {
+       "w": "peanut.",
+       "start": 3.649,
+       "end": 4.13
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.20.ogg",
@@ -20555,6 +24979,25 @@
     "source": "audio/voice/cuts/C6.21.wav",
     "gainDb": 0,
     "seconds": 2.54,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.42
+     },
+     "firstWordAfterSound": 2.14,
+     "words": [
+      {
+       "w": "Heh.",
+       "start": 2.17,
+       "end": 2.73
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.21.ogg",
@@ -20594,7 +25037,11 @@
       "lufs": -27,
       "timing": "public/audio/mp3/voice/C6.21.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool's \"Heh.\" (0.202 to 1.552 s) holds a measured silence of 0.31 s, longer than the tolerance: one word is not said across a silence. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Heh.\" starts at 2.17 s, the file sounds from 0.03 s, 2.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C6.22",
@@ -20604,6 +25051,54 @@
     "source": "audio/voice/cuts/C6.22.wav",
     "gainDb": 0,
     "seconds": 1.64,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.56
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "laugh?",
+       "by": 0.047,
+       "timing": 1.08,
+       "tool": 1.033
+      },
+      "end": {
+       "w": "laugh?",
+       "by": 0.343,
+       "timing": 1.72,
+       "tool": 1.377
+      }
+     },
+     "words": [
+      {
+       "w": "Did",
+       "start": 0.061,
+       "end": 0.202
+      },
+      {
+       "w": "Vince",
+       "start": 0.304,
+       "end": 0.547
+      },
+      {
+       "w": "just",
+       "start": 0.668,
+       "end": 0.871
+      },
+      {
+       "w": "laugh?",
+       "start": 1.033,
+       "end": 1.377
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.22.ogg",
@@ -20653,6 +25148,64 @@
     "source": "audio/voice/cuts/C6.23.wav",
     "gainDb": 0,
     "seconds": 2.645,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.58
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "down!",
+       "by": 0.336,
+       "timing": 2.38,
+       "tool": 2.044
+      },
+      "end": {
+       "w": "down!",
+       "by": 0.195,
+       "timing": 2.74,
+       "tool": 2.545
+      }
+     },
+     "words": [
+      {
+       "w": "Vince",
+       "start": 0.12,
+       "end": 0.381
+      },
+      {
+       "w": "laughed!",
+       "start": 0.541,
+       "end": 1.002
+      },
+      {
+       "w": "Somebody",
+       "start": 1.302,
+       "end": 1.663
+      },
+      {
+       "w": "write",
+       "start": 1.703,
+       "end": 1.884
+      },
+      {
+       "w": "it",
+       "start": 1.944,
+       "end": 1.984
+      },
+      {
+       "w": "down!",
+       "start": 2.044,
+       "end": 2.545
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.23.ogg",
@@ -20702,6 +25255,35 @@
     "source": "audio/voice/cuts/C6.24.wav",
     "gainDb": 0,
     "seconds": 0.94,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.85
+     },
+     "firstWordAfterSound": 0.11,
+     "words": [
+      {
+       "w": "No",
+       "start": 0.14,
+       "end": 0.22
+      },
+      {
+       "w": "I",
+       "start": 0.3,
+       "end": 0.38
+      },
+      {
+       "w": "didn't.",
+       "start": 0.46,
+       "end": 0.78
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C6.24.ogg",
@@ -20741,7 +25323,10 @@
       "lufs": -16.6,
       "timing": "public/audio/mp3/voice/C6.24.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"No\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C14.01",
@@ -20751,6 +25336,64 @@
     "source": "audio/voice/cuts/C14.01.wav",
     "gainDb": 0,
     "seconds": 3.025,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.92
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "friend",
+       "by": 0.168,
+       "timing": 1.65,
+       "tool": 1.482
+      },
+      "end": {
+       "w": "head.",
+       "by": 0.185,
+       "timing": 3.05,
+       "tool": 2.865
+      }
+     },
+     "words": [
+      {
+       "w": "Kid",
+       "start": 0.08,
+       "end": 0.381
+      },
+      {
+       "w": "your",
+       "start": 1.182,
+       "end": 1.342
+      },
+      {
+       "w": "friend",
+       "start": 1.482,
+       "end": 1.743
+      },
+      {
+       "w": "touched",
+       "start": 1.923,
+       "end": 2.244
+      },
+      {
+       "w": "the",
+       "start": 2.304,
+       "end": 2.404
+      },
+      {
+       "w": "head.",
+       "start": 2.504,
+       "end": 2.865
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C14.01.ogg",
@@ -20800,6 +25443,59 @@
     "source": "audio/voice/cuts/C14.02.wav",
     "gainDb": 0,
     "seconds": 3.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.35
+     },
+     "firstWordAfterSound": 1.474,
+     "movedBy": {
+      "start": {
+       "w": "Nobody",
+       "by": 0.196,
+       "timing": 1.7,
+       "tool": 1.504
+      },
+      "end": {
+       "w": "pal!",
+       "by": 0.35,
+       "timing": 3.7,
+       "tool": 3.35
+      }
+     },
+     "words": [
+      {
+       "w": "Nobody",
+       "start": 1.504,
+       "end": 1.926
+      },
+      {
+       "w": "touches",
+       "start": 2.026,
+       "end": 2.347
+      },
+      {
+       "w": "the",
+       "start": 2.427,
+       "end": 2.507
+      },
+      {
+       "w": "head,",
+       "start": 2.587,
+       "end": 2.788
+      },
+      {
+       "w": "pal!",
+       "start": 2.928,
+       "end": 3.35
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C14.02.ogg",
@@ -20839,7 +25535,10 @@
       "lufs": -18.5,
       "timing": "public/audio/mp3/voice/C14.02.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Nobody\" starts at 1.504 s, the file sounds from 0.03 s, 1.474 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C14.03",
@@ -20849,6 +25548,40 @@
     "source": "audio/voice/cuts/C14.03.wav",
     "gainDb": 0,
     "seconds": 1.56,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.44
+     },
+     "firstWordAfterSound": 0.14,
+     "words": [
+      {
+       "w": "Lou",
+       "start": 0.17,
+       "end": 0.41
+      },
+      {
+       "w": "touched",
+       "start": 0.49,
+       "end": 0.81
+      },
+      {
+       "w": "the",
+       "start": 0.89,
+       "end": 0.97
+      },
+      {
+       "w": "head.",
+       "start": 1.05,
+       "end": 1.29
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C14.03.ogg",
@@ -20888,7 +25621,10 @@
       "lufs": -18.4,
       "timing": "public/audio/mp3/voice/C14.03.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Lou\" starts at 0.17 s, the file sounds from 0.03 s, 0.14 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "C14.04",
@@ -20898,6 +25634,39 @@
     "source": "audio/voice/cuts/C14.04.wav",
     "gainDb": 0,
     "seconds": 1.11,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.01
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "Florida.",
+       "by": 0.549,
+       "timing": 0.71,
+       "tool": 0.161
+      },
+      "end": {
+       "w": "Florida.",
+       "by": 0.002,
+       "timing": 0.87,
+       "tool": 0.868
+      }
+     },
+     "words": [
+      {
+       "w": "Florida.",
+       "start": 0.161,
+       "end": 0.868
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/C14.04.ogg",
@@ -20937,7 +25706,10 @@
       "lufs": -23.9,
       "timing": "public/audio/mp3/voice/C14.04.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Florida.\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.01",
@@ -20947,6 +25719,69 @@
     "source": "audio/voice/cuts/D1.01.wav",
     "gainDb": 0,
     "seconds": 3.045,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.93
+     },
+     "firstWordAfterSound": 0.21,
+     "movedBy": {
+      "start": {
+       "w": "about",
+       "by": 0.092,
+       "timing": 1.01,
+       "tool": 1.102
+      },
+      "end": {
+       "w": "you.",
+       "by": 0.305,
+       "timing": 3.17,
+       "tool": 2.865
+      }
+     },
+     "words": [
+      {
+       "w": "Vince,",
+       "start": 0.24,
+       "end": 0.521
+      },
+      {
+       "w": "about",
+       "start": 1.102,
+       "end": 1.342
+      },
+      {
+       "w": "that",
+       "start": 1.402,
+       "end": 1.563
+      },
+      {
+       "w": "forty",
+       "start": 1.783,
+       "end": 2.144
+      },
+      {
+       "w": "I",
+       "start": 2.264,
+       "end": 2.284
+      },
+      {
+       "w": "owe",
+       "start": 2.444,
+       "end": 2.544
+      },
+      {
+       "w": "you.",
+       "start": 2.604,
+       "end": 2.865
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.01.ogg",
@@ -20986,7 +25821,10 @@
       "lufs": -21.2,
       "timing": "public/audio/mp3/voice/D1.01.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Vince,\" starts at 0.24 s, the file sounds from 0.03 s, 0.21 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.02",
@@ -20996,6 +25834,39 @@
     "source": "audio/voice/cuts/D1.02.wav",
     "gainDb": 0,
     "seconds": 0.84,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.76
+     },
+     "firstWordAfterSound": 0.134,
+     "movedBy": {
+      "start": {
+       "w": "Sixty.",
+       "by": 0.303,
+       "timing": 0.467,
+       "tool": 0.164
+      },
+      "end": {
+       "w": "Sixty.",
+       "by": 0.344,
+       "timing": 1,
+       "tool": 0.656
+      }
+     },
+     "words": [
+      {
+       "w": "Sixty.",
+       "start": 0.164,
+       "end": 0.656
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.02.ogg",
@@ -21035,7 +25906,10 @@
       "lufs": -16.6,
       "timing": "public/audio/mp3/voice/D1.02.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Sixty.\" starts at 0.164 s, the file sounds from 0.03 s, 0.134 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.03",
@@ -21045,6 +25919,64 @@
     "source": "audio/voice/cuts/levelled/D1.03.wav",
     "gainDb": -0.1,
     "seconds": 2.175,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.1
+     },
+     "firstWordAfterSound": 0.111,
+     "movedBy": {
+      "start": {
+       "w": "Sixty,",
+       "by": 0.195,
+       "timing": 0.336,
+       "tool": 0.141
+      },
+      "end": {
+       "w": "it.",
+       "by": 0.136,
+       "timing": 2.19,
+       "tool": 2.054
+      }
+     },
+     "words": [
+      {
+       "w": "Sixty,",
+       "start": 0.141,
+       "end": 0.483
+      },
+      {
+       "w": "right,",
+       "start": 0.765,
+       "end": 0.987
+      },
+      {
+       "w": "I'm",
+       "start": 1.309,
+       "end": 1.41
+      },
+      {
+       "w": "working",
+       "start": 1.47,
+       "end": 1.732
+      },
+      {
+       "w": "on",
+       "start": 1.833,
+       "end": 1.893
+      },
+      {
+       "w": "it.",
+       "start": 1.953,
+       "end": 2.054
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.03.ogg",
@@ -21084,7 +26016,10 @@
       "lufs": -19,
       "timing": "public/audio/mp3/voice/D1.03.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Sixty,\" starts at 0.141 s, the file sounds from 0.03 s, 0.111 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.04",
@@ -21094,6 +26029,69 @@
     "source": "audio/voice/cuts/D1.04.wav",
     "gainDb": 0,
     "seconds": 2.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.37
+     },
+     "firstWordAfterSound": 0.131,
+     "movedBy": {
+      "start": {
+       "w": "watching",
+       "by": 0.105,
+       "timing": 1.37,
+       "tool": 1.265
+      },
+      "end": {
+       "w": "it.",
+       "by": 0.18,
+       "timing": 2.53,
+       "tool": 2.35
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.161,
+       "end": 0.181
+      },
+      {
+       "w": "know.",
+       "start": 0.261,
+       "end": 0.502
+      },
+      {
+       "w": "I'm",
+       "start": 1.084,
+       "end": 1.185
+      },
+      {
+       "w": "watching",
+       "start": 1.265,
+       "end": 1.627
+      },
+      {
+       "w": "you",
+       "start": 1.687,
+       "end": 1.767
+      },
+      {
+       "w": "lose",
+       "start": 1.888,
+       "end": 2.149
+      },
+      {
+       "w": "it.",
+       "start": 2.229,
+       "end": 2.35
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.04.ogg",
@@ -21133,7 +26131,10 @@
       "lufs": -19.2,
       "timing": "public/audio/mp3/voice/D1.04.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.161 s, the file sounds from 0.03 s, 0.131 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.11",
@@ -21143,6 +26144,69 @@
     "source": "audio/voice/cuts/D1.11.wav",
     "gainDb": 0,
     "seconds": 3.205,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.03
+     },
+     "firstWordAfterSound": 0.17,
+     "movedBy": {
+      "start": {
+       "w": "working,",
+       "by": 0.136,
+       "timing": 2.44,
+       "tool": 2.304
+      },
+      "end": {
+       "w": "honest,",
+       "by": 0.059,
+       "timing": 0.8,
+       "tool": 0.741
+      }
+     },
+     "words": [
+      {
+       "w": "Be",
+       "start": 0.2,
+       "end": 0.3
+      },
+      {
+       "w": "honest,",
+       "start": 0.381,
+       "end": 0.741
+      },
+      {
+       "w": "the",
+       "start": 1.082,
+       "end": 1.162
+      },
+      {
+       "w": "mustache",
+       "start": 1.202,
+       "end": 1.723
+      },
+      {
+       "w": "it's",
+       "start": 2.143,
+       "end": 2.264
+      },
+      {
+       "w": "working,",
+       "start": 2.304,
+       "end": 2.664
+      },
+      {
+       "w": "right?",
+       "start": 2.744,
+       "end": 3.005
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.11.ogg",
@@ -21182,7 +26246,10 @@
       "lufs": -19.9,
       "timing": "public/audio/mp3/voice/D1.11.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Be\" starts at 0.2 s, the file sounds from 0.03 s, 0.17 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.12",
@@ -21192,6 +26259,55 @@
     "source": "audio/voice/cuts/D1.12.wav",
     "gainDb": 0,
     "seconds": 2.215,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.08
+     },
+     "firstWordAfterSound": 0.06,
+     "words": [
+      {
+       "w": "It",
+       "start": 0.09,
+       "end": 0.25
+      },
+      {
+       "w": "looks",
+       "start": 0.33,
+       "end": 0.57
+      },
+      {
+       "w": "like",
+       "start": 0.65,
+       "end": 0.73
+      },
+      {
+       "w": "it's",
+       "start": 0.81,
+       "end": 0.97
+      },
+      {
+       "w": "trying",
+       "start": 1.05,
+       "end": 1.29
+      },
+      {
+       "w": "to",
+       "start": 1.37,
+       "end": 1.45
+      },
+      {
+       "w": "leave.",
+       "start": 1.53,
+       "end": 2.01
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.12.ogg",
@@ -21241,6 +26357,45 @@
     "source": "audio/voice/cuts/D1.13.wav",
     "gainDb": 0,
     "seconds": 2.185,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"It\" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.1
+     },
+     "firstWordAfterSound": 0.04,
+     "words": [
+      {
+       "w": "It",
+       "start": 0.07,
+       "end": 0.23
+      },
+      {
+       "w": "took",
+       "start": 0.31,
+       "end": 0.55
+      },
+      {
+       "w": "me",
+       "start": 0.63,
+       "end": 0.87
+      },
+      {
+       "w": "eight",
+       "start": 0.95,
+       "end": 1.19
+      },
+      {
+       "w": "months!",
+       "start": 1.43,
+       "end": 1.99
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.13.ogg",
@@ -21280,7 +26435,10 @@
       "lufs": -17.6,
       "timing": "public/audio/mp3/voice/D1.13.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"It\" (score 0.021, at 0.16 to 0.2 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)"
+    ]
    },
    {
     "id": "D1.14",
@@ -21290,6 +26448,49 @@
     "source": "audio/voice/cuts/D1.14.wav",
     "gainDb": 0,
     "seconds": 3.27,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.27
+     },
+     "firstWordAfterSound": 1.996,
+     "movedBy": {
+      "start": {
+       "w": "eight",
+       "by": 0.357,
+       "timing": 2.07,
+       "tool": 2.427
+      },
+      "end": {
+       "w": "eight",
+       "by": 0.338,
+       "timing": 2.23,
+       "tool": 2.568
+      }
+     },
+     "words": [
+      {
+       "w": "Take",
+       "start": 2.026,
+       "end": 2.287
+      },
+      {
+       "w": "eight",
+       "start": 2.427,
+       "end": 2.568
+      },
+      {
+       "w": "more.",
+       "start": 2.648,
+       "end": 3.029
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.14.ogg",
@@ -21329,7 +26530,10 @@
       "lufs": -20.4,
       "timing": "public/audio/mp3/voice/D1.14.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Take\" starts at 2.026 s, the file sounds from 0.03 s, 1.996 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.79",
@@ -21339,6 +26543,84 @@
     "source": "audio/voice/cuts/D1.79.wav",
     "gainDb": 0,
     "seconds": 3.46,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.34
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "is",
+       "by": 0.083,
+       "timing": 0.52,
+       "tool": 0.603
+      },
+      "end": {
+       "w": "This",
+       "by": 0.118,
+       "timing": 0.44,
+       "tool": 0.322
+      }
+     },
+     "words": [
+      {
+       "w": "This",
+       "start": 0.101,
+       "end": 0.322
+      },
+      {
+       "w": "is",
+       "start": 0.603,
+       "end": 0.684
+      },
+      {
+       "w": "the",
+       "start": 0.785,
+       "end": 0.865
+      },
+      {
+       "w": "good",
+       "start": 1.026,
+       "end": 1.247
+      },
+      {
+       "w": "bottle.",
+       "start": 1.348,
+       "end": 1.69
+      },
+      {
+       "w": "I",
+       "start": 2.193,
+       "end": 2.213
+      },
+      {
+       "w": "save",
+       "start": 2.354,
+       "end": 2.555
+      },
+      {
+       "w": "it",
+       "start": 2.615,
+       "end": 2.655
+      },
+      {
+       "w": "for",
+       "start": 2.696,
+       "end": 2.796
+      },
+      {
+       "w": "company.",
+       "start": 2.877,
+       "end": 3.279
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.79.ogg",
@@ -21388,6 +26670,89 @@
     "source": "audio/voice/cuts/D1.80.wav",
     "gainDb": 0,
     "seconds": 3.846,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.06,
+      "to": 3.6
+     },
+     "firstWordAfterSound": 0.1,
+     "movedBy": {
+      "start": {
+       "w": "It's",
+       "by": 0.16,
+       "timing": 0,
+       "tool": 0.16
+      },
+      "end": {
+       "w": "bottle.",
+       "by": 0.294,
+       "timing": 3.84,
+       "tool": 3.546
+      }
+     },
+     "words": [
+      {
+       "w": "It's",
+       "start": 0.16,
+       "end": 0.28
+      },
+      {
+       "w": "the",
+       "start": 0.361,
+       "end": 0.441
+      },
+      {
+       "w": "cheap",
+       "start": 0.561,
+       "end": 0.801
+      },
+      {
+       "w": "stuff.",
+       "start": 0.921,
+       "end": 1.242
+      },
+      {
+       "w": "You",
+       "start": 1.743,
+       "end": 1.823
+      },
+      {
+       "w": "pour",
+       "start": 2.003,
+       "end": 2.324
+      },
+      {
+       "w": "it",
+       "start": 2.444,
+       "end": 2.504
+      },
+      {
+       "w": "into",
+       "start": 2.584,
+       "end": 2.744
+      },
+      {
+       "w": "the",
+       "start": 2.804,
+       "end": 2.864
+      },
+      {
+       "w": "good",
+       "start": 2.945,
+       "end": 3.105
+      },
+      {
+       "w": "bottle.",
+       "start": 3.205,
+       "end": 3.546
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.80.ogg",
@@ -21437,6 +26802,54 @@
     "source": "audio/voice/cuts/D1.81.wav",
     "gainDb": 0,
     "seconds": 2.29,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 2.18
+     },
+     "firstWordAfterSound": 0.121,
+     "movedBy": {
+      "start": {
+       "w": "And",
+       "by": 0.121,
+       "timing": 0.02,
+       "tool": 0.141
+      },
+      "end": {
+       "w": "knows.",
+       "by": 0.132,
+       "timing": 2.02,
+       "tool": 1.888
+      }
+     },
+     "words": [
+      {
+       "w": "And",
+       "start": 0.141,
+       "end": 0.221
+      },
+      {
+       "w": "company",
+       "start": 0.402,
+       "end": 0.904
+      },
+      {
+       "w": "never",
+       "start": 1.105,
+       "end": 1.366
+      },
+      {
+       "w": "knows.",
+       "start": 1.466,
+       "end": 1.888
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.81.ogg",
@@ -21476,7 +26889,10 @@
       "lufs": -27,
       "timing": "public/audio/mp3/voice/D1.81.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.141 s, the file sounds from 0.02 s, 0.121 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D1.82",
@@ -21486,6 +26902,59 @@
     "source": "audio/voice/cuts/D1.82.wav",
     "gainDb": 0,
     "seconds": 1.22,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.07
+     },
+     "firstWordAfterSound": 0.072,
+     "movedBy": {
+      "start": {
+       "w": "didn't",
+       "by": 0.087,
+       "timing": 0.34,
+       "tool": 0.427
+      },
+      "end": {
+       "w": "didn't",
+       "by": 0.13,
+       "timing": 0.5,
+       "tool": 0.63
+      }
+     },
+     "words": [
+      {
+       "w": "New",
+       "start": 0.102,
+       "end": 0.203
+      },
+      {
+       "w": "guy",
+       "start": 0.244,
+       "end": 0.346
+      },
+      {
+       "w": "didn't",
+       "start": 0.427,
+       "end": 0.63
+      },
+      {
+       "w": "hear",
+       "start": 0.651,
+       "end": 0.793
+      },
+      {
+       "w": "that.",
+       "start": 0.854,
+       "end": 1.057
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.82.ogg",
@@ -21538,6 +27007,19 @@
     "source": "audio/voice/cuts/D1.r01.wav",
     "gainDb": 0,
     "seconds": 1.26,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.15
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.r01.ogg",
@@ -21587,6 +27069,19 @@
     "source": "audio/voice/cuts/D1.r03.wav",
     "gainDb": 0,
     "seconds": 2.28,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.16
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D1.r03.ogg",
@@ -21636,6 +27131,85 @@
     "source": "audio/voice/cuts/D2.01.wav",
     "gainDb": 0,
     "seconds": 3.3,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.22
+     },
+     "firstWordAfterSound": 0.01,
+     "words": [
+      {
+       "w": "Did",
+       "start": 0.04,
+       "end": 0.12
+      },
+      {
+       "w": "I",
+       "start": 0.16,
+       "end": 0.2
+      },
+      {
+       "w": "ever",
+       "start": 0.28,
+       "end": 0.36
+      },
+      {
+       "w": "tell",
+       "start": 0.44,
+       "end": 0.6
+      },
+      {
+       "w": "you",
+       "start": 0.68,
+       "end": 0.76
+      },
+      {
+       "w": "guys",
+       "start": 0.8,
+       "end": 0.92
+      },
+      {
+       "w": "I",
+       "start": 1,
+       "end": 1.08
+      },
+      {
+       "w": "dated",
+       "start": 1.16,
+       "end": 1.4
+      },
+      {
+       "w": "the",
+       "start": 1.44,
+       "end": 1.48
+      },
+      {
+       "w": "weather",
+       "start": 1.56,
+       "end": 1.8
+      },
+      {
+       "w": "girl?",
+       "start": 1.88,
+       "end": 2.12
+      },
+      {
+       "w": "Channel",
+       "start": 2.44,
+       "end": 2.68
+      },
+      {
+       "w": "nine.",
+       "start": 2.84,
+       "end": 3.16
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.01.ogg",
@@ -21685,6 +27259,54 @@
     "source": "audio/voice/cuts/D2.02.wav",
     "gainDb": 0,
     "seconds": 3.09,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.97
+     },
+     "firstWordAfterSound": 1.655,
+     "movedBy": {
+      "start": {
+       "w": "Oh,",
+       "by": 0.435,
+       "timing": 1.25,
+       "tool": 1.685
+      },
+      "end": {
+       "w": "here",
+       "by": 0.197,
+       "timing": 2.05,
+       "tool": 2.247
+      }
+     },
+     "words": [
+      {
+       "w": "Oh,",
+       "start": 1.685,
+       "end": 1.766
+      },
+      {
+       "w": "here",
+       "start": 1.986,
+       "end": 2.247
+      },
+      {
+       "w": "we",
+       "start": 2.348,
+       "end": 2.448
+      },
+      {
+       "w": "go.",
+       "start": 2.588,
+       "end": 2.95
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.02.ogg",
@@ -21726,7 +27348,8 @@
      }
     },
     "listenFirst": [
-     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended"
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Oh, here we go.\"; small.en heard \"Ah, here we go.\"; medium.en heard \"Ah, here we go.\": both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Oh,\" starts at 1.685 s, the file sounds from 0.03 s, 1.655 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -21737,6 +27360,129 @@
     "source": "audio/voice/cuts/D2.03.wav",
     "gainDb": 0,
     "seconds": 5.72,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 5.61
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "weeks.",
+       "by": 0.284,
+       "timing": 0.92,
+       "tool": 1.204
+      },
+      "end": {
+       "w": "True",
+       "by": 0.301,
+       "timing": -0.04,
+       "tool": 0.261
+      }
+     },
+     "words": [
+      {
+       "w": "True",
+       "start": 0.06,
+       "end": 0.261
+      },
+      {
+       "w": "story,",
+       "start": 0.301,
+       "end": 0.602
+      },
+      {
+       "w": "six",
+       "start": 0.903,
+       "end": 1.064
+      },
+      {
+       "w": "weeks.",
+       "start": 1.204,
+       "end": 1.485
+      },
+      {
+       "w": "And",
+       "start": 1.887,
+       "end": 1.947
+      },
+      {
+       "w": "when",
+       "start": 2.007,
+       "end": 2.087
+      },
+      {
+       "w": "she",
+       "start": 2.127,
+       "end": 2.228
+      },
+      {
+       "w": "pointed",
+       "start": 2.308,
+       "end": 2.569
+      },
+      {
+       "w": "at",
+       "start": 2.629,
+       "end": 2.669
+      },
+      {
+       "w": "the",
+       "start": 2.709,
+       "end": 2.79
+      },
+      {
+       "w": "map",
+       "start": 2.83,
+       "end": 2.97
+      },
+      {
+       "w": "on",
+       "start": 3.091,
+       "end": 3.131
+      },
+      {
+       "w": "TV?",
+       "start": 3.211,
+       "end": 3.412
+      },
+      {
+       "w": "That",
+       "start": 3.954,
+       "end": 4.074
+      },
+      {
+       "w": "was",
+       "start": 4.114,
+       "end": 4.235
+      },
+      {
+       "w": "a",
+       "start": 4.315,
+       "end": 4.335
+      },
+      {
+       "w": "signal",
+       "start": 4.436,
+       "end": 4.777
+      },
+      {
+       "w": "for",
+       "start": 5.138,
+       "end": 5.258
+      },
+      {
+       "w": "me.",
+       "start": 5.339,
+       "end": 5.439
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.03.ogg",
@@ -21786,6 +27532,54 @@
     "source": "audio/voice/cuts/D2.04.wav",
     "gainDb": 0,
     "seconds": 1.295,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.18
+     },
+     "firstWordAfterSound": 0.051,
+     "movedBy": {
+      "start": {
+       "w": "for",
+       "by": 0.247,
+       "timing": 0.4,
+       "tool": 0.647
+      },
+      "end": {
+       "w": "for",
+       "by": 0.269,
+       "timing": 0.48,
+       "tool": 0.749
+      }
+     },
+     "words": [
+      {
+       "w": "A",
+       "start": 0.081,
+       "end": 0.101
+      },
+      {
+       "w": "signal",
+       "start": 0.243,
+       "end": 0.567
+      },
+      {
+       "w": "for",
+       "start": 0.647,
+       "end": 0.749
+      },
+      {
+       "w": "what?",
+       "start": 0.87,
+       "end": 1.093
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.04.ogg",
@@ -21838,6 +27632,104 @@
     "source": "audio/voice/cuts/D2.05.wav",
     "gainDb": 0,
     "seconds": 3.435,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.34
+     },
+     "firstWordAfterSound": 0.03,
+     "movedBy": {
+      "start": {
+       "w": "about",
+       "by": 0.273,
+       "timing": 2.62,
+       "tool": 2.893
+      },
+      "end": {
+       "w": "thinking",
+       "by": 0.292,
+       "timing": 2.54,
+       "tool": 2.832
+      }
+     },
+     "words": [
+      {
+       "w": "Like",
+       "start": 0.06,
+       "end": 0.201
+      },
+      {
+       "w": "if",
+       "start": 0.261,
+       "end": 0.301
+      },
+      {
+       "w": "she",
+       "start": 0.362,
+       "end": 0.442
+      },
+      {
+       "w": "pointed",
+       "start": 0.583,
+       "end": 0.864
+      },
+      {
+       "w": "at",
+       "start": 0.904,
+       "end": 0.964
+      },
+      {
+       "w": "the",
+       "start": 1.004,
+       "end": 1.085
+      },
+      {
+       "w": "coast,",
+       "start": 1.165,
+       "end": 1.507
+      },
+      {
+       "w": "that",
+       "start": 1.808,
+       "end": 1.949
+      },
+      {
+       "w": "meant",
+       "start": 2.009,
+       "end": 2.169
+      },
+      {
+       "w": "she",
+       "start": 2.23,
+       "end": 2.31
+      },
+      {
+       "w": "was",
+       "start": 2.37,
+       "end": 2.451
+      },
+      {
+       "w": "thinking",
+       "start": 2.531,
+       "end": 2.832
+      },
+      {
+       "w": "about",
+       "start": 2.893,
+       "end": 3.114
+      },
+      {
+       "w": "me.",
+       "start": 3.154,
+       "end": 3.234
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.05.ogg",
@@ -21887,6 +27779,94 @@
     "source": "audio/voice/cuts/D2.06.wav",
     "gainDb": 0,
     "seconds": 4.99,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.91
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "at",
+       "by": 0.272,
+       "timing": 1.351,
+       "tool": 1.623
+      },
+      "end": {
+       "w": "pointed",
+       "by": 0.252,
+       "timing": 1.271,
+       "tool": 1.523
+      }
+     },
+     "words": [
+      {
+       "w": "Kid,",
+       "start": 0.08,
+       "end": 0.401
+      },
+      {
+       "w": "she",
+       "start": 0.882,
+       "end": 0.982
+      },
+      {
+       "w": "pointed",
+       "start": 1.142,
+       "end": 1.523
+      },
+      {
+       "w": "at",
+       "start": 1.623,
+       "end": 1.683
+      },
+      {
+       "w": "the",
+       "start": 1.743,
+       "end": 1.824
+      },
+      {
+       "w": "coast",
+       "start": 1.964,
+       "end": 2.385
+      },
+      {
+       "w": "because",
+       "start": 2.605,
+       "end": 2.926
+      },
+      {
+       "w": "that's",
+       "start": 3.066,
+       "end": 3.407
+      },
+      {
+       "w": "where",
+       "start": 3.487,
+       "end": 3.667
+      },
+      {
+       "w": "the",
+       "start": 3.727,
+       "end": 3.808
+      },
+      {
+       "w": "rain",
+       "start": 3.928,
+       "end": 4.228
+      },
+      {
+       "w": "was.",
+       "start": 4.349,
+       "end": 4.709
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.06.ogg",
@@ -21936,6 +27916,74 @@
     "source": "audio/voice/cuts/D2.07.wav",
     "gainDb": 0,
     "seconds": 2.415,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0,
+      "to": 2.32
+     },
+     "firstWordAfterSound": 0.04,
+     "movedBy": {
+      "start": {
+       "w": "think.",
+       "by": 0.22,
+       "timing": 1.672,
+       "tool": 1.892
+      },
+      "end": {
+       "w": "to",
+       "by": 0.219,
+       "timing": 1.592,
+       "tool": 1.811
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.04,
+       "end": 0.262
+      },
+      {
+       "w": "what",
+       "start": 0.342,
+       "end": 0.443
+      },
+      {
+       "w": "she",
+       "start": 0.523,
+       "end": 0.604
+      },
+      {
+       "w": "wanted",
+       "start": 0.725,
+       "end": 0.966
+      },
+      {
+       "w": "the",
+       "start": 1.046,
+       "end": 1.127
+      },
+      {
+       "w": "public",
+       "start": 1.248,
+       "end": 1.63
+      },
+      {
+       "w": "to",
+       "start": 1.731,
+       "end": 1.811
+      },
+      {
+       "w": "think.",
+       "start": 1.892,
+       "end": 2.113
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.07.ogg",
@@ -21985,6 +28033,49 @@
     "source": "audio/voice/cuts/D2.08.wav",
     "gainDb": 0,
     "seconds": 1.08,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.96
+     },
+     "firstWordAfterSound": 0.194,
+     "movedBy": {
+      "start": {
+       "w": "end?",
+       "by": 0.261,
+       "timing": 0.452,
+       "tool": 0.713
+      },
+      "end": {
+       "w": "Why'd",
+       "by": 0.257,
+       "timing": 0.212,
+       "tool": 0.469
+      }
+     },
+     "words": [
+      {
+       "w": "Why'd",
+       "start": 0.224,
+       "end": 0.469
+      },
+      {
+       "w": "it",
+       "start": 0.509,
+       "end": 0.571
+      },
+      {
+       "w": "end?",
+       "start": 0.713,
+       "end": 0.835
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.08.ogg",
@@ -22024,7 +28115,10 @@
       "lufs": -16.7,
       "timing": "public/audio/mp3/voice/D2.08.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Why'd\" starts at 0.224 s, the file sounds from 0.03 s, 0.194 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.09",
@@ -22034,6 +28128,99 @@
     "source": "audio/voice/cuts/D2.09.wav",
     "gainDb": 0,
     "seconds": 4.275,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.19
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "allergies.",
+       "by": 0.31,
+       "timing": 3.343,
+       "tool": 3.653
+      },
+      "end": {
+       "w": "said",
+       "by": 0.289,
+       "timing": 3.023,
+       "tool": 3.312
+      }
+     },
+     "words": [
+      {
+       "w": "She",
+       "start": 0.12,
+       "end": 0.201
+      },
+      {
+       "w": "got",
+       "start": 0.281,
+       "end": 0.421
+      },
+      {
+       "w": "transferred.",
+       "start": 0.502,
+       "end": 1.024
+      },
+      {
+       "w": "She",
+       "start": 1.525,
+       "end": 1.606
+      },
+      {
+       "w": "cried",
+       "start": 1.726,
+       "end": 2.027
+      },
+      {
+       "w": "on",
+       "start": 2.087,
+       "end": 2.127
+      },
+      {
+       "w": "the",
+       "start": 2.188,
+       "end": 2.268
+      },
+      {
+       "w": "air.",
+       "start": 2.429,
+       "end": 2.529
+      },
+      {
+       "w": "They",
+       "start": 3.031,
+       "end": 3.131
+      },
+      {
+       "w": "said",
+       "start": 3.191,
+       "end": 3.312
+      },
+      {
+       "w": "it",
+       "start": 3.352,
+       "end": 3.412
+      },
+      {
+       "w": "was",
+       "start": 3.432,
+       "end": 3.532
+      },
+      {
+       "w": "allergies.",
+       "start": 3.653,
+       "end": 4.054
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.09.ogg",
@@ -22083,6 +28270,39 @@
     "source": "audio/voice/cuts/D2.10.wav",
     "gainDb": 0,
     "seconds": 3.54,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 3.45
+     },
+     "firstWordAfterSound": 2.474,
+     "movedBy": {
+      "start": {
+       "w": "Allergies!",
+       "by": 0.361,
+       "timing": 2.133,
+       "tool": 2.494
+      },
+      "end": {
+       "w": "Allergies!",
+       "by": 0.065,
+       "timing": 3.173,
+       "tool": 3.238
+      }
+     },
+     "words": [
+      {
+       "w": "Allergies!",
+       "start": 2.494,
+       "end": 3.238
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.10.ogg",
@@ -22124,7 +28344,8 @@
      }
     },
     "listenFirst": [
-     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended"
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
+     "the first word starts late after the file's first sound (Decision B48): \"Allergies!\" starts at 2.494 s, the file sounds from 0.02 s, 2.474 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
@@ -22135,6 +28356,49 @@
     "source": "audio/voice/cuts/D2.11.wav",
     "gainDb": 0,
     "seconds": 1.02,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.93
+     },
+     "firstWordAfterSound": 0.052,
+     "movedBy": {
+      "start": {
+       "w": "an",
+       "by": 0.495,
+       "timing": -0.107,
+       "tool": 0.388
+      },
+      "end": {
+       "w": "You're",
+       "by": 0.513,
+       "timing": -0.187,
+       "tool": 0.326
+      }
+     },
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.082,
+       "end": 0.326
+      },
+      {
+       "w": "an",
+       "start": 0.388,
+       "end": 0.428
+      },
+      {
+       "w": "idiot.",
+       "start": 0.53,
+       "end": 0.857
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.11.ogg",
@@ -22184,6 +28448,79 @@
     "source": "audio/voice/cuts/D2.12.wav",
     "gainDb": 0,
     "seconds": 2.54,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.43
+     },
+     "firstWordAfterSound": 0.212,
+     "movedBy": {
+      "start": {
+       "w": "on",
+       "by": 0.513,
+       "timing": 0.253,
+       "tool": 0.766
+      },
+      "end": {
+       "w": "I'll",
+       "by": 0.52,
+       "timing": 1.133,
+       "tool": 1.653
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.242,
+       "end": 0.262
+      },
+      {
+       "w": "got",
+       "start": 0.383,
+       "end": 0.544
+      },
+      {
+       "w": "it",
+       "start": 0.605,
+       "end": 0.665
+      },
+      {
+       "w": "on",
+       "start": 0.766,
+       "end": 0.806
+      },
+      {
+       "w": "tape!",
+       "start": 0.927,
+       "end": 1.25
+      },
+      {
+       "w": "I'll",
+       "start": 1.552,
+       "end": 1.653
+      },
+      {
+       "w": "bring",
+       "start": 1.673,
+       "end": 1.814
+      },
+      {
+       "w": "the",
+       "start": 1.895,
+       "end": 1.976
+      },
+      {
+       "w": "tape!",
+       "start": 2.036,
+       "end": 2.359
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.12.ogg",
@@ -22223,7 +28560,10 @@
       "lufs": -16.8,
       "timing": "public/audio/mp3/voice/D2.12.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.242 s, the file sounds from 0.03 s, 0.212 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.70",
@@ -22233,6 +28573,109 @@
     "source": "audio/voice/cuts/D2.70.wav",
     "gainDb": 0,
     "seconds": 4.885,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 4.78
+     },
+     "firstWordAfterSound": 0.06,
+     "movedBy": {
+      "start": {
+       "w": "horse?",
+       "by": 0.149,
+       "timing": 1.41,
+       "tool": 1.261
+      },
+      "end": {
+       "w": "I",
+       "by": 0.079,
+       "timing": 3.743,
+       "tool": 3.664
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.08,
+       "end": 0.1
+      },
+      {
+       "w": "ever",
+       "start": 0.2,
+       "end": 0.34
+      },
+      {
+       "w": "tell",
+       "start": 0.42,
+       "end": 0.561
+      },
+      {
+       "w": "you",
+       "start": 0.601,
+       "end": 0.681
+      },
+      {
+       "w": "about",
+       "start": 0.741,
+       "end": 0.961
+      },
+      {
+       "w": "my",
+       "start": 1.041,
+       "end": 1.141
+      },
+      {
+       "w": "horse?",
+       "start": 1.261,
+       "end": 1.542
+      },
+      {
+       "w": "Sal's",
+       "start": 2.122,
+       "end": 2.543
+      },
+      {
+       "w": "Pride.",
+       "start": 2.683,
+       "end": 3.123
+      },
+      {
+       "w": "I",
+       "start": 3.644,
+       "end": 3.664
+      },
+      {
+       "w": "owned",
+       "start": 3.764,
+       "end": 3.904
+      },
+      {
+       "w": "a",
+       "start": 3.964,
+       "end": 3.984
+      },
+      {
+       "w": "quarter",
+       "start": 4.064,
+       "end": 4.425
+      },
+      {
+       "w": "of",
+       "start": 4.545,
+       "end": 4.585
+      },
+      {
+       "w": "him.",
+       "start": 4.665,
+       "end": 4.725
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.70.ogg",
@@ -22282,6 +28725,59 @@
     "source": "audio/voice/cuts/D2.71.wav",
     "gainDb": 0,
     "seconds": 2.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.41
+     },
+     "firstWordAfterSound": 0.753,
+     "movedBy": {
+      "start": {
+       "w": "yourself?",
+       "by": 0.073,
+       "timing": 1.8,
+       "tool": 1.727
+      },
+      "end": {
+       "w": "yourself?",
+       "by": 0.351,
+       "timing": 2.56,
+       "tool": 2.209
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.783,
+       "end": 0.863
+      },
+      {
+       "w": "named",
+       "start": 1.024,
+       "end": 1.245
+      },
+      {
+       "w": "him",
+       "start": 1.305,
+       "end": 1.386
+      },
+      {
+       "w": "after",
+       "start": 1.486,
+       "end": 1.667
+      },
+      {
+       "w": "yourself?",
+       "start": 1.727,
+       "end": 2.209
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.71.ogg",
@@ -22321,7 +28817,10 @@
       "lufs": -19.1,
       "timing": "public/audio/mp3/voice/D2.71.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"You\" starts at 0.783 s, the file sounds from 0.03 s, 0.753 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.72",
@@ -22331,6 +28830,84 @@
     "source": "audio/voice/cuts/D2.72.wav",
     "gainDb": 0,
     "seconds": 3.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.62
+     },
+     "firstWordAfterSound": 0.091,
+     "movedBy": {
+      "start": {
+       "w": "practice.",
+       "by": 0.254,
+       "timing": 3.29,
+       "tool": 3.036
+      },
+      "end": {
+       "w": "saw",
+       "by": 0.102,
+       "timing": 1.65,
+       "tool": 1.548
+      }
+     },
+     "words": [
+      {
+       "w": "Fastest",
+       "start": 0.121,
+       "end": 0.603
+      },
+      {
+       "w": "horse",
+       "start": 0.684,
+       "end": 0.885
+      },
+      {
+       "w": "you",
+       "start": 0.925,
+       "end": 1.005
+      },
+      {
+       "w": "ever",
+       "start": 1.066,
+       "end": 1.206
+      },
+      {
+       "w": "saw",
+       "start": 1.307,
+       "end": 1.548
+      },
+      {
+       "w": "in",
+       "start": 2.071,
+       "end": 2.111
+      },
+      {
+       "w": "the",
+       "start": 2.172,
+       "end": 2.232
+      },
+      {
+       "w": "morning,",
+       "start": 2.312,
+       "end": 2.614
+      },
+      {
+       "w": "in",
+       "start": 2.895,
+       "end": 2.936
+      },
+      {
+       "w": "practice.",
+       "start": 3.036,
+       "end": 3.479
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.72.ogg",
@@ -22380,6 +28957,54 @@
     "source": "audio/voice/cuts/D2.73.wav",
     "gainDb": 0,
     "seconds": 1.535,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.44
+     },
+     "firstWordAfterSound": 0.323,
+     "movedBy": {
+      "start": {
+       "w": "And",
+       "by": 0.183,
+       "timing": 0.16,
+       "tool": 0.343
+      },
+      "end": {
+       "w": "And",
+       "by": 0.095,
+       "timing": 0.56,
+       "tool": 0.465
+      }
+     },
+     "words": [
+      {
+       "w": "And",
+       "start": 0.343,
+       "end": 0.465
+      },
+      {
+       "w": "in",
+       "start": 0.646,
+       "end": 0.687
+      },
+      {
+       "w": "the",
+       "start": 0.788,
+       "end": 0.868
+      },
+      {
+       "w": "race?",
+       "start": 0.929,
+       "end": 1.293
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.73.ogg",
@@ -22419,7 +29044,10 @@
       "lufs": -18.2,
       "timing": "public/audio/mp3/voice/D2.73.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"And\" starts at 0.343 s, the file sounds from 0.02 s, 0.323 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.74",
@@ -22429,6 +29057,74 @@
     "source": "audio/voice/cuts/D2.74.wav",
     "gainDb": 0,
     "seconds": 2.93,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.81
+     },
+     "firstWordAfterSound": 0.09,
+     "movedBy": {
+      "start": {
+       "w": "he's",
+       "by": 0.342,
+       "timing": 0.641,
+       "tool": 0.983
+      },
+      "end": {
+       "w": "out",
+       "by": 0.324,
+       "timing": 1.041,
+       "tool": 1.365
+      }
+     },
+     "words": [
+      {
+       "w": "First",
+       "start": 0.12,
+       "end": 0.381
+      },
+      {
+       "w": "race,",
+       "start": 0.482,
+       "end": 0.722
+      },
+      {
+       "w": "he's",
+       "start": 0.983,
+       "end": 1.164
+      },
+      {
+       "w": "out",
+       "start": 1.264,
+       "end": 1.365
+      },
+      {
+       "w": "in",
+       "start": 1.425,
+       "end": 1.465
+      },
+      {
+       "w": "front,",
+       "start": 1.585,
+       "end": 1.826
+      },
+      {
+       "w": "ten",
+       "start": 2.067,
+       "end": 2.268
+      },
+      {
+       "w": "lengths.",
+       "start": 2.388,
+       "end": 2.689
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.74.ogg",
@@ -22478,6 +29174,99 @@
     "source": "audio/voice/cuts/D2.75.wav",
     "gainDb": 0,
     "seconds": 4.27,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 4.15
+     },
+     "firstWordAfterSound": 0,
+     "movedBy": {
+      "start": {
+       "w": "on",
+       "by": 0.408,
+       "timing": 3.581,
+       "tool": 3.989
+      },
+      "end": {
+       "w": "flowers",
+       "by": 0.328,
+       "timing": 3.501,
+       "tool": 3.829
+      }
+     },
+     "words": [
+      {
+       "w": "Then",
+       "start": 0.03,
+       "end": 0.12
+      },
+      {
+       "w": "he",
+       "start": 0.18,
+       "end": 0.241
+      },
+      {
+       "w": "sees",
+       "start": 0.321,
+       "end": 0.521
+      },
+      {
+       "w": "a",
+       "start": 0.621,
+       "end": 0.642
+      },
+      {
+       "w": "lady",
+       "start": 0.742,
+       "end": 1.083
+      },
+      {
+       "w": "in",
+       "start": 1.143,
+       "end": 1.183
+      },
+      {
+       "w": "the",
+       "start": 1.243,
+       "end": 1.323
+      },
+      {
+       "w": "stands.",
+       "start": 1.383,
+       "end": 1.884
+      },
+      {
+       "w": "Big",
+       "start": 2.426,
+       "end": 2.586
+      },
+      {
+       "w": "hat,",
+       "start": 2.706,
+       "end": 2.987
+      },
+      {
+       "w": "flowers",
+       "start": 3.388,
+       "end": 3.829
+      },
+      {
+       "w": "on",
+       "start": 3.989,
+       "end": 4.029
+      },
+      {
+       "w": "it.",
+       "start": 4.11,
+       "end": 4.15
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.75.ogg",
@@ -22527,6 +29316,39 @@
     "source": "audio/voice/cuts/D2.76.wav",
     "gainDb": 0,
     "seconds": 0.97,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0,
+      "to": 0.93
+     },
+     "firstWordAfterSound": 0.222,
+     "movedBy": {
+      "start": {
+       "w": "No.",
+       "by": 0.491,
+       "timing": -0.269,
+       "tool": 0.222
+      },
+      "end": {
+       "w": "No.",
+       "by": 0.046,
+       "timing": 0.531,
+       "tool": 0.485
+      }
+     },
+     "words": [
+      {
+       "w": "No.",
+       "start": 0.222,
+       "end": 0.485
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.76.ogg",
@@ -22566,7 +29388,10 @@
       "lufs": -28,
       "timing": "public/audio/mp3/voice/D2.76.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"No.\" starts at 0.222 s, the file sounds from 0 s, 0.222 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.77",
@@ -22576,6 +29401,69 @@
     "source": "audio/voice/cuts/D2.77.wav",
     "gainDb": 0,
     "seconds": 3.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 3.35
+     },
+     "firstWordAfterSound": 0.04,
+     "movedBy": {
+      "start": {
+       "w": "Eats",
+       "by": 0.587,
+       "timing": 2.041,
+       "tool": 2.628
+      },
+      "end": {
+       "w": "the",
+       "by": 0.548,
+       "timing": 2.441,
+       "tool": 2.989
+      }
+     },
+     "words": [
+      {
+       "w": "He",
+       "start": 0.06,
+       "end": 0.14
+      },
+      {
+       "w": "stops.",
+       "start": 0.261,
+       "end": 0.682
+      },
+      {
+       "w": "Walks",
+       "start": 1.304,
+       "end": 1.565
+      },
+      {
+       "w": "over.",
+       "start": 1.725,
+       "end": 1.905
+      },
+      {
+       "w": "Eats",
+       "start": 2.628,
+       "end": 2.808
+      },
+      {
+       "w": "the",
+       "start": 2.888,
+       "end": 2.989
+      },
+      {
+       "w": "hat.",
+       "start": 3.049,
+       "end": 3.269
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.77.ogg",
@@ -22625,6 +29513,49 @@
     "source": "audio/voice/cuts/D2.78.wav",
     "gainDb": 0,
     "seconds": 1.95,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.83
+     },
+     "firstWordAfterSound": 0.754,
+     "movedBy": {
+      "start": {
+       "w": "whole",
+       "by": 0.534,
+       "timing": 0.471,
+       "tool": 1.005
+      },
+      "end": {
+       "w": "whole",
+       "by": 0.555,
+       "timing": 0.711,
+       "tool": 1.266
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.784,
+       "end": 0.885
+      },
+      {
+       "w": "whole",
+       "start": 1.005,
+       "end": 1.266
+      },
+      {
+       "w": "hat?",
+       "start": 1.367,
+       "end": 1.669
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.78.ogg",
@@ -22664,7 +29595,10 @@
       "lufs": -18.9,
       "timing": "public/audio/mp3/voice/D2.78.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.784 s, the file sounds from 0.03 s, 0.754 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.79",
@@ -22674,6 +29608,134 @@
     "source": "audio/voice/cuts/D2.79.wav",
     "gainDb": 0,
     "seconds": 5.61,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 5.49
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "one.",
+       "by": 0.622,
+       "timing": 2.323,
+       "tool": 2.945
+      },
+      "end": {
+       "w": "had",
+       "by": 0.601,
+       "timing": 1.363,
+       "tool": 1.964
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.08,
+       "end": 0.2
+      },
+      {
+       "w": "whole",
+       "start": 0.381,
+       "end": 0.761
+      },
+      {
+       "w": "hat.",
+       "start": 0.942,
+       "end": 1.242
+      },
+      {
+       "w": "I",
+       "start": 1.763,
+       "end": 1.803
+      },
+      {
+       "w": "had",
+       "start": 1.863,
+       "end": 1.964
+      },
+      {
+       "w": "to",
+       "start": 2.024,
+       "end": 2.084
+      },
+      {
+       "w": "buy",
+       "start": 2.164,
+       "end": 2.344
+      },
+      {
+       "w": "her",
+       "start": 2.384,
+       "end": 2.464
+      },
+      {
+       "w": "a",
+       "start": 2.545,
+       "end": 2.565
+      },
+      {
+       "w": "new",
+       "start": 2.645,
+       "end": 2.805
+      },
+      {
+       "w": "one.",
+       "start": 2.945,
+       "end": 3.005
+      },
+      {
+       "w": "Cost",
+       "start": 3.426,
+       "end": 3.647
+      },
+      {
+       "w": "more",
+       "start": 3.727,
+       "end": 3.867
+      },
+      {
+       "w": "than",
+       "start": 3.907,
+       "end": 4.007
+      },
+      {
+       "w": "that",
+       "start": 4.047,
+       "end": 4.147
+      },
+      {
+       "w": "horse",
+       "start": 4.228,
+       "end": 4.448
+      },
+      {
+       "w": "made",
+       "start": 4.528,
+       "end": 4.728
+      },
+      {
+       "w": "in",
+       "start": 4.768,
+       "end": 4.809
+      },
+      {
+       "w": "his",
+       "start": 4.869,
+       "end": 4.989
+      },
+      {
+       "w": "life.",
+       "start": 5.089,
+       "end": 5.329
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.79.ogg",
@@ -22723,6 +29785,64 @@
     "source": "audio/voice/cuts/D2.80.wav",
     "gainDb": 0,
     "seconds": 1.94,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.83
+     },
+     "firstWordAfterSound": 0.101,
+     "movedBy": {
+      "start": {
+       "w": "on",
+       "by": 0.608,
+       "timing": 0.423,
+       "tool": 1.031
+      },
+      "end": {
+       "w": "fifty",
+       "by": 0.587,
+       "timing": 0.343,
+       "tool": 0.93
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.121,
+       "end": 0.141
+      },
+      {
+       "w": "had",
+       "start": 0.242,
+       "end": 0.364
+      },
+      {
+       "w": "fifty",
+       "start": 0.566,
+       "end": 0.93
+      },
+      {
+       "w": "on",
+       "start": 1.031,
+       "end": 1.071
+      },
+      {
+       "w": "that",
+       "start": 1.152,
+       "end": 1.314
+      },
+      {
+       "w": "horse.",
+       "start": 1.394,
+       "end": 1.677
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.80.ogg",
@@ -22762,7 +29882,10 @@
       "lufs": -20.5,
       "timing": "public/audio/mp3/voice/D2.80.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.121 s, the file sounds from 0.02 s, 0.101 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.81",
@@ -22772,6 +29895,59 @@
     "source": "audio/voice/cuts/D2.81.wav",
     "gainDb": 0,
     "seconds": 1.24,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 5 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.14
+     },
+     "firstWordAfterSound": 0.021,
+     "movedBy": {
+      "start": {
+       "w": "me",
+       "by": 0.948,
+       "timing": -0.237,
+       "tool": 0.711
+      },
+      "end": {
+       "w": "told",
+       "by": 0.967,
+       "timing": -0.317,
+       "tool": 0.65
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.041,
+       "end": 0.122
+      },
+      {
+       "w": "never",
+       "start": 0.203,
+       "end": 0.386
+      },
+      {
+       "w": "told",
+       "start": 0.468,
+       "end": 0.65
+      },
+      {
+       "w": "me",
+       "start": 0.711,
+       "end": 0.772
+      },
+      {
+       "w": "that.",
+       "start": 0.833,
+       "end": 1.098
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.81.ogg",
@@ -22821,6 +29997,54 @@
     "source": "audio/voice/cuts/D2.82.wav",
     "gainDb": 0,
     "seconds": 1.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 4 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.36
+     },
+     "firstWordAfterSound": 0.101,
+     "movedBy": {
+      "start": {
+       "w": "polite.",
+       "by": 0.972,
+       "timing": -0.167,
+       "tool": 0.805
+      },
+      "end": {
+       "w": "being",
+       "by": 0.932,
+       "timing": -0.247,
+       "tool": 0.685
+      }
+     },
+     "words": [
+      {
+       "w": "I",
+       "start": 0.121,
+       "end": 0.141
+      },
+      {
+       "w": "was",
+       "start": 0.222,
+       "end": 0.342
+      },
+      {
+       "w": "being",
+       "start": 0.443,
+       "end": 0.685
+      },
+      {
+       "w": "polite.",
+       "start": 0.805,
+       "end": 1.248
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.82.ogg",
@@ -22860,7 +30084,10 @@
       "lufs": -20.7,
       "timing": "public/audio/mp3/voice/D2.82.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 0.121 s, the file sounds from 0.02 s, 0.101 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.83",
@@ -22870,6 +30097,59 @@
     "source": "audio/voice/cuts/D2.83.wav",
     "gainDb": 0,
     "seconds": 2.74,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.66
+     },
+     "firstWordAfterSound": 1.441,
+     "movedBy": {
+      "start": {
+       "w": "race?",
+       "by": 0.973,
+       "timing": 1.263,
+       "tool": 2.236
+      },
+      "end": {
+       "w": "the",
+       "by": 0.993,
+       "timing": 1.183,
+       "tool": 2.176
+      }
+     },
+     "words": [
+      {
+       "w": "Did",
+       "start": 1.471,
+       "end": 1.592
+      },
+      {
+       "w": "he",
+       "start": 1.632,
+       "end": 1.692
+      },
+      {
+       "w": "finish",
+       "start": 1.773,
+       "end": 2.015
+      },
+      {
+       "w": "the",
+       "start": 2.095,
+       "end": 2.176
+      },
+      {
+       "w": "race?",
+       "start": 2.236,
+       "end": 2.498
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.83.ogg",
@@ -22909,7 +30189,10 @@
       "lufs": -19.4,
       "timing": "public/audio/mp3/voice/D2.83.json"
      }
-    }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Did\" starts at 1.471 s, the file sounds from 0.03 s, 1.441 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "D2.84",
@@ -22919,6 +30202,59 @@
     "source": "audio/voice/cuts/D2.84.wav",
     "gainDb": 0,
     "seconds": 2.51,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.39
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "Everybody",
+       "by": 0.982,
+       "timing": 0.223,
+       "tool": 1.205
+      },
+      "end": {
+       "w": "gone",
+       "by": 0.965,
+       "timing": 1.023,
+       "tool": 1.988
+      }
+     },
+     "words": [
+      {
+       "w": "Eventually.",
+       "start": 0.08,
+       "end": 0.663
+      },
+      {
+       "w": "Everybody",
+       "start": 1.205,
+       "end": 1.586
+      },
+      {
+       "w": "had",
+       "start": 1.626,
+       "end": 1.707
+      },
+      {
+       "w": "gone",
+       "start": 1.767,
+       "end": 1.988
+      },
+      {
+       "w": "home.",
+       "start": 2.048,
+       "end": 2.349
+      }
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.84.ogg",
@@ -22968,6 +30304,19 @@
     "source": "audio/voice/cuts/D2.r01.wav",
     "gainDb": 0,
     "seconds": 1.7,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0,
+      "to": 1.7
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.r01.ogg",
@@ -23017,6 +30366,19 @@
     "source": "audio/voice/cuts/D2.r04.wav",
     "gainDb": 0,
     "seconds": 0.74,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0,
+      "to": 0.74
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/voice/D2.r04.ogg",
