@@ -202,6 +202,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1,
+ "rules": 2,
  "sound": "audio/voice/cuts/D1.81.wav"
 }

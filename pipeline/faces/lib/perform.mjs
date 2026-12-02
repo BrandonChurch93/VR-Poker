@@ -7,7 +7,7 @@ import { picksFor, closuresKeptAfterStepping, encodeCurve, FORMAT_VERSION } from
 import { loudness, relativeLoudness } from "./wav.mjs";
 
 /** The version of these rules. It goes up when the bake writes something else for the same input. */
-export const RULES = 1;
+export const RULES = 2;
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
@@ -234,15 +234,40 @@ export function perform(inp) {
       for (const p of pulses) beat[f] = Math.max(beat[f], (p.level / top) * bump(f, p.frame, 3, 7));
       beat[f] *= edge[f];
     }
-    for (const [name, v] of Object.entries(kind.pulse)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * beat[f]; }
+    // BY THE SHEET (a man whose sheet faces are his own head script's, and a kind that says `bySheet`): the
+    // sheet face is reached WHOLE at the peak of the biggest pulse of a laugh of size 1. A pulse shape the
+    // sheet names takes its height from the sheet and not from `pulse`: the jaw, which no mood may take from
+    // a sheet face (`neverFromAPreset`), is read from the sheet here as the height of a pulse and of nothing
+    // else; the others (the cheeks) are carried by the sheet's own share below, so they stop at the sheet's number.
+    const bySheet = kind.sheet && kind.bySheet && data.ownSheet ? kind.bySheet : null;
+    const rawSheet = bySheet ? data.presets[kind.sheet] || {} : {};
+    for (const [name, v] of Object.entries(kind.pulse)) {
+      const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : 0) : v;
+      if (!top) continue;
+      const c = curve(add, name);
+      // by the sheet, inside the laugh the jaw is the pulse's alone: the loudness of a voiced line would open it a second
+      // time on top (MEASURED on D1.14 before this: 0.639 in a laugh of size 0.75, past the sheet's 0.55)
+      const alone = bySheet && banned.has(name);
+      for (let f = 0; f < frames; f++) c[f] = (alone ? c[f] * (1 - Math.max(worn[f], beat[f])) : c[f]) + size * top * beat[f];
+    }
     for (const [name, v] of Object.entries(kind.hold)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * worn[f]; }
     if (kind.sheet) {
       // a laugh: the sheet face is the peak of the biggest pulse, not the start of every one
-      const sheet = presets[kind.sheet];
-      if (!sheet) throw new Error(`row ${row.id}: the man has no sheet face "${kind.sheet}"`);
+      if (!presets[kind.sheet]) throw new Error(`row ${row.id}: the man has no sheet face "${kind.sheet}"`);
+      // by the sheet, the man's own shape (Sal's cigar) takes the sheet's number too: the lips let go of it as far as the sheet says
+      const sheet = bySheet ? { ...presets[kind.sheet], ...Object.fromEntries(extras.filter((k) => rawSheet[k] !== undefined).map((k) => [k, rawSheet[k]])) } : presets[kind.sheet];
       for (const name of new Set([...Object.keys(sheet), ...Object.keys(neutral)])) {
         const c = curve(add, name), b = curve(base, name);
-        for (let f = 0; f < frames; f++) c[f] += size * (0.45 * worn[f] + 0.55 * beat[f]) * ((sheet[name] || 0) - b[f]);
+        const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? bySheet.holdOfPulseShapes : bySheet.hold;
+        for (let f = 0; f < frames; f++) {
+          const d = (sheet[name] || 0) - b[f];
+          // by the sheet, what the laugh takes AWAY from the face under it (the rest face's frown and shrug) stays away from
+          // the first pulse to the last: a laughing man does not go back to his frown between two pulses
+          // (and a pulse that comes before the laugh is fully worn, the first one, still reaches its whole share)
+          const on = bySheet ? Math.max(worn[f], beat[f]) : worn[f];
+          const share = bySheet && d < 0 ? on : hold * on + (1 - hold) * beat[f];
+          c[f] += size * share * d;
+        }
       }
     }
     for (const p of pulses) { marks.push(["open", Math.max(0, p.frame - 1), Math.min(last, p.frame + 1), p.frame]); accents.push(["beat", p.frame, Math.round((p.level / top) * 100) / 100, 3, 7]); }

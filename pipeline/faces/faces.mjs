@@ -70,7 +70,7 @@ export function makeRow(all, row, { route = "letters", model = null, voice = und
   if (!all.rowMoods || !all.rowMoods.rows[row.id]) throw new Error(`row ${row.id} has no mood in pipeline/faces/row_moods.json; run: npm run faces -- moods`);
   const v = voice === undefined ? voiceOf(all, row) : voice;
   const words = pronounce(row, all.dict, all.own);
-  const made = perform({ row, config: all.config, data: { ...all.data, rowMood: all.rowMoods.rows[row.id], presets: all.presets[row.speaker].presets }, words, voice: v, route, model, wordsSha: row.spoken ? sha16(row.spoken) : null });
+  const made = perform({ row, config: all.config, data: { ...all.data, rowMood: all.rowMoods.rows[row.id], presets: all.presets[row.speaker].presets, ownSheet: all.presets[row.speaker].sha !== null }, words, voice: v, route, model, wordsSha: row.spoken ? sha16(row.spoken) : null });
   if (v && Math.abs(v.wavSeconds - v.seconds) > 0.03) made.record.warnings.push(`the sound read is ${v.wavSeconds.toFixed(3)} s long, the manifest says ${v.seconds} s`);
   made.record.presets = all.presets[row.speaker].from;
   made.record.rules = RULES;
