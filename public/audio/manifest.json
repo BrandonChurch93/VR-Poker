@@ -690,6 +690,35 @@
     }
    ]
   },
+  "lighter.close": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/lighter.close.1",
+     "seconds": 0.14,
+     "loop": null,
+     "peakDb": -1.4,
+     "id": "lighter.close.1",
+     "take": 1
+    },
+    {
+     "file": "sfx/lighter.close.2",
+     "seconds": 0.21,
+     "loop": null,
+     "peakDb": -3.2,
+     "id": "lighter.close.2",
+     "take": 1
+    },
+    {
+     "file": "sfx/lighter.close.3",
+     "seconds": 0.16,
+     "loop": null,
+     "peakDb": -1.3,
+     "id": "lighter.close.3",
+     "take": 1
+    }
+   ]
+  },
   "cigar.light": {
    "kind": "sound",
    "pieces": [
@@ -882,11 +911,6 @@
    "row": "hand",
    "take": 1,
    "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-  },
-  {
-   "row": "lighter.close",
-   "take": 1,
-   "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
   }
  ],
  "listenFirst": [
@@ -4707,6 +4731,189 @@
     }
    },
    {
+    "id": "lighter.close.1",
+    "row": "lighter.close",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 1,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/lighter.close.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": -0.3,
+    "cut": {
+     "start": 0.16,
+     "end": 0.3
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.11
+    },
+    "seconds": 0.14,
+    "held": 1,
+    "loudDb": -21.8,
+    "brightHz": 7505,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lighter.close.1.ogg",
+      "bytes": 3854,
+      "sha256": "cb5b8799b171410e",
+      "seconds": 0.14,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 6720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.140 s on disk against 0.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.0 dB in the source (allowed 3 dB under); read in 2 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lighter.close.1.mp3",
+      "bytes": 4628,
+      "sha256": "cbb6114064aeec8d",
+      "seconds": 0.14,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 6720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.140 s on disk against 0.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.0 dB in the source (allowed 3 dB under); read in 2 parts, the part that lost most is 0.2 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lighter.close.2",
+    "row": "lighter.close",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 2,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/lighter.close.piece2.wav",
+    "machineChecks": "passed",
+    "gainDb": -1.3,
+    "cut": {
+     "start": 0.07,
+     "end": 0.28
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.18
+    },
+    "seconds": 0.21,
+    "held": 1,
+    "loudDb": -20.7,
+    "brightHz": 7883,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lighter.close.2.ogg",
+      "bytes": 4722,
+      "sha256": "6eb6c6583cd5747d",
+      "seconds": 0.21,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.210 s on disk against 0.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.3 dB against -4.5 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lighter.close.2.mp3",
+      "bytes": 6356,
+      "sha256": "cbb5131f88e4e4ab",
+      "seconds": 0.21,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 10080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.210 s on disk against 0.210 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.5 dB in the source (allowed 3 dB under); read in 4 parts, the part that lost most is 0.3 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "lighter.close.3",
+    "row": "lighter.close",
+    "kind": "perf",
+    "group": "fire",
+    "take": 1,
+    "piece": 3,
+    "road": "one event a call (B19)",
+    "eventKind": "one sound",
+    "source": "audio/sfx/source/lighter.close.piece3.wav",
+    "machineChecks": "passed",
+    "gainDb": 0.6,
+    "cut": {
+     "start": 0.06,
+     "end": 0.22
+    },
+    "sounding": {
+     "start": 0.01,
+     "end": 0.13
+    },
+    "seconds": 0.16,
+    "held": 1,
+    "loudDb": -22.7,
+    "brightHz": 7105,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/lighter.close.3.ogg",
+      "bytes": 4558,
+      "sha256": "81488607f50648f8",
+      "seconds": 0.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 7680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.160 s on disk against 0.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.0 dB under its source (allowed 6 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/lighter.close.3.mp3",
+      "bytes": 5204,
+      "sha256": "10632686ff46c1aa",
+      "seconds": 0.16,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 7680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.160 s on disk against 0.160 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.2 dB in the source (allowed 3 dB under); read in 3 parts, the part that lost most is 0.1 dB under its source (allowed 6 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
     "id": "cigar.light",
     "row": "cigar.light",
     "kind": "one",
@@ -5387,11 +5594,6 @@
     "row": "hand",
     "take": 1,
     "why": "the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins"
-   },
-   {
-    "row": "lighter.close",
-    "take": 1,
-    "why": "2 of the 3 pieces the row keeps are bought and passed (one event a call, Decision B19): no row ships with fewer pieces than it keeps, and the game treats the row as a stand-in until then"
    }
   ]
  }
