@@ -690,34 +690,34 @@
    "kind": "perf",
    "group": "cards",
    "take": 1,
-   "source": "audio/sfx/source/cards.toss.take1.wav",
-   "machineChecks": "not passed: its one remake is due",
+   "source": "audio/sfx/source/cards.toss.take1.remake.wav",
+   "machineChecks": "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2",
    "gainDb": 0,
    "piece": 1,
    "cut": {
-    "start": 0.15,
-    "end": 4.73
+    "start": 0.1,
+    "end": 4.62
    },
    "sounding": {
     "start": 0.01,
-    "end": 4.55
+    "end": 4.49
    },
-   "seconds": 4.58,
+   "seconds": 4.52,
    "files": {
     "opus": {
      "file": "public/audio/opus/sfx/cards.toss.1.ogg",
-     "bytes": 66297,
-     "sha256": "d170369bec3432c9",
-     "seconds": 4.58,
+     "bytes": 59620,
+     "sha256": "8381982c41f12c35",
+     "seconds": 4.52,
      "channels": 2,
      "rate": 48000,
-     "peakDb": -15.4
+     "peakDb": -15.1
     },
     "mp3": {
      "file": "public/audio/mp3/sfx/cards.toss.1.mp3",
-     "bytes": 111188,
-     "sha256": "e0282c4775749ab5",
-     "seconds": 4.58,
+     "bytes": 110036,
+     "sha256": "4aaf117c35cb58bc",
+     "seconds": 4.52,
      "channels": 2,
      "rate": 48000,
      "peakDb": -15.3
