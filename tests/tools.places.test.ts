@@ -12,10 +12,11 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error plain JavaScript helper command
 import { RATE, OWN, NO_PLACE, placeOf, placedDbOf, renderMix } from "../tools/lib/mixer.mjs";
 // @ts-expect-error plain JavaScript helper command
-import { mixTake, mixerRoomOf, LIVE_ROOM } from "../tools/mix.mjs";
+import { mixTake, mixerRoomOf, LIVE_ROOM, SOUND_TUNING, bedIdsOf, classOf, gainDbOf, isTape, speakerBand, tapeAboveRadioDbOf } from "../tools/mix.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { PAGE, BOUNDS, mixerAt, tableOf, toneOf } from "../tools/places.mjs";
 import { TUNING as PLAYER_TUNING } from "../src/sound/tuning";
+import { liveLevelOf } from "../src/sound/player";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(join(repo, "config", "showcase.json"), "utf8"));
@@ -157,5 +158,58 @@ describe("a placed row (M40 (b))", () => {
     expect(by.a).toBe(OWN.placedDb);
     expect(by.b).toBeCloseTo(OWN.placedDb + fan.db, 2);
     expect(by.c).toBeUndefined();
+  });
+});
+
+describe("the tape over the radio (B107: the mixer follows the page)", () => {
+  const tapeRow = { tick: 0, id: "tape.donnie", kind: "music", at: [-0.99, 0.98, -0.89], source: "thing:boombox" };
+  const song = { tick: 0, id: "radio.niles_blues", kind: "music", at: [-0.99, 0.98, -0.89], source: "radio" };
+  // One piece for both rows, with its loudness listed before and after a band, so that only the rule differs.
+  const piece = { lufs: -22, lufsAfterBand: -22, peakDb: -3, listed: true, measure: "integrated, gated (BS.1770)" };
+  const live = (row: { id: string; kind: string; source: string }) => liveLevelOf(row as Parameters<typeof liveLevelOf>[0], piece, cfg.mix);
+  it("reads the number from the page's own table and names a tape by the page's own rule", () => {
+    expect(SOUND_TUNING.tapeAboveRadioDb).toBe(PLAYER_TUNING.tapeAboveRadioDb);
+    expect(PLAYER_TUNING.tapeAboveRadioDb).toBeGreaterThan(0);
+    expect(isTape({ id: "tape.donnie", source: null })).toBe(true);
+    expect(isTape({ id: "radio.niles_blues", source: "thing:boombox" })).toBe(true);
+    expect(isTape({ id: "radio.niles_blues", source: "radio" })).toBe(false);
+    expect(isTape({ id: "radio.niles_blues", source: null })).toBe(false);
+    expect(tapeAboveRadioDbOf(tapeRow, "radio")).toBe(PLAYER_TUNING.tapeAboveRadioDb);
+    expect(tapeAboveRadioDbOf(song, "radio")).toBe(0);
+    // tape.hiss is a plain sound on the page (B60): it gets nothing, though its name says tape.
+    expect(tapeAboveRadioDbOf({ id: "tape.hiss", source: null }, "sound")).toBe(0);
+    // What the page itself gives the two rows: the tape stands the page's number over the song. If the page's
+    // rule moves, this line fails and the mixer's must move with it.
+    expect(live(tapeRow).gainDb - live(song).gainDb).toBeCloseTo(tapeAboveRadioDbOf(tapeRow, classOf(tapeRow, bedIdsOf())), 9);
+  });
+  it("plays the tape that much over the radio's level in the mix, and says so in the record; a song and a mix that is not told get nothing", () => {
+    const tone = toneOf();
+    const base = { ticks: tickHz, tickHz, mix: cfg.mix, load: () => tone, listener: () => PAGE.head, reverb: false, listed: () => piece, gainOf: gainDbOf, classOfRow: classOf, speakerBand, referenceDistanceM: REF };
+    const levelOf = (row: { id: string }, extra: Record<string, unknown>) => renderMix({ ...base, events: [row], ...extra }).stats.levels[`music|${row.id}|0`];
+    const tapeTold = levelOf(tapeRow, { aboveDb: tapeAboveRadioDbOf });
+    const tapeNotTold = levelOf(tapeRow, {});
+    const songTold = levelOf(song, { aboveDb: tapeAboveRadioDbOf });
+    expect(tapeTold.gainDb - tapeNotTold.gainDb).toBeCloseTo(PLAYER_TUNING.tapeAboveRadioDb, 2);
+    expect(tapeTold.aboveItsClassDb).toBe(PLAYER_TUNING.tapeAboveRadioDb);
+    expect(tapeNotTold.aboveItsClassDb).toBeUndefined();
+    expect(songTold.aboveItsClassDb).toBeUndefined();
+    // The same answers as the page's own rule gives the two rows.
+    expect(tapeTold.gainDb).toBeCloseTo(live(tapeRow).gainDb, 2);
+    expect(tapeTold.targetLufs).toBeCloseTo(live(tapeRow).targetLufs as number, 9);
+    expect(songTold.gainDb).toBeCloseTo(live(song).gainDb, 2);
+    // And in the samples: the tape's row alone, before the one gain, stands that much higher.
+    const told = renderMix({ ...base, events: [tapeRow], aboveDb: tapeAboveRadioDbOf });
+    const notTold = renderMix({ ...base, events: [tapeRow] });
+    const from = Math.round(0.25 * RATE);
+    const to = Math.round(0.75 * RATE);
+    const both = (m: { left: Float32Array; right: Float32Array; programGain: number }) => (energy(m.left, from, to) + energy(m.right, from, to)) / (m.programGain * m.programGain);
+    expect(db(both(told) / both(notTold))).toBeCloseTo(PLAYER_TUNING.tapeAboveRadioDb, 2);
+  });
+  it("is handed by mixTake, as the take is played as the page plays it, and not by a caller that says no (the radio sampler)", () => {
+    const take = { format: "vr-poker-take", clock: { tickHz }, ticks: tickHz, events: [] };
+    expect(mixTake(take, cfg, { reverb: false }).tape).toMatchObject({ overTheRadio: true, aboveRadioDb: PLAYER_TUNING.tapeAboveRadioDb });
+    expect(mixTake(take, cfg, { reverb: false, tape: false }).tape).toMatchObject({ overTheRadio: false, aboveRadioDb: 0 });
+    const sampler = readFileSync(join(repo, "tools", "radiosampler.mjs"), "utf8");
+    expect(sampler).toContain("mixTake(log, cfg, { tape: false })");
   });
 });

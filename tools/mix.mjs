@@ -300,6 +300,21 @@ export const soundLogOf = (take) => {
  */
 export const speakerBand = (row) => (row.id.startsWith("tape.") ? SOUND_TUNING.tapeBandHz : row.kind === "music" || row.id === "bed.radio_static" ? SOUND_TUNING.radioBandHz : null);
 
+/**
+ * The tape over the radio (the lead's B107; the mixer follows the page, M40). The live player plays music from
+ * a thing (Donnie's tape in the boombox) TUNING.tapeAboveRadioDb over the radio's level: liveLevelOf of
+ * src/sound/player.ts. `isTape` is that file's own rule, word for word; the number is read from the page's own
+ * table (src/sound/tuning.ts, through tsx), never written in tools/. tests/tools.places.test.ts holds this
+ * against liveLevelOf itself.
+ */
+export const isTape = (row) => row.id.startsWith("tape.") || (row.source != null && row.source !== "radio" && String(row.source).startsWith("thing:"));
+/** What a row is played over its class's level, in dB: the tape over the radio, 0 for every other row. */
+export const tapeAboveRadioDbOf = (row, cls) => {
+  if (cls !== "radio" || !isTape(row)) return 0;
+  if (!Number.isFinite(SOUND_TUNING.tapeAboveRadioDb)) throw new Error("The tape's level over the radio is TUNING.tapeAboveRadioDb of src/sound/tuning.ts. It is never a number of tools/.");
+  return SOUND_TUNING.tapeAboveRadioDb;
+};
+
 // The room (the manager's call M36, kit/addenda/010). The game's own room is src/sound/room.ts. Once that file
 // gives `roomEars` the mix takes the room from it: two ears, fed before the place and before the fall with
 // distance, added at 1, with no send. Until then the mixer's older room stands in, one channel for both ears,
@@ -409,7 +424,9 @@ export const mixerGainOf = (row, cfg, { base = root, sounds = null, manifest = r
 };
 
 /** Mixes a take, or a stretch of it. Returns the samples and everything measured. */
-export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true, duck = true } = {}) => {
+export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, ticks = null, reverb = true, duck = true, tape = true } = {}) => {
+  // `tape`: the tape plays over the radio's level, as on the page (B107). The radio sampler hands false: it is
+  // made as it was, with no other gain (the manager's word, as the lead sent it).
   const span = ticks ?? take.ticks - fromTick;
   if (fromTick < 0 || span < 1 || fromTick + span > take.ticks) throw new UsageError(`The take has ${take.ticks} ticks; ticks ${fromTick} to ${fromTick + span} are not all inside it.`);
   const manifest = readManifest(base);
@@ -436,7 +453,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
   // The whole take is mixed and the stretch cut out of it: a sound that began before the stretch is in it, and
   // two stretches of one take have one level (the measures in `stats` are of the whole take). A cut that is
   // not the take's own edge is faded over OWN.endFadeSeconds, so it does not click.
-  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
+  const all = renderMix({ events: soundLogOf(take), ticks: take.ticks, tickHz, mix: cfg.mix, load, listener: listenerOf(take, cfg), bedIds: bedIdsOf(base), reverb, noPlace: "page", aboveDb: tape ? tapeAboveRadioDbOf : () => 0, ...roomArgsOf(cfg.mix), referenceDistanceM, classOfRow: classOf, fallsWithDistance, speakerBand, listed: (row) => listedOf.get(`${row.kind}|${row.id}|${row.take}`) ?? null, gainOf: gainDbOf, duck: duckFor(cfg.mix, bedIdsOf(base), !duck) });
   const perTick = RATE / tickHz;
   const fade = Math.round(OWN.endFadeSeconds * RATE);
   const cut = (x) => {
@@ -446,7 +463,7 @@ export const mixTake = (take, cfg, { sounds = null, base = root, fromTick = 0, t
     if (fromTick + span < take.ticks) for (let i = 0; i < n; i++) y[y.length - 1 - i] *= i / n;
     return y;
   };
-  return { ...all, left: cut(all.left), right: cut(all.right), rule: RULE, turnedBy: TURNED_BY, used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
+  return { ...all, left: cut(all.left), right: cut(all.right), tape: { overTheRadio: tape, aboveRadioDb: tape ? SOUND_TUNING.tapeAboveRadioDb : 0, from: "TUNING.tapeAboveRadioDb of src/sound/tuning.ts, read through tsx; laid on a row of class radio that isTape names (liveLevelOf of src/sound/player.ts)" }, rule: RULE, turnedBy: TURNED_BY, used, missing, list: manifest ? shown(manifest.file) : null, fromTick, ticks: span, seconds: span / tickHz };
 };
 
 const run = async (argv) => {
@@ -479,7 +496,7 @@ const run = async (argv) => {
   };
   writeJson(`${out}.record.json`, await recordOf(import.meta.url, {
     what: "mix", take: { file: shown(file), sha256: sha256(text), preset: take.preset, seed: take.seed, ticks: take.ticks, tickHz: take.clock.tickHz },
-    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
+    fromTick: m.fromTick, ticks: m.ticks, seconds: m.seconds, mix: cfg.mix, own: OWN, tape: m.tape, place: { referenceDistanceM, from: "TUNING.pannerRefDistanceM of src/sound/tuning.ts, read through tsx", falls: "a plain sound falls as 1/distance beyond it; a voice, a bed and the radio keep their level (fallsWithDistance)" }, room: roomOf(cfg.mix), underAVoice: { on: m.stats.duck.on, turnedDb: cfg.mix.voiceOverRestMinDb, turnedFrom: "mix.voiceOverRestMinDb of config/showcase.json", rampSeconds: SOUND_TUNING.duckSeconds, rampFrom: "TUNING.duckSeconds of src/sound/tuning.ts, read through tsx", rows: m.turnedBy, how: "STATED: while a line sounds the plain sounds and their share of the room are turned down by turnedDb, in a straight ramp of the gain down and up; the beds, the radio and the tape's hiss are not turned. Depth and speed are starting numbers (M35). What it sounds like is UNKNOWN." }, levelRule: { by: m.rule, reads: "a row's loudness and a voice's peak are the list's (public/audio/manifest.json) where it has them; else measured on the source, and stats.levels says \"measured, not listed\" for that row" }, speaker: { radioBandHz: SOUND_TUNING.radioBandHz, tapeBandHz: SOUND_TUNING.tapeBandHz, from: "src/sound/tuning.ts, read through tsx", how: "one channel, a highpass at the low number and a lowpass at the high one (the two filters of src/sound/player.ts), then its place and its send to the room" }, reverb: !o["no-reverb"], listener: take.tracks?.head || take.slices?.hands?.[0]?.[1]?.head?.p ? "the take's head, facing -z" : "the seat, facing -z", takeFormat: take.format, startTick: take.startTick ?? 0,
     whole: s.skipped === 0, stats: s, checks, theSongsAfterTheBand: songs, theLinesOverTheRest: byLine === null ? null : { ...byLine, blocks: "The share of 0.4 s blocks with a voice (stats.voiceBlocks) is for knowing and fails nothing." }, list: m.list ?? "none: public/audio/manifest.json is not there or cannot be read", used: m.used, missing: m.missing, played: m.played, skipped: m.skipped, notes: m.notes,
     output: { path: shown(out), bytes: bytes.length, sha256: sha256(bytes), rate: RATE, channels: 2, bits: 16, samples: m.left.length },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",

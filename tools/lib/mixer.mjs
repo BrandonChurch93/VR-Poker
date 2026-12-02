@@ -505,7 +505,9 @@ export const duckOf = ({ spans, depthDb, rampSeconds }) => {
  * The mix. `load(row)` gives one channel of samples at RATE for a row, or null when its file is not there:
  * the row is then logged and skipped. `listener(tick)` is where the player's head is.
  */
-export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf }) => {
+export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [0, 0, 0], bedIds = new Set(), reverb = true, speakerBand = () => null, listed = () => null, gainOf = gainDbOf, roomSendDb = null, room = null, referenceDistanceM = null, classOfRow = classOf, fallsWithDistance = (cls) => cls === "sound", duck = null, noPlace = "middle", placedDb = placedDbOf, aboveDb = () => 0 }) => {
+  // `aboveDb(row, class)` is what a row is played over its class's level, in dB: the tape over the radio (the
+  // lead's B107). The number is the caller's, the page's own; nothing of it is kept here. 0 for every other row.
   // `noPlace` is how a row with no place is played: "middle" or "page" (NO_PLACE, above). `placedDb(at)` is the
   // gain in dB on a placed row, both ears alike (M40 (b)); it is laid on after the room is fed, as the page's
   // head model sits after the room's feed. The split between the ears stays equal power.
@@ -559,7 +561,10 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
     const levelKey = `${r.kind}|${r.id}|${r.take}`;
     const band = speakerBand(r);
     if (!levels.has(levelKey)) {
-      levels.set(levelKey, levelOf(cls, listed(r), () => samples, mix, gainOf, band ? { band, id: r.id } : null));
+      const l = levelOf(cls, listed(r), () => samples, mix, gainOf, band ? { band, id: r.id } : null);
+      const more = aboveDb(r, cls);
+      if (!Number.isFinite(more)) throw new Error("What a row is played over its class's level is a number of decibels (aboveDb).");
+      levels.set(levelKey, more ? { ...l, gainDbExact: l.gainDbExact + more, gain: l.gain * Math.pow(10, more / 20), targetLufs: l.targetLufs === null ? null : l.targetLufs + more, aboveItsClassDb: more } : l);
     }
     const fileGain = levels.get(levelKey).gain;
     const start = v.startTick * perTick;
@@ -812,7 +817,7 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
       voiceBlocks: blocks,
       lines: lineLevels,
       duck: duck ? { on: !duck.off, depthDb: duck.depthDb, rampSeconds: duck.rampSeconds, rowsTurned: turnedRows, lines: lines.length, stretches: ducked.spans.length, secondsDown: Number(secondsDown.toFixed(3)), instants: "a line sounds from the tick of its play row to the end of its decoded file, or to the tick of its stop row: the live player's own instants (src/sound/player.ts)" } : null,
-      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
+      levels: Object.fromEntries([...levels].map(([k, v]) => [k, { class: v.class, fileLufs: num(v.fileLufs), measure: v.measure, ...(v.lufsFrom ? { lufsFrom: v.lufsFrom } : {}), targetLufs: v.targetLufs, gainDb: num(v.gainDbExact), ...(v.aboveItsClassDb ? { aboveItsClassDb: v.aboveItsClassDb } : {}), ...(v.band ? { band: v.band, beforeBandLufs: num(v.beforeBandLufs), afterBandAndGainLufs: num(v.fileLufs + v.gainDbExact) } : {}), ...(v.class === "voice" ? { filePeakDb: num(v.filePeakDb), peakFrom: v.peakFrom, heldByItsPeakDb: num(v.heldDb) } : {}) }])),
     },
     played,
     skipped,
