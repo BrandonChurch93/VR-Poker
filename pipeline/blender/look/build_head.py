@@ -433,6 +433,21 @@ def make(levels):
                 fr = MANCFG["sculpt"]["formsFrame"]
                 blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
                 nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
+            cf = MANCFG["sculpt"].get("carryFloor")
+            if cf and k in cf["shapes"] and len(rs):
+                # between the nose and the lip the sculpt made the skin about a third as tall as the template's (3.4 mm
+                # for 10 mm in the middle column). A point there that the template lifts 8 mm is carried up through that
+                # squeezed band and comes out with 1.5 mm, while the lip's edge under it keeps 6 to 7.5 mm: the lip
+                # passes the skin above it and is seen from its back. In the band a named shape's lift is therefore no
+                # less than a share of the template's own lift (scaled as the teeth are); nothing is taken away.
+                bx = cf["band"]
+                q = P0[rs]
+                m = (SC.smooth(bx["zFrom"] - bx["fadeM"], bx["zFrom"], q[:, 2]) * (1 - SC.smooth(bx["zTo"], bx["zTo"] + bx["fadeM"], q[:, 2]))
+                     * (1 - SC.smooth(bx["halfWidthM"], bx["halfWidthM"] + bx["fadeM"], np.abs(q[:, 0]))) * (1 - SC.smooth(bx["frontUntilY"], bx["frontUntilY"] + bx["fadeM"], q[:, 1])))
+                floor = cf["share"] * d[rs][:, 2] * J[2]
+                more = np.where(d[rs][:, 2] > 0, np.maximum(floor - nd[rs][:, 2], 0.0), 0.0) * m
+                nd[rs, 2] = nd[rs][:, 2] + more
+                REC.setdefault("carry_floor", {})[k] = dict(points_lifted=int((more > 1e-5).sum()), most_mm=round(float(more.max()) * 1000, 2))
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
