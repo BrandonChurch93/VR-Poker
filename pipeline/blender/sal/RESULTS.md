@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 5:23 PM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 5:31 PM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -569,29 +569,29 @@ A step is 4 ticks of the engine's 60 a second. Cards count from 0 in the order d
 
 | Animation in the file | Seats dealt | Card | Step | Seconds | Node | To | Pose |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `sal.action.deal.1` | 4 | 0 | 17 | 1.1333 | `sal_hold_R` | Vince | `deal_to_left` |
+| `sal.action.deal.1` | 4 | 0 | 17 | 1.1333 | `sal_hold_R` | Donnie | `deal_to_left` |
 | `sal.action.deal.1` | 4 | 1 | 24 | 1.6 | `sal_hold_R` | You | `deal_to_player` |
-| `sal.action.deal.1` | 4 | 2 | 31 | 2.0667 | `sal_hold_R` | Donnie | `deal_to_right` |
+| `sal.action.deal.1` | 4 | 2 | 31 | 2.0667 | `sal_hold_R` | Vince | `deal_to_right` |
 | `sal.action.deal.1` | 4 | 3 | 38 | 2.5333 | `sal_hold_R` | Sal | `deal_to_self` |
-| `sal.action.deal.2` | 4 | 0 | 16 | 1.0667 | `sal_hold_R` | Vince | `deal_lay_left` |
+| `sal.action.deal.2` | 4 | 0 | 16 | 1.0667 | `sal_hold_R` | Donnie | `deal_lay_left` |
 | `sal.action.deal.2` | 4 | 1 | 24 | 1.6 | `sal_hold_R` | You | `deal_lay_player` |
-| `sal.action.deal.2` | 4 | 2 | 32 | 2.1333 | `sal_hold_R` | Donnie | `deal_lay_right` |
+| `sal.action.deal.2` | 4 | 2 | 32 | 2.1333 | `sal_hold_R` | Vince | `deal_lay_right` |
 | `sal.action.deal.2` | 4 | 3 | 40 | 2.6667 | `sal_hold_R` | Sal | `deal_lay_self` |
-| `sal.action.deal.3` | 4 | 0 | 13 | 0.8667 | `sal_hold_R` | Vince | `deal_spin_left` |
+| `sal.action.deal.3` | 4 | 0 | 13 | 0.8667 | `sal_hold_R` | Donnie | `deal_spin_left` |
 | `sal.action.deal.3` | 4 | 1 | 18 | 1.2 | `sal_hold_R` | You | `deal_spin_player` |
-| `sal.action.deal.3` | 4 | 2 | 23 | 1.5333 | `sal_hold_R` | Donnie | `deal_spin_right` |
+| `sal.action.deal.3` | 4 | 2 | 23 | 1.5333 | `sal_hold_R` | Vince | `deal_spin_right` |
 | `sal.action.deal.3` | 4 | 3 | 28 | 1.8667 | `sal_hold_R` | Sal | `deal_spin_self` |
-| `sal.action.deal-the-draw.1` | 3 | 0 | 15 | 1.0 | `sal_hold_R` | Vince | `deal_to_left` |
-| `sal.action.deal-the-draw.1` | 3 | 1 | 22 | 1.4667 | `sal_hold_R` | Vince | `deal_to_left` |
+| `sal.action.deal-the-draw.1` | 3 | 0 | 15 | 1.0 | `sal_hold_R` | Donnie | `deal_to_left` |
+| `sal.action.deal-the-draw.1` | 3 | 1 | 22 | 1.4667 | `sal_hold_R` | Donnie | `deal_to_left` |
 | `sal.action.deal-the-draw.1` | 3 | 2 | 30 | 2.0 | `sal_hold_R` | You | `deal_to_player` |
 | `sal.action.deal-the-draw.1` | 3 | 3 | 38 | 2.5333 | `sal_hold_R` | Sal | `deal_to_self` |
 | `sal.action.deal-the-draw.2` | 3 | 0 | 15 | 1.0 | `sal_hold_R` | You | `deal_lay_player` |
-| `sal.action.deal-the-draw.2` | 3 | 1 | 24 | 1.6 | `sal_hold_R` | Donnie | `deal_lay_right` |
-| `sal.action.deal-the-draw.2` | 3 | 2 | 32 | 2.1333 | `sal_hold_R` | Donnie | `deal_lay_right` |
+| `sal.action.deal-the-draw.2` | 3 | 1 | 24 | 1.6 | `sal_hold_R` | Vince | `deal_lay_right` |
+| `sal.action.deal-the-draw.2` | 3 | 2 | 32 | 2.1333 | `sal_hold_R` | Vince | `deal_lay_right` |
 | `sal.action.deal-the-draw.2` | 3 | 3 | 41 | 2.7333 | `sal_hold_R` | Sal | `deal_lay_self` |
-| `sal.action.deal-the-draw.3` | 4 | 0 | 14 | 0.9333 | `sal_hold_R` | Vince | `deal_spin_left` |
+| `sal.action.deal-the-draw.3` | 4 | 0 | 14 | 0.9333 | `sal_hold_R` | Donnie | `deal_spin_left` |
 | `sal.action.deal-the-draw.3` | 4 | 1 | 21 | 1.4 | `sal_hold_R` | You | `deal_spin_player` |
-| `sal.action.deal-the-draw.3` | 4 | 2 | 28 | 1.8667 | `sal_hold_R` | Donnie | `deal_spin_right` |
+| `sal.action.deal-the-draw.3` | 4 | 2 | 28 | 1.8667 | `sal_hold_R` | Vince | `deal_spin_right` |
 | `sal.action.deal-the-draw.3` | 4 | 3 | 35 | 2.3333 | `sal_hold_R` | Sal | `deal_spin_self` |
 | `sal.action.deal-the-draw.3` | 4 | 4 | 40 | 2.6667 | `sal_hold_R` | Sal | `deal_spin_self` |
 

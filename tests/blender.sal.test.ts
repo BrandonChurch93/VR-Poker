@@ -324,6 +324,24 @@ describe("Sal's laugh: the action holds the posture, the shoulders' beat is ONE 
   });
 });
 
+describe("the dealt cards name the seat they go to from Sal's own chair", () => {
+  // src/core/world.ts: "Sal sits at -z, Vince at -x (the player's left), Donnie at +x (the player's right)". Sal faces
+  // the player, so the man on HIS left is Donnie and the man on his right is Vince. The pose's last word says the side.
+  type Leaves = Row & { cardLeaves?: { step: number; to: string; pose: string }[] };
+  it.skipIf(!existsSync(RECORD))("`cardLeaves[].to`: a pose to his left names Donnie, to his right Vince, to the player You, his own Sal", () => {
+    const seat: Record<string, string> = { left: "Donnie", player: "You", right: "Vince", self: "Sal" };
+    const rows = (rowsOf() as Leaves[]).filter((r) => r.cardLeaves);
+    expect(rows.map((r) => r.id).filter((id, i, all) => all.indexOf(id) === i).sort(), "the rows that deal").toEqual(["sal.action.deal", "sal.action.deal-the-draw"]);
+    expect(rows.length, "three deals and three draws").toBe(6);
+    for (const row of rows) {
+      for (const leaf of row.cardLeaves!) {
+        const side = leaf.pose.split("_").pop()!;
+        expect(leaf.to, `${row.id}, step ${leaf.step}, pose ${leaf.pose}`).toBe(seat[side]);
+      }
+    }
+  });
+});
+
 describe("the pat on his head: he sinks under the hand from the first moving step, not toward it", () => {
   // The row's own words: "he sinks under the hand at once". The record states where the head's mount stands at each
   // step against step 0 (mm down, mm forward). Until the sink is held it never stands higher or further back than at

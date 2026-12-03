@@ -1366,7 +1366,10 @@ def run(G):
             rec['handsMeetThePile'] = [{'step': int(i), 'seconds': round(i / S['hz'], 4), 'nodes': hand(n), 'pose': n} for i, n in meets]
         # Decision B97: the step at which each dealt card leaves his hand, the seat it goes to and the node it leaves from
         # the seats carry the engine's names (src/scenes/table/layout.ts SEATS); the cards count from 0 in the order dealt
-        seats = {'left': 'Vince', 'player': 'You', 'right': 'Donnie', 'self': 'Sal'}
+        # FROM SAL'S CHAIR the man on his left is Donnie and the man on his right is Vince (src/core/world.ts: Sal at -z facing
+        # the player, Vince at -x, Donnie at +x; his left hand is at +x). Until Dec 2, 2026, 5:25 PM MT the two names stood the
+        # wrong way round here (found by the scene's owner on the bones: the hand at x +0.099 m where the record said Vince).
+        seats = {'left': 'Donnie', 'player': 'You', 'right': 'Vince', 'self': 'Sal'}
         leaves = [(i, n) for i, n in zip(rec['held'], rec['heldNames']) if n.startswith('deal_') and n.split('_')[-1] in seats]
         if leaves:
             rec['dealsToSeats'] = len({n.split('_')[-1] for _, n in leaves})
