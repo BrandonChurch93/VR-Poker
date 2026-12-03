@@ -1041,14 +1041,22 @@ def chain_w(s, cum, bones, blend, pre=None, pre_until=0.0, pre_blend=0.05, last_
 
 
 def tube(p, joints, stations, n, bones, ref, fillet=0.03, blend=0.03, pre=None, pre_until=0.0, pre_blend=0.05, e=2.0,
-         caps=(True, True), mirror=False, thick=0.0, last_from=None):
+         caps=(True, True), mirror=False, thick=0.0, last_from=None, pad=None):
     """stations: [distance along, half width (along ref), half depth]."""
     frame, cum = path(joints, fillet)
     P, Wt, cen = [], [], []
     for (s, rx, ry) in stations:
         c, t, u, v = frame(s, ref)
         w = chain_w(s, cum, bones, blend, pre, pre_until, pre_blend, last_from)
-        P.append([c + u * rx * sup(2 * math.pi * i / n, e)[0] + v * ry * sup(2 * math.pi * i / n, e)[1] for i in range(n)])
+        ring = []
+        for i in range(n):
+            a = 2 * math.pi * i / n
+            su, sv = sup(a, e)
+            q = c + u * rx * su + v * ry * sv
+            if pad is not None:
+                q = q - v * pad(s, a)
+            ring.append(q)
+        P.append(ring)
         Wt.append([w] * n)
         cen.append(c)
     grid(p, P, Wt, closed=True, centre=cen, caps=caps, mirror=mirror, thick=thick)
@@ -1159,11 +1167,23 @@ def build_arms():
     hem = l1 + l2 - ARM['sleeveEndsBeforeWristM']
     wb = ARM['wristBendFromToM']
     # ---- sleeve: a rounded top set into the shoulder, a hem that turns in
-    st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.04, r0 * 0.72, r0 * 0.72], [-0.02, r0 * 0.94, r0 * 0.94]]
+    cap_cfg = ARM.get('sleeveCapPad')
+    cap_pad = None
+    if cap_cfg:
+        cp_s = [pt[0] for pt in cap_cfg['profile']]
+        cp_v = [pt[1] for pt in cap_cfg['profile']]
+        cp_pow = float(cap_cfg.get('power', 1.2))
+        def cap_pad(s, a, _s=cp_s, _v=cp_v, _p=cp_pow):
+            out = -math.sin(a)
+            if out <= 0.0:
+                return 0.0
+            amp = float(np.interp(s, _s, _v, left=0.0, right=0.0))
+            return amp * (out ** _p)
+    st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.04, r0 * 0.72, r0 * 0.72], [-0.03, r0 * 0.85, r0 * 0.85], [-0.02, r0 * 0.94, r0 * 0.94]]
     st += stations_between(0.0, l1, [r0, r0], [r1, r1], 0.028)
     st += stations_between(l1 + 0.028, hem, [r1 * 0.985] * 2, [r2, r2], 0.028)
     st += [[hem, r2 - 0.004, r2 - 0.004], [hem - 0.035, r2 - 0.006, r2 - 0.006]]
-    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True, last_from=wb)
+    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True, last_from=wb, pad=cap_pad)
     # the seam where the sleeve is set into the shoulder, and the seam down the back of the sleeve
     P, Wt = [], []
     n = nring(24)
@@ -1172,7 +1192,8 @@ def build_arms():
     for i in range(n + 1):
         a = 2 * math.pi * i / n
         d = u * math.cos(a) + v * math.sin(a)
-        P.append([c + d * (r0 + 0.0002) - t * 0.005, c + d * (r0 + 0.0007), c + d * (r0 + 0.0002) + t * 0.005])
+        po = -v * cap_pad(0.012, a) if cap_pad is not None else 0.0
+        P.append([c + d * (r0 + 0.0002) + po - t * 0.005, c + d * (r0 + 0.0007) + po, c + d * (r0 + 0.0002) + po + t * 0.005])
         Wt.append([w] * 3)
     grid(jk, P, Wt, centre=[c] * len(P), mirror=True)
     P, Wt = [], []

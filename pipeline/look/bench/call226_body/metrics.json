@@ -1,0 +1,195 @@
+{
+  "call": "M134 Call 226 (pts 1, 2, 5)",
+  "headMount_scale": 1.55,
+  "full_frame_committed": "pipeline/look/bench/call226_body/v1_rest.film.png",
+  "full_frame_size": [
+    2720,
+    1530
+  ],
+  "deterministic_sha256": {
+    "sal_body_film_glb": "19b14387be22cc29e2dd3e84d95bc7eb94db3d64bcd9f9341afe349ccebb35ff",
+    "record_seated_film_json": "97c8d683423bd2753e322957f970066c3cc5a5ff2ab9aa93df4557821f6963d4"
+  },
+  "reconciliation_pt2": {
+    "summary": "Body silhouette at y=700/760/820 moved 0 px between dc0cc4ae and 57d54b77. Call 217's '0 px delta' was against its own scale=1.18 before-render measured with the clean jacket-edge rule at y=700/760/820, not against Call 213's dc0cc4ae typed numbers (442/533/553).",
+    "what_moved": {
+      "body": "0 px at y=700/760/820 (57d54b77 trunk.profile edits were at z>=1.18, projecting above y=640 and inside the sleeve cap)",
+      "edge_rule_right_side": "Call 213's right-edge scan stopped on bright pink beaded-curtain beads outside Sal's jacket: y=700 x1=1582 (bead at x=1581) vs true jacket edge 1571 (+11 px); y=760 x1=1626 (bead at x=1623-1625) vs true edge 1610 (+16 px); y=810 x1=1632 (bead at x=1634) vs true edge 1627 (+5 px); plus 1 px on left at y=700/760 (1140/1093 vs 1141/1094).",
+      "row_sleeves": "Call 213 measured sleeves at y=810 (true jacket span 1079..1627 = 548 px, reported 553 px); Call 217 measured at y=820 matching V1's row (1084..1628 = 544 px)."
+    }
+  },
+  "corner_mend_pt5": {
+    "target_V1_corner_px": 476,
+    "allowed_5pct_band_px": [
+      452,
+      500
+    ],
+    "measured_corner_px": 473,
+    "vs_V1_pct": -0.63,
+    "deltoid_px_held": 516,
+    "deltoid_delta_px": 0,
+    "sleeves_px_held": 544,
+    "sleeves_delta_px": 0,
+    "bones_unchanged": true,
+    "performances_checked": 143,
+    "identical_moveSha_vs_57d54b77": "143 / 143 (0 re-solves)"
+  },
+  "clearances": {
+    "head_clear_rest": {
+      "shirt_points": 0,
+      "tie_points": 0,
+      "waistcoat_points": 0,
+      "jacket_points": 0,
+      "collarRimToSkin_m": [
+        0.0061,
+        0.0079
+      ]
+    },
+    "table_points_gt_2mm": 0,
+    "layers_points_gt_1mm": 0,
+    "through_regressions_vs_57d54b77": 0,
+    "armsInTrunk_upperSleeve_points": {
+      "before_57d54b77": 64,
+      "after_call226": 62
+    },
+    "armsInTrunk_hand_lowerSleeve_points": 0
+  },
+  "wider_elbow_pose_cost": {
+    "pose_edited": "poses.home (L.elbow / R.elbow) in pipeline/blender/sal/actions.json",
+    "poses_affected": "150 / 218 poses (home + 149 poses inheriting home elbow; 150 on L, 97 on R)",
+    "performances_affected": "117 / 143 performances (112 directly reference home; 117 reference home or a pose inheriting home's elbow)",
+    "solve_cost": "Requires re-solving all 117 affected performances (full rebuild re-solves all 143 performances, ~4.5 min film + ~3 min rough + ~4.5 min determinism check) and re-verifying sleeveOutOfTrunk, sleeveAboveTableM, layers, through, and hand-covers-face clearances across every affected performance.",
+    "untouched_in_call226": true
+  },
+  "proportions": {
+    "V1_seat_2720x1530": {
+      "head_cheeks": {
+        "y": 560,
+        "x0": 1266,
+        "x1": 1465,
+        "px": 199
+      },
+      "head_ears": {
+        "y": 520,
+        "x0": 1256,
+        "x1": 1471,
+        "px": 215
+      },
+      "shoulder_corner": {
+        "y": 700,
+        "x0": 1126,
+        "x1": 1602,
+        "px": 476
+      },
+      "shoulder_deltoid": {
+        "y": 760,
+        "x0": 1102,
+        "x1": 1630,
+        "px": 528
+      },
+      "widest_sleeves": {
+        "y": 820,
+        "x0": 1072,
+        "x1": 1661,
+        "px": 589
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.418,
+        "cheeks_over_deltoid": 0.377,
+        "ears_over_corner": 0.452,
+        "ears_over_deltoid": 0.407
+      }
+    },
+    "Before_57d54b77_2720x1530": {
+      "head_cheeks": {
+        "y": 560,
+        "x0": 1261,
+        "x1": 1455,
+        "px": 194,
+        "vs_V1_pct": -2.51
+      },
+      "head_ears": {
+        "y": 520,
+        "x0": 1250,
+        "x1": 1467,
+        "px": 217,
+        "vs_V1_pct": 0.93
+      },
+      "shoulder_corner": {
+        "y": 700,
+        "x0": 1141,
+        "x1": 1571,
+        "px": 430,
+        "vs_V1_pct": -9.66
+      },
+      "shoulder_deltoid": {
+        "y": 760,
+        "x0": 1094,
+        "x1": 1610,
+        "px": 516,
+        "vs_V1_pct": -2.27
+      },
+      "widest_sleeves": {
+        "y": 820,
+        "x0": 1084,
+        "x1": 1628,
+        "px": 544,
+        "vs_V1_pct": -7.64
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.451,
+        "cheeks_over_deltoid": 0.376,
+        "ears_over_corner": 0.505,
+        "ears_over_deltoid": 0.421
+      }
+    },
+    "After_Call226_corner_2720x1530": {
+      "head_cheeks": {
+        "y": 560,
+        "x0": 1261,
+        "x1": 1455,
+        "px": 194,
+        "vs_V1_pct": -2.51,
+        "vs_57d54b77_px": 0
+      },
+      "head_ears": {
+        "y": 520,
+        "x0": 1250,
+        "x1": 1467,
+        "px": 217,
+        "vs_V1_pct": 0.93,
+        "vs_57d54b77_px": 0
+      },
+      "shoulder_corner": {
+        "y": 700,
+        "x0": 1121,
+        "x1": 1594,
+        "px": 473,
+        "vs_V1_pct": -0.63,
+        "vs_57d54b77_px": 43
+      },
+      "shoulder_deltoid": {
+        "y": 760,
+        "x0": 1094,
+        "x1": 1610,
+        "px": 516,
+        "vs_V1_pct": -2.27,
+        "vs_57d54b77_px": 0
+      },
+      "widest_sleeves": {
+        "y": 820,
+        "x0": 1084,
+        "x1": 1628,
+        "px": 544,
+        "vs_V1_pct": -7.64,
+        "vs_57d54b77_px": 0
+      },
+      "ratios": {
+        "cheeks_over_corner": 0.41,
+        "cheeks_over_deltoid": 0.376,
+        "ears_over_corner": 0.459,
+        "ears_over_deltoid": 0.421
+      }
+    }
+  }
+}

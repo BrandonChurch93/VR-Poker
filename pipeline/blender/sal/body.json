@@ -512,6 +512,22 @@
       0.08,
       0.068
     ],
+    "sleeveCapPad": {
+      "note": "Call 226 (M134 pt 5): squared, padded Italian shoulder corner on the outward (-v) side of the upper sleeve cap only; inward (armhole/trunk) side stays 0, deltoid at s>=0.165 stays 0, and all armature bones stay unchanged so the 143 solves are re-checked and not re-solved.",
+      "power": 1.2,
+      "profile": [
+        [-0.052, 0.0],
+        [-0.04, 0.008],
+        [-0.025, 0.020],
+        [-0.01, 0.031],
+        [0.012, 0.038],
+        [0.045, 0.040],
+        [0.082, 0.039],
+        [0.115, 0.024],
+        [0.145, 0.008],
+        [0.165, 0.0]
+      ]
+    },
     "sleeveEndsBeforeWristM": 0.021,
     "wristBendFromToM": [
       0.0,
