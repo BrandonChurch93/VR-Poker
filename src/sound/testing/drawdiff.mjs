@@ -12,6 +12,7 @@
 // where two cards change places in the log (the marks of the pieces of cards.deal differ).
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { takeTimed } from "./taketimed.mjs";
 
 const here = dirname(new URL(import.meta.url).pathname);
 const ROOT = resolve(here, "../../..");
@@ -95,7 +96,10 @@ export const main = (argv = process.argv) => {
   const read = (p) => JSON.parse(readFileSync(resolve(p), "utf8"));
   const orders = JSON.parse(readFileSync(resolve(ROOT, "src/sound/ranked.json"), "utf8")).orders;
   const d = drawDiff(read(before), read(after), orders);
-  console.log(argv.includes("--json") ? JSON.stringify(d, null, 1) : diffText(d));
+  // How each take's lines were timed (the manager's call M100). This tool makes no take; it reads two.
+  const timed = { before: takeTimed(resolve(before)), after: takeTimed(resolve(after)) };
+  if (argv.includes("--json")) console.log(JSON.stringify({ linesTimed: { before: timed.before.linesTimed, after: timed.after.linesTimed, readFromTheTakes: [timed.before.fromTheTake, timed.after.fromTheTake] }, ...d }, null, 1));
+  else console.log(`BEFORE: ${timed.before.said}\nAFTER: ${timed.after.said}\n${diffText(d)}`);
   return 0;
 };
 

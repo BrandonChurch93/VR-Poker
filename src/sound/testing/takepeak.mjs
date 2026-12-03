@@ -15,6 +15,9 @@
 // Every file is loaded before the render starts. A row whose id the list does not hold is silent and
 // is named. Nobody in the build can hear: the answer is numbers. It goes to out/work/sound/.
 // Make the take first: npm run take -- --preset hand.whole
+// HOW THE TAKE'S LINES WERE TIMED (M100): this tool makes no take, it reads one. Its first line and its
+// record say how that take's lines were timed (taketimed.mjs): a take of npm run take is the page's, the
+// list read; a take of sound:nightguard says it itself.
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -23,6 +26,7 @@ import { launch } from "../../../tools/lib/browser.mjs";
 import { serveDirs } from "../../../tools/lib/frozen.mjs";
 import { levelLufs, truePeakDb } from "../../../tools/lib/mixer.mjs";
 import { takepeakVerdict } from "./peaks.mjs";
+import { takeTimed } from "./taketimed.mjs";
 
 const flag = (name, otherwise) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -41,6 +45,9 @@ if (!existsSync(takeFile)) {
   console.error(`No take at ${takeFile}. Make it first: npm run take -- --preset hand.whole`);
   process.exit(2);
 }
+// The first line: how the take's lines were timed (the manager's call M100). This tool makes no take; it reads one.
+const timed = takeTimed(takeFile);
+console.log(timed.said);
 const started = Date.now();
 const dir = mkdtempSync(join(tmpdir(), "sound-takepeak-"));
 let code = 0;
@@ -83,7 +90,7 @@ try {
     const verdict = takepeakVerdict({ guard, truePeakDb: peak, topSampleDb, takeMaxDb: mix.truePeakMaxDb, pageTruePeakMaxDb: tuning.pageTruePeakMaxDb, hairDb: tuning.pageSampleHairDb });
     const answer = {
       what: "the live player's own graph over a take, rendered offline in the headless browser",
-      take: takeFile, list: join(base, "public/audio/manifest.json"), room, guard,
+      take: takeFile, linesTimed: timed.linesTimed, linesTimedReadFromTheTake: timed.fromTheTake, list: join(base, "public/audio/manifest.json"), room, guard,
       ...a,
       truePeakDb: Number(peak.toFixed(2)), truePeakDbFine: Number(peak.toFixed(4)), lufsFine: loud.lufs === null ? null : Number(loud.lufs.toFixed(4)), truePeakMaxDb: mix.truePeakMaxDb, over: peak > mix.truePeakMaxDb, underBy: Number((mix.truePeakMaxDb - peak).toFixed(2)),
       pageTruePeakMaxDb: tuning.pageTruePeakMaxDb, pageSampleHairDb: tuning.pageSampleHairDb, topSampleDb, samplesOver, verdict,
