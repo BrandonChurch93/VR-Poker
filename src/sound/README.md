@@ -30,9 +30,10 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
-| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (-0.1 dB), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). It prints the true peak beside -1 dB as a number. With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb` |
+| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (-0.1 dB), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). It prints the true peak beside -1 dB as a number. With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb`. With `--stand-up` it calls `player.standUp()` on the take's last tick (`endedAt`), ending the take as the page ends it |
 | `testing/peakplaces.mjs`, `testing/peaks.mjs` | `npm run sound:peakplaces -- --take FILE [--tree DIR] [--parts] [--second] [--rate N]`: every place where the page's true peak stands over `mix.truePeakMaxDb`, with the tick and the rows that sound there; the loudness with the gate and with no gate; `--parts` each part alone |
-| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)) |
+| `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)); `--stand-up`: calls `player.standUp()` on the night's last tick (`endedAt`) so the night ends as the page ends it (records get `.standup` in the name) |
+| `testing/fadesall.mjs` | `node src/sound/testing/fadesall.mjs [--tree DIR] [--label NAME]`: measures all five `ramp()` callers of `player.ts` at 1 ms steps on the real player in Chromium's `OfflineAudioContext` (stopped key, cut line, table's turn under a voice, row setting level and rate + one pass of `street.siren_pass`, master at Sit down; Call 193, M104 point 3) |
 | `testing/listread.ts` | `readTheList()`: THE ONE FUNCTION OF THE BUILD that reads the sound's list in Node as the page reads it before a night in a capture (the manager's M100). `silentLengths()` for a night that reads none. See "How a night's lines are timed" below |
 | `testing/mouthguard.mjs` | `npm run sound:mouthguard`: one line alone at one mouth through the live player: the limiter's gain over A6.34 (M41, proof (ii)), the head turned and leaned (point 6), and the pair of clips of point 7 |
 | `testing/guardtone.mjs` | `npm run sound:guardtone`: what the fixed curve, the limiter and the two together add to a steady tone driven over the threshold (M41, proof (i)) |
@@ -211,6 +212,46 @@ lengths (street off, MEASURED on main 8f7245d7).
 - `tests/livesound.listread.test.ts` holds the function and the two nights of seed 2.
 - MEASURED on seed 2 (Dec 2, 2026, 7:53 PM MT): with the list read, handing the word times to the
   captions or not moves no tick and no sound row (the same bytes of `world.sound.events`).
+
+### Every tool of this folder: what it runs, and how its lines are timed today
+
+Read by the ninth owner on Dec 2, 2026, in each tool's code. "The take's" means: the tool makes no
+take, it reads one, and its first line says how that take's lines were timed (`testing/taketimed.mjs`:
+a take of `npm run sound:nightguard` says it itself; a take of `npm run take` is the page's, the list
+read, STATED).
+
+| tool | what it runs | how its lines are timed today | committed numbers made that way |
+|---|---|---|---|
+| `nightguard.mjs` | makes a night in Node (`startNight`, night.first), or reads a take (`--take`); `--stand-up` ends it via `player.standUp()` on the last tick | the list read by default since c31e50e6; `--silent-lengths` for Node's old night; a take read: the take's; first line also states which ending (`no standUp` or `standUp on tick N`) | every night row in the tables of HAND-OVER.md and of this file before Call 191 was made BEFORE c31e50e6: silent lengths. Each such table has a line at its head. |
+| `dealtable.mjs` | makes a take in Node (`startNight`, a preset) | the list read by default since Dec 2, 2026, 8:20 PM MT; `--silent-lengths` | `DEALT.md` and `dealt/*.json`: made again with the list read (before: silent lengths, tree cb4ce944). The sixth owner's table of the cards in HAND-OVER.md: silent lengths. |
+| `takepeak.mjs` | reads a take, renders it (`--stand-up` calls `player.standUp()` on `endedAt`) | the take's | the rows review.hand seed 27 and hand.whole seed 1987 of this file's table and of the hand-overs: takes of `npm run take`, the list read (STATED) |
+| `peakplaces.mjs` | reads a take, renders it | the take's | the seventh owner's table of places: the review hand a take of `npm run take` (the list read, STATED), the night of seed 2 a take of `sound:nightguard -- --take-only` of that day (silent lengths) |
+| `nightend.mjs` | reads a kept night or a take and renders its last seconds twice: as the tools render it (nobody stands up) and as the page ends it (`player.standUp()` on the last tick, through `standUpAtTick` of `renderTake`) | the take's | the ninth owner's measure of the stand-up in HAND-OVER.md: seed 2 with the street on, a take of `sound:nightguard -- --keep-take` on the side branch (the list read); review.hand seed 27, a take of `npm run take` (the list read, STATED) |
+| `fadeshape.mjs` | makes up a take of two rows (one sound played under a key, then the row that stops that key) and renders it twice, with the stop row and without it: step by step, the first against the second is what the fade did | no line of a man is in it: nothing is timed by the list or by silent lengths | the ninth owner's measure of one stopped key's fade in HAND-OVER.md: `radio.last_kiss_goodnight` stopped after 1 s, 10 s and 60 s, fade 3 ticks |
+| `fadesall.mjs` | renders all five `ramp()` callers of `player.ts` at 1 ms steps on the real player (stopped key unplaced and placed, cut line steady tone and voice `A5.16`, table's turn under a voice down and up, `action: "set"` level and rate + one pass of `street.siren_pass`, master at Sit down first and second) | no night and no line timed by the list or by silent lengths (made-up ticks; `A5.16` plays from its file and is cut at 1.0 s) | the tenth owner's Call 193 before/after table in HAND-OVER.md (tree 3e75656c vs 20a8bdc3) |
+| `drawdiff.mjs` | reads two takes, renders nothing | each take's | the eighth owner's tables of rows that differ: review.hand seed 27 the list read (STATED), the nights silent lengths |
+| `mouthguard.mjs` | one line alone at a mouth, a made-up take of one row | neither: the one line plays its whole file, no night and no take of the game | M41's proofs (ii), points 6 and 7 |
+| `guardtone.mjs` | a steady tone through the guard | neither | M41's proof (i) |
+| `liveplaced.mjs` | one placed sound in a live context | neither | the times of the first placed sound |
+| `offline.ts` | the page of measures: renders the take or the row it is handed | neither by itself | none |
+| `peaks.mjs`, `room-measures.ts` | pure measures of samples | neither | none |
+| `night.ts`, `fake-audio.ts` | made-up nights and a made-up audio for the tests | neither: a line lasts the ticks the test gives it | the tests' own numbers |
+| `listcheck.mjs`, `played.mjs`, `ranked.mjs`, `dealmark.mjs` | read the list, the code or the files; no night | neither | `PLAYED.md`, `ranked.json`, the marks of `tuning.ts` |
+| `listread.ts`, `taketimed.mjs` | the one function that reads the list in Node; the reader of a take's word | they are the rule | none |
+
+Tests that make a night in Node with `startNight` and read no list (silent lengths): `tests/livesound.dealhand.test.ts`
+(hand.whole, seed 2) and `tests/livesound.radiofirst.test.ts` (the first two ticks of a night, and 9,000
+ticks of seed 1987, where it holds only the radio's rows' places). `tests/livesound.listread.test.ts`
+makes both nights of seed 2.
+
+WHAT MOVED IN `DEALT.md` WHEN THE TAKES WERE MADE AGAIN WITH THE LIST READ (MEASURED, Dec 2, 2026):
+no count. hand.whole seed 2: 27 cards, 27 sounds, same piece as the one before 0 by rest and 5 by
+the log, worst mark to rest 4.4 ms, values -3.4 (7), +3.8 (8), +4.4 (12), piece longer than the
+flight 14, tail still running 4, shut-outs 0, no piece left 0: all as before. review.hand seed 27:
+27, 27, 0 and 4, 4.4 ms, -3.4 (8), +3.8 (8), +4.4 (11), 12, 3, 0, 0: all as before. What moved is the
+ticks of the cards and nothing else in a row: hand.whole seed 2: the 20 dealt cards stand on the same
+ticks, the 7 drawn cards 46 ticks later (cards_swapped 5917, 6724, 6862 became 5963, 6770, 6908);
+review.hand seed 27: the 20 dealt cards 8 ticks later, the 7 drawn cards 44 ticks later.
 
 ## The start (addendum 005)
 
@@ -437,6 +478,8 @@ out/work/sound/.
 
 MEASURED, 2 December 2026, the room on, the guard off:
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | take | ticks | highest sample, left / right | samples over -1.0 dB | holds | time over | deepest change |
 |---|---|---|---|---|---|---|
 | night.first seed 2 | 67222 | +2.60 / +1.61 dB | 1040 | 27 | 737 ms | -3.40 dB |
@@ -600,3 +643,17 @@ A piece that plays through a band is levelled by its loudness after that band. T
   6.76 dB apart. The mixer's `mixerGainOf` gives the same gain to each song, the tape and the static,
   within 0.01 dB, once the tape's one meant difference (`TUNING.tapeAboveRadioDb`) is taken off.
 - These are numbers of the list and of arithmetic. Nobody in the build can hear.
+
+## Fades (Call 193, M104 point 3)
+
+`ramp(p, to, seconds, now)` in `player.ts` anchors the parameter at `now` with `p.setValueAtTime(p.value, now)` before `p.linearRampToValueAtTime(to, now + seconds)` (commit `c66436f6`). Before that mend, `cancelAndHoldAtTime(now)` alone added no event when no later event stood on the parameter, so Web Audio drew the ramp from the parameter's LAST earlier event (at the sound's or night's start) to `now + seconds` instead of from `now` to `now + seconds` — dropping a fade almost to its target in the first millisecond.
+
+- `tests/livesound.fadestart.test.ts` holds the anchor (`setValueAtTime` at `now` before `linearRampToValueAtTime` at `now + seconds`) on the fake audio graph across all callers.
+- MEASURED on the real player in Chromium's `OfflineAudioContext` at 1 ms steps (`node src/sound/testing/fadesall.mjs`, tree `3e75656c` before vs `20a8bdc3` after; no night, made-up ticks, no line timed from the list or silent lengths):
+  - Stopped key (50 ms = 3 ticks, steady 1000 Hz tone, 10 s in): unplaced `50/50` steps within 1 dB (max err `0.168 dB`, vs `0/50` and `46.24 dB` before); placed at RADIO (`HRTF`) `45/50` within 1 dB (max err `0.433 dB` on ms 0..44; last 5 ms zero because `source.stop(now + 0.05)` ends the source before the panner's `5.81 ms` HRTF delay clears).
+  - Cut line (`TUNING.lineCutFadeSeconds = 0.06 s`, written by `system.ts` as `cutFade = 4` ticks = `66.667 ms`): steady 1000 Hz tone `67/67` within 1 dB (max err `0.345 dB`, vs `0/67` and `43.93 dB` before); real voice `A5.16` cut at 1.0 s `65/67` within 1 dB (ms 65 `+1.139 dB`, ms 66 `-3.491 dB` from speech envelope variation in the final 1 ms bins).
+  - Table's turn under a voice (`turnTable`, `duckSeconds = 0.08 s` = 80 ms, `-10 dB`): duck down `80/80` within 1 dB (max err `0.0000 dB`, vs `5/80` and `9.82 dB` before); duck up `80/80` within 1 dB (max err `0.0000 dB`, vs `14/80` and `9.40 dB` before).
+  - Row setting level and rate (`action: "set"`, `fadeTicks: 18` = 300 ms, 10 s in): level (`1 -> 0.25`) `300/300` within 1 dB (max err `0.0000 dB`, vs `13/300` and `11.30 dB` before); rate (`1 -> 2`) `300/300` within 1% (max err `8.44 Hz` = `0.778%`, vs `0/300` and `969.36 Hz` before). One real pass of `street.siren_pass` (120 rows, `fadeTicks: 0` on every `set` row): `0.0000 dB` max diff across all 12,000 1-ms steps before vs after.
+  - Master at Sit down (`player.resume()`, `bedFadeSeconds = 0.5 s` = 500 ms): first Sit down at `t = 0` `500/500` within 1 dB (max err `0.168 dB`, unchanged); second Sit down at `t = 5.0 s` after `standUp` at `t = 2.0 s` `500/500` within 1 dB (max err `0.168 dB`, vs `62/500` and `57.39 dB` before).
+- Ending a night as the page ends it: `nightguard.mjs` and `takepeak.mjs` accept `--stand-up`, which calls `player.standUp()` on `endedAt` (`standUpAtTick` of `renderTake`). The first printed line and the JSON record state which ending was used. On `agent/sound-limiter` (seeds 2, 3, 1987, `--page`, THE LIST READ), every guard and limiter count with `--stand-up` is identical to the standard run; only `started` drops by 1–2 rows that fall in the 2-second tail after `endedAt`.
+
