@@ -1,0 +1,115 @@
+{
+  "file": "/home/user/workspace/vr-poker/public/models/table/table.rough.glb",
+  "sizeBytes": 908844,
+  "sizeMb": 0.867,
+  "totalTriangles": 5840,
+  "totalVertices": 3365,
+  "totalDrawCalls": 5,
+  "boundsYUp": {
+    "min": [
+      -0.59929,
+      0.0,
+      -0.5995
+    ],
+    "max": [
+      0.6,
+      0.7528,
+      0.59982
+    ],
+    "diameterXM": 1.19929,
+    "heightYM": 0.7528,
+    "diameterZM": 1.19932
+  },
+  "parts": [
+    {
+      "name": "table.felt",
+      "triangles": 1216,
+      "vertices": 641,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.52,
+          0.7388,
+          -0.52
+        ],
+        "max": [
+          0.52,
+          0.74,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "table.rail",
+      "triangles": 1536,
+      "vertices": 832,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.59929,
+          0.7,
+          -0.5995
+        ],
+        "max": [
+          0.6,
+          0.752,
+          0.59982
+        ]
+      }
+    },
+    {
+      "name": "table.rail.tape",
+      "triangles": 360,
+      "vertices": 240,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.59344,
+          0.70014,
+          -0.20312
+        ],
+        "max": [
+          -0.33808,
+          0.7528,
+          0.47449
+        ]
+      }
+    },
+    {
+      "name": "table.the-line",
+      "triangles": 288,
+      "vertices": 324,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.164,
+          0.74015,
+          -0.164
+        ],
+        "max": [
+          0.164,
+          0.74105,
+          0.164
+        ]
+      }
+    },
+    {
+      "name": "table.table",
+      "triangles": 2440,
+      "vertices": 1328,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.593,
+          0.0,
+          -0.593
+        ],
+        "max": [
+          0.593,
+          0.732,
+          0.593
+        ]
+      }
+    }
+  ]
+}

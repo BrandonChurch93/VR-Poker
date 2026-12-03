@@ -1,0 +1,740 @@
+"""Deterministic Blender 5.x builder for the VR Poker table structure & felt (Pass 1).
+
+Exports `table.film.glb` or `table.rough.glb` with exact dimensions matching
+`src/scenes/table/layout.ts` (diameter 1.2 m, feltY 0.74 m, railTop 0.752 m)
+and repo PBR material conventions so the table receives live L3 lighting cleanly.
+
+Run via:
+  .tools/blender/blender -b --factory-startup --python pipeline/blender/table/build_table.py -- \
+    --set film --out public/models/table/table.film.glb
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+import bpy
+import bmesh
+from mathutils import Vector
+import numpy as np
+
+# Ensure sibling textures.py is importable
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+import textures  # noqa: E402
+
+
+def r2b(tx: float, ty: float, tz: float) -> tuple[float, float, float]:
+    """Convert Three.js Y-up room coordinates (x, y, z) to Blender Z-up (x, -z, y)."""
+    return (tx, -tz, ty)
+
+
+def clear_scene() -> None:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def save_and_pack_image(name: str, arr: np.ndarray, colorspace: str, tmpdir: Path) -> bpy.types.Image:
+    """Create a Blender Image from a float32 numpy array [0..1], save as PNG, and pack.
+
+    Note: Blender stores img.pixels in linear space and applies the sRGB OETF when saving
+    PNGs for images whose colorspace is 'sRGB'. Convert sRGB-authored arrays to linear
+    so the saved PNG matches the exact authored sRGB values.
+    """
+    data = arr.astype(np.float32, copy=False)
+    if colorspace == "sRGB":
+        c = np.clip(data, 0.0, 1.0)
+        data = np.where(c <= 0.04045, c / 12.92, np.power((c + 0.055) / 1.055, 2.4)).astype(np.float32)
+
+    if data.ndim == 2:
+        h, w = data.shape
+        rgba = np.ones((h, w, 4), dtype=np.float32)
+        rgba[:, :, 0] = data
+        rgba[:, :, 1] = data
+        rgba[:, :, 2] = data
+    else:
+        h, w, c = data.shape
+        rgba = np.ones((h, w, 4), dtype=np.float32)
+        rgba[:, :, :c] = data
+
+    img = bpy.data.images.new(name=name, width=w, height=h, alpha=False, float_buffer=False)
+    img.colorspace_settings.name = colorspace
+    img.pixels.foreach_set(rgba.ravel())
+    out_png = tmpdir / f"{name}.png"
+    img.filepath_raw = str(out_png)
+    img.file_format = "PNG"
+    img.save()
+    img.reload()
+    img.colorspace_settings.name = colorspace
+    img.pack()
+    return img
+
+
+def make_pbr_material(
+    name: str,
+    tex: dict[str, np.ndarray],
+    tmpdir: Path,
+    metallic: float = 0.0,
+    specular_ior: float = 0.5,
+    normal_strength: float = 1.0,
+) -> bpy.types.Material:
+    mat = bpy.data.materials.new(name=name)
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Metallic"].default_value = metallic
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = specular_ior
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    # Albedo (sRGB)
+    img_col = save_and_pack_image(f"{name}_albedo", tex["albedo"], "sRGB", tmpdir)
+    n_col = nt.nodes.new("ShaderNodeTexImage")
+    n_col.image = img_col
+    nt.links.new(n_col.outputs["Color"], bsdf.inputs["Base Color"])
+
+    # Roughness (Non-Color)
+    img_rgh = save_and_pack_image(f"{name}_roughness", tex["roughness"], "Non-Color", tmpdir)
+    n_rgh = nt.nodes.new("ShaderNodeTexImage")
+    n_rgh.image = img_rgh
+    nt.links.new(n_rgh.outputs["Color"], bsdf.inputs["Roughness"])
+
+    # Normal (Non-Color)
+    img_nrm = save_and_pack_image(f"{name}_normal", tex["normal"], "Non-Color", tmpdir)
+    n_nrm = nt.nodes.new("ShaderNodeTexImage")
+    n_nrm.image = img_nrm
+    n_map = nt.nodes.new("ShaderNodeNormalMap")
+    n_map.inputs["Strength"].default_value = normal_strength
+    nt.links.new(n_nrm.outputs["Color"], n_map.inputs["Color"])
+    nt.links.new(n_map.outputs["Normal"], bsdf.inputs["Normal"])
+
+    return mat
+
+
+def rail_profile_point(v: float, tcfg: dict) -> tuple[float, float]:
+    """Return (radius_m, y_m) along the padded leather rail cross-section for v in [0, 1].
+
+    v = 0.00 -> inner tuck under felt lip (r = feltRadius - 0.002, y = feltY - 0.004)
+    v = 0.44 -> top bolster crest (r = 0.558, y = railTopYM = 0.752 exactly)
+    v = 0.76 -> outer bolster belly (r = radiusM = 0.600 exactly, y = 0.725)
+    v = 1.00 -> lower outer tuck onto wooden rim (r = 0.578, y = railBottomYM = 0.700)
+    """
+    r_in = float(tcfg["feltRadiusM"])
+    r_out = float(tcfg["radiusM"])
+    y_felt = float(tcfg["feltYM"])
+    y_top = float(tcfg["railTopYM"])
+    y_bot = float(tcfg["railBottomYM"])
+
+    # Control polyline smoothed by Catmull-Rom / cubic interpolation
+    pts = [
+        (r_in - 0.001, y_felt - 0.004),   # 0: tucked slightly below felt edge
+        (r_in + 0.001, y_felt + 0.001),   # 1: inner lip rising from felt
+        (r_in + 0.011, y_top - 0.0025),   # 2: inner shoulder
+        (r_in + 0.028, y_top),            # 3: inner-top crest
+        (r_in + 0.048, y_top),            # 4: outer-top crest (holds exact 0.752)
+        (r_out - 0.014, y_top - 0.004),   # 5: outer upper shoulder
+        (r_out - 0.001, y_top - 0.016),   # 6: upper outer belly
+        (r_out,         y_top - 0.027),   # 7: exact outer 0.600 m belly
+        (r_out - 0.004, y_bot + 0.013),   # 8: lower outer curve
+        (r_out - 0.016, y_bot + 0.003),   # 9: lower tuck curve
+        (r_out - 0.024, y_bot),           # 10: seats onto wooden rim
+    ]
+    n = len(pts) - 1
+    s = max(0.0, min(1.0, v)) * n
+    i = min(int(math.floor(s)), n - 1)
+    t = s - i
+
+    p0 = pts[max(0, i - 1)]
+    p1 = pts[i]
+    p2 = pts[i + 1]
+    p3 = pts[min(n, i + 2)]
+
+    # Catmull-Rom spline with slight tension clamp so crest never overshoots y_top or r_out
+    t2 = t * t
+    t3 = t2 * t
+    r = 0.5 * ((2.0 * p1[0]) + (-p0[0] + p2[0]) * t + (2.0 * p0[0] - 5.0 * p1[0] + 4.0 * p2[0] - p3[0]) * t2 + (-p0[0] + 3.0 * p1[0] - 3.0 * p2[0] + p3[0]) * t3)
+    y = 0.5 * ((2.0 * p1[1]) + (-p0[1] + p2[1]) * t + (2.0 * p0[1] - 5.0 * p1[1] + 4.0 * p2[1] - p3[1]) * t2 + (-p0[1] + 3.0 * p1[1] - 3.0 * p2[1] + p3[1]) * t3)
+
+    r = min(r, r_out)
+    y = min(y, y_top)
+    return (r, y)
+
+
+def build_felt(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
+    tcfg = layout["table"]
+    felt_r = float(tcfg["feltRadiusM"]) + 0.003  # tucks 3 mm under inner rail lip
+    felt_y = float(tcfg["feltYM"])
+    extent = float(tcfg["feltRadiusM"]) + 0.008
+    seg = int(scfg["radialSegments"])
+    rings = int(scfg["feltRings"])
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    center = bm.verts.new(r2b(0.0, felt_y, 0.0))
+    ring_verts: list[list[bmesh.types.BMVert]] = []
+
+    for ri in range(1, rings + 1):
+        frac = ri / rings
+        # Concentric spacing slightly denser near outer tuck & betting line
+        rad = felt_r * (frac ** 0.92)
+        verts = []
+        for si in range(seg):
+            ang = (si / seg) * math.tau
+            tx = rad * math.cos(ang)
+            tz = rad * math.sin(ang)
+            # Subtle edge tuck drop on final outer millimeter under rail
+            ty = felt_y - (0.0012 if ri == rings else 0.0)
+            verts.append(bm.verts.new(r2b(tx, ty, tz)))
+        ring_verts.append(verts)
+
+    # Center fan
+    for si in range(seg):
+        si_next = (si + 1) % seg
+        f = bm.faces.new((center, ring_verts[0][si_next], ring_verts[0][si]))
+        f.smooth = True
+
+    # Concentric quads
+    for ri in range(rings - 1):
+        r0 = ring_verts[ri]
+        r1 = ring_verts[ri + 1]
+        for si in range(seg):
+            si_next = (si + 1) % seg
+            f = bm.faces.new((r0[si], r0[si_next], r1[si_next], r1[si]))
+            f.smooth = True
+
+    # Planar UV matching textures.generate_felt_textures:
+    # u = rx / (2*extent) + 0.5, v = 0.5 - rz / (2*extent)
+    # Since Blender (bx, by, bz) = (rx, -rz, ry), rz = -by -> v = 0.5 + by / (2*extent)
+    for f in bm.faces:
+        for loop in f.loops:
+            co = loop.vert.co
+            u = co.x / (2.0 * extent) + 0.5
+            v = 0.5 + co.y / (2.0 * extent)
+            loop[uv_layer].uv = (u, v)
+
+    mesh = bpy.data.meshes.new("table.felt")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.felt", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_rail(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
+    tcfg = layout["table"]
+    seg = int(scfg["radialSegments"])
+    p_steps = int(scfg["railProfileSteps"])
+    r_out = float(tcfg["radiusM"])
+    y_top = float(tcfg["railTopYM"])
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # Build grid with seam at si = 0 / si = seg so UVs wrap cleanly [0..1]
+    grid: list[list[bmesh.types.BMVert]] = []
+    for si in range(seg):
+        u = si / seg
+        ang = u * math.tau
+        ca, sa = math.cos(ang), math.sin(ang)
+        col = []
+        for pi in range(p_steps + 1):
+            v = pi / p_steps
+            rad, y = rail_profile_point(v, tcfg)
+            # Subtle hand-made stop-motion irregularity (never exceeds railTopYM or radiusM)
+            wave = (
+                math.sin(ang * 5.0 + 0.7) * 0.00035
+                + math.cos(ang * 11.0 - 0.4) * 0.00022
+            ) * math.sin(v * math.pi)
+            # Subtle radial panel-seam indent every 30 deg (12 panels)
+            panel_phase = (u * 12.0) % 1.0
+            dist_seam = min(panel_phase, 1.0 - panel_phase)
+            seam_dip = -0.00065 * math.exp(-((dist_seam / 0.018) ** 2)) * math.sin(v * math.pi)
+
+            rad_f = min(r_out, rad + wave + seam_dip * 0.6)
+            y_f = min(y_top, y + wave * 0.6 + seam_dip)
+            col.append(bm.verts.new(r2b(rad_f * ca, y_f, rad_f * sa)))
+        grid.append(col)
+
+    for si in range(seg):
+        si_next = (si + 1) % seg
+        u0 = si / seg
+        u1 = (si + 1) / seg
+        for pi in range(p_steps):
+            v0 = pi / p_steps
+            v1 = (pi + 1) / p_steps
+            v_a = grid[si][pi]
+            v_b = grid[si_next][pi]
+            v_c = grid[si_next][pi + 1]
+            v_d = grid[si][pi + 1]
+            f = bm.faces.new((v_a, v_d, v_c, v_b))
+            f.smooth = True
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u0, v1)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u1, v0)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.rail")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.rail", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_tape_patches(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
+    """Build crinkled duct-tape repair strips wrapped smoothly over the padded leather rail."""
+    tcfg = layout["table"]
+    y_top = float(tcfg["railTopYM"])
+    r_out = float(tcfg["radiusM"])
+    u_steps = 8 if scfg["radialSegments"] >= 100 else 5
+    v_steps = 16 if scfg["railProfileSteps"] >= 20 else 9
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    for patch in layout["tapePatches"]:
+        center_rad = math.radians(float(patch["centerDeg"]))
+        width_rad = math.radians(float(patch["widthDeg"]))
+        tilt_rad = math.radians(float(patch["tiltDeg"]))
+        v_min = float(patch["vMin"])
+        v_max = float(patch["vMax"])
+        lift = float(patch["liftM"])
+        is_silver = patch["style"] == "silver"
+        uv_v0 = 0.52 if is_silver else 0.02
+        uv_v1 = 0.98 if is_silver else 0.48
+
+        grid: list[list[bmesh.types.BMVert]] = []
+        for ui in range(u_steps + 1):
+            uf = ui / u_steps
+            row = []
+            for vi in range(v_steps + 1):
+                vf = vi / v_steps
+                pv = v_min + (v_max - v_min) * vf
+                # Slight diagonal slant as strip wraps over the bolster
+                ang = center_rad + (uf - 0.5) * width_rad + (vf - 0.5) * tilt_rad * 0.22
+                rad, y = rail_profile_point(pv, tcfg)
+                # Compute outward normal of rail profile by finite difference
+                rad2, y2 = rail_profile_point(min(1.0, pv + 0.015), tcfg)
+                dr, dy = rad2 - rad, y2 - y
+                # Outward profile normal in (r, y) is (-dy, dr)
+                nlen = max(math.hypot(dr, dy), 1e-6)
+                nr, ny = -dy / nlen, dr / nlen
+                # Subtle tape crinkle along strip
+                crinkle = 0.00022 * math.sin(vf * math.pi * 7.0 + uf * 3.0) * math.sin(uf * math.pi)
+                r_f = min(r_out + 0.0018, rad + nr * (lift * 0.65 + crinkle))
+                y_f = min(y_top + 0.0008, y + ny * (lift * 0.65 + crinkle))
+                row.append(bm.verts.new(r2b(r_f * math.cos(ang), y_f, r_f * math.sin(ang))))
+            grid.append(row)
+
+        for ui in range(u_steps):
+            for vi in range(v_steps):
+                va = grid[ui][vi]
+                vb = grid[ui + 1][vi]
+                vc = grid[ui + 1][vi + 1]
+                vd = grid[ui][vi + 1]
+                f = bm.faces.new((va, vd, vc, vb))
+                f.smooth = True
+                u0, u1 = ui / u_steps, (ui + 1) / u_steps
+                vv0 = uv_v0 + (uv_v1 - uv_v0) * (vi / v_steps)
+                vv1 = uv_v0 + (uv_v1 - uv_v0) * ((vi + 1) / v_steps)
+                f.loops[0][uv_layer].uv = (u0, vv0)
+                f.loops[1][uv_layer].uv = (u0, vv1)
+                f.loops[2][uv_layer].uv = (u1, vv1)
+                f.loops[3][uv_layer].uv = (u1, vv0)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.rail.tape")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.rail.tape", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_betting_line(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
+    """Build crisp raised stitched betting-line arcs matching src/scenes/table/draw.ts."""
+    tcfg = layout["table"]
+    lcfg = layout["line"]
+    felt_y = float(tcfg["feltYM"])
+    line_r = float(lcfg["radiusM"])
+    half_ang = math.radians(float(lcfg["halfAngleDeg"]))
+    stitches = int(lcfg["stitchesPerSeat"])
+    width = float(lcfg["widthM"])
+    h_above = float(lcfg["heightAboveFeltM"])  # 0.0009 m (< 0.002 m contract)
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # 4 seats centered at 0, 90, 180, 270 deg in room XZ
+    seat_angles = [0.0, math.pi * 0.5, math.pi, math.pi * 1.5]
+    sub_u = 4 if scfg["radialSegments"] >= 100 else 2
+
+    for center_ang in seat_angles:
+        step = (2.0 * half_ang) / stitches
+        dash_len = step * 0.58
+        for k in range(stitches):
+            a_mid = center_ang - half_ang + step * (k + 0.5)
+            a0 = a_mid - dash_len * 0.5
+            a1 = a_mid + dash_len * 0.5
+
+            # Build a low rounded-top stitched dash strip (3 profile verts across width)
+            rings = []
+            for ui in range(sub_u + 1):
+                uf = ui / sub_u
+                ang = a0 + (a1 - a0) * uf
+                # Taper height slightly at stitch ends so it tucks into felt
+                end_taper = math.sin(uf * math.pi) ** 0.45
+                ca, sa = math.cos(ang), math.sin(ang)
+                r_inner = line_r - width * 0.5
+                r_mid = line_r
+                r_outer = line_r + width * 0.5
+                v_in = bm.verts.new(r2b(r_inner * ca, felt_y + 0.00015, r_inner * sa))
+                v_top = bm.verts.new(r2b(r_mid * ca, felt_y + 0.00015 + h_above * end_taper, r_mid * sa))
+                v_out = bm.verts.new(r2b(r_outer * ca, felt_y + 0.00015, r_outer * sa))
+                rings.append((v_in, v_top, v_out, uf))
+
+            for ui in range(sub_u):
+                a_in, a_top, a_out, u0 = rings[ui]
+                b_in, b_top, b_out, u1 = rings[ui + 1]
+                f1 = bm.faces.new((a_in, b_in, b_top, a_top))
+                f2 = bm.faces.new((a_top, b_top, b_out, a_out))
+                for f, (v0, v1) in ((f1, (0.0, 0.5)), (f2, (0.5, 1.0))):
+                    f.smooth = True
+                    f.loops[0][uv_layer].uv = (u0, v0)
+                    f.loops[1][uv_layer].uv = (u1, v0)
+                    f.loops[2][uv_layer].uv = (u1, v1)
+                    f.loops[3][uv_layer].uv = (u0, v1)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.the-line")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.the-line", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def _add_lathe_part(
+    bm: bmesh.types.BMesh,
+    uv_layer,
+    profile: list[tuple[float, float]],
+    segments: int,
+    u_scale: float = 4.0,
+    v_scale: float = 2.0,
+) -> None:
+    """Add a lathe surface around room Y axis from a list of (radius_m, y_m) points."""
+    # Cumulative arc length for distortion-free V
+    arc = [0.0]
+    for i in range(1, len(profile)):
+        dr = profile[i][0] - profile[i - 1][0]
+        dy = profile[i][1] - profile[i - 1][1]
+        arc.append(arc[-1] + math.hypot(dr, dy))
+
+    grid: list[list[bmesh.types.BMVert]] = []
+    for si in range(segments):
+        ang = (si / segments) * math.tau
+        ca, sa = math.cos(ang), math.sin(ang)
+        col = []
+        for rad, y in profile:
+            col.append(bm.verts.new(r2b(rad * ca, y, rad * sa)))
+        grid.append(col)
+
+    for si in range(segments):
+        si_next = (si + 1) % segments
+        u0 = (si / segments) * u_scale
+        u1 = ((si + 1) / segments) * u_scale
+        for pi in range(len(profile) - 1):
+            v0 = arc[pi] * v_scale
+            v1 = arc[pi + 1] * v_scale
+            f = bm.faces.new((grid[si][pi], grid[si][pi + 1], grid[si_next][pi + 1], grid[si_next][pi]))
+            f.smooth = True
+            f.loops[0][uv_layer].uv = (u0, v0)
+            f.loops[1][uv_layer].uv = (u0, v1)
+            f.loops[2][uv_layer].uv = (u1, v1)
+            f.loops[3][uv_layer].uv = (u1, v0)
+
+
+def _add_splayed_foot(
+    bm: bmesh.types.BMesh,
+    uv_layer,
+    angle_rad: float,
+    foot_r: float,
+    steps: int,
+) -> None:
+    """Add one curved vintage hardwood pedestal foot extending radially from hub to floor (y=0)."""
+    ca, sa = math.cos(angle_rad), math.sin(angle_rad)
+    # Tangent perpendicular to radial direction
+    tx, tz = -sa, ca
+
+    # Profile along foot length from r = 0.085 (hub) to r = foot_r (tip resting at y = 0.0)
+    rings = []
+    for i in range(steps + 1):
+        t = i / steps
+        r = 0.085 + (foot_r - 0.085) * t
+        # Graceful S-curve top and underside clearance arch
+        y_top = 0.175 * ((1.0 - t) ** 1.35) + 0.042 * (1.0 - t * 0.45)
+        y_bot = max(0.0, 0.032 * math.sin(t * math.pi) * (1.0 - t * 0.5))
+        if t > 0.86:
+            y_bot = 0.0  # flat floor contact pad
+        half_w = 0.048 * (1.0 - 0.34 * t)
+
+        # 6-point chamfered rectangular cross-section for beveled hardwood feel
+        cham = min(0.008, half_w * 0.25, (y_top - y_bot) * 0.25)
+        sec = [
+            (-half_w + cham, y_bot),
+            (half_w - cham, y_bot),
+            (half_w, y_bot + cham),
+            (half_w, y_top - cham),
+            (half_w - cham, y_top),
+            (-half_w + cham, y_top),
+            (-half_w, y_top - cham),
+            (-half_w, y_bot + cham),
+        ]
+        ring = []
+        for sx, sy in sec:
+            px = r * ca + sx * tx
+            pz = r * sa + sx * tz
+            ring.append(bm.verts.new(r2b(px, sy, pz)))
+        rings.append((ring, t))
+
+    n_sec = len(rings[0][0])
+    for i in range(steps):
+        r0, t0 = rings[i]
+        r1, t1 = rings[i + 1]
+        for j in range(n_sec):
+            jn = (j + 1) % n_sec
+            f = bm.faces.new((r0[j], r1[j], r1[jn], r0[jn]))
+            f.smooth = False
+            f.loops[0][uv_layer].uv = (t0 * 1.5, j / n_sec)
+            f.loops[1][uv_layer].uv = (t1 * 1.5, j / n_sec)
+            f.loops[2][uv_layer].uv = (t1 * 1.5, (j + 1) / n_sec)
+            f.loops[3][uv_layer].uv = (t0 * 1.5, (j + 1) / n_sec)
+
+    # End cap at foot tip
+    tip_ring = rings[-1][0]
+    f_cap = bm.faces.new(tip_ring)
+    f_cap.smooth = False
+    for idx, loop in enumerate(f_cap.loops):
+        loop[uv_layer].uv = (0.5 + 0.3 * math.cos(idx), 0.5 + 0.3 * math.sin(idx))
+
+
+def build_wood_structure(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
+    """Build wooden rim trim, apron skirt, solid underside deck, turned pedestal & 4 splayed feet."""
+    tcfg = layout["table"]
+    seg = int(scfg["radialSegments"])
+    ped_seg = int(scfg["pedestalSegments"])
+
+    rim_top = float(tcfg["rimTopYM"])
+    rim_r = float(tcfg["rimOuterRadiusM"])
+    rim_bot = float(tcfg["rimBottomYM"])
+    apron_r = float(tcfg["apronRadiusM"])
+    apron_bot = float(tcfg["apronBottomYM"])
+    ped_top = float(tcfg["pedestalTopYM"])
+    foot_r = float(tcfg["pedestalFootRadiusM"])
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # 1. Stepped wooden rim molding + apron skirt + underside deck
+    rim_profile = [
+        (0.510, float(tcfg["feltYM"]) - 0.008),  # inner under-felt backing
+        (0.562, rim_top),                         # under rail seat
+        (rim_r, rim_top - 0.003),                 # outer top rim lip
+        (rim_r + 0.003, rim_top - 0.013),         # upper molding bead
+        (rim_r - 0.004, rim_top - 0.025),         # recessed cove
+        (rim_r - 0.002, rim_bot + 0.010),         # lower molding bead
+        (apron_r + 0.012, rim_bot),               # step in to apron
+        (apron_r, rim_bot - 0.006),               # apron outer wall top
+        (apron_r, apron_bot + 0.005),             # apron outer wall bottom
+        (apron_r - 0.006, apron_bot),             # apron bottom bevel
+        (0.165, apron_bot),                       # solid underside deck to pedestal collar
+        (0.155, ped_top - 0.004),                 # pedestal mounting collar
+    ]
+    _add_lathe_part(bm, uv_layer, rim_profile, seg, u_scale=6.0, v_scale=2.5)
+
+    # 2. Turned vintage bar-table central pedestal column (y = 0.055 .. ped_top)
+    ped_profile = [
+        (0.158, ped_top),
+        (0.158, ped_top - 0.028),
+        (0.132, ped_top - 0.048),
+        (0.104, ped_top - 0.075),
+        (0.118, 0.495),
+        (0.095, 0.455),
+        (0.138, 0.360),   # turned central belly
+        (0.144, 0.315),
+        (0.132, 0.270),
+        (0.102, 0.220),
+        (0.122, 0.190),   # collar above feet hub
+        (0.116, 0.165),
+        (0.116, 0.055),
+        (0.001, 0.055),   # close underside of hub
+    ]
+    _add_lathe_part(bm, uv_layer, ped_profile, ped_seg, u_scale=3.0, v_scale=2.5)
+
+    # 3. Four curved splayed wooden feet at 45, 135, 225, 315 deg (between seats so knees clear!)
+    foot_steps = 10 if ped_seg >= 40 else 6
+    for deg in (45.0, 135.0, 225.0, 315.0):
+        _add_splayed_foot(bm, uv_layer, math.radians(deg), foot_r, foot_steps)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.table")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.table", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def measure_scene(out_path: Path) -> dict:
+    """Measure exact triangle counts, vertex counts, draw calls, bounding box in Three.js Y-up, and size."""
+    total_tris = 0
+    total_verts = 0
+    parts = []
+    min_pt = [1e9, 1e9, 1e9]
+    max_pt = [-1e9, -1e9, -1e9]
+
+    for obj in bpy.context.scene.objects:
+        if obj.type != "MESH":
+            continue
+        mesh = obj.data
+        mesh.calc_loop_triangles()
+        tris = len(mesh.loop_triangles)
+        verts = len(mesh.vertices)
+        mats = max(1, len(mesh.materials))
+        total_tris += tris
+        total_verts += verts
+
+        p_min = [1e9, 1e9, 1e9]
+        p_max = [-1e9, -1e9, -1e9]
+        for v in mesh.vertices:
+            # Blender (bx, by, bz) -> Three.js Y-up (bx, bz, -by)
+            tx, ty, tz = v.co.x, v.co.z, -v.co.y
+            for i, val in enumerate((tx, ty, tz)):
+                p_min[i] = min(p_min[i], val)
+                p_max[i] = max(p_max[i], val)
+                min_pt[i] = min(min_pt[i], val)
+                max_pt[i] = max(max_pt[i], val)
+
+        parts.append({
+            "name": obj.name,
+            "triangles": tris,
+            "vertices": verts,
+            "drawCalls": mats,
+            "boundsYUp": {
+                "min": [round(x, 5) for x in p_min],
+                "max": [round(x, 5) for x in p_max],
+            },
+        })
+
+    size_bytes = out_path.stat().st_size if out_path.exists() else 0
+    return {
+        "file": str(out_path),
+        "sizeBytes": size_bytes,
+        "sizeMb": round(size_bytes / (1024 * 1024), 3),
+        "totalTriangles": total_tris,
+        "totalVertices": total_verts,
+        "totalDrawCalls": sum(p["drawCalls"] for p in parts),
+        "boundsYUp": {
+            "min": [round(x, 5) for x in min_pt],
+            "max": [round(x, 5) for x in max_pt],
+            "diameterXM": round(max_pt[0] - min_pt[0], 5),
+            "heightYM": round(max_pt[1] - min_pt[1], 5),
+            "diameterZM": round(max_pt[2] - min_pt[2], 5),
+        },
+        "parts": parts,
+    }
+
+
+def parse_args() -> argparse.Namespace:
+    argv = sys.argv
+    if "--" in argv:
+        argv = argv[argv.index("--") + 1 :]
+    else:
+        argv = []
+    p = argparse.ArgumentParser(description="Build VR Poker table structure & felt GLB.")
+    p.add_argument("--set", choices=("film", "rough"), required=True)
+    p.add_argument("--out", required=True, help="Output .glb path")
+    p.add_argument("--layout", default=str(SCRIPT_DIR / "table.layout.json"))
+    p.add_argument("--stats", default="", help="Optional path to write JSON stats")
+    return p.parse_args(argv)
+
+
+def main() -> None:
+    args = parse_args()
+    layout = json.loads(Path(args.layout).read_text(encoding="utf-8"))
+    scfg = layout["sets"][args.set]
+    t_res = scfg["tex"]
+
+    clear_scene()
+
+    with tempfile.TemporaryDirectory(prefix="vr_poker_table_tex_") as td:
+        tmpdir = Path(td)
+
+        # Generate deterministic PBR textures
+        felt_tex = textures.generate_felt_textures(int(t_res["felt"]), layout)
+        rail_tex = textures.generate_rail_textures(int(t_res["railW"]), int(t_res["railH"]), layout)
+        tape_tex = textures.generate_tape_textures(int(t_res["tape"]), layout)
+        wood_tex = textures.generate_wood_textures(int(t_res["wood"]), layout)
+        line_tex = textures.generate_line_textures(int(t_res["line"]), layout)
+
+        # Build Principled BSDF materials matching repo L3 PBR conventions
+        m_felt = make_pbr_material("table.felt.mat", felt_tex, tmpdir, metallic=0.0, specular_ior=0.25, normal_strength=0.9)
+        m_rail = make_pbr_material("table.rail.mat", rail_tex, tmpdir, metallic=0.0, specular_ior=0.45, normal_strength=1.0)
+        m_tape = make_pbr_material("table.rail.tape.mat", tape_tex, tmpdir, metallic=0.14, specular_ior=0.55, normal_strength=0.9)
+        m_wood = make_pbr_material("table.table.mat", wood_tex, tmpdir, metallic=0.0, specular_ior=0.40, normal_strength=0.85)
+        m_line = make_pbr_material("table.the-line.mat", line_tex, tmpdir, metallic=0.0, specular_ior=0.20, normal_strength=0.7)
+
+        # Build geometry parts
+        build_felt(layout, scfg, m_felt)
+        build_rail(layout, scfg, m_rail)
+        build_tape_patches(layout, scfg, m_tape)
+        build_betting_line(layout, scfg, m_line)
+        build_wood_structure(layout, scfg, m_wood)
+
+        out_path = Path(args.out).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+
+        bpy.ops.export_scene.gltf(
+            filepath=str(out_path),
+            export_format="GLB",
+            export_yup=True,
+            export_materials="EXPORT",
+            export_normals=True,
+            export_tangents=True,
+            export_texcoords=True,
+            export_image_format="JPEG",
+            export_image_quality=90,
+        )
+
+    stats = measure_scene(out_path)
+    print("TABLE_STATS_JSON=" + json.dumps(stats))
+    if args.stats:
+        sp = Path(args.stats)
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
