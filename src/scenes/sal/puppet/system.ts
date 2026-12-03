@@ -13,7 +13,7 @@ import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
-import { aheadOf, frameOf, fromOf, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
+import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
@@ -132,6 +132,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // look is written: each part of the new look starts from where it is, so a look begun inside the look
     // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
     const from = lookFromNow(world, me, T, ctx.config);
+    // The stand-in's own head, read before the new look is written too (the lead's ruling of Dec 2, 2026,
+    // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
+    // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
+    // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
+    const stand = tidy3(headPointNow(s, T, k));
     // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
     // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
     // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
@@ -141,6 +146,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookFromEyes = [from.eyes[0], from.eyes[1], from.eyes[2]];
     s.lookFromPoint = [from.head[0], from.head[1], from.head[2]];
     s.lookFromShoulders = [from.shoulders[0], from.shoulders[1], from.shoulders[2]];
+    s.lookFromStand = stand;
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
@@ -256,6 +262,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
+    s.lookFromStand = aheadOf(ch, ctx.config);
     s.lookFromShoulders = aheadOf(ch, ctx.config);
     s.lookAt = "You";
     s.lookUntil = ticksOf(1.5, ctx);
