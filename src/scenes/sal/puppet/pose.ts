@@ -595,8 +595,11 @@ function lookAt(s: ManState, t: number, k: number, fr: Frame, sz: Sizes): { head
   const v = s.lookVariant;
   const headU = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
   const eyeU = v === 1 ? steps / 4 : steps >= 1 ? 1 : 0;
-  const headPoint = lerp3(s.lookFromPoint, s.lookPoint, settle(clamp(headU, 0, 1)));
-  const eyePoint = lerp3(s.lookFromPoint, s.lookPoint, clamp(eyeU, 0, 1));
+  // The stand-in starts from its own from-point (`lookFromStand`: where its head aimed when the look began).
+  // `lookFromPoint` is the faces' head, which turns slower; it is read only where a slice has no `lookFromStand`.
+  const from = s.lookFromStand ?? s.lookFromPoint;
+  const headPoint = lerp3(from, s.lookPoint, settle(clamp(headU, 0, 1)));
+  const eyePoint = lerp3(from, s.lookPoint, clamp(eyeU, 0, 1));
   let shoulders = 0;
   if (v === 1) {
     const head: V3 = [fr.seat[0], sz.hipY + sz.trunk + sz.neck, fr.seat[2]];
@@ -611,7 +614,7 @@ export const headPointNow = (s: ManState, tick: number, k: number): V3 => {
   const steps = Math.max(0, (Math.floor(tick / k) * k - s.lookSince) / k);
   const v = s.lookVariant;
   const u = v === 1 ? steps / 4 : v === 2 ? (steps - 3) / 3 : steps / 3;
-  return lerp3(s.lookFromPoint, s.lookPoint, settle(clamp(u, 0, 1)));
+  return lerp3(s.lookFromStand ?? s.lookFromPoint, s.lookPoint, settle(clamp(u, 0, 1)));
 };
 /** His trunk sitting plainly: for places on his own body when no pose is at hand. */
 export const trunkAtRest = (ch: Character, c: ShowcaseConfig = config) => trunkOf(frameOf(ch.name, c), sizesOf(ch, c), 0, 0, 0, 0, 0, 0);
