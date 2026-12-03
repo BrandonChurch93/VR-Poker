@@ -21,13 +21,12 @@
 // so that a line with a voice file lasts its file's length and the night is the page's night, tick for tick.
 // Without it the lines last their silent lengths (the night of the tests). `--at=TICK`: the captions and what
 // lies before them on that one step, in full. About 25 s a night.
-import { readFileSync } from "node:fs";
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
 import { CHARACTERS, MEN } from "../../scenes/sal/puppet/api";
 import { poseOf } from "../../scenes/sal/puppet/pose";
-import { sound } from "../../sound";
+import { readTheList, silentLengths } from "../../sound/testing/listread";
 
 type V = readonly [number, number, number];
 const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -210,24 +209,14 @@ export const wordsOfCovered = (c: Covered): string =>
   `${Object.entries(c.by).sort((a, b) => b[1] - a[1]).map(([key, v]) => `${key} ${pct(v)}`).join(", ") || "nothing before it"}; ` +
   `the box ${c.place.widthM.toFixed(3)} by ${c.place.heightM.toFixed(3)} m at ${f3(c.place.p)}${c.place.atEdge ? " (at the edge of view)" : ""}, the eye at ${f3(c.eye)}`;
 
-/** Reads the sound's list from public/ as the page does in a capture, so that a voiced line lasts its file's length. */
-export const readTheList = async (): Promise<number> => {
-  (globalThis as { fetch?: unknown }).fetch = async (url: string) => {
-    const b = readFileSync(`public/${url}`);
-    return { ok: true, headers: { get: () => "application/json" }, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) };
-  };
-  const list = await sound.prepareList();
-  return list ? Object.keys(list.items).length : 0;
-};
-
 const ranByHand = typeof process !== "undefined" && /captionarm\.ts$/.test(process.argv[1] ?? "");
 if (ranByHand) {
   const args = process.argv.slice(2);
   const seeds = args.filter((a) => /^\d+$/.test(a)).map(Number);
   const at = args.find((a) => a.startsWith("--at="));
   const main = async () => {
-    const items = args.includes("--list") ? await readTheList() : 0;
-    console.log(items ? `the sound's list is read (${items} items): the lines last their voice files' lengths, as on the page` : "no list is read: the lines last their silent lengths, as in the tests");
+    const read = args.includes("--list") ? await readTheList() : silentLengths();
+    console.log(read.said);
     for (const seed of seeds.length ? seeds : [2, 3, 1987]) {
       const n = captionArmNight(seed, at ? Number(at.slice(5)) : null);
       console.log(

@@ -12,36 +12,19 @@
 // The rules are read as tests/room.street.nights.test.ts reads them (the room's, silent lengths); the night is
 // stepped by src/capture/testing/sirens.ts with no siren of its own, so the room asks for each one.
 //
-// HOW THE LIST IS READ HERE. `readTheListAsThePage` below stands in for the page's fetch with a read of
-// `public/<address>` from disk, calls `sound.prepareList()` and then loads the word times as main.ts does.
-// THE ONE FUNCTION FOR THIS WILL LIVE IN `src/sound/testing/` (the lead's ruling of 7:48 PM MT: the list's
-// address and shape are the sound's; the sound engine's ninth owner builds it). When that is on this branch,
-// these few lines go and this file keeps only the call.
+// HOW THE LIST IS READ HERE. Calls `readTheList()` of `src/sound/testing/listread.ts` (the one function for
+// reading the list in Node, M100).
 import { beforeAll, describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
 import { config } from "../src/core/config";
 import { SIREN_LINES, sirenNight, sirenSpanOfTheList, wordsOfSirens, type SirenNight } from "../src/capture/testing/sirens";
-import { wordTimesList } from "../src/capture/wordtimes";
 import { sirenHands } from "../src/scenes/room";
-import { sound } from "../src/sound";
-import { useWordTimes } from "../src/talk/captions";
-import { LINE, MOMENT } from "../src/talk/data";
+import { readTheList, type ListRead } from "../src/sound/testing/listread";
+import { MOMENT } from "../src/talk/data";
 import { TUNING } from "../src/talk/tuning";
 
 const hz = config.clock.tickHz;
 const phases = config.game.phases;
 const LONG = 600_000;
-
-/** Stands in for the page's fetch, then reads the list and the word times as src/main.ts lines 263 to 264 do in a capture. */
-const readTheListAsThePage = async (): Promise<{ items: number; wordRows: number; wordKept: number }> => {
-  (globalThis as { fetch?: unknown }).fetch = async (url: string) => {
-    const b = readFileSync(`public/${url}`);
-    return { ok: true, headers: { get: () => "application/json" }, arrayBuffer: async () => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) };
-  };
-  const list = await sound.prepareList();
-  const words = useWordTimes(wordTimesList(LINE.keys(), (lineId) => sound.lineTiming(lineId)));
-  return { items: list ? Object.keys(list.items).length : 0, wordRows: words.rows, wordKept: words.kept };
-};
 
 /** MEASURED Dec 2, 2026, the list read, the street on. `silentLastTick`: the same night with silent lengths (tests/men.rowswhole.test.ts). */
 const PAGE: Record<number, { lastTick: number; hands: number; chain: string; silentLastTick: number; sirens: { due: number; start: number; hand: number }[] }> = {
@@ -51,7 +34,7 @@ const PAGE: Record<number, { lastTick: number; hands: number; chain: string; sil
 };
 const SEEDS = [2, 3, 1987] as const;
 
-let read = { items: 0, wordRows: 0, wordKept: 0 };
+let read: ListRead | null = null;
 const nights = new Map<number, SirenNight>();
 const nightOf = (seed: number): SirenNight => {
   if (!nights.has(seed)) nights.set(seed, sirenNight(seed, [], sirenSpanOfTheList()));
@@ -63,13 +46,15 @@ const isExchange = (m: string) => /^(D1|E4|E8)\./.test(m) || m === "E5.m03" || M
 
 describe("the page's night (the list read) with the street on, seeds 2, 3 and 1987", () => {
   beforeAll(async () => {
-    read = await readTheListAsThePage();
+    read = await readTheList();
   });
 
   test("the list is read as the page reads it, and the three nights end on the ticks measured", { timeout: LONG }, () => {
-    expect(read.items, "the sound's list has items").toBeGreaterThan(0);
-    expect(read.wordKept, "word times are loaded").toBeGreaterThan(0);
-    console.log(`MEASURED the list read: ${read.items} items; word times on ${read.wordRows} rows, ${read.wordKept} kept`);
+    expect(read, "the sound's list was read").not.toBeNull();
+    const got = read as ListRead;
+    expect(got.items, "the sound's list has items").toBeGreaterThan(0);
+    expect(got.wordKept, "word times are loaded").toBeGreaterThan(0);
+    console.log(`MEASURED ${got.said}`);
     for (const seed of SEEDS) {
       const n = nightOf(seed);
       for (const line of wordsOfSirens(n)) console.log(`MEASURED the list read, the street on: ${line}`);
