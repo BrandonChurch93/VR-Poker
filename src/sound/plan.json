@@ -521,7 +521,7 @@
    "id": "peanut.head",
    "thing": "the man's head",
    "mark": "RULED",
-   "ruling": "B234",
+   "ruling": "B267",
    "units": [
     "sal",
     "vince",
@@ -535,7 +535,7 @@
    "says": "the man's head",
    "holds": "head",
    "why": "the row says \"the man's head\"; the kit's table gives each man his head. The row says \"a bald head\" and not whose, so all three are named (B215); the row hit.head_pat calls Sal's head bald and the row hair.ruffle gives Donnie and Vince hair: whether that makes this row Sal's alone is the lead's to rule. The peanut is the table's",
-   "lead": "all three men (sal 3, vince 4, donnie 4). The row is for a peanut on bare scalp: Sal's until the tonic has grown his hair; Vince's or Donnie's only where the clippers have bared it (kit/13-SHOP.md line 80). What a peanut on hair plays has no row: a hole of the kit; I name it to the manager; the build fills it with nothing."
+   "lead": "all three men (sal 3, vince 4, donnie 4). The row is for a peanut on bare scalp: Sal's until the tonic has grown his hair; Vince's or Donnie's only where the clippers have bared it (kit/13-SHOP.md line 80). On a head with hair (the manager's call M60, the lead's ruling B267): \"On a head with hair a peanut sounds as it does on a jacket: the row peanut.leather, its piece drawn as that row's pieces are drawn, played at the head's place 6 dB under the row's level (a starting number). No row, word or sound is added, and nothing is bought.\" The number is config `mix.peanutOnHairDb`; the sound's part is `peanutOnHead` of src/sound/peanut.ts; the caller is the units' owners'."
   },
   {
    "id": "peanut.leather",

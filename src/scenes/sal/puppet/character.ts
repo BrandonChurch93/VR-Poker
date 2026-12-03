@@ -41,7 +41,8 @@ export interface Flags {
   /** The shapes: the whole puppet, his head (inside the puppet), and the thing in his mouth if he has one. */
   shapes(stage: Stage, shapes: { body: Object3D; head: Object3D; own: Object3D | null }): void;
   /** An action of the action table has begun. A name with no part of its own flags nothing. */
-  action(name: string): void;
+  /** `variant` is the one just picked, so that a folder can flag an action only when its built man does not play that performance himself. */
+  action(name: string, variant: number): void;
   /** He turns to look at the player or at another man. */
   look(at: "player" | "man"): void;
   /** One of his tells is showing. */

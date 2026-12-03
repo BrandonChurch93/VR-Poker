@@ -1,0 +1,75 @@
+# One hit only: the mark of kit/addenda/012 (M56, 3) run over today's cuts
+
+Made Dec 2, 2026, 1:52 PM MT by sound_buyer_five, for the manager's M60, point 11. Not a call: nothing is cut, changed or bought on it. MEASURED: the mark "one hit only" (`marksPeanut` in `tools/lib/audiochecks.mjs`: no second sound after a silence of 0.1 s or more; a sound is a run of 10 ms slices within 25 dB of the cut's loudest slice) on every cut file in `audio/sfx/cuts/` of every row of `sound/sounds.json` whose record says "one sound" (`eventKind` in `pipeline/sound/lib/pieces.mjs`). Whether a cut should be one hit is UNKNOWN: a shell cracks more than once.
+
+rows of sound/sounds.json: 132; "one sound" by eventKind: 79; "several sounds": 53; cut files of the one-sound rows read: 171; with more than one sound: 69
+
+- street.siren_pass.piece1 (one, 12.00 s): 4 sounds: 2.59-2.69 s, 24 dB under | 2.91-2.92 s, 0.22 s after, 25 dB under | 3.10-3.27 s, 0.18 s after, 23 dB under | 3.37-6.55 s, 0.10 s after, the loudest
+- cards.riffle.piece1 (one, 4.00 s): 10 sounds: 0.15-0.74 s, 3 dB under | 1.01-1.07 s, 0.27 s after, 9 dB under | 1.30-1.39 s, 0.23 s after, 2 dB under | 1.58-1.72 s, 0.19 s after, 9 dB under | 1.86-2.00 s, 0.14 s after, 14 dB under | 2.12-2.28 s, 0.12 s after, 3 dB under | 2.42-2.51 s, 0.14 s after, 4 dB under | 2.67-2.93 s, 0.16 s after, 4 dB under | 3.08-3.11 s, 0.15 s after, the loudest | 3.25-3.30 s, 0.14 s after, 3 dB under
+- cards.riffle.piece2 (one, 4.00 s): 9 sounds: 0.27-0.30 s, 17 dB under | 0.66-0.71 s, 0.36 s after, 21 dB under | 0.81-0.87 s, 0.10 s after, 19 dB under | 0.99-1.75 s, 0.12 s after, 15 dB under | 1.86-1.98 s, 0.11 s after, 9 dB under | 2.10-2.45 s, 0.12 s after, the loudest | 2.55-2.91 s, 0.10 s after, 7 dB under | 3.01-3.17 s, 0.10 s after, 14 dB under | 3.42-3.45 s, 0.25 s after, 3 dB under
+- cards.overhand.piece1 (one, 3.00 s): 10 sounds: 0.57-0.65 s, 22 dB under | 0.79-0.80 s, 0.14 s after, 24 dB under | 0.92-0.98 s, 0.12 s after, 20 dB under | 1.10-1.18 s, 0.12 s after, 19 dB under | 1.30-1.34 s, 0.12 s after, 15 dB under | 1.46-1.49 s, 0.12 s after, 10 dB under | 1.63-1.64 s, 0.14 s after, 14 dB under | 1.80-1.83 s, 0.16 s after, the loudest | 2.03-2.05 s, 0.20 s after, 15 dB under | 2.33-2.34 s, 0.28 s after, 21 dB under
+- cards.deal.piece2 (perf, 0.62 s): 2 sounds: 0.03-0.04 s, 24 dB under | 0.40-0.57 s, 0.36 s after, the loudest
+- cards.deal.piece3 (perf, 0.52 s): 2 sounds: 0.02-0.06 s, 19 dB under | 0.21-0.46 s, 0.15 s after, the loudest
+- cards.flip.piece2 (perf, 0.68 s): 2 sounds: 0.11-0.13 s, 20 dB under | 0.26-0.38 s, 0.13 s after, the loudest
+- cards.slide.piece2 (perf, 0.75 s): 2 sounds: 0.04-0.10 s, 11 dB under | 0.50-0.68 s, 0.40 s after, the loudest
+- cards.slide.piece4 (perf, 0.69 s): 2 sounds: 0.03-0.14 s, 23 dB under | 0.53-0.64 s, 0.39 s after, the loudest
+- cards.floor.piece1 (one, 2.00 s): 2 sounds: 0.17-0.71 s, the loudest | 1.30-1.31 s, 0.59 s after, 20 dB under
+- money.push.piece1 (perf, 0.81 s): 2 sounds: 0.43-0.51 s, 14 dB under | 0.61-0.76 s, 0.10 s after, the loudest
+- money.push.piece2 (perf, 0.84 s): 2 sounds: 0.03-0.07 s, 17 dB under | 0.22-0.77 s, 0.15 s after, the loudest
+- money.push.piece3 (perf, 0.82 s): 2 sounds: 0.22-0.23 s, 18 dB under | 0.46-0.76 s, 0.23 s after, the loudest
+- money.push.piece4 (perf, 0.85 s): 2 sounds: 0.04-0.10 s, 24 dB under | 0.28-0.72 s, 0.18 s after, the loudest
+- money.drop.piece1 (perf, 0.61 s): 2 sounds: 0.10-0.17 s, the loudest | 0.46-0.54 s, 0.29 s after, 9 dB under
+- money.drop.piece2 (perf, 1.14 s): 2 sounds: 0.63-0.88 s, the loudest | 1.01-1.05 s, 0.13 s after, 15 dB under
+- money.drop.piece3 (perf, 0.82 s): 2 sounds: 0.03-0.10 s, the loudest | 0.26-0.40 s, 0.16 s after, 11 dB under
+- money.drop.piece4 (perf, 1.23 s): 3 sounds: 0.01-0.11 s, the loudest | 0.21-0.30 s, 0.10 s after, 12 dB under | 0.47-0.63 s, 0.17 s after, 14 dB under
+- money.rake.piece1 (one, 3.00 s): 4 sounds: 0.09-0.54 s, 16 dB under | 0.73-0.74 s, 0.19 s after, 25 dB under | 1.23-1.58 s, 0.49 s after, 10 dB under | 2.26-2.54 s, 0.68 s after, the loudest
+- money.rake.piece2 (one, 3.00 s): 4 sounds: 0.18-0.29 s, 20 dB under | 0.79-0.92 s, 0.50 s after, 22 dB under | 1.44-1.52 s, 0.52 s after, the loudest | 2.15-2.17 s, 0.63 s after, 12 dB under
+- money.roll.piece2 (perf, 0.57 s): 2 sounds: 0.10-0.30 s, the loudest | 0.48-0.50 s, 0.18 s after, 23 dB under
+- money.roll.piece3 (perf, 0.76 s): 2 sounds: 0.02-0.14 s, 7 dB under | 0.25-0.44 s, 0.11 s after, the loudest
+- glass.down_felt.piece1 (perf, 0.45 s): 2 sounds: 0.02-0.11 s, the loudest | 0.23-0.31 s, 0.12 s after, 13 dB under
+- glass.down_wood.piece2 (perf, 0.49 s): 2 sounds: 0.00-0.06 s, 2 dB under | 0.20-0.35 s, 0.14 s after, the loudest
+- pour.short.piece1 (one, 2.00 s): 3 sounds: 0.07-0.14 s, 12 dB under | 0.26-1.51 s, 0.12 s after, the loudest | 1.67-1.78 s, 0.16 s after, 11 dB under
+- pour.stream.piece1 (loop, 7.25 s): 10 sounds: 0.00-1.92 s, 2 dB under | 2.05-2.46 s, 0.13 s after, 6 dB under | 2.56-2.69 s, 0.10 s after, 9 dB under | 2.81-2.96 s, 0.12 s after, 8 dB under | 3.06-3.22 s, 0.10 s after, 9 dB under | 3.32-3.46 s, 0.10 s after, 9 dB under | 3.57-3.71 s, 0.11 s after, 7 dB under | 3.81-3.95 s, 0.10 s after, 8 dB under | 4.05-5.04 s, 0.10 s after, the loudest | 5.14-7.25 s, 0.10 s after, 2 dB under
+- pour.glug.piece1 (perf, 0.87 s): 3 sounds: 0.03-0.42 s, the loudest | 0.55-0.57 s, 0.13 s after, 8 dB under | 0.68-0.69 s, 0.11 s after, 17 dB under
+- pour.glug.piece2 (perf, 0.80 s): 3 sounds: 0.01-0.25 s, the loudest | 0.37-0.46 s, 0.12 s after, 7 dB under | 0.59-0.67 s, 0.13 s after, 21 dB under
+- pour.glug.piece3 (perf, 0.95 s): 3 sounds: 0.04-0.41 s, the loudest | 0.53-0.55 s, 0.12 s after, 6 dB under | 0.74-0.76 s, 0.19 s after, 18 dB under
+- pour.glug.piece4 (perf, 0.81 s): 2 sounds: 0.01-0.35 s, the loudest | 0.63-0.64 s, 0.28 s after, 25 dB under
+- pour.overflow.piece1 (one, 4.00 s): 2 sounds: 0.06-3.16 s, the loudest | 3.41-3.58 s, 0.25 s after, 3 dB under
+- glass.tip.piece1 (one, 4.00 s): 11 sounds: 0.78-0.79 s, 23 dB under | 0.99-1.00 s, 0.20 s after, 24 dB under | 1.19-1.20 s, 0.19 s after, 25 dB under | 1.45-1.48 s, 0.25 s after, 16 dB under | 1.60-1.61 s, 0.12 s after, 25 dB under | 1.79-1.88 s, 0.18 s after, 21 dB under | 1.99-2.00 s, 0.11 s after, 25 dB under | 2.17-2.22 s, 0.17 s after, 22 dB under | 2.32-2.33 s, 0.10 s after, 25 dB under | 2.59-2.67 s, 0.26 s after, 8 dB under | 2.84-3.01 s, 0.17 s after, the loudest
+- glass.tip.piece2 (one, 4.00 s): 6 sounds: 0.69-0.86 s, 20 dB under | 1.15-1.28 s, 0.29 s after, 15 dB under | 1.47-1.64 s, 0.19 s after, 18 dB under | 1.79-1.97 s, 0.15 s after, 17 dB under | 2.08-2.29 s, 0.11 s after, 16 dB under | 2.47-2.70 s, 0.18 s after, the loudest
+- beer.crate.piece1 (one, 3.00 s): 2 sounds: 0.15-0.34 s, 10 dB under | 0.49-2.29 s, 0.15 s after, the loudest
+- beer.crate.piece2 (one, 3.00 s): 4 sounds: 0.18-0.35 s, the loudest | 0.63-0.64 s, 0.28 s after, 25 dB under | 0.74-0.84 s, 0.10 s after, 20 dB under | 1.02-1.67 s, 0.18 s after, 9 dB under
+- bottle.smash.piece1 (one, 3.00 s): 2 sounds: 0.05-0.56 s, the loudest | 0.81-0.85 s, 0.25 s after, 19 dB under
+- bottle.smash.piece2 (one, 3.00 s): 3 sounds: 0.09-0.55 s, the loudest | 0.68-0.73 s, 0.13 s after, 17 dB under | 0.95-0.96 s, 0.22 s after, 19 dB under
+- glass.smash.piece1 (one, 2.48 s): 4 sounds: 0.01-0.57 s, the loudest | 0.82-0.93 s, 0.25 s after, 25 dB under | 1.03-1.05 s, 0.10 s after, 19 dB under | 1.19-1.26 s, 0.14 s after, 17 dB under
+- glass.smash.piece2 (one, 2.48 s): 4 sounds: 0.02-0.34 s, the loudest | 0.47-0.94 s, 0.13 s after, 0 dB under | 1.38-1.42 s, 0.44 s after, 18 dB under | 1.57-1.59 s, 0.15 s after, 21 dB under
+- beer.smash.piece1 (one, 3.00 s): 2 sounds: 0.11-0.51 s, the loudest | 1.39-1.40 s, 0.88 s after, 21 dB under
+- liquid.thrown.piece1 (one, 2.00 s): 3 sounds: 0.15-0.35 s, the loudest | 0.93-0.94 s, 0.58 s after, 23 dB under | 1.07-1.08 s, 0.13 s after, 12 dB under
+- liquid.thrown.piece2 (one, 2.00 s): 3 sounds: 0.26-0.35 s, the loudest | 0.68-0.69 s, 0.33 s after, 23 dB under | 1.12-1.13 s, 0.43 s after, 22 dB under
+- liquid.poured.piece1 (one, 3.00 s): 2 sounds: 0.16-2.09 s, the loudest | 2.20-2.44 s, 0.11 s after, 8 dB under
+- lighter.flame.piece1 (loop, 6.00 s): 3 sounds: 0.44-0.45 s, 25 dB under | 2.82-2.83 s, 2.37 s after, 24 dB under | 3.74-3.83 s, 0.91 s after, the loudest
+- cigar.cut.piece1 (perf, 0.48 s): 2 sounds: 0.12-0.21 s, 6 dB under | 0.33-0.37 s, 0.12 s after, the loudest
+- peanut.crack.piece1 (perf, 0.79 s): 2 sounds: 0.02-0.15 s, the loudest | 0.37-0.60 s, 0.22 s after, 4 dB under
+- peanut.crack.piece2 (perf, 0.83 s): 3 sounds: 0.03-0.11 s, the loudest | 0.27-0.38 s, 0.16 s after, 7 dB under | 0.56-0.65 s, 0.18 s after, 8 dB under
+- peanut.crack.piece3 (perf, 0.76 s): 3 sounds: 0.02-0.15 s, the loudest | 0.27-0.37 s, 0.12 s after, 2 dB under | 0.63-0.64 s, 0.26 s after, 21 dB under
+- peanut.crack.piece4 (perf, 0.84 s): 3 sounds: 0.03-0.26 s, the loudest | 0.43-0.51 s, 0.17 s after, 5 dB under | 0.61-0.62 s, 0.10 s after, 25 dB under
+- peanut.crunch.piece1 (perf, 0.61 s): 2 sounds: 0.04-0.09 s, 7 dB under | 0.23-0.28 s, 0.14 s after, the loudest
+- peanut.crunch.piece2 (perf, 0.74 s): 2 sounds: 0.04-0.18 s, the loudest | 0.54-0.60 s, 0.36 s after, 17 dB under
+- peanut.crunch.piece3 (perf, 0.82 s): 2 sounds: 0.04-0.29 s, the loudest | 0.52-0.59 s, 0.23 s after, 21 dB under
+- peanut.head.piece1 (perf, 0.85 s): 2 sounds: 0.01-0.07 s, 1 dB under | 0.22-0.30 s, 0.15 s after, the loudest
+- peanut.head.piece2 (perf, 0.84 s): 3 sounds: 0.01-0.05 s, 3 dB under | 0.35-0.38 s, 0.30 s after, the loudest | 0.69-0.73 s, 0.31 s after, 6 dB under
+- peanut.head.piece3 (perf, 0.89 s): 3 sounds: 0.01-0.03 s, 7 dB under | 0.35-0.41 s, 0.32 s after, the loudest | 0.63-0.70 s, 0.22 s after, 4 dB under
+- peanut.ashtray.piece1 (perf, 0.67 s): 2 sounds: 0.00-0.04 s, the loudest | 0.34-0.45 s, 0.30 s after, 3 dB under
+- lamp.swing.piece1 (one, 3.00 s): 4 sounds: 0.17-0.44 s, the loudest | 0.73-0.76 s, 0.29 s after, 11 dB under | 1.21-1.22 s, 0.45 s after, 22 dB under | 1.54-1.55 s, 0.32 s after, 21 dB under
+- shop.under.piece1 (one, 2.48 s): 3 sounds: 0.11-0.52 s, 3 dB under | 0.83-1.47 s, 0.31 s after, 4 dB under | 1.82-2.14 s, 0.35 s after, the loudest
+- shop.under.piece2 (one, 2.48 s): 6 sounds: 0.12-0.25 s, 18 dB under | 0.35-0.37 s, 0.10 s after, 23 dB under | 0.86-0.96 s, 0.49 s after, 11 dB under | 1.43-1.47 s, 0.47 s after, 16 dB under | 1.77-1.80 s, 0.30 s after, 20 dB under | 1.96-2.13 s, 0.16 s after, the loudest
+- ball.floor.piece1 (perf, 0.62 s): 2 sounds: 0.04-0.09 s, the loudest | 0.20-0.34 s, 0.11 s after, 16 dB under
+- coins.break.piece1 (one, 3.00 s): 4 sounds: 0.47-0.93 s, 10 dB under | 1.13-1.18 s, 0.20 s after, 19 dB under | 1.34-1.93 s, 0.16 s after, 2 dB under | 2.14-2.44 s, 0.21 s after, the loudest
+- tape.buttons.piece1 (perf, 0.30 s): 2 sounds: 0.02-0.11 s, the loudest | 0.23-0.25 s, 0.12 s after, 23 dB under
+- tape.buttons.piece2 (perf, 0.37 s): 2 sounds: 0.00-0.09 s, the loudest | 0.22-0.27 s, 0.13 s after, 7 dB under
+- tape.hiss.piece1 (loop, 10.00 s): 5 sounds: 2.90-2.92 s, 18 dB under | 3.23-3.24 s, 0.31 s after, 24 dB under | 4.83-4.87 s, 1.59 s after, 12 dB under | 4.98-5.03 s, 0.11 s after, the loudest | 5.36-5.38 s, 0.33 s after, 18 dB under
+- crackers.single.piece3 (perf, 0.52 s): 2 sounds: 0.00-0.09 s, the loudest | 0.20-0.21 s, 0.11 s after, 21 dB under
+- rocket.skitter.piece1 (one, 3.00 s): 3 sounds: 0.23-1.11 s, the loudest | 1.36-1.45 s, 0.25 s after, 23 dB under | 1.58-1.61 s, 0.13 s after, 25 dB under
+- ext.down.piece1 (perf, 0.55 s): 2 sounds: 0.02-0.12 s, 2 dB under | 0.24-0.41 s, 0.12 s after, the loudest
+- ext.down.piece2 (perf, 0.53 s): 2 sounds: 0.02-0.09 s, 0 dB under | 0.30-0.46 s, 0.21 s after, the loudest
+- clip.off.piece1 (one, 1.00 s): 3 sounds: 0.09-0.20 s, the loudest | 0.32-0.37 s, 0.12 s after, 24 dB under | 0.54-0.85 s, 0.17 s after, 14 dB under

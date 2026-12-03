@@ -17,6 +17,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { hearing, twoHearings, readSameWords } from "./lib/words.mjs";
+import { sendsNoWord } from "./lib/scene.mjs";
 
 export const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 export const MODELS = ["small.en", "medium.en"];
@@ -24,6 +25,8 @@ export const TOOL = "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8,
 const dataFile = path.join(root, "audio/records/words-heard.json");
 const listFile = path.join(root, "audio/records/WORDS-HEARD.md");
 // Decision B39: the list lives in config/showcase.json under elevenlabs.checks.sameWords.
+/** A cut whose text was sent with no word in it: a cue, or a line sent as a bracket and the filler (by the cut's own record of the text sent). */
+export const sentNoWord = (c) => sendsNoWord({ kind: c.kind }, c.kind === "line" ? c.text_sent ?? "x" : "");
 export const sameWords = () => readSameWords(JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")));
 const python = () => process.env.SOUND_STT_PYTHON || path.join(root, "out/work/stt/venv/bin/python");
 const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -78,8 +81,11 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
     const row = rowOf(c.id);
     const list = byTake.get(c.take);
     const i = list.indexOf(c);
-    const spoken = c.kind === "line" ? row.spoken ?? row.text ?? "" : "";
-    const asksWordless = c.kind !== "line" || Boolean(row.sound_lead || row.sound_mid || row.tag);
+    // kit/addenda/013, section 3.5 (M65): a cut whose text was sent with no word has no word of its own. Laugh
+    // syllables pass and nothing heard passes; a word of the direction or of the row before fails it by both hearings.
+    const noWord = sentNoWord(c);
+    const spoken = !noWord ? row.spoken ?? row.text ?? "" : "";
+    const asksWordless = noWord || Boolean(row.sound_lead || row.sound_mid || row.tag);
     return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", direction: row.tag ?? "", same, syllables: wordless.syllables });
   };
   const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
@@ -97,7 +103,7 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
     if (v.pass && (breathOf(a).length || breathOf(b).length)) v = { ...v, listenFirst: true, tail: true, verdict: `passed: "${[...new Set([...breathOf(a), ...breathOf(b)])].join('", "')}" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first` };
     // kit/addenda/009, section 6 (M27): a line cut at the silence between two sayings of its words ships named among those to listen to first.
     if (c.halves && v.pass) v = { ...v, listenFirst: true, verdict: `passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the ${c.halves.kept} stretch kept (kit/addenda/009, M27); named among those to listen to first` };
-    const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: c.kind === "line" ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
+    const row = { id: c.id, piece: c.of ?? c.piece, take: c.take, kind: c.kind, alone, spoken: !sentNoWord(c) ? rowOf(c.id).spoken ?? "" : "(no words: a cue or a wordless sound)", cut: c.scene, sha256: shaOf(fileOf(c)).slice(0, 16), first: { model: MODELS[0], heard: first.get(fileOf(c)).text, ...a }, second: b ? { model: MODELS[1], heard: second.get(fileOf(c)).text, ...b } : null, ...v, when: mtNow() };
     // The verdict of a file that has not changed keeps the time it was first given.
     const was = data.rows[c.id];
     if (was && was.sha256 === row.sha256 && JSON.stringify({ ...was, when: 0 }) === JSON.stringify({ ...row, when: 0 })) row.when = was.when;

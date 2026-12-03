@@ -19,7 +19,7 @@ import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hand
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import type { Card } from "../game/events";
 import { buildGameScene, type GameScene } from "./gamescene";
-import { assetsOf, manInfoOf, type ManInfo } from "./meninfo";
+import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
 import { tierScenes } from "./tierscenes";
 import { builtState } from "../scenes/sal/built";
 import { menDrawn } from "../scenes/sal/puppet/limit";
@@ -408,6 +408,11 @@ export const createStage = (o: StageOptions) => {
     get ready() {
       return ready;
     },
+    /**
+     * What the game's scene in use draws, for the note under the picture (M53): the units whose built shape is
+     * drawn, and how many stand-in parts are flagged. Null with no game's scene.
+     */
+    drawn: (): { built: string[]; standIns: number } | null => ((night || worldTake) && gameScene ? { built: builtUnits(gameMen), standIns: gameScene.standIns().length } : null),
     info: () => ({
       name: config.name,
       page: night || worldTake ? "game-stand-ins" : "phase0-test",

@@ -119,6 +119,16 @@ const directed: Record<string, () => Bench[]> = {
       b.endHand({ winners: ["Donnie"], by: "fold", winnerBluffing: true });
       return b;
     }),
+  // Said, not drawn (kit/addenda/014, the manager's call M69): a siren that passes in the middle of the night
+  // sets it off. The span is the shipped file's (public/audio/manifest.json: 0.73 to 10.19 s of 12.00 s).
+  "D1.m15": () => {
+    const b = createBench({ soundingSpan: (id) => (id === "street.siren_pass" ? { start: 0.73, end: 10.19, seconds: 12 } : null) });
+    b.dealHand(5);
+    b.settle();
+    b.tell("siren.pass");
+    b.run(25);
+    return [b];
+  },
   "B12.m05": () => {
     const b = createBench();
     b.tell("player.broke");

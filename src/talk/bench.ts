@@ -31,7 +31,7 @@ export const strengthOf = (k: HandKind): Strength => (k === "nothing" ? "weak" :
 export const secondNightMemory = (): TalkMemory => ({ ...firstNightMemory(), nightsPlayed: 1 });
 
 export const createBench = (
-  options: { seed?: number; memory?: TalkMemory; config?: ShowcaseConfig; startNight?: boolean; lineSeconds?: (lineId: string) => number | undefined; lineReady?: (lineId: string) => boolean } = {},
+  options: { seed?: number; memory?: TalkMemory; config?: ShowcaseConfig; startNight?: boolean; lineSeconds?: (lineId: string) => number | undefined; lineReady?: (lineId: string) => boolean; soundingSpan?: (soundId: string) => { start: number; end: number; seconds?: number } | null | undefined } = {},
 ): Bench => {
   const cfg = options.config ?? defaultConfig;
   const hz = cfg.clock.tickHz;
@@ -45,7 +45,7 @@ export const createBench = (
     donnieMustacheWhole: () => table.donnieMustacheWhole,
   };
   const memory = options.memory ?? secondNightMemory();
-  const talk = createTalk({ seed: options.seed ?? 1, view, memory, config: cfg, lineSeconds: options.lineSeconds, lineReady: options.lineReady });
+  const talk = createTalk({ seed: options.seed ?? 1, view, memory, config: cfg, lineSeconds: options.lineSeconds, lineReady: options.lineReady, soundingSpan: options.soundingSpan });
   let tick = 0;
   const bench: Bench = {
     talk,

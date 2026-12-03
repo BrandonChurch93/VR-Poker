@@ -93,6 +93,8 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
   const handR = ball(col.head, limb * 1.2);
   const heldL = block(0xe9e2cf, 0.09, 0.012, 0.064);
   const heldR = block(0xe9e2cf, 0.064, 0.03, 0.064);
+  // A thing a cut took out of a hand, on its way to its own place (pose.ts, `carried`): at most one for each hand.
+  const carriedMarks = [block(0xe9e2cf, 0.064, 0.03, 0.064), block(0xe9e2cf, 0.064, 0.03, 0.064)];
 
   stage.root.add(group);
   ch.flags.shapes(stage, { body: group, head, own: thing.visible ? thing : null });
@@ -151,6 +153,11 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
     heldR.visible = p.holdsR !== null;
     heldL.position.copy(v(p.handL)).add(new THREE.Vector3(0, 0.03, 0));
     heldR.position.copy(v(p.handR)).add(new THREE.Vector3(0, 0.03, 0));
+    carriedMarks.forEach((mark, i) => {
+      const c = p.carried[i];
+      mark.visible = c !== undefined;
+      if (c) mark.position.copy(v(c.at)).add(new THREE.Vector3(0, 0.03, 0));
+    });
   };
   return { draw };
 };

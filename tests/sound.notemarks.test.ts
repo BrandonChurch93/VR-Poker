@@ -73,7 +73,7 @@ describe("the measures of the pass marks", () => {
     expect(NOTE_MARKS.ash).toEqual({ lowShareUnder: 0.25, crestMaxDb: 18, minSeconds: 0.25, maxSeconds: 1.0 });
     expect(NOTE_MARKS.watch).toEqual({ nearPeakMaxMs: 25, maxSeconds: 0.2, lowShareUnder: 0.1 });
     expect(NOTE_MARKS.peanut).toEqual({ silenceSeconds: 0.1, minSeconds: 0.1, maxSeconds: 0.5 });
-    expect(NOTE_MARKS.laugh).toEqual({ runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 3 });
+    expect(NOTE_MARKS.laugh).toEqual({ runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 4 }); // 4 s by kit/addenda/013, section 3.5 (M65): "The 3 s of addendum 012 was wrong"
     expect([NOTE_MARKS.lowHz, NOTE_MARKS.nearPeakWithinDb, NOTE_MARKS.runWithinDb, NOTE_MARKS.runJoinSeconds]).toEqual([500, 20, 25, 0.15]);
   });
   it("only the four rows of the addendum have marks", () => {
@@ -143,10 +143,13 @@ describe("(4) Vince's laugh, C6.21: one run, not four sounds", () => {
   it("one run of 1.2 s passes all three", () => {
     expect(failed(marksLaugh(add(silence(1.6), burst(1.6, 0.1, 1200, 300)), rate))).toEqual([]);
   });
-  it("a run with small dips under 0.15 s is still one run; a cut over 3 s fails the length", () => {
+  it("a run with small dips under 0.15 s is still one run; a cut of 3.2 s or 3.54 s passes the length and a cut over 4 s fails it (kit/addenda/013, M65)", () => {
     let run = silence(1.5);
     for (const at of [0.1, 0.3, 0.5, 0.7]) run = add(run, burst(1.5, at, 120, 300)); // dips of 0.08 s
     expect(failed(marksLaugh(run, rate))).toEqual([]);
-    expect(failed(marksLaugh(add(silence(3.2), burst(3.2, 0.1, 1200, 300)), rate))).toEqual(["laugh: length"]);
+    expect(failed(marksLaugh(add(silence(3.2), burst(3.2, 0.1, 1200, 300)), rate))).toEqual([]);
+    expect(failed(marksLaugh(add(silence(3.54), burst(3.54, 0.1, 1200, 300)), rate))).toEqual([]); // D2.10's length, in the piece he called perfect
+    expect(failed(marksLaugh(add(silence(4.0), burst(4.0, 0.1, 1200, 300)), rate))).toEqual([]);
+    expect(failed(marksLaugh(add(silence(4.05), burst(4.05, 0.1, 1200, 300)), rate))).toEqual(["laugh: length"]);
   });
 });

@@ -98,6 +98,34 @@ export const summaryText = (records) => {
   return out.join("\n");
 };
 
+/**
+ * The forces of a take's cards by their flights (the manager's call M52, step 2; config mix.dealForce),
+ * and how many cards' levels in the log lie outside the level of their force by more than the seeded
+ * spread. Pure: `rows` carry `flight`, `force` and `gain`.
+ */
+export const forceText = (rows, { map, hz, plainForce, spreadDb, gainOfForce, trimDb = 0 }) => {
+  const by = new Map();
+  let outside = 0;
+  for (const r of rows) {
+    const k = by.get(r.flight) ?? { force: r.force, cards: 0 };
+    k.cards++;
+    by.set(r.flight, k);
+    if (r.gain === null || r.gain === undefined) continue;
+    const db = 20 * Math.log10(r.gain / gainOfForce(r.force)) - trimDb;
+    if (Math.abs(db) > spreadDb + 0.0001) outside++;
+  }
+  const dbOf = (force) => 20 * Math.log10(gainOfForce(force) / gainOfForce(plainForce));
+  const signed = (v) => `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+  const flights = [...by.entries()].sort((a, b) => a[0] - b[0]).map(([flight, k]) => `${flight} ticks: force ${k.force} (${signed(dbOf(k.force))} dB against plain force), ${k.cards} cards`).join("; ");
+  const head = map
+    ? `The force by the flight (the manager's call M52, step 2; config mix.dealForce, starting numbers): force ${map.shortForce} for a flight of ${map.shortFlightSeconds} s (${Math.round(map.shortFlightSeconds * hz * 100) / 100} ticks) or under, ${map.longForce} for ${map.longFlightSeconds} s (${Math.round(map.longFlightSeconds * hz * 100) / 100} ticks) or over, even between; plain force is ${plainForce}.`
+    : `The force: the config has no group mix.dealForce that can be read, so every card has plain force (${plainForce}).`;
+  return {
+    outside,
+    text: `${head} The flights of this take: ${flights || "none"}. Cards whose level in the log lies further from the level of their force than the seeded spread (${spreadDb} dB): ${outside}.\n`,
+  };
+};
+
 const fixed = (v, n) => (v === null ? "none" : Number(v).toFixed(n));
 export const tableText = (head, t, plan) => {
   const out = [];
@@ -122,7 +150,10 @@ const main = async () => {
   const { startNight } = await import(at("src/capture/worldtake.ts"));
   const { gamePresets } = await import(at("src/capture/presets.ts"));
   const { TUNING } = await import(at("src/sound/tuning.ts"));
-  const { dealCounts } = await import(at("src/sound/deal.ts"));
+  const { dealCounts, dealForceMapOf, forceOfFlight } = await import(at("src/sound/deal.ts"));
+  const { gainOfForce } = await import(at("src/sound/log.ts"));
+  const { trimDbOf } = await import(at("src/sound/levels.ts"));
+  const { config } = await import(at("src/core/config.ts"));
   const preset = flag("preset", "hand.whole");
   const seedAsked = flag("seed", null);
   const night = startNight({ preset, seed: seedAsked === null ? null : Number(seedAsked), mode: "capture" });
@@ -150,8 +181,13 @@ const main = async () => {
   const earlier = world.sound.events.filter((e) => e.id === "cards.deal" && e.action === "play" && e.tick < firstTick).length;
   const list = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
   const t = dealTable({ cards, sound: world.sound.events.filter((e) => e.tick >= firstTick), hz, markSeconds: TUNING.dealMarkSeconds, pieceSeconds: list.items["cards.deal"].pieces.map((p) => p.seconds) });
+  // THE FORCE BY THE FLIGHT (M52, step 2): each card's force by the config's map, and its level in the log against it.
+  const map = dealForceMapOf(config.mix);
+  for (const r of t.rows) r.force = forceOfFlight(r.flight, hz, map);
+  const forces = forceText(t.rows, { map, hz, plainForce: TUNING.plainForce, spreadDb: TUNING.levelSpreadDb, gainOfForce, trimDb: trimDbOf("cards.deal", config.mix) });
+  t.counts.levelOutsideForce = forces.outside;
   const head = `preset ${night.preset}, seed ${night.seed}, ${ticks} ticks from the night's tick ${night.startTick}`;
-  const text = tableText(head, t, plan) + `\nThe game's own happenings in the take: ${happenings.join("; ") || "none"}.\nBefore the take's first tick (${firstTick}) the game had already run from the night's start: ${before.cards} cards read and ${earlier} sounds of cards.deal still in the log there; they are not in the counts above.\n`;
+  const text = tableText(head, t, plan) + forces.text + `\nThe game's own happenings in the take: ${happenings.join("; ") || "none"}.\nBefore the take's first tick (${firstTick}) the game had already run from the night's start: ${before.cards} cards read and ${earlier} sounds of cards.deal still in the log there; they are not in the counts above.\n`;
   const out = resolve(flag("out", join(root, "out/work/sound", `dealtable.${night.preset}.s${night.seed}.md`)));
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, text);

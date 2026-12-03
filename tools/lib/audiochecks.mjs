@@ -294,6 +294,64 @@ export const checkLoopKept = (samples, rate, row, checks) => {
   ];
 };
 
+/**
+ * The pass marks of a loop cut again for a fault inside it (kit/addenda/013, section 3.4; the manager's call M64),
+ * "starting numbers": no 10 ms slice more than 6 dB over the median slice; no 0.1 s window more than 2 dB over the
+ * median window; the 1 s windows within 2.5 dB of each other.
+ */
+export const LOOP_EVEN_MARKS = Object.freeze({ sliceSeconds: 0.01, sliceOverMedianDb: 6, windowSeconds: 0.1, windowOverMedianDb: 2, longSeconds: 1, longWithinDb: 2.5, by: "kit/addenda/013, section 3.4 (M64)" });
+/** The RMS levels, in dB, of the whole windows of `seconds` that lie in `samples`, one after the other from its start. */
+export const windowLevelsDb = (samples, rate, seconds) => {
+  const size = Math.max(1, Math.round(rate * seconds));
+  const out = [];
+  for (let at = 0; at + size <= samples.length; at += size) out.push(db(rms(samples, at, at + size)));
+  return out;
+};
+const medianOf = (list) => {
+  const v = [...list].sort((a, b) => a - b);
+  return v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+};
+/**
+ * How even a loop is, as numbers: the median 10 ms slice and the loudest slice over it; the median 0.1 s window
+ * and the loudest and the quietest window against it; the spread of the 1 s windows. `over` lists the stretches
+ * of slices more than the mark over the median, in seconds. Pure; no ears.
+ */
+export const loopEvenness = (samples, rate, marks = LOOP_EVEN_MARKS) => {
+  const slices = windowLevelsDb(samples, rate, marks.sliceSeconds);
+  const windows = windowLevelsDb(samples, rate, marks.windowSeconds);
+  const longs = windowLevelsDb(samples, rate, marks.longSeconds);
+  const sliceMedian = medianOf(slices);
+  const windowMedian = medianOf(windows);
+  const over = [];
+  slices.forEach((v, i) => {
+    if (!(v - sliceMedian > marks.sliceOverMedianDb)) return;
+    const last = over[over.length - 1];
+    if (last && Math.abs(last.end - i * marks.sliceSeconds) < 1e-9) {
+      last.end = (i + 1) * marks.sliceSeconds;
+      last.overDb = Math.max(last.overDb, v - sliceMedian);
+    } else over.push({ start: i * marks.sliceSeconds, end: (i + 1) * marks.sliceSeconds, overDb: v - sliceMedian });
+  });
+  return {
+    sliceMedianDb: sliceMedian,
+    sliceMaxOverDb: slices.length ? Math.max(...slices) - sliceMedian : 0,
+    over,
+    windowMedianDb: windowMedian,
+    windowMaxOverDb: windows.length ? Math.max(...windows) - windowMedian : 0,
+    windowMinUnderDb: windows.length ? windowMedian - Math.min(...windows) : 0,
+    longSpreadDb: longs.length ? Math.max(...longs) - Math.min(...longs) : 0,
+    longCount: longs.length,
+  };
+};
+/** The three marks of M64 on a loop, as lines. */
+export const checkLoopEven = (samples, rate, marks = LOOP_EVEN_MARKS) => {
+  const e = loopEvenness(samples, rate, marks);
+  return [
+    line("an even loop: no slice stands out", e.sliceMaxOverDb <= marks.sliceOverMedianDb, `the loudest ${marks.sliceSeconds} s slice stands ${f(e.sliceMaxOverDb, 1)} dB over the median slice (${f(e.sliceMedianDb, 1)} dB); no more than ${marks.sliceOverMedianDb} dB asked${e.over.length ? `; over the mark: ${e.over.map((o) => `${f(o.start)} to ${f(o.end)} s (up to ${f(o.overDb, 1)} dB over)`).join(", ")}` : ""}`),
+    line("an even loop: no window stands out", e.windowMaxOverDb <= marks.windowOverMedianDb, `the ${marks.windowSeconds} s windows lie between ${f(e.windowMaxOverDb)} dB over and ${f(e.windowMinUnderDb)} dB under their median (${f(e.windowMedianDb, 1)} dB); no more than ${marks.windowOverMedianDb} dB over asked`),
+    line("an even loop: its seconds are alike", e.longSpreadDb <= marks.longWithinDb, `the ${e.longCount} windows of ${marks.longSeconds} s spread by ${f(e.longSpreadDb)} dB; within ${marks.longWithinDb} dB asked`),
+  ];
+};
+
 /** Every check a sound row asks for, by its kind. */
 export const checkSound = (samples, rate, row, checks) => {
   const out = checkBasics(samples, rate, row, checks);
@@ -461,7 +519,9 @@ export const NOTE_MARKS = {
   ash: { lowShareUnder: 0.25, crestMaxDb: 18, minSeconds: 0.25, maxSeconds: 1.0 },
   watch: { nearPeakMaxMs: 25, maxSeconds: 0.2, lowShareUnder: 0.1 },
   peanut: { silenceSeconds: 0.1, minSeconds: 0.1, maxSeconds: 0.5 },
-  laugh: { runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 3 },
+  // kit/addenda/013, section 3.5 (M65): "the cut no longer than 4 s. The 3 s of addendum 012 was wrong: D2.10, in the
+  // piece he called perfect, is 3.54 s." The number is the manager's, changed by his word, Dec 2, 2026.
+  laugh: { runMinSeconds: 0.3, silenceMaxSeconds: 0.3, maxSeconds: 4 },
 };
 
 /** The power spectrum's sums of a whole cut: one transform of the cut, padded with silence to a power of two. */
@@ -535,14 +595,27 @@ export const msNearPeak = (samples, rate, withinDb = NOTE_MARKS.nearPeakWithinDb
 };
 
 /**
+ * The two ways a slice is measured. `sample`: by its loudest sample, against the cut's loudest sample (the sound
+ * rows of kit/addenda/012). `level`: by its mean level (RMS), against the loudest slice measured the same way.
+ * The laugh is measured by level: kit/addenda/013, section 3.5, gives the manager's own numbers on five cuts
+ * ("runs of 10 ms slices within 25 dB of the take's loudest slice, dips under 0.15 s joined ... measured on C6.21's
+ * cut alone as those cuts were"), and MEASURED Dec 2, 2026, 3:20 PM MT, only this way gives them: D1.r03 0.05 to
+ * 1.16 s; D2.10 0.05 to 1.81 and 1.99 to 3.43 s; D1.14 0.10 to 0.93 and 1.19 to 3.01 s; D2.78 0.04 to 1.80 s; the
+ * shipped C6.21 silences of 0.54, 0.56 and 0.66 s. By the loudest sample D1.14 reads a silence of 0.40 s.
+ */
+export const RUNS_BY = Object.freeze({ sample: "each slice by its loudest sample", level: "each slice by its mean level" });
+
+/**
  * The runs of sound of a cut, as the addendum counts them: slices of 10 ms, each by its loudest sample; a slice
  * sounds when it is within 25 dB of the loudest slice; a dip shorter than `joinSeconds` does not part a run.
  * Returns [{ start, end }] in seconds.
  */
-export const soundRuns = (samples, rate, joinSeconds = NOTE_MARKS.runJoinSeconds, withinDb = NOTE_MARKS.runWithinDb) => {
-  const top = peak(samples);
-  if (top === 0) return [];
-  const { size, levels } = sliceLevels(samples, rate, NOTE_MARKS.runSliceSeconds);
+export const soundRuns = (samples, rate, joinSeconds = NOTE_MARKS.runJoinSeconds, withinDb = NOTE_MARKS.runWithinDb, by = RUNS_BY.sample) => {
+  if (peak(samples) === 0) return [];
+  let { size, levels } = sliceLevels(samples, rate, NOTE_MARKS.runSliceSeconds);
+  // By level: each slice by its mean level (RMS), against the loudest slice measured the same way.
+  if (by === RUNS_BY.level) levels = levels.map((_, s) => rms(samples, s * size, Math.min(samples.length, (s + 1) * size)));
+  const top = by === RUNS_BY.level ? levels.reduce((t, v) => Math.max(t, v), 0) : peak(samples);
   const floor = top * Math.pow(10, -withinDb / 20);
   const sec = size / rate;
   const runs = [];
@@ -604,16 +677,16 @@ export const marksPeanut = (samples, rate) => {
   ];
 };
 
-/** (4) Vince's laugh, C6.21: "one unbroken run of at least 0.3 s; no silence of 0.3 s or more lies between its first and its last sound; the cut is no longer than 3 s". */
+/** (4) Vince's laugh, C6.21: "one unbroken run of at least 0.3 s; no silence of 0.3 s or more between the cut's first and its last sound; the cut no longer than 4 s" (kit/addenda/013, section 3.5; the 3 s of addendum 012 is gone by the manager's word). */
 export const marksLaugh = (samples, rate) => {
   const M = NOTE_MARKS.laugh;
-  const runs = soundRuns(samples, rate);
+  const runs = soundRuns(samples, rate, NOTE_MARKS.runJoinSeconds, NOTE_MARKS.runWithinDb, RUNS_BY.level);
   const longest = runs.reduce((t, r) => Math.max(t, r.end - r.start), 0);
   const gaps = runs.slice(1).map((r, i) => r.start - runs[i].end);
   const widest = gaps.reduce((t, g) => Math.max(t, g), 0);
   const seconds = samples.length / rate;
   return [
-    { name: "laugh: one unbroken run", pass: longest >= M.runMinSeconds - 1e-9, value: longest, detail: `the longest unbroken run is ${f(longest)} s (at least ${M.runMinSeconds} s asked); ${runs.length} run${runs.length === 1 ? "" : "s"}: ${runWords(runs)}; counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, dips under ${NOTE_MARKS.runJoinSeconds} s joined` },
+    { name: "laugh: one unbroken run", pass: longest >= M.runMinSeconds - 1e-9, value: longest, detail: `the longest unbroken run is ${f(longest)} s (at least ${M.runMinSeconds} s asked); ${runs.length} run${runs.length === 1 ? "" : "s"}: ${runWords(runs)}; counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, ${RUNS_BY.level}, dips under ${NOTE_MARKS.runJoinSeconds} s joined` },
     { name: "laugh: no silence inside", pass: widest < M.silenceMaxSeconds - 1e-9, value: widest, detail: `the widest silence between the first and the last sound is ${f(widest)} s (under ${M.silenceMaxSeconds} s asked)${gaps.length ? `; the silences: ${gaps.map((g) => f(g)).join(", ")} s` : ""}` },
     { name: "laugh: length", pass: seconds <= M.maxSeconds + 1e-9, value: seconds, detail: `the cut is ${f(seconds, 3)} s long (no longer than ${M.maxSeconds} s asked)` },
   ];
