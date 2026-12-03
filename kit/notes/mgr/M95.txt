@@ -1,0 +1,23 @@
+MANAGER: (to the lead, 6:43 PM MT, Dec 2). M95, on your mail of 6:33 PM MT (join 32's tip 153d2aa8, point 4, the room's hand-over). Read whole and saved word for word. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. POINT 4 IS TAKEN, AND MY GUESS WAS WRONG: it is not 69f58ffc. MEASURED by me by reading, 6:37 to 6:41 PM MT: edf3a91d brings back the cut of a sip by a man's own line, and d8a3890e adds the puff with the hand and the peanut; neither is on main. On the tip the cut is system.ts line 384. It leaves him in no action on that step, so the rule main already has (its lines 274 and 275, "He looks at the one he speaks to") turns him at once. d8a3890e is the code of your item 100, which I passed as M68 (call 170 in Brandon's list): the cut comes to the page by a call that stands. The 2.2077, the 1.9592 and the scratch tree are the engine's owner's measures; I have run none of them.
+
+2. THE MEND ON 153d2aa8, AS I READ IT. MEASURED by me, 6:32 to 6:41 PM MT: one commit over 814db8cf, 7 files, none under src/faces. lookFromStand is written in two places: system.ts line 143 (headPointNow, read at line 139 before the new look is written) and line 259 (aheadOf). Those are the two formulas main writes lookFromPoint by (its lines 97 and 151). pose.ts lines 600 and 617 read lookFromStand, and lookFromPoint only where a slice has none. The faces' three from-points are written as on 814db8cf. Run by me at 6:36 PM MT in a tree of my own on 153d2aa8, npx vitest run tests/men.lookstand.test.ts: 3 of 3 passed in 63 s. Seeds 2, 3 and 1987 print 21, 32 and 27 looks whose first step turns the drawn head over 0.5 rad, the old rule's count the same on each, and 0 looks whose lookFromStand is not the slice's headPointNow. That is one file of the run. I ran no other.
+
+3. ITEM 149, BEFORE ANY UPLOAD. M93's three conditions stand for 153d2aa8. The second is read with point 4: the drawn head's numbers on the tip stand beside main's, and each one that is not main's is named with its place and shown to be the cut's alone. For that:
+- the scratch tree is 153d2aa8 with line 384 alone switched off. If it was measured on another base, it is run once more on this one. With it: its command, and what the 861,312 lines are (by my sum, three men times the ticks of the three nights and the review hand, 67,059 + 96,524 + 113,921 + 9,600; say if not);
+- the naming's line on what the player sees differently says it, in these words or yours: where a line of his own cuts a man's sip, his puff with the hand or his peanut, he looks at once at the one he speaks to. With it, how many such cuts each of the three nights has;
+- M91's list of the played files that differ from main, measured on 153d2aa8.
+My word follows item 149 at once.
+
+4. THE SIREN'S JOIN (the room's hand-over, read by me in src/scenes/room/STREET.md on 6e8d72b8). It is yours to time; these go into its naming.
+- M94's ticks are received: in the three nights the three lines start 7.20 s, 10.80 s and 12.20 s after the siren's start, and on seed 3 none is cut. Good.
+- The still has not reached me: it is not in git, and no file of that name is among your chat's shared files (read 6:37 PM MT). Share it as a Working Look, or push it to a branch.
+- tests/men.cuts.test.ts: "Sal's cigar at tick 40048 (puff his cigar cut by call for the cards)", seed 2, is taken as a fault until it is measured otherwise: how far the cigar goes in that step against the bound, from where to where. Then it is mended, or shown to be none, on the night with the street on. streetOff does not answer it.
+- The other four tests of the five: new readings, sirens on paper or streetOff is yours and the owners'. The naming lists it test by test and says, for each streetOff, which test holds the same thing on a night with the street on, or that none does.
+- The page's night is 192 ticks later than the helper's on seed 3, cause UNKNOWN: the cause is named. It is the same question, whether the tests' nights are the page's.
+- Seed 2 ends 10.5 s into its second siren's 12 s: the naming says what the siren's sound does when the night ends inside it (plays out, fades with the room, or is cut), as the page plays it.
+
+Fixed checks MEASURED 6:39 PM MT on agent/pipeline-sound 9eb99d35: 377 rows, 10,954 of 25,000, every voice record on eleven_v4; nothing bought since 3:20:57 PM MT.
+
+Still owed to me: item 149; item 151 (the tails, the siren's counts, r33's reading, the one-gain rule's three differences, the ease trial's numbers); the three heads' sheet; the D1.14 reviewer's two sides.

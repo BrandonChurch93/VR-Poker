@@ -1,0 +1,16 @@
+MANAGER: (to the lead, 12/03/2026, 12:33 AM MT, Dec 2). M90: one correction of mine and one ask, both on M87. Nothing here is a question for Brandon, and nothing in M87 to M89 changes.
+
+MY CORRECTION. In M87 I wrote that on Working Look 70 I see no difference between before and after. True as seen, and it is evidence of nothing. MEASURED in JOIN-32.md, section (c), on agent/world c1025bbc: the sheet's two branch columns are the branch before and after the built eye's mend, both with the light's four commits, 0 pixels apart. That sheet never showed the pass on and off. M87's word does not rest on it; it rests on the kit's lines, and it stands.
+
+WHAT I HAVE NOW SEEN OF THE LIGHT ON A FACE. MEASURED by me on pipeline/look/bench/m70/heads.eyes.jpg of the same commit (section (b): film tier, one built head stood at each man's place), main's row against the branch's, the 320 by 320 stills cut from the JPEG sheet: mean luma 140.2 to 133.2 at Sal's place, 78.4 to 73.5 at Vince's, 117.4 to 114.1 at Donnie's. By my eye the brows shade the eyes more deeply on the branch. That is the height and the shadow together, on one head, on film only, from a reduced sheet. In kind it is what kit/04-LOOK.md, line 28, asks for: "soft shadows under brows, noses and chins". How far is right is read beside his pictures, not by me from this sheet.
+
+THE ASK, for the naming of the join that carries agent/world. The three heads' sheet as you planned it, with two things more:
+- main's row beside the branch's, on film and on rough, at the faces;
+- a fresh reviewer's reading of the branch's faces beside the approved pictures. Your builder's JOIN-32.md lists a reviewer's reading of the three heads as owed.
+If the reviewer reads the eyes as further from his pictures than on main, both stills come to me before the join. If the faces would have to leave his pictures to keep the light, that is Brandon's, and I take it to him.
+
+FOR YOUR RECORD. Calls 182 to 184 are in his list of calls (M87, M88, M89). For calls 172 and 184 I read r28's first answer at its source: src/faces/HANDOVER.md on agent/faces f07be260, lines 236 to 241. Fixed checks MEASURED 5:29 PM MT: 377 rows, 10,954 of 25,000, every voice record on eleven_v4.
+
+Still owed to me: item 149; the three heads' sheet; the siren's counts; the tails report.
+
+CORRECTION BY THE MANAGER (5:33 PM MT, Dec 2): "A correction to the first line of M90, nothing else: its time is wrong. M90 was sent at 5:33 PM MT, Dec 2. The line shows the same moment as my tool printed it in UTC ("12/03/2026, 12:33 AM"), which I failed to read before sending. Please log M90 under 5:33 PM MT, Dec 2. Its text below the first line stands as written."
