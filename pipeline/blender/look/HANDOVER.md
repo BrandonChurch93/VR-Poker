@@ -1,3 +1,285 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_eleven
+
+FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED BY THIS BUILDER: m3 (THE CHEEK'S SQUINT CLOSES THE EYE FROM
+ABOVE; `shapeOps["cheekSquint*"]` in `sal.json`, commit 77fefd0e), ON T1. IT IS ON THE BRANCH, NOT ON MAIN: IT
+JOINS ONLY WHEN THE MANAGER NAMES IT (M84, M82). NOTHING THAT MOVES THE LID AT REST, `eyeScale` OR
+`eyeSetBackM` IS COMMITTED. The eight trials of the rest eye (sheet O) and the blob on `mouthUpperUp*` (sheet
+P) are scratch trees: their exact changes are in the keys under `trials/sheets/`. No head is called passed.
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 6:22 PM to about
+7:35 PM. The hand-overs of head_builder_ten, nine, eight, seven, six, five and four are kept whole below this
+one. Every number is marked MEASURED (a command printed it on this machine), STATED (someone or some page says
+so) or UNKNOWN. Nothing here says how a face reads: the lead gives the sheets to fresh reviewers. The stills are
+Blender stills by `pose_stills.py`, not the game's frames.
+
+## THE TWELFTH BUILDER'S FIRST JOBS (in this order)
+
+1. THE REST EYE (the manager's M82: numbers and stills beside the approved sheets BEFORE anything that moves
+   the lid at rest is committed). Sheet O (`trials/sheets/rest_eye_sheet_O.*`) is with the lead; wait for
+   what the fresh reviewer says by letter. r29's order stays: the lower lid's pouch and crease, then the
+   hooded upper lid, then the irises' place in the opening. Every pouch letter made the folds and the stretch
+   in the smile and in face C worse (table below): a pouch that does not do that is the open work.
+2. THE UPPER LIP SEEN FROM ITS BACK (sheet P): the lead has sheet P and decides. If it says build on: the blob
+   of the key (`lip_pair_sheet_P.key.txt`) leaves 24 px at mouthUpperUp 0.2 and 87 px at 0.3; the cause is
+   written under "mouthUpperUp" below (the sculpt makes the skin between nose and lip short; the shape's lift
+   shrinks there and not at the lip's edge). A mend at the cause (how a shape is carried through the sculpt
+   in that band) was NOT tried.
+3. THE CIGAR'S SIDE OF THE UPPER LIP (the faces' sixth owner, STATED, table below): build nothing for it
+   before the lead says so. The blob of sheet P moves that place (numbers below).
+4. THE GREY BLOCK IN THE EYE is settled for the stills: `pose_stills.py --lamp-in-eyes=0` (commit 93bdeaa2).
+   Every sheet for a reviewer or the manager uses it, on both sides of a pair alike, and carries the line:
+   "the eyes carry no point of light in these stills; the grey block of the older stills was the still's own
+   lamp (1.6 m square) mirrored in the eyeball; the game draws its own point" (the lead's ruling, 6:51 PM).
+   `trials/pair_sheet.py` takes that line as its fifth word. `rest_letter_sheet.py` and the older sheet tools
+   do not take it yet.
+
+## Worse first (all MEASURED; his left eye, file mm, unless said)
+
+| what | where | before | after |
+|---|---|---|---|
+| m3 (COMMITTED, 77fefd0e): the look's stand-in point under the upper lid's edge | the smile, player's eye / front | +2.6 / +4.3 | +0.9 / +1.8 |
+| m3: the same | face C, player's eye | +5.4 | +3.4 |
+| m3: folds over 40 / 60 / 90 degrees in the cheek's box | the smile | 301 / 84 / 12 | 305 / 89 / 12 |
+| m3: the same | row W | 237 / 60 / 6 | 248 / 69 / 6 |
+| m3: the same | face C | 352 / 123 / 30 | 358 / 110 / 31 |
+| m3: the pupil seen | row W, player's eye | 0.73 | 0.69 |
+| the bake's clench at 1 (not this builder's; written into `presetsNote`, STATED by the faces' sixth owner): a patch of the cigar's side through the upper lip at 0.533 s, 2.2 to 5.7 mm from the cigar's mouth end | D1.14 | 8 px (clench 0.776), 16 px (main's file) | 82 px |
+| what follows is on trials, none committed: | | T1 with m3 (letter B) | the trial |
+| the four pouch letters of sheet O (D, G, A, F): folds in the smile | sheet O | 305 / 89 / 12 | 346..353 / 110..115 / 15..18 |
+| the same, face C | sheet O | 358 / 110 / 31 | 383..406 / 141..147 / 33..34 |
+| the same: stretch p99 in the cheek's box, the smile / face C | sheet O | 2.697 / 2.819 | 3.57..3.68 / 3.60..3.69 |
+| the same: the lids' gap in the smile / face C / the scowl, player's eye | sheet O | 6.2 / 8.2 / 7.0 | 6.0 / 8.0 / 6.8 (F: 5.7 / 7.5 / 6.6) |
+| the hood lower (H, F): the pupil seen, player's eye, rest / the smile / the scowl | sheet O | 0.92 / 0.73 / 0.85 | 0.89 / 0.71 / 0.82 |
+| H: stretch p99, face C | sheet O | 2.819 | 3.164 |
+| T4's raised lid on T1 with m3 (C): the opening goes rounder, width over gap, front / player's eye | sheet O | 2.91 / 3.07 | 2.73 / 2.82 |
+| the inner corner drawn in (E): folds over 40 in face C | sheet O | 358 | 368 |
+| the blob on mouthUpperUp (A of sheet P): stretch p99 of the shape alone, Left / Right | sheet P | 1.691 / 1.657 | 1.703 / 1.689 |
+| the same: the least squeeze, mouthUpperUpRight | sheet P | 0.084 | 0.052 |
+| the same: the count at mouthUpperUp 0.2 does not fall | sheet P | 24 px | 24 px |
+
+## What is pushed
+
+Branch tip when this builder began: `f16b0dc0` (the tenth's; main `7c7f3f10` is merged in; main did not move
+during this builder's time), film sha256 `16c94a2b9aded27cb7c8ff1a45096a34d383e5b01c27e7ca3295fb2f2c593a30`,
+rough `37c0516d8a115a9024d33bb5321a43a020f3290d94d0566aacbe6b01cbf7d696` (T1; the one command gave the same
+bytes here: exit 0, 233 s with the installs).
+
+| commit | what | film sha256 | rough sha256 | points film, rough |
+|---|---|---|---|---|
+| 77fefd0e (m3) | `pipeline/blender/sal/sal.json`: `shapeOps["cheekSquint*"]`: the second blob's move z +0.002 to -0.002; a third blob at [0.032, -0.013, 0.006], radius [0.02, 0.012, 0.006], move [0, 0, -0.002]; two "why" texts | 489d6fe37b74498ee1ecfa38a87d02a6673360720cfb9ad06ea56abb85b37f10 | 0319deb62f874c60343065f0c8b65e59de56d0ba51d148d00bcbfaa9bab66ada | 17,777; 7,902 |
+| 98a6dbf2 | `trials/pair_sheet.py` | the same | the same | the same |
+| 62c20238 | `sal.json`: the key `presetsNote` (words only; see below) | the same bytes (built twice) | the same | the same |
+| 214023bd | `trials/rest_eye.py` | the same | the same | the same |
+| df96b9dd | `trials/rest_letter_sheet.py`; `trials/sheets/`: `pair_sheet_N`, `rest_eye_sheet_O`, `eye_lamp` (tables and keys) | the same | the same | the same |
+| 2696308d | `build_head.py`, 4 lines: mpfb2 builds again (below) | the same bytes (the one command after it) | the same | the same |
+| e802d8dc | `trials/lip_back.py` | the same | the same | the same |
+| 93bdeaa2 | `pose_stills.py`: the flag `--lamp-in-eyes=0`; README; `eye_lamp.table.md` | the same | the same | the same |
+| 466aa131 | `trials/sheets/lip_pair_sheet_P` (table, key); `pair_sheet.py`'s line under the sheet | the same | the same | the same |
+| the commit that holds this file | this file and the folder's README lines for the new tools | the same | the same | the same |
+
+MEASURED on the branch's head (489d6fe3...): the gate 3 files, 14 of 14 tests
+(`FACES_HEAD_DIR=out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts tests/look.clay.test.ts`);
+`npx tsc --noEmit` exit 0; `npm run faces -- check` after m3 and after `presetsNote`: no FAIL, 2 NOT RUN (no
+head named for Vince or Donnie). No test's expectation moved; `tests/look.clay.test.ts` was not edited; no
+npm script was added. `git status --short references/approved` printed nothing before every commit.
+
+## Step 2: m3 (COMMITTED on the branch; sheet N, with the lead since 6:35 PM)
+
+T1 to T1 with m3 (MEASURED). The lids' gap, player's eye / front: rest 10.9 / 11.3 on both; the smile 3.7 / 4.7
+to 6.2 / 6.2; face C 6.0 / 6.9 to 8.2 / 8.8; the scowl 7.0 / 7.4 on both; the blink 0.0 on both. The pupil
+seen, the smile: 0.59 / 0.48 to 0.73 / 0.89; its lower half 0.25 / 0.00 to 1.00 / 1.00; face C 0.53 / 0.40 to
+1.00 / 0.99. Faces of the pupil hidden by the skin, of 72 (his left / his right): the smile, player's eye 13 /
+14 to 5 / 4, front 24 / 24 to 0 / 0; face C 17 / 16 and 30 / 30 to 0; the preset "open laugh" 10 / 4 and 16 /
+13 to 0. Shapes changed: cheekSquintLeft and Right only (film 1,458 points each, the largest move 7.95 mm;
+rough 646 and 650); the rest pose: 0 points. A DIFFERENCE from the tenth's file: it gives 1,459 / 639 points
+for m3; that was counted on the older rest. What got worse is in the table on top.
+Records: `trials/sheets/pair_sheet_N.table.md` and `.key.txt`.
+
+## Step 3: the line beside the preset "open laugh"
+
+`sal.json` has a new key `presetsNote`, right after `presets` (the way `speechJawShareNote` stands beside its
+number). It cannot stand inside `presets`: `build_head.py` and `src/faces/rest.ts` read every key there as a
+face. It says: the preset keeps `sal_cigarClench` 0.7 (M89); the bake holds 1 "while the cigar is in his
+mouth"; kit/14 line 40 is quoted whole beside it ("He takes it out for his biggest laughs and his longest
+speeches": the kit holds, the lead's word of 6:29 PM) and line 128; the faces' CONTRACT section 6 numbers
+(STATED); and what the bake's 1 costs, in the sixth owner's numbers (STATED: 82 px at 0.533 s against 8 px at
+0.776 and 16 px with main's file; the cigar has no ring of points between 2 and 47 mm from its mouth end, so
+the points' count cannot see it). MEASURED: the one command before and after the words: the same two sha256.
+
+## Step 4: the grey block in the eye (numbers; then the flag)
+
+MEASURED (record: `trials/sheets/eye_lamp.table.md`). The block is the still's one area lamp ("key", 1.6 m
+square, 50 W, at (-0.9, -1.7, 0.8), about 2.1 m away) mirrored in the eyeball (roughness 0.03). Front still,
+860 px: 17 x 7 px = 7.9 x 3.3 mm, 116 / 103 px (his right / his left eye), 3.8 / 4.8 mm to the picture's left
+of the pupil's middle, grey level 134 mean and 162 most, 0 px at 250 or over. Player's eye: 88 / 66 px. The
+lamp moved to x +0.9: the block stands on the right. The lamp out of the mirror: no block. The lamp 0.2 m or
+0.05 m wide: no block (the point falls under the upper lid). Roughness 0.1: the block stays (118 / 105 px).
+THE LEAD'S RULING (6:51 PM, a Builder's decision): the tool's own still does not change; one flag, off by
+default, takes the lamp out of the eyeballs' mirror and adds nothing. BUILT: `--lamp-in-eyes=0`, commit
+93bdeaa2. MEASURED on the rest face, 860 px: without the flag 0 pixels differ from the still made before the
+flag was written (front and player's eye); with it, outside the eyes' boxes 1,639 (front) and 1,683 (player's
+eye) of 728,800 pixels differ, by 1 grey level at the most; the block is 0 px. A trial with a small lamp near
+the camera in the eyeballs' mirror (a point of light 17 / 18 px) was NOT kept: the ruling says no still shows
+a point made to look like the game's. What the game's own frame shows at the same eye: UNKNOWN from the files
+of this branch (the look's key `eyesFromBulb` is on `agent/world`).
+
+## Step 5: the rest eye toward F1's rest panel (TRIALS ONLY; sheet O, with the lead since 6:49 PM)
+
+Eight scratch builds on T1 with m3; the key (`trials/sheets/rest_eye_sheet_O.key.txt`) holds each change as
+a `tb.sh` path and both sha256; the table (`rest_eye_sheet_O.table.md`) holds every number. Letters: B = T1
+with m3; D = the pouch fuller; G = D and a deeper groove; A = D and a rolled lower lid; H = the hood lower;
+F = A and H; C = T4's raised lid (restMix eyeWide 0.25); E = the inner corner drawn 4 mm toward the nose.
+MEASURED, as measures only: the pouch stands 4.3 mm in front of the line from the lid's edge to the groove on
+B, 9.3 on D, 9.8 on G, 10.9 on A and F. The skin 10 mm over the upper lid's edge stands +5.0 mm in front of
+the edge on B, +8.5 on H, +8.7 on F; only C has a step back over the edge (1.3 mm). The iris's middle stands
+2.6 mm toward the nose from the opening's middle on B and 0.9 mm on E (E's opening is 36.5 mm wide against
+33.0). restMix eyeLookOut 0.1 (off the sheet) made it 2.9: the lids move, the ball does not turn in the file.
+On every letter: the gate 14 of 14; the blink's gap 0.0; the rest pose moves (1,214 to 3,015 of 17,777
+points). NOT RUN on the trials: faces check, the rough tier's reads, the cigar's reads. UNKNOWN: fault 18 (the
+dark tick beside the nose) on G. A CAUTION: "1 to N" in my table is read on the mesh and is not r29's ruler
+(pixels of a still: built 1 to 2.3, F1's rest panel 1 to 3.1 to 3.3); what F1 reads on mine is UNKNOWN.
+
+## Step 6: mpfb2 (MENDED, commit 2696308d; the ict_facekit head's bytes did not move)
+
+MEASURED. The cause: `viseme_sil`'s mix is empty (`speech_from_units.json` line 14), so the build moves ONE
+point by 0.1 mm to keep the name in the file (the point `mouthClose` moves most). On mpfb2's film form (19,148
+points) that is point 491 at z -85.6 mm, inside the groove under the lower lip with weight 1;
+`even_under_the_lip` gave it the move of the skin round it, which is nothing (1 point moving before the step,
+0 after), and the build stopped with "FAIL: shape viseme_sil moves nothing". On ict_facekit the point lies
+outside the groove's reach and the step leaves it. Since commit 7e3f4f23 (`git bisect` over the folder in a work tree:
+6 builds, 41 s; its parent f1d35fca gets past the line). The mend: a shape that the step would leave moving
+nothing keeps what it had. After it: the one command exit 0 with the same two sha256; mpfb2 with
+`--through --export` exit 0, 17 s (film 0ed2e9e9..., rough e87e8e78...); `rebuild_all.sh` WITHOUT `--only`
+(both templates, checks, sheets): exit 0, 367 s. The seventh open point of the tenth's file (below) is closed
+by this.
+
+## mouthUpperUp: the upper lip seen from its back (the lead's order of 6:37 and 7:01 PM; sheet P)
+
+Tool: `trials/lip_back.py` (pixels where a line from the player's eye meets a face of the skin from its BACK
+first, 0.23 mm a pixel; 6 s for 12 mixes). The laugh's other weights are the faces' sixth owner's for D1.14 at
+0.2 s: mouthSmile 0.847, jawOpen 0.714, cheekSquint 0.988, sal_cigarClench 1, mouthFrown 0.063,
+mouthShrugLower 0.09. All MEASURED on T1 with m3 (T1 reads the same: m3 moves no point there).
+
+| mouthUpperUp, both sides | 0 | 0.1 | 0.2 | 0.3 | 0.4 | 0.45 | 0.51 | 0.6 |
+|---|---|---|---|---|---|---|---|---|
+| my count, px | 0 | 6 | 24 | 127 | 291 | 368 | 445 | 585 |
+| the sixth owner's count on T1, px (STATED) | | 5 | 18 | 117 | 271 | 365 | 437 | |
+
+- A DIFFERENCE from the sixth owner's words ("the shape does it by itself past about 0.2"): mouthUpperUp ALONE
+  at 0.2: 0 px; at 0.51: 4 px; at 1: 695 px. mouthSmile alone at 0.847 and at 1: 0 px. mouthSmile 0.847 with
+  mouthUpperUp 0.51 and nothing else: 489 px. cheekSquint with mouthUpperUp: 14. jawOpen with it: 0. Without
+  the clench: 461. It is the SUM of mouthUpperUp and mouthSmile.
+- Why (the middle column of the upper lip): both shapes lift the lip's lower edge far more than the skin 3 mm
+  above it. mouthUpperUp, both sides at 1: the row at z -58.3 rises 6.0 mm, the row at z -55.4 rises 1.5 mm;
+  mouthSmile: 3.7 and 1.7. The rows are 2.9 mm apart at rest; at 0.51 and 0.847 they close by 4.0 mm and the
+  strip between them turns upside down (a sum from those lifts).
+- Where it comes from: the template's own mouthUpperUpLeft lifts every row of that column by 3.2 to 4.05 mm,
+  evenly. After the sculpt the same rows lift 0.69 to 3.73 mm: the sculpt makes the skin between the nose's
+  base and the lip's red 2.8 mm tall where the common frame has 8 mm, and the shape's lift shrinks with it
+  there but not at the lip's edge.
+- THE TRIAL (the lead's YES of 7:01 PM; letter A of sheet P; scratch tree `u1`; NOT in `sal.json`):
+  `"mouthUpperUp*": [{"op": "blob", "at": [0.00306, -0.034, -0.0612], "radius": [0.0086, 0.006, 0.0047], "move": [0, 0, 0.006]}]`
+  (sal.json's own frame; on the built head up to 1.98 mm a side, 9 mm to the side of the middle). The count,
+  B to A: 0.2: 24 to 24; 0.3: 127 to 87; 0.51: 445 to 32; 0.6: 585 to 44; mouthUpperUp alone at 1: 695 to 0;
+  both shapes at 1: 145 to 0. The rest pose: 0 points; the rest stills: 0 pixels differ. 12 of 68 shapes
+  change (the two and ten speech shapes: FF 0.81 mm, SS 0.69, DD 0.58, TH, CH, E, I 0.46, aa 0.35, nn 0.28, kk
+  0.23). The records of the teeth step, the cigar's collar, the groove, the through table, the mouth checks and
+  the stretch of the mixes are the same on A and B. The gate with A: 14 of 14. What got worse is on top. I
+  BUILT TWO, not the one the lead allowed: the second (`u2`, twice the move) counted 0 / 0 / 0 / 1 px but lifts
+  the skin above the lip (9.1 mm) past the lip's own edge (8.0 mm); it is not offered.
+- `lip_back.py --push=...` tries a blob in memory, in the BUILT head's frame; it told me 63 px at 0.51 for a
+  blob of 129 points. The whole build gave 32 px and 1,033 points: the two frames differ (the common frame is
+  about 2.1 times taller there). Trust the build, not the push.
+- NOT RUN on A: faces check, the rough tier's reads, the cigar's point counts. UNKNOWN: how it reads in motion.
+
+### The cigar's side of the upper lip (the faces' sixth owner, 6:57 PM MT, STATED; told through the lead)
+
+MEASURED by it on T1 43088b4b, by lines cast from the player's eye: with the clench at 1, jawOpen under about
+0.25 and mouthUpperUp about 0.3 or more, the upper lip's skin stands 0.5 mm or less behind the cigar's top over
+the cigar's first 6 mm from its mouth end.
+
+| row and time | skin behind the cigar's top, mm | middle | pixels |
+|---|---|---|---|
+| D1.r03 at 0.517 s | 0.09 to 0.47 | 0.25 | 95 |
+| D1.14 at 0.533 s | 0.06 to 0.31 | 0.20 | 54 |
+| before the clench bake | 0.76 to 5.27 | | 5 and 11 |
+
+Its pick is a mend on the head: the lip there 0.5 mm further out, or the cigar's ride 0.5 mm lower, under those
+three weights. NOTHING IS BUILT FOR IT. MEASURED by me: the blob of sheet P moves that place: of the 54 skin
+points within 3 mm of the cigar's first 6 mm (clench on) all 54 change, mouthUpperUpLeft by up to 1.84 mm at 1
+(1.05 forward, 1.14 up, 0.99 to his left), mouthUpperUpRight by up to 0.52 mm (0.51 back). Those are the
+largest moves of single points at weight 1; what the place moves at 0.3 a side was not counted on its own. Also from the sixth owner (STATED, `sheet21T`, D1.14 on T1): the step in
+the upper lip's edge over the teeth, px, with mouthUpperUp 0.1 / 0.2 / 0.3 / 0.4 / 0.51: 3 / 4 / 4 / 6 / 7; I
+did not measure the step. Its whole table is kept as `trials/sheets/faces_sixth_sheet21T.table.md` (STATED).
+
+## Every command and its minutes (MEASURED on this machine: 4 cores, no graphics card)
+
+| command | time |
+|---|---|
+| the one command: `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | 233 s (the first, with the installs); 270 to 278 s with trials or stills beside; 150 s alone (the last, at 7:10 PM on the branch's head: exit 0, the same two sha256 as the table above) |
+| `bash pipeline/blender/look/rebuild_all.sh` (both templates, checks, sheets) | 367 s, other jobs beside |
+| a trial build: `bash pipeline/blender/look/trials/tb.sh <tag> 'path=json' ...` (head to `out/work/h10/<tag>/`) | 19 to 21 s |
+| mpfb2 alone: `.tools/blender/blender --background --factory-startup --python pipeline/blender/look/build_head.py -- config/showcase.json Sal mpfb2 <out> --through --export` | 17 s |
+| stills: `pose_stills.py -- <glb> <out> <tag>:<mix> --views=player,front --height=0.40 --size=860 [--lamp-in-eyes=0]` | about 15 s a still alone; 68 s for two commands of 2 stills side by side |
+| `python3 pipeline/blender/look/trials/rest_eye.py <tags> [row]` (the rest eye as numbers) | under 5 s |
+| `python3 pipeline/blender/look/trials/eye_rows.py <tags> <rows>`; `bash pipeline/blender/look/trials/rd.sh <tag>` | under 5 s each |
+| `.tools/blender/blender --background --factory-startup --python pipeline/blender/look/trials/lip_back.py -- <glb> <tag>:<mix> ...` | 6 s for 12 mixes |
+| `python3 pipeline/blender/look/trials/pair_sheet.py <out base> <stills folder> <tag=letter,...> <row=label;...> [<line under the sheet>]` | 2 s |
+| `python3 pipeline/blender/look/trials/rest_letter_sheet.py` (sheet O; the command is in the file's head) | 2 s |
+| the gate (3 files, 14 tests) | 1 to 2 s |
+| `npx tsc --noEmit` | about 20 s |
+| `git bisect` over the folder for mpfb2 (in a work tree, 6 builds) | 41 s |
+| the whole `npx vitest run`, alone | 713 s |
+
+BEFORE THE WHOLE RUN: `tb.sh` makes a link `.tools` in every scratch tree (`out/work/h10/trees/<tag>/.tools`).
+Remove those links first (`find out/work -maxdepth 4 -name .tools -type l`, then `rm` each): the tenth's whole
+run had 8 page tests time out with them there; mine, with the 12 links removed, had no timeout (MEASURED; one run,
+so it fits the tenth's guess and is not proof).
+
+## The whole run
+
+`npx vitest run`, once, alone (no Blender job, no still, no build beside it; I only read its log after),
+on 466aa131 (main 7c7f3f10 merged in) with one text file changed and not yet committed
+(`trials/README.md`), started 7:12:57 PM, ended 7:24:50 PM, 713 s, exit 1 (MEASURED):
+**157 files: 154 passed, 2 failed, 1 skipped; 1,688 tests: 1,662 passed, 2 failed, 24 skipped.**
+
+The two that fail are the two known ones, neither in this builder's files:
+
+- `tests/pipeline-faces.test.ts`: "row_moods.json is what the script's how and to give today, and names only
+  moods of the table" (the file has C6.21 amused 0.9, the script gives 0.6 today).
+- `tests/sound.notebuy.test.ts`: "the laugh's string is the script's, and the two rows are in the scene's
+  order" (the laugh's string differs from the script's).
+
+The skipped file is `tests/faces.body.sal.test.ts` (8 tests; no body named). The count is the ninth's count
+(703 s there) again; the tenth's 8 timeouts did not come back. Right before it, at 7:10 PM, the one command on
+the same tree: exit 0, 150 s, film 489d6fe3..., rough 0319deb6... (the table's bytes). The commit that holds
+this file changes two text files only; the whole run was not made again after it.
+
+## What I read
+
+In full: AGENTS.md; kit/14-FACES.md; kit/04-LOOK.md; kit/addenda/README.md; kit/shared/quality-bar.md; the
+tenth's part of this file; `trials/candidates.md` and `.sh`; the trials' README, `tb.sh`, `st.sh`, `rd.sh`,
+`reads.sh`, `mixes.sh`, `setop.py`; `pose_stills.py`; r29's second read and its key; r33's key; the faces'
+CONTRACT.md section 6 (on `agent/faces`, read only); the sixth owner's `sheet21T.head.md` and its table. In
+part: addendum 009; the folder's README.md; r33's second read (the eyes); the older parts of this file;
+`rebuild_all.sh`; `build_head.py` (the shapes, the speech sets, `even_under_the_lip`, the stills); `sculpt.py`
+(`displace`). NOT read: RESULTS.md.
+
+## Open points
+
+1. Sheets N, O and P are with the lead; no reviewer's read of any of them has reached this builder.
+2. m3 is on the branch and not on main. With it the stand-in point comes nearer the upper lid's edge in the
+   smile (+2.6 to +0.9 mm) and the folds rise a little (top table). If the manager does not name it, the
+   revert is commit 77fefd0e alone.
+3. The game's own point of light in the eye: UNKNOWN here; no still of this folder shows it.
+4. `tests/look.clay.test.ts` holds nothing about the flag or about mpfb2; no test was added (a test that
+   builds mpfb2 would add 17 s and Blender to the test run: the lead's to rule).
+5. The faces check was run after m3 and after `presetsNote`, not after the later commits (they move no byte
+   of the head).
+6. Disk: 14 GB free at 7:12 PM.
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_ten
 
 FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED: T1, THE LIDS' BLINK WEIGHT AT REST 0.2 TO 0 (the manager's M84,

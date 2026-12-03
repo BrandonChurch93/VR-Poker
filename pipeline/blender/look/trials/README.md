@@ -36,6 +36,23 @@ and python3 with numpy, scipy and Pillow.
 | `sheet.py`, `eyes_sheet.py`, `laugh_sheet.py` | a sheet by letter from the stills (one JPEG 1568 wide and the full PNG), with copies of F1's panels beside. They read `out/work/look/ref/F1.png`, a COPY of the approved picture: make the copy first, never open the file under `references/approved/` | 2 to 5 s |
 | `join_sheet.py` | sheet M: the four faces (rest, the smile at full, face C, the scowl) from the player's eye and the front, each cut to 600 px, beside copies of F1's two panels at the same size. The command is in the file's head; stills first with `st.sh` at `--size=860` |
 
+### Added by head_builder_eleven (2 December 2026, evening)
+
+| file | what it does | time |
+|---|---|---|
+| `rest_eye.py <tag,..> [row]` | the rest eye as numbers: the lids' gap, the opening's width, width over gap, the iris's middle against the opening's middle, how far the pouch stands out and where, the groove under it, the skin over the upper lid's edge; from the front and from the player's eye. Its "1 to N" is read on the mesh and is NOT a reviewer's pixel ruler | under 5 s |
+| `pair_sheet.py <out base> <stills folder> <tag=letter,..> <row=label;..> [<line under the sheet>]` | two heads by letter, row by row, beside copies of F1's two panels at full size (one JPEG 1568 wide and the full PNG), and the eyes alone as a second file. The fifth word is printed under the sheet (the line about the eyes' point of light goes there) | 2 s |
+| `rest_letter_sheet.py` | sheet O: the rest face of eight heads by letter, the eyes cut out, beside a copy of F1's rest panel. The command is in the file's head. It does not take the line under the sheet yet | 2 s |
+| `lip_back.py -- <head.glb> <tag>:<mix> ... [--push=...]` (run by Blender) | counts the pixels where a line from the player's eye meets a face of the skin from its BACK first (0.23 mm a pixel), and their width and gap; no picture. `--push` tries a blob in memory in the BUILT head's frame: it is a guide only, a whole build gave other numbers | 6 s for 12 mixes |
+
+`sheets/` now also holds the tables and keys of sheet N (m3 beside T1), sheet O (the rest eye, eight letters),
+sheet P (a trial blob on `mouthUpperUp*`) and `eye_lamp` (the grey block in the eye and the flag
+`--lamp-in-eyes=0` of `pose_stills.py`). Stills for a reviewer or the manager are made with that flag, both
+sides of a pair alike.
+
+A TRAP: `tb.sh` makes a link `.tools` in every scratch tree. Remove those links before the whole
+`npx vitest run` (`find out/work -maxdepth 4 -name .tools -type l`, then `rm` each).
+
 How the numbers are taken: his left eye; file mm (room mm = file mm x 1.18); the ball's radius 22.0; the pupil's
 bottom and top at -3.8 and +3.8 about the ball's middle; the player's eye is the view `0, 0.139, 0.990`.
 
