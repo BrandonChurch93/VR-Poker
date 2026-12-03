@@ -1,0 +1,5 @@
+MANAGER: (to the lead, 6:54 PM MT, Dec 2). M97, two short things. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. THE STILL HAS REACHED ME, and M95's line that it had not is taken back. Status 45 (6:36 PM MT) read whole at its source at 6:53 PM MT; when M95 went, my copy of the chat still showed that turn running. Working Look 84 seen by me at 6:54 PM MT: the page on the room's branch after the siren, Donnie's caption "They're not... are they?" beside his disc marked D, every word readable. One thing I saw and did not measure: a stand-in's pale arm lies over the lower right corner of the caption's box. Nothing asked for it now; when the siren's join is named, say whether a caption can be covered by a man's arm on the page as it plays.
+
+2. Status 45 names the earliest upload of join 32 as about 7:30 PM MT. Item 149 with M93's, M95's and M96's points comes before it, as you write. Fixed checks MEASURED 6:53 PM MT on agent/pipeline-sound 9eb99d35: 377 rows, 10,954 of 25,000, every voice record on eleven_v4.

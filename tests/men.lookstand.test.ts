@@ -1,0 +1,120 @@
+// THE STAND-IN'S HEAD GOES ON FROM WHERE IT IS WHEN A NEW LOOK BEGINS (the lead's ruling of Dec 2, 2026,
+// 6:06 PM MT; CONTRACT.md, section L).
+//
+// WHAT THIS GUARDS. A man's slice holds four from-points of a look. Three are the faces' (`lookFromEyes`,
+// `lookFromPoint` for the head, `lookFromShoulders`): the faces' head waits 0.1 s and takes 0.5 s. The
+// fourth, `lookFromStand`, is the stand-in's own: its head arrives in 3 to 6 puppet steps (0.2 to 0.4 s).
+// For a few hours the stand-in read the faces' head (`lookFromPoint`) as its from-point. A look begun
+// under 0.6 s after the look before then threw the DRAWN head back toward the look before in one step,
+// because the faces' head had not arrived and the stand-in's had. MEASURED on those trees (seeds 2, 3,
+// 1987): looks begun under 0.6 s after the look before whose first step turned the drawn head more than
+// 0.5 rad: 21 / 32 / 27 with the stand-in's own from-point, 52 / 71 / 105 with the faces'. No test saw it:
+// the faces' tests read the faces' look, and the men's tests read no turn of the drawn head.
+//
+// Two things are held, on whole nights of the engine (`startNight`, every tick, the three men):
+//   1. On every new look `lookFromStand` is `headPointNow` of the slice as it stood before the look, at
+//      the tick the look is written for, to the tidy's last digit.
+//   2. The count of looks begun under 0.6 s after the look before whose first step turns the drawn head
+//      (`pose.facing`, what draw.ts turns the head by) more than 0.5 rad is no larger than the count the
+//      old rule gives on the same night. The old rule is made here on a copy of the slice with BOTH
+//      `lookFromStand` and `lookFromPoint` set to that `headPointNow`, so it does not lean on which of the
+//      two pose.ts reads. The counts of the three nights are pinned: they move only if the night moves.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { ManState, Vec3, World } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
+import { headPointNow, poseOf } from "../src/scenes/sal/puppet/pose";
+import { tidy3 } from "../src/scenes/sal/puppet/vec";
+
+type V = readonly [number, number, number];
+const MOST_TICKS = 400_000;
+const hz = config.clock.tickHz;
+const k = hz / config.clock.puppetStepHz;
+/** A look "begun inside the look before": under 0.6 s (the faces' head waits 0.1 s and takes 0.5 s). */
+const SOON_TICKS = Math.round(0.6 * hz);
+const BIG_TURN = 0.5;
+const angle = (a: V, b: V): number => Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(a[0], a[1], a[2]) * Math.hypot(b[0], b[1], b[2])))));
+
+/** The fields `headPointNow` reads, copied so the next step cannot change them. */
+type Look = Pick<ManState, "lookPoint" | "lookFromPoint" | "lookFromStand" | "lookSince" | "lookVariant">;
+const copyOf = (s: ManState): Look => ({
+  lookPoint: [...s.lookPoint] as Vec3,
+  lookFromPoint: [...s.lookFromPoint] as Vec3,
+  lookFromStand: s.lookFromStand ? ([...s.lookFromStand] as Vec3) : null,
+  lookSince: s.lookSince,
+  lookVariant: s.lookVariant,
+});
+
+interface Read {
+  looks: number;
+  soon: number;
+  /** New looks whose `lookFromStand` is not the old slice's `headPointNow`. */
+  wrong: string[];
+  /** Looks begun soon whose first step turns the drawn head more than BIG_TURN: as the engine wrote the slice, and by the old rule. */
+  big: number;
+  bigOld: number;
+  most: number;
+  mostAt: string;
+  lastTick: number;
+}
+
+const nightOf = (seed: number): Read => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const was: Partial<Record<ManName, { look: Look; facing: V }>> = {};
+  const read: Read = { looks: 0, soon: 0, wrong: [], big: 0, bigOld: 0, most: 0, mostAt: "", lastTick: 0 };
+  while (!world.game.over && world.tick < MOST_TICKS) {
+    night.engine.step(1);
+    const tick = world.tick;
+    for (const man of MEN) {
+      const s = world.men[man];
+      const facing = poseOf(s, tick, world.seed, CHARACTERS[man], config).facing as V;
+      const w = was[man];
+      if (w && s.lookSince !== w.look.lookSince) {
+        read.looks++;
+        const old = tidy3(headPointNow(w.look as ManState, s.lookSince, k)) as Vec3;
+        const stand = s.lookFromStand;
+        if (!stand || stand[0] !== old[0] || stand[1] !== old[1] || stand[2] !== old[2]) {
+          if (read.wrong.length < 5) read.wrong.push(`${man} at tick ${s.lookSince}: lookFromStand ${JSON.stringify(stand)}, headPointNow of the slice before ${JSON.stringify(old)}`);
+          else read.wrong.push("");
+        }
+        if (s.lookSince - w.look.lookSince < SOON_TICKS) {
+          read.soon++;
+          const turn = angle(facing, w.facing);
+          if (turn > BIG_TURN) read.big++;
+          if (turn > read.most) {
+            read.most = turn;
+            read.mostAt = `${man} at tick ${tick}, ${s.lookSince - w.look.lookSince} ticks after the look before began`;
+          }
+          const byOldRule: ManState = { ...s, lookFromStand: old, lookFromPoint: old };
+          if (angle(poseOf(byOldRule, tick, world.seed, CHARACTERS[man], config).facing as V, w.facing) > BIG_TURN) read.bigOld++;
+        }
+      }
+      was[man] = { look: copyOf(s), facing };
+    }
+  }
+  read.lastTick = world.tick;
+  return read;
+};
+
+/** MEASURED Dec 2, 2026 on the nights of this commit (the standing chains of tests/men.rowswhole.test.ts). */
+const PINNED: Record<number, number> = { 2: 21, 3: 32, 1987: 27 };
+
+describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
+  for (const seed of [2, 3, 1987]) {
+    it(`seed ${seed}: every new look starts the stand-in's head from where it is, and no more looks throw the drawn head than the old rule gives`, () => {
+      const r = nightOf(seed);
+      console.log(
+        `MEASURED seed ${seed}: last tick ${r.lastTick}; ${r.looks} new looks, ${r.soon} begun under 0.6 s after the look before; of those, first step turning the drawn head over ${BIG_TURN} rad: ${r.big} (by the old rule ${r.bigOld}); the largest such first step ${r.most.toFixed(4)} rad (${r.mostAt}); looks whose lookFromStand is not the old slice's headPointNow: ${r.wrong.length}`,
+      );
+      expect(r.looks).toBeGreaterThan(1000);
+      expect(r.soon).toBeGreaterThan(100);
+      expect(r.wrong.filter((l) => l !== "")).toEqual([]);
+      expect(r.wrong.length).toBe(0);
+      expect(r.big).toBeLessThanOrEqual(r.bigOld);
+      expect(r.big).toBe(PINNED[seed]);
+    }, 240_000);
+  }
+});

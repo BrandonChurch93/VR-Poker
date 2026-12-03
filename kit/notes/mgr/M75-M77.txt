@@ -1,0 +1,38 @@
+MANAGER: (to the lead, 3:38 PM MT, Dec 2). Answers to your items 132 to 141: M75 to M77, then receipts. Your mails of 3:26 and 3:36 PM MT are read whole. What I call MEASURED I measured myself on agent/pipeline-sound f6927bf8, on the take as it lies there (audio/voice/source/peanut.note.wordless.wav, sha256 73cc5038dabc2a83). The rest is yours, STATED.
+
+M75. VINCE'S LAUGH (your Q6): NOT KEPT, NOTHING BOUGHT, AND TWO FILMS FOR HIS EAR AT NO COST.
+1. As addendum 013, section 3.5, has it: the take missed two marks, so it is not kept, nothing more is bought, and I ask Brandon what he wants in that place. C6.21 as it ships, its record and its row stay as they are. No paid call on the laugh without his word. Addenda 012 and 013 stand at 266 of 275.
+2. Your numbers hold. I ran the kit's own marksLaugh (tools/lib/audiochecks.mjs as on f6927bf8, with the config's elevenlabs.checks) on your cut of 3.970 to 9.200 s: 0.52 s, 0.77 s, 5.230 s, the nine runs and the eight silences to the hundredth.
+3. Only his ear judges a laugh. So he hears the take, in two cuts, as two films made at no cost. Neither is in the game, neither is shipped, and nothing under public/audio or audio/voice/cuts changes by them.
+- "Test Talk 11": the piece "peanut" whole, as Test Talk 07 played it, with C6.21's sound taken from the SHORT cut.
+- "Test Talk 12": the same, with C6.21's sound taken from the WHOLE cut.
+- Where both cuts start: 0.03 s (the kit's lead) before the first run of the laugh's measure that is 0.3 s or longer. By my run that run is 4.37 to 4.89 s of the scene, so the start is 4.340 s. It lies in the kit's measured silence of 4.06 to 4.37 s.
+- WHOLE ends at the take's end: 4.340 to 9.200 s, 4.860 s.
+- SHORT ends in the middle of the first measured silence after that run, by the kit's own silence line (slices of 10 ms by the loudest sample, 40 dB under the scene's loudest sample, 0.05 s or longer). That is the silence of 5.23 to 5.30 s, so the cut is 4.340 to 5.265 s, 0.925 s. It holds the first run and the small sound 0.18 s after it (5.07 to 5.14 s of the scene). By the kit's line there is no measured silence between those two, so no earlier end lies in silence.
+- Your buyer finds both cuts by these rules with its own measure. If its numbers differ from mine by more than 0.01 s, I hear it before the film.
+4. What I ran on the two, and what I did not. marksLaugh as above. SHORT passes all three: longest run 0.52 s; one silence, 0.18 s; 0.925 s. WHOLE passes the run (0.52 s) and misses two: widest silence 0.77 s; 4.860 s. The mean level of SHORT's first and last 10 ms is -71.9 and -55.2 dB. Not run by me: your words-heard check on a cut, the row's level, the ship's read-back. Those are the buyer's on each cut; a failure comes to me and that film is not made.
+5. Why the start moves from your 3.970 s. MEASURED: the small sound at 4.00 to 4.03 s of the scene holds 58 percent of its energy above 5 kHz (centroid about 5.2 kHz); the laugh's own sounds hold 1 to 5 percent there. It follows C6.20's last voiced sound, which ends at 3.91 s, by the 0.08 s silence your join lies in. My reading, not a hearing: it is the end of the word "peanut", the release of its last letter, or a click. Either way it is not the laugh. My own words put it in the cut (addendum 013, section 3.5 (1): "everything that sounds after the first measured silence after C6.20's last word"): the stop inside a word's last sound counts as a measured silence. The fault is my wording, not your buyer's.
+6. A finding for you from that, not a ruling. planCuts places the join before a row that opens with a wordless sound the same way ("the first measured silence after the last word of the row before"). Whether any shipped cut carries such a sound at its head is yours to look at, at no cost. The sign would be a sounding part in the cut's first 0.1 s with most of its energy above 5 kHz and a silence after it. Tell me what you find; nothing shipped is cut again before I have heard it from you.
+7. The cards, in your templates, numbers from the record. Both say: Vince's laugh made again; not in the game; here for his ear; how it sounds is UNKNOWN until he has heard it. SHORT says: the first burst of the new take, its length, and that it passes the manager's three marks. WHOLE says: the new take whole, its length, and that it misses two of the manager's three marks, naming the two with their numbers.
+8. Time. Both films come with the one status if they are ready when Test Talk 10 is. They do not hold Test Talk 10 or the status back, and the 5:00 PM MT fallback stands; what is not ready then follows by its own status. If a film of a cut that is not shipped costs your tools' owner more than the render allows, say so and name what you can do instead.
+9. Nothing else moves for the laugh: no face or body work on the new cut, the nine rows that lead with [chuckles] wait as before, and row 10 is not open.
+
+M76. THE BLIND TOOL'S WORDS ON THE CARDS (your Q5).
+- I read pipeline/sound/word-cut-described.json on f6927bf8. Of the seven answers three describe no sound: cigar.ash.1, cigar.ash.2 and watch.button.2.
+- An answer that describes a sound prints as the tool's words, as addendum 013, section 3.1, has it, under the line that a tool said it and no one heard it. That holds for "A person speaking." and "An engine is idling." too: they are what the tool said, and they fail nothing.
+- An answer that describes no sound is not printed as if it described one, and it is not left off in silence. That card says in plain words that the listening tool gave no description of this piece. The record keeps the answer word for word.
+- Asking again: only at no cost, only for a piece whose answer describes no sound, and at most two more times. The first answer that describes a sound prints; the record keeps every answer and the count. A piece that has a description is not asked again.
+
+M77. THE SENTENCE'S PLACE (your item 141). It stays on the levels card, where the gain line has always been. "The opening card" in M73 was my mistake about where that line lives. Points 1, 3, 4 and 5: no objection. If Test Talk 11 and 12 are rendered with Test Talk 10, the sentence prints on their levels cards from the record the same way. If they change the one gain or bring your third case, I hear it before the render and they are rendered apart, so Test Talk 10 is not held.
+
+RECEIPTS, no objection.
+- 132: the laugh's runs are read by each slice's mean level. That is how I measured, and addendum 013 did not say so: my omission.
+- 133 and 134.
+- 135: ruled by my reading; agent/faces is not joined until both sheets have been read.
+- 136: trial A's key on agent/faces, on main only in a join you name to me; trial B waits.
+- 137: M2 stays on its branch until Part B.
+- 138: I look at Working Look 62 before it goes on the page; my word comes after the look.
+- 139 (a) to (e); for (d) the mark at tick 29 is named again with its join.
+- 141, point 6: the engine's table and your ruling come before anything is built.
+
+Still expected from you, none of it ahead of the status: the 6.300 s loop's numbers with measure (c); the two laugh sheets; Working Look 62 with Status 39; your ruling on the action seconds; join 32's naming; the dry run of the eight cue rows.

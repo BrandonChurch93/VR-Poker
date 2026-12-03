@@ -37,7 +37,7 @@ import { decode } from "./lib/loader.mjs";
 import { SOUND_TUNING, candidates, mixTake, readManifest } from "./mix.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { exportName, keepFile } from "./keep.mjs";
-import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels } from "./lib/cardvideo.mjs";
+import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 import { RADIO_M57, samplerNumberOf } from "./lib/samplers.mjs";
 
 export const USAGE = "Usage: node tools/radiosampler.mjs [--list] [--no-deliver] [--replace] [--out DIR] [--mark \"WORDS\"]\n  --out DIR  a trial: the file is made in DIR, a folder under out/work/, and is not copied to deliver/";
@@ -104,7 +104,10 @@ export const rowsOf = (plan, game) => {
     world.tick = tick;
     const p = plan.pieces.find((x) => x.startTick <= tick && tick < x.stopTick) ?? null;
     if (p) {
-      world.room.radio = { pieceId: p.id, since: p.startTick };
+      // As the room does (stepRadio of src/scenes/room/room.ts): `since` is the tick the piece's first sample
+      // sounded, or would have, so tick less since is the place in the piece. The sound system reads that and
+      // nothing more (the manager's call 191, M101).
+      world.room.radio = { pieceId: p.id, since: p.startTick - p.offsetTicks };
       world.room.radioQueue.offsetTicks = p.offsetTicks;
       last = p;
     } else {
@@ -408,6 +411,8 @@ const run = async (argv) => {
   // No card is cut (the lead's B145, as on the groups' samplers): a card that could not hold its words fails the check cardsWhole.
   const drawn = drawCardsWhole({ width, height, cards }, join(work, "cards.json"));
   const video = await encodeCards({ cards: cards.map((c) => ({ png: c.out, frames: c.frames })), wav, out, width, height, fps });
+  // The cards in the order played, with their seconds, beside the record (as the groups' sampler writes it).
+  writeCardsList(out, { name: `${name}.mp4`, by: "tools/radiosampler.mjs", fps, cards });
   const p = video.probe;
   const read = twoChannels(out);
   const backPeak = truePeakDb(read);
@@ -445,6 +450,7 @@ const run = async (argv) => {
       sounds: st.sounds, underAPiece: st.underAPiece, beforeTheFirstPiece: st.beforeTheFirstPiece, afterTheLastPiece: st.afterTheLastPiece,
       overAPiecesOwnFadeOut: st.overAPiecesOwnFadeOut, fadeOutNote: "A piece's `stop` row holds a short fade of its own. The static's `play` row is on the same tick, so for that fade the piece goes down while the static comes up. That stretch is named here and is not counted as under a piece.",
       pieces: st.pieces.map((x) => ({ id: x.id, playSeconds: x.playTick / tickHz, stopSeconds: x.stopTick / tickHz, fadeOutSeconds: x.fadeOutTicks / tickHz })),
+      theMusicsStopFade: { seconds: [...new Set(st.pieces.filter((x) => x.fadeOutTicks > 0).map((x) => x.fadeOutTicks / tickHz))], inSampler08Seconds: 0.1, note: "`seconds` is read from the `stop` rows the game's sound system wrote for the pieces in this video (its own stop fade, TUNING.stopFadeSeconds of src/sound/tuning.ts): MEASURED on this run's rows. Sound Sampler 08 was made before the tool followed the game's sound system: its rows were the tool's own, with a stop fade of 0.1 s (STATED: the fourth and sixth owners of tools/, tools/HANDOVER.md). The difference comes with following the game (the lead's ruling of Dec 2, 2026, 1:50 PM MT: it stands)." },
       measured: { inItsFullPart: staticMeasured, highestSampleBeforeTheFirstPiece: highestBeforeTheFirstPiece, highestSampleBeforeTheFirstPieceDb: highestBeforeTheFirstPiece > 0 ? num(20 * Math.log10(highestBeforeTheFirstPiece)) : null, countedAsSilenceUnderDb: OWN.silenceDb, note: "MEASURED on the sound handed to the coder, the one gain taken out again: the loudness of the video in the full part of each stretch of static (after its fade in, before its fade out), where no other row plays but what the room still holds of the piece before; and the highest sample of the video before the first piece's `play` row (0, or a number under OWN.silenceDb left by the sums of the mix, is silence)." },
       words: gapWords(st),
     },

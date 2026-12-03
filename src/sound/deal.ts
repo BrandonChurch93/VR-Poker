@@ -1,3 +1,13 @@
+// RULE A, THE MARK (the lead, Dec 2, 2026, 3:25 PM MT; the manager's call M52, step 1):
+//   "The mark of a piece is measured once, on the cut itself (`audio/sfx/cuts/<id>.piece<N>.wav`,
+//   its loudest sample), and a test holds each shipped set's own loudest sample (opus and mp3)
+//   within one tick of it."
+//   The numbers are TUNING.dealMarkSeconds (src/sound/tuning.ts), by piece from 0 (piece 0 is the cut
+//   cards.deal.piece1.wav). `npm run sound:dealmark` measures them again on the cuts and on both sets
+//   (`-- --check` fails when a number is not the cut's); tests/livesound.deal.test.ts holds them. A
+//   mark is never read from a shipped file: the two sets are coded differently and need not agree.
+//   When a piece is cut again, run the script, write its number, and run the tests.
+//
 // THE DEAL (the manager's call M49; the lead's B170 and B174): every card dealt, at the deal and at
 // the draw, sounds once, at the place where that card comes to rest.
 //
@@ -7,13 +17,21 @@
 // written; `takeDealt` below is called on every step and plans the card there and then.
 //
 // The plan of a card:
+//   the force   by the length of the card's flight (the manager's call M52, step 2: "a dealt card's
+//               force follows the length of its flight: the shortest a little under plain force, the
+//               longest a little over"). The map is config `mix.dealForce`, four starting numbers:
+//               `shortForce` for a flight of `shortFlightSeconds` or under, `longForce` for one of
+//               `longFlightSeconds` or over, even between (`forceOfFlight`). With no such group in
+//               the config, or one that cannot be read, every card has plain force
+//               (TUNING.plainForce), as before step 2. The row's `speed` is 0 and is never read as
+//               a force (B174, point 1). The force sets the level and aims the draw of the piece;
+//               the level's seeded spread stays as it is.
 //   the piece   drawn as the game draws a piece of any sound (`pieceOfForce`, src/sound/log.ts): at
-//               plain force, by the seeded stream "sound.piece.cards.deal", never the one before.
-//               "The one before" is the piece of the card that rests before this one. The row's
-//               `speed` is 0 and is never read as a force (B174, point 1).
-//   the start   the rest tick less the piece's MARK in ticks, so the mark falls on the landing. The
-//               mark is the piece's loudest sample (B174, point 2; TUNING.dealMarkSeconds). A tick
-//               is 16.7 ms, so the mark is within half a tick (8.3 ms) of the rest.
+//               the card's force, by the seeded stream "sound.piece.cards.deal", never the one
+//               before. "The one before" is the piece of the card that rests before this one.
+//   the start   the rest tick less the piece's MARK in ticks, so the mark falls on the landing
+//               (B174, point 2). See RULE A below. A tick is 16.7 ms, so the cut's mark is within
+//               half a tick (8.3 ms) of the rest.
 //   the fit     a piece whose start would be before the card leaves the hand is not in the draw
 //               (B174, point 3; B170, point 3: no sound starts before the card leaves). Where no
 //               piece is shut out, the draw is today's very own: the same stream, one read, the same
@@ -62,6 +80,8 @@ export interface PlannedCard {
   at: Vec3;
   leaveTick: number;
   restTick: number;
+  /** The card's force, 0 to 1: by its flight (config mix.dealForce), or plain force. */
+  force: number;
   /** The piece, counted from 0 (piece 0 is the file cards.deal.1). */
   take: number;
   startTick: number;
@@ -108,23 +128,62 @@ export const dealCounts = (world: Readonly<World>): DealCounts => {
 /** A piece's mark in whole ticks: how long before the rest it starts. A piece with no measured mark starts on the rest. */
 export const markTicksOf = (piece: number, tickHz: number): number => Math.round((TUNING.dealMarkSeconds[piece] ?? 0) * tickHz);
 
+/** The map of a dealt card's force by its flight: config `mix.dealForce` (M52, step 2). */
+export interface DealForceMap {
+  shortFlightSeconds: number;
+  longFlightSeconds: number;
+  shortForce: number;
+  longForce: number;
+}
+
+/**
+ * The map as the config holds it, or null: no group, a number missing or not a number, a force
+ * outside 0 to 1, or a long flight that is not longer than the short one. Null means plain force.
+ */
+export const dealForceMapOf = (mix: { dealForce?: unknown } | undefined): DealForceMap | null => {
+  const m = mix?.dealForce as Partial<DealForceMap> | undefined;
+  if (!m || typeof m !== "object") return null;
+  const num = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!num(m.shortFlightSeconds) || !num(m.longFlightSeconds) || !num(m.shortForce) || !num(m.longForce)) return null;
+  if (m.shortFlightSeconds < 0 || m.longFlightSeconds <= m.shortFlightSeconds) return null;
+  if (m.shortForce < 0 || m.shortForce > 1 || m.longForce < 0 || m.longForce > 1) return null;
+  return { shortFlightSeconds: m.shortFlightSeconds, longFlightSeconds: m.longFlightSeconds, shortForce: m.shortForce, longForce: m.longForce };
+};
+
+/**
+ * A dealt card's force by the length of its flight, in ticks from its leaving to its rest. With no
+ * map, or a flight that is no number, it is plain force exactly. To six places, as a level is.
+ */
+export const forceOfFlight = (flightTicks: number, tickHz: number, map: DealForceMap | null): number => {
+  if (!map || !Number.isFinite(flightTicks) || !(tickHz > 0)) return TUNING.plainForce;
+  const seconds = flightTicks / tickHz;
+  const along = Math.min(1, Math.max(0, (seconds - map.shortFlightSeconds) / (map.longFlightSeconds - map.shortFlightSeconds)));
+  return Math.round((map.shortForce + (map.longForce - map.shortForce) * along) * 1e6) / 1e6;
+};
+
 const isDealt = (h: { what: string }): boolean => h.what === "dealt";
 const whole = (v: unknown, or: number): number => (typeof v === "number" && Number.isFinite(v) ? Math.round(v) : or);
 
-/** Plans one card. Reads the piece's stream once, as a sound of today does. */
-export const planCard = (row: DealtRow, now: number, last: number | undefined, ranked: readonly number[], tickHz: number, draw: () => number): PlannedCard => {
+/**
+ * Plans one card. Reads the piece's stream once, as a sound of today does. `map` is the config's
+ * map of the force by the flight; left out or null, the card has plain force.
+ */
+export const planCard = (row: DealtRow, now: number, last: number | undefined, ranked: readonly number[], tickHz: number, draw: () => number, map: DealForceMap | null = null): PlannedCard => {
   // A row without a tick is taken as now, so the card still sounds once.
   const restTick = whole(row.restTick, now);
   const leaveTick = Math.min(whole(row.leaveTick, now), restTick);
+  // A row that does not give both of its ticks has no flight to read: plain force.
+  const hasFlight = typeof row.restTick === "number" && Number.isFinite(row.restTick) && typeof row.leaveTick === "number" && Number.isFinite(row.leaveTick);
+  const force = hasFlight ? forceOfFlight(restTick - leaveTick, tickHz, map) : TUNING.plainForce;
   const startOf = (piece: number) => restTick - markTicksOf(piece, tickHz);
   const fits = (piece: number) => startOf(piece) >= leaveTick && startOf(piece) >= now;
-  const pool = poolOfForce(ranked, TUNING.plainForce, last);
+  const pool = poolOfForce(ranked, force, last);
   const open = pool.filter(fits);
   const shutOut = [...new Set(pool.filter((p) => !fits(p)))];
-  const card = { card: row.id, seat: row.seat, slot: row.slot, draw: row.draw === true, at: row.at, leaveTick, restTick, shutOut };
+  const card = { card: row.id, seat: row.seat, slot: row.slot, draw: row.draw === true, at: row.at, leaveTick, restTick, force, shutOut };
   // Some piece shut out and some left: the draw among those left, one read of the same stream.
   // Nothing shut out (or none left): today's draw, untouched.
-  const take = shutOut.length && open.length ? open[Math.floor(draw() * open.length)] : pieceOfForce(ranked, TUNING.plainForce, last, draw);
+  const take = shutOut.length && open.length ? open[Math.floor(draw() * open.length)] : pieceOfForce(ranked, force, last, draw);
   const noneLeft = !fits(take);
   return { ...card, take, startTick: noneLeft ? Math.max(now, leaveTick) : startOf(take), noneLeft };
 };
@@ -141,11 +200,12 @@ export const takeDealt = (world: World, ctx: Ctx): SoundEvent[] => {
   if (rows.length) {
     const ranked = rankedOf(DEAL_ID);
     const draw = () => ctx.random.stream(`sound.piece.${DEAL_ID}`).next();
+    const map = dealForceMapOf(ctx.config.mix as { dealForce?: unknown });
     // In the order the cards come to rest; two that rest on one tick, in the order of their rows.
     const inOrder = rows.map((row, i) => ({ row, i, rest: whole(row.restTick, world.tick) })).sort((a, b) => a.rest - b.rest || a.i - b.i);
     for (const { row } of inOrder) {
       const last = s.last ? s.last.take : indexOf(world).lastPiece.get(DEAL_ID);
-      const card = planCard(row, world.tick, last, ranked, ctx.clock.tickHz, draw);
+      const card = planCard(row, world.tick, last, ranked, ctx.clock.tickHz, draw, map);
       s.counts.cards++;
       if (card.shutOut.length) s.counts.shutOut++;
       if (card.noneLeft) s.counts.noneLeft++;
@@ -159,8 +219,8 @@ export const takeDealt = (world: World, ctx: Ctx): SoundEvent[] => {
   s.waiting = s.waiting.filter((c) => c.startTick > world.tick);
   const added: SoundEvent[] = [];
   for (const c of due) {
-    // Plain force, whatever the row's `speed` says. The place is the card's own rest; the seat names it for the mix.
-    const event = sounding(world, ctx, { id: DEAL_ID, force: TUNING.plainForce, at: c.at, source: `seat:${c.seat}`, take: c.take });
+    // The card's own force (by its flight, or plain), whatever the row's `speed` says. The place is the card's own rest; the seat names it for the mix.
+    const event = sounding(world, ctx, { id: DEAL_ID, force: c.force, at: c.at, source: `seat:${c.seat}`, take: c.take });
     if (event) {
       s.counts.sounds++;
       added.push(event);

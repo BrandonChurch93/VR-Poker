@@ -9,7 +9,7 @@ import { blankView, firstNightMemory, MEN, type Happening, type HandKind, type M
 import { endOfWordTick, silentSeconds } from "./captions";
 import { conditionTrue, type ConditionFacts } from "./conditions";
 import { ROWS_BY_KIND, RESUME_LINE, LOU_LINES, NUDGES_BETWEEN_MEN, type Ctx, type Fire, type TriggerRow } from "./triggers";
-import { TUNING } from "./tuning";
+import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "./tuning";
 
 export interface TalkOptions {
   seed: number;
@@ -34,6 +34,35 @@ export interface TalkOptions {
    * always, in live play and in every other take: the talk then draws its lines as the kit says.
    */
   picks?: TalkPicks;
+  /**
+   * Where a shipped sound sounds, in seconds from the top of its file: the sound's `soundingSpanOf`
+   * (src/sound/book.ts), read from the shipped list's own numbers. The talk asks it one thing: how long
+   * the siren sounds (kit/addenda/014, section 3.5). Left out, or null for the siren: no siren starts, and
+   * the talk notes why. No length of the siren is written by hand anywhere in the talk.
+   */
+  soundingSpan?: (soundId: string) => { start: number; end: number; seconds?: number } | null | undefined;
+}
+
+/** One siren of the night (kit/addenda/014): when it was due, when it started, what the quiet held. */
+export interface SirenRecord {
+  /** The tick the schedule said a siren was due. */
+  dueTick: number;
+  /** The tick it started on: the first calm table, in a hand where no exchange or story had started. */
+  startTick: number;
+  /** The hand of the night it started in. */
+  hand: number;
+  /** The phase of the night it started in. */
+  phase: "early" | "middle" | "late";
+  /** The tick its sound ends on, by the shipped file's own numbers. */
+  soundEndTick: number;
+  /** The tick the quiet ended on: the sound's end, or the end of D1.m15 if that is later. Null while it lasts. */
+  quietEndTick: number | null;
+  /** D1.m15 was set off by this siren. */
+  setOff: boolean;
+  /** The tick D1.m15's first line started on, or null: it was not set off, or it was dropped unsaid. */
+  saidTick: number | null;
+  /** Lines of level 3 or 4 whose start came due inside the quiet and was held, and what became of each. */
+  held: { moment: string; fromTick: number; untilTick: number; then: "started after the quiet" | "dropped" }[];
 }
 
 /**
@@ -94,6 +123,10 @@ interface Play {
   ahead: boolean;
   /** A paused story whose hand ended: it waits for the next shuffle (D3.m04, then D3.m03). */
   held: boolean;
+  /** Its first line does not start before this tick (D1.m15: its own wait after the siren's fall). */
+  notBefore?: number;
+  /** The tick its next line came due inside a siren's quiet and was held back. */
+  quietHeldFrom?: number;
 }
 
 interface Voice {
@@ -135,6 +168,17 @@ export interface Talk {
   mayMove(seat: Seat, isTurn?: boolean): boolean;
   /** Is the table calm right now (kit/11-TALK.md, section 4, A calm table)? */
   calm(): boolean;
+  /**
+   * A siren is due from this tick on (the room's schedule says so). The talk starts it itself, on the first
+   * tick the table is calm in a hand where no exchange or story has started (kit/addenda/014, section 3.2).
+   * It moves no clock and says nothing. False, and nothing is done, while a siren is already due or passing,
+   * or outside a night.
+   */
+  sirenDue(): boolean;
+  /** The siren that is passing now and its quiet, or null. On the tick `startTick` equals the talk's tick, it started. */
+  siren(): { startTick: number; soundEndTick: number } | null;
+  /** Every siren of the night so far, the one passing now included. */
+  sirens(): readonly SirenRecord[];
   /** The lines being said right now. */
   saying(): { lineId: string; speaker: Man; startTick: number; endTick: number; level: number }[];
   /** Vince has seen the player's cards in this hand (B7.m01). The game asks before Vince's next turn. */
@@ -233,7 +277,11 @@ export const createTalk = (options: TalkOptions): Talk => {
   let vinceSaw = false;
   let playerFolded = false;
   let nextStoryHand = 0;
-  let sirenUntil = -1;
+  // The siren outside (kit/addenda/014). `sirenDueFrom`: the schedule said one is due and it has not started.
+  // `siren`: one is passing and the men are quiet; `play` is D1.m15 where this siren set it off.
+  let sirenDueFrom: number | null = null;
+  let siren: { record: SirenRecord; soundEnd: number; play: Play | null } | null = null;
+  let sirenLog: SirenRecord[] = [];
   let sips: number[] = [];
   let lastCauseOfMan = new Map<string, number>();
   let lastTriedCalm = -1;
@@ -269,7 +317,9 @@ export const createTalk = (options: TalkOptions): Talk => {
     shown = {};
     vinceSaw = false;
     playerFolded = false;
-    sirenUntil = -1;
+    sirenDueFrom = null;
+    siren = null;
+    sirenLog = [];
     sips = [];
     lastCauseOfMan = new Map();
     timers = [];
@@ -307,7 +357,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     answersTonight: n.dealtAnswers ?? 0,
     teller: (story()?.moment.teller as Man | undefined) ?? null,
     storyTold: (id) => startedTonight.has(id),
-    sirenPassing: now <= sirenUntil,
+    sirenPassing: siren !== null,
     callers,
   });
   const needsTrue = (needs: readonly string[]) => needs.every((name) => conditionTrue(name, facts()));
@@ -527,6 +577,10 @@ export const createTalk = (options: TalkOptions): Talk => {
     const i = queue.indexOf(play);
     if (i >= 0) queue.splice(i, 1);
     for (const p of play.items.slice(play.idx)) reserved.delete(p.lineId);
+    if (siren && play.quietHeldFrom !== undefined) {
+      siren.record.held.push({ moment: play.moment.id, fromTick: play.quietHeldFrom, untilTick: now, then: "dropped" });
+      play.quietHeldFrom = undefined;
+    }
     note(play.moment.id, why);
   };
 
@@ -591,6 +645,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     quietFrom = Math.max(quietFrom, end);
     if (!play.started) {
       play.started = true;
+      if (siren && siren.play === play) siren.record.saidTick = now;
       startedTonight.add(play.moment.id);
       if (play.kind === "exchange" || play.kind === "story") {
         talkStartedThisHand = true;
@@ -682,23 +737,89 @@ export const createTalk = (options: TalkOptions): Talk => {
     }
   };
 
+  /** The tick the play's next entry comes due, the floor and the calm of the table apart. */
+  const dueOf = (p: Play, item: Planned): number => {
+    let due: number;
+    if (!p.started) due = Math.max(item.mode === "gap" && !item.actOnly ? p.raised + item.gap : p.raised, p.notBefore ?? 0);
+    else if (item.mode === "gap" || item.mode === "cuts") due = p.lastEnd + item.gap;
+    else due = p.lastEnd;
+    if (lastStart && lastStart.cause !== p.cause && !item.actOnly) due = Math.max(due, lastStart.tick + betweenCauses);
+    return due;
+  };
+  /** Is the start of this play's next entry held back by a siren's quiet? A line of level 3 or 4 that is not D1.m15's own. */
+  const quietHolds = (p: Play): boolean => siren !== null && p.level >= 3 && p !== siren.play && p.idx < p.items.length && !p.items[p.idx].actOnly;
+
+  // ---- the siren outside (kit/addenda/014, the manager's call M69) -----------------------------
+  /** A siren that is due starts on the first tick the table is calm in a hand where no exchange or story has started. */
+  const tryStartSiren = () => {
+    if (sirenDueFrom === null || siren || !inNight || hand < 1) return;
+    if (!calmNow() || talkStartedThisHand || queue.some((p) => p.kind === "exchange" || p.kind === "story")) return;
+    const span = options.soundingSpan?.(SIREN_SOUND);
+    if (!span || !(span.end > 0)) {
+      note("", `a siren was due and does not start: the sound gave no sounding span for ${SIREN_SOUND}, and the talk writes no length of it by hand`);
+      sirenDueFrom = null;
+      return;
+    }
+    const record: SirenRecord = { dueTick: sirenDueFrom, startTick: now, hand, phase: phase(), soundEndTick: now + ticks(span.end), quietEndTick: null, setOff: false, saidTick: null, held: [] };
+    siren = { record, soundEnd: record.soundEndTick, play: null };
+    sirenLog.push(record);
+    sirenDueFrom = null;
+    // Said, not drawn (section 3.1): in the middle of the night the siren sets D1.m15 off, if it has not been
+    // said tonight. Outside the middle, or said already: the same start and the same quiet, no exchange (3.6).
+    internal("talk.siren");
+    const play = queue.find((p) => p.moment.id === SIREN_MOMENT && !p.started) ?? null;
+    if (play) {
+      // Its first line lands its own wait after the siren's fall (section 3.3).
+      play.notBefore = now + ticks(TUNING.sirenFallSeconds) + (play.items[0]?.gap ?? 0);
+      siren.play = play;
+      record.setOff = true;
+    }
+  };
+  /** The quiet ends when the siren's sound ends, or when D1.m15 ends if that is later (section 3.5). */
+  const endQuietIfOver = () => {
+    if (!siren || now < siren.soundEnd) return;
+    const p = siren.play;
+    if (p && !p.started && queue.includes(p)) {
+      // Not started when the quiet ends: stale and dropped, and it stays unsaid for the night's next siren (3.1).
+      drop(p, "the siren's sound has ended and the exchange had not started: stale and dropped; it stays unsaid for the night's next siren");
+      counts.set(p.moment.id, Math.max(0, (counts.get(p.moment.id) ?? 1) - 1));
+    } else if (p && (queue.includes(p) || speaking.some((v) => v.play === p && v.end > now))) return;
+    for (const q of queue)
+      if (q.quietHeldFrom !== undefined) {
+        siren.record.held.push({ moment: q.moment.id, fromTick: q.quietHeldFrom, untilTick: now, then: "started after the quiet" });
+        q.quietHeldFrom = undefined;
+      }
+    siren.record.quietEndTick = now;
+    siren = null;
+  };
+  const sirenDue = (): boolean => {
+    if (!inNight || sirenDueFrom !== null || siren) return false;
+    sirenDueFrom = now;
+    return true;
+  };
+
   /** The next entry of the play at the head of the queue starts, if its time has come and the floor is free. */
   const tryStart = () => {
     for (let guard = 0; guard < 64; guard++) {
       let head: Play | null = null;
       const goesFirst = (a: Play, b: Play) => (a.level !== b.level ? a.level < b.level : a.ahead !== b.ahead ? a.ahead : a.seq < b.seq);
-      for (const p of queue) if (!p.held && (!head || goesFirst(p, head))) head = p;
+      for (const p of queue) {
+        if (p.held) continue;
+        // The men are quiet while a siren passes (kit/addenda/014, section 3.4): the start of every line of
+        // level 3 or 4 but D1.m15's own is held back. It is not the head: what may be said goes past it.
+        if (quietHolds(p)) {
+          if (p.quietHeldFrom === undefined && now >= dueOf(p, p.items[p.idx])) p.quietHeldFrom = now;
+          continue;
+        }
+        if (!head || goesFirst(p, head)) head = p;
+      }
       if (!head) return;
       if (head.idx >= head.items.length) {
         queue.splice(queue.indexOf(head), 1);
         continue;
       }
       const item = head.items[head.idx];
-      let due: number;
-      if (!head.started) due = item.mode === "gap" && !item.actOnly ? head.raised + item.gap : head.raised;
-      else if (item.mode === "gap" || item.mode === "cuts") due = head.lastEnd + item.gap;
-      else due = head.lastEnd;
-      if (lastStart && lastStart.cause !== head.cause && !item.actOnly) due = Math.max(due, lastStart.tick + betweenCauses);
+      const due = dueOf(head, item);
       if (now < due) return;
       const main = mainVoice();
       if (item.actOnly) {
@@ -986,7 +1107,8 @@ export const createTalk = (options: TalkOptions): Talk => {
         if (h.man) cancel(`away.${h.man}`);
         break;
       case "siren.pass":
-        sirenUntil = now + ticks(TUNING.sirenSeconds);
+        // The same as `sirenDue()`: a siren is due, and the talk starts it at the first calm table.
+        sirenDue();
         break;
       case "sip":
         sips = [...sips.filter((t) => now - t < ticks(TUNING.sipWindowSeconds)), now];
@@ -1121,6 +1243,12 @@ export const createTalk = (options: TalkOptions): Talk => {
     for (let i = 0; i < unders.length; i++)
       if (unders[i].at <= now) {
         const u = unders.splice(i--, 1)[0];
+        // A reaction sound that comes due inside a siren's quiet is not made (kit/addenda/014, section 3.4).
+        if (siren && u.play.level >= 3 && u.play !== siren.play) {
+          reserved.delete(u.item.lineId);
+          note(u.play.moment.id, `${u.item.lineId} is not made: it came due while a siren passes and the men are quiet`);
+          continue;
+        }
         start(u.play, u.item, true);
       }
     if (!inNight) {
@@ -1130,8 +1258,12 @@ export const createTalk = (options: TalkOptions): Talk => {
     }
     if (queue.length)
       for (const p of [...queue])
-        if (p.level >= 3 && !p.started && now - p.raised > stale && p.keepUntilHand < hand) drop(p, "waited too long, went stale and was dropped (rule 1)");
-    if (!queue.length && calmNow() && lastTriedCalm !== now) {
+        // D1.m15 is stale when the siren's quiet ends, not before (kit/addenda/014, section 3.1).
+        if (p.level >= 3 && !p.started && now - p.raised > stale && p.keepUntilHand < hand && p !== siren?.play) drop(p, "waited too long, went stale and was dropped (rule 1)");
+    endQuietIfOver();
+    tryStartSiren();
+    // While a siren passes the men are quiet: nothing of their own is started at a calm table.
+    if (!siren && !queue.length && calmNow() && lastTriedCalm !== now) {
       lastTriedCalm = now;
       internal("talk.calm");
       if (!queue.length && tryWindow && !talkStartedThisHand) internal(`talk.try.${tryWindow}`);
@@ -1182,10 +1314,14 @@ export const createTalk = (options: TalkOptions): Talk => {
       // The game's own calls are said before the game goes on.
       if (queue.some((p) => p.level === 1) || liveVoices().some((v) => v.level === 1)) return false;
       // The first man's turn waits for an exchange that started at the shuffle.
-      if (inHand && turnsThisHand === 0 && queue.some((p) => p.kind === "exchange" && p.started)) return false;
+      // Not for D1.m15: it does not start at the shuffle, and the game never waits for a siren (kit/addenda/014, sections 3.4 and 4).
+      if (inHand && turnsThisHand === 0 && queue.some((p) => p.kind === "exchange" && p.started && p.moment.id !== SIREN_MOMENT)) return false;
       return true;
     },
     calm: calmNow,
+    sirenDue,
+    siren: () => (siren ? { startTick: siren.record.startTick, soundEndTick: siren.soundEnd } : null),
+    sirens: () => sirenLog,
     saying: () => liveVoices().map((v) => ({ lineId: v.lineId, speaker: v.speaker, startTick: v.start, endTick: v.end, level: v.level })),
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),

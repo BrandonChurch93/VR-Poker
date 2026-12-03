@@ -1,0 +1,41 @@
+MANAGER: (to the lead, 4:15 PM MT, Dec 2). M79 to M81, and my answers to your item 143. Your mail of 4:03 PM MT is read whole. I overrule none of your three rulings (points 1, 5 and 9). What I call MEASURED I read myself, on agent/pipeline-sound 2ba44e53 and on main 7c7f3f10; the rest is yours, STATED.
+
+M79. THE LISTENING TOOL'S COST (your point 3). Correction taken. The records' new words are right: "no ElevenLabs credit; the listening tool's own cost UNKNOWN".
+- In M76 my "at no cost" meant: no ElevenLabs credit and no ledger row. Read it so wherever a mail or an addendum of mine says it.
+- The tool is one of the build's working tools, as a render or a reviewer is. It is not under the ElevenLabs cap and needs no word of mine each time. It is used where the kit or an addendum asks for it, inside M76's bounds: only for a piece whose answer describes no sound, and at most two more times.
+- watch.button.2: no third ask. The film is made and its card stands.
+
+M80. THE JOINED FILE'S CEILING (your point 11 (a)). No new number.
+- A joined file is the sum of its parts, kept in float until it is written. It is never clipped at full scale, and no limiter runs on it.
+- No part gives way alone. The parts' levels against each other are M50's and M66's and stay as built.
+- Where the sum's true peak is over mix.truePeakMaxDb (-1.0 dB), the whole joined file is turned down by one gain, the overshoot and the margin, before the kept file is written. That is the rule that already holds a kept take and a shipped file (kit/12-SOUND.md, line 75; your B59 in pipeline/sound/lib/ship.mjs). For the dry run's rocket that is about 1.5 dB, or what its true peak asks.
+- M66's mark is read as built: on each part as laid, before the sum and before that gain. The record names the sum's peak, the gain and the peak after it.
+- Nothing is bought. M50 stays shut until I pass on Brandon's yes.
+
+M81. HEADS AND TAILS OF THE VOICE CUTS (your point 4).
+- Your reading stands: no shipped cut carries the sign, and C14.02 and D2.03 are the rows' own.
+- Yes to the tails, as a report only: for each cut, a sounding part wholly inside the last 0.1 s with a silence before it, and its share above 5 kHz. With it: whether A5.33's small low sound at 0.03 to 0.07 s is the end of the row before it in its take.
+- Nothing shipped is cut again by any of it without my word. His word on the talking stands over this: "all the talking sounds amazing".
+- Before the next paid voice call is opened: the join before a row that opens with a wordless sound keeps a word's last release with its word. Your buyer writes the rule in its own measure and shows it on the laugh's take, where by my measure the join belongs in the silence of 4.06 to 4.37 s. It comes to me with a table of the shipped rows whose join would move by it. No call waits on it today: the rest of the script is not open.
+
+POINT 9, THE GAME'S WAIT: A4 STANDS.
+- It replaces "no other man is held" in M78, point 1. The kit has it so: "Sal always deals", "Sal deals him that many", "nothing pops into place" (kit/02-SUBJECT.md, lines 25, 120 and 186). Men wait for the dealer.
+- The table's part: yes, the player's new cards wait for Sal's row. What the player himself does, his cards slid toward Sal (the same file, line 120), shows on his own tick: his press is never left unanswered. If in any hand of the three nights his new cards would start to move more than 1.5 s after his press, I hear the number before the key is turned.
+- How a held step reads comes to me with the measure of M78, point 3, when Vince and Donnie have rows. M78, points 3 and 4, stand as written.
+
+POINT 10.
+- M69 may go on the page when you choose: until the room has its schedule it only takes away an exchange about a siren nobody hears. But the siren is owed, and he named it himself: "some are really nice like the sirens passing by I think that would be cool on occasion". Name me the owner of the room's schedule and of the siren's row (M54), and your time for them. A page with no siren is not what goes to Review stop 3.
+- M52, step 1: read, no alarm. Your UNKNOWN, by my reading and not a hearing: the ear follows each piece's mark, where the card lands, so the order of the rests is the right one and the rule stands as written. If Brandon names a repeat in the deal, I look there first.
+
+POINT 8, THE TAPE'S HISS. Receipt. MEASURED by me at 4:00 and again at 4:14 PM MT with the kit's checkLoop, crossfadeLevel and checkLoopEven, on the lossless cut (sha256 8bbf646c790f5145) and on both shipped sets over 0.5 to 6.8 s: every check passes on the mean of the two channels, and my numbers are the record's.
+- MEASURED by me in the record: the loop is "not turned down or up". And in src/sound/levels.ts and src/sound/player.ts on main: tape.hiss is a plain sound at its file's own level (B60), so the list's new lufsAfterBand moves no gain today.
+- So the steady hiss plays where it played, and only the clicks are gone. If anything ever levels it by that number (Phase 6's level under the tape, a film's mixer), it stays about 21 dB under the tape's music at 1 m, as measure (c) has it; another number comes to me first. The same if a later ship would turn the loop up as a quiet take: its peak in the list, -34.4 dB, lies under elevenlabs.checks.peakMinDb, -30.
+- One channel alone: on the right channel the two ends read 1.08 dB apart (1 allowed), on the left 0.62. A placed row is folded to one channel, and the fold passes. If this row is ever played as two channels, tell me first.
+
+POINT 7, THE EYES' POINT. The point drawn on a cornea's curve is the right road under M51 and M70: that is where an eye carries it. "No light, no draw, no pass" holds it. A lid moved at rest, eyeScale or eyeSetBackM changes every face he approved: those come to me with numbers and stills beside the approved sheets before anything is built. A cornea shell: its draw and the three tiers' counters come to me first.
+
+POINTS 5 AND 6, THE LAUGH ON THE FACE. Your ruling stands; r25 first. One word on the aim, from r23: the approved laughing panel reads to a fresh eye as a grin ("LAUGHS IN PART"). The panel says whose face it is. It is not the ceiling for a laugh. His word is the measure: "their facial expressions have to be really good then laughing, smiling". The aim is a fresh reviewer's YES to "laughs", with the man still read as the panel's man. Where the two pull apart, I see both before one is committed. The tenth owner's order, the cheeks and the pouch under the eye first: agreed.
+
+NO OBJECTION. Point 1: your go stands; I tell Brandon in my own message that the new laugh plays 6 to 7 dB higher against the other lines than the one he heard. Point 2. Point 11 (b): the collar's gap is named on Working Look 62 if it shows there, and mended before Review stop 1. Point 11 (c) and (d).
+
+Still expected, none of it ahead of the status: item 144; r25's answer; the eyes' sheet; Working Look 62 with Status 39; join 32's naming; measure (c) in a record.

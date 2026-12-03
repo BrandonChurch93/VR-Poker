@@ -23,11 +23,17 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `radio.ts` | The radio's order for this folder's tests and its fetch ahead. The game's order is the room's queue (B65) |
 | `places.ts` | Where a named source is: the room's own places are read from src/scenes/room; `setPlaces` hands in others (a mouth) |
 | `book.ts` | sound/sounds.json by id |
+| `testing/dealmark.mjs` | `npm run sound:dealmark` (`-- --check`, `-- --json`): the loudest sample of each cut of `cards.deal` and of each shipped file of both sets, in seconds and ticks, against `TUNING.dealMarkSeconds` (RULE A; M52, step 1). About 1 s |
+| `testing/drawdiff.mjs` | `npm run sound:drawdiff -- --before A.take.json --after B.take.json` (`--json`): the plays whose drawn piece, tick or level differs between two takes of one night, sound by sound (M52: the count named to the manager with a join that moves a draw). Held by tests/livesound.drawdiff.test.ts. 1 to 7 s |
+| `ranked.json`, `testing/ranked.mjs` | `npm run sound:ranked` (`-- --check`): the order of every shipped sound's pieces from soft to hard, by the list's `peakDb`, written by the tool from public/audio/manifest.json and held to it by tests/livesound.ranked.test.ts (the manager's call M52, step 1). `plannedBook` of `book.ts` reads the orders and is the one book of the page and of the takes, from tick 0; nothing swaps the book after the page's fetch (`useBook` is for tests). The same file holds `spans` (the manager's call M69, kit/addenda/014): where each piece of every shipped sound that is not a loop sounds inside its own file, [start, end, seconds], copied from the list's own record (`record.sfx`, `sounding`); `soundingSpanOf(id, piece = 0)` of `book.ts` gives them out (`street.siren_pass`: 0.73 to 10.19 s of 12 s today), so no length of a sound is written by hand. Run the tool again whenever the shipped list changes |
+| `peanut.ts` | `peanutOnHead` (the manager's call M60, the lead's ruling B267): a peanut on a man's head. Bare scalp: the row `peanut.head`. A head with hair: the row `peanut.leather` at the point of the hit, its piece drawn by that row's own stream, its level `mix.peanutOnHairDb` (-6 dB, a starting number) under a plain `peanut.leather` row of the same force (`underDb` of `sounding`). No row is added. Nothing calls it yet: the caller is the unit that sees the hit, and `npm run sound:played` names it under "wait for a caller" until then (tests/livesound.peanut.test.ts) |
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
-| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph, its true peak against `mix.truePeakMaxDb` |
+| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (-0.1 dB), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). It prints the true peak beside -1 dB as a number. With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb` |
+| `testing/peakplaces.mjs`, `testing/peaks.mjs` | `npm run sound:peakplaces -- --take FILE [--tree DIR] [--parts] [--second] [--rate N]`: every place where the page's true peak stands over `mix.truePeakMaxDb`, with the tick and the rows that sound there; the loudness with the gate and with no gate; `--parts` each part alone |
 | `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)) |
+| `testing/listread.ts` | `readTheList()`: THE ONE FUNCTION OF THE BUILD that reads the sound's list in Node as the page reads it before a night in a capture (the manager's M100). `silentLengths()` for a night that reads none. See "How a night's lines are timed" below |
 | `testing/mouthguard.mjs` | `npm run sound:mouthguard`: one line alone at one mouth through the live player: the limiter's gain over A6.34 (M41, proof (ii)), the head turned and leaned (point 6), and the pair of clips of point 7 |
 | `testing/guardtone.mjs` | `npm run sound:guardtone`: what the fixed curve, the limiter and the two together add to a steady tone driven over the threshold (M41, proof (i)) |
 | `testing/liveplaced.mjs` | `npm run sound:liveplaced`: how long the first placed sound after the press is silent, in a live context |
@@ -88,6 +94,20 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   `system.ts` follows `world.room.radio`. `radioAt` of `radio.ts` is only for this folder's made-up
   night and for the fetch `TUNING.musicAheadSeconds` ahead; its gap is the low end of the room's
   span (`radioGapSeconds()`), never a number of its own.
+- THE NIGHT'S FIRST PIECE STARTS PART WAY IN, AT THE ROOM'S OWN PLACE AND NOTHING MORE (the manager's
+  call 191, M101, Dec 2, 2026). The room sets `world.room.radio.since` to the tick the piece's first
+  sample sounded, or would have: before tick 0 for the night's first. The row's `offsetTicks` is
+  `tick - since`. Until that day `system.ts` added the queue's `offsetTicks` to it a second time: the
+  first piece started at twice its place in every night, and past its file's end in some (MEASURED,
+  the engine's own night, the list read: seed 2 the room's place 2,019 ticks and the row's 4,038;
+  seed 3 1,390 and 2,780; seed 1987 5,243 and 10,486 into a file of 10,125 ticks, so the player
+  started nothing and counted the row late; seeds 1 to 200: twice in 200, past the end in 38). After
+  the mend the row's place is the room's in those 201 seeds. `tests/livesound.radiofirst.test.ts`
+  holds it on the engine's own night. A tool that says what the room would say sets `since` as the
+  room does (`tick - offsetTicks`), never the tick the row starts.
+- A row the player counts late is named, not only counted: `stats().lateRows` keeps the first
+  `TUNING.skippedKept` with why ("past the file's end", "came too late"). `npm run sound:nightguard`
+  prints each late and each not-loaded row.
 - A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
   "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
 - `bed.radio_static` does not sound while a piece plays (the manager's call M57, kit/addenda/012,
@@ -113,9 +133,10 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 level moves evenly in decibels from `TUNING.softestGain` at force 0 to 1 at force 1, with a seeded
 spread of `TUNING.levelSpreadDb` (stream `sound.level.<id>`). The piece is drawn near the force's
 place among the pieces ranked soft to hard (stream `sound.piece.<id>`), and never the piece that id
-played last. The rank is the list's order until the shipped list gives every piece a measured
-`peakDb`; then it is by `peakDb` and by nothing else (`bookFromManifest`, `useBook`). A piece's `lufs`
-sets its level and never its rank.
+played last. The rank of a shipped sound is by the shipped list's `peakDb` and by nothing
+else, read from `ranked.json` by `plannedBook` (M52, step 1): the same on the page and in a take,
+from tick 0. A sound that does not ship yet keeps the planner's count in the order of the cut. A
+piece's `lufs` sets its level and never its rank.
 
 ## The cards dealt (the manager's call M49; decisions B170 and B174)
 
@@ -125,13 +146,23 @@ Every card dealt, at the deal and at the draw, sounds once, at the place where i
 steps on every tick, after the things (`SYSTEM_ORDER`), and calls `takeDealt` on each step, so the
 row is read on the tick it is written. A row left in the list for a second tick is still one card.
 
-- The piece: drawn by `pieceOfForce` at plain force from the stream `sound.piece.cards.deal`, as any
-  sound of today. The row's `speed` is 0 and is never read as a force. "Never the one before" is
+- The force: by the length of the card's flight (the manager's call M52, step 2). The map is the
+  config's group `mix.dealForce`, four starting numbers: `shortForce` (0.45) for a flight of
+  `shortFlightSeconds` (0.5 s) or under, `longForce` (0.55) for one of `longFlightSeconds` (0.7 s)
+  or over, even between (`forceOfFlight`). With the group absent, or one that cannot be read, every
+  card has plain force (`TUNING.plainForce`, 0.5), to the digit as before step 2; a test holds that.
+  The force sets the level. It aims the draw too, and these numbers move no draw: the aim is
+  `round(force x 4)` and stays 2 from force 0.375 up to 0.625 (STATED by the arithmetic; the count
+  of changed pieces is MEASURED by `sound:drawdiff`). The row's `speed` is 0 and is never read as a
+  force. `npm run sound:dealtable` logs the map's ends and the force of each flight in `DEALT.md`.
+- The piece: drawn by `pieceOfForce` at the card's force from the stream `sound.piece.cards.deal`, as any
+  sound of today. "Never the one before" is
   the piece of the card that RESTS before this one. The log is in the order the pieces start, and
   two cards can change places there, because the marks of the pieces differ.
 - The start: the rest tick less the piece's mark in whole ticks. THE MARK is the piece's loudest
-  sample (`TUNING.dealMarkSeconds`, MEASURED on the shipped files; the last sample within 20 dB of
-  the top is beside it and used by nothing). A tick is 16.7 ms, so the mark is within 8.3 ms of the
+  sample, MEASURED once on the cut itself (RULE A, at the head of `deal.ts`; `TUNING.dealMarkSeconds`;
+  `npm run sound:dealmark`, `-- --check`), and a test holds each shipped set's own loudest sample
+  within one tick of it (the last sample within 20 dB of the top is beside it and used by nothing). A tick is 16.7 ms, so the mark is within 8.3 ms of the
   rest. What an ear takes as the card's stop is UNKNOWN.
 - The fit: a piece that would start before the card leaves the hand is not in the draw. Where no
   piece is shut out, the draw is today's own: the same stream, one read, the same piece.
@@ -152,6 +183,34 @@ The proof is a table by a tool: `npm run sound:dealtable -- --preset hand.whole 
 from the log, and writes `out/work/sound/dealtable.<preset>.s<seed>.md`: every card with its seat,
 slot, leaving tick, rest tick, piece, start tick, the mark's distance from the rest in ms and the
 place it sounds, and the counts. It exits 1 when the cards and the sounds are not equal in number.
+
+## How a night's lines are timed: the list read, or silent lengths (the manager's call M100)
+
+The page reads the sound's list before a night (`src/main.ts`, `start`: `sound.prepareList()`, then
+the word times), in live play and in a capture alike. So each line that has a voice file lasts its
+file's length: 76 of 657 lines on Dec 2, 2026 (MEASURED). A night made in Node by `startNight` with
+no list read gives every line its silent length. It is another night: seeds 2, 3 and 1987 end in
+ticks 68,407 / 97,198 / 115,189 with the list read and in 67,059 / 96,524 / 113,921 with silent
+lengths (street off, MEASURED on main 8f7245d7).
+
+- THE RULE (the manager, Dec 2, 2026, 7:36 PM MT): "Every number of a night or a take, to me or to
+  Brandon, says how its lines were timed: the list read, or silent lengths." What is said of the
+  page is measured with the list read.
+- THE ONE FUNCTION: `readTheList()` of `testing/listread.ts`. It reads `public/audio/manifest.json`
+  from disk through `sound.prepareList()` (a stand-in in `globalThis.fetch` for that one address,
+  put back as it was found), then hands the word times to the captions as `loadWordTimes` of
+  `src/main.ts` does. It throws when the list is not read or times no line. Its answer carries
+  `said`, one line to print. It cannot be undone in a process: the page's `sound` keeps its list.
+  A night with silent lengths is made in a process that never called it; `silentLengths()` gives
+  that night's line to print and throws if the list is read after all.
+- THE TOOLS: every tool of this folder that makes its own night or take in Node reads the list by
+  default and takes `--silent-lengths` for Node's old night. Its first printed line and its record
+  say which. The records and the kept takes of the two ways have different names (`.silent` in the
+  name for silent lengths).
+- A take made by `npm run take` is made in the page: the list read.
+- `tests/livesound.listread.test.ts` holds the function and the two nights of seed 2.
+- MEASURED on seed 2 (Dec 2, 2026, 7:53 PM MT): with the list read, handing the word times to the
+  captions or not moves no tick and no sound row (the same bytes of `world.sound.events`).
 
 ## The start (addendum 005)
 

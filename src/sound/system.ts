@@ -107,9 +107,15 @@ const stepRadio = (world: World, ctx: Ctx, tick: number) => {
   if (mine && mine.id !== wanted) quiet(world, ctx, RADIO_KEY);
   // The radio's piece sounds once: where another system has written its row (the room, under a key of
   // its own), none is added. The piece starts where the radio is in it: the night's first, part way in.
+  // THE ROW'S PLACE IS THE ROOM'S PLACE IN THE PIECE AND NOTHING MORE (the manager's call 191, M101,
+  // Dec 2, 2026). The room sets `since` to the tick the piece's first sample sounded, or would have
+  // (stepRadio of src/scenes/room/room.ts): the night's first piece began before the player sat down,
+  // so its `since` lies before tick 0, and `tick - since` is the place in the piece. The queue's
+  // `offsetTicks` is already inside `since`. Until this mend it was added a second time here, and the
+  // night's first piece started at twice the room's place: past the file's end in some nights.
   const there = radioOpen(world, ctx).some(([, o]) => o.id === wanted);
   if (wanted && !there && ctx.config.music.radio.some((p) => p.id === wanted)) {
-    const into = (world.room.radioQueue?.offsetTicks ?? 0) + Math.max(0, tick - world.room.radio.since);
+    const into = Math.max(0, tick - world.room.radio.since);
     addSound(world, { id: wanted, kind: "music", source: RADIO_KEY, at: placeOf(RADIO_KEY, world, ctx.config), key: RADIO_KEY, offsetTicks: into });
   }
   stepStatic(world, ctx, tick);

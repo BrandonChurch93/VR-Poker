@@ -57,6 +57,19 @@ export interface SkippedRow {
   file: string;
 }
 
+/** A row the player counted late and did not start. */
+export interface LateRow {
+  id: string;
+  key: string | null;
+  tick: number;
+  /** "past the file's end": the row asks for a place at or past its file's end. "came too late": a one-shot read too long after its tick. */
+  why: "past the file's end" | "came too late";
+  /** The place the row asked for, in seconds into its file. */
+  intoSeconds: number;
+  /** The decoded file's length in seconds, where it was read. */
+  fileSeconds: number | null;
+}
+
 export interface PlayerStats {
   running: boolean;
   started: number;
@@ -69,6 +82,8 @@ export interface PlayerStats {
   noLevel: number;
   /** The first rows skipped for a file not loaded (at most TUNING.skippedKept), each with the state its file was in. */
   skipped: SkippedRow[];
+  /** The first rows counted late (at most TUNING.skippedKept), each with why: so a record names the row and not only a count (the manager's call 191, M101). */
+  lateRows: LateRow[];
   /** Lines started with a gain held under mix.voiceLufs by their own peak (decision B50). */
   heldByPeak: number;
   /**
@@ -431,6 +446,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
   const skipped: SkippedRow[] = [];
+  const lateRows: LateRow[] = [];
+  /** Counts a row late, and keeps the first few to name them. Nothing that plays reads it. */
+  const countLate = (row: SoundEvent, why: LateRow["why"], intoSeconds: number, fileSeconds: number | null) => {
+    counts.late++;
+    if (lateRows.length < TUNING.skippedKept) lateRows.push({ id: row.id, key: row.key, tick: row.tick, why, intoSeconds, fileSeconds });
+  };
   /** Counts a row skipped for a file not loaded, and keeps the first few to name them in the stats line. */
   const skip = (row: SoundEvent) => {
     counts.notLoaded++;
@@ -546,7 +567,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     } else {
       if (into >= buffer.duration) {
         for (const n of [source, ...nodes]) n.disconnect();
-        counts.late++;
+        countLate(row, "past the file's end", into, buffer.duration);
         return true;
       }
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
@@ -580,7 +601,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     const late = lateTicks / clock.tickHz > TUNING.lateSeconds;
     const long = row.loop || row.kind === "music" || row.kind === "line";
     if (late && !long) {
-      counts.late++;
+      countLate(row, "came too late", ((row.offsetTicks + lateTicks) / clock.tickHz) * row.rate, null);
       return;
     }
     if (begin(row, late ? lateTicks : 0)) return;
@@ -714,7 +735,7 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
         turnTable(voice ? db(-mix.voiceOverRestMinDb) : 1, TUNING.duckSeconds);
       }
     },
-    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], heldByPeak: counts.heldByPeak, ...guardStats() }),
+    stats: (): PlayerStats => ({ running, started: counts.started, playing: keyed.size + loose.size, waitingForFile: waiting.size, notLoaded: counts.notLoaded, late: counts.late, unknown: counts.unknown, noLevel: counts.noLevel, skipped: [...skipped], lateRows: [...lateRows], heldByPeak: counts.heldByPeak, ...guardStats() }),
     /** For tests: the keys sounding now. */
     sounding: (): string[] => [...keyed.keys()].sort(),
     buses,

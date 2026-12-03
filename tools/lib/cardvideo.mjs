@@ -45,7 +45,7 @@ export const nextCardOf = (card, block, rest, out) => ({
  */
 export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = {}) => {
   const first = draw(spec, specFile);
-  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, ...(first.cards[i].cut?.length ? { cut: [...first.cards[i].cut] } : {}), parts: [card.out], ranOn: null }));
+  const cards = spec.cards.map((card, i) => ({ out: card.out, shortened: !!first.cards[i].shortened, ...(first.cards[i].cut?.length ? { cut: [...first.cards[i].cut] } : {}), ...(first.cards[i].told?.length ? { told: first.cards[i].told.map((t) => ({ ...t })) } : {}), parts: [card.out], ranOn: null }));
   let open = spec.cards.map((card, i) => ({ i, card, drawn: first.cards[i] })).filter((o) => o.drawn.runOn?.length);
   for (let k = 2; open.length; k++) {
     if (k > most) throw new Error(`A card's words still do not fit after ${most} cards: ${open.map((o) => spec.cards[o.i].out).join(", ")}.`);
@@ -74,6 +74,37 @@ export const drawCardsWhole = (spec, specFile, { most = 8, draw = drawCards } = 
  * card for a time of its own has no time for a second picture). Pure. `drawn` is drawCardsWhole's answer.
  */
 export const cardsWholeOf = (drawn) => drawn.cards.length > 0 && drawn.cards.every((c) => !c.shortened && c.parts.length === 1);
+
+/**
+ * The list of a video's cards as text: one line a card in the order played, with the second it comes up and
+ * how long it is up. Pure. `cards` is [{ out, frames, counter, title, footer }]: the cards as they were drawn,
+ * each with the frames it is shown for. `by` names the tool. The numbers are the ones the video was made from.
+ */
+export const cardsListText = ({ name, by, fps, cards }) => {
+  const t = (v) => v.toFixed(2).padStart(7);
+  const one = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
+  const total = cards.reduce((a, c) => a + c.frames, 0);
+  const lines = [
+    name,
+    `The cards in the order played: ${cards.length} cards, ${Number((total / fps).toFixed(4))} s. Made by ${by} from the cards it drew.`,
+    "Each line: card (its picture's name) | comes up at (s) | is up for (s) | what the card is | its foot",
+  ];
+  let frame = 0;
+  for (const c of cards) {
+    const what = [one(c.counter), one(c.title)].filter(Boolean).join(": ") || "-";
+    lines.push(`${one(c.out).split(/[\\/]/).pop().replace(/\.png$/i, "").padStart(6)} | ${t(frame / fps)} | ${t(c.frames / fps)} | ${what} | ${one(c.footer) || "-"}`);
+    frame += c.frames;
+  }
+  lines.push(`   end | ${t(total / fps)}`);
+  return `${lines.join("\n")}\n`;
+};
+
+/** Writes the cards' list beside a video (NAME.mp4.cards.txt) and returns the path. */
+export const writeCardsList = (out, list) => {
+  const file = `${out}.cards.txt`;
+  writeFileSync(file, cardsListText(list));
+  return file;
+};
 
 /** The sound coder of every card video: one place, so a trial of the sound alone meets the same coder as the finished file. */
 export const AUDIO = { codec: "aac", kbps: 192 };

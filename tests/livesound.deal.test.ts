@@ -10,12 +10,12 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, SYSTEM_ORDER, type Ctx, type Inputs, type System, type Vec3, type World } from "../src/core/world";
-import { DEAL_ID, dealCounts, markTicksOf, planCard, takeDealt, type DealtRow } from "../src/sound/deal";
+import { DEAL_ID, dealCounts, dealForceMapOf, forceOfFlight, markTicksOf, planCard, takeDealt, type DealForceMap, type DealtRow } from "../src/sound/deal";
 import { gainOfForce, pieceOfForce, poolOfForce, rankedOf, sounding } from "../src/sound/log";
 import { createSoundSystem, soundOfHappening } from "../src/sound/system";
 import { TUNING } from "../src/sound/tuning";
 // @ts-expect-error a plain script of node, with no types of its own
-import { dealTable, offValues, summaryText, tableText } from "../src/sound/testing/dealtable.mjs";
+import { dealTable, forceText, offValues, summaryText, tableText } from "../src/sound/testing/dealtable.mjs";
 
 const HZ = clockNumbers(config).tickHz;
 const ctxOf = (seed: number): Ctx => ({ config, random: createRandom(seed), clock: clockNumbers(config) });
@@ -64,9 +64,9 @@ const handPlan = (dealTick: number, gap = 13, speed = 0) => {
 };
 
 /** Steps the made-up table and the sound system in the game's own order (SYSTEM_ORDER), tick by tick. */
-const playHand = (seed: number, hand: ReturnType<typeof handPlan>, seen?: (world: World, tick: number) => void) => {
-  const ctx = ctxOf(seed);
-  const world = emptyWorld(config, seed, "capture");
+const playHand = (seed: number, hand: ReturnType<typeof handPlan>, seen?: (world: World, tick: number) => void, cfg: typeof config = config) => {
+  const ctx: Ctx = { ...ctxOf(seed), config: cfg };
+  const world = emptyWorld(cfg, seed, "capture");
   const systems = [createSoundSystem(), madeUpTable(hand.plan)].sort((a, b) => SYSTEM_ORDER.indexOf(a.slot as never) - SYSTEM_ORDER.indexOf(b.slot as never));
   expect(systems.map((s) => s.slot)).toEqual(["things", "sound"]);
   for (const s of systems) s.init?.(world, ctx);
@@ -76,6 +76,13 @@ const playHand = (seed: number, hand: ReturnType<typeof handPlan>, seen?: (world
     seen?.(world, tick);
   }
   return { world, deals: world.sound.events.filter((e) => e.id === DEAL_ID && e.action === "play") };
+};
+
+/** The config with the group mix.dealForce taken out: the tree as it was before M52's step 2 (every card at plain force). */
+const without = (): typeof config => {
+  const c = JSON.parse(JSON.stringify(config)) as typeof config;
+  delete (c.mix as { dealForce?: unknown }).dealForce;
+  return c;
 };
 
 const same = (a: Vec3 | null, b: Vec3) => a !== null && a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
@@ -193,41 +200,55 @@ describe("the deal: the table of the proof (npm run sound:dealtable)", () => {
   });
 });
 
-describe("the deal: the force (B174, point 1)", () => {
-  it("a `dealt` row sounds at plain force whatever its `speed` says", () => {
-    const still = playHand(2, handPlan(500, 13, 0)).deals;
-    for (const speed of [0.6, 5, -3, Number.NaN]) {
-      const fast = playHand(2, handPlan(500, 13, speed)).deals;
-      expect(fast, `speed ${speed}`).toEqual(still);
-    }
-    // Plain force: the level of force 0.5, moved by the seeded spread and by nothing else.
-    const plain = gainOfForce(TUNING.plainForce);
+describe("the deal: the force (B174, point 1; M52, step 2)", () => {
+  it("a `dealt` row's force is never its `speed`: it is the force of its flight (config mix.dealForce), and plain force with no such group", () => {
     const spread = Math.pow(10, TUNING.levelSpreadDb / 20);
-    for (const e of still) {
-      expect(e.gain).toBeGreaterThanOrEqual(plain / spread - 1e-6);
-      expect(e.gain).toBeLessThanOrEqual(plain * spread + 1e-6);
-    }
-    // And the piece is one of the three that plain force draws among.
     const own = new Set(poolOfForce(rankedOf(DEAL_ID), TUNING.plainForce, undefined));
-    for (const e of still) expect(own.has(e.take)).toBe(true);
+    for (const cfg of [config, without()]) {
+      const map = dealForceMapOf(cfg.mix);
+      expect(map === null).toBe(cfg !== config);
+      const still = playHand(2, handPlan(500, 13, 0), undefined, cfg).deals;
+      for (const speed of [0.6, 5, -3, Number.NaN]) {
+        const fast = playHand(2, handPlan(500, 13, speed), undefined, cfg).deals;
+        expect(fast, `speed ${speed}`).toEqual(still);
+      }
+      // The level of each card: that of its own force, moved by the seeded spread and by nothing else.
+      // With no group the force is plain force (0.5) for every card, as B174 (1) had it.
+      const hand = handPlan(500, 13, 0);
+      const deals = playHand(2, hand, undefined, cfg).deals;
+      expect(deals).toEqual(still);
+      for (const row of hand.rows) {
+        const e = soundOf(deals, row)[0];
+        const force = forceOfFlight(row.restTick - row.leaveTick, HZ, map);
+        if (!map) expect(force).toBe(TUNING.plainForce);
+        expect(e.gain, row.id).toBeGreaterThanOrEqual(gainOfForce(force) / spread - 1e-6);
+        expect(e.gain, row.id).toBeLessThanOrEqual(gainOfForce(force) * spread + 1e-6);
+        // And the piece is one of the three that plain force draws among: the map moves no draw.
+        expect(own.has(e.take), row.id).toBe(true);
+      }
+    }
   });
 });
 
 describe("the deal: the draw (B174, point 3)", () => {
   it("where no piece is shut out the draw is today's own: the same stream, the same number of reads, the same piece", () => {
+    for (const cfg of [config, without()])
     for (let seed = 1; seed <= 40; seed++) {
-      // Today's way: `sounding` on the tick of each event.
-      const ctxA = ctxOf(seed);
-      const a = emptyWorld(config, seed, "capture");
+      // The force of a flight of 45 ticks: by the config's map (M52, step 2), or plain force with no group.
+      const force = forceOfFlight(45, HZ, dealForceMapOf(cfg.mix));
+      expect(force).toBe(cfg === config ? 0.55 : TUNING.plainForce);
+      // Today's way: `sounding` on the tick of each event, at that force.
+      const ctxA: Ctx = { ...ctxOf(seed), config: cfg };
+      const a = emptyWorld(cfg, seed, "capture");
       a.sound = { events: [] };
       const today: number[] = [];
       for (let i = 0; i < 30; i++) {
         a.tick = 10 + i;
-        today.push(sounding(a, ctxA, { id: DEAL_ID, force: TUNING.plainForce })!.take);
+        today.push(sounding(a, ctxA, { id: DEAL_ID, force })!.take);
       }
       // The deal's way: thirty cards with long flights, so that nothing is shut out.
-      const ctxB = ctxOf(seed);
-      const b = emptyWorld(config, seed, "capture");
+      const ctxB: Ctx = { ...ctxOf(seed), config: cfg };
+      const b = emptyWorld(cfg, seed, "capture");
       b.sound = { events: [] };
       for (let i = 0; i < 30; i++) (b.things.happened as unknown[]).push(dealt(i, i % 4, i % 5, 10 + i * 50, 10 + i * 50 + 45));
       for (let tick = 1; tick <= 1600; tick++) {
@@ -302,7 +323,7 @@ describe("the deal: the draw (B174, point 3)", () => {
   });
 });
 
-describe("the deal: the mark of each piece, measured on the files that ship (B174, point 2)", () => {
+describe("the deal: the mark of each piece, measured once on the cut (RULE A; B174, point 2; M52, step 1)", () => {
   const R = 48000;
   const decode = (file: string) => {
     const b = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-f", "f32le", "-ac", "1", "-ar", String(R), "-"], { maxBuffer: 1 << 26 });
@@ -316,34 +337,194 @@ describe("the deal: the mark of each piece, measured on the files that ship (B17
     for (let i = x.length - 1; i > at; i--) if (Math.abs(x[i]) >= top * Math.pow(10, -20 / 20)) { last = i; break; }
     return { loudest: at / R, lastWithin20Db: last / R, seconds: x.length / R };
   };
-  const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { pieces: { file: string; seconds: number }[] }> };
+  const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { pieces: { file: string; seconds: number; source?: string }[] }> };
   const pieces = list.items[DEAL_ID].pieces;
+  const cutOf = (i: number) => `audio/sfx/cuts/${DEAL_ID}.piece${i + 1}.wav`;
+  const cuts = pieces.map((_, i) => marks(decode(cutOf(i))));
 
-  it("the numbers of src/sound/tuning.ts are those of the first set's files, piece by piece", () => {
+  it("the numbers of src/sound/tuning.ts are the cuts' own loudest samples, piece by piece, to 0.00005 s", () => {
     expect(pieces.map((p) => p.file)).toEqual([1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`));
     expect(TUNING.dealMarkSeconds.length).toBe(pieces.length);
+    pieces.forEach((p, i) => {
+      expect(existsSync(cutOf(i)), cutOf(i)).toBe(true);
+      // The shipped list names the same cut as the piece's source.
+      expect(p.source, p.file).toBe(cutOf(i));
+      // The number is written to four places: it is the cut's, rounded, and nothing else.
+      expect(TUNING.dealMarkSeconds[i], `${cutOf(i)} loudest at ${cuts[i].loudest}`).toBe(Math.round(cuts[i].loudest * 1e4) / 1e4);
+      // The mark lies inside the piece, and the cut is as long as the list says the piece is.
+      expect(cuts[i].loudest).toBeLessThan(p.seconds);
+      expect(Math.abs(cuts[i].seconds - p.seconds)).toBeLessThan(0.02);
+    });
+    // MEASURED Dec 2, 2026: the five marks and their ticks.
+    expect([...TUNING.dealMarkSeconds]).toEqual([0.4831, 0.5393, 0.3966, 0.4371, 0.1877]);
+    expect(pieces.map((_, i) => markTicksOf(i, HZ))).toEqual([29, 32, 24, 26, 11]);
+  });
+
+  it("each shipped set's own loudest sample, opus and mp3, is within one tick of the cut's, for every piece", () => {
+    expect(Object.keys(list.sets).sort()).toEqual(["first", "second"]);
+    expect([list.sets.first.dir, list.sets.second.dir]).toEqual(["opus", "mp3"]);
+    const off: Record<string, number[]> = {};
+    for (const [name, set] of Object.entries(list.sets)) {
+      off[name] = pieces.map((p, i) => {
+        const file = `public/audio/${set.dir}/${p.file}.${set.ext}`;
+        expect(existsSync(file), file).toBe(true);
+        const m = marks(decode(file));
+        expect(Math.abs(m.loudest - cuts[i].loudest), `${file} loudest at ${m.loudest}, the cut's at ${cuts[i].loudest}`).toBeLessThan(1 / HZ);
+        expect(Math.abs(m.seconds - p.seconds), file).toBeLessThan(0.02);
+        return Math.round((m.loudest - cuts[i].loudest) * HZ * 100) / 100;
+      });
+    }
+    // MEASURED Dec 2, 2026, in ticks from the cut: one file stands off, the first set's piece 0.
+    expect(off.first).toEqual([0.64, 0, 0, 0, 0]);
+    expect(off.second).toEqual([0, 0, 0, 0, 0]);
+  });
+
+  it("the other number of the record (used by nothing) is still the first set's: the last sample within 20 dB of the loudest", () => {
     expect(TUNING.dealLastWithin20DbSeconds.length).toBe(pieces.length);
     const set = list.sets.first;
     pieces.forEach((p, i) => {
-      const file = `public/audio/${set.dir}/${p.file}.${set.ext}`;
-      expect(existsSync(file), file).toBe(true);
-      const m = marks(decode(file));
-      expect(Math.abs(m.loudest - TUNING.dealMarkSeconds[i]), `${p.file} loudest at ${m.loudest}`).toBeLessThan(0.0005);
+      const m = marks(decode(`public/audio/${set.dir}/${p.file}.${set.ext}`));
       expect(Math.abs(m.lastWithin20Db - TUNING.dealLastWithin20DbSeconds[i]), `${p.file} last within 20 dB at ${m.lastWithin20Db}`).toBeLessThan(0.001);
-      // The mark lies inside the piece, and the piece is as long as the list says.
-      expect(m.loudest).toBeLessThan(p.seconds);
-      expect(Math.abs(m.seconds - p.seconds)).toBeLessThan(0.02);
     });
   });
 
-  it("the second set's files have the same mark in whole ticks, for every piece that plain force draws", () => {
-    const set = list.sets.second;
-    const own = new Set(poolOfForce(rankedOf(DEAL_ID), TUNING.plainForce, undefined));
-    pieces.forEach((p, i) => {
-      const m = marks(decode(`public/audio/${set.dir}/${p.file}.${set.ext}`));
-      // Every piece within one tick; the pieces that are drawn today, within half a tick of the tuning's tick.
-      expect(Math.abs(m.loudest - TUNING.dealMarkSeconds[i]), `${p.file} loudest at ${m.loudest}`).toBeLessThan(1 / HZ);
-      if (own.has(i)) expect(Math.abs(m.loudest * HZ - markTicksOf(i, HZ)), `${p.file}`).toBeLessThanOrEqual(0.5);
-    });
+  it("the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none", async () => {
+    const t = (await import("../src/sound/testing/dealmark.mjs" as string)) as {
+      dealMarks(): { piece: number; cut: string; seconds: number; tick: number; sets: Record<string, { ticksFromCut: number }> }[];
+      tuningMarks(): number[];
+      markFaults(rows: unknown[], tuning: number[]): string[];
+    };
+    const rows = t.dealMarks();
+    expect(rows.map((r) => r.cut)).toEqual(pieces.map((_, i) => cutOf(i)));
+    expect(rows.map((r) => Math.round(r.seconds * 1e4) / 1e4)).toEqual([...TUNING.dealMarkSeconds]);
+    expect(rows.map((r) => r.tick)).toEqual(pieces.map((_, i) => markTicksOf(i, HZ)));
+    expect(t.tuningMarks()).toEqual([...TUNING.dealMarkSeconds]);
+    expect(t.markFaults(rows, t.tuningMarks())).toEqual([]);
+    // A number that is not the cut's is faulted, and so is a set that stands a tick away.
+    expect(t.markFaults(rows, [0.4938, 0.5393, 0.3966, 0.4371, 0.1877]).length).toBe(1);
+    const moved = rows.map((r, i) => (i === 2 ? { ...r, sets: { ...r.sets, second: { ...r.sets.second, ticksFromCut: 1 } } } : r));
+    expect(t.markFaults(moved, t.tuningMarks()).length).toBe(1);
   });
+});
+
+describe("the deal: a card's force follows the length of its flight (the manager's call M52, step 2; config mix.dealForce)", () => {
+  const MAP: DealForceMap = { shortFlightSeconds: 0.5, longFlightSeconds: 0.7, shortForce: 0.45, longForce: 0.55 };
+  const dbOver = (force: number) => 20 * Math.log10(gainOfForce(force) / gainOfForce(TUNING.plainForce));
+
+  it("the config holds the four starting numbers, and the note says what they are", () => {
+    const raw = JSON.parse(readFileSync("config/showcase.json", "utf8")) as { mix: { dealForce: DealForceMap; note: string } };
+    expect(raw.mix.dealForce).toEqual(MAP);
+    expect(dealForceMapOf(config.mix)).toEqual(MAP);
+    expect(raw.mix.note).toContain("dealForce: a dealt card's force by the length of its flight (the manager's call M52, step 2): shortForce at shortFlightSeconds or under, longForce at longFlightSeconds or over, even between. Starting numbers; nobody in the build has heard them.");
+    // "The shortest a little under plain force, the longest a little over" (M52).
+    expect(MAP.shortForce).toBeLessThan(TUNING.plainForce);
+    expect(MAP.longForce).toBeGreaterThan(TUNING.plainForce);
+  });
+
+  it("the map: shortForce at the short flight or under, longForce at the long one or over, even between", () => {
+    expect(forceOfFlight(30, HZ, MAP)).toBe(0.45);
+    expect(forceOfFlight(0, HZ, MAP)).toBe(0.45);
+    expect(forceOfFlight(12, HZ, MAP)).toBe(0.45);
+    expect(forceOfFlight(36, HZ, MAP)).toBe(0.5);
+    expect(forceOfFlight(42, HZ, MAP)).toBe(0.55);
+    expect(forceOfFlight(600, HZ, MAP)).toBe(0.55);
+    // It rises with the flight and never leaves the two ends.
+    let before = -1;
+    for (let flight = 0; flight <= 80; flight++) {
+      const f = forceOfFlight(flight, HZ, MAP);
+      expect(f).toBeGreaterThanOrEqual(before);
+      expect(f).toBeGreaterThanOrEqual(MAP.shortForce);
+      expect(f).toBeLessThanOrEqual(MAP.longForce);
+      before = f;
+    }
+    // The clock's rate is read: the same flight in seconds gives the same force.
+    expect(forceOfFlight(72, 120, MAP)).toBe(forceOfFlight(36, 60, MAP));
+  });
+
+  it("the four flights the game deals today (30, 38, 39 and 41 ticks): the forces, and the level of each against plain force", () => {
+    const flights = [30, 38, 39, 41];
+    expect(flights.map((f) => forceOfFlight(f, HZ, MAP))).toEqual([0.45, 0.516667, 0.525, 0.541667]);
+    expect(flights.map((f) => Math.round(dbOver(forceOfFlight(f, HZ, MAP)) * 100) / 100)).toEqual([-0.9, 0.3, 0.45, 0.75]);
+    // No force of the map aims the draw at another place of the five than plain force does: the same pieces, the same pool.
+    const ranked = rankedOf(DEAL_ID);
+    for (let flight = 0; flight <= 80; flight++)
+      for (const last of [undefined, ...ranked]) expect(poolOfForce(ranked, forceOfFlight(flight, HZ, MAP), last), `flight ${flight}`).toEqual(poolOfForce(ranked, TUNING.plainForce, last));
+  });
+
+  it("no map, or a map that cannot be read, is plain force exactly", () => {
+    for (const flight of [0, 30, 36, 41, 600, Number.NaN]) expect(forceOfFlight(flight, HZ, null)).toBe(TUNING.plainForce);
+    expect(forceOfFlight(Number.NaN, HZ, MAP)).toBe(TUNING.plainForce);
+    expect(forceOfFlight(36, 0, MAP)).toBe(TUNING.plainForce);
+    expect(dealForceMapOf(undefined)).toBeNull();
+    expect(dealForceMapOf({})).toBeNull();
+    expect(dealForceMapOf(without().mix)).toBeNull();
+    for (const bad of [null, 3, "a", [], { ...MAP, shortForce: undefined }, { ...MAP, longForce: "0.55" }, { ...MAP, longForce: Number.NaN }, { ...MAP, shortForce: -0.1 }, { ...MAP, longForce: 1.2 }, { ...MAP, longFlightSeconds: 0.5 }, { ...MAP, longFlightSeconds: 0.4 }, { ...MAP, shortFlightSeconds: -1 }])
+      expect(dealForceMapOf({ dealForce: bad }), JSON.stringify(bad)).toBeNull();
+    // A row that does not give both of its ticks has no flight to read.
+    const ranked = rankedOf(DEAL_ID);
+    const noTicks = { ...dealt(0, 0, 0, 1000, 1030), leaveTick: undefined as unknown as number };
+    expect(planCard(noTicks, 900, undefined, ranked, HZ, () => 0.5, MAP).force).toBe(TUNING.plainForce);
+    expect(planCard(dealt(0, 0, 0, 1000, 1030), 900, undefined, ranked, HZ, () => 0.5, MAP).force).toBe(0.45);
+    expect(planCard(dealt(0, 0, 0, 1000, 1030), 900, undefined, ranked, HZ, () => 0.5).force).toBe(TUNING.plainForce);
+  });
+
+  it("the table's own lines (sound:dealtable): the map's ends, the forces of the take's flights, and the cards whose level is not their force's", () => {
+    const opts = { hz: HZ, plainForce: TUNING.plainForce, spreadDb: TUNING.levelSpreadDb, gainOfForce };
+    const rows = [30, 30, 38, 41].map((flight) => ({ flight, force: forceOfFlight(flight, HZ, MAP), gain: gainOfForce(forceOfFlight(flight, HZ, MAP)) }));
+    const on = forceText(rows, { ...opts, map: MAP }) as { outside: number; text: string };
+    expect(on.outside).toBe(0);
+    expect(on.text).toContain("force 0.45 for a flight of 0.5 s (30 ticks) or under, 0.55 for 0.7 s (42 ticks) or over, even between; plain force is 0.5.");
+    expect(on.text).toContain("30 ticks: force 0.45 (-0.90 dB against plain force), 2 cards; 38 ticks: force 0.516667 (+0.30 dB against plain force), 1 cards; 41 ticks: force 0.541667 (+0.75 dB against plain force), 1 cards");
+    // A card whose level is more than the seeded spread from its force's level is counted.
+    const loud = rows.map((r, i) => (i === 0 ? { ...r, gain: r.gain * Math.pow(10, (TUNING.levelSpreadDb + 0.2) / 20) } : r));
+    expect((forceText(loud, { ...opts, map: MAP }) as { outside: number }).outside).toBe(1);
+    // With no map the line says so, and a plain card is inside its level.
+    const plain = [30, 41].map((flight) => ({ flight, force: forceOfFlight(flight, HZ, null), gain: gainOfForce(TUNING.plainForce) }));
+    const off = forceText(plain, { ...opts, map: null }) as { outside: number; text: string };
+    expect(off.outside).toBe(0);
+    expect(off.text).toContain("no group mix.dealForce that can be read, so every card has plain force (0.5)");
+  });
+
+  for (const seed of [2, 27]) {
+    it(`seed ${seed}, THE GROUP ABSENT: every row of the log is step 1's to the digit (each card sounded at plain force)`, () => {
+      const hand = handPlan(4068);
+      const cfg = without();
+      const { deals } = playHand(seed, hand, undefined, cfg);
+      expect(deals.length).toBe(26);
+      // The same rows written by hand at plain force, on a fresh night of the same seed: the level's seeded
+      // stream is read once a row, in the order of the starts, as the game reads it.
+      const ctx: Ctx = { ...ctxOf(seed), config: cfg };
+      const world = emptyWorld(cfg, seed, "capture");
+      world.sound = { events: [] };
+      const byHand = deals.map((e) => {
+        world.tick = e.tick;
+        return sounding(world, ctx, { id: DEAL_ID, force: TUNING.plainForce, at: e.at, source: e.source, take: e.take });
+      });
+      expect(byHand.map((e) => e!.gain)).toEqual(deals.map((e) => e.gain));
+      expect(byHand.map((e) => [e!.tick, e!.take, e!.at, e!.source])).toEqual(deals.map((e) => [e.tick, e.take, e.at, e.source]));
+    });
+
+    it(`seed ${seed}, THE GROUP PRESENT: the same cards, pieces and ticks as with it absent; only the level moves, by the flight's force`, () => {
+      // A fresh hand for each run: a row is planned once.
+      const hand = handPlan(4068);
+      const off = playHand(seed, handPlan(4068), undefined, without()).deals;
+      const on = playHand(seed, hand).deals;
+      expect(on.length).toBe(off.length);
+      // No card's piece, tick or place changes (counted: 0).
+      expect(on.filter((e, i) => e.take !== off[i].take || e.tick !== off[i].tick || !same(e.at, off[i].at as Vec3)).length).toBe(0);
+      let moved = 0;
+      for (const row of hand.rows) {
+        const i = on.findIndex((e) => same(e.at, row.at) && e.tick >= row.leaveTick && e.tick <= row.restTick);
+        expect(i, row.id).toBeGreaterThanOrEqual(0);
+        const force = forceOfFlight(row.restTick - row.leaveTick, HZ, MAP);
+        // The row's level stands over the plain row's by the force's own step (both carry the same seeded spread), to the log's six places.
+        const db = 20 * Math.log10(on[i].gain / off[i].gain);
+        expect(Math.abs(db - dbOver(force)), `${row.id} flight ${row.restTick - row.leaveTick}`).toBeLessThan(0.0002);
+        if (on[i].gain !== off[i].gain) moved++;
+      }
+      // The made-up hand's flights run from 30 to 45 ticks; only a flight of 36 ticks has plain force.
+      expect(moved).toBe(hand.rows.filter((r) => r.restTick - r.leaveTick !== 36).length);
+      expect(moved).toBeGreaterThan(20);
+    });
+  }
 });
