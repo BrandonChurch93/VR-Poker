@@ -405,13 +405,17 @@ describe("the tool, on a made-up tree", () => {
     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
   });
 
-  it("B234, the file: all 69 entries are RULED by B234, the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+  it("B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
     const plan = readPlan();
     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
     expect(t.faults).toEqual([]);
     expect(notRuled(plan.entries)).toEqual([]);
     expect(plan.entries.length).toBe(69);
-    for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED B234`);
+    // B267: the words of the peanut.head entry changed under that number (M60, a peanut on a head with hair). No other entry moved.
+    for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED ${e.id === "peanut.head" ? "B267" : "B234"}`);
+    const head = plan.entries.find((e: { id: string }) => e.id === "peanut.head");
+    expect(head.lead).toContain("On a head with hair a peanut sounds as it does on a jacket: the row peanut.leather, its piece drawn as that row's pieces are drawn, played at the head's place 6 dB under the row's level (a starting number). No row, word or sound is added, and nothing is bought.");
+    expect(head.lead).toContain("bare scalp");
     expect(t.open).toEqual([]);
     expect(t.ruled).toEqual(t.unknown);
     const at = (id: string) => plan.entries.find((e: { id: string }) => e.id === id);
@@ -426,7 +430,7 @@ describe("the tool, on a made-up tree", () => {
     // The lead's own words stand in the ten entries he gave words for, and in each one's cell.
     const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
     expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
-    for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain("The lead's words (B234): ");
+    for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain(`The lead's words (${id === "peanut.head" ? "B267" : "B234"}): `);
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
     expect(c).toMatchObject({ entries: 69, ruled: 69, proposed: 0, unknown: 0 });

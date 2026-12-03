@@ -9,6 +9,8 @@ SPEC.json: { "width", "height", "cards": [ { "out", "header", "counter", "badge"
 "dry": true beside "cards" lays every card out and writes no picture (to learn what fits).
 Styles: "body" (wrapped), "small" (wrapped, may shrink to fit), "caption" (the rows are given,
 one a line of the text, and are never wrapped again), "speaker", "dim".
+A wrapped block with "tell": true is told back as drawn: "told": [ { "block", "text" } ] holds its rows
+as they stand on the card, put together again, so the caller can hold them against the words it gave.
 A wrapped block with "runOn": true is never shortened: when it does not fit at its smallest size
 the card holds whole rows of it up to a last row that says it goes on, and what is left is given
 back to the caller, who puts it on a next card (tools/lib/cardvideo.mjs, drawCardsWhole).
@@ -102,11 +104,13 @@ def joined(rows):
 
 
 def draw_card(card, width, height, dry=False):
-    """Draws one card. Returns (shortened, ran_on, cut): whether any text was cut or ran past an edge, the blocks
-    that go on, and where words did not fit, in plain words (a foot of more than two rows, a title, a head or a
-    caption wider than the card, a block under the foot: each of them makes the card `shortened`).
+    """Draws one card. Returns (shortened, ran_on, cut, told): whether any text was cut or ran past an edge, the
+    blocks that go on, where words did not fit, in plain words (a foot of more than two rows, a title, a head or
+    a caption wider than the card, a block under the foot: each of them makes the card `shortened`), and the
+    words as drawn of every block that asks for them ("tell": true).
     `dry`: the card is laid out and measured as ever, and no file is written."""
     ran_on = []
+    told = []  # the words as drawn of each block marked "tell"
     cut = []  # in plain words, every place where words did not fit and were cut or run past an edge
     img = Image.new("RGB", (width, height), GROUND)
     d = ImageDraw.Draw(img)
@@ -236,6 +240,11 @@ def draw_card(card, width, height, dry=False):
             cut.append("block %d was shortened" % i)
         if any(d.textlength(r, font=f) > inner for r in rows):
             cut.append("a word of block %d is wider than the card" % i)
+        if b.get("tell"):
+            # The rows as they stand on the card, put together again: whole rows keep their paragraphs, a
+            # shortened block is told with its shortened last row.
+            whole = wrap_paras(d, text, f, inner)
+            told.append({"block": i, "text": joined(whole[: len(rows)]) if [r for r, _ in whole[: len(rows)]] == rows else " ".join(rows), "size": size})
         for r in rows:
             d.text((margin, y), r, font=f, fill=colour)
             y += step
@@ -249,7 +258,7 @@ def draw_card(card, width, height, dry=False):
     if not dry:
         os.makedirs(os.path.dirname(os.path.abspath(card["out"])), exist_ok=True)
         img.save(card["out"], format="PNG", optimize=False)
-    return shortened or bool(cut), ran_on, cut
+    return shortened or bool(cut), ran_on, cut, told
 
 
 def main():
@@ -260,8 +269,8 @@ def main():
     width, height = int(spec["width"]), int(spec["height"])
     out = []
     for card in spec["cards"]:
-        shortened, ran_on, cut = draw_card(card, width, height, dry=bool(spec.get("dry")))
-        out.append({"out": card["out"], "shortened": shortened, **({"cut": cut} if cut else {}), **({"runOn": ran_on} if ran_on else {})})
+        shortened, ran_on, cut, told = draw_card(card, width, height, dry=bool(spec.get("dry")))
+        out.append({"out": card["out"], "shortened": shortened, **({"cut": cut} if cut else {}), **({"runOn": ran_on} if ran_on else {}), **({"told": told} if told else {})})
     print(json.dumps({"fonts": {k: font_file(k) for k in FONTS}, "cards": out}))
 
 
