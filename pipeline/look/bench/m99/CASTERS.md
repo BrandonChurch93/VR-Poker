@@ -174,7 +174,7 @@ it). The grain and the stepped edges were not measured at this size.
 node src/world/bench/men.mjs --head out/work/heads/main/sal-head.TIER.glb --trials out/work/m99/base.json --lamp 1 --views v1 --format 3566x2006 --tier TIER --out out/work/m99/seat/TREE-TIER
 #   base.json: [{"name":"base","built":true}]. Rough 16 s a still; film 138 to 143 s. Main: the same command in a worktree of main
 #   with the branch's src/world/bench/men.mjs, trial.mjs, trial.d.mts copied in (never committed there).
-python3 pipeline/look/bench/m99/seat.py out/work/m99/seat/main out/work/m99/seat/branch OUT_STEM "LABEL LINE"    # 20 s
+python3 pipeline/look/bench/m99/seat.py out/work/m99/seat/main out/work/m99/seat/branch OUT_STEM "LABEL LINE"    # under a minute; not timed by a clock
 ```
 
 ## Ask 3: the one setting that moves the dotted grain (8:03 PM; MEASURED; a worse number first)
