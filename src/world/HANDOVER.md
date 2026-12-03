@@ -1,4 +1,68 @@
-# src/world and the room's light: hand-over from the eighth builder of the look
+# src/world and the room's light: hand-over from the ninth builder of the look
+
+Written 10:31 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 9:13 PM, my limit 11:13 PM (hand-over by minute 105, 10:58 PM).
+Nothing here has been judged: every line says what was MEASURED (on my machine: a Linux sandbox, 4 cores, Chromium in software WebGL / SwiftShader, no headset), what is STATED, and what is UNKNOWN. The eighth builder's hand-over (8:03 PM) and older ones are kept below this one, as written; I only put "(eighth builder)" in front of the eighth's first heading.
+The full M102 point 7 and height/shadow/isolation report is in `pipeline/look/bench/m102/HEIGHTS.md`, with shuffled letter-only reviewer sheets and separate keys in `pipeline/look/bench/m102/`.
+Nothing of `agent/world`'s light joined `main` (M102 point 6); `config/look.json` is unchanged.
+
+## Worse numbers first
+
+- **M87 ROUGH DRAWS vs AIM 100 (headset cost UNKNOWN):** `budgets.rough.drawCalls` in `config/showcase.json` is **100** (STATED). MEASURED on `drawlist.mjs --tier=rough`: `main` (`4dff340f`) **233** calls (133 over aim); `agent/world` **255** calls (+22 wide shadow pass, 155 over aim); `agent/world` with built Sal (`origin/agent/scene-sal` + `origin/agent/blender-sal` `1c3ca2a0`) **270** `vrPoker.stats()` calls / **268** wrapped draws (wide pass 33 draws, 136,558 tris, 22 textures; 168–170 over aim). No light, pass, or draw was added on rough (M87's four conditions kept). Headset frame-time and GPU memory cost: **UNKNOWN**.
+- **BROW GAP AT CURRENT BRANCH `upM = 0.50` m vs V1:** At Look 93 seat size (`3566×2006`, 1:1 native `360×360` crop), V1 reference copy measures brow gap **145.56** (739 dots); branch `upM = 0.50` m measures **78.58** film / **79.27** rough (~67 luma below V1). At `0.25` m: **110.45** film / **111.48** rough. At `0.125` m: **125.06** film / **125.72** rough. At `0.00` m (bulb): **137.72** film / **138.06** rough.
+- **4096 SHADOW MAP COST BEFORE PROPOSING IT:** Raising `mapSize` from `2048` to `4096` at `r = 1.5` quadruples shadow-map memory (16 MB → **64 MB per 32-bit map**, 128 MB for two maps, STATED), slows software WebGL rough `frametime.mjs` from **536.9 ms** to **574.6 ms** (+37.7 ms/frame, +7.0%, MEASURED), and STILL leaves **1,030** film / **2,321** rough `shadowDots` on Sal's close still. Setting `shadow.radius = 0` at `2048` cuts `shadowDots` to **370** film (-82%) / **1,449** rough (-60%) at **zero** extra memory, draws, or frame time (`4096, r = 0` gives **379** film / **1,506** rough — no improvement over `2048, r = 0`).
+- **FACE DARKENING ON `agent/world` vs `main`:** `eyesFromBulb` (`true` vs `false`) causes **0.00 luma** difference on every skin box across all three men (rough & film, shadow ON & OFF, MEASURED); it lightens eyeballs only. Skin darkening is caused by **both** `upM = 0.5` light angle (brow gap `-68.63`, underBrow `-23.66 / -24.20`, underChin `-16.37`, underNose `-10.35` on Sal film) **and** the wide shadow pass (`204,900` px >2; underNose `-27.49`, underBrow `-19.86 / -21.04`, brow gap `-0.05`).
+- **HEAD ASSETS NOT COMMITTED:** Main's head (`sal-head.film.glb` sha256 `2a7f5f47...`, `sal-head.rough.glb` sha256 `a4c2103e...`) and built Sal live in git-ignored `out/work/`. A fresh owner rebuilds main's head in ~2.5 min via `bash pipeline/blender/head/rebuild_all.sh --only=ict_facekit`.
+
+## What is committed and pushed on `agent/world`
+
+- `5ed7461a`: Merge `origin/main` (`4dff340f`, Status 49 / Edit 59 / M104 / Status 50) into `agent/world` (`--no-ff`, with Co-authored-by trailer).
+- `6ef16874`: Merge `origin/main` (`a8fecb8b`, Join 33 radio mend / Status 51 / r40) into `agent/world` (`--no-ff`, with Co-authored-by trailer).
+- `8db66ab2`: Look bench (M102 point 7):
+  - `src/world/bench/men.mjs`: added bench-only `"wideUp"` trial field (shifts `lights.wide` height and keeps shadow world-Y band `[1.045, 1.515]` m via `nearM = max(0.05, 0.08 + upM)`, `farM = 0.55 + upM`; `tests/world.bench.test.ts` 8/8 PASS).
+  - `pipeline/look/bench/m102/HEIGHTS.md`: full M102 point 7 + 5-height series + built Sal + shadow `radius`/`mapPx` cost + `eyesFromBulb` vs shadow isolation + M87 rough draws report.
+  - `pipeline/look/bench/m102/make_sheets.py` and `seat_metrics.json`: reproducible sheet builder and raw metrics.
+  - `pipeline/look/bench/m102/sheet-seat-heads.{png,jpg,key.txt}`: exact 1:1 native Look 93 (`3566×2006`) `360×360` crops of shuffled letters `A/B/C/D` (film & rough) beside a copy of V1 cut to `360×360` (letters only on sheet; key apart).
+  - `pipeline/look/bench/m102/sheet-seat-full.{jpg,key.txt}`: full-frame 2×2 shuffled `A/B/C/D` Look 93 seat sheet (full 1:1 PNG at `out/work/m102/sheet-seat-full.png`, not committed due to size).
+  - `pipeline/look/bench/m102/sheet-places-film.{png,jpg,key.txt}`: shuffled `A/B/C/D` film stills of Sal, Vince, and Donnie at the same heights (letters only; key apart).
+- Next commit (this file): `src/world/HANDOVER.md` updated with this hand-over and solo `npx vitest run` result.
+
+## Whole test run (`npx vitest run`, solo on `8db66ab2`)
+
+- **Baseline** (on `5ed7461a`, before Join 33 and before our edits): **176 passed | 3 skipped (179)** test files, **1,870 passed | 38 skipped (1,908)** tests, **0 failed**, **14.4 min** (862.7 s).
+- **Final solo run** (on `8db66ab2`, with Join 33 + `src/world/bench/men.mjs` + `pipeline/look/bench/m102/`): **180 passed | 1 skipped (181)** test files, **1,892 passed | 26 skipped (1,918)** tests, **0 failed**, **15.0 min** (898.05 s).
+- `npx tsc --noEmit`: 0 errors. `npx vitest run tests/world*.test.ts`: 6/6 files, 32/32 tests PASS (1.42 s).
+- `git status --short references/approved`: empty (copies only in `out/work/refs/`).
+
+## Commands and their minutes (MEASURED)
+
+| Command / Step | Minutes | Notes |
+|---|---:|---|
+| `npm ci` | ~1.0 | Initial install on clean clone |
+| Baseline `npx vitest run` (on `5ed7461a`) | 14.4 | 862.7 s; 176 passed, 3 skipped, 0 failed |
+| Blender 5.3.0 install (`pipeline/blender/...`) | 1.0 | 62 s |
+| `bash pipeline/blender/head/rebuild_all.sh --only=ict_facekit` | ~2.5 | Built `sal-head.{film,rough}.glb` (`2a7f5f47`/`a4c2103e`) |
+| `men.mjs` seat-rough (5 heights, `3566×2006`) | 0.5 | 31.4 s |
+| `men.mjs` seat-film (5 heights, `3566×2006`) | 6.2 | 374.2 s |
+| `men.mjs` close-rough (5 heights × shadow ON/OFF × 3 men = 30 stills) | 0.6 | 35.0 s |
+| `men.mjs` close-film (30 stills, `1280×1280`) | 6.5 | 389.7 s |
+| `men.mjs` shadow-rough (9 `radius`/`mapPx` tries at `upM = 0.25`) | 0.3 | 16.1 s |
+| `men.mjs` shadow-film (9 `radius`/`mapPx` tries at `upM = 0.25`) | 2.1 | 128.4 s |
+| `men.mjs` isolation (`main` + `eyesFromBulb: false`, rough) | 0.4 | 25.8 s |
+| `men.mjs` isolation (`main` + `eyesFromBulb: false`, film) | 1.5 | 87.2 s |
+| `frametime.mjs` rough (`1024`, `2048`, `4096` × 240 frames) | 8.3 | 3 runs in headless Chromium SwiftShader |
+| `build_body.py` built Sal rough + film (scratch worktree `1c3ca2a0`) | 3.8 | 76.9 s rough + 153.1 s film |
+| `drawlist.mjs --tier=rough` (`main`, `agent/world`, built Sal) | 0.2 | ~14 s per run |
+| Final solo `npx vitest run` (on `8db66ab2`) | 15.0 | 898.05 s; 180 passed, 1 skipped, 0 failed |
+
+## What is next (after the manager chooses height by eye against V1)
+
+1. Fresh reviewer / manager inspects `pipeline/look/bench/m102/sheet-seat-heads.{png,jpg}`, `sheet-seat-full.jpg`, and `sheet-places-film.{png,jpg}` against V1/F1 copies (keys kept apart in `*.key.txt`) to choose `lightGroups.lamp.wide.upM` by eye (M102 point 7).
+2. Decide on `lightGroups.lamp.wide.shadow.radius` (setting `0` removes 82% film / 60% rough `shadowDots` at zero memory/draw/frame-time cost; do **not** raise `mapSize` to `4096` without explicit headset approval given +48 MB/map and +37.7 ms software frame time).
+3. Once the manager approves both height and shadow settings (and M87 rough draws), apply them to `config/look.json`, re-shoot the blind A/B comparison against `main`, and prepare `agent/world` for join.
+
+---
+
+# (eighth builder) src/world and the room's light: hand-over from the eighth builder of the look
 
 Written 7:34 PM and written again at 8:03 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 6:31 PM, my limit 8:31 PM.
 Nothing here has been judged: every line says what was MEASURED (on my machine: a Linux sandbox, 4 cores, the
