@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sound:nightguard -- [--seeds 1987,2,3] [--take FILE.take.json] [--no-room] [--limiter] [--page] [--silent-lengths] [--take-only] [--keep-take] [--takes-dir DIR]
+// npm run sound:nightguard -- [--seeds 1987,2,3] [--take FILE.take.json] [--no-room] [--limiter] [--page] [--stand-up] [--silent-lengths] [--take-only] [--keep-take] [--takes-dir DIR]
 // THE GUARD'S TABLE (decision B83): over a whole night, how many samples the guard at the master
 // changes, how deep the deepest change is, and which rows sound at each. Nothing is changed for it.
 // A night: the game is run in node from sitting down to its end with the made-up player (startNight
@@ -38,6 +38,8 @@ const takeFile = flag("take", null);
 //   Every sample over the line after it is named: the frame, the ear, the value, the take's tick and what sounded.
 const withPage = process.argv.includes("--page");
 const withLimiter = withPage || process.argv.includes("--limiter");
+// --stand-up: end the render as the page ends a night (player.standUp() on endedAt ?? ticks), instead of leaving the sound standing through the tail.
+const standUp = process.argv.includes("--stand-up");
 const takeOnly = process.argv.includes("--take-only");
 const keepTake = takeOnly || process.argv.includes("--keep-take");
 const silent = process.argv.includes("--silent-lengths");
@@ -123,17 +125,21 @@ try {
     const take = JSON.parse(readFileSync(resolve(takeFile), "utf8"));
     // A take from a file: how its lines were timed is its maker's. A take kept by this tool says it itself.
     const how = take.linesTimed ? `${take.linesTimed} (the take says so: ${take.linesTimedFromList} of ${take.lines} lines timed from the list)` : "not written in the take; a take made by npm run take is made in the page in a capture, where the list is read (STATED by src/main.ts, not read from this file)";
-    console.log(`TAKE ${basename(takeFile)}, ${take.preset} seed ${take.seed}, ${take.ticks} ticks, ${take.sound.length} sound rows. How its lines were timed: ${how}.`);
+    const standUpAtTick = standUp ? (take.endedAt ?? take.ticks) : undefined;
+    const endingSaid = standUp ? `ending: standUp on tick ${standUpAtTick} (as the page ends it)` : "ending: no standUp (sound left standing through the tail)";
+    console.log(`TAKE ${basename(takeFile)}, ${take.preset} seed ${take.seed}, ${take.ticks} ticks, ${take.sound.length} sound rows. How its lines were timed: ${how}. ${endingSaid}.`);
     // Only what the player reads is handed to the page.
     const slim = { format: take.format, version: take.version, preset: take.preset, seed: take.seed, startTick: take.startTick, ticks: take.ticks, linesTimed: take.linesTimed ?? "not written in the take (npm run take: the list read, STATED)", linesTimedFromList: take.linesTimedFromList ?? null, lines: take.lines ?? null, endedAt: take.endedAt ?? null, sound: take.sound, soundCount: take.soundCount, slices: { hands: take.slices.hands.map(([t, h]) => [t, { head: h.head }]), things: [[0, { list: [] }]] } };
-    jobs.push({ name: `take ${take.preset} seed ${take.seed}`, file: `take.${take.preset}.s${take.seed}`, take: slim });
+    jobs.push({ name: `take ${take.preset} seed ${take.seed}`, file: `take.${take.preset}.s${take.seed}`, take: slim, standUpAtTick, ending: endingSaid });
   }
   for (const seed of seeds) {
     const take = await nightOf(seed);
-    // The first line of a night: how its lines were timed, how many from the list, and its last tick.
-    console.log(`NIGHT OF SEED ${seed}, ${take.linesTimed.toUpperCase()} (${take.linesTimedFromList} of ${take.lines} lines timed from the list): the night ends in tick ${take.endedAt}${take.over ? "" : " (NOT over: the limit was reached)"}; ${take.ticks} ticks with the two seconds after it (${(take.ticks / 3600).toFixed(1)} min), ${take.sound.length} sound rows. ${secs()} s.`);
+    const standUpAtTick = standUp ? (take.endedAt ?? take.ticks) : undefined;
+    const endingSaid = standUp ? `ending: standUp on tick ${standUpAtTick} (as the page ends it)` : "ending: no standUp (sound left standing through the tail)";
+    // The first line of a night: how its lines were timed, how many from the list, its last tick, and which ending is rendered.
+    console.log(`NIGHT OF SEED ${seed}, ${take.linesTimed.toUpperCase()} (${take.linesTimedFromList} of ${take.lines} lines timed from the list), ${endingSaid}: the night ends in tick ${take.endedAt}${take.over ? "" : " (NOT over: the limit was reached)"}; ${take.ticks} ticks with the two seconds after it (${(take.ticks / 3600).toFixed(1)} min), ${take.sound.length} sound rows. ${secs()} s.`);
     console.log(`  ${timedBy.said}`);
-    jobs.push({ name: `night of seed ${seed}, ${take.linesTimed}`, file: `night.s${seed}${way}`, take });
+    jobs.push({ name: `night of seed ${seed}, ${take.linesTimed}`, file: `night.s${seed}${way}`, take, standUpAtTick, ending: endingSaid });
     // --keep-take: the night's take is also written to out/work/takes, for another measure to read
     // (npm run sound:peakplaces). --take-only: and nothing is rendered here.
     if (keepTake) {
@@ -155,7 +161,8 @@ try {
         const proved = await Promise.race([page.evaluate(() => soundOffline.loadPlaces(2000)), new Promise((done) => setTimeout(() => done(null), 30000))]);
         if (proved === null) throw new Error("The browser did not end one placed render in 30 s. Run it again.");
         const hz = await page.evaluate(() => soundOffline.tickHz);
-        const a = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: false }), [`${job.file}.take.json`, room]);
+        const standOpt = job.standUpAtTick !== undefined ? { standUpAtTick: job.standUpAtTick } : {};
+        const a = await page.evaluate(([t, r, so]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: false, ...so }), [`${job.file}.take.json`, room, standOpt]);
         const g = await page.evaluate(() => soundOffline.guardTable(200));
         const rate = a.frames / a.seconds;
         const holds = g.holds.map((h) => {
@@ -164,12 +171,12 @@ try {
           const of = (k) => [...new Set(rows.filter((r) => r.kind === k).map((r) => r.id))].sort();
           return { tick, seconds: Number((h.firstFrame / rate).toFixed(3)), changed: h.changed, lastsMs: Number((((h.lastFrame - h.firstFrame + 1) / rate) * 1000).toFixed(2)), topDb: Number(h.topDb.toFixed(3)), deepestDb: Number(h.deepestDb.toFixed(3)), voice: of("voice"), bed: of("bed"), radio: of("radio"), oneShot: of("one-shot") };
         });
-        const answer = { what: "the guard's table over a night, the live player's own graph rendered offline with the guard off", name: job.name, linesTimed: job.take.linesTimed, linesTimedFromList: job.take.linesTimedFromList, lines: job.take.lines, endedAt: job.take.endedAt, room, ticks: job.take.ticks, seconds: a.seconds, frames: a.frames, rows: a.rows, files: a.files, notOnList: a.notOnList, notFetched: a.notFetched, started: a.stats.started, late: a.stats.late, notLoaded: a.stats.notLoaded, samplePeakDb: a.samplePeakDb, peakTick: a.peakTick, thresholdDb: g.thresholdDb, changed: g.changed, holdCount: g.holdCount, deepestDb: Number(g.deepestDb.toFixed(3)), holds, note: "MEASURED. A sample the guard changes: a frame whose sample on either side is over mix.truePeakMaxDb. The guard's finer steps between two samples are not seen. Nobody in the build can hear." };
+        const answer = { what: "the guard's table over a night, the live player's own graph rendered offline with the guard off", name: job.name, linesTimed: job.take.linesTimed, linesTimedFromList: job.take.linesTimedFromList, lines: job.take.lines, ending: job.ending, standUpAtTick: job.standUpAtTick ?? null, endedAt: job.take.endedAt, room, ticks: job.take.ticks, seconds: a.seconds, frames: a.frames, rows: a.rows, files: a.files, notOnList: a.notOnList, notFetched: a.notFetched, started: a.stats.started, late: a.stats.late, notLoaded: a.stats.notLoaded, samplePeakDb: a.samplePeakDb, peakTick: a.peakTick, thresholdDb: g.thresholdDb, changed: g.changed, holdCount: g.holdCount, deepestDb: Number(g.deepestDb.toFixed(3)), holds, note: "MEASURED. A sample the guard changes: a frame whose sample on either side is over mix.truePeakMaxDb. The guard's finer steps between two samples are not seen. Nobody in the build can hear." };
         if (withLimiter) {
           // M41, proof (iii): the same take again with the limiter alone, set against the render above.
           // First how far two renders of one take stand apart in this browser, both with the guard off.
           await page.evaluate(() => soundOffline.keepAsBefore(true));
-          const b = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: "limiter", tap: true }), [`${job.file}.take.json`, room]);
+          const b = await page.evaluate(([t, r, so]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: "limiter", tap: true, ...so }), [`${job.file}.take.json`, room, standOpt]);
           await page.evaluate(() => soundOffline.swapTap());
           const twice = await page.evaluate(() => soundOffline.differLast(0));
           await page.evaluate(() => soundOffline.swapTap());
@@ -189,7 +196,7 @@ try {
           console.log(`${job.name}, TWO RENDERS OF ONE TAKE in this browser, before any guard: ${twice.differ} frames of ${twice.frames} differ, by ${twice.largest.toExponential(3)} at the most (${twice.largestDb.toFixed(1)} dB of full scale).`);
           console.log(`${job.name}, THE LIMITER (${b.stats.limiter}): samples over ${p.thresholdDb} dB before it ${p.overBefore}, after it ${p.overAfter}; highest sample before ${p.topBeforeDb.toFixed(3)} dB, after ${p.topAfterDb.toFixed(4)} dB. It works in ${p.turnedFrames} frames of ${p.frames} (${p.stretchCount} stretches, ${answer.limiter.noVoice} with no voice), deepest ${p.deepestDb.toFixed(3)} dB, longest time back ${p.longestBackMs.toFixed(1)} ms, largest step between two samples ${p.largestStep.toExponential(3)} (${p.largestStepDb.toFixed(4)} dB). Where it does not work (${p.plainFrames} frames): ${p.differWherePlain} frames differ from what went in, ${p.delay} frames before. Against the function in src/sound/limiter.ts: ${p.differFromFunction} frames differ. ${secs()} s.`);
           if (withPage) {
-            const c = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: true }), [`${job.file}.take.json`, room]);
+            const c = await page.evaluate(([t, r, so]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: true, ...so }), [`${job.file}.take.json`, room, standOpt]);
             const o = await page.evaluate((d) => soundOffline.overLast(d), p.thresholdDb);
             answer.page = { what: "the same take with the guard as the page has it (the limiter, then the fixed curve)", limiterState: c.stats.limiter, topDb: o.topDb, over: o.over, guardHolds: c.stats.guardHolds, guardHeldSeconds: c.stats.guardHeldSeconds, guardDeepestDb: c.stats.guardDeepestDb };
             // The count of samples over the line after the page's guard does not repeat from run to run (two renders
@@ -212,7 +219,7 @@ try {
           }
         }
         mkdirSync(join(root, "out/work/sound"), { recursive: true });
-        const out = join(root, "out/work/sound", `nightguard.${job.file}${room ? "" : ".noroom"}.json`);
+        const out = join(root, "out/work/sound", `nightguard.${job.file}${standUp ? ".standup" : ""}${room ? "" : ".noroom"}.json`);
         writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");
         table.push(answer);
         console.log(`${job.name}: ${a.frames} frames (${(a.seconds / 60).toFixed(1)} min), ${a.rows} rows, ${a.stats.started} started, ${a.notOnList.length} ids not on the list, ${a.notFetched.length} files not fetched. Highest sample: left ${a.samplePeakDb[0].toFixed(3)}, right ${a.samplePeakDb[1].toFixed(3)} dB in tick ${a.peakTick}. Samples the guard changes: ${g.changed} in ${g.holdCount} holds; deepest change ${g.deepestDb.toFixed(3)} dB. Record: ${out}. ${secs()} s.`);
