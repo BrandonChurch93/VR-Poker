@@ -21,6 +21,13 @@
 //   --heads 0       no head is stood (the stand-ins' heads stay hidden): the still to take a head's outline from
 //   --standins 1    the stand-ins' heads stay and no head is stood: today's page
 //   --boxes-only 1  the boxes of the stills already in --out are set again from FACE and WALL below; nothing is drawn
+//   --clear-face 1  a stand-in's body thing that stands between the seat's eye and a head's place is not drawn (its
+//                   box's middle 0.05 m or more nearer the eye than the head's middle, and its middle or a
+//                   corner within 0.12 m of the line from the eye to the head's middle: at frame 33 Sal's stand-in holds a hand ball in front of his mouth). The
+//                   `.boxes.json` names what was left out. Not drawn means not drawn into any shadow picture either.
+//   --passes 1      beside each still its `.boxes.json` also says what the renderer drew for it, by pass (the view,
+//                   each light's shadow picture): draws and triangles a sample, read from the two calls three.js
+//                   itself makes before each draw (as bench/drawlist.mjs reads them), and the page's own counters
 // Beside each close still a `.boxes.json` says where the face's boxes fall in it: points of the head's own shape
 // (FACE below, metres in the head's file) put through the still's camera, so every try reads the same boxes.
 // Nothing of this is in the game: the bench is drawn only when a still's address asks for it.
@@ -46,6 +53,8 @@ const views = a.flag("views", "close").split(",");
 const withHeads = a.flag("heads", "1") !== "0" && a.flag("standins", "0") !== "1";
 const keepStandIns = a.flag("standins", "0") === "1";
 const headFile = a.flag("head", "out/work/sal-head.film.glb");
+const withPasses = a.flag("passes", "0") === "1";
+const clearFace = a.flag("clear-face", "0") === "1";
 const MEN = ["sal", "vince", "donnie"];
 const lampGroup = JSON.parse(readFileSync(resolve(root, "config/look.json"), "utf8")).lightGroups.lamp;
 const lampFull = lampGroup.baked * lampGroup.candelaPerBaked;
@@ -207,6 +216,80 @@ for (const lamp of lamps) {
           return hidden;
         }, NO_CIGAR.map((man) => MEN.indexOf(man)));
       }
+      if (clearFace) {
+        stood.cleared = await page.evaluate(({ eye, men, middles }) => {
+          let top = window.vrPokerWorld.bench.group;
+          while (top.parent) top = top.parent;
+          top.updateMatrixWorld(true);
+          const cleared = [];
+          men.forEach((man, i) => {
+            const m = middles[i];
+            const d = [m[0] - eye[0], m[1] - eye[1], m[2] - eye[2]];
+            const far = Math.hypot(...d);
+            const dir = d.map((v) => v / far);
+            top.traverse((o) => {
+              const tag = o.userData && o.userData.standIn;
+              if (!o.isMesh || typeof tag !== "string" || !tag.startsWith(`${man}.`) || tag === `${man}.head`) return;
+              o.geometry.computeBoundingBox();
+              const bb = o.geometry.boundingBox;
+              const e = o.matrixWorld.elements;
+              const c = [(bb.min.x + bb.max.x) / 2, (bb.min.y + bb.max.y) / 2, (bb.min.z + bb.max.z) / 2];
+              const at = [0, 1, 2].map((k) => e[k] * c[0] + e[4 + k] * c[1] + e[8 + k] * c[2] + e[12 + k]);
+              const lineOf = (q) => {
+                const v = [q[0] - eye[0], q[1] - eye[1], q[2] - eye[2]];
+                const along = v[0] * dir[0] + v[1] * dir[1] + v[2] * dir[2];
+                return { along, off: Math.hypot(v[0] - along * dir[0], v[1] - along * dir[1], v[2] - along * dir[2]) };
+              };
+              const along = lineOf(at).along;
+              // The nearest to the line of the box's middle and its eight corners, as the thing is drawn now.
+              let off = lineOf(at).off;
+              for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+                off = Math.min(off, lineOf([0, 1, 2].map((k) => e[k] * x + e[4 + k] * y + e[8 + k] * z + e[12 + k])).off);
+              }
+              if (along < far - 0.05 && off < 0.12) {
+                o.visible = false;
+                cleared.push({ thing: tag, kind: o.geometry.type, at: at.map((n) => Number(n.toFixed(3))), fromLineM: Number(off.toFixed(3)) });
+              }
+            });
+          });
+          return cleared;
+        }, { eye, men: MEN, middles: MEN.map((man) => stood[man].standInMiddle) });
+        console.log(`Cleared from in front of the faces: ${JSON.stringify(stood.cleared)}`);
+      }
+      if (withPasses) {
+        // Every thing of the scene writes down each draw of it, by pass; the wrappers call what was there before.
+        await page.evaluate(() => {
+          let top = window.vrPokerWorld.lights.group;
+          while (top.parent) top = top.parent;
+          const cams = new Map();
+          top.traverse((o) => { if (o.isLight && o.shadow) cams.set(o.shadow.camera, o.name || o.type); });
+          const log = (window.vrPokerPassLog = []);
+          const tris = (o, geometry, group) => {
+            const index = geometry.index;
+            const count = group ? group.count : Math.min(geometry.drawRange.count, index ? index.count : geometry.attributes.position.count);
+            return Math.floor(count / 3) * (o.isInstancedMesh ? o.count : 1);
+          };
+          const whose = (o) => {
+            for (let p = o; p; p = p.parent) {
+              if (p.name && p.name.startsWith("world.bench.sal-head")) return "a head stood by the bench";
+              if (p.userData && (p.userData.standIn || p.userData.part)) return String(p.userData.part ?? p.userData.standIn);
+            }
+            return o.name || o.type;
+          };
+          top.traverse((o) => {
+            if (!(o.isMesh || o.isLine || o.isPoints)) return;
+            const s0 = o.onBeforeShadow, r0 = o.onBeforeRender;
+            o.onBeforeShadow = function (renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+              log.push({ pass: `shadow of ${cams.get(shadowCamera) ?? "a light not in the scene"}`, thing: whose(o), triangles: o.isMesh ? tris(o, geometry, group) : 0 });
+              return s0.apply(this, arguments);
+            };
+            o.onBeforeRender = function (renderer, scene, camera, geometry, material, group) {
+              log.push({ pass: "view", thing: whose(o), triangles: o.isMesh ? tris(o, geometry, group) : 0 });
+              return r0.apply(this, arguments);
+            };
+          });
+        });
+      }
       for (const trial of trials) {
         const tried = await page.evaluate(({ trial, lampFull, ownWide }) => {
           const lights = window.vrPokerWorld.lights;
@@ -282,14 +365,35 @@ for (const lamp of lamps) {
         });
         for (const shot of shots) {
           const t0 = now();
-          const dataUrl = await page.evaluate(({ cam, frame }) => {
+          const { dataUrl, drawn } = await page.evaluate(({ cam, frame }) => {
             window.vrPoker.setCamera(cam ? cam.place : null, cam ? cam.aim : undefined, cam ? cam.fov : undefined);
-            return window.vrPoker.still("room.v1", frame);
+            const log = window.vrPokerPassLog;
+            if (log) log.length = 0;
+            const dataUrl = window.vrPoker.still("room.v1", frame);
+            if (!log) return { dataUrl, drawn: null };
+            // A still of many samples draws every pass once a sample: the sums are given a sample.
+            const stats = window.vrPoker.stats();
+            const samples = stats.samples || 1;
+            const passes = {};
+            for (const r of log) {
+              const p = (passes[r.pass] ??= { draws: 0, triangles: 0, by: {} });
+              p.draws += 1;
+              p.triangles += r.triangles;
+              const e = (p.by[r.thing] ??= { draws: 0, triangles: 0 });
+              e.draws += 1;
+              e.triangles += r.triangles;
+            }
+            for (const p of Object.values(passes)) {
+              p.draws /= samples;
+              p.triangles /= samples;
+              for (const e of Object.values(p.by)) { e.draws /= samples; e.triangles /= samples; }
+            }
+            return { dataUrl, drawn: { samples, perSample: stats.perSample, textures: stats.textures, programs: stats.programs, passes } };
           }, { cam: shot.cam, frame });
           const file = resolve(outDir, `${trial.name}.${lamp === 1 ? "on" : lamp === 0 ? "off" : "lamp" + lamp}.${shot.name}${withHeads ? "" : keepStandIns ? ".standins" : ".nohead"}.png`);
           writeFileSync(file, pngOf(dataUrl));
           const boxes = shot.cam ? boxesOf(shot.name, shot.cam, stood[shot.name], size) : {};
-          writeFileSync(file.replace(/\.png$/, ".boxes.json"), JSON.stringify({ trial, tried, lamp, man: shot.cam ? shot.name : null, camera: shot.cam, stood, width: size.width, height: size.height, boxes }, null, 2) + "\n");
+          writeFileSync(file.replace(/\.png$/, ".boxes.json"), JSON.stringify({ trial, tried, lamp, tier, head: relative(root, resolve(headFile)), man: shot.cam ? shot.name : null, camera: shot.cam, stood, width: size.width, height: size.height, boxes, ...(drawn ? { drawn } : {}) }, null, 2) + "\n");
           writeRecord(file, { what: "world bench men", tier, preset, seed, frame, lamp, trial, tried, camera: shot.cam, format: size });
           made.push(relative(root, file));
           console.log(`${trial.name} lamp ${lamp} ${shot.name}: ${relative(root, file)} (${seconds(t0).toFixed(1)} s)`);

@@ -1,0 +1,1184 @@
+{
+ "main.film.sal": {
+  "still": "out/work/m90/mainhead/main/film/built.on.sal.png",
+  "man": "sal",
+  "tier": "film",
+  "head": "../heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    393,
+    277,
+    494,
+    650
+   ],
+   "pixels": 321100,
+   "meanLuma": 150.45,
+   "at255": 8
+  },
+  "eyeL": {
+   "box": [
+    761,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 86.21,
+   "at255": 4
+  },
+  "eyeR": {
+   "box": [
+    404,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 85.84,
+   "at255": 4
+  },
+  "browL": {
+   "box": [
+    798,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 158.04,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    438,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 156.64,
+   "at255": 0
+  },
+  "whole": 140.83,
+  "samples": 16,
+  "perSample": {
+   "calls": 128.375,
+   "triangles": 453929.5
+  },
+  "textures": 20,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 97,
+   "triangles": 405246
+  }
+ },
+ "main.film.vince": {
+  "still": "out/work/m90/mainhead/main/film/built.on.vince.png",
+  "man": "vince",
+  "tier": "film",
+  "head": "../heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    752,
+    236,
+    323,
+    686
+   ],
+   "pixels": 221578,
+   "meanLuma": 139.95,
+   "at255": 5
+  },
+  "eyeL": {
+   "box": [
+    954,
+    443,
+    113,
+    43
+   ],
+   "pixels": 4859,
+   "meanLuma": 75.81,
+   "at255": 0
+  },
+  "eyeR": {
+   "box": [
+    719,
+    405,
+    118,
+    46
+   ],
+   "pixels": 5428,
+   "meanLuma": 94.83,
+   "at255": 12
+  },
+  "browL": {
+   "box": [
+    1032,
+    376,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 121.07,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    799,
+    335,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 155.9,
+   "at255": 0
+  },
+  "whole": 74.88,
+  "samples": 16,
+  "perSample": {
+   "calls": 111.375,
+   "triangles": 447041.5
+  },
+  "textures": 21,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 80,
+   "triangles": 398358
+  }
+ },
+ "main.film.donnie": {
+  "still": "out/work/m90/mainhead/main/film/built.on.donnie.png",
+  "man": "donnie",
+  "tier": "film",
+  "head": "../heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    203,
+    255,
+    321,
+    671
+   ],
+   "pixels": 215391,
+   "meanLuma": 157.27,
+   "at255": 18
+  },
+  "eyeL": {
+   "box": [
+    439,
+    423,
+    119,
+    46
+   ],
+   "pixels": 5474,
+   "meanLuma": 96.12,
+   "at255": 13
+  },
+  "eyeR": {
+   "box": [
+    210,
+    447,
+    113,
+    44
+   ],
+   "pixels": 4972,
+   "meanLuma": 96.68,
+   "at255": 5
+  },
+  "browL": {
+   "box": [
+    431,
+    355,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 159.71,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    200,
+    382,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 110.69,
+   "at255": 0
+  },
+  "whole": 114.19,
+  "samples": 16,
+  "perSample": {
+   "calls": 113.375,
+   "triangles": 447105.5
+  },
+  "textures": 21,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 82,
+   "triangles": 398422
+  }
+ },
+ "main.rough.sal": {
+  "still": "out/work/m90/mainhead/main/rough/built.on.sal.png",
+  "man": "sal",
+  "tier": "rough",
+  "head": "../heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    393,
+    277,
+    494,
+    650
+   ],
+   "pixels": 321100,
+   "meanLuma": 150.15,
+   "at255": 4
+  },
+  "eyeL": {
+   "box": [
+    761,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 82.69,
+   "at255": 2
+  },
+  "eyeR": {
+   "box": [
+    404,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 82.21,
+   "at255": 2
+  },
+  "browL": {
+   "box": [
+    798,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 157.15,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    438,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 155.81,
+   "at255": 0
+  },
+  "whole": 140.49,
+  "samples": 1,
+  "perSample": {
+   "calls": 128,
+   "triangles": 73138
+  },
+  "textures": 20,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 97,
+   "triangles": 56101
+  }
+ },
+ "main.rough.vince": {
+  "still": "out/work/m90/mainhead/main/rough/built.on.vince.png",
+  "man": "vince",
+  "tier": "rough",
+  "head": "../heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    752,
+    236,
+    323,
+    686
+   ],
+   "pixels": 221578,
+   "meanLuma": 139.87,
+   "at255": 2
+  },
+  "eyeL": {
+   "box": [
+    954,
+    443,
+    113,
+    43
+   ],
+   "pixels": 4859,
+   "meanLuma": 75.08,
+   "at255": 0
+  },
+  "eyeR": {
+   "box": [
+    719,
+    405,
+    118,
+    46
+   ],
+   "pixels": 5428,
+   "meanLuma": 93.27,
+   "at255": 4
+  },
+  "browL": {
+   "box": [
+    1032,
+    376,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 122.11,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    799,
+    335,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 155.14,
+   "at255": 0
+  },
+  "whole": 74.49,
+  "samples": 1,
+  "perSample": {
+   "calls": 111,
+   "triangles": 71290
+  },
+  "textures": 21,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 80,
+   "triangles": 54253
+  }
+ },
+ "main.rough.donnie": {
+  "still": "out/work/m90/mainhead/main/rough/built.on.donnie.png",
+  "man": "donnie",
+  "tier": "rough",
+  "head": "../heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    203,
+    255,
+    321,
+    671
+   ],
+   "pixels": 215391,
+   "meanLuma": 157.21,
+   "at255": 11
+  },
+  "eyeL": {
+   "box": [
+    439,
+    423,
+    119,
+    46
+   ],
+   "pixels": 5474,
+   "meanLuma": 94.84,
+   "at255": 8
+  },
+  "eyeR": {
+   "box": [
+    210,
+    447,
+    113,
+    44
+   ],
+   "pixels": 4972,
+   "meanLuma": 96.25,
+   "at255": 3
+  },
+  "browL": {
+   "box": [
+    431,
+    355,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 158.92,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    200,
+    382,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 109.89,
+   "at255": 0
+  },
+  "whole": 113.9,
+  "samples": 1,
+  "perSample": {
+   "calls": 113,
+   "triangles": 71354
+  },
+  "textures": 21,
+  "widePass": null,
+  "widePassHeads": null,
+  "widePassBy": null,
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 82,
+   "triangles": 54317
+  }
+ },
+ "branch.film.sal": {
+  "still": "out/work/m90/mainhead/branch/film/built.on.sal.png",
+  "man": "sal",
+  "tier": "film",
+  "head": "out/work/heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    393,
+    277,
+    494,
+    650
+   ],
+   "pixels": 321100,
+   "meanLuma": 131.97,
+   "at255": 8
+  },
+  "eyeL": {
+   "box": [
+    761,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 72.19,
+   "at255": 4
+  },
+  "eyeR": {
+   "box": [
+    404,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 72.07,
+   "at255": 4
+  },
+  "browL": {
+   "box": [
+    798,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 114.52,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    438,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 111.4,
+   "at255": 0
+  },
+  "whole": 133.0,
+  "samples": 16,
+  "perSample": {
+   "calls": 166.375,
+   "triangles": 560189.5
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 106260
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 105912
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 105912
+   }
+  },
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 97,
+   "triangles": 405246
+  }
+ },
+ "branch.film.vince": {
+  "still": "out/work/m90/mainhead/branch/film/built.on.vince.png",
+  "man": "vince",
+  "tier": "film",
+  "head": "out/work/heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    752,
+    236,
+    323,
+    686
+   ],
+   "pixels": 221578,
+   "meanLuma": 120.64,
+   "at255": 5
+  },
+  "eyeL": {
+   "box": [
+    954,
+    443,
+    113,
+    43
+   ],
+   "pixels": 4859,
+   "meanLuma": 58.33,
+   "at255": 0
+  },
+  "eyeR": {
+   "box": [
+    719,
+    405,
+    118,
+    46
+   ],
+   "pixels": 5428,
+   "meanLuma": 67.89,
+   "at255": 12
+  },
+  "browL": {
+   "box": [
+    1032,
+    376,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 87.55,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    799,
+    335,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 106.43,
+   "at255": 0
+  },
+  "whole": 69.91,
+  "samples": 16,
+  "perSample": {
+   "calls": 149.375,
+   "triangles": 553301.5
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 106260
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 105912
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 105912
+   }
+  },
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 80,
+   "triangles": 398358
+  }
+ },
+ "branch.film.donnie": {
+  "still": "out/work/m90/mainhead/branch/film/built.on.donnie.png",
+  "man": "donnie",
+  "tier": "film",
+  "head": "out/work/heads/main/sal-head.film.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    203,
+    255,
+    321,
+    671
+   ],
+   "pixels": 215391,
+   "meanLuma": 142.5,
+   "at255": 18
+  },
+  "eyeL": {
+   "box": [
+    439,
+    423,
+    119,
+    46
+   ],
+   "pixels": 5474,
+   "meanLuma": 72.95,
+   "at255": 13
+  },
+  "eyeR": {
+   "box": [
+    210,
+    447,
+    113,
+    44
+   ],
+   "pixels": 4972,
+   "meanLuma": 80.39,
+   "at255": 5
+  },
+  "browL": {
+   "box": [
+    431,
+    355,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 114.28,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    200,
+    382,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 82.19,
+   "at255": 0
+  },
+  "whole": 110.85,
+  "samples": 16,
+  "perSample": {
+   "calls": 151.375,
+   "triangles": 553365.5
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 106260
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 105912
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 105912
+   }
+  },
+  "lampPass": {
+   "draws": 29.375,
+   "triangles": 47843.5
+  },
+  "view": {
+   "draws": 82,
+   "triangles": 398422
+  }
+ },
+ "branch.rough.sal": {
+  "still": "out/work/m90/mainhead/branch/rough/built.on.sal.png",
+  "man": "sal",
+  "tier": "rough",
+  "head": "out/work/heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    393,
+    277,
+    494,
+    650
+   ],
+   "pixels": 321100,
+   "meanLuma": 131.93,
+   "at255": 4
+  },
+  "eyeL": {
+   "box": [
+    761,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 69.28,
+   "at255": 2
+  },
+  "eyeR": {
+   "box": [
+    404,
+    435,
+    116,
+    45
+   ],
+   "pixels": 5220,
+   "meanLuma": 69.18,
+   "at255": 2
+  },
+  "browL": {
+   "box": [
+    798,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 117.79,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    438,
+    369,
+    45,
+    45
+   ],
+   "pixels": 2025,
+   "meanLuma": 101.86,
+   "at255": 0
+  },
+  "whole": 132.75,
+  "samples": 1,
+  "perSample": {
+   "calls": 166,
+   "triangles": 122461
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 49323
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 48975
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 48975
+   }
+  },
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 97,
+   "triangles": 56101
+  }
+ },
+ "branch.rough.vince": {
+  "still": "out/work/m90/mainhead/branch/rough/built.on.vince.png",
+  "man": "vince",
+  "tier": "rough",
+  "head": "out/work/heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    752,
+    236,
+    323,
+    686
+   ],
+   "pixels": 221578,
+   "meanLuma": 120.8,
+   "at255": 2
+  },
+  "eyeL": {
+   "box": [
+    954,
+    443,
+    113,
+    43
+   ],
+   "pixels": 4859,
+   "meanLuma": 57.66,
+   "at255": 0
+  },
+  "eyeR": {
+   "box": [
+    719,
+    405,
+    118,
+    46
+   ],
+   "pixels": 5428,
+   "meanLuma": 66.5,
+   "at255": 4
+  },
+  "browL": {
+   "box": [
+    1032,
+    376,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 90.14,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    799,
+    335,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 101.93,
+   "at255": 0
+  },
+  "whole": 69.59,
+  "samples": 1,
+  "perSample": {
+   "calls": 149,
+   "triangles": 120613
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 49323
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 48975
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 48975
+   }
+  },
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 80,
+   "triangles": 54253
+  }
+ },
+ "branch.rough.donnie": {
+  "still": "out/work/m90/mainhead/branch/rough/built.on.donnie.png",
+  "man": "donnie",
+  "tier": "rough",
+  "head": "out/work/heads/main/sal-head.rough.glb",
+  "size": [
+   1280,
+   1280
+  ],
+  "face": {
+   "box": [
+    203,
+    255,
+    321,
+    671
+   ],
+   "pixels": 215391,
+   "meanLuma": 142.26,
+   "at255": 11
+  },
+  "eyeL": {
+   "box": [
+    439,
+    423,
+    119,
+    46
+   ],
+   "pixels": 5474,
+   "meanLuma": 71.77,
+   "at255": 8
+  },
+  "eyeR": {
+   "box": [
+    210,
+    447,
+    113,
+    44
+   ],
+   "pixels": 4972,
+   "meanLuma": 79.86,
+   "at255": 3
+  },
+  "browL": {
+   "box": [
+    431,
+    355,
+    46,
+    46
+   ],
+   "pixels": 2116,
+   "meanLuma": 117.73,
+   "at255": 0
+  },
+  "browR": {
+   "box": [
+    200,
+    382,
+    44,
+    44
+   ],
+   "pixels": 1936,
+   "meanLuma": 80.34,
+   "at255": 0
+  },
+  "whole": 110.58,
+  "samples": 1,
+  "perSample": {
+   "calls": 151,
+   "triangles": 120677
+  },
+  "textures": 23,
+  "widePass": {
+   "draws": 38,
+   "triangles": 49323
+  },
+  "widePassHeads": {
+   "draws": 24,
+   "triangles": 48975
+  },
+  "widePassBy": {
+   "sal.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "sal.cigar": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "vince.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "vince.toothpick": {
+    "draws": 1,
+    "triangles": 12
+   },
+   "donnie.body": {
+    "draws": 4,
+    "triangles": 108
+   },
+   "a head stood by the bench": {
+    "draws": 24,
+    "triangles": 48975
+   }
+  },
+  "lampPass": {
+   "draws": 29,
+   "triangles": 16197
+  },
+  "view": {
+   "draws": 82,
+   "triangles": 54317
+  }
+ }
+}
