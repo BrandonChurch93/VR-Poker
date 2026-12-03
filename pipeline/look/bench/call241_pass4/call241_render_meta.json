@@ -1,0 +1,42 @@
+{
+  "ipd_px": 188.17,
+  "pL_proj": [
+    253.32,
+    286.5
+  ],
+  "pR_proj": [
+    441.48,
+    286.5
+  ],
+  "ray_eye_L": {
+    "x0": 206.3,
+    "x1": 285.3,
+    "y0": 273.5,
+    "y1": 304.5,
+    "w": 80.0,
+    "h": 32.0
+  },
+  "ray_eye_R": {
+    "x0": 409.5,
+    "x1": 488.5,
+    "y0": 273.5,
+    "y1": 304.5,
+    "w": 80.0,
+    "h": 32.0
+  },
+  "eye_wide": {
+    "w": 80.5,
+    "h": 49.0,
+    "ratio": 0.609
+  },
+  "raw_files": {
+    "front": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_rest_front_700x740.png",
+    "blink": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_blink_front_700x740.png",
+    "three_quarter": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_3q_left_600x600.png",
+    "profile": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_profile_left_600x600.png",
+    "ember_lit": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_ember_lit_film_600x600.png",
+    "ember_lampout": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_ember_lampout_film_600x600.png",
+    "ember_lit_rough": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_ember_lit_rough_600x600.png",
+    "ember_lampout_rough": "/home/user/workspace/vr-poker/pipeline/look/bench/call241_pass4/raw/built_ember_lampout_rough_600x600.png"
+  }
+}
