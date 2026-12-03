@@ -23,7 +23,7 @@ Head for every number and every still of this section: Sal's head built from `ma
 in when it was built), `out/work/look/ict_facekit/sal-head.film.glb`, sha256 2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07.
 NOT the head builder's newer `agent/blender-look` 1470e734 (brows raise less; not on `main` when this was written).
 
-### 0.000 THE SIXTH OWNER'S HOUR (Dec 2, 2026, 6:09 PM to about 7:50 PM MT): READ THIS FIRST. It holds over 0.00 to 0.3
+### 0.000 THE SIXTH OWNER'S HOUR (Dec 2, 2026, 6:09 PM to about 7:40 PM MT): READ THIS FIRST. It holds over 0.00 to 0.3
 
 Written by `faces_owner_six`. Times are this machine's clock in Mountain Time (the lead's stamps run about a minute
 ahead). Labels as above: MEASURED, STATED, UNKNOWN. Nobody in this hour called a face good, and no line here does.
@@ -208,21 +208,14 @@ JSON: `"head"` names the film file, `"stills"` carry the weights; to draw them o
 THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over the steps of part 0.00 where the two differ):
 1. Read the lead's log first: the reviewers' answers on sheets 19, 20 and 21T, the manager's word on the thin patch
    (M89's missing number) and on `mouthUpperUp`, and whether `main` has moved with join 32.
-2. JOB 3 IS YOURS: `main` had NOT moved with join 32 when this owner handed over (`origin/main` 7c7f3f10 at 7:12 PM MT;
-   join 32's tip 153d2aa8 = `origin/join/32` 814db8cf plus the engine's one commit, which adds `lookFromStand` to
-   `src/core/world.ts` for the stand-in). WHEN THE LEAD SAYS MAIN HAS MOVED, exactly:
-   `TIP=$(git rev-parse HEAD)`; `git fetch origin`;
-   `git merge --no-ff -m "Merge origin/main (join 32) into agent/faces" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`
+2. JOB 3 IS DONE by this owner (the lead's word that main had moved came at 7:34 PM MT; see the line under this
+   part's last line). `main` is 8f7245d7 (join 32: the merge of 153d2aa8, which adds `lookFromStand` to
+   `src/core/world.ts` for the stand-in). It is in `agent/faces` by the merge 9f031c65. The next merge of main is made
+   the same way: `TIP=$(git rev-parse HEAD)`; `git fetch origin`;
+   `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`
    (a merge made without both messages carries no trailer and cannot be mended; NEVER take the revert d098bbc0 out);
-   `npm run faces -- --all`; then `git diff --stat $TIP HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces`
-   and `git status --short` must BOTH print nothing. Do not push a merge of main before they do. Then ONE line into
-   `src/faces/CONTRACT.md` section 7, after the bullet "A LOOK THAT BEGINS INSIDE THE LOOK BEFORE" (this owner's
-   wording, checked against 153d2aa8, not yet in the file): "- THE ENGINE'S FOURTH FROM-POINT IS NOT THE FACES'. The
-   engine also writes `world.men[man].lookFromStand` (`Vec3 | null`; `src/core/world.ts`, the engine's commit
-   153d2aa8; `src/core/CONTRACT.md`, section L) for the stand-in's own head (`puppet/pose.ts`). The faces never read
-   it: `faceAt` and `live.ts` read `lookFromPoint`, `lookFromEyes` and `lookFromShoulders` and no other from-point,
-   so no face changes with it." Then `npx tsc --noEmit`, `npx vitest run tests/faces tests/pipeline-faces`, commit
-   with the trailer, push. `npm run faces -- --all` takes about 4 s (part 0.00's table).
+   `npm run faces -- --all` (2 s); then `git diff --stat $TIP HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces`
+   and `git status --short` must BOTH print nothing. Do not push a merge of main before they do.
 3. NOT YOURS WITHOUT THE LEAD'S WORD: a change to any curve of a row, to the preset "open laugh" (the one lent file,
    `pipeline/blender/sal/sal.json`, that key only, on the lead's word for a named change, B257), to `perform.mjs`'s
    rules; the brows' own rule (step 5 of part 0.00); beats on silent laughing lines (step 8). If one of them is the
@@ -264,6 +257,19 @@ merge of `origin/main` said "Already up to date."; `npx tsc --noEmit` clean; `np
 15 files passed, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests), 122 tests passed. Against `main`, `public/faces` stands
 exactly as the fifth owner left it (cbbd8348): this owner wrote no byte of it. No paid service was called and no credential
 used. Disk free: 13 GB. If a later commit of this owner stands on top (job 3), its own line is added under this one.
+
+JOB 3, DONE 7:35 TO 7:38 PM MT (the lead's word, 7:34 PM MT: `main` moved to 8f7245d7, join 32). MEASURED, in this order:
+`TIP` = fb4f39ec; `git fetch origin` (main 7c7f3f10 to 8f7245d7; its tree is 153d2aa8's tree, db631648); the merge
+with both messages = 9f031c65, 7 files, none of the faces' (`src/core/CONTRACT.md`, `src/core/HANDOVER.md`,
+`src/core/world.ts`, `src/scenes/sal/puppet/pose.ts`, `src/scenes/sal/puppet/system.ts`, `tests/men.lookstand.test.ts`,
+`tests/men.test.ts`), no conflict; `npm run faces -- --all`: 657 rows, 2,721,840 bytes, 2.1 s;
+`git diff --stat fb4f39ec HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces` printed nothing and
+`git status --short` printed nothing. Then the one line into `src/faces/CONTRACT.md` section 7 (the engine also writes
+`lookFromStand` for the stand-in; the faces never read it: no `.ts` file of `src/faces/` names it, by `git grep`).
+`npx tsc --noEmit` clean; `npx vitest run tests/faces tests/pipeline-faces tests/men.lookstand.test.ts`: 17 files, 16
+passed, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests); 133 tests, 125 passed, 8 skipped; 75.9 s. THE WHOLE
+SUITE WAS NOT RUN AGAIN after this merge: the count above is ea9e0925's. `origin/agent/faces` = the commit whose
+message begins "faces: main 8f7245d7 (join 32) merged in", on top of 9f031c65 and fb4f39ec; the revert d098bbc0 is in it.
 
 ### 0.00 THE FIFTH OWNER'S HOUR (Dec 2, 2026, 4:24 PM to about 6:05 PM MT): READ THIS FIRST. It holds over 0.0 to 0.3
 
