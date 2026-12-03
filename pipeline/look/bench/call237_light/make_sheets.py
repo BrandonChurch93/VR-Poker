@@ -191,7 +191,7 @@ def make_bracket_sheet(tier: str, metrics: dict, meta: dict, out_path: Path):
             if not fails:
                 draw.text((bx, by), "Rest gates: ALL 12/12 PASS (head, jacket, table, falloff)", fill=PASS_C, font=F_LABEL)
             else:
-                draw.text((bx, by), "Out of gate: " + ", ".join(fails[:5]), fill=FAIL_C, font=F_SMALL)
+                draw.text((bx, by), f"Out of gate ({len(fails)}): " + ", ".join(fails), fill=FAIL_C, font=F_SMALL)
         else:
             draw.text((bx, by), "V1 target reference (head/jacket +-4, table +-2)", fill=ACCENT, font=F_SMALL)
 

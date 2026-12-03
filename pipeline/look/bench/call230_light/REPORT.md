@@ -19,7 +19,7 @@
 1. **Table locked to `L4g` with `wide = 0`**:
    - Main shadowed spot (`world.light.lamp`): `38°`, penumbra `0.22`, `shadowFocus = 0.95`, scaled to `0.43x` (`4.107 cd`, vs `L4g`'s `0.35x = 3.343 cd`).
    - Old `89°` `wide` light: **OFF (`0.000`)**.
-   - Warm overhead hemisphere `bounce`: `0.35x` (`0.49`, identical to `L4g`).
+   - Warm overhead hemisphere `bounce`: `0.35x` (rendered intensity `1.176` = `2.4 * 0.49`, identical to `L4g`; mended per M144 pt 6(c) & M151 pt 6(f)).
    - Replacing `L4g`'s flat `wide = 0.98` on the table with `+0.76 cd` on the shadowed `38°` spot keeps `felt_mid` (`52.9` vs `L4g 52.6` / `V1 53.0`), `felt_near_R` (`42.7` vs `43.9` / `43.6`), `rail_R` (`28.5` vs `30.4` / `27.8`), and `prop_stack_bills` (`83.6` vs `84.3` / `82.8`) locked at `L4g`/V1 while eliminating flat unshadowed spill.
 2. **Men's light: `3x` tight non-shadow `SpotLight`s from the bulb's place**:
    - Placed at `lamp.position` (moves with the swinging bulb and shutter jitter), colour `#ffe6c2`, `angle = 25°`, `penumbra = 0.20`, `decay = 0`, `distance = 0`, `castShadow = false`.
@@ -44,11 +44,11 @@
 
 | Trial | Role | Spot (`38° / 0.22`) | `wide` (`89°`) | `bounce` | `3x` Men Spots (`25° / 0.20`, no shadow) |
 |---|---|---:|---:|---:|---:|
-| `L4g` | Call 215/220 baseline (group 0.35x) | `3.343 cd` (0.35x) | `0.98` | `0.49` | `0.0` (OFF) |
-| `L5a` | Low bracket | `4.107 cd` (0.43x) | `0.00` | `0.49` | `1.8` |
-| `L5b` | Low-mid bracket | `4.107 cd` (0.43x) | `0.00` | `0.49` | `3.0` |
-| `L5c` | Center candidate | `4.107 cd` (0.43x) | `0.00` | `0.49` | `4.4` |
-| `L5d` | High bracket | `4.107 cd` (0.43x) | `0.00` | `0.49` | `6.0` |
+| `L4g` | Call 215/220 baseline (group 0.35x) | `3.343 cd` (0.35x) | `0.98` | `1.176` (0.35x) | `0.0` (OFF) |
+| `L5a` | Low bracket | `4.107 cd` (0.43x) | `0.00` | `1.176` (0.35x) | `1.8` |
+| `L5b` | Low-mid bracket | `4.107 cd` (0.43x) | `0.00` | `1.176` (0.35x) | `3.0` |
+| `L5c` | Center candidate | `4.107 cd` (0.43x) | `0.00` | `1.176` (0.35x) | `4.4` |
+| `L5d` | High bracket | `4.107 cd` (0.43x) | `0.00` | `1.176` (0.35x) | `6.0` |
 
 ---
 

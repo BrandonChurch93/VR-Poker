@@ -17,10 +17,10 @@ Two non-shadow-casting `SpotLight`s per seat (6 total across Sal, Vince, Donnie)
 
 ### Rough-tier cost (M144 pt 4)
 Measured directly from `run_trial.mjs` on `rough` (`2720x1530`, SwiftShader WebGL):
-- **Draw calls**: `446` at `rest` (`+0` extra vs baseline), `450` at `knock_sal`, `434` at `max_donnie`, `446` at `lamp_out`.
+- **Draw calls**: `446` at `rest` (`+0` extra vs baseline; verified directly against same-machine `rig_off` frames in Call 242 `pipeline/look/bench/call242_light/REPORT.md`), `450` at `knock_sal`, `434` at `max_donnie`, `446` at `lamp_out`.
 - **Shadow maps**: `1` total (`+0` extra; only `world.light.lamp` casts shadows; all 6 men spots have `castShadow = false`).
 - **SpotLight count**: `7` in production (`1` shadowed table lamp + `6` non-shadow men spots); `8` in the bench scene graph because the legacy `89 deg` wide spot remains instantiated at intensity `0.000`.
-- **Frame time (rough tier, SwiftShader)**: `9.1–9.7 s` steady-state (`13.8 s` cold first frame, `12.8 s` `lamp_out`; `9.97 s` mean across all 13 rough shots).
+- **Frame time (rough tier, SwiftShader)**: `9.1–9.7 s` steady-state (`13.8 s` cold first frame, `12.8 s` `lamp_out`; `10.03 s` mean across all 13 rough shots, `130.4 s / 13`). *(Mended per M151 pt 6(b)-(c); same-machine `rig_on` vs `rig_off` rough frame times are recorded in Call 242.)*
 
 ---
 
@@ -85,7 +85,7 @@ The bracket straddles both (a) head and (b) jacket cleanly on both sides (`L6a`/
 | State | Sal dome `L*` | Sal fore `L*` | Sal nose `L*` | Sal chin `L*` | Jacket u/m/l `L*` | `felt_mid` `L*` |
 |---|---:|---:|---:|---:|---|---:|
 | `rest` (`0 deg`) | 83.5 / 83.5 | 71.0 / 70.3 | 74.8 / 74.8 | 67.8 / 67.4 | 28.6/19.2/22.1 (rough 28.7/19.0/22.0) | 52.9 / 52.6 |
-| `knock_sal` (`-8.82 deg`) | 81.6 / 81.6 | 62.9 / 61.9 | 71.0 / 70.6 | 77.3 / 77.3 | 40.4/39.3/36.7 (rough 40.5/39.2/36.5) | 50.0 / 49.9 |
+| `knock_sal` (`-8.82 deg`) | 81.6 / 81.6 | 62.1 / 61.1 | 71.0 / 70.6 | 77.3 / 77.3 | 40.4/39.3/36.7 (rough 40.5/39.2/36.5) | 50.0 / 49.9 |
 | `max_donnie` (`+34.38 deg`) | 82.0 / 81.7 | 69.1 / 69.1 | 72.7 / 72.6 | 64.8 / 64.8 | 21.4/14.7/17.9 (rough 20.3/14.7/19.9) | 14.9 / 14.9 |
 | `lamp_out` (`0.00`) | 6.9 / 6.9 | 5.0 / 5.0 | 4.6 / 4.6 | 3.6 / 3.6 | 0.1/0.1/0.1 (rough 0.1/0.1/0.1) | 1.1 / 1.1 |
 

@@ -403,9 +403,10 @@ const meta = {
   menRig: { baseTop: BASE_TOP, baseFill: BASE_FILL },
   salSiteCommit: "cfda21a54de01ffef58aa96456a00fd0834be852 (479fa27c D3 body + b1867823 E1 head)",
   tableCommit: "36e13bb40543f4373c61be29458dccde1ccfecf0",
-  trials: TRIALS,
-  poses: POSES,
+  trials: TRIALS.map((t) => t.name),
+  poses: [...POSES.map((p) => p.id), ...(skipLampOut ? [] : ["lamp_out"])],
   tiers: {},
+  seed,
 };
 
 const openBuiltPage = (opts) =>
@@ -413,7 +414,17 @@ const openBuiltPage = (opts) =>
 
 for (const tier of tiers) {
   console.log(`\n=== TIER: ${tier} ===`);
-  meta.tiers[tier] = { shots: {} };
+  meta.tiers[tier] = {
+    tier,
+    mountInfo: null,
+    hookInfo: null,
+    spotLightsInBench: 0,
+    spotLightsProd: 0,
+    shadowMaps: 0,
+    extraDrawCalls: 0,
+    extraShadowMaps: 0,
+    runs: [],
+  };
 
   const tableGlbPath = resolve(tableDir, `table.${tier}.glb`);
   const propsGlbPath = resolve(tableDir, `table_props.${tier}.glb`);
@@ -441,6 +452,9 @@ for (const tier of tiers) {
       const hookInfo = await installSalAndL6Hook(page);
       meta.tiers[tier].mountInfo = mountInfo;
       meta.tiers[tier].hookInfo = hookInfo;
+      meta.tiers[tier].spotLightsInBench = hookInfo.spotCountBenchGraph;
+      meta.tiers[tier].spotLightsProd = hookInfo.spotCountProduction;
+      meta.tiers[tier].shadowMaps = hookInfo.shadowCount;
       console.log(`Mounted table.${tier}.glb (${mountInfo.hidden} hidden) + props (${mountInfo.swappedCount}) | spotsBench=${hookInfo.spotCountBenchGraph} spotsProd=${hookInfo.spotCountProduction} shadows=${hookInfo.shadowCount}`);
 
       for (const pose of POSES) {
@@ -485,11 +499,24 @@ for (const tier of tiers) {
             };
           }, frame);
 
-          const elapsed = Number(seconds(t0).toFixed(2));
+          const elapsed = Number(seconds(t0).toFixed(1));
           const relFile = `raw/${pose.id}.${trial.name}.${tier}.png`;
           const file = resolve(outDir, `${pose.id}.${trial.name}.${tier}.png`);
           writeFileSync(file, pngOf(dataUrl));
-          meta.tiers[tier].shots[`${pose.id}.${trial.name}`] = { file: relFile, elapsedS: elapsed, stats, check };
+          meta.tiers[tier].runs.push({
+            pose: pose.id,
+            trial: trial.name,
+            tier,
+            file: relFile,
+            menScale: trial.menScale,
+            lampSpot: check.lampIntensity,
+            lampWide: check.wideIntensity,
+            lampBounce: check.bounceIntensity,
+            manTop: check.manTopIntensity,
+            manFill: check.manFillIntensity,
+            drawCalls: stats.perSample.calls,
+            seconds: elapsed,
+          });
           console.log(
             `  ${pose.id} ${trial.name} (${tier}): spot=${check.lampIntensity} wide=${check.wideIntensity} bnc=${check.bounceIntensity} top=${check.manTopIntensity} fill=${check.manFillIntensity} calls=${stats.perSample.calls} (${elapsed.toFixed(1)}s)`
           );
@@ -550,11 +577,25 @@ for (const tier of tiers) {
         },
       };
     }, frame);
-    const elapsed = Number(seconds(t0).toFixed(2));
+    const elapsed = Number(seconds(t0).toFixed(1));
     const relFile = `raw/lamp_out.L6c.${tier}.png`;
     const file = resolve(outDir, `lamp_out.L6c.${tier}.png`);
     writeFileSync(file, pngOf(dataUrl));
-    meta.tiers[tier].shots["lamp_out.L6c"] = { file: relFile, elapsedS: elapsed, stats, check };
+    meta.tiers[tier].runs.push({
+      pose: "lamp_out",
+      trial: "L6c",
+      tier,
+      file: relFile,
+      menScale: 0.0,
+      lampSpot: check.lampIntensity,
+      lampWide: check.wideIntensity,
+      lampBounce: check.bounceIntensity,
+      manTop: check.manTopIntensity,
+      manFill: check.manFillIntensity,
+      neon: check.neonIntensity,
+      drawCalls: stats.perSample.calls,
+      seconds: elapsed,
+    });
     console.log(
       `  lamp_out.L6c (${tier}): lamp=${check.lampIntensity} wide=${check.wideIntensity} bnc=${check.bounceIntensity} top=${check.manTopIntensity} fill=${check.manFillIntensity} neon=${check.neonIntensity} (${elapsed.toFixed(1)}s)`
     );
