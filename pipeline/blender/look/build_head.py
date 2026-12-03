@@ -50,8 +50,8 @@ REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
 SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
 CLAY = {"skin": None, "hair": (0.056, 0.045, 0.039), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.010, 0.005, 0.005),
-        "gums": (0.048, 0.018, 0.018), "tongue": (0.36, 0.115, 0.100), "teeth_upper": (0.86, 0.82, 0.72),
-        "teeth_lower": (0.82, 0.78, 0.68), "eye": (0.92, 0.90, 0.84), "iris": (0.072, 0.046, 0.030), "pupil": (0.006, 0.006, 0.006),
+        "gums": (0.048, 0.018, 0.018), "tongue": (0.48, 0.165, 0.155), "teeth_upper": (0.86, 0.82, 0.72),
+        "teeth_lower": (0.86, 0.82, 0.72), "eye": (0.92, 0.90, 0.84), "iris": (0.072, 0.046, 0.030), "pupil": (0.006, 0.006, 0.006),
         "cigar": (0.095, 0.048, 0.022), "band": (0.82, 0.78, 0.70), "ember": (0.64, 0.024, 0.003)}
 # Call 209 (M121 pt 3-4): Sal ruddy skin paint strength (0.0 = P1 F1-exact default, 1.0 = P2 richer)
 SAL_SKIN_RUDDY_STRENGTH = 0.0
@@ -109,22 +109,194 @@ def read_mesh(me):
     return co.reshape(-1, 3).copy(), polys, uvs, mi
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.8, coat=0.0, coat_rough=0.05, emit=0.0):
+def _pack_rgba_image(name, rgba, colorspace="sRGB"):
+    h, w, _ = rgba.shape
+    old = bpy.data.images.get(name)
+    if old is not None:
+        bpy.data.images.remove(old)
+    img = bpy.data.images.new(name, width=w, height=h, alpha=True, float_buffer=False)
+    img.colorspace_settings.name = colorspace
+    img.pixels.foreach_set(np.clip(rgba, 0.0, 1.0).astype(np.float32).ravel())
+    img.pack()
+    return img
+
+
+def make_clay_stipple_normal_image(size=512):
+    """Seamless tangent-space normal map with subtle fine clay stipple and gentle tool marks (kit/03 line 73)."""
+    rng = np.random.default_rng(22701)
+    y, x = np.mgrid[0:size, 0:size]
+    u = 2.0 * np.pi * x / size
+    v = 2.0 * np.pi * y / size
+    h = np.zeros((size, size), dtype=np.float64)
+    # multi-frequency periodic waves for seamless hand-sculpted micro-dents and fine clay stipple
+    for freqs, amp in [((3, 5, 7), 0.38), ((11, 15, 19), 0.30), ((29, 37, 47), 0.20), ((67, 83, 101), 0.12)]:
+        for f in freqs:
+            for _ in range(3):
+                kx = int(rng.integers(-f, f + 1))
+                ky = int(rng.integers(-f, f + 1))
+                if kx == 0 and ky == 0:
+                    kx = f
+                ph = float(rng.uniform(0.0, 2.0 * np.pi))
+                h += (amp / (3.0 * len(freqs))) * np.sin(kx * u + ky * v + ph)
+    # fine clay grain stipple (lightly smoothed)
+    grain = rng.normal(0.0, 0.14, (size, size))
+    grain = (grain + np.roll(grain, 1, 0) + np.roll(grain, -1, 0) + np.roll(grain, 1, 1) + np.roll(grain, -1, 1)) / 5.0
+    h += grain
+    h /= max(float(np.std(h)), 1e-6)
+    gx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5
+    gy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5
+    strength = 0.24
+    nx = -gx * strength
+    ny = -gy * strength
+    nz = np.ones_like(nx)
+    nlen = np.sqrt(nx * nx + ny * ny + nz * nz)
+    rgba = np.ones((size, size, 4), dtype=np.float32)
+    rgba[:, :, 0] = (nx / nlen) * 0.5 + 0.5
+    rgba[:, :, 1] = (ny / nlen) * 0.5 + 0.5
+    rgba[:, :, 2] = (nz / nlen) * 0.5 + 0.5
+    return _pack_rgba_image("clay_stipple_normal", rgba, colorspace="Non-Color")
+
+
+def make_ember_textures(size=512):
+    """High-res 512x512 fine speckled dark ash crust + fine orange/yellow ember glow textures (Call 227 (g))."""
+    rng = np.random.default_rng(22707)
+    yy, xx = np.mgrid[0:size, 0:size]
+    u = (xx + 0.5) / size * 2.0 - 1.0
+    v = (yy + 0.5) / size * 2.0 - 1.0
+    r = np.hypot(u, v)
+    ang = np.arctan2(v, u)
+    # organic irregular coal bed boundary (dark charred ash ring around outer edge)
+    edge_warp = 0.055 * np.sin(3 * ang + 0.7) + 0.038 * np.cos(5 * ang - 1.2) + 0.024 * np.sin(9 * ang + 2.1)
+    re = r + edge_warp
+
+    # fine charcoal ash grain (2 scales)
+    g1 = rng.uniform(0.0, 1.0, (size, size))
+    g1 = (g1 + np.roll(g1, 1, 0) + np.roll(g1, -1, 0) + np.roll(g1, 1, 1) + np.roll(g1, -1, 1)) / 5.0
+    g2 = rng.uniform(0.0, 1.0, (size // 4, size // 4))
+    g2 = np.repeat(np.repeat(g2, 4, axis=0), 4, axis=1)
+    ash_val = 0.038 + 0.055 * g1 + 0.048 * g2
+    # slightly lighter grey ash on the outer crust rim (r ~ 0.78..0.95)
+    rim_ash = np.clip((re - 0.72) / 0.24, 0.0, 1.0)
+    ash_val = ash_val * (1.0 + 0.85 * rim_ash)
+
+    base = np.ones((size, size, 4), dtype=np.float32)
+    base[:, :, 0] = ash_val * 1.06
+    base[:, :, 1] = ash_val * 0.98
+    base[:, :, 2] = ash_val * 0.93
+
+    emit = np.zeros((size, size, 4), dtype=np.float32)
+    emit[:, :, 3] = 1.0
+
+    # scatter hundreds of fine, crisp orange, amber, and yellow glowing speckles inside dark ash crust
+    coal_mask = np.clip(1.0 - (re - 0.62) / 0.28, 0.0, 1.0)
+    n_specks = 820
+    for i in range(n_specks):
+        # sample radius biased toward coal bed interior
+        sr = math.sqrt(float(rng.uniform(0.0, 1.0))) * 0.85
+        sa = float(rng.uniform(0.0, 2.0 * math.pi))
+        cx = (sr * math.cos(sa) * 0.5 + 0.5) * size
+        cy = (sr * math.sin(sa) * 0.5 + 0.5) * size
+        # fine speckles: 2.2 to 6.2 px radius in 512x512 -> crisp fine speckles at seat distance
+        rad_px = float(rng.uniform(2.2, 6.2)) * (1.15 - 0.42 * sr)
+        x0, x1 = max(0, int(cx - rad_px * 2 - 1)), min(size, int(cx + rad_px * 2 + 2))
+        y0, y1 = max(0, int(cy - rad_px * 2 - 1)), min(size, int(cy + rad_px * 2 + 2))
+        if x0 >= x1 or y0 >= y1:
+            continue
+        dx = xx[y0:y1, x0:x1] - cx
+        dy = yy[y0:y1, x0:x1] - cy
+        d2 = (dx * dx + dy * dy) / (rad_px * rad_px)
+        w = np.exp(-d2 * 1.40) * coal_mask[y0:y1, x0:x1]
+        hot = float(rng.uniform(0.0, 1.0))
+        if hot > 0.65:
+            # bright yellow-amber hot speckle
+            col = np.array((1.00, 0.82, 0.14), dtype=np.float32)
+            em_gain = 1.55
+        elif hot > 0.22:
+            # vivid orange ember speckle
+            col = np.array((1.00, 0.36, 0.02), dtype=np.float32)
+            em_gain = 1.25
+        else:
+            # deep red-orange coal speckle
+            col = np.array((0.92, 0.12, 0.01), dtype=np.float32)
+            em_gain = 0.95
+        for ch in range(3):
+            base[y0:y1, x0:x1, ch] = np.maximum(base[y0:y1, x0:x1, ch], w * col[ch])
+            emit[y0:y1, x0:x1, ch] = np.maximum(emit[y0:y1, x0:x1, ch], w * col[ch] * em_gain)
+
+    # subtle dark ash crack lines crossing the coal bed so speckles break up organically
+    cracks = np.sin(u * 19.0 + np.sin(v * 11.0) * 1.8) * np.cos(v * 17.0 - np.cos(u * 13.0) * 1.6)
+    crack_mask = np.clip((np.abs(cracks) - 0.05) / 0.14, 0.0, 1.0)
+    for ch in range(3):
+        emit[:, :, ch] *= (0.30 + 0.70 * crack_mask)
+        base[:, :, ch] = base[:, :, ch] * (0.45 + 0.55 * crack_mask) + ash_val * 0.35 * (1.0 - crack_mask)
+
+    img_base = _pack_rgba_image("cigar_ember_base", base, colorspace="sRGB")
+    img_emit = _pack_rgba_image("cigar_ember_emit", emit, colorspace="sRGB")
+    return img_base, img_emit
+
+
+def _smooth_vertex_field(field, polys, n_verts, iters=2, lam=0.45):
+    """Fast graph-Laplacian smoothing of a scalar vertex field to eliminate saw-tooth displacement steps."""
+    if iters <= 0:
+        return field
+    u_list, v_list = [], []
+    for p in polys:
+        k = len(p)
+        for i in range(k):
+            a, b = p[i], p[(i + 1) % k]
+            u_list.append(a); v_list.append(b)
+            u_list.append(b); v_list.append(a)
+    u = np.array(u_list, dtype=np.int64)
+    v = np.array(v_list, dtype=np.int64)
+    deg = np.bincount(u, minlength=n_verts).astype(np.float64)
+    deg = np.maximum(deg, 1.0)
+    out = field.astype(np.float64).copy()
+    for _ in range(iters):
+        acc = np.bincount(u, weights=out[v], minlength=n_verts)
+        avg = acc / deg
+        out = (1.0 - lam) * out + lam * avg
+    return out
+
+
+def clay(name, rgb, vertex_colour=False, rough=0.8, coat=0.0, coat_rough=0.05, emit=0.0,
+         normal_img=None, normal_strength=0.16, normal_scale=6.0, base_img=None, emit_img=None):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
     if coat > 0 and "Coat Weight" in b.inputs:
         b.inputs["Coat Weight"].default_value = coat
         b.inputs["Coat Roughness"].default_value = coat_rough
-    if vertex_colour:
-        a = m.node_tree.nodes.new("ShaderNodeVertexColor")
+    if base_img is not None:
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = base_img
+        nt.links.new(tex.outputs["Color"], b.inputs["Base Color"])
+    elif vertex_colour:
+        a = nt.nodes.new("ShaderNodeVertexColor")
         a.layer_name = "Col"
-        m.node_tree.links.new(a.outputs["Color"], b.inputs["Base Color"])
-    if emit > 0 and "Emission Color" in b.inputs:
+        nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    if emit_img is not None and "Emission Color" in b.inputs:
+        etex = nt.nodes.new("ShaderNodeTexImage")
+        etex.image = emit_img
+        nt.links.new(etex.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = emit if emit > 0 else 2.2
+    elif emit > 0 and "Emission Color" in b.inputs:
         b.inputs["Emission Color"].default_value = (*rgb, 1)
         b.inputs["Emission Strength"].default_value = emit
+    if normal_img is not None and "Normal" in b.inputs:
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (normal_scale, normal_scale, 1.0)
+        ntex = nt.nodes.new("ShaderNodeTexImage")
+        ntex.image = normal_img
+        nmap = nt.nodes.new("ShaderNodeNormalMap")
+        nmap.inputs["Strength"].default_value = normal_strength
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+        nt.links.new(mp.outputs["Vector"], ntex.inputs["Vector"])
+        nt.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
+        nt.links.new(nmap.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -483,20 +655,30 @@ def make(levels):
     for r in MANCFG["sculpt"]["reliefs"] + more:
         m = SC.relief_mask(P0, r) * skin
         groove = SC.strokes(P0, r["strokes"]) if "strokes" in r else None      # strokes in the strip: ridges and grooves
-        lift += m * r["heightM"] * (1 - r["strokes"]["depthShare"] * groove if groove is not None else 1.0)
         if r.get("clay", "hair") == "hair":
-            # M127/M130: hair stays 100% hair clay (no skin bleed onto ridges), with combed groove/ridge shading
-            hair = np.maximum(hair, m * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else m)
+            # Call 227 (e): smooth hair lift across vertex rings & taper strokes near boundary to kill saw-tooth steps
+            m_smooth = _smooth_vertex_field(m, H["polys"], len(W), iters=3, lam=0.45) * skin
+            g_edge = groove * SC.smooth(0.18, 0.72, m_smooth) if groove is not None else 0.0
+            r_lift = m_smooth * r["heightM"] * (1.0 - r["strokes"]["depthShare"] * g_edge if groove is not None else 1.0)
+            lift += _smooth_vertex_field(r_lift, H["polys"], len(W), iters=2, lam=0.35) * skin
+            hair = np.maximum(hair, SC.smooth(0.12, 0.58, m_smooth) * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else SC.smooth(0.12, 0.58, m_smooth))
             if groove is not None:
-                hair_groove = np.maximum(hair_groove, m * groove)
+                hair_groove = np.maximum(hair_groove, SC.smooth(0.15, 0.65, m_smooth) * groove)
         elif r.get("clay") == "brow":
-            # M130 (Call 217): warm brown arched combed clay brows with visible comb marks (kit/03 line 73)
-            brow = np.maximum(brow, m * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else m)
+            # Call 227 (f): clean combed-strand brows with crisp outer shape (no faceted lumps or smeared edges)
+            m_smooth = _smooth_vertex_field(m, H["polys"], len(W), iters=2, lam=0.38) * skin
+            g_edge = groove * SC.smooth(0.20, 0.68, m_smooth) if groove is not None else 0.0
+            r_lift = m_smooth * r["heightM"] * (1.0 - r["strokes"]["depthShare"] * g_edge if groove is not None else 1.0)
+            lift += _smooth_vertex_field(r_lift, H["polys"], len(W), iters=1, lam=0.30) * skin
+            brow_mask = SC.smooth(0.22, 0.62, m_smooth)
+            brow = np.maximum(brow, brow_mask * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else brow_mask)
             if groove is not None:
-                brow_groove = np.maximum(brow_groove, m * groove)
+                brow_groove = np.maximum(brow_groove, brow_mask * groove)
         elif r["clay"] == "tint":           # the skin's clay mixed with another colour (the lips)
+            lift += m * r["heightM"] * (1 - r["strokes"]["depthShare"] * groove if groove is not None else 1.0)
             tints.append((m * r.get("share", 1.0), np.array(r["rgb"])))
         else:                               # "shade": the skin's own clay, darker (a hollow)
+            lift += m * r["heightM"] * (1 - r["strokes"]["depthShare"] * groove if groove is not None else 1.0)
             shade = np.minimum(shade, 1 - m * (1 - r["shade"]))
     # thumb marks stop at the lids. They move a point along its own normal, and at a lid's edge two rows of points lie
     # a third of a millimetre apart with normals that differ: the marks set one row onto the other and crushed the
@@ -525,17 +707,17 @@ def make(levels):
         ruddy = ruddy * (1.0 - SC.smooth(0.018, 0.042, wz)) * SC.smooth(-0.095, -0.072, wz) * skin
         _ruddy_rgb = np.array((_lerp(0.56, 0.52), _lerp(0.210, 0.160), _lerp(0.170, 0.125)))
         colour = colour * (1.0 - ruddy[:, None]) + _ruddy_rgb[None] * ruddy[:, None]
-        # Call 210 E1: inner upper-lid rim & socket occlusion (kills rough red-neon seam, sharpens lid hood)
+        # Call 227 (eyes): keep subtle warm inner-socket crease only; remove outer-corner dark make-up smudges
         lid_occ = np.zeros(len(W))
         for _e in eyes.values():
             _dv = W - _e["c"][None]
             _rad = np.linalg.norm(_dv, axis=1)
-            _near = (1.0 - SC.smooth(_e["r"] + 0.0035, _e["r"] + 0.0125, _rad)) * SC.smooth(-0.005, 0.001, _dv[:, 2]) * (1.0 - SC.smooth(0.001, 0.008, _dv[:, 1]))
-            _inward = np.maximum(np.clip((-N[:, 2] + 0.06) / 0.55, 0.0, 1.0), np.clip((N[:, 1] + 0.18) / 0.45, 0.0, 1.0))
-            _rim_band = (1.0 - SC.smooth(_e["r"] + 0.0010, _e["r"] + 0.0048, _rad)) * SC.smooth(-0.002, 0.003, _dv[:, 2]) * (1.0 - SC.smooth(0.000, 0.005, _dv[:, 1]))
-            lid_occ = np.maximum(lid_occ, np.maximum(_near * _inward, 0.45 * _rim_band))
+            _center_x = 1.0 - SC.smooth(_e["r"] * 0.72, _e["r"] * 1.05, np.abs(_dv[:, 0]))
+            _rim_band = (1.0 - SC.smooth(_e["r"] + 0.0004, _e["r"] + 0.0026, _rad)) * SC.smooth(-0.001, 0.003, _dv[:, 2]) * (1.0 - SC.smooth(-0.001, 0.003, _dv[:, 1])) * _center_x
+            _inward = np.clip((-N[:, 2] - 0.10) / 0.55, 0.0, 1.0)
+            lid_occ = np.maximum(lid_occ, 0.42 * _rim_band * (0.45 + 0.55 * _inward))
         lid_occ = lid_occ * skin
-        colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.028, 0.021, 0.020))[None] * lid_occ[:, None]
+        colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.14, 0.072, 0.064))[None] * lid_occ[:, None]
         # Call 210 E1 / Call 213 M127: darken gums, mouth interior & upper-lip underside to kill flat pink slab in laugh
         _gums = part == "gums"
         if _gums.any():
@@ -548,23 +730,38 @@ def make(levels):
                 _lip_under = skin & (np.abs(W[:, 0]) < 0.042) & (W[:, 1] < -0.020) & (W[:, 2] > _tu_z - 0.003) & (W[:, 2] < _tu_z + 0.015)
                 _lip_in = np.clip((-N[:, 2] - 0.25) / 0.50, 0.0, 1.0) * _lip_under
                 colour = colour * (1.0 - 0.78 * _lip_in[:, None]) + np.array((0.030, 0.012, 0.012))[None] * (0.78 * _lip_in[:, None])
-        # M130 (Call 217): subtle sculpted tongue shading (warm fleshy top, darker back/furrow)
+        # Call 227 (h): clearer warm pink tongue (slightly lifted forward) & distinct tooth shading in open laugh
         _tg = part == "tongue"
         if _tg.any():
+            W[_tg, 2] += 0.0028
+            W[_tg, 1] -= 0.0020
             _ty = W[_tg, 1]
             _tx = np.abs(W[_tg, 0])
             _tfront = 1.0 - np.clip((_ty - _ty.min()) / max(_ty.max() - _ty.min(), 1e-4), 0.0, 1.0)
-            _tfurrow = 1.0 - 0.25 * np.exp(-(_tx / 0.004) ** 2)
-            _tk = (0.45 + 0.65 * _tfront) * _tfurrow
-            colour[_tg] = np.array(CLAY["tongue"])[None] * _tk[:, None]
+            _tfurrow = 1.0 - 0.22 * np.exp(-(_tx / 0.0038) ** 2)
+            _tk = (0.58 + 0.56 * _tfront) * _tfurrow
+            colour[_tg] = np.clip(np.array(CLAY["tongue"])[None] * _tk[:, None], 0.0, 1.0)
+        for _tp in ("teeth_upper", "teeth_lower"):
+            _tm = part == _tp
+            if _tm.any():
+                # subtle darkening at gum root & inter-tooth side normals so individual teeth read cleanly
+                _tz = W[_tm, 2]
+                _side = np.clip(np.abs(N[_tm, 0]), 0.0, 1.0)
+                _gap_shade = 1.0 - 0.24 * (_side ** 1.4)
+                if _tp == "teeth_lower":
+                    _root = SC.smooth(float(_tz.min()), float(_tz.min()) + 0.0035, _tz)
+                else:
+                    _root = 1.0 - SC.smooth(float(_tz.max()) - 0.0035, float(_tz.max()), _tz)
+                _tk = _gap_shade * (0.78 + 0.22 * _root)
+                colour[_tm] = np.array(CLAY[_tp])[None] * _tk[:, None]
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
-    _hair_ridge = np.array((0.115, 0.082, 0.062))
-    _hair_groove = np.array((0.032, 0.022, 0.016))
+    _hair_ridge = np.array((0.088, 0.062, 0.046))
+    _hair_groove = np.array((0.022, 0.015, 0.011))
     _hair_rgb = _hair_ridge[None] * (1.0 - hair_groove[:, None]) + _hair_groove[None] * hair_groove[:, None]
     colour = colour * (1 - hair[:, None]) + _hair_rgb * hair[:, None]
-    _brow_ridge = np.array((0.165, 0.095, 0.052))
-    _brow_groove = np.array((0.042, 0.022, 0.012))
+    _brow_ridge = np.array((0.112, 0.068, 0.042))
+    _brow_groove = np.array((0.024, 0.015, 0.010))
     _brow_rgb = _brow_ridge[None] * (1.0 - brow_groove[:, None]) + _brow_groove[None] * brow_groove[:, None]
     colour = colour * (1 - brow[:, None]) + _brow_rgb * brow[:, None]
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
@@ -943,48 +1140,49 @@ def clear_eyes(H, gap=0.0003):
 
 
 def cigar_mesh(c, axis):
-    """the cigar's own points (from its place a0), faces, materials and vertex colours."""
-    V, P, M, C = [], [], [], []
-    seg, r, L = 24, c["radiusM"] * 0.96, c["lengthM"]
-    # Call 213/217 (M127/M130): dark brown rolled leaf, white-and-gold band, dark charred ash ring + red speckled glowing ember
+    """the cigar's own points (from its place a0), faces, materials, vertex colours and UVs."""
+    V, P, M, C, UVs = [], [], [], [], []
+    seg, r, L = 32, c["radiusM"] * 0.96, c["lengthM"]
+    # Call 227 (g): smooth rolled tobacco, white-and-gold band, dark ash collar + smooth domed high-res speckled ember cap (no polygon shards)
     stations = [
-        (-c["insideM"], 0.45, "wrap"),
-        (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap"),
-        (L * 0.42, 1.00, "wrap"),
-        (L * 0.42, 1.05, "band_gold"),
-        (L * 0.44, 1.05, "band_gold"),
-        (L * 0.445, 1.05, "band_white"),
-        (L * 0.495, 1.05, "band_white"),
-        (L * 0.50, 1.05, "band_gold"),
-        (L * 0.52, 1.05, "band_gold"),
-        (L * 0.52, 1.00, "wrap"),
-        (L - 0.0160, 1.00, "wrap"),
-        (L - 0.0145, 0.985, "char"),
-        (L - 0.0115, 0.965, "char_ash"),
-        (L - 0.0068, 0.935, "ash_body"),
-        (L - 0.0020, 0.895, "ash_collar"),
-        (L - 0.0005, 0.735, "ash_ring"),
-        (L + 0.0001, 0.585, "ember_outer"),
-        (L + 0.0007, 0.425, "ember_mid"),
-        (L + 0.0012, 0.265, "ember_inner"),
-        (L + 0.0016, 0.125, "ember_core"),
+        (-c["insideM"], 0.45, "wrap", 0.0),
+        (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap", 0.0),
+        (L * 0.42, 1.00, "wrap", 0.0),
+        (L * 0.42, 1.05, "band_gold", 0.0),
+        (L * 0.44, 1.05, "band_gold", 0.0),
+        (L * 0.445, 1.05, "band_white", 0.0),
+        (L * 0.495, 1.05, "band_white", 0.0),
+        (L * 0.50, 1.05, "band_gold", 0.0),
+        (L * 0.52, 1.05, "band_gold", 0.0),
+        (L * 0.52, 1.00, "wrap", 0.0),
+        (L - 0.0145, 1.00, "wrap", 0.0),
+        (L - 0.0130, 0.985, "char", 0.0),
+        (L - 0.0095, 0.965, "char_ash", 0.0),
+        (L - 0.0052, 0.935, "ash_body", 0.0),
+        (L - 0.0014, 0.895, "ash_collar", 1.00),
+        (L - 0.0002, 0.805, "ember_rim", 0.90),
+        (L + 0.0007, 0.545, "ember_mid", 0.60),
+        (L + 0.0014, 0.275, "ember_in", 0.30),
     ]
     z = axis
     x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
     y = np.cross(z, x)
-    for si, (t, k, kind) in enumerate(stations):
+    v_uv = []
+    for si, (t, k, kind, uv_r) in enumerate(stations):
         for j in range(seg):
             a = 2 * math.pi * j / seg
             crag = 0.0
-            if kind in ("char", "char_ash", "ash_body", "ash_collar", "ash_ring", "ember_outer", "ember_mid", "ember_inner", "ember_core"):
-                crag = 0.045 * math.sin(3 * a + si * 1.7) + 0.030 * math.cos(5 * a - si * 2.3)
+            if kind in ("char", "char_ash", "ash_body", "ash_collar", "ember_rim"):
+                crag = 0.025 * math.sin(3 * a + si * 1.7) + 0.016 * math.cos(5 * a - si * 2.3)
             rk = r * k * (1.0 + crag)
-            tk = t + (0.00060 * math.sin(4 * a + si) if kind in ("char", "char_ash", "ash_body", "ash_collar", "ash_ring") else 0.0)
+            tk = t + (0.00040 * math.sin(4 * a + si) if kind in ("char", "char_ash", "ash_body", "ash_collar") else 0.0)
             V.append(z * tk + (x * math.cos(a) + y * math.sin(a)) * rk)
+            if uv_r > 0.0:
+                v_uv.append((0.5 + 0.5 * uv_r * math.cos(a), 0.5 + 0.5 * uv_r * math.sin(a)))
+            else:
+                v_uv.append((j / seg, 0.5))
             mottle = 0.5 + 0.5 * math.sin(3 * a + si * 2.1) * math.cos(2 * a - si)
-            speck = 0.5 + 0.5 * math.sin(7 * a + si * 3.7) * math.cos(5 * a - si * 2.9)
             if kind == "wrap":
-                # subtle rolled-leaf spiral tonal variation on dark brown tobacco
                 leaf = 0.88 + 0.24 * (0.5 + 0.5 * math.sin(a + t * 90.0))
                 C.append((CLAY["cigar"][0] * leaf, CLAY["cigar"][1] * leaf, CLAY["cigar"][2] * leaf))
             elif kind == "band_gold":
@@ -992,70 +1190,39 @@ def cigar_mesh(c, axis):
             elif kind == "band_white":
                 C.append((0.86, 0.82, 0.74))
             elif kind == "char":
-                g = 0.012 + 0.010 * mottle
+                g = 0.010 + 0.008 * mottle
                 C.append((g * 1.10, g * 0.96, g * 0.88))
             elif kind == "char_ash":
-                g = 0.070 + 0.050 * mottle
+                g = 0.032 + 0.022 * mottle
                 C.append((g * 1.03, g * 1.00, g * 0.97))
             elif kind == "ash_body":
-                g = 0.13 + 0.08 * mottle
+                g = 0.052 + 0.032 * mottle
                 C.append((g * 1.02, g * 1.00, g * 0.98))
-            elif kind == "ash_collar":
-                g = 0.060 + 0.050 * mottle
-                C.append((g * 1.03, g * 0.98, g * 0.95))
-            elif kind == "ash_ring":
-                # dark charred ash ring framing the glowing red speckled core (F1)
-                g = 0.014 + 0.016 * mottle
-                C.append((g * 1.15, g * 0.92, g * 0.88))
-            elif kind == "ember_outer":
-                vh = ((si * 73 + j * 37 + (si ^ j) * 19) % 100)
-                if vh < 48:
-                    C.append((0.016, 0.013, 0.012))
-                else:
-                    C.append((0.62 + 0.28 * speck, 0.016 + 0.018 * speck, 0.002))
-            elif kind == "ember_mid":
-                vh = ((si * 73 + j * 37 + (si ^ j) * 19) % 100)
-                if vh < 34:
-                    C.append((0.018, 0.014, 0.013))
-                else:
-                    C.append((0.76 + 0.22 * speck, 0.022 + 0.022 * speck, 0.002))
-            elif kind == "ember_inner":
-                vh = ((si * 73 + j * 37 + (si ^ j) * 19) % 100)
-                if vh < 22:
-                    C.append((0.022, 0.016, 0.014))
-                else:
-                    C.append((0.86 + 0.14 * speck, 0.032 + 0.026 * speck, 0.003))
-            else:  # ember_core
-                C.append((0.92 + 0.08 * speck, 0.044 + 0.028 * speck, 0.004))
+            else:
+                g = 0.028 + 0.018 * mottle
+                C.append((g * 1.05, g * 0.98, g * 0.94))
     tip_idx = len(V)
-    V.append(z * (L + 0.0019))
-    C.append((0.88, 0.052, 0.005))
+    V.append(z * (L + 0.0018))
+    C.append((0.05, 0.04, 0.04))
+    v_uv.append((0.5, 0.5))
     for i in range(len(stations) - 1):
         for j in range(seg):
-            P.append((i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j))
-            # deterministic irregular hash for organic coal/ash speckling
-            h = ((i * 73 + j * 37 + (i ^ j) * 19) % 100)
+            q = (i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j)
+            P.append(q)
+            UVs.append(tuple(v_uv[idx] for idx in q))
             if 3 <= i <= 7:
                 M.append(1)
-            elif i == 15:
-                # outer ring: mostly dark ash with glowing red edge speckles
-                M.append(2 if h < 38 else 0)
-            elif i == 16:
-                # mid-outer ring: mixed red ember & dark char speckles
-                M.append(2 if h < 62 else 0)
-            elif i == 17:
-                # mid-inner ring: mostly red glowing ember with dark ash flecks
-                M.append(2 if h < 74 else 0)
-            elif i >= 18:
-                # inner core: bright glowing red with a few dark flecks
-                M.append(2 if h < 82 else 0)
+            elif i >= 14:
+                M.append(2)
             else:
                 M.append(0)
-    P.append(tuple(range(seg))[::-1]); M.append(0)
+    cap_back = tuple(range(seg))[::-1]
+    P.append(cap_back); M.append(0); UVs.append(tuple(v_uv[idx] for idx in cap_back))
     last = (len(stations) - 1) * seg
     for j in range(seg):
-        P.append((last + j, last + (j + 1) % seg, tip_idx)); M.append(2)
-    return V, P, M, C
+        tri = (last + j, last + (j + 1) % seg, tip_idx)
+        P.append(tri); M.append(2); UVs.append(tuple(v_uv[idx] for idx in tri))
+    return V, P, M, C, UVs
 
 
 def ride_vec(H, k):
@@ -1097,11 +1264,13 @@ def build_objects(H, names, one_material=False, extra=None):
         if m.users == 0:
             bpy.data.meshes.remove(m)
     order = [p for p in ("skin", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower") if (H["part"] == p).any()]
+    stipple_img = make_clay_stipple_normal_image(512) if MAN == "Sal" else None
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
-        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True)]
+        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True, normal_img=stipple_img, normal_strength=0.16, normal_scale=6.0)]
     else:
-        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin")) for p in order]
+        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin"),
+                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.16, normal_scale=6.0) for p in order]
     head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
@@ -1180,13 +1349,14 @@ def build_objects(H, names, one_material=False, extra=None):
     cg = H.get("cigar")
     if cg:
         c = MANCFG["cigar"]
+        ember_base, ember_emit = make_ember_textures(512)
         cm = [
             clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
             clay("clay_band", CLAY["band"], vertex_colour=True, rough=0.55),
-            clay("clay_ember", CLAY["ember"], vertex_colour=True, rough=0.90, emit=1.45),
+            clay("clay_ember", CLAY["ember"], rough=0.92, emit=2.4, base_img=ember_base, emit_img=ember_emit),
         ]
-        V, P, M, C = cigar_mesh(c, cg["axis"])
-        ob = new_object("cigar", V, P, None, cm, M)
+        V, P, M, C, UVs = cigar_mesh(c, cg["axis"])
+        ob = new_object("cigar", V, P, UVs, cm, M)
         cc = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
         cc.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = cg["a0"]

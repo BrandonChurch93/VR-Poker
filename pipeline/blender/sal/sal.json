@@ -380,52 +380,75 @@
       },
       {
         "op": "blob",
-        "why": "nose: a long bulb with a round tip that hangs toward the upper lip (F1)",
+        "why": "nose: a large round bulbous tip cleanly separated from the upper lip (F1, Call 227)",
         "at": [
           0,
           -0.044,
-          -0.04
+          -0.0365
         ],
         "radius": [
-          0.017,
-          0.019,
-          0.0155
+          0.0155,
+          0.0175,
+          0.0145
         ],
         "move": [
           0,
-          -0.015,
-          -0.012
+          -0.0165,
+          -0.0045
         ],
         "swell": [
-          0.3,
-          0.54,
-          0.48
+          0.38,
+          0.5,
+          0.38
         ]
       },
       {
         "op": "blob",
-        "why": "nose: round wings that flare beside the bulb",
+        "why": "nose: distinct rounded wings (alae) framing the round bulb (F1, Call 227)",
         "mirror": true,
         "at": [
-          0.014,
-          -0.032,
-          -0.046
+          0.0145,
+          -0.031,
+          -0.0415
         ],
         "radius": [
-          0.0105,
-          0.0125,
-          0.009
+          0.0095,
+          0.011,
+          0.0085
         ],
         "move": [
-          0.0044,
-          -0.0042,
-          -0.0018
+          0.0038,
+          -0.005,
+          -0.0005
         ],
         "swell": [
-          0.26,
-          0.28,
-          0.24
+          0.3,
+          0.32,
+          0.28
         ]
+      },
+      {
+        "op": "crease",
+        "why": "nose: alar crease separating rounded nostril wing from cheek and bulb (Call 227)",
+        "mirror": true,
+        "line": [
+          [
+            0.014,
+            -0.033
+          ],
+          [
+            0.0205,
+            -0.039
+          ],
+          [
+            0.021,
+            -0.046
+          ]
+        ],
+        "width": 0.0026,
+        "depth": 0.0028,
+        "frontUntilY": -0.015,
+        "fadeEndsM": 0.004
       },
       {
         "op": "blob",
@@ -449,72 +472,102 @@
       },
       {
         "op": "blob",
-        "why": "ears: bigger, standing out",
+        "why": "ears: large and standing clear from the front like F1 (Call 227)",
         "mirror": true,
         "at": [
-          0.085,
-          0.09,
-          -0.008
-        ],
-        "radius": [
-          0.02,
-          0.03,
-          0.04
-        ],
-        "move": [
-          0.002,
-          0,
-          0.0
-        ],
-        "swell": [
-          0.1,
-          0.0,
-          0.1
-        ]
-      },
-      {
-        "op": "blob",
-        "why": "mouth corners: gentle width and slight turn without dragging the rest mouth into a deep crease",
-        "mirror": true,
-        "at": [
-          0.027,
-          -0.018,
-          -0.071
-        ],
-        "radius": [
-          0.014,
-          0.02,
-          0.013
-        ],
-        "move": [
-          0.0036,
-          -0.0005,
-          -0.0018
-        ]
-      },
-      {
-        "op": "blob",
-        "why": "full lower lip that pushes out",
-        "at": [
-          0,
-          -0.033,
-          -0.077
+          0.082,
+          0.075,
+          -0.006
         ],
         "radius": [
           0.026,
+          0.036,
+          0.044
+        ],
+        "move": [
+          0.012,
+          -0.004,
+          0.002
+        ],
+        "swell": [
+          0.24,
+          0.12,
+          0.22
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "mouth corners: soft closed line with corners slightly down and clear of nose shadow (F1, Call 227)",
+        "mirror": true,
+        "at": [
+          0.028,
+          -0.019,
+          -0.069
+        ],
+        "radius": [
           0.014,
-          0.009
+          0.018,
+          0.012
+        ],
+        "move": [
+          0.0032,
+          0.0015,
+          -0.0052
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "full lower lip roll sculpted as real 3D form (F1, Call 227)",
+        "at": [
+          0,
+          -0.032,
+          -0.0765
+        ],
+        "radius": [
+          0.025,
+          0.013,
+          0.0075
         ],
         "move": [
           0,
-          -0.0185,
-          0.0008
+          -0.016,
+          -0.001
         ],
         "swell": [
           0,
-          0.65,
-          1.02
+          0.55,
+          0.72
         ]
+      },
+      {
+        "op": "crease",
+        "why": "real 3D recessed mouth crease between upper lip edge and lower lip roll (F1, Call 227)",
+        "line": [
+          [
+            -0.026,
+            -0.0718
+          ],
+          [
+            -0.014,
+            -0.0696
+          ],
+          [
+            0.0,
+            -0.0692
+          ],
+          [
+            0.014,
+            -0.0696
+          ],
+          [
+            0.026,
+            -0.0718
+          ]
+        ],
+        "width": 0.0024,
+        "depth": 0.0042,
+        "frontUntilY": -0.015,
+        "fadeEndsM": 0.004
       },
       {
         "op": "crease",
@@ -628,26 +681,26 @@
       },
       {
         "op": "blob",
-        "why": "full upper lip",
+        "why": "thin formed upper lip edge projecting cleanly forward below a clear philtrum (F1, Call 227)",
         "at": [
           0,
-          -0.03,
-          -0.066
+          -0.034,
+          -0.0655
         ],
         "radius": [
-          0.022,
-          0.012,
-          0.007
+          0.024,
+          0.011,
+          0.0052
         ],
         "move": [
           0,
-          -0.0035,
-          0
+          -0.0115,
+          -0.0012
         ],
         "swell": [
           0,
-          0.22,
-          0.36
+          0.35,
+          0.25
         ]
       },
       {
@@ -789,7 +842,7 @@
         "frontUntilY": 0.015
       }
     ],
-    "eyeScale": 1.28,
+    "eyeScale": 1.14,
     "eyeRigid": {
       "innerRadii": 1.25,
       "outerRadii": 2.6
@@ -806,34 +859,34 @@
           ],
           [
             0.03,
-            0.0275
+            0.0278
           ],
           [
             0.045,
-            0.028
+            0.0282
           ],
           [
             0.059,
-            0.0205
+            0.021
           ],
           [
-            0.07,
-            0.0105
+            0.069,
+            0.0115
           ]
         ],
-        "halfWidth": 0.0062,
+        "halfWidth": 0.0068,
         "frontUntilY": 0.012,
-        "heightM": 0.0052,
+        "heightM": 0.0046,
         "clay": "brow",
-        "edgeShare": 0.72,
+        "edgeShare": 0.78,
         "strokes": {
           "plane": "front",
-          "angleDeg": 36,
-          "lengthM": 0.0038,
-          "depthShare": 0.56,
+          "angleDeg": 28,
+          "lengthM": 0.0058,
+          "depthShare": 0.28,
           "lightShare": 0.0,
-          "bendM": 0.0015,
-          "bendLengthM": 0.03
+          "bendM": 0.001,
+          "bendLengthM": 0.035
         }
       },
       {
@@ -841,27 +894,27 @@
         "kind": "patch",
         "outline": [
           [
-            0.052,
-            -0.026
+            0.054,
+            -0.024
           ],
           [
-            0.041,
-            -0.008
+            0.042,
+            -0.006
           ],
           [
-            0.032,
+            0.033,
             0.012
           ],
           [
-            0.028,
+            0.03,
             0.028
           ],
           [
-            0.035,
+            0.037,
             0.044
           ],
           [
-            0.05,
+            0.052,
             0.054
           ],
           [
@@ -909,48 +962,30 @@
             -0.024
           ]
         ],
-        "fadeM": 0.008,
-        "edgeWaves": [
-          {
-            "dir": [
-              0,
-              1
-            ],
-            "lengthM": 0.021,
-            "heightM": 0.003
-          },
-          {
-            "dir": [
-              1,
-              0
-            ],
-            "lengthM": 0.027,
-            "heightM": 0.003,
-            "phase": 1.1
-          }
-        ],
+        "fadeM": 0.012,
+        "edgeWaves": [],
         "masks": [
           {
             "axis": "x",
             "abs": true,
-            "from": 0.082,
-            "to": 0.076,
+            "from": 0.084,
+            "to": 0.077,
             "only": {
               "axis": "z",
-              "from": 0.012,
-              "to": 0.004
+              "from": 0.016,
+              "to": 0.006
             }
           }
         ],
-        "heightM": 0.0155,
+        "heightM": 0.0072,
         "clay": "hair",
         "strokes": {
           "angleDeg": 18,
-          "lengthM": 0.0085,
-          "depthShare": 0.38,
+          "lengthM": 0.008,
+          "depthShare": 0.24,
           "lightShare": 0.0,
-          "bendM": 0.0035,
-          "bendLengthM": 0.055
+          "bendM": 0.0025,
+          "bendLengthM": 0.06
         }
       },
       {
@@ -959,93 +994,61 @@
         "at": [
           0,
           -0.032,
-          -0.0775
+          -0.077
         ],
         "radius": [
           0.024,
-          0.015,
-          0.0075
+          0.014,
+          0.007
         ],
         "heightM": 0.0,
         "clay": "tint",
         "rgb": [
-          0.42,
-          0.165,
-          0.145
+          0.44,
+          0.175,
+          0.155
         ],
-        "share": 0.7
+        "share": 0.42
       },
       {
         "name": "upper lip",
         "kind": "spot",
         "at": [
           0,
-          -0.033,
-          -0.065
+          -0.034,
+          -0.0655
         ],
         "radius": [
           0.023,
-          0.015,
-          0.005
+          0.014,
+          0.0048
         ],
         "heightM": 0.0,
         "clay": "tint",
         "rgb": [
-          0.42,
-          0.165,
-          0.145
+          0.44,
+          0.175,
+          0.155
         ],
-        "share": 0.55
-      },
-      {
-        "name": "lip line",
-        "kind": "line",
-        "line": [
-          [
-            -0.024,
-            -0.0708
-          ],
-          [
-            -0.012,
-            -0.0695
-          ],
-          [
-            0.0,
-            -0.0692
-          ],
-          [
-            0.012,
-            -0.0695
-          ],
-          [
-            0.024,
-            -0.0708
-          ]
-        ],
-        "halfWidth": 0.0026,
-        "frontUntilY": -0.012,
-        "heightM": 0.0,
-        "clay": "shade",
-        "shade": 0.42,
-        "edgeShare": 0.5
+        "share": 0.34
       },
       {
         "name": "nostrils",
         "kind": "spot",
         "mirror": true,
         "at": [
-          0.009,
-          -0.0345,
-          -0.051
+          0.0102,
+          -0.0335,
+          -0.0468
         ],
         "radius": [
-          0.0046,
-          0.0058,
-          0.0034
+          0.0042,
+          0.0052,
+          0.003
         ],
-        "heightM": 0.0,
+        "heightM": -0.0024,
         "clay": "shade",
-        "shade": 0.72
+        "shade": 0.65
       }
     ],
     "thumbMarks": {
@@ -1053,13 +1056,18 @@
       "waves": [
         {
           "count": 9,
-          "lengthM": 0.05,
-          "heightM": 0.0005
+          "lengthM": 0.048,
+          "heightM": 0.00055
         },
         {
-          "count": 14,
-          "lengthM": 0.016,
-          "heightM": 0.0004
+          "count": 18,
+          "lengthM": 0.015,
+          "heightM": 0.00055
+        },
+        {
+          "count": 28,
+          "lengthM": 0.0065,
+          "heightM": 0.00026
         }
       ]
     },
@@ -1109,6 +1117,53 @@
           -0.0006
         ],
         "head4Note": "2 December 2026, head_builder_four: move out 7 mm to 9 mm (down 0.4 to 0.6 mm). MEASURED after: blink shut at 1.0 on both heads, 0 of 816 front points showing; eyeBlinkLeft stretch 2.676 to 2.635"
+      },
+      {
+        "op": "crease",
+        "why": "Call 227: clear sculpted upper eyelid crease under the heavy hooded lid (F1)",
+        "mirror": true,
+        "line": [
+          [
+            0.02,
+            0.0082
+          ],
+          [
+            0.032,
+            0.0108
+          ],
+          [
+            0.045,
+            0.0095
+          ],
+          [
+            0.052,
+            0.0062
+          ]
+        ],
+        "width": 0.0022,
+        "depth": 0.0032,
+        "frontUntilY": -0.005,
+        "fadeEndsM": 0.007
+      },
+      {
+        "op": "blob",
+        "why": "Call 227: clear lower eyelid rim framing the eye above the under-eye bag (F1)",
+        "mirror": true,
+        "at": [
+          0.032,
+          -0.016,
+          -0.0072
+        ],
+        "radius": [
+          0.017,
+          0.01,
+          0.0036
+        ],
+        "move": [
+          0,
+          -0.0048,
+          0.0004
+        ]
       },
       {
         "op": "blob",
@@ -1458,17 +1513,17 @@
       -0.74,
       -0.11
     ],
-    "radiusM": 0.0155,
-    "lengthM": 0.1,
+    "radiusM": 0.0128,
+    "lengthM": 0.0915,
     "insideM": 0.005,
     "endTaperM": 0.002,
     "insideNote": "2 December 2026, head_builder_six (B142; step 1 of builder five's road): the held end stops 5 mm inside the lips (it was 24 mm, through the upper tooth row), and its narrow first ring is 2 mm long (it was 6). The clench shape's window along the cigar hangs on insideM (build_head.py), so the lips are parted for a cigar 5 mm deep and no deeper",
     "reachRadii": 2.8,
     "lipReachM": 0.016,
-    "clearance": 0.7,
+    "clearance": 0.72,
     "taperRadii": 1.2,
     "poutM": 0.003,
-    "aboveLipLineM": 0.001,
+    "aboveLipLineM": -0.0065,
     "axisOnTheLipLine": true,
     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
     "acrossFromMiddleM": 0.0241,
@@ -1615,11 +1670,11 @@
     "perJaw": 14,
     "archDegrees": 78,
     "archShare": 0.97,
-    "heightM": 0.0078,
+    "heightM": 0.0082,
     "thickM": 0.005,
-    "boxy": 0.2,
-    "lowerShare": 0.7,
-    "widthShare": 0.57,
+    "boxy": 0.24,
+    "lowerShare": 0.78,
+    "widthShare": 0.66,
     "sideHeightShare": 1.0
   },
   "teethClearOfLipAtRest": {
