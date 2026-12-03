@@ -1,5 +1,55 @@
 # Hand-over of the sound's owner
 
+## The eighth owner's hand-over (Dec 2, 2026, 11:05 PM MT): no call made; Call 195 (M106 point 2) implemented for joined files; clean whole test run
+
+Written by `sound_files_eight` (the eighth owner). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- NO PAID CALL IS OPEN: Review stop 2 holds all further paid ElevenLabs calls until Brandon's yes. This owner made none and never read any key.
+- M50 stays a plan (`M50_OPEN` is `false` in `pipeline/sound/lib/parts.mjs`). Nothing is bought before Brandon's yes.
+- MEASURED: This owner changed no byte under `public/audio/` or `audio/` (`git diff --stat 9eb99d35 HEAD -- public/audio audio` prints nothing), and `git status --short references/approved` is empty.
+- Per M106 point 2 (STATED in `kit/notes/mgr/M106.txt`): when the first real joined file is made (after M50 opens), its gain must be told to the manager; if turned down by more than 3 dB, the file goes to the manager before it ships.
+
+### Where things stand (MEASURED unless labelled)
+
+- Branch `agent/pipeline-sound`. `origin/main` (`7336e1ae`) was merged cleanly with `--no-ff` in `263fbb2c`; `origin/main` had not moved at push time (`git fetch origin`).
+- Commits on `agent/pipeline-sound` since `9eb99d35`:
+  - `263fbb2c` — `Merge origin/main into agent/pipeline-sound` (merged `origin/main` `7336e1ae` cleanly).
+  - `063e8e94` — `Sound: Call 195 (M106 point 2): set joined file gain by the higher of two true-peak readings and record which gave it`.
+  - The handover commit that holds this text.
+
+### Job: Call 195 (M106 point 2) — the higher true-peak reading stands
+
+- `pipeline/sound/lib/parts.mjs`:
+  - `holdJoined(sum, truePeakMaxDb, measure = MIXER_MEASURE)` now accepts either a single `{ read(samples) -> dB, by }` or a non-empty array of measures (throws on an empty array).
+  - Reads `sum` with every measure, selects the highest reading (`highest`) to set `gainDb`, re-reads the gained `samples` with every measure, sets `held` true only when every reading is `<= truePeakMaxDb + 1e-9`, and returns `record` with `by: highest.by`, `gainBy: highest.by`, and `readings: [{ by, sumTruePeakDb, afterTruePeakDb, held }]` alongside all existing fields (`limitDb`, `marginDb`, `targetDb`, `sumTruePeakDb`, `gainDb`, `afterTruePeakDb`, `held`).
+  - `joinParts` ceiling line `detail` names the winning reading (`gain set by the higher reading (<gainBy>): ... (Call 195)`) when multiple measures are supplied.
+  - Comment at lines 119–128 updated to record Call 195.
+- `pipeline/sound/parts.mjs`:
+  - Replaced the opaque `Math.max` wrapper with `FFMPEG_MEASURE = Object.freeze({ read: ffmpegTruePeak, by: "ffmpeg's ebur128" })` and `BOTH_MEASURES = [MIXER_MEASURE, FFMPEG_MEASURE]`, passed into `joinParts` in the dry run.
+- Dry run (`node pipeline/sound/parts.mjs dry`, MEASURED, six made-up parts; proves the code runs and nothing about a real sound):
+  - `tape.load`: sum mixer `-0.44 dB`, ffmpeg `-0.1 dB`; gain set by `ffmpeg's ebur128` (`-1.00 dB`); after gain mixer `-1.44 dB`, ffmpeg `-1.1 dB`; written file `-1.1 dB` by ffmpeg.
+  - `rocket.launch`: sum mixer `+2.16 dB`, ffmpeg `+2.7 dB`; gain set by `ffmpeg's ebur128` (`-3.80 dB`); after gain mixer `-1.64 dB`, ffmpeg `-1.1 dB`; written file `-1.1 dB` by ffmpeg.
+- Tests (`tests/sound.parts.test.ts`, MEASURED: 26 tests passed, up from 21):
+  - Added 5 Call 195 unit tests proving: reading A > reading B sets gain by A and names A in `record.by` and `record.gainBy` while both hold `<= truePeakMaxDb`; reading B > reading A sets gain by B and names B while both hold `<= truePeakMaxDb`; when only the higher reading exceeds the limit, that higher reading sets the gain and is named while both hold; `joinParts` with `[measureA, measureB]` in both orderings propagates `ceiling.by`, `ceiling.gainBy`, `ceiling.held`, `pass`, and names the winning reading in the detail line while both readings on `j.samples` hold; empty measures array throws.
+  - Existing invariants still pass: no literal `\d\.\d` inside `holdJoined` before `const gained =`; no `child_process` or ElevenLabs API strings in `pipeline/sound/lib/parts.mjs` or `pipeline/sound/parts.mjs`.
+
+### Verification on final code (`063e8e94`, MEASURED)
+
+- `npx tsc --noEmit`: 0 errors (exit 0).
+- `npx vitest run tests/sound.parts.test.ts`: 1 file passed, 26 passed, 0 failed (1.35 s).
+- `npx vitest run tests/sound*.test.ts tests/pipeline*`: 38 files passed, 455 passed, 2 skipped (in `tests/pipeline-faces.test.ts`), 0 failed (47.32 s).
+- `npm run build` (1.4 s) + `npm run sound:listcheck`: PASS (`211 rows, 384 pieces, 768 files in the site (0.4 s)`).
+- Solo whole `npx vitest run`: 178 test files passed, 3 skipped (181 total); 1,889 tests passed, 38 skipped (1,927 total), 0 failed; duration 863.50 s (14 min 23.5 s).
+
+### Exact next steps for a fresh owner
+
+1. Read the lead's newest brief first. If it differs from this text, the brief wins.
+2. `git fetch origin` and merge `origin/main` with `--no-ff` and trailer `Co-authored-by: Perplexity <noreply@perplexity.ai>` if main moved.
+3. When M50 opens (only on Brandon's yes via the lead): build the buying road so each kept joined file uses `joinParts(..., { truePeakMaxDb, measure: BOTH_MEASURES })`, writes `ceiling` (including `gainBy` and `readings`) into the piece's record, reports the gain of the first real joined file to the manager, and holds any joined file turned down by more than 3 dB for manager review before shipping.
+4. Before every commit: verify `git status --short references/approved` is empty and end every commit message with `Co-authored-by: Perplexity <noreply@perplexity.ai>`.
+
 ## The seventh owner's hand-over (Dec 2, 2026, 6:11 PM MT): no call made; the hiss's record corrected (M86); the tails of the voice cuts read (M81); the join before a wordless sound (M81); the joined file's ceiling in M50's plan (M80); the whole test run
 
 Written by the sound's owner that started at 5:37 PM MT (the seventh; its limit ends 7:37 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
