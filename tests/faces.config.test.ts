@@ -250,16 +250,30 @@ describe("faces.live.salSmileMix", () => {
     const salAfter0 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 0 }, rest: salRest });
     expect(salAfter0.shapes).toEqual(salBefore0.shapes);
 
+    const salAfter04 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 0.4 }, rest: salRest });
+    expect(salAfter04.shapes.mouthSmileLeft).toBeCloseTo(0.4, 6);
+    expect(salAfter04.shapes.mouthSmileRight).toBeCloseTo(0.4, 6);
+    expect(salAfter04.shapes.mouthFrownLeft ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter04.shapes.mouthFrownRight ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter04.shapes.mouthShrugLower ?? 0).toBeCloseTo(0, 6);
+
     const salAfter1 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 1 }, rest: salRest });
-    expect(salAfter1.shapes.mouthSmileLeft).toBeCloseTo(0.95, 6);
-    expect(salAfter1.shapes.mouthSmileRight).toBeCloseTo(0.95, 6);
-    expect(salAfter1.shapes.cheekSquintLeft).toBeCloseTo(0.55, 6);
-    expect(salAfter1.shapes.cheekSquintRight).toBeCloseTo(0.55, 6);
-    expect(salAfter1.shapes.jawOpen).toBeCloseTo(0.12, 6);
+    expect(salAfter1.shapes.mouthSmileLeft).toBeCloseTo(1.0, 6);
+    expect(salAfter1.shapes.mouthSmileRight).toBeCloseTo(1.0, 6);
+    expect(salAfter1.shapes.cheekSquintLeft).toBeCloseTo(0.8, 6);
+    expect(salAfter1.shapes.cheekSquintRight).toBeCloseTo(0.8, 6);
+    expect(salAfter1.shapes.eyeSquintLeft).toBeCloseTo(0.25, 6);
+    expect(salAfter1.shapes.eyeSquintRight).toBeCloseTo(0.25, 6);
+    expect(salAfter1.shapes.browInnerUp).toBeCloseTo(0.75, 6);
+    expect(salAfter1.shapes.browOuterUpLeft).toBeCloseTo(0.55, 6);
+    expect(salAfter1.shapes.browOuterUpRight).toBeCloseTo(0.55, 6);
+    expect(salAfter1.shapes.jawOpen).toBeCloseTo(0.26, 6);
+    expect(salAfter1.shapes.mouthUpperUpLeft).toBeCloseTo(0.12, 6);
+    expect(salAfter1.shapes.mouthUpperUpRight).toBeCloseTo(0.12, 6);
     expect(salAfter1.shapes.mouthFrownLeft ?? 0).toBeCloseTo(0, 6);
     expect(salAfter1.shapes.mouthFrownRight ?? 0).toBeCloseTo(0, 6);
     expect(salAfter1.shapes.mouthShrugLower ?? 0).toBeCloseTo(0, 6);
-    expect(salAfter1.shapes.sal_cigarClench).toBeCloseTo(0.75, 6);
+    expect(salAfter1.shapes.sal_cigarClench).toBeCloseTo(0.72, 6);
   });
 });
 

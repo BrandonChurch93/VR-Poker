@@ -964,15 +964,22 @@
         "cheekSquintRight": 0.4
       },
       "salSmileMix": {
-        "mouthSmileLeft": 0.95,
-        "mouthSmileRight": 0.95,
-        "cheekSquintLeft": 0.55,
-        "cheekSquintRight": 0.55,
-        "jawOpen": 0.12,
-        "mouthFrownLeft": -0.4,
-        "mouthFrownRight": -0.4,
-        "mouthShrugLower": -0.6,
-        "sal_cigarClench": -0.25
+        "mouthSmileLeft": 1.0,
+        "mouthSmileRight": 1.0,
+        "cheekSquintLeft": 0.8,
+        "cheekSquintRight": 0.8,
+        "eyeSquintLeft": 0.25,
+        "eyeSquintRight": 0.25,
+        "browInnerUp": 0.75,
+        "browOuterUpLeft": 0.55,
+        "browOuterUpRight": 0.55,
+        "jawOpen": 0.26,
+        "mouthUpperUpLeft": 0.12,
+        "mouthUpperUpRight": 0.12,
+        "mouthFrownLeft": -1.0,
+        "mouthFrownRight": -1.0,
+        "mouthShrugLower": -1.5,
+        "sal_cigarClench": -0.28
       },
       "browUpMix": {
         "browInnerUp": 0.6,
@@ -1020,7 +1027,7 @@
         "stillTells": "Unit: names. Tells under which the eyes stop darting.",
         "puffMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "smileMix": "Unit: shape values at a body number of 1. What the scene's `body.smile` puts in the face for Vince and Donnie.",
-        "salSmileMix": "Unit: signed shape values at a body number of 1 (clamped 0 to faces.checks.maxShapeValue in src/faces/face.ts). What the scene's `body.smile` puts on Sal's face: adds his smile, cheek squint, and slight jaw parting while taking off his resting mouthFrown, mouthShrugLower, and part of sal_cigarClench (M130 Call 218).",
+        "salSmileMix": "Unit: signed shape values at a body number of 1 (clamped 0 to faces.checks.maxShapeValue in src/faces/face.ts). What the scene's `body.smile` puts on Sal's face: adds his broad smile, raised cheek/eye squint, lifted brow arch, and upper-teeth jaw parting while clearing his resting mouthFrown and mouthShrugLower by body.smile = 0.4 and easing part of sal_cigarClench (M130 Call 218, tuned M132 Call 221 Pass 2).",
         "browUpMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face."
       }
