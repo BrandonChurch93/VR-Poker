@@ -36,6 +36,9 @@ export interface BuiltState {
 }
 const state: BuiltState = { drawn: "not built yet", why: "", man: null };
 export const builtState = (): Readonly<BuiltState> => state;
+let liveCigarTip: (() => [number, number, number]) | null = null;
+/** Live world-space position of the built Sal's cigar tip, or null when the stand-in is active. */
+export const builtCigarTip = (): [number, number, number] | null => (state.drawn === "built" && liveCigarTip ? liveCigarTip() : null);
 
 let stepped = true;
 /** The switch a capture sets before it draws: true, the face in steps of faces.stepHz; false, smooth. The body's pose stays on the puppet step either way. */
@@ -58,6 +61,7 @@ export const builtSal =
       state.drawn = "stand-in";
       state.why = why;
       state.man = null;
+      liveCigarTip = null;
       const build = options.standIn ?? (await import("../puppet/draw")).buildMan;
       return build(ch, stage, ctx);
     };
@@ -72,7 +76,10 @@ export const builtSal =
       return asBefore(`a built file was not found or did not join: ${e instanceof Error ? e.message : String(e)}`);
     }
     const { seatSal } = await import("./man");
+    const { cigarTipNow, cigarTipOf } = await import("./measure");
     seatSal(man, ctx.config);
+    const tip = cigarTipOf(man.head);
+    liveCigarTip = tip ? () => cigarTipNow(man.head, tip) : null;
     stage.root.add(man.root);
     state.drawn = "built";
     state.why = `body ${files.body}, head ${files.head}`;

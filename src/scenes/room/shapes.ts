@@ -16,6 +16,7 @@ import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { lampPlaces } from "./room";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
+import { builtCigarTip } from "../sal/built";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -406,8 +407,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   hung.rotation.order = "XZY";
 
   // The smoke: the shared look's (src/world/smoke.ts), a function of the tick and the seed. Still flagged as a stand-in:
-  // nothing disturbs it yet and it does not thicken over the night.
-  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]]);
+  // nothing disturbs it yet and it does not thicken over the night. Thread 0 starts at Sal's built cigar tip when built Sal is active.
+  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
 
   // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
   stage.standIn("room.walls", parts["room.walls"]);
@@ -483,7 +484,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, 1, lampLevel));
     insideGlow.material.color.copy(flagged ? flagColour : insideGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.shadeInsideWhenOff, 1, lampLevel));
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz);
+    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz, builtCigarTip());
   };
 
   return { draw, parts };

@@ -129,10 +129,16 @@ const smokeMaterial = (name: string, uniforms: Record<string, THREE.IUniform>, v
 
 export interface Smoke {
   group: THREE.Group;
-  set(now: LightsNow, frame: FrameInfo, tickHz: number): void;
+  set(now: LightsNow, frame: FrameInfo, tickHz: number, cigarTip?: readonly [number, number, number] | null): void;
 }
 
-export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly [number, number, number], neonAt: readonly [number, number, number]): Smoke => {
+export const buildSmoke = (
+  parent: THREE.Object3D,
+  tier: Tier,
+  middle: readonly [number, number, number],
+  neonAt: readonly [number, number, number],
+  cigarTip?: readonly [number, number, number] | null,
+): Smoke => {
   const s = look.smoke;
   const g = look.lightGroups;
   const group = new THREE.Group();
@@ -183,8 +189,12 @@ export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly 
   threadsGeometry.setAttribute("position", ribbon.getAttribute("position"));
   threadsGeometry.setAttribute("uv", ribbon.getAttribute("uv"));
   const starts = new Float32Array(s.thread.starts.length * 4);
-  s.thread.starts.forEach((at, i) => starts.set([at[0], at[1], at[2], i * 1.37], i * 4));
-  threadsGeometry.setAttribute("aStart", new THREE.InstancedBufferAttribute(starts, 4));
+  s.thread.starts.forEach((at, i) => {
+    const p = i === 0 && cigarTip ? cigarTip : at;
+    starts.set([p[0], p[1], p[2], i * 1.37], i * 4);
+  });
+  const startAttr = new THREE.InstancedBufferAttribute(starts, 4);
+  threadsGeometry.setAttribute("aStart", startAttr);
   threadsGeometry.instanceCount = s.thread.starts.length;
   const threadUniforms = {
     ...shared,
@@ -201,7 +211,7 @@ export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly 
   const lampColour = new THREE.Color(g.lamp.colour);
   const neonColour = new THREE.Color(g.neon.colour);
   const fillColour = new THREE.Color(g.fill.sky);
-  const set = (now: LightsNow, frame: FrameInfo, tickHz: number): void => {
+  const set = (now: LightsNow, frame: FrameInfo, tickHz: number, liveCigarTip?: readonly [number, number, number] | null): void => {
     const seconds = smokeSeconds(frame.tick, frame.next ? frame.shutter : 0, tickHz);
     const live = liveStrengths(now);
     const shift = smokeShift(frame.seed);
@@ -214,6 +224,13 @@ export const buildSmoke = (parent: THREE.Object3D, tier: Tier, middle: readonly 
     shared.flagged.value = frame.diagnostic === "standins" ? 1 : 0;
     sheetUniforms.uTime.value.set((seconds * s.sheet.driftMPerS) / s.sheet.cellM, seconds * s.sheet.turnPerS * Math.PI * 2, 0, 0);
     threadUniforms.uWave.value.y = seconds * s.thread.riseMPerS;
+    if (liveCigarTip !== undefined && s.thread.starts.length > 0) {
+      const at = liveCigarTip ?? s.thread.starts[0]!;
+      if (starts[0] !== at[0] || starts[1] !== at[1] || starts[2] !== at[2]) {
+        startAttr.setXYZ(0, at[0], at[1], at[2]);
+        startAttr.needsUpdate = true;
+      }
+    }
   };
   return { group, set };
 };
