@@ -23,7 +23,8 @@ PUSHED on `agent/blender-look` (it holds main 8f7245d7, join 32; main did not mo
 | 6f1b3722 | the lip's mend: `sculpt.carryFloor` (`sal.json`) and its 15 lines in `build_head.py` | yes: 12 shapes (mouthUpperUp left and right, ten visemes); 0 points at rest; no lid |
 | 99eb6118 | trial tools, the tables and keys of sheets Q and R | no |
 | 8c576e29 | each letter of sheet Q as a patch that builds again (`trials/letters/`), sheet S's table and key | no |
-| the commit that holds this file | this hand-over; sheet T's table, key and patch (`letters/ea.sal.patch`); sheet Q's table and key point to sheet S and carry the late find | no |
+| 545c0939 | this hand-over; sheet T's table, key and patch (`letters/ea.sal.patch`); sheet Q's table and key point to sheet S and carry the late find | no |
+| the commit after it | sheet U's table and key, `trials/squeeze_where.py`, the row `LD` of `mixes.sh`, and this part's lines about them | no |
 
 NOT PUSHED, and why:
 - Every letter of the rest eye (E, H, A, G, D, C of sheet Q; the rims of sheet S; A of sheet T). They move the lid at rest
@@ -33,8 +34,8 @@ NOT PUSHED, and why:
   `build_head.py`. Letters E, H, A and C and the rims need it.
 - The pictures. They are in `out/work/h12/send/` on this machine and went to the lead with heartbeats 2 and 3:
   `rest_eye_sheet_Q`, `four_faces_sheet_Q` (and `.eyes`), `lip_pair_sheet_R` (and `.eyes`), `rest_eye_sheet_S`,
-  `rest_eye_sheet_T`, `four_faces_sheet_T` (and `.eyes`), each as `.jpg` (1568 wide) and `.png`. Sheet T went
-  with heartbeat 4.
+  `rest_eye_sheet_T`, `four_faces_sheet_T` (and `.eyes`), `look_down_sheet_U` (and `.eyes`), each as `.jpg`
+  (1568 wide) and `.png`. Sheet T went with heartbeat 4, sheet U with the hand-over message.
 - No test of this builder's guards the lip's mend. `tests/look.clay.test.ts` is unchanged.
 
 The head on the tip (MEASURED, the one command, 153 s alone): film sha256
@@ -57,9 +58,12 @@ eleventh's bytes again (MEASURED twice: the one command at the start, and `tb.sh
    the lip's mend in, the bytes will not be the key's (the keys' are without the mend): state the new sha256.
 2. A WORSE NUMBER OF THE POUCH FOUND LATE (8:58 PM): with the pouch (E of sheet Q, A of sheet T) the least
    squeeze of eyeLookDown alone falls from 0.090 to 0.013, and mouthUpperUp's stretch p99 alone rises (right
-   1.657 to 1.696). Where on the head the 0.013 lies was NOT measured: read `record.json`'s `stretch` row
-   (`worst_at`) on a head built with `letters/build.sh N3`, and look at a still of eyeLookDown at 1, before the
-   pouch is offered again.
+   1.657 to 1.696). WHERE (MEASURED, `trials/squeeze_where.py`, sheet U): two triangles side by side on the
+   upper lid by its edge, at the outer third, 0.61 and 0.53 mm2, which the look carries down 8.9 and 8.2 mm.
+   Triangles under 0.09: 1 (0.20 mm2) on B, 4 (1.39 mm2) with the pouch. WHY is not measured; STATED (my
+   reading of the code): the pouch rides 0.8, so 0.2 of it is read where the lid's edge has come down to.
+   NOT TRIED: a ride of 1.0 for the points over the opening only. Mend this, or show sheet U
+   (`look_down_sheet_U`, the eyes down at full on the pouch head and on B), before the pouch is offered again.
 3. THE RIM OF THE LOWER LID (sheet S) is two trials on B. NOT MEASURED: the rim on top of the pouch, the gate
    and the through table on a rim head. The ridge made the strip under the opening lighter and drew no line
    under itself (table below).
@@ -125,7 +129,7 @@ eleventh's bytes again (MEASURED twice: the one command at the start, and `tb.sh
 | s2 (`eyeSetBackM` 0.004 to 0.002, not on a sheet): folds | rest | 243 / 77 / 22 | 253 / 79 / 23 |
 
 The whole tables: `trials/sheets/rest_eye_sheet_Q.table.md`, `lip_pair_sheet_R.table.md`,
-`rest_eye_sheet_S.table.md`, `rest_eye_sheet_T.table.md`. The gate passed on each of sheet Q's eight heads and
+`rest_eye_sheet_S.table.md`, `rest_eye_sheet_T.table.md`, `look_down_sheet_U.table.md`. The gate passed on each of sheet Q's eight heads and
 on the lip's head (NOT run on the heads of sheets S and T); the blink is shut on every letter; the build's
 through table counts the same points on B and on every letter of sheets Q and T.
 
@@ -167,6 +171,7 @@ through table counts the same points on B and on every letter of sheets Q and T.
 | `python3 pipeline/blender/look/trials/rest_eye.py <tag,..>` | the rest eye as numbers | under 5 s |
 | `python3 pipeline/blender/look/trials/eye_px.py out/work/h12/st <tag,..> front` | the eye of a still in pixels | under 1 s |
 | `python3 pipeline/blender/look/trials/corner.py <tag,..>`, `shape_diff.py <tag> ...` | the inner corner against the ball; what a trial changes | under 1 s each |
+| `python3 pipeline/blender/look/trials/squeeze_where.py <shape> <tag,..> [limit]` | where a shape's least squeeze lies | under 1 s |
 | `bash pipeline/blender/look/trials/lip_counts.sh <tag> ...` | the lip met from its back, both views, 8 mixes | about 12 s a head |
 | `python3 pipeline/blender/look/trials/rest_letter_sheet.py <out> <stills> <A=tag,..> R "<line>"` | a rest sheet by letter | 2 s |
 | `python3 pipeline/blender/look/trials/pair_sheet.py <out> <stills> '<tag=letter,..>' '<row=label;..>' "<line>"` | two heads beside F1's two panels, and the eyes | 2 s |
@@ -196,6 +201,7 @@ and no head file).
   `line.sh`, `corner.py`, `shape_diff.py`, `rest_eye.py` and `eye_rows.py` read the dump.
 - `tb.sh` leaves a link `.tools` in every scratch tree. Remove them before the whole `npx vitest run`:
   `find out/work -maxdepth 4 -name .tools -type l`, then `rm` each.
+- `eye_px.py` needs the pupil in sight: it stops on a row where the lids hide it (the eyes down at full).
 - `eye_px.py` reads the iris by its colour. On a head with the lash line (D, C) and once on the thicker rim it
   took in dark pixels of the lid's edge (the iris read 43 or 44 px for 38). Read its iris number with the still.
 - The lower lid's line of sheet S was read off B's points by hand. If the lid at rest moves, read it again.

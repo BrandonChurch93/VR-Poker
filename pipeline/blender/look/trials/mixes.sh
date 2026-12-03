@@ -32,3 +32,4 @@ JO="sal_cigarClench=0.7,jawOpen=0.55"; UP="mouthUpperUpLeft=0.6,mouthUpperUpRigh
 ZZ="sal_cigarClench=0"
 # the laugh's biggest pulse (the faces' sixth owner's numbers for D1.14 at 0.2 s), as on sheet P
 LP="mouthSmileLeft=0.847,mouthSmileRight=0.847,jawOpen=0.714,cheekSquintLeft=0.988,cheekSquintRight=0.988,sal_cigarClench=1,mouthFrownLeft=0.063,mouthFrownRight=0.063,mouthShrugLower=0.09,mouthUpperUpLeft=0.51,mouthUpperUpRight=0.51,browInnerUp=0.847,browOuterUpLeft=0.847,browOuterUpRight=0.847,eyeWideLeft=0.337,eyeWideRight=0.337"
+LD="$R,eyeLookDownLeft=1,eyeLookDownRight=1"   # the eyes look down at full (sheet U, head_builder_twelve)

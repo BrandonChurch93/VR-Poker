@@ -91,3 +91,6 @@ A TRAP: `tb.sh` writes the points' dump (`out/work/h10/<tag>.npz`) only with `ST
 the key's bytes, in 24 s. `sheets/rest_eye_sheet_S.*`: a thin rim along the lower lid (r36's 4) as two trials.
 `sheets/rest_eye_sheet_T.*` and `letters/ea.sal.patch`: the pouch of N3 with the crease and hood of c2 together
 (the lead's ruling on r36), one trial, beside B, c2 and N3; `letters/build.sh OLDLIP=1 ea` gives the key's bytes.
+`squeeze_where.py <shape> <tag,..> [limit]`: where a shape's least squeeze lies (the build's own measure), the
+triangles' place against the eyeball's middle and their size; under 1 s. `mixes.sh` has one more row, `LD` (rest with
+both eyeLookDown at 1). `sheets/look_down_sheet_U.*`: the pouch head and B with the eyes down at full.
