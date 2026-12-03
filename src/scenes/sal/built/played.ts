@@ -64,6 +64,21 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "H1.04": "lean back",
 };
 
+/**
+ * Explicit variant -> performance name mappings where the file holds several performances of a shared part
+ * (pipeline/blender/sal/actions.json `shows` tags):
+ *   - `sal.action.idle-at-the-table.1`: "idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home"
+ *   - `sal.action.idle-at-the-table.4`: "idle: a long deep puff on the cigar: he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low"
+ *   - `sal.action.idle-at-the-table.5`: "idle: two slow puffs with a turn: his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one"
+ */
+export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> = {
+  "puff his cigar": [
+    "sal.action.idle-at-the-table.1",
+    "sal.action.idle-at-the-table.4",
+    "sal.action.idle-at-the-table.5",
+  ],
+};
+
 /** He holds its first step when nothing else is named: the home pose (the body's own word: every performance starts there). */
 export const HOME_PERFORMANCE = "sal.action.idle-at-the-table.1";
 
@@ -88,6 +103,12 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   if (!part) return { kind: "NONE", name: null, why: "parts.ts names no part for this action" };
   const inFile = countOf(part, names);
   if (inFile === 0) return { kind: "NONE", name: null, why: `the file holds no performance of ${part}` };
+  const explicit = VARIANT_PERFORMANCES[action];
+  if (explicit) {
+    const name = explicit[variant] ?? null;
+    if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    return { kind: "PLAYS", name, why: `explicitly mapped to ${name} (actions.json shows: ["${action}"])` };
+  }
   const variants = ACTIONS[action]?.variants ?? 1;
   if (variants !== inFile) {
     const looked = "Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none";

@@ -19,6 +19,48 @@ import { SAL } from "../character";
 import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
+import { plainName } from "./wear";
+
+/**
+ * Puff intensity (0..1) aligned to the body's own draw beats for Sal's built cigar-puff performances
+ * (pipeline/blender/sal/actions.json: `idle-at-the-table.1`, `.4`, `.5`, and `sal.act.E8.06.1`).
+ * Drives both `faceAt`'s `body.puff` (`puffMix`: `mouthPucker` + `cheekSquint`) and the cigar ember glow.
+ */
+export const builtPuffAt = (now: Readonly<Now>): number => {
+  if (now.as !== "PLAYS") return 0;
+  const s = now.step;
+  const ramp = (a: number, b: number) => Math.max(0, Math.min(1, (s - a) / Math.max(1, b - a)));
+  if (now.name === "sal.action.idle-at-the-table.1") {
+    // puff_in (0..6), puff_chest (7..22), puff_in (23..26), home (27..43)
+    if (s <= 6) return ramp(0, 6);
+    if (s <= 23) return 1;
+    if (s <= 31) return 1 - ramp(23, 31);
+    return 0;
+  }
+  if (now.name === "sal.action.idle-at-the-table.4") {
+    // puff_deep_in (0..5), puff_deep_chest (6..26), puff_deep_out (27..38), home (39..53)
+    if (s <= 5) return ramp(0, 5);
+    if (s <= 26) return 1;
+    if (s <= 38) return 1 - ramp(26, 38);
+    return 0;
+  }
+  if (now.name === "sal.action.idle-at-the-table.5") {
+    // two slow puffs: puff_side_chest (5..16) and puff_side_chest (21..30)
+    if (s <= 4) return ramp(0, 4);
+    if (s <= 16) return 1;
+    if (s <= 20) return 0.35;
+    if (s <= 30) return 0.95;
+    if (s <= 37) return 0.95 * (1 - ramp(30, 37));
+    return 0;
+  }
+  if (now.name === "sal.act.E8.06.1") {
+    if (s <= 4) return ramp(0, 4);
+    if (s <= 18) return 1;
+    if (s <= 25) return 1 - ramp(18, 25);
+    return 0;
+  }
+  return 0;
+};
 
 /**
  * How far the chest rises at a full breath in, metres. A STARTING NUMBER, not the kit's: the kit and the
@@ -191,6 +233,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
   mountHead(body, head);
+  // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
+  const embers: { mat: THREE.MeshStandardMaterial; baseColor: THREE.Color; baseIntensity: number }[] = [];
+  if (head.own) {
+    head.own.node.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.material) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of mats) {
+        if (plainName(m.name) === "clay_ember" && (m as THREE.MeshStandardMaterial).emissive) {
+          const std = m as THREE.MeshStandardMaterial;
+          if (!embers.some((e) => e.mat === std)) {
+            embers.push({ mat: std, baseColor: std.emissive.clone(), baseIntensity: std.emissiveIntensity });
+          }
+        }
+      }
+    });
+  }
+  const EMBER_HOT = new THREE.Color(1.0, 0.22, 0.02);
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
@@ -319,6 +379,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const forward = _a.set(0, 0, 1).applyQuaternion(_want);
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
       const told = poseOf(s, tick, world.seed, SAL, c);
+      const puff = Math.max(told.puff, builtPuffAt(now));
       face = faceAt({
         man: "Sal",
         world,
@@ -327,10 +388,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         performance: options.lines?.get(s.lineId) ?? null,
         lastPerformance: options.lines?.get(s.lastLineId) ?? null,
         seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
-        body: { puff: told.puff, smile: told.smile, brow: told.brow },
+        body: { puff, smile: told.smile, brow: told.brow },
         stepped: man.stepped,
         head: head.numbers,
       });
+    }
+    // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
+    const emberPuff = Math.max(builtPuffAt(now), Math.min(1, (face.shapes.mouthPucker ?? 0) * 2));
+    for (const e of embers) {
+      e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
+      e.mat.emissiveIntensity = e.baseIntensity + 8.0 * emberPuff;
     }
     order.push("faceAt");
     // The look held still round the cigar's take (LOOK_STILL): by this step of this performance alone.
