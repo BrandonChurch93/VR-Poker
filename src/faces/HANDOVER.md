@@ -166,7 +166,7 @@ EVERY COMMAND OF THIS HOUR, WITH ITS TIME (MEASURED on this machine: 4 cores, 7 
 | Command | What for | Time |
 | --- | --- | --- |
 | `npm ci` | the packages | under 1 min |
-| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Blender into `.tools/blender/` and Sal's head from this checkout | 4 min 0.5 s in all (of it the Blender download and unpack 60 s) |
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | Blender into `.tools/blender/` and Sal's head from this checkout | 4 min 0.5 s in all (of it the Blender download and unpack 60 s); 2 min 38 s with Blender in place (T1's head, in a worktree) |
 | `npm run faces -- fetch` | the dictionary | 1 s |
 | `npm run faces -- moods` | the mood rows | 0.4 s |
 | `npm run faces -- --all` | the whole bake: 657 rows | 3.8 to 4.8 s |
@@ -182,31 +182,54 @@ EVERY COMMAND OF THIS HOUR, WITH ITS TIME (MEASURED on this machine: 4 cores, 7 
 
 JOB 6, THE HEAD BUILDER'S CHEEKS (K2): NOT STARTED, BY THE LEAD'S WORD (5:00 PM MT): K2 is not on `agent/blender-look`
 and is not committed today (the manager: "K2 is not committed and none of the three laughs joins"). No bake was made on
-a head that is not on its branch. What comes on that branch instead: the rest eye T1 (the lids' blink weight at rest
-0.2 to 0), on the manager's yes (M84). WHEN IT LANDS the lead gives its commit and the film head's sha256, and asks for
-the hidden-pupil counts of D1.14 and D2.10 again on it for the three blocks (main's file, the trial, the clench at 1).
+a head that is not on its branch. What came on that branch instead: THE REST EYE T1, 43088b4b (5:18 PM MT, the manager's
+M84): `pipeline/blender/sal/sal.json`, `restMix.eyeBlinkLeft` and `Right` 0.2 to 0.0, nothing else (`presets` equal to
+its parent's). NOT joined to `main` when this was written.
+
+T1 AGAINST THE FACES' CHECKS (sent to the lead 5:23 to 5:25 PM MT; MEASURED here unless said):
+- The head: built in a worktree at 43088b4b (`/home/user/workspace/look` on this machine), 2 min 38 s. Film sha256
+  16c94a2b9aded27cb7c8ff1a45096a34d383e5b01c27e7ca3295fb2f2c593a30, rough 37c0516d8a115a9024d33bb5321a43a020f3290d94d0566aacbe6b01cbf7d696:
+  both equal the sums the lead gave (the builder's, STATED).
+- NO BYTE of `public/faces` moves: all 657 rows of `agent/faces` 7a8f13c0 baked with its own sal.json carrying T1's
+  two numbers (a scratch copy at `/tmp/t1look`, `npm run faces -- --all --look-from /tmp/t1look --out
+  out/work/faces/faces-t1`): 657 of 657 files byte for byte the branch's. `npm run faces -- check --look-from
+  /tmp/t1look --dir out/work/faces/faces-t1`: no FAIL. So no row's blink or lid value changes (lid channels in the
+  files: eyeSquint in 460, eyeWide in 316, eyeBlink in 9). One record goes stale when T1 joins: the line of
+  `pipeline/faces/records/bake.json` with the sum of sal.json; `npm run faces -- --all` writes it.
+- No code or test of the faces reads `restMix` (only `build_head.py`). ONE test reads the built head:
+  `FACES_HEAD_DIR=<T1's folder> npx vitest run tests/faces.head.test.ts`: 8 of 8 passed. Its count of eyeball points
+  that show from the front, of 240 an eye: eyes open, film head, main's 128, 128, T1's 145, 145 (rough 124, 128
+  against 146, 145); in the player's blink 0, 0 on both heads and both tiers. The head's own numbers in the file
+  (`blinkShutAt` 1, 1; the eyes' turn) are the same on both.
+- The same faces on the two heads, no picture drawn (`out/work/faces/t1/counts.md`, sent): pupil faces hidden from
+  the front, of 72, left, right. The rest face: main's head 4, 4, lids' gap 10.85, 10.94 mm; T1's 0, 0, gap 13.01,
+  13.59 mm. D1.14, the trial (and the clench at 1: the same eyes), a to f: main's head 52,52 / 52,52 / 13,14 / 39,40
+  / 17,17 / 51,50; T1's 33,33 / 33,33 / 4,4 / 24,24 / 9,9 / 32,33. D1.14, MAIN's file: 34,31 / 39,35 / 6,4 / 30,25 /
+  12,9 / 38,34 against 16,14 / 23,15 / 0,0 / 14,11 / 2,0 / 21,15. D2.10, the trial, a to e: 38,38 / 10,9 / 10,10 /
+  32,32 / 28,27 against 21,23 / 0,0 / 1,1 / 15,15 / 13,14. D2.10, MAIN's file: 17,15 / 4,2 / 4,2 / 22,15 / 17,15
+  against 9,4 / 0,0 / 0,0 / 10,8 / 7,4. Over the 33 faces and both eyes (computed): the lids' gap is 1.87 to 4.01 mm
+  more on T1's head; fewer pupil faces hidden by 2 to 20 (the trial alone 8 to 19 in D1.14, 9 to 17 in D2.10). The
+  order of the three blocks is the same on both heads. What a reviewer reads from it is UNKNOWN: NO STILL was drawn
+  on T1's head.
+- The cigar's top half under the skin: at most 1 point apart between the two heads in all 33 faces. The count of ALL
+  points for main's file reads higher on T1's head at some pulses (D1.14 a: 19 against 27): the points far inside
+  the head; why they move with the lids is UNKNOWN (the head builder's to say).
+- The count jobs on T1's head are `out/work/faces/t1/*.job.json` (5 s each).
+
 What a new head costs these checks, in numbers (MEASURED here unless said):
-- Build the head: 4 min 0.5 s with the Blender download, about 3 min without (`rebuild_all.sh --only=ict_facekit`
-  in a worktree of the head's commit; section 9 has the line).
-- The counts again, no picture: 5 s a job (`"measureOnly": true`). The jobs to run again with `"head"` set to the new
-  file: `out/work/faces/sheet15/b4`, `b3` and `sheet16/k14` (D1.14), `sheet16/d4`, `d3`, `k10` (D2.10).
+- Build the head: 4 min 0.5 s with the Blender download, 2 min 38 s without (`rebuild_all.sh --only=ict_facekit`
+  in a worktree of the head's commit with `.tools` and `node_modules` linked in).
+- The counts again, no picture: 5 s a job (`"measureOnly": true`), `"head"` set to the new file.
 - The stills again, if a reviewer is to read them on the new head: 8.5 s a still. Sheets 15 (48 stills), 15b (12), 16
-  (36, of which 24 are sheet 15's), 17 (30), 18 (24, of which 12 are sheet 16's): all are on head sha256 2a7f5f47...
-  114 different stills: about 16 minutes of Blender for all of them, 4 to 5 min for sheet 16 or 17 alone.
+  (36, of which 24 are sheet 15's), 17 (30), 18 (24, of which 12 are sheet 16's): ALL are on main's head, sha256
+  2a7f5f47... 114 different stills: about 16 minutes of Blender for all of them, 4 to 5 min for sheet 16 or 17 alone.
+  If T1 joins, the reviewers' answers on the eyes in sheets 15 to 18 stand on a head the page will not have.
 - The bake: 5 s, and it is needed ONLY if the head's commit changes a preset of `pipeline/blender/sal/sal.json` that a
   row reads. Then, until `npm run faces -- --all` is run: `npm run faces -- check` FAILS ("the same input gives the same
   file"), and `tests/pipeline-faces.laughjaw.test.ts` fails if "open laugh" changed its `jawOpen` or `cheekSquintLeft`.
-  `tests/faces.head.test.ts` reads the built head itself (the lids close in a blink, the cigar rides the lip): run it
-  on the new head with `FACES_HEAD_DIR=<folder>` (1 s).
-- T1 as it reads in the head branch's sal.json today (eb597495): `restMix.eyeBlinkLeft` and `Right` 0.2. That is a
-  number of the head's BUILD (the rest shape), not a preset: the bake reads `presets` only and never a blink from a
-  sheet (`neverFromAPreset`). So T1 at 0 should move NO byte of `public/faces` (UNKNOWN until run; `npm run faces --
-  --all` then `git status` says it in 5 s). It does move the head: every still and every eyes' count of this part gets
-  a new base, and `pipeline/faces/records/bake.json` goes stale by one line (the sum of sal.json it read), as it is on
-  `main` today (2af1f1d5... recorded, 63db2077... read).
-- ONE THING SEEN ON THAT BRANCH TODAY (eb597495, MEASURED by reading its sal.json): its "open laugh" is still main's
-  (jaw 0.78, smile 0.9 and 0.65, cheek 0.8, eyeWide 0.7, upper lip 0.2 and 0.1), not FACE C (jaw 0.55, smile 1, cheek
-  0.9, eyeWide 0.4, upper lip 0.6), which is on `agent/faces` since 1c7e0e6d. Git will keep FACE C when the two meet,
+- ONE THING SEEN ON THAT BRANCH TODAY (MEASURED by reading its sal.json): its "open laugh" is still main's (jaw 0.78,
+  smile 0.9 and 0.65, cheek 0.8, eyeWide 0.7, upper lip 0.2 and 0.1), not FACE C (jaw 0.55, smile 1, cheek 0.9,
+  eyeWide 0.4, upper lip 0.6), which is on `agent/faces` since 1c7e0e6d. Git will keep FACE C when the two meet,
   unless the head's branch edits those lines too; then it is the lead's call, not a builder's.
 
 WHAT EACH REVIEWER SAID IN THIS HOUR (all STATED by the lead; the whole answers are in the lead's files):
@@ -227,8 +250,10 @@ THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over section 10 where the two 
 3. When `main` holds 5cfb37b2 (C6.21 alone) and is merged into `agent/faces`: `public/faces/C6.21.json` and its record
    meet (main's carries `made.rules` 1, the branch's 2, or 3 with the pair). Keep the branch's side, then
    `npm run faces -- --all` (5 s) and `git status` must show no other change.
-4. When the head's T1 lands: build that head, run the six count jobs on it, send the hidden-pupil counts of D1.14 and
-   D2.10 for the three blocks. Then the sheets a reviewer needs, on the new head.
+4. T1's head is built and counted (job 6 above). If the lead asks for sheets on it: the stills jobs of sheets 16 and
+   17 with `"head"` set to T1's film file (and no `measureOnly`), then `strip_sheet.py` and `sheet_table.py` as in
+   the commands' table; the key must name the head's sha256. When T1 joins `main` and main is merged here:
+   `npm run faces -- --all`, and `git status` should show `pipeline/faces/records/bake.json` alone.
 5. The brows (sheet 18) are STILLS ONLY. If a reviewer's answer and the lead's word ask for them: in `perform.mjs`
    step 5 the brows get the sheet's share times the laugh's size like every sheet shape; to reach 1 at the biggest
    pulse of a laugh of size 0.75 they need their own rule. One change, its own commit, its own bake, its own test.
