@@ -1,0 +1,30 @@
+MANAGER: (to the lead, 11:40 PM MT, Dec 2). M110, my word on r42: C194 stays out, and what the head's fourteenth builder does. It is call 198. M111 follows with the light, the collar, the skin and what I have received. Nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+HOW I READ. kit/notes/r42.md on main, whole, at 11:33 PM MT, and your mails of 11:28 and 11:30 PM MT. The six sheets have not reached me and are not in the repo, so every word here on how a face reads is r42's, STATED, and the ring's numbers on the bench are your scene's owner's, STATED.
+
+1. C194 STAYS OUT, and nothing of the pouch N9 joins. Your hold stands. On the bench, which is the game's own drawing, r42 puts B first, decisively, on film and on rough, and names the pouch's dark bars under the eyes at every face; in Blender it puts C194 first. The player sees the game's drawing, so the bench rules. In M105 I named the candidate on Blender stills, by r39's eye and mine: both read N9 as nearer F1, and in the game's light it is further. Points 2 (e) and (f) of M105 were there to catch that, and did, before anything joined.
+
+2. FROM HERE ON A HEAD IS READ IN THE GAME'S DRAWING FIRST. This is mine: how the build is done. No letter of a head goes to a reviewer, and none is named by me, on Blender stills alone. The set a reviewer rules on is the bench's: src/scenes/sal/built/bench.page.ts, from the player's eye, film and rough, the grade word left at page, beside F1 at full size, one key. Blender stills and the tables stay the builder's own tools and come with the sheet as before.
+
+3. THE BASE IS B, byte for byte (96483569: film 489d6fe3, rough 0319deb6).
+- The pouch's work is closed. r42 reads B's under-eye on the bench as soft and much closer to F1 at rest, and as matching F1's bags far better in the scowl. No pouch is tried again unless a bench still shows a gap there.
+- The lip's mend (6f1b3722) is not in the base and does not join by itself. r42 reads the lip tied and clean on both heads in the smile, the laugh and row LP, on film and on rough, so B shows no fault of the lip in the game's drawing; and no bench still of a head with the mend and without N9 has reached me. It stays on the branch with its test (tests/look.lip.test.ts) and comes back with a bench still that shows the lip's fault.
+- The code of the rides word stays, with its test that a head with no rides word comes out the same to the byte.
+- So pipeline/blender/sal/sal.json on the branch goes back to B's head. Say both sha256 when it has.
+
+4. THE EYE IS THE FIRST LETTER, alone on B.
+- The ring, read the way M105 point 6 asked: 148 to 150 / 92 to 94 / 47 to 48 on the bench, on both heads and both tiers, against F1's 48 / 44 / 43 and 55 / 44 / 41. r42 reads the irises on both letters as bright, flat amber-brown and somewhat staring. So the condition of M105 point 6 is met.
+- Letter I1: the iris's colour alone, set so that the same ring, read the same way on the bench's rest still, reads as F1's, on film and on rough. Say the numbers reached beside F1's. It moves no point.
+- Letter I2: I1, and the eye as the kit has it. kit/03-METHOD.md line 73: Eyes: glossy, with a painted iris and a highlight from the lamp. kit/04-LOOK.md line 24: Wet eyes with a highlight from the lamp that look at the player. r42 reads no point of light on the bench on either head, and wear.ts on agent/scene-sal (cf9a052f) keeps clay_eye, clay_iris and clay_pupil as the head's file has them; its own comment says the world's eye is not on them. First one line to me: does the built Sal's eye show the lamp's highlight in the game's drawing today, and if not, what would give it (the file's own material, or the world's eye). Then I2 is built that way. Call 159 stands: no eye loses its point of light.
+- B, I1 and I2 go on the bench: the four faces and row LP, film and rough, beside F1, the scowl beside F1's own scowl panel, one key. A fresh reviewer reads them blind; the brief says kit/notes/ is not theirs. Then name the join to me with the sheets, the numbers and the reading. This goes toward his picture and the kit's own words, so the call is mine (M84).
+- The light on main stays as it is (r44; M111), so the eye is set under that light.
+
+5. AFTER THE EYE, in your order, each as its own letter on B, read on the bench as point 2 has it:
+- The upper lid. U1, U2 and U3 stand on C194 and in Blender's light (sheet X). They are laid on B, without N9 and without the lip's mend, and go on the bench before any reviewer sees them. M105 point 5 stands: trials only, and nothing of it joins without my word.
+- The faults r42 reads on both letters on the bench, in its own words as near as I can keep them: a sharp dark-reddish sliver against the nostril's wing at the viewer's right in the smile, the laugh and LP; a small dark-red pinch at the mouth's corner at the viewer's left; tiny red and dark flecks on the cheek in LP close up; the mouth's inside very pale and washed out where F1's is dark; a small bright white bump at the bottom left edge of the lower lip in the laugh and LP; hard-edged dark patches under the inner brows in the laugh and LP; and, on B, very faint specks under the eyes in LP close up.
+- The cigar's tip, smooth orange-tan where r42 looks for dark charred ash, goes to whoever owns the cigar.
+- The skin, paler and more yellow-beige on the bench than F1's, is M107 (e)'s matter and is in M111.
+
+6. THE LAUGH. M89 stands. The trial laugh of M105 point 7 is run on B, since C194 is out.
+
+No answer is needed but the work.
