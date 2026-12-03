@@ -8,7 +8,7 @@
 import * as THREE from "three";
 import { look } from "../core/config";
 import type { FrameInfo } from "../core/world";
-import { liveStrengths, type GroupLevels } from "./look";
+import { liveLampCone, liveStrengths, type GroupLevels } from "./look";
 
 export interface LightsNow extends GroupLevels {
   /** The bulb and the point it hangs from, in room space, now. */
@@ -28,13 +28,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const g = look.lightGroups;
   const group = new THREE.Group();
   group.name = "world.lights";
-  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(g.lamp.angleDegrees), g.lamp.softness, 2);
+  const cone = liveLampCone(g.lamp);
+  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
   lamp.name = "world.light.lamp";
   lamp.castShadow = true;
   lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
   lamp.shadow.bias = g.lamp.shadowBias;
   lamp.shadow.normalBias = g.lamp.shadowNormalBias;
-  lamp.shadow.focus = g.lamp.shadowFocus;
+  lamp.shadow.focus = cone.shadowFocus;
   lamp.shadow.radius = g.lamp.shadowRadius;
   lamp.shadow.camera.near = 0.05;
   lamp.shadow.camera.far = g.lamp.reachM;

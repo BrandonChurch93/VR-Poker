@@ -10,6 +10,10 @@
       "strength": 9.0,
       "angleDegrees": 72,
       "softness": 0.55,
+      "liveAngleDegrees": 48,
+      "liveSoftness": 0.12,
+      "liveShadowFocus": 0.95,
+      "liveNote": "The live spot's own cone and shadow focus (Call 207, M119 pt 3), separate from `angleDegrees` (72) and `softness` (0.55) which stay untouched for the room bake (pipeline/blender/room/bake_light.py) and smoke (src/world/smoke.ts). From the bulb at (0, 1.61, 0): inner full-strength cone 42.24 deg covers r = 0.790 m at felt height (y = 0.74 m, table rim 0.60 m = 34.59 deg) and r = 0.608 m at +0.20 m above felt (y = 0.94 m, rim 0.60 m = 41.85 deg), keeping 100% of the table and hands (max 40.6 deg) at full intensity; shadow map half-angle 45.60 deg covers r = 0.888 m at felt and r = 0.684 m at y = 0.94 m (restoring hand shadows); outer cone 48.0 deg clears all three men's heads/chins (nearest underChin 58.59 deg, chin 60.84 deg) by > 10.5 deg.",
       "shadowMapPx": 2048,
       "baked": 2.4,
       "candelaPerBaked": 3.98,
@@ -18,13 +22,13 @@
       "shadowBias": -0.002,
       "shadowRadius": 1.5,
       "bounce": {
-        "sky": "#4a382a",
-        "ground": "#5d6e48",
-        "strength": 1.0,
-        "note": "STAND-IN for the lamp's bounce light stored per group (kit/03): what the lit felt and floor throw back up at what moves. Goes out with the lamp. Lowered from 4.0 to 1.0 on the manager's word M46 (the bounce from below lowered): MEASURED on the built head at the three men's places with 4.0, the box under the chin was L* 47 to 50 and greenish, lighter than the forehead (33 to 37); with 1.0 it is 32 to 43 (the copies of V1 and F1: 28.6 and 34.7)."
+        "sky": "#ffe6c2",
+        "ground": "#000000",
+        "strength": 1.4,
+        "note": "Overhead warm bounce inside the lamp group (Call 203 & Call 207, M119): a HemisphereLight with warm lamp-coloured sky (#ffe6c2) and black ground (#000000) so it fills domes and foreheads from above without upward floor/felt bounce under the chin and adds zero extra specular catchlights. Its intensity is lamp level * baked * strength, so it dims and turns off with the lamp."
       },
       "wide": {
-        "strength": 3.0,
+        "strength": 2.8,
         "angleDegrees": 89,
         "softness": 0.1,
         "decay": 0,

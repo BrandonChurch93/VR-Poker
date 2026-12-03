@@ -60,6 +60,28 @@ export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number
   bounce: levels.lamp * look.lightGroups.lamp.baked * look.lightGroups.lamp.bounce.strength,
 });
 
+/**
+ * The live lamp spot's own cone and shadow focus (Call 207, M119 pt 3): falls back to `angleDegrees`, `softness` and
+ * `shadowFocus` when the `live*` keys are absent, so the room bake and smoke keep reading `angleDegrees` and `softness`.
+ */
+export interface LiveLampCone {
+  angleDegrees: number;
+  softness: number;
+  shadowFocus: number;
+}
+export const liveLampCone = (lamp: {
+  angleDegrees: number;
+  softness: number;
+  shadowFocus: number;
+  liveAngleDegrees?: number;
+  liveSoftness?: number;
+  liveShadowFocus?: number;
+} = look.lightGroups.lamp): LiveLampCone => ({
+  angleDegrees: lamp.liveAngleDegrees ?? lamp.angleDegrees,
+  softness: lamp.liveSoftness ?? lamp.softness,
+  shadowFocus: lamp.liveShadowFocus ?? lamp.shadowFocus,
+});
+
 /** The grade's numbers, in one place: exposure, tone curve, gain, lift, saturation. Whoever draws the final picture asks here. */
 export interface GradeNumbers {
   exposure: number;
