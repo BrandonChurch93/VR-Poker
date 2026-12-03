@@ -188,6 +188,27 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   things.waitingDeal = null;
 };
 
+/** Two-handed deck/table actions during which Sal lays his own card fan face-down on the felt. */
+const SAL_DECK_ACTIONS = new Set(["deal", "deal the draw", "dealer draws", "shuffle"]);
+
+/** Keeps Sal's cards in a fan while his puppet holds them (e.g. "look at his cards"), and laid down while both hands work the deck (e.g. "deal the draw"). */
+const syncSalFan = (world: World) => {
+  const sal = world.men.Sal;
+  if (!sal) return;
+  const things = world.things;
+  const flatTableAction = SAL_DECK_ACTIONS.has(sal.action) || (sal.action === "look at his cards" && sal.variant === 1);
+  if (flatTableAction) {
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanDown(things, "Sal", false);
+    return;
+  }
+  if (sal.cards === "held") {
+    const row = cardsAt(things, "row", "Sal");
+    if (row.length > 0 && row.every((t) => !t.data.path && t.data.faceUp !== true)) {
+      pickUpRow(things, "Sal", holdPoseOf("Sal"));
+    }
+  }
+};
+
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 
 export const system: System = {
@@ -210,6 +231,7 @@ export const system: System = {
     // 1. The game's happenings of the tick before (the game steps after the things).
     for (const e of world.game.happenings) show(world, e, tick, clock);
     dealWaiting(world, tick, clock);
+    syncSalFan(world);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {

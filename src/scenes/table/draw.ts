@@ -4,11 +4,13 @@
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
-import type { Ctx, FrameInfo, Stage, Thing, World } from "../../core/world";
+import type { Ctx, FrameInfo, Pose, Stage, Thing, Vec3, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, kindOf } from "./kinds";
+import { KINDS, cross, kindOf, qFromAxes, unit } from "./kinds";
+import { fanCardPose, spotOf } from "./cards";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
+import { builtState } from "../sal/built";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 
@@ -295,6 +297,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     stage.standIn("table.words.ranking-card", face);
     return face;
   };
+  const _holdL = new THREE.Vector3();
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     guides.visible = frame.diagnostic !== "none";
     for (const mesh of shapes.values()) mesh.visible = false;
@@ -303,18 +306,48 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       (m.mesh.userData.rows as string[]).length = 0;
     }
     const list = world.things.list;
+    const salFanPoses = new Map<string, Pose>();
+    const builtSal = builtState().man;
+    if (builtSal) {
+      const salFan = list
+        .filter((t) => t.kind === "card" && t.data.seat === "Sal" && spotOf(t) === "fan")
+        .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      if (salFan.length > 0) {
+        builtSal.drawAt(world, frame.tick);
+        root.updateMatrixWorld(true);
+        builtSal.body.holds.L.getWorldPosition(_holdL);
+        root.worldToLocal(_holdL);
+        // Upright poker fan held in Sal's left hand: faces angled toward Sal's eyes (-z, tilted ~19° up and ~13° inward)
+        // so the full red backs fan out cleanly above his cupped fingers toward the player's seat (matching V1) and stay well below the cigar.
+        const n = unit([-0.22, 0.32, -0.92]);
+        const upRaw: Vec3 = [0, 1, 0];
+        const d = upRaw[0] * n[0] + upRaw[1] * n[1] + upRaw[2] * n[2];
+        const up = unit([upRaw[0] - d * n[0], upRaw[1] - d * n[1], upRaw[2] - d * n[2]]);
+        const x = cross(up, n);
+        const pivot: Vec3 = [
+          _holdL.x + up[0] * 0.005 + n[0] * 0.012,
+          _holdL.y + up[1] * 0.005 + n[1] * 0.012,
+          _holdL.z + up[2] * 0.005 + n[2] * 0.012,
+        ];
+        const hold: Pose = { p: pivot, q: qFromAxes(x, up, n) };
+        salFan.forEach((t, i) => salFanPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+      }
+    }
     const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
     for (const t of list) {
       if (t.where === "away") continue;
+      const override = salFanPoses.get(t.id);
+      const p = override ? override.p : t.p;
+      const q = override ? override.q : t.q;
       if (ALONE.includes(t.kind)) {
         const mesh = shapeOf(t);
         mesh.visible = true;
-        mesh.position.set(t.p[0], t.p[1], t.p[2]);
-        mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+        mesh.position.set(p[0], p[1], p[2]);
+        mesh.quaternion.set(q[0], q[1], q[2], q[3]);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
         const m = manyOf(kindShape(t.kind), roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
-        (m.mesh.userData.rows as string[])[m.put(t.p, t.q)] = t.id;
+        (m.mesh.userData.rows as string[])[m.put(p, q)] = t.id;
       }
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.
