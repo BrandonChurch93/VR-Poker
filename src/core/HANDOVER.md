@@ -1,3 +1,110 @@
+# Hand-over of the engine's owner (the eleventh one)
+
+Started Dec 2, 2026, ~9:13 PM Mountain Time (sandbox clock). Branches `agent/core` and `agent/core-street`.
+This top part is the eleventh owner's. The tenth owner's hand-over stands below it, unchanged, then the older
+ones, and each is right where this part does not say otherwise. Every number here is MEASURED on this machine
+by me unless it says STATED or UNKNOWN. Every number of a night or a take says how its lines were timed:
+SILENT LENGTHS or THE LIST READ (M100).
+Handed over Dec 2, 2026, ~10:31 PM MT (well before the 10:58 PM MT minute-105 limit).
+
+## WHAT IS PUSHED
+
+| Branch | Tip | What it holds |
+| --- | --- | --- |
+| `agent/core` | the commit of this hand-over, on `80641581` | `493d8d42` (merge `origin/main` `797a5d0d`), `69e4a6ec` (`tellUntil`), `9b7c3d32` (M83 way (ii) `drawPieces` / `drawRoundOf`), `4fff1156` (merge `origin/main` `f2ad87be`), `46ea8afe` (merge `origin/main` `6e2155eb`, join 33), `80641581` (merge `origin/main` `1f1bae85`, clock + `r40.md` notes only). `f6669c42` stays on it. |
+| `agent/core-street` | `989d97e3` | `4de75566` (merge `origin/main` `6e2155eb`, join 33), `989d97e3` (wire `src/sound/testing/listread.ts` `readTheList()` / `silentLengths()` into `tests/engine.pagenight.test.ts` and `src/capture/testing/captionarm.ts`). Street stays off `agent/core`. |
+
+`origin/main` was `1f1bae85` at final push on `agent/core` and `6e2155eb` at push on `agent/core-street`
+(the four commits between `6e2155eb` and `1f1bae85` touch only `kit/CLOCK.json`, `kit/PROGRESS.md`, and
+`kit/notes/r40.md`). Only the lead writes `main`; I joined nothing.
+NOT PUSHED: nothing. The temporary worktree `/home/user/workspace/VR-Poker-street` was removed cleanly.
+
+## START HERE (the twelfth owner): THE JOBS, IN ORDER
+
+1. `game.orderedRowsWhole` stays `false` until the lead says to flip it.
+2. `Before` STILL HAS NO `args`. `/root/sal_scene_six` asked for `args` on `Before`; I held off per the lead's
+   explicit DO NOT rule (adding it moves every take's sha256). Do not add it without the lead's explicit word.
+3. `f6669c42` stays on `agent/core` for the join after join 33.
+4. `agent/core-street` (`989d97e3`) is up to date through Join 33 (`6e2155eb`) with `readTheList()` wired and
+   verified. Do NOT merge `agent/core-street` into `agent/core`; wait for the lead to join the street on the
+   manager's word, then merge `origin/main` into `agent/core`.
+5. M83 way (ii) `drawPieces` (`9b7c3d32`) is wired on `agent/core` with `drawRoundOf`. `/root/sal_body_nine`
+   STATED at 9:49 PM MT (11:49 PM EST) that all 10 `sal.trial.draw.*` piece rows are built, tested, and pushed
+   on `agent/blender-sal` at `12aca4f0` (`takeUp` 0.800 s, `cardByPlace` 0.467 s each, `putDown` 0.800 s,
+   `sweepByPlace` 1.000 s each). Once those land in `seconds.json` through `main` (or on the scene's branch),
+   verify `rowSeconds` with real piece lengths.
+6. Check `git fetch origin` and merge `origin/main` with both messages before every push.
+
+## WORK DONE ON `agent/core`
+
+### 1. `tellUntil` (`69e4a6ec`)
+- Files: `src/core/world.ts`, `src/scenes/sal/puppet/system.ts`, `src/core/CONTRACT.md`, `tests/men.test.ts`,
+  `tests/men.tells.test.ts`.
+- Added optional `tellUntil: { since: number; until: number } | null` beside `tellSince` on each man's slice
+  (shape `{ since: number; until: number }` confirmed with `/root/sal_scene_six`).
+- While a tell plays, `tellUntil` is `null`; when a tell ends mid-row (the row continues without a new tell),
+  `tellUntil` records `{ since, until }` so the puppet can ease out. Clears to `null` on a new tell or a new
+  row.
+- Standing `world.game` + `world.talk` chains (SILENT LENGTHS, `game.orderedRowsWhole: false`, street off):
+  UNCHANGED — seed 2 `67,059` `e2a102439332e890`, seed 3 `96,524` `a62cb5907cf039ee`, seed 1987 `113,921`
+  `ce02366e72ee7eff` (MEASURED).
+- Takes (THE LIST READ, street off, MEASURED on `69e4a6ec`, unchanged by `9b7c3d32` which added 0 `world.men`
+  fields):
+  - `review.hand` seed 27: 9,600 ticks, 191,433,631 chars, sha256
+    `82e71e1e0e8dcdd54d681d25a2c0877784c5fb454b10b902de890c0f2ad2c432`
+    (moved from `081e84fcb5f6326607e2f270e15573aaf36e203c008eb8aa6ad69cb66b356358` solely because `tellUntil`
+    is now in `world.men`).
+  - `hand.whole` seed 1987: 6,840 ticks, 87,512,214 chars, sha256
+    `e6109cfdf201c6e79ee4d80696c630c7d241c8172f77be7e10090c6641b9f5b3`
+    (moved from `602b543c696db0fbddfe6e848d040285c4cf58608a0070c84886d1a25620bec0`).
+
+### 2. M83 way (ii) one-sweep draw: `drawPieces` and `drawRoundOf` (`9b7c3d32`)
+- Files: `src/scenes/sal/puppet/rowseconds.ts`, `src/scenes/sal/puppet/system.ts`, `src/core/CONTRACT.md`,
+  `tests/men.rowseconds.test.ts`.
+- Added `drawPieces` (matching the scene's `drawnByPlace` piece layout: `takeUp`, `cardByPlace`, `putDown`,
+  `sweepByPlace`) and `drawRoundOf` in `rowSeconds`.
+- Trial night check (seed 2, SILENT LENGTHS, `orderedRowsWhole: true`, MEASURED): 14 draw rows checked,
+  4 take-ups, 4 one-sweep ends, all matched piece sums + engine floor.
+- `game.orderedRowsWhole` stays `false`; zero `world.men` fields added; standing chains and take hashes
+  unchanged from `69e4a6ec`.
+
+### 3. Join 33 (`6e2155eb`) merged into `agent/core` (`46ea8afe`) and `agent/core-street` (`4de75566`) + `readTheList()` wired (`989d97e3`)
+- Merged `origin/main` `6e2155eb` (Join 33: radio first-row mend and `src/sound/testing/listread.ts`) into
+  `agent/core` (`46ea8afe`) and `agent/core-street` (`4de75566`).
+- On `agent/core-street` (`989d97e3`): replaced duplicate list-reading code in `tests/engine.pagenight.test.ts`
+  and `src/capture/testing/captionarm.ts` with `readTheList()` / `silentLengths()` from
+  `src/sound/testing/listread.ts`.
+- MEASURED on `agent/core-street` `989d97e3` (`tests/engine.pagenight.test.ts`, 6/6 passed, THE LIST READ,
+  street on):
+  - 211 items in list, 76/657 lines timed, 69/76 word times kept.
+  - Seed 2: last tick `68,427`, 13 hands, chain `8043e1bebcdcf7a4`.
+  - Seed 3: last tick `97,825`, 18 hands, chain `5e9677a0ff945b4e`.
+  - Seed 1987: last tick `115,189`, 23 hands, chain `eb7e20996460b0e4`.
+  - `npx tsx src/capture/testing/captionarm.ts --list 2` (THE LIST READ, street on): seed 2 last tick `68,427`,
+    159 covered steps (1.7%), worst A5.28 39.3%.
+- Every `agent/core-street` number matches the tenth owner's readings to the digit.
+
+## VERIFICATION & SOLO FULL `npx vitest run` (MEASURED)
+
+- Solo full `npx vitest run` on `agent/core` `46ea8afe` (nothing else running on the machine, started 10:15 PM MT,
+  duration 871.44 s):
+  - Test Files: 2 failed | 174 passed | 3 skipped (179)
+  - Tests: 2 failed | 1864 passed | 38 skipped (1904)
+  - Both failures were 5000 ms timeouts under parallel CPU load in non-engine test files:
+    1. `tests/faces.test.ts` (`nothing past faces.checks.maxShapeValue, and nothing under 0, in any mix the moods use`)
+    2. `tests/sound.hold.test.ts` (`the number is levelLufs on the file read as ONE channel, the mean of two, with its own word for the measure, long or short`)
+- Immediate solo re-run of `npx vitest run tests/faces.test.ts tests/sound.hold.test.ts` on `46ea8afe`:
+  - Test Files: 2 passed (2); Tests: 25 passed (25) (`tests/sound.hold.test.ts` 9/9 in 511 ms; `tests/faces.test.ts`
+    16/16 in 7,933 ms).
+- Note: `80641581` merged `origin/main` `1f1bae85` after the full run; `git diff --stat 6e2155eb..1f1bae85` touched
+  only `kit/CLOCK.json`, `kit/PROGRESS.md`, and `kit/notes/r40.md` (0 source or test files).
+- `npx tsc --noEmit`: 0 errors (MEASURED).
+- `git status --short references/approved`: empty (MEASURED).
+- `git diff origin/main HEAD -- public/faces pipeline/faces pipeline/blender/sal/sal.json`: empty (MEASURED).
+- Disk free: 16 GB available on `/home/user/workspace` (MEASURED).
+
+---
+
 # Hand-over of the engine's owner (the tenth one)
 
 Started Dec 2, 2026, 7:08 PM Mountain Time (the sandbox clock). Branches `agent/core` and the side branch
