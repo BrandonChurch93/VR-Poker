@@ -27,34 +27,34 @@ interface PatchSpec {
 }
 
 const PATCHES: PatchSpec[] = [
-  // Table (film + rough)
+  // Table (film + rough) — Pass 4 calibrated sRGB albedos
   {
-    name: "table.film felt (#285837)",
+    name: "table.film felt (#3a5542)",
     glb: "public/models/table/table.film.glb",
     material: "table.felt.mat",
     uv: [0.25, 0.25, 0.35, 0.35],
-    authoredRgb: [40, 88, 55],
+    authoredRgb: [58, 85, 66],
   },
   {
-    name: "table.rough felt (#285837)",
+    name: "table.rough felt (#3a5542)",
     glb: "public/models/table/table.rough.glb",
     material: "table.felt.mat",
     uv: [0.25, 0.25, 0.35, 0.35],
-    authoredRgb: [40, 88, 55],
+    authoredRgb: [58, 85, 66],
   },
   {
-    name: "table.film rail (#522818)",
+    name: "table.film rail (#522b28)",
     glb: "public/models/table/table.film.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [82, 40, 24],
+    authoredRgb: [82, 43, 40],
   },
   {
-    name: "table.rough rail (#522818)",
+    name: "table.rough rail (#522b28)",
     glb: "public/models/table/table.rough.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [82, 40, 24],
+    authoredRgb: [82, 43, 40],
   },
   // Props (film + rough)
   {
@@ -104,14 +104,14 @@ const PATCHES: PatchSpec[] = [
     glb: "public/models/table/table_props.film.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [194, 191, 176],
+    authoredRgb: [248, 241, 220],
   },
   {
     name: "table_props.rough roll paper",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [194, 191, 176],
+    authoredRgb: [248, 241, 220],
   },
 ];
 
@@ -181,14 +181,26 @@ describe("Blender table & props packed sRGB baseColor readback (Call 215 regress
 
 describe("Blender table_props structural guards (Call 216 / Call 220)", () => {
   for (const variant of ["film", "rough"] as const) {
-    it(`table_props.${variant}.glb exports KHR_materials_transmission on glass, liquid, bottle, and ashtray`, () => {
+    it(`table_props.${variant}.glb uses single-pass alphaMode BLEND (no KHR_materials_transmission) on glass, liquid, bottle, and ashtray, with zero emissive on liquid (M145 pt 4)`, () => {
       const { json } = parseGlb(`public/models/table/table_props.${variant}.glb`);
-      const mats = json.materials as Array<{ name: string; extensions?: Record<string, unknown> }>;
+      const mats = json.materials as Array<{
+        name: string;
+        alphaMode?: string;
+        emissiveFactor?: [number, number, number];
+        extensions?: Record<string, unknown>;
+      }>;
       for (const matName of ["prop.glass.mat", "prop.liquid.mat", "prop.wbottle.mat", "prop.ashtray.mat"]) {
         const mat = mats.find((m) => m.name === matName);
         expect(mat, `${matName} missing`).toBeDefined();
-        expect(mat?.extensions?.KHR_materials_transmission, `${matName} missing KHR_materials_transmission`).toBeDefined();
+        expect(mat?.alphaMode, `${matName} should use single-pass BLEND`).toBe("BLEND");
+        expect(
+          mat?.extensions?.KHR_materials_transmission,
+          `${matName} must not export KHR_materials_transmission (single-pass alpha blend only)`,
+        ).toBeUndefined();
       }
+      const liq = mats.find((m) => m.name === "prop.liquid.mat");
+      const ef = liq?.emissiveFactor ?? [0, 0, 0];
+      expect(Math.max(...ef), "prop.liquid.mat must have zero emissiveFactor (lamp-out gate)").toBe(0);
     });
 
     it(`table_props.${variant}.glb roll and lighter bounds match kinds.ts within <= 2mm`, () => {

@@ -367,53 +367,55 @@ def build_tape_patches(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy
 
 
 def build_betting_line(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy.types.Object:
-    """Build crisp raised stitched betting-line arcs matching src/scenes/table/draw.ts."""
+    """Build raised 3D stitched thread betting-line arcs (rounded cord arches dipping into felt)."""
     tcfg = layout["table"]
     lcfg = layout["line"]
     felt_y = float(tcfg["feltYM"])
     line_r = float(lcfg["radiusM"])
     half_ang = math.radians(float(lcfg["halfAngleDeg"]))
-    stitches = int(lcfg["stitchesPerSeat"])
-    width = float(lcfg["widthM"])
-    h_above = float(lcfg["heightAboveFeltM"])  # 0.0009 m (< 0.002 m contract)
+    # Finer stitched thread segments (14 per seat, 3.6 mm cord width, rounded arch dipping into felt)
+    stitches = 14
+    cord_r = 0.0018
+    h_arch = 0.0016
 
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # 4 seats centered at 0, 90, 180, 270 deg in room XZ
     seat_angles = [0.0, math.pi * 0.5, math.pi, math.pi * 1.5]
-    sub_u = 4 if scfg["radialSegments"] >= 100 else 2
+    sub_u = 6 if scfg["radialSegments"] >= 100 else 3
+    # 5-point semicircular cross-section across cord width
+    prof_ang = [0.0, math.pi * 0.25, math.pi * 0.5, math.pi * 0.75, math.pi]
 
     for center_ang in seat_angles:
         step = (2.0 * half_ang) / stitches
-        dash_len = step * 0.58
+        dash_len = step * 0.62
         for k in range(stitches):
             a_mid = center_ang - half_ang + step * (k + 0.5)
             a0 = a_mid - dash_len * 0.5
             a1 = a_mid + dash_len * 0.5
 
-            # Build a low rounded-top stitched dash strip (3 profile verts across width)
             rings = []
             for ui in range(sub_u + 1):
                 uf = ui / sub_u
                 ang = a0 + (a1 - a0) * uf
-                # Taper height slightly at stitch ends so it tucks into felt
-                end_taper = math.sin(uf * math.pi) ** 0.45
+                # Thread emerges from felt, arches smoothly, dips back into felt
+                arch = math.sin(uf * math.pi) ** 0.65
                 ca, sa = math.cos(ang), math.sin(ang)
-                r_inner = line_r - width * 0.5
-                r_mid = line_r
-                r_outer = line_r + width * 0.5
-                v_in = bm.verts.new(r2b(r_inner * ca, felt_y + 0.00015, r_inner * sa))
-                v_top = bm.verts.new(r2b(r_mid * ca, felt_y + 0.00015 + h_above * end_taper, r_mid * sa))
-                v_out = bm.verts.new(r2b(r_outer * ca, felt_y + 0.00015, r_outer * sa))
-                rings.append((v_in, v_top, v_out, uf))
+                ring_v = []
+                for pa in prof_ang:
+                    dr = -math.cos(pa) * cord_r
+                    dy = math.sin(pa) * h_arch * arch
+                    r_p = line_r + dr
+                    ring_v.append(bm.verts.new(r2b(r_p * ca, felt_y - 0.0001 + dy, r_p * sa)))
+                rings.append((ring_v, uf))
 
             for ui in range(sub_u):
-                a_in, a_top, a_out, u0 = rings[ui]
-                b_in, b_top, b_out, u1 = rings[ui + 1]
-                f1 = bm.faces.new((a_in, b_in, b_top, a_top))
-                f2 = bm.faces.new((a_top, b_top, b_out, a_out))
-                for f, (v0, v1) in ((f1, (0.0, 0.5)), (f2, (0.5, 1.0))):
+                rv0, u0 = rings[ui]
+                rv1, u1 = rings[ui + 1]
+                for pi in range(len(prof_ang) - 1):
+                    v0 = pi / (len(prof_ang) - 1)
+                    v1 = (pi + 1) / (len(prof_ang) - 1)
+                    f = bm.faces.new((rv0[pi], rv1[pi], rv1[pi + 1], rv0[pi + 1]))
                     f.smooth = True
                     f.loops[0][uv_layer].uv = (u0, v0)
                     f.loops[1][uv_layer].uv = (u1, v0)
@@ -421,6 +423,7 @@ def build_betting_line(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy
                     f.loops[3][uv_layer].uv = (u0, v1)
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("table.the-line")
     bm.to_mesh(mesh)
     bm.free()
@@ -605,6 +608,232 @@ def build_wood_structure(layout: dict, scfg: dict, mat: bpy.types.Material) -> b
     return obj
 
 
+def _add_wood_box(
+    bm: bmesh.types.BMesh,
+    uv_layer,
+    center: tuple[float, float, float],
+    size: tuple[float, float, float],
+    uv_box: tuple[float, float, float, float] = (0.0, 0.0, 1.0, 1.0),
+    yaw_rad: float = 0.0,
+) -> None:
+    """Add an axis-aligned or Y-rotated box in Three.js Y-up coords with clean UVs."""
+    cx, cy, cz = center
+    sx, sy, sz = size[0] * 0.5, size[1] * 0.5, size[2] * 0.5
+    u0, v0, u1, v1 = uv_box
+    cyaw, syaw = math.cos(yaw_rad), math.sin(yaw_rad)
+
+    def xform(lx: float, ly: float, lz: float) -> tuple[float, float, float]:
+        wx = cx + lx * cyaw + lz * syaw
+        wy = cy + ly
+        wz = cz - lx * syaw + lz * cyaw
+        return r2b(wx, wy, wz)
+
+    # 8 corners in local Three.js Y-up
+    c = [
+        xform(-sx, -sy, -sz),  # 0
+        xform( sx, -sy, -sz),  # 1
+        xform( sx, -sy,  sz),  # 2
+        xform(-sx, -sy,  sz),  # 3
+        xform(-sx,  sy, -sz),  # 4
+        xform( sx,  sy, -sz),  # 5
+        xform( sx,  sy,  sz),  # 6
+        xform(-sx,  sy,  sz),  # 7
+    ]
+    faces = [
+        ((4, 7, 6, 5), ((u0, v1), (u0, v0), (u1, v0), (u1, v1))),  # +Y top
+        ((0, 1, 2, 3), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # -Y bottom
+        ((3, 2, 6, 7), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # +Z front
+        ((1, 0, 4, 5), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # -Z back
+        ((2, 1, 5, 6), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # +X right
+        ((0, 3, 7, 4), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # -X left
+    ]
+    for idxs, uvs in faces:
+        vs = [bm.verts.new(c[i]) for i in idxs]
+        f = bm.faces.new(vs)
+        f.smooth = False
+        for loop, uv in zip(f.loops, uvs):
+            loop[uv_layer].uv = uv
+
+
+def build_side_table(mat: bpy.types.Material) -> bpy.types.Object:
+    """Build worn wooden bar side table at exact SIDE_TABLE bounds (x: 0.469..0.925, z: 0.580..1.033, top: 0.740)."""
+    x0, x1 = 0.469, 0.925
+    z0, z1 = 0.580, 1.033
+    top_y = 0.740
+    cx, cz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
+    w, d = x1 - x0, z1 - z0
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # 1. Plank tabletop (4 rustic planks with 2 mm bevel gap, top at exact y = 0.740)
+    top_t = 0.030
+    n_planks = 4
+    plank_d = (d - 0.006) / n_planks
+    for pi in range(n_planks):
+        pz = z0 + 0.003 + plank_d * (pi + 0.5)
+        v0 = pi / n_planks
+        v1 = (pi + 1) / n_planks
+        _add_wood_box(bm, uv_layer, (cx, top_y - top_t * 0.5, pz), (w, top_t, plank_d - 0.002), (0.0, v0, 1.0, v1))
+
+    # 2. Under-top apron frame (inset 22 mm from edges)
+    apron_h = 0.068
+    apron_y = top_y - top_t - apron_h * 0.5
+    apron_t = 0.022
+    inset = 0.026
+    _add_wood_box(bm, uv_layer, (cx, apron_y, z0 + inset), (w - inset * 2, apron_h, apron_t), (0.0, 0.0, 0.8, 0.25))
+    _add_wood_box(bm, uv_layer, (cx, apron_y, z1 - inset), (w - inset * 2, apron_h, apron_t), (0.0, 0.25, 0.8, 0.50))
+    _add_wood_box(bm, uv_layer, (x0 + inset, apron_y, cz), (apron_t, apron_h, d - inset * 2), (0.0, 0.50, 0.8, 0.75))
+    _add_wood_box(bm, uv_layer, (x1 - inset, apron_y, cz), (apron_t, apron_h, d - inset * 2), (0.0, 0.75, 0.8, 1.00))
+
+    # 3. Four sturdy square bar-table legs (y = 0.0 .. top_y - top_t)
+    leg_h = top_y - top_t
+    leg_w = 0.044
+    leg_in = 0.042
+    for lx in (x0 + leg_in, x1 - leg_in):
+        for lz in (z0 + leg_in, z1 - leg_in):
+            _add_wood_box(bm, uv_layer, (lx, leg_h * 0.5, lz), (leg_w, leg_h, leg_w), (0.1, 0.0, 0.3, 0.9))
+
+    # 4. Lower stretcher rails (y = 0.16)
+    str_y = 0.160
+    str_s = 0.026
+    _add_wood_box(bm, uv_layer, (cx, str_y, z0 + leg_in), (w - leg_in * 2, str_s, str_s), (0.0, 0.1, 0.8, 0.25))
+    _add_wood_box(bm, uv_layer, (cx, str_y, z1 - leg_in), (w - leg_in * 2, str_s, str_s), (0.0, 0.3, 0.8, 0.45))
+    _add_wood_box(bm, uv_layer, (x0 + leg_in, str_y, cz), (str_s, str_s, d - leg_in * 2), (0.0, 0.5, 0.8, 0.65))
+    _add_wood_box(bm, uv_layer, (x1 - leg_in, str_y, cz), (str_s, str_s, d - leg_in * 2), (0.0, 0.7, 0.8, 0.85))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.side-table")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.side-table", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_side_crate(mat: bpy.types.Material) -> bpy.types.Object:
+    """Build rustic slatted wooden shipping crate at exact CRATE bounds (x: -0.966..-0.432, z: 0.617..1.014, top: 0.460)."""
+    x0, x1 = -0.966, -0.432
+    z0, z1 = 0.617, 1.014
+    top_y = 0.460
+    cx, cz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
+    w, d = x1 - x0, z1 - z0
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # 1. Top planks (4 wide boards across Z, top at exact y = 0.460)
+    plank_t = 0.022
+    n_top = 4
+    pd = (d - 0.008) / n_top
+    for pi in range(n_top):
+        pz = z0 + 0.004 + pd * (pi + 0.5)
+        _add_wood_box(bm, uv_layer, (cx, top_y - plank_t * 0.5, pz), (w, plank_t, pd - 0.003), (0.0, pi / n_top, 1.0, (pi + 1) / n_top))
+
+    # 2. Inner recessed core box so gaps between slats show dark wood shadow, never void
+    core_in = 0.024
+    _add_wood_box(bm, uv_layer, (cx, (top_y - plank_t) * 0.5, cz), (w - core_in * 2, top_y - plank_t - 0.01, d - core_in * 2), (0.0, 0.0, 0.5, 0.5))
+
+    # 3. Four corner vertical posts
+    post_w = 0.040
+    post_h = top_y - plank_t
+    for px in (x0 + post_w * 0.5, x1 - post_w * 0.5):
+        for pz in (z0 + post_w * 0.5, z1 - post_w * 0.5):
+            _add_wood_box(bm, uv_layer, (px, post_h * 0.5, pz), (post_w, post_h, post_w), (0.0, 0.0, 0.25, 0.9))
+
+    # 4. Horizontal exterior slats on all 4 sides (4 rows with visible gaps, matching V3 crate)
+    slat_t = 0.018
+    slat_h = 0.088
+    ys = [0.052, 0.158, 0.266, 0.378]
+    for si, sy in enumerate(ys):
+        v0 = (si * 0.22) % 0.78
+        # Front (+Z) & Back (-Z)
+        _add_wood_box(bm, uv_layer, (cx, sy, z1 - slat_t * 0.5), (w, slat_h, slat_t), (0.0, v0, 1.0, v0 + 0.20))
+        _add_wood_box(bm, uv_layer, (cx, sy, z0 + slat_t * 0.5), (w, slat_h, slat_t), (0.0, v0, 1.0, v0 + 0.20))
+        # Left (-X) & Right (+X)
+        _add_wood_box(bm, uv_layer, (x0 + slat_t * 0.5, sy, cz), (slat_t, slat_h, d - slat_t * 2), (0.0, v0, 0.85, v0 + 0.20))
+        _add_wood_box(bm, uv_layer, (x1 - slat_t * 0.5, sy, cz), (slat_t, slat_h, d - slat_t * 2), (0.0, v0, 0.85, v0 + 0.20))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.side-crate")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.side-crate", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def build_chairs(mat: bpy.types.Material) -> bpy.types.Object:
+    """Build 4 vintage wooden tavern poker chairs at SEATS (merged 1 draw call: table.chairs)."""
+    # Exact seat centers and facing vectors from src/scenes/table/layout.ts
+    seat_specs = [
+        ((0.0, 0.898), (0.0, -1.0)),   # You
+        ((0.0, -0.859), (0.0, 1.0)),   # Sal
+        ((-0.859, 0.0), (1.0, 0.0)),   # Vince
+        ((0.857, 0.0), (-1.0, 0.0)),   # Donnie
+    ]
+    seat_y = 0.460
+    seat_w = 0.43
+    seat_d = 0.42
+    seat_t = 0.032
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    for (sx, sz), (fx, fz) in seat_specs:
+        # Local +Z points toward backrest (away from table = -facing)
+        yaw = math.atan2(-fx, -fz)
+        cyaw, syaw = math.cos(yaw), math.sin(yaw)
+
+        def add_part(lx: float, ly: float, lz: float, pw: float, ph: float, pd: float, uv=(0.0, 0.0, 0.6, 0.6)) -> None:
+            wx = sx + lx * cyaw + lz * syaw
+            wz = sz - lx * syaw + lz * cyaw
+            _add_wood_box(bm, uv_layer, (wx, ly, wz), (pw, ph, pd), uv, yaw_rad=yaw)
+
+        # Seat pan (top at seat_y = 0.460)
+        add_part(0.0, seat_y - seat_t * 0.5, 0.0, seat_w, seat_t, seat_d, (0.0, 0.0, 1.0, 1.0))
+
+        # 4 legs (y = 0 .. seat_y - seat_t)
+        leg_h = seat_y - seat_t
+        leg_s = 0.036
+        for lx in (-0.175, 0.175):
+            for lz in (-0.170, 0.170):
+                add_part(lx, leg_h * 0.5, lz, leg_s, leg_h, leg_s, (0.0, 0.0, 0.25, 0.85))
+
+        # H-stretchers between legs
+        add_part(-0.175, 0.145, 0.0, 0.022, 0.024, 0.34, (0.0, 0.2, 0.6, 0.35))
+        add_part( 0.175, 0.145, 0.0, 0.022, 0.024, 0.34, (0.0, 0.4, 0.6, 0.55))
+        add_part(0.0, 0.145, 0.0, 0.35, 0.024, 0.022, (0.0, 0.6, 0.6, 0.75))
+
+        # Rear backrest stiles (rising from seat to y = 0.885 at rear edge lz = +0.185)
+        stile_h = 0.435
+        for lx in (-0.175, 0.175):
+            add_part(lx, seat_y + stile_h * 0.5 - 0.01, 0.185, 0.036, stile_h, 0.032, (0.0, 0.0, 0.25, 0.9))
+
+        # Top crest rail & middle horizontal slat
+        add_part(0.0, 0.865, 0.185, 0.39, 0.062, 0.026, (0.0, 0.1, 0.9, 0.35))
+        add_part(0.0, 0.675, 0.185, 0.35, 0.044, 0.022, (0.0, 0.4, 0.9, 0.60))
+        # Vertical center splat
+        add_part(0.0, 0.710, 0.185, 0.085, 0.32, 0.018, (0.2, 0.0, 0.5, 0.8))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("table.chairs")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new("table.chairs", mesh)
+    obj.data.materials.append(mat)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
 def measure_scene(out_path: Path) -> dict:
     """Measure exact triangle counts, vertex counts, draw calls, bounding box in Three.js Y-up, and size."""
     total_tris = 0
@@ -695,14 +924,18 @@ def main() -> None:
         rail_tex = textures.generate_rail_textures(int(t_res["railW"]), int(t_res["railH"]), layout)
         tape_tex = textures.generate_tape_textures(int(t_res["tape"]), layout)
         wood_tex = textures.generate_wood_textures(int(t_res["wood"]), layout)
+        sidetable_tex = textures.generate_sidetable_wood_textures(int(t_res["wood"]), layout)
+        crate_tex = textures.generate_crate_wood_textures(int(t_res["wood"]), layout)
         line_tex = textures.generate_line_textures(int(t_res["line"]), layout)
 
         # Build Principled BSDF materials matching repo L3 PBR conventions
-        m_felt = make_pbr_material("table.felt.mat", felt_tex, tmpdir, metallic=0.0, specular_ior=0.25, normal_strength=0.9)
+        m_felt = make_pbr_material("table.felt.mat", felt_tex, tmpdir, metallic=0.0, specular_ior=0.25, normal_strength=0.95)
         m_rail = make_pbr_material("table.rail.mat", rail_tex, tmpdir, metallic=0.0, specular_ior=0.45, normal_strength=1.0)
         m_tape = make_pbr_material("table.rail.tape.mat", tape_tex, tmpdir, metallic=0.14, specular_ior=0.55, normal_strength=0.9)
         m_wood = make_pbr_material("table.table.mat", wood_tex, tmpdir, metallic=0.0, specular_ior=0.40, normal_strength=0.85)
-        m_line = make_pbr_material("table.the-line.mat", line_tex, tmpdir, metallic=0.0, specular_ior=0.20, normal_strength=0.7)
+        m_sidetable = make_pbr_material("table.side-table.mat", sidetable_tex, tmpdir, metallic=0.0, specular_ior=0.38, normal_strength=0.9)
+        m_crate = make_pbr_material("table.side-crate.mat", crate_tex, tmpdir, metallic=0.0, specular_ior=0.25, normal_strength=0.95)
+        m_line = make_pbr_material("table.the-line.mat", line_tex, tmpdir, metallic=0.0, specular_ior=0.20, normal_strength=0.8)
 
         # Build geometry parts
         build_felt(layout, scfg, m_felt)
@@ -710,6 +943,9 @@ def main() -> None:
         build_tape_patches(layout, scfg, m_tape)
         build_betting_line(layout, scfg, m_line)
         build_wood_structure(layout, scfg, m_wood)
+        build_side_table(m_sidetable)
+        build_side_crate(m_crate)
+        build_chairs(m_wood)
 
         out_path = Path(args.out).resolve()
         out_path.parent.mkdir(parents=True, exist_ok=True)

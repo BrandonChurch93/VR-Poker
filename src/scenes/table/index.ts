@@ -254,7 +254,7 @@ export const system: System = {
 
   async build(stage: Stage, ctx: Ctx) {
     const { buildTable } = await import("./draw");
-    buildTable(stage, ctx);
+    await buildTable(stage, ctx);
   },
   draw(world: Readonly<World>, frame: FrameInfo) {
     drawer?.(world, frame);

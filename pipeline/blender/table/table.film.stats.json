@@ -1,24 +1,24 @@
 {
   "file": "/home/user/workspace/repo/public/models/table/table.film.glb",
-  "sizeBytes": 3179628,
-  "sizeMb": 3.032,
-  "totalTriangles": 18488,
-  "totalVertices": 9985,
-  "totalDrawCalls": 5,
+  "sizeBytes": 4583780,
+  "sizeMb": 4.371,
+  "totalTriangles": 21716,
+  "totalVertices": 13637,
+  "totalDrawCalls": 8,
   "boundsYUp": {
     "min": [
-      -0.59929,
+      -1.069,
       0.0,
-      -0.5995
+      -1.069
     ],
     "max": [
-      0.6,
-      0.7528,
-      0.59982
+      1.067,
+      0.896,
+      1.108
     ],
-    "diameterXM": 1.19929,
-    "heightYM": 0.7528,
-    "diameterZM": 1.19932
+    "diameterXM": 2.136,
+    "heightYM": 0.896,
+    "diameterZM": 2.177
   },
   "parts": [
     {
@@ -77,19 +77,19 @@
     },
     {
       "name": "table.the-line",
-      "triangles": 576,
-      "vertices": 540,
+      "triangles": 2688,
+      "vertices": 1960,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [
-          -0.164,
-          0.74015,
-          -0.164
+          -0.16176,
+          0.7399,
+          -0.16176
         ],
         "max": [
-          0.164,
-          0.74105,
-          0.164
+          0.16176,
+          0.7415,
+          0.16176
         ]
       }
     },
@@ -108,6 +108,60 @@
           0.593,
           0.732,
           0.593
+        ]
+      }
+    },
+    {
+      "name": "table.side-table",
+      "triangles": 192,
+      "vertices": 384,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          0.469,
+          0.0,
+          0.584
+        ],
+        "max": [
+          0.925,
+          0.74,
+          1.029
+        ]
+      }
+    },
+    {
+      "name": "table.side-crate",
+      "triangles": 300,
+      "vertices": 600,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.966,
+          0.0,
+          0.617
+        ],
+        "max": [
+          -0.432,
+          0.46,
+          1.014
+        ]
+      }
+    },
+    {
+      "name": "table.chairs",
+      "triangles": 624,
+      "vertices": 1248,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -1.069,
+          0.0,
+          -1.069
+        ],
+        "max": [
+          1.067,
+          0.896,
+          1.108
         ]
       }
     }

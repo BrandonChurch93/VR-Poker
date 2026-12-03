@@ -461,52 +461,56 @@ def generate_roll_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
-    """Crystal-clear heavy-bottomed rocks tumbler using KHR_materials_transmission (V1/V2/V3, kit/04 item 9)."""
+    """Crystal-clear heavy-bottomed rocks tumbler using single-pass alpha blending (M145 pt 4, V1).
+
+    Wall alpha ~0.09 keeps wall over darker background <= 20 L lighter and keeps background edge
+    clearly traceable at 2x; thick base (v < 0.20) & lip rim (v > 0.93) carry higher alpha (0.26..0.34)
+    to catch crisp overhead lamp highlights without any extra transmission pass.
+    """
     uu, vv = _grid(size)
     ripple = fbm(size, size, 8, 3, 2301) - 0.5
 
-    # Crystal-clear glass tint (near-white so transmission stays clean and catches sharp lamp glints)
-    col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.97 + ripple * 0.012
-    col[:, :, 1] = 0.985 + ripple * 0.012
-    col[:, :, 2] = 0.98 + ripple * 0.012
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
+    rgba[:, :, 0] = 0.88 + ripple * 0.015
+    rgba[:, :, 1] = 0.91 + ripple * 0.015
+    rgba[:, :, 2] = 0.90 + ripple * 0.015
 
-    # High transmission on walls (0.97), slightly lower on thick heavy base & lip rim for crisp refraction
-    trans = np.full((size, size), 0.97, dtype=np.float32)
-    trans = np.where(vv < 0.18, 0.90, trans)
-    trans = np.where(vv > 0.94, 0.92, trans)
+    # Clear thin walls (0.055 so 4 stacked wall passes stay <= ~18 L over dark bg), crisp lip rim (0.22), thick base (0.30)
+    alpha = np.full((size, size), 0.055, dtype=np.float32)
+    alpha = np.where(vv < 0.20, 0.30, alpha)
+    alpha = np.where((vv >= 0.16) & (vv < 0.22), 0.20, alpha)
+    alpha = np.where(vv > 0.93, 0.22, alpha)
+    rgba[:, :, 3] = np.clip(alpha + ripple * 0.008, 0.04, 0.38)
 
-    rough = np.clip(0.015 + np.abs(ripple) * 0.015, 0.010, 0.035).astype(np.float32)
+    rough = np.clip(0.05 + np.abs(ripple) * 0.02, 0.04, 0.09).astype(np.float32)
     h = ripple * 0.04
 
     return {
-        "albedo": np.clip(col, 0.0, 1.0),
+        "albedo": np.clip(rgba, 0.0, 1.0),
         "roughness": rough,
-        "transmission": trans,
         "normal": height_to_normal(h, strength=0.35),
     }
 
 
 def generate_liquid_textures(size: int) -> dict[str, np.ndarray]:
-    """Deep translucent amber bourbon whiskey using KHR_materials_transmission (V1 #6e2505 / #733107)."""
+    """Rich translucent amber bourbon whiskey (zero emissive, alpha-blended, calibrated to V1 Lab)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 8, 3, 2401) - 0.5
 
-    col = np.zeros((size, size, 3), dtype=np.float32)
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
     grad = np.clip(vv, 0.0, 1.0)
-    # V1 deep translucent amber (#6e2505 = [0.431, 0.145, 0.020] to #733107 = [0.451, 0.192, 0.027])
-    col[:, :, 0] = 0.42 + grad * 0.06 + n * 0.02
-    col[:, :, 1] = 0.14 + grad * 0.06 + n * 0.015
-    col[:, :, 2] = 0.018 + grad * 0.014 + n * 0.005
+    # Deep rich amber bourbon calibrated to V1 near glass (L 27.0 a 22.7 b 32.2) & far glass (25.7, 30.1, 34.7)
+    rgba[:, :, 0] = 0.24 + grad * 0.055 + n * 0.012
+    rgba[:, :, 1] = 0.112 + grad * 0.042 + n * 0.008
+    rgba[:, :, 2] = 0.015 + grad * 0.010 + n * 0.004
+    # Translucent amber (0.90 at base, 0.82 near meniscus) — dark as glass when lamp is out (zero emissive!)
+    rgba[:, :, 3] = np.clip(0.90 - grad * 0.08 + n * 0.02, 0.78, 0.94)
 
-    # Genuine KHR_materials_transmission for translucent bourbon glow (deeper at base, clearer at meniscus)
-    trans = np.clip(0.68 + grad * 0.10 + n * 0.03, 0.62, 0.82).astype(np.float32)
-    rough = np.clip(0.025 + np.abs(n) * 0.02, 0.015, 0.05).astype(np.float32)
+    rough = np.clip(0.05 + np.abs(n) * 0.02, 0.04, 0.08).astype(np.float32)
     return {
-        "albedo": np.clip(col, 0.0, 1.0),
+        "albedo": np.clip(rgba, 0.0, 1.0),
         "roughness": rough,
-        "transmission": trans,
-        "normal": height_to_normal(n * 0.06, strength=0.35),
+        "normal": height_to_normal(n * 0.06, strength=0.30),
     }
 
 
@@ -589,50 +593,55 @@ def generate_whiskey_bottle_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_ashtray_textures(size: int) -> dict[str, np.ndarray]:
-    """Clear heavy glass ashtray (v < 0.56, KHR_materials_transmission), matte ash bed (0.56..0.82), cigarette butts (v >= 0.82) (V1/V3)."""
+    """Clear heavy pressed glass ashtray (v < 0.56, alpha-blended, NO transmission), light matte grey ash (0.56..0.82),
+    and cylindrical cigarette butts with tan cork filters, white paper & ash tips (v >= 0.82) (M145 pt 4, M146 pt 9, V1/V3)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 4, 2601) - 0.5
     ash_n = fbm(size, size, 28, 4, 2602)
 
-    col = np.zeros((size, size, 3), dtype=np.float32)
-    trans = np.zeros((size, size), dtype=np.float32)
+    rgba = np.zeros((size, size, 4), dtype=np.float32)
+    rgba[:, :, 3] = 1.0
     rough = np.full((size, size), 0.06, dtype=np.float32)
     h = np.zeros((size, size), dtype=np.float32)
 
-    # Clear heavy pressed glass rim, walls, and bottom (v < 0.56)
+    # Clear heavy pressed glass rim, walls, and bottom (v < 0.56): single-pass alpha blending
     glass = vv < 0.56
-    col[glass, 0] = 0.96 + n[glass] * 0.012
-    col[glass, 1] = 0.975 + n[glass] * 0.012
-    col[glass, 2] = 0.98 + n[glass] * 0.012
-    trans[glass] = 0.96
-    rough[glass] = 0.018 + np.abs(n[glass]) * 0.012
+    rgba[glass, 0] = 0.86 + n[glass] * 0.015
+    rgba[glass, 1] = 0.89 + n[glass] * 0.015
+    rgba[glass, 2] = 0.88 + n[glass] * 0.015
+    g_alpha = np.full((size, size), 0.12, dtype=np.float32)
+    g_alpha = np.where(vv < 0.12, 0.30, g_alpha)
+    g_alpha = np.where((vv >= 0.34) & (vv <= 0.50), 0.26, g_alpha)
+    rgba[glass, 3] = g_alpha[glass]
+    rough[glass] = 0.05 + np.abs(n[glass]) * 0.02
     h[glass] = n[glass] * 0.04
 
-    # Matte grey-charcoal ash bed (0.56 <= v < 0.82, opaque)
+    # Matte light-medium grey ash bed (0.56 <= v < 0.82, opaque — NOT dark brown/wet!)
     ash = (vv >= 0.56) & (vv < 0.82)
-    col[ash, 0] = 0.28 + ash_n[ash] * 0.26
-    col[ash, 1] = 0.28 + ash_n[ash] * 0.25
-    col[ash, 2] = 0.29 + ash_n[ash] * 0.25
-    trans[ash] = 0.0
-    rough[ash] = 0.94
-    h[ash] = ash_n[ash] * 0.65
+    rgba[ash, 0] = 0.56 + ash_n[ash] * 0.24
+    rgba[ash, 1] = 0.55 + ash_n[ash] * 0.23
+    rgba[ash, 2] = 0.53 + ash_n[ash] * 0.22
+    rgba[ash, 3] = 1.0
+    rough[ash] = 0.96
+    h[ash] = ash_n[ash] * 0.72
 
-    # Cigarette butts (v >= 0.82, opaque): u < 0.35 filter tan, 0.35..0.82 paper white, >= 0.82 charred tip
+    # Cigarette butts (v >= 0.82, opaque): v-mapped along length of cylindrical butt:
+    # 0.82..0.88 tan cork filter, 0.88..0.965 white paper, 0.965..1.00 grey-charred ash tip
     butt = vv >= 0.82
-    flt = butt & (uu < 0.35)
-    pap = butt & (uu >= 0.35) & (uu < 0.82)
-    chr_ = butt & (uu >= 0.82)
-    col[flt] = np.array([0.74, 0.49, 0.26], dtype=np.float32) + n[flt, None] * 0.05
-    col[pap] = np.array([0.87, 0.84, 0.78], dtype=np.float32) + n[pap, None] * 0.04
-    col[chr_] = np.array([0.16, 0.14, 0.14], dtype=np.float32) + n[chr_, None] * 0.04
-    trans[butt] = 0.0
+    bv = np.clip((vv - 0.82) / 0.18, 0.0, 1.0)
+    flt = butt & (bv < 0.34)
+    pap = butt & (bv >= 0.34) & (bv < 0.82)
+    chr_ = butt & (bv >= 0.82)
+    rgba[flt, :3] = np.array([0.78, 0.54, 0.28], dtype=np.float32) + n[flt, None] * 0.05
+    rgba[pap, :3] = np.array([0.88, 0.86, 0.81], dtype=np.float32) + n[pap, None] * 0.03
+    rgba[chr_, :3] = np.array([0.28, 0.27, 0.26], dtype=np.float32) + ash_n[chr_, None] * 0.14
+    rgba[butt, 3] = 1.0
     rough[butt] = 0.90
     h[butt] = n[butt] * 0.25
 
     return {
-        "albedo": np.clip(col, 0.0, 1.0),
+        "albedo": np.clip(rgba, 0.0, 1.0),
         "roughness": np.clip(rough, 0.04, 0.98),
-        "transmission": trans,
         "normal": height_to_normal(h, strength=1.8),
     }
 
@@ -735,96 +744,93 @@ def generate_dice_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_car_keys_textures(size: int) -> dict[str, np.ndarray]:
-    """Silver steel keyring & key blades (u < 0.50) + black plastic key heads & black plastic car fob (u >= 0.50) (V1/V3)."""
+    """1980s plain stamped metal keys on metal ring (M145 pt 2a, S5: NO plastic heads, NO fob).
+
+    u < 0.50: brushed nickel/steel (ring + steel keys); u >= 0.50: aged dull brass (brass key).
+    """
     uu, vv = _grid(size)
     n = fbm(size, size, 14, 4, 2901) - 0.5
+    brush = fbm(size, size, 4, 3, 2902) - 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    rough = np.full((size, size), 0.36, dtype=np.float32)
-    metal = np.zeros((size, size), dtype=np.float32)
-    h = n * 0.16
+    rough = np.full((size, size), 0.30, dtype=np.float32)
+    metal = np.full((size, size), 0.88, dtype=np.float32)
+    h = brush * 0.14 + n * 0.12
 
-    silver = uu < 0.50
-    plastic = ~silver
+    nickel = uu < 0.50
+    brass = ~nickel
 
-    col[silver] = np.array([0.75, 0.77, 0.79], dtype=np.float32) + n[silver, None] * 0.06
-    rough[silver] = 0.24
-    metal[silver] = 0.88
+    col[nickel] = np.array([0.68, 0.70, 0.72], dtype=np.float32) + brush[nickel, None] * 0.05 + n[nickel, None] * 0.04
+    rough[nickel] = np.clip(0.28 + n[nickel] * 0.08, 0.18, 0.42)
+    metal[nickel] = 0.90
 
-    # Matte-satin molded black plastic for key heads and car fob
-    col[plastic] = np.array([0.10, 0.10, 0.11], dtype=np.float32) + n[plastic, None] * 0.02
-    rough[plastic] = 0.46
-    metal[plastic] = 0.0
-
-    # Subtle recessed dark-grey buttons on the fob (u in [0.76, 0.96])
-    fob = uu >= 0.74
-    fu = np.clip((uu - 0.74) / 0.26, 0.0, 1.0)
-    for bv in (0.34, 0.56, 0.74):
-        bd = np.sqrt(((fu - 0.50) / 0.22) ** 2 + ((vv - bv) / 0.065) ** 2)
-        btn = fob & (bd < 1.0)
-        col[btn] = np.array([0.16, 0.16, 0.18], dtype=np.float32)
-        h[btn] += 0.25
+    col[brass] = np.array([0.66, 0.54, 0.30], dtype=np.float32) + brush[brass, None] * 0.05 + n[brass, None] * 0.04
+    rough[brass] = np.clip(0.32 + n[brass] * 0.08, 0.22, 0.46)
+    metal[brass] = 0.86
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
         "metallic": metal,
-        "normal": height_to_normal(h, strength=1.8),
+        "normal": height_to_normal(h, strength=1.6),
     }
 
 
 def generate_peanut_bowl_textures(size: int) -> dict[str, np.ndarray]:
-    """Glazed stoneware bar bowl (v < 0.55) + roasted peanut mound inside (v >= 0.55)."""
+    """Smooth curved dark stoneware bowl (v < 0.55) + cross-hatched netted peanut shells (v >= 0.55) (V2/H4)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 4, 3001) - 0.5
     speck = fbm(size, size, 36, 3, 3002)
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    rough = np.full((size, size), 0.42, dtype=np.float32)
-    h = n * 0.18
+    rough = np.full((size, size), 0.34, dtype=np.float32)
+    h = n * 0.08
 
+    # Smooth curved dark ceramic stoneware bowl (matching V2 bowl)
     bowl = vv < 0.55
-    col[bowl, 0] = 0.80 + n[bowl] * 0.05
-    col[bowl, 1] = 0.73 + n[bowl] * 0.05
-    col[bowl, 2] = 0.58 + n[bowl] * 0.04
-    # Brown rim glaze stripe near v = 0.48
-    rim = bowl & (vv > 0.45)
-    col[rim] *= np.array([0.76, 0.65, 0.54], dtype=np.float32)
-    # Stoneware speckles
-    sp = bowl & (speck > 0.76)
-    col[sp] *= 0.65
-    rough[bowl] = 0.36
+    col[bowl, 0] = 0.30 + n[bowl] * 0.03
+    col[bowl, 1] = 0.24 + n[bowl] * 0.025
+    col[bowl, 2] = 0.20 + n[bowl] * 0.02
+    rim = bowl & (vv > 0.44)
+    col[rim] *= np.array([1.12, 1.06, 0.98], dtype=np.float32)
+    sp = bowl & (speck > 0.78)
+    col[sp] *= 0.82
+    rough[bowl] = 0.32
 
-    # Peanut mound (v >= 0.55)
+    # Netted cross-hatched peanut shells (v >= 0.55, matching H4 peanut dimple texture!)
     nuts = ~bowl
-    criss = (np.sin(uu * 42.0 * np.pi) * np.sin(vv * 42.0 * np.pi)) * 0.5 + 0.5
-    col[nuts, 0] = 0.64 + criss[nuts] * 0.16 + n[nuts] * 0.08
-    col[nuts, 1] = 0.48 + criss[nuts] * 0.12 + n[nuts] * 0.07
-    col[nuts, 2] = 0.27 + criss[nuts] * 0.08 + n[nuts] * 0.05
-    rough[nuts] = 0.88
-    h[nuts] = criss[nuts] * 0.60 + n[nuts] * 0.25
+    long_ribs = 0.5 + 0.5 * np.cos(uu * 14.0 * 2.0 * np.pi)
+    cross_ribs = 0.5 + 0.5 * np.cos((vv * 24.0 + 0.35 * np.sin(uu * 7.0 * 2.0 * np.pi)) * 2.0 * np.pi)
+    net = np.maximum(long_ribs ** 1.4, cross_ribs ** 1.6)
+    col[nuts, 0] = 0.48 + net[nuts] * 0.34 + n[nuts] * 0.06
+    col[nuts, 1] = 0.35 + net[nuts] * 0.32 + n[nuts] * 0.05
+    col[nuts, 2] = 0.20 + net[nuts] * 0.26 + n[nuts] * 0.04
+    rough[nuts] = 0.90
+    h[nuts] = net[nuts] * 0.72 + n[nuts] * 0.16
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=2.6),
+        "normal": height_to_normal(h, strength=3.0),
     }
 
 
 def generate_peanut_textures(size: int) -> dict[str, np.ndarray]:
-    """Roasted peanut shell with woven crisscross bump."""
+    """Roasted peanut shell with deep cross-hatched netted dimples (H4)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 3, 3101) - 0.5
-    mesh = (np.sin(uu * 24.0 * np.pi) * np.sin(vv * 18.0 * np.pi)) * 0.5 + 0.5
+    long_ribs = 0.5 + 0.5 * np.cos(uu * 14.0 * 2.0 * np.pi)
+    cross_ribs = 0.5 + 0.5 * np.cos((vv * 16.0 + 0.35 * np.sin(uu * 7.0 * 2.0 * np.pi)) * 2.0 * np.pi)
+    net = np.maximum(long_ribs ** 1.4, cross_ribs ** 1.6)
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.70 + mesh * 0.12 + n * 0.06
-    col[:, :, 1] = 0.53 + mesh * 0.10 + n * 0.05
-    col[:, :, 2] = 0.31 + mesh * 0.06 + n * 0.04
+    col[:, :, 0] = 0.48 + net * 0.34 + n * 0.05
+    col[:, :, 1] = 0.35 + net * 0.32 + n * 0.04
+    col[:, :, 2] = 0.20 + net * 0.26 + n * 0.03
     return {
         "albedo": np.clip(col, 0.0, 1.0),
-        "roughness": np.clip(0.88 + n * 0.08, 0.75, 0.96).astype(np.float32),
-        "normal": height_to_normal(mesh * 0.65 + n * 0.2, strength=2.8),
+        "roughness": np.clip(0.90 + n * 0.06, 0.78, 0.96).astype(np.float32),
+        "normal": height_to_normal(net * 0.75 + n * 0.15, strength=3.2),
     }
 
 
@@ -901,27 +907,27 @@ def generate_cigar_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_steel_tool_textures(size: int, seed: int, dark: bool = False) -> dict[str, np.ndarray]:
-    """Brushed steel for cigar cutter (silver steel) or bottle opener (dark gunmetal steel)."""
+    """Matte cast/brushed steel for cigar cutter (brushed steel) or bottle opener (dark cast steel, NOT mirror bright)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 14, 4, seed) - 0.5
     brush = fbm(size, size, 4, 3, seed + 1) - 0.5
     col = np.zeros((size, size, 3), dtype=np.float32)
     if dark:
-        # Dark forged/blued steel for V3 bottle opener
-        col[:, :, 0] = 0.26 + brush * 0.05 + n * 0.04
-        col[:, :, 1] = 0.27 + brush * 0.05 + n * 0.04
-        col[:, :, 2] = 0.30 + brush * 0.05 + n * 0.04
-        rough = np.clip(0.36 + n * 0.10, 0.22, 0.54).astype(np.float32)
+        # Dark matte cast steel for V3 bottle opener (M146 pt 9: dark cast steel, not mirror bright)
+        col[:, :, 0] = 0.22 + brush * 0.04 + n * 0.035
+        col[:, :, 1] = 0.23 + brush * 0.04 + n * 0.035
+        col[:, :, 2] = 0.25 + brush * 0.04 + n * 0.035
+        rough = np.clip(0.48 + n * 0.12, 0.36, 0.64).astype(np.float32)
     else:
-        # Brushed stainless steel for V2 cigar cutter
-        col[:, :, 0] = 0.62 + brush * 0.07 + n * 0.05
-        col[:, :, 1] = 0.64 + brush * 0.07 + n * 0.05
-        col[:, :, 2] = 0.68 + brush * 0.07 + n * 0.05
-        rough = np.clip(0.26 + n * 0.10, 0.15, 0.44).astype(np.float32)
+        # Brushed matte steel for V2 cigar cutter
+        col[:, :, 0] = 0.52 + brush * 0.06 + n * 0.04
+        col[:, :, 1] = 0.54 + brush * 0.06 + n * 0.04
+        col[:, :, 2] = 0.57 + brush * 0.06 + n * 0.04
+        rough = np.clip(0.36 + n * 0.10, 0.26, 0.50).astype(np.float32)
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(brush * 0.22 + n * 0.15, strength=1.8),
+        "normal": height_to_normal(brush * 0.24 + n * 0.18, strength=2.0),
     }
 
 

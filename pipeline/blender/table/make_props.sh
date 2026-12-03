@@ -23,11 +23,17 @@ fi
 
 mkdir -p "$OUT_DIR"
 
+PRINT_SCRIPT="$ROOT/pipeline/blender/table/make_print_textures.py"
+PRINT_TMP="${TMPDIR:-/tmp}/vr_poker_print_tex"
+
 for SET in "${SETS[@]}"; do
+  echo "==> Generating print textures (${SET})"
+  python3 "$PRINT_SCRIPT" --out "$PRINT_TMP" --set "$SET"
   echo "==> Building table_props.${SET}.glb"
   "$BLENDER" -b --factory-startup --python "$SCRIPT" -- \
     --set "$SET" \
     --layout "$LAYOUT" \
+    --print-tex "$PRINT_TMP" \
     --out "$OUT_DIR/table_props.${SET}.glb" \
     --stats "$STATS_DIR/table_props.${SET}.stats.json"
 done
