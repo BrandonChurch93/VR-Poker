@@ -9,6 +9,8 @@ import { SYSTEM_ORDER, stillInputs, type InputSource, type SpokenLine } from "..
 import {
   MEN_NAMES,
   SHOP_ITEMS,
+  getShopItem,
+  priceInStacks,
   secondsToTicks,
   type ItemUseAction,
   type ShopItemId,
@@ -16,13 +18,25 @@ import {
 
 vi.setConfig({ testTimeout: 120_000 });
 
-const startWiredNight = (seed = 1987, autoplay = true) => {
+const startWiredNight = (seed = 1987, autoplay = true, startRolls?: number) => {
+  const testConfig =
+    startRolls !== undefined
+      ? {
+          ...config,
+          game: {
+            ...config.game,
+            startRolls,
+            startStacks: 0,
+            startMoney: startRolls * config.game.rollValue,
+          },
+        }
+      : config;
   const set = makeSystems();
   const engine = createEngine({
     seed,
     mode: "capture",
     preset: "night.first",
-    config,
+    config: testConfig,
     systems: set.systems,
     autoplay,
   });
@@ -58,7 +72,7 @@ describe("Phase 6 live System + Talk wiring", () => {
     expect(SYSTEM_ORDER.indexOf("shop")).toBeLessThan(SYSTEM_ORDER.indexOf("talk"));
     expect(SYSTEM_ORDER[SYSTEM_ORDER.length - 1]).toBe("ui");
 
-    const { set, engine } = startWiredNight(1987, true);
+    const { set, engine } = startWiredNight(1987, true, 20);
     const shop = set.shop.engine();
 
     // Advance into active hand 1 (before_draw).
@@ -68,10 +82,6 @@ describe("Phase 6 live System + Talk wiring", () => {
       15_000,
     );
     expect(reachedPlay).toBe(true);
-
-    // Give the player enough non-pot stacks to purchase all 18 items in one night.
-    shop.wallet.looseStacks = 100;
-    shop.wallet.rolls = 10;
 
     // Pick up the house card via scripted press -> buy.card flows into Talk.
     const pickTick = engine.world.tick;
@@ -301,13 +311,11 @@ describe("Phase 6 live System + Talk wiring", () => {
   });
 
   it("runs the kit/13-SHOP.md §7 gauntlet and measures Addendum 001 §9 event-to-line waits", () => {
-    const { set, engine } = startWiredNight(1987, true);
+    const { set, engine } = startWiredNight(1987, true, 20);
     const shop = set.shop.engine();
 
     // Advance to active play (before_draw of hand 1).
     stepUntil(engine, () => engine.world.game.view?.stage === "before_draw", 15_000);
-    shop.wallet.looseStacks = 120;
-    shop.wallet.rolls = 10;
 
     interface WaitTracker {
       readonly event: string;
@@ -496,5 +504,111 @@ describe("Phase 6 live System + Talk wiring", () => {
         2,
       ),
     );
+  });
+
+  it("routes purchases and Sal fines through game.ts:1112 spend, updates men temper via men scenes (CONTRACT.md:18), and emits music.tape", () => {
+    const { set, engine } = startWiredNight(1987, true);
+    const shop = set.shop.engine();
+
+    // Advance into active play (before_draw).
+    const reached = stepUntil(
+      engine,
+      () => engine.world.game.view?.stage === "before_draw",
+      15_000,
+    );
+    expect(reached).toBe(true);
+
+    const viewBefore = engine.world.game.view!;
+    const playerDollarsBefore =
+      viewBefore.player.looseStacks * config.game.stackValue +
+      viewBefore.player.rolls * config.game.rollValue;
+
+    // 1. Buy a $40 boombox -> real game pile decreases by $40 via game.ts:1112 and money_spent fires with stacks: 4.
+    let spentEvent: { stacks: number; to: string; what: string } | null = null;
+    const buyTick = engine.world.tick;
+    engine.setSource(pressOnceSource(buyTick, ["shop.buy:boombox"]));
+    const delivered = stepUntil(
+      engine,
+      () => engine.world.shop.bought.some((b) => b.item === "boombox"),
+      600,
+      () => {
+        for (const h of engine.world.game.happenings) {
+          if (h.kind === "money_spent" && h.what === "boombox") {
+            spentEvent = { stacks: h.stacks, to: h.to, what: h.what };
+          }
+        }
+      },
+    );
+    engine.setSource(stillSource(config));
+    const boomboxPrice = getShopItem("boombox").price;
+    const boomboxStacks = priceInStacks("boombox");
+    expect(delivered).toBe(true);
+    expect(spentEvent).toEqual({ stacks: boomboxStacks, to: "house", what: "boombox" });
+
+    const viewAfterBuy = engine.world.game.view!;
+    const playerDollarsAfterBuy =
+      viewAfterBuy.player.looseStacks * config.game.stackValue +
+      viewAfterBuy.player.rolls * config.game.rollValue;
+    expect(playerDollarsAfterBuy).toBeLessThanOrEqual(playerDollarsBefore - boomboxPrice);
+
+    // 2. Contract check (CONTRACT.md:18): escalating Sal to step 3 writes world.shop.temper.Sal,
+    //    Sal's scene propagates it to world.men.Sal.temper on the next tick, AND Sal's fine routes to "Sal".
+    const salStacksBefore = viewAfterBuy.seats.Sal.stacks;
+    const gap = secondsToTicks(config.talk.betweenCausesSeconds) + 2;
+    shop.handOnMan({ kind: "fist", man: "Sal" }); // 0 -> 2
+    engine.step(gap);
+    expect(engine.world.shop.temper.Sal).toBe(2);
+    expect(engine.world.men.Sal.temper).toBe(2);
+
+    shop.handOnMan({ kind: "slap", man: "Sal" }); // 2 -> 3 -> fine 1 stack to Sal
+    engine.step(3);
+    expect(engine.world.shop.temper.Sal).toBe(3);
+    expect(engine.world.men.Sal.temper).toBe(3);
+    expect(engine.world.game.view!.seats.Sal.stacks).toBe(salStacksBefore + config.shop.fineStacks);
+
+    // 3. Boombox play emits tape.donnie (kind: "music") into world.sound.events; eject stops it.
+    shop.useItem({ item: "boombox", kind: "play" });
+    engine.step(1);
+    expect(engine.world.shop.boomboxPlaying).toBe(true);
+    expect(
+      engine.world.sound.events.some(
+        (e) => e.id === config.music.tape.id && e.kind === "music" && e.action === "play",
+      ),
+    ).toBe(true);
+
+    shop.useItem({ item: "boombox", kind: "eject" });
+    engine.step(1);
+    expect(engine.world.shop.boomboxPlaying).toBe(false);
+    expect(
+      engine.world.sound.events.some(
+        (e) => e.id === config.music.tape.id && e.kind === "music" && e.action === "stop",
+      ),
+    ).toBe(true);
+
+    // 4. Spending the rest of the player's real table pile triggers game.ts:1112's own running-out rule (keys_offered / player_all_in).
+    let sawAllInOrKeys = false;
+    while (shop.availableDollars >= 10) {
+      const priceItem: ShopItemId = shop.availableDollars >= boomboxPrice ? "boombox" : "beer";
+      const beforeBought = engine.world.shop.bought.length;
+      const t = engine.world.tick;
+      engine.setSource(pressOnceSource(t, [`shop.buy:${priceItem}`]));
+      stepUntil(
+        engine,
+        () => engine.world.shop.bought.length > beforeBought || sawAllInOrKeys,
+        600,
+        () => {
+          if (
+            engine.world.game.happenings.some(
+              (h) => h.kind === "keys_offered" || h.kind === "player_all_in",
+            )
+          ) {
+            sawAllInOrKeys = true;
+          }
+        },
+      );
+      engine.setSource(stillSource(config));
+      if (sawAllInOrKeys) break;
+    }
+    expect(sawAllInOrKeys).toBe(true);
   });
 });

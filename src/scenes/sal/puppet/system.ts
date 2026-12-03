@@ -290,6 +290,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
     for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
+    // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
+    if (world.shop.temper) s.temper = world.shop.temper[me];
     if (T % k !== 0) return;
 
     // ---- a puppet step ----

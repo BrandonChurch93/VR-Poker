@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { World } from "../core/world";
+import type { ShopSpend, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import {
@@ -96,6 +96,8 @@ export class ShopEngine {
   readonly temper: TemperState;
   readonly raisedEvents: RaisedShopEvent[] = [];
   readonly sounds: ShopSoundHook[] = [];
+  /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
+  readonly pendingSpends: ShopSpend[] = [];
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
@@ -193,8 +195,9 @@ export class ShopEngine {
     readonly returned: readonly DisplacedProtectedItem[];
   } {
     this.tick += 1;
-    const serve = stepServeQueue(this.buying, this.tick, gate, this.config);
+    const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet);
     for (const s of serve.sounds) this.sounds.push(s);
+    for (const sp of serve.spends) this.pendingSpends.push(sp);
     for (const eventName of serve.events) {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
       this.recordShopEvent(eventName);
@@ -238,15 +241,23 @@ export class ShopEngine {
 
   handOnMan(action: HandOnManAction): ShopActionOutcome {
     const effect = applyHandOnManAction(this.recovery, action, this.tick, this.config);
-    for (const s of effect.sounds) this.sounds.push(s);
     const resolutions = this.resolveEffectEvents(effect);
+    const dodgedByVince = resolutions.some((r) => r.dodgedByVince);
+    for (const s of effect.sounds) {
+      if (dodgedByVince && s.source === "Vince") continue;
+      this.sounds.push(s);
+    }
     return { effect, resolutions };
   }
 
   useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
     const effect = applyItemUseAction(this.recovery, action, this.tick, heldItem, this.config);
-    for (const s of effect.sounds) this.sounds.push(s);
     const resolutions = this.resolveEffectEvents(effect);
+    const dodgedByVince = resolutions.some((r) => r.dodgedByVince);
+    for (const s of effect.sounds) {
+      if (dodgedByVince && s.source === "Vince") continue;
+      this.sounds.push(s);
+    }
     return { effect, resolutions };
   }
 
@@ -285,19 +296,31 @@ export class ShopEngine {
     resetTemperForNewNight(this.temper);
   }
 
-  /** Mirrors current shop slice, men's tempers, and new sound hooks onto a core World object. */
+  /** Mirrors current shop slice (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks onto World.
+   *  Strictly writes only `world.shop` and `world.sound` (via `addSound`), never `world.men` (CONTRACT.md:18,23). */
   syncWorld(world: World, fromSoundIndex = 0): number {
     world.shop.cardOpen = this.menu.open;
     world.shop.bought = this.buying.purchaseHistory.map((h) => ({
       item: h.itemId,
       tick: h.tick,
     }));
-    for (const man of MEN_NAMES) {
-      world.men[man].temper = this.temper.temper[man];
-    }
+    world.shop.temper = {
+      Sal: this.temper.temper.Sal,
+      Vince: this.temper.temper.Vince,
+      Donnie: this.temper.temper.Donnie,
+    };
+    world.shop.vinceDodging = this.temper.vinceDodgingThisHand;
+    world.shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    world.shop.spends = this.pendingSpends.splice(0, this.pendingSpends.length);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
       const s = this.sounds[i];
-      addSound(world, { id: s.id, source: s.source ?? null });
+      addSound(world, {
+        id: s.id,
+        source: s.source ?? null,
+        ...(s.kind ? { kind: s.kind } : {}),
+        ...(s.action ? { action: s.action } : {}),
+        ...(s.key ? { key: s.key } : {}),
+      });
     }
     return this.sounds.length;
   }
@@ -344,6 +367,7 @@ export class ShopEngine {
       if (!res.debounced) {
         for (const s of res.sounds) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
+        if (res.spend) this.pendingSpends.push(res.spend);
         if (res.answerBack.kind === "vince_take_item") {
           const takenUid = res.answerBack.itemUid;
           const loose = this.buying.looseItems.find((l) => l.uid === takenUid);

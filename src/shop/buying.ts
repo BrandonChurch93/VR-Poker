@@ -1,5 +1,6 @@
 // Buying flow, roll-breaking/change, Sal serve queue, and maxLooseOfAKind tracking (kit/13-SHOP.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
+import type { ShopSpend } from "../core/world";
 import { getShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
 
 export interface PlayerWallet {
@@ -18,7 +19,6 @@ export interface PaymentSuccess {
   readonly rollsBroken: number;
   readonly changeStacks: number;
   readonly remainingNonPotDollars: number;
-  readonly ranOut: boolean;
 }
 
 export interface PaymentFailure {
@@ -37,6 +37,8 @@ export interface PendingServe {
   readonly orderedAtTick: number;
   readonly paidDollars: number;
   readonly paidStacks: number;
+  /** False while queued; becomes true when Sal reaches for the money (kit/13-SHOP.md:37). */
+  paid: boolean;
   phase: ServePhase;
   phaseSinceTick: number;
 }
@@ -72,12 +74,15 @@ export interface ServeGate {
 export interface ServeStepOutput {
   readonly sounds: ShopSoundHook[];
   readonly events: string[];
+  readonly spends: ShopSpend[];
   readonly delivered: {
     readonly orderId: string;
     readonly itemId: ShopItemId;
     readonly spawnedUids: string[];
     readonly evictedUids: string[];
   }[];
+  /** Any additional out-of-view items evicted on this tick after moving out of view past the cap. */
+  readonly evictedUids: string[];
 }
 
 export const REACH_UNDER_SECONDS = 0.6;
@@ -145,13 +150,13 @@ export const takePayment = (
     rollsBroken,
     changeStacks,
     remainingNonPotDollars: remaining,
-    ranOut: remaining === 0,
   };
 };
 
 /**
  * Enforces `shop.maxLooseOfAKind`: while more than `maxLoose` items of `itemId` are loose in the
- * room, removes the oldest one that is out of view (falling back to the oldest overall if all are in view).
+ * room, removes ONLY the oldest one that is out of view (`!inView`). Never evicts an item that is
+ * currently in view (kit/13-SHOP.md:41).
  */
 export const enforceMaxLooseOfAKind = (
   looseItems: LooseShopItem[],
@@ -163,9 +168,10 @@ export const enforceMaxLooseOfAKind = (
   while (true) {
     const ofKind = looseItems.filter((item) => item.itemId === itemId);
     if (ofKind.length <= cap) break;
-    // Prefer oldest out-of-view item (kit/13-SHOP.md, section 4).
+    // Past the cap, only the oldest out-of-view item is gone (kit/13-SHOP.md:41).
     const outOfView = ofKind.filter((item) => !item.inView);
-    const victim = (outOfView.length > 0 ? outOfView : ofKind).reduce((oldest, cur) =>
+    if (outOfView.length === 0) break;
+    const victim = outOfView.reduce((oldest, cur) =>
       cur.spawnedAtTick < oldest.spawnedAtTick ? cur : oldest,
     );
     const idx = looseItems.indexOf(victim);
@@ -180,8 +186,9 @@ export const enforceMaxLooseOfAKind = (
 };
 
 /**
- * Purchases an item: takes payment from non-pot money and enqueues Sal's serve.
- * Buying is allowed at any time and never skips the player's turn.
+ * Enqueues a purchase order after checking that non-pot money covers this item plus any unpaid
+ * orders already queued. Does NOT take payment at the Buy tap — Sal takes the price when he reaches
+ * under his seat and reaches for the player's pile (kit/13-SHOP.md:37).
  */
 export const placePurchaseOrder = (
   buying: BuyingState,
@@ -191,39 +198,64 @@ export const placePurchaseOrder = (
   c: ShowcaseConfig = config,
 ): { readonly payment: PaymentResult; readonly order: PendingServe | null } => {
   const item = getShopItem(itemId, c);
-  const payment = takePayment(wallet, item.price, c);
-  if (!payment.ok) {
-    return { payment, order: null };
+  const stackVal = c.game.stackValue;
+  const stacksNeeded = priceInStacks(item.id, c);
+  const actualDollars = stacksNeeded * stackVal;
+  const queuedUnpaidDollars = buying.queue
+    .filter((o) => !o.paid)
+    .reduce((sum, o) => sum + o.paidDollars, 0);
+  const available = Math.max(0, nonPotDollars(wallet, c) - queuedUnpaidDollars);
+  if (available < actualDollars) {
+    return {
+      payment: { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available },
+      order: null,
+    };
   }
   const order: PendingServe = {
     orderId: `order_${buying.nextOrderSeq++}`,
     itemId: item.id,
     orderedAtTick: tick,
-    paidDollars: payment.paidDollars,
-    paidStacks: priceInStacks(item.id, c),
+    paidDollars: actualDollars,
+    paidStacks: stacksNeeded,
+    paid: false,
     phase: "queued",
     phaseSinceTick: tick,
   };
   buying.queue.push(order);
-  return { payment, order };
+  return {
+    payment: {
+      ok: true,
+      paidDollars: actualDollars,
+      paidStacks: stacksNeeded,
+      rollsBroken: 0,
+      changeStacks: 0,
+      remainingNonPotDollars: available - actualDollars,
+    },
+    order,
+  };
 };
 
 /**
  * Advances Sal's serve queue by one tick.
  * - Never starts serving while level-1 talk is active or while Sal is dealing.
+ * - When Sal starts reaching (`queued -> reaching_under`), takes the price from the player's pile
+ *   and emits a `ShopSpend` for `game.ts:1112` (`kit/13-SHOP.md:37,39-40`).
  * - Emits `shop.under` when Sal reaches under the table, and `shop.slide` when he slides it across.
- * - On delivery, spawns loose item(s), enforces `shop.maxLooseOfAKind`, and raises `buy.<id>` (first
- *   time tonight) or `buy.again` (repeat purchase tonight).
+ * - On delivery, spawns loose item(s), enforces `shop.maxLooseOfAKind` (out-of-view only), and
+ *   raises `buy.<id>` (first time tonight) or `buy.again` (repeat purchase tonight).
  */
 export const stepServeQueue = (
   buying: BuyingState,
   tick: number,
   gate: ServeGate,
   c: ShowcaseConfig = config,
+  wallet?: PlayerWallet,
 ): ServeStepOutput => {
   const sounds: ShopSoundHook[] = [];
   const events: string[] = [];
+  const spends: ShopSpend[] = [];
   const delivered: ServeStepOutput["delivered"] = [];
+  const evictedUids: string[] = [];
 
   const reachTicks = secondsToTicks(REACH_UNDER_SECONDS, c);
   const slideTicks = secondsToTicks(SLIDE_ACROSS_SECONDS, c);
@@ -233,12 +265,27 @@ export const stepServeQueue = (
 
   // Start the next queued serve only at a level-1 talk gap and never while dealing.
   if (!active && !gate.level1TalkActive && !gate.salDealing) {
-    const next = buying.queue.find((o) => o.phase === "queued");
-    if (next) {
+    while (true) {
+      const nextIdx = buying.queue.findIndex((o) => o.phase === "queued");
+      if (nextIdx < 0) break;
+      const next = buying.queue[nextIdx];
+      if (!next.paid) {
+        if (wallet) {
+          const paid = takePayment(wallet, next.paidDollars, c);
+          if (!paid.ok) {
+            // Player no longer has enough non-pot money when Sal goes to reach for it: drop silently (kit/13-SHOP.md:36).
+            buying.queue.splice(nextIdx, 1);
+            continue;
+          }
+        }
+        next.paid = true;
+        spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+      }
       next.phase = "reaching_under";
       next.phaseSinceTick = tick;
       sounds.push({ id: "shop.under", tick, source: "Sal" });
       active = next;
+      break;
     }
   }
 
@@ -268,7 +315,7 @@ export const stepServeQueue = (
         spawnedUids.push(uid);
       }
 
-      const evictedUids = enforceMaxLooseOfAKind(
+      const deliveredEvicted = enforceMaxLooseOfAKind(
         buying.looseItems,
         active.itemId,
         c.shop.maxLooseOfAKind,
@@ -287,13 +334,21 @@ export const stepServeQueue = (
         orderId: active.orderId,
         itemId: active.itemId,
         spawnedUids,
-        evictedUids,
+        evictedUids: deliveredEvicted,
       });
     }
+  }
+
+  // Also evict any out-of-view items whose kind is currently above shop.maxLooseOfAKind (kit/13-SHOP.md:41).
+  const seenKinds = new Set<ShopItemId>();
+  for (const item of buying.looseItems) seenKinds.add(item.itemId);
+  for (const kind of seenKinds) {
+    const more = enforceMaxLooseOfAKind(buying.looseItems, kind, c.shop.maxLooseOfAKind);
+    if (more.length > 0) evictedUids.push(...more);
   }
 
   // Prune delivered orders from the active queue.
   buying.queue = buying.queue.filter((o) => o.phase !== "delivered");
 
-  return { sounds, events, delivered };
+  return { sounds, events, spends, delivered, evictedUids };
 };

@@ -67,6 +67,7 @@ export type ItemUseAction =
   | { readonly item: "camera"; readonly kind: "snap"; readonly centerMan: ManName | null }
   | { readonly item: "boombox"; readonly kind: "play" }
   | { readonly item: "boombox"; readonly kind: "stop" }
+  | { readonly item: "boombox"; readonly kind: "eject" }
   | { readonly item: "boombox"; readonly kind: "tape_end" }
   // Bad ideas (7)
   | { readonly item: "hairspray"; readonly kind: "spray"; readonly men: readonly ManName[]; readonly stream?: boolean }
@@ -373,21 +374,62 @@ export const applyItemUseAction = (
         recovery.room.boomboxPlaying = true;
         recovery.room.radioDucked = true;
         sounds.push({ id: "tape.buttons", tick, source: "boombox" });
-        sounds.push({ id: "tape.hiss", tick, source: "boombox" });
-        return { events: [{ event: "use.boombox.play" }], sounds, notes: ["radio_ducked"] };
+        sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss" });
+        sounds.push({
+          id: c.music.tape.id,
+          tick,
+          source: "boombox",
+          kind: "music",
+          key: "boombox.tape",
+        });
+        return { events: [{ event: "use.boombox.play" }], sounds, notes: ["tape_playing", "radio_down"] };
       }
-      if (action.kind === "stop") {
+      if (action.kind === "stop" || action.kind === "eject") {
         const wasPlaying = recovery.room.boomboxPlaying;
         recovery.room.boomboxPlaying = false;
         recovery.room.radioDucked = false;
         sounds.push({ id: "tape.buttons", tick, source: "boombox" });
+        if (wasPlaying) {
+          sounds.push({
+            id: c.music.tape.id,
+            tick,
+            source: "boombox",
+            kind: "music",
+            action: "stop",
+            key: "boombox.tape",
+          });
+          sounds.push({
+            id: "tape.hiss",
+            tick,
+            source: "boombox",
+            action: "stop",
+            key: "boombox.hiss",
+          });
+        }
         return {
           events: wasPlaying ? [{ event: "use.boombox.stop" }] : [],
           sounds,
-          notes: ["radio_restored"],
+          notes: [action.kind === "eject" ? "tape_ejected" : "tape_stopped", "radio_restored"],
         };
       }
       // Tape running out raises nothing (addendum 001 §4).
+      if (recovery.room.boomboxPlaying) {
+        sounds.push({
+          id: c.music.tape.id,
+          tick,
+          source: "boombox",
+          kind: "music",
+          action: "stop",
+          key: "boombox.tape",
+        });
+        sounds.push({
+          id: "tape.hiss",
+          tick,
+          source: "boombox",
+          action: "stop",
+          key: "boombox.hiss",
+        });
+      }
       recovery.room.boomboxPlaying = false;
       recovery.room.radioDucked = false;
       return { events: [], sounds, notes: ["tape_ended_silently"] };

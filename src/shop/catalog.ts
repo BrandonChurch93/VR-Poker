@@ -39,6 +39,9 @@ export interface ShopSoundHook {
   readonly id: string;
   readonly tick: number;
   readonly source?: string;
+  readonly kind?: "sound" | "music" | "line";
+  readonly action?: "play" | "stop" | "set";
+  readonly key?: string;
 }
 
 export interface RaisedShopEvent {

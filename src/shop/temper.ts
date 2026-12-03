@@ -1,6 +1,7 @@
 // Escalating hands-on-men & item-on-men temper reaction state machine
 // (kit/13-SHOP.md, section 6; kit/addenda/001-shop-lines.md, sections 4 & 5).
 import { config, type ShowcaseConfig } from "../core/config";
+import type { ShopSpend } from "../core/world";
 import type { ManName } from "../game/events";
 import { takePayment, type PlayerWallet } from "./buying";
 import {
@@ -16,7 +17,7 @@ export type ReactionTier = "none" | "surprised_or_amused" | "warn" | "answer_bac
 
 export type AnswerBackAct =
   | { readonly kind: "none" }
-  | { readonly kind: "sal_fine"; readonly stacksTaken: number; readonly dollarsTaken: number; readonly ranOut: boolean }
+  | { readonly kind: "sal_fine"; readonly stacksTaken: number; readonly dollarsTaken: number }
   | { readonly kind: "sal_bare_felt" }
   | { readonly kind: "vince_take_item"; readonly itemUid: string }
   | { readonly kind: "vince_dodge_block" }
@@ -50,6 +51,10 @@ export interface TemperResolution {
   readonly raisedEvents: readonly string[];
   readonly sounds: readonly ShopSoundHook[];
   readonly answerBack: AnswerBackAct;
+  /** Spend emitted when Sal fines the player (routed to game.ts:1112; kit/13-SHOP.md:40,102). */
+  readonly spend: ShopSpend | null;
+  /** True when Vince dodged or blocked a reach while in his rest-of-hand dodge stance (kit/13-SHOP.md:104). */
+  readonly dodgedByVince: boolean;
   /** Invariant: men are never injured and player's view never moves. */
   readonly injured: false;
   readonly playerViewMoved: false;
@@ -93,6 +98,20 @@ export const tierForStep = (step: number, maxSteps: number = config.shop.tempers
  *   returns light slap/pat or throws peanut). `temper.<man>.3` raised ONLY when the act succeeded.
  * - Zero violence/injury; player's view never moves.
  */
+/** True when the event represents a direct reach toward Vince that he dodges/blocks while in dodge stance (kit/13-SHOP.md:104). */
+export const isReachTowardVince = (eventName: string, heldItem: HeldItemContext | null): boolean => {
+  if (heldItem !== null) return true;
+  return (
+    eventName === "hands.slap.vince" ||
+    eventName === "hands.fist.vince" ||
+    eventName === "hands.pat.vince" ||
+    eventName === "hands.hair.vince" ||
+    eventName === "hands.cutter.vince" ||
+    eventName === "hands.jacket.vince" ||
+    eventName.startsWith("hands.grab.") && eventName.endsWith(".vince")
+  );
+};
+
 export const resolveTemperEvent = (
   state: TemperState,
   wallet: PlayerWallet,
@@ -120,11 +139,36 @@ export const resolveTemperEvent = (
       raisedEvents: [],
       sounds: [],
       answerBack: { kind: "none" },
+      spend: null,
+      dodgedByVince: false,
       injured: false,
       playerViewMoved: false,
     };
   }
   state.lastEventTick.set(eventName, tick);
+
+  // Vince in rest-of-hand dodge/block stance (kit/13-SHOP.md:104): until the hand is over,
+  // he dodges or blocks every reach toward him and says nothing.
+  if (man === "Vince" && state.vinceDodgingThisHand && isReachTowardVince(eventName, options.heldItem ?? null)) {
+    const cur = state.temper.Vince;
+    state.botheredThisHand.Vince = true;
+    state.handsUnbothered.Vince = 0;
+    return {
+      debounced: false,
+      event: eventName,
+      man: "Vince",
+      previousTemper: cur,
+      newTemper: cur,
+      tier: tierForStep(cur, maxSteps),
+      raisedEvents: [],
+      sounds: [],
+      answerBack: { kind: "vince_dodge_block" },
+      spend: null,
+      dodgedByVince: true,
+      injured: false,
+      playerViewMoved: false,
+    };
+  }
 
   const sounds: ShopSoundHook[] = [...(options.actSounds ?? [])];
   const raisedEvents: string[] = [eventName];
@@ -150,6 +194,8 @@ export const resolveTemperEvent = (
       raisedEvents,
       sounds,
       answerBack: { kind: "none" },
+      spend: null,
+      dodgedByVince: false,
       injured: false,
       playerViewMoved: false,
     };
@@ -163,6 +209,7 @@ export const resolveTemperEvent = (
 
   const tier = tierForStep(newTemper, maxSteps);
   let answerBack: AnswerBackAct = { kind: "none" };
+  let spend: ShopSpend | null = null;
 
   if (tier === "warn") {
     // Temper rule 6: warning line temper.<man>.2 is added ONLY when the event's own moment gave no line.
@@ -178,11 +225,11 @@ export const resolveTemperEvent = (
       const fineDollars = c.shop.fineStacks * c.game.stackValue;
       const payment = takePayment(wallet, fineDollars, c);
       if (payment.ok) {
+        spend = { stacks: payment.paidStacks, to: "Sal", what: "fine" };
         answerBack = {
           kind: "sal_fine",
           stacksTaken: payment.paidStacks,
           dollarsTaken: payment.paidDollars,
-          ranOut: payment.ranOut,
         };
         const t3 = "temper.sal.3";
         raisedEvents.push(t3);
@@ -203,13 +250,18 @@ export const resolveTemperEvent = (
         const t3Row = lookupShopEvent(t3);
         if (t3Row.moment) state.spokenMomentsTonight.add(t3Row.moment);
       } else {
-        // Nothing takeable (bare hand, thrown/poured, or alwaysComeBack): dodges/blocks, says nothing.
+        // Nothing takeable (bare hand, thrown/poured, or alwaysComeBack): dodges/blocks every reach
+        // toward him until the hand is over, and says nothing (kit/13-SHOP.md:104).
         state.vinceDodgingThisHand = true;
         answerBack = { kind: "vince_dodge_block" };
       }
     } else {
-      // Donnie: bare hand -> light slap/pat back; anything else -> throws peanut back.
-      if (eventName === "hands.slap.donnie") {
+      // Donnie (kit/13-SHOP.md:105-108):
+      // - Bare hand (slap, fast fist, pat): gives it back lightly (hit.slap or hit.pat); view never moves.
+      // - Thrown thing (kit/13:106) or anything that cannot be done back — drink, bought thing,
+      //   grabbing his things, his hair (kit/13:107): throws a peanut back (peanut.land).
+      // - C6.m04 (first peanut hit tonight) already includes the peanut throw once (kit/13:108; addendum 001:129).
+      if (eventName === "hands.slap.donnie" || eventName === "hands.fist.donnie") {
         answerBack = { kind: "donnie_return_slap" };
         sounds.push({ id: "hit.slap", tick, source: "Donnie" });
       } else if (eventName === "hands.pat.donnie") {
@@ -217,7 +269,10 @@ export const resolveTemperEvent = (
         sounds.push({ id: "hit.pat", tick, source: "Donnie" });
       } else {
         answerBack = { kind: "donnie_throw_peanut" };
-        sounds.push({ id: "peanut.land", tick, source: "Donnie" });
+        const alreadyDoneByC6 = eventName === "hands.peanut.donnie" && ownMomentGivesLine;
+        if (!alreadyDoneByC6) {
+          sounds.push({ id: "peanut.land", tick, source: "Donnie" });
+        }
       }
       const t3 = "temper.donnie.3";
       raisedEvents.push(t3);
@@ -236,6 +291,8 @@ export const resolveTemperEvent = (
     raisedEvents,
     sounds,
     answerBack,
+    spend,
+    dodgedByVince: false,
     injured: false,
     playerViewMoved: false,
   };

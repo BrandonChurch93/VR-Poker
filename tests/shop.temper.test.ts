@@ -31,7 +31,11 @@ describe("shop.temper — escalating hands-on-men reaction state machine", () =>
       kind: "sal_fine",
       stacksTaken: config.shop.fineStacks,
       dollarsTaken: config.shop.fineStacks * config.game.stackValue,
-      ranOut: false,
+    });
+    expect(r3.spend).toEqual({
+      stacks: config.shop.fineStacks,
+      to: "Sal",
+      what: "fine",
     });
     expect(r3.raisedEvents).toEqual(["hands.slap.sal", "temper.sal.3"]);
     expect(shop.wallet.looseStacks).toBe(2);
@@ -103,13 +107,23 @@ describe("shop.temper — escalating hands-on-men reaction state machine", () =>
     expect(r5.raisedEvents).toEqual(["use.hairspray.spray.vince"]);
     expect(shop.temper.vinceDodgingThisHand).toBe(true);
 
+    // While vinceDodgingThisHand is true, Vince dodges/blocks EVERY subsequent reach toward him
+    // until the hand is over, says nothing, and no slap sound lands (kit/13-SHOP.md:104).
+    shop.advanceTicks(gap);
+    const soundCountBefore = shop.sounds.length;
+    const dodged = shop.handOnMan({ kind: "slap", man: "Vince" }).resolutions[0];
+    expect(dodged.dodgedByVince).toBe(true);
+    expect(dodged.answerBack).toEqual({ kind: "vince_dodge_block" });
+    expect(dodged.raisedEvents).toEqual([]);
+    expect(shop.sounds.length).toBe(soundCountBefore);
+
     // Hand end returns confiscated item and clears dodge stance.
     const ended = shop.onHandEnd();
     expect(ended.returnedVinceUids).toEqual(["hairspray_1"]);
     expect(shop.temper.vinceDodgingThisHand).toBe(false);
   });
 
-  it("Donnie answers back lightly at step 3 (returns slap/pat or throws peanut) without moving view or injuring", () => {
+  it("Donnie answers back lightly at step 3 (returns slap/pat on bare hand or throws peanut otherwise) without moving view or injuring", () => {
     const shop = createShopEngine();
     shop.handOnMan({ kind: "fist", man: "Donnie" }); // 0 -> 2
     shop.advanceTicks(gap);
@@ -122,11 +136,18 @@ describe("shop.temper — escalating hands-on-men reaction state machine", () =>
     expect(slapBack.injured).toBe(false);
     expect(slapBack.playerViewMoved).toBe(false);
 
+    // Fast closed fist is also a bare hand (kit/13-SHOP.md:93,105) -> light slap back.
+    shop.advanceTicks(gap);
+    const fistBack = shop.handOnMan({ kind: "fist", man: "Donnie" }).resolutions[0];
+    expect(fistBack.answerBack).toEqual({ kind: "donnie_return_slap" });
+    expect(fistBack.sounds.map((s) => s.id)).toContain("hit.slap");
+
     shop.advanceTicks(gap);
     const patBack = shop.handOnMan({ kind: "pat", man: "Donnie" }).resolutions[0];
     expect(patBack.answerBack).toEqual({ kind: "donnie_return_pat" });
     expect(patBack.sounds.map((s) => s.id)).toContain("hit.pat");
 
+    // Drink / bought thing / thrown thing -> peanut back (kit/13-SHOP.md:106-107).
     shop.advanceTicks(gap);
     const peanutBack = shop.handOnMan({ kind: "drink_splash", man: "Donnie" }).resolutions[0];
     expect(peanutBack.answerBack).toEqual({ kind: "donnie_throw_peanut" });

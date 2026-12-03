@@ -558,11 +558,26 @@ export interface UiSlice {
   hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }
 
-/** world.shop, owned by src/shop (Phase 6; empty until then). */
+/** One spend emitted by the shop for the game's `spend` input (src/game/game.ts:1112; kit/13-SHOP.md:39-40). */
+export interface ShopSpend {
+  stacks: number;
+  to: "house" | ManName;
+  what: string;
+}
+
+/** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
   cardOpen: boolean;
   /** Item ids bought this night, in order, each with the tick. */
   bought: { item: string; tick: number }[];
+  /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
+  spends: ShopSpend[];
+  /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
+  temper: Record<ManName, number>;
+  /** True while Vince is dodging/blocking every reach toward him for the rest of this hand (kit/13-SHOP.md:104). */
+  vinceDodging: boolean;
+  /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */
+  boomboxPlaying: boolean;
 }
 
 export interface World {
@@ -743,7 +758,14 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
     ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
-    shop: { cardOpen: false, bought: [] },
+    shop: {
+      cardOpen: false,
+      bought: [],
+      spends: [],
+      temper: { Sal: 0, Vince: 0, Donnie: 0 },
+      vinceDodging: false,
+      boomboxPlaying: false,
+    },
   };
 };
 

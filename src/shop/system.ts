@@ -165,8 +165,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     step(world: World, inputs: Inputs, tick: number): void {
-      // Keep pot dollars mirrored from live game view so pot money can never be spent.
+      // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
       if (world.game.view) {
+        engine.wallet.looseStacks = world.game.view.player.looseStacks;
+        engine.wallet.rolls = world.game.view.player.rolls;
         engine.wallet.potDollars = world.game.view.potDollars;
       }
 
@@ -205,7 +207,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Dispatch any shop events raised before or during this tick into Talk (which steps next).
       dispatchNewEvents(world, tick);
 
-      // Mirror world.shop, world.men[man].temper, and new sound hooks.
+      // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
     },
   };

@@ -75,7 +75,7 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
     expect(shop.recovery.room.prints).toHaveLength(config.shop.printsKept);
   });
 
-  it("handles boombox play/stop/tape-end and radio ducking", () => {
+  it("handles boombox play/stop/eject/tape-end and wires music.tape", () => {
     const shop = createShopEngine();
     expect(shop.recovery.room.radioDucked).toBe(false);
 
@@ -83,11 +83,31 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
     expect(shop.recovery.room.boomboxPlaying).toBe(true);
     expect(shop.recovery.room.radioDucked).toBe(true);
     expect(play.resolutions[0].event).toBe("use.boombox.play");
+    expect(play.effect.sounds.some((s) => s.id === config.music.tape.id && s.kind === "music")).toBe(true);
+    expect(play.effect.sounds.some((s) => s.id === "tape.hiss")).toBe(true);
 
     const stop = shop.useItem({ item: "boombox", kind: "stop" });
     expect(shop.recovery.room.boomboxPlaying).toBe(false);
     expect(shop.recovery.room.radioDucked).toBe(false);
     expect(stop.resolutions[0].event).toBe("use.boombox.stop");
+    expect(
+      stop.effect.sounds.some(
+        (s) => s.id === config.music.tape.id && s.kind === "music" && s.action === "stop",
+      ),
+    ).toBe(true);
+
+    // Eject while playing raises use.boombox.stop and stops music.tape (kit/13-SHOP.md:69; shop_events.json:301).
+    shop.advanceTicks(secondsToTicks(config.talk.betweenCausesSeconds) + 1);
+    shop.useItem({ item: "boombox", kind: "play" });
+    const eject = shop.useItem({ item: "boombox", kind: "eject" });
+    expect(shop.recovery.room.boomboxPlaying).toBe(false);
+    expect(eject.resolutions[0].event).toBe("use.boombox.stop");
+    expect(eject.effect.sounds.some((s) => s.id === "tape.buttons")).toBe(true);
+    expect(
+      eject.effect.sounds.some(
+        (s) => s.id === config.music.tape.id && s.kind === "music" && s.action === "stop",
+      ),
+    ).toBe(true);
 
     // Tape running out raises nothing.
     shop.advanceTicks(secondsToTicks(config.talk.betweenCausesSeconds) + 1);
@@ -249,25 +269,38 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
     shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" }); // nothing.sal
     shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "newhair" });
 
-    // 3. hands.* (44 events)
+    // 3. hands.* (44 events) — clear Vince's rest-of-hand dodge stance between reaches (kit/13-SHOP.md:104).
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      shop.onHandEnd();
       shop.handOnMan({ kind: "slap", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "fist", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "pat", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "drink_splash", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "hair_ruffle", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "throw_peanut", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "throw_cards", man });
       shop.handOnMan({ kind: "throw_cash", man, stacks: 1 });
       shop.handOnMan({ kind: "throw_other", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "cigar_cutter", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "grab", man, thing: "glass" });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "grab", man, thing: "cards" });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "grab", man, thing: "money" });
       shop.advanceTicks(gap);
     }
+    shop.onHandEnd();
     shop.handOnMan({ kind: "grab", man: "Sal", thing: "cigar" });
     shop.handOnMan({ kind: "grab", man: "Vince", thing: "toothpick" });
+    shop.onHandEnd();
     shop.handOnMan({ kind: "grab", man: "Donnie", thing: "chain" });
     shop.handOnMan({ kind: "grab", man: "Vince", thing: "jacket" });
 

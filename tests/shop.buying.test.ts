@@ -20,10 +20,13 @@ describe("shop.buying — payment, roll breaking, Sal serve queue, and maxLooseO
       const buy = shop.buyDirect(item.id);
       expect(buy.payment?.ok).toBe(true);
       expect(buy.order).not.toBeNull();
-      expect(shop.availableDollars).toBe(beforeDollars - item.price);
+      // Money is NOT taken at the Buy tap; Sal takes it when he reaches for the money (kit/13-SHOP.md:37).
+      expect(shop.availableDollars).toBe(beforeDollars);
       expect(shop.wallet.potDollars).toBe(100);
 
       const { delivered } = shop.advanceTicks(serveTicks);
+      expect(shop.availableDollars).toBe(beforeDollars - item.price);
+      expect(shop.wallet.potDollars).toBe(100);
       expect(delivered).toHaveLength(1);
       expect(delivered[0].itemId).toBe(item.id);
       if (item.id === "darts") {
@@ -42,32 +45,38 @@ describe("shop.buying — payment, roll breaking, Sal serve queue, and maxLooseO
     expect(shop.raisedEvents.some((e) => e.event === "buy.again")).toBe(true);
   });
 
-  it("breaks rolls and gives exact change in loose stacks without touching the pot", () => {
+  it("takes payment when Sal reaches for the money (not at Buy tap) and breaks rolls without touching the pot", () => {
     // 1 loose stack ($10) + 1 roll ($50) = $60 non-pot; $40 in pot.
     const shop = createShopEngine({ wallet: { looseStacks: 1, rolls: 1, potDollars: 40 } });
     const outcome = shop.buyDirect("tonic"); // $30 = 3 stacks
     expect(outcome.payment?.ok).toBe(true);
-    if (outcome.payment?.ok) {
-      expect(outcome.payment.rollsBroken).toBe(1);
-      expect(outcome.payment.paidStacks).toBe(3);
-      expect(outcome.payment.paidDollars).toBe(30);
-      expect(outcome.payment.changeStacks).toBe(3); // broke 5 stacks for 2-stack shortfall => 3 change stacks
-      expect(outcome.payment.remainingNonPotDollars).toBe(30);
-      expect(outcome.payment.ranOut).toBe(false);
-    }
+    // At the Buy tap, money is NOT taken yet (kit/13-SHOP.md:37).
+    expect(shop.wallet.rolls).toBe(1);
+    expect(shop.wallet.looseStacks).toBe(1);
+    expect(shop.pendingSpends).toHaveLength(0);
+
+    // While Sal is dealing, still no spend.
+    shop.step({ level1TalkActive: false, salDealing: true });
+    expect(shop.wallet.rolls).toBe(1);
+    expect(shop.wallet.looseStacks).toBe(1);
+    expect(shop.pendingSpends).toHaveLength(0);
+
+    // Gap opens: Sal reaches under and reaches for the price from the player's pile.
+    const { serve } = shop.step({ level1TalkActive: false, salDealing: false });
+    expect(serve.spends).toEqual([{ stacks: 3, to: "house", what: "tonic" }]);
+    expect(shop.pendingSpends).toEqual([{ stacks: 3, to: "house", what: "tonic" }]);
     expect(shop.wallet.rolls).toBe(0);
     expect(shop.wallet.looseStacks).toBe(3);
     expect(shop.wallet.potDollars).toBe(40);
   });
 
-  it("marks ranOut when spending exhausts the player's non-pot money", () => {
+  it("emits exact spend stacks for the game's own running-out rule without touching pot money", () => {
     const shop = createShopEngine({ wallet: { looseStacks: 2, rolls: 0, potDollars: 60 } });
-    const outcome = shop.buyDirect("whiskey_bottle"); // $20
+    const outcome = shop.buyDirect("whiskey_bottle"); // $20 = 2 stacks
     expect(outcome.payment?.ok).toBe(true);
-    if (outcome.payment?.ok) {
-      expect(outcome.payment.ranOut).toBe(true);
-      expect(outcome.payment.remainingNonPotDollars).toBe(0);
-    }
+    const { serve } = shop.step({ level1TalkActive: false, salDealing: false });
+    expect(serve.spends).toEqual([{ stacks: 2, to: "house", what: "whiskey_bottle" }]);
+    expect(shop.wallet.looseStacks).toBe(0);
     expect(shop.wallet.potDollars).toBe(60);
   });
 
@@ -135,26 +144,29 @@ describe("shop.buying — payment, roll breaking, Sal serve queue, and maxLooseO
     expect(game.view().potDollars).toBe(beforeView.potDollars);
   });
 
-  it("respects shop.maxLooseOfAKind and evicts the oldest out-of-view item first", () => {
+  it("respects shop.maxLooseOfAKind: never evicts inView items, evicts oldest out-of-view item once out of view", () => {
     const cap = config.shop.maxLooseOfAKind; // 9
     const shop = createShopEngine({ wallet: { looseStacks: 50, rolls: 10, potDollars: 0 } });
     const serveTicks = secondsToTicks(REACH_UNDER_SECONDS) + secondsToTicks(SLIDE_ACROSS_SECONDS) + 2;
 
-    // Spawn `cap` balls.
+    // Spawn `cap` balls — all inView.
     for (let i = 0; i < cap; i++) {
       shop.buyDirect("ball");
       shop.advanceTicks(serveTicks);
     }
     expect(shop.buying.looseItems.filter((l) => l.itemId === "ball")).toHaveLength(cap);
 
-    // Mark the 3rd ball (index 2) as out of view, while keeping index 0 and 1 in view.
+    // Buy one more ball while ALL existing balls are inView -> NEVER evicts an inView item (kit/13-SHOP.md:41).
+    shop.buyDirect("ball");
+    const overCapDelivery = shop.advanceTicks(serveTicks);
+    expect(overCapDelivery.delivered[0].evictedUids).toEqual([]);
+    expect(shop.buying.looseItems.filter((l) => l.itemId === "ball")).toHaveLength(cap + 1);
+
+    // Mark the 3rd ball (index 2) as out of view -> next step evicts thirdBallUid (oldest out-of-view).
     const thirdBallUid = shop.buying.looseItems[2].uid;
     shop.buying.looseItems[2].inView = false;
-
-    // Buy one more ball -> should evict thirdBallUid (oldest out-of-view), NOT index 0.
-    shop.buyDirect("ball");
-    const { delivered } = shop.advanceTicks(serveTicks);
-    expect(delivered[0].evictedUids).toEqual([thirdBallUid]);
+    const { serve } = shop.step();
+    expect(serve.evictedUids).toEqual([thirdBallUid]);
     expect(shop.buying.looseItems.filter((l) => l.itemId === "ball")).toHaveLength(cap);
     expect(shop.buying.looseItems.some((l) => l.uid === thirdBallUid)).toBe(false);
   });
