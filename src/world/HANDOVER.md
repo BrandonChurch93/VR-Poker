@@ -1,4 +1,46 @@
-# src/world and the room's light: hand-over from the ninth builder of the look
+# src/world and the room's light: hand-over from the tenth builder of the look
+
+Written 1:32 AM, Dec 3, 2026 (Eastern Time). Branch `agent/world`.
+Nothing here has been judged: every number is **MEASURED** (on this machine: Linux sandbox, 4 cores, Chromium SwiftShader software WebGL, Blender 5.3.0, no headset) unless marked **STATED** or **UNKNOWN**. **Headset cost is UNKNOWN.** `config/look.json` was not modified and no colour was changed (M107 pt 3(e)). All approved-reference reads used copies under `out/work/refs/`; `references/approved/` was never touched (`git status --short references/approved` empty). The ninth builder's hand-over and older ones are kept below this one, as written.
+
+The full M107 (Call 197) report, sheets, shared key, and metrics live in `pipeline/look/bench/m107/REPORT.md` and `pipeline/look/bench/m107/`.
+
+## Summary of M107 (Call 197) deliverables
+
+- **(c) The dots at `upM = 0.125 m` (`2048` map, `shadow.radius = 1.5` vs `0`):**
+  - MEASURED on Sal close still (`1280x1280`, `grain.py`, main's head `2a7f5f47` / `a4c2103e`):
+    - **Film:** `r = 1.5` = **2,319** (`dots` 1,634, `shadowPx` 10,345) -> `r = 0` = **204** (`dots` 124, `shadowPx` 9,674), **-91.2%**.
+    - **Rough:** `r = 1.5` = **3,370** (`dots` 3,441, `shadowPx` 9,450) -> `r = 0` = **648** (`dots` 1,548, `shadowPx` 8,685), **-80.8%**.
+  - Sheet (`pipeline/look/bench/m107/sheet-c-dots-0125.{png,jpg}`): Look 93 (`3566x2006`) exact 1:1 native `360x360` crop + 2x nearest-neighbor brow & nose edge zoom for `r = 1.5` vs `r = 0` (rough above, film below, M105 head `9295e179`). Brow gap unchanged (`130.28` rough, `128.44` film).
+- **(d) Hard edge of shade across the side of Vince's and Donnie's heads:**
+  - **One-line diagnosis (MEASURED):** Nothing casts it — `main` (`7336e1ae`) already has the exact same edge: it is the head mesh's painted dark hair/sideburn vertex-colour border (`CLAY["hair"]` in `build_head.py`) meeting the `N·L = 0` shading terminator of the central wide light (`diff(nowide_shad vs noall_shad) = 0.00` on both men).
+  - Sheet (`pipeline/look/bench/m107/sheet-d-vince-donnie.{png,jpg}`): `main` (`7336e1ae`) beside `agent/world` at `0.125 m` and `0.50 m` (Vince & Donnie, `1280x1280` film, same framing as `sheet-places-film`).
+- **(e) Skin cooler and paler than V1 on every letter (no colour changed):**
+  - **One-line diagnosis (MEASURED):** Primary cause is **the skin's own colour** (`CLAY["skin"]` = linear `(0.62, 0.34, 0.27)` / `#ce9e8e` in `build_head.py` vertex colours: linear `R/G = 1.82`, `R/B = 2.30`, `Sat = 0.31` vs V1 cheek `R/G = 5.05–5.31`, `R/B = 9.82–11.71`, `Sat = 0.65–0.69`), compounded by **the wide light's strength** (`strength = 3.0, decay = 0`) pushing cheeks ~55 luma brighter than V1 (`159–176` vs `100–121`) into ACES Filmic highlight desaturation (the neutral grade `gain [1,1,1]`, `lift [0,0,0]`, `saturation 1` itself adds no cooling).
+- **(f) M87 conditions recorded in `pipeline/look/bench/TIERS.md`:**
+  - Recorded MEASURED rough draw counts against STATED aim `100` (`config/showcase.json`): `main` **233** (+133), `agent/world` **255** (+155), built Sal **270** / 268 wrapped draws (+170, 136,558 tris, 22 textures), with Quest 3 headset cost **UNKNOWN** and no other light, pass, or draw added on rough.
+- **(a) Blind Look 93 seat sheets on M105 candidate head (`9295e179`):**
+  - Built M105(b) head from `origin/agent/blender-look` `9295e179` (exact sha256 match: film `52f2aaa88b32673bdb1c86cfaabcb5d0c9d24e363b40d725353a0ab3db95414d`, rough `1279bc691191bc4f6aebd0d9c40ad97a3eb5ba6bb40654babd69ab3a1db2cbd9`).
+  - All three blind sheets share **ONE SHARED KEY** kept apart in `pipeline/look/bench/m107/SHARED-KEY.txt`:
+    - `pipeline/look/bench/m107/sheet-a-seat-heads.{png,jpg}` (exact 1:1 native Look 93 `360x360` crops of `A`, `B`, `V1` copy, rough above / film below)
+    - `pipeline/look/bench/m107/sheet-a-seat-full.jpg` (1568 px scaled copy of full `3566x2006` Look 93 seat stills `A` vs `B`, rough above / film below)
+    - `pipeline/look/bench/m107/sheet-a-places.{png,jpg}` (Sal, Vince, Donnie close stills `A` vs `B`, rough and film)
+  - MEASURED Look 93 `360x360` brow gap: `A` **130.28** rough (`377` dots) / **128.44** film (`306` dots); `B` **142.42** rough (`295` dots) / **141.13** film (`244` dots); `V1` **145.56** (`739` dots).
+
+## What is committed and pushed on `agent/world`
+
+- `907db084`: Merge `origin/main` (`7336e1ae`, M106 / r41 Look 93 height review) into `agent/world` (`--no-ff`, with Co-authored-by trailer).
+- `ed84ae9c`: Look bench (M107, Call 197): `pipeline/look/bench/TIERS.md` (item (f)) and `pipeline/look/bench/m107/` (`REPORT.md`, `SHARED-KEY.txt`, `make_sheets.py`, `metrics.json`, `sheet-c-dots-0125.{png,jpg}`, `sheet-d-vince-donnie.{png,jpg}`, `sheet-a-seat-heads.{png,jpg}`, `sheet-a-seat-full.jpg`, `sheet-a-places.{png,jpg}`).
+- Next commit (this file): `src/world/HANDOVER.md` updated with this hand-over and solo `npx vitest run` result.
+
+## Whole test run (`npx vitest run`, solo on `ed84ae9c`)
+
+- **MEASURED:** `npx tsc --noEmit` -> 0 errors.
+- **MEASURED:** `npx vitest run` (solo, nothing else running on the machine): **180 passed | 1 skipped (181 test files), 1,892 passed | 26 skipped (1,918 tests), 0 failed**, duration **927.47 s** (~15.5 min).
+
+---
+
+# (ninth builder) src/world and the room's light: hand-over from the ninth builder of the look
 
 Written 10:31 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 9:13 PM, my limit 11:13 PM (hand-over by minute 105, 10:58 PM).
 Nothing here has been judged: every line says what was MEASURED (on my machine: a Linux sandbox, 4 cores, Chromium in software WebGL / SwiftShader, no headset), what is STATED, and what is UNKNOWN. The eighth builder's hand-over (8:03 PM) and older ones are kept below this one, as written; I only put "(eighth builder)" in front of the eighth's first heading.
