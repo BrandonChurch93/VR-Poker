@@ -270,23 +270,37 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   // (README, "The table of head shapes"). For other browsers this is cover, and UNKNOWN.
   const tableFirst = tableAtLoad ? audio.createPanner() : null;
   if (tableFirst) tableFirst.panningModel = "HRTF";
-  // Where each level was last sent. An AudioParam's own `value` is not read back or written while a
-  // ramp runs: writing it would end the ramp at once.
-  const sent = new WeakMap<ParamLike, number>();
-  const set = (p: ParamLike, v: number) => {
-    sent.set(p, v);
-    p.setValueAtTime(v, audio.currentTime);
+  // What each param was last told: a line from `from` at `start` to `to` at `end` (a plain value: start = end).
+  // An AudioParam's own `value` is not read back or written while a ramp runs: writing it would end the
+  // ramp at once. The level that stands at a moment is worked out from this line instead.
+  const lines = new WeakMap<ParamLike, { from: number; to: number; start: number; end: number }>();
+  const standing = (p: ParamLike, now: number): number => {
+    const l = lines.get(p);
+    if (!l) return p.value;
+    if (now >= l.end) return l.to;
+    if (now <= l.start) return l.from;
+    return l.from + ((l.to - l.from) * (now - l.start)) / (l.end - l.start);
   };
+  const set = (p: ParamLike, v: number) => {
+    const now = audio.currentTime;
+    lines.set(p, { from: v, to: v, start: now, end: now });
+    p.setValueAtTime(v, now);
+  };
+  // A FADE'S LINE STARTS WHEN THE FADE BEGINS, FROM THE LEVEL THAT STANDS THEN (the manager's call 193, M104,
+  // 2 December 2026), whether or not an earlier ramp still runs, on both roads. Before, on the road with
+  // `cancelAndHoldAtTime`, nothing was written at `now` when no ramp ran, and the browser drew the line from the
+  // param's last event, which could be minutes old: MEASURED, the stand-up fell about 70 dB inside one
+  // millisecond after 160 s (README, HAND-OVER.md). On the other road the line started from the last level
+  // sent, which is the earlier ramp's end and not the level standing while that ramp still ran.
   const ramp = (p: ParamLike, to: number, seconds: number) => {
     const now = audio.currentTime;
+    const from = standing(p, now);
     if (p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(now);
-    else {
-      p.cancelScheduledValues(now);
-      p.setValueAtTime(sent.get(p) ?? p.value, now);
-    }
+    else p.cancelScheduledValues(now);
+    p.setValueAtTime(from, now);
     if (seconds > 0) p.linearRampToValueAtTime(to, now + seconds);
     else p.setValueAtTime(to, now);
-    sent.set(p, to);
+    lines.set(p, { from, to, start: now, end: now + Math.max(0, seconds) });
   };
   const gainNode = (v: number) => {
     const g = audio.createGain();

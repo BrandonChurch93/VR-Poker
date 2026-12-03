@@ -23,6 +23,7 @@ import { launch } from "../../../tools/lib/browser.mjs";
 import { serveDirs } from "../../../tools/lib/frozen.mjs";
 import { truePeakDb } from "../../../tools/lib/mixer.mjs";
 import { gateRead, partOf, soundingAt, truePeakPlaces } from "./peaks.mjs";
+import { takeTimed } from "./taketimed.mjs";
 
 const flag = (name, otherwise) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -39,6 +40,9 @@ if (!takeFile || !existsSync(resolve(takeFile))) {
   console.error("Name a take: --take FILE.take.json (npm run take, or npm run sound:nightguard -- --seeds 2 --take-only).");
   process.exit(2);
 }
+// The first line: how the take's lines were timed (the manager's call M100). This tool makes no take; it reads one.
+const timed = takeTimed(resolve(takeFile));
+console.log(timed.said);
 const started = Date.now();
 const secs = () => ((Date.now() - started) / 1000).toFixed(0);
 const dir = mkdtempSync(join(tmpdir(), "sound-peakplaces-"));
@@ -79,7 +83,7 @@ try {
       await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]);
     }
   };
-  const answer = { what: "where the page's true peak stands over mix.truePeakMaxDb over a take, and the take's loudness with and without the gate; the live player's own graph rendered offline", take: resolve(takeFile), tree, preset: take.preset, seed: take.seed, ticks: take.ticks, rows: take.sound.length, room };
+  const answer = { what: "where the page's true peak stands over mix.truePeakMaxDb over a take, and the take's loudness with and without the gate; the live player's own graph rendered offline", linesTimed: timed.linesTimed, linesTimedReadFromTheTake: timed.fromTheTake, take: resolve(takeFile), tree, preset: take.preset, seed: take.seed, ticks: take.ticks, rows: take.sound.length, room };
   // The delay of the page's guard, in frames at 48000 Hz: the limiter's look (5 ms, 240) and the curve's own filters (MEASURED 173).
   const read = (r, withGuard) => {
     const delay = withGuard ? Math.round((413 * r.rate) / 48000) : 0;
