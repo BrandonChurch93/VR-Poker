@@ -1,0 +1,46 @@
+{
+ "pupilsApartPx": 188.9,
+ "enlarged": 4.49,
+ "cut": [
+  459.5,
+  322.9,
+  735.8,
+  358.6
+ ],
+ "eyes": {
+  "picture's left": {
+   "pupilPx": [
+    503.2,
+    346.7
+   ],
+   "darkPixels": 451,
+   "litPixels": 7,
+   "litPx": [
+    511.4,
+    340.6
+   ],
+   "mm": [
+    4.13,
+    3.07
+   ],
+   "litAcrossMm": 1.33
+  },
+  "picture's right": {
+   "pupilPx": [
+    692.1,
+    343.7
+   ],
+   "darkPixels": 418,
+   "litPixels": 7,
+   "litPx": [
+    697.7,
+    338.3
+   ],
+   "mm": [
+    2.82,
+    2.72
+   ],
+   "litAcrossMm": 1.33
+  }
+ }
+}

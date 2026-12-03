@@ -1,0 +1,2760 @@
+{
+ "today": {
+  "still": "out/work/eyes8/scan/today.png",
+  "trial": "rest_c0.1r0.1",
+  "note": [
+   "rest",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 16,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      851,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      851.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.67
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.67
+    ],
+    "underTop": 3.59,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      427,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      427.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.78
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.78
+    ],
+    "underTop": 3.59,
+    "more": []
+   }
+  }
+ },
+ "c10": {
+  "still": "out/work/eyes8/scan/c10.png",
+  "trial": "rest_c0.1r0",
+  "note": [
+   "rest",
+   0.1,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 17,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      851,
+      636,
+      2,
+      2
+     ],
+     "middlePx": [
+      851.5,
+      636.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.56
+     ],
+     "underTop": 3.7
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.56
+    ],
+    "underTop": 3.7,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      427,
+      636,
+      2,
+      2
+     ],
+     "middlePx": [
+      427.5,
+      636.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.67
+     ],
+     "underTop": 3.7
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.67
+    ],
+    "underTop": 3.7,
+    "more": []
+   }
+  }
+ },
+ "c20": {
+  "still": "out/work/eyes8/scan/c20.png",
+  "trial": "rest_c0.2r0",
+  "note": [
+   "rest",
+   0.2,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      851,
+      633,
+      2,
+      2
+     ],
+     "middlePx": [
+      851.3,
+      633.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.04,
+      1.27
+     ],
+     "underTop": 2.99
+    },
+    "inBox": true,
+    "mm": [
+     -0.04,
+     1.27
+    ],
+    "underTop": 2.99,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      427,
+      633,
+      2,
+      2
+     ],
+     "middlePx": [
+      427.7,
+      633.3
+     ],
+     "inBox": true,
+     "mm": [
+      0.04,
+      1.38
+     ],
+     "underTop": 2.99
+    },
+    "inBox": true,
+    "mm": [
+     0.04,
+     1.38
+    ],
+    "underTop": 2.99,
+    "more": []
+   }
+  }
+ },
+ "c30": {
+  "still": "out/work/eyes8/scan/c30.png",
+  "trial": "rest_c0.3r0",
+  "note": [
+   "rest",
+   0.3,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 19,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      851,
+      630,
+      2,
+      2
+     ],
+     "middlePx": [
+      851.3,
+      630.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.04,
+      1.94
+     ],
+     "underTop": 2.32
+    },
+    "inBox": true,
+    "mm": [
+     -0.04,
+     1.94
+    ],
+    "underTop": 2.32,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      427,
+      630,
+      2,
+      2
+     ],
+     "middlePx": [
+      427.7,
+      630.3
+     ],
+     "inBox": true,
+     "mm": [
+      0.04,
+      2.05
+     ],
+     "underTop": 2.32
+    },
+    "inBox": true,
+    "mm": [
+     0.04,
+     2.05
+    ],
+    "underTop": 2.32,
+    "more": []
+   }
+  }
+ },
+ "c40": {
+  "still": "out/work/eyes8/scan/c40.png",
+  "trial": "rest_c0.4r0",
+  "note": [
+   "rest",
+   0.4,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 20,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      627,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      627.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      2.61
+     ],
+     "underTop": 1.64
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     2.61
+    ],
+    "underTop": 1.64,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      428,
+      627,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.3,
+      627.3
+     ],
+     "inBox": true,
+     "mm": [
+      0.19,
+      2.73
+     ],
+     "underTop": 1.64
+    },
+    "inBox": true,
+    "mm": [
+     0.19,
+     2.73
+    ],
+    "underTop": 1.64,
+    "more": []
+   }
+  }
+ },
+ "c50": {
+  "still": "out/work/eyes8/scan/c50.png",
+  "trial": "rest_c0.5r0",
+  "note": [
+   "rest",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 21,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      624.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      3.29
+     ],
+     "underTop": 0.97
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     3.29
+    ],
+    "underTop": 0.97,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      624.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.36
+     ],
+     "underTop": 1.01
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.36
+    ],
+    "underTop": 1.01,
+    "more": []
+   }
+  }
+ },
+ "c60": {
+  "still": "out/work/eyes8/scan/c60.png",
+  "trial": "rest_c0.6r0",
+  "note": [
+   "rest",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 22,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1253
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      850,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      -0.22,
+      3.92
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     -0.22,
+     3.92
+    ],
+    "underTop": 0.34,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 659,
+     "seenPixels": 1251
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      4.03
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     4.03
+    ],
+    "underTop": 0.34,
+    "more": []
+   }
+  }
+ },
+ "today.smile": {
+  "still": "out/work/eyes8/faces/today.smile.png",
+  "trial": "smile_c0.1r0.1",
+  "note": [
+   "smile",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 16,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1030
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      851,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      851.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.67
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.67
+    ],
+    "underTop": 3.59,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1028
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      427,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      427.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.78
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.78
+    ],
+    "underTop": 3.59,
+    "more": []
+   }
+  }
+ },
+ "c50.smile": {
+  "still": "out/work/eyes8/faces/c50.smile.png",
+  "trial": "smile_c0.5r0",
+  "note": [
+   "smile",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 17,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1030
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      624.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      3.29
+     ],
+     "underTop": 0.97
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     3.29
+    ],
+    "underTop": 0.97,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1028
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      624.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.36
+     ],
+     "underTop": 1.01
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.36
+    ],
+    "underTop": 1.01,
+    "more": []
+   }
+  }
+ },
+ "c60.smile": {
+  "still": "out/work/eyes8/faces/c60.smile.png",
+  "trial": "smile_c0.6r0",
+  "note": [
+   "smile",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1030
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      850,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      -0.22,
+      3.92
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     -0.22,
+     3.92
+    ],
+    "underTop": 0.34,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 650,
+     "seenPixels": 1028
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      4.03
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     4.03
+    ],
+    "underTop": 0.34,
+    "more": []
+   }
+  }
+ },
+ "today.laugh": {
+  "still": "out/work/eyes8/faces/today.laugh.png",
+  "trial": "laugh_c0.1r0.1",
+  "note": [
+   "laugh",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 652,
+     "seenPixels": 1106
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      851,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      851.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.67
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.67
+    ],
+    "underTop": 3.59,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       6.2
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 654,
+     "seenPixels": 1170
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      427,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      427.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.78
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.78
+    ],
+    "underTop": 3.59,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       6.31
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ },
+ "c50.laugh": {
+  "still": "out/work/eyes8/faces/c50.laugh.png",
+  "trial": "laugh_c0.5r0",
+  "note": [
+   "laugh",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 652,
+     "seenPixels": 1106
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      624.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      3.29
+     ],
+     "underTop": 0.97
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     3.29
+    ],
+    "underTop": 0.97,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       6.2
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 654,
+     "seenPixels": 1170
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      624.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.36
+     ],
+     "underTop": 1.01
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.36
+    ],
+    "underTop": 1.01,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       6.31
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ },
+ "c60.laugh": {
+  "still": "out/work/eyes8/faces/c60.laugh.png",
+  "trial": "laugh_c0.6r0",
+  "note": [
+   "laugh",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 652,
+     "seenPixels": 1106
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      850,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      -0.22,
+      3.92
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     -0.22,
+     3.92
+    ],
+    "underTop": 0.34,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       6.2
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 654,
+     "seenPixels": 1170
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      4.03
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     4.03
+    ],
+    "underTop": 0.34,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       6.31
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ },
+ "today.vince": {
+  "still": "out/work/eyes8/faces/today.vince.png",
+  "trial": "vince_c0.1r0.1",
+  "note": [
+   "vince",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     504,
+     661.1
+    ],
+    "box": [
+     446,
+     639,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      407.5,
+      672.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 653,
+     "bottom": 692,
+     "seenPixels": 684
+    },
+    "light": {
+     "pixels": 5,
+     "box": [
+      416,
+      665,
+      2,
+      3
+     ],
+     "middlePx": [
+      416.4,
+      665.8
+     ],
+     "inBox": false,
+     "mm": [
+      1.99,
+      1.39
+     ],
+     "underTop": 2.87
+    },
+    "inBox": false,
+    "mm": [
+     1.99,
+     1.39
+    ],
+    "underTop": 2.87,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     166.5,
+     672.6
+    ],
+    "box": [
+     109,
+     650,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      75.5,
+      683.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 665,
+     "bottom": 702,
+     "seenPixels": 674
+    },
+    "light": {
+     "pixels": 5,
+     "box": [
+      84,
+      677,
+      2,
+      3
+     ],
+     "middlePx": [
+      84.4,
+      677.8
+     ],
+     "inBox": false,
+     "mm": [
+      1.99,
+      1.17
+     ],
+     "underTop": 2.87
+    },
+    "inBox": false,
+    "mm": [
+     1.99,
+     1.17
+    ],
+    "underTop": 2.87,
+    "more": []
+   }
+  }
+ },
+ "c50.vince": {
+  "still": "out/work/eyes8/faces/c50.vince.png",
+  "trial": "vince_c0.5r0",
+  "note": [
+   "vince",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     504,
+     661.1
+    ],
+    "box": [
+     446,
+     639,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 92,
+    "pupil": {
+     "middlePx": [
+      407.5,
+      672.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 653,
+     "bottom": 692,
+     "seenPixels": 684
+    },
+    "light": null
+   },
+   "right": {
+    "middlePx": [
+     166.5,
+     672.6
+    ],
+    "box": [
+     109,
+     650,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 115,
+    "pupil": {
+     "middlePx": [
+      75.5,
+      683.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 665,
+     "bottom": 702,
+     "seenPixels": 674
+    },
+    "light": null
+   }
+  }
+ },
+ "c60.vince": {
+  "still": "out/work/eyes8/faces/c60.vince.png",
+  "trial": "vince_c0.6r0",
+  "note": [
+   "vince",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     504,
+     661.1
+    ],
+    "box": [
+     446,
+     639,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 92,
+    "pupil": {
+     "middlePx": [
+      407.5,
+      672.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 653,
+     "bottom": 692,
+     "seenPixels": 684
+    },
+    "light": null
+   },
+   "right": {
+    "middlePx": [
+     166.5,
+     672.6
+    ],
+    "box": [
+     109,
+     650,
+     116,
+     45
+    ],
+    "at255": 0,
+    "lightestOnIrisOrPupil": 115,
+    "pupil": {
+     "middlePx": [
+      75.5,
+      683.0
+     ],
+     "radiusPx": 11.0,
+     "radiusMm": 2.47,
+     "top": 665,
+     "bottom": 702,
+     "seenPixels": 674
+    },
+    "light": null
+   }
+  }
+ },
+ "today.scowl": {
+  "still": "out/work/eyes8/faces/today.scowl.png",
+  "trial": "scowl_c0.1r0.1",
+  "note": [
+   "scowl",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1225
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      851,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      851.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.67
+     ],
+     "underTop": 3.14
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.67
+    ],
+    "underTop": 3.14,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1223
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      427,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      427.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.78
+     ],
+     "underTop": 3.14
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.78
+    ],
+    "underTop": 3.14,
+    "more": []
+   }
+  }
+ },
+ "c50.scowl": {
+  "still": "out/work/eyes8/faces/c50.scowl.png",
+  "trial": "scowl_c0.5r0",
+  "note": [
+   "scowl",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1225
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      624.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      3.29
+     ],
+     "underTop": 0.52
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     3.29
+    ],
+    "underTop": 0.52,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1223
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      624.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.36
+     ],
+     "underTop": 0.56
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.36
+    ],
+    "underTop": 0.56,
+    "more": []
+   }
+  }
+ },
+ "c60.scowl": {
+  "still": "out/work/eyes8/faces/c60.scowl.png",
+  "trial": "scowl_c0.6r0",
+  "note": [
+   "scowl",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      639.0
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1225
+    },
+    "light": {
+     "pixels": 2,
+     "box": [
+      850,
+      622,
+      2,
+      1
+     ],
+     "middlePx": [
+      850.5,
+      622.0
+     ],
+     "inBox": true,
+     "mm": [
+      -0.22,
+      3.81
+     ],
+     "underTop": 0.0
+    },
+    "inBox": true,
+    "mm": [
+     -0.22,
+     3.81
+    ],
+    "underTop": 0.0,
+    "more": []
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      639.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 622,
+     "bottom": 659,
+     "seenPixels": 1223
+    },
+    "light": {
+     "pixels": 2,
+     "box": [
+      428,
+      622,
+      2,
+      1
+     ],
+     "middlePx": [
+      428.5,
+      622.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.92
+     ],
+     "underTop": 0.0
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.92
+    ],
+    "underTop": 0.0,
+    "more": []
+   }
+  }
+ },
+ "today.laughmix": {
+  "still": "out/work/eyes8/faces/today.laughmix.png",
+  "trial": "laughmix_c0.1r0.1",
+  "note": [
+   "laughmix",
+   0.1,
+   0.1
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      636.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 641,
+     "seenPixels": 653
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      851,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      851.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.11
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.11
+    ],
+    "underTop": 3.59,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       5.64
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 6,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      637.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 643,
+     "seenPixels": 740
+    },
+    "light": {
+     "pixels": 6,
+     "box": [
+      427,
+      635,
+      2,
+      3
+     ],
+     "middlePx": [
+      427.5,
+      636.0
+     ],
+     "inBox": true,
+     "mm": [
+      0.0,
+      0.34
+     ],
+     "underTop": 3.59
+    },
+    "inBox": true,
+    "mm": [
+     0.0,
+     0.34
+    ],
+    "underTop": 3.59,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       5.86
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ },
+ "c50.laughmix": {
+  "still": "out/work/eyes8/faces/c50.laughmix.png",
+  "trial": "laughmix_c0.5r0",
+  "note": [
+   "laughmix",
+   0.5,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 3,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      636.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 641,
+     "seenPixels": 653
+    },
+    "light": {
+     "pixels": 3,
+     "box": [
+      850,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.7,
+      624.3
+     ],
+     "inBox": true,
+     "mm": [
+      -0.19,
+      2.73
+     ],
+     "underTop": 0.97
+    },
+    "inBox": true,
+    "mm": [
+     -0.19,
+     2.73
+    ],
+    "underTop": 0.97,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       5.64
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      637.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 643,
+     "seenPixels": 740
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      624,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      624.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      2.91
+     ],
+     "underTop": 1.01
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     2.91
+    ],
+    "underTop": 1.01,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       5.86
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ },
+ "c60.laughmix": {
+  "still": "out/work/eyes8/faces/c60.laughmix.png",
+  "trial": "laughmix_c0.6r0",
+  "note": [
+   "laughmix",
+   0.6,
+   0
+  ],
+  "info": {
+   "calls": 1,
+   "triangles": 2,
+   "programs": 18,
+   "textures": 11
+  },
+  "eyes": {
+   "left": {
+    "middlePx": [
+     852.3,
+     640
+    ],
+    "box": [
+     794,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      851.5,
+      636.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 641,
+     "seenPixels": 653
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      850,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      850.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      -0.22,
+      3.36
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     -0.22,
+     3.36
+    ],
+    "underTop": 0.34,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       849,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       849.7,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       -0.41,
+       5.64
+      ],
+      "underTop": -1.94
+     }
+    ]
+   },
+   "right": {
+    "middlePx": [
+     427.7,
+     640
+    ],
+    "box": [
+     370,
+     618,
+     116,
+     45
+    ],
+    "at255": 4,
+    "lightestOnIrisOrPupil": 255,
+    "pupil": {
+     "middlePx": [
+      427.5,
+      637.5
+     ],
+     "radiusPx": 20.0,
+     "radiusMm": 4.48,
+     "top": 620,
+     "bottom": 643,
+     "seenPixels": 740
+    },
+    "light": {
+     "pixels": 4,
+     "box": [
+      428,
+      621,
+      2,
+      2
+     ],
+     "middlePx": [
+      428.5,
+      621.5
+     ],
+     "inBox": true,
+     "mm": [
+      0.22,
+      3.59
+     ],
+     "underTop": 0.34
+    },
+    "inBox": true,
+    "mm": [
+     0.22,
+     3.59
+    ],
+    "underTop": 0.34,
+    "more": [
+     {
+      "pixels": 3,
+      "box": [
+       429,
+       611,
+       2,
+       2
+      ],
+      "middlePx": [
+       429.3,
+       611.3
+      ],
+      "inBox": false,
+      "mm": [
+       0.41,
+       5.86
+      ],
+      "underTop": -1.94
+     }
+    ]
+   }
+  }
+ }
+}
