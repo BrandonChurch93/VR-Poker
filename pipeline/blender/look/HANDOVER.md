@@ -1,3 +1,68 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_fourteen
+
+FIRST LINE: BASE `B` (`96483569`) IS RESTORED BYTE FOR BYTE ON `agent/blender-look` (`5f02073a`), `rides`/`ridesFromZ` CODE + `tests/look.rides.test.ts` AND `tests/look.lip.test.ts` ARE KEPT PASSING, AND CALL 198 LETTERS `I1` (IRIS COLOUR ALONE ON `B`) AND `I2` (`I1` + GLOSSY WET EYE WITH OVERHEAD LAMP CATCHLIGHT) ARE BUILT AS SCRATCH TRIALS ONLY AND RENDERED IN THE GAME'S OWN DRAWING (`bench.page.ts`, PLAYER'S EYE, `grade=page`, FILM AND ROUGH) ON THREE BLIND SHEETS WITH ONE SHARED BLIND KEY.
+
+Written 3 December 2026 (07:30 UTC / 2:30 AM EST). Branch `agent/blender-look` (merged `origin/main` `cc8da2ba`, M110 / Call 198, via `--no-ff`; did NOT merge `agent/scene-sal`). Every claim below is marked `MEASURED`, `STATED`, or `UNKNOWN`. No head is called passed or "good".
+
+## What is pushed, and what is not
+
+PUSHED on `agent/blender-look`:
+
+| commit | what | moves the head? |
+|---|---|---|
+| `05826109` | Clean `--no-ff` merge of `origin/main` (`cc8da2ba`, M110 / Call 198) into `agent/blender-look` | no |
+| `5f02073a` | M110 point 3: restored `pipeline/blender/sal/sal.json` to base `B` (`96483569`) byte for byte; saved `6f1b3722` lip mend as `pipeline/blender/look/trials/letters/lip_mend_6f1b3722.sal.patch`; updated `tests/look.lip.test.ts` to run against a 6f1b3722 tmpdir fixture when `sal.json` is at `B` (0 skipped, 0 failed); kept `rides`/`ridesFromZ` code + `tests/look.rides.test.ts` | yes (restores `B`) |
+| this commit | M110 point 4: reproducible trial patches `pipeline/blender/look/trials/letters/I1.build_head.patch` and `I2.build_head.patch`, shared blind key `pipeline/blender/look/trials/sheets/call198_bench.key.txt`, and this `HANDOVER.md` update | no (trials only) |
+
+NOT PUSHED:
+- `I1` and `I2` are scratch trials only (`out/work/h14/trials/out_{I1,I2}/` + patches under `trials/letters/`); `pipeline/blender/sal/sal.json` and `pipeline/blender/look/build_head.py` on `agent/blender-look` remain base `B` (`96483569`).
+- Rendered bench stills and blind sheets under `out/work/h14/send/` (attached to `/root` in final HAND-OVER).
+- `references/approved/` untouched (`git status --short references/approved` empty before every commit).
+
+## Base `B` restoration (M110 point 3, MEASURED)
+
+- `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` on `5f02073a`:
+  - `out/work/look/ict_facekit/sal-head.film.glb`: `489d6fe37b74498ee1ecfa38a87d02a6673360720cfb9ad06ea56abb85b37f10` (exact byte-for-byte match to `B` `96483569`)
+  - `out/work/look/ict_facekit/sal-head.rough.glb`: `0319deb62f874c60343065f0c8b65e59de56d0ba51d148d00bcbfaa9bab66ada` (exact byte-for-byte match to `B` `96483569`)
+
+## Call 198 eye trials `I1` and `I2` on `B` (M110 point 4, MEASURED, trials only)
+
+Rendered through `src/scenes/sal/built/bench.page.ts` (read from a temporary `origin/agent/scene-sal` `cf9a052f` worktree, removed before vitest; verified 0 diff on `config/look.json` and `src/world/` vs `origin/main`) with shared body `sal_7e61b511` (`film`: `8ae22842...`, `rough`: `2d872377...`), player's eye, `grade=page`, `main`'s light, film and rough:
+
+- **Why `B` shows no lamp highlight today (MEASURED)**:
+  - Overhead lamp world position `(-0.0029, 1.8842, -0.3519)`, player camera `(0, 1.2768, 0.9)`, Sal eyeball centers `(-/+0.0320, 1.2768, -0.6590)`.
+  - Exact specular half-vector `H` sits at `+12.09°` above horizontal. Raycasting from the eyeball along `H` hits `mesh = "head"` (Sal's hooded upper eyelid); the lid clears the eyeball only below `+3°` to `+4°` at rest, and `+12.09°` is still occluded at laugh `C`.
+  - Confirmed by testing `I2_world_eye` (matching `world.eye`: `roughness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.05` on the spherical eyeball): **0 highlight pixels** on the exposed eyeball (`bench.page.ts` rest, film & rough).
+- **Letter `I1` (`I1.build_head.patch` — iris colour alone on `B`)**:
+  - film sha256: `281220d31decebe099a51b1488a84f093303b22b761d88136f921f0a4c0f4f26`
+  - rough sha256: `e72b3414c1c3c6e5dc9bb5eb0025b5c29b22dd19d75075dc83adc5c46ce38136`
+  - Moves 0 vertices/points (`CLAY["iris"] = (0.034, 0.0345, 0.048)`).
+  - Lower-half iris ring median sRGB (`1.25*r_pupil < r < 2.35*r_pupil`, `y > cy`, rest `600x600`, `fov=11`, `grade=page`, `n=466/464`):
+    - `B`: film R `148/92/46`, L `148/92/46`; rough R `148/92/46`, L `148/92/46`.
+    - `I1`: film R `51/44/41`, L `51/44/41`; rough R `51/44/41`, L `51/44/41` (STATED F1 target: R `48/44/43`, L `55/44/41`, midpoint `51.5/44/42`).
+- **Letter `I2` (`I2.build_head.patch` — `I1` + glossy wet eye with lamp's highlight)**:
+  - film sha256: `67b3869d933d833a8646ac6d2cf92e5a79d9700546339dc5757e622c978e138c`
+  - rough sha256: `7eab33871b6cee1c826d885be43ae801c03b357b101989853610bb24e69c9955`
+  - Uses the glTF's own `clay_eye`/`clay_iris`/`clay_pupil` materials (no material name changes; `wear.ts` intact) with `KHR_materials_clearcoat` (`clearcoat: 1.0`, `clearcoatRoughness: 0.075`, `roughness: 0.05`) + a `2.0 mm` smooth cosine-squared corneal dome over the iris (`th < ia`, denser iris rings `0.25/0.5/0.75/1.0`) so the upper corneal slope naturally catches the overhead lamp below the upper eyelid + `CLAY["iris"] = (0.044, 0.045, 0.062)` to hold F1's lower-half iris ring value.
+  - Winding & blink checks (MEASURED): `tests/look.winding.test.ts` 4/4 passed (`888/888` tris, `528/528` normals out); `tests/faces.head.test.ts` 8/8 passed (blink `left 0, right 0` pts showing on film & rough).
+  - Lower-half iris ring median sRGB (`n=466/464`): film R `52/46/42`, L `52/46/42`; rough R `52/46/42`, L `52/46/42`.
+  - Lamp highlight on exposed eyeball (`bench.page.ts` rest `600x600`, `fov=4.5` eyes, `grade=page`):
+    - film: R peak `[255, 255, 255]` at `(69, 288)` (`67 px > 200`); L peak `[255, 255, 255]` at `(529, 289)` (`65 px > 200`).
+    - rough: R peak `[255, 255, 255]` at `(69, 289)` (`68 px > 200`); L peak `[255, 255, 255]` at `(530, 289)` (`67 px > 200`).
+- **Blind sheets & shared key (`pipeline/blender/look/trials/sheets/call198_bench.key.txt`)**:
+  - `call198_bench_film_faces.jpg` (2448×2592), `call198_bench_rough_faces.jpg` (2448×2592), `call198_bench_eyes_lp.jpg` (1840×2600).
+  - ONE shared blind key across all 3 sheets (key saved apart, never on sheets): `M = I2`, `T = I1`, `V = B`.
+
+## Clean solo whole verification on `agent/blender-look` (MEASURED)
+
+- Removed `/tmp/wt-bench` and all `.tools` symlinks under `out/work/h14/trials/tree_*` before running vitest.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run` (solo, 903.25 s): **181 passed | 1 skipped (182 test files), 1884 passed | 26 skipped (1910 tests), 0 failed**.
+  - `tests/look.rides.test.ts`: 3 passed; `tests/look.lip.test.ts`: 4 passed; `tests/look.winding.test.ts`: 4 passed; `tests/look.clay.test.ts`: 2 passed; `tests/faces.head.test.ts`: 8 passed.
+  - Skipped files (26 tests total): `tests/scene.sal.joined.test.ts` (13 skipped), `tests/faces.body.sal.test.ts` (8 skipped — whole file skipped), `tests/pipeline-faces.test.ts` (2 skipped), `tests/scene.sal.played.test.ts` (1 skipped), `tests/scene.sal.loading.test.ts` (1 skipped), `tests/scene.sal.places.test.ts` (1 skipped).
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_thirteen
 
 FIRST LINE: CALL 194 CANDIDATE `C194` (LIP MEND `6f1b3722` + POUCH `N9` OF SHEET V + `rides`/`ridesFromZ` BUILDER CODE) IS COMMITTED AND PUSHED ON `agent/blender-look` (`9295e179`), WITH ITS TESTS (`tests/look.rides.test.ts`, `tests/look.lip.test.ts`), ALL M105 (a)–(e) READS AND SHEETS (`four_faces_sheet_W`, `lp_sheet_W`), AND ALL THREE M105 POINT 5 UPPER-LID TRIALS (`U1`, `U2`, `U3` — SCRATCH TRIALS ONLY; `sal.json` ON BRANCH REMAINS `C194`).
