@@ -250,6 +250,6 @@
   "a word was timed outside the file or its resting tail and was pulled in by up to 0.020 s"
  ],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 2,
+ "rules": 3,
  "sound": "audio/voice/cuts/D1.01.wav"
 }

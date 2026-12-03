@@ -265,5 +265,5 @@
  "warnings": [],
  "laughInsideTheLineNotBaked": "the row is silent: no sound to seek the pulses in, and no room between two words of its made-up timing",
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 2
+ "rules": 3
 }

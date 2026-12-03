@@ -200,6 +200,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 2,
+ "rules": 3,
  "sound": "audio/voice/cuts/A10.18.wav"
 }

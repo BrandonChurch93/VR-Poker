@@ -7,7 +7,7 @@ import { picksFor, closuresKeptAfterStepping, encodeCurve, FORMAT_VERSION } from
 import { loudness, relativeLoudness } from "./wav.mjs";
 
 /** The version of these rules. It goes up when the bake writes something else for the same input. */
-export const RULES = 2;
+export const RULES = 3;
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
@@ -281,8 +281,12 @@ export function perform(inp) {
     if (kind.sheet) {
       // a laugh: the sheet face is the peak of the biggest pulse, not the start of every one
       if (!presets[kind.sheet]) throw new Error(`row ${row.id}: the man has no sheet face "${kind.sheet}"`);
-      // by the sheet, the man's own shape (Sal's cigar) takes the sheet's number too: the lips let go of it as far as the sheet says
-      const sheet = bySheet ? { ...presets[kind.sheet], ...Object.fromEntries(extras.filter((k) => rawSheet[k] !== undefined).map((k) => [k, rawSheet[k]])) } : presets[kind.sheet];
+      // The man's own shape (Sal's cigar, `sal_cigarClench`) is NOT taken from the sheet at a laugh: it holds the rest's
+      // number through the row, as step 4 leaves it (the lead's ruling of 2 December 2026, 4:50 PM MT). From RULES 2 to
+      // here it took the sheet's 0.7 at a pulse (0.776 in D1.14), and at the pulses of D1.14 and D2.10 the cigar then
+      // stood deeper under the skin (6.1 mm against 4.5 mm, 17 points against 14, measured on the head of that day).
+      // The sheet's own number stays the head's sheet number; no file of the head is touched.
+      const sheet = presets[kind.sheet];
       for (const name of new Set([...Object.keys(sheet), ...Object.keys(neutral)])) {
         const c = curve(add, name), b = curve(base, name);
         const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? (wordless ? bySheet.holdOfPulseShapes : 0.45) : bySheet.hold;

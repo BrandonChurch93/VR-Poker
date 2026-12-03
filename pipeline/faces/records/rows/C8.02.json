@@ -322,5 +322,5 @@
   "24 values were past the top of a shape's range before they were kept inside it"
  ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 2
+ "rules": 3
 }
