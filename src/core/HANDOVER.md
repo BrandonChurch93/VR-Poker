@@ -6,7 +6,7 @@ unchanged, then the older ones, and each is right where this part does not say o
 is MEASURED on this machine by me unless it says STATED or UNKNOWN. Every number of a night or a take says
 how its lines were timed: SILENT LENGTHS (no list of sounds read; every test but one) or THE LIST READ (as
 the page reads it; the manager's M100, Dec 2, 2026, 7:36 PM MT).
-Handed over Dec 2, 2026, 8:11 PM MT (my minute 63) (my limit is 9:08 PM MT).
+Handed over Dec 2, 2026, 8:11 PM MT (my minute 63; my limit is 9:08 PM MT).
 
 ## WHAT IS PUSHED
 
