@@ -1,3 +1,211 @@
+# Hand-over of the engine's owner (the tenth one)
+
+Started Dec 2, 2026, 7:08 PM Mountain Time (the sandbox clock). Branches `agent/core` and the side branch
+`agent/core-street`. This top part is the tenth owner's. The ninth owner's hand-over stands below it,
+unchanged, then the older ones, and each is right where this part does not say otherwise. Every number here
+is MEASURED on this machine by me unless it says STATED or UNKNOWN. Every number of a night or a take says
+how its lines were timed: SILENT LENGTHS (no list of sounds read; every test but one) or THE LIST READ (as
+the page reads it; the manager's M100, Dec 2, 2026, 7:36 PM MT).
+Handed over Dec 2, 2026, 8:11 PM MT (my minute 63; my limit is 9:08 PM MT).
+
+## WHAT IS PUSHED
+
+| Branch | Tip | What it holds |
+| --- | --- | --- |
+| `agent/core` | the commit of this hand-over, on ac4425fd | ac4425fd is the merge of `origin/main` 8f7245d7 (join 32). The merge changed no file (tree dd9effe3 before and after). f6669c42 stays on it. |
+| `agent/core-street` | the merge of this hand-over, on 6f716e82 | the street, never joined by me: d6013785 (the four files), b0de7215 (captionarm.ts), c8d5dfc4 (the merge of `agent/core` ac4425fd), fd6d906b (the page's night test), 6f716e82 (the look test's three pins). |
+
+`origin/main` was 8f7245d7 at every push. Only the lead writes `main`; I joined nothing.
+NOT PUSHED, and why: nothing of the work. Scratch files in `out/work/scratch/` of the worktree (git-ignored:
+`page192.ts`, `keys.ts`, `captionstill.mjs`, `counts20.ts`, `drawn300.ts`) were never pushed and are gone
+with the worktree; the section THE SCRATCH below says what each did in one line.
+
+## START HERE (the eleventh owner): THE JOBS, IN ORDER
+
+1. THE STREET IS ON `agent/core-street`, NOT ON MAIN. The lead joins it on the manager's word. Do not merge
+   `agent/core-street` into `agent/core`. When the lead says the street is on main: merge `origin/main`
+   into `agent/core` as a command of its own with both messages, then the readings below again.
+2. THE ONE READING OF THE LIST IN NODE (the lead's ruling, 7:48 PM MT). The one function lives in the
+   sound's folder: `src/sound/testing/listread.ts`, `readTheList(options?: { root?, wordTimes? })`, built by
+   the sound engine's ninth owner on `agent/sound-limiter` (STATED by that owner at 7:53 PM MT; it gives
+   `{ timed, items, lines, linesTimed, wordRows, wordKept, wordTimes, said }`, puts `fetch` back, and throws
+   when the list is not read). I do not merge that branch; it comes through main. When it is on your
+   branch: in `tests/engine.pagenight.test.ts` take out `readTheListAsThePage` (lines 35 to 44) and call
+   `readTheList()` of the sound's; in `src/capture/testing/captionarm.ts` take out its own `readTheList`
+   (lines 213 to 221) the same way. Both must then give the numbers below. Keep in `src/capture/` and in
+   the tests only the call. Agreed with that owner by a message at 7:55 PM MT, copied to the lead.
+3. `tellUntil` (the scene's ask) waits for you (the lead's ruling, 7:34 PM MT). `drawnByPlace`'s shape for
+   `npm run sal:played` is open too. Both are in the ninth owner's part below. Each is a commit of its own
+   on `agent/core` with its test, `game.orderedRowsWhole` staying false, every pinned number that moves
+   named. Tell the lead before you start one.
+4. f6669c42 (the three from-points written whole) stays on `agent/core` for the join after 32. Its numbers
+   are in THE LOOK below.
+5. NOT MENDED, by the lead's word ("mend nothing", the manager hears first): the siren cut at a night's end,
+   and the captions an arm stands before. Both are measured below.
+
+## JOB 3: MAIN MOVED (join 32, 8f7245d7), MERGED
+
+- `git diff origin/main HEAD -- public/faces pipeline/faces pipeline/blender/sal/sal.json` printed nothing
+  on `agent/core` ac4425fd and nothing on `agent/core-street` c8d5dfc4.
+- No pinned number moved by either merge.
+
+| Reading | main 8f7245d7 | `agent/core` ac4425fd | `agent/core-street`, street on |
+| --- | --- | --- | --- |
+| Seed 2, SILENT LENGTHS: last tick, chain | not run | 67,059 e2a102439332e890 | 67,079 fd4397abb6f27e6c |
+| Seed 3, SILENT LENGTHS | not run | 96,524 a62cb5907cf039ee | 96,875 40362208811fb041 |
+| Seed 1987, SILENT LENGTHS | not run | 113,921 ce02366e72ee7eff | 113,921 bd7c4194c24e419f |
+| Seed 2, THE LIST READ: last tick, chain | 68,407 (STATED by the lead) | not run | 68,427 8043e1bebcdcf7a4 |
+| Seed 3, THE LIST READ | 97,198 (STATED by the lead) | not run | 97,825 5e9677a0ff945b4e |
+| Seed 1987, THE LIST READ | 115,189 (STATED by the lead) | not run | 115,189 eb7e20996460b0e4 |
+| Take review.hand seed 27 (the page's capture, THE LIST READ), sha256 | 40476465f8fb4fd24d09cd90b0e335a3721cab82fff943c3678c63cae4eae284 | 081e84fcb5f6326607e2f270e15573aaf36e203c008eb8aa6ad69cb66b356358 | ed922188da25b09b49e0e1b3f91511a1019823c71a39087c78582369829fce2b |
+| Take hand.whole seed 1987 (THE LIST READ), sha256 | 38b4aa1194d75d2d04f072e01c231043fe811d2fbdae66a3406fbbc4c7e4ae5d | 602b543c696db0fbddfe6e848d040285c4cf58608a0070c84886d1a25620bec0 | 602b543c696db0fbddfe6e848d040285c4cf58608a0070c84886d1a25620bec0 |
+
+On `agent/core-street` with `--street=off` the three chains of silent lengths are `agent/core`'s, to the
+letter. review.hand on the street differs from `agent/core`'s by one car (80 rows of `street.car_pass`) and
+no siren; hand.whole has no street row.
+
+## THE LOOK: f6669c42's NUMBERS ON THE MERGED TREE (job 4)
+
+- `lookAtTick`, main 8f7245d7 against `agent/core` ac4425fd, the three nights (SILENT LENGTHS) and the
+  review hand, seven numbers a line: 62,281 of 861,312 lines differ, at most 0.000109 rad (seed 3, tick
+  41,072, Vince). By file: seed 2 13,731 of 201,177 (0.000083); seed 3 20,556 of 289,572 (0.000109); seed
+  1987 26,623 of 341,763 (0.000108); review hand 1,371 of 28,800 (0.000076). By man: Sal 0.000083, Donnie
+  0.000086, Vince 0.000109. The stand-in's four turn columns: 0 lines differ. The ninth's two numbers stand.
+- The two takes of `agent/core` differ from main's because of f6669c42 and nothing else: a scratch copy of
+  ac4425fd with its three lines rounded again gave main's two sha256.
+- `tests/faces.look.night.test.ts`: 4 of 4 pass on `agent/core` ac4425fd (7.0 s); line 121, seed 1987,
+  passes. It also passes 4 of 4 on main 8f7245d7, which has no f6669c42. The commit decides the test only
+  with the scene's `src/scenes/sal/built/seconds.json` (origin/agent/scene-sal 85babf81) on a scratch copy:
+  with f6669c42, 4 of 4 pass; with the three lines rounded again, seed 1987 fails by 0.0076 mm
+  ("expected 0.000007624834076482272 to be less than or equal to 0.000001").
+- How: `npx tsx src/capture/testing/looktick.ts <out folder> 2 3 1987 review` on each tree (main has no
+  looktick.ts: copy the file into a scratch worktree of main), then compare columns 7 to 13 line by line.
+
+## THE STREET ON `agent/core-street` (job 2)
+
+WHAT THE FOUR FILES ARE NOW (d6013785). Before it, on the street's tree: 46 tests, 5 failed.
+After it, street on: 5 files pass, 48 tests, 0 fail, 308 s alone (`tests/engine.test.ts` 23,
+`tests/engine.keysnight.test.ts` 5, `tests/men.rowswhole.test.ts` 3, `tests/men.cuts.test.ts` 4,
+`tests/talk.siren.test.ts` 13). On the merged tree c8d5dfc4: the same 48 pass.
+- `tests/engine.test.ts`: the night on paper gets the same sirens (way 1). The helper is
+  `src/capture/testing/papernight.ts`, `paperNight(seed, { street?, untilTick? })`.
+- `tests/engine.keysnight.test.ts`: four nights. Street off (`streetOff`): seed 5 to tick 51,400, seed 3 to
+  93,300. Street on, against `paperNight`: seed 5 to 51,400, seed 3 to 93,700. SILENT LENGTHS. The keys:
+  seed 3 staked at 93,123 (off) and 93,432 (on); seed 5 won at 50,721 (off) and 50,335 (on).
+- `tests/men.rowswhole.test.ts`: the three standing readings are the street's (lines 29 to 31).
+- `tests/talk.siren.test.ts`: every `sirenNight(...)` of the test's own due ticks passes `false` (street
+  off), so its old chains stand. `sirens.ts` and `cigarscan.ts` take the plain import of `streetOff`.
+
+THE SIRENS, SILENT LENGTHS, street on (`npx tsx src/capture/testing/sirens.ts --none`): seed 2: due 26,481
+start 31,318 (hand 6), due 65,638 start 66,452 (hand 13; its file would end at 67,172, past the last tick
+67,079). Seed 3: 21,857 / 21,929 (hand 5), 64,899 / 64,971 (hand 13). Seed 1987: 28,326 / 38,108 (hand 8),
+74,895 / 74,967 (hand 15). The paper night's sirens equal these to the tick.
+
+THE PAGE'S NIGHT, THE LIST READ, street on (fd6d906b, `tests/engine.pagenight.test.ts`, 6 tests, 61 s):
+211 items in the list; word times on 76 rows, 69 kept. The word times move no tick (the last ticks and the
+chains are the same with and without them).
+- Last tick, hands, chain: seed 2: 68,427, 13, 8043e1bebcdcf7a4. Seed 3: 97,825, 18, 5e9677a0ff945b4e.
+  Seed 1987: 115,189, 23, eb7e20996460b0e4.
+- Sirens (due, start, hand): seed 2: 27,231 / 32,044 / 6 and 66,986 / 67,800 / 13. Seed 3: 22,049 /
+  22,121 / 5 and 65,863 / 65,935 / 13. Seed 1987: 28,840 / 38,722 / 8 and 75,910 / 75,982 / 15.
+- The four rules hold. Lines started inside a quiet 4 / 4 / 5; starts of level 3 or 4 held back 0; hands
+  with one exchange 7 / 11 / 15; D1.m15 said once in each night (D1.164 Donnie 7.20 s, D1.165 Sal 10.80 s,
+  D1.166 Vince 12.20 s after the siren's start).
+- NOT HELD by it: rule 4's "never without a siren" (the room's `tests/room.street.nights.test.ts` holds it
+  for silent lengths).
+- Why the page's siren of seed 3 starts 192 ticks after the tests' (22,121 against 21,929): the page reads
+  the sound's list (`src/main.ts` line 263; `src/sound/index.ts` line 219; `src/core/systems.ts` line 50).
+
+HOW MANY SIRENS A NIGHT (the lead's question, 7:34 PM MT). Drawn in `src/scenes/room/street.ts`,
+`sirenHands`, lines 100 to 104: line 102 siren 1's hand (5 to 8); line 103 whether there is a second
+(`secondShare: 0.5`, line 44); line 104 the second's hand (13 to 16). The room's file, not mine.
+- The draw alone: seeds 1 to 20: two 15, one 5. Seeds 1 to 300: two 161, one 139. Seeds 1 to 10,000: two
+  4,984, one 5,016. Seeds 2, 3 and 1987 each draw two.
+- Sirens that started, seeds 1 to 20, street on, whole engine nights: SILENT LENGTHS: two in 12 nights
+  (seeds 1, 2, 3, 4, 6, 8, 9, 10, 15, 17, 18, 19), one in 8 (5, 7, 11, 12, 13, 14, 16, 20), none in 0. THE
+  LIST READ: two in 12, one in 8, none in 0, the same seeds. Seeds 11, 13 and 14 drew two and ended (6, 9
+  and 5 hands) before the second's hand.
+- The room's "none 30, one 165, two 105" over 300 paper nights is STATED by the room.
+
+THE SIREN AT A NIGHT'S END (not mended). The live page cuts all sound over a 0.05 s master fade when the
+night ends: `src/ui/system.ts` line 71, `src/ui/page/page.ts` lines 270 to 278, `src/main.ts` lines 363 to
+364, `src/sound/index.ts` lines 208 to 211, `src/sound/player.ts` lines 671 to 674, `src/sound/tuning.ts`
+line 51. Seed 2, THE LIST READ: the second siren starts at 67,800 and the night ends at 68,427: 627 ticks
+(10.45 s) of the 12 s file, 1.55 s cut; its sounding span ends at 68,411, 16 ticks before the end. What the
+cut sounds like is UNKNOWN: `npm run sound:nightguard` does not measure it.
+
+THE CIGAR (shown, not mended). With Sal's mouth put 1 mm off at seed 2, tick 40,048 (SILENT LENGTHS), the
+test fails as it should: `tests/men.cuts.test.ts` line 223, "it stands 1.000000 mm from where the cut
+action's own pose puts it". The trial was a scratch edit and is not in git.
+
+THE CAPTIONS AND THE ARMS (measured, not mended; b0de7215, `src/capture/testing/captionarm.ts`). A caption
+is drawn over everything (`src/ui/words3d.ts` lines 76 to 82 and 97: `depthTest: false`, render order
+1000), so no arm hides it; the tool counts the steps where an arm of the stand-ins stands between the eye
+and the caption's box. THE LIST READ, street on: seed 2: 167 of 9,365 caption steps (1.8 %), the most 39.3 %
+of the box (tick 52,912, A5.28). Seed 3: 307 of 12,557 (2.4 %), the most 51.3 % (tick 15,944, B3.09,
+Donnie's own left forearm). Seed 1987: 391 of 15,442 (2.5 %), the most 43.0 % (tick 44,756, A5.28). In all
+865 of 37,364 (2.3 %). The arms' widths are the tool's own (5.5 / 4.5 / 5.5 / 7 cm), not a drawn mesh.
+
+## THE WHOLE RUN (job 6)
+
+`npx vitest run`, once, alone, on `agent/core-street` fd6d906b, 7:52:30 to 8:08:25 PM MT: 953.5 s. 180 files:
+175 pass, 2 fail, 3 skipped. 1,916 tests: 1,872 pass, 6 fail, 38 skipped. `tests/sound.notebuy.test.ts`
+passed here (24 tests). Nights in the tests are SILENT LENGTHS, but for `tests/engine.pagenight.test.ts`.
+
+FAILED, 2 files, 6 tests:
+1. `tests/men.lookstand.test.ts`, 3 of 3, line 117 (the pin). Mine. The street makes another night, so the
+   three pinned counts moved: 21 to 16 (seed 2), 32 to 33 (seed 3), 27 to 29 (seed 1987). The rule (line
+   116) held: the old rule gives the same 16 / 33 / 29; 0 wrong from-points in 1,999 / 2,890 / 3,513 looks.
+   MENDED on `agent/core-street` only, 6f716e82 (the three pins, with a note); alone after it 3 of 3 pass,
+   69 s. On `agent/core` and main the pins stay 21 / 32 / 27. The whole was NOT run a second time.
+2. `tests/livesound.played.test.ts`, 3 of 16, lines 44, 165, 411. The sound's, not mine. The room's code
+   plays the street's three sounds (`src/scenes/room/street.ts` lines 191, 200, 204) and `src/sound/plan.json`
+   still plans them; `src/sound/PLAYED.md` lists 19 played rows where the code plays 22. Asked of the lead
+   at 8:10 PM MT, word for word: "On the tree that has the street, the sound's owner runs npm run
+   sound:played and takes street.car_pass, street.horn_far and street.siren_pass out of src/sound/plan.json,
+   so that tests/livesound.played.test.ts passes with the street on." No answer by the hand-over.
+
+SKIPPED, 38 tests in 8 files, none mine: `tests/faces.body.sal.test.ts` (8 of 8), `tests/faces.head.test.ts`
+(8 of 8), `tests/look.winding.test.ts` (4 of 4), `tests/scene.sal.joined.test.ts` (13 of 14),
+`tests/pipeline-faces.test.ts` (2 of 13), `tests/scene.sal.played.test.ts` (1 of 7),
+`tests/scene.sal.loading.test.ts` (1 of 7), `tests/scene.sal.places.test.ts` (1 of 2).
+
+EVERY PINNED NUMBER THE STREET MOVES IN MY TESTS (SILENT LENGTHS), as far as the whole run shows: the three
+chains and two last ticks (`tests/men.rowswhole.test.ts` lines 29 to 31), the four nights of
+`tests/engine.keysnight.test.ts`, the paper night of `tests/engine.test.ts`, the three counts of
+`tests/men.lookstand.test.ts`. `tests/talk.siren.test.ts` keeps its old numbers by switching the street off.
+
+## EVERY COMMAND, WITH ITS MINUTES ON THIS MACHINE (4 cores)
+
+| Command | Minutes |
+| --- | --- |
+| `npx tsc --noEmit` | 0.3 |
+| `npx vitest run` (the whole, alone, `agent/core-street`) | 15.9 |
+| `npx vitest run tests/engine.test.ts tests/engine.keysnight.test.ts tests/men.rowswhole.test.ts tests/men.cuts.test.ts tests/talk.siren.test.ts` | 5.1 alone, 6.3 beside other runs |
+| `npx vitest run tests/engine.pagenight.test.ts` (THE LIST READ) | 1.0 |
+| `npx vitest run tests/faces.look.night.test.ts` | 0.1 |
+| `npx vitest run tests/men.lookstand.test.ts` | 1.2 |
+| `npx tsx src/capture/testing/sirens.ts --none` (add `--street=off` for the old chains; SILENT LENGTHS) | 0.4 |
+| `npx tsx src/capture/testing/papernight.ts [seeds] [--street=off]` | 0.2 a night |
+| `npx tsx src/capture/testing/captionarm.ts 2 3 1987 --list [--at=TICK]` | 1 a night |
+| `npx tsx src/capture/testing/looktick.ts <out folder> 2 3 1987 review` | 1.7 |
+| `npm run -s take -- --preset review.hand --seed 27` | 0.5 |
+| `npm run -s take -- --preset hand.whole` | 0.2 |
+| `npm run sound:nightguard -- --seeds 2 --page` (the sound's tool) | 3.6 |
+| 20 whole nights in Node, one kind of timing (scratch) | 2.6 |
+
+## THE SCRATCH (never pushed, gone with the worktree)
+
+- `counts20.ts <from> <to> [--list]`: `startNight` of preset night.first with autoplay, stepped to the end,
+  then `sirenHands(seed, config.game.phases)` and `sirensOf(world)` printed. With `--list` it called
+  `readTheList()` of captionarm.ts first.
+- `drawn300.ts`: `sirenHands` alone over a range of seeds, counting one and two.
+- `captionstill.mjs --seed 3 --tick 15944`: the page through `tools/lib/page.mjs`, `setAutoplay(true)`,
+  stepped to the tick, `still("eyes")`; 1.8 min. It made the two stills sent to the lead at 7:31 PM MT.
+- `page192.ts`, `keys.ts`: the 192 ticks and the keys' ticks above.
+
+---
+
 # Hand-over of the engine's owner (the ninth one)
 
 Started Dec 2, 2026, 5:31 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
