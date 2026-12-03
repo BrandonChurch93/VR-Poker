@@ -1,3 +1,57 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_thirteen
+
+FIRST LINE: CALL 194 CANDIDATE `C194` (LIP MEND `6f1b3722` + POUCH `N9` OF SHEET V + `rides`/`ridesFromZ` BUILDER CODE) IS COMMITTED AND PUSHED ON `agent/blender-look` (`9295e179`), WITH ITS TESTS (`tests/look.rides.test.ts`, `tests/look.lip.test.ts`), ALL M105 (a)–(e) READS AND SHEETS (`four_faces_sheet_W`, `lp_sheet_W`), AND ALL THREE M105 POINT 5 UPPER-LID TRIALS (`U1`, `U2`, `U3` — SCRATCH TRIALS ONLY; `sal.json` ON BRANCH REMAINS `C194`).
+STATUS FROM LEAD (STATED, `r42` blind review): `C194` (`9295e179`) IS **HELD** (not joined). In Blender (`four_faces_sheet_W.jpg`), `C194` beat `B` (`96483569`), but in the game's own renderer (`bench.page.ts`, film and rough), `B` won decisively because under the game's overhead light `N9`'s protruding lower-lid pouch casts dark horizontal crescent shadow bars under both eyes on Rest/Scowl and jagged dark horizontal slashes on Smile/Laugh/Row LP. Next builder will plan the `N9` overhang / bench-lighting mend after manager direction.
+
+Written 3 December 2026 (06:30 UTC / 1:30 AM EST). Branch `agent/blender-look` (merged `origin/main` `81dfbfec` via `--no-ff`). Every number below is marked `MEASURED`, `STATED`, or `UNKNOWN`. No head is called passed or "good".
+
+## What is pushed, and what is not
+
+PUSHED on `agent/blender-look`:
+
+| commit | what | moves the head? |
+|---|---|---|
+| `merge origin/main` | Clean `--no-ff` merge of `origin/main` (`81dfbfec`) into `agent/blender-look` (`59621555`) | no |
+| `9295e179` | M105 (a), (b), (d): permanent `rides`/`ridesFromZ` in `sculpt.py` & `build_head.py`; Call 194 candidate `C194` (`6f1b3722` lip mend + `N9` pouch, iris kept at `25`) in `sal.json`; `tests/look.rides.test.ts` (3 tests, incl. byte-for-byte identity with no `rides` word) and `tests/look.lip.test.ts` (4 tests guarding the lip's mend on film & rough at LP and u0.6) | yes (`C194`) |
+| `547afc5f` | M105 (c), (e): `pair_sheet.py` updated to match row `S` beside F1's lower-left scowl panel `(300,956,900,1556)`; `four_faces_sheet_W.key.txt` and `four_faces_sheet_W.table.md` | no |
+| `684a1404` | M105 point 5: reproducible trial patches `U1.sal.patch`, `U2.sal.patch`, `U3.sal.patch` (relative to `C194`) and `upper_lid_sheet_X.key.txt` / `upper_lid_sheet_X.table.md` | no (trials only) |
+| this commit | `pipeline/blender/look/HANDOVER.md` updated with final solo whole `npx vitest run` count and `r42` hold note | no |
+
+NOT PUSHED:
+- `U1`, `U2`, `U3` are trials only (`out/work/h10/{U1,U2,U3}` + patches in `trials/letters/U{1,2,3}.sal.patch`); `pipeline/blender/sal/sal.json` on the branch remains `C194`.
+- Scratch stills & sheets under `out/work/h12/st/` and `out/work/h13/send/` (attached to `/root` in Heartbeat 2 and final HAND-OVER).
+- `references/approved/` untouched (`git status --short references/approved` empty before every commit).
+
+## Candidate `C194` (M105 (a)–(e), MEASURED)
+
+- Build (`rebuild_all.sh --only=ict_facekit`, 155 s):
+  - film: `52f2aaa88b32673bdb1c86cfaabcb5d0c9d24e363b40d725353a0ab3db95414d` (17,777 pts)
+  - rough: `1279bc691191bc4f6aebd0d9c40ad97a3eb5ba6bb40654babd69ab3a1db2cbd9` (7,902 pts)
+- Byte-for-byte `rides` identity (MEASURED): with `rides`/`ridesFromZ` code live and no `rides` word in `sal.json`, head matches `6f1b3722` byte-for-byte (`38c70f56...` / `86cabb8e...`); also enforced by `tests/look.rides.test.ts`.
+- Through table (`B` -> `C194`): 0 rows differ.
+- `mouthUpperUp` alone (`B` -> `C194`): Left p99 `1.691 -> 1.680`, squeeze_min `0.078 -> 0.195`; Right p99 `1.657 -> 1.648`, squeeze_min `0.084 -> 0.094`.
+- Lip back-face counts (`lip_counts.sh` & `tests/look.lip.test.ts`): `0/0 px` across all mixes on film and rough (vs `B` `445/311 px` at LP and `585/252 px` at u0.6).
+- Four cigar reads (`B` -> `C194`): `cigar_hold` faceC film `0.38/0.86 -> 0.48/1.31` mm, rough `0.30/1.24 -> 0.28/1.63` mm; `cigar_inside` rough faceC `42 -> 40`; `end_seen` faceC `46.0 (0.79) -> 47.0 (0.80)`.
+- Rest eye / stretch (`B` -> `C194`): pouch `4.3 -> 9.3 mm at 13 mm under`; `eyeLookDownLeft` squeeze_min `0.090 -> 0.048` (2 tris < 0.09, 0.08 mm2); smile p99 `2.697 -> 2.219`, face C p99 `2.819 -> 2.635`.
+
+## M105 point 5 upper-lid trials on `C194` (Sheet X, MEASURED, trials only)
+
+All three have 0 through diffs and 0 cigar-read diffs vs `C194`, and 0 px lower-lid pupil cut on laughs `C` and `LP` (player `pu_low = 1.00`, `below_px = 3–5 px`; front `below_px = 2–5 px`):
+
+- `U1` (`U1.sal.patch`, `C194 + hood H`): film `fb05f7c22617b5ec`, rough `f22f7c15fa979969`. Hood at 2/4/6/8/10 mm: `+4.2/+6.5/+7.2/+8.0/+8.7 mm` (front, vs `C194` `+3.5/+5.4/+4.9/+5.0/+5.2`). `face C p99` `2.635 -> 2.973`, `eyeLookDownLeft squeeze_min` `0.048 -> 0.051`.
+- `U2` (`U2.sal.patch`, `C194 + hood H + rolled lower lid`): film `755b1b0a7a463af9`, rough `8f936604a6c583a2`. Same hood H + pouch `11.0 mm at 10 mm under` (front) / `11.2 mm at 12 mm under` (player). `face C p99` `2.635 -> 2.973`, `eyeLookDownLeft squeeze_min` `0.048 -> 0.086`, `eyeBlinkLeft p99` `3.320 -> 3.509`.
+- `U3` (`U3.sal.patch`, `C194 + lash line` starting at `[0.0247, 0.0016]` to stay out of inner corner): film `d009720844184259`, rough `72fe980d98d31a26`. Pure paint (`heightM: 0.0`), 0 geometry/stretch/through/cigar diffs vs `C194`. `eye_px.py` front R: edge `59, 135, 3 px < 90` (vs `C194` `96, 134, 0 px`), corner `108, 0 px < 90` (identical to `C194` `108, 0 px`); player R: edge `67, 139, 2 px`, corner `109, 0 px` (identical to `C194` `109, 0 px`).
+
+## Clean solo whole verification on `684a1404` (MEASURED)
+
+- `.tools` symlinks under `out/work/h10/trees/*` removed before running vitest.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run` (solo, 911.54 s): **180 passed | 1 skipped (181 test files), 1880 passed | 26 skipped (1906 tests), 0 failed**.
+  - `tests/look.rides.test.ts`: 3 passed; `tests/look.lip.test.ts`: 4 passed; `tests/look.winding.test.ts`: 4 passed; `tests/look.clay.test.ts`: 2 passed; `tests/faces.head.test.ts`: 8 passed.
+  - Skipped: 26 tests requiring built `sal-body.{film,rough}.glb` / `BUILT_FILES_ON_MAIN` (not built on this machine).
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_twelve
 
 FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED BY THIS BUILDER: THE LIP'S MEND (`sculpt.carryFloor` in
