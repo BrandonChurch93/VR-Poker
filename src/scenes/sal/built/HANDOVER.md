@@ -16,10 +16,13 @@ no credential was used.
   `sal:played` and `sal:places`. Nothing else was changed. `src/scenes/sal/puppet/`, `src/scenes/sal/character.ts`
   and `src/core/` are other owners'.
 - `BUILT_FILES_ON_MAIN` in `shipped.ts` is `false`. I did not turn it on. MEASURED by reading my tip: it reads false.
-- THE BUILT FILES THESE NUMBERS ARE OF: the body's film file sha256 `c7449a91...08a8e60` (`out/work/sal/`, with
-  its record and a copy of `body.json`), the head's film file `8a8b33f7...` (`out/work/look/ict_facekit/`). They
-  are not in git. To make them: PART TWO, section 4, and one more copy:
-  `cp ../wt-sal/pipeline/blender/sal/body.json out/work/sal/body.json`.
+- THE BUILT FILES. THE TABLES OF THE TIP are of the body `agent/blender-sal` `7e61b511` (the body's seventh
+  builder's push of 5:31 PM MT, built here at 5:38 PM MT): film `8ae22842...22f06626`, rough `2d872377...67c15113`
+  (both MEASURED the same as the builder's message), and of the head's film file `8a8b33f7...` (not rebuilt).
+  EVERY NUMBER OF SECTION 3 AND THE WHOLE RUN are of the body before it: film `c7449a91...08a8e60`
+  (`agent/blender-sal` `3cb414af`). On the new body only the thirteen files were run (section 3.10).
+  The files are in `out/work/sal/` and `out/work/look/ict_facekit/`, not in git. To make them: PART TWO,
+  section 4 (the body's part of its one line alone, if the head has not moved).
 - THE TESTS BEFORE A PUSH are now thirteen files: `tests/men.test.ts` and twelve `tests/scene.sal.*`
   (new here: `beat`, `tell`, `seat`, `headtop`). `npx vitest run tests/scene.sal tests/men.test.ts`.
 - THE WHOLE RUN, MEASURED once, alone, 4:48 to 5:01 PM MT: `npx vitest run` on tip `9f10ebd7` with the two built
@@ -39,7 +42,8 @@ no credential was used.
 | `c92e151a` | THE TELL'S ROW (job 3): `played.ts` (`tellAt`, `TELL_WORD`, `TELL_PERFORMANCE`), `table.ts`, `PLAYED.md`, `tests/scene.sal.tell.test.ts`. THE THREE WAYS of laying the beat across the face's step (`BEAT_ACROSS`, `beatLaid`), "none" drawn. `seat.eyeHalfM` (job 5), `tests/scene.sal.seat.test.ts`. `places.json` `head.top` and `headTop` (job 4), `tests/scene.sal.headtop.test.ts` |
 | `9f10ebd7` | THE BEAT AT A TAKE AND A LET-GO (the lead's yes, 4:38 PM MT): `man.ts` `beatAtMarks`, `takesAndLetGoes`; the test of the 2 mm is now a plain test. The bench's address words `beat=off` and `across=`; `bench.strip.py` |
 | `b0db7202` | THE LARGER STRIP's tools: `bench.shots.mjs` `--beatAim head`, `bench.strip.py` `--png` and the table of the shoulder joints |
-| the tip | this hand-over (this file alone) |
+| `611ce672` | this hand-over as sent at 5:12 PM MT |
+| the tip | THE TABLES ON THE BODY `7e61b511` (`beat.json` from the record's own `laughBeat`, `places.json`, `bounds.json`, `PLAYED.md`) and this file |
 
 Job 1 (the two failing tests) needed no commit of mine: section 3.1.
 
@@ -50,11 +54,9 @@ Job 1 (the two failing tests) needed no commit of mine: section 3.1.
    ruled out (it breaks the on-step rule of the kit). "steps" is built and measured, not drawn.
 2. D2.38 HAS NO BEAT (the lead's ruling B, 4:16 PM MT): its baked face file holds no pulse. No beat is made up by
    the scene or the body. The lead put the question to the faces' next owner. OPEN.
-3. `laughBeat` IS NOT IN THE BUILT RECORDS (ruling A): the lead agreed it should be a top-level key of
-   `record.seated.film.json` and `record.seated.rough.json`. Until then `beat.json` is made from my copy of the
-   body's source `pipeline/blender/sal/body.json` (copied to `out/work/sal/body.json`), and PLAYED.md names it a
-   copy. When the records carry it: `played.tool.ts` reads the record first already; delete the copy and run
-   `npm run sal:played`. OPEN, the body's builder's.
+3. `laughBeat` IS IN THE BUILT RECORDS NOW (ruling A; the body `7e61b511`): CLOSED. `npm run sal:played` wrote
+   `beat.json` from `record.seated.film.json`, key `laughBeat` (MEASURED: the same 9 degrees, the same two
+   bones, share 1 each). No copy of `body.json` is needed any more.
 4. THE TELL'S ROW HAS NO EASE OUT when the word is taken off part way: no tick says when it was taken off.
    REQUEST, sent to the lead, who passes it to the engine's owner for its hand-over (not now: it happened 0 times
    in three nights): `src/core/world.ts` and `src/scenes/sal/puppet/system.ts`, a tick of the taking-off beside
@@ -91,8 +93,14 @@ Job 1 (the two failing tests) needed no commit of mine: section 3.1.
     Nobody has read a picture of it. To show it: the bench's `--only
     beat` with `--beatRow sal.action.deal.2 --beatLine D1.14` (or `sal.action.fold.3` under A6.66) and the
     strip tool.
-11. THE BODY'S RECORD NAMES THE TWO MEN THE WRONG WAY ROUND in `cardLeaves[].to` of the three deal-the-draw
-    rows (section 3.7). A request for the body's builder, sent to the lead at 5:06 PM MT. OPEN.
+11. THE BODY'S RECORD NAMED THE TWO MEN THE WRONG WAY ROUND in `cardLeaves[].to` (section 3.7). MENDED by the
+    body's builder in `7e61b511`. MEASURED by reading the new record: deal-the-draw 1: steps 15 and 22 Donnie,
+    30 You, 38 Sal; 2: 15 You, 24 and 32 Vince, 41 Sal; 3: 14 Donnie, 21 You, 28 Vince, 35 and 40 Sal; the three
+    `deal` rows begin with Donnie too. CLOSED.
+12. THE WHOLE RUN WAS NOT MADE AGAIN ON THE BODY `7e61b511`: no time was left. The next owner's first job.
+13. THE TWO RECORDS' sha256 built here differ from the body's builder's message (film `22c6dc24...` here against
+    `66196e58...`; rough `9616ec38...` against `7883ab25...`), while both `.glb` are the same. UNKNOWN why (not
+    looked into). Told to the lead.
 
 ## 3. What was measured (the numbers, with the files they are of)
 
@@ -280,6 +288,19 @@ Past 20 degrees: 204.27 s. Roll: 0 always. The script that counts it is not in g
   built but not finished; everything else is a plain stand-in shape."), which does not name the draw. By M45
   the build writes no new sentence: the words are the manager's to give. None is written here.
 
+### 3.10 The body `7e61b511` (5:32 to 5:45 PM MT)
+
+STATED by the body's builder (5:32 PM MT): only the mesh `sal_shirt` changed (the collar; 2,256 points, was
+1,696); of 133 rows only `sal.answer.hands.head.sal.1` moves otherwise; steps and seconds of every row are the
+same; `laughBeat` is a top-level key of both records; `cardLeaves[].to` is mended; a new key `collar.fit` that
+nothing of the scene reads. MEASURED here: `bash pipeline/blender/sal/make_body.sh quick` in `../wt-sal` at
+`7e61b511`, 6 min 2 s; both `.glb` sha256 as the builder's; `npm run sal:played` and `npm run sal:places`
+changed `beat.json` (its `from` line), `places.json` (the body's sha256) and `bounds.json` (the body's sha256; the shirt's
+points in the file 3,011 to 3,585, in the rough file 1,343 to 1,637; the largest change of a length 1.8 mm, the
+trousers' highest point, in the one row that moves otherwise) and `PLAYED.md` (line numbers of `man.ts` only); `seconds.json`, `cigar.json` and
+`shows.json` did not change. On these files and tables: `npx tsc --noEmit`
+clean; the thirteen files 13 passed, 104 tests, 139 s (5:41 PM MT). Nothing else was measured on the new body.
+
 ## 4. Every command, with its minutes (MEASURED here unless marked)
 
 | Command | Time |
@@ -293,7 +314,8 @@ Past 20 degrees: 204.27 s. Roll: 0 always. The script that counts it is not in g
 | `npx vitest run` (the whole, alone) | 13 min 11 s (173 files, 1,773 tests) |
 | `node src/scenes/sal/built/bench.shots.mjs --only beat --beatTicks "$(seq -s, 8 60)" --beatAim head --to out/work/sal_strip2/none --across none` | 110 s (53 stills); the same with `--across steps` (111 s), and with `--beat off` in place of `--across` (106 s). ONE AT A TIME: a second bench beside the first does not come up |
 | `python3 src/scenes/sal/built/bench.strip.py out/work/sal_strip2/send d210 4 out/work/sal_strip2/steps out/work/sal_strip2/off out/work/sal_strip2/none --png` | 3 s (14 sheets, the key, the joints' table) |
-| the body's build, the head's build, the other bench sets | PART TWO, section 4 |
+| `bash pipeline/blender/sal/make_body.sh quick` (in `../wt-sal`, at `7e61b511`) | 6 min 2 s |
+| the head's build, the other bench sets | PART TWO, section 4 |
 
 The bench starts its own dev server (port 5197) and its own browser and closes them itself. Do not save a file
 under `src/` of the tree it runs in while it runs. A job left in the background needs `(set -m; cmd >log 2>&1 &)`.
@@ -305,7 +327,10 @@ Do NOT merge `agent/faces` past `41c3cdfd`. Tips never to join at: `63996fe1` an
 
 ## 5. The next steps for a fresh owner, in order
 
-1. THE REVIEWER'S ANSWER ON THE LARGER STRIP, through the lead. Then set `BEAT_ACROSS` in `man.ts` to the way the lead
+0. THE WHOLE `npx vitest run`, alone, on the body `7e61b511` (13 minutes): name what fails (section 2, items 8
+   and 12). And one look at the bench's stills on the new collar if the lead asks (`--only rest`, 5 s).
+1. THE REVIEWER'S ANSWER ON THE LARGER STRIP, through the lead (the strip is of the body before `7e61b511`; the
+   shirt's collar differs in it, the shoulders' beat does not: the same table and the same bones). Then set `BEAT_ACROSS` in `man.ts` to the way the lead
    rules ("none" or "steps"), run the thirteen files, push. Nothing else changes: both ways pass every test.
 2. THE EASE BESIDE A TAKE OR A LET-GO stays the cut's 9 steps (the lead, 4:50 PM MT). If a reviewer of a laugh
    under a deal or a fold (section 2, item 10) leads to another length: `markSteps` in `man.ts` (`joinSal`). It

@@ -1,7 +1,7 @@
 {
  "about": "Made by `npm run sal:places` from the body's and the head's film files (src/scenes/sal/built/bounds.ts). Do not edit by hand. Each mesh of the built Sal over every step of every performance, seated: how low and how high any point of it stands above the floor (metres), and, for a skinned mesh with no bone at or under the chest, a ball in the mesh's own space that holds every point in every step with marginM on top. load.ts leaves three.js's culling on for a mesh with a ball when the file it loads has the same count of points (the film's under `meshes`, the rough's under `rough`), performances and steps; every other skinned mesh is never culled, as before. A height here is of the performances alone: the look's turn of the shoulders and the head and the breath come on top for the meshes under the chest.",
  "from": {
-  "body": "c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60"
+  "body": "8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626"
  },
  "performances": 133,
  "steps": 5059,
@@ -29,7 +29,7 @@
    "points": 9392,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4763,
+   "yMinM": 0.4764,
    "yMaxM": 1.4391,
    "highestAt": "sal.answer.use.ball.head.sal.1 step 10",
    "ball": null
@@ -53,7 +53,7 @@
    "ball": null
   },
   "sal_shirt": {
-   "points": 3011,
+   "points": 3585,
    "skinned": true,
    "underChest": true,
    "yMinM": 0.7568,
@@ -91,15 +91,15 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.2538,
-   "yMaxM": 0.6759,
+   "yMaxM": 0.6741,
    "highestAt": "sal.answer.hands.head.sal.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4648,
-     0.0951
+     0.464,
+     0.0955
     ],
-    "radiusM": 0.4353
+    "radiusM": 0.4346
    }
   },
   "sal_waistcoat": {
@@ -225,7 +225,7 @@
    "points": 3235,
    "skinned": true,
    "underChest": true,
-   "yMinM": 0.4763,
+   "yMinM": 0.4764,
    "yMaxM": 1.439,
    "highestAt": "sal.answer.use.ball.head.sal.1 step 10",
    "ball": null
@@ -249,7 +249,7 @@
    "ball": null
   },
   "sal_shirt": {
-   "points": 1343,
+   "points": 1637,
    "skinned": true,
    "underChest": true,
    "yMinM": 0.7568,
@@ -287,15 +287,15 @@
    "skinned": true,
    "underChest": false,
    "yMinM": 0.254,
-   "yMaxM": 0.6759,
+   "yMaxM": 0.6741,
    "highestAt": "sal.answer.hands.head.sal.1 step 3",
    "ball": {
     "centre": [
      0,
-     0.4649,
-     0.0939
+     0.4641,
+     0.0943
     ],
-    "radiusM": 0.4344
+    "radiusM": 0.4337
    }
   },
   "sal_waistcoat": {
