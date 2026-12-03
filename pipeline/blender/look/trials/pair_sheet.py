@@ -13,22 +13,39 @@ heads = [a.split('=', 1) for a in sys.argv[3].split(',')]; rows = [a.split('=', 
 font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 17)
 views = [('player', "player's eye"), ('front', 'front')]
 f = Image.open('out/work/look/ref/F1.png').convert('RGB')
-panels = (((300, 60, 900, 660), 'a copy of F1: its rest panel'), ((1500, 60, 2100, 660), 'a copy of F1: its laughing panel'))
+panels = (
+    ((300, 60, 900, 660), 'a copy of F1: its rest panel'),
+    ((1500, 60, 2100, 660), 'a copy of F1: its laughing panel'),
+    ((300, 956, 900, 1556), 'a copy of F1: its scowl panel'),
+)
+def panel_for(r):
+    if r == 'S':
+        return 2
+    if r in ('X', 'C', 'W', 'L', 'LP'):
+        return 1
+    return 0
 def save(W, base):
     W.save(base + '.png'); J = W.resize((1568, int(W.size[1] * 1568 / W.size[0])), Image.LANCZOS) if W.size[0] > 1568 else W
     J.save(base + '.jpg', quality=90); print(base, W.size, J.size)
 s, lab = 600, 24
 foot = sys.argv[5] if len(sys.argv) > 5 else ''
-W = Image.new('RGB', ((len(rows) + 1) * s, len(heads) * 2 * (s + lab) + (lab + 4 if foot else 0)), 'white'); d = ImageDraw.Draw(W)
+# Each row is one expression: [heads at player's eye] | [matching F1 panel] | [heads at front]
+cols = len(heads) * 2 + 1
+W = Image.new('RGB', (cols * s, len(rows) * (s + lab) + (lab + 4 if foot else 0)), 'white'); d = ImageDraw.Draw(W)
 if foot:
-    d.text((5, len(heads) * 2 * (s + lab) + 3), foot, fill='black', font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14))
-for h, (tag, hn) in enumerate(heads):
-    for b, (v, vn) in enumerate(views):
-        y = (h * 2 + b) * (s + lab)
-        for k, (r, rn) in enumerate(rows):
-            W.paste(Image.open('%s/%s/%s_%s.png' % (st, tag, r, v)).convert('RGB').crop((146, 38, 746, 638)), (k * s, y + lab))
-            d.text((k * s + 5, y + 2), '%s | %s | %s' % (hn, rn, vn), fill='black', font=font)
-        W.paste(f.crop(panels[b][0]), (len(rows) * s, y + lab)); d.text((len(rows) * s + 5, y + 2), panels[b][1], fill='black', font=font)
+    d.text((5, len(rows) * (s + lab) + 3), foot, fill='black', font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14))
+for i, (r, rn) in enumerate(rows):
+    y = i * (s + lab)
+    pj = panel_for(r)
+    for h, (tag, hn) in enumerate(heads):
+        W.paste(Image.open('%s/%s/%s_player.png' % (st, tag, r)).convert('RGB').crop((146, 38, 746, 638)), (h * s, y + lab))
+        d.text((h * s + 5, y + 2), "%s | %s | player's eye" % (hn, rn), fill='black', font=font)
+    W.paste(f.crop(panels[pj][0]), (len(heads) * s, y + lab))
+    d.text((len(heads) * s + 5, y + 2), panels[pj][1], fill='black', font=font)
+    for h, (tag, hn) in enumerate(heads):
+        c = len(heads) + 1 + h
+        W.paste(Image.open('%s/%s/%s_front.png' % (st, tag, r)).convert('RGB').crop((146, 38, 746, 638)), (c * s, y + lab))
+        d.text((c * s + 5, y + 2), '%s | %s | front' % (hn, rn), fill='black', font=font)
 save(W, out)
 ew, eh, lab = 430, 199, 22; font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
 E = Image.new('RGB', ((len(heads) + 1) * ew, len(views) * len(rows) * (eh + lab) + (lab + 18 if foot else 0)), 'white'); d = ImageDraw.Draw(E); y = 0
@@ -42,7 +59,7 @@ for v, vn in views:
         for h, (tag, hn) in enumerate(heads):
             E.paste(Image.open('%s/%s/%s_%s.png' % (st, tag, r, v)).convert('RGB').crop((191, 154, 621, 353)), (h * ew, y + lab))
             d.text((h * ew + 5, y + 2), '%s | %s | %s' % (hn, rn, vn), fill='black', font=font)
-        j = 1 if r in ('X', 'C', 'W', 'L') else 0   # the smile and the laugh stand beside F1's laughing eyes, the others beside its rest eyes
+        j = panel_for(r)
         E.paste(fe[j], (len(heads) * ew, y + lab)); d.text((len(heads) * ew + 5, y + 2), panels[j][1] + ', the eyes', fill='black', font=font)
         y += eh + lab
 save(E, out + '.eyes')
