@@ -47,7 +47,7 @@ s("street.horn_far","beds",3,"one",3,1,1,"the street beyond the wall","rarely",
 s("street.siren_pass","beds",3,"one",12,1,1,"the street beyond the wall","once or twice a night; the men go quiet until it has passed",
   "a 1980s police siren approaching, passing and fading, muffled by the wall","a modern European two-tone siren, a close siren",
   "A 1980s American police car siren approaching, passing by outside and fading away, heard muffled through a wall from indoors.")
-s("bed.radio_static","beds",1,"loop",15,1,1,"the radio on the shelf","always under the radio music, placed at the radio",
+s("bed.radio_static","beds",1,"loop",15,1,1,"the radio on the shelf","in the gap between two pieces of music on the radio; never under the music",
   "the soft hiss and faint crackle of an AM transistor radio between words","white noise blast, tuning squeals, digital artefacts",
   "Soft AM transistor radio static, gentle hiss with faint crackle, steady and quiet.",0.5)
 
@@ -189,8 +189,8 @@ s("cigar.draw","fire",2,"perf",5,1,3,"the tip of Sal's cigar","Sal draws on the 
   "tobacco crackling faintly as the ember brightens","a campfire crackle, paper burning",
   "A lit cigar being drawn on, the ember crackling faintly, very close, several separate draws.")
 s("cigar.ash","fire",3,"perf",4,1,3,"the ashtray","ash tapped into the glass ashtray",
-  "a cigar tapped twice on the rim of a heavy glass ashtray","a cigarette flick",
-  "A cigar tapped twice against the rim of a heavy glass ashtray, soft taps, several separate times.")
+  "cigar ash let fall into a glass ashtray: one short, soft, dry, papery hiss as the ash crumbles and sifts down","a tap, a knock, a thump, a hand on a table, a sizzle in water, a match, a cigarette flick",
+  "Dry cigar ash crumbling off the tip of a cigar and sifting softly into a glass ashtray, one short, soft, papery hiss, like a pinch of fine dry sand let fall, very quiet and gentle.")
 s("cigar.cut","fire",3,"perf",3,1,2,"the cutter","the player cuts a cigar (the cigar is built last)",
   "a steel guillotine cutter snipping the cap off a cigar: one crisp crunch","scissors on paper",
   "A steel guillotine cigar cutter snipping the cap off a cigar, one crisp crunch, twice.")
@@ -218,8 +218,8 @@ s("peanut.plop","small",2,"perf",4,1,2,"Sal's glass","a peanut lands in a glass 
   "a peanut dropping into a tumbler of whiskey: a small plop and a tick on the glass","a stone into a pond",
   "A single peanut dropped into a glass tumbler half full of whiskey, small plop and a tick on the glass, twice.")
 s("peanut.ashtray","small",3,"perf",3,1,2,"the ashtray","a peanut lands in the ashtray",
-  "a peanut tinking into a heavy glass ashtray","a coin",
-  "A single unshelled peanut dropped into a heavy glass ashtray, small tink, twice.")
+  "one peanut in its shell dropped into a heavy glass ashtray: one light, dry tick on thick glass with a short glassy ring; heard to be glass","a coin, a marble, a pebble, metal, a knock on wood, two hits",
+  "A single peanut in its shell dropped once into a heavy, empty glass ashtray, one light, dry tick on thick glass with a short glassy ring.")
 s("peanut.land","small",3,"perf",4,1,3,"where it lands","a peanut lands on the felt or the floor",
   "a peanut landing on felt, and one skittering across a wood floor","hail",
   "A single unshelled peanut dropped onto a felt table, then one skittering across a wooden floor, separate.")
@@ -239,8 +239,8 @@ s("lamp.swing","small",3,"one",3,1,1,"the lamp chain and shade","after a pull, t
   "a ball chain ticking against an enamel metal shade as it swings to rest","wind chimes",
   "A ball chain swinging and ticking against a metal lamp shade, slowing to rest.")
 s("watch.button","small",2,"perf",3,1,3,"the watch on the player's wrist","the help button on the wrist is pressed",
-  "the pusher of a metal wristwatch pressed: a tiny mechanical click","a beep, a chime, any interface sound",
-  "The metal pusher button on a mechanical wristwatch pressed once, tiny mechanical click, several separate presses.")
+  "the small side button of a wristwatch pressed with a fingertip: one tiny, light, high tick, barely there","a big button, a keyboard key, a mouse click, a light switch, a camera shutter, a beep, a chime, any interface sound",
+  "The tiny side button of a small wristwatch pressed gently with a fingertip, one very faint, light, high tick, delicate and barely audible.")
 
 # ---------------- the room and the men's clothes ----------------
 s("chair.creak","room",2,"perf",6,1,4,"the man's chair","a man leans back or shifts his weight",

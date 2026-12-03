@@ -26,7 +26,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:33:31 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:32:59 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `ext.end`: held to the peak on the file that ships (Decision B59), at no cost: the shipped files' loudest decoded samples were opus -1.3 dB, mp3 -0.8 dB against the limit -1 dB; the lossless cut was turned down 0.3 dB in 1 step (each step: the overshoot then measured and 0.1 dB) and both sets encoded again; now opus -1.4 dB, mp3 -1.3 dB.
 - `ext.end`: take 1, the whole take (1.480 s; its sound runs 0 to 1.32 s); turned down 1 dB (true peak 0 dB, over -1 dB); `public/audio/opus/sfx/ext.end.ogg` (22106 bytes, decodes to 1.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/ext.end.mp3` (36884 bytes, decodes to 1.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))

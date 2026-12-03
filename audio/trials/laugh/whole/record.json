@@ -1,0 +1,247 @@
+{
+ "what": "A cut of the laugh's take for Brandon's ear only (the manager's call M75, Dec 2, 2026, 3:38 PM MT), the film \"Test Talk 12\". NOT SHIPPED and not in the game: nothing under public/audio/ or audio/voice/cuts/ was written. How it sounds is UNKNOWN until he has heard it.",
+ "written": "Dec 2, 2026, 3:43 PM MT",
+ "row": "C6.21",
+ "name": "whole",
+ "film": "Test Talk 12",
+ "take": "audio/voice/source/peanut.note.wordless.wav",
+ "takeSha256": "73cc5038dabc2a83ed2f845f57b2aaf0b7f6f34f2660030a08025203346872e3",
+ "start": 4.34,
+ "end": 9.2,
+ "seconds": 4.86,
+ "startBy": "0.03 s before the first run of the laugh's measure that is 0.3 s or longer (4.37 to 4.89 s of the scene); it lies in the measured silence of 4.06 to 4.37 s",
+ "endBy": "the take's end",
+ "marks": [
+  {
+   "name": "laugh: one unbroken run",
+   "pass": true,
+   "value": 0.52,
+   "detail": "the longest unbroken run is 0.52 s (at least 0.3 s asked); 8 runs: 0.03 to 0.55 s (0.52 s); 0.73 to 0.80 s (0.07 s); 1.20 to 1.62 s (0.42 s); 1.86 to 2.00 s (0.14 s); 2.25 to 2.69 s (0.44 s); 2.96 to 3.03 s (0.07 s); 3.45 to 3.79 s (0.34 s); 4.56 to 4.64 s (0.08 s); counted in slices of 10 ms within 25 dB of the loudest slice, each slice by its mean level, dips under 0.15 s joined"
+  },
+  {
+   "name": "laugh: no silence inside",
+   "pass": false,
+   "value": 0.7700000000000005,
+   "detail": "the widest silence between the first and the last sound is 0.77 s (under 0.3 s asked); the silences: 0.18, 0.40, 0.24, 0.25, 0.27, 0.42, 0.77 s"
+  },
+  {
+   "name": "laugh: length",
+   "pass": false,
+   "value": 4.86,
+   "detail": "the cut is 4.860 s long (no longer than 4 s asked)"
+  }
+ ],
+ "marksPass": false,
+ "runs": [
+  {
+   "start": 0.03,
+   "end": 0.55
+  },
+  {
+   "start": 0.73,
+   "end": 0.8
+  },
+  {
+   "start": 1.2,
+   "end": 1.62
+  },
+  {
+   "start": 1.86,
+   "end": 2
+  },
+  {
+   "start": 2.25,
+   "end": 2.69
+  },
+  {
+   "start": 2.96,
+   "end": 3.03
+  },
+  {
+   "start": 3.45,
+   "end": 3.79
+  },
+  {
+   "start": 4.56,
+   "end": 4.64
+  }
+ ],
+ "edges": {
+  "firstTenMsMeanDb": -71.9,
+  "lastTenMsMeanDb": -85,
+  "note": "the mean level of the first and the last 10 ms of the stretch, read on the take before the fades"
+ },
+ "wordsHeard": {
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz",
+  "ran": true,
+  "first": {
+   "model": "small.en",
+   "heard": "Ha ha ha ha ha ha ha!",
+   "pass": true,
+   "want": [],
+   "got": [],
+   "missing": [],
+   "twice": [],
+   "neighbour": [],
+   "other": [],
+   "syllablesLeftOut": [
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha",
+    "ha"
+   ]
+  },
+  "second": {
+   "model": "medium.en",
+   "heard": "Hehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehe",
+   "pass": true,
+   "want": [],
+   "got": [],
+   "missing": [],
+   "twice": [],
+   "neighbour": [],
+   "other": [],
+   "syllablesLeftOut": [
+    "hehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehehe"
+   ]
+  },
+  "verdict": "passed",
+  "pass": true,
+  "fault": false,
+  "remake": false,
+  "listenFirst": false,
+  "by": "the first hearing"
+ },
+ "cut": {
+  "file": "audio/trials/laugh/whole/cuts/C6.21.wav",
+  "bytes": 466638,
+  "sha256": "4dd396466f3fe2feb69aeb1ae2e2d9821a0088af802a729fe44fca659a9e95d4",
+  "seconds": 4.86,
+  "peakDb": -0.4,
+  "timing": "audio/trials/laugh/whole/cuts/C6.21.json"
+ },
+ "level": {
+  "gainDb": -0.6,
+  "peakHold": null,
+  "voiceLufs": -19,
+  "truePeakMaxDb": -1
+ },
+ "files": {
+  "opus": {
+   "file": "audio/trials/laugh/whole/opus/voice/C6.21.ogg",
+   "bytes": 38748,
+   "sha256": "00db55f7eebf1a6e",
+   "seconds": 4.86,
+   "channels": 1,
+   "rate": 48000,
+   "peakDb": -1.2,
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the shipped file decodes: 233280 samples at 48000 Hz",
+     "PASS: the shipped file's length: 4.860 s on disk against 4.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+    ]
+   },
+   "lufs": -20.2,
+   "timing": "audio/trials/laugh/whole/opus/voice/C6.21.json",
+   "sha256Whole": "00db55f7eebf1a6e3b8423846d744eedd593643c3a44cf12d23505a7c6ac3af4",
+   "gainInTheMix": {
+    "gainDb": 0.2,
+    "by": "peak",
+    "heldDb": 1
+   }
+  },
+  "mp3": {
+   "file": "audio/trials/laugh/whole/mp3/voice/C6.21.mp3",
+   "bytes": 39380,
+   "sha256": "a59d73e3fe07b1fe",
+   "seconds": 4.86,
+   "channels": 1,
+   "rate": 48000,
+   "peakDb": -1.6,
+   "readBack": {
+    "pass": true,
+    "lines": [
+     "PASS: the shipped file decodes: 233280 samples at 48000 Hz",
+     "PASS: the shipped file's length: 4.860 s on disk against 4.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+     "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+    ]
+   },
+   "lufs": -20.5,
+   "timing": "audio/trials/laugh/whole/mp3/voice/C6.21.json",
+   "sha256Whole": "a59d73e3fe07b1fefb5228e3ea59799af4c3ed2619d0a06992dcd62dc8ec86ec",
+   "gainInTheMix": {
+    "gainDb": 0.6,
+    "by": "peak",
+    "heldDb": 0.9
+   }
+  }
+ },
+ "readBackPass": true,
+ "entry": {
+  "id": "C6.21",
+  "piece": "peanut.note",
+  "speaker": "Vince",
+  "kind": "line",
+  "source": "audio/trials/laugh/whole/cuts/levelled/C6.21.wav",
+  "gainDb": -0.6,
+  "seconds": 4.86,
+  "timing": {
+   "passed": true,
+   "state": "no words",
+   "by": "nothing to time",
+   "why": "the row has no spoken word",
+   "toleranceSeconds": 0.1,
+   "sound": {
+    "from": 0.03,
+    "to": 4.74
+   },
+   "firstWordAfterSound": null,
+   "words": []
+  },
+  "files": {
+   "opus": {
+    "file": "audio/trials/laugh/whole/opus/voice/C6.21.ogg",
+    "bytes": 38748,
+    "sha256": "00db55f7eebf1a6e",
+    "seconds": 4.86,
+    "channels": 1,
+    "rate": 48000,
+    "peakDb": -1.2,
+    "readBack": {
+     "pass": true,
+     "lines": [
+      "PASS: the shipped file decodes: 233280 samples at 48000 Hz",
+      "PASS: the shipped file's length: 4.860 s on disk against 4.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+      "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+     ]
+    },
+    "lufs": -20.2,
+    "timing": "audio/trials/laugh/whole/opus/voice/C6.21.json"
+   },
+   "mp3": {
+    "file": "audio/trials/laugh/whole/mp3/voice/C6.21.mp3",
+    "bytes": 39380,
+    "sha256": "a59d73e3fe07b1fe",
+    "seconds": 4.86,
+    "channels": 1,
+    "rate": 48000,
+    "peakDb": -1.6,
+    "readBack": {
+     "pass": true,
+     "lines": [
+      "PASS: the shipped file decodes: 233280 samples at 48000 Hz",
+      "PASS: the shipped file's length: 4.860 s on disk against 4.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+      "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.6 dB against -1.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+     ]
+    },
+    "lufs": -20.5,
+    "timing": "audio/trials/laugh/whole/mp3/voice/C6.21.json"
+   }
+  }
+ }
+}

@@ -218,6 +218,22 @@ const blendHand = (a: V3, b: V3, u: number): V3 => {
   return p;
 };
 
+/**
+ * A move that begins at a cut (the lead's ruling B237): eased in and out, with no snap, so that a hand, or a
+ * thing a hand held, goes no further in one puppet step at a cut than it does inside an action that runs whole.
+ */
+const ease = (u: number): number => {
+  const x = clamp(u, 0, 1);
+  return x * x * (3 - 2 * x);
+};
+const blendCut = (a: V3, b: V3, u: number): V3 => {
+  const p = lerp3(a, b, ease(u));
+  p[1] += Math.sin(Math.PI * clamp(u, 0, 1)) * Math.min(0.04, len(sub(b, a)) * 0.25);
+  return p;
+};
+/** STAND-IN number of the acting: the longest the first move after a cut is spread over, seconds. */
+export const CUT_MOVE_MOST_SECONDS = PLAIN_MOVE * 3;
+
 interface Said {
   at: number;
   v: number;
@@ -269,6 +285,8 @@ export interface Told {
   face: Record<FaceName, number>;
   holdL: string | null;
   holdR: string | null;
+  /** The things a cut took out of his hands that are still on their way to their own places: where each began and how far along it is, 0 to 1. */
+  carried: { what: string; hand: "L" | "R"; from: V3; u: number }[];
 }
 
 const restOf = (s: ManState): { L: Reach; R: Reach; holdL: string | null } => ({ L: { to: s.cards === "held" ? "fan" : "restL" }, R: { to: "restR" }, holdL: s.cards === "held" ? "cards" : null });
@@ -323,6 +341,8 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
       return side === "L" ? [s.from[0], s.from[1], s.from[2]] : [s.from[3], s.from[4], s.from[5]];
     };
     if (i + 1 >= stops.length) return at(i);
+    // The first move after a cut starts at once and is eased in and out (ruling B237).
+    if (s.cut && i === 0) return blendCut(at(0), at(1), t / Math.max(1e-6, Math.min(stops[1].time, CUT_MOVE_MOST_SECONDS)));
     return along(
       [
         { time: stops[i].time, v: at(i), move: stops[i].move },
@@ -346,7 +366,31 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
     }
     return set ? held : atRest;
   };
-  return { L: hand("L"), R: hand("R"), body, face, holdL: hold("holdL", rest.holdL), holdR: hold("holdR", null) };
+  const holdL = hold("holdL", rest.holdL);
+  const holdR = hold("holdR", null);
+  // A thing a cut took out of a hand travels while that hand makes its first move, and for at least a plain
+  // move; a thing the same hand has taken up again, or that has come home, is carried no longer.
+  const firstStop = (side: "L" | "R"): number => {
+    if (!(side === "L" && rest.holdL === "cards" && kind !== "game")) for (const k of keys) if (k[side]) return k.at * dur;
+    return dur;
+  };
+  const carried: Told["carried"] = [];
+  for (const c of s.carried ?? []) {
+    const u = t / Math.max(plain, Math.min(firstStop(c.hand), CUT_MOVE_MOST_SECONDS));
+    if (u < 1 && holdL !== c.what && holdR !== c.what) carried.push({ what: c.what, hand: c.hand, from: [c.from[0], c.from[1], c.from[2]], u });
+  }
+  return { L: hand("L"), R: hand("R"), body, face, holdL, holdR, carried };
+};
+
+/**
+ * The own place of a thing a hand may hold: where it goes when a cut takes it out of the hand (ruling B237).
+ * The glass to its place on the felt, his cigar to his mouth, his cards to where they are kept, the deck and a
+ * dealt card to the deck's place, money to his money. Anything else is laid down where that hand rests.
+ */
+export const homeOf = (what: string, hand: "L" | "R", s: Pick<ManState, "cards">, ch: Character, fr: Frame, sz: Sizes, tr: Pick<Trunk, "head" | "neckBase" | "chest" | "hips">, mouth: V3): V3 => {
+  if (what === "cigar") return mouth;
+  const place: Record<string, string> = { glass: "glass", cards: s.cards === "held" ? "fan" : "cards", deck: "deck", card: "deck", stack: "money", roll: "money" };
+  return pointOf(place[what] ?? (hand === "L" ? "restL" : "restR"), ch, fr, sz, tr);
 };
 
 /** What the system writes into ManState.from when an action begins: the two hands, then the six angles. */
@@ -376,6 +420,8 @@ export interface ManPose {
   handR: V3;
   holdsL: string | null;
   holdsR: string | null;
+  /** The things a cut took out of his hands, each on its way to its own place (ruling B237): what, which hand held it, and where it is now. Empty when nothing travels. */
+  carried: { what: string; hand: "L" | "R"; at: V3 }[];
   /** Where his voice sounds from. */
   mouth: V3;
   /** Face marks, 0 to 1. blink is 1 while the lids are down. */
@@ -506,6 +552,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   if (ch.name === "Vince") mouthThing = s.tells.includes("vince_toothpick_stops") ? 0 : [-0.5, -0.2, 0.2, 0.5, 0.2, -0.2][Math.floor(fstep / 2) % 6];
 
   const mouth = add(tr.head, mul(norm(add(facing, [0, -0.45, 0])), sz.head * 0.98));
+  const carried = told.carried.map((c) => ({ what: c.what, hand: c.hand, at: tidy3(blendCut(c.from, homeOf(c.what, c.hand, s, ch, fr, sz, tr, mouth), c.u)) }));
   return {
     man: ch.name,
     step,
@@ -527,6 +574,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
     handR: tidy3(armR.hand),
     holdsL: told.holdL,
     holdsR: told.holdR,
+    carried,
     mouth: tidy3(mouth),
     mouthOpen: tidy(clamp(open, 0, 1)),
     smile: tidy(clamp(Math.max(face.smile, grin), 0, 1)),

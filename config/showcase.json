@@ -501,8 +501,15 @@
       "fan.tick": -3
     },
     "radioStaticFadeSeconds": 0.3,
+    "peanutOnHairDb": -6,
+    "dealForce": {
+      "shortFlightSeconds": 0.5,
+      "longFlightSeconds": 0.7,
+      "shortForce": 0.45,
+      "longForce": 0.55
+    },
     "trimNote": "trimDb: decibels laid on one sound's own level, by its id, over the level its class has (Brandon's notes at Review stop 2, calls M57 and M58). The sound system writes it into the row's gain in the sound log, so the page and the offline mixer play the same number. radioStaticFadeSeconds: the fade in and the fade out of bed.radio_static in the gap between two pieces of the radio.",
-    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking."
+    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking. peanutOnHairDb: a peanut on a head with hair plays the row peanut.leather this many decibels under that row's level (the manager's call M60); a starting number. dealForce: a dealt card's force by the length of its flight (the manager's call M52, step 2): shortForce at shortFlightSeconds or under, longForce at longFlightSeconds or over, even between. Starting numbers; nobody in the build has heard them."
   },
   "game": {
     "startMoney": 200,
@@ -581,6 +588,8 @@
       "note": "the counts named in the script's When column; the script and these agree, and a change is made in both"
     },
     "pourTellHands": 2,
+    "orderedRowsWhole": false,
+    "orderedRowsWholeNote": "Lent to the engine's owner by the lead, Dec 2, 2026, 3:44 PM MT (the lead's item 116; the manager's M78: no objection). True: an action the game orders of a man who has a built row runs its row whole (where the built row is shorter, the engine's seconds stand) before that man's next ordered action starts; a new order waits in his queue; and a man's step waits while Sal is inside an ordered row. The player's step is never held. Only Sal has rows today: when Vince and Donnie get rows of their own, the same measure goes to the manager before their rows gate anything. No built row is shortened or sped up to buy seconds back without the manager's word. False today: every reading stands as it is. It goes true in the join that puts the built Sal on the page, not before, and that join names the new readings and the seconds a hand.",
     "splitNote": "A pot that cannot be split evenly leaves the odd stack in the middle for the next hand.",
     "allInNote": "A player who cannot cover a bet may fold, or push in all he has: no side pot, no more betting in that hand, and anything a man put in beyond the player's amount goes back to him. The planner's call (Dec 1, 2026); kit/02-SUBJECT.md."
   },
