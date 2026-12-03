@@ -1,0 +1,13 @@
+ONE SHARED KEY for all M107(a) blind reviewer sheets (kept apart from the pictures):
+  - sheet-a-seat-heads.png / .jpg (exact 1:1 native 3566x2006 360x360 crops beside V1 copy)
+  - sheet-a-seat-full.jpg (1568 px scaled copy; full 1:1 PNG at out/work/m107/sheet-a-seat-full.png)
+  - sheet-a-places.png / .jpg (Sal, Vince, Donnie close stills 1280x1280 scaled to 360x360, rough & film)
+
+Head asset on all tiles: Call 194 / M105(b) candidate head from origin/agent/blender-look 9295e179
+  - film  sha256: 52f2aaa88b32673bdb1c86cfaabcb5d0c9d24e363b40d725353a0ab3db95414d
+  - rough sha256: 1279bc691191bc4f6aebd0d9c40ad97a3eb5ba6bb40654babd69ab3a1db2cbd9
+
+SHARED LETTER KEY (identical on every sheet-a-* file):
+  A = agent/world at upM = 0.125 m with the wide shadow pass (2048 map, shadow.radius = 1.5, nearM = 0.205, farM = 0.675)
+  B = main as it is (7336e1ae, wide light at bulb upM = 0.00 m, no wide shadow pass)
+  V1 = copy of references/approved/VR Poker - R4 V1 - 2720x1530.png (from out/work/refs/V1.png) cut to 360x360 around Sal's head

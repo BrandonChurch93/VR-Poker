@@ -22,6 +22,18 @@ sample on film. `agent/world` at a58939f5 (join 32 merged in): 255, 56,843, 20 o
 The lamp's pass 29 draws and 1,428 triangles and the view 202 draws and 53,235 triangles on both trees; the wide
 pass 22 draws and 1,340 triangles on the branch, none on `main`. 18 programs and 107 geometries on both.
 
+## M87 conditions summary (updated December 3, 2026, M107 item (f))
+
+Against `budgets.rough.drawCalls` = **100** (STATED aim in `config/showcase.json`; **headset cost UNKNOWN** on Quest 3), no other light, pass, or draw was added on rough:
+
+| rough tier, one sample (`room.v1`, `drawlist.mjs --tier=rough`) | rough draws (`vrPoker.stats()`) | over aim of 100 | triangles | textures | headset cost |
+|---|---:|---:|---:|---:|---|
+| `main` (`4dff340f`, MEASURED) | **233** | +133 | 55,503 | 18 | **UNKNOWN** |
+| `agent/world` (`5ed7461a`, MEASURED; +22 wide shadow pass) | **255** | +155 | 56,843 | 20 | **UNKNOWN** |
+| Built Sal (`agent/world` + `origin/agent/scene-sal` + `origin/agent/blender-sal` `1c3ca2a0`, MEASURED in `m102/HEIGHTS.md`) | **270** (268 wrapped draws: wide pass 33 / 28,529 tris, lamp pass 31 / 27,049 tris, view 204 / 80,140 tris) | +170 | 136,558 | 22 | **UNKNOWN** |
+
+M87's four conditions stand: (1) these rough draw counts (`233` main, `255` `agent/world`, `270` built Sal) are recorded here against the STATED aim of `100`, with Quest 3 headset cost **UNKNOWN**; (2) no other light, pass, or draw is added on rough without the manager's word; (3) the built Sal pass breakdown is recorded above and below; (4) if the wide pass must cost less on headset, a smaller shadow map comes first and fewer casters goes to the lead before anything is built.
+
 THE HEADSET'S COST IS UNKNOWN. No headset drew either tree. The machine that read these numbers has no graphics
 card; it draws in software. Its times say nothing of a Quest 3. The counts of draws, triangles and textures are the
 renderer's own and do not depend on the machine; how long a headset takes to draw them is UNKNOWN.

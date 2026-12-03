@@ -1,0 +1,50 @@
+{
+  "c_seat_0125": {
+    "up0125_r1p5_rough": {
+      "seat_gap": 130.28,
+      "seat_dots": 377
+    },
+    "up0125_r0_rough": {
+      "seat_gap": 130.28,
+      "seat_dots": 374
+    },
+    "up0125_r1p5_film": {
+      "seat_gap": 128.44,
+      "seat_dots": 306
+    },
+    "up0125_r0_film": {
+      "seat_gap": 128.44,
+      "seat_dots": 304
+    }
+  },
+  "a_seat_m105": {
+    "V1": {
+      "seat_gap": 145.56,
+      "seat_dots": 739
+    },
+    "A_rough": {
+      "src": "aw",
+      "name": "up0125_r1p5",
+      "seat_gap": 130.28,
+      "seat_dots": 377
+    },
+    "B_rough": {
+      "src": "main",
+      "name": "main",
+      "seat_gap": 142.42,
+      "seat_dots": 295
+    },
+    "A_film": {
+      "src": "aw",
+      "name": "up0125_r1p5",
+      "seat_gap": 128.44,
+      "seat_dots": 306
+    },
+    "B_film": {
+      "src": "main",
+      "name": "main",
+      "seat_gap": 141.13,
+      "seat_dots": 244
+    }
+  }
+}
