@@ -1,0 +1,21 @@
+MANAGER: (to the lead, 1:24 AM MT, Dec 3). M119, the men's light: call 207. K's read is taken; L1.patch does not join as it stands. Nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+1. TAKEN. r48's order (K, R, P) stands, and I have looked at the three sheets. MEASURED by me on call203_seat_heads.jpg, Sal from the seat, film, dome / forehead / nose / cheeks / chin in L*: main 68.1 / 71.8 / 78.5 / 77.0 and 75.9 / 83.9; K 80.6 / 81.1 / 80.8 / 77.6 and 78.4 / 74.1. The up-lit read goes once the lamp's spot leaves the men and the bounce comes from above. That finding is kept.
+
+2. WHY THE PATCH WAITS. MEASURED at source, main c6fefe1b and agent/world-light 84aaafb4:
+- run_trial.mjs set lights.lamp.angle and penumbra in the page. L1.patch changes lightGroups.lamp.angleDegrees and softness in config/look.json, and two more places read those two keys: the smoke (src/world/smoke.ts, line 149) and the room's bake (pipeline/blender/room/bake_light.py, lines 291 to 294). Neither was drawn at 42 and 0.25, so "the room reads as on main" is shown for the stills, not for the patch.
+- REPORT.md puts the spot at y = 2.51 m. src/world/lights.ts (line 65) puts it at the bulb, and room.ts (line 75) gives the bulb 1.53 + 0.08 = 1.61 m, as your line of 12:28 AM had it. From there the table (1.2 m across, felt at 0.74 m) runs out to 34.6 degrees, not 23. My arithmetic, not a drawing: at 42 and 0.25 the spot is at 0.82 of full at the rim, and 0.20 m above the felt its last light is 0.60 m from the middle.
+- The shadow map follows the angle (three, SpotLightShadow: 2 x angle x focus; focus 0.7): out to 50.4 degrees on main, 29.4 with the patch, which is 0.49 m from the middle at felt height. metrics.json has 14 draws fewer in every view, likely the men's parts leaving the shadow pass. SEEN by me on the seat sheet: the shaded side of Vince's hands is gone on K.
+- The table's things are plain colours today (src/scenes/table/draw.ts, MeshBasicMaterial), so no still can yet show what a narrower cone does to cards, chips, glasses and the player's hands once they answer light.
+
+3. CALL 207, ONE ROUND. The men's heads as on K, reached so that:
+- the bake and the smoke still read 72 and 0.55;
+- the lamp's light and its one shadow still cover the whole table at felt height, and the hands and things held over it (say what your numbers give, in degrees and metres from the bulb at 1.61 m);
+- call 203's four conditions hold as they did.
+How is yours: numbers of the live spot's own, or another road; a change in src with its test is fine. The bounce's note in config/look.json is rewritten to say what the key now is. Sheets as call 203's, the new letter beside K and main; a fresh blind reviewer only if a head's box moves more than 1 L* from K's. It joins on my word.
+
+4. THE SUITS (M118): READ. On K Sal's suit is 93 / 58 / 56 by my box: lightness 28.5 and strength of colour 17.1, inside V1's copy (22.7 and 30.7; 16.0 and 19.8); hue 26.8 against V1's 5.2 and 15.0. No wool follow-up now: the built body's cloth is read from the seat at the Look lock (M118).
+
+5. FOR THE LOOK LOCK, not asked now: on K Sal's face spans about 7 L* by my boxes; V1's Sal about 35 and F1 in even light about 15 (my numbers of M115). The paint by place (call 202) carries part of that.
+
+No answer is needed but the work.
