@@ -318,33 +318,36 @@ def build_card(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     top_v = [bm.verts.new(r2b(x, hh, z)) for x, z in outline]
     bot_v = [bm.verts.new(r2b(x, -hh, z)) for x, z in outline]
 
-    # Top face (+Y = card FACE, right half of UV atlas u in [0.51, 1.0])
+    # Top face (+Y = card FACE, cell (0,0) of 13x4 atlas: u in [0, 1/13], v in [0, 0.165])
+    # Per-instance cardUvOffset adds (col/13, row*0.165) in vertex shader for all 52 distinct readable faces!
     f_top = bm.faces.new(tuple(reversed(top_v)))
     for loop in f_top.loops:
         v = loop.vert.co
         tx, tz = v.x, -v.y
-        u = 0.51 + ((tx / w) + 0.5) * 0.49
-        vv = (tz / d) + 0.5
+        u = ((tx / w) + 0.5) / 13.0
+        # Blender bottom-to-top pixels: 13x4 faces live at v_blender in [0.0, 0.66] (v_gltf in [0.34, 1.00])
+        # Cell (col=0, row=0) is v_blender in [0.0, 0.165] (v_gltf in [0.835, 1.00])
+        vv = (0.5 - (tz / d)) * 0.165
         loop[uv_layer].uv = (u, vv)
 
-    # Bottom face (-Y = card BACK, left half of UV atlas u in [0.0, 0.49])
+    # Bottom face (-Y = card BACK, V1 plum lattice region: u in [0.02, 0.16], v_blender in [0.68, 0.99] -> v_gltf in [0.01, 0.32])
     f_bot = bm.faces.new(tuple(bot_v))
     for loop in f_bot.loops:
         v = loop.vert.co
         tx, tz = v.x, -v.y
-        u = ((tx / w) + 0.5) * 0.49
-        vv = (tz / d) + 0.5
+        u = 0.02 + ((tx / w) + 0.5) * 0.14
+        vv = 0.68 + ((tz / d) + 0.5) * 0.31
         loop[uv_layer].uv = (u, vv)
 
-    # Side paper edges: assign non-degenerate perimeter UVs inside the clean cream strip u in [0.494, 0.506]
-    # so MikkTSpace computes valid orthogonal tangents (T perp N) on all edges including +-X long edges.
+    # Side paper edges: assign non-degenerate perimeter UVs inside the clean cream strip u in [0.30, 0.70], v_blender in [0.72, 0.95]
+    # so MikkTSpace computes valid orthogonal tangents (T perp N) and cardUvOffset leaves edges untouched (v_gltf <= 0.33).
     n = len(outline)
     for i in range(n):
         j = (i + 1) % n
-        v0 = 0.02 + (i / n) * 0.96
-        v1 = 0.02 + ((i + 1) / n) * 0.96
+        u0 = 0.30 + (i / n) * 0.40
+        u1 = 0.30 + ((i + 1) / n) * 0.40
         f = bm.faces.new((bot_v[i], bot_v[j], top_v[j], top_v[i]))
-        for loop, uv in zip(f.loops, ((0.494, v0), (0.494, v1), (0.506, v1), (0.506, v0))):
+        for loop, uv in zip(f.loops, ((u0, 0.72), (u1, 0.72), (u1, 0.95), (u0, 0.95))):
             loop[uv_layer].uv = uv
 
     bmesh.ops.triangulate(bm, faces=bm.faces)
@@ -584,53 +587,101 @@ def build_beer_bottle(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r = 0.030
     h = 0.230
     hh = h * 0.5
-    seg = 12 if detail == "rough" else 20
+    seg = 14 if detail == "rough" else 24
 
+    def cap_crimp(rad: float, y: float, ang: float) -> float:
+        if y > hh - 0.011 and y < hh - 0.002:
+            return rad * (1.0 + 0.055 * math.sin(ang * 18.0))
+        return rad
+
+    # Realistic long-neck brown beer bottle: cylindrical body -> smooth curved shoulder -> slender long neck -> lip -> crimped gold crown cap
     profile = [
-        (r * 0.92, -hh, 0.01),
-        (r * 1.00, -hh + 0.006, 0.05),
-        (r * 1.00, -hh + 0.115, 0.52),
-        (r * 0.82, -hh + 0.145, 0.64),
-        (r * 0.42, -hh + 0.175, 0.76),
-        (r * 0.38, -hh + 0.218, 0.89),
-        (r * 0.44, -hh + 0.222, 0.92),  # crimped cap
-        (r * 0.42,  hh, 0.99),
+        (r * 0.88, -hh, 0.01),
+        (r * 1.00, -hh + 0.007, 0.05),
+        (r * 1.00, -hh + 0.112, 0.48),
+        (r * 0.94, -hh + 0.130, 0.56),
+        (r * 0.74, -hh + 0.148, 0.64),
+        (r * 0.48, -hh + 0.166, 0.72),
+        (r * 0.39, -hh + 0.184, 0.80),
+        (r * 0.37, -hh + 0.213, 0.88),
+        (r * 0.43, -hh + 0.217, 0.89),  # glass collar ring
+        (r * 0.38, -hh + 0.220, 0.895),
+        (r * 0.45, -hh + 0.222, 0.92),  # crimped gold crown cap skirt
+        (r * 0.42,  hh - 0.002, 0.96),
+        (r * 0.38,  hh, 0.99),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
-    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.02, cap_v_top=0.96)
+    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.02, cap_v_top=0.96, radial_fn=cap_crimp)
     return finalize_mesh(bm, "table.thing.beer-bottle", "beer_bottle", "table.thing.beer-bottle", mat, smooth=True)
 
 
 # =============================================================================
-# 7b. table.thing.beer-case (beer_case — 6-pack carrier with 6 brown necks/caps)
+# 7b. table.thing.beer-case (beer_case — kraft 6-pack carrier with handle hole & star-in-ring + 6 long-neck bottles)
 # =============================================================================
 def build_beer_case(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    w, h, d = 0.267, 0.240, 0.200
+    w, h, d = 0.240, 0.240, 0.166
     hh = h * 0.5
-    box_h = 0.165
+    box_h = 0.124
+    wall = 0.005
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Cardboard carrier body resting flush at -hh
-    add_box(bm, uv_layer, (0.0, -hh + box_h * 0.5, 0.0), (w, box_h, d), (0.02, 0.02, 0.98, 0.52))
-    # Center cardboard handle strip
-    add_box(bm, uv_layer, (0.0, -hh + box_h + 0.022, 0.0), (w * 0.94, 0.044, 0.010), (0.10, 0.05, 0.90, 0.48))
+    # Open-top kraft 6-pack carrier basket resting flush at -hh
+    # Floor
+    add_box(bm, uv_layer, (0.0, -hh + 0.004, 0.0), (w, 0.008, d), (0.02, 0.02, 0.20, 0.20))
+    # Front (+Z) and Back (-Z) kraft panels — full UV [0..1, 0..0.54] so the black star in a ring sits centered on both sides!
+    add_box(bm, uv_layer, (0.0, -hh + box_h * 0.5,  d * 0.5 - wall * 0.5), (w, box_h, wall), (0.02, 0.02, 0.98, 0.53))
+    add_box(bm, uv_layer, (0.0, -hh + box_h * 0.5, -d * 0.5 + wall * 0.5), (w, box_h, wall), (0.02, 0.02, 0.98, 0.53))
+    # Left (-X) and Right (+X) kraft end panels (plain kraft region u in [0.02, 0.24], v in [0.02, 0.52])
+    add_box(bm, uv_layer, (-w * 0.5 + wall * 0.5, -hh + box_h * 0.5, 0.0), (wall, box_h, d - wall * 2), (0.02, 0.02, 0.24, 0.52))
+    add_box(bm, uv_layer, ( w * 0.5 - wall * 0.5, -hh + box_h * 0.5, 0.0), (wall, box_h, d - wall * 2), (0.02, 0.02, 0.24, 0.52))
+    # Interior cross dividers between the 3x2 bottle cells
+    add_box(bm, uv_layer, (-0.039, -hh + box_h * 0.5, 0.0), (0.003, box_h - 0.01, d - wall * 2), (0.02, 0.02, 0.22, 0.45))
+    add_box(bm, uv_layer, ( 0.039, -hh + box_h * 0.5, 0.0), (0.003, box_h - 0.01, d - wall * 2), (0.02, 0.02, 0.22, 0.45))
 
-    # 6 brown longneck bottle shoulders/necks/caps arranged 3x2 sticking out top up to +hh
-    seg = 8 if detail == "rough" else 14
-    xs = (-0.080, 0.0, 0.080)
-    zs = (-0.046, 0.046)
+    # Tall center kraft carrier handle wall with a real 3D cutout HANDLE HOLE (top y = +hh - 0.006)
+    handle_t = 0.007
+    # Lower spine inside basket + rising above basket up to bottom of handle slot
+    slot_bot = -hh + box_h + 0.044
+    slot_top = hh - 0.024
+    handle_top = hh - 0.004
+    slot_hw = 0.044  # 88 mm wide hand cutout
+    # Lower solid spine from floor to slot_bot
+    spine_h = slot_bot - (-hh + 0.008)
+    add_box(bm, uv_layer, (0.0, -hh + 0.008 + spine_h * 0.5, 0.0), (w - 0.010, spine_h, handle_t), (0.02, 0.02, 0.24, 0.48))
+    # Left & right vertical pillars flanking the handle hole
+    pillar_h = slot_top - slot_bot
+    pillar_w = (w - 0.014) * 0.5 - slot_hw
+    add_box(bm, uv_layer, (-(slot_hw + pillar_w * 0.5), slot_bot + pillar_h * 0.5, 0.0), (pillar_w, pillar_h, handle_t), (0.02, 0.02, 0.24, 0.48))
+    add_box(bm, uv_layer, ( (slot_hw + pillar_w * 0.5), slot_bot + pillar_h * 0.5, 0.0), (pillar_w, pillar_h, handle_t), (0.02, 0.02, 0.24, 0.48))
+    # Top grip bridge above the handle hole
+    bridge_h = handle_top - slot_top
+    add_box(bm, uv_layer, (0.0, slot_top + bridge_h * 0.5, 0.0), (w - 0.036, bridge_h, handle_t), (0.02, 0.02, 0.24, 0.48))
+
+    # 6 realistic long-neck brown beer bottles arranged 3x2 inside the carrier with gold crown caps!
+    seg = 10 if detail == "rough" else 16
+    xs = (-0.076, 0.0, 0.076)
+    zs = (-0.040, 0.040)
+    b_bot = -hh + 0.010
+    b_top = hh - 0.002
+    b_h = b_top - b_bot
     b_prof = [
-        (0.026, -hh + box_h - 0.005, 0.58),
-        (0.015, -hh + box_h + 0.032, 0.70),
-        (0.012,  hh - 0.010, 0.83),
-        (0.014,  hh - 0.006, 0.88),
-        (0.013,  hh, 0.98),
+        (0.028, b_bot + b_h * 0.46, 0.58),  # body inside basket
+        (0.028, b_bot + b_h * 0.54, 0.61),  # top of cylindrical body
+        (0.024, b_bot + b_h * 0.62, 0.65),  # curved shoulder
+        (0.016, b_bot + b_h * 0.70, 0.70),  # shoulder taper
+        (0.0115, b_bot + b_h * 0.78, 0.75), # slender long neck
+        (0.0110, b_bot + b_h * 0.92, 0.82), # neck top
+        (0.0130, b_bot + b_h * 0.94, 0.84), # glass lip collar
+        (0.0115, b_bot + b_h * 0.955, 0.845),
+        (0.0138, b_bot + b_h * 0.965, 0.89), # gold crown cap skirt
+        (0.0128, b_top - 0.001, 0.95),
+        (0.0115, b_top, 0.99),
     ]
     for bx in xs:
         for bz in zs:
-            add_lathe(bm, uv_layer, b_prof, seg, offset=(bx, 0.0, bz), cap_bottom=False, cap_top=True, cap_v_top=0.95)
+            add_lathe(bm, uv_layer, b_prof, seg, offset=(bx, 0.0, bz), cap_bottom=False, cap_top=True, cap_v_top=0.96)
 
     return finalize_mesh(bm, "table.thing.beer-case", "beer_case", "table.thing.beer-bottle", mat, smooth=True)
 
@@ -687,41 +738,119 @@ def build_ashtray(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 # 9. table.thing.lighter (lighter — upright brass Zippo with OPEN lid, V1/V2/T)
 # =============================================================================
 def build_lighter(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    # kinds.ts size[1] = 0.013 -> engine places center at feltY + 0.0065.
-    # Anchor bottom of upright lighter strictly at y_base = -0.0065 so it stands flush on felt!
-    y_base = -0.0065
+    """Detailed Zippo-style brass lighter standing upright with open hollow lid, 5-barrel hinge,
+    perforated steel chimney with holes & wick, and knurled cylindrical flint wheel.
+    Anchored centered at Y=0 (y_base = -0.0347, height = 0.0694, width = 0.0684, depth = 0.013)
+    matching kinds.ts lighter.size = [0.0684, 0.0694, 0.013]."""
+    y_base = -0.0347
     w = 0.036
     d = 0.013
     body_h = 0.038
     lid_h = 0.018
+    wall = 0.0022
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Upright lower brass case
-    add_box(bm, uv_layer, (0.0, y_base + body_h * 0.5, 0.0), (w, body_h, d), (0.04, 0.04, 0.70, 0.96))
+    # 1. Upright lower brushed-brass case (u in [0.02, 0.53]) with subtly worn edges
+    add_box(bm, uv_layer, (0.0, y_base + body_h * 0.5, 0.0), (w, body_h, d), (0.02, 0.02, 0.53, 0.98))
+    # Subtle brass top rim lip around the open case mouth
+    add_box(bm, uv_layer, (0.0, y_base + body_h + 0.0005, 0.0), (w - 0.001, 0.0012, d - 0.001), (0.02, 0.02, 0.53, 0.98))
 
-    # Brushed steel windguard chimney sticking up out of the open body
-    chim_h = 0.016
-    add_box(bm, uv_layer, (-0.003, y_base + body_h + chim_h * 0.5 - 0.001, 0.0), (0.017, chim_h, 0.0095), (0.76, 0.08, 0.98, 0.92))
-    # Flint striker wheel on +X side of chimney
-    add_box(bm, uv_layer, (0.0095, y_base + body_h + 0.0065, 0.0), (0.007, 0.007, 0.0045), (0.76, 0.08, 0.98, 0.92))
-    # Hinge barrel at (-w/2, y_base + body_h, 0)
+    # 2. Perforated stainless steel windguard chimney (u in [0.56, 0.79])
+    chim_w, chim_h, chim_d = 0.0165, 0.0185, 0.0098
+    chim_x = -0.0035
+    chim_y0 = y_base + body_h
+    add_box(bm, uv_layer, (chim_x, chim_y0 + chim_h * 0.5 - 0.001, 0.0), (chim_w, chim_h, chim_d), (0.56, 0.04, 0.79, 0.96))
+    # Recessed dark chimney cavity at top + braided cotton wick sticking up inside
+    add_box(bm, uv_layer, (chim_x, chim_y0 + chim_h - 0.0012, 0.0), (chim_w - 0.003, 0.0020, chim_d - 0.0025), (0.82, 0.05, 0.98, 0.95))
+    add_box(bm, uv_layer, (chim_x - 0.001, chim_y0 + chim_h + 0.0012, 0.0), (0.0022, 0.0045, 0.0022), (0.04, 0.04, 0.20, 0.20))
+
+    # 3. Steel flint-wheel fork arms + 3D knurled cylindrical flint wheel (u in [0.82, 0.98])
+    wheel_x = 0.0102
+    wheel_y = chim_y0 + 0.0085
+    # Twin fork arms holding wheel axle
+    for sz in (-0.0030, 0.0030):
+        add_box(bm, uv_layer, (wheel_x, chim_y0 + 0.0048, sz), (0.0042, 0.0095, 0.0014), (0.57, 0.04, 0.62, 0.25))
+    # Cylindrical flint wheel (axis along Three.js Z = Blender -Y) with knurled teeth
+    w_seg = 10 if detail == "rough" else 16
+    w_rad = 0.0048
+    w_thick = 0.0044
+    w_bm = bmesh.new()
+    w_uv = w_bm.loops.layers.uv.new("UVMap")
+    def wheel_knurl(rad: float, y: float, ang: float) -> float:
+        return rad * (1.0 + 0.08 * math.sin(ang * (w_seg * 0.5)))
+    w_prof = [
+        (w_rad * 0.92, -w_thick * 0.5, 0.05),
+        (w_rad,        -w_thick * 0.35, 0.25),
+        (w_rad,         w_thick * 0.35, 0.75),
+        (w_rad * 0.92,  w_thick * 0.5, 0.95),
+    ]
+    add_lathe(w_bm, w_uv, w_prof, w_seg, cap_bottom=True, cap_top=True, radial_fn=wheel_knurl)
+    # Remap wheel UVs to dark knurled steel band u in [0.82, 0.98]
+    for f in w_bm.faces:
+        for l in f.loops:
+            u0, v0 = l[w_uv].uv
+            l[w_uv].uv = (0.82 + u0 * 0.16, v0)
+    bmesh.ops.rotate(w_bm, verts=w_bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi * 0.5, 3, "X"))
+    bmesh.ops.translate(w_bm, verts=w_bm.verts, vec=r2b(wheel_x, wheel_y, 0.0))
+    vmap = {v: bm.verts.new(v.co) for v in w_bm.verts}
+    for f in w_bm.faces:
+        nf = bm.faces.new(tuple(vmap[v] for v in f.verts))
+        for lo, ln in zip(f.loops, nf.loops):
+            ln[uv_layer].uv = lo[w_uv].uv
+    w_bm.free()
+
+    # Cam lever spring on -X side of chimney
+    add_box(bm, uv_layer, (-0.0135, chim_y0 + 0.0075, 0.0), (0.0038, 0.013, 0.0050), (0.57, 0.04, 0.62, 0.25))
+
+    # 4. 5-barrel external brass hinge at (-w/2, y_base + body_h, 0)
     hinge_x, hinge_y = -w * 0.5, y_base + body_h
-    add_box(bm, uv_layer, (hinge_x - 0.001, hinge_y, 0.0), (0.0035, 0.0045, d * 0.72), (0.04, 0.04, 0.70, 0.96))
+    h_seg = 8 if detail == "rough" else 12
+    for bi in range(5):
+        bz = -0.0044 + bi * 0.0022
+        b_rad = 0.0021 if (bi % 2 == 0) else 0.0018
+        h_bm = bmesh.new()
+        h_uv = h_bm.loops.layers.uv.new("UVMap")
+        add_lathe(h_bm, h_uv, [(b_rad, -0.00095, 0.1), (b_rad, 0.00095, 0.9)], h_seg, cap_bottom=True, cap_top=True)
+        for f in h_bm.faces:
+            for l in f.loops:
+                l[h_uv].uv = (0.06 + l[h_uv].uv[0] * 0.40, l[h_uv].uv[1])
+        bmesh.ops.rotate(h_bm, verts=h_bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi * 0.5, 3, "X"))
+        bmesh.ops.translate(h_bm, verts=h_bm.verts, vec=r2b(hinge_x - 0.0008, hinge_y, bz))
+        vmap = {v: bm.verts.new(v.co) for v in h_bm.verts}
+        for f in h_bm.faces:
+            nf = bm.faces.new(tuple(vmap[v] for v in f.verts))
+            for lo, ln in zip(f.loops, nf.loops):
+                ln[uv_layer].uv = lo[h_uv].uv
+        h_bm.free()
 
-    # Open brass flip-top lid: built closed on top of body then rotated +118 deg open around Three.js Z (Blender -Y)
-    lid_verts = add_box(bm, uv_layer, (0.0, y_base + body_h + lid_h * 0.5, 0.0), (w, lid_h, d), (0.04, 0.04, 0.70, 0.96))
+    # 5. Hollow open flip-top brass lid (4 walls + closed cap) pivoted open 116 deg around hinge
+    lid_verts: list[bmesh.types.BMVert] = []
+    # Top cap of lid
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, y_base + body_h + lid_h - wall * 0.5, 0.0), (w, wall, d), (0.02, 0.02, 0.53, 0.98)))
+    # Front (+Z) & back (-Z) lid walls
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, y_base + body_h + (lid_h - wall) * 0.5,  d * 0.5 - wall * 0.5), (w, lid_h - wall, wall), (0.02, 0.02, 0.53, 0.98)))
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, y_base + body_h + (lid_h - wall) * 0.5, -d * 0.5 + wall * 0.5), (w, lid_h - wall, wall), (0.02, 0.02, 0.53, 0.98)))
+    # Left (-X) & right (+X) lid end walls
+    lid_verts.extend(add_box(bm, uv_layer, (-w * 0.5 + wall * 0.5, y_base + body_h + (lid_h - wall) * 0.5, 0.0), (wall, lid_h - wall, d - wall * 2), (0.02, 0.02, 0.53, 0.98)))
+    lid_verts.extend(add_box(bm, uv_layer, ( w * 0.5 - wall * 0.5, y_base + body_h + (lid_h - wall) * 0.5, 0.0), (wall, lid_h - wall, d - wall * 2), (0.02, 0.02, 0.53, 0.98)))
     hinge_b = r2b(hinge_x, hinge_y, 0.0)
-    # In Blender Z-up, rotating around -Y by +118 deg swings +X/+Z toward -X/+Z (opening the lid cleanly back)
-    bmesh.ops.rotate(bm, verts=lid_verts, cent=hinge_b, matrix=Matrix.Rotation(-math.radians(118.0), 3, "Y"))
+    bmesh.ops.rotate(bm, verts=lid_verts, cent=hinge_b, matrix=Matrix.Rotation(-math.radians(116.0), 3, "Y"))
 
     if detail == "film":
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0009, segments=2, affect="EDGES", clamp_overlap=True)
+        # Subtle bevel on outer brass edges for realistic worn specular highlights
+        outer_edges = [e for e in bm.edges if e.calc_length() > 0.006]
+        bmesh.ops.bevel(bm, geom=outer_edges, offset=0.0007, segments=2, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
 
-    # Clamp underside strictly to y_base so lighter stands flush on felt
+    # Center horizontally in X and anchor strictly flush at y_base = -0.0347 (Blender Z = -0.0347)
+    xs = [v.co.x for v in bm.verts]
+    zs_b = [v.co.z for v in bm.verts]
+    cx = 0.5 * (min(xs) + max(xs))
+    z_shift = y_base - min(zs_b)
     for v in bm.verts:
-        if v.co.z < y_base:
-            v.co.z = y_base
+        v.co.x -= cx
+        v.co.z += z_shift
 
     return finalize_mesh(bm, "table.thing.lighter", "lighter", "table.thing.lighter", mat, smooth=False)
 
@@ -819,34 +948,86 @@ def build_car_keys(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 # 12. table.thing.peanut-bowl (peanut_bowl — stoneware bowl filled with peanuts)
 # =============================================================================
 def build_peanut_bowl(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
+    """Glazed stoneware bar bowl filled with individual 3D whole peanuts in their shells (V2)."""
     r = 0.064
     h = 0.050
     hh = h * 0.5
-    seg = 16 if detail == "rough" else 28
+    seg = 18 if detail == "rough" else 28
 
-    # Glazed ceramic bowl exterior & thick rim (v < 0.52) + domed peanut mound inside (v >= 0.58)
+    # Concave ceramic stoneware bowl (v < 0.52) with rolled lip and dark inner floor
     profile = [
-        (r * 0.58, -hh, 0.02),
-        (r * 0.72, -hh + 0.006, 0.10),
+        (r * 0.56, -hh, 0.02),
+        (r * 0.72, -hh + 0.007, 0.10),
         (r * 0.94, -hh + 0.026, 0.28),
-        (r * 1.00,  hh - 0.004, 0.44),
+        (r * 1.00,  hh - 0.005, 0.44),
         (r * 0.96,  hh, 0.48),
-        (r * 0.89,  hh - 0.002, 0.50),
-        (r * 0.84,  hh - 0.014, 0.56),  # peanut mound edge
-        (r * 0.55,  hh - 0.006, 0.74),  # peanut mound mid
-        (r * 0.22,  hh - 0.001, 0.88),  # peanut mound crown
+        (r * 0.88,  hh - 0.002, 0.50),
+        (r * 0.80, -hh + 0.018, 0.24),
+        (r * 0.52, -hh + 0.012, 0.12),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
+    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.05, cap_v_top=0.10)
 
-    def lumpy_mound(rad: float, y: float, ang: float) -> float:
-        return rad
-
-    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.05, cap_v_top=0.92)
-
-    # Add 5 sculpted peanut silhouettes resting on top of the mound for readable 3D silhouette
-    for px, pz, yaw in ((-0.020, -0.012, 0.4), (0.018, -0.015, -0.8), (0.0, 0.016, 1.1), (-0.022, 0.014, -0.3), (0.022, 0.010, 0.7)):
-        add_box(bm, uv_layer, (px, hh - 0.008, pz), (0.018, 0.010, 0.010), (0.10, 0.62, 0.90, 0.94), rot_y=yaw)
+    # Fill bowl with 22 individual 3D whole peanuts in their shells (waisted double-lobed figure-8 pods!)
+    p_seg = 8 if detail == "rough" else 12
+    p_prof = [
+        (0.0018, -0.0145, 0.58),
+        (0.0066, -0.0090, 0.68),
+        (0.0044,  0.0000, 0.78),  # pinched waist
+        (0.0068,  0.0085, 0.88),
+        (0.0018,  0.0145, 0.98),
+    ]
+    # Two layers of whole peanuts piled organically inside the bowl
+    placements = [
+        # Lower ring (9 peanuts)
+        (-0.032, -0.002, -0.018, 0.35, 0.18, 0.2),
+        (-0.012, -0.003, -0.034, 1.15, -0.15, 0.1),
+        ( 0.016, -0.002, -0.030, -0.55, 0.20, -0.15),
+        ( 0.034, -0.001, -0.010, 0.85, -0.18, 0.25),
+        ( 0.030, -0.002,  0.018, -1.05, 0.12, -0.2),
+        ( 0.008, -0.003,  0.034, 0.25, -0.22, 0.15),
+        (-0.018, -0.002,  0.030, 1.40, 0.15, -0.1),
+        (-0.035, -0.001,  0.010, -0.40, -0.16, 0.2),
+        ( 0.000, -0.004,  0.000, 0.70, 0.10, -0.12),
+        # Upper mound layer (13 whole peanuts heaped cleanly to and slightly above rim)
+        (-0.026,  0.010, -0.014, -0.60, 0.28, 0.15),
+        ( 0.002,  0.011, -0.026, 0.45, -0.24, -0.18),
+        ( 0.026,  0.010, -0.012, 1.25, 0.22, 0.20),
+        ( 0.024,  0.009,  0.016, -0.35, -0.26, -0.14),
+        (-0.002,  0.011,  0.025, 0.90, 0.20, 0.16),
+        (-0.026,  0.010,  0.014, -1.15, -0.22, 0.12),
+        (-0.012,  0.015, -0.006, 0.20, 0.30, -0.25),
+        ( 0.014,  0.016, -0.004, -0.95, -0.28, 0.22),
+        ( 0.008,  0.015,  0.012, 0.65, 0.24, -0.20),
+        (-0.010,  0.016,  0.010, -0.45, -0.20, 0.28),
+        ( 0.000,  0.021,  0.002, 0.35, 0.18, -0.15),
+        (-0.016,  0.019,  0.003, 1.30, -0.25, 0.10),
+        ( 0.015,  0.018,  0.006, -0.70, 0.22, -0.18),
+        # Generous outer rim & high crest peanuts (matching V2 mounded peanut bowl)
+        (-0.036,  0.014,  0.004, 0.85, 0.25, -0.15),
+        ( 0.036,  0.014, -0.004, -0.90, -0.22, 0.18),
+        ( 0.006,  0.015, -0.035, 0.15, 0.28, -0.12),
+        (-0.008,  0.015,  0.035, -0.25, -0.26, 0.16),
+        (-0.024,  0.022, -0.016, 0.55, -0.18, 0.20),
+        ( 0.024,  0.022,  0.015, -0.65, 0.20, -0.22),
+        ( 0.002,  0.026, -0.010, 1.10, -0.15, 0.14),
+        (-0.004,  0.027,  0.010, -0.40, 0.16, -0.18),
+    ]
+    for px, py, pz, yaw, pitch, roll in placements:
+        p_bm = bmesh.new()
+        p_uv = p_bm.loops.layers.uv.new("UVMap")
+        add_lathe(p_bm, p_uv, p_prof, p_seg, cap_bottom=True, cap_top=True, cap_v_bot=0.60, cap_v_top=0.96)
+        # Lay horizontal along X, then apply organic yaw/pitch/roll
+        rot = Matrix.Rotation(yaw, 3, "Z") @ Matrix.Rotation(pitch, 3, "Y") @ Matrix.Rotation(roll, 3, "X") @ Matrix.Rotation(math.pi * 0.5, 3, "Y")
+        bmesh.ops.rotate(p_bm, verts=p_bm.verts, cent=(0, 0, 0), matrix=rot)
+        bmesh.ops.translate(p_bm, verts=p_bm.verts, vec=r2b(px, py, pz))
+        vmap = {v: bm.verts.new(v.co) for v in p_bm.verts}
+        for f in p_bm.faces:
+            nf = bm.faces.new(tuple(vmap[v] for v in f.verts))
+            for lo, ln in zip(f.loops, nf.loops):
+                ln[uv_layer].uv = lo[p_uv].uv
+        p_bm.free()
 
     return finalize_mesh(bm, "table.thing.peanut-bowl", "peanut_bowl", "table.thing.peanut-bowl", mat, smooth=True)
 
@@ -900,24 +1081,47 @@ def build_cigar(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 # 14b. table.thing.cigar-box (cigar_box — open cedar box + 6 rolled cigars inside)
 # =============================================================================
 def build_cigar_box(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
+    """Open cedar cigar box with hinged lid standing open, brass hinges & front clasp,
+    and 6 rolled brown cigars with dark bands inside (V2)."""
     w, h, d = 0.218, 0.050, 0.142
     hw, hh, hd = w * 0.5, h * 0.5, d * 0.5
     wall = 0.010
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Box floor + 4 cedar walls (v < 0.52)
+    # Cedar box floor + 4 thick cedar walls (v < 0.46)
     add_box(bm, uv_layer, (0.0, -hh + 0.006, 0.0), (w, 0.012, d), (0.02, 0.02, 0.98, 0.44))
-    add_box(bm, uv_layer, (0.0, 0.0, -hd + wall * 0.5), (w, h, wall), (0.02, 0.04, 0.98, 0.52))
-    add_box(bm, uv_layer, (0.0, 0.0,  hd - wall * 0.5), (w, h, wall), (0.02, 0.04, 0.98, 0.52))
-    add_box(bm, uv_layer, (-hw + wall * 0.5, 0.0, 0.0), (wall, h, d - wall * 2), (0.02, 0.04, 0.98, 0.52))
-    add_box(bm, uv_layer, ( hw - wall * 0.5, 0.0, 0.0), (wall, h, d - wall * 2), (0.02, 0.04, 0.98, 0.52))
+    add_box(bm, uv_layer, (0.0, 0.0, -hd + wall * 0.5), (w, h, wall), (0.02, 0.02, 0.98, 0.46))
+    add_box(bm, uv_layer, (0.0, 0.0,  hd - wall * 0.5), (w, h, wall), (0.02, 0.02, 0.98, 0.46))
+    add_box(bm, uv_layer, (-hw + wall * 0.5, 0.0, 0.0), (wall, h, d - wall * 2), (0.02, 0.02, 0.98, 0.46))
+    add_box(bm, uv_layer, ( hw - wall * 0.5, 0.0, 0.0), (wall, h, d - wall * 2), (0.02, 0.02, 0.98, 0.46))
 
-    # 6 rolled cigars nestled side-by-side inside the open box (v in [0.58, 0.98])
+    # Two 3D brass rear hinges along (-Z, +Y) rear lip (v in [0.49, 0.54])
+    for hx in (-0.062, 0.062):
+        add_box(bm, uv_layer, (hx, hh - 0.004, -hd - 0.0015), (0.020, 0.012, 0.004), (0.05, 0.49, 0.95, 0.54))
+        add_box(bm, uv_layer, (hx, hh + 0.001, -hd - 0.0025), (0.022, 0.0045, 0.0045), (0.05, 0.49, 0.95, 0.54))
+
+    # 3D brass front clasp on (+Z) front center of box (latch base plate + catch loop + button)
+    add_box(bm, uv_layer, (0.0, hh - 0.014, hd + 0.0018), (0.022, 0.018, 0.0036), (0.05, 0.49, 0.95, 0.54))
+    add_box(bm, uv_layer, (0.0, hh - 0.006, hd + 0.0042), (0.010, 0.007, 0.0042), (0.05, 0.49, 0.95, 0.54))
+
+    # Hinged cedar lid standing open (~102 deg tilted back from rear edge at z = -hd, y = +hh)
+    lid_t = 0.009
+    lid_verts: list[bmesh.types.BMVert] = []
+    # Main lid slab + recessed cedar rim frame
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, hh + lid_t * 0.5, 0.0), (w, lid_t, d), (0.02, 0.02, 0.98, 0.46)))
+    # Brass clasp hasp attached to front edge of lid (rotates up with lid!)
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, hh + 0.002, hd + 0.0020), (0.016, 0.010, 0.0035), (0.05, 0.49, 0.95, 0.54)))
+    lid_verts.extend(add_box(bm, uv_layer, (0.0, hh - 0.004, hd + 0.0035), (0.012, 0.008, 0.0030), (0.05, 0.49, 0.95, 0.54)))
+    # Hinge pivot at rear top edge in Blender coords: Three.js (0, hh, -hd) -> Blender (0, +hd, hh)
+    # Rotating around +X by +102 deg swings front (+Z -> Blender -Y) up into +Z and slightly back into +Y!
+    pivot_b = r2b(0.0, hh, -hd)
+    bmesh.ops.rotate(bm, verts=lid_verts, cent=pivot_b, matrix=Matrix.Rotation(math.radians(-102.0), 3, "X"))
+
+    # 6 rolled dark-brown cigars nestled side-by-side inside the open box (v in [0.58, 0.98], dark bands)
     c_seg = 8 if detail == "rough" else 12
     for i in range(6):
         cx = -0.070 + i * 0.028
-        # Build cigar oriented along Z inside box
         c_bm = bmesh.new()
         c_uv = c_bm.loops.layers.uv.new("UVMap")
         c_prof = [
@@ -929,10 +1133,7 @@ def build_cigar_box(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
         add_lathe(c_bm, c_uv, c_prof, c_seg, cap_bottom=True, cap_top=True, cap_v_bot=0.60, cap_v_top=0.96)
         bmesh.ops.rotate(c_bm, verts=c_bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi * 0.5, 3, "X"))
         bmesh.ops.translate(c_bm, verts=c_bm.verts, vec=r2b(cx, -hh + 0.024, 0.0))
-        # Merge into main bm
-        vmap = {}
-        for v in c_bm.verts:
-            vmap[v] = bm.verts.new(v.co)
+        vmap = {v: bm.verts.new(v.co) for v in c_bm.verts}
         for f in c_bm.faces:
             nf = bm.faces.new(tuple(vmap[v] for v in f.verts))
             for lo, ln in zip(f.loops, nf.loops):
@@ -942,38 +1143,82 @@ def build_cigar_box(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     return finalize_mesh(bm, "table.thing.cigar-box", "cigar_box", "table.thing.cigars", mat, smooth=True)
 
 
+def _add_extruded_ring(
+    bm: bmesh.types.BMesh,
+    uv_layer,
+    cx: float,
+    cz: float,
+    y_center: float,
+    height: float,
+    rx_out: float,
+    rz_out: float,
+    rx_in: float,
+    rz_in: float,
+    seg: int,
+) -> None:
+    """Add a closed 3D extruded elliptical annulus lying flat in XZ with genuine hollow round/oval hole."""
+    hh = height * 0.5
+    top_out, top_in, bot_out, bot_in = [], [], [], []
+    for i in range(seg):
+        a = (i / seg) * math.tau
+        ca, sa = math.cos(a), math.sin(a)
+        top_out.append(bm.verts.new(r2b(cx + rx_out * ca, y_center + hh, cz + rz_out * sa)))
+        top_in.append(bm.verts.new(r2b(cx + rx_in * ca, y_center + hh, cz + rz_in * sa)))
+        bot_out.append(bm.verts.new(r2b(cx + rx_out * ca, y_center - hh, cz + rz_out * sa)))
+        bot_in.append(bm.verts.new(r2b(cx + rx_in * ca, y_center - hh, cz + rz_in * sa)))
+
+    for i in range(seg):
+        j = (i + 1) % seg
+        u0, u1 = 0.05 + (i / seg) * 0.90, 0.05 + ((i + 1) / seg) * 0.90
+        # Top cap (+Y)
+        f_top = bm.faces.new((top_out[j], top_out[i], top_in[i], top_in[j]))
+        for l, uv in zip(f_top.loops, ((u1, 0.90), (u0, 0.90), (u0, 0.55), (u1, 0.55))):
+            l[uv_layer].uv = uv
+        # Bottom cap (-Y)
+        f_bot = bm.faces.new((bot_out[i], bot_out[j], bot_in[j], bot_in[i]))
+        for l, uv in zip(f_bot.loops, ((u0, 0.45), (u1, 0.45), (u1, 0.10), (u0, 0.10))):
+            l[uv_layer].uv = uv
+        # Outer wall
+        f_out = bm.faces.new((bot_out[i], top_out[i], top_out[j], bot_out[j]))
+        for l, uv in zip(f_out.loops, ((u0, 0.15), (u0, 0.85), (u1, 0.85), (u1, 0.15))):
+            l[uv_layer].uv = uv
+        # Inner hole wall
+        f_in = bm.faces.new((bot_in[j], top_in[j], top_in[i], bot_in[i]))
+        for l, uv in zip(f_in.loops, ((u1, 0.15), (u1, 0.85), (u0, 0.85), (u0, 0.15))):
+            l[uv_layer].uv = uv
+
+
 # =============================================================================
-# 15. table.thing.cigar-cutter (cigar_cutter — steel double guillotine)
+# 15. table.thing.cigar-cutter (cigar_cutter — steel double guillotine with 2 finger loops & round hole)
 # =============================================================================
 def build_cigar_cutter(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    w, h, d = 0.060, 0.006, 0.030
+    """Brushed steel double-guillotine cigar cutter with two curved finger loops and a real round central hole (V2)."""
+    h = 0.0055
+    seg = 16 if detail == "rough" else 24
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Central bridge + 2 side finger-loop frames leaving circular cut opening in center
-    add_box(bm, uv_layer, (0.0, 0.0, -0.011), (0.034, h, 0.007), (0.1, 0.1, 0.9, 0.9))
-    add_box(bm, uv_layer, (0.0, 0.0,  0.011), (0.034, h, 0.007), (0.1, 0.1, 0.9, 0.9))
-    for sx in (-1.0, 1.0):
-        # Outer finger-loop end bar & curved struts
-        add_box(bm, uv_layer, (sx * 0.025, 0.0, 0.0), (0.009, h * 0.92, d * 0.88), (0.1, 0.1, 0.9, 0.9))
-        add_box(bm, uv_layer, (sx * 0.016, 0.0, -0.011), (0.012, h * 0.88, 0.006), (0.1, 0.1, 0.9, 0.9))
-        add_box(bm, uv_layer, (sx * 0.016, 0.0,  0.011), (0.012, h * 0.88, 0.006), (0.1, 0.1, 0.9, 0.9))
+    # Central circular steel body with a genuine round cutting hole (r_in = 0.0092 m, r_out = 0.0148 m)
+    _add_extruded_ring(bm, uv_layer, 0.0, 0.0, 0.0, h, 0.0148, 0.0148, 0.0092, 0.0092, seg)
 
-    if detail == "film":
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0008, segments=2, affect="EDGES", clamp_overlap=True)
-    return finalize_mesh(bm, "table.thing.cigar-cutter", "cigar_cutter", "table.thing.cigar-cutter", mat, smooth=False)
+    # Left & Right curved finger loops (hollow elliptical rings!) on -X and +X ends
+    for sx in (-1.0, 1.0):
+        _add_extruded_ring(bm, uv_layer, sx * 0.0225, 0.0, 0.0, h * 0.90, 0.0115, 0.0135, 0.0076, 0.0096, seg)
+        # Slim sliding guide rails connecting finger loops to the central ring
+        add_box(bm, uv_layer, (sx * 0.0125, 0.0, -0.0118), (0.012, h * 0.86, 0.0036), (0.1, 0.1, 0.9, 0.9))
+        add_box(bm, uv_layer, (sx * 0.0125, 0.0,  0.0118), (0.012, h * 0.86, 0.0036), (0.1, 0.1, 0.9, 0.9))
+
+    return finalize_mesh(bm, "table.thing.cigar-cutter", "cigar_cutter", "table.thing.cigar-cutter", mat, smooth=True)
 
 
 # =============================================================================
-# 16. table.thing.matchbook (matchbook — folded vintage paper folder)
+# 16. table.thing.matchbook (matchbook — plain tan folded paper folder)
 # =============================================================================
 def build_matchbook(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     w, h, d = 0.040, 0.005, 0.050
-    hh = h * 0.5
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Slightly wedge-shaped folded cover: thicker at striker bottom (+Z), pinched at fold (-Z)
     add_box(bm, uv_layer, (0.0, 0.0, 0.0), (w, h, d), (0.0, 0.0, 1.0, 1.0))
     if detail == "film":
         bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0007, segments=2, affect="EDGES", clamp_overlap=True)
@@ -981,22 +1226,25 @@ def build_matchbook(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 
 
 # =============================================================================
-# 17. table.thing.bottle-opener (bottle_opener — stamped steel churchkey)
+# 17. table.thing.bottle-opener (bottle_opener — dark forged steel churchkey with cutout head & hang hole)
 # =============================================================================
 def build_bottle_opener(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    w, h, d = 0.090, 0.004, 0.030
+    """Dark forged steel bar bottle opener with rounded handle, hang hole, and curved oval opener head (V3)."""
+    h = 0.0042
+    seg = 14 if detail == "rough" else 22
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Handle bar + opener head with cutout hole
-    add_box(bm, uv_layer, (-0.012, 0.0, 0.0), (0.062, h, 0.018), (0.1, 0.1, 0.9, 0.9))
-    add_box(bm, uv_layer, (0.028, 0.0, -0.010), (0.030, h, 0.008), (0.1, 0.1, 0.9, 0.9))
-    add_box(bm, uv_layer, (0.028, 0.0,  0.010), (0.030, h, 0.008), (0.1, 0.1, 0.9, 0.9))
-    add_box(bm, uv_layer, (0.041, 0.0,  0.0), (0.008, h, d * 0.92), (0.1, 0.1, 0.9, 0.9))
+    # Tapered flat dark-steel handle body
+    add_box(bm, uv_layer, (-0.010, 0.0, 0.0), (0.052, h, 0.0145), (0.1, 0.1, 0.9, 0.9))
+    # Rounded tail end with circular hang hole (-X end)
+    _add_extruded_ring(bm, uv_layer, -0.038, 0.0, 0.0, h, 0.0085, 0.0085, 0.0038, 0.0038, seg)
+    # Curved oval opener head with real cutout hole (+X end)
+    _add_extruded_ring(bm, uv_layer, 0.027, 0.0, 0.0, h * 1.08, 0.0175, 0.0145, 0.0105, 0.0085, seg)
+    # Small inner prying lip tab inside the opener head
+    add_box(bm, uv_layer, (0.016, -0.0004, 0.0), (0.0065, h * 0.72, 0.010), (0.1, 0.1, 0.9, 0.9))
 
-    if detail == "film":
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0006, segments=2, affect="EDGES", clamp_overlap=True)
-    return finalize_mesh(bm, "table.thing.bottle-opener", "bottle_opener", "table.thing.bottle-opener", mat, smooth=False)
+    return finalize_mesh(bm, "table.thing.bottle-opener", "bottle_opener", "table.thing.bottle-opener", mat, smooth=True)
 
 
 # =============================================================================
@@ -1134,23 +1382,23 @@ def main() -> None:
         m_cards = make_pbr_material("prop.cards.mat", ptex.generate_cards_textures(hs), tmpdir, 0.0, 0.30, 0.6)
         m_stack = make_pbr_material("prop.stack.mat", ptex.generate_banded_stack_textures(hs), tmpdir, 0.0, 0.25, 0.9)
         m_roll = make_pbr_material("prop.roll.mat", ptex.generate_roll_textures(ts), tmpdir, 0.0, 0.28, 0.9)
-        m_glass = make_pbr_material("prop.glass.mat", ptex.generate_whiskey_glass_textures(ts), tmpdir, 0.0, 0.92, 0.4, ior=1.52, coat=0.45)
-        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.85, 0.3, ior=1.36, coat=0.65)
-        m_wbottle = make_pbr_material("prop.wbottle.mat", ptex.generate_whiskey_bottle_textures(hs), tmpdir, 0.0, 0.92, 0.6, ior=1.52, coat=0.40)
-        m_bbottle = make_pbr_material("prop.bbottle.mat", ptex.generate_beer_bottle_textures(ts), tmpdir, 0.0, 0.65, 0.5)
-        m_bcase = make_pbr_material("prop.bcase.mat", ptex.generate_beer_case_textures(ts), tmpdir, 0.0, 0.35, 0.8)
-        m_ashtray = make_pbr_material("prop.ashtray.mat", ptex.generate_ashtray_textures(hs), tmpdir, 0.0, 0.90, 0.7, ior=1.52, coat=0.45)
-        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 1.0, 0.75, 0.8)
+        m_glass = make_pbr_material("prop.glass.mat", ptex.generate_whiskey_glass_textures(ts), tmpdir, 0.0, 0.95, 0.3, ior=1.52, coat=0.45)
+        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.85, 0.25, ior=1.36, coat=0.35)
+        m_wbottle = make_pbr_material("prop.wbottle.mat", ptex.generate_whiskey_bottle_textures(hs), tmpdir, 0.0, 0.95, 0.45, ior=1.52, coat=0.40)
+        m_bbottle = make_pbr_material("prop.bbottle.mat", ptex.generate_beer_bottle_textures(ts), tmpdir, 1.0, 0.75, 0.5)
+        m_bcase = make_pbr_material("prop.bcase.mat", ptex.generate_beer_case_textures(ts), tmpdir, 1.0, 0.40, 0.8)
+        m_ashtray = make_pbr_material("prop.ashtray.mat", ptex.generate_ashtray_textures(hs), tmpdir, 0.0, 0.95, 0.5, ior=1.52, coat=0.45)
+        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 1.0, 0.80, 0.8)
         m_dice = make_pbr_material("prop.dice.mat", ptex.generate_dice_textures(hs), tmpdir, 0.0, 0.42, 1.0)
         m_keys = make_pbr_material("prop.keys.mat", ptex.generate_car_keys_textures(ts), tmpdir, 1.0, 0.70, 0.7)
         m_pbowl = make_pbr_material("prop.pbowl.mat", ptex.generate_peanut_bowl_textures(ts), tmpdir, 0.0, 0.45, 0.9)
         m_peanut = make_pbr_material("prop.peanut.mat", ptex.generate_peanut_textures(ts), tmpdir, 0.0, 0.25, 0.9)
         m_cigar = make_pbr_material("prop.cigar.mat", ptex.generate_cigar_textures(ts), tmpdir, 0.0, 0.28, 0.8)
-        m_cbox = make_pbr_material("prop.cbox.mat", ptex.generate_cigar_box_textures(ts), tmpdir, 0.0, 0.35, 0.9)
-        m_cutter = make_pbr_material("prop.cutter.mat", ptex.generate_steel_tool_textures(ts, 3401), tmpdir, 0.32, 0.75, 0.7)
+        m_cbox = make_pbr_material("prop.cbox.mat", ptex.generate_cigar_box_textures(ts), tmpdir, 1.0, 0.40, 0.9)
+        m_cutter = make_pbr_material("prop.cutter.mat", ptex.generate_steel_tool_textures(ts, 3401, dark=False), tmpdir, 0.88, 0.80, 0.7)
         m_match = make_pbr_material("prop.match.mat", ptex.generate_matchbook_textures(ts), tmpdir, 0.0, 0.25, 0.8)
-        m_opener = make_pbr_material("prop.opener.mat", ptex.generate_steel_tool_textures(ts, 3451), tmpdir, 0.32, 0.75, 0.7)
-        m_caps = make_pbr_material("prop.caps.mat", ptex.generate_bottle_caps_textures(ts), tmpdir, 0.28, 0.70, 0.8)
+        m_opener = make_pbr_material("prop.opener.mat", ptex.generate_steel_tool_textures(ts, 3451, dark=True), tmpdir, 0.82, 0.70, 0.7)
+        m_caps = make_pbr_material("prop.caps.mat", ptex.generate_bottle_caps_textures(ts), tmpdir, 0.88, 0.80, 0.8)
 
         # Build all 18 table.thing.* props + beer_case & cigar_box sub-variants
         build_card(detail, m_cards)

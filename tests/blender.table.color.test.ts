@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { KINDS } from "../src/scenes/table/kinds";
 
 /**
  * Call 215 regression test:
@@ -88,15 +89,15 @@ const PATCHES: PatchSpec[] = [
     name: "table_props.film lighter brass",
     glb: "public/models/table/table_props.film.glb",
     material: "prop.lighter.mat",
-    uv: [0.10, 0.10, 0.65, 0.90],
-    authoredRgb: [194, 150, 56],
+    uv: [0.10, 0.15, 0.45, 0.85],
+    authoredRgb: [181, 140, 51],
   },
   {
     name: "table_props.rough lighter brass",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.lighter.mat",
-    uv: [0.10, 0.10, 0.65, 0.90],
-    authoredRgb: [194, 150, 56],
+    uv: [0.10, 0.15, 0.45, 0.85],
+    authoredRgb: [181, 140, 51],
   },
   {
     name: "table_props.film roll paper",
@@ -178,15 +179,42 @@ describe("Blender table & props packed sRGB baseColor readback (Call 215 regress
   }
 });
 
-describe("Blender table_props structural guards (Call 216)", () => {
+describe("Blender table_props structural guards (Call 216 / Call 220)", () => {
   for (const variant of ["film", "rough"] as const) {
-    it(`table_props.${variant}.glb exports KHR_materials_transmission on glass, bottle, and ashtray`, () => {
+    it(`table_props.${variant}.glb exports KHR_materials_transmission on glass, liquid, bottle, and ashtray`, () => {
       const { json } = parseGlb(`public/models/table/table_props.${variant}.glb`);
       const mats = json.materials as Array<{ name: string; extensions?: Record<string, unknown> }>;
-      for (const matName of ["prop.glass.mat", "prop.wbottle.mat", "prop.ashtray.mat"]) {
+      for (const matName of ["prop.glass.mat", "prop.liquid.mat", "prop.wbottle.mat", "prop.ashtray.mat"]) {
         const mat = mats.find((m) => m.name === matName);
         expect(mat, `${matName} missing`).toBeDefined();
         expect(mat?.extensions?.KHR_materials_transmission, `${matName} missing KHR_materials_transmission`).toBeDefined();
+      }
+    });
+
+    it(`table_props.${variant}.glb roll and lighter bounds match kinds.ts within <= 2mm`, () => {
+      const { json } = parseGlb(`public/models/table/table_props.${variant}.glb`);
+      const meshes = json.meshes as Array<{ name: string; primitives: Array<{ attributes: Record<string, number> }> }>;
+      const accessors = json.accessors as Array<{ min?: number[]; max?: number[] }>;
+      for (const [meshName, kindKey] of [
+        ["table.thing.roll", "roll"],
+        ["table.thing.lighter", "lighter"],
+      ] as const) {
+        const mesh = meshes.find((m) => m.name === meshName);
+        expect(mesh, `${meshName} missing`).toBeDefined();
+        const pos = accessors[mesh!.primitives[0].attributes.POSITION];
+        expect(pos.min && pos.max).toBeTruthy();
+        const actual = [
+          pos.max![0] - pos.min![0],
+          pos.max![1] - pos.min![1],
+          pos.max![2] - pos.min![2],
+        ];
+        const expected = KINDS[kindKey].size;
+        for (let axis = 0; axis < 3; axis++) {
+          expect(
+            Math.abs(actual[axis] - expected[axis]),
+            `${meshName} axis ${axis}: GLB=${actual[axis].toFixed(4)} vs kinds.ts=${expected[axis].toFixed(4)}`,
+          ).toBeLessThanOrEqual(0.002);
+        }
       }
     });
 

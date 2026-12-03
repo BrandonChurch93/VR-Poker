@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/repo/public/models/table/table_props.film.glb",
-  "sizeBytes": 2071828,
-  "sizeMb": 1.976,
+  "sizeBytes": 2474792,
+  "sizeMb": 2.36,
   "propMeshCount": 20,
-  "uniqueTriangles": 8524,
+  "uniqueTriangles": 14132,
   "liveInstancedDrawsF33": 17,
-  "liveInstancedTrisF33": 21152,
+  "liveInstancedTrisF33": 26456,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -173,8 +173,8 @@
       "name": "table.thing.beer-bottle",
       "kind": "beer_bottle",
       "partId": "table.thing.beer-bottle",
-      "triangles": 320,
-      "vertices": 162,
+      "triangles": 624,
+      "vertices": 314,
       "drawCalls": 1,
       "liveCountF33": 0,
       "liveInstancedTris": 0,
@@ -200,26 +200,26 @@
       "name": "table.thing.beer-case",
       "kind": "beer_case",
       "partId": "table.thing.beer-bottle",
-      "triangles": 780,
-      "vertices": 442,
+      "triangles": 2148,
+      "vertices": 1150,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 780,
+      "liveInstancedTris": 2148,
       "boundsYUp": {
         "min": [
-          -0.1335,
           -0.12,
-          -0.1
+          -0.12,
+          -0.083
         ],
         "max": [
-          0.1335,
           0.12,
-          0.1
+          0.118,
+          0.083
         ],
         "size": [
-          0.267,
           0.24,
-          0.2
+          0.238,
+          0.166
         ]
       }
     },
@@ -254,25 +254,25 @@
       "name": "table.thing.lighter",
       "kind": "lighter",
       "partId": "table.thing.lighter",
-      "triangles": 300,
-      "vertices": 160,
+      "triangles": 940,
+      "vertices": 508,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 300,
+      "liveInstancedTris": 940,
       "boundsYUp": {
         "min": [
-          -0.05037,
-          -0.0065,
+          -0.03385,
+          -0.0347,
           -0.0065
         ],
         "max": [
-          0.018,
-          0.06286,
+          0.03385,
+          0.03566,
           0.0065
         ],
         "size": [
-          0.06837,
-          0.06936,
+          0.0677,
+          0.07036,
           0.013
         ]
       }
@@ -335,11 +335,11 @@
       "name": "table.thing.peanut-bowl",
       "kind": "peanut_bowl",
       "partId": "table.thing.peanut-bowl",
-      "triangles": 564,
-      "vertices": 294,
+      "triangles": 4048,
+      "vertices": 2086,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 564,
+      "liveInstancedTris": 4048,
       "boundsYUp": {
         "min": [
           -0.064,
@@ -348,12 +348,12 @@
         ],
         "max": [
           0.064,
-          0.025,
+          0.03484,
           0.064
         ],
         "size": [
           0.128,
-          0.05,
+          0.05984,
           0.128
         ]
       }
@@ -416,26 +416,26 @@
       "name": "table.thing.cigar-box",
       "kind": "cigar_box",
       "partId": "table.thing.cigars",
-      "triangles": 636,
-      "vertices": 340,
+      "triangles": 744,
+      "vertices": 412,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 636,
+      "liveInstancedTris": 744,
       "boundsYUp": {
         "min": [
           -0.109,
           -0.025,
-          -0.071
+          -0.10933
         ],
         "max": [
           0.109,
-          0.025,
-          0.071
+          0.17045,
+          0.0773
         ],
         "size": [
           0.218,
-          0.05,
-          0.142
+          0.19545,
+          0.18663
         ]
       }
     },
@@ -443,26 +443,26 @@
       "name": "table.thing.cigar-cutter",
       "kind": "cigar_cutter",
       "partId": "table.thing.cigar-cutter",
-      "triangles": 864,
-      "vertices": 448,
+      "triangles": 624,
+      "vertices": 320,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 864,
+      "liveInstancedTris": 624,
       "boundsYUp": {
         "min": [
-          -0.0295,
-          -0.003,
-          -0.0145
+          -0.034,
+          -0.00275,
+          -0.0148
         ],
         "max": [
-          0.0295,
-          0.003,
-          0.0145
+          0.034,
+          0.00275,
+          0.0148
         ],
         "size": [
-          0.059,
-          0.006,
-          0.029
+          0.068,
+          0.0055,
+          0.0296
         ]
       }
     },
@@ -497,26 +497,26 @@
       "name": "table.thing.bottle-opener",
       "kind": "bottle_opener",
       "partId": "table.thing.bottle-opener",
-      "triangles": 432,
-      "vertices": 224,
+      "triangles": 376,
+      "vertices": 192,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 432,
+      "liveInstancedTris": 376,
       "boundsYUp": {
         "min": [
-          -0.043,
-          -0.002,
-          -0.014
+          -0.0465,
+          -0.00227,
+          -0.01435
         ],
         "max": [
-          0.045,
-          0.002,
-          0.014
+          0.0445,
+          0.00227,
+          0.01435
         ],
         "size": [
-          0.088,
-          0.004,
-          0.028
+          0.091,
+          0.00454,
+          0.0287
         ]
       }
     },

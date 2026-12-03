@@ -11,6 +11,7 @@ import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
+import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -225,11 +226,13 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     }
     return g;
   };
+  const cardFaceMap = cardFaceAtlasTexture(stage.tier);
   const materialOf = (kindName: string): THREE.Material | THREE.Material[] => {
     let m = materials.get(kindName);
     if (!m) {
       // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
-      m = kindName === "card" ? [plain(COLOUR.cardEdge), plain(COLOUR.cardFace), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
+      // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
+      m = kindName === "card" ? [plain(COLOUR.cardEdge), new THREE.MeshBasicMaterial({ map: cardFaceMap }), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
       materials.set(kindName, m);
     }
     return m;
@@ -247,10 +250,21 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     let m = many.get(name);
     if (!m) {
       const given = material();
-      m = instancesOf({ name, geometry: geometry(), material: Array.isArray(given) ? given.map((m) => forInstances(m)) : forInstances(given), room: room(), scene: stage.scene });
+      const mat = Array.isArray(given)
+        ? given.map((item, idx) => (name === "every card" && idx === 1 ? forCardFaces(forInstances(item)) : forInstances(item)))
+        : forInstances(given);
+      const geom = geometry();
+      const initialRoom = Math.max(1, room());
+      if (name === "every card") {
+        const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
+        uvAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+      }
+      m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
       // Which thing each row is, this frame: the picture's own record of what it drew where.
       m.mesh.userData.rows = [] as string[];
       m.mesh.userData.place = m.place;
+      if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
       root.add(m.mesh);
       const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
       if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
@@ -301,6 +315,8 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     for (const m of many.values()) {
       m.clear();
       (m.mesh.userData.rows as string[]).length = 0;
+      const indices = m.mesh.userData.cardIndices as number[] | undefined;
+      if (indices) indices.length = 0;
     }
     const list = world.things.list;
     const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
@@ -314,7 +330,23 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
         const m = manyOf(kindShape(t.kind), roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
-        (m.mesh.userData.rows as string[])[m.put(t.p, t.q)] = t.id;
+        const row = m.put(t.p, t.q);
+        (m.mesh.userData.rows as string[])[row] = t.id;
+        if (t.kind === "card") {
+          const cardIdx = Number(t.data.index ?? 0);
+          (m.mesh.userData.cardIndices as number[])[row] = cardIdx;
+          let uvAttr = m.mesh.geometry.getAttribute(CARD_UV_OFFSET_ATTR) as THREE.InstancedBufferAttribute;
+          if (row >= uvAttr.count) {
+            const grown = new Float32Array(Math.max(row + 1, uvAttr.count * 2) * 2);
+            grown.set(uvAttr.array as Float32Array);
+            uvAttr = new THREE.InstancedBufferAttribute(grown, 2);
+            uvAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+          }
+          const [uOff, vOff] = cardAtlasOffset(cardIdx);
+          uvAttr.setXY(row, uOff, vOff);
+          uvAttr.needsUpdate = true;
+        }
       }
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.

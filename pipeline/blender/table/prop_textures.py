@@ -69,90 +69,240 @@ def _clay_stipple(size: int, seed: int) -> np.ndarray:
     return fbm(size, size, 12, 4, seed) - 0.5
 
 
+_CARD_GLYPHS: dict[str, tuple[str, ...]] = {
+    "2": ("01110", "10001", "00001", "00110", "01000", "10000", "11111"),
+    "3": ("11110", "00001", "00001", "01110", "00001", "00001", "11110"),
+    "4": ("00010", "00110", "01010", "10010", "11111", "00010", "00010"),
+    "5": ("11111", "10000", "11110", "00001", "00001", "10001", "01110"),
+    "6": ("01110", "10000", "11110", "10001", "10001", "10001", "01110"),
+    "7": ("11111", "00001", "00010", "00100", "01000", "01000", "01000"),
+    "8": ("01110", "10001", "10001", "01110", "10001", "10001", "01110"),
+    "9": ("01110", "10001", "10001", "01111", "00001", "00001", "01110"),
+    "1": ("00100", "01100", "00100", "00100", "00100", "00100", "01110"),
+    "0": ("01110", "10001", "10011", "10101", "11001", "10001", "01110"),
+    "J": ("00111", "00010", "00010", "00010", "10010", "10010", "01100"),
+    "Q": ("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
+    "K": ("10001", "10010", "10100", "11000", "10100", "10010", "10001"),
+    "A": ("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
+}
+
+_CARD_PIPS: dict[int, tuple[tuple[float, float, bool], ...]] = {
+    2: ((0.5, 0.25, False), (0.5, 0.75, True)),
+    3: ((0.5, 0.23, False), (0.5, 0.50, False), (0.5, 0.77, True)),
+    4: ((0.35, 0.25, False), (0.65, 0.25, False), (0.35, 0.75, True), (0.65, 0.75, True)),
+    5: ((0.35, 0.25, False), (0.65, 0.25, False), (0.50, 0.50, False), (0.35, 0.75, True), (0.65, 0.75, True)),
+    6: ((0.35, 0.24, False), (0.65, 0.24, False), (0.35, 0.50, False), (0.65, 0.50, False), (0.35, 0.76, True), (0.65, 0.76, True)),
+    7: ((0.35, 0.23, False), (0.65, 0.23, False), (0.50, 0.37, False), (0.35, 0.50, False), (0.65, 0.50, False), (0.35, 0.77, True), (0.65, 0.77, True)),
+    8: ((0.35, 0.23, False), (0.65, 0.23, False), (0.50, 0.37, False), (0.35, 0.50, False), (0.65, 0.50, False), (0.50, 0.63, True), (0.35, 0.77, True), (0.65, 0.77, True)),
+    9: ((0.34, 0.21, False), (0.66, 0.21, False), (0.34, 0.40, False), (0.66, 0.40, False), (0.50, 0.50, False), (0.34, 0.60, True), (0.66, 0.60, True), (0.34, 0.79, True), (0.66, 0.79, True)),
+    10: ((0.34, 0.21, False), (0.66, 0.21, False), (0.50, 0.30, False), (0.34, 0.40, False), (0.66, 0.40, False), (0.34, 0.60, True), (0.66, 0.60, True), (0.50, 0.70, True), (0.34, 0.79, True), (0.66, 0.79, True)),
+}
+
+
+def _suit_mask(suit: str, nx: np.ndarray, ny: np.ndarray) -> np.ndarray:
+    """Vectorized suit silhouette on normalized [-1, 1]^2 (ny = -1 top, +1 bottom)."""
+    if suit == "d":
+        return (np.abs(nx) * 1.25 + np.abs(ny) * 0.95) <= 0.92
+    y = -ny
+    if suit == "h":
+        lobes = (y >= 0.05) & (((np.abs(nx) - 0.42) ** 2 + (y - 0.36) ** 2) <= 0.44 ** 2)
+        tip = (y < 0.05) & (y >= -0.92) & (np.abs(nx) <= (y + 0.92) * 0.96)
+        return lobes | tip
+    if suit == "s":
+        stem = (y <= -0.58) & (y >= -0.95) & (np.abs(nx) <= 0.19 + (-0.58 - y) * 0.70)
+        tip = (y >= 0.08) & (y <= 0.95) & (np.abs(nx) <= (0.95 - y) * 0.95)
+        lobes = (y < 0.08) & (y >= -0.62) & (((np.abs(nx) - 0.38) ** 2 + (y + 0.14) ** 2) <= 0.42 ** 2)
+        return stem | tip | lobes
+    # Clubs
+    stem = (y <= -0.45) & (y >= -0.94) & (np.abs(nx) <= 0.17 + (-0.45 - y) * 0.65)
+    top = (nx ** 2 + (y - 0.42) ** 2) <= 0.36 ** 2
+    side = ((np.abs(nx) - 0.40) ** 2 + (y + 0.08) ** 2) <= 0.36 ** 2
+    core = (nx ** 2 + y ** 2) <= 0.24 ** 2
+    return stem | top | side | core
+
+
+def _stamp_glyph(
+    cell: np.ndarray, x0: int, y0: int, scale: int, text: str, rgb: np.ndarray, rot180: bool = False
+) -> None:
+    ch_h, ch_w = cell.shape[0], cell.shape[1]
+    cw = 5 * scale
+    gap = max(1, scale)
+    tot_w = len(text) * cw + (len(text) - 1) * gap
+    tot_h = 7 * scale
+    for ci, ch in enumerate(text):
+        g = _CARD_GLYPHS.get(ch)
+        if g is None:
+            continue
+        bx = ci * (cw + gap)
+        for gy, row_s in enumerate(g):
+            for gx, bit in enumerate(row_s):
+                if bit != "1":
+                    continue
+                lx0 = bx + gx * scale
+                ly0 = gy * scale
+                if rot180:
+                    px0 = x0 + tot_w - (lx0 + scale)
+                    py0 = y0 + tot_h - (ly0 + scale)
+                else:
+                    px0 = x0 + lx0
+                    py0 = y0 + ly0
+                px1 = min(ch_w, px0 + scale)
+                py1 = min(ch_h, py0 + scale)
+                px0_c = max(0, px0)
+                py0_c = max(0, py0)
+                if px0_c < px1 and py0_c < py1:
+                    # Flip Y so row 0 in Blender image (v=0) is bottom of card
+                    cell[ch_h - py1 : ch_h - py0_c, px0_c:px1] = rgb
+
+
 def generate_cards_textures(size: int) -> dict[str, np.ndarray]:
-    """2-column UV atlas: left half = ornate plum-violet lattice card back with oval medallion (V1), right half = vintage ivory face."""
-    uu, vv = _grid(size)
-    n_paper = fbm(size, size, 10, 4, 2001) - 0.5
+    """Single-draw card atlas (W = 2*size, H = 1.25*size):
+    - v in [0.00, 0.66]: 13x4 grid of all 52 distinct readable card faces (col=rank 2..A, row=suit c,d,h,s)
+    - v in [0.68, 0.99], u in [0.02, 0.16]: V1 clearly drawn plum lattice card back with oval medallion & thin border
+    - v in [0.68, 0.99], u in [0.22, 0.98]: clean aged-cream paper stock for side edges
+    """
+    w = size * 2
+    h_px = int(size * 1.25)
+    u = np.linspace(0.0, 1.0, w, endpoint=False, dtype=np.float32)
+    v = np.linspace(0.0, 1.0, h_px, endpoint=False, dtype=np.float32)
+    uu, vv = np.meshgrid(u, v)
+    n_paper = fbm(h_px, w, 12, 4, 2001) - 0.5
 
     # Aged cream card stock base
-    col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.89 + n_paper * 0.04
-    col[:, :, 1] = 0.86 + n_paper * 0.04
-    col[:, :, 2] = 0.80 + n_paper * 0.04
+    col = np.zeros((h_px, w, 3), dtype=np.float32)
+    col[:, :, 0] = 0.91 + n_paper * 0.035
+    col[:, :, 1] = 0.87 + n_paper * 0.035
+    col[:, :, 2] = 0.80 + n_paper * 0.030
 
-    rough = np.clip(0.68 + n_paper * 0.10, 0.48, 0.88).astype(np.float32)
-    h = n_paper * 0.10
+    rough = np.clip(0.64 + n_paper * 0.08, 0.48, 0.84).astype(np.float32)
+    hmap = n_paper * 0.08
 
-    # Left half: CARD BACK (u in [0, 0.49]) -> local lu in [0, 1], lv in [0, 1]
-    # Reserve u in [0.49, 0.51] as clean cream paper strip for side-edge UVs
-    left = uu < 0.49
-    lu = np.clip(uu / 0.49, 0.0, 1.0)
-    lv = vv
+    # ---- 1. 13x4 READABLE CARD FACES (v in [0.0, 0.66]) ----
+    face_h_total = int(round(h_px * 0.66))
+    cell_h = face_h_total // 4
+    cell_w = w // 13
+    ranks = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A")
+    suits = ("c", "d", "h", "s")
+    black_ink = np.array([0.11, 0.10, 0.12], dtype=np.float32)
+    red_ink = np.array([0.64, 0.12, 0.11], dtype=np.float32)
+    gold_ink = np.array([0.70, 0.54, 0.26], dtype=np.float32)
+    frame_ink = np.array([0.76, 0.70, 0.60], dtype=np.float32)
 
-    # Thinner outer cream border (~5.5% width, ~4.5% height) matching V1
-    in_outer = left & (lu > 0.055) & (lu < 0.945) & (lv > 0.045) & (lv < 0.955)
-    in_frame = left & (lu > 0.072) & (lu < 0.928) & (lv > 0.058) & (lv < 0.942)
-    in_inner = left & (lu > 0.090) & (lu < 0.910) & (lv > 0.072) & (lv < 0.928)
+    cx_grid = np.arange(cell_w, dtype=np.float32)[None, :]
+    cy_grid = np.arange(cell_h, dtype=np.float32)[:, None]  # top-down py
+    scale = max(1, cell_w // 48)
 
-    plum_dark = np.array([0.27, 0.20, 0.34], dtype=np.float32)
-    plum_mid = np.array([0.41, 0.32, 0.48], dtype=np.float32)
-    cream_line = np.array([0.87, 0.84, 0.78], dtype=np.float32)
+    for r_idx, suit in enumerate(suits):
+        ink = red_ink if suit in ("d", "h") else black_ink
+        y_base = r_idx * cell_h
+        for c_idx, rank in enumerate(ranks):
+            x_base = c_idx * cell_w
+            cell = col[y_base : y_base + cell_h, x_base : x_base + cell_w]
+            # Subtle hairline inner border
+            bm = max(2, cell_w // 26)
+            cell[bm, bm : cell_w - bm] = frame_ink
+            cell[cell_h - 1 - bm, bm : cell_w - bm] = frame_ink
+            cell[bm : cell_h - bm, bm] = frame_ink
+            cell[bm : cell_h - bm, cell_w - 1 - bm] = frame_ink
 
-    col[in_outer] = plum_dark
-    col[in_frame] = cream_line
-    col[in_inner] = plum_mid
+            # Corner rank + suit indices (top-left & rotated bottom-right)
+            c_x = max(4, int(cell_w * 0.08))
+            c_y = max(4, int(cell_h * 0.055))
+            r_scale = scale if rank != "10" else max(1, scale)
+            r_w = len(rank) * 5 * r_scale + (len(rank) - 1) * max(1, r_scale)
+            r_h = 7 * r_scale
+            _stamp_glyph(cell, c_x, c_y, r_scale, rank, ink, rot180=False)
+            _stamp_glyph(cell, cell_w - c_x - r_w, cell_h - c_y - r_h, r_scale, rank, ink, rot180=True)
 
-    # Fine ornate diagonal crosshatch lattice + delicate secondary lace weave (matching V1)
-    diag1 = np.abs(np.sin((lu * 20.0 + lv * 28.0) * np.pi))
-    diag2 = np.abs(np.sin((lu * 20.0 - lv * 28.0) * np.pi))
-    fine_lattice = (diag1 < 0.22) | (diag2 < 0.22)
-    lace_dot = (np.sin(lu * 40.0 * np.pi) * np.sin(lv * 56.0 * np.pi)) > 0.55
-    pat_mask = in_inner & fine_lattice
-    col[pat_mask] = col[pat_mask] * 0.42 + cream_line * 0.58
-    col[in_inner & lace_dot & ~fine_lattice] = plum_dark * 0.85 + cream_line * 0.15
+            def _draw_pip(px_n: float, py_n: float, rx_n: float, ry_n: float, inv: bool = False) -> None:
+                pcx = px_n * cell_w
+                pcy = py_n * cell_h
+                prx = max(2.0, rx_n * cell_w)
+                pry = max(2.0, ry_n * cell_h)
+                nx = (cx_grid - pcx) / prx
+                ny = ((cy_grid - pcy) / pry) * (-1.0 if inv else 1.0)
+                mask_td = _suit_mask(suit, nx, ny)
+                cell[mask_td[::-1]] = ink
 
-    # Corner scrollwork accents inside inner frame
-    for cx, cy in ((0.145, 0.125), (0.855, 0.125), (0.145, 0.875), (0.855, 0.875)):
-        cd = np.sqrt(((lu - cx) / 0.042) ** 2 + ((lv - cy) / 0.036) ** 2)
-        col[in_inner & (cd < 1.0) & (cd > 0.55)] = cream_line * 0.92
-        col[in_inner & (cd <= 0.55)] = plum_dark
+            # Corner mini-pips under/over rank
+            _draw_pip((c_x + r_w * 0.5) / cell_w, (c_y + r_h) / cell_h + 0.055, 0.070, 0.048, False)
+            _draw_pip((cell_w - c_x - r_w * 0.5) / cell_w, (cell_h - c_y - r_h) / cell_h - 0.055, 0.070, 0.048, True)
 
-    # Delicate central oval medallion (matching V1, NOT a chunky diamond)
-    oval_r = np.sqrt(((lu - 0.5) / 0.135) ** 2 + ((lv - 0.5) / 0.165) ** 2)
-    col[in_inner & (oval_r < 1.0) & (oval_r >= 0.82)] = plum_dark
-    col[in_inner & (oval_r < 0.82) & (oval_r >= 0.64)] = cream_line * 0.94
-    col[in_inner & (oval_r < 0.64) & (oval_r >= 0.46)] = plum_mid
-    col[in_inner & (oval_r < 0.46) & (oval_r >= 0.28)] = cream_line * 0.90
-    col[in_inner & (oval_r < 0.28)] = plum_dark
-    h[pat_mask] += 0.06
+            if rank == "A":
+                _draw_pip(0.50, 0.50, 0.22, 0.16, False)
+            elif rank in ("J", "Q", "K"):
+                fx0, fx1 = int(cell_w * 0.23), int(cell_w * 0.77)
+                fy0, fy1 = int(cell_h * 0.19), int(cell_h * 0.81)
+                cell[fy0 : fy0 + 2, fx0:fx1] = gold_ink
+                cell[fy1 - 2 : fy1, fx0:fx1] = gold_ink
+                cell[fy0:fy1, fx0 : fx0 + 2] = gold_ink
+                cell[fy0:fy1, fx1 - 2 : fx1] = gold_ink
+                big_s = scale * 2 + 1
+                bw = 5 * big_s
+                bh = 7 * big_s
+                _stamp_glyph(cell, (cell_w - bw) // 2, (cell_h - bh) // 2, big_s, rank, ink, rot180=False)
+                _draw_pip(0.35, 0.29, 0.09, 0.065, False)
+                _draw_pip(0.65, 0.71, 0.09, 0.065, True)
+            else:
+                for pnx, pny, pinv in _CARD_PIPS[int(rank)]:
+                    _draw_pip(pnx, pny, 0.11, 0.078, pinv)
 
-    # Right half: CARD FACE (u in [0.51, 1.0]) -> local ru in [0, 1]
-    right = uu >= 0.51
-    ru = np.clip((uu - 0.51) / 0.49, 0.0, 1.0)
-    # Subtle vintage inner hairline border
-    face_border = right & (
-        ((np.abs(ru - 0.08) < 0.010) | (np.abs(ru - 0.92) < 0.010)) & (lv > 0.06) & (lv < 0.94)
-        | ((np.abs(lv - 0.06) < 0.008) | (np.abs(lv - 0.94) < 0.008)) & (ru > 0.08) & (ru < 0.92)
-    )
-    col[face_border] *= 0.86
+    # ---- 2. V1 CARD BACK (u in [0.02, 0.16], v in [0.68, 0.99]) ----
+    # Matches V1: clearly drawn plum lattice, vertically elongated oval medallion, thinner border (#dbaca8 / deep plum)
+    back = (uu >= 0.02) & (uu <= 0.16) & (vv >= 0.68) & (vv <= 0.99)
+    bu = np.clip((uu - 0.02) / 0.14, 0.0, 1.0)
+    bv = np.clip((vv - 0.68) / 0.31, 0.0, 1.0)
 
-    # Classic crimson diamond pips (center + 2 corners)
-    crimson = np.array([0.62, 0.13, 0.12], dtype=np.float32)
-    pip_c = right & ((np.abs(ru - 0.50) / 0.14 + np.abs(lv - 0.50) / 0.16) < 1.0)
-    pip_tl = right & ((np.abs(ru - 0.19) / 0.055 + np.abs(lv - 0.82) / 0.065) < 1.0)
-    pip_br = right & ((np.abs(ru - 0.81) / 0.055 + np.abs(lv - 0.18) / 0.065) < 1.0)
-    col[pip_c | pip_tl | pip_br] = crimson
+    # Thinner aged-cream/dusty-rose outer border (~4.5% width, ~3.5% height) matching V1 (#dbaca8)
+    in_outer = back & (bu > 0.045) & (bu < 0.955) & (bv > 0.035) & (bv < 0.965)
+    in_trim = back & (bu > 0.062) & (bu < 0.938) & (bv > 0.048) & (bv < 0.952)
+    in_inner = back & (bu > 0.078) & (bu < 0.922) & (bv > 0.060) & (bv < 0.940)
 
-    # Subtle thumb wear darkening around edges (keep side-edge strip u in [0.49, 0.51] clean cream)
-    edge_v = np.minimum(np.minimum(lu, 1.0 - lu), np.minimum(lv, 1.0 - lv))
-    edge_r = np.minimum(np.minimum(ru, 1.0 - ru), np.minimum(lv, 1.0 - lv))
-    wear = np.where(left, np.clip((0.08 - edge_v) / 0.08, 0.0, 1.0), np.where(right, np.clip((0.08 - edge_r) / 0.08, 0.0, 1.0), 0.0))
-    col *= (1.0 - wear[:, :, None] * 0.06)
+    plum_deep = np.array([0.22, 0.12, 0.25], dtype=np.float32)     # #381f40 deep plum
+    plum_body = np.array([0.33, 0.19, 0.36], dtype=np.float32)     # #54305c rich plum
+    rose_border = np.array([0.859, 0.675, 0.659], dtype=np.float32)  # #dbaca8 V1 border/lattice highlight
+    cream_edge = np.array([0.89, 0.80, 0.76], dtype=np.float32)
+
+    col[back] = cream_edge
+    col[in_outer] = plum_deep
+    col[in_trim] = rose_border
+    col[in_inner] = plum_body
+
+    # Clearly drawn diagonal plum diamond lattice with crisp rose-cream trellis lines
+    diag1 = np.abs(np.sin((bu * 14.0 + bv * 20.0) * np.pi))
+    diag2 = np.abs(np.sin((bu * 14.0 - bv * 20.0) * np.pi))
+    trellis = (diag1 < 0.16) | (diag2 < 0.16)
+    node = (diag1 < 0.22) & (diag2 < 0.22)
+    col[in_inner & trellis] = plum_deep * 0.30 + rose_border * 0.70
+    col[in_inner & node] = rose_border * 0.95
+    # Subtle dark diamond center inside each lattice cell for crisp contrast
+    cell_center = (diag1 > 0.72) & (diag2 > 0.72)
+    col[in_inner & cell_center] = plum_deep
+
+    # Corner flourish accents
+    for cx, cy in ((0.145, 0.115), (0.855, 0.115), (0.145, 0.885), (0.855, 0.885)):
+        cd = np.sqrt(((bu - cx) / 0.048) ** 2 + ((bv - cy) / 0.038) ** 2)
+        col[in_inner & (cd < 1.0) & (cd >= 0.60)] = rose_border
+        col[in_inner & (cd < 0.60)] = plum_deep
+
+    # Vertically elongated OVAL medallion (clearly oval rx=0.19, ry=0.27, NOT a round bullseye)
+    oval_r = np.sqrt(((bu - 0.50) / 0.19) ** 2 + ((bv - 0.50) / 0.27) ** 2)
+    col[in_inner & (oval_r < 1.06) & (oval_r >= 0.92)] = plum_deep
+    col[in_inner & (oval_r < 0.92) & (oval_r >= 0.80)] = rose_border
+    col[in_inner & (oval_r < 0.80)] = plum_deep * 0.85 + plum_body * 0.15
+    # Delicate filigree inner oval + central diamond star inside oval
+    col[in_inner & (oval_r < 0.68) & (oval_r >= 0.61)] = rose_border * 0.85
+    star_d = np.abs(bu - 0.50) / 0.085 + np.abs(bv - 0.50) / 0.135
+    col[in_inner & (star_d < 1.0)] = rose_border * 0.92
+    col[in_inner & (star_d < 0.45)] = plum_deep
+
+    hmap[in_inner & trellis] += 0.06
+    rough[in_inner] = 0.58
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=1.0),
+        "normal": height_to_normal(hmap, strength=0.9),
     }
 
 
@@ -311,65 +461,68 @@ def generate_roll_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
-    """Clear heavy-bottomed rocks tumbler using KHR_materials_transmission (V1/V2/V3, kit/04 item 9)."""
+    """Crystal-clear heavy-bottomed rocks tumbler using KHR_materials_transmission (V1/V2/V3, kit/04 item 9)."""
     uu, vv = _grid(size)
     ripple = fbm(size, size, 8, 3, 2301) - 0.5
 
-    # Crystal-clear slightly warm glass tint (transmissive, catches sharp lamp glints)
+    # Crystal-clear glass tint (near-white so transmission stays clean and catches sharp lamp glints)
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.94 + ripple * 0.02
-    col[:, :, 1] = 0.96 + ripple * 0.02
-    col[:, :, 2] = 0.95 + ripple * 0.02
+    col[:, :, 0] = 0.97 + ripple * 0.012
+    col[:, :, 1] = 0.985 + ripple * 0.012
+    col[:, :, 2] = 0.98 + ripple * 0.012
 
-    # High transmission on walls (0.93), slightly lower on thick heavy base & lip rim for crisp refraction
-    trans = np.full((size, size), 0.93, dtype=np.float32)
-    trans = np.where(vv < 0.18, 0.84, trans)
-    trans = np.where(vv > 0.94, 0.86, trans)
+    # High transmission on walls (0.97), slightly lower on thick heavy base & lip rim for crisp refraction
+    trans = np.full((size, size), 0.97, dtype=np.float32)
+    trans = np.where(vv < 0.18, 0.90, trans)
+    trans = np.where(vv > 0.94, 0.92, trans)
 
-    rough = np.clip(0.045 + np.abs(ripple) * 0.03, 0.03, 0.10).astype(np.float32)
-    h = ripple * 0.08
+    rough = np.clip(0.015 + np.abs(ripple) * 0.015, 0.010, 0.035).astype(np.float32)
+    h = ripple * 0.04
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
         "transmission": trans,
-        "normal": height_to_normal(h, strength=0.6),
+        "normal": height_to_normal(h, strength=0.35),
     }
 
 
 def generate_liquid_textures(size: int) -> dict[str, np.ndarray]:
-    """Rich translucent-looking golden-amber bourbon whiskey authored in true sRGB (V1/V2/V3)."""
+    """Deep translucent amber bourbon whiskey using KHR_materials_transmission (V1 #6e2505 / #733107)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 8, 3, 2401) - 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
     grad = np.clip(vv, 0.0, 1.0)
-    # True sRGB amber bourbon: deep warm amber at base -> glowing golden-amber at meniscus
-    col[:, :, 0] = 0.62 + grad * 0.24 + n * 0.03
-    col[:, :, 1] = 0.28 + grad * 0.20 + n * 0.02
-    col[:, :, 2] = 0.04 + grad * 0.06 + n * 0.01
+    # V1 deep translucent amber (#6e2505 = [0.431, 0.145, 0.020] to #733107 = [0.451, 0.192, 0.027])
+    col[:, :, 0] = 0.42 + grad * 0.06 + n * 0.02
+    col[:, :, 1] = 0.14 + grad * 0.06 + n * 0.015
+    col[:, :, 2] = 0.018 + grad * 0.014 + n * 0.005
 
-    rough = np.clip(0.05 + np.abs(n) * 0.04, 0.03, 0.12).astype(np.float32)
+    # Genuine KHR_materials_transmission for translucent bourbon glow (deeper at base, clearer at meniscus)
+    trans = np.clip(0.68 + grad * 0.10 + n * 0.03, 0.62, 0.82).astype(np.float32)
+    rough = np.clip(0.025 + np.abs(n) * 0.02, 0.015, 0.05).astype(np.float32)
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(n * 0.10, strength=0.6),
+        "transmission": trans,
+        "normal": height_to_normal(n * 0.06, strength=0.35),
     }
 
 
 def generate_whiskey_bottle_textures(size: int) -> dict[str, np.ndarray]:
-    """Clear glass whiskey bottle (KHR_materials_transmission) with opaque tan mop label, dark neck band, and threaded glass neck (V1/V2)."""
+    """Crystal-clear glass whiskey bottle (KHR_materials_transmission) with opaque tan label, dark neck band, and threaded glass neck (V1/V2)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 10, 4, 2501) - 0.5
 
-    # Crystal-clear glass body, shoulders & neck (amber whiskey comes from the inner liquid mesh!)
+    # Crystal-clear glass body, shoulders & neck (deep amber whiskey comes from the inner liquid mesh!)
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.94 + n * 0.02
-    col[:, :, 1] = 0.95 + n * 0.02
-    col[:, :, 2] = 0.93 + n * 0.02
-    trans = np.full((size, size), 0.93, dtype=np.float32)
-    rough = np.full((size, size), 0.05, dtype=np.float32)
-    h = n * 0.08
+    col[:, :, 0] = 0.97 + n * 0.012
+    col[:, :, 1] = 0.98 + n * 0.012
+    col[:, :, 2] = 0.97 + n * 0.012
+    trans = np.full((size, size), 0.97, dtype=np.float32)
+    rough = np.full((size, size), 0.018, dtype=np.float32)
+    h = n * 0.04
 
     # Slightly thicker base glass refraction (v < 0.06)
     base = vv < 0.06
@@ -448,12 +601,12 @@ def generate_ashtray_textures(size: int) -> dict[str, np.ndarray]:
 
     # Clear heavy pressed glass rim, walls, and bottom (v < 0.56)
     glass = vv < 0.56
-    col[glass, 0] = 0.91 + n[glass] * 0.02
-    col[glass, 1] = 0.93 + n[glass] * 0.02
-    col[glass, 2] = 0.94 + n[glass] * 0.02
-    trans[glass] = 0.88
-    rough[glass] = 0.06 + np.abs(n[glass]) * 0.03
-    h[glass] = n[glass] * 0.08
+    col[glass, 0] = 0.96 + n[glass] * 0.012
+    col[glass, 1] = 0.975 + n[glass] * 0.012
+    col[glass, 2] = 0.98 + n[glass] * 0.012
+    trans[glass] = 0.96
+    rough[glass] = 0.018 + np.abs(n[glass]) * 0.012
+    h[glass] = n[glass] * 0.04
 
     # Matte grey-charcoal ash bed (0.56 <= v < 0.82, opaque)
     ash = (vv >= 0.56) & (vv < 0.82)
@@ -485,42 +638,57 @@ def generate_ashtray_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_lighter_textures(size: int) -> dict[str, np.ndarray]:
-    """Brushed vintage brass Zippo flip-top lighter (u < 0.74) with worn edges & perforated steel chimney/wheel (u >= 0.74) (V1/V2)."""
+    """Zippo-style brass lighter: u < 0.55 brushed brass body/lid with subtly worn bright edges,
+    0.55 <= u < 0.80 perforated steel chimney insert, u >= 0.80 dark knurled steel flint wheel & hinge."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 4, 2701) - 0.5
     brush = fbm(size, size, 4, 3, 2702) - 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    metal = np.full((size, size), 0.82, dtype=np.float32)
+    metal = np.full((size, size), 0.90, dtype=np.float32)
+    rough = np.full((size, size), 0.28, dtype=np.float32)
 
-    # Warm aged brushed brass (u < 0.74)
-    brass = uu < 0.74
-    col[brass, 0] = 0.76 + brush[brass] * 0.07 + n[brass] * 0.04
-    col[brass, 1] = 0.59 + brush[brass] * 0.06 + n[brass] * 0.04
-    col[brass, 2] = 0.22 + brush[brass] * 0.03 + n[brass] * 0.02
+    # Warm aged brushed brass case & open lid (u < 0.55) with subtly worn bright brass edges
+    brass = uu < 0.55
+    bu = np.clip(uu / 0.55, 0.0, 1.0)
+    edge_dist = np.minimum(np.minimum(bu, 1.0 - bu), np.minimum(vv, 1.0 - vv))
+    edge_wear = np.clip((0.12 - edge_dist) / 0.12, 0.0, 1.0)
+    col[brass, 0] = 0.72 + brush[brass] * 0.06 + n[brass] * 0.03 + edge_wear[brass] * 0.15
+    col[brass, 1] = 0.54 + brush[brass] * 0.05 + n[brass] * 0.03 + edge_wear[brass] * 0.16
+    col[brass, 2] = 0.20 + brush[brass] * 0.03 + n[brass] * 0.02 + edge_wear[brass] * 0.12
+    rough[brass] = np.clip(0.30 - edge_wear[brass] * 0.12 + n[brass] * 0.08, 0.14, 0.44)
 
-    # Brushed steel chimney / striker wheel (u >= 0.74) with dark windguard perforations
-    steel = ~brass
-    col[steel, 0] = 0.62 + n[steel] * 0.07
-    col[steel, 1] = 0.63 + n[steel] * 0.07
-    col[steel, 2] = 0.65 + n[steel] * 0.07
-    # Windguard ventilation holes on chimney
-    su = (uu - 0.74) / 0.26
-    for hx in (0.28, 0.52, 0.76):
-        for hy in (0.30, 0.55, 0.78):
+    # Brushed stainless steel chimney windguard (0.55 <= u < 0.80)
+    steel = (uu >= 0.55) & (uu < 0.80)
+    col[steel, 0] = 0.68 + brush[steel] * 0.06 + n[steel] * 0.04
+    col[steel, 1] = 0.69 + brush[steel] * 0.06 + n[steel] * 0.04
+    col[steel, 2] = 0.72 + brush[steel] * 0.06 + n[steel] * 0.04
+    rough[steel] = np.clip(0.24 + n[steel] * 0.08, 0.15, 0.38)
+    # Dark circular windguard chimney holes (painted + 3D recessed holes in geometry)
+    su = np.clip((uu - 0.55) / 0.25, 0.0, 1.0)
+    for hx in (0.24, 0.50, 0.76):
+        for hy in (0.26, 0.52, 0.76):
             hd = np.sqrt((su - hx) ** 2 + (vv - hy) ** 2)
-            hole = steel & (hd < 0.065)
-            col[hole] = np.array([0.08, 0.07, 0.06], dtype=np.float32)
+            hole = steel & (hd < 0.075)
+            col[hole] = np.array([0.06, 0.05, 0.05], dtype=np.float32)
             metal[hole] = 0.0
+            rough[hole] = 0.88
 
-    rough = np.clip(0.30 + n * 0.12, 0.18, 0.52).astype(np.float32)
-    h = brush * 0.22 + n * 0.14
+    # Dark knurled steel flint wheel / wick / cam (u >= 0.80)
+    wheel = uu >= 0.80
+    knurl = np.sin(uu * 120.0 * np.pi) * np.sin(vv * 80.0 * np.pi) * 0.5 + 0.5
+    col[wheel, 0] = 0.26 + knurl[wheel] * 0.14 + n[wheel] * 0.03
+    col[wheel, 1] = 0.26 + knurl[wheel] * 0.14 + n[wheel] * 0.03
+    col[wheel, 2] = 0.28 + knurl[wheel] * 0.14 + n[wheel] * 0.03
+    rough[wheel] = np.clip(0.38 - knurl[wheel] * 0.10, 0.22, 0.52)
+
+    h = brush * 0.20 + n * 0.12 + np.where(wheel, knurl * 0.45, 0.0)
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
         "metallic": metal,
-        "normal": height_to_normal(h, strength=1.8),
+        "normal": height_to_normal(h, strength=2.0),
     }
 
 
@@ -661,47 +829,54 @@ def generate_peanut_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_cigar_box_textures(size: int) -> dict[str, np.ndarray]:
-    """Cedar wood cigar box (v < 0.55) + rolled maduro cigars with red/gold bands (v >= 0.55)."""
+    """Cedar wood cigar box (v < 0.48), brass clasp/hinges (0.48..0.55), and brown cigars with dark bands (v >= 0.55) (V2)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 10, 4, 3201) - 0.5
     grain = np.sin(uu * 40.0 + fbm(size, size, 6, 3, 3202) * 8.0) * 0.5 + 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
     rough = np.full((size, size), 0.74, dtype=np.float32)
+    metal = np.zeros((size, size), dtype=np.float32)
     h = n * 0.20
 
-    wood = vv < 0.55
-    col[wood, 0] = 0.48 + grain[wood] * 0.12 + n[wood] * 0.05
-    col[wood, 1] = 0.29 + grain[wood] * 0.08 + n[wood] * 0.04
-    col[wood, 2] = 0.15 + grain[wood] * 0.05 + n[wood] * 0.03
-    # Vintage cream/gold paper trim strip along box edge
-    trim = wood & (vv > 0.46) & (vv < 0.52)
-    col[trim] = np.array([0.82, 0.71, 0.44], dtype=np.float32)
+    wood = vv < 0.48
+    col[wood, 0] = 0.46 + grain[wood] * 0.11 + n[wood] * 0.05
+    col[wood, 1] = 0.27 + grain[wood] * 0.07 + n[wood] * 0.04
+    col[wood, 2] = 0.14 + grain[wood] * 0.04 + n[wood] * 0.03
     h[wood] += grain[wood] * 0.25
 
-    cig = ~wood
+    # Antique brass clasp & hinges strip (0.48 <= v < 0.55)
+    brass = (vv >= 0.48) & (vv < 0.55)
+    col[brass, 0] = 0.76 + n[brass] * 0.05
+    col[brass, 1] = 0.59 + n[brass] * 0.04
+    col[brass, 2] = 0.22 + n[brass] * 0.03
+    rough[brass] = 0.28
+    metal[brass] = 0.88
+
+    # Rolled dark-brown maduro/habano cigars with dark charcoal/espresso bands (NO bright red/yellow!)
+    cig = vv >= 0.55
     vein = np.sin((uu * 14.0 + vv * 28.0) * np.pi) * 0.5 + 0.5
-    col[cig, 0] = 0.30 + vein[cig] * 0.09 + n[cig] * 0.04
-    col[cig, 1] = 0.17 + vein[cig] * 0.06 + n[cig] * 0.03
-    col[cig, 2] = 0.08 + vein[cig] * 0.03 + n[cig] * 0.02
-    # Crimson + gold cigar band
+    col[cig, 0] = 0.30 + vein[cig] * 0.08 + n[cig] * 0.035
+    col[cig, 1] = 0.17 + vein[cig] * 0.05 + n[cig] * 0.025
+    col[cig, 2] = 0.08 + vein[cig] * 0.03 + n[cig] * 0.015
     band = cig & (vv > 0.74) & (vv < 0.81)
-    col[band] = np.array([0.62, 0.14, 0.12], dtype=np.float32)
-    gline = cig & ((np.abs(vv - 0.745) < 0.008) | (np.abs(vv - 0.805) < 0.008))
-    col[gline] = np.array([0.85, 0.70, 0.28], dtype=np.float32)
+    col[band] = np.array([0.13, 0.09, 0.07], dtype=np.float32)
+    gline = cig & ((np.abs(vv - 0.744) < 0.006) | (np.abs(vv - 0.806) < 0.006))
+    col[gline] = np.array([0.46, 0.36, 0.18], dtype=np.float32)
     rough[cig] = 0.84
-    rough[band | gline] = 0.45
+    rough[band | gline] = 0.46
     h[cig] += vein[cig] * 0.30
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
+        "metallic": metal,
         "normal": height_to_normal(h, strength=2.2),
     }
 
 
 def generate_cigar_textures(size: int) -> dict[str, np.ndarray]:
-    """Single rolled maduro cigar with leaf veins and crimson/gold band."""
+    """Single rolled maduro brown cigar with leaf veins and dark espresso band (V2)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 4, 3301) - 0.5
     vein = np.sin((uu * 10.0 + vv * 22.0) * np.pi) * 0.5 + 0.5
@@ -713,10 +888,10 @@ def generate_cigar_textures(size: int) -> dict[str, np.ndarray]:
     rough = np.full((size, size), 0.84, dtype=np.float32)
 
     band = (vv > 0.68) & (vv < 0.77)
-    col[band] = np.array([0.62, 0.14, 0.12], dtype=np.float32)
-    gline = (np.abs(vv - 0.685) < 0.01) | (np.abs(vv - 0.765) < 0.01)
-    col[gline] = np.array([0.85, 0.70, 0.28], dtype=np.float32)
-    rough[band | gline] = 0.42
+    col[band] = np.array([0.13, 0.09, 0.07], dtype=np.float32)
+    gline = (np.abs(vv - 0.685) < 0.007) | (np.abs(vv - 0.765) < 0.007)
+    col[gline] = np.array([0.46, 0.36, 0.18], dtype=np.float32)
+    rough[band | gline] = 0.44
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
@@ -725,138 +900,177 @@ def generate_cigar_textures(size: int) -> dict[str, np.ndarray]:
     }
 
 
-def generate_steel_tool_textures(size: int, seed: int) -> dict[str, np.ndarray]:
-    """Brushed gunmetal/steel for cigar cutter and bottle opener."""
+def generate_steel_tool_textures(size: int, seed: int, dark: bool = False) -> dict[str, np.ndarray]:
+    """Brushed steel for cigar cutter (silver steel) or bottle opener (dark gunmetal steel)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 14, 4, seed) - 0.5
     brush = fbm(size, size, 4, 3, seed + 1) - 0.5
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.58 + brush * 0.08 + n * 0.06
-    col[:, :, 1] = 0.60 + brush * 0.08 + n * 0.06
-    col[:, :, 2] = 0.63 + brush * 0.08 + n * 0.06
+    if dark:
+        # Dark forged/blued steel for V3 bottle opener
+        col[:, :, 0] = 0.26 + brush * 0.05 + n * 0.04
+        col[:, :, 1] = 0.27 + brush * 0.05 + n * 0.04
+        col[:, :, 2] = 0.30 + brush * 0.05 + n * 0.04
+        rough = np.clip(0.36 + n * 0.10, 0.22, 0.54).astype(np.float32)
+    else:
+        # Brushed stainless steel for V2 cigar cutter
+        col[:, :, 0] = 0.62 + brush * 0.07 + n * 0.05
+        col[:, :, 1] = 0.64 + brush * 0.07 + n * 0.05
+        col[:, :, 2] = 0.68 + brush * 0.07 + n * 0.05
+        rough = np.clip(0.26 + n * 0.10, 0.15, 0.44).astype(np.float32)
     return {
         "albedo": np.clip(col, 0.0, 1.0),
-        "roughness": np.clip(0.32 + n * 0.12, 0.18, 0.52).astype(np.float32),
+        "roughness": rough,
         "normal": height_to_normal(brush * 0.22 + n * 0.15, strength=1.8),
     }
 
 
 def generate_matchbook_textures(size: int) -> dict[str, np.ndarray]:
-    """Folded vintage cream & burgundy paper matchbook with dark striker strip."""
+    """Plain warm tan/manila paper matchbook with dark brown striker strip along bottom (V2, no red/diamond)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 10, 4, 3501) - 0.5
+    fiber = fbm(size, size, 28, 3, 3503) - 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.87 + n * 0.05
-    col[:, :, 1] = 0.81 + n * 0.05
-    col[:, :, 2] = 0.68 + n * 0.04
-    rough = np.full((size, size), 0.82, dtype=np.float32)
-    h = n * 0.18
+    col[:, :, 0] = 0.77 + n * 0.045 + fiber * 0.025
+    col[:, :, 1] = 0.68 + n * 0.040 + fiber * 0.020
+    col[:, :, 2] = 0.52 + n * 0.035 + fiber * 0.015
+    rough = np.full((size, size), 0.86, dtype=np.float32)
+    h = n * 0.16 + fiber * 0.10
 
-    # Burgundy cover panel
-    panel = (uu > 0.10) & (uu < 0.90) & (vv > 0.25) & (vv < 0.88)
-    col[panel] = np.array([0.48, 0.13, 0.14], dtype=np.float32) + n[panel, None] * 0.04
-    # Cream diamond emblem
-    em = (np.abs(uu - 0.5) / 0.18 + np.abs(vv - 0.56) / 0.18) < 1.0
-    col[em] = np.array([0.88, 0.82, 0.67], dtype=np.float32)
+    # Subtle fold crease near top & slight edge wear
+    crease = np.abs(vv - 0.86) < 0.012
+    col[crease] *= 0.90
+    h[crease] -= 0.12
+
     # Gritty dark-brown striker strip along bottom edge
     striker = vv < 0.18
     grit = fbm(size, size, 32, 3, 3502)
-    col[striker] = np.array([0.24, 0.14, 0.10], dtype=np.float32) + grit[striker, None] * 0.08
+    col[striker] = np.array([0.26, 0.16, 0.11], dtype=np.float32) + grit[striker, None] * 0.07
     rough[striker] = 0.96
     h[striker] = grit[striker] * 0.70
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=2.2),
+        "normal": height_to_normal(h, strength=2.0),
     }
 
 
 def generate_beer_case_textures(size: int) -> dict[str, np.ndarray]:
-    """Kraft-cardboard 6-pack carrier (v < 0.55) + brown beer glass (0.55..0.85) + gold caps (>= 0.85)."""
+    """Kraft-cardboard 6-pack carrier with black 5-pointed star in a ring (v < 0.55) +
+    dark amber-brown beer glass (0.55..0.85) + plain gold crown caps (v >= 0.85) (V3)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 4, 3601) - 0.5
+    kraft_v = np.sin(uu * 90.0 + fbm(size, size, 8, 3, 3602) * 3.0) * 0.5 + 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    rough = np.full((size, size), 0.86, dtype=np.float32)
+    rough = np.full((size, size), 0.88, dtype=np.float32)
+    metal = np.zeros((size, size), dtype=np.float32)
     h = n * 0.22
 
+    # Warm corrugated kraft cardboard (v < 0.55)
     box = vv < 0.55
-    col[box, 0] = 0.62 + n[box] * 0.07
-    col[box, 1] = 0.47 + n[box] * 0.06
-    col[box, 2] = 0.30 + n[box] * 0.05
-    # Vintage dark red stripe across cardboard carrier
-    stripe = box & (vv > 0.20) & (vv < 0.36)
-    col[stripe] = np.array([0.46, 0.14, 0.12], dtype=np.float32) + n[stripe, None] * 0.04
-    # Cream inner badge on stripe
-    badge = stripe & (uu > 0.32) & (uu < 0.68)
-    col[badge] = np.array([0.85, 0.78, 0.62], dtype=np.float32)
+    col[box, 0] = 0.62 + n[box] * 0.06 + kraft_v[box] * 0.03
+    col[box, 1] = 0.49 + n[box] * 0.05 + kraft_v[box] * 0.025
+    col[box, 2] = 0.32 + n[box] * 0.04 + kraft_v[box] * 0.015
+    h[box] += kraft_v[box] * 0.12
 
+    # Crisp black ring + 5-pointed black star centered on carrier panel (u=0.5, v=0.275)
+    dx = (uu - 0.50) / 0.16
+    dy = (vv - 0.275) / 0.16
+    r = np.sqrt(dx * dx + dy * dy)
+    ang = np.arctan2(dy, dx) - np.pi / 2.0
+    # 5-pointed star polar radius: outer = 0.72, inner = 0.28
+    sector = np.mod(ang, 2.0 * np.pi / 5.0)
+    tri = np.abs(sector - np.pi / 5.0) / (np.pi / 5.0)  # 0 at valley, 1 at tip
+    star_r = 0.28 + (0.74 - 0.28) * (tri ** 1.35)
+    in_ring = box & (r >= 0.80) & (r <= 0.96)
+    in_star = box & (r <= star_r)
+    ink_black = np.array([0.08, 0.07, 0.07], dtype=np.float32)
+    col[in_ring | in_star] = ink_black
+    rough[in_ring | in_star] = 0.82
+
+    # Dark amber-brown long-neck beer glass (0.55 <= v < 0.85)
     glass = (vv >= 0.55) & (vv < 0.85)
-    col[glass] = np.array([0.24, 0.13, 0.06], dtype=np.float32) + n[glass, None] * 0.03
-    rough[glass] = 0.14
+    col[glass] = np.array([0.20, 0.10, 0.04], dtype=np.float32) + n[glass, None] * 0.02
+    rough[glass] = 0.09
 
+    # Plain gold crown caps (v >= 0.85)
     cap = vv >= 0.85
-    col[cap] = np.array([0.78, 0.58, 0.20], dtype=np.float32) + n[cap, None] * 0.04
-    rough[cap] = 0.34
+    col[cap] = np.array([0.78, 0.60, 0.22], dtype=np.float32) + n[cap, None] * 0.04
+    rough[cap] = 0.26
+    metal[cap] = 0.86
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
+        "metallic": metal,
         "normal": height_to_normal(h, strength=1.8),
     }
 
 
 def generate_beer_bottle_textures(size: int) -> dict[str, np.ndarray]:
-    """Brown longneck beer bottle with vintage cream/red label & gold crown cap."""
+    """Brown long-neck beer bottle with vintage kraft/dark-ink label & plain gold crown cap (V3)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 10, 3, 3701) - 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.24 + n * 0.03
-    col[:, :, 1] = 0.12 + n * 0.02
-    col[:, :, 2] = 0.05 + n * 0.01
-    rough = np.full((size, size), 0.14, dtype=np.float32)
-    h = n * 0.10
+    col[:, :, 0] = 0.21 + n * 0.025
+    col[:, :, 1] = 0.10 + n * 0.015
+    col[:, :, 2] = 0.04 + n * 0.008
+    rough = np.full((size, size), 0.09, dtype=np.float32)
+    metal = np.zeros((size, size), dtype=np.float32)
+    h = n * 0.08
 
-    lbl = (uu > 0.25) & (uu < 0.75) & (vv > 0.18) & (vv < 0.46)
-    col[lbl] = np.array([0.86, 0.78, 0.60], dtype=np.float32)
-    band = lbl & (vv > 0.28) & (vv < 0.36)
-    col[band] = np.array([0.52, 0.14, 0.12], dtype=np.float32)
+    # Subtle kraft-cream body label with dark border
+    lbl = (uu > 0.24) & (uu < 0.76) & (vv > 0.16) & (vv < 0.44)
+    col[lbl] = np.array([0.82, 0.75, 0.59], dtype=np.float32) + n[lbl, None] * 0.03
+    lframe = lbl & (
+        (np.abs(uu - 0.26) < 0.010) | (np.abs(uu - 0.74) < 0.010)
+        | (np.abs(vv - 0.18) < 0.010) | (np.abs(vv - 0.42) < 0.010)
+    )
+    col[lframe] = np.array([0.14, 0.11, 0.09], dtype=np.float32)
     rough[lbl] = 0.84
-    h[lbl] += 0.18
+    h[lbl] += 0.16
 
+    # Plain gold crimped crown cap (v >= 0.90)
     cap = vv >= 0.90
-    col[cap] = np.array([0.80, 0.60, 0.22], dtype=np.float32)
-    rough[cap] = 0.32
+    col[cap] = np.array([0.79, 0.61, 0.22], dtype=np.float32) + n[cap, None] * 0.03
+    rough[cap] = 0.26
+    metal[cap] = 0.86
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=1.6),
+        "metallic": metal,
+        "normal": height_to_normal(h, strength=1.5),
     }
 
 
 def generate_bottle_caps_textures(size: int) -> dict[str, np.ndarray]:
-    """Crimped vintage brass-gold & burgundy crown bottle cap."""
+    """Plain gold crimped crown bottle cap (V3, no red center)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 3, 3801) - 0.5
     rad = np.sqrt((uu - 0.5) ** 2 + (vv - 0.5) ** 2) * 2.0
+    ang = np.arctan2(vv - 0.5, uu - 0.5)
+    crimp = np.sin(ang * 21.0) * 0.5 + 0.5
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    # Gold crimped rim, deep burgundy center stamp
-    col[:, :, 0] = 0.78 + n * 0.06
-    col[:, :, 1] = 0.57 + n * 0.05
-    col[:, :, 2] = 0.20 + n * 0.03
-    center = rad < 0.68
-    col[center] = np.array([0.54, 0.15, 0.13], dtype=np.float32) + n[center, None] * 0.05
-    ring = (rad >= 0.62) & (rad < 0.72)
-    col[ring] = np.array([0.86, 0.75, 0.44], dtype=np.float32)
+    # Plain metallic gold across top and crimped skirt
+    col[:, :, 0] = 0.79 + n * 0.05
+    col[:, :, 1] = 0.60 + n * 0.04
+    col[:, :, 2] = 0.22 + n * 0.025
+    # Subtle darker gold shading in crimp flutes & embossed top ring
+    skirt = rad >= 0.74
+    col[skirt] *= (0.86 + crimp[skirt, None] * 0.16)
+    ridge = (rad >= 0.66) & (rad < 0.74)
+    col[ridge] *= 1.06
 
-    rough = np.clip(0.32 + n * 0.10, 0.20, 0.50).astype(np.float32)
+    rough = np.clip(0.28 + n * 0.08, 0.18, 0.42).astype(np.float32)
+    h = n * 0.18 + np.where(skirt, crimp * 0.45, 0.0) + np.where(ridge, 0.20, 0.0)
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(n * 0.25, strength=1.8),
+        "normal": height_to_normal(h, strength=2.0),
     }

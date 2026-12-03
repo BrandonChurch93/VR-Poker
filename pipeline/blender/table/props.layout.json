@@ -17,7 +17,7 @@
     "table.thing.roll": {
       "kind": "roll",
       "shape": "disc",
-      "size": [0.054, 0.066, 0.054],
+      "size": [0.066, 0.054, 0.054],
       "liveCountF33": 4
     },
     "table.thing.whiskey-glass": {
@@ -60,7 +60,7 @@
     "table.thing.lighter": {
       "kind": "lighter",
       "shape": "box",
-      "size": [0.038, 0.013, 0.057],
+      "size": [0.0684, 0.0694, 0.013],
       "liveCountF33": 1
     },
     "table.thing.dice": {

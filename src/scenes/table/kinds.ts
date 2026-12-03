@@ -38,13 +38,14 @@ export const KINDS: Record<string, Kind> = {
   stack: k("table.thing.banded-stack", "box", [0.134, 0.006, 0.063], 0.02, "banded stack", 0xb6c9a0, { flat: true, drag: 0.9, bounce: 0, air: 0.8 }),
   // One loose bill, for the pot and for thrown money.
   bill: k("table.thing.banded-stack", "box", [0.134, 0.0001, 0.063], 0.001, "pinch", 0xb6c9a0, { flat: true, drag: 0.9, bounce: 0, air: 4 }),
-  // A roll standing on its end: T's disc is 27 mm in radius.
-  roll: k("table.thing.roll", "disc", [0.054, 0.066, 0.054], 0.05, "roll", 0xa9bf92, { drag: 0.7, bounce: 0.1, tips: true }),
+  // A bill roll lying on its side: 66 mm long, 27 mm in radius (matches built GLB dimensions).
+  roll: k("table.thing.roll", "disc", [0.066, 0.054, 0.054], 0.05, "roll", 0xa9bf92, { drag: 0.7, bounce: 0.1, tips: true }),
   glass: k("table.thing.whiskey-glass", "disc", [0.078, 0.085, 0.078], 0.25, "whiskey glass", 0xf2c46b, { tips: true, bounce: 0.15 }),
   whiskey_bottle: k("table.thing.whiskey-bottle", "disc", [0.092, 0.28, 0.092], 1.2, "whiskey bottle", 0xb86a2e, { tips: true, bounce: 0.1 }),
   beer_bottle: k("table.thing.beer-bottle", "disc", [0.06, 0.23, 0.06], 0.55, "beer bottle", 0x6b4a2a, { tips: true, bounce: 0.1 }),
   ashtray: k("table.thing.ashtray", "disc", [0.138, 0.03, 0.138], 0.45, "fist", 0xd7dce2, { bounce: 0.1 }),
-  lighter: k("table.thing.lighter", "box", [0.038, 0.013, 0.057], 0.06, "lighter", 0xe2b53e, { bounce: 0.2 }),
+  // A Zippo-style lighter standing upright with its hinged lid open (matches built GLB dimensions).
+  lighter: k("table.thing.lighter", "box", [0.0684, 0.0694, 0.013], 0.06, "lighter", 0xe2b53e, { bounce: 0.2 }),
   die: k("table.thing.dice", "box", [0.016, 0.016, 0.016], 0.005, "dice", 0xf7f4ea, { drag: 0.35, bounce: 0.45 }),
   keys: k("table.thing.car-keys", "disc", [0.09, 0.008, 0.09], 0.06, "car keys", 0xc9c6c0, { drag: 0.55, bounce: 0.15 }),
   ranking_card: k("table.words.ranking-card", "box", [0.065, 0.0005, 0.09], 0.003, "ranking card", 0xd9cfae, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
