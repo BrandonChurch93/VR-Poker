@@ -97,13 +97,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 3, 2026, 7:43 AM MT
+- Tick: Dec 3, 2026, 7:45 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 19 h 60 min (open); phase 4 19 h 60 min (open); phase 5 19 h 60 min (open).
-- Last status: Dec 2, 2026, 11:26 PM MT, 498 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 20 h 01 min (open); phase 4 20 h 01 min (open); phase 5 20 h 01 min (open).
+- Last status: Dec 2, 2026, 11:26 PM MT, 499 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
