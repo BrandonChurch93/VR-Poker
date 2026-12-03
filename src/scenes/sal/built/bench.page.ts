@@ -406,10 +406,10 @@ bench.ready = (async () => {
   const index = await loadFaceIndex("/faces");
   const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Sal") : [];
   lines = await loadPerformances({ url: "/faces", ids });
-  // Address words `beat=off` (no shoulder beat is laid on) and `across=none|ticks|steps` (how it is laid across the face's step; left out: as the game draws it).
+  // Address words `beat=off` (no shoulder beat is laid on) and `across=none|ticks|steps|fall` (how it is laid across the face's step; left out: as the game draws it).
   const across = ask.get("across");
   // Address word `cloth=file`, for a reading: the files' own materials. Left out: the look's, as the game draws him (wear.ts).
-  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file", eyesFromBulb: ask.get("eyes") !== "file", noBeat: ask.get("beat") === "off", ...(across === "none" || across === "ticks" || across === "steps" ? { beatAcross: across } : {}) });
+  man = await loadBuiltSal({ files, tier, config, facesUrl: "/faces", stepped: false, fileMaterials: ask.get("cloth") === "file", eyesFromBulb: ask.get("eyes") !== "file", noBeat: ask.get("beat") === "off", ...(across === "none" || across === "ticks" || across === "steps" || across === "fall" ? { beatAcross: across } : {}) });
   seatSal(man, config);
   scene.add(man.root);
   tip = cigarTipOf(man.head);

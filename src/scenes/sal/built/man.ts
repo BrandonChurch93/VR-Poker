@@ -13,7 +13,7 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
-import { breathAt } from "../../../faces/live";
+import { breathAt, liveOf } from "../../../faces/live";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
@@ -56,12 +56,46 @@ export interface Beat {
  *    in one tick, and it moves two bones on ticks between two puppet steps: THAT TEST FAILS WITH IT.
  *  - "steps": on the steps only, the mean of the step before's beat and this step's. The pose still changes on
  *    steps alone; a shoulder turns at most half as far in one tick when the beat arrives in one step.
- * No way holds a new number: the length is the face step's own. Each is a function of the tick alone: no history.
+ *  - "fall" (the lead, Dec 2, 2026, 6:27 PM MT; beatFall, below): the face's own beat wherever it is above 0, so the
+ *    rise and the up-and-down are those of "none"; only the FALL AT A LAUGH'S END is eased. On the steps only.
+ * No way holds a new number: the length is the face step's own, and the fall's is the config's
+ * (BEAT_FALL_SECONDS). Each is a function of the slice and the tick alone: no history.
  */
-export type BeatAcross = "none" | "ticks" | "steps";
+export type BeatAcross = "none" | "ticks" | "steps" | "fall";
 export const BEAT_ACROSS: BeatAcross = "none";
+/**
+ * THE FALL AT A LAUGH'S END, its length in seconds: `faces.live.lineEaseSeconds` of the config ("the way from the
+ * last frame of a line to the face between lines"), the face's own length for coming to rest when a sound of his
+ * is over. No new number. At the face's steps of 15 a second it is 3 steps. Why not the cut's 0.6 s (9 steps):
+ * beatFall says, and tests/scene.sal.beat.test.ts measures both.
+ */
+export const BEAT_FALL_SECONDS = (c: ShowcaseConfig): number => liveOf(c).lineEaseSeconds;
+/**
+ * THE BEAT LAID "fall". `at(n)` is the face's beat n face steps from this one (0: this step; below 0: earlier).
+ *  - The face's beat is above 0 at this step: that beat, as "none".
+ *  - It is 0 at this step: look back for the last step with a beat, at most `steps` - 1 steps back. The fall began
+ *    on the step after it. It is A LAUGH'S END when the face's beat stays 0 for `steps` steps from there (the
+ *    whole length of the ease holds no pulse): then the shoulders stand at that last beat x (1 - 3u^2 + 2u^3), u the
+ *    steps since it over `steps`, the curve of every ease of this folder. When a pulse comes inside that length
+ *    the 0 lies between two pulses of one laugh: it is laid on as 0, as "none" (the up-and-down is kept).
+ * So with 3 steps a beat b falls b x 0.259, b x 0.481, b x 0.259 on three steps in place of b on one.
+ * It reads the line's baked file ahead of the tick, by the slice as it stands: no history is kept.
+ */
+export const beatFall = (at: (n: number) => number, steps: number): number => {
+  const now = at(0);
+  if (now > 0 || !(steps > 1)) return now;
+  for (let j = 1; j < steps; j++) {
+    const was = at(-j);
+    if (!(was > 0)) continue;
+    for (let n = 1; n <= steps - j; n++) if (at(n) > 0) return 0;
+    const u = j / steps;
+    return was * (1 - u * u * (3 - 2 * u));
+  }
+  return 0;
+};
 export const beatLaid = (was: number, now: number, tick: number, per: number, across: BeatAcross = "ticks"): number => {
-  if (across === "none") return now;
+  // "fall" is not laid here (beatFall reads more than one step): where it cannot be read, the face's own.
+  if (across === "none" || across === "fall") return now;
   if (across === "steps") return (was + now) / 2;
   if (!(per > 1)) return now;
   const inStep = tick - Math.floor(tick / per) * per;
@@ -183,8 +217,10 @@ export interface JoinOptions {
   cutSeconds?: number;
   /** The laugh's shoulder beat, read from the body's own file (the tests do). Null: no beat is laid on (a test states the move without it). Left out: beat.json. */
   beat?: Beat | null;
-  /** How the beat is laid across the face's step (BEAT_ACROSS says the three ways). Left out: BEAT_ACROSS. */
+  /** How the beat is laid across the face's step (BEAT_ACROSS says the ways). Left out: BEAT_ACROSS. */
   beatAcross?: BeatAcross;
+  /** For a test that measures another length the config holds: the seconds of the fall at a laugh's end (the way "fall"). Left out: BEAT_FALL_SECONDS. */
+  beatFallSeconds?: number;
   /** For a test that states the move with no mend at the marks: false lays the beat on at a mark too (beatAtMarks). Left out: the beat is 0 at a mark. */
   beatAtMarks?: boolean;
 }
@@ -313,6 +349,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const beat = options.beat === undefined ? BEAT : options.beat;
   const beatAcross = options.beatAcross ?? BEAT_ACROSS;
   const markSteps = Math.round((options.cutSeconds ?? CUT_EASE_SECONDS) * clock.puppetStepHz);
+  /** The fall at a laugh's end, in face steps (the way "fall"). */
+  const fallSteps = Math.round((options.beatFallSeconds ?? BEAT_FALL_SECONDS(c)) * c.faces.stepHz);
   const beatBones = Object.entries(beat?.bones ?? {}).map(([name, share]) => {
     const bone = options.body.getObjectByName(name);
     if (!bone) throw new Error(`built Sal: the body's file holds no bone named ${name} (the laugh's beat, beat.json)`);
@@ -480,6 +518,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
     let beatWas: number | null = null;
+    /** The beat laid "fall" (beatFall), when that way is drawn and the face's beat could be read as the face reads it. */
+    let beatFell: number | null = null;
     let seat: Seat | null = null;
     if (!face) {
       const eyeL = head.eyes.left;
@@ -519,7 +559,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const per = c.clock.tickHz / c.faces.stepHz;
         const first = Math.floor(tick / per) * per;
         const file = options.lines?.get(s.lineId) ?? options.lines?.get(s.lastLineId) ?? null;
-        if (breathAt(world, "Sal", first, c, file).beat === face.breath.beat) beatWas = breathAt(world, "Sal", first - per, c, file).beat;
+        const at = (n: number): number => breathAt(world, "Sal", first + n * per, c, file).beat;
+        if (at(0) === face.breath.beat) {
+          if (beatAcross === "fall") beatFell = beatFall(at, fallSteps);
+          else beatWas = at(-1);
+        }
       }
     }
     order.push("faceAt");
@@ -566,7 +610,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // At a mark of his action the hand is on a thing: no beat through that step, eased each side (beatAtMarks).
     const atMarks = o.play || options.beatAtMarks === false || beatBones.length === 0 ? 1 : beatAtMarks(takesAndLetGoes(s), tick, k, markSteps);
     // With no beat's table (JoinOptions.beat null) no bone is turned and the beat laid on is 0.
-    const laid = beatBones.length === 0 ? 0 : (beatWas === null ? face.breath.beat : beatLaid(beatWas, face.breath.beat, tick, c.clock.tickHz / c.faces.stepHz, beatAcross)) * atMarks;
+    const laid = beatBones.length === 0 ? 0 : (beatFell !== null ? beatFell : beatWas === null ? face.breath.beat : beatLaid(beatWas, face.breath.beat, tick, c.clock.tickHz / c.faces.stepHz, beatAcross)) * atMarks;
     if (laid !== 0) for (const b of beatBones) b.bone.quaternion.multiply(_about.setFromAxisAngle(X_AXIS, laid * b.rad));
     order.push("beat");
     root.updateMatrixWorld(true);

@@ -9,6 +9,9 @@
 //   d179   the row D1.79 at ten frames of its baked face file, smooth (the frame itself, not its step),
 //          from the player's eye, the head large
 //   rest   his rest pose (no line, the home pose) from the player's eye, the whole of him
+//   resthead  his head at rest from the player's eye, large, with the head's top and the mouth in pixels
+//   beat   one row of the body under one line, tick by tick (`--beatRow`, `--beatLine`, `--beatTicks`, `--beatAim head`,
+//          `--beatStep n` to hold one step of the row; `--across none|fall|steps|ticks`, `--beat off`)
 //   hands  three performances that use his hands, each at its first, middle and last step
 // Every picture goes to --to/<set>/ as a PNG, with shots.json: every number the page gave.
 // bench.sheets.py then lays them out and counts changed pixels. Nothing here says how a picture looks.
@@ -78,6 +81,21 @@ try {
     }, { view: "head", degrees: 11 });
     job.seconds.d179 = (Date.now() - t0) / 1000;
   }
+  // HIS HEAD AT REST, LARGE, WITH TWO POINTS OF IT ON THE PICTURE (for bench.beside.py): the head's top and the mouth
+  // of places.json, in pixels, so that another picture of a head can be laid beside it at the same size.
+  if (only.includes("resthead")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 780, height: 780 });
+    const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
+    await shot("resthead", "rest.head", ({ top, mouth }) => {
+      const b = window.bench;
+      b.view("head", 11);
+      b.rest();
+      const picture = b.picture();
+      return { ok: true, picture, numbers: { ...b.numbers(), topPx: b.px(top[0], top[1], top[2]), mouthPx: b.px(mouth[0], mouth[1], mouth[2]) } };
+    }, { view: "head", degrees: 11, top: places.head.top, mouth: places.mouth });
+    job.seconds.resthead = (Date.now() - t0) / 1000;
+  }
   if (only.includes("rest")) {
     const t0 = Date.now();
     await page.setViewportSize({ width: 780, height: 1045 });
@@ -117,6 +135,9 @@ try {
     const row = args.beatRow || "sal.act.D2.10.1";
     const id = args.beatLine || "D2.10";
     const degrees = Number(args.beatDegrees || 30);
+    // `--beatStep 0`: the body holds this one step of the row at every tick (with `--beatRow sal.action.idle-at-the-table.1`
+    // it is the home pose), so that the same laugh can be read with the body still. Left out: the row plays, a step every k ticks.
+    const held = args.beatStep === undefined ? null : Number(args.beatStep);
     // `--beatAim head`: aimed midway between his head's top at rest (places.json, head.top) and his two shoulder
     // joints at rest, so that his whole head and both shoulders are in the still. Left out: at his chest at rest.
     const top = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8")).head.top;
@@ -128,15 +149,15 @@ try {
       return [(l[0] + r[0]) / 2, ((l[1] + r[1]) / 2 + top[1]) / 2, (l[2] + r[2]) / 2];
     }, { top, high: args.beatAim === "head" });
     for (const tick of String(args.beatTicks || "12,16,20,24,44,48,52,56").split(",").map(Number)) {
-      await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, k, aim, degrees, tickHz }) => {
+      await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, aim, degrees, tickHz, step }) => {
         const b = window.bench;
         b.viewFrom(b.eye, aim, degrees);
-        const frames = b.lineOver(row, Math.floor(tick / k), id, tick, true);
+        const frames = b.lineOver(row, step, id, tick, true);
         const picture = frames ? b.picture() : "";
         const joints = {};
         if (frames) for (const name of ["upper_arm_L", "upper_arm_R"]) { const at = b.boneNow(name).at; joints[name] = { at, px: b.px(at[0], at[1], at[2]) }; }
         return { ok: frames > 0, picture, numbers: { ...b.numbers(), joints, second: tick / tickHz } };
-      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: Math.floor(tick / k), from: "the player's eye", at: aim, aimed });
+      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: held ?? Math.floor(tick / k), from: "the player's eye", at: aim, aimed });
     }
     job.seconds.beat = (Date.now() - t0) / 1000;
   }
