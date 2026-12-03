@@ -10,22 +10,22 @@ export const THUMB_SIDE = (side: HandSide) => (side === "left" ? 1 : -1);
 
 /** Lengths and places of the stand-in hand, metres. One marked place for them. */
 export const HAND = {
-  knuckleX: [0.034, 0.009, -0.016, -0.04],
+  knuckleX: [0.034, 0.009, -0.016, -0.0385],
   knuckleZ: -0.072,
   metacarpalZ: -0.024,
   bones: [
     [0.028, 0.018, 0.016],
     [0.034, 0.021, 0.018],
-    [0.03, 0.019, 0.017],
-    [0.028, 0.017, 0.014],
+    [0.028, 0.018, 0.0155],
+    [0.019, 0.012, 0.0095],
   ],
   /** Radians of bend at full curl, knuckle then the two finger joints. */
   bend: [1.2, 1.3, 0.6],
   thumbBase: [0.024, -0.012, -0.018] as Vec3,
-  thumbStraight: [0.62, -0.18, -0.76] as Vec3,
-  thumbClose: [-0.82, -0.56, -0.15] as Vec3,
-  thumbBones: [0.031, 0.025, 0.022],
-  thumbBend: [1.05, 2.05],
+  thumbStraight: [0.56, -0.18, -0.81] as Vec3,
+  thumbClose: [-0.78, -0.62, -0.05] as Vec3,
+  thumbBones: [0.035, 0.028, 0.024],
+  thumbBend: [0.95, 1.85],
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
@@ -64,15 +64,26 @@ export const thumbChain = (side: HandSide, curl: number): Vec3[] => {
   return [base, j1, j2, add(j2, scale(dir(curl * HAND.thumbBend[1]), HAND.thumbBones[2]))];
 };
 
-/** The curls of thumb and index at which their tips meet, found once: what a full pinch is. */
+/** The curls of thumb and index at which their pads first touch (gap >= 2 * tipRadius, open O-ring behind them). */
 const findPinch = () => {
-  let best = { thumb: 1, index: 0.5, gap: Infinity };
+  const target = 2 * HAND.tipRadius;
+  let best = { thumb: 1, index: 0.5, gap: Infinity, score: Infinity };
   for (let a = 0; a <= 100; a++)
     for (let b = 0; b <= 100; b++) {
       const gap = dist(thumbChain("right", a / 100)[3], fingerChain("right", 1, b / 100)[3]);
-      if (gap < best.gap) best = { thumb: a / 100, index: b / 100, gap };
+      if (gap >= target && gap <= target + 0.0008) {
+        const score = a / 100 + b / 100 + 0.35 * Math.abs(a / 100 - b / 100);
+        if (score < best.score) best = { thumb: a / 100, index: b / 100, gap, score };
+      }
     }
-  return best;
+  if (best.gap < Infinity) return { thumb: best.thumb, index: best.index, gap: best.gap };
+  let fallback = { thumb: 1, index: 0.5, gap: Infinity };
+  for (let a = 0; a <= 100; a++)
+    for (let b = 0; b <= 100; b++) {
+      const gap = dist(thumbChain("right", a / 100)[3], fingerChain("right", 1, b / 100)[3]);
+      if (Math.abs(gap - target) < Math.abs(fallback.gap - target)) fallback = { thumb: a / 100, index: b / 100, gap };
+    }
+  return fallback;
 };
 export const PINCH = findPinch();
 /** The gap between thumb tip and index tip of an open hand of this model. */

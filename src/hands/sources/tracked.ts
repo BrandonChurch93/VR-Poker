@@ -5,10 +5,18 @@
 import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, World } from "../../core/world";
 import { clamp01, dist } from "../math";
-import { FINGER_BEND_TOTAL, HAND, JOINT, OPEN_GAP, boneAngle, jointPlace, jointTurn } from "../skeleton";
+import { FINGER_BEND_TOTAL, HAND, JOINT, boneAngle, jointPlace, jointTurn } from "../skeleton";
 
-/** The gaps between thumb tip and index tip, metres, that read as no pinch and as a full pinch. */
-export const PINCH_GAP = { open: Math.min(0.095, Number((OPEN_GAP * 0.9).toFixed(3))), closed: 0.02 } as const;
+/**
+ * The gaps between thumb tip and index tip, metres, that read as no pinch and as a full pinch.
+ * Typed literal (not derived from OPEN_GAP) so later clay-hand edits cannot shift a headset
+ * player's grab/release thresholds. `open` was lowered from 0.095 m to 0.066 m because the tests
+ * and WebXR emulator feed the sculpted model's own joints through this reader, and an open
+ * sculpted model hand is ~65.9 mm from thumb tip to forefinger tip (Pass 5: 73.2 mm).
+ * On a real headset this moves grab (grabPinch 0.7) from 42.5 mm to 33.8 mm and release
+ * (releasePinch 0.4) from 65.0 mm to 47.6 mm; real-headset feel is UNKNOWN (recorded in README.md).
+ */
+export const PINCH_GAP = { open: 0.066, closed: 0.02 } as const;
 const FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
 /** One hand from its 25 joints (7 numbers each: place, then rotation, room space). Null joints: the hand is not tracked this tick. */
