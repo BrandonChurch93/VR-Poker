@@ -28,6 +28,7 @@ Written by `faces_owner_five`. Times are this machine's clock in Mountain Time. 
 Head for every number and still of this part: built here from `agent/faces` (holds main 7c7f3f10),
 `out/work/look/ict_facekit/sal-head.film.glb`, sha256 2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07
 (the same sha256 as the fourth owner's). NOT the head builder's K2 cheeks: they were not on `agent/blender-look` in this hour.
+Two things are on ANOTHER head, T1's (43088b4b), and say so where they stand: the counts of job 6 and the sheets 16T and 17T.
 
 WHAT IS PUSHED BY THIS OWNER, AND WHAT IS NOT:
 
@@ -36,12 +37,59 @@ WHAT IS PUSHED BY THIS OWNER, AND WHAT IS NOT:
 | `origin/agent/faces`, PUSHED 4:56 PM MT | e2d29a14 | CONTRACT.md section 7: the engine writes the three from-points of a look WHOLE, not rounded. Test `tests/faces.look.whole.test.ts` (2 tests). No `public/faces` byte | written whole: no part's aim point past its seconds, 3 lines x 90 starts; rounded to 0.1 mm: the head over by 0.008 mm at a start of 20 ticks |
 | `origin/agent/faces`, PUSHED 4:56 PM MT | 983ecf1f | `strip_stills.py` measures the eyes behind the lids (`eyes_and_lids`, written to `<folder>/eyes.json`): pupil and iris faces the skin hides from each view, the lids' gap in mm. A job with `"measureOnly": true` draws nothing (5 s for 24 faces). No `public/faces` byte | agrees with r25's reading of sheet 14 (see below) |
 | `origin/agent/faces-c621`, PUSHED 5:02 PM MT, a branch of its own from `main` 7c7f3f10 | 5cfb37b2 | C6.21's mood fix ALONE, for the join (the manager, item 146 point 2: "one file, may join"): one line of `pipeline/faces/row_moods.json` (amused 0.6 to 0.9), `public/faces/C6.21.json` (sha256 7c1d5488... to 9a254e21..., `made.rules` 1 as on main; the bytes of 362e804d), its record `pipeline/faces/records/rows/C6.21.json` | no other file of `public/faces` moves, `index.json` neither; tsc clean; the faces' tests on it 7 files, 77 tests: 69 passed, 8 skipped, 0 failed (main without it: 1 FAILED, the row_moods test) |
-| `origin/agent/faces-clench`, PUSHED 5:07 PM MT, a SIDE branch on top of 983ecf1f, joined by nobody (the lead, 5:06 PM MT: "a trial on its own branch, M82") | 9be776c3, 2551ea47 | THE CLENCH (see job 5 below): code, then the bake. NOT on `agent/faces`: the manager's word on `public/faces` is not in | tsc clean; the faces' tests on 2551ea47 15 files, 127 tests: 119 passed, 8 skipped, 0 failed; `npm run faces -- check` no FAIL |
+| `origin/agent/faces-clench`, PUSHED 5:07 PM MT, a side branch on top of 983ecf1f; MERGED INTO `agent/faces` at 5:28 PM MT (merge 70110b74) on the manager's word M89 | 9be776c3, 2551ea47 | THE CLENCH (see job 5 below): code, then the bake. On `agent/faces` now. NOT on `main`: M35 stands | on `agent/faces` after the merge: `npm run faces -- --all` moved no byte (3.7 s), `check` no FAIL; tsc and the tests: see the last lines of this part |
 
-HOW THE CLENCH PAIR COMES ONTO `agent/faces` when the lead says so: on `agent/faces`, `git fetch origin`, then
-`git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/agent/faces-clench`,
-then `npm run faces -- --all` (5 s; it must change no byte, or only what a newer main gave), tsc, the tests, push.
-The lead also holds the pair as a file (`faces-clench.bundle`) and the code commit as a patch.
+THE MANAGER'S WORD ON THE CLENCH, M89 (5:19 PM MT, STATED by the lead at 5:26 PM MT, his words): "THE CLENCH PAIR (item
+148 point 8). My word: yes." "My word covers it, and it may be merged into agent/faces by the hand-over's own steps."
+"Nothing of public/faces joins by this word. M35 stands; C6.21 alone, as said. When the faces' branch is named for a
+join: D1.r03 and F1.02 at their deepest pulse, before and after, beside the copy of F1's laughing panel." "No laugh
+joins before a fresh reviewer has read it beside F1 again." DONE on it: the pair merged (70110b74), and the line he
+asked for is in `src/faces/CONTRACT.md`, section 6 (the bake holds 1 through a laugh, and why). NOT DONE: the sheet
+of D1.r03 and F1.02 before and after (the count jobs are in `out/work/faces/sheet19/`; draw them without
+`measureOnly`, about 9 s a still, on the head the lead names).
+
+ONE LINE FOR THE HEAD'S NEXT OWNER, to put beside the preset "open laugh" in the notes of
+`pipeline/blender/sal/sal.json` (the lead's ruling, 5:26 PM MT; this owner does not edit that file):
+"open laugh: sal_cigarClench 0.7 is the sheet's number, for the head's own stills. The faces' bake does NOT take it:
+it holds 1 through a laugh (pipeline/faces/lib/perform.mjs step 5, RULES 3; src/faces/CONTRACT.md section 6), because
+with 0.7 at a pulse the cigar stood deeper under the skin (6.13 mm against 4.52 mm, D1.14 at 0.533 s, head 2a7f5f47).
+Do not mend either number to match the other."
+
+A TRAP WHEN `main` MOVES WITH JOIN 32: READ BEFORE THE NEXT MERGE OF `main` (the lead, 5:26 PM MT; rehearsed here).
+- WHAT HAPPENED (STATED by the lead, and MEASURED here on `origin/agent/core` and `origin/join/32` e1df9d50):
+  `agent/core` has held this branch's 1c7e0e6d since 2:30 PM MT (the preset "open laugh" set to FACE C's nine numbers
+  in `pipeline/blender/sal/sal.json`, 93 files of `public/faces`, `bake.json`, `choice.json`, four row records). So
+  join 32 as put together moved 94 files of `public/faces` against `main`, not one. That is against the manager's
+  word (M35: C6.21 alone).
+- THE LEAD'S MEND: join 32 gets ONE new commit, a revert of 1c7e0e6d. MEASURED here on a scratch copy (join 32 with
+  that revert, against `main` 7c7f3f10): `public/faces` then differs in C6.21.json alone.
+- WHAT IT DOES TO THIS BRANCH. Rehearsed on a scratch branch (this branch at 70110b74, merged with join 32 plus the
+  revert; thrown away after): the merge STOPS on 96 conflicts (92 rows of `public/faces`, 4 files of
+  `pipeline/faces/records/rows`), and it puts THREE files back to main's WITHOUT A WORD: the preset "open laugh" in
+  `pipeline/blender/sal/sal.json` (jaw 0.78, smile 0.9 and 0.65, cheek 0.8, upper lip 0.2 and 0.1, eyeWide 0.7),
+  `pipeline/faces/records/bake.json` and `pipeline/faces/records/choice.json`. Take neither as it comes.
+- THE STEPS THAT WORKED IN THE REHEARSAL (under 1 minute; the revert's sha comes from the lead):
+  1. `BEFORE=$(git rev-parse HEAD)`; `git fetch origin`;
+     `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main` (it stops).
+  2. `git checkout --ours -- public/faces pipeline/faces/records`; `git add public/faces pipeline/faces/records`;
+     `git commit` (the merge's message is kept).
+  3. `git revert --no-commit 814db8cf` (the lead's revert of 1c7e0e6d, as it will stand on `main`) (it stops on the same 96; it brings the
+     preset, `bake.json`, `choice.json` and `index.json` back). Again `git checkout --ours -- public/faces
+     pipeline/faces/records`, `git add` them, then `git commit -m "<what>" -m "Co-authored-by: Perplexity
+     <noreply@perplexity.ai>"`. (In the rehearsal the revert was ended with `git revert --continue`; either way the
+     commit must carry the trailer once.)
+  4. `npm run faces -- --all` (4 s), `npm run faces -- check`, tsc, the tests.
+  5. THE PROOF: `git diff --stat $BEFORE HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces` and
+     `git status --short` after the bake. In the rehearsal both printed NOTHING: every file of `public/faces`, of
+     the records and the preset was the branch's own again, byte for byte, C6.21 and `bake.json` too.
+- THE OTHER HALF: when `agent/faces` is one day named for a join, the 93 rows and the preset reach `main` ONLY if
+  this branch holds that revert of the revert (step 3). Without it git takes 1c7e0e6d as already joined and taken
+  back, and the preset stays main's while the rows are FACE C's: the check "the same input gives the same file" then
+  FAILS on main.
+- ALSO SEEN in join 32 against `main` (MEASURED by `git diff --stat origin/main origin/join/32`; the lead's to weigh,
+  it came through `agent/core`, not from this owner): `src/faces/live.ts`, `src/faces/index.ts`, four lines of
+  `src/faces/CONTRACT.md`, `tests/faces.look.night.test.ts`, and the strip tools `pipeline/faces/strip.ts`,
+  `strip_sheet.py`, `strip_stills.py` as of 03da2667 (older than this branch's: no eyes' count, no `measureOnly`).
 
 WHAT IS A TRIAL, STILL: e20e02dd (the cheeks keep the pulse's own number at a laugh's pulses on a row with words).
 RULED by the lead at 4:26 PM MT: KEPT on `agent/faces`, not reverted; f33e8dd0 is never joined without it. Nothing of
@@ -124,8 +172,32 @@ C's 0.7 stays the head's sheet number).
 Main's count of 19 or 21 at some pulses holds 4 points that read 38 to 49 mm deep: they are far inside the head, not
 at the cigar's top. Read the "top half" number for the top.
 
-THE CLENCH IS BUILT (the lead's word, 4:50 PM MT) AND STANDS ON ITS OWN SIDE BRANCH, NOT ON `agent/faces` (the lead's
-words, 5:00 and 5:06 PM MT), in two commits so that either can be taken back alone. The lead: `RULES` stays 3 ("the file's own rule decides, not the count of files"); the
+SHEETS 16T AND 17T: SHEETS 16 AND 17 DRAWN AGAIN ON T1's HEAD (the lead's word, 5:26 PM MT; sent 5:33 and 5:37 PM MT).
+The same rows, moments, views, camera, layout and block order (1 = MAIN's file, 2 = the trial e20e02dd, 3 = the trial
+with the clench at 1, which is weight for weight the file of `agent/faces` today); R the same copy; no title line on
+the sheet. Head: `agent/blender-look` 43088b4b built in `/home/user/workspace/look`, film sha256
+16c94a2b9aded27cb7c8ff1a45096a34d383e5b01c27e7ca3295fb2f2c593a30, rough
+37c0516d8a115a9024d33bb5321a43a020f3290d94d0566aacbe6b01cbf7d696 (both in each key). MEASURED: 66 stills, 9 min 38 s of
+Blender (9 s a still). Jobs: `out/work/faces/t1s/*.job.json`; the sheets, keys and tables: `python3
+out/work/faces/t1s/make.py 16T` and `17T` (git-ignored, this machine; 20 s each). The counts on these stills equal the
+count jobs of job 6 (compared by script).
+- 16T, pupil faces hidden from the front (L, R of 72), a to f: block 1 16,14 / 23,15 / 0,0 / 14,11 / 2,0 / 21,15;
+  blocks 2 and 3 33,33 / 33,33 / 4,4 / 24,24 / 9,9 / 32,33. Cigar's top half under the skin: block 1 11, 11, 8, 11,
+  9, 11; block 2 11, 11, 12, 12, 12, 11; block 3 9, 9, 8, 10, 10, 9. Deepest of all points at c: block 2 6.09 mm,
+  block 3 4.45 mm.
+- 17T, a to e: block 1 9,4 / 0,0 / 0,0 / 10,8 / 7,4; blocks 2 and 3 21,23 / 0,0 / 1,1 / 15,15 / 13,14. Cigar's top
+  half: block 1 11, 10, 10, 11, 11; block 2 11, 12, 12, 11, 12; block 3 11, 10, 10, 11, 11. Deepest of all points:
+  block 2 5.90 mm (b), block 3 4.38 mm (a).
+- 16T is with a fresh reviewer, r33, since about 5:35 PM MT (the lead: answers about 5:57 and 6:11 PM MT). What a
+  reviewer reads in either sheet: UNKNOWN when this was written.
+- IN SHEETS 15 TO 18 AND 16T THE STILLS a AND b OF THE TRIAL'S BLOCKS ARE THE SAME PICTURE. It is the row, not the
+  tool (asked by the lead for r32, answered 5:37 PM MT). MEASURED: the weights at 0.2 s and 0.417 s are equal channel
+  for channel in the trial's, the clench's and the brows' jobs, and the two stills have no pixel that differs in
+  either view. The trial keeps the pulse's own number and D1.14's first two pulses have the same size. In MAIN's
+  file the two moments differ in 14 channels.
+
+THE CLENCH IS BUILT (the lead's word, 4:50 PM MT). It stood on its own side branch from 5:07 PM MT and is ON
+`agent/faces` since the merge 70110b74 (5:28 PM MT, the manager's M89, above), in two commits so that either can be taken back alone. The lead: `RULES` stays 3 ("the file's own rule decides, not the count of files"); the
 changed line in `tests/faces.thingout.test.ts` stays ("a changed claim that follows the ruling"):
 - 9be776c3, CODE: `pipeline/faces/lib/perform.mjs`, step 5: the man's own shape (`sal_cigarClench`) is no longer taken
   from the sheet at a laugh; it holds the rest's 1 through the row. `RULES` 2 to 3. New test
@@ -234,26 +306,72 @@ What a new head costs these checks, in numbers (MEASURED here unless said):
 
 WHAT EACH REVIEWER SAID IN THIS HOUR (all STATED by the lead; the whole answers are in the lead's files):
 - r25 on sheet 14: above.
-- r28 on SHEET 16, first answer (the lead, 5:06 PM MT; by letter, then by the key): "LAUGHS?" YES / IN PART / NO of
-  12: MAIN's file 0 / 8 / 4; the trial e20e02dd 8 / 4 / 0; the candidate (the clench at 1) 8 / 4 / 0. The trial and
-  the candidate "cannot be told apart but for one patch at the cigar's end in the mouth, where the candidate stands
-  first in 10 of 12 groups". The eyes alone: main's most open in 12 of 12; the trial's pupil "cut to a cap" at a, b,
-  d, f. Its part on faults had not reached this owner when this was written: UNKNOWN.
-- Sheet 17 (D2.10) is with a fresh reviewer, r31, since 5:05 PM MT; sheets 15 and 18 wait for a place. NO ANSWER on
-  15, 17 or 18 had reached this owner: UNKNOWN. Nobody has read a still of D1.r03 or F1.02 after the clench bake.
+- r28 on SHEET 16 (D1.14; block 1 = MAIN's file, 2 = the trial e20e02dd, 3 = the trial with the clench at 1; main's
+  head). Both sendings are in the lead's files (`reviewer_r28.second.md`); what follows is this owner's short of it.
+  "LAUGHS?" YES / IN PART / NO of 12: block 1 0 / 8 / 4; block 2 8 / 4 / 0; block 3 8 / 4 / 0 (IN PART at c and e in
+  2 and 3: "the mouth open only 39 px"). Most of a laugh: 2 and 3 share first in 12 of 12, block 1 third in 12 of 12.
+  Nearest to R, the whole: block 3 first in 10, tied with 2 in 2 (c, both views); "the 10 firsts of block 3 over block
+  2 rest on the cigar's end in the mouth alone". Blocks 2 and 3 are the same pixels but for that patch (about 1,000 to
+  1,500 pixels). THE EYES ALONE: block 1 most open in 12 of 12; blocks 2 and 3 are 6 to 11 px lower. R's opening is
+  about 33 / 29 px at the stills' scale: block 1 at a, b, d, f (28 to 34 px) and blocks 2 and 3 at c, e (29 to 33 px)
+  "stand at R's height"; blocks 2 and 3 at a, b, d, f (20 to 26 px) are less open than R. THE PUPIL: R's is whole;
+  block 1 at a, b, d, f loses "about its lower two fifths"; blocks 2 and 3 there are "cut to a low cap, half or less".
+  HIS FAULTS (part 4), in one block and not in another:
+  - In block 2, NOT in 3: the cigar's top "as a hump in front of the upper lip, with a step where they meet" (a, b,
+    d, f); a ragged spike and notch at the lip (e); a hump with a dip (c).
+  - In block 3, NOT in 2: "upper lip lying over the cigar's top corner (skin over the cigar)" at a, b, d, e, f; a
+    small square tab and notch in the cigar's top outline at c.
+  - In blocks 2 and 3, NOT in 1: the lower lid "a straight ledge with a roll under it"; the left cheek's crease lumpy,
+    ending in a thin hard dark line with a point; a hard straight slanting line low on the right cheek to the cigar;
+    the upper lip cutting across the last tooth before the cigar; the lower lip rising to a point under the cigar; at
+    c and e (front) the upper lid nicks the pupil's top; the two eyes unlike in height at d (front), 26 against 23 px.
+  - In block 1 only: a dark two-pronged nick outside the left mouth corner.
+  - In all 36: hard-edged blocks in the iris; the cigar's end an outline of straight pieces; the dark of the mouth
+    open up to the cigar's left edge; a thin dark line from the right eye's outer corner.
+  What R has and none of the 36: his list (c) is in his file; this owner did not short it.
+- r31 on SHEET 17 (D2.10, the same three blocks, main's head; `reviewer_r31.first.md`, first sending, part 4 on
+  faults NOT YET WRITTEN in it: UNKNOWN). "LAUGHS?" of 10: block 1 YES 0, IN PART 6, NO 4; blocks 2 and 3 YES 6, IN
+  PART 4, NO 0 (IN PART at b and c: "mouth is a low slot"). Most of a laugh: 2 and 3 share first in 10 of 10. Nearest
+  to R, the whole: 3, 2, 1 in 10 of 10; "3 stands before 2 only by the lip over the cigar's end". Block 3 against
+  2: "THE SAME" as a laugh. THE EYES ALONE: block 1 most open in 10 of 10 (blocks 2 and 3 are 6 to 10 px lower). The
+  lower lid cuts the pupil at a, d, e in all three blocks, more in 2 and 3 ("cut to half", "flat edge", 16 of 32 px
+  left at a against 24 in block 1). In none of the 30: raised round cheeks, a pouch under the eye, the mouth's corner
+  near the upper lip's level (28 to 55 px below in the 30), a strip of lower teeth, arched brows.
+- r29 on the HEAD's sheet L (STATED by the lead, 5:26 PM MT; not this owner's sheet): T1 with the lower-lid trial m3
+  "reads SMILES 2 of 2, LAUGHS 2 of 2, pupil whole, nearest to F1's laughing eyes"; T1 alone has the lower lid
+  cutting the pupil with a straight edge in the smile and in face C. So the head moves from T1 to T1 WITH m3. It was
+  not committed when this was written: the next head owner's first job. THE STILLS AFTER SHEETS 16T AND 17T ARE DRAWN
+  ON THAT HEAD, when it is on its branch.
+- r31's second sending on SHEET 17 (STATED by the lead, 5:35 PM MT; the file did not reach this owner): counts
+  unchanged. Faults only in blocks 2 and 3: "the lower lid cuts away about half the pupil with a straight flat edge at
+  a, d, e (16 to 20 of 32 px left; block 1 22 to 25)", the lower lid's edge pulled flat in all 10, the last upper
+  tooth a sliver cut off by the cigar's end with a notch in the lip's edge, the left under-eye furrow forked and
+  blotchy at a, d, e, two slanting creases on the right cheek above the cigar, a pinched crease up from the left
+  mouth corner. Between 2 and 3 only the cigar's end differs (block 2: a hump above the lip's line, the lip stopping
+  dead; block 3: the lip's skin across the corner in one straight slant, a slight swell of lower lip).
+- r32's first sending on SHEET 18, the brows (STATED by the lead, 5:35 PM MT): both blocks YES 8, IN PART 4, NO 0;
+  block 2 (the brows divided by 0.847) "a little more of a laugh in 8 of 12, never less"; brows 7 to 13 px higher,
+  the forehead fold harder, "a hard line ending in a sharp point at the brow's upper edge" at a, b, d, f; nearer to
+  R in brows and forehead together: neither in 12. The lead: NO RULING on the brows before its part 4. STILLS ONLY.
+- Sheet 15: NO ANSWER had reached this owner: UNKNOWN. Nobody has read a still of D1.r03 or F1.02 after the
+  clench bake. Nobody has read sheets 16T and 17T (below) when this was written.
 
 THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over section 10 where the two differ):
 1. Read the lead's log for the answers on sheets 15 to 18 and for the manager's word on `public/faces` (M35) before
    anything else. Nothing of `public/faces` is pushed or joined before that word.
-2. On the lead's word that the pair joins `agent/faces`: merge `origin/agent/faces-clench` (above), bake, check, push.
-   Send the lead the list again (`chandiff.mjs` against main's files, and the sha256 list of 658).
-3. When `main` holds 5cfb37b2 (C6.21 alone) and is merged into `agent/faces`: `public/faces/C6.21.json` and its record
-   meet (main's carries `made.rules` 1, the branch's 2, or 3 with the pair). Keep the branch's side, then
-   `npm run faces -- --all` (5 s) and `git status` must show no other change.
-4. T1's head is built and counted (job 6 above). If the lead asks for sheets on it: the stills jobs of sheets 16 and
-   17 with `"head"` set to T1's film file (and no `measureOnly`), then `strip_sheet.py` and `sheet_table.py` as in
-   the commands' table; the key must name the head's sha256. When T1 joins `main` and main is merged here:
-   `npm run faces -- --all`, and `git status` should show `pipeline/faces/records/bake.json` alone.
+2. The clench pair is on `agent/faces` (M89). Still owed for the day the branch is named for a join (the manager):
+   a sheet of D1.r03 and F1.02 at their deepest pulse, before and after the clench bake, beside the copy of F1's
+   panel (jobs: `out/work/faces/sheet19/`; D1.r03's deepest before the bake: its third and sixth pulse, 6.65 and
+   6.55 mm; F1.02's: its fourth pulse, 6.29 mm), and a fresh reviewer's reading of the laugh beside F1. And the list for the manager
+   again if a curve moves (`chandiff.mjs` against main's files; the sha256 list of 658 as of 2551ea47 is sent).
+3. WHEN `main` MOVES WITH JOIN 32: do the five steps of "A TRAP WHEN `main` MOVES" above, with the revert's sha from
+   the lead: 814db8cfd554d008898967cdb1f141b6028ed12d (on `origin/join/32` since 5:33 PM MT; `main` had not moved at 5:37 PM MT). Do not push a merge of that `main` before the proof prints nothing.
+4. THE HEAD: sheets 16T and 17T are on T1's head (below). The head moves on to T1 with m3 (r29, above). When that
+   head is on `agent/blender-look` and the lead says so: a worktree at its commit, `rebuild_all.sh
+   --only=ict_facekit` (2 min 38 s), the count jobs of `out/work/faces/t1/` and the stills jobs of
+   `out/work/faces/t1s/` with `"head"` set to the new film file, then `strip_sheet.py` and `sheet_table.py`; the key
+   must name the head's two sha256. When a head's commit joins `main` and main is merged here: `npm run faces --
+   --all`; `git status` should show `pipeline/faces/records/bake.json` alone if no preset a row reads has changed.
 5. The brows (sheet 18) are STILLS ONLY. If a reviewer's answer and the lead's word ask for them: in `perform.mjs`
    step 5 the brows get the sheet's share times the laugh's size like every sheet shape; to reach 1 at the biggest
    pulse of a laugh of size 0.75 they need their own rule. One change, its own commit, its own bake, its own test.
@@ -276,7 +394,12 @@ head built here in `out/work/`, no body built). 163 files: 161 passed, 1 FAILED,
   pipeline/blender/sal/make_body.sh quick` builds it); `tests/scene.sal.joined.test.ts` 13 of 14;
   `tests/scene.sal.played.test.ts`, `tests/scene.sal.loading.test.ts`, `tests/scene.sal.places.test.ts` 1 each (not
   the faces').
-- NOT run as a whole suite: the side branch `agent/faces-clench` (its own tests and tsc were run on it: above).
+- NOT run again as a whole suite after the clench pair came onto `agent/faces` (70110b74). What WAS run on the
+  merged branch, 5:37 PM MT, with Blender idle: `npx tsc --noEmit` exit 0; `npx vitest run tests/faces
+  tests/pipeline-faces`: 15 files, 127 tests: 119 passed, 8 skipped (the body test), 0 failed, 13.25 s; `npm run faces
+  -- --all` moved no byte; `npm run faces -- check`: no FAIL. A fresh owner's first whole run should give 164 files
+  and 1,736 tests (the 10 of `tests/pipeline-faces.clench.test.ts` added), the one failure above and the same
+  skipped: that is a sum, NOT a run.
 
 ### 0.0 AFTER THE LEAD'S RULINGS OF 3:25 PM MT (written about 3:40 PM MT): this holds over 0.1 to 0.3 and section 10
 
