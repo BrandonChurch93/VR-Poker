@@ -321,6 +321,13 @@ export interface ManState {
   lookFromEyes: Vec3 | null;
   lookFromShoulders: Vec3 | null;
   /**
+   * Where the STAND-IN's own head aimed when the look began (`headPointNow` of puppet/pose.ts, read before the
+   * new look is written). Read by the stand-in alone (pose.ts); the faces read the three above. The stand-in's
+   * head turns in 3 to 6 puppet steps and the faces' head in 0.6 s, so one from-point cannot serve both
+   * (CONTRACT.md, section L). Null: pose.ts starts from `lookFromPoint`.
+   */
+  lookFromStand: Vec3 | null;
+  /**
    * The tick each word of `tells` was put on (CONTRACT.md section M): the tick the slice was written for,
    * as `actionSince` is. A word that is taken off loses its key. A word already showing keeps its tick.
    */
@@ -677,6 +684,7 @@ const stillMan = (): ManState => ({
   lookFromPoint: [0, 0, 0],
   lookFromEyes: null,
   lookFromShoulders: null,
+  lookFromStand: null,
   tellSince: {},
   lookSince: 0,
   lookUntil: 0,
