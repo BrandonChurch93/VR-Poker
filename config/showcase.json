@@ -501,8 +501,15 @@
       "fan.tick": -3
     },
     "radioStaticFadeSeconds": 0.3,
+    "peanutOnHairDb": -6,
+    "dealForce": {
+      "shortFlightSeconds": 0.5,
+      "longFlightSeconds": 0.7,
+      "shortForce": 0.45,
+      "longForce": 0.55
+    },
     "trimNote": "trimDb: decibels laid on one sound's own level, by its id, over the level its class has (Brandon's notes at Review stop 2, calls M57 and M58). The sound system writes it into the row's gain in the sound log, so the page and the offline mixer play the same number. radioStaticFadeSeconds: the fade in and the fade out of bed.radio_static in the gap between two pieces of the radio.",
-    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking."
+    "note": "Starting numbers. Nobody in the build can hear: these are kept by measurement and settled by Brandon's ear at Review stop 2. programLufs is the loudness of a finished video's sound: previews, samplers and the test talking. peanutOnHairDb: a peanut on a head with hair plays the row peanut.leather this many decibels under that row's level (the manager's call M60); a starting number. dealForce: a dealt card's force by the length of its flight (the manager's call M52, step 2): shortForce at shortFlightSeconds or under, longForce at longFlightSeconds or over, even between. Starting numbers; nobody in the build has heard them."
   },
   "game": {
     "startMoney": 200,

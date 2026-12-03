@@ -1583,9 +1583,9 @@
    "pieces": [
     {
      "file": "sfx/cigar.ash.1",
-     "seconds": 0.45,
+     "seconds": 0.33,
      "loop": null,
-     "peakDb": -4.3,
+     "peakDb": -22,
      "index": 0,
      "id": "cigar.ash.1",
      "take": 1,
@@ -1593,9 +1593,9 @@
     },
     {
      "file": "sfx/cigar.ash.2",
-     "seconds": 0.2,
+     "seconds": 0.38,
      "loop": null,
-     "peakDb": -7.8,
+     "peakDb": -19,
      "index": 1,
      "id": "cigar.ash.2",
      "take": 1,
@@ -1603,9 +1603,9 @@
     },
     {
      "file": "sfx/cigar.ash.3",
-     "seconds": 0.43,
+     "seconds": 0.28,
      "loop": null,
-     "peakDb": -4,
+     "peakDb": -24.2,
      "index": 2,
      "id": "cigar.ash.3",
      "take": 1,
@@ -1868,9 +1868,9 @@
    "pieces": [
     {
      "file": "sfx/peanut.ashtray.1",
-     "seconds": 0.67,
+     "seconds": 0.27,
      "loop": null,
-     "peakDb": -2.2,
+     "peakDb": -4.3,
      "index": 0,
      "id": "peanut.ashtray.1",
      "take": 1,
@@ -2063,9 +2063,9 @@
    "pieces": [
     {
      "file": "sfx/watch.button.1",
-     "seconds": 0.25,
+     "seconds": 0.085,
      "loop": null,
-     "peakDb": -5.3,
+     "peakDb": -19.9,
      "index": 0,
      "id": "watch.button.1",
      "take": 1,
@@ -2073,9 +2073,9 @@
     },
     {
      "file": "sfx/watch.button.2",
-     "seconds": 0.19,
+     "seconds": 0.068,
      "loop": null,
-     "peakDb": -6.4,
+     "peakDb": -20.1,
      "index": 1,
      "id": "watch.button.2",
      "take": 1,
@@ -2083,9 +2083,9 @@
     },
     {
      "file": "sfx/watch.button.3",
-     "seconds": 0.25,
+     "seconds": 0.051,
      "loop": null,
-     "peakDb": -5.8,
+     "peakDb": -19.7,
      "index": 2,
      "id": "watch.button.3",
      "take": 1,
@@ -3263,13 +3263,13 @@
    "pieces": [
     {
      "file": "sfx/tape.hiss",
-     "seconds": 11,
+     "seconds": 7.3,
      "loop": {
       "start": 0.5,
-      "end": 10.5
+      "end": 6.8
      },
-     "lufsAfterBand": -37.71,
-     "peakDb": -0.6,
+     "lufsAfterBand": -49.89,
+     "peakDb": -34.4,
      "index": 0,
      "id": "tape.hiss",
      "take": 1,
@@ -8375,31 +8375,12 @@
    ]
   },
   {
-   "row": "cigar.ash",
-   "id": "cigar.ash.2",
-   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
-   "why": [
-    "its length 0.17 s against the row's middle 0.40 s",
-    "its brightness 557 Hz against the row's middle 2402 Hz",
-    "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pulling adhesive tape.\" (fails, b); 2: \"A single bell ring.\" (fails, b); 3: no description came back (not run); 4: \"A computer mouse clicking.\" (fails, b)"
-   ]
-  },
-  {
    "row": "peanut.bowl",
    "id": "peanut.bowl.2",
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its loudest sample is in its first 0.005 s, inside the fade in: the sound may begin with the call's file",
     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Shaking a pill bottle.\" (fails, b); 2: \"Dice rolling.\" (fails, b); 3: \"Coins jingling\" (fails, b)"
-   ]
-  },
-  {
-   "row": "peanut.ashtray",
-   "id": "peanut.ashtray.1",
-   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
-   "why": [
-    "its length 0.64 s against the row's middle 0.23 s",
-    "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A person typing on a keyboard.\" (fails, b); 2: \"A zipper being zipped.\" (fails, b); 3: \"A coin dropping.\" (fails, a)"
    ]
   },
   {
@@ -8424,6 +8405,14 @@
    "order": "a row passed by a no-cost road, or a piece flagged by a measure",
    "why": [
     "its length 0.90 s against the row's middle 0.26 s"
+   ]
+  },
+  {
+   "row": "tape.hiss",
+   "id": "tape.hiss",
+   "order": "a row passed by a no-cost road, or a piece flagged by a measure",
+   "why": [
+    "cut again at no cost for a fault inside the loop (kit/addenda/013, section 3.4 (M64), and the manager's call M74): from the take `audio/sfx/source/tape.hiss.take1.wav` (sha256 23eec8cc098748b6, 10.000 s), whose 10 ms slices stand up to 34.9 dB over the median slice (2.90 to 2.93 s, 19.6 dB; 3.23 to 3.25 s, 12.0 dB; 3.26 to 3.27 s, 7.1 dB; 4.83 to 4.89 s, 24.6 dB; 4.95 to 5.06 s, 34.9 dB; 5.35 to 5.41 s, 17.6 dB), a sound that would come round every 10 s; kept is the stretch from 5.5 s on through the take's own join (10.000 s is 0 s) to 2.05 s, 6.55 s in all; its two new ends are joined by a crossfade of 0.25 s made inside the stretch (equal power; fade laws tried: equal power; kit/addenda/008, section 3.3), so the loop is 6.300 s long and holds nothing of the take from 2.05 to 5.5 s; the level across the crossfade is -51.1 dB, and stretches of the same length elsewhere in the loop run from -51.5 to -49.6 dB"
    ]
   },
   {
@@ -9032,19 +9021,6 @@
    ]
   },
   {
-   "row": "cigar.ash",
-   "id": "cigar.ash.1",
-   "ids": [
-    "cigar.ash.1",
-    "cigar.ash.3"
-   ],
-   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
-   "why": [
-    "cigar.ash.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball bouncing.\" (fails, b); 2: \"Water dripping.\" (fails, b); 3: \"Tongue clicking.\" (fails, b)",
-    "cigar.ash.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking metronome.\" (fails, b); 2: \"Two high-pitched metallic dings.\"; 3: \"A ticking metronome.\" (fails, b)"
-   ]
-  },
-  {
    "row": "cigar.cut",
    "id": "cigar.cut.1",
    "ids": [
@@ -9215,21 +9191,6 @@
    "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
    "why": [
     "lamp.swing: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Clock winding\" (fails, b); 2: \"Silverware clinking.\" (fails, b); 3: \"Winding a clock.\" (fails, b)"
-   ]
-  },
-  {
-   "row": "watch.button",
-   "id": "watch.button.1",
-   "ids": [
-    "watch.button.1",
-    "watch.button.2",
-    "watch.button.3"
-   ],
-   "order": "the blind descriptions only miss the thing in sounds_like (one line a row)",
-   "why": [
-    "watch.button.1: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Coins jingling\" (fails, b); 7: no description came back (not run); 8: no description came back (not run); 9: \"Bacon frying.\" (fails, b)",
-    "watch.button.2: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: no description came back (not run); 3: \"A click.\"; 4: \"Turning pages of a book.\" (fails, b)",
-    "watch.button.3: blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"A person speaking.\" (fails, b)"
    ]
   },
   {
@@ -17901,200 +17862,430 @@
    },
    {
     "id": "cigar.ash.1",
+    "cardLine": "Cut from a longer take (cigar.ash.piece1.note.wav, 0.11 to 0.44 s of 1.00 s), after one high-pass filter over the whole take (second order, 300 Hz, Q 0.707). kit/addenda/013, section 3.1 (M61).",
     "row": "cigar.ash",
     "kind": "perf",
     "group": "fire",
     "take": 1,
     "piece": 1,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "several sounds",
     "source": "audio/sfx/cuts/cigar.ash.piece1.wav",
-    "take_file": "cigar.ash.piece1.wav",
+    "take_file": "cigar.ash.piece1.note.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": 12.01,
     "cut": {
-     "start": 0,
-     "end": 0.45
+     "start": 0.11,
+     "end": 0.44
     },
     "sounding": {
      "start": 0,
-     "end": 0.42
+     "end": 0.33
     },
-    "seconds": 0.45,
+    "seconds": 0.33,
     "held": 1,
-    "loudDb": -21.8,
-    "brightHz": 2402,
+    "loudDb": -43.6,
+    "brightHz": 4992,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/cigar.ash.1.ogg",
-      "bytes": 8398,
-      "sha256": "0edca4777fb9418a",
-      "seconds": 0.45,
+      "bytes": 4518,
+      "sha256": "912f04ff50e4934e",
+      "seconds": 0.33,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -4.3,
+      "peakDb": -22,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 15840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.330 s on disk against 0.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.1 dB against -22.6 dB in the source (allowed 3 dB under); read in 6 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/cigar.ash.1.mp3",
-      "bytes": 12116,
-      "sha256": "0344c9e452555157",
-      "seconds": 0.45,
+      "bytes": 9236,
+      "sha256": "6e866051f3dbd51c",
+      "seconds": 0.33,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -4.3,
+      "peakDb": -22.6,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.4 dB against -4.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 15840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.330 s on disk against 0.330 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -23.0 dB against -22.6 dB in the source (allowed 3 dB under); read in 6 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
        ]
       }
      }
     },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ping pong ball bouncing.\" (fails, b); 2: \"Water dripping.\" (fails, b); 3: \"Tongue clicking.\" (fails, b)"
-    ]
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.1 (M61)",
+     "take": "audio/sfx/source/cigar.ash.piece1.note.wav",
+     "takeSha16": "b549c3942031707f",
+     "how": "one high-pass over the whole take (second order, 12 dB an octave, 300 Hz, Q 0.707), then a trim at head and tail only, then the fades; no cut inside the take",
+     "filter": "high-pass, order 2, 300 Hz, Q 0.707, over the whole take before the trim",
+     "start": 0.11,
+     "end": 0.44,
+     "fadeIn": 0.03,
+     "fadeOut": 0.08,
+     "marks": [
+      {
+       "name": "ash: energy under 500 Hz",
+       "pass": true,
+       "detail": "16% of the cut's energy lies under 500 Hz (under 25% asked)"
+      },
+      {
+       "name": "ash: no spike",
+       "pass": true,
+       "detail": "the loudest sample stands 14.9 dB over the cut's mean level (no more than 18 dB asked: a hiss is even, a knock is a spike)"
+      },
+      {
+       "name": "ash: length",
+       "pass": true,
+       "detail": "the cut is 0.330 s long (0.25 to 1 s asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.330 s (at least 0.05 s asked)"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -22.2 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -46.852,
+      "peakDb": -34.599,
+      "sliceSpreadDb": 3.312
+     },
+     "level": {
+      "k": -34.84
+     },
+     "shipped": {
+      "kDb": -35.663,
+      "peakDb": -22.588,
+      "peakAnyChannelDb": -22.216
+     },
+     "described": {
+      "words": "Bullet ricochet followed by an explosion.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:29 PM MT",
+      "sha16": "dfe73443ad6a6adb",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "I cannot hear any audio. Please provide or attach the recording so I can tell you what is heard.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "Bullet ricochet followed by an explosion.",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"Bullet ricochet followed by an explosion.\""
+     }
+    }
    },
    {
     "id": "cigar.ash.2",
+    "cardLine": "Cut from a longer take (cigar.ash.piece2.note.remake.wav, 0.23 to 0.61 s of 1.00 s), after one high-pass filter over the whole take (second order, 300 Hz, Q 0.707). kit/addenda/013, section 3.1 (M61).",
     "row": "cigar.ash",
     "kind": "perf",
     "group": "fire",
     "take": 1,
     "piece": 2,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "several sounds",
     "source": "audio/sfx/cuts/cigar.ash.piece2.wav",
-    "take_file": "cigar.ash.piece2.wav",
+    "take_file": "cigar.ash.piece2.note.remake.wav",
     "machineChecks": "passed",
-    "gainDb": -3.4,
+    "gainDb": 10.48,
     "cut": {
-     "start": 0,
-     "end": 0.2
+     "start": 0.23,
+     "end": 0.61
     },
     "sounding": {
      "start": 0,
-     "end": 0.17
+     "end": 0.38
     },
-    "seconds": 0.2,
+    "seconds": 0.38,
     "held": 1,
-    "loudDb": -18.4,
-    "brightHz": 557,
-    "listenFirst": [
-     "its length 0.17 s against the row's middle 0.40 s",
-     "its brightness 557 Hz against the row's middle 2402 Hz",
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Pulling adhesive tape.\" (fails, b); 2: \"A single bell ring.\" (fails, b); 3: no description came back (not run); 4: \"A computer mouse clicking.\" (fails, b)"
-    ],
+    "loudDb": -41.8,
+    "brightHz": 6323,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/cigar.ash.2.ogg",
-      "bytes": 4493,
-      "sha256": "1d75d1b91684f51b",
-      "seconds": 0.2,
+      "bytes": 5540,
+      "sha256": "b6d52c019038c108",
+      "seconds": 0.38,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -7.8,
+      "peakDb": -19,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.9 dB against -7.9 dB in the source (allowed 3 dB under); read in 4 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 18240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.380 s on disk against 0.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.4 dB against -19.6 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/cigar.ash.2.mp3",
-      "bytes": 6356,
-      "sha256": "adae5e8086982d05",
-      "seconds": 0.2,
+      "bytes": 10388,
+      "sha256": "c33930b6d2c4b636",
+      "seconds": 0.38,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -8.2,
+      "peakDb": -19.8,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 9600 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.200 s on disk against 0.200 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.3 dB against -7.9 dB in the source (allowed 3 dB under); read in 4 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 18240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.380 s on disk against 0.380 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.1 dB against -19.6 dB in the source (allowed 3 dB under); read in 7 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
        ]
       }
+     }
+    },
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.1 (M61)",
+     "take": "audio/sfx/source/cigar.ash.piece2.note.remake.wav",
+     "takeSha16": "5200eb3d74cc1b47",
+     "how": "one high-pass over the whole take (second order, 12 dB an octave, 300 Hz, Q 0.707), then a trim at head and tail only, then the fades; no cut inside the take",
+     "filter": "high-pass, order 2, 300 Hz, Q 0.707, over the whole take before the trim",
+     "start": 0.23,
+     "end": 0.61,
+     "fadeIn": 0.03,
+     "fadeOut": 0.08,
+     "marks": [
+      {
+       "name": "ash: energy under 500 Hz",
+       "pass": true,
+       "detail": "14% of the cut's energy lies under 500 Hz (under 25% asked)"
+      },
+      {
+       "name": "ash: no spike",
+       "pass": true,
+       "detail": "the loudest sample stands 17.9 dB over the cut's mean level (no more than 18 dB asked: a hiss is even, a knock is a spike)"
+      },
+      {
+       "name": "ash: length",
+       "pass": true,
+       "detail": "the cut is 0.380 s long (0.25 to 1 s asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.380 s (at least 0.05 s asked)"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -19.3 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -45.319,
+      "peakDb": -30.101,
+      "sliceSpreadDb": 3.742
+     },
+     "level": {
+      "k": -34.84
+     },
+     "shipped": {
+      "kDb": -35.532,
+      "peakDb": -19.622,
+      "peakAnyChannelDb": -19.251
+     },
+     "described": {
+      "words": "A ping pong ball bouncing",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:29 PM MT",
+      "sha16": "ee88b4feffe7c2e8",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "No audio was provided.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "A ping pong ball bouncing",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A ping pong ball bouncing\""
      }
     }
    },
    {
     "id": "cigar.ash.3",
+    "cardLine": "Cut from a longer take (cigar.ash.piece3.note.wav, 0.63 to 0.91 s of 1.00 s), after one high-pass filter over the whole take (second order, 300 Hz, Q 0.707). kit/addenda/013, section 3.1 (M61).",
     "row": "cigar.ash",
     "kind": "perf",
     "group": "fire",
     "take": 1,
     "piece": 3,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "several sounds",
     "source": "audio/sfx/cuts/cigar.ash.piece3.wav",
-    "take_file": "cigar.ash.piece3.wav",
+    "take_file": "cigar.ash.piece3.note.wav",
     "machineChecks": "passed",
-    "gainDb": 0.6,
+    "gainDb": 14.27,
     "cut": {
-     "start": 0,
-     "end": 0.43
+     "start": 0.63,
+     "end": 0.91
     },
     "sounding": {
      "start": 0,
-     "end": 0.4
+     "end": 0.28
     },
-    "seconds": 0.43,
+    "seconds": 0.28,
     "held": 1,
-    "loudDb": -22.5,
-    "brightHz": 3191,
+    "loudDb": -49.1,
+    "brightHz": 8002,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/cigar.ash.3.ogg",
-      "bytes": 7444,
-      "sha256": "a3c5fd6d74816e2e",
-      "seconds": 0.43,
+      "bytes": 4687,
+      "sha256": "8a05f29226eb9bc0",
+      "seconds": 0.28,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -4,
+      "peakDb": -24.2,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 20640 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.430 s on disk against 0.430 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 13440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.280 s on disk against 0.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -24.6 dB against -25.0 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/cigar.ash.3.mp3",
-      "bytes": 11540,
-      "sha256": "3241c892f7d5d65d",
-      "seconds": 0.43,
+      "bytes": 8084,
+      "sha256": "02a7b24874467e36",
+      "seconds": 0.28,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -4.2,
+      "peakDb": -24.7,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 20640 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.430 s on disk against 0.430 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 8 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 13440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.280 s on disk against 0.280 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -25.6 dB against -25.0 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
        ]
       }
      }
     },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"A ticking metronome.\" (fails, b); 2: \"Two high-pitched metallic dings.\"; 3: \"A ticking metronome.\" (fails, b)"
-    ]
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.1 (M61)",
+     "take": "audio/sfx/source/cigar.ash.piece3.note.wav",
+     "takeSha16": "b2f09a6f1ee854b3",
+     "how": "one high-pass over the whole take (second order, 12 dB an octave, 300 Hz, Q 0.707), then a trim at head and tail only, then the fades; no cut inside the take",
+     "filter": "high-pass, order 2, 300 Hz, Q 0.707, over the whole take before the trim",
+     "start": 0.63,
+     "end": 0.91,
+     "fadeIn": 0.03,
+     "fadeOut": 0.08,
+     "marks": [
+      {
+       "name": "ash: energy under 500 Hz",
+       "pass": true,
+       "detail": "1% of the cut's energy lies under 500 Hz (under 25% asked)"
+      },
+      {
+       "name": "ash: no spike",
+       "pass": true,
+       "detail": "the loudest sample stands 14.8 dB over the cut's mean level (no more than 18 dB asked: a hiss is even, a knock is a spike)"
+      },
+      {
+       "name": "ash: length",
+       "pass": true,
+       "detail": "the cut is 0.280 s long (0.25 to 1 s asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.280 s (at least 0.05 s asked)"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -24.0 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -49.108,
+      "peakDb": -37.448,
+      "sliceSpreadDb": 4.518
+     },
+     "level": {
+      "k": -34.84
+     },
+     "shipped": {
+      "kDb": -36.133,
+      "peakDb": -24.984,
+      "peakAnyChannelDb": -23.994
+     },
+     "described": {
+      "words": "Someone shushing.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:00 PM MT",
+      "sha16": "c25116d7984b6475",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "Someone shushing.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"Someone shushing.\""
+     }
+    }
    },
    {
     "id": "cigar.cut.1",
@@ -19459,67 +19650,136 @@
    },
    {
     "id": "peanut.ashtray.1",
+    "cardLine": "Cut from a longer take (peanut.ashtray.piece1.note.remake.wav, 0.02 to 0.29 s of 1.00 s). kit/addenda/013, section 3.3 (M63).",
     "row": "peanut.ashtray",
     "kind": "perf",
     "group": "small",
     "take": 1,
     "piece": 1,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "one sound",
     "source": "audio/sfx/cuts/peanut.ashtray.piece1.wav",
-    "take_file": "peanut.ashtray.piece1.wav",
+    "take_file": "peanut.ashtray.piece1.note.remake.wav",
     "machineChecks": "passed",
-    "gainDb": -1.4,
+    "gainDb": -3.43,
     "cut": {
-     "start": 0,
-     "end": 0.67
+     "start": 0.02,
+     "end": 0.29
     },
     "sounding": {
      "start": 0,
-     "end": 0.64
+     "end": 0.16
     },
-    "seconds": 0.67,
+    "seconds": 0.27,
     "held": 1,
-    "loudDb": -16.9,
-    "brightHz": 1993,
-    "listenFirst": [
-     "its length 0.64 s against the row's middle 0.23 s",
-     "blind description (STATED by a tool, not a hearing): two of three fail, one of them names something in must_not; a description fails no take (kit/addenda/009, section 6): 1: \"A person typing on a keyboard.\" (fails, b); 2: \"A zipper being zipped.\" (fails, b); 3: \"A coin dropping.\" (fails, a)"
-    ],
+    "loudDb": -14.7,
+    "brightHz": 1826,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/peanut.ashtray.1.ogg",
-      "bytes": 14798,
-      "sha256": "f8d48924d3a69741",
-      "seconds": 0.67,
+      "bytes": 6652,
+      "sha256": "21130188db2d9778",
+      "seconds": 0.27,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -2.2,
+      "peakDb": -4.3,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.0 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.0 dB against -6.1 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/peanut.ashtray.1.mp3",
-      "bytes": 17300,
-      "sha256": "543c2030693da989",
-      "seconds": 0.67,
+      "bytes": 8084,
+      "sha256": "c14f8eb3bc6fd3d7",
+      "seconds": 0.27,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -2.7,
+      "peakDb": -3.9,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 32160 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.670 s on disk against 0.670 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -3.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+        "PASS: the shipped file decodes: 12960 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.270 s on disk against 0.270 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.9 dB against -6.1 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
        ]
       }
+     }
+    },
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.3 (M63)",
+     "take": "audio/sfx/source/peanut.ashtray.piece1.note.remake.wav",
+     "takeSha16": "0f7b511a542f54d2",
+     "how": "the first hit alone, from 0.02 to 0.29 s of the take, the last 0.03 s faded out; the second sound is left out; no filter",
+     "filter": null,
+     "start": 0.02,
+     "end": 0.29,
+     "fadeIn": 0.005,
+     "fadeOut": 0.03,
+     "marks": [
+      {
+       "name": "peanut: one hit only",
+       "pass": true,
+       "detail": "1 sound parted by a silence of 0.1 s or more (one asked): 0.01 to 0.12 s (0.11 s); counted in slices of 10 ms within 25 dB of the loudest slice"
+      },
+      {
+       "name": "peanut: length",
+       "pass": true,
+       "detail": "the cut is 0.270 s long (0.1 to 0.5 s asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.160 s (at least 0.05 s asked)"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -4.4 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -20.909,
+      "peakDb": -2.635,
+      "sliceSpreadDb": 19.087
+     },
+     "level": {
+      "kOfPiece": 2
+     },
+     "kOfPieceDb": -24.34,
+     "shipped": {
+      "kDb": -24.339,
+      "peakDb": -6.065,
+      "peakAnyChannelDb": -4.417
+     },
+     "described": {
+      "words": "A person speaking.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:00 PM MT",
+      "sha16": "7ff19600dea09704",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "A person speaking.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A person speaking.\""
      }
     }
    },
@@ -20478,198 +20738,425 @@
    },
    {
     "id": "watch.button.1",
+    "cardLine": "Cut from a longer take (watch.button.piece1.note.wav, 0.361 to 0.446 s of 0.48 s). kit/addenda/013, section 3.2 (M62).",
     "row": "watch.button",
     "kind": "perf",
     "group": "small",
     "take": 1,
     "piece": 1,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "one sound",
     "source": "audio/sfx/cuts/watch.button.piece1.wav",
-    "take_file": "watch.button.piece1.wav",
+    "take_file": "watch.button.piece1.note.wav",
     "machineChecks": "passed",
-    "gainDb": 1,
+    "gainDb": -13.28,
     "cut": {
-     "start": 0,
-     "end": 0.25
+     "start": 0.361,
+     "end": 0.446
     },
     "sounding": {
      "start": 0,
-     "end": 0.22
+     "end": 0.06
     },
-    "seconds": 0.25,
+    "seconds": 0.085,
     "held": 1,
-    "loudDb": -25.6,
-    "brightHz": 5049,
+    "loudDb": -27.9,
+    "brightHz": 8058,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.1.ogg",
-      "bytes": 6344,
-      "sha256": "6d66fcba6adf7eb1",
-      "seconds": 0.25,
+      "bytes": 2979,
+      "sha256": "64ff938ebe254a31",
+      "seconds": 0.085,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.3,
+      "peakDb": -19.9,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.5 dB against -6.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 4080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.085 s on disk against 0.085 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.6 dB against -20.8 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.1.mp3",
-      "bytes": 7508,
-      "sha256": "69db73f917729880",
-      "seconds": 0.25,
+      "bytes": 3476,
+      "sha256": "414e9c91eab84c61",
+      "seconds": 0.085,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.4,
+      "peakDb": -20.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -7.1 dB against -6.6 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+        "PASS: the shipped file decodes: 4080 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.085 s on disk against 0.085 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -21.2 dB against -20.8 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
        ]
       }
      }
     },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: no description came back (not run); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"Coins jingling\" (fails, b); 7: no description came back (not run); 8: no description came back (not run); 9: \"Bacon frying.\" (fails, b)"
-    ]
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.2 (M62)",
+     "take": "audio/sfx/source/watch.button.piece1.note.wav",
+     "takeSha16": "c51d899bb72708f4",
+     "how": "the tick alone, with 10 ms before it and 30 ms after it and the piece's own fades; no filter",
+     "filter": null,
+     "start": 0.361,
+     "end": 0.446,
+     "fadeIn": 0.005,
+     "fadeOut": 0.02,
+     "marks": [
+      {
+       "name": "watch: a tick, not a click",
+       "pass": true,
+       "detail": "7 ms of the cut lie within 20 dB of its peak, in slices of 1 ms by each slice's loudest sample (no more than 25 ms asked)"
+      },
+      {
+       "name": "watch: length",
+       "pass": true,
+       "detail": "the cut is 0.085 s long (no longer than 0.2 s asked)"
+      },
+      {
+       "name": "watch: energy under 500 Hz",
+       "pass": true,
+       "detail": "1% of the cut's energy lies under 500 Hz (under 10% asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.060 s (at least 0.02 s asked: the kit's 0.05 s reads 0.02 s for this row, kit/addenda/013, section 3.2 (M62))"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -20.0 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -26.887,
+      "peakDb": -7.518,
+      "sliceSpreadDb": 16.27
+     },
+     "level": {
+      "peak": -20
+     },
+     "shipped": {
+      "kDb": -40.167,
+      "peakDb": -20.798,
+      "peakAnyChannelDb": -19.997
+     },
+     "described": {
+      "words": "A person speaking.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:00 PM MT",
+      "sha16": "7a3349fe99754778",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "A person speaking.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"A person speaking.\""
+     }
+    }
    },
    {
     "id": "watch.button.2",
+    "cardLine": "Cut from a longer take (watch.button.piece1.note.remake.wav, 0.21 to 0.278 s of 0.48 s). kit/addenda/013, section 3.2 (M62).",
     "row": "watch.button",
     "kind": "perf",
     "group": "small",
     "take": 1,
     "piece": 2,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "one sound",
     "source": "audio/sfx/cuts/watch.button.piece2.wav",
-    "take_file": "watch.button.piece2.wav",
+    "take_file": "watch.button.piece1.note.remake.wav",
     "machineChecks": "passed",
-    "gainDb": 0,
+    "gainDb": -16.87,
     "cut": {
-     "start": 0.01,
-     "end": 0.2
+     "start": 0.21,
+     "end": 0.278
     },
     "sounding": {
-     "start": 0.01,
-     "end": 0.16
+     "start": 0,
+     "end": 0.06
     },
-    "seconds": 0.19,
+    "seconds": 0.068,
     "held": 1,
-    "loudDb": -24.6,
-    "brightHz": 7260,
+    "loudDb": -25.6,
+    "brightHz": 7947,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.2.ogg",
-      "bytes": 4717,
-      "sha256": "c33210639b378355",
-      "seconds": 0.19,
+      "bytes": 2521,
+      "sha256": "ad23a9068d91f902",
+      "seconds": 0.068,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -6.4,
+      "peakDb": -20.1,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.0 dB against -10.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+        "PASS: the shipped file decodes: 3264 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.068 s on disk against 0.068 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.2 dB against -22.1 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.2.mp3",
-      "bytes": 5780,
-      "sha256": "f7cd2fdb6b85bfea",
-      "seconds": 0.19,
+      "bytes": 2900,
+      "sha256": "d5bd4aef09e1a17a",
+      "seconds": 0.068,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -7.2,
+      "peakDb": -20.2,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 9120 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.190 s on disk against 0.190 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.4 dB against -10.2 dB in the source (allowed 3 dB under); read in 3 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 3264 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.068 s on disk against 0.068 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -22.2 dB against -22.1 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
        ]
       }
      }
     },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Zipping a zipper.\" (fails, b); 2: no description came back (not run); 3: \"A click.\"; 4: \"Turning pages of a book.\" (fails, b)"
-    ]
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.2 (M62)",
+     "take": "audio/sfx/source/watch.button.piece1.note.remake.wav",
+     "takeSha16": "a04ed87cf82d8b4c",
+     "how": "the tick alone, with 10 ms before it and 30 ms after it and the piece's own fades; no filter",
+     "filter": null,
+     "start": 0.21,
+     "end": 0.278,
+     "fadeIn": 0.005,
+     "fadeOut": 0.02,
+     "marks": [
+      {
+       "name": "watch: a tick, not a click",
+       "pass": true,
+       "detail": "8 ms of the cut lie within 20 dB of its peak, in slices of 1 ms by each slice's loudest sample (no more than 25 ms asked)"
+      },
+      {
+       "name": "watch: length",
+       "pass": true,
+       "detail": "the cut is 0.068 s long (no longer than 0.2 s asked)"
+      },
+      {
+       "name": "watch: energy under 500 Hz",
+       "pass": true,
+       "detail": "1% of the cut's energy lies under 500 Hz (under 10% asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.060 s (at least 0.02 s asked: the kit's 0.05 s reads 0.02 s for this row, kit/addenda/013, section 3.2 (M62))"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -20.0 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -23.655,
+      "peakDb": -5.245,
+      "sliceSpreadDb": 11.743
+     },
+     "level": {
+      "peak": -20
+     },
+     "shipped": {
+      "kDb": -40.53,
+      "peakDb": -22.114,
+      "peakAnyChannelDb": -19.997
+     },
+     "described": {
+      "words": "Silence.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:29 PM MT",
+      "sha16": "655efea3d8286d58",
+      "describesASound": false,
+      "describesNoSound": true,
+      "asks": 2,
+      "answers": [
+       {
+        "words": "No audio was provided.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": false
+       },
+       {
+        "words": "Silence.",
+        "when": "Dec 2, 2026, 3:29 PM MT",
+        "describesASound": false
+       }
+      ],
+      "mayBeAskedAgain": true,
+      "cardLine": "The listening tool gave no description of this piece."
+     }
+    }
    },
    {
     "id": "watch.button.3",
+    "cardLine": "Cut from a longer take (watch.button.piece1.note.wav, 0.146 to 0.197 s of 0.48 s). kit/addenda/013, section 3.2 (M62).",
     "row": "watch.button",
     "kind": "perf",
     "group": "small",
     "take": 1,
     "piece": 3,
-    "road": "one event a call (B19)",
+    "road": "a cut by the manager's word (kit/addenda/013)",
     "eventKind": "one sound",
     "source": "audio/sfx/cuts/watch.button.piece3.wav",
-    "take_file": "watch.button.piece3.wav",
+    "take_file": "watch.button.piece1.note.wav",
     "machineChecks": "passed",
-    "gainDb": -1.3,
+    "gainDb": -1.37,
     "cut": {
-     "start": 0,
-     "end": 0.25
+     "start": 0.146,
+     "end": 0.197
     },
     "sounding": {
      "start": 0,
-     "end": 0.22
+     "end": 0.04
     },
-    "seconds": 0.25,
+    "seconds": 0.051,
     "held": 1,
-    "loudDb": -23.3,
-    "brightHz": 5433,
+    "loudDb": -36.8,
+    "brightHz": 8866,
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/watch.button.3.ogg",
-      "bytes": 5934,
-      "sha256": "881a47d3749c9079",
-      "seconds": 0.25,
+      "bytes": 1966,
+      "sha256": "dfaba94a9fdf52cd",
+      "seconds": 0.051,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.8,
+      "peakDb": -19.7,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.1 dB against -8.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+        "PASS: the shipped file decodes: 2448 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.051 s on disk against 0.051 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -19.8 dB against -20.1 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/watch.button.3.mp3",
-      "bytes": 7508,
-      "sha256": "6942fab9ab98cc45",
-      "seconds": 0.25,
+      "bytes": 2900,
+      "sha256": "f8fa72c9188744d9",
+      "seconds": 0.051,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -5.7,
+      "peakDb": -19.8,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 12000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 0.250 s on disk against 0.250 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.0 dB against -8.3 dB in the source (allowed 3 dB under); read in 5 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 2448 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.051 s on disk against 0.051 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -20.1 dB against -20.1 dB in the source (allowed 3 dB under); read in 1 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
        ]
       }
      }
     },
-    "listenFirst": [
-     "blind description (STATED by a tool, not a hearing): two of three fail, they only miss the thing in sounds_like; a description fails no take (kit/addenda/009, section 6): 1: \"Rolling dice.\" (fails, b); 2: no description came back (not run); 3: no description came back (not run); 4: no description came back (not run); 5: no description came back (not run); 6: \"A person speaking.\" (fails, b)"
-    ]
+    "wordCut": {
+     "by": "kit/addenda/013, section 3.2 (M62)",
+     "take": "audio/sfx/source/watch.button.piece1.note.wav",
+     "takeSha16": "c51d899bb72708f4",
+     "how": "the tick alone, with 10 ms before it and 30 ms after it and the piece's own fades; no filter",
+     "filter": null,
+     "start": 0.146,
+     "end": 0.197,
+     "fadeIn": 0.005,
+     "fadeOut": 0.02,
+     "marks": [
+      {
+       "name": "watch: a tick, not a click",
+       "pass": true,
+       "detail": "11 ms of the cut lie within 20 dB of its peak, in slices of 1 ms by each slice's loudest sample (no more than 25 ms asked)"
+      },
+      {
+       "name": "watch: length",
+       "pass": true,
+       "detail": "the cut is 0.051 s long (no longer than 0.2 s asked)"
+      },
+      {
+       "name": "watch: energy under 500 Hz",
+       "pass": true,
+       "detail": "1% of the cut's energy lies under 500 Hz (under 10% asked)"
+      }
+     ],
+     "kit": [
+      {
+       "name": "a piece, not a blip",
+       "pass": true,
+       "detail": "the longest stretch over the silence line (40 dB under the cut's own peak, slices of 0.01 s) is 0.040 s (at least 0.02 s asked: the kit's 0.05 s reads 0.02 s for this row, kit/addenda/013, section 3.2 (M62))"
+      },
+      {
+       "name": "no clipping",
+       "pass": true,
+       "detail": "0 runs of 3 or more samples at full scale"
+      },
+      {
+       "name": "not silent",
+       "pass": true,
+       "detail": "the loudest sample is -20.0 dB (silent is under -45 dB)"
+      }
+     ],
+     "beforeFades": {
+      "kDb": -33.56,
+      "peakDb": -18.705,
+      "sliceSpreadDb": 10.315
+     },
+     "level": {
+      "peak": -20
+     },
+     "shipped": {
+      "kDb": -34.945,
+      "peakDb": -20.075,
+      "peakAnyChannelDb": -19.997
+     },
+     "described": {
+      "words": "An engine is idling.",
+      "tool": "evaluate_audio",
+      "when": "Dec 2, 2026, 3:00 PM MT",
+      "sha16": "803c63bd0a43ed11",
+      "describesASound": true,
+      "describesNoSound": false,
+      "asks": 1,
+      "answers": [
+       {
+        "words": "An engine is idling.",
+        "when": "Dec 2, 2026, 3:00 PM MT",
+        "describesASound": true
+       }
+      ],
+      "mayBeAskedAgain": false,
+      "cardLine": "A tool said, and no one has heard it: \"An engine is idling.\""
+     }
+    }
    },
    {
     "id": "chair.creak.1",
@@ -26975,32 +27462,32 @@
     "take_file": "tape.hiss.take1.wav",
     "sounding": {
      "start": 0,
-     "end": 10
+     "end": 6.3
     },
-    "seconds": 10,
+    "seconds": 6.3,
     "loop": {
-     "seconds": 10,
+     "seconds": 6.3,
      "source": {
       "pass": true,
       "lines": [
-       "PASS: the loop's join: the step from the last sample to the first is 0.00050; the largest step between neighbours within 0.05 s of the join is 0.00404 (allowed 1 times that)",
-       "PASS: the loop's two ends: the first second is -49.8 dB and the last -50.1 dB (0.37 dB apart; allowed 1 dB)"
+       "PASS: the loop's join: the step from the last sample to the first is 0.00058; the largest step between neighbours within 0.05 s of the join is 0.00365 (allowed 1 times that)",
+       "PASS: the loop's two ends: the first second is -51.0 dB and the last -50.1 dB (0.93 dB apart; allowed 1 dB)"
       ]
      },
      "sets": {
       "opus": {
        "wrapped": true,
        "start": 0.5,
-       "end": 10.5,
+       "end": 6.8,
        "proven": true,
        "tried": [
         {
          "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
          "pass": true,
-         "decodedSamples": 528000,
+         "decodedSamples": 350400,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00046; the largest step between neighbours within 0.05 s of the join is 0.00448 (allowed 1 times that)",
-          "PASS: the loop's two ends: the first second is -49.7 dB and the last -50.1 dB (0.38 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00135; the largest step between neighbours within 0.05 s of the join is 0.00358 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -51.0 dB and the last -50.0 dB (0.93 dB apart; allowed 1 dB)"
          ]
         }
        ]
@@ -27008,81 +27495,213 @@
       "mp3": {
        "wrapped": true,
        "start": 0.5,
-       "end": 10.5,
+       "end": 6.8,
        "proven": true,
        "tried": [
         {
          "how": "wrapped (the loop's last 0.5 s in front, its first 0.5 s behind; the check is run on the stretch between)",
          "pass": true,
-         "decodedSamples": 528000,
+         "decodedSamples": 350400,
          "lines": [
-          "PASS: the loop's join: the step from the last sample to the first is 0.00039; the largest step between neighbours within 0.05 s of the join is 0.00400 (allowed 1 times that)",
-          "PASS: the loop's two ends: the first second is -50.0 dB and the last -50.4 dB (0.37 dB apart; allowed 1 dB)"
+          "PASS: the loop's join: the step from the last sample to the first is 0.00061; the largest step between neighbours within 0.05 s of the join is 0.00349 (allowed 1 times that)",
+          "PASS: the loop's two ends: the first second is -51.3 dB and the last -50.3 dB (0.95 dB apart; allowed 1 dB)"
          ]
         }
        ]
       }
      }
     },
+    "wordLoop": {
+     "by": "kit/addenda/013, section 3.4 (M64), and the manager's call M74",
+     "why": "the manager's call M74 (Dec 2, 2026, 3:19 PM MT): the stretch M64 names, 5.45 to 2.85 s, gives a loop whose two ends are 1.40 dB apart (1 dB allowed); of the stretches inside it that pass every check, the longest (5.55 to 2.15 s) passes only with equal gain, so by his call the next longest is taken for this row, with equal power",
+     "take": "audio/sfx/source/tape.hiss.take1.wav",
+     "takeSha16": "23eec8cc098748b6",
+     "takeSeconds": 10,
+     "from": 5.5,
+     "to": 2.05,
+     "stretchSeconds": 6.55,
+     "fadeSeconds": 0.25,
+     "law": "equal power",
+     "lawsTried": [
+      "equal power"
+     ],
+     "seconds": 6.3,
+     "crossfade": {
+      "db": -51.1,
+      "lo": -51.5,
+      "hi": -49.6,
+      "pass": true
+     },
+     "marks": [
+      {
+       "name": "an even loop: no slice stands out",
+       "pass": true,
+       "detail": "the loudest 0.01 s slice stands 3.8 dB over the median slice (-50.5 dB); no more than 6 dB asked"
+      },
+      {
+       "name": "an even loop: no window stands out",
+       "pass": true,
+       "detail": "the 0.1 s windows lie between 0.87 dB over and 2.22 dB under their median (-50.2 dB); no more than 2 dB over asked"
+      },
+      {
+       "name": "an even loop: its seconds are alike",
+       "pass": true,
+       "detail": "the 6 windows of 1 s spread by 1.37 dB; within 2.5 dB asked"
+      }
+     ],
+     "wholeTake": {
+      "sliceMaxOverDb": 34.9,
+      "sliceMedianDb": -50.4,
+      "over": [
+       {
+        "start": 2.9,
+        "end": 2.93,
+        "overDb": 19.6
+       },
+       {
+        "start": 3.23,
+        "end": 3.25,
+        "overDb": 12
+       },
+       {
+        "start": 3.26,
+        "end": 3.27,
+        "overDb": 7.1
+       },
+       {
+        "start": 4.83,
+        "end": 4.89,
+        "overDb": 24.6
+       },
+       {
+        "start": 4.95,
+        "end": 5.06,
+        "overDb": 34.9
+       },
+       {
+        "start": 5.35,
+        "end": 5.41,
+        "overDb": 17.6
+       }
+      ]
+     },
+     "sets": {
+      "opus": {
+       "pass": true,
+       "crossfade": {
+        "db": -51.1,
+        "lo": -51.5,
+        "hi": -49.5,
+        "pass": true
+       },
+       "marks": [
+        {
+         "name": "an even loop: no slice stands out",
+         "pass": true,
+         "detail": "the loudest 0.01 s slice stands 3.7 dB over the median slice (-50.4 dB); no more than 6 dB asked"
+        },
+        {
+         "name": "an even loop: no window stands out",
+         "pass": true,
+         "detail": "the 0.1 s windows lie between 0.86 dB over and 2.19 dB under their median (-50.1 dB); no more than 2 dB over asked"
+        },
+        {
+         "name": "an even loop: its seconds are alike",
+         "pass": true,
+         "detail": "the 6 windows of 1 s spread by 1.41 dB; within 2.5 dB asked"
+        }
+       ]
+      },
+      "mp3": {
+       "pass": true,
+       "crossfade": {
+        "db": -51.4,
+        "lo": -51.8,
+        "hi": -49.8,
+        "pass": true
+       },
+       "marks": [
+        {
+         "name": "an even loop: no slice stands out",
+         "pass": true,
+         "detail": "the loudest 0.01 s slice stands 3.8 dB over the median slice (-50.7 dB); no more than 6 dB asked"
+        },
+        {
+         "name": "an even loop: no window stands out",
+         "pass": true,
+         "detail": "the 0.1 s windows lie between 0.86 dB over and 2.23 dB under their median (-50.4 dB); no more than 2 dB over asked"
+        },
+        {
+         "name": "an even loop: its seconds are alike",
+         "pass": true,
+         "detail": "the 6 windows of 1 s spread by 1.38 dB; within 2.5 dB asked"
+        }
+       ]
+      }
+     }
+    },
+    "listenFirst": [
+     "cut again at no cost for a fault inside the loop (kit/addenda/013, section 3.4 (M64), and the manager's call M74): from the take `audio/sfx/source/tape.hiss.take1.wav` (sha256 23eec8cc098748b6, 10.000 s), whose 10 ms slices stand up to 34.9 dB over the median slice (2.90 to 2.93 s, 19.6 dB; 3.23 to 3.25 s, 12.0 dB; 3.26 to 3.27 s, 7.1 dB; 4.83 to 4.89 s, 24.6 dB; 4.95 to 5.06 s, 34.9 dB; 5.35 to 5.41 s, 17.6 dB), a sound that would come round every 10 s; kept is the stretch from 5.5 s on through the take's own join (10.000 s is 0 s) to 2.05 s, 6.55 s in all; its two new ends are joined by a crossfade of 0.25 s made inside the stretch (equal power; fade laws tried: equal power; kit/addenda/008, section 3.3), so the loop is 6.300 s long and holds nothing of the take from 2.05 to 5.5 s; the level across the crossfade is -51.1 dB, and stretches of the same length elsewhere in the loop run from -51.5 to -49.6 dB"
+    ],
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/tape.hiss.ogg",
-      "bytes": 154904,
-      "sha256": "dc6258f055a1b6d2",
-      "seconds": 11,
+      "bytes": 107356,
+      "sha256": "bf617b91c1016b11",
+      "seconds": 7.3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.6,
+      "peakDb": -34.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+        "PASS: the shipped file decodes: 350400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.300 s on disk against 7.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -35.0 dB against -34.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       },
-      "lufsAfterBand": -37.71,
+      "lufsAfterBand": -49.89,
       "bandHz": [
        90,
        9000
       ],
-      "lufsBeforeBand": -37.64,
-      "bandChangesDb": -0.07
+      "lufsBeforeBand": -50.21,
+      "bandChangesDb": 0.33
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/tape.hiss.mp3",
-      "bytes": 265556,
-      "sha256": "8310eb2cc9ff6a54",
-      "seconds": 11,
+      "bytes": 176852,
+      "sha256": "c2d8ff1bc87f7a05",
+      "seconds": 7.3,
       "channels": 2,
       "rate": 48000,
-      "peakDb": -0.7,
+      "peakDb": -34.4,
       "readBack": {
        "pass": true,
        "lines": [
-        "PASS: the shipped file decodes: 528000 samples at 48000 Hz",
-        "PASS: the shipped file's length: 11.000 s on disk against 11.000 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file decodes: 350400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 7.300 s on disk against 7.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -35.0 dB against -34.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       },
-      "lufsAfterBand": -37.21,
+      "lufsAfterBand": -50.19,
       "bandHz": [
        90,
        9000
       ],
-      "lufsBeforeBand": -37.23,
-      "bandChangesDb": 0.01
+      "lufsBeforeBand": -50.54,
+      "bandChangesDb": 0.35
      }
     },
     "sourceAfterBand": {
      "file": "audio/sfx/cuts/tape.hiss.piece1.wav",
-     "lufsAfterBand": -35.49,
+     "lufsAfterBand": -49.87,
      "bandHz": [
       90,
       9000
      ],
-     "lufsBeforeBand": -35.04,
-     "bandChangesDb": -0.45
+     "lufsBeforeBand": -50.21,
+     "bandChangesDb": 0.34
     }
    },
    {

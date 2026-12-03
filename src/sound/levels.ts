@@ -178,5 +178,16 @@ export const trimDbOf = (id: string, mix: { trimDb?: Readonly<Record<string, num
   return typeof db === "number" && Number.isFinite(db) ? db : 0;
 };
 
+/**
+ * A PEANUT ON A HEAD WITH HAIR (the manager's call M60): how far under the level of the row
+ * `peanut.leather` it plays, in decibels, as a number of 0 or more. Config `mix.peanutOnHairDb`
+ * holds it as the level itself (-6, a starting number). A key that is missing, is no number or is
+ * over 0 gives 0: the row is never lifted.
+ */
+export const peanutOnHairUnderDb = (mix: { peanutOnHairDb?: number } | undefined): number => {
+  const db = mix?.peanutOnHairDb;
+  return typeof db === "number" && Number.isFinite(db) && db < 0 ? -db : 0;
+};
+
 /** The trim as a straight gain, to six places as every gain of the log is. 1 for an id that has none. */
 export const trimGainOf = (id: string, mix: { trimDb?: Readonly<Record<string, number>> } | undefined): number => Math.round(gainOfDb(trimDbOf(id, mix)) * 1e6) / 1e6;

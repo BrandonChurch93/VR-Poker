@@ -35,6 +35,15 @@ export const ROADS = [
   { file: "src/sound/system.ts", from: "const BEDS:", to: "\n];", why: "a row of BEDS; stepBeds starts it by `startBed`" },
 ];
 
+/**
+ * WAITING FOR A CALLER. A file of `src/sound` whose one function writes a row for a unit that is not
+ * built yet. While no other file of `src/` calls the function, its writer calls play nothing today,
+ * and the tool does not count them: the rows stay planned, and the file's lines are listed under
+ * "named". The day a file calls it, they count as plays like any other (and a row still in the plan
+ * is then a fault, as for every row played today). `name` is the function; the whole file waits with it.
+ */
+export const WAITING = [{ file: "src/sound/peanut.ts", name: "peanutOnHead", why: "the manager's call M60: the unit that sees a peanut land on a head calls it (phases 3 and 4)" }];
+
 const walk = (dir, out = []) => {
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
@@ -95,7 +104,13 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
     if (list && !list.some((p) => p.file === at.file && p.line === at.line)) list.push(at);
   };
   const unread = [];
+  const waiting = [];
   for (const [path, text] of code) {
+    const waits = WAITING.filter((w) => w.file === path && !code.some(([p, t]) => p !== path && new RegExp(`(?<![\\w$.])${escape(w.name)}\\(`).test(t)));
+    if (waits.length) {
+      waiting.push(...waits);
+      continue;
+    }
     const mine = names.filter((n) => sees(path, text, n));
     for (const m of text.matchAll(new RegExp(`(?<![\\w$.])(${WRITERS.join("|")})\\(`, "g"))) {
       const open = m.index + m[0].length - 1;
@@ -135,7 +150,7 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
   // The plan's faults: what is wrong in an entry, and (the lead's ruling B234) every entry that is not RULED.
   const faults = plan ? [...planFaults(out, plan, stated), ...notRuled(plan.entries)] : [];
   // `unknown`: the rows nothing plays today. `ruled`: those of them with a unit and a phase the lead ruled. `open`: those that still say UNKNOWN.
-  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, files: files.length, planned: !!plan, faults };
+  return { rows: out, played: out.filter((r) => r.plays.length).map((r) => r.id), unknown: out.filter((r) => !r.plays.length).map((r) => r.id), ruled: out.filter((r) => !r.plays.length && r.will !== "UNKNOWN").map((r) => r.id), open: out.filter((r) => r.will === "UNKNOWN").map((r) => r.id), unread, missingRoads, waiting, files: files.length, planned: !!plan, faults };
 };
 
 /**
@@ -449,6 +464,9 @@ export const playedText = (t) => {
   o.push("## Calls of a writer the tool read no id of the list from", "", "Each is a call whose id is not a string or a name the tool can follow (a variable, a row of another list). They are listed so that a sound played by such a call is not taken as unplayed without a look.", "");
   for (const u of t.unread) o.push(`- ${u.file}:${u.line} \`${cell(u.text).replace(/`/g, "'")}\``);
   if (!t.unread.length) o.push("none");
+  o.push("", "## Functions that write a row and wait for a caller", "", "No file of `src/` calls these yet, so their rows are not played today and stay planned.", "");
+  for (const w of t.waiting ?? []) o.push(`- ${w.file}, \`${w.name}\`: ${cell(w.why)}`);
+  if (!(t.waiting ?? []).length) o.push("none");
   return o.join("\n") + "\n";
 };
 
