@@ -1,12 +1,331 @@
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
-PART ONE is the scene's third owner's (Dec 2, 2026, 2:06 PM to 3:51 PM MT). PART TWO is the second owner's
-(12:34 PM to 2:00 PM MT) and PART THREE the first owner's (as written at 12:12 PM MT), both kept as they were
-written. Where they differ, the lower part number holds. Every claim is MEASURED (I ran it and read the
-number), STATED (another's word or a file's, not checked by me) or UNKNOWN. Nothing here says how a picture, a
-face or a sound looks or sounds. No paid service was called and no credential was used.
+PART ONE is the scene's fourth owner's (Dec 2, 2026, 3:52 PM to 5:37 PM MT). PART TWO is the third owner's (2:06 PM
+to 3:51 PM MT), PART THREE the second owner's (12:34 PM to 2:00 PM MT) and PART FOUR the first owner's (as
+written at 12:12 PM MT), all three kept as they were written. Where they differ, the lower part number holds.
+Every claim is MEASURED (I ran it and read the number), STATED (another's word or a file's, not checked by me)
+or UNKNOWN. Nothing here says how a picture, a face or a sound looks or sounds. No paid service was called and
+no credential was used.
 
-# PART ONE: the third owner
+# PART ONE: the fourth owner
+
+## 0. Read this first
+
+- THE BRANCH: `agent/scene-sal`. Its tip is the commit of this file (`git log -1`), on the code's tip `b0db7202`. `origin/main` was `7c7f3f10` at the last fetch and is in the branch.
+- MY FOLDER: `src/scenes/sal/built/`, `src/scenes/sal/index.ts`, `tests/scene.sal.*.test.ts`, the npm scripts
+  `sal:played` and `sal:places`. Nothing else was changed. `src/scenes/sal/puppet/`, `src/scenes/sal/character.ts`
+  and `src/core/` are other owners'.
+- `BUILT_FILES_ON_MAIN` in `shipped.ts` is `false`. I did not turn it on. MEASURED by reading my tip: it reads false.
+- THE BUILT FILES THESE NUMBERS ARE OF: the body's film file sha256 `c7449a91...08a8e60` (`out/work/sal/`, with
+  its record and a copy of `body.json`), the head's film file `8a8b33f7...` (`out/work/look/ict_facekit/`). They
+  are not in git. To make them: PART TWO, section 4, and one more copy:
+  `cp ../wt-sal/pipeline/blender/sal/body.json out/work/sal/body.json`.
+- THE TESTS BEFORE A PUSH are now thirteen files: `tests/men.test.ts` and twelve `tests/scene.sal.*`
+  (new here: `beat`, `tell`, `seat`, `headtop`). `npx vitest run tests/scene.sal tests/men.test.ts`.
+- THE WHOLE RUN, MEASURED once, alone, 4:48 to 5:01 PM MT: `npx vitest run` on tip `9f10ebd7` with the two built
+  files above: 173 files, 170 passed, 3 FAILED; 1,773 tests, 1,768 passed, 3 failed, 2 skipped; 790.5 s (13 min
+  11 s). The three failing files are named in section 2, item 8. None is in this folder. The commits after
+  `9f10ebd7` change only the bench's `bench.shots.mjs` and `bench.strip.py` (`b0db7202`) and this file; on
+  `b0db7202` `npx tsc --noEmit` is clean and the thirteen files pass (104 tests, 142 s), MEASURED at 5:10 PM MT.
+- THE SHOULDER BEAT IS BUILT AND NOT JOINED. The lead ruled (4:38 PM MT): nothing of the beat is joined to main
+  before a fresh reviewer answers on the strip (section 3.2). The strip was sent to the lead at 4:48 PM MT and the
+  larger one (the lead's ask of 4:50 PM MT) at 5:08 and 5:10 PM MT.
+
+## 1. What is pushed
+
+| Commit | What |
+|---|---|
+| `b612e0d1`, `8dfbd86d` | THE SHOULDER BEAT (job 2): `beat.json` (made by `npm run sal:played` from the body's `laughBeat`), `man.ts` step 5, `tests/scene.sal.beat.test.ts`, the bench's `--only beat` and `bench.beat.py` |
+| `c92e151a` | THE TELL'S ROW (job 3): `played.ts` (`tellAt`, `TELL_WORD`, `TELL_PERFORMANCE`), `table.ts`, `PLAYED.md`, `tests/scene.sal.tell.test.ts`. THE THREE WAYS of laying the beat across the face's step (`BEAT_ACROSS`, `beatLaid`), "none" drawn. `seat.eyeHalfM` (job 5), `tests/scene.sal.seat.test.ts`. `places.json` `head.top` and `headTop` (job 4), `tests/scene.sal.headtop.test.ts` |
+| `9f10ebd7` | THE BEAT AT A TAKE AND A LET-GO (the lead's yes, 4:38 PM MT): `man.ts` `beatAtMarks`, `takesAndLetGoes`; the test of the 2 mm is now a plain test. The bench's address words `beat=off` and `across=`; `bench.strip.py` |
+| `b0db7202` | THE LARGER STRIP's tools: `bench.shots.mjs` `--beatAim head`, `bench.strip.py` `--png` and the table of the shoulder joints |
+| the tip | this hand-over (this file alone) |
+
+Job 1 (the two failing tests) needed no commit of mine: section 3.1.
+
+## 2. What is not pushed, and what is not done
+
+1. THE BEAT IS NOT JOINED TO MAIN, by the lead's ruling. It waits for a fresh reviewer's answer on the strip.
+   Which way is drawn is the lead's to rule: `BEAT_ACROSS` in `man.ts` is "none" (as it was drawn). "ticks" is
+   ruled out (it breaks the on-step rule of the kit). "steps" is built and measured, not drawn.
+2. D2.38 HAS NO BEAT (the lead's ruling B, 4:16 PM MT): its baked face file holds no pulse. No beat is made up by
+   the scene or the body. The lead put the question to the faces' next owner. OPEN.
+3. `laughBeat` IS NOT IN THE BUILT RECORDS (ruling A): the lead agreed it should be a top-level key of
+   `record.seated.film.json` and `record.seated.rough.json`. Until then `beat.json` is made from my copy of the
+   body's source `pipeline/blender/sal/body.json` (copied to `out/work/sal/body.json`), and PLAYED.md names it a
+   copy. When the records carry it: `played.tool.ts` reads the record first already; delete the copy and run
+   `npm run sal:played`. OPEN, the body's builder's.
+4. THE TELL'S ROW HAS NO EASE OUT when the word is taken off part way: no tick says when it was taken off.
+   REQUEST, sent to the lead, who passes it to the engine's owner for its hand-over (not now: it happened 0 times
+   in three nights): `src/core/world.ts` and `src/scenes/sal/puppet/system.ts`, a tick of the taking-off beside
+   `tellSince` (say `tellUntil`), so the built man eases out with the ease he has. The most a point can jump
+   without it: 18.85 mm (the head's mount, step 3 of the row).
+5. `headTop` IN `src/scenes/sal/character.ts` IS NOT CHANGED (not my file). The lead ruled (4:38 PM MT): it waits
+   for the built Sal's join and goes to the manager first. The request and the numbers: section 3.5. OPEN.
+6. THE IDLE'S OWN ROWS ARE OFF (`IDLE_ROWS_DRAWN` false). The lead did not say `befores` is pushed. Not touched.
+7. "DEAL THE DRAW" (the manager's ruling M83, 4:53 PM MT, passed by the lead at 5:00 PM MT): the key
+   `game.orderedRowsWhole` stays false. The three built rows are whole rounds with fixed counts (section 3.7);
+   none is played for a count. New performances for a place and a count are the body's owner's, after the
+   collar. NOTHING OF THEM IS BUILT HERE. What the scene needs from them: section 3.9. OPEN.
+8. THREE FILES FAIL IN THE WHOLE RUN. None is in this folder; none was mended here and no bound was moved.
+   Name them with every whole run until their mends come by a merge.
+   - `tests/faces.look.night.test.ts`, seed 1987, line 121 (Sal, tick 53292, 3.74459 mm against 3.73696
+     allowed). STATED by the lead (4:35 PM MT): traced to the rounding in `look()` of
+     `src/scenes/sal/puppet/system.ts`; the engine's owner mends it on `agent/core`.
+   - `tests/men.sipcut.test.ts`, line 70, "expected 1 to be +0" (`sipWhileHeSpeaks`). The same failure as in the
+     third owner's run. MEASURED at 3:59 PM MT: it passes with `agent/core`'s copy of `built/seconds.json`, which
+     has no key `drawn` and is of an older body. With the key the engine takes the built lengths (B191,
+     `src/scenes/sal/puppet/actions.ts` lines 51 to 65) and one sip runs while he speaks. `seconds.json` is
+     written by `npm run sal:played` from the file and is not to be cut by hand. OPEN, the engine's owner's.
+   - `tests/sound.notebuy.test.ts`, line 42: `script/lines.json`, row C6.21, `v4` reads "[a real laugh, caught
+     off guard, three beats] ..." and the test expects "[laughing, caught off guard, quick] [laughs] Heh.".
+     MEASURED: `git diff origin/main HEAD -- script src/sound tests/sound.notebuy.test.ts` is empty: both files
+     are main's own (`7c7f3f10`). UNKNOWN whether main's own run fails: not run there by me.
+9. NO HEAD PUSH WAS NAMED BY THE LEAD in my time (job 6): the tables are of the two files above.
+10. A LAUGH UNDER A DEAL OR A FOLD, OPEN FOR A REVIEWER (the lead, 4:50 PM MT). The mend at a take and a let-go
+    stands with the cut's own 9 steps, and the knock and the riffle keep their beat. Its price, MEASURED over
+    the three nights: 36 ticks lie inside an action with a take or a let-go while the face's beat is above 0;
+    on 12 of them none of the beat is laid on, and on the other 24 a share of it (the largest turn of a shoulder
+    bone in one tick there: 0.289 degrees, with 0.032 of the beat laid on, against 9.000 degrees in the nights
+    before the mend). So a laugh that falls under a deal or a fold shows little or none of the shoulder beat.
+    Nobody has read a picture of it. To show it: the bench's `--only
+    beat` with `--beatRow sal.action.deal.2 --beatLine D1.14` (or `sal.action.fold.3` under A6.66) and the
+    strip tool.
+11. THE BODY'S RECORD NAMES THE TWO MEN THE WRONG WAY ROUND in `cardLeaves[].to` of the three deal-the-draw
+    rows (section 3.7). A request for the body's builder, sent to the lead at 5:06 PM MT. OPEN.
+
+## 3. What was measured (the numbers, with the files they are of)
+
+All on the two built files of section 0, three nights of the men (seeds 1987, 2, 3; 14,400 ticks each) unless said.
+
+### 3.1 The two failing tests (job 1)
+
+`tests/faces.look.night.test.ts` and `tests/men.sipcut.test.ts` failed because of `built/seconds.json`'s key
+`drawn` (the lengths the engine reads). MEASURED at 3:59 PM MT: with `agent/core`'s copy of the file they passed
+alone. The look test's seed 1987 is item 8 of section 2.
+
+### 3.2 The shoulder beat of a laugh (job 2, and the lead's conditions of 4:16 and 4:38 PM MT)
+
+- THE TABLE: `beat.json`: 9 degrees at beat 1 about each bone's own X axis, bones `shoulder_L` and `shoulder_R`,
+  share 1 each (STATED by the body's `laughBeat`: 0.0271 m of rise at the joint). The scene adds no number.
+- WHERE: `man.ts`, `drawAt`, step 5, after `applyBody`: each bone is turned by the beat laid on. `Shown.beat` is
+  what was laid on; `Shown.beatAtMarks` the share the takes and let-goes let through.
+- RULING C (4:16 PM MT): the beat stays on at every tick where the face's beat is above 0, whatever row is drawn.
+- ON THE PAGE THE FACE IS ON ITS STEPS of 15 a second (`built/index.ts` line 51, `stepped = true`;
+  `src/faces/face.ts` lines 21 to 24, 87 to 88). An accent arrives inside one face step, so the beat can change
+  by 1 in one tick.
+- THE THREE WAYS (`BEAT_ACROSS`), largest turn of a shoulder bone in one tick / the joint moved by the beat alone
+  / a wrist moved by the beat alone. MEASURED at `c92e151a`, before the mend at the marks:
+
+| Way | Laughs 1, 2, 3 under F1.01 | Act D2.10 under D2.10 | Three nights |
+|---|---|---|---|
+| "none" (AS DRAWN) | 9.000 deg, 27.17 mm, wrist 51.63 / 33.25 / 41.91 mm | 6.948 deg, 20.99 mm, 39.08 mm | 9.000 deg, 27.17 mm, 33.68 mm (218 ticks; seed 2 tick 9416, home pose, D1.14, beat 0 to 1) |
+| "steps" (the mean of this face step and the one before) | 4.500 deg, 13.60 mm, wrist 25.83 / 16.65 / 20.97 mm | 3.474 deg, 10.50 mm, 19.55 mm | 4.213 deg, 12.73 mm, 16.74 mm (285 ticks) |
+| "ticks" (one part a tick across the step) | 2.250 deg, 6.80 mm, wrist 12.92 / 8.32 / 13.48 mm | 1.737 deg, 5.35 mm, 11.09 mm | 2.250 deg, 6.80 mm, 11.11 mm (272 ticks) |
+
+  "ticks" changes a bone on 206 ticks between two puppet steps (2 with no beat at all): it breaks
+  `tests/scene.sal.joined.test.ts` ("the pose is the same, number for number, on every tick between two puppet
+  steps") and config's "bodies change pose puppetStepHz times a second". The lead ruled it out (4:38 PM MT).
+  Known limit of "steps" and "ticks": a line that begins inside the step before eases from 0.
+  D2.38: 0 (no accent in its file).
+- THINGS IN HIS HANDS (condition 2). The table draws a thing at the puppet's hand point, not at his bones. BEFORE
+  THE MEND (`c92e151a`, "none"): 662 marks, 3 on a tick with the beat above 0, all 3 missed 2 mm: 28.86 mm right
+  wrist (seed 2 tick 9482, deal 3, a take, D1.14, beat 0.927; left 10.77), 27.30 mm left (seed 3 tick 6397,
+  fold 1, a let-go, A6.66, beat 0.772; right 20.47), 22.84 mm right (seed 1987 tick 13834, deal 2, a take,
+  D1.14, beat 0.733; left 8.53).
+- THE MEND (the lead's yes, 4:38 PM MT; `man.ts`, `beatAtMarks`, `takesAndLetGoes`): the beat's share is 0
+  through the puppet step of a take or a let-go of his action and eases back to 1 over 9 puppet steps each side,
+  by the length and the curve of the ease out of a cut (`CUT_EASE_SECONDS`, 0.6 s: no new number). A take or a
+  let-go is a mark whose key sets what a hand holds ("grab", "release", "card:<seat>", "show") or moves the pot
+  ("pot:<seat>"). A "knock" and a "riffle" keep their beat: laugh 2 of the puppet (variant 1) knocks the felt
+  and has no take; laughs 1 and 3 have no mark. So in a laugh action the beat is whole.
+  AFTER THE MEND, MEASURED, each of the three ways: 662 mark ticks, 611 of them a take or a let-go; the same 3
+  fall under the face's beat; the beat moves each wrist 0.00 mm at all 3 (laid on 0.0000). The test is a plain
+  test now.
+  WHAT THE SHOULDERS DO BESIDE A TAKE OR A LET-GO, MEASURED, "none": in the 36 ticks of the three nights inside
+  an action with a take or a let-go and with the face's beat, the largest turn of a shoulder bone in one tick is
+  0.289 degrees (seed 2 tick 13820, fold 3 step 7, A6.66: the face's beat 0 to 0.936, laid on 0 to 0.032). On 12
+  of the 36 ticks the face's beat is above 0 and none is laid on. PLAINLY: under a deal or a fold the beat is
+  all but off, because those actions have a take or a let-go every few steps and the ease is 9 steps each side.
+  A shorter ease would let more through; there is no shorter number of the kit's that I found, so I took the
+  cut's. The lead may rule another length.
+  IT DOES NOT HAPPEN IN D2.10 when the laugh action runs (no take, no let-go). It would if D2.10 were said under
+  a deal or a fold.
+- THE REVIEWER'S STRIP (the lead's rulings of 4:38 and 4:50 PM MT): section 4's commands. Act D2.10 under
+  D2.10, every tick 8 to 60 (0.133 to 1.000 s), 53 ticks, from the player's eye, 30 degrees, no rings, the face
+  on its steps, three lines by letter one under the other: A "steps", B the beat off, C "none". On the pictures
+  a letter and a number on each tile and nothing else; the key and the joints' table are files apart and are
+  not for the reviewer. Not in git:
+  - THE LARGER ONE, the one to use: `out/work/sal_strip2/send/`: `d210.01.png` to `d210.14.png` (1560 by 1170,
+    four ticks a sheet, each tile a still of 390 not scaled), `d210.key.txt`, `d210.joints.txt`. Aimed midway
+    between his head's top (`places.json`, `head.top`) and his two shoulder joints at rest (`--beatAim head`).
+    MEASURED from the numbers of the 159 stills: the point between his eyes is 160.5 to 165.5 pixels from the
+    top edge, the shoulder joints 103.6 to 286.3 across and 265.0 to 278.3 down. The shoulder joints' heights in
+    the tile: "none" 274.5 to 265.0, the largest change in one tick 9.2 pixels (to the line's tick 24: the beat
+    0.772 falls to 0); "steps" 274.8 to 267.9, 4.7 pixels; the beat off 278.3 to 271.4, 4.3 pixels (the body's
+    own row). The most a line stands above the beat off at one tick: "none" 8.6 pixels, "steps" 5.7.
+  - The first one (4:48 PM MT): `out/work/sal_strip/send/`, four JPEGs, tiles of 196 pixels, aimed at his
+    chest: his head is cut at the eyes. The lead found its tiles too small.
+  The face's beat in D2.10 by tick: 16 to 19: 0.2593; 20 to 23: 0.7720; 24 to 51: 0; 52 to 55: 0.5431; 56 to 59:
+  0.1530; 60: 0.4555.
+
+### 3.3 The tell's row (job 3)
+
+`sal.action.his-tell.1` (37 steps) is drawn in idle while the word `sal_puffs_faster` is in `tells`, from the
+tick `tellSince` holds, eased in like any row. MEASURED: step 0 and step 36 are the home pose to 0.00 mm at the
+four points; furthest from home: head's mount 18.85 mm, cigar's tip 18.19 mm (step 3), left wrist 1.16 mm, right
+0.00. Three nights: the word is on him on 0 / 3,364 / 0 ticks (2,324 in idle); the row is drawn on 92 ticks
+(seed 2), 0 eased out. Never drawn without the word (8 made cases and the nights). THE CHECK over the 93 ticks,
+face live: tip 48.82 mm of 226.94, right wrist 27.66 of 341.48, left wrist 11.95 of 333.11, mount 36.39 of
+181.72. PLAYED.md: 58 PLAYS, 20 UNKNOWN, 75 NONE; 52 performances played.
+
+### 3.4 His eyes (job 5)
+
+`seat.eyes` already was midway between the nodes `eyeball_L` and `eyeball_R`. Added `seat.eyeHalfM`, half their
+distance: 47.59 mm (40.33 mm at scale 1; the mount's scale is 1.18) against the face player's fallback 40 mm.
+`src/faces/live.ts` line 462 reads it (`seat.eyeHalfM ?? 0.04`): no request to the faces' owner. At a point
+0.6 m ahead the eyes toe in 9.071 degrees against 7.628 with the fallback.
+
+### 3.5 `headTop` and the mounted head (job 4)
+
+`npm run sal:places` writes `head.top` (the head's skin's highest point: -0.0016, 1.4201, -0.7710) and
+`headTop` 0.0893 into `places.json`: the height of that point above the stand-in's head point at rest, over his
+standing height 1.494 m. The character holds 0.095: the stand-in's ball tops out at 1.4286 m, 8.5 mm above the
+mounted head. MEASURED by `tests/scene.sal.headtop.test.ts`, each reader, 0.095 to 0.0893:
+
+| Reader | Change |
+|---|---|
+| `puppet/pose.ts` 57, the head ball's radius (`draw.ts` 127; `api.ts` 87) | 141.9 to 133.4 mm |
+| `pose.ts` 176, "hair", the touch on his head | moves 9.1 mm (8.1 mm lower) |
+| `pose.ts` 174, the hand's "mouth" point | 8.8 mm |
+| `pose.ts` 554, the pose's mouth | 8.3 mm |
+| `api.ts` 38, `headBox` half side | 170.3 to 160.1 mm |
+| `pose.ts` 52, `standing` (no reader outside `pose.ts`) | 1494.0 to 1485.5 mm |
+| `api.ts` 84, the limbs' and trunk's solids | no change |
+
+THE REQUEST (not made; the lead: it waits for the join and goes to the manager first): `src/scenes/sal/character.ts`
+line 10, read `headTop` from `built/places.json` as `puppet/rest.ts` reads that file. The four shares then add
+up to 0.9943, not 1 (`puppet/character.ts` line 7 says 1).
+
+### 3.6 The lead's question: where a laugh is ordered
+
+Nothing in `src/game` or `src/core` orders `laugh`. The puppet starts it: `puppet/system.ts` lines 305 to 307
+and 322 to 324, from `src/scenes/sal/parts.ts` lines 51 to 57 (D2.10 and D2.38 give `laugh`); the variant at
+`system.ts` lines 180 to 182. D2.10 "Allergies!" is entry 10 of story D2.m01 (`script/moments.json` moment
+166); D2.38 "She threw you out?" entry 10 of D2.m02 (moment 167); both need `donnie_not_bluffing`, level 3;
+started by `src/talk/triggers.ts` lines 373 to 375. No laugh row is drawn in my three nights.
+
+### 3.7 "Deal the draw" in the built rows (the lead's point 3, 4:38 PM MT)
+
+From the record beside the body's file (`cardLeaves`, `held`, `heldNames`), read, not measured on the bones.
+No row takes old cards or goes to the discards. No row is made for a count; none gives the player more than one
+card. Only row 1 is drawn (PLAYED.md, "not ruled which").
+WHO IS WHO, MEASURED on the bones at 5:04 PM MT: the record's `cardLeaves[].to` names the two men the wrong way
+round. In row 1 it says "Vince" (pose `deal_to_left`) and at steps 15 and 22 his hold point `sal_hold_R` is at x
++0.099 m in the room (at home -0.153). `src/core/world.ts` line 17: Vince at -x, Donnie at +x. So the first two
+cards of row 1 go to DONNIE'S place, which is "the man on his left" from Sal's chair (the record's `what`,
+PLAYED.md line 251; kit/02-SUBJECT.md line 25). Row 2 says "Donnie" (pose `deal_lay_right`) and the hand is at x
+-0.241 (Vince's place). Row 3 says "Vince" first (x +0.099, Donnie's place) and "Donnie" third (x -0.161, Vince's
+place). The table below names the places as measured, not as the record says.
+
+| Row | Steps, seconds | First card leaves | The card to You | Last card leaves |
+|---|---|---|---|---|
+| `sal.action.deal-the-draw.1` | 62, 4.133 s | step 15, 1.000 s, tick 60 (Donnie's place) | step 30, 2.000 s, tick 120 | step 38, 2.533 s, tick 152 (Sal) |
+| `sal.action.deal-the-draw.2` | 66, 4.400 s | step 15, 1.000 s, tick 60 (You) | the same | step 41, 2.733 s, tick 164 (Sal) |
+| `sal.action.deal-the-draw.3` | 63, 4.200 s | step 14, 0.933 s, tick 56 (Donnie's place) | step 21, 1.400 s, tick 84 | step 40, 2.667 s, tick 160 (Sal) |
+
+### 3.8 How far the game turns his live head (the lead's ask of 5:00 PM MT, for the collar)
+
+MEASURED, 12 s: `Shown.face.head` of the built man's draw (the live layer's turn from the trunk's own facing;
+yaw to his left and chin down are positive), every tick of three nights of 14,400 ticks (seeds 2, 3, 1987).
+What the body's row turns the neck by is not in it.
+
+| Turn | Largest | Where |
+|---|---|---|
+| yaw to his right | 32.09 degrees | all three nights, under `sal.action.deal-the-draw.1`, no line (seed 2 tick 6256, seed 3 tick 5708, seed 1987 tick 6232) |
+| yaw to his left | 30.91 degrees | seed 2 tick 4748, home pose, no line (by night 30.91, 30.77, 27.87) |
+| chin down | 31.00 degrees | all three nights (seed 2 tick 10700, line A3.10) |
+| chin up | 16.47 degrees | seed 3 tick 5540, under deal-the-draw.1 (by night 11.62, 16.47, 11.46) |
+
+Past 30 degrees of yaw: 132 ticks, 2.20 s of 720 s (0.93, 1.00 and 0.27 s by night). Past 25 degrees: 167.27 s.
+Past 20 degrees: 204.27 s. Roll: 0 always. The script that counts it is not in git (it was
+`out/work/scratch/headturn.ts`): `joinFromDisk("film")`, `seatSal`, `playMenNight({ seed, maxTicks: 14400, each
+})`, `man.drawAt(world, world.tick, {}).face.head`.
+
+### 3.9 What the scene needs from the new "deal the draw" performances (M83; nothing built here)
+
+- HOW A PLACE AND A COUNT ARE ASKED FOR TODAY. The game asks the puppet's actions "deal the draw" with the
+  seat's name and the count as its arguments, and "dealer draws" with the count
+  (`src/scenes/sal/puppet/actions.ts` lines 191 to 222: `seatsOf(args)[0]`, `countOf(args, 0)`; the world holds
+  them in the man's `args`, `src/core/world.ts` line 234). The scene picks a performance by the action's NAME
+  AND VARIANT only (`played.ts`, lines 38 and 39 and `playedFor`, lines 101 to 121): it does not read the
+  arguments. So `played.ts` must learn to pick by place and count, and for that the record must say, for each
+  new performance, its place (the left man, the player, the right man, himself; by the seat's name as the game
+  writes it: "Donnie", "You", "Vince", "Sal") and its count (1 to `game.maxSwap`).
+- THE MARKS THE SCENE READS. For the things on the table the scene follows the puppet's marks of the action
+  (`table.ts`; `man.ts`, `takesAndLetGoes`): "grab" and "release" (the old cards taken at the seat and let go at
+  the discards) and "card:<seat>" (one for each new card, at the step it leaves his hand). The new performances
+  need, in the record: `cardLeaves` with one entry for each card (its step and the seat it goes to, named
+  rightly: section 3.7), and the steps at which his hand takes the old cards and lets them go. The built rows
+  of today have no such steps.
+- THE CARD STEPS: each new card leaves his hand on its own puppet step (B112). The table's request to the
+  engine is written on those steps when they exist (M83), not on the stand-in's marks.
+- THE SECONDS: `npm run sal:played` writes each performance's steps into `seconds.json` and the engine takes
+  the drawn performance's length (B191). With one performance for each place and count, `seconds.json`'s
+  `drawn` needs a length for each place and count, not one for each variant: a change of its shape, and of the
+  engine's reader with it (the engine's owner's).
+- THE SENTENCE FOR A FILM'S OR A PAGE'S CARD UNTIL THEN ("the draw's dealing is a stand-in"): I found NO such
+  sentence in the kit. MEASURED by search: `rg -i "stand-in" kit AGENTS.md src/copy.ts`, read for a card's or a
+  note's words. The nearest words that exist are the page's note in `src/copy.ts` line 102 (`builtNote`: "...
+  built but not finished; everything else is a plain stand-in shape."), which does not name the draw. By M45
+  the build writes no new sentence: the words are the manager's to give. None is written here.
+
+## 4. Every command, with its minutes (MEASURED here unless marked)
+
+| Command | Time |
+|---|---|
+| `npx tsc --noEmit` | 2 to 20 s |
+| `npm run sal:played` | 0.8 s |
+| `npm run sal:places` | 6 s |
+| `npx vitest run tests/scene.sal.beat.test.ts` | 57 s |
+| `npx vitest run tests/scene.sal.headtop.test.ts tests/scene.sal.places.test.ts` | 0.8 s |
+| `npx vitest run tests/scene.sal tests/men.test.ts` (before every push) | 141 to 157 s (13 files, 104 tests) |
+| `npx vitest run` (the whole, alone) | 13 min 11 s (173 files, 1,773 tests) |
+| `node src/scenes/sal/built/bench.shots.mjs --only beat --beatTicks "$(seq -s, 8 60)" --beatAim head --to out/work/sal_strip2/none --across none` | 110 s (53 stills); the same with `--across steps` (111 s), and with `--beat off` in place of `--across` (106 s). ONE AT A TIME: a second bench beside the first does not come up |
+| `python3 src/scenes/sal/built/bench.strip.py out/work/sal_strip2/send d210 4 out/work/sal_strip2/steps out/work/sal_strip2/off out/work/sal_strip2/none --png` | 3 s (14 sheets, the key, the joints' table) |
+| the body's build, the head's build, the other bench sets | PART TWO, section 4 |
+
+The bench starts its own dev server (port 5197) and its own browser and closes them itself. Do not save a file
+under `src/` of the tree it runs in while it runs. A job left in the background needs `(set -m; cmd >log 2>&1 &)`.
+
+BEFORE EVERY PUSH: `git status --short references/approved` prints nothing; `git fetch origin`; `git merge
+--no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main` when main moved;
+`npx tsc --noEmit`; `npx vitest run tests/scene.sal tests/men.test.ts`; `git push origin agent/scene-sal`.
+Do NOT merge `agent/faces` past `41c3cdfd`. Tips never to join at: `63996fe1` and `a6e8f595`.
+
+## 5. The next steps for a fresh owner, in order
+
+1. THE REVIEWER'S ANSWER ON THE LARGER STRIP, through the lead. Then set `BEAT_ACROSS` in `man.ts` to the way the lead
+   rules ("none" or "steps"), run the thirteen files, push. Nothing else changes: both ways pass every test.
+2. THE EASE BESIDE A TAKE OR A LET-GO stays the cut's 9 steps (the lead, 4:50 PM MT). If a reviewer of a laugh
+   under a deal or a fold (section 2, item 10) leads to another length: `markSteps` in `man.ts` (`joinSal`). It
+   must be a number the kit or the config already holds.
+3. WHEN THE FACES' OWNER ANSWERS ON D2.38: if its file gets pulses, nothing is to do here (the beat is read from
+   the face). Run `tests/scene.sal.beat.test.ts` and read the D2.38 line.
+4. WHEN THE RECORDS CARRY `laughBeat`: section 2, item 3.
+5. AFTER EVERY HEAD OR BODY PUSH THE LEAD NAMES: PART TWO, section 4's one line, the copy of `body.json`, the
+   four sha256, `npm run sal:played`, `npm run sal:places`, the thirteen files, push. `headTop` in `places.json`
+   then follows the new head by itself.
+6. THE IDLE'S OWN ROWS: when the lead says `befores` is pushed (PART TWO, section 5, step 3).
+7. WHEN THE ENGINE HAS A TICK FOR THE WORD'S TAKING-OFF: ease the tell's row out in `played.ts` (`easeAt`), and
+   add the case to `tests/scene.sal.tell.test.ts`.
+8. "DEAL THE DRAW": when the body's owner has built the performances for a place and a count (after the
+   collar): section 3.9. Until then number 1 plays for all, and a film or a page for Brandon that shows the
+   built Sal at a draw says so on its card in the manager's words (none exists yet).
+9. WHEN THE ENGINE'S MENDS REACH THIS BRANCH BY A MERGE (the look's rounding; the sip under his line): run the
+   whole `npx vitest run` again and name what still fails (section 2, item 8).
+
+# PART TWO: the third owner (kept as written at 3:51 PM MT; where it says PART ONE it means itself, its PART TWO is PART THREE here and its PART THREE is PART FOUR)
 
 ## 0. Read this first
 
@@ -569,7 +888,7 @@ BEFORE EVERY PUSH: `git status --short references/approved` prints nothing; `git
     not: the faces' (`tests/faces.look.night.test.ts`, `tests/faces.test.ts`), the engine's
     (`tests/men.sipcut.test.ts`).
 
-# PART TWO: the second owner (kept as written; where it says PART ONE it means itself, and its PART TWO is PART THREE here)
+# PART THREE: the second owner (kept as written; where it says PART ONE it means itself, and its PART TWO is PART FOUR here)
 
 ## 0. Read this first
 
@@ -988,7 +1307,7 @@ time; one heavy thing at a time; the bench in
 the page's grade takes about 2 s a picture on film; `git status --short references/approved` must print nothing
 before every commit.
 
-# PART THREE: the first owner's hand-over, as written at 12:12 PM MT
+# PART FOUR: the first owner's hand-over, as written at 12:12 PM MT
 
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
