@@ -58,3 +58,28 @@ bottom and top at -3.8 and +3.8 about the ball's middle; the player's eye is the
 
 TRAPS: never use `out/work/h9/trial.sh` (it writes over `sal.json`). A job put in the background dies with its
 command unless it is started as `(set -m; cmd > log 2>&1 &)`.
+
+### Added by head_builder_twelve (2 December 2026, 7:53 to 9:38 PM MT)
+
+| file | what it does | time |
+|---|---|---|
+| `rides.patch` | TRIAL CODE, not applied in the repo: a late push of the sculpt marked `"rides": true` (or a share 0 to 1) is read at a point's REST place when a shape moves the point, so the push goes with the skin. `git apply pipeline/blender/look/trials/rides.patch` before building letters E, H, A or C of sheet Q; with no `rides` word in `sal.json` the head is the same to the byte (MEASURED). `git apply -R` it before a commit | |
+| `line.sh <tag> ...` | one line of reads a head: folds at rest, the smile's and face C's stretch p99 and folds, the pouch, the groove, the gap and the pupil by row | about 4 s a head |
+| `stills.sh "<rows>" <tag> ...` | stills of trial heads with `--lamp-in-eyes=0`, 860 px, both views, four heads at a time, to `out/work/h12/st/<tag>/<row>_<view>.png` | about 60 s for 4 heads of one row; 100 s for 2 heads of 3 rows |
+| `eye_px.py <stills folder> <tag,..> [view] [row]` | the eye of a rest still in pixels: the iris and its share of the opening, the white under and over the iris, the upper lid's edge line (darkest light, px under 90), the inner corner (darkest light, px under 90) | under 1 s |
+| `corner.py <tag,..>` | the inner corner of the opening against the eyeball: the skin's standoff, the points within 1 mm, the nose-most point | under 1 s |
+| `shape_diff.py <tag> ...` | what a trial changes against the dump `out/work/h10/B.npz`: points moved at rest, every shape that differs and by how much | under 1 s |
+| `late_push_cost.py` | a work file as it was used: what a trial's late pushes add to each shape's built move | |
+| `lip_counts.sh <tag> ...`, `lip_mixes.txt` | `lip_back.py` on trial heads from both views with the laugh's weights and mouthUpperUp 0.2, 0.3, 0.51, 0.6, alone at 1, and rest | about 12 s a head |
+| `lip_back.py ... --cigar=1` | one more line a mix (CIGAR): the pixels where the cigar is met first and those where the skin stands 0.5 mm (1 mm) or less behind it | the same |
+| `rest_letter_sheet.py <out base> <stills folder> <A=tag,..> [row] [<line under the sheet>]` | now takes the line under the sheet as its fifth word | 2 s |
+| `mixes.sh` | one more row: `LP`, the laugh's biggest pulse (sheets P and R) | |
+
+`sheets/` now also holds the tables and keys of sheet Q (the rest eye, round two, eight letters, with the
+four-faces sheet of letter E and B) and sheet R (the lip mended by `sculpt.carryFloor`).
+
+A TRAP: `tb.sh` builds from HEAD's `sal.json`. From the commit that holds `sculpt.carryFloor` on, a trial named
+B is no longer the B of sheets O to R (film 489d6fe3...): it has the lip's mend in it. Build the old B with
+`STILLS=none bash pipeline/blender/look/trials/tb.sh B 'sculpt/carryFloor/shapes=[]'` (MEASURED: 19 s, film 489d6fe3..., rough
+0319deb6..., the same bytes as before the mend).
+A TRAP: `tb.sh` writes the points' dump (`out/work/h10/<tag>.npz`) only with `STILLS=none` (or a stills word) set.

@@ -4,7 +4,9 @@
 #   .tools/blender/blender --background --factory-startup --python pipeline/blender/look/trials/lip_back.py -- \
 #       <head.glb> <tag>:<shape>=<value>,... [<tag>:...] [--view=player] [--size=1740] [--height=0.40] \
 #       [--box=-0.045,0.045,-0.030,0.030] [--parts=0] [--points=<tag>] [--json=<file>]
-#       [--push=<shape>:cx,cy,cz,rx,ry,rz,mx,my,mz[;<shape>:...]]
+#       [--push=<shape>:cx,cy,cz,rx,ry,rz,mx,my,mz[;<shape>:...]] [--cigar=1]
+# --cigar=1 adds one line a mix (CIGAR): the pixels where the cigar is met first, and of them those where the skin
+# stands 0.5 mm (and 1 mm) or less behind the cigar on the same line, with the least such distance.
 # --push tries a mend BY NUMBERS ONLY, in memory: it adds one blob (sculpt.py's form: move times
 # exp(-sum(((p - c) / r)^2))) to a shape of the loaded file before the count, on the skin and the mouth's inner
 # wall (_PART 0 and 5). Its numbers are file mm in Blender's frame of the BUILT head (+X his left, -Y his
@@ -30,6 +32,7 @@ POS = [a for a in ARGV if not a.startswith("--")]
 GLB, POSES = POS[0], POS[1:]
 SIZE, HEIGHT = int(FLAG.get("--size", 1740)), float(FLAG.get("--height", 0.40))
 VIEW = FLAG.get("--view", "player")
+CIG = FLAG.get("--cigar", "0") == "1"
 BOX = [float(x) for x in FLAG.get("--box", "-0.045,0.045,-0.030,0.030").split(",")]
 PARTS = {int(x) for x in FLAG.get("--parts", "0").split(",")}
 VIEWS = {"front": ((0, -1, 0), None), "player": ((0, -math.cos(math.radians(8)), math.sin(math.radians(8))), 1.2)}
@@ -133,11 +136,18 @@ for p in POSES:
     tree = BVHTree.FromPolygons([Vector(v) for v in allv], [tuple(int(i) for i in t) for t in allt])
     nt = len(tris)
     count, gaps, cols, rows, faces = 0, [], [], [], set()
+    cig_px, cig_gaps = 0, []
     by_part = {}
     for y in range(y0, y1):
         for x in range(x0, x1):
             dr = (fwd * far + right * ((x + 0.5 - SIZE / 2) * px) + up * ((SIZE / 2 - y - 0.5) * px)).normalized()
             loc, nor, idx, _dd = tree.ray_cast(eye, dr)
+            if loc is not None and idx >= nt and CIG:
+                # the cigar is met first: how far behind it the skin stands on the same line (the cigar's side of the lip)
+                cig_px += 1
+                loc2, _n2, i2, d2 = tree.ray_cast(loc + dr * 1e-6, dr)
+                if loc2 is not None and i2 < nt and int(part[tris[i2][0]]) == 0:
+                    cig_gaps.append(d2 * 1000)
             if loc is None or idx >= nt:
                 continue
             if nor.dot(dr) <= 0:
@@ -157,6 +167,12 @@ for p in POSES:
                gap_mm_median=round(float(np.median(gaps)), 2) if gaps else None, gap_mm_most=round(float(max(gaps)), 2) if gaps else None,
                box_px=[min(cols), min(rows), max(cols), max(rows)] if cols else None,
                width_mm=round((max(cols) - min(cols) + 1) * px * 1000, 1) if cols else 0, faces=len(faces))
+    if CIG:
+        g = np.array(cig_gaps)
+        rec["cigar"] = dict(first_px=cig_px, skin_within_0p5mm_px=int((g <= 0.5).sum()), skin_within_1mm_px=int((g <= 1.0).sum()),
+                            least_mm=round(float(g.min()), 2) if len(g) else None)
+        print("CIGAR", tag, "the cigar met first px", cig_px, "| skin 0.5 mm or less behind it px", rec["cigar"]["skin_within_0p5mm_px"],
+              "| 1 mm or less px", rec["cigar"]["skin_within_1mm_px"], "| least mm", rec["cigar"]["least_mm"], flush=True)
     if FLAG.get("--points") == tag and faces:
         vs = sorted({int(i) for f in faces for i in tris[f]})
         rec["points"] = [dict(i=i, part=int(part[i]), rest_mm=[round(float(v) * 1000, 2) for v in world(BASIS[i:i + 1])[0]],
