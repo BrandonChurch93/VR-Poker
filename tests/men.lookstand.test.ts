@@ -99,8 +99,14 @@ const nightOf = (seed: number): Read => {
   return read;
 };
 
-/** MEASURED Dec 2, 2026 on the nights of this commit (the standing chains of tests/men.rowswhole.test.ts). */
-const PINNED: Record<number, number> = { 2: 21, 3: 32, 1987: 27 };
+/**
+ * MEASURED Dec 2, 2026 on the nights of this commit, SILENT LENGTHS, THE STREET ON (the standing chains of
+ * tests/men.rowswhole.test.ts: fd4397abb6f27e6c, 40362208811fb041, bd7c4194c24e419f). The room's street
+ * makes another night: a siren starts, the men say other lines and look elsewhere. With the street off
+ * (main 8f7245d7, chains e2a102439332e890, a62cb5907cf039ee, ce02366e72ee7eff) the counts were 21 / 32 / 27.
+ * The old rule gives the same counts as the new on both nights (16 / 33 / 29 here).
+ */
+const PINNED: Record<number, number> = { 2: 16, 3: 33, 1987: 29 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
