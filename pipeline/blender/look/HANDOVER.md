@@ -12,6 +12,19 @@ one. Every number is marked MEASURED (a command printed it on this machine), STA
 so) or UNKNOWN. Nothing here says how a face reads: the lead gives the sheets to fresh reviewers. The stills are
 Blender stills by `pose_stills.py`, not the game's frames.
 
+## After the hand-over was sent (7:34 to 7:40 PM MT)
+
+- MAIN MOVED: join 32 is on main as 8f7245d7 (the lead, 7:34 PM, STATED). It is merged into this branch as
+  4a3e1852. MEASURED: it changes no file of `pipeline/blender/look/`, not `sal.json`, not
+  `tests/look.clay.test.ts`; in `package.json` it adds other owners' script lines; in `config/showcase.json`
+  it changes sound and engine keys. On 4a3e1852: `npx tsc --noEmit` exit 0; the one command exit 0, 151 s,
+  film 489d6fe3..., rough 0319deb6... (the same bytes); the gate 3 files, 14 of 14. THE WHOLE `npx vitest run`
+  WAS NOT MADE AGAIN ON 4a3e1852: the count under "The whole run" is of 466aa131, before join 32. What the
+  whole run counts with join 32 in is UNKNOWN here.
+- THE LEAD, 7:34 PM (STATED): the hand-over is received; nothing of the blob trial joins; the rest-eye
+  sheet's reviewer has answered, and nothing changes on any head file before the manager has seen numbers and
+  stills (M82). What the reviewer said by letter did not reach this builder: ask the lead for it first.
+
 ## THE TWELFTH BUILDER'S FIRST JOBS (in this order)
 
 1. THE REST EYE (the manager's M82: numbers and stills beside the approved sheets BEFORE anything that moves
