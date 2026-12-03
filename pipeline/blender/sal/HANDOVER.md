@@ -1,9 +1,72 @@
 # Sal's body: hand-over
 
-SECTION S9 (sal_body_nine, Dec 2, 2026, 10:19 PM MT) IS THE NEWEST AND STANDS FIRST; then S8 (sal_body_eight, 7:59 PM
-MT); then S7 (sal_body_seven, 5:44 PM MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
+SECTION S11 (sal_body_eleven, Dec 3, 2026) IS THE NEWEST AND STANDS FIRST; then S10 (sal_body_ten, Dec 3, 2026); then S9 (sal_body_nine, Dec 2, 2026, 10:19 PM
+MT); then S8 (sal_body_eight, 7:59 PM MT); then S7 (sal_body_seven, 5:44 PM MT); then S6 (sal_body_six, 3:45 PM MT);
+then section A.
 
-## S9. Today, by sal_body_nine (the ninth builder), Dec 2, 2026, 9:13 PM to 10:22 PM MT. THE NEWEST SECTION: read it first
+## S11. Today, by sal_body_eleven (the eleventh builder), Dec 3, 2026. THE NEWEST SECTION: read it first
+
+Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN.
+
+Scope (STATED in `kit/notes/mgr/M117.txt` pt 4, `kit/notes/r47.md`, and Manager M118 / Call 205):
+- Merged `origin/main` (`5c7768a8`) into `agent/blender-sal` (`662e471e`) with `--no-ff`.
+- Built trial `D3` in `pipeline/blender/sal/body.json` and `pipeline/blender/sal/build_body.py`:
+  1. **P1 burgundy tie colour & thin pale diagonal stripes** (`sal_tie` / `sal_cloth_tie`): Added vertex-colour (`COLOR_0`) multiply support in `build_body.py` (`ShaderNodeVertexColor("Col") * baseColorFactor`, `Roughness = 0.65`, zero textures, still 1 primitive and 8 material slots; `sal_cloth_tie` stays in `wear.ts` `KEPT`). Set `names.sal_tie[2]` (pale stripe `baseColorFactor`) to `[0.80, 0.67, 0.77]` and `tie.bodyColour` to `[0.39, 0.225, 0.34]` calibrated for the warm bench lamp per M118 (`h ~ 10–15°`, `C* ~ 23–36`, blade `L*` near the same-sheet jacket). Added flush pale diagonal stripe ribbons (`widthM = 0.0022`, `liftM = 0.0003`) on the front of the blade (`bladeSlope = 1.0`, `bladeOffsets = [1.035, 1.078, 1.122]`) and knot (`knotSlope = -0.65`, `knotOffset = 1.196`), with `ni = max(16, nring(16))` so both film and rough render clean stripes.
+  2. **Rough-tier collar leaf flecks (`r47`) & fuller leaf roll**: Raised rough collar leaf minimum density (`nu, nv = max(11, int(14 * DENS)), max(7, int(10 * DENS))`), raised `leaf.overLapelM` from `0.0115` to `0.0145` and `leaf.rollM` from `0.0085` to `0.0095` (keeping `leaf.thickM = 0.0035`), and widened the leaf drape clearance over the waistcoat and jacket lapel (`z_st <= J['topZ'] + 0.014`, `vf_drape = smooth((v - 0.06) / 0.22)`, `w_off = LAY['waistcoat'][0] + 0.0105`).
+  3. **Rough-tier top inner collar rim smoothing**: Raised collar band ring minimum from `nring(40)` (`20` on rough) to `max(32, nring(40))`.
+  4. **Down 31 deg sleeve-cap crease smoothing**: Lowered sleeve-cap welt ridge height from `r0 + 0.002` to `r0 + 0.0007`.
+
+P1 tie colour measurements (`out/work/refs/P1.png`, crop `x=420..620, y=470..700`, MEASURED):
+- Tie body (all non-stripe): `sRGB255=(107.6, 61.4, 69.7)`, `Lab=(31.6, +21.4, +3.8)` (`C*=21.7, h=10.1°`).
+- Tie body (midtone): `sRGB255=(87.2, 43.9, 52.9)`, `Lab=(23.9, +21.0, +3.2)`.
+- Blade pale stripe peak (top 20 px): `sRGB255=(195.3, 154.9, 162.7)`, `Lab=(67.7, +16.3, +1.7)`; stripe centreline (top 25%): `sRGB255=(176.8, 136.9, 141.8)`, `Lab=(60.9, +16.0, +3.3)`.
+
+Bench colour measurements (`bench.page.ts`, `grade=aces`, `01_rest`, median RGB & `L* / C* / h`, MEASURED):
+- `D2` film: blade `189/70/71` (`L* 46.5 / C* 54.1 / h 27.6°`), knot `195/73/74` (`48.1 / 55.1 / 27.6°`), jacket `163/119/113` (`54.2 / 19.2 / 31.6°`).
+- `D3` film: blade `179/102/117` (`L* 52.3 / C* 33.1 / h 9.1°`, `-1.9 L*` vs jacket), knot `188/110.5/126` (`55.5 / 32.9 / 8.4°`), pale stripe `219/179.5/182.5` (`76.6 / 15.2 / 14.7°`), jacket `163/119/113` (`54.2 / 19.2 / 31.6°`).
+- `D3` rough: blade `179/102/117` (`52.3 / 33.1 / 9.1°`), knot `188/110/126` (`55.4 / 33.2 / 8.0°`), pale stripe `219/179.5/182.5` (`76.6 / 15.2 / 14.7°`), jacket `164/119/114` (`54.3 / 19.5 / 29.9°`).
+
+Build & checks (MEASURED, `make_body.sh quick`, Blender 5.3.0):
+- `sal-body.film.glb` sha256: `961c70aed8cd936cc55731fcce5f18268166698e5faa67223efb2f19e186ed40` (`first == second`; `record.seated.film.json` sha256 `87d3e2ca56d3d39ee79d188ce1cfb0aabc07533a19eec17aceea03d7ab6fc711` byte-identical).
+- `sal-body.rough.glb` sha256: `d5982e5a8843040e04d5aa4ee7ab99631983241d41395d845eeca251e995b9fa`.
+- Film totals: `17324` points, `33654` triangles, `10` meshes, `8` materialSlots; `143` animations.
+- Rough totals: `6789` points, `12886` triangles, `10` meshes, `8` materialSlots; `143` animations.
+- `neck_turns.sh` across all 5 live turns (MEASURED): `yaw0`, `yaw32`, `yawm32`, `down31`, `up16.5` all have **`0` EYE cloth rays in head** and **`0` FRONT cloth rays in head**.
+- `npx tsc --noEmit`: 0 errors (MEASURED).
+- `npx vitest run tests/blender.sal.test.ts`: `17 passed (17)` (MEASURED).
+- Blind sheets committed in `pipeline/blender/sal/sheets/`: `call205_tie_polish_film.png`, `call205_tie_polish_rough.png`, `call205_tie_polish.key.txt` (shared key: `U = D3`, `A = D2`).
+
+## S10. Today, by sal_body_ten (the tenth builder), Dec 3, 2026. THE NEWEST SECTION: read it first
+
+Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not
+judged), READ (a file says it; not run).
+
+Scope (STATED in `kit/notes/mgr/M111.txt` point 4 / Call 199, `kit/notes/r43.md`, `kit/notes/mgr/M112.txt`, `kit/notes/r37.md`):
+- Merged `origin/main` (`fb7bf711`) into `agent/blender-sal` (`7e4a0b67`) with `--no-ff`.
+- Mended the three upper-torso player's-eye faults on `D` (`7e4a0b67`) in `pipeline/blender/sal/body.json` and `pipeline/blender/sal/build_body.py`:
+  1. **Curved dark shoulder seam lines**: Raised `jacket.collar.fromZ` from `1.185` to `1.212`, tapered `jcollar_lift(z)` from `0` at `fromZ` to full `liftM` (`0.006`) by `jacket.topZ` (`1.218`) + `topLiftM * t^2` above, tapered `frontX` from `x_open(fromZ)` to `0.095`, and ended the side seam welt (`a_seam = 0`) below the armhole (`z = 1.12`) instead of on the shoulder slope.
+  2. **Stepped jacket-to-collar transition & lapel-vs-leaf kink**: Widened `jacket.openHalfTopM` from `0.085` to `0.092` and `jacket.collar.frontX` to `0.095` (with `leanToShirt.fromDeg: 62, fullDeg: 82`) so the jacket clears the `0.090 m` shirt collar band; smoothed the lapel notch and top-lift taper (`topZ = 1.214`, removed `-0.004` inward overhang); increased collar leaf density (`14x10 * DENS`), rounded the lower/outer leaf contour, and draped the leaves cleanly over both waistcoat and lapels (`overLapelM = 0.0115`, delayed below the jaw via `smooth((v - 0.14) / 0.22)`).
+  3. **Open throat toward P1 (M112) & tie knot**: Opened `sal_shirt` collar band at `±18°` (`collarOpen: {halfDeg: 18, dipM: 0.006, frontDipM: 0.024}`) and dipped the front shirt chest panel behind the tie knot so shaded neck skin shows in a V between the collar leaves; softened the tie knot dome (`knotSquareness = 2.0`, top station `[1.218, 0.010, 0.004]`) and added a mirrored wine-red tie neckband (`fromDeg: 11, toDeg: 34`) running under each leaf.
+
+Build & checks (MEASURED, `make_body.sh quick`, Blender 5.3.0):
+- `sal-body.film.glb` sha256: `d895e7677522bb997753f63bdc1829c97ade976bfdad6d292990063bdf433098` (determinism double-build byte-identical: `first == second`; `record.seated.film.json` sha256 `f7bed86f855fe7217ba728da34c8de281cea23fdeb67ad545e1b8fc9657008dd` byte-identical).
+- `sal-body.rough.glb` sha256: `13637b491ea9133eb05f4cc10b180f2e1a0ddab6f4c59d8ff34a99caed520e11`.
+- Film totals: `17214` points, `33552` triangles, `10` meshes, `8` materialSlots; `143` animations, `0` `samplersNotStep`, `0` `keysOffTheStepGrid`, `0` `channelsOnNeckOrHead`, `0` layer faults, `0` through faults, `0` table faults.
+- Rough totals: `6151` points, `11728` triangles, `10` meshes, `8` materialSlots; `143` animations, `0` `samplersNotStep`, `0` `keysOffTheStepGrid`, `0` `channelsOnNeckOrHead`, `0` layer faults, `0` table faults (`through` has 1 waistcoat-under-jacket point in `sal.action.pull-in-the-pot.1` at `[0.126, -0.129, 1.102]`, `5.3 mm`, same mesh region untouched from `D`).
+- `neck_turns.sh` on the 5 3-night live turns (MEASURED, `out/work/neck/turns_D2_final/`):
+  - `yaw0`: `in head 0/0/0/0`, `0.0 mm`, EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `yaw32`: `in head 463/123/0/0`, `18.7 mm` (was `22.8 mm` on `D`), EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `yawm32`: `in head 455/122/0/0`, `18.0 mm` (was `21.6 mm` on `D`), EYE skin outside `3`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `down31`: `in head 1293/204/435/24`, `28.9 mm` (was `33.1 mm` on `D`), EYE skin outside `314`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `up16.5`: `in head 172/51/0/0`, `12.8 mm`, EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+- `npx tsc --noEmit`: exit 0 (MEASURED). `npx vitest run tests/blender.sal.test.ts`: 17/17 passed (MEASURED).
+- Blind game-bench comparison sheets (`bench.page.ts`, `grade=page`, player's eye, 5 live turns `01.rest..05.up16`, film and rough, with P1 front neck crop from `out/work/sal/ref/P1.png` copy; ONE shared key `X`/`Y`):
+  - `out/work/sal_bench/call199_collar_polish_film.png`
+  - `out/work/sal_bench/call199_collar_polish_rough.png`
+  - `out/work/sal_bench/call199_collar_polish.key.txt`
+- `references/approved/` untouched (`git status --short references/approved` empty, MEASURED).
+
+## S9. Today, by sal_body_nine (the ninth builder), Dec 2, 2026, 9:13 PM to 10:22 PM MT.
 
 Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not
 judged), READ (a file says it; not run). Nothing here says a body, a pose or a picture is good or finished.
