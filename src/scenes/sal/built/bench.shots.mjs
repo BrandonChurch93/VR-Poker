@@ -112,10 +112,10 @@ try {
       { name: "05.up16", yaw: 0, pitch: -16 },
     ];
     for (const p of poses) {
-      await shot("collar", p.name, ({ yaw, pitch, degrees }) => {
+      await shot("collar", p.name, ({ yawDeg, pitchDeg, degrees }) => {
         const b = window.bench;
         b.view("head", degrees);
-        b.headTurn(yaw, pitch);
+        b.headTurn(yawDeg, pitchDeg);
         return { ok: true, picture: b.picture(), numbers: b.numbers() };
       }, { pose: p.name, yawDeg: p.yaw, pitchDeg: p.pitch, view: "head", degrees: headDegrees });
     }
