@@ -1,7 +1,7 @@
 # Sal's body: hand-over
 
-SECTION S7 (sal_body_seven, Dec 2, 2026, 5:44 PM MT) IS THE NEWEST AND STANDS FIRST; then S6 (sal_body_six, 3:45 PM MT);
-then section A.
+SECTION S8 (sal_body_eight, Dec 2, 2026, 8:00 PM MT) IS THE NEWEST AND STANDS FIRST; then S7 (sal_body_seven, 5:44 PM
+MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
 
 Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:49 PM MT, on the file
 sal_body_four wrote at 12:07 PM MT (and sal_body_three before it, 9:37 AM MT). Labels: MEASURED (I ran it and read the
@@ -11,7 +11,405 @@ last build); this file says what is next. SECTION A IS TODAY'S AND COMES FIRST. 
 sections 1 to 8 the third builder's, kept where they still hold; where section A says a thing changed, section A
 holds. In sections 0 to 8 "today" is their writer's hour, and every count of "126" or "129" performances is 133 now.
 
-## S7. Today, by sal_body_seven (the seventh builder), Dec 2, 2026, 4:26 PM MT on. THE NEWEST SECTION: read it first
+## S8. Today, by sal_body_eight (the eighth builder), Dec 2, 2026, 6:24 PM MT on. THE NEWEST SECTION: read it first
+
+Written 7:27 to 8:00 PM MT. ITS TOP IS S8.A TO S8.D, in the order the lead asked at 7:34 PM MT (the collar before
+and after; the draw; job 3; the commands and the whole run). S8.0 to S8.9 under them are the detail. Where this section and an older one differ, this one holds. Labels: MEASURED (I ran it and
+read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not judged), READ (a file says it; not
+run). Nothing here says a body, a pose or a picture is good or finished.
+
+Commits of mine on `agent/blender-sal`, oldest first: 0fe953e9 (the record holds no time), 89c94de7 (the collar),
+acd76e7a (the draw's three trial rows), ada7ab11 (the merge of main's 8f7245d7, join 32, at 7:37 PM MT; it changed no
+file under `pipeline/blender`), and the commit that holds this file with three measuring tools (`neck_turns.sh`,
+`neck_turns_sum.py`, `neck_steps.sh`; no build moves with it). Main stood at 7c7f3f10 at every fetch before 7:34 PM;
+the branch held it already.
+
+### S8.A THE COLLAR, before and after, the worse numbers first (the lead, 7:34 PM MT: NOT RULED; a fresh reviewer reads the neck sheet by its letters first; the scene pushes no table of acd76e7a until then)
+
+Before = 9227e7e8 (the seventh's). After = 89c94de7 (mine; the same body files on acd76e7a and on the merged tip).
+All MEASURED by me on both builds unless marked. Rays are 1 mm by 1 mm, home pose, eye / front.
+
+| What | Before | After | |
+| --- | --- | --- | --- |
+| Jacket points in the head, live turn yaw 32 left / right | 65 / 63 | 113 / 112 | WORSE |
+| Jacket points in the head, chin down 28 / 31 | 133 / 146 | 190 / 218 | WORSE |
+| Jacket points in the head, chin up 16 | 36 | 44 | WORSE |
+| The yaw at which the jacket's count first leaves 0 (by 2 degrees) | 10 | 8 | WORSE |
+| Shirt points in the head, yaw 20 / 32 / 60 left | 121 / 314 / 591 | 127 / 330 / 609 | WORSE |
+| Cloth seen through the skin from the eye, yaw 6 left (shirt rays) | 2 | 5 | WORSE |
+| Rays on the leaves | 193 / 260 | 551 / 595 | MORE (the leaf runs to 72 degrees, was 56) |
+| Cream between jowl and jacket on the eye's still, widest, `neck_read.py` C | 104 px (0.342 W) | 118 px (0.388 W) | WIDER |
+| The same, mean | 36.7 px (0.121 W) | 57.1 px (0.188 W) | WIDER |
+| The same on the front still, widest (W moved 177 > 157) | 68 px (0.384 W) | 72 px (0.459 W) | WIDER |
+| Film points / triangles | 16,160 / 31,456 | 16,400 / 31,936 | MORE |
+| Shirt points in the head, chin down 8 / 16 / 31 | 220 / 576 / 1030 | 214 / 560 / 1022 | fewer |
+| Skin seen outside the shirt from the eye, chin down 16 / 28 / 31 | 10 / 316 / 400 | 9 / 320 / 408 | 1 fewer, 4 more, 8 more |
+| Gap all round, least, mm (at degrees) | 3.1 (-20) | 3.1 (-20) | the same |
+| Shirt to skin at home, least, mm | 2.3 | 2.3 | the same |
+| Rays behind, from his right and from his left | 0 | 0 | the same |
+| Cloth points in the head at every step of every row | 0 at 5,059 steps (STATED, S7.1) | 0 at 5,085 steps | the same |
+| Least shirt to skin at any step, mm | 1.6 (STATED, S7.1) | 1.6 (the cuff, S8.4) | the same |
+| Rays on the facing | 1129 / 950 | 292 / 166 | fewer; NOT 0 |
+| Rays on the inside of the jacket | 262 / 371 | 203 / 196 | fewer; NOT 0 |
+| Rays to all that lies behind (facing + inside of jacket + inside of band) | 1391 / 1323 | 495 / 364 | fewer; NOT 0 |
+| Gap all round, widest, mm (at degrees) | 14.0 (-70) | 12.0 (-70) | narrower |
+| Places of 36 (by 10 degrees) where the gap is wider / narrower | | 0 / 6 | |
+| Dark between jowl and jacket, widest, front still / eye still, `neck_read.py` D | 30 px / 22 px | 9 px / 21 px | less |
+
+NOT MET: the rays behind are not 0. Where the 292 on the facing land from the eye (MEASURED, `whereTheyLand`, degrees
+round the neck, -90 his front): -160: 112, -150: 32, -30: 110, -40: 33, four other bins 5 together. That is 60 to 70
+degrees from his front on each side. The 203 on the inside of the jacket: -150: 42, -140: 60, -50: 60, -40: 40 (40 to
+50 degrees from his front, ahead of where the lean begins at 45).
+
+THE ONE SENTENCE, what would bring the jacket's points in the head at the live turns back down: of what was MEASURED,
+only taking `jacket.collar.leanToShirt` out of `body.json` does it (MEASURED 7:58 PM MT on the trial with the leaf to 72 and no lean: 65 at yaw 32 left, 146 at chin down 31, 36 at chin up 16, the numbers of before), and it puts the rays on the facing back to
+640 / 542 (the trial with the leaf to 72 only, S8.2).
+THE TRIALS, MEASURED (jacket points in the head; rays on the facing at home). The first four rows do NOT bring them
+down; the first three were read at 7:40 PM MT:
+
+| `leanToShirt` | Yaw 32 left | Chin down 31 | Chin up 16 | Facing, eye / front |
+| --- | --- | --- | --- | --- |
+| `gapM` 0.002, from 45 to 75 degrees (pushed) | 113 | 218 | 44 | 292 / 166 |
+| `gapM` 0.006 | 110 | 218 | 44 | 324 / 228 |
+| `gapM` 0.010 | 109 | 213 | 44 | 386 / 298 |
+| `gapM` 0.002, from 55 to 85 degrees, the leaf not closing (MEASURED 7:58 PM) | 110 | 209 | 44 | 343 / 222 |
+| no `leanToShirt`, the leaf to 72, not closing (MEASURED 7:58 PM) | 65 | 146 | 36 | 640 / 542 |
+
+NOT TRIED: the collar's rim weighted partly to the bone `neck` (way 1a of S8.3). By how much it would bring them down:
+UNKNOWN. Four more trial files stand unbuilt in my notes (the lean from 35 to 65, 25 to 55, 30 to 75 and 15 to 45
+degrees): the next builder writes them as copies of `body.json` with those two numbers; each is 30 s to build and read.
+
+### S8.B THE DRAW, way B, a TRIAL (M83; acd76e7a): the rows, and what the scene must do to play them
+
+MEASURED on the film record (15 steps a second):
+
+| Row | Steps | Seconds | The card leaves | Starts in / ends in | `lead` |
+| --- | --- | --- | --- | --- | --- |
+| `sal.trial.draw.take-the-deck-up.1` | 12 | 0.800 | none | `table` (2 steps) / `deck_hold` (held 1) | 2 |
+| `sal.trial.draw.one-card-to-you.1` | 7 | 0.467 | step 1 of the row, to You | `deck_hold` (0 steps) / `deck_hold` (held 2) | 0 |
+| `sal.trial.draw.one-card-to-donnie.1` | 7 | 0.467 | step 1 of the row, to Donnie | the same | 0 |
+
+Every count 0 on the three. BY ARITHMETIC, not played in any scene: the player's first card leaves 0.867, 1.333,
+1.800, 2.267 s after the chain's start, behind 0, 1, 2, 3 cards to Donnie (M83's mark is 2.5 s; the engine's wait
+before the row comes on top and is UNKNOWN to me). The built whole-draw rows .1, .2, .3 are not touched.
+
+WHAT THE SCENE MUST DO (all STATED by the scene's owner at 6:34, 7:11 and 7:14 PM MT, or READ in the record; nothing
+of it is built on the scene's side, and nothing in the body's folder waits on it):
+1. Pick the pieces by name. Today `played.ts` line 108 picks one row by name and variant, a whole draw; the three
+   trial rows have ids of their own so that nothing picks one as a whole draw. A chain needs new code there.
+2. Play them end to start with NO blend: step 0 of a row right after the last step of the row before. The join costs
+   no step: a "one card" row has `lead` 0 and starts in `deck_hold`, where the row before ends.
+3. Read from each row of the record: `chain.piece`, `chain.to` (the seat: `You`, `Donnie`, the names `cardLeaves[].to` holds), `chain.startPose`,
+   `chain.endPose`, `chain.leadSteps`, `steps`, `cardLeaves`. The scene's tool reads today `laughBeat` and a row's
+   `name, what, steps, held, cigar, shows`; it does NOT read `cardLeaves`. `npm run sal:played` is to write
+   `drawnByPlace` into `seconds.json` from `cardLeaves` (the scene's owner's job, not begun).
+4. One draw = `take-the-deck-up` once, then one "one card" row for each card in the order of the seats, then "put
+   the deck down". NOT MADE: "put the deck down", "take the old cards of <place>", one card to Vince, one card to
+   Sal. Until "put the deck down" stands a chain ends in `deck_hold` and not at home: NOTHING MAY FOLLOW IT in a
+   night, so no chain can be played in a scene yet.
+5. `tests/scene.sal.played.test.ts`, `tests/scene.sal.places.test.ts` and `tests/scene.sal.joined.test.ts` fail today
+   (S8.D): the scene's tables are of the body file before 89c94de7. They are the scene's to build again, after the
+   collar is ruled (the lead, 7:34 PM MT).
+
+### S8.C JOB 3, in its order. NOTHING OF IT IS BEGUN
+
+Not one row of `actions.json` and not one pose was changed for job 3. In the order of A.4 and A.5 (read there):
+1. A2: the rows that show one move to the reviewers though their step lists differ (use.clippers.newhair /
+   use.tonic.grow; use.ball.head / use.clippers.sides; the call, raise and pushed-bet rows; fold). NOT BEGUN.
+2. A7: shuffle 1, the right wrist at steps 15 to 46 (MEASURED by the fifth: 31 to 35 degrees); the left cuff: not
+   measured. NOT BEGUN.
+3. A9: push-a-bet 1, the hand held in the air and the thumb at step 17. NOT BEGUN.
+4. B: measure first (the list of A.4 point 5). NOT BEGUN.
+5. A.5's BODY points: the money's hand; call-the-ante 1's pat (122.5 mm over the table at step 5, 72.5 mm at step 8,
+   MEASURED by the seventh); the rest in A.5's order. NOT BEGUN.
+Also open, not job 3: the rough record's 8 rows with 1 waistcoat point through the jacket (S8.0), not looked into;
+the turn's two ways, for the manager (S8.3); no reviewer has read the sheet.
+
+### S8.D Every command I ran, with its minutes (MEASURED on this machine, 4 cores, 7 GB), and the whole run
+
+- `bash pipeline/blender/install.sh`: 403 from download.blender.org; the mirror `mirror.ocf.berkeley.edu` gave the
+  same archive. Minutes not kept.
+- `bash pipeline/blender/sal/make_body.sh`: 14 min 54 s (6:26:25 to 6:41:19 PM, trials beside it); 19 min 26 s
+  (7:00:40 to 7:20:06 PM, the every-step run beside it). `make_body.sh quick`: 5 to 6 min.
+- One trial of the collar (a copy of `body.json`; `.tools/blender/blender --background --factory-startup --python
+  pipeline/blender/sal/build_body.py -- config/showcase.json <copy> out/t/<name> --pose=seated --level=film --export
+  --actions=pipeline/blender/sal/actions.json --only=sal.action.lean-back`): 11 to 14 s. Then `neck_gap.py --
+  <glb> out/work/look/ict_facekit/sal-head.film.glb <out.json> sal.action.lean-back.1:0 record=<record> inner inhead
+  between widths map=<map.json>`: 15 to 20 s. With `--stills --neckStills=<dir>
+  --neckTurn="32,0;-32,0;0,31;0,-16.5"`: 2 min 9 s to 2 min 44 s.
+- The same build with no `--only` (all 136 rows, film, no pictures): 3 min 18 s. Run again at 7:38 PM on the merged tip
+  ada7ab11 with two trials beside it (minutes not kept; under 3 min): the film file's sha256 the same, 45bf5d0f...;
+  the record differs in its `export.file` line only, the folder I built into. Rough: 1 min 15 s. Only the draw's six
+  rows (`--only=sal.trial,sal.action.deal-the-draw`): 15 s.
+- `bash pipeline/blender/sal/neck_steps.sh` (new; every step of every row, four runs side by side): 8 min 3 s for
+  5,085 steps with the full build beside it (run then from my scratch copy of it). The file as committed, run once at
+  7:41 PM on the three trial rows (`neck_steps.sh out/work/sal /tmp/ns sal.trial`): 9 s, 26 steps, 0 points.
+  The file as committed has NOT been run on all rows.
+- `bash pipeline/blender/sal/neck_turns.sh <folder> <out>` (new; 46 live turns, `inner inhead seen`, and the table of
+  `neck_turns_sum.py`): 55 s (7:41 PM, the file as committed, on the pushed build; its numbers the same as the
+  table of S8.3). One turn: 3 s.
+- `python3 pipeline/blender/sal/neck_read.py <picture> p1|built <box> <chin row> [out.png]`: under 1 s.
+- `python3 pipeline/blender/sal/neck_sheet.py out/t/base/neck out/t/c4s/neck out/work/sal/ref/P1.png
+  out/t/sheets/neck-close.png`: 4 s.
+- `git fetch origin` then `git merge --no-ff -m "Merge main 8f7245d7 (join 32) into agent/blender-sal" -m
+  "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`: under 10 s, no conflict (ada7ab11).
+- `npx tsc --noEmit`: about 20 s, no output. `npx vitest run tests/blender.sal.test.ts`: under 1 s, 17 of 17.
+- THE WHOLE `npx vitest run`, alone, twice:
+  - RUN 2, of the MERGED tip ada7ab11 (main's 8f7245d7 in it), with this file, `README.md` and the three new tools
+    in the tree and not yet committed, nothing else running: 7:42:24 to 7:58:06 PM MT, 941 s. MEASURED: 177 files:
+    174 pass, 3 fail. 1,904 tests: 1,899 pass, 3 fail, 2 skipped. The three that fail, none in my folder, all the
+    scene's tables against the body file of 89c94de7 (the scene pushes no table until the collar is ruled):
+    `tests/scene.sal.played.test.ts` ("sal.action.idle-at-the-table.4: expected [] to have a length of 1");
+    `tests/scene.sal.places.test.ts` ("eyes[2] of src/scenes/sal/built/places.json is -0.659, the files give
+    -0.6604: run npm run sal:places"); `tests/scene.sal.joined.test.ts` (the cigar at `moveOwnThing`: "expected 0 to
+    be greater than 0").
+  - RUN 1, of acd76e7a, BEFORE the merge, nothing else running: 7:25:04 to 7:37:06 PM MT, 722 s. MEASURED: 157
+    files: 152 pass, 5 fail. 1,703 tests: 1,696 pass, 5 fail, 2 skipped. The same three, and
+    `tests/pipeline-faces.test.ts` (row_moods.json) and `tests/sound.notebuy.test.ts` (the laugh's string), which
+    pass on the merged tip.
+
+### S8.0 What the files are now (MEASURED, full build 7:00:40 to 7:20:06 PM MT)
+
+- sha256 film `45bf5d0f880d8609bea5c60375565bb3a42f0f1dcd37672daca0f00bb2cae5b1` (4,229,348 bytes); rough
+  `2bc8347ad066203a25fe356f98ee8aa28db2a0a5fa6b3bd2e79d8d8879baf7c7` (3,406,556 bytes). Records: film
+  `65ef155fcc58db8cec75371393e760fd539d859dab59b99883f6a2ec6e510de9`, rough
+  `a9712e74d514df82cf9736592dcceb62b0c5ea32f666dd3538561f35bd7a60e4`. The film file AND its record built twice: the
+  same (`out/work/sal/same.json` now holds `recordFirst` and `recordSecond` too).
+- 136 rows (the 133 and three trial rows of the draw), 5,085 steps. Film: every count 0 (layer points, through points,
+  table points, reach short, wrist moved, hand in trunk, lower sleeve in trunk, thigh); `touchTried` 6 of 6,
+  `handInHeadTried` 3 of 3. The 133 old rows: `moveSha` and `steps` the same as before (MEASURED, all 133).
+- Film 16,400 points, 31,936 triangles (were 16,160 and 31,456: the jacket's collar has 240 points more); rough 5,873
+  and 11,184. 51 bones, 10 meshes, 8 material slots: as before. No node new or renamed.
+- FOUND, NOT MINE, NOT MENDED: the ROUGH record has 8 rows with 1 point of `sal_waistcoat` through `sal_jacket`
+  (3.0 to 3.1 mm; the point at rest x 0.151, y -0.121, z 1.102, at the chest): `sal.action.pull-in-the-pot.1` and `.3`,
+  `sal.action.match-the-keys.1`, `sal.action.push-the-pot.1` and `.3`, `sal.act.E5.04.1`,
+  `sal.answer.use.firecrackers.single.sal.1`, `sal.answer.use.extinguisher.blast.sal.1`. The same 8 on 0fe953e9
+  (MEASURED in a worktree of it). The Counts line of `RESULTS.md` reads the film record only.
+- A.6.1 (`RESULTS.md` section 3b): no line of the section differs from 0fe953e9's (MEASURED by diff).
+- `npx vitest run tests/blender.sal.test.ts`: 17 of 17 (15 + the record's test + the chain's test).
+
+### S8.1 The record is the same from the same source (job 0; 0fe953e9)
+
+The record held a top-level `seconds` (the build's own run time), so two builds of one source gave two sha256.
+`build_body.py` no longer writes it into the file (it still prints it on the `RECORD` line); `make_body.sh` `same()`
+keeps the record's two sha256 beside the file's; one test (`the record is the same from the same source`). MEASURED:
+the film record built twice, the same; the two glb did not move with this commit.
+
+### S8.2 THE COLLAR (S7.1; 89c94de7). What a ray on the facing is, what was built, what is NOT met
+
+WHAT IT IS, on the picture (MEASURED, `neck_read.py`, new numbers C and D: the cream and the dark between the neck's
+last skin pixel and the jacket, row by row from the rim down 0.45 W; picture left = his right, front view):
+
+| Picture | W px | C widest px (share of W) | C mean px (share) | D widest px, rows |
+| --- | --- | --- | --- | --- |
+| P1's copy (box 380,412,650,560; chin row 464) | 152 | 57 (0.375) | 21.1 (0.139) | 20, 47 |
+| 9227e7e8, front still (box 130,240,510,436; chin 318) | 177 | 68 (0.384) | 29.2 (0.165) | 30, 54 |
+| 89c94de7, front still | 157 | 72 (0.459) | 20.9 (0.133) | 9, 38 |
+| 9227e7e8, eye still (box 60,236,580,436; chin 330) | 304 | 104 (0.342) | 36.7 (0.121) | 22, 61 |
+| 89c94de7, eye still | 304 | 118 (0.388) | 57.1 (0.188) | 21, 29 |
+
+P1 picture right: C 58 px (0.382 W), mean 26.3, D 2. Built picture right: UNKNOWN by this rule (the cigar's side; the
+rule lands on the leaf). The rule's W moves with the picture (177, 157), so the shares are rough. READ OF IT: P1 has
+cream between jowl and lapel (0.38 W at its widest): the shirt collar's leaf. On 9227e7e8 the facing's rays from the
+eye were of two kinds: that cream ramp at 50 to 70 degrees from his front (710 of 1129), and at each side a level
+cream floor seen over the jacket's shoulder with the jacket's dark inside round it (419). P1 has no like of the
+second: on its three views the jacket's collar lies against the shirt's (SEEN).
+
+WHY (MEASURED on the code and the record): at his sides the band stands 82 to 89 mm from the neck's axis; the rim of
+the jacket's collar followed the trunk at 113 to 120 mm (the trunk's profile is 0.25 m wide at z 1.18 and 0.108 at
+1.235). The facing was a level floor 25 to 33 mm wide between them, 10 mm under the jacket's rim; at home he leans 10
+degrees forward and the eye looks into that ring through its open front.
+
+WHAT IS BUILT, three numbers of `body.json`:
+- `jacket.collar.leanToShirt` {aboveZ 1.220, gapM 0.002, fromDeg 45, fullDeg 75}: above z 1.220 (the jacket shell's
+  top is 1.218) the jacket's collar leans in to the band, to 2 mm off it at the rim, growing from 45 to 75 degrees
+  from his front (`jacket_collar()` and `jcollar_pt()` in `build_body.py`; the facing's outer edge follows it).
+- `shirt.leaf.outerDeg` 56 > 72: the leaf's fold runs further round.
+- `shirt.leaf.closeFromDeg` 56: from there to 72 the leaf's top edge comes in to the band (0.5 mm off it) and 1 mm
+  under the band's rim.
+`shirt.collarClearFrontM` 0.014 kept. Without the two new keys the film file is byte for byte the old one (MEASURED).
+
+THE TRIALS, one change at a time (MEASURED, `neck_gap.py ... sal.action.lean-back.1:0 record=... inner inhead between`;
+rays from the eye / from the front; all with 0 cloth points in the head and 2.3 mm shirt to skin at home):
+
+| Build | On the facing | Inside of the jacket | The leaves | Gap widest / least mm | Places wider than 9227e7e8 |
+| --- | --- | --- | --- | --- | --- |
+| 0416297b (the seventh's table) | 647 / 710 | 313 / 391 | | | |
+| 9227e7e8 | 1129 / 950 | 262 / 371 | 193 / 260 | 14.0 / 3.1 | |
+| the leaf to 72 only | 640 / 542 | 262 / 371 | 682 / 688 | 12.0 / 3.2 | 2 |
+| the lean only (from 55 to 85 degrees) | 832 / 630 | 212 / 221 | 193 / 260 | 14.0 / 3.1 | 0 |
+| both (55 to 85) | 343 / 222 | 212 / 221 | 682 / 688 | 12.0 / 3.2 | 2 |
+| both, the lean from 45 to 75 ("c3") | 165 / 71 | 203 / 196 | 678 / 670 | 12.0 / 3.2 | 2 |
+| c3 + the leaf closing on the band = 89c94de7 | 292 / 166 | 203 / 196 | 551 / 595 | 12.0 / 3.1 | 0 |
+
+Thrown away, with their numbers: the whole collar leaned from its foot (facing 805, inside of the jacket 677: the
+shell's top edge came out bare, a black horn along each shoulder), and the same with the facing's floor raised (767,
+672).
+
+THE PULL-APART, both shown, not picked by taste: c3 has the fewest rays, and the rule's gap is WIDER at two places,
+-170 degrees 3.8 > 11.1 mm and -20 degrees 3.1 > 10.4 mm. What the rule takes there is the highest shirt point of the
+10 degrees: with the leaf run on to 72 that is the leaf's top edge (1 mm over the band's rim, 4.5 mm outside the
+band; rim over the old top 27.5 > 28.5 mm), not the band, which did not move. The lead's rule is "no wider than the
+seventh's by 10 degrees", so 89c94de7 is the build with the leaf closing on the band: wider at 0 of 36 places,
+narrower at 6 (12.0 > 4.9, 11.9 > 4.9, 14.0 > 11.8, 14.0 > 12.0, 12.4 > 5.1, 12.4 > 5.2), and 127 / 95 rays more on
+the facing than c3. c3 is one key away: delete `closeFromDeg`.
+
+MEASURED on 89c94de7 and the full build: from his right and his left 0 rays behind (as before; by the rule's
+construction a side view cannot count one); inside of the band 0 / 2; 0 cloth points in the head at each of the
+5,085 steps (shirt, tie, waistcoat, jacket); least shirt to skin at any step 1.6 mm (S8.4); widest gap at any step
+12.0 mm.
+
+WORSE, MEASURED: jacket points in the head at the live turns rose (S8.3); the leaves' rays rose 193 > 551 (eye) and
+260 > 595 (front); by the picture's rule the cream between jowl and jacket is wider on the eye's still (table above).
+
+NOT MET: "no ray ... passing between the jowl and the collar to anything behind" from the eye and the front. To what
+lies behind (facing + inside of the jacket + inside of the band): eye 1391 > 495, front 1323 > 364. Not 0. The
+inside-of-the-jacket rays left (203 / 196) land at 40 to 50 and 140 to 150 degrees: a thin line along the jacket's
+front edge beside the leaf (SEEN on `map=`'s letters; which face it is: UNKNOWN). Where the facing's 292 from the eye
+land by 10 degrees: S8.A.
+
+THE SHEET: `out/t/sheets/neck-close.png`, `.jpg`, `.key.txt` (not tracked; sent to the lead at 6:58 and 7:24 PM MT).
+Made by `neck_sheet.py` from `--neckStills` of two builds; codes only on it.
+
+### S8.3 THE LIVE TURN: MEASURED, NOTHING BUILT (the lead, 7:01 PM MT: "Build nothing for either way")
+
+What the faces' code can reach (READ on origin/agent/faces): `src/faces/body.ts` holds no limit; `src/faces/live.ts`
+holds the look to `faces.live.headMaxDegrees` (yaw 60, up 20, down 28); the accents `nod`, `lift` and the listener's 4
+degrees are added. The scene MEASURED 32.09 yaw, 31.00 down, 16.47 up over three nights.
+
+MEASURED (home pose, `turn=<yaw>,<down>`, `inner inhead seen`; A = 9227e7e8, B = 89c94de7). Points in the head
+shirt/jacket/tie/waistcoat; from the EYE, rays of 1 mm by 1 mm: skin seen outside the shirt, cloth seen inside the
+head, cloth the head hides:
+
+| Turn | A in head | B in head | A eye | B eye |
+| --- | --- | --- | --- | --- |
+| yaw 8 left | 0/0 | 0/3 | 0, 1, 0 | 0, 0, 2 |
+| yaw 10 left | 0/3 | 0/9 | 0, 0, 22 | 0, 3, 51 |
+| yaw 12 left | 18/6 | 18/18 | 0, 1, 122 | 0, 1, 159 |
+| yaw 16 left | 58/12 | 58/30 | 0, 0, 385 | 0, 0, 410 |
+| yaw 20 left | 121/24 | 127/53 | 0, 0, 725 | 0, 0, 749 |
+| yaw 32 left | 314/65 | 330/113 | 0, 0, 1963 | 0, 0, 2022 |
+| yaw 60 left | 591/155 | 609/246 | 60, 1, 3327 | 58, 3, 3234 |
+| yaw 12 right | 24/6 | 24/15 | 0, 0, 129 | 0, 0, 167 |
+| yaw 16 right | 72/12 | 72/30 | 0, 0, 398 | 0, 0, 424 |
+| yaw 20 right | 132/24 | 141/53 | 0, 0, 694 | 0, 0, 734 |
+| yaw 32 right | 315/63 | 330/112 | 4, 0, 1983 | 4, 0, 2029 |
+| chin down 2 | 4/0 | 4/0 | 0, 0, 0 | 0, 0, 0 |
+| chin down 4 | 34/0 | 34/0 | 0, 0, 0 | 0, 0, 0 |
+| chin down 8 | 220/0 | 214/0 | 0, 0, 1641 | 0, 0, 1641 |
+| chin down 16 | 576/12/49/0 | 560/12/49/0 | 10, 0, 3433 | 9, 0, 3426 |
+| chin down 28 | 987/133/65/12 | 968/190/65/12 | 316, 0, 7231 | 320, 0, 7271 |
+| chin down 31 | 1030/146/65/24 | 1022/218/65/24 | 400, 0, 8943 | 408, 0, 9000 |
+| chin up 4 | 2/0 | 2/0 | 0, 0, 4 | 0, 0, 4 |
+| chin up 8 | 38/3 | 38/3 | 0, 1, 936 | 0, 3, 936 |
+| chin up 16 | 138/36 | 140/44 | 0, 0, 2288 | 0, 0, 2288 |
+
+From the front at chin down 31: 585, 0, 9243 (A); 593, 0, 9295 (B). The whole sweep (46 turns each, eye and front):
+`out/t/m/seen_table.txt` (not tracked).
+- The count of points first leaves 0 (by 2 degrees): shirt at yaw 12, chin down 2, chin up 4 on both; jacket at yaw
+  10 on A and 8 on B. One lone shirt point at yaw 2 (14.0 mm deep; none at 4 to 10) on both: UNKNOWN whether it is
+  the inside rule's error.
+- WHAT SHOWS: cloth seen through skin is 0 to 5 rays at every turn inside the three nights' reach (5 shirt rays at
+  yaw 6 on B, 2 on A). What the eye meets is skin: the jowl stands over the collar and the cloth in the head lies
+  behind it, hidden. Skin seen outside the shirt: 0 to chin down 12 and at every yaw to 32 (4 at 32 right), 9 at chin
+  down 16, 320 at 28, 408 at 31 (B). In the headset's pixels: UNKNOWN (the rule counts rays 1 mm apart at the neck's
+  middle plane).
+- The still pair at the worst seen turn inside the reach, chin down 31: cells A7, A8, B7, B8 of the sheet. SEEN: no
+  cream or purple inside the face's outline on either; the chin covers the collar's front.
+- HISTORY: before the seventh's mend the same turns held 41 (yaw 32) and 599 (chin down 31) shirt points.
+
+THE TWO WAYS, for the manager's ruling; NEITHER IS BUILT, neither is tried:
+1. THE COLLAR FOLLOWS THE TURN.
+   - (1a, the body's folder only) The collar's upper band, the leaf and the leaned part of the jacket's collar are
+     weighted today `chest` 1.0. Weight the rim partly to the bone `neck`, which takes `faces.live.neckShare` (0.4) of
+     the live turn. Moves: `pipeline/blender/sal/build_body.py` (the collar's weights), `body.json` (one share),
+     `tests/blender.sal.test.ts` (the rim's weights), both files and both records' sha256 (the scene's owner). No
+     file of the faces. The bone `head` still takes 0.6 of the turn through the collar. By how much the counts fall:
+     UNKNOWN; and an action that bends the neck bone would then move the collar too (no action keys the neck today:
+     `actions.json` rules.note).
+   - (1b, a node the faces drive) A new bone under `chest` that carries the collar's rim; `src/faces/body.ts` (the
+     faces' owner) finds it by name and turns it by a share of the live yaw and pitch; one config key for the share
+     (`config/showcase.json`, the lead's; `src/core/required-keys.json`, the engine's); `src/faces/CONTRACT.md`;
+     tests `tests/faces.*.test.ts` (the faces' owner) and `tests/blender.sal.test.ts` (the node, the weights); the
+     scene's tests where they name nodes. The other men's bodies need the node, or the code must take its absence.
+2. THE REACH IS HELD UNDER THE FIRST DEGREE. `faces.live.headMaxDegrees` in `config/showcase.json` (the lead's file)
+   from yaw 60, up 20, down 28 to under yaw 12 (8 for the jacket on 89c94de7), up 4, down 2; `src/faces/live.ts`
+   adds `nod`, `lift` and the listener's 4 degrees on top (the faces' owner), so their sum must be held too; the
+   tests that pin those numbers (`tests/faces.config.test.ts` and the live layer's tests: the faces' owner). Cost,
+   STATED by the numbers: the head would turn at most a fifth of the 32 degrees and a fifteenth of the 31 the three
+   nights reached; the eyes would carry the look. It holds for every man unless the key is made per man.
+What `seen` adds to the choice: the count of points in the head does not say what the player sees; by `seen` it is
+skin over cloth at every turn inside the reach.
+
+### S8.4 The two steps where the shirt stands 1.6 mm from the skin (S7.1): NOT THE COLLAR, no mend
+
+MEASURED (`neck_gap.py` now prints `shirtToHeadSkinLeastAt`: where the nearest shirt point stands): at step 9 of
+`sal.act.G5.13.1` and of `sal.answer.use.tonic.grow.sal.1` the nearest point is #3276, 112.4 mm from the neck's axis
+and 222 mm OVER the collar's old top: the shirt's cuff beside the top of his head, as both hands stand open there. At
+steps 0, 8 and 10 the nearest point is the band's, 2.3 mm, at -9 degrees. The rim's gaps do not move at step 9; 0
+hand points in the head.
+
+### S8.5 THE DRAW, way B, A TRIAL (M83; acd76e7a). Three rows; NO OTHER ROW IS MADE until the lead has read the numbers
+
+`actions.json`, after the third built draw (which is not touched, nor are .1 and .2):
+- `sal.trial.draw.take-the-deck-up`: start `table`, beats [deck_pick, 2, 3], [deck_hold, 2, 1], chain {piece "take
+  the deck up"}.
+- `sal.trial.draw.one-card-to-you` and `sal.trial.draw.one-card-to-donnie`: start `deck_hold`, `lead` 0, beats
+  [deal_to_player or deal_to_left, 0, 3], [deck_hold, 0, 2], chain {piece "one card", to "You" or "Donnie"}.
+`actions.py`: a row's `lead` (how many steps of its start pose it draws first; default `rules.leadSteps`, 2) and
+`chain`; the record's row carries `chain` {piece, to, startPose, endPose, leadSteps}. The ids are their own so that
+nothing picks a piece as a whole draw (the scene picks by name and variant: `played.ts` line 108, STATED by the
+scene's owner, who also STATED: two rows chain with no blend; the join costs no step when the second row's step 0 is
+the pose after the first's last).
+
+MEASURED on the film record:
+
+| Row | Steps | Seconds | The card leaves | Starts / ends |
+| --- | --- | --- | --- | --- |
+| `sal.trial.draw.take-the-deck-up.1` | 12 | 0.800 | none | `table` (2 steps) / `deck_hold` (held 1) |
+| `sal.trial.draw.one-card-to-you.1` | 7 | 0.467 | step 1 of the row, to You | `deck_hold` (0 steps) / `deck_hold` (held 2) |
+| `sal.trial.draw.one-card-to-donnie.1` | 7 | 0.467 | step 1 of the row, to Donnie | the same |
+
+Every count of the Counts line 0 on the three; hand in the head 0; hand over the face 0.0.
+BY ARITHMETIC (not played in a scene): the player's first card leaves at chain step 12 + 7 k + 1 after k cards to
+Donnie: 0.867, 1.333, 1.800, 2.267 s for k = 0 to 3. The first card of all: 0.867 s (the built row .1: 1.000 s).
+With 8 steps a card (`deck_hold` held 3, as the built rows hold it between men): 0.867, 1.400, 1.933, 2.467 s. The
+engine's wait from the press to the row's start comes on top (UNKNOWN to me: `src/capture/testing/drawwait.ts` on
+`agent/core`): at 7 steps it may be 0.233 s at most for the player's card behind three of Donnie's to keep 2.5 s.
+GIVEN UP: at 7 steps, one held step of the deck hand between men; in the take-up, `deck_hold` held 1 step before the
+first flick, not 3.
+DIFFERENT FROM THE LEAD'S WORDS: the take-up begins in `table`, not `deck_hold` (the deck lies on the felt).
+NOT MADE: "take the old cards of <place>", "put the deck down", one card to Vince and to Sal. A chain of today's
+pieces ends in `deck_hold`, not at home: nothing may follow it in a night. The scene's next owner writes
+`drawnByPlace` into `seconds.json` from `cardLeaves` (`npm run sal:played`; STATED 7:11 PM MT) once the rows stand.
+
+### S8.6 NOT done. The next builder's list, in order
+
+1. The collar's rays are not 0 (S8.A, S8.2, NOT MET), and the collar is NOT RULED: a fresh reviewer reads the neck
+   sheet first (the lead, 7:34 PM MT). Find which face the jacket's 203 are. The turn waits for the manager's ruling
+   (S8.3).
+2. The draw: the lead's word on the three rows' numbers, then the other pieces (S8.5).
+3. Job 3 (S8.C): A.4 in its order: A2, A7 (shuffle 1's right wrist), A9, B (measure first). NOT BEGUN by me.
+4. A.5's BODY points (the money's hand; call-the-ante 1's pat: 122.5 mm over the table at step 5, 72.5 mm at step
+   8). NOT BEGUN.
+5. The rough file's 8 through points (S8.0). Not looked into.
+6. No reviewer has seen the sheet. I did not judge it.
+
+### S8.7 and S8.8 Every command with its minutes, and the whole run: they stand in S8.D, at the top
+
+### S8.9 Rules I kept, and what I got wrong
+
+- `sal.json` not written. `references/approved/` not opened for writing; `git status --short references/approved`
+  printed nothing before each commit. No paid service, no credential. Merge only, never a rebase, never a force: main was
+  in the branch at every fetch until 7:34 PM MT; then one merge, a command of its own (ada7ab11). No number of the kit or the config relaxed. One test changed: the count of
+  rows that deal is 8 (was 6), because two trial rows deal one card each; no assertion taken away.
+- WRONG: heartbeat 3 says "7:27 PM MT" in its first line; the clock read 7:24. I wrote the time before reading it.
+- WRONG at first: I ran the every-step check on trial c3 for 6 minutes before the gap's table showed c3 breaks the
+  lead's rule at two places; I stopped it at 3,084 of 5,059 steps (all 0 so far) and ran it whole on the pushed build.
+- My trial scripts lived in /tmp and are not in the repo; S8.D says what each ran. Two of them are in the repo now
+  as `neck_turns.sh` (with `neck_turns_sum.py`) and `neck_steps.sh`.
+
+## S7. By sal_body_seven (the seventh builder), Dec 2, 2026, 4:26 PM MT on. Read S8 first
 
 Written 5:44 PM MT; the every-step reading added at 5:51 PM MT. Where this section and a later one differ, this one holds. Labels: MEASURED (I ran it and read the
 number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not judged), READ (two files say it; not
