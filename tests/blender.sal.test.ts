@@ -331,14 +331,55 @@ describe("the dealt cards name the seat they go to from Sal's own chair", () => 
   it.skipIf(!existsSync(RECORD))("`cardLeaves[].to`: a pose to his left names Donnie, to his right Vince, to the player You, his own Sal", () => {
     const seat: Record<string, string> = { left: "Donnie", player: "You", right: "Vince", self: "Sal" };
     const rows = (rowsOf() as Leaves[]).filter((r) => r.cardLeaves);
-    expect(rows.map((r) => r.id).filter((id, i, all) => all.indexOf(id) === i).sort(), "the rows that deal").toEqual(["sal.action.deal", "sal.action.deal-the-draw"]);
-    expect(rows.length, "three deals and three draws").toBe(6);
+    expect(rows.map((r) => r.id).filter((id, i, all) => all.indexOf(id) === i).sort(), "the rows that deal").toEqual([
+      "sal.action.deal",
+      "sal.action.deal-the-draw",
+      "sal.trial.draw.one-card-to-donnie",
+      "sal.trial.draw.one-card-to-you",
+    ]);
+    expect(rows.length, "three deals, three draws and the trial's two pieces that flick one card").toBe(8);
     for (const row of rows) {
       for (const leaf of row.cardLeaves!) {
         const side = leaf.pose.split("_").pop()!;
         expect(leaf.to, `${row.id}, step ${leaf.step}, pose ${leaf.pose}`).toBe(seat[side]);
       }
     }
+  });
+});
+
+describe("the draw as a chain of pieces (a TRIAL, the lead's M83, way B): three rows beside the three built draws", () => {
+  // The scene joins two rows with no blend: the piece before ends held in the pose the next one starts from, and the
+  // next one draws no step of that pose (`leadSteps` 0). Only "take the deck up" starts from the table.
+  type Piece = Row & {
+    steps: number;
+    chain?: { piece: string; to?: string; startPose: string; endPose: string; leadSteps: number };
+    cardLeaves?: { step: number; to: string }[];
+    layerPointsThrough: number;
+    tablePointsIn: number;
+    throughPoints: number;
+    reachShortM: number;
+  };
+  it.skipIf(!existsSync(RECORD))("each piece says what it is, ends in `deck_hold`, and a card piece starts there with no lead step", () => {
+    const all = rowsOf() as Piece[];
+    const pieces = all.filter((r) => r.chain);
+    expect(pieces.map((r) => r.id).sort()).toEqual(["sal.trial.draw.one-card-to-donnie", "sal.trial.draw.one-card-to-you", "sal.trial.draw.take-the-deck-up"]);
+    for (const row of pieces) {
+      expect(row.chain!.endPose, `${row.id} ends in`).toBe("deck_hold");
+      expect([row.layerPointsThrough, row.tablePointsIn, row.throughPoints, row.reachShortM], `${row.id}: its counts`).toEqual([0, 0, 0, 0]);
+      if (row.chain!.piece === "one card") {
+        expect(row.chain!.startPose, `${row.id} starts in`).toBe("deck_hold");
+        expect(row.chain!.leadSteps, `${row.id}: no step of its start pose`).toBe(0);
+        expect(row.cardLeaves, `${row.id}: one card`).toHaveLength(1);
+        expect(row.cardLeaves![0].to, `${row.id}: the seat`).toBe(row.chain!.to);
+        expect(row.cardLeaves![0].step, `${row.id}: the card leaves inside the row`).toBeLessThan(row.steps);
+      } else {
+        expect(row.chain!.piece).toBe("take the deck up");
+        expect(row.chain!.startPose).toBe("table");
+        expect(row.cardLeaves, `${row.id}: no card`).toBeUndefined();
+      }
+    }
+    // the three built draws stay whole rows: none of them is a piece
+    expect(all.filter((r) => r.id === "sal.action.deal-the-draw").every((r) => !r.chain)).toBe(true);
   });
 });
 

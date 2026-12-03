@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 5:31 PM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 7:20 PM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -8,14 +8,14 @@ the sheets go to fresh reviewers.
 
 | Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| film | 16160 | 31456 | 10 | 8 | 51 | 4172372 | 133 |
-| rough | 5753 | 10944 | 10 | 8 | 51 | 3357244 | 133 |
+| film | 16400 | 31936 | 10 | 8 | 51 | 4229348 | 136 |
+| rough | 5873 | 11184 | 10 | 8 | 51 | 3406556 | 136 |
 
 All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).
 
 | Mesh | Slot | Points (film) | Triangles (film) |
 | --- | --- | --- | --- |
-| `sal_jacket` | `sal_cloth_pinstripe` | 7368 | 14312 |
+| `sal_jacket` | `sal_cloth_pinstripe` | 7608 | 14792 |
 | `sal_pocket_square` | `sal_cloth_square` | 54 | 104 |
 | `sal_waistcoat` | `sal_cloth_pinstripe` | 1700 | 3392 |
 | `sal_shirt` | `sal_cloth_shirt` | 2256 | 4488 |
@@ -132,9 +132,9 @@ The hand row is not like for like (see its notes).
 
 ## 5. The actions
 
-MEASURED on the exported film file, read back: 133 animations, 5453 samplers, 0 not STEP,
+MEASURED on the exported film file, read back: 136 animations, 5576 samplers, 0 not STEP,
 0 keys off the grid of 1/15 s (config `clock.puppetStepHz`), 0 channels on `neck` or `head`,
-longest 4.867 s, 2359 keys. Keys are written only where a pose changes.
+longest 4.867 s, 2378 keys. Keys are written only where a pose changes.
 
 | Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) | A hand over his chin's line before his face, from the player's eye: left m, steps; right m, steps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -189,6 +189,9 @@ longest 4.867 s, 2359 keys. Keys are written only where a pose changes.
 | `sal.action.deal-the-draw.1` | the draw, flicked: two cards to the man on his left, one to the player, then his own | 62 | 4.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0733 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal-the-draw.2` | the draw, laid down: one card to the player, two to the man on his right, then his own | 66 | 4.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0740 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal-the-draw.3` | the draw, off the deck hand: one card each to the left man, the player and the right man, then two of his own | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 54, 0.0723 | 0.0000, 0; 0.0000, 0 |
+| `sal.trial.draw.take-the-deck-up.1` | TRIAL, a piece of the draw (the lead's M83, way B: the draw as a chain of pieces, not one row): his hand takes the deck from the felt up into his left hand. It ends held in deck_hold; the next piece joins it with no step between | 12 | 0.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0723 | 0.0000, 0; 0.0000, 0 |
+| `sal.trial.draw.one-card-to-you.1` | TRIAL, a piece of the draw (M83, way B): one card flicked to the player. It begins and ends in deck_hold and draws no step of its start pose | 7 | 0.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 47, 0.0733 | 0.0000, 0; 0.0000, 0 |
+| `sal.trial.draw.one-card-to-donnie.1` | TRIAL, a piece of the draw (M83, way B): one card flicked to the man on his left. It begins and ends in deck_hold and draws no step of its start pose | 7 | 0.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 46, 0.0724 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.1` | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0424 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.2` | raps the table twice with his knuckles and opens a palm to the table | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0259 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.3` | his finger goes round the table, from the man on his left to the man on his right | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0261 | 0.0000, 0; 0.0000, 0 |
@@ -272,7 +275,7 @@ longest 4.867 s, 2359 keys. Keys are written only where a pose changes.
 | `sal.answer.temper.sal.2.1` | he warns: he leans in to the player slowly, shoulders set, raises one finger of his right hand over the table toward the player and marks the warning with it twice, holds, and sits back (kit/13-SHOP.md, section 6: 'Then he warns'; the line H2.01 that follows is 'low, even, a warning') | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0278 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.temper.sal.3.1` | STAND-IN (the lead, B108): he has taken his fine: the reach toward the player's money as far as he can from his chair, and the hand drawn back (the same move as the stand-in of H2.02) | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0311 | 0.0000, 0; 0.0000, 0 |
 
-Counts, MEASURED, of 133 performances: 0 with a layer fault; 0 with a point 0.002 m or deeper in the table stand-in; 0 with a reach that stops short; 0 where the rule that keeps the sleeves out of the trunk moved a wrist off the place the pose asks (most 0.0000 m); 0 with a hand point deeper than 0.002 m in the trunk; 0 with a lower-sleeve point deeper than 0.002 m in the trunk; 0 with a hand or sleeve point in a thigh.
+Counts, MEASURED, of 136 performances: 0 with a layer fault; 0 with a point 0.002 m or deeper in the table stand-in; 0 with a reach that stops short; 0 where the rule that keeps the sleeves out of the trunk moved a wrist off the place the pose asks (most 0.0000 m); 0 with a hand point deeper than 0.002 m in the trunk; 0 with a lower-sleeve point deeper than 0.002 m in the trunk; 0 with a hand or sleeve point in a thigh.
 
 The last column, MEASURED: from the player's eye (room.v1), the points of a hand that stand before his face: within the
 head's half width of his middle line, higher than his chin's line by more than 0.002 m and under the line of the top of
@@ -281,7 +284,7 @@ point stands, and for how many steps. The chin, the top and the width are read o
 The line of the top of his head stays in the measure (the lead, B143, Dec 2, 2026, 9:24 AM MT): a hand over his hair is not
 before his face. The count by the measure's first form, without that line, is not printed here: it needs a change of the
 measure and a build, more than ten minutes (NOT DONE).
-22 of 133 performances have such a step: `sal.action.idle-at-the-table.2`, `sal.action.look-at-his-cards.1`, `sal.action.look-at-his-cards.3`, `sal.action.ask-for-cards.1`, `sal.action.sip.1`, `sal.action.sip.2`, `sal.action.sip.3`, `sal.action.show-his-cards.1`, `sal.action.swap-cards.1`, `sal.act.A9.13.1`, `sal.act.G3.04.1`, `sal.act.G5.04.1`, `sal.act.G5.07.1`, `sal.act.G5.13.1`, `sal.act.H1.15.1`, `sal.answer.use.darts.hit.sal.1`, `sal.answer.use.ball.head.sal.1`, `sal.answer.use.extinguisher.blast.sal.1`, `sal.answer.use.clippers.sides.sal.1`, `sal.answer.use.clippers.newhair.sal.1`, `sal.answer.use.tonic.grow.sal.1`, `sal.answer.hands.hair.sal.1`.
+22 of 136 performances have such a step: `sal.action.idle-at-the-table.2`, `sal.action.look-at-his-cards.1`, `sal.action.look-at-his-cards.3`, `sal.action.ask-for-cards.1`, `sal.action.sip.1`, `sal.action.sip.2`, `sal.action.sip.3`, `sal.action.show-his-cards.1`, `sal.action.swap-cards.1`, `sal.act.A9.13.1`, `sal.act.G3.04.1`, `sal.act.G5.04.1`, `sal.act.G5.07.1`, `sal.act.G5.13.1`, `sal.act.H1.15.1`, `sal.answer.use.darts.hit.sal.1`, `sal.answer.use.ball.head.sal.1`, `sal.answer.use.extinguisher.blast.sal.1`, `sal.answer.use.clippers.sides.sal.1`, `sal.answer.use.clippers.newhair.sal.1`, `sal.answer.use.tonic.grow.sal.1`, `sal.answer.hands.hair.sal.1`.
 
 ### A hand inside his head, in depth (the hand-over's step 5, built Dec 2, 2026)
 
@@ -290,7 +293,7 @@ inside when a line from it crosses the skin an odd number of times; two of three
 to the nearest skin). The head stands as the chest carries it, looking straight ahead: where he looks is aimed live by the
 game and is not in this measure. The cigar and the eyeballs are not in it. This count is not part of the Counts line above.
 The measure tried on two points whose answer is known: {"aPointInTheSkullIsInside": true, "aPointOverTheHeadIsOutside": true, "aPointInTheOpenAir20mmUnderTheChinIsOutside": true}.
-0 of 133 performances have a step with a hand point deeper than 0.002 m inside his head.
+0 of 136 performances have a step with a hand point deeper than 0.002 m inside his head.
 
 ### One part in another, in depth (the lead's rulings of Dec 2, 2026, 11:00 and 11:12 AM MT)
 
@@ -304,8 +307,8 @@ The measure tried on cases whose answer is known (the build stops if one fails):
 
 | What in what | Deepest (m) | Most points deeper than 0.002 m at one step | Most crossing face pairs at one step | Performances over 0.002 m | Deepest in |
 | --- | --- | --- | --- | --- | --- |
-| hand R in hand L | 0.0008 | 0 | 0 | 0 of 133 | `sal.action.shuffle.1` |
-| hand L in hand R | 0.0006 | 0 | 16 | 0 of 133 | `sal.action.shuffle.1` |
+| hand R in hand L | 0.0008 | 0 | 0 | 0 of 136 | `sal.action.shuffle.1` |
+| hand L in hand R | 0.0006 | 0 | 16 | 0 of 136 | `sal.action.shuffle.1` |
 
 The wrist (no number is ruled; the lead, 11:12 AM MT): the record keeps for every performance `wristBendDeg` (the most the
 hand bends off the forearm's line) and `forearmTurnDeg` (the least and the most turn of the hand round that line, from the build pose).
@@ -544,7 +547,7 @@ shows, or `[]`. The scene picks by the word, never by a number. The rows that sh
 | `sal.action.ante.2` | ante | 33 | 2.2 | `017e22671285` |
 | `sal.action.ante.3` | ante | 31 | 2.067 | `d53b90f4e070` |
 | `sal.action.match-the-keys.1` | match the keys | 42 | 2.8 | `314f9200042e` |
-MEASURED: 14 of 133 rows show an asked action; the others have `[]`.
+MEASURED: 14 of 136 rows show an asked action; the others have `[]`.
 
 ### SEEN on the action sheets, with the frames (no judgement)
 
@@ -594,6 +597,8 @@ A step is 4 ticks of the engine's 60 a second. Cards count from 0 in the order d
 | `sal.action.deal-the-draw.3` | 4 | 2 | 28 | 1.8667 | `sal_hold_R` | Vince | `deal_spin_right` |
 | `sal.action.deal-the-draw.3` | 4 | 3 | 35 | 2.3333 | `sal_hold_R` | Sal | `deal_spin_self` |
 | `sal.action.deal-the-draw.3` | 4 | 4 | 40 | 2.6667 | `sal_hold_R` | Sal | `deal_spin_self` |
+| `sal.trial.draw.one-card-to-you.1` | 1 | 0 | 1 | 0.0667 | `sal_hold_R` | You | `deal_to_player` |
+| `sal.trial.draw.one-card-to-donnie.1` | 1 | 0 | 1 | 0.0667 | `sal_hold_R` | Donnie | `deal_to_left` |
 
 MEASURED from the beats of `actions.json` at build time. A man who is out gets no card: the list is then shorter and
 the performance still plays his card's beat; cutting that beat is not built (STATED).
@@ -680,8 +685,8 @@ Measure 2, through: in every pose, a watched inner point counts when no face of 
 | --- | --- | --- | --- |
 | sal_body under sal_shirt | 55 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_body under sal_jacket | 45 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_waistcoat | 264 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_jacket | 558 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_waistcoat | 261 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_jacket | 612 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_waistcoat under sal_jacket | 542 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_tie under sal_waistcoat | 9 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_trousers under sal_waistcoat | 84 | 0.0000, 0, none | 0.0000, 0, none,  |
@@ -729,12 +734,12 @@ The kit asks two levels; both are measured. A draw call is counted as one mesh w
 
 | File | Triangles | Draw calls | Textures | Share of the triangle budget | Share of the draw calls |
 | --- | --- | --- | --- | --- | --- |
-| body, film | 31456 | 10 | 0 images, 0 MB | 0.157 | 0.10 |
+| body, film | 31936 | 10 | 0 images, 0 MB | 0.160 | 0.10 |
 | head (the head builder's), film | 35568 | 10 | 0 images, 0 MB | 0.178 | 0.10 |
-| body, rough | 10944 | 10 | 0 images, 0 MB | 0.055 | 0.10 |
+| body, rough | 11184 | 10 | 0 images, 0 MB | 0.056 | 0.10 |
 | head (the head builder's), rough | 16589 | 10 | 0 images, 0 MB | 0.083 | 0.10 |
-| Sal whole, film | 67024 | 20 | 0 MB | 0.335 | 0.20 |
-| Sal whole, rough | 27533 | 20 | 0 MB | 0.138 | 0.20 |
+| Sal whole, film | 67504 | 20 | 0 MB | 0.338 | 0.20 |
+| Sal whole, rough | 27773 | 20 | 0 MB | 0.139 | 0.20 |
 
 All MEASURED on the files. The files hold plain colours and no texture: the look's materials are put on by name in
 the browser, and their texture memory is not in this count (UNKNOWN here). The budget is for the whole scene: the
@@ -742,5 +747,5 @@ other two men, the table and the room share it.
 
 ## 8. The same input gives the same file
 
-MEASURED: the film file built twice from the same text: sha256 `8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626` and `8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626`: the same.
+MEASURED: the film file built twice from the same text: sha256 `45bf5d0f880d8609bea5c60375565bb3a42f0f1dcd37672daca0f00bb2cae5b1` and `45bf5d0f880d8609bea5c60375565bb3a42f0f1dcd37672daca0f00bb2cae5b1`: the same.
 

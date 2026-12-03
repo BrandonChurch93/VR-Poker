@@ -490,7 +490,9 @@ def timeline(perf):
     """-> a list of steps; each is (the numbers, the name of the pose it holds or None on the way)."""
     R = S['A']['rules']
     cur = pose_vec(perf.get('start', 'home'))
-    steps = [(cur, perf.get('start', 'home'))] * R['leadSteps']
+    # a row of a CHAIN (the draw by pieces, the lead's M83, way B) may write `lead`: 0 where the row before it ends held in
+    # this row's start pose, so the two rows join with no step drawn twice (the scene's owner, Dec 2, 2026, 6:34 PM MT)
+    steps = [(cur, perf.get('start', 'home'))] * int(perf.get('lead', R['leadSteps']))
     for beat in perf['beats']:
         name, change, hold = beat[0], beat[1], beat[2]
         ov = beat[3] if len(beat) > 3 else R['overshootShare']
@@ -1423,6 +1425,11 @@ def run(G):
         # which asked action of the game the performance shows (src/scenes/sal/character.ts, business), in the game's own
         # words, so that the scene picks by the word and never by a number; [] where it shows none of them
         rec['shows'] = list(perf.get('shows', []))
+        # a piece of a chain (a TRIAL, the lead's M83, way B): which piece it is and for which seat (the engine's names), the
+        # pose it starts from and ends in, and how many steps of its start pose it draws first (0: it joins the row before)
+        if perf.get('chain'):
+            rec['chain'] = dict(perf['chain'], startPose=perf.get('start', 'home'), endPose=perf['beats'][-1][0],
+                                leadSteps=int(perf.get('lead', S['A']['rules']['leadSteps'])))
         if not all(isinstance(w, str) and w for w in rec['shows']):
             raise SystemExit(f"STOP: 'shows' of {name} must be a list of words.")
         for k in ('layersWorstM', 'tableWorstM', 'reachShortM', 'wristMovedByTrunkRuleM'):
