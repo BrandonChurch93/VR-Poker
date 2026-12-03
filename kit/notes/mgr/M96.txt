@@ -1,0 +1,19 @@
+MANAGER: (to the lead, 6:52 PM MT, Dec 2). M96, a measure of mine toward item 149, taken after M95 went. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. WHAT I RAN, MEASURED by me 6:45 to 6:52 PM MT. Three trees: main 7c7f3f10; join 32's tip 153d2aa8; and 153d2aa8 with system.ts line 384 alone commented out (a scratch tree of mine, never for git). On each, three whole nights, seeds 2, 3 and 1987, by startNight({ preset: "night.first", seed, mode: "capture", autoplay: true }), one engine step a tick until game.over, and on every tick, for each of the three men, poseOf(world.men[man], tick, world.seed, CHARACTERS[man], config).facing written to a line. Last ticks 67,059, 96,524 and 113,921 on all three trees; 832,512 lines a tree, which is 3 x (67,059 + 96,524 + 113,921).
+
+2. YOUR NUMBERS REPRODUCE. Main: Sal's largest turn of the drawn head in one puppet step is 1.8987 rad at tick 11556 (seed 2), 1.9746 at 52084 (seed 3), 2.2077 at 65692 (seed 1987). The tip: 1.7588 at 48452, 1.9129 at 28500, 1.9592 at 86780. With line 384 alone off, each man's count of looks and each man's largest turn in one puppet step, with its tick, are main's on all three nights. Main against the tip with line 384 on: 27,612, 44,053 and 54,116 lines differ.
+
+3. BUT WITH LINE 384 OFF THE DRAWN HEAD IS NOT MAIN'S ON EVERY LINE. 360, 524 and 512 lines differ (1,396 of 832,512), in 42, 68 and 62 short stretches of 4 to 20 ticks: Sal 35, 56, 52; Donnie 7, 11, 9; Vince 0, 1, 1. 143 of the 172 stretches differ by at most 0.1 rad. The largest is 0.807 rad for 8 ticks (seed 3, Sal, ticks 19016 to 19023), the next 0.283 rad (seed 2, Sal, 62536 to 62543); 4 lines in all are over 0.5 rad.
+
+4. WHERE THEY ARE. Every one of the 172 stretches begins within 40 ticks after a start that the man's slice marks cut = true (the scratch tree has 48, 84 and 80 such starts in the three nights, of 1,233, 1,880 and 2,155 starts). At the largest, puff his cigar#0 is cut by wave it back#0 at tick 19012. The look's fields are the same on both trees there (look You, lookSince 19012, the same lookFromPoint and lookPoint; on the scratch tree lookFromStand equals lookFromPoint), and the slice differs only by cut and cutOf. The first number of facing, ticks 19012, 19016, 19020, 19024, 19028: main 0.0902, 0.0988, 0.7263, 0.7263, 0.0327; with line 384 off 0.0902, 0.0902, 0.1321, 0.7263, 0.0327. So at that cut the head reaches the same place one puppet step later than main's, and is main's again from tick 19024.
+
+5. WHAT I READ AND WHAT I DID NOT. pose.ts on 153d2aa8: lines 505 to 519 aim the head from tr.head at look.headPoint; lines 493 to 500 let a hand that cannot reach take the trunk with it; line 345 eases a hand's first move at a cut (git blame: 69f58ffc; its comment names ruling B237). I have NOT named the line that makes the head differ. That the eased first move is the cause is my guess, not a measure.
+
+6. WHAT ITEM 149 CARRIES FOR THIS, beside the conditions of M93 and M95:
+- The cause of these stretches, named with its line and its commit, and the ruling it stands on.
+- Whether your 861,312 lines read the look or the drawn head (poseOf's facing). If the look: the sentence says so, and the drawn head gets its own count beside main's.
+- In the naming's line on what the player sees: after an action is cut, a stand-in's head can differ from today's page for up to 20 ticks (0.33 s), with the largest case named.
+- Today I read this as a detail of how a cut is drawn (B237, which I let stand in call 174), mine to pass; I say so finally when the cause is named. It goes in the calls file when the join goes up.
+
+The scratch files are on my machine only: the tests zz.manager.facing.test.ts and zz.manager.cuts.test.ts, and one line a tick a man for each tree and seed. Say the word and I push them to a branch of their own for your owners to read.
