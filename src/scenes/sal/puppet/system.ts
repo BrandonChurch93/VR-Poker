@@ -12,7 +12,7 @@ import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
 import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
-import { rowSeconds } from "./rowseconds";
+import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -239,7 +239,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // variant's); where the built row is shorter, the engine's
       // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
       s.engineUntil = T + engineTicks;
-      const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me) : null;
+      const draw = name === "deal the draw" || name === "dealer draws" ? (() => { const pc = placeAndCount(args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me, draw) : null;
       if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
     }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
@@ -364,7 +365,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
-      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me) !== null;
+      const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {

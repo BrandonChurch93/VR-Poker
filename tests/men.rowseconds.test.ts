@@ -9,7 +9,15 @@ import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import builtSeconds from "../src/scenes/sal/built/seconds.json";
 import { ACTIONS, drawnSeconds } from "../src/scenes/sal/puppet/actions";
-import { placeAndCount, rowSeconds, useRowTable, type RowTable } from "../src/scenes/sal/puppet/rowseconds";
+import {
+  drawPiecesSeconds,
+  drawRoundOf,
+  placeAndCount,
+  rowSeconds,
+  useRowTable,
+  type DrawPieces,
+  type RowTable,
+} from "../src/scenes/sal/puppet/rowseconds";
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
 const drawn = (builtSeconds as RowTable).drawn;
@@ -89,5 +97,77 @@ describe("the seconds of a built row by place and count (M83)", () => {
     }
     console.log(`MEASURED, seed 2, key true, a made-up table: Sal's draws read by place and count ${counts.byPlace}, by the variant's length ${counts.byVariant}`);
     expect(counts.byPlace).toBeGreaterThan(5);
+  }, 120_000);
+
+  it("way (ii) one sweep (drawPieces): take-up on first drawing seat, cards per place, put-down + sweep on last seat including Sal drawing 0", () => {
+    const pieces: DrawPieces = {
+      takeUp: 0.8,
+      putDown: 0.467,
+      cardByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
+      sweepByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
+    };
+    const table: RowTable = { drawn, drawPieces: { sal: pieces } };
+    useRowTable(table);
+    expect((builtSeconds as RowTable).drawPieces).toBeUndefined();
+    // Donnie is first and draws 3 cards: takeUp + 3 * card = 0.8 + 1.401 = 2.201
+    expect(rowSeconds("sal", "deal the draw", 0, ["Donnie", 3], "Sal", { deckUp: false, drawnPlaces: ["Donnie"], lastInRound: false })).toBeCloseTo(2.201, 6);
+    // You draws 2 cards after Donnie (deck already up): 2 * card = 0.934
+    expect(rowSeconds("sal", "deal the draw", 0, ["You", 2], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "You"], lastInRound: false })).toBeCloseTo(0.934, 6);
+    // Vince draws 0 cards mid-round: null (does not fall back to 4.133 s)
+    expect(rowSeconds("sal", "deal the draw", 0, ["Vince", 0], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "You"], lastInRound: false })).toBeNull();
+    // Sal draws 0 cards last in round after Donnie and You drew: putDown + 2 sweeps = 3 * 0.467 = 1.401
+    expect(rowSeconds("sal", "dealer draws", 0, [0], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "You"], lastInRound: true })).toBeCloseTo(1.401, 6);
+    // Sal draws 3 cards last in round after Donnie, You, Vince drew: 3 cards + putDown + 4 sweeps = 8 * 0.467 = 3.736
+    expect(
+      rowSeconds("sal", "dealer draws", 0, [3], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "You", "Vince", "Sal"], lastInRound: true }),
+    ).toBeCloseTo(3.736, 6);
+    // Nobody drew any card at all (Sal draws 0, deckUp false): null
+    expect(rowSeconds("sal", "dealer draws", 0, [0], "Sal", { deckUp: false, drawnPlaces: [], lastInRound: true })).toBeNull();
+    // Sal folded before draw, so Vince is lastInRound and draws 1 card after Donnie: 1 card + putDown + 2 sweeps = 4 * 0.467 = 1.868
+    expect(rowSeconds("sal", "deal the draw", 0, ["Vince", 1], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "Vince"], lastInRound: true })).toBeCloseTo(1.868, 6);
+    // Incomplete pieces fall back to drawn
+    const partial: DrawPieces = { ...pieces, cardByPlace: { Donnie: 0.467 } };
+    expect(drawPiecesSeconds(partial, "Vince", 1, { deckUp: true, drawnPlaces: ["Donnie", "Vince"], lastInRound: false })).toBeUndefined();
+  });
+
+  it("in a night with key true and drawPieces (silent lengths): Sal's draw rows follow way (ii) piece sums and engine floor", () => {
+    const pieces: DrawPieces = {
+      takeUp: 0.8,
+      putDown: 0.467,
+      cardByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
+      sweepByPlace: { Donnie: 0.467, You: 0.467, Vince: 0.467, Sal: 0.467 },
+    };
+    useRowTable({ drawn, drawPieces: { sal: pieces } });
+    const c = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true, config: c });
+    const world = night.engine.world as World;
+    const seen = new Set<number>();
+    let checked = 0;
+    let takeUps = 0;
+    let sweeps = 0;
+    while (!world.game.over && world.tick < 30000) {
+      night.engine.step(1);
+      const s = world.men.Sal;
+      if ((s.action !== "deal the draw" && s.action !== "dealer draws") || seen.has(s.actionSince)) continue;
+      seen.add(s.actionSince);
+      const { place, count } = placeAndCount(s.args, "Sal");
+      const draw = drawRoundOf(world.game.view, place, count);
+      expect(draw).toBeDefined();
+      const by = drawPiecesSeconds(pieces, place, count, draw!);
+      const engineTicks = (s.engineUntil as number) - s.actionSince;
+      if (by === null || by === undefined) {
+        expect(s.actionUntil - s.actionSince).toBe(engineTicks);
+      } else {
+        const rowTicks = Math.max(k, Math.floor(Math.round(by * config.clock.tickHz) / k) * k);
+        expect(s.actionUntil - s.actionSince, `${s.action} ${s.args.join(",")} at tick ${s.actionSince}`).toBe(Math.max(engineTicks, rowTicks));
+        if (!draw!.deckUp && (count ?? 0) > 0) takeUps++;
+        if (draw!.lastInRound && draw!.drawnPlaces.length > 0) sweeps++;
+      }
+      checked++;
+    }
+    console.log(`MEASURED, seed 2 (silent lengths), key true, drawPieces way (ii): ${checked} draw rows checked, ${takeUps} take-ups, ${sweeps} one-sweep ends`);
+    expect(checked).toBeGreaterThan(8);
+    expect(takeUps).toBeGreaterThan(0);
+    expect(sweeps).toBeGreaterThan(0);
   }, 120_000);
 });
