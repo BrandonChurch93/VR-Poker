@@ -7,6 +7,9 @@ is MEASURED on this machine by me unless it says STATED or UNKNOWN. Every number
 how its lines were timed: SILENT LENGTHS (no list of sounds read; every test but one) or THE LIST READ (as
 the page reads it; the manager's M100, Dec 2, 2026, 7:36 PM MT).
 Handed over Dec 2, 2026, 8:11 PM MT (my minute 63; my limit is 9:08 PM MT).
+Added after the hand-over, on the lead's ask of 8:15 PM MT: the two parts THE DRAW'S WAIT WITH THE BODY'S
+TRIAL PIECES and `Before` AND `args`. A second whole run was started at 8:12 PM MT and stopped at the
+lead's word; it gave no result.
 
 ## WHAT IS PUSHED
 
@@ -17,8 +20,8 @@ Handed over Dec 2, 2026, 8:11 PM MT (my minute 63; my limit is 9:08 PM MT).
 
 `origin/main` was 8f7245d7 at every push. Only the lead writes `main`; I joined nothing.
 NOT PUSHED, and why: nothing of the work. Scratch files in `out/work/scratch/` of the worktree (git-ignored:
-`page192.ts`, `keys.ts`, `captionstill.mjs`, `counts20.ts`, `drawn300.ts`) were never pushed and are gone
-with the worktree; the section THE SCRATCH below says what each did in one line.
+`page192.ts`, `keys.ts`, `captionstill.mjs`, `counts20.ts`, `drawn300.ts`, `drawpieces.ts`) were never pushed
+and are gone with the worktree; the section THE SCRATCH below says what each did in one line.
 
 ## START HERE (the eleventh owner): THE JOBS, IN ORDER
 
@@ -146,6 +149,104 @@ of the box (tick 52,912, A5.28). Seed 3: 307 of 12,557 (2.4 %), the most 51.3 % 
 Donnie's own left forearm). Seed 1987: 391 of 15,442 (2.5 %), the most 43.0 % (tick 44,756, A5.28). In all
 865 of 37,364 (2.3 %). The arms' widths are the tool's own (5.5 / 4.5 / 5.5 / 7 cm), not a drawn mesh.
 
+## THE DRAW'S WAIT WITH THE BODY'S TRIAL PIECES (the lead's ask of 8:15 PM MT; sent 8:28 PM MT; nothing built)
+
+The manager's M83: "The longest press to first card over the three nights stays at 2.5 s or under". The
+question: does Sal take the old cards after each man's cards (way (i)) or in one sweep when the draw round
+is done (way (ii))? Run 8:25 to 8:28 PM MT with a scratch script, `drawpieces.ts`, that is in no branch.
+
+THE SHORT OF IT
+- MEASURED, played by the made-up player, three nights (seeds 2, 3, 1987; 36 draws of the player: 9 / 12 /
+  15): no draw is over 2.5 s in any of the 12 rows. The longest is 0.783 s (THE LIST READ, way (i), unmade
+  pieces 1.200 s).
+- The made-up player presses 2.73 to 27.60 s after his turn opens (MEASURED, both ways of timing). By then
+  Donnie's row is almost always over. The played numbers say little about a fast player.
+- ARITHMETIC, NOT PLAYED, for a press on the very tick his turn opens: way (ii) stays at 2.400 s whatever
+  the unmade pieces last. Way (i) goes over 2.5 s: 2.867 / 3.200 / 3.600 s. How soon a real player
+  presses: UNKNOWN.
+
+Each row: 36 draws, 0 with no row; the shortest is 0.083 s in every row. "Played" is MEASURED. "On the
+opening tick" is arithmetic, not played. Seconds.
+
+| Timing | Way | Unmade pieces | Played: longest | Played: middle | Played: over 2.5 s | Opening tick: longest | Opening tick: middle | Opening tick: over 2.5 s |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SILENT LENGTHS | (i) | 0.467 | 0.133 | 0.117 | 0 | 2.867 | 2.833 | 27 of 36 |
+| SILENT LENGTHS | (i) | 0.800 | 0.350 | 0.117 | 0 | 3.200 | 3.167 | 32 of 36 |
+| SILENT LENGTHS | (i) | 1.200 | 0.750 | 0.125 | 0 | 3.600 | 3.567 | 36 of 36 |
+| SILENT LENGTHS | (ii) | 0.467 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+| SILENT LENGTHS | (ii) | 0.800 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+| SILENT LENGTHS | (ii) | 1.200 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+| THE LIST READ | (i) | 0.467 | 0.133 | 0.117 | 0 | 2.867 | 2.833 | 27 of 36 |
+| THE LIST READ | (i) | 0.800 | 0.350 | 0.117 | 0 | 3.200 | 3.167 | 32 of 36 |
+| THE LIST READ | (i) | 1.200 | 0.783 | 0.117 | 0 | 3.600 | 3.567 | 36 of 36 |
+| THE LIST READ | (ii) | 0.467 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+| THE LIST READ | (ii) | 0.800 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+| THE LIST READ | (ii) | 1.200 | 0.133 | 0.117 | 0 | 2.400 | 2.367 | 0 |
+
+The played longest of way (i) at 0.800 and at 1.200 is seed 2, hand 11, in both ways of timing: the player
+pressed while Sal was still in Donnie's 3-card row. The longest on the opening tick is always behind 3
+cards to Donnie (seed 2 hand 10 and seed 3 hand 12 tie).
+
+THE TREE AND THE KEY. `agent/core-street` e5a7c725 with the street switched off (`streetOff(world)`, so
+main's night as it is today), preset night.first, autoplay, the made-up player, and `game.orderedRowsWhole`
+TRUE: only then does the engine read the table of built seconds by row (`rowSeconds`). THE LIST READ ran in
+its own process, after `readTheList()` of captionarm.ts. With the key true the nights grow: SILENT LENGTHS,
+(i) 0.467, last ticks 69,280 / 102,214 / 120,595; THE LIST READ, (ii) 1.200, 73,565 / 108,126 / 126,183.
+
+HOW EACH PLACE'S SECONDS WERE MADE FROM THE PIECES
+- Pieces (STATED by the body's eighth builder, agent/blender-sal acd76e7a, 15 steps a second, each begins
+  and ends in the pose `deck_hold`): "take the deck up" 12 steps, 0.800 s; "one card to you" and "one card
+  to Donnie" 7 steps, 0.467 s each; the card leaves his hand at step 1 of its piece. The cards to Vince and
+  to Sal himself were taken as 0.467 s (the lead's word; NOT MADE). U = "take the old cards of <place>" and
+  D = "put the deck down" (NOT MADE): 0.467, 0.800 or 1.200 s each.
+- "deal the draw" for a place with n cards (1 to 3) = [the take-up, only if it is the first draw row with a
+  card in this hand] + n cards + [way (i) only: U].
+- "dealer draws" (Sal's own) = [the take-up if first] + n cards + [way (i): U] + D + [way (ii): U once for
+  each place that drew a card this hand, Sal too].
+- So the take-up is counted in the first row of the round that deals a card. The put-down and the sweep of
+  (ii) are counted in Sal's own row, the last of the round.
+- The player's first card leaves 1/15 s into his row, plus 0.800 s if his row held the take-up.
+- THE GAME'S ORDER OF SEATS (MEASURED): Donnie, You, Vince, Sal. A folded seat has no row. The take-up fell
+  in Donnie's row 50 times, in Vince's once, in the player's 0 of 36. In these three nights the player
+  never waits for the take-up in his own row; he waits for Donnie's row.
+- The player's turn opens on the same game tick as Donnie's swap (MEASURED, seed 2, hands 1 to 4). So "on
+  the opening tick" = what is left of the row before his + 1/15 s (the order's wait) + 1/15 s + 1/15 s (the
+  card leaves at step 1). Way (ii), Donnie 3 cards: 0.800 + 1.400 + 0.200 = 2.400. Way (i): add U.
+- A FLOOR TO KNOW (src/scenes/sal/puppet/system.ts line 243): a row lasts max(the engine's own ticks, the
+  built seconds). A row built shorter than 1.333 s still lasts 1.333 s. "One card to you" alone (0.467 s)
+  lasts 1.333 s.
+- Row lengths seen, way (i), U 0.467: Donnie 1 / 2 / 3 cards with the take-up 1.733 / 2.200 / 2.667; You
+  3: 1.867; Vince 3: 1.867; Sal 3: 2.333. Way (ii): Donnie 1.333 / 1.733 / 2.200; You 3: 1.400; Sal's own
+  row up to 4.200 (U 0.467), 6.200 (0.800), 8.600 (1.200).
+
+CAN THE TOOL TELL (i) FROM (ii)? Not from a fixed `drawnByPlace`: that table knows the place and the count
+of cards, nothing more. The scratch got round it by setting the table anew (`useRowTable`) before every
+tick from what the hand had seen. The real thing would need:
+1. `rowSeconds` told whether the deck is already up (is this the first draw row with a card in the hand).
+2. `rowSeconds` told how many places drew a card this hand (for the sweep in Sal's row).
+3. A row for the put-down when Sal draws 0 cards. Count 0 reads no entry today. Seen once in three nights:
+   that hand kept `drawn`'s 4.133 s and no put-down or sweep was counted.
+
+NOT DONE: no played measure of a fast player (the made-up player never presses sooner than 2.73 s; the
+2.400 to 3.600 s are arithmetic). Vince's and Sal's card pieces are not made.
+
+## `Before` AND `args` (the lead's ask of 8:15 PM MT; from the code only, nothing built)
+
+The scene's fifth owner says a chain's ease out of a cut needs the place and the count of the draw that was
+cut. What adding `args` to `Before` would move:
+1. Where: `Before` is src/core/world.ts line 224 (action, variant, since, line, lineSince). It is written in
+   src/scenes/sal/puppet/system.ts at lines 190 (`cutOf`), 197 (`before`) and 203 to 207 (`befores`). The
+   old `s.args` is overwritten only at line 228, so it is still there to copy at those lines.
+2. It would move every take's sha256 and character count, because `world.men` is in the take (review.hand
+   s27, hand.whole s1987, every test that pins a take's hash).
+3. It would NOT move the three chains (they hold `world.game` and `world.talk` only) and no tick: the engine
+   and the stand-in do not read `before`.
+4. Tests: tests/men.cuts.test.ts line 124 compares `befores[0]` with `before` by JSON, so both must get
+   `args` from the same place. tests/men.test.ts line 317 and any hand-written `Before` need `args` for
+   tsc, unless it is optional. Readers of `cutOf`: tests/men.cuts.test.ts, tests/livesound.deal.test.ts,
+   tests/men.test.ts, src/capture/testing/owncuts.ts.
+5. CONTRACT.md needs the line. The reader is the scene's built drawer.
+
 ## THE WHOLE RUN (job 6)
 
 `npx vitest run`, once, alone, on `agent/core-street` fd6d906b, 7:52:30 to 8:08:25 PM MT: 953.5 s. 180 files:
@@ -193,6 +294,7 @@ chains and two last ticks (`tests/men.rowswhole.test.ts` lines 29 to 31), the fo
 | `npm run -s take -- --preset hand.whole` | 0.2 |
 | `npm run sound:nightguard -- --seeds 2 --page` (the sound's tool) | 3.6 |
 | 20 whole nights in Node, one kind of timing (scratch) | 2.6 |
+| The draw's wait, 4 processes at once, 3 nights times 3 lengths each (scratch) | 3 |
 
 ## THE SCRATCH (never pushed, gone with the worktree)
 
@@ -203,6 +305,9 @@ chains and two last ticks (`tests/men.rowswhole.test.ts` lines 29 to 31), the fo
 - `captionstill.mjs --seed 3 --tick 15944`: the page through `tools/lib/page.mjs`, `setAutoplay(true)`,
   stepped to the tick, `still("eyes")`; 1.8 min. It made the two stills sent to the lead at 7:31 PM MT.
 - `page192.ts`, `keys.ts`: the 192 ticks and the keys' ticks above.
+- `drawpieces.ts --way=i|ii [--list]`: the draw's wait above. Before every tick it set the table of built
+  seconds anew with `useRowTable` from the pieces, then read the press and the first card with
+  `src/capture/testing/drawwait.ts`. Four processes (two ways, two ways of timing): about 3 minutes.
 
 ---
 
