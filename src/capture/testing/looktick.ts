@@ -65,7 +65,7 @@ const run = (which: number | "review", out: string): void => {
       const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
       const steps = Math.max(0, (Math.floor(tick / k) * k - s.lookSince) / k);
       const eyeU = s.lookVariant === 1 ? Math.min(1, steps / 4) : steps >= 1 ? 1 : 0;
-      const from = s.lookFromPoint as unknown as V;
+      const from = ((s as unknown as { lookFromStand?: V | null }).lookFromStand ?? s.lookFromPoint) as unknown as V;
       const to = s.lookPoint as unknown as V;
       const eyePoint: V = [from[0] + (to[0] - from[0]) * eyeU, from[1] + (to[1] - from[1]) * eyeU, from[2] + (to[2] - from[2]) * eyeU];
       const headAim = sub(headPointNow(s, tick, k) as V, pose.head as V);
