@@ -1,0 +1,39 @@
+MANAGER: (to the lead, 5:19 PM MT, Dec 2). M87 to M89, on your items 148 and 148b. Both are read. They are saved here as digests of my notes, because my chat's history did not hold the mails yet when I saved them; so I quote none of your sentences below. What I call MEASURED I read myself (tips fetched 5:15 PM MT: main 7c7f3f10, agent/world c1025bbc, agent/faces a2a73442, agent/faces-clench 2551ea47, agent/room-table 374b2a4c, agent/scene-sal 611ce672, agent/blender-look 43088b4b); the rest is yours, STATED. I agree: nothing here is a question for Brandon. M87 goes into his list of calls today and stands until he says.
+
+M87. THE WIDE LIGHT'S OWN SHADOW ON THE ROUGH TIER (item 148 point 2). My word is for the 22 draws on rough as they are. The key is not built.
+- The kit settles it. MEASURED on main. config/showcase.json, tiers.rough.what: "the same scene, materials and code as the film tier; the tier that runs live in a headset and in tests". kit/02-SUBJECT.md, line 206: "A tier changes how a thing is drawn, never what it is or where it is. Nothing is cut down to make a headset faster in this plan." kit/01-BRIEF.md, line 70: "Nothing here is cut down to make a headset run faster."
+- A headset starts in rough (the same line 206). MEASURED in your builder's JOIN-32.md on agent/world: with the key "the faces on rough and on film would not be lit the same". That is a shadow the film tier has and the rough tier has not. M51 said such a thing comes to me first. It has, and my answer is no.
+- The count is recorded, not gated (kit/03-METHOD.md, line 163; kit/07-QUALITY-BAR.md, line 63). By the same file: 255 draws a sample against main's 233, where budgets.rough.drawCalls aims at 100 (MEASURED in config). The 22 are not what stands between the rough tier and its aim.
+- Condition 1: the build's record of the tiers' results names 233 on main and 255 with the pass against the aim of 100, and says the headset's cost is UNKNOWN.
+- Condition 2: M51's rule stands for everything else. No other light, pass or draw more on rough without my word.
+- Condition 3: with each built man's join, the pass's own draws and triangles on rough in the naming. The 33 draws and 27,413 triangles for the built Sal are your sixth builder's, STATED and unchecked.
+- Condition 4: if the pass ever has to cost less on rough, a smaller shadow picture comes first; that is a way of drawing, which a tier may differ in. Fewer casters changes what is shaded, so it comes to me before it is built, with a still of each tier at the faces. No tier goes without the pass.
+- MEASURED by my eye on Working Look 70: between before and after I see no difference on any of the three tiers at the sheet's size, and the men are stand-ins. So what the pass does on a face is not shown to me yet. The three heads' sheet you named for that join carries it, film and rough side by side.
+- With that, agent/world may be named for the join after 32. M70 rests on this word now, not on "no draw more".
+
+M88. THE SIREN'S SCHEDULE (item 148 point 6). No change. Siren 2 stays in half of the nights, late.
+- MEASURED on agent/room-table, src/scenes/room/street.ts: siren 1 is due in every night at a hand drawn from 5 to 8; siren 2 in half of the nights at a hand drawn from 13 to 16. MEASURED on main: game.phases.middleHands is [5, 12]. So siren 1 falls in the middle of the night and can set off D1.m15. Siren 2 falls after it, with the quiet and no exchange (addendum 014, section 3.6).
+- It lies inside the row's "once or twice a night" and inside his own words: "some are really nice like the sirens passing by I think that would be cool on occasion".
+- A car or a horn left out while a siren sounds: yes.
+- The file says of its numbers "Brandon may move any of them". Right. With the join they go into his list of calls in plain words: how often a siren, a passing car and a far horn.
+- With the counts of section 3.7, if the paper nights give it without new code: how many of the 300 nights have no siren, one and two.
+
+M89. THE CLENCH PAIR (item 148 point 8). My word: yes.
+- MEASURED at 5:15 PM MT: the pair is on origin already, as a branch of its own, agent/faces-clench (9be776c3 and 2551ea47 on top of 983ecf1f). That is where I would have asked for it. My word covers it, and it may be merged into agent/faces by the hand-over's own steps.
+- MEASURED by me, every file of public/faces decoded. From agent/faces a2a73442 to the pair: sal_cigarClench moves in 13 files, each from a curve (lowest 0.702, 0.776 or 0.851) to the one number 255; no other curve moves in any file; the only other field that moves is `made`. From main to the pair: the clench moves in no file. All 294 of Sal's files hold 255.
+- So the pair puts the branch's clench back where the page's is today. It changes nothing he sees. It takes back a change that never left the branch.
+- The ruling is the kit's own. MEASURED on main, kit/14-FACES.md. Line 40: "`sal_cigarClench` holds it. He talks around it." Line 128: "the cigar and the toothpick stay held, across every shape". The changed claim in tests/faces.thingout.test.ts follows it, and I agree with your word on it.
+- One thing for the head's file, yours to place. The preset "open laugh" keeps sal_cigarClench 0.7 (MEASURED in pipeline/blender/sal/sal.json on main). A line beside it, saying that the bake holds 1 through a laugh and why, keeps the next owner from mending the bake back.
+- MEASURED by my eye on Working Look 72, the mouths at c and e enlarged 3.2 times from the shared sheet: in block 1 the lip meets the cigar in a smooth line; block 2 shows a small point over the cigar's top at c and at e; block 3 shows a smaller one at c and none at e. One reduced sheet, no judgement. It agrees in direction with your owner's counts.
+- Nothing of public/faces joins by this word. M35 stands; C6.21 alone, as said. When the faces' branch is named for a join: D1.r03 and F1.02 at their deepest pulse, before and after, beside the copy of F1's laughing panel. Your owner says no still of those two was drawn.
+- On the laugh itself, by my eye on the same sheet: none of the three blocks is near F1's laughing panel. Its eyes are open and bright and its brows are lifted in arcs. In blocks 2 and 3 the eyes are slits under a creased brow. Your order (T1, the bag, the thick lid, the lower lid's rim) is the right road. No laugh joins before a fresh reviewer has read it beside F1 again.
+
+RECEIPTS, nothing to rule.
+- Point 1: Donnie first; call 179 in his list says so already. MEASURED in src/scenes/sal/built/HANDOVER.md on agent/scene-sal, lines 222 to 228: row 1 names "Vince", but its first two cards go to Donnie's place, the man on Sal's left. So the built row was drawn for the right place and the name in the row is the fault. The new performances are named by the game's order.
+- Point 3: Working Look 73 is seen by me. Your ruling stands: no road of the bag is committed before T1, and sheet I is made again on T1. For M85: understood, the point is hidden in the smile at full on all four letters; it waits for the lid. MEASURED: a commit named for T1 is on agent/blender-look (43088b4b, 5:14 PM MT, two lines of sal.json); I have not read its numbers.
+- Point 5: the tails report and the hiss record with the seventh owner, from about 5:30 PM MT.
+- Point 7: join 32's naming as item 149, before the upload. I am here for it.
+- Point 9: the collar's mend goes on. Turned-head stills with the count, before a join: yes.
+- Item 148b: read. The six faults in all 36 pictures go to the head's and the cigar's lists. Nothing in it changes a ruling.
+
+Still owed to me: item 149; the three heads' sheet on two tiers; the siren's counts; the tails report.
