@@ -1,13 +1,122 @@
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
-PART ONE is the scene's fifth owner's (Dec 2, 2026, 6:28 PM to 8:00 PM MT). PART TWO is the fourth owner's (3:52 PM
-to 5:37 PM MT), PART THREE the third owner's (2:06 PM to 3:51 PM MT), PART FOUR the second owner's (12:34 PM to
-2:00 PM MT) and PART FIVE the first owner's (as written at 12:12 PM MT), all four kept as they were written. Where
-they differ, the lower part number holds. Every claim is MEASURED (I ran it and read the number), STATED (another's
-word or a file's, not checked by me) or UNKNOWN. Nothing here says how a picture, a face or a sound looks or sounds.
-No paid service was called and no credential was used.
+PART ONE is the scene's sixth owner's (Dec 2, 2026, 9:13 PM to 10:05 PM MT). PART TWO is the fifth owner's (6:28 PM
+to 8:00 PM MT), PART THREE the fourth owner's (3:52 PM to 5:37 PM MT), PART FOUR the third owner's (2:06 PM to 3:51 PM
+MT), PART FIVE the second owner's (12:34 PM to 2:00 PM MT) and PART SIX the first owner's (as written at 12:12 PM MT),
+all five kept as they were written. Where they differ, the lower part number holds. Every claim is MEASURED (I ran it
+and read the number), STATED (another's word or a file's, not checked by me) or UNKNOWN. Nothing here says how a
+picture, a face or a sound looks or sounds. No paid service was called and no credential was used.
 
-# PART ONE: the fifth owner
+# PART ONE: the sixth owner
+
+## 0. Read this first
+
+- DO NOT JOIN THIS BRANCH TO `main` AS IT STANDS: `agent/scene-sal` carries faces' TRIAL files from `origin/agent/faces`
+  (`84c5ea34`) in `public/faces/` and `pipeline/faces/records/`, and `BUILT_FILES_ON_MAIN` in `src/scenes/sal/built/shipped.ts`
+  stays `false`.
+- THE BRANCH: `agent/scene-sal`. Its tip is the commit of this file (`git log -1`), on `7b52b5ad` (merge of `origin/main`
+  through `ee38c950`, Kit Status 50 / M104 / r39), on `20e37ef8` (`bench.shots.mjs` collar fix), on `bc777bb4` (merge of
+  `origin/main` Kit Edit 59 `f2ad87be`), on `e1c1fc96` (Job 1/2/3 code + `PLAYED.md` line numbers), on `b8c5d77d` (Job 0b
+  merge of `origin/agent/faces` `84c5ea34`), on `4bcf7bb7` (Job 0a merge of `origin/main` `797a5d0d`, including Join 32).
+  Join 33 (sound only) had not landed on `origin/main` at hand-over; merge it as a standalone two-message merge when `/root`
+  gives the word.
+- MY FOLDER: `src/scenes/sal/built/`, `src/scenes/sal/index.ts`, `tests/scene.sal.*.test.ts`, npm scripts `sal:played` and
+  `sal:places`. Aside from the Job 0 merges of `origin/main` and `origin/agent/faces`, nothing outside this folder was
+  changed. `git status --short references/approved` is empty (MEASURED).
+- NO TABLE OF ANOTHER BODY OR HEAD WAS PUSHED: `places.json`, `bounds.json`, `seconds.json`, `cigar.json`, `shows.json`,
+  and `beat.json` are byte-for-byte unchanged from the fifth owner (body `7e61b511`, head `eb597495`). Only line numbers
+  in `PLAYED.md` were refreshed via `npm run sal:played`.
+- `BUILT_FILES_ON_MAIN` in `src/scenes/sal/built/shipped.ts` is `false` (MEASURED).
+- THE BUILT FILES ON THIS MACHINE (all MEASURED deterministic sha256 matches):
+  - Head `agent/blender-look` `eb597495` (`out/work/look/ict_facekit/`):
+    film `8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0`,
+    rough `f1c72820b8a5675d0acfadc36753a663ce135b90db3fa89d76b6538e817eb92d`.
+  - Current body `agent/blender-sal` `7e61b511` (`out/work/sal/`):
+    film `8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626`,
+    rough `2d87237727c054c1325419ad26c85ba25cfb8b505137b49d9a471932f7c15113`.
+  - Candidate collar body `agent/blender-sal` `1c3ca2a0` (`out/work/sal_new/`, also symlinked at `out/work_new/sal`):
+    film `45bf5d0f880d8609bea5c60375565bb3a42f0f1dcd37672daca0f00bb2cae5b1`,
+    rough `2bc8347ad066203a25fe356f98ee8aa28db2a0a5fa6b3bd2e79d8d8879baf7c7` (exact match to `acd76e7a`).
+- WHOLE `npx vitest run` ALONE ON TIP `7b52b5ad` (MEASURED, 907.42 s, with `7e61b511` and `eb597495` on disk):
+  - 193 test files: **190 passed, 3 failed**. 1,987 tests: **1,981 passed, 4 failed, 2 skipped**.
+  - All 6 `tests/scene.sal.*.test.ts` files (44 tests, 0 skipped), `tests/men.test.ts` (27/27), `tests/men.sipcut.test.ts`
+    (1/1), and `tests/sound.notebuy.test.ts` passed.
+  - The 3 failing files (all outside this folder, none weakened or skipped):
+    1. `tests/pipeline-faces.mid.test.ts`: suite fails to load because `.tools/faces/cmudict.dict` is not fetched on this
+       machine (`npm run faces -- fetch`).
+    2. `tests/faces.look.night.test.ts` line 121 (seed 1987, silent lengths): `aimOver = 0.000007624834076482272 > 1e-6`
+       (known failure from `agent/faces` merge).
+    3. `tests/men.lookstand.test.ts` line 117 (seeds 2, 3, 1987, silent lengths): `r.big` vs `PINNED[seed]` — seed 2 got 25
+       (pinned 21), seed 3 got 28 (pinned 32), seed 1987 got 25 (pinned 27); `r.wrong.length === 0` and `r.big <= r.bigOld`
+       both passed (changed by `agent/faces` `src/faces/live.ts`).
+
+## 1. What is pushed
+
+| Commit | What |
+|---|---|
+| `4bcf7bb7` | Job 0a: merge `origin/main` (`797a5d0d`, through Join 32) taking main's side on 98 conflicts (`public/faces/`, `pipeline/faces/records/`). |
+| `b8c5d77d` | Job 0b: merge `origin/agent/faces` (`84c5ea34`) taking faces' side on all 98 conflicts; `git diff --stat origin/agent/faces -- public/faces pipeline/faces/records src/faces` empty (MEASURED). |
+| `e1c1fc96` | Job 1 (`across=falls` in `man.ts`, `bench.page.ts`, `bench.strip.py`, `tests/scene.sal.beat.test.ts`; `BEAT_ACROSS` stays `"none"`), Job 2 bench (`headTurn` in `bench.page.ts`, `--only collar` in `bench.shots.mjs`, `--shuffle` in `bench.pair.py`), Job 3 (`chainFor`/`chainAt` in `played.ts`, `drawnByPlaceOf` in `played.tool.ts`, 4 tests in `tests/scene.sal.chain.test.ts`), and `PLAYED.md` line numbers refreshed. |
+| `bc777bb4` | Merge `origin/main` (`f2ad87be`, Kit Edit 59). |
+| `20e37ef8` | Fix `yawDeg`/`pitchDeg` destructuring in `bench.shots.mjs` `--only collar`. |
+| `7b52b5ad` | Merge `origin/main` (`ee38c950`, Kit Status 50, M104, r39). |
+
+## 2. Jobs 1–4 MEASURED results
+
+- **Job 1 (`across=falls`, D2.10 strip, and r38 fold diagnosis)**:
+  - `BEAT_ACROSS` remains `"none"`. `"falls"` eases every fall to 0 over `BEAT_FALL_SECONDS` (0.2 s, 3 face steps), including
+    short zero gaps between pulses of one laugh, leaving rises untouched.
+  - 3-night MEASURED (seeds 1987, 2, 3; 14,400 ticks each; **silent lengths**):
+    - Largest fall-on-zero in one tick: `"none"` 6.323 deg, `"fall"` 6.323 deg, `"falls"` **3.044 deg** (seed 2 tick 9292,
+      D1.r03, 0.5204 -> 0.1821; 116 ticks above 0 where face beat is 0), `"steps"` 4.213 deg, `"ticks"` 1.581 deg (191 ticks
+      changed between puppet steps vs 2 for all others).
+  - Single-line MEASURED (`D2.10` and `F1.01`):
+    - D2.10 largest fall-on-zero: `"none"` 6.948 deg, `"fall"` 4.099 deg, `"falls"` **3.345 deg** (tick 28; peak 0.7720 kept),
+      `"steps"` 3.474 deg (peak shaved to 0.5474), `"ticks"` 1.737 deg.
+    - F1.01 (`laugh.1/.2/.3`) largest fall-on-zero: `"none"` 4.864 deg, `"fall"` 4.864 deg, `"falls"` **1.305 deg** (tick 56;
+      peak 1.0000 kept), `"steps"` 4.500 deg (peak shaved to 0.6513), `"ticks"` 1.216 deg.
+  - 53-tick D2.10 strip (ticks 8..60, 5 shuffled lines, unscaled 390 px tiles, 4 across = 1560 px wide):
+    `out/work/sal_bench/d210_strip_5/d210_5ways.01.jpg`..`.14.jpg` (+ `.png`), key `d210_5ways.key.txt` (A=`falls`,
+    B=`none`, C=`steps`, D=`off`, E=`fall`), joints `d210_5ways.joints.txt`. Note: ticks 8..60 have a 7-step zero gap after
+    step 5, so `fall` and `falls` match on ticks 8..60 and diverge at tick 64 (step 16, 2-step zero gap).
+  - r38 fold snap & lapel patch (MEASURED on `actionOver("fold", 2, [], -12, "A6.66", tick, true)`):
+    - Tick 32 is `sal.action.fold.3` step 11; tick 36 jumps straight to `sal.action.idle-at-the-table.1` step 0 because
+      `bench.page.ts` `actionOver` leaves `s.action = "fold"` past `actionUntil` (36) without switching to `idle` + `s.before`
+      (unlike `system.ts`, which triggers `easeOfStart`).
+    - `whatAt` across the upper-left lapel at ticks 24, 28, 32 hits only `sal_jacket/sal.built.wool` (zero mesh clipping);
+      the dark triangular patch on Sal's left lapel is the cigar's shadow.
+- **Job 2 (collar stills pair, `7e61b511` vs `1c3ca2a0` under head `eb597495`)**:
+  - `src/faces/body.ts` holds no turn limits (`applyBody` uses `neckShare = 0.4`); limits live in `config/showcase.json`
+    (`faces.live.headMaxDegrees`: yaw 60, up 20, down 28), and PART THREE 3.8 MEASURED 3-night extremes (silent lengths) are
+    yaw right 32.09 deg, yaw left 30.91 deg, chin down 31.00 deg, chin up 16.47 deg.
+  - 5 poses at `--headDegrees 20` (both collar ends in frame, 780x780 unscaled tiles, A/B shuffled per pair seed 38):
+    `out/work/sal_bench/collar_pair/collar_pair.01.jpg`..`.03.jpg` (+ `.png`), key `collar_pair.key.txt`.
+  - Pixel diffs (worse first, out of 608,400 pixels):
+    `05.up16` 30,886 (5,852 >8/255), `01.rest` 30,450 (5,053), `03.right32` 28,090 (4,507), `02.left32` 27,734 (4,073),
+    `04.down31` 18,605 (2,298).
+- **Job 3 (M83 draw chain helper)**:
+  - `played.ts`: added `ChainInfo`, `ChainRow`, `ChainPiece`, `chainFor`, `chainMetrics`, `chainAt`, and optional `chains` on
+    `performanceAt`. `played.tool.ts`: added `drawnByPlaceOf` (emits `drawnByPlace` only when a complete place chain exists;
+    omitted today so `seconds.json` is unchanged). 4/4 tests pass in `tests/scene.sal.chain.test.ts`.
+  - Coordination with `engine_owner_eleven` and `sal_body_nine` (STATED from their mails):
+    - `sal_body_nine` pushed all 10 `sal.trial.draw.*` rows on `agent/blender-sal` `12aca4f0` using the exact names our
+      `chainFor` / `drawnByPlaceOf` expect. Do not regenerate/push tables until `/root` names the commit.
+    - `engine_owner_eleven` pushed `tellUntil` (`69e4a6ec`) and `drawPieces` (`9b7c3d32`, tip `4fff1156`) on `agent/core`,
+      keeping `drawnByPlace` intact and adding sibling `drawPieces` (`{ takeUp, putDown, cardByPlace, sweepByPlace }`).
+      `Before.args` is held pending `/root`'s ruling (changes take sha256s).
+- **Job 4 (wait items)**: all kept off (`headTop` 0.095 in `src/scenes/sal/character.ts`, `IDLE_ROWS_DRAWN = false`,
+  `BUILT_FILES_ON_MAIN = false`, D2.38 has no beat accent, tell ease-out waits on `agent/core` joining `main`).
+
+## 3. Next for the seventh owner
+
+1. Wait for `/root`'s word before merging Join 33 (standalone two-message merge) or pushing any table of a newer body
+   (`1c3ca2a0` / `12aca4f0`).
+2. Once `agent/core` (`tellUntil` + `drawPieces`) merges to `main` and `/root` names a body commit with `sal.trial.draw.*`:
+   add `drawPiecesOf` alongside `drawnByPlaceOf` in `played.tool.ts`, wire `tellUntil` ease-out in `played.ts`, and
+   regenerate tables via `npm run sal:played` / `npm run sal:places`.
+3. Once `/root` rules on `BEAT_ACROSS` (`"falls"` vs `"fall"` vs `"none"`) and `Before.args`, flip accordingly.
+
+# PART TWO: the fifth owner (kept as written at 8:00 PM MT; where it says PART ONE it means itself, its PART TWO is PART THREE here, its PART THREE is PART FOUR, its PART FOUR is PART FIVE and its PART FIVE is PART SIX)
 
 ## 0. Read this first
 
@@ -370,7 +479,7 @@ THE OTHER BRANCHES AT THE LAST FETCH (7:42 PM MT, MEASURED by `git rev-parse`): 
 5. `headTop` in `character.ts`, the tell's ease out, the idle's own rows, D2.38: all wait, as in PART TWO,
    section 5, steps 3, 6 and 7.
 
-# PART TWO: the fourth owner (kept as written at 5:37 PM MT; where it says PART ONE it means itself, its PART TWO is PART THREE here, its PART THREE is PART FOUR and its PART FOUR is PART FIVE)
+# PART THREE: the fourth owner (kept as written at 5:37 PM MT; where it says PART ONE it means itself, its PART TWO is PART FOUR here, its PART THREE is PART FIVE and its PART FOUR is PART SIX)
 
 ## 0. Read this first
 
@@ -713,7 +822,7 @@ Do NOT merge `agent/faces` past `41c3cdfd`. Tips never to join at: `63996fe1` an
 9. WHEN THE ENGINE'S MENDS REACH THIS BRANCH BY A MERGE (the look's rounding; the sip under his line): run the
    whole `npx vitest run` again and name what still fails (section 2, item 8).
 
-# PART THREE: the third owner (kept as written at 3:51 PM MT; where it says PART ONE it means itself, its PART TWO is PART FOUR here and its PART THREE is PART FIVE)
+# PART FOUR: the third owner (kept as written at 3:51 PM MT; where it says PART ONE it means itself, its PART TWO is PART FIVE here and its PART THREE is PART SIX)
 
 ## 0. Read this first
 
@@ -1276,7 +1385,7 @@ BEFORE EVERY PUSH: `git status --short references/approved` prints nothing; `git
     not: the faces' (`tests/faces.look.night.test.ts`, `tests/faces.test.ts`), the engine's
     (`tests/men.sipcut.test.ts`).
 
-# PART FOUR: the second owner (kept as written; where it says PART ONE it means itself, and its PART TWO is PART FIVE here)
+# PART FIVE: the second owner (kept as written; where it says PART ONE it means itself, and its PART TWO is PART SIX here)
 
 ## 0. Read this first
 
@@ -1695,7 +1804,7 @@ time; one heavy thing at a time; the bench in
 the page's grade takes about 2 s a picture on film; `git status --short references/approved` must print nothing
 before every commit.
 
-# PART FIVE: the first owner's hand-over, as written at 12:12 PM MT
+# PART SIX: the first owner's hand-over, as written at 12:12 PM MT
 
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
