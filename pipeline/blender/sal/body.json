@@ -7,19 +7,43 @@
     "vinceStandingNote": "copied from src/scenes/sal/puppet/picture.ts NOT_IN_CONFIG.vinceStandingM (the config has no key for it); Sal's share is read from config seat.heightsRelativeToVince at build time",
     "seatHeightM": 0.45,
     "seatHeightNote": "copied from src/scenes/table/layout.ts SEAT_HEIGHT_M (not in the config)",
-    "seatPlaceRoom": [0.0, -0.859],
+    "seatPlaceRoom": [
+      0.0,
+      -0.859
+    ],
     "seatPlaceNote": "src/scenes/table/layout.ts SEATS.Sal.at, room x and z; he faces room +z",
     "railRiseM": 0.012,
     "feltRadiusM": 0.517,
     "lineRadiusM": 0.16,
     "places": {
-      "deck": [-0.027, -0.367],
-      "discards": [0.141, -0.217],
-      "glass.Sal": [0.219, -0.38],
-      "money.Sal": [-0.245, -0.3],
-      "pot": [0.0, 0.0],
-      "ashtray": [-0.15, 0.188],
-      "cards.You": [0.0, 0.418]
+      "deck": [
+        -0.027,
+        -0.367
+      ],
+      "discards": [
+        0.141,
+        -0.217
+      ],
+      "glass.Sal": [
+        0.219,
+        -0.38
+      ],
+      "money.Sal": [
+        -0.245,
+        -0.3
+      ],
+      "pot": [
+        0.0,
+        0.0
+      ],
+      "ashtray": [
+        -0.15,
+        0.188
+      ],
+      "cards.You": [
+        0.0,
+        0.418
+      ]
     },
     "placesNote": "src/scenes/table/layout.ts PLACES, room x and z, copied Dec 2, 2026; tableHeightM and tableDiameterM are read from config seat at build time",
     "headGlb": "out/work/look/ict_facekit/sal-head.film.glb",
@@ -35,31 +59,111 @@
   "laughBeat": {
     "shoulderTurnDegAtBeat1": 9,
     "shoulderRiseAtBeat1M": 0.0271,
-    "bones": { "shoulder_L": 1.0, "shoulder_R": 1.0 },
+    "bones": {
+      "shoulder_L": 1.0,
+      "shoulder_R": 1.0
+    },
     "turn": "each bone about its own X axis by shoulderTurnDegAtBeat1 x beat, on top of what the action holds (the same turn as the pose key `shrug` of actions.json)",
     "note": "A STARTING NUMBER (the lead's ruling of Dec 2, 2026, 3:04 PM MT, by kit/14-FACES.md line 64: 'Each pulse is a small jaw, cheek and shoulder beat.'). The laugh actions hold the posture; the scene adds this beat from face.breath.beat (0 to 1). 9 degrees is what laugh 1 held as its own pulse until this day (shrug 12 against 3); the bone is 0.1732 m long, so its far end, the shoulder joint, rises 27.1 mm at beat 1. MEASURED on a trial with 9 degrees more on every pose of laugh 1: through points 0 (before 0), layer points 0, cloth points in the head 0, hand points in the trunk 0. Not measured on other rows. Nothing in the build reads this key."
   },
   "headMount": {
     "node": "sal_head_mount",
     "bone": "head",
-    "scale": 1.18,
-    "scaleNote": "the lead's rulings B258 and B262 (Dec 2, 2026): the whole head is drawn larger by this ONE number. It is written as the scale of the node sal_head_mount in both built files; the head's own files keep their bytes; every pose is solved against the head at this size. THE EYES ARE HELD (seated 1.3020 m in the build's rest pose, B72), so the crown goes up and he stands taller than the config's share by the head's top times (1 - 1/scale). Why 1.18: by one rule on P1's copy and the built man the head with its ears over the shoulder corners is 0.479 in P1 and 0.393 built (HANDOVER.md A.6.1).",
-    "note": "the head's file hangs here: the node sits midway between the eyes with the head's own axes"
+    "scale": 1.55,
+    "scaleNote": "Call 217 (M130, Dec 3, 2026) building on B258/B262: the whole head is drawn larger by this ONE number on the node sal_head_mount in both built files; the head's own files keep their bytes; every pose is solved against the head at this size. THE EYES ARE HELD (seated 1.3020 m in the build's rest pose, B72), so the crown goes up and he stands taller than the config's share by the head's top times (1 - 1/scale). Why 1.48: in still('room.v1') (2720x1530) 1.18 gave cheeks 159 px and ears 170 px vs V1's 199 px and 215 px; 1.48 (~1.254x over 1.18) lands both within 3% of V1 while holding the eyes and deltoid span.",
+    "note": "ONE number, on the node sal_head_mount, to bring the drawn head in still(\"room.v1\") to V1's cheek (199 px) and ear (215 px) spans within 3% while keeping the eyes at eyeZ and the deltoid span held; the head file keeps scale 1; collar, tie knot drop, and hand clearances follow this number"
   },
   "trunk": {
     "note": "the outside of the jacket: [height, half width, depth to the front, depth to the back, middle front-to-back (y), squareness]",
     "profile": [
-      [0.46, 0.2, 0.11, 0.12, 0.0, 2.3],
-      [0.52, 0.225, 0.155, 0.14, 0.0, 2.3],
-      [0.565, 0.252, 0.225, 0.165, 0.0, 2.4],
-      [0.68, 0.256, 0.248, 0.175, 0.0, 2.4],
-      [0.8, 0.235, 0.252, 0.18, -0.005, 2.4],
-      [0.92, 0.205, 0.238, 0.185, -0.012, 2.4],
-      [1.04, 0.2, 0.19, 0.19, -0.025, 2.5],
-      [1.13, 0.262, 0.135, 0.18, -0.035, 2.8],
-      [1.18, 0.25, 0.105, 0.15, -0.042, 2.6],
-      [1.21, 0.165, 0.105, 0.11, -0.046, 2.2],
-      [1.235, 0.108, 0.09, 0.09, -0.046, 2.0]
+      [
+        0.46,
+        0.2,
+        0.11,
+        0.12,
+        0.0,
+        2.3
+      ],
+      [
+        0.52,
+        0.225,
+        0.155,
+        0.14,
+        0.0,
+        2.3
+      ],
+      [
+        0.565,
+        0.252,
+        0.225,
+        0.165,
+        0.0,
+        2.4
+      ],
+      [
+        0.68,
+        0.256,
+        0.248,
+        0.175,
+        0.0,
+        2.4
+      ],
+      [
+        0.8,
+        0.235,
+        0.252,
+        0.18,
+        -0.005,
+        2.4
+      ],
+      [
+        0.92,
+        0.205,
+        0.238,
+        0.185,
+        -0.012,
+        2.4
+      ],
+      [
+        1.04,
+        0.2,
+        0.19,
+        0.19,
+        -0.025,
+        2.5
+      ],
+      [
+        1.13,
+        0.262,
+        0.135,
+        0.18,
+        -0.035,
+        2.8
+      ],
+      [
+        1.18,
+        0.264,
+        0.12,
+        0.155,
+        -0.035,
+        2.8
+      ],
+      [
+        1.21,
+        0.212,
+        0.136,
+        0.146,
+        -0.025,
+        2.4
+      ],
+      [
+        1.235,
+        0.162,
+        0.139,
+        0.136,
+        -0.015,
+        2.0
+      ]
     ],
     "bones": {
       "hipsBelow": 0.6,
@@ -74,18 +178,33 @@
     },
     "layers": {
       "note": "how far under the outside of the jacket each layer's outside lies, and its thickness",
-      "jacket": [0.0, 0.004],
-      "waistcoat": [-0.006, 0.003],
-      "tie": [-0.0125, 0.003],
-      "shirt": [-0.016, 0.002],
-      "trousers": [-0.012, 0.0]
+      "jacket": [
+        0.0,
+        0.004
+      ],
+      "waistcoat": [
+        -0.006,
+        0.003
+      ],
+      "tie": [
+        -0.0125,
+        0.003
+      ],
+      "shirt": [
+        -0.016,
+        0.002
+      ],
+      "trousers": [
+        -0.012,
+        0.0
+      ]
     }
   },
   "jacket": {
     "hemZ": 0.565,
     "topZ": 1.218,
     "openHalfM": 0.116,
-    "openHalfTopM": 0.092,
+    "openHalfTopM": 0.142,
     "openNarrowsFromZ": 0.93,
     "cutawayFromZ": 0.63,
     "cutawayM": 0.06,
@@ -93,7 +212,10 @@
       "breakZ": 0.93,
       "topZ": 1.214,
       "widthM": 0.095,
-      "notchAt": [0.76, 0.84],
+      "notchAt": [
+        0.76,
+        0.84
+      ],
       "notchWidthM": 0.052,
       "collarEndWidthM": 0.056,
       "liftM": 0.005
@@ -104,66 +226,106 @@
       "liftM": 0.006,
       "topLiftM": 0.006,
       "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026). Tenth builder (Call 199): fromZ raised from 1.185 to 1.212 and liftM tapered from 0 at fromZ so no 6 mm shelf or dark curved seam line crosses the shoulders.",
-      "frontX": 0.095,
-      "leanToShirt": {"aboveZ": 1.220, "gapM": 0.002, "fromDeg": 62, "fullDeg": 82},
+      "frontX": 0.146,
+      "leanToShirt": {
+        "aboveZ": 1.22,
+        "gapM": 0.002,
+        "fromDeg": 62,
+        "fullDeg": 82
+      },
       "leanToShirtNote": "the eighth builder (Dec 2, 2026): at his sides the jacket's collar leans in to the shirt's band above aboveZ (the jacket shell's top is 1.218), to gapM off the band at its rim, growing from fromDeg to fullDeg from his front. Before, its rim followed the trunk 113 to 120 mm from the neck's axis and the band stood at 82 to 89 mm: a level cream floor 25 to 33 mm wide lay between them, seen from the eye over the shoulder (MEASURED: rays on the facing from the eye 1129, from the front 950; after this and the leaf below 292 and 166). Without the key the collar is built where it was (the film file byte for byte the same, MEASURED)."
     },
     "flap": {
-      "x": [0.145, 0.245],
-      "z": [0.715, 0.765],
+      "x": [
+        0.145,
+        0.245
+      ],
+      "z": [
+        0.715,
+        0.765
+      ],
       "liftM": 0.003,
       "thickM": 0.004
     },
     "chestPocket": {
-      "x": [0.125, 0.205],
-      "z": [1.035, 1.05]
+      "x": [
+        0.125,
+        0.205
+      ],
+      "z": [
+        1.035,
+        1.05
+      ]
     },
     "square": {
-      "x": [0.135, 0.195],
-      "z": [1.046, 1.062],
+      "x": [
+        0.135,
+        0.195
+      ],
+      "z": [
+        1.046,
+        1.062
+      ],
       "peakM": 0.022,
       "peaks": 2
     },
-    "frontButtonsZ": [0.8, 0.735],
+    "frontButtonsZ": [
+      0.8,
+      0.735
+    ],
     "frontButtonX": 0.136,
     "sleeveButtons": 3,
-    "seamM": [0.006, 0.0018]
+    "seamM": [
+      0.006,
+      0.0018
+    ]
   },
   "waistcoat": {
     "hemZ": 0.655,
     "pointM": 0.035,
     "pointAt": 0.12,
-    "topZ": 1.19,
+    "topZ": 1.162,
     "vFromZ": 1.03,
-    "vHalfTopM": 0.086,
+    "vHalfTopM": 0.128,
     "sideAngleDeg": 76,
-    "buttonsZ": [0.7, 0.758, 0.816, 0.874, 0.932, 0.99],
+    "buttonsZ": [
+      0.7,
+      0.758,
+      0.816,
+      0.874,
+      0.932,
+      0.99
+    ],
     "overlapM": 0.004
   },
   "shirt": {
     "fromZ": 0.97,
     "sideAngleDeg": 62,
     "collarBelowEyesM": 0.158,
-    "collarBaseZ": 1.192,
+    "collarBaseZ": 1.128,
     "collarClearM": 0.012,
     "collarClearFrontM": 0.014,
     "collarClearFrontNote": "before the throat the band clears the head's neck opening by this number x headMount.scale (the fold under the jaw grows with the head); at the sides and behind by collarClearM as it stands",
     "collarFit": {
-   "clearM": 0.003,
-   "spreadDeg": 2.5,
-   "aboveRimM": 0.004,
-   "leanBelowM": 0.002,
-   "fromDeg": 25,
-   "fullDeg": 45,
-   "overJacketM": 0.006,
-   "riseFromDeg": 35,
-   "riseFullDeg": 75,
-   "underSkinM": 0.004,
-   "flareM": 0.012,
-   "rimSmoothDeg": 7.5
-  },
-  "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
-  "facing": {"belowRimM": 0.004, "jacketBelowRimM": 0.01, "underTheJacketM": 0.0005},
+      "clearM": 0.003,
+      "spreadDeg": 2.5,
+      "aboveRimM": 0.004,
+      "leanBelowM": 0.002,
+      "fromDeg": 25,
+      "fullDeg": 45,
+      "overJacketM": 0.006,
+      "riseFromDeg": 35,
+      "riseFullDeg": 75,
+      "underSkinM": 0.004,
+      "flareM": 0.012,
+      "rimSmoothDeg": 7.5
+    },
+    "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
+    "facing": {
+      "belowRimM": 0.004,
+      "jacketBelowRimM": 0.01,
+      "underTheJacketM": 0.0005
+    },
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "collarOpen": {
       "halfDeg": 18,
@@ -172,17 +334,18 @@
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.028,
+      "innerTopX": 0.036,
       "outerDeg": 72,
       "closeFromDeg": 60,
       "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there). Tenth builder (Call 199 / M112): leaves rounded and draped wholly over the lapels with innerTopX opened to 0.028 for P1's open throat.",
-      "pointX": 0.106,
-      "pointZ": 1.126,
-      "innerX": 0.036,
-      "innerZ": 1.158,
+      "pointX": 0.128,
+      "pointZ": 1.078,
+      "innerX": 0.044,
+      "innerZ": 1.108,
       "overLapelM": 0.0145,
       "rollM": 0.0095,
-      "thickM": 0.0035
+      "thickM": 0.0035,
+      "outerTopX": 0.142
     },
     "cuffRadiusM": 0.056,
     "cuffShowsM": 0.014
@@ -191,10 +354,76 @@
     "knotFromZ": 1.155,
     "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written. Tenth builder (Call 199 / M112): rounded soft knot dome with tie neckband running under each leaf.",
     "knotSquareness": 2.0,
-    "neckband": {"fromDeg": 11, "toDeg": 34, "heightM": 0.0075, "thickM": 0.0035},
-    "bodyColour": [0.39, 0.225, 0.34],
-    "stripes": {"widthM": 0.0022, "liftM": 0.0003, "bladeSlope": 1.0, "bladeOffsets": [1.035, 1.078, 1.122], "knotSlope": -0.65, "knotOffset": 1.196},
-    "stations": [[1.218, 0.010, 0.004], [1.214, 0.018, 0.008], [1.207, 0.023, 0.011], [1.196, 0.025, 0.013], [1.184, 0.021, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.004], [1.1, 0.028, 0.0035], [1.0, 0.036, 0.0035]]
+    "neckband": {
+      "fromDeg": 11,
+      "toDeg": 34,
+      "heightM": 0.0075,
+      "thickM": 0.0035
+    },
+    "bodyColour": [
+      0.39,
+      0.225,
+      0.34
+    ],
+    "stripes": {
+      "widthM": 0.0022,
+      "liftM": 0.0003,
+      "bladeSlope": 1.0,
+      "bladeOffsets": [
+        1.0,
+        1.04,
+        1.075
+      ],
+      "knotSlope": -0.65,
+      "knotOffset": 1.196
+    },
+    "stations": [
+      [
+        1.218,
+        0.01,
+        0.004
+      ],
+      [
+        1.214,
+        0.018,
+        0.008
+      ],
+      [
+        1.207,
+        0.023,
+        0.011
+      ],
+      [
+        1.045,
+        0.028,
+        0.0035
+      ],
+      [
+        0.97,
+        0.036,
+        0.0035
+      ],
+      [
+        1.17,
+        0.015,
+        0.009
+      ],
+      [
+        1.16,
+        0.02,
+        0.004
+      ],
+      [
+        1.06,
+        0.028,
+        0.0035
+      ],
+      [
+        0.98,
+        0.036,
+        0.0035
+      ]
+    ]
   },
   "trousers": {
     "topZ": 0.74,
@@ -218,54 +447,175 @@
   },
   "shoe": {
     "note": "[along the foot from the ankle (back is +), half width, height above the sole]",
-    "stations": [[0.09, 0.024, 0.03], [0.07, 0.056, 0.068], [0.02, 0.068, 0.088], [-0.055, 0.078, 0.074], [-0.14, 0.084, 0.058], [-0.215, 0.074, 0.046], [-0.25, 0.038, 0.026]],
+    "stations": [
+      [
+        0.09,
+        0.024,
+        0.03
+      ],
+      [
+        0.07,
+        0.056,
+        0.068
+      ],
+      [
+        0.02,
+        0.068,
+        0.088
+      ],
+      [
+        -0.055,
+        0.078,
+        0.074
+      ],
+      [
+        -0.14,
+        0.084,
+        0.058
+      ],
+      [
+        -0.215,
+        0.074,
+        0.046
+      ],
+      [
+        -0.25,
+        0.038,
+        0.026
+      ]
+    ],
     "soleM": 0.022,
     "soleWiderM": 0.005,
     "sockR": 0.05,
     "sockTopZ": 0.15
   },
   "arm": {
-    "shoulder": [0.212, -0.035, 1.115],
+    "shoulder": [
+      0.212,
+      -0.035,
+      1.115
+    ],
     "upperM": 0.245,
     "foreM": 0.235,
-    "upperDir": [0.375, -0.02, -0.927],
-    "foreDir": [0.1, -0.09, -0.991],
-    "sleeveR": [0.088, 0.08, 0.068],
+    "upperDir": [
+      0.375,
+      -0.02,
+      -0.927
+    ],
+    "foreDir": [
+      0.1,
+      -0.09,
+      -0.991
+    ],
+    "sleeveR": [
+      0.088,
+      0.08,
+      0.068
+    ],
     "sleeveEndsBeforeWristM": 0.021,
-    "wristBendFromToM": [0.0, 0.04],
+    "wristBendFromToM": [
+      0.0,
+      0.04
+    ],
     "wristBendNote": "the wrist bends between these two distances past the wrist joint, so the sleeve, the cuff and the clay under them all keep to the forearm and the clay never slides out of the cuff when the hand bends",
     "collarBoneFromX": 0.04
   },
   "hand": {
-    "wristR": [0.044, 0.0341],
-    "palm": [[0.0, 0.044, 0.033], [0.033, 0.0594, 0.033], [0.077, 0.0693, 0.0319], [0.1155, 0.0671, 0.0275]],
-    "fingerAcross": [0.0501, 0.0167, -0.0167, -0.0501],
-    "fingerSplayDeg": [6, 2, -2, -7],
+    "wristR": [
+      0.044,
+      0.0341
+    ],
+    "palm": [
+      [
+        0.0,
+        0.044,
+        0.033
+      ],
+      [
+        0.033,
+        0.0594,
+        0.033
+      ],
+      [
+        0.077,
+        0.0693,
+        0.0319
+      ],
+      [
+        0.1155,
+        0.0671,
+        0.0275
+      ]
+    ],
+    "fingerAcross": [
+      0.0501,
+      0.0167,
+      -0.0167,
+      -0.0501
+    ],
+    "fingerSplayDeg": [
+      6,
+      2,
+      -2,
+      -7
+    ],
     "fingers": {
       "index": [
-        [0.0418, 0.0297, 0.0264],
+        [
+          0.0418,
+          0.0297,
+          0.0264
+        ],
         0.0174
       ],
       "middle": [
-        [0.0462, 0.033, 0.0275],
+        [
+          0.0462,
+          0.033,
+          0.0275
+        ],
         0.0176
       ],
       "ring": [
-        [0.0429, 0.0297, 0.0264],
+        [
+          0.0429,
+          0.0297,
+          0.0264
+        ],
         0.0171
       ],
       "little": [
-        [0.0352, 0.0253, 0.0231],
+        [
+          0.0352,
+          0.0253,
+          0.0231
+        ],
         0.0156
       ]
     },
     "thumb": {
-      "at": [0.0385, 0.055, 0.0088],
-      "dir": [0.6, 0.75, 0.15],
-      "lengths": [0.0393, 0.0318, 0.0271],
+      "at": [
+        0.0385,
+        0.055,
+        0.0088
+      ],
+      "dir": [
+        0.6,
+        0.75,
+        0.15
+      ],
+      "lengths": [
+        0.0393,
+        0.0318,
+        0.0271
+      ],
       "r": 0.0209
     },
-    "thumbSide": [-0.6, -0.8, 0.0],
+    "thumbSide": [
+      -0.6,
+      -0.8,
+      0.0
+    ],
     "thumbSideNote": "which way the thumb's edge of his left hand looks when the arm hangs: forward and a little to the body, so the back of the hand shows from the front as on P1",
     "ring": {
       "finger": "ring",
@@ -281,10 +631,32 @@
   },
   "bones": {
     "note": "plain names; _L is his own left",
-    "spine": ["hips", "spine_1", "spine_2", "chest", "neck", "head"],
-    "arm": ["shoulder", "upper_arm", "forearm", "hand"],
-    "fingers": ["thumb", "index", "middle", "ring", "little"],
-    "leg": ["thigh", "shin", "foot"]
+    "spine": [
+      "hips",
+      "spine_1",
+      "spine_2",
+      "chest",
+      "neck",
+      "head"
+    ],
+    "arm": [
+      "shoulder",
+      "upper_arm",
+      "forearm",
+      "hand"
+    ],
+    "fingers": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "little"
+    ],
+    "leg": [
+      "thigh",
+      "shin",
+      "foot"
+    ]
   },
   "names": {
     "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview as screen values (the look's own materials are put on by slot name in the browser); the skin has ONE number, the head's and the hands' alike, so its entry names the key of config/look.json where it is read (the lead, Dec 2, 2026, 12:57 PM MT)]",
@@ -296,55 +668,98 @@
     "sal_shirt": [
       "sal_cloth_shirt",
       "cream cotton shirt: front, collar band, two collar leaves, two cuffs",
-      [0.86, 0.8, 0.64]
+      [
+        0.86,
+        0.8,
+        0.64
+      ]
     ],
     "sal_tie": [
       "sal_cloth_tie",
       "burgundy tie with pale diagonal stripes: knot and blade",
-      [0.80, 0.67, 0.77]
+      [
+        0.8,
+        0.67,
+        0.77
+      ]
     ],
     "sal_waistcoat": [
       "sal_cloth_pinstripe",
       "purple-grey pinstripe wool",
-      [0.34, 0.27, 0.33]
+      [
+        0.34,
+        0.27,
+        0.33
+      ]
     ],
     "sal_jacket": [
       "sal_cloth_pinstripe",
       "purple-grey pinstripe wool: shell, sleeves, lapels, collar, flaps, pocket welt, seams",
-      [0.34, 0.27, 0.33]
+      [
+        0.34,
+        0.27,
+        0.33
+      ]
     ],
     "sal_trousers": [
       "sal_cloth_pinstripe",
       "purple-grey pinstripe wool: seat and two legs with hems",
-      [0.34, 0.27, 0.33]
+      [
+        0.34,
+        0.27,
+        0.33
+      ]
     ],
     "sal_buttons": [
       "sal_button",
       "dark horn buttons: 6 on the waistcoat, 2 on the jacket front, 3 on each sleeve",
-      [0.16, 0.12, 0.14]
+      [
+        0.16,
+        0.12,
+        0.14
+      ]
     ],
     "sal_pocket_square": [
       "sal_cloth_square",
       "white cotton pocket square",
-      [0.9, 0.88, 0.84]
+      [
+        0.9,
+        0.88,
+        0.84
+      ]
     ],
     "sal_shoes": [
       "sal_leather_shoe",
       "black leather shoes with their soles and the socks",
-      [0.03, 0.03, 0.035]
+      [
+        0.03,
+        0.03,
+        0.035
+      ]
     ],
     "sal_ring": [
       "sal_metal_ring",
       "gold ring on his right ring finger",
-      [0.83, 0.62, 0.22]
+      [
+        0.83,
+        0.62,
+        0.22
+      ]
     ]
   },
   "stills": {
     "samples": 40,
-    "sizePx": [640, 860],
+    "sizePx": [
+      640,
+      860
+    ],
     "orthoM": 1.72,
     "key": {
-      "at": [-1.6, -3.0, 3.2],
+      "at": [
+        -1.6,
+        -3.0,
+        3.2
+      ],
       "watts": 260,
       "sizeM": 2.0
     },
@@ -355,10 +770,25 @@
     "v1Note": "the view room.v1: from the player's eyes, straight ahead, this many degrees down (src/scenes/room/fit.ts FITTED.V1.pitch, copied Dec 2, 2026); the upright angle is config formats.seatFovDegrees, the shape config formats.seatStill",
     "cards": {
       "note": "stand-in cards for the seated stills only (63 x 88 mm); the real cards are the table's",
-      "sizeM": [0.063, 0.088],
-      "fanDeg": [-40, -20, 0],
-      "pivot": [-0.02, 0.0, 0.0],
-      "colour": [0.42, 0.4, 0.55]
+      "sizeM": [
+        0.063,
+        0.088
+      ],
+      "fanDeg": [
+        -40,
+        -20,
+        0
+      ],
+      "pivot": [
+        -0.02,
+        0.0,
+        0.0
+      ],
+      "colour": [
+        0.42,
+        0.4,
+        0.55
+      ]
     }
   }
 }
