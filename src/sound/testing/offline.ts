@@ -260,7 +260,7 @@ export interface TakeAnswer {
  * without the guard. It is needed because two renders of one take are not the same samples in this
  * browser (MEASURED, see the README): only one render can be set against itself bit for bit.
  */
-export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number; tap?: boolean; set?: "first" | "second"; rate?: number } = {}): Promise<TakeAnswer> => {
+export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: string, options: { room?: boolean; guard?: boolean | "curve" | "limiter"; tailSeconds?: number; tap?: boolean; set?: "first" | "second"; rate?: number; standUpAtTick?: number } = {}): Promise<TakeAnswer> => {
   const take = typeof takeUrl === "string" ? ((await (await fetch(takeUrl)).json()) as Take) : madeUp(takeUrl);
   const { manifest } = readManifest(await (await fetch(manifestUrl)).json()) as { manifest: Manifest };
   const seconds = take.ticks / clock.tickHz + (options.tailSeconds ?? 1);
@@ -350,6 +350,9 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
   for (let t = 1; t <= take.ticks; t++) {
     void ctx.suspend(t / clock.tickHz).then(() => {
       step(t);
+      // `standUpAtTick`: the player stands up on this tick, as the page's `sound.standUp()` does (src/main.ts): the
+      // master closes over the short fade and no later row plays. For the measure of src/sound/testing/nightend.mjs.
+      if (options.standUpAtTick === t) player.standUp();
       void ctx.resume();
     });
   }
