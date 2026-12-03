@@ -192,7 +192,13 @@ try {
             const c = await page.evaluate(([t, r]) => soundOffline.renderTake(t, "audio/manifest.json", { room: r, guard: true }), [`${job.file}.take.json`, room]);
             const o = await page.evaluate((d) => soundOffline.overLast(d), p.thresholdDb);
             answer.page = { what: "the same take with the guard as the page has it (the limiter, then the fixed curve)", limiterState: c.stats.limiter, topDb: o.topDb, over: o.over, guardHolds: c.stats.guardHolds, guardHeldSeconds: c.stats.guardHeldSeconds, guardDeepestDb: c.stats.guardDeepestDb };
-            console.log(`${job.name}, THE PAGE'S GUARD (the limiter ${c.stats.limiter}, then the fixed curve): highest sample ${o.topDb.toFixed(6)} dB, ${o.over} samples over ${p.thresholdDb} dB. The count (M37, read before the limiter): ${c.stats.guardHolds} holds, ${(c.stats.guardHeldSeconds * 1000).toFixed(0)} ms, deepest ${c.stats.guardDeepestDb.toFixed(3)} dB. ${secs()} s.`);
+            // The count of samples over the line after the page's guard does not repeat from run to run (two renders
+            // of one take differ by 1.192e-7 at the most; the manager's M101, point 1). What is held is: no sample
+            // over the line by more than 0.00001 dB.
+            const hairDb = 0.00001;
+            const mostOverDb = Math.max(0, o.topDb - p.thresholdDb);
+            answer.page.overHeld = { what: "the count of samples over the line does not repeat from run to run; held is: no sample over the line by more than hairDb (read off the highest sample)", hairDb, mostOverDb, held: mostOverDb <= hairDb, count: o.over };
+            console.log(`${job.name}, THE PAGE'S GUARD (the limiter ${c.stats.limiter}, then the fixed curve): highest sample ${o.topDb.toFixed(6)} dB; a sample over ${p.thresholdDb} dB by more than ${hairDb} dB: ${mostOverDb <= hairDb ? "none" : "YES"} (the largest is ${mostOverDb.toExponential(2)} dB over; the plain count, ${o.over} in this run, does not repeat from run to run and is held by nobody). The count (M37, read before the limiter): ${c.stats.guardHolds} holds, ${(c.stats.guardHeldSeconds * 1000).toFixed(0)} ms, deepest ${c.stats.guardDeepestDb.toFixed(3)} dB. ${secs()} s.`);
             // A sample over the line after the page's guard is named: the take's tick (the frame less the guard's
             // own delay, the limiter's look and the curve's filters), its value, and what sounded on that tick.
             const curveDelay = 173;
@@ -210,6 +216,15 @@ try {
         writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");
         table.push(answer);
         console.log(`${job.name}: ${a.frames} frames (${(a.seconds / 60).toFixed(1)} min), ${a.rows} rows, ${a.stats.started} started, ${a.notOnList.length} ids not on the list, ${a.notFetched.length} files not fetched. Highest sample: left ${a.samplePeakDb[0].toFixed(3)}, right ${a.samplePeakDb[1].toFixed(3)} dB in tick ${a.peakTick}. Samples the guard changes: ${g.changed} in ${g.holdCount} holds; deepest change ${g.deepestDb.toFixed(3)} dB. Record: ${out}. ${secs()} s.`);
+        // Every row counted late and every row skipped for a file not loaded is named, not only counted
+        // (the manager's call 191, M101): which row and why. The player keeps the first few of each by name.
+        const lateRows = a.stats.lateRows ?? [];
+        const skippedRows = a.stats.skipped ?? [];
+        answer.late = { count: a.stats.late, rows: lateRows };
+        answer.notLoaded = { count: a.stats.notLoaded, rows: skippedRows };
+        console.log(`${job.name}: ${a.stats.late} rows late, ${a.stats.notLoaded} rows not loaded${a.stats.late > lateRows.length || a.stats.notLoaded > skippedRows.length ? " (the player keeps the first few of each by name)" : ""}.`);
+        for (const r of lateRows) console.log(`  late: tick ${r.tick}, ${r.id}, key ${r.key ?? "none"}: ${r.why}${r.fileSeconds === null ? "" : ` (the row asks for ${r.intoSeconds.toFixed(3)} s into a file of ${r.fileSeconds.toFixed(3)} s)`}`);
+        for (const r of skippedRows) console.log(`  not loaded: tick ${r.tick}, ${r.id}, piece ${r.piece}: its file was ${r.file}`);
         for (const h of holds) console.log(`  tick ${h.tick} (${h.seconds} s): ${h.changed} samples in ${h.lastsMs} ms, top ${h.topDb} dB, change ${h.deepestDb} dB; voice: ${h.voice.join(", ") || "none"}; one-shot: ${h.oneShot.join(", ") || "none"}; radio: ${h.radio.join(", ") || "none"}; beds: ${h.bed.join(", ") || "none"}`);
       } finally {
         await Promise.race([browser.close(), new Promise((done) => setTimeout(done, 5000))]);

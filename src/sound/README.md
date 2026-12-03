@@ -94,6 +94,20 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   `system.ts` follows `world.room.radio`. `radioAt` of `radio.ts` is only for this folder's made-up
   night and for the fetch `TUNING.musicAheadSeconds` ahead; its gap is the low end of the room's
   span (`radioGapSeconds()`), never a number of its own.
+- THE NIGHT'S FIRST PIECE STARTS PART WAY IN, AT THE ROOM'S OWN PLACE AND NOTHING MORE (the manager's
+  call 191, M101, Dec 2, 2026). The room sets `world.room.radio.since` to the tick the piece's first
+  sample sounded, or would have: before tick 0 for the night's first. The row's `offsetTicks` is
+  `tick - since`. Until that day `system.ts` added the queue's `offsetTicks` to it a second time: the
+  first piece started at twice its place in every night, and past its file's end in some (MEASURED,
+  the engine's own night, the list read: seed 2 the room's place 2,019 ticks and the row's 4,038;
+  seed 3 1,390 and 2,780; seed 1987 5,243 and 10,486 into a file of 10,125 ticks, so the player
+  started nothing and counted the row late; seeds 1 to 200: twice in 200, past the end in 38). After
+  the mend the row's place is the room's in those 201 seeds. `tests/livesound.radiofirst.test.ts`
+  holds it on the engine's own night. A tool that says what the room would say sets `since` as the
+  room does (`tick - offsetTicks`), never the tick the row starts.
+- A row the player counts late is named, not only counted: `stats().lateRows` keeps the first
+  `TUNING.skippedKept` with why ("past the file's end", "came too late"). `npm run sound:nightguard`
+  prints each late and each not-loaded row.
 - A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
   "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
 - `bed.radio_static` does not sound while a piece plays (the manager's call M57, kit/addenda/012,
