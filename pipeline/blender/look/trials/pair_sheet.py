@@ -1,0 +1,40 @@
+"""Two heads, some faces, at full size beside copies of F1's two panels; and the eyes of the same stills as a second file.
+   A work file (head_builder_eleven).
+   python3 pipeline/blender/look/trials/pair_sheet.py <out base> <stills folder> <tag=label,tag=label> <R=label;X=label;...>
+   Stills: <stills folder>/<tag>/<row>_<view>.png made with --views=player,front --height=0.40 --size=860. The head's box
+   (146,38)-(746,638) is cut out, 600 px, not made smaller or larger. F1: out/work/look/ref/F1.png, a COPY; its panels are 600 px.
+   Writes <out base>.png and .jpg (the faces) and <out base>.eyes.png and .jpg (the eyes: the still's box (191,154)-(621,353) as it is,
+   F1's box (120,215)-(480,382) of its panel made 430 px wide, 1.19 times, so the eyes stand at one size)."""
+import sys
+from PIL import Image, ImageDraw, ImageFont
+out, st = sys.argv[1], sys.argv[2]
+heads = [a.split('=', 1) for a in sys.argv[3].split(',')]; rows = [a.split('=', 1) for a in sys.argv[4].split(';')]
+font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 17)
+views = [('player', "player's eye"), ('front', 'front')]
+f = Image.open('out/work/look/ref/F1.png').convert('RGB')
+panels = (((300, 60, 900, 660), 'a copy of F1: its rest panel'), ((1500, 60, 2100, 660), 'a copy of F1: its laughing panel'))
+def save(W, base):
+    W.save(base + '.png'); J = W.resize((1568, int(W.size[1] * 1568 / W.size[0])), Image.LANCZOS) if W.size[0] > 1568 else W
+    J.save(base + '.jpg', quality=90); print(base, W.size, J.size)
+s, lab = 600, 24
+W = Image.new('RGB', ((len(rows) + 1) * s, len(heads) * 2 * (s + lab)), 'white'); d = ImageDraw.Draw(W)
+for h, (tag, hn) in enumerate(heads):
+    for b, (v, vn) in enumerate(views):
+        y = (h * 2 + b) * (s + lab)
+        for k, (r, rn) in enumerate(rows):
+            W.paste(Image.open('%s/%s/%s_%s.png' % (st, tag, r, v)).convert('RGB').crop((146, 38, 746, 638)), (k * s, y + lab))
+            d.text((k * s + 5, y + 2), '%s | %s | %s' % (hn, rn, vn), fill='black', font=font)
+        W.paste(f.crop(panels[b][0]), (len(rows) * s, y + lab)); d.text((len(rows) * s + 5, y + 2), panels[b][1], fill='black', font=font)
+save(W, out)
+ew, eh, lab = 430, 199, 22; font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
+E = Image.new('RGB', ((len(heads) + 1) * ew, len(views) * len(rows) * (eh + lab)), 'white'); d = ImageDraw.Draw(E); y = 0
+fe = [f.crop(pb).crop((120, 215, 480, 382)).resize((ew, eh), Image.LANCZOS) for pb, _ in panels]
+for v, vn in views:
+    for i, (r, rn) in enumerate(rows):
+        for h, (tag, hn) in enumerate(heads):
+            E.paste(Image.open('%s/%s/%s_%s.png' % (st, tag, r, v)).convert('RGB').crop((191, 154, 621, 353)), (h * ew, y + lab))
+            d.text((h * ew + 5, y + 2), '%s | %s | %s' % (hn, rn, vn), fill='black', font=font)
+        j = 1 if r in ('X', 'C', 'W') else 0   # the smile and the laugh stand beside F1's laughing eyes, the others beside its rest eyes
+        E.paste(fe[j], (len(heads) * ew, y + lab)); d.text((len(heads) * ew + 5, y + 2), panels[j][1] + ', the eyes', fill='black', font=font)
+        y += eh + lab
+save(E, out + '.eyes')
