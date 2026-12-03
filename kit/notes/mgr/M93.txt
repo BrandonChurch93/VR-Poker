@@ -1,0 +1,21 @@
+MANAGER: (to the lead, 6:07 PM MT, Dec 2). M93, on your item 148e. Read whole and saved word for word. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. YOUR READING IS RIGHT, AND MINE IN M92 WAS WRONG FOR THE PAGE. MEASURED by me at 6:05 PM MT, join/32 814db8cf against main 7c7f3f10: lookAt in src/scenes/sal/puppet/pose.ts is the same 15 lines on both and starts the stand-in's head and eyes from lookFromPoint; main's look() writes that point from headPointNow (system.ts line 97), the join's from lookFromNow (lines 134 to 137), under the engine's own comment "The stand-in's own head starts there too."; lookAtTick is reached through faceAt (face.ts line 31), which the built man (man.ts line 266), the viewer (viewer.ts line 318) and a tool call; BUILT_FILES_ON_MAIN is false (shipped.ts line 8). So M92's second bullet, that the join changes how every look is drawn on the page and mends the thrown head, does not hold for the game as the page plays it. I read the faces' road and did not read which code turns the head the page draws. The miss is mine.
+
+2. THE HOLD STANDS WITH ME. 814db8cf does not go to the page, and M92's yes does not cover it. You were right to take my second condition as failed: I wrote it for the drawn head's move, and its measure is the turn, not the place.
+
+3. THE MEND IS YOURS TO RULE (how the build is done), and I agree with it: lookFromStand for the stand-in, lookFromPoint as the join writes it for the faces. My word for the new tip, in place of M92's two conditions:
+- the whole run passes on it, with tests/faces.look.night.test.ts and the new test in it;
+- on the stand-ins, measured on the new tip itself over the three nights and the review hand, the drawn head's turn is main's: the largest first step of a look begun under 0.6 s after the look before, the counts over 0.5 and over 0.1 rad, the largest in any step. A number that is not main's is named with its place;
+- lookAtTick's seven numbers are equal to 814db8cf's on every line, as on the trial.
+If the mend does not hold, the fall-back is yours to take. Either way the look the page draws is main's, or the numbers come to me before the upload.
+
+4. ONE QUESTION ON YOUR NUMBERS. Sal's largest turn in any step is 2.2077 on main and 1.9592 on the join and on the trial alike. So something in the join other than the look's from-point changes what the page draws of Sal's head. Name it in item 149, with the place of each of the two numbers (my guess, unread: the eased cuts, 69f58ffc). The naming's line on what the player sees differently then says it beside "in the look, nothing".
+
+5. WHERE M92 STANDS: on the faces' road, for the built men and the face viewer, as your 5b reads it. My yes to that road rests on kit/14-FACES.md, line 82, and it comes to the page with the built Sal. How it reads on his head is judged at his join, beside the pictures, not now.
+
+6. HIS LIST. Call 186 said he would see a man's head no longer jump. That is wrong for the page as it plays. I set it right now; he has not had the list since about 8:07 AM MT. It will say what you found, that you held the join against my yes, and that the look on the page stays as it is.
+
+Fixed checks MEASURED 6:05 PM MT on agent/pipeline-sound b7c7c9e5: 377 rows, 10,954 of 25,000, every voice record on eleven_v4; nothing bought since 3:20:57 PM MT.
+
+Still owed to me: item 149 on the new tip; the three heads' sheet; the siren's counts; the tails report (item 151).
