@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 9:44 PM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 10:01 PM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -8,8 +8,8 @@ the sheets go to fresh reviewers.
 
 | Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| film | 16400 | 31936 | 10 | 8 | 51 | 4332844 | 143 |
-| rough | 5873 | 11184 | 10 | 8 | 51 | 3510052 | 143 |
+| film | 16400 | 31936 | 10 | 8 | 51 | 4332848 | 143 |
+| rough | 5873 | 11184 | 10 | 8 | 51 | 3510056 | 143 |
 
 All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).
 
@@ -147,7 +147,7 @@ longest 4.867 s, 2436 keys. Keys are written only where a pose changes.
 | `sal.action.look-at-his-cards.1` | lifts the fan and reads it | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 23, 0.0273 | 0.0473, 27; 0.0000, 0 |
 | `sal.action.look-at-his-cards.2` | cards flat on the table: cups them and lifts their edge | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0243 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.look-at-his-cards.3` | leans back with the fan, a second glance | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 24, 0.0292 | 0.0516, 23; 0.0000, 0 |
-| `sal.action.push-a-bet.1` | takes a stack and pushes it over the line | 39 | 2.6 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0161 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.push-a-bet.1` | takes a stack and pushes it over the line | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0161 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.push-a-bet.2` | lifts the chips and tosses them in | 35 | 2.333 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0199 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.push-a-bet.3` | pushes two stacks, one after the other | 52 | 3.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0276 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call.1` | sets the chips down short of the line and taps them | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0201 | 0.0000, 0; 0.0000, 0 |
@@ -183,7 +183,7 @@ longest 4.867 s, 2436 keys. Keys are written only where a pose changes.
 | `sal.action.deal.1` | Sal's deal: picks up the deck, one round of four cards (left man, player, right man, himself). The round is played five times for five cards each. | 63 | 4.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0733 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal.2` | Sal's deal, slow: he lays each card down flat in front of each man, then squares the deck | 73 | 4.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0740 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal.3` | Sal's deal, fast: the deck hand turns to each man and the card is flicked off the top | 57 | 3.8 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 61, 0.0723 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.shuffle.1` | overhand: the deck in his left hand, the right lifts packets off and drops them back, four times, then squares it | 60 | 4.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0729 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.shuffle.1` | overhand: the deck in his left hand, the right lifts packets off and drops them back, four times, then squares it | 60 | 4.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 60, 0.0718 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.shuffle.2` | riffle on the felt, then squared in his hands: two halves under his hands, thumbs lift and let go, he pushes the halves together, takes the deck up into his left hand, his right hand closes over it and squares it twice, and he sets it back | 74 | 4.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 61, 0.0723 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.shuffle.3` | a riffle and a cut: he riffles once, lifts the top half out to his right, sets it down and puts the rest on it | 53 | 3.533 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 36, 0.0404 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.deal-the-draw.1` | the draw, flicked: two cards to the man on his left, one to the player, then his own | 62 | 4.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 50, 0.0733 | 0.0000, 0; 0.0000, 0 |
@@ -199,7 +199,7 @@ longest 4.867 s, 2436 keys. Keys are written only where a pose changes.
 | `sal.trial.draw.sweep-you.1` | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps the player's old cards from the near side of the pot to the discard pile, from table to table with no lead step | 15 | 1.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0364 | 0.0000, 0; 0.0000, 0 |
 | `sal.trial.draw.sweep-vince.1` | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps Vince's old cards toward the discard pile, from table to table with no lead step | 15 | 1.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 34, 0.0390 | 0.0000, 0; 0.0000, 0 |
 | `sal.trial.draw.sweep-sal.1` | TRIAL, a piece of the draw (M83, way B, way (ii)): after putting the deck down, sweeps Sal's own old cards to the discard pile, from table to table with no lead step | 15 | 1.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0337 | 0.0000, 0; 0.0000, 0 |
-| `sal.action.call-the-ante.1` | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0424 | 0.0000, 0; 0.0000, 0 |
+| `sal.action.call-the-ante.1` | leans in and pats the felt toward the middle twice with his flat right hand, where the antes go, and holds it there | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0295 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.2` | raps the table twice with his knuckles and opens a palm to the table | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 25, 0.0259 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.call-the-ante.3` | his finger goes round the table, from the man on his left to the man on his right | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0261 | 0.0000, 0; 0.0000, 0 |
 | `sal.action.ante.1` | pays his own ante (src/game/game.ts `ante_paid`; config game.anteStacks: one stack): pushes one stack over the line with two fingers and taps it once | 33 | 2.2 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 27, 0.0309 | 0.0000, 0; 0.0000, 0 |
@@ -260,7 +260,7 @@ longest 4.867 s, 2436 keys. Keys are written only where a pose changes.
 | `sal.answer.use.extinguisher.blast.sal.1` | the blast reaches him: he turns away to his left at once, his right shoulder into it, hunched, his right arm up before his chest, and holds so while it lasts; he comes back slowly (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G4.22 that follows is a hold) | 34 | 2.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 34, 0.0408 | 0.0000, 0; 0.0137, 1 |
 | `sal.answer.use.clippers.sides.sal.1` | a hand goes to the side of his head, round the outside (the act of line G5.07: the same move) | 26 | 1.733 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 20, 0.0243 | 0.0000, 0; 0.3017, 9 |
 | `sal.answer.use.clippers.bald.sal.1` | the clippers on his bald top: he jerks down and to his right at once, shoulders up, then sits up with both palms open (kit/13-SHOP.md, section 6: 'The man flinches at once'; section 6: 'they buzz, slide off and leave no mark'; the line G5.08 that follows is 'baffled, loud') | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0242 | 0.0000, 0; 0.0000, 0 |
-| `sal.answer.use.clippers.newhair.sal.1` | the clippers cut a strip of his new hair: he ducks at once, then both hands go up over the hair, round the outside, and he stays bent over it (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G5.09 that follows is 'real anguish, pleading') | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 26, 0.0280 | 0.3040, 10; 0.3040, 10 |
+| `sal.answer.use.clippers.newhair.sal.1` | the clippers cut a strip of his new hair: he ducks at once, then both hands go up over the hair, round the outside, and he stays bent over it (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G5.09 that follows is 'real anguish, pleading') | 36 | 2.4 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 21, 0.0181 | 0.0000, 0; 0.3012, 10 |
 | `sal.answer.use.clippers.skin.sal.1` | the clippers slide off him: he pulls away to his right at once, his left shoulder up and his cards hand lifted between; then he turns to his left to look at them (kit/13-SHOP.md, section 6: 'The man flinches at once'; 'they buzz, slide off and leave no mark'). the engine names no hand and no side yet (engine_owner_five, Dec 2, 10:44 AM MT), so it is built from the player's seat: the player's right hand, which reaches Sal's own left | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 18, 0.0252 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.use.tonic.grow.sal.1` | both hands go up to the hair, round the outside (the act of line G5.13: the same move) | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 34, 0.0357 | 0.3015, 9; 0.3015, 9 |
 | `sal.answer.use.tonic.nothing.sal.1` | the tonic on his whole new hair: he hunches under the drops at once, then sits back with his right palm turned up to the player (kit/13-SHOP.md, section 5: 'nothing grows; the man still answers') | 28 | 1.867 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0268 | 0.0000, 0; 0.0000, 0 |
@@ -314,12 +314,12 @@ The measure tried on cases whose answer is known (the build stops if one fails):
 
 | What in what | Deepest (m) | Most points deeper than 0.002 m at one step | Most crossing face pairs at one step | Performances over 0.002 m | Deepest in |
 | --- | --- | --- | --- | --- | --- |
-| hand R in hand L | 0.0008 | 0 | 0 | 0 of 143 | `sal.action.shuffle.1` |
-| hand L in hand R | 0.0006 | 0 | 16 | 0 of 143 | `sal.action.shuffle.1` |
+| hand L in hand R | 0.0000 | 0 | 0 | 0 of 143 |  |
+| hand R in hand L | 0.0000 | 0 | 0 | 0 of 143 |  |
 
 The wrist (no number is ruled; the lead, 11:12 AM MT): the record keeps for every performance `wristBendDeg` (the most the
 hand bends off the forearm's line) and `forearmTurnDeg` (the least and the most turn of the hand round that line, from the build pose).
-MEASURED: the largest bend is 81.8 degrees (`sal.action.deal.1`), the largest turn 166.1 degrees (`sal.answer.use.ball.head.sal.1`).
+MEASURED: the largest bend is 81.8 degrees (`sal.action.deal.1`), the largest turn 179.1 degrees (`sal.answer.use.clippers.newhair.sal.1`).
 
 ### A hand before his face: the rows' own words (the lead, B134, Dec 2, 2026, 9:01 AM MT)
 
@@ -530,7 +530,6 @@ of the cigar); his cheeks and eyes are over that line. Both are also given at th
 | `sal.answer.use.ball.head.sal.1` | 0.0, 0.04 | 0.0, 0.2095 | [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; [0.0, 0.0, 0.0, 0.04, 0.0, 0.0] |
 | `sal.act.G5.13.1` | 0.031, 0.03 | 0.2096, 0.2096 | [0.0, 0.0, 0.0, 0.031, 0.0, 0.0, 0.0]; [0.0, 0.0, 0.0, 0.03, 0.0, 0.0, 0.0] |
 | `sal.answer.use.tonic.grow.sal.1` | 0.031, 0.03 | 0.2096, 0.2096 | [0.0, 0.0, 0.0, 0.031, 0.0, 0.0, 0.0]; [0.0, 0.0, 0.0, 0.03, 0.0, 0.0, 0.0] |
-| `sal.answer.use.clippers.newhair.sal.1` | 0.029, 0.028 | 0.2218, 0.2218 | [0.0, 0.0, 0.0, 0.0, 0.029, 0.0, 0.0, 0.0]; [0.0, 0.0, 0.0, 0.0, 0.028, 0.0, 0.0, 0.0] |
 | `sal.action.ask-for-cards.1` | 0.0, 0.027 | 0.0, 0.0 | [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]; [0.0, 0.0, 0.015, 0.027, 0.0, 0.0] |
 
 ### Which asked action a performance shows (the key `shows`)
@@ -756,5 +755,5 @@ other two men, the table and the room share it.
 
 ## 8. The same input gives the same file
 
-MEASURED: the film file built twice from the same text: sha256 `79f1d73be81c8e85945fd4bd71ebb308d5e3db464467944d538ccb423f4c2579` and `79f1d73be81c8e85945fd4bd71ebb308d5e3db464467944d538ccb423f4c2579`: the same.
+MEASURED: the film file built twice from the same text: sha256 `e58446f0b01b8927eedcce084937c7da93a3f82cbff223ea4644fb2245104146` and `e58446f0b01b8927eedcce084937c7da93a3f82cbff223ea4644fb2245104146`: the same.
 
