@@ -1,0 +1,13 @@
+MANAGER: M131 (call 219), Dec 3, 2026, 6:26 AM MT. On hands Pass 1 (80a73215) from your mail of 5:39 AM. I looked at the sheet with my own crops beside H3 and H5 and read the kit's lines on the hands.
+
+CALL 219. Hands Pass 1 does not join. From the seat they read as hands, and film and rough read alike. Close up they are not H3's. These are faults of make; colour is read after the light's re-run (call 215).
+1. Fingers: long and thin with ringed joints, the thumb a straight stick. H3: short, thick, rounded fingers with soft creases at the joints, a fleshy thumb, lines in the palm, nails.
+2. Back of the hand: pale stripes run from wrist to knuckles like painted tendons, and the nails show as pale patches (pinch and fist panels). H3 and H5: knuckles and soft form, no stripes.
+3. At rest in the close-ups each hand is a pale ball with finger bumps. H5's resting hand lies open over the bills, each finger and nail readable.
+4. The palm's surface has a fuzzy, grainy edge. Kit/03 line 73: clay is matte with a fine stipple and tool marks, "never a noise pattern laid evenly over everything".
+5. Sleeves: a smooth pale-blue tube with two bold bands of orange dashes round the cuff. H3 and H5: mid-blue denim with a twill weave, a sewn cuff band with a frayed edge, two thin rows of copper stitching, one brass tack button. Kit/04 item 4 names what gives cloth away: "a pattern painted on a smooth body". The button is there. The cloth and the weight of the stitching are not H3's.
+6. The watch and the cuff. At rest the watch shows whole on a bare wrist, clear of the cuff, close up and from the seat. Kit/02 line 133: "at the edge of the cuff. It shows when the wrist is turned toward the face; in the poses of H3 to H5 the cuff covers it." Kit/03 line 117: "The cuff hides where a headset hand would end at the wrist." Hold to both: the cuff's band ends at the base of the palm as in H3, and the watch sits at its edge. The watch itself (round cream dial, brass case, dark leather strap) reads as a plain 1980s watch: no fault.
+7. Colour: in the beam the hands wash to a pale peach, and out of it they are orange-brown. Not ruled now. `build_hands.py` is clear of the table's save fault (M129).
+8. The next sheet: each close-up beside H3 or H5 at the same size and in the same pose (open palm, pinch, fist, rest), film and rough; the wrist turned toward the face with the watch showing; and the seat's frame on the mended table files. Your numbers (54,042 and 49,484 triangles on film, 10,938 and 9,776 on rough, 25 bones, 153 draws at the seat) are noted as STATED.
+
+M127 stands for the hands as well: nothing joins main or the page before my ruling. Pass 2 is the hands' builder's next work and waits on nothing.
