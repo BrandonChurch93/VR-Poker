@@ -4,11 +4,34 @@
 // at 0.6 in pipeline/blender/look/trials/lip_back.py).
 // Reads the built .glb files directly (no Blender, no three.js), using pose_stills.py / lip_back.py's
 // exact camera geometry and cigar ride. Skipped by name if the head files are not built on this machine.
-import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const DIR = process.env.LOOK_HEAD_DIR ?? process.env.FACES_HEAD_DIR ?? "out/work/look/ict_facekit";
 const SIZES: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
+
+// CarryFloor spec of 6f1b3722 (kept on branch as pipeline/blender/look/trials/letters/lip_mend_6f1b3722.sal.patch
+// while sal.json is at base B per M110 pt 3).
+const LIP_MEND_CARRY_FLOOR = {
+  shapes: ["mouthUpperUpLeft", "mouthUpperUpRight"],
+  share: 0.6,
+  band: { zFrom: -0.065, zTo: -0.052, halfWidthM: 0.022, frontUntilY: -0.02, fadeM: 0.003 },
+};
+
+const salHasCarryFloor = (): boolean => {
+  try {
+    const sal = JSON.parse(readFileSync("pipeline/blender/sal/sal.json", "utf8"));
+    return Array.isArray(sal?.sculpt?.carryFloor?.shapes) && sal.sculpt.carryFloor.shapes.length > 0;
+  } catch {
+    return false;
+  }
+};
+
+const hasBlenderAndTemplates =
+  existsSync(".tools/blender/blender") && existsSync(".tools/templates/ICT-FaceKit");
 
 // Row LP (the laugh's biggest pulse) and u0.6 from pipeline/blender/look/trials/lip_mixes.txt
 const LAUGH_BASE: Record<string, number> = {
@@ -337,18 +360,63 @@ const countBackfaceSkinPx = (
   return count;
 };
 
+const useLiveDir = Boolean(process.env.LOOK_HEAD_DIR) || salHasCarryFloor();
+let fixtureWork: string | null = null;
+let fixtureOutDir: string | null = null;
+
+beforeAll(() => {
+  if (useLiveDir || !hasBlenderAndTemplates) return;
+  const root = resolve(process.cwd());
+  fixtureWork = mkdtempSync(join(tmpdir(), "look-lip-6f1b3722-"));
+  const tree = join(fixtureWork, "tree");
+  fixtureOutDir = join(fixtureWork, "out");
+  mkdirSync(join(tree, "pipeline/blender/look"), { recursive: true });
+  mkdirSync(join(tree, "pipeline/blender/sal"), { recursive: true });
+  mkdirSync(join(tree, "config"), { recursive: true });
+  for (const f of ["build_head.py", "sculpt.py", "templates.py", "measure_face.py", "look.json", "speech_from_units.json"]) {
+    cpSync(join(root, "pipeline/blender/look", f), join(tree, "pipeline/blender/look", f));
+  }
+  const sal = JSON.parse(readFileSync(join(root, "pipeline/blender/sal/sal.json"), "utf8"));
+  sal.sculpt.carryFloor = LIP_MEND_CARRY_FLOOR;
+  writeFileSync(join(tree, "pipeline/blender/sal/sal.json"), JSON.stringify(sal, null, 2), "utf8");
+  cpSync(join(root, "config/look.json"), join(tree, "config/look.json"));
+  symlinkSync(join(root, ".tools"), join(tree, ".tools"));
+  execFileSync(
+    join(root, ".tools/blender/blender"),
+    [
+      "--background",
+      "--factory-startup",
+      "--python",
+      join(tree, "pipeline/blender/look/build_head.py"),
+      "--",
+      join(root, "config/showcase.json"),
+      "Sal",
+      "ict_facekit",
+      fixtureOutDir,
+      "--stills=none",
+      "--export",
+    ],
+    { cwd: root, stdio: "pipe" }
+  );
+}, 120_000);
+
+afterAll(() => {
+  if (fixtureWork) rmSync(fixtureWork, { recursive: true, force: true });
+});
+
 for (const tier of ["film", "rough"] as const) {
-  const file = `${DIR}/sal-head.${tier}.glb`;
-  describe(`look: the upper lip of Sal's ${tier} head is not met from its back (${file})`, () => {
-    const there = existsSync(file);
-    if (!there) {
+  const liveFile = `${DIR}/sal-head.${tier}.glb`;
+  const canRun = useLiveDir ? existsSync(liveFile) : hasBlenderAndTemplates;
+  describe(`look: the upper lip of Sal's ${tier} head is not met from its back (${useLiveDir ? liveFile : "6f1b3722 fixture on base B"})`, () => {
+    if (!canRun) {
       console.log(
-        `look.lip: SKIPPED on the ${tier} head: ${file} is not there. Build it with pipeline/blender/look/rebuild_all.sh --only=ict_facekit`
+        `look.lip: SKIPPED on the ${tier} head: ${useLiveDir ? `${liveFile} is not there` : "Blender/templates not installed for 6f1b3722 fixture"}.`
       );
     }
 
     for (const mix of MIXES) {
-      it.skipIf(!there)(`${mix.tag}: 0 skin back-face pixels from player's eye and front`, () => {
+      it.skipIf(!canRun)(`${mix.tag}: 0 skin back-face pixels from player's eye and front`, () => {
+        const file = useLiveDir ? liveFile : join(fixtureOutDir!, `sal-head.${tier}.glb`);
         const head = parseGlbHead(new Uint8Array(readFileSync(file)));
         const playerPx = countBackfaceSkinPx(head, mix.weights, "player");
         const frontPx = countBackfaceSkinPx(head, mix.weights, "front");
