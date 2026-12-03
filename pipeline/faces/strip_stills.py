@@ -252,7 +252,7 @@ def cigar_side_by_lines():
             ys.append(H / 2 - q.dot(up) / z * far / ACROSS * W)
         x0, x1 = max(0, int(min(xs)) - 2), min(W, int(max(xs)) + 3)
         y0, y1 = max(0, int(min(ys)) - 2), min(H, int(max(ys)) + 3)
-        read, where = {}, []
+        read, where, at_mm = {}, [], {}
         for py in range(y0, y1):
             for px in range(x0, x1):
                 tgt = centre + right * ((px + 0.5 - W / 2) / W * ACROSS) + up * ((H / 2 - py - 0.5) / W * ACROSS)
@@ -276,12 +276,14 @@ def cigar_side_by_lines():
                     read[(px, py)] = got
                     if got[0] == "skin":
                         where.append((along(first), px, py))
+                        at_mm[(px, py)] = round(along(first), 1)
         t = cigar_lines.tally(read)
         t["alongFromMouthEndMm"] = [round(min(a for a, _x, _y in where), 1), round(max(a for a, _x, _y in where), 1)] if where else None
         t["pixelBox"] = [min(x for _a, x, _y in where), min(y for _a, _x, y in where), max(x for _a, x, _y in where), max(y for _a, _x, y in where)] if where else None
         t["mmPerPixel"] = round(ACROSS / W * 1000, 4)
         if JOB.get("linesMap"):  # a job key (strip.ts does not write it): every pixel read, for a map
-            t["pixels"] = [[x, y, g[0], g[1]] for (x, y), g in read.items() if g[0] != "clear"]
+            # [x, y, what the line read, the gap in mm, mm along the cigar from its mouth end (for "skin")]
+            t["pixels"] = [[x, y, g[0], g[1], at_mm.get((x, y))] for (x, y), g in read.items() if g[0] != "clear"]
         out[v] = t
     return out
 
