@@ -149,3 +149,79 @@ A fault of mine, said here: the first film run was started before `noShadow` was
 `castShadow` anew every frame, so the first form did nothing). Its tries 01 and 02 were shot again with the mended
 form, with 24 to 27; the film table's rows 01, 02 and 24 to 27 are from that second run, the others from the first.
 The rough tries were all shot again in one run with the final file.
+
+## Ask 2: one picture from the seat at the player's own size (7:57 PM)
+
+`seat-25px-per-degree.jpg` here is a SCALED copy (1568 wide, 0.218 of size; its label says so). The picture itself
+is a PNG of 7180 by 4328 (13 MB, not committed; it went to the lead): four stills of 3566 by 2006, pasted as drawn,
+not cut and not scaled. A left, B right; rough above, film below. The key: `seat-25px-per-degree.key.txt`.
+
+- STATED: `readingPixelsPerDegree` 25 in `config/showcase.json` (Quest 3); the seat's still room.v1 is 70 degrees
+  upright. MEASURED by sum: 2006 pixels at 70 degrees is 25.0 pixels a degree at the picture's middle.
+- Drawn by the bench with main's head at the three places, lamp on, frame 33, nothing hidden (Sal's stand-in hand
+  stands in front of his mouth).
+
+| box at Sal's place, seat size (mean luma of 255) | B rough | B film | A rough | A film |
+|---|---|---|---|---|
+| the gap between the brows, 8 by 8 px at x 1778 to 1786, y 640 to 648 | 86.88 | 83.16 | 140.42 | 139.40 |
+| the forehead, 8 by 8 px, 30 px above it | 162.88 | 162.91 | 163.24 | 162.65 |
+
+The box was placed by eye on a crop and then looked at on the crop; it was not placed by a sum. Sal's head is about
+155 px across in this picture and Vince's and Donnie's about 600 px, by my reading of a crop (no program measured
+it). The grain and the stepped edges were not measured at this size.
+
+```
+node src/world/bench/men.mjs --head out/work/heads/main/sal-head.TIER.glb --trials out/work/m99/base.json --lamp 1 --views v1 --format 3566x2006 --tier TIER --out out/work/m99/seat/TREE-TIER
+#   base.json: [{"name":"base","built":true}]. Rough 16 s a still; film 138 to 143 s. Main: the same command in a worktree of main
+#   with the branch's src/world/bench/men.mjs, trial.mjs, trial.d.mts copied in (never committed there).
+python3 pipeline/look/bench/m99/seat.py out/work/m99/seat/main out/work/m99/seat/branch OUT_STEM "LABEL LINE"    # 20 s
+```
+
+## Ask 3: the one setting that moves the dotted grain (8:03 PM; MEASURED; a worse number first)
+
+The same close still of main's head at Sal's place (1280 by 1280, lamp on), the same region between the brows
+(320 by 120 px). One number of one light's shadow picture is changed in a try (`shadowOf` in a try of `men.mjs`:
+bench only, the page's numbers are put back before every try). The measures (`grain.py`): "dots on the shadow
+alone" is the count of pixels more than 0.03 away from the median of their 3 by 3 neighbours, read on the try's
+luma divided by the luma of the try with the wide light's shadow at weight 0 (so the skin's own spots divide
+out); "dots (skin and all)" is the same count on the luma itself, more than 4 of 255 away; "shadow px" is how
+many pixels of the region the shadow darkens by more than a tenth.
+
+| try | the wide light's shadow: map px, bias, normalBias, radius | dots on the shadow alone, rough | film | shadow px, rough | film | dots (skin and all), rough | film |
+|---|---|---|---|---|---|---|---|
+| g09-wide-radius-4 | 2048, -0.0005, 0.003, 4 | 6130 | 5423 | 4982 | 4907 | 4364 | 2186 |
+| g02-wide-map-1024 | 1024, -0.0005, 0.003, 1.5 | 3664 | 1627 | 5547 | 5602 | 2423 | 427 |
+| g04-wide-bias-0 | 2048, 0, 0.003, 1.5 | 2950 | 1662 | 5530 | 6193 | 2198 | 501 |
+| g00-base | 2048, -0.0005, 0.003, 1.5 | 2855 | 1595 | 5517 | 6186 | 2195 | 501 |
+| g10-lamp-map-4096 | 2048, -0.0005, 0.003, 1.5 | 2855 | 1595 | 5517 | 6186 | 2195 | 501 |
+| g11-no-lamp-shadow (weight 0) | 2048, -0.0005, 0.003, 1.5 | 2855 | 1595 | 5517 | 6186 | 2195 | 501 |
+| g05-wide-bias-lamps | 2048, -0.002, 0.003, 1.5 | 2679 | 1455 | 5494 | 6173 | 2212 | 492 |
+| g06-wide-normalbias-0 | 2048, -0.0005, 0, 1.5 | 2435 | 1391 | 5182 | 5409 | 2461 | 413 |
+| g03-wide-map-4096 | 4096, -0.0005, 0.003, 1.5 | 1586 | 557 | 5385 | 6289 | 1473 | 174 |
+| g07-wide-normalbias-lamps | 2048, -0.0005, 0.012, 1.5 | 1566 | 977 | 2465 | 2524 | 2517 | 420 |
+| g08-wide-radius-0 | 2048, -0.0005, 0.003, 0 | 1110 | 236 | 5503 | 6250 | 1135 | 40 |
+| g01-no-wide-shadow (weight 0) | 2048, -0.0005, 0.003, 1.5 | 0 | 0 | 0 | 0 | 2184 | 58 |
+
+- THE GRAIN IS OF THE WIDE LIGHT'S SHADOW PICTURE (`world.light.lamp-wide`). On film the region has 58 dots with
+  that shadow at weight 0 and 501 with it; on rough the skin's own detail hides this in the plain count (2,184
+  against 2,195), and the count on the shadow alone shows it (0 against 2,855).
+- THE SETTING THAT MOVES IT MOST IS THE FILTER'S RADIUS (`shadow.radius`, 1.5 on the page): at 0 the dots on the
+  shadow alone are 1,110 on rough and 236 on film (2,855 and 1,595 at 1.5); at 4 they are 6,130 and 5,423. The
+  shadow's size stays (5,503 against 5,517 px on rough).
+- THE MAP'S SIZE MOVES IT TOO: 4,096 px gives 1,586 and 557; 1,024 px gives 3,664 and 1,627.
+- THE BIAS MOVES IT LITTLE: 0 gives 2,950 and 1,662; the lamp's own -0.002 gives 2,679 and 1,455.
+- THE NORMAL BIAS MOVES THE SHADOW ITSELF: at the lamp's own 0.012 the shadow is 2,465 px on rough against 5,517
+  (less than half), so its 1,566 dots are of a smaller shadow; at 0 the dots are 2,435 and 1,391.
+- The lamp's own shadow picture does nothing here: its map at 4,096 px and its weight at 0 give the base's numbers
+  to the pixel.
+- NOT measured: the stepped edges (teeth) by a number; a 4,096 px map's cost in time or memory on any machine; the
+  headset. No number of the page was changed.
+- The strip: `grain-strip.jpg` (840 by 2,992; rough above film; a tile a try, 320 by 120 px, NOT scaled, its
+  numbers beside it). The PNG went to the lead.
+
+```
+node src/world/bench/men.mjs --head out/work/heads/main/sal-head.TIER.glb --trials pipeline/look/bench/m99/grain.trials.json --lamp 1 --views close --tier TIER --passes 1 --clear-face 1 --men sal --out out/work/m99/grain/TIER
+#   12 stills: rough 19 s; film 173 s
+python3 pipeline/look/bench/m99/grain.py pipeline/look/bench/m99/grain.trials.json out/work/m99/grain/TIER --strip OUT.png TIER > grain.TIER.json   # 2 s
+python3 pipeline/look/bench/m99/grain_table.py grain.rough.json grain.film.json    # 1 s
+```

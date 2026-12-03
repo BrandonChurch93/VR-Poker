@@ -1,0 +1,510 @@
+{
+ "g00-base": {
+  "shadowDots": 1595,
+  "shadowPx": 6186,
+  "dots": 501,
+  "fine": 2.227,
+  "differ": 7882,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g01-no-wide-shadow": {
+  "shadowDots": 0,
+  "shadowPx": 0,
+  "dots": 58,
+  "fine": 2.135,
+  "differ": 0,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": [
+   "world.light.lamp-wide"
+  ]
+ },
+ "g02-wide-map-1024": {
+  "shadowDots": 1627,
+  "shadowPx": 5602,
+  "dots": 427,
+  "fine": 2.285,
+  "differ": 10793,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 1024,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g03-wide-map-4096": {
+  "shadowDots": 557,
+  "shadowPx": 6289,
+  "dots": 174,
+  "fine": 2.065,
+  "differ": 7179,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 4096,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g04-wide-bias-0": {
+  "shadowDots": 1662,
+  "shadowPx": 6193,
+  "dots": 501,
+  "fine": 2.227,
+  "differ": 7961,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": 0,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g05-wide-bias-lamps": {
+  "shadowDots": 1455,
+  "shadowPx": 6173,
+  "dots": 492,
+  "fine": 2.227,
+  "differ": 7767,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g06-wide-normalbias-0": {
+  "shadowDots": 1391,
+  "shadowPx": 5409,
+  "dots": 413,
+  "fine": 2.235,
+  "differ": 7838,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g07-wide-normalbias-lamps": {
+  "shadowDots": 977,
+  "shadowPx": 2524,
+  "dots": 420,
+  "fine": 2.243,
+  "differ": 6509,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g08-wide-radius-0": {
+  "shadowDots": 236,
+  "shadowPx": 6250,
+  "dots": 40,
+  "fine": 1.992,
+  "differ": 7120,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 0,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g09-wide-radius-4": {
+  "shadowDots": 5423,
+  "shadowPx": 4907,
+  "dots": 2186,
+  "fine": 2.933,
+  "differ": 11321,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 4,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g10-lamp-map-4096": {
+  "shadowDots": 1595,
+  "shadowPx": 6186,
+  "dots": 501,
+  "fine": 2.227,
+  "differ": 7882,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 4096,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": []
+ },
+ "g11-no-lamp-shadow": {
+  "shadowDots": 1595,
+  "shadowPx": 6186,
+  "dots": 501,
+  "fine": 2.227,
+  "differ": 7882,
+  "region": [
+   480,
+   340,
+   320,
+   120
+  ],
+  "shadowOf": [
+   {
+    "light": "world.light.lamp",
+    "mapPx": 2048,
+    "bias": -0.002,
+    "normalBias": 0.012,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.002,
+     "normalBias": 0.012,
+     "radius": 1.5
+    }
+   },
+   {
+    "light": "world.light.lamp-wide",
+    "mapPx": 2048,
+    "bias": -0.0005,
+    "normalBias": 0.003,
+    "radius": 1.5,
+    "was": {
+     "mapPx": 2048,
+     "bias": -0.0005,
+     "normalBias": 0.003,
+     "radius": 1.5
+    }
+   }
+  ],
+  "noShadow": [
+   "world.light.lamp"
+  ]
+ }
+}

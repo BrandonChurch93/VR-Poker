@@ -1,0 +1,14 @@
+[
+  {"name":"g00-base","built":true},
+  {"name":"g01-no-wide-shadow","built":true,"noShadow":["world.light.lamp-wide"]},
+  {"name":"g02-wide-map-1024","built":true,"shadowOf":{"light":"world.light.lamp-wide","mapPx":1024}},
+  {"name":"g03-wide-map-4096","built":true,"shadowOf":{"light":"world.light.lamp-wide","mapPx":4096}},
+  {"name":"g04-wide-bias-0","built":true,"shadowOf":{"light":"world.light.lamp-wide","bias":0}},
+  {"name":"g05-wide-bias-lamps","built":true,"shadowOf":{"light":"world.light.lamp-wide","bias":-0.002}},
+  {"name":"g06-wide-normalbias-0","built":true,"shadowOf":{"light":"world.light.lamp-wide","normalBias":0}},
+  {"name":"g07-wide-normalbias-lamps","built":true,"shadowOf":{"light":"world.light.lamp-wide","normalBias":0.012}},
+  {"name":"g08-wide-radius-0","built":true,"shadowOf":{"light":"world.light.lamp-wide","radius":0}},
+  {"name":"g09-wide-radius-4","built":true,"shadowOf":{"light":"world.light.lamp-wide","radius":4}},
+  {"name":"g10-lamp-map-4096","built":true,"shadowOf":{"light":"world.light.lamp","mapPx":4096}},
+  {"name":"g11-no-lamp-shadow","built":true,"noShadow":["world.light.lamp"]}
+]

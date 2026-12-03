@@ -1,12 +1,52 @@
 # src/world and the room's light: hand-over from the eighth builder of the look
 
-Written 7:34 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 6:31 PM, my limit 8:31 PM.
+Written 7:34 PM and written again at 8:03 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 6:31 PM, my limit 8:31 PM.
 Nothing here has been judged: every line says what was MEASURED (on my machine: a Linux sandbox, 4 cores, the
 browser draws in software, no headset), what is STATED, and what is UNKNOWN. The seventh builder's hand-over
 (4:55 PM) and the older ones are kept below this one, as written; I only put "(seventh builder)" in front of the
 seventh's first heading. The files with the tables: `pipeline/look/bench/m90/HEADS.md` (the three heads' sheets),
 `pipeline/look/bench/TIERS.md` (the tiers' results, the pass with the built Sal) and
 `pipeline/look/bench/m85/POINT.md` (the eyes' point, one try).
+
+## First: the lead's ruling of 7:34 PM, and what was done after it (M99 point 3)
+
+- THE MEN'S LIGHT OF `agent/world` DOES NOT JOIN AS IT IS (the lead's ruling, 7:34 PM). A fresh reviewer found in
+  the branch's letter of every pair: a dark band joining the two brows across the bridge of the nose; a fine dotted
+  grain of 1 to 2 px at the shadow, with stepped or ragged shadow edges (teeth of 2 to 5 px) on the rough tier; the
+  gap between the brows darker than anything at that place in the reference (41 to 73 against 159 to 162 of 255).
+- THE EYES' POINT STAYS A TRY AND IS NOT JOINED (with the head turned to Vince there is no point at all). M85's one
+  try is spent: no more work on it.
+- THE WHOLE TEST RUN IS OF `bf4b3a52`. The merged tree (`a58939f5`, `421d0365`) and every commit after it had
+  `npx tsc --noEmit` and my own tests only. The lead makes the whole run of the branch's tip or gives it to my
+  successor. I started a second whole run at 7:34 PM and stopped it at the lead's word after about a minute
+  (by process numbers); it gave nothing.
+- ASK 1, WHAT CASTS THE BAND: NOTHING CASTS IT (MEASURED, main's head at Sal's place, close camera, lamp on, both
+  tiers). The gap between the brows is 67.36 on rough and 63.22 on film on the branch; 133.44 and 131.90 on main.
+  With every caster switched off one at a time and all at once, and with both shadow pictures at weight 0, it is at
+  most 68.14 and 63.27. What moves it is the wide light's height, `lightGroups.lamp.wide.upM` of
+  `config/look.json` (0.5 on the branch; main has no wide light of the page): the bench's own wide light with no
+  shadow picture gives 68.14 / 63.27 at 0.5 m, 103.49 / 100.14 at 0.25 m, 133.44 / 131.90 at the bulb, which is
+  main's value to the hundredth in every box. The shadow picture of the wide light darkens the two boxes under the
+  brows (rough 130.40 to 101.86 and 132.09 to 117.79), not the gap. The record, the table and the strip:
+  `pipeline/look/bench/m99/CASTERS.md`. NOT measured: Vince's and Donnie's places; the scene's built Sal.
+  No number of `config/look.json` was changed (the lead's word: do not mend the light).
+- ASK 2, ONE PICTURE FROM THE SEAT AT THE PLAYER'S OWN SIZE: made and sent at 7:58 PM (3566 by 2006 a still, 25
+  pixels a degree at the middle, STATED Quest 3; main beside the branch, both tiers). At that size the gap between
+  the brows at Sal's place is 86.88 rough and 83.16 film on the branch against 140.42 and 139.40 on main (a box of
+  8 by 8 px placed by eye). The PNG (13 MB) is not committed; the scaled JPEG, the key and the commands are in
+  `pipeline/look/bench/m99/`.
+- ASK 3, WHAT MAKES THE DOTTED GRAIN: the wide light's shadow picture (MEASURED, the same close still, the region
+  between the brows, 320 by 120 px). On film the region has 58 dots with that shadow at weight 0 and 501 with it.
+  The setting that moves it most is the filter's radius (`shadow.radius`, 1.5 on the page): at 0 the dots on the
+  shadow alone are 1,110 on rough and 236 on film against 2,855 and 1,595; at 4 they are 6,130 and 5,423. The
+  map's size moves it too (4,096 px: 1,586 and 557; 1,024 px: 3,664 and 1,627). The bias moves it little. The
+  normal bias at the lamp's own 0.012 halves the shadow itself. NOT measured: the stepped edges by a number, and
+  what a larger map costs. Table, strip and commands: "Ask 3" of `CASTERS.md`. No number of the page was changed.
+- A fault of mine: my first form of the new switches in `src/world/bench/men.mjs` broke
+  `tests/world.bench.test.ts` (it counts the text `castShadow = ` in that file: 4 against 2). I saw it in my own
+  tests before the commit and wrote the two lines another way; the test is as it was.
+- The commands of the three asks, with their minutes, are at the end of `pipeline/look/bench/m99/CASTERS.md`.
+  The heads they need are not committed (see HEADS.md: 3 to 4 minutes a head to build).
 
 ## Worse numbers first
 
@@ -45,7 +85,13 @@ seventh's first heading. The files with the tables: `pipeline/look/bench/m90/HEA
 - `bf4b3a52`: THE EYES' POINT, ONE TRY (M85). `pipeline/look/bench/m85/`: `POINT.md`, `eyes-point.jpg`,
   `numbers.json`, `eyes-point.f1.json`, `point.py`, `sheet.py`, `scratch/trials.mjs`.
 - `a58939f5`: merge of main `8f7245d7` (join 32). No file of my folders came in with it.
-- The commit of this hand-over: this part, and the lines "After join 32" in `TIERS.md`.
+- `421d0365`: the hand-over as it was at 7:34 PM, and the lines "After join 32" in `TIERS.md`.
+- `2890579f`: WHAT CASTS THE BAND (M99 point 3, ask 1). `src/world/bench/men.mjs` takes `--casters 1` (writes
+  `casters.json`), `--men sal`, and in a try `noCast`, `noCastBoxes`, `noShadow` (bench only).
+  `pipeline/look/bench/m99/`: `CASTERS.md`, `casters-strip.jpg`, the tries, `gap.py`, `table.py`, `strip.py` and
+  the numbers.
+- The last commit (this hand-over's): ask 2's scaled picture, key and `seat.py`; ask 3's `shadowOf` key of a try in
+  `men.mjs`, `grain.py`, the tries, the numbers and the strip; this part.
 - No change to `src/world/lights.ts`, `materials.ts`, `config/look.json` or any test by me.
 
 ## What is not pushed, or not done
@@ -160,7 +206,13 @@ git worktree add out/work/NAME COMMIT                                 # 7 s
 
 ## Next steps for a fresh owner
 
-1. If the manager wants the try: `config/look.json`, `lightGroups.lamp.wide.eyesPoint`, `cornea` and `roughness`,
+0. FIRST, the men's light (it does not join as it is): the manager's word on the band is owed. What the numbers
+   say is in "First" above: the band follows `lightGroups.lamp.wide.upM`, the grain follows the wide light's
+   shadow filter and map. No number was changed by me. Before any change: measure the band at Vince's and
+   Donnie's places and with the scene's built Sal (not done), and make the whole test run of the branch's tip
+   (about 12 and a half minutes alone on this machine).
+1. (The lead's word of 7:34 PM: the try is not joined and M85's one try is spent. This step only on a new word.)
+   If the manager wants the try: `config/look.json`, `lightGroups.lamp.wide.eyesPoint`, `cornea` and `roughness`,
    then `tests/world.eyespoint.test.ts` and the stills again on the head the join takes (the try was on T1). The
    turn to Vince's place has no point with the try: measure it first.
 2. If the manager wants the point to the right: way 1 of POINT.md, after his word (M85: told before it is built).

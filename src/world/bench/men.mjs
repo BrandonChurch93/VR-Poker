@@ -390,6 +390,27 @@ for (const lamp of lamps) {
             l.shadow.intensity = (trial.noShadow ?? []).includes(l.name) ? 0 : 1;
             if (l.shadow.intensity === 0) done.noShadow.push(l.name);
           }
+          // The grain (M99): one number of one light's shadow picture changed in a try, `"shadowOf": {"light": "<name>",
+          // "mapPx": n, "bias": n, "normalBias": n, "radius": n}`. The numbers it had are put back before every try.
+          done.shadowOf = [];
+          for (const l of window.vrPokerCasters.lights) {
+            const s = l.shadow;
+            l.userData.benchShadowWas ??= { mapPx: s.mapSize.x, bias: s.bias, normalBias: s.normalBias, radius: s.radius };
+            const was = l.userData.benchShadowWas;
+            const ask = trial.shadowOf && trial.shadowOf.light === l.name ? trial.shadowOf : {};
+            const mapPx = ask.mapPx ?? was.mapPx;
+            if (mapPx !== s.mapSize.x) {
+              s.mapSize.set(mapPx, mapPx);
+              if (s.map) {
+                s.map.dispose();
+                s.map = null;
+              }
+            }
+            s.bias = ask.bias ?? was.bias;
+            s.normalBias = ask.normalBias ?? was.normalBias;
+            s.radius = ask.radius ?? was.radius;
+            done.shadowOf.push({ light: l.name, mapPx: s.mapSize.x, bias: s.bias, normalBias: s.normalBias, radius: s.radius, was });
+          }
           if (lights.wide) {
             lights.wide.visible = ownWide;
             done.ownWide = ownWide;
