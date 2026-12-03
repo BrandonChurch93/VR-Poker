@@ -228,9 +228,10 @@ table's turn under a voice; a row that sets level and rate (one pass of a siren,
 branch); the master at Sit down (the opening, `bedFadeSeconds` 0.5). NOT DONE, point 4: the guard's
 three nights with `--page` after the mend (seeds 2, 3, 1987, the list read) beside call 191's table,
 and once more ended as the page ends it (a flag that hands `standUpAtTick` to `renderTake`; the
-first line says which ending). NOT DONE: the side branch does not hold c66436f6 (merge
-`agent/sound-limiter` into `agent/sound-street`, never the other way); README.md says nothing of
-call 193 yet.
+first line says which ending). DONE AT 9:30 PM MT, on the lead's word: the side branch holds the mend. `origin/agent/sound-street`
+= 1503a7ad, the merge of `agent/sound-limiter` c5954aef into it (never the other way). MEASURED on
+it: tsc 0; `npx vitest run tests/livesound` 27 files, 318 passed, 50 s; the three `--check` exit 0.
+NOT DONE: README.md says nothing of call 193 yet.
 
 M104 point 4, the sirens' count of 35 nights (`sirencount.mjs`): the player's hands were played by
 the engine's own autoplay: `sirenNight` of `src/capture/testing/sirens.ts` calls
