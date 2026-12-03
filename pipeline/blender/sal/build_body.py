@@ -106,6 +106,21 @@ def read_head():
                'cut': float(zmin + 0.012), 'rx': float((low[:, 0].max() - low[:, 0].min()) / 2),
                'ry': float((low[:, 1].max() - low[:, 1].min()) / 2), 'cy': float((low[:, 1].max() + low[:, 1].min()) / 2),
                'width': float(co[:, 0].max() - co[:, 0].min()), 'points': int(len(co)), 'scale': HEAD_K}
+        # the head's skin as it is drawn, read by rays from outside toward the neck's middle line: its radius from that line
+        # every 5 degrees round and every 2 mm up, from the head's bottom to 0.13 m over it (0 where a ray meets nothing).
+        # The shirt's collar is fitted to it (body.json shirt.collarFit) and the body's neck skin is kept inside it.
+        from mathutils.bvhtree import BVHTree
+        tree = BVHTree.FromPolygons([Vector(c) for c in co], [tuple(f.vertices) for f in head.data.polygons])
+        aa = np.radians(np.arange(-180.0, 180.0, 5.0))
+        zz = np.arange(zmin + 0.002, zmin + 0.130, 0.002)
+        sk = np.zeros((len(aa), len(zz)))
+        for ia, a in enumerate(aa):
+            d = Vector((math.cos(a), math.sin(a), 0.0))
+            for iz, z in enumerate(zz):
+                h = tree.ray_cast(Vector((0.0, out['cy'], float(z))) + d * 0.4, -d, 0.4)
+                sk[ia, iz] = 0.4 - h[3] if h[0] is not None else 0.0
+        global SKIN
+        SKIN = {'a': aa, 'z': zz, 'r': sk}
         roots = [o for o in new if o.parent is None]
         return out, roots, new
     look = json.load(open(os.path.join(HERE, '..', 'look', 'look.json')))
@@ -118,9 +133,29 @@ def read_head():
     return out, [], []
 
 
+SKIN = None
+
+
+def skin_r(a, z0, z1, spread=0.0, how=max):
+    """The radius of the head's skin (as drawn) from the neck's middle line, at the angle a (radians, -pi/2 before him)
+    give or take spread, in the heights z0 to z1 over the eyes' height. how: max (the outermost skin) or min. None where
+    no ray met the head."""
+    da = np.abs((SKIN['a'] - a + math.pi) % (2 * math.pi) - math.pi)
+    ia = np.where(da <= spread + math.radians(2.5) + 1e-9)[0]
+    iz = np.where((SKIN['z'] >= z0 - 1e-9) & (SKIN['z'] <= z1 + 1e-9))[0]
+    if not len(ia) or not len(iz):
+        return None
+    v = SKIN['r'][np.ix_(ia, iz)]
+    v = v[v > 0]
+    return float(how(v)) if len(v) else None
+
+
 bpy.ops.wm.read_factory_settings(use_empty=True)
 HEAD, HEAD_ROOTS, HEAD_OBJS = read_head()
 REC['head'] = HEAD
+# the laugh's shoulder beat (the lead's ruling of Dec 2, 2026, 3:04 PM MT): the scene adds it live; the record carries
+# body.json's numbers so that the scene reads them from what was built (held to body.json by tests/blender.sal.test.ts)
+REC['laughBeat'] = {k: B['laughBeat'][k] for k in ('shoulderTurnDegAtBeat1', 'shoulderRiseAtBeat1M', 'bones', 'turn')}
 # THE EYES ARE HELD, not the crown (the lead's B262): the eyes stand where the head at scale 1 puts them (B72's seated
 # eye line), and the larger head's crown goes up by top * (1 - 1 / scale). H is the config's standing height, which the
 # head at scale 1 meets; STANDING_BUILT is what he stands with the head at its drawn size.
@@ -527,14 +562,97 @@ def build_trunk_clothes():
     # the band's slope is kept as the head grows: 10 percent wider at its base over the band's height at scale 1
     cwide = 0.10 * (ctop - cbase) / (EYE[2] - Sh['collarBelowEyesM'] - cbase)
 
+    # ---- the collar's fit (shirt.collarFit; the manager, Dec 2, 2026, 4:15 PM MT: the gap at his neck). Read on P1's copy:
+    # the collar's rim lies on the skin at each side of the neck and stands up to the jacket's collar there. So, away from
+    # the throat (fromDeg to fullDeg from the middle of his front) the band's radius is the head's own skin at that angle
+    # (the outermost skin over the band's height) plus clearM, not one oval for the whole neck; and its rim rises, round
+    # the sides and behind, to overJacketM over the rim of the jacket's collar, or to underSkinM under the place where the
+    # skin over it comes out past the band (the jowls), whichever is lower. Before the throat nothing changes.
+    Ft = Sh.get('collarFit') if SKIN is not None else None
+    NA = 72
+    AA = [-math.pi + 2 * math.pi * i / NA for i in range(NA)]
+    eye_z = EYE[2]
+
+    def from_front(a):
+        return abs(math.degrees(math.atan2(math.sin(a + math.pi / 2), math.cos(a + math.pi / 2))))
+
+    def old_r(a):
+        ry_ = cry if math.sin(a) < 0 else cry_back
+        return math.hypot(crx * math.cos(a), ry_ * math.sin(a))
+
+    def evened(T, how, n=1):
+        """A table round the neck: the same at his two sides (how: min or max of a place and its mirror), then evened."""
+        T = [how(T[i], T[(NA // 2 - i) % NA]) for i in range(NA)]
+        T = [how(T[(i + k) % NA] for k in range(-n, n + 1)) for i in range(NA)]
+        return [sum(T[(i + k) % NA] for k in range(-n, n + 1)) / (2 * n + 1) for i in range(NA)]
+    FIT_W = [0.0] * NA
+    RISE = [0.0] * NA
+    ZL = [cbase]
+    FIT_R = [[old_r(a)] for a in AA]
+    if Ft:
+        sp = math.radians(Ft['spreadDeg'])
+        Kc = J['collar']
+        want = Kc['toZ'] + DZ + Ft['overJacketM'] - ctop
+        FIT_W = [smooth((from_front(a) - Ft['fromDeg']) / (Ft['fullDeg'] - Ft['fromDeg'])) for a in AA]
+        base = [skin_r(a, cbase - eye_z, ctop - eye_z + Ft['aboveRimM'], sp) or (old_r(a) - Ft['clearM']) for a in AA]
+        lim = []
+        for i, a in enumerate(AA):
+            w = smooth((from_front(a) - Ft['riseFromDeg']) / (Ft['riseFullDeg'] - Ft['riseFromDeg']))
+            # the lowest height over the rim at which the skin comes out by more than flareM past the skin at the band
+            z, top = ctop, ctop + want
+            while z < ctop + want + Ft['underSkinM']:
+                r = skin_r(a, z - eye_z, z - eye_z + 0.002, sp)
+                if r is not None and r > base[i] + Ft['flareM']:
+                    top = z - Ft['underSkinM']
+                    break
+                z += 0.002
+            lim.append(max(0.0, min(want * w, top - ctop)))
+        RISE = evened(lim, min, max(1, int(round(Ft['rimSmoothDeg'] / (360.0 / NA)))))
+        # the band's radius at each height, from its base to its rim: the outermost skin from leanBelowM under that height
+        # to aboveRimM over it, plus clearM. So the band leans with the neck, as the skin does, and its rim lies near the skin.
+        ZL = [cbase + 0.004 * m for m in range(int(math.ceil((ctop + max(RISE) - cbase) / 0.004)) + 2)]
+        cols = []
+        for z in ZL:
+            # clearM is the clear of the band's INNER skin: the band is 0.003 m thick and its points are its outer skin
+            col = [(skin_r(a, z - eye_z - Ft['leanBelowM'], z - eye_z + Ft['aboveRimM'], sp) or (old_r(a) - Ft['clearM'] - 0.003)) + Ft['clearM'] + 0.003 for a in AA]
+            cols.append([max(col[i], col[(NA // 2 - i) % NA]) for i in range(NA)])        # the same at his two sides
+        FIT_R = [[cols[m][i] for m in range(len(ZL))] for i in range(NA)]
+
+    def at_angle(T, a):
+        u = ((a + math.pi) % (2 * math.pi)) / (2 * math.pi) * NA
+        i = int(math.floor(u)) % NA
+        return T[i] + (T[(i + 1) % NA] - T[i]) * (u - math.floor(u))
+
+    def rim_z(a):
+        return ctop + at_angle(RISE, a)
+
+    def fit_r(a, z):
+        v = min(max((z - cbase) / 0.004, 0.0), len(ZL) - 1.0)
+        m = min(int(math.floor(v)), len(ZL) - 2) if len(ZL) > 1 else 0
+        if len(ZL) == 1:
+            return at_angle([r[0] for r in FIT_R], a)
+        lo, hi = at_angle([r[m] for r in FIT_R], a), at_angle([r[m + 1] for r in FIT_R], a)
+        return lo + (hi - lo) * (v - m)
+
     def collar_pt(a, z, o=0.0):
-        t = (z - cbase) / (ctop - cbase)
+        t = min(1.0, (z - cbase) / (ctop - cbase))
         k = 1.0 + cwide * (1 - t)                      # a little wider at its base
         ry_ = cry if math.sin(a) < 0 else cry_back     # he faces -y: the front half and the half behind meet at the sides
-        return np.array([(crx * k + o) * math.cos(a), NECK_C + (ry_ * k + o) * math.sin(a), z])
-    rows = np.linspace(cbase, ctop, 4)
-    P = [[collar_pt(2 * math.pi * i / ni, z) for i in range(ni)] for z in rows]
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=True, thick=0.003, centre=[(0, NECK_C, z) for z in rows])
+        p = np.array([(crx * k + o) * math.cos(a), NECK_C + (ry_ * k + o) * math.sin(a), z])
+        w = at_angle(FIT_W, a)
+        if w > 0.0:
+            r = fit_r(a, z) * k + o
+            p = p * (1 - w) + np.array([r * math.cos(a), NECK_C + r * math.sin(a), z]) * w
+        return p
+    nrow = 4 if not Ft else 4 + int(math.ceil(max(RISE) / 0.006))
+    P = [[collar_pt(2 * math.pi * i / ni, cbase + (rim_z(2 * math.pi * i / ni) - cbase) * j / (nrow - 1)) for i in range(ni)] for j in range(nrow)]
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=True, thick=0.003, centre=[(0, NECK_C, float(np.mean([q[2] for q in r]))) for r in P])
+    if Ft:
+        REC['collar']['fit'] = {'byDeg (0 his left, 90 behind, -90 before him)': [int(round(math.degrees(a))) for a in AA[::2]],
+                                'rimRiseM': [round(float(RISE[i]), 4) for i in range(0, NA, 2)],
+                                'radiusM': [round(float(np.hypot(*(collar_pt(a, rim_z(a))[:2] - [0.0, NECK_C]))), 4) for a in AA[::2]],
+                                'rimOverJacketRimM (asked at his sides and behind)': Ft['overJacketM'],
+                                'jacketRimZ': float(Kc['toZ'] + DZ)}
     # ---- the facing: the shirt's own cloth from the collar band out to the inside of the jacket's collar, round the sides
     # and the back of the neck. It closes the ring between the two collars (HANDOVER A.3 point 9; the lead, B262's brief):
     # an eye over the rim meets the shirt there, not the inside of the jacket's shell.
@@ -549,17 +667,31 @@ def build_trunk_clothes():
         nf = nring(40)
         joff = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zj - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
                 - LAY['jacket'][1] - Fc['underTheJacketM'])
-        P = []
+        P, Wf = [], []
         for u in np.linspace(0.0, 1.0, 4):
-            row = []
+            row, wrow = [], []
             for i in range(nf):
                 a = a0 + (a1 - a0) * i / (nf - 1)
                 outer = trunk_pt(a, zj, joff)
                 d = outer[:2] - [0.0, NECK_C]
-                inner = collar_pt(math.atan2(d[1], d[0]), zf + DZ, 0.0005)
+                ai = math.atan2(d[1], d[0])
+                # the facing lies level: at the band it stands belowRimM under the rim, and never higher than its place
+                # inside the jacket's collar (the rim now stands over that collar at his sides and behind); its outer edge
+                # lies at the same height on the inside of the jacket's collar. It rose on its way out before, from the low
+                # rim up to the jacket's collar, and the player saw its curled edge at each side of the neck.
+                zo = max(min(rim_z(ai) - Fc['belowRimM'] - DZ, zj), Kc['fromZ'] + 0.004)
+                jo = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zo - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
+                      - LAY['jacket'][1] - Fc['underTheJacketM'])
+                outer = trunk_pt(a, zo, jo)
+                inner = collar_pt(ai, min(zo + DZ, rim_z(ai) - Fc['belowRimM']), 0.0005)
                 row.append(inner + (outer - inner) * u)
+                # its inner edge moves with the band (the chest), its outer edge with the jacket's collar over it, so that
+                # a raised shoulder does not push the jacket's collar through the facing's edge
+                wj = trunk_w(outer)
+                wrow.append({k: v for k, v in ((k, (1 - u) * (1.0 if k == 'chest' else 0.0) + u * wj.get(k, 0.0)) for k in set(wj) | {'chest'}) if v > 1e-4})
             P.append(row)
-        grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.002, out=(0, 0, 1))
+            Wf.append(wrow)
+        grid(sh_, P, Wf, thick=0.002, out=(0, 0, 1))
     # ---- two collar leaves, folded down to their points
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
@@ -572,7 +704,7 @@ def build_trunk_clothes():
         row = []
         for iu in range(nu + 1):
             u = iu / nu
-            top = collar_pt(a_in + (a_out - a_in) * u, ctop + 0.001, 0.0045)
+            top = collar_pt(a_in + (a_out - a_in) * u, rim_z(a_in + (a_out - a_in) * u) + 0.001, 0.0045)
             bx = Lf['innerX'] + u * (Lf['pointX'] - Lf['innerX'])
             bz = Lf['innerZ'] + u * (Lf['pointZ'] - Lf['innerZ'])
             bot = front_pt(bx, bz, lo) + [0, 0, 0]
@@ -925,7 +1057,15 @@ def build_neck():
     cut = EYE[2] + HEAD['cut']
     zs = [cut - N['plugBelowCutM'], cut - 0.015, cut + N['plugAboveCutM']]
     n = nring(24)
-    P = [[np.array([HEAD['rx'] * N['plugShare'] * math.cos(2 * math.pi * i / n), NECK_C + HEAD['ry'] * N['plugShare'] * math.sin(2 * math.pi * i / n), z]) for i in range(n)] for z in zs]
+    def plug_r(a):
+        # with the collar fitted to the skin the body's neck skin under it follows the head's own skin at each angle
+        # (plugShare of the innermost skin from the head's bottom to the plug's top), never wider than the old oval
+        old = math.hypot(HEAD['rx'] * math.cos(a), HEAD['ry'] * math.sin(a)) * N['plugShare']
+        if SKIN is None or not B['shirt'].get('collarFit'):
+            return old
+        r = skin_r(a, HEAD['bottom'], HEAD['cut'] + N['plugAboveCutM'], math.radians(B['shirt']['collarFit']['spreadDeg']), min)
+        return min(old, r * N['plugShare']) if r is not None else old
+    P = [[np.array([plug_r(2 * math.pi * i / n) * math.cos(2 * math.pi * i / n), NECK_C + plug_r(2 * math.pi * i / n) * math.sin(2 * math.pi * i / n), z]) for i in range(n)] for z in zs]
     ws = [[{'chest': 1.0}] * n, [{'chest': 0.5, 'neck': 0.5}] * n, [{'neck': 1.0}] * n]
     grid(body, P, ws, closed=True, centre=[(0, NECK_C, z) for z in zs], caps=(True, True))
 
@@ -1275,6 +1415,34 @@ if OPT.get('stills'):
                  (0, ey + math.cos(pv), C['seat']['eyeHeightM'] + math.sin(pv)), fov=hfov, size=(RS['width'], round(RS['width'] * fs['height'] / fs['width'])))
             if RS.get('side'):
                 shot(os.path.join(os.path.dirname(OPT['reachStills']), file.replace('.png', '.side.png')), (-6, -0.5, 0.8), (0, -0.5, 0.8), ortho=2.0, size=(860, 700))
+    elif OPT.get('neckStills'):
+        # the neck close, four views, for the measure of the gap between skin and collar: no part of the full build
+        ey = -(S['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
+        nk = (0.0, -0.085, EYE[2] - B['shirt']['collarBelowEyesM'] + 0.02)
+        nd = OPT['neckStills']
+        os.makedirs(nd, exist_ok=True)
+        shot(f'{nd}/neck.eye.png', (0, ey, C['seat']['eyeHeightM']), nk, fov=11, size=(640, 440))
+        shot(f'{nd}/neck.front.png', (0, -6, nk[2]), nk, ortho=0.40, size=(640, 440))
+        shot(f'{nd}/neck.right.png', (-6, nk[1], nk[2]), nk, ortho=0.40, size=(640, 440))
+        shot(f'{nd}/neck.left.png', (6, nk[1], nk[2]), nk, ortho=0.40, size=(640, 440))
+        # the head turned as the faces' code turns it live (src/faces/CONTRACT.md: the bone neck takes neckShare, the bone head
+        # the rest), laid on the home pose: --neckTurn=<yaw>,<down>;<yaw>,<down>... , from the player's eye and the front
+        for w in [w for w in str(OPT.get('neckTurn') or '').split(';') if w]:
+            yaw, down = [float(v) for v in w.split(',')]
+            ns = C['faces']['live']['neckShare']
+            keep = {n: ARMO.pose.bones[n].matrix_basis.copy() for n in ('neck', 'head')}
+            for name, share in (('neck', ns), ('head', 1.0 - ns)):
+                pb = ARMO.pose.bones[name]
+                piv = pb.matrix.translation.copy()
+                R = Matrix.Rotation(math.radians(yaw * share), 4, 'Z') @ Matrix.Rotation(math.radians(down * share), 4, 'X')
+                pb.matrix = Matrix.Translation(piv) @ R @ Matrix.Translation(-piv) @ pb.matrix
+                bpy.context.view_layer.update()
+            t = f'y{yaw:g}d{down:g}'
+            shot(f'{nd}/neck.eye.{t}.png', (0, ey, C['seat']['eyeHeightM']), nk, fov=11, size=(640, 440))
+            shot(f'{nd}/neck.front.{t}.png', (0, -6, nk[2]), nk, ortho=0.40, size=(640, 440))
+            for n, m in keep.items():
+                ARMO.pose.bones[n].matrix_basis = m
+            bpy.context.view_layer.update()
     else:
         ey = -(S['youSeatRoomZ'] - B['sources']['seatPlaceRoom'][1])
         shot(f'{st}/{tag}.seat.png', (0, ey, C['seat']['eyeHeightM']), (0, -0.1, 1.02), fov=34, size=(860, 860))

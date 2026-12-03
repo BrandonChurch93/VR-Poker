@@ -1,6 +1,6 @@
 # Sal's body: what was measured
 
-Written by `results.py` from the records of the last build, Dec 2, 2026, 3:31 PM MT. Labels: MEASURED (the build ran it and read the
+Written by `results.py` from the records of the last build, Dec 2, 2026, 5:23 PM MT. Labels: MEASURED (the build ran it and read the
 number), STATED (a file or a person says so), UNKNOWN. Nothing here says a body or a pose is good or finished:
 the sheets go to fresh reviewers.
 
@@ -8,8 +8,8 @@ the sheets go to fresh reviewers.
 
 | Level | Points | Triangles | Meshes | Material slots | Bones | File bytes | Animations in the file |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| film | 15600 | 30336 | 10 | 8 | 51 | 4136460 | 133 |
-| rough | 5473 | 10384 | 10 | 8 | 51 | 3339184 | 133 |
+| film | 16160 | 31456 | 10 | 8 | 51 | 4172372 | 133 |
+| rough | 5753 | 10944 | 10 | 8 | 51 | 3357244 | 133 |
 
 All MEASURED. The two levels come from one recipe: `density` in `body.json` (film 1.0, rough 0.5).
 
@@ -18,7 +18,7 @@ All MEASURED. The two levels come from one recipe: `density` in `body.json` (fil
 | `sal_jacket` | `sal_cloth_pinstripe` | 7368 | 14312 |
 | `sal_pocket_square` | `sal_cloth_square` | 54 | 104 |
 | `sal_waistcoat` | `sal_cloth_pinstripe` | 1700 | 3392 |
-| `sal_shirt` | `sal_cloth_shirt` | 1696 | 3368 |
+| `sal_shirt` | `sal_cloth_shirt` | 2256 | 4488 |
 | `sal_tie` | `sal_cloth_tie` | 98 | 192 |
 | `sal_trousers` | `sal_cloth_pinstripe` | 1942 | 3768 |
 | `sal_buttons` | `sal_button` | 434 | 700 |
@@ -134,7 +134,7 @@ The hand row is not like for like (see its notes).
 
 MEASURED on the exported film file, read back: 133 animations, 5453 samplers, 0 not STEP,
 0 keys off the grid of 1/15 s (config `clock.puppetStepHz`), 0 channels on `neck` or `head`,
-longest 4.867 s, 2360 keys. Keys are written only where a pose changes.
+longest 4.867 s, 2359 keys. Keys are written only where a pose changes.
 
 | Performance | What he does | Steps | Seconds | Layer gap (m) | Through: points, deepest (m) | In the table stand-in: points, deepest (m) | Reach short (m) | Wrist moved off its asked place by the trunk rule (m) | Hand in the trunk: points, deepest (m) | Lower sleeve or cuff in the trunk: points, deepest (m) | Upper sleeve deeper in the trunk than at rest: points, deepest (m) | A hand over his chin's line before his face, from the player's eye: left m, steps; right m, steps |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -259,7 +259,7 @@ longest 4.867 s, 2360 keys. Keys are written only where a pose changes.
 | `sal.answer.hands.pat.sal.1` | a poke or a pat: he looks to the player, then his right hand comes up off the table and waves it off, twice, and goes back (kit/13-SHOP.md, section 6: 'The gentlest; often only a look'; the line H1.07 that follows is 'gruff, waving it off') | 32 | 2.133 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 28, 0.0452 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.drink.sal.1` | a drink in his face: he holds still (the act of line H1.10, 'dripping, he has not moved': a hold at home) | 19 | 1.267 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 17, 0.0152 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.hair.sal.1` | both hands shield the hair, round the outside (the act of line H1.15: the same move) | 31 | 2.067 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0001 | 0, 0.0000 | 26, 0.0291 | 0.2946, 8; 0.2946, 8 |
-| `sal.answer.hands.head.sal.1` | a pat or a rub on his bald head: he sinks under the hand at once, then draws back and to his right, out from under it, slowly, and holds there (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C14.01 that follows is 'very quiet, very slow') | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 32, 0.0321 | 0.0000, 0; 0.0000, 0 |
+| `sal.answer.hands.head.sal.1` | a pat or a rub on his bald head: he sinks under the hand at once, then draws back and to his right, out from under it, slowly, and holds there (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C14.01 that follows is 'very quiet, very slow') | 30 | 2.0 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0311 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.peanut.sal.1` | a peanut hits him: a small start at once, then he hunts: he turns to his left, to his right, and leans in to the player (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C6.03 that follows is 'outraged, hunting, then finds you') | 37 | 2.467 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 31, 0.0400 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.cards.sal.1` | thrown cards hit him: he jerks back at once, his own cards pulled up to his chest and his right hand up open before it; then he leans in with the right palm turned up over the table (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line C10.07 that follows is 'dry, loud') | 29 | 1.933 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 33, 0.0304 | 0.0000, 0; 0.0000, 0 |
 | `sal.answer.hands.cash.sal.1` | thrown money reaches him: a small flinch, then his right hand goes out flat over it, draws it in to his own money, and he sits back with it (kit/13-SHOP.md, section 6: 'Money the player throws at a man is the man's to keep'; the line C10.01 that follows is 'dry, pleased') | 40 | 2.667 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 0.0000 | 0.0000 | 0, 0.0000 | 0, 0.0000 | 44, 0.0491 | 0.0000, 0; 0.0000, 0 |
@@ -678,10 +678,10 @@ Measure 2, through: in every pose, a watched inner point counts when no face of 
 
 | Pair | Points watched | Measure 1: worst gap (m), most points past 1 mm, where | Measure 2: deepest (m), most points, where, the point at rest |
 | --- | --- | --- | --- |
-| sal_body under sal_shirt | 52 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_body under sal_shirt | 55 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_body under sal_jacket | 45 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_waistcoat | 266 | 0.0000, 0, none | 0.0000, 0, none,  |
-| sal_shirt under sal_jacket | 457 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_waistcoat | 264 | 0.0000, 0, none | 0.0000, 0, none,  |
+| sal_shirt under sal_jacket | 558 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_waistcoat under sal_jacket | 542 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_tie under sal_waistcoat | 9 | 0.0000, 0, none | 0.0000, 0, none,  |
 | sal_trousers under sal_waistcoat | 84 | 0.0000, 0, none | 0.0000, 0, none,  |
@@ -729,12 +729,12 @@ The kit asks two levels; both are measured. A draw call is counted as one mesh w
 
 | File | Triangles | Draw calls | Textures | Share of the triangle budget | Share of the draw calls |
 | --- | --- | --- | --- | --- | --- |
-| body, film | 30336 | 10 | 0 images, 0 MB | 0.152 | 0.10 |
+| body, film | 31456 | 10 | 0 images, 0 MB | 0.157 | 0.10 |
 | head (the head builder's), film | 35568 | 10 | 0 images, 0 MB | 0.178 | 0.10 |
-| body, rough | 10384 | 10 | 0 images, 0 MB | 0.052 | 0.10 |
+| body, rough | 10944 | 10 | 0 images, 0 MB | 0.055 | 0.10 |
 | head (the head builder's), rough | 16589 | 10 | 0 images, 0 MB | 0.083 | 0.10 |
-| Sal whole, film | 65904 | 20 | 0 MB | 0.330 | 0.20 |
-| Sal whole, rough | 26973 | 20 | 0 MB | 0.135 | 0.20 |
+| Sal whole, film | 67024 | 20 | 0 MB | 0.335 | 0.20 |
+| Sal whole, rough | 27533 | 20 | 0 MB | 0.138 | 0.20 |
 
 All MEASURED on the files. The files hold plain colours and no texture: the look's materials are put on by name in
 the browser, and their texture memory is not in this count (UNKNOWN here). The budget is for the whole scene: the
@@ -742,5 +742,5 @@ other two men, the table and the room share it.
 
 ## 8. The same input gives the same file
 
-MEASURED: the film file built twice from the same text: sha256 `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60` and `c7449a9109ad58943ea9b21cde2ee02254f6261ecf1ffc7261d82580308a8e60`: the same.
+MEASURED: the film file built twice from the same text: sha256 `8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626` and `8ae228428391c9f24ad9ad21b1b6dda074fe9360aaa07ec1dbe2db9822f06626`: the same.
 

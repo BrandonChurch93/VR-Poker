@@ -298,6 +298,19 @@ describe("Sal's laugh: the action holds the posture, the shoulders' beat is ONE 
     expect(Math.abs(rise - beat.shoulderRiseAtBeat1M), `the bone is ${bone.toFixed(4)} m: the rise is ${rise.toFixed(4)} m`).toBeLessThan(0.0005);
   });
 
+  it.skipIf(!existsSync(RECORD))("both records carry `laughBeat` as a top-level key, and it is body.json's: bones, degrees at beat 1, rise, turn", () => {
+    // The scene reads the beat from the built record, not from the builder's folder: the key is held to body.json here.
+    const want = (JSON.parse(readFileSync(BODY, "utf8")) as { laughBeat: Record<string, unknown> }).laughBeat;
+    const keys = ["shoulderTurnDegAtBeat1", "shoulderRiseAtBeat1M", "bones", "turn"];
+    for (const file of [RECORD, `${DIR}/record.seated.rough.json`]) {
+      expect(existsSync(file), `${file} is built`).toBe(true);
+      const got = (JSON.parse(readFileSync(file, "utf8")) as { laughBeat?: Record<string, unknown> }).laughBeat;
+      expect(got, `${file}: the top-level key laughBeat`).toBeDefined();
+      expect(Object.keys(got!).sort(), `${file}: the key's own keys`).toEqual([...keys].sort());
+      for (const k of keys) expect(got![k], `${file}: laughBeat.${k}`).toEqual(want[k]);
+    }
+  });
+
   it("every laughing row holds one shrug through all its laugh poses: no shoulder pulse of its own (the slap's lift is the arm's)", () => {
     // The lead, Dec 2, 2026, 3:25 PM MT: laugh 2, laugh 3 and the acts D2.10 and D2.38 the same way as laugh 1.
     const rows = acts.performances.filter((p) => ["sal.action.laugh", "sal.act.D2.10", "sal.act.D2.38"].includes(p.id));
