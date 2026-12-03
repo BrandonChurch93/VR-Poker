@@ -18,6 +18,19 @@ otherwise. Every number here is MEASURED on this machine by me unless it says ST
 | f6669c42 | The look's three from-points written whole (asked by the faces' fifth owner through the lead, 4:35 PM MT). ONE commit of its own, AFTER the tip of join 32, NOT in join 32. |
 | this hand-over | `src/core/HANDOVER.md`, this top part. |
 
+WHEN 980b9402 MEETS MAIN (join 32, MEASURED at 5:13 PM MT): the review hand's take (review.hand, seed 27)
+moves in "men" and in one caption, and nowhere else by the engine. Read with a take on 89ef5797 (the sound's
+step 2 before it held agent/core, sha256 9dbb9a2a9e94…) against a take on e1df9d50 (join 32, 1ae6ecf24af0…).
+"men": 11 new fields on each man in all 1,957 rows (`carried`, `cutOf`, `cut`, `idlePick`, `lineAtStart`,
+`lineSinceAtStart` from 69f58ffc; `before` from edf3a91d; `lookFromEyes`, `lookFromShoulders` from f36a9362;
+`tellSince` from dbf2e9fc; `befores` from 1242a7fe), and 1,446 changed numbers in 345 rows (hands, head, mouth,
+`lookFromPoint`; STATED from the commits' words: the eased cuts of 69f58ffc, edf3a91d, d8a3890e and the look's
+from-points of 8c66b7ad, f36a9362). "ui": 9 numbers of one caption's `place` (Sal's A1.02, hung at tick 8380):
+a caption is placed from the speaking man's head box (`src/ui/system.ts` line 111, `src/ui/placer.ts` lines
+258 to 260), and Sal's head is 0.045 m farther from the player in the join's take at that tick; the caption
+is 0.033 m farther. agent/core was 22 commits ahead of main (16 from before this owner). The three chains do
+not move: they hash the game and the talk only.
+
 Two scratch branches are pushed too. Neither is for a join as it is.
 - `scratch/engine-116` (c0cef0e1): NEVER to be merged. The measure script of item 116
   (`src/capture/testing/trial116.ts`, `--way=BEFORE|A1|A2|B1|B2|A3|A4`) on the scene's own seconds.json.
