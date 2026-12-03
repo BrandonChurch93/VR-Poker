@@ -405,12 +405,14 @@ describe("the tool, on a made-up tree", () => {
     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
   });
 
-  it("B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+  it("B234, the file: all 66 entries are RULED, 65 by B234 and peanut.head by B267 (the manager's call M60), the three of the street have no entry on the tree that has the street because the room plays them, and the counts in PLAYED.md are the tool's", () => {
     const plan = readPlan();
     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
     expect(t.faults).toEqual([]);
     expect(notRuled(plan.entries)).toEqual([]);
-    expect(plan.entries.length).toBe(69);
+    // The side branch agent/sound-street (Dec 2, 2026): the room's street plays street.car_pass, street.horn_far and
+    // street.siren_pass, so the three entries B234 gave to the room are out of the plan: 69 less 3.
+    expect(plan.entries.length).toBe(66);
     // B267: the words of the peanut.head entry changed under that number (M60, a peanut on a head with hair). No other entry moved.
     for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling}`).toBe(`${e.id} RULED ${e.id === "peanut.head" ? "B267" : "B234"}`);
     const head = plan.entries.find((e: { id: string }) => e.id === "peanut.head");
@@ -420,23 +422,24 @@ describe("the tool, on a made-up tree", () => {
     expect(t.ruled).toEqual(t.unknown);
     const at = (id: string) => plan.entries.find((e: { id: string }) => e.id === id);
     for (const id of ["street.car_pass", "street.horn_far", "street.siren_pass"]) {
-      expect(at(id)).toMatchObject({ unit: "room", phase: 4, holds: "walls", says: "the street beyond the wall" });
-      expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
-      expect(tableRows.find((r) => r[0] === id)![3]).toBe("room, Phase 4 (RULED B234)");
+      expect(at(id), id).toBeUndefined();
+      const row = tableRows.find((r) => r[0] === id)!;
+      expect(row[3], id).toBe("plays today");
+      expect(row[2], id).toMatch(/^src\/scenes\/room\/street\.ts:\d+ \(`addSound`\)$/);
     }
     expect(at("peanut.head")).toMatchObject({ units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } });
     for (const id of ["cigar.cut", "cigar.light", "peanut.crunch", "peanut.bowl", "beer.crate"]) expect(at(id), id).toMatchObject({ unit: "table", phase: 4 });
     expect(at("felt.brush")).toMatchObject({ unit: "hands", phase: 4 });
-    // The lead's own words stand in the ten entries he gave words for, and in each one's cell.
+    // The lead's own words stand in the seven entries that are left of the ten he gave words for, and in each one's cell.
     const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
-    expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
+    expect(worded).toEqual(["beer.crate", "cigar.cut", "cigar.light", "felt.brush", "peanut.bowl", "peanut.crunch", "peanut.head"]);
     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain(`The lead's words (${id === "peanut.head" ? "B267" : "B234"}): `);
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
-    expect(c).toMatchObject({ entries: 69, ruled: 69, proposed: 0, unknown: 0 });
-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(69);
+    expect(c).toMatchObject({ entries: 66, ruled: 66, proposed: 0, unknown: 0 });
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(66);
     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 69.`);
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 66.`);
     expect(t.played.length + c.ruled).toBe(88);
     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });

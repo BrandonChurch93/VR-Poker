@@ -2,8 +2,8 @@
 // before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
 // `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
 // the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
-// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 68,407)
-// and Node's old one with `--silent-lengths` (tick 67,059). Nothing is rendered and nothing is heard.
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 68,427 on the tree that has the street)
+// and Node's old one with `--silent-lengths` (tick 67,079). Nothing is rendered and nothing is heard.
 import { execFile } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -102,21 +102,21 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       execFile(process.execPath, [join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...more], { cwd: root, maxBuffer: 1 << 24 }, (error, stdout, stderr) => (error ? fail(new Error(`${error.message}\n${stderr}`)) : done(stdout)));
     });
 
-  it("seed 2: the list read ends in tick 68,407 with 1,892 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
+  it("seed 2: the list read ends in tick 68,427 with 2,454 sound rows; silent lengths in tick 67,079 with 2,431 (the tree that has the street: with the street off 68,407 with 1,892 and 67,059 with 1,869); each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
     expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
-    expect(first(list)).toContain("ends in tick 68407");
+    expect(first(list)).toContain("ends in tick 68427");
     expect(first(list)).not.toMatch(/silent lengths/i);
     expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
     expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
-    expect(first(silent)).toContain("ends in tick 67059");
+    expect(first(silent)).toContain("ends in tick 67079");
     expect(first(silent)).not.toMatch(/the list read/i);
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 68407, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1892 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1869 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 68427, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2454 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67079, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2431 });
   }, 240_000);
 });

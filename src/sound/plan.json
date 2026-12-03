@@ -1,42 +1,6 @@
 {
- "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
+ "what": "The plan for the sounds of the game's own that no line of the code plays today (the lead's rulings B206, B215 and B234, Dec 2, 2026). One entry a row. `thing` is the row's own `source` in sound/sounds.json, word for word. `unit` is one of the seven of config/showcase.json's `units`; where the row's thing is \"the man\", `units` is a list of the men's units in its place. `phase` is the phase in which kit/08-BUILD-ORDER.md builds that unit (for `units`: one number, or a phase for each), or a phase the kit states for the row. `says` is in the row's `source` or `when`; `holds` is in a row of the kit's own table of parts for the unit (kit/03-METHOD.md, \"Part or group | Unit | Method section\") or, second, in the unit's `what` in config/showcase.json. RULED: the lead ruled the entry; `ruling` is the number of his decision; `lead`, where it stands, is his own words for the entry, word for word; `why` is the reason the sound engine's owners gave when they proposed it (the fifth; the sixth after B215), or, for the three rows of the street, the lead's reason. The lead ruled all 69 on Dec 2, 2026, 12:52 PM MT (B234): 66 taken as proposed, and the three of the street given to the room. Since then an entry marked PROPOSED or UNKNOWN is a fault. On the tree that has the street (the side branch agent/sound-street, Dec 2, 2026) the room plays street.car_pass, street.horn_far and street.siren_pass, so their three entries are taken out here: 66 entries stand. src/sound/testing/played.mjs reads this file, checks it and prints it in PLAYED.md, and says for each entry where its `holds` words stand; an entry is never \"plays today\".",
  "entries": [
-  {
-   "id": "street.car_pass",
-   "thing": "the street beyond the wall",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "room",
-   "phase": 4,
-   "says": "the street beyond the wall",
-   "holds": "walls",
-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
-  },
-  {
-   "id": "street.horn_far",
-   "thing": "the street beyond the wall",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "room",
-   "phase": 4,
-   "says": "the street beyond the wall",
-   "holds": "walls",
-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
-  },
-  {
-   "id": "street.siren_pass",
-   "thing": "the street beyond the wall",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "room",
-   "phase": 4,
-   "says": "the street beyond the wall",
-   "holds": "walls",
-   "why": "the lead ruled it (B234). The ruling stands in this entry with the decision's number; the tool does not read kit/12-SOUND.md's section 8 for it. His reason is in his words, which follow",
-   "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
-  },
   {
    "id": "cards.overhand",
    "thing": "Sal's hands and the deck",
