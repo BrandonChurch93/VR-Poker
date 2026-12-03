@@ -233,14 +233,103 @@ export const tellAt = (s: Readonly<ManState>, tick: number, k: number, names: Re
  * is eased from the old row's own pose, not from the pose in between that was drawn: the slice names one start
  * back and no more. And idle 2 takes the cigar at its step 6, inside the 9 steps of the ease into it.
  */
-export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}, stepsOf?: (name: string) => number | undefined, idles: boolean = false): Now => {
+/** One piece of a chained draw performance, from the body's record (M83). */
+export interface ChainInfo {
+  piece: "takeUp" | "card" | "putDown" | "sweep";
+  /** Seat name ("Donnie", "You", "Vince", "Sal") for a piece aimed at a place; omitted or null for shared pieces (takeUp, putDown). */
+  to?: string | null;
+  startPose: string;
+  endPose: string;
+  /** Overlapping lead steps trimmed when this piece follows another piece in a chain (0 when omitted). */
+  leadSteps?: number;
+}
+/** One row of the body's record that belongs to a draw chain (M83). */
+export interface ChainRow {
+  name: string;
+  steps: number;
+  chain: ChainInfo;
+  cardLeaves?: readonly { step: number; to?: string }[];
+}
+/** One segment of a built chain: which performance plays, from which step, for how many steps. */
+export interface ChainPiece {
+  name: string;
+  fromStep: number;
+  length: number;
+  cardLeaves: readonly number[];
+}
+
+const CHAIN_ACTIONS = new Set(["deal the draw", "dealer draws"]);
+const matchesPlace = (to: string | null | undefined, place: string): boolean => to === undefined || to === null || to === place;
+
+/**
+ * THE CHAIN FOR ONE ACTION BY PLACE AND COUNT (M83).
+ * Assembles [takeUp, card (x count), putDown] end-to-start with no home step between, using `chain`
+ * (`piece`, `to`, `startPose`, `endPose`, `leadSteps`). Returns null unless EVERY piece for `place` exists
+ * in `names` with matching poses and `count >= 1`, so today's body (which holds no `chain` rows) is untouched.
+ */
+export const chainFor = (
+  action: string,
+  args: readonly (string | number)[] | undefined,
+  names: ReadonlySet<string>,
+  chains: readonly ChainRow[] = [],
+): ChainPiece[] | null => {
+  if (!CHAIN_ACTIONS.has(action) || chains.length === 0) return null;
+  const list = args ?? [];
+  const place = list.find((a): a is string => typeof a === "string") ?? (action === "dealer draws" ? "Sal" : null);
+  const count = list.find((a): a is number => typeof a === "number") ?? null;
+  if (!place || count === null || !Number.isInteger(count) || count < 1) return null;
+  const live = chains.filter((r) => names.has(r.name) && r.steps > 0);
+  const takeUp = live.find((r) => r.chain.piece === "takeUp" && matchesPlace(r.chain.to, place));
+  const card = live.find((r) => r.chain.piece === "card" && r.chain.to === place);
+  const putDown = live.find((r) => r.chain.piece === "putDown" && matchesPlace(r.chain.to, place));
+  if (!takeUp || !card || !putDown) return null;
+  if (takeUp.chain.endPose !== card.chain.startPose) return null;
+  if (card.chain.endPose !== card.chain.startPose) return null;
+  if (card.chain.endPose !== putDown.chain.startPose) return null;
+  const seg = (row: ChainRow, first: boolean): ChainPiece => {
+    const lead = first ? 0 : Math.max(0, Math.min(row.chain.leadSteps ?? 0, row.steps - 1));
+    const leaves = (row.cardLeaves ?? []).map((l) => l.step - lead).filter((st) => st >= 0);
+    return { name: row.name, fromStep: lead, length: row.steps - lead, cardLeaves: leaves };
+  };
+  const out: ChainPiece[] = [seg(takeUp, true)];
+  for (let i = 0; i < count; i++) out.push(seg(card, false));
+  out.push(seg(putDown, false));
+  return out;
+};
+
+/** Total puppet steps of a chain, and the step within the whole chain at which each card leaves his hand. */
+export const chainMetrics = (pieces: readonly ChainPiece[]): { steps: number; cardLeaves: number[] } => {
+  let steps = 0;
+  const cardLeaves: number[] = [];
+  for (const p of pieces) {
+    for (const s of p.cardLeaves) cardLeaves.push(steps + s);
+    steps += p.length;
+  }
+  return { steps, cardLeaves };
+};
+
+/** The pose at puppet step `step` of a chain (end-to-start, no home step between); null once the chain ends. */
+export const chainAt = (pieces: readonly ChainPiece[], step: number): Now | null => {
+  if (step < 0) return null;
+  let offset = step;
+  for (const p of pieces) {
+    if (offset < p.length) return { name: p.name, step: p.fromStep + offset, as: "PLAYS" };
+    offset -= p.length;
+  }
+  return null;
+};
+
+export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>, shows: Shows = {}, stepsOf?: (name: string) => number | undefined, idles: boolean = false, chains: readonly ChainRow[] = []): Now => {
   const hold: Now = { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
   // The tell's row first (tellAt): then the idle's own row, where those are drawn; then the home pose.
   if (s.action === "idle") return tellAt(s, tick, k, names, stepsOf) ?? (!idles ? hold : idleAt((s as Readonly<ManState> & IdleSlice).idlePick, s.actionSince, tick, k, names, shows, stepsOf) ?? hold);
   if (tick >= s.actionUntil || tick < s.actionSince) return hold;
+  const step = Math.floor((tick - s.actionSince) / k);
+  const chained = chainFor(s.action, s.args, names, chains);
+  if (chained) return chainAt(chained, step) ?? hold;
   const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names, shows).name;
   if (name === null) return hold;
-  return { name, step: Math.floor((tick - s.actionSince) / k), as: "PLAYS" };
+  return { name, step, as: "PLAYS" };
 };
 
 /**

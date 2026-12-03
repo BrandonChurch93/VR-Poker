@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { config } from "../../../core/config";
 import { ACTIONS } from "../puppet/actions";
-import { playedFor, type CigarStepsRow, type Shows } from "./played";
+import { chainFor, chainMetrics, playedFor, type ChainInfo, type ChainRow, type CigarStepsRow, type Shows } from "./played";
 import { tableText, type TableInput } from "./table";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -32,7 +32,51 @@ interface RecordRow {
   cigar?: { node: string; close: { step: number }; away?: { step: number }; back: { step: number }; leaves?: { step: number } };
   /** The asked actions this performance shows, in the words of character.ts `business` and puppet/actions.ts; `[]` where none. */
   shows?: string[];
+  /** M83 chain metadata for draw pieces (absent on today's body). */
+  chain?: ChainInfo;
+  /** Steps within the performance at which a card leaves Sal's hand. */
+  cardLeaves?: readonly { step: number; to?: string }[];
 }
+
+/**
+ * M83 `drawnByPlace` table for seconds.json (matches src/scenes/sal/puppet/rowseconds.ts):
+ * { sal: { "deal the draw": { Donnie: [s1..], You: [s1..], Vince: [s1..] }, "dealer draws": { Sal: [s1..] } } }
+ * Only populated for places where EVERY piece of the chain exists; returns null when no place has a whole chain
+ * (so today's seconds.json is byte-for-byte unchanged).
+ */
+export const drawnByPlaceOf = (
+  rows: readonly RecordRow[],
+  names: ReadonlySet<string>,
+  stepHz: number,
+  maxSwap: number,
+): Record<string, Record<string, Record<string, number[]>>> | null => {
+  const chains: ChainRow[] = rows.filter((r): r is RecordRow & { chain: ChainInfo } => Boolean(r.chain)).map((r) => ({ name: r.name, steps: r.steps, chain: r.chain, cardLeaves: r.cardLeaves }));
+  if (chains.length === 0) return null;
+  const out: Record<string, Record<string, number[]>> = {};
+  const specs: readonly { action: string; places: readonly string[]; argsOf: (place: string, count: number) => (string | number)[] }[] = [
+    { action: "deal the draw", places: ["Donnie", "You", "Vince"], argsOf: (place, count) => [place, count] },
+    { action: "dealer draws", places: ["Sal"], argsOf: (_place, count) => [count] },
+  ];
+  for (const spec of specs) {
+    const byPlace: Record<string, number[]> = {};
+    for (const place of spec.places) {
+      const secs: number[] = [];
+      let ok = true;
+      for (let count = 1; count <= maxSwap; count++) {
+        const seq = chainFor(spec.action, spec.argsOf(place, count), names, chains);
+        if (!seq) {
+          ok = false;
+          break;
+        }
+        const { steps } = chainMetrics(seq);
+        secs.push(Math.round((steps / stepHz) * 1e6) / 1e6);
+      }
+      if (ok && secs.length === maxSwap) byPlace[place] = secs;
+    }
+    if (Object.keys(byPlace).length > 0) out[spec.action] = byPlace;
+  }
+  return Object.keys(out).length > 0 ? { sal: out } : null;
+};
 /** The hand of a hold node of the body's file: `sal_hold_R` is his right, `sal_hold_L` his left; any other name is no hand. */
 const handOfNode = (node: string): "L" | "R" | null => (node === "sal_hold_R" ? "R" : node === "sal_hold_L" ? "L" : null);
 /**
@@ -193,6 +237,7 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
     const name = playedFor(action, v, namesOf, shows).name;
     return name === null ? null : Math.round((stepsOf.get(name)! / stepHz) * 1e6) / 1e6;
   };
+  const drawnByPlace = drawnByPlaceOf(rows, namesOf, stepHz, config.game.maxSwap);
   const secondsText = `${JSON.stringify(
     {
       about: "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
@@ -200,6 +245,7 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
       steps: Object.fromEntries(performances.map((p) => [p.name, p.steps])),
       aboutDrawn: "The seconds of the performance that is drawn for each of the puppet's actions and each of its variants (played.ts says which performance), by the man's unit; null where no performance is drawn. src/scenes/sal/puppet/actions.ts reads it for the actions he picks on his own (the lead, B191).",
       drawn: { sal: Object.fromEntries(Object.entries(ACTIONS).map(([action, def]) => [action, Array.from({ length: def.variants }, (_x, v) => drawnSeconds(action, v))])) },
+      ...(drawnByPlace ? { drawnByPlace } : {}),
     },
     null,
     1,

@@ -83,7 +83,7 @@ for line in range(lines):
         else:
             key.append("   the game's action \"%s\", variant %d, begun %d ticks before the line's first tick, drawn as the game draws it (the beat is taken away at the action's takes and let-goes). The body's rows in these ticks: %s; its steps at the first and the last tick: %d and %d." % (act["name"], act["variant"], -act["since"], ", ".join(rows), shots[line][0]["numbers"]["step"], shots[line][-1]["numbers"]["step"]))
 key += [
-    "   (`across=none`: the face's own beat, held for the face's step, as it is drawn today. `across=steps`: the mean of this face step's beat and the one before's. `across=fall`: the face's own beat wherever it is above 0; where it falls to 0 and stays 0 for the config's `lineEaseSeconds` (0.2 s, three face steps), the fall is spread over those steps by the folder's ease curve, on the face's steps. `beat=off`: no beat is laid on.)",
+    "   (`across=none`: the face's own beat, held for the face's step, as it is drawn today. `across=steps`: the mean of this face step's beat and the one before's. `across=fall`: the face's own beat wherever it is above 0; where it falls to 0 and stays 0 for the config's `lineEaseSeconds` (0.2 s, three face steps), the fall is spread over those steps by the folder's ease curve, on the face's steps. `across=falls`: as `fall`, and also eases a fall to 0 between two pulses of one laugh over the same 0.2 s, rise untouched. `beat=off`: no beat is laid on.)",
 ] + sheets + ["", "tick of the strip  tick of the line  second  puppet step (of the line's clock)  the face's beat  " + "  ".join("laid on line %s" % chr(65 + l) for l in range(lines))]
 for i in range(n):
     p = shots[0][i]

@@ -73,7 +73,7 @@ const turnBetween = (a: BuiltSal, b: BuiltSal, name: string): number => {
 const FALL_CUT = "fall, over the cut's length";
 type Way = BeatAcross | typeof FALL_CUT;
 /** The ways to lay the beat across the face's step (man.ts, BEAT_ACROSS), the one drawn first. */
-const WAYS: Way[] = [BEAT_ACROSS, ...(["none", "fall", "steps", "ticks"] as const).filter((w) => w !== BEAT_ACROSS), FALL_CUT];
+const WAYS: Way[] = [BEAT_ACROSS, ...(["none", "fall", "falls", "steps", "ticks"] as const).filter((w) => w !== BEAT_ACROSS), FALL_CUT];
 const optionsOf = (way: Way): { beatAcross: BeatAcross; beatFallSeconds?: number } => (way === FALL_CUT ? { beatAcross: "fall", beatFallSeconds: CUT_EASE_SECONDS } : { beatAcross: way });
 /** The most a shoulder may turn in one tick, degrees, by the way: the whole beat (a rise of "fall" is the face's own), a face step's share of it, half of it. */
 const MOST_TURN = (across: Way, deg: number, per: number): number => (across === "ticks" ? deg / per : across === "steps" ? deg / 2 : deg);
@@ -333,6 +333,21 @@ describe("the fall at a laugh's end (no file read)", () => {
     expect(out[2]).toBeGreaterThan(0);
     expect(out[3]).toBe(0);
     expect(out[4]).toBe(0.6);
+  });
+  it("with between = true (the way \"falls\"): a fall to 0 between two pulses is also eased over the same length, and the rise is untouched", () => {
+    const e = (u: number): number => u * u * (3 - 2 * u);
+    const laidAll = (beats: readonly number[], steps: number, upTo = beats.length + steps): number[] => Array.from({ length: upTo }, (_, i) => beatFall(from(beats, i), steps, true));
+    const one = laidAll([0.8, 0, 0.6], 3);
+    expect(one[0]).toBe(0.8);
+    expect(one[1]).toBeCloseTo(0.8 * (1 - e(1 / 3)), 12);
+    expect(one[2]).toBe(0.6);
+    const two = laidAll([0.8, 0, 0, 0.6], 3);
+    expect(two[0]).toBe(0.8);
+    expect(two[1]).toBeCloseTo(0.8 * (1 - e(1 / 3)), 12);
+    expect(two[2]).toBeCloseTo(0.8 * (1 - e(2 / 3)), 12);
+    expect(two[3]).toBe(0.6);
+    // at a laugh's end it matches "fall" to the digit
+    expect(laidAll([0.772], 3)).toEqual(laid([0.772], 3));
   });
   it("a length of one step or none eases nothing", () => {
     expect(laid([0.5], 1)).toEqual([0.5, 0]);

@@ -58,10 +58,12 @@ export interface Beat {
  *    steps alone; a shoulder turns at most half as far in one tick when the beat arrives in one step.
  *  - "fall" (the lead, Dec 2, 2026, 6:27 PM MT; beatFall, below): the face's own beat wherever it is above 0, so the
  *    rise and the up-and-down are those of "none"; only the FALL AT A LAUGH'S END is eased. On the steps only.
+ *  - "falls" (the lead, Dec 2, 2026; beatFall with between = true): as "fall", and ALSO eases a fall to 0 between two
+ *    pulses of one laugh over BEAT_FALL_SECONDS (0.2 s, 3 face steps); the rise is untouched. On the steps only.
  * No way holds a new number: the length is the face step's own, and the fall's is the config's
  * (BEAT_FALL_SECONDS). Each is a function of the slice and the tick alone: no history.
  */
-export type BeatAcross = "none" | "ticks" | "steps" | "fall";
+export type BeatAcross = "none" | "ticks" | "steps" | "fall" | "falls";
 export const BEAT_ACROSS: BeatAcross = "none";
 /**
  * THE FALL AT A LAUGH'S END, its length in seconds: `faces.live.lineEaseSeconds` of the config ("the way from the
@@ -81,21 +83,21 @@ export const BEAT_FALL_SECONDS = (c: ShowcaseConfig): number => liveOf(c).lineEa
  * So with 3 steps a beat b falls b x 0.259, b x 0.481, b x 0.259 on three steps in place of b on one.
  * It reads the line's baked file ahead of the tick, by the slice as it stands: no history is kept.
  */
-export const beatFall = (at: (n: number) => number, steps: number): number => {
+export const beatFall = (at: (n: number) => number, steps: number, between = false): number => {
   const now = at(0);
   if (now > 0 || !(steps > 1)) return now;
   for (let j = 1; j < steps; j++) {
     const was = at(-j);
     if (!(was > 0)) continue;
-    for (let n = 1; n <= steps - j; n++) if (at(n) > 0) return 0;
+    if (!between) for (let n = 1; n <= steps - j; n++) if (at(n) > 0) return 0;
     const u = j / steps;
     return was * (1 - u * u * (3 - 2 * u));
   }
   return 0;
 };
 export const beatLaid = (was: number, now: number, tick: number, per: number, across: BeatAcross = "ticks"): number => {
-  // "fall" is not laid here (beatFall reads more than one step): where it cannot be read, the face's own.
-  if (across === "none" || across === "fall") return now;
+  // "fall" and "falls" are not laid here (beatFall reads more than one step): where they cannot be read, the face's own.
+  if (across === "none" || across === "fall" || across === "falls") return now;
   if (across === "steps") return (was + now) / 2;
   if (!(per > 1)) return now;
   const inStep = tick - Math.floor(tick / per) * per;
@@ -561,7 +563,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const file = options.lines?.get(s.lineId) ?? options.lines?.get(s.lastLineId) ?? null;
         const at = (n: number): number => breathAt(world, "Sal", first + n * per, c, file).beat;
         if (at(0) === face.breath.beat) {
-          if (beatAcross === "fall") beatFell = beatFall(at, fallSteps);
+          if (beatAcross === "fall" || beatAcross === "falls") beatFell = beatFall(at, fallSteps, beatAcross === "falls");
           else beatWas = at(-1);
         }
       }

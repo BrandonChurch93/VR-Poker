@@ -98,6 +98,29 @@ try {
     }, { view: "head", degrees: headDegrees, top: places.head.top, mouth: places.mouth });
     job.seconds.resthead = (Date.now() - t0) / 1000;
   }
+  // COLLAR AT LIVE HEAD TURNS (Job 2): rest plus the four live extremes (yaw +/-32 deg, chin down 31 deg, chin up 16 deg),
+  // from the player's eye at --headDegrees (default 20), 780x780 unscaled.
+  if (only.includes("collar")) {
+    const t0 = Date.now();
+    await page.setViewportSize({ width: 780, height: 780 });
+    const headDegrees = Number(args.headDegrees || 20);
+    const poses = [
+      { name: "01.rest", yaw: 0, pitch: 0 },
+      { name: "02.left32", yaw: 32, pitch: 0 },
+      { name: "03.right32", yaw: -32, pitch: 0 },
+      { name: "04.down31", yaw: 0, pitch: 31 },
+      { name: "05.up16", yaw: 0, pitch: -16 },
+    ];
+    for (const p of poses) {
+      await shot("collar", p.name, ({ yaw, pitch, degrees }) => {
+        const b = window.bench;
+        b.view("head", degrees);
+        b.headTurn(yaw, pitch);
+        return { ok: true, picture: b.picture(), numbers: b.numbers() };
+      }, { pose: p.name, yawDeg: p.yaw, pitchDeg: p.pitch, view: "head", degrees: headDegrees });
+    }
+    job.seconds.collar = (Date.now() - t0) / 1000;
+  }
   if (only.includes("rest")) {
     const t0 = Date.now();
     await page.setViewportSize({ width: 780, height: 1045 });
