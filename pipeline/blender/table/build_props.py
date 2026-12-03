@@ -42,13 +42,14 @@ def clear_scene() -> None:
 
 
 def save_and_pack_image(name: str, arr: np.ndarray, colorspace: str, tmpdir: Path) -> bpy.types.Image:
-    """Save numpy float32 [0..1] array as JPEG (RGB) or PNG (RGBA) with explicit sRGB->linear fix."""
-    data = arr.astype(np.float32, copy=True)
-    has_alpha = data.ndim == 3 and data.shape[2] == 4
+    """Save numpy float32 [0..1] array as JPEG (RGB) or PNG (RGBA) without double-linearization.
 
-    if colorspace == "sRGB":
-        rgb = np.clip(data[:, :, :3], 0.0, 1.0)
-        data[:, :, :3] = np.where(rgb <= 0.04045, rgb / 12.92, np.power((rgb + 0.055) / 1.055, 2.4)).astype(np.float32)
+    Blender byte images (`float_buffer=False`) store raw display-encoded byte channels directly.
+    Writing authored sRGB values directly into `img.pixels` preserves the exact sRGB colors in the
+    packed glTF baseColor textures without applying an extra sRGB->linear pass.
+    """
+    data = np.clip(arr.astype(np.float32, copy=True), 0.0, 1.0)
+    has_alpha = data.ndim == 3 and data.shape[2] == 4
 
     if data.ndim == 2:
         h, w = data.shape
@@ -76,7 +77,7 @@ def save_and_pack_image(name: str, arr: np.ndarray, colorspace: str, tmpdir: Pat
         out_file = tmpdir / f"{name}.jpg"
         img.filepath_raw = str(out_file)
         img.file_format = "JPEG"
-        bpy.context.scene.render.image_settings.quality = 88
+        bpy.context.scene.render.image_settings.quality = 92
 
     img.save()
     img.reload()
@@ -92,6 +93,8 @@ def make_pbr_material(
     metallic: float = 0.0,
     specular_ior: float = 0.40,
     normal_strength: float = 0.9,
+    ior: float = 1.45,
+    coat: float = 0.0,
 ) -> bpy.types.Material:
     mat = bpy.data.materials.new(name=name)
     nt = mat.node_tree
@@ -100,8 +103,12 @@ def make_pbr_material(
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["Metallic"].default_value = metallic
+    if "IOR" in bsdf.inputs:
+        bsdf.inputs["IOR"].default_value = ior
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = specular_ior
+    if coat > 0.0 and "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = coat
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     has_alpha = tex["albedo"].ndim == 3 and tex["albedo"].shape[2] == 4
@@ -118,6 +125,18 @@ def make_pbr_material(
     n_rgh = nt.nodes.new("ShaderNodeTexImage")
     n_rgh.image = img_rgh
     nt.links.new(n_rgh.outputs["Color"], bsdf.inputs["Roughness"])
+
+    if "metallic" in tex:
+        img_met = save_and_pack_image(f"{name}_metal", tex["metallic"], "Non-Color", tmpdir)
+        n_met = nt.nodes.new("ShaderNodeTexImage")
+        n_met.image = img_met
+        nt.links.new(n_met.outputs["Color"], bsdf.inputs["Metallic"])
+
+    if "transmission" in tex and "Transmission Weight" in bsdf.inputs:
+        img_trn = save_and_pack_image(f"{name}_trans", tex["transmission"], "Non-Color", tmpdir)
+        n_trn = nt.nodes.new("ShaderNodeTexImage")
+        n_trn.image = img_trn
+        nt.links.new(n_trn.outputs["Color"], bsdf.inputs["Transmission Weight"])
 
     img_nrm = save_and_pack_image(f"{name}_norm", tex["normal"], "Non-Color", tmpdir)
     n_nrm = nt.nodes.new("ShaderNodeTexImage")
@@ -275,7 +294,7 @@ def add_box(
 # 1. table.thing.cards (card)
 # =============================================================================
 def build_card(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    w, h, d = 0.0635, 0.0006, 0.089
+    w, h, d = 0.0635, 0.00035, 0.089
     hw, hh, hd = w * 0.5, h * 0.5, d * 0.5
     r = 0.0045  # rounded corner radius
     arc_steps = 1 if detail == "rough" else 2
@@ -299,31 +318,34 @@ def build_card(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     top_v = [bm.verts.new(r2b(x, hh, z)) for x, z in outline]
     bot_v = [bm.verts.new(r2b(x, -hh, z)) for x, z in outline]
 
-    # Top face (+Y = card FACE, right half of UV atlas u in [0.5, 1.0])
+    # Top face (+Y = card FACE, right half of UV atlas u in [0.51, 1.0])
     f_top = bm.faces.new(tuple(reversed(top_v)))
     for loop in f_top.loops:
         v = loop.vert.co
         tx, tz = v.x, -v.y
-        u = 0.5 + ((tx / w) + 0.5) * 0.5
+        u = 0.51 + ((tx / w) + 0.5) * 0.49
         vv = (tz / d) + 0.5
         loop[uv_layer].uv = (u, vv)
 
-    # Bottom face (-Y = card BACK, left half of UV atlas u in [0.0, 0.5])
+    # Bottom face (-Y = card BACK, left half of UV atlas u in [0.0, 0.49])
     f_bot = bm.faces.new(tuple(bot_v))
     for loop in f_bot.loops:
         v = loop.vert.co
         tx, tz = v.x, -v.y
-        u = ((tx / w) + 0.5) * 0.5
+        u = ((tx / w) + 0.5) * 0.49
         vv = (tz / d) + 0.5
         loop[uv_layer].uv = (u, vv)
 
-    # Side paper edges
+    # Side paper edges: assign non-degenerate perimeter UVs inside the clean cream strip u in [0.494, 0.506]
+    # so MikkTSpace computes valid orthogonal tangents (T perp N) on all edges including +-X long edges.
     n = len(outline)
     for i in range(n):
         j = (i + 1) % n
+        v0 = 0.02 + (i / n) * 0.96
+        v1 = 0.02 + ((i + 1) / n) * 0.96
         f = bm.faces.new((bot_v[i], bot_v[j], top_v[j], top_v[i]))
-        for loop in f.loops:
-            loop[uv_layer].uv = (0.52, 0.02)
+        for loop, uv in zip(f.loops, ((0.494, v0), (0.494, v1), (0.506, v1), (0.506, v0))):
+            loop[uv_layer].uv = uv
 
     bmesh.ops.triangulate(bm, faces=bm.faces)
     return finalize_mesh(bm, "table.thing.cards", "card", "table.thing.cards", mat, smooth=False)
@@ -405,23 +427,25 @@ def build_banded_stack(detail: str, mat: bpy.types.Material) -> bpy.types.Object
 
 
 # =============================================================================
-# 3. table.thing.roll (roll)
+# 3. table.thing.roll (roll — lying on its side with tan rubber band & spiral ends)
 # =============================================================================
 def build_roll(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r, h = 0.027, 0.066
     hh = h * 0.5
-    seg = 12 if detail == "rough" else 20
+    seg = 14 if detail == "rough" else 24
 
-    # Slight hourglass cinch in the middle where rubber band squeezes the rolled bills
+    # Slight hourglass cinch in the middle + subtle raised tan rubber band ridge
     profile = [
-        (r * 0.97, -hh, 0.00),
-        (r * 1.00, -hh * 0.72, 0.10),
-        (r * 0.99, -hh * 0.20, 0.26),
-        (r * 0.93, -hh * 0.09, 0.29),
-        (r * 0.93,  hh * 0.09, 0.34),
-        (r * 0.99,  hh * 0.20, 0.37),
-        (r * 1.00,  hh * 0.72, 0.52),
-        (r * 0.97,  hh, 0.61),
+        (r * 0.96, -hh, 0.00),
+        (r * 1.00, -hh * 0.72, 0.09),
+        (r * 0.99, -hh * 0.18, 0.25),
+        (r * 0.94, -hh * 0.11, 0.27),
+        (r * 0.965, -hh * 0.08, 0.285),  # raised rubber band edge
+        (r * 0.965,  hh * 0.08, 0.335),
+        (r * 0.94,  hh * 0.11, 0.35),
+        (r * 0.99,  hh * 0.18, 0.37),
+        (r * 1.00,  hh * 0.72, 0.53),
+        (r * 0.96,  hh, 0.61),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -431,7 +455,7 @@ def build_roll(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     for y_cap, is_top in ((-hh, False), (hh, True)):
         c = bm.verts.new(r2b(0.0, y_cap, 0.0))
         ring = [
-            bm.verts.new(r2b(r * 0.97 * math.cos(i / seg * math.tau), y_cap, r * 0.97 * math.sin(i / seg * math.tau)))
+            bm.verts.new(r2b(r * 0.96 * math.cos(i / seg * math.tau), y_cap, r * 0.96 * math.sin(i / seg * math.tau)))
             for i in range(seg)
         ]
         for i in range(seg):
@@ -445,29 +469,32 @@ def build_roll(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
             for loop, uv in zip(f.loops, uvs):
                 loop[uv_layer].uv = uv
 
+    # Rotate 90 deg around Blender Y so the roll lies on its side along X (Call 216 pt 4: V2/V3)
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0.0, 0.0, 0.0), matrix=Matrix.Rotation(math.pi * 0.5, 3, "Y"))
     return finalize_mesh(bm, "table.thing.roll", "roll", "table.thing.roll", mat, smooth=True)
 
 
 # =============================================================================
-# 4. table.thing.whiskey-glass (glass)
+# 4. table.thing.whiskey-glass (glass — clear thick-bottomed rocks tumbler)
 # =============================================================================
 def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r_top = 0.039
     r_bot = 0.034
     h = 0.085
     hh = h * 0.5
-    seg = 16 if detail == "rough" else 28
+    seg = 18 if detail == "rough" else 32
 
-    # Heavy-bottomed rocks tumbler: outer profile + rounded lip + inner wall down to thick base
+    # Heavy-bottomed rocks tumbler: outer wall + smooth rounded lip + inner wall down to 15.5 mm thick solid base
     profile = [
-        (r_bot * 0.92, -hh, 0.02),
-        (r_bot,        -hh + 0.003, 0.06),
-        (r_bot * 1.02, -hh + 0.015, 0.19),
-        (r_top * 0.97,  0.005, 0.55),
-        (r_top,         hh - 0.002, 0.95),
-        (r_top - 0.002, hh, 0.98),
-        (r_top - 0.004, hh - 0.002, 0.95),
-        (r_bot - 0.003, -hh + 0.016, 0.22),
+        (r_bot * 0.90, -hh, 0.02),
+        (r_bot * 0.99, -hh + 0.0025, 0.05),
+        (r_bot * 1.01, -hh + 0.0155, 0.18),
+        (r_top * 0.97,  0.004, 0.55),
+        (r_top,         hh - 0.0025, 0.95),
+        (r_top - 0.0018, hh, 0.98),
+        (r_top - 0.0036, hh - 0.0025, 0.95),
+        (r_bot - 0.0035, -hh + 0.0165, 0.22),
+        (r_bot - 0.0070, -hh + 0.0155, 0.19),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -479,53 +506,74 @@ def build_whiskey_glass(detail: str, mat: bpy.types.Material) -> bpy.types.Objec
 # 5. table.thing.liquid (liquid — unit cylinder scaled by [size[0]*0.42, tall, size[0]*0.42])
 # =============================================================================
 def build_liquid(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    seg = 12 if detail == "rough" else 20
-    # Starts at y = -0.36 so it rests cleanly on top of the heavy glass base, up to +0.50 meniscus
+    seg = 14 if detail == "rough" else 24
+    # Neat amber whiskey resting cleanly on top of the 15.5 mm heavy glass base up to a gently concave meniscus
     profile = [
-        (0.94, -0.36, 0.05),
-        (0.98,  0.05, 0.45),
-        (1.00,  0.46, 0.85),
-        (0.96,  0.50, 0.96),
+        (0.92, -0.34, 0.05),
+        (0.97,  0.05, 0.45),
+        (1.00,  0.46, 0.88),
+        (0.97,  0.50, 0.96),
+        (0.76,  0.475, 0.94),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
     add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.05, cap_v_top=0.92)
-
-    # Add 2 subtle floating ice-cube silhouettes nestled right at the meniscus top
-    add_box(bm, uv_layer, (-0.26, 0.42, -0.14), (0.42, 0.14, 0.40), (0.2, 0.78, 0.8, 0.96), rot_y=0.35, rot_x=0.12)
-    add_box(bm, uv_layer, (0.25, 0.41, 0.18), (0.38, 0.13, 0.36), (0.2, 0.78, 0.8, 0.96), rot_y=-0.52, rot_x=-0.10)
-
     return finalize_mesh(bm, "table.thing.liquid", "liquid", "table.thing.liquid", mat, smooth=True)
 
 
 # =============================================================================
-# 6. table.thing.whiskey-bottle (whiskey_bottle)
+# 6. table.thing.whiskey-bottle (whiskey_bottle — clear squared-shoulder bottle, threaded neck, mop label)
 # =============================================================================
 def build_whiskey_bottle(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r = 0.046
     h = 0.280
     hh = h * 0.5
-    seg = 16 if detail == "rough" else 28
+    seg = 24 if detail == "rough" else 36
 
-    # Classic vintage whiskey bottle: heavy base, straight cylindrical body, round shoulder,
-    # slender neck, glass collar ring, and opaque dark cork stopper at top (+0.140 m)
+    # Rounded-square (squircle) body up through the squared shoulders, smoothly transitioning to circular neck.
+    # Full half-width r*0.98 = 0.0451m stays 6.5mm outside draw.ts's liquid cylinder (0.0386m) with zero clip.
+    def squircle_fn(rad: float, y: float, ang: float) -> float:
+        t = max(0.0, min(1.0, (y - (-hh + 0.194)) / 0.028))
+        p = 3.3 * (1.0 - t) + 2.0 * t
+        c = abs(math.cos(ang))
+        s = abs(math.sin(ang))
+        denom = (c ** p + s ** p) ** (1.0 / p)
+        sq_scale = 0.98 / max(denom, 1e-4)
+        return rad * ((1.0 - t) * sq_scale + t * 1.0)
+
+    # Clear glass whiskey bottle: heavy base, squared-shoulder body, dark collar band, threaded glass neck
     profile = [
-        (r * 0.90, -hh, 0.01),
-        (r * 1.00, -hh + 0.008, 0.05),
-        (r * 1.00, -hh + 0.155, 0.58),
-        (r * 0.90, -hh + 0.180, 0.66),
-        (r * 0.56, -hh + 0.205, 0.73),
-        (r * 0.33, -hh + 0.220, 0.78),
-        (r * 0.32, -hh + 0.255, 0.85),
-        (r * 0.38, -hh + 0.260, 0.86),  # glass lip collar
-        (r * 0.34, -hh + 0.264, 0.87),
-        (r * 0.31, -hh + 0.266, 0.88),  # cork start (opaque v >= 0.86)
-        (r * 0.32,  hh - 0.002, 0.97),
-        (r * 0.28,  hh, 0.99),
+        (r * 0.88, -hh, 0.01),
+        (r * 1.00, -hh + 0.008, 0.04),
+        (r * 1.00, -hh + 0.178, 0.64),  # tall straight squared body
+        (r * 0.98, -hh + 0.196, 0.70),  # crisp squared shoulder corner (clears fill=0.70 liquid top!)
+        (r * 0.80, -hh + 0.206, 0.74),  # flat-sloped squared shoulder top
+        (r * 0.42, -hh + 0.216, 0.78),  # shoulder-to-neck fillet
+        (r * 0.32, -hh + 0.224, 0.80),  # dark neck band start
+        (r * 0.33, -hh + 0.242, 0.86),  # dark neck band end
+        (r * 0.31, -hh + 0.245, 0.87),  # threaded glass neck start
+        (r * 0.34, -hh + 0.253, 0.90),  # glass thread ridge 1
+        (r * 0.31, -hh + 0.259, 0.92),
+        (r * 0.34, -hh + 0.266, 0.95),  # glass thread ridge 2
+        (r * 0.31, -hh + 0.271, 0.97),
+        (r * 0.34,  hh - 0.002, 0.99),  # pouring lip
+        (r * 0.25,  hh, 0.995),
+        (r * 0.23,  hh - 0.014, 0.96),  # inner throat lip
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
-    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.02, cap_v_top=0.96)
+    add_lathe(
+        bm,
+        uv_layer,
+        profile,
+        seg,
+        cap_bottom=True,
+        cap_top=True,
+        cap_v_bot=0.02,
+        cap_v_top=0.95,
+        radial_fn=squircle_fn,
+    )
+
     return finalize_mesh(bm, "table.thing.whiskey-bottle", "whiskey_bottle", "table.thing.whiskey-bottle", mat, smooth=True)
 
 
@@ -588,85 +636,92 @@ def build_beer_case(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 
 
 # =============================================================================
-# 8. table.thing.ashtray (ashtray)
+# 8. table.thing.ashtray (ashtray — clear heavy pressed glass with 4 cigar notches & ash/butts)
 # =============================================================================
 def build_ashtray(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
     r = 0.069
     h = 0.030
     hh = h * 0.5
-    seg = 24 if detail == "rough" else 40
+    seg = 28 if detail == "rough" else 48
 
-    # Heavy round fluted glass ashtray with 4 sculpted cigar notches around rim
-    def notch_fn(rad: float, y: float, ang: float) -> float:
-        # Subtle exterior fluting on side wall
-        if rad > r * 0.88 and y > -hh + 0.004:
-            flute = 1.0 + 0.022 * math.cos(ang * 16.0)
-            return rad * flute
-        return rad
-
+    # Clean heavy round clear pressed glass ashtray (no jagged exterior fluting)
     profile = [
-        (r * 0.86, -hh, 0.02),
-        (r * 0.98, -hh + 0.004, 0.12),
-        (r * 1.00,  hh - 0.003, 0.36),
-        (r * 0.96,  hh, 0.42),
-        (r * 0.78,  hh, 0.48),
-        (r * 0.74,  hh - 0.004, 0.52),
-        (r * 0.66, -hh + 0.010, 0.62),  # inner ash basin wall
-        (r * 0.48, -hh + 0.008, 0.72),
+        (r * 0.84, -hh, 0.02),
+        (r * 0.96, -hh + 0.003, 0.08),
+        (r * 1.00,  hh - 0.003, 0.34),
+        (r * 0.96,  hh, 0.40),
+        (r * 0.78,  hh, 0.46),
+        (r * 0.74,  hh - 0.003, 0.50),
+        (r * 0.67, -hh + 0.011, 0.54),  # clear inner glass wall
+        (r * 0.64, -hh + 0.010, 0.58),  # matte ash bed rim (v >= 0.56)
+        (r * 0.42, -hh + 0.009, 0.72),
     ]
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
-    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.05, cap_v_top=0.76, radial_fn=notch_fn)
+    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=True, cap_v_bot=0.05, cap_v_top=0.76)
 
-    # Dip 4 cigar rest notches into top rim vertices
+    # Dip 4 smooth semicircular cigar notches into the top glass rim
     for v in bm.verts:
         ty = v.co.z
         tx, tz = v.co.x, -v.co.y
         rad = math.hypot(tx, tz)
-        if ty > hh - 0.003 and rad > r * 0.72:
+        if ty > hh - 0.004 and rad > r * 0.72:
             ang = math.atan2(tz, tx)
-            # 4 notches at 0, 90, 180, 270 deg
             nearest = round(ang / (math.pi * 0.5)) * (math.pi * 0.5)
             da = abs(ang - nearest)
-            if da < 0.16:
-                dip = math.cos((da / 0.16) * (math.pi * 0.5)) * 0.0065
+            if da < 0.17:
+                dip = math.cos((da / 0.17) * (math.pi * 0.5)) * 0.0072
                 v.co.z -= dip
 
-    # Add 2 sculpted cigarette butts resting in the ash bed & rim notch (like V1!)
-    b_seg = 6 if detail == "rough" else 10
+    # 2 cigarette butts resting inside the ash basin (V1/V3)
     for bx, by, bz, yaw, pitch in (
         (-0.014, -hh + 0.013, 0.008, 0.55, 0.10),
         (0.018, -hh + 0.016, -0.006, -2.35, 0.24),
     ):
-        add_box(bm, uv_layer, (bx, by, bz), (0.044, 0.007, 0.007), (0.02, 0.84, 0.98, 0.98), rot_y=yaw, rot_x=pitch)
+        add_box(bm, uv_layer, (bx, by, bz), (0.042, 0.007, 0.007), (0.02, 0.84, 0.98, 0.98), rot_y=yaw, rot_x=pitch)
 
     return finalize_mesh(bm, "table.thing.ashtray", "ashtray", "table.thing.ashtray", mat, smooth=True)
 
 
 # =============================================================================
-# 9. table.thing.lighter (lighter — brass Zippo lying flat on felt)
+# 9. table.thing.lighter (lighter — upright brass Zippo with OPEN lid, V1/V2/T)
 # =============================================================================
 def build_lighter(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    w, h, d = 0.038, 0.013, 0.057
-    hh = h * 0.5
+    # kinds.ts size[1] = 0.013 -> engine places center at feltY + 0.0065.
+    # Anchor bottom of upright lighter strictly at y_base = -0.0065 so it stands flush on felt!
+    y_base = -0.0065
+    w = 0.036
+    d = 0.013
+    body_h = 0.038
+    lid_h = 0.018
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Main lower brass case (70% of length along +Z)
-    body_d = d * 0.66
-    add_box(bm, uv_layer, (0.0, 0.0, d * 0.17), (w, h, body_d), (0.04, 0.04, 0.72, 0.62))
-    # Brushed steel chimney / windguard poking out top end (-Z)
-    add_box(bm, uv_layer, (0.0, 0.0, -d * 0.24), (w * 0.56, h * 0.72, d * 0.26), (0.80, 0.10, 0.98, 0.90))
-    # Flip-top brass lid hinged open slightly at the side/back corner
-    add_box(bm, uv_layer, (-w * 0.24, hh * 0.25, -d * 0.30), (w * 0.54, h * 0.92, d * 0.36), (0.04, 0.66, 0.72, 0.96), rot_y=0.52)
+    # Upright lower brass case
+    add_box(bm, uv_layer, (0.0, y_base + body_h * 0.5, 0.0), (w, body_h, d), (0.04, 0.04, 0.70, 0.96))
+
+    # Brushed steel windguard chimney sticking up out of the open body
+    chim_h = 0.016
+    add_box(bm, uv_layer, (-0.003, y_base + body_h + chim_h * 0.5 - 0.001, 0.0), (0.017, chim_h, 0.0095), (0.76, 0.08, 0.98, 0.92))
+    # Flint striker wheel on +X side of chimney
+    add_box(bm, uv_layer, (0.0095, y_base + body_h + 0.0065, 0.0), (0.007, 0.007, 0.0045), (0.76, 0.08, 0.98, 0.92))
+    # Hinge barrel at (-w/2, y_base + body_h, 0)
+    hinge_x, hinge_y = -w * 0.5, y_base + body_h
+    add_box(bm, uv_layer, (hinge_x - 0.001, hinge_y, 0.0), (0.0035, 0.0045, d * 0.72), (0.04, 0.04, 0.70, 0.96))
+
+    # Open brass flip-top lid: built closed on top of body then rotated +118 deg open around Three.js Z (Blender -Y)
+    lid_verts = add_box(bm, uv_layer, (0.0, y_base + body_h + lid_h * 0.5, 0.0), (w, lid_h, d), (0.04, 0.04, 0.70, 0.96))
+    hinge_b = r2b(hinge_x, hinge_y, 0.0)
+    # In Blender Z-up, rotating around -Y by +118 deg swings +X/+Z toward -X/+Z (opening the lid cleanly back)
+    bmesh.ops.rotate(bm, verts=lid_verts, cent=hinge_b, matrix=Matrix.Rotation(-math.radians(118.0), 3, "Y"))
 
     if detail == "film":
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0012, segments=2, affect="EDGES", clamp_overlap=True)
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0009, segments=2, affect="EDGES", clamp_overlap=True)
 
-    # Clamp underside strictly to -hh so lighter sits flush on felt
+    # Clamp underside strictly to y_base so lighter stands flush on felt
     for v in bm.verts:
-        if v.co.z < -hh:
-            v.co.z = -hh
+        if v.co.z < y_base:
+            v.co.z = y_base
 
     return finalize_mesh(bm, "table.thing.lighter", "lighter", "table.thing.lighter", mat, smooth=False)
 
@@ -738,21 +793,24 @@ def build_car_keys(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
             for loop in f.loops:
                 loop[uv_layer].uv = (0.20, 0.50)
 
-    # 3 fanned keys radiating right from the keyring
+    # 3 fanned silver keys radiating right from the keyring:
+    # 2 main keys have black molded plastic heads (bows) + silver notched blades, 1 smaller silver key (V1/V3)
+    silver_uv = (0.05, 0.10, 0.45, 0.90)
+    plastic_head_uv = (0.54, 0.10, 0.70, 0.90)
     key_specs = [
-        (0.010, -0.012, -0.45, (0.05, 0.1, 0.40, 0.9), 0.0022),  # steel car key
-        (0.014,  0.004,  0.05, (0.48, 0.1, 0.70, 0.9), 0.0038),  # brass house key (slightly stacked)
-        (0.008,  0.018,  0.55, (0.05, 0.1, 0.40, 0.9), 0.0020),  # second steel key
+        (0.010, -0.012, -0.45, plastic_head_uv, silver_uv, 0.0024),  # black plastic head + silver blade
+        (0.014,  0.004,  0.05, plastic_head_uv, silver_uv, 0.0040),  # black plastic head + silver blade
+        (0.008,  0.018,  0.55, silver_uv,       silver_uv, 0.0020),  # smaller all-silver key
     ]
-    for kx, kz, yaw, uvr, y_off in key_specs:
+    for kx, kz, yaw, bow_uv, blade_uv, y_off in key_specs:
         ky = -hh + y_off
         # Key bow (head)
-        add_box(bm, uv_layer, (kx - 0.012 * math.cos(yaw), ky, kz + 0.012 * math.sin(yaw)), (0.018, 0.0032, 0.017), uvr, rot_y=yaw)
-        # Key blade (notched shaft)
-        add_box(bm, uv_layer, (kx + 0.014 * math.cos(yaw), ky, kz - 0.014 * math.sin(yaw)), (0.036, 0.0022, 0.0065), uvr, rot_y=yaw)
+        add_box(bm, uv_layer, (kx - 0.012 * math.cos(yaw), ky, kz + 0.012 * math.sin(yaw)), (0.019, 0.0042, 0.018), bow_uv, rot_y=yaw)
+        # Silver key blade (notched shaft)
+        add_box(bm, uv_layer, (kx + 0.014 * math.cos(yaw), ky, kz - 0.014 * math.sin(yaw)), (0.036, 0.0022, 0.0065), blade_uv, rot_y=yaw)
 
-    # Dark worn leather/plastic key fob lying off the back-left of the ring
-    add_box(bm, uv_layer, (-0.030, -hh + 0.0032, -0.012), (0.024, 0.0062, 0.015), (0.76, 0.10, 0.96, 0.90), rot_y=-0.65)
+    # Molded black plastic car key fob lying off the back-left of the ring (V1/V3)
+    add_box(bm, uv_layer, (-0.030, -hh + 0.0038, -0.012), (0.030, 0.0074, 0.018), (0.76, 0.08, 0.98, 0.92), rot_y=-0.65)
 
     return finalize_mesh(bm, "table.thing.car-keys", "keys", "table.thing.car-keys", mat, smooth=True)
 
@@ -1076,15 +1134,15 @@ def main() -> None:
         m_cards = make_pbr_material("prop.cards.mat", ptex.generate_cards_textures(hs), tmpdir, 0.0, 0.30, 0.6)
         m_stack = make_pbr_material("prop.stack.mat", ptex.generate_banded_stack_textures(hs), tmpdir, 0.0, 0.25, 0.9)
         m_roll = make_pbr_material("prop.roll.mat", ptex.generate_roll_textures(ts), tmpdir, 0.0, 0.28, 0.9)
-        m_glass = make_pbr_material("prop.glass.mat", ptex.generate_whiskey_glass_textures(ts), tmpdir, 0.0, 0.92, 0.4)
-        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.72, 0.3)
-        m_wbottle = make_pbr_material("prop.wbottle.mat", ptex.generate_whiskey_bottle_textures(hs), tmpdir, 0.0, 0.90, 0.6)
+        m_glass = make_pbr_material("prop.glass.mat", ptex.generate_whiskey_glass_textures(ts), tmpdir, 0.0, 0.92, 0.4, ior=1.52, coat=0.45)
+        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.85, 0.3, ior=1.36, coat=0.65)
+        m_wbottle = make_pbr_material("prop.wbottle.mat", ptex.generate_whiskey_bottle_textures(hs), tmpdir, 0.0, 0.92, 0.6, ior=1.52, coat=0.40)
         m_bbottle = make_pbr_material("prop.bbottle.mat", ptex.generate_beer_bottle_textures(ts), tmpdir, 0.0, 0.65, 0.5)
         m_bcase = make_pbr_material("prop.bcase.mat", ptex.generate_beer_case_textures(ts), tmpdir, 0.0, 0.35, 0.8)
-        m_ashtray = make_pbr_material("prop.ashtray.mat", ptex.generate_ashtray_textures(hs), tmpdir, 0.0, 0.55, 0.9)
-        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 0.30, 0.75, 0.8)
+        m_ashtray = make_pbr_material("prop.ashtray.mat", ptex.generate_ashtray_textures(hs), tmpdir, 0.0, 0.90, 0.7, ior=1.52, coat=0.45)
+        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 1.0, 0.75, 0.8)
         m_dice = make_pbr_material("prop.dice.mat", ptex.generate_dice_textures(hs), tmpdir, 0.0, 0.42, 1.0)
-        m_keys = make_pbr_material("prop.keys.mat", ptex.generate_car_keys_textures(ts), tmpdir, 0.28, 0.70, 0.7)
+        m_keys = make_pbr_material("prop.keys.mat", ptex.generate_car_keys_textures(ts), tmpdir, 1.0, 0.70, 0.7)
         m_pbowl = make_pbr_material("prop.pbowl.mat", ptex.generate_peanut_bowl_textures(ts), tmpdir, 0.0, 0.45, 0.9)
         m_peanut = make_pbr_material("prop.peanut.mat", ptex.generate_peanut_textures(ts), tmpdir, 0.0, 0.25, 0.9)
         m_cigar = make_pbr_material("prop.cigar.mat", ptex.generate_cigar_textures(ts), tmpdir, 0.0, 0.28, 0.8)

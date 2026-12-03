@@ -54,9 +54,17 @@ def main() -> None:
         (WORK / "ref_T.png", "REF: T (approved copy)"),
         (WORK / "film_top_rest.png", "PASS 1 FILM | table.top | rest (L3)"),
         (WORK / "rough_v1_rest.png", "PASS 1 ROUGH | room.v1 | rest (L3)"),
+        # Row 3: V2 ref, table.side close, table.player seat view (kit/07 line 108)
+        (WORK / "ref_V2.png", "REF: V2 (approved copy)"),
+        (WORK / "film_side_rest.png", "PASS 1 FILM | table.side | close (L3)"),
+        (WORK / "film_player_rest.png", "PASS 1 FILM | table.player | seat (L3)"),
+        # Row 4: V3 ref, table.crate close, rough table.player
+        (WORK / "ref_V3.png", "REF: V3 (approved copy)"),
+        (WORK / "film_crate_rest.png", "PASS 1 FILM | table.crate | close (L3)"),
+        (WORK / "rough_player_rest.png", "PASS 1 ROUGH | table.player | seat (L3)"),
     ]
 
-    cols, rows = 3, 2
+    cols, rows = 3, 4
     canvas_w = PAD + cols * (CELL_W + PAD)
     canvas_h = HEADER_H + PAD + rows * (CELL_H + LABEL_H + PAD)
 

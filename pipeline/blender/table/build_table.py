@@ -44,14 +44,12 @@ def clear_scene() -> None:
 def save_and_pack_image(name: str, arr: np.ndarray, colorspace: str, tmpdir: Path) -> bpy.types.Image:
     """Create a Blender Image from a float32 numpy array [0..1], save as PNG, and pack.
 
-    Note: Blender stores img.pixels in linear space and applies the sRGB OETF when saving
-    PNGs for images whose colorspace is 'sRGB'. Convert sRGB-authored arrays to linear
-    so the saved PNG matches the exact authored sRGB values.
+    With float_buffer=False, Blender writes img.pixels directly to the 8-bit byte buffer
+    without applying an sRGB OETF on save. Pass authored screen-space sRGB [0..1] values
+    directly for colorspace='sRGB' so packed baseColor textures match authored sRGB bytes
+    without double-linearization.
     """
-    data = arr.astype(np.float32, copy=False)
-    if colorspace == "sRGB":
-        c = np.clip(data, 0.0, 1.0)
-        data = np.where(c <= 0.04045, c / 12.92, np.power((c + 0.055) / 1.055, 2.4)).astype(np.float32)
+    data = np.clip(arr.astype(np.float32, copy=False), 0.0, 1.0)
 
     if data.ndim == 2:
         h, w = data.shape

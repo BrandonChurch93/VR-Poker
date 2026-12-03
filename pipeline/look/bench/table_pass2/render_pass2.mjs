@@ -14,10 +14,18 @@ import { root, at } from "../../../../tools/lib/paths.mjs";
 const OUT_WORK = at("out", "work", "table_pass2");
 mkdirSync(OUT_WORK, { recursive: true });
 
-// Read-only copies of approved V1 and T into out/work/table_pass2/
+// Read-only copies of approved V1, V2, V3, and T into out/work/table_pass2/
 copyFileSync(
   at("references", "approved", "VR Poker - R4 V1 - 2720x1530.png"),
   resolve(OUT_WORK, "ref_V1.png"),
+);
+copyFileSync(
+  at("references", "approved", "VR Poker - R4 V2 - 2720x1530.png"),
+  resolve(OUT_WORK, "ref_V2.png"),
+);
+copyFileSync(
+  at("references", "approved", "VR Poker - R4 V3 - 2720x1530.png"),
+  resolve(OUT_WORK, "ref_V3.png"),
 );
 copyFileSync(
   at("references", "approved", "VR Poker - R4 T - 2720x1530.png"),
@@ -150,18 +158,18 @@ async function captureTier(tier, tableGlbRel, propsGlbRel, shots) {
 
         const cap = Math.max(1, si.instanceMatrix.count);
         const mat = tmpl.material.clone();
-        const isGlass = kind === "glass" || kind === "whiskey_bottle";
-        if (isGlass) {
-          mat.transparent = true;
-          mat.depthWrite = false;
+        const isGlass = kind === "glass" || kind === "whiskey_bottle" || kind === "ashtray";
+        // Preserve KHR_materials_transmission (transparent=false so Three.js runs the physical transmission pass!)
+        if (isGlass && mat.transmission > 0) {
+          mat.transparent = false;
+          mat.depthWrite = true;
+          mat.thickness = kind === "whiskey_bottle" ? 0.012 : kind === "ashtray" ? 0.018 : 0.014;
         }
         const inst = new si.constructor(tmpl.geometry, mat, cap);
         inst.name = `pass2 ${kind}`;
         inst.frustumCulled = false;
-        inst.castShadow = !isGlass;
+        inst.castShadow = kind !== "glass" && kind !== "whiskey_bottle";
         inst.receiveShadow = true;
-        if (kind === "liquid") inst.renderOrder = 1;
-        if (isGlass) inst.renderOrder = 2;
 
         si.visible = false;
         if (si.parent) si.parent.add(inst);
@@ -177,11 +185,29 @@ async function captureTier(tier, tableGlbRel, propsGlbRel, shots) {
 
       // Sync Pass 2 InstancedMesh transforms from the live solver's stand-in matrices on every render
       const syncAll = () => {
-        for (const { si, inst } of pairs) {
+        for (const { si, inst, kind } of pairs) {
           si.visible = false;
           inst.count = si.count;
           const n = Math.min(si.count * 16, inst.instanceMatrix.array.length);
           for (let i = 0; i < n; i++) inst.instanceMatrix.array[i] = si.instanceMatrix.array[i];
+          // Bench preview offset only: roll lies on its side (halfHeight=0.027 vs current kinds.ts 0.033)
+          if (kind === "roll") {
+            for (let k = 0; k < si.count; k++) inst.instanceMatrix.array[k * 16 + 13] -= 0.006;
+          }
+          // Bench preview only: show whiskey bottle liquid in lower third (~0.088m vs current glass.ts fill=0.70)
+          if (kind === "liquid") {
+            const arr = inst.instanceMatrix.array;
+            for (let k = 0; k < si.count; k++) {
+              const tall = arr[k * 16 + 5];
+              if (tall > 0.12) {
+                const newTall = 0.086;
+                const oldY = arr[k * 16 + 13];
+                const botY = oldY - tall * 0.5 + 0.008;
+                arr[k * 16 + 5] = newTall;
+                arr[k * 16 + 13] = botY + newTall * 0.5;
+              }
+            }
+          }
           inst.instanceMatrix.needsUpdate = true;
         }
       };
@@ -263,6 +289,9 @@ async function captureTier(tier, tableGlbRel, propsGlbRel, shots) {
   }
 }
 
+const SIDE_CAMERA = { from: [0.10, 1.12, 0.65], aim: [0.68, 0.78, 0.80], fov: 48 };
+const CRATE_CAMERA = { from: [-0.10, 1.08, 0.65], aim: [-0.70, 0.56, 0.81], fov: 48 };
+
 const filmReport = await captureTier(
   "film",
   "public/models/table/table.film.glb",
@@ -271,7 +300,10 @@ const filmReport = await captureTier(
     { file: "film_v1_rest.png", view: "room.v1", swing: 0 },
     { file: "film_v1_knock.png", view: "room.v1", swing: KNOCK_PEAK_RAD },
     { file: "film_top_rest.png", view: "table.top", swing: 0 },
-    // 4 close-up prop contact strips under live L3 light (unobstructed tabletop contact views)
+    { file: "film_player_rest.png", view: "table.player", swing: 0 },
+    { file: "film_side_rest.png", view: "table.side", swing: 0, camera: SIDE_CAMERA },
+    { file: "film_crate_rest.png", view: "table.crate", swing: 0, camera: CRATE_CAMERA },
+    // 4 full-size close-up prop contact strips under live L3 light (unobstructed tabletop contact views)
     {
       file: "close_glasses.png",
       swing: 0,
@@ -305,6 +337,7 @@ const roughReport = await captureTier(
   "public/models/table/table_props.rough.glb",
   [
     { file: "rough_v1_rest.png", view: "room.v1", swing: 0 },
+    { file: "rough_player_rest.png", view: "table.player", swing: 0 },
   ],
 );
 

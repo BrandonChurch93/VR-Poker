@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/repo/public/models/table/table_props.rough.glb",
-  "sizeBytes": 1214428,
-  "sizeMb": 1.158,
+  "sizeBytes": 1204588,
+  "sizeMb": 1.149,
   "propMeshCount": 20,
-  "uniqueTriangles": 3684,
+  "uniqueTriangles": 4388,
   "liveInstancedDrawsF33": 17,
-  "liveInstancedTrisF33": 10148,
+  "liveInstancedTrisF33": 11400,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -19,17 +19,17 @@
       "boundsYUp": {
         "min": [
           -0.03175,
-          -0.0003,
+          -0.00017,
           -0.0445
         ],
         "max": [
           0.03175,
-          0.0003,
+          0.00017,
           0.0445
         ],
         "size": [
           0.0635,
-          0.0006,
+          0.00035,
           0.089
         ]
       }
@@ -65,26 +65,26 @@
       "name": "table.thing.roll",
       "kind": "roll",
       "partId": "table.thing.roll",
-      "triangles": 192,
-      "vertices": 122,
+      "triangles": 280,
+      "vertices": 170,
       "drawCalls": 1,
       "liveCountF33": 4,
-      "liveInstancedTris": 768,
+      "liveInstancedTris": 1120,
       "boundsYUp": {
         "min": [
-          -0.027,
           -0.033,
-          -0.027
+          -0.027,
+          -0.02632
         ],
         "max": [
-          0.027,
           0.033,
-          0.027
+          0.027,
+          0.02632
         ],
         "size": [
-          0.054,
           0.066,
-          0.054
+          0.054,
+          0.05265
         ]
       }
     },
@@ -92,26 +92,26 @@
       "name": "table.thing.whiskey-glass",
       "kind": "glass",
       "partId": "table.thing.whiskey-glass",
-      "triangles": 256,
-      "vertices": 130,
+      "triangles": 324,
+      "vertices": 164,
       "drawCalls": 1,
       "liveCountF33": 4,
-      "liveInstancedTris": 1024,
+      "liveInstancedTris": 1296,
       "boundsYUp": {
         "min": [
           -0.039,
           -0.0425,
-          -0.039
+          -0.03841
         ],
         "max": [
           0.039,
           0.0425,
-          0.039
+          0.03841
         ],
         "size": [
           0.078,
           0.085,
-          0.078
+          0.07682
         ]
       }
     },
@@ -119,26 +119,26 @@
       "name": "table.thing.liquid",
       "kind": "liquid",
       "partId": "table.thing.liquid",
-      "triangles": 120,
-      "vertices": 66,
+      "triangles": 140,
+      "vertices": 72,
       "drawCalls": 1,
       "liveCountF33": 5,
-      "liveInstancedTris": 600,
+      "liveInstancedTris": 700,
       "boundsYUp": {
         "min": [
           -1.0,
-          -0.36,
-          -1.0
+          -0.34,
+          -0.97493
         ],
         "max": [
           1.0,
-          0.51344,
-          1.0
+          0.5,
+          0.97493
         ],
         "size": [
           2.0,
-          0.87344,
-          2.0
+          0.84,
+          1.94986
         ]
       }
     },
@@ -146,26 +146,26 @@
       "name": "table.thing.whiskey-bottle",
       "kind": "whiskey_bottle",
       "partId": "table.thing.whiskey-bottle",
-      "triangles": 384,
-      "vertices": 194,
+      "triangles": 768,
+      "vertices": 386,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 384,
+      "liveInstancedTris": 768,
       "boundsYUp": {
         "min": [
-          -0.046,
+          -0.04508,
           -0.14,
-          -0.046
+          -0.04508
         ],
         "max": [
-          0.046,
+          0.04508,
           0.14,
-          0.046
+          0.04508
         ],
         "size": [
-          0.092,
+          0.09016,
           0.28,
-          0.092
+          0.09016
         ]
       }
     },
@@ -227,26 +227,26 @@
       "name": "table.thing.ashtray",
       "kind": "ashtray",
       "partId": "table.thing.ashtray",
-      "triangles": 408,
-      "vertices": 210,
+      "triangles": 528,
+      "vertices": 270,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 408,
+      "liveInstancedTris": 528,
       "boundsYUp": {
         "min": [
-          -0.07052,
+          -0.069,
           -0.015,
-          -0.07052
+          -0.069
         ],
         "max": [
-          0.07052,
+          0.069,
           0.015,
-          0.07052
+          0.069
         ],
         "size": [
-          0.14104,
+          0.138,
           0.03,
-          0.14104
+          0.138
         ]
       }
     },
@@ -254,26 +254,26 @@
       "name": "table.thing.lighter",
       "kind": "lighter",
       "partId": "table.thing.lighter",
-      "triangles": 36,
-      "vertices": 24,
+      "triangles": 60,
+      "vertices": 40,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 36,
+      "liveInstancedTris": 60,
       "boundsYUp": {
         "min": [
-          -0.02312,
+          -0.05079,
           -0.0065,
-          -0.0311
+          -0.0065
         ],
         "max": [
-          0.019,
-          0.0076,
-          0.0285
+          0.018,
+          0.06329,
+          0.0065
         ],
         "size": [
-          0.04212,
-          0.01411,
-          0.0596
+          0.06879,
+          0.06979,
+          0.013
         ]
       }
     },
@@ -315,19 +315,19 @@
       "liveInstancedTris": 228,
       "boundsYUp": {
         "min": [
-          -0.04409,
-          -0.0039,
-          -0.02879
+          -0.04739,
+          -0.0041,
+          -0.02946
         ],
         "max": [
           0.04612,
-          0.0023,
-          0.03622
+          0.0035,
+          0.03691
         ],
         "size": [
-          0.09021,
-          0.0062,
-          0.06501
+          0.09351,
+          0.0076,
+          0.06637
         ]
       }
     },

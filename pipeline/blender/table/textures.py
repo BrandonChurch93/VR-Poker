@@ -76,11 +76,6 @@ def _height_to_normal(height: np.ndarray, strength: float, tile_x: bool = True, 
     return np.clip(rgb, 0.0, 1.0)
 
 
-def _srgb_to_linear(rgb: np.ndarray) -> np.ndarray:
-    c = np.clip(rgb, 0.0, 1.0)
-    return np.where(c <= 0.04045, c / 12.92, np.power((c + 0.055) / 1.055, 2.4))
-
-
 def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
     """Generate felt albedo (sRGB 0..1), normal (0..1), and roughness (0..1).
 

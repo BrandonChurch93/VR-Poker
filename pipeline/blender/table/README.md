@@ -15,7 +15,7 @@ Deterministic Blender 5.x pipelines for:
 
 ### Pass 2
 - `props.layout.json` — Exact stand-in local origins/bounding sizes mirrored from `src/scenes/table/kinds.ts` and live f33 instance counts.
-- `prop_textures.py` — Pure `numpy` deterministic procedural PBR texture generator (explicit sRGB-to-linear conversion; JPEG RGB + PNG RGBA for translucent glass/bottle) for all 20 loose-prop meshes.
+- `prop_textures.py` — Pure `numpy` deterministic procedural PBR texture generator (direct screen-space sRGB write without double-linearization; `KHR_materials_transmission` + `KHR_materials_ior` for clear glass/bottle/ashtray) for all 20 loose-prop meshes.
 - `build_props.py` — Blender 5.x script exporting `table_props.film.glb` or `table_props.rough.glb` (1 material per mesh to preserve 17 single-draw `InstancedMesh` draws in f33).
 - `make_props.sh` — Rebuilds both `public/models/table/table_props.rough.glb` and `public/models/table/table_props.film.glb` plus `.stats.json`.
 

@@ -13,10 +13,18 @@ import { root, at } from "../../../../tools/lib/paths.mjs";
 const OUT_WORK = at("out", "work", "table_pass1");
 mkdirSync(OUT_WORK, { recursive: true });
 
-// Read-only copies of approved V1 and T into out/work/table_pass1/
+// Read-only copies of approved V1, V2, V3, and T into out/work/table_pass1/
 copyFileSync(
   at("references", "approved", "VR Poker - R4 V1 - 2720x1530.png"),
   resolve(OUT_WORK, "ref_V1.png"),
+);
+copyFileSync(
+  at("references", "approved", "VR Poker - R4 V2 - 2720x1530.png"),
+  resolve(OUT_WORK, "ref_V2.png"),
+);
+copyFileSync(
+  at("references", "approved", "VR Poker - R4 V3 - 2720x1530.png"),
+  resolve(OUT_WORK, "ref_V3.png"),
 );
 copyFileSync(
   at("references", "approved", "VR Poker - R4 T - 2720x1530.png"),
@@ -119,14 +127,24 @@ async function captureTier(tier, glbRelPath, shots) {
         await window.vrPoker.loadTake(obj);
       }, takeObj);
 
-      const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), {
-        view: shot.view,
+      const dataUrl = await page.evaluate(({ view, frame, camera }) => {
+        if (camera) {
+          window.vrPoker.setCamera(camera.from, camera.aim, camera.fov);
+          const out = window.vrPoker.still("eyes", frame);
+          window.vrPoker.setCamera(null);
+          return out;
+        }
+        window.vrPoker.setCamera(null);
+        return window.vrPoker.still(view, frame);
+      }, {
+        view: shot.view ?? "room.v1",
         frame: FRAME,
+        camera: shot.camera ?? null,
       });
       const outPath = resolve(OUT_WORK, shot.file);
       writeFileSync(outPath, pngOf(dataUrl));
       results.push({ ...shot, outPath });
-      console.log(`[${tier}] wrote ${shot.file} (${shot.view}, swing=${shot.swing})`);
+      console.log(`[${tier}] wrote ${shot.file} (${shot.view ?? "custom"}, swing=${shot.swing})`);
     }
 
     console.log(`[${tier}] done in ${seconds(t0).toFixed(1)}s | hidden=${hidden.length} | loadedMeshes=${loaded.length}`);
@@ -136,14 +154,21 @@ async function captureTier(tier, glbRelPath, shots) {
   }
 }
 
+const SIDE_CAMERA = { from: [0.10, 1.12, 0.65], aim: [0.68, 0.78, 0.80], fov: 48 };
+const CRATE_CAMERA = { from: [-0.10, 1.08, 0.65], aim: [-0.70, 0.56, 0.81], fov: 48 };
+
 const filmReport = await captureTier("film", "public/models/table/table.film.glb", [
   { file: "film_v1_rest.png", view: "room.v1", swing: 0 },
   { file: "film_v1_knock.png", view: "room.v1", swing: KNOCK_PEAK_RAD },
   { file: "film_top_rest.png", view: "table.top", swing: 0 },
+  { file: "film_player_rest.png", view: "table.player", swing: 0 },
+  { file: "film_side_rest.png", view: "table.side", swing: 0, camera: SIDE_CAMERA },
+  { file: "film_crate_rest.png", view: "table.crate", swing: 0, camera: CRATE_CAMERA },
 ]);
 
 const roughReport = await captureTier("rough", "public/models/table/table.rough.glb", [
   { file: "rough_v1_rest.png", view: "room.v1", swing: 0 },
+  { file: "rough_player_rest.png", view: "table.player", swing: 0 },
 ]);
 
 writeFileSync(

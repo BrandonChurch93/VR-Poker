@@ -56,16 +56,24 @@ def main() -> None:
         (WORK / "ref_T.png", "REF: T (approved copy)"),
         (WORK / "film_top_rest.png", "PASS 2 FILM | table.top | rest (L3)"),
         (WORK / "rough_v1_rest.png", "PASS 2 ROUGH | room.v1 | rest (L3)"),
+        # Row 3: V2 ref, table.side close, table.player seat view (kit/07 line 108)
+        (WORK / "ref_V2.png", "REF: V2 (approved copy)"),
+        (WORK / "film_side_rest.png", "PASS 2 FILM | table.side | close (L3)"),
+        (WORK / "film_player_rest.png", "PASS 2 FILM | table.player | seat (L3)"),
+        # Row 4: V3 ref, table.crate close, rough table.player
+        (WORK / "ref_V3.png", "REF: V3 (approved copy)"),
+        (WORK / "film_crate_rest.png", "PASS 2 FILM | table.crate | close (L3)"),
+        (WORK / "rough_player_rest.png", "PASS 2 ROUGH | table.player | seat (L3)"),
     ]
 
     close_panels = [
-        (WORK / "close_glasses.png", "CLOSE-UP | Glass, Liquid, Bottle & Lighter"),
-        (WORK / "close_money.png", "CLOSE-UP | Banded Stacks & Bill Roll"),
-        (WORK / "close_desk.png", "CLOSE-UP | Ashtray, Keys & Ivory Dice"),
-        (WORK / "close_cards.png", "CLOSE-UP | Player Cards & Felt Contact"),
+        (WORK / "close_glasses.png", "CLOSE-UP | Glass, Liquid, Bottle & Lighter", "close_glasses.jpg"),
+        (WORK / "close_money.png", "CLOSE-UP | Banded Stacks & Bill Roll", "close_money.jpg"),
+        (WORK / "close_desk.png", "CLOSE-UP | Ashtray, Keys & Ivory Dice", "close_desk.jpg"),
+        (WORK / "close_cards.png", "CLOSE-UP | Player Cards & Felt Contact", "close_cards.jpg"),
     ]
 
-    cols, rows = 3, 2
+    cols, rows = 3, 4
     canvas_w = PAD + cols * (CELL_W + PAD)
     row3_y = HEADER_H + PAD + rows * (CELL_H + LABEL_H + PAD)
     canvas_h = row3_y + (CLOSE_H + LABEL_H + PAD)
@@ -105,19 +113,24 @@ def main() -> None:
         canvas.paste(im, (x, y + LABEL_H))
         draw.rectangle([x, y + LABEL_H, x + CELL_W - 1, y + LABEL_H + CELL_H - 1], outline=(70, 74, 82), width=1)
 
-    # Row 3: 4 close-up prop contact strips evenly spanning canvas_w
+    # Bottom strip: 4 close-up prop contact strips + export full-size 1280x720 close-ups beside sheet
+    OUT_JPG.parent.mkdir(parents=True, exist_ok=True)
     gap = (canvas_w - 2 * PAD - 4 * CLOSE_W) // 3
-    for idx, (img_path, label) in enumerate(close_panels):
+    for idx, (img_path, label, out_name) in enumerate(close_panels):
         x = PAD + idx * (CLOSE_W + gap)
         y = row3_y
         draw.rectangle([x, y, x + CLOSE_W, y + LABEL_H - 2], fill=(38, 46, 36))
         draw.text((x + 8, y + 8), label, fill=(242, 238, 228), font=f_clbl)
 
-        im = fit_cover(Image.open(img_path), CLOSE_W, CLOSE_H)
+        full_im = Image.open(img_path).convert("RGB")
+        full_out = OUT_JPG.parent / out_name
+        full_im.save(full_out, format="JPEG", quality=94, optimize=True)
+        print(f"Wrote full-size close-up {full_out} ({full_im.size[0]}x{full_im.size[1]}, {full_out.stat().st_size / 1024:.1f} KB)")
+
+        im = fit_cover(full_im, CLOSE_W, CLOSE_H)
         canvas.paste(im, (x, y + LABEL_H))
         draw.rectangle([x, y + LABEL_H, x + CLOSE_W - 1, y + LABEL_H + CLOSE_H - 1], outline=(70, 74, 82), width=1)
 
-    OUT_JPG.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(OUT_JPG, format="JPEG", quality=92, optimize=True)
     print(f"Wrote {OUT_JPG} ({OUT_JPG.stat().st_size / 1024:.1f} KB)")
 
