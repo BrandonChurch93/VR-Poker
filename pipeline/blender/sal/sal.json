@@ -235,7 +235,7 @@
           ]
         ],
         "width": 0.0055,
-        "depth": 0.002,
+        "depth": 0.0005,
         "frontUntilY": 0.0
       },
       {
@@ -510,9 +510,9 @@
           0.012
         ],
         "move": [
-          0.0032,
           0.0015,
-          -0.0052
+          0.0005,
+          0.0
         ]
       },
       {
@@ -1652,7 +1652,9 @@
     "note": "corrections one template needs and the other does not; counted in that candidate's hours",
     "ict_facekit": {
       "eyeBlinkLeft": 1.12,
-      "eyeBlinkRight": 1.12
+      "eyeBlinkRight": 1.12,
+      "eyeWideLeft": 2.45,
+      "eyeWideRight": 2.45
     }
   },
   "restMix": {

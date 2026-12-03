@@ -1,0 +1,525 @@
+{
+  "ipd_px": 188.17,
+  "pL_proj": [
+    253.32,
+    286.5
+  ],
+  "pR_proj": [
+    441.48,
+    286.5
+  ],
+  "spans_px": {
+    "head_width_temples": 441.58,
+    "head_width_cheeks": 440.96,
+    "head_width_jaw": 429.34,
+    "head_width_ears": 479.87,
+    "pupil_to_crown": 241.73,
+    "pupil_to_nose_base": 146.67,
+    "pupil_to_lip_line": 155.43,
+    "pupil_to_chin_bottom": 399.81,
+    "ear_top_from_pupil": -4.97,
+    "ear_bottom_from_pupil": 157.24,
+    "nose_width_wings": 152.21,
+    "eye_opening_width": 58.0,
+    "eye_opening_height": 22.0,
+    "mouth_width": 272.43
+  },
+  "spans_ipd": {
+    "head_width_temples": 2.3467,
+    "head_width_cheeks": 2.3434,
+    "head_width_jaw": 2.2817,
+    "head_width_ears": 2.5502,
+    "pupil_to_crown": 1.2847,
+    "pupil_to_nose_base": 0.7794,
+    "pupil_to_lip_line": 0.826,
+    "pupil_to_chin_bottom": 2.1247,
+    "ear_top_from_pupil": -0.0264,
+    "ear_bottom_from_pupil": 0.8356,
+    "nose_width_wings": 0.8089,
+    "eye_opening_width": 0.3082,
+    "eye_opening_height": 0.1169,
+    "mouth_width": 1.4478
+  },
+  "built_outline": [
+    [
+      347.3999947309494,
+      44.76534366607666
+    ],
+    [
+      288.49168717861176,
+      46.76534366607666
+    ],
+    [
+      247.10403680801392,
+      64.98085223521505
+    ],
+    [
+      217.92815625667572,
+      83.19636080435345
+    ],
+    [
+      195.41189074516296,
+      101.41186937349183
+    ],
+    [
+      180.5642545223236,
+      119.62737794263022
+    ],
+    [
+      164.78996574878693,
+      137.8428865117686
+    ],
+    [
+      148.45923483371735,
+      156.058395080907
+    ],
+    [
+      140.1613250374794,
+      174.27390365004538
+    ],
+    [
+      134.8926067352295,
+      192.48941221918378
+    ],
+    [
+      130.99844008684158,
+      210.70492078832217
+    ],
+    [
+      128.86382639408112,
+      228.92042935746056
+    ],
+    [
+      128.29540967941284,
+      247.13593792659896
+    ],
+    [
+      130.33649027347565,
+      265.3514464957373
+    ],
+    [
+      129.49517220258713,
+      283.56695506487574
+    ],
+    [
+      127.05287039279938,
+      301.7824636340141
+    ],
+    [
+      128.94143164157867,
+      319.99797220315253
+    ],
+    [
+      129.98966574668884,
+      338.2134807722909
+    ],
+    [
+      130.16583174467087,
+      356.42898934142926
+    ],
+    [
+      127.33568102121353,
+      374.6444979105677
+    ],
+    [
+      124.85394030809402,
+      392.86000647970604
+    ],
+    [
+      121.60979062318802,
+      411.07551504884447
+    ],
+    [
+      121.60979062318802,
+      429.29102361798283
+    ],
+    [
+      127.32855677604675,
+      447.50653218712125
+    ],
+    [
+      130.07803559303284,
+      465.7220407562596
+    ],
+    [
+      135.25121808052063,
+      483.937549325398
+    ],
+    [
+      133.73776972293854,
+      502.1530578945364
+    ],
+    [
+      133.2202449440956,
+      520.3685664636748
+    ],
+    [
+      135.02859324216843,
+      538.5840750328132
+    ],
+    [
+      138.15582394599915,
+      556.7995836019516
+    ],
+    [
+      158.4167703986168,
+      575.0150921710899
+    ],
+    [
+      168.57896894216537,
+      593.2306007402284
+    ],
+    [
+      188.6155068874359,
+      611.4461093093668
+    ],
+    [
+      201.48819386959076,
+      629.6616178785051
+    ],
+    [
+      190.54564535617828,
+      647.8771264476435
+    ],
+    [
+      203.63180935382843,
+      666.0926350167819
+    ],
+    [
+      253.13425660133362,
+      684.3081435859203
+    ],
+    [
+      347.3999947309494,
+      686.3081435859203
+    ],
+    [
+      442.97075271606445,
+      684.3081435859203
+    ],
+    [
+      492.60298013687134,
+      666.0926350167819
+    ],
+    [
+      504.8262655735016,
+      647.8771264476435
+    ],
+    [
+      494.49028968811035,
+      629.6616178785051
+    ],
+    [
+      507.55876302719116,
+      611.4461093093668
+    ],
+    [
+      526.2899160385132,
+      593.2306007402284
+    ],
+    [
+      536.7017030715942,
+      575.0150921710899
+    ],
+    [
+      556.2486290931702,
+      556.7995836019516
+    ],
+    [
+      560.294908285141,
+      538.5840750328132
+    ],
+    [
+      562.4333083629608,
+      520.3685664636748
+    ],
+    [
+      562.2298240661621,
+      502.1530578945364
+    ],
+    [
+      563.3338212966919,
+      483.937549325398
+    ],
+    [
+      563.8199806213379,
+      465.7220407562596
+    ],
+    [
+      568.8149631023407,
+      447.50653218712125
+    ],
+    [
+      570.9677159786224,
+      429.29102361798283
+    ],
+    [
+      570.4399168491364,
+      411.07551504884447
+    ],
+    [
+      569.9068605899811,
+      392.86000647970604
+    ],
+    [
+      567.5041437149048,
+      374.6444979105677
+    ],
+    [
+      565.0143504142761,
+      356.42898934142926
+    ],
+    [
+      565.0143504142761,
+      338.2134807722909
+    ],
+    [
+      565.8942103385925,
+      319.99797220315253
+    ],
+    [
+      567.2784209251404,
+      301.7824636340141
+    ],
+    [
+      564.1694128513336,
+      283.56695506487574
+    ],
+    [
+      560.0515365600586,
+      265.3514464957373
+    ],
+    [
+      568.1825220584869,
+      247.13593792659896
+    ],
+    [
+      569.8772370815277,
+      228.92042935746056
+    ],
+    [
+      564.2740964889526,
+      210.70492078832217
+    ],
+    [
+      562.9531383514404,
+      192.48941221918378
+    ],
+    [
+      555.7135283946991,
+      174.27390365004538
+    ],
+    [
+      545.5412745475769,
+      156.058395080907
+    ],
+    [
+      529.8415243625641,
+      137.8428865117686
+    ],
+    [
+      515.5431747436523,
+      119.62737794263022
+    ],
+    [
+      496.249383687973,
+      101.41186937349183
+    ],
+    [
+      473.55990409851074,
+      83.19636080435345
+    ],
+    [
+      448.3104109764099,
+      64.98085223521505
+    ],
+    [
+      403.9295554161072,
+      46.76534366607666
+    ],
+    [
+      347.3999947309494,
+      44.76534366607666
+    ]
+  ],
+  "markers": {
+    "crown_y": 44.76534366607666,
+    "chin_bottom_y": 686.3081435859203,
+    "y_temples": 234.94154638051987,
+    "x_tL": 128.29540967941284,
+    "x_tR": 569.8772370815277,
+    "y_cheeks": 376.8217158317566,
+    "x_cL": 126.54596418142319,
+    "x_cR": 567.5041437149048,
+    "y_jaw": 489.72370743751526,
+    "x_jL": 133.73776972293854,
+    "x_jR": 563.0774319171906,
+    "ear_top_y": 281.52912616729736,
+    "ear_bot_y": 443.7357920408249,
+    "w_ears": 479.8653617501259,
+    "nose_base_y": 433.16590785980225,
+    "nose_wings_w": 152.2134929895401,
+    "lip_line_y": 441.9298791885376,
+    "mouth_w": 272.43190705776215,
+    "mid_x": 347.3999947309494,
+    "pupil_y": 286.50012254714966
+  },
+  "m140_eye_wide": {
+    "width_px": 62.0,
+    "height_px": 34.0,
+    "height_over_width": 0.5483870967741935
+  },
+  "raw_files": {
+    "front": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_rest_front_700x740.png",
+    "blink": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_blink_front_700x740.png",
+    "three_quarter": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_3q_left_600x600.png",
+    "profile": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_profile_left_600x600.png",
+    "ember_lit": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_ember_lit_film_600x600.png",
+    "ember_lampout": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_ember_lampout_film_600x600.png",
+    "ember_lit_rough": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_ember_lit_rough_600x600.png",
+    "ember_lampout_rough": "/home/user/workspace/vr-poker/pipeline/look/bench/call232_head/raw/built_ember_lampout_rough_600x600.png"
+  },
+  "table": [
+    {
+      "key": "head_width_temples",
+      "label": "Head width at temples",
+      "f1_ipd": 2.3542,
+      "built_ipd": 2.3467,
+      "delta_ipd": -0.0075,
+      "pct": -0.32,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "head_width_cheeks",
+      "label": "Head width at cheeks",
+      "f1_ipd": 2.3595,
+      "built_ipd": 2.3434,
+      "delta_ipd": -0.0161,
+      "pct": -0.68,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "head_width_jaw",
+      "label": "Head width at jaw",
+      "f1_ipd": 2.2904,
+      "built_ipd": 2.2817,
+      "delta_ipd": -0.0087,
+      "pct": -0.38,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "head_width_ears",
+      "label": "Head width across ears",
+      "f1_ipd": 2.6252,
+      "built_ipd": 2.5502,
+      "delta_ipd": -0.075,
+      "pct": -2.86,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "pupil_to_crown",
+      "label": "Pupil line to crown",
+      "f1_ipd": 1.2887,
+      "built_ipd": 1.2847,
+      "delta_ipd": -0.004,
+      "pct": -0.31,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "pupil_to_chin_bottom",
+      "label": "Pupil line to chin bottom",
+      "f1_ipd": 2.1018,
+      "built_ipd": 2.1247,
+      "delta_ipd": 0.0229,
+      "pct": 1.09,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "ear_top_from_pupil",
+      "label": "Ear top row (from pupil)",
+      "f1_ipd": 0.008,
+      "built_ipd": -0.0264,
+      "delta_ipd": -0.0344,
+      "pct": -4.05,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "ear_bottom_from_pupil",
+      "label": "Ear bottom row (from pupil)",
+      "f1_ipd": 0.8503,
+      "built_ipd": 0.8356,
+      "delta_ipd": -0.0147,
+      "pct": -1.73,
+      "is_p1": true,
+      "pass_5pct": true
+    },
+    {
+      "key": "pupil_to_nose_base",
+      "label": "Pupil line to nose base",
+      "f1_ipd": 0.6191,
+      "built_ipd": 0.7794,
+      "delta_ipd": 0.1603,
+      "pct": 25.89,
+      "is_p1": false,
+      "pass_5pct": false
+    },
+    {
+      "key": "nose_width_wings",
+      "label": "Nose width at wings",
+      "f1_ipd": 0.7174,
+      "built_ipd": 0.8089,
+      "delta_ipd": 0.0915,
+      "pct": 12.75,
+      "is_p1": false,
+      "pass_5pct": false
+    },
+    {
+      "key": "pupil_to_lip_line",
+      "label": "Pupil line to lip line",
+      "f1_ipd": 0.938,
+      "built_ipd": 0.826,
+      "delta_ipd": -0.112,
+      "pct": -11.94,
+      "is_p1": false,
+      "pass_5pct": false
+    },
+    {
+      "key": "mouth_width",
+      "label": "Mouth width",
+      "f1_ipd": 1.031,
+      "built_ipd": 1.4478,
+      "delta_ipd": 0.4168,
+      "pct": 40.43,
+      "is_p1": false,
+      "pass_5pct": false
+    },
+    {
+      "key": "eye_opening_width",
+      "label": "Eye opening width",
+      "f1_ipd": 0.4305,
+      "built_ipd": 0.3082,
+      "delta_ipd": -0.1223,
+      "pct": -28.41,
+      "is_p1": false,
+      "pass_5pct": false
+    },
+    {
+      "key": "eye_opening_height",
+      "label": "Eye opening height",
+      "f1_ipd": 0.1568,
+      "built_ipd": 0.1169,
+      "delta_ipd": -0.0399,
+      "pct": -25.45,
+      "is_p1": false,
+      "pass_5pct": false
+    }
+  ],
+  "f1_tile_sheet_jpeg_mean_abs_err": 1.737
+}
