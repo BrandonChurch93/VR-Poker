@@ -1,9 +1,40 @@
 # Sal's body: hand-over
 
-SECTION S9 (sal_body_nine, Dec 2, 2026, 10:19 PM MT) IS THE NEWEST AND STANDS FIRST; then S8 (sal_body_eight, 7:59 PM
-MT); then S7 (sal_body_seven, 5:44 PM MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
+SECTION S10 (sal_body_ten, Dec 3, 2026) IS THE NEWEST AND STANDS FIRST; then S9 (sal_body_nine, Dec 2, 2026, 10:19 PM
+MT); then S8 (sal_body_eight, 7:59 PM MT); then S7 (sal_body_seven, 5:44 PM MT); then S6 (sal_body_six, 3:45 PM MT);
+then section A.
 
-## S9. Today, by sal_body_nine (the ninth builder), Dec 2, 2026, 9:13 PM to 10:22 PM MT. THE NEWEST SECTION: read it first
+## S10. Today, by sal_body_ten (the tenth builder), Dec 3, 2026. THE NEWEST SECTION: read it first
+
+Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not
+judged), READ (a file says it; not run).
+
+Scope (STATED in `kit/notes/mgr/M111.txt` point 4 / Call 199, `kit/notes/r43.md`, `kit/notes/mgr/M112.txt`, `kit/notes/r37.md`):
+- Merged `origin/main` (`fb7bf711`) into `agent/blender-sal` (`7e4a0b67`) with `--no-ff`.
+- Mended the three upper-torso player's-eye faults on `D` (`7e4a0b67`) in `pipeline/blender/sal/body.json` and `pipeline/blender/sal/build_body.py`:
+  1. **Curved dark shoulder seam lines**: Raised `jacket.collar.fromZ` from `1.185` to `1.212`, tapered `jcollar_lift(z)` from `0` at `fromZ` to full `liftM` (`0.006`) by `jacket.topZ` (`1.218`) + `topLiftM * t^2` above, tapered `frontX` from `x_open(fromZ)` to `0.095`, and ended the side seam welt (`a_seam = 0`) below the armhole (`z = 1.12`) instead of on the shoulder slope.
+  2. **Stepped jacket-to-collar transition & lapel-vs-leaf kink**: Widened `jacket.openHalfTopM` from `0.085` to `0.092` and `jacket.collar.frontX` to `0.095` (with `leanToShirt.fromDeg: 62, fullDeg: 82`) so the jacket clears the `0.090 m` shirt collar band; smoothed the lapel notch and top-lift taper (`topZ = 1.214`, removed `-0.004` inward overhang); increased collar leaf density (`14x10 * DENS`), rounded the lower/outer leaf contour, and draped the leaves cleanly over both waistcoat and lapels (`overLapelM = 0.0115`, delayed below the jaw via `smooth((v - 0.14) / 0.22)`).
+  3. **Open throat toward P1 (M112) & tie knot**: Opened `sal_shirt` collar band at `±18°` (`collarOpen: {halfDeg: 18, dipM: 0.006, frontDipM: 0.024}`) and dipped the front shirt chest panel behind the tie knot so shaded neck skin shows in a V between the collar leaves; softened the tie knot dome (`knotSquareness = 2.0`, top station `[1.218, 0.010, 0.004]`) and added a mirrored wine-red tie neckband (`fromDeg: 11, toDeg: 34`) running under each leaf.
+
+Build & checks (MEASURED, `make_body.sh quick`, Blender 5.3.0):
+- `sal-body.film.glb` sha256: `d895e7677522bb997753f63bdc1829c97ade976bfdad6d292990063bdf433098` (determinism double-build byte-identical: `first == second`; `record.seated.film.json` sha256 `f7bed86f855fe7217ba728da34c8de281cea23fdeb67ad545e1b8fc9657008dd` byte-identical).
+- `sal-body.rough.glb` sha256: `13637b491ea9133eb05f4cc10b180f2e1a0ddab6f4c59d8ff34a99caed520e11`.
+- Film totals: `17214` points, `33552` triangles, `10` meshes, `8` materialSlots; `143` animations, `0` `samplersNotStep`, `0` `keysOffTheStepGrid`, `0` `channelsOnNeckOrHead`, `0` layer faults, `0` through faults, `0` table faults.
+- Rough totals: `6151` points, `11728` triangles, `10` meshes, `8` materialSlots; `143` animations, `0` `samplersNotStep`, `0` `keysOffTheStepGrid`, `0` `channelsOnNeckOrHead`, `0` layer faults, `0` table faults (`through` has 1 waistcoat-under-jacket point in `sal.action.pull-in-the-pot.1` at `[0.126, -0.129, 1.102]`, `5.3 mm`, same mesh region untouched from `D`).
+- `neck_turns.sh` on the 5 3-night live turns (MEASURED, `out/work/neck/turns_D2_final/`):
+  - `yaw0`: `in head 0/0/0/0`, `0.0 mm`, EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `yaw32`: `in head 463/123/0/0`, `18.7 mm` (was `22.8 mm` on `D`), EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `yawm32`: `in head 455/122/0/0`, `18.0 mm` (was `21.6 mm` on `D`), EYE skin outside `3`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `down31`: `in head 1293/204/435/24`, `28.9 mm` (was `33.1 mm` on `D`), EYE skin outside `314`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+  - `up16.5`: `in head 172/51/0/0`, `12.8 mm`, EYE skin outside `0`, **EYE cloth in head `0`**, FRONT cloth in head `0`.
+- `npx tsc --noEmit`: exit 0 (MEASURED). `npx vitest run tests/blender.sal.test.ts`: 17/17 passed (MEASURED).
+- Blind game-bench comparison sheets (`bench.page.ts`, `grade=page`, player's eye, 5 live turns `01.rest..05.up16`, film and rough, with P1 front neck crop from `out/work/sal/ref/P1.png` copy; ONE shared key `X`/`Y`):
+  - `out/work/sal_bench/call199_collar_polish_film.png`
+  - `out/work/sal_bench/call199_collar_polish_rough.png`
+  - `out/work/sal_bench/call199_collar_polish.key.txt`
+- `references/approved/` untouched (`git status --short references/approved` empty, MEASURED).
+
+## S9. Today, by sal_body_nine (the ninth builder), Dec 2, 2026, 9:13 PM to 10:22 PM MT.
 
 Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not
 judged), READ (a file says it; not run). Nothing here says a body, a pose or a picture is good or finished.

@@ -437,7 +437,7 @@ def build_trunk_clothes():
     grid(jk, P, wgrid(P), thick=th, centre=[(0, 0, r[0][2]) for r in P])
     # ---- lapels: a folded-back strip along each front edge, widest below the notch
     L = J['lapel']
-    nt, ns = max(8, int(22 * DENS)), max(3, int(6 * DENS))
+    nt, ns = max(8, int(24 * DENS)), max(3, int(6 * DENS))
     P = []
     for jt in range(nt + 1):
         t = jt / nt
@@ -445,30 +445,39 @@ def build_trunk_clothes():
         if t < L['notchAt'][0]:
             w = L['widthM'] * (t / L['notchAt'][0]) ** 0.9
         elif t < L['notchAt'][1]:
-            w = L['notchWidthM']
+            u_n = smooth((t - L['notchAt'][0]) / max(L['notchAt'][1] - L['notchAt'][0], 1e-4))
+            w = L['widthM'] + (L['notchWidthM'] - L['widthM']) * u_n
         else:
-            w = L['collarEndWidthM']
+            u_c = smooth((t - L['notchAt'][1]) / max(1.0 - L['notchAt'][1], 1e-4))
+            w = L['notchWidthM'] + (L['collarEndWidthM'] - L['notchWidthM']) * u_c
+        # taper lapel lift smoothly at the top so it merges into the jacket collar with no rectangular step
+        top_taper = 1.0 - 0.85 * smooth((t - L['notchAt'][1]) / max(1.0 - L['notchAt'][1], 1e-4))
         rx = TOR(z)[0]
         row = []
         for js in range(ns + 1):
             s = js / ns
-            x = min(x_open(z) - 0.004 + s * (w + 0.004), rx * 0.93)
-            row.append(front_pt(x, z, off + L['liftM'] + 0.004 * math.sin(math.pi * s) ** 0.5))
+            x = min(x_open(z) + s * w, rx * 0.93)
+            row.append(front_pt(x, z, off + (L['liftM'] + 0.004 * math.sin(math.pi * s) ** 0.5) * top_taper))
         P.append(row)
     grid(jk, P, wgrid(P), thick=th, out=(0, -1, 0.2), mirror=True)
     # ---- the jacket's collar round the back of the neck
     K = J['collar']
+
+    def jcollar_lift(z):
+        t = min(max((z - K['fromZ']) / max(K['toZ'] - K['fromZ'], 1e-6), 0.0), 1.0)
+        t_base = smooth((z - K['fromZ']) / max(J['topZ'] - K['fromZ'], 0.004))
+        return K['liftM'] * t_base + K.get('topLiftM', 0.0) * (t ** 2)
 
     def jacket_collar(pt, zs):
         """The collar's grid: pt(a, z, o) gives a point; zs are its standing heights, foot to rim."""
         nj = nring(40)
         Pc = []
         for z in zs:
-            a0 = a_front(min(K['frontX'], TOR(z)[0] * 0.9), z)
-            a1 = a_front(-min(K['frontX'], TOR(z)[0] * 0.9), z) + 2 * math.pi
-            # the collar stands a little further off the neck toward its rim (topLiftM at the rim, none at its foot): the
-            # larger head's nape comes back to within 1.5 mm of a collar that keeps one lift all the way up (MEASURED)
-            lift = K['liftM'] + K.get('topLiftM', 0.0) * ((z - K['fromZ']) / (K['toZ'] - K['fromZ'])) ** 2
+            t = min(max((z - K['fromZ']) / max(K['toZ'] - K['fromZ'], 1e-6), 0.0), 1.0)
+            fx = x_open(z) + (K['frontX'] - x_open(z)) * smooth(t)
+            a0 = a_front(min(fx, TOR(z)[0] * 0.9), z)
+            a1 = a_front(-min(fx, TOR(z)[0] * 0.9), z) + 2 * math.pi
+            lift = jcollar_lift(z)
             Pc.append([pt(a0 + (a1 - a0) * i / (nj - 1), z, LAY['jacket'][0] + lift) for i in range(nj)])
         grid(jk, Pc, wgrid(Pc), thick=LAY['jacket'][1], centre=[(0, NECK_C, r[0][2]) for r in Pc])
     # with jacket.collar.leanToShirt the collar is made further down, after the shirt's band is fitted to the skin (its
@@ -485,10 +494,10 @@ def build_trunk_clothes():
     P = [[front_pt(x, z, off + 0.0045) for x in np.linspace(Q['x'][0], Q['x'][1], max(3, int(6 * DENS)))]
          for z in np.linspace(Q['z'][0], Q['z'][1], 2)]
     grid(jk, P, wgrid(P), thick=0.003, out=(0.3, -1, 0))
-    # ---- seams as raised welts: the middle of the back, the two sides
+    # ---- seams as raised welts: the middle of the back, the two sides (side seam ends below the armhole)
     sw, sh = J['seamM']
-    for a_seam, mir in ((math.pi / 2, False), (0.0, True)):
-        zs = np.linspace(J['hemZ'] + 0.004, J['topZ'] - 0.03, max(8, int(30 * DENS)))
+    for a_seam, mir, z_end in ((math.pi / 2, False, J['topZ'] - 0.03), (0.0, True, 1.12)):
+        zs = np.linspace(J['hemZ'] + 0.004, z_end, max(8, int(30 * DENS)))
         P = []
         for z in zs:
             da = sw / max(TOR(z)[0], 0.05)
@@ -546,9 +555,25 @@ def build_trunk_clothes():
     # the front's top edge stands inside the band, 0.012 over its base, and never nearer than 0.004 under the band's rim
     # (with the head at 1.18 the band is 10.6 mm high and the fold under the jaw met the old top edge: 9 points, 1.4 mm)
     front_top = min(Sh['collarBaseZ'] + 0.012, EYE[2] - DZ - Sh['collarBelowEyesM'] * HEAD_K - 0.004)
-    rows = np.linspace(Sh['fromZ'], front_top, nz(Sh['fromZ'], Sh['collarBaseZ']) + 1)
+    nsh_rows = nz(Sh['fromZ'], Sh['collarBaseZ']) + 1
     ni = nring(28)
-    P = [[trunk_pt(-math.pi / 2 + a_side_clear(z, off, a_s) * (2 * i / (ni - 1) - 1), z, off) for i in range(ni)] for z in rows]
+    Op = Sh.get('collarOpen')
+    P = []
+    for jr in range(nsh_rows):
+        vf = jr / (nsh_rows - 1)
+        row = []
+        for i in range(ni):
+            u_s = 2 * i / (ni - 1) - 1
+            a_col = -math.pi / 2 + a_side_clear(Sh['fromZ'] + vf * (front_top - Sh['fromZ']), off, a_s) * u_s
+            top_i = front_top
+            if Op:
+                df = abs(math.degrees(a_col + math.pi / 2))
+                if df < Op['halfDeg']:
+                    top_i -= Op.get('frontDipM', Op['dipM']) * ((1.0 - df / Op['halfDeg']) ** 1.6)
+            z_i = Sh['fromZ'] + vf * (top_i - Sh['fromZ'])
+            a_i = -math.pi / 2 + a_side_clear(z_i, off, a_s) * u_s
+            row.append(trunk_pt(a_i, z_i, off))
+        P.append(row)
     grid(sh_, P, wgrid(P), thick=th, out=(0, -1, 0))
     # ---- collar band round the neck: clear of the head's neck opening, read from the head
     # the collar's top hangs under the eyes by the head's own number (B258): collarBelowEyesM is the length on the head at
@@ -630,7 +655,12 @@ def build_trunk_clothes():
         return T[i] + (T[(i + 1) % NA] - T[i]) * (u - math.floor(u))
 
     def rim_z(a):
-        return ctop + at_angle(RISE, a)
+        z = ctop + at_angle(RISE, a)
+        if Op:
+            d = from_front(a)
+            if d < Op['halfDeg']:
+                z -= Op['dipM'] * ((1.0 - d / Op['halfDeg']) ** 1.6)
+        return z
 
     def fit_r(a, z):
         v = min(max((z - cbase) / 0.004, 0.0), len(ZL) - 1.0)
@@ -641,7 +671,7 @@ def build_trunk_clothes():
         return lo + (hi - lo) * (v - m)
 
     def collar_pt(a, z, o=0.0):
-        t = min(1.0, (z - cbase) / (ctop - cbase))
+        t = max(0.0, min(1.0, (z - cbase) / (ctop - cbase)))
         k = 1.0 + cwide * (1 - t)                      # a little wider at its base
         ry_ = cry if math.sin(a) < 0 else cry_back     # he faces -y: the front half and the half behind meet at the sides
         p = np.array([(crx * k + o) * math.cos(a), NECK_C + (ry_ * k + o) * math.sin(a), z])
@@ -651,8 +681,20 @@ def build_trunk_clothes():
             p = p * (1 - w) + np.array([r * math.cos(a), NECK_C + r * math.sin(a), z]) * w
         return p
     nrow = 4 if not Ft else 4 + int(math.ceil(max(RISE) / 0.006))
-    P = [[collar_pt(2 * math.pi * i / ni, cbase + (rim_z(2 * math.pi * i / ni) - cbase) * j / (nrow - 1)) for i in range(ni)] for j in range(nrow)]
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=True, thick=0.003, centre=[(0, NECK_C, float(np.mean([q[2] for q in r]))) for r in P])
+    open_band = Op is not None and Op.get('halfDeg', 0.0) > 0.0
+    if open_band:
+        a_op = math.radians(Op['halfDeg'])
+        ang_band = np.linspace(-math.pi / 2 + a_op, 3 * math.pi / 2 - a_op, ni + 1)
+    else:
+        ang_band = [2 * math.pi * i / ni for i in range(ni)]
+    P = []
+    for j in range(nrow):
+        row = []
+        for ai in ang_band:
+            rz_i = max(rim_z(ai), cbase + 0.006)
+            row.append(collar_pt(ai, cbase + (rz_i - cbase) * j / (nrow - 1)))
+        P.append(row)
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=(not open_band), thick=0.003, centre=[(0, NECK_C, float(np.mean([q[2] for q in r]))) for r in P])
     if Ft:
         REC['collar']['fit'] = {'byDeg (0 his left, 90 behind, -90 before him)': [int(round(math.degrees(a))) for a in AA[::2]],
                                 'rimRiseM': [round(float(RISE[i]), 4) for i in range(0, NA, 2)],
@@ -679,8 +721,7 @@ def build_trunk_clothes():
         h = min(max((z - Ln['aboveZ']) / (K['toZ'] - Ln['aboveZ']), 0.0), 1.0)
         if h <= 0.0:
             return p
-        t = (z - K['fromZ']) / (K['toZ'] - K['fromZ'])
-        ref = trunk_pt(a, z, LAY['jacket'][0] + K['liftM'] + K.get('topLiftM', 0.0) * t ** 2)      # the collar's outer skin here
+        ref = trunk_pt(a, z, LAY['jacket'][0] + jcollar_lift(z))      # the collar's outer skin here
         d = ref[:2] - np.array([0.0, NECK_C])
         ai = math.atan2(d[1], d[0])
         wa = smooth((from_front(ai) - Ln['fromDeg']) / (Ln['fullDeg'] - Ln['fromDeg']))
@@ -706,8 +747,7 @@ def build_trunk_clothes():
         a0 = a_front(fx, zj)
         a1 = a_front(-fx, zj) + 2 * math.pi
         nf = nring(40)
-        joff = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zj - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
-                - LAY['jacket'][1] - Fc['underTheJacketM'])
+        joff = LAY['jacket'][0] + jcollar_lift(zj) - LAY['jacket'][1] - Fc['underTheJacketM']
         P, Wf = [], []
         for u in np.linspace(0.0, 1.0, 4):
             row, wrow = [], []
@@ -721,8 +761,7 @@ def build_trunk_clothes():
                 # lies at the same height on the inside of the jacket's collar. It rose on its way out before, from the low
                 # rim up to the jacket's collar, and the player saw its curled edge at each side of the neck.
                 zo = max(min(rim_z(ai) - Fc['belowRimM'] - DZ, zj), Kc['fromZ'] + 0.004)
-                jo = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zo - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
-                      - LAY['jacket'][1] - Fc['underTheJacketM'])
+                jo = LAY['jacket'][0] + jcollar_lift(zo) - LAY['jacket'][1] - Fc['underTheJacketM']
                 outer = jcollar_pt(a, zo, jo)
                 inner = collar_pt(ai, min(zo + DZ, rim_z(ai) - Fc['belowRimM']), 0.0005)
                 row.append(inner + (outer - inner) * u)
@@ -733,12 +772,13 @@ def build_trunk_clothes():
             P.append(row)
             Wf.append(wrow)
         grid(sh_, P, Wf, thick=0.002, out=(0, 0, 1))
-    # ---- two collar leaves, folded down to their points
+    # ---- two collar leaves, folded down to their points (soft, rounded, lying wholly over the lapels)
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
-    lo = LAY['waistcoat'][0] + 0.0045
-    nu, nv = max(3, int(6 * DENS)), max(3, int(6 * DENS))
+    over_lapel = Lf.get('overLapelM', LAY['waistcoat'][0] + 0.0045)
+    nu, nv = max(6, int(14 * DENS)), max(5, int(10 * DENS))
+    u_tip = 0.78
     P = []
     for jv in range(nv + 1):
         v = jv / nv
@@ -752,17 +792,41 @@ def build_trunk_clothes():
             # 0.001 under at outerDeg). Without the key nothing changes.
             cl = smooth((from_front(a_u) - Lf['closeFromDeg']) / (Lf['outerDeg'] - Lf['closeFromDeg'])) if Lf.get('closeFromDeg') is not None and Lf['outerDeg'] > Lf['closeFromDeg'] else 0.0
             top = collar_pt(a_u, rim_z(a_u) + 0.001 - 0.002 * cl, 0.0045 - 0.004 * cl)
-            bx = Lf['innerX'] + u * (Lf['pointX'] - Lf['innerX'])
-            bz = Lf['innerZ'] + u * (Lf['pointZ'] - Lf['innerZ'])
-            bot = front_pt(bx, bz, lo) + [0, 0, 0]
-            q = top + (bot - top) * v
-            q[1] -= 0.007 * math.sin(math.pi * v)       # the fold stands off the neck
-            # never under the trunk's own surface at this place
+            s_in = min(u / u_tip, 1.0)
+            bx_raw = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (s_in ** 0.85)
+            bz_raw = Lf['innerZ'] + (Lf['pointZ'] - Lf['innerZ']) * (s_in ** 0.90) - 0.008 * math.sin(math.pi * s_in)
+            if u > u_tip:
+                s_out = smooth((u - u_tip) / (1.0 - u_tip))
+                bx = bx_raw * (1.0 - 0.08 * s_out)
+                bz = bz_raw + (rim_z(a_u) - DZ - 0.008 - bz_raw) * (s_out ** 1.45)
+            else:
+                bx, bz = bx_raw, bz_raw
+            # lift leaf smoothly in front of the lapel so the lapel corner never cuts through it
+            over = smooth((bx - (x_open(bz) - 0.024)) / 0.028)
+            lo_u = 0.002 + (over_lapel - 0.002) * over
+            bot_front = front_pt(bx, bz, lo_u)
+            bot_side = collar_pt(a_u, rim_z(a_u) - 0.007, 0.0045 - 0.004 * cl)
+            bot = bot_front * (1.0 - 0.85 * cl) + bot_side * (0.85 * cl)
+            q = np.array(top + (bot - top) * v, dtype=float)
+            q[1] -= 0.008 * math.sin(math.pi * v) * (1.0 - 0.85 * cl)       # soft rolled fold stands off the neck
+            # drape constraint: keep the leaf cleanly in front of the waistcoat, jacket shell, and lapel everywhere it overlaps them
+            z_st = q[2] - DZ
+            if z_st <= J['topZ'] + 0.004 and cl < 0.95:
+                z_cl = min(max(z_st, L['breakZ']), J['topZ'])
+                vf_drape = smooth((v - 0.14) / 0.22)
+                ov_w = smooth((q[0] - 0.042) / 0.020) * (1.0 - 0.85 * cl) * vf_drape
+                ov_j = smooth((q[0] - (x_open(z_cl) - 0.016)) / 0.018) * (1.0 - 0.7 * cl) * vf_drape
+                if ov_w > 0.0:
+                    w_off = LAY['waistcoat'][0] + 0.0085
+                    j_off = LAY['jacket'][0] + over_lapel
+                    target_off = w_off + (j_off - w_off) * ov_j
+                    surf_y = front_pt(min(q[0], TOR(z_cl)[0] * 0.92), z_cl, target_off)[1]
+                    q[1] = min(q[1], q[1] * (1.0 - ov_w) + surf_y * ov_w)
             row.append(q)
         P.append(row)
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.003, out=(0, -1, 0.3), mirror=True)
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.0035, out=(0, -1, 0.3), mirror=True)
 
-    # ---- tie: a knot between the leaves and a blade that goes under the waistcoat
+    # ---- tie: a soft rounded knot between the leaves, a neckband under the leaves, and a blade under the waistcoat
     tie = part('sal_tie')
     off, th = LAY['tie']
     ni = nring(16)
@@ -770,16 +834,42 @@ def build_trunk_clothes():
     # the knot hangs under the collar's top: its stations (those at or over tie.knotFromZ) come down with the collar's top
     # when the head is drawn larger; at scale 1 they stand where body.json writes them
     knot_down = Sh['collarBelowEyesM'] * (HEAD_K - 1.0)
-    for (z, rx, ry) in B['tie']['stations']:
-        if z >= B['tie'].get('knotFromZ', 1e9):
-            z -= knot_down
+    knot_e = B['tie'].get('knotSquareness', 3.0)
+    knot_top_z = None
+    for (z_raw, rx, ry) in B['tie']['stations']:
+        is_knot = z_raw >= B['tie'].get('knotFromZ', 1e9)
+        z = z_raw - knot_down if is_knot else z_raw
+        if knot_top_z is None:
+            knot_top_z = z + DZ
         fy = front_pt(0.0, z, LAY['shirt'][0])[1]
-        cfront = NECK_C - cry * (1.0 + cwide * (1 - (z + DZ - cbase) / (ctop - cbase)))
-        y0 = min(fy, cfront) if z + DZ >= cbase else fy
+        cfront = NECK_C - cry * (1.0 + cwide * max(0.0, 1.0 - (z + DZ - cbase) / (ctop - cbase)))
+        y0 = min(fy, cfront) if z + DZ >= cbase - 0.015 else fy
         c = np.array([0.0, y0 - ry - 0.0005, z + DZ])
         cen.append(c)
-        P.append([c + [rx * sup(2 * math.pi * i / ni, 3.0)[0], ry * sup(2 * math.pi * i / ni, 3.0)[1], 0] for i in range(ni)])
+        e_st = knot_e if is_knot else 3.0
+        P.append([c + [rx * sup(2 * math.pi * i / ni, e_st)[0], ry * sup(2 * math.pi * i / ni, e_st)[1], 0] for i in range(ni)])
     grid(tie, P, wgrid(P), closed=True, centre=cen, caps=(True, True))
+    # tie neckband: wine-red band emerging from the upper sides of the knot and running under each collar leaf
+    Nb = B['tie'].get('neckband')
+    if Nb and knot_top_z is not None:
+        nb_nu = max(6, int(10 * DENS))
+        nb_nr = nring(10)
+        nb_h = Nb['heightM'] * 0.5
+        nb_t = Nb['thickM'] * 0.5
+        a_nb0 = -math.pi / 2 + math.radians(Nb['fromDeg'])
+        a_nb1 = -math.pi / 2 + math.radians(Nb['toDeg'])
+        Pnb, cnb = [], []
+        for ju in range(nb_nu + 1):
+            u = ju / nb_nu
+            a_u = a_nb0 + (a_nb1 - a_nb0) * u
+            z_u = (knot_top_z - 0.011) + 0.010 * smooth(u)
+            z_u = min(z_u, 1.095, rim_z(a_u) - 0.006)
+            c_u = collar_pt(a_u, z_u, 0.0042)
+            rad = nrm(np.array([math.cos(a_u), math.sin(a_u), 0.0]))
+            up = np.array([0.0, 0.0, 1.0])
+            cnb.append(c_u)
+            Pnb.append([c_u + rad * (nb_t * math.cos(2 * math.pi * i / nb_nr)) + up * (nb_h * math.sin(2 * math.pi * i / nb_nr)) for i in range(nb_nr)])
+        grid(tie, Pnb, [[{'chest': 1.0} for _ in r] for r in Pnb], closed=True, centre=cnb, caps=(True, True), mirror=True)
 
     # ---- trousers: the seat (under the waistcoat) down to the crotch
     tr = part('sal_trousers')

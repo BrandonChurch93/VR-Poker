@@ -85,27 +85,27 @@
     "hemZ": 0.565,
     "topZ": 1.218,
     "openHalfM": 0.116,
-    "openHalfTopM": 0.085,
+    "openHalfTopM": 0.092,
     "openNarrowsFromZ": 0.93,
     "cutawayFromZ": 0.63,
     "cutawayM": 0.06,
     "lapel": {
       "breakZ": 0.93,
-      "topZ": 1.2,
+      "topZ": 1.214,
       "widthM": 0.095,
-      "notchAt": [0.8, 0.86],
-      "notchWidthM": 0.045,
-      "collarEndWidthM": 0.072,
+      "notchAt": [0.76, 0.84],
+      "notchWidthM": 0.052,
+      "collarEndWidthM": 0.056,
       "liftM": 0.005
     },
     "collar": {
-      "fromZ": 1.185,
+      "fromZ": 1.212,
       "toZ": 1.235,
       "liftM": 0.006,
       "topLiftM": 0.006,
-      "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026)",
-      "frontX": 0.09,
-      "leanToShirt": {"aboveZ": 1.220, "gapM": 0.002, "fromDeg": 45, "fullDeg": 75},
+      "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026). Tenth builder (Call 199): fromZ raised from 1.185 to 1.212 and liftM tapered from 0 at fromZ so no 6 mm shelf or dark curved seam line crosses the shoulders.",
+      "frontX": 0.095,
+      "leanToShirt": {"aboveZ": 1.220, "gapM": 0.002, "fromDeg": 62, "fullDeg": 82},
       "leanToShirtNote": "the eighth builder (Dec 2, 2026): at his sides the jacket's collar leans in to the shirt's band above aboveZ (the jacket shell's top is 1.218), to gapM off the band at its rim, growing from fromDeg to fullDeg from his front. Before, its rim followed the trunk 113 to 120 mm from the neck's axis and the band stood at 82 to 89 mm: a level cream floor 25 to 33 mm wide lay between them, seen from the eye over the shoulder (MEASURED: rays on the facing from the eye 1129, from the front 950; after this and the leaf below 292 and 166). Without the key the collar is built where it was (the film file byte for byte the same, MEASURED)."
     },
     "flap": {
@@ -165,23 +165,32 @@
   "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
   "facing": {"belowRimM": 0.004, "jacketBelowRimM": 0.01, "underTheJacketM": 0.0005},
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
+    "collarOpen": {
+      "halfDeg": 18,
+      "dipM": 0.006,
+      "frontDipM": 0.024,
+      "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
+    },
     "leaf": {
-      "innerTopX": 0.022,
+      "innerTopX": 0.028,
       "outerDeg": 72,
-      "closeFromDeg": 56,
-      "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there).",
-      "pointX": 0.098,
-      "pointZ": 1.122,
-      "innerX": 0.034,
-      "innerZ": 1.165
+      "closeFromDeg": 60,
+      "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there). Tenth builder (Call 199 / M112): leaves rounded and draped wholly over the lapels with innerTopX opened to 0.028 for P1's open throat.",
+      "pointX": 0.106,
+      "pointZ": 1.126,
+      "innerX": 0.036,
+      "innerZ": 1.158,
+      "overLapelM": 0.0115
     },
     "cuffRadiusM": 0.056,
     "cuffShowsM": 0.014
   },
   "tie": {
     "knotFromZ": 1.155,
-    "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written",
-    "stations": [[1.216, 0.022, 0.009], [1.192, 0.023, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.0035], [1.1, 0.028, 0.003], [1.0, 0.036, 0.003]]
+    "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written. Tenth builder (Call 199 / M112): rounded soft knot dome with tie neckband running under each leaf.",
+    "knotSquareness": 2.0,
+    "neckband": {"fromDeg": 11, "toDeg": 34, "heightM": 0.0075, "thickM": 0.0035},
+    "stations": [[1.218, 0.010, 0.004], [1.214, 0.018, 0.008], [1.207, 0.023, 0.011], [1.196, 0.025, 0.013], [1.184, 0.021, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.004], [1.1, 0.028, 0.0035], [1.0, 0.036, 0.0035]]
   },
   "trousers": {
     "topZ": 0.74,
