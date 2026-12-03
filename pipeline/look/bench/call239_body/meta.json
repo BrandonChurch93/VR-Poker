@@ -1,0 +1,50 @@
+{
+  "siteDir": "/tmp/wt-site",
+  "tiers": {
+    "film": {
+      "file": "v1_rest.film.png",
+      "draws": 246,
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 42872,
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ]
+      },
+      "standinCards": {
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "cardsAdded": 3
+      }
+    }
+  },
+  "worstStills": {
+    "sip3_worst": {
+      "clip": "sal.action.sip.3",
+      "action": "sip",
+      "variant": 2,
+      "step": 9,
+      "label": "sal.action.sip.3 step 9 (glass_grab, upperSleeveDeepestStep)",
+      "file": "sip3_worst.film.png"
+    },
+    "ask2_worst": {
+      "clip": "sal.action.ask-for-cards.2",
+      "action": "ask for cards",
+      "variant": 1,
+      "step": 10,
+      "label": "sal.action.ask-for-cards.2 step 10 (upperSleeveDeepestStep)",
+      "file": "ask2_worst.film.png"
+    }
+  },
+  "totalSeconds": 244.6
+}

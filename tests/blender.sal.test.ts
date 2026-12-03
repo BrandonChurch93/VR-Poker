@@ -46,12 +46,13 @@ const screenOf = (colour: number[] | string): number[] => {
   return [1, 3, 5].map((i) => parseInt((v as string).slice(i, i + 2), 16) / 255);
 };
 
-/** The 8 material names (HANDOVER.md, section 0.3; kept as they are, B202) with the meshes that wear them. */
+/** The 9 material names (HANDOVER.md, section 0.3; kept as they are, B202; waistcoat split in Call 239) with the meshes that wear them. */
 const NAMES: Record<string, string[]> = {
   sal_clay_skin: ["sal_body"],
   sal_cloth_shirt: ["sal_shirt"],
   sal_cloth_tie: ["sal_tie"],
-  sal_cloth_pinstripe: ["sal_waistcoat", "sal_jacket", "sal_trousers"],
+  sal_cloth_waistcoat: ["sal_waistcoat"],
+  sal_cloth_pinstripe: ["sal_jacket", "sal_trousers"],
   sal_button: ["sal_buttons"],
   sal_cloth_square: ["sal_pocket_square"],
   sal_leather_shoe: ["sal_shoes"],

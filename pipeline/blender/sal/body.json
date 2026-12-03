@@ -126,39 +126,39 @@
       ],
       [
         1.04,
-        0.2,
+        0.228,
         0.19,
         0.19,
         -0.025,
         2.5
       ],
       [
-        1.13,
-        0.27,
-        0.135,
+        1.12,
+        0.285,
+        0.142,
         0.18,
         -0.035,
         2.2
       ],
       [
-        1.18,
-        0.27,
-        0.12,
-        0.155,
-        -0.035,
-        2.2
+        1.17,
+        0.258,
+        0.134,
+        0.158,
+        -0.032,
+        2.15
       ],
       [
         1.21,
-        0.236,
+        0.205,
         0.136,
         0.146,
-        -0.025,
-        2.2
+        -0.022,
+        2.1
       ],
       [
-        1.235,
-        0.162,
+        1.242,
+        0.148,
         0.139,
         0.136,
         -0.015,
@@ -171,9 +171,9 @@
       "spine_2Below": 0.96,
       "blendM": 0.06,
       "underSleeveDeeperM": 0.016,
-      "armholeClearM": 0.125,
+      "armholeClearM": 0.155,
       "armholeNote": "the waistcoat and the shirt front are cut away within this far of a shoulder joint: the sleeve top (radius 0.088) is set in there and turns with the arm",
-      "underSleeveWithinM": 0.13,
+      "underSleeveWithinM": 0.16,
       "underSleeveNote": "within this far of a shoulder joint the waistcoat and shirt lie this much deeper under the jacket (they are not seen there), so the set-in sleeve never cuts them when the arm reaches"
     },
     "layers": {
@@ -183,7 +183,7 @@
         0.004
       ],
       "waistcoat": [
-        -0.006,
+        -0.009,
         0.003
       ],
       "tie": [
@@ -203,22 +203,22 @@
   "jacket": {
     "hemZ": 0.565,
     "topZ": 1.218,
-    "openHalfM": 0.116,
-    "openHalfTopM": 0.142,
-    "openNarrowsFromZ": 0.93,
+    "openHalfM": 0.096,
+    "openHalfTopM": 0.13,
+    "openNarrowsFromZ": 0.86,
     "cutawayFromZ": 0.63,
     "cutawayM": 0.06,
     "lapel": {
-      "breakZ": 0.93,
+      "breakZ": 0.86,
       "topZ": 1.214,
-      "widthM": 0.095,
+      "widthM": 0.072,
       "notchAt": [
-        0.76,
-        0.84
+        0.68,
+        0.74
       ],
-      "notchWidthM": 0.052,
-      "collarEndWidthM": 0.056,
-      "liftM": 0.005
+      "notchWidthM": 0.038,
+      "collarEndWidthM": 0.064,
+      "liftM": 0.0085
     },
     "collar": {
       "fromZ": 1.212,
@@ -249,31 +249,31 @@
     },
     "chestPocket": {
       "x": [
-        0.125,
-        0.205
+        0.155,
+        0.215
       ],
       "z": [
-        1.035,
-        1.05
+        1.028,
+        1.044
       ]
     },
     "square": {
       "x": [
-        0.135,
-        0.195
+        0.164,
+        0.21
       ],
       "z": [
-        1.046,
-        1.062
+        1.038,
+        1.052
       ],
-      "peakM": 0.022,
-      "peaks": 2
+      "peakM": 0.048,
+      "peaks": 1
     },
     "frontButtonsZ": [
       0.8,
       0.735
     ],
-    "frontButtonX": 0.136,
+    "frontButtonX": 0.116,
     "sleeveButtons": 3,
     "seamM": [
       0.006,
@@ -285,16 +285,16 @@
     "pointM": 0.035,
     "pointAt": 0.12,
     "topZ": 1.162,
-    "vFromZ": 1.03,
-    "vHalfTopM": 0.128,
-    "sideAngleDeg": 76,
+    "vFromZ": 0.992,
+    "vHalfTopM": 0.125,
+    "sideAngleDeg": 64,
     "buttonsZ": [
       0.7,
-      0.758,
-      0.816,
-      0.874,
-      0.932,
-      0.99
+      0.754,
+      0.808,
+      0.862,
+      0.915,
+      0.968
     ],
     "overlapM": 0.004
   },
@@ -334,94 +334,93 @@
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.036,
-      "outerDeg": 72,
-      "closeFromDeg": 60,
-      "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there). Tenth builder (Call 199 / M112): leaves rounded and draped wholly over the lapels with innerTopX opened to 0.028 for P1's open throat.",
-      "pointX": 0.128,
-      "pointZ": 1.078,
-      "innerX": 0.044,
-      "innerZ": 1.108,
-      "overLapelM": 0.0145,
-      "rollM": 0.0095,
-      "thickM": 0.0035,
-      "outerTopX": 0.142
+      "innerTopX": 0.032,
+      "outerDeg": 62,
+      "closeFromDeg": 50,
+      "outerNote": "Call 239 (M147 pt 9a / M141 pt 11c): soft rolled collar leaves tucked neatly inside the broad jacket lapels with gently spreading points framing the large tie knot and neckband.",
+      "pointX": 0.082,
+      "pointZ": 1.072,
+      "innerX": 0.042,
+      "innerZ": 1.114,
+      "overLapelM": 0.002,
+      "rollM": 0.0145,
+      "thickM": 0.004,
+      "outerTopX": 0.112
     },
-    "cuffRadiusM": 0.056,
+    "cuffRadiusM": 0.049,
     "cuffShowsM": 0.014
   },
   "tie": {
     "knotFromZ": 1.155,
-    "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written. Tenth builder (Call 199 / M112): rounded soft knot dome with tie neckband running under each leaf.",
-    "knotSquareness": 2.0,
+    "knotNote": "Call 239 (M147 pt 9a / M141 pt 11d): strictly descending stations with a large plump Windsor knot, sculpted central dimple pinch below the knot, and rich plum-burgundy silk shading with no white scratch.",
+    "knotSquareness": 2.3,
     "neckband": {
-      "fromDeg": 11,
-      "toDeg": 34,
-      "heightM": 0.0075,
-      "thickM": 0.0035
+      "fromDeg": 14,
+      "toDeg": 42,
+      "heightM": 0.0105,
+      "thickM": 0.005
     },
     "bodyColour": [
-      0.39,
-      0.225,
-      0.34
+      0.32,
+      0.11,
+      0.20
     ],
-    "stripes": {
-      "widthM": 0.0022,
-      "liftM": 0.0003,
-      "bladeSlope": 1.0,
-      "bladeOffsets": [
-        1.0,
-        1.04,
-        1.075
-      ],
-      "knotSlope": -0.65,
-      "knotOffset": 1.196
+    "dimple": {
+      "zMin": 1.025,
+      "zMax": 1.092,
+      "depthM": 0.010,
+      "halfWidthM": 0.010
     },
     "stations": [
       [
-        1.218,
-        0.01,
-        0.004
-      ],
-      [
-        1.214,
-        0.018,
-        0.008
-      ],
-      [
-        1.207,
-        0.023,
-        0.011
-      ],
-      [
-        1.045,
-        0.028,
-        0.0035
-      ],
-      [
-        0.97,
-        0.036,
-        0.0035
-      ],
-      [
-        1.17,
-        0.015,
+        1.224,
+        0.024,
         0.009
       ],
       [
-        1.16,
-        0.02,
-        0.004
-      ],
-      [
-        1.06,
-        0.028,
-        0.0035
-      ],
-      [
-        0.98,
+        1.216,
         0.036,
-        0.0035
+        0.018
+      ],
+      [
+        1.202,
+        0.034,
+        0.02
+      ],
+      [
+        1.186,
+        0.026,
+        0.017
+      ],
+      [
+        1.174,
+        0.021,
+        0.014
+      ],
+      [
+        1.08,
+        0.026,
+        0.011
+      ],
+      [
+        1.062,
+        0.036,
+        0.0115
+      ],
+      [
+        1.032,
+        0.043,
+        0.0105
+      ],
+      [
+        0.995,
+        0.044,
+        0.008
+      ],
+      [
+        0.962,
+        0.030,
+        0.003
       ]
     ]
   },
@@ -493,7 +492,7 @@
     "shoulder": [
       0.246,
       -0.035,
-      1.115
+      1.09
     ],
     "upperM": 0.295,
     "foreM": 0.25,
@@ -508,24 +507,21 @@
       -0.991
     ],
     "sleeveR": [
-      0.092,
-      0.105,
-      0.07
+      0.098,
+      0.102,
+      0.06
     ],
     "sleeveCapPad": {
-      "note": "Call 234 (M141 pts 5a, 5b): broad round padded shoulder slope on the outward (-v) side of the upper sleeve cap; paired with wider shoulder bone (0.246 m) and widening sleeveR [0.092, 0.105, 0.070] for one smooth continuous round curve to the elbow with no angle, facets, or ridge.",
-      "power": 2.0,
+      "note": "Call 239 (M147 pt 3): continuous downward shoulder slope from neck through deltoid with no level plateau or tight corner.",
+      "power": 1.8,
       "profile": [
         [-0.052, 0.0],
-        [-0.04, 0.008],
-        [-0.025, 0.015],
-        [-0.01, 0.021],
-        [0.01, 0.024],
-        [0.03, 0.023],
-        [0.055, 0.018],
-        [0.085, 0.011],
-        [0.115, 0.004],
-        [0.145, 0.0]
+        [-0.025, 0.006],
+        [0.01, 0.016],
+        [0.045, 0.022],
+        [0.085, 0.019],
+        [0.125, 0.01],
+        [0.155, 0.0]
       ]
     },
     "sleeveEndsBeforeWristM": 0.021,
@@ -692,20 +688,20 @@
     ],
     "sal_tie": [
       "sal_cloth_tie",
-      "burgundy tie with pale diagonal stripes: knot and blade",
+      "deep plum-burgundy silk tie: large knot with dimple and blade",
       [
-        0.8,
-        0.67,
-        0.77
+        0.52,
+        0.22,
+        0.34
       ]
     ],
     "sal_waistcoat": [
-      "sal_cloth_pinstripe",
-      "purple-grey pinstripe wool",
+      "sal_cloth_waistcoat",
+      "dark plum-charcoal dotted wool waistcoat",
       [
-        0.34,
-        0.27,
-        0.33
+        0.24,
+        0.19,
+        0.25
       ]
     ],
     "sal_jacket": [
@@ -730,18 +726,18 @@
       "sal_button",
       "dark horn buttons: 6 on the waistcoat, 2 on the jacket front, 3 on each sleeve",
       [
-        0.16,
-        0.12,
-        0.14
+        0.1,
+        0.08,
+        0.09
       ]
     ],
     "sal_pocket_square": [
       "sal_cloth_square",
-      "white cotton pocket square",
+      "pale pink cotton pocket square",
       [
-        0.9,
-        0.88,
-        0.84
+        0.89,
+        0.72,
+        0.76
       ]
     ],
     "sal_shoes": [
