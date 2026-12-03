@@ -1,3 +1,205 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_twelve
+
+FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED BY THIS BUILDER: THE LIP'S MEND (`sculpt.carryFloor` in
+`sal.json` and 15 lines of `build_head.py`, commit 6f1b3722). THE UPPER LIP IS NO LONGER MET FROM ITS BACK WHEN
+IT LIFTS (0 px where B had 24 to 907 px). IT MOVES NO POINT AT REST. IT IS ON THE BRANCH, NOT ON MAIN: IT JOINS
+ONLY WHEN THE MANAGER NAMES IT (M89). NOTHING THAT MOVES THE LID AT REST, `eyeScale` OR `eyeSetBackM` IS
+COMMITTED. The rest eye of round two (sheet Q, eight letters; sheet S, the lower lid's rim; sheet T, the pouch
+and the hood together) is scratch trees only: every letter's exact change is a patch under `trials/letters/` and a key under `trials/sheets/`. No head
+is called passed.
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 7:53 PM; this
+part was written at 9:00 PM. The hand-overs of head_builder_eleven, ten, nine, eight, seven, six, five and four are kept whole
+below this one. Every number is marked MEASURED (a command printed it on this machine), STATED (someone or some
+page says so) or UNKNOWN. Nothing here says how a face reads: the lead gives the sheets to fresh reviewers. The
+stills are Blender stills by `pose_stills.py --lamp-in-eyes=0`, not the game's frames.
+
+## What is pushed, and what is not
+
+PUSHED on `agent/blender-look` (it holds main 8f7245d7, join 32; main did not move while this builder worked):
+
+| commit | what | moves the head? |
+|---|---|---|
+| 6f1b3722 | the lip's mend: `sculpt.carryFloor` (`sal.json`) and its 15 lines in `build_head.py` | yes: 12 shapes (mouthUpperUp left and right, ten visemes); 0 points at rest; no lid |
+| 99eb6118 | trial tools, the tables and keys of sheets Q and R | no |
+| 8c576e29 | each letter of sheet Q as a patch that builds again (`trials/letters/`), sheet S's table and key | no |
+| the commit that holds this file | this hand-over; sheet T's table, key and patch (`letters/ea.sal.patch`); sheet Q's table and key point to sheet S and carry the late find | no |
+
+NOT PUSHED, and why:
+- Every letter of the rest eye (E, H, A, G, D, C of sheet Q; the rims of sheet S; A of sheet T). They move the lid at rest
+  (all but D), so they wait for the manager's word (M82, M84). D (the lash line) moves no point but was not
+  named in the order as a thing to commit, so it is a trial too.
+- The trial code `trials/rides.patch` is in the repo as a patch and is NOT applied to `sculpt.py` or
+  `build_head.py`. Letters E, H, A and C and the rims need it.
+- The pictures. They are in `out/work/h12/send/` on this machine and went to the lead with heartbeats 2 and 3:
+  `rest_eye_sheet_Q`, `four_faces_sheet_Q` (and `.eyes`), `lip_pair_sheet_R` (and `.eyes`), `rest_eye_sheet_S`,
+  `rest_eye_sheet_T`, `four_faces_sheet_T` (and `.eyes`), each as `.jpg` (1568 wide) and `.png`. Sheet T went
+  with heartbeat 4.
+- No test of this builder's guards the lip's mend. `tests/look.clay.test.ts` is unchanged.
+
+The head on the tip (MEASURED, the one command, 153 s alone): film sha256
+`38c70f56f375143e18b641f946504184955a5af57a5efa3d951e511ad1781cb2`, rough
+`86cabb8eae29f82bde3614168260995c9ec51dafcb55a5e91747fe137f8e715b`; 17,777 and 7,902 points; the gate 3 files,
+14 of 14; `npx tsc --noEmit` exit 0. Before the mend (96483569): film `489d6fe3...`, rough `0319deb6...`, the
+eleventh's bytes again (MEASURED twice: the one command at the start, and `tb.sh` with
+`'sculpt/carryFloor/shapes=[]'` after the mend).
+
+## THE THIRTEENTH BUILDER'S FIRST JOBS (in this order)
+
+1. ASK THE LEAD FOR THE MANAGER'S WORD on the rest eye and for what the fresh reviewer said of sheet Q by
+   letter. Two letters are ready for it, each with its four faces beside F1's two panels: E of sheet Q (the
+   pouch that goes with the skin, tag N3; `four_faces_sheet_Q`) and A of sheet T (that pouch with the crease
+   and the hood, tag ea; `four_faces_sheet_T`). A of sheet T is the letter the lead's ruling on r36 asks for
+   (the pouch and the hood together, without the rolled lower lid). Nothing of the rest eye is committed
+   before the manager's word. If one is named: `git apply pipeline/blender/look/trials/rides.patch` (the
+   code), lay `trials/letters/N3.sal.patch` or `ea.sal.patch` on `sal.json`, run the one command, the gate,
+   `npx tsc --noEmit`, and commit the code and the file as ONE commit that says it moves the rest pose. With
+   the lip's mend in, the bytes will not be the key's (the keys' are without the mend): state the new sha256.
+2. A WORSE NUMBER OF THE POUCH FOUND LATE (8:58 PM): with the pouch (E of sheet Q, A of sheet T) the least
+   squeeze of eyeLookDown alone falls from 0.090 to 0.013, and mouthUpperUp's stretch p99 alone rises (right
+   1.657 to 1.696). Where on the head the 0.013 lies was NOT measured: read `record.json`'s `stretch` row
+   (`worst_at`) on a head built with `letters/build.sh N3`, and look at a still of eyeLookDown at 1, before the
+   pouch is offered again.
+3. THE RIM OF THE LOWER LID (sheet S) is two trials on B. NOT MEASURED: the rim on top of the pouch, the gate
+   and the through table on a rim head. The ridge made the strip under the opening lighter and drew no line
+   under itself (table below).
+4. THE LIP: why share 0.55 put one upper-tooth point into the build's through table (mouthUpperUpLeft at 1,
+   9.93 mm from the nearest soft face) is UNKNOWN; 0.5, 0.6, 0.65 and 0.8 put none. The committed share is 0.6.
+   The cigar's side of the lip got a little worse in three mixes and better in two (table below): build
+   nothing for it before the lead says so (the faces' owner has that place). No test guards the mend: a count
+   of `lip_back.py` needs Blender, so it is not a vitest test; a test on `record.json`'s `carry_floor` would
+   only say that the code ran.
+5. THE IRIS: letter G of sheet Q made the iris 18 degrees (25 before). `config/look.json` holds its own
+   `irisRadians 0.38` (not this folder's). UNKNOWN whether the game's look draws the head file's iris or its
+   own. Ask the lead before building on G's iris.
+
+## Worse first (all MEASURED; his left eye, file mm, unless said)
+
+| what | where | before | after |
+|---|---|---|---|
+| THE LIP'S MEND (COMMITTED, 6f1b3722): stretch p99 of a shape alone | viseme_TH / viseme_E | 1.681 / 2.065 | 1.683 / 2.070 |
+| the mend: least squeeze of a shape alone | viseme_aa | 0.213 | 0.212 |
+| the mend: pixels where the skin stands 0.5 mm or less behind the cigar, player's eye | clench 1, jawOpen 0.2, mouthUpperUp 0.3 | 75 px | 80 px |
+| the mend: the same | clench 1, mouthUpperUp 1 | 15 px | 25 px |
+| the mend: the same | the laugh's biggest pulse (mouthUpperUp 0.51) | 49 px | 52 px |
+| the mend: the same (BETTER) | clench 1, jawOpen 0.1, mouthUpperUp 0.5 / viseme_FF | 48 / 75 px | 32 / 68 px |
+| the mend: shapes changed | | - | 12: mouthUpperUp left / right by at most 2.22 / 2.35 mm; visemes FF 1.23, SS 1.06, DD 0.88, TH, CH, E, I 0.70, aa 0.53, nn 0.42, kk 0.35 mm |
+| the mend: points moved at rest | of 17,069 skin points | - | 0 |
+| the mend: the lip met from its back, player's eye / front | mouthUpperUp 0.2 with the laugh's other weights | 24 / 11 px | 0 / 0 px |
+| the mend: the same | 0.3 | 127 / 132 px | 0 / 0 px |
+| the mend: the same | 0.51, the laugh's biggest pulse | 445 / 311 px | 0 / 0 px |
+| the mend: the same | 0.6 / 0.8 / 1.0 | 585 / 252, 907 / 130, 798 / 4 px | 0 / 0 px each |
+| the mend: the same | the smile (row X) | 5 / 0 px | 5 / 0 px (not changed) |
+| the mend: stretch p99 / least squeeze of the shape alone | mouthUpperUpLeft | 1.691 / 0.078 | 1.665 / 0.195 |
+| what follows is on trials, none committed: | | B (T1 with m3) | the trial |
+| C of sheet Q (all five steps): folds over 40 / 60 / 90 degrees in the cheek's box | rest | 243 / 77 / 22 | 340 / 134 / 46 |
+| C: the same | the smile / face C | 305 / 89 / 12, 358 / 110 / 31 | 357 / 123 / 28, 394 / 131 / 44 |
+| H (the pouch and the bag closed all round): folds | rest / the smile | 243 / 77 / 22, 305 / 89 / 12 | 316 / 129 / 50, 340 / 125 / 28 |
+| E (the pouch, tag N3; FOUND LATE): least squeeze of a shape alone | eyeLookDownLeft and Right | 0.090 | 0.013 |
+| E: stretch p99 of a shape alone | mouthUpperUpRight / Left | 1.657 / 1.691 | 1.696 / 1.706 |
+| E (the pouch, tag N3): folds | rest | 243 / 77 / 22 | 275 / 87 / 28 |
+| E: the lids' gap, player's eye | rest / the smile | 10.9 / 6.2 | 10.8 / 6.1 |
+| E: stretch p99 of a shape alone | eyeBlinkLeft / eyeLookDownLeft | 3.22 / 3.02 | 3.30 / 3.09 |
+| E (BETTER): stretch p99 and folds | the smile | 2.697; 305 / 89 / 12 | 2.268; 293 / 86 / 12 |
+| E (BETTER): the same | face C | 2.819; 358 / 110 / 31 | 2.691; 316 / 108 / 28 |
+| E: the pouch in front of the lid's edge | rest | 4.3 mm | 9.3 mm |
+| G (the inner corner and the iris): folds over 40 | rest / the smile / face C | 243 / 305 / 358 | 264 / 319 / 391 |
+| G: stretch p99 of a shape alone | eyeLookUpLeft / eyeBlinkLeft | 1.37 / 3.22 | 1.68 / 3.38 |
+| G: white under the iris, the pupil's column | rest, front / player's eye | 0 / 0 px | 4 / 6 px |
+| G: the inner corner's box, darkest light; px under 90 (E of sheet O: 56; 20 px) | rest, front | 99; 0 px | 106; 0 px |
+| A (the crease over the lid): eyeWide alone, its farthest move; least squeeze of browInnerUp | | 6.1 mm; 0.631 | 4.9 mm; 0.533 |
+| A: the crease over the lid | rest, front / player's eye | 0.0 / 0.2 mm | 2.2 / 1.8 mm |
+| D (the lash line): the inner corner's box, darkest light; px under 90 (the line's inner end is drawn into the corner) | rest, front | 99; 0 px | 57; 25 px |
+| A of sheet T (the pouch with the crease and hood, tag ea): least squeeze of a shape alone | eyeLookDown / eyeLookUpLeft / eyeWideLeft / browInnerUp | 0.090 / 0.437 / 0.459 / 0.631 | 0.013 / 0.319 / 0.372 / 0.533 |
+| A of sheet T: folds | rest | 243 / 77 / 22 | 289 / 89 / 28 |
+| A of sheet T: the rough head's points | | 7,902 | 7,903 |
+| A of sheet T (BETTER): stretch p99 and folds | the smile | 2.697; 305 / 89 / 12 | 2.271; 303 / 84 / 12 |
+| A of sheet T (BETTER): the same | face C | 2.819; 358 / 110 / 31 | 2.691; 326 / 103 / 28 |
+| A of sheet T: the pouch; the crease over the lid (front) | rest | 4.3 mm; 0.0 mm | 9.3 mm; 2.2 mm |
+| A of sheet T: the lids' gap, player's eye | rest / smile / face C / scowl | 10.9 / 6.2 / 8.2 / 7.0 | 11.1 / 6.2 / 8.7 / 7.5 |
+| the rims of sheet S (thin / thicker): folds | rest | 243 / 77 / 22 | 249 / 81 / 22, 259 / 83 / 20 |
+| the rims: stretch p99 | the smile / face C | 2.697 / 2.819 | 2.725 / 2.848 (both) |
+| the rims: the pouch | rest | 4.3 mm | 3.9, 3.7 mm |
+| the rims: the rough head's points | | 7,902 | 7,900, 7,903 |
+| s1 (`eyeScale` 1.45 to 1.3, not on a sheet): the lids' gap, player's eye | rest / smile / face C / scowl | 10.9 / 6.2 / 8.2 / 7.0 | 9.5 / 5.2 / 7.0 / 5.9 |
+| s2 (`eyeSetBackM` 0.004 to 0.002, not on a sheet): folds | rest | 243 / 77 / 22 | 253 / 79 / 23 |
+
+The whole tables: `trials/sheets/rest_eye_sheet_Q.table.md`, `lip_pair_sheet_R.table.md`,
+`rest_eye_sheet_S.table.md`, `rest_eye_sheet_T.table.md`. The gate passed on each of sheet Q's eight heads and
+on the lip's head (NOT run on the heads of sheets S and T); the blink is shut on every letter; the build's
+through table counts the same points on B and on every letter of sheets Q and T.
+
+## What was found (MEASURED unless said)
+
+- WHY THE ELEVENTH'S POUCH (D of sheet O) COST THE SMILE: a late push of the sculpt is a part of space. A shape
+  that lifts the cheek carries points up the pouch's slope (2.47 mm a mm on D, 1.49 on B). D added 5.79 mm to
+  cheekSquint's built move. With `"rides"` a late push is read at the point's rest place, so it goes with the
+  skin. E rides 0.8, is deeper front to back, and pushes cheekSquint and mouthSmile 4 mm back there.
+- WHY THE LIP WAS MET FROM ITS BACK: between the nose and the lip the template's skin is about 10 mm tall and
+  the sculpt makes it 3.4 mm tall. The template lifts those points 5.2 to 8.2 mm; carried through the squeezed
+  band they came out with as little as 1.5 mm, while the lip's edge under them kept 6 to 7.5 mm.
+  `sculpt.carryFloor` makes the lift in the band no less than 0.6 of the template's own. By share (player's
+  eye, mouthUpperUp 0.2 / 0.3 / 0.51 / 0.6): 0.5 gives 0 / 0 / 1 / 45 px; 0.55 to 0.8 give 0.
+- THE DARK INNER END of sheet O's E was a gap: the corner stood 1.49 mm off the ball. G's corner stands 0.53 mm
+  off it and reads no pixel under 90.
+- NEITHER `eyeScale` 1.3 NOR `eyeSetBackM` 0.002 alone gives white under the iris (0 px both).
+- THE RIM OF THE LOWER LID: a "crease" of `sculpt/lateOps` with a depth under 0 is a ridge. Along the lower
+  lid's edge (two strengths, sheet S) it makes the first 5 px of skin under the opening 1 to 15 steps lighter
+  and draws no darker line under itself; it costs folds and 0.03 of stretch p99.
+- THE POUCH AND THE HOOD TOGETHER (A of sheet T) keeps the pouch's numbers in the smile and in face C (stretch
+  p99 2.271 and 2.691, under B's) and the crease's 2.2 mm; it has the worse numbers of both (the squeezes in
+  the table above; folds at rest 289 / 89 / 28).
+
+## Every command and its minutes (MEASURED here unless said; 4 cores)
+
+| command | what for | time |
+|---|---|---|
+| `git clone`, `npm ci`, `bash pipeline/blender/look/fetch_templates.sh` | set-up | not timed apart: the clone began at 7:53 PM and the first one command had ended, with its sha256 read, before 7:59 PM |
+| `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` | THE ONE COMMAND: both heads, the record, the stills, the checks | 153 s alone; 263 s the first time (downloads and trial builds beside it) |
+| `sha256sum out/work/look/ict_facekit/sal-head.film.glb out/work/look/ict_facekit/sal-head.rough.glb` | the two sha256 | under 1 s |
+| `npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts tests/look.clay.test.ts` | THE GATE: 3 files, 14 tests | 1.1 to 1.7 s |
+| `npx tsc --noEmit` | types | 1.8 s |
+| `STILLS=none bash pipeline/blender/look/trials/tb.sh <tag> [BASE=<json>] 'path=json' ...` | one trial head in a scratch tree | 19 to 26 s |
+| `bash pipeline/blender/look/trials/letters/build.sh [OLDLIP=1] <tag> ...` | a letter of sheet Q or A of sheet T again from its patch | 20 to 24 s a letter |
+| `bash pipeline/blender/look/trials/stills.sh "<rows>" <tag> ...` | stills, 860 px, both views, the lamp out of the eyes | 60 s for 4 heads of one row; 62 s for 2 heads of 2 rows; 64 s for 1 head of 4 rows |
+| `bash pipeline/blender/look/trials/line.sh <tag> ...` | folds, stretch, pouch, groove, gap, pupil in one line | about 4 s a head |
+| `python3 pipeline/blender/look/trials/eye_rows.py <tag,..> R,X,C,S,B` | the lids by row, both views | about 10 s for 8 heads of 5 rows |
+| `python3 pipeline/blender/look/trials/rest_eye.py <tag,..>` | the rest eye as numbers | under 5 s |
+| `python3 pipeline/blender/look/trials/eye_px.py out/work/h12/st <tag,..> front` | the eye of a still in pixels | under 1 s |
+| `python3 pipeline/blender/look/trials/corner.py <tag,..>`, `shape_diff.py <tag> ...` | the inner corner against the ball; what a trial changes | under 1 s each |
+| `bash pipeline/blender/look/trials/lip_counts.sh <tag> ...` | the lip met from its back, both views, 8 mixes | about 12 s a head |
+| `python3 pipeline/blender/look/trials/rest_letter_sheet.py <out> <stills> <A=tag,..> R "<line>"` | a rest sheet by letter | 2 s |
+| `python3 pipeline/blender/look/trials/pair_sheet.py <out> <stills> '<tag=letter,..>' '<row=label;..>' "<line>"` | two heads beside F1's two panels, and the eyes | 2 s |
+| `npx vitest run` | THE WHOLE RUN, alone | 856 s (14.3 min) |
+
+## The whole run
+
+`npx vitest run`, once, alone on the machine (nothing else running), started 8:40:50 PM MT, exit 0 in 856 s
+(vitest's own count 854.72 s). MEASURED: 177 files: 176 passed, 1 skipped, 0 failed; 1,889 tests: 1,863
+passed, 26 skipped, 0 failed. The skipped file is `tests/faces.body.sal.test.ts` (8 tests). The tree was the
+tip 8c576e29 (which holds main 8f7245d7, join 32, and the lip's mend) with two uncommitted edits of this
+builder in `trials/sheets/rest_eye_sheet_Q.key.txt` and `.table.md` (text only). The head files under
+`out/work/look/ict_facekit/` were the tip's (film 38c70f56...). The eleventh's whole run was of 466aa131,
+before join 32: 157 files, 2 failed (`tests/pipeline-faces.test.ts`, `tests/sound.notebuy.test.ts`). Neither
+fails here. It was NOT run again after the commit that holds this file (that commit changes no code, no test
+and no head file).
+
+## Traps
+
+- `tb.sh` builds from HEAD's `sal.json`. From 6f1b3722 on a trial called B has the lip's mend in it. The B of
+  sheets O to S is `STILLS=none bash pipeline/blender/look/trials/tb.sh B 'sculpt/carryFloor/shapes=[]'`
+  (film 489d6fe3...). Check the sha256 before using a head as B.
+- `tb.sh` copies the working tree's `.py` files: a letter that rides needs `rides.patch` applied for the build.
+  `letters/build.sh` does that and takes it off again. Never commit with it applied unless the manager has
+  named a letter that needs it.
+- `tb.sh` writes the points' dump (`out/work/h10/<tag>.npz`) only when `STILLS` is set (`STILLS=none`).
+  `line.sh`, `corner.py`, `shape_diff.py`, `rest_eye.py` and `eye_rows.py` read the dump.
+- `tb.sh` leaves a link `.tools` in every scratch tree. Remove them before the whole `npx vitest run`:
+  `find out/work -maxdepth 4 -name .tools -type l`, then `rm` each.
+- `eye_px.py` reads the iris by its colour. On a head with the lash line (D, C) and once on the thicker rim it
+  took in dark pixels of the lid's edge (the iris read 43 or 44 px for 38). Read its iris number with the still.
+- The lower lid's line of sheet S was read off B's points by hand. If the lid at rest moves, read it again.
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_eleven
 
 FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED BY THIS BUILDER: m3 (THE CHEEK'S SQUINT CLOSES THE EYE FROM

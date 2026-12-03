@@ -22,6 +22,8 @@ The blink is shut whole on every letter (gap 0.0, seen ball 0.0 mm2, both views)
 | E | folds at rest | 243 / 77 / 22 | 275 / 87 / 28 |
 | E, H | the lids' gap at rest / in the smile, player's eye | 10.9 / 6.2 | 10.8 / 6.1 |
 | E, H | stretch p99 of a shape alone: eyeBlinkLeft / eyeLookDownLeft | 3.22 / 3.02 | 3.30 / 3.09 |
+| E (found after the sheet was sent, 8:58 PM) | least squeeze of eyeLookDownLeft and Right alone | 0.090 | 0.013 |
+| E (the same) | stretch p99 of mouthUpperUpRight / Left alone | 1.657 / 1.691 | 1.696 / 1.706 |
 | G | folds at rest, over 40 / 60 | 243 / 77 | 264 / 78 |
 | G | folds in the smile | 305 / 89 / 12 | 319 / 90 / 12 |
 | G | folds in face C, over 40 / 60 | 358 / 110 | 391 / 116 |
@@ -70,7 +72,8 @@ The blink is shut whole on every letter (gap 0.0, seen ball 0.0 mm2, both views)
 - (b) H: the groove runs 59 mm from the inner corner round under the bag up toward the outer corner (its line spans
   43 mm across in the common frame; the opening is 33 mm wide on the built head). NOT MEASURED on the still: the bag's
   width over the opening's.
-  The thin rim of the lower lid (r36's 4) is NOT BUILT: no number of the sculpt gives it yet.
+  The thin rim of the lower lid (r36's 4): not on this sheet. Built later as two trials (sheet S,
+  `rest_eye_sheet_S.*`): a "crease" with a depth under 0 gives it.
 - (c) A: a crease 2.2 mm deep between the lid and the brow, riding. The gap at rest grows 0.3 mm and the pupil seen grows.
   The brows' shapes alone (the build's table), B to A: browDown moves 16.3 to 17.5 mm at its farthest, stretch p99 1.709 to
   1.651, squeeze least 0.324 to 0.315 (right 0.344 to 0.310); browInnerUp p99 1.310 to 1.270, squeeze least 0.631 to 0.533;

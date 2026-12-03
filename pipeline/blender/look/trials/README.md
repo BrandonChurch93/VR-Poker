@@ -89,3 +89,5 @@ A TRAP: `tb.sh` writes the points' dump (`out/work/h10/<tag>.npz`) only with `ST
 `sal.json` (it applies `rides.patch` for the length of the build and takes it off again). MEASURED:
 `bash pipeline/blender/look/trials/letters/build.sh OLDLIP=1 N3` gives film 0eb040e4cf864592, rough 9b92bfa678617870,
 the key's bytes, in 24 s. `sheets/rest_eye_sheet_S.*`: a thin rim along the lower lid (r36's 4) as two trials.
+`sheets/rest_eye_sheet_T.*` and `letters/ea.sal.patch`: the pouch of N3 with the crease and hood of c2 together
+(the lead's ruling on r36), one trial, beside B, c2 and N3; `letters/build.sh OLDLIP=1 ea` gives the key's bytes.
