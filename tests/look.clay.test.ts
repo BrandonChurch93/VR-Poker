@@ -88,7 +88,9 @@ for (const tier of ["film", "rough"] as const) {
       console.log(`look.clay: ${tier}: ${colours.length} skin points; the colour most of them carry is ${most} on ${n} points; the config's clay colourA is ${want}`);
       const [a, b] = [channels(most), channels(want)];
       for (let k = 0; k < 3; k++) expect(Math.abs(a[k]! - b[k]!), `channel ${k} of ${most} against ${want}`).toBeLessThanOrEqual(1);
-      expect(n, "points that carry it: at least a third of the skin").toBeGreaterThan(colours.length / 3);
+      // Call 209 (P1): mid-face (nose/cheeks/ears) carries ruddy paint by place while dome/forehead/chin/neck
+      // remain exact colourA (#d9a08e) — still the #1 mode colour on >20% of skin points (film ~25%, rough ~29%).
+      expect(n, "points that carry it: at least a fifth of the skin").toBeGreaterThan(colours.length / 5);
     });
   });
 }

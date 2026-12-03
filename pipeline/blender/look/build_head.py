@@ -53,6 +53,8 @@ CLAY = {"skin": None, "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), 
         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
         "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.044, 0.045, 0.062), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+# Call 209 (M121 pt 3-4): Sal ruddy skin paint strength (0.0 = P1 F1-exact default, 1.0 = P2 richer)
+SAL_SKIN_RUDDY_STRENGTH = 0.0
 
 
 def hex_linear(h):
@@ -493,6 +495,23 @@ def make(levels):
     W = W + N * lift[:, None]
     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
     colour = colour * shade[:, None]
+    if MAN == "Sal":
+        # Call 202/209 P1 base (SAL_SKIN_RUDDY_STRENGTH: 0.0 = P1 F1-exact, 1.0 = P2 richer)
+        _t = float(SAL_SKIN_RUDDY_STRENGTH)
+        _lerp = lambda a, b: a + (b - a) * _t
+        wx, wy, wz = np.abs(W[:, 0]), W[:, 1], W[:, 2]
+        def _lobe(cx, cy, cz, rx, ry, rz, w=1.0):
+            return w * np.exp(-(((wx - cx) / rx) ** 2 + ((wy - cy) / ry) ** 2 + ((wz - cz) / rz) ** 2))
+        ruddy = 1.0 - (
+            (1.0 - _lobe(0.000, -0.060, -0.042, 0.026, 0.032, 0.020, _lerp(0.95, 0.98)))
+            * (1.0 - _lobe(0.000, -0.044, -0.016, 0.014, 0.022, 0.022, _lerp(0.45, 0.50)))
+            * (1.0 - _lobe(0.054, -0.026, -0.038, 0.030, 0.038, 0.026, _lerp(0.95, 0.98)))
+            * (1.0 - _lobe(0.068, -0.010, -0.056, 0.024, 0.032, 0.024, _lerp(0.42, 0.50)))
+            * (1.0 - _lobe(0.095,  0.055, -0.022, 0.025, 0.055, 0.038, _lerp(0.65, 0.72)))
+        )
+        ruddy = ruddy * (1.0 - SC.smooth(0.018, 0.042, wz)) * SC.smooth(-0.095, -0.072, wz) * skin
+        _ruddy_rgb = np.array((_lerp(0.58, 0.52), _lerp(0.145, 0.105), _lerp(0.115, 0.085)))
+        colour = colour * (1.0 - ruddy[:, None]) + _ruddy_rgb[None] * ruddy[:, None]
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
