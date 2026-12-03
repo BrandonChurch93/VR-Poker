@@ -117,7 +117,16 @@ try {
     const row = args.beatRow || "sal.act.D2.10.1";
     const id = args.beatLine || "D2.10";
     const degrees = Number(args.beatDegrees || 30);
-    const aim = await page.evaluate(() => { const b = window.bench; b.view("body", 38); b.rest(); b.picture(); return b.boneNow("chest").at; });
+    // `--beatAim head`: aimed midway between his head's top at rest (places.json, head.top) and his two shoulder
+    // joints at rest, so that his whole head and both shoulders are in the still. Left out: at his chest at rest.
+    const top = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8")).head.top;
+    const aimed = args.beatAim === "head" ? "midway between his head's top and his two shoulder joints at rest" : "where his chest is at rest";
+    const aim = await page.evaluate(({ top, high }) => {
+      const b = window.bench; b.view("body", 38); b.rest(); b.picture();
+      if (!high) return b.boneNow("chest").at;
+      const l = b.boneNow("upper_arm_L").at, r = b.boneNow("upper_arm_R").at;
+      return [(l[0] + r[0]) / 2, ((l[1] + r[1]) / 2 + top[1]) / 2, (l[2] + r[2]) / 2];
+    }, { top, high: args.beatAim === "head" });
     for (const tick of String(args.beatTicks || "12,16,20,24,44,48,52,56").split(",").map(Number)) {
       await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, k, aim, degrees, tickHz }) => {
         const b = window.bench;
@@ -127,7 +136,7 @@ try {
         const joints = {};
         if (frames) for (const name of ["upper_arm_L", "upper_arm_R"]) { const at = b.boneNow(name).at; joints[name] = { at, px: b.px(at[0], at[1], at[2]) }; }
         return { ok: frames > 0, picture, numbers: { ...b.numbers(), joints, second: tick / tickHz } };
-      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: Math.floor(tick / k), from: "the player's eye", at: aim });
+      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: Math.floor(tick / k), from: "the player's eye", at: aim, aimed });
     }
     job.seconds.beat = (Date.now() - t0) / 1000;
   }
