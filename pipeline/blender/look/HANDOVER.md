@@ -1,3 +1,83 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_fifteen
+
+FIRST LINE: CALL 204 (`I2` EYE BASE + CALL 198 SHEETS) IS LANDED AND PUSHED ON `agent/blender-look` (`ed7e4bc4`), AND CALL 202 SAL-ONLY PAINTED SKIN TRIALS `P1` AND `P2` (TRIAL PATCHES ONLY; `build_head.py` AND `config/look.json` KEPT CLEAN AT `I2` UNPAINTED BASE) ARE BUILT, MEASURED IN EVEN UNGRADED LIGHT + LOOK 93 SEAT + SAL BENCH (FILM & ROUGH), AND RENDERED ON FOUR BLIND SHEETS WITH ONE SHARED BLIND KEY.
+
+Written 3 December 2026 (08:30 UTC / 3:30 AM EST). Branch `agent/blender-look` (merged `origin/main` `bf07070a`, M114–M116 logged; did NOT merge `agent/scene-sal`). Every claim below is marked `MEASURED`, `STATED`, or `UNKNOWN`. No head is called passed or "good".
+
+## What is pushed, and what is not
+
+PUSHED on `agent/blender-look`:
+
+| commit | what | moves the head? |
+|---|---|---|
+| `ed7e4bc4` | Call 204 (M116 pt 1–2): clean `--no-ff` merge of `origin/main` (`bf07070a`, M114–M116); applied `pipeline/blender/look/trials/letters/I2.build_head.patch` into `pipeline/blender/look/build_head.py`; added the 3 Call 198 blind sheets (`call198_bench_film_faces.jpg`, `call198_bench_rough_faces.jpg`, `call198_bench_eyes_lp.jpg`) beside `call198_bench.key.txt` in `pipeline/blender/look/trials/sheets/` | yes (lands `I2` eye base) |
+| this commit | Call 202 (M114 pt 2 + M115 pt 4): reproducible Sal-only painted skin trial patches `P1_skin.build_head.patch` and `P2_skin.build_head.patch` under `pipeline/blender/look/trials/letters/`; 4 blind sheets (`call202_seat_heads.jpg`, `call202_seat_full.jpg`, `call202_bench_film_faces.jpg`, `call202_bench_rough_faces.jpg`) + ONE shared blind key (`call202_skin.key.txt`) under `pipeline/blender/look/trials/sheets/`; this `HANDOVER.md` update (incl. M116 pt 3 + `r45` queued items before Look lock) | no (trials only; `build_head.py` & `config/look.json` remain clean `I2` unpainted base) |
+
+NOT PUSHED:
+- Trial GLBs and scratch renders under `out/work/c202/` (git-ignored).
+- `references/approved/` untouched (`git status --short references/approved` empty; `sha256sum -c references/approved/MANIFEST.sha256`: 15/15 OK).
+
+## Part 1 — Call 204 `I2` landing verification (MEASURED)
+
+- `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` on `ed7e4bc4`:
+  - `out/work/look/ict_facekit/sal-head.film.glb`: `67b3869d933d833a8646ac6d2cf92e5a79d9700546339dc5757e622c978e138c` (exact match to Call 198 `I2`)
+  - `out/work/look/ict_facekit/sal-head.rough.glb`: `7eab33871b6cee1c826d885be43ae801c03b357b101989853610bb24e69c9955` (exact match to Call 198 `I2`)
+- `tests/look.winding.test.ts`: 4/4 passed (`888/888` tris, `528/528` point normals out on both eyes, film & rough).
+- `tests/faces.head.test.ts`: 8/8 passed (68 shapes film / 53 rough; blink `left 0, right 0` pts showing on film & rough).
+- `tests/look.clay.test.ts`: 2/2 passed (mode colour `#d9a08e` on 9189/11701 film skin pts and 4452/6168 rough skin pts).
+
+## Part 2 — Call 202 Sal-only painted skin trial (M114 pt 2 + M115 pt 4, MEASURED, trials only)
+
+- **Design**: Painted in `pipeline/blender/look/build_head.py` (head `Col` vertex colour, right after filling skin with `main`'s `#d9a08e` and before `tints` and `hair`, so brows/lips are untouched and `rough` inherits vertex colours automatically). Soft Gaussian lobes on nose bulb/alae, nose bridge, cheek apples, outer cheek taper, and ears, with smooth Z-cutoffs keeping dome/forehead (`z > 0.042`) and chin (`z < -0.095`) 100% pale `main` `#d9a08e`.
+  - `P1` (`pipeline/blender/look/trials/letters/P1_skin.build_head.patch`): F1-exact strength, target ruddy linear RGB `(0.58, 0.145, 0.115)`. Film sha256 `1a366fb8ec543dd421ec8aaffa88bd9e64e45d5c8b30ff59f5613ad77bc26d59`; rough sha256 `ef2e3eae987b0e64ec6e7711091afe5e462699a70061ea8be5c4ad2f23682f4b`.
+  - `P2` (`pipeline/blender/look/trials/letters/P2_skin.build_head.patch`): richer strength, target ruddy linear RGB `(0.52, 0.105, 0.085)`. Film sha256 `e607842732d848eaa67c45a354ae141e8333992ce9872b347263bd3f5b8f98e3`; rough sha256 `a7caa73345fad24c8f3b0e2fe5429bae2e414f9a42e8750e5589d6e1a40bfbfa`.
+  - Comparisons: `main` (`I2` unpainted on `#d9a08e`, `67b3869d...` / `7eab3387...`) and `S1` (`I2` unpainted with flat `#c67668` from `origin/agent/world-skin` `s1_skin.patch`, `0798b395...` / `37762751...`; `config/look.json` restored immediately after `S1` render).
+- **Blind sheets & shared key (`pipeline/blender/look/trials/sheets/call202_skin.key.txt`)**:
+  - `call202_seat_heads.jpg` (1992×892), `call202_seat_full.jpg` (2200×584, Look 93 `--frame 0` unobstructed), `call202_bench_film_faces.jpg` (2344×1898), `call202_bench_rough_faces.jpg` (2344×1898).
+  - ONE shared blind key across all 4 sheets (stored apart, never on sheets): `D = P2`, `H = main`, `K = P1`, `W = S1`.
+  - Note on `call202_seat_full.jpg`: `src/world/bench/men.mjs` mounts the supplied `--head` on all 3 stand-in seats in the Look 93 harness (same as Call 200); the `P1`/`P2` patches themselves modify only Sal's `build_head.py`.
+
+### Measurements (`L* / C* / h`, cheek `Sat`, MEASURED)
+
+1. **Even light WITHOUT the page's grade** (`light=even`, `grade=none`, `600×600`, rest, film; F1 target STATED from M115 pt 4: dome `79.4/17.2/54.8`, forehead `77.8/18.0/55.5`, chin `64.0/21.7/54.2`, nose `70.7/29.3/46.6` [`1.63×` C*, `-8.9°`], cheeks `54.5/28.6/43.9` and `61.7/29.1/45.9` [`~1.6×` C*, `-9.6°` to `-11.6°`]):
+   - `main`: dome `68.2/24.6/43.2`, forehead `66.5/24.1/43.2`, nose `66.9/24.2/43.2` (`1.00×`, `0.0°`), cheek.L `65.4/23.9/43.3` (`0.99×`, `+0.1°`), cheek.R `65.3/23.9/43.2`, chin `62.8/23.2/43.2` | chkSat `0.344 / 0.344`
+   - `S1`: dome `56.0/34.8/35.1`, forehead `54.6/34.0/35.2`, nose `54.9/34.2/35.2` (`1.01×`, `0.0°`), cheek.L `53.5/33.8/35.2` (`0.99×`, `0.0°`), cheek.R `53.5/33.8/35.2`, chin `51.3/32.8/35.3` | chkSat `0.471 / 0.471`
+   - `P1`: dome `68.2/24.6/43.2`, forehead `66.5/24.1/43.2`, nose `55.9/35.7/33.8` (`1.48×`, `-9.4°`), cheek.L `53.1/37.2/33.1` (`1.54×`, `-10.1°`), cheek.R `53.0/37.2/33.1` (`1.54×`, `-10.1°`), chin `62.8/23.2/43.2` | chkSat `0.496 / 0.496`
+   - `P2`: dome `68.2/24.6/43.2`, forehead `66.5/24.1/43.2`, nose `52.2/37.7/32.6` (`1.57×`, `-10.7°`), cheek.L `48.8/40.0/31.8` (`1.66×`, `-11.4°`), cheek.R `48.7/40.0/31.8` (`1.66×`, `-11.4°`), chin `62.8/23.2/43.2` | chkSat `0.536 / 0.537`
+
+2. **Look 93 seat (`men.mjs`, `--frame 0`, `3566×2006`, `1:1` `360×360` crop) beside V1 copy**:
+   - `V1`: dome `74.5/38.4/56.4`, forehead `74.7/40.7/54.2`, nose `76.8/42.5/53.2`, cheek.L `46.4/50.4/42.5`, cheek.R `55.1/54.5/41.0`, chin `52.4/39.2/49.4` | chkSat `0.692 / 0.655`
+   - `main` film: dome `67.1/33.5/60.9`, forehead `71.3/31.7/62.7`, nose `78.8/26.1/67.2`, cheek.L `75.3/29.2/65.4`, cheek.R `74.7/29.5/65.0`, chin `84.3/21.6/69.9` | chkSat `0.386 / 0.392` (rough: `0.384 / 0.391`)
+   - `S1` film: dome `56.6/45.2/48.5`, forehead `60.1/45.7/48.8`, nose `69.1/40.1/53.5`, cheek.L `64.8/43.3/51.3`, cheek.R `64.1/43.6/51.0`, chin `75.7/35.7/56.5` | chkSat `0.551 / 0.556` (rough: `0.550 / 0.555`)
+   - `P1` film: dome `67.1/33.5/60.9`, forehead `71.3/31.7/62.7`, nose `70.2/39.7/53.0`, cheek.L `66.4/42.4/51.4`, cheek.R `65.4/43.3/50.7`, chin `84.3/21.6/69.9` | chkSat `0.535 / 0.546` (rough: `0.533 / 0.544`)
+   - `P2` film: dome `67.1/33.5/60.9`, forehead `71.3/31.7/62.7`, nose `66.7/44.2/49.5`, cheek.L `62.9/46.4/48.1`, cheek.R `61.8/47.4/47.3`, chin `84.3/21.6/69.9` | chkSat `0.577 / 0.588` (rough: `0.575 / 0.587`)
+
+3. **Sal bench (`grade=page`, player's eye, `R rest`, `600×600`, film / rough)**:
+   - `main` film: dome `72.8/31.2/62.9`, forehead `82.5/23.5/68.6`, nose `91.6/12.9/73.5`, cheek.L `87.7/17.9/71.5`, cheek.R `88.0/17.6/71.6`, chin `89.6/15.6/72.6` | chkSat `0.228 / 0.223` (rough: `0.226 / 0.223`)
+   - `S1` film: dome `61.3/46.4/48.7`, forehead `73.1/38.4/54.7`, nose `86.0/24.0/62.6`, cheek.L `80.1/31.6/58.9`, cheek.R `80.5/31.1/59.1`, chin `82.9/28.1/60.8` | chkSat `0.390 / 0.385` (rough: `0.389 / 0.385`)
+   - `P1` film: dome `72.8/31.2/62.9`, forehead `82.5/23.5/68.6`, nose `86.5/23.3/61.6`, cheek.L `79.5/33.6/56.1`, cheek.R `79.9/33.1/56.3`, chin `89.6/15.6/72.6` | chkSat `0.409 / 0.404` (rough: `0.407 / 0.403`)
+   - `P2` film: dome `72.8/31.2/62.9`, forehead `82.5/23.5/68.6`, nose `84.1/27.8/58.2`, cheek.L `75.6/40.4/51.5`, cheek.R `76.0/40.0/51.7`, chin `89.6/15.6/72.6` | chkSat `0.476 / 0.472` (rough: `0.474 / 0.471`)
+
+## Queued items before Look lock (M116 pt 3 + `r45`)
+
+1. **Eye highlight from the seat** (M116 pt 3): one still at rest (film & rough) plus a short run through blink and look turn, measuring highlight size in pixels and whether it holds or flickers (headset behavior `UNKNOWN`).
+2. **Smile & scowl highlight partly clipped by lids (`r46`)** (M116 pt 3): re-read when the upper lid is in hand (M110 pt 5); not lost in any of the 4 faces (Call 159).
+3. **`r46`'s 3 shared eye faults** (M116 pt 3):
+   - Iris is a flat disc with no darker ring at its edge.
+   - Sclera is evenly bright with no upper-lid shade.
+   - Thin reddish-brown seam inside the upper lid on rough.
+4. **Chuckle iris luminance gap (rough vs film)** (M116 pt 3): write one line explaining why the iris reads darker in chuckle on rough than on film (`38.0` vs `45.5`).
+5. **`r45`'s shared teeth/gum fault**: thin reddish seam along the upper teeth in chuckle.
+
+## Clean verification on `agent/blender-look` (MEASURED)
+
+- `git diff pipeline/blender/look/build_head.py config/look.json`: empty (`I2` unpainted base).
+- `git status --short references/approved`: empty.
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run` (solo, 889.70 s, while scratch `make_body.sh quick` body was in `out/work/sal/`): 182/183 test files passed (1914 passed, 2 skipped); the single failure was `tests/scene.sal.played.test.ts` checking `PLAYED.md` sha256 against the scratch quick-built body file. After moving the scratch quick body out of `out/work/sal/` into `out/work/c202/sal_body_quick/`: `npx vitest run tests/scene.sal.played.test.ts tests/look.winding.test.ts tests/look.clay.test.ts tests/look.lip.test.ts tests/faces.head.test.ts` passed 5/5 test files (24 passed, 1 skipped, 0 failed).
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_fourteen
 
 FIRST LINE: BASE `B` (`96483569`) IS RESTORED BYTE FOR BYTE ON `agent/blender-look` (`5f02073a`), `rides`/`ridesFromZ` CODE + `tests/look.rides.test.ts` AND `tests/look.lip.test.ts` ARE KEPT PASSING, AND CALL 198 LETTERS `I1` (IRIS COLOUR ALONE ON `B`) AND `I2` (`I1` + GLOSSY WET EYE WITH OVERHEAD LAMP CATCHLIGHT) ARE BUILT AS SCRATCH TRIALS ONLY AND RENDERED IN THE GAME'S OWN DRAWING (`bench.page.ts`, PLAYER'S EYE, `grade=page`, FILM AND ROUGH) ON THREE BLIND SHEETS WITH ONE SHARED BLIND KEY.
