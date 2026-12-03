@@ -58,7 +58,7 @@
   "eyeForwardOfHipsM": 0.125,
   "laughBeat": {
     "shoulderTurnDegAtBeat1": 9,
-    "shoulderRiseAtBeat1M": 0.0271,
+    "shoulderRiseAtBeat1M": 0.0324,
     "bones": {
       "shoulder_L": 1.0,
       "shoulder_R": 1.0
@@ -134,27 +134,27 @@
       ],
       [
         1.13,
-        0.262,
+        0.27,
         0.135,
         0.18,
         -0.035,
-        2.8
+        2.2
       ],
       [
         1.18,
-        0.264,
+        0.27,
         0.12,
         0.155,
         -0.035,
-        2.8
+        2.2
       ],
       [
         1.21,
-        0.212,
+        0.236,
         0.136,
         0.146,
         -0.025,
-        2.4
+        2.2
       ],
       [
         1.235,
@@ -491,12 +491,12 @@
   },
   "arm": {
     "shoulder": [
-      0.212,
+      0.246,
       -0.035,
       1.115
     ],
-    "upperM": 0.245,
-    "foreM": 0.235,
+    "upperM": 0.295,
+    "foreM": 0.25,
     "upperDir": [
       0.375,
       -0.02,
@@ -508,24 +508,24 @@
       -0.991
     ],
     "sleeveR": [
-      0.088,
-      0.08,
-      0.068
+      0.092,
+      0.105,
+      0.07
     ],
     "sleeveCapPad": {
-      "note": "Call 226 (M134 pt 5): squared, padded Italian shoulder corner on the outward (-v) side of the upper sleeve cap only; inward (armhole/trunk) side stays 0, deltoid at s>=0.165 stays 0, and all armature bones stay unchanged so the 143 solves are re-checked and not re-solved.",
-      "power": 1.2,
+      "note": "Call 234 (M141 pts 5a, 5b): broad round padded shoulder slope on the outward (-v) side of the upper sleeve cap; paired with wider shoulder bone (0.246 m) and widening sleeveR [0.092, 0.105, 0.070] for one smooth continuous round curve to the elbow with no angle, facets, or ridge.",
+      "power": 2.0,
       "profile": [
         [-0.052, 0.0],
         [-0.04, 0.008],
-        [-0.025, 0.020],
-        [-0.01, 0.031],
-        [0.012, 0.038],
-        [0.045, 0.040],
-        [0.082, 0.039],
-        [0.115, 0.024],
-        [0.145, 0.008],
-        [0.165, 0.0]
+        [-0.025, 0.015],
+        [-0.01, 0.021],
+        [0.01, 0.024],
+        [0.03, 0.023],
+        [0.055, 0.018],
+        [0.085, 0.011],
+        [0.115, 0.004],
+        [0.145, 0.0]
       ]
     },
     "sleeveEndsBeforeWristM": 0.021,

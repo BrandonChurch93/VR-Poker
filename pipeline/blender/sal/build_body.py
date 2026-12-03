@@ -1179,21 +1179,25 @@ def build_arms():
                 return 0.0
             amp = float(np.interp(s, _s, _v, left=0.0, right=0.0))
             return amp * (out ** _p)
-    st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.04, r0 * 0.72, r0 * 0.72], [-0.03, r0 * 0.85, r0 * 0.85], [-0.02, r0 * 0.94, r0 * 0.94]]
-    st += stations_between(0.0, l1, [r0, r0], [r1, r1], 0.028)
-    st += stations_between(l1 + 0.028, hem, [r1 * 0.985] * 2, [r2, r2], 0.028)
+    st = [[-0.052, r0 * 0.35, r0 * 0.35], [-0.044, r0 * 0.62, r0 * 0.62], [-0.036, r0 * 0.78, r0 * 0.78],
+          [-0.028, r0 * 0.88, r0 * 0.88], [-0.018, r0 * 0.95, r0 * 0.95], [-0.008, r0 * 0.99, r0 * 0.99]]
+    cap_end = min(0.12, l1 * 0.5)
+    r_cap_end = r0 + (r1 - r0) * (cap_end / l1)
+    st += stations_between(0.0, cap_end, [r0, r0], [r_cap_end, r_cap_end], 0.012)
+    st += stations_between(cap_end, l1, [r_cap_end, r_cap_end], [r1, r1], 0.022)[1:]
+    st += stations_between(l1 + 0.024, hem, [r1 * 0.985] * 2, [r2, r2], 0.026)
     st += [[hem, r2 - 0.004, r2 - 0.004], [hem - 0.035, r2 - 0.006, r2 - 0.006]]
-    frame, cum = tube(jk, joints, st, nring(28), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True, last_from=wb, pad=cap_pad)
+    frame, cum = tube(jk, joints, st, nring(36), bones, ref, fillet=0.04, blend=0.045, pre=pre, pre_until=0.03, mirror=True, last_from=wb, pad=cap_pad)
     # the seam where the sleeve is set into the shoulder, and the seam down the back of the sleeve
     P, Wt = [], []
-    n = nring(24)
+    n = nring(32)
     c, t, u, v = frame(0.012, ref)
     w = chain_w(0.012, cum, bones, 0.045, pre, 0.03, last_from=wb)
     for i in range(n + 1):
         a = 2 * math.pi * i / n
         d = u * math.cos(a) + v * math.sin(a)
         po = -v * cap_pad(0.012, a) if cap_pad is not None else 0.0
-        P.append([c + d * (r0 + 0.0002) + po - t * 0.005, c + d * (r0 + 0.0007) + po, c + d * (r0 + 0.0002) + po + t * 0.005])
+        P.append([c + d * (r0 + 0.0001) + po - t * 0.004, c + d * (r0 + 0.0004) + po, c + d * (r0 + 0.0001) + po + t * 0.004])
         Wt.append([w] * 3)
     grid(jk, P, Wt, centre=[c] * len(P), mirror=True)
     P, Wt = [], []

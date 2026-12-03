@@ -340,7 +340,8 @@ def solve(v):
             W[2] += lift
         l1, l2 = S['len'][sd]
         far = (l1 + l2) * 0.995
-        for _try in range(5):
+        h_pole = np.array(v[o + 9:o + 12], dtype=float)
+        for _try in range(8):
             to = W - Sp
             dist = np.linalg.norm(to)
             info['short'][k] = 0.0
@@ -351,23 +352,34 @@ def solve(v):
             a = (W - Sp) / dist
             x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
             hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
-            h = np.array(v[o + 9:o + 12])
-            h = _unit(h - np.dot(h, a) * a)
+            h = _unit(h_pole - np.dot(h_pole, a) * a)
             E = Sp + a * x + h * hgt
-            # the sleeve on the forearm: no point of it under the table's top (its hem is wider than the wrist is high)
+            # the sleeve on the forearm (up to the elbow): no point of it under the table's top
             f = (W - E) / np.linalg.norm(W - E)
             u1 = _unit(np.cross(f, [0.0, 0.0, 1.0]) if abs(f[2]) < 0.99 else [1.0, 0.0, 0.0])
             u2 = np.cross(f, u1)
             need = 0.0
+            need_elbow = 0.0
             for back, rad in S['sleeveRings']:
                 c = W - f * back
                 for ia in range(12):
                     ang = 2 * math.pi * ia / 12
                     q = c + (u1 * math.cos(ang) + u2 * math.sin(ang)) * rad
-                    need = max(need, _surface(q) + R['sleeveAboveTableM'] - q[2])
-            if need <= 1e-5:
+                    if back >= 0.15:
+                        # near the elbow, only lift when the ring actually enters the table radius (not the +20mm outer margin)
+                        rq = math.hypot(q[0], q[1] - S['tableY'])
+                        if rq < S['tableR']:
+                            surf = S['felt'] if rq < S['feltR'] else S['top']
+                            need_elbow = max(need_elbow, surf + R['sleeveAboveTableM'] - q[2])
+                    else:
+                        need = max(need, _surface(q) + R['sleeveAboveTableM'] - q[2])
+            if need <= 1e-5 and need_elbow <= 1e-5:
                 break
-            W = W + np.array([0.0, 0.0, need])
+            if need > 1e-5:
+                W = W + np.array([0.0, 0.0, need])
+            if need_elbow > 1e-5:
+                h_pole = h_pole + np.array([0.0, 0.0, need_elbow * 2.0])
+                W = W + np.array([0.0, 0.0, need_elbow * 0.5])
         # the sleeves stay out of the trunk: the elbow swings round the line from shoulder to wrist to where the
         # sleeve lies least deep in the trunk, and if that is not enough the wrist moves out of the trunk by what is left
         if S.get('solid') and R.get('sleeveOutOfTrunk', {}).get('on'):
@@ -384,7 +396,7 @@ def solve(v):
                 a = (W - Sp) / dist
                 x = (l1 * l1 - l2 * l2 + dist * dist) / (2 * dist)
                 hgt = math.sqrt(max(l1 * l1 - x * x, 0.0))
-                h0 = np.array(v[o + 9:o + 12])
+                h0 = h_pole.copy()
                 h0 = _unit(h0 - np.dot(h0, a) * a)
                 hb = np.cross(a, h0)
                 best = None
@@ -396,7 +408,16 @@ def solve(v):
                     pts, allow, isfore = _arm_rings(Sp, Et, W)
                     dep = _solid_depth(None, pts, smats)[0] - allow
                     wf, wu = max(float(dep[isfore].max()), 0.0), max(float(dep[~isfore].max()), 0.0)
-                    score = wf * 10 + wu                 # the lower sleeve first (it is seen), then the upper
+                    # also keep the swung arm clear of the table (true table radius)
+                    wt = 0.0
+                    for pq in pts:
+                        rq = math.hypot(pq[0], pq[1] - S['tableY'])
+                        if rq < S['tableR']:
+                            surf = S['felt'] if rq < S['feltR'] else S['top']
+                            dt = surf + R['sleeveAboveTableM'] - pq[2]
+                            if dt > wt:
+                                wt = dt
+                    score = wf * 10 + wu + wt * 20       # table and lower sleeve first, then upper sleeve
                     if best is None or score < best[0] - 1e-6:
                         best = (score, Et, pts, np.where(isfore, dep, -1.0), wf)
                     if score <= 0:
@@ -1179,8 +1200,8 @@ def run(G):
     ARMJ, l2 = G['B']['arm'], G['B']['arm']['foreM']
     hem = ARMJ['sleeveEndsBeforeWristM']
     r1, r2 = ARMJ['sleeveR'][1], ARMJ['sleeveR'][2]
-    # rings of the lower sleeve, as [how far back from the wrist, radius]: the hem with its seam and buttons, and two more up the forearm
-    S['sleeveRings'] = [[hem + b, r2 + (r1 - r2) * b / (l2 - hem) + 0.004] for b in (0.0, 0.06, 0.12)]
+    # rings of the lower sleeve, as [how far back from the wrist, radius]: hem up through the elbow
+    S['sleeveRings'] = [[hem + b, r2 + (r1 - r2) * b / (l2 - hem) + 0.004] for b in (0.0, 0.06, 0.12, 0.18, l2 - hem)]
     _setup(G)
     _rest_pose(G)
     _cover_setup(G)

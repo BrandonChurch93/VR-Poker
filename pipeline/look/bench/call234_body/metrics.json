@@ -1,0 +1,399 @@
+{
+  "call": "Call 234 (M141)",
+  "pixelRule": "Pixel rule (identical on V1, Before, After): 5-row vertical mean RGB strip [y-2..y+2]. Left sleeve cloth vs warm brown background: (G-B)<=5.8, not((G-B)>=4.5 and (R-B)>=44), (R-G)>=12, R>=35, 1D close r=3, first contiguous run >=14 px in [1010..1260]. Right sleeve cloth vs magenta curtain / grey beads: 15<=(R-G)<=53, (G-B)<=9.5, R>=38, 1D close r=1, rightmost contiguous run >=18 px in [1530..1700].",
+  "spans": {
+    "700": {
+      "v1": {
+        "row": 700,
+        "x0": 1104,
+        "x1": 1616,
+        "spanPx": 512
+      },
+      "before": {
+        "row": 700,
+        "x0": 1120,
+        "x1": 1593,
+        "spanPx": 473
+      },
+      "after": {
+        "row": 700,
+        "x0": 1113,
+        "x1": 1610,
+        "spanPx": 497
+      },
+      "deltaVsAutoV1Pct": -2.93,
+      "within5PctOfAutoV1": true
+    },
+    "760": {
+      "v1": {
+        "row": 760,
+        "x0": 1086,
+        "x1": 1645,
+        "spanPx": 559
+      },
+      "before": {
+        "row": 760,
+        "x0": 1095,
+        "x1": 1607,
+        "spanPx": 512
+      },
+      "after": {
+        "row": 760,
+        "x0": 1084,
+        "x1": 1659,
+        "spanPx": 575
+      },
+      "deltaVsAutoV1Pct": 2.86,
+      "within5PctOfAutoV1": true
+    },
+    "820": {
+      "v1": {
+        "row": 820,
+        "x0": 1043,
+        "x1": 1678,
+        "spanPx": 635
+      },
+      "before": {
+        "row": 820,
+        "x0": 1121,
+        "x1": 1628,
+        "spanPx": 507
+      },
+      "after": {
+        "row": 820,
+        "x0": 1047,
+        "x1": 1693,
+        "spanPx": 646
+      },
+      "deltaVsAutoV1Pct": 1.73,
+      "within5PctOfAutoV1": true
+    },
+    "840": {
+      "v1": {
+        "row": 840,
+        "x0": 1022,
+        "x1": 1694,
+        "spanPx": 672
+      },
+      "before": {
+        "row": 840,
+        "x0": 1090,
+        "x1": 1624,
+        "spanPx": 534
+      },
+      "after": {
+        "row": 840,
+        "x0": 1042,
+        "x1": 1684,
+        "spanPx": 642
+      },
+      "deltaVsAutoV1Pct": -4.46,
+      "within5PctOfAutoV1": true
+    }
+  },
+  "allWithin5PctOfAutoV1": true,
+  "point6TableEdge": {
+    "cause": "view (room.v1 locked 70 deg vertical FOV and -10.1 deg pitch)",
+    "railWorldRoomM": [
+      0.0,
+      0.752,
+      -0.6
+    ],
+    "eyeWorldRoomM": [
+      0.0,
+      1.2,
+      0.898
+    ],
+    "projectedRailRowPx": 890.45,
+    "v1PaintedRailRowPx": 977,
+    "seatHeightM": 0.45,
+    "salEyeHeightM": 1.302,
+    "headMountScale": 1.55
+  },
+  "determinism": {
+    "first": "c46c9c3167949a87789cfbd6fd43b7ebc7fe9094a740fda9e41733211c38a47c",
+    "second": "c46c9c3167949a87789cfbd6fd43b7ebc7fe9094a740fda9e41733211c38a47c",
+    "recordFirst": "4be81b121968658f245c862e39b507e2c0ef4f6ae52abfb234ee14f0a1e280df",
+    "recordSecond": "4be81b121968658f245c862e39b507e2c0ef4f6ae52abfb234ee14f0a1e280df"
+  },
+  "filmSummary": {
+    "totals": {
+      "points": 19250,
+      "triangles": 37484,
+      "meshes": 10,
+      "materialSlots": 8
+    },
+    "sizes": {
+      "standingM (config share x vinceStandingM)": 1.494,
+      "eyeZ": 1.302,
+      "headTopZ": 1.4647,
+      "standingBuiltM (the eyes held, the head at headMount.scale)": 1.5517,
+      "headScale": 1.55,
+      "trunkMoveSeatedM": -0.087,
+      "bodyLowestZ": 0.1739,
+      "bodyHighestZ": 1.1569,
+      "acrossShouldersM": 0.9206,
+      "acrossHandsM": 0.8977,
+      "trunkDepthM": 0.4423,
+      "handLengthM (wrist to the tip of the middle finger)": 0.2191,
+      "neckMiddleY": -0.0002
+    },
+    "performancesSolved": 143,
+    "stepsSolved": 1145,
+    "table": {
+      "sal_body": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_jacket": [
+        0.006,
+        2,
+        "sal.action.ask-for-cards.2"
+      ],
+      "sal_shirt": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_ring": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_buttons": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers": [
+        0.0,
+        0,
+        ""
+      ]
+    },
+    "layers": {
+      "sal_body under sal_shirt": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_body under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_shirt under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_shirt under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_waistcoat under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_tie under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ]
+    },
+    "through": {
+      "sal_body under sal_shirt": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_body under sal_jacket": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_shirt under sal_waistcoat": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_shirt under sal_jacket": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_waistcoat under sal_jacket": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_tie under sal_waistcoat": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_trousers under sal_waistcoat": [
+        0.0,
+        0,
+        "",
+        null
+      ],
+      "sal_trousers under sal_jacket": [
+        0.0,
+        0,
+        "",
+        null
+      ]
+    },
+    "armsInTrunk": {
+      "hand": {
+        "trunk": [
+          0.0,
+          0,
+          ""
+        ],
+        "thigh": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "lowerSleeve": {
+        "trunk": [
+          0.0,
+          0,
+          ""
+        ],
+        "thigh": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "upperSleeve": {
+        "trunk": [
+          0.0907,
+          127,
+          "sal.action.sip.3"
+        ],
+        "thigh": [
+          0.0,
+          0,
+          ""
+        ]
+      }
+    }
+  },
+  "roughSummary": {
+    "totals": {
+      "points": 7871,
+      "triangles": 15044,
+      "meshes": 10,
+      "materialSlots": 8
+    },
+    "performancesSolved": 143,
+    "table": {
+      "sal_body": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_jacket": [
+        0.001,
+        0,
+        "sal.action.deal.1"
+      ],
+      "sal_shirt": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_ring": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_buttons": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers": [
+        0.0,
+        0,
+        ""
+      ]
+    },
+    "layers": {
+      "sal_body under sal_shirt": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_body under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_shirt under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_shirt under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_waistcoat under sal_jacket": [
+        -0.0015,
+        1,
+        "sal.action.pull-in-the-pot.1"
+      ],
+      "sal_tie under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers under sal_waistcoat": [
+        0.0,
+        0,
+        ""
+      ],
+      "sal_trousers under sal_jacket": [
+        0.0,
+        0,
+        ""
+      ]
+    }
+  }
+}
