@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { look } from "../src/core/config";
 import type { FrameInfo } from "../src/core/world";
-import { buildLights, liveStrengths, type LightsNow } from "../src/world";
+import { buildLights, buildSmoke, liveLampCone, liveStrengths, type LightsNow } from "../src/world";
 
 const frame = (shutter = 0): FrameInfo => ({ tick: 0, shutter, next: null, frame: -1, seed: 1987, tier: "rough", diagnostic: "none", captions: false });
 const now = (lamp: number, bulb: [number, number, number] = [0.005, 1.61, -0.007], pivot: [number, number, number] = [0, 2.4, 0]): LightsNow => ({ lamp, neon: 1, bulb, pivot });
@@ -87,5 +87,44 @@ describe("the live lights on what moves", () => {
     const bounce = lights.group.getObjectByName("world.light.lamp-bounce") as THREE.Light;
     expect(bounce.intensity).toBeCloseTo(0.5 * look.lightGroups.lamp.baked * look.lightGroups.lamp.bounce.strength, 12);
     expect(liveStrengths({ lamp: 0.5, neon: 1 }).bounce).toBe(bounce.intensity);
+  });
+  it("give the live spot its own cone and shadow focus while leaving angleDegrees (72) and softness (0.55) intact for smoke and bake", () => {
+    const lampCfg = look.lightGroups.lamp;
+    // Smoke and room bake must still read 72 and 0.55.
+    expect(lampCfg.angleDegrees).toBe(72);
+    expect(lampCfg.softness).toBe(0.55);
+    const cone = liveLampCone(lampCfg);
+    expect(cone.angleDegrees).toBe(lampCfg.liveAngleDegrees);
+    expect(cone.softness).toBe(lampCfg.liveSoftness);
+    expect(cone.shadowFocus).toBe(lampCfg.liveShadowFocus);
+    // Fallback when live* keys are omitted.
+    expect(liveLampCone({ angleDegrees: 72, softness: 0.55, shadowFocus: 0.7 })).toEqual({
+      angleDegrees: 72,
+      softness: 0.55,
+      shadowFocus: 0.7,
+    });
+    // Live spot applies the live* numbers.
+    const lights = built();
+    expect(lights.lamp.angle).toBeCloseTo(THREE.MathUtils.degToRad(cone.angleDegrees), 12);
+    expect(lights.lamp.penumbra).toBe(cone.softness);
+    expect(lights.lamp.shadow.focus).toBe(cone.shadowFocus);
+    // Smoke still reads angleDegrees (72) and softness (0.55), not liveAngleDegrees/liveSoftness.
+    const smoke = buildSmoke(new THREE.Group(), "rough", [0, 1.53, 0], [1.2, 2.0, -1.9]);
+    let uSoft: THREE.Vector4 | null = null;
+    smoke.group.traverse((o) => {
+      const mat = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+      if (mat?.uniforms?.uSoft) uSoft = mat.uniforms.uSoft.value as THREE.Vector4;
+    });
+    expect(uSoft).not.toBeNull();
+    const expectedCos = Math.cos(THREE.MathUtils.degToRad(72));
+    expect(uSoft!.z).toBeCloseTo(expectedCos, 12);
+    expect(uSoft!.w).toBeCloseTo(0.5 * 0.55 * (1 - expectedCos), 12);
+    // From bulb y = 1.61 m, the live spot's inner cone and shadow cone cover the whole table (r = 0.60 m) at felt (y = 0.74 m) and +0.20 m above felt (y = 0.94 m).
+    const innerRad = THREE.MathUtils.degToRad(cone.angleDegrees * (1 - cone.softness));
+    const shadowRad = THREE.MathUtils.degToRad(cone.angleDegrees * cone.shadowFocus);
+    expect((1.61 - 0.74) * Math.tan(innerRad)).toBeGreaterThanOrEqual(0.6);
+    expect((1.61 - 0.94) * Math.tan(innerRad)).toBeGreaterThanOrEqual(0.6);
+    expect((1.61 - 0.74) * Math.tan(shadowRad)).toBeGreaterThanOrEqual(0.6);
+    expect((1.61 - 0.94) * Math.tan(shadowRad)).toBeGreaterThanOrEqual(0.6);
   });
 });

@@ -1,0 +1,10 @@
+MANAGER: (to the lead, 2:46 AM MT, Dec 3). M123, Sal's head polish: call 210.
+(Logged from session summary after compaction.)
+
+- Call 210: E1 (E1_polish.build_head.patch) lands in Sal's head base on agent/blender-look; E2 stays in the branch as trial record.
+- Report both GLB SHA-256s plus head triangles and draws on film and rough beside the 8e208cf9 base's.
+- Look-lock sheet additions:
+  1. All 4 faces from seat (catchlight at smile, chuckle, scowl).
+  2. Ember with lamp out (1 still from seat).
+  3. 1 line each on r51's 2 rough residuals from seat (thin red sliver at eye corner; crimson spot at chuckle mouth corner).
+  4. 1 line each on 5 items between head and F1 (brows, hair at temples, nose, folds, cigar leaf/band — order or why it stays).

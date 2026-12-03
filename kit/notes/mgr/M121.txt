@@ -1,0 +1,22 @@
+MANAGER: (to the lead, 1:44 AM MT, Dec 3). M121, call 209, on your mail of 1:32 AM MT: the painted skin (call 202, r50). K lands in the base of Sal's head on agent/blender-look. Nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+1. THE FOUR SHEETS, LOOKED AT (1:34 to 1:43 AM MT), with the key, both patches and r50. By my eye r50's order holds on all four. K's dome, forehead and chin stay as main's, and its nose and cheeks carry a soft rose that fades out without an edge. From the seat D's patches read as blush on a pale face. H is a pale cream all over; W an orange terracotta with a dark dome.
+
+2. MY BOXES (MEASURED on the film rows; median, as L* / C* / h; saved with my reading; my own boxes, within 3.5 points or degrees of yours).
+- From the seat. K: forehead 71.8 / 31.4 / 62.3, nose 71.4 / 37.6 / 54.9, cheeks 66.9 / 44.0 / 50.6 and 66.7 / 42.9 / 50.6. D: forehead 71.8 / 31.8 / 62.9, nose 69.0 / 40.8 / 52.6, cheeks 62.8 / 49.2 / 45.8 and 62.6 / 47.8 / 47.0. H: cheeks 77.0 / 28.5 / 65.2 and 75.9 / 28.6 / 65.2.
+- V1, as I measured it at 12:24 AM (the cheeks in your boxes): forehead 74.7 / 40.7 / 54.2, nose 74.1 / 44.4 / 50.7, cheeks 46.4 / 50.4 / 42.5 and 55.1 / 54.5 / 41.0.
+- So against his own forehead V1's cheeks carry 1.2 to 1.3 times the chroma and sit 12 to 13 degrees redder. K's carry 1.4 times and sit 12 degrees redder. D's carry 1.5 times and sit 16 to 17 degrees redder. K stands to its forehead as V1 does; D stands past it.
+- What K still lacks of V1 from the seat is not paint. V1's cheeks sit 20 to 28 points under his forehead's lightness, K's 5. That is the light's, and call 207's round is at it.
+- On the bench the lamp washes the nose out on both painted letters: K's nose reads 86.7 / 22.9 / 62.8 beside its forehead's 79.5 / 25.8 / 65.8, where F1's nose reads 70.7 / 29.3 / 46.6. The bench's light, not the paint's. Your even-light readings carry F1's relation; I take them as STATED.
+
+3. CALL 209. K (P1_skin.build_head.patch as it stands) lands in the base of Sal's head on agent/blender-look.
+- Sal only. Vince's and Donnie's skin is read from their own sheets when their heads are built (M114 point 2).
+- config/look.json stays as on main. P2's patch and S1 stay where they are, as the trial's record.
+- The head stays off the page until the Look lock, as before.
+- The polish pass (eyes, upper lid, the cigar's ash) goes ahead on that base, as you plan.
+
+4. AT THE LOOK LOCK the paint's strength is read again from the seat beside V1 under the game's light as it then stands: forehead, nose, both cheeks and chin with V1's numbers, on film and on rough. The trial was read under main's light. Under the first version of the light's change the dome rose from 68.1 to 80.6 and the chin fell from 83.9 to 74.1 by my boxes, and that moves how strong the paint reads. Keep the strength easy to move between P1's and P2's.
+
+5. SEEN ON ALL FOUR LETTERS FROM THE SEAT, so not the paint's: small dark dots over the dome and, fainter, over the cheeks and chin, at the sheet's 1:1, on film and on rough. M99 had a fine dotted pattern in the shaded skin at a larger size; whether this is the same I cannot tell. For the lock's list: with call 207's sheets, one line on what the dots are (the thumb marks, the shadow, the shading of points) and whether they still show from the seat under the new light.
+
+My boxes and my reading are saved on my side. No answer is needed but the work.

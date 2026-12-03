@@ -5,6 +5,7 @@
 //   npx tsx src/capture/testing/sirens.ts                 seeds 2, 3 and 1987, a siren due at minutes 7 and 14
 //   npx tsx src/capture/testing/sirens.ts 2 --due=5,9,13  the seeds named, a siren due at these minutes
 //   npx tsx src/capture/testing/sirens.ts --none          no siren: the night's chained hash as it stands today
+//   npx tsx src/capture/testing/sirens.ts --street=off    the room's own street switched off (`streetOff`), so only these sirens are due
 //
 // The siren's span is read from the shipped list (public/audio/manifest.json, record.sfx, the row's `sounding`),
 // the numbers the sound's `soundingSpanOf` gives. About 15 s a night.
@@ -13,12 +14,22 @@ import { readFileSync } from "node:fs";
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
+import * as room from "../../scenes/room";
 import { MOMENT } from "../../talk/data";
 import { sirenDue, sirensOf, type SirenRecord } from "../../talk";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../../talk/tuning";
 
 const MOST_TICKS = 400_000;
 const hz = config.clock.tickHz;
+
+/**
+ * The room's switch for tests: `streetOff(world)` of src/scenes/room/street.ts, which the room's index gives out
+ * (origin/agent/room-table, 374b2a4c; the lead's word of Dec 2, 2026, 5:31 PM MT). Read by name off the module,
+ * because the street reaches main in a join of its own: until then the room has no street, the name is not
+ * there, and there is nothing to switch off. Once it is on main this becomes the plain import
+ * `import { streetOff } from "../../scenes/room"`.
+ */
+const streetOff = (room as unknown as { streetOff?: (world: World) => void }).streetOff;
 
 /** The siren's span as the shipped list has it, or null when the list has no such row. */
 export const sirenSpanOfTheList = (file = "public/audio/manifest.json"): { start: number; end: number; seconds: number } | null => {
@@ -55,10 +66,15 @@ export interface SirenNight {
   saidAtStart: string[][];
 }
 
-/** Steps a whole night. `dueTicks`: the ticks from which a siren is due, in order. */
-export const sirenNight = (seed: number, dueTicks: readonly number[], span = sirenSpanOfTheList()): SirenNight => {
+/**
+ * Steps a whole night. `dueTicks`: the ticks from which a siren is due, in order. `street`: true leaves the
+ * room's own street on, as the game has it; false switches it off once, before the first tick, so that the
+ * only sirens of the night are the ones `dueTicks` asks for.
+ */
+export const sirenNight = (seed: number, dueTicks: readonly number[], span = sirenSpanOfTheList(), street = true): SirenNight => {
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
   const world = night.engine.world as World;
+  if (!street) streetOff?.(world);
   const due = [...dueTicks];
   const asked: SirenNight["asked"] = [];
   const lines: SaidLine[] = [];
@@ -124,5 +140,5 @@ if (ranByHand) {
   const named = args.filter((a) => /^\d+$/.test(a)).map(Number);
   const minutes = args.includes("--none") ? [] : (args.find((a) => a.startsWith("--due="))?.slice(6).split(",").map(Number) ?? [7, 14]);
   console.log(`the siren's span by the shipped list: ${JSON.stringify(sirenSpanOfTheList())}; the fall (the talk's tuning) ${TUNING.sirenFallSeconds} s; a siren due at minutes ${minutes.join(", ") || "none"}`);
-  for (const seed of named.length ? named : [2, 3, 1987]) for (const line of wordsOfSirens(sirenNight(seed, minutes.map((m) => Math.round(m * 60 * hz))))) console.log(line);
+  for (const seed of named.length ? named : [2, 3, 1987]) for (const line of wordsOfSirens(sirenNight(seed, minutes.map((m) => Math.round(m * 60 * hz)), sirenSpanOfTheList(), !args.includes("--street=off")))) console.log(line);
 }

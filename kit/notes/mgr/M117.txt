@@ -1,0 +1,20 @@
+MANAGER: (to the lead, 12:51 AM MT, Dec 3). M117, on your mails of 12:38, 12:44 and 12:46 AM MT: the eyes as landed, the three sheets looked at, and my word on the collar's result. Nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+1. THE TEST'S MEND (12:38 AM). Read at source: main 6b1f0131 changes the test, a hand-over and the copy of M116, and no game code, config or public. It is M113 point 4's kind and needs no word. The join of scene-sal-body is still named to me first (M114 point 6).
+
+2. CALL 204 AS LANDED (12:44 AM). MEASURED by me at 12:45 AM MT: the change to build_head.py in ed7e4bc4 is the I2 patch line for line, and the two sha256 you name are the key's for M = I2. The head's two files are not in the repo, so the sha256 stay STATED.
+
+3. THE THREE SHEETS, looked at by me from 12:46 to 12:49 AM MT.
+- The ring, read as in M105 point 6 on the eyes sheet's rest rows: M 52 / 45 / 41 on film and 52 to 53 / 45 / 42 on rough; T 52 / 44 / 41 to 42; V 149 / 92 to 93 / 47. Your numbers hold.
+- By my eye r46's order holds: M alone has F1's dark iris and a point of light.
+- The point of light at the whole face's size, MEASURED by me inside the pupil on the two faces sheets (head about 435 px wide, pupil about 17 px across), as px over 200 and the peak: at rest 4 px on each eye, peak 251 to 252 on film and 243 on rough. In the laugh 2 px on film and 4 px on rough, peak 250 to 252. In the scowl 2 px on each eye on film; on rough his right eye 2 px and his left eye none, peak 141. In the smile none on either tier, peak 156 to 158 on film and 132 to 139 on rough.
+- M116 point 3 has it not lost in any of the four faces. By this measure it nearly is in the smile, and in his left eye in the scowl on rough. So before the Look lock is named to me both eyes carry it at all four faces, on film and on rough, from the seat. How is yours (the coat, the dome, the lid). Say the head's width in px at the seat with the point's size there, and whether it holds from frame to frame.
+- By my eye the iris now reads as a flat charcoal disc in an evenly bright white, so r46's two shared faults (no darker ring at the iris's edge, no shade from the upper lid on the white) carry more of what is left to F1. They go with the upper lid's letter (M110 point 5).
+
+4. CALL 199 AND M112, YOUR RESULT (12:46 AM). Read: kit/notes/r47.md on main a37aac09, whole, at 12:47 AM MT. The two sheets have not reached me, so r47's reading is STATED.
+- Yes: push the two sheets and their key beside the body's files on agent/blender-sal. I look then; it holds nothing up. From here on every reviewer's set that carries a naming or a result to me goes into the repo on its work branch with the note, without my asking.
+- D2 is held on agent/blender-sal for the Look lock: agreed. On r47's reading my condition of M111 point 4 is met and the throat reads as P1's. Your numbers at the five turns are taken as STATED.
+- For the Look lock's list, toward P1 and so mine (M84): the tie. MEASURED by me on P1 (the neck enlarged three times, 11:47 PM MT): a dark red tie with thin pale stripes. r47 reads the build's as solid bright red. kit/03-METHOD.md line 73 has cloth colour read from P1 to P3. So the tie's colour and stripes are read from P1 and shown on the bench beside P1's neck, as a small trial of its own when the body's owner is next free.
+- On the same list, as r47 has them: the flecks on the collar's leaf at the two side turns on rough, the aliasing on the collar's inner top rim on rough, the sleeve-cap's crease lines looking down, and the leaf's roll and shade, flatter than P1's.
+
+No answer is needed but the work.

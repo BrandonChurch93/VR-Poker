@@ -1,0 +1,18 @@
+[
+  {
+    "name": "main",
+    "main": true
+  },
+  {
+    "name": "L1",
+    "lamp": { "angleDegrees": 42, "softness": 0.25 },
+    "wide": { "up": 0.0, "strength": 2.8, "angleDegrees": 89, "softness": 0.1, "decay": 0 },
+    "bounce": { "sky": "#ffe6c2", "ground": "#000000", "strength": 1.4 }
+  },
+  {
+    "name": "L2",
+    "lamp": { "angleDegrees": 42, "softness": 0.25 },
+    "wide": { "up": 0.0, "strength": 2.2, "angleDegrees": 89, "softness": 0.1, "decay": 0 },
+    "bounce": { "sky": "#ffe6c2", "ground": "#000000", "strength": 2.2 }
+  }
+]
