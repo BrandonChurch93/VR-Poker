@@ -1,0 +1,409 @@
+{
+  "ipd_px": 188.17,
+  "pL_proj": [
+    253.32,
+    286.5
+  ],
+  "pR_proj": [
+    441.48,
+    286.5
+  ],
+  "spans_px": {
+    "head_width_temples": 441.0,
+    "head_width_cheeks": 450.0,
+    "head_width_jaw": 444.0,
+    "head_width_ears": 504.0,
+    "pupil_to_crown": 242.5,
+    "pupil_to_chin_bottom": 396.5,
+    "ear_top_from_pupil": -6.5,
+    "ear_bottom_from_pupil": 156.5,
+    "pupil_to_nose_base": 121.5,
+    "nose_width_wings": 130.0,
+    "pupil_to_lip_line": 178.5,
+    "mouth_width": 240.8,
+    "eye_opening_width": 80.0,
+    "eye_opening_height": 32.0
+  },
+  "spans_ipd": {
+    "head_width_temples": 2.3436,
+    "head_width_cheeks": 2.3915,
+    "head_width_jaw": 2.3596,
+    "head_width_ears": 2.6784,
+    "pupil_to_crown": 1.2887,
+    "pupil_to_chin_bottom": 2.1071,
+    "ear_top_from_pupil": -0.0345,
+    "ear_bottom_from_pupil": 0.8317,
+    "pupil_to_nose_base": 0.6457,
+    "nose_width_wings": 0.6909,
+    "pupil_to_lip_line": 0.9486,
+    "mouth_width": 1.2797,
+    "eye_opening_width": 0.4251,
+    "eye_opening_height": 0.1701
+  },
+  "markers": {
+    "crown_y": 44.0,
+    "chin_bottom_y": 683.0,
+    "y_temples": 234.94142,
+    "x_tL": 127.0,
+    "x_tR": 568.0,
+    "y_cheeks": 376.8216,
+    "x_cL": 125.0,
+    "x_cR": 575.0,
+    "y_jaw": 489.72360000000003,
+    "x_jL": 133.0,
+    "x_jR": 577.0,
+    "ear_top_y": 280.0,
+    "ear_bot_y": 443.0,
+    "ear_xL": 95.0,
+    "ear_xR": 599.0,
+    "nose_base_y": 408.0,
+    "nose_xL": 285.0,
+    "nose_xR": 415.0,
+    "lip_line_y": 465.0,
+    "mouth_xL": 227.0,
+    "mouth_xR": 467.79999999999995,
+    "eye_L_box": {
+      "x0": 206.3,
+      "x1": 285.3,
+      "y0": 273.5,
+      "y1": 304.5,
+      "w": 80.0,
+      "h": 32.0
+    },
+    "eye_R_box": {
+      "x0": 409.5,
+      "x1": 488.5,
+      "y0": 273.5,
+      "y1": 304.5,
+      "w": 80.0,
+      "h": 32.0
+    }
+  },
+  "lab": {
+    "bg_rgb": [
+      217.9,
+      218.1,
+      217.9
+    ],
+    "f1_cheeks_L": [
+      56.4,
+      64.7
+    ],
+    "built_cheeks_L": [
+      58.0,
+      77.7
+    ],
+    "built_eye_L": {
+      "iris_lower_Lab": [
+        15.7,
+        3.1,
+        2.6
+      ],
+      "pupil_5px_Lab": [
+        5.9,
+        1.6,
+        1.1
+      ],
+      "pupil_diam_px": 29,
+      "ur_highlight_L": 100.0
+    },
+    "built_eye_R": {
+      "iris_lower_Lab": [
+        17.8,
+        4.6,
+        3.9
+      ],
+      "pupil_5px_Lab": [
+        7.1,
+        2.1,
+        1.5
+      ],
+      "pupil_diam_px": 25,
+      "ur_highlight_L": 100.0
+    },
+    "f1_eye_L": {
+      "iris_lower_Lab": [
+        17.8,
+        1.3,
+        0.5
+      ],
+      "pupil_5px_Lab": [
+        8.1,
+        1.3,
+        -1.9
+      ],
+      "pupil_diam_px": 25,
+      "ur_highlight_L": 99.9
+    },
+    "f1_eye_R": {
+      "iris_lower_Lab": [
+        18.5,
+        3.4,
+        3.7
+      ],
+      "pupil_5px_Lab": [
+        5.7,
+        0.8,
+        0.3
+      ],
+      "pupil_diam_px": 29,
+      "ur_highlight_L": 98.2
+    },
+    "skin_patches_built": {
+      "forehead": [
+        77.5,
+        12.3,
+        17.9
+      ],
+      "cheek_L": [
+        58.0,
+        17.5,
+        16.7
+      ],
+      "cheek_R": [
+        77.7,
+        19.2,
+        18.8
+      ],
+      "nose_tip": [
+        63.3,
+        18.5,
+        17.8
+      ],
+      "chin": [
+        45.8,
+        10.9,
+        13.2
+      ]
+    },
+    "skin_patches_f1": {
+      "forehead": [
+        77.7,
+        10.2,
+        14.9
+      ],
+      "cheek_L": [
+        56.4,
+        21.8,
+        20.5
+      ],
+      "cheek_R": [
+        64.7,
+        18.2,
+        20.6
+      ],
+      "nose_tip": [
+        51.5,
+        22.8,
+        20.4
+      ],
+      "chin": [
+        68.4,
+        12.4,
+        17.9
+      ]
+    },
+    "nose_dark_band_rows": [
+      391,
+      423
+    ]
+  },
+  "blink_check": {
+    "inner_L_min_rgb": [
+      136,
+      83,
+      70
+    ],
+    "inner_R_min_rgb": [
+      149,
+      87,
+      72
+    ],
+    "outer_L_min_rgb": [
+      83,
+      56,
+      50
+    ],
+    "outer_R_min_rgb": [
+      196,
+      135,
+      117
+    ]
+  },
+  "eye_wide": {
+    "w": 81.0,
+    "h": 49.0,
+    "ratio": 0.605
+  },
+  "table": [
+    {
+      "key": "head_width_temples",
+      "label": "Head width at temples",
+      "f1_px": 443.0,
+      "built_px": 441.0,
+      "delta_px": -2.0,
+      "f1_ipd": 2.3542,
+      "built_ipd": 2.3436,
+      "pct": -0.45,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "head_width_cheeks",
+      "label": "Head width at cheeks",
+      "f1_px": 444.0,
+      "built_px": 450.0,
+      "delta_px": 6.0,
+      "f1_ipd": 2.3595,
+      "built_ipd": 2.3915,
+      "pct": 1.36,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "head_width_jaw",
+      "label": "Head width at jaw",
+      "f1_px": 431.0,
+      "built_px": 444.0,
+      "delta_px": 13.0,
+      "f1_ipd": 2.2904,
+      "built_ipd": 2.3596,
+      "pct": 3.02,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "head_width_ears",
+      "label": "Head width across ears",
+      "f1_px": 494.0,
+      "built_px": 504.0,
+      "delta_px": 10.0,
+      "f1_ipd": 2.6252,
+      "built_ipd": 2.6784,
+      "pct": 2.03,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "pupil_to_crown",
+      "label": "Pupil line to crown",
+      "f1_px": 242.5,
+      "built_px": 242.5,
+      "delta_px": 0.0,
+      "f1_ipd": 1.2887,
+      "built_ipd": 1.2887,
+      "pct": 0.0,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "pupil_to_chin_bottom",
+      "label": "Pupil line to chin bottom",
+      "f1_px": 395.5,
+      "built_px": 396.5,
+      "delta_px": 1.0,
+      "f1_ipd": 2.1018,
+      "built_ipd": 2.1071,
+      "pct": 0.25,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "ear_top_from_pupil",
+      "label": "Ear top row (from pupil)",
+      "f1_px": 1.5,
+      "built_px": -6.5,
+      "delta_px": -8.0,
+      "f1_ipd": 0.008,
+      "built_ipd": -0.0345,
+      "pct": -5.0,
+      "gate": "P1_IPD",
+      "passed": true
+    },
+    {
+      "key": "ear_bottom_from_pupil",
+      "label": "Ear bottom row (from pupil)",
+      "f1_px": 160.0,
+      "built_px": 156.5,
+      "delta_px": -3.5,
+      "f1_ipd": 0.8503,
+      "built_ipd": 0.8317,
+      "pct": -2.19,
+      "gate": "P1_PCT",
+      "passed": true
+    },
+    {
+      "key": "pupil_to_nose_base",
+      "label": "Nose base (row below pupil)",
+      "f1_px": 116.5,
+      "built_px": 121.5,
+      "delta_px": 5.0,
+      "f1_ipd": 0.6191,
+      "built_ipd": 0.6457,
+      "pct": 4.3,
+      "gate": "P2_PX",
+      "passed": true
+    },
+    {
+      "key": "nose_width_wings",
+      "label": "Nose width at visible wings",
+      "f1_px": 135.0,
+      "built_px": 130.0,
+      "delta_px": -5.0,
+      "f1_ipd": 0.7174,
+      "built_ipd": 0.6909,
+      "pct": -3.69,
+      "gate": "P2_PX",
+      "passed": true
+    },
+    {
+      "key": "pupil_to_lip_line",
+      "label": "Mouth line (row below pupil)",
+      "f1_px": 176.5,
+      "built_px": 178.5,
+      "delta_px": 2.0,
+      "f1_ipd": 0.938,
+      "built_ipd": 0.9486,
+      "pct": 1.13,
+      "gate": "P2_PX",
+      "passed": true
+    },
+    {
+      "key": "mouth_width",
+      "label": "Mouth width (visible)",
+      "f1_px": 194.0,
+      "built_px": 240.8,
+      "delta_px": 46.8,
+      "f1_ipd": 1.031,
+      "built_ipd": 1.2797,
+      "pct": 24.12,
+      "gate": "INFO",
+      "passed": true
+    },
+    {
+      "key": "eye_opening_width",
+      "label": "Eye opening width",
+      "f1_px": 81.0,
+      "built_px": 80.0,
+      "delta_px": -1.0,
+      "f1_ipd": 0.4305,
+      "built_ipd": 0.4251,
+      "pct": -1.25,
+      "gate": "P2_PX",
+      "passed": true
+    },
+    {
+      "key": "eye_opening_height",
+      "label": "Eye opening height",
+      "f1_px": 29.5,
+      "built_px": 32.0,
+      "delta_px": 2.5,
+      "f1_ipd": 0.1568,
+      "built_ipd": 0.1701,
+      "pct": 8.48,
+      "gate": "P2_PX",
+      "passed": true
+    }
+  ],
+  "f1_tile_sheet_jpeg_mean_abs_err": 1.732
+}

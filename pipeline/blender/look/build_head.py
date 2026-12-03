@@ -194,28 +194,33 @@ def make_ember_textures(size=512):
     emit = np.zeros((size, size, 4), dtype=np.float32)
     emit[:, :, 3] = 1.0
 
-    # Dense glowing red-orange coal bed filling the interior (re < 0.80)
-    coal_bed = np.clip(1.0 - (re - 0.56) / 0.28, 0.0, 1.0)
-    # Continuous deep red-orange hot bed base so it reads as a dense glowing bed (NOT sparse dots on black!)
-    bed_var = 0.65 + 0.35 * np.sin(u * 13.0 + np.cos(v * 11.0)) * np.cos(v * 15.0 - np.sin(u * 9.0))
-    bed_r = coal_bed * (0.78 + 0.22 * bed_var)
-    bed_g = coal_bed * (0.16 + 0.14 * bed_var)
-    bed_b = coal_bed * (0.015 + 0.015 * bed_var)
-    base[:, :, 0] = np.maximum(base[:, :, 0], bed_r)
-    base[:, :, 1] = np.maximum(base[:, :, 1], bed_g)
-    base[:, :, 2] = np.maximum(base[:, :, 2], bed_b)
-    emit[:, :, 0] = np.maximum(emit[:, :, 0], bed_r * 0.95)
-    emit[:, :, 1] = np.maximum(emit[:, :, 1], bed_g * 0.95)
-    emit[:, :, 2] = np.maximum(emit[:, :, 2], bed_b * 0.95)
+    # M143 pt 4(i): dark craggy charcoal-ash crust with scattered glowing ember spots (NOT a bright uniform disc!)
+    coal_bed = np.clip(1.0 - (re - 0.62) / 0.28, 0.0, 1.0)
+    # Dark ash crust covers ~65-70% of the burnt face; only deep glowing fissures & scattered ember spots peek through
+    crust_noise = (
+        np.sin(u * 17.0 + np.cos(v * 13.0) * 1.6) * np.cos(v * 19.0 - np.sin(u * 11.0) * 1.5)
+        + 0.45 * np.sin(u * 31.0 - v * 27.0)
+    )
+    # Only the narrowest crevices between ash chunks glow softly deep red
+    fissure = np.clip((0.18 - np.abs(crust_noise)) / 0.18, 0.0, 1.0) ** 2.0 * coal_bed
+    bed_r = fissure * 0.65
+    bed_g = fissure * 0.10
+    bed_b = fissure * 0.01
+    base[:, :, 0] = np.maximum(base[:, :, 0], bed_r * 0.85)
+    base[:, :, 1] = np.maximum(base[:, :, 1], bed_g * 0.85)
+    base[:, :, 2] = np.maximum(base[:, :, 2], bed_b * 0.85)
+    emit[:, :, 0] = np.maximum(emit[:, :, 0], bed_r * 0.90)
+    emit[:, :, 1] = np.maximum(emit[:, :, 1], bed_g * 0.90)
+    emit[:, :, 2] = np.maximum(emit[:, :, 2], bed_b * 0.90)
 
-    # Dense packed bright orange, amber, and yellow glowing coal granules across the bed
-    n_specks = 1600
+    # Scattered crisp glowing ember spots peeking through the dark ash crust
+    n_specks = 420
     for i in range(n_specks):
-        sr = math.sqrt(float(rng.uniform(0.0, 1.0))) * 0.82
+        sr = math.sqrt(float(rng.uniform(0.0, 1.0))) * 0.80
         sa = float(rng.uniform(0.0, 2.0 * math.pi))
         cx = (sr * math.cos(sa) * 0.5 + 0.5) * size
         cy = (sr * math.sin(sa) * 0.5 + 0.5) * size
-        rad_px = float(rng.uniform(3.2, 8.5)) * (1.12 - 0.36 * sr)
+        rad_px = float(rng.uniform(2.0, 5.2)) * (1.08 - 0.32 * sr)
         x0, x1 = max(0, int(cx - rad_px * 2 - 1)), min(size, int(cx + rad_px * 2 + 2))
         y0, y1 = max(0, int(cy - rad_px * 2 - 1)), min(size, int(cy + rad_px * 2 + 2))
         if x0 >= x1 or y0 >= y1:
@@ -223,27 +228,26 @@ def make_ember_textures(size=512):
         dx = xx[y0:y1, x0:x1] - cx
         dy = yy[y0:y1, x0:x1] - cy
         d2 = (dx * dx + dy * dy) / (rad_px * rad_px)
-        w = np.exp(-d2 * 1.25) * coal_bed[y0:y1, x0:x1]
+        w = np.exp(-d2 * 1.85) * coal_bed[y0:y1, x0:x1]
         hot = float(rng.uniform(0.0, 1.0))
-        if hot > 0.62:
-            col = np.array((1.00, 0.84, 0.16), dtype=np.float32)
-            em_gain = 1.65
-        elif hot > 0.20:
-            col = np.array((1.00, 0.38, 0.03), dtype=np.float32)
-            em_gain = 1.35
+        if hot > 0.72:
+            col = np.array((1.00, 0.76, 0.14), dtype=np.float32)
+            em_gain = 1.85
+        elif hot > 0.30:
+            col = np.array((1.00, 0.30, 0.02), dtype=np.float32)
+            em_gain = 1.45
         else:
-            col = np.array((0.96, 0.14, 0.01), dtype=np.float32)
-            em_gain = 1.05
+            col = np.array((0.90, 0.10, 0.01), dtype=np.float32)
+            em_gain = 1.10
         for ch in range(3):
-            base[y0:y1, x0:x1, ch] = np.maximum(base[y0:y1, x0:x1, ch], w * col[ch])
+            base[y0:y1, x0:x1, ch] = np.maximum(base[y0:y1, x0:x1, ch], w * col[ch] * 0.92)
             emit[y0:y1, x0:x1, ch] = np.maximum(emit[y0:y1, x0:x1, ch], w * col[ch] * em_gain)
 
-    # Dark charred ash fissure veins breaking up the dense bed organically
-    cracks = np.sin(u * 21.0 + np.sin(v * 12.0) * 1.9) * np.cos(v * 19.0 - np.cos(u * 14.0) * 1.7)
-    crack_mask = np.clip((np.abs(cracks) - 0.04) / 0.12, 0.0, 1.0)
+    # Dark charred ash chunks sitting over parts of the ember bed so the crust dominates (~65% dark ash)
+    ash_chunk = np.clip((crust_noise - 0.18) / 0.28, 0.0, 1.0)
     for ch in range(3):
-        emit[:, :, ch] *= (0.22 + 0.78 * crack_mask)
-        base[:, :, ch] = base[:, :, ch] * (0.35 + 0.65 * crack_mask) + ash_val * 0.45 * (1.0 - crack_mask)
+        emit[:, :, ch] *= (1.0 - 0.88 * ash_chunk)
+        base[:, :, ch] = base[:, :, ch] * (1.0 - 0.80 * ash_chunk) + ash_val * 0.75 * ash_chunk
 
     img_base = _pack_rgba_image("cigar_ember_base", base, colorspace="sRGB")
     img_emit = _pack_rgba_image("cigar_ember_emit", emit, colorspace="sRGB")
@@ -676,14 +680,15 @@ def make(levels):
         m = SC.relief_mask(P0, r) * skin
         groove = SC.strokes(P0, r["strokes"]) if "strokes" in r else None      # strokes in the strip: ridges and grooves
         if r.get("clay", "hair") == "hair":
-            # Call 227 (e): smooth hair lift across vertex rings & taper strokes near boundary to kill saw-tooth steps
-            m_smooth = _smooth_vertex_field(m, H["polys"], len(W), iters=3, lam=0.45) * skin
-            g_edge = groove * SC.smooth(0.18, 0.72, m_smooth) if groove is not None else 0.0
-            r_lift = m_smooth * r["heightM"] * (1.0 - r["strokes"]["depthShare"] * g_edge if groove is not None else 1.0)
-            lift += _smooth_vertex_field(r_lift, H["polys"], len(W), iters=2, lam=0.35) * skin
-            hair = np.maximum(hair, SC.smooth(0.12, 0.58, m_smooth) * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else SC.smooth(0.12, 0.58, m_smooth))
+            # M143 pt 4(e): crisp combed strands on Sal's temple hair (less smoothing so combed ridges read clearly)
+            m_smooth = _smooth_vertex_field(m, H["polys"], len(W), iters=2, lam=0.35) * skin
+            g_edge = groove * SC.smooth(0.15, 0.62, m_smooth) if groove is not None else 0.0
+            depth_sh = min(0.95, r["strokes"]["depthShare"] * (1.45 if MAN == "Sal" else 1.0)) if groove is not None else 0.0
+            r_lift = m_smooth * r["heightM"] * (1.0 - depth_sh * g_edge if groove is not None else 1.0)
+            lift += _smooth_vertex_field(r_lift, H["polys"], len(W), iters=1, lam=0.20) * skin
+            hair = np.maximum(hair, SC.smooth(0.12, 0.55, m_smooth) * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else SC.smooth(0.12, 0.55, m_smooth))
             if groove is not None:
-                hair_groove = np.maximum(hair_groove, SC.smooth(0.15, 0.65, m_smooth) * groove)
+                hair_groove = np.maximum(hair_groove, SC.smooth(0.12, 0.58, m_smooth) * groove)
         elif r.get("clay") == "brow":
             # Call 227 (f): clean combed-strand brows with crisp outer shape (no faceted lumps or smeared edges)
             m_smooth = _smooth_vertex_field(m, H["polys"], len(W), iters=2, lam=0.38) * skin
@@ -751,13 +756,19 @@ def make(levels):
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
     if MAN == "Sal":
-        # Call 232 pt 5(e): cool dark grey-brown sculpted hair (no warm/olive cast)
-        _hair_ridge = np.array((0.064, 0.056, 0.052))
-        _hair_groove = np.array((0.018, 0.016, 0.015))
+        # M143 pt 4(e): combed dark grey-brown temple hair with lighter silver-grey highlight strands showing
+        _hair_ridge = np.array((0.088, 0.078, 0.072))
+        _hair_groove = np.array((0.016, 0.014, 0.013))
+        _hair_silver = np.array((0.26, 0.24, 0.22))
+        # Combed backward-sweeping strand highlights along temple hair ridges
+        _strand_wave = 0.5 + 0.5 * np.sin((W[:, 2] * 0.92 + W[:, 1] * 0.38) * (2.0 * math.pi / 0.0068) + np.sin(W[:, 1] * 45.0) * 0.7)
+        _silver_w = ((_strand_wave > 0.74).astype(np.float64) * (1.0 - hair_groove) * 0.68)[:, None]
+        _hair_rgb = _hair_ridge[None] * (1.0 - hair_groove[:, None]) + _hair_groove[None] * hair_groove[:, None]
+        _hair_rgb = _hair_rgb * (1.0 - _silver_w) + _hair_silver[None] * _silver_w
     else:
         _hair_ridge = np.array((0.088, 0.062, 0.046))
         _hair_groove = np.array((0.022, 0.015, 0.011))
-    _hair_rgb = _hair_ridge[None] * (1.0 - hair_groove[:, None]) + _hair_groove[None] * hair_groove[:, None]
+        _hair_rgb = _hair_ridge[None] * (1.0 - hair_groove[:, None]) + _hair_groove[None] * hair_groove[:, None]
     colour = colour * (1 - hair[:, None]) + _hair_rgb * hair[:, None]
     _brow_ridge = np.array((0.112, 0.068, 0.042))
     _brow_groove = np.array((0.024, 0.015, 0.010))
@@ -1207,9 +1218,14 @@ def cigar_mesh(c, axis):
                 leaf = 0.88 + 0.24 * (0.5 + 0.5 * math.sin(a + t * 90.0))
                 C.append((CLAY["cigar"][0] * leaf, CLAY["cigar"][1] * leaf, CLAY["cigar"][2] * leaf))
             elif kind == "band_gold":
-                C.append((0.68, 0.48, 0.11))
+                C.append((0.76, 0.54, 0.11))
             elif kind == "band_white":
-                C.append((0.86, 0.82, 0.74))
+                # M143 pt 4(i): F1's band is GOLD all around with a pale cream label on the viewer-facing side!
+                rad_vec = x * math.cos(a) + y * math.sin(a)
+                if rad_vec[1] < -0.52:
+                    C.append((0.84, 0.81, 0.75))  # pale cream front label
+                else:
+                    C.append((0.76, 0.54, 0.11))  # gold band around sides/top/bottom
             elif kind == "char":
                 g = 0.010 + 0.008 * mottle
                 C.append((g * 1.10, g * 0.96, g * 0.88))
@@ -1286,12 +1302,20 @@ def build_objects(H, names, one_material=False, extra=None):
             bpy.data.meshes.remove(m)
     order = [p for p in ("skin", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower") if (H["part"] == p).any()]
     stipple_img = make_clay_stipple_normal_image(512) if MAN == "Sal" else None
+    # M144 pt 7: Sal's dome carries a soft satin specular skin sheen without wet plastic glare.
+    skin_rough = 0.48 if MAN == "Sal" else 0.8
+    skin_coat = 0.12 if MAN == "Sal" else 0.0
+    skin_coat_rough = 0.24 if MAN == "Sal" else 0.05
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
-        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True, normal_img=stipple_img, normal_strength=0.16, normal_scale=6.0)]
+        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True, rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
+                     normal_img=stipple_img, normal_strength=0.14, normal_scale=6.0)]
     else:
         mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin"),
-                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.16, normal_scale=6.0) for p in order]
+                     rough=(skin_rough if p == "skin" else 0.8),
+                     coat=(skin_coat if p == "skin" else 0.0),
+                     coat_rough=(skin_coat_rough if p == "skin" else 0.05),
+                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.14, normal_scale=6.0) for p in order]
     head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
