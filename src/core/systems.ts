@@ -11,6 +11,7 @@ import { system as things } from "../scenes/table";
 import { system as vince } from "../scenes/vince";
 import { setPlaces, sound as pageSound, system as sound } from "../sound";
 import * as soundBook from "../sound/book";
+import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
 import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
@@ -22,6 +23,7 @@ export interface SystemSet {
   systems: System[];
   talk: TalkJoin;
   game: ReturnType<typeof gameSystem>;
+  shop: ShopSystem;
   /** The names of the systems that are stand-ins today. */
   standIns: string[];
 }
@@ -47,7 +49,20 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
   const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
-  const talk = talkJoin({ lineSeconds: pageSound.lineSeconds, lineReady: pageSound.lineReady, picks, soundingSpan: soundingSpan ?? soundingSpanOf });
+  let talkRef: TalkJoin | null = null;
+  const shop = shopSystem({
+    config: setup.config ?? showcase,
+    getTalk: () => talkRef?.talk() ?? null,
+  });
+  const talk = talkJoin({
+    lineSeconds: pageSound.lineSeconds,
+    lineReady: pageSound.lineReady,
+    picks,
+    soundingSpan: soundingSpan ?? soundingSpanOf,
+    salBald: () => shop.engine().salBald(),
+    donnieMustacheWhole: () => shop.engine().donnieMustacheWhole(),
+  });
+  talkRef = talk;
   const game = gameSystem({ ...rest, hook: talk.hook });
   const systems: System[] = [
     // The hands: the real system of src/hands, in every night. With both hands still its step is cheap
@@ -67,10 +82,11 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     vince, //                                src/scenes/vince (real)
     donnie, //                               src/scenes/donnie (real)
     room, //                                src/scenes/room (real)
+    shop, //                                src/shop (real: buy menu, 18 items, comeback & temper)
     talk.system, //                         src/talk (real)
     sound, //                               src/sound (real: the log; it plays only in a live night, after "Sit down")
     ui, //                                  src/ui (real: the captions, the watch card, the screens)
   ];
   // "moves" in standIns: the moves of that night are the made-up player's by name, not made by hands that play.
-  return { systems, talk, game, standIns: playerByHands ? [] : ["moves"] };
+  return { systems, talk, game, shop, standIns: playerByHands ? [] : ["moves"] };
 };

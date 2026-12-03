@@ -1,0 +1,212 @@
+// Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
+// Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import type { Ctx, Inputs, System, World } from "../core/world";
+import type { HookLine, ManName, TableView } from "../game/events";
+import type { NightTalk } from "../talk/adapter";
+import { MOMENT } from "../talk/data";
+import type { PlayerWallet, ServeGate } from "./buying";
+import {
+  SHOP_CATEGORIES,
+  SHOP_ITEM_BY_ID,
+  type RaisedShopEvent,
+  type ShopCategory,
+  type ShopItemId,
+} from "./catalog";
+import { createShopEngine, type ShopEngine } from "./engine";
+
+export interface DispatchedShopEvent {
+  readonly event: string;
+  readonly man: ManName | null;
+  readonly moment: string | null;
+  readonly raisedTick: number;
+  readonly dispatchedTick: number;
+  readonly lines: readonly HookLine[];
+}
+
+export interface ShopSystemOptions {
+  readonly config?: ShowcaseConfig;
+  /** Supplies the live night's NightTalk adapter so raised shop events flow into Talk. */
+  readonly getTalk?: () => NightTalk | null;
+  /** Optional observer called each time a shop event is dispatched to Talk. */
+  readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
+}
+
+export interface ShopSystem extends System {
+  /** The active night's ShopEngine (created in init, and pre-initialized for condition callbacks). */
+  engine(): ShopEngine;
+  /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
+  dispatchedEvents(): readonly DispatchedShopEvent[];
+}
+
+const isShopItemId = (id: string): id is ShopItemId => SHOP_ITEM_BY_ID.has(id as ShopItemId);
+const isShopCategory = (cat: string): cat is ShopCategory =>
+  (SHOP_CATEGORIES as readonly string[]).includes(cat);
+
+const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<PlayerWallet> => {
+  if (!view) {
+    return {
+      looseStacks: c.game.startStacks,
+      rolls: c.game.startRolls,
+      potDollars: 0,
+    };
+  }
+  const you = view.seats.You;
+  const rollVal = c.game.rollValue;
+  const stackVal = c.game.stackValue;
+  const rolls = Math.min(c.game.startRolls, Math.floor(you.dollars / rollVal));
+  const rem = Math.max(0, you.dollars - rolls * rollVal);
+  const looseStacks = Math.floor(rem / stackVal);
+  return {
+    looseStacks,
+    rolls,
+    potDollars: view.potDollars,
+  };
+};
+
+const computeServeGate = (world: Readonly<World>): ServeGate => {
+  const salDealing =
+    world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
+  const level1TalkActive = world.talk.speaking.some(
+    (line) => line.momentId !== null && MOMENT.get(line.momentId)?.level === 1,
+  );
+  return { level1TalkActive, salDealing };
+};
+
+const handlePress = (engine: ShopEngine, press: string): void => {
+  if (press === "shop.card.pick") {
+    engine.pickUpCard();
+    return;
+  }
+  if (press === "shop.card.put") {
+    engine.putDownCard();
+    return;
+  }
+  if (press === "shop.back") {
+    engine.tapBack();
+    return;
+  }
+  if (press === "shop.buy") {
+    engine.tapBuy();
+    return;
+  }
+  if (press.startsWith("shop.buy:")) {
+    const id = press.slice("shop.buy:".length);
+    if (isShopItemId(id)) engine.buyDirect(id);
+    return;
+  }
+  if (press.startsWith("shop.tile:")) {
+    const id = press.slice("shop.tile:".length);
+    if (isShopItemId(id)) engine.tapTile(id);
+    return;
+  }
+  if (press.startsWith("shop.category:")) {
+    const cat = press.slice("shop.category:".length);
+    if (isShopCategory(cat)) engine.tapCategory(cat);
+  }
+};
+
+export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
+  const baseConfig = options.config ?? defaultConfig;
+  let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
+  let soundCursor = 0;
+  let eventCursor = 0;
+  let dispatched: DispatchedShopEvent[] = [];
+
+  const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
+    if (eventCursor >= engine.raisedEvents.length) return;
+    const nightTalk = options.getTalk?.() ?? null;
+    const view = world.game.view;
+    const hand = view?.handNumber ?? 0;
+
+    while (eventCursor < engine.raisedEvents.length) {
+      const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
+      let lines: readonly HookLine[] = [];
+      if (nightTalk && view) {
+        const res = nightTalk.tell(
+          {
+            kind: "thing_done",
+            tick,
+            hand,
+            name: ev.event,
+            man: ev.man,
+          },
+          view,
+        );
+        if (res) lines = res;
+      }
+      const record: DispatchedShopEvent = {
+        event: ev.event,
+        man: ev.man,
+        moment: ev.moment,
+        raisedTick: ev.tick,
+        dispatchedTick: tick,
+        lines,
+      };
+      dispatched.push(record);
+      options.onEventDispatched?.(record);
+    }
+  };
+
+  return {
+    name: "shop",
+    slot: "shop",
+    engine: () => engine,
+    dispatchedEvents: () => dispatched,
+    init(world: World, ctx: Ctx): void {
+      engine = createShopEngine({
+        config: ctx.config,
+        startTick: world.tick,
+        wallet: walletFromView(world.game.view, ctx.config),
+      });
+      soundCursor = 0;
+      eventCursor = 0;
+      dispatched = [];
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    step(world: World, inputs: Inputs, tick: number): void {
+      // Keep pot dollars mirrored from live game view so pot money can never be spent.
+      if (world.game.view) {
+        engine.wallet.potDollars = world.game.view.potDollars;
+      }
+
+      // React to poker hand / night lifecycle happenings from this tick.
+      for (const h of world.game.happenings) {
+        if (h.kind === "night_started" && tick > 0) {
+          engine.onNewNight();
+        } else if (h.kind === "shuffle_started") {
+          engine.onShuffleStart();
+        } else if (h.kind === "hand_ended") {
+          engine.onHandEnd();
+        }
+      }
+
+      // Process any scripted or hand-read shop presses for this tick.
+      if (inputs.presses.length > 0 || world.hands.presses.length > 0) {
+        const seen = new Set<string>();
+        for (const p of inputs.presses) {
+          if (p.startsWith("shop.") && !seen.has(p)) {
+            seen.add(p);
+            handlePress(engine, p);
+          }
+        }
+        for (const p of world.hands.presses) {
+          if (p.startsWith("shop.") && !seen.has(p)) {
+            seen.add(p);
+            handlePress(engine, p);
+          }
+        }
+      }
+
+      // Step serve queue and recovery aligned with engine tick.
+      engine.tick = tick;
+      engine.step(computeServeGate(world));
+
+      // Dispatch any shop events raised before or during this tick into Talk (which steps next).
+      dispatchNewEvents(world, tick);
+
+      // Mirror world.shop, world.men[man].temper, and new sound hooks.
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+  };
+};

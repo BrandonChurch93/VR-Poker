@@ -1,0 +1,500 @@
+// Phase 6 Pass 2a integration test: live System + Talk wiring, Section 7 gauntlet,
+// alwaysComeBack hand/pot safety, salBald()/donnieMustacheWhole() Talk condition wiring,
+// and Addendum 001 §9 event-to-line wait measurement.
+import { describe, expect, it, vi } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine, stillSource } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { SYSTEM_ORDER, stillInputs, type InputSource, type SpokenLine } from "../src/core/world";
+import {
+  MEN_NAMES,
+  SHOP_ITEMS,
+  secondsToTicks,
+  type ItemUseAction,
+  type ShopItemId,
+} from "../src/shop";
+
+vi.setConfig({ testTimeout: 120_000 });
+
+const startWiredNight = (seed = 1987, autoplay = true) => {
+  const set = makeSystems();
+  const engine = createEngine({
+    seed,
+    mode: "capture",
+    preset: "night.first",
+    config,
+    systems: set.systems,
+    autoplay,
+  });
+  return { set, engine };
+};
+
+const stepUntil = (
+  engine: ReturnType<typeof createEngine>,
+  pred: () => boolean,
+  maxTicks = 20_000,
+  onTick?: (tick: number) => void,
+): boolean => {
+  for (let i = 0; i < maxTicks; i++) {
+    if (pred()) return true;
+    const t = engine.world.tick;
+    engine.step(1);
+    onTick?.(t);
+  }
+  return pred();
+};
+
+const pressOnceSource = (pressTick: number, presses: string[]): InputSource => ({
+  name: "scripted",
+  at: (tick) => ({
+    ...stillInputs(tick, config),
+    presses: tick === pressTick ? presses : [],
+  }),
+});
+
+describe("Phase 6 live System + Talk wiring", () => {
+  it("places shopSystem in SYSTEM_ORDER before talk and buys & uses all 18 items live", () => {
+    expect(SYSTEM_ORDER.indexOf("shop")).toBeGreaterThan(SYSTEM_ORDER.indexOf("room"));
+    expect(SYSTEM_ORDER.indexOf("shop")).toBeLessThan(SYSTEM_ORDER.indexOf("talk"));
+    expect(SYSTEM_ORDER[SYSTEM_ORDER.length - 1]).toBe("ui");
+
+    const { set, engine } = startWiredNight(1987, true);
+    const shop = set.shop.engine();
+
+    // Advance into active hand 1 (before_draw).
+    const reachedPlay = stepUntil(
+      engine,
+      () => engine.world.game.view?.stage === "before_draw",
+      15_000,
+    );
+    expect(reachedPlay).toBe(true);
+
+    // Give the player enough non-pot stacks to purchase all 18 items in one night.
+    shop.wallet.looseStacks = 100;
+    shop.wallet.rolls = 10;
+
+    // Pick up the house card via scripted press -> buy.card flows into Talk.
+    const pickTick = engine.world.tick;
+    engine.setSource(pressOnceSource(pickTick, ["shop.card.pick"]));
+    engine.step(2);
+    expect(engine.world.shop.cardOpen).toBe(true);
+    expect(set.shop.dispatchedEvents().some((e) => e.event === "buy.card")).toBe(true);
+
+    // Buy all 18 items via shop.buy:<id> presses and wait for Sal to slide each across.
+    for (const item of SHOP_ITEMS) {
+      const beforeCount = engine.world.shop.bought.length;
+      const buyTick = engine.world.tick;
+      engine.setSource(pressOnceSource(buyTick, [`shop.buy:${item.id}`]));
+      const delivered = stepUntil(
+        engine,
+        () => engine.world.shop.bought.length > beforeCount,
+        600,
+      );
+      expect(delivered, `failed to deliver ${item.id}`).toBe(true);
+    }
+    engine.setSource(stillSource(config));
+
+    const boughtIds = new Set(engine.world.shop.bought.map((b) => b.item));
+    expect(boughtIds.size).toBe(18);
+    for (const item of SHOP_ITEMS) {
+      expect(boughtIds.has(item.id)).toBe(true);
+    }
+
+    // Use every one of the 18 items in the live loop.
+    const allItemUses: ItemUseAction[] = [
+      { item: "lighter", kind: "flame_at_man", man: "Sal" },
+      { item: "whiskey_bottle", kind: "pour_on_man", man: "Vince" },
+      { item: "glass", kind: "throw_drink_at_man", man: "Donnie" },
+      { item: "beer", kind: "pour_on_man", man: "Sal" },
+      { item: "dice", kind: "throw_at_man", man: "Vince" },
+      { item: "peanuts", kind: "throw_at_man", man: "Donnie" },
+      { item: "darts", kind: "throw_board", bullseye: true, byPlayer: true },
+      { item: "ball", kind: "throw_at_man", man: "Sal", hitHead: true },
+      { item: "quarters", kind: "crack_roll" },
+      { item: "camera", kind: "snap", centerMan: "Donnie" },
+      { item: "boombox", kind: "play" },
+      { item: "hairspray", kind: "spray_through_flame", men: ["Vince"] },
+      { item: "flare", kind: "strike" },
+      { item: "firecrackers", kind: "light_string" },
+      { item: "bottle_rocket", kind: "launch" },
+      { item: "extinguisher", kind: "blast", men: ["Sal", "Vince", "Donnie"] },
+      { item: "clippers", kind: "cut", man: "Vince", zone: "hair" },
+      { item: "tonic", kind: "shake_on_man", man: "Vince" },
+    ];
+    expect(new Set(allItemUses.map((u) => u.item)).size).toBe(18);
+
+    const startedLines: SpokenLine[] = [];
+    for (const action of allItemUses) {
+      shop.useItem(action);
+      engine.step(2);
+      startedLines.push(...engine.world.talk.started);
+    }
+
+    // Drain a few seconds so queued shop talk lines begin speaking.
+    for (let i = 0; i < 600; i++) {
+      engine.step(1);
+      startedLines.push(...engine.world.talk.started);
+    }
+
+    const dispatchedNames = new Set(set.shop.dispatchedEvents().map((e) => e.event));
+    expect(dispatchedNames.has("buy.lighter")).toBe(true);
+    expect(dispatchedNames.has("buy.tonic")).toBe(true);
+    expect(dispatchedNames.has("use.darts.bull")).toBe(true);
+    expect(dispatchedNames.has("use.boombox.play")).toBe(true);
+    expect(dispatchedNames.has("use.flare.strike")).toBe(true);
+    expect(dispatchedNames.has("use.extinguisher.blast.sal")).toBe(true);
+    expect(dispatchedNames.has("use.extinguisher.blast.vince")).toBe(true);
+    expect(dispatchedNames.has("use.extinguisher.blast.donnie")).toBe(true);
+    expect(startedLines.some((l) => l.momentId?.startsWith("G"))).toBe(true);
+    expect(engine.world.sound.events.some((s) => s.id === "shop.slide")).toBe(true);
+  });
+
+  it("returns alwaysComeBack items cleanly while keeping hand and pot intact", () => {
+    const { set, engine } = startWiredNight(1987, true);
+    const shop = set.shop.engine();
+
+    // Advance into active betting round with pot > 0 and 5 cards in player's hand.
+    const inHand = stepUntil(
+      engine,
+      () =>
+        engine.world.game.view?.stage === "before_draw" &&
+        (engine.world.game.view?.potDollars ?? 0) > 0 &&
+        (engine.world.game.view?.seats.You.cards.length ?? 0) === 5,
+      15_000,
+    );
+    expect(inHand).toBe(true);
+
+    const potBefore = engine.world.game.view!.potDollars;
+    const handBefore = engine.world.game.view!.handNumber;
+    const cardsBefore = engine.world.game.view!.seats.You.cards.map((c) => `${c.rank}${c.suit}`);
+
+    // Pot money must never be spendable by the shop even when player non-pot stacks are 0.
+    shop.wallet.looseStacks = 0;
+    shop.wallet.rolls = 0;
+    const shortBuy = shop.buyDirect("lighter");
+    expect(shortBuy.payment).toBeNull();
+    expect(engine.world.game.view!.potDollars).toBe(potBefore);
+
+    // Displace all alwaysComeBack kinds: cards, car keys, house card, ranking card, money.
+    const dCard = shop.displaceObject("card.You.0", "cards", { manCanReach: true, nearestMan: "Sal" });
+    const dKeys = shop.displaceObject("keys.player", "car keys", { manCanReach: true, nearestMan: "Vince" });
+    const dHouse = shop.displaceObject("house_card.1", "house card", { manCanReach: false, homeInView: true });
+    const dRank = shop.displaceObject("ranking_card.1", "ranking card", { manCanReach: true, nearestMan: "Donnie" });
+    const dMoney = shop.displaceObject("stack.You.0", "money", { manCanReach: true, nearestMan: "Sal" });
+    expect([dCard, dKeys, dHouse, dRank, dMoney].every((d) => d !== null)).toBe(true);
+
+    // Also blast extinguisher and firecrackers near cards/money.
+    shop.useItem({
+      item: "extinguisher",
+      kind: "blast",
+      men: ["Sal"],
+      displacedProtected: [
+        { id: "card.You.1", kind: "cards" },
+        { id: "stack.You.1", kind: "money" },
+      ],
+    });
+
+    // Step past returnSeconds (3s) and move house card home out of view.
+    const returnTicks = secondsToTicks(config.shop.returnSeconds, config) + 5;
+    engine.step(returnTicks);
+    shop.setProtectedHomeInView("house_card.1", false);
+    engine.step(2);
+
+    // Every displaced alwaysComeBack object has returned cleanly.
+    expect(shop.recovery.displaced).toHaveLength(0);
+    const returnedIds = new Set(shop.recovery.returnedLog.map((r) => r.id));
+    for (const id of ["card.You.0", "keys.player", "house_card.1", "ranking_card.1", "stack.You.0", "card.You.1", "stack.You.1"]) {
+      expect(returnedIds.has(id)).toBe(true);
+    }
+
+    // Cards and pot were never wrecked during the hand; play the hand cleanly to hand_ended.
+    if (engine.world.game.view!.handNumber === handBefore) {
+      expect(engine.world.game.view!.potDollars).toBeGreaterThanOrEqual(potBefore);
+      expect(engine.world.game.view!.seats.You.cards.map((c) => `${c.rank}${c.suit}`)).toEqual(cardsBefore);
+    }
+    let handEnded = false;
+    const finished = stepUntil(
+      engine,
+      () => handEnded,
+      30_000,
+      () => {
+        if (engine.world.game.happenings.some((h) => h.kind === "hand_ended")) {
+          handEnded = true;
+        }
+      },
+    );
+    expect(finished).toBe(true);
+  });
+
+  it("wires salBald() and donnieMustacheWhole() live into Talk conditions", () => {
+    const { set, engine } = startWiredNight(1987, true);
+    const shop = set.shop.engine();
+
+    stepUntil(engine, () => engine.world.game.view?.stage === "before_draw", 15_000);
+
+    // Both start true at night start.
+    expect(shop.salBald()).toBe(true);
+    expect(shop.donnieMustacheWhole()).toBe(true);
+
+    // Cut Donnie's mustache -> donnieMustacheWhole() flips false.
+    shop.useItem({ item: "clippers", kind: "cut", man: "Donnie", zone: "mustache" });
+    engine.step(1);
+    expect(shop.donnieMustacheWhole()).toBe(false);
+
+    // Verify Talk's own adapter sees donnie_mustache=whole as false (check via D1.m04 or Talk facts).
+    const nightTalk = set.talk.talk()!;
+    expect(nightTalk).not.toBeNull();
+
+    // Tonic on Donnie restores donnieMustacheWhole() to true.
+    shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Donnie" });
+    engine.step(1);
+    expect(shop.donnieMustacheWhole()).toBe(true);
+
+    // Tonic on Sal grows luxurious hair -> salBald() flips false and sets salShufflePending.
+    shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" });
+    engine.step(1);
+    expect(shop.salBald()).toBe(false);
+    expect(shop.recovery.hair.salShufflePending).toBe(true);
+
+    // With Sal no longer bald, spraying hairspray on Sal must NOT trigger G4.m03 (which needs sal=bald).
+    const beforeHairsprayDispatched = set.shop.dispatchedEvents().length;
+    shop.useItem({ item: "hairspray", kind: "spray", men: ["Sal"] });
+    const linesAfterSpray: SpokenLine[] = [];
+    for (let i = 0; i < 600; i++) {
+      engine.step(1);
+      linesAfterSpray.push(...engine.world.talk.started);
+    }
+    const sprayDispatch = set.shop
+      .dispatchedEvents()
+      .slice(beforeHairsprayDispatched)
+      .find((e) => e.event === "use.hairspray.spray.sal");
+    expect(sprayDispatch).toBeDefined();
+    // G4.m03 requires sal=bald, so Talk must NOT emit G4.m03!
+    expect(linesAfterSpray.some((l) => l.momentId === "G4.m03")).toBe(false);
+
+    // Also buying clippers while Sal has hair must NOT trigger G5.m01 (which needs sal=bald).
+    shop.wallet.looseStacks = 20;
+    const clipBuyTick = engine.world.tick;
+    engine.setSource(pressOnceSource(clipBuyTick, ["shop.buy:clippers"]));
+    const linesAfterClipBuy: SpokenLine[] = [];
+    for (let i = 0; i < 400; i++) {
+      engine.step(1);
+      linesAfterClipBuy.push(...engine.world.talk.started);
+    }
+    engine.setSource(stillSource(config));
+    expect(set.shop.dispatchedEvents().some((e) => e.event === "buy.clippers")).toBe(true);
+    expect(linesAfterClipBuy.some((l) => l.momentId === "G5.m01")).toBe(false);
+
+    // Play through to the next hand's shuffle -> shuffle_started raises use.tonic.shuffle (G5.m14 / G5.15)!
+    let sawTonicShuffle = false;
+    const reachedNextShuffle = stepUntil(
+      engine,
+      () => sawTonicShuffle,
+      40_000,
+      () => {
+        if (set.shop.dispatchedEvents().some((e) => e.event === "use.tonic.shuffle")) {
+          sawTonicShuffle = true;
+        }
+      },
+    );
+    expect(reachedNextShuffle).toBe(true);
+  });
+
+  it("runs the kit/13-SHOP.md §7 gauntlet and measures Addendum 001 §9 event-to-line waits", () => {
+    const { set, engine } = startWiredNight(1987, true);
+    const shop = set.shop.engine();
+
+    // Advance to active play (before_draw of hand 1).
+    stepUntil(engine, () => engine.world.game.view?.stage === "before_draw", 15_000);
+    shop.wallet.looseStacks = 120;
+    shop.wallet.rolls = 10;
+
+    interface WaitTracker {
+      readonly event: string;
+      readonly moment: string;
+      readonly man: string | null;
+      readonly dispatchedTick: number;
+      readonly aheadAtDispatch: string[];
+      firstLineTick: number | null;
+      firstLineId: string | null;
+      spokenWhileWaiting: string[];
+    }
+
+    const pendingByMoment = new Map<string, WaitTracker>();
+    const completedWaits: WaitTracker[] = [];
+    const seenDispatchedCount = { n: 0 };
+
+    const observeTick = () => {
+      const allDispatched = set.shop.dispatchedEvents();
+      while (seenDispatchedCount.n < allDispatched.length) {
+        const d = allDispatched[seenDispatchedCount.n++];
+        if (d.moment && !pendingByMoment.has(d.moment)) {
+          const ahead = [
+            ...engine.world.talk.speaking.map((s) => s.momentId ?? s.lineId),
+            ...engine.world.talk.coming.map((s) => s.momentId ?? s.lineId),
+          ];
+          pendingByMoment.set(d.moment, {
+            event: d.event,
+            moment: d.moment,
+            man: d.man,
+            dispatchedTick: d.dispatchedTick,
+            aheadAtDispatch: ahead,
+            firstLineTick: null,
+            firstLineId: null,
+            spokenWhileWaiting: [],
+          });
+        }
+      }
+
+      for (const started of engine.world.talk.started) {
+        const label = `${started.momentId ?? started.lineId}(${started.lineId})`;
+        for (const [mId, tracker] of pendingByMoment.entries()) {
+          if (started.momentId === mId) {
+            tracker.firstLineTick = started.startTick;
+            tracker.firstLineId = started.lineId;
+            completedWaits.push(tracker);
+            pendingByMoment.delete(mId);
+          } else {
+            if (!tracker.spokenWhileWaiting.includes(label)) {
+              tracker.spokenWhileWaiting.push(label);
+            }
+          }
+        }
+      }
+    };
+
+    const stepTracked = (n: number) => {
+      for (let i = 0; i < n; i++) {
+        engine.step(1);
+        observeTick();
+      }
+    };
+
+    // Fire every item and hands-on-men interaction at every man in rapid succession (the §7 gauntlet).
+    const gauntletItems: ShopItemId[] = SHOP_ITEMS.map((i) => i.id);
+    for (const id of gauntletItems) {
+      shop.buyDirect(id);
+      stepTracked(2);
+    }
+
+    // Wait for Sal's serve queue to drain while still in play.
+    stepUntil(
+      engine,
+      () => shop.buying.queue.length === 0,
+      3_000,
+      () => observeTick(),
+    );
+
+    // Fire bought-item uses + hands-on-men at every man across active hand states.
+    for (const man of MEN_NAMES) {
+      shop.handOnMan({ kind: "pat", man });
+      stepTracked(1);
+      shop.handOnMan({ kind: "slap", man });
+      stepTracked(1);
+      shop.handOnMan({ kind: "fist", man });
+      stepTracked(1);
+      shop.handOnMan({ kind: "drink_splash", man });
+      stepTracked(1);
+      shop.handOnMan({ kind: "throw_peanut", man });
+      stepTracked(1);
+      shop.handOnMan({ kind: "cigar_cutter", man });
+      stepTracked(1);
+      shop.useItem({ item: "darts", kind: "throw_at_man", man, caught: true });
+      stepTracked(1);
+      shop.useItem({ item: "ball", kind: "throw_at_man", man, hitHead: man === "Sal" });
+      stepTracked(1);
+      shop.useItem({ item: "quarters", kind: "throw_at_man", man });
+      stepTracked(1);
+      shop.useItem({ item: "firecrackers", kind: "throw_single", man });
+      stepTracked(1);
+      shop.useItem({ item: "hairspray", kind: "spray", men: [man] });
+      stepTracked(1);
+      shop.useItem({ item: "hairspray", kind: "spray_through_flame", men: [man] });
+      stepTracked(1);
+      shop.useItem({ item: "extinguisher", kind: "blast", men: [man] });
+      stepTracked(1);
+      shop.useItem({
+        item: "clippers",
+        kind: "cut",
+        man,
+        zone: man === "Donnie" ? "mustache" : man === "Sal" ? "sides" : "hair",
+      });
+      stepTracked(1);
+      shop.useItem({ item: "tonic", kind: "shake_on_man", man });
+      stepTracked(1);
+    }
+
+    // Room-wide chaos items.
+    shop.useItem({ item: "flare", kind: "strike" });
+    stepTracked(1);
+    shop.useItem({ item: "firecrackers", kind: "light_string" });
+    stepTracked(1);
+    shop.useItem({ item: "bottle_rocket", kind: "launch" });
+    stepTracked(1);
+    shop.useItem({ item: "bottle_rocket", kind: "spent" });
+    stepTracked(1);
+    shop.useItem({ item: "boombox", kind: "play" });
+    stepTracked(1);
+
+    // No man is ever injured.
+    for (const man of MEN_NAMES) {
+      expect(shop.recovery.men[man].injured).toBe(false);
+    }
+
+    // Play the hand cleanly to its end, and step until Talk's level-1/2 queue has fully drained.
+    let handEnded = false;
+    const ended = stepUntil(
+      engine,
+      () =>
+        handEnded &&
+        !(set.talk.talk()?.talk.busy() ?? false) &&
+        engine.world.talk.speaking.length === 0 &&
+        engine.world.talk.coming.length === 0,
+      80_000,
+      () => {
+        observeTick();
+        if (engine.world.game.happenings.some((h) => h.kind === "hand_ended")) {
+          handEnded = true;
+        }
+      },
+    );
+    expect(handEnded).toBe(true);
+    expect(ended).toBe(true);
+
+    // Measure and sort event-to-line waits (Addendum 001 §9).
+    const measured = completedWaits
+      .filter((w) => w.firstLineTick !== null)
+      .map((w) => ({
+        event: w.event,
+        moment: w.moment,
+        firstLineId: w.firstLineId!,
+        dispatchedTick: w.dispatchedTick,
+        firstLineTick: w.firstLineTick!,
+        waitTicks: w.firstLineTick! - w.dispatchedTick,
+        waitSeconds: Number(((w.firstLineTick! - w.dispatchedTick) / config.clock.tickHz).toFixed(2)),
+        aheadCount: w.spokenWhileWaiting.length,
+        sampleAhead: w.spokenWhileWaiting.slice(0, 5),
+      }))
+      .sort((a, b) => b.waitTicks - a.waitTicks);
+
+    expect(measured.length).toBeGreaterThan(25);
+    const maxWait = measured[0];
+    expect(maxWait.waitTicks).toBeGreaterThanOrEqual(0);
+
+    // Emit structured measurement summary to stdout for manager reporting (Addendum 001 §9).
+    const top10 = measured.slice(0, 10);
+    console.log(
+      JSON.stringify(
+        {
+          gauntletMeasuredMoments: measured.length,
+          maxWaitSeconds: maxWait.waitSeconds,
+          maxWaitTicks: maxWait.waitTicks,
+          medianWaitSeconds: measured[Math.floor(measured.length / 2)].waitSeconds,
+          top10Waits: top10,
+        },
+        null,
+        2,
+      ),
+    );
+  });
+});

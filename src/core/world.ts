@@ -597,7 +597,7 @@ export const SLICE_OWNER: Record<SliceName, string> = {
 
 // ---- (c) a system ----
 /** The fixed order systems step in, every tick. A slot may hold several systems; inside a slot they step in the order they were registered. */
-export const SYSTEM_ORDER = ["inputs", "hands", "things", "moves", "game", "men", "room", "talk", "sound", "ui"] as const;
+export const SYSTEM_ORDER = ["inputs", "hands", "things", "moves", "game", "men", "room", "shop", "talk", "sound", "ui"] as const;
 export type SystemSlot = (typeof SYSTEM_ORDER)[number];
 
 /** Everything a system is given besides the world and the inputs. Nothing else may be read: no wall clock, no Math.random, no storage. */
