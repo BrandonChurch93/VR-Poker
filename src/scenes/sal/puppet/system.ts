@@ -11,7 +11,8 @@ import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -137,9 +138,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
     // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
     const stand = tidy3(headPointNow(s, T, k));
-    s.lookFromEyes = tidy3(from.eyes);
-    s.lookFromPoint = tidy3(from.head);
-    s.lookFromShoulders = tidy3(from.shoulders);
+    // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
+    // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
+    // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
+    // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
+    // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
+    // stays as it was.
+    s.lookFromEyes = [from.eyes[0], from.eyes[1], from.eyes[2]];
+    s.lookFromPoint = [from.head[0], from.head[1], from.head[2]];
+    s.lookFromShoulders = [from.shoulders[0], from.shoulders[1], from.shoulders[2]];
     s.lookFromStand = stand;
     s.lookPoint = point;
     s.lookAt = target;
@@ -228,10 +235,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (ctx.config.game.orderedRowsWhole === true) {
       // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
       // action the game orders of a man who has a built row lasts the row's own length where that is longer
-      // (the scene's seconds.json, through `drawnSeconds`); where the built row is shorter, the engine's
+      // (the scene's seconds.json, through `rowSeconds`: by place and count where the table has it, else the
+      // variant's); where the built row is shorter, the engine's
       // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
       s.engineUntil = T + engineTicks;
-      const built = def.kind === "game" && gatesByRows ? drawnSeconds(ch.unit, name, v) : null;
+      const draw = name === "deal the draw" || name === "dealer draws" ? (() => { const pc = placeAndCount(args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me, draw) : null;
       if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
     }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
@@ -316,12 +325,16 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.tells = [...s.tells, r.tellOn];
         // The tick the word was put on (CONTRACT.md section M). A word already showing keeps its tick.
         s.tellSince = { ...s.tellSince, [r.tellOn]: T };
+        if (r.tellOn in s.tellUntil) s.tellUntil = Object.fromEntries(Object.entries(s.tellUntil).filter(([word]) => word !== r.tellOn));
         ch.flags.tell();
       }
       if (r.tellOff) {
         const off = r.tellOff;
         s.tells = s.tells.filter((t) => t !== off);
-        if (off in s.tellSince) s.tellSince = Object.fromEntries(Object.entries(s.tellSince).filter(([word]) => word !== off));
+        if (off in s.tellSince) {
+          s.tellUntil = { ...s.tellUntil, [off]: { since: s.tellSince[off], until: T } };
+          s.tellSince = Object.fromEntries(Object.entries(s.tellSince).filter(([word]) => word !== off));
+        }
       }
       if (r.cards) cards = r.cards;
       if (r.action) {
@@ -352,7 +365,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
-      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds(ch.unit, s.action, s.variant) !== null;
+      const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
+      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {
