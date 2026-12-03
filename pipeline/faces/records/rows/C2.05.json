@@ -333,5 +333,5 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 2
+ "rules": 3
 }

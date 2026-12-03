@@ -29,13 +29,35 @@ const run = (seed: number, from: number, to: number, stepped: boolean, at: typeo
 };
 
 describe("the same seed and input give the same faces", () => {
+  // One test until Dec 2, 2026; two since, each under the file's own limit, which is untouched. Nothing is asked
+  // less of any tick: the first holds the same seed's whole minute, the second walks the other seed's whole minute.
   it("tick for tick, over a minute, for the three men, stepped and smooth", () => {
     for (const stepped of [true, false]) {
       const a = JSON.stringify(run(1947, 0, 3600, stepped));
       const b = JSON.stringify(run(1947, 0, 3600, stepped));
       expect(a === b).toBe(true);
       expect(a.length).toBeGreaterThan(1000000);
-      expect(JSON.stringify(run(1948, 0, 3600, stepped)) === a).toBe(false);
+    }
+  });
+
+  it("another seed gives another minute: its whole minute is walked and read face by face against the first", () => {
+    for (const stepped of [true, false]) {
+      const first = run(1947, 0, 3600, stepped);
+      const other = run(1948, 0, 3600, stepped); // every tick of the minute, for the three men: a throw fails here
+      expect(other.length).toBe(first.length);
+      expect(other.length).toBe(MEN.length * 3600);
+      let firstDiffers = -1;
+      let differ = 0;
+      let notTheSamePlace = 0; // a face of the other minute that is not the same man at the same tick
+      for (let i = 0; i < first.length; i++) {
+        if (other[i]!.man !== first[i]!.man || other[i]!.tick !== first[i]!.tick) notTheSamePlace++;
+        if (JSON.stringify(other[i]) === JSON.stringify(first[i])) continue;
+        differ++;
+        if (firstDiffers < 0) firstDiffers = i;
+      }
+      expect(notTheSamePlace).toBe(0);
+      // Which face differs first is said here: -1 would mean the two seeds gave the same minute.
+      expect(firstDiffers, `seed 1948 against seed 1947, stepped ${stepped}: the first face that differs (${differ} of ${first.length} differ)`).toBeGreaterThanOrEqual(0);
     }
   });
 

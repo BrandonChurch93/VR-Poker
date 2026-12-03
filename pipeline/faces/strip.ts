@@ -2,7 +2,7 @@
 // It asks the face player itself (src/faces, faceAt, smooth, no seat, no blink) for Sal's shapes and
 // writes a job for strip_stills.py (Blender draws the built head in each mix) and a table of the values.
 //
-//   npx tsx pipeline/faces/strip.ts --row D1.r03 --name s1 [--faces public/faces] [--stills 10] [--out out/work/faces/strips]
+//   npx tsx pipeline/faces/strip.ts --row D1.r03 --name s1 [--faces public/faces] [--stills 10] [--out out/work/faces/strips] [--at 0.2,0.417]
 //       one still at each peak and each trough of the row's jaw, in time order
 //   npx tsx pipeline/faces/strip.ts --smile 0,0.25,0.5,0.75,1 --name s4 [--views player,front]
 //       the face at rest with the scene's body.smile at each value (no line)
@@ -70,9 +70,11 @@ if (args.row) {
   }
   // A long stretch with no turn of the jaw gets a still in its middle.
   for (let i = list.length - 1; i > 0; i--) if ((list[i]!.f - list[i - 1]!.f) / p.hz > 0.6) list.splice(i, 0, { f: Math.round((list[i]!.f + list[i - 1]!.f) / 2), kind: "between" as any });
+  // --at 0.2,0.417: stills at these seconds and no others (the same moments of one row out of two bakes)
+  if (args.at) list = args.at.split(",").map((s) => ({ f: Math.min(p.frames - 1, Math.max(0, Math.round(Number(s) * p.hz))), kind: "asked" as any }));
   list.forEach((t, i) => {
     const face = at(t.f);
-    stills.push({ letter: LETTERS[i]!, what: i === 0 ? "the row's first frame" : i === list.length - 1 ? "the row's last frame" : t.kind === "peak" ? "a peak of the jaw" : (t.kind as string) === "between" ? "the middle of a stretch with no turn of the jaw" : "a trough of the jaw", seconds: r3(t.f / p.hz), shapes: shown(face.shapes), cigar: cigarOut ? "out" : "in", beat: r3(face.breath.beat) });
+    stills.push({ letter: LETTERS[i]!, what: (t.kind as string) === "asked" ? "a moment asked for by its second" : i === 0 ? "the row's first frame" : i === list.length - 1 ? "the row's last frame" : t.kind === "peak" ? "a peak of the jaw" : (t.kind as string) === "between" ? "the middle of a stretch with no turn of the jaw" : "a trough of the jaw", seconds: r3(t.f / p.hz), shapes: shown(face.shapes), cigar: cigarOut ? "out" : "in", beat: r3(face.breath.beat) });
   });
   title = `row ${p.id} (${p.kind}, ${p.silent ? "silent" : "voiced"}, ${p.seconds} s), files from ${dir}, the face player smooth`;
 } else if (args.smile) {

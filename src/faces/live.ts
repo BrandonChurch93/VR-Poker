@@ -62,12 +62,15 @@ export interface LiveNumbers {
   stillTells: string[];
   puffMix: Mix;
   smileMix: Mix;
+  /** What a body smile takes away from the rest face: a share for each shape, 0 to 1. */
+  smileTakesAway: Record<string, number>;
   browUpMix: Mix;
   browDownMix: Mix;
 }
 
 /**
- * The 37 names that came from `LIVE`, then `neckShare` (Decision B96, on main since join 27).
+ * The 37 names that came from `LIVE`, then `neckShare` (Decision B96, on main since join 27), then
+ * `smileTakesAway` (the lead's ruling of 2 December 2026, 3:25 PM MT, on the fresh reviewer r21).
  * The engine's start-up check holds them too (src/core/required-keys.json).
  */
 export const LIVE_KEYS = [
@@ -76,7 +79,7 @@ export const LIVE_KEYS = [
   "shoulderMaxDegrees", "eyeUse", "dartDegrees", "glanceHoldSeconds", "glanceAwaySeconds", "glanceDegrees", "listenDelaySeconds",
   "listenRiseSeconds", "listenHoldSeconds", "listenFallSeconds", "listenShakeDegrees", "laughBreath", "laughBreathSeconds",
   "lineEaseSeconds", "accentSettle", "listenMixes", "temperMix", "tellMixes", "stillTells", "puffMix", "smileMix", "browUpMix", "browDownMix",
-  "neckShare",
+  "neckShare", "smileTakesAway",
 ] as const;
 
 const checked = new WeakMap<object, LiveNumbers>();
@@ -549,18 +552,16 @@ export const breathAt = (world: Readonly<FaceWorld>, man: ManName, tick: number,
  * WHAT A SMILE TAKES AWAY FROM THE REST FACE (`faces.live.smileTakesAway`: a share for each shape, 0 to 1).
  * At `body.smile` 1 the rest face keeps `1 - share` of that shape, and in between it goes straight with the
  * smile: Sal's rest face holds a frown and a pushed-up lower lip, and a smile laid on top of them is a
- * smile over a frown. The key is the config's; a config without it takes nothing away (the face of before).
+ * smile over a frown. The key is the config's and one of LIVE_KEYS: a config without it is refused at the first
+ * face. An empty one takes nothing away (the face of before the key).
  */
-export const smileTakesAwayOf = (c: ShowcaseConfig): Readonly<Record<string, number>> | null => {
-  const away = (c.faces.live as unknown as { smileTakesAway?: Record<string, number> }).smileTakesAway;
-  return away ?? null;
-};
+export const smileTakesAwayOf = (c: ShowcaseConfig): Readonly<Record<string, number>> => liveOf(c).smileTakesAway;
 
 /** His rest face under a body smile: each shape the smile takes away, less by its share of the smile. */
 export const restUnderSmile = (rest: Readonly<Record<string, number>>, c: ShowcaseConfig, body: BodyFace | undefined): Readonly<Record<string, number>> => {
   const away = smileTakesAwayOf(c);
   const smile = clamp(body?.smile ?? 0, 0, 1);
-  if (!away || smile === 0) return rest;
+  if (smile === 0) return rest;
   const out: Record<string, number> = { ...rest };
   for (const name in away) if (out[name] !== undefined) out[name] = out[name]! * (1 - smile * clamp(away[name]!, 0, 1));
   return out;

@@ -116,6 +116,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 2,
+ "rules": 3,
  "sound": "audio/voice/cuts/A6.66.wav"
 }

@@ -7,7 +7,7 @@ import { picksFor, closuresKeptAfterStepping, encodeCurve, FORMAT_VERSION } from
 import { loudness, relativeLoudness } from "./wav.mjs";
 
 /** The version of these rules. It goes up when the bake writes something else for the same input. */
-export const RULES = 2;
+export const RULES = 3;
 
 const smooth = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const bump = (f, peak, rise, fall) => (f <= peak ? smooth((f - (peak - rise)) / Math.max(1, rise)) : smooth((peak + fall - f) / Math.max(1, fall)));
@@ -217,10 +217,28 @@ export function perform(inp) {
   // 5. laughs and other wordless sounds, from the pulses of the sound
   const marks = mouth.marks.slice(), accents = [], looks = [], pulseNotes = [];
   const stretches = [];
+  let midNotBaked = false;
   // A line whose timing record carries no word (kit/addenda/013, section 3.5) is the sound its `sound_lead` and its
   // direction name, not its caption ("Heh." names no sound): the laugh is sought and worn over the whole cut.
   if (wordless) stretches.push({ from: 1, to: last - 1, text: inp.noWord && row.spoken ? [row.sound_lead, row.tag || row.how].filter(Boolean).join(" ") : row.text || row.tag || "" });
-  else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+  else if (voice) {
+    if (row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
+    // A LAUGH INSIDE A LINE (`sound_mid`: after so many words the voice laughs): where the voice laughs the face
+    // laughs. The stretch is the quiet between that word and the next, as the voice's own timing gives it, and the
+    // pulses are sought in the sound there. Only a sound that wears a sheet face (a laugh) is taken: the other
+    // sounds inside a line (a sigh, a scoff) stay as they were. A silent row has no sound to seek in and its
+    // made-up length leaves no room between two words (its length is the talk's, `talk.silentCharactersPerSecond`),
+    // so it gets none, and the record says so.
+    for (const mid of row.sound_mid || []) {
+      const { kind } = wordlessKind(data.wordless, mid.tag || "");
+      if (!kind.sheet) continue;
+      const k = mid.after_words;
+      if (!(k >= 1 && k < times.length)) { warnings.push(`the sound inside the line ("${mid.tag}") stands after word ${k} of ${times.length}: not between two words, not baked`); continue; }
+      const from = frameOf(times[k - 1].end + 0.03), to = frameOf(times[k].start - 0.03);
+      if (to - from < 4) { warnings.push(`the sound inside the line ("${mid.tag}") has ${Math.max(0, to - from)} frames between word ${k} and the next: no room, not baked`); continue; }
+      stretches.push({ from, to, text: mid.tag });
+    }
+  } else if ((row.sound_mid || []).some((mid) => wordlessKind(data.wordless, mid.tag || "").kind.sheet)) midNotBaked = true;
   for (const st of stretches) {
     const { kind, size } = wordlessKind(data.wordless, st.text);
     let pulses;
@@ -244,23 +262,34 @@ export function perform(inp) {
     const bySheet = kind.sheet && kind.bySheet && data.ownSheet ? kind.bySheet : null;
     const rawSheet = bySheet ? data.presets[kind.sheet] || {} : {};
     for (const [name, v] of Object.entries(kind.pulse)) {
-      const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : 0) : v;
+      // In a row WITH words the cheeks keep the pulse's own number on top of the sheet's share, as before the laugh went
+      // by the sheet: without it the lids stood more open at every pulse of D1.14 than before (cheekSquint 0.76 against
+      // 0.94 to 0.99; the fresh reviewer r24 read the eyes 4 to 7 px more open), and the manager's M72 does not let that
+      // row read as less of a laugh than it did. A row with no word keeps the sheet's number as the top.
+      const top = bySheet && rawSheet[name] ? (banned.has(name) ? rawSheet[name] : wordless ? 0 : v) : v;
       if (!top) continue;
       const c = curve(add, name);
-      // by the sheet, inside the laugh the jaw is the pulse's alone: the loudness of a voiced line would open it a second
-      // time on top (MEASURED on D1.14 before this: 0.639 in a laugh of size 0.75, past the sheet's 0.55)
-      const alone = bySheet && banned.has(name);
+      // By the sheet, in a row with NO word (a laugh and nothing else) the jaw is the pulse's alone, so the biggest
+      // pulse of the biggest laugh stops at the sheet's number. In a row WITH words the jaw the loudness of the voice
+      // gives stays, and the pulse's jaw is laid on top of it (kit/14, section 5: the jaw follows "the loudness of
+      // the voice", and the layers add; the manager's reading M72 and the lead's ruling of 2 December 2026, 3:25 PM
+      // MT). The sum is kept inside faces.checks.maxShapeValue where every curve is, in step 7.
+      const alone = bySheet && banned.has(name) && wordless;
       for (let f = 0; f < frames; f++) c[f] = (alone ? c[f] * (1 - Math.max(worn[f], beat[f])) : c[f]) + size * top * beat[f];
     }
     for (const [name, v] of Object.entries(kind.hold)) { const c = curve(add, name); for (let f = 0; f < frames; f++) c[f] += size * v * worn[f]; }
     if (kind.sheet) {
       // a laugh: the sheet face is the peak of the biggest pulse, not the start of every one
       if (!presets[kind.sheet]) throw new Error(`row ${row.id}: the man has no sheet face "${kind.sheet}"`);
-      // by the sheet, the man's own shape (Sal's cigar) takes the sheet's number too: the lips let go of it as far as the sheet says
-      const sheet = bySheet ? { ...presets[kind.sheet], ...Object.fromEntries(extras.filter((k) => rawSheet[k] !== undefined).map((k) => [k, rawSheet[k]])) } : presets[kind.sheet];
+      // The man's own shape (Sal's cigar, `sal_cigarClench`) is NOT taken from the sheet at a laugh: it holds the rest's
+      // number through the row, as step 4 leaves it (the lead's ruling of 2 December 2026, 4:50 PM MT). From RULES 2 to
+      // here it took the sheet's 0.7 at a pulse (0.776 in D1.14), and at the pulses of D1.14 and D2.10 the cigar then
+      // stood deeper under the skin (6.1 mm against 4.5 mm, 17 points against 14, measured on the head of that day).
+      // The sheet's own number stays the head's sheet number; no file of the head is touched.
+      const sheet = presets[kind.sheet];
       for (const name of new Set([...Object.keys(sheet), ...Object.keys(neutral)])) {
         const c = curve(add, name), b = curve(base, name);
-        const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? bySheet.holdOfPulseShapes : bySheet.hold;
+        const hold = !bySheet ? 0.45 : kind.pulse[name] !== undefined ? (wordless ? bySheet.holdOfPulseShapes : 0.45) : bySheet.hold;
         for (let f = 0; f < frames; f++) {
           const d = (sheet[name] || 0) - b[f];
           // by the sheet, what the laugh takes AWAY from the face under it (the rest face's frown and shrug) stays away from
@@ -358,5 +387,7 @@ export function perform(inp) {
     closures: marks.filter((m) => m[0] === "closed").length, lipToTeeth: marks.filter((m) => m[0] === "teeth").length,
     pastTop, wordless: pulseNotes, leanedOn: leaned.map((l) => words[l.word].text), mood: file.mood, warnings,
   };
+  // a laugh inside a line that could not be baked because the row has no voice yet (see step 5)
+  if (midNotBaked) record.laughInsideTheLineNotBaked = "the row is silent: no sound to seek the pulses in, and no room between two words of its made-up timing";
   return { file, record, loud };
 }
