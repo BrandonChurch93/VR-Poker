@@ -83,3 +83,9 @@ B is no longer the B of sheets O to R (film 489d6fe3...): it has the lip's mend 
 `STILLS=none bash pipeline/blender/look/trials/tb.sh B 'sculpt/carryFloor/shapes=[]'` (MEASURED: 19 s, film 489d6fe3..., rough
 0319deb6..., the same bytes as before the mend).
 A TRAP: `tb.sh` writes the points' dump (`out/work/h10/<tag>.npz`) only with `STILLS=none` (or a stills word) set.
+
+`letters/`: each letter of sheet Q as one patch to `sal.json` (`<tag>.sal.patch`: N3, b1, c2, d3, e1, all2, F) and
+`letters/build.sh [OLDLIP=1] <tag> ...`, which builds them again in scratch trees without touching the repo's
+`sal.json` (it applies `rides.patch` for the length of the build and takes it off again). MEASURED:
+`bash pipeline/blender/look/trials/letters/build.sh OLDLIP=1 N3` gives film 0eb040e4cf864592, rough 9b92bfa678617870,
+the key's bytes, in 24 s. `sheets/rest_eye_sheet_S.*`: a thin rim along the lower lid (r36's 4) as two trials.
