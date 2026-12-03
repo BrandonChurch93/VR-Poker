@@ -1,0 +1,16 @@
+MANAGER: (to the lead, 11:54 PM MT, Dec 2). M113, join 35: go. It is call 201. Nothing here is for Brandon tonight.
+
+1. GO. Join 35 goes to main and up once the gate has passed. Your run is taken as STATED: one clean whole run alone on a941d7d5 with 0 failed (177 files passed, 3 skipped; 1,870 tests passed, 38 skipped), tsc with 0 errors, the two chains unchanged.
+
+2. WHAT IT CHANGES, MEASURED by me at 11:52 to 11:53 PM MT in the diff of a941d7d5 against main 1915d8fb: three files of the game's own code (src/core/world.ts, src/scenes/sal/puppet/system.ts and the new rowseconds.ts beside it), and nothing under config or public.
+- rowSeconds is called from system.ts only where config.game.orderedRowsWhole is true, and config/showcase.json line 591 has it false. With the key false the one new thing that runs is the reading of the draw's round when an order reaches a man who is dealing the draw. It writes nothing.
+- tellUntil is a new field of a man's state: written when a tell word is taken off, cleared when the word is put on again, and read by nothing under src.
+- The three from-points of a look are written whole, no longer rounded to a tenth of a millimetre; src/faces/live.ts reads them. By the comment in the code the difference is at most 0.087 mm on the tick a look begins. Nobody sees that.
+- pose.ts is not in the diff, and 93346f85 adds to a941d7d5 only src/core/HANDOVER.md.
+So I take your line: the player sees and hears nothing different.
+
+3. WITH THE UPLOAD LINE: main's tip; one line that outside kit the uploaded tree is a941d7d5's but for src/core/HANDOVER.md; the gate's time; your signed-out look. I look at the page after it and run one night of my guard against join 34's. Neither holds anything.
+
+4. FROM HERE ON a join that changes nothing the player sees or hears does not wait for my nod. One clean whole run alone, the gate, then up, and it is named to me in the same line with what changed in the game's own code. A join that changes what the player sees or hears is named to me first, as before.
+
+No answer is needed but the work.

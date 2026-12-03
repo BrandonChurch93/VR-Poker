@@ -15,7 +15,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
 | `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
 | `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses` |
-| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince` (section M); at a cut `cut`, `cutOf`, `before`, `befores`, `carried` (section K) |
+| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince`, `tellUntil` (section M); at a cut `cut`, `cutOf`, `before`, `befores`, `carried` (section K) |
 | `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
 | `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
@@ -203,22 +203,23 @@ A new look can begin inside the look before. The drawn head waits and then takes
 - THE FOURTH POINT, `lookFromStand` (`Vec3 | null`; Dec 2, 2026, 6:06 PM MT, the lead's ruling). Where the STAND-IN's own head aimed when the look began: `tidy3(headPointNow(s, T, k))` of `puppet/pose.ts`, read in `look()` BEFORE any field of the new look is written, beside `lookFromNow`. `init` writes the straight-ahead point into it. Who reads which: the stand-in (`lookAt` and `headPointNow` of `puppet/pose.ts`) reads `lookFromStand`, and `lookFromPoint` only where `lookFromStand` is null; the faces (`src/faces`) read `lookFromEyes`, `lookFromPoint` and `lookFromShoulders` and never `lookFromStand`.
 - Why two points for two heads. The stand-in's head arrives in 3 to 6 puppet steps (0.2 to 0.4 s); the faces' head waits 0.1 s and takes 0.5 s. From 2:46 PM to 6:06 PM MT the stand-in started from `lookFromPoint`, the faces' head. A look begun under 0.6 s after the look before then threw the DRAWN head (`pose.facing`, what `draw.ts` turns the head by) back toward the look before in one step. MEASURED by `src/capture/testing/looktick.ts`, whole nights of seeds 2, 3, 1987, main 7c7f3f10 | join 814db8cf | with `lookFromStand`: looks begun under 0.6 s after the look before whose first step turns the drawn head more than 0.5 rad 21 | 52 | 21, 32 | 71 | 32, 27 | 105 | 27; the largest such first step, Sal 1.3926 | 1.4991 | 1.3926 rad (join: seed 2, tick 15732, Donnie to deck, 12 ticks after the look before began), Vince 1.3009 | 1.3444 | 1.3009 (join: seed 2, tick 31964, Sal to deck, 12 ticks after), Donnie 1.3125 | 1.4043 | 1.3125 (join: seed 3, tick 95604, Sal to Vince, 12 ticks after). The faces' look (`lookAtTick`) is not changed by the fourth point. Held by `tests/men.lookstand.test.ts`.
 - MEASURED in the game itself, whole nights of seeds 2, 1987 and 3, every tick, the faces' `lookAtTick`, the largest turn in one tick: head yaw before 0.781 to 0.802 rad, after 0.054 to 0.060 rad (the config's seconds allow 0.1047); shoulders before 0.142 to 0.192 rad, after 0.0112 to 0.0117 rad (allowed 0.0194). The chained sha256 of `world.game` and `world.talk` did not move, and no bound of `tests/men.cuts.test.ts` moved by a millimetre.
+- Since Dec 2, 2026, 4:40 PM MT the three from-points are written WHOLE, not rounded to 0.1 mm as the poses are (asked by the faces' fifth owner through the lead). A rounded from-point moved the part by up to 0.087 mm on the tick a look begins, more than the room the faces' test of the largest turn in one tick has. `lookFromNow` is plus, minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint` is as it was.
 
+## M. The tick each tell was put on and taken off (Dec 2, 2026; `tellSince` 3:10 PM MT, `tellUntil` 9:20 PM MT; asked by the built man's owner)
 
-## M. The tick each tell was put on (Dec 2, 2026, 3:10 PM MT; the lead's word of 3:08 PM MT, asked by the built man's owner)
-
-`tells` says which tells show now. It does not say since when. A drawer that plays whole performances needs that to know how long a tell has shown.
+`tells` says which tells show now. It does not say since when, nor when a tell taken off part way was stopped. A drawer with no history needs both to play a tell's row from step 0 and to ease out of it when the word is taken off mid-row.
 
 | Field of `world.men[man]` | What it holds |
 | --- | --- |
 | `tellSince` | `Record<string, number>`. One key for each word of `tells`, in the same order, and no other key. The number is the tick the word was put on. |
+| `tellUntil` | `Record<string, { since: number; until: number }>`. For each tell word taken off after showing: `since` is the tick it was put on (from `tellSince` before removal) and `until` is the puppet step it was taken off. Absent while the word is showing. |
 
-- The tick is the tick the slice is written for, the same count as `actionSince`: a puppet step, and `world.tick` as every reader sees it on the step the word first shows. `world.tick - tellSince[word]` is how many ticks the tell has shown (`clock.tickHz` ticks a second).
-- A word already showing keeps its tick: the game saying it again does not move it. A word that is taken off loses its key. Put on again later, it gets the new tick.
-- The default of `stillMan` is `{}`: no tell, no key.
-- Who writes it: the two places of `src/scenes/sal/puppet/system.ts` that read `r.tellOn` and `r.tellOff`, and no one else. It is written as a new object each time, never changed in place.
-- The stand-in does not read it. Nothing of `world.game` or `world.talk` reads it.
-- The test: `tests/men.tells.test.ts`, whole nights of seeds 2, 1987 and 3, every tick, the three men.
+- The tick is the tick the slice is written for, the same count as `actionSince`: a puppet step, and `world.tick` as every reader sees it on the step the word first shows or stops. `world.tick - tellSince[word]` is how many ticks a showing tell has shown (`clock.tickHz` ticks a second). When taken off, `Math.floor((until - since) / k)` is the step the tell's row had reached at `until`, and `Math.floor((world.tick - until) / k)` steps the ease out.
+- A word already showing keeps its `tellSince` tick: the game saying it again does not move it. A word that is taken off leaves `tellSince` and enters `tellUntil` with `{ since, until }`. Put on again later, it leaves `tellUntil` and enters `tellSince` with the new tick. No word is ever in both `tellSince` and `tellUntil` at the same time.
+- The defaults of `stillMan` are `tellSince: {}` and `tellUntil: {}`.
+- Who writes them: the two places of `src/scenes/sal/puppet/system.ts` that read `r.tellOn` and `r.tellOff`, and no one else. Each is written as a new object, never changed in place.
+- The stand-in does not read them. Nothing of `world.game` or `world.talk` reads them.
+- The test: `tests/men.tells.test.ts`, whole nights of seeds 2, 1987 and 3 (silent lengths), every tick, the three men, plus a mid-row stop and restart.
 
 ## N. Sal's ordered rows whole, and the gate (Dec 2, 2026, 4:10 PM MT; the lead's rulings on item 116 of 3:38 PM and 4:00 PM MT, the manager's M78)
 
@@ -237,4 +238,9 @@ With the key true:
 
 - The three reactions and the sip are as they were: they are not ordered by the game and they gate nothing.
 - The player's step cannot be held. So "deal the draw" for You may wait in Sal's queue while the game has already told the swap. The tick his hands begin it is `world.men.Sal.action === "deal the draw"`, `args[0] === "You"`, `actionSince`. The table's part (keeping the swap's cards waiting until that tick) is the table owner's.
+- THE ROW'S LENGTH BY PLACE AND COUNT, AND WAY (ii) ONE SWEEP (the manager's M83; Dec 2, 2026, 6:30 PM and 9:25 PM MT). "The row's drawn seconds" above are read through `rowSeconds(unit, action, variant, args, self, draw?)` of `src/scenes/sal/puppet/rowseconds.ts`. It checks three keys of the scene's `src/scenes/sal/built/seconds.json` in order:
+  1. `drawPieces` (way (ii) one sweep, when `draw` context is given from `drawRoundOf(world.game.view, place, count)`): `"drawPieces": { "sal": { "takeUp": s, "putDown": s, "cardByPlace": { "Donnie": s, "You": s, "Vince": s, "Sal": s }, "sweepByPlace": { "Donnie": s, "You": s, "Vince": s, "Sal": s } } }`. The first draw row with at least 1 card in the hand pays `takeUp + count * cardByPlace[place]`; later draw rows pay `count * cardByPlace[place]`; the last draw row of the round (Sal's row, or the last in-hand seat if Sal folded) also pays `putDown + sum(sweepByPlace[p])` for every place `p` that drew at least 1 card this hand (Sal too), including when Sal draws 0 cards after an earlier seat drew. A 0-card row that is neither last in the round nor after any card dealt returns `null` (engine's own seconds stand).
+  2. `drawnByPlace`: `"drawnByPlace": { "sal": { "deal the draw": { "Donnie": [s1, s2, s3], "You": [...], "Vince": [...] }, "dealer draws": { "Sal": [s1, s2, s3] } } }` (seconds for 1, 2, 3 cards; entry 0 is one card).
+  3. `drawn`: `drawnSeconds(unit, action, variant)`, as before.
+  The scene's table has neither `drawPieces` nor `drawnByPlace` today, so nothing moves. `useRowTable` is for a test or a trial alone. The test: `tests/men.rowseconds.test.ts`.
 - The test: `tests/men.rowswhole.test.ts`. Key false: the three standing nights, to the tick and the chained sha256. Key true: every ordered row whole, no order dropped, the player's step never held, no step held longer than the row it waited behind.

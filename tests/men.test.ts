@@ -324,6 +324,7 @@ const emptyMan = (): ManState => ({
   lookFromShoulders: null,
   lookFromStand: null,
   tellSince: {},
+  tellUntil: {},
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,
