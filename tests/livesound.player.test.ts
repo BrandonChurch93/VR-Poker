@@ -499,6 +499,26 @@ describe("the radio and the one short room", () => {
     // A bed feeds nothing to the room.
     expect(gains.filter((g) => g.outputs.some((o) => Object.values(room.feeds).includes(o as FakeGain))).length).toBe(1);
   });
+  it("names each row it counts late, with why: past its file's end, or read too long after its tick (the manager's call 191, M101)", async () => {
+    const { sound } = await page();
+    const player = sound.parts().player;
+    const at: [number, number, number] = [0.4, 0.9, -0.2];
+    const row = (r: Partial<SoundEvent> & Pick<SoundEvent, "id" | "kind">): SoundEvent => ({ tick: 1, action: "play", at, source: null, gain: 1, take: 0, rate: 1, loop: false, key: null, offsetTicks: 0, fadeTicks: 0, ...r }) as SoundEvent;
+    const hz = config.clock.tickHz;
+    // The made-up file of cards.deal lasts 0.4 s. One row asks for a place one second into it; one row is on time.
+    const events = [row({ id: "cards.deal", kind: "sound", offsetTicks: hz, key: "far" }), row({ id: "cards.deal", kind: "sound" })];
+    const world = { tick: 2, hands: { head: { p: [0, 1.2, 0.9], q: [0, 0, 0, 1] } }, things: { list: [] }, sound: { events } } as unknown as World;
+    player?.sync(world);
+    expect(player?.stats().late).toBe(1);
+    expect(player?.stats().started).toBe(1);
+    expect(player?.stats().lateRows).toEqual([{ id: "cards.deal", key: "far", tick: 1, why: "past the file's end", intoSeconds: 1, fileSeconds: 0.4 }]);
+    // A one-shot read too long after its tick (TUNING.lateSeconds) is not started, and is named.
+    const lateBy = Math.round(TUNING.lateSeconds * hz) + 10;
+    events.push(row({ id: "money.push", kind: "sound", tick: 3 }));
+    player?.sync({ ...world, tick: 3 + 1 + lateBy } as unknown as World);
+    expect(player?.stats().late).toBe(2);
+    expect(player?.stats().lateRows[1]).toEqual({ id: "money.push", key: null, tick: 3, why: "came too late", intoSeconds: lateBy / hz, fileSeconds: null });
+  });
 });
 
 describe("the guard at the master (decision B74)", () => {

@@ -1,0 +1,122 @@
+// THE LIST READ IN NODE (the manager's M100, points 2 and 4, Dec 2, 2026). The page reads the sound's list
+// before a night in a capture (src/main.ts, `start`), so a line with a voice file lasts its file's length.
+// `readTheList` of src/sound/testing/listread.ts does the same in Node, for every tool and test that wants
+// the page's night. Held here: what it reads, that it fails loudly, that it leaves `fetch` as it found it,
+// and that the night `npm run sound:nightguard` makes is the page's by default (seed 2 ends in tick 68,407)
+// and Node's old one with `--silent-lengths` (tick 67,059). Nothing is rendered and nothing is heard.
+import { execFile } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const root = resolve(__dirname, "..");
+type Module = typeof import("../src/sound/testing/listread");
+/** A fresh copy of the function and of the page's sound: the sound keeps its list once read. */
+const fresh = async (): Promise<Module> => {
+  vi.resetModules();
+  return (await import("../src/sound/testing/listread")) as Module;
+};
+const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8")) as { items: Record<string, { kind: string; pieces: { seconds?: number }[]; timing?: unknown }> };
+const lines = (JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as { id: string }[]).map((row) => row.id);
+// Counted here from the two files themselves, not through the sound.
+const timedOnDisk = lines.filter((id) => manifest.items[id]?.kind === "line" && manifest.items[id].pieces[0]?.seconds !== undefined).length;
+const withWordsOnDisk = lines.filter((id) => manifest.items[id]?.kind === "line" && manifest.items[id].timing).length;
+
+describe("readTheList: the sound's list read in Node as the page reads it before a night in a capture (M100)", () => {
+  beforeEach(() => vi.resetModules());
+
+  it("before it is called no line is timed from the list, and silentLengths says so in its words", async () => {
+    const m = await fresh();
+    expect(m.countTimed()).toEqual({ lines: lines.length, linesTimed: 0 });
+    const s = m.silentLengths();
+    expect(s).toMatchObject({ timed: "silent lengths", items: 0, lines: lines.length, linesTimed: 0, wordTimes: false });
+    expect(s.said).toContain("SILENT LENGTHS");
+    expect(s.said).toContain(`0 of ${lines.length} lines`);
+  });
+
+  it("reads the list from public/ on disk: every line with a voice file lasts its file's length, and the word times go to the captions", async () => {
+    const m = await fresh();
+    const { sound } = await import("../src/sound/index");
+    const { wordTimesOf } = await import("../src/talk/captions");
+    const read = await m.readTheList();
+    expect(timedOnDisk).toBeGreaterThan(0);
+    expect(read).toMatchObject({ timed: "the list read", items: Object.keys(manifest.items).length, lines: lines.length, linesTimed: timedOnDisk, wordRows: withWordsOnDisk, wordTimes: true });
+    expect(read.said).toContain("THE LIST READ");
+    expect(read.said).toContain(`${timedOnDisk} of ${lines.length} lines`);
+    // The length the sound now gives for each line is the list's own number.
+    for (const id of lines) expect(sound.lineSeconds(id)).toBe(manifest.items[id]?.kind === "line" ? manifest.items[id].pieces[0]?.seconds : undefined);
+    // The captions hold word times for as many lines as the function says were kept.
+    expect(lines.filter((id) => wordTimesOf(id) !== null).length).toBe(read.wordKept);
+    expect(read.wordKept).toBeGreaterThan(0);
+    // A second call reads nothing again and says the same.
+    expect(await m.readTheList()).toEqual(read);
+    // After it a night is not one of silent lengths, and the tool that asks for one is told so.
+    expect(() => m.silentLengths()).toThrow(/already read/);
+  });
+
+  it("with wordTimes false the list alone is read: the lines are timed, the captions get no word times", async () => {
+    const m = await fresh();
+    const { wordTimesOf } = await import("../src/talk/captions");
+    const read = await m.readTheList({ wordTimes: false });
+    expect(read).toMatchObject({ timed: "the list read", linesTimed: timedOnDisk, wordRows: 0, wordKept: 0, wordTimes: false });
+    expect(lines.filter((id) => wordTimesOf(id) !== null).length).toBe(0);
+  });
+
+  it("leaves globalThis.fetch as it found it: the same function, the same property, when it reads and when it fails", async () => {
+    const before = Object.getOwnPropertyDescriptor(globalThis, "fetch");
+    const m = await fresh();
+    await m.readTheList();
+    expect(Object.getOwnPropertyDescriptor(globalThis, "fetch")).toEqual(before);
+    expect(globalThis.fetch).toBe(before?.value ?? globalThis.fetch);
+    // A caller's own fetch is put back too, and is asked for nothing of the list.
+    const asked: string[] = [];
+    const own = (async (url: string) => {
+      asked.push(String(url));
+      throw new Error("the caller's fetch was asked");
+    }) as unknown as typeof fetch;
+    const real = globalThis.fetch;
+    globalThis.fetch = own;
+    try {
+      const again = await fresh();
+      await again.readTheList();
+      expect(globalThis.fetch).toBe(own);
+      expect(asked).toEqual([]);
+      // A folder with no list in it: the function throws, and fetch is the caller's still.
+      const failing = await fresh();
+      await expect(failing.readTheList({ root: join(tmpdir(), "no-such-vr-poker-root") })).rejects.toThrow(/was not read/);
+      expect(globalThis.fetch).toBe(own);
+      expect(failing.countTimed().linesTimed).toBe(0);
+    } finally {
+      globalThis.fetch = real;
+    }
+    expect(Object.getOwnPropertyDescriptor(globalThis, "fetch")).toEqual(before);
+  });
+});
+
+describe("sound:nightguard makes the page's night by default, and Node's old night with --silent-lengths (M100, point 2)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "livesound-listread-"));
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  const tool = (...more: string[]) =>
+    new Promise<string>((done, fail) => {
+      execFile(process.execPath, [join(root, "src/sound/testing/nightguard.mjs"), "--seeds", "2", "--take-only", "--takes-dir", dir, ...more], { cwd: root, maxBuffer: 1 << 24 }, (error, stdout, stderr) => (error ? fail(new Error(`${error.message}\n${stderr}`)) : done(stdout)));
+    });
+
+  it("seed 2: the list read ends in tick 68,407 with 1,892 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names", async () => {
+    const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
+    const first = (out: string) => out.split("\n")[0];
+    expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
+    expect(first(list)).toContain(`${timedOnDisk} of ${lines.length} lines timed from the list`);
+    expect(first(list)).toContain("ends in tick 68407");
+    expect(first(list)).not.toMatch(/silent lengths/i);
+    expect(first(silent)).toContain("NIGHT OF SEED 2, SILENT LENGTHS");
+    expect(first(silent)).toContain(`0 of ${lines.length} lines timed from the list`);
+    expect(first(silent)).toContain("ends in tick 67059");
+    expect(first(silent)).not.toMatch(/the list read/i);
+    // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
+    const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
+    const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 68407, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 1892 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1869 });
+  }, 240_000);
+});
