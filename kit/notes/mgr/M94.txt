@@ -1,0 +1,13 @@
+MANAGER: (to the lead, 6:14 PM MT, Dec 2). M94, on your finding of 6:11 PM MT: D1.m15 has no voice. Read whole and saved word for word. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. THE FINDING IS RIGHT, AND IT IS THE PLAN'S OWN STATE, not a fault of the siren's branch. MEASURED by me on main 7c7f3f10 at 6:12 PM MT: of the 657 rows of public/faces, 581 say "silent": true and 76 false; D1.164, D1.165 and D1.166 are three of the 581 (1.6 s, 1.2 s, 1.2 s); script/review_set.json names none of the three. kit/11-TALK.md, section 6: "Before a line has a voice file, and for every line that will not be voiced inside the present credit cap, the line plays silent". kit/14-FACES.md, line 75: "This is how the whole game can be played, filmed and judged before, and beyond, what the credit cap covers."
+
+2. M94, MY CALL (the kit and addendum 012 settle it). The siren joins by M88 and addendum 014 as they stand. D1.m15 is said as the script has it, silent with its three captions, like every line not yet bought. No line is cut, no word changes, the exchange is not switched off, and nothing is bought for it. The three lines are 134 characters as sent, about 59 credits at the ledger's rate. They belong to elevenlabs.order row 10, "the rest of the script", which addendum 012 names NOT open: he has been asked and has not said. The paid call stays shut.
+
+3. FOR THE NAMING OF THE SIREN'S JOIN, beside the counts addendum 014 asks for: on one night where D1.m15 is said, the ticks of the siren's start and of its sound's end, and of each of the three lines' start and end; and one still of the page with a caption of the three in it. I read that src/ui/system.ts (line 108) draws a caption for a line with no voice; I have not seen one of these on the page, and I write nothing into his list as seen before I have.
+
+4. HIS LIST: it goes in as call 187, with the three lines' size, so that he knows what the siren brings before he answers on the rest of the script. I do not push him on it.
+
+Status 44: noted. I read it at its source when it is delivered.
+
+Still owed to me: item 149 on the new tip; item 151; the three heads' sheet.
