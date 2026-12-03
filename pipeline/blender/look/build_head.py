@@ -423,7 +423,7 @@ def make(levels):
                                                           teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
                                                           points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
         else:
-            nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+            nd[rs] = (S.warp(P0[rs] + step * d[rs], rest=P0[rs]) - W[rs]) / step
             sw = MANCFG["sculpt"].get("jawSwing")
             if sw and sw.get("lipShapesBelowAsTheTeeth"):
                 # below the lips the sculpt drew the chin far down, and a move carried through that stretch came out

@@ -207,15 +207,28 @@ class Sculpt:
             P[up, 2] = z0 + (P[up, 2] - z0) * f
         return (P + self._disp(P)) * self.scale
 
-    def warp(self, P, forms=True):
-        """the skin: the warp, made rigid around each eye so lids still fit a ball; then the named forms."""
+    def warp(self, P, forms=True, rest=None):
+        """the skin: the warp, made rigid around each eye so lids still fit a ball; then the named forms.
+        rest: where each point of P lies at rest, when P is a point a shape has moved. A late push marked
+        "rides" is then read at the rest place: it goes with the skin, and a shape that lifts a point
+        across it does not carry the point over the push's slope."""
         W = self.raw(P)
         for c, r_in, r_out, s, back in self.eyes:
             m = 1 - smooth(r_in, r_out, np.linalg.norm(P - c, axis=1))
             rigid = self.raw(c[None])[0] + back + (P - c) * s
             W = W * (1 - m[:, None]) + rigid * m[:, None]
         if self.late:
-            W = W + displace(self.late, P) * self.scale
+            ride = [o for o in self.late if o.get("rides")] if rest is not None else []
+            if ride:        # "rides": true or a share from 0 to 1 (1: wholly with the skin)
+                W = W + displace([o for o in self.late if not o.get("rides")], P) * self.scale
+                for o in ride:
+                    r = float(o["rides"])
+                    if o.get("ridesFromZ"):             # over a height (rest place, the common frame) the push rides by another
+                        zA, zB, r2 = o["ridesFromZ"]    # share: [from, to, the share over it]. For the lids over a push under the eye.
+                        r = (r + (r2 - r) * smooth(zA, zB, rest[:, 2]))[:, None]
+                    W = W + (r * displace([o], rest) + (1 - r) * displace([o], P)) * self.scale
+            else:
+                W = W + displace(self.late, P) * self.scale
         if self.forms and forms:
             W = W + form_push(self.forms, self.keeps, W)
         return W
