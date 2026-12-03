@@ -26,7 +26,11 @@ interface RecordRow {
   held?: number[];
   heldNames?: string[];
   handBeforeFaceSteps?: { L: number[]; R: number[] };
+  /** The cigar's steps, written by the body's code from its beats: the hold node it hangs on, the step the fingers close on it, the step it is back in his mouth. */
+  cigar?: { node: string; close: { step: number }; away?: { step: number }; back: { step: number }; leaves?: { step: number } };
 }
+/** The hand of a hold node of the body's file: `sal_hold_R` is his right, `sal_hold_L` his left; any other name is no hand. */
+const handOfNode = (node: string): "L" | "R" | null => (node === "sal_hold_R" ? "R" : node === "sal_hold_L" ? "L" : null);
 /**
  * The steps the cigar leaves his mouth and comes back, read from the body's record and from nothing else.
  * The record names the pose: its key "cigarAtTheHoldNode (pose puff_reach, the frame the fingers close)".
@@ -37,6 +41,18 @@ interface RecordRow {
  */
 export const cigarOf = (rows: readonly RecordRow[]): Record<string, CigarStepsRow> => {
   const out: Record<string, CigarStepsRow> = {};
+  // A record that has the key `cigar` in any row is read by that key alone (the body's builder, Dec 2, 2026):
+  // the cigar hangs on `node` from `close.step` and is back in his mouth at `back.step`. A row without the
+  // key keeps the cigar in his mouth. No pose's name is read then.
+  if (rows.some((r) => r.cigar)) {
+    for (const r of rows) {
+      const hand = r.cigar ? handOfNode(r.cigar.node) : null;
+      if (!r.cigar || !hand) continue;
+      out[r.name] = { hand, out: r.cigar.close.step, back: r.cigar.back.step, steps: r.steps };
+    }
+    return out;
+  }
+  // An older record, with no such key in any row: the poses' names.
   for (const r of rows) {
     const at = (r.heldNames ?? []).map((n, i) => (n === "puff_reach" ? r.held![i]! : -1)).filter((s) => s >= 0);
     if (at.length < 2) continue;
@@ -95,7 +111,7 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
   };
   const cigarText = `${JSON.stringify(
     {
-      about: "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record reaches the pose `puff_reach` twice; `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
+      about: "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record has the key `cigar` (`close.step` and `back.step`; an older record without the key: each performance that reaches the pose `puff_reach` twice); `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
       performances: cigar,
     },
     null,

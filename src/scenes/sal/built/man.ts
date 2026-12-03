@@ -13,6 +13,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
 import { frameOf, poseOf } from "../puppet/pose";
@@ -58,6 +59,24 @@ export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefine
   if (!row) return 1;
   const near = Math.min(Math.abs(step - row.out), Math.abs(step - row.back));
   const t = Math.max(0, Math.min(1, (near - LOOK_STILL.stillSteps) / LOOK_STILL.easeSteps));
+  return t * t * (3 - 2 * t);
+};
+
+/**
+ * THE CIGAR IN HIS HAND KEEPS THE LIPS' RIDE AT THE TAKE AND AT THE RETURN (the lead, Dec 2, 2026, 3:10 PM MT).
+ * In his mouth the cigar rides the lips (the head file's `rideM`, src/faces/head.ts): it is not at its rest
+ * place. So the hand takes it from where it rides at that tick, and puts it back to where it rides: in the
+ * hand its place is the rest place plus the ride the face gives at this tick, times a weight that is 1 on the
+ * step of the take and on the last step before the return, and eases to 0 over `easeSteps` steps between. With
+ * a face that moves nothing the tip does not step at the take or at the return, whatever the head's scale.
+ * A function of the performance's step alone: no history.
+ * STARTING NUMBER: 6 steps is 0.4 s, the same as LOOK_STILL's ease.
+ */
+export const RIDE_IN_HAND = { easeSteps: 6 } as const;
+/** 0 to 1: how much of the lips' ride the cigar keeps in his hand at this step; 0 when the row does not hold it in a hand then. */
+export const rideWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
+  if (!row || step < row.out || step >= row.back) return 0;
+  const t = Math.max(0, 1 - Math.min(step - row.out, row.back - 1 - step) / RIDE_IN_HAND.easeSteps);
   return t * t * (3 - 2 * t);
 };
 
@@ -117,6 +136,9 @@ const _want = new THREE.Quaternion();
 const _v = new THREE.Vector3();
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
+const _n = new THREE.Matrix4();
+const _h = new THREE.Matrix4();
+const _p0 = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -224,6 +246,34 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return now.step >= steps.out && now.step < steps.back ? steps.hand : "head";
   };
 
+  /**
+   * Where the cigar sits in a hand in the performance `name`, under the hold node: as the take puts it (the pose
+   * of the step the record names, the cigar at its rest place in his mouth). A word of the two files alone, so it
+   * is worked out once for each performance.
+   */
+  const inHand = new Map<string, THREE.Matrix4>();
+  /** The mount's scale the kept places were worked out at: a new scale on the node (the mount's test) makes them again. */
+  let inHandAt = "";
+  const cigarInHand = (name: string): THREE.Matrix4 => {
+    const scaleNow = `${body.mount.scale.x} ${body.mount.scale.y} ${body.mount.scale.z}`;
+    if (scaleNow !== inHandAt) {
+      inHand.clear();
+      inHandAt = scaleNow;
+    }
+    let m = inHand.get(name);
+    if (!m) {
+      const own = head.own!;
+      const row = cigar[name]!;
+      pose(name, row.out);
+      root.updateMatrixWorld(true);
+      // the cigar at its rest place under its own parent in the head, wherever its node hangs now
+      _n.compose(_p0.set(own.rest[0], own.rest[1], own.rest[2]), own.restTurn, own.restSize);
+      m = new THREE.Matrix4().copy(body.holds[row.hand].matrixWorld).invert().multiply(own.home.matrixWorld).multiply(_n);
+      inHand.set(name, m);
+    }
+    return m;
+  };
+
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Sal;
     const order: string[] = [];
@@ -244,6 +294,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       order.push(`cigar to ${want}`);
     }
+    // How much of the lips' ride the cigar keeps in his hand on this frame (RIDE_IN_HAND), and the hand's
+    // place for it: both from the performance's step alone.
+    const riding = own && want !== "head" && now.as === "PLAYS" ? rideWeight(now.step, cigar[now.name]) : 0;
+    // (worked out here, before the action's pose is written: the first call for a performance poses the bones)
+    const inHandNow = own && want !== "head" && now.as === "PLAYS" && cigar[now.name] ? cigarInHand(now.name) : null;
+    const handHome = riding > 0 && inHandNow ? _h.copy(inHandNow).multiply(_n.compose(_p0.set(own!.rest[0], own!.rest[1], own!.rest[2]), own!.restTurn, own!.restSize).invert()) : null;
     // 1. The action writes every bone.
     pose(now.name, now.step);
     root.updateMatrixWorld(true);
@@ -298,6 +354,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 3 and 4.
     applyFace(head, face);
     order.push("applyFace");
+    // In his hand near the take and the return: the rest place plus this frame's ride, by the weight.
+    if (handHome && own && own.rideM && own.heldBy !== null) {
+      const at = rideOf(own.rest, own.rideM, face.shapes);
+      _p0.set(own.rest[0] + (at[0] - own.rest[0]) * riding, own.rest[1] + (at[1] - own.rest[1]) * riding, own.rest[2] + (at[2] - own.rest[2]) * riding);
+      handHome.multiply(_n.compose(_p0, own.restTurn, own.restSize)).decompose(own.node.position, own.node.quaternion, own.node.scale);
+    } else if (inHandNow && own && own.heldBy !== null) {
+      // In his hand away from them: where the take puts it, by the two files alone.
+      inHandNow.decompose(own.node.position, own.node.quaternion, own.node.scale);
+    }
     applyBody(body, face);
     order.push("applyBody");
     // 5. The scene's two: the shoulders and the chest, on top, from this frame's pose alone.
