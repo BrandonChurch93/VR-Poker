@@ -14,6 +14,8 @@ import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
+import { dartboardMaterial } from "./dartboard";
+import { buildLampGeometries } from "./lamp";
 import { lampPlaces } from "./room";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
@@ -93,26 +95,6 @@ export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight 
  */
 export const LIGHT_MAP: { readonly lamp: number; readonly neon: number; readonly fill: number } = groupGains();
 export { addGroups };
-/** The triangles of a shape that face the middle of another (the shade's inside faces the bulb): a copy, nothing shared. */
-const facing = (shape: THREE.BufferGeometry, other: THREE.BufferGeometry): THREE.BufferGeometry => {
-  other.computeBoundingBox();
-  const middle = other.boundingBox!.getCenter(new THREE.Vector3());
-  const flat = shape.index ? shape.toNonIndexed() : shape.clone();
-  const from = flat.getAttribute("position");
-  const kept: number[] = [];
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), to = new THREE.Vector3();
-  for (let i = 0; i < from.count; i += 3) {
-    a.fromBufferAttribute(from, i);
-    b.fromBufferAttribute(from, i + 1);
-    c.fromBufferAttribute(from, i + 2);
-    n.subVectors(b, a).cross(to.subVectors(c, a));
-    to.copy(middle).sub(a.add(b).add(c).divideScalar(3));
-    if (n.dot(to) > 0) for (let k = 0; k < 3; k++) kept.push(from.getX(i + k), from.getY(i + k), from.getZ(i + k));
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute("position", new THREE.Float32BufferAttribute(kept, 3));
-  return out;
-};
 
 /** Which shared material each still object of the room wears (src/world, config/look.json: materials). `plain` has no material of its own yet. */
 export const ROOM_MATERIALS: Record<string, MaterialName> = {
@@ -292,6 +274,14 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const bakedUniforms = bakedLight(light?.map ?? null, light ? [light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top] : [1, 1, 1]);
   const bakedOf = new Map<string, THREE.Material>();
   const bakedFor = (name: string): THREE.Material => {
+    if (name === "room.dartboard") {
+      let material = bakedOf.get("dartboard");
+      if (!material) {
+        material = dartboardMaterial(stage.tier, bakedUniforms);
+        bakedOf.set("dartboard", material);
+      }
+      return material;
+    }
     const wears = ROOM_MATERIALS[name] ?? "plain";
     let material = bakedOf.get(wears);
     if (!material) {
@@ -312,7 +302,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   if (bench) showBench(bench);
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
-  const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
+  // Luminous crisp white-warm bulb (brighter than the warm-cream shade interior so it pops in V1).
+  const bulbGlow = { material: new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), base: new THREE.Color(0xfffef8) };
   const tubeGlow = glow(new THREE.Color(look.lightGroups.neon.tube).getHex());
 
   const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
@@ -369,18 +360,23 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const swinging = group("room.lamp.swinging", parts["room.lamp"]);
   swinging.position.set(lamp.pivot[0], lamp.pivot[1], lamp.pivot[2]);
   swinging.rotation.order = "XYZ";
-  // The shade: enamel outside (the shared look's, under the one stand-in name), and its lit inside as a glow.
+  // The shade: curved enamel dome outside (the shared look's, under the one stand-in name),
+  // cleanly inset warm-lit reflector inside, and luminous white bulb (room-001).
+  const lampGeoms = buildLampGeometries(stage.tier, (shapes.meshes.get("room.lamp") as THREE.Mesh).geometry);
   const enamel = worldMaterial("enamel", stage.tier, { space: "object", name: "room.stand-in.plain" });
   enamel.side = THREE.FrontSide;
-  const insideGlow = glow(new THREE.Color(look.lightGroups.lamp.shadeInside).getHex());
-  insideGlow.material.side = THREE.DoubleSide;
+  const insideGlow = {
+    material: new THREE.MeshBasicMaterial({ color: new THREE.Color(look.lightGroups.lamp.shadeInside), vertexColors: true, side: THREE.FrontSide }),
+    base: new THREE.Color(look.lightGroups.lamp.shadeInside),
+  };
+  const outerShade = take("room.lamp", enamel);
+  outerShade.geometry = lampGeoms.outer;
   const inside = take("room.lamp", insideGlow.material);
   inside.name = "room.lamp.inside";
-  inside.geometry = facing(inside.geometry, (shapes.meshes.get("room.lamp.bulb") as THREE.Mesh).geometry);
-  insideGlow.material.polygonOffset = true;
-  insideGlow.material.polygonOffsetFactor = -2;
-  insideGlow.material.polygonOffsetUnits = -2;
-  for (const mesh of [take("room.lamp", enamel), inside, take("room.lamp.bulb", bulbGlow.material)]) {
+  inside.geometry = lampGeoms.inside;
+  const bulbMesh = take("room.lamp.bulb", bulbGlow.material);
+  bulbMesh.geometry = lampGeoms.bulb;
+  for (const mesh of [outerShade, inside, bulbMesh]) {
     mesh.position.set(0, 0, 0);
     swinging.add(mesh);
   }
