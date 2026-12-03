@@ -364,3 +364,22 @@ describe("the pat on his head: he sinks under the hand from the first moving ste
     }
   });
 });
+
+describe("the record is the same from the same source: it holds no time of the build", () => {
+  // MEASURED Dec 2, 2026, 6:37 PM MT: two builds of one commit gave two records that differed in ONE key, `seconds`
+  // (the build's own wall time, 270.5 and 254.7). The scene pins the record's sha256, so the key is out of the file;
+  // the build prints its time and keeps it nowhere. `make_body.sh` writes both builds' record sha256 into same.json.
+  it.skipIf(!existsSync(RECORD))("neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256", () => {
+    for (const file of [RECORD, `${DIR}/record.seated.rough.json`]) {
+      if (!existsSync(file)) continue;
+      const record = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
+      expect(Object.keys(record), file).not.toContain("seconds");
+    }
+    const same = `${DIR}/same.json`;
+    if (existsSync(same)) {
+      const s = JSON.parse(readFileSync(same, "utf8")) as Record<string, string>;
+      expect(s.second, "the film file built twice").toBe(s.first);
+      if (s.recordFirst !== undefined) expect(s.recordSecond, "the film record built twice").toBe(s.recordFirst);
+    }
+  });
+});

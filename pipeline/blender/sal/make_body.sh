@@ -42,12 +42,15 @@ for k in ('P1', 'L', 'V1', 'T', 'F1'):
         shutil.copyfile(src, dst)
 PY
 # the same input must give the same file: the film file is built a second time and the two sha256 are kept
+# (the record too, since Dec 2, 2026: it holds no time; in the full build the first record is the run with the pictures)
 same() {
-  local first second
+  local first second rfirst rsecond
   first=$(sha256sum "$OUT/sal-body.film.glb" | cut -d' ' -f1)
+  rfirst=$(sha256sum "$OUT/record.seated.film.json" | cut -d' ' -f1)
   run --pose=seated --level=film --export --actions=$HERE/actions.json > /dev/null
   second=$(sha256sum "$OUT/sal-body.film.glb" | cut -d' ' -f1)
-  echo "{\"first\": \"$first\", \"second\": \"$second\"}" > "$OUT/same.json"
+  rsecond=$(sha256sum "$OUT/record.seated.film.json" | cut -d' ' -f1)
+  echo "{\"first\": \"$first\", \"second\": \"$second\", \"recordFirst\": \"$rfirst\", \"recordSecond\": \"$rsecond\"}" > "$OUT/same.json"
   cat "$OUT/same.json"
 }
 if [ "$MODE" = quick ]; then

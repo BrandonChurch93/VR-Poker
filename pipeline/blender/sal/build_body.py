@@ -1467,6 +1467,8 @@ if OPT.get('stills'):
                 o.matrix_world = mw
             actions.stills(globals(), shot, st, cards=cards, laid=cards_laid_standin())
 
-REC['seconds'] = round(time.time() - T0, 1)
+# The record holds no time and no clock: the same source must give the same record, byte for byte, on every machine (the
+# scene pins the record's sha256). MEASURED Dec 2, 2026, 6:37 PM MT: two builds of one commit differed in the one key
+# `seconds` (270.5 and 254.7), the build's own wall time. It is printed here and kept out of the file.
 json.dump(REC, open(os.path.join(OUT, f'record.{tag}.json'), 'w'), indent=1)
-print('RECORD', json.dumps({k: REC[k] for k in ('totals', 'sizes', 'seconds')}))
+print('RECORD', json.dumps(dict({k: REC[k] for k in ('totals', 'sizes')}, seconds=round(time.time() - T0, 1))))
