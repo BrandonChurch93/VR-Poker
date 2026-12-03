@@ -28,6 +28,7 @@ PUSHED on `agent/blender-look` (it holds main 8f7245d7, join 32; main did not mo
 | 3f4c038b | sheet V's table and key, `letters/N9.sal.patch`, the word `ridesFromZ` in the trial code `trials/rides.patch` (NOT applied in the repo) | no |
 | ec061085 | the merge of main 797a5d0d (kit texts only) | no |
 | the commit after it | the whole run's count on the tip, in this file | no |
+| 33ab942a | the merge of main f2ad87be (`kit/PROGRESS.md`, `tools/join_public.py`) | no |
 
 NOT PUSHED, and why:
 - Every letter of the rest eye (E, H, A, G, D, C of sheet Q; the rims of sheet S; A of sheet T). They move the lid at rest
@@ -207,6 +208,9 @@ RUN AGAIN ON THE TIP: `npx vitest run`, once, alone (beside it only `date`, `tai
 count 888.51 s). MEASURED: 177 files: 176 passed, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests), 0
 failed; 1,889 tests: 1,863 passed, 26 skipped, 0 failed. The same count as the first run. The commit after
 ec061085 changes this file's text only. Log on the builder's machine: `out/work/h12/whole2.log`.
+AFTER THAT RUN main moved once more (f2ad87be: `kit/PROGRESS.md` and a new `tools/join_public.py`, 2 files); it is
+merged as 33ab942a. The whole run was NOT made again on that merge; after it `npx tsc --noEmit` and the gate (3
+files, 14 tests) were run and passed. So the count on the very last tip is UNKNOWN by those two files.
 
 ## Traps
 
