@@ -1,0 +1,54 @@
+{
+  "V1": {
+    "seat_gap": 145.56,
+    "seat_dots": 739
+  },
+  "A_rough": {
+    "name": "up025",
+    "tier": "rough",
+    "seat_gap": 111.48,
+    "seat_dots": 446
+  },
+  "B_rough": {
+    "name": "up000",
+    "tier": "rough",
+    "seat_gap": 138.06,
+    "seat_dots": 353
+  },
+  "C_rough": {
+    "name": "up050",
+    "tier": "rough",
+    "seat_gap": 79.27,
+    "seat_dots": 469
+  },
+  "D_rough": {
+    "name": "up0125",
+    "tier": "rough",
+    "seat_gap": 125.72,
+    "seat_dots": 427
+  },
+  "A_film": {
+    "name": "up025",
+    "tier": "film",
+    "seat_gap": 110.45,
+    "seat_dots": 319
+  },
+  "B_film": {
+    "name": "up000",
+    "tier": "film",
+    "seat_gap": 137.72,
+    "seat_dots": 287
+  },
+  "C_film": {
+    "name": "up050",
+    "tier": "film",
+    "seat_gap": 78.58,
+    "seat_dots": 345
+  },
+  "D_film": {
+    "name": "up0125",
+    "tier": "film",
+    "seat_gap": 125.06,
+    "seat_dots": 330
+  }
+}

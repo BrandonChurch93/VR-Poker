@@ -414,6 +414,15 @@ for (const lamp of lamps) {
           if (lights.wide) {
             lights.wide.visible = ownWide;
             done.ownWide = ownWide;
+            m.ownWideWas ??= { near: lights.wide.shadow.camera.near, far: lights.wide.shadow.camera.far };
+            m.ownWideUp = trial.built ? undefined : trial.wideUp;
+            if (m.ownWideUp === undefined) {
+              lights.wide.shadow.camera.near = m.ownWideWas.near;
+              lights.wide.shadow.camera.far = m.ownWideWas.far;
+              lights.wide.shadow.camera.updateProjectionMatrix();
+            } else {
+              done.wideUp = { upM: m.ownWideUp, nearM: Math.max(0.05, 0.08 + m.ownWideUp), farM: 0.55 + m.ownWideUp };
+            }
           }
           for (const key of ["bounce", "fill"]) {
             const by = trial.built ? 1 : (trial[key] ?? 1);
@@ -440,6 +449,14 @@ for (const lamp of lamps) {
               wide.target.position.copy(lamp.target.position);
               wide.updateMatrixWorld(true);
               wide.target.updateMatrixWorld(true);
+              if (lights.wide && m.ownWideUp !== undefined) {
+                lights.wide.position.copy(lamp.position);
+                lights.wide.position.y += m.ownWideUp;
+                lights.wide.shadow.camera.near = Math.max(0.05, 0.08 + m.ownWideUp);
+                lights.wide.shadow.camera.far = 0.55 + m.ownWideUp;
+                lights.wide.shadow.camera.updateProjectionMatrix();
+                lights.wide.updateMatrixWorld(true);
+              }
               return before.apply(this, given);
             };
           }
