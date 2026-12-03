@@ -966,20 +966,22 @@
       "salSmileMix": {
         "mouthSmileLeft": 1.0,
         "mouthSmileRight": 1.0,
-        "cheekSquintLeft": 0.8,
-        "cheekSquintRight": 0.8,
-        "eyeSquintLeft": 0.25,
-        "eyeSquintRight": 0.25,
-        "browInnerUp": 0.75,
-        "browOuterUpLeft": 0.55,
-        "browOuterUpRight": 0.55,
-        "jawOpen": 0.26,
-        "mouthUpperUpLeft": 0.12,
-        "mouthUpperUpRight": 0.12,
+        "cheekSquintLeft": 0.25,
+        "cheekSquintRight": 0.25,
+        "eyeSquintLeft": -0.3,
+        "eyeSquintRight": -0.3,
+        "eyeWideLeft": 0.82,
+        "eyeWideRight": 0.82,
+        "browInnerUp": 0.85,
+        "browOuterUpLeft": 0.65,
+        "browOuterUpRight": 0.65,
+        "jawOpen": 0.43,
+        "mouthLowerDownLeft": 0.36,
+        "mouthLowerDownRight": 0.36,
         "mouthFrownLeft": -1.0,
         "mouthFrownRight": -1.0,
         "mouthShrugLower": -1.5,
-        "sal_cigarClench": -0.28
+        "sal_cigarClench": -0.2
       },
       "browUpMix": {
         "browInnerUp": 0.6,
@@ -1027,7 +1029,7 @@
         "stillTells": "Unit: names. Tells under which the eyes stop darting.",
         "puffMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "smileMix": "Unit: shape values at a body number of 1. What the scene's `body.smile` puts in the face for Vince and Donnie.",
-        "salSmileMix": "Unit: signed shape values at a body number of 1 (clamped 0 to faces.checks.maxShapeValue in src/faces/face.ts). What the scene's `body.smile` puts on Sal's face: adds his broad smile, raised cheek/eye squint, lifted brow arch, and upper-teeth jaw parting while clearing his resting mouthFrown and mouthShrugLower by body.smile = 0.4 and easing part of sal_cigarClench (M130 Call 218, tuned M132 Call 221 Pass 2).",
+        "salSmileMix": "Unit: signed shape values at a body number of 1 (clamped 0 to faces.checks.maxShapeValue in src/faces/face.ts). What the scene's `body.smile` puts on Sal's face: opens a warm V1-matched grin with full lower lip (jawOpen, mouthLowerDown), lifts cheeks warmly under wide-open round eyes (cheekSquint 0.25, eyeWide 0.82, eyeSquint -0.30 to keep eyes open even over temper step 4), raises brows, clears resting mouthFrown and mouthShrugLower by body.smile = 0.4, and eases sal_cigarClench slightly while keeping the cigar clamped in the corner (M130 Call 218, M132 Call 221 Pass 2, tuned M135 Call 228 on head ac3ef02f).",
         "browUpMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face."
       }

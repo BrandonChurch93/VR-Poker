@@ -260,20 +260,33 @@ describe("faces.live.salSmileMix", () => {
     const salAfter1 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 1 }, rest: salRest });
     expect(salAfter1.shapes.mouthSmileLeft).toBeCloseTo(1.0, 6);
     expect(salAfter1.shapes.mouthSmileRight).toBeCloseTo(1.0, 6);
-    expect(salAfter1.shapes.cheekSquintLeft).toBeCloseTo(0.8, 6);
-    expect(salAfter1.shapes.cheekSquintRight).toBeCloseTo(0.8, 6);
-    expect(salAfter1.shapes.eyeSquintLeft).toBeCloseTo(0.25, 6);
-    expect(salAfter1.shapes.eyeSquintRight).toBeCloseTo(0.25, 6);
-    expect(salAfter1.shapes.browInnerUp).toBeCloseTo(0.75, 6);
-    expect(salAfter1.shapes.browOuterUpLeft).toBeCloseTo(0.55, 6);
-    expect(salAfter1.shapes.browOuterUpRight).toBeCloseTo(0.55, 6);
-    expect(salAfter1.shapes.jawOpen).toBeCloseTo(0.26, 6);
-    expect(salAfter1.shapes.mouthUpperUpLeft).toBeCloseTo(0.12, 6);
-    expect(salAfter1.shapes.mouthUpperUpRight).toBeCloseTo(0.12, 6);
+    expect(salAfter1.shapes.cheekSquintLeft).toBeCloseTo(0.25, 6);
+    expect(salAfter1.shapes.cheekSquintRight).toBeCloseTo(0.25, 6);
+    expect(salAfter1.shapes.eyeSquintLeft ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter1.shapes.eyeSquintRight ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter1.shapes.eyeWideLeft).toBeCloseTo(0.82, 6);
+    expect(salAfter1.shapes.eyeWideRight).toBeCloseTo(0.82, 6);
+    expect(salAfter1.shapes.browInnerUp).toBeCloseTo(0.85, 6);
+    expect(salAfter1.shapes.browOuterUpLeft).toBeCloseTo(0.65, 6);
+    expect(salAfter1.shapes.browOuterUpRight).toBeCloseTo(0.65, 6);
+    expect(salAfter1.shapes.jawOpen).toBeCloseTo(0.43, 6);
+    expect(salAfter1.shapes.mouthLowerDownLeft).toBeCloseTo(0.36, 6);
+    expect(salAfter1.shapes.mouthLowerDownRight).toBeCloseTo(0.36, 6);
     expect(salAfter1.shapes.mouthFrownLeft ?? 0).toBeCloseTo(0, 6);
     expect(salAfter1.shapes.mouthFrownRight ?? 0).toBeCloseTo(0, 6);
     expect(salAfter1.shapes.mouthShrugLower ?? 0).toBeCloseTo(0, 6);
-    expect(salAfter1.shapes.sal_cigarClench).toBeCloseTo(0.72, 6);
+    expect(salAfter1.shapes.sal_cigarClench).toBeCloseTo(0.8, 6);
+
+    // M135 Call 228: with temper step 4 on top of smile 1.0, eyeSquint cancels to 0 and eyeWide keeps eyes open.
+    const temperWorld = worldWith(1947, "Sal", null);
+    temperWorld.men.Sal.temper = 4;
+    const salTemper = faceAt({ man: "Sal", world: temperWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 1 }, rest: salRest });
+    expect(salTemper.shapes.eyeSquintLeft ?? 0).toBeCloseTo(0, 6);
+    expect(salTemper.shapes.eyeSquintRight ?? 0).toBeCloseTo(0, 6);
+    expect(salTemper.shapes.eyeWideLeft).toBeCloseTo(0.82, 6);
+    expect(salTemper.shapes.eyeWideRight).toBeCloseTo(0.82, 6);
+    expect(salTemper.shapes.mouthFrownLeft ?? 0).toBeCloseTo(0, 6);
+    expect(salTemper.shapes.mouthFrownRight ?? 0).toBeCloseTo(0, 6);
   });
 });
 
