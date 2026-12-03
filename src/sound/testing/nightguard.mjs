@@ -30,6 +30,8 @@ const takeFile = flag("take", null);
 //   Every sample over the line after it is named: the frame, the ear, the value, the take's tick and what sounded.
 const withPage = process.argv.includes("--page");
 const withLimiter = withPage || process.argv.includes("--limiter");
+const takeOnly = process.argv.includes("--take-only");
+const keepTake = takeOnly || process.argv.includes("--keep-take");
 const seeds = takeFile ? [] : String(flag("seeds", "1987,2,3")).split(",").map(Number);
 const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "sound-nightguard-"));
@@ -103,7 +105,15 @@ try {
     const take = await nightOf(seed);
     console.log(`Night of seed ${seed}: ${take.ticks} ticks (${(take.ticks / 3600).toFixed(1)} min), ended in tick ${take.endedAt}${take.over ? "" : " (NOT over: the limit was reached)"}, ${take.sound.length} sound rows. ${secs()} s.`);
     jobs.push({ name: `night of seed ${seed}`, file: `night.s${seed}`, take });
+    // --keep-take: the night's take is also written to out/work/takes, for another measure to read
+    // (npm run sound:peakplaces). --take-only: and nothing is rendered here.
+    if (keepTake) {
+      mkdirSync(join(root, "out/work/takes"), { recursive: true });
+      writeFileSync(join(root, "out/work/takes", `night.first.s${seed}.take.json`), JSON.stringify(take));
+      console.log(`Kept: out/work/takes/night.first.s${seed}.take.json`);
+    }
   }
+  if (takeOnly) jobs.length = 0;
   const served = await serveDirs([dir, join(root, "public")]);
   const table = [];
   try {
