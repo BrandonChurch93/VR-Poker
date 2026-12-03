@@ -6,16 +6,16 @@
       "side": "left",
       "level": "rough",
       "file": "public/models/hands/left-hand.rough.glb",
-      "bytes": 2250024,
-      "kb": 2197.3,
-      "totalTris": 26532,
+      "bytes": 2788220,
+      "kb": 2722.9,
+      "totalTris": 42572,
       "meshCount": 6,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand_clay": {
-          "verts": 12054,
-          "tris": 24104
+          "verts": 20074,
+          "tris": 40144
         },
         "left_denim_cuff": {
           "verts": 841,
@@ -38,23 +38,23 @@
           "tris": 18
         }
       },
-      "seconds": 1.38,
-      "blender": "5.0.1"
+      "seconds": 1.94,
+      "blender": "4.2.23 LTS"
     },
     {
       "side": "right",
       "level": "rough",
       "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 2064852,
-      "kb": 2016.5,
-      "totalTris": 26044,
+      "bytes": 2605800,
+      "kb": 2544.7,
+      "totalTris": 42102,
       "meshCount": 3,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand_clay": {
-          "verts": 12061,
-          "tris": 24118
+          "verts": 20090,
+          "tris": 40176
         },
         "right_denim_cuff": {
           "verts": 841,
@@ -65,8 +65,8 @@
           "tris": 332
         }
       },
-      "seconds": 1.29,
-      "blender": "5.0.1"
+      "seconds": 1.87,
+      "blender": "4.2.23 LTS"
     }
   ]
 }

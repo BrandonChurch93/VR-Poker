@@ -10,25 +10,25 @@ export const THUMB_SIDE = (side: HandSide) => (side === "left" ? 1 : -1);
 
 /** Lengths and places of the stand-in hand, metres. One marked place for them. */
 export const HAND = {
-  knuckleX: [0.025, 0.004, -0.016, -0.034],
-  knuckleZ: -0.09,
-  metacarpalZ: -0.03,
+  knuckleX: [0.034, 0.009, -0.016, -0.04],
+  knuckleZ: -0.072,
+  metacarpalZ: -0.024,
   bones: [
-    [0.042, 0.025, 0.022],
-    [0.046, 0.028, 0.023],
-    [0.042, 0.026, 0.022],
-    [0.033, 0.019, 0.02],
+    [0.028, 0.018, 0.016],
+    [0.034, 0.021, 0.018],
+    [0.03, 0.019, 0.017],
+    [0.028, 0.017, 0.014],
   ],
   /** Radians of bend at full curl, knuckle then the two finger joints. */
   bend: [1.2, 1.3, 0.6],
-  thumbBase: [0.022, -0.012, -0.028] as Vec3,
-  thumbStraight: [0.62, -0.3, -0.72] as Vec3,
-  thumbClose: [-0.75, -0.45, -0.48] as Vec3,
-  thumbBones: [0.042, 0.033, 0.027],
-  thumbBend: [0.75, 1.5],
-  tipRadius: 0.008,
-  knuckleRadius: 0.01,
-  wristRadius: 0.024,
+  thumbBase: [0.024, -0.012, -0.018] as Vec3,
+  thumbStraight: [0.62, -0.18, -0.76] as Vec3,
+  thumbClose: [-0.82, -0.56, -0.15] as Vec3,
+  thumbBones: [0.031, 0.025, 0.022],
+  thumbBend: [1.05, 2.05],
+  tipRadius: 0.0095,
+  knuckleRadius: 0.0115,
+  wristRadius: 0.026,
 } as const;
 export const FINGER_BEND_TOTAL = HAND.bend[0] + HAND.bend[1] + HAND.bend[2];
 
@@ -102,7 +102,7 @@ export interface HandPoints {
 }
 /** The pinch point and the middle of the palm in the hand's frame. */
 export const pinchPointLocal = (side: HandSide): Vec3 => scale(add(thumbChain(side, PINCH.thumb)[3], fingerChain(side, 1, PINCH.index)[3]), 0.5);
-export const palmPointLocal = (side: HandSide): Vec3 => [THUMB_SIDE(side) * -0.004, -0.032, -0.07];
+export const palmPointLocal = (side: HandSide): Vec3 => [THUMB_SIDE(side) * -0.003, -0.028, -0.056];
 
 export const handPoints = (side: HandSide, wrist: Pose, pinch: number, curl: FiveFingers): HandPoints => {
   const c = shownCurls(pinch, curl);

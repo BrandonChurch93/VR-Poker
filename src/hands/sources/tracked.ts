@@ -5,10 +5,10 @@
 import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, World } from "../../core/world";
 import { clamp01, dist } from "../math";
-import { FINGER_BEND_TOTAL, HAND, JOINT, boneAngle, jointPlace, jointTurn } from "../skeleton";
+import { FINGER_BEND_TOTAL, HAND, JOINT, OPEN_GAP, boneAngle, jointPlace, jointTurn } from "../skeleton";
 
 /** The gaps between thumb tip and index tip, metres, that read as no pinch and as a full pinch. */
-export const PINCH_GAP = { open: 0.095, closed: 0.02 } as const;
+export const PINCH_GAP = { open: Math.min(0.095, Number((OPEN_GAP * 0.9).toFixed(3))), closed: 0.02 } as const;
 const FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
 /** One hand from its 25 joints (7 numbers each: place, then rotation, room space). Null joints: the hand is not tracked this tick. */

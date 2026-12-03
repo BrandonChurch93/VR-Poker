@@ -1,0 +1,382 @@
+{
+  "common_mm_per_px": 0.4,
+  "gate_pass_all_10pct": true,
+  "h3": {
+    "mm_per_px": 0.2906,
+    "cuff_y": 847.0,
+    "webs": [
+      [
+        129.0,
+        566.0
+      ],
+      [
+        203.0,
+        536.0
+      ],
+      [
+        286.5,
+        536.0
+      ]
+    ],
+    "fingers": {
+      "little": {
+        "tip": [
+          127.9,
+          360.0
+        ],
+        "web_y": 566.0,
+        "mid_y": 463,
+        "mid_x0": 38,
+        "mid_x1": 102,
+        "visible_len_mm": 59.86,
+        "width_mm": 18.89,
+        "width_over_vis_len": 0.3155
+      },
+      "ring": {
+        "tip": [
+          150.4,
+          355.0
+        ],
+        "web_y": 551.0,
+        "mid_y": 453,
+        "mid_x0": 115,
+        "mid_x1": 190,
+        "visible_len_mm": 56.96,
+        "width_mm": 22.09,
+        "width_over_vis_len": 0.3878
+      },
+      "middle": {
+        "tip": [
+          241.8,
+          316.0
+        ],
+        "web_y": 536.0,
+        "mid_y": 426,
+        "mid_x0": 203,
+        "mid_x1": 281,
+        "visible_len_mm": 63.93,
+        "width_mm": 22.96,
+        "width_over_vis_len": 0.3591
+      },
+      "fore": {
+        "tip": [
+          339.8,
+          354.0
+        ],
+        "web_y": 536.0,
+        "mid_y": 445,
+        "mid_x0": 300,
+        "mid_x1": 375,
+        "visible_len_mm": 52.89,
+        "width_mm": 22.09,
+        "width_over_vis_len": 0.4176
+      }
+    },
+    "spacing_mm": {
+      "little_ring": 23.97,
+      "ring_middle": 26.01,
+      "middle_fore": 27.75
+    },
+    "finger_row_mm": 96.77,
+    "finger_row_line": [
+      41,
+      489,
+      373,
+      489
+    ],
+    "palm_under_webs_mm": 91.25,
+    "palm_under_webs_line": [
+      54,
+      567,
+      367,
+      567
+    ],
+    "palm_at_C_mm": 89.8,
+    "palm_at_C_line": [
+      67,
+      643,
+      375,
+      643
+    ],
+    "web_to_cuff_mm": 90.38,
+    "tip_to_cuff_mm": 154.31,
+    "C": [
+      375.0,
+      643.0
+    ],
+    "T": [
+      499.5,
+      597.2
+    ],
+    "thumb_CT_mm": 38.56,
+    "thumb_CT_over_W": 0.4294,
+    "thumb_thickness_mm": 31.17,
+    "thumb_thickness_over_W": 0.3471,
+    "thumb_thickness_line": [
+      424.6,
+      585.6,
+      461.6,
+      686.3
+    ],
+    "bbox_skin": [
+      38,
+      316,
+      504,
+      880
+    ]
+  },
+  "built_film": {
+    "mm_per_px": 0.487989,
+    "cuff_y": 475.0,
+    "webs": [
+      [
+        578.5,
+        307.0
+      ],
+      [
+        632.0,
+        286.0
+      ],
+      [
+        684.0,
+        286.0
+      ]
+    ],
+    "fingers": {
+      "little": {
+        "tip": [
+          550.6,
+          194.0
+        ],
+        "web_y": 307.0,
+        "mid_y": 250,
+        "mid_x0": 537,
+        "mid_x1": 573,
+        "visible_len_mm": 55.14,
+        "width_mm": 18.06,
+        "width_over_vis_len": 0.3274
+      },
+      "ring": {
+        "tip": [
+          603.1,
+          178.0
+        ],
+        "web_y": 296.5,
+        "mid_y": 237,
+        "mid_x0": 583,
+        "mid_x1": 628,
+        "visible_len_mm": 57.83,
+        "width_mm": 22.45,
+        "width_over_vis_len": 0.3882
+      },
+      "middle": {
+        "tip": [
+          659.6,
+          164.0
+        ],
+        "web_y": 286.0,
+        "mid_y": 225,
+        "mid_x0": 636,
+        "mid_x1": 681,
+        "visible_len_mm": 59.53,
+        "width_mm": 22.45,
+        "width_over_vis_len": 0.377
+      },
+      "fore": {
+        "tip": [
+          714.5,
+          186.0
+        ],
+        "web_y": 286.0,
+        "mid_y": 236,
+        "mid_x0": 691,
+        "mid_x1": 734,
+        "visible_len_mm": 48.8,
+        "width_mm": 21.47,
+        "width_over_vis_len": 0.44
+      }
+    },
+    "spacing_mm": {
+      "little_ring": 24.64,
+      "ring_middle": 25.86,
+      "middle_fore": 26.35
+    },
+    "finger_row_mm": 96.62,
+    "finger_row_line": [
+      537,
+      258,
+      734,
+      258
+    ],
+    "palm_under_webs_mm": 94.67,
+    "palm_under_webs_line": [
+      539,
+      305,
+      732,
+      305
+    ],
+    "palm_at_C_mm": 93.69,
+    "palm_at_C_line": [
+      543,
+      336,
+      734,
+      336
+    ],
+    "web_to_cuff_mm": 92.23,
+    "tip_to_cuff_mm": 151.76,
+    "C": [
+      734.0,
+      336.0
+    ],
+    "T": [
+      806.6,
+      318.1
+    ],
+    "thumb_CT_mm": 36.47,
+    "thumb_CT_over_W": 0.3892,
+    "thumb_thickness_mm": 29.52,
+    "thumb_thickness_over_W": 0.3151,
+    "thumb_thickness_line": [
+      765.0,
+      305.7,
+      779.5,
+      364.4
+    ],
+    "bbox_skin": [
+      536,
+      164,
+      809,
+      475
+    ]
+  },
+  "comparison": {
+    "middle_visible_mm": {
+      "h3": 63.93,
+      "built": 59.53,
+      "diff_pct": -6.88,
+      "pass_10pct": true
+    },
+    "fore_width_mm": {
+      "h3": 22.09,
+      "built": 21.47,
+      "diff_pct": -2.81,
+      "pass_10pct": true
+    },
+    "middle_width_mm": {
+      "h3": 22.96,
+      "built": 22.45,
+      "diff_pct": -2.22,
+      "pass_10pct": true
+    },
+    "ring_width_mm": {
+      "h3": 22.09,
+      "built": 22.45,
+      "diff_pct": 1.63,
+      "pass_10pct": true
+    },
+    "little_width_mm": {
+      "h3": 18.89,
+      "built": 18.06,
+      "diff_pct": -4.39,
+      "pass_10pct": true
+    },
+    "fore_w_over_vislen": {
+      "h3": 0.4176,
+      "built": 0.44,
+      "diff_pct": 5.36,
+      "pass_10pct": true
+    },
+    "middle_w_over_vislen": {
+      "h3": 0.3591,
+      "built": 0.377,
+      "diff_pct": 4.98,
+      "pass_10pct": true
+    },
+    "ring_w_over_vislen": {
+      "h3": 0.3878,
+      "built": 0.3882,
+      "diff_pct": 0.1,
+      "pass_10pct": true
+    },
+    "little_w_over_vislen": {
+      "h3": 0.3155,
+      "built": 0.3274,
+      "diff_pct": 3.77,
+      "pass_10pct": true
+    },
+    "spacing_little_ring_mm": {
+      "h3": 23.97,
+      "built": 24.64,
+      "diff_pct": 2.8,
+      "pass_10pct": true
+    },
+    "spacing_ring_middle_mm": {
+      "h3": 26.01,
+      "built": 25.86,
+      "diff_pct": -0.58,
+      "pass_10pct": true
+    },
+    "spacing_middle_fore_mm": {
+      "h3": 27.75,
+      "built": 26.35,
+      "diff_pct": -5.05,
+      "pass_10pct": true
+    },
+    "finger_row_mm": {
+      "h3": 96.77,
+      "built": 96.62,
+      "diff_pct": -0.16,
+      "pass_10pct": true
+    },
+    "palm_under_webs_mm": {
+      "h3": 91.25,
+      "built": 94.67,
+      "diff_pct": 3.75,
+      "pass_10pct": true
+    },
+    "palm_at_C_W_mm": {
+      "h3": 89.8,
+      "built": 93.69,
+      "diff_pct": 4.33,
+      "pass_10pct": true
+    },
+    "web_to_cuff_mm": {
+      "h3": 90.38,
+      "built": 92.23,
+      "diff_pct": 2.05,
+      "pass_10pct": true
+    },
+    "tip_to_cuff_mm": {
+      "h3": 154.31,
+      "built": 151.76,
+      "diff_pct": -1.65,
+      "pass_10pct": true
+    },
+    "thumb_CT_mm": {
+      "h3": 38.56,
+      "built": 36.47,
+      "diff_pct": -5.42,
+      "pass_10pct": true
+    },
+    "thumb_thickness_mm": {
+      "h3": 31.17,
+      "built": 29.52,
+      "diff_pct": -5.29,
+      "pass_10pct": true
+    }
+  },
+  "hands_own_draw_share": {
+    "film": {
+      "seatWithHandsCalls": 149,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 18,
+      "sharePct": 12.1
+    },
+    "rough": {
+      "seatWithHandsCalls": 149,
+      "seatWithoutHandsCalls": 131,
+      "handsOwnCalls": 18,
+      "sharePct": 12.1
+    }
+  }
+}
