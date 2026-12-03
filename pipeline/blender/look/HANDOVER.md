@@ -25,7 +25,9 @@ PUSHED on `agent/blender-look` (it holds main 8f7245d7, join 32; main did not mo
 | 8c576e29 | each letter of sheet Q as a patch that builds again (`trials/letters/`), sheet S's table and key | no |
 | 545c0939 | this hand-over; sheet T's table, key and patch (`letters/ea.sal.patch`); sheet Q's table and key point to sheet S and carry the late find | no |
 | 26c0fe4c | sheet U's table and key, `trials/squeeze_where.py`, the row `LD` of `mixes.sh`, and this part's lines about them | no |
-| the commit after it | sheet V's table and key, `letters/N9.sal.patch`, the word `ridesFromZ` in the trial code `trials/rides.patch` (NOT applied in the repo) | no |
+| 3f4c038b | sheet V's table and key, `letters/N9.sal.patch`, the word `ridesFromZ` in the trial code `trials/rides.patch` (NOT applied in the repo) | no |
+| ec061085 | the merge of main 797a5d0d (kit texts only) | no |
+| the commit after it | the whole run's count on the tip, in this file | no |
 
 NOT PUSHED, and why:
 - Every letter of the rest eye (E, H, A, G, D, C of sheet Q; the rims of sheet S; A of sheet T). They move the lid at rest
@@ -198,8 +200,13 @@ tip 8c576e29 (which holds main 8f7245d7, join 32, and the lip's mend) with two u
 builder in `trials/sheets/rest_eye_sheet_Q.key.txt` and `.table.md` (text only). The head files under
 `out/work/look/ict_facekit/` were the tip's (film 38c70f56...). The eleventh's whole run was of 466aa131,
 before join 32: 157 files, 2 failed (`tests/pipeline-faces.test.ts`, `tests/sound.notebuy.test.ts`). Neither
-fails here. It was NOT run again after the commit that holds this file (that commit changes no code, no test
-and no head file).
+fails here.
+
+RUN AGAIN ON THE TIP: `npx vitest run`, once, alone (beside it only `date`, `tail` and a waiting loop), started
+9:11:01 PM MT on ec061085 (the branch with main 797a5d0d merged, the tree clean): exit 0 in 890 s (vitest's own
+count 888.51 s). MEASURED: 177 files: 176 passed, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests), 0
+failed; 1,889 tests: 1,863 passed, 26 skipped, 0 failed. The same count as the first run. The commit after
+ec061085 changes this file's text only. Log on the builder's machine: `out/work/h12/whole2.log`.
 
 ## Traps
 
