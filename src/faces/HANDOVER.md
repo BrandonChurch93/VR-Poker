@@ -1,7 +1,8 @@
 # Hand-over of the faces' code: `src/faces/` and `pipeline/faces/`
 
-One file for both folders. Brought up to date by `faces_owner_five` (the fifth owner), Dec 2, 2026, about 5:10 PM MT:
-PART 0.00 OF SECTION 0 IS THE STATE NOW and holds over everything under it. Under it: the fourth owner's section 0
+One file for both folders. Brought up to date by `faces_owner_six` (the sixth owner), Dec 2, 2026, about 7:20 PM MT:
+PART 0.000 OF SECTION 0 IS THE STATE NOW and holds over everything under it. Under it: part 0.00, the fifth owner's
+(about 5:10 PM MT), then the fourth owner's section 0
 (about 3:10 and 3:40 PM MT) and its additions in sections 8 to 11; under that the text of `faces_owner_three` (the third owner), 9:07 AM MT.
 Branch: `agent/faces` (both folders live on it). Read first: `src/faces/CONTRACT.md` (the law of the
 face player), `pipeline/faces/FORMAT.md` (the file format), `pipeline/faces/README.md` (part "The cigar
@@ -12,7 +13,7 @@ Labels: MEASURED (run here today and the number read), STATED (a page or a perso
 Nobody in this build watched a face move or heard a line. No sentence here says a face or a mouth is
 right. No mouth shape is proven by a talking clip (addendum 009, section 4).
 
-## 0. The afternoon of Dec 2, 2026 (the fourth owner, then the fifth): read this first, and part 0.00 before the rest
+## 0. The afternoon of Dec 2, 2026 (the fourth owner, then the fifth, then the sixth): read this first, and part 0.000 before the rest
 
 Written by `faces_owner_four`, Dec 2, 2026, about 3:10 PM MT by this machine's clock (the lead stamps the times of record). Everything from section 1 down is
 the third owner's text of 9:07 AM MT, kept, with additions marked "(fourth owner)" in sections 8, 9,
@@ -21,6 +22,248 @@ the third owner's text of 9:07 AM MT, kept, with additions marked "(fourth owner
 Head for every number and every still of this section: Sal's head built from `main` (fd119af6 merged
 in when it was built), `out/work/look/ict_facekit/sal-head.film.glb`, sha256 2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07.
 NOT the head builder's newer `agent/blender-look` 1470e734 (brows raise less; not on `main` when this was written).
+
+### 0.000 THE SIXTH OWNER'S HOUR (Dec 2, 2026, 6:09 PM to about 7:50 PM MT): READ THIS FIRST. It holds over 0.00 to 0.3
+
+Written by `faces_owner_six`. Times are this machine's clock in Mountain Time (the lead's stamps run about a minute
+ahead). Labels as above: MEASURED, STATED, UNKNOWN. Nobody in this hour called a face good, and no line here does.
+TWO HEADS, both built on this machine, and every number below says which:
+- MAIN's head: built from `agent/faces` cbbd8348, `out/work/look/ict_facekit/sal-head.film.glb`, sha256
+  2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07 (rough a4c2103eea3e7c26a0e40e9623dd2c9f1b94d651ae3e0d00b68527d0553193ad).
+- T1's head: a worktree of `origin/agent/blender-look` at 43088b4b in `../look` (beside the clone),
+  `../look/out/work/look/ict_facekit/sal-head.film.glb`, sha256
+  16c94a2b9aded27cb7c8ff1a45096a34d383e5b01c27e7ca3295fb2f2c593a30 (rough 37c0516d8a115a9024d33bb5321a43a020f3290d94d0566aacbe6b01cbf7d696).
+  The head has moved on since (the eleventh builder holds it): draw the next stills on the head the lead names.
+
+WHAT IS PUSHED BY THIS OWNER (all on `origin/agent/faces`; NOT ONE BYTE OF `public/faces`, no curve, no preset, no rule of the bake):
+
+| Commit | PUSHED | What | MEASURED |
+| --- | --- | --- | --- |
+| 25359bf8 | 6:41 PM MT | `tests/faces.live.test.ts`: the one test "tick for tick, over a minute, for the three men, stepped and smooth" is two (the lead's word, 6:38 PM MT), the file's 5 s limit untouched. 1: the same seed's minute, every tick, stepped and smooth, as before. 2: seed 1948's whole minute walked and read face by face against the first, no 21 MB string; it says the first face that differs | before: 2831, 2654, 2740 ms alone (4.4 s on the lead's machine in one run). After: test 1 1861, 1927, 1741 ms; test 2 1581, 1624, 1661 ms. The file: 11 tests |
+| bd92ab94 | 6:46 PM MT | THE COUNT BY CAST LINES (the lead's word, 6:38 PM MT): `pipeline/faces/cigar_lines.py` (new: the rule and the tally, no Blender in it), `cigar_side_by_lines` in `pipeline/faces/strip_stills.py` (writes `<folder>/cigar_lines.json`), `tests/pipeline-faces.cigarlines.test.ts` (2 tests, python3 only). The old count `cigar_and_skin` keeps its name and numbers; its text names its two faults | `cigar.json` and `eyes.json` of the eight jobs of sheets 19 and 20 byte for byte the same after the change (`cmp`); ten jobs (20 stills, two views each) in 50 s |
+| ea9e0925 | 6:57 PM MT | `pipeline/faces/chandiff.py` and `pipeline/faces/whatstands.py` (the two measuring tools of this hour, kept so that they are not lost a second time: the fifth owner's `chandiff.mjs` was git-ignored and gone); in `strip_stills.py`, with `"linesMap": true`, each pixel of the count by cast lines also carries its mm along the cigar | no number of the count changes; tsc clean; the faces' own tests 15 files pass, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests), 122 tests pass, 13.6 s |
+| the commit that carries this part | see the last line of this part | this part of `src/faces/HANDOVER.md` and the file's head lines; no other file | see the last line |
+
+DELETED ON ORIGIN (job 4, 6:16 PM MT): the side branch `agent/faces-clench`. Before: `git branch -r --contains 2551ea47`
+named `origin/agent/faces`. After `git fetch --prune`: of the faces' branches only `origin/agent/faces` (and
+`origin/agent/faces-c621`, which rides in join 32).
+
+WHAT IS A TRIAL, STILL (nothing changed in this hour): e20e02dd, f33e8dd0, 362e804d's bake, 1c7e0e6d's 92 rows and the
+clench bake 2551ea47 are on `agent/faces` and NOT on `main`. In the lead's words for this hour "the trial" is the
+branch's file of today (block 3 of sheets 16T and 17T: e20e02dd with the clench at 1). M35, M89 and M91 stand: nothing
+of `public/faces` joins without the manager's word; "No laugh joins before a fresh reviewer has read it beside F1
+again."; "A file of public/faces with no such call does not join."
+
+JOB 1, THE SHEET THE MANAGER ASKED FOR (M89): SENT 6:21 PM MT, read by nobody when this was written.
+- SHEETS 19M and 19T (main's head, T1's head): D1.r03 at 0.517 s and 1.117 s and F1.02 at 0.75 s, the pulses where the
+  CIGAR stood deepest before the bake (the lead's reading of "deepest"); block 1 BEFORE (the row files of 983ecf1f, the
+  clench 0.702), block 2 AFTER (cbbd8348, the clench 1); player's eye and front; R = a copy of F1's laughing panel.
+- SHEETS 20M and 20T: the LAUGH's biggest pulse (beat 1): D1.r03 at 0.383 s, which carries the same weights as F1.02
+  at 0.2 s, channel for channel (MEASURED from the files), so one still stands for both.
+- MEASURED by the old count (the cigar's top half under the skin, of 138; deepest in mm), stills a, b, c:
+  main's head BEFORE 12, 6.65 | 12, 6.55 | 13, 6.29; AFTER 8, 4.46 | 9, 4.36 | 10, 4.35.
+  T1's head BEFORE 13, 6.60 | 11, 6.39 | 13, 5.96; AFTER 8, 4.41 | 8, 4.34 | 10, 4.33.
+  Sheet 20: main's head BEFORE 13, 4.56; AFTER 10, 4.25. T1's BEFORE 13, 4.26; AFTER 10, 4.19. Pupil faces hidden
+  there, of 72, player's eye: main's head 42 / 41; T1's 18 / 17 (the bake does not move them).
+- THE SPLIT (the lead asked, 6:30 PM MT): every point the old count calls under the skin in the twelve stills of sheet
+  19 stands in the rings 0 and 2 mm from the cigar's mouth end, the cigar's end inside the mouth. BEFORE: 4 or 5 in
+  the ring at 0 mm, 13 to 15 in the ring at 2 mm. AFTER: 0 to 2, and 13 or 14. Nearest face: skin for 10 to 16 of
+  them, the mouth's inside for 2 to 4.
+
+JOB 2, WHAT MAKES EACH FAULT r33 NAMES IN THE TRIALS AND NOT IN MAIN'S FILE: SENT 6:36 PM MT (sheet 21T, its key, its
+table, a paragraph for the head's owner, the whole stills; the lead passed the paragraph to the head's eleventh
+builder at 6:38 PM MT). MEASURE AND SHOW ONLY. D1.14 on T1's head, player's eye unless said.
+- THE WEIGHTS: e20e02dd's D1.14 and today's differ in `sal_cigarClench` alone (0.776 against 1; largest 0.224 at
+  0.2 s). Today's against main's at 0.2 s: mouthUpperUp left / right 0.510 against 0.157 / 0.078; mouthSmile 0.847
+  against 0.714 / 0.518; cheekSquint 0.988 against 0.859; eyeWide 0.337 against 0.557; jawOpen 0.714 against 0.639;
+  the three brows 0.847 against 0.792; frown 0.063 against 0.082; shrugLower 0.090 against 0.125; the clench 1 in
+  both. Over the whole bake 93 of 657 files move a curve against main's.
+- (a) THE HARD STEP of the upper lip over the last tooth before the cigar: `mouthUpperUp`, both sides. The lip's edge
+  over the teeth drops 7 px (1.6 mm) inside 15 columns in the trial, 1 px with main's file, 3 px with both sides set
+  back to main's numbers (right alone 4, left alone 6; any other channel back: 6 or 7).
+- (b) THE STRAIGHT RED HAIRLINE above the teeth: `mouthUpperUp`, both sides. It is the dark inner side of the upper
+  lip standing 0.2 to 1.9 mm IN FRONT of the lip's own skin. Pixels: trial 437, main 0, both sides back 8, right alone
+  115, left alone 167, mouthSmile both back 280, every other channel 435 to 438. THE SWEEP of mouthUpperUp (both
+  sides, the rest the trial's), hairline px / step px: 0.1: 5 / 3; 0.2: 18 / 4; 0.3: 117 / 4; 0.4: 271 / 6; 0.45:
+  365 / 7; 0.51: 437 / 7. Main's file with mouthUpperUp alone at 0.51: 275 / 6.
+- (c) THE LONG DARK FOLD on the viewer's-right cheek: `mouthUpperUpLeft` first, `mouthSmileLeft` second. Rows with a
+  dark line, player / front: trial 59 / 66, main 33 / 32, mouthUpperUpLeft back 40 / 47, mouthSmileLeft back 53 / 51,
+  mouthUpperUp both back 43 / 43; cheekSquintLeft back 63 / 62 (no less).
+- (d) THE LOWER LID AND THE PUPIL: NO ONE CHANNEL. Pupil faces hidden, of 72, his right / his left: trial 23 / 22
+  (front 33 / 33), main 4 / 10 (front 14 / 16); cheekSquint both back 12 / 13; mouthSmile both back 15 / 19;
+  mouthUpperUp both back 19 / 20; eyeWide both back 25 / 25 (the trial's LOWER eyeWide hides fewer, not more).
+- (e) THE NUB WITH A DARK SPECK in 3c (0.533 s): it is THE CIGAR. A line from the camera meets the cigar's wrapper
+  first and the upper lip's skin 0.02 to 0.48 mm behind it, 2.2 to 5.7 mm from the cigar's mouth end: 82 px in the
+  trial (the clench 1), 16 px with main's file (the "speck"), 8 px with the clench at 0.776.
+- THE SMALLEST MEND of (a) and (b) would be a lower `mouthUpperUp` in the preset "open laugh" or the head's shape
+  itself. NEITHER IS THIS OWNER'S: the numbers went to the lead for the manager and to the head's builder. Do not turn
+  the cheek down for (d) (step 6 of part 0.00).
+- A CORRECTION, from the head's eleventh builder through the lead (7:01 PM MT; STATED to this owner, MEASURED by that
+  builder with `trials/lip_back.py` on T1 and on T1 with m3, the laugh's other weights as this owner gave them). This
+  owner wrote at 6:36 PM MT that the shape `mouthUpperUp` does it by itself past about 0.2. That is wrong. The line at
+  the upper lip is the SUM of two shapes, not mouthUpperUp by itself: mouthUpperUp alone at 0.2: 0 px, at 0.51: 4 px,
+  at 1: 695 px; mouthSmile alone at 0.847 and at 1: 0 px; mouthSmile 0.847 with mouthUpperUp 0.51 and nothing else:
+  489 px; without the clench 461. Its sweep with the laugh's weights: 0: 0; 0.1: 6; 0.2: 24; 0.3: 127; 0.4: 291;
+  0.45: 368; 0.51: 445 (this owner's: 5, 18, 117, 271, 365, 437). Neighbouring rows of the lip cross when
+  1.2 x mouthUpperUp + 0.6 x mouthSmile passes 0.6. A blob on the head for mouthUpperUp is in trial with that builder
+  (by numbers 445 to 63 at 0.51; not built when this was written).
+
+THE COUNT BY CAST LINES, AND WHAT THE BAKE'S 1 COSTS (sent 6:47 PM MT; table `out/work/faces/six/sheets/cigar_lines.table.md`,
+with the lead). The old count has TWO FAULTS, MEASURED here: it is blind between 2 and 47 mm from the cigar's mouth
+end (the cigar's points stand in rings at 0, 2, 47, 57, 93, 103, 105 mm; 20, 20, 60, 60, 60, 20, 20 points), and with
+main's file of D1.14 at 0.2 s on T1's head it called 12 open-air points of the rings at 47 and 57 mm "under the skin",
+38 to 50 mm deep (the nearest face of the skin was seen from its back). The new count asks every pixel of a still:
+it counts where the cigar is what the pixel shows and the OUTER side of the skin stands inside the cigar behind it,
+split by how far behind (to 0.5, to 2, to 5 mm, over 5). THIN PATCH (`thinPatchPx`) = pixels of the nearest band with
+that band on all four sides: the cigar broken through a thin skin over an area. The nub of 3c is 54 of them.
+MEASURED, thin patch BEFORE -> AFTER the bake's 1, player's eye, T1's head / main's head (the front is in the table):
+- sheet 19 a, D1.r03 at 0.517 s: 5 -> 95 / 3 -> 89 (the largest; a nub nobody had named).
+- D1.14 at 0.533 s (before = e20e02dd, the clench 0.776): 11 -> 54 / 4 -> 45; with main's file 1 / 1.
+- sheet 19 b, D1.r03 at 1.117 s: 38 -> 2 / 37 -> 2. Sheet 19 c, F1.02 at 0.75 s: 47 -> 0 / 60 -> 0.
+- sheet 20, the laugh's biggest pulse: 8 -> 0 / 9 -> 0.
+- Summed over the table's 20 lines: thin patch 306 -> 486 px; skin 0.5 to 2 mm behind 8256 -> 3561 px; every pixel
+  with skin inside the cigar 128,498 -> 98,796 (four in five of those have the skin over 5 mm behind: the lips closed
+  further than the cigar is thick, seen through its body).
+So the bake's 1 takes a patch away at three of the five moments and makes one at two; every other band falls in every still.
+WHY TWO MOMENTS GET THE THIN PATCH AND THREE LOSE IT (the lead's word, 6:51 PM MT; sent 6:57 PM MT with sheet 22T,
+its key and `patch_why.table.md`; NOTHING IS MENDED). MEASURED on T1's head, player's eye:
+- The clench is 1 at all five moments. The two with the patch have the two lowest jawOpen: D1.r03 at 0.517 s 0.176
+  (mouthUpperUp 0.478), D1.14 at 0.533 s 0.200 (0.404). The three without: 0.251 (0.502), 0.302 (0.518), 0.549 (0.600).
+- ONE WEIGHT AT A TIME at D1.r03 0.517 s, thin patch px. jawOpen 0: 21; 0.176: 95; 0.200: 46; 0.225: 12; 0.251: 0;
+  0.302: 0. mouthUpperUp 0.1: 0; 0.2: 0; 0.3: 12; 0.404: 58; 0.478: 95; 0.6: 59. mouthSmile 0.835: 98; cheekSquint
+  0.698: 93 (neither moves it). The clench 0.702: 5; 0.776: 5; 0.85: 80; 0.9: 46; 0.95: 71; 1: 95 (at D1.14: 75, 50,
+  74, 54): no clench between 0.85 and 1 takes it away. Each of the three moments that lose it gets it with jawOpen
+  alone at 0.176: 98, 83, 65 px. D1.14 at 0.533 s with jawOpen 0.251 or 0.302: 0.
+  So the patch needs the clench near 1 AND jawOpen under about 0.25 AND mouthUpperUp about 0.3 or more.
+- WHERE: the upper lip's skin stands 0.09 to 0.47 mm (middle 0.25) behind the cigar's seen top, 2.3 to 5.6 mm from the
+  cigar's mouth end (x 489 to 510, y 503 to 516 of the still); at D1.14 0.06 to 0.31 mm (middle 0.20), 2.5 to 5.0 mm.
+- A CORRECTION of the line "makes one at two" above. In that same place the cigar was seen in front of the lip BEFORE
+  the bake too: 231 px before, 239 after. Before, the skin stood 0.76 to 5.27 mm behind it (middle 1.55; 0 px within
+  0.5 mm); after, the middle is 0.42 mm (135 px within 0.5 mm). By the clench the middle goes 0.776: 1.25; 0.85: 0.98;
+  0.9: 0.81; 0.95: 0.63; 1: 0.42 mm. The bake's 1 brought the lip nearer the cigar's top; the thin patch count rose
+  because the nearest band filled from the band behind it. Over the cigar's first 8 mm, pixels with skin up to 2 mm
+  behind: 530 before, 282 after, 101 with jawOpen 0.251. WHICH OF THE TWO IS WORSE TO THE EYE IS UNKNOWN: cells 1 and
+  2 of sheet 22T are that pair, read by nobody.
+- WHICH FILES CARRY SUCH FRAMES TODAY (the clench 1, jawOpen under 0.25, mouthUpperUp 0.3 or more; of the file's
+  frames at 60 a second): 14, all Sal's: B1.11 78 of 93, B12.12 77 of 93, B2.r01 41 of 73, D1.14 60 of 197, D1.r01 34
+  of 77, D1.r03 48 of 138, D2.106 41, D2.r02 41, F1.01 41, F1.02 30, F1.03 30, F1.04 35, F1.05 41, G5.r01 30 (of 73
+  each). With the jaw shut the patch is 9 to 21 px (B1.11 at 0 s: 9; at 0.667 s: 21; D1.r03 at 0.3 s: 18; F1.01 at
+  0.317 s: 12; D1.14 at 1.05 s: 14). On main these 14 files have the clench at 1 already and mouthUpperUp low (D1.14
+  at 0.533 s: 0.133 and 0.067; thin patch 1): against main it is the trial's mouthUpperUp that brings the patch.
+- THE MENDS THIS OWNER SAW, sent as numbers, NONE BUILT: (a) on the head: the lip at the cigar's first 6 mm 0.5 mm
+  further out (or the cigar's ride 0.5 mm lower) when the clench is 1, mouthUpperUp over 0.3 and the jaw under 0.25:
+  0 files of `public/faces`, the head builder's file, the only one that mends the jaw's passing frames too; (b) in
+  the bake: mouthUpperUp held at 0.2 or less while jawOpen is under 0.25 and the clench is 1: those 14 files and no
+  other (all among the 93 that differ from main already), a rule of `perform.mjs`, and it changes the laugh's upper
+  lip that r33 read; (c) a laugh's pulse never peaking under 0.251: mends the two named moments, not the passing
+  frames nor the shut jaw: not offered. This owner's pick, STATED: (a). The lead's answer: (7:01 PM MT) none of (a), (b), (c) is built by the faces' owner. (a) went to the head's eleventh builder as numbers,
+  told not asked. (b) and (c) stay unbuilt: the curves stay as reviewer r33 read them. The manager has the correction
+  in his item 149 (6:58 PM MT): the bake did not put the cigar through the lip, it brought the lip's skin nearer the
+  cigar's top; whether it reads worse is UNKNOWN.
+WHAT THE NEW COUNT DOES NOT SAY: it reads two cameras (the player's eye, 8 degrees above, and the front), so a patch on
+the cigar's far side is not in it; a pixel is a pixel of a still (0.23 mm at the mouth), not of the game's screen.
+
+WHAT EACH REVIEWER SAID IN THIS HOUR:
+- r33 on SHEET 16T ("sheetU" in its file; D1.14 on T1's head; block 1 = MAIN's file, 2 = e20e02dd, 3 = the trial with
+  the clench at 1), second sending, `reviewer_r33.second.md` in the lead's files (this owner read it whole; what
+  follows is a short). "LAUGHS?" YES / IN PART / NO of 12: block 1 0 / 8 / 4; block 2 8 / 4 / 0; block 3 8 / 4 / 0.
+  Block 2's eyes are less open than block 1's in 12 of 12; block 3's eyes are the same as block 2's in 12 of 12.
+  Blocks 2 and 3 differ only in a patch of about 1,900 to 2,500 pixels where the cigar meets the mouth. ON THE
+  CIGAR'S TOP: block 2 has a fault in 12 of 12 pictures (a hump through the upper lip at a, b, d, f; a ragged step at
+  e; two bumps at c), block 3 in 2 of 12 ("one round nub sticking up with a dark speck beside it", 3c, both views),
+  block 1 in 0 of 12 (a speck in 1c). IN BLOCKS 2 AND 3, NOT IN 1: "Upper lip dropping in a hard step over the last
+  tooth before the cigar"; "Straight red hairline on the upper lip above the teeth"; a dark hairline at the outer end
+  of the crease under the viewer's-left eye; "Hard straight fold ending in a point on the viewer's-right cheek above
+  the cigar"; the lower lid cutting more of the pupil (a, b, d, f: 9 to 16 px hidden against 5 to 12). IN R AND IN
+  NONE OF THE 36, the largest first: cheeks standing up as round mounds with a deep fold round the mouth's corner;
+  the corner drawn back and up to the height of the upper lip's middle (in the 36 it is 13 to 51 px below); a thick
+  pouch of lower lid; a small iris with a whole round pupil; brows pulled down at their inner ends; a row of lower
+  teeth; a full lower lip, the mouth higher at the cigar; folds at the eyes' outer corners; the cigar nearly level.
+  Job 2 above is this owner's answer to its five faults.
+- On sheets 19M, 19T, 20M, 20T, 21T and 22T: NO ANSWER had reached this owner: UNKNOWN. The lead starts the reviewers.
+- The manager's word on the numbers of the thin patch and on `mouthUpperUp`: UNKNOWN when this was written.
+
+EVERY COMMAND OF THIS HOUR, WITH ITS TIME (MEASURED on this machine: 4 cores, 7 GB, no graphics card):
+
+| Command | For | Time |
+| --- | --- | --- |
+| a fresh clone, `npm ci`, Blender 5.3.0 into `.tools/blender/` (a mirror; download.blender.org answered 403), then `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` in the clone and in the worktree `../look` at 43088b4b, side by side | the two heads | 5 min 56 s for the two builds together |
+| `npm run faces -- fetch` | the pronouncing dictionary into `.tools/faces/`. WITHOUT IT `tests/pipeline-faces.mid.test.ts` FAILS in a fresh clone ("the pronouncing dictionary is not at .tools/faces/cmudict.dict") | 0.5 s |
+| `.tools/blender/blender --background --factory-startup --python pipeline/faces/strip_stills.py -- <job.json>` | the stills of a job, with all three counts | about 9 s a still alone, 15 s with a second Blender beside it, 25 s with three |
+| the same with `"measureOnly": true` in the job | the three counts, no picture | 5 s a job of 1 to 3 stills; ten jobs 50 s; 28 stills with `"linesMap": true` 69 s; 5 stills 13 s |
+| `python3 pipeline/faces/chandiff.py <dir before> <dir after> [row ids]` | which files and channels differ between two bakes, the largest difference and its second (`git archive origin/main public/faces \| tar -x -C <dir>` gives main's) | under 1 s for 657 files |
+| `.tools/blender/blender --background --factory-startup --python pipeline/faces/whatstands.py -- <job.json> <letter> <view> <x0,y0,x1,y1> <step> <out.json>` | what stands at a place of a still: for each pixel of a box everything a line from the camera meets (thing, part and colour, mm, facing), and the cigar's points under the skin with their ring | 5 to 9 s |
+| `python3 pipeline/faces/strip_sheet.py <jobs> --cols N [--by view] --beside <copy of F1's panel> --name <name> --out <dir>` | a sheet with its key apart | 2 s |
+| `npx vitest run tests/faces.live.test.ts` | the live layer's tests | 4.4 to 4.8 s the file |
+| `npx tsc --noEmit`; `npx vitest run tests/faces tests/pipeline-faces` | before every push | tsc 12 s; the tests 13.5 s (16 files) |
+| `npx vitest run`, alone | the whole suite | 14 min 0 s (839.82 s), 183 files, on ea9e0925 |
+
+WHERE THIS HOUR'S WORK FILES ARE (git-ignored, on this machine only): `out/work/faces/six/`: `sheets/` (sheets 19M,
+19T, 20M, 20T, 21T with keys and tables, `sheet21T.head.md`, `cigar_lines.table.md`: all with the lead), `s19/`, `s20/`
+(the jobs and stills of sheets 19 and 20 for each head), `j2/` (job 2: `v.job.json`, 20 stills a to t; the sweep; the
+ray maps), `lines/` (the ten count jobs and `table.py`; `why*.job.json`, `whystills.job.json` and their folders: the look at the thin patch), `sheets/sheet22T.jpg` with its key and `sheets/patch_why.table.md` (with the lead), `fill/` (this part's pieces), `before/` (the row files of 983ecf1f), `main/public/faces/`
+(origin/main's 658 files), `live/faces.live.less-work.diff` (a lighter way the lead did NOT take). The jobs are plain
+JSON: `"head"` names the film file, `"stills"` carry the weights; to draw them on another head change `"head"`.
+
+THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over the steps of part 0.00 where the two differ):
+1. Read the lead's log first: the reviewers' answers on sheets 19, 20 and 21T, the manager's word on the thin patch
+   (M89's missing number) and on `mouthUpperUp`, and whether `main` has moved with join 32.
+2. JOB 3 IS YOURS: `main` had NOT moved with join 32 when this owner handed over (`origin/main` 7c7f3f10 at 7:12 PM MT;
+   join 32's tip 153d2aa8 = `origin/join/32` 814db8cf plus the engine's one commit, which adds `lookFromStand` to
+   `src/core/world.ts` for the stand-in). WHEN THE LEAD SAYS MAIN HAS MOVED, exactly:
+   `TIP=$(git rev-parse HEAD)`; `git fetch origin`;
+   `git merge --no-ff -m "Merge origin/main (join 32) into agent/faces" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`
+   (a merge made without both messages carries no trailer and cannot be mended; NEVER take the revert d098bbc0 out);
+   `npm run faces -- --all`; then `git diff --stat $TIP HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces`
+   and `git status --short` must BOTH print nothing. Do not push a merge of main before they do. Then ONE line into
+   `src/faces/CONTRACT.md` section 7, after the bullet "A LOOK THAT BEGINS INSIDE THE LOOK BEFORE" (this owner's
+   wording, checked against 153d2aa8, not yet in the file): "- THE ENGINE'S FOURTH FROM-POINT IS NOT THE FACES'. The
+   engine also writes `world.men[man].lookFromStand` (`Vec3 | null`; `src/core/world.ts`, the engine's commit
+   153d2aa8; `src/core/CONTRACT.md`, section L) for the stand-in's own head (`puppet/pose.ts`). The faces never read
+   it: `faceAt` and `live.ts` read `lookFromPoint`, `lookFromEyes` and `lookFromShoulders` and no other from-point,
+   so no face changes with it." Then `npx tsc --noEmit`, `npx vitest run tests/faces tests/pipeline-faces`, commit
+   with the trailer, push. `npm run faces -- --all` takes about 4 s (part 0.00's table).
+3. NOT YOURS WITHOUT THE LEAD'S WORD: a change to any curve of a row, to the preset "open laugh" (the one lent file,
+   `pipeline/blender/sal/sal.json`, that key only, on the lead's word for a named change, B257), to `perform.mjs`'s
+   rules; the brows' own rule (step 5 of part 0.00); beats on silent laughing lines (step 8). If one of them is the
+   smallest mend of a fault, send the numbers and the still; the lead asks the manager.
+4. THE THIN PATCH: read the lead's answer to the 6:57 PM MT mail first. The numbers are above and in
+   `out/work/faces/six/sheets/patch_why.table.md`; the jobs are `out/work/faces/six/lines/why.job.json` (28 stills),
+   `why2.job.json`, `why3.job.json` (measure only, 69 s, 20 s, 13 s) and `whystills.job.json` (sheet 22T's five). Build
+   no mend without the lead's word. If the head changes, run those jobs again on the new head before anything else:
+   the patch is a matter of half a millimetre and every number of it is T1's head's.
+5. THE OLD COUNT's second fault (open-air points called under the skin) is NAMED, NOT MENDED: its numbers stand in
+   sheets 12 to 21. If the lead wants it mended, the sign must come from a line cast from the point (an odd count of
+   skin faces met on the way out), not from the nearest face's normal; then every table that carries the old numbers
+   needs a note. 
+6. THE HEAD: T1 is no longer the newest head. When the lead names a head: a worktree at its commit,
+   `rebuild_all.sh --only=ict_facekit`, set `"head"` in the jobs of `out/work/faces/six/` (or make them again with
+   `npm run faces -- strip`), draw, and name both sha256 in every key. Steps 4 to 8 of part 0.00 stand.
+7. THE LEAD'S RULING, 6:51 PM MT: the live test's split (25359bf8) and the new count (bd92ab94) stay on `agent/faces`;
+   they join with the faces' branch when it is named, not before (M89, M91). The tools' commit ea9e0925 rides with
+   them. The live test's limit is 5 s a test; do not raise it.
+
+THE WHOLE SUITE, ONCE, ALONE (`npx vitest run`, nothing else running on the machine): started 6:57:54 PM MT, ended
+7:11:53 PM MT, 839.82 s (14 min 0 s; vitest's own "tests" time 2411 s over 4 cores), on ea9e0925 (`origin/main` 7c7f3f10
+merged in; the two heads built in `out/work/`, NO BODY of Sal built on this machine). MEASURED: 183 files: 182 passed,
+0 FAILED, 1 skipped; 1,933 tests: 1,909 passed, 0 FAILED, 24 skipped; exit 0. Log: `out/work/faces/six/whole.log`.
+- FAILURES: none. `tests/sound.notebuy.test.ts` (24 tests), which failed by one test in part 0.00's run, passes here;
+  this owner did not touch it (its last commit is main's 5a3d0cfe, "The laugh's string follows the script").
+- EVERY SKIPPED FILE, with its count (24 in all; each is skipped by its own `skipIf` for want of Sal's BUILT BODY
+  files on this machine, none is skipped by this owner's hand):
+  `tests/faces.body.sal.test.ts` 8 of 8 (the one file skipped whole; it is the faces' own);
+  `tests/scene.sal.joined.test.ts` 13 of 14; `tests/scene.sal.played.test.ts` 1 of 7;
+  `tests/scene.sal.loading.test.ts` 1 of 7; `tests/scene.sal.places.test.ts` 1 of 2.
+- A whole run begun at 6:47 PM MT was stopped by this owner at 6:51 PM MT, about 29 files in, to make room for
+  Blender on the lead's word "NOW" (its piece: `out/work/faces/six/whole.stopped.log`); it is not counted.
+
+THE LAST LINE OF THIS PART: THE BRANCH AS HANDED OVER. `origin/agent/faces` = the commit whose message begins "faces: the sixth owner's hand-over", on top of ea9e0925
+(under it bd92ab94, 25359bf8, cbbd8348). `origin/main` was 7c7f3f10 when it was pushed and is an ancestor of it; the revert
+d098bbc0 is in it. Before the push, MEASURED: `git status --short references/approved` printed nothing; `git fetch origin` and the
+merge of `origin/main` said "Already up to date."; `npx tsc --noEmit` clean; `npx vitest run tests/faces tests/pipeline-faces`
+15 files passed, 1 skipped (`tests/faces.body.sal.test.ts`, 8 tests), 122 tests passed. Against `main`, `public/faces` stands
+exactly as the fifth owner left it (cbbd8348): this owner wrote no byte of it. No paid service was called and no credential
+used. Disk free: 13 GB. If a later commit of this owner stands on top (job 3), its own line is added under this one.
 
 ### 0.00 THE FIFTH OWNER'S HOUR (Dec 2, 2026, 4:24 PM to about 6:05 PM MT): READ THIS FIRST. It holds over 0.0 to 0.3
 
