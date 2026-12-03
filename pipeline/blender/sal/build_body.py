@@ -1291,6 +1291,71 @@ def build_neck():
     grid(body, P, ws, closed=True, centre=[(0, NECK_C, z) for z in zs], caps=(True, True))
 
 
+def paint_sal_body_skin():
+    """Paint sal_body (hands, wrists, neck) with Sal's head clay_head P1 skin palette & subtle clay shading via COLOR_0.
+    Keeps baseColorFactor = to_linear(config/look.json materials.clay.colourA) (0 textures, 1 primitive, 8 material slots).
+    Matches origin/agent/blender-look (b1867823) clay_head P1 ruddy skin (0.58, 0.145, 0.115) linear & roughness 0.8."""
+    body = part('sal_body')
+    if not body.v:
+        return
+    base_lin = np.array(to_linear(look_colour(B['names']['sal_body'][2])), float)
+    # Exact P1 ruddy skin colour from origin/agent/blender-look (b1867823) build_head.py (SAL_SKIN_RUDDY_STRENGTH = 0.0)
+    ruddy_lin = np.array((0.58, 0.145, 0.115), float)
+    d = HANDJ['d']
+    pn = HANDJ['pn']
+    # Precompute finger centerline segments (in left-hand coordinates) for inter-finger crease shading
+    finger_segs = []
+    for fname, jts in HANDJ['fingers'].items():
+        segs = [(np.asarray(a, float), np.asarray(b, float)) for a, b in zip(jts[:-1], jts[1:])]
+        finger_segs.append(segs)
+
+    def dist_to_finger(pt, segs):
+        best = 1e9
+        for a, b in segs:
+            ab = b - a
+            denom = float(np.dot(ab, ab))
+            t = 0.0 if denom < 1e-12 else float(np.clip(np.dot(pt - a, ab) / denom, 0.0, 1.0))
+            dd = float(np.linalg.norm(pt - (a + ab * t)))
+            if dd < best:
+                best = dd
+        return best
+
+    cut = EYE[2] + HEAD['cut']
+    vcs = []
+    for v in body.v:
+        x, y, z = float(v[0]), float(v[1]), float(v[2])
+        if abs(x) < 0.15 and z > 0.90:
+            # Neck plug inside collar: match head lower-chin skin with gentle throat shadow
+            t_up = float(np.clip((z - (cut - 0.06)) / 0.09, 0.0, 1.0))
+            ruddy = 0.42
+            shade = 0.78 + 0.10 * smooth(t_up)
+        else:
+            # Hand & wrist (symmetric in left-hand frame via abs(x))
+            p = np.array([abs(x), y, z], float)
+            rel = p - W_L
+            u_along = float(np.dot(rel, d))
+            u_palm = float(np.dot(rel, pn))
+            # Warm ruddy clay across hand, richer on knuckles & fingers (matching head P1 cheeks/nose)
+            t_knuckle = smooth(float(np.clip((u_along - 0.02) / 0.14, 0.0, 1.0)))
+            ruddy = 0.88 + 0.12 * t_knuckle
+            # Natural clay shading: cuff shadow at wrist, softer palm underside, inter-finger valley occlusion
+            cuff_shade = 0.84 + 0.16 * smooth(float(np.clip((u_along + 0.03) / 0.05, 0.0, 1.0)))
+            palm_shade = 1.0 - 0.16 * smooth(float(np.clip((u_palm + 0.004) / 0.032, 0.0, 1.0)))
+            crease_shade = 1.0
+            if u_along > 0.075:
+                dists = sorted(dist_to_finger(p, segs) for segs in finger_segs)
+                if len(dists) >= 2:
+                    # Vertices tucked close to a neighbouring finger get subtle warm crease occlusion
+                    d_other = dists[1]
+                    t_c = smooth(float(np.clip((d_other - 0.015) / 0.016, 0.0, 1.0)))
+                    crease_shade = 0.72 + 0.28 * t_c
+            shade = 0.68 * cuff_shade * palm_shade * crease_shade
+        c_lin = (base_lin * (1.0 - ruddy) + ruddy_lin * ruddy) * shade
+        vc = tuple(float(np.clip(c_lin[i] / max(base_lin[i], 1e-6), 0.0, 1.0)) for i in range(3)) + (1.0,)
+        vcs.append(vc)
+    body.vc = vcs
+
+
 # ---------------------------------------------------------------- Blender objects
 def to_linear(colour):
     """A colour as screen values (0 to 1, what body.json holds) -> the same colour as linear light, which is what the
@@ -1332,7 +1397,7 @@ def make_material(slot, colour, use_vcol=False):
         nt.links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
     else:
         bsdf.inputs['Base Color'].default_value = (*colour, 1)
-    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else (0.65 if 'tie' in slot else 0.85)
+    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else (0.65 if 'tie' in slot else (0.8 if 'skin' in slot else 0.85))
     bsdf.inputs['Metallic'].default_value = 1.0 if 'metal' in slot else 0.0
     return m
 
@@ -1562,6 +1627,7 @@ build_trunk_clothes()
 build_legs()
 build_arms()
 build_neck()
+paint_sal_body_skin()
 OBJS = make_objects()
 REC['parts'] = {}
 for name, ob in OBJS.items():

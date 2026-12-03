@@ -11,15 +11,15 @@ import { worldMaterial, type MaterialName } from "../../../world";
 export const WORN: Readonly<Record<string, MaterialName>> = {
   // the jacket, the waistcoat and the trousers: one material in the file, a flat colour with no stripe
   sal_cloth_pinstripe: "wool",
-  // the skin of the body: his hands and his neck
-  sal_clay_skin: "clay",
 };
 /**
  * Kept as the file has them: config/look.json has no entry for a shirt, a tie, a pocket square, a button,
  * a ring or a shoe (its cloths are wool, leather, satin, knit and denim, each another man's or Sal's suit),
- * and the head's file is the head's own (its skin carries the painted points of the face; B202 names the body).
+ * the head's file is the head's own (its skin carries the painted points of the face; B202 names the body),
+ * and sal_clay_skin carries the matching head P1 vertex-colour skin & shading for Sal's hands and neck (M127).
  */
 export const KEPT: readonly string[] = [
+  "sal_clay_skin",
   "sal_cloth_shirt",
   "sal_cloth_tie",
   "sal_cloth_square",
