@@ -1,3 +1,85 @@
+# Hand-over of the engine's owner (the thirteenth one)
+
+Started Dec 3, 2026, ~07:05 UTC (sandbox clock). Branch `agent/core` (branched from `origin/main` `24785824`).
+This top part is the thirteenth owner's (root-cause diagnosis and fix for `tests/men.cuts.test.ts` on
+`origin/agent/scene-sal-body` `ca244e8d`, plus explanation of `tests/men.lookstand.test.ts`'s `PINNED[seed]` shift).
+The twelfth owner's hand-over stands below it, unchanged, then the older ones, and each is right where this part does
+not say otherwise. Every number here is MEASURED on this machine by me unless it says STATED or UNKNOWN. Every number
+of a night or a take says how its lines were timed: SILENT LENGTHS or THE LIST READ (M100).
+
+## WHAT IS PUSHED
+
+| Branch | Tip | What it holds |
+| --- | --- | --- |
+| `agent/core` | the commit of this hand-over, on `b312d340` | `b312d340` (`tests/men.cuts.test.ts: check hold on cut tick per CONTRACT.md K`), branched cleanly from `origin/main` `24785824` (Join 35). |
+
+`origin/main` was `24785824` at branch creation (`bf07070a` at push, log commits only). Only the lead writes `main`;
+I joined nothing.
+NOT PUSHED: nothing.
+
+## ROOT CAUSE: `tests/men.cuts.test.ts` ON `origin/agent/scene-sal-body` (`ca244e8d`) (MEASURED)
+
+- Failure observed on `ca244e8d`: seed 2, tick `40908` (`Sal's cigar at tick 40908 (puff his cigar cut by call the ante)`).
+- Exact mechanism (MEASURED):
+  1. On `ca244e8d`, `src/scenes/sal/built/seconds.json` sets `"puff his cigar": [null, null, null]`, so Sal falls back
+     to the stand-in `fixed(2)` (`2.00 s` = 120 ticks).
+  2. At tick `40812`, Sal starts `"puff his cigar"` variant 2 (`actionUntil = 40932`). Its release key in
+     `src/scenes/sal/puppet/actions.ts:641` is `{ at: 0.8, R: R("mouth", -0.02, 0.03), holdR: null }`, firing at
+     `0.8 * 120 = 96` ticks = tick `40908`.
+  3. At tick `40904` (`T - k`): `toldAt(prevSlice, 40904).holdR === "cigar"`, `handR = [-0.0214, 1.2564, -0.7279]`,
+     `mouth = [0.0742, 1.2346, -0.7479]` (`100 mm`).
+  4. At tick `40908` (`T`): `"call the ante"` cuts `"puff his cigar"` (`cut: true`, `40908 < 40932`). At `T = 40908`,
+     `toldAt(prevSlice, 40908).holdR === null` — the uncut `"puff his cigar"` v2 itself already released the cigar back
+     into Sal's mouth on tick `40908` (exact same `100 mm` step as uncut).
+- Contract vs code vs test:
+  - `src/core/CONTRACT.md` section K (line 179) defines `carried` as: *"What his hands held on the cut's tick and on
+    the puppet step before it"*.
+  - `src/scenes/sal/puppet/system.ts` lines 173–185 implements `CONTRACT.md` section K verbatim (requiring both
+    `before.holdR !== null` at `T` and `stepBefore.holdR === pose.holdsR` at `T - k`). Carrying on a release tick would
+    violate `CONTRACT.md` section K, pull released bets/discards/dealt cards back to home, and mutate `review.hand`
+    (seed 27) take bytes.
+  - `tests/men.cuts.test.ts` lines 110–116 only checked `m.held` (at `T - k`) and omitted checking
+    `toldAt(prevSlice, w.tick, ...)` (at `T`).
+- Proven on `origin/main` (`24785824`) without touching `seconds.json`: seed 27 (`review.hand`) hits the exact same
+  release-on-cut edge case at tick `3896` — Vince's `sip` v0 (`since: 3780`, `until: 3912`, `dur: 2.2 s`, release key
+  `at: 0.85` = tick `3892.2 <= 3896`) is cut by `idle` on tick `3896` (`toldAt(prev, 3892).holdR === "glass"`,
+  `toldAt(prev, 3896).holdR === null`, `s.carried === []`, glass moves `42 mm` from `handR(3892)` to `glassHome`).
+- Fix in `b312d340`: updated `tests/men.cuts.test.ts` to check hold on both `T - k` and `T` per `CONTRACT.md` section
+  K, and added a targeted regression test on seed 27 Vince tick `3896`. Zero changes to `src/`, zero changes to
+  `tests/men.lookstand.test.ts`, zero changes to takes (`review.hand`, `hand.whole`).
+
+## DIAGNOSIS: `tests/men.lookstand.test.ts` `PINNED[seed]` SHIFT ON `ca244e8d` (MEASURED)
+
+- Purely caused by `src/scenes/sal/built/seconds.json` changing Sal's self-picked business action durations, which
+  shifts Sal's idle/glance timing. Zero `lookFromStand` bugs (`wrong === 0`, `big === bigOld` on all 3 seeds).
+- `world.game` + `world.talk` chains (SILENT LENGTHS, `game.orderedRowsWhole: false`) are IDENTICAL on `24785824` and
+  `ca244e8d`:
+  - seed 2: `lastTick 67059`, chain `e2a102439332e890` (`24785824`: looks `2005`, soon `245`, big `21`, bigOld `21`,
+    wrong `0`; `ca244e8d`: looks `2031`, soon `264`, big `27`, bigOld `27`, wrong `0`) (MEASURED).
+  - seed 3: `lastTick 96524`, chain `a62cb5907cf039ee` (`24785824`: looks `2884`, soon `335`, big `32`, bigOld `32`,
+    wrong `0`; `ca244e8d`: looks `2894`, soon `349`, big `33`, bigOld `33`, wrong `0`) (MEASURED).
+  - seed 1987: `lastTick 113921`, chain `ce02366e72ee7eff` (`24785824`: looks `3509`, soon `462`, big `27`, bigOld `27`,
+    wrong `0`; `ca244e8d`: looks `3552`, soon `467`, big `26`, bigOld `26`, wrong `0`) (MEASURED).
+- `tests/men.lookstand.test.ts` was NOT re-pinned on `agent/core` (per instructions; `PINNED[seed]` updates belong on
+  the branch that changes `seconds.json` or when `sal-body` joins `main`).
+
+## VERIFICATION & SOLO FULL `npx vitest run` (MEASURED)
+
+- `npx tsc --noEmit` on `b312d340`: exit 0, 0 errors (MEASURED).
+- Targeted `npx vitest run tests/men.cuts.test.ts tests/men.lookstand.test.ts tests/men.test.ts` on `agent/core`
+  (`b312d340`): 3/3 files, 35/35 tests passed in `136.27s` (`tests/men.cuts.test.ts` 5/5: 66 cuts with a thing in a
+  hand, carried after 66, before 0) (MEASURED).
+- Scratch worktree merge test (`origin/agent/scene-sal-body` `ca244e8d` + `agent/core` `b312d340`, 0 conflicts):
+  `npx vitest run tests/men.cuts.test.ts` passed 5/5 in `122.31s` (65 cuts with a thing in a hand, carried after 65,
+  before 0); scratch worktree removed cleanly (MEASURED).
+- Solo full `npx vitest run` on `agent/core` (`b312d340`, nothing else running in parallel; exit 0; duration `864.01s`,
+  transform `7.77s`, setup `0ms`, import `59.38s`, tests `2485.52s`, environment `17ms`):
+  - Test Files: `177 passed | 3 skipped | 0 failed (180)` (MEASURED).
+  - Tests: `1871 passed | 38 skipped | 0 failed (1909)` (MEASURED; +1 new regression test in `tests/men.cuts.test.ts`).
+- `git status --short references/approved`: empty (MEASURED).
+
+---
+
 # Hand-over of the engine's owner (the twelfth one)
 
 Started Dec 2, 2026, ~11:35 PM Mountain Time (sandbox clock). Branch `agent/core`.
