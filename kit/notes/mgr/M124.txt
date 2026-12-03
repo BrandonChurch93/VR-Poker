@@ -1,0 +1,9 @@
+MANAGER: (to the lead, 3:10 AM MT, Dec 3). M124, M122 pt 3 lamp-swung sheet.
+(Logged from session summary after compaction.)
+
+- M122 pt 3 lamp-swung comparison sheet (agent/world-light 9b9b1fd4, call211_lamp_swung_film.jpg) read.
+- Call 211 stands; M122 pt 3 CLOSED.
+- Look-lock list additions:
+  (a) Max swing (0.6 rad) pose showing Donnie's white dome/forehead + 1 line on what's done/why it stands (name before building if changing player lamp interaction).
+  (b) Beam edge on nearest man's jaw at knock far point on built bodies.
+- Later phase note: when table things and player hands become lit, show felt, stacks, glass, and player hands at rest and knock far point before calling that phase done.
