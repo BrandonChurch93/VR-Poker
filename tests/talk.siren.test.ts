@@ -2,7 +2,11 @@
 // and 1987 (section 3.7): no line of level 3 or 4 but D1.m15's starts inside a quiet; no line is cut by a
 // siren; no hand has two exchanges; D1.m15 is said at most once a night and never without a siren.
 //
-// The room has no schedule of sirens yet (src/scenes/room is not the engine's), so the ticks a siren is due on
+// The room's own street (src/scenes/room/street.ts) is switched off in every night of this file (`streetOff`,
+// the fourth argument of `sirenNight`; the lead's ruling of Dec 2, 2026, 6:35 PM MT): the rules held here are
+// the talk's, and they are held on sirens placed by this file, where the room's two a night would only add to
+// them. The nights with the room's street on are held in tests/room.street.nights.test.ts (the room's) and
+// tests/men.rowswhole.test.ts (the standing readings). So the ticks a siren is due on
 // are this file's: one schedule of two a night (minutes 7 and 14), and a hard one (a siren due every 24 s from
 // second 30, far more than a night has) that lands sirens in every part of a hand and makes the hold show. The siren's span is read from the shipped list
 // (public/audio/manifest.json), the numbers the sound's `soundingSpanOf` gives: 0.73 to 10.19 s of 12.00 s.
@@ -18,7 +22,7 @@ const hz = config.clock.tickHz;
 const SEEDS = [2, 3, 1987] as const;
 /** Milliseconds a test of whole nights may take. */
 const LONG = 600_000;
-/** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+/** The readings of a night with no siren (the room's street off): the chained sha256 of world.game and world.talk. The standing readings with the street on are in tests/men.rowswhole.test.ts. */
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
   1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
@@ -33,7 +37,7 @@ const span = sirenSpanOfTheList();
 const nights = new Map<string, SirenNight>();
 const nightOf = (schedule: string, seed: number): SirenNight => {
   const key = `${schedule}|${seed}`;
-  if (!nights.has(key)) nights.set(key, sirenNight(seed, SCHEDULES[schedule], span));
+  if (!nights.has(key)) nights.set(key, sirenNight(seed, SCHEDULES[schedule], span, false));
   return nights.get(key) as SirenNight;
 };
 const quietEnd = (n: SirenNight, i: number): number => n.sirens[i].quietEndTick ?? n.lastTick + 1;
@@ -49,14 +53,14 @@ describe("the siren and the table: kit/addenda/014", () => {
     expect(TUNING.sirenFallSeconds).toBe(6.45);
   });
 
-  test("a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
+  test("a night in which no siren is due (the room's street off) is the night as it stood before the street: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
     for (const seed of SEEDS) {
-      const n = sirenNight(seed, [], span);
+      const n = sirenNight(seed, [], span, false);
       expect(n.sirens.length).toBe(0);
       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
       expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length, `seed ${seed}: D1.m15 is never said without a siren`).toBe(0);
-      console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
+      console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the reading with the street off; D1.m15's lines said 0 times`);
     }
   });
 
@@ -151,7 +155,7 @@ describe("the siren and the table: kit/addenda/014", () => {
   }
 
   test("with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said", { timeout: LONG }, () => {
-    const n = sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null);
+    const n = sirenNight(2, SCHEDULES["two a night (minutes 7 and 14)"], null, false);
     expect(n.sirens.length).toBe(0);
     expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length).toBe(0);
     expect(n.chain.slice(0, 16), "the night is the standing one").toBe(STANDING[2].chain);

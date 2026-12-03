@@ -3,12 +3,12 @@
 // npx tsx src/capture/testing/cigarscan.ts [--street=off] [seeds]: every puppet step on which a thing leaves a man's hand
 // (it was in holdsR or holdsL a step ago and is in neither now), with whether an action began on that step over one not run out.
 // It names each step at a cut on which the thing is not carried, with how far the thing went and from where to
-// where. `--street=off` needs a tree that has the room's street (`streetOff` of src/scenes/room); else it stops.
+// where. `--street=off` switches the room's street off (`streetOff` of src/scenes/room).
 // The cigar's place out of a hand is his mouth, the glass's its place on the felt; any other thing (a peanut) is read at his mouth.
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
-import * as room from "../../scenes/room";
+import { streetOff } from "../../scenes/room";
 import { CHARACTERS, MEN } from "../../scenes/sal/puppet/api";
 import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest } from "../../scenes/sal/puppet/pose";
 type V = readonly [number, number, number];
@@ -20,11 +20,7 @@ const f = (v: V) => `(${v.map((n) => n.toFixed(4)).join(", ")})`;
 for (const seed of seeds.length ? seeds : [2, 3, 1987]) {
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
-  if (off) {
-    const streetOff = (room as unknown as { streetOff?: (world: World) => void }).streetOff;
-    if (!streetOff) throw new Error("this tree has no streetOff: the room's street is not in it");
-    streetOff(world);
-  }
+  if (off) streetOff(world);
   const st: Record<string, { held: (string | null)[]; at: Record<string, V>; action: string; variant: number; since: number; until: number; fan: boolean }> = {};
   const count = { leaves: 0, atCut: 0, atCutNotCarried: 0 };
   const most: Record<string, number> = {};

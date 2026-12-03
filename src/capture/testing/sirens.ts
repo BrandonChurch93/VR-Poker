@@ -1,6 +1,7 @@
 // THE SIREN AND THE TABLE, READ OVER A WHOLE NIGHT (kit/addenda/014, the manager's call M69). A whole night with
-// `startNight` (every system, the talk joined, a made-up player) and a schedule of sirens given here: the room
-// has no schedule yet, so the ticks a siren is due on are the caller's. It reads the night and changes nothing.
+// `startNight` (every system, the talk joined, a made-up player) and a schedule of sirens given here, beside the
+// room's own street (src/scenes/room/street.ts) or, with `streetOff`, in its place. It reads the night and
+// changes nothing.
 //
 //   npx tsx src/capture/testing/sirens.ts                 seeds 2, 3 and 1987, a siren due at minutes 7 and 14
 //   npx tsx src/capture/testing/sirens.ts 2 --due=5,9,13  the seeds named, a siren due at these minutes
@@ -14,22 +15,13 @@ import { readFileSync } from "node:fs";
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
-import * as room from "../../scenes/room";
+import { streetOff } from "../../scenes/room";
 import { MOMENT } from "../../talk/data";
 import { sirenDue, sirensOf, type SirenRecord } from "../../talk";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../../talk/tuning";
 
 const MOST_TICKS = 400_000;
 const hz = config.clock.tickHz;
-
-/**
- * The room's switch for tests: `streetOff(world)` of src/scenes/room/street.ts, which the room's index gives out
- * (origin/agent/room-table, 374b2a4c; the lead's word of Dec 2, 2026, 5:31 PM MT). Read by name off the module,
- * because the street reaches main in a join of its own: until then the room has no street, the name is not
- * there, and there is nothing to switch off. Once it is on main this becomes the plain import
- * `import { streetOff } from "../../scenes/room"`.
- */
-const streetOff = (room as unknown as { streetOff?: (world: World) => void }).streetOff;
 
 /** The siren's span as the shipped list has it, or null when the list has no such row. */
 export const sirenSpanOfTheList = (file = "public/audio/manifest.json"): { start: number; end: number; seconds: number } | null => {
@@ -74,7 +66,7 @@ export interface SirenNight {
 export const sirenNight = (seed: number, dueTicks: readonly number[], span = sirenSpanOfTheList(), street = true): SirenNight => {
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
   const world = night.engine.world as World;
-  if (!street) streetOff?.(world);
+  if (!street) streetOff(world);
   const due = [...dueTicks];
   const asked: SirenNight["asked"] = [];
   const lines: SaidLine[] = [];

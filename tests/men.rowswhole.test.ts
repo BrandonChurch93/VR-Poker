@@ -18,11 +18,17 @@ const hz = config.clock.tickHz;
 const k = hz / config.clock.puppetStepHz;
 const SEEDS = [2, 3, 1987] as const;
 const LONG = 600_000;
-/** The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them). */
+/**
+ * The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them).
+ * WITH THE ROOM'S STREET ON (src/scenes/room/street.ts; the lead's ruling of Dec 2, 2026, 6:35 PM MT, way 3):
+ * two sirens a night, and the men's exchange D1.m15 at the first. Before the street, and still with
+ * `streetOff` (tests/talk.siren.test.ts holds those): seed 2 e2a102439332e890 at 67059, seed 1987
+ * ce02366e72ee7eff at 113921, seed 3 a62cb5907cf039ee at 96524.
+ */
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
-  2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
-  3: { chain: "a62cb5907cf039ee", lastTick: 96524 },
+  2: { chain: "fd4397abb6f27e6c", lastTick: 67079 },
+  1987: { chain: "bd7c4194c24e419f", lastTick: 113921 },
+  3: { chain: "40362208811fb041", lastTick: 96875 },
 };
 const ON = { ...config, game: { ...config.game, orderedRowsWhole: true } } as typeof config;
 // The key false is named too, so that the nights of "today" stay today's when the join turns the key in the config.
