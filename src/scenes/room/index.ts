@@ -16,13 +16,17 @@
 //   views, seenIn       V1, V2, V3 as named cameras for stills, and where a point falls in one; stillViews: the same as room.v1, room.v2, room.v3
 //   solids, stopAtSolids, restUnder, solidAt   the floor, walls and big things, for loose things and hands
 //   places, shell, door, lamp, fan, beads, neon, shelf, timing   the data file (layout.ts), with how each place was read
+//   STREET, sirenHands, carTicks, hornTicks   the street's schedule by the seed alone (street.ts, STREET.md); the room
+//                       writes the rows of street.siren_pass, street.car_pass and street.horn_far in both systems
 //   PRESS               presses a script may give: one pull of the chain, a knock of the lamp, a stir of the beads
 import type { FrameInfo, Stage, System, World } from "../../core/world";
 import { initRoom, stepRoom, type RoomRows } from "./room";
+import { stepStreet } from "./street";
 
 export * from "./layout";
 export * from "./room";
 export * from "./solids";
+export * from "./street";
 export { seenIn, middleOf, stillViews, VIEW_NAMES, type Seen } from "./views";
 
 interface Drawing {
@@ -56,7 +60,11 @@ const roomSystem = (rows: RoomRows): System => ({
   name: "room",
   slot: "room",
   init: initRoom,
-  step: (world, inputs, tick, ctx) => stepRoom(world, inputs, tick, ctx, rows),
+  step: (world, inputs, tick, ctx) => {
+    stepRoom(world, inputs, tick, ctx, rows);
+    // The street outside: the siren, the car and the far horn (street.ts). Only the room writes these three rows.
+    stepStreet(world, tick, ctx);
+  },
   ...shown,
 });
 export const system: System = roomSystem("seen");
