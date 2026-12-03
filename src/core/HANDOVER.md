@@ -30,6 +30,11 @@ a caption is placed from the speaking man's head box (`src/ui/system.ts` line 11
 258 to 260), and Sal's head is 0.045 m farther from the player in the join's take at that tick; the caption
 is 0.033 m farther. agent/core was 22 commits ahead of main (16 from before this owner). The three chains do
 not move: they hash the game and the talk only.
+The three scratch scripts of these readings are beside this file: `src/core/HANDOVER.takediff.py` (where two
+takes differ), `HANDOVER.takemag.py` (the most each field moves) and `HANDOVER.tickmove.py` (a man's largest
+move from one row to the next). MEASURED with the last, one hand by rows of 4 ticks: 7 of the 9 largest moves
+are equal before and after; Sal's right hand 0.7430 m, then 0.5785 m; Vince's left hand 0.4034 m, then
+0.2459 m. The whole nights are UNKNOWN: run it on a night's take. No slice writes a carried glass's place.
 
 Two scratch branches are pushed too. Neither is for a join as it is.
 - `scratch/engine-116` (c0cef0e1): NEVER to be merged. The measure script of item 116
