@@ -18,7 +18,8 @@ none
 
 ## room
 
-none
+- `room-001` | View: `v1` (seat view, Call 237 L6) | Place: overhead lamp underside at top of frame | Kind: shape / colour (M151 pt 7) | Weight: major | Picture: `pipeline/look/bench/call237_light/raw/L6c_rest.film.png` (on `agent/world-light` `9ea15c47`) | State: open — flat pale disc 582 px wide and 218 high touching the frame top, where V1 shows the green shade from the side with a pale underside 530 by 89 and the bulb.
+- `room-002` | View: `v1` (seat view, Call 237 L6) | Place: dartboard on back wall behind Sal | Kind: texture / colour (M151 pt 7) | Weight: major | Picture: `pipeline/look/bench/call237_light/raw/L6c_rest.film.png` (on `agent/world-light` `9ea15c47`) | State: open — pale disc where V1 has black, red and cream segments.
 
 ## table
 
