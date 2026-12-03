@@ -1,0 +1,613 @@
+// Actions and physics/state rules for all 18 shop items and hands-on-men interactions
+// (kit/13-SHOP.md, sections 5 & 6; kit/addenda/001-shop-lines.md, section 4).
+import { config, type ShowcaseConfig } from "../core/config";
+import type { ManName } from "../game/events";
+import { manKey, secondsToTicks, type ShopSoundHook } from "./catalog";
+import {
+  applyFrost,
+  applySoot,
+  applyWet,
+  CAMERA_RECHARGE_SECONDS,
+  PRINT_DEVELOP_SECONDS,
+  registerDisplacedObject,
+  type RecoveryState,
+} from "./comeback";
+import type { HeldItemContext } from "./temper";
+
+export type GrabThing =
+  | "cigar"
+  | "toothpick"
+  | "chain"
+  | "glass"
+  | "cards"
+  | "money"
+  | "jacket";
+
+export type HandOnManAction =
+  | { readonly kind: "slap"; readonly man: ManName }
+  | { readonly kind: "fist"; readonly man: ManName }
+  | { readonly kind: "pat"; readonly man: ManName }
+  | { readonly kind: "head_pat"; readonly man: "Sal" }
+  | { readonly kind: "hair_ruffle"; readonly man: ManName }
+  | { readonly kind: "drink_splash"; readonly man: ManName; readonly soundId?: string }
+  | { readonly kind: "throw_peanut"; readonly man: ManName }
+  | { readonly kind: "throw_cards"; readonly man: ManName }
+  | { readonly kind: "throw_cash"; readonly man: ManName; readonly stacks: number }
+  | { readonly kind: "throw_other"; readonly man: ManName; readonly caught?: boolean }
+  | { readonly kind: "cigar_cutter"; readonly man: ManName }
+  | { readonly kind: "grab"; readonly man: ManName; readonly thing: GrabThing };
+
+export type ClippersZone = "mullet" | "mustache" | "hair" | "sides" | "bald" | "newhair" | "skin";
+
+export type ItemUseAction =
+  // Buy it again (6)
+  | { readonly item: "lighter"; readonly kind: "flick" }
+  | { readonly item: "lighter"; readonly kind: "flame_at_man"; readonly man: ManName }
+  | { readonly item: "whiskey_bottle"; readonly kind: "pour_on_man"; readonly man: ManName }
+  | { readonly item: "whiskey_bottle"; readonly kind: "break" }
+  | { readonly item: "glass"; readonly kind: "throw_drink_at_man"; readonly man: ManName }
+  | { readonly item: "glass"; readonly kind: "break" }
+  | { readonly item: "beer"; readonly kind: "pour_on_man"; readonly man: ManName }
+  | { readonly item: "dice"; readonly kind: "throw_at_man"; readonly man: ManName }
+  | { readonly item: "peanuts"; readonly kind: "throw_at_man"; readonly man: ManName }
+  // Fun and games (5)
+  | { readonly item: "darts"; readonly kind: "throw_board"; readonly bullseye: boolean; readonly byPlayer?: boolean }
+  | { readonly item: "darts"; readonly kind: "throw_wall" }
+  | { readonly item: "darts"; readonly kind: "throw_at_man"; readonly man: ManName; readonly caught?: boolean }
+  | { readonly item: "ball"; readonly kind: "bounce"; readonly surface: "floor" | "table" | "wall" }
+  | {
+      readonly item: "ball";
+      readonly kind: "throw_at_man";
+      readonly man: ManName;
+      readonly hitHead?: boolean;
+      readonly freeHandInReach?: boolean;
+    }
+  | { readonly item: "quarters"; readonly kind: "crack_roll" }
+  | { readonly item: "quarters"; readonly kind: "throw_at_man"; readonly man: ManName }
+  | { readonly item: "camera"; readonly kind: "snap"; readonly centerMan: ManName | null }
+  | { readonly item: "boombox"; readonly kind: "play" }
+  | { readonly item: "boombox"; readonly kind: "stop" }
+  | { readonly item: "boombox"; readonly kind: "tape_end" }
+  // Bad ideas (7)
+  | { readonly item: "hairspray"; readonly kind: "spray"; readonly men: readonly ManName[]; readonly stream?: boolean }
+  | { readonly item: "hairspray"; readonly kind: "spray_through_flame"; readonly men: readonly ManName[] }
+  | { readonly item: "flare"; readonly kind: "strike" }
+  | { readonly item: "firecrackers"; readonly kind: "light_string"; readonly nearbyProtectedIds?: readonly { id: string; kind: string }[] }
+  | { readonly item: "firecrackers"; readonly kind: "throw_single"; readonly man: ManName }
+  | { readonly item: "bottle_rocket"; readonly kind: "launch" }
+  | { readonly item: "bottle_rocket"; readonly kind: "spent" }
+  | {
+      readonly item: "extinguisher";
+      readonly kind: "blast";
+      readonly men: readonly ManName[];
+      readonly displacedProtected?: readonly { id: string; kind: string }[];
+    }
+  | { readonly item: "clippers"; readonly kind: "switch_on" }
+  | { readonly item: "clippers"; readonly kind: "switch_off" }
+  | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
+  | { readonly item: "tonic"; readonly kind: "open" }
+  | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
+
+export interface ActionEffect {
+  /** Shop event names to resolve in exact order. */
+  readonly events: {
+    readonly event: string;
+    readonly heldItem?: HeldItemContext | null;
+    readonly momentNeedsTrue?: boolean;
+  }[];
+  /** Physical/room sounds to emit. */
+  readonly sounds: ShopSoundHook[];
+  /** True if the action was blocked (e.g. camera flash still recharging). */
+  readonly blocked?: boolean;
+  /** Optional note for diagnostics (e.g. "dart_never_sticks", "cash_kept_by_man"). */
+  readonly notes: string[];
+}
+
+/** Resolves a hands-on-men physical interaction into exact shop_events.json events and sounds. */
+export const applyHandOnManAction = (
+  recovery: RecoveryState,
+  action: HandOnManAction,
+  tick: number,
+  c: ShowcaseConfig = config,
+): ActionEffect => {
+  const sounds: ShopSoundHook[] = [];
+  const notes: string[] = [];
+
+  switch (action.kind) {
+    case "slap":
+      sounds.push({ id: "hit.slap", tick, source: action.man });
+      return { events: [{ event: `hands.slap.${manKey(action.man)}` }], sounds, notes };
+
+    case "fist":
+      // A fast closed fist is always dodged or blocked and never lands; counts twice on temper.
+      notes.push("fist_dodged_or_blocked");
+      return { events: [{ event: `hands.fist.${manKey(action.man)}` }], sounds, notes };
+
+    case "pat":
+      sounds.push({ id: "hit.pat", tick, source: action.man });
+      return { events: [{ event: `hands.pat.${manKey(action.man)}` }], sounds, notes };
+
+    case "head_pat":
+      // Once tonic has grown Sal's hair, hands.head.sal is no longer raised: it is hands.hair.sal (addendum 001 §4).
+      if (!recovery.hair.salBald) {
+        sounds.push({ id: "hair.ruffle", tick, source: "Sal" });
+        return { events: [{ event: "hands.hair.sal" }], sounds, notes: ["sal_has_tonic_hair"] };
+      }
+      sounds.push({ id: "hit.head_pat", tick, source: "Sal" });
+      return { events: [{ event: "hands.head.sal" }], sounds, notes };
+
+    case "hair_ruffle":
+      sounds.push({ id: "hair.ruffle", tick, source: action.man });
+      if (action.man === "Sal" && recovery.hair.salBald) {
+        return { events: [{ event: "hands.head.sal" }], sounds, notes: ["sal_still_bald"] };
+      }
+      if (action.man === "Vince") notes.push("vince_fixes_hair_at_once");
+      return { events: [{ event: `hands.hair.${manKey(action.man)}` }], sounds, notes };
+
+    case "drink_splash":
+      applyWet(recovery, action.man, tick, c);
+      recovery.room.betweenHandsMess.spilledDrink = true;
+      if (action.soundId) sounds.push({ id: action.soundId, tick, source: action.man });
+      return { events: [{ event: `hands.drink.${manKey(action.man)}` }], sounds, notes };
+
+    case "throw_peanut":
+      sounds.push({ id: "peanut.land", tick, source: action.man });
+      return { events: [{ event: `hands.peanut.${manKey(action.man)}` }], sounds, notes };
+
+    case "throw_cards":
+      sounds.push({ id: "hit.body", tick, source: action.man });
+      return { events: [{ event: `hands.cards.${manKey(action.man)}` }], sounds, notes };
+
+    case "throw_cash":
+      // Money thrown at a man is the man's to keep; temper 0.
+      notes.push(`cash_kept_by_${action.man}`);
+      return { events: [{ event: `hands.cash.${manKey(action.man)}` }], sounds, notes };
+
+    case "throw_other":
+      sounds.push({ id: action.caught ? "catch.palm" : "hit.body", tick, source: action.man });
+      return { events: [{ event: `hands.throw.${manKey(action.man)}` }], sounds, notes };
+
+    case "cigar_cutter":
+      // Cigar cutter stays open on a man's finger/cigar/toothpick; never injures.
+      notes.push("cutter_stays_open_no_injury");
+      return { events: [{ event: `hands.cutter.${manKey(action.man)}` }], sounds, notes };
+
+    case "grab": {
+      notes.push("man_keeps_own_thing");
+      if (action.thing === "jacket" && action.man === "Vince") {
+        return { events: [{ event: "hands.jacket.vince" }], sounds, notes };
+      }
+      if (action.thing === "cigar" && action.man === "Sal") {
+        return { events: [{ event: "hands.grab.cigar.sal" }], sounds, notes };
+      }
+      if (action.thing === "toothpick" && action.man === "Vince") {
+        return { events: [{ event: "hands.grab.toothpick.vince" }], sounds, notes };
+      }
+      if (action.thing === "chain" && action.man === "Donnie") {
+        return { events: [{ event: "hands.grab.chain.donnie" }], sounds, notes };
+      }
+      if (action.thing === "glass" || action.thing === "cards" || action.thing === "money") {
+        return {
+          events: [{ event: `hands.grab.${action.thing}.${manKey(action.man)}` }],
+          sounds,
+          notes,
+        };
+      }
+      // Nearest fallback if a non-matching grab combo is ever passed.
+      return { events: [{ event: `hands.pat.${manKey(action.man)}` }], sounds, notes };
+    }
+  }
+};
+
+/** Resolves using any of the 18 shop items into exact shop_events.json events, sounds, and state updates. */
+export const applyItemUseAction = (
+  recovery: RecoveryState,
+  action: ItemUseAction,
+  tick: number,
+  heldItem: HeldItemContext | null = null,
+  c: ShowcaseConfig = config,
+): ActionEffect => {
+  const sounds: ShopSoundHook[] = [];
+  const notes: string[] = [];
+
+  switch (action.item) {
+    case "lighter":
+      if (action.kind === "flick") {
+        recovery.room.lighterLit = true;
+        return { events: [], sounds, notes: ["lighter_lit"] };
+      }
+      recovery.room.lighterLit = true;
+      return {
+        events: [{ event: `use.lighter.flame.${manKey(action.man)}`, heldItem }],
+        sounds,
+        notes,
+      };
+
+    case "whiskey_bottle":
+      if (action.kind === "break") {
+        recovery.room.betweenHandsMess.brokenGlass = true;
+        recovery.room.betweenHandsMess.spilledDrink = true;
+        return { events: [], sounds, notes: ["bottle_broken_tidied_between_hands"] };
+      }
+      applyWet(recovery, action.man, tick, c);
+      recovery.room.betweenHandsMess.spilledDrink = true;
+      return {
+        events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
+        sounds,
+        notes,
+      };
+
+    case "glass":
+      if (action.kind === "break") {
+        recovery.room.betweenHandsMess.brokenGlass = true;
+        return { events: [], sounds, notes: ["glass_broken_tidied_between_hands"] };
+      }
+      applyWet(recovery, action.man, tick, c);
+      recovery.room.betweenHandsMess.spilledDrink = true;
+      return {
+        events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
+        sounds,
+        notes,
+      };
+
+    case "beer":
+      applyWet(recovery, action.man, tick, c);
+      recovery.room.betweenHandsMess.spilledDrink = true;
+      return {
+        events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
+        sounds,
+        notes,
+      };
+
+    case "dice":
+      sounds.push({ id: "hit.body", tick, source: action.man });
+      return {
+        events: [{ event: `hands.throw.${manKey(action.man)}` }],
+        sounds,
+        notes,
+      };
+
+    case "peanuts":
+      sounds.push({ id: "peanut.land", tick, source: action.man });
+      return {
+        events: [{ event: `hands.peanut.${manKey(action.man)}` }],
+        sounds,
+        notes,
+      };
+
+    case "darts":
+      if (action.kind === "throw_board") {
+        sounds.push({ id: "darts.board", tick, source: "dartboard" });
+        // use.darts.bull is for the player's own throw only (addendum 001 §4).
+        const byPlayer = action.byPlayer ?? true;
+        return {
+          events: action.bullseye && byPlayer ? [{ event: "use.darts.bull" }] : [],
+          sounds,
+          notes,
+        };
+      }
+      if (action.kind === "throw_wall") {
+        sounds.push({ id: "darts.wall", tick, source: "wall" });
+        return { events: [], sounds, notes };
+      }
+      // A dart thrown at a man NEVER sticks in him: caught (catch.palm) or bounces off jacket (darts.bounce).
+      sounds.push({ id: action.caught ? "catch.palm" : "darts.bounce", tick, source: action.man });
+      notes.push("dart_never_sticks_in_man");
+      return {
+        events: [{ event: `use.darts.hit.${manKey(action.man)}` }],
+        sounds,
+        notes,
+      };
+
+    case "ball":
+      if (action.kind === "bounce") {
+        const id =
+          action.surface === "floor"
+            ? "ball.floor"
+            : action.surface === "table"
+              ? "ball.table"
+              : "ball.wall";
+        sounds.push({ id, tick, source: action.surface });
+        return { events: [], sounds, notes };
+      }
+      // Sal never catches the ball (addendum 001 §4). Donnie/Vince catch when free hand is in reach.
+      if (action.man !== "Sal" && action.freeHandInReach) {
+        sounds.push({ id: "catch.palm", tick, source: action.man });
+        return {
+          events: [{ event: `use.ball.catch.${manKey(action.man)}` }],
+          sounds,
+          notes: ["ball_caught_and_thrown_back"],
+        };
+      }
+      if (action.man === "Sal" && action.hitHead) {
+        sounds.push({ id: "ball.head", tick, source: "Sal" });
+        return { events: [{ event: "use.ball.head.sal" }], sounds, notes };
+      }
+      sounds.push({ id: "hit.body", tick, source: action.man });
+      return { events: [{ event: `use.ball.hit.${manKey(action.man)}` }], sounds, notes };
+
+    case "quarters":
+      if (action.kind === "crack_roll") {
+        sounds.push({ id: "coins.break", tick, source: "table" });
+        sounds.push({ id: "coins.scatter", tick, source: "table" });
+        return { events: [], sounds, notes: ["made_up_coins_no_real_face"] };
+      }
+      sounds.push({ id: "coins.single", tick, source: action.man });
+      return { events: [{ event: `use.quarters.hit.${manKey(action.man)}` }], sounds, notes };
+
+    case "camera": {
+      const rechargeTicks = secondsToTicks(CAMERA_RECHARGE_SECONDS, c);
+      if (
+        recovery.room.lastCameraFlashTick !== null &&
+        tick - recovery.room.lastCameraFlashTick < rechargeTicks
+      ) {
+        return { events: [], sounds: [], blocked: true, notes: ["flash_recharging"] };
+      }
+      recovery.room.lastCameraFlashTick = tick;
+      sounds.push({ id: "camera.shot", tick, source: "camera" });
+      sounds.push({ id: "camera.print", tick, source: "camera" });
+      sounds.push({ id: "camera.charge", tick, source: "camera" });
+
+      recovery.room.prints.push({
+        id: `print_${recovery.room.nextPrintSeq++}`,
+        tick,
+        subject: action.centerMan,
+        developedAtTick: tick + secondsToTicks(PRINT_DEVELOP_SECONDS, c),
+      });
+      while (recovery.room.prints.length > c.shop.printsKept) {
+        recovery.room.prints.shift();
+      }
+
+      if (!action.centerMan) {
+        return { events: [], sounds, notes: ["no_man_in_frame"] };
+      }
+      return {
+        events: [{ event: `use.camera.shot.${manKey(action.centerMan)}`, heldItem }],
+        sounds,
+        notes,
+      };
+    }
+
+    case "boombox":
+      if (action.kind === "play") {
+        recovery.room.boomboxPlaying = true;
+        recovery.room.radioDucked = true;
+        sounds.push({ id: "tape.buttons", tick, source: "boombox" });
+        sounds.push({ id: "tape.hiss", tick, source: "boombox" });
+        return { events: [{ event: "use.boombox.play" }], sounds, notes: ["radio_ducked"] };
+      }
+      if (action.kind === "stop") {
+        const wasPlaying = recovery.room.boomboxPlaying;
+        recovery.room.boomboxPlaying = false;
+        recovery.room.radioDucked = false;
+        sounds.push({ id: "tape.buttons", tick, source: "boombox" });
+        return {
+          events: wasPlaying ? [{ event: "use.boombox.stop" }] : [],
+          sounds,
+          notes: ["radio_restored"],
+        };
+      }
+      // Tape running out raises nothing (addendum 001 §4).
+      recovery.room.boomboxPlaying = false;
+      recovery.room.radioDucked = false;
+      return { events: [], sounds, notes: ["tape_ended_silently"] };
+
+    case "hairspray":
+      if (action.kind === "spray") {
+        sounds.push({ id: action.stream ? "spray.stream" : "spray.burst", tick, source: "hairspray" });
+        const events = action.men.map((man) => {
+          applyWet(recovery, man, tick, c);
+          return {
+            event: `use.hairspray.spray.${manKey(man)}`,
+            heldItem,
+            // G4.m03 (Sal) requires sal=bald (addendum 001 §6).
+            momentNeedsTrue: man === "Sal" ? recovery.hair.salBald : true,
+          };
+        });
+        return { events, sounds, notes };
+      }
+      // Spray through lighter's flame: use.hairspray.fire FIRST, then use.hairspray.fire.<man> for each man.
+      sounds.push({ id: "fire.ball", tick, source: "hairspray" });
+      recovery.room.sootFireActive = true;
+      recovery.room.betweenHandsMess.scorch = true;
+      notes.push("nothing_catches_fire");
+      return {
+        events: [
+          { event: "use.hairspray.fire" },
+          ...action.men.map((man) => {
+            applySoot(recovery, man, tick, c);
+            return { event: `use.hairspray.fire.${manKey(man)}`, heldItem };
+          }),
+        ],
+        sounds,
+        notes,
+      };
+
+    case "flare":
+      recovery.room.flareLitUntilTick = tick + secondsToTicks(c.shop.flareBurnSeconds, c);
+      sounds.push({ id: "flare.strike", tick, source: "flare" });
+      sounds.push({ id: "flare.burn", tick, source: "flare" });
+      notes.push("nothing_catches_fire");
+      return { events: [{ event: "use.flare.strike" }], sounds, notes };
+
+    case "firecrackers":
+      if (action.kind === "light_string") {
+        sounds.push({ id: "crackers.fuse", tick, source: "firecrackers" });
+        sounds.push({ id: "crackers.string", tick, source: "firecrackers" });
+        recovery.room.startledAtTick = tick;
+        recovery.room.betweenHandsMess.scorch = true;
+        // Cards and money near it jump and automatically come back.
+        for (const obj of action.nearbyProtectedIds ?? []) {
+          registerDisplacedObject(recovery, obj.id, obj.kind, tick, { manCanReach: true }, c);
+        }
+        return { events: [{ event: "use.firecrackers.string" }], sounds, notes };
+      }
+      sounds.push({ id: "crackers.single", tick, source: action.man });
+      recovery.room.startledAtTick = tick;
+      return { events: [{ event: `use.firecrackers.single.${manKey(action.man)}` }], sounds, notes };
+
+    case "bottle_rocket":
+      if (action.kind === "launch") {
+        sounds.push({ id: "rocket.launch", tick, source: "bottle_rocket" });
+        sounds.push({ id: "rocket.skitter", tick, source: "bottle_rocket" });
+        recovery.room.startledAtTick = tick;
+        recovery.room.betweenHandsMess.knockedOver = true;
+        return { events: [{ event: "use.bottle_rocket.launch" }], sounds, notes };
+      }
+      return { events: [{ event: "use.bottle_rocket.spent" }], sounds, notes };
+
+    case "extinguisher":
+      sounds.push({ id: "ext.pin", tick, source: "extinguisher" });
+      sounds.push({ id: "ext.start", tick, source: "extinguisher" });
+      sounds.push({ id: "ext.blast", tick, source: "extinguisher" });
+      sounds.push({ id: "ext.end", tick, source: "extinguisher" });
+      // Puts out flare, lighter, cigar, and any soot fire (kit/13-SHOP.md §5).
+      recovery.room.flareLitUntilTick = null;
+      recovery.room.lighterLit = false;
+      recovery.room.cigarLit = false;
+      recovery.room.sootFireActive = false;
+      // Protected objects moved by the blast automatically return within returnSeconds.
+      for (const obj of action.displacedProtected ?? []) {
+        registerDisplacedObject(recovery, obj.id, obj.kind, tick, { manCanReach: true }, c);
+      }
+      return {
+        events: action.men.map((man) => {
+          applyFrost(recovery, man, tick, c);
+          return { event: `use.extinguisher.blast.${manKey(man)}`, heldItem };
+        }),
+        sounds,
+        notes: ["extinguished_all_flames", "cards_and_money_protected"],
+      };
+
+    case "clippers":
+      if (action.kind === "switch_on") {
+        sounds.push({ id: "clip.on", tick, source: "clippers" });
+        sounds.push({ id: "clip.buzz", tick, source: "clippers" });
+        return { events: [], sounds, notes };
+      }
+      if (action.kind === "switch_off") {
+        sounds.push({ id: "clip.off", tick, source: "clippers" });
+        return { events: [], sounds, notes };
+      }
+      return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem);
+
+    case "tonic":
+      if (action.kind === "open") {
+        sounds.push({ id: "tonic.open", tick, source: "tonic" });
+        return { events: [], sounds, notes };
+      }
+      return resolveTonicShake(recovery, action.man, tick, heldItem);
+  }
+};
+
+const resolveClippersCut = (
+  recovery: RecoveryState,
+  man: ManName,
+  zone: ClippersZone,
+  tick: number,
+  heldItem: HeldItemContext | null,
+): ActionEffect => {
+  const sounds: ShopSoundHook[] = [];
+  const notes: string[] = ["no_injury_clippers_cut_hair_only"];
+
+  if (man === "Donnie") {
+    if (zone === "mustache" && recovery.hair.donnieMustacheWhole) {
+      recovery.hair.donnieMustacheWhole = false;
+      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      return { events: [{ event: "use.clippers.mustache.donnie", heldItem }], sounds, notes };
+    }
+    if ((zone === "mullet" || zone === "hair") && !recovery.hair.donnieMulletCut) {
+      recovery.hair.donnieMulletCut = true;
+      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
+    }
+    sounds.push({ id: "clip.buzz", tick, source: "Donnie" });
+    return { events: [{ event: "use.clippers.skin.donnie", heldItem }], sounds, notes };
+  }
+
+  if (man === "Vince") {
+    if (zone === "hair" && !recovery.hair.vinceHairCut) {
+      recovery.hair.vinceHairCut = true;
+      sounds.push({ id: "clip.cut", tick, source: "Vince" });
+      return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
+    }
+    sounds.push({ id: "clip.buzz", tick, source: "Vince" });
+    return { events: [{ event: "use.clippers.skin.vince", heldItem }], sounds, notes };
+  }
+
+  // Sal: before tonic vs after tonic (addendum 001 §4).
+  if (recovery.hair.salBald) {
+    if (zone === "sides" && !recovery.hair.salSidesCut) {
+      recovery.hair.salSidesCut = true;
+      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
+    }
+    if (zone === "bald") {
+      sounds.push({ id: "clip.buzz", tick, source: "Sal" });
+      return { events: [{ event: "use.clippers.bald.sal", heldItem }], sounds, notes };
+    }
+    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
+    return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
+  } else {
+    // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
+    if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !recovery.hair.salNewHairCut) {
+      recovery.hair.salNewHairCut = true;
+      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
+    }
+    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
+    return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
+  }
+};
+
+const resolveTonicShake = (
+  recovery: RecoveryState,
+  man: ManName,
+  tick: number,
+  heldItem: HeldItemContext | null,
+): ActionEffect => {
+  const sounds: ShopSoundHook[] = [{ id: "tonic.splash", tick, source: man }];
+
+  if (man === "Sal") {
+    if (recovery.hair.salBald || recovery.hair.salNewHairCut || recovery.hair.salSidesCut) {
+      const wasBald = recovery.hair.salBald;
+      recovery.hair.salBald = false;
+      recovery.hair.salSidesCut = false;
+      recovery.hair.salNewHairCut = false;
+      if (wasBald) recovery.hair.salShufflePending = true;
+      sounds.push({ id: "tonic.grow", tick, source: "Sal" });
+      return {
+        events: [{ event: "use.tonic.grow.sal", heldItem }],
+        sounds,
+        notes: ["sal_grew_luxurious_hair"],
+      };
+    }
+    return { events: [{ event: "use.tonic.nothing.sal", heldItem }], sounds, notes: ["hair_already_whole"] };
+  }
+
+  if (man === "Donnie") {
+    if (recovery.hair.donnieMulletCut || !recovery.hair.donnieMustacheWhole) {
+      recovery.hair.donnieMulletCut = false;
+      recovery.hair.donnieMustacheWhole = true;
+      sounds.push({ id: "tonic.grow", tick, source: "Donnie" });
+      return {
+        events: [{ event: "use.tonic.grow.donnie", heldItem }],
+        sounds,
+        notes: ["donnie_hair_and_mustache_restored"],
+      };
+    }
+    return { events: [{ event: "use.tonic.nothing.donnie", heldItem }], sounds, notes: ["hair_already_whole"] };
+  }
+
+  // Vince
+  if (recovery.hair.vinceHairCut) {
+    recovery.hair.vinceHairCut = false;
+    sounds.push({ id: "tonic.grow", tick, source: "Vince" });
+    return {
+      events: [{ event: "use.tonic.grow.vince", heldItem }],
+      sounds,
+      notes: ["vince_hair_restored"],
+    };
+  }
+  return { events: [{ event: "use.tonic.nothing.vince", heldItem }], sounds, notes: ["hair_already_whole"] };
+};

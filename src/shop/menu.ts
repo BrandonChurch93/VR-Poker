@@ -1,0 +1,208 @@
+// House card state machine (kit/13-SHOP.md, section 3).
+// Category tabs across the top, square tiles with prices underneath, expanded item view with
+// Buy and Back, Buy struck through when non-pot money is below price, and menu.pick / menu.tap hooks.
+import { config, type ShowcaseConfig } from "../core/config";
+import {
+  getShopItem,
+  itemsInCategory,
+  priceInStacks,
+  type ShopCategory,
+  type ShopItemId,
+} from "./catalog";
+
+export type HouseCardView = "grid" | "detail";
+
+export interface HouseCardState {
+  open: boolean;
+  pickedUpTonight: boolean;
+  category: ShopCategory;
+  view: HouseCardView;
+  selectedItemId: ShopItemId | null;
+}
+
+export interface HouseCardTile {
+  readonly id: ShopItemId;
+  readonly name: string;
+  readonly price: number;
+  readonly category: ShopCategory;
+  readonly affordable: boolean;
+}
+
+export interface HouseCardDetailView {
+  readonly id: ShopItemId;
+  readonly name: string;
+  readonly price: number;
+  readonly category: ShopCategory;
+  readonly canBuy: boolean;
+  readonly buyStruckThrough: boolean;
+}
+
+export interface HouseCardActionResult {
+  readonly sounds: readonly ("menu.pick" | "menu.tap")[];
+  readonly events: readonly ("buy.card" | "buy.short")[];
+  readonly purchaseRequest?: {
+    readonly itemId: ShopItemId;
+    readonly priceDollars: number;
+    readonly stacksNeeded: number;
+  };
+  readonly blockedReason?: "not_in_detail_view" | "insufficient_funds";
+}
+
+export const createHouseCardState = (c: ShowcaseConfig = config): HouseCardState => ({
+  open: false,
+  pickedUpTonight: false,
+  category: c.shop.categories[0] as ShopCategory,
+  view: "grid",
+  selectedItemId: null,
+});
+
+export const canAffordItem = (
+  itemId: ShopItemId,
+  playerNonPotDollars: number,
+  c: ShowcaseConfig = config,
+): boolean => {
+  const item = getShopItem(itemId, c);
+  return Math.max(0, playerNonPotDollars) >= item.price;
+};
+
+export const getVisibleTiles = (
+  state: Readonly<HouseCardState>,
+  playerNonPotDollars: number,
+  c: ShowcaseConfig = config,
+): readonly HouseCardTile[] =>
+  itemsInCategory(state.category, c).map((item) => ({
+    id: item.id,
+    name: item.name,
+    price: item.price,
+    category: item.category,
+    affordable: Math.max(0, playerNonPotDollars) >= item.price,
+  }));
+
+export const getExpandedDetailView = (
+  state: Readonly<HouseCardState>,
+  playerNonPotDollars: number,
+  c: ShowcaseConfig = config,
+): HouseCardDetailView | null => {
+  if (state.view !== "detail" || !state.selectedItemId) return null;
+  const item = getShopItem(state.selectedItemId, c);
+  const affordable = Math.max(0, playerNonPotDollars) >= item.price;
+  return {
+    id: item.id,
+    name: item.name,
+    price: item.price,
+    category: item.category,
+    canBuy: affordable,
+    buyStruckThrough: !affordable,
+  };
+};
+
+/** Pick up the house card in one hand. Emits menu.pick and raises buy.card the first time tonight. */
+export const pickUpHouseCard = (state: HouseCardState): HouseCardActionResult => {
+  state.open = true;
+  const events: ("buy.card" | "buy.short")[] = [];
+  if (!state.pickedUpTonight) {
+    state.pickedUpTonight = true;
+    events.push("buy.card");
+  }
+  return {
+    sounds: ["menu.pick"],
+    events,
+  };
+};
+
+/** Set the house card back down on the table. */
+export const putDownHouseCard = (state: HouseCardState): void => {
+  state.open = false;
+};
+
+/** Tap a category tab across the top of the house card (while held or where it lies). */
+export const tapCategoryTab = (
+  state: HouseCardState,
+  category: ShopCategory,
+  c: ShowcaseConfig = config,
+): HouseCardActionResult => {
+  if (!(c.shop.categories as readonly string[]).includes(category)) {
+    throw new Error(`Unknown shop category: ${category}`);
+  }
+  const events: ("buy.card" | "buy.short")[] = [];
+  if (!state.pickedUpTonight) {
+    state.pickedUpTonight = true;
+    events.push("buy.card");
+  }
+  state.open = true;
+  state.category = category;
+  state.view = "grid";
+  state.selectedItemId = null;
+  return {
+    sounds: ["menu.tap"],
+    events,
+  };
+};
+
+/** Tap a square item tile to open its expanded detail view (picture, name, price, Buy, Back). */
+export const tapItemTile = (
+  state: HouseCardState,
+  itemId: ShopItemId,
+  c: ShowcaseConfig = config,
+): HouseCardActionResult => {
+  const item = getShopItem(itemId, c);
+  const events: ("buy.card" | "buy.short")[] = [];
+  if (!state.pickedUpTonight) {
+    state.pickedUpTonight = true;
+    events.push("buy.card");
+  }
+  state.open = true;
+  state.category = item.category;
+  state.view = "detail";
+  state.selectedItemId = item.id;
+  return {
+    sounds: ["menu.tap"],
+    events,
+  };
+};
+
+/** Tap Back from the expanded item view to return to the category's tile grid. */
+export const tapBackButton = (state: HouseCardState): HouseCardActionResult => {
+  state.view = "grid";
+  state.selectedItemId = null;
+  return {
+    sounds: ["menu.tap"],
+    events: [],
+  };
+};
+
+/**
+ * Tap Buy in the expanded item view.
+ * - Uses ONLY playerNonPotDollars (pot money can never be spent).
+ * - When playerNonPotDollars < price, Buy is struck through and buy.short is raised.
+ */
+export const tapBuyButton = (
+  state: HouseCardState,
+  playerNonPotDollars: number,
+  c: ShowcaseConfig = config,
+): HouseCardActionResult => {
+  if (state.view !== "detail" || !state.selectedItemId) {
+    return {
+      sounds: ["menu.tap"],
+      events: [],
+      blockedReason: "not_in_detail_view",
+    };
+  }
+  const item = getShopItem(state.selectedItemId, c);
+  if (Math.max(0, playerNonPotDollars) < item.price) {
+    return {
+      sounds: ["menu.tap"],
+      events: ["buy.short"],
+      blockedReason: "insufficient_funds",
+    };
+  }
+  return {
+    sounds: ["menu.tap"],
+    events: [],
+    purchaseRequest: {
+      itemId: item.id,
+      priceDollars: item.price,
+      stacksNeeded: priceInStacks(item.id, c),
+    },
+  };
+};

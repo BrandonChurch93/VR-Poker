@@ -1,0 +1,359 @@
+// Deterministic, headless-testable Phase 6 Shop Engine (kit/13-SHOP.md, kit/addenda/001-shop-lines.md).
+// Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
+// all 18 shop items, and escalating hands-on-men temper reactions.
+import { config, type ShowcaseConfig } from "../core/config";
+import type { World } from "../core/world";
+import { addSound } from "../core/world";
+import type { ManName } from "../game/events";
+import {
+  createBuyingState,
+  nonPotDollars,
+  placePurchaseOrder,
+  stepServeQueue,
+  type BuyingState,
+  type PaymentResult,
+  type PendingServe,
+  type PlayerWallet,
+  type ServeGate,
+  type ServeStepOutput,
+} from "./buying";
+import {
+  lookupShopEvent,
+  MEN_NAMES,
+  type RaisedShopEvent,
+  type ShopCategory,
+  type ShopItemId,
+  type ShopSoundHook,
+} from "./catalog";
+import {
+  createRecoveryState,
+  registerDisplacedObject,
+  resetRecoveryForNewNight,
+  setHomeInView,
+  stepRecovery,
+  tidyBetweenHands,
+  type DisplacedProtectedItem,
+  type RecoveryState,
+} from "./comeback";
+import {
+  applyHandOnManAction,
+  applyItemUseAction,
+  type ActionEffect,
+  type HandOnManAction,
+  type ItemUseAction,
+} from "./items";
+import {
+  createHouseCardState,
+  getExpandedDetailView,
+  getVisibleTiles,
+  pickUpHouseCard,
+  putDownHouseCard,
+  tapBackButton,
+  tapBuyButton,
+  tapCategoryTab,
+  tapItemTile,
+  type HouseCardActionResult,
+  type HouseCardDetailView,
+  type HouseCardState,
+  type HouseCardTile,
+} from "./menu";
+import {
+  coolTempersOnHandEnd,
+  createTemperState,
+  resetTemperForNewNight,
+  resolveTemperEvent,
+  type HeldItemContext,
+  type TemperResolution,
+  type TemperState,
+} from "./temper";
+
+export interface ShopEngineOptions {
+  readonly config?: ShowcaseConfig;
+  /** Initial player wallet (defaults to 10 loose stacks + 2 rolls = $200 non-pot, $0 pot). */
+  readonly wallet?: Partial<PlayerWallet>;
+  /** Starting tick (defaults to 0). */
+  readonly startTick?: number;
+}
+
+export interface ShopBuyOutcome {
+  readonly menu: HouseCardActionResult;
+  readonly payment: PaymentResult | null;
+  readonly order: PendingServe | null;
+}
+
+export interface ShopActionOutcome {
+  readonly effect: ActionEffect;
+  readonly resolutions: readonly TemperResolution[];
+}
+
+export class ShopEngine {
+  readonly config: ShowcaseConfig;
+  tick: number;
+  readonly wallet: PlayerWallet;
+  readonly menu: HouseCardState;
+  readonly buying: BuyingState;
+  readonly recovery: RecoveryState;
+  readonly temper: TemperState;
+  readonly raisedEvents: RaisedShopEvent[] = [];
+  readonly sounds: ShopSoundHook[] = [];
+
+  constructor(options: ShopEngineOptions = {}) {
+    this.config = options.config ?? config;
+    this.tick = options.startTick ?? 0;
+    this.wallet = {
+      looseStacks: options.wallet?.looseStacks ?? 10,
+      rolls: options.wallet?.rolls ?? 2,
+      potDollars: options.wallet?.potDollars ?? 0,
+    };
+    this.menu = createHouseCardState(this.config);
+    this.buying = createBuyingState();
+    this.recovery = createRecoveryState();
+    this.temper = createTemperState();
+  }
+
+  /** Total non-pot money available to spend in the shop. Pot money is never included. */
+  get availableDollars(): number {
+    return nonPotDollars(this.wallet, this.config);
+  }
+
+  /** Talk condition: sal=bald (true until tonic grows Sal's hair; resets on new night). */
+  salBald(): boolean {
+    return this.recovery.hair.salBald;
+  }
+
+  /** Talk condition: donnie_mustache=whole (false while clippers have cut it; restored by tonic/new night). */
+  donnieMustacheWhole(): boolean {
+    return this.recovery.hair.donnieMustacheWhole;
+  }
+
+  // ---- House card menu ----
+
+  getVisibleTiles(): readonly HouseCardTile[] {
+    return getVisibleTiles(this.menu, this.availableDollars, this.config);
+  }
+
+  getDetailView(): HouseCardDetailView | null {
+    return getExpandedDetailView(this.menu, this.availableDollars, this.config);
+  }
+
+  pickUpCard(): HouseCardActionResult {
+    const res = pickUpHouseCard(this.menu);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  putDownCard(): void {
+    putDownHouseCard(this.menu);
+  }
+
+  tapCategory(category: ShopCategory): HouseCardActionResult {
+    const res = tapCategoryTab(this.menu, category, this.config);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapTile(itemId: ShopItemId): HouseCardActionResult {
+    const res = tapItemTile(this.menu, itemId, this.config);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapBack(): HouseCardActionResult {
+    const res = tapBackButton(this.menu);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapBuy(): ShopBuyOutcome {
+    const menuRes = tapBuyButton(this.menu, this.availableDollars, this.config);
+    this.recordMenuResult(menuRes);
+    if (!menuRes.purchaseRequest) {
+      return { menu: menuRes, payment: null, order: null };
+    }
+    const { payment, order } = placePurchaseOrder(
+      this.buying,
+      this.wallet,
+      menuRes.purchaseRequest.itemId,
+      this.tick,
+      this.config,
+    );
+    return { menu: menuRes, payment, order };
+  }
+
+  /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
+  buyDirect(itemId: ShopItemId): ShopBuyOutcome {
+    this.tapTile(itemId);
+    return this.tapBuy();
+  }
+
+  // ---- Simulation stepping ----
+
+  step(gate: ServeGate = { level1TalkActive: false, salDealing: false }): {
+    readonly serve: ServeStepOutput;
+    readonly returned: readonly DisplacedProtectedItem[];
+  } {
+    this.tick += 1;
+    const serve = stepServeQueue(this.buying, this.tick, gate, this.config);
+    for (const s of serve.sounds) this.sounds.push(s);
+    for (const eventName of serve.events) {
+      // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
+      this.recordShopEvent(eventName);
+    }
+    const returned = stepRecovery(this.recovery, this.tick);
+    return { serve, returned };
+  }
+
+  advanceTicks(
+    count: number,
+    gate: ServeGate = { level1TalkActive: false, salDealing: false },
+  ): {
+    readonly delivered: ServeStepOutput["delivered"];
+    readonly returned: DisplacedProtectedItem[];
+  } {
+    const delivered: ServeStepOutput["delivered"] = [];
+    const returned: DisplacedProtectedItem[] = [];
+    for (let i = 0; i < count; i++) {
+      const out = this.step(gate);
+      delivered.push(...out.serve.delivered);
+      returned.push(...out.returned);
+    }
+    return { delivered, returned };
+  }
+
+  // ---- Always-come-back ----
+
+  displaceObject(
+    id: string,
+    kind: string,
+    options: { manCanReach?: boolean; nearestMan?: ManName; homeInView?: boolean } = {},
+  ): DisplacedProtectedItem | null {
+    return registerDisplacedObject(this.recovery, id, kind, this.tick, options, this.config);
+  }
+
+  setProtectedHomeInView(id: string, inView: boolean): void {
+    setHomeInView(this.recovery, id, inView);
+  }
+
+  // ---- Hands on men & 18 shop items ----
+
+  handOnMan(action: HandOnManAction): ShopActionOutcome {
+    const effect = applyHandOnManAction(this.recovery, action, this.tick, this.config);
+    for (const s of effect.sounds) this.sounds.push(s);
+    const resolutions = this.resolveEffectEvents(effect);
+    return { effect, resolutions };
+  }
+
+  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+    const effect = applyItemUseAction(this.recovery, action, this.tick, heldItem, this.config);
+    for (const s of effect.sounds) this.sounds.push(s);
+    const resolutions = this.resolveEffectEvents(effect);
+    return { effect, resolutions };
+  }
+
+  // ---- Poker hand / night lifecycle hooks ----
+
+  /** Called when Sal starts a shuffle; raises use.tonic.shuffle the first time after tonic grows Sal's hair. */
+  onShuffleStart(): boolean {
+    if (!this.recovery.hair.salShufflePending) return false;
+    this.recovery.hair.salShufflePending = false;
+    this.recordShopEvent("use.tonic.shuffle");
+    return true;
+  }
+
+  /** Called at the end of a poker hand: cools tempers, returns Vince's confiscated items, tidies mess. */
+  onHandEnd(): { readonly returnedVinceUids: string[]; readonly cooledMen: ManName[] } {
+    const cooled = coolTempersOnHandEnd(this.temper, this.config);
+    for (const uid of cooled.returnedVinceUids) {
+      const item = this.buying.looseItems.find((l) => l.uid === uid);
+      if (item) item.confiscatedByVince = false;
+    }
+    tidyBetweenHands(this.recovery);
+    return cooled;
+  }
+
+  /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
+  onNewNight(): void {
+    this.menu.open = false;
+    this.menu.pickedUpTonight = false;
+    this.menu.view = "grid";
+    this.menu.selectedItemId = null;
+    this.buying.queue = [];
+    this.buying.looseItems = [];
+    this.buying.boughtThisNight.clear();
+    this.buying.purchaseHistory = [];
+    resetRecoveryForNewNight(this.recovery);
+    resetTemperForNewNight(this.temper);
+  }
+
+  /** Mirrors current shop slice, men's tempers, and new sound hooks onto a core World object. */
+  syncWorld(world: World, fromSoundIndex = 0): number {
+    world.shop.cardOpen = this.menu.open;
+    world.shop.bought = this.buying.purchaseHistory.map((h) => ({
+      item: h.itemId,
+      tick: h.tick,
+    }));
+    for (const man of MEN_NAMES) {
+      world.men[man].temper = this.temper.temper[man];
+    }
+    for (let i = fromSoundIndex; i < this.sounds.length; i++) {
+      const s = this.sounds[i];
+      addSound(world, { id: s.id, source: s.source ?? null });
+    }
+    return this.sounds.length;
+  }
+
+  // ---- Internal helpers ----
+
+  private recordMenuResult(res: HouseCardActionResult): void {
+    for (const id of res.sounds) {
+      this.sounds.push({ id, tick: this.tick, source: "house_card" });
+    }
+    for (const eventName of res.events) {
+      this.recordShopEvent(eventName);
+    }
+  }
+
+  private recordShopEvent(eventName: string): RaisedShopEvent {
+    const row = lookupShopEvent(eventName);
+    const entry: RaisedShopEvent = {
+      event: row.event,
+      tick: this.tick,
+      man: (row.man as ManName | null) ?? null,
+      moment: row.moment,
+      temperDelta: row.temper,
+    };
+    this.raisedEvents.push(entry);
+    return entry;
+  }
+
+  private resolveEffectEvents(effect: ActionEffect): TemperResolution[] {
+    const resolutions: TemperResolution[] = [];
+    for (const item of effect.events) {
+      const res = resolveTemperEvent(
+        this.temper,
+        this.wallet,
+        item.event,
+        this.tick,
+        {
+          heldItem: item.heldItem,
+          momentNeedsTrue: item.momentNeedsTrue,
+        },
+        this.config,
+      );
+      resolutions.push(res);
+      if (!res.debounced) {
+        for (const s of res.sounds) this.sounds.push(s);
+        for (const ev of res.raisedEvents) this.recordShopEvent(ev);
+        if (res.answerBack.kind === "vince_take_item") {
+          const takenUid = res.answerBack.itemUid;
+          const loose = this.buying.looseItems.find((l) => l.uid === takenUid);
+          if (loose) loose.confiscatedByVince = true;
+        }
+      }
+    }
+    return resolutions;
+  }
+}
+
+export const createShopEngine = (options: ShopEngineOptions = {}): ShopEngine =>
+  new ShopEngine(options);

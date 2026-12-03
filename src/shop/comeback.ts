@@ -1,0 +1,294 @@
+// Always-come-back rule, pot/hand protection, and transient man/room state recovery
+// (kit/13-SHOP.md, sections 2, 5, and 7).
+import { config, type ShowcaseConfig } from "../core/config";
+import type { ManName } from "../game/events";
+import {
+  isAlwaysComeBack,
+  MEN_NAMES,
+  normalizeComeBackKind,
+  secondsToTicks,
+  type AlwaysComeBackKind,
+} from "./catalog";
+
+export interface DisplacedProtectedItem {
+  readonly id: string;
+  readonly kind: AlwaysComeBackKind;
+  readonly displacedAtTick: number;
+  readonly returnByTick: number;
+  /** Whether a man can reach where it landed to hand/toss it back. */
+  readonly manCanReach: boolean;
+  /** The man who will return it when reachable. */
+  readonly nearestMan: ManName;
+  /** Whether its home place is currently in the player's view (relevant when no man can reach). */
+  homeInView: boolean;
+  returned: boolean;
+  returnedAtTick: number | null;
+  returnedBy: ManName | "out_of_view" | null;
+}
+
+export interface ManPhysicalState {
+  frostedUntilTick: number | null;
+  sootyUntilTick: number | null;
+  wetUntilTick: number | null;
+  /** True only while frosted, sooty, or wet is active; never injured. */
+  readonly injured: false;
+}
+
+export interface HairState {
+  /** Sal starts bald; tonic grows a full head of luxurious hair for the rest of the night. */
+  salBald: boolean;
+  /** Grey at the sides of Sal's head (before tonic). */
+  salSidesCut: boolean;
+  /** Strip cut from Sal's new tonic hair. */
+  salNewHairCut: boolean;
+  /** True once tonic has grown Sal's hair and before Sal's first shuffle after it. */
+  salShufflePending: boolean;
+  /** Donnie's mullet hair. */
+  donnieMulletCut: boolean;
+  /** Donnie's mustache (feeds talk condition donnie_mustache=whole). */
+  donnieMustacheWhole: boolean;
+  /** Vince's slicked hair. */
+  vinceHairCut: boolean;
+}
+
+export interface CameraPrint {
+  readonly id: string;
+  readonly tick: number;
+  readonly subject: ManName | null;
+  readonly developedAtTick: number;
+}
+
+export interface RoomTransientState {
+  flareLitUntilTick: number | null;
+  lighterLit: boolean;
+  cigarLit: boolean;
+  sootFireActive: boolean;
+  boomboxPlaying: boolean;
+  radioDucked: boolean;
+  prints: CameraPrint[];
+  nextPrintSeq: number;
+  lastCameraFlashTick: number | null;
+  /** Set when loud shop items bang (firecrackers, bottle rocket). */
+  startledAtTick: number | null;
+  /** Tidied between hands, out of view (kit/13-SHOP.md, section 7). */
+  betweenHandsMess: {
+    brokenGlass: boolean;
+    spilledDrink: boolean;
+    scorch: boolean;
+    knockedOver: boolean;
+  };
+}
+
+export interface RecoveryState {
+  displaced: DisplacedProtectedItem[];
+  returnedLog: DisplacedProtectedItem[];
+  men: Record<ManName, ManPhysicalState>;
+  hair: HairState;
+  room: RoomTransientState;
+}
+
+export const CAMERA_RECHARGE_SECONDS = 2.0;
+export const PRINT_DEVELOP_SECONDS = 3.0;
+
+const freshManPhysical = (): ManPhysicalState => ({
+  frostedUntilTick: null,
+  sootyUntilTick: null,
+  wetUntilTick: null,
+  injured: false,
+});
+
+export const createRecoveryState = (): RecoveryState => ({
+  displaced: [],
+  returnedLog: [],
+  men: {
+    Sal: freshManPhysical(),
+    Vince: freshManPhysical(),
+    Donnie: freshManPhysical(),
+  },
+  hair: {
+    salBald: true,
+    salSidesCut: false,
+    salNewHairCut: false,
+    salShufflePending: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+  },
+  room: {
+    flareLitUntilTick: null,
+    lighterLit: false,
+    cigarLit: true,
+    sootFireActive: false,
+    boomboxPlaying: false,
+    radioDucked: false,
+    prints: [],
+    nextPrintSeq: 1,
+    lastCameraFlashTick: null,
+    startledAtTick: null,
+    betweenHandsMess: {
+      brokenGlass: false,
+      spilledDrink: false,
+      scorch: false,
+      knockedOver: false,
+    },
+  },
+});
+
+/**
+ * Registers a displaced object. Only objects in `shop.alwaysComeBack` are scheduled to return
+ * automatically within `shop.returnSeconds`. Bought items leaving reach are NOT auto-returned.
+ */
+export const registerDisplacedObject = (
+  state: RecoveryState,
+  id: string,
+  kind: string,
+  tick: number,
+  options: { manCanReach?: boolean; nearestMan?: ManName; homeInView?: boolean } = {},
+  c: ShowcaseConfig = config,
+): DisplacedProtectedItem | null => {
+  if (!isAlwaysComeBack(kind, c)) return null;
+  const normalized = normalizeComeBackKind(kind)!;
+  const existing = state.displaced.find((d) => d.id === id && !d.returned);
+  if (existing) return existing;
+
+  const entry: DisplacedProtectedItem = {
+    id,
+    kind: normalized,
+    displacedAtTick: tick,
+    returnByTick: tick + secondsToTicks(c.shop.returnSeconds, c),
+    manCanReach: options.manCanReach ?? true,
+    nearestMan: options.nearestMan ?? "Sal",
+    homeInView: options.homeInView ?? true,
+    returned: false,
+    returnedAtTick: null,
+    returnedBy: null,
+  };
+  state.displaced.push(entry);
+  return entry;
+};
+
+/** Marks whether an unreachable displaced item's home spot is currently in the player's view. */
+export const setHomeInView = (state: RecoveryState, id: string, inView: boolean): void => {
+  const entry = state.displaced.find((d) => d.id === id && !d.returned);
+  if (entry) entry.homeInView = inView;
+};
+
+export const applyFrost = (
+  state: RecoveryState,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig = config,
+): void => {
+  state.men[man].frostedUntilTick = tick + secondsToTicks(c.shop.frostThawSeconds, c);
+};
+
+export const applySoot = (
+  state: RecoveryState,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig = config,
+): void => {
+  state.men[man].sootyUntilTick = tick + secondsToTicks(c.shop.sootFadeSeconds, c);
+};
+
+export const applyWet = (
+  state: RecoveryState,
+  man: ManName,
+  tick: number,
+  c: ShowcaseConfig = config,
+): void => {
+  state.men[man].wetUntilTick = tick + secondsToTicks(c.shop.dryOffSeconds, c);
+};
+
+export const isManFrosted = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
+  state.men[man].frostedUntilTick !== null && tick < state.men[man].frostedUntilTick;
+
+export const isManSooty = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
+  state.men[man].sootyUntilTick !== null && tick < state.men[man].sootyUntilTick;
+
+export const isManWet = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
+  state.men[man].wetUntilTick !== null && tick < state.men[man].wetUntilTick;
+
+export const isFlareLit = (state: Readonly<RecoveryState>, tick: number): boolean =>
+  state.room.flareLitUntilTick !== null && tick < state.room.flareLitUntilTick;
+
+/** Steps all timers: always-come-back returns, frost thaw, soot fade, wet dry-off, flare burnout. */
+export const stepRecovery = (state: RecoveryState, tick: number): DisplacedProtectedItem[] => {
+  const returnedNow: DisplacedProtectedItem[] = [];
+
+  for (const item of state.displaced) {
+    if (item.returned) continue;
+    if (item.manCanReach && tick >= item.returnByTick) {
+      item.returned = true;
+      item.returnedAtTick = tick;
+      item.returnedBy = item.nearestMan;
+      state.returnedLog.push(item);
+      returnedNow.push(item);
+    } else if (!item.manCanReach && !item.homeInView) {
+      // Where no man can reach it, it is back in its place the next time that place is out of view.
+      item.returned = true;
+      item.returnedAtTick = tick;
+      item.returnedBy = "out_of_view";
+      state.returnedLog.push(item);
+      returnedNow.push(item);
+    }
+  }
+  state.displaced = state.displaced.filter((d) => !d.returned);
+
+  for (const man of MEN_NAMES) {
+    const m = state.men[man];
+    if (m.frostedUntilTick !== null && tick >= m.frostedUntilTick) m.frostedUntilTick = null;
+    if (m.sootyUntilTick !== null && tick >= m.sootyUntilTick) m.sootyUntilTick = null;
+    if (m.wetUntilTick !== null && tick >= m.wetUntilTick) m.wetUntilTick = null;
+  }
+
+  if (state.room.flareLitUntilTick !== null && tick >= state.room.flareLitUntilTick) {
+    state.room.flareLitUntilTick = null;
+  }
+
+  return returnedNow;
+};
+
+/** Tidies broken glass, spilled drink, scorch, and knocked-over props between hands (kit/13-SHOP.md, §7). */
+export const tidyBetweenHands = (state: RecoveryState): void => {
+  state.room.betweenHandsMess.brokenGlass = false;
+  state.room.betweenHandsMess.spilledDrink = false;
+  state.room.betweenHandsMess.scorch = false;
+  state.room.betweenHandsMess.knockedOver = false;
+};
+
+/** Resets hair and transient states for a new night (Sal is bald again; cut hair is whole again). */
+export const resetRecoveryForNewNight = (state: RecoveryState): void => {
+  state.displaced = [];
+  state.returnedLog = [];
+  for (const man of MEN_NAMES) {
+    state.men[man] = freshManPhysical();
+  }
+  state.hair = {
+    salBald: true,
+    salSidesCut: false,
+    salNewHairCut: false,
+    salShufflePending: false,
+    donnieMulletCut: false,
+    donnieMustacheWhole: true,
+    vinceHairCut: false,
+  };
+  state.room = {
+    flareLitUntilTick: null,
+    lighterLit: false,
+    cigarLit: true,
+    sootFireActive: false,
+    boomboxPlaying: false,
+    radioDucked: false,
+    prints: [],
+    nextPrintSeq: 1,
+    lastCameraFlashTick: null,
+    startledAtTick: null,
+    betweenHandsMess: {
+      brokenGlass: false,
+      spilledDrink: false,
+      scorch: false,
+      knockedOver: false,
+    },
+  };
+};
