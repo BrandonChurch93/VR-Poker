@@ -234,8 +234,8 @@
             -0.115
           ]
         ],
-        "width": 0.004,
-        "depth": 0.005,
+        "width": 0.0055,
+        "depth": 0.002,
         "frontUntilY": 0.0
       },
       {
@@ -365,41 +365,41 @@
         "at": [
           0,
           -0.032,
-          -0.036
+          -0.03
         ],
         "radius": [
-          0.028,
-          0.03,
-          0.028
+          0.024,
+          0.026,
+          0.026
         ],
         "swell": [
-          -0.06,
+          -0.14,
           0,
           0
         ]
       },
       {
         "op": "blob",
-        "why": "nose: a long bulb with a round tip that hangs toward the upper lip (F1: 0.73 of the eye distance wide, its underside 0.61 under the eye line)",
+        "why": "nose: a long bulb with a round tip that hangs toward the upper lip (F1)",
         "at": [
           0,
           -0.044,
           -0.04
         ],
         "radius": [
-          0.0195,
-          0.0185,
-          0.0175
+          0.017,
+          0.019,
+          0.0155
         ],
         "move": [
           0,
-          -0.012,
-          -0.01
+          -0.015,
+          -0.012
         ],
         "swell": [
-          0.36,
-          0.5,
-          0.52
+          0.3,
+          0.54,
+          0.48
         ]
       },
       {
@@ -407,23 +407,23 @@
         "why": "nose: round wings that flare beside the bulb",
         "mirror": true,
         "at": [
-          0.0145,
-          -0.031,
+          0.014,
+          -0.032,
           -0.046
         ],
         "radius": [
-          0.011,
+          0.0105,
           0.0125,
-          0.0095
+          0.009
         ],
         "move": [
-          0.0046,
-          -0.0036,
-          -0.0015
+          0.0044,
+          -0.0042,
+          -0.0018
         ],
         "swell": [
-          0.24,
-          0.24,
+          0.26,
+          0.28,
           0.24
         ]
       },
@@ -474,7 +474,7 @@
       },
       {
         "op": "blob",
-        "why": "mouth corners turn down and out: a long downturned mouth",
+        "why": "mouth corners: gentle width and slight turn without dragging the rest mouth into a deep crease",
         "mirror": true,
         "at": [
           0.027,
@@ -487,9 +487,9 @@
           0.013
         ],
         "move": [
-          0.004,
-          0.001,
-          -0.007
+          0.0036,
+          -0.0005,
+          -0.0018
         ]
       },
       {
@@ -497,23 +497,23 @@
         "why": "full lower lip that pushes out",
         "at": [
           0,
-          -0.031,
-          -0.079
+          -0.033,
+          -0.077
         ],
         "radius": [
-          0.024,
-          0.012,
+          0.026,
+          0.014,
           0.009
         ],
         "move": [
           0,
-          -0.01,
-          -0.003
+          -0.0185,
+          0.0008
         ],
         "swell": [
           0,
-          0.35,
-          0.7
+          0.65,
+          1.02
         ]
       },
       {
@@ -523,23 +523,23 @@
         "line": [
           [
             0.019,
-            -0.032
+            -0.034
           ],
           [
             0.03,
-            -0.052
-          ],
-          [
-            0.037,
-            -0.076
+            -0.053
           ],
           [
             0.035,
-            -0.098
+            -0.072
+          ],
+          [
+            0.034,
+            -0.084
           ]
         ],
-        "width": 0.0045,
-        "depth": 0.0062,
+        "width": 0.0055,
+        "depth": 0.0028,
         "frontUntilY": 0.0
       },
       {
@@ -602,28 +602,28 @@
         "why": "the edge under the lower lip: the lip stands out from the chin",
         "line": [
           [
-            -0.025,
-            -0.081
+            -0.023,
+            -0.0815
           ],
           [
-            -0.013,
-            -0.086
+            -0.012,
+            -0.0845
           ],
           [
             0,
-            -0.088
+            -0.0858
           ],
           [
-            0.013,
-            -0.086
+            0.012,
+            -0.0845
           ],
           [
-            0.025,
-            -0.081
+            0.023,
+            -0.0815
           ]
         ],
-        "width": 0.0045,
-        "depth": 0.003,
+        "width": 0.004,
+        "depth": 0.0046,
         "frontUntilY": 0.0
       },
       {
@@ -641,13 +641,13 @@
         ],
         "move": [
           0,
-          -0.003,
+          -0.0035,
           0
         ],
         "swell": [
           0,
-          0.2,
-          0.35
+          0.22,
+          0.36
         ]
       },
       {
@@ -801,38 +801,39 @@
         "mirror": true,
         "line": [
           [
-            0.0195,
-            0.023
+            0.0155,
+            0.0225
           ],
           [
-            0.031,
-            0.0228
+            0.03,
+            0.0275
           ],
           [
-            0.046,
-            0.021
+            0.045,
+            0.028
           ],
           [
-            0.06,
-            0.0135
+            0.059,
+            0.0205
           ],
           [
             0.07,
-            0.004
+            0.0105
           ]
         ],
-        "halfWidth": 0.0068,
+        "halfWidth": 0.0062,
         "frontUntilY": 0.012,
-        "heightM": 0.0048,
-        "clay": "hair",
-        "edgeShare": 0.8,
+        "heightM": 0.0052,
+        "clay": "brow",
+        "edgeShare": 0.72,
         "strokes": {
-          "angleDeg": 48,
-          "lengthM": 0.0055,
-          "depthShare": 0.55,
+          "plane": "front",
+          "angleDeg": 36,
+          "lengthM": 0.0038,
+          "depthShare": 0.56,
           "lightShare": 0.0,
-          "bendM": 0.002,
-          "bendLengthM": 0.035
+          "bendM": 0.0015,
+          "bendLengthM": 0.03
         }
       },
       {
@@ -840,72 +841,72 @@
         "kind": "patch",
         "outline": [
           [
-            0.058,
-            -0.022
+            0.052,
+            -0.026
           ],
           [
-            0.047,
-            -0.006
+            0.041,
+            -0.008
           ],
           [
-            0.038,
-            0.01
+            0.032,
+            0.012
           ],
           [
-            0.034,
-            0.024
+            0.028,
+            0.028
           ],
           [
-            0.04,
-            0.038
+            0.035,
+            0.044
           ],
           [
-            0.054,
-            0.047
+            0.05,
+            0.054
           ],
           [
-            0.085,
-            0.056
+            0.082,
+            0.062
           ],
           [
             0.115,
-            0.066
-          ],
-          [
-            0.145,
             0.07
           ],
           [
+            0.145,
+            0.074
+          ],
+          [
             0.175,
+            0.07
+          ],
+          [
+            0.2,
             0.066
           ],
           [
             0.2,
-            0.064
-          ],
-          [
-            0.2,
-            -0.075
+            -0.078
           ],
           [
             0.15,
-            -0.068
+            -0.07
           ],
           [
             0.11,
-            -0.058
+            -0.06
           ],
           [
-            0.092,
-            -0.05
+            0.088,
+            -0.052
           ],
           [
-            0.086,
-            -0.03
+            0.08,
+            -0.032
           ],
           [
-            0.075,
-            -0.022
+            0.07,
+            -0.024
           ]
         ],
         "fadeM": 0.008,
@@ -941,15 +942,15 @@
             }
           }
         ],
-        "heightM": 0.0125,
+        "heightM": 0.0155,
         "clay": "hair",
         "strokes": {
-          "angleDeg": 22,
-          "lengthM": 0.011,
-          "depthShare": 0.5,
+          "angleDeg": 18,
+          "lengthM": 0.0085,
+          "depthShare": 0.38,
           "lightShare": 0.0,
-          "bendM": 0.004,
-          "bendLengthM": 0.06
+          "bendM": 0.0035,
+          "bendLengthM": 0.055
         }
       },
       {
@@ -957,44 +958,94 @@
         "kind": "spot",
         "at": [
           0,
-          -0.03,
+          -0.032,
           -0.0775
         ],
         "radius": [
-          0.027,
-          0.016,
-          0.0085
+          0.024,
+          0.015,
+          0.0075
         ],
         "heightM": 0.0,
         "clay": "tint",
         "rgb": [
-          0.5,
-          0.21,
-          0.19
+          0.42,
+          0.165,
+          0.145
         ],
-        "share": 0.75
+        "share": 0.7
       },
       {
         "name": "upper lip",
         "kind": "spot",
         "at": [
           0,
-          -0.031,
-          -0.0645
+          -0.033,
+          -0.065
         ],
         "radius": [
-          0.027,
-          0.016,
-          0.0055
+          0.023,
+          0.015,
+          0.005
         ],
         "heightM": 0.0,
         "clay": "tint",
         "rgb": [
-          0.5,
-          0.21,
-          0.19
+          0.42,
+          0.165,
+          0.145
         ],
-        "share": 0.6
+        "share": 0.55
+      },
+      {
+        "name": "lip line",
+        "kind": "line",
+        "line": [
+          [
+            -0.024,
+            -0.0708
+          ],
+          [
+            -0.012,
+            -0.0695
+          ],
+          [
+            0.0,
+            -0.0692
+          ],
+          [
+            0.012,
+            -0.0695
+          ],
+          [
+            0.024,
+            -0.0708
+          ]
+        ],
+        "halfWidth": 0.0026,
+        "frontUntilY": -0.012,
+        "heightM": 0.0,
+        "clay": "shade",
+        "shade": 0.42,
+        "edgeShare": 0.5
+      },
+      {
+        "name": "nostrils",
+        "kind": "spot",
+        "mirror": true,
+        "at": [
+          0.009,
+          -0.0345,
+          -0.051
+        ],
+        "radius": [
+          0.0046,
+          0.0058,
+          0.0034
+        ],
+        "heightM": 0.0,
+        "clay": "shade",
+        "shade": 0.72
       }
     ],
     "thumbMarks": {
@@ -2056,11 +2107,11 @@
   },
   "tongue": {
     "note": "for a template without a tongue of its own (the same rule as the mouth bag): size and place of the builder's tongue, from the lower front teeth",
-    "halfWidthM": 0.015,
+    "halfWidthM": 0.019,
     "lengthM": 0.042,
-    "thickM": 0.007,
-    "behindTeethM": 0.009,
-    "belowEdgeM": 0.013
+    "thickM": 0.016,
+    "behindTeethM": 0.002,
+    "belowEdgeM": -0.006
   },
   "pupilHalfAngleDeg": 9,
   "eyeRoughness": 0.03,

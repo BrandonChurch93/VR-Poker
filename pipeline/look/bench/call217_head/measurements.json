@@ -1,0 +1,206 @@
+{
+  "glb": {
+    "film": {
+      "sha256": "ad97a8a7b8be1d97ed5160c4becfda41dfcf2752c33af3a7c370829ba9ee0807",
+      "size_mb": 6.92,
+      "verts": 19485,
+      "tris": 36610,
+      "draws": 10,
+      "head_shapes": 68
+    },
+    "rough": {
+      "sha256": "276d0815a0a794096f12645d0c8edbfa5bd23688357e51bb09dd828a7d25d5ed",
+      "size_mb": 2.4,
+      "verts": 9612,
+      "tris": 17625,
+      "draws": 10,
+      "head_shapes": 53
+    }
+  },
+  "colors": {
+    "film": {
+      "skin_forehead": {
+        "rgb": [
+          224,
+          167,
+          150
+        ],
+        "hex": "#e0a796",
+        "L_star": 73.34,
+        "px": 4320
+      },
+      "hair_temple": {
+        "rgb": [
+          100,
+          85,
+          76
+        ],
+        "hex": "#64554c",
+        "L_star": 37.35,
+        "px": 1526
+      },
+      "brow": {
+        "rgb": [
+          108,
+          87,
+          72
+        ],
+        "hex": "#6c5748",
+        "L_star": 38.68,
+        "px": 1419
+      },
+      "sclera_player": {
+        "rgb": [
+          216,
+          210,
+          203
+        ],
+        "hex": "#d8d2cb",
+        "L_star": 84.49,
+        "px": 2104
+      },
+      "iris_player": {
+        "rgb": [
+          105,
+          83,
+          70
+        ],
+        "hex": "#695346",
+        "L_star": 37.17,
+        "px": 30157
+      },
+      "tongue_open_laugh": {
+        "rgb": [
+          137,
+          93,
+          83
+        ],
+        "hex": "#895d53",
+        "L_star": 43.9,
+        "px": 21405
+      },
+      "mouth_interior_cavity": {
+        "rgb": [
+          9,
+          5,
+          5
+        ],
+        "hex": "#090505",
+        "L_star": 1.6,
+        "px": 4942
+      },
+      "cigar_ember_lit": {
+        "rgb": [
+          255,
+          64,
+          33
+        ],
+        "hex": "#ff4021",
+        "L_star": 57.11,
+        "px": 26196
+      },
+      "cigar_ember_lamp_out": {
+        "rgb": [
+          246,
+          52,
+          14
+        ],
+        "hex": "#f6340e",
+        "L_star": 54.11,
+        "px": 18369
+      },
+      "cigar_ash": {
+        "rgb": [
+          78,
+          76,
+          75
+        ],
+        "hex": "#4e4c4b",
+        "L_star": 32.47,
+        "px": 25908
+      }
+    },
+    "rough": {
+      "skin_forehead": {
+        "rgb": [
+          224,
+          167,
+          150
+        ],
+        "hex": "#e0a796",
+        "L_star": 73.34,
+        "px": 4320
+      },
+      "hair_temple": {
+        "rgb": [
+          101,
+          85,
+          77
+        ],
+        "hex": "#65554d",
+        "L_star": 37.48,
+        "px": 1548
+      },
+      "brow": {
+        "rgb": [
+          109,
+          87,
+          72
+        ],
+        "hex": "#6d5748",
+        "L_star": 38.79,
+        "px": 1438
+      },
+      "sclera_player": {
+        "rgb": [
+          217,
+          212,
+          204
+        ],
+        "hex": "#d9d4cc",
+        "L_star": 85.1,
+        "px": 2086
+      },
+      "iris_player": {
+        "rgb": [
+          106,
+          83,
+          71
+        ],
+        "hex": "#6a5347",
+        "L_star": 37.31,
+        "px": 29792
+      }
+    }
+  },
+  "catchlight": {
+    "film": {
+      "viewer_left_eye_Sal_R": {
+        "pupil_dark_px": 2221,
+        "catchlight_px": 49,
+        "median_lum": 187.6,
+        "max_lum": 255.0
+      },
+      "viewer_right_eye_Sal_L": {
+        "pupil_dark_px": 2588,
+        "catchlight_px": 52,
+        "median_lum": 163.5,
+        "max_lum": 255.0
+      }
+    },
+    "rough": {
+      "viewer_left_eye_Sal_R": {
+        "pupil_dark_px": 2211,
+        "catchlight_px": 49,
+        "median_lum": 185.9,
+        "max_lum": 255.0
+      },
+      "viewer_right_eye_Sal_L": {
+        "pupil_dark_px": 2592,
+        "catchlight_px": 52,
+        "median_lum": 163.5,
+        "max_lum": 255.0
+      }
+    }
+  }
+}
