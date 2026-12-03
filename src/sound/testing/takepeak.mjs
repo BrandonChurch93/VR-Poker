@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard] [--guard curve|limiter]
+// npm run sound:takepeak -- [--take FILE.take.json] [--base DIR] [--no-room] [--no-guard] [--guard curve|limiter] [--stand-up]
 // The peak of the live mix over a take, as the live player's own graph sums it: the take's sound
 // rows go through the real player (src/sound/player.ts) on the browser's own graph, rendered offline
 // in the build's headless browser (src/sound/testing/offline.ts), and the true peak of the samples is
@@ -18,7 +18,7 @@
 // HOW THE TAKE'S LINES WERE TIMED (M100): this tool makes no take, it reads one. Its first line and its
 // record say how that take's lines were timed (taketimed.mjs): a take of npm run take is the page's, the
 // list read; a take of sound:nightguard says it itself.
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { build } from "vite";
@@ -41,13 +41,18 @@ const room = !process.argv.includes("--no-room");
 // Neither: the guard as the page has it (the limiter, then the fixed curve).
 const guardFlag = flag("guard", null);
 const guard = process.argv.includes("--no-guard") ? false : guardFlag === "curve" || guardFlag === "limiter" ? guardFlag : true;
+// --stand-up: end the render as the page ends a night (player.standUp() on endedAt ?? ticks), instead of leaving the sound standing through the tail.
+const standUp = process.argv.includes("--stand-up");
 if (!existsSync(takeFile)) {
   console.error(`No take at ${takeFile}. Make it first: npm run take -- --preset hand.whole`);
   process.exit(2);
 }
-// The first line: how the take's lines were timed (the manager's call M100). This tool makes no take; it reads one.
+const takeMeta = JSON.parse(readFileSync(takeFile, "utf8"));
+const standUpAtTick = standUp ? (takeMeta.endedAt ?? takeMeta.ticks) : undefined;
+const endingSaid = standUp ? `ending: standUp on tick ${standUpAtTick} (as the page ends it)` : "ending: no standUp (sound left standing through the tail)";
+// The first line: how the take's lines were timed (the manager's call M100) and which ending is rendered.
 const timed = takeTimed(takeFile);
-console.log(timed.said);
+console.log(`${timed.said} (${endingSaid})`);
 const started = Date.now();
 const dir = mkdtempSync(join(tmpdir(), "sound-takepeak-"));
 let code = 0;
@@ -61,7 +66,8 @@ try {
     // The browser's table of head shapes first, or a placed render can hang for good (the finding in offline.ts).
     const proved = await Promise.race([page.evaluate(() => soundOffline.loadPlaces(2000)), new Promise((done) => setTimeout(() => done(null), 30000))]);
     if (proved === null) throw new Error("The browser did not end one placed render in 30 s. Run it again: the fault is the browser's first load of its table of head shapes.");
-    const a = await page.evaluate(([t, m, r, g]) => soundOffline.renderTake(t, m, { room: r, guard: g }), [basename(takeFile), "audio/manifest.json", room, guard]);
+    const standOpt = standUpAtTick !== undefined ? { standUpAtTick } : {};
+    const a = await page.evaluate(([t, m, r, g, so]) => soundOffline.renderTake(t, m, { room: r, guard: g, ...so }), [basename(takeFile), "audio/manifest.json", room, guard, standOpt]);
     const channels = [];
     for (let ch = 0; ch < 2; ch++) {
       const x = new Float32Array(a.frames);
@@ -90,7 +96,7 @@ try {
     const verdict = takepeakVerdict({ guard, truePeakDb: peak, topSampleDb, takeMaxDb: mix.truePeakMaxDb, pageTruePeakMaxDb: tuning.pageTruePeakMaxDb, hairDb: tuning.pageSampleHairDb });
     const answer = {
       what: "the live player's own graph over a take, rendered offline in the headless browser",
-      take: takeFile, linesTimed: timed.linesTimed, linesTimedReadFromTheTake: timed.fromTheTake, list: join(base, "public/audio/manifest.json"), room, guard,
+      take: takeFile, linesTimed: timed.linesTimed, linesTimedReadFromTheTake: timed.fromTheTake, ending: endingSaid, standUpAtTick: standUpAtTick ?? null, list: join(base, "public/audio/manifest.json"), room, guard,
       ...a,
       truePeakDb: Number(peak.toFixed(2)), truePeakDbFine: Number(peak.toFixed(4)), lufsFine: loud.lufs === null ? null : Number(loud.lufs.toFixed(4)), truePeakMaxDb: mix.truePeakMaxDb, over: peak > mix.truePeakMaxDb, underBy: Number((mix.truePeakMaxDb - peak).toFixed(2)),
       pageTruePeakMaxDb: tuning.pageTruePeakMaxDb, pageSampleHairDb: tuning.pageSampleHairDb, topSampleDb, samplesOver, verdict,
@@ -98,7 +104,7 @@ try {
       note: "MEASURED. Every file loaded before the render; the master open from the first sample; rows whose id the list does not hold are silent (notOnList). Nobody in the build can hear.",
     };
     mkdirSync(join(root, "out/work/sound"), { recursive: true });
-    const out = join(root, "out/work/sound", `takepeak.${a.preset}.s${a.seed}${guard === true ? "" : guard === false ? ".noguard" : `.${guard}`}.json`);
+    const out = join(root, "out/work/sound", `takepeak.${a.preset}.s${a.seed}${standUp ? ".standup" : ""}${guard === true ? "" : guard === false ? ".noguard" : `.${guard}`}.json`);
     writeFileSync(out, JSON.stringify(answer, null, 1) + "\n");
     console.log(`Take ${a.preset}, seed ${a.seed}, ${a.ticks} ticks, ${a.rows} sound rows, ${a.files} files loaded, ${a.notOnList.length} ids not on the list, ${a.notFetched.length} files not fetched.`);
     console.log(`The player: ${a.stats.started} started, ${a.stats.late} too late to start, ${a.stats.unknown} rows of ids not on the list, ${a.stats.notLoaded} skipped, ${a.stats.noLevel} played with no listed level.`);
