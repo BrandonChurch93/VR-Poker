@@ -67,11 +67,30 @@ def sculpt_outline_and_features(W, P0, part, polys, eyes):
     Ws[:, 0] += sx * (0.0055 * _smooth(0.045, 0.082, ax)) * m_cheek
     Ws[:, 1] -= 0.0025 * _smooth(0.045, 0.078, ax) * m_cheek
 
-    # 3) Lower mouth & lower-face zone slightly (~5.5 mm) so mouth sits at F1's 0.94 IPD (clear of nose)
-    #    and lower chin/double chin drops to F1's 2.10 IPD!
-    #    Taper ABOVE the philtrum (-0.048..-0.018) so the philtrum-to-upper-lip band is never vertically compressed.
+    # 3) Lower mouth & lower-face zone so mouth sits at F1's row 463 (176.5 px = 0.938 IPD below pupils),
+    #    opening the upper lip to ~57 px while keeping nose base at row 404 and chin bottom locked at 2.10 IPD!
+    #    Pass 1 had 5.5 mm drop -> row 440; add ~9.5 mm localized mouth-band drop (total ~15 mm at lips),
+    #    tapering cleanly to 0 above z=-0.048 (nose untouched) and below z=-0.145 (chin bottom locked).
     m_mouth_drop = (1.0 - _smooth(-0.048, -0.018, z)) * (1.0 - _smooth(0.020, 0.065, y))
     Ws[:, 2] -= 0.0055 * m_mouth_drop
+    m_lip_band = (
+        (1.0 - _smooth(-0.056, -0.042, z))
+        * _smooth(-0.148, -0.108, z)
+        * (1.0 - _smooth(0.012, 0.052, y))
+        * (1.0 - _smooth(0.046, 0.072, ax))
+    )
+    Ws[:, 2] -= 0.0095 * m_lip_band
+
+    # Shift internal mouth parts (teeth, gums, tongue) down by 9.5 mm so they stay aligned with the lowered lips;
+    # keep mouth_interior's upper roof anchored above the upper-lip inner rim so jawOpen+mouthUpperUp never opens a gap into the skull!
+    mouth_parts = np.isin(part, ("teeth_upper", "teeth_lower", "gums", "tongue"))
+    if mouth_parts.any():
+        W[mouth_parts, 2] -= 0.0095
+    mi_mask = part == "mouth_interior"
+    if mi_mask.any():
+        mi_z = W[mi_mask, 2]
+        # Only lower the floor/lower half of mouth_interior; keep upper roof high so it always seals behind upper lip
+        W[mi_mask, 2] -= 0.0095 * (1.0 - _smooth(-0.068, -0.054, mi_z))
 
     # 4) Round the square flat jaw into F1's rounded jowls + smooth double chin:
     x, y, z = Ws[:, 0], Ws[:, 1], Ws[:, 2]
@@ -102,55 +121,57 @@ def sculpt_outline_and_features(W, P0, part, polys, eyes):
     Ws[:, 0] = sx * (ax * (1.0 - m_old_ear) + target_ax * m_old_ear)
 
     # ------------------------------------------------------------------
-    # PRIORITY 2: TRUE BULBOUS ROUND NOSE (NO PINOCCHIO BEAK IN PROFILE!)
+    # PRIORITY 2: TRUE BULBOUS ROUND HANGING NOSE (M143 pt 2(a) & 3(d))
     # ------------------------------------------------------------------
+    # Keep lower edge of tip on row 404; make bulb round and hanging so NO hard dark underside band
+    # shows from the front; keep visible wings squarely around F1's 135 px (within +/-7 px).
     x, y, z = Ws[:, 0], Ws[:, 1], Ws[:, 2]
     ax = np.abs(x)
-    # 1) Pull any pointed nasal tip slightly BACK in +Y while rounding it broadly in X and -Z
-    z_above_lip = _smooth(-0.058, -0.040, z)
+    z_above_lip = _smooth(-0.064, -0.046, z)
+    # 1) Pull any pointed nasal tip slightly back in +Y while rounding it into a hanging spherical bulb
     tip_tuck = _lobe3(ax, y, z, 0.0, -0.072, -0.036, 0.012, 0.014, 0.012) * z_above_lip
-    Ws[:, 1] += 0.0055 * tip_tuck
-    # 2) Round hanging spherical bulb: swells radially in X and gently in -Z, NOT sharp overhang
-    bulb = _lobe3(ax, y, z, 0.0, -0.058, -0.038, 0.0165, 0.018, 0.0145) * z_above_lip
-    Ws[:, 2] -= 0.0038 * bulb
-    Ws[:, 0] += sx * (0.0032 * _smooth(0.003, 0.014, ax) * bulb)
-    # Central spherical nasal ball framing the tip (F1's round potato tip)
-    bulb_ball = _lobe3(ax, y, z, 0.0, -0.060, -0.036, 0.0125, 0.014, 0.011) * z_above_lip
-    Ws[:, 1] -= 0.0014 * bulb_ball
-    Ws[:, 2] -= 0.0016 * bulb_ball
-    # 3) Rounded fleshy alar wings (both sides) framing the bulb (target nose_width_wings ~ 0.72 IPD)
-    wing = _lobe3(ax, y, z, 0.0185, -0.048, -0.039, 0.0095, 0.0125, 0.0090) * z_above_lip
-    Ws[:, 0] += sx * (0.0030 * wing)
-    Ws[:, 1] -= 0.0030 * wing
-    Ws[:, 2] -= 0.0014 * wing
+    Ws[:, 1] += 0.0045 * tip_tuck
+    # 2) Round hanging spherical bulb: front-lower tip rolls cleanly to row 404 (116.5 px below pupil)
+    bulb = _lobe3(ax, y, z, 0.0, -0.060, -0.037, 0.0155, 0.017, 0.0140) * z_above_lip
+    Ws[:, 2] += 0.0034 * bulb
+    Ws[:, 0] += sx * (0.0022 * _smooth(0.003, 0.013, ax) * bulb)
+    # Front-central spherical nasal ball hanging cleanly over the columella/nostril underside
+    bulb_ball = _lobe3(ax, y, z, 0.0, -0.063, -0.036, 0.0120, 0.013, 0.0105) * z_above_lip
+    Ws[:, 1] -= 0.0032 * bulb_ball
+    Ws[:, 2] += 0.0016 * bulb_ball
+    # Gently lift the flat underside/nostril-roof behind the hanging bulb (monotonic, zero self-intersection)
+    under_tuck = _lobe3(ax, y, z, 0.0, -0.049, -0.050, 0.025, 0.015, 0.0140) * _smooth(-0.066, -0.052, z)
+    Ws[:, 2] += 0.0018 * under_tuck
+    Ws[:, 1] += 0.0012 * under_tuck
+    # 3) Rounded fleshy alar wings (framed squarely around F1's 135 px +/- 7 px)
+    wing = _lobe3(ax, y, z, 0.0185, -0.048, -0.039, 0.0090, 0.0120, 0.0085) * z_above_lip
+    Ws[:, 0] += sx * (0.0016 * wing)
+    Ws[:, 1] -= 0.0028 * wing
+    Ws[:, 2] -= 0.0006 * wing
 
-    # Subtle alar groove tucking the outer edge of each fleshy wing into the cheek
-    alar_groove = _lobe3(ax, y, z, 0.0275, -0.045, -0.039, 0.0045, 0.009, 0.009)
-    Ws[:, 1] += 0.0022 * alar_groove
+    # Alar groove tucking the outer edge of each wing cleanly into the cheek (~135 px visible wings)
+    alar_groove = _lobe3(ax, y, z, 0.0285, -0.045, -0.039, 0.0048, 0.009, 0.009)
+    Ws[:, 1] += 0.0024 * alar_groove
 
     # ------------------------------------------------------------------
-    # PRIORITY 3: HEAVY HOODED UPPER LID + FOLD ABOVE + FLESHY UNDER-EYE BAGS
+    # PRIORITY 3: EYE OPENINGS TO F1'S 81 x 29.5 px + UPPER HOOD & BAGS
     # ------------------------------------------------------------------
     x, y, z = Ws[:, 0], Ws[:, 1], Ws[:, 2]
     ax = np.abs(x)
-    # 1) Heavy drooping upper eyelid hood & lower upper-lid margin slightly over top of iris
-    lid_hood = _lobe3(ax, y, z, 0.040, -0.024, 0.0115, 0.0185, 0.016, 0.0055)
-    Ws[:, 1] -= 0.0042 * lid_hood
-    Ws[:, 2] -= 0.0026 * lid_hood
-    # Recessed crease fold directly above upper lid margin
-    lid_crease = _lobe3(ax, y, z, 0.040, -0.024, 0.0076, 0.0165, 0.014, 0.0022)
-    Ws[:, 1] += 0.0030 * lid_crease
-    # Lower the upper eyelid rim slightly so eyes have F1's relaxed heavy-lidded hood
-    lid_rim_top = _lobe3(ax, y, z, 0.040, -0.026, 0.0045, 0.0145, 0.012, 0.0038)
-    Ws[:, 2] -= 0.0020 * lid_rim_top
+    # 1) Upper lid hood placed cleanly ABOVE the enlarged 29.5 px opening (does not push opening margin shut!)
+    lid_hood = _lobe3(ax, y, z, 0.040, -0.026, 0.0155, 0.0195, 0.016, 0.0055)
+    Ws[:, 1] -= 0.0038 * lid_hood
+    Ws[:, 2] -= 0.0012 * lid_hood
+    # Recessed crease fold above upper lid margin
+    lid_crease = _lobe3(ax, y, z, 0.040, -0.026, 0.0108, 0.0185, 0.014, 0.0022)
+    Ws[:, 1] += 0.0028 * lid_crease
 
-    # 2) Prominent fleshy under-eye bags (curved pillows directly beneath each eye)
-    bag = _lobe3(ax, y, z, 0.040, -0.026, -0.0145, 0.0195, 0.018, 0.0065)
-    Ws[:, 1] -= 0.0050 * bag
-    Ws[:, 2] -= 0.0010 * bag
-    # Distinct crescent groove under each bag (F1's signature heavy eye bags)
-    bag_groove = _lobe3(ax, y, z, 0.040, -0.026, -0.0215, 0.0205, 0.016, 0.0032)
-    Ws[:, 1] += 0.0035 * bag_groove
+    # 2) Under-eye bags positioned cleanly below the enlarged opening
+    bag = _lobe3(ax, y, z, 0.040, -0.026, -0.0165, 0.0205, 0.018, 0.0065)
+    Ws[:, 1] -= 0.0046 * bag
+    Ws[:, 2] -= 0.0008 * bag
+    bag_groove = _lobe3(ax, y, z, 0.040, -0.026, -0.0235, 0.0215, 0.016, 0.0032)
+    Ws[:, 1] += 0.0032 * bag_groove
 
     # ------------------------------------------------------------------
     # PRIORITY 5: CURVED NASOLABIAL FOLDS (NO STRAIGHT FROWN CREASES)
@@ -333,14 +354,14 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     for side_sign in (1.0, -1.0):
         v_off = len(V_all)
         V_side, C_side = [], []
-        # Project each spine (x, z) onto forehead surface Y
+        # Project each spine (x, z) onto front-most forehead surface Y (min Y in local neighborhood)
         spine_y = np.zeros(nu, dtype=np.float64)
         for i in range(nu):
             sx_i = side_sign * spine[i, 0]
-            sz_i = spine[i, 1]
+            sz_i = spine[i, 1] + 0.0025
             d2 = (Wfh[:, 0] - sx_i) ** 2 + (Wfh[:, 2] - sz_i) ** 2
-            k_near = np.argsort(d2)[:6]
-            spine_y[i] = float(Wfh[k_near, 1].mean())
+            k_near = np.argsort(d2)[:12]
+            spine_y[i] = float(Wfh[k_near, 1].min())
         # Smooth spine_y slightly along length
         if nu >= 5:
             spine_y = np.convolve(np.pad(spine_y, 2, mode="edge"), [0.15, 0.2, 0.3, 0.2, 0.15], mode="valid")
@@ -352,8 +373,8 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
             end_taper = math.sin(math.pi * min(1.0, max(0.0, u))) ** 0.38
             end_taper = max(end_taper, 0.08)
             cx = side_sign * spine[i, 0]
-            cy = spine_y[i] - 0.0008  # slightly forward of forehead skin
-            cz = spine[i, 1]
+            cy = spine_y[i] - 0.0030  # proud of brow ridge (never submerged by forehead skin)
+            cz = spine[i, 1] + 0.0025
             hz = spine[i, 2] * end_taper
             hy = spine[i, 3] * end_taper
             for j in range(nv):
@@ -449,14 +470,14 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     ruddy_rgb = np.array((0.50, 0.155, 0.120))
     colour = colour * (1.0 - ruddy[:, None]) + ruddy_rgb[None] * ruddy[:, None]
 
-    # 2) Subtle warm shadowed nostrils ONLY on deep downward-facing underside of nose (no open red slots!)
+    # 2) Subtle shadowed nostrils ONLY deep inside downward-facing nostril pits (no dark underside bar from front!)
     nostril_under = (
-        _lobe3(wx, wy, wz, 0.0115, -0.054, -0.049, 0.0075, 0.010, 0.0065)
-        * np.clip((-N[:, 2] - 0.35) / 0.45, 0.0, 1.0)
+        _lobe3(wx, wy, wz, 0.0110, -0.052, -0.047, 0.0055, 0.0075, 0.0045)
+        * np.clip((-N[:, 2] - 0.62) / 0.32, 0.0, 1.0)
         * skin
     )
-    nostril_rgb = np.array((0.085, 0.038, 0.032))
-    colour = colour * (1.0 - 0.80 * nostril_under[:, None]) + nostril_rgb[None] * (0.80 * nostril_under[:, None])
+    nostril_rgb = np.array((0.12, 0.055, 0.048))
+    colour = colour * (1.0 - 0.65 * nostril_under[:, None]) + nostril_rgb[None] * (0.65 * nostril_under[:, None])
 
     # 3) Clean upper-lid inner-socket crease ONLY (fade out at inner corner |X| < 0.028 to kill M140 blink red mark!)
     lid_occ = np.zeros(len(W))
@@ -477,17 +498,16 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 4) F1 Lip colours: warm pink upper lip, fuller darker pink lower lip, ending cleanly at mouth corners (Point 5(f))
-    #    Front-facing lip mounds only (|X| < 0.038, front y < -0.028)
+    # 4) Lip colours shifted down by -0.0095 m to match the lowered Pass 2 mouth line (row 463)
     m_mouth_x = 1.0 - _smooth(0.026, 0.040, wx)
     m_mouth_y = 1.0 - _smooth(-0.042, -0.026, wy)
-    # Upper lip vermilion (z ~ -0.068..-0.078)
-    m_ulip = _smooth(-0.080, -0.074, wz) * (1.0 - _smooth(-0.070, -0.063, wz)) * m_mouth_x * m_mouth_y * skin
+    # Upper lip vermilion (z ~ -0.0775..-0.0875)
+    m_ulip = _smooth(-0.0895, -0.0835, wz) * (1.0 - _smooth(-0.0795, -0.0725, wz)) * m_mouth_x * m_mouth_y * skin
     ulip_rgb = np.array((0.44, 0.155, 0.148))
     colour = colour * (1.0 - 0.78 * m_ulip[:, None]) + ulip_rgb[None] * (0.78 * m_ulip[:, None])
 
-    # Lower lip vermilion (fuller, slightly darker/richer pink, z ~ -0.077..-0.091)
-    m_llip = _smooth(-0.093, -0.085, wz) * (1.0 - _smooth(-0.078, -0.073, wz)) * m_mouth_x * m_mouth_y * skin
+    # Lower lip vermilion (z ~ -0.0865..-0.1005)
+    m_llip = _smooth(-0.1025, -0.0945, wz) * (1.0 - _smooth(-0.0875, -0.0825, wz)) * m_mouth_x * m_mouth_y * skin
     llip_rgb = np.array((0.34, 0.112, 0.114))
     colour = colour * (1.0 - 0.85 * m_llip[:, None]) + llip_rgb[None] * (0.85 * m_llip[:, None])
 

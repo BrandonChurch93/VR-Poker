@@ -1307,9 +1307,9 @@ def build_objects(H, names, one_material=False, extra=None):
     # the rings are set where the colours change, so the edge of the iris is a true circle
     er = MANCFG.get("eyeRoughness", 0.35)
     em = [
-        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
-        clay("clay_iris", CLAY["iris"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
-        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
+        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.028),
+        clay("clay_iris", CLAY["iris"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.025),
+        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.025),
     ]
     ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
     pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
@@ -1325,24 +1325,25 @@ def build_objects(H, names, one_material=False, extra=None):
                 x0 = e["r"] * math.sin(th) * math.cos(ph)
                 z0 = e["r"] * math.sin(th) * math.sin(ph)
                 if th < ia:
-                    # Call 210 E1: slightly downward-offset corneal dome (-1.4 mm Z) keeps overhead catchlight inside pupil under squinted lids (X, S)
-                    d_dome = math.hypot(x0, z0 + 0.0014)
+                    # Centered corneal dome catches crisp upper-right key highlight on upper-right pupil/iris (M143 pt 3(b))
+                    d_dome = math.hypot(x0, z0)
                     u_dome = min(1.0, d_dome / (r_ia * 1.15))
-                    bulge = 0.0022 * (math.cos(0.5 * math.pi * u_dome) ** 2) * (1.0 - (th / ia) ** 4)
+                    bulge = 0.0020 * (math.cos(0.5 * math.pi * u_dome) ** 2) * (1.0 - (th / ia) ** 4)
                 else:
                     bulge = 0.0
                 V.append((x0, -e["r"] * math.cos(th) - bulge, z0))
                 zn = math.sin(th) * math.sin(ph)
                 xn = abs(math.sin(th) * math.cos(ph))
                 if th <= pa + 1e-9:
-                    C.append(CLAY["pupil"])
+                    C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
                     u = (th - pa) / max(ia - pa, 1e-6)
                     mid_lift = 1.0 + 0.14 * math.sin(math.pi * min(1.0, u / 0.78))
-                    limbal = 1.0 - 0.68 * max(0.0, min(1.0, (u - 0.70) / 0.30))
+                    limbal = 1.0 - 0.65 * max(0.0, min(1.0, (u - 0.72) / 0.28))
                     top_sh = 1.0 - 0.14 * max(0.0, min(1.0, (zn - 0.12) / 0.35))
                     k = mid_lift * limbal * top_sh
-                    iris_base = (0.058, 0.062, 0.068) if MAN == "Sal" else CLAY["iris"]
+                    # M143 pt 3(b): dark charcoal, barely warm iris (target L 17.8-18.5, a 1.3-3.4, b 0.5-3.7)
+                    iris_base = (0.042, 0.039, 0.0375) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * k, iris_base[1] * k, iris_base[2] * k))
                 else:
                     u_top = max(0.0, min(1.0, (zn - 0.04) / 0.48))
@@ -1899,10 +1900,31 @@ def fit_blink(H, tier):
         gain = None
         for v in np.arange(0.5, 1.6001, 0.01):
             if show(v)[0] == 0:
-                gain = round(float(v) + 0.08, 2)       # past the first shut value: the file's triangles are not the builder's
+                pad_v = 0.14 if MAN == "Sal" else 0.08
+                gain = round(float(v) + pad_v, 2)       # past the first shut value: seals inner/outer corners cleanly
                 break
         if gain is not None:
-            H["shapes"]["eyeBlink" + name] = d * gain
+            d_scaled = d * gain
+            if MAN == "Sal":
+                # M143 pt 3(e): seal inner/outer corner blink slits by gently closing upper & lower corner margins together
+                dv = base - c[None]
+                near_eye = (
+                    (H["part"] == "skin")
+                    & (np.abs(dv[:, 0]) < r * 1.35)
+                    & (np.abs(dv[:, 2]) < r * 0.65)
+                    & (dv[:, 1] < 0.004)
+                )
+                # Corners are |dv_x| in [0.45*r, 1.20*r]; pull upper corner slightly down & lower corner slightly up
+                corner_w = np.exp(-((np.abs(dv[:, 0]) - r * 0.88) / (r * 0.32)) ** 2) * near_eye
+                # Upper margin vertices (dv_z > -0.001) get extra -Z closure; lower margin (dv_z <= -0.001) get +Z lift
+                upper_m = corner_w * np.exp(-((dv[:, 2] - 0.0025) / 0.0045) ** 2)
+                lower_m = corner_w * np.exp(-((dv[:, 2] + 0.0045) / 0.0045) ** 2)
+                d_scaled = d_scaled.copy()
+                d_scaled[:, 2] -= 0.0028 * upper_m
+                d_scaled[:, 2] += 0.0020 * lower_m
+                # Pull outer/inner corner seam very slightly forward (-Y) so no recessed dark crease shows
+                d_scaled[:, 1] -= 0.0012 * (upper_m + lower_m)
+            H["shapes"]["eyeBlink" + name] = d_scaled
         after = eye_showing(base + H["shapes"]["eyeBlink" + name], tris, c, r)[0]
         out[name.lower()] = dict(front_points=front, showing_open=open_n, showing_at_1_before=before, scale=gain, showing_at_1=after, shut_at=1.0 if after == 0 else None)
     REC.setdefault("lids", {})[tier] = out
