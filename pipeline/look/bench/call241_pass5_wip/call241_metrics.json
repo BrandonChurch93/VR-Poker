@@ -1,0 +1,705 @@
+{
+  "meta": {
+    "task": "Call 241 Pass 5 WIP",
+    "sculpting_method": "big-volume silhouette-envelope sculpting + masked Laplacian fairing + rebuilt manifold anatomical clay ears & high-res 128x36 combed brows",
+    "skin_material": {
+      "roughness": 0.8,
+      "coat_weight": 0.0,
+      "coat_roughness": 0.05,
+      "normal_strength": 0.42,
+      "normal_scale": 12.5
+    },
+    "f1_reference_cut": {
+      "file": "references/approved/F1.png",
+      "box": [
+        250,
+        60,
+        950,
+        800
+      ],
+      "scale": 1.0
+    },
+    "measurement_script": "pipeline/blender/look/call241_compose.py"
+  },
+  "m150_unchanged_light_separation": null,
+  "gate_3a_shine_and_clip": {
+    "dome_box": [
+      0,
+      44,
+      700,
+      200
+    ],
+    "dome_head_px": 48041,
+    "dome_ge250_px": 0,
+    "dome_r_max": 228,
+    "head_box": [
+      0,
+      44,
+      700,
+      560
+    ],
+    "head_px": 218243,
+    "head_ge250_px": 209,
+    "head_ge250_pct": 0.096
+  },
+  "gate_pt4_bench_light": {
+    "viewer_left_dome": {
+      "built": {
+        "box": [
+          190,
+          110,
+          250,
+          170
+        ],
+        "L": 63.4,
+        "a": 16.3,
+        "b": 15.4
+      },
+      "f1": {
+        "box": [
+          190,
+          110,
+          250,
+          170
+        ],
+        "L": 68.5,
+        "a": 12.1,
+        "b": 13.6
+      },
+      "target_L": 68.7,
+      "tol": 10.0
+    },
+    "viewer_right_cheek": {
+      "built": {
+        "box": [
+          470,
+          370,
+          520,
+          420
+        ],
+        "L": 64.6,
+        "a": 18.5,
+        "b": 17.5
+      },
+      "f1": {
+        "box": [
+          470,
+          370,
+          520,
+          420
+        ],
+        "L": 64.7,
+        "a": 18.2,
+        "b": 20.6
+      },
+      "target_L": 66.7,
+      "tol": 6.0
+    },
+    "chin": {
+      "built": {
+        "box": [
+          315,
+          575,
+          385,
+          625
+        ],
+        "L": 73.0,
+        "a": 12.1,
+        "b": 17.1
+      },
+      "f1": {
+        "box": [
+          315,
+          575,
+          385,
+          625
+        ],
+        "L": 47.8,
+        "a": 13.8,
+        "b": 15.0
+      }
+    },
+    "skin_center_cheek": {
+      "built": {
+        "box": [
+          180,
+          390,
+          240,
+          450
+        ],
+        "L": 67.7,
+        "a": 19.1,
+        "b": 17.9
+      },
+      "f1": {
+        "box": [
+          180,
+          390,
+          240,
+          450
+        ],
+        "L": 54.6,
+        "a": 20.2,
+        "b": 19.9
+      }
+    }
+  },
+  "gate_3b_silhouette_and_lower_face": {
+    "crown_y": {
+      "built": 42,
+      "f1": 43,
+      "box": [
+        0,
+        0,
+        700,
+        740
+      ]
+    },
+    "chin_y": {
+      "built": 701,
+      "box": [
+        0,
+        0,
+        700,
+        740
+      ]
+    },
+    "spans": {
+      "100": {
+        "row": 100,
+        "x0": 205,
+        "x1": 489,
+        "width_px": 284,
+        "f1_width_px": 289,
+        "diff_px": -5
+      },
+      "140": {
+        "row": 140,
+        "x0": 169,
+        "x1": 526,
+        "width_px": 357,
+        "f1_width_px": 363,
+        "diff_px": -6
+      },
+      "180": {
+        "row": 180,
+        "x0": 139,
+        "x1": 555,
+        "width_px": 416,
+        "f1_width_px": 416,
+        "diff_px": 0
+      },
+      "220": {
+        "row": 220,
+        "x0": 130,
+        "x1": 565,
+        "width_px": 435,
+        "f1_width_px": 437,
+        "diff_px": -2
+      },
+      "260": {
+        "row": 260,
+        "x0": 121,
+        "x1": 571,
+        "width_px": 450,
+        "f1_width_px": 452,
+        "diff_px": -2
+      },
+      "300": {
+        "row": 300,
+        "x0": 107,
+        "x1": 586,
+        "width_px": 479,
+        "f1_width_px": 472,
+        "diff_px": 7
+      },
+      "340": {
+        "row": 340,
+        "x0": 85,
+        "x1": 609,
+        "width_px": 524,
+        "f1_width_px": 500,
+        "diff_px": 24
+      },
+      "380": {
+        "row": 380,
+        "x0": 86,
+        "x1": 608,
+        "width_px": 522,
+        "f1_width_px": 493,
+        "diff_px": 29
+      },
+      "420": {
+        "row": 420,
+        "x0": 97,
+        "x1": 597,
+        "width_px": 500,
+        "f1_width_px": 478,
+        "diff_px": 22
+      },
+      "460": {
+        "row": 460,
+        "x0": 129,
+        "x1": 581,
+        "width_px": 452,
+        "f1_width_px": 461,
+        "diff_px": -9
+      },
+      "500": {
+        "row": 500,
+        "x0": 133,
+        "x1": 596,
+        "width_px": 463,
+        "f1_width_px": 460,
+        "diff_px": 3
+      },
+      "540": {
+        "row": 540,
+        "x0": 133,
+        "x1": 562,
+        "width_px": 429,
+        "f1_width_px": 423,
+        "diff_px": 6
+      },
+      "560": {
+        "row": 560,
+        "x0": 138,
+        "x1": 555,
+        "width_px": 417,
+        "f1_width_px": 410,
+        "diff_px": 7
+      },
+      "580": {
+        "row": 580,
+        "x0": 147,
+        "x1": 546,
+        "width_px": 399,
+        "f1_width_px": 398,
+        "diff_px": 1
+      },
+      "600": {
+        "row": 600,
+        "x0": 156,
+        "x1": 539,
+        "width_px": 383,
+        "f1_width_px": 382,
+        "diff_px": 1
+      },
+      "620": {
+        "row": 620,
+        "x0": 171,
+        "x1": 524,
+        "width_px": 353,
+        "f1_width_px": 352,
+        "diff_px": 1
+      },
+      "640": {
+        "row": 640,
+        "x0": 191,
+        "x1": 505,
+        "width_px": 314,
+        "f1_width_px": 308,
+        "diff_px": 6
+      },
+      "660": {
+        "row": 660,
+        "x0": 215,
+        "x1": 483,
+        "width_px": 268,
+        "f1_width_px": 256,
+        "diff_px": 12
+      },
+      "680": {
+        "row": 680,
+        "x0": 247,
+        "x1": 449,
+        "width_px": 202,
+        "f1_width_px": 203,
+        "diff_px": -1
+      }
+    }
+  },
+  "gate_3c_mouth_and_lower_lip": {
+    "slit_search_box": [
+      300,
+      485,
+      360,
+      520
+    ],
+    "built_darkest_row": 513,
+    "built_slit_mean_grey": 107.8,
+    "f1_darkest_row": 501,
+    "f1_slit_mean_grey": 102.2,
+    "lower_lip_lab": {
+      "built": {
+        "box": [
+          325,
+          514,
+          375,
+          536
+        ],
+        "L": 52.1,
+        "a": 18.9,
+        "b": 17.7
+      },
+      "f1": {
+        "box": [
+          325,
+          514,
+          375,
+          536
+        ],
+        "L": 63.6,
+        "a": 14.1,
+        "b": 18.7
+      }
+    }
+  },
+  "gate_3d_eyes_and_bags": {
+    "iris_L": {
+      "box": [
+        220,
+        288,
+        272,
+        289
+      ],
+      "thresh_grey": 95.0,
+      "width_px": 31
+    },
+    "iris_R": {
+      "box": [
+        422,
+        288,
+        474,
+        289
+      ],
+      "thresh_grey": 95.0,
+      "width_px": 31
+    },
+    "sclera": {
+      "L_outer": {
+        "box": [
+          206,
+          284,
+          228,
+          296
+        ],
+        "built_peak_grey": 212.0,
+        "f1_peak_grey": 138.3
+      },
+      "L_inner": {
+        "box": [
+          260,
+          284,
+          284,
+          296
+        ],
+        "built_peak_grey": 202.3,
+        "f1_peak_grey": 196.3
+      },
+      "R_inner": {
+        "box": [
+          412,
+          284,
+          436,
+          296
+        ],
+        "built_peak_grey": 200.0,
+        "f1_peak_grey": 182.3
+      },
+      "R_outer": {
+        "box": [
+          466,
+          284,
+          490,
+          296
+        ],
+        "built_peak_grey": 203.3,
+        "f1_peak_grey": 208.7
+      }
+    },
+    "under_eye_bag_L": {
+      "built": {
+        "box": [
+          220,
+          322,
+          265,
+          342
+        ],
+        "L": 63.2,
+        "a": 19.1,
+        "b": 17.5
+      },
+      "f1": {
+        "box": [
+          220,
+          322,
+          265,
+          342
+        ],
+        "L": 49.0,
+        "a": 22.9,
+        "b": 20.1
+      }
+    },
+    "under_eye_bag_R": {
+      "built": {
+        "box": [
+          435,
+          322,
+          480,
+          342
+        ],
+        "L": 59.7,
+        "a": 18.5,
+        "b": 17.1
+      },
+      "f1": {
+        "box": [
+          435,
+          322,
+          480,
+          342
+        ],
+        "L": 66.3,
+        "a": 19.8,
+        "b": 21.9
+      }
+    }
+  },
+  "gate_3e_brows": {
+    "brow_L": {
+      "built": {
+        "box": [
+          220,
+          212,
+          265,
+          226
+        ],
+        "L": 44.3,
+        "a": 9.0,
+        "b": 10.3
+      },
+      "f1": {
+        "box": [
+          220,
+          212,
+          265,
+          226
+        ],
+        "L": 44.7,
+        "a": 9.4,
+        "b": 7.9
+      }
+    },
+    "brow_R": {
+      "built": {
+        "box": [
+          435,
+          212,
+          480,
+          226
+        ],
+        "L": 42.2,
+        "a": 8.6,
+        "b": 9.8
+      },
+      "f1": {
+        "box": [
+          435,
+          212,
+          480,
+          226
+        ],
+        "L": 53.0,
+        "a": 9.4,
+        "b": 9.5
+      }
+    }
+  },
+  "gate_3f_temple_hair": {
+    "hair_L": {
+      "built": {
+        "box": [
+          130,
+          215,
+          150,
+          280
+        ],
+        "L": 37.3,
+        "a": 7.0,
+        "b": 8.4
+      },
+      "f1": {
+        "box": [
+          130,
+          215,
+          150,
+          280
+        ],
+        "L": 27.5,
+        "a": 7.7,
+        "b": 5.0
+      }
+    },
+    "hair_R": {
+      "built": {
+        "box": [
+          545,
+          215,
+          563,
+          280
+        ],
+        "L": 35.3,
+        "a": 6.6,
+        "b": 8.1
+      },
+      "f1": {
+        "box": [
+          545,
+          215,
+          563,
+          280
+        ],
+        "L": 45.9,
+        "a": 9.6,
+        "b": 10.3
+      }
+    }
+  },
+  "gate_3h_nose_speck": {
+    "box": [
+      269,
+      394,
+      274,
+      397
+    ],
+    "built_lt60_px": 0,
+    "built_min_grey": 123.3,
+    "f1_lt60_px": 0,
+    "f1_min_grey": 82.7
+  },
+  "gate_3i_dome_outline": {
+    "x_range": [
+      170,
+      530
+    ],
+    "poly_degree": 4,
+    "rms_px": 0.37,
+    "target_max_px": 0.7
+  },
+  "gate_3j_cigar_ember": {
+    "front_tile_built": {
+      "box": [
+        580,
+        460,
+        665,
+        545
+      ],
+      "glow_px": 464
+    },
+    "front_tile_f1": {
+      "box": [
+        545,
+        455,
+        635,
+        545
+      ],
+      "glow_px": 1080
+    },
+    "closeup_lit_film": {
+      "label": "film_lit",
+      "box": [
+        0,
+        0,
+        600,
+        600
+      ],
+      "glow_px": 312724,
+      "max_r": 255,
+      "corner_max_rgb": 229
+    },
+    "closeup_lampout_film": {
+      "label": "film_lampout",
+      "box": [
+        0,
+        0,
+        600,
+        600
+      ],
+      "glow_px": 9647,
+      "max_r": 255,
+      "corner_max_rgb": 1
+    },
+    "closeup_lit_rough": {
+      "label": "rough_lit",
+      "box": [
+        0,
+        0,
+        600,
+        600
+      ],
+      "glow_px": 313277,
+      "max_r": 255,
+      "corner_max_rgb": 229
+    },
+    "closeup_lampout_rough": {
+      "label": "rough_lampout",
+      "box": [
+        0,
+        0,
+        600,
+        600
+      ],
+      "glow_px": 9639,
+      "max_r": 255,
+      "corner_max_rgb": 1
+    }
+  },
+  "holding_blink_lids": {
+    "L_box": [
+      206,
+      276,
+      286,
+      304
+    ],
+    "L_max_grey": 178.0,
+    "R_box": [
+      410,
+      276,
+      490,
+      304
+    ],
+    "R_max_grey": 175.3
+  },
+  "profile_framing": {
+    "image_size": [
+      600,
+      600
+    ],
+    "head_bbox": [
+      107,
+      131,
+      480,
+      486
+    ],
+    "margins_px": {
+      "left": 107,
+      "top": 131,
+      "right": 119,
+      "bottom": 113
+    }
+  },
+  "seat_framing": {
+    "image_size": [
+      1360,
+      765
+    ],
+    "collar_crop_box": [
+      1100,
+      420,
+      1620,
+      740
+    ]
+  }
+}

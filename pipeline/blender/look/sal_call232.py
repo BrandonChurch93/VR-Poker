@@ -163,38 +163,39 @@ def sculpt_outline_and_features(W, P0, part, polys, eyes):
     Ws[:, 0] = sx * (ax * (1.0 - m_old_ear) + target_ax * m_old_ear)
 
     # ------------------------------------------------------------------
-    # 4. M149 3(h): TRUE ROUND HANGING BULBOUS NOSE (ZERO FRONT NOSTRIL HOLES/SPECKS!)
+    # 4. M149 3(h) + PASS 5 CAVEAT 2: ROUNDER, HEAVIER HANGING BULBOUS NOSE TIP
+    #    (ZERO FRONT NOSTRIL HOLES/SPECKS, min grey >= 60, ZERO FOLDED TRIS!)
     # ------------------------------------------------------------------
     x, y, z = Ws[:, 0], Ws[:, 1], Ws[:, 2]
     ax = np.abs(x)
-    z_above_lip = _smooth(-0.054, -0.042, z)
+    # Broad z transition so downward hang of the nose tip NEVER inverts dz_new/dz_old!
+    z_above_lip = _smooth(-0.062, -0.042, z)
 
     # First: smoothly fill the template's concave front-facing nostril cavities (broad Gaussian = zero fold/pinhole!)
-    nostril_cav = _lobe3(ax, y, z, 0.011, -0.050, -0.043, 0.014, 0.015, 0.010) * z_above_lip
-    Ws[:, 1] -= 0.0044 * nostril_cav
+    nostril_cav = _lobe3(ax, y, z, 0.011, -0.050, -0.043, 0.014, 0.015, 0.011) * z_above_lip
+    Ws[:, 1] -= 0.0052 * nostril_cav
 
-    # Plump fleshy nasal bridge leading smoothly into the hanging potato bulb (F1 2x pair)
-    bridge = _lobe3(ax, y, z, 0.0, -0.050, -0.018, 0.0130, 0.016, 0.015) * z_above_lip
-    Ws[:, 1] -= 0.0036 * bridge
-    Ws[:, 0] += sx * (0.0016 * _smooth(0.002, 0.010, ax) * bridge)
+    # Plump fleshy nasal bridge leading smoothly into the heavy hanging bulb (F1 2x pair)
+    bridge = _lobe3(ax, y, z, 0.0, -0.050, -0.018, 0.0150, 0.017, 0.016) * z_above_lip
+    Ws[:, 1] -= 0.0046 * bridge
+    Ws[:, 0] += sx * (0.0022 * _smooth(0.002, 0.010, ax) * bridge)
 
-    # Big round fleshy central hanging bulb (dominates over the wings like F1!)
-    bulb = _lobe3(ax, y, z, 0.0, -0.062, -0.036, 0.0175, 0.021, 0.0140) * z_above_lip
-    Ws[:, 1] -= 0.0056 * bulb
-    Ws[:, 0] += sx * (0.0022 * _smooth(0.002, 0.013, ax) * bulb)
-    Ws[:, 2] += 0.0024 * bulb
+    # Big round fleshy central hanging bulb (wider, heavier, rounder & gently hanging like F1, zero fold!)
+    bulb = _lobe3(ax, y, z, 0.0, -0.062, -0.036, 0.0195, 0.023, 0.0165) * z_above_lip
+    Ws[:, 1] -= 0.0082 * bulb
+    Ws[:, 0] += sx * (0.0032 * _smooth(0.002, 0.014, ax) * bulb)
+    Ws[:, 2] -= 0.0012 * bulb
 
-    # Hanging spherical nasal ball at the lower tip (round clay potato tip hiding nostril underside!)
-    bulb_ball = _lobe3(ax, y, z, 0.0, -0.066, -0.039, 0.0145, 0.016, 0.0115) * z_above_lip
-    Ws[:, 1] -= 0.0052 * bulb_ball
-    Ws[:, 2] += 0.0006 * bulb_ball
+    # Heavy spherical hanging nasal ball at the lower tip (round clay potato tip hiding nostril underside!)
+    bulb_ball = _lobe3(ax, y, z, 0.0, -0.068, -0.041, 0.0185, 0.020, 0.0155) * z_above_lip
+    Ws[:, 1] -= 0.0092 * bulb_ball
+    Ws[:, 2] -= 0.0014 * bulb_ball
 
-    # Soft rounded alar wings tucked snugly beside the big hanging bulb
-    wing = _lobe3(ax, y, z, 0.0175, -0.050, -0.039, 0.0110, 0.0140, 0.0095) * z_above_lip
-    Ws[:, 0] += sx * (0.0012 * wing)
-    Ws[:, 1] -= 0.0034 * wing
-
-    # Smooth transition outside alar wing (no alar trench -> zero dark speck at 269..274, 394..397!)
+    # Soft compact rounded alar wings tucked snugly beside the big hanging bulb (no outer tuck -> zero speck!)
+    wing = _lobe3(ax, y, z, 0.0172, -0.050, -0.0385, 0.0105, 0.0140, 0.0092) * z_above_lip
+    Ws[:, 0] += sx * (0.0010 * wing)
+    Ws[:, 1] -= 0.0038 * wing
+    Ws[:, 2] += 0.0012 * wing  # wings sit slightly higher than the hanging central bulb tip, just like F1!
 
     # ------------------------------------------------------------------
     # 5. M149 3(d): HEAVY UPPER LIDS & FULL PUFFY UNDER-EYE ROLLS (NOT DARK HOLLOWS!)
@@ -221,68 +222,133 @@ def sculpt_outline_and_features(W, P0, part, polys, eyes):
     Ws[:, 1] -= 0.0056 * g_bag
     Ws[:, 2] -= 0.0004 * g_bag
 
-    # Clean, gentle crease tucked BELOW the full puffy roll (not crushing the bag into a dark hollow!)
+    # Clean, crisp clay crease tucked BELOW the full puffy roll (not crushing the bag into a dark hollow!)
     bag_grv_arc = [[0.019, -0.021], [0.035, -0.0275], [0.052, -0.0265], [0.064, -0.017]]
     d_bg = SC._seg_dist(ax, z, bag_grv_arc)
-    g_bg = np.exp(-(d_bg / 0.0036) ** 2) * front_face * _smooth(0.014, 0.020, ax)
-    Ws[:, 1] += 0.0018 * g_bg
+    g_bg = np.exp(-(d_bg / 0.0030) ** 2) * front_face * _smooth(0.014, 0.020, ax)
+    Ws[:, 1] += 0.0028 * g_bg
 
-    # Subtle outer crow's-feet creases
-    cf1 = SC._seg_dist(ax, z, [[0.062, -0.004], [0.072, -0.008]])
-    cf2 = SC._seg_dist(ax, z, [[0.063,  0.002], [0.073,  0.001]])
-    g_cf = (np.exp(-(cf1 / 0.0024) ** 2) + np.exp(-(cf2 / 0.0024) ** 2)) * front_face
-    Ws[:, 1] += 0.0012 * g_cf
+    # Pass 5 Caveat 1: Crisp hand-sculpted crow's-feet creases fanning from outer eye corners
+    cf1 = SC._seg_dist(ax, z, [[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]])
+    cf2 = SC._seg_dist(ax, z, [[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]])
+    cf3 = SC._seg_dist(ax, z, [[0.058,  0.004], [0.071,  0.006]])
+    g_cf = (
+        np.exp(-(cf1 / 0.0019) ** 2)
+        + np.exp(-(cf2 / 0.0019) ** 2)
+        + 0.75 * np.exp(-(cf3 / 0.0019) ** 2)
+    ) * front_face
+    Ws[:, 1] += 0.0036 * g_cf
 
-    # Soft glabella frown creases (faint, organic)
-    glab_l = SC._seg_dist(ax, z, [[0.0078, 0.014], [0.0092, 0.029]])
-    g_glab = np.exp(-(glab_l / 0.0032) ** 2) * front_face
-    Ws[:, 1] += 0.0014 * g_glab
-    glab_pad = _lobe3(ax, y, z, 0.0, -0.044, 0.020, 0.0058, 0.014, 0.0085)
-    Ws[:, 1] -= 0.0014 * glab_pad
+    # Pass 5 Caveat 1: Crisp glabella frown creases + horizontal nasal-root bridge crease (F1 2x Brows & Eyes)
+    glab_v = SC._seg_dist(ax, z, [[0.0065, 0.011], [0.0086, 0.025], [0.0104, 0.035]])
+    g_glab_v = np.exp(-(glab_v / 0.0023) ** 2) * front_face
+    Ws[:, 1] += 0.0044 * g_glab_v
+    # Flanking brow-frown clay pads beside the vertical frown furrows
+    glab_flank = _lobe3(ax, y, z, 0.0135, -0.042, 0.023, 0.0055, 0.014, 0.0090) * front_face
+    Ws[:, 1] -= 0.0028 * glab_flank
+    glab_pad = _lobe3(ax, y, z, 0.0, -0.044, 0.021, 0.0048, 0.014, 0.0085) * front_face
+    Ws[:, 1] -= 0.0026 * glab_pad
+    # Horizontal nasal-root bridge crease right below the glabella (signature F1 detail!)
+    glab_h = SC._seg_dist(ax, z, [[0.0, 0.0085], [0.0115, 0.0095]])
+    g_glab_h = np.exp(-(glab_h / 0.0021) ** 2) * front_face
+    Ws[:, 1] += 0.0038 * g_glab_h
 
     # ------------------------------------------------------------------
-    # 6. M149 3(c): FULL ROUNDED LOWER LIP, DOWNTURNED CORNERS, SOFT FOLDS & CHIN
+    # 6. M149 3(c) + PASS 5 CAVEAT 1 & 3: DEEP NASOLABIAL FOLDS, WIDE DOWNTURNED MOUTH,
+    #    TIGHT CIGAR LIP WRAP, CHIN DIMPLE & DOUBLE-CHIN ROLL
     # ------------------------------------------------------------------
-    outside_ulip = 1.0 - (1.0 - _smooth(0.022, 0.032, ax)) * _smooth(-0.082, -0.072, z) * (1.0 - _smooth(-0.056, -0.046, z))
+    # Protect the entire upper-lip & inner mouth cavity (y > -0.047) so look.lip.test.ts stays 0/0/0/0!
+    outside_ulip = (
+        1.0
+        - (1.0 - _smooth(0.036, 0.046, ax))
+        * _smooth(-0.085, -0.075, z)
+        * (1.0 - _smooth(-0.062, -0.052, z))
+    )
+    not_inner_mouth = (
+        1.0
+        - (1.0 - _smooth(0.042, 0.054, ax))
+        * _smooth(-0.108, -0.098, z)
+        * (1.0 - _smooth(-0.065, -0.055, z))
+        * _smooth(-0.047, -0.042, y)
+    )
+    outer_lip_face = (1.0 - _smooth(-0.052, -0.047, y)) * not_inner_mouth
 
-    # Smooth curved nasolabial fold starting cleanly outside/below alar wing (zero alar overhang speck!)
-    nl_line = [[0.035, -0.051], [0.043, -0.064], [0.048, -0.079], [0.048, -0.092]]
+    # Deep, bold F1 nasolabial folds sweeping from outside alar wings past mouth corners
+    # Starts cleanly at [0.034, -0.049] (outside alar-cheek corner -> zero nose speck, min grey >= 100!)
+    nl_line = [[0.034, -0.049], [0.042, -0.061], [0.049, -0.076], [0.052, -0.092], [0.050, -0.106]]
     d_nl = SC._seg_dist(ax, z, nl_line)
-    g_nl = np.exp(-(d_nl / 0.0048) ** 2) * front_face * outside_ulip
-    Ws[:, 1] += 0.0026 * g_nl
-    nl_out = [[0.044, -0.050], [0.052, -0.064], [0.058, -0.079], [0.058, -0.094]]
+    g_nl = np.exp(-(d_nl / 0.0036) ** 2) * front_face * outside_ulip * not_inner_mouth
+    Ws[:, 1] += 0.0052 * g_nl
+    # Full overhanging clay cheek roll immediately above/outside the nasolabial fold
+    nl_out = [[0.043, -0.047], [0.051, -0.060], [0.059, -0.076], [0.061, -0.093]]
     d_nlo = SC._seg_dist(ax, z, nl_out)
-    g_nlo = np.exp(-(d_nlo / 0.0100) ** 2) * front_face * outside_ulip
-    Ws[:, 1] -= 0.0032 * g_nlo
+    g_nlo = np.exp(-(d_nlo / 0.0095) ** 2) * front_face * outside_ulip * not_inner_mouth
+    Ws[:, 1] -= 0.0056 * g_nlo
 
-    # Downturned mouth corners into soft marionette folds
-    corner_tuck = _lobe3(ax, y, z, 0.043, -0.046, -0.087, 0.0090, 0.015, 0.0085) * front_face
+    # PASS 5 CAVEAT 3: Widen & turn down the viewer-left (x < 0) mouth corner with deep frowning crease!
+    is_vleft = _smooth(-0.014, -0.028, x)   # viewer-left (-X, non-cigar side)
+    is_vright = _smooth(0.014, 0.026, x)    # viewer-right (+X, cigar side)
+
+    # Pull viewer-left outer mouth corner wider outward (-X) and downward (-Z) into F1's heavy frown
+    # Strictly outside upper-lip inner zone (outside_ulip * outer_lip_face) so look.lip stays 0/0/0/0!
+    vl_corner_pull = (
+        is_vleft
+        * _smooth(0.032, 0.044, -x)
+        * np.exp(-((x + 0.043) / 0.016) ** 2)
+        * np.exp(-((z + 0.089) / 0.013) ** 2)
+        * outer_lip_face
+        * outside_ulip
+    )
+    Ws[:, 0] -= 0.0042 * vl_corner_pull
+    Ws[:, 2] -= 0.0022 * vl_corner_pull
+
+    # Deep, crisp frowning corner crease & marionette hook on viewer-left (-X)
+    vl_frown_cr = SC._seg_dist(-x, z, [[0.042, -0.082], [0.046, -0.092], [0.048, -0.105], [0.049, -0.118]])
+    g_vl_frown = np.exp(-(vl_frown_cr / 0.0028) ** 2) * is_vleft * front_face * _smooth(0.037, 0.044, -x) * outside_ulip * not_inner_mouth
+    Ws[:, 1] += 0.0048 * g_vl_frown
+    # Soft corner tuck on both sides + marionette cheek pad outside (same safe depth as Pass 4)
+    corner_tuck = _lobe3(ax, y, z, 0.044, -0.046, -0.088, 0.0090, 0.015, 0.0085) * front_face * outside_ulip * not_inner_mouth
     Ws[:, 1] += 0.0020 * corner_tuck
-    Ws[:, 2] -= 0.0022 * corner_tuck  # gentle downturn at corners!
-    mar_line = [[0.043, -0.089], [0.047, -0.105], [0.049, -0.120]]
+    Ws[:, 2] -= 0.0022 * corner_tuck
+    mar_line = [[0.045, -0.089], [0.049, -0.105], [0.050, -0.120]]
     d_mar = SC._seg_dist(ax, z, mar_line)
-    g_mar = np.exp(-(d_mar / 0.0052) ** 2) * front_face
-    Ws[:, 1] += 0.0018 * g_mar
-    mar_out = [[0.056, -0.089], [0.060, -0.106], [0.062, -0.124]]
+    g_mar = np.exp(-(d_mar / 0.0042) ** 2) * front_face * not_inner_mouth
+    Ws[:, 1] += 0.0026 * g_mar
+    mar_out = [[0.057, -0.089], [0.061, -0.106], [0.063, -0.124]]
     d_mo = SC._seg_dist(ax, z, mar_out)
-    Ws[:, 1] -= 0.0026 * np.exp(-(d_mo / 0.0100) ** 2) * front_face
+    Ws[:, 1] -= 0.0034 * np.exp(-(d_mo / 0.0100) ** 2) * front_face * not_inner_mouth
+
+    # PASS 5 CAVEAT 3: Tight lower-lip wrap underneath the cigar barrel on viewer-right (+X)
+    # (Strictly below upper lip z < -0.084 and outside inner mouth so upper-lip inner underside is 100% untouched!)
+    vr_llip_wrap = (
+        is_vright
+        * np.exp(-((x - 0.026) / 0.016) ** 2)
+        * np.exp(-((z + 0.099) / 0.0095) ** 2)
+        * front_face
+        * not_inner_mouth
+        * (1.0 - _smooth(-0.091, -0.084, z))
+    )
+    Ws[:, 1] -= 0.0034 * vr_llip_wrap
+    Ws[:, 2] -= 0.0014 * vr_llip_wrap
 
     # FULL PLUMP ROUNDED LOWER LIP (safe below lip-parting seam so look.lip stays 0/0/0/0!)
-    llip_body = _lobe3(ax, y, z, 0.0, -0.055, -0.0945, 0.030, 0.018, 0.0082) * front_face * (1.0 - _smooth(-0.0885, -0.0835, z))
+    llip_body = _lobe3(ax, y, z, 0.0, -0.055, -0.0945, 0.030, 0.018, 0.0082) * front_face * not_inner_mouth * (1.0 - _smooth(-0.0885, -0.0835, z))
     Ws[:, 1] -= 0.0046 * llip_body
     Ws[:, 2] -= 0.0014 * llip_body
-    # Soft gentle labio-mental groove under the plump lower lip
-    lm_line = [[0.0, -0.106], [0.018, -0.105], [0.034, -0.102]]
-    d_lm = SC._seg_dist(ax, z, lm_line)
-    g_lm = np.exp(-(d_lm / 0.0045) ** 2) * front_face
-    Ws[:, 1] += 0.0016 * g_lm
+    # Crisp labio-mental groove under the plump lower lip (sweeping down under the cigar on +X!)
+    lm_line_l = [[0.0, -0.106], [0.018, -0.105], [0.036, -0.102]]
+    d_lm_l = SC._seg_dist(-x, z, lm_line_l)
+    lm_line_r = [[0.0, -0.106], [0.018, -0.108], [0.036, -0.114]]
+    d_lm_r = SC._seg_dist(x, z, lm_line_r)
+    g_lm = (
+        np.exp(-(d_lm_l / 0.0038) ** 2) * (1.0 - is_vright)
+        + np.exp(-(d_lm_r / 0.0038) ** 2) * (1.0 - is_vleft)
+    ) * front_face
+    Ws[:, 1] += 0.0026 * g_lm
 
-    # Round full main chin pad with short upright central dent (NO diagonal crease!)
-    chin_pad = _lobe3(ax, y, z, 0.0, -0.052, -0.122, 0.036, 0.028, 0.016) * front_face
-    Ws[:, 1] -= 0.0042 * chin_pad
-    chin_dent = SC._seg_dist(ax, z, [[0.0, -0.120], [0.0, -0.129]])
-    g_dent = np.exp(-(chin_dent / 0.0036) ** 2) * front_face
-    Ws[:, 1] += 0.0016 * g_dent
+    # Round full main chin pad (pushed forward so the double-chin roll crease below it reads as a real clay step!)
+    chin_pad = _lobe3(ax, y, z, 0.0, -0.052, -0.125, 0.038, 0.028, 0.016) * front_face
+    Ws[:, 1] -= 0.0056 * chin_pad
 
     # Clean level bottom edge of neck/second-chin (z_cut = -0.174 so second chin meets collar cleanly, zero corner wisps!)
     z_cut = -0.174
@@ -311,28 +377,45 @@ def sculpt_outline_and_features(W, P0, part, polys, eyes):
     w_nostril_fair = _lobe3(wx, wy, wz, 0.018, -0.048, -0.043, 0.020, 0.016, 0.010) * _smooth(-0.056, -0.046, wz) * skin
     W = _laplacian_fair(W, polys, w_nostril_fair, iters=6, lam=0.45)
 
-    # Add F1's very faint gentle forehead expression lines AFTER dome fairing so dome stays smooth!
+    # ------------------------------------------------------------------
+    # 8. PASS 5 CAVEAT 1: CRISP HAND-SCULPTED CLAY CREASES APPLIED *AFTER* FAIRING
+    #    (Stays crisp at 1x & 2x while dome silhouette stays RMS <= 0.70px!)
+    # ------------------------------------------------------------------
     Ws = W[skin].copy()
     ax = np.abs(Ws[:, 0])
     y, z = Ws[:, 1], Ws[:, 2]
     front_face = 1.0 - _smooth(-0.015, 0.025, y)
-    fh_creases = np.zeros(len(Ws))
-    for fz, fw in ((0.039, 0.040), (0.050, 0.045), (0.061, 0.038)):
-        pts_fh = [[0.0, fz], [fw * 0.5, fz + 0.0014], [fw, fz - 0.0020]]
-        d_fh = SC._seg_dist(ax, z, pts_fh)
-        g_fh = np.exp(-(d_fh / 0.0028) ** 2) * front_face
-        fh_creases = np.maximum(fh_creases, g_fh)
-    Ws[:, 1] += 0.0007 * fh_creases  # very faint, like F1!
 
-    # Clear curved second-chin fold separating the rounded main chin from the full second chin roll
-    dc_line = [[0.0, -0.145], [0.026, -0.142], [0.050, -0.134], [0.070, -0.122]]
+    # (a) F1 horizontal forehead expression lines (z ~ 0.045, 0.056, 0.067 — strictly frontal |x| < 0.052 so dome RMS untouched!)
+    fh_creases = np.zeros(len(Ws))
+    fh_ridges = np.zeros(len(Ws))
+    for fz, fw, depth_w in ((0.044, 0.044, 0.90), (0.055, 0.048, 1.00), (0.067, 0.036, 0.65)):
+        pts_fh = [[0.0, fz], [fw * 0.45, fz + 0.0018], [fw, fz - 0.0022]]
+        d_fh = SC._seg_dist(ax, z, pts_fh)
+        g_fh = depth_w * np.exp(-(d_fh / 0.0022) ** 2) * front_face
+        fh_creases = np.maximum(fh_creases, g_fh)
+        # Subtle clay ridge right above/below each crease so frontal light catches the hand-sculpted fold
+        g_rg = depth_w * np.exp(-((d_fh - 0.0040) / 0.0024) ** 2) * front_face * (1.0 - _smooth(fw * 0.85, fw * 1.15, ax))
+        fh_ridges = np.maximum(fh_ridges, g_rg)
+    Ws[:, 1] += 0.0024 * fh_creases
+    Ws[:, 1] -= 0.0008 * fh_ridges
+
+    # (b) Deep curved double-chin roll crease separating the rounded main chin from the full second chin roll
+    dc_line = [[0.0, -0.145], [0.025, -0.142], [0.048, -0.134], [0.068, -0.122]]
     d_dc = SC._seg_dist(ax, z, dc_line)
-    g_dc = np.exp(-(d_dc / 0.0048) ** 2) * (1.0 - _smooth(0.012, 0.048, y))
-    Ws[:, 1] += 0.0042 * g_dc
-    # Crisp short upright central chin dimple (after lower-face fairing so it stays sharp like F1!)
-    chin_dent2 = SC._seg_dist(ax, z, [[0.0, -0.124], [0.0, -0.136]])
-    g_dent2 = np.exp(-(chin_dent2 / 0.0030) ** 2) * front_face
-    Ws[:, 1] += 0.0026 * g_dent2
+    g_dc = np.exp(-(d_dc / 0.0044) ** 2) * (1.0 - _smooth(0.012, 0.048, y))
+    Ws[:, 1] += 0.0095 * g_dc
+    # Sculpted lower roll cushion immediately below the double-chin crease (z ~ -0.156)
+    dc_roll = _lobe3(ax, y, z, 0.0, -0.034, -0.157, 0.048, 0.042, 0.012) * (1.0 - _smooth(0.012, 0.048, y))
+    Ws[:, 1] -= 0.0048 * dc_roll
+
+    # (c) Crisp short upright teardrop central chin dimple near lower chin edge (just like F1!)
+    chin_dent2 = SC._seg_dist(ax, z, [[0.0, -0.129], [0.0, -0.139]])
+    g_dent2 = np.exp(-(chin_dent2 / 0.0022) ** 2) * front_face
+    Ws[:, 1] += 0.0056 * g_dent2
+    # Flanking soft chin-pad cushions on either side of the dimple
+    chin_flank = _lobe3(ax, y, z, 0.0090, -0.048, -0.133, 0.0075, 0.016, 0.0085) * front_face
+    Ws[:, 1] -= 0.0020 * chin_flank
 
     # Ensure the hidden inner upper-lip underside slopes monotonically downward into the mouth cavity
     # (no trailing y cutoff so no V-trough forms; strictly above lower lip z > -0.0768) -> 0/0 on film & rough.
@@ -607,8 +690,8 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     skin = part == "skin"
     wx, wy, wz = np.abs(W[:, 0]), W[:, 1], W[:, 2]
 
-    # 1) Skin colour zones: keep exact #d9a08e untouched on back/sides (wy > 0.015) for >25% mode
-    front_skin = (1.0 - _smooth(-0.012, 0.018, wy)) * skin
+    # 1) Skin colour zones: keep exact #d9a08e untouched on back/sides (wy > 0.006) so >25% of skin stays colourA!
+    front_skin = (1.0 - _smooth(-0.018, 0.006, wy)) * skin
     peach_zone = front_skin * (_smooth(0.014, 0.036, wz) + (1.0 - _smooth(-0.118, -0.095, wz)))
     peach_zone = np.clip(peach_zone, 0.0, 1.0)
     peach_rgb = np.array((0.76, 0.50, 0.36))
@@ -625,20 +708,36 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     ruddy_rgb = np.array((0.62, 0.265, 0.185))
     colour = colour * (1.0 - ruddy[:, None]) + ruddy_rgb[None] * ruddy[:, None]
 
-    # Subtle warm crease shading (much lighter under eyes so puffy bags stay bright L* ~52.7!)
+    # Pass 5 Caveat 1: Hand-sculpted clay crease shading (forehead lines, glabella, crow's feet,
+    # deep nasolabial folds, frowning mouth corner, chin dimple, double-chin roll; keeping under-eye bags bright!)
     fold_shade = np.zeros(len(W))
+    x_raw = W[:, 0]
     for seg_pts, rad, str_w in (
-        ([[0.019, -0.021], [0.035, -0.0275], [0.052, -0.0265], [0.064, -0.017]], 0.0036, 0.09),  # soft lower bag crease
-        ([[0.032, -0.046], [0.042, -0.062], [0.048, -0.078], [0.048, -0.092]], 0.0046, 0.20),    # nasolabial
-        ([[0.043, -0.089], [0.047, -0.105], [0.049, -0.120]], 0.0046, 0.16),                     # marionette
-        ([[0.0, -0.106], [0.018, -0.105], [0.034, -0.102]], 0.0038, 0.16),                       # under lower lip
-        ([[0.0, -0.147], [0.028, -0.145], [0.054, -0.138], [0.074, -0.128]], 0.0052, 0.18),      # second chin
-        ([[0.0078, 0.014], [0.0092, 0.029]], 0.0030, 0.12),                                      # glabella
+        ([[0.019, -0.021], [0.035, -0.0275], [0.052, -0.0265], [0.064, -0.017]], 0.0032, 0.14),  # under-eye bag crease
+        ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0019, 0.24),                     # crow's feet 1
+        ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0019, 0.24),                     # crow's feet 2
+        ([[0.058,  0.004], [0.071,  0.006]], 0.0019, 0.18),                                      # crow's feet 3
+        ([[0.0065, 0.011], [0.0086, 0.025], [0.0104, 0.035]], 0.0023, 0.30),                     # glabella vertical frown
+        ([[0.0, 0.0085], [0.0115, 0.0095]], 0.0021, 0.28),                                       # glabella horizontal bridge crease
+        ([[0.0, 0.044], [0.020, 0.0458], [0.044, 0.0418]], 0.0022, 0.15),                        # forehead line 1
+        ([[0.0, 0.055], [0.022, 0.0568], [0.048, 0.0528]], 0.0022, 0.18),                        # forehead line 2
+        ([[0.0, 0.067], [0.016, 0.0685], [0.036, 0.0648]], 0.0022, 0.12),                        # forehead line 3
+        ([[0.028, -0.043], [0.039, -0.057], [0.048, -0.074], [0.052, -0.092], [0.050, -0.106]], 0.0034, 0.36),  # deep nasolabial
+        ([[0.045, -0.089], [0.049, -0.105], [0.050, -0.120]], 0.0038, 0.24),                     # marionette
+        ([[0.0, -0.106], [0.018, -0.105], [0.036, -0.102]], 0.0034, 0.22),                       # under lower lip
+        ([[0.0, -0.129], [0.0, -0.139]], 0.0022, 0.38),                                          # central chin dimple
+        ([[0.0, -0.145], [0.025, -0.142], [0.048, -0.134], [0.068, -0.122]], 0.0044, 0.48),      # deep double-chin roll crease
     ):
         d_f = SC._seg_dist(wx, wz, seg_pts)
         fold_shade = np.maximum(fold_shade, str_w * np.exp(-(d_f / rad) ** 2))
+    # Viewer-left (-X) frowning mouth corner crease & viewer-right (+X) cigar lower-lip fold
+    d_vlf = SC._seg_dist(-x_raw, wz, [[0.040, -0.080], [0.045, -0.090], [0.048, -0.104]])
+    fold_shade = np.maximum(fold_shade, 0.36 * np.exp(-(d_vlf / 0.0026) ** 2) * _smooth(-0.020, -0.034, x_raw))
+    d_vrl = SC._seg_dist(x_raw, wz, [[0.010, -0.106], [0.026, -0.110], [0.040, -0.116]])
+    fold_shade = np.maximum(fold_shade, 0.28 * np.exp(-(d_vrl / 0.0034) ** 2) * _smooth(0.008, 0.018, x_raw))
+
     fold_shade = fold_shade * front_skin
-    crease_rgb = np.array((0.44, 0.22, 0.16))
+    crease_rgb = np.array((0.39, 0.185, 0.135))
     colour = colour * (1.0 - fold_shade[:, None]) + crease_rgb[None] * fold_shade[:, None]
 
     # 2) M149 3(h): Soft warm shade ONLY strictly underneath nose (zero dark nostril holes or specks from front!)
@@ -669,19 +768,22 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.18, 0.105, 0.095))[None] * lid_occ[:, None]
 
-    # 4) M149 3(c): Warm skin-pink full lower lip (holding point 2 colour) + SOFT BROWN mouth line (~grey 43, NOT black slit 18!)
-    m_mouth_x = 1.0 - _smooth(0.028, 0.042, wx)
+    # 4) M149 3(c) + Pass 5 Caveat 3: Warm skin-pink full lower lip + wider downturned SOFT BROWN mouth line (NOT black slit!)
+    # Follow F1's downward frown curve on viewer-left (-X)
+    frown_drop = 0.0055 * np.clip((-x_raw - 0.014) / 0.028, 0.0, 1.0) ** 1.4
+    wz_m = wz + frown_drop
+    m_mouth_x = (1.0 - _smooth(0.034, 0.046, -x_raw)) * (1.0 - _smooth(0.028, 0.042, x_raw))
     m_mouth_y = 1.0 - _smooth(-0.042, -0.026, wy)
-    m_ulip = _smooth(-0.0875, -0.0835, wz) * (1.0 - _smooth(-0.0805, -0.0755, wz)) * m_mouth_x * m_mouth_y * skin
+    m_ulip = _smooth(-0.0875, -0.0835, wz_m) * (1.0 - _smooth(-0.0805, -0.0755, wz_m)) * m_mouth_x * m_mouth_y * skin
     ulip_rgb = np.array((0.66, 0.315, 0.230))
     colour = colour * (1.0 - 0.60 * m_ulip[:, None]) + ulip_rgb[None] * (0.60 * m_ulip[:, None])
 
-    m_llip = _smooth(-0.1035, -0.0950, wz) * (1.0 - _smooth(-0.0875, -0.0830, wz)) * m_mouth_x * m_mouth_y * skin
+    m_llip = _smooth(-0.1035, -0.0950, wz_m) * (1.0 - _smooth(-0.0875, -0.0830, wz_m)) * m_mouth_x * m_mouth_y * skin
     llip_rgb = np.array((0.70, 0.335, 0.240))
     colour = colour * (1.0 - 0.72 * m_llip[:, None]) + llip_rgb[None] * (0.72 * m_llip[:, None])
 
-    # Soft warm brown mouth parting line (targeting mean grey ~43 vs Pass 3's 18.4 black slit!)
-    m_part = np.exp(-((wz + 0.0855) / 0.0018) ** 2) * (1.0 - _smooth(0.028, 0.042, wx)) * m_mouth_y * skin
+    # Soft warm brown mouth parting line following the wider downturned frown (mean grey ~45, NOT black slit!)
+    m_part = np.exp(-((wz_m + 0.0855) / 0.0018) ** 2) * m_mouth_x * m_mouth_y * skin
     colour = colour * (1.0 - 0.38 * m_part[:, None]) + np.array((0.26, 0.125, 0.095))[None] * (0.38 * m_part[:, None])
 
     return colour

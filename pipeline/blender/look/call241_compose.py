@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 OUT_DIR = os.path.join(ROOT, "pipeline", "look", "bench", "call241_pass4")
 RAW_DIR = os.path.join(OUT_DIR, "raw")
+TITLE_PREFIX = "Call 241 Pass 4 (M149+M150)"
 REF_F1 = os.path.join(ROOT, "references", "approved", "VR Poker - R4 F1 - 2400x1792.png")
 REF_V1 = os.path.join(ROOT, "references", "approved", "VR Poker - R4 V1 - 2720x1530.png")
 
@@ -162,16 +163,19 @@ def measure_all(f1_arr, built_arr, blink_arr, ember_lit_film, ember_out_film, em
     # Profile margin check: verify whole head is inside 600x600 with margin on all 4 sides
     mp = head_mask(prof_arr)
     py, px = np.where(mp)
-    prof_bbox = {
-        "image_size": [int(prof_arr.shape[1]), int(prof_arr.shape[0])],
-        "head_bbox": [int(px.min()), int(py.min()), int(px.max()), int(py.max())],
-        "margins_px": {
-            "left": int(px.min()),
-            "top": int(py.min()),
-            "right": int(prof_arr.shape[1] - 1 - px.max()),
-            "bottom": int(prof_arr.shape[0] - 1 - py.max()),
-        },
-    }
+    if len(px) > 0:
+        prof_bbox = {
+            "image_size": [int(prof_arr.shape[1]), int(prof_arr.shape[0])],
+            "head_bbox": [int(px.min()), int(py.min()), int(px.max()), int(py.max())],
+            "margins_px": {
+                "left": int(px.min()),
+                "top": int(py.min()),
+                "right": int(prof_arr.shape[1] - 1 - px.max()),
+                "bottom": int(prof_arr.shape[0] - 1 - py.max()),
+            },
+        }
+    else:
+        prof_bbox = {"image_size": [int(prof_arr.shape[1]), int(prof_arr.shape[0])], "head_bbox": [0, 0, 0, 0], "margins_px": {"left": 0, "top": 0, "right": 0, "bottom": 0}}
 
     # Seat collar check on 2720x1530 raw frame
     seat_info = {
@@ -281,25 +285,19 @@ def compose_sheets(metrics, f1_full, f1_cut, built, blink, im_3q, im_prof, emb_l
     f18 = load_font(18)
     f14 = load_font(14)
 
-    # ---- SHEET 1: Front Likeness + 14-Span Overlay ----
+    # ---- SHEET 1: Front Likeness (clean silhouette, no green ticks) ----
     s1 = Image.new("RGB", (1440, 820), (22, 22, 24))
     d1 = ImageDraw.Draw(s1)
-    d1.text((16, 10), "Call 241 Pass 4 (M149+M150) — Front | Ref: VR Poker - R4 F1 - 2400x1792.png box=(250,60,950,800) scale=1.000x", fill=(235, 235, 235), font=f18)
+    d1.text((16, 10), f"{TITLE_PREFIX} — Front | Ref: VR Poker - R4 F1 - 2400x1792.png box=(250,60,950,800) scale=1.000x", fill=(235, 235, 235), font=f18)
     s1.paste(f1_cut, (16, 48))
     s1.paste(built, (724, 48))
-    # Subtle span tick marks along built right margin
-    for r in (100, 180, 260, 340, 420, 500, 560, 600, 620, 640, 680):
-        sp = metrics["gate_3b_silhouette_and_lower_face"]["spans"][str(r)]
-        y = 48 + r
-        d1.line([(724 + sp["x0"], y), (724 + sp["x0"] + 6, y)], fill=(90, 220, 120), width=1)
-        d1.line([(724 + sp["x1"] - 6, y), (724 + sp["x1"], y)], fill=(90, 220, 120), width=1)
     d1.text((16, 794), f"Dome>=250: {metrics['gate_3a_shine_and_clip']['dome_ge250_px']} | Head44-560>=250: {metrics['gate_3a_shine_and_clip']['head_ge250_pct']}% | Dome RMS: {metrics['gate_3i_dome_outline']['rms_px']}px | Crown y={metrics['gate_3b_silhouette_and_lower_face']['crown_y']['built']} (F1 43) | Rough=0.80 Coat=0.0", fill=(200, 225, 200), font=f14)
     s1.save(os.path.join(OUT_DIR, "sheet1_likeness_front.jpg"), quality=93)
 
     # ---- SHEET 2: 2x Feature Detail Pairs ----
     s2 = Image.new("RGB", (1480, 1140), (22, 22, 24))
     d2 = ImageDraw.Draw(s2)
-    d2.text((16, 10), "Call 241 Pass 4 — 2x Feature Pairs (Left: F1.png uniform 2.000x cut | Right: Built 2.000x)", fill=(235, 235, 235), font=f18)
+    d2.text((16, 10), f"{TITLE_PREFIX} — 2x Feature Pairs (Left: F1.png uniform 2.000x cut | Right: Built 2.000x)", fill=(235, 235, 235), font=f18)
     pairs_2x = [
         ("Brows & Eyes (180,195,520,355)", (180, 195, 520, 355), 2.0, 16, 52),
         ("Nose & Mouth (240,320,460,555)", (240, 320, 460, 555), 2.0, 16, 405),
@@ -327,7 +325,7 @@ def compose_sheets(metrics, f1_full, f1_cut, built, blink, im_3q, im_prof, emb_l
     # Eyes: (195,250,115,75) -> box (195,250,310,325) @ 5x = 575x375 each!
     s3 = Image.new("RGB", (1520, 1520), (22, 22, 24))
     d3 = ImageDraw.Draw(s3)
-    d3.text((16, 10), "Call 241 Pass 4 (M149 pt 7a) — 3x Ear Pairs & 5x Eye Pairs (Left: F1.png uniform cut | Right: Built)", fill=(235, 235, 235), font=f18)
+    d3.text((16, 10), f"{TITLE_PREFIX} — 3x Ear Pairs & 5x Eye Pairs (Left: F1.png uniform cut | Right: Built)", fill=(235, 235, 235), font=f18)
 
     def paste_pair_xywh(img_dst, draw_dst, title, xywh, sc, x, y):
         bx = (xywh[0], xywh[1], xywh[0] + xywh[2], xywh[1] + xywh[3])
@@ -350,33 +348,35 @@ def compose_sheets(metrics, f1_full, f1_cut, built, blink, im_3q, im_prof, emb_l
     # ---- SHEET 4: M149 pt 7(b) — Lower Face Pair (120,480,520,260) + Seat Frame vs V1 ----
     s4 = Image.new("RGB", (1520, 1180), (22, 22, 24))
     d4 = ImageDraw.Draw(s4)
-    d4.text((16, 10), "Call 241 Pass 4 (M149 pt 7b) — Lower Face (120,480,520,260) & Seat Frame vs V1", fill=(235, 235, 235), font=f18)
+    d4.text((16, 10), f"{TITLE_PREFIX} — Lower Face (120,480,520,260) & Seat Frame vs V1", fill=(235, 235, 235), font=f18)
 
     # Top row: Lower face (120,480,520,260) -> box (120,480,640,740) = 520x260 at 1.400x = 728x364 each
     paste_pair_xywh(s4, d4, "Lower Face & Chin/Jowls 1.4x", (120, 480, 520, 260), 1.4, 16, 62)
 
-    # Bottom row: Seat frame (2720x1530) vs V1.png (2752x1536) — plain uniform-scale cuts!
+    # Bottom row: Seat frame vs V1.png (2752x1536) — plain uniform-scale cuts!
     v1_w, v1_h = v1_full.size
     sc_v1 = 732.0 / v1_w
     sc_seat = 732.0 / seat.width
     v1_thumb = uniform_crop(v1_full, (0, 0, v1_w, v1_h), sc_v1)
     seat_thumb = uniform_crop(seat, (0, 0, seat.width, seat.height), sc_seat)
-    d4.text((16, 444), f"V1.png box=(0,0,{v1_w},{v1_h}) scale={sc_v1:.4f}x | Built Seat 2720x1530 scale={sc_seat:.4f}x", fill=(215, 215, 220), font=f14)
+    d4.text((16, 444), f"V1.png box=(0,0,{v1_w},{v1_h}) scale={sc_v1:.4f}x | Built Seat {seat.width}x{seat.height} scale={sc_seat:.4f}x", fill=(215, 215, 220), font=f14)
     s4.paste(v1_thumb, (16, 466))
     s4.paste(seat_thumb, (764, 466))
 
-    # Bottom collar/head 1.0x close-up from full 2720x1530 seat vs V1
+    # Bottom collar/head close-up from seat vs V1 (uniform scale matching 530x300!)
     v1_head_box = (1110, 400, 1640, 700)
-    seat_head_box = (1100, 460, 1630, 760)
-    d4.text((16, 888), f"Seat Head+Collar 1.000x | VR Poker - R4 V1 - 2720x1530.png box={v1_head_box} | Built 2720x1530 box={seat_head_box}", fill=(215, 215, 220), font=f14)
+    seat_ratio = seat.width / 2720.0
+    seat_head_box = tuple(int(round(v * seat_ratio)) for v in (1100, 460, 1630, 760))
+    seat_head_scale = 1.0 / seat_ratio
+    d4.text((16, 888), f"Seat Head+Collar | VR Poker - R4 V1 - 2720x1530.png box={v1_head_box} scale=1.000x | Built {seat.width}x{seat.height} box={seat_head_box} scale={seat_head_scale:.3f}x", fill=(215, 215, 220), font=f14)
     s4.paste(uniform_crop(v1_full, v1_head_box, 1.0), (16, 910))
-    s4.paste(uniform_crop(seat, seat_head_box, 1.0), (764, 910))
+    s4.paste(uniform_crop(seat, seat_head_box, seat_head_scale), (764, 910))
     s4.save(os.path.join(OUT_DIR, "sheet4_lower_face_and_seat.jpg"), quality=93)
 
     # ---- SHEET 5: 6x Closed Lids + 3/4 + Full-Head Profile + Film/Rough Ember Lit & Lamp-Out ----
     s5 = Image.new("RGB", (1520, 1260), (22, 22, 24))
     d5 = ImageDraw.Draw(s5)
-    d5.text((16, 10), "Call 241 Pass 4 — 6x Closed Lids, 3/4, Full-Head Profile (with margin) & Ember Lit / Lamp-Out (Film + Rough)", fill=(235, 235, 235), font=f18)
+    d5.text((16, 10), f"{TITLE_PREFIX} — 6x Closed Lids, 3/4, Full-Head Profile (with margin) & Ember Lit / Lamp-Out (Film + Rough)", fill=(235, 235, 235), font=f18)
 
     # Row 1: 6x closed lids left & right (195,250,115,75) -> wait 6x = 690x450 each -> 1396w!
     bl_L = uniform_crop(blink, (195, 250, 310, 325), 6.0)
@@ -401,6 +401,19 @@ def compose_sheets(metrics, f1_full, f1_cut, built, blink, im_3q, im_prof, emb_l
 
 
 def main():
+    global OUT_DIR, RAW_DIR, TITLE_PREFIX
+    args = sys.argv[1:]
+    i = 0
+    while i < len(args):
+        if args[i] == "--out-dir" and i + 1 < len(args):
+            OUT_DIR = os.path.abspath(args[i + 1])
+            RAW_DIR = os.path.join(OUT_DIR, "raw")
+            i += 2
+        elif args[i] == "--title" and i + 1 < len(args):
+            TITLE_PREFIX = args[i + 1]
+            i += 2
+        else:
+            i += 1
     os.makedirs(RAW_DIR, exist_ok=True)
     seat_src = "/tmp/sal_body_155/out/stills/seated.film.v1cam.png"
     seat_dst = os.path.join(RAW_DIR, "built_seat_2720x1530.png")
@@ -411,14 +424,27 @@ def main():
     v1_full = Image.open(REF_V1).convert("RGB")
     f1_cut = f1_full.crop(F1_CUT_BOX)
     built = Image.open(os.path.join(RAW_DIR, "built_rest_front_700x740.png")).convert("RGB")
-    blink = Image.open(os.path.join(RAW_DIR, "built_blink_front_700x740.png")).convert("RGB")
-    im_3q = Image.open(os.path.join(RAW_DIR, "built_3q_left_600x600.png")).convert("RGB")
-    im_prof = Image.open(os.path.join(RAW_DIR, "built_profile_left_600x600.png")).convert("RGB")
-    emb_lf = Image.open(os.path.join(RAW_DIR, "built_ember_lit_film_600x600.png")).convert("RGB")
-    emb_of = Image.open(os.path.join(RAW_DIR, "built_ember_lampout_film_600x600.png")).convert("RGB")
-    emb_lr = Image.open(os.path.join(RAW_DIR, "built_ember_lit_rough_600x600.png")).convert("RGB")
-    emb_or = Image.open(os.path.join(RAW_DIR, "built_ember_lampout_rough_600x600.png")).convert("RGB")
-    seat = Image.open(seat_dst).convert("RGB")
+
+    # Fast front-only preview mode if blink/full raws aren't rendered yet
+    blink_path = os.path.join(RAW_DIR, "built_blink_front_700x740.png")
+    prof_path = os.path.join(RAW_DIR, "built_profile_left_600x600.png")
+    if not (os.path.exists(blink_path) and os.path.exists(prof_path) and os.path.exists(seat_dst)):
+        dummy_700 = Image.new("RGB", (700, 740), (218, 218, 218))
+        dummy_600 = Image.new("RGB", (600, 600), (218, 218, 218))
+        blink = Image.open(blink_path).convert("RGB") if os.path.exists(blink_path) else dummy_700
+        im_3q = dummy_600
+        im_prof = Image.open(prof_path).convert("RGB") if os.path.exists(prof_path) else dummy_600
+        emb_lf = emb_of = emb_lr = emb_or = dummy_600
+        seat = Image.open(seat_dst).convert("RGB") if os.path.exists(seat_dst) else Image.new("RGB", (2720, 1530), (120, 120, 120))
+    else:
+        blink = Image.open(blink_path).convert("RGB")
+        im_3q = Image.open(os.path.join(RAW_DIR, "built_3q_left_600x600.png")).convert("RGB")
+        im_prof = Image.open(prof_path).convert("RGB")
+        emb_lf = Image.open(os.path.join(RAW_DIR, "built_ember_lit_film_600x600.png")).convert("RGB")
+        emb_of = Image.open(os.path.join(RAW_DIR, "built_ember_lampout_film_600x600.png")).convert("RGB")
+        emb_lr = Image.open(os.path.join(RAW_DIR, "built_ember_lit_rough_600x600.png")).convert("RGB")
+        emb_or = Image.open(os.path.join(RAW_DIR, "built_ember_lampout_rough_600x600.png")).convert("RGB")
+        seat = Image.open(seat_dst).convert("RGB")
 
     metrics = measure_all(
         np.array(f1_cut, dtype=np.float32),
@@ -431,6 +457,7 @@ def main():
         np.array(seat, dtype=np.float32),
         np.array(im_prof, dtype=np.float32),
     )
+    metrics["meta"]["task"] = TITLE_PREFIX
     mpath = os.path.join(OUT_DIR, "call241_metrics.json")
     with open(mpath, "w") as f:
         json.dump(metrics, f, indent=2)
