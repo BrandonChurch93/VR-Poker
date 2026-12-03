@@ -104,7 +104,10 @@ export const rowsOf = (plan, game) => {
     world.tick = tick;
     const p = plan.pieces.find((x) => x.startTick <= tick && tick < x.stopTick) ?? null;
     if (p) {
-      world.room.radio = { pieceId: p.id, since: p.startTick };
+      // As the room does (stepRadio of src/scenes/room/room.ts): `since` is the tick the piece's first sample
+      // sounded, or would have, so tick less since is the place in the piece. The sound system reads that and
+      // nothing more (the manager's call 191, M101).
+      world.room.radio = { pieceId: p.id, since: p.startTick - p.offsetTicks };
       world.room.radioQueue.offsetTicks = p.offsetTicks;
       last = p;
     } else {

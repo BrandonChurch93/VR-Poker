@@ -107,6 +107,8 @@ them. The seventh owner's first part of it (the tool and the file, 950d6fc6) is 
   `tools/` calls `useBook(`.
 - WHAT CHANGED IN THE TAKES (MEASURED by `sound:drawdiff`, main 7c7f3f10 against step 1):
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Take | Rows | Plays | Plays whose piece changed | By sound (changed of plays) |
 |---|---|---|---|---|
 | review.hand, seed 27 | 365 | 338 | 86 | cards.deal 45 of 56, money.push 26 of 26, cards.slide 8 of 8, cards.toss 3 of 3, cards.flip 2 of 5, table.knock 2 of 4 |
@@ -156,6 +158,8 @@ them. The seventh owner's first part of it (the tool and the file, 950d6fc6) is 
 
 Asked by the lead at 4:32 PM MT. MEASURED on the takes' own rows of the sound log, row against row.
 A row is one line of the sound log: a tick, a sound, a piece, a level.
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Take | Rows of the log | Rows that differ | Of them `cards.deal` | Rows of any other sound that differ | Piece changed | Tick changed | Level -0.90 dB (flight 30 ticks) | +0.30 dB (38) | +0.45 dB (39) | +0.75 dB (41) |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -243,12 +247,16 @@ Every `cards.deal` row of the review hand (seed 27), in the log's order:
 
 Takes' sha256:
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Take | main 7c7f3f10 | step 1 (ef6c1b4d) | step 2 (89ef5797) |
 |---|---|---|---|
 | review.hand, seed 27 | 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d | 91bec63a1814e122dc0ad08d4a767a2ad1d55bd5b0b75390343f6ed0f7496473 | 9dbb9a2a9e946ebaaeba741f50deec327a5a613229774c43d493c927490b1246 |
 | night, seed 2 | 10d25168509e1535b99d3933b3511e155cd90b6c4b9e40db6d950a314ecc77db | f2b7f81c299521fd77b63c7535e47cb4a32d70972fdd6f53ed960376b47c0f66 | 82b2d4383724590cd0a54f85c8980d326ad269511225db2229cdcb2a8bd1f392 |
 
 The three join commands on the review hand (all exit 0, all MEASURED):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | | step 1 | step 2 |
 |---|---|---|
@@ -261,6 +269,8 @@ The three join commands on the review hand (all exit 0, all MEASURED):
 | `sound:takepeak -- --take ...`: true peak, verdict, loudness | -0.82 dB (-0.8153), "No fault", -20.268 LUFS | -0.82 dB (-0.8153), "No fault", -20.268 LUFS |
 
 The nights through `sound:nightguard -- --seeds <n> --page`, one at a time (all exit 0, MEASURED):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays).
 
 | Night | | Holds | Samples | Time | Deepest change | Stretches, with no voice | Rows, started | Hair samples |
 |---|---|---|---|---|---|---|---|---|
@@ -304,6 +314,8 @@ whole run and his own on the join's worktree pass; otherwise he joins at ef6c1b4
   (3) Step 2's naming to the manager, with the tables above.
 
 ## Every command I ran, with its time (MEASURED on this machine: 4 cores)
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Command | Time |
 |---|---|
@@ -479,6 +491,8 @@ WHERE THE TRUE PEAK STANDS OVER -1 dB (the brief's job 2 (a)), MEASURED with
 nothing more of it. The true peak is the mixer's own measure (`tools/lib/mixer.mjs` lines 172 to
 204): the samples and three points between each pair, by a sinc of 12 samples.
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | take, tree | true peak | highest sample | points over -1 dB | places | largest over | loudness, gate / no gate |
 |---|---|---|---|---|---|---|
 | review hand s27, first set (opus), e50fbfb1's sound | -0.8153 dB | -0.999999 dB | 54 (53 between samples) | 14 | 0.185 dB, tick 6856, A6.11 | -20.263 / -22.330 LUFS |
@@ -494,6 +508,8 @@ on my machine (`peakplaces.*.json`); they go with it.
 
 MEASURED on a clean worktree of main fd119af6 (join 31), 2:43 to 2:59 PM MT, set beside the sixth
 owner's rows of join 31's trial tree (below, "JOIN 31's TREE"):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | take | holds | samples | ms | deepest change | limiter stretches, with no voice | rows, started | samples over -1 dB after the page's guard |
 |---|---|---|---|---|---|---|---|
@@ -675,6 +691,8 @@ a lower force will, and then the mark of piece 1 is used.
 
 ## Every command I ran, with its time (MEASURED on this machine: 4 cores, 7.9 GB)
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | Command | Time |
 |---|---|
 | `npm ci` | 5 s |
@@ -771,6 +789,8 @@ Everything of mine is on `origin/agent/sound-limiter`. None of it is on `main`: 
 MEASURED at 12:30 PM MT on a worktree of main 02c76266 with nothing else changed in it. Both runs of
 `npm run -s sound:dealtable -- --preset P --seed N --keep` exit 0. The records name the tree
 "02c76266 (a merge of 7dcc3ef2 and ada20a52)".
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a take: SILENT LENGTHS (the take `npm run sound:dealtable` made in Node, which read no list before Dec 2, 2026, 8:20 PM MT).
 
 | take | cards | sounds | equal | same piece as the one before: by rest, by the log | starts before the leaving | mark to rest, worst | each value in ms (cards) | piece longer than the flight | tail still running at the next start of the same seat | rule 3 shut-outs | no piece left |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -882,6 +902,8 @@ BEFORE is main 02c76266. AFTER is a trial merge, commit b6a4d32a, of 02c76266 wi
 `origin/agent/core` at 76db676a, which holds the engine's de3358a1 ("B205 (b) and (c)"; checked
 with `git merge-base --is-ancestor`). It merged with no conflict, was never pushed, and nothing
 under `src/sound` differs in it from 02c76266. All MEASURED:
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | run | tree | holds | samples | ms | deepest change dB | limiter stretches, with no voice | holds with no voice | highest sample left / right dB (tick) | rows | started |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1000,6 +1022,8 @@ phase 4, B234). Each static `play` is on the tick of a piece's `stop` (14961, 26
 
 MEASURED, the page's guard (M41), before (02c76266, 12:35 and 12:50 PM MT) and after (e5103986):
 
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
+
 | | holds | deepest change (the count, M37) | the limiter's deepest | holds or stretches with no voice |
 |---|---|---|---|---|
 | take hand.whole seed 2, before | 5 (161 ms) | -1.705 dB | -1.905 dB | 0 |
@@ -1048,6 +1072,8 @@ HOLDS A NUMBER THAT THE MERGE MOVES; `npm run -s sound:played -- --check` exit 0
 played today, 69 planned, 0 UNKNOWN; 190 files read, where my branch reads 174).
 
 M41 on it, beside main 02c76266 and my own branch. All MEASURED, the page's guard on:
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | run | tree | holds | samples | ms | deepest change dB | limiter stretches, with no voice | holds with no voice | rows | started |
 |---|---|---|---|---|---|---|---|---|---|
@@ -1202,6 +1228,8 @@ nothing before every commit.
 ## How to work here
 
 Every command I ran, with its time (MEASURED on this machine: 4 cores, 7 GB of memory):
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | Command | Time |
 |---|---|

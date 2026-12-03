@@ -146,7 +146,15 @@ describe("the sound system beside the real room", () => {
     }
     expect(most).toBe(1);
     const first = log.find((e) => e.kind === "music" && e.action === "play");
-    expect(first?.offsetTicks).toBe(engine.world.room.radioQueue.index === 0 ? engine.world.room.radioQueue.offsetTicks : first?.offsetTicks);
+    // The night's first piece starts at the room's own place in it and nothing more (the manager's call 191, M101).
+    // The room's queue keeps that place only while its first piece plays, and after these ticks it has moved on:
+    // so it is read at the night's start, from a night of its own.
+    const start = run(1987, "capture").step(1);
+    expect(start.room.radioQueue.index).toBe(0);
+    expect(start.room.radioQueue.offsetTicks).toBeGreaterThan(0);
+    expect(first?.tick).toBe(0);
+    expect(first?.offsetTicks).toBe(start.room.radioQueue.offsetTicks);
+    expect(first?.offsetTicks).toBe((first?.tick ?? 0) - start.room.radio.since);
     expect(first?.source).toBe("radio");
     // The static (the manager's call M57): none while a piece plays. It starts on the tick a piece stops, and
     // its stop's fade ends on the tick the next piece starts.

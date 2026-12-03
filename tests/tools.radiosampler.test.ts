@@ -84,12 +84,12 @@ describe("the radio sampler", () => {
     // Before the first piece: no piece, and no piece was said to be due.
     expect(at(p1.startTick - 1)).toMatchObject({ pieceId: null, since: 0, nextAt: 0 });
     // A piece: from its first tick to the tick before its stop, started where the plan starts it.
-    expect(at(p1.startTick)).toMatchObject({ pieceId: p1.id, since: p1.startTick, offsetTicks: p1.offsetTicks });
-    expect(at(p1.stopTick - 1)).toMatchObject({ pieceId: p1.id, since: p1.startTick });
+    expect(at(p1.startTick)).toMatchObject({ pieceId: p1.id, since: p1.startTick - p1.offsetTicks, offsetTicks: p1.offsetTicks });
+    expect(at(p1.stopTick - 1)).toMatchObject({ pieceId: p1.id, since: p1.startTick - p1.offsetTicks });
     // The gap: no piece since the stop, and the next piece's first tick is what the room would say is due.
     expect(at(p1.stopTick)).toMatchObject({ pieceId: null, since: p1.stopTick, nextAt: p2.startTick });
     expect(at(p2.startTick - 1)).toMatchObject({ pieceId: null, since: p1.stopTick, nextAt: p2.startTick });
-    expect(at(p2.startTick)).toMatchObject({ pieceId: p2.id, since: p2.startTick, offsetTicks: p2.offsetTicks });
+    expect(at(p2.startTick)).toMatchObject({ pieceId: p2.id, since: p2.startTick - p2.offsetTicks, offsetTicks: p2.offsetTicks });
     // After the last piece no piece is due: the tick stays where it stood, in the past.
     expect(at(plan.ticks)).toMatchObject({ pieceId: null, since: last.stopTick, nextAt: last.startTick });
     // The tool's file writes no row: nothing in it builds a row of the log.

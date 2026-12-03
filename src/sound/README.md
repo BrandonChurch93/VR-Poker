@@ -33,6 +33,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (-0.1 dB), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). It prints the true peak beside -1 dB as a number. With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb` |
 | `testing/peakplaces.mjs`, `testing/peaks.mjs` | `npm run sound:peakplaces -- --take FILE [--tree DIR] [--parts] [--second] [--rate N]`: every place where the page's true peak stands over `mix.truePeakMaxDb`, with the tick and the rows that sound there; the loudness with the gate and with no gate; `--parts` each part alone |
 | `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)) |
+| `testing/listread.ts` | `readTheList()`: THE ONE FUNCTION OF THE BUILD that reads the sound's list in Node as the page reads it before a night in a capture (the manager's M100). `silentLengths()` for a night that reads none. See "How a night's lines are timed" below |
 | `testing/mouthguard.mjs` | `npm run sound:mouthguard`: one line alone at one mouth through the live player: the limiter's gain over A6.34 (M41, proof (ii)), the head turned and leaned (point 6), and the pair of clips of point 7 |
 | `testing/guardtone.mjs` | `npm run sound:guardtone`: what the fixed curve, the limiter and the two together add to a steady tone driven over the threshold (M41, proof (i)) |
 | `testing/liveplaced.mjs` | `npm run sound:liveplaced`: how long the first placed sound after the press is silent, in a live context |
@@ -93,6 +94,20 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
   `system.ts` follows `world.room.radio`. `radioAt` of `radio.ts` is only for this folder's made-up
   night and for the fetch `TUNING.musicAheadSeconds` ahead; its gap is the low end of the room's
   span (`radioGapSeconds()`), never a number of its own.
+- THE NIGHT'S FIRST PIECE STARTS PART WAY IN, AT THE ROOM'S OWN PLACE AND NOTHING MORE (the manager's
+  call 191, M101, Dec 2, 2026). The room sets `world.room.radio.since` to the tick the piece's first
+  sample sounded, or would have: before tick 0 for the night's first. The row's `offsetTicks` is
+  `tick - since`. Until that day `system.ts` added the queue's `offsetTicks` to it a second time: the
+  first piece started at twice its place in every night, and past its file's end in some (MEASURED,
+  the engine's own night, the list read: seed 2 the room's place 2,019 ticks and the row's 4,038;
+  seed 3 1,390 and 2,780; seed 1987 5,243 and 10,486 into a file of 10,125 ticks, so the player
+  started nothing and counted the row late; seeds 1 to 200: twice in 200, past the end in 38). After
+  the mend the row's place is the room's in those 201 seeds. `tests/livesound.radiofirst.test.ts`
+  holds it on the engine's own night. A tool that says what the room would say sets `since` as the
+  room does (`tick - offsetTicks`), never the tick the row starts.
+- A row the player counts late is named, not only counted: `stats().lateRows` keeps the first
+  `TUNING.skippedKept` with why ("past the file's end", "came too late"). `npm run sound:nightguard`
+  prints each late and each not-loaded row.
 - A piece plays through one small speaker: one channel (the mean of the file's two, by the browser's
   "speakers" rule), then a high-pass and a low-pass at `TUNING.radioBandHz`, from the radio's place.
 - `bed.radio_static` does not sound while a piece plays (the manager's call M57, kit/addenda/012,
@@ -168,6 +183,71 @@ The proof is a table by a tool: `npm run sound:dealtable -- --preset hand.whole 
 from the log, and writes `out/work/sound/dealtable.<preset>.s<seed>.md`: every card with its seat,
 slot, leaving tick, rest tick, piece, start tick, the mark's distance from the rest in ms and the
 place it sounds, and the counts. It exits 1 when the cards and the sounds are not equal in number.
+
+## How a night's lines are timed: the list read, or silent lengths (the manager's call M100)
+
+The page reads the sound's list before a night (`src/main.ts`, `start`: `sound.prepareList()`, then
+the word times), in live play and in a capture alike. So each line that has a voice file lasts its
+file's length: 76 of 657 lines on Dec 2, 2026 (MEASURED). A night made in Node by `startNight` with
+no list read gives every line its silent length. It is another night: seeds 2, 3 and 1987 end in
+ticks 68,407 / 97,198 / 115,189 with the list read and in 67,059 / 96,524 / 113,921 with silent
+lengths (street off, MEASURED on main 8f7245d7).
+
+- THE RULE (the manager, Dec 2, 2026, 7:36 PM MT): "Every number of a night or a take, to me or to
+  Brandon, says how its lines were timed: the list read, or silent lengths." What is said of the
+  page is measured with the list read.
+- THE ONE FUNCTION: `readTheList()` of `testing/listread.ts`. It reads `public/audio/manifest.json`
+  from disk through `sound.prepareList()` (a stand-in in `globalThis.fetch` for that one address,
+  put back as it was found), then hands the word times to the captions as `loadWordTimes` of
+  `src/main.ts` does. It throws when the list is not read or times no line. Its answer carries
+  `said`, one line to print. It cannot be undone in a process: the page's `sound` keeps its list.
+  A night with silent lengths is made in a process that never called it; `silentLengths()` gives
+  that night's line to print and throws if the list is read after all.
+- THE TOOLS: every tool of this folder that makes its own night or take in Node reads the list by
+  default and takes `--silent-lengths` for Node's old night. Its first printed line and its record
+  say which. The records and the kept takes of the two ways have different names (`.silent` in the
+  name for silent lengths).
+- A take made by `npm run take` is made in the page: the list read.
+- `tests/livesound.listread.test.ts` holds the function and the two nights of seed 2.
+- MEASURED on seed 2 (Dec 2, 2026, 7:53 PM MT): with the list read, handing the word times to the
+  captions or not moves no tick and no sound row (the same bytes of `world.sound.events`).
+
+### Every tool of this folder: what it runs, and how its lines are timed today
+
+Read by the ninth owner on Dec 2, 2026, in each tool's code. "The take's" means: the tool makes no
+take, it reads one, and its first line says how that take's lines were timed (`testing/taketimed.mjs`:
+a take of `npm run sound:nightguard` says it itself; a take of `npm run take` is the page's, the list
+read, STATED).
+
+| tool | what it runs | how its lines are timed today | committed numbers made that way |
+|---|---|---|---|
+| `nightguard.mjs` | makes a night in Node (`startNight`, night.first), or reads a take (`--take`) | the list read by default since c31e50e6; `--silent-lengths` for Node's old night; a take read: the take's | every night row in the tables of HAND-OVER.md and of this file was made BEFORE that: silent lengths. Each such table has a line at its head. |
+| `dealtable.mjs` | makes a take in Node (`startNight`, a preset) | the list read by default since Dec 2, 2026, 8:20 PM MT; `--silent-lengths` | `DEALT.md` and `dealt/*.json`: made again with the list read (before: silent lengths, tree cb4ce944). The sixth owner's table of the cards in HAND-OVER.md: silent lengths. |
+| `takepeak.mjs` | reads a take, renders it | the take's | the rows review.hand seed 27 and hand.whole seed 1987 of this file's table and of the hand-overs: takes of `npm run take`, the list read (STATED) |
+| `peakplaces.mjs` | reads a take, renders it | the take's | the seventh owner's table of places: the review hand a take of `npm run take` (the list read, STATED), the night of seed 2 a take of `sound:nightguard -- --take-only` of that day (silent lengths) |
+| `drawdiff.mjs` | reads two takes, renders nothing | each take's | the eighth owner's tables of rows that differ: review.hand seed 27 the list read (STATED), the nights silent lengths |
+| `mouthguard.mjs` | one line alone at a mouth, a made-up take of one row | neither: the one line plays its whole file, no night and no take of the game | M41's proofs (ii), points 6 and 7 |
+| `guardtone.mjs` | a steady tone through the guard | neither | M41's proof (i) |
+| `liveplaced.mjs` | one placed sound in a live context | neither | the times of the first placed sound |
+| `offline.ts` | the page of measures: renders the take or the row it is handed | neither by itself | none |
+| `peaks.mjs`, `room-measures.ts` | pure measures of samples | neither | none |
+| `night.ts`, `fake-audio.ts` | made-up nights and a made-up audio for the tests | neither: a line lasts the ticks the test gives it | the tests' own numbers |
+| `listcheck.mjs`, `played.mjs`, `ranked.mjs`, `dealmark.mjs` | read the list, the code or the files; no night | neither | `PLAYED.md`, `ranked.json`, the marks of `tuning.ts` |
+| `listread.ts`, `taketimed.mjs` | the one function that reads the list in Node; the reader of a take's word | they are the rule | none |
+
+Tests that make a night in Node with `startNight` and read no list (silent lengths): `tests/livesound.dealhand.test.ts`
+(hand.whole, seed 2) and `tests/livesound.radiofirst.test.ts` (the first two ticks of a night, and 9,000
+ticks of seed 1987, where it holds only the radio's rows' places). `tests/livesound.listread.test.ts`
+makes both nights of seed 2.
+
+WHAT MOVED IN `DEALT.md` WHEN THE TAKES WERE MADE AGAIN WITH THE LIST READ (MEASURED, Dec 2, 2026):
+no count. hand.whole seed 2: 27 cards, 27 sounds, same piece as the one before 0 by rest and 5 by
+the log, worst mark to rest 4.4 ms, values -3.4 (7), +3.8 (8), +4.4 (12), piece longer than the
+flight 14, tail still running 4, shut-outs 0, no piece left 0: all as before. review.hand seed 27:
+27, 27, 0 and 4, 4.4 ms, -3.4 (8), +3.8 (8), +4.4 (11), 12, 3, 0, 0: all as before. What moved is the
+ticks of the cards and nothing else in a row: hand.whole seed 2: the 20 dealt cards stand on the same
+ticks, the 7 drawn cards 46 ticks later (cards_swapped 5917, 6724, 6862 became 5963, 6770, 6908);
+review.hand seed 27: the 20 dealt cards 8 ticks later, the 7 drawn cards 44 ticks later.
 
 ## The start (addendum 005)
 
@@ -393,6 +473,8 @@ night fits one render. `--take FILE` reads one take of `npm run take` instead. T
 out/work/sound/.
 
 MEASURED, 2 December 2026, the room on, the guard off:
+
+HOW THESE LINES WERE TIMED (a line added by the ninth owner on Dec 2, 2026; the manager's call M100; the table is not made again and no number of it is changed): the rows of a night: SILENT LENGTHS (Node's night of `npm run sound:nightguard`, which read no list before commit c31e50e6 of Dec 2, 2026; every line lasted its silent length, a night the page never plays); the rows of a take review.hand or hand.whole: THE LIST READ where the take was made by `npm run take` (the page's own take; STATED, the take holds no word on it).
 
 | take | ticks | highest sample, left / right | samples over -1.0 dB | holds | time over | deepest change |
 |---|---|---|---|---|---|---|
