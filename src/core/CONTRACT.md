@@ -15,7 +15,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | `world.game` | `src/game` | `view` (the `TableView` of `src/game/events.ts`: night, hand, stage, whose turn, every seat's money, the pot, the player's cards), `pending` (what the game waits for, from whom), `happenings` (this tick's `GameEvent`s), `waitingSince` |
 | `world.things` | `src/scenes/table` | `list` of every loose thing: `id`, `kind`, `p`, `q`, `v`, `w`, `asleep`, `heldBy`, `where` (`table`, `floor`, `hand`, `man`, `air`, `away`), `owner`, `data` |
 | `world.hands` | `src/hands` | `left`, `right` (wrist, pinch, curl, `holds`, `grip`, `gripBlend`), `head`, `reading` (moves inside the commit wait), `moves` (moves that commit this tick), `presses` |
-| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince` (section M); at a cut `cut`, `cutOf`, `before`, `carried` (section K) |
+| `world.men` | `src/scenes/sal`, `vince`, `donnie` (each writes only `world.men.<its man>`) | `action`, `variant`, `actionSince`, `busyUntil`, `lookAt`, `lineId`, `lineSince`, `temper`, `tells`, `tellSince` (section M); at a cut `cut`, `cutOf`, `before`, `befores`, `carried` (section K) |
 | `world.room` | `src/scenes/room` | `lamp`, `fan`, `beads`, `neon`, `radio`, `marks` |
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
 | `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
@@ -179,6 +179,7 @@ A cut is an action started over one that had not run out: on the puppet step it 
 | `carried` | What his hands held on the cut's tick and on the puppet step before it (a thing the cut action's keys put into his hand on the cut's very step was never drawn there: it stays where it was and is not carried), one row a thing: `what` (`glass`, `cigar`, `cards`, `deck`, `card`, `stack`, `roll`), `hand` (`L` or `R`) and `from` (where the stand-in had the thing then, room space, metres). A thing still on its way from a cut before stays in the list with the place it has reached. Empty when nothing was held and nothing is on its way. His fan at rest in his left hand is not in it: it stays in that hand. |
 | `from` | As before: the stand-in's two hands and trunk on the action's first tick. |
 | `before` | What he was doing before the action he is doing now, in `cutOf`'s shape (`action`, `variant`, `since`, `line`, `lineSince`), written at EVERY start, an idle's too, cut or not; null until his first start. `actionSince` is the tick the one before ended or was left. For a drawer whose own row is longer than the action (the action runs out while the row still plays), or whose idle rows move him: it eases out of the row it was playing. `idlePick` moves only when an idle begins, so at the start that follows an idle it is still that idle's number. An action that began and was followed on one and the same tick (an idle of no length, when a pick of his own follows the end of an action on the same puppet step) was never drawn and is never named in `before`. |
+| `befores` | The starts before the action he is doing now, newest first, each in `before`'s shape; `befores[0]` is `before`. It holds every start whose `since` is less than 9 puppet steps (`BEFORES_STEPS`; the stand-in's longest eased move at a cut, `CUT_MOVE_MOST_SECONDS`, 0.6 s) before `actionSince`, and the one before those, where the chain ends. Written with `before`, on the same starts; empty until his first start. For a drawer that eases out of a row: when an action starts inside the ease of the start before, the rows he was still easing out of are in this list (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT). The stand-in does not read it. |
 | `idlePick` | The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle` begins, from the seeded stream `<unit>.idle` and from no other, so no other draw of the night moves. A drawer with idle performances of its own plays row `idlePick % rows` from `actionSince`; for any count of rows from 2 to 16 the row is never the same twice running (`idlePickAfter` in `puppet/system.ts`; `tests/men.idle.test.ts`). The stand-in does not read it. An idle is not an action: a move that starts over an idle has `cut` false. |
 | `lineAtStart`, `lineSinceAtStart` | The line as it stands on the first tick of the action he is doing. Kept only so that `cutOf.line` and `cutOf.lineSince` can be written at the next cut. |
 
@@ -187,7 +188,7 @@ A cut is an action started over one that had not run out: on the puppet step it 
 - The bound the test holds: at a cut no hand and no held thing of the stand-in moves further in one puppet step than the same man's largest move of that thing inside a whole action of the same night (the smallest of the three seeds), and no held thing leaves a hand without a move of its own.
 - `cutsForTest.eased` (`puppet/system.ts`) is the test's switch to step a night with the cuts as they were before. Nothing else may set it.
 
-## L. A look's three from-points (Dec 2, 2026, 2:46 PM MT; the lead's word of 2:30 PM MT)
+## L. A look's from-points: three for the faces, one for the stand-in (Dec 2, 2026, 2:46 PM MT; the lead's word of 2:30 PM MT; the fourth 6:06 PM MT)
 
 A new look can begin inside the look before. The drawn head waits and then takes its seconds (`look.headFollowSeconds`), the shoulders longer, so each part must start from where it is. The face keeps no memory: the slice holds it.
 
@@ -199,7 +200,8 @@ A new look can begin inside the look before. The drawn head waits and then takes
 
 - Who writes them: `look()` and `init` of `src/scenes/sal/puppet/system.ts`, and no one else. `look()` takes the three from the faces' `lookFromNow(world, man, T, config)` (`src/faces/live.ts`), read BEFORE `lookPoint`, `lookAt` and `lookSince` are written, with `T` the tick the slice is written for. `init` writes the same straight-ahead point into all three.
 - Null (the default of `stillMan`) means a slice of the old kind: the face starts the three parts from `lookFromPoint`. Never write `[0, 0, 0]` for "none": the face reads that as a point in the room.
-- The stand-in's own head and eyes (`puppet/pose.ts`) still start from `lookFromPoint`, so they start from where the drawn head is. `headPointNow` of `pose.ts` is no longer called by the engine.
+- THE FOURTH POINT, `lookFromStand` (`Vec3 | null`; Dec 2, 2026, 6:06 PM MT, the lead's ruling). Where the STAND-IN's own head aimed when the look began: `tidy3(headPointNow(s, T, k))` of `puppet/pose.ts`, read in `look()` BEFORE any field of the new look is written, beside `lookFromNow`. `init` writes the straight-ahead point into it. Who reads which: the stand-in (`lookAt` and `headPointNow` of `puppet/pose.ts`) reads `lookFromStand`, and `lookFromPoint` only where `lookFromStand` is null; the faces (`src/faces`) read `lookFromEyes`, `lookFromPoint` and `lookFromShoulders` and never `lookFromStand`.
+- Why two points for two heads. The stand-in's head arrives in 3 to 6 puppet steps (0.2 to 0.4 s); the faces' head waits 0.1 s and takes 0.5 s. From 2:46 PM to 6:06 PM MT the stand-in started from `lookFromPoint`, the faces' head. A look begun under 0.6 s after the look before then threw the DRAWN head (`pose.facing`, what `draw.ts` turns the head by) back toward the look before in one step. MEASURED by `src/capture/testing/looktick.ts`, whole nights of seeds 2, 3, 1987, main 7c7f3f10 | join 814db8cf | with `lookFromStand`: looks begun under 0.6 s after the look before whose first step turns the drawn head more than 0.5 rad 21 | 52 | 21, 32 | 71 | 32, 27 | 105 | 27; the largest such first step, Sal 1.3926 | 1.4991 | 1.3926 rad (join: seed 2, tick 15732, Donnie to deck, 12 ticks after the look before began), Vince 1.3009 | 1.3444 | 1.3009 (join: seed 2, tick 31964, Sal to deck, 12 ticks after), Donnie 1.3125 | 1.4043 | 1.3125 (join: seed 3, tick 95604, Sal to Vince, 12 ticks after). The faces' look (`lookAtTick`) is not changed by the fourth point. Held by `tests/men.lookstand.test.ts`.
 - MEASURED in the game itself, whole nights of seeds 2, 1987 and 3, every tick, the faces' `lookAtTick`, the largest turn in one tick: head yaw before 0.781 to 0.802 rad, after 0.054 to 0.060 rad (the config's seconds allow 0.1047); shoulders before 0.142 to 0.192 rad, after 0.0112 to 0.0117 rad (allowed 0.0194). The chained sha256 of `world.game` and `world.talk` did not move, and no bound of `tests/men.cuts.test.ts` moved by a millimetre.
 
 
@@ -217,3 +219,22 @@ A new look can begin inside the look before. The drawn head waits and then takes
 - Who writes it: the two places of `src/scenes/sal/puppet/system.ts` that read `r.tellOn` and `r.tellOff`, and no one else. It is written as a new object each time, never changed in place.
 - The stand-in does not read it. Nothing of `world.game` or `world.talk` reads it.
 - The test: `tests/men.tells.test.ts`, whole nights of seeds 2, 1987 and 3, every tick, the three men.
+
+## N. Sal's ordered rows whole, and the gate (Dec 2, 2026, 4:10 PM MT; the lead's rulings on item 116 of 3:38 PM and 4:00 PM MT, the manager's M78)
+
+All of this stands behind ONE key, `game.orderedRowsWhole` of `config/showcase.json`. It is false today. With it false no line of this section runs and no field of it is written.
+
+With the key true:
+
+| What | Where | What it holds |
+| --- | --- | --- |
+| `ROWS_WHOLE_MEN` | `src/core/world.ts` | The men whose ordered rows play whole and gate the game: `["Sal"]`. Vince and Donnie come into it only with rows of their own and the manager's word (M78). |
+| `world.men[man].engineUntil` | optional field | The tick the engine's own seconds of his action end. Written at each start. `actionUntil` may be later (below). Absent with the key false. |
+| `world.men[man].actionUntil` | as before | For an action the game orders (kind "game") of a man of `ROWS_WHOLE_MEN` that has a built row: `actionSince` plus the longer of the engine's seconds and the row's drawn seconds, `drawnSeconds(unit, action, variant)` of the scene's `seconds.json`. Where the built row is shorter, the engine's seconds stand. |
+| his queue | `world.men[man].queue` | An order that comes while such a row runs is put at the end of the queue and starts when the row is over, first come first run. None is dropped and none cuts the row. |
+| the gate | `mayMove` of `src/game/system.ts` | A man's step waits while a man of `ROWS_WHOLE_MEN` other than himself is inside an action the game ordered (`tick < busyUntil`). The player's step (seat "You") is never asked. |
+| `gameSystem().gateWaits()` | `src/game/system.ts` | `{ rows, bySeat }`: for tests and measures only, the ticks each seat waited and the row it waited behind. Not in the world, not in a take. |
+
+- The three reactions and the sip are as they were: they are not ordered by the game and they gate nothing.
+- The player's step cannot be held. So "deal the draw" for You may wait in Sal's queue while the game has already told the swap. The tick his hands begin it is `world.men.Sal.action === "deal the draw"`, `args[0] === "You"`, `actionSince`. The table's part (keeping the swap's cards waiting until that tick) is the table owner's.
+- The test: `tests/men.rowswhole.test.ts`. Key false: the three standing nights, to the tick and the chained sha256. Key true: every ordered row whole, no order dropped, the player's step never held, no step held longer than the row it waited behind.

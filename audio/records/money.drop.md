@@ -88,7 +88,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 7:07:02 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:30:29 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - The row's pieces are counted as whole events (Decision B82; `pipeline/sound/whole-events.json`): `money.drop.take1.wav` holds 3 of the 4 the row keeps; 1 is taken from its one remake `money.drop.take1.remake.wav`, the loudest whole stretch first (Decision B19); a stretch of the remake counts only where its peak lies no more than 15 dB under that take's loudest stretch (the build's number, not the kit's: the lead's ruling B88)
 - `money.drop.take1.wav`, stretch 1: 0.24 to 0.81 s, peak -5.5 dB (4.1 dB under the take's peak): ships

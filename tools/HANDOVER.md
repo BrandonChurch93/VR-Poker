@@ -1,7 +1,9 @@
 # Hand-over of tools/ (branch agent/tools)
 
-This file has five hand-overs. The newest is first.
+This file has seven hand-overs. The newest is first.
 
+- Part 7: from /root/tools_owner_seven to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 4:16 PM MT.
+- Part 6: from /root/tools_owner_six to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 2:20 PM MT.
 - Part 5: from /root/tools_owner_five to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 12:36 PM MT.
 - Part 4: from /root/tools_owner_four to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 10:22 AM MT.
 - Part 3: from /root/tools_owner_three to its successor, on the branch `agent/tools-m36`. Written Wed Dec 2, 2026, 8:47 AM MT.
@@ -9,6 +11,288 @@ This file has five hand-overs. The newest is first.
 - Part B: the earlier hand-over, from sampler_builder to tools_owner_two, left as it was written (its parts 1 to 3).
 
 Every claim is labelled MEASURED, STATED or UNKNOWN. Nobody in this build has heard a sound, and I could not hear either.
+
+---
+
+## Part 7. From tools_owner_seven (from 3:14 PM MT, Dec 2, 2026; written Wed Dec 2, 2026, 4:16 PM MT)
+
+READ 7.3 FIRST (the render), then 7.6 (what is open), then 7.4.
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples, off a file or off a record. I say what was measured, not how anything sounds or looks.
+
+### 7.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). Nothing of mine is on main unless a join took it. Nothing was forced or rebased. Every merge was made with the two `-m` lines. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought. I wrote in `tools/` and `tests/tools.*` only; no line of `package.json` changed. The two merges of agent/pipeline-sound (d0802c1a and 7e5394f1, both on the lead's word) brought the buyer's files into this branch; I changed none of them.
+
+My commits, oldest first:
+
+- e33c48d9: Sound Sampler 11 plays the seven cut pieces by name (the first job of 6.7; kit/addenda/013, section 3.6).
+  - tools/lib/samplers.mjs: `REMADE_PIECES` names the seven (cigar.ash.1 to 3, watch.button.1 to 3, peanut.ashtray.1). The `cigar.ash` row has `blindWords: true`.
+  - tools/sampler.mjs: `remadePlanOf` finds each of the seven by its name in the list (public/audio/manifest.json). It no longer looks for takes named `.note`. From `record.sfx[]` of each piece it reads `cardLine`, the buyer's one line on how the piece was cut. For the ash it also reads `wordCut.described.words`, a tool's words on the cut. A piece without `cardLine`, or an ash piece without the words, stops the tool before anything is made, and the tool names the piece. The tool writes no line of its own.
+  - The card of a piece: the sound's name, what it is meant to sound like, the record's line, and at its foot the file it was made from. The ash's cards have one more small block headed "A tool's words on this cut, not a hearing: " (the lead's ruling A of 3:19 PM MT). The words are read at render time and never copied.
+  - The opening card (the lead's ruling B): "7 sounds of the game, each played once: the cut pieces of M61 to M63, by name (kit/addenda/013, section 3.6)." and "Each card: the sound's name, what it is meant to sound like, the line of its record, and at its foot the file it was made from. Nobody in the build has heard any of these."
+  - New checks: `everyPieceOneOfTheSeven`, `everyCardLineWhole`, `everyCardLineTheRecords`, `everyToolsWordsTheRecords`. THE OLD CHECK NAME `everyPieceBoughtOnANote` IS NOW `everyTakeBoughtOnANote` (the lead's ruling C): it holds that the take each piece was cut from is one bought on a note (its name ends `.note.wav` or `.note.remake.wav`). A reader of an older record finds the old name there.
+  - The record's `order[]` rows carry `cardLine`, `cardLineAsDrawn` and, for the ash, `toolsWords` (`words`, `head`, `asDrawn`, `from`). The cards list has the line in its notes. `--remade --list` prints the seven and their lines and makes nothing.
+  - tools/lib/cards.py and tools/lib/cardvideo.mjs: a block marked `"tell": true` comes back as drawn (`told`), so a check can hold the drawn words against the record's.
+  - tests/tools.sampler.test.ts: 8 tests on made-up records.
+- 95056a09: the manager's sentence for the levels card of a file made again (his call M73, 3:19 PM MT; the lead's mail of 3:25 PM MT). `oneGainWords` of tools/talkreview.mjs prints one of his two sentences, every number from the record:
+  - Where the peak limit took something off the hand at the gain given: "Every file made again shares one gain, G dB. That is U dB under Test Talk 01 to 09 (N dB), because at N dB the peak limit took T dB off Test Talk NN."
+  - Where it took nothing off: "Every file made again shares the gain of Test Talk 01 to 09, N dB."
+  - Before either stands "Made again, after Test Talk NN." (it was there before; the lead let it stand). The old closing sentence ("So a voice is ... lower ...") is gone.
+- 2799beb9: the third case (the lead's ruling of 3:34 PM MT). Where the hand in the room's own gain is the smaller of the two, the hand is never tried at the gain given and neither of the manager's sentences is true. The tool then makes nothing, exits 1 and names the case with its numbers (`noSentenceFault`). It prints no sentence of before M73 and none of its own. This stop comes before the stop of the floor (-2.28 dB).
+- d4a13c31: the merge of main 7c7f3f10.
+- aee2fa60: the blind tool's words on all seven cards of Sound Sampler 11, and the manager's call M76 (the lead's mail of 3:43 PM MT).
+  - tools/lib/samplers.mjs: all three rows of `REMADE_PIECES` have `blindWords: true`. This was MY decision (M76 names the seven); the lead agreed at 3:55 PM MT.
+  - tools/sampler.mjs: an answer of the blind tool that describes a sound prints as before, under "A tool's words on this cut, not a hearing: ". An answer that describes no sound is not printed. That card says, in the manager's words (`NO_DESCRIPTION_WORDS`): "The listening tool gave no description of this piece." The tool never guesses this from the words. It reads the buyer's mark `record.sfx[].wordCut.described.describesNoSound` (`NO_DESCRIPTION_FIELD`, true or false) when the field is in the list. Where the field is not there, it holds the ids in one list beside the cards' code: `NO_DESCRIPTION = ["watch.button.2"]`. `describesNoSound(id, entry, held)` is the one place that decides.
+  - The record's `order[].toolsWords` keeps the answer word for word (`words`), `noDescription: true` and `by` where the answer is not printed, `asDrawn` for what the card shows.
+  - tests/tools.sampler.test.ts: one more test, which names M76.
+- d0802c1a: the merge of agent/pipeline-sound at ec314578 (the buyer's ship: the seven cuts, the tape's loop of 6.300 s), on the lead's word of 3:43 PM MT, for the render. THE RENDER OF THE THREE FILMS RAN AT d0802c1a (7.3).
+- c6707763: Test Talk 11 and 12, Vince's laugh made again, two cuts for Brandon's ear, neither shipped (the manager's call M75).
+  - `node tools/talkreview.mjs --again --one-gain DB --take FILE --piece peanut --laugh short` makes Test Talk 11; `--laugh whole` makes Test Talk 12. Each is the piece "peanut" whole, as Test Talk 07 played it, with the sound of row C6.21 taken from a cut of the laugh's new take OUTSIDE public/audio: `audio/trials/laugh/short` or `audio/trials/laugh/whole` (the buyer's folders, its commit db0ff437; `LAUGH` of tools/talkreview.mjs names them once).
+  - The tool reads the cut's `record.json` (`laughSwapOf`): `row`, `seconds`, `marks[]`, `marksPass`, and of `files.opus` the `file`, `seconds`, `lufs`, `peakDb`, `sha256Whole`. It makes nothing from a record that is not whole, from a file under public/audio, or from a file whose sha256 is not the record's. The mix sets the row from the cut's `lufs` and `peakDb`, as it sets a shipped row from the list's.
+  - The laugh has a card of its own after the opening card, 8 s in silence (`LAUGH.cardSeconds`, my number, agreed by the lead at 4:00 PM MT). Its words (`LAUGH_TITLE`, `LAUGH_SAYS`, `laughLines`) are the manager's frame of M75, point 7; the length, the count of marks and each missed mark's clause are read from the cut's record at render time (the clause is the buyer's `detail` up to its first ";"). The lead read both cards against M75 and agreed word for word.
+  - Row C6.21's own card keeps the game's caption ("Heh."): the cut changes the sound, not the script.
+  - The film's record has a block `laugh` (cut, row, file, sha256, seconds, decoded seconds, the record's file and sha256, the take and its span, the marks, the card's lines, the row that ships and is not played) and the row has `notShipped`. New check: `laughFromItsCut`.
+  - `--again --piece peanut` WITHOUT `--laugh` now stops with "Test Talk 11: NOT MADE ..." (the peanut with the row that ships is no longer a film of its own; no name is used twice). `--laugh` without `--again --piece peanut` is a usage error.
+  - tests/tools.talkreview.test.ts: 6 more tests, on made-up records.
+- 7e5394f1: the merge of db0ff437 of agent/pipeline-sound (the laugh's two trial cuts: 17 files added, none changed, none shipped), so that the two films can be made on a clean tree of this branch. THE RENDER OF THE TWO LAUGH FILMS RAN AT 7e5394f1 (7.3).
+- The commit that holds these words (read `git log -3` for its name).
+
+NOT MERGED BY ME: agent/pipeline-sound at 959ff129 (the buyer's push of 3:57 PM MT). It changes the list's seven `described` blocks (it adds `describesNoSound`, `asks`, `answers`, `describesASound`, `cardLine`) and time stamps, and no sound file. Sound Sampler 11 as delivered was made at ec314578 and was NOT made again on 959ff129 (the lead's word of 4:00 PM MT): the cards would read the same.
+
+### 7.2 MEASURED: the tests
+
+- On d0802c1a (the commit of the three films): `npx tsc --noEmit` exit 0. `npx vitest run tests/tools.`: 19 files, 247 passed, 0 failed, 52.3 s.
+- On 7e5394f1 (the commit of the two laugh films): `npx tsc --noEmit` exit 0. `npx vitest run tests/tools.`: 19 files, 253 passed, 0 failed, 51.8 s.
+- The whole `npx vitest run` on 7e5394f1, alone on the machine, in the foreground, 4:03:18 to 4:15:44 PM MT, exit 1: 161 files: 157 passed, 1 failed, 3 skipped. 1,787 tests: 1,748 passed, 1 failed, 38 skipped. 745.10 s.
+  - The one failure is not mine and I did not mend it: tests/pipeline-faces.test.ts, "row_moods.json is what the script's how and to give today, and names only moods of the table". The test expects `"C6.21": [["amused",0.9,0]]`; the file has `[["amused",0.6,0]]`.
+  - tests/sound.notebuy.test.ts passes here, with "the laugh's string is the script's" (the buyer's branch is in this one up to db0ff437).
+  - The three files skipped skip themselves: tests/faces.body.sal.test.ts (8 tests), tests/look.winding.test.ts (4), tests/faces.head.test.ts (8). Not mine.
+- The commit that holds these words changes tools/HANDOVER.md alone; tsc and the tools' tests were run again on it before the push (the count is in the hand-over mail).
+
+### 7.3 The render (MEASURED; read from each film's record, bytes and sha256 counted again on the mp4)
+
+Three films, in a clean worktree at d0802c1a (npm ci exit 0, `git status --short` empty before and after), commands 1, 2, 3 and 5 of 6.7 with the mark word for word, 3:48:18 to 3:50:43 PM MT, all exit 0. Mailed to the lead at 3:52 and 3:53 PM MT with records, cards lists, numbers.txt and ten stills.
+
+- The take `review.hand`, seed 27: sha256 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d, 188,567,440 bytes, 365 sound rows (363 play, 2 stop). `tape.hiss` has 0 rows in it: the tape's new loop does not change Test Talk 10. 28 s to make.
+- "VR Poker - Sound Sampler 10 - The Radio - 1280x720.mp4": 96.5 s, 2,895 frames, 4,452,616 bytes, sha256 2afa956ac41a9d19ec3293a2b516b3dd2209235c03a36ef93afd9d773e3ad323. -20.45 LUFS, true peak -1.44 dB. One gain +15.62 dB; heldByPeak true; the peak hold took off 0 dB. 14 checks, all true. 29 s.
+- "VR Poker - Test Talk 10 - One Hand At The Table In The Room - 1280x720.mp4": 190 s, 5,700 frames, 6,601,021 bytes, sha256 d321d01ddce916ecb31561e0a89c1b546ebbf30be174d6ae7fa9fdbc3ffdc6a9. -21.03 LUFS, true peak -1.21 dB. One gain -1.9135 dB: the gain given is -1.78 dB, the hand's own -1.6541 dB (-1.1979 by the mix), and at -1.78 dB the peak hold took 0.1335 dB off the hand. The floor is -2.28 dB. 205 sounds played, 0 skipped. 9 checks, all true. 81 s. The levels card's sentence, from the record: "Made again, after Test Talk 09. Every file made again shares one gain, -1.91 dB. That is 0.13 dB under Test Talk 01 to 09 (-1.78 dB), because at -1.78 dB the peak limit took 0.13 dB off Test Talk 10."
+- "VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720.mp4": 25 s, 750 frames, 8 cards, 7 sounds, 1,057,715 bytes, sha256 e9c95fd76551b687ba3073ef33a637d949f206250a7f327c0a2bcede0257e8dd. -25.06 LUFS, true peak -1.03 dB. One gain +7.96 dB; heldByPeak true; the peak hold took off 0 dB. 13 checks, all true: frames, video, audio, program, truePeak, cardsWhole, everyNamedPiece, everyFootNamesItsTake, everyTakeBoughtOnANote, everyPieceOneOfTheSeven, everyCardLineWhole, everyCardLineTheRecords, everyToolsWordsTheRecords. 7 s. The card of watch.button.2 shows the manager's sentence; its record keeps the answer "Silence.".
+
+Two films of the laugh, in a second clean worktree at 7e5394f1 (npm ci exit 0, `git status --short` empty before and after), apart from the three above, 4:00:10 to 4:02:37 PM MT, all exit 0. Mailed to the lead at 4:03 PM MT with records, cards lists, numbers.laugh.txt and four stills. The lead read both laugh cards against M75, point 7, and agreed them word for word before the render (4:00 PM MT).
+
+- The take made again there: the same sha256 as above. 26 s.
+- "VR Poker - Test Talk 11 - The Peanut In Sal's Glass - 1280x720.mp4" (`--laugh short`): 31.5333 s, 946 frames, 13 cards, 1,051,914 bytes, sha256 7c18441f41430454e77471f852cd35a898cb460a750dc00b23dd06919adc1056. -21.28 LUFS, true peak -6.52 dB. Made at -1.9135 dB; alone it would have +1.3261 dB; heldByPeak false; the peak hold took off 0 dB. Row C6.21: audio/trials/laugh/short/opus/voice/C6.21.ogg, sha256 7ec49fe709b8e3f9ee4306378e87438d455bee0d69d8e76ce95c39f08c4cf6fe, 0.925 s; row gain -0.4 dB, not held. 8 checks, all true: frames, video, audio, program, everyLineCaptioned, truePeak, cardsWhole, laughFromItsCut. 60 s.
+- "VR Poker - Test Talk 12 - The Peanut In Sal's Glass - 1280x720.mp4" (`--laugh whole`): 35.4667 s, 1,064 frames, 14 cards, 1,253,327 bytes, sha256 41e90f6a615a43dfe94e06b4b7d7e566fbd93e17f44a806f2fd3ea07459aa361. -21.45 LUFS, true peak -5.93 dB. Made at -1.9135 dB; alone it would have +1.4952 dB; heldByPeak false; the peak hold took off 0 dB. Row C6.21: audio/trials/laugh/whole/opus/voice/C6.21.ogg, sha256 00db55f7eebf1a6e3b8423846d744eedd593643c3a44cf12d23505a7c6ac3af4, 4.86 s; row gain +0.2 dB, held by its peak 1.0 dB under the voice level. The same 8 checks, all true. 61 s.
+- The one gain of both is Test Talk 10's, -1.9135 dB: it is worked out from the hand in the room and the gain given alone, so a dry film cannot move it. The third case did not come.
+- The cut's record says SHORT passes the manager's three marks and WHOLE misses two (the widest silence 0.77 s; the length 4.860 s). STATED by the buyer's record; my tool prints it and does not measure it.
+- Both films read the list of what ships with sha256 f8bde38e635a6104..., the list Test Talk 10 was made from.
+
+The differences to the films before, as mailed (numbers.txt, parts A, C and D):
+
+- Test Talk 10 against 09, the two takes: play rows 309 to 363, stop rows 1 to 2; no id new, none gone; `cards.deal` 2 to 56 rows. Row gains: bed.room_tone and bed.radio_static 1 to 0.501187 (-6.00 dB); bed.fan_motor and bed.street 1 to 0.707946 (-3.00 dB); bed.neon 0.6 to 0.424768 (-3.00 dB); fan.tick, each of 223 rows, -3.00 dB. The static: before, one row never stopped, under 30 to 190 s of the film; now 56.87 to 60.35 s of the film.
+- Sampler 10 against 08: the static sounds at 26 to 29 s, 49 to 52 s and 72 to 75 s (row gain 0.501187); before, one looping row from tick 0, never stopped, under all 96.5 s.
+- Sampler 11's seven: 0.33, 0.38, 0.28, 0.085, 0.068, 0.051 and 0.27 s; list peaks -22, -19, -24.2, -19.9, -20.1, -19.7 and -4.3 dB; the list has no loudness for any (each is under 0.4 s).
+
+How any of the films sounds or looks to a person is UNKNOWN.
+
+### 7.4 For the next owner
+
+1. If the buyer's tip 959ff129 (or a later one) is joined to main, the list carries `describesNoSound` for each of the seven. The tool then reads the field and the held list `NO_DESCRIPTION` in tools/sampler.mjs is no longer used for those entries. When the lead says so, take the held list and its fallback out, with the test that names M76 changed to hold the field alone. Do not take it out before the field is on main.
+2. Sound Sampler 11 was made at ec314578. If the lead asks for it again on a later tip: `node tools/sampler.mjs --remade --mark "..."` (7 s), with `--replace` if a file of that name is in deliver/. Run `--remade --list` first: it prints the seven and their lines and makes nothing.
+3. Test Talk 11 and 12 are films for Brandon's ear. If he picks a cut and the buyer ships it, the swap is not needed for that row any more: the lead then says whether `--laugh` and `LAUGH` stay. Until then `--again --piece peanut` needs `--laugh`.
+4. The third case of the one gain (2799beb9) makes nothing and exits 1. If it ever comes, the lead takes it to the manager for a sentence; the tool writes none.
+5. The kit and the addenda win over this file.
+
+### 7.5 What cost time, so that it does not cost you
+
+- The whole `npx vitest run` takes about 12.5 minutes and must run in the foreground, alone. Do not start it beside a render. I started one at 3:38 PM MT and killed it by its pids at 3:44 PM MT when the render's tip was named; it gave no count.
+- A leading `sleep` is blocked on this machine: wait with `until ...; do sleep 1; done`. A job in the background needs `(set -m; cmd >log 2>&1 &)`.
+- A trial tree: `git worktree add --detach /tmp/NAME COMMIT`, link node_modules, copy the ONE file being tried, run with `--out out/work/...`. Never copy all of tools/ into it and never push from it.
+- A render tree: `git worktree add --detach /tmp/NAME COMMIT`, `npm ci` (about 40 s), `git status --short` must print nothing, deliver/ must be empty or hold no film of the same name.
+- An opening card holds three blocks and the levels whole, not four: the first trial of the laugh's films failed `cardsWhole` and made no film. A card of its own was the mend.
+- `npx tsc --noEmit` does not see a name imported twice in a test; vitest does.
+
+### 7.6 What is open
+
+- Nobody has heard any of the five films. Whether the static's place, the beds' level, the seven cut pieces or either cut of the laugh is what Brandon wants is UNKNOWN until he has heard them.
+- The tool's words on the seven cards are a tool's answers, not a hearing. The six printed are: "Bullet ricochet followed by an explosion.", "A ping pong ball bouncing", "Someone shushing.", "A person speaking." (twice) and "An engine is idling."; the seventh, "Silence.", is not printed (M76). They are shown as the record has them, by the lead's ruling A and M76. What they say about the pieces is UNKNOWN.
+- In Test Talk 11 and 12 the laugh's row plays about 7 and 6 dB higher against the other lines than the C6.21 that ships does in Test Talk 07 (STATED by the buyer at 3:46 PM MT; the lead told the manager, item 143). The films' records hold each row's gain.
+- The 8 s of the laugh's card is my number (`LAUGH.cardSeconds`); the lead agreed it. It makes each of the two films 8 s longer than the peanut's rows alone.
+- This branch holds agent/pipeline-sound up to db0ff437. A join of agent/tools-m36 to main therefore brings the buyer's ship (ec314578) and its 17 trial files of the laugh (audio/trials/laugh/, pipeline/sound/trialcuts.mjs) with it. That is the lead's to weigh.
+- agent/pipeline-sound at 959ff129 is not in this branch (see 7.1). Until it is on main, `describesNoSound` is read from my held list for watch.button.2.
+- Test Talk 11 as the peanut with the row that ships (the film of 6.7) no longer exists as a command: the laugh missed (the lead's mail of 3:34 PM MT) and M75 took its number for the SHORT cut.
+- A film made at -1.78 dB itself was not tried for Test Talk 11 or 12: both were made at -1.9135 dB (0 dB taken off) and each has 0 dB taken off at its own, higher gain.
+
+---
+
+## Part 6. From tools_owner_six (from 1:24 PM MT, Dec 2, 2026; written 2:20 PM MT, brought up after the render, about 3:00 PM MT)
+
+READ 6.8 FIRST (the render and its false check), then 6.7 (the films to come), then 6.4.
+
+The branch is `agent/tools-m36`. `agent/tools` stays where it is. Nobody in this build has heard a sound, and I could not hear either: every number below is read off samples, off a file or off a record. I say what was measured, not how anything sounds or looks.
+
+### 6.1 What is pushed
+
+origin/agent/tools-m36 holds everything below (read `git ls-remote origin agent/tools-m36` for the tip's name). Nothing of mine is on main unless a join took it. Nothing was forced or rebased. Every merge was made with the two `-m` lines. `git status --short references/approved` printed nothing before every commit. No call to ElevenLabs or to any paid service, no credential used, nothing bought. I wrote in `tools/` and `tests/tools.*` only; no line of `package.json` changed. The two merges of agent/pipeline-sound (d0802c1a and 7e5394f1, both on the lead's word) brought the buyer's files into this branch; I changed none of them.
+
+My commits, oldest first:
+
+- 140a140e: two things.
+  - The radio's sampler follows the game (M57). tools/radiosampler.mjs no longer writes its own rows. It runs the game's own sound system (`createSoundSystem({ gameSounds: false })` of src/sound, over `emptyWorld`) and takes the rows that system writes. So the static sounds in the gaps between two pieces only, with the game's own fades and the game's own gain. The opening card and the stretch after the last piece are silent, and the cards say so. New checks: `staticInAGap`, `staticUnderNoPiece`, `noStaticBeforeTheFirstPiece`, `noStaticAfterTheLastPiece`, `silentBeforeTheFirstPiece`, `theRadiosPlace`. `--out DIR` makes a trial under out/work/ and nothing goes to deliver/.
+  - Two new numbers in tools/lib/samplers.mjs, added at the end (01 to 09 are as they were): `RADIO_M57` ("the radio, with M57") is 10, `REMADE` ("remade pieces") is 11. The file made by tools/radiosampler.mjs is now "VR Poker - Sound Sampler 10 - The Radio - 1280x720". `node tools/sampler.mjs --remade` makes "VR Poker - Sound Sampler 11 - Remade Pieces - 1280x720" (M56, M59).
+- 422741a2: the merge of main 5786a043.
+- 23f62d6c: three things, after the lead's rulings of 1:50 PM MT.
+  - A file of test talking made again (M59). `node tools/talkreview.mjs --again --one-gain DB --take FILE` makes the hand in the room again as Test Talk 10 (it follows 09). The same with `--piece peanut` makes the peanut again as Test Talk 11 (it follows 07). The numbers are in `AGAIN` of tools/talkreview.mjs. Both are made at one gain: the SMALLER of the gain given (`--one-gain`, the nine's -1.78 dB) and the own gain of the hand in the room on the tree the tool runs on (the mix's gain less what the peak hold takes off). `mix.truePeakMaxDb` is not relaxed. If the hand's own gain is more than 0.5 dB under the gain given (under -2.28 dB for -1.78), the tool makes nothing and prints both numbers. The first run writes `one-gain.10.json` beside the film; the peanut's run reads the same take and works the hand's gain out again, so the order of the two runs does not matter. The record's `program.oneGain` names the gain given, the hand's own gain, this file's own gain, the shared gain, the difference to files 01 to 09 in dB and the floor. `--out DIR` makes a trial.
+  - Remade Pieces is read from the tree. The pieces played are those of sound/sounds.json whose `take_file` in the list's record ends `.note.wav` or `.note.remake.wav` (sound_buyer_five's mail of 1:40 PM MT: no other field marks a take bought again on a note). Fewer than the seven of M56 is a film of fewer, not a failed check; the name stays. The opening card names the M56 pieces not played. The check `everyPieceBoughtOnANote` holds every piece played to such a take. With no such take in the list the tool exits 1 with "nothing to play" and makes nothing.
+  - The radio sampler's record says, in `static.theMusicsStopFade`, that a piece's stop fade is the game's own 0.05 s here, where Sampler 08 had 0.1 s (the lead's ruling 3).
+- fdf01633: the merge of main 99e57c88.
+- The commit that holds these words (Part 6 as it stood at 2:20 PM MT: 9c66aa04).
+- 198a0dee: the merge of main 990e839f. 8aabb4d3: the merge of main fd119af6 (join 31). THE RENDER RAN AT 8aabb4d3 (6.8).
+- The commit that holds the mend of 6.8 and these words (read `git log -3` for its name), and the merge of main after it.
+- e0142b86 (before the two merges above): the cards' list for the other two tools (after the lead's word of 2:23 PM MT, which asks for cards lists with the render). tools/radiosampler.mjs and tools/talkreview.mjs write `NAME.mp4.cards.txt` beside the record, as the groups' sampler does: one line a card in the order played, with the second it comes up, how long it is up, what it is and its foot. `cardsListText` and `writeCardsList` of tools/lib/cardvideo.mjs make it from the cards as drawn and the frames each is shown for. MEASURED on the trial tree of 2:18 PM MT: the three mp4 are the same byte for byte with it (the same sha256 as before); the lists have 9, 47 and 13 cards and end at 96.50, 190.00 and 25.13 s.
+
+tools/lib/audiochecks.mjs: sound_buyer_five's 179 lines (ad30f58e) stand in this folder by the lead's word of 1:50 PM MT. MEASURED by search: no name of that part clashes with a name of the tools; the file parses and the tools' tests pass with it. The tools' owner owns the file from here.
+
+tools/mix.mjs was free to me for the keys `mix.trimDb` and `mix.radioStaticFadeSeconds`. It needed no change: the trims ride on the rows' gains, which src/sound/log.ts writes, and the mixer reads the rows.
+
+### 6.2 MEASURED
+
+Tests on fdf01633. `npx tsc --noEmit`: exit 0. `npx vitest run tests/tools.`: 19 files, 238 pass, 0 failed, 51 s. The whole `npx vitest run`, alone on the machine: on fdf01633, in the foreground, 2:04:31 to 2:13:55 PM MT, exit 0: 143 files: 140 pass, 3 skipped, 0 failed. 1,574 tests: 1,552 pass, 22 skipped, 0 failed. 563.8 s. (One worker of a run I had started in the background, and that was stopped, ran beside its first 25 s. Nothing else ran beside it.) The commits after fdf01633 are this text and merges of main.
+
+The trial of the render's commands, three times, each on a trial tree that was never pushed, with `--out out/work/trial/a`: on the tips of 1:30 PM MT; on fdf01633 with `origin/agent/sound-limiter` 0244d2cb and `origin/agent/pipeline-sound` 05731579 (finished 2:02 PM MT); on fdf01633 with main bf4e5d24, sound-limiter 0174f674 and pipeline-sound f2bd22b1 (finished 2:18 PM MT). The numbers below are the same on all three. The three mp4 of the last two trials are the same byte for byte (sha256 2afa956ac41a9d19..., ed4e6c226de79665..., 3cf21f5fcc359df4...; 4,452,616, 6,627,443 and 916,517 bytes).
+
+- The take `review.hand`, seed 27, 9,600 ticks: sha256 70dd324a2ef16547743b91c78722c14e275f73b5e90248d180117c6849908a32, 188,397,498 characters, 365 sound rows. (The take of Test Talk 09, made again at 3b25ed4c: sha256 70b31622..., 310 rows.)
+- "VR Poker - Sound Sampler 10 - The Radio - 1280x720.mp4": 96.5 s, 2,895 frames, 4.45 MB. -20.45 LUFS, true peak -1.44 dB. One gain, +15.62 dB over the game's level; `heldByPeak` true. 14 checks, all true. The static sounds at 26.0 to 29.0 s, 49.0 to 52.0 s and 72.0 to 75.0 s, with fades of 0.3 s, at the row gain 0.501187 (-6.00 dB); -48.81 LUFS in the full part of a gap. Nothing sounds from 0 to 6 s (the opening card) nor from 95 to 96.5 s.
+- "VR Poker - Test Talk 10 - One Hand At The Table In The Room - 1280x720.mp4": 190 s, 5,700 frames, 6.63 MB. -20.99 LUFS, true peak -1.22 dB. 205 sounds played, 0 skipped. 9 checks, all true. Its own gain: -1.4172 dB by the mix, 0.4847 dB taken off by the peak hold in three tries (read back out of the coder -0.79, -0.926, -1.219 dB), so -1.9019 dB. That is smaller than -1.78, so the shared gain is -1.9019 dB: 0.12 dB under files 01 to 09, inside the bound of 0.5 dB. At exactly -1.78 dB the file read back -0.989 dB, 0.011 dB over the limit. The highest sample is at 54.4452 s of the take (84.45 s of the film), voice A6.43.
+- "VR Poker - Test Talk 11 - The Peanut In Sal's Glass - 1280x720.mp4": 25.1333 s, 754 frames, 0.92 MB. -21.58 LUFS, true peak -5.84 dB. Made at -1.9019 dB; alone it would have +1.65 dB. `heldByPeak` false. 7 checks, all true. (File 07, STATED in Part 4: -21.47 LUFS, -5.73 dB, 25.13 s. At -1.78 dB a trial of 11 read -21.46 LUFS and -5.73 dB.)
+- "Sound Sampler 11 - Remade Pieces": exit 1, nothing made, because no `.note` take is in the list (sound_buyer_five, 1:40 PM MT: every new take of the seven missed a mark). On a made-up list with two pieces marked `.note` (a trial only; the tree was put back, `git status --short public` printed nothing): 10 s, 2 sounds, -22.69 LUFS, true peak -1.06 dB, gain +8.43 dB, 9 checks all true.
+
+One finding on the AAC coder, mended in the tool. The same sound multiplied a second time (handed true peak -1.495 dB both times) came back from the coder at -0.97 dB where the first pass had read -1.219 dB. The peak hold then took 0.13 dB more and the check `program` failed. Cause: the last bits of the samples differed between the two multiplies (Part 5.2 has the same coder behaviour on file 09). Mend: `heldAt` of tools/talkreview.mjs. A file made at its own gain is written from the very sound its own peak hold settled on; it is not made a second time.
+
+The take of Test Talk 10 against the take of Test Talk 09 (both `review.hand` seed 27; old at 3b25ed4c, new on the trial tree; a scratch script read the two sound logs):
+
+- Play rows 309 to 363, stop rows 1 to 2. No id is new and none is gone. One id changed its count: `cards.deal`, 2 rows to 56.
+- The beds' row gains: bed.room_tone 1 to 0.501187 (-6.00 dB); bed.fan_motor 1 to 0.707946 (-3.00 dB); bed.neon 0.6 to 0.424768 (-3.00 dB); bed.street 1 to 0.707946 (-3.00 dB); bed.radio_static 1 to 0.501187 (-6.00 dB); fan.tick, each of 223 rows, -3.00 dB.
+- In the mix, before the film's one gain: the list's loudness of every bed is the same on both trees and `mix.bedsBelowVoiceDb` is 24 on both, so the mixer brings each bed to -43 LUFS as before, and the row's gain rides on that. So each bed stands lower by its trim: bed.room_tone -43 to -49 LUFS, bed.fan_motor -43 to -46, bed.neon -47.44 to -50.44, bed.street -43 to -46, bed.radio_static -43 to -49. The film's one gain is 0.12 dB lower on top (-1.78 STATED for 09, -1.9019 for 10).
+- `cards.deal` 2 to 56 is the sound engine's change (tests/livesound.dealhand.test.ts: one sound a card dealt and drawn). It is not a tool's.
+- The static. Old: one play row before the take's first tick, never stopped, so under all 190 s of Test Talk 09. New: play at tick 1612, stop at tick 1803 with a fade of 18 ticks (0.3 s): 26.87 to 30.35 s of the take, which is 56.87 to 60.35 s of the film. It is the one gap between the two radio pieces of the hand (radio.last_kiss_goodnight stops at tick 1612, radio.niles_blues plays at tick 1821; the same ticks in both takes).
+
+The static in Sampler 08 (read off the old tool's rows at 3b25ed4c, not off the delivered file): one play row at tick 0, looping, never stopped, so under all 96.5 s: under the opening card, under each piece, in the gaps and after the last piece.
+
+The peanut's rows, Test Talk 11 against Test Talk 07 (3b25ed4c against the trial tree of 2:18 PM MT; a scratch script read script/lines.json, the list and the shipped files): 6 rows on both (C6.19 to C6.24). 0 of 6 changed its shipped file (sha256 the same), its seconds, its loudness or its peak in the list. One row's words in script/lines.json changed: C6.21, in `how` ("one short laugh, it escapes him" to "laughing, caught off guard, quick"), `tag`, `sound_lead` ("chuckles" to "laughs") and `v4`. Its shipped file is the one of before (sha256 215623700d93...). So on these tips Test Talk 11 differs from 07 by its gain (-1.9019 against -1.78 STATED), its number and its cards' words, and by no sound row.
+
+### 6.3 What is not done
+
+- THE RENDER was made once, at 8aabb4d3, and one check was false: 6.8 has it whole. Sound Sampler 10 of that render is whole and in `deliver/` of /tmp/render32 on my machine; the lead holds its record. Test Talk 10 and 11 of that render are not for delivery. No second render was made (the lead's ruling of 2:50 PM MT).
+- The mend of 6.8 is pushed and tried on a trial tree. It has not been through a render in a clean worktree.
+- Sound Sampler 11 from the seven shipped pieces, read by name with a card line from each record: not started. It is the first job (6.7).
+- The three differences read again on the render's tree: not sent. 6.2 has the trial's measures; the scripts are scratch (6.7 says what they read). They must be read on the tree of the next render in any case.
+- The one gain of the nine delivered files is STATED as -1.78 dB in this file, to two decimals. I did not measure the nine. UNKNOWN beyond two decimals.
+
+### 6.4 Next steps for a fresh owner, in order
+
+1. `git checkout agent/tools-m36`, `npm ci`, read this Part, then 5.6, 4.6, 3.6 and A7 (still true).
+2. The render, only on the lead's word with a commit he names (6.7: at the new buyer's tip, after the first job of 6.7). A clean worktree (`git worktree add --detach /tmp/NAME COMMIT`, `npm ci` there, `git status --short` prints nothing). Then these five commands and nothing else, with the mark word for word (MARK is the sentence of Part 5; add `--replace` only if a file of the same name is in deliver/):
+   1. `npm run -s take -- --preset review.hand --out out/work/takes/review.hand.s27.take.json`
+   2. `node tools/radiosampler.mjs --mark "$MARK"`
+   3. `node tools/talkreview.mjs --again --one-gain -1.78 --take out/work/takes/review.hand.s27.take.json --mark "$MARK"`
+   4. `node tools/talkreview.mjs --again --one-gain -1.78 --take out/work/takes/review.hand.s27.take.json --piece peanut --mark "$MARK"`
+   5. `node tools/sampler.mjs --remade --mark "$MARK"`
+3. If command 3 prints that the gain is under -2.28 dB, nothing is made: send both numbers to the lead and stop (the lead's ruling 1).
+4. Command 5 makes nothing until the first job of 6.7 is done (today it looks for `.note` takes and none ships).
+5. Mail the lead, never Brandon: the mp4s, each `.record.json`, each cards list, one still of each kind of card (the tools' own pictures: `work/radio/`, `work/in-room/`, `work/peanut/`, `work/remade_pieces/` under the films' folder, `000.png` the opening card). For each film: name, bytes, sha256, seconds, LUFS, true peak, the one gain, `heldByPeak` and what the peak hold took off, every check, the minutes. If a check is false, send the record and mend nothing in the render.
+6. With it, the differences to the film each follows, MEASURED on the render's tree: Test Talk 10 against 09 (6.2 has the trial's; make the take again and read the two logs), Test Talk 11 against 07 (the peanut's rows: file, seconds and loudness of each on the old tree and the new), Sampler 10 against 08 (where the static sounds).
+7. Before any hand-over: the whole `npx vitest run`, alone on the machine, in the foreground, and state the count.
+
+### 6.5 Commands and their minutes (MEASURED today)
+
+| Command | Minutes |
+| --- | --- |
+| `npm ci` in a new worktree | 0.1 (6 s) |
+| `npm run -s take -- --preset review.hand --out ...` | 0.5 (26 to 28 s) |
+| `node tools/radiosampler.mjs --mark ... --out ...` | 0.5 to 0.75 (29 s; 45 s in the render) |
+| `node tools/talkreview.mjs --again --one-gain -1.78 --take ... --mark ... --out ...` | 1.2 to 1.7 (71 to 101 s; 83 s in the render) |
+| the same with `--piece peanut` | 0.8 to 1.0 (47 to 59 s; it now tries the hand at the gain given too) |
+| `node tools/sampler.mjs --remade --mark ... --out ...` | under 0.1 when nothing is made; 0.1 to 0.2 for a film of two pieces |
+| `npx tsc --noEmit` | under 0.1 (1 s) |
+| `npx vitest run tests/tools.` | 0.9 (51 s) |
+| the whole `npx vitest run`, alone | 9.4 (563.8 s) |
+| `git worktree add --detach` of the repo, with `node_modules` linked | 0.2 |
+
+### 6.6 Things that are easy to get wrong
+
+- Run the whole `npx vitest run` in the foreground. Started in the background here, it was stopped with its shell after 20 s (exit 143), and one worker lived on for 25 s more.
+- Never copy all of `tools/` into a trial tree: it wrote over the buyer's part of tools/lib/audiochecks.mjs once (put back the same minute, never pushed). Copy the files you changed, by name.
+- `--one-gain -1.78` is GIVEN, not measured: it is given on the command line of commands 3 and 4, nowhere else. The tool takes the smaller of it and the hand's own gain, less what the peak hold takes off the hand at the gain given (6.8); do not read the record's `theNinesGainGivenDb` as a measure of the nine.
+- The peanut's run needs the same `--take` as the hand's run. It works the hand's own gain out from that take; without it the tool stops.
+- A card's words must fit the card: the check `cardsWhole` failed twice on longer words for the made-again line, and the words were shortened, not the check.
+- The trial trees on my machine (/tmp/trial01, /tmp/trial02, /tmp/old09) and /tmp/cmp (two scratch scripts that compare takes and a piece's rows) are outside git; none is needed by a fresh owner.
+
+### 6.7 The films to come, and what each needs from the tool (the lead's words of 2:40 and 2:50 PM MT; kit/addenda/013, sections 3.5 and 3.6, M59 and M61 to M65)
+
+Nothing below is built unless it says so. The minutes with "about" are my guess, not a measure.
+
+The lead's ruling of 2:50 PM MT: all the films are made once more, by the next tools' owner, at the new buyer's tip (sound_buyer_six, started 2:50 PM MT on `agent/pipeline-sound`; its message to the lead names the tip, each of the seven cuts and one line a card). The manager wants one status when the films are ready and the laugh's result is known either way. If the laugh misses, Test Talk 11 is not made and the status says so in one line.
+
+What a render at the buyer's tip needs that today's did not:
+
+- The seven pieces ship as cuts in place of the old seven, so the beds and the hand's sounds may differ: the take is made again on that tree (command 1), never copied from another tree.
+- Sound Sampler 11 must read the seven pieces by name (the first job below). Today's tool finds nothing.
+- Test Talk 10 and 11 need the mend of 6.8 (pushed). Read `program.oneGain.takenOffAtTheGainGivenDb` in both records: it must be the same number in both.
+- Test Talk 11 is made only if C6.21's new take passed its marks and ships.
+- Two tests fail on main fd119af6 from the manager's change of C6.21's direction in script/lines.json, neither the tools': tests/pipeline-faces.test.ts ("row_moods.json is what the script's how and to give today") and tests/sound.notebuy.test.ts ("the laugh's string is the script's"). Their owners are mending them. Name them with a whole run until they pass; do not mend them.
+
+"Sound Sampler 11 - Remade Pieces", from the seven cut pieces (cigar.ash 1 to 3, watch.button 1 to 3, peanut.ashtray.1), each once:
+
+- THE FIRST JOB (the lead's ruling 4 of 2:50 PM MT), not started: make the sampler's set read those seven pieces by name, and a card line from each piece's record. The buyer writes into each record from which take and how the piece was cut. If the field is not there the tool stops and says so; it never writes a line of its own. A test on made-up records, then a trial with `--out` on the pieces of the tree. The points below were written before that ruling: where they say the tool finds the pieces by `take_file`, the ruling stands instead (by name: the seven ids are in `REMADE_PIECES` of tools/sampler.mjs; read `remadePlanOf`). Ask the lead for the field's name in the buyer's record before writing a word of the card.
+- The command: `node tools/sampler.mjs --remade --mark "$MARK"`, in a clean worktree at a commit the lead names. MEASURED on a made-up list of two pieces: under 0.2 minutes. Seven pieces: about 0.3 minutes.
+- What the tool does already. It plays every piece of sound/sounds.json whose `record.sfx[].take_file` in public/audio/manifest.json ends `.note.wav` or `.note.remake.wav`, in the order of sound/sounds.json, each once. The takes addendum 013 cuts from are named so (cigar.ash.piece1.note.wav, cigar.ash.piece2.note.remake.wav, cigar.ash.piece3.note.wav, watch.button.piece1.note.wav, watch.button.piece1.note.remake.wav, peanut.ashtray.piece1.note.remake.wav). So if the sound files' owner writes into `take_file` the take each piece is cut from, the seven come up with no change to the tool. Each card's foot names that take ("bought take: NAME"). Fewer than seven is a film of fewer, and the opening card names the ones not played.
+- What the tool does not do yet, and addendum 013, section 3.6, asks for: "Each card says the piece is cut from a longer take, and the ash's cards name the filter."
+  - Where: `pieceOf` of tools/sampler.mjs takes a piece's fields from the list (add the cut and the filter there); `cardsOf` writes a piece's card (add one block with the words; keep the foot as it is, it holds two rows at most); the record's `order` rows and `cardsListOf` (add the same words to the notes).
+  - What it reads. `record.sfx[]` has `cut: { start, end }` on every piece today (seconds of the file in `take_file`; MEASURED on today's list: watch.button.1 reads `{ start: 0, end: 0.25 }`). No field names a filter today. The exact request for the sound files' owner, through the lead: file public/audio/manifest.json (written by pipeline/sound), `record.sfx[]` of cigar.ash.1 to 3: one field that says the filter in plain words (for example `filter: "high-pass, 300 Hz, second order, over the whole take before the cut"`); why: the card must name the filter, and the tool reads it and does not copy it.
+  - Words for the card, as a start: "Cut from a longer take: seconds A to B of NAME." and "Filtered before the cut: WORDS."
+  - Checks to add beside `everyPieceBoughtOnANote`: every piece played says its cut on its card; every piece whose record has a filter names it on its card.
+  - The opening card and the tool's messages say "bought again on a note". After addendum 013 the take is bought on his note and the piece is a cut of it. Read those words again against 013 (tools/sampler.mjs, `cardsOf`, the `named` branch; `remadePlanOf`'s message).
+  - Tests: tests/tools.sampler.test.ts has made-up lists for the named sampler; add the cut and the filter there. Then a trial with `--out out/work/NAME` and read `cardsShortened` in the record: the check `cardsWhole` fails on words too long for a card.
+  - About 30 minutes with tests and a trial.
+
+Test Talk 11 with C6.21's new take (only if the laugh passes its marks; if it misses, Test Talk 11 is not made: addendum 013, section 3.6):
+
+- The commands: 1, 3 and 4 of 6.4 (the take, the hand in the room, the peanut), in a clean worktree at a commit the lead names. Command 4 needs the hand's take and works the shared gain out from it. About 2.5 minutes for the three (MEASURED today: 0.5, 1.2 and 0.9).
+- The tool needs no change that I know of. It reads the piece's rows from script/review_set.json, each row's file from the list, and the caption from the row's `spoken` ("Heh." stays). It does not read the words' times.
+- What will move, so read it and say it: the film's length and its cards' seconds (the new cut may be up to 4 s; today's is 2.54 s); the row's own level (today the card of row 3 says "held by its peak: 7.1 dB under the voice level"); the film's loudness and true peak. If the hand in the room is made again on the same tree, the shared gain is worked out again; if only the peanut is made again, the shared gain is still the hand's on that tree, so make both from one tree and one take.
+- MEASURED on fd119af6: tests/tools.talkreview.test.ts passes with the new direction of C6.21 in script/lines.json.
+- The difference to say with it: `node /tmp/cmp/dry.mjs OLDTREE NEWTREE peanut` on my machine printed, for each of the six rows, the shipped file's sha256, seconds, loudness and peak on both trees and whether its row of script/lines.json changed. The script is not pushed (a measure, not a tool); it is 30 lines: read script/review_set.json for the piece's ids, then public/audio/manifest.json and the file of each id on both trees.
+
+### 6.8 The render of 2:44 PM MT at 8aabb4d3, the false check, and the mend (after the lead's words of 2:43 and 2:50 PM MT)
+
+THE RENDER. A clean worktree at 8aabb4d3 (the pushed tip of `agent/tools-m36`: main fd119af6, join 31, under the tools). `npm ci` 6 s; `git status --short` printed nothing before and after. The five commands of 6.4 with the mark, 2:44:12 to 2:47:34 PM MT. All MEASURED.
+
+- The take `review.hand`, seed 27: exit 0, 27 s. sha256 1b1cbd67706e330f1aab5c9b93510a1d32e2c13601c043cace5b40b9ef158d9d, 188,567,428 characters, 365 sound rows.
+- "VR Poker - Sound Sampler 10 - The Radio - 1280x720.mp4": exit 0, 45 s. 4,452,616 bytes, sha256 2afa956ac41a9d19ec3293a2b516b3dd2209235c03a36ef93afd9d773e3ad323 (the trials' bytes). 96.5 s, -20.45 LUFS, true peak -1.44 dB, one gain +15.62 dB, `heldByPeak` true (the peak hold took 0 dB off in one try). 14 checks, all true. It was copied to `deliver/` of that worktree.
+- "VR Poker - Test Talk 10 - One Hand At The Table In The Room - 1280x720.mp4": EXIT 1. THE CHECK `program` WAS FALSE; the other 8 were true. Not copied to `deliver/`. 6,617,718 bytes, sha256 74121c00efa17509636f34357aae1be1617e64040832e0e5c4375d3c9fcffd25, 190 s, -21.03 LUFS, true peak -1.21 dB, 205 sounds played, 0 skipped. The hand's own gain on that tree: -1.1979 dB by the mix, 0.4562 dB taken off by its peak hold, so -1.6541 dB (read back -1.35 dB). That is larger than -1.78, so the one gain was the gain given, -1.78 dB. At -1.78 dB the sound went to the AAC coder with a true peak of -1.592 dB and came back at -0.966 dB, over the limit of -1. The peak hold took 0.1335 dB more off. So the file stood at -1.9135 dB while its cards and record said -1.78.
+- "VR Poker - Test Talk 11 - The Peanut In Sal's Glass - 1280x720.mp4": exit 0, 47 s. Made at -1.78 dB: 914,092 bytes, sha256 2a11fdb81917fdc4aafafa8bebf7161386ef171c74a4781bb815bd46cf6915fc, 25.1333 s, -21.46 LUFS, true peak -5.73 dB, `heldByPeak` false, 7 checks all true. It does not share a gain with a whole Test Talk 10, and it carries the laugh of C6.21 that Brandon's note is against. By the lead's word of 2:50 PM MT it is not the film of M65: I moved it and its record out of `deliver/` to `out/work/trial-not-for-delivery/` of that worktree, with "TRIAL not M65 - " before its name. Nobody hands it on.
+- "Sound Sampler 11 - Remade Pieces": exit 1, nothing made: no `.note` take is in the list.
+
+Nothing in the render was mended. The lead has the three records and the hand's one-gain file. The lead ruled at 2:50 PM MT: no second render on this tree; all the films are made once more by the next owner at the new buyer's tip.
+
+THE CAUSE was in the tool. Where the gain given was the smaller, the tool fixed the one gain before it had tried the hand through the coder at that gain. A lower gain can read back a higher peak after the AAC coder (5.2 and 6.2 have the same behaviour). The trials never met the case: there the hand's own gain was the smaller.
+
+THE MEND (the lead's ruling 1 of 2:50 PM MT), in tools/talkreview.mjs. Where the gain given is smaller than the hand's own, the hand is tried at the gain given through the coder first (`givenHold` in `makeInRoom`; the row gets `atTheGainGiven: { gainDb, trimDb, tries }`). What the peak hold takes off there comes off the one gain (`givenGainOf`: `takenOffAtTheGainGivenDb`), and both files are made at that. The hand's file is written from the very sound that try settled on (`heldAt`), so it is not tried a second time. The bound of 0.5 dB is on the gain the files are made with (`tooFarUnder`: under -2.28 dB nothing is made). The check `program` and the limit are as they were. The record (`program.oneGain`) and `one-gain.NN.json` name the gain given, the hand's own, what was taken off at the gain given with its tries, and the difference to files 01 to 09. The card says: "The files made again share one gain, -1.91 dB: the nine's (-1.78 dB, given to this tool) less 0.13 dB the peak limit took off the hand in the room." Longer words did not fit the peanut's opening card (`cardsWhole` false on the first trial); the words were shortened, not the check.
+
+THE TRIAL OF THE MEND, MEASURED (a trial tree at 8aabb4d3 with the mended tools/talkreview.mjs copied in, the render's own take 1b1cbd67..., `--out out/work/trial04`, 2:51 to 2:56 PM MT; never pushed, never in `deliver/`):
+
+- Test Talk 10: exit 0, 101 s (80 s on the first go). 6,622,064 bytes, sha256 05852841106cf99d3c2b17af849edb01251ac76d0b55e96fcba95b6f21d4725d, 190 s, -21.03 LUFS, true peak -1.21 dB, made at -1.9135 dB, 205 sounds played, 0 skipped, 9 checks all true (`program` true). The try at the gain given: handed -1.592 dB, read back -0.966 dB; then 0.1335 dB off, handed -1.726 dB, read back -1.212 dB.
+- Test Talk 11: exit 0, 59 s. 915,281 bytes, sha256 1a7e56ee6d9913e7950ad99c70200aab435052e27f7b15783774fa6f536b116c, 25.1333 s, -21.60 LUFS, true peak -5.87 dB, made at -1.9135 dB (alone it would have +1.6474 dB), `heldByPeak` false, 7 checks all true.
+- Both records: the gain given -1.78, the hand's own -1.6541, taken off at the gain given 0.1335, the one gain -1.9135, 0.1335 dB under files 01 to 09, the floor -2.28.
+- So with this mend a voice is 0.13 dB lower in Test Talk 10 and 11 than in files 01 to 09 on that tree. On another tree the numbers are worked out again.
+
+The whole `npx vitest run` on 994a3d85 (the mend on main fd119af6), alone on the machine, in the foreground, 2:57:36 to 3:10:08 PM MT, exit 1: 156 files: 151 pass, 2 failed, 3 skipped. 1,698 tests: 1,658 pass, 2 failed, 38 skipped. 751.6 s (12.5 minutes). The two that failed are the two the lead named on main fd119af6, neither the tools': tests/sound.notebuy.test.ts (1 of 22) and tests/pipeline-faces.test.ts (1 of 13), both from the manager's change of C6.21's direction in script/lines.json. No test of the tools failed.
+
+The three differences read again on the render's tree (8aabb4d3), with the scratch scripts: the same as the trial's in 6.2 (rows 309 to 363 and 1 to 2, `cards.deal` 2 to 56, the beds' row gains, the static at 26.87 to 30.35 s of the take; the peanut's 6 rows with 0 changed and C6.21's script row changed). The lead has them. The beds' levels in the mix were not read again on that tree.
+
+Tests with the mend: `npx tsc --noEmit` exit 0; `npx vitest run tests/tools.`: 19 files, 243 pass, 0 failed, 64.6 s (the trial ran beside it). One new test in tests/tools.talkreview.test.ts (24 tests there) holds the case of the render with its numbers.
 
 ---
 

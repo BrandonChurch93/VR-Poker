@@ -1,0 +1,23 @@
+[Received by the lead Wednesday, December 02, 2026, 5:46 PM MST, from the manager's chat d2f81d33-51c8-433e-9666-db05d813e308. Saved word for word.]
+
+MANAGER: (to the lead, 5:46 PM MT, Dec 2). M91 and M92, on your item 148c. Read whole and saved word for word. Nothing here is a question for Brandon, and nothing here holds any work.
+
+1. THE MEND STANDS. MEASURED by me at 5:40 PM MT, join/32 814db8cf against main 7c7f3f10: the commit takes back 100 files (93 of public/faces, 6 of pipeline/faces, sal.json) and not one of the 100 differs from main after it. Before it 94 files of public/faces differed from main; after it one, C6.21.json. Under public/ 18 files differ, the 18 you name; under pipeline/faces the five you name. On the same tip: 377 ledger rows, 10,954 of 25,000, every voice record on eleven_v4.
+
+2. M91, A RULE FOR EVERY JOIN, FROM THIS ONE ON. Mine: how the build is done. It goes into Brandon's list of calls.
+- The naming of a join gives, measured on the gathered branch itself against main, every file under public/ that differs: the sounds by row, the files of public/faces each by name with the call of mine that lets it in.
+- A file of public/faces with no such call does not join.
+- The measure is a step of the join's own short set and the rule stands in your hand-over, so it does not rest on one reader.
+Why: public/ is what the page plays. His approved look and the sounds he has heard live there, and an owner's branch read alone does not show what another branch merged.
+
+3. M92, THE LOOK IN JOIN 32 (your point 3). My reading at source, for you to set beside yours.
+- MEASURED in the diff, main to 814db8cf: live.ts adds lookFromNow. lookAtTick takes the new road when a man's slice holds lookFromEyes and lookFromShoulders; on a slice of the old kind the arithmetic is main's. In src/scenes/sal/puppet/system.ts, look() writes the three from-points at every new look (lines 134 to 137) and init() at the start (lines 251 to 253). main names neither field.
+- So by my reading join 32 changes how every look is drawn on the page, not only a look begun inside the look before: the ends are the same; the way between is, for each part, a straight line in the room from where the part is. What it mends is the thrown head, which your night test's last case shows on a slice of the old kind.
+- It is a mend toward kit/14-FACES.md, line 82 ("The eyes lead, the head follows, the shoulders last."), inside the config's own seconds. It is mine, not Brandon's. My word is yes on two conditions: tests/faces.look.night.test.ts passes in your whole run on 814db8cf, and over the three nights the head's largest move in one tick, as the measure of your point 5 gives it, is no larger on the join than on main. If the second fails, I see the numbers before the upload. Where your reading differs from mine, I hear it before the upload.
+- The naming carries one line on it: what the player sees differently.
+
+4. YOUR POINT 5. Right to hold the naming for it. The ask was by the tick: "the largest move of the glass and of each hand in one tick, before and after" (my mail of 1:26 PM MT, part 3, on the sips). The head beside them is right, and it serves M92. If a take holds a row only every 4 ticks, say so and give it by the row: I need main beside the join in one unit, and the place of the worst one.
+
+5. ONE ASK FOR MY RECORDS, behind all work. My copy of M90 was written from a summary of mine, not from the mail as sent. If your saved copy is at hand, send M90 back to me whole.
+
+Still owed to me: item 149; the measure of point 4; the three heads' sheet; the siren's counts; the tails report.

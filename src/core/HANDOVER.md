@@ -1,3 +1,46 @@
+# Hand-over of the engine's owner (the ninth one)
+
+Started Dec 2, 2026, 5:31 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the
+ninth owner's. The eighth owner's hand-over stands below it, unchanged, then the seventh's and the older
+ones, and each is right where this part does not say otherwise. Every number here is MEASURED on this
+machine by me unless it says STATED or UNKNOWN.
+
+## THE LOOK'S FOURTH FROM-POINT, `lookFromStand` (the lead's ruling, Dec 2, 2026, 6:06 PM MT)
+
+WHAT WAS WRONG ON JOIN 32 (814db8cf). `look()` wrote the faces' head (`lookFromNow(...).head`) into
+`lookFromPoint`, and the stand-in's own head (`lookAt` of `puppet/pose.ts`) started every look from it. The
+stand-in's head arrives in 3 to 6 puppet steps (0.2 to 0.4 s); the faces' head waits 0.1 s and takes 0.5 s.
+So a look begun under 0.6 s after the look before threw the drawn head back toward the look before in one
+step. The page draws the three stand-ins today, so the page showed it. The built Sal was not touched: its
+head and eyes come from `faceAt`, which reads the faces' look.
+
+WHAT IS BUILT. `ManState.lookFromStand` (`src/core/world.ts`): `tidy3(headPointNow(s, T, k))`, read in
+`look()` of `puppet/system.ts` before any field of the new look is written. `lookAt` and `headPointNow` of
+`puppet/pose.ts` read `s.lookFromStand ?? s.lookFromPoint`. The faces read `lookFromEyes`, `lookFromPoint`
+and `lookFromShoulders` as before and never the fourth. No line of `src/faces`. CONTRACT.md section L says
+who reads which. `tests/men.lookstand.test.ts` holds it (68 s): on whole nights of seeds 2, 3, 1987 every
+new look's `lookFromStand` equals `headPointNow` of the slice before, and the looks begun under 0.6 s
+after the look before whose first step turns the drawn head over 0.5 rad are 21 / 32 / 27, no more than
+the old rule gives. With pose.ts reading `lookFromPoint` alone the test fails (52 against 21 on seed 2).
+
+THE NUMBERS (`npx tsx src/capture/testing/looktick.ts <out folder> [seeds] [review]`, about 20 s a night;
+one step of the men is 4 ticks; radians; main 7c7f3f10 | join 814db8cf | this commit):
+
+| What | Seed 2 | Seed 3 | Seed 1987 | Review hand |
+| --- | --- | --- | --- | --- |
+| Looks, three men | 2000, 2005, 2005 | 2878, 2884, 2884 | 3509, 3509, 3509 | 221, 221, 221 |
+| Begun under 0.6 s after the look before | 239, 245, 245 | 339, 335, 335 | 457, 462, 462 | 19, 19, 19 |
+| Of those, first step turns the drawn head over 0.5 rad | 21, 52, 21 | 32, 71, 32 | 27, 105, 27 | 1, 4, 1 |
+| Of those, over 0.1 rad | 47, 139, 49 | 73, 193, 71 | 89, 276, 88 | 3, 13, 3 |
+
+The largest first step of such a look, drawn head: Sal 1.3926 | 1.4991 | 1.3926 (join: seed 2, tick 15732,
+Donnie to deck, variant 2, 12 ticks after the look before began; this commit: seed 3, tick 988, Donnie to
+You, 16 ticks after); Vince 1.3009 | 1.3444 | 1.3009 (join: seed 2, tick 31964, Sal to deck; this commit:
+seed 1987, tick 104536, You to Sal); Donnie 1.3125 | 1.4043 | 1.3125 (join: seed 3, tick 95604, Sal to
+Vince; this commit: seed 3, tick 34412, You to Vince). Main's and this commit's large first steps go ON:
+the look before was the kind whose head comes late, and its own first head step falls on the tick the new
+look begins.
+
 # Hand-over of the engine's owner (the seventh one)
 
 Started Dec 2, 2026, 1:44 PM Mountain Time (the sandbox clock). Branch `agent/core`. This top part is the

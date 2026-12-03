@@ -21,7 +21,7 @@
  "sounds": [],
  "closures": 0,
  "lipToTeeth": 0,
- "pastTop": 0,
+ "pastTop": 8,
  "wordless": [
   {
    "sound": "laugh",
@@ -39,8 +39,10 @@
    0.7
   ]
  ],
- "warnings": [],
+ "warnings": [
+  "8 values were past the top of a shape's range before they were kept inside it"
+ ],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 2,
+ "rules": 1,
  "sound": "audio/voice/cuts/D1.r03.wav"
 }

@@ -27,7 +27,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 10:35:41 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:33:02 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `clip.buzz`: take 1, a loop of 8.000 s; TURNED UP 1.7 dB at no cost (a quiet take: its loudest sample is -31.6 dB, under -30 dB and not under -45 dB; kit/addenda/007, M13). The loop check on the source: PASS: the loop's join: the step from the last sample to the first is 0.00179; the largest step between neighbours within 0.05 s of the join is 0.01160 (allowed 1 times that); PASS: the loop's two ends: the first second is -44.8 dB and the last -44.0 dB (0.77 dB apart; allowed 1 dB)
   - Set `opus`: `public/audio/opus/sfx/clip.buzz.ogg` (140525 bytes, decodes to 9 s by ffmpeg), shipped WRAPPED: the game loops the stretch 0.5 to 8.5 s. The loop check on the decoded shipped file: PASS; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)
