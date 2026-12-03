@@ -300,3 +300,106 @@ describe("M80, into M50's plan: the joined file's ceiling", () => {
     expect(line).toContain(`its true peak after it is ${j.ceiling.afterTruePeakDb.toFixed(2)} dB`);
   });
 });
+
+describe("Call 195 (M106 point 2): higher of two true-peak readings sets the gain and is named in the record", () => {
+  const rocket = () => [part(noise(0.9, 0.2)), part(glide(1.2, 1800, 2600)), part(burst(0.3, 0.8, 5))];
+  const tone = (seconds: number, level: number) => glide(seconds, 440, 440, level);
+  const shifted = (offsetDb: number, by: string) => ({ read: (x: Float32Array) => MIXER_MEASURE.read(x) + offsetDb, by });
+
+  it("when reading A > reading B, gain is set by A, the record names A, and both readings hold the true-peak line", () => {
+    const readingA = shifted(1.2, "reading A (higher)");
+    const readingB = shifted(0.3, "reading B (lower)");
+    const sum = tone(0.3, 0.95);
+    const aSum = readingA.read(sum);
+    const bSum = readingB.read(sum);
+    expect(aSum).toBeGreaterThan(bSum);
+
+    const h = holdJoined(sum, truePeakMaxDb, [readingA, readingB]);
+    expect(h.record.sumTruePeakDb).toBeCloseTo(aSum, 9);
+    expect(h.record.gainDb).toBeCloseTo(-(aSum - truePeakMaxDb + PEAK_MARGIN_DB), 9);
+    expect(h.record.by).toBe(readingA.by);
+    expect(h.record.gainBy).toBe(readingA.by);
+    expect(h.record.held).toBe(true);
+    expect(h.record.readings).toHaveLength(2);
+    expect(readingA.read(h.samples)).toBeCloseTo(truePeakMaxDb - PEAK_MARGIN_DB, 3);
+    expect(readingB.read(h.samples)).toBeCloseTo(truePeakMaxDb - PEAK_MARGIN_DB - 0.9, 3);
+    expect(readingA.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    expect(readingB.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    for (const r of h.record.readings) {
+      expect(r.afterTruePeakDb).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+      expect(r.held).toBe(true);
+    }
+  });
+
+  it("when reading B > reading A, gain is set by B, the record names B, and both readings hold the true-peak line", () => {
+    const readingA = shifted(0.2, "reading A (lower)");
+    const readingB = shifted(1.5, "reading B (higher)");
+    const sum = tone(0.3, 0.95);
+    const aSum = readingA.read(sum);
+    const bSum = readingB.read(sum);
+    expect(bSum).toBeGreaterThan(aSum);
+
+    const h = holdJoined(sum, truePeakMaxDb, [readingA, readingB]);
+    expect(h.record.sumTruePeakDb).toBeCloseTo(bSum, 9);
+    expect(h.record.gainDb).toBeCloseTo(-(bSum - truePeakMaxDb + PEAK_MARGIN_DB), 9);
+    expect(h.record.by).toBe(readingB.by);
+    expect(h.record.gainBy).toBe(readingB.by);
+    expect(h.record.held).toBe(true);
+    expect(h.record.readings).toHaveLength(2);
+    expect(readingB.read(h.samples)).toBeCloseTo(truePeakMaxDb - PEAK_MARGIN_DB, 3);
+    expect(readingA.read(h.samples)).toBeCloseTo(truePeakMaxDb - PEAK_MARGIN_DB - 1.3, 3);
+    expect(readingA.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    expect(readingB.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    for (const r of h.record.readings) {
+      expect(r.afterTruePeakDb).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+      expect(r.held).toBe(true);
+    }
+  });
+
+  it("when only the higher reading exceeds the limit, that reading sets the gain and both hold the line", () => {
+    // Tone at 0.85 has true peak around -1.41 dB (under -1.0 dB), so A is under the limit and B (+1.0 dB) is over it.
+    const readingA = shifted(0, "reading A (under limit)");
+    const readingB = shifted(1.0, "reading B (over limit)");
+    const sum = tone(0.3, 0.85);
+    expect(readingA.read(sum)).toBeLessThan(truePeakMaxDb);
+    expect(readingB.read(sum)).toBeGreaterThan(truePeakMaxDb);
+
+    const h = holdJoined(sum, truePeakMaxDb, [readingA, readingB]);
+    expect(h.record.gainDb).toBeCloseTo(-(readingB.read(sum) - truePeakMaxDb + PEAK_MARGIN_DB), 9);
+    expect(h.record.by).toBe(readingB.by);
+    expect(h.record.gainBy).toBe(readingB.by);
+    expect(h.record.held).toBe(true);
+    expect(readingA.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    expect(readingB.read(h.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+  });
+
+  it("joinParts records which reading gave the gain in both ceiling and detail line, and holds the line by both", () => {
+    const aHigh = shifted(1.1, "measure A");
+    const bLow = shifted(0.1, "measure B");
+    const jA = joinParts("rocket.launch", rocket(), { truePeakMaxDb, rowSeconds: 3, measure: [aHigh, bLow] });
+    expect(jA.pass).toBe(true);
+    expect(jA.ceiling.by).toBe("measure A");
+    expect(jA.ceiling.gainBy).toBe("measure A");
+    expect(jA.ceiling.held).toBe(true);
+    expect(aHigh.read(jA.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    expect(bLow.read(jA.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    const lineA = jA.lines.find((l: { name: string }) => l.name === "the joined file's ceiling").detail;
+    expect(lineA).toContain("gain set by the higher reading (measure A)");
+
+    const aLow = shifted(0.1, "measure A");
+    const bHigh = shifted(1.4, "measure B");
+    const jB = joinParts("rocket.launch", rocket(), { truePeakMaxDb, rowSeconds: 3, measure: [aLow, bHigh] });
+    expect(jB.pass).toBe(true);
+    expect(jB.ceiling.by).toBe("measure B");
+    expect(jB.ceiling.gainBy).toBe("measure B");
+    expect(jB.ceiling.held).toBe(true);
+    expect(aLow.read(jB.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    expect(bHigh.read(jB.samples)).toBeLessThanOrEqual(truePeakMaxDb + 1e-9);
+    const lineB = jB.lines.find((l: { name: string }) => l.name === "the joined file's ceiling").detail;
+    expect(lineB).toContain("gain set by the higher reading (measure B)");
+  });
+
+  it("rejects an empty measures array", () => {
+    expect(() => holdJoined(tone(0.2, 0.5), truePeakMaxDb, [])).toThrow(/at least one true-peak measure/);
+  });
+});

@@ -62,8 +62,9 @@ const ffmpegTruePeak = (samples) => {
   if (!Number.isFinite(got)) throw new Error("ffmpeg did not read the sum's true peak. Nothing was joined.");
   return got;
 };
-/** The higher of the repo's two readings of a true peak, so a joined file holds by both (M80). */
-const BOTH_MEASURES = { read: (samples) => Math.max(MIXER_MEASURE.read(samples), ffmpegTruePeak(samples)), by: "the higher of the mixer's measure and ffmpeg's ebur128" };
+/** Both of the repo's true-peak measures; holdJoined sets the gain by the higher reading and records which gave it (M80 / Call 195). */
+const FFMPEG_MEASURE = Object.freeze({ read: ffmpegTruePeak, by: "ffmpeg's ebur128" });
+const BOTH_MEASURES = [MIXER_MEASURE, FFMPEG_MEASURE];
 const twoReadings = (samples) => `mixer ${f(MIXER_MEASURE.read(samples))} dB, ffmpeg ${f(ffmpegTruePeak(samples), 1)} dB`;
 
 // M80: a joined file is never clipped at full scale. A sample over full scale stops the write; it is not cut off.

@@ -116,21 +116,59 @@ export const partsMayBuy = () => (M50_OPEN ? { ok: true, why: "M50's calls are o
  * the caller (never a number written here). The margin is PEAK_MARGIN_DB of ship.mjs, the one Decision B59 turns
  * a shipped file down by. Returns the samples to write (the same array where no gain is asked) and the record.
  *
- * `measure`: how the true peak is read, { read(samples) -> dB, by }. Left out, it is the mixer's own measure (the
- * samples and three points between each pair, tools/lib/mixer.mjs). The repo reads a kept take's true peak another
- * way too (ffmpeg's ebur128, `loudness` in files.mjs, behind kit/12-SOUND.md line 75), and on noise the two differ
- * (MEASURED on the dry run, Dec 2, 2026: ffmpeg read up to 1.0 dB higher). A caller that writes a kept file hands
- * in a measure that takes the higher of the two (pipeline/sound/parts.mjs does), so the file holds by both.
+ * `measure`: how the true peak is read, either one `{ read(samples) -> dB, by }` or an array of measures (e.g.
+ * `[MIXER_MEASURE, ffmpegMeasure]`). Left out, it is the mixer's own measure (the samples and three points between
+ * each pair, tools/lib/mixer.mjs). The repo reads a kept take's true peak another way too (ffmpeg's ebur128,
+ * `loudness` in files.mjs, behind kit/12-SOUND.md line 75), and on noise the two differ (MEASURED on the dry run,
+ * Dec 2, 2026: ffmpeg read up to 1.0 dB higher). By Call 195 (M106 point 2), for a kept joined file the gain is set
+ * by the higher of the two true-peak readings so the file holds the line by both, and the record names which reading
+ * gave the gain (`by`, `gainBy`, and every measure's before/after values in `readings`). A caller that writes a kept
+ * file hands in both measures (pipeline/sound/parts.mjs does). M50's plan stays a plan; when the first real joined
+ * file is made, its gain is told to the manager, and if turned down by more than 3 dB it goes to the manager before
+ * it ships.
  */
 export const MIXER_MEASURE = Object.freeze({ read: (samples) => truePeakDb([samples]), by: "the mixer's measure (the samples and three points between each pair)" });
 export const holdJoined = (sum, truePeakMaxDb, measure = MIXER_MEASURE) => {
   if (!Number.isFinite(truePeakMaxDb)) throw new Error("The joined file's ceiling needs mix.truePeakMaxDb of config/showcase.json (M80). Nothing was joined.");
-  const sumTruePeakDb = measure.read(sum);
+  const measures = Array.isArray(measure) ? measure : [measure];
+  if (!measures.length) throw new Error("The joined file's ceiling needs at least one true-peak measure (M80 / Call 195). Nothing was joined.");
+  const readAll = (samples) => measures.map((m) => {
+    const value = m.read(samples);
+    if (!Number.isFinite(value)) throw new Error(`True-peak measure "${m.by}" did not return a finite reading. Nothing was joined.`);
+    return { by: m.by, truePeakDb: value };
+  });
+  const sumReadings = readAll(sum);
+  const highest = sumReadings.reduce((a, b) => (b.truePeakDb > a.truePeakDb ? b : a));
+  const sumTruePeakDb = highest.truePeakDb;
   const overDb = sumTruePeakDb - truePeakMaxDb;
   const gainDb = overDb > 0 ? -(overDb + PEAK_MARGIN_DB) : 0;
   const samples = gainDb ? gained(sum, gainDb) : sum;
-  const afterTruePeakDb = gainDb ? measure.read(samples) : sumTruePeakDb;
-  return { samples, record: { limitDb: truePeakMaxDb, marginDb: PEAK_MARGIN_DB, by: measure.by, sumTruePeakDb, sumSamplePeakDb: db(peak(sum)), overDb: Math.max(0, overDb), gainDb, afterTruePeakDb, afterSamplePeakDb: db(peak(samples)), held: afterTruePeakDb <= truePeakMaxDb + 1e-9 } };
+  const afterReadings = gainDb ? readAll(samples) : sumReadings;
+  const afterTruePeakDb = afterReadings.reduce((a, b) => (b.truePeakDb > a.truePeakDb ? b : a)).truePeakDb;
+  const readings = sumReadings.map((r, i) => ({
+    by: r.by,
+    sumTruePeakDb: r.truePeakDb,
+    afterTruePeakDb: afterReadings[i].truePeakDb,
+    held: afterReadings[i].truePeakDb <= truePeakMaxDb + 1e-9,
+  }));
+  const held = readings.every((r) => r.held);
+  return {
+    samples,
+    record: {
+      limitDb: truePeakMaxDb,
+      marginDb: PEAK_MARGIN_DB,
+      by: highest.by,
+      gainBy: highest.by,
+      readings,
+      sumTruePeakDb,
+      sumSamplePeakDb: db(peak(sum)),
+      overDb: Math.max(0, overDb),
+      gainDb,
+      afterTruePeakDb,
+      afterSamplePeakDb: db(peak(samples)),
+      held,
+    },
+  };
 };
 
 const gained = (samples, gainDb) => {
@@ -210,12 +248,15 @@ export const joinParts = (id, parts, { rowSeconds, joinSeconds = PART_ROWS[id].j
   // Every number above (the levels, M66's mark, the sum over each part's stretch) was read before that gain.
   const held = holdJoined(out, truePeakMaxDb, measure);
   const c = held.record;
+  const ceilingReadings = c.readings.length > 1
+    ? `; gain set by the higher reading (${c.gainBy}): ${c.readings.map((r) => `${r.by} sum ${f(r.sumTruePeakDb)} dB, after ${f(r.afterTruePeakDb)} dB`).join("; ")} (Call 195)`
+    : "";
   const lines = [
     { name: "the join's own number", pass: joinSeconds >= spec.join.minSeconds - 1e-9 && joinSeconds <= spec.join.maxSeconds + 1e-9, detail: `${cross ? "a crossfade" : "silence"} of ${f(joinSeconds, 3)} s between the parts (${spec.join.minSeconds} to ${spec.join.maxSeconds} s asked, M50)` },
     { name: "the levels at the join", pass: gains.every((g) => g.key === top.key || (g.underLoudestDb >= spec.levels.under[g.key].minDb - 1e-9 && g.underLoudestDb <= spec.levels.under[g.key].maxDb + 1e-9)), detail: `${top.key} the loudest at ${f(top.targetPeakDb, 1)} dB; ${gains.filter((g) => g.key !== top.key).map((g) => `${g.key} ${f(g.underLoudestDb, 1)} dB under it (${spec.levels.under[g.key].minDb} to ${spec.levels.under[g.key].maxDb} asked)`).join("; ")}; the parts' own peaks before: ${gains.map((g) => `${g.key} ${f(g.ownPeakDb, 1)} dB`).join(", ")}` },
     { name: "each part's peak in the joined file", pass: inJoined.every((q) => Math.abs(q.offDb) <= M66.peakWithinDb + 1e-9), detail: `${inJoined.map((q) => `${q.key} ${f(q.joinedDb)} dB as laid into the joined file against ${f(q.ownDb)} dB of its own after levelling (${q.offDb >= 0 ? "+" : ""}${f(q.offDb)} dB)`).join("; ")}; within ${M66.peakWithinDb} dB asked (M66). MEASURED beside it, asked by no mark: the joined file's loudest sample over each part's stretch, where the parts that cross add: ${inJoined.map((q) => `${q.key} ${f(q.sumDb)} dB`).join(", ")}; the whole file ${f(db(peak(out)))} dB` },
     ...(cross ? [{ name: "no part's first sound is faded", pass: fades.every((q) => q.fadeInSeconds <= M66.fadeInMaxSeconds + 1e-9), detail: `${fades.slice(0, -1).map((q) => `${q.key} fades out over ${f(q.fadeOutSeconds, 3)} s under the part after it`).join("; ")}; ${fades.slice(1).map((q) => `${q.key} starts whole (a fade-in of ${f(q.fadeInSeconds * 1000, 1)} ms before its first sounding sample; no more than ${M66.fadeInMaxSeconds * 1000} ms asked)`).join("; ")} (M66)` }] : []),
-    { name: "the joined file's ceiling", pass: c.held, detail: `the sum's true peak is ${f(c.sumTruePeakDb)} dB (its loudest sample ${f(c.sumSamplePeakDb)} dB) against the limit of ${f(c.limitDb, 1)} dB (mix.truePeakMaxDb), read by ${c.by}; ${c.gainDb ? `the whole joined file is turned down by one gain of ${f(c.gainDb)} dB (the overshoot of ${f(c.overDb)} dB and the margin of ${c.marginDb} dB); its true peak after it is ${f(c.afterTruePeakDb)} dB` : "no gain is asked"}; no part gives way alone, nothing is clipped and no limiter runs (M80)` },
+    { name: "the joined file's ceiling", pass: c.held, detail: `the sum's true peak is ${f(c.sumTruePeakDb)} dB (its loudest sample ${f(c.sumSamplePeakDb)} dB) against the limit of ${f(c.limitDb, 1)} dB (mix.truePeakMaxDb), read by ${c.by}; ${c.gainDb ? `the whole joined file is turned down by one gain of ${f(c.gainDb)} dB (the overshoot of ${f(c.overDb)} dB and the margin of ${c.marginDb} dB); its true peak after it is ${f(c.afterTruePeakDb)} dB` : "no gain is asked"}${ceilingReadings}; no part gives way alone, nothing is clipped and no limiter runs (M80)` },
     ...(rowSeconds ? [{ name: "the whole is no longer than the row", pass: seconds <= rowSeconds + 1e-9, detail: `the joined file is ${f(seconds, 3)} s (no longer than the row's ${rowSeconds} s asked); the parts: ${places.map((p) => `${p.key} from ${f(p.start, 3)} s for ${f(p.seconds, 3)} s`).join(", ")}` }] : []),
   ];
   // `samples` is what a kept file is written from (after the one gain); `sum` is the float sum before it.
