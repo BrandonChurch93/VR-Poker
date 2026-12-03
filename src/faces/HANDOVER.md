@@ -36,13 +36,12 @@ WHAT IS PUSHED BY THIS OWNER, AND WHAT IS NOT:
 | `origin/agent/faces`, PUSHED 4:56 PM MT | e2d29a14 | CONTRACT.md section 7: the engine writes the three from-points of a look WHOLE, not rounded. Test `tests/faces.look.whole.test.ts` (2 tests). No `public/faces` byte | written whole: no part's aim point past its seconds, 3 lines x 90 starts; rounded to 0.1 mm: the head over by 0.008 mm at a start of 20 ticks |
 | `origin/agent/faces`, PUSHED 4:56 PM MT | 983ecf1f | `strip_stills.py` measures the eyes behind the lids (`eyes_and_lids`, written to `<folder>/eyes.json`): pupil and iris faces the skin hides from each view, the lids' gap in mm. A job with `"measureOnly": true` draws nothing (5 s for 24 faces). No `public/faces` byte | agrees with r25's reading of sheet 14 (see below) |
 | `origin/agent/faces-c621`, PUSHED 5:02 PM MT, a branch of its own from `main` 7c7f3f10 | 5cfb37b2 | C6.21's mood fix ALONE, for the join (the manager, item 146 point 2: "one file, may join"): one line of `pipeline/faces/row_moods.json` (amused 0.6 to 0.9), `public/faces/C6.21.json` (sha256 7c1d5488... to 9a254e21..., `made.rules` 1 as on main; the bytes of 362e804d), its record `pipeline/faces/records/rows/C6.21.json` | no other file of `public/faces` moves, `index.json` neither; tsc clean; the faces' tests on it 7 files, 77 tests: 69 passed, 8 skipped, 0 failed (main without it: 1 FAILED, the row_moods test) |
-| NOT PUSHED: the local branch `agent/faces-clench` on this machine, and the file `faces-clench.bundle` sent to the lead | 9be776c3, 2551ea47 | THE CLENCH (see job 5 below): code, then the bake. The lead, 5:00 PM MT: "keep them local; no push yet": the manager's word on `public/faces` is not in | see job 5 |
+| `origin/agent/faces-clench`, PUSHED 5:07 PM MT, a SIDE branch on top of 983ecf1f, joined by nobody (the lead, 5:06 PM MT: "a trial on its own branch, M82") | 9be776c3, 2551ea47 | THE CLENCH (see job 5 below): code, then the bake. NOT on `agent/faces`: the manager's word on `public/faces` is not in | tsc clean; the faces' tests on 2551ea47 15 files, 127 tests: 119 passed, 8 skipped, 0 failed; `npm run faces -- check` no FAIL |
 
-HOW A FRESH OWNER GETS THE CLENCH PAIR when the lead says push: `git fetch <path>/faces-clench.bundle
-agent/faces-clench:agent/faces-clench`, then on `agent/faces`: `git merge --no-ff -m "<what>" -m "Co-authored-by:
-Perplexity <noreply@perplexity.ai>" agent/faces-clench`, then `npm run faces -- --all` (5 s; it must change no byte, or
-only what a newer main gave), tsc, the tests, push. Without the bundle: the code commit is 3 files (the patch
-`0001-Faces-bake-Sal-s-clench-...patch` went to the lead with it), and the bake is `npm run faces -- --all`.
+HOW THE CLENCH PAIR COMES ONTO `agent/faces` when the lead says so: on `agent/faces`, `git fetch origin`, then
+`git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/agent/faces-clench`,
+then `npm run faces -- --all` (5 s; it must change no byte, or only what a newer main gave), tsc, the tests, push.
+The lead also holds the pair as a file (`faces-clench.bundle`) and the code commit as a patch.
 
 WHAT IS A TRIAL, STILL: e20e02dd (the cheeks keep the pulse's own number at a laugh's pulses on a row with words).
 RULED by the lead at 4:26 PM MT: KEPT on `agent/faces`, not reverted; f33e8dd0 is never joined without it. Nothing of
@@ -125,8 +124,8 @@ C's 0.7 stays the head's sheet number).
 Main's count of 19 or 21 at some pulses holds 4 points that read 38 to 49 mm deep: they are far inside the head, not
 at the cigar's top. Read the "top half" number for the top.
 
-THE CLENCH IS BUILT (the lead's word, 4:50 PM MT) AND NOT PUSHED (the lead's word, 5:00 PM MT), in two commits so that
-either can be taken back alone. The lead: `RULES` stays 3 ("the file's own rule decides, not the count of files"); the
+THE CLENCH IS BUILT (the lead's word, 4:50 PM MT) AND STANDS ON ITS OWN SIDE BRANCH, NOT ON `agent/faces` (the lead's
+words, 5:00 and 5:06 PM MT), in two commits so that either can be taken back alone. The lead: `RULES` stays 3 ("the file's own rule decides, not the count of files"); the
 changed line in `tests/faces.thingout.test.ts` stays ("a changed claim that follows the ruling"):
 - 9be776c3, CODE: `pipeline/faces/lib/perform.mjs`, step 5: the man's own shape (`sal_cigarClench`) is no longer taken
   from the sheet at a laugh; it holds the rest's 1 through the row. `RULES` 2 to 3. New test
@@ -210,15 +209,21 @@ What a new head costs these checks, in numbers (MEASURED here unless said):
   0.9, eyeWide 0.4, upper lip 0.6), which is on `agent/faces` since 1c7e0e6d. Git will keep FACE C when the two meet,
   unless the head's branch edits those lines too; then it is the lead's call, not a builder's.
 
-WHAT EACH REVIEWER SAID IN THIS HOUR: r25 on sheet 14 (above; STATED by the lead). Sheet 16 went to a fresh reviewer
-at 4:50 PM MT with r25's brief; sheets 15, 17 and 18 wait for a reviewer's place. NO ANSWER on 15 to 18 had reached
-this owner when this was written: UNKNOWN. Nobody has read a still of D1.r03 or F1.02 after the clench bake.
+WHAT EACH REVIEWER SAID IN THIS HOUR (all STATED by the lead; the whole answers are in the lead's files):
+- r25 on sheet 14: above.
+- r28 on SHEET 16, first answer (the lead, 5:06 PM MT; by letter, then by the key): "LAUGHS?" YES / IN PART / NO of
+  12: MAIN's file 0 / 8 / 4; the trial e20e02dd 8 / 4 / 0; the candidate (the clench at 1) 8 / 4 / 0. The trial and
+  the candidate "cannot be told apart but for one patch at the cigar's end in the mouth, where the candidate stands
+  first in 10 of 12 groups". The eyes alone: main's most open in 12 of 12; the trial's pupil "cut to a cap" at a, b,
+  d, f. Its part on faults had not reached this owner when this was written: UNKNOWN.
+- Sheet 17 (D2.10) is with a fresh reviewer, r31, since 5:05 PM MT; sheets 15 and 18 wait for a place. NO ANSWER on
+  15, 17 or 18 had reached this owner: UNKNOWN. Nobody has read a still of D1.r03 or F1.02 after the clench bake.
 
 THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over section 10 where the two differ):
 1. Read the lead's log for the answers on sheets 15 to 18 and for the manager's word on `public/faces` (M35) before
    anything else. Nothing of `public/faces` is pushed or joined before that word.
-2. On the lead's "push the pair": get `agent/faces-clench` (above), merge it, bake, check, push. Send the lead the list
-   again (`chandiff.mjs` against main's files, and the sha256 list of 658).
+2. On the lead's word that the pair joins `agent/faces`: merge `origin/agent/faces-clench` (above), bake, check, push.
+   Send the lead the list again (`chandiff.mjs` against main's files, and the sha256 list of 658).
 3. When `main` holds 5cfb37b2 (C6.21 alone) and is merged into `agent/faces`: `public/faces/C6.21.json` and its record
    meet (main's carries `made.rules` 1, the branch's 2, or 3 with the pair). Keep the branch's side, then
    `npm run faces -- --all` (5 s) and `git status` must show no other change.
@@ -234,7 +239,19 @@ THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over section 10 where the two 
 8. Job 3: nothing owed. If the lead rules that silent laughing lines must carry beats, it is a new rule of the bake
    (19 rows), not a fix.
 
-THE WHOLE SUITE, ONCE, ALONE: NOT RUN YET when this text was first committed (5:05 PM MT). Its count is written here by the commit after.
+THE WHOLE SUITE, ONCE, ALONE (`npx vitest run`, nothing else running on the machine): MEASURED 5:05:14 to 5:17:36 PM MT,
+12 min 22 s (741.60 s), on a2a73442 (`agent/faces` as pushed: `main` 7c7f3f10 merged in, WITHOUT the clench pair; the
+head built here in `out/work/`, no body built). 163 files: 161 passed, 1 FAILED, 1 skipped. 1,726 tests: 1,701 passed,
+1 FAILED, 24 skipped.
+- THE ONE FAILURE, by name: `tests/sound.notebuy.test.ts` > "what may be bought on the note" > "the laugh's string is
+  the script's, and the two rows are in the scene's order". It expects C6.21's `v4` to be "[laughing, caught off guard,
+  quick] [laughs] Heh." and the script holds "[a real laugh, caught off guard, three beats] ...". NOT the faces': the
+  sound's test against the script (the same one failure as the fourth owner's run at 3:06 PM MT).
+- THE SKIPPED: `tests/faces.body.sal.test.ts` 8 of 8 (no body is built on this machine; `bash
+  pipeline/blender/sal/make_body.sh quick` builds it); `tests/scene.sal.joined.test.ts` 13 of 14;
+  `tests/scene.sal.played.test.ts`, `tests/scene.sal.loading.test.ts`, `tests/scene.sal.places.test.ts` 1 each (not
+  the faces').
+- NOT run as a whole suite: the side branch `agent/faces-clench` (its own tests and tsc were run on it: above).
 
 ### 0.0 AFTER THE LEAD'S RULINGS OF 3:25 PM MT (written about 3:40 PM MT): this holds over 0.1 to 0.3 and section 10
 
