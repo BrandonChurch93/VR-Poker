@@ -13,7 +13,7 @@ holds. In sections 0 to 8 "today" is their writer's hour, and every count of "12
 
 ## S7. Today, by sal_body_seven (the seventh builder), Dec 2, 2026, 4:26 PM MT on. THE NEWEST SECTION: read it first
 
-Written 5:44 PM MT. Where this section and a later one differ, this one holds. Labels: MEASURED (I ran it and read the
+Written 5:44 PM MT; the every-step reading added at 5:51 PM MT. Where this section and a later one differ, this one holds. Labels: MEASURED (I ran it and read the
 number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not judged), READ (two files say it; not
 run). Nothing here says a body, a pose or a picture is good or finished.
 
@@ -74,7 +74,14 @@ nearest the skin):
   120:10.3>3.2 130:9.1>6.9 140:8.2>6.3 150:11.0>6.4 160:13.5>5.9 170:13.7>6.9.
 - At all 789 held steps of the 133 rows: the same gaps as at rest (no row turns the head against the chest); cloth
   points in the head 0 (shirt, tie, waistcoat, jacket); the shirt 2.3 mm from the head's skin at the least (9.0
-  before). The 4270 steps between held steps: NOT READ.
+  before).
+- EVERY STEP of the 133 rows, the 4270 between held steps too (5059 steps, on the built film file, 5:45 to 5:51 PM
+  MT, `inner inhead`): cloth points in the head 0 at every step (shirt, tie, waistcoat, jacket). The gaps the tool
+  prints are the same at every step: widest at his left (-60 to 20 degrees) 12.4 mm, at his right 12.0, least all
+  round 3.1; widest all round 14.0 at 4088 steps and 12.4 at 971 (115 rows hold some of those; UNKNOWN why that one
+  bin, at -70, is read at some steps and not at others: I did not look). Shirt to head skin at the least: 2.3 mm at
+  5057 steps, 1.6 mm at two: `sal.act.G5.13.1` step 9 and `sal.answer.use.tonic.grow.sal.1` step 9 (both hands up
+  round his head; step 9 is not a held step). It is over 0 and under the 3 mm of `clearM`: for the next owner to look at.
 - Rays between skin and collar (word `between`; 1 mm apart, counted by the first thing they meet, within 40 mm outside
   the outermost skin of their row). From the player's eye: on the inside of the band 190 > 0; on the inside of the
   jacket 313 > 262; on the facing 647 > 1129. From the front: 70 > 2; 391 > 371; 710 > 950. From his right and his
@@ -193,8 +200,8 @@ sixth builder (S6.1 point 4): the shirt through the waistcoat at z 0.883 m befor
    inside of the jacket at the front sides. Where the facing's rays land, from the eye, by 10 degrees round the neck
    (before > after): at 50 to 70 degrees from his front, each side, 501 > 710 (the rim's climb); in all the other
    bins together (round his two sides, -20 to 20 and 150 to -170) 146 > 419. Read with `neck_gap.py ... between` (the key
-   `whereTheyLand`). Then the steps between held steps (give `neck_gap.py` any list of
-   `<performance>:<step>`; the held steps are `actions.performances[].held` of the record). Then the live turn, when the manager has ruled which join is shown.
+   `whereTheyLand`). Then the two steps where the shirt
+   stands 1.6 mm from the skin (S7.1). Then the live turn, when the manager has ruled which join is shown.
 2. THE DRAW (S7.4), after the collar.
 3. A.4 in its order: A2, A7 (shuffle 1's right wrist), A9, B. None of them begun by me.
 4. A.5's other BODY points (the money's hand; call-the-ante 1's pat: 122.5 mm over the table at step 5, 72.5 mm at
@@ -219,6 +226,7 @@ sixth builder (S6.1 point 4): the shirt through the waistcoat at z 0.883 m befor
 | the same with `between` (first step only) | about 15 s |
 | the same with `seen` and `turn=<yaw>,<down>` | about 15 s; six at once 33 s |
 | the same over all 789 held steps, four runs side by side with `inhead inner` | about 1 |
+| the same over all 5059 steps of the 133 rows, four runs side by side (the list: every `<name>:<step>` for step 0 to `steps`-1 of `actions.performances[]` in the record, cut in four) | 5 min 20 s |
 | `python3 pipeline/blender/sal/neck_read.py <picture> <p1 or built> <box> <chin row> [out.png]` | seconds |
 | `npx tsc --noEmit` | about 10 s |
 | `npx vitest run tests/blender.sal.test.ts` | under 1 s |
