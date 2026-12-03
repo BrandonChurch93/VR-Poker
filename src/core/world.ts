@@ -332,6 +332,12 @@ export interface ManState {
    * as `actionSince` is. A word that is taken off loses its key. A word already showing keeps its tick.
    */
   tellSince: Record<string, number>;
+  /**
+   * The last showing of each tell word that was taken off (CONTRACT.md section M): `since` is the tick it was
+   * put on (from `tellSince` before removal) and `until` is the puppet step it was taken off. Cleared when the
+   * word is put on again. A stateless drawer reads it to ease out of a tell row taken off part way.
+   */
+  tellUntil: Record<string, { since: number; until: number }>;
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
@@ -686,6 +692,7 @@ const stillMan = (): ManState => ({
   lookFromShoulders: null,
   lookFromStand: null,
   tellSince: {},
+  tellUntil: {},
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,
