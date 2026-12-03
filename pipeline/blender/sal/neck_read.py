@@ -14,7 +14,13 @@ THE RULE (front view; every length also as a share of W):
   N2  the chin row minus RIM's row: how far the rim stands OVER the chin's lowest row (negative: under it).
   N3  the highest CLOTH pixel (three in a row) within 0.25 W outside RIM, its row minus RIM's row: how far the shirt's rim stands OVER the
       jacket's collar beside it (negative: the jacket stands over the rim).
-It judges nothing."""
+It judges nothing.
+
+KNOWN LIMITS (MEASURED Dec 2, 2026, on the neck-close front still of `build_body.py --neckStills`): the chin row is given
+by hand, as a number read on the picture; W moves with the picture (209 px before the collar's mend, 177 after), so the
+shares are rough; at picture right (his left) the rule lands on a point of the collar's leaf under the cigar's side, the
+same point before and after the mend, so that side is UNKNOWN by this rule on the built still. The rays of
+`neck_gap.py` (words `between`, `seen`) read the built files themselves and do not have these limits."""
 import sys, colorsys
 import numpy as np
 from PIL import Image, ImageDraw
