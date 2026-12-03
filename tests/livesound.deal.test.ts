@@ -170,12 +170,17 @@ describe("the deal: the table of the proof (npm run sound:dealtable)", () => {
     const { world } = playHand(2, hand);
     const t = dealTable({ cards: hand.rows, sound: world.sound.events, hz: HZ, markSeconds: TUNING.dealMarkSeconds, pieceSeconds });
     const plan = dealCounts(world);
-    const record = { preset: "made.up", seed: 2, tree: "abc1234", made: "now", counts: t.counts, plan, rows: t.rows, text: tableText("a made-up hand", t, plan) };
-    const short = { ...record, preset: "made.short", counts: { ...t.counts, sounds: 25 } };
+    // Each line says how the take's lines were timed (the manager's call M100): the record's own word, and
+    // "silent lengths" for a record that has none (it was made before the tool read the list).
+    const old = { preset: "made.up", seed: 2, tree: "abc1234", made: "now", counts: t.counts, plan, rows: t.rows, text: tableText("a made-up hand", t, plan) };
+    const record = { ...old, linesTimed: "the list read", linesTimedFromList: 76, lines: 657 };
+    const short = { ...old, preset: "made.short", counts: { ...t.counts, sounds: 25 } };
     const text = summaryText([record, short]);
     const lines = text.split("\n").filter((l: string) => l.startsWith("| made."));
     expect(lines).toHaveLength(2);
-    expect(lines[0]).toContain(`| made.up, seed 2 | abc1234 | 26 | 26 | yes, one a card | 0, ${t.counts.sameAsBeforeInLog} | 0 | `);
+    expect(lines[0]).toContain(`| made.up, seed 2 | the list read (76 of 657 lines timed from the list) | abc1234 | 26 | 26 | yes, one a card | 0, ${t.counts.sameAsBeforeInLog} | 0 | `);
+    expect(lines[1]).toContain("| made.short, seed 2 | silent lengths (");
+    expect(lines[1]).toContain(") | abc1234 | 26 | 25 | NO |");
     expect(lines[0]).toContain(`| ${plan.shutOut} | ${plan.noneLeft} |`);
     expect(lines[1]).toContain("| 26 | 25 | NO |");
     // Every value the marks take is named with its count, and the counts add up to the cards.
