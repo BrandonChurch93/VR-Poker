@@ -1,3 +1,308 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_ten
+
+FIRST LINE: ONE CHANGE OF THE HEAD IS COMMITTED: T1, THE LIDS' BLINK WEIGHT AT REST 0.2 TO 0 (the manager's M84,
+5:00 PM; a commit of its own). NOTHING ELSE OF THE HEAD IS COMMITTED: not K2, not n1, m2, m3, not any road for
+the bag, not T4, no laugh mix, no teeth. Each of those is a scratch-tree build with its sheet, table and key; its
+exact change and both sha256 are in `pipeline/blender/look/trials/candidates.md`, and
+`bash pipeline/blender/look/trials/candidates.sh <tag>` builds it again. THE NEXT WORK IS BUILT ON T1 (M84): the
+bag, the thick lid under its fold and the lower lid's rim, numbers and a sheet first; T4's raised lid is weighed
+again on T1. The cornea shell is not built. eyeScale and eyeSetBackM are not touched.
+
+Written 2 December 2026, Mountain Time. Branch `agent/blender-look`. This builder worked from 3:45 PM to about
+5:30 PM. The hand-overs of head_builder_nine, eight, seven, six, five and four are kept whole below this one.
+Every number is marked MEASURED (a command printed it), STATED (someone or some page says so) or UNKNOWN.
+Nothing here says how a face reads: the lead gives the sheets to fresh reviewers. The stills are Blender stills
+by `pose_stills.py`, not the game's frames.
+
+## Worse first (MEASURED; all on trials, none committed)
+
+| what | where | before | after |
+|---|---|---|---|
+| MY OWN WRONG CLAIM (told to the lead at 5:08 PM, corrected at 5:13 PM): "T1 makes mpfb2 stop" | the second template, mpfb2 | not looked at | mpfb2 stops with "FAIL: shape viseme_sil moves nothing" (`build_head.py` line 492, 6 s) with T1, with T1 and `restMixByTemplate.mpfb2`, AND on eb597495's own `sal.json` (a copy of the tree in /tmp). T1 is not the cause; the cause is UNKNOWN. I had left `--only=ict_facekit` off the one command twice, which built mpfb2 too. A line `restMixByTemplate.mpfb2` (eyeBlink 0.2) that I had added as a mend mended nothing; the lead ruled it out at 5:13 PM and it is NOT in the commit (a first local commit with it, 3298fa93, was made again as 43088b4b before any push). mpfb2 has no built file here, before or after. `rebuild_all.sh` without `--only=ict_facekit` exits 1; the one command stays the one with `--only` |
+| T1 (COMMITTED): the narrowed laugh is a slit, not shut (r27: about 3 px; the manager: no loss) | "jaw 0.75, lids narrowed" | shut | a slit |
+| T1 (COMMITTED): rough file's points | | 7,900 | 7,902 |
+| THE WHOLE RUN: 8 page tests timed out beside the 2 known failures (cause UNKNOWN, see "The whole run") | eb597495 | 2 failed (the ninth) | 10 failed |
+| what follows is on trials, none committed: | | today (eb597495) | the trial |
+| the lids narrow less in the smile (gap from the player's eye, mm; rest 9.2) | m2 (sheet I) | 2.2 | 5.3 |
+| the look's stand-in point in the smile, player's eye (mm under the upper lid's edge) | m2 / m3 | seen, +1.1 | hidden, -0.1 / -0.6 |
+| the lower lid's line hangs in the middle (middle less outer thirds, mm) | m2, smile | -0.5 | -1.8 |
+| folds over 40 / 60 / 90 degrees in the cheek's box, the smile | m2 | 301 / 82 / 12 | 304 / 83 / 12 |
+| the same | kc3 (sheet K, the only trial with a roll and a groove under the lid) | 301 / 82 / 12 | 337 / 133 / 27 |
+| the same, face C | kc3 | 356 / 115 / 28 | 399 / 165 / 55 |
+| the lids stop narrowing when the cheek's top is set lower (gap, player's eye, the smile) | kc1 / kc3 | 2.2 | 7.1 / 7.5 |
+| folds, the smile, with the rest's bag made fuller | b2 (sheet J; REST MOVES) | 301 / 82 / 12 | 344 / 98 / 17 |
+| the point hidden by the lower lid in every laugh mix with eyeSquint over 0 | sheet H's I1 to I4 | seen | hidden by 0.9 mm |
+
+## What is pushed
+
+Branch tip when this builder began: `eb597495` (the ninth's; main `7c7f3f10` is merged in), film sha256
+`8a8b33f72827393eacb78afc350d5ee8e60432fc1a6d65c67add4f2410d6cae0`, rough
+`f1c72820b8a5675d0acfadc36753a663ce135b90db3fa89d76b6538e817eb92d`, points 17,777 and 7,900.
+
+| commit | what | film sha256 | rough sha256 | points film, rough |
+|---|---|---|---|---|
+| 43088b4b, PUSHED 5:15 PM (T1) | `pipeline/blender/sal/sal.json` only: `restMix` eyeBlinkLeft / Right 0.2 to 0.0 and nothing else (2 lines) | 16c94a2b9aded27cb7c8ff1a45096a34d383e5b01c27e7ca3295fb2f2c593a30 | 37c0516d8a115a9024d33bb5321a43a020f3290d94d0566aacbe6b01cbf7d696 | 17,777; 7,902 |
+| the commit after 43088b4b that holds this file | `pipeline/blender/look/trials/` (the measuring tools, `candidates.md`, `candidates.sh`, the sheets' tables and keys) and this file. No head file, no preset, no test | the same | the same | the same |
+
+MEASURED on T1's built head before the commit: the gate 3 files, 14 of 14 tests; `npm run faces -- check`: no FAIL, 2 NOT RUN (no head named for Vince or Donnie), as before, with no bake made again; `npx tsc --noEmit` exit 0. No test's expectation moved. The one command with `--only=ict_facekit` on T1: exit 0, 156 s, both sha256 as in the table (MEASURED 17:14 machine clock). The bytes were measured on both, the two numbers alone (trial tree T1) and with the mpfb2 line.
+
+### T1 beside the reviewer and the manager
+
+- The manager (M84, STATED): T1 is the base; today's eye was the furthest of the three from F1's rest panel; T1
+  and T4 both take the lid's straight edge off the pupil; the slit in the narrowed laugh is no loss; the blink
+  shuts whole on whatever is committed. IT JOINS ONLY NAMED TO HIM, with rest, the smile, the laugh and the
+  scowl beside F1's two panels at full size (sheet M below).
+- Reviewer r27 on sheet G (STATED; A = T1, B = T4, C = today; px of the eyes' strip, his right / his left), beside
+  my numbers (MEASURED, his left eye, file mm):
+
+| | r27: today | r27: T1 | r27: T4 | mine: today | mine: T1 | mine: T4 |
+|---|---|---|---|---|---|---|
+| rest, player's eye: opening's height | 23 / 23 px | 25 / 26 px | 27 / 26 px | gap 9.2 mm | 10.9 mm | UNKNOWN here (front 12.3) |
+| rest, player's eye: pupil seen | 8.4 / 8.3 tenths | 9.8 / 9.9 | 9.6 / 9.9 | 0.67 | 0.92 | |
+| rest, front: opening's height | 22 / 22 px | 22 / 23 px | 24 / 24 px | gap 9.4 mm | 11.3 mm | 12.3 mm |
+| rest, front: pupil seen | 9.0 tenths | 10.0 / 9.9 | 9.9 / 9.9 | 0.76 | 1.00 | 1.00 |
+| the upper lid cuts the pupil with a straight edge at rest and in the scowl | YES | no | no | upper edge +1.6 | +3.6 | +4.6 |
+| "jaw 0.75, lids narrowed", player's eye | shut (a dark line) | a slit of 3 px | 4.5 px | | | |
+| rest with eyeBlink 1 | shut | shut | shut; the closed line faint in its middle | seen ball 0.0 mm2 | 0.0 | 0.0 |
+| the smile and face C: the lower lid cuts the pupil; a band; a cheek crease | in all three | in all three | in all three | lower edge +0.2 (smile) | +0.2 | +0.4 |
+
+- FOR THE LOOK'S BUILDER (M85: the eyes' point gets one try nearer F1 after the rest eye is committed). AT REST ON
+  T1 (MEASURED, `eye_rows.py`, his left eye, file mm; room mm = file mm x 1.18):
+
+| at rest on T1 | from the player's eye | from the front |
+|---|---|---|
+| the lids' gap | 10.9 | 11.3 |
+| the upper / lower edge over the ball's middle | -0.4 / -11.3 | +3.6 / -7.7 |
+| the pupil seen / its lower half seen | 0.92 / 1.00 | 1.00 / 1.00 |
+| his stand-in point (0.57 over the middle): room under the upper edge / over the lower edge | seen, +2.1 / +8.8 | seen, +3.1 / +8.3 |
+| the seen ball, mm2 | 264.7 | 275.5 |
+
+  Before T1 (today): gap 9.2 / 9.4; upper edge +1.6 from the front; pupil seen 0.67 / 0.76; the point's room
+  under the upper edge +1.1 from the front. The ball (radius 22.0), its place, the nodes and the materials are
+  not changed.
+
+## What is not pushed (all in `out/work/h10/`; each sheet has `.jpg` 1568 wide, `.png`, `.table.md`, `.key.txt`)
+
+| sheet | sent | what it shows | where it stands |
+|---|---|---|---|
+| F `cheek_sheet_F` | 4:15 PM | K1 (today), f1, M1's cheeks under M2's brows, g1 = K2 as proposed | r26: K2 (g1) NOT committed; f1 NOT committed (a hump, the lid's line) |
+| G `rest_eye_sheet_G` (+ `_eyes`) | 4:20 PM | the lids at rest: T1 (restMix eyeBlink 0.2 to 0), T4 (T1 and eyeWide 0.25), today | r27: nearest to the rest panel T4, T1, today; none reaches it. NO COMMIT of any rest-lid row: the manager's first |
+| H `laugh_sheet_H` | 4:30 PM | 12 laugh mixes on the g1 head | waits for the head under it; to be made again on the kept head |
+| I `pupil_sheet_I` (+ `_eyes`) | 4:42 PM | the opening about the pupil on today's rest: m3, today, n1, m2 | not committed; replaced by sheet L |
+| J `bag_sheet_J` (+ `_eyes`) | 4:42 PM | the bag: b3 (cheek's top), p1 (blob under the lid), today, b2 (rest's bag fuller), m2 | with the lead |
+| K `bag_sheet_K` (+ `_eyes`) | 4:47 PM | the bag's road, a first step: kc4, m2, kc3, kc1 | no road is committed (4:50 PM) |
+| L `pupil_sheet_L` (+ `_eyes`) | 5:06 PM | SHEET I AGAIN ON T1: T1 with m2, with n1, with m3, T1 alone | TAKES SHEET I'S PLACE (sheet I goes to nobody); goes to a fresh reviewer; the manager sees both the narrowing and the pupil before one is committed |
+| M `join_sheet_M` | sent 5:15 PM | T1 alone: rest, the smile, face C, the scowl, from the player's eye and the front, beside F1's two panels, all 600 px | for the manager's naming of the join |
+
+### (1) The opening about the pupil (the lead's ask of 4:31 PM). It can be had without moving a lid at rest.
+
+MEASURED, his left eye, file mm over the ball's middle (the pupil's bottom and top are at -3.8 and +3.8), front:
+- What lifts the lower edge today: rest -7.8; cheekSquint 0.9 alone -1.4; mouthSmile 1 alone -6.1; both +0.2;
+  face C +0.8. cheekSquint's second blob in `sal.json` ("pushes the lower lid up", move `[0,0,+0.002]`) and its
+  cheek blob both lift it.
+- What lifts the upper edge: rest +1.6; cheekSquint 0.9 alone +2.9; eyeWide 0.4 alone +3.1; the brows up alone
+  +2.6; face C +5.9; face C less eyeWide +4.4; less the brows +4.9; less both +3.1.
+- The trials (only `shapeOps["cheekSquint*"]` changes; rest points moved 0):
+  n1 = the second blob's move `[0,0,+0.002]` to `[0,0,-0.002]`;
+  m2 = n1 and one more blob `{"op":"blob","at":[0.032,-0.013,0.006],"radius":[0.02,0.012,0.006],"move":[0,0,-0.001]}`;
+  m3 = the same with move `[0,0,-0.002]`.
+
+| the smile at full | today | n1 | m2 | m3 |
+|---|---|---|---|---|
+| upper / lower edge, front | +3.1 / +0.2 | +2.4 / -3.9 | +1.6 / -3.9 | +0.9 / -3.9 |
+| gap, front / player's eye | 2.9 / 2.2 | 6.2 / 6.0 | 5.5 / 5.3 | 4.7 / 4.8 |
+| pupil seen, front / player's eye | 0.45 / 0.40 | 0.88 / 0.71 | 0.77 / 0.58 | 0.66 / 0.50 |
+| pupil's lower half seen, front / player's eye | 0.00 / 0.23 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| folds over 40 / 60 / 90 | 301 / 82 / 12 | 310 / 84 / 12 | 304 / 83 / 12 | 308 / 83 / 12 |
+
+| face C | today | n1 | m2 | m3 |
+|---|---|---|---|---|
+| upper / lower edge, front | +5.9 / +0.8 | +5.1 / -3.4 | +4.4 / -3.4 | +3.6 / -3.4 |
+| gap, front / player's eye | 5.1 / 4.5 | 8.5 / 8.0 | 7.8 / 7.5 | 7.0 / 6.7 |
+| pupil seen, front / player's eye | 0.39 / 0.52 | 0.99 / 1.00 | 0.99 / 0.96 | 0.99 / 0.89 |
+| folds over 40 / 60 / 90 | 356 / 115 / 28 | 364 / 117 / 28 | 358 / 113 / 28 | 356 / 109 / 28 |
+
+Stretch of the unit shape (p99 Left / Right): today 1.612 / 1.648; n1, m2, m3 1.419 / 1.429. Face C's upper edge
+stays high by its own eyeWide 0.4 and brows: those are a face's weights, not this builder's.
+
+THE SAME ON T1 (sheet L; `pupil_sheet_L.table.md`), the smile at full, T1 alone / with n1 / with m2 / with m3:
+upper edge, front +4.9 / +4.4 / +3.4 / +2.4; lower edge +0.2 / -3.9 / -3.9 / -3.9; gap from the player's eye
+3.7 / 7.8 / 7.0 / 6.2 (rest 10.9); pupil seen from the player's eye 0.59 / 0.94 / 0.85 / 0.73; its lower half
+0.25 / 1.00 / 1.00 / 1.00; the look's point seen on all four (room under the upper lid +2.6 / +2.4 / +1.6 /
++0.9); folds over 40 / 60 / 90: 301 / 84 / 12, 318 / 88 / 12, 306 / 86 / 12, 305 / 89 / 12. Face C, pupil seen
+from the player's eye 0.53 / 1.00 / 1.00 / 1.00. Film sha256 of the three: n1 `ddcdea67f7271fe4`, m2
+`ab388d5b80d6c0f2`, m3 `489d6fe37b74498e` (the key has the commands).
+
+### (2) The bag under the eye (the lead's asks of 4:31 and 4:35 PM). Neither road made it.
+
+MEASURED from the player's eye, the strip under the eye's middle (`bag.py`): "top" = how far the skin stands in
+front of the lower lid's edge at its highest place and how far under the lid that is; "fall" = how far it goes
+back within 12 mm under the top (the dark fold in the stills); "own form" = the skin over the straight line
+from the lid to the top.
+
+| | rest: top, fall, own form | the smile: top, fall, own form | face C: top, fall | folds, the smile | folds, face C |
+|---|---|---|---|---|---|
+| today | 6.2 @ 17, 3.3, 1.5 @ 6 | 24.6 @ 22, 13.5, 1.0 | 27.2 @ 23, 23.4 | 301 / 82 / 12 | 356 / 115 / 28 |
+| m2 | the same | 22.7 @ 19, 14.6, 1.5 | 26.1 @ 22, 23.1 | 304 / 83 / 12 | 358 / 113 / 28 |
+| p1 (m2 + a blob under the lid) | the same | 23.3 @ 18, 14.1, 2.0 | | 302 / 81 / 12 | 356 / 111 / 28 |
+| b3 (m2 + the cheek's top 8 mm lower) | the same | 22.5 @ 20, 14.1, 2.2 | | 326 / 100 / 14 | 364 / 131 / 30 |
+| b2 (m2 + the rest's bag fuller) REST MOVES | 10.1 @ 15, 8.7 | 30.3 @ 18, 19.2 | | 344 / 98 / 17 | 396 / 140 / 32 |
+| kc4 (m2 + a blob in cheekSquint and mouthSmile that takes their push away under the bag) | the same | 17.8 @ 17, 8.3, 1.5 | 20.9 @ 17, 13.5 | 333 / 99 / 25 | 371 / 147 / 51 |
+| kc1 (m2 + cheekSquint's cheek blob 20 mm lower) | the same | 16.4 @ 21, 7.4, 0.4 | 21.0 @ 22, 14.3 | 309 / 108 / 20 | 339 / 152 / 46 |
+| kc3 (kc1 + mouthSmile's cheek blob 10 mm lower + kc4's blob) | the same | 12.4 @ 27, 2.9, 1.5; a roll: crest 17 mm under the lid, a dip 8.1 mm deep at 22 | 12.6 @ 24, 7.0; roll: crest 24, dip 7.0 at 28 | 337 / 133 / 27 | 399 / 165 / 55 |
+
+- Today the skin under the lid in the smile is one ramp to a shelf 22 to 27 mm in front of the lid's edge, then a
+  fall of 13 to 23 mm. mouthSmile alone makes a top of 12.7 mm at 22 mm under the lid, cheekSquint 0.9 alone
+  14.5 mm at 24: they push the same place and add up.
+- The rest's bag exists: `sal.json` `sculpt.lateOps[2]` ("swollen pouches under the eyes") and a groove op.
+- cheekSquint's cheek blob is itself what lifts both lids: set lower (kc1), the lower edge in the smile goes
+  from -3.9 back to -6.8 and the upper from +1.6 to +0.1 (the upper lid then cuts the pupil: seen 0.46 from the
+  player's eye). So the cheek's place and the lids' opening are tied in this shape.
+- Exact numbers of each trial: the keys `bag_sheet_J.key.txt`, `bag_sheet_K.key.txt`.
+
+### What each would cost, as a count (MEASURED unless marked)
+
+| candidate | shapes touched in `sal.json` | does rest move | points whose shape moved, film / rough | the faces' check |
+|---|---|---|---|---|
+| T1 (COMMITTED) | none (restMix: 2 numbers) | YES: 2,978 film points, most 3.86 mm; 48 shapes change with it; rough 7,900 to 7,902 points | every face | no FAIL, 2 NOT RUN (MEASURED, no new bake) |
+| T4 (T1 and restMix eyeWide 0.25) | none (2 numbers more) | YES: 3,018 film points, most 4.95 mm; 48 shapes; rough 7,901 points | every face | UNKNOWN, not run |
+| g1 = K2 | 2 (cheekSquint Left, Right) | no | 1,149 / 463 | 8 PASS, 0 FAIL, 2 NOT RUN (run on the one command's build) |
+| f1 | 2 | no | 1,117 / 450 | UNKNOWN, not run |
+| n1 | 2; one number | no | 1,307 / 541 (most 7.95 mm) | UNKNOWN, not run |
+| m2 | 2; one number, one blob | no | 1,427 / 615 | UNKNOWN, not run |
+| m3 | 2; one number, one blob | no | 1,459 / 639 | UNKNOWN, not run |
+| p1 (m2 + a blob under the lid) | 2 | no | 1,432 / 619 (most 9.50 mm) | UNKNOWN, not run |
+| b3 (m2 + the cheek's top lower) | 2 | no | 4,717 / 1,811 | UNKNOWN, not run |
+| b2 (m2 + the rest's bag fuller) | 2, and `sculpt.lateOps[2]` | YES: 2,388 film points; 59 shapes change with it; rough 7,900 to 7,898 points | every face | UNKNOWN, not run |
+| kc4 | 4 (cheekSquint and mouthSmile, Left and Right); 7 shapes change in the file (3 more are mixed from them; names not read) | no | cheekSquint 1,795 / 789; mouthSmile 548 / 268 | UNKNOWN, not run |
+| kc1 | 2 | no | 5,073 / 1,930 | UNKNOWN, not run |
+| kc3 | 4; 7 shapes change in the file | no | cheekSquint 5,074 / 1,930; mouthSmile 4,138 / 1,518 | UNKNOWN, not run |
+| a laugh mix (sheet H) | none: the preset "open laugh" in `sal.json` only | no | none | fails until the faces are baked again (STATED by the brief) |
+
+Counted on today's rest (the counts on T1 were not taken again). "Points whose shape moved": points of
+cheekSquintLeft (or mouthSmileLeft) that differ by over 0.01 mm from today's; the Right side is its mirror.
+
+### The rest (measured, not committed)
+
+- K2 = g1 (sheet F's letter D): built by the one command in 219 s; film sha256
+  `dd38d7bf8bbf3e261aae39b6e6062bb234014412bc38829338bdfbdffcc3a8c2`, rough
+  `6d824c063e4c0e0c1dddfe67a11ea605b811062bea77c66dbedfe2104e2753f2`; the gate 14 of 14; `npm run faces -- check`
+  8 PASS, 0 FAIL, 2 NOT RUN; the reads: only cheekSquint's stretch rows moved (`K2_reads.diff.txt`). RULED by the
+  lead after r26: not committed.
+- The laugh (sheet H, 12 mixes on the g1 head; `laugh_sheet_H.table.md`): with eyeWide 0, cheekSquint 1 and
+  eyeSquint 0.2 the lids' gap from the player's eye goes 6.5 (the preset) to 1.5 mm and the pupil seen 0.71 to
+  0.24 to 0.27; with eyeSquint 0.4: 0.5 mm, 0.10. The opening shows gums most in every mix (993 to 1,465 mm2 of
+  1,436 to 1,735). Nothing is in the preset. The manager's word (4:17 PM): the approved laughing panel is not the
+  ceiling; the aim is a fresh reviewer's YES to "laughs" with the man still read as the panel's man; where the
+  two pull apart, he sees both before one is committed.
+- The teeth (step 5; on the g1 head; `teeth_open_*.txt`): t1 = 8 a jaw, height 0.0105, boxy 0.45; t2 = 10 a jaw,
+  0.0095, 0.35. What the opening shows at face C (upper teeth / gums, mm2): today 516 / 785; t1 455 / 815;
+  t2 478 / 806. At jaw 0.78 with the upper lip 0.6: 420 / 1,250; 366 / 1,262; 388 / 1,254. The tooth count and
+  height do not cut the gums. The gums' clay colour is `CLAY["gums"]` (0.55, 0.25, 0.25) in `build_head.py`
+  (about line 53): a darker colour is a proposal, not tried.
+  THE MEASURE FOR STEP 5 IS THE GUMS, NOT THE TOOTH COUNT: of the opening's area from the player's eye
+  (`trials/opening.py`), how many mm2 are gums and how many upper teeth. Today at face C: gums 785, upper teeth
+  516 of the opening; in the preset's laugh (sheet H's B): gums 1,274 of 1,436, upper teeth 133. THE FIRST STEP
+  I WOULD TAKE (not built): find which gum triangles the player's eye meets in the laugh (the map `opening.py`
+  saves, code 4), and bring the upper lip's inner edge and the upper gum's front down and back together
+  (the gum's sculpt, not the teeth), one change, measured by gums mm2 falling and upper teeth mm2 rising at
+  face C and at the preset; the tooth count stays 14.
+- The cornea shell (the brief's step 3): not built, by the lead's correction of 3:55 PM and ruling of 4:11 PM.
+- From look_builder_seven (4:03 PM), a fault for the list, NOT STARTED: the pupil-pole normals lean 2.52 degrees
+  (STATED by him). His asks stand: keep the nodes `eyeball_L` / `eyeball_R` and the materials `clay_eye`,
+  `clay_iris`, `clay_pupil`; send him the lid-edge height and radius if a lid at rest or the ball moves. His rest
+  numbers (STATED): ball radius 22.0 file mm; his stand-in point 0.57 file mm over the ball's middle, which needs
+  the upper edge at least 1.4 room mm over the middle.
+
+## Every command with its minutes (MEASURED on this machine, 4 cores)
+
+| command | time |
+|---|---|
+| the one command (`bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit`, film and rough into `out/work/look/ict_facekit`; WITHOUT `--only` it builds mpfb2 too and exits 1) | 219 to 234 s |
+| a trial build in its own tree: `bash out/work/h10/tb.sh <tag> [BASE=<sal.json>] 'path/with/slashes=json' ...` (`/+=` appends, `=DEL` deletes; four side by side take the same) | 22 to 39 s |
+| stills of a trial: `bash out/work/h10/st.sh <tag> R X C` (to `out/work/h10/st/<tag>/<row>_<view>.png`) | about 15 s a row |
+| the eye's rows: `python3 out/work/h10/eye_rows.py <tags> <rows>` | about 1 s a head and row |
+| the bag's rows: `python3 out/work/h10/bag.py <tags> <rows>` | about 1 s a head and row |
+| folds and stretch of a trial: `bash out/work/h10/rd.sh <tag> > out/work/h10/<tag>/rd.txt` | about 15 s |
+| the reads: `bash out/work/h10/reads.sh <folder> > <folder>/reads.txt`, then `python3 out/work/h10/reads_diff.py` | about 2 min |
+| the mouth's opening (the ninth's `out/work/h9/opening.py`) | about 38 s a mix |
+| a sheet: `python3 out/work/h10/sheet.py <out> <title> <A=tag,..> <R=label;..>`; `eyes_sheet.py` the same with the strip's bottom y; `laugh_sheet.py <out> <title> <A=tag/row,..>` | 2 to 5 s |
+| the gate: `FACES_HEAD_DIR=out/work/look/ict_facekit npx vitest run tests/faces.head.test.ts tests/look.winding.test.ts tests/look.clay.test.ts` (3 files, 14 tests) | 1 to 2 s |
+| `npm run faces -- check` | about 10 s |
+| `npx tsc --noEmit` | about 20 s |
+| the whole `npx vitest run`, alone | 763 s (12 min 43 s) |
+
+The row names (`R`, `X`, `C`, `S`, `W`, `MS`, `W9`, the laugh's `P1` to `P8`, `Q1` to `Q5`, `G2`, `H2`, `I1` to
+`I4` and more) are in `out/work/h10/mixes.sh`. TRAPS: never use `out/work/h9/trial.sh` (it writes over
+`sal.json`); a path for `tb.sh` uses `/`, not `.` (with `.` the edit does nothing and the build is today's);
+a job put in the background dies with its command unless started as `(set -m; cmd > log 2>&1 &)`. `out/work/`
+is not in the repo: the tools, the candidates and the sheets' tables and keys are therefore also committed in
+`pipeline/blender/look/trials/` (the tools there call each other by that path; the pictures are not in the repo).
+The tool paths in the table above with `out/work/h10/` are the same files as `pipeline/blender/look/trials/`.
+
+## The whole run
+
+`npx vitest run`, once, on eb597495 with no file changed, started 4:44:51 PM (machine clock), 763 s, exit 1
+(MEASURED): test files 6 failed, 148 passed, 1 skipped (157); tests 10 failed, 1,649 passed, 29 skipped (1,688).
+- 2 are the known failures of main: `tests/pipeline-faces.test.ts` (the mood row) and
+  `tests/sound.notebuy.test.ts` (the laugh's string).
+- 8 ARE NEW HERE AND ARE ALL TIMEOUTS OF PAGE TESTS: `tests/page.seatpress.test.ts` (the page's ready, 30 s),
+  `tests/page.soundlist.test.ts` (page.goto, 30 s), `tests/page.test.ts` (page.goto, 30 s),
+  `tests/ui.words3d.test.ts` (5 tests over 5 s, a hook over 10 s). Run again alone right after, those 4 files:
+  6 failed, the same timeouts (17:00 PM). Beside the whole run I only wrote text files and read JSON.
+- Cause UNKNOWN. A guess, NOT MEASURED: `out/work/h10/trees/` holds 40 scratch trees, each with a link `.tools`
+  to Blender's whole folder, and the page's server may walk them. MEASURED AFTER (5:16 PM, on T1): with the 41 links taken away (`rm out/work/h10/trees/*/.tools`) `tests/page.test.ts` alone 12 of 12 in 15 s, and the other three files 12 of 12 in 47 s: 0 timeouts where 8 and then 6 stood. That fits the guess; it is not proof (I did not put the links back to see them fail again). `tb.sh` makes such a link in every tree it builds: take the links away before any page test or whole run.
+- T1's commit came after this run: the whole run was NOT made again on it. On T1: the gate, tsc and the faces'
+  check as written under "What is pushed".
+
+## The exact next steps for a fresh owner
+
+On a new machine first: `pipeline/blender/install.sh`, `bash pipeline/blender/look/rebuild_all.sh --only=ict_facekit` (219 to 234 s;
+the film sha256 must be 16c94a2b...3a30), `mkdir -p out/work/h10`, and a COPY of F1 at `out/work/look/ref/F1.png`
+(the one command makes it). The trials then build with `bash pipeline/blender/look/trials/candidates.sh <tag>`.
+NOTE: `candidates.sh` and `candidates.md` are written against eb597495's `sal.json`; now that T1 is committed
+every candidate built from HEAD stands on T1's rest and its sha256 differs from the table's (T1 with n1, m2, m3:
+see sheet L's key for theirs).
+
+1. THE WHOLE RUN ON T1: `ls -d out/work/h10/trees/*/.tools` must print nothing (else `rm` those links: `tb.sh`
+   makes one in each tree it builds, and with them 8 page tests timed out), then `npx vitest run` alone on the
+   machine. Expected from today: the 2 known failures only. The whole run was NOT made on T1.
+2. SHEET M (sent 5:15 PM: whole heads only; it has NO eyes' close-ups and NO RR / RL copies, which the lead
+   asked for: make those next, `eyes_sheet.py` on the same stills). To make M again: `python3
+   pipeline/blender/look/trials/join_sheet.py out/work/h10/join_sheet_M "<title>" T1 "R=rest;X=the smile at
+   full;C=face C (the laugh's weights);S=the scowl"` on stills made with `--size=860` (the command is in the
+   file's head). T1 joins only named to the manager.
+3. ON T1, numbers and a sheet first, nothing committed before the lead's word (M84): THE BAG, THE THICK LID UNDER
+   ITS FOLD, THE LOWER LID'S RIM. The bag's first trial: kc3's cheeks with the lids' narrowing given back by lid
+   blobs of their own: `bash pipeline/blender/look/trials/candidates.sh kc3`, then one blob at a time on the
+   lower lid in cheekSquint (about `[0.032,-0.012,-0.011]`, move up) with `tb.sh` until `eye_rows.py` gives the
+   lower edge near -3.8 in the smile; count the folds each time (`rd.sh`): kc3 has 133 folds over 60 degrees
+   in the smile against today's 82. It touches mouthSmile, a shape the smile and the laugh use: tell the lead
+   what moves before any push. The rest's own bag (b2's numbers) MOVES REST: the manager's first.
+4. T4's raised lid (restMix eyeWide 0.25) weighed again on T1: `bash pipeline/blender/look/trials/tb.sh T4b
+   'restMix/eyeWideLeft=0.25' 'restMix/eyeWideRight=0.25'`, stills, `eye_rows.py T1,T4b R,X,C,S`, a sheet. r27:
+   on T4 the blink's closed line is faint in its middle.
+5. Sheet L's answer: if the lead keeps n1, m2 or m3 on T1, write its numbers into `sal.json`
+   `shapeOps["cheekSquint*"]` (sheet L's key), the one command, check the film sha256 (n1 `ddcdea67f7271fe4`,
+   m2 `ab388d5b80d6c0f2`, m3 `489d6fe37b74498e`), the reads, the gate, `npm run faces -- fetch` and `npm run
+   faces -- check`, stills, a sheet; tell the lead before the push.
+6. The laugh's sheet again on the kept head: `bash pipeline/blender/look/trials/st.sh <tag> P1 Q3 G2 I1 P3 P4 I3
+   P2 H2 Q1 I4 I2`, `eye_rows.py`, `opening.py`, `laugh_sheet.py` as in `trials/sheets/laugh_sheet_H.key.txt`.
+   Nothing goes into the preset before the lead has the reviewer's answer.
+7. OPEN POINT, mpfb2 DOES NOT BUILD on eb597495 on this machine (MEASURED: "FAIL: shape viseme_sil moves
+   nothing", `build_head.py` line 492, 6 s; with T1, with a line that kept mpfb2's eyeBlink at 0.2, and with
+   eb597495's own `sal.json` in a copy of the tree). Cause UNKNOWN, not looked for (`speech_from_units.json`
+   line 14 reads `"viseme_sil": {}`). No built mpfb2 file exists. `rebuild_all.sh` without `--only=ict_facekit`
+   exits 1. It is the lead's to give to someone; `build_head.py` was not touched.
+8. The gums in the open mouth (step 5 above), the pupil-pole normals (2.52 degrees, the look's builder's fault
+   for the list), and the ninth's open list below (the smile's corners, the strokes, the speck): not started.
+9. faces_owner_five (4:48 PM, STATED): on main's head at the laugh's biggest pulse the skin hides 52 of the 72
+   front faces of each pupil; cheekSquint alone down to 0.5 uncovers it (3 hidden), eyeWide does not. His count
+   tool: `pipeline/faces/strip_stills.py` on `agent/faces` (983ecf1f), function `eyes_and_lids`, a job json
+   with "measureOnly": true. Not run by me on the trials.
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_nine
 
 FIRST LINE: THREE TRIALS ARE PUSHED TO THIS BRANCH AND NONE IS JOINED (the brows M1 and M2, the cheeks K1).
