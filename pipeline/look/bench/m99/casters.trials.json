@@ -1,0 +1,396 @@
+[
+ {
+  "name": "00-base",
+  "built": true,
+  "say": "the branch as it is: nothing switched off (four stand-in things hidden in front of the face)"
+ },
+ {
+  "name": "01-wide-no-shadow",
+  "built": true,
+  "say": "the wide light's shadow picture weighs nothing (the lamp's still does)",
+  "noShadow": [
+   "world.light.lamp-wide"
+  ]
+ },
+ {
+  "name": "02-lamp-no-shadow",
+  "built": true,
+  "say": "the lamp's shadow picture weighs nothing (the wide light's still does)",
+  "noShadow": [
+   "world.light.lamp"
+  ]
+ },
+ {
+  "name": "03-head-whole",
+  "built": true,
+  "say": "Sal's head's mesh, all of it (skin, brows, mouth: one mesh)",
+  "noCast": [
+   "^head\\.sal/head$"
+  ]
+ },
+ {
+  "name": "04-brow-his-left",
+  "built": true,
+  "say": "the head's skin at the brow, his left (picture's right)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      0.012,
+      0.008,
+      -0.01
+     ],
+     [
+      0.075,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "05-brow-his-right",
+  "built": true,
+  "say": "the head's skin at the brow, his right (picture's left)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      -0.075,
+      0.008,
+      -0.01
+     ],
+     [
+      -0.012,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "06-both-brows",
+  "built": true,
+  "say": "the head's skin at both brows",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      0.012,
+      0.008,
+      -0.01
+     ],
+     [
+      0.075,
+      0.035,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.075,
+      0.008,
+      -0.01
+     ],
+     [
+      -0.012,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "07-ridge-over-nose",
+  "built": true,
+  "say": "the head's skin between the brows (the ridge over the nose)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      -0.012,
+      0.0,
+      -0.01
+     ],
+     [
+      0.012,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "08-forehead",
+  "built": true,
+  "say": "the head's skin above the brows (forehead, front of the skull)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      -0.075,
+      0.035,
+      -0.02
+     ],
+     [
+      0.075,
+      0.11,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "09-nose",
+  "built": true,
+  "say": "the head's skin at the nose",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      -0.02,
+      -0.065,
+      -0.01
+     ],
+     [
+      0.02,
+      0.0,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "10-head-rest",
+  "built": true,
+  "say": "the rest of the head's mesh (all but brows, ridge, forehead, nose)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      0.012,
+      0.008,
+      -0.01
+     ],
+     [
+      0.075,
+      0.035,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.075,
+      0.008,
+      -0.01
+     ],
+     [
+      -0.012,
+      0.035,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.012,
+      0.0,
+      -0.01
+     ],
+     [
+      0.012,
+      0.035,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.075,
+      0.035,
+      -0.02
+     ],
+     [
+      0.075,
+      0.11,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.02,
+      -0.065,
+      -0.01
+     ],
+     [
+      0.02,
+      0.0,
+      0.1
+     ]
+    ]
+   ],
+   "invert": true
+  }
+ },
+ {
+  "name": "11-eyeballs",
+  "built": true,
+  "say": "Sal's head's two eyeballs",
+  "noCast": [
+   "^head\\.sal/eyeball"
+  ]
+ },
+ {
+  "name": "12-cigar",
+  "built": true,
+  "say": "Sal's head's cigar",
+  "noCast": [
+   "^head\\.sal/cigar"
+  ]
+ },
+ {
+  "name": "13-standin-box-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/1$"
+  ]
+ },
+ {
+  "name": "14-standin-box-2",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/2",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/2$"
+  ]
+ },
+ {
+  "name": "15-standin-cylinder-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/1$"
+  ]
+ },
+ {
+  "name": "16-standin-cylinder-2",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/2",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/2$"
+  ]
+ },
+ {
+  "name": "17-standin-cylinder-3",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/3",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/3$"
+  ]
+ },
+ {
+  "name": "18-standin-cylinder-4",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/4",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/4$"
+  ]
+ },
+ {
+  "name": "19-standin-sphere-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/SphereGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/SphereGeometry/1$"
+  ]
+ },
+ {
+  "name": "20-standin-box-3",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/3",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/3$"
+  ]
+ },
+ {
+  "name": "21-standin-sal-all",
+  "built": true,
+  "say": "all of Sal's stand-in things still drawn",
+  "noCast": [
+   "^standin/sal\\."
+  ]
+ },
+ {
+  "name": "22-vince-donnie",
+  "built": true,
+  "say": "everything of Vince's and Donnie's places (stand-ins and heads)",
+  "noCast": [
+   "^standin/(vince|donnie)\\.",
+   "^head\\.(vince|donnie)/"
+  ]
+ },
+ {
+  "name": "23-all-casters",
+  "built": true,
+  "say": "every caster of the list",
+  "noCast": [
+   "."
+  ]
+ },
+ {
+  "name": "24-both-no-shadow",
+  "built": true,
+  "say": "neither light's shadow picture weighs anything",
+  "noShadow": [
+   "world.light.lamp",
+   "world.light.lamp-wide"
+  ]
+ },
+ {
+  "name": "25-try-wide-up-0.5",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.5 m over the bulb (the branch's height)",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0.5
+  }
+ },
+ {
+  "name": "26-try-wide-up-0.25",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.25 m over the bulb",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0.25
+  }
+ },
+ {
+  "name": "27-try-wide-up-0",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, at the bulb (main's height)",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0
+  }
+ }
+]

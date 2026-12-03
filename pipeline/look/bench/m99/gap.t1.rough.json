@@ -1,0 +1,454 @@
+{
+ "out/work/m99/t1/rough": {
+  "00-base": {
+   "say": "the branch as it is: nothing switched off (four stand-in things hidden in front of the face)",
+   "still": "out/work/m99/t1/rough/00-base.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 53.64,
+   "differ": 0,
+   "gap": 71.96,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 118.15,
+   "underBrowPictureRight": 118.72,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49299
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "01-wide-no-shadow": {
+   "say": "the wide light's shadow picture weighs nothing (the lamp's still does)",
+   "still": "out/work/m99/t1/rough/01-wide-no-shadow.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 54.27,
+   "differ": 6322,
+   "gap": 72.14,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 121.24,
+   "underBrowPictureRight": 123.22,
+   "tried": {
+    "noCast": [],
+    "noShadow": [
+     "world.light.lamp-wide"
+    ],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49299
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "03-head-whole": {
+   "say": "Sal's head's mesh, all of it (skin, brows, mouth: one mesh)",
+   "still": "out/work/m99/t1/rough/03-head-whole.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 54.27,
+   "differ": 6322,
+   "gap": 72.14,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 121.24,
+   "underBrowPictureRight": 123.22,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34506
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "06-both-brows": {
+   "say": "the head's skin at both brows",
+   "still": "out/work/m99/t1/rough/06-both-brows.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 54.25,
+   "differ": 4909,
+   "gap": 71.96,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 121.24,
+   "underBrowPictureRight": 123.22,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 678,
+     "trianglesCasting": 14115
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34506
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "07-ridge-over-nose": {
+   "say": "the head's skin between the brows (the ridge over the nose)",
+   "still": "out/work/m99/t1/rough/07-ridge-over-nose.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 53.66,
+   "differ": 1764,
+   "gap": 72.14,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 118.15,
+   "underBrowPictureRight": 118.72,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 80,
+     "trianglesCasting": 14713
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34506
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "25-try-wide-up-0.5": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.5 m over the bulb (the branch's height)",
+   "still": "out/work/m99/t1/rough/25-try-wide-up-0.5.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 54.27,
+   "differ": 6322,
+   "gap": 72.14,
+   "gapDarkestRow": 53.52,
+   "underBrowPictureLeft": 121.24,
+   "underBrowPictureRight": 123.22,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0.5,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "26-try-wide-up-0.25": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.25 m over the bulb",
+   "still": "out/work/m99/t1/rough/26-try-wide-up-0.25.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 78.69,
+   "differ": 29280,
+   "gap": 107.77,
+   "gapDarkestRow": 95.63,
+   "underBrowPictureLeft": 137.23,
+   "underBrowPictureRight": 139.48,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0.25,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "27-try-wide-up-0": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, at the bulb (main's height)",
+   "still": "out/work/m99/t1/rough/27-try-wide-up-0.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 120.56,
+   "differ": 35212,
+   "gap": 137.41,
+   "gapDarkestRow": 131.17,
+   "underBrowPictureLeft": 152.93,
+   "underBrowPictureRight": 154.52,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  },
+  "main": {
+   "say": "main, the same camera and head (no try)",
+   "still": "out/work/m90/t1head/main/rough/built.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 120.56,
+   "differ": 35091,
+   "gap": 137.41,
+   "gapDarkestRow": 131.17,
+   "underBrowPictureLeft": 152.93,
+   "underBrowPictureRight": 154.52,
+   "tried": {
+    "noCast": null,
+    "noShadow": null,
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16189
+    ],
+    "view": [
+     97,
+     56093
+    ]
+   }
+  }
+ }
+}

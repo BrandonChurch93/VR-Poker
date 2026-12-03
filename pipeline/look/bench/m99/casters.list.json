@@ -1,0 +1,1023 @@
+{
+  "things": [
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/1",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/2",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/3",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/4",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/5",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/6",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/7",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/8",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/9",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/10",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/11",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/12",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/13",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/14",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/15",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/16",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/17",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/18",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/19",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/20",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/21",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/22",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/23",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/24",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/SphereGeometry/25",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/1",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/2",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/3",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/4",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/5",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/6",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/7",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/8",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/9",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/10",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/11",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/12",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/13",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/14",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/15",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/16",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/17",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/18",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/19",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/20",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/21",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/22",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/23",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/CylinderGeometry/24",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.left-hand/BoxGeometry/2",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/1",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/2",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/3",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/4",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/5",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/6",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/7",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/8",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/9",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/10",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/11",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/12",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/13",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/14",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/15",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/16",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/17",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/18",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/19",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/20",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/21",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/22",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/23",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/24",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/SphereGeometry/25",
+      "triangles": 140,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/1",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/2",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/3",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/4",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/5",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/6",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/7",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/8",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/9",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/10",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/11",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/12",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/13",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/14",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/15",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/16",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/17",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/18",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/19",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/20",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/21",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/22",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/23",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/CylinderGeometry/24",
+      "triangles": 32,
+      "casts": false
+    },
+    {
+      "name": "standin/hands.right-hand/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.table/CylinderGeometry/1",
+      "triangles": 192,
+      "casts": false
+    },
+    {
+      "name": "standin/table.felt/CircleGeometry/1",
+      "triangles": 64,
+      "casts": false
+    },
+    {
+      "name": "standin/table.felt/CircleGeometry/2",
+      "triangles": 48,
+      "casts": false
+    },
+    {
+      "name": "standin/table.rail/CylinderGeometry/1",
+      "triangles": 128,
+      "casts": false
+    },
+    {
+      "name": "standin/table.rail/RingGeometry/1",
+      "triangles": 128,
+      "casts": false
+    },
+    {
+      "name": "standin/table.the-line/BufferGeometry/1",
+      "triangles": 108,
+      "casts": false
+    },
+    {
+      "name": "standin/table.the-line/BufferGeometry/2",
+      "triangles": 108,
+      "casts": false
+    },
+    {
+      "name": "standin/table.the-line/BufferGeometry/3",
+      "triangles": 108,
+      "casts": false
+    },
+    {
+      "name": "standin/table.the-line/BufferGeometry/4",
+      "triangles": 108,
+      "casts": false
+    },
+    {
+      "name": "standin/table.side-table/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.side-crate/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.chairs/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.chairs/BoxGeometry/2",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.chairs/BoxGeometry/3",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.chairs/BoxGeometry/4",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.whiskey-glass/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.liquid/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.whiskey-bottle/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.car-keys/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.ashtray/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.lighter/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.dice/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.cigars/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.cigar-cutter/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.matchbook/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.peanut-bowl/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.beer-bottle/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.bottle-opener/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.bottle-caps/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/shop.house-card/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.words.ranking-card/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.words.ranking-card/PlaneGeometry/1",
+      "triangles": 2,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.cards/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.banded-stack/BoxGeometry/1",
+      "triangles": 12,
+      "casts": false
+    },
+    {
+      "name": "standin/table.thing.roll/CylinderGeometry/1",
+      "triangles": 80,
+      "casts": false
+    },
+    {
+      "name": "standin/sal.body/BoxGeometry/1",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/BoxGeometry/2",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/CylinderGeometry/1",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/CylinderGeometry/2",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/CylinderGeometry/3",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/CylinderGeometry/4",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/SphereGeometry/1",
+      "triangles": 168,
+      "casts": true
+    },
+    {
+      "name": "standin/sal.body/BoxGeometry/3",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/BoxGeometry/1",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/BoxGeometry/2",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/CylinderGeometry/1",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.toothpick/BoxGeometry/1",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/CylinderGeometry/2",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/CylinderGeometry/3",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/CylinderGeometry/4",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/CylinderGeometry/5",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/SphereGeometry/1",
+      "triangles": 168,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/SphereGeometry/2",
+      "triangles": 168,
+      "casts": true
+    },
+    {
+      "name": "standin/vince.body/BoxGeometry/3",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/BoxGeometry/1",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/BoxGeometry/2",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/CylinderGeometry/1",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/CylinderGeometry/2",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/CylinderGeometry/3",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/CylinderGeometry/4",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/CylinderGeometry/5",
+      "triangles": 32,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/SphereGeometry/1",
+      "triangles": 168,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/SphereGeometry/2",
+      "triangles": 168,
+      "casts": true
+    },
+    {
+      "name": "standin/donnie.body/BoxGeometry/3",
+      "triangles": 12,
+      "casts": true
+    },
+    {
+      "name": "head.sal/head",
+      "triangles": 14801,
+      "casts": true
+    },
+    {
+      "name": "head.sal/cigar_1",
+      "triangles": 258,
+      "casts": true
+    },
+    {
+      "name": "head.sal/cigar_2",
+      "triangles": 40,
+      "casts": true
+    },
+    {
+      "name": "head.sal/cigar_3",
+      "triangles": 98,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_L_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_L_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_L_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_R_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_R_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.sal/eyeball_R_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "head.vince/head",
+      "triangles": 14801,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_L_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_L_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_L_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_R_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_R_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.vince/eyeball_R_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/head",
+      "triangles": 14801,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_L_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_L_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_L_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_R_1",
+      "triangles": 528,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_R_2",
+      "triangles": 96,
+      "casts": true
+    },
+    {
+      "name": "head.donnie/eyeball_R_3",
+      "triangles": 72,
+      "casts": true
+    },
+    {
+      "name": "standin/room.walls/BufferGeometry/1",
+      "triangles": 6714,
+      "casts": false
+    },
+    {
+      "name": "standin/room.floor/BufferGeometry/1",
+      "triangles": 2570,
+      "casts": false
+    },
+    {
+      "name": "standin/room.door/BufferGeometry/1",
+      "triangles": 5876,
+      "casts": false
+    },
+    {
+      "name": "standin/room.kegs/BufferGeometry/1",
+      "triangles": 3864,
+      "casts": false
+    },
+    {
+      "name": "standin/room.lamp/BufferGeometry/1",
+      "triangles": 2160,
+      "casts": false
+    },
+    {
+      "name": "standin/room.lamp/BufferGeometry/2",
+      "triangles": 1025,
+      "casts": false
+    },
+    {
+      "name": "standin/room.lamp/BufferGeometry/3",
+      "triangles": 144,
+      "casts": false
+    },
+    {
+      "name": "standin/room.lamp-chain/BufferGeometry/1",
+      "triangles": 504,
+      "casts": false
+    },
+    {
+      "name": "standin/room.fan/BufferGeometry/1",
+      "triangles": 1832,
+      "casts": false
+    },
+    {
+      "name": "standin/room.fan/BufferGeometry/2",
+      "triangles": 552,
+      "casts": false
+    },
+    {
+      "name": "standin/room.beads/BufferGeometry/1",
+      "triangles": 414,
+      "casts": false
+    },
+    {
+      "name": "standin/room.neon-sign/BufferGeometry/1",
+      "triangles": 196,
+      "casts": false
+    },
+    {
+      "name": "standin/room.smoke-in-the-room/InstancedBufferGeometry/1",
+      "triangles": 40,
+      "casts": false
+    },
+    {
+      "name": "standin/room.smoke-in-the-room/InstancedBufferGeometry/2",
+      "triangles": 80,
+      "casts": false
+    }
+  ],
+  "lights": [
+    "world.light.lamp",
+    "world.light.lamp-wide"
+  ]
+}

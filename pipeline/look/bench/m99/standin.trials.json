@@ -1,0 +1,103 @@
+[
+ {
+  "name": "n00-base",
+  "built": true,
+  "say": "nothing hidden, nothing switched off"
+ },
+ {
+  "name": "n01-sal-body-box-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/1$"
+  ]
+ },
+ {
+  "name": "n02-sal-body-box-2",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/2",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/2$"
+  ]
+ },
+ {
+  "name": "n03-sal-body-cylinder-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/1$"
+  ]
+ },
+ {
+  "name": "n04-sal-cigar-box-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.cigar/BoxGeometry/1",
+  "noCast": [
+   "^standin/sal\\.cigar/BoxGeometry/1$"
+  ]
+ },
+ {
+  "name": "n05-sal-body-cylinder-2",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/2",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/2$"
+  ]
+ },
+ {
+  "name": "n06-sal-body-cylinder-3",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/3",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/3$"
+  ]
+ },
+ {
+  "name": "n07-sal-body-cylinder-4",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/4",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/4$"
+  ]
+ },
+ {
+  "name": "n08-sal-body-cylinder-5",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/5",
+  "noCast": [
+   "^standin/sal\\.body/CylinderGeometry/5$"
+  ]
+ },
+ {
+  "name": "n09-sal-body-sphere-1",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/SphereGeometry/1",
+  "noCast": [
+   "^standin/sal\\.body/SphereGeometry/1$"
+  ]
+ },
+ {
+  "name": "n10-sal-body-sphere-2",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/SphereGeometry/2",
+  "noCast": [
+   "^standin/sal\\.body/SphereGeometry/2$"
+  ]
+ },
+ {
+  "name": "n11-sal-body-box-3",
+  "built": true,
+  "say": "Sal's stand-in: standin/sal.body/BoxGeometry/3",
+  "noCast": [
+   "^standin/sal\\.body/BoxGeometry/3$"
+  ]
+ },
+ {
+  "name": "n12-standin-sal-all",
+  "built": true,
+  "say": "all of Sal's stand-in things",
+  "noCast": [
+   "^standin/sal\\."
+  ]
+ }
+]

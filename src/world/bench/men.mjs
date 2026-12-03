@@ -28,6 +28,15 @@
 //   --passes 1      beside each still its `.boxes.json` also says what the renderer drew for it, by pass (the view,
 //                   each light's shadow picture): draws and triangles a sample, read from the two calls three.js
 //                   itself makes before each draw (as bench/drawlist.mjs reads them), and the page's own counters
+//   --men sal       the close stills of these men only (default all three); every head is stood all the same
+//   --casters 1     `casters.json` in --out names every thing that casts a shadow as the page stands (a head's
+//                   meshes by man and name, a stand-in's things by tag, kind and number, the room's by name), and a
+//                   try may switch some off: `"noCast": ["^head.sal/brow"]` (patterns on those names: the thing is
+//                   still drawn in the view, it is in no shadow picture), `"noShadow": ["world.light.lamp-wide"]`
+//                   (that light's shadow picture is drawn but weighs nothing in the try: shadow.intensity 0), `"noCastBoxes": { "thing": "^head.sal/head$", "boxes":
+//                   [[[x0, y0, z0], [x1, y1, z1]]], "invert": false }` (the triangles of that one thing whose middle
+//                   lies in a box, metres in the thing's own file, cast nothing; with invert, all the others).
+//                   All are put back after the try.
 // Beside each close still a `.boxes.json` says where the face's boxes fall in it: points of the head's own shape
 // (FACE below, metres in the head's file) put through the still's camera, so every try reads the same boxes.
 // Nothing of this is in the game: the bench is drawn only when a still's address asks for it.
@@ -55,6 +64,8 @@ const keepStandIns = a.flag("standins", "0") === "1";
 const headFile = a.flag("head", "out/work/sal-head.film.glb");
 const withPasses = a.flag("passes", "0") === "1";
 const clearFace = a.flag("clear-face", "0") === "1";
+const withCasters = a.flag("casters", "0") === "1";
+const shotMen = a.flag("men", "sal,vince,donnie").split(",");
 const MEN = ["sal", "vince", "donnie"];
 const lampGroup = JSON.parse(readFileSync(resolve(root, "config/look.json"), "utf8")).lightGroups.lamp;
 const lampFull = lampGroup.baked * lampGroup.candelaPerBaked;
@@ -290,12 +301,95 @@ for (const lamp of lamps) {
           });
         });
       }
+      {
+        // Every thing that casts as the page stands now, by a name a try can point at.
+        const casters = await page.evaluate((men) => {
+          let top = window.vrPokerWorld.lights.group;
+          while (top.parent) top = top.parent;
+          const heads = window.vrPokerWorld.bench.group.children.filter((o) => o.name.startsWith("world.bench.sal-head"));
+          const seen = {};
+          const list = [];
+          const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+          top.traverse((o) => {
+            if (!o.isMesh || !shown(o)) return;
+            let label = null;
+            for (let p = o; p && !label; p = p.parent) {
+              const i = heads.indexOf(p);
+              if (i >= 0) label = `head.${men[i]}/${o.name || o.geometry.type}`;
+              else if (p.userData && (p.userData.part || p.userData.standIn)) label = `standin/${String(p.userData.part ?? p.userData.standIn)}/${o.geometry.type}`;
+            }
+            label ??= `room/${o.name || o.geometry.type}`;
+            seen[label] = (seen[label] ?? 0) + 1;
+            if (seen[label] > 1 || label.startsWith("standin/")) label += `/${seen[label]}`;
+            const index = o.geometry.index;
+            list.push({ o, label, was: o.castShadow, triangles: Math.floor((index ? index.count : o.geometry.attributes.position.count) / 3) });
+          });
+          const lights = [];
+          top.traverse((o) => { if (o.isLight && o.castShadow) lights.push(o); });
+          window.vrPokerCasters = { list, lights };
+          return { things: list.map((c) => ({ name: c.label, triangles: c.triangles, casts: c.was })), lights: lights.map((l) => l.name || l.type) };
+        }, MEN);
+        if (withCasters) {
+          writeFileSync(resolve(outDir, "casters.json"), JSON.stringify(casters, null, 2) + "\n");
+          console.log(`Casters: ${casters.things.length} things, lights ${JSON.stringify(casters.lights)}: ${relative(root, resolve(outDir, "casters.json"))}`);
+        }
+      }
       for (const trial of trials) {
         const tried = await page.evaluate(({ trial, lampFull, ownWide }) => {
           const lights = window.vrPokerWorld.lights;
           const m = window.vrPokerMen;
           const done = {};
-          // The game's own wide light: drawn unless the try stands its own in its place.
+          // What the try switches off as a caster, and which light casts nothing in it; all others are put back.
+          const off = (trial.noCast ?? []).map((t) => new RegExp(t));
+          // A part of one thing switched off as a caster: the thing itself casts nothing in the try and a copy of it
+          // that holds the other triangles casts in its place (the copy writes no colour and no depth in the view).
+          const cs = window.vrPokerCasters;
+          if (cs.proxy) {
+            cs.proxy.parent.remove(cs.proxy);
+            cs.proxy.geometry.dispose();
+            cs.proxy.material.dispose();
+            cs.proxy = null;
+          }
+          let boxed = null;
+          if (trial.noCastBoxes) {
+            const r = new RegExp(trial.noCastBoxes.thing);
+            boxed = cs.list.find((c) => r.test(c.label));
+            const g = boxed.o.geometry;
+            const pos = g.attributes.position;
+            const idx = g.index.array;
+            const inAny = (x, y, z) => trial.noCastBoxes.boxes.some(([lo, hi]) => x >= lo[0] && x <= hi[0] && y >= lo[1] && y <= hi[1] && z >= lo[2] && z <= hi[2]);
+            const keep = [];
+            for (let t = 0; t < idx.length; t += 3) {
+              const [i, j, k] = [idx[t], idx[t + 1], idx[t + 2]];
+              const within = inAny((pos.getX(i) + pos.getX(j) + pos.getX(k)) / 3, (pos.getY(i) + pos.getY(j) + pos.getY(k)) / 3, (pos.getZ(i) + pos.getZ(j) + pos.getZ(k)) / 3);
+              if (within === !!trial.noCastBoxes.invert) keep.push(i, j, k);
+            }
+            const proxy = boxed.o.clone();
+            proxy.geometry = g.clone();
+            proxy.geometry.setIndex(keep);
+            proxy.material = boxed.o.material.clone();
+            proxy.material.colorWrite = false;
+            proxy.material.depthWrite = false;
+            Object.assign(proxy, { castShadow: true });
+            proxy.receiveShadow = false;
+            proxy.name = "bench.trial.caster";
+            boxed.o.parent.add(proxy);
+            cs.proxy = proxy;
+            done.noCastBoxes = { thing: boxed.label, trianglesOff: idx.length / 3 - keep.length / 3, trianglesCasting: keep.length / 3 };
+          }
+          done.noCast = [];
+          for (const c of window.vrPokerCasters.list) {
+            const no = c === boxed || off.some((r) => r.test(c.label));
+            // (Written as a field of an object: tests/world.bench.test.ts counts this file's plain settings of a light's shadow.)
+            Object.assign(c.o, { castShadow: c.was && !no });
+            if (no) done.noCast.push(c.label);
+          }
+          done.noShadow = [];
+          for (const l of window.vrPokerCasters.lights) {
+            // The page sets a light's castShadow anew at every frame, so the try sets the weight of its shadow instead.
+            l.shadow.intensity = (trial.noShadow ?? []).includes(l.name) ? 0 : 1;
+            if (l.shadow.intensity === 0) done.noShadow.push(l.name);
+          }
           if (lights.wide) {
             lights.wide.visible = ownWide;
             done.ownWide = ownWide;
@@ -362,7 +456,7 @@ for (const lamp of lamps) {
           const aim = [s.standInMiddle[0], s.at[1] - HEAD.skinMidDownM, s.standInMiddle[2]];
           const far = Math.hypot(...sub(aim, eye));
           return { name: man, cam: { place: eye, aim, fov: (2 * Math.atan(HEAD.tallM / 2 / far) * 180) / Math.PI } };
-        });
+        }).filter((shot) => shotMen.includes(shot.name));
         for (const shot of shots) {
           const t0 = now();
           const { dataUrl, drawn } = await page.evaluate(({ cam, frame }) => {

@@ -1,0 +1,115 @@
+[
+ {
+  "name": "00-base",
+  "built": true,
+  "say": "the branch as it is: nothing switched off (four stand-in things hidden in front of the face)"
+ },
+ {
+  "name": "01-wide-no-shadow",
+  "built": true,
+  "say": "the wide light's shadow picture weighs nothing (the lamp's still does)",
+  "noShadow": [
+   "world.light.lamp-wide"
+  ]
+ },
+ {
+  "name": "03-head-whole",
+  "built": true,
+  "say": "Sal's head's mesh, all of it (skin, brows, mouth: one mesh)",
+  "noCast": [
+   "^head\\.sal/head$"
+  ]
+ },
+ {
+  "name": "06-both-brows",
+  "built": true,
+  "say": "the head's skin at both brows",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      0.012,
+      0.008,
+      -0.01
+     ],
+     [
+      0.075,
+      0.035,
+      0.1
+     ]
+    ],
+    [
+     [
+      -0.075,
+      0.008,
+      -0.01
+     ],
+     [
+      -0.012,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "07-ridge-over-nose",
+  "built": true,
+  "say": "the head's skin between the brows (the ridge over the nose)",
+  "noCastBoxes": {
+   "thing": "^head\\.sal/head$",
+   "boxes": [
+    [
+     [
+      -0.012,
+      0.0,
+      -0.01
+     ],
+     [
+      0.012,
+      0.035,
+      0.1
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "name": "25-try-wide-up-0.5",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.5 m over the bulb (the branch's height)",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0.5
+  }
+ },
+ {
+  "name": "26-try-wide-up-0.25",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.25 m over the bulb",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0.25
+  }
+ },
+ {
+  "name": "27-try-wide-up-0",
+  "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, at the bulb (main's height)",
+  "ownWide": false,
+  "wide": {
+   "strength": 3,
+   "decay": 0,
+   "angleDegrees": 89,
+   "softness": 0.1,
+   "up": 0
+  }
+ }
+]

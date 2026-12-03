@@ -1,0 +1,1721 @@
+{
+ "out/work/m99/branch/rough2": {
+  "00-base": {
+   "say": "the branch as it is: nothing switched off (four stand-in things hidden in front of the face)",
+   "still": "out/work/m99/branch/rough2/00-base.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "01-wide-no-shadow": {
+   "say": "the wide light's shadow picture weighs nothing (the lamp's still does)",
+   "still": "out/work/m99/branch/rough2/01-wide-no-shadow.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.97,
+   "differ": 8583,
+   "gap": 68.14,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [],
+    "noShadow": [
+     "world.light.lamp-wide"
+    ],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "02-lamp-no-shadow": {
+   "say": "the lamp's shadow picture weighs nothing (the wide light's still does)",
+   "still": "out/work/m99/branch/rough2/02-lamp-no-shadow.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [],
+    "noShadow": [
+     "world.light.lamp"
+    ],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "03-head-whole": {
+   "say": "Sal's head's mesh, all of it (skin, brows, mouth: one mesh)",
+   "still": "out/work/m99/branch/rough2/03-head-whole.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.97,
+   "differ": 8583,
+   "gap": 68.14,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "04-brow-his-left": {
+   "say": "the head's skin at the brow, his left (picture's right)",
+   "still": "out/work/m99/branch/rough2/04-brow-his-left.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 42.86,
+   "differ": 3543,
+   "gap": 67.37,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 368,
+     "trianglesCasting": 14433
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "05-brow-his-right": {
+   "say": "the head's skin at the brow, his right (picture's left)",
+   "still": "out/work/m99/branch/rough2/05-brow-his-right.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 42.46,
+   "differ": 3161,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 357,
+     "trianglesCasting": 14444
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "06-both-brows": {
+   "say": "the head's skin at both brows",
+   "still": "out/work/m99/branch/rough2/06-both-brows.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.92,
+   "differ": 6704,
+   "gap": 67.37,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 725,
+     "trianglesCasting": 14076
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "07-ridge-over-nose": {
+   "say": "the head's skin between the brows (the ridge over the nose)",
+   "still": "out/work/m99/branch/rough2/07-ridge-over-nose.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.45,
+   "differ": 2568,
+   "gap": 68.13,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 90,
+     "trianglesCasting": 14711
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "08-forehead": {
+   "say": "the head's skin above the brows (forehead, front of the skull)",
+   "still": "out/work/m99/branch/rough2/08-forehead.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 448,
+     "trianglesCasting": 14353
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "09-nose": {
+   "say": "the head's skin at the nose",
+   "still": "out/work/m99/branch/rough2/09-nose.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 1415,
+     "trianglesCasting": 13386
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "10-head-rest": {
+   "say": "the rest of the head's mesh (all but brows, ridge, forehead, nose)",
+   "still": "out/work/m99/branch/rough2/10-head-rest.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 898,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/head"
+    ],
+    "noShadow": [],
+    "noCastBoxes": {
+     "thing": "head.sal/head",
+     "trianglesOff": 12123,
+     "trianglesCasting": 2678
+    },
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     34522
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "11-eyeballs": {
+   "say": "Sal's head's two eyeballs",
+   "still": "out/work/m99/branch/rough2/11-eyeballs.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/eyeball_L_1",
+     "head.sal/eyeball_L_2",
+     "head.sal/eyeball_L_3",
+     "head.sal/eyeball_R_1",
+     "head.sal/eyeball_R_2",
+     "head.sal/eyeball_R_3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     32,
+     47931
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "12-cigar": {
+   "say": "Sal's head's cigar",
+   "still": "out/work/m99/branch/rough2/12-cigar.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "head.sal/cigar_1",
+     "head.sal/cigar_2",
+     "head.sal/cigar_3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     35,
+     48927
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "13-standin-box-1": {
+   "say": "Sal's stand-in: standin/sal.body/BoxGeometry/1",
+   "still": "out/work/m99/branch/rough2/13-standin-box-1.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/BoxGeometry/1"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16185
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "14-standin-box-2": {
+   "say": "Sal's stand-in: standin/sal.body/BoxGeometry/2",
+   "still": "out/work/m99/branch/rough2/14-standin-box-2.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/BoxGeometry/2"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16185
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     49311
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "15-standin-cylinder-1": {
+   "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/1",
+   "still": "out/work/m99/branch/rough2/15-standin-cylinder-1.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/CylinderGeometry/1"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16165
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     49291
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "16-standin-cylinder-2": {
+   "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/2",
+   "still": "out/work/m99/branch/rough2/16-standin-cylinder-2.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/CylinderGeometry/2"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16165
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     49291
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "17-standin-cylinder-3": {
+   "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/3",
+   "still": "out/work/m99/branch/rough2/17-standin-cylinder-3.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/CylinderGeometry/3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16165
+    ],
+    "shadow of world.light.lamp-wide": [
+     37,
+     49291
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "18-standin-cylinder-4": {
+   "say": "Sal's stand-in: standin/sal.body/CylinderGeometry/4",
+   "still": "out/work/m99/branch/rough2/18-standin-cylinder-4.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/CylinderGeometry/4"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16165
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "19-standin-sphere-1": {
+   "say": "Sal's stand-in: standin/sal.body/SphereGeometry/1",
+   "still": "out/work/m99/branch/rough2/19-standin-sphere-1.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/SphereGeometry/1"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16029
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "20-standin-box-3": {
+   "say": "Sal's stand-in: standin/sal.body/BoxGeometry/3",
+   "still": "out/work/m99/branch/rough2/20-standin-box-3.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/BoxGeometry/3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     28,
+     16185
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "21-standin-sal-all": {
+   "say": "all of Sal's stand-in things still drawn",
+   "still": "out/work/m99/branch/rough2/21-standin-sal-all.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/sal.body/BoxGeometry/1",
+     "standin/sal.body/BoxGeometry/2",
+     "standin/sal.body/CylinderGeometry/1",
+     "standin/sal.body/CylinderGeometry/2",
+     "standin/sal.body/CylinderGeometry/3",
+     "standin/sal.body/CylinderGeometry/4",
+     "standin/sal.body/SphereGeometry/1",
+     "standin/sal.body/BoxGeometry/3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     21,
+     15865
+    ],
+    "shadow of world.light.lamp-wide": [
+     34,
+     49215
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "22-vince-donnie": {
+   "say": "everything of Vince's and Donnie's places (stand-ins and heads)",
+   "still": "out/work/m99/branch/rough2/22-vince-donnie.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 41.4,
+   "differ": 0,
+   "gap": 67.36,
+   "gapDarkestRow": 49.86,
+   "underBrowPictureLeft": 101.86,
+   "underBrowPictureRight": 117.79,
+   "tried": {
+    "noCast": [
+     "standin/vince.body/BoxGeometry/1",
+     "standin/vince.body/BoxGeometry/2",
+     "standin/vince.body/CylinderGeometry/1",
+     "standin/vince.toothpick/BoxGeometry/1",
+     "standin/vince.body/CylinderGeometry/2",
+     "standin/vince.body/CylinderGeometry/3",
+     "standin/vince.body/CylinderGeometry/4",
+     "standin/vince.body/CylinderGeometry/5",
+     "standin/vince.body/SphereGeometry/1",
+     "standin/vince.body/SphereGeometry/2",
+     "standin/vince.body/BoxGeometry/3",
+     "standin/donnie.body/BoxGeometry/1",
+     "standin/donnie.body/BoxGeometry/2",
+     "standin/donnie.body/CylinderGeometry/1",
+     "standin/donnie.body/CylinderGeometry/2",
+     "standin/donnie.body/CylinderGeometry/3",
+     "standin/donnie.body/CylinderGeometry/4",
+     "standin/donnie.body/CylinderGeometry/5",
+     "standin/donnie.body/SphereGeometry/1",
+     "standin/donnie.body/SphereGeometry/2",
+     "standin/donnie.body/BoxGeometry/3",
+     "head.vince/head",
+     "head.vince/eyeball_L_1",
+     "head.vince/eyeball_L_2",
+     "head.vince/eyeball_L_3",
+     "head.vince/eyeball_R_1",
+     "head.vince/eyeball_R_2",
+     "head.vince/eyeball_R_3",
+     "head.donnie/head",
+     "head.donnie/eyeball_L_1",
+     "head.donnie/eyeball_L_2",
+     "head.donnie/eyeball_L_3",
+     "head.donnie/eyeball_R_1",
+     "head.donnie/eyeball_R_2",
+     "head.donnie/eyeball_R_3"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     8,
+     332
+    ],
+    "shadow of world.light.lamp-wide": [
+     15,
+     16709
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "23-all-casters": {
+   "say": "every caster of the list",
+   "still": "out/work/m99/branch/rough2/23-all-casters.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.97,
+   "differ": 8583,
+   "gap": 68.14,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [
+     "standin/hands.left-hand/SphereGeometry/1",
+     "standin/hands.left-hand/SphereGeometry/2",
+     "standin/hands.left-hand/SphereGeometry/3",
+     "standin/hands.left-hand/SphereGeometry/4",
+     "standin/hands.left-hand/SphereGeometry/5",
+     "standin/hands.left-hand/SphereGeometry/6",
+     "standin/hands.left-hand/SphereGeometry/7",
+     "standin/hands.left-hand/SphereGeometry/8",
+     "standin/hands.left-hand/SphereGeometry/9",
+     "standin/hands.left-hand/SphereGeometry/10",
+     "standin/hands.left-hand/SphereGeometry/11",
+     "standin/hands.left-hand/SphereGeometry/12",
+     "standin/hands.left-hand/SphereGeometry/13",
+     "standin/hands.left-hand/SphereGeometry/14",
+     "standin/hands.left-hand/SphereGeometry/15",
+     "standin/hands.left-hand/SphereGeometry/16",
+     "standin/hands.left-hand/SphereGeometry/17",
+     "standin/hands.left-hand/SphereGeometry/18",
+     "standin/hands.left-hand/SphereGeometry/19",
+     "standin/hands.left-hand/SphereGeometry/20",
+     "standin/hands.left-hand/SphereGeometry/21",
+     "standin/hands.left-hand/SphereGeometry/22",
+     "standin/hands.left-hand/SphereGeometry/23",
+     "standin/hands.left-hand/SphereGeometry/24",
+     "standin/hands.left-hand/SphereGeometry/25",
+     "standin/hands.left-hand/CylinderGeometry/1",
+     "standin/hands.left-hand/CylinderGeometry/2",
+     "standin/hands.left-hand/CylinderGeometry/3",
+     "standin/hands.left-hand/CylinderGeometry/4",
+     "standin/hands.left-hand/CylinderGeometry/5",
+     "standin/hands.left-hand/CylinderGeometry/6",
+     "standin/hands.left-hand/CylinderGeometry/7",
+     "standin/hands.left-hand/CylinderGeometry/8",
+     "standin/hands.left-hand/CylinderGeometry/9",
+     "standin/hands.left-hand/CylinderGeometry/10",
+     "standin/hands.left-hand/CylinderGeometry/11",
+     "standin/hands.left-hand/CylinderGeometry/12",
+     "standin/hands.left-hand/CylinderGeometry/13",
+     "standin/hands.left-hand/CylinderGeometry/14",
+     "standin/hands.left-hand/CylinderGeometry/15",
+     "standin/hands.left-hand/CylinderGeometry/16",
+     "standin/hands.left-hand/CylinderGeometry/17",
+     "standin/hands.left-hand/CylinderGeometry/18",
+     "standin/hands.left-hand/CylinderGeometry/19",
+     "standin/hands.left-hand/CylinderGeometry/20",
+     "standin/hands.left-hand/CylinderGeometry/21",
+     "standin/hands.left-hand/CylinderGeometry/22",
+     "standin/hands.left-hand/CylinderGeometry/23",
+     "standin/hands.left-hand/CylinderGeometry/24",
+     "standin/hands.left-hand/BoxGeometry/1",
+     "standin/hands.left-hand/BoxGeometry/2",
+     "standin/hands.right-hand/SphereGeometry/1",
+     "standin/hands.right-hand/SphereGeometry/2",
+     "standin/hands.right-hand/SphereGeometry/3",
+     "standin/hands.right-hand/SphereGeometry/4",
+     "standin/hands.right-hand/SphereGeometry/5",
+     "standin/hands.right-hand/SphereGeometry/6",
+     "standin/hands.right-hand/SphereGeometry/7",
+     "standin/hands.right-hand/SphereGeometry/8",
+     "standin/hands.right-hand/SphereGeometry/9",
+     "standin/hands.right-hand/SphereGeometry/10",
+     "standin/hands.right-hand/SphereGeometry/11",
+     "standin/hands.right-hand/SphereGeometry/12",
+     "standin/hands.right-hand/SphereGeometry/13",
+     "standin/hands.right-hand/SphereGeometry/14",
+     "standin/hands.right-hand/SphereGeometry/15",
+     "standin/hands.right-hand/SphereGeometry/16",
+     "standin/hands.right-hand/SphereGeometry/17",
+     "standin/hands.right-hand/SphereGeometry/18",
+     "standin/hands.right-hand/SphereGeometry/19",
+     "standin/hands.right-hand/SphereGeometry/20",
+     "standin/hands.right-hand/SphereGeometry/21",
+     "standin/hands.right-hand/SphereGeometry/22",
+     "standin/hands.right-hand/SphereGeometry/23",
+     "standin/hands.right-hand/SphereGeometry/24",
+     "standin/hands.right-hand/SphereGeometry/25",
+     "standin/hands.right-hand/CylinderGeometry/1",
+     "standin/hands.right-hand/CylinderGeometry/2",
+     "standin/hands.right-hand/CylinderGeometry/3",
+     "standin/hands.right-hand/CylinderGeometry/4",
+     "standin/hands.right-hand/CylinderGeometry/5",
+     "standin/hands.right-hand/CylinderGeometry/6",
+     "standin/hands.right-hand/CylinderGeometry/7",
+     "standin/hands.right-hand/CylinderGeometry/8",
+     "standin/hands.right-hand/CylinderGeometry/9",
+     "standin/hands.right-hand/CylinderGeometry/10",
+     "standin/hands.right-hand/CylinderGeometry/11",
+     "standin/hands.right-hand/CylinderGeometry/12",
+     "standin/hands.right-hand/CylinderGeometry/13",
+     "standin/hands.right-hand/CylinderGeometry/14",
+     "standin/hands.right-hand/CylinderGeometry/15",
+     "standin/hands.right-hand/CylinderGeometry/16",
+     "standin/hands.right-hand/CylinderGeometry/17",
+     "standin/hands.right-hand/CylinderGeometry/18",
+     "standin/hands.right-hand/CylinderGeometry/19",
+     "standin/hands.right-hand/CylinderGeometry/20",
+     "standin/hands.right-hand/CylinderGeometry/21",
+     "standin/hands.right-hand/CylinderGeometry/22",
+     "standin/hands.right-hand/CylinderGeometry/23",
+     "standin/hands.right-hand/CylinderGeometry/24",
+     "standin/hands.right-hand/BoxGeometry/1",
+     "standin/table.table/CylinderGeometry/1",
+     "standin/table.felt/CircleGeometry/1",
+     "standin/table.felt/CircleGeometry/2",
+     "standin/table.rail/CylinderGeometry/1",
+     "standin/table.rail/RingGeometry/1",
+     "standin/table.the-line/BufferGeometry/1",
+     "standin/table.the-line/BufferGeometry/2",
+     "standin/table.the-line/BufferGeometry/3",
+     "standin/table.the-line/BufferGeometry/4",
+     "standin/table.side-table/BoxGeometry/1",
+     "standin/table.side-crate/BoxGeometry/1",
+     "standin/table.chairs/BoxGeometry/1",
+     "standin/table.chairs/BoxGeometry/2",
+     "standin/table.chairs/BoxGeometry/3",
+     "standin/table.chairs/BoxGeometry/4",
+     "standin/table.thing.whiskey-glass/CylinderGeometry/1",
+     "standin/table.thing.liquid/CylinderGeometry/1",
+     "standin/table.thing.whiskey-bottle/CylinderGeometry/1",
+     "standin/table.thing.car-keys/CylinderGeometry/1",
+     "standin/table.thing.ashtray/CylinderGeometry/1",
+     "standin/table.thing.lighter/BoxGeometry/1",
+     "standin/table.thing.dice/BoxGeometry/1",
+     "standin/table.thing.cigars/BoxGeometry/1",
+     "standin/table.thing.cigar-cutter/BoxGeometry/1",
+     "standin/table.thing.matchbook/BoxGeometry/1",
+     "standin/table.thing.peanut-bowl/CylinderGeometry/1",
+     "standin/table.thing.beer-bottle/BoxGeometry/1",
+     "standin/table.thing.bottle-opener/BoxGeometry/1",
+     "standin/table.thing.bottle-caps/CylinderGeometry/1",
+     "standin/shop.house-card/BoxGeometry/1",
+     "standin/table.words.ranking-card/BoxGeometry/1",
+     "standin/table.words.ranking-card/PlaneGeometry/1",
+     "standin/table.thing.cards/BoxGeometry/1",
+     "standin/table.thing.banded-stack/BoxGeometry/1",
+     "standin/table.thing.roll/CylinderGeometry/1",
+     "standin/sal.body/BoxGeometry/1",
+     "standin/sal.body/BoxGeometry/2",
+     "standin/sal.body/CylinderGeometry/1",
+     "standin/sal.body/CylinderGeometry/2",
+     "standin/sal.body/CylinderGeometry/3",
+     "standin/sal.body/CylinderGeometry/4",
+     "standin/sal.body/SphereGeometry/1",
+     "standin/sal.body/BoxGeometry/3",
+     "standin/vince.body/BoxGeometry/1",
+     "standin/vince.body/BoxGeometry/2",
+     "standin/vince.body/CylinderGeometry/1",
+     "standin/vince.toothpick/BoxGeometry/1",
+     "standin/vince.body/CylinderGeometry/2",
+     "standin/vince.body/CylinderGeometry/3",
+     "standin/vince.body/CylinderGeometry/4",
+     "standin/vince.body/CylinderGeometry/5",
+     "standin/vince.body/SphereGeometry/1",
+     "standin/vince.body/SphereGeometry/2",
+     "standin/vince.body/BoxGeometry/3",
+     "standin/donnie.body/BoxGeometry/1",
+     "standin/donnie.body/BoxGeometry/2",
+     "standin/donnie.body/CylinderGeometry/1",
+     "standin/donnie.body/CylinderGeometry/2",
+     "standin/donnie.body/CylinderGeometry/3",
+     "standin/donnie.body/CylinderGeometry/4",
+     "standin/donnie.body/CylinderGeometry/5",
+     "standin/donnie.body/SphereGeometry/1",
+     "standin/donnie.body/SphereGeometry/2",
+     "standin/donnie.body/BoxGeometry/3",
+     "head.sal/head",
+     "head.sal/cigar_1",
+     "head.sal/cigar_2",
+     "head.sal/cigar_3",
+     "head.sal/eyeball_L_1",
+     "head.sal/eyeball_L_2",
+     "head.sal/eyeball_L_3",
+     "head.sal/eyeball_R_1",
+     "head.sal/eyeball_R_2",
+     "head.sal/eyeball_R_3",
+     "head.vince/head",
+     "head.vince/eyeball_L_1",
+     "head.vince/eyeball_L_2",
+     "head.vince/eyeball_L_3",
+     "head.vince/eyeball_R_1",
+     "head.vince/eyeball_R_2",
+     "head.vince/eyeball_R_3",
+     "head.donnie/head",
+     "head.donnie/eyeball_L_1",
+     "head.donnie/eyeball_L_2",
+     "head.donnie/eyeball_L_3",
+     "head.donnie/eyeball_R_1",
+     "head.donnie/eyeball_R_2",
+     "head.donnie/eyeball_R_3",
+     "standin/room.walls/BufferGeometry/1",
+     "standin/room.floor/BufferGeometry/1",
+     "standin/room.door/BufferGeometry/1",
+     "standin/room.kegs/BufferGeometry/1",
+     "standin/room.lamp/BufferGeometry/1",
+     "standin/room.lamp/BufferGeometry/2",
+     "standin/room.lamp/BufferGeometry/3",
+     "standin/room.lamp-chain/BufferGeometry/1",
+     "standin/room.fan/BufferGeometry/1",
+     "standin/room.fan/BufferGeometry/2",
+     "standin/room.beads/BufferGeometry/1",
+     "standin/room.neon-sign/BufferGeometry/1",
+     "standin/room.smoke-in-the-room/InstancedBufferGeometry/1",
+     "standin/room.smoke-in-the-room/InstancedBufferGeometry/2"
+    ],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp-wide": [
+     1,
+     12
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "24-both-no-shadow": {
+   "say": "neither light's shadow picture weighs anything",
+   "still": "out/work/m99/branch/rough2/24-both-no-shadow.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.97,
+   "differ": 8583,
+   "gap": 68.14,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [],
+    "noShadow": [
+     "world.light.lamp",
+     "world.light.lamp-wide"
+    ],
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "shadow of world.light.lamp-wide": [
+     38,
+     49323
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "25-try-wide-up-0.5": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.5 m over the bulb (the branch's height)",
+   "still": "out/work/m99/branch/rough2/25-try-wide-up-0.5.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 43.97,
+   "differ": 8583,
+   "gap": 68.14,
+   "gapDarkestRow": 50.1,
+   "underBrowPictureLeft": 130.4,
+   "underBrowPictureRight": 132.09,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0.5,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "26-try-wide-up-0.25": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, 0.25 m over the bulb",
+   "still": "out/work/m99/branch/rough2/26-try-wide-up-0.25.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 65.12,
+   "differ": 31872,
+   "gap": 103.49,
+   "gapDarkestRow": 90.75,
+   "underBrowPictureLeft": 143.92,
+   "underBrowPictureRight": 145.44,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0.25,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "27-try-wide-up-0": {
+   "say": "NOT A CASTER: the bench's own wide light in the page's place, with NO shadow picture, at the bulb (main's height)",
+   "still": "out/work/m99/branch/rough2/27-try-wide-up-0.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 95.96,
+   "differ": 36028,
+   "gap": 133.44,
+   "gapDarkestRow": 126.74,
+   "underBrowPictureLeft": 155.81,
+   "underBrowPictureRight": 157.15,
+   "tried": {
+    "noCast": [],
+    "noShadow": [],
+    "noCastBoxes": null,
+    "wide": {
+     "strength": 3,
+     "up": 0,
+     "decay": 0,
+     "angleDegrees": 89,
+     "softness": 0.1
+    }
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  },
+  "main": {
+   "say": "main, the same camera and head (no try)",
+   "still": "out/work/m90/mainhead/main/rough/built.on.sal.png",
+   "gapBox": [
+    620,
+    380,
+    40,
+    40
+   ],
+   "bandBox": [
+    500,
+    390,
+    280,
+    20
+   ],
+   "region": [
+    480,
+    340,
+    320,
+    120
+   ],
+   "band": 95.96,
+   "differ": 36019,
+   "gap": 133.44,
+   "gapDarkestRow": 126.74,
+   "underBrowPictureLeft": 155.81,
+   "underBrowPictureRight": 157.15,
+   "tried": {
+    "noCast": null,
+    "noShadow": null,
+    "noCastBoxes": null,
+    "wide": null
+   },
+   "passes": {
+    "shadow of world.light.lamp": [
+     29,
+     16197
+    ],
+    "view": [
+     97,
+     56101
+    ]
+   }
+  }
+ }
+}
