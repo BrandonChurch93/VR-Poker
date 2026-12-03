@@ -1,0 +1,312 @@
+{
+  "call": "Call 200 (M111 pt 3)",
+  "method": "Exact look_builder_ten (d3ba098d:pipeline/look/bench/m107) cheek boxes & formula: Sat=(max-min)/max on mean sRGB; Luma=0.2126*R+0.7152*G+0.0722*B",
+  "boxes": {
+    "SAL_BOX_in_3566x2006": [
+      1603,
+      520,
+      1963,
+      880
+    ],
+    "SAL_SUBS_in_360x360": {
+      "cheek.L": [
+        202,
+        167,
+        222,
+        187
+      ],
+      "cheek.R": [
+        132,
+        167,
+        152,
+        187
+      ],
+      "forehead": [
+        165,
+        82,
+        197,
+        114
+      ]
+    },
+    "V1_BOX_in_2720x1530": [
+      1188,
+      395,
+      1548,
+      755
+    ],
+    "V1_SUBS_in_360x360": {
+      "cheek.L": [
+        205,
+        150,
+        225,
+        170
+      ],
+      "cheek.R": [
+        135,
+        150,
+        155,
+        170
+      ],
+      "forehead": [
+        170,
+        64,
+        202,
+        96
+      ]
+    }
+  },
+  "clay_colours": {
+    "main": {
+      "hex": "#d9a08e",
+      "srgb_255": [
+        217,
+        160,
+        142
+      ],
+      "linear_rgb": [
+        0.6939,
+        0.3515,
+        0.2705
+      ],
+      "hsv_sat": 0.3456,
+      "linear_r_over_g": 1.974,
+      "linear_r_over_b": 2.565
+    },
+    "S1": {
+      "hex": "#c67668",
+      "srgb_255": [
+        198,
+        118,
+        104
+      ],
+      "linear_rgb": [
+        0.5647,
+        0.1812,
+        0.1384
+      ],
+      "hsv_sat": 0.4747,
+      "linear_r_over_g": 3.117,
+      "linear_r_over_b": 4.079
+    }
+  },
+  "assets_sha256": {
+    "head_B_film": "489d6fe37b74498ee1ecfa38a87d02a6673360720cfb9ad06ea56abb85b37f10",
+    "head_B_rough": "0319deb62f874c60343065f0c8b65e59de56d0ba51d148d00bcbfaa9bab66ada",
+    "head_S1_film": "f502231b1e5b23b49865f162504803b586b3512e2be16611cf30065a4c840022",
+    "head_S1_rough": "17339e888ebc55fafc10fbdc0ad73f8d7da4c72f7176860771844fe029509719",
+    "body_film": "661ed50bbaeeabb9666c12ae34681d54f3702f7a715868da72f4379c9909354c",
+    "body_rough": "502bd8437514e7b0c373e58f3f67db07f9ec791b3d60837da30d5cd437a12429"
+  },
+  "seat_measurements": {
+    "V1": {
+      "cheek.L": {
+        "rgb": [
+          177.3,
+          81.4,
+          54.6
+        ],
+        "luma": 99.8,
+        "r_over_b": 3.25,
+        "sat": 0.692
+      },
+      "cheek.R": {
+        "rgb": [
+          208.8,
+          99.5,
+          72.0
+        ],
+        "luma": 120.8,
+        "r_over_b": 2.9,
+        "sat": 0.655
+      },
+      "forehead": {
+        "rgb": [
+          242.9,
+          166.0,
+          124.3
+        ],
+        "luma": 179.3,
+        "r_over_b": 1.95,
+        "sat": 0.488
+      },
+      "brow_gap": {
+        "min_luma": 117.2,
+        "mean_luma": 148.2
+      }
+    },
+    "main_rough": {
+      "cheek.L": {
+        "rgb": [
+          195.2,
+          145.4,
+          111.2
+        ],
+        "luma": 153.5,
+        "r_over_b": 1.76,
+        "sat": 0.43
+      },
+      "cheek.R": {
+        "rgb": [
+          223.6,
+          175.4,
+          136.7
+        ],
+        "luma": 182.8,
+        "r_over_b": 1.64,
+        "sat": 0.389
+      },
+      "forehead": {
+        "rgb": [
+          214.9,
+          161.1,
+          121.3
+        ],
+        "luma": 169.7,
+        "r_over_b": 1.77,
+        "sat": 0.436
+      },
+      "brow_gap": {
+        "min_luma": 129.6,
+        "mean_luma": 140.3
+      }
+    },
+    "main_film": {
+      "cheek.L": {
+        "rgb": [
+          197.7,
+          147.8,
+          112.5
+        ],
+        "luma": 155.9,
+        "r_over_b": 1.76,
+        "sat": 0.431
+      },
+      "cheek.R": {
+        "rgb": [
+          224.1,
+          175.8,
+          137.1
+        ],
+        "luma": 183.3,
+        "r_over_b": 1.64,
+        "sat": 0.388
+      },
+      "forehead": {
+        "rgb": [
+          214.8,
+          161.0,
+          121.1
+        ],
+        "luma": 169.6,
+        "r_over_b": 1.77,
+        "sat": 0.436
+      },
+      "brow_gap": {
+        "min_luma": 127.6,
+        "mean_luma": 138.8
+      }
+    },
+    "S1_rough": {
+      "cheek.L": {
+        "rgb": [
+          191.0,
+          116.9,
+          82.9
+        ],
+        "luma": 130.2,
+        "r_over_b": 2.3,
+        "sat": 0.566
+      },
+      "cheek.R": {
+        "rgb": [
+          218.2,
+          136.0,
+          97.2
+        ],
+        "luma": 150.7,
+        "r_over_b": 2.24,
+        "sat": 0.554
+      },
+      "forehead": {
+        "rgb": [
+          206.5,
+          119.8,
+          83.4
+        ],
+        "luma": 135.6,
+        "r_over_b": 2.47,
+        "sat": 0.596
+      },
+      "brow_gap": {
+        "min_luma": 99.7,
+        "mean_luma": 108.1
+      }
+    },
+    "S1_film": {
+      "cheek.L": {
+        "rgb": [
+          193.1,
+          118.4,
+          83.5
+        ],
+        "luma": 131.7,
+        "r_over_b": 2.31,
+        "sat": 0.568
+      },
+      "cheek.R": {
+        "rgb": [
+          218.6,
+          136.3,
+          97.4
+        ],
+        "luma": 151.0,
+        "r_over_b": 2.24,
+        "sat": 0.554
+      },
+      "forehead": {
+        "rgb": [
+          206.4,
+          119.7,
+          83.3
+        ],
+        "luma": 135.5,
+        "r_over_b": 2.48,
+        "sat": 0.596
+      },
+      "brow_gap": {
+        "min_luma": 98.5,
+        "mean_luma": 107.0
+      }
+    }
+  },
+  "sheets": {
+    "call200_seat_heads.jpg": {
+      "size": [
+        1248,
+        898
+      ]
+    },
+    "call200_seat_full.jpg": {
+      "native_png_size": [
+        3608,
+        1512
+      ],
+      "jpg_size": [
+        1568,
+        657
+      ]
+    },
+    "call200_bench_film_faces.jpg": {
+      "size": [
+        1536,
+        1988
+      ]
+    },
+    "call200_bench_rough_faces.jpg": {
+      "size": [
+        1536,
+        1988
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+diff --git a/config/look.json b/config/look.json
+index 926db284..5edf6dc0 100644
+--- a/config/look.json
++++ b/config/look.json
+@@ -159,7 +159,7 @@
+     },
+     "anisotropy": 1,
+     "clay": {
+-      "colourA": "#d9a08e",
++      "colourA": "#c67668",
+       "colourB": "#a8604c",
+       "roughness": [
+         0.74,
