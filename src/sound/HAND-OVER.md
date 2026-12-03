@@ -38,6 +38,7 @@ It starts from `origin/agent/core-street` e5a7c725 (50d82484 merged in before th
 | 2382e100 | The three rows of the street leave `plan.json` (69 entries to 66); `npm run sound:played` wrote PLAYED.md (played 19 to 22, planned 69 to 66); two tests mended to what is true with the street on (below) |
 | 14af2d3c | Two tools that read and change nothing: `testing/nightend.mjs` (a night's last seconds rendered two ways; a new option `standUpAtTick` of `renderTake` in `testing/offline.ts`) and `testing/sirencount.mjs` (the sirens of many nights) |
 | c4af0d0c | Merge of `origin/agent/core-street` 50d82484 (it adds only `src/core/HANDOVER.md`). PUSHED at 8:41 PM MT |
+| f81d86eb | Merge of `agent/sound-limiter` 559b2383 (the tool of the stand-up's measure on the joined branch, and this file as it stood then). MEASURED on it: tsc 0; `npx vitest run tests/livesound` 26 files, 314 passed; the three `--check` exit 0. PUSHED at 9:01 PM MT. It is the side branch's tip; this row was written after it, so the side branch's copy of this file lacks it |
 
 ## Call 191: the radio's first row (all MEASURED, the list read, street off)
 
