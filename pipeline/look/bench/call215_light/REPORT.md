@@ -17,19 +17,19 @@
 
 ## 2. Trial Matrix (`STATED`)
 
-Base `config/look.json` (`L3`): `spot = 9.5493 cd` (`strength 9.0` -> `9.5493 cd`), `liveAngleDegrees = 48`, `liveSoftness = 0.12`, `wide = 2.8` (`89°`, `decay = 0`), `bounce = 1.4`, `fill = 1.5`.
+Base `config/look.json` (`L3`): `spot = 9.5520 cd` (`baked 2.4 * candelaPerBaked 3.98 = 9.552 cd`; amended M144 pt 6e from `9.5493`), `liveAngleDegrees = 48`, `liveSoftness = 0.12`, `wide = 2.8` (`89°`, `decay = 0`), `bounce = 1.4` (`live = 3.36` after `* baked 2.4`), `fill = 1.5`.
 
-| Trial | Purpose | Spot angle | Spot penumbra | Spot intensity (cd) | Spot scale | `wide` | `bounce` |
+| Trial | Purpose | Spot angle | Spot penumbra | Spot intensity (cd) | Spot scale | `wide` | `bounce` (key / live) |
 |---|---|---|---|---:|---:|---:|---:|
-| `L3` | Current `config/look.json` baseline | 48° | 0.12 | 9.5493 | 1.00x | 2.80 | 1.40 |
-| `L4a` | Tightened cone, current strength | 38° | 0.22 | 9.5493 | 1.00x | 2.80 | 1.40 |
-| `L4b` | Tightened cone, 0.40x spot (amended M137 pt 8 to match `run_trial.mjs`) | 36° | 0.30 | 3.8208 | 0.40x | 2.80 | 1.40 |
-| `L4c` | Tightened cone, 2.00x spot (amended M137 pt 8 to match `run_trial.mjs`) | 38° | 0.22 | 19.1040 | 2.00x | 2.80 | 1.40 |
-| `L4d` | Call 220 pt 6 bracket (spot-only 0.20x) | 38° | 0.22 | 1.9099 | 0.20x | 2.80 | 1.40 |
-| `L4e` | Call 220 pt 6 bracket (spot-only 0.10x) | 38° | 0.22 | 0.9549 | 0.10x | 2.80 | 1.40 |
-| `L4f` | Call 220 pt 6 bracket (spot-only 0.04x) | 38° | 0.22 | 0.3820 | 0.04x | 2.80 | 1.40 |
-| `L4g` | Call 220 pt 6 bracket (lamp-group 0.35x) | 38° | 0.22 | 3.3423 | 0.35x | 0.98 | 0.49 |
-| `L4h` | Call 220 pt 6 bracket (lamp-group 0.25x) | 38° | 0.22 | 2.3873 | 0.25x | 0.70 | 0.35 |
+| `L3` | Current `config/look.json` baseline | 48° | 0.12 | 9.5520 | 1.00x | 2.80 | 1.40 / 3.360 |
+| `L4a` | Tightened cone, current strength | 38° | 0.22 | 9.5520 | 1.00x | 2.80 | 1.40 / 3.360 |
+| `L4b` | Tightened cone, 0.40x spot (amended M137 pt 8 to match `run_trial.mjs`) | 36° | 0.30 | 3.8208 | 0.40x | 2.80 | 1.40 / 3.360 |
+| `L4c` | Tightened cone, 2.00x spot (amended M137 pt 8 to match `run_trial.mjs`) | 38° | 0.22 | 19.1040 | 2.00x | 2.80 | 1.40 / 3.360 |
+| `L4d` | Call 220 pt 6 bracket (spot-only 0.20x) | 38° | 0.22 | 1.9104 | 0.20x | 2.80 | 1.40 / 3.360 |
+| `L4e` | Call 220 pt 6 bracket (spot-only 0.10x) | 38° | 0.22 | 0.9552 | 0.10x | 2.80 | 1.40 / 3.360 |
+| `L4f` | Call 220 pt 6 bracket (spot-only 0.04x) | 38° | 0.22 | 0.3821 | 0.04x | 2.80 | 1.40 / 3.360 |
+| `L4g` | Call 220 pt 6 bracket (lamp-group 0.35x) | 38° | 0.22 | 3.3432 | 0.35x | 0.98 | 0.49 / 1.176 |
+| `L4h` | Call 220 pt 6 bracket (lamp-group 0.25x) | 38° | 0.22 | 2.3880 | 0.25x | 0.70 | 0.35 / 0.840 |
 
 ---
 

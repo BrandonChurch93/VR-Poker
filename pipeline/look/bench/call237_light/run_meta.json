@@ -1,0 +1,380 @@
+{
+  "call": "Call 237 (M144) \u2014 Trial L6",
+  "knockPeak": {
+    "peak": 0.1539832845243413,
+    "peakTick": 29,
+    "peakDeg": 8.82259231880688,
+    "maxSwing": 0.6,
+    "maxSwingDeg": 34.37746770784939
+  },
+  "lampFull": 9.552,
+  "bounceFull": 3.36,
+  "bounceRenderedAt035": 1.176,
+  "tableLock": {
+    "angleDegrees": 38,
+    "softness": 0.22,
+    "shadowFocus": 0.95,
+    "scale": 0.43,
+    "wideScale": 0,
+    "bounceScale": 0.35
+  },
+  "menRig": {
+    "baseTop": {
+      "dy": 0.9,
+      "dr": 0.76,
+      "ty": 1.03,
+      "tr": 0.88,
+      "angleDeg": 16,
+      "penumbra": 0.35,
+      "decay": 0,
+      "strength": 6.2
+    },
+    "baseFill": {
+      "dy": -0.34,
+      "dr": -0.25,
+      "ty": 0.95,
+      "tr": 0.82,
+      "angleDeg": 14,
+      "penumbra": 0.45,
+      "decay": 0,
+      "strength": 1.88
+    }
+  },
+  "salSiteCommit": "cfda21a54de01ffef58aa96456a00fd0834be852 (479fa27c D3 body + b1867823 E1 head)",
+  "tableCommit": "36e13bb40543f4373c61be29458dccde1ccfecf0",
+  "trials": [
+    "L6a",
+    "L6b",
+    "L6c",
+    "L6d"
+  ],
+  "poses": [
+    "rest",
+    "knock_sal",
+    "max_donnie",
+    "lamp_out"
+  ],
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "mountInfo": {
+        "hidden": 12,
+        "swappedCount": 17
+      },
+      "hookInfo": {
+        "spotCountBenchGraph": 8,
+        "spotCountProduction": 7,
+        "shadowCount": 1
+      },
+      "spotLightsInBench": 8,
+      "spotLightsProd": 7,
+      "shadowMaps": 1,
+      "extraDrawCalls": 0,
+      "extraShadowMaps": 0,
+      "runs": [
+        {
+          "pose": "rest",
+          "trial": "L6a",
+          "tier": "rough",
+          "file": "raw/rest.L6a.rough.png",
+          "menScale": 0.55,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 3.41,
+          "manFill": 1.034,
+          "drawCalls": 446,
+          "seconds": 13.8
+        },
+        {
+          "pose": "rest",
+          "trial": "L6b",
+          "tier": "rough",
+          "file": "raw/rest.L6b.rough.png",
+          "menScale": 0.78,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 4.836,
+          "manFill": 1.466,
+          "drawCalls": 446,
+          "seconds": 9.7
+        },
+        {
+          "pose": "rest",
+          "trial": "L6c",
+          "tier": "rough",
+          "file": "raw/rest.L6c.rough.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 446,
+          "seconds": 9.6
+        },
+        {
+          "pose": "rest",
+          "trial": "L6d",
+          "tier": "rough",
+          "file": "raw/rest.L6d.rough.png",
+          "menScale": 1.3,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 8.06,
+          "manFill": 2.444,
+          "drawCalls": 446,
+          "seconds": 9.4
+        },
+        {
+          "pose": "knock_sal",
+          "trial": "L6a",
+          "tier": "rough",
+          "file": "raw/knock_sal.L6a.rough.png",
+          "menScale": 0.55,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 3.41,
+          "manFill": 1.034,
+          "drawCalls": 450,
+          "seconds": 9.7
+        },
+        {
+          "pose": "knock_sal",
+          "trial": "L6b",
+          "tier": "rough",
+          "file": "raw/knock_sal.L6b.rough.png",
+          "menScale": 0.78,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 4.836,
+          "manFill": 1.466,
+          "drawCalls": 450,
+          "seconds": 9.5
+        },
+        {
+          "pose": "knock_sal",
+          "trial": "L6c",
+          "tier": "rough",
+          "file": "raw/knock_sal.L6c.rough.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 450,
+          "seconds": 9.6
+        },
+        {
+          "pose": "knock_sal",
+          "trial": "L6d",
+          "tier": "rough",
+          "file": "raw/knock_sal.L6d.rough.png",
+          "menScale": 1.3,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 8.06,
+          "manFill": 2.444,
+          "drawCalls": 450,
+          "seconds": 9.4
+        },
+        {
+          "pose": "max_donnie",
+          "trial": "L6a",
+          "tier": "rough",
+          "file": "raw/max_donnie.L6a.rough.png",
+          "menScale": 0.55,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 3.41,
+          "manFill": 1.034,
+          "drawCalls": 434,
+          "seconds": 9.3
+        },
+        {
+          "pose": "max_donnie",
+          "trial": "L6b",
+          "tier": "rough",
+          "file": "raw/max_donnie.L6b.rough.png",
+          "menScale": 0.78,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 4.836,
+          "manFill": 1.466,
+          "drawCalls": 434,
+          "seconds": 9.4
+        },
+        {
+          "pose": "max_donnie",
+          "trial": "L6c",
+          "tier": "rough",
+          "file": "raw/max_donnie.L6c.rough.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 434,
+          "seconds": 9.1
+        },
+        {
+          "pose": "max_donnie",
+          "trial": "L6d",
+          "tier": "rough",
+          "file": "raw/max_donnie.L6d.rough.png",
+          "menScale": 1.3,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 8.06,
+          "manFill": 2.444,
+          "drawCalls": 434,
+          "seconds": 9.1
+        },
+        {
+          "pose": "lamp_out",
+          "trial": "L6c",
+          "tier": "rough",
+          "file": "raw/lamp_out.L6c.rough.png",
+          "menScale": 0.0,
+          "lampSpot": 0.0,
+          "lampWide": 0.0,
+          "lampBounce": 0.0,
+          "manTop": 0.0,
+          "manFill": 0.0,
+          "neon": 11.94,
+          "drawCalls": 446,
+          "seconds": 12.8
+        }
+      ]
+    },
+    "film": {
+      "tier": "film",
+      "mountInfo": {
+        "hidden": 12,
+        "swappedCount": 17
+      },
+      "hookInfo": {
+        "spotCountBenchGraph": 8,
+        "spotCountProduction": 7,
+        "shadowCount": 1
+      },
+      "spotLightsInBench": 8,
+      "spotLightsProd": 7,
+      "shadowMaps": 1,
+      "extraDrawCalls": 0,
+      "extraShadowMaps": 0,
+      "runs": [
+        {
+          "pose": "rest",
+          "trial": "L6a",
+          "tier": "film",
+          "file": "raw/rest.L6a.film.png",
+          "menScale": 0.55,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 3.41,
+          "manFill": 1.034,
+          "drawCalls": 446,
+          "seconds": 179.8
+        },
+        {
+          "pose": "rest",
+          "trial": "L6b",
+          "tier": "film",
+          "file": "raw/rest.L6b.film.png",
+          "menScale": 0.78,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 4.836,
+          "manFill": 1.466,
+          "drawCalls": 446,
+          "seconds": 220.9
+        },
+        {
+          "pose": "rest",
+          "trial": "L6c",
+          "tier": "film",
+          "file": "raw/rest.L6c.film.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 446,
+          "seconds": 530.4
+        },
+        {
+          "pose": "rest",
+          "trial": "L6d",
+          "tier": "film",
+          "file": "raw/rest.L6d.film.png",
+          "menScale": 1.3,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 8.06,
+          "manFill": 2.444,
+          "drawCalls": 446,
+          "seconds": 479.3
+        },
+        {
+          "pose": "knock_sal",
+          "trial": "L6c",
+          "tier": "film",
+          "file": "raw/knock_sal.L6c.film.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 450,
+          "seconds": 179.1
+        },
+        {
+          "pose": "max_donnie",
+          "trial": "L6c",
+          "tier": "film",
+          "file": "raw/max_donnie.L6c.film.png",
+          "menScale": 1.0,
+          "lampSpot": 4.107,
+          "lampWide": 0.0,
+          "lampBounce": 1.176,
+          "manTop": 6.2,
+          "manFill": 1.88,
+          "drawCalls": 434,
+          "seconds": 170.9
+        },
+        {
+          "pose": "lamp_out",
+          "trial": "L6c",
+          "tier": "film",
+          "file": "raw/lamp_out.L6c.film.png",
+          "menScale": 0.0,
+          "lampSpot": 0.0,
+          "lampWide": 0.0,
+          "lampBounce": 0.0,
+          "manTop": 0.0,
+          "manFill": 0.0,
+          "neon": 11.94,
+          "drawCalls": 446,
+          "seconds": 166.4
+        }
+      ]
+    }
+  },
+  "seed": 1987
+}

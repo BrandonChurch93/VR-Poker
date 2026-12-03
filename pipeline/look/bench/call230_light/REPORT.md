@@ -27,7 +27,7 @@
      - `world.light.man-sal` -> `[0.00, 1.18, -0.86]` (axis `63.4°` from `-Y`, bottom cutoff `38.4°` — clears felt `<= 34.6°` and rail).
      - `world.light.man-vince` -> `[-0.86, 1.22, 0.00]` (axis `65.6°` from `-Y`, bottom cutoff `40.6°`).
      - `world.light.man-donnie` -> `[0.86, 1.18, 0.00]` (axis `63.4°` from `-Y`, bottom cutoff `38.4°`).
-   - Intensity = `menStrength * lampLevel`, so all three dim and turn off cleanly with the lamp (`0.000` in `lamp_out`). No shadow of their own is needed: each beam terminates on its seated man and never reaches the tabletop or opposing seats.
+   - Intensity = `menStrength * lampLevel`, so all three dim and turn off cleanly with the lamp (`0.000` in `lamp_out`). At rest each beam clears the tabletop and opposing seats; in `max_donnie` (+34.38° toward Donnie), `world.light.man-vince` moves with the bulb and spills across Vince's body, the wall behind him, and the felt directly before him (+2.6 L* on the near-Vince felt). *(Amended per M144 pt 6d.)*
 
 ### Exact Cost
 - **Draw calls**: **0 extra** (`446` at `rest`, `450` at `knock_sal`, `434` at `max_donnie` — identical between `L4g` and `L5a..L5d` on both `film` and `rough`).
