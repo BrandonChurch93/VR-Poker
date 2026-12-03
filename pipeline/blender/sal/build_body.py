@@ -458,17 +458,23 @@ def build_trunk_clothes():
     grid(jk, P, wgrid(P), thick=th, out=(0, -1, 0.2), mirror=True)
     # ---- the jacket's collar round the back of the neck
     K = J['collar']
-    rows = np.linspace(K['fromZ'], K['toZ'], 4)
-    ni = nring(40)
-    P = []
-    for z in rows:
-        a0 = a_front(min(K['frontX'], TOR(z)[0] * 0.9), z)
-        a1 = a_front(-min(K['frontX'], TOR(z)[0] * 0.9), z) + 2 * math.pi
-        # the collar stands a little further off the neck toward its rim (topLiftM at the rim, none at its foot): the
-        # larger head's nape comes back to within 1.5 mm of a collar that keeps one lift all the way up (MEASURED)
-        lift = K['liftM'] + K.get('topLiftM', 0.0) * ((z - K['fromZ']) / (K['toZ'] - K['fromZ'])) ** 2
-        P.append([trunk_pt(a0 + (a1 - a0) * i / (ni - 1), z, off + lift) for i in range(ni)])
-    grid(jk, P, wgrid(P), thick=th, centre=[(0, NECK_C, r[0][2]) for r in P])
+
+    def jacket_collar(pt, zs):
+        """The collar's grid: pt(a, z, o) gives a point; zs are its standing heights, foot to rim."""
+        nj = nring(40)
+        Pc = []
+        for z in zs:
+            a0 = a_front(min(K['frontX'], TOR(z)[0] * 0.9), z)
+            a1 = a_front(-min(K['frontX'], TOR(z)[0] * 0.9), z) + 2 * math.pi
+            # the collar stands a little further off the neck toward its rim (topLiftM at the rim, none at its foot): the
+            # larger head's nape comes back to within 1.5 mm of a collar that keeps one lift all the way up (MEASURED)
+            lift = K['liftM'] + K.get('topLiftM', 0.0) * ((z - K['fromZ']) / (K['toZ'] - K['fromZ'])) ** 2
+            Pc.append([pt(a0 + (a1 - a0) * i / (nj - 1), z, LAY['jacket'][0] + lift) for i in range(nj)])
+        grid(jk, Pc, wgrid(Pc), thick=LAY['jacket'][1], centre=[(0, NECK_C, r[0][2]) for r in Pc])
+    # with jacket.collar.leanToShirt the collar is made further down, after the shirt's band is fitted to the skin (its
+    # rim leans to the band and needs the band's radius); without the key it is made here, as it always was
+    if not (K.get('leanToShirt') and B['shirt'].get('collarFit') and SKIN is not None):
+        jacket_collar(trunk_pt, np.linspace(K['fromZ'], K['toZ'], 4))
     # ---- pocket flaps, the chest pocket's welt
     F = J['flap']
     P = [[front_pt(x, z, off + F['liftM'] + F['thickM']) for x in np.linspace(F['x'][0], F['x'][1], max(3, int(7 * DENS)))]
@@ -653,6 +659,41 @@ def build_trunk_clothes():
                                 'radiusM': [round(float(np.hypot(*(collar_pt(a, rim_z(a))[:2] - [0.0, NECK_C]))), 4) for a in AA[::2]],
                                 'rimOverJacketRimM (asked at his sides and behind)': Ft['overJacketM'],
                                 'jacketRimZ': float(Kc['toZ'] + DZ)}
+    # ---- the jacket's collar when it leans to the shirt's band (jacket.collar.leanToShirt; the eighth builder, Dec 2,
+    # 2026; the lead: no ray between the jowl and the collar to anything behind). MEASURED before it: at his sides the
+    # band, fitted to the skin, stands 82 to 89 mm from the neck's axis and the rim of the jacket's collar, which follows
+    # the trunk, 113 to 120 mm; a level floor of shirt (the facing) closed that ring 10 mm under the jacket's rim. At home
+    # he leans 10 degrees forward and the eye sees that floor, and the inside of the jacket round it, through the ring's
+    # open front end. With the key the collar's upper part (over aboveZ, which stands over the jacket shell's top edge)
+    # leans in on its way up: at its rim its inner skin stands gapM outside the band's outer skin. Round the neck the
+    # lean comes in between fromDeg and fullDeg from the middle of his front, so the collar's front end keeps its place
+    # at the lapel. No point moves outward. The rim's height does not change.
+    K = J['collar']
+    Ln = K.get('leanToShirt') if Ft else None
+
+    def jcollar_pt(a, z, o):
+        """A point at the trunk's angle a and standing height z, o off the trunk: the jacket's collar, or what lies in it."""
+        p = trunk_pt(a, z, o)
+        if not Ln:
+            return p
+        h = min(max((z - Ln['aboveZ']) / (K['toZ'] - Ln['aboveZ']), 0.0), 1.0)
+        if h <= 0.0:
+            return p
+        t = (z - K['fromZ']) / (K['toZ'] - K['fromZ'])
+        ref = trunk_pt(a, z, LAY['jacket'][0] + K['liftM'] + K.get('topLiftM', 0.0) * t ** 2)      # the collar's outer skin here
+        d = ref[:2] - np.array([0.0, NECK_C])
+        ai = math.atan2(d[1], d[0])
+        wa = smooth((from_front(ai) - Ln['fromDeg']) / (Ln['fullDeg'] - Ln['fromDeg']))
+        band = collar_pt(ai, min(ref[2], rim_z(ai)))
+        want = float(np.hypot(*(band[:2] - [0.0, NECK_C]))) + Ln['gapM'] + LAY['jacket'][1]
+        shift = max(0.0, float(np.hypot(*d)) - want) * wa * h
+        if shift <= 0.0:
+            return p
+        q = np.array(p, dtype=float)
+        q[:2] -= d / np.hypot(*d) * shift
+        return q
+    if Ln:
+        jacket_collar(jcollar_pt, list(np.linspace(K['fromZ'], Ln['aboveZ'], 3)) + list(np.linspace(Ln['aboveZ'], K['toZ'], 5))[1:])
     # ---- the facing: the shirt's own cloth from the collar band out to the inside of the jacket's collar, round the sides
     # and the back of the neck. It closes the ring between the two collars (HANDOVER A.3 point 9; the lead, B262's brief):
     # an eye over the rim meets the shirt there, not the inside of the jacket's shell.
@@ -672,7 +713,7 @@ def build_trunk_clothes():
             row, wrow = [], []
             for i in range(nf):
                 a = a0 + (a1 - a0) * i / (nf - 1)
-                outer = trunk_pt(a, zj, joff)
+                outer = jcollar_pt(a, zj, joff)
                 d = outer[:2] - [0.0, NECK_C]
                 ai = math.atan2(d[1], d[0])
                 # the facing lies level: at the band it stands belowRimM under the rim, and never higher than its place
@@ -682,7 +723,7 @@ def build_trunk_clothes():
                 zo = max(min(rim_z(ai) - Fc['belowRimM'] - DZ, zj), Kc['fromZ'] + 0.004)
                 jo = (LAY['jacket'][0] + Kc['liftM'] + Kc.get('topLiftM', 0.0) * ((zo - Kc['fromZ']) / (Kc['toZ'] - Kc['fromZ'])) ** 2
                       - LAY['jacket'][1] - Fc['underTheJacketM'])
-                outer = trunk_pt(a, zo, jo)
+                outer = jcollar_pt(a, zo, jo)
                 inner = collar_pt(ai, min(zo + DZ, rim_z(ai) - Fc['belowRimM']), 0.0005)
                 row.append(inner + (outer - inner) * u)
                 # its inner edge moves with the band (the chest), its outer edge with the jacket's collar over it, so that
@@ -704,7 +745,13 @@ def build_trunk_clothes():
         row = []
         for iu in range(nu + 1):
             u = iu / nu
-            top = collar_pt(a_in + (a_out - a_in) * u, rim_z(a_in + (a_out - a_in) * u) + 0.001, 0.0045)
+            a_u = a_in + (a_out - a_in) * u
+            # leaf.closeFromDeg (the eighth builder): from there to outerDeg the leaf's top edge comes in to the band and
+            # down under its rim, so the fold closes on the band at the leaf's outer end and the rim there is the band's
+            # own (0.0045 m off the band and 0.001 over its rim before closeFromDeg, as it always was; 0.0005 off and
+            # 0.001 under at outerDeg). Without the key nothing changes.
+            cl = smooth((from_front(a_u) - Lf['closeFromDeg']) / (Lf['outerDeg'] - Lf['closeFromDeg'])) if Lf.get('closeFromDeg') is not None and Lf['outerDeg'] > Lf['closeFromDeg'] else 0.0
+            top = collar_pt(a_u, rim_z(a_u) + 0.001 - 0.002 * cl, 0.0045 - 0.004 * cl)
             bx = Lf['innerX'] + u * (Lf['pointX'] - Lf['innerX'])
             bz = Lf['innerZ'] + u * (Lf['pointZ'] - Lf['innerZ'])
             bot = front_pt(bx, bz, lo) + [0, 0, 0]

@@ -176,6 +176,9 @@ python3 pipeline/blender/sal/reach_roads.py fromlogs onlytext   # the text and t
 - `answer_strips.py --names=<performance>,... --one`: strips of any rows by name, one sheet for each strip (the eye's
   row over the side's row); its KEY.md says for each row which thing of the table it waits for.
 - `read_built.py --mouth`: the share of the mouth's own box each hand covers at a step, read on the built files.
+- `neck_gap.py` (a measure, no build): on the built files, the gap between the neck's skin and the shirt collar's rim by 10 degrees, cloth points inside the head (`inhead`), what a ray from the eye, the front and his two sides meets between jowl and collar (`between`, `widths`, `map=`), and the same with the head turned live (`turn=`, `seen`); its words are at the file's top.
+- `neck_read.py` (a measure on a picture): the same six numbers at the same places on a built neck still and on P1's copy (the dark band N1 to N3, the rim, and C and D: the cream and the dark between the neck's skin and the jacket, in px and as a share of the neck's width W).
+- `neck_sheet.py <A neck stills> <B neck stills> out/work/sal/ref/P1.png <out.png>`: one sheet of the neck close (the eye, the front, his right, his left, at rest and at two turns) of two builds beside the same cuts of P1's copy; codes only on the picture, the key in a file apart.
 - `--only=<part of an id>` builds and measures only the performances whose id holds that text (a quick run of one row;
   `make_body.sh` never uses it). With `--stills --strips` it draws that row's held poses from the player's eye.
 - `--stepStills=<performance>:<step, deep or moved>[,...]` (with `--stills --strips`) draws one step larger: room.v1's

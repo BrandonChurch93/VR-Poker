@@ -104,7 +104,9 @@
       "liftM": 0.006,
       "topLiftM": 0.006,
       "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026)",
-      "frontX": 0.09
+      "frontX": 0.09,
+      "leanToShirt": {"aboveZ": 1.220, "gapM": 0.002, "fromDeg": 45, "fullDeg": 75},
+      "leanToShirtNote": "the eighth builder (Dec 2, 2026): at his sides the jacket's collar leans in to the shirt's band above aboveZ (the jacket shell's top is 1.218), to gapM off the band at its rim, growing from fromDeg to fullDeg from his front. Before, its rim followed the trunk 113 to 120 mm from the neck's axis and the band stood at 82 to 89 mm: a level cream floor 25 to 33 mm wide lay between them, seen from the eye over the shoulder (MEASURED: rays on the facing from the eye 1129, from the front 950; after this and the leaf below 292 and 166). Without the key the collar is built where it was (the film file byte for byte the same, MEASURED)."
     },
     "flap": {
       "x": [0.145, 0.245],
@@ -165,7 +167,9 @@
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "leaf": {
       "innerTopX": 0.022,
-      "outerDeg": 56,
+      "outerDeg": 72,
+      "closeFromDeg": 56,
+      "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there).",
       "pointX": 0.098,
       "pointZ": 1.122,
       "innerX": 0.034,

@@ -14,6 +14,13 @@ THE RULE (front view; every length also as a share of W):
   N2  the chin row minus RIM's row: how far the rim stands OVER the chin's lowest row (negative: under it).
   N3  the highest CLOTH pixel (three in a row) within 0.25 W outside RIM, its row minus RIM's row: how far the shirt's rim stands OVER the
       jacket's collar beside it (negative: the jacket stands over the rim).
+  C   (the eighth builder, Dec 2, 2026) the CREAM seen between the skin and the jacket. In each row from RIM down by
+      0.45 W: from the first CREAM pixel outside the neck's last SKIN pixel, going outward, the count of CREAM pixels
+      before the first three CLOTH pixels in a row (or 0.60 W, or the box's edge). Given for the row where it is widest,
+      and as the mean of the rows that have any. On the built still this cream is the band, the leaf and the facing
+      between the two collars together: a picture cannot tell them apart (neck_gap.py's rays can).
+  D   in the same rows and over the same stretch, the count of DARK pixels (the inside of the jacket, a shadow or a
+      seam: a picture cannot tell which), for the row where it is widest, and the count of rows that have any.
 It judges nothing.
 
 KNOWN LIMITS (MEASURED Dec 2, 2026, on the neck-close front still of `build_body.py --neckStills`): the chin row is given
@@ -117,7 +124,37 @@ def read(path, which, box, chin, out=None):
                     break
             if cl:
                 break
+        cw, cat, crows, dw, dat, drows = 0, None, [], 0, None, 0
+        for y in range(rim[1], min(y1 - y0, rim[1] + int(round(0.45 * W)) + 1)):
+            x = mid
+            last = None
+            while 0 <= x < x1 - x0:
+                if K[y, x] == 's':
+                    last = x
+                elif K[y, x] == 'c':
+                    break
+                x += step
+            if last is None or not (0 <= x < x1 - x0):
+                continue
+            nc = nd = k = 0
+            while 0 <= x < x1 - x0 and k <= 0.60 * W:
+                if 1 <= x < x1 - x0 - 1 and K[y, x] == 'j' and K[y, x + step] == 'j' and K[y, x + 2 * step if 0 <= x + 2 * step < x1 - x0 else x] == 'j':
+                    break
+                nc += K[y, x] == 'c'
+                nd += K[y, x] == 'd'
+                x += step
+                k += 1
+            if nc:
+                crows.append(nc)
+            if nc > cw:
+                cw, cat = nc, y
+            drows += nd > 0
+            if nd > dw:
+                dw, dat = nd, y
         res[side] = {'RIM (x, y)': (rim[0] + x0, rim[1] + y0),
+                     'C cream between skin and jacket, widest px': int(cw), 'C share of W': round(cw / W, 3), 'C row': (cat + y0) if cat is not None else None,
+                     'C mean px over its rows': round(float(np.mean(crows)), 1) if crows else 0.0, 'C mean share of W': round(float(np.mean(crows)) / W, 3) if crows else 0.0, 'C rows': len(crows),
+                     'D dark in the same stretch, widest px': int(dw), 'D share of W': round(dw / W, 3), 'D row': (dat + y0) if dat is not None else None, 'D rows': int(drows),
                      'N1 dark band px': n1, 'N1 share of W': round(n1 / W, 3), 'N1 at (skin x, cream x, y)': (n1at[0] + x0, n1at[1] + x0, n1at[2] + y0) if n1at else None,
                      'N2 rim over the chin row px': chin - (rim[1] + y0), 'N2 share of W': round((chin - (rim[1] + y0)) / W, 3),
                      'N3 rim over the jacket px': (cl[1] - rim[1]) if cl else None, 'N3 share of W': round((cl[1] - rim[1]) / W, 3) if cl else None}

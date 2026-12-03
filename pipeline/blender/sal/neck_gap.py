@@ -37,6 +37,14 @@ Two more words after the steps (the seventh builder, Dec 2, 2026):
   turn=<yaw>,<down>                  degrees. The head turned as the faces' code turns it live (src/faces/CONTRACT.md: the
                                      bone `neck` takes config faces.live.neckShare of the turn, the bone `head` the rest),
                                      laid on the pose of the step. Yaw to his left is positive; down is chin down.
+  widths                             with `between` (the eighth builder, Dec 2, 2026): for each view and each side of the
+                                     picture, row by row (1 mm), how WIDE each thing stands just outside the outermost skin (in
+                                     mm, 1 ray = 1 mm), given for the row where the facing is widest and summed over the rows;
+                                     and W, the skin's own width in that row (outermost skin to outermost skin). So the facing's
+                                     seen width can be said as a share of the neck's width, as neck_read.py says it on a picture.
+  map=<file.json>                    with `between`: what every ray of the four views meets first, as rows of letters (top row
+                                     first; s skin, B the outside of the band, b its inside, F the facing, L the leaves or the
+                                     front of the shirt, J the outside of the jacket, j its inside, o another part, . nothing).
 THE RULE OF `between`: rays 1 mm apart (at the neck's middle plane) over the rows from 10 mm under the collar's old top to
 70 mm over it. In each row and at each side of the picture S is the outermost ray that meets skin (the head or sal_body).
 The rays that lie outside S by 40 mm or less are counted by what they meet first: the outside of the band, the inside of
@@ -60,6 +68,9 @@ BETWEEN = 'between' in argv[4:]
 INHEAD = 'inhead' in argv[4:]
 SEEN = 'seen' in argv[4:]
 NEAR = 'inner' in argv[4:]
+WIDTHS = 'widths' in argv[4:]
+MAP = ([w[4:] for w in argv[4:] if w.startswith('map=')] or [None])[0]
+MAPS = {}
 TURN = None
 for w in argv[4:]:
     if w.startswith('turn='):
@@ -230,6 +241,14 @@ for spec in WHAT.split(','):
                     deep = max(deep, float(hbl.find_nearest(cl[i])[3]))
             row['inHead'][name[4:]] = [n, round(deep * 1000, 1)]
         row['shirtToHeadSkinLeastMm'] = round(min(hb.find_nearest(p)[3] for p in cco if (p - axis).length < 0.2) * 1000, 1)
+        # where that nearest point stands (the eighth builder): degrees round the neck, mm from the neck's axis, mm over
+        # the collar's old top, and the same three for the skin's point nearest to it
+        ni_ = min((i for i, p in enumerate(cco) if (p - axis).length < 0.2), key=lambda i: hb.find_nearest(cco[i])[3])
+
+        def place_(q):
+            r_ = q - axis
+            return [round(math.degrees(math.atan2(r_.dot(back), r_.dot(left))), 0), round(math.hypot(r_.dot(back), r_.dot(left)) * 1000, 1), round((r_.dot(up) - top) * 1000, 1)]
+        row['shirtToHeadSkinLeastAt (shirt point, skin point: degrees, mm from the axis, mm over the old top)'] = [place_(cco[ni_]), place_(hb.find_nearest(cco[ni_])[0]), ni_]
     if RAYS or spec == WHAT.split(',')[0]:
         row['bins'] = bins
     print('ROW', json.dumps({k: v for k, v in row.items() if k != 'bins'}))
@@ -336,6 +355,7 @@ for spec in WHAT.split(','):
         row['between'] = {'pieces of the shirt': len(piece), 'facing pieces': len(facing)}
         for vname, ray in views.items():
             cnt, byplace = {}, {}
+            wrows = {-1: [], 1: []}
             for z in zs:
                 kinds, where = [], []
                 for u in us:
@@ -362,12 +382,19 @@ for spec in WHAT.split(','):
                         kinds.append('the outside of the jacket' if nn.dot(rad) > 0 else 'the inside of the jacket (a face turned to the neck)')
                     else:
                         kinds.append('another part (' + n.split('.')[0] + ')')
+                MAPS.setdefault(vname, []).append(''.join('s' if k_ == 'skin' else 'B' if k_ == 'the outside of the band' else 'b' if k_ == 'the inside of the band' else 'F' if k_ == 'the facing' else 'L' if k_.startswith('the leaves') else 'J' if k_ == 'the outside of the jacket' else 'j' if k_.startswith('the inside of the jacket') else '.' if k_ == 'nothing' else 'o' for k_ in kinds))
                 for sgn in (-1, 1):
                     idx = [i for i in range(len(us)) if us[i] * sgn > 0]
                     sk = [abs(us[i]) for i in idx if kinds[i] == 'skin']
                     if not sk:
                         continue
                     s_out = max(sk)
+                    rowc = {}
+                    for i in idx:
+                        if s_out < abs(us[i]) <= s_out + 0.040:
+                            rowc[kinds[i]] = rowc.get(kinds[i], 0) + 1
+                    allsk = [us[i] for i in range(len(us)) if kinds[i] == 'skin']
+                    wrows[sgn].append((round((z - axis.z - top) * 1000), int(round((max(allsk) - min(allsk)) * 1000)) + 1, rowc))
                     for i in idx:
                         if s_out < abs(us[i]) <= s_out + 0.040:
                             cnt[kinds[i]] = cnt.get(kinds[i], 0) + 1
@@ -377,7 +404,23 @@ for spec in WHAT.split(','):
             behind = sum(v for k_, v in cnt.items() if k_ in ('the inside of the band', 'the facing', 'the inside of the jacket (a face turned to the neck)'))
             row['between'][vname] = {'raysToWhatLiesBehind (the inside of the band, the facing, the inside of the jacket)': behind, 'byWhatTheyMeet': dict(sorted(cnt.items()))}
             row['between'][vname]['whereTheyLand (degrees round the neck, 0 his left, -90 his front, 90 behind)'] = {k_: {str(a): n_ for (kn, a), n_ in sorted(byplace.items(), key=lambda t: t[0][1]) if kn == k_} for k_ in sorted(set(kn for kn, a in byplace))}
+            if WIDTHS:
+                # the side's name is the picture's: from the front and from the eye, u < 0 is the picture's left (his right)
+                wd = {}
+                for sgn, rows_ in wrows.items():
+                    side = 'picture left' if sgn < 0 else 'picture right'
+                    wd[side] = {}
+                    for kind_ in ('the facing', 'the inside of the jacket (a face turned to the neck)', 'the inside of the band', 'the outside of the band', 'the leaves or the front of the shirt', 'the outside of the jacket'):
+                        got = [(rc.get(kind_, 0), zmm, wmm) for zmm, wmm, rc in rows_]
+                        if not got or max(g[0] for g in got) == 0:
+                            continue
+                        best_ = max(got)
+                        wd[side][kind_.split(' (')[0]] = {'widestMm': best_[0], 'atRowMmOverTheOldTop': best_[1], 'skinWidthThereMm': best_[2],
+                                                         'shareOfSkinWidth': round(best_[0] / best_[2], 3), 'rowsWithSome': sum(1 for g in got if g[0]), 'rays': sum(g[0] for g in got)}
+                row['between'][vname]['widths (word widths)'] = wd
             print('BETWEEN', vname, json.dumps(row['between'][vname]))
+        if MAP:
+            json.dump({'rowsAreMm': 'the first row is 10 mm under the collar\'s old top; 1 mm a row, 1 mm a letter, 170 mm each side of the neck\'s middle', 'views': {k_: v_[::-1] for k_, v_ in MAPS.items()}}, open(MAP, 'w'), indent=0)
     if SEEN:
         # WHAT IS SEEN WHERE RIM AND SKIN MEET (the rule is at the file's top, word `seen`)
         V, F, own = [], [], []
