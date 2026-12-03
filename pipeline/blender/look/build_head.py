@@ -1111,6 +1111,10 @@ def even_under_the_lip(H):
             if not (sh[k][srcs] != 0).any() and not (was != 0).any():
                 continue
             sh[k][core] = was + em[core][:, None] * (C @ sh[k][srcs] - was)
+            if not (sh[k] != 0).any():
+                # a shape that moves nothing but the one point that keeps its name in the file (silence, on a
+                # template whose point lies in the groove: mpfb2's film form) stays as it was
+                sh[k][core] = was
             far = float(np.linalg.norm(sh[k][core] - was, axis=1).max())
             if far > most:
                 most, name = far, k
