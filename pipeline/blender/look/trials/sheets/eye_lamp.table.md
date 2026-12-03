@@ -51,3 +51,24 @@ THE STILL TOOL IS NOT CHANGED: with that trial 4,774 and 3,775 pixels outside th
 render's noise falls otherwise once the lamps change). The rule was "every pixel outside the eyes' boxes stays as it was".
 Numbers only. A way that would keep every such pixel: render the still twice and take the eyes' boxes alone from the second.
 Not built; it is the lead's to rule.
+
+## The flag `--lamp-in-eyes=0` of `pose_stills.py` (the lead's ruling of 6:51 PM MT, Dec 2, 2026)
+
+All MEASURED on Dec 2, 2026 on T1 with m3 (film sha256 489d6fe3...), row R of `trials/mixes.sh` (the rest face
+with the clench), `--views=player,front --height=0.40 --size=860`, 68 s for the two commands side by side.
+The eyes' boxes are 90 x 60 px round each pupil; 728,800 pixels lie outside them.
+
+| what | front | player's eye |
+|---|---|---|
+| no flag, against the still made before the flag was written: pixels that differ | 0 | 0 |
+| flag against no flag, OUTSIDE the eyes' boxes: pixels that differ | 1,639 of 728,800 | 1,683 of 728,800 |
+| the same: by how many grey levels at the most | 1 | 1 |
+| flag against no flag, inside the boxes: pixels that differ, his right eye / his left eye | 1,874 / 1,442 of 5,400 | 1,667 / 1,530 of 5,400 |
+| the same: grey levels at the most | 111 / 114 | 111 / 110 |
+| the block (pixels of the iris and pupil over 20 levels paler than with the flag), no flag, right / left | 116 / 101 | 88 / 66 |
+| the block, with the flag, right / left | 0 / 0 | 0 / 0 |
+
+With the flag the eyes carry no point of light: nothing is put in the lamp's place. The game draws its own
+point; no still of this tool shows it. The line a sheet made with the flag carries: "the eyes carry no point of
+light in these stills; the grey block of the older stills was the still's own lamp (1.6 m square) mirrored in
+the eyeball; the game draws its own point". A pair on one sheet is drawn with the same setting on both sides.
