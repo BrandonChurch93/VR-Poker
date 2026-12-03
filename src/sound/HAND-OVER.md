@@ -27,6 +27,7 @@ for the last hash (this file's commit).
 | f1e57da3 | README.md: "Every tool of this folder: what it runs, and how its lines are timed today" (one table). One line at the head of each table that is not made again: 1 in README.md, 14 in this file (in the older owners' parts below; no number of them is changed) |
 | 24797439 | `DEALT.md` and `dealt/*.json` made again on f1e57da3 with the list read. PUSHED at 8:23 PM MT |
 | 10e73aba | `testing/nightend.mjs` and `standUpAtTick` in `testing/offline.ts` (the tool of the stand-up's measure; nothing that plays), one row in README.md. Committed AFTER the whole run |
+| after the hand-over mail | `testing/fadeshape.mjs` (one stopped key's fade, measured; a tool, nothing that plays), one row in README.md, the part "After the hand-over mail" below |
 | the last one | This file |
 
 `origin/agent/sound-street` (THE SIDE BRANCH: never merged into `agent/sound-limiter`, never joined).
@@ -184,17 +185,52 @@ of tools. Then this file. MEASURED on 10e73aba at 8:59 PM MT: `npx tsc --noEmit`
 `origin/main` still 8f7245d7. `nightend.mjs` on review.hand seed 27 gave on this tree the numbers it
 gave on the side branch (step 9: -83.62 dB, step 10: -105.03 dB), 30 s alone.
 
+## After the hand-over mail: one stopped key's fade (MEASURED, 9:04 to 9:08 PM MT)
+
+`node src/sound/testing/fadeshape.mjs --guard no --room no --stop N` (5 s each; a new tool that
+changes nothing and plays nothing). A made-up take of two rows: `radio.last_kiss_goodnight` played
+under a key on tick 0 at the radio's place, and the row that stops that key on tick N with a fade of
+3 ticks = 50.0 ms. Rendered twice, with the stop row and without it; each number is the stopped
+render against the other in the same 1 ms step, in dB. No line of a man is in the take: nothing in it
+is timed by the list or by silent lengths. Guard off and room off, so that what is left is the sound
+itself. "A straight line" is counted from the first step that moved.
+
+| The sound played before the stop | First step that moved, after the stop's tick | 5 ms later | 9 ms later | 12 ms later | 24 ms later | First step with every sample 0 |
+|---|---|---|---|---|---|---|
+| 1 s (`--stop 60`) | 24 ms | -24.38 dB | -28.08 dB | -28.53 dB | -31.59 dB | 86 ms |
+| 10 s (`--stop 600`) | 24 ms | -30.34 dB | -46.02 dB | -48.25 dB | -50.94 dB | 86 ms |
+| 60 s (`--stop 3600`) | 25 ms | -23.87 dB (4 ms later) | -52.95 dB (8 ms later) | -64.27 dB (11 ms later) | -66.83 dB (23 ms later) | 86 ms |
+| a straight line over 50 ms would give (STATED, arithmetic) | | -1.01 dB | -1.83 dB | -2.50 dB | -5.85 dB | 50 ms after the first |
+
+The longer the sound has played, the deeper the fall: the same shape as the stand-up's. STATED, by
+the same reading of `ramp()`: the line runs from the gain's last event (the sound's start) to the
+fade's end, so 12 ms into a 50 ms fade the gain is 38 / (1,000 x seconds played + 50): -28.83 dB
+after 1 s, -48.45 dB after 10 s, -63.97 dB after 60 s (11 ms in: -63.75 dB). MEASURED beside it:
+-28.53, -48.25, -64.27 dB. Differences 0.30, 0.20 and 0.52 dB.
+
+With the guard and the room on, as the page has them (`node src/sound/testing/fadeshape.mjs`, the
+10 s case): the first moved step is 28 ms after the stop's tick; 36 ms: -4.42 dB, 37 ms: -12.32 dB,
+38 ms: -27.39 dB; from 39 ms to 109 ms the stopped render stands between -12.38 and -41.47 dB under
+the other and no step is all zeros in the 110 ms read. What that later part is made of (the room
+after the sound, or more): UNKNOWN, not taken apart.
+
+In a real take this is the radio's own stop row (review.hand seed 27, tick 9,864, `fadeTicks` 3) and
+the static's (tick 10,055, `fadeTicks` 18). NOT measured: the fade of 18 ticks, a cut line, the
+table's duck, a row that sets a level, the master's second fade-in. Nothing that plays is changed.
+Records: `out/work/sound/fadeshape.*.json` (not in git).
+
 ## What is not done
 
 - THE STAND-UP'S FALL IS NOT MENDED (job 4 (c), the finding). It is `player.ts`, so it is this
   folder's, but it moves what plays and the lead's rule for this sitting was to change nothing that
-  plays. It waits for his word. The other fades that go through `ramp()` are NOT measured.
+  plays. It waits for his word. Of the other fades that go through `ramp()`, one is measured after
+  the hand-over mail (a stopped key, the part above); the rest are NOT measured.
 - THE TOOLS DO NOT RENDER A STAND-UP. `sound:nightguard`, `sound:takepeak` and `sound:peakplaces`
   render a take to its last tick and one second more with the sound standing. Only
   `testing/nightend.mjs` renders the page's ending.
 - (d) stopped at seed 55 (the list read) and 56 (silent lengths), not 60: the 20 machine minutes
   were used. `sirencount.mjs` writes its record only at its end, so a stopped run leaves none.
-- `nightend.mjs` and `sirencount.mjs` have no test, and README.md's table of tools does not name
+- `nightend.mjs`, `fadeshape.mjs` and `sirencount.mjs` have no test, and README.md's table of tools does not name
   `sirencount.mjs` (it lives on the side branch only).
 - The records of the nights are in `out/work/` of my sandbox, which git does not keep: the six
   guard records and the kept takes of the street, the before and after records of call 191. Every
