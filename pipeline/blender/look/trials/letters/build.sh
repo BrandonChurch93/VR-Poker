@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the letters of sheet Q again, each in its own scratch tree (head_builder_twelve).
-#   bash pipeline/blender/look/trials/letters/build.sh [OLDLIP=1] <tag> ...      tags: N3 b1 c2 d3 e1 all2 F ea (ea = A of sheet T: the pouch of N3 with the crease and hood of c2)
+#   bash pipeline/blender/look/trials/letters/build.sh [OLDLIP=1] <tag> ...      tags: N3 b1 c2 d3 e1 all2 F ea N9 (N9 = A of sheet V; ea = A of sheet T: the pouch of N3 with the crease and hood of c2)
 # Sheet Q's letters: E = N3, H = b1, A = c2, G = d3, D = e1, C = all2, F = F (the key: trials/sheets/rest_eye_sheet_Q.key.txt).
 # Each <tag>.sal.patch is that letter's whole change to pipeline/blender/sal/sal.json. The repo's sal.json is NOT touched:
 # the patch is laid on a copy of HEAD's file. The trial code trials/rides.patch is applied to the working tree for the

@@ -94,3 +94,9 @@ the key's bytes, in 24 s. `sheets/rest_eye_sheet_S.*`: a thin rim along the lowe
 `squeeze_where.py <shape> <tag,..> [limit]`: where a shape's least squeeze lies (the build's own measure), the
 triangles' place against the eyeball's middle and their size; under 1 s. `mixes.sh` has one more row, `LD` (rest with
 both eyeLookDown at 1). `sheets/look_down_sheet_U.*`: the pouch head and B with the eyes down at full.
+
+`rides.patch` also carries the word `"ridesFromZ": [zA, zB, share]` on a late push that rides: over the height zA to
+zB (the point's rest place, the common frame, metres) the ride goes from the push's own share to `share`.
+Without the word the head is the same to the byte (MEASURED: `letters/build.sh OLDLIP=1 N3` still gives
+0eb040e4cf864592). `letters/N9.sal.patch` (E of sheet Q with `[-0.005, -0.001, 0.0]`) builds to film
+09ffeda486dbd853, rough 364ea9cfdf4b5834 in 20 s. `sheets/look_down_sheet_V.*`: its table, the round's table and the key.

@@ -24,7 +24,8 @@ PUSHED on `agent/blender-look` (it holds main 8f7245d7, join 32; main did not mo
 | 99eb6118 | trial tools, the tables and keys of sheets Q and R | no |
 | 8c576e29 | each letter of sheet Q as a patch that builds again (`trials/letters/`), sheet S's table and key | no |
 | 545c0939 | this hand-over; sheet T's table, key and patch (`letters/ea.sal.patch`); sheet Q's table and key point to sheet S and carry the late find | no |
-| the commit after it | sheet U's table and key, `trials/squeeze_where.py`, the row `LD` of `mixes.sh`, and this part's lines about them | no |
+| 26c0fe4c | sheet U's table and key, `trials/squeeze_where.py`, the row `LD` of `mixes.sh`, and this part's lines about them | no |
+| the commit after it | sheet V's table and key, `letters/N9.sal.patch`, the word `ridesFromZ` in the trial code `trials/rides.patch` (NOT applied in the repo) | no |
 
 NOT PUSHED, and why:
 - Every letter of the rest eye (E, H, A, G, D, C of sheet Q; the rims of sheet S; A of sheet T). They move the lid at rest
@@ -34,8 +35,9 @@ NOT PUSHED, and why:
   `build_head.py`. Letters E, H, A and C and the rims need it.
 - The pictures. They are in `out/work/h12/send/` on this machine and went to the lead with heartbeats 2 and 3:
   `rest_eye_sheet_Q`, `four_faces_sheet_Q` (and `.eyes`), `lip_pair_sheet_R` (and `.eyes`), `rest_eye_sheet_S`,
-  `rest_eye_sheet_T`, `four_faces_sheet_T` (and `.eyes`), `look_down_sheet_U` (and `.eyes`), each as `.jpg`
-  (1568 wide) and `.png`. Sheet T went with heartbeat 4, sheet U with the hand-over message.
+  `rest_eye_sheet_T`, `four_faces_sheet_T` (and `.eyes`), `look_down_sheet_U` (and `.eyes`),
+  `look_down_sheet_V` and `four_faces_sheet_V` (and `.eyes`), each as `.jpg`
+  (1568 wide) and `.png`. Sheet T went with heartbeat 4, sheets U and V with the hand-over message.
 - No test of this builder's guards the lip's mend. `tests/look.clay.test.ts` is unchanged.
 
 The head on the tip (MEASURED, the one command, 153 s alone): film sha256
@@ -60,10 +62,20 @@ eleventh's bytes again (MEASURED twice: the one command at the start, and `tb.sh
    squeeze of eyeLookDown alone falls from 0.090 to 0.013, and mouthUpperUp's stretch p99 alone rises (right
    1.657 to 1.696). WHERE (MEASURED, `trials/squeeze_where.py`, sheet U): two triangles side by side on the
    upper lid by its edge, at the outer third, 0.61 and 0.53 mm2, which the look carries down 8.9 and 8.2 mm.
-   Triangles under 0.09: 1 (0.20 mm2) on B, 4 (1.39 mm2) with the pouch. WHY is not measured; STATED (my
-   reading of the code): the pouch rides 0.8, so 0.2 of it is read where the lid's edge has come down to.
-   NOT TRIED: a ride of 1.0 for the points over the opening only. Mend this, or show sheet U
-   (`look_down_sheet_U`, the eyes down at full on the pouch head and on B), before the pouch is offered again.
+   Triangles under 0.09: 1 (0.20 mm2) on B, 4 (1.39 mm2) with the pouch (sheet U).
+   A TRIAL THAT TAKES THOSE TWO TRIANGLES AWAY (9:03 to 9:10 PM, sheet V, tag N9, `letters/N9.sal.patch`):
+   one more word on the pouch's push, `"ridesFromZ": [-0.005, -0.001, 0.0]`, so that over the eye's opening
+   the pouch does not ride with the skin. MEASURED on N9, worse first against B: least squeeze of eyeLookDown
+   0.048 (B 0.090; it is now a triangle of 0.06 mm2 at the inner corner, B 0.151 there); the smile's folds
+   over 90 degrees 14 (B 12); face C's folds over 60 degrees 112 (B 110); folds at rest 275 / 87 / 28 (B 243 /
+   77 / 22, as E). Better than E: triangles under 0.09 are 2 of 0.08 mm2 (E 4 of 1.39); the blink's least 0.040
+   (B 0.028); the smile's stretch p99 2.219 (E 2.268, B 2.697); face C 2.635 (E 2.691). The same as E: the
+   pouch 9.3 mm, the four gaps, the pupil. My STATED cause of 9:02 PM (the 0.2 not riding) was WRONG: a ride of
+   1.0 over the opening was tried (N4, N5) and is worse (0.015, six triangles of 3.52 mm2). NOT MEASURED on N9:
+   the gate, the through table, mouthUpperUp alone, the cigar reads, the hood on top, the lip's mend with it.
+   NOT PICKED by me: N9 is a trial like E. Sheets `look_down_sheet_V` and `four_faces_sheet_V` (A = N9, B = B)
+   went with the hand-over message beside sheet U. Next: the gate and the through table on N9; then N9 with
+   the hood (`ea.sal.patch` plus the word); then a sheet for a fresh reviewer, letters only.
 3. THE RIM OF THE LOWER LID (sheet S) is two trials on B. NOT MEASURED: the rim on top of the pouch, the gate
    and the through table on a rim head. The ridge made the strip under the opening lighter and drew no line
    under itself (table below).
@@ -129,7 +141,7 @@ eleventh's bytes again (MEASURED twice: the one command at the start, and `tb.sh
 | s2 (`eyeSetBackM` 0.004 to 0.002, not on a sheet): folds | rest | 243 / 77 / 22 | 253 / 79 / 23 |
 
 The whole tables: `trials/sheets/rest_eye_sheet_Q.table.md`, `lip_pair_sheet_R.table.md`,
-`rest_eye_sheet_S.table.md`, `rest_eye_sheet_T.table.md`, `look_down_sheet_U.table.md`. The gate passed on each of sheet Q's eight heads and
+`rest_eye_sheet_S.table.md`, `rest_eye_sheet_T.table.md`, `look_down_sheet_U.table.md`, `look_down_sheet_V.table.md`. The gate passed on each of sheet Q's eight heads and
 on the lip's head (NOT run on the heads of sheets S and T); the blink is shut on every letter; the build's
 through table counts the same points on B and on every letter of sheets Q and T.
 

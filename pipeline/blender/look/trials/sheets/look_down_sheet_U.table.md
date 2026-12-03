@@ -24,5 +24,7 @@ still is about 0.47 mm wide. WHY is NOT measured. STATED (my reading of the code
 rides 0.8, so 0.2 of it is read where a point has moved to, and the lid's edge comes down into the top of the
 pouch's place. With a ride of 1.0 nothing of the pouch is read at the moved place (not built for this row); a
 ride of 1.0 alone was measured before in the smile: stretch p99 3.010 (B 2.697).
-NOT TRIED: keeping the pouch off the upper lid's points (a ride of 1.0 for points over the opening only).
+TRIED AFTER THIS SHEET (9:03 to 9:08 PM, `look_down_sheet_V.table.md`): the STATED cause is NOT borne out. A ride of 1.0
+over the opening made it worse (least 0.015, six triangles of 3.52 mm2 under 0.09); NO ride over the opening
+(tag N9) took the two upper-lid triangles out of the least five (least 0.048, at the inner corner; B 0.090).
 `trials/eye_px.py` cannot read this row: it needs the pupil in sight.
