@@ -1,6 +1,6 @@
 # Sal's body: hand-over
 
-SECTION S8 (sal_body_eight, Dec 2, 2026, 8:00 PM MT) IS THE NEWEST AND STANDS FIRST; then S7 (sal_body_seven, 5:44 PM
+SECTION S8 (sal_body_eight, Dec 2, 2026, 7:59 PM MT) IS THE NEWEST AND STANDS FIRST; then S7 (sal_body_seven, 5:44 PM
 MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
 
 Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:49 PM MT, on the file
@@ -13,7 +13,7 @@ holds. In sections 0 to 8 "today" is their writer's hour, and every count of "12
 
 ## S8. Today, by sal_body_eight (the eighth builder), Dec 2, 2026, 6:24 PM MT on. THE NEWEST SECTION: read it first
 
-Written 7:27 to 8:00 PM MT. ITS TOP IS S8.A TO S8.D, in the order the lead asked at 7:34 PM MT (the collar before
+Written 7:27 to 7:59 PM MT. ITS TOP IS S8.A TO S8.D, in the order the lead asked at 7:34 PM MT (the collar before
 and after; the draw; job 3; the commands and the whole run). S8.0 to S8.9 under them are the detail. Where this section and an older one differ, this one holds. Labels: MEASURED (I ran it and
 read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not judged), READ (a file says it; not
 run). Nothing here says a body, a pose or a picture is good or finished.
