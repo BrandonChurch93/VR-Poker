@@ -21,6 +21,17 @@ main moved; `origin/main` was 7c7f3f10 when I pushed.
    goes in that step against the bound, from where to where. Then it is mended, or shown to be none, on the
    night with the street on. streetOff does not answer it." My measure was sent to the lead at 6:56 PM MT;
    his word and the manager's on the test's count are not in. Do not touch `tests/men.cuts.test.ts` before.
+   ADDED 7:03 PM MT: THE LEAD'S WORD (6:59 PM MT) AND THE SIDE BRANCH. He said yes to the one condition,
+   with two things added: "(1) a thing the cut action's own pose no longer holds at the cut's tick is not
+   counted as held at the cut; (2) for every such thing the test asks that it stands, at the cut's tick,
+   where the cut action's own pose at that tick puts it (the same point, to 1e-9 m) ...; (3) the test
+   prints, per night, how many such steps it left out". It goes to the manager with the siren's join; "the
+   test is not joined before his word". BUILT on the side branch `agent/core-street` only (351d4958:
+   `agent/core` afb18dff with origin/agent/room-table 6e8d72b8 merged, then one commit in
+   `tests/men.cuts.test.ts`, 49 lines in, 5 out). MEASURED there, street on: `npx vitest run
+   tests/men.cuts.test.ts` 4 of 4 passed, 142 s; 60 cuts with a thing in a hand, 60 carried; left out
+   1 / 0 / 0 (seeds 2 / 1987 / 3): Sal's cigar at tick 40048. NOT SHOWN: that part (2) fails when a thing
+   is put elsewhere (no trial of it). Nothing else is on that branch; build the three ways on it.
 3. JOB 3, WHEN THE LEAD SAYS MAIN HAS MOVED (join 32): `git fetch origin`, then as a command of its own
    `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main`.
    Then `git diff origin/main HEAD -- public/faces pipeline/faces pipeline/blender/sal/sal.json` must print
