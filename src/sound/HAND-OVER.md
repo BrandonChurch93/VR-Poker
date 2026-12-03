@@ -1,3 +1,120 @@
+# HAND-OVER of src/sound (the sound engine's tenth owner, sound_engine_ten)
+
+Written Dec 2, 2026, 10:30 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
+I started at 9:34 PM MT from `20a8bdc3` (the ninth owner's last commit on `agent/sound-limiter`) and
+`1503a7ad` (on `agent/sound-street`), later merging `origin/main` `a8fecb8b` (Status 51: Join 33
+live) into `agent/sound-limiter` and merging `agent/sound-limiter` into `agent/sound-street`. Nobody
+in the build can hear: nothing here says how anything sounds. Every number is marked MEASURED,
+STATED, or UNKNOWN. Every number of a night or a take states how its lines were timed (`the list
+read` or `silent lengths`, M100). `references/approved/` was never opened or touched. This part
+stands on top; the ninth owner's hand-over and earlier owners' hand-overs follow whole below.
+
+## What is pushed
+
+Two branches. Neither is on `main`: only the lead writes `main`. `agent/sound-street` is NEVER
+merged into `agent/sound-limiter`.
+
+`origin/agent/sound-limiter` (the branch for Call 193, street off):
+
+| Commit | What |
+|---|---|
+| `9dd14b46` | Call 193 fade measurement tool (`src/sound/testing/fadesall.mjs`) and `--stand-up` flag on `nightguard.mjs` and `takepeak.mjs` (ends a night via `player.standUp()` on `endedAt`, prints ending on first line, writes `.standup` suffix) |
+| `84886c76` | Merge of `origin/main` `a8fecb8b` (Status 51: Join 33 live, r40 collar notes) |
+| `16c78ca6` | `src/sound/README.md`: Call 193 `ramp()` mend and measurements, `fadesall.mjs`, `--stand-up` on `nightguard.mjs` and `takepeak.mjs` |
+| Tip (`git log -1 origin/agent/sound-limiter`) | This `HAND-OVER.md` update |
+
+`origin/agent/sound-street` (the side branch, street on; `agent/sound-limiter` merged in):
+
+| Commit | What |
+|---|---|
+| `6729ebb4` | Merge of `agent/sound-limiter` `9dd14b46` into `agent/sound-street` `1503a7ad` (street-on guard seeds 2, 3, 1987 measured on this tree) |
+| Tip (`git log -1 origin/agent/sound-street`) | Merge of `agent/sound-limiter` tip (`16c78ca6` + this `HAND-OVER.md`) into `agent/sound-street` |
+
+## Job 1 — Call 193 fade measurements, before (`3e75656c`) vs after (`c66436f6` / `20a8bdc3`) (ALL MEASURED)
+
+Tool: `node src/sound/testing/fadesall.mjs --tree DIR --label NAME` (1 ms steps, 48 kHz
+`OfflineAudioContext`, room off, guard off; no night, made-up ticks — no line timed from the list or
+silent lengths; voice `A5.16` plays from its file and is cut at 1.0 s). Each straight line is
+counted from exact `startFrame` (first frame differing > 1e-7). Records on disk (not committed):
+`out/work/sound/fadesall.before_3e75656c.json` and `out/work/sound/fadesall.after_20a8bdc3.json`.
+
+| Fade (`ramp()` caller) | Before (`3e75656c`): within 1 dB (or 1%), max err | After (`20a8bdc3`): within 1 dB (or 1%), max err | Steps > 1 dB (or > 1%) after & exact cause |
+|---|---|---|---|
+| Stopped key (50 ms = 3 ticks, 1000 Hz sine, 10 s in, unplaced) | 0/50, 46.2405 dB (ms 0: -46.151 vs -0.087 dB) | 50/50, 0.1678 dB (ms 0..47: 0.000 dB; ms 49: -38.919 vs -38.751 dB) | 0 steps > 1 dB. Tiny 0.168 dB at ms 49 is solely the 1-frame (0.021 ms) `startOffset` because sample 0 of the ramp has gain 1.0. |
+| Stopped key (50 ms = 3 ticks, 1000 Hz sine, 10 s in, placed at RADIO HRTF) | 0/50, 45.9962 dB (ms 0: -2.778 dB; ms 10: -48.037 dB) | 45/50 (ms 0..44 max err 0.4328 dB; ms 45..49 zero) | 5 steps > 1 dB (ms 45..49 all-zero, `firstZero=45`, `startOffset=5.8125 ms` = 279 frames). Cause (MEASURED): HRTF panner adds 5.81 ms latency while `source.stop(now + 0.05)` stops the source at 50.0 ms (`frame 482400`), so HRTF output zeros at `frame 482439` (45 ms after `startFrame`). Proves `ramp()` is exact to 0.000 dB and `fadeshape.mjs` >1 dB steps on music were music + HRTF + whole-ms alignment. |
+| Cut line (`TUNING.lineCutFadeSeconds = 0.06 s` -> `cutFade = 4` ticks = 66.667 ms, 1000 Hz sine, 10 s in, unplaced) | 0/67, 43.9335 dB (ms 0: -43.645 vs -0.065 dB) | 67/67, 0.3454 dB (ms 0..64: 0.000 dB; ms 66: -46.879 vs -46.533 dB) | 0 steps > 1 dB (0.345 dB at ms 66 from 1-frame 0.021 ms `startOffset`). |
+| Cut line (`cutFade = 4` ticks = 66.667 ms, real voice `A5.16` cut at 1.0 s, unplaced) | 0/67, 27.2177 dB (ms 0: -24.120 vs -0.065 dB) | 65/67 (ms 65: -33.742 vs -34.881 dB, +1.139 dB; ms 66: -50.024 vs -46.533 dB, -3.491 dB) | 2 steps > 1 dB (ms 65, 66). Cause (MEASURED): speech envelope variation inside the final 1 ms bins where the linear ramp drops ~12 dB/ms (steady tone is 67/67 within 0.35 dB). |
+| Table's turn under a voice (`turnTable`, `duckSeconds = 0.08 s` = 80 ms, -10 dB, 1000 Hz sine): duck down (10.0 s) | 5/80 (75 > 1 dB), 9.8160 dB (ms 0: -9.853 vs -0.037 dB) | 80/80, 0.0000 dB | 0 steps > 1 dB. |
+| Table's turn under a voice (`turnTable`, 80 ms, -10 -> 0 dB): duck up (11.0 s) | 14/80 (66 > 1 dB), 9.3977 dB (ms 0: -0.485 vs -9.883 dB) | 80/80, 0.0000 dB | 0 steps > 1 dB. |
+| Row setting level (`action: "set"`, `gain: 1 -> 0.25`, `fadeTicks: 18` = 300 ms, 10 s in) | 13/300 (287 > 1 dB), 11.3039 dB (ms 0: -11.315 vs -0.011 dB) | 300/300, 0.0000 dB | 0 steps > 1 dB. |
+| Row setting rate (`action: "set"`, `rate: 1 -> 2` = 1000 -> 2000 Hz, `fadeTicks: 18` = 300 ms, 10 s in) | 0/300 within 1%, 969.36 Hz (96.774%; ms 0: 1971.02 vs 1001.67 Hz) | 300/300 within 1%, 8.44 Hz (0.778%) | 0 steps > 1% (quantized by Web Audio's 128-frame = 2.667 ms k-rate quantum). |
+| One pass of `street.siren_pass` (120 rows: 1 play + 119 `set` rows every 6 ticks, `fadeTicks: 0`, `gain: 1`, `rate: 1`, `[-9,1,5]` to `[7,1,5]`) | peakRmsDb -35.1562 dB | peakRmsDb -35.1562 dB; 0.0000 dB max diff across all 12,000 1-ms steps, 0 steps > 0.01 dB | 0 diff: `street.ts` writes `fadeTicks: 0`, taking `ramp()`'s `else p.setValueAtTime(to, now)` branch. |
+| Master at Sit down (`player.resume()`, `bedFadeSeconds = 0.5 s` = 500 ms, 1000 Hz sine): first Sit down (`t = 0`) | 500/500, 0.1678 dB | 500/500, 0.1678 dB | 0 steps > 1 dB (last event was already at `t = 0`). |
+| Master at Sit down (`player.resume()`, 500 ms): second Sit down (`t = 5.0 s`, after `standUp` at `t = 2.0 s`) | 62/500 (438 > 1 dB), 57.3926 dB (ms 0: -1.358 vs -58.751 dB) | 500/500, 0.1678 dB | 0 steps > 1 dB (0.168 dB at ms 0 from 1-frame 0.021 ms `startOffset`). |
+
+## Jobs 2 & 3 — Guard's three nights on mended `agent/sound-limiter` (street off, `--page`, THE LIST READ, ALL MEASURED)
+
+Compared beside Call 191 (`4f9fd1af` / `c3611e68`). First run: standard ending (`ending: no standUp`,
+`20a8bdc3`). Second run: `--stand-up` (`ending: standUp on tick <endedAt> (as the page ends it)`,
+`9dd14b46`). Lines timed with THE LIST READ (76 of 657 lines timed from `public/audio/manifest.json`)
+in all six runs.
+
+| Seed (street off, THE LIST READ) | Ending | Last tick | Holds | Samples changed | Held ms | Deepest change dB | Holds w/ no voice | Limiter stretches (no voice) | Deepest limiter dB | Over -1 dB before / after | Max over -1 dB after page guard (<= 0.00001 dB?) | Rows / started | Late / not loaded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | held | 1,892 / 1,581 | 0 / 0 |
+| 2 (mended `20a8bdc3`, MEASURED) | no standUp | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | 1.45e-6 dB (held) | 1,892 / 1,581 | 0 / 0 |
+| 2 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 68407 | 68,407 | 21 | 918 | 711 | -3.050 | 0 | 17 (0) | -3.250 | 956 / 0 | 2.91e-7 dB (held) | 1,892 / 1,580 (-1) | 0 / 0 |
+| 3 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | held | 2,709 / 2,278 | 0 / 0 |
+| 3 (mended `20a8bdc3`, MEASURED) | no standUp | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | 1.45e-6 dB (held) | 2,709 / 2,278 | 0 / 0 |
+| 3 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 97198 | 97,198 | 24 | 944 | 656 | -2.723 | 0 | 20 (0) | -2.923 | 1,001 / 0 | 2.91e-7 dB (held) | 2,709 / 2,276 (-2) | 0 / 0 |
+| 1987 (Call 191 `4f9fd1af`, STATED from nine) | no standUp | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | held | 3,275 / 2,729 | 0 / 0 |
+| 1987 (mended `20a8bdc3`, MEASURED) | no standUp | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 2.91e-7 dB (held) | 3,275 / 2,729 | 0 / 0 |
+| 1987 (`--stand-up`, `9dd14b46`, MEASURED) | standUp on tick 115189 | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 1.45e-6 dB (held) | 3,275 / 2,727 (-2) | 0 / 0 |
+
+Result (MEASURED): ZERO numbers moved between Call 191 (`4f9fd1af`) and mended `agent/sound-limiter`
+(`20a8bdc3`). With `--stand-up`, every guard and limiter number is identical; only `started` drops by
+1–2 rows that fall in the 2-second tail after `endedAt`. Zero late rows and zero not-loaded rows in
+all six runs.
+
+## Job 4 — Mended `agent/sound-street` (street on, `--page`, THE LIST READ, ALL MEASURED)
+
+Measured on `agent/sound-street` `6729ebb4` (after merging `agent/sound-limiter` `9dd14b46` into
+`1503a7ad`). `npx tsc --noEmit`: exit 0. `npx vitest run tests/livesound`: 27 files, 318 passed,
+0 failed (67.44 s). `sound:played -- --check` (88 rows, 22 played today, 66 planned RULED, 0 UNKNOWN,
+202 files read), `sound:ranked -- --check`, `sound:dealmark -- --check`: all exit 0.
+
+| Seed (street on, THE LIST READ, `no standUp`) | Last tick | Holds | Samples changed | Held ms | Deepest change dB | Holds w/ no voice | Limiter stretches (no voice) | Deepest limiter dB | Over -1 dB before / after | Max over -1 dB after page guard (<= 0.00001 dB?) | Rows / started | Late / not loaded |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 (mended `6729ebb4`, MEASURED) | 68,427 | 22 | 922 | 749 | -2.690 | 0 | 18 (0) | -2.890 | 960 / 0 | 2.91e-7 dB (held) | 2,454 / 1,588 | 0 / 0 |
+| 3 (mended `6729ebb4`, MEASURED) | 97,825 | 21 | 918 | 725 | -2.641 | 0 | 18 (0) | -2.841 | 950 / 0 | 2.91e-7 dB (held) | 3,603 / 2,293 | 0 / 0 |
+| 1987 (mended `6729ebb4`, MEASURED) | 115,189 | 25 | 1,207 | 934 | -2.696 | 0 | 22 (0) | -2.896 | 1,244 / 0 | 1.45e-6 dB (held) | 4,159 / 2,740 | 0 / 0 |
+
+Result (MEASURED): Every guard and limiter count matches `sound_engine_nine`'s street-on table
+(`14af2d3c`, THE LIST READ) to every digit. Zero late rows, zero not-loaded rows, zero holds with no
+voice, 0 samples over -1 dB after the limiter, and max sample over -1 dB after the page's guard
+`<= 1.45e-6 dB` (`<= 0.00001 dB`, held).
+
+## Job 5 — Clean whole `npx vitest run` on `agent/sound-limiter` tip (`16c78ca6`, ALONE, MEASURED)
+
+- `npx tsc --noEmit`: exit 0.
+- `sound:played -- --check` (88 rows, 19 played today, 69 planned RULED, 0 UNKNOWN, 194 files read),
+  `sound:ranked -- --check`, `sound:dealmark -- --check`: all exit 0.
+- `npx vitest run` (alone, no other vitest or browser running, `891.36 s` = 14.9 min):
+  - **Test Files**: `176 passed | 3 skipped (179)`, `0 failed`.
+  - **Tests**: `1,863 passed | 38 skipped (1,901)`, `0 failed`.
+  - **3 skipped files (1 skipped test each, all due to no built Blender/Sal GLB assets on this machine)**:
+    - `tests/scene.sal.played.test.ts` (1 skipped: no `out/work/sal/sal-body.film.glb`)
+    - `tests/scene.sal.loading.test.ts` (1 skipped: no built files of Sal)
+    - `tests/scene.sal.places.test.ts` (1 skipped: no built files of Sal)
+  - **5 partially skipped files (35 skipped tests total, all due to no built Blender/Sal/ICT-FaceKit/dictionary assets on this machine)**:
+    - `tests/faces.body.sal.test.ts` (8 skipped: film + rough Sal body GLBs)
+    - `tests/faces.head.test.ts` (8 skipped: film + rough Sal head GLBs)
+    - `tests/scene.sal.joined.test.ts` (13 skipped: film + rough Sal body/head GLBs)
+    - `tests/pipeline-faces.test.ts` (2 skipped: pinned dictionary + Sal head)
+    - `tests/look.winding.test.ts` (4 skipped: film + rough Sal head GLBs)
+
+---
+
 # HAND-OVER of src/sound (the sound engine's ninth owner, sound_engine_nine)
 
 Written Dec 2, 2026, 9:00 PM Mountain Time, by the sandbox's clock (`TZ=America/Boise date`).
