@@ -138,6 +138,11 @@ try {
     // `--beatStep 0`: the body holds this one step of the row at every tick (with `--beatRow sal.action.idle-at-the-table.1`
     // it is the home pose), so that the same laugh can be read with the body still. Left out: the row plays, a step every k ticks.
     const held = args.beatStep === undefined ? null : Number(args.beatStep);
+    // `--beatAction fold --beatVariant 2 --beatSince -12`: no row is named. The line is said while this action of
+    // the game runs (begun so many ticks from the line's first tick), AS THE GAME DRAWS IT: played.ts picks the row
+    // and the beat is taken away at the action's takes and let-goes (the bench's `actionOver`). `--beatAction idle`:
+    // the line alone, he holds the home pose. With a row named (`--beatRow`) the beat is laid on at a mark too.
+    const action = args.beatAction ? { name: String(args.beatAction), variant: Number(args.beatVariant || 0), since: Number(args.beatSince || 0) } : null;
     // `--beatAim head`: aimed midway between his head's top at rest (places.json, head.top) and his two shoulder
     // joints at rest, so that his whole head and both shoulders are in the still. Left out: at his chest at rest.
     const top = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8")).head.top;
@@ -149,15 +154,15 @@ try {
       return [(l[0] + r[0]) / 2, ((l[1] + r[1]) / 2 + top[1]) / 2, (l[2] + r[2]) / 2];
     }, { top, high: args.beatAim === "head" });
     for (const tick of String(args.beatTicks || "12,16,20,24,44,48,52,56").split(",").map(Number)) {
-      await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, aim, degrees, tickHz, step }) => {
+      await shot("beat", `beat.tick${String(tick).padStart(3, "0")}`, ({ row, id, tick, aim, degrees, tickHz, step, action }) => {
         const b = window.bench;
         b.viewFrom(b.eye, aim, degrees);
-        const frames = b.lineOver(row, step, id, tick, true);
+        const frames = !action ? b.lineOver(row, step, id, tick, true) : action.name === "idle" ? (b.line(id, tick, true) ? 1 : 0) : b.actionOver(action.name, action.variant, [], action.since, id, tick, true);
         const picture = frames ? b.picture() : "";
         const joints = {};
         if (frames) for (const name of ["upper_arm_L", "upper_arm_R"]) { const at = b.boneNow(name).at; joints[name] = { at, px: b.px(at[0], at[1], at[2]) }; }
         return { ok: frames > 0, picture, numbers: { ...b.numbers(), joints, second: tick / tickHz } };
-      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: held ?? Math.floor(tick / k), from: "the player's eye", at: aim, aimed });
+      }, { row, id, tick, k, aim, degrees, tickHz: clock.tickHz, step: held ?? Math.floor(tick / k), action, from: "the player's eye", at: aim, aimed });
     }
     job.seconds.beat = (Date.now() - t0) / 1000;
   }

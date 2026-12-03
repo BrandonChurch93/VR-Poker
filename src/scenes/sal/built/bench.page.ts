@@ -12,6 +12,8 @@ import type { Face } from "../../../faces/types";
 import { buildLights, gradeNumbers } from "../../../world";
 import { lampPlaces, neonAt } from "../../room/room";
 import { VIEW_FROM_SEAT } from "../../table/layout";
+import { SAL } from "../character";
+import { ACTIONS } from "../puppet/actions";
 import { shippedFiles } from "./index";
 import { loadBuiltSal } from "./load";
 import { seatSal, type BuiltSal, type Shown } from "./man";
@@ -352,6 +354,27 @@ const bench = {
     if (!bench.line(id, frame, stepped)) return 0;
     if (!man!.names.has(name)) return 0;
     play = { name, step };
+    return lines!.get(id)!.frames;
+  },
+  /**
+   * A line of his at its frame `frame` WHILE AN ACTION OF THE GAME RUNS, AS THE GAME DRAWS IT: the slice holds the
+   * action (its variant, its arguments, the engine's own seconds for it, begun `since` ticks from the line's first
+   * tick; below 0: before the line) and no row is named. So played.ts picks the row and its step, and man.ts
+   * takes the laugh's beat away at the action's takes and let-goes (beatAtMarks), which `lineOver` does not.
+   * `since` is brought to a puppet step. Returns the line's frames, or 0 when the line or the action is not there.
+   */
+  actionOver(action: string, variant: number, args: (string | number)[], since: number, id: string, frame: number, stepped = false): number {
+    if (!bench.line(id, frame, stepped)) return 0;
+    const def = ACTIONS[action];
+    if (!def) return 0;
+    const s = world.men.Sal;
+    const k = config.clock.tickHz / config.clock.puppetStepHz;
+    s.action = action;
+    s.variant = variant;
+    s.args = args;
+    s.actionSince = 6000 + Math.floor(since / k) * k;
+    // as src/scenes/sal/puppet/system.ts ends an action: on a puppet step
+    s.actionUntil = s.actionSince + Math.max(k, Math.floor(Math.max(1, Math.round(def.seconds(args, { unit: SAL.unit, variant }) * config.clock.tickHz)) / k) * k);
     return lines!.get(id)!.frames;
   },
   /** After `performance` or `rest`: he looks at this point of the room, and has for long (the live layer turns him). */
