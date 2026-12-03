@@ -1,3 +1,19 @@
+# Hand-over: Sal's head (pipeline/blender/look), head_builder_sixteen
+
+FIRST LINE: CALL 209 (`P1` RUDDY SKIN PAINT WITH TUNABLE `SAL_SKIN_RUDDY_STRENGTH = 0.0`) IS LANDED AND PUSHED ON `agent/blender-look` (`8e208cf9`, EXACT `P1` BYTE-FOR-BYTE GLBs), AND CALL 210 SAL HEAD POLISH TRIALS `E1` AND `E2` (PATCHES ONLY; `build_head.py` AND `config/look.json` KEPT CLEAN AT `I2 + P1` BASE) ARE BUILT, MEASURED ON BENCH (`film`/`rough`, `R`/`X`/`C`/`S`) AND SEAT-SCALE (`2720x1530 fov=70`, `Headset: UNKNOWN`), AND RENDERED ON FOUR BLIND SHEETS WITH ONE SHARED BLIND KEY.
+
+Written 3 December 2026 (head_builder_sixteen). Branch `agent/blender-look` (merged `origin/main` with `--no-ff`; did NOT merge `agent/scene-sal` or `agent/world-light`).
+- Part 1 commit (`8e208cf9`): landed `P1` into `pipeline/blender/look/build_head.py` with `SAL_SKIN_RUDDY_STRENGTH = 0.0` (exact `P1` sha256s: film `1a366fb8ec543dd421ec8aaffa88bd9e64e45d5c8b30ff59f5613ad77bc26d59`, rough `ef2e3eae987b0e64ec6e7711091afe5e462699a70061ea8be5c4ad2f23682f4b`); updated `tests/look.clay.test.ts` mode-share threshold (`1/5`).
+- Part 2 commit (this commit): reproducible polish trial patches `pipeline/blender/look/trials/letters/E1_polish.build_head.patch` and `E2_polish.build_head.patch`; 4 blind sheets (`call210_bench_film_faces.jpg`, `call210_bench_rough_faces.jpg`, `call210_eye_cigar_crops.jpg`, `call210_seat_blink_turn.jpg`) + ONE shared blind key (`call210_polish.key.txt`) under `pipeline/blender/look/trials/sheets/`. `build_head.py` stays at clean `I2 + P1` base (`8e208cf9`), `config/look.json` untouched, `references/approved/` untouched, `out/work/sal/` absent.
+- MEASURED `C_rough` vs `C_film` iris luma: `eyeball_L`/`eyeball_R` geometry & materials are identical on `film` and `rough`; the slight lower-iris darkening on `rough` (`-0.2` to `-3.0` luma in close-up) comes solely from `DECIMATE` coarsening `head`'s cheek-squint/eyelid rim shadow edge in `C`. In `E1`/`E2`, `C_film` vs `C_rough` iris ring luma matches within `0.1–0.4` luma (`E1`: `47.4` vs `47.5`; `E2`: `46.6` vs `46.2`).
+- MEASURED bench `600x600` catchlight `>200` luma px (R / L):
+  - `base` (`H`): film `R:5/6, X:2/2, C:5/6, S:4/4`; rough `R:5/5, X:2/2, C:5/5, S:4/4`
+  - `E1` (`D`): film `R:7/7, X:5/5, C:7/7, S:7/7`; rough `R:7/7, X:5/5, C:7/7, S:7/7`
+  - `E2` (`Q`): film `R:7/7, X:5/5, C:7/7, S:7/7`; rough `R:6/7, X:4/5, C:6/7, S:6/7`
+- MEASURED seat scale (`2720x1530 fov=70`, `Headset: UNKNOWN`): Sal head width `153.5 px`; rest catchlight `2–3 px` `>200` (`peak 250–254`, `3×3` specular core) in both eyes on `E1`/`E2`; closes cleanly through `blink 0.35 → 0.70 → 1.00`; holds on camera-facing eye at `±9°` yaw (`peak 248–249`) and drops smoothly on the far eye at `±18°` yaw without mid-frame flicker.
+
+---
+
 # Hand-over: Sal's head (pipeline/blender/look), head_builder_fifteen
 
 FIRST LINE: CALL 204 (`I2` EYE BASE + CALL 198 SHEETS) IS LANDED AND PUSHED ON `agent/blender-look` (`ed7e4bc4`), AND CALL 202 SAL-ONLY PAINTED SKIN TRIALS `P1` AND `P2` (TRIAL PATCHES ONLY; `build_head.py` AND `config/look.json` KEPT CLEAN AT `I2` UNPAINTED BASE) ARE BUILT, MEASURED IN EVEN UNGRADED LIGHT + LOOK 93 SEAT + SAL BENCH (FILM & ROUGH), AND RENDERED ON FOUR BLIND SHEETS WITH ONE SHARED BLIND KEY.
