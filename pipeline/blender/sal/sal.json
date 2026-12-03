@@ -1656,7 +1656,7 @@
       },
       {
         "op": "blob",
-        "why": "and pushes the lower lid up",
+        "why": "the lower lid is held 2 mm down against the cheek's lift (m3, 2 December: it was 2 mm up, 'and pushes the lower lid up', and the lid's straight edge cut the pupil in the smile and in the laugh)",
         "at": [
           0.032,
           -0.012,
@@ -1670,7 +1670,26 @@
         "move": [
           0,
           0,
-          0.002
+          -0.002
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "the upper lid comes 2 mm down to meet the lower (m3, 2 December): the eye narrows from above, and the pupil stays whole",
+        "at": [
+          0.032,
+          -0.013,
+          0.006
+        ],
+        "radius": [
+          0.02,
+          0.012,
+          0.006
+        ],
+        "move": [
+          0,
+          0,
+          -0.002
         ]
       }
     ],
