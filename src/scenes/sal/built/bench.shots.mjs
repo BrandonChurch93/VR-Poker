@@ -87,13 +87,15 @@ try {
     const t0 = Date.now();
     await page.setViewportSize({ width: 780, height: 780 });
     const places = JSON.parse(fs.readFileSync(path.join(ROOT, "src/scenes/sal/built/places.json"), "utf8"));
-    await shot("resthead", "rest.head", ({ top, mouth }) => {
+    // `--headDegrees 20`: a wider picture than the 11 degrees (the chin, the ears and the collar are in it).
+    const headDegrees = Number(args.headDegrees || 11);
+    await shot("resthead", "rest.head", ({ top, mouth, degrees }) => {
       const b = window.bench;
-      b.view("head", 11);
+      b.view("head", degrees);
       b.rest();
       const picture = b.picture();
       return { ok: true, picture, numbers: { ...b.numbers(), topPx: b.px(top[0], top[1], top[2]), mouthPx: b.px(mouth[0], mouth[1], mouth[2]) } };
-    }, { view: "head", degrees: 11, top: places.head.top, mouth: places.mouth });
+    }, { view: "head", degrees: headDegrees, top: places.head.top, mouth: places.mouth });
     job.seconds.resthead = (Date.now() - t0) / 1000;
   }
   if (only.includes("rest")) {

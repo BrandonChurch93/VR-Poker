@@ -65,14 +65,26 @@ for first in range(0, n, across * blocks_a_sheet):
 a = shots[0][0]["asked"]
 key = [
     "KEY of %s. Keep it apart from the pictures." % name,
-    "The body's row %s under the script's row %s, from the player's eye, aimed %s, %s degrees high, the face on its steps. No rings." % (a["row"], a["id"], a.get("aimed", "where his chest is at rest"), a["degrees"]),
+    ("The script's row %s said while an action of the game runs (each line's action is named below), from the player's eye, aimed %s, %s degrees high, the face on its steps. No rings." % (a["id"], a.get("aimed", "where his chest is at rest"), a["degrees"]))
+    if a.get("action")
+    else "The body's row %s under the script's row %s, from the player's eye, aimed %s, %s degrees high, the face on its steps. No rings." % (a["row"], a["id"], a.get("aimed", "where his chest is at rest"), a["degrees"]),
     "Each tile is %d pixels of a still of %d." % (cell, still),
 ]
 for line in range(lines):
     key.append("Line %s (tiles %s1, %s2, ...): %s" % (chr(65 + line), chr(65 + line), chr(65 + line), sets[line]["url"].split("bench.html?")[1]))
+    act = shots[line][0]["asked"].get("action")
+    if act:
+        rows = []
+        for p in shots[line]:
+            if p["numbers"]["performance"] not in rows:
+                rows.append(p["numbers"]["performance"])
+        if act["name"] == "idle":
+            key.append("   the line alone: no action runs, he holds the home pose. The body's row: %s." % ", ".join(rows))
+        else:
+            key.append("   the game's action \"%s\", variant %d, begun %d ticks before the line's first tick, drawn as the game draws it (the beat is taken away at the action's takes and let-goes). The body's rows in these ticks: %s; its steps at the first and the last tick: %d and %d." % (act["name"], act["variant"], -act["since"], ", ".join(rows), shots[line][0]["numbers"]["step"], shots[line][-1]["numbers"]["step"]))
 key += [
     "   (`across=none`: the face's own beat, held for the face's step, as it is drawn today. `across=steps`: the mean of this face step's beat and the one before's. `across=fall`: the face's own beat wherever it is above 0; where it falls to 0 and stays 0 for the config's `lineEaseSeconds` (0.2 s, three face steps), the fall is spread over those steps by the folder's ease curve, on the face's steps. `beat=off`: no beat is laid on.)",
-] + sheets + ["", "tick of the strip  tick of the line  second  puppet step  the face's beat  " + "  ".join("laid on line %s" % chr(65 + l) for l in range(lines))]
+] + sheets + ["", "tick of the strip  tick of the line  second  puppet step (of the line's clock)  the face's beat  " + "  ".join("laid on line %s" % chr(65 + l) for l in range(lines))]
 for i in range(n):
     p = shots[0][i]
     key.append("%17d  %16d  %6.3f  %11d  %15.4f  " % (i + 1, p["asked"]["tick"], p["numbers"]["second"], p["asked"]["step"], p["numbers"]["beat"]) + "  ".join("%14.4f" % shots[l][i]["numbers"]["beatLaid"] for l in range(lines)))
