@@ -13,12 +13,18 @@
 //   npx tsx src/capture/testing/drawwait.ts                 seeds 2, 3 and 1987, the key true
 //   npx tsx src/capture/testing/drawwait.ts 7 --key=false   the seeds named, the key as the config has it today
 //   npx tsx src/capture/testing/drawwait.ts --each          every draw on a line of its own
+//   npx tsx src/capture/testing/drawwait.ts --rows=1.6,2,2.4   A TRIAL: a made-up table of the draw's lengths by
+//                    count (1, 2, 3 cards), the same for every place and for "dealer draws", read through
+//                    `rowSeconds` (puppet/rowseconds.ts) in place of the scene's one length. The scene's table
+//                    is not touched. With it every draw's wait is printed too.
 //
 // About 20 s a night. It reads the game and changes nothing.
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
 import { marksOf } from "../../scenes/sal/puppet/api";
+import builtSeconds from "../../scenes/sal/built/seconds.json";
+import { useRowTable, type RowTable } from "../../scenes/sal/puppet/rowseconds";
 
 const MOST_TICKS = 400_000;
 /** The manager's limit, seconds from the press to the first card's move. */
@@ -104,5 +110,13 @@ if (ranByHand) {
   const args = process.argv.slice(2);
   const named = args.filter((a) => /^\d+$/.test(a)).map(Number);
   const keyTrue = !args.includes("--key=false");
+  const rows = args.find((x) => x.startsWith("--rows="));
+  if (rows) {
+    const by = rows.slice(7).split(",").map(Number);
+    if (by.length === 0 || by.some((v) => !(v > 0))) throw new Error("--rows wants seconds by count, as 1.6,2,2.4");
+    const table: RowTable = { drawn: (builtSeconds as RowTable).drawn, drawnByPlace: { sal: { "deal the draw": { Donnie: by, You: by, Vince: by }, "dealer draws": { Sal: by } } } };
+    useRowTable(table);
+    console.log(`A TRIAL, not the scene's table: "deal the draw" and "dealer draws" last ${by.join(", ")} s for 1, 2, 3 cards at every place.`);
+  }
   for (const seed of named.length ? named : [2, 3, 1987]) console.log(wordsOf(drawsOf(seed, keyTrue), args.includes("--each")));
 }
