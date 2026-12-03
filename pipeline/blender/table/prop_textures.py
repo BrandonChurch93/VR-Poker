@@ -7,6 +7,8 @@ translucent glass props), tangent-space normal, and roughness maps matching VR P
 
 from __future__ import annotations
 
+import math
+
 import numpy as np
 
 
@@ -493,24 +495,72 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_liquid_textures(size: int) -> dict[str, np.ndarray]:
-    """Rich translucent amber bourbon whiskey (zero emissive, alpha-blended, calibrated to V1 Lab)."""
+    """Rich translucent golden-amber bourbon whiskey (zero emissive, alpha-blended, calibrated to V1 Lab 23.5..31.6).
+
+    Side wall (v < 0.89) uses a bright warm amber albedo, true translucent alpha (~0.60..0.72 instead of
+    near-opaque 0.86), and an upward-refracted tangent-space normal so overhead table light illuminates
+    the liquid body warmly from the seat while staying <= 1 L* at lamp-out (zero emissive).
+    Top meniscus (v >= 0.89) uses a richer deeper amber and glossy low roughness so it matches V1's
+    warm amber without blowing out under direct overhead light.
+    """
     uu, vv = _grid(size)
     n = fbm(size, size, 8, 3, 2401) - 0.5
 
     rgba = np.zeros((size, size, 4), dtype=np.float32)
-    grad = np.clip(vv, 0.0, 1.0)
-    # Deep rich amber bourbon calibrated to V1 near glass (L 27.0 a 22.7 b 32.2) & far glass (25.7, 30.1, 34.7)
-    rgba[:, :, 0] = 0.24 + grad * 0.055 + n * 0.012
-    rgba[:, :, 1] = 0.112 + grad * 0.042 + n * 0.008
-    rgba[:, :, 2] = 0.015 + grad * 0.010 + n * 0.004
-    # Translucent amber (0.90 at base, 0.82 near meniscus) — dark as glass when lamp is out (zero emissive!)
-    rgba[:, :, 3] = np.clip(0.90 - grad * 0.08 + n * 0.02, 0.78, 0.94)
+    is_top = vv >= 0.89
+    grad = np.clip(vv / 0.89, 0.0, 1.0)
 
-    rough = np.clip(0.05 + np.abs(n) * 0.02, 0.04, 0.08).astype(np.float32)
+    # Side wall: rich warm golden-amber bourbon calibrated to V1 (L* 23.5..31.6) under carried table light,
+    # while staying <= 1.0 L* at lamp-out (zero emissive).
+    side_r = 0.50 - grad * 0.06 + n * 0.016
+    side_g = 0.22 - grad * 0.05 + n * 0.010
+    side_b = 0.020 - grad * 0.006 + n * 0.004
+    side_a = np.clip(0.66 - grad * 0.08 + n * 0.02, 0.54, 0.72)
+
+    # Top meniscus cap: deep bourbon amber matching V1 under direct overhead N.L ~ 0.95
+    top_r = 0.28 + n * 0.014
+    top_g = 0.115 + n * 0.009
+    top_b = 0.012 + n * 0.003
+    top_a = np.clip(0.74 + n * 0.02, 0.68, 0.78)
+
+    rgba[:, :, 0] = np.where(is_top, top_r, side_r)
+    rgba[:, :, 1] = np.where(is_top, top_g, side_g)
+    rgba[:, :, 2] = np.where(is_top, top_b, side_b)
+    rgba[:, :, 3] = np.where(is_top, top_a, side_a)
+
+    rough = np.where(
+        is_top,
+        np.clip(0.06 + np.abs(n) * 0.02, 0.04, 0.09),
+        np.clip(0.22 + np.abs(n) * 0.03, 0.18, 0.28),
+    ).astype(np.float32)
+
+    # Tangent-space normal: smooth subtle ripple on top cap; upward-tilted normal on side wall
+    # to capture internal overhead light refraction through the amber liquid volume (zero emissive).
+    base_norm = height_to_normal(n * 0.06, strength=0.30)
+    # Tilt side-wall normal upward along +v (OpenGL tangent +Y -> G channel)
+    ny_tilt = 0.65
+    nz_tilt = math.sqrt(max(0.01, 1.0 - ny_tilt * ny_tilt))
+    nx = (base_norm[:, :, 0] - 0.5) * 2.0
+    ny = (base_norm[:, :, 1] - 0.5) * 2.0
+    nz = (base_norm[:, :, 2] - 0.5) * 2.0
+    side_nx = nx * 0.4
+    side_ny = ny * 0.4 + ny_tilt
+    side_nz = nz * 0.4 + nz_tilt
+    inv_len = 1.0 / np.sqrt(side_nx ** 2 + side_ny ** 2 + side_nz ** 2)
+    side_norm = np.stack(
+        [
+            (side_nx * inv_len) * 0.5 + 0.5,
+            (side_ny * inv_len) * 0.5 + 0.5,
+            (side_nz * inv_len) * 0.5 + 0.5,
+        ],
+        axis=-1,
+    ).astype(np.float32)
+    norm = np.where(is_top[:, :, None], base_norm, side_norm)
+
     return {
         "albedo": np.clip(rgba, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(n * 0.06, strength=0.30),
+        "normal": np.clip(norm, 0.0, 1.0),
     }
 
 

@@ -209,7 +209,10 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
       mat.emissive.setHex(0x000000);
       mat.emissiveIntensity = 0;
     } else if (kindName === "card") {
+      if (mat.map) mat.map.anisotropy = 8;
       return forGlbCardAtlas(mat);
+    } else if (kindName === "stack" || kindName === "roll") {
+      if (mat.map) mat.map.anisotropy = 8;
     }
   }
   return mat;

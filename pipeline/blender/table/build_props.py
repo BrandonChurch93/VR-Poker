@@ -1534,7 +1534,7 @@ def main() -> None:
         m_stack = make_pbr_material("prop.stack.mat", ptex.generate_banded_stack_textures(hs), tmpdir, 0.0, 0.22, 0.7, albedo_png=_p(f"stack_{p_size}.png"))
         m_roll = make_pbr_material("prop.roll.mat", ptex.generate_roll_textures(ts), tmpdir, 0.0, 0.24, 0.7, albedo_png=_p(f"roll_{p_size}.png"))
         m_glass = make_pbr_material("prop.glass.mat", ptex.generate_whiskey_glass_textures(ts), tmpdir, 0.0, 0.95, 0.25, ior=1.52, coat=0.45, force_blend=True)
-        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.85, 0.20, ior=1.36, coat=0.25, force_blend=True)
+        m_liquid = make_pbr_material("prop.liquid.mat", ptex.generate_liquid_textures(ts), tmpdir, 0.0, 0.85, 0.85, ior=1.36, coat=0.25, force_blend=True)
         m_wbottle = make_pbr_material("prop.wbottle.mat", wb_tex, tmpdir, 0.0, 0.95, 0.35, ior=1.52, coat=0.40, albedo_png=_p(f"whiskey_bottle_{p_size}.png"), force_blend=True)
         m_bbottle = make_pbr_material("prop.bbottle.mat", bb_tex, tmpdir, 1.0, 0.75, 0.45, albedo_png=_p(f"beer_bottle_{p_size}.png"))
         m_bcase = make_pbr_material("prop.bcase.mat", bc_tex, tmpdir, 0.0, 0.25, 0.75, albedo_png=_p(f"beer_carrier_{p_size}.png"))

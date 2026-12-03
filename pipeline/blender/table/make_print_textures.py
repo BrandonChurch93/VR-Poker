@@ -35,65 +35,66 @@ def _font(path: str, size: int) -> ImageFont.FreeTypeFont:
         return ImageFont.load_default()
 
 
+def _bezier_pts(
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    p2: tuple[float, float],
+    p3: tuple[float, float],
+    steps: int = 20,
+) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for i in range(steps + 1):
+        t = i / steps
+        u = 1.0 - t
+        x = (u ** 3) * p0[0] + 3 * (u ** 2) * t * p1[0] + 3 * u * (t ** 2) * p2[0] + (t ** 3) * p3[0]
+        y = (u ** 3) * p0[1] + 3 * (u ** 2) * t * p1[1] + 3 * u * (t ** 2) * p2[1] + (t ** 3) * p3[1]
+        pts.append((x, y))
+    return pts
+
+
 def _draw_suit(draw: ImageDraw.ImageDraw, suit: str, cx: float, cy: float, r: float, fill: tuple[int, int, int]) -> None:
-    """Draw a crisp vector playing-card suit centered at (cx, cy) with half-size r."""
+    """Draw a print-grade smooth vector playing-card suit centered at (cx, cy) with half-size r."""
     if suit == "d":
-        pts = [
-            (cx, cy - r * 1.05),
-            (cx + r * 0.78, cy),
-            (cx, cy + r * 1.05),
-            (cx - r * 0.78, cy),
-        ]
+        # Classic subtly concave playing-card diamond (matching H3/H5)
+        pts = (
+            _bezier_pts((cx, cy - r * 1.06), (cx + r * 0.22, cy - r * 0.42), (cx + r * 0.45, cy - r * 0.22), (cx + r * 0.80, cy), 12)
+            + _bezier_pts((cx + r * 0.80, cy), (cx + r * 0.45, cy + r * 0.22), (cx + r * 0.22, cy + r * 0.42), (cx, cy + r * 1.06), 12)[1:]
+            + _bezier_pts((cx, cy + r * 1.06), (cx - r * 0.22, cy + r * 0.42), (cx - r * 0.45, cy + r * 0.22), (cx - r * 0.80, cy), 12)[1:]
+            + _bezier_pts((cx - r * 0.80, cy), (cx - r * 0.45, cy - r * 0.22), (cx - r * 0.22, cy - r * 0.42), (cx, cy - r * 1.06), 12)[1:]
+        )
         draw.polygon(pts, fill=fill)
         return
 
     if suit == "h":
-        lr = r * 0.48
-        draw.ellipse([cx - r * 0.88, cy - r * 0.82, cx - r * 0.88 + lr * 2, cy - r * 0.82 + lr * 2], fill=fill)
-        draw.ellipse([cx + r * 0.88 - lr * 2, cy - r * 0.82, cx + r * 0.88, cy - r * 0.82 + lr * 2], fill=fill)
-        pts = [
-            (cx - r * 0.86, cy - r * 0.16),
-            (cx + r * 0.86, cy - r * 0.16),
-            (cx, cy + r * 0.98),
-        ]
-        draw.polygon(pts, fill=fill)
-        draw.rectangle([cx - r * 0.35, cy - r * 0.45, cx + r * 0.35, cy + r * 0.1], fill=fill)
+        # Smooth classic Bicycle-style heart via symmetric cubic Beziers
+        right = (
+            _bezier_pts((cx, cy - r * 0.42), (cx + r * 0.16, cy - r * 0.98), (cx + r * 0.96, cy - r * 0.98), (cx + r * 0.94, cy - r * 0.24), 16)
+            + _bezier_pts((cx + r * 0.94, cy - r * 0.24), (cx + r * 0.92, cy + r * 0.28), (cx + r * 0.30, cy + r * 0.62), (cx, cy + r * 1.00), 16)[1:]
+        )
+        left = [(2 * cx - x, y) for (x, y) in reversed(right)]
+        draw.polygon(right + left[1:], fill=fill)
         return
 
     if suit == "s":
-        # Upper pointed leaf
-        pts = [
-            (cx, cy - r * 1.02),
-            (cx + r * 0.88, cy + r * 0.08),
-            (cx - r * 0.88, cy + r * 0.08),
-        ]
-        draw.polygon(pts, fill=fill)
-        lr = r * 0.44
-        draw.ellipse([cx - r * 0.86, cy - r * 0.16, cx - r * 0.86 + lr * 2, cy - r * 0.16 + lr * 2], fill=fill)
-        draw.ellipse([cx + r * 0.86 - lr * 2, cy - r * 0.16, cx + r * 0.86, cy - r * 0.16 + lr * 2], fill=fill)
-        # Tapered stem
-        stem = [
-            (cx - r * 0.12, cy + r * 0.25),
-            (cx + r * 0.12, cy + r * 0.25),
-            (cx + r * 0.38, cy + r * 0.96),
-            (cx - r * 0.38, cy + r * 0.96),
-        ]
-        draw.polygon(stem, fill=fill)
+        # Smooth classic playing-card spade (matching H3/H5) with flared concave foot
+        right = (
+            _bezier_pts((cx, cy - r * 1.04), (cx + r * 0.28, cy - r * 0.58), (cx + r * 0.96, cy - r * 0.16), (cx + r * 0.92, cy + r * 0.28), 18)
+            + _bezier_pts((cx + r * 0.92, cy + r * 0.28), (cx + r * 0.88, cy + r * 0.72), (cx + r * 0.32, cy + r * 0.74), (cx + r * 0.13, cy + r * 0.38), 16)[1:]
+            + _bezier_pts((cx + r * 0.13, cy + r * 0.38), (cx + r * 0.13, cy + r * 0.74), (cx + r * 0.26, cy + r * 0.92), (cx + r * 0.44, cy + r * 0.98), 12)[1:]
+        )
+        left = [(2 * cx - x, y) for (x, y) in reversed(right)]
+        draw.polygon(right + left, fill=fill)
         return
 
-    # Clubs
-    lr = r * 0.40
-    draw.ellipse([cx - lr, cy - r * 0.92, cx + lr, cy - r * 0.92 + lr * 2], fill=fill)
-    draw.ellipse([cx - r * 0.84, cy - r * 0.22, cx - r * 0.84 + lr * 2, cy - r * 0.22 + lr * 2], fill=fill)
-    draw.ellipse([cx + r * 0.84 - lr * 2, cy - r * 0.22, cx + r * 0.84, cy - r * 0.22 + lr * 2], fill=fill)
-    draw.ellipse([cx - r * 0.28, cy - r * 0.32, cx + r * 0.28, cy + r * 0.24], fill=fill)
-    stem = [
-        (cx - r * 0.12, cy + r * 0.18),
-        (cx + r * 0.12, cy + r * 0.18),
-        (cx + r * 0.36, cy + r * 0.96),
-        (cx - r * 0.36, cy + r * 0.96),
-    ]
-    draw.polygon(stem, fill=fill)
+    # Clubs: 3 crisp overlapping trefoil lobes + flared concave stem
+    lr = r * 0.41
+    draw.ellipse([cx - lr, cy - r * 0.94, cx + lr, cy - r * 0.94 + lr * 2], fill=fill)
+    draw.ellipse([cx - r * 0.86, cy - r * 0.24, cx - r * 0.86 + lr * 2, cy - r * 0.24 + lr * 2], fill=fill)
+    draw.ellipse([cx + r * 0.86 - lr * 2, cy - r * 0.24, cx + r * 0.86, cy - r * 0.24 + lr * 2], fill=fill)
+    draw.ellipse([cx - r * 0.26, cy - r * 0.34, cx + r * 0.26, cy + r * 0.22], fill=fill)
+    stem_r = _bezier_pts((cx + r * 0.11, cy + r * 0.16), (cx + r * 0.12, cy + r * 0.66), (cx + r * 0.25, cy + r * 0.90), (cx + r * 0.42, cy + r * 0.98), 12)
+    stem_l = [(2 * cx - x, y) for (x, y) in reversed(stem_r)]
+    draw.polygon(stem_r + stem_l, fill=fill)
 
 
 def _draw_court_figure(
@@ -106,108 +107,216 @@ def _draw_court_figure(
     suit: str,
     ink: tuple[int, int, int],
 ) -> None:
-    """Draw a crisp illustrated double-headed court figure inside a royal-blue line frame (matching H3/H5)."""
-    blue_frame = (29, 64, 138)
-    royal_red = (182, 36, 36)
-    royal_gold = (212, 162, 48)
-    royal_blue = (34, 78, 162)
-    skin = (232, 198, 168)
-    dark = (28, 26, 30)
+    """Draw a print-grade illustrated double-headed court figure inside a royal-blue line frame (matching H3/H5)."""
+    blue_frame = (26, 60, 136)
+    royal_red = (186, 30, 32)
+    royal_gold = (218, 168, 44)
+    royal_blue = (32, 74, 158)
+    skin = (238, 204, 174)
+    cheek = (224, 156, 138)
+    cream = (244, 240, 230)
+    dark = (24, 22, 26)
+    silver = (186, 192, 200)
 
-    fx0 = x0 + int(cw * 0.22)
-    fx1 = x0 + int(cw * 0.78)
-    fy0 = y0 + int(ch * 0.13)
-    fy1 = y0 + int(ch * 0.87)
+    fx0 = x0 + int(cw * 0.23)
+    fx1 = x0 + int(cw * 0.77)
+    fy0 = y0 + int(ch * 0.125)
+    fy1 = y0 + int(ch * 0.875)
     fw = fx1 - fx0
     fh = fy1 - fy0
     cx = (fx0 + fx1) * 0.5
     cy = (fy0 + fy1) * 0.5
+    lw_main = max(2, cw // 80)
+    lw_fine = max(1, cw // 130)
 
     # Warm cream inner background + crisp royal blue double border
-    draw.rectangle([fx0, fy0, fx1, fy1], fill=(238, 232, 218), outline=blue_frame, width=max(2, cw // 55))
-    pad = max(3, cw // 36)
-    draw.rectangle([fx0 + pad, fy0 + pad, fx1 - pad, fy1 - pad], outline=blue_frame, width=max(1, cw // 95))
+    draw.rectangle([fx0, fy0, fx1, fy1], fill=(242, 238, 228), outline=blue_frame, width=max(2, cw // 65))
+    pad = max(3, cw // 42)
+    draw.rectangle([fx0 + pad, fy0 + pad, fx1 - pad, fy1 - pad], outline=blue_frame, width=lw_fine)
+
+    pri = royal_red if suit in ("h", "d") else royal_blue
+    sec = royal_blue if suit in ("h", "d") else royal_red
 
     # Draw symmetric top and bottom halves of the court portrait
     for flip in (1, -1):
-        # Robe body (diagonal sash + blue/red quarters)
         robe_y_mid = cy
-        robe_y_sh = cy - flip * fh * 0.24
+        robe_y_sh = cy - flip * fh * 0.235
+
+        # Full royal tunic base
         draw.polygon(
             [
                 (fx0 + pad + 2, robe_y_mid),
                 (fx1 - pad - 2, robe_y_mid),
-                (cx + flip * fw * 0.34, robe_y_sh),
-                (cx - flip * fw * 0.34, robe_y_sh),
+                (cx + flip * fw * 0.36, robe_y_sh),
+                (cx - flip * fw * 0.36, robe_y_sh),
             ],
-            fill=royal_red if suit in ("h", "d") else royal_blue,
+            fill=pri,
             outline=dark,
         )
-        # Contrasting shoulder mantle & gold diagonal sash
+        # Secondary contrasting quarter mantle
+        draw.polygon(
+            [
+                (cx, robe_y_mid),
+                (cx + flip * fw * 0.38, robe_y_mid),
+                (cx + flip * fw * 0.32, robe_y_sh),
+                (cx + flip * fw * 0.04, robe_y_sh),
+            ],
+            fill=sec,
+            outline=dark,
+        )
+        # Ornate gold diagonal brocade sash with diamond motifs
         draw.polygon(
             [
                 (cx - flip * fw * 0.36, robe_y_mid),
-                (cx, robe_y_mid),
-                (cx + flip * fw * 0.22, robe_y_sh),
+                (cx - flip * fw * 0.02, robe_y_mid),
+                (cx + flip * fw * 0.20, robe_y_sh),
                 (cx - flip * fw * 0.14, robe_y_sh),
             ],
             fill=royal_gold,
             outline=dark,
         )
+        for frac in (0.28, 0.56, 0.80):
+            sx = cx - flip * fw * (0.19 - frac * 0.22)
+            sy = robe_y_mid - flip * fh * 0.235 * frac
+            dr = min(fw, fh) * 0.030
+            draw.polygon(
+                [(sx, sy - dr), (sx + dr, sy), (sx, sy + dr), (sx - dr, sy)],
+                fill=pri,
+                outline=dark,
+            )
+        # Ermine / white trim collar & vertical placket
         draw.polygon(
             [
-                (cx, robe_y_mid),
-                (cx + flip * fw * 0.36, robe_y_mid),
-                (cx + flip * fw * 0.30, robe_y_sh),
-                (cx + flip * fw * 0.04, robe_y_sh),
+                (cx - fw * 0.18, robe_y_sh),
+                (cx + fw * 0.18, robe_y_sh),
+                (cx, robe_y_sh + flip * fh * 0.075),
             ],
-            fill=royal_blue if suit in ("h", "d") else royal_red,
+            fill=cream,
             outline=dark,
         )
-        # White lace collar
-        draw.polygon(
-            [
-                (cx - fw * 0.16, robe_y_sh),
-                (cx + fw * 0.16, robe_y_sh),
-                (cx, robe_y_sh + flip * fh * 0.06),
-            ],
-            fill=(244, 240, 232),
-            outline=dark,
-        )
+        # Small ermine dots on collar
+        for ex in (-0.08, 0.0, 0.08):
+            ex_p = cx + fw * ex
+            ey_p = robe_y_sh + flip * fh * 0.028
+            draw.ellipse([ex_p - lw_fine, ey_p - lw_fine, ex_p + lw_fine, ey_p + lw_fine], fill=dark)
 
-        # Head oval
-        head_y = cy - flip * fh * 0.31
-        hrx = fw * 0.14
-        hry = fh * 0.072
-        draw.ellipse([cx - hrx, head_y - hry, cx + hrx, head_y + hry], fill=skin, outline=dark, width=max(1, cw // 90))
-
-        # Hair / beard detail
+        # Royal emblem (sword for K, rose/flower for Q, halberd for J) on right side of figure
+        wx = cx + flip * fw * 0.34
+        wy0 = cy - flip * fh * 0.04
+        wy1 = cy - flip * fh * 0.35
         if rank == "K":
-            draw.arc([cx - hrx, head_y - hry * 0.3, cx + hrx, head_y + hry * 1.1], 0 if flip == 1 else 180, 180 if flip == 1 else 360, fill=dark, width=max(2, cw // 55))
+            draw.line([(wx, wy0), (wx, wy1)], fill=silver, width=max(2, cw // 75))
+            draw.line([(wx, wy0), (wx, wy1)], fill=dark, width=1)
+            # Gold crossguard & pommel
+            gh_y = cy - flip * fh * 0.11
+            draw.line([(wx - fw * 0.08, gh_y), (wx + fw * 0.08, gh_y)], fill=royal_gold, width=max(2, cw // 70))
+            draw.ellipse([wx - fw * 0.03, wy0 - fw * 0.03, wx + fw * 0.03, wy0 + fw * 0.03], fill=royal_gold, outline=dark)
         elif rank == "Q":
-            for sx in (-1, 1):
-                draw.ellipse([cx + sx * hrx * 0.9 - hrx * 0.4, head_y - hry * 0.7, cx + sx * hrx * 0.9 + hrx * 0.4, head_y + hry * 0.9], fill=royal_gold, outline=dark)
+            draw.line([(wx, wy0), (wx, wy1 + flip * fh * 0.05)], fill=(44, 112, 54), width=max(2, cw // 95))
+            fr = fw * 0.065
+            fy_fl = wy1 + flip * fh * 0.05
+            draw.ellipse([wx - fr, fy_fl - fr, wx + fr, fy_fl + fr], fill=royal_red, outline=dark)
+            draw.ellipse([wx - fr * 0.4, fy_fl - fr * 0.4, wx + fr * 0.4, fy_fl + fr * 0.4], fill=royal_gold)
+        else:
+            draw.line([(wx, wy0), (wx, wy1)], fill=royal_gold, width=max(2, cw // 95))
+            draw.polygon(
+                [
+                    (wx, wy1),
+                    (wx + flip * fw * 0.08, wy1 + flip * fh * 0.05),
+                    (wx, wy1 + flip * fh * 0.09),
+                ],
+                fill=silver,
+                outline=dark,
+            )
 
-        # Gold 3-point crown
-        crown_base_y = head_y - flip * hry * 0.85
-        crown_tip_y = head_y - flip * hry * 2.05
-        crown_pts = [
-            (cx - hrx * 1.15, crown_base_y),
-            (cx - hrx * 1.05, crown_tip_y),
-            (cx - hrx * 0.45, crown_base_y - flip * hry * 0.45),
-            (cx, crown_tip_y - flip * hry * 0.25),
-            (cx + hrx * 0.45, crown_base_y - flip * hry * 0.45),
-            (cx + hrx * 1.05, crown_tip_y),
-            (cx + hrx * 1.15, crown_base_y),
-        ]
-        draw.polygon(crown_pts, fill=royal_gold, outline=dark)
+        # Head & hair curls
+        head_y = cy - flip * fh * 0.312
+        hrx = fw * 0.145
+        hry = fh * 0.074
+        hair_col = royal_gold if rank == "Q" else (112, 74, 38)
+        for sx in (-1, 1):
+            draw.ellipse(
+                [cx + sx * hrx * 0.88 - hrx * 0.42, head_y - hry * 0.65, cx + sx * hrx * 0.88 + hrx * 0.42, head_y + hry * 0.85],
+                fill=hair_col,
+                outline=dark,
+                width=lw_fine,
+            )
+        draw.ellipse([cx - hrx, head_y - hry, cx + hrx, head_y + hry], fill=skin, outline=dark, width=lw_main)
 
-        # Small suit pip inside upper corner of frame
+        # Crisp facial features: eyes, brows, nose, cheeks, mouth/beard
+        eye_y = head_y - flip * hry * 0.14
+        eye_r = max(1.5, hrx * 0.13)
+        for sx in (-1, 1):
+            ex_c = cx + sx * hrx * 0.36
+            # Eyebrow
+            draw.line(
+                [(ex_c - hrx * 0.18, eye_y - flip * hry * 0.22), (ex_c + hrx * 0.18, eye_y - flip * hry * 0.26)],
+                fill=dark,
+                width=lw_fine,
+            )
+            # Eye
+            draw.ellipse([ex_c - eye_r, eye_y - eye_r, ex_c + eye_r, eye_y + eye_r], fill=dark)
+            # Subtle rosy cheek
+            ch_y = head_y + flip * hry * 0.18
+            ch_r = hrx * 0.16
+            draw.ellipse([ex_c + sx * hrx * 0.10 - ch_r, ch_y - ch_r, ex_c + sx * hrx * 0.10 + ch_r, ch_y + ch_r], fill=cheek)
+        # Nose line
+        draw.line([(cx, eye_y + flip * hry * 0.04), (cx, head_y + flip * hry * 0.26)], fill=dark, width=lw_fine)
+
+        if rank == "K":
+            # Full curly royal beard & mustache
+            draw.arc(
+                [cx - hrx * 0.95, head_y - hry * 0.15, cx + hrx * 0.95, head_y + hry * 1.05],
+                15 if flip == 1 else 195,
+                165 if flip == 1 else 345,
+                fill=hair_col,
+                width=max(2, cw // 48),
+            )
+            my = head_y + flip * hry * 0.42
+            draw.line([(cx - hrx * 0.38, my + flip * hry * 0.06), (cx, my - flip * hry * 0.05), (cx + hrx * 0.38, my + flip * hry * 0.06)], fill=dark, width=lw_main)
+        else:
+            # Mouth
+            my = head_y + flip * hry * 0.46
+            draw.line([(cx - hrx * 0.22, my), (cx + hrx * 0.22, my)], fill=royal_red if rank == "Q" else dark, width=lw_fine)
+
+        # Ornate jeweled 3-point crown (K/Q) or feathered beret cap (J)
+        crown_base_y = head_y - flip * hry * 0.82
+        crown_tip_y = head_y - flip * hry * 2.02
+        if rank == "J":
+            draw.polygon(
+                [
+                    (cx - hrx * 1.25, crown_base_y),
+                    (cx - hrx * 0.90, crown_tip_y + flip * hry * 0.35),
+                    (cx + hrx * 1.05, crown_tip_y + flip * hry * 0.25),
+                    (cx + hrx * 1.20, crown_base_y),
+                ],
+                fill=pri,
+                outline=dark,
+            )
+            draw.line([(cx - hrx * 1.15, crown_base_y), (cx + hrx * 1.15, crown_base_y)], fill=royal_gold, width=max(2, cw // 65))
+        else:
+            crown_pts = [
+                (cx - hrx * 1.15, crown_base_y),
+                (cx - hrx * 1.08, crown_tip_y),
+                (cx - hrx * 0.45, crown_base_y - flip * hry * 0.50),
+                (cx, crown_tip_y - flip * hry * 0.28),
+                (cx + hrx * 0.45, crown_base_y - flip * hry * 0.50),
+                (cx + hrx * 1.08, crown_tip_y),
+                (cx + hrx * 1.15, crown_base_y),
+            ]
+            draw.polygon(crown_pts, fill=royal_gold, outline=dark)
+            # Crown jewels
+            jr = max(1.5, hrx * 0.14)
+            jy = crown_base_y - flip * hry * 0.28
+            for jx, jcol in [(-0.55, royal_blue), (0.0, royal_red), (0.55, royal_blue)]:
+                draw.ellipse([cx + hrx * jx - jr, jy - jr, cx + hrx * jx + jr, jy + jr], fill=jcol, outline=dark)
+
+        # Crisp suit pip inside upper-left corner of frame
         _draw_suit(draw, suit, cx - flip * fw * 0.30, cy - flip * fh * 0.34, min(fw, fh) * 0.095, ink)
 
     # Center dividing gold band
-    draw.line([(fx0 + pad, cy), (fx1 - pad, cy)], fill=royal_gold, width=max(2, cw // 55))
-    draw.line([(fx0 + pad, cy), (fx1 - pad, cy)], fill=blue_frame, width=1)
+    draw.line([(fx0 + pad, cy), (fx1 - pad, cy)], fill=royal_gold, width=max(3, cw // 55))
+    draw.line([(fx0 + pad, cy), (fx1 - pad, cy)], fill=blue_frame, width=lw_fine)
 
 
 _PIPS: dict[str, tuple[tuple[float, float, bool], ...]] = {
@@ -224,70 +333,56 @@ _PIPS: dict[str, tuple[tuple[float, float, bool], ...]] = {
 
 
 def make_cards_atlas(out_dir: Path, base_size: int) -> None:
-    """Generate crisp 13x4 card face atlas + plum diagonal lattice back (no medallion/corner rings)."""
-    w = base_size * 2  # 2048 for film (base_size=1024), 1024 for rough (base_size=512)
-    h = int(base_size * 1.25)  # 1280 for film, 640 for rough
+    """Generate print-grade 13x4 card face atlas + plum diagonal lattice back (no medallion/corner rings)."""
+    # Film tier (base_size >= 1024): 4096x2560 (315x422 px per card) for razor-sharp close-up indices & court art.
+    # Rough tier (base_size == 512): 1024x640 to keep rough GLB lightweight.
+    scale_mul = 4 if base_size >= 1024 else 2
+    w = base_size * scale_mul
+    h = int(base_size * 1.25 * (scale_mul // 2))
     ss = 2
     W, H = w * ss, h * ss
 
-    # Aged off-white card stock base
-    img = Image.new("RGB", (W, H), (235, 230, 218))
+    # Aged off-white card stock base (matches H3/H5 warm white card stock)
+    stock = (238, 234, 224)
+    img = Image.new("RGB", (W, H), stock)
     draw = ImageDraw.Draw(img)
 
-    # Note: In glTF V-up coordinates (row 0 = bottom), faces live in v in [0.00, 0.66].
-    # In PIL top-down coordinates, that corresponds to y in [H - face_h_total, H].
-    # Even simpler: draw in top-down V-up layout (row 0 at top) and flip vertically at the end?
-    # Wait: if we draw a card right-side up in PIL and then flip vertically, every letter would be upside-down!
-    # Instead, keep PIL top-down and place glTF v in [0.00, 0.66] at PIL y in [H - face_h_total, H]:
-    # Wait: in build_props.py, build_card maps face quad:
-    #   bottom of card (z = +hd) -> v = 0.0
-    #   top of card    (z = -hd) -> v = 0.66 / 4 = 0.165
-    # And in glTF image coordinates, v = 0 is BOTTOM of image (PIL y = H - 1), v = 1 is TOP of image (PIL y = 0).
-    # So within cell row r_idx (0..3):
-    #   glTF v_bottom = r_idx * (0.66/4), glTF v_top = (r_idx + 1) * (0.66/4)
-    #   In PIL top-down y:
-    #     y_top    = H - int(round((r_idx + 1) * cell_h))
-    #     y_bottom = H - int(round(r_idx * cell_h))
-    # That means drawing right-side-up in PIL inside [x_base, y_top, x_base+cell_w, y_bottom]
-    # maps directly to right-side-up on the 3D card!
     face_h_total = int(round(H * 0.66))
     cell_h = face_h_total // 4
-    cell_w = W // 13
 
     ranks = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A")
     suits = ("c", "d", "h", "s")
-    black_ink = (22, 20, 24)
-    red_ink = (182, 28, 28)
+    black_ink = (20, 18, 22)
+    red_ink = (188, 24, 26)
 
-    rank_font = _font(SERIF_BOLD, int(cell_h * 0.135))
-    rank_font_10 = _font(SERIF_COND_BOLD, int(cell_h * 0.125))
+    rank_font = _font(SERIF_BOLD, int(cell_h * 0.132))
+    rank_font_10 = _font(SERIF_COND_BOLD, int(cell_h * 0.122))
 
     for r_idx, suit in enumerate(suits):
         ink = red_ink if suit in ("d", "h") else black_ink
         y_bottom = H - r_idx * cell_h
         y_top = y_bottom - cell_h
         for c_idx, rank in enumerate(ranks):
-            x0 = c_idx * cell_w
-            # Draw each card cell into its own sub-image so we can paste rotated bottom-right corner cleanly
-            cell_img = Image.new("RGB", (cell_w, cell_h), (236, 231, 219))
+            x0 = int(round(c_idx * W / 13.0))
+            x1 = int(round((c_idx + 1) * W / 13.0))
+            cell_w = x1 - x0
+            # Draw each card cell into its own sub-image with clean stock edge (no dark border bleed)
+            cell_img = Image.new("RGB", (cell_w, cell_h), stock)
             cd = ImageDraw.Draw(cell_img)
 
-            # Subtle inner card bevel border
-            cd.rectangle([2, 2, cell_w - 3, cell_h - 3], outline=(218, 211, 198), width=2)
-
-            # Corner rank + small suit pip (top-left)
+            # Corner rank + small suit pip (top-left, generous margin matching H3/H5)
             fnt = rank_font_10 if rank == "10" else rank_font
             bbox = cd.textbbox((0, 0), rank, font=fnt)
             tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-            rx = int(cell_w * 0.115) - tw // 2
-            ry = int(cell_h * 0.045)
+            cx_idx = int(cell_w * 0.128)
+            rx = cx_idx - tw // 2
+            ry = int(cell_h * 0.052)
             cd.text((rx - bbox[0], ry - bbox[1]), rank, fill=ink, font=fnt)
-            pip_cx = int(cell_w * 0.115)
-            pip_cy = int(cell_h * 0.215)
-            _draw_suit(cd, suit, pip_cx, pip_cy, cell_w * 0.068, ink)
+            pip_cy = int(cell_h * 0.218)
+            _draw_suit(cd, suit, cx_idx, pip_cy, cell_w * 0.066, ink)
 
             # Bottom-right corner: stamp 180-deg rotated copy of top-left corner
-            corner_w = int(cell_w * 0.24)
+            corner_w = int(cell_w * 0.25)
             corner_h = int(cell_h * 0.30)
             tl_crop = cell_img.crop((0, 0, corner_w, corner_h)).rotate(180)
             cell_img.paste(tl_crop, (cell_w - corner_w, cell_h - corner_h))
@@ -295,22 +390,20 @@ def make_cards_atlas(out_dir: Path, base_size: int) -> None:
             # Center artwork
             if rank == "A":
                 if suit == "s":
-                    # Large ornate Ace of Spades (matching H5)
-                    _draw_suit(cd, "s", cell_w * 0.5, cell_h * 0.50, cell_w * 0.27, ink)
-                    # Subtle inner white filigree diamond inside Ace of Spades
-                    _draw_suit(cd, "d", cell_w * 0.5, cell_h * 0.48, cell_w * 0.055, (236, 231, 219))
+                    # Large classic Ace of Spades (matching H5)
+                    _draw_suit(cd, "s", cell_w * 0.5, cell_h * 0.50, cell_w * 0.26, ink)
                 else:
-                    _draw_suit(cd, suit, cell_w * 0.5, cell_h * 0.50, cell_w * 0.24, ink)
+                    _draw_suit(cd, suit, cell_w * 0.5, cell_h * 0.50, cell_w * 0.23, ink)
             elif rank in ("J", "Q", "K"):
                 _draw_court_figure(cd, 0, 0, cell_w, cell_h, rank, suit, ink)
             else:
                 # Number card pips
                 for px_f, py_f, rot in _PIPS[rank]:
-                    pr = cell_w * 0.092
+                    pr = cell_w * 0.090
                     if not rot:
                         _draw_suit(cd, suit, cell_w * px_f, cell_h * py_f, pr, ink)
                     else:
-                        sz_p = int(pr * 2.6)
+                        sz_p = int(pr * 2.8)
                         p_img = Image.new("RGBA", (sz_p, sz_p), (0, 0, 0, 0))
                         _draw_suit(ImageDraw.Draw(p_img), suit, sz_p * 0.5, sz_p * 0.5, pr, ink)
                         p_rot = p_img.rotate(180)
@@ -369,12 +462,12 @@ def make_cards_atlas(out_dir: Path, base_size: int) -> None:
 
 
 def _render_engraved_bill(bw: int, bh: int) -> Image.Image:
-    """Render a crisp engraved 1980s grey-cream $20 bill (S10: NEVER 100!)."""
-    # Calibrated to V1 bills L 82.8 a 7.4 b 21.6 -> warm grey-cream paper
-    paper = (248, 241, 220)
-    ink = (54, 62, 48)
-    ink_light = (92, 100, 82)
-    ink_mid = (72, 82, 64)
+    """Render a crisp engraved 1980s grey-cream $20 bill (S10: NEVER 100!, calibrated to V1 L* 82.8)."""
+    # Calibrated to V1 bills L* 82.8 under carried table light (down from 248/241/220 which read 91.1-92.2)
+    paper = (194, 189, 168)
+    ink = (48, 56, 42)
+    ink_light = (84, 92, 74)
+    ink_mid = (66, 74, 58)
 
     img = Image.new("RGB", (bw, bh), paper)
     d = ImageDraw.Draw(img)
@@ -398,12 +491,12 @@ def _render_engraved_bill(bw: int, bh: int) -> Image.Image:
 
     # Subtle engraved horizontal background lines inside bill
     for y in range(m3 + 6, bh - m3 - 6, max(4, bh // 55)):
-        d.line([(m3 + 4, y), (bw - m3 - 4, y)], fill=(196, 190, 168), width=1)
+        d.line([(m3 + 4, y), (bw - m3 - 4, y)], fill=(166, 162, 142), width=1)
 
     # Central oval portrait medallion
     cx, cy = bw * 0.5, bh * 0.50
     rx, ry = bw * 0.145, bh * 0.32
-    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(204, 198, 174), outline=ink, width=max(3, bh // 85))
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(174, 170, 148), outline=ink, width=max(3, bh // 85))
     d.ellipse([cx - rx * 0.88, cy - ry * 0.88, cx + rx * 0.88, cy + ry * 0.88], outline=ink_mid, width=max(2, bh // 140))
 
     # Engraved silhouette bust inside oval
@@ -462,7 +555,7 @@ def make_money_textures(out_dir: Path, size: int) -> None:
     #   glTF v_blender in [0.00, 0.65] -> top/bottom bill face (u in [0..1])
     #   glTF v_blender in [0.65, 1.00] -> finely layered stacked bill edges
     #   glTF u in [0.41, 0.59] -> crisp tan kraft paper currency band across BOTH face & edges!
-    stack_img = Image.new("RGB", (S, S), (212, 204, 180))
+    stack_img = Image.new("RGB", (S, S), (182, 176, 156))
     bill_h = int(round(S * 0.65))
     bill = _render_engraved_bill(S, bill_h)
     stack_img.paste(bill, (0, S - bill_h))
@@ -475,9 +568,9 @@ def make_money_textures(out_dir: Path, size: int) -> None:
     for i in range(n_sheets):
         y0 = int(i * edge_h / n_sheets)
         y1 = int((i + 1) * edge_h / n_sheets)
-        shade = int(188 + rng.integers(-14, 12))
-        ed.rectangle([0, y0, S, y1], fill=(shade, shade - 6, shade - 20))
-        ed.line([(0, y0), (S, y0)], fill=(124, 118, 100), width=max(1, ss))
+        shade = int(164 + rng.integers(-12, 10))
+        ed.rectangle([0, y0, S, y1], fill=(shade, shade - 5, shade - 18))
+        ed.line([(0, y0), (S, y0)], fill=(108, 102, 86), width=max(1, ss))
 
     # Crisp tan kraft paper currency band (u in [0.41, 0.59])
     bx0, bx1 = int(S * 0.41), int(S * 0.59)
@@ -495,7 +588,7 @@ def make_money_textures(out_dir: Path, size: int) -> None:
     #   glTF v_blender in [0.00, 0.62] -> rolled cylindrical outer bill wrap
     #   glTF v_blender in [0.275, 0.345] -> double-loop tan rubber band matching 3D raised band ridge!
     #   glTF v_blender in [0.64, 1.00] -> concentric spiral end-cap centered at (u=0.5, v=0.81)!
-    roll_img = Image.new("RGB", (S, S), (208, 200, 178))
+    roll_img = Image.new("RGB", (S, S), (180, 174, 154))
     wrap_h = int(round(S * 0.62))
     bill_wrap = _render_engraved_bill(S, wrap_h)
     roll_img.paste(bill_wrap, (0, S - wrap_h))
@@ -519,7 +612,7 @@ def make_money_textures(out_dir: Path, size: int) -> None:
     ec_ry = S * 0.165
     for k in range(14, 0, -1):
         f = k / 14.0
-        shade = 206 if k % 2 == 0 else 178
+        shade = 178 if k % 2 == 0 else 154
         rd.ellipse(
             [ec_cx - ec_rx * f, ec_cy - ec_ry * f, ec_cx + ec_rx * f, ec_cy + ec_ry * f],
             fill=(shade, shade - 5, shade - 18),

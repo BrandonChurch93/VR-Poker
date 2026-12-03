@@ -104,14 +104,14 @@ const PATCHES: PatchSpec[] = [
     glb: "public/models/table/table_props.film.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [248, 241, 220],
+    authoredRgb: [194, 189, 168],
   },
   {
     name: "table_props.rough roll paper",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [248, 241, 220],
+    authoredRgb: [194, 189, 168],
   },
 ];
 
