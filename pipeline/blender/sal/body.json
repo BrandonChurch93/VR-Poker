@@ -32,9 +32,18 @@
   "hipAboveSeatM": 0.023,
   "hipAboveSeatFrom": "the lead's ruling B72 (Dec 2, 2026, 5:59 AM MT): seated eyes 1.286 m; in the view room.v1 his eye line stands 0.006 of the frame from V1's at 0.023 and 0.043 away at 0.10. The six numbers are in out/work/sal/eyes_v1.json and RESULTS.md. Those numbers were with the head file of 5:00 AM MT; with the head built from the head builder's script as merged in 64eda6e the eyes sit 0.008 m higher over the neck, so 0.023 gives seated eyes 1.294 m (MEASURED 6:16 and 6:21 AM MT). The ruled 0.023 is kept; 0.015 would give 1.286 m again.",
   "eyeForwardOfHipsM": 0.125,
+  "laughBeat": {
+    "shoulderTurnDegAtBeat1": 9,
+    "shoulderRiseAtBeat1M": 0.0271,
+    "bones": { "shoulder_L": 1.0, "shoulder_R": 1.0 },
+    "turn": "each bone about its own X axis by shoulderTurnDegAtBeat1 x beat, on top of what the action holds (the same turn as the pose key `shrug` of actions.json)",
+    "note": "A STARTING NUMBER (the lead's ruling of Dec 2, 2026, 3:04 PM MT, by kit/14-FACES.md line 64: 'Each pulse is a small jaw, cheek and shoulder beat.'). The laugh actions hold the posture; the scene adds this beat from face.breath.beat (0 to 1). 9 degrees is what laugh 1 held as its own pulse until this day (shrug 12 against 3); the bone is 0.1732 m long, so its far end, the shoulder joint, rises 27.1 mm at beat 1. MEASURED on a trial with 9 degrees more on every pose of laugh 1: through points 0 (before 0), layer points 0, cloth points in the head 0, hand points in the trunk 0. Not measured on other rows. Nothing in the build reads this key."
+  },
   "headMount": {
     "node": "sal_head_mount",
     "bone": "head",
+    "scale": 1.18,
+    "scaleNote": "the lead's rulings B258 and B262 (Dec 2, 2026): the whole head is drawn larger by this ONE number. It is written as the scale of the node sal_head_mount in both built files; the head's own files keep their bytes; every pose is solved against the head at this size. THE EYES ARE HELD (seated 1.3020 m in the build's rest pose, B72), so the crown goes up and he stands taller than the config's share by the head's top times (1 - 1/scale). Why 1.18: by one rule on P1's copy and the built man the head with its ears over the shoulder corners is 0.479 in P1 and 0.393 built (HANDOVER.md A.6.1).",
     "note": "the head's file hangs here: the node sits midway between the eyes with the head's own axes"
   },
   "trunk": {
@@ -93,7 +102,11 @@
       "fromZ": 1.185,
       "toZ": 1.235,
       "liftM": 0.006,
-      "frontX": 0.09
+      "topLiftM": 0.006,
+      "topLiftNote": "the jacket's collar stands this much further off the neck at its rim (none at its foot, growing with the square of the height): with the head at 1.18 the nape came to 1.5 mm of a collar with one lift all the way up, 9 points of its inner skin 0.5 mm in the head (MEASURED Dec 2, 2026)",
+      "frontX": 0.09,
+      "leanToShirt": {"aboveZ": 1.220, "gapM": 0.002, "fromDeg": 45, "fullDeg": 75},
+      "leanToShirtNote": "the eighth builder (Dec 2, 2026): at his sides the jacket's collar leans in to the shirt's band above aboveZ (the jacket shell's top is 1.218), to gapM off the band at its rim, growing from fromDeg to fullDeg from his front. Before, its rim followed the trunk 113 to 120 mm from the neck's axis and the band stood at 82 to 89 mm: a level cream floor 25 to 33 mm wide lay between them, seen from the eye over the shoulder (MEASURED: rays on the facing from the eye 1129, from the front 950; after this and the leaf below 292 and 166). Without the key the collar is built where it was (the film file byte for byte the same, MEASURED)."
     },
     "flap": {
       "x": [0.145, 0.245],
@@ -130,12 +143,33 @@
   "shirt": {
     "fromZ": 0.97,
     "sideAngleDeg": 62,
-    "collarBelowEyesM": 0.146,
+    "collarBelowEyesM": 0.158,
     "collarBaseZ": 1.192,
     "collarClearM": 0.012,
+    "collarClearFrontM": 0.014,
+    "collarClearFrontNote": "before the throat the band clears the head's neck opening by this number x headMount.scale (the fold under the jaw grows with the head); at the sides and behind by collarClearM as it stands",
+    "collarFit": {
+   "clearM": 0.003,
+   "spreadDeg": 2.5,
+   "aboveRimM": 0.004,
+   "leanBelowM": 0.002,
+   "fromDeg": 25,
+   "fullDeg": 45,
+   "overJacketM": 0.006,
+   "riseFromDeg": 35,
+   "riseFullDeg": 75,
+   "underSkinM": 0.004,
+   "flareM": 0.012,
+   "rimSmoothDeg": 7.5
+  },
+  "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
+  "facing": {"belowRimM": 0.004, "jacketBelowRimM": 0.01, "underTheJacketM": 0.0005},
+    "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "leaf": {
       "innerTopX": 0.022,
-      "outerDeg": 56,
+      "outerDeg": 72,
+      "closeFromDeg": 56,
+      "outerNote": "the eighth builder (Dec 2, 2026): outerDeg was 56. The leaf's fold now runs to 72 degrees from his front, and from closeFromDeg its top edge comes in to the band and 1 mm under the band's rim, so the rim's gap to the skin is not wider at any 10 degrees than it was (MEASURED; with outerDeg 72 alone it was wider at two places, 3.8 to 11.1 mm and 3.1 to 10.4 mm, because the leaf's top stood 4.5 mm outside the band there).",
       "pointX": 0.098,
       "pointZ": 1.122,
       "innerX": 0.034,
@@ -145,6 +179,8 @@
     "cuffShowsM": 0.014
   },
   "tie": {
+    "knotFromZ": 1.155,
+    "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written",
     "stations": [[1.216, 0.022, 0.009], [1.192, 0.023, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.0035], [1.1, 0.028, 0.003], [1.0, 0.036, 0.003]]
   },
   "trousers": {
@@ -213,7 +249,7 @@
     "thumb": {
       "at": [0.0385, 0.055, 0.0088],
       "dir": [0.6, 0.75, 0.15],
-      "lengths": [0.0462, 0.0374, 0.0319],
+      "lengths": [0.0393, 0.0318, 0.0271],
       "r": 0.0209
     },
     "thumbSide": [-0.6, -0.8, 0.0],
@@ -238,11 +274,11 @@
     "leg": ["thigh", "shin", "foot"]
   },
   "names": {
-    "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview (the look's own materials are put on by slot name in the browser)]",
+    "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview as screen values (the look's own materials are put on by slot name in the browser); the skin has ONE number, the head's and the hands' alike, so its entry names the key of config/look.json where it is read (the lead, Dec 2, 2026, 12:57 PM MT)]",
     "sal_body": [
       "sal_clay_skin",
       "clay skin: his hands, wrists and the neck inside the collar",
-      [0.8, 0.52, 0.42]
+      "config/look.json materials.clay.colourA"
     ],
     "sal_shirt": [
       "sal_cloth_shirt",
