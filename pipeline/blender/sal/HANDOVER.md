@@ -1,17 +1,127 @@
 # Sal's body: hand-over
 
-SECTION S8 (sal_body_eight, Dec 2, 2026, 7:59 PM MT) IS THE NEWEST AND STANDS FIRST; then S7 (sal_body_seven, 5:44 PM
-MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
+SECTION S9 (sal_body_nine, Dec 2, 2026, 10:19 PM MT) IS THE NEWEST AND STANDS FIRST; then S8 (sal_body_eight, 7:59 PM
+MT); then S7 (sal_body_seven, 5:44 PM MT); then S6 (sal_body_six, 3:45 PM MT); then section A.
 
-Brought up to date by sal_body_five (the fifth builder of Sal's body), Dec 2, 2026, 1:49 PM MT, on the file
-sal_body_four wrote at 12:07 PM MT (and sal_body_three before it, 9:37 AM MT). Labels: MEASURED (I ran it and read the
-number), STATED (a file or a person says so), UNKNOWN, SEEN (on a picture, with no judgement). Nothing here says a
-body or a pose is good or finished. The numbers are in `RESULTS.md` (written by `results.py` from the records of the
-last build); this file says what is next. SECTION A IS TODAY'S AND COMES FIRST. Section 0 is the fourth builder's and
-sections 1 to 8 the third builder's, kept where they still hold; where section A says a thing changed, section A
-holds. In sections 0 to 8 "today" is their writer's hour, and every count of "126" or "129" performances is 133 now.
+## S9. Today, by sal_body_nine (the ninth builder), Dec 2, 2026, 9:13 PM to 10:22 PM MT. THE NEWEST SECTION: read it first
 
-## S8. Today, by sal_body_eight (the eighth builder), Dec 2, 2026, 6:24 PM MT on. THE NEWEST SECTION: read it first
+Labels: MEASURED (I ran it and read the number), STATED (a file or a person says so), UNKNOWN, SEEN (looked at, not
+judged), READ (a file says it; not run). Nothing here says a body, a pose or a picture is good or finished.
+
+Commits of mine on `agent/blender-sal`, oldest first:
+- `036ce1d1`: Job 1 — added the 7 remaining draw pieces for M83 way (ii) (`one-card-to-vince`, `one-card-to-sal`,
+  `put-the-deck-down`, `sweep-donnie`, `sweep-you`, `sweep-vince`, `sweep-sal`) to `actions.json` + updated
+  `tests/blender.sal.test.ts` + rebuilt `RESULTS.md`.
+- `12aca4f0`: merge `origin/main` (`ee38c950`) into `agent/blender-sal`.
+- `c33875c1`: Job 3 — 4 fixes in `actions.json` (A2 `use.clippers.newhair`, A7 `shuffle.1` right wrist steps 15–46,
+  A9 `push-a-bet.1` `bet_release`, A.5 `call-the-ante.1` pat height) + rebuilt `RESULTS.md`.
+- Final commit: this `S9` section in `HANDOVER.md` + merge of `origin/main` (Join 33 / Status 51).
+`pipeline/blender/sal/body.json` was NOT changed (collar awaiting manager ruling); `pipeline/blender/sal/sal.json` was
+never touched; `git status --short references/approved` is empty before every commit.
+
+### S9.A JOB 1: THE DRAW, way (ii) one sweep (M83; `036ce1d1`, unchanged at `c33875c1`)
+
+Built to `engine_owner_ten`'s ruling (8:28 PM MT): old cards swept in ONE SWEEP after `put-the-deck-down`, from
+`table` to `table` (way (ii)). Way (i) (`deck_hold` to `deck_hold`) was NOT built.
+
+All 10 `sal.trial.draw.*` rows (MEASURED on `out/work/sal/record.seated.film.json`, 15 Hz):
+
+| Row | Steps | Seconds | `cardLeaves` | `chain` start -> end | `leadSteps` |
+| --- | --- | --- | --- | --- | --- |
+| `sal.trial.draw.take-the-deck-up.1` | 12 | 0.800 | none | `table` -> `deck_hold` | 2 |
+| `sal.trial.draw.one-card-to-you.1` | 7 | 0.467 | step 1 (`You`, `deal_to_player`) | `deck_hold` -> `deck_hold` | 0 |
+| `sal.trial.draw.one-card-to-donnie.1` | 7 | 0.467 | step 1 (`Donnie`, `deal_to_left`) | `deck_hold` -> `deck_hold` | 0 |
+| `sal.trial.draw.one-card-to-vince.1` | 7 | 0.467 | step 1 (`Vince`, `deal_to_right`) | `deck_hold` -> `deck_hold` | 0 |
+| `sal.trial.draw.one-card-to-sal.1` | 7 | 0.467 | step 1 (`Sal`, `deal_to_self`) | `deck_hold` -> `deck_hold` | 0 |
+| `sal.trial.draw.put-the-deck-down.1` | 12 | 0.800 | none (also for Sal 0-draw) | `deck_hold` -> `table` | 0 |
+| `sal.trial.draw.sweep-donnie.1` | 15 | 1.000 | none | `table` -> `table` | 0 |
+| `sal.trial.draw.sweep-you.1` | 15 | 1.000 | none | `table` -> `table` | 0 |
+| `sal.trial.draw.sweep-vince.1` | 15 | 1.000 | none | `table` -> `table` | 0 |
+| `sal.trial.draw.sweep-sal.1` | 15 | 1.000 | none | `table` -> `table` | 0 |
+
+- Arithmetic chain seconds (MEASURED piece lengths): 1 card = 1.267 s with take-up (0.467 s after); 2 cards = 1.733 s
+  (0.933 s after); 3 cards = 2.200 s (1.400 s after); Sal put-down + 1..4 sweeps = 1.800 / 2.800 / 3.800 / 4.800 s
+  (0.800 s put-down only if 0 sweeps).
+- MEASURED checks: 0 across every Count on all 10 rows; 0 cloth points in head across all 112 draw-piece steps
+  (`neck_steps.sh`).
+- Notified `/root/sal_scene_six` and `/root/engine_owner_eleven` (STATED by `engine_owner_eleven`: `drawPieces` is live
+  on `agent/core` at `46ea8afe`, ready for `sal_scene_six` to emit `ROW_SECONDS.drawPieces`).
+
+### S9.B JOB 2: COLLAR CHECK, TRIALS, AND BLIND SHEET (NOT merged into `body.json`)
+
+2a. Brown strip ray check on `acd76e7a` (MEASURED, `neck_gap.py` at rest and `y+32`):
+- On picture left (his right) between jacket outer `J` and shirt leaf/band `L`/`B`, the strip is inside of jacket `j`
+  (up to 5 mm / 103 eye rays at rest; 6 mm / 150 eye rays at `y+32`) plus shaded jacket facing `F` (up to 10 mm / 146
+  eye rays at rest; 10 mm / 180 eye rays at `y+32`), plus inside of shirt band `b` at `y+32` (up to 9 mm / 180 eye rays).
+
+2b. Trial comparison table (MEASURED on `out/t/meas_*`; all builds 0/0 `inHead` at rest; worst-to-best on rest behind rays):
+
+| Build | rest behind E/F (facing / jktIn) | y+32 behind E/F | rim gap L/R/max mm | y+32 inHead jkt(mm)/sh(mm) | ym32 inHead jkt(mm)/sh(mm) | d+31 inHead jkt(mm)/sh(mm) | u-16.5 inHead jkt(mm)/sh(mm) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `before` (`89c94de7` pre-mend) | 1391/1323 (1129/950, 262/371) | 1251/1002 | 12.4/12.0/14.0 | 65(19.9)/314(13.6) | 63(18.9)/315(14.9) | 146(17.4)/1030(25.3) | 36(7.6)/143(12.8) |
+| `Ta` (`leanToShirt` out) | 1033/1022 (771/649, 262/371) | 1064/844 | 9.4/9.2/12.0 | 65(19.9)/320(13.6) | 63(18.9)/321(14.9) | 146(17.4)/1008(25.3) | 36(7.6)/143(12.8) |
+| `mend` (`acd76e7a`, current tip) | 495/364 (292/166, 203/196) | 510/374 | 9.4/9.2/12.0 | 113(22.8)/330(13.6) | 112(21.6)/330(14.9) | 218(17.4)/1022(25.3) | 46(7.5)/151(12.8) |
+| `Tb50` (rim 50% `neck`) | 495/364 (292/166, 203/196) | 343/281 | 9.4/9.2/12.0 | 94(17.3)/330(13.6) | 95(16.8)/330(14.9) | 179(17.4)/1022(25.3) | 26(3.8)/151(12.8) |
+| `Tb100` (rim 100% `neck`) | 495/364 (292/166, 203/196) | 360/302 | 9.4/9.2/12.0 | 78(11.3)/330(13.6) | 78(11.5)/330(14.9) | 157(17.4)/1022(25.3) | 0(0.0)/151(12.8) |
+
+2c. Lettered sheet (`out/t/collar_sheet.jpg` 1568x1530, full PNG `out/t/collar_sheet.png`, key kept apart at
+`out/t/collar_sheet.key.txt`: `A=Ta`, `B=Tb100`, `C=before`, `D=mend`, `P=out/work/sal/ref/P1.png` neck crop):
+- STATED by `/root` (10:09 PM MT): blind reviewer `r40` ranked `1. D (ship verdict)`, `2. A`, `3. C`, `4. B` (cream
+  strips burst through shoulders on `d+31`, matching our own visual check). Key sent to `/root` at 10:10 PM MT for
+  manager ruling. No collar change landed in `body.json`.
+
+2d. Words-and-numbers note (NOT built) for the 3 things `r37` named in P and in neither build:
+1. Open V of neck skin down to tie knot: lower front-center `shirt.collar.band` cut by ~12–18 mm over +/-15 deg and
+   extend neck skin mesh down to meet knot top.
+2. Continuous cream shirt band above jacket collar round side to front: raise `shirt.collar.band` rim ~6–10 mm along
+   +/-35..+/-110 deg and tuck jacket collar rim ~3–5 mm lower/closer behind it.
+3. Large rolled shirt collar leaves wholly over jacket lapels: lengthen and roll both leaf panels ~15–22 mm forward/down
+   in front of lapel plane (+Y/-Z) so they overlap lapel outer surface without lapel corners intruding.
+
+### S9.C JOB 3: 4 FIXES LANDED (`c33875c1`) AND WHAT REMAINS OPEN
+
+Landed in `pipeline/blender/sal/actions.json` at `c33875c1` (all counts 0 across 143 rows):
+1. A2 (`sal.answer.use.clippers.newhair.sal.1`): separated `ans_hair_cover` from `act_hands_to_head` (`use.tonic.grow`)
+   with asymmetric duck-and-shield flinch (`lean 14, side 8, shrug [14,14]`, left hand defensive ward, right hand
+   shielding crown).
+2. A7 (`sal.action.shuffle.1`): aligned `shuf_hold`/`shuf_lift` right hand direction with forearm (`[0.88, -0.42, 0.15]`
+   / `[0.85, -0.45, 0.10]`, `grip: "cup"`). MEASURED right wrist bend on steps 15–46 dropped from `18.4–36.2 deg` to
+   `2.6–8.8 deg`; `hand L in hand R` and `hand R in hand L` dropped from `0.0006/0.0008 m` to `0.0000/0.0000 m`.
+3. A9 (`sal.action.push-a-bet.1`): lowered `bet_release` (`off [-0.1, 0.22, 0.045], grip "rest"`) and shortened hold
+   from 5 to 2 steps (`sal.action.push-a-bet.1` now 36 steps / 2.400 s, was 39 steps).
+4. A.5 (`sal.action.call-the-ante.1`): lowered `ante_pat_down` (`z=0.79`) and `ante_pat_up` (`z=0.845`) at `y=-0.59,
+   lean=20`, dropping right-hand height over table by 40–45 mm (MEASURED: step 5 `139.2 -> 99.2 mm`, step 8
+   `152.6 -> 107.6 mm`, 0 table poke, 0 reach short).
+
+Current built files (`c33875c1`, MEASURED deterministic double build):
+- `out/work/sal/sal-body.film.glb`: `e58446f0b01b8927eedcce084937c7da93a3f82cbff223ea4644fb2245104146` (143 animations, 5,863 samplers, 0 not STEP)
+- `out/work/sal/record.seated.film.json`: `aefec31a1ac123b6ce53195f0f031b92a5fdd7e6cc390157db3de8c0620aab19`
+- `out/work/sal/sal-body.rough.glb`: `9bde20af1c6de5ede0587f83b36377a86471b49bad4d51c283d1f9396d39e1ad`
+- `out/work/sal/record.seated.rough.json`: `96b5379aa7f3c8dd4c54c66cfaa0feb14b06e47b78e8a2d582b34952dc5be8fe`
+- MEASURED Counts across all 143 performances: 0 layer faults; 0 table pokes >= 2 mm; 0 reach short; 0 sleeve-out wrist
+  shifts (max 0.0000 m); 0 hand/lower-sleeve in trunk; 0 in thigh; 0 hand in head; 0.0000 m hand-in-hand.
+
+Still open for the next builder:
+- Apply manager's collar ruling once issued (currently `body.json` holds `D = mend`, which `r40` ranked #1 ship).
+- Remaining S8.C items: A2 remaining pairs (`call`/`raise`/`pushed-bet` rows, `fold`), A7 left cuff check, A8 (`laugh.1`
+  / `D2.10` / `C6.02`), B measures (A.4 point 5), remaining A.5 BODY points, and rough record's 10 rows with 1 coarse
+  waistcoat vertex (`[0.151, -0.121, 1.102]`, 3.0–3.1 mm `through` on rough only; 0 on film).
+
+### S9.D Whole `npx vitest run` (alone) and build checks
+
+- `npx tsc --noEmit`: pass (0 errors).
+- `npx vitest run tests/blender.sal.test.ts`: 17/17 pass (447 ms).
+- Whole `npx vitest run` alone on `c33875c1` (10:02:27 to 10:17:19 PM MT, 890.61 s, nothing else running):
+  - MEASURED: **177 files: 174 passed, 3 failed. 1,904 tests: 1,899 passed, 3 failed, 2 skipped.**
+  - The 3 failing tests (all known scene pinned-table tests on `main`, none in `pipeline/blender/sal/`, none skipped or
+    re-pinned):
+    1. `tests/scene.sal.joined.test.ts` (cigar at `moveOwnThing`: `expected 0 to be greater than 0`)
+    2. `tests/scene.sal.places.test.ts` (`eyes[2] of src/scenes/sal/built/places.json is -0.659, the files give -0.6604: run npm run sal:places`)
+    3. `tests/scene.sal.played.test.ts` (`sal.action.idle-at-the-table.4: expected [] to have a length of 1`)
+
+---
+
+## S8. Today, by sal_body_eight (the eighth builder), Dec 2, 2026, 6:24 PM MT on.
 
 Written 7:27 to 7:59 PM MT. ITS TOP IS S8.A TO S8.D, in the order the lead asked at 7:34 PM MT (the collar before
 and after; the draw; job 3; the commands and the whole run). S8.0 to S8.9 under them are the detail. Where this section and an older one differ, this one holds. Labels: MEASURED (I ran it and
