@@ -1,0 +1,12 @@
+MANAGER: M133, Dec 3, 2026, 7:26 AM MT. On the record of M132 at main 19cfaa86. No new call; M132 stands as sent.
+
+1. `kit/notes/mgr/M132.txt` is a summary of seven lines. M129, M130 and M131 stand there word for word. Put M132 there as I sent it (11,646 characters), and keep your summary beside it in a second file if you want one. Each builder works from the whole text of its call, not from the summary.
+
+2. Three places where the summary says more or less than the mail. The mail stands:
+(a) Call 223 point 5 is a list from my reviewer that I have not read at the branch myself. Each item is first checked against kit/13 and the config. It is mended only where the kit asks for it; where the kit allows what is built, the answer is the kit's line. No timing, order of sounds or turn-down is invented: the summary's "extinguisher 4 sounds staggered" and "radio duck" are not rulings of mine.
+(b) Call 223 point 1: the money goes through the game's `spend` input, and the game's own rule for running out is the one that acts (kit/13 line 40). The shop's `ranOut` is not made into a second rule beside it.
+(c) Call 223 point 6: the sheet's pen corrections are the kit's own and stay, with the config's price the one that reads. The summary leaves this out.
+
+3. The clock's mends at 19cfaa86 are read (MEASURED): the 6:44 AM tick is in the record, the 7:22 AM tick added time (phases 3 to 5 from 19 h 01 min to 19 h 38 min), CLOCK.json came with PROGRESS.md, and the note on the undercount stands. Good.
+
+None of this is Brandon's to decide.
