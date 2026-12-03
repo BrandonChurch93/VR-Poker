@@ -13,10 +13,10 @@ import { createHash } from "node:crypto";
 import { afterAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { World } from "../src/core/world";
+import type { ManState, World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { CHARACTERS, MEN } from "../src/scenes/sal/puppet/api";
-import { CUT_MOVE_MOST_SECONDS, frameOf, pointOf, poseOf, sizesOf, trunkAtRest } from "../src/scenes/sal/puppet/pose";
+import { CUT_MOVE_MOST_SECONDS, frameOf, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "../src/scenes/sal/puppet/pose";
 import { BEFORES_STEPS, cutsForTest } from "../src/scenes/sal/puppet/system";
 
 type V = readonly [number, number, number];
@@ -54,10 +54,10 @@ const play = (seed: number, eased: boolean): Read => {
   cutsForTest.eased = eased;
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const men = {} as Read["men"];
-  const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
+  const st = {} as Record<ManName, { prev: Record<Name, V> | null; prevSlice: ManState | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
   for (const m of MEN) {
     men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
-    st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
+    st[m] = { prev: null, prevSlice: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
   }
   let chain = createHash("sha256").update(String(seed)).digest("hex");
   let last = 0;
@@ -107,8 +107,14 @@ const play = (seed: number, eased: boolean): Read => {
         if (wasCut) {
           o.cuts++;
           m.cutAt = w.tick;
-          // What a hand held a step ago (his fan at rest in his left hand stays there and is not counted).
-          const held = [m.held[1], m.fan ? null : m.held[0]].filter((h): h is string => h !== null && h !== undefined);
+          // What his hands held on BOTH the puppet step before (m.held) AND the cut's own tick (atCut):
+          // per CONTRACT.md section K, a thing the cut action's own release key already put down on the
+          // cut's tick (`hold: null`) was not interrupted mid-hold and is not carried (his fan at rest in
+          // his left hand stays there and is not counted).
+          const atCut = m.prevSlice ? toldAt(m.prevSlice, w.tick, CHARACTERS[man], config) : null;
+          const heldR = m.held[1] !== null && m.held[1] !== undefined && atCut?.holdR === m.held[1] ? m.held[1] : null;
+          const heldL = !m.fan && m.held[0] !== null && m.held[0] !== undefined && atCut?.holdL === m.held[0] ? m.held[0] : null;
+          const held = [heldR, heldL].filter((h): h is string => h !== null);
           for (const what of held) {
             o.held++;
             const goesOn = now.pose.carried.some((c) => c.what === what) || now.pose.holdsR === what || now.pose.holdsL === what;
@@ -132,6 +138,7 @@ const play = (seed: number, eased: boolean): Read => {
         }
       }
       m.prev = now.p;
+      m.prevSlice = { ...s };
       m.held = [now.pose.holdsL, now.pose.holdsR];
       m.fan = now.pose.holdsL === "cards" && s.cards === "held";
     }
@@ -213,4 +220,36 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
       console.log(`MEASURED seed ${seed}: last tick ${after.lastTick}; the chained sha256 of world.game and world.talk over every tick ${after.game.slice(0, 16)}… both ways`);
     }
   }, 900_000);
+
+  it("a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K, seed 27 Vince tick 3896)", () => {
+    cutsForTest.eased = true;
+    const night = startNight({ preset: "night.first", seed: 27, mode: "capture", autoplay: true });
+    let prevSlice: ManState | null = null;
+    let prevGlass: V | null = null;
+    while ((night.engine.world as World).tick < 3896) {
+      night.engine.step(1);
+      const w = night.engine.world as World;
+      if (w.tick === 3892) {
+        prevSlice = { ...w.men.Vince };
+        prevGlass = placesOf("Vince", w).p.glass;
+      }
+    }
+    const w = night.engine.world as World;
+    const s = w.men.Vince;
+    expect(w.tick).toBe(3896);
+    expect(prevSlice).not.toBeNull();
+    // On the puppet step before (3892), Vince's sip v0 still held the glass.
+    expect(prevSlice!.action).toBe("sip");
+    expect(toldAt(prevSlice!, 3892, CHARACTERS.Vince, config).holdR).toBe("glass");
+    // On the cut's own tick (3896), sip v0's release key (at: 0.85) has already released the glass (holdR: null).
+    expect(toldAt(prevSlice!, 3896, CHARACTERS.Vince, config).holdR).toBeNull();
+    // Vince's own line cuts sip -> idle on tick 3896: cut is true, cutOf is sip, and carried is empty.
+    expect(s.cut).toBe(true);
+    expect(s.cutOf?.action).toBe("sip");
+    expect(s.action).toBe("idle");
+    expect(s.carried).toEqual([]);
+    // The glass moves only the normal release offset from handR(3892) to glassHome (42 mm), not a teleport.
+    const nowGlass = placesOf("Vince", w).p.glass;
+    expect(mm(nowGlass, prevGlass!)).toBeLessThan(60);
+  });
 });
