@@ -224,6 +224,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       let run = null;
       let how = "";
       let afterWordless = false;
+      let release = null;
       if (between.length) {
         if (noWordBetween && serviceTime.length) {
           // Two wordless sounds with no word between them: the measured silence nearest the service's own time for the join.
@@ -234,6 +235,13 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
           // Before a row that opens with a wordless sound: the first measured silence after the last word of the row before.
           run = between.find((r) => !A || r.to >= A.last - WORD_TIME_SLACK_SECONDS) ?? between[0];
           how = "the first measured silence after the last word of the row before (the next row opens with a wordless sound)";
+          // The manager's call M81 (Dec 2, 2026): a word's last release stays with its word. Off unless asked for.
+          const kept = heard.keepRelease ? keepsRelease(between, run) : null;
+          if (kept) {
+            run = kept.run;
+            release = kept.release;
+            how = `the measured silence after the last release of the row before: a sound of ${f3(release.to - release.from)} s stands ${f3(release.silenceBefore)} s after that row's sound and ${f3(release.silenceAfter)} s before the next sound, so it is kept with the row before (${JOIN_KEEPS_RELEASE.decision}; the next row opens with a wordless sound)`;
+          }
         } else if (sendsNoWord(rows[i], inputs[i].text) && between.some((r) => r.to - r.from >= WALL_SILENCE_SECONDS - 1e-9)) {
           // Decision B68 (the lead, Dec 2, 2026, 5:31 AM MT): after a wordless row the wall is not placed by where
           // the next row's first word was heard (MEASURED on the scene mustache: heard 0.54 s early, inside the
@@ -252,7 +260,7 @@ export const planCuts = (rows, inputs, answer, mono, rate, checks, pads = { lead
       for (let s = at(lo); s <= at(hi); s++) if (levels[s] < levels[lowest]) lowest = s;
       const quietestDb = top > 0 ? (levels[lowest] > 0 ? -20 * Math.log10(levels[lowest] / top) : Infinity) : NaN;
       const wordsGap = A && B ? B.first - A.last : NaN;
-      if (run) boundaries.push({ t: middle(run), silent: true, silence: run.to - run.from, lo, hi, by: "the words heard", how, withoutWords: noWordBetween, ...(afterWordless ? { afterWordless: true, firstWordHeardAt: B ? B.first : null } : {}), wordsGap, quietestDb, silenceAt: { from: run.from, to: run.to } });
+      if (run) boundaries.push({ t: middle(run), silent: true, silence: run.to - run.from, lo, hi, by: "the words heard", how, withoutWords: noWordBetween, ...(afterWordless ? { afterWordless: true, firstWordHeardAt: B ? B.first : null } : {}), wordsGap, quietestDb, silenceAt: { from: run.from, to: run.to }, ...(release ? { release } : {}) });
       else boundaries.push({ t: (lowest + 0.5) * slice, silent: false, silence: 0, lo, hi, by: "the words heard", how: "no measured silence between the words of the two rows", withoutWords: noWordBetween, wordsGap, quietestDb });
       continue;
     }
@@ -373,8 +381,71 @@ const f = (x, d = 2) => (Number.isFinite(x) ? x.toFixed(d) : String(x));
 
 /** The shortest stretch under the silence line that counts as a measured silence between two rows (kit/addenda/009, section 2: the joins' silences are 0.13 to 0.55 s wide). */
 export const MIN_SILENCE_SECONDS = 0.05;
+
 /** After a wordless row the join lies in the last silence this long or longer (Decision B68, the lead's number). */
 export const WALL_SILENCE_SECONDS = 0.2;
+
+/**
+ * The manager's call M81 (Dec 2, 2026, his last point): the join before a row that opens with a wordless sound
+ * keeps a word's last release with its word. The rule, in the measure the joins are placed by (slices of 10 ms by
+ * the loudest sample, silent at 40 dB or more under the take's loudest slice, a measured silence 0.05 s or longer):
+ *
+ *   the join is first placed as before, in the first measured silence after the last word of the row before.
+ *   If the sound that follows that silence is `maxSeconds` long or shorter, and the silence before it is shorter
+ *   than `wallSeconds` and shorter than the measured silence after it, that sound is the release of the row
+ *   before: the join moves to the middle of the measured silence after it. It moves once, never twice.
+ *
+ * `on` says whether a newly bought scene is cut by it. A take keeps the rule it was cut by in its own record
+ * (`joinRule`), so a take bought before today is never cut another way by a later command.
+ * The numbers are not new: 0.1 s is what the head look calls a small sound (HEAD_SECONDS in headsounds.mjs), and
+ * 0.2 s is the wall of Decision B68 (WALL_SILENCE_SECONDS above): a silence that long already parts two rows.
+ */
+export const JOIN_KEEPS_RELEASE = { on: true, decision: "M81", maxSeconds: 0.1, wallSeconds: WALL_SILENCE_SECONDS };
+
+/**
+ * The rule above on a list of measured silences. `runs`: the measured silences between the two rows, in order,
+ * each { from, to } in seconds; `run`: the one the join was placed in. Returns { run, release } where the join
+ * moves (the silence it moves to, and the release: its place and the silences on both sides), or null where it stays.
+ */
+export const keepsRelease = (runs, run, rule = JOIN_KEEPS_RELEASE) => {
+  const k = runs.indexOf(run);
+  const next = k >= 0 ? runs[k + 1] : null;
+  if (!next) return null;
+  const length = next.from - run.to;
+  const before = run.to - run.from;
+  const after = next.to - next.from;
+  const e = 1e-9;
+  if (!(length > e) || length > rule.maxSeconds + e) return null;
+  if (before >= rule.wallSeconds - e || before >= after - e) return null;
+  return { run: next, release: { from: run.to, to: next.from, silenceBefore: before, silenceAfter: after } };
+};
+const f3 = (x) => (Math.round(x * 1000) / 1000).toFixed(2);
+
+/**
+ * Every measured silence of a take, by the measure the joins are placed by: slices of `checks.levelWindowSeconds`
+ * by the loudest sample, silent at `checks.silenceBelowPeakDb` or more under the take's loudest slice, each
+ * silence MIN_SILENCE_SECONDS or longer. Returns [{ from, to }] in seconds. (The same loop planCuts runs; it is
+ * here by itself for the dry look of pipeline/sound/joinrule.mjs.)
+ */
+export const measuredSilences = (mono, rate, checks, minSeconds = MIN_SILENCE_SECONDS) => {
+  const { size, levels } = sliceLevels(mono, rate, checks.levelWindowSeconds);
+  let top = 0;
+  for (const l of levels) if (l > top) top = l;
+  const floor = top * Math.pow(10, -checks.silenceBelowPeakDb / 20);
+  const slice = size / rate;
+  const least = Math.max(1, Math.round(minSeconds / slice));
+  const runs = [];
+  let a = -1;
+  for (let s = 0; s <= levels.length; s++) {
+    const q = s < levels.length && levels[s] <= floor;
+    if (q && a < 0) a = s;
+    if (!q && a >= 0) {
+      if (s - a >= least) runs.push({ from: a * slice, to: s * slice });
+      a = -1;
+    }
+  }
+  return runs;
+};
 /** How far a speech-to-text word time may lie from the sound of its word when a silence is picked by it. */
 export const WORD_TIME_SLACK_SECONDS = 0.15;
 

@@ -39,7 +39,7 @@ import { checkSound, cutPerf, clipRuns, peak, db, NOT_SILENT_MIN_DB, marksLaugh 
 import { hearFiles, hearCuts, readData as readHeard, writeData as writeHeard, sameWords, toolThere, MODELS as STT_MODELS, TOOL as STT_TOOL, SETUP as STT_SETUP } from "./hear.mjs";
 import { rowsInScene } from "./lib/words.mjs";
 import { remakePrompt, remakeEntry, whereSoundsLie, judgeRemake, whatShips } from "./lib/remake.mjs";
-import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller } from "./lib/scene.mjs";
+import { sceneInputs, sceneCharacters, planCuts, checkCuts, clippedRows, directionEvidence, wordlessFiller, JOIN_KEEPS_RELEASE } from "./lib/scene.mjs";
 import { channelRatio, ratioSays } from "./lib/raw.mjs";
 import { failedByDescription, withDescribedFlags, firstTakeShips } from "./lib/described.mjs";
 import { VOICE_TAIL, VOICE_FAULT, VOICE_HEARD, PIECE as PIECE_CUT } from "./lib/ship.mjs";
@@ -624,11 +624,13 @@ const managerAnswers = () => {
   return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")).answers ?? [] : [];
 };
 
-const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts, byWords = false }) => {
+// `joinRule`: the take's own record of the join rule it was cut by (M81: "M81" where a word's last release is kept
+// with its word). A take with no such record is cut as it was cut before.
+const measureScene = ({ key, stem, kept, answer, inputs, sceneRows, cutsDir = P.voiceCuts, byWords = false, joinRule = null }) => {
   const d = decode(kept);
   const heardData = byWords ? readHeard() : null;
   const heardBefore = byWords ? JSON.stringify(heardData) : "";
-  const heard = byWords ? sceneHeard(kept, sceneRows, heardData) : null;
+  const heard = byWords ? { ...sceneHeard(kept, sceneRows, heardData), keepRelease: joinRule === JOIN_KEEPS_RELEASE.decision } : null;
   const cuts = planCuts(sceneRows, inputs, answer, d.mono, d.rate, E.checks, undefined, heard);
   const lines = checkCuts(cuts, d.seconds, E.checks);
   const top = Math.max(...d.chans.map((c) => peak(c)));
@@ -745,7 +747,7 @@ const recutScene = ({ key, sceneRows, inputs, reason }) => {
     }),
   );
   // Since kit/addenda/009, section 3 (M22), a scene is cut by its sound and the words heard, and the take's record says so.
-  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true });
+  const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, byWords: true, joinRule: take.joinRule ?? null });
   take.cutBy = CUT_BY_WORDS;
   take.wordsHeard = { tool: STT_TOOL, model: m.words.model, scene: m.words.sceneText, faults: m.words.faults, listenFirst: m.words.listen, remakeOfALineAlone: m.words.remake };
   const r3 = (x) => Math.round(x * 1000) / 1000;
@@ -812,9 +814,9 @@ let noteOf = null;
  * manager's pass marks run on the laugh's own cut as written, and only that cut is kept, and only if every check
  * and every mark passes. The other row's shipped cut is never touched.
  */
-const measureNoteScene = ({ key, stem, kept, answer, inputs, sceneRows }) => {
+const measureNoteScene = ({ key, stem, kept, answer, inputs, sceneRows, joinRule = null }) => {
   const noteCuts = path.join(base, "out/work/sound/note-cuts", stem);
-  const measured = measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true, cutsDir: noteCuts });
+  const measured = measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true, cutsDir: noteCuts, joinRule });
   const { lines } = measured;
   // The marks, on the laugh's own cut as it was just written; its own level before any levelling.
   const from = path.join(noteCuts, `${NOTE_VOICE.keep}.wav`);
@@ -864,7 +866,7 @@ const noteMeasure = ({ key, sceneRows, inputs }) => {
   const take = JSON.parse(fs.readFileSync(takeFile, "utf8"));
   if (JSON.stringify(take.inputs) !== JSON.stringify(inputs)) fail(`${key}: the texts of the kept take are not the texts of the script as it is now. Nothing was done.`, 7);
   if (!toolThere()) fail(`The speech-to-text tool is not set up on this machine. Set it up: ${STT_SETUP}. Nothing was done.`);
-  const { d, cuts, lines, top, failedRows, passed, loud, made, words, laugh } = measureNoteScene({ key, stem, kept, answer: take.answer, inputs, sceneRows });
+  const { d, cuts, lines, top, failedRows, passed, loud, made, words, laugh } = measureNoteScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, joinRule: take.joinRule ?? null });
   rows = noteChecks(rows, index, lines);
   fs.writeFileSync(takeFile, JSON.stringify({ ...take, failedRows, cutBy: CUT_BY_WORDS, wordsHeard: { tool: STT_TOOL, model: words.model, scene: words.sceneText, faults: words.faults, listenFirst: words.listen, remakeOfALineAlone: words.remake } }, null, 1) + "\n");
   if (!dry && laugh.kept) spawnSync(process.execPath, [path.join(root, "pipeline/sound/hear.mjs"), "--cuts", "--piece", NOTE_VOICE.piece], { stdio: "ignore" });
@@ -1160,11 +1162,13 @@ const cmdScene = () => {
 
     // The service's timing data is kept before anything is measured: a tool that stops below loses nothing paid for.
     const { audio_base64: _sound, ...rest } = answer;
-    const takeRecord = { piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows: null, answer: rest };
+    // M81: a scene bought from now on is cut by the rule that keeps a word's last release with its word, and says so in its record.
+    const joinRule = JOIN_KEEPS_RELEASE.on ? JOIN_KEEPS_RELEASE.decision : null;
+    const takeRecord = { piece: key, take: stem, when: mtNow(), model_sent: E.voiceModel, model_named: named, output_format: format, inputs, headers: res.headers, history: hist, failedRows: null, ...(joinRule ? { joinRule } : {}), answer: rest };
     fs.writeFileSync(path.join(P.voiceSource, `${stem}.json`), JSON.stringify(takeRecord, null, 1) + "\n");
     // kit/addenda/009, sections 3 and 5 (M22, M24): the take is heard as it comes back, its cuts are placed by its
     // measured silences and the words heard, and each cut file is heard by itself, twice where it must be. No hand.
-    const measured = noteAsk ? measureNoteScene({ key, stem, kept, answer, inputs, sceneRows }) : measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true });
+    const measured = noteAsk ? measureNoteScene({ key, stem, kept, answer, inputs, sceneRows, joinRule }) : measureScene({ key, stem, kept, answer, inputs, sceneRows, byWords: true, joinRule });
     const { d, cuts, lines, top, failedRows, loud, made, words, passed } = measured;
     const laugh = measured.laugh ?? null;
     rows = noteChecks(rows, planned_.index, lines);
@@ -1471,7 +1475,7 @@ const cmdRecheck = () => {
       continue;
     }
     voiceLooked++;
-    const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, cutsDir: scratch, byWords: take.cutBy === CUT_BY_WORDS });
+    const m = measureScene({ key, stem, kept, answer: take.answer, inputs, sceneRows, cutsDir: scratch, byWords: take.cutBy === CUT_BY_WORDS, joinRule: take.joinRule ?? null });
     const failed = m.lines.filter((l) => !l.pass).map((l) => l.name);
     const now = failed.length ? "not passed" : "passed";
     const was = checksSay(r.note);
@@ -1501,7 +1505,7 @@ const cmdRecheck = () => {
     const stem = stemToCut(key, rows);
     const take = JSON.parse(fs.readFileSync(path.join(P.voiceSource, `${stem}.json`), "utf8"));
     lineOf = x.lineOfPiece;
-    measureScene({ key, stem, kept: path.join(P.voiceSource, `${stem}.wav`), answer: take.answer, inputs: x.inputs, sceneRows: x.sceneRows, byWords: take.cutBy === CUT_BY_WORDS });
+    measureScene({ key, stem, kept: path.join(P.voiceSource, `${stem}.wav`), answer: take.answer, inputs: x.inputs, sceneRows: x.sceneRows, byWords: take.cutBy === CUT_BY_WORDS, joinRule: take.joinRule ?? null });
     lineOf = null;
     const others = rows.filter((r) => r.row_id === key && r.kind === "voice" && /\bkept ([^\s;]+)\.wav/.test(r.note) && !r.note.includes(`kept ${stem}.wav`) && !BAD_CALL.test(r.note)).map((r) => /\bkept ([^\s;]+\.wav)/.exec(r.note)[1]);
     const line = `${key}: the cuts under audio/voice/cuts/ are made from \`${stem}.wav\`${others.length ? `; not kept: ${others.map((o) => `\`${o}\``).join(", ")}` : ""}`;
