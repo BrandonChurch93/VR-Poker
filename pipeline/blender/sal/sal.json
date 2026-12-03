@@ -1447,8 +1447,8 @@
     "note": "a share of the template's own units laid into the rest face, the same for every template: his eyes are wide open under the hood of the brow",
     "eyeWideLeft": 0.0,
     "eyeWideRight": 0.0,
-    "eyeBlinkLeft": 0.2,
-    "eyeBlinkRight": 0.2
+    "eyeBlinkLeft": 0.0,
+    "eyeBlinkRight": 0.0
   },
   "restMixByTemplate": {
     "note": "what one template's rest face needs and the other does not; counted in that head's minutes"
