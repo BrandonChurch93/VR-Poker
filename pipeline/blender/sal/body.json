@@ -180,7 +180,9 @@
       "pointZ": 1.126,
       "innerX": 0.036,
       "innerZ": 1.158,
-      "overLapelM": 0.0115
+      "overLapelM": 0.0145,
+      "rollM": 0.0095,
+      "thickM": 0.0035
     },
     "cuffRadiusM": 0.056,
     "cuffShowsM": 0.014
@@ -190,6 +192,8 @@
     "knotNote": "the stations at or over knotFromZ are the knot: they hang under the collar's top and come down with it by shirt.collarBelowEyesM x (headMount.scale - 1); at scale 1 they stand where they are written. Tenth builder (Call 199 / M112): rounded soft knot dome with tie neckband running under each leaf.",
     "knotSquareness": 2.0,
     "neckband": {"fromDeg": 11, "toDeg": 34, "heightM": 0.0075, "thickM": 0.0035},
+    "bodyColour": [0.39, 0.225, 0.34],
+    "stripes": {"widthM": 0.0022, "liftM": 0.0003, "bladeSlope": 1.0, "bladeOffsets": [1.035, 1.078, 1.122], "knotSlope": -0.65, "knotOffset": 1.196},
     "stations": [[1.218, 0.010, 0.004], [1.214, 0.018, 0.008], [1.207, 0.023, 0.011], [1.196, 0.025, 0.013], [1.184, 0.021, 0.012], [1.17, 0.015, 0.009], [1.16, 0.02, 0.004], [1.1, 0.028, 0.0035], [1.0, 0.036, 0.0035]]
   },
   "trousers": {
@@ -296,8 +300,8 @@
     ],
     "sal_tie": [
       "sal_cloth_tie",
-      "wine-red tie: knot and blade",
-      [0.42, 0.14, 0.2]
+      "burgundy tie with pale diagonal stripes: knot and blade",
+      [0.80, 0.67, 0.77]
     ],
     "sal_waistcoat": [
       "sal_cloth_pinstripe",

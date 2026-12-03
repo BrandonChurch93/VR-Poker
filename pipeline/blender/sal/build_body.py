@@ -167,21 +167,31 @@ NECK_C = EYE[1] + HEAD['cy']                                                 # t
 class Part:
     def __init__(self, name):
         self.name = name
-        self.v, self.w, self.f, self.uv = [], [], [], []
+        self.v, self.w, self.f, self.uv, self.vc = [], [], [], [], []
 
-    def add(self, verts, faces, uvs, weights, mirror=False):
+    def add(self, verts, faces, uvs, weights, mirror=False, vcol=None):
         """verts [n,3]; faces lists of indices; uvs per face a list of (u, v) per corner; weights per point a dict."""
         o = len(self.v)
         self.v += [tuple(p) for p in verts]
         self.w += weights
         self.f += [tuple(o + i for i in f) for f in faces]
         self.uv += uvs
+        if vcol is not None:
+            if len(self.vc) < o:
+                self.vc += [(1.0, 1.0, 1.0, 1.0)] * (o - len(self.vc))
+            self.vc += [tuple(vcol)] * len(verts)
+        elif self.vc:
+            self.vc += [(1.0, 1.0, 1.0, 1.0)] * len(verts)
         if mirror:
             o = len(self.v)
             self.v += [(-p[0], p[1], p[2]) for p in verts]
             self.w += [{swap_side(k): x for k, x in w.items()} for w in weights]
             self.f += [tuple(o + i for i in reversed(f)) for f in faces]
             self.uv += [list(reversed(u)) for u in uvs]
+            if vcol is not None:
+                self.vc += [tuple(vcol)] * len(verts)
+            elif self.vc:
+                self.vc += [(1.0, 1.0, 1.0, 1.0)] * len(verts)
 
 
 def swap_side(k):
@@ -197,7 +207,7 @@ def part(name):
     return PARTS[name]
 
 
-def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, False), mirror=False, uvscale=1.0):
+def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, False), mirror=False, uvscale=1.0, vcol=None):
     """A sheet of points P[rows][cols][3] with weights W[rows][cols]. closed: the columns go round.
     thick: a second sheet that far under the first, joined at the open edges (cloth with a real edge).
     centre: rows of middles (a tube) or out: a direction, to tell which side is the outside.
@@ -301,7 +311,7 @@ def grid(p, P, W, closed=False, thick=0.0, centre=None, out=None, caps=(False, F
                     tri = list(reversed(tri))
                 faces.append(tri)
                 uvs.append([(0, 0), (0.01, 0), (0.005, 0.01)])
-    p.add(verts, faces, uvs, weights, mirror=mirror)
+    p.add(verts, faces, uvs, weights, mirror=mirror, vcol=vcol)
 
 
 def sup(a, e):
@@ -588,7 +598,7 @@ def build_trunk_clothes():
     cry_back = HEAD['ry'] + Sh['collarClearM']
     REC['collar'] = {'topZ': float(ctop), 'baseZ': float(cbase), 'halfWidth': float(crx), 'halfDepth': float(cry),
                      'halfDepthBehind': float(cry_back), 'coversHeadCutByM': float(ctop - (EYE[2] + HEAD['cut']))}
-    ni = nring(40)
+    ni = max(32, nring(40))
 
     # the band's slope is kept as the head grows: 10 percent wider at its base over the band's height at scale 1
     cwide = 0.10 * (ctop - cbase) / (EYE[2] - Sh['collarBelowEyesM'] - cbase)
@@ -777,7 +787,9 @@ def build_trunk_clothes():
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
     over_lapel = Lf.get('overLapelM', LAY['waistcoat'][0] + 0.0045)
-    nu, nv = max(6, int(14 * DENS)), max(5, int(10 * DENS))
+    roll_m = Lf.get('rollM', 0.008)
+    leaf_thick = Lf.get('thickM', 0.0035)
+    nu, nv = max(11, int(14 * DENS)), max(7, int(10 * DENS))
     u_tip = 0.78
     P = []
     for jv in range(nv + 1):
@@ -808,34 +820,43 @@ def build_trunk_clothes():
             bot_side = collar_pt(a_u, rim_z(a_u) - 0.007, 0.0045 - 0.004 * cl)
             bot = bot_front * (1.0 - 0.85 * cl) + bot_side * (0.85 * cl)
             q = np.array(top + (bot - top) * v, dtype=float)
-            q[1] -= 0.008 * math.sin(math.pi * v) * (1.0 - 0.85 * cl)       # soft rolled fold stands off the neck
+            q[1] -= roll_m * math.sin(math.pi * v) * (1.0 - 0.85 * cl)      # fuller soft rolled fold stands off the neck
             # drape constraint: keep the leaf cleanly in front of the waistcoat, jacket shell, and lapel everywhere it overlaps them
             z_st = q[2] - DZ
-            if z_st <= J['topZ'] + 0.004 and cl < 0.95:
+            if z_st <= J['topZ'] + 0.014 and cl < 0.95:
                 z_cl = min(max(z_st, L['breakZ']), J['topZ'])
-                vf_drape = smooth((v - 0.14) / 0.22)
-                ov_w = smooth((q[0] - 0.042) / 0.020) * (1.0 - 0.85 * cl) * vf_drape
-                ov_j = smooth((q[0] - (x_open(z_cl) - 0.016)) / 0.018) * (1.0 - 0.7 * cl) * vf_drape
+                vf_drape = smooth((v - 0.06) / 0.22)
+                ov_w = smooth((q[0] - 0.036) / 0.018) * (1.0 - 0.55 * cl) * vf_drape
+                ov_j = smooth((q[0] - (x_open(z_cl) - 0.018)) / 0.018) * (1.0 - 0.55 * cl) * vf_drape
                 if ov_w > 0.0:
-                    w_off = LAY['waistcoat'][0] + 0.0085
+                    w_off = LAY['waistcoat'][0] + 0.0105
                     j_off = LAY['jacket'][0] + over_lapel
                     target_off = w_off + (j_off - w_off) * ov_j
                     surf_y = front_pt(min(q[0], TOR(z_cl)[0] * 0.92), z_cl, target_off)[1]
-                    q[1] = min(q[1], q[1] * (1.0 - ov_w) + surf_y * ov_w)
+                    blend = min(1.0, ov_w * 2.0)
+                    q[1] = min(q[1], q[1] * (1.0 - blend) + surf_y * blend)
             row.append(q)
         P.append(row)
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=0.0035, out=(0, -1, 0.3), mirror=True)
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=leaf_thick, out=(0, -1, 0.3), mirror=True)
 
-    # ---- tie: a soft rounded knot between the leaves, a neckband under the leaves, and a blade under the waistcoat
+    # ---- tie: a soft rounded knot between the leaves, a neckband under the leaves, a blade under the waistcoat, and P1 pale diagonal stripes
     tie = part('sal_tie')
     off, th = LAY['tie']
-    ni = nring(16)
+    ni = max(16, nring(16))
     P, cen = [], []
     # the knot hangs under the collar's top: its stations (those at or over tie.knotFromZ) come down with the collar's top
     # when the head is drawn larger; at scale 1 they stand where body.json writes them
     knot_down = Sh['collarBelowEyesM'] * (HEAD_K - 1.0)
     knot_e = B['tie'].get('knotSquareness', 3.0)
+    tie_body_rgb = B['tie'].get('bodyColour')
+    if tie_body_rgb is not None:
+        tie_stripe_lin = to_linear(B['names']['sal_tie'][2])
+        tie_body_lin = to_linear(tie_body_rgb)
+        tie_body_vcol = tuple(min(1.0, b / max(s, 1e-6)) for b, s in zip(tie_body_lin, tie_stripe_lin)) + (1.0,)
+    else:
+        tie_body_vcol = None
     knot_top_z = None
+    tie_st = []
     for (z_raw, rx, ry) in B['tie']['stations']:
         is_knot = z_raw >= B['tie'].get('knotFromZ', 1e9)
         z = z_raw - knot_down if is_knot else z_raw
@@ -847,8 +868,71 @@ def build_trunk_clothes():
         c = np.array([0.0, y0 - ry - 0.0005, z + DZ])
         cen.append(c)
         e_st = knot_e if is_knot else 3.0
+        tie_st.append((z_raw, c, rx, ry, e_st, is_knot))
         P.append([c + [rx * sup(2 * math.pi * i / ni, e_st)[0], ry * sup(2 * math.pi * i / ni, e_st)[1], 0] for i in range(ni)])
-    grid(tie, P, wgrid(P), closed=True, centre=cen, caps=(True, True))
+    grid(tie, P, wgrid(P), closed=True, centre=cen, caps=(True, True), vcol=tie_body_vcol)
+    # thin pale diagonal stripes on the tie blade and knot (read from P1; same mesh & material slot, COLOR_0 = white)
+    Str = B['tie'].get('stripes')
+    if Str and tie_body_vcol is not None:
+        sw = Str['widthM'] * 0.5
+        slift = Str['liftM']
+        def tie_eval(z_q, subset):
+            # subset is ordered descending in z_raw
+            if z_q >= subset[0][0]:
+                _, c, rx, ry, e_st, _ = subset[0]
+                return c, rx, ry, e_st
+            if z_q <= subset[-1][0]:
+                _, c, rx, ry, e_st, _ = subset[-1]
+                return c, rx, ry, e_st
+            for k in range(len(subset) - 1):
+                z0, c0, rx0, ry0, e0, _ = subset[k]
+                z1, c1, rx1, ry1, e1, _ = subset[k + 1]
+                if z0 >= z_q >= z1:
+                    t = (z0 - z_q) / max(z0 - z1, 1e-9)
+                    return c0 * (1 - t) + c1 * t, rx0 * (1 - t) + rx1 * t, ry0 * (1 - t) + ry1 * t, e0 * (1 - t) + e1 * t
+            _, c, rx, ry, e_st, _ = subset[-1]
+            return c, rx, ry, e_st
+
+        def add_stripe(subset, slope, z_off, z_lo, z_hi, nseg=14):
+            # Sample across front half of the superellipse (theta from -pi+0.22 to -0.22)
+            thetas = np.linspace(-math.pi + 0.22, -0.22, nseg + 1)
+            row_lo, row_hi = [], []
+            inv_len = 1.0 / math.hypot(1.0, slope)
+            # unit normal to the stripe in (x, z) plane: (-slope, 1) * inv_len
+            nx_s, nz_s = -slope * inv_len, 1.0 * inv_len
+            for th_a in thetas:
+                z_k = z_off
+                for _ in range(3):
+                    c_k, rx_k, ry_k, e_k = tie_eval(min(max(z_k, z_lo), z_hi), subset)
+                    sx_k, sy_k = sup(th_a, e_k)
+                    x_k = rx_k * sx_k
+                    z_k = z_off + slope * x_k
+                if z_k < z_lo or z_k > z_hi:
+                    continue
+                pts_pair = []
+                for sgn in (-1.0, 1.0):
+                    z_p = min(max(z_k + sgn * sw * nz_s, z_lo), z_hi)
+                    c_p, rx_p, ry_p, e_p = tie_eval(z_p, subset)
+                    x_p = min(max(x_k + sgn * sw * nx_s, -rx_p * 0.96), rx_p * 0.96)
+                    # Solve superellipse y on the front half (-y) for given x_p
+                    u_x = min(abs(x_p) / max(rx_p, 1e-6), 0.999)
+                    u_y = max(0.0, 1.0 - (u_x ** e_p)) ** (1.0 / e_p)
+                    y_p = -ry_p * u_y
+                    nrm_xy = nrm(np.array([x_p / max(rx_p * rx_p, 1e-6), y_p / max(ry_p * ry_p, 1e-6), 0.0]))
+                    q_p = np.array([x_p, c_p[1] + y_p, c_p[2]]) + nrm_xy * slift
+                    pts_pair.append(q_p)
+                row_lo.append(pts_pair[0])
+                row_hi.append(pts_pair[1])
+            if len(row_lo) >= 2:
+                P_s = [row_lo, row_hi]
+                grid(tie, P_s, wgrid(P_s), out=(0, -1, 0), vcol=(1.0, 1.0, 1.0, 1.0))
+
+        knot_st = [s for s in tie_st if s[5]]
+        blade_st = [s for s in tie_st if s[0] <= 1.171]
+        for z_off in Str.get('bladeOffsets', []):
+            add_stripe(blade_st, Str.get('bladeSlope', 1.0), z_off, 1.005, 1.164, nseg=14)
+        if 'knotOffset' in Str and len(knot_st) >= 2:
+            add_stripe(knot_st, Str.get('knotSlope', -0.65), Str['knotOffset'], 1.174, 1.213, nseg=12)
     # tie neckband: wine-red band emerging from the upper sides of the knot and running under each collar leaf
     Nb = B['tie'].get('neckband')
     if Nb and knot_top_z is not None:
@@ -869,7 +953,7 @@ def build_trunk_clothes():
             up = np.array([0.0, 0.0, 1.0])
             cnb.append(c_u)
             Pnb.append([c_u + rad * (nb_t * math.cos(2 * math.pi * i / nb_nr)) + up * (nb_h * math.sin(2 * math.pi * i / nb_nr)) for i in range(nb_nr)])
-        grid(tie, Pnb, [[{'chest': 1.0} for _ in r] for r in Pnb], closed=True, centre=cnb, caps=(True, True), mirror=True)
+        grid(tie, Pnb, [[{'chest': 1.0} for _ in r] for r in Pnb], closed=True, centre=cnb, caps=(True, True), mirror=True, vcol=tie_body_vcol)
 
     # ---- trousers: the seat (under the waistcoat) down to the crotch
     tr = part('sal_trousers')
@@ -1088,7 +1172,7 @@ def build_arms():
     for i in range(n + 1):
         a = 2 * math.pi * i / n
         d = u * math.cos(a) + v * math.sin(a)
-        P.append([c + d * (r0 + 0.0003) - t * 0.005, c + d * (r0 + 0.002), c + d * (r0 + 0.0003) + t * 0.005])
+        P.append([c + d * (r0 + 0.0002) - t * 0.005, c + d * (r0 + 0.0007), c + d * (r0 + 0.0002) + t * 0.005])
         Wt.append([w] * 3)
     grid(jk, P, Wt, centre=[c] * len(P), mirror=True)
     P, Wt = [], []
@@ -1226,7 +1310,7 @@ def look_colour(where):
     return tuple(int(v[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-def make_material(slot, colour):
+def make_material(slot, colour, use_vcol=False):
     """colour: three numbers of LINEAR light. The body's own 8 materials come here through to_linear (make_objects);
     the stand-ins and the marks of the stills are in no built file and keep the numbers they always had."""
     m = bpy.data.materials.get(slot)
@@ -1234,9 +1318,21 @@ def make_material(slot, colour):
         return m
     m = bpy.data.materials.new(slot)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes.get('Principled BSDF')
-    bsdf.inputs['Base Color'].default_value = (*colour, 1)
-    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else 0.85
+    nt = m.node_tree
+    bsdf = nt.nodes.get('Principled BSDF')
+    if use_vcol:
+        attr_node = nt.nodes.new('ShaderNodeVertexColor')
+        attr_node.layer_name = 'Col'
+        mix = nt.nodes.new('ShaderNodeMix')
+        mix.data_type = 'RGBA'
+        mix.blend_type = 'MULTIPLY'
+        mix.inputs['Factor'].default_value = 1.0
+        mix.inputs['B'].default_value = (*colour, 1.0)
+        nt.links.new(attr_node.outputs['Color'], mix.inputs['A'])
+        nt.links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
+    else:
+        bsdf.inputs['Base Color'].default_value = (*colour, 1)
+    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else (0.65 if 'tie' in slot else 0.85)
     bsdf.inputs['Metallic'].default_value = 1.0 if 'metal' in slot else 0.0
     return m
 
@@ -1252,11 +1348,16 @@ def make_objects():
         for poly, uvs in zip(me.polygons, p.uv):
             for c, li in enumerate(poly.loop_indices):
                 uvl.data[li].uv = uvs[c]
+        if p.vc:
+            col_attr = me.color_attributes.new(name='Col', type='FLOAT_COLOR', domain='CORNER')
+            for poly in me.polygons:
+                for li in poly.loop_indices:
+                    col_attr.data[li].color = p.vc[me.loops[li].vertex_index]
         for poly in me.polygons:
             poly.use_smooth = True
         if isinstance(colour, str):                                      # the skin: one number, the head's (the lead, Dec 2, 2026)
             colour = look_colour(colour)
-        me.materials.append(make_material(slot, to_linear(colour)))      # body.json holds screen values
+        me.materials.append(make_material(slot, to_linear(colour), use_vcol=bool(p.vc)))      # body.json holds screen values
         me.update()
         ob = bpy.data.objects.new(name, me)
         bpy.context.scene.collection.objects.link(ob)
