@@ -67,6 +67,9 @@ export const LIVE_OF_DEC_2 = {
   stillTells: ["vince_toothpick_stops", "donnie_goes_quiet"],
   puffMix: { mouthPucker: 0.5, cheekSquintLeft: 0.2, cheekSquintRight: 0.2 },
   smileMix: { mouthSmileLeft: 0.7, mouthSmileRight: 0.7, cheekSquintLeft: 0.4, cheekSquintRight: 0.4 },
+  // Not one of the 37: M130 Call 218 added Sal's own smile mix. In the Dec 2 snapshot it equals
+  // `smileMix` so the pre-move bytes below stay byte-for-byte identical.
+  salSmileMix: { mouthSmileLeft: 0.7, mouthSmileRight: 0.7, cheekSquintLeft: 0.4, cheekSquintRight: 0.4 },
   browUpMix: { browInnerUp: 0.6, browOuterUpLeft: 0.6, browOuterUpRight: 0.6 },
   browDownMix: { browDownLeft: 0.7, browDownRight: 0.7 },
   // Not one of the 37: Decision B96's first value, added when the key came to main (join 27). It is read by
@@ -74,8 +77,8 @@ export const LIVE_OF_DEC_2 = {
   neckShare: 0.4,
 };
 
-/** The 37 names that left `LIVE`. The four before them were the config's already; `neckShare` came after them (Decision B96). */
-const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4).filter((name) => name !== "neckShare");
+/** The 37 names that left `LIVE`. The four before them were the config's already; `neckShare` (B96) and `salSmileMix` (M130 Call 218) came after them. */
+const MOVED = Object.keys(LIVE_OF_DEC_2).slice(4).filter((name) => name !== "neckShare" && name !== "salSmileMix");
 
 const withLive = (live: Record<string, unknown>): ShowcaseConfig => {
   const c = structuredClone(config) as ShowcaseConfig;
@@ -197,7 +200,7 @@ describe("faces.live.neckShare", () => {
     expect(share).toBeGreaterThanOrEqual(0);
     expect(share).toBeLessThanOrEqual(1);
     expect(LIVE_KEYS).toContain("neckShare");
-    expect(LIVE_KEYS.length).toBe(38);
+    expect(LIVE_KEYS.length).toBe(39);
     expect(liveOf(config).neckShare).toBe(share);
   });
   it("a config without it fails at the first face and names the key", () => {
@@ -209,6 +212,54 @@ describe("faces.live.neckShare", () => {
     const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
     live.neckShare = 0.9;
     expect(sha(JSON.stringify(broad(withLive(live), [1947], 600, [false])))).toBe(sha(JSON.stringify(broad(withLive(LIVE_OF_DEC_2), [1947], 600, [false]))));
+  });
+});
+
+// faces.live.salSmileMix (M130 Call 218): Sal's own smile mix, holding what his smile adds and what it takes off his rest.
+describe("faces.live.salSmileMix", () => {
+  it("is in the config of today, in LIVE_KEYS, and returned by liveOf", () => {
+    const mix = (config.faces.live as unknown as { salSmileMix?: Record<string, number> }).salSmileMix;
+    expect(mix).toBeDefined();
+    expect(LIVE_KEYS).toContain("salSmileMix");
+    expect(LIVE_KEYS.length).toBe(39);
+    expect(liveOf(config).salSmileMix).toEqual(mix);
+  });
+
+  it("a config without it fails at the first face and names the key", () => {
+    const live: Record<string, unknown> = structuredClone(LIVE_OF_DEC_2);
+    delete live.salSmileMix;
+    expect(() => broad(withLive(live), [1947], 200)).toThrow("faces.live.salSmileMix");
+  });
+
+  it("keeps Vince and Donnie identical at smile 0, 0.5, and 1, and Sal identical at smile 0", () => {
+    const before = withLive({ ...structuredClone(config.faces.live as Record<string, unknown>), salSmileMix: structuredClone(liveOf(config).smileMix) });
+    const after = config;
+    const salRest = { sal_cigarClench: 1, mouthFrownLeft: 0.4, mouthFrownRight: 0.4, mouthShrugLower: 0.6 };
+
+    for (const man of ["Vince", "Donnie"] as const) {
+      const world = worldWith(1947, man, null);
+      for (const smile of [0, 0.5, 1]) {
+        const fBefore = faceAt({ man, world, tick: 120, config: before, performance: null, lastPerformance: null, seat: SEAT, body: { smile }, rest: REST });
+        const fAfter = faceAt({ man, world, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile }, rest: REST });
+        expect(fAfter.shapes, `${man} smile=${smile}`).toEqual(fBefore.shapes);
+      }
+    }
+
+    const salWorld = worldWith(1947, "Sal", null);
+    const salBefore0 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: before, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 0 }, rest: salRest });
+    const salAfter0 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 0 }, rest: salRest });
+    expect(salAfter0.shapes).toEqual(salBefore0.shapes);
+
+    const salAfter1 = faceAt({ man: "Sal", world: salWorld, tick: 120, config: after, performance: null, lastPerformance: null, seat: SEAT, body: { smile: 1 }, rest: salRest });
+    expect(salAfter1.shapes.mouthSmileLeft).toBeCloseTo(0.95, 6);
+    expect(salAfter1.shapes.mouthSmileRight).toBeCloseTo(0.95, 6);
+    expect(salAfter1.shapes.cheekSquintLeft).toBeCloseTo(0.55, 6);
+    expect(salAfter1.shapes.cheekSquintRight).toBeCloseTo(0.55, 6);
+    expect(salAfter1.shapes.jawOpen).toBeCloseTo(0.12, 6);
+    expect(salAfter1.shapes.mouthFrownLeft ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter1.shapes.mouthFrownRight ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter1.shapes.mouthShrugLower ?? 0).toBeCloseTo(0, 6);
+    expect(salAfter1.shapes.sal_cigarClench).toBeCloseTo(0.75, 6);
   });
 });
 

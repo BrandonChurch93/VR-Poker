@@ -194,7 +194,8 @@ MEASURED Dec 2, 2026, 6:42 AM MT (`tests/faces.config.test.ts`): a broad run of 
 | `faces.live.temperMix` | brows down 0.6, squint 0.3, sneer 0.25, frown 0.3, press 0.25 | shape values at the top temper step | The scowl between lines; a lower step shows its share |
 | `faces.live.tellMixes` | one mix a tell of `game.men`, largest value 0.35 | shape values | What each tell puts in the face |
 | `faces.live.stillTells` | `vince_toothpick_stops`, `donnie_goes_quiet` | names | Tells under which the eyes stop darting |
-| `faces.live.puffMix`, `smileMix`, `browUpMix`, `browDownMix` | largest value 0.7 | shape values at a body number of 1 | What the scene's `body` numbers put in the face |
+| `faces.live.puffMix`, `smileMix`, `browUpMix`, `browDownMix` | largest value 0.7 | shape values at a body number of 1 | What the scene's `body` numbers put in the face (`smileMix` is for Vince and Donnie) |
+| `faces.live.salSmileMix` | mouthSmile 0.95, cheekSquint 0.55, jawOpen 0.12; takes off rest: mouthFrown -0.4, mouthShrugLower -0.6, sal_cigarClench -0.25 (largest value 0.95) | shape values at a body number of 1 (signed; clamped 0 to `maxShapeValue` in `face.ts`) | What `body.smile` puts on Sal's face, adding his smile and easing off his resting frown, lower shrug, and part of his cigar clench |
 
 Two more are not live numbers but the head's own, held as `HEAD_NUMBERS_STATED` until the head file carries them (requests 1 and 2): `eyeTurnDegrees` in 30, out 32, up 22, down 26; `blinkShutAt` 1 and 1.
 

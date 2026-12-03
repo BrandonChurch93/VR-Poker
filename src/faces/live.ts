@@ -62,6 +62,7 @@ export interface LiveNumbers {
   stillTells: string[];
   puffMix: Mix;
   smileMix: Mix;
+  salSmileMix: Mix;
   browUpMix: Mix;
   browDownMix: Mix;
 }
@@ -76,7 +77,7 @@ export const LIVE_KEYS = [
   "shoulderMaxDegrees", "eyeUse", "dartDegrees", "glanceHoldSeconds", "glanceAwaySeconds", "glanceDegrees", "listenDelaySeconds",
   "listenRiseSeconds", "listenHoldSeconds", "listenFallSeconds", "listenShakeDegrees", "laughBreath", "laughBreathSeconds",
   "lineEaseSeconds", "accentSettle", "listenMixes", "temperMix", "tellMixes", "stillTells", "puffMix", "smileMix", "browUpMix", "browDownMix",
-  "neckShare",
+  "neckShare", "salSmileMix",
 ] as const;
 
 const checked = new WeakMap<object, LiveNumbers>();
@@ -564,7 +565,7 @@ export const addsAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c
   add(adds, listen.mix, listen.amount);
   if (body) {
     add(adds, L.puffMix, clamp(body.puff ?? 0, 0, 1));
-    add(adds, L.smileMix, clamp(body.smile ?? 0, 0, 1));
+    add(adds, man === "Sal" ? L.salSmileMix : L.smileMix, clamp(body.smile ?? 0, 0, 1));
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
   }

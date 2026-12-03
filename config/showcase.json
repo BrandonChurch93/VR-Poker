@@ -963,6 +963,17 @@
         "cheekSquintLeft": 0.4,
         "cheekSquintRight": 0.4
       },
+      "salSmileMix": {
+        "mouthSmileLeft": 0.95,
+        "mouthSmileRight": 0.95,
+        "cheekSquintLeft": 0.55,
+        "cheekSquintRight": 0.55,
+        "jawOpen": 0.12,
+        "mouthFrownLeft": -0.4,
+        "mouthFrownRight": -0.4,
+        "mouthShrugLower": -0.6,
+        "sal_cigarClench": -0.25
+      },
       "browUpMix": {
         "browInnerUp": 0.6,
         "browOuterUpLeft": 0.6,
@@ -1008,7 +1019,8 @@
         "tellMixes": "Unit: shape values. What each tell puts in the face.",
         "stillTells": "Unit: names. Tells under which the eyes stop darting.",
         "puffMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
-        "smileMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
+        "smileMix": "Unit: shape values at a body number of 1. What the scene's `body.smile` puts in the face for Vince and Donnie.",
+        "salSmileMix": "Unit: signed shape values at a body number of 1 (clamped 0 to faces.checks.maxShapeValue in src/faces/face.ts). What the scene's `body.smile` puts on Sal's face: adds his smile, cheek squint, and slight jaw parting while taking off his resting mouthFrown, mouthShrugLower, and part of sal_cigarClench (M130 Call 218).",
         "browUpMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face.",
         "browDownMix": "Unit: shape values at a body number of 1. What the scene's `body` numbers put in the face."
       }
