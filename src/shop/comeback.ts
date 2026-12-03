@@ -87,8 +87,8 @@ export interface RecoveryState {
   room: RoomTransientState;
 }
 
-export const CAMERA_RECHARGE_SECONDS = 2.0;
-export const PRINT_DEVELOP_SECONDS = 3.0;
+export const CAMERA_RECHARGE_SECONDS = config.shop.cameraRechargeSeconds;
+export const PRINT_DEVELOP_SECONDS = config.shop.printDevelopSeconds;
 
 const freshManPhysical = (): ManPhysicalState => ({
   frostedUntilTick: null,

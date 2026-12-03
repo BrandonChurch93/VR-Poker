@@ -230,11 +230,16 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
       shop.useItem({ item: "darts", kind: "throw_at_man", man, caught: false });
       shop.useItem({ item: "ball", kind: "throw_at_man", man, hitHead: false, freeHandInReach: false });
       shop.useItem({ item: "quarters", kind: "throw_at_man", man });
+      shop.onHandEnd();
       shop.advanceTicks(secondsToTicks(CAMERA_RECHARGE_SECONDS) + 1);
       shop.useItem({ item: "camera", kind: "snap", centerMan: man });
+      shop.onHandEnd();
       shop.useItem({ item: "hairspray", kind: "spray", men: [man] });
+      shop.onHandEnd();
       shop.useItem({ item: "firecrackers", kind: "throw_single", man });
+      shop.onHandEnd();
       shop.useItem({ item: "extinguisher", kind: "blast", men: [man] });
+      shop.onHandEnd();
       shop.advanceTicks(gap);
     }
     shop.useItem({ item: "darts", kind: "throw_board", bullseye: true, byPlayer: true });
@@ -243,7 +248,9 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
     shop.useItem({ item: "ball", kind: "throw_at_man", man: "Sal", hitHead: true });
     shop.useItem({ item: "boombox", kind: "play" });
     shop.useItem({ item: "boombox", kind: "stop" });
+    shop.onHandEnd();
     shop.useItem({ item: "hairspray", kind: "spray_through_flame", men: ["Sal", "Vince", "Donnie"] });
+    shop.onHandEnd();
     shop.useItem({ item: "flare", kind: "strike" });
     shop.useItem({ item: "firecrackers", kind: "light_string" });
     shop.useItem({ item: "bottle_rocket", kind: "launch" });
@@ -252,11 +259,14 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
     // Clippers & tonic (all 16 hair events)
     shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Donnie" }); // nothing.donnie
     shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Vince" }); // nothing.vince
+    shop.onHandEnd();
     shop.useItem({ item: "clippers", kind: "cut", man: "Donnie", zone: "mullet" });
     shop.useItem({ item: "clippers", kind: "cut", man: "Donnie", zone: "mustache" });
     shop.useItem({ item: "clippers", kind: "cut", man: "Donnie", zone: "skin" });
     shop.useItem({ item: "clippers", kind: "cut", man: "Vince", zone: "hair" });
+    shop.onHandEnd();
     shop.useItem({ item: "clippers", kind: "cut", man: "Vince", zone: "skin" });
+    shop.onHandEnd();
     shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "sides" });
     shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "bald" });
     shop.useItem({ item: "clippers", kind: "cut", man: "Sal", zone: "skin" });
@@ -285,6 +295,7 @@ describe("shop.items — all 18 items and 125 script/shop_events.json parity", (
       shop.handOnMan({ kind: "throw_peanut", man });
       shop.onHandEnd();
       shop.handOnMan({ kind: "throw_cards", man });
+      shop.onHandEnd();
       shop.handOnMan({ kind: "throw_cash", man, stacks: 1 });
       shop.handOnMan({ kind: "throw_other", man });
       shop.onHandEnd();

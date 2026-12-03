@@ -70,7 +70,23 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   const level1TalkActive = world.talk.speaking.some(
     (line) => line.momentId !== null && MOMENT.get(line.momentId)?.level === 1,
   );
-  return { level1TalkActive, salDealing };
+  const gameMoneySpent: { readonly to: string; readonly stacks: number; readonly what: string }[] = [];
+  let gameSpendRefused = false;
+  for (const h of world.game.happenings) {
+    if (h.kind === "money_spent") {
+      gameMoneySpent.push({ to: h.to, stacks: h.stacks, what: h.what });
+    } else if (h.kind === "move_refused" && h.tried === "spend") {
+      gameSpendRefused = true;
+    }
+  }
+  return {
+    level1TalkActive,
+    salDealing,
+    nightOver: world.game.over,
+    deferSpendToGame: true,
+    gameMoneySpent,
+    gameSpendRefused,
+  };
 };
 
 const handlePress = (engine: ShopEngine, press: string): void => {

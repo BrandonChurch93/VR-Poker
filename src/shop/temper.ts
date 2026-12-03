@@ -98,19 +98,29 @@ export const tierForStep = (step: number, maxSteps: number = config.shop.tempers
  *   returns light slap/pat or throws peanut). `temper.<man>.3` raised ONLY when the act succeeded.
  * - Zero violence/injury; player's view never moves.
  */
-/** True when the event represents a direct reach toward Vince that he dodges/blocks while in dodge stance (kit/13-SHOP.md:104). */
-export const isReachTowardVince = (eventName: string, heldItem: HeldItemContext | null): boolean => {
-  if (heldItem !== null) return true;
-  return (
-    eventName === "hands.slap.vince" ||
-    eventName === "hands.fist.vince" ||
-    eventName === "hands.pat.vince" ||
-    eventName === "hands.hair.vince" ||
-    eventName === "hands.cutter.vince" ||
-    eventName === "hands.jacket.vince" ||
-    eventName.startsWith("hands.grab.") && eventName.endsWith(".vince")
-  );
-};
+/**
+ * Exact set of events in `script/shop_events.json` that are a direct reach toward Vince
+ * (the player's hand going to him, bare or holding a thing — `kit/13-SHOP.md:104`).
+ * Anything thrown, poured, sprayed, or photographed from the seat is NOT in this set.
+ */
+export const VINCE_REACH_EVENTS: ReadonlySet<string> = new Set([
+  "use.lighter.flame.vince",
+  "use.clippers.hair.vince",
+  "use.clippers.skin.vince",
+  "hands.slap.vince",
+  "hands.fist.vince",
+  "hands.pat.vince",
+  "hands.hair.vince",
+  "hands.jacket.vince",
+  "hands.cutter.vince",
+  "hands.grab.toothpick.vince",
+  "hands.grab.glass.vince",
+  "hands.grab.cards.vince",
+  "hands.grab.money.vince",
+]);
+
+/** True when the event is a direct reach toward Vince, decided strictly by the act (not `heldItem !== null`). */
+export const isReachTowardVince = (eventName: string): boolean => VINCE_REACH_EVENTS.has(eventName);
 
 export const resolveTemperEvent = (
   state: TemperState,
@@ -147,12 +157,18 @@ export const resolveTemperEvent = (
   }
   state.lastEventTick.set(eventName, tick);
 
-  // Vince in rest-of-hand dodge/block stance (kit/13-SHOP.md:104): until the hand is over,
-  // he dodges or blocks every reach toward him and says nothing.
-  if (man === "Vince" && state.vinceDodgingThisHand && isReachTowardVince(eventName, options.heldItem ?? null)) {
+  // Vince in rest-of-hand dodge/block stance (kit/13-SHOP.md:104):
+  // - Every direct reach toward him is dodged/blocked: nothing lands on him and he says nothing.
+  // - Anything thrown, poured, sprayed, or photographed from the seat is NOT a reach: it lands as
+  //   on any other hand (its physical effects and actSounds apply), and "He says nothing" still
+  //   holds until the hand is over.
+  if (man === "Vince" && state.vinceDodgingThisHand) {
     const cur = state.temper.Vince;
-    state.botheredThisHand.Vince = true;
-    state.handsUnbothered.Vince = 0;
+    const isReach = isReachTowardVince(eventName);
+    if (isReach || row.temper > 0) {
+      state.botheredThisHand.Vince = true;
+      state.handsUnbothered.Vince = 0;
+    }
     return {
       debounced: false,
       event: eventName,
@@ -161,10 +177,10 @@ export const resolveTemperEvent = (
       newTemper: cur,
       tier: tierForStep(cur, maxSteps),
       raisedEvents: [],
-      sounds: [],
-      answerBack: { kind: "vince_dodge_block" },
+      sounds: isReach ? [] : [...(options.actSounds ?? [])],
+      answerBack: isReach ? { kind: "vince_dodge_block" } : { kind: "none" },
       spend: null,
-      dodgedByVince: true,
+      dodgedByVince: isReach,
       injured: false,
       playerViewMoved: false,
     };
@@ -179,6 +195,11 @@ export const resolveTemperEvent = (
     row.moment !== null && needsTrue && !state.spokenMomentsTonight.has(row.moment);
   if (ownMomentGivesLine && row.moment !== null) {
     state.spokenMomentsTonight.add(row.moment);
+    // C6.m04 ("1st time; he throws one back at you") plays Donnie's returned peanut landing in front
+    // of the player at any temper step (kit/addenda/001-shop-lines.md:129; kit/13-SHOP.md:106,108).
+    if (eventName === "hands.peanut.donnie") {
+      sounds.push({ id: "peanut.land", tick, source: "seat:You" });
+    }
   }
 
   // Events with no target man or temper 0 do not bother the man (temper rule 3).
@@ -263,15 +284,18 @@ export const resolveTemperEvent = (
       // - C6.m04 (first peanut hit tonight) already includes the peanut throw once (kit/13:108; addendum 001:129).
       if (eventName === "hands.slap.donnie" || eventName === "hands.fist.donnie") {
         answerBack = { kind: "donnie_return_slap" };
-        sounds.push({ id: "hit.slap", tick, source: "Donnie" });
+        // kit/13-SHOP.md:105: plays at the player's cheek (resolved in ShopEngine.syncWorld).
+        sounds.push({ id: "hit.slap", tick, source: "player.cheek" });
       } else if (eventName === "hands.pat.donnie") {
         answerBack = { kind: "donnie_return_pat" };
-        sounds.push({ id: "hit.pat", tick, source: "Donnie" });
+        // kit/13-SHOP.md:105: plays at the player's shoulder (resolved in ShopEngine.syncWorld).
+        sounds.push({ id: "hit.pat", tick, source: "player.shoulder" });
       } else {
         answerBack = { kind: "donnie_throw_peanut" };
         const alreadyDoneByC6 = eventName === "hands.peanut.donnie" && ownMomentGivesLine;
         if (!alreadyDoneByC6) {
-          sounds.push({ id: "peanut.land", tick, source: "Donnie" });
+          // kit/13-SHOP.md:106: peanut flies past the player or lands in front of him on the felt.
+          sounds.push({ id: "peanut.land", tick, source: "seat:You" });
         }
       }
       const t3 = "temper.donnie.3";

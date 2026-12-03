@@ -3,6 +3,7 @@ import { config } from "../src/core/config";
 import { Game } from "../src/game/game";
 import {
   createShopEngine,
+  nonPotDollars,
   REACH_UNDER_SECONDS,
   secondsToTicks,
   SHOP_ITEMS,
@@ -20,8 +21,10 @@ describe("shop.buying — payment, roll breaking, Sal serve queue, and maxLooseO
       const buy = shop.buyDirect(item.id);
       expect(buy.payment?.ok).toBe(true);
       expect(buy.order).not.toBeNull();
-      // Money is NOT taken at the Buy tap; Sal takes it when he reaches for the money (kit/13-SHOP.md:37).
-      expect(shop.availableDollars).toBe(beforeDollars);
+      // Money is NOT taken from the wallet at the Buy tap; Sal takes it when he reaches for the money (kit/13-SHOP.md:37).
+      // The net available sum (availableDollars) immediately reserves the unpaid queued order so the Buy button and order check agree.
+      expect(nonPotDollars(shop.wallet)).toBe(beforeDollars);
+      expect(shop.availableDollars).toBe(beforeDollars - item.price);
       expect(shop.wallet.potDollars).toBe(100);
 
       const { delivered } = shop.advanceTicks(serveTicks);

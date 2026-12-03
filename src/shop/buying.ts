@@ -29,7 +29,7 @@ export interface PaymentFailure {
 
 export type PaymentResult = PaymentSuccess | PaymentFailure;
 
-export type ServePhase = "queued" | "reaching_under" | "sliding" | "delivered";
+export type ServePhase = "queued" | "taking_payment" | "reaching_under" | "sliding" | "delivered";
 
 export interface PendingServe {
   readonly orderId: string;
@@ -69,6 +69,17 @@ export interface ServeGate {
   readonly level1TalkActive: boolean;
   /** True while Sal is actively dealing cards. Sal never serves while dealing. */
   readonly salDealing: boolean;
+  /** True when the night is over (`src/game/system.ts:119` skips spends). */
+  readonly nightOver?: boolean;
+  /**
+   * When true (live engine with GameSystem), Sal emits the `ShopSpend` to `game` and waits
+   * for `game`'s `money_spent` happening before reaching under (`kit/13-SHOP.md:37`).
+   */
+  readonly deferSpendToGame?: boolean;
+  /** `money_spent` events emitted by `game` on this tick. */
+  readonly gameMoneySpent?: readonly { readonly to: string; readonly stacks: number; readonly what: string }[];
+  /** True if `game` emitted `move_refused` with `tried === "spend"` on this tick. */
+  readonly gameSpendRefused?: boolean;
 }
 
 export interface ServeStepOutput {
@@ -85,8 +96,8 @@ export interface ServeStepOutput {
   readonly evictedUids: string[];
 }
 
-export const REACH_UNDER_SECONDS = 0.6;
-export const SLIDE_ACROSS_SECONDS = 0.7;
+export const REACH_UNDER_SECONDS = config.shop.reachUnderSeconds;
+export const SLIDE_ACROSS_SECONDS = config.shop.slideAcrossSeconds;
 
 export const createBuyingState = (): BuyingState => ({
   queue: [],
@@ -105,6 +116,21 @@ export const nonPotDollars = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig 
 
 export const nonPotStacks = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
   Math.max(0, wallet.looseStacks) + Math.max(0, wallet.rolls) * rollStacksValue(c);
+
+/**
+ * Net non-pot money available for the shop: off-pot wallet dollars minus any unpaid queued orders.
+ * Shared by both the Buy button display/tap check and `placePurchaseOrder` so the two never disagree.
+ */
+export const netAvailableDollars = (
+  buying: Readonly<BuyingState>,
+  wallet: Readonly<PlayerWallet>,
+  c: ShowcaseConfig = config,
+): number => {
+  const queuedUnpaidDollars = buying.queue
+    .filter((o) => !o.paid)
+    .reduce((sum, o) => sum + o.paidDollars, 0);
+  return Math.max(0, nonPotDollars(wallet, c) - queuedUnpaidDollars);
+};
 
 /**
  * Takes `priceDollars` from the player's non-pot money stacks, breaking rolls and returning
@@ -201,10 +227,7 @@ export const placePurchaseOrder = (
   const stackVal = c.game.stackValue;
   const stacksNeeded = priceInStacks(item.id, c);
   const actualDollars = stacksNeeded * stackVal;
-  const queuedUnpaidDollars = buying.queue
-    .filter((o) => !o.paid)
-    .reduce((sum, o) => sum + o.paidDollars, 0);
-  const available = Math.max(0, nonPotDollars(wallet, c) - queuedUnpaidDollars);
+  const available = netAvailableDollars(buying, wallet, c);
   if (available < actualDollars) {
     return {
       payment: { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available },
@@ -257,24 +280,69 @@ export const stepServeQueue = (
   const delivered: ServeStepOutput["delivered"] = [];
   const evictedUids: string[] = [];
 
-  const reachTicks = secondsToTicks(REACH_UNDER_SECONDS, c);
-  const slideTicks = secondsToTicks(SLIDE_ACROSS_SECONDS, c);
+  const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
+  const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
+
+  // Resolve any order currently waiting for `game` to confirm its spend (`taking_payment`).
+  const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
+  if (takingIdx >= 0) {
+    const taking = buying.queue[takingIdx];
+    if (gate.nightOver) {
+      // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop without serving.
+      buying.queue.splice(takingIdx, 1);
+    } else {
+      const confirmed = (gate.gameMoneySpent ?? []).some(
+        (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
+      );
+      if (confirmed) {
+        // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
+        taking.paid = true;
+        taking.phase = "reaching_under";
+        taking.phaseSinceTick = tick;
+        sounds.push({ id: "shop.under", tick, source: "Sal" });
+      } else if (gate.gameSpendRefused) {
+        // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
+        buying.queue.splice(takingIdx, 1);
+        events.push("buy.short");
+      } else if (tick > taking.phaseSinceTick) {
+        // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
+        buying.queue.splice(takingIdx, 1);
+        events.push("buy.short");
+      }
+    }
+  }
 
   // Find active serve in progress, if any.
-  let active = buying.queue.find((o) => o.phase === "reaching_under" || o.phase === "sliding");
+  let active = buying.queue.find(
+    (o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding",
+  );
 
-  // Start the next queued serve only at a level-1 talk gap and never while dealing.
-  if (!active && !gate.level1TalkActive && !gate.salDealing) {
+  // Start the next queued serve only at a level-1 talk gap, never while dealing, and never after night over.
+  if (!active && !gate.level1TalkActive && !gate.salDealing && !gate.nightOver) {
     while (true) {
       const nextIdx = buying.queue.findIndex((o) => o.phase === "queued");
       if (nextIdx < 0) break;
       const next = buying.queue[nextIdx];
       if (!next.paid) {
+        if (gate.deferSpendToGame) {
+          if (wallet && nonPotDollars(wallet, c) < next.paidDollars) {
+            // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
+            buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
+            continue;
+          }
+          spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
+          next.phase = "taking_payment";
+          next.phaseSinceTick = tick;
+          active = next;
+          break;
+        }
         if (wallet) {
           const paid = takePayment(wallet, next.paidDollars, c);
           if (!paid.ok) {
-            // Player no longer has enough non-pot money when Sal goes to reach for it: drop silently (kit/13-SHOP.md:36).
+            // Too little non-pot money when Sal comes to serve: drop and answer with `buy.short` (`kit/13-SHOP.md:38`).
             buying.queue.splice(nextIdx, 1);
+            events.push("buy.short");
             continue;
           }
         }

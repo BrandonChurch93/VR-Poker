@@ -7,8 +7,6 @@ import {
   applyFrost,
   applySoot,
   applyWet,
-  CAMERA_RECHARGE_SECONDS,
-  PRINT_DEVELOP_SECONDS,
   registerDisplacedObject,
   type RecoveryState,
 } from "./comeback";
@@ -77,12 +75,14 @@ export type ItemUseAction =
   | { readonly item: "firecrackers"; readonly kind: "throw_single"; readonly man: ManName }
   | { readonly item: "bottle_rocket"; readonly kind: "launch" }
   | { readonly item: "bottle_rocket"; readonly kind: "spent" }
+  | { readonly item: "extinguisher"; readonly kind: "pull_pin" }
   | {
       readonly item: "extinguisher";
-      readonly kind: "blast";
+      readonly kind: "squeeze" | "blast";
       readonly men: readonly ManName[];
       readonly displacedProtected?: readonly { id: string; kind: string }[];
     }
+  | { readonly item: "extinguisher"; readonly kind: "release" }
   | { readonly item: "clippers"; readonly kind: "switch_on" }
   | { readonly item: "clippers"; readonly kind: "switch_off" }
   | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
@@ -337,7 +337,7 @@ export const applyItemUseAction = (
       return { events: [{ event: `use.quarters.hit.${manKey(action.man)}` }], sounds, notes };
 
     case "camera": {
-      const rechargeTicks = secondsToTicks(CAMERA_RECHARGE_SECONDS, c);
+      const rechargeTicks = secondsToTicks(c.shop.cameraRechargeSeconds, c);
       if (
         recovery.room.lastCameraFlashTick !== null &&
         tick - recovery.room.lastCameraFlashTick < rechargeTicks
@@ -353,7 +353,7 @@ export const applyItemUseAction = (
         id: `print_${recovery.room.nextPrintSeq++}`,
         tick,
         subject: action.centerMan,
-        developedAtTick: tick + secondsToTicks(PRINT_DEVELOP_SECONDS, c),
+        developedAtTick: tick + secondsToTicks(c.shop.printDevelopSeconds, c),
       });
       while (recovery.room.prints.length > c.shop.printsKept) {
         recovery.room.prints.shift();
@@ -499,10 +499,18 @@ export const applyItemUseAction = (
       return { events: [{ event: "use.bottle_rocket.spent" }], sounds, notes };
 
     case "extinguisher":
-      sounds.push({ id: "ext.pin", tick, source: "extinguisher" });
+      // kit/13-SHOP.md:79: two acts — "Pull the pin, squeeze", then release; the hand gives the times and no delay is invented.
+      if (action.kind === "pull_pin") {
+        sounds.push({ id: "ext.pin", tick, source: "extinguisher" });
+        return { events: [], sounds, notes: ["extinguisher_pin_pulled"] };
+      }
+      if (action.kind === "release") {
+        sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "stop" });
+        sounds.push({ id: "ext.end", tick, source: "extinguisher" });
+        return { events: [], sounds, notes: ["extinguisher_released"] };
+      }
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
-      sounds.push({ id: "ext.blast", tick, source: "extinguisher" });
-      sounds.push({ id: "ext.end", tick, source: "extinguisher" });
+      sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play" });
       // Puts out flare, lighter, cigar, and any soot fire (kit/13-SHOP.md §5).
       recovery.room.flareLitUntilTick = null;
       recovery.room.lighterLit = false;

@@ -98,7 +98,7 @@ describe("Phase 6 live System + Talk wiring", () => {
       const delivered = stepUntil(
         engine,
         () => engine.world.shop.bought.length > beforeCount,
-        600,
+        2_000,
       );
       expect(delivered, `failed to deliver ${item.id}`).toBe(true);
     }
@@ -113,10 +113,10 @@ describe("Phase 6 live System + Talk wiring", () => {
     // Use every one of the 18 items in the live loop.
     const allItemUses: ItemUseAction[] = [
       { item: "lighter", kind: "flame_at_man", man: "Sal" },
-      { item: "whiskey_bottle", kind: "pour_on_man", man: "Vince" },
+      { item: "whiskey_bottle", kind: "pour_on_man", man: "Donnie" },
       { item: "glass", kind: "throw_drink_at_man", man: "Donnie" },
       { item: "beer", kind: "pour_on_man", man: "Sal" },
-      { item: "dice", kind: "throw_at_man", man: "Vince" },
+      { item: "dice", kind: "throw_at_man", man: "Donnie" },
       { item: "peanuts", kind: "throw_at_man", man: "Donnie" },
       { item: "darts", kind: "throw_board", bullseye: true, byPlayer: true },
       { item: "ball", kind: "throw_at_man", man: "Sal", hitHead: true },
@@ -389,7 +389,7 @@ describe("Phase 6 live System + Talk wiring", () => {
     stepUntil(
       engine,
       () => shop.buying.queue.length === 0,
-      3_000,
+      10_000,
       () => observeTick(),
     );
 

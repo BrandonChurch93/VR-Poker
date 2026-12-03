@@ -2,12 +2,13 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopSpend, World } from "../core/world";
+import type { ShopSpend, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
+import { placeOf } from "../sound/places";
 import {
   createBuyingState,
-  nonPotDollars,
+  netAvailableDollars,
   placePurchaseOrder,
   stepServeQueue,
   type BuyingState,
@@ -60,6 +61,7 @@ import {
 import {
   coolTempersOnHandEnd,
   createTemperState,
+  isReachTowardVince,
   resetTemperForNewNight,
   resolveTemperEvent,
   type HeldItemContext,
@@ -113,9 +115,9 @@ export class ShopEngine {
     this.temper = createTemperState();
   }
 
-  /** Total non-pot money available to spend in the shop. Pot money is never included. */
+  /** Net non-pot money available to spend in the shop (off-pot dollars minus unpaid queued orders). Pot money is never included. */
   get availableDollars(): number {
-    return nonPotDollars(this.wallet, this.config);
+    return netAvailableDollars(this.buying, this.wallet, this.config);
   }
 
   /** Talk condition: sal=bald (true until tonic grows Sal's hair; resets on new night). */
@@ -240,22 +242,47 @@ export class ShopEngine {
   // ---- Hands on men & 18 shop items ----
 
   handOnMan(action: HandOnManAction): ShopActionOutcome {
+    // Decide Vince's dodge BEFORE applying any physical mark or sound (kit/13-SHOP.md:104).
+    if (this.temper.vinceDodgingThisHand) {
+      const dodgedEvent = vinceReachEventForHand(action);
+      if (dodgedEvent !== null) {
+        const res = resolveTemperEvent(this.temper, this.wallet, dodgedEvent, this.tick, {}, this.config);
+        return {
+          effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
+          resolutions: [res],
+        };
+      }
+    }
     const effect = applyHandOnManAction(this.recovery, action, this.tick, this.config);
     const resolutions = this.resolveEffectEvents(effect);
-    const dodgedByVince = resolutions.some((r) => r.dodgedByVince);
     for (const s of effect.sounds) {
-      if (dodgedByVince && s.source === "Vince") continue;
       this.sounds.push(s);
     }
     return { effect, resolutions };
   }
 
   useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+    // Decide Vince's dodge BEFORE applying any physical mark (hair cut, frost, wet, etc.) or sound (kit/13-SHOP.md:104).
+    if (this.temper.vinceDodgingThisHand) {
+      const dodgedEvent = vinceReachEventForItem(action);
+      if (dodgedEvent !== null) {
+        const res = resolveTemperEvent(
+          this.temper,
+          this.wallet,
+          dodgedEvent,
+          this.tick,
+          { heldItem },
+          this.config,
+        );
+        return {
+          effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
+          resolutions: [res],
+        };
+      }
+    }
     const effect = applyItemUseAction(this.recovery, action, this.tick, heldItem, this.config);
     const resolutions = this.resolveEffectEvents(effect);
-    const dodgedByVince = resolutions.some((r) => r.dodgedByVince);
     for (const s of effect.sounds) {
-      if (dodgedByVince && s.source === "Vince") continue;
       this.sounds.push(s);
     }
     return { effect, resolutions };
@@ -314,9 +341,11 @@ export class ShopEngine {
     world.shop.spends = this.pendingSpends.splice(0, this.pendingSpends.length);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
       const s = this.sounds[i];
+      const placement = resolveSoundPlacement(s.source, world, this.config);
       addSound(world, {
         id: s.id,
-        source: s.source ?? null,
+        source: placement.source,
+        ...(placement.at ? { at: placement.at } : {}),
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
@@ -378,6 +407,76 @@ export class ShopEngine {
     return resolutions;
   }
 }
+
+const vinceReachEventForHand = (action: HandOnManAction): string | null => {
+  if (action.man !== "Vince") return null;
+  let event: string | null = null;
+  switch (action.kind) {
+    case "slap":
+      event = "hands.slap.vince";
+      break;
+    case "fist":
+      event = "hands.fist.vince";
+      break;
+    case "pat":
+      event = "hands.pat.vince";
+      break;
+    case "hair_ruffle":
+      event = "hands.hair.vince";
+      break;
+    case "cigar_cutter":
+      event = "hands.cutter.vince";
+      break;
+    case "grab":
+      if (action.thing === "toothpick") event = "hands.grab.toothpick.vince";
+      else if (action.thing === "glass") event = "hands.grab.glass.vince";
+      else if (action.thing === "cards") event = "hands.grab.cards.vince";
+      else if (action.thing === "money") event = "hands.grab.money.vince";
+      else if (action.thing === "jacket") event = "hands.jacket.vince";
+      break;
+    default:
+      event = null;
+  }
+  return event !== null && isReachTowardVince(event) ? event : null;
+};
+
+const vinceReachEventForItem = (action: ItemUseAction): string | null => {
+  let event: string | null = null;
+  if (action.item === "lighter" && action.kind === "flame_at_man" && action.man === "Vince") {
+    event = "use.lighter.flame.vince";
+  } else if (action.item === "clippers" && action.kind === "cut" && action.man === "Vince") {
+    event = action.zone === "hair" ? "use.clippers.hair.vince" : "use.clippers.skin.vince";
+  }
+  return event !== null && isReachTowardVince(event) ? event : null;
+};
+
+/**
+ * Resolves a shop sound's `source` into the `(source, at)` pair written into `world.sound.events`
+ * for the sound player (`src/sound/player.ts`).
+ * - `"player.cheek"` -> right cheek (Donnie sits at `+x`) relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
+ * - `"player.shoulder"` -> right shoulder relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
+ * - `"seat:You"` -> felt directly in front of the player (`kit/13-SHOP.md:106`).
+ */
+const resolveSoundPlacement = (
+  source: string | undefined,
+  world: Readonly<World>,
+  c: ShowcaseConfig,
+): { readonly source: string | null; readonly at: Vec3 | null } => {
+  if (source === "player.cheek") {
+    const h = world.hands.head.p;
+    return { source: "head", at: [h[0] + 0.08, h[1] - 0.05, h[2]] };
+  }
+  if (source === "player.shoulder") {
+    const h = world.hands.head.p;
+    return { source: "head", at: [h[0] + 0.18, h[1] - 0.22, h[2]] };
+  }
+  if (source === "seat:You") {
+    return { source: "seat:You", at: placeOf("seat:You", world, c) };
+  }
+  const resolvedSource = source ?? null;
+  const at = resolvedSource ? placeOf(resolvedSource, world, c) : null;
+  return { source: resolvedSource, at };
+};
 
 export const createShopEngine = (options: ShopEngineOptions = {}): ShopEngine =>
   new ShopEngine(options);
