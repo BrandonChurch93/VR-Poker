@@ -335,9 +335,11 @@ describe("the dealt cards name the seat they go to from Sal's own chair", () => 
       "sal.action.deal",
       "sal.action.deal-the-draw",
       "sal.trial.draw.one-card-to-donnie",
+      "sal.trial.draw.one-card-to-sal",
+      "sal.trial.draw.one-card-to-vince",
       "sal.trial.draw.one-card-to-you",
     ]);
-    expect(rows.length, "three deals, three draws and the trial's two pieces that flick one card").toBe(8);
+    expect(rows.length, "three deals, three draws and the trial's four pieces that flick one card").toBe(10);
     for (const row of rows) {
       for (const leaf of row.cardLeaves!) {
         const side = leaf.pose.split("_").pop()!;
@@ -347,9 +349,9 @@ describe("the dealt cards name the seat they go to from Sal's own chair", () => 
   });
 });
 
-describe("the draw as a chain of pieces (a TRIAL, the lead's M83, way B): three rows beside the three built draws", () => {
+describe("the draw as a chain of pieces (a TRIAL, the lead's M83, way B, way (ii)): ten rows beside the three built draws", () => {
   // The scene joins two rows with no blend: the piece before ends held in the pose the next one starts from, and the
-  // next one draws no step of that pose (`leadSteps` 0). Only "take the deck up" starts from the table.
+  // next one draws no step of that pose (`leadSteps` 0). Only "take the deck up" starts from the table with lead steps.
   type Piece = Row & {
     steps: number;
     chain?: { piece: string; to?: string; startPose: string; endPose: string; leadSteps: number };
@@ -359,22 +361,44 @@ describe("the draw as a chain of pieces (a TRIAL, the lead's M83, way B): three 
     throughPoints: number;
     reachShortM: number;
   };
-  it.skipIf(!existsSync(RECORD))("each piece says what it is, ends in `deck_hold`, and a card piece starts there with no lead step", () => {
+  it.skipIf(!existsSync(RECORD))("each piece says what it is, chains pose-to-pose with no lead step after take-up, and has zero counts", () => {
     const all = rowsOf() as Piece[];
     const pieces = all.filter((r) => r.chain);
-    expect(pieces.map((r) => r.id).sort()).toEqual(["sal.trial.draw.one-card-to-donnie", "sal.trial.draw.one-card-to-you", "sal.trial.draw.take-the-deck-up"]);
+    expect(pieces.map((r) => r.id).sort()).toEqual([
+      "sal.trial.draw.one-card-to-donnie",
+      "sal.trial.draw.one-card-to-sal",
+      "sal.trial.draw.one-card-to-vince",
+      "sal.trial.draw.one-card-to-you",
+      "sal.trial.draw.put-the-deck-down",
+      "sal.trial.draw.sweep-donnie",
+      "sal.trial.draw.sweep-sal",
+      "sal.trial.draw.sweep-vince",
+      "sal.trial.draw.sweep-you",
+      "sal.trial.draw.take-the-deck-up",
+    ]);
     for (const row of pieces) {
-      expect(row.chain!.endPose, `${row.id} ends in`).toBe("deck_hold");
       expect([row.layerPointsThrough, row.tablePointsIn, row.throughPoints, row.reachShortM], `${row.id}: its counts`).toEqual([0, 0, 0, 0]);
       if (row.chain!.piece === "one card") {
         expect(row.chain!.startPose, `${row.id} starts in`).toBe("deck_hold");
+        expect(row.chain!.endPose, `${row.id} ends in`).toBe("deck_hold");
         expect(row.chain!.leadSteps, `${row.id}: no step of its start pose`).toBe(0);
         expect(row.cardLeaves, `${row.id}: one card`).toHaveLength(1);
         expect(row.cardLeaves![0].to, `${row.id}: the seat`).toBe(row.chain!.to);
         expect(row.cardLeaves![0].step, `${row.id}: the card leaves inside the row`).toBeLessThan(row.steps);
-      } else {
-        expect(row.chain!.piece).toBe("take the deck up");
+      } else if (row.chain!.piece === "take the deck up") {
         expect(row.chain!.startPose).toBe("table");
+        expect(row.chain!.endPose).toBe("deck_hold");
+        expect(row.cardLeaves, `${row.id}: no card`).toBeUndefined();
+      } else if (row.chain!.piece === "put the deck down") {
+        expect(row.chain!.startPose).toBe("deck_hold");
+        expect(row.chain!.endPose).toBe("table");
+        expect(row.chain!.leadSteps).toBe(0);
+        expect(row.cardLeaves, `${row.id}: no card`).toBeUndefined();
+      } else {
+        expect(row.chain!.piece).toBe("take the old cards");
+        expect(row.chain!.startPose).toBe("table");
+        expect(row.chain!.endPose).toBe("table");
+        expect(row.chain!.leadSteps).toBe(0);
         expect(row.cardLeaves, `${row.id}: no card`).toBeUndefined();
       }
     }
