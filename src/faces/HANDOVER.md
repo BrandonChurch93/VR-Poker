@@ -55,7 +55,17 @@ it holds 1 through a laugh (pipeline/faces/lib/perform.mjs step 5, RULES 3; src/
 with 0.7 at a pulse the cigar stood deeper under the skin (6.13 mm against 4.52 mm, D1.14 at 0.533 s, head 2a7f5f47).
 Do not mend either number to match the other."
 
-A TRAP WHEN `main` MOVES WITH JOIN 32: READ BEFORE THE NEXT MERGE OF `main` (the lead, 5:26 PM MT; rehearsed here).
+THE TRAP OF JOIN 32: DONE FOR REAL ON THIS BRANCH AT 5:51 PM MT, BEFORE `main` MOVED (the lead's word, 5:45 PM MT:
+"Main will carry exactly that tree plus my records in `kit/`"). `agent/faces` now holds `origin/join/32` 814db8cf
+(merge 12ce44c2, this branch's own files kept at the 96 conflicts) and the revert of that revert (d098bbc0). MEASURED:
+`npm run faces -- --all` then moved no byte; `git diff --stat e09d3aba HEAD -- public/faces pipeline/faces
+pipeline/blender/sal src/faces 'tests/faces*' 'tests/pipeline-faces*'` printed NOTHING; `check` no FAIL. So when `main`
+moves to that tree, `git merge origin/main` here should bring only the lead's records in `kit/` and stop on nothing
+of the faces'. If it DOES stop, or if `git diff --stat <tip before> HEAD -- public/faces pipeline/faces
+pipeline/blender/sal` prints a line after it, the steps below are the way back. NEVER take d098bbc0 out of this
+branch: it is what carries the preset and the 93 rows to `main` on the day the branch is named for a join.
+
+A TRAP WHEN `main` MOVES WITH JOIN 32 (the lead, 5:26 PM MT; rehearsed here, then done for real, above).
 - WHAT HAPPENED (STATED by the lead, and MEASURED here on `origin/agent/core` and `origin/join/32` e1df9d50):
   `agent/core` has held this branch's 1c7e0e6d since 2:30 PM MT (the preset "open laugh" set to FACE C's nine numbers
   in `pipeline/blender/sal/sal.json`, 93 files of `public/faces`, `bake.json`, `choice.json`, four row records). So
@@ -364,8 +374,11 @@ THE EXACT NEXT STEPS FOR A FRESH OWNER (they hold over section 10 where the two 
    panel (jobs: `out/work/faces/sheet19/`; D1.r03's deepest before the bake: its third and sixth pulse, 6.65 and
    6.55 mm; F1.02's: its fourth pulse, 6.29 mm), and a fresh reviewer's reading of the laugh beside F1. And the list for the manager
    again if a curve moves (`chandiff.mjs` against main's files; the sha256 list of 658 as of 2551ea47 is sent).
-3. WHEN `main` MOVES WITH JOIN 32: do the five steps of "A TRAP WHEN `main` MOVES" above, with the revert's sha from
-   the lead: 814db8cfd554d008898967cdb1f141b6028ed12d (on `origin/join/32` since 5:33 PM MT; `main` had not moved at 5:37 PM MT). Do not push a merge of that `main` before the proof prints nothing.
+3. WHEN `main` MOVES WITH JOIN 32 (the lead: about 6:15 PM MT): the trap's steps are ALREADY DONE here against
+   `origin/join/32` 814db8cfd554d008898967cdb1f141b6028ed12d (12ce44c2, d098bbc0). So: `TIP=$(git rev-parse HEAD)`,
+   `git fetch origin`, the merge of `origin/main` with both messages, `npm run faces -- --all`, then
+   `git diff --stat $TIP HEAD -- public/faces pipeline/faces pipeline/blender/sal src/faces` and `git status --short`
+   must both print nothing. Do not push a merge of `main` before they do.
 4. THE HEAD: sheets 16T and 17T are on T1's head (below). The head moves on to T1 with m3 (r29, above). When that
    head is on `agent/blender-look` and the lead says so: a worktree at its commit, `rebuild_all.sh
    --only=ict_facekit` (2 min 38 s), the count jobs of `out/work/faces/t1/` and the stills jobs of
@@ -394,12 +407,23 @@ head built here in `out/work/`, no body built). 163 files: 161 passed, 1 FAILED,
   pipeline/blender/sal/make_body.sh quick` builds it); `tests/scene.sal.joined.test.ts` 13 of 14;
   `tests/scene.sal.played.test.ts`, `tests/scene.sal.loading.test.ts`, `tests/scene.sal.places.test.ts` 1 each (not
   the faces').
-- NOT run again as a whole suite after the clench pair came onto `agent/faces` (70110b74). What WAS run on the
-  merged branch, 5:37 PM MT, with Blender idle: `npx tsc --noEmit` exit 0; `npx vitest run tests/faces
-  tests/pipeline-faces`: 15 files, 127 tests: 119 passed, 8 skipped (the body test), 0 failed, 13.25 s; `npm run faces
-  -- --all` moved no byte; `npm run faces -- check`: no FAIL. A fresh owner's first whole run should give 164 files
-  and 1,736 tests (the 10 of `tests/pipeline-faces.clench.test.ts` added), the one failure above and the same
-  skipped: that is a sum, NOT a run.
+- THE WHOLE SUITE A SECOND TIME, alone, on e09d3aba (with the clench pair, BEFORE join 32 was merged in): MEASURED
+  5:38:41 to 5:51:00 PM MT, 12 min 19 s (737.27 s). 164 files: 162 passed, 1 FAILED, 1 skipped. 1,736 tests: 1,711
+  passed, 1 FAILED, 24 skipped. The one failure is the same one, by name: `tests/sound.notebuy.test.ts` > "what may be
+  bought on the note" > "the laugh's string is the script's, and the two rows are in the scene's order". The skipped
+  are the same 24 (`faces.body.sal` 8 of 8, `scene.sal.joined` 13, `scene.sal.played`, `.loading`, `.places` 1 each).
+  Log: `out/work/faces/five/suite2.log`.
+- NOT run as a whole after join 32 came in (12ce44c2, d098bbc0): UNKNOWN. What was run on that tip: SEE THE LAST
+  LINE OF THIS PART.
+
+THE LAST LINE OF THIS PART: THE BRANCH AS HANDED OVER (5:53 PM MT). `agent/faces` holds, in this order on top of
+983ecf1f: the hand-over's commits (a2a73442, 7a8f13c0, f07be260), the clench pair by its merge (70110b74), the
+contract's line (e09d3aba), join 32's tree 814db8cf (merge 12ce44c2), the revert of its revert (d098bbc0), and this
+text. MEASURED on that tip at 5:52 PM MT, nothing else running: `npm run faces -- --all` moved no byte (4 s);
+`npm run faces -- check`: no FAIL; `npx tsc --noEmit` exit 0; `npx vitest run tests/faces tests/pipeline-faces`: 15
+files, 127 tests: 119 passed, 8 skipped (the body test: no body built here), 0 failed, 12.98 s;
+`git status --short references/approved` printed nothing. `origin/main` was still 7c7f3f10.
+NOT ON `main`, ANY OF IT, but C6.21's mood fix, which rides in join 32 from `agent/faces-c621` 5cfb37b2.
 
 ### 0.0 AFTER THE LEAD'S RULINGS OF 3:25 PM MT (written about 3:40 PM MT): this holds over 0.1 to 0.3 and section 10
 
