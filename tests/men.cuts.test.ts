@@ -6,6 +6,15 @@
 //    of the three seeds), never written down as a number.
 // 2. No held thing leaves a hand without a move of its own: what a hand held at a cut is carried on his slice
 //    (world.men.<man>.carried) and travels to its own place.
+//    WHAT IS HELD AT A CUT (the lead's word of Dec 2, 2026, 6:59 PM MT; first seen with the room's street on,
+//    seed 2, tick 40048: Sal's puff, variant 2, gives the cigar back to his teeth by its own last key on the
+//    very step "call for the cards" cuts it). A thing the cut action's own pose no longer holds at the cut's
+//    tick is not counted as held at the cut: the cut action let it go itself, and nothing is carried. For
+//    every such thing the test asks that it stands, at the cut's tick, where the cut action's own pose at
+//    that tick puts it (the same point, to 1e-9 m), and it prints, night by night, how many such steps it
+//    left out, so a night that grows them is seen. The cut action's own pose is `poseOf` of his slice of
+//    the step before, asked for at the cut's tick. A thing with no place of its own out of a hand (not the
+//    cigar, not the glass: a peanut, a stack) is asked to be in no hand and not carried after the cut.
 // 3. The game does not move with it: the same night stepped with the cuts as they were before (the test
 //    switch `cutsForTest`) has the same game and the same talk on every tick.
 // "One tick" is one puppet step: the men's pose changes only there (clock.puppetStepHz).
@@ -34,7 +43,7 @@ interface Read {
   lastTick: number;
   /** A hash of the game's and the talk's slices, chained tick by tick. */
   game: string;
-  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
+  men: Record<ManName, { whole: Row; cut: Row; cuts: number; held: number; notCarried: string[]; leftOut: string[]; leftOutWrong: string[]; saidWrong: string[]; starts: number; beforesMany: number; beforesMost: number }>;
 }
 
 /** Where his hands and his two own things are: a thing is in the hand that holds it, on its way when a cut took it out, and else at its own place. */
@@ -47,17 +56,29 @@ const placesOf = (man: ManName, w: World) => {
     if (pose.holdsL === what) return pose.handL;
     return pose.carried.find((c) => c.what === what)?.at ?? home;
   };
-  return { pose, p: { handL: pose.handL as V, handR: pose.handR as V, glass: at("glass", glassHome), cigar: at("cigar", pose.mouth) } };
+  return { pose, glassHome, p: { handL: pose.handL as V, handR: pose.handR as V, glass: at("glass", glassHome), cigar: at("cigar", pose.mouth) } };
 };
+
+type Pose = ReturnType<typeof poseOf>;
+/** Where a pose puts a thing: the hand that holds it, its way when a cut carries it, else its own place (the cigar his mouth, the glass its place on the felt); null for a thing with no place of its own. */
+const thingIn = (pose: Pose, what: string, glassHome: V): V | null => {
+  if (pose.holdsR === what) return pose.handR as V;
+  if (pose.holdsL === what) return pose.handL as V;
+  const carried = pose.carried.find((c) => c.what === what);
+  if (carried) return carried.at as V;
+  return what === "cigar" ? (pose.mouth as V) : what === "glass" ? glassHome : null;
+};
+/** The most two points may differ and still be the same point: 1e-9 m, in mm. */
+const SAME_POINT_MM = 1e-6;
 
 const play = (seed: number, eased: boolean): Read => {
   cutsForTest.eased = eased;
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const men = {} as Read["men"];
-  const st = {} as Record<ManName, { prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
+  const st = {} as Record<ManName, { slice: World["men"][ManName] | null; prev: Record<Name, V> | null; held: (string | null)[]; fan: boolean; action: string; since: number; variant: number; until: number; cutAt: number; cur: Row; afterCut: boolean; hist: { action: string; variant: number; since: number }[] }>;
   for (const m of MEN) {
-    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
-    st[m] = { prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
+    men[m] = { whole: zero(), cut: zero(), cuts: 0, held: 0, notCarried: [], leftOut: [], leftOutWrong: [], saidWrong: [], starts: 0, beforesMany: 0, beforesMost: 0 };
+    st[m] = { slice: null, prev: null, held: [], fan: false, action: "", since: -1, variant: 0, until: -1, cutAt: -1e9, cur: zero(), afterCut: false, hist: [] };
   }
   let chain = createHash("sha256").update(String(seed)).digest("hex");
   let last = 0;
@@ -109,7 +130,20 @@ const play = (seed: number, eased: boolean): Read => {
           m.cutAt = w.tick;
           // What a hand held a step ago (his fan at rest in his left hand stays there and is not counted).
           const held = [m.held[1], m.fan ? null : m.held[0]].filter((h): h is string => h !== null && h !== undefined);
+          // The cut action's own pose at this tick: his slice of the step before, asked for now.
+          const own = m.slice === null ? null : poseOf(m.slice, w.tick, w.seed, CHARACTERS[man], config);
           for (const what of held) {
+            if (own !== null && own.holdsR !== what && own.holdsL !== what) {
+              // The cut action's own keys let it go on this very step: not held at the cut. It stands where they put it.
+              const where = `${man}'s ${what} at tick ${w.tick} (${m.action} cut by ${s.action})`;
+              o.leftOut.push(where);
+              const put = thingIn(own, what, now.glassHome);
+              const stands = thingIn(now.pose, what, now.glassHome);
+              if (put === null || stands === null) {
+                if (put !== stands) o.leftOutWrong.push(`${where}: the cut action's own pose has it ${put === null ? "in no hand" : "on its way"}, the pose after the cut ${stands === null ? "in no hand" : "in a hand or on its way"}`);
+              } else if (!(mm(put, stands) <= SAME_POINT_MM)) o.leftOutWrong.push(`${where}: it stands ${mm(put, stands).toFixed(6)} mm from where the cut action's own pose puts it`);
+              continue;
+            }
             o.held++;
             const goesOn = now.pose.carried.some((c) => c.what === what) || now.pose.holdsR === what || now.pose.holdsL === what;
             if (!goesOn) o.notCarried.push(`${man}'s ${what} at tick ${w.tick} (${m.action} cut by ${s.action})`);
@@ -133,6 +167,7 @@ const play = (seed: number, eased: boolean): Read => {
       }
       m.prev = now.p;
       m.held = [now.pose.holdsL, now.pose.holdsR];
+      m.slice = JSON.parse(JSON.stringify(s)) as typeof s;
       m.fan = now.pose.holdsL === "cards" && s.cards === "held";
     }
   }
@@ -184,6 +219,8 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
         const after = read(seed, true).men[man];
         held += after.held;
         expect(after.notCarried, `seed ${seed}`).toEqual([]);
+        // A thing the cut action let go itself on the cut's step stands where that action's own pose puts it.
+        expect(after.leftOutWrong, `seed ${seed}`).toEqual([]);
         lost += read(seed, false).men[man].notCarried.length;
       }
     }
@@ -191,6 +228,13 @@ describe("every cut eased (B237): whole nights of seeds 2, 1987 and 3", () => {
     expect(held).toBeGreaterThan(0);
     expect(lost).toBe(held);
     console.log(`MEASURED over the three nights: ${held} cuts with a thing in a hand; carried after: ${held}, before: ${held - lost}`);
+    for (const seed of SEEDS) {
+      const left = MEN.flatMap((man) => read(seed, true).men[man].leftOut);
+      const leftBefore = MEN.flatMap((man) => read(seed, false).men[man].leftOut);
+      // The same steps are left out both ways: what the cut action's own pose holds does not hang on the mend.
+      expect(leftBefore, `seed ${seed}`).toEqual(left);
+      console.log(`MEASURED seed ${seed}: ${left.length} steps left out of the count (the cut action's own key let the thing go on the cut's step)${left.length ? `: ${left.join("; ")}` : ""}`);
+    }
   }, 900_000);
 
   it("his slice says each cut: `cut` is true and `cutOf` names the action that was cut, its variant and its first tick; else false and null; and `before` names the action before at every start", () => {
