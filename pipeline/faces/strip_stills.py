@@ -11,12 +11,17 @@ the camera's places are those of its pose_stills.py:
 The picture is centred a little above the place where the cigar crosses the lips, so brows and chin are in it.
 For every still it also measures the cigar against the whole skin (see cigar_and_skin) and writes <folder>/cigar.json,
 and the eyes behind the lids (see eyes_and_lids) and writes <folder>/eyes.json. A job with "measureOnly": true draws nothing.
-It writes <folder>/<letter>_<view>.png and that file and nothing else, and reads no file under references/approved/.
+Beside the old count it reads the cigar's SIDE by lines cast from the camera (see cigar_side_by_lines and
+pipeline/faces/cigar_lines.py) for each view of the job and writes <folder>/cigar_lines.json.
+It writes <folder>/<letter>_<view>.png and those files and nothing else, and reads no file under references/approved/.
 """
 import json, math, os, struct, sys
 import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cigar_lines
 
 JOB = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 ROOT = os.getcwd()
@@ -72,7 +77,7 @@ sc.render.image_settings.file_format = "PNG"
 centre = Vector((0.0, place.y + 0.02, place.z + 0.022))
 os.makedirs(JOB["folder"], exist_ok=True)
 kb = head.data.shape_keys.key_blocks
-measures, eyes = {}, {}
+measures, eyes, lines = {}, {}, {}
 
 
 def eyes_and_lids():
@@ -129,7 +134,13 @@ def eyes_and_lids():
 def cigar_and_skin():
     """The cigar against the WHOLE skin of the head as it stands in this mix (every face of the mesh `head`, not the
     ring of lip points the ride was made from): how many of the cigar's points are under the skin, how deep the
-    deepest is, and how far the points that are outside stand from it at the nearest."""
+    deepest is, and how far the points that are outside stand from it at the nearest.
+    TWO FAULTS OF THIS COUNT (MEASURED Dec 2, 2026; it stays, with its name and its numbers, for the sheets that carry
+    them). 1. It is blind between 2 and 47 mm from the cigar's mouth end: the cigar's points stand in rings at 0, 2,
+    47, 57, 93, 103 and 105 mm, and the lip holds the cigar between the second and the third. 2. It can call a point
+    in the open air "under the skin": on T1's head (43088b4b) with main's file of D1.14 at 0.2 s it called 12 points
+    of the rings at 47 and 57 mm under the skin, 38 to 50 mm deep, because the nearest face of the skin was seen from
+    its back. For the cigar's side at the lip read cigar_side_by_lines, which has neither fault."""
     dg = bpy.context.evaluated_depsgraph_get()
     dg.update()
     he = head.evaluated_get(dg)
@@ -177,6 +188,104 @@ def cigar_and_skin():
             "topHalfPoints": top_n, "topHalfUnderTheSkin": top_under, "topHalfDeepestUnderMm": round(top_deepest * 1000, 2)}
 
 
+_PARTS = None
+
+
+def head_parts():
+    """The part of the face ("skin", "mouth_interior", ...) of every face of the mesh `head`, by the file's own
+    partNumbers and its `_PART` attribute; None when the file carries neither (then every face reads as skin)."""
+    global _PARTS
+    if _PARTS is None:
+        names = {v: k for k, v in (next(n for n in J["nodes"] if n.get("name") == "head").get("extras", {}).get("partNumbers") or {}).items()}
+        pa = head.data.attributes.get("_PART")
+        if not names or pa is None:
+            _PARTS = False
+        else:
+            per_point = [round(d.value) for d in pa.data]
+            _PARTS = []
+            for poly in head.data.polygons:
+                ps = [per_point[v] for v in poly.vertices]
+                _PARTS.append(names.get(max(set(ps), key=ps.count), "?"))
+    return _PARTS or None
+
+
+def cigar_side_by_lines():
+    """The cigar's SIDE against the lip in this mix, for each view of the job, by lines cast from the camera: one
+    line through the middle of every pixel of the still where the cigar can stand (the box of its points in that
+    view). The rule that reads a line and the still's tally are pipeline/faces/cigar_lines.py's, where they are
+    written out: `skinInsidePx` is the pixels where the cigar is seen and the outer side of the skin stands inside
+    it, by how far behind the cigar's surface (`byGap`); `thinPatchPx` is the pixels of the nearest band that have
+    that band on all four sides. Also where along the cigar those pixels are, in mm from its mouth end. The camera
+    is the still's own, so a pixel here is a pixel of the still. It draws nothing and calls nothing good."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    dg.update()
+    family = {cigar.name} | {c.name for c in cigar.children_recursive}
+    parts = head_parts()
+    pts = []
+    for o in [cigar] + list(cigar.children_recursive):
+        if o.type == "MESH":
+            oe = o.evaluated_get(dg)
+            pts += [oe.matrix_world @ v.co for v in oe.data.vertices]
+    # The cigar's long way is the line its points lie along (their first principal axis, in the world's frame; the
+    # mesh's own box is not square to it). The mouth end is the end further back (Blender's -Y is the front).
+    import numpy as np
+    wp = np.array([list(p) for p in pts])
+    mid = wp.mean(axis=0)
+    axis = np.linalg.svd(wp - mid, full_matrices=False)[2][0]
+    t = (wp - mid) @ axis
+    mouth = t.min() if (mid + axis * t.min())[1] > (mid + axis * t.max())[1] else t.max()
+    along = lambda p: abs(float((np.array(list(p)) - mid) @ axis) - mouth) * 1000
+    out = {}
+    for v in JOB["views"]:
+        d, dist = VIEWS[v]
+        d = Vector(d).normalized()
+        far = dist if dist is not None else 1.2
+        eye = centre + d * far
+        fwd = -d
+        right = fwd.cross(Vector((0, 0, 1))).normalized()
+        up = right.cross(fwd).normalized()
+        xs, ys = [], []
+        for p in pts:
+            q = p - eye
+            z = q.dot(fwd)
+            xs.append(W / 2 + q.dot(right) / z * far / ACROSS * W)
+            ys.append(H / 2 - q.dot(up) / z * far / ACROSS * W)
+        x0, x1 = max(0, int(min(xs)) - 2), min(W, int(max(xs)) + 3)
+        y0, y1 = max(0, int(min(ys)) - 2), min(H, int(max(ys)) + 3)
+        read, where = {}, []
+        for py in range(y0, y1):
+            for px in range(x0, x1):
+                tgt = centre + right * ((px + 0.5 - W / 2) / W * ACROSS) + up * ((H / 2 - py - 0.5) / W * ACROSS)
+                dr = (tgt - eye).normalized()
+                hits, o, first = [], eye.copy(), None
+                for _ in range(8):
+                    ok, at, nor, idx, obj, _m = sc.ray_cast(dg, o, dr)
+                    if not ok:
+                        break
+                    thing = "cigar" if obj.name in family else obj.name
+                    if not hits and thing != "cigar":
+                        break
+                    part = (parts[idx] if parts and idx < len(parts) else "skin") if thing == "head" else ""
+                    hits.append([thing, part, (at - eye).length * 1000, nor.dot(-dr)])
+                    first = first or at.copy()
+                    o = at + dr * 2e-5
+                    if thing == "head":
+                        break
+                got = cigar_lines.read_line(hits)
+                if got is not None:
+                    read[(px, py)] = got
+                    if got[0] == "skin":
+                        where.append((along(first), px, py))
+        t = cigar_lines.tally(read)
+        t["alongFromMouthEndMm"] = [round(min(a for a, _x, _y in where), 1), round(max(a for a, _x, _y in where), 1)] if where else None
+        t["pixelBox"] = [min(x for _a, x, _y in where), min(y for _a, _x, y in where), max(x for _a, x, _y in where), max(y for _a, _x, y in where)] if where else None
+        t["mmPerPixel"] = round(ACROSS / W * 1000, 4)
+        if JOB.get("linesMap"):  # a job key (strip.ts does not write it): every pixel read, for a map
+            t["pixels"] = [[x, y, g[0], g[1]] for (x, y), g in read.items() if g[0] != "clear"]
+        out[v] = t
+    return out
+
+
 for s in JOB["stills"]:
     wts = s["shapes"]
     missing = [k for k in wts if k not in kb]
@@ -195,6 +304,10 @@ for s in JOB["stills"]:
     print("CIGAR", s["letter"], json.dumps(measures[s["letter"]]))
     eyes[s["letter"]] = eyes_and_lids()
     print("EYES", s["letter"], json.dumps(eyes[s["letter"]]))
+    if s.get("cigar") != "out":
+        bpy.context.view_layer.update()
+        lines[s["letter"]] = cigar_side_by_lines()
+        print("LINES", s["letter"], json.dumps({v: {k: x for k, x in t.items() if k != "pixels"} for v, t in lines[s["letter"]].items()}))
     cigar.hide_render = s.get("cigar") == "out"
     for ch in cigar.children_recursive:
         ch.hide_render = cigar.hide_render
@@ -212,3 +325,4 @@ for s in JOB["stills"]:
         print("STILL", sc.render.filepath, "ride mm", [round(x * 1000, 1) for x in mv])
 json.dump(measures, open(os.path.join(ROOT, JOB["folder"], "cigar.json"), "w"), indent=1)
 json.dump(eyes, open(os.path.join(ROOT, JOB["folder"], "eyes.json"), "w"), indent=1)
+json.dump(lines, open(os.path.join(ROOT, JOB["folder"], "cigar_lines.json"), "w"), indent=1)
