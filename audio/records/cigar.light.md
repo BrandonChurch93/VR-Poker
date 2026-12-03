@@ -36,7 +36,7 @@
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 6:47:33 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 2, 2026, 3:31:23 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
 - `cigar.light`: take 1, the whole take (3.000 s; its sound runs 0.21 to 3 s); TURNED UP 4.7 dB at no cost (a quiet take: its loudest sample is -34.6 dB, under -30 dB and not under -45 dB; kit/addenda/007, M13); `public/audio/opus/sfx/cigar.light.ogg` (42376 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/cigar.light.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
 - `cigar.light`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/cigar.light.piece1.wav` (576044 bytes, sha256 0ec4538a73d138b8); both sets are encoded from it with no filter added

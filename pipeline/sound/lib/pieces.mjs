@@ -256,6 +256,28 @@ export const levelGains = (pieces, ceilingDb) => {
   return { targetDb: target, gains: pieces.map((p) => Math.round((target - p.loudDb) * 10) / 10) };
 };
 
+/**
+ * A row whose level in the game is the manager's own number (kit/addenda/012, section 3.2, (2): "Level: in the game
+ * a piece plays 14 dB lower than the pieces do now (a shipped peak of about -20 dBFS). Where the 14 dB is taken is
+ * yours."; the lead, Dec 2, 2026, 2:07 PM MT: taken in the ship step, for whichever pieces ship). The game and the
+ * offline mixer both play a plain sound as loud as its file (`gainDbOf` of src/sound/levels.ts gives it no gain,
+ * and tools/mix.mjs calls the same function), so the one place both read is the shipped file.
+ *   loudDb     the loudness every piece of the row is brought to: -24.6 dB, the loudness the three pieces shipped
+ *              at before this (MEASURED: the middle one of -25.6, -24.6, -23.3 dB), less 14 dB. It is a fixed
+ *              number and not "14 dB under the middle piece": a piece bought later is brought to the same number
+ *              whatever its take's own level is, and shipping again turns nothing down a second time.
+ *   peakMaxDb  no piece's loudest sample in its cut is above this: the addendum's "about -20 dBFS". A piece that
+ *              would pass it comes down alone by the rest; the others stay where they are.
+ */
+export const ROW_LEVEL = Object.freeze({
+  "watch.button": Object.freeze({ loudDb: -38.6, peakMaxDb: -20, wasDb: -24.6, downDb: 14, by: "kit/addenda/012, section 3.2, (2)" }),
+});
+/** The gain of each piece of a row of ROW_LEVEL: to the row's loudness, and lower where its own peak would pass the row's peak. `pieces`: [{ loudDb, peakDb }]. Pure; no credits. */
+export const rowLevelGains = (pieces, level) => ({
+  targetDb: level.loudDb,
+  gains: pieces.map((p) => Math.min(Math.round((level.loudDb - p.loudDb) * 10) / 10, Math.floor((level.peakMaxDb - p.peakDb) * 10) / 10)),
+});
+
 /** A piece stands far from the others of its row: twice or half the middle length, or twice or half the middle brightness. Listened to first at Review stop 2; that buys no remake. */
 export const FAR = { length: 2, bright: 2 };
 export const farFromOthers = (pieces) => {

@@ -30,14 +30,20 @@ export const TUNING = {
   moneyStacksAtFullForce: 8,
   /**
    * THE DEAL (M49, B174; src/sound/deal.ts). THE MARK of each piece of cards.deal, by piece from 0
-   * (piece 0 is the file sfx/cards.deal.1): the time of its loudest sample, in seconds from the
-   * start of the file. A card's piece starts this long before the card comes to rest. MEASURED on
-   * the shipped files of the first set (opus, decoded by ffmpeg to 48000 Hz, one channel);
-   * tests/livesound.deal.test.ts measures both sets again and fails when a file moves.
+   * (piece 0 is the file sfx/cards.deal.1, cut audio/sfx/cuts/cards.deal.piece1.wav): the time of
+   * its loudest sample, in seconds from the start of the file. A card's piece starts this long
+   * before the card comes to rest.
+   * RULE A (the lead, Dec 2, 2026; M52, step 1; written whole at the head of src/sound/deal.ts): the
+   * mark is MEASURED once, on the cut itself (ffmpeg, 48000 Hz, one channel; `npm run
+   * sound:dealmark`), and tests/livesound.deal.test.ts holds each shipped set's own loudest sample
+   * within one tick of it. MEASURED Dec 2, 2026: the cuts give these five numbers; the first set's
+   * own loudest sample of piece 0 is at 0.4938 s (0.64 tick later), every other file of both sets
+   * is at the cut's own time to 0.0001 s. Until that day piece 0 was written 0.4938 (tick 30) from
+   * the first set; it is 0.4831 (tick 29) now. Plain force does not draw piece 0.
    * What an ear takes as the stop of the card is UNKNOWN: nobody in the build has heard one.
    */
-  dealMarkSeconds: [0.4938, 0.5393, 0.3966, 0.4371, 0.1877] as readonly number[],
-  /** The other number of the record, used by nothing: the last sample within 20 dB of the loudest, in seconds. */
+  dealMarkSeconds: [0.4831, 0.5393, 0.3966, 0.4371, 0.1877] as readonly number[],
+  /** The other number of the record, used by nothing: the last sample within 20 dB of the loudest, in seconds, MEASURED on the first set's files (not on the cuts). */
   dealLastWithin20DbSeconds: [0.528, 0.559, 0.415, 0.455, 0.203] as readonly number[],
   /** The force of the fan's tick: it is the same small tick on every turn; the seeded spread moves it. */
   fanTickForce: 0.35,
@@ -68,6 +74,22 @@ export const TUNING = {
   guardCeilingDb: -0.8,
   /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
   guardReachDb: 12,
+  /**
+   * THE PAGE'S OWN LIMIT (the manager's call M41, point 3; decision B74): with the guard on, the true
+   * peak of what the page plays is at or under this, in decibels of full scale. mix.truePeakMaxDb
+   * (-1.0 dB) is the take's and the finished video's number (the mixer's hold) and the level where
+   * the guard starts to work: on the page a true peak between the two is no fault.
+   * `npm run sound:takepeak` faults by this number (takepeakVerdict of src/sound/testing/peaks.mjs).
+   */
+  pageTruePeakMaxDb: -0.1,
+  /**
+   * A HAIR (decision B199): after the page's guard a sample may stand over mix.truePeakMaxDb by
+   * about one step of a float, since the fixed curve's own filters stand behind the limiter. The
+   * largest seen is 1e-6 dB (MEASURED, a night of seed 3 and the review hand). A sample over the
+   * line by no more than this many decibels is counted and named by the tools and is no fault;
+   * one further over is a fault (M41, point 4).
+   */
+  pageSampleHairDb: 0.00001,
   /**
    * THE LIMITER in front of the fixed curve (the manager's call M41, point 4; src/sound/limiter.ts).
    * The manager's starting numbers: "look-ahead and attack about 5 ms, release about 100 ms".

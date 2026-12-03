@@ -39,8 +39,13 @@ describe("what may be bought on the note", () => {
   });
   it("the laugh's string is the script's, and the two rows are in the scene's order", () => {
     const lines = JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8")) as { id: string; v4: string }[];
-    expect(lines.find((l) => l.id === "C6.21")!.v4).toBe("[laughing, caught off guard, quick] [laughs] Heh.");
-    expect(NOTE_VOICE.v4).toBe("[laughing, caught off guard, quick] [laughs] Heh.");
+    // The string is read from the script and held against the buying code's own copy, so a change of the row's
+    // direction in script/lines.json that the buying code has not followed fails here. By value it is the string of
+    // kit/addenda/013, section 3.5 (M65): a laugh with no word in it, 49 characters as the string before it.
+    const script = lines.find((l) => l.id === "C6.21")!.v4;
+    expect(NOTE_VOICE.v4).toBe(script);
+    expect(script).toBe("[a real laugh, caught off guard, three beats] ...");
+    expect(script.length).toBe(49);
     expect(NOTE_VOICE.rows).toEqual(["C6.20", "C6.21"]);
     expect(NOTE_VOICE.keep).toBe("C6.21");
     expect(NOTE_VOICE.model).toBe("eleven_v4");
@@ -283,5 +288,33 @@ describe("the command, as a dry run that makes no call", () => {
     const own = readLedger(join(root, "tests/sound.buypath.ledger.csv"));
     expect(stateOf(readLedger(join(dry, "audio/LEDGER.csv")))).toBe(stateOf(own));
     expect(repoFiles.map((f) => sha(join(root, f))).join(" ")).toBe(repoBefore);
+  });
+});
+
+describe("the laugh's call of two rows (scene --piece peanut --note), refusals that make no call", () => {
+  const dryDir = join(root, "out/work/sound/notebuy-voice");
+  const run = (...a: string[]) => {
+    const r = spawnSync("node", ["pipeline/sound/sound.mjs", "scene", ...a, "--dry", join(dryDir, "no-answer.json"), "--dry-dir", dryDir], { cwd: root, encoding: "utf8", timeout: 60000 });
+    return { status: r.status, err: String(r.stderr) };
+  };
+  it("only the piece of the laugh is open on the note, as two rows, never one line of it and never a second cut", () => {
+    for (const a of [["--piece", "debt", "--note"], ["--piece", NOTE_VOICE.piece, "--note", "--line", NOTE_VOICE.keep], ["--piece", NOTE_VOICE.piece, "--note", "--recut", "x"]]) {
+      const r = run(...a);
+      expect(r.status, a.join(" ")).toBe(7);
+      expect(r.err).toContain(`scene --piece ${NOTE_VOICE.piece} --note, the ${VOICE_UNIT}`);
+      expect(r.err).toContain("Nothing was bought.");
+    }
+    expect(existsSync(join(dryDir, "audio/LEDGER.csv"))).toBe(false);
+  });
+  it("the voice unit has one new take, one remake after a missed check or mark, and never a third call", () => {
+    let rows: Row[] = [];
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT }).ok).toBe(true);
+    rows = call(rows, NOTE_VOICE.stem, noteWhy(VOICE_UNIT), 60, 60, "kept peanut.note.take1.wav; check not passed: mark, laugh: one unbroken run", "voice");
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT }).ok).toBe(false);
+    const again = noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT, remake: "mark, laugh: one unbroken run" });
+    expect(again.ok).toBe(true);
+    rows = call(rows, NOTE_VOICE.stem, again.note, 60, 60, "kept peanut.note.take1.remake.wav; check not passed: mark, laugh: one unbroken run", "voice");
+    expect(noteGuard(rows, { id: NOTE_VOICE.stem, kind: "voice", unit: VOICE_UNIT, remake: "again" }).ok).toBe(false);
+    expect(noteCharged(rows)).toBe(120);
   });
 });

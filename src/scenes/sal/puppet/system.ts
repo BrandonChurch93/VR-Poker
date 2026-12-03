@@ -6,11 +6,12 @@
 // His state changes only on a puppet step (clock.puppetStepHz): what happens between two steps waits in
 // his inbox for the next one. So his pose, a function of that state, the seed and the tick (pose.ts),
 // changes only there too: a stepped puppet, never a still one.
-import type { Ctx, FrameInfo, Inputs, ManState, Stage, System, Vec3, World } from "../../../core/world";
+import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -35,6 +36,16 @@ export const IDLE_PLACES_WITHIN_M = { head: 0.1, mouth: 0.35, hand: 1e-6 } as co
  * seconds (a card of his was knocked away on its way). The dealer's deal is 4.8 s and a card's way under 1 s.
  */
 const CARDS_WAIT_AT_MOST_SECONDS = 8;
+/**
+ * The actions a man picked himself that a line of his own cuts (the lead's rulings B231 and of Dec 2, 2026,
+ * 2:27 PM MT; the manager's aim: "he is not to speak with the glass or his hand at his mouth"): the sip, the
+ * puff that takes his hand to his mouth, and the peanut. The puff he takes with the cigar in his teeth and no
+ * hand (its variant 1) runs on: kit/14-FACES.md, section 3, Sal's row, "He talks around it".
+ */
+const CUT_BY_HIS_OWN_LINE: ReadonlySet<string> = new Set(["sip", "puff his cigar", "eat a peanut"]);
+/** The variants of those actions that bring no hand to his mouth, and so are left alone. */
+const NO_HAND_AT_HIS_MOUTH: Readonly<Record<string, readonly number[]>> = { "puff his cigar": [1] };
+export const cutByHisOwnLine = (action: string, variant: number): boolean => CUT_BY_HIS_OWN_LINE.has(action) && !(NO_HAND_AT_HIS_MOUTH[action] ?? []).includes(variant);
 
 /**
  * Whether a man has his cards: every card the game says he holds lies at rest in front of him (ruling
@@ -68,6 +79,27 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   return tidy3(pointOf(target, ch, fr, sz, tr));
 };
 
+/**
+ * For a test only: false plays every cut as it was before the lead's ruling B237 (nothing carried, no eased
+ * first move), so that one test can step the same night both ways and hold that the game does not move.
+ */
+export const cutsForTest = { eased: true };
+
+/** The idle's draw is a whole number below this: the smallest number every count of rows from 1 to 16 divides, so `idlePick % rows` is even for each. */
+export const IDLE_PICKS = 720720;
+/**
+ * How many puppet steps back `befores` reaches: the stand-in's longest eased move at a cut
+ * (`CUT_MOVE_MOST_SECONDS`, three plain moves: 0.6 s, 9 puppet steps at 15 a second).
+ */
+export const BEFORES_STEPS = 9;
+
+/** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
+export const idlePickAfter = (before: number, drawn: number): number => {
+  let pick = drawn;
+  while ([2, 3, 5, 7, 11, 13].some((p) => (pick - before) % p === 0)) pick = (pick + 1) % IDLE_PICKS;
+  return pick;
+};
+
 export interface ManSystemOptions {
   /**
    * False: his places (head, mouth, hands) are not written on his slice, which is the dear part of his step
@@ -88,13 +120,27 @@ export interface ManSystemOptions {
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
   const writesPlaces = options.places ?? true;
   const me = ch.name;
+  /** His built rows gate the game while config.game.orderedRowsWhole is true (src/core/world.ts, ROWS_WHOLE_MEN). */
+  const gatesByRows = ROWS_WHOLE_MEN.includes(me);
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
     const point = lookPointOf(target, ch, s, world, ctx);
     const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
     s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
     if (same) return;
-    s.lookFromPoint = tidy3(headPointNow(s, T, k));
+    // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
+    // look is written: each part of the new look starts from where it is, so a look begun inside the look
+    // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
+    const from = lookFromNow(world, me, T, ctx.config);
+    // The stand-in's own head, read before the new look is written too (the lead's ruling of Dec 2, 2026,
+    // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
+    // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
+    // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
+    const stand = tidy3(headPointNow(s, T, k));
+    s.lookFromEyes = tidy3(from.eyes);
+    s.lookFromPoint = tidy3(from.head);
+    s.lookFromShoulders = tidy3(from.shoulders);
+    s.lookFromStand = stand;
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
@@ -111,7 +157,51 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     const def = actionOf(name);
     // Every action starts from where his hands and trunk are now.
-    s.from = fromOf(toldAt(s, T, ch, ctx.config));
+    const before = toldAt(s, T, ch, ctx.config);
+    // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
+    const cut = cutsForTest.eased && s.action !== "idle" && T < s.actionUntil;
+    // What a hand held at a cut, and where, goes with him into this action and travels to its own place over
+    // its first move (the lead's ruling B237): no thing he holds jumps. A thing still on its way from a cut
+    // before goes on from where it is. His fan at rest in his left hand is not carried: it stays in that hand.
+    const carried: ManState["carried"] = [];
+    const keepsFan = before.holdL === "cards" && s.cards === "held";
+    if (before.carried.length > 0 || (cut && (before.holdR !== null || (before.holdL !== null && !keepsFan)))) {
+      const pose = poseOf(s, T, world.seed, ch, ctx.config);
+      for (const c of pose.carried) carried.push({ what: c.what, hand: c.hand, from: tidy3(c.at) });
+      // A thing the cut action's keys put into his hand on this very puppet step was never drawn there: it is
+      // not carried and stays where it was (Sal's cigar in his teeth, seed 3 tick 76952: 603 mm else).
+      const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
+      const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
+      const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+    }
+    s.from = fromOf(before);
+    s.carried = carried;
+    // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
+    // was in from this and `actionSince`, and keeps no history of its own (B237).
+    s.cutOf = cut ? { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart } : null;
+    s.cut = cut;
+    // What he was doing before, at every start, an idle's too, cut or not (asked by the scene's third owner,
+    // Dec 2, 2026, 2:19 PM MT): a drawer whose row is longer than the action eases out of it from this.
+    // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
+    // puppet step): `before` then stays the one before it.
+    if (s.before === null || s.actionSince !== T) {
+      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
+      // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
+      // every start that began less than BEFORES_STEPS puppet steps before this tick, and the one before
+      // those, where the chain ends. A drawer that eases out of a row finds the rows it was still easing
+      // out of in it.
+      const list = [];
+      for (const b of [s.before, ...s.befores]) {
+        list.push(b);
+        if (T - b.since >= BEFORES_STEPS * k) break;
+      }
+      s.befores = list;
+    }
+    // The line as it stands on this action's first tick (the line's copy is made before any start on a step).
+    s.lineAtStart = s.lineId ?? s.lastLineId ?? null;
+    s.lineSinceAtStart = s.lineSince;
     let v = 0;
     if (def.variants > 1) {
       v = ctx.random.stream(`${ch.unit}.variant`).int(def.variants);
@@ -119,7 +209,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     if (name !== "idle") s.lastVariant[name] = v;
     // The action is a stand-in for a part (CONTRACT.md, F): his own folder flags it, the id written out.
-    ch.flags.action(name);
+    ch.flags.action(name, v);
+    // His idle's own draw (B237 (3)): a number from a stream nothing else reads, so no other draw of the night
+    // moves. A drawer that has idle performances of its own (the built man's rows whose `shows` is empty) plays
+    // row `idlePick % rows` from `actionSince`. The number is moved on until its step from the one before is
+    // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
+    // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
+    if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
     s.action = name;
     s.variant = v;
     s.args = args;
@@ -127,7 +223,17 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // An action ends on a puppet step.
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
-    s.actionUntil = T + Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
+    s.actionUntil = T + engineTicks;
+    if (ctx.config.game.orderedRowsWhole === true) {
+      // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
+      // action the game orders of a man who has a built row lasts the row's own length where that is longer
+      // (the scene's seconds.json, through `drawnSeconds`); where the built row is shorter, the engine's
+      // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
+      s.engineUntil = T + engineTicks;
+      const built = def.kind === "game" && gatesByRows ? drawnSeconds(ch.unit, name, v) : null;
+      if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+    }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
@@ -149,6 +255,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
+    s.lookFromEyes = aheadOf(ch, ctx.config);
+    s.lookFromStand = aheadOf(ch, ctx.config);
+    s.lookFromShoulders = aheadOf(ch, ctx.config);
     s.lookAt = "You";
     s.lookUntil = ticksOf(1.5, ctx);
     start(s, "idle", [], 0, world, ctx, k);
@@ -205,9 +314,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (r.cards === "none" && s.awaits.length > 0) s.awaits = [];
       if (r.tellOn && !s.tells.includes(r.tellOn)) {
         s.tells = [...s.tells, r.tellOn];
+        // The tick the word was put on (CONTRACT.md section M). A word already showing keeps its tick.
+        s.tellSince = { ...s.tellSince, [r.tellOn]: T };
         ch.flags.tell();
       }
-      if (r.tellOff) s.tells = s.tells.filter((t) => t !== r.tellOff);
+      if (r.tellOff) {
+        const off = r.tellOff;
+        s.tells = s.tells.filter((t) => t !== off);
+        if (off in s.tellSince) s.tellSince = Object.fromEntries(Object.entries(s.tellSince).filter(([word]) => word !== off));
+      }
       if (r.cards) cards = r.cards;
       if (r.action) {
         if (r.must) musts.push(r);
@@ -233,8 +348,18 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
       const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
       const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
-      s.queue = run.slice(1);
-      start(s, run[0].action, run[0].args, T, world, ctx, k, run[0].ticks);
+      // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
+      // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
+      // And an order that waits there is never thrown away by a later one: what waited goes first.
+      const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
+      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds(ch.unit, s.action, s.variant) !== null;
+      if (inRow) {
+        s.queue = [...s.queue, ...run];
+      } else {
+        const all = keeps ? [...s.queue, ...run] : run;
+        s.queue = all.slice(1);
+        start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+      }
       if (cards) s.cards = cards;
     } else if (T >= s.actionUntil && s.queue.length > 0) {
       const next = s.queue[0];
@@ -251,6 +376,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (T >= s.actionUntil) start(s, "idle", [], T, world, ctx, k);
       s.cards = cards;
     }
+    // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
+    // word of Dec 2, 2026, 2:27 PM MT). On the puppet step a line of his own starts while a sip, a puff with
+    // the hand or a peanut he picked himself still runs, it is cut as an action of the game cuts it (above):
+    // what comes in its place, here his rest, starts from where his hands are now. A puff with the cigar in
+    // his teeth and the deck are left alone (kit/14-FACES.md, section 3, Sal's row: "He talks around it").
+    if (s.lineId !== null && s.lineId !== wasSaying && cutByHisOwnLine(s.action, s.variant) && s.actionSince < T && T < s.actionUntil) start(s, "idle", [], T, world, ctx, k);
     if (T >= s.actionUntil && s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
     // While a look at his cards waits for them he is busy for the game: no step of his comes before it.
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;

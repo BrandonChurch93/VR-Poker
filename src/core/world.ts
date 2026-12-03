@@ -212,6 +212,23 @@ export interface HandsSlice {
 }
 
 /** One man's pose and action state. world.men[name], owned by src/scenes/sal, vince, donnie. */
+/**
+ * The men whose built rows gate the game while `config.game.orderedRowsWhole` is true (the lead's ruling of
+ * Dec 2, 2026, 3:38 PM MT): an action the game orders of one of them runs its built row whole. Only Sal has
+ * rows. When Vince and Donnie get rows of their own, the same measure (seconds a hand, before and after) goes
+ * to the manager before their names are written here (the manager's M78).
+ */
+export const ROWS_WHOLE_MEN: readonly ManName[] = ["Sal"];
+
+/** One start of a man's, as `before` and `cutOf` name it: the action, its variant, the tick it began, and the line as it stood on that tick. */
+export interface Before {
+  action: string;
+  variant: number;
+  since: number;
+  line: string | null;
+  lineSince: number;
+}
+
 export interface ManState {
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
@@ -234,8 +251,61 @@ export interface ManState {
   args: (string | number)[];
   /** The tick the action ends. Always set; busyUntil is the same tick for an action of the game and null for idle business. */
   actionUntil: number;
+  /**
+   * Written only while `config.game.orderedRowsWhole` is true (absent while it is false, so nothing of today's
+   * slice moves): the tick the action he is doing would end by the engine's own seconds. Where his built row
+   * is longer, `actionUntil` and `busyUntil` are later than this, and a step that waits between the two waits
+   * at the gate of the rows (src/game/system.ts counts those ticks).
+   */
+  engineUntil?: number;
   /** Where his hands and trunk were when the action began (two points in room space, then six angles): every action starts from there. */
   from: number[];
+  /**
+   * What his hands held when the action before was cut, and where each thing was then (room space). The thing
+   * travels from there to its own place over this action's first move; it does not jump (the lead's ruling
+   * B237). Empty when the action before ran whole and nothing was on its way.
+   */
+  carried: { what: string; hand: "L" | "R"; from: number[] }[];
+  /** True when this action was started over one that had not run out (a cut): each hand's first move is then spread from the action's first tick, eased in and out. */
+  cut: boolean;
+  /**
+   * The action that was cut, its variant and the tick it began; null when `cut` is false. With `actionSince`
+   * (the cut's tick) it says how far the action before had run: a drawer that plays whole performances finds
+   * the pose he was in from it and eases out of it, with no history of its own (B237).
+   */
+  cutOf: { action: string; variant: number; since: number; line: string | null; lineSince: number } | null;
+  /**
+   * The line as it stood on the first tick of the action he is doing: `lineId ?? lastLineId`, and `lineSince`.
+   * Kept so that `cutOf.line` and `cutOf.lineSince` can say, after a cut, which line the cut action began with
+   * (the built man names a line's act from them; asked by the scene's owner, Dec 2, 2026, 2:01 PM MT).
+   */
+  lineAtStart: string | null;
+  lineSinceAtStart: number;
+  /**
+   * What he was doing before the action he is doing now, in `cutOf`'s shape, written at EVERY start (an idle's
+   * too), cut or not; null until his first start. `actionSince` is the tick the one before ended or was left.
+   * For a drawer whose own row is longer than the action, or whose idle rows move him: it eases out of the
+   * row it was playing (asked by the scene's third owner, Dec 2, 2026, 2:19 PM MT). `idlePick` moves only when
+   * an idle begins, so at the start that follows an idle it is still that idle's. An action that began and was
+   * followed on one and the same tick was never drawn and is never named here. The stand-in does not read it.
+   */
+  before: Before | null;
+  /**
+   * The starts before the action he is doing now, newest first, each in `before`'s shape: `befores[0]` is
+   * `before`. It holds every start whose `since` is less than 9 puppet steps (the stand-in's longest eased
+   * move at a cut, `CUT_MOVE_MOST_SECONDS`) before `actionSince`, and the one before those, where the chain
+   * ends. For a drawer that eases out of a row: when an action starts inside the ease of the start before,
+   * it finds from this list the rows he was still easing out of, and keeps no history of its own (asked by
+   * the scene's third owner, Dec 2, 2026, 2:45 PM MT). Written with `before`, on the same starts; empty
+   * until his first start. The stand-in does not read it.
+   */
+  befores: Before[];
+  /**
+   * The idle's own draw (B237 (3)): a whole number from 0 to 720719, drawn on the puppet step each `idle`
+   * begins, from the seeded stream `<unit>.idle` and no other. A drawer with idle performances of its own plays
+   * row `idlePick % rows` from `actionSince`. The stand-in does not read it.
+   */
+  idlePick: number;
   /** His cards: "none", "down" (lying in front of him), "held" (in his hand) or "shown" (face up on the felt). */
   cards: string;
   /** The tick the line he is saying ends on. Copied from world.talk. */
@@ -243,6 +313,25 @@ export interface ManState {
   /** The point he looks at and the point he looked at before, room space; the tick the look changed; the tick it may wander again; how he turns (0 to 2). */
   lookPoint: Vec3;
   lookFromPoint: Vec3;
+  /**
+   * Where his eyes and his shoulders aimed when the look began (the faces' `lookFromNow`, src/faces/live.ts).
+   * `lookFromPoint` is then where his head aimed. Null: a slice of the old kind, and the face starts the
+   * three parts from `lookFromPoint`. Never [0, 0, 0] for "none": the face reads that as a point in the room.
+   */
+  lookFromEyes: Vec3 | null;
+  lookFromShoulders: Vec3 | null;
+  /**
+   * Where the STAND-IN's own head aimed when the look began (`headPointNow` of puppet/pose.ts, read before the
+   * new look is written). Read by the stand-in alone (pose.ts); the faces read the three above. The stand-in's
+   * head turns in 3 to 6 puppet steps and the faces' head in 0.6 s, so one from-point cannot serve both
+   * (CONTRACT.md, section L). Null: pose.ts starts from `lookFromPoint`.
+   */
+  lookFromStand: Vec3 | null;
+  /**
+   * The tick each word of `tells` was put on (CONTRACT.md section M): the tick the slice was written for,
+   * as `actionSince` is. A word that is taken off loses its key. A word already showing keeps its tick.
+   */
+  tellSince: Record<string, number>;
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
@@ -581,10 +670,22 @@ const stillMan = (): ManState => ({
   args: [],
   actionUntil: 0,
   from: [],
+  carried: [],
+  cut: false,
+  cutOf: null,
+  lineAtStart: null,
+  lineSinceAtStart: 0,
+  before: null,
+  befores: [],
+  idlePick: 0,
   cards: "none",
   lineUntil: 0,
   lookPoint: [0, 0, 0],
   lookFromPoint: [0, 0, 0],
+  lookFromEyes: null,
+  lookFromShoulders: null,
+  lookFromStand: null,
+  tellSince: {},
   lookSince: 0,
   lookUntil: 0,
   lookVariant: 0,

@@ -39,6 +39,8 @@ export interface NightOptions {
   line?: string | null;
   /** True: the night is played by hands whatever the preset says (the page's live night: mouse hands, or the headset's). */
   byHands?: boolean;
+  /** For a test alone: where a shipped sound sounds, in place of the sound's own `soundingSpanOf` (src/core/systems.ts). */
+  soundingSpan?: (soundId: string) => { start: number; end: number; seconds?: number } | null | undefined;
 }
 
 export interface StartedNight {
@@ -97,6 +99,7 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
       playerByHands: playedByHands,
       picks: forTake?.picks,
       config,
+      soundingSpan: o.soundingSpan,
     });
     const memory = o.memory ?? preset.memory;
     const engine = createEngine({
