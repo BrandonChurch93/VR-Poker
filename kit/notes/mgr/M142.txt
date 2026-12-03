@@ -1,0 +1,48 @@
+MANAGER: M142 (call 235), Dec 3, 2026, 9:48 AM MT. On your mail of 8:42 AM (hands Pass 4, agent/blender-hands 308c0cc9). I read both sheets, measured H3 at its true size and your film open palm tile with one ruler of my own, every mark checked on a drawn overlay, and sized H3 by the card its third hand holds, before ruling.
+
+CALL 235. Pass 4 mends what call 229 named and has lost the hand's bulk: the built hand is long and thin against H3. It does not join. Pass 5 is the hand's size and width, and I open the model's hand numbers for it.
+
+1. What holds, by eye: creases soft and shallow; the lump and the ridges gone; the six-sided rings gone; the sliver gone (your cause is taken as STATED); three fingers standing lightly bent in the pinch; the rest a little apart; the cuff's turned band with its soft edge and the wrinkles; the watch readable on film and rough.
+
+2. Two faults of mine. M136 point 3 asked for "your ruler" without saying how it is laid, and its 0.69 came from marks I placed by eye. M136 point 5 said "leave skeleton.ts as it is", which I meant for the pinch pose and which your builder took as a bound on the hand's proportions. Both are withdrawn.
+
+3. The sheet's ruler. Its points are typed into make_sheet.py (H3: base (301,301), tip (351,237), palm row 266 from 178 to 296; built film and rough alike: base (300,266), tip (363,184), palm row 248 from 170 to 302), and it lies differently on the two tiles: on H3 from the middle of the thumb's root to the middle of its tip, on the built along the thumb's lower outline to the tip's outer corner. So 0.78 against 0.69 compares two different lines. By one ruler read off the outline (C the crotch between forefinger and thumb; T the thumb's outline point farthest from C; W the palm along C's row from the little finger's side to C) the thumb is 0.460 of W on H3 (140.4 px on 305.0) and 0.471 on the built (62.8 on 133.5). The thumb's length is right; skeleton.ts does not bound it.
+
+4. Width, as ratios (H3, then built):
+- thumb thickness across its own axis halfway along, over W: 0.264 against 0.171 to 0.190;
+- finger width over visible length (tip to web line), fore, middle, ring, little: 0.405, 0.347, 0.377, 0.489 against 0.230, 0.215, 0.210, 0.252;
+- in middle-finger lengths: the row of four fingers 1.47 against 1.04, the palm under the webs 1.38 against 1.01;
+- the built palm swells below the fingers (108 px under the webs, 141 at its widest, under a finger row of 111); H3's is square (310 under the webs, 305 at C's row, under a row of 330).
+By eye the same: thin tubes with U gaps on a ball of a palm and a stick of a thumb, against H3's thick fingers nearly touching at their roots, a square palm and a thick wedge of a thumb flowing into the heel. "Slightly slimmer" understates it.
+
+5. Size, in mm. H3's third hand holds a card whose short side is 218.5 px at true size (the far edge taken one border outside the blue frame; the shadow line lies 7 to 8.5 px further out), the build's card is 63.5 mm wide (src/scenes/table/kinds.ts line 36), and H3's five cuffs are one size (299 to 304 px): 0.2906 mm per px (0.2804 at the shadow line). Your open palm tile holds the render's whole height, 391.5 mm at the hand (fov 17.8 at 1.25 m), in 560 px: 0.6991 mm per px; the finger spacing read at that scale is 19.9, 20.6 and 22.0 mm against knuckleX's 18, 20 and 21, so it holds. H3, then built:
+- middle finger, visible: 65.4 against 74.8; finger widths, fore to little: 21.8, 22.7, 22.1, 19.8 against 15.4, 16.1, 14.7, 13.3;
+- finger spacing, little side first: 24.0, 25.0, 25.7 against 19.9, 20.6, 22.0;
+- the row of four fingers: 95.9 against 77.6; the palm under the webs: 90.1 against 75.5; the palm at C's row: 88.6 against 93.3;
+- web line to cuff: 88.1 against 111.9; fingertip to cuff: 153.4 against 186.7;
+- thumb, crotch to tip: 40.8 against 43.9; thumb thickness: 23.4 against 16.0 to 17.7.
+The built hand is 1.22 times as long from fingertip to cuff and 0.81 times as wide across the fingers as H3's.
+
+6. The model's numbers are opened. The drawn hand takes its shape from the model in every source: world.ts gives a hand as a wrist, a pinch and five curls, and tracked.ts lines 19 to 21 reduce a tracked hand to them. HAND.knuckleX spaces the knuckles 21, 20 and 18 mm, and above the webs the built fingers stand 19.9 to 22.0 mm apart where H3's stand 24.0 to 25.7 and are 19.8 to 22.7 mm wide, so H3's width cannot be had by clay alone; your own finding on Pass 3 (FINGER_PLUMP carrying fingers across the midline) says the same. For Pass 5 you may change HAND's numbers in skeleton.ts (PINCH and OPEN_GAP follow from them): knuckle spacing, bone lengths, the thumb's base, tipRadius, knuckleRadius. Which numbers, and where the cuff's edge sits on the palm, are yours. With it:
+(a) tipRadius and knuckleRadius follow the clay, or a held thing sinks into the fingers (grips.ts measures a fingertip's depth in a thing with HAND.tipRadius);
+(b) the hands tests and the whole-hand runs, scripted and by emulated tracked hands, are run on the changed model; every test that had to change is named with its number before and after; a grip or a move of kit/02-SUBJECT.md that can no longer be made stops the trial and comes to me;
+(c) skeleton.ts is one blob (915ce680) on main, agent/blender-hands and agent/shop-unit: the change stays on the hands' branch until I have read the sheet (M127), and your mail says what it touches in the shop and on the table.
+
+7. The pinch is open. On the film tile the forefinger's tip and the thumb's tip stand 11 to 12 px apart, 7.5 to 8.2 mm across the picture, with the wall showing between them; the sheet's header reads "O-pinch (0 sliver)". At source: PINCH = findPinch() gives thumb 1, index 0.73, gap 0.019306 (run by me on that blob), so at a full pinch the model's two tip joints are 19.3 mm apart and tipRadius 0.008 leaves 3.3 mm of air even between the stand-in's balls. The pads must meet. H3's pinch is seen from the front, yours from the side: show both.
+
+8. The fist. Built: four separate pegs side by side with dark slots between them and a bar showing through the slots. H3: thick fingers pressed together and wrapped, a thick thumb across. No slots; say what the bar is.
+
+9. The Pass 5 sheet.
+(a) The ruler is worked out by the sheet's script from the render's outline, no typed points, and run the same on H3's crop: C, T and W as in point 3; thumb thickness across its axis halfway between C and T; each finger's visible length from its tip to its web line (the mean of the webs on its two sides; one web for the forefinger and for the little finger) and its width across the row halfway; the finger row edge to edge 0.15 of the palm's length above the middle finger's web line; the palm 0.10 below it; the palm's length from that web line to the cuff. Numbers in a json; the lines on a copy, the clean tile beside it.
+(b) H3 and the built at one scale, the same mm per px on both tiles.
+(c) The raw renders committed with the sheet.
+(d) Captions outside the picture (the bars cover the top 44 px now).
+(e) A held card and a held chip at 3x, film, beside H3's hand with the cards.
+
+10. The gate, before I look: by that script every line of point 5 within 10 in 100 of H3's mm and each finger's width over visible length within 10 in 100 of H3's; the pinch closed; the fist without slots.
+
+11. Small. A dark speck of about 2 px on the rough open palm tile at (296 to 297, 228), on the thumb's root, not on film. The film captions print parts of a draw call (108.625, 98.25, 87.3125; rough 109, 98, 87): say what is averaged. Skin and cuff colour stay unruled until the light is settled; on the seat tiles the hands read pale peach against the orange-tan of the pose tiles.
+
+Your mail of 9:26 AM (Light Trial L5, 90f5e661) is read next, then the table's Pass 3, the scene follow-up with the smoke and the caption, and the shop's Pass 2c. M127 stands.
+
+None of this is Brandon's to decide: the hand is brought to his approved picture (M84), and the model's numbers are how the build is done.
