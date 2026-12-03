@@ -1,5 +1,103 @@
 # Hand-over of the sound's owner
 
+## The seventh owner's hand-over (Dec 2, 2026, 6:11 PM MT): no call made; the hiss's record corrected (M86); the tails of the voice cuts read (M81); the join before a wordless sound (M81); the joined file's ceiling in M50's plan (M80); the whole test run
+
+Written by the sound's owner that started at 5:37 PM MT (the seventh; its limit ends 7:37 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
+
+### The rules to read first
+
+- NO PAID CALL IS OPEN: not one call to ElevenLabs or to any paid service. This owner made none and never read the key.
+- NOT OPEN, whatever any older text says: row 10 (the rest of the script); M50's calls (`M50_OPEN` is false); a new take or a new cut of any shipped sound or voice row; any change to what a shipped file sounds like. Voices stay on `eleven_v4`.
+- This owner changed no byte under `public/audio/` or `audio/`. MEASURED: `git diff --stat fc64ecce HEAD -- public/audio audio` prints nothing.
+- `script/`, `kit/`, `config/showcase.json`, `sound/sounds.json` and `src/sound/` are not the sound owner's to edit. A change there is a written request to the lead (file, what, why).
+- After any ship or any new ledger row, run `node pipeline/sound/sound.mjs gate`. Nothing shipped in this owner's time, so it was not run.
+
+### Where things stand (MEASURED unless labelled)
+
+- Branch `agent/pipeline-sound`. `origin/main` (`7c7f3f10`) is in it; main did not move in this owner's time (read at each push).
+- Pushed, in order: `3bb15db3` (5:41 PM, the hiss's record corrected), `aa83e1a5` (5:47 PM, the tails), `3c2c6d45` (5:54 PM, the join rule), `b7c7c9e5` (5:59 PM, the joined file's ceiling), and the commit that holds this text.
+- Nothing is left unpushed but work files under `out/work/sound/` (git-ignored).
+
+### Job 1, M86: the record of the tape's hiss corrected
+
+- Two lines of this file said the steady hiss was lower. It is not. Both are corrected in place (search "CORRECTED Dec 2, 2026, 5:41 PM MT" below). No other place on the branch said it.
+- The measure, again by `node pipeline/sound/hisssteady.mjs` (no call, writes nothing, under 1 s). Opus files, sharp band of 90 to 9000 Hz, slices of 0.1 s: the middle slice reads -50.62 dB on the old loop and -50.73 dB on the new one (the manager's numbers: -50.68 and -50.77). The old loop has 21 slices more than 10 dB over its middle, at 3.40 to 5.90 s, the loudest 34.2 dB over; the new loop's loudest slice is 3.9 dB over. Without those 21 slices the old loop reads -50.23 dB against the new loop's -50.57 dB (the manager: -50.46 against -50.60).
+- UNKNOWN: why this owner's last pair differs from the manager's by up to 0.23 dB. The mixer's own band (`narrowBand`) reads 0.55 dB higher than a brick-wall band; the script prints both.
+- The test: `tests/sound.hisssteady.test.ts` (3 tests).
+
+### Job 2, M81: the tails of the shipped voice cuts
+
+- The report: `pipeline/sound/reports/tails.md`, written by `node pipeline/sound/tailsounds.mjs --write` (23 s, no call). It is the head look turned round.
+- 76 shipped voice rows from 30 takes (23 rows made alone, 53 from 7 scene takes).
+- STRICT (a small high sound in the cut's last 0.1 s after a silence): 2 rows, A10.41 and D1.14. On both it is the last 0.01 s of the take itself, with 1 and 4 in 100 of its energy above 5 kHz.
+- WIDE (this owner's addition: the last sounding part is 0.1 s or shorter with a silence before it, wherever it ends): 2 rows, D1.r01 (37 in 100 above 5 kHz) and D1.r03 (8 in 100). Why WIDE was added: a cut ends 0.12 s after its last sound, so a small last sound seldom lies wholly in the last 0.1 s.
+- 72 rows have neither.
+- A5.33: its take `A5.33.take1.remake.wav` holds one input, sent alone. The small sound the manager asked about is the take's first sounding part (0.04 to 0.08 s of the take, -27.5 dBFS, 0 in 100 above 5 kHz). So it is not the tail of a row before: there is no row before in that take.
+- The test: `tests/sound.tailsounds.test.ts` (5 tests).
+
+### Job 3, M81: the join before a row that opens with a wordless sound
+
+- The rule is `keepsRelease` and `JOIN_KEEPS_RELEASE` in `pipeline/sound/lib/scene.mjs`, in the measure every join is placed by (slices of 10 ms by the loudest sample; silent at 40 dB or more under the take's loudest slice; a measured silence is 0.05 s or longer).
+- As before, the join lies in the middle of the first measured silence after the last word of the row before. New: if the sound after that silence is 0.1 s long or shorter, and the silence before it is shorter than 0.2 s and shorter than the measured silence after it, that sound stays with the row before, and the join moves to the middle of the silence after it. It moves once.
+- No new number: 0.1 s is the head look's `HEAD_SECONDS`; 0.2 s is `WALL_SILENCE_SECONDS` (Decision B68). The test holds them equal.
+- On the laugh's kept take (`audio/voice/source/peanut.note.wordless.wav`, rows C6.20 and C6.21): without the rule the join is at 3.960 s, in the silence 3.92 to 4.00 s. The small sound is 4.00 to 4.06 s (loudest sample -21.0 dBFS; 51 in 100 above 5 kHz). The silence after it is 4.06 to 4.37 s. With the rule the join is at 4.215 s: INSIDE the manager's silence of 4.06 to 4.37 s. C6.20's cut would be 0.07 to 4.18 s (was 0.07 to 3.96 s); C6.21's would be 4.34 to 9.20 s (was 3.97 to 9.20 s). Nothing was cut.
+- The table of shipped rows whose join would move is EMPTY. 11 kept takes of a scene, 18 joins before a row that opens with a wordless sound, 12 of them with a shipped row beside them. The rule moves 2 joins (the laugh's take above, and `peanut.note.take1` from 4.075 to 4.270 s); neither take ships a row. The whole table: `pipeline/sound/reports/join-before-wordless.md`, written by `node pipeline/sound/joinrule.mjs --write` (2 s, no call; it plans and cuts nothing).
+- Switched on for scenes bought from now on only. A newly bought scene writes `joinRule: "M81"` into its take's record (`audio/voice/source/<take>.json`), and every later measure or second cut of that take reads the line. No kept take of today has the line, so no command cuts a take of today another way. The ship command reads the cuts on disk and writes what it wrote.
+- This owner's choice, told to the lead: the rule does not read how high the sound is. The head look's line (more than half its energy above 5 kHz) reads 51 in 100 on the laugh's small sound, one point over. That is too near the line to stand on.
+- UNKNOWN: whether that small sound is the end of the word "peanut" (STATED by the manager; nobody heard it). UNKNOWN: how often a future wordless sound opens with a sound of 0.1 s or less that stands nearer the row before. The rule would give it to the row before.
+- The rule sits in one branch of `planCuts` only. A join placed another way (two wordless rows with no word between; a next row whose words were not heard; the older way with no heard words) is not moved by it.
+- The test: `tests/sound.joinrule.test.ts` (11 tests).
+
+### Job 4, M80: the joined file's ceiling, in M50's plan
+
+- M50 is still a plan. `M50_OPEN` is false. Nothing was bought.
+- `holdJoined` and `joinParts` in `pipeline/sound/lib/parts.mjs`: the joined file is the float sum of its parts; it is not clipped and no limiter runs. Where the sum's true peak is over the limit, the whole file is turned down by one gain: the overshoot and the margin.
+- The limit is `mix.truePeakMaxDb` of `config/showcase.json` (-1.0), handed in by the caller. The margin is `PEAK_MARGIN_DB` of `pipeline/sound/lib/ship.mjs` (0.1, Decision B59). No new number. A join with no limit handed in throws.
+- M66's mark is read as built: on each part as laid, before the sum and before the gain. The parts' levels against each other are untouched.
+- The dry run (`node pipeline/sound/parts.mjs dry`, under 1 s, six MADE-UP parts; it proves the code runs and nothing about a sound):
+  - `tape.load`: parts as laid T1 -5.00, T2 -5.00, T3 -3.00 dB; the sum's true peak -0.10 dB; one gain -1.00 dB; the true peak after it -1.10 dB.
+  - `rocket.launch`: parts as laid R1 -15.00, R2 -9.00, R3 -3.00 dB; the sum's true peak +2.70 dB; one gain -3.80 dB; the true peak after it -1.10 dB.
+  - Both written files read -1.1 dB by ffmpeg.
+- Three things told to the lead. (1) The rocket's gain is 3.8 dB, not the manager's "about 1.5 dB": his number follows from the loudest sample (+0.35 dB), and his words also say "or what its true peak asks". (2) The tape is turned down too, though its parts never cross: the made-up noise's true peak stands 2.9 dB over its loudest sample. (3) The repo reads a true peak two ways and they differ on noise: the mixer's `truePeakDb` read the sums at -0.44 and +2.16 dB, ffmpeg's ebur128 (`loudness` in `lib/files.mjs`) at -0.1 and +2.7 dB. Held by the mixer's reading alone, the written files read -0.8 and -0.6 dB by ffmpeg: over the limit. So the dry run takes the higher of the two. `holdJoined` alone defaults to the mixer's reading; a road that writes a kept file must hand in the higher one, as `parts.mjs` does (`BOTH_MEASURES`).
+- UNKNOWN: whether a bought part would show the same gap between its loudest sample and its true peak.
+- The dry run's writer no longer clamps a sample at full scale: a sample over full scale stops the write.
+- The test: `tests/sound.parts.test.ts` (21 tests; 15 before). The old test that forbids `child_process` in the plan's two files passes as written: the float sum goes to ffmpeg through `loudness` of `lib/files.mjs`.
+
+### The whole test run
+
+- `npx vitest run`, once, alone on the machine, on the tree of `b7c7c9e5` (clean, `origin/main` `7c7f3f10` in it): started 5:59:37 PM MT, 683 s (11 min 23 s). MEASURED: 165 test files, 1,794 tests; 1,755 passed, 1 failed, 38 skipped.
+- The one that fails: `tests/pipeline-faces.test.ts`, "row_moods.json is what the script's how and to give today, and names only moods of the table". It is one of the two the lead named as failing on main `7c7f3f10` and mended by join 32. It is not the sound owner's.
+- The other one the lead named, `tests/sound.notebuy.test.ts` (the laugh's string), does NOT fail on this branch: it passes here (the sixth owner's work is on the branch and not yet on main).
+- No other test fails.
+- The 38 skipped, by file: `tests/faces.body.sal.test.ts` 8 of 8; `tests/faces.head.test.ts` 8 of 8; `tests/look.winding.test.ts` 4 of 4; `tests/pipeline-faces.test.ts` 2 of 13; `tests/scene.sal.joined.test.ts` 13 of 14; `tests/scene.sal.loading.test.ts` 1 of 7; `tests/scene.sal.places.test.ts` 1 of 2; `tests/scene.sal.played.test.ts` 1 of 7. None is a sound test. The count is the lead's count on join 32's tree (38).
+- Against the lead's run on join 32's tree (STATED: 1,884 tests, 0 failed, 38 skipped): this branch has 90 tests fewer, because join 32 is not in it yet.
+- The run's own record is `out/work/sound/whole.json` and `whole.log` (git-ignored work files).
+
+### Commands, with their minutes (MEASURED on this machine by this owner)
+
+- `npx tsc --noEmit`: about 2 s.
+- `npx vitest run tests/sound`: 43 s (37 files, 439 tests, 0 failed).
+- `npx vitest run`, the whole, alone on the machine: 11 min 23 s (683 s).
+- `node pipeline/sound/hisssteady.mjs`: under 1 s.
+- `node pipeline/sound/tailsounds.mjs --write`: 23 s.
+- `node pipeline/sound/joinrule.mjs --write`: 2 s.
+- `node pipeline/sound/parts.mjs dry`: under 1 s. `node pipeline/sound/parts.mjs plan`: not run by this owner.
+- Not run by this owner: the ship (5.5 min, STATED by the sixth owner), the gate, any buying command, the speech-to-text tool (every reading above used the words already heard, in `audio/records/words-heard.json`).
+
+### What is not done
+
+- Nothing of jobs 1 to 4 is left open. No answer from the lead or the manager had come by the time of writing on: the WIDE reading of the tails; the rule's two choices (no 5 kHz line; on for new scenes only); the higher of the two true-peak readings.
+- The buying road of M50 (`sound.mjs buy --part`) is still not built. It must not be built to make a call until the lead passes on the manager's mail that opens M50.
+
+### Exact next steps for a fresh owner
+
+1. Read the lead's newest brief first. If it differs from this text, the brief wins.
+2. `git fetch origin`, then `git merge --no-ff -m "<what>" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>" origin/main` if main moved (join 32 was due this evening). Then `npx tsc --noEmit` and `npx vitest run tests/sound`. After join 32, run `node pipeline/sound/joinrule.mjs --write`, `node pipeline/sound/tailsounds.mjs --write` and their two tests again: both reports are held to the files on disk.
+3. If the manager answers on the join rule: to switch it off for new scenes, set `JOIN_KEEPS_RELEASE.on` to false in `pipeline/sound/lib/scene.mjs` and change the one line of `tests/sound.joinrule.test.ts` that expects true. To add the 5 kHz line, add it in `keepsRelease` and hand the samples in; today the function sees silences only.
+4. If the manager wants one true-peak reading only for M80: hand that one measure to `joinParts` in `pipeline/sound/parts.mjs` (`measure:`), and say in the record which.
+5. When M50 opens (only on the lead's word): build the buying road so that each kept joined file is written from `joinParts(...).samples` with `truePeakMaxDb` and `BOTH_MEASURES` handed in, and its record holds `ceiling` (the sum's true peak, the gain, the peak after it).
+6. Before every commit: `git status --short references/approved` must print nothing. Every commit message ends with the trailer `Co-authored-by: Perplexity <noreply@perplexity.ai>`, once.
+
 ## The sixth owner's hand-over (Dec 2, 2026, 4:14 PM MT): addendum 013; seven cuts from takes already bought; the tape's loop of 6.300 s; the laugh's one call missed and is not kept; two cuts of its take for Brandon's ear, not shipped; the whole test run
 
 Written by the sound's owner that started at 2:49 PM MT (the sixth; its limit ends 4:49 PM MT). This text is newer than everything below it. Where they differ, this text wins. Labels: MEASURED (this owner ran it and read the number), STATED (someone or a tool says so), UNKNOWN. Nobody here can hear: how any sound below sounds is UNKNOWN.
