@@ -761,56 +761,148 @@
         "mirror": true,
         "line": [
           [
-            0.0155,
-            0.021
+            0.0195,
+            0.023
           ],
           [
-            0.029,
-            0.0265
+            0.031,
+            0.0228
           ],
           [
             0.046,
-            0.0265
+            0.021
           ],
           [
-            0.061,
-            0.019
+            0.06,
+            0.0135
+          ],
+          [
+            0.07,
+            0.004
           ]
         ],
-        "halfWidth": 0.0065,
+        "halfWidth": 0.0068,
         "frontUntilY": 0.012,
-        "heightM": 0.0085,
+        "heightM": 0.002,
         "clay": "hair",
         "edgeShare": 0.8
       },
       {
         "name": "fringe",
-        "kind": "band",
+        "kind": "patch",
+        "outline": [
+          [
+            0.058,
+            -0.022
+          ],
+          [
+            0.047,
+            -0.006
+          ],
+          [
+            0.038,
+            0.01
+          ],
+          [
+            0.034,
+            0.024
+          ],
+          [
+            0.04,
+            0.038
+          ],
+          [
+            0.054,
+            0.047
+          ],
+          [
+            0.085,
+            0.056
+          ],
+          [
+            0.115,
+            0.066
+          ],
+          [
+            0.145,
+            0.07
+          ],
+          [
+            0.175,
+            0.066
+          ],
+          [
+            0.2,
+            0.064
+          ],
+          [
+            0.2,
+            -0.075
+          ],
+          [
+            0.15,
+            -0.068
+          ],
+          [
+            0.11,
+            -0.058
+          ],
+          [
+            0.092,
+            -0.05
+          ],
+          [
+            0.086,
+            -0.03
+          ],
+          [
+            0.075,
+            -0.022
+          ]
+        ],
+        "fadeM": 0.008,
+        "edgeWaves": [
+          {
+            "dir": [
+              0,
+              1
+            ],
+            "lengthM": 0.021,
+            "heightM": 0.003
+          },
+          {
+            "dir": [
+              1,
+              0
+            ],
+            "lengthM": 0.027,
+            "heightM": 0.003,
+            "phase": 1.1
+          }
+        ],
         "masks": [
-          {
-            "axis": "y",
-            "from": 0.012,
-            "to": 0.032
-          },
-          {
-            "axis": "z",
-            "from": 0.042,
-            "to": 0.026
-          },
-          {
-            "axis": "z",
-            "from": -0.06,
-            "to": -0.04
-          },
           {
             "axis": "x",
             "abs": true,
             "from": 0.082,
-            "to": 0.076
+            "to": 0.076,
+            "only": {
+              "axis": "z",
+              "from": 0.012,
+              "to": 0.004
+            }
           }
         ],
-        "heightM": 0.007,
-        "clay": "hair"
+        "heightM": 0.008,
+        "clay": "hair",
+        "strokes": {
+          "angleDeg": 30,
+          "lengthM": 0.016,
+          "depthShare": 0.45,
+          "lightShare": 0.4,
+          "bendM": 0.004,
+          "bendLengthM": 0.07
+        }
       },
       {
         "name": "lower lip",
@@ -969,6 +1061,15 @@
     "carryStep": 1.0,
     "mouthPartsWidthShare": 0.85,
     "mouthPartsWidthNote": "the tooth rows, gums and tongue are 0.85 as wide as the widened jaw would make them: at 1.0 the back teeth stood 5 to 8 mm outside the mouth's inner wall at rest (64 of 280 points of the upper row)",
+    "evenUnderTheLip": {
+      "note": "the groove under the lower lip (the dent, brief step 4 of the seventh builder). After every other shape is made (the speech mixes, the clench, the collar), every shape's move of the groove's skin points is made the even move of the skin round them: the rows just under the lip and on top of the chin, read as one affine move fitted near each point (weights fall off with sigmaM). topM and bottomM are heights in metres on the finished head (the fade in, then whole), acrossM the fade to the sides, frontYM keeps it to the front of the face, reachM is how far past the fades the skin is read. MEASURED on the film head, middle column, the outline's turn at the groove's bottom row: rest 64.5 degrees before, 65.9 after; frame 174 of D1.79 77.5 before, 67.8 after; frame 52 75.8, 68.0; frame 167 77.6, 72.3; jawOpen 1 83.1, 62.5. 43 points (26 whole), 491 points read; the largest change of a point 7.96 mm, in mouthRollLower. Stretch p99: jawOpen 3.375 both; mouthDimpleRight 1.466 to 1.467; the pass-through sum 881 both. The mouth check's count of lower lip points at the middle goes 66 to 64 (two groove points no longer move as the lip in mouthRollLower)",
+      "topM": [-0.080, -0.083],
+      "bottomM": [-0.0945, -0.092],
+      "acrossM": [0.034, 0.026],
+      "frontYM": -0.02,
+      "reachM": 0.012,
+      "sigmaM": 0.008
+    },
     "carriedAsTheJaw": [
       "jawOpen",
       "mouthClose",
@@ -1237,7 +1338,7 @@
     "axisOnTheLipLine": true,
     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
     "acrossFromMiddleM": 0.0241,
-    "lipsHold": { "fullWithinM": 0.0015, "fadeAcrossM": 0.008, "fadeUpDownM": 0.014, "fromInsideM": 0.012, "fullFromInsideM": 0.006, "lowerLipShare": 0.4, "middleFreeM": 0.002, "middleFullM": 0.014, "innerSideFreeDeg": [90, 160], "innerSideUnwraps": true },
+    "lipsHold": { "fullWithinM": 0.0015, "fadeAcrossM": 0.008, "fadeUpDownM": 0.014, "fromInsideM": 0.012, "fullFromInsideM": 0.006, "lowerLipShare": 0.4, "middleFreeM": 0.002, "middleFullM": 0.014, "innerSideFreeDeg": [90, 160], "innerSideUnwraps": true, "neverDeeperTried": { "marginM": 0.0015, "anglesDeg": [90, 130], "note": "SWITCHED OFF (the builder reads the key neverDeeper, not this one). The step 5 trial of 2 December (head_builder_seven), build_head.py lips_out_of_the_cigar: with these two numbers under the key neverDeeper no point of cigar is SEEN through the upper lip at frames 068 and 170 of D1.79, and the points inside the cigar on the side facing the middle (135 to 225 degrees) go 9 to 0 at frame 068. Not pushed as the head: stretch p99 viseme_aa 2.858 to 2.879 and 22 more rows worse (jawOpen 3.375 to 3.314, better), the opening over the cigar from the front at jawOpen 1 20.2 to 20.8 mm2 on the film head and 17.2 to 22.2 on the rough one, and a flap of upper lip with a hard edge SEEN beside the cigar at 068. See HANDOVER.md." } },
     "innerSideFreeNote": "2 December 2026, head_builder_six (B142; step 2a of builder five's road, with one thing added): the collar lets go on the side of the cigar that faces the middle of the face. Round the cigar 0 degrees is toward the corner, 90 straight up (or down), 180 toward the middle: the hold is whole up to 90 degrees and gone from 160, on the upper lip and on the lower. With 120 to 150 and nothing else a sharp notch was SEEN in the lower lip beside the cigar: the freed lip kept the round the clench shape gave it. So (innerSideUnwraps) where the collar has let go, a lip that a shape itself parts from the cigar gives the clench's parting back, as far as its own move covers it. The cigar's ride is still read on the whole collar, so it is as it was. MEASURED on the film head, held_end.py table 5, inner side lower lip at jawOpen 1, viseme_aa 1, f49, f131, f178: 0, 0, 0, 0, 0 (before 3, 5, 8, 7, 7); inner side upper lip 9, 11, 20, 14, 15 (before 35, 39, 28, 32, 32). WORSE: the inside of the mouth seen from the front under the cigar at jawOpen 1 13.5 mm, 29 mm2 (before 0.5, 0.2; on 5700592e 10.5, 116), over it 10.5 mm, 20 mm2 (before 7.5, 8; on 5700592e 17.5, 302)",
     "lipsHoldNote": "the lips keep hold of the cigar (B125, 2 December; the lead's word of 8:31 AM MT). In a collar round the cigar (soft parts only; whole within 1.5 mm of its face, gone 8 mm from it along the lips and 14 mm up and down, and from 6 to 12 mm inside the mouth; nothing nearer than 2 mm to the middle of the face, whole from 14 mm; it was 6 and 12 on 1a5d7a5e, where the lower lip stood as a straight upright edge at the cigar's inner side: SEEN in my stills, and stretch at jawOpen 3.645, now 3.463) every other shape moves the lips, across the cigar's middle line only, as one piece with the cigar; the cigar's ride is that piece's move, lowerLipShare of the lower lip's and the rest of the upper lip's. MEASURED before it with cigar_hold.py: the lips parted wider than the cigar at 13 of 20 rows and a ride only shared the opening between over and under (viseme_aa: 21.5 mm to share on both 5700592e and b102d6e). Tried and left: moving the lips along the cigar too (the opening at the middle fell: viseme_aa 27.01 to 9.01 mm, jawOpen 33.33 to 10.68); lowerLipShare 0.5 (the rough head failed the face player's test, 8.2 mm apart of 6.3 allowed; 0.4 gives 5.3). Cost: with the clench at 0 the same shapes open less on his left; all 294 of Sal's performance files hold the clench at 1 in every frame (MEASURED 2 December). The numbers that got worse are in RESULTS.md",
     "acrossFromMiddleNote": "the cigar's middle line crosses the lips 24.1 mm from the middle of the face, where it lay on 2aa71f1 (MEASURED on a build of it: 24.07 mm). Read from the corner (inFromCornerM) it had come to 21.4 mm, and the clench pushed the middle of the lower lip down 3.7 to 6.4 mm (0.2 to 3.6 mm on 2aa71f1)",
@@ -1308,6 +1409,7 @@
       "eyeLookInRight": 0.9
     }
   },
+  "presetsNote": "The preset \"open laugh\" keeps sal_cigarClench 0.7 (the manager's call M89, 2 December 2026). The baked faces of the game (pipeline/faces/lib/perform.mjs, step 5, RULES 3, on the faces' branch) hold sal_cigarClench at 1 from a row's first frame to its last, through a laugh too, while the cigar is in his mouth. The two numbers differ as ruled. Do not mend the bake back to this 0.7, and do not raise this 0.7 to match the bake. Why, the kit, kit/14-FACES.md line 40: \"`sal_cigarClench` holds it. He talks around it. The cigar moves with the lip, puffs are a face and chest action, and his tell is that the puffs come faster (`game.men.Sal.tell`). He takes it out for his biggest laughs and his longest speeches\"; and line 128: \"the cigar and the toothpick stay held, across every shape\". The measure stands in src/faces/CONTRACT.md section 6 and is held by tests/pipeline-faces.clench.test.ts (both on the faces' branch; STATED there, not measured by the head's builder): while the bake took this 0.7 at a laugh's pulse, the cigar stood deeper under the skin at the pulses of D1.14, deepest 6.13 mm against 4.52 mm at 1, and 17 of the cigar's 260 points under the skin against 14, at the pulse 0.533 s, on main's head 2a7f5f47. What the bake's 1 costs (MEASURED by the faces' sixth owner on 2 December on the head with film sha256 16c94a2b, row D1.14 at 0.533 s, from the player's eye; STATED here): a patch of the cigar's side stands 0.02 to 0.48 mm in front of the upper lip's skin, 2.2 to 5.7 mm from the cigar's mouth end: 82 pixels with the clench at 1 and the laugh's weights, 8 pixels with the clench at 0.776, 16 pixels with main's file. The count of points above cannot see that patch: the cigar has no ring of points between 2 and 47 mm from its mouth end. This note is read by no tool and moves no built byte.",
   "frame": {
     "note": "how F1 frames him, as shares of the panel height: head top and chin bottom",
     "topShare": 0.116,
@@ -1346,8 +1448,8 @@
     "note": "a share of the template's own units laid into the rest face, the same for every template: his eyes are wide open under the hood of the brow",
     "eyeWideLeft": 0.0,
     "eyeWideRight": 0.0,
-    "eyeBlinkLeft": 0.2,
-    "eyeBlinkRight": 0.2
+    "eyeBlinkLeft": 0.0,
+    "eyeBlinkRight": 0.0
   },
   "restMixByTemplate": {
     "note": "what one template's rest face needs and the other does not; counted in that head's minutes"
@@ -1370,19 +1472,37 @@
     "gapM": 0.0002,
     "mostM": 0.003
   },
+  "teethClearOfLipByShape": {
+    "note": "kit/14, section 9 for a shape alone (step 6): with one of these shapes at 1, a tooth (of these parts) with a point in the flesh of a lip or a cheek (through_table's own ray rule) is tried whole, 0.1 mm at a time, in each of the ways (back: straight into the mouth; in: toward the middle of the mouth) until no point of it counts and the points that counted are gapM clear; the shortest way is added to that shape's own moves of the tooth; never further than mostM; a tooth that needs more is left where it was and its points are named in the record; no skin is moved",
+    "shapes": [
+      "viseme_aa",
+      "viseme_FF",
+      "mouthLeft"
+    ],
+    "parts": [
+      "teeth_upper",
+      "teeth_lower"
+    ],
+    "ways": [
+      "back",
+      "in"
+    ],
+    "gapM": 0.0002,
+    "mostM": 0.003
+  },
   "shapeOps": {
     "note": "Sal's corrections to the template's units, as pushes in the common frame (the same for every template). A name ending in * is made for Left as written and mirrored for Right.",
     "browOuterUp*": [
       {
         "op": "blob",
-        "why": "the whole brow lifts",
+        "why": "the whole brow lifts, its middle most (a narrower patch: with all three raises at 1 the inner end must not be the highest point)",
         "at": [
           0.042,
           -0.02,
           0.036
         ],
         "radius": [
-          0.03,
+          0.024,
           0.03,
           0.02
         ],
@@ -1411,7 +1531,7 @@
         "move": [
           0,
           0,
-          0.011
+          0.005
         ]
       },
       {
@@ -1518,26 +1638,26 @@
     "cheekSquint*": [
       {
         "op": "blob",
-        "why": "the cheek lifts",
+        "why": "the cheek lifts: more forward than up, over a wider patch, so the skin under the eye is not stretched in a band (10 mm up inside 20 mm was)",
         "at": [
           0.04,
           -0.015,
           -0.03
         ],
         "radius": [
-          0.028,
           0.03,
-          0.02
+          0.03,
+          0.028
         ],
         "move": [
           0,
-          -0.004,
-          0.01
+          -0.007,
+          0.005
         ]
       },
       {
         "op": "blob",
-        "why": "and pushes the lower lid up",
+        "why": "the lower lid is held 2 mm down against the cheek's lift (m3, 2 December: it was 2 mm up, 'and pushes the lower lid up', and the lid's straight edge cut the pupil in the smile and in the laugh)",
         "at": [
           0.032,
           -0.012,
@@ -1551,7 +1671,26 @@
         "move": [
           0,
           0,
-          0.002
+          -0.002
+        ]
+      },
+      {
+        "op": "blob",
+        "why": "the upper lid comes 2 mm down to meet the lower (m3, 2 December): the eye narrows from above, and the pupil stays whole",
+        "at": [
+          0.032,
+          -0.013,
+          0.006
+        ],
+        "radius": [
+          0.02,
+          0.012,
+          0.006
+        ],
+        "move": [
+          0,
+          0,
+          -0.002
         ]
       }
     ],
@@ -1658,6 +1797,12 @@
         ]
       }
     ]
+  },
+  "templateShare": {
+    "note": "how much of the template's own move a unit keeps under Sal's correction (shapeOps); 1 where not named. The brows: with the brow strip 2 mm off the skin the stretch of the skin between the lid and the brow is counted in full, and the template's move is where it is sharpest. The cheeks: the template's own cheekSquint folds the pocket at the eye's outer corner flat (179 degrees); at 0.55 it reads 164.",
+    "browOuterUp*": 0.55,
+    "browInnerUp": 0.25,
+    "cheekSquint*": 0.55
   },
   "tongue": {
     "note": "for a template without a tongue of its own (the same rule as the mouth bag): size and place of the builder's tongue, from the lower front teeth",

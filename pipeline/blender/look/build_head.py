@@ -49,10 +49,27 @@ os.makedirs(OUT, exist_ok=True)
 REC = {"man": MAN, "template": TEMPLATE, "seconds": {}, "notes": []}
 SOFT = ("skin", "mouth_interior")
 MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
-CLAY = {"skin": (0.62, 0.34, 0.27), "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+CLAY = {"skin": None, "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
+        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.044, 0.045, 0.062), "pupil": (0.008, 0.008, 0.008),
         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+# Call 209 (M121 pt 3-4): Sal ruddy skin paint strength (0.0 = P1 F1-exact default, 1.0 = P2 richer)
+SAL_SKIN_RUDDY_STRENGTH = 0.0
+
+
+def hex_linear(h):
+    """a colour of the config ("#rrggbb", as the eye reads it) as the three linear numbers a point's paint is kept in."""
+    s = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in s)
+
+
+# ONE CLAY (ruling B212): the look's config is the one home of the skin's colour. The skin part's paint is
+# config/look.json materials.clay.colourA; it was a number of this file (0.62, 0.34, 0.27 = #ce9e8e) until 2 December.
+# What is mixed from it point by point moves with it: the lips' tint, the nostrils' shade, the fade into the hair's clay.
+CLAY_FROM = os.path.join(HERE, "..", "..", "..", "config", "look.json")
+CLAY_HEX = json.load(open(CLAY_FROM))["materials"]["clay"]["colourA"]
+CLAY["skin"] = hex_linear(CLAY_HEX)
+REC["clay_skin"] = dict(read_from="config/look.json materials.clay.colourA", colour=CLAY_HEX, linear=[round(x, 4) for x in CLAY["skin"]])
 
 
 def lap(name):
@@ -92,16 +109,22 @@ def read_mesh(me):
     return co.reshape(-1, 3).copy(), polys, uvs, mi
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.8):
+def clay(name, rgb, vertex_colour=False, rough=0.8, coat=0.0, coat_rough=0.05, emit=0.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
+    if coat > 0 and "Coat Weight" in b.inputs:
+        b.inputs["Coat Weight"].default_value = coat
+        b.inputs["Coat Roughness"].default_value = coat_rough
     if vertex_colour:
         a = m.node_tree.nodes.new("ShaderNodeVertexColor")
         a.layer_name = "Col"
         m.node_tree.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    if emit > 0 and "Emission Color" in b.inputs:
+        b.inputs["Emission Color"].default_value = (*rgb, 1)
+        b.inputs["Emission Strength"].default_value = emit
     return m
 
 
@@ -408,7 +431,7 @@ def make(levels):
                                                           teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
                                                           points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
         else:
-            nd[rs] = (S.warp(P0[rs] + step * d[rs]) - W[rs]) / step
+            nd[rs] = (S.warp(P0[rs] + step * d[rs], rest=P0[rs]) - W[rs]) / step
             sw = MANCFG["sculpt"].get("jawSwing")
             if sw and sw.get("lipShapesBelowAsTheTeeth"):
                 # below the lips the sculpt drew the chin far down, and a move carried through that stretch came out
@@ -418,6 +441,21 @@ def make(levels):
                 fr = MANCFG["sculpt"]["formsFrame"]
                 blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
                 nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
+            cf = MANCFG["sculpt"].get("carryFloor")
+            if cf and k in cf["shapes"] and len(rs):
+                # between the nose and the lip the sculpt made the skin about a third as tall as the template's (3.4 mm
+                # for 10 mm in the middle column). A point there that the template lifts 8 mm is carried up through that
+                # squeezed band and comes out with 1.5 mm, while the lip's edge under it keeps 6 to 7.5 mm: the lip
+                # passes the skin above it and is seen from its back. In the band a named shape's lift is therefore no
+                # less than a share of the template's own lift (scaled as the teeth are); nothing is taken away.
+                bx = cf["band"]
+                q = P0[rs]
+                m = (SC.smooth(bx["zFrom"] - bx["fadeM"], bx["zFrom"], q[:, 2]) * (1 - SC.smooth(bx["zTo"], bx["zTo"] + bx["fadeM"], q[:, 2]))
+                     * (1 - SC.smooth(bx["halfWidthM"], bx["halfWidthM"] + bx["fadeM"], np.abs(q[:, 0]))) * (1 - SC.smooth(bx["frontUntilY"], bx["frontUntilY"] + bx["fadeM"], q[:, 1])))
+                floor = cf["share"] * d[rs][:, 2] * J[2]
+                more = np.where(d[rs][:, 2] > 0, np.maximum(floor - nd[rs][:, 2], 0.0), 0.0) * m
+                nd[rs, 2] = nd[rs][:, 2] + more
+                REC.setdefault("carry_floor", {})[k] = dict(points_lifted=int((more > 1e-5).sum()), most_mm=round(float(more.max()) * 1000, 2))
         nd[rm] = d[rm] * J
         shapes[k] = nd
     REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
@@ -441,9 +479,11 @@ def make(levels):
     more = [r for r in MANCFG["sculpt"].get("reliefsByTemplate", {}).get(TEMPLATE, [])]     # what one template lacks (nostrils, say)
     for r in MANCFG["sculpt"]["reliefs"] + more:
         m = SC.relief_mask(P0, r) * skin
-        lift += m * r["heightM"]
+        groove = SC.strokes(P0, r["strokes"]) if "strokes" in r else None      # strokes in the strip: ridges and grooves
+        lift += m * r["heightM"] * (1 - r["strokes"]["depthShare"] * groove if groove is not None else 1.0)
         if r.get("clay", "hair") == "hair":
-            hair = np.maximum(hair, m)
+            # a ridge of a stroke shows some of the skin's clay through the hair's (lightShare); a groove is the hair's clay alone
+            hair = np.maximum(hair, m * (1 - r["strokes"].get("lightShare", 0.0) * (1 - groove)) if groove is not None else m)
         elif r["clay"] == "tint":           # the skin's clay mixed with another colour (the lips)
             tints.append((m * r.get("share", 1.0), np.array(r["rgb"])))
         else:                               # "shade": the skin's own clay, darker (a hollow)
@@ -458,11 +498,53 @@ def make(levels):
     W = W + N * lift[:, None]
     colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
     colour = colour * shade[:, None]
+    if MAN == "Sal":
+        # Call 202/209 P1 base (SAL_SKIN_RUDDY_STRENGTH: 0.0 = P1 F1-exact, 1.0 = P2 richer)
+        _t = float(SAL_SKIN_RUDDY_STRENGTH)
+        _lerp = lambda a, b: a + (b - a) * _t
+        wx, wy, wz = np.abs(W[:, 0]), W[:, 1], W[:, 2]
+        def _lobe(cx, cy, cz, rx, ry, rz, w=1.0):
+            return w * np.exp(-(((wx - cx) / rx) ** 2 + ((wy - cy) / ry) ** 2 + ((wz - cz) / rz) ** 2))
+        ruddy = 1.0 - (
+            (1.0 - _lobe(0.000, -0.060, -0.042, 0.026, 0.032, 0.020, _lerp(0.95, 0.98)))
+            * (1.0 - _lobe(0.000, -0.044, -0.016, 0.014, 0.022, 0.022, _lerp(0.45, 0.50)))
+            * (1.0 - _lobe(0.054, -0.026, -0.038, 0.030, 0.038, 0.026, _lerp(0.95, 0.98)))
+            * (1.0 - _lobe(0.068, -0.010, -0.056, 0.024, 0.032, 0.024, _lerp(0.42, 0.50)))
+            * (1.0 - _lobe(0.095,  0.055, -0.022, 0.025, 0.055, 0.038, _lerp(0.65, 0.72)))
+        )
+        ruddy = ruddy * (1.0 - SC.smooth(0.018, 0.042, wz)) * SC.smooth(-0.095, -0.072, wz) * skin
+        _ruddy_rgb = np.array((_lerp(0.58, 0.52), _lerp(0.145, 0.105), _lerp(0.115, 0.085)))
+        colour = colour * (1.0 - ruddy[:, None]) + _ruddy_rgb[None] * ruddy[:, None]
+        # Call 210 E1: inner upper-lid rim & socket occlusion (kills rough red-neon seam, sharpens lid hood)
+        lid_occ = np.zeros(len(W))
+        for _e in eyes.values():
+            _dv = W - _e["c"][None]
+            _rad = np.linalg.norm(_dv, axis=1)
+            _near = (1.0 - SC.smooth(_e["r"] + 0.0035, _e["r"] + 0.0125, _rad)) * SC.smooth(-0.005, 0.001, _dv[:, 2]) * (1.0 - SC.smooth(0.001, 0.008, _dv[:, 1]))
+            _inward = np.maximum(np.clip((-N[:, 2] + 0.06) / 0.55, 0.0, 1.0), np.clip((N[:, 1] + 0.18) / 0.45, 0.0, 1.0))
+            _rim_band = (1.0 - SC.smooth(_e["r"] + 0.0010, _e["r"] + 0.0048, _rad)) * SC.smooth(-0.002, 0.003, _dv[:, 2]) * (1.0 - SC.smooth(0.000, 0.005, _dv[:, 1]))
+            lid_occ = np.maximum(lid_occ, np.maximum(_near * _inward, 0.45 * _rim_band))
+        lid_occ = lid_occ * skin
+        colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.028, 0.021, 0.020))[None] * lid_occ[:, None]
+        # Call 210 E1: darken upper/inner gums + upper-lip inner underside to kill chuckle (C) red seam above upper teeth
+        _gums = part == "gums"
+        if _gums.any():
+            colour[_gums] = colour[_gums] * np.array((0.26, 0.22, 0.22))[None]
+            _tu = part == "teeth_upper"
+            if _tu.any():
+                _tu_z = float(W[_tu][:, 2].mean())
+                _upper_g = _gums & (W[:, 2] > _tu_z - 0.004)
+                colour[_upper_g] = np.array((0.065, 0.028, 0.028))
+                _lip_under = skin & (np.abs(W[:, 0]) < 0.042) & (W[:, 1] < -0.020) & (W[:, 2] > _tu_z - 0.003) & (W[:, 2] < _tu_z + 0.015)
+                _lip_in = np.clip((-N[:, 2] - 0.25) / 0.50, 0.0, 1.0) * _lip_under
+                colour = colour * (1.0 - 0.72 * _lip_in[:, None]) + np.array((0.045, 0.020, 0.020))[None] * (0.72 * _lip_in[:, None])
     for m, rgb in tints:
         colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
     colour = colour * (1 - hair[:, None]) + np.array(CLAY["hair"]) * hair[:, None]
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
+    even_under_the_lip(H)
+    lips_out_of_the_cigar(H)
     for k, g in MANCFG.get("shapeGain", {}).items():
         H["shapes"][k] = H["shapes"][k] * g
     for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
@@ -750,7 +832,7 @@ def builder_shapes(H):
         # the film cigar then ended 4.1 mm from the skin beside it (10.4 before) but the rough one 15.1 mm (1.7 before)
         # and the face player's test failed on the rough head. The ride is read by ride_ring() below instead.
         ring = np.where(skin & (rho < 1.6 * r) & (np.abs(v) < 1.6 * r) & (t > -0.008) & (t < 0.006))[0]
-        H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner)
+        H["cigar"] = dict(a0=a0, axis=ax, ring=ring, corner=corner, hz=hz, up=up, side=side, clench=d)
         hold = cg.get("lipsHold")
         if hold:
             # the lips keep hold of it: in a small collar round the cigar every other shape moves the lips as one piece,
@@ -835,24 +917,75 @@ def clear_eyes(H, gap=0.0003):
 
 
 def cigar_mesh(c, axis):
-    """the cigar's own points (from its place a0), faces and materials."""
-    V, P, M = [], [], []
+    """the cigar's own points (from its place a0), faces, materials and vertex colours."""
+    V, P, M, C = [], [], [], []
     seg, r, L = 20, c["radiusM"] * 0.96, c["lengthM"]
-    stations = [(-c["insideM"], 0.45), (-c["insideM"] + c.get("endTaperM", 0.006), 1.0), (L * 0.42, 1.0), (L * 0.42, 1.05), (L * 0.52, 1.05), (L * 0.52, 1.0), (L - 0.012, 1.0), (L - 0.012, 0.98), (L - 0.002, 0.9), (L, 0.5)]
+    # stations: (t, radius_scale, kind)
+    stations = [
+        (-c["insideM"], 0.45, "wrap"),
+        (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap"),
+        (L * 0.42, 1.00, "wrap"),
+        (L * 0.42, 1.05, "band"),
+        (L * 0.52, 1.05, "band"),
+        (L * 0.52, 1.00, "wrap"),
+        (L - 0.0130, 1.00, "wrap"),
+        (L - 0.0118, 0.985, "char"),
+        (L - 0.0098, 0.965, "char_ash"),
+        (L - 0.0064, 0.935, "ash_body"),
+        (L - 0.0026, 0.875, "ash_collar"),
+        (L - 0.0005, 0.720, "ember_rim"),
+        (L + 0.0010, 0.420, "ember_core"),
+    ]
     z = axis
     x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
     y = np.cross(z, x)
-    for t, k in stations:
+    for si, (t, k, kind) in enumerate(stations):
         for j in range(seg):
             a = 2 * math.pi * j / seg
-            V.append(z * t + (x * math.cos(a) + y * math.sin(a)) * r * k)
+            # deterministic organic crag on char/ash/ember rings
+            crag = 0.0
+            if kind in ("char", "char_ash", "ash_body", "ash_collar", "ember_rim", "ember_core"):
+                crag = 0.042 * math.sin(3 * a + si * 1.7) + 0.028 * math.cos(5 * a - si * 2.3)
+            rk = r * k * (1.0 + crag)
+            tk = t + (0.00055 * math.sin(4 * a + si) if kind in ("char", "char_ash", "ash_body", "ash_collar") else 0.0)
+            V.append(z * tk + (x * math.cos(a) + y * math.sin(a)) * rk)
+            mottle = 0.5 + 0.5 * math.sin(3 * a + si * 2.1) * math.cos(2 * a - si)
+            # Linear RGB (0.14 linear ~ 41% sRGB ash grey; 0.015 linear ~ 13% sRGB char)
+            if kind == "wrap":
+                C.append(CLAY["cigar"])
+            elif kind == "band":
+                C.append(CLAY["band"])
+            elif kind == "char":
+                g = 0.014 + 0.010 * mottle
+                C.append((g * 1.15, g * 0.95, g * 0.85))
+            elif kind == "char_ash":
+                g = 0.065 + 0.055 * mottle
+                C.append((g * 1.04, g * 1.00, g * 0.96))
+            elif kind == "ash_body":
+                g = 0.14 + 0.09 * mottle
+                C.append((g * 1.02, g * 1.00, g * 0.97))
+            elif kind == "ash_collar":
+                # craggy ash rim around the ember core with subtle dark char crevices
+                g = 0.09 + 0.10 * mottle
+                C.append((g * 1.05, g * 0.96, g * 0.92))
+            elif kind == "ember_rim":
+                # glowing deep red-orange ember ring tucked inside the ash collar
+                crack = 0.35 + 0.65 * (max(0.0, math.sin(5 * a + 0.7)) ** 1.5)
+                C.append((0.18 + 0.42 * crack, 0.03 + 0.06 * crack, 0.005))
+            else:  # ember_core
+                C.append((0.72 + 0.14 * mottle, 0.11 + 0.05 * mottle, 0.008))
+    tip_idx = len(V)
+    V.append(z * (L + 0.0018))
+    C.append((0.92, 0.22, 0.015))
     for i in range(len(stations) - 1):
         for j in range(seg):
             P.append((i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j))
-            M.append(1 if i == 3 else 2 if i >= 7 else 0)
+            M.append(1 if i == 3 else 2 if i >= 11 else 0)
     P.append(tuple(range(seg))[::-1]); M.append(0)
-    P.append(tuple(range((len(stations) - 1) * seg, len(stations) * seg))); M.append(2)
-    return V, P, M
+    last = (len(stations) - 1) * seg
+    for j in range(seg):
+        P.append((last + j, last + (j + 1) % seg, tip_idx)); M.append(2)
+    return V, P, M, C
 
 
 def ride_vec(H, k):
@@ -913,18 +1046,52 @@ def build_objects(H, names, one_material=False, extra=None):
     # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
     # the rings are set where the colours change, so the edge of the iris is a true circle
     er = MANCFG.get("eyeRoughness", 0.35)
-    em = [clay("clay_eye", CLAY["eye"], rough=er), clay("clay_iris", CLAY["iris"], rough=er), clay("clay_pupil", CLAY["pupil"], rough=er)]
+    em = [
+        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
+        clay("clay_iris", CLAY["iris"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
+        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.05, coat=1.0, coat_rough=0.095),
+    ]
     ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
     pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
-    rings = ([pa * 0.5, pa] if pa > 0 else []) + [pa + (ia - pa) * f for f in ((0.5, 1.0) if pa > 0 else (0.34, 0.67, 1.0))]
+    rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
     rings = [0.0] + rings + [ia + (math.pi - ia) * (i + 1) / 11 for i in range(11)]
     for side, e in H["eyes"].items():
-        V, P, M = [], [], []
+        V, P, M, C = [], [], [], []
         rows, cols = len(rings) - 1, 24
+        r_ia = e["r"] * math.sin(ia)
         for th in rings:                       # pole on -Y: the way he looks
             for j in range(cols):
                 ph = 2 * math.pi * j / cols
-                V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
+                x0 = e["r"] * math.sin(th) * math.cos(ph)
+                z0 = e["r"] * math.sin(th) * math.sin(ph)
+                if th < ia:
+                    # Call 210 E1: slightly downward-offset corneal dome (-1.4 mm Z) keeps overhead catchlight inside pupil under squinted lids (X, S)
+                    d_dome = math.hypot(x0, z0 + 0.0014)
+                    u_dome = min(1.0, d_dome / (r_ia * 1.15))
+                    bulge = 0.0022 * (math.cos(0.5 * math.pi * u_dome) ** 2) * (1.0 - (th / ia) ** 4)
+                else:
+                    bulge = 0.0
+                V.append((x0, -e["r"] * math.cos(th) - bulge, z0))
+                zn = math.sin(th) * math.sin(ph)
+                xn = abs(math.sin(th) * math.cos(ph))
+                if th <= pa + 1e-9:
+                    C.append(CLAY["pupil"])
+                elif th <= ia + 1e-9:
+                    u = (th - pa) / max(ia - pa, 1e-6)
+                    mid_lift = 1.0 + 0.14 * math.sin(math.pi * min(1.0, u / 0.78))
+                    limbal = 1.0 - 0.68 * max(0.0, min(1.0, (u - 0.70) / 0.30))
+                    top_sh = 1.0 - 0.14 * max(0.0, min(1.0, (zn - 0.12) / 0.35))
+                    k = mid_lift * limbal * top_sh
+                    C.append((CLAY["iris"][0] * k, CLAY["iris"][1] * k, CLAY["iris"][2] * k))
+                else:
+                    u_top = max(0.0, min(1.0, (zn - 0.04) / 0.48))
+                    top_k = 1.0 - 0.44 * (u_top ** 1.3)
+                    corner_k = 1.0 - 0.16 * max(0.0, min(1.0, (xn - 0.55) / 0.40))
+                    k = top_k * corner_k
+                    # subtle cool-grey tint in upper-lid shadow
+                    tint_r = 1.0 - 0.06 * u_top
+                    tint_g = 1.0 - 0.04 * u_top
+                    C.append((CLAY["eye"][0] * k * tint_r, CLAY["eye"][1] * k * tint_g, CLAY["eye"][2] * k))
         for i in range(rows):
             for j in range(cols):
                 # wound so that every face looks away from the ball's middle (check_winding.py); the other way round the
@@ -935,15 +1102,23 @@ def build_objects(H, names, one_material=False, extra=None):
                     P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
                 M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
         ob = new_object("eyeball_" + side, V, P, None, em, M)
+        ec = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        ec.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = e["c"]
         ob.parent = head
         objs["eyeball_" + side] = ob
     cg = H.get("cigar")
     if cg:
         c = MANCFG["cigar"]
-        cm = [clay("clay_cigar", CLAY["cigar"]), clay("clay_band", CLAY["band"]), clay("clay_ember", CLAY["ember"])]
-        V, P, M = cigar_mesh(c, cg["axis"])
+        cm = [
+            clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
+            clay("clay_band", CLAY["band"], rough=0.65),
+            clay("clay_ember", (0.55, 0.08, 0.005), vertex_colour=True, rough=0.90, emit=0.75),
+        ]
+        V, P, M, C = cigar_mesh(c, cg["axis"])
         ob = new_object("cigar", V, P, None, cm, M)
+        cc = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+        cc.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = cg["a0"]
         ob.parent = head
         objs["cigar"] = ob
@@ -1006,6 +1181,101 @@ def stretch_table(H, names):
                          worst_normal=[round(float(x), 3) for x in np.cross(V[tris[worst, 1]] - V[tris[worst, 0]], V[tris[worst, 2]] - V[tris[worst, 0]])
                                        / (2 * area[worst])]))
     return rows
+
+
+def lips_out_of_the_cigar(H):
+    """the fold at frame 68 (the notch at the cigar's upper inner rim). The collar lets the lips go on the side of the
+    cigar that faces the middle of the face, and a shape that brings a lip toward it there (viseme_U) took the lip
+    into the cigar: the cigar's rim stood through the lip as a small point. Here, shape by shape, with the clench on
+    and the cigar at its ride for that shape, no skin point lies deeper in the cigar than the clench alone left it,
+    and a point the clench left outside stays outside by a margin: it is pushed straight out from the cigar's middle
+    line. cigar.lipsHold.neverDeeper: marginM; anglesDeg [from, to] round the cigar (0 toward the corner, 90 up or
+    down, 180 toward the middle of the face): nothing below the first, whole from the second; without it all round.
+    SWITCHED OFF on 2 December (ruling B219): sal.json carries no neverDeeper key, the numbers tried are under
+    neverDeeperTried and in HANDOVER.md. It is not put on without a ruling: the open jaw's rows got worse."""
+    c = MANCFG.get("cigar") or {}
+    spec, cg = (c.get("lipsHold") or {}).get("neverDeeper"), H.get("cigar")
+    if not spec or not cg or "hold_ride" not in cg:
+        return
+    V, sh, ax, a0, hz, up = H["verts"], H["shapes"], cg["axis"], cg["a0"], cg["hz"], cg["up"]
+    r, ins = c["radiusM"] * 0.96, c["insideM"]
+    st_t = np.array([-ins, -ins + c.get("endTaperM", 0.006), 1.0])
+    st_r = np.array([0.45 * r, r, r])
+    dcl = cg["clench"]
+
+    def depth(P, a):
+        rel = P - a
+        t = rel @ ax
+        q = rel - t[:, None] * ax[None]
+        rho = np.linalg.norm(q, axis=1)
+        dep = np.where((t > -ins) & (t < c["lengthM"] * 0.4), np.interp(t, st_t, st_r) - rho, -1.0)
+        return dep, q, rho
+
+    pts = np.where((H["part"] == "skin") & (np.linalg.norm((V + dcl - a0) - ((V + dcl - a0) @ ax)[:, None] * ax[None], axis=1) < 2.5 * r) & (np.abs((V + dcl - a0) @ ax) < 0.03))[0]
+    dep0 = depth(V[pts] + dcl[pts], a0)[0]
+    aim = np.maximum(dep0, -spec["marginM"])
+    rec, total = {}, 0
+    for k in list(sh):
+        if k == c["shape"] or not sh[k][pts].any():
+            continue
+        dep1, q, rho = depth(V[pts] + dcl[pts] + sh[k][pts], a0 + ride_vec(H, k))
+        w = np.ones(len(pts))
+        if "anglesDeg" in spec:
+            phi = np.degrees(np.arctan2(np.abs(q @ up), -cg["side"] * (q @ hz)))
+            w = SC.smooth(spec["anglesDeg"][0], spec["anglesDeg"][1], phi)
+        push = np.maximum(dep1 - aim, 0.0) * w
+        hit = push > 1e-5
+        if not hit.any():
+            continue
+        out = np.where(rho[:, None] > 1e-6, q / np.maximum(rho, 1e-9)[:, None], up[None])
+        sh[k][pts[hit]] += out[hit] * push[hit][:, None]
+        rec[k] = [int(hit.sum()), round(float(push.max()) * 1000, 2)]
+        total += int(hit.sum())
+    REC["lips_out_of_the_cigar"] = dict(points_read=int(len(pts)), margin_mm=spec["marginM"] * 1000, shapes_changed=len(rec), points_pushed_in_all=total,
+                                        by_shape_points_and_furthest_mm=dict(sorted(rec.items(), key=lambda kv: -kv[1][1])))
+
+
+def even_under_the_lip(H):
+    """the groove under the lower lip (the dent). The rows of points in it lie where two rules of carrying meet
+    (jawSwing's band), and the sculpt drew the groove deep, so a shape moved its upper wall and its bottom row by
+    different amounts: at frame 174 of D1.79 the outline's turn at the bottom row went from 64.5 degrees (rest) to
+    77.5 and the groove read as a square dent. Here every shape's move of the groove's points becomes the move of
+    the skin round them (the rows under the lip and on top of the chin), read as one even (affine) move fitted near
+    each point. A stiff swing is such a move, so the groove keeps its form when the jaw opens. It runs after the
+    builder's own shapes (the speech mixes, the clench, the cigar's collar), so nothing but these points changes."""
+    ev = MANCFG["sculpt"].get("evenUnderTheLip")
+    if not ev:
+        return
+    W, part = H["verts"], H["part"]
+    zs, xs, ys = W[:, 2], np.abs(W[:, 0]), W[:, 1]
+    front = (part == "skin") & (ys < ev["frontYM"])
+    em = SC.smooth(ev["topM"][0], ev["topM"][1], zs) * SC.smooth(ev["bottomM"][0], ev["bottomM"][1], zs) * SC.smooth(ev["acrossM"][0], ev["acrossM"][1], xs) * front
+    core = np.where(em > 0)[0]
+    srcs = np.where(front & (em == 0) & (zs < ev["topM"][0] + ev["reachM"]) & (zs > ev["bottomM"][0] - ev["reachM"]) & (xs < ev["acrossM"][0] + ev["reachM"]))[0]
+    if not len(core) or len(srcs) < 12:
+        raise SystemExit("FAIL: evenUnderTheLip finds no groove or too little skin round it")
+    C = np.zeros((len(core), len(srcs)))
+    for a, i in enumerate(core):
+        q = W[srcs] - W[i]
+        w = np.exp(-0.5 * (q * q).sum(1) / ev["sigmaM"] ** 2)
+        X = np.concatenate([np.ones((len(srcs), 1)), q], 1)
+        C[a] = np.linalg.solve(X.T @ (w[:, None] * X) + np.diag([0, 1, 1, 1]) * 1e-9, (w[:, None] * X).T)[0]
+    most, name = 0.0, ""
+    for sh in [H["shapes"]] + list(H.get("speech_sets", {}).values()):
+        for k in sh:
+            was = sh[k][core]
+            if not (sh[k][srcs] != 0).any() and not (was != 0).any():
+                continue
+            sh[k][core] = was + em[core][:, None] * (C @ sh[k][srcs] - was)
+            if not (sh[k] != 0).any():
+                # a shape that moves nothing but the one point that keeps its name in the file (silence, on a
+                # template whose point lies in the groove: mpfb2's film form) stays as it was
+                sh[k][core] = was
+            far = float(np.linalg.norm(sh[k][core] - was, axis=1).max())
+            if far > most:
+                most, name = far, k
+    REC["even_under_the_lip"] = dict(points=int(len(core)), points_whole=int((em[core] > 0.999).sum()), points_read=int(len(srcs)),
+                                     largest_change_mm=round(most * 1000, 2), in_shape=name)
 
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh
@@ -1104,6 +1374,87 @@ def teeth_clear_of_the_lip(H, label):
     H["teeth_cleared"] = True
     REC.setdefault("teeth_cleared_of_the_lip_at_rest", {})[label] = dict(points_moved=len(moved), furthest_mm=round(max(moved), 1) if moved else 0.0,
                                                                         mean_mm=round(float(np.mean(moved)), 2) if moved else 0.0, not_cleared=left)
+
+
+def teeth_clear_of_the_lip_by_shape(H, label):
+    """kit/14, section 9 for a shape alone (step 6): where a shape at its full value brings a lip or a cheek onto the
+    teeth, the teeth give way in that shape. The rule is through_table's own, read on the head with the shape at 1.
+    A tooth with a point that counts is tried WHOLE, a tenth of a millimetre at a time, in each of the ways named
+    (back: straight into the mouth; in: toward the middle of the mouth), until no point of it counts and the points
+    that counted stand gapM clear; never further than mostM. The shortest way is taken and added to that shape's own
+    moves of the tooth's points, so no tooth is bent. A tooth that cannot be cleared within mostM is left where it was;
+    its points stay counted and the record says how many. No skin is moved; the rest is not touched. Only the shapes
+    and parts named in sal.json (teethClearOfLipByShape)."""
+    spec = MANCFG.get("teethClearOfLipByShape")
+    if not spec or H.get("teeth_cleared_by_shape"):
+        return
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    front = Vector((0, -1, 0))
+    teeth = {}                                  # each tooth: the points of one island of the mesh
+    for n in spec["parts"]:
+        ii = np.where(part == n)[0]
+        root = {int(i): int(i) for i in ii}
+
+        def find(a):
+            while root[a] != a:
+                root[a] = root[root[a]]
+                a = root[a]
+            return a
+        for p in H["polys"]:
+            if int(p[0]) in root:
+                for q in p[1:]:
+                    root[find(int(q))] = find(int(p[0]))
+        for i in ii:
+            teeth.setdefault(find(int(i)), []).append(int(i))
+    steps = int(round(spec["mostM"] / 0.0001))
+    rec = {}
+    for k in spec["shapes"]:
+        d = H["shapes"][k]
+        P = V + d
+        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+
+        def inside(q):
+            o, hits = Vector(q), 0
+            while hits < 12:
+                hit = tree.ray_cast(o, front, 0.2)
+                if hit[0] is None:
+                    break
+                hits += 1
+                o = hit[0] + front * 1e-5
+            return hits % 2 == 1
+        counted = moved = left = 0
+        furthest, by_way = 0.0, {}
+        for ii in teeth.values():
+            Q = P[ii].astype(np.float64)
+            was = [inside(tuple(q)) for q in Q]
+            if not any(was):
+                continue
+            counted += sum(was)
+            best = None
+            for way in spec["ways"]:
+                w = np.array((0.0, 1.0, 0.0)) if way == "back" else np.array((-1.0 if Q[:, 0].mean() > 0 else 1.0, 0.0, 0.0))
+                if way == "in" and abs(Q[:, 0].mean()) < 0.005:
+                    continue                     # a front tooth has no way in
+                for st in range(1, (best[0] if best else steps + 1)):
+                    R = Q + w * st * 0.0001
+                    if all(not inside(tuple(r)) and (not wa or tree.find_nearest(Vector(tuple(r)))[3] >= spec["gapM"]) for r, wa in zip(R, was)):
+                        best = (st, way, w)
+                        break
+            if best is None:
+                left += sum(was)
+                continue
+            d[ii] += (best[2] * best[0] * 0.0001).astype(d.dtype)
+            moved += 1
+            furthest = max(furthest, best[0] * 0.0001)
+            by_way[best[1]] = by_way.get(best[1], 0) + 1
+        rec[k] = dict(points_in_the_flesh=counted, teeth_moved=moved, teeth_moved_by_way=by_way, furthest_mm=round(furthest * 1000, 1),
+                      points_not_cleared_within_most=left)
+    H["teeth_cleared_by_shape"] = True
+    REC.setdefault("teeth_cleared_of_the_lip_by_shape", {})[label] = rec
 
 
 # ---------------------------------------------------------------- stills
@@ -1454,6 +1805,7 @@ def main():
     H["lids"] = fit_blink(H, "film")
     fit_speech(H, "film")
     teeth_clear_of_the_lip(H, "film")
+    teeth_clear_of_the_lip_by_shape(H, "film")
     lap("build_film")
     REC["film_layout"] = "template layout subdivided once" if levels else "template layout as it comes"
     REC["points"] = dict(native=n0, film=len(H["verts"]), parts={p: int((H["part"] == p).sum()) for p in sorted(set(H["part"]))})
@@ -1508,6 +1860,7 @@ def main():
         if H0 is not H:
             fit_speech(H0, "rough")        # before the points are thinned: the units are all still on it
         teeth_clear_of_the_lip(H0, "rough")
+        teeth_clear_of_the_lip_by_shape(H0, "rough")
         HR = H0
         how = "template layout as it comes"
         target = rough_b
