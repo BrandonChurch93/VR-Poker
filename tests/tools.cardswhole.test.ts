@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 // @ts-expect-error plain JavaScript helper
-import { drawCardsWhole, cardsWholeOf } from "../tools/lib/cardvideo.mjs";
+import { drawCardsWhole, cardsWholeOf, cardsListText } from "../tools/lib/cardvideo.mjs";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dir = mkdtempSync(join(tmpdir(), "cardswhole-"));
@@ -80,6 +80,44 @@ describe("the test talking and the radio sampler draw their cards whole, and che
 
   it("a failed check stops the file: neither tool hands on a video whose check did not pass", () => {
     for (const name of ["talkreview.mjs", "radiosampler.mjs"]) expect(source(name)).toMatch(/if \(failed\.length\) throw new Error/);
+  });
+});
+
+describe("the cards' list beside a video of test talking and of the radio", () => {
+  const cards = [
+    { out: "/x/work/radio/000.png", frames: 180, counter: "4 pieces", title: "The Radio", footer: "Each card names its piece." },
+    { out: "/x/work/radio/001.png", frames: 600, counter: "piece 1 of 4", title: "Last Kiss  Goodnight", footer: "piece 1  |  radio.last_kiss_goodnight" },
+    { out: "/x/work/radio/002.png", frames: 90, counter: "", title: undefined, footer: "" },
+  ];
+  const text = cardsListText({ name: "A film.mp4", by: "tools/radiosampler.mjs", fps: 30, cards });
+  const lines = text.split("\n");
+
+  it("names the film, counts the cards and the seconds, and says which tool made it", () => {
+    expect(lines[0]).toBe("A film.mp4");
+    expect(lines[1]).toBe("The cards in the order played: 3 cards, 29 s. Made by tools/radiosampler.mjs from the cards it drew.");
+    expect(text.endsWith("\n")).toBe(true);
+  });
+
+  it("has one line a card in the order played, with the second it comes up and how long it is up", () => {
+    const rows = lines.slice(3, 6).map((l: string) => l.split(" | ").map((x: string) => x.trim()));
+    expect(rows.map((r: string[]) => r[0])).toEqual(["000", "001", "002"]);
+    expect(rows.map((r: string[]) => Number(r[1]))).toEqual([0, 6, 26]);
+    expect(rows.map((r: string[]) => Number(r[2]))).toEqual([6, 20, 3]);
+    expect(rows[1][3]).toBe("piece 1 of 4: Last Kiss Goodnight");
+    expect(rows[1].slice(4).join(" | ")).toBe("piece 1 | radio.last_kiss_goodnight");
+    expect(rows[2].slice(3)).toEqual(["-", "-"]);
+  });
+
+  it("ends with the film's last second: the cards' frames summed, no more and no less", () => {
+    expect(lines[6].split(" | ").map((x: string) => x.trim())).toEqual(["end", "29.00"]);
+    expect(lines[7]).toBe("");
+  });
+
+  it("each of the two tools writes it where it makes a video: the radio once, the test talking twice", () => {
+    const source = (name: string) => readFileSync(join(repo, "tools", name), "utf8");
+    const count = (all: string, part: string) => all.split(part).length - 1;
+    expect(count(source("radiosampler.mjs"), "writeCardsList(out, {")).toBe(1);
+    expect(count(source("talkreview.mjs"), "writeCardsList(out, {")).toBe(2);
   });
 });
 
