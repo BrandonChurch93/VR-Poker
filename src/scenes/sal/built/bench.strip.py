@@ -4,7 +4,7 @@
 #
 #   python3 src/scenes/sal/built/bench.strip.py <out folder> <name> <across> <folder of line A> <folder of line B> ... [--png]
 #
-# Each folder is one run of `bench.shots.mjs --only beat` over the same ticks (with `--across none|steps|ticks`
+# Each folder is one run of `bench.shots.mjs --only beat` over the same ticks (with `--across none|fall|steps|ticks`
 # or `--beat off`). The stills are laid `across` to a row, line A over line B over line C, tick after tick; a
 # block of lines, then the next ticks. Every tile carries the letter of its line and the number of its tick in
 # the strip (A1, B1, C1, A2, ...) and nothing else: which line is which, and every number, is in <name>.key.txt,
@@ -71,7 +71,7 @@ key = [
 for line in range(lines):
     key.append("Line %s (tiles %s1, %s2, ...): %s" % (chr(65 + line), chr(65 + line), chr(65 + line), sets[line]["url"].split("bench.html?")[1]))
 key += [
-    "   (`across=none`: the face's own beat, held for the face's step, as it is drawn today. `across=steps`: the mean of this face step's beat and the one before's. `beat=off`: no beat is laid on.)",
+    "   (`across=none`: the face's own beat, held for the face's step, as it is drawn today. `across=steps`: the mean of this face step's beat and the one before's. `across=fall`: the face's own beat wherever it is above 0; where it falls to 0 and stays 0 for the config's `lineEaseSeconds` (0.2 s, three face steps), the fall is spread over those steps by the folder's ease curve, on the face's steps. `beat=off`: no beat is laid on.)",
 ] + sheets + ["", "tick of the strip  tick of the line  second  puppet step  the face's beat  " + "  ".join("laid on line %s" % chr(65 + l) for l in range(lines))]
 for i in range(n):
     p = shots[0][i]
