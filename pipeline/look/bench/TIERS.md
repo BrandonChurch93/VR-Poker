@@ -16,6 +16,12 @@ Both are over the aim of 100: `main` by 133 draws, with the pass by 155. The pas
 of the 255 (Sal 9 things, Vince 7, Donnie 6, all stand-in). The view is 202 draws and the lamp's own shadow pass
 29 draws on both trees.
 
+AFTER JOIN 32 (read again December 2, 2026, 7:32 PM MT, the same machine, the same two commands): 233 AND 255
+STILL STAND. `main` at 8f7245d7 (join 32): 233 draws, 55,503 triangles, 18 textures on rough; 233 and 391,818 a
+sample on film. `agent/world` at a58939f5 (join 32 merged in): 255, 56,843, 20 on rough; 255 and 393,158 on film.
+The lamp's pass 29 draws and 1,428 triangles and the view 202 draws and 53,235 triangles on both trees; the wide
+pass 22 draws and 1,340 triangles on the branch, none on `main`. 18 programs and 107 geometries on both.
+
 THE HEADSET'S COST IS UNKNOWN. No headset drew either tree. The machine that read these numbers has no graphics
 card; it draws in software. Its times say nothing of a Quest 3. The counts of draws, triangles and textures are the
 renderer's own and do not depend on the machine; how long a headset takes to draw them is UNKNOWN.

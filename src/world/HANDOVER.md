@@ -1,4 +1,176 @@
-# src/world and the room's light: hand-over from the seventh builder of the look
+# src/world and the room's light: hand-over from the eighth builder of the look
+
+Written 7:34 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 6:31 PM, my limit 8:31 PM.
+Nothing here has been judged: every line says what was MEASURED (on my machine: a Linux sandbox, 4 cores, the
+browser draws in software, no headset), what is STATED, and what is UNKNOWN. The seventh builder's hand-over
+(4:55 PM) and the older ones are kept below this one, as written; I only put "(seventh builder)" in front of the
+seventh's first heading. The files with the tables: `pipeline/look/bench/m90/HEADS.md` (the three heads' sheets),
+`pipeline/look/bench/TIERS.md` (the tiers' results, the pass with the built Sal) and
+`pipeline/look/bench/m85/POINT.md` (the eyes' point, one try).
+
+## Worse numbers first
+
+- ON `agent/world` EVERY EYE, UNDER-BROW AND FACE BOX OF THE THREE MEN IS DARKER THAN ON MAIN, with both heads and
+  on both tiers (rough, film). The largest on main's head: Sal's rough under-brow, picture's left, 155.81 on main
+  against 101.86 on the branch (53.95 of 255 lower). The largest on T1: Vince's rough under-brow, picture's left,
+  151.43 against 111.89 (39.54 lower). Pixels at 255 in the eyes: the same on both trees. Main has no
+  `eyesFromBulb` key, so the trees differ by the wide light's pass AND by the eyes taking the bulb; which of the
+  two darkens what: UNKNOWN (not taken apart; the lead's word: do not mend the light).
+- THE ROUGH TIER STILL DRAWS MORE THAN MAIN: 255 draws a sample against 233 (1,340 triangles and 2 textures more;
+  the wide light's pass, 22 draws). The aim `budgets.rough.drawCalls` in `config/showcase.json` is 100: main is
+  133 over it, the branch 155. The headset's cost: UNKNOWN. After join 32 (main `8f7245d7`,
+  merged into the branch as `a58939f5`) both numbers still stand, read again with the same two commands.
+- WITH THE BUILT SAL the game's page draws 268 a sample on rough (134,042 triangles, 22 textures), 13 more than
+  255: 9 in the wide pass, 2 in the lamp's pass, 2 in the view. The wide pass alone is 31 draws and 26,501
+  triangles on rough (62,752 on film), not the 33 and 27,413 the sixth builder STATED: his shoes and trousers
+  are outside the pass's box.
+- THE EYES' POINT, THE TRY (on head T1; `cornea` 0.6, `roughness` 0): with the head turned to Vince's place there
+  is NO point (0 pixels at 255 on iris or pupil; lightest 115 and 92). In the scowl half the point stands on
+  the upper lid's edge (2 of 4 pixels on the pupil). At rest it stands 0.34 mm under the pupil's highest seen row.
+- IN THE LAUGH'S FACE A SECOND POINT SHOWS on the iris with either setting (3 pixels at 255 in each eye, 6.2 to
+  6.3 mm up of the pupil's middle). Which light draws it: UNKNOWN.
+- No head's file is committed anywhere: the heads of the sheets were built by me from the head's branch (their
+  sha256 are in HEADS.md). A fresh owner must build them again (3 to 4 minutes a head).
+- The whole test run: 2 files of 159 fail (2 tests of 1,707), neither in my folders; see "The whole test run".
+
+## What is pushed
+
+- `f3f8da40`: THE THREE HEADS' SHEETS (M90). `src/world/bench/men.mjs` takes `--passes 1` (prints the passes'
+  draws and triangles) and `--clear-face 1` (hides the four things that crossed Sal's face in the stills).
+  `pipeline/look/bench/m90/`: `HEADS.md`, the tools (`shoot.sh`, `measure.py`, `sheet.py`, `table.py`, `refs.py`),
+  the sheets as JPEG in two forms (plain: the labels say tree, head, tier; coded: letters, with `key/*.key.json`
+  apart), the numbers as JSON.
+- `54d29cea`: THE TIERS' RESULTS (M87). `pipeline/look/bench/TIERS.md`: 233 on main, 255 with the pass, the aim
+  100, which machine and which command, the headset UNKNOWN; the pass with the built Sal, by thing, both tiers.
+- `bf4b3a52`: THE EYES' POINT, ONE TRY (M85). `pipeline/look/bench/m85/`: `POINT.md`, `eyes-point.jpg`,
+  `numbers.json`, `eyes-point.f1.json`, `point.py`, `sheet.py`, `scratch/trials.mjs`.
+- `a58939f5`: merge of main `8f7245d7` (join 32). No file of my folders came in with it.
+- The commit of this hand-over: this part, and the lines "After join 32" in `TIERS.md`.
+- No change to `src/world/lights.ts`, `materials.ts`, `config/look.json` or any test by me.
+
+## What is not pushed, or not done
+
+- THE TRY IS NOT IN THE CONFIG. `config/look.json` keeps `cornea` 0.1 and `roughness` 0.1. The try was set on a
+  scratch page only.
+- Moving the point to the picture's right: NOT built; its cost is in words in POINT.md and below.
+- The key that would hold the rough tier at main's count (the seventh's proposal): NOT built. The manager's M87:
+  "My word is for the 22 draws on rough as they are. The key is not built."
+- The PNG sheets: sent to the lead, kept in `out/work/` (ignored), not committed.
+- Nothing of the head, the body or the scene. The scratch trees are under `out/work/` and were never pushed.
+- Which light draws the laugh's second point; where the try's point goes in the turn to Vince's place: not traced.
+- The sixth builder's open jobs (the draws by `npm run draws`, the kegs' steel): not started.
+
+## The three heads' sheets (M90; all MEASURED; the tables are in HEADS.md)
+
+- Two heads at the three places (Sal's, Vince's, Donnie's): main's (built from `7c7f3f10`; film sha256
+  `2a7f5f47...`, rough `a4c2103e...`) and T1 (`agent/blender-look` `f16b0dc0`; film `16c94a2b...`, rough
+  `37c0516d...`). Two trees (main `7c7f3f10`, `agent/world`), two tiers (rough, film; each tier with its own head
+  file). 24 stills of 1280 by 1280, cuts of 720 by 720, none scaled.
+- The scene's head at `eb597495` (film `8a8b33f7...`) is a third file and is NOT main's; HEADS.md says both.
+- The eye material on these stills is the bench's own, not the scene's built eye.
+- `--clear-face 1` hides four things at Sal's place (named in HEADS.md, with the pass's draws and triangles both
+  ways: 38 draws hidden, 40 with nothing hidden). The rest of the stand-in cigar still crosses the face's box.
+  One pair at Sal's place with nothing hidden is kept (page 7).
+- The pass in the stills: 49,323 triangles on rough, 106,260 on film; the three heads are 24 of its draws.
+
+## The tiers' results and the pass with the built Sal (M87; all MEASURED; the tables are in TIERS.md)
+
+- `node src/world/bench/drawlist.mjs` (rough): main 233 draws, 55,503 triangles, 18 textures; the branch 255,
+  56,843, 20. The wide pass: 22 draws, 1,340 triangles (Sal's stand-in 9, Vince 7, Donnie 6).
+- `node src/world/bench/cost.mjs`: the branch on film 255 draws and 393,158 triangles a sample; main on film 233
+  and 391,818.
+- With the built Sal (the scene's own four files in `public/assets/men/`, `BUILT_FILES_ON_MAIN = true`, a scratch
+  tree): rough 268 draws, 134,042 triangles, 22 textures; film 268 and 585,598. The wide pass: 31 draws; Sal's
+  body 8 draws (9,160 triangles rough, 26,428 film), his head 1 (14,797 / 33,780), eyeballs 6 (1,392), cigar 3
+  (396), Vince 7 (384), Donnie 6 (372). The lamp's pass 31 draws, 26,805 / 66,300. The view 204 draws.
+
+## The eyes' point, one try (M85; all MEASURED unless said; the tables are in POINT.md)
+
+- ON HEAD T1, on the body of `7e61b511`, the scene's bench page in a scratch copy, film, the player's eye.
+- The try: `cornea` 0.6, `roughness` 0. No draw, light or pass more (drawlist rough with the try in a scratch
+  config: 268 draws, 134,042 triangles, 22 textures, 29 programs, as with today's setting).
+- At rest and in the smile: 4 pixels at 255 in each eye (today's 6), 3.92 and 4.03 mm up of the pupil's middle
+  (today's 0.67 and 0.78), 0.22 mm aside. The pupil's radius reads 4.48 mm; the lid covers it above 4.26 mm.
+- The point rises 0.67 mm for each 0.1 of `cornea` (0.1 to 0.6 shot at rest).
+- F1's copy: the point 2.8 to 4.1 mm right and 2.7 to 3.1 mm up of the pupil's middle, about 1.3 mm across.
+- The seventh's three STATED faults on T1: the turn to Vince's place holds with today's setting (0 and 0 in the
+  box, 5 and 5 on the pupil outside it) and with the try there is no point; the scowl does not read with today's
+  setting (6 and 6, 3.14 mm under the lid) and reads in part with the try; the laugh mix (`eyeSquint` 0.2,
+  `cheekSquint` 1) does not read with either (6 and 6; 4 and 4).
+- Moving the point to the picture's right, NOT built: the key cannot (bulb, eyes and player stand in one upright
+  plane). (1) A new number in the key, a sideways lean of the dome's normal: no light, draw or pass more; 3 mm at
+  `cornea` 0.6 is 11 degrees (STATED from the rule); the point then stands where the number puts it, for every man
+  and every turn. (2) A second light: against M85; about 0.29 m right of the bulb (STATED). (3) Moving the bulb:
+  every shadow and every look number changes.
+
+## The whole test run
+
+`npx vitest run`, once, alone on the machine (nothing heavy beside it: no bench, no browser, no build), started 7:18 PM on `bf4b3a52` (main `7c7f3f10`
+merged, join 32 not yet on main): 12 minutes 23 seconds. Files: 154 passed, 2 failed, 3 skipped, of 159. Tests:
+1,667 passed, 2 failed, 38 skipped, of 1,707. The two that failed, neither in my folders and neither touched by me:
+
+- `tests/pipeline-faces.test.ts`: "row_moods.json is what the script's how and to give today, and names only moods
+  of the table".
+- `tests/sound.notebuy.test.ts`: "the laugh's string is the script's, and the two rows are in the scene's order".
+
+The same two files failed in the seventh builder's run (STATED by it). The whole run was NOT made again after join
+32 was merged in (`a58939f5`): on that tree only `npx tsc --noEmit` and my own tests were run. Whether the two
+still fail on join 32's tree: UNKNOWN by me.
+
+My own tests (`npx vitest run tests/world*.test.ts tests/room*.test.ts --exclude 'tests/room.street*.test.ts'`):
+86 of 86 in 12 files, 3 seconds. `npx tsc --noEmit`: clean, 2.4 seconds.
+
+## Commands, with their minutes
+
+```
+npx tsc --noEmit                                                      # 2.4 s
+npx vitest run tests/world*.test.ts tests/room*.test.ts --exclude 'tests/room.street*.test.ts'   # 3 to 4 s
+npx vitest run                                                        # 12 min 23 s, alone
+node src/world/bench/drawlist.mjs                                     # 14 s (rough); --tier film 50 s
+node src/world/bench/cost.mjs                                         # 35 s
+bash pipeline/look/bench/m90/shoot.sh ...                             # film 108 to 116 s for 3 stills; rough 12 to 14 s
+python3 pipeline/look/bench/m90/measure.py / table.py / sheet.py / refs.py   # seconds each (HEADS.md has the lines)
+# a head, from the head's tree (Blender 4.2 from a mirror; HEADS.md has the lines)          # 3 to 4 min
+# the body: make_body.sh quick, in the body's tree                                           # 4 min and more
+# the eyes' stills (POINT.md has the lines): node out/work/eyes8/shoot.mjs --to DIR --shots ...   # 18 to 30 s a still
+python3 pipeline/look/bench/m85/point.py RUN_DIR ... > numbers.json   # 5 s
+python3 pipeline/look/bench/m85/sheet.py numbers.json F1_COPY.png OUT ...   # 2 s
+git worktree add out/work/NAME COMMIT                                 # 7 s
+```
+
+## What differed from the brief, and faults of mine
+
+- The brief gave main's head as one file; there are two heads that could be read as it: main's (`2a7f5f47...`)
+  and the scene's at `eb597495` (`8a8b33f7...`). The lead ruled: say both. HEADS.md does.
+- The brief's "33 draws, 27,413 triangles" for the pass with the built Sal does not stand on my machine (31 and
+  26,501).
+- The budgets are in `config/showcase.json`, not in `config/look.json`.
+- The set-up merge of main made no commit (the branch already held `7c7f3f10`).
+- Blender came from a mirror (mirrors.ocf.berkeley.edu): download.blender.org answered 403.
+- The first shots of the three heads had four things of Sal's place across his face; I asked, the lead agreed to
+  the flag `--clear-face`, and all 24 stills were shot again with it.
+- `cost.mjs` on main ran beside a Blender build: its counts stand, its times do not and are not given.
+- My first measure of the point's place mixed two points in the laugh's face into one middle; `point.py` now
+  splits the lit pixels into groups. No number sent to the lead came from the first form.
+- The smile's numbers at the eyes are equal to rest's (the smile does not move the upper lid on T1); both are on
+  the sheet as asked.
+- The body under T1 was built on the head of `eb597495`; T1 was put on it as a file.
+- While I worked `agent/blender-look` moved to `466aa131`, `agent/scene-sal` to `85babf81`, `agent/faces` to
+  `fb4f39ec`. Nothing of mine uses them.
+
+## Next steps for a fresh owner
+
+1. If the manager wants the try: `config/look.json`, `lightGroups.lamp.wide.eyesPoint`, `cornea` and `roughness`,
+   then `tests/world.eyespoint.test.ts` and the stills again on the head the join takes (the try was on T1). The
+   turn to Vince's place has no point with the try: measure it first.
+2. If the manager wants the point to the right: way 1 of POINT.md, after his word (M85: told before it is built).
+3. Take apart what darkens the faces on the branch: the pass or the eyes' key (shoot the branch with
+   `eyesFromBulb` false; `men.mjs` and `m90/shoot.sh` do it).
+4. Trace the second point in the laugh's face (which light) and the try's point in the turn.
+5. After every join: `node src/world/bench/drawlist.mjs` and `cost.mjs` on both trees, and TIERS.md.
+
+
+# (seventh builder) src/world and the room's light: hand-over from the seventh builder of the look
 
 Written 4:55 PM, Dec 2, 2026 (Mountain Time). Branch `agent/world`. My start was 3:29 PM, my limit 5:29 PM.
 Nothing here has been judged: every line says what was MEASURED (on my machine: 4 cores, the browser draws in
