@@ -332,6 +332,13 @@ const bench = {
     base.shoulders = { yaw: 0 };
     faceGiven = base;
   },
+  /** At rest looking at the player, with exact blendshape weights (for four-faces / row-LP bench comparisons). */
+  faceShapes(shapes: Record<string, number>): void {
+    quiet();
+    const base = structuredClone(faceAt({ man: "Sal", world, tick: world.tick, config, head: man!.head.numbers }));
+    base.shapes = { ...shapes };
+    faceGiven = base;
+  },
   /** Frame `frame` of the baked face file of a line of his (the file's own frames, faces.bakeHz), smooth or stepped. */
   line(id: string, frame: number, stepped = false): boolean {
     quiet();

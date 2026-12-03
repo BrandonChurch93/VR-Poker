@@ -1,11 +1,48 @@
 # HAND-OVER: Sal's built man in the game's scene (`src/scenes/sal/built/`)
 
-PART ONE is the scene's sixth owner's (Dec 2, 2026, 9:13 PM to 10:05 PM MT). PART TWO is the fifth owner's (6:28 PM
+PART ZERO is the scene's seventh owner's (`sal_scene_seven`, Dec 3, 2026, 05:45–06:25 UTC / 12:45–1:25 AM EST). PART ONE is the scene's sixth owner's (Dec 2, 2026, 9:13 PM to 10:05 PM MT). PART TWO is the fifth owner's (6:28 PM
 to 8:00 PM MT), PART THREE the fourth owner's (3:52 PM to 5:37 PM MT), PART FOUR the third owner's (2:06 PM to 3:51 PM
 MT), PART FIVE the second owner's (12:34 PM to 2:00 PM MT) and PART SIX the first owner's (as written at 12:12 PM MT),
-all five kept as they were written. Where they differ, the lower part number holds. Every claim is MEASURED (I ran it
+all kept as they were written. Where they differ, the lower part number holds. Every claim is MEASURED (I ran it
 and read the number), STATED (another's word or a file's, not checked by me) or UNKNOWN. Nothing here says how a
 picture, a face or a sound looks or sounds. No paid service was called and no credential was used.
+
+# PART ZERO: the seventh owner (`sal_scene_seven`)
+
+## 1. Branch state and changes
+- MEASURED: `agent/scene-sal` still carries faces' TRIAL files from `a1e0c648`; DO NOT merge whole into `main`.
+- MEASURED: Added `faceShapes(shapes: Record<string, number>)` to `src/scenes/sal/built/bench.page.ts` (sets exact blendshape weights at rest looking at the player's eye for four-faces and row-LP bench renders).
+- MEASURED: `npx tsc --noEmit` exits 0; `npx vitest run tests/scene.sal tests/men.test.ts` passes (12 test files passed, 0 failed, 2 skipped without default `out/work/sal/`). `git status --short references/approved` is empty.
+
+## 2. Mandate 1 (M106 pt 6) — Exact causes of the 3 failing scene tests on `agent/blender-sal` (`7e4a0b67`)
+MEASURED on `origin/main`'s test files against freshly built `7e4a0b67` (`sal-body.film.glb` `e58446f0b01b8927eedcce084937c7da93a3f82cbff223ea4644fb2245104146`, `sal-body.rough.glb` `9bde20af1c6de5ede0587f83b36377a86471b49bad4d51c283d1f9396d39e1ad`) and `main`'s head (`2a7f5f47...`). None skipped or re-pinned.
+1. `tests/scene.sal.joined.test.ts` (lines 343 & 387, `expected 0 to be greater than 0`): `origin/main`'s `src/scenes/sal/built/played.tool.ts` (`cigarOf()`) predates the `cigar` record key and requires `puff_reach` twice + `handBeforeFaceSteps.R.includes(first)`. In `7e4a0b67`, `sal.action.idle-at-the-table.2` has `handBeforeFaceSteps: { L: [], R: [] }` and supplies `r.cigar`, so `main`'s `cigarOf()` returns `{}` (0 performances). (`agent/scene-sal` already reads `r.cigar`.)
+2. `tests/scene.sal.places.test.ts` (line 48, `eyes[2]` `-0.659` vs `-0.6604`, diff `1.400 mm > 1.000 mm`): `origin/main`'s `places.json` is pinned to the pre-`37794f8c` body (`headMount.scale = 1.0`, `eyes[2] = -0.659`). `7e4a0b67` carries `headScale: 1.18`, which moves `eyes[2]` to `-0.6604` under the 10-deg home lean. (`agent/scene-sal` already has `eyes[2] = -0.6604`.)
+3. `tests/scene.sal.played.test.ts` (line 81, `sal.action.idle-at-the-table.4: expected [] to have a length of 1`): `origin/main`'s `PLAYED.md` Section B is pinned to the old 126-performance body (`idle-at-the-table.1..3`), whereas `7e4a0b67` exports 143 performances (`idle-at-the-table.4..6`, `sal.trial.draw.*`, etc.).
+
+## 3. Mandate 2 (M106 pt 4) — Collar seat stills & B347 jacket-in-head counts on D (`7e4a0b67` / `acd76e7a`)
+- MEASURED (`pipeline/blender/sal/neck_turns.sh` on `7e4a0b67`, exact match to `sal_body_nine` S9.B):
+  - `yaw0`: `0/0/0/0` (0.0 mm), EYE cloth in head `0`
+  - `yaw32`: `330/113/0/0` (22.8 mm), EYE cloth in head `0`
+  - `yawm32`: `330/112/0/0` (21.6 mm), EYE cloth in head `0`
+  - `down31`: `1022/218/65/24` (33.1 mm), EYE cloth in head `0`
+  - `up16.5`: `151/46/0/0` (12.8 mm), EYE cloth in head `0`
+  - Config limits (`yaw60`/`yawm60`/`down28`/`up20`): jacket pts `246`/`246`/`190`/`76`, EYE jacket rays `3`/`3`/`0`/`0`.
+- MEASURED collar seat stills pair (`out/work/sal_bench/collar_seat_pair/collar_seat_pair.{01,02,03}.jpg`, `grade=page`, player's eye, `--headDegrees 20`, 780x780 unscaled, head `eb597495` `8a8b33f7...`): A = before (`7e61b511`, `8ae22842...`), B = D (`7e4a0b67`, `e58446f0...`). Pixel diffs out of 608,400: `01.rest` 30,450 (5,053 >8), `02.left32` 27,734 (4,073), `03.right32` 28,090 (4,507), `04.down31` 18,605 (2,298), `05.up16` 30,886 (5,852).
+
+## 4. Mandate 3 (M105 pt 2(e) & pt 6) — Call 194 bench comparison (`9295e179` vs B `96483569`)
+- MEASURED heads (exact sha256 match):
+  - `H` = Call 194 candidate (`9295e179`): film `52f2aaa88b32673bdb1c86cfaabcb5d0c9d24e363b40d725353a0ab3db95414d`, rough `1279bc691191bc4f6aebd0d9c40ad97a3eb5ba6bb40654babd69ab3a1db2cbd9`.
+  - `K` = B (`96483569`): film `489d6fe37b74498ee1ecfa38a87d02a6673360720cfb9ad06ea56abb85b37f10`, rough `0319deb62f874c60343065f0c8b65e59de56d0ba51d148d00bcbfaa9bab66ada`.
+  - Shared body: `sal_7e61b511` (`8ae22842...` film, `2d872377...` rough).
+- MEASURED blind sheets under ONE shared key (`out/work/sal_bench/call194/call194_bench.key.txt`, `grade=page`, no cloth/eyes override, `eyesMarked=[]`, player's eye):
+  - `call194_bench_film_faces.jpg`, `call194_bench_rough_faces.jpg`: 4 faces (`R, X, C, S`) beside F1 copy (including F1 lower-left scowl panel).
+  - `call194_bench_lp.jpg`: row `LP` (`mouthUpperUp 0.51`) full head + mouth close-up, film & rough. No dark-background gap above the upper teeth is visible on either `H` or `K` under `FrontSide`.
+- MEASURED lower-half iris ring median sRGB (strict inner-iris annulus `1.25*r_pupil < r < 2.35*r_pupil`, `y > cy`, beside F1 target `48/44/43` right, `55/44/41` left):
+  - `H` (`9295e179`) film: `R_600` right `150/94/48` (n=273), left `150/94/47` (n=274); `R_hi_1000` right `149/93/47` (n=5,539), left `149/93/47` (n=5,580).
+  - `K` (`96483569`) film: `R_600` right `150/94/48` (n=274), left `150/94/47` (n=274); `R_hi_1000` right `149/93/47` (n=5,548), left `149/93/47` (n=5,581).
+  - `H` (`9295e179`) rough: `R_600` right `149/93/47` (n=300), left `149/93/47` (n=301); `R_hi_1000` right `148/93/47` (n=5,808), left `148/92/47` (n=5,782).
+  - `K` (`96483569`) rough: `R_600` right `149/93/47` (n=300), left `149/93/47` (n=301); `R_hi_1000` right `148/93/47` (n=5,808), left `148/92/47` (n=5,782).
 
 # PART ONE: the sixth owner
 
