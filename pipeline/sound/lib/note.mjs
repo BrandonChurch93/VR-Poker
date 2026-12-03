@@ -22,7 +22,15 @@ export const NOTE_PIECES = [
   { id: "peanut.ashtray", pieces: [1], seconds: 1, characters: 222 },
 ];
 /** Vince's laugh: one call of two rows in the scene's order; only the last row's new cut is kept. */
-export const NOTE_VOICE = { piece: "peanut", rows: ["C6.20", "C6.21"], keep: "C6.21", v4: "[laughing, caught off guard, quick] [laughs] Heh.", model: "eleven_v4", stem: "peanut.note" };
+export const NOTE_VOICE = { piece: "peanut", rows: ["C6.20", "C6.21"], keep: "C6.21", v4: "[a real laugh, caught off guard, three beats] ...", model: "eleven_v4", stem: "peanut.note" };
+
+/**
+ * kit/addenda/013, section 3.5 (the manager's call M65): one more call for the laugh, with no word in it. "One call.
+ * No remake on the same string, whatever the checks say. The kit's one retry after a failed call stands, inside the
+ * ceiling." It is a unit of its own in the ledger, so the two takes of addendum 012 do not close it and it does not
+ * open them again. It counts against the same ceiling: its rows carry the same reason.
+ */
+export const NOTE_LAUGH = { addendum: "kit/addenda/013-cuts-from-the-takes-and-the-wordless-laugh.md", short: "kit/addenda/013", call: "M65", unit: `the laugh with no word, rows ${NOTE_VOICE.rows.join(" and ")}`, take: "wordless" };
 
 export const notePiece = (id, n) => {
   const e = NOTE_PIECES.find((p) => p.id === id && p.pieces.includes(n));
@@ -31,8 +39,11 @@ export const notePiece = (id, n) => {
 
 /** The first words of a ledger note of the road. They match none of the kit's own (`take 1 of`, `piece 1 of`), so the order's plan reads the old rows as before. */
 const head = (what, unit) => `on a note, ${what} for ${unit}`;
-export const noteWhy = (unit, { remake = null, retry = null } = {}) =>
-  remake ? `${head("remake", unit)}: ${remake}; ${NOTE.reason} (kit/addenda/012, ${NOTE.call})` : retry ? `${head("retry", unit)}: ${retry}; ${NOTE.reason} (kit/addenda/012, ${NOTE.call})` : `${head("new take", unit)}: ${NOTE.reason} (kit/addenda/012, ${NOTE.call})`;
+/** `by`: the addendum and the call the unit was opened by (addendum 012, M56, unless it is named). */
+export const noteWhy = (unit, { remake = null, retry = null, by = null } = {}) => {
+  const from = `(${by?.short ?? "kit/addenda/012"}, ${by?.call ?? NOTE.call})`;
+  return remake ? `${head("remake", unit)}: ${remake}; ${NOTE.reason} ${from}` : retry ? `${head("retry", unit)}: ${retry}; ${NOTE.reason} ${from}` : `${head("new take", unit)}: ${NOTE.reason} ${from}`;
+};
 export const unitOf = (piece) => `piece ${piece}`;
 export const VOICE_UNIT = `rows ${NOTE_VOICE.rows.join(" and ")}`;
 
@@ -72,9 +83,12 @@ export const noteState = (ledger, id, kind, unit, paidRetries = 1) => {
  * May this call of the note be made? One new take; one remake after a failed check or mark, with the same words;
  * one retry after a failed call; never a third call for a unit.
  */
-export const noteGuard = (ledger, { id, kind = "sound", unit, remake = null, retry = null, paidRetries = 1 }) => {
+export const noteGuard = (ledger, { id, kind = "sound", unit, remake = null, retry = null, paidRetries = 1, noRemake = false, by = null }) => {
   const st = noteState(ledger, id, kind, unit, paidRetries);
   const no = (why) => ({ ok: false, why, state: st.state });
+  // kit/addenda/013, section 3.5: this unit is one call. Its take is never made again, whatever the checks say.
+  if (noRemake && remake) return no(`${id}, ${unit}: one call, and no remake on the same string, whatever the checks say (${by?.short ?? "the addendum"}, section 3.5). If it missed a mark it is not kept and its numbers go to the lead.`);
+  if (noRemake && (st.first || st.remade) && !retry) return no(`${id}, ${unit}, has its one call in the ledger. No remake on the same string, whatever the checks say (${by?.short ?? "the addendum"}, section 3.5): nothing more is bought for it.`);
   if (remake === true) return no('A remake needs its reason: --remake "<the check or the mark that failed>".');
   if (retry === true) return no('A retry needs its reason: --retry "<what failed>".');
   if (remake && retry) return no("A call is a remake or a retry, not both.");
@@ -82,18 +96,51 @@ export const noteGuard = (ledger, { id, kind = "sound", unit, remake = null, ret
     if (!st.bad) return no(`${id}, ${unit}: no call of the note has failed, so there is nothing to retry.`);
     if (st.retries >= paidRetries) return no(`${id}, ${unit}, has had its ${paidRetries} retry after a failed call. The lead is told (kit/12-SOUND.md, section 5).`);
     // The retry stands for the call that failed: of the remake if the first take is there, else of the first take.
-    return { ok: true, state: st.state, note: noteWhy(unit, { retry }) };
+    if (noRemake && (st.first || st.remade)) return no(`${id}, ${unit}, has its one call in the ledger: there is no failed call left to retry.`);
+    return { ok: true, state: st.state, note: noteWhy(unit, { retry, by }) };
   }
   if (st.state === "retry due" || (st.bad && !st.first && st.retries < paidRetries)) return no(`${id}, ${unit}: the call of the note failed. One retry at most, and only once the failure is understood: --retry "<what failed>".`);
   if (remake) {
     if (!st.first) return no(`${id}, ${unit}, has no take on the note in the ledger: a remake is of a take that is there.`);
     if (st.remade) return no(`${id}, ${unit}, has had its one remake on the note. Never a third call for a piece: both takes go to the lead with their numbers (kit/addenda/012, section 3.2).`);
     if (checksSay(st.first.note) === "passed") return no(`${id}, ${unit}: the take on the note passed its checks and its marks. A remake is bought only after a failed check or mark.`);
-    return { ok: true, state: st.state, note: noteWhy(unit, { remake }) };
+    return { ok: true, state: st.state, note: noteWhy(unit, { remake, by }) };
   }
   if (st.first || st.remade) return no(`${id}, ${unit}, has its one take on the note in the ledger. ${st.state === "remake due" ? 'It missed a check or a mark: its one remake is bought with --remake "<what failed>".' : "The same audio is not made over and over."}`);
   if (st.state === "failed") return no(`${id}, ${unit}: the call of the note failed and its one retry failed. The lead is told.`);
-  return { ok: true, state: st.state, note: noteWhy(unit) };
+  return { ok: true, state: st.state, note: noteWhy(unit, { by }) };
+};
+
+/**
+ * The laugh's one call on paper (kit/addenda/013, section 3.5): what is sent, what it is planned to cost, what the
+ * addendum has been charged, and whether the guard and the ceiling let it through. Pure: the ledger in, lines out.
+ * `texts`: the two texts as sent; `price`: credits a character; `paidRetries`: the kit's retries after a failed call.
+ */
+export const laughPlan = (ledger, texts, price, paidRetries = 1) => {
+  const characters = texts.reduce((n, t) => n + t.length, 0);
+  const planned = Math.ceil(characters * price - 1e-9);
+  const mine = ledger.filter(isNoteRow);
+  const charged = noteCharged(ledger);
+  const guard = noteGuard(ledger, { id: NOTE_VOICE.stem, kind: "voice", unit: NOTE_LAUGH.unit, paidRetries, noRemake: true, by: NOTE_LAUGH });
+  const may = noteMayBuy(ledger, planned);
+  return {
+    rows: NOTE_VOICE.rows,
+    texts,
+    characters,
+    price,
+    planned,
+    /** The ledger's rows that carry the note's reason: how many calls were made, and how many of them were charged more than nothing. */
+    callsMade: mine.length,
+    rowsCharged: mine.filter((r) => (num(r.credits_charged) ?? 0) > 0).length,
+    charged,
+    sum: charged + planned,
+    ceiling: NOTE.ceiling,
+    left: NOTE.ceiling - charged,
+    leftAfter: NOTE.ceiling - charged - planned,
+    guard,
+    may,
+    ok: guard.ok && may.ok,
+  };
 };
 
 /**

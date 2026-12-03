@@ -341,6 +341,52 @@ export interface LookOut {
   away: boolean;
 }
 
+/** The three points a look's parts aim at, in the room. */
+export interface LookAims {
+  eyes: Vec3;
+  head: Vec3;
+  shoulders: Vec3;
+}
+
+/**
+ * A man's slice with the two from-points the engine writes beside `lookFromPoint` (CONTRACT.md, section 7):
+ * where his eyes and his shoulders aimed when the look began. `lookFromPoint` is then where his head aimed.
+ * Left out or null: the slice is of the old kind, and the three parts all start from `lookFromPoint`.
+ */
+type LookSlice = { lookPoint?: Vec3; lookFromPoint?: Vec3; lookSince?: number; lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
+
+const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+
+/** How far each part is on its way at a tick: the eyes lead, the head follows, the shoulders last. Each 0 to 1. */
+const lookShares = (since: number, c: ShowcaseConfig): { eyes: number; head: number; shoulders: number } => {
+  const hz = c.clock.tickHz;
+  const L = liveOf(c);
+  return {
+    eyes: ease(since / Math.max(1, L.eyeSeconds * hz)),
+    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, L.headSeconds * hz)),
+    shoulders: ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz)),
+  };
+};
+
+/**
+ * WHERE THE THREE PARTS OF HIS LOOK AIM AT A TICK: each on the straight line from its own from-point to
+ * `lookPoint`, as far along as its own seconds of the config have brought it. A plain function of his
+ * slice and the tick: no seat, no memory.
+ *
+ * The engine calls it when a new look begins, BEFORE it writes the new look, and writes the answer as the
+ * new look's three from-points (`lookFromEyes`, `lookFromPoint` for the head, `lookFromShoulders`). Then
+ * every part starts the new look from where it is, and no look can turn a part further in one tick than
+ * its seconds allow, however soon it follows the look before. A face keeps no memory of its own (a frame
+ * drawn alone equals the frame in a run), so the slice is the only place this can be kept.
+ */
+export const lookFromNow = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig): LookAims => {
+  const m = world.men[man] as LookSlice | undefined;
+  const to: Vec3 = m?.lookPoint ?? [0, 0, 0];
+  const head: Vec3 = m?.lookFromPoint ?? to;
+  const k = lookShares(tick - (m?.lookSince ?? 0), c);
+  return { eyes: lerp3(m?.lookFromEyes ?? head, to, k.eyes), head: lerp3(head, to, k.head), shoulders: lerp3(m?.lookFromShoulders ?? head, to, k.shoulders) };
+};
+
 /** The eyes, the head and the shoulders of a look at a tick. The eyes lead, the head follows, the shoulders last. */
 export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat: Seat | undefined, numbers: HeadNumbers): LookOut => {
   const m = world.men[man];
@@ -362,9 +408,7 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
   const since = tick - (m.lookSince ?? 0);
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
-  const ke = ease(since / Math.max(1, L.eyeSeconds * hz));
-  const kh = ease((since - L.headDelaySeconds * hz) / Math.max(1, L.headSeconds * hz));
-  const ks = ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz));
+  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c);
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
@@ -376,12 +420,29 @@ export const lookAtTick = (world: Readonly<FaceWorld>, man: ManName, tick: numbe
       pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, L.headMaxDegrees.down * RAD, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, L.headShare),
     };
   };
-  const h0 = headOf(g0);
-  const h1 = headOf(g1);
-  const shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
-  const head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
-  let gy = lerp(g0.yaw, g1.yaw, ke);
-  let gp = lerp(g0.pitch, g1.pitch, ke);
+  let shoulders: { yaw: number };
+  let head: { yaw: number; pitch: number };
+  let gy: number;
+  let gp: number;
+  const slice = m as LookSlice;
+  if (slice.lookFromEyes && slice.lookFromShoulders) {
+    // The slice holds a from-point for each part (the engine wrote them from lookFromNow): each part turns
+    // to where its own point is now, so a look that begins inside the look before throws nothing.
+    const aims = lookFromNow(world, man, tick, c);
+    const gE = turnTo(seat, aims.eyes);
+    shoulders = { yaw: shouldersOf(turnTo(seat, aims.shoulders).yaw) };
+    head = headOf(turnTo(seat, aims.head));
+    gy = gE.yaw;
+    gp = gE.pitch;
+  } else {
+    // A slice of the old kind, with one from-point: the three parts all start from it.
+    const h0 = headOf(g0);
+    const h1 = headOf(g1);
+    shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
+    head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
+    gy = lerp(g0.yaw, g1.yaw, ke);
+    gp = lerp(g0.pitch, g1.pitch, ke);
+  }
   // He looks away again: nobody stares at the player all night.
   let away = false;
   if (m.lookAt === "You" && since > 0) {

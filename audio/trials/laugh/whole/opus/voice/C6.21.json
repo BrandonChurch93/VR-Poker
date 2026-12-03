@@ -1,0 +1,37 @@
+{
+ "id": "C6.21",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "peanut.note",
+ "take": "peanut.note.wordless",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[a real laugh, caught off guard, three beats] ...",
+ "scene": {
+  "file": "audio/voice/source/peanut.note.wordless.wav",
+  "start": 4.34,
+  "end": 9.2
+ },
+ "seconds": 4.86,
+ "words": null,
+ "characters": [],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "trial": "not shipped: a cut for Brandon's ear only (the manager's call M75), the film \"Test Talk 12\"",
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "4dd396466f3fe2fe",
+  "sound": {
+   "from": 0.03,
+   "to": 4.74
+  },
+  "firstWordAfterSound": null
+ }
+}
