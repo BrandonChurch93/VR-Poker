@@ -11,7 +11,8 @@ import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, drawnSeconds, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
@@ -234,10 +235,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (ctx.config.game.orderedRowsWhole === true) {
       // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
       // action the game orders of a man who has a built row lasts the row's own length where that is longer
-      // (the scene's seconds.json, through `drawnSeconds`); where the built row is shorter, the engine's
+      // (the scene's seconds.json, through `rowSeconds`: by place and count where the table has it, else the
+      // variant's); where the built row is shorter, the engine's
       // seconds stand. No row is shortened or sped up. `engineUntil` is written only with the key true.
       s.engineUntil = T + engineTicks;
-      const built = def.kind === "game" && gatesByRows ? drawnSeconds(ch.unit, name, v) : null;
+      const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me) : null;
       if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
     }
     s.busyUntil = def.kind === "game" ? s.actionUntil : null;
@@ -358,7 +360,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
-      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && drawnSeconds(ch.unit, s.action, s.variant) !== null;
+      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me) !== null;
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {
