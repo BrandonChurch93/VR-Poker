@@ -1,3 +1,65 @@
+# Hand-over of the engine's owner (the twelfth one)
+
+Started Dec 2, 2026, ~11:35 PM Mountain Time (sandbox clock). Branch `agent/core`.
+This top part is the twelfth owner's (M106 pt 1 — preparing `agent/core` for Join 35). The eleventh owner's
+hand-over stands below it, unchanged, then the older ones, and each is right where this part does not say
+otherwise. Every number here is MEASURED on this machine by me unless it says STATED or UNKNOWN. Every number
+of a night or a take says how its lines were timed: SILENT LENGTHS or THE LIST READ (M100).
+
+## WHAT IS PUSHED
+
+| Branch | Tip | What it holds |
+| --- | --- | --- |
+| `agent/core` | the commit of this hand-over, on `a941d7d5` | `a941d7d5` (clean `--no-ff` merge of `origin/main` `1915d8fb`, Join 34, on `194d8700`; 0 conflicts; 30 files changed, 2140 insertions(+), 200 deletions(-)), plus all prior `agent/core` work (`f6669c42`, `69e4a6ec` `tellUntil`, `9b7c3d32` M83 way (ii) `drawPieces` / `drawRoundOf`). |
+
+`origin/main` was `1915d8fb` at merge and push. Only the lead writes `main`; I joined nothing.
+NOT PUSHED: nothing.
+
+## DIFF SUMMARY VS `origin/main` (`1915d8fb`)
+
+- `git diff --stat origin/main..a941d7d5` (before this handover commit): 17 files changed, 2009 insertions(+),
+  31 deletions(-) — `src/core/world.ts`, `src/core/CONTRACT.md`, `src/core/HANDOVER.md`,
+  `src/core/HANDOVER.{takediff,takemag,tickmove}.py`, `src/scenes/sal/puppet/rowseconds.ts`,
+  `src/scenes/sal/puppet/system.ts`, `src/capture/testing/{cigarscan,drawwait,looktick,owncuts,sirens,stepmove}.ts`,
+  `tests/men.rowseconds.test.ts`, `tests/men.tells.test.ts`, `tests/men.test.ts` (MEASURED).
+- `git diff origin/main HEAD -- public/faces pipeline/faces pipeline/blender/sal/sal.json`: empty (MEASURED).
+- `git status --short references/approved`: empty (MEASURED).
+
+## VERIFICATION & SOLO FULL `npx vitest run` (MEASURED)
+
+- `npx tsc --noEmit` on `a941d7d5`: exit 0, 0 errors (MEASURED).
+- Solo full `npx vitest run` on `a941d7d5` (nothing else running in parallel; started Dec 3, 2026 06:36:40 UTC /
+  Dec 2, 2026 11:36:40 PM MT; exit 0; duration `819.92s`, transform `7.08s`, setup `0ms`, import `58.84s`,
+  tests `2361.62s`, environment `21ms`):
+  - Test Files: `177 passed | 3 skipped | 0 failed (180)` (MEASURED).
+  - Tests: `1870 passed | 38 skipped | 0 failed (1908)` (MEASURED).
+  - Whole-skipped test files (3 files, 20 tests — no built Sal GLBs on this machine):
+    1. `tests/faces.body.sal.test.ts` (8 skipped / 8)
+    2. `tests/look.winding.test.ts` (4 skipped / 4)
+    3. `tests/faces.head.test.ts` (8 skipped / 8)
+  - Partially-skipped test files (5 files, 18 skipped tests):
+    1. `tests/scene.sal.joined.test.ts` (1 passed, 13 skipped / 14)
+    2. `tests/pipeline-faces.test.ts` (11 passed, 2 skipped / 13)
+    3. `tests/scene.sal.played.test.ts` (6 passed, 1 skipped / 7)
+    4. `tests/scene.sal.loading.test.ts` (6 passed, 1 skipped / 7)
+    5. `tests/scene.sal.places.test.ts` (1 passed, 1 skipped / 2)
+- Standing `world.game` + `world.talk` chains (SILENT LENGTHS, `game.orderedRowsWhole: false`, street off)
+  confirmed during the solo vitest run (`tests/men.cuts.test.ts`, `tests/men.rowswhole.test.ts`,
+  `tests/talk.siren.test.ts`):
+  - seed 2: last tick `67,059`, chain `e2a102439332e890` (MEASURED)
+  - seed 3: last tick `96,524`, chain `a62cb5907cf039ee` (MEASURED)
+  - seed 1987: last tick `113,921`, chain `ce02366e72ee7eff` (MEASURED)
+- Disk free: `16G` available on `/home/user/workspace` (MEASURED).
+
+## READY FOR JOIN 35
+
+- `agent/core` is cleanly merged with `origin/main` (`1915d8fb`), typechecks with 0 errors, and passes all 177
+  runnable test files (1870/1870 runnable tests, 0 failures) in a single clean solo vitest run.
+- Standing rules held: `game.orderedRowsWhole` remains `false`; `Before` has no `args`; `agent/core-street` is
+  not merged into `agent/core`.
+
+---
+
 # Hand-over of the engine's owner (the eleventh one)
 
 Started Dec 2, 2026, ~9:13 PM Mountain Time (sandbox clock). Branches `agent/core` and `agent/core-street`.
