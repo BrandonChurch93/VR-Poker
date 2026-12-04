@@ -271,6 +271,9 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
  * warm worn dark-oak varnish, uneven plank widths with dark recessed longitudinal grooves,
  * staggered cross-board end-joints, per-plank tonal variation, lengthwise wood grain,
  * and subtle worn-varnish sheen strictly scaled by lampLevel (zero at ?lamp=0).
+ * Pass 9 folds soft, strictly albedo-modulated floor contact AO along the room wall/baseboard
+ * perimeter and under the standing back-left/back-right crates and beer kegs (zero extra draw calls,
+ * zero self-emission at ?lamp=0).
  */
 export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("floor", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -283,14 +286,60 @@ export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   (u.wStain.value as THREE.Vector4).y = 0.10;
   (u.wDetail.value as THREE.Vector4).z = 0.24;
 
+  const crateFootprint = (id: string, fallback: [number, number, number, number]) => {
+    const row = places.find((p) => p.id === id);
+    return row
+      ? new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, row.size[2] * 0.5)
+      : new THREE.Vector4(...fallback);
+  };
+  const kegFootprint = (id: string, fallback: [number, number, number]) => {
+    const row = places.find((p) => p.id === id);
+    return row
+      ? new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, 0)
+      : new THREE.Vector4(fallback[0], fallback[1], fallback[2], 0);
+  };
+
+  const extra = {
+    // Room shell XZ inner bounds & doorway opening (layout.ts room-space coordinates):
+    uFloorBounds: { value: new THREE.Vector4(shell.xLeft, shell.xRight, shell.zBack, shell.zOutside) },
+    uFloorDoor: { value: new THREE.Vector4(door.x, door.width * 0.5, shell.zBack, 0) },
+    // Standing floor-crate XZ footprints: (centerX, centerZ, halfW_X, halfD_Z)
+    uCrateBack1: { value: crateFootprint("crates.back.1.1", [-1.075, -1.3, 0.225, 0.225]) },
+    uCrateBack2: { value: crateFootprint("crates.back.2.1", [-0.935, -1.765, 0.235, 0.235]) },
+    uCrateBack3: { value: crateFootprint("crates.back.3.1", [-0.52, -1.775, 0.15, 0.15]) },
+    uCrateRight1: { value: crateFootprint("crates.right.1.1", [2.26, -0.45, 0.21, 0.21]) },
+    uCrateRight2: { value: crateFootprint("crates.right.2.1", [2.25, -1.77, 0.225, 0.225]) },
+    // Standing floor-keg XZ footprints: (centerX, centerZ, radius, unused)
+    uKegBackLeft: { value: kegFootprint("kegs.back.left.1", [-1.04, -0.89, 0.18]) },
+    uKegBackRight: { value: kegFootprint("kegs.back.right.1", [-0.67, -1.0, 0.18]) },
+    uKegRight: { value: kegFootprint("kegs.right.1", [1.82, -0.6, 0.2]) },
+  };
+  Object.assign(u, extra);
+
   const baseCompile = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
     shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform vec4 uFloorBounds; // xLeft, xRight, zBack, zOutside
+uniform vec4 uFloorDoor; // doorX, doorHalfW, zBack, unused
+uniform vec4 uCrateBack1; // cx, cz, hx, hz
+uniform vec4 uCrateBack2;
+uniform vec4 uCrateBack3;
+uniform vec4 uCrateRight1;
+uniform vec4 uCrateRight2;
+uniform vec4 uKegBackLeft; // cx, cz, radius, unused
+uniform vec4 uKegBackRight;
+uniform vec4 uKegRight;`,
+      )
       .replace(
         "#include <roughnessmap_fragment>",
         `  float floorGrooveMask = 0.0;
   float floorVarnishMask = 0.0;
+  float floorContactAO = 0.0;
   {
     // Planks run along z (parallel to left wall in V3), ~0.145 m nominal width with slight organic warp
     float plankPitch = 0.145;
@@ -327,9 +376,57 @@ export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
     woodCol = mix(woodCol, woodCol * 1.12 + vec3(0.014, 0.009, 0.004), edgeWear * 0.28);
     // Deepen recessed plank seams
     diffuseColor.rgb = mix(woodCol, woodCol * 0.24, floorGrooveMask * 0.88);
+    // Pass 9: Soft, strictly albedo-modulated floor contact AO along wall/baseboard perimeter & under standing crates/kegs
+    float isFloorTop = smoothstep(0.5, 0.85, wNormal.y);
+    if (isFloorTop > 0.001) {
+      float inRoomZ = smoothstep(uFloorBounds.z - 0.04, uFloorBounds.z + 0.04, wRoom.z);
+      float dLeft = max(wRoom.x - uFloorBounds.x, 0.0);
+      float dRight = max(uFloorBounds.y - wRoom.x, 0.0);
+      float dBack = max(wRoom.z - uFloorBounds.z, 0.0);
+      float dOutside = max(uFloorBounds.w - wRoom.z, 0.0);
+      float notDoorway = smoothstep(uFloorDoor.y - 0.03, uFloorDoor.y + 0.05, abs(wRoom.x - uFloorDoor.x));
+      float aoLeft = inRoomZ * (exp(-pow(dLeft / 0.062, 1.45)) * 0.25 + exp(-pow(dLeft / 0.175, 1.5)) * 0.10);
+      float aoRight = inRoomZ * (exp(-pow(dRight / 0.062, 1.45)) * 0.25 + exp(-pow(dRight / 0.175, 1.5)) * 0.10);
+      float aoBack = inRoomZ * notDoorway * (exp(-pow(dBack / 0.062, 1.45)) * 0.24 + exp(-pow(dBack / 0.175, 1.5)) * 0.09);
+      float aoOutside = inRoomZ * (exp(-pow(dOutside / 0.062, 1.45)) * 0.22 + exp(-pow(dOutside / 0.175, 1.5)) * 0.08);
+      float perimAO = clamp(1.0 - (1.0 - aoLeft) * (1.0 - aoRight) * (1.0 - aoBack) * (1.0 - aoOutside), 0.0, 0.42);
+
+      float crateAO = 0.0;
+      vec2 dC;
+      float distC;
+      dC = max(abs(wRoom.xz - uCrateBack1.xy) - uCrateBack1.zw, 0.0);
+      distC = length(dC);
+      crateAO = max(crateAO, exp(-pow(distC / 0.055, 1.45)) * 0.34 + exp(-pow(distC / 0.165, 1.5)) * 0.14);
+      dC = max(abs(wRoom.xz - uCrateBack2.xy) - uCrateBack2.zw, 0.0);
+      distC = length(dC);
+      crateAO = max(crateAO, exp(-pow(distC / 0.055, 1.45)) * 0.34 + exp(-pow(distC / 0.165, 1.5)) * 0.14);
+      dC = max(abs(wRoom.xz - uCrateBack3.xy) - uCrateBack3.zw, 0.0);
+      distC = length(dC);
+      crateAO = max(crateAO, exp(-pow(distC / 0.055, 1.45)) * 0.34 + exp(-pow(distC / 0.165, 1.5)) * 0.14);
+      dC = max(abs(wRoom.xz - uCrateRight1.xy) - uCrateRight1.zw, 0.0);
+      distC = length(dC);
+      crateAO = max(crateAO, exp(-pow(distC / 0.058, 1.45)) * 0.36 + exp(-pow(distC / 0.175, 1.5)) * 0.15);
+      dC = max(abs(wRoom.xz - uCrateRight2.xy) - uCrateRight2.zw, 0.0);
+      distC = length(dC);
+      crateAO = max(crateAO, exp(-pow(distC / 0.055, 1.45)) * 0.34 + exp(-pow(distC / 0.165, 1.5)) * 0.14);
+
+      float kegAO = 0.0;
+      float distK;
+      distK = max(length(wRoom.xz - uKegBackLeft.xy) - uKegBackLeft.z, 0.0);
+      kegAO = max(kegAO, exp(-pow(distK / 0.052, 1.45)) * 0.32 + exp(-pow(distK / 0.155, 1.5)) * 0.13);
+      distK = max(length(wRoom.xz - uKegBackRight.xy) - uKegBackRight.z, 0.0);
+      kegAO = max(kegAO, exp(-pow(distK / 0.052, 1.45)) * 0.32 + exp(-pow(distK / 0.155, 1.5)) * 0.13);
+      distK = max(length(wRoom.xz - uKegRight.xy) - uKegRight.z, 0.0);
+      kegAO = max(kegAO, exp(-pow(distK / 0.055, 1.45)) * 0.34 + exp(-pow(distK / 0.165, 1.5)) * 0.14);
+
+      float propFloorAO = clamp(1.0 - (1.0 - clamp(crateAO, 0.0, 0.48)) * (1.0 - clamp(kegAO, 0.0, 0.45)), 0.0, 0.50);
+      floorContactAO = isFloorTop * clamp(1.0 - (1.0 - perimAO) * (1.0 - propFloorAO), 0.0, 0.58);
+    }
+    diffuseColor.rgb *= vec3(1.0 - floorContactAO * 0.94, 1.0 - floorContactAO * 1.00, 1.0 - floorContactAO * 1.08);
+    floorVarnishMask *= (1.0 - floorContactAO * 0.85);
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = mix(clamp(roughnessFactor - 0.10 * floorVarnishMask, 0.30, 0.72), 0.92, floorGrooveMask);`,
+  roughnessFactor = mix(clamp(roughnessFactor - 0.10 * floorVarnishMask + 0.12 * floorContactAO, 0.30, 0.82), 0.92, floorGrooveMask);`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
@@ -349,7 +446,7 @@ export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.floor.baked.v1";
+  material.customProgramCacheKey = () => "world.room.floor.baked.v2";
   return material;
 };
 

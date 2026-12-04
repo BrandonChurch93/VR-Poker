@@ -1,6 +1,7 @@
-// Wall shader regression tests: verifies wallsMaterial uniform wiring (Pass 7 corner AO +
-// Pass 8 wall-prop contact AO), Film-vs-Rough shader parity, zero-emissive ?lamp=0 behavior,
-// zero extra draw calls, and clean disposal of all resources.
+// Wall & floor shader regression tests: verifies wallsMaterial (Pass 7 corner AO +
+// Pass 8 wall-prop contact AO) and floorMaterial (Pass 9 perimeter/crate/keg contact AO)
+// uniform wiring, Film-vs-Rough shader parity, zero-emissive ?lamp=0 behavior,
+// strict room draw-call budget stability, and clean disposal of all resources.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import * as THREE from "three";
@@ -10,8 +11,9 @@ import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { initRoom } from "../src/scenes/room";
-import { places, shelf, shell, wallRelief } from "../src/scenes/room/layout";
+import { door, places, shelf, shell, wallRelief } from "../src/scenes/room/layout";
 import {
+  PROPOSED_SHARE,
   buildRoomShapes,
   lightRecordFile,
   loadShapes,
@@ -19,7 +21,7 @@ import {
   type LightRecord,
   type ShapeSet,
 } from "../src/scenes/room/shapes";
-import { wallsMaterial } from "../src/scenes/room/surfaces";
+import { floorMaterial, wallsMaterial } from "../src/scenes/room/surfaces";
 import { bakedLight } from "../src/world";
 
 const at = (file: string) => resolve(__dirname, "../public", file);
@@ -231,5 +233,187 @@ describe("room wallsMaterial shader & contact AO regression", () => {
       expect(mapDisposed).toBe(true);
       expect(stage.root.children.length).toBe(0);
     }
+  });
+});
+
+const compileFloorShader = (tier: Stage["tier"]) => {
+  const lightMap = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+  const baked = bakedLight(lightMap, [1, 1, 1]);
+  const material = floorMaterial(tier, baked);
+  const shader = {
+    uniforms: {} as Record<string, { value: unknown }>,
+    vertexShader: [
+      "#include <common>",
+      "#include <begin_vertex>",
+      "#include <beginnormal_vertex>",
+      "#include <project_vertex>",
+    ].join("\n"),
+    fragmentShader: [
+      "#include <common>",
+      "#include <color_fragment>",
+      "#include <roughnessmap_fragment>",
+      "#include <lights_fragment_begin>",
+      "#include <lights_fragment_end>",
+      "#endif",
+      "#include <opaque_fragment>",
+    ].join("\n"),
+  };
+  material.onBeforeCompile(shader as unknown as THREE.WebGLProgramParametersWithUniforms, {} as THREE.WebGLRenderer);
+  return { material, lightMap, baked, shader };
+};
+
+describe("room floorMaterial shader, contact AO & draw-call budget regression", () => {
+  it("wires all layout-derived perimeter, crate, and keg contact AO uniforms identically across rough and film", () => {
+    const crateExpectations: Array<[string, string]> = [
+      ["uCrateBack1", "crates.back.1.1"],
+      ["uCrateBack2", "crates.back.2.1"],
+      ["uCrateBack3", "crates.back.3.1"],
+      ["uCrateRight1", "crates.right.1.1"],
+      ["uCrateRight2", "crates.right.2.1"],
+    ];
+    const kegExpectations: Array<[string, string]> = [
+      ["uKegBackLeft", "kegs.back.left.1"],
+      ["uKegBackRight", "kegs.back.right.1"],
+      ["uKegRight", "kegs.right.1"],
+    ];
+
+    const cacheKeys: string[] = [];
+    for (const tier of ["rough", "film"] as const) {
+      const { material, lightMap, shader } = compileFloorShader(tier);
+      try {
+        cacheKeys.push(material.customProgramCacheKey());
+        const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+
+        const floorBounds = u.uFloorBounds.value as THREE.Vector4;
+        expect([floorBounds.x, floorBounds.y, floorBounds.z, floorBounds.w]).toEqual([
+          shell.xLeft,
+          shell.xRight,
+          shell.zBack,
+          shell.zOutside,
+        ]);
+
+        const floorDoor = u.uFloorDoor.value as THREE.Vector4;
+        expect(floorDoor.x).toBeCloseTo(door.x, 5);
+        expect(floorDoor.y).toBeCloseTo(door.width * 0.5, 5);
+        expect(floorDoor.z).toBeCloseTo(shell.zBack, 5);
+
+        for (const [uniformKey, placeId] of crateExpectations) {
+          const row = places.find((p) => p.id === placeId)!;
+          const v = u[uniformKey].value as THREE.Vector4;
+          expect(v.x, `${tier} ${uniformKey}.x`).toBeCloseTo(row.at[0], 5);
+          expect(v.y, `${tier} ${uniformKey}.y`).toBeCloseTo(row.at[2], 5);
+          expect(v.z, `${tier} ${uniformKey}.z`).toBeCloseTo(row.size[0] * 0.5, 5);
+          expect(v.w, `${tier} ${uniformKey}.w`).toBeCloseTo(row.size[2] * 0.5, 5);
+        }
+
+        for (const [uniformKey, placeId] of kegExpectations) {
+          const row = places.find((p) => p.id === placeId)!;
+          const v = u[uniformKey].value as THREE.Vector4;
+          expect(v.x, `${tier} ${uniformKey}.x`).toBeCloseTo(row.at[0], 5);
+          expect(v.y, `${tier} ${uniformKey}.y`).toBeCloseTo(row.at[2], 5);
+          expect(v.z, `${tier} ${uniformKey}.z`).toBeCloseTo(row.size[0] * 0.5, 5);
+        }
+
+        for (const key of [
+          "uFloorBounds",
+          "uFloorDoor",
+          ...crateExpectations.map(([k]) => k),
+          ...kegExpectations.map(([k]) => k),
+        ]) {
+          expect(shader.uniforms[key], `${tier} missing compiled uniform ${key}`).toBeDefined();
+          expect(shader.fragmentShader, `${tier} missing GLSL declaration ${key}`).toContain(`uniform vec4 ${key}`);
+        }
+        expect(shader.fragmentShader).toContain("float floorContactAO = 0.0;");
+        expect(shader.fragmentShader).toContain("float perimAO =");
+        expect(shader.fragmentShader).toContain("float crateAO = 0.0;");
+        expect(shader.fragmentShader).toContain("float kegAO = 0.0;");
+      } finally {
+        material.dispose();
+        lightMap.dispose();
+      }
+    }
+    expect(cacheKeys[0]).toBe("world.room.floor.baked.v2");
+    expect(cacheKeys[0]).toBe(cacheKeys[1]);
+  });
+
+  it("keeps floor contact AO purely albedo-modulated with zero self-emission at ?lamp=0", () => {
+    const { material, lightMap, shader } = compileFloorShader("film");
+    try {
+      expect(material.emissive.getHex()).toBe(0x000000);
+      expect(shader.fragmentShader).toContain(
+        "diffuseColor.rgb *= vec3(1.0 - floorContactAO * 0.94, 1.0 - floorContactAO * 1.00, 1.0 - floorContactAO * 1.08);",
+      );
+      expect(shader.fragmentShader).toContain("floorVarnishMask *= (1.0 - floorContactAO * 0.85);");
+      expect(shader.fragmentShader).toContain("if (flagged < 0.5 && lampLevel > 0.001 && floorVarnishMask > 0.05)");
+      expect(shader.fragmentShader).toContain("reflectedLight.directSpecular += lampLevel * uLampColour");
+      expect(shader.fragmentShader).not.toContain("totalEmissiveRadiance +=");
+    } finally {
+      material.dispose();
+      lightMap.dispose();
+    }
+  });
+
+  it("drives lampLevel to 0 at ?lamp=0, preserves strict room draw-call budget, and disposes cleanly", async () => {
+    const totalRoomDrawCalls: number[] = [];
+    for (const set of ["rough", "film"] as const) {
+      const stage = makeStage(set);
+      const ctx = makeCtx();
+      const world = emptyWorld(config, config.seed);
+      initRoom(world, ctx);
+      const shapes = await shapesOf(set);
+      const record = recordOf(set);
+      const lightMap = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+
+      const drawing = buildRoomShapes(stage, ctx, shapes, { record, map: lightMap });
+
+      // Contact AO is folded into floorMaterial: room.floor remains a single mesh (0 extra draw calls).
+      const floorMeshes: THREE.Mesh[] = [];
+      drawing.parts["room.floor"].traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) floorMeshes.push(obj as THREE.Mesh);
+      });
+      expect(floorMeshes.length, `${set} room.floor draw count`).toBe(1);
+
+      // Strict room draw-call count stability across the entire baked room assembly (0 extra AO meshes).
+      let roomMeshes = 0;
+      stage.root.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) roomMeshes++;
+      });
+      totalRoomDrawCalls.push(roomMeshes);
+      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact draw calls.
+      expect(roomMeshes, `${set} total room mesh draw calls`).toBe(PROPOSED_SHARE.drawCalls + 4);
+
+      // Drive ?lamp=0 and verify floor lampLevel drops to 0 with all floor AO uniforms wired.
+      world.room.lamp.level = 0;
+      drawing.draw(world, makeFrame(set));
+      const floorMat = floorMeshes[0].material as THREE.MeshPhysicalMaterial;
+      const floorUniforms = (floorMat as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+      expect(floorUniforms.lampLevel.value).toBe(0);
+      expect(floorUniforms.uFloorBounds).toBeDefined();
+      expect(floorUniforms.uCrateRight1).toBeDefined();
+      expect(floorUniforms.uKegRight).toBeDefined();
+
+      // Verify clean disposal of floor material, geometry, and lightMap without leaking.
+      let matDisposed = false;
+      let geoDisposed = false;
+      let mapDisposed = false;
+      floorMat.addEventListener("dispose", () => {
+        matDisposed = true;
+      });
+      floorMeshes[0].geometry.addEventListener("dispose", () => {
+        geoDisposed = true;
+      });
+      lightMap.addEventListener("dispose", () => {
+        mapDisposed = true;
+      });
+
+      drawing.dispose();
+
+      expect(matDisposed).toBe(true);
+      expect(geoDisposed).toBe(true);
+      expect(mapDisposed).toBe(true);
+      expect(stage.root.children.length).toBe(0);
+    }
+    // Rough and Film room draw-call counts must stay strictly identical (no extra AO meshes).
+    expect(totalRoomDrawCalls[0]).toBe(totalRoomDrawCalls[1]);
   });
 });
