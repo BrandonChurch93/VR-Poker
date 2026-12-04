@@ -7,11 +7,13 @@ import {
   createShopEngine,
   REACH_UNDER_SECONDS,
   secondsToTicks,
+  SHOP_ITEMS,
   SLIDE_ACROSS_SECONDS,
 } from "../src/shop";
 import {
   ACTIVE_PROP_SLOTS,
   buildShopScene,
+  CARD_PALETTE,
   computeHeldCardPose,
   HELD_CARD_PITCH_RAD,
   HELD_CARD_SCALE,
@@ -22,14 +24,20 @@ interface RecordedCanvas {
   canvas: HTMLCanvasElement;
   texts: string[];
   fillStyles: string[];
+  strokeStyles: string[];
+  globalAlphas: number[];
   strokeRectCalls: number;
 }
 
 const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
   const texts: string[] = [];
   const fillStyles: string[] = [];
+  const strokeStyles: string[] = [];
+  const globalAlphas: number[] = [];
   let strokeRectCalls = 0;
   let currentFill = "";
+  let currentStroke = "";
+  let currentAlpha = 1;
 
   const ctx2d = {
     get fillStyle() {
@@ -39,7 +47,20 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
       currentFill = v;
       fillStyles.push(v);
     },
-    strokeStyle: "",
+    get strokeStyle() {
+      return currentStroke;
+    },
+    set strokeStyle(v: string) {
+      currentStroke = v;
+      strokeStyles.push(v);
+    },
+    get globalAlpha() {
+      return currentAlpha;
+    },
+    set globalAlpha(v: number) {
+      currentAlpha = v;
+      globalAlphas.push(v);
+    },
     lineWidth: 1,
     lineJoin: "round",
     lineCap: "round",
@@ -80,6 +101,8 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
     canvas,
     texts,
     fillStyles,
+    strokeStyles,
+    globalAlphas,
     get strokeRectCalls() {
       return strokeRectCalls;
     },
@@ -304,5 +327,270 @@ describe("Phase 6 end-to-end interactive 3D shop flow (ShopEngine + buildShopSce
     expect(stage.root.getObjectByName("shop.scene")).toBeUndefined();
     expect(() => drawer.dispose()).not.toThrow();
     expect(() => syncAndDraw(9)).not.toThrow();
+  });
+
+  it("renders interactive 3-tab house-card states: active/inactive tabs, hover focus highlight, low-bankroll dimming, and owned badges", () => {
+    const stage = makeStage("film");
+    let recorded!: RecordedCanvas;
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => {
+        recorded = makeMockCanvas(w, h);
+        return recorded.canvas;
+      },
+    });
+    const world = makeWorldWithHouseCard();
+    const engine = createShopEngine({
+      config,
+      startTick: 0,
+      wallet: { looseStacks: 2, rolls: 0, potDollars: 50 }, // $20 non-pot
+    });
+
+    const resetLog = () => {
+      recorded.texts.length = 0;
+      recorded.fillStyles.length = 0;
+      recorded.strokeStyles.length = 0;
+      recorded.globalAlphas.length = 0;
+    };
+
+    // 1. Open on "Buy it again" with hovered item ("whiskey_bottle", $20 affordable) and 1 owned ("beer")
+    engine.pickUpCard();
+    engine.hoverTile("whiskey_bottle");
+    world.shop.bought.push({ item: "beer", tick: 5 });
+    resetLog();
+    drawer.draw(world, makeFrame(1), engine.menu, engine.availableDollars);
+
+    expect(drawer.lastRenderKey()).toContain("whiskey_bottle");
+    expect(drawer.lastRenderKey()).toContain("beer:1");
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.activeTabBg);
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.activeTabAccent);
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.inactiveTabBg);
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.hoverTileBg);
+    expect(recorded.strokeStyles).toContain(CARD_PALETTE.hoverInnerRing);
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.ownedBadgeBg);
+    expect(recorded.texts).toContain("OWNED");
+    expect(recorded.texts).not.toContain("SHORT");
+
+    // 2. Switch to "Fun and games" with $20 non-pot -> camera ($40) and boombox ($50) are SHORT/dimmed;
+    //    hovering "darts" ($20) highlights it; owning 2x "ball" shows "OWNED x2".
+    engine.tapCategory("Fun and games");
+    expect(engine.menu.hoveredItemId).toBeNull(); // tab switch clears prior hover
+    engine.hoverTile("darts");
+    world.shop.bought.push({ item: "ball", tick: 10 }, { item: "ball", tick: 15 });
+    resetLog();
+    drawer.draw(world, makeFrame(2), engine.menu, engine.availableDollars);
+
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.unaffordableBg);
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.shortBadgeBg);
+    expect(recorded.globalAlphas).toContain(0.45);
+    expect(recorded.texts.filter((t) => t === "SHORT")).toHaveLength(2); // camera ($40), boombox ($50)
+    expect(recorded.texts).toContain("OWNED x2");
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.hoverTileBg);
+
+    // 3. Switch to "Bad ideas" with $20 non-pot -> 4 items > $20 are SHORT (bottle_rocket, extinguisher, clippers, tonic)
+    engine.tapCategory("Bad ideas");
+    engine.hoverTile("tonic"); // hovered + unaffordable
+    world.shop.bought.push({ item: "flare", tick: 20 });
+    resetLog();
+    drawer.draw(world, makeFrame(3), engine.menu, engine.availableDollars);
+
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.unaffordableHoverBg);
+    expect(recorded.texts.filter((t) => t === "SHORT")).toHaveLength(4);
+    expect(recorded.texts).toContain("OWNED");
+
+    // 4. Detail view of an owned item ("flare") shows OWNED badge alongside price
+    engine.tapTile("flare");
+    expect(engine.menu.hoveredItemId).toBeNull();
+    resetLog();
+    drawer.draw(world, makeFrame(4), engine.menu, engine.availableDollars);
+    expect(recorded.texts).toContain("Road flare");
+    expect(recorded.texts).toContain("OWNED");
+    expect(recorded.fillStyles).toContain(CARD_PALETTE.ownedBadgeBg);
+
+    drawer.dispose();
+  });
+
+  it("audits all 18 catalog items: purchase validation (sufficient & insufficient), sound/event hooks, collision-free 3D prop mount, and leak-free nightOver/onNewNight teardown", () => {
+    expect(SHOP_ITEMS).toHaveLength(18);
+    const serveTicks =
+      secondsToTicks(REACH_UNDER_SECONDS) + secondsToTicks(SLIDE_ACROSS_SECONDS) + 5;
+
+    const collectResources = (root: THREE.Object3D) => {
+      const geometries = new Set<THREE.BufferGeometry>();
+      const materials = new Set<THREE.Material>();
+      const textures = new Set<THREE.Texture>();
+      root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        if (mesh.geometry) geometries.add(mesh.geometry);
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const m of mats) {
+          if (!m) continue;
+          materials.add(m);
+          const std = m as THREE.MeshStandardMaterial;
+          if (std.map) textures.add(std.map);
+        }
+      });
+      return { geometries, materials, textures };
+    };
+
+    // Part A: Full per-item lifecycle audit for every single one of the 18 catalog items
+    const stage = makeStage("film");
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h).canvas,
+    });
+    const world = makeWorldWithHouseCard();
+
+    for (let i = 0; i < SHOP_ITEMS.length; i++) {
+      const item = SHOP_ITEMS[i];
+
+      // 1. Insufficient funds check (non-pot dollars strictly below price, even with $100 in the pot)
+      const shortStacks = Math.max(0, Math.floor((item.price - 1) / config.game.stackValue));
+      const shortEngine = createShopEngine({
+        config,
+        startTick: 0,
+        wallet: { looseStacks: shortStacks, rolls: 0, potDollars: 100 },
+      });
+      shortEngine.pickUpCard();
+      shortEngine.tapCategory(item.category);
+      shortEngine.tapTile(item.id);
+      const shortDetail = shortEngine.getDetailView();
+      expect(shortDetail?.canBuy, `${item.id} should not be buyable when short`).toBe(false);
+      expect(shortDetail?.buyStruckThrough, `${item.id} BUY should be struck through`).toBe(true);
+
+      const denied = shortEngine.tapBuy();
+      expect(denied.menu.blockedReason, `${item.id} denied reason`).toBe("insufficient_funds");
+      expect(denied.order, `${item.id} should not enqueue order when short`).toBeNull();
+      expect(denied.menu.events, `${item.id} should raise buy.short`).toContain("buy.short");
+      expect(denied.menu.sounds, `${item.id} should emit menu.tap`).toContain("menu.tap");
+      expect(shortEngine.availableDollars).toBe(shortStacks * config.game.stackValue);
+
+      // 2. Sufficient funds purchase -> sound hooks -> delivery event -> 3D prop mount
+      const engine = createShopEngine({
+        config,
+        startTick: 0,
+        wallet: { looseStacks: 10, rolls: 4, potDollars: 0 }, // $300 non-pot
+      });
+      let soundCursor = 0;
+      const startDollars = engine.availableDollars;
+
+      engine.pickUpCard();
+      engine.tapCategory(item.category);
+      engine.hoverTile(item.id);
+      engine.tapTile(item.id);
+      const bought = engine.tapBuy();
+      expect(bought.order, `${item.id} order should enqueue`).not.toBeNull();
+      expect(bought.order?.itemId).toBe(item.id);
+
+      const { delivered } = engine.advanceTicks(serveTicks, {
+        level1TalkActive: false,
+        salDealing: false,
+      });
+      expect(delivered, `${item.id} should deliver`).toHaveLength(1);
+      expect(delivered[0].itemId).toBe(item.id);
+      expect(engine.availableDollars, `${item.id} bankroll deduction`).toBe(startDollars - item.price);
+
+      // Sound hooks & raised buy.<item.id> event
+      const soundIds = engine.sounds.map((s) => s.id);
+      expect(soundIds, `${item.id} menu.pick`).toContain("menu.pick");
+      expect(soundIds, `${item.id} menu.tap`).toContain("menu.tap");
+      expect(soundIds, `${item.id} shop.under`).toContain("shop.under");
+      expect(soundIds, `${item.id} shop.slide`).toContain("shop.slide");
+      const eventNames = engine.raisedEvents.map((e) => e.event);
+      expect(eventNames, `${item.id} buy.card`).toContain("buy.card");
+      expect(eventNames, `${item.id} buy.${item.id}`).toContain(`buy.${item.id}`);
+
+      // Sync to world and mount 3D prop on ACTIVE_PROP_SLOTS[0]
+      world.sound.events.length = 0;
+      soundCursor = engine.syncWorld(world, soundCursor);
+      expect(world.shop.bought).toHaveLength(1);
+      expect(world.shop.bought[0].item).toBe(item.id);
+      expect(world.sound.events.some((e) => e.id === "shop.under")).toBe(true);
+      expect(world.sound.events.some((e) => e.id === "shop.slide")).toBe(true);
+
+      drawer.draw(world, makeFrame(i * 3 + 1), engine.menu, engine.availableDollars);
+      expect(drawer.activePropsGroup.children, `${item.id} mounted prop`).toHaveLength(1);
+      const mounted = drawer.activePropsGroup.children[0];
+      expect(mounted.name).toBe(`shop.prop.${item.id}`);
+      expect(mounted.position.x).toBeCloseTo(ACTIVE_PROP_SLOTS[0].x, 5);
+      expect(mounted.position.y).toBeCloseTo(TABLE.feltY, 5);
+      expect(mounted.position.z).toBeCloseTo(ACTIVE_PROP_SLOTS[0].z, 5);
+      expect(mounted.rotation.y).toBeCloseTo(ACTIVE_PROP_SLOTS[0].yaw, 5);
+
+      // Spy on EVERY Three.js geometry, material, and texture owned by this mounted 3D prop
+      const res = collectResources(mounted);
+      expect(res.geometries.size, `${item.id} geometries`).toBeGreaterThan(0);
+      expect(res.materials.size, `${item.id} materials`).toBeGreaterThan(0);
+      const geoSpies = [...res.geometries].map((g) => vi.spyOn(g, "dispose"));
+      const matSpies = [...res.materials].map((m) => vi.spyOn(m, "dispose"));
+      const texSpies = [...res.textures].map((t) => vi.spyOn(t, "dispose"));
+
+      // 3. nightOver drops unpaid queued orders without delivering for free
+      engine.buyDirect(item.id);
+      expect(engine.buying.queue.length).toBeGreaterThan(0);
+      const afterOver = engine.advanceTicks(serveTicks, {
+        level1TalkActive: false,
+        salDealing: false,
+        nightOver: true,
+      });
+      expect(afterOver.delivered, `${item.id} must not deliver after nightOver`).toHaveLength(0);
+      expect(engine.buying.queue.filter((o) => !o.paid)).toHaveLength(0);
+
+      // 4. onNewNight teardown removes prop from scene and disposes 100% of geometries/materials/textures
+      engine.onNewNight();
+      soundCursor = engine.syncWorld(world, soundCursor);
+      drawer.draw(world, makeFrame(i * 3 + 2), engine.menu, engine.availableDollars);
+
+      expect(world.shop.bought, `${item.id} world.shop.bought cleared`).toHaveLength(0);
+      expect(drawer.activePropsGroup.children, `${item.id} activePropsGroup cleared`).toHaveLength(0);
+      for (const spy of geoSpies) expect(spy, `${item.id} leaked geometry`).toHaveBeenCalledTimes(1);
+      for (const spy of matSpies) expect(spy, `${item.id} leaked material`).toHaveBeenCalledTimes(1);
+      for (const spy of texSpies) expect(spy, `${item.id} leaked texture`).toHaveBeenCalledTimes(1);
+    }
+
+    // Part B: Mount all 18 items in collision-free batches of up to ACTIVE_PROP_SLOTS.length (8)
+    // and verify zero 3D AABB collisions between any simultaneously mounted props on the felt
+    for (let offset = 0; offset < SHOP_ITEMS.length; offset += ACTIVE_PROP_SLOTS.length) {
+      const batch = SHOP_ITEMS.slice(offset, offset + ACTIVE_PROP_SLOTS.length);
+      world.shop.bought = batch.map((item, idx) => ({ item: item.id, tick: 100 + offset + idx }));
+      drawer.draw(
+        world,
+        makeFrame(200 + offset),
+        {
+          open: true,
+          pickedUpTonight: true,
+          category: "Buy it again",
+          view: "grid",
+          selectedItemId: null,
+          hoveredItemId: null,
+        },
+        200,
+      );
+      expect(drawer.activePropsGroup.children).toHaveLength(batch.length);
+      drawer.activePropsGroup.updateMatrixWorld(true);
+      const boxes = drawer.activePropsGroup.children.map((child) => ({
+        name: child.name,
+        box: new THREE.Box3().setFromObject(child),
+      }));
+      for (let a = 0; a < boxes.length; a++) {
+        for (let b = a + 1; b < boxes.length; b++) {
+          expect(
+            boxes[a].box.intersectsBox(boxes[b].box),
+            `3D prop AABB collision between ${boxes[a].name} and ${boxes[b].name}`,
+          ).toBe(false);
+        }
+      }
+    }
+
+    // Final drawer.dispose() cleans up all remaining mounted props, card geometry/materials, and canvas texture
+    const remainingRes = collectResources(drawer.group);
+    const finalGeoSpies = [...remainingRes.geometries].map((g) => vi.spyOn(g, "dispose"));
+    const finalMatSpies = [...remainingRes.materials].map((m) => vi.spyOn(m, "dispose"));
+    const finalTexSpies = [...remainingRes.textures].map((t) => vi.spyOn(t, "dispose"));
+
+    drawer.dispose();
+    expect(drawer.activePropsGroup.children).toHaveLength(0);
+    for (const spy of finalGeoSpies) expect(spy).toHaveBeenCalled();
+    for (const spy of finalMatSpies) expect(spy).toHaveBeenCalled();
+    for (const spy of finalTexSpies) expect(spy).toHaveBeenCalled();
   });
 });

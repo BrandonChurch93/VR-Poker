@@ -119,6 +119,15 @@ const handlePress = (engine: ShopEngine, press: string): void => {
   if (press.startsWith("shop.category:")) {
     const cat = press.slice("shop.category:".length);
     if (isShopCategory(cat)) engine.tapCategory(cat);
+    return;
+  }
+  if (press === "shop.hover:none") {
+    engine.hoverTile(null);
+    return;
+  }
+  if (press.startsWith("shop.hover:")) {
+    const id = press.slice("shop.hover:".length);
+    if (isShopItemId(id)) engine.hoverTile(id);
   }
 };
 

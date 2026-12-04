@@ -89,12 +89,21 @@ const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
 
 // Calibrated for Join 37's overhead lamp + G3 [1.13, 0.93, 0.93] + ACES:
 // keeps red channel < 245 even when the card lies flat (N.L = 1.0) directly under the lamp.
-const PALETTE = {
+export const CARD_PALETTE = {
   cardBg: "#c4b28d",
   tileBg: "#c2b08b",
   tileBorder: "#8c7654",
   crimson: "#841715",
   crimsonDark: "#62100e",
+  activeTabBg: "#6c100e",
+  activeTabAccent: "#d8a848",
+  inactiveTabBg: "#b9a580",
+  hoverTileBg: "#cfbc94",
+  hoverInnerRing: "#e4d8be",
+  unaffordableBg: "#a18c6b",
+  unaffordableHoverBg: "#ad9876",
+  shortBadgeBg: "#5f110f",
+  ownedBadgeBg: "#1b4b2c",
   ink: "#0d0805",
   inkMuted: "#3e2e20",
   penBlue: "#041038",
@@ -102,9 +111,10 @@ const PALETTE = {
   struckBorder: "#705a3e",
   struckText: "#3a2c1d",
   backFill: "#bca985",
-  creamText: "#dbd0b6",
+  creamText: "#e4d8be",
   coffeeRing: "rgba(116, 76, 38, 0.16)",
 } as const;
+const PALETTE = CARD_PALETTE;
 
 const roundRect = (
   ctx: CanvasRenderingContext2D,
@@ -610,16 +620,50 @@ const drawPrice = (
   ctx.restore();
 };
 
+export interface HouseCardRenderContext {
+  /** Count of each item currently owned/bought tonight (derived from world.shop.bought). */
+  readonly ownedCounts?: Readonly<Partial<Record<ShopItemId, number>>>;
+}
+
+const drawCornerBadge = (
+  ctx: CanvasRenderingContext2D,
+  label: string,
+  x: number,
+  y: number,
+  align: "left" | "right",
+  bgColor: string,
+  fontPx: number,
+  badgeH: number,
+  radius: number,
+): void => {
+  ctx.save();
+  ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
+  const textW = ctx.measureText(label).width;
+  const padX = Math.max(6, fontPx * 0.42);
+  const badgeW = textW + padX * 2;
+  const bx = align === "right" ? x - badgeW : x;
+  ctx.fillStyle = bgColor;
+  roundRect(ctx, bx, y, badgeW, badgeH, radius);
+  ctx.fill();
+  ctx.fillStyle = PALETTE.creamText;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5);
+  ctx.restore();
+};
+
 /** Renders the live house card UI onto a 2D canvas from HouseCardState + non-pot dollars. */
 export const renderHouseCardCanvas = (
   canvas: HTMLCanvasElement,
   state: Readonly<HouseCardState>,
   playerNonPotDollars: number,
   cfg: ShowcaseConfig,
+  renderCtx?: HouseCardRenderContext,
 ): void => {
   const w = canvas.width;
   const h = canvas.height;
   const ctx = canvas.getContext("2d")!;
+  const ownedCounts = renderCtx?.ownedCounts;
 
   // Card stock background
   ctx.fillStyle = PALETTE.cardBg;
@@ -681,6 +725,23 @@ export const renderHouseCardCanvas = (
 
       // Price
       drawPrice(ctx, detail.id, detail.price, rx, h * 0.37, Math.round(w * 0.044), "left");
+
+      // Owned badge in detail view when item was already bought tonight
+      const detailOwned = ownedCounts?.[detail.id] ?? 0;
+      if (detailOwned > 0) {
+        const badgeLabel = detailOwned > 1 ? `OWNED x${detailOwned}` : "OWNED";
+        drawCornerBadge(
+          ctx,
+          badgeLabel,
+          rx + rw,
+          h * 0.335,
+          "right",
+          PALETTE.ownedBadgeBg,
+          Math.round(w * 0.020),
+          h * 0.064,
+          w * 0.008,
+        );
+      }
 
       // BUY button
       const btnH = h * 0.17;
@@ -748,17 +809,26 @@ export const renderHouseCardCanvas = (
   cats.forEach((cat, idx) => {
     const tx = tabPadX + idx * (tabW + tabGap);
     const active = cat === state.category;
-    ctx.fillStyle = active ? PALETTE.crimson : PALETTE.cardBg;
+    ctx.fillStyle = active ? PALETTE.activeTabBg : PALETTE.inactiveTabBg;
     roundRect(ctx, tx, tabY, tabW, tabH, w * 0.014);
     ctx.fill();
-    ctx.strokeStyle = PALETTE.crimson;
-    ctx.lineWidth = Math.max(2, w * 0.003);
+    ctx.strokeStyle = active ? PALETTE.crimsonDark : PALETTE.tileBorder;
+    ctx.lineWidth = Math.max(2, w * (active ? 0.0036 : 0.0024));
     ctx.stroke();
+
+    if (active) {
+      // Warm brass underline accent inside active tab for unmistakable active-tab state
+      const accentH = Math.max(3, tabH * 0.11);
+      const accentInset = w * 0.014;
+      ctx.fillStyle = PALETTE.activeTabAccent;
+      ctx.fillRect(tx + accentInset, tabY + tabH - accentH - Math.max(2, tabH * 0.06), tabW - accentInset * 2, accentH);
+    }
+
     ctx.fillStyle = active ? PALETTE.creamText : PALETTE.ink;
     ctx.font = `bold ${Math.round(w * 0.025)}px 'Courier New', monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(cat, tx + tabW / 2, tabY + tabH / 2, tabW * 0.92);
+    ctx.fillText(cat, tx + tabW / 2, tabY + tabH * (active ? 0.45 : 0.50), tabW * 0.92);
   });
 
   const tiles = getVisibleTiles(state, playerNonPotDollars, cfg);
@@ -773,20 +843,82 @@ export const renderHouseCardCanvas = (
   const cellW = (gridW - gapX * (cols - 1)) / cols;
   const cellH = (gridH - gapY * (rows - 1)) / rows;
 
+  const badgeFontPx = Math.round(w * (cols === 4 ? 0.0135 : 0.0155));
+  const badgeH = Math.round(h * 0.046);
+  const badgeInsetX = w * 0.009;
+  const badgeInsetY = h * 0.014;
+
   tiles.slice(0, cols * rows).forEach((tile, idx) => {
     const col = idx % cols;
     const row = Math.floor(idx / cols);
     const x = gridX + col * (cellW + gapX);
     const y = gridY + row * (cellH + gapY);
+    const affordable = tile.affordable;
+    const hovered = state.hoveredItemId === tile.id;
+    const ownedCount = ownedCounts?.[tile.id] ?? 0;
 
-    ctx.fillStyle = PALETTE.tileBg;
+    // Tile fill reflects hover/focus and low-bankroll affordability
+    ctx.fillStyle = hovered
+      ? affordable
+        ? PALETTE.hoverTileBg
+        : PALETTE.unaffordableHoverBg
+      : affordable
+        ? PALETTE.tileBg
+        : PALETTE.unaffordableBg;
     roundRect(ctx, x, y, cellW, cellH, w * 0.014);
     ctx.fill();
-    ctx.strokeStyle = PALETTE.tileBorder;
-    ctx.lineWidth = Math.max(1.5, w * 0.0024);
-    ctx.stroke();
 
-    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.39, Math.min(cellW, cellH) * 0.66);
+    if (hovered) {
+      // Bold crimson focus ring + crisp inner highlight ring (clean clearance around badges & prices)
+      ctx.strokeStyle = PALETTE.crimson;
+      ctx.lineWidth = Math.max(4.5, w * 0.0064);
+      ctx.stroke();
+
+      const inset = Math.max(4, w * 0.0052);
+      ctx.strokeStyle = PALETTE.hoverInnerRing;
+      ctx.lineWidth = Math.max(1.8, w * 0.0024);
+      roundRect(ctx, x + inset, y + inset, cellW - inset * 2, cellH - inset * 2, w * 0.010);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = affordable ? PALETTE.tileBorder : PALETTE.struckBorder;
+      ctx.lineWidth = Math.max(1.5, w * 0.0024);
+      ctx.stroke();
+    }
+
+    ctx.save();
+    if (!affordable) ctx.globalAlpha = 0.45;
+    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.41, Math.min(cellW, cellH) * 0.64);
+    ctx.restore();
+
+    if (!affordable) {
+      drawCornerBadge(
+        ctx,
+        "SHORT",
+        x + badgeInsetX,
+        y + badgeInsetY,
+        "left",
+        PALETTE.shortBadgeBg,
+        badgeFontPx,
+        badgeH,
+        w * 0.006,
+      );
+    }
+
+    if (ownedCount > 0) {
+      const ownedLabel = ownedCount > 1 ? `OWNED x${ownedCount}` : "OWNED";
+      drawCornerBadge(
+        ctx,
+        ownedLabel,
+        x + cellW - badgeInsetX,
+        y + badgeInsetY,
+        "right",
+        PALETTE.ownedBadgeBg,
+        badgeFontPx,
+        badgeH,
+        w * 0.006,
+      );
+    }
+
     drawPrice(
       ctx,
       tile.id,
@@ -1109,10 +1241,20 @@ export const buildShopScene = (
       if (disposed) return;
       const state = benchOverride?.cardState ?? liveState;
       const dollars = benchOverride?.playerNonPotDollars ?? liveNonPotDollars;
-      const key = `${state.view}|${state.category}|${state.selectedItemId ?? ""}|${dollars}`;
+      const activeBought = benchOverride?.bought ?? world.shop.bought;
+      const ownedCounts: Partial<Record<ShopItemId, number>> = {};
+      for (const entry of activeBought) {
+        const id = entry.item as ShopItemId;
+        ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
+      }
+      const ownedKey = Object.entries(ownedCounts)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}:${v}`)
+        .join(",");
+      const key = `${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${dollars}|${ownedKey}`;
       if (key !== lastKey) {
         if (canvas && canvas.getContext?.("2d")) {
-          renderHouseCardCanvas(canvas, state, dollars, cfg);
+          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts });
           if (tex) tex.needsUpdate = true;
         }
         lastKey = key;
@@ -1129,7 +1271,6 @@ export const buildShopScene = (
         if (pass8PropsItems) pass8PropsItems.visible = showPropsMode === "pass8";
         if (all18PropsItems) all18PropsItems.visible = isAll18;
       }
-      const activeBought = benchOverride?.bought ?? world.shop.bought;
       syncActiveProps(activeBought, showBenchProps);
 
       if (benchOverride?.cardPose) {

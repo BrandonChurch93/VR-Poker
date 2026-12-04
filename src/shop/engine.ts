@@ -48,6 +48,7 @@ import {
   createHouseCardState,
   getExpandedDetailView,
   getVisibleTiles,
+  hoverItemTile,
   pickUpHouseCard,
   putDownHouseCard,
   tapBackButton,
@@ -149,6 +150,10 @@ export class ShopEngine {
 
   putDownCard(): void {
     putDownHouseCard(this.menu);
+  }
+
+  hoverTile(itemId: ShopItemId | null): void {
+    hoverItemTile(this.menu, itemId);
   }
 
   tapCategory(category: ShopCategory): HouseCardActionResult {
@@ -341,6 +346,7 @@ export class ShopEngine {
     this.menu.category = this.config.shop.categories[0] as ShopCategory;
     this.menu.view = "grid";
     this.menu.selectedItemId = null;
+    this.menu.hoveredItemId = null;
     this.buying.queue = [];
     this.buying.looseItems = [];
     this.buying.boughtThisNight.clear();

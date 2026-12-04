@@ -18,6 +18,8 @@ export interface HouseCardState {
   category: ShopCategory;
   view: HouseCardView;
   selectedItemId: ShopItemId | null;
+  /** Optional VR pointer / mouse hovered item tile in grid view. */
+  hoveredItemId?: ShopItemId | null;
 }
 
 export interface HouseCardTile {
@@ -54,6 +56,7 @@ export const createHouseCardState = (c: ShowcaseConfig = config): HouseCardState
   category: c.shop.categories[0] as ShopCategory,
   view: "grid",
   selectedItemId: null,
+  hoveredItemId: null,
 });
 
 export const canAffordItem = (
@@ -113,6 +116,12 @@ export const pickUpHouseCard = (state: HouseCardState): HouseCardActionResult =>
 /** Set the house card back down on the table. */
 export const putDownHouseCard = (state: HouseCardState): void => {
   state.open = false;
+  state.hoveredItemId = null;
+};
+
+/** Hover or focus an item tile on the grid (VR pointer / mouse feedback). Pass null to clear. */
+export const hoverItemTile = (state: HouseCardState, itemId: ShopItemId | null): void => {
+  state.hoveredItemId = itemId;
 };
 
 /** Tap a category tab across the top of the house card (while held or where it lies). */
@@ -133,6 +142,7 @@ export const tapCategoryTab = (
   state.category = category;
   state.view = "grid";
   state.selectedItemId = null;
+  state.hoveredItemId = null;
   return {
     sounds: ["menu.tap"],
     events,
@@ -155,6 +165,7 @@ export const tapItemTile = (
   state.category = item.category;
   state.view = "detail";
   state.selectedItemId = item.id;
+  state.hoveredItemId = null;
   return {
     sounds: ["menu.tap"],
     events,
@@ -165,6 +176,7 @@ export const tapItemTile = (
 export const tapBackButton = (state: HouseCardState): HouseCardActionResult => {
   state.view = "grid";
   state.selectedItemId = null;
+  state.hoveredItemId = null;
   return {
     sounds: ["menu.tap"],
     events: [],
