@@ -147,11 +147,12 @@ def create_eyeballs():
 
 
 def create_ears():
-    y_front, z_top = p1_panel_to_yz(246.0, 226.0)
-    y_back, z_bot = p1_panel_to_yz(174.0, 372.0)
+    y_front, z_top = p1_panel_to_yz(248.0, 232.0)
+    y_back, z_bot = p1_panel_to_yz(170.0, 372.0)
     yc = 0.5 * (y_front + y_back)
     zc = 0.5 * (z_top + z_bot)
-    ry = 0.5 * abs(y_back - y_front)
+    # P1's broad round ear: broader horizontally (~1.16x) with fleshy rounded lobe
+    ry = 0.5 * abs(y_back - y_front) * 1.16
     rz = 0.5 * abs(z_top - z_bot)
 
     ear_norm = np.load(os.path.join(PREP_DIR, "ear_relief.npy"))
@@ -176,7 +177,7 @@ def create_ears():
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 
-    for side, sgn, wx_base in [("ear_L", +1.0, 0.0832), ("ear_R", -1.0, 0.0862)]:
+    for side, sgn, wx_base in [("ear_L", +1.0, 0.0842), ("ear_R", -1.0, 0.0862)]:
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=56, radius=1.0)
         uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -184,57 +185,60 @@ def create_ears():
         vert_uv = {}
         for v in bm.verts:
             lx, ly, lz = v.co.x, v.co.y, v.co.z
-            # Ear outline: broader rounded upper pinna, slightly backward tilt (~10 deg), plump lower lobe
-            top_broad = 1.0 + 0.12 * max(0.0, lz) - 0.14 * max(0.0, -lz)
-            ly_shaped = ly * top_broad + 0.11 * lz
+            # Broad round P1 ear outline: wide rounded upper pinna, tilted ~14 deg back, plump fleshy lobe
+            top_broad = 1.0 + 0.16 * max(0.0, lz) - 0.06 * max(0.0, -lz)
+            ly_shaped = ly * top_broad + 0.16 * lz
             wy = yc + ly_shaped * ry
             wz = zc + lz * rz
 
-            # Base pinna flare outward from skull (flares more at back/top than front attachment)
+            # Clean outward pinna flare: front-visible ear helix & lobe silhouette reads crisply while staying inside F1 temple bound!
             back_t = max(0.0, min(1.0, 0.5 * (ly + 1.0)))
-            flare = 0.0250 * (0.36 + 0.64 * back_t)
+            top_flare = 1.0 + 0.12 * max(0.0, lz)
+            flare = 0.0242 * (0.40 + 0.60 * back_t) * top_flare
 
             # Crisp anatomical 3D ear sculpture on outer lateral face (lx > 0):
-            # In (ly, lz): ly=-1 is front (toward face), ly=+1 is back; lz=+1 is top, lz=-1 is lobe bottom
             out_w = max(0.0, lx) ** 0.75
 
-            # 1) Bold rolled HELIX RIM wrapping around top, back, and lower-back margin
-            r_hel = math.sqrt((ly_shaped * 0.96) ** 2 + (lz * 0.92) ** 2)
-            hel_arc = 1.0 - 0.75 * math.exp(-0.5 * ((ly_shaped + 0.72) / 0.32) ** 2) * math.exp(
-                -0.5 * ((lz + 0.12) / 0.45) ** 2
+            # 1) Bold rolled HELIX RIM wrapping around top, back, and lower-back margin + helical crus entering concha
+            r_hel = math.sqrt((ly_shaped * 0.94) ** 2 + (lz * 0.90) ** 2)
+            hel_arc = 1.0 - 0.80 * math.exp(-0.5 * ((ly_shaped + 0.72) / 0.30) ** 2) * math.exp(
+                -0.5 * ((lz + 0.14) / 0.42) ** 2
             )
-            helix = 0.0098 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
+            helix = 0.0108 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
+            crus_hel = 0.0068 * math.exp(-0.5 * ((lz - 0.04) / 0.09) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.44) / 0.30) ** 2)
 
-            # 2) Crisp SCAPHA groove tucked just inside the helix rim
+            # 2) Crisp SCAPHA groove tucked just inside the helix rim + upper TRIANGULAR FOSSA
             scapha = -0.0068 * math.exp(-0.5 * ((r_hel - 0.66) / 0.095) ** 2) * hel_arc * (
-                1.0 if lz > -0.55 else 0.2
+                1.0 if lz > -0.50 else 0.15
             )
+            d_fossa = math.sqrt(((ly_shaped + 0.14) / 0.24) ** 2 + ((lz - 0.36) / 0.18) ** 2)
+            fossa = -0.0065 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.3
 
-            # 3) Distinct ANTIHELIX Y-ridge curving parallel to helix inside scapha
-            r_anti = math.sqrt(((ly_shaped + 0.05) / 0.56) ** 2 + ((lz - 0.05) / 0.58) ** 2)
+            # 3) Prominent ANTIHELIX Y-ridge curving parallel to helix inside scapha
+            r_anti = math.sqrt(((ly_shaped + 0.04) / 0.52) ** 2 + ((lz - 0.04) / 0.56) ** 2)
             anti_arc = max(0.0, min(1.0, (ly_shaped + 0.35) / 0.35)) * max(0.0, min(1.0, (lz + 0.55) / 0.35))
-            antihelix = 0.0074 * math.exp(-0.5 * ((r_anti - 0.85) / 0.15) ** 2) * anti_arc
+            antihelix = 0.0086 * math.exp(-0.5 * ((r_anti - 0.86) / 0.14) ** 2) * anti_arc
 
-            # 4) Deep CONCHA BOWL cavity recessed inward behind tragus
-            d_concha = math.sqrt(((ly_shaped + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
-            concha = -0.0145 * max(0.0, 1.0 - d_concha * d_concha) ** 1.25
+            # 4) Sculpted CONCHA BOWL recessed behind tragus (split by helical crus -> NO plain oval dot!)
+            d_concha = math.sqrt(((ly_shaped + 0.26) / 0.34) ** 2 + ((lz + 0.10) / 0.32) ** 2)
+            concha = -0.0138 * max(0.0, 1.0 - d_concha * d_concha) ** 1.25
 
-            # 5) TRAGUS flap at front of concha & ANTITRAGUS bump below
-            d_tragus = math.sqrt(((ly_shaped + 0.74) / 0.20) ** 2 + ((lz + 0.14) / 0.22) ** 2)
-            tragus = 0.0056 * math.exp(-0.5 * d_tragus * d_tragus)
-            d_antitragus = math.sqrt(((ly_shaped + 0.28) / 0.22) ** 2 + ((lz + 0.48) / 0.18) ** 2)
-            antitragus = 0.0038 * math.exp(-0.5 * d_antitragus * d_antitragus)
+            # 5) Prominent TRAGUS flap at front of concha & ANTITRAGUS bump below
+            d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.18) ** 2 + ((lz + 0.16) / 0.20) ** 2)
+            tragus = 0.0074 * math.exp(-0.5 * d_tragus * d_tragus)
+            d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.20) ** 2 + ((lz + 0.48) / 0.16) ** 2)
+            antitragus = 0.0046 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
-            # 6) Plump rounded EARLOBE (lobule) at bottom
-            d_lobe = math.sqrt(((ly_shaped + 0.12) / 0.45) ** 2 + ((lz + 0.76) / 0.28) ** 2)
-            lobe = 0.0044 * math.exp(-0.5 * d_lobe * d_lobe)
+            # 6) Plump rounded EARLOBE (lobule) at bottom matching P1's fleshy lobe
+            d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.48) ** 2 + ((lz + 0.74) / 0.30) ** 2)
+            lobe = 0.0068 * math.exp(-0.5 * d_lobe * d_lobe)
 
-            # Blend subtle MoGe-2 P1 ear relief on top
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
             moge_h = float(ear_norm[iy, ix])
+            moge_w = max(0.0, min(1.0, (0.78 - r_hel) / 0.25))
 
-            relief = (helix + scapha + antihelix + concha + tragus + antitragus + lobe + 0.0028 * (moge_h - 0.5)) * out_w
+            relief = (helix + crus_hel + scapha + fossa + antihelix + concha + tragus + antitragus + lobe + 0.0010 * moge_w * (moge_h - 0.5)) * out_w
             wx_mag = wx_base + flare * (0.5 + 0.5 * lx) + relief
             v.co = Vector((sgn * wx_mag, wy, wz))
 
@@ -287,14 +291,15 @@ def create_sculpted_hair(head_verts, thickness, strand_disp):
             if hair_mask[iz, it]:
                 vmap[(iz, it)] = bm.verts.new(tuple(outer[iz, it]))
 
-    # Arched hair UV mapping so combed strands visibly sweep UP from the temple and curve BACK over the ear!
+    # Smooth swept P1 hair UV mapping: strands flow smoothly back & down parallel to P1's arched hairline (ZERO V-chevron!)
     def hair_uv(iz_i, it_i):
         u_raw = it_i / float(n_t)
         v_raw = iz_i / float(n_z - 1)
         y_v = float(head_verts[iz_i, it_i % n_t, 1])
         px_v = 300.0 - (y_v - SIDE_Y_C) / MPP_P1_PANEL
-        # Arch peak at px=210 -> lift v at front (px>210) & back (px<195) so constant-v strands arch over ear!
-        dv = 0.0011 * max(0.0, px_v - 210.0) + 0.0014 * max(0.0, 195.0 - px_v)
+        # Smooth parabolic-cubic arch peaking around px=215 -> sweeps smoothly from temple over ear into nape!
+        dp = (px_v - 215.0) / 110.0
+        dv = 0.085 * (dp * dp) - 0.045 * dp
         return (u_raw, max(0.02, min(0.98, v_raw + dv)))
 
     for iz in range(n_z - 1):
@@ -337,44 +342,78 @@ def create_sculpted_hair(head_verts, thickness, strand_disp):
     bpy.context.scene.collection.objects.link(ob)
 
 
-def create_eyebrows():
-    mat = bpy.data.materials.new("SalBrowMat")
-    mat.use_nodes = True
-    bsdf = mat.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (0.048, 0.030, 0.022, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.65
+def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
+    """Crisp dark combed 3D eyebrows hugging the brow ridge with zero floating gap and zero skin-SSS washout."""
+    n_z, n_t, _ = head_verts.shape
+    dz_v, dx_v, dy_v = np.gradient(head_verts[:, :, 2], axis=0), np.gradient(head_verts[:, :, 0], axis=0), np.gradient(head_verts[:, :, 1], axis=0)
+    dz_u, dx_u, dy_u = np.gradient(head_verts[:, :, 2], axis=1), np.gradient(head_verts[:, :, 0], axis=1), np.gradient(head_verts[:, :, 1], axis=1)
+    nx = dy_u * dz_v - dz_u * dy_v
+    ny = dz_u * dx_v - dx_u * dz_v
+    nz = dx_u * dy_v - dy_u * dx_v
+    nlen = np.maximum(np.sqrt(nx * nx + ny * ny + nz * nz), 1e-8)
+    nx, ny, nz = nx / nlen, ny / nlen, nz / nlen
+    if ny[n_z // 2, n_t // 2] > 0:
+        nx, ny, nz = -nx, -ny, -nz
+
+    brow_mask = brow_thickness > 0.00006
+    outer = head_verts.copy()
+    # Sink perimeter -0.8 mm cleanly into brow skin so carved clay edges emerge crisply with zero gap
+    disp = (brow_thickness - 0.0008) + brow_strand
+    outer[:, :, 0] += nx * disp
+    outer[:, :, 1] += ny * disp
+    outer[:, :, 2] += nz * disp
 
     bm = bmesh.new()
-    for sgn in (-1.0, +1.0):
-        n_u, n_v = 28, 14
-        ring_verts = []
-        for iu in range(n_u):
-            t = iu / float(n_u - 1)
-            wx = sgn * (0.014 + 0.051 * t)
-            wz_c = 0.020 + 0.0095 * math.sin(math.pi * (t ** 0.82)) - 0.002 * t
-            wy_c = -0.026 + 0.022 * (t ** 1.65)
-            r_z = 0.0052 * (0.65 + 0.45 * math.sin(math.pi * t))
-            r_y = 0.0042 * (0.65 + 0.45 * math.sin(math.pi * t))
-            row = []
-            for iv in range(n_v):
-                ang = 2.0 * math.pi * iv / n_v
-                groove = 0.0007 * math.sin(t * 48.0 - math.sin(ang) * 2.5) * max(0.0, -math.cos(ang))
-                dy = math.cos(ang) * r_y - groove
-                dz = math.sin(ang) * r_z
-                row.append(bm.verts.new((wx, wy_c + dy, wz_c + dz)))
-            ring_verts.append(row)
-        for iu in range(n_u - 1):
-            for iv in range(n_v):
-                iv2 = (iv + 1) % n_v
-                f = bm.faces.new((ring_verts[iu][iv], ring_verts[iu][iv2], ring_verts[iu + 1][iv2], ring_verts[iu + 1][iv]))
-                f.smooth = True
-        bm.faces.new(ring_verts[0][::-1])
-        bm.faces.new(ring_verts[-1])
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    vmap = {}
+    for iz in range(n_z):
+        for it in range(n_t):
+            if brow_mask[iz, it]:
+                vmap[(iz, it)] = bm.verts.new(tuple(outer[iz, it]))
+
+    def brow_uv(iz_i, it_i):
+        wx_v = float(head_verts[iz_i, it_i % n_t, 0])
+        wz_v = float(head_verts[iz_i, it_i % n_t, 2])
+        # Symmetric U across both brows so diagonal combed texture sweeps up-and-outward on both sides!
+        u_b = max(0.01, min(0.99, abs(wx_v) / 0.080))
+        v_b = max(0.01, min(0.99, (wz_v - 0.004) / 0.045))
+        return (u_b, v_b)
+
+    for iz in range(n_z - 1):
+        for it in range(n_t):
+            it2 = (it + 1) % n_t
+            ks = [(iz, it), (iz, it2), (iz + 1, it2), (iz + 1, it)]
+            if all(k in vmap for k in ks):
+                uvs = [brow_uv(iz, it), brow_uv(iz, it2), brow_uv(iz + 1, it2), brow_uv(iz + 1, it)]
+                try:
+                    f = bm.faces.new([vmap[k] for k in ks])
+                    f.smooth = True
+                    for loop, uv in zip(f.loops, uvs):
+                        loop[uv_layer].uv = uv
+                except ValueError:
+                    pass
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("brows_mesh")
     bm.to_mesh(mesh)
     bm.free()
+
+    mat = bpy.data.materials.new("SalBrowMat")
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out_n = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_brow.png"))
+    img.pack()
+    tex.image = img
+    bsdf.inputs["Roughness"].default_value = 0.62
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.24
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
+
     mesh.materials.append(mat)
     ob = bpy.data.objects.new("brows", mesh)
     bpy.context.scene.collection.objects.link(ob)
@@ -405,10 +444,14 @@ def create_cigar():
     imge = bpy.data.images.load(os.path.join(TEX_DIR, "sal_cigar_ember.png"))
     imge.pack()
     texe.image = imge
-    bsdfe.inputs["Roughness"].default_value = 0.85
+    bsdfe.inputs["Roughness"].default_value = 0.88
     if "Emission Color" in bsdfe.inputs:
-        nte.links.new(texe.outputs["Color"], bsdfe.inputs["Emission Color"])
-        bsdfe.inputs["Emission Strength"].default_value = 1.9
+        tex_em = nte.nodes.new("ShaderNodeTexImage")
+        img_em = bpy.data.images.load(os.path.join(TEX_DIR, "sal_cigar_ember_emit.png"))
+        img_em.pack()
+        tex_em.image = img_em
+        nte.links.new(tex_em.outputs["Color"], bsdfe.inputs["Emission Color"])
+        bsdfe.inputs["Emission Strength"].default_value = 1.65
     nte.links.new(texe.outputs["Color"], bsdfe.inputs["Base Color"])
     nte.links.new(bsdfe.outputs["BSDF"], oute.inputs["Surface"])
 
@@ -419,11 +462,11 @@ def create_cigar():
         right_v = -right_v
     up_v = right_v.cross(d_vec).normalized()
 
-    # Insert cigar butt deep inside the mouth corner cavity so zero butt cap shows at front or any 3/4 turn angle!
+    # Insert ~8% slimmer cigar butt deep inside mouth corner cavity matching F1's cigar proportion
     p0 = Vector((+0.017, -0.003, -0.0672))
     length = 0.092
-    r_mouth = 0.0116
-    r_tip = 0.0144
+    r_mouth = 0.0107
+    r_tip = 0.0132
 
     n_seg = 48
     n_len = 28
@@ -492,11 +535,14 @@ def main():
     head_verts = np.load(os.path.join(PREP_DIR, "head_verts.npy"))
     thickness = np.load(os.path.join(PREP_DIR, "hair_thickness.npy"))
     strand_disp = np.load(os.path.join(PREP_DIR, "hair_strand.npy"))
+    brow_thick = np.load(os.path.join(PREP_DIR, "brow_thickness.npy"))
+    brow_strand = np.load(os.path.join(PREP_DIR, "brow_strand.npy"))
 
     create_head_mesh(head_verts)
     create_eyeballs()
     create_ears()
     create_sculpted_hair(head_verts, thickness, strand_disp)
+    create_sculpted_brows(head_verts, brow_thick, brow_strand)
     create_cigar()
 
     bpy.ops.export_scene.gltf(
