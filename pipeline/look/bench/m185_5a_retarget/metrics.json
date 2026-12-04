@@ -1,0 +1,18 @@
+{
+  "commit": "facd0a14",
+  "clean_tree": true,
+  "p1_unstretched_size": [
+    600,
+    584,
+    8
+  ],
+  "side_front_mean_abs_px": 6.72,
+  "side_back_mean_abs_px": 37.61,
+  "sheets": [
+    "01_front_pair.png",
+    "02_side_profile.png",
+    "03_turns_30_50.png",
+    "04_jaw_open_corners.png",
+    "05_four_presets_vs_f1.png"
+  ]
+}
