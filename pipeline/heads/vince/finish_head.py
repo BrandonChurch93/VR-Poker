@@ -325,6 +325,9 @@ for dr in rays:
     hit = ok[None] & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt > 0) & (tt < NS["rayReachM"])
     blocked += hit.any(1)
 pocket = np.zeros(len(V), dtype=bool); pocket[ni[blocked / len(rays) >= NS["blockedShare"]]] = True
+if pocket.any():                                              # and the rim round each pocket, so no slit is left where it closed
+    near = np.linalg.norm(V[ni][:, None, :] - V[pocket][None], axis=2).min(1) < NS["rimM"]
+    pocket[ni[near]] = True
 nbrs = {int(i): set() for i in np.where(pocket)[0]}
 for t in ntr:
     for a_ in t:
@@ -334,7 +337,24 @@ before_n = V[pocket].copy()
 for _ in range(NS["rounds"]):
     for i, nn in nbrs.items():
         V[i] = V[list(nn)].mean(0)
-REC["nostrils"] = {"pointsInPockets": int(pocket.sum()), "ofNosePoints": int(len(ni)), "farthestMoveM": float(np.linalg.norm(V[pocket] - before_n, axis=1).max()) if pocket.any() else 0.0}
+# the sheet is then filled out towards the open side, most in its middle (counted in steps from the held rim), so the
+# under-side of the nose is one round form and not a flat sheet between the tip and the wing
+steps = {i: 0 for i in nbrs}
+edge = [i for i, nn in nbrs.items() if any(not pocket[j] for j in nn)]
+for i in edge:
+    steps[i] = 1
+todo = list(edge)
+while todo:
+    nxt = []
+    for i in todo:
+        for j in nbrs[i]:
+            if pocket[j] and steps[j] == 0:
+                steps[j] = steps[i] + 1; nxt.append(j)
+    todo = nxt
+deepest = max(steps.values()) if steps else 1
+for i, st in steps.items():
+    V[i] += ax_ * NS["fillM"] * math.sin(0.5 * math.pi * st / deepest)
+REC["nostrils"] = {"stepsFromRimDeepest": int(deepest), "pointsInPockets": int(pocket.sum()), "ofNosePoints": int(len(ni)), "farthestMoveM": float(np.linalg.norm(V[pocket] - before_n, axis=1).max()) if pocket.any() else 0.0}
 lap(f"nostrils closed: {int(pocket.sum())} points")
 
 # ------------------------------------------------------------------ the clay sculpt, on the rest only (marks stay as the face moves)

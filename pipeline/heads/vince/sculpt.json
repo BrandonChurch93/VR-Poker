@@ -5,21 +5,21 @@
   "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "lidThickM": 0.0022, "corneaBulgeM": 0.0026, "corneaPastIrisDeg": 5, "irisHalfAngleDeg": 19.5, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm read off a COPY of F2's rest panel; mirrored when 'both', else as drawn (his left is +x). A groove also raises a low ridge on both its sides. dark: how far the clay's colour is darkened in the groove's bed (0..1).",
-    "dark": 0.22, "ridge": 0.2,
+    "dark": 0.12, "ridge": 0.2,
     "lines": [
-      {"name": "nasolabial", "both": false, "w": 4.4, "depth": 6.0, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
-      {"name": "nasolabialRight", "both": false, "w": 4.4, "depth": 6.0, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
+      {"name": "nasolabial", "both": false, "w": 6.5, "depth": 4.6, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
+      {"name": "nasolabialRight", "both": false, "w": 6.5, "depth": 4.6, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
       {"name": "cheekFold", "both": true, "w": 4.5, "depth": 1.2, "pts": [[70, -58], [77, -72], [79, -88], [75, -108]]},
       {"name": "lidCrease", "both": true, "w": 3.2, "depth": 7.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
-      {"name": "bag", "both": true, "w": 3.0, "depth": 6.5, "pts": [[19, -9], [25, -18], [36, -25], [50, -28.5], [66, -27], [80, -21], [91, -12]]},
+      {"name": "bag", "both": true, "w": 4.0, "depth": 4.2, "pts": [[19, -9], [25, -18], [36, -25], [50, -28.5], [66, -27], [80, -21], [91, -12]]},
       {"name": "crow", "both": true, "w": 2.2, "depth": 2.2, "pts": [[88, -4], [97, -8], [105, -14]]},
-      {"name": "forehead1", "both": false, "w": 4.0, "depth": 3.8, "pts": [[-66, 78], [-45, 76], [-22, 72], [0, 69], [22, 72], [45, 76], [66, 78]]},
-      {"name": "forehead2", "both": false, "w": 3.8, "depth": 3.0, "pts": [[-50, 93], [-25, 90], [0, 86], [25, 90], [50, 93]]},
-      {"name": "frown", "both": true, "w": 2.6, "depth": 3.8, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
+      {"name": "forehead1", "both": false, "w": 4.0, "depth": 2.4, "pts": [[-66, 78], [-45, 76], [-22, 72], [0, 69], [22, 72], [45, 76], [66, 78]]},
+      {"name": "forehead2", "both": false, "w": 3.8, "depth": 1.8, "pts": [[-50, 93], [-25, 90], [0, 86], [25, 90], [50, 93]]},
+      {"name": "frown", "both": true, "w": 2.6, "depth": 2.6, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
       {"name": "noseRoot", "both": false, "w": 3.0, "depth": 1.6, "pts": [[-9, 21], [0, 19], [9, 21]]},
       {"name": "alar", "both": true, "w": 2.2, "depth": 2.4, "pts": [[20, -41], [29, -39], [36, -46], [37.5, -59], [33, -69]]}, {"name": "browFold", "both": true, "w": 5.0, "depth": -4.0, "pts": [[25, 24], [36, 32], [52, 35], [70, 33], [86, 26], [97, 16], [104, 4]]}, {"name": "lowerLidRoll", "both": true, "w": 2.6, "depth": -2.4, "pts": [[25, -9.5], [36, -13], [50, -14.5], [64, -13.5], [78, -10]]},
-      {"name": "underLip", "both": false, "w": 6.0, "depth": 3.4, "pts": [[-28, -131], [0, -135], [28, -131]]},
-      {"name": "mouthDown", "both": true, "w": 3.2, "depth": 2.6, "pts": [[49, -108], [54, -118], [56, -132], [54, -146]]}
+      {"name": "underLip", "both": false, "w": 6.0, "depth": 2.0, "pts": [[-28, -131], [0, -135], [28, -131]]},
+      {"name": "mouthDown", "both": true, "w": 4.5, "depth": 1.8, "pts": [[49, -108], [54, -118], [56, -132], [54, -146]]}
     ]
   },
   "swells": {
@@ -33,7 +33,7 @@
       {"name": "hood", "c": [78, 22], "r": 13, "h": 4.0},
       {"name": "browBone", "c": [50, 42], "r": 24, "h": 5.0},
       {"name": "temple", "c": [98, 40], "r": 20, "h": -2.0},
-      {"name": "noseWingBall", "c": [26, -55], "r": 11, "h": 4.5}, {"name": "noseBulb", "c": [0, -66], "r": 22, "h": 8.0},
+      {"name": "noseWingBall", "c": [27, -54], "r": 12, "h": 8.0}, {"name": "noseTipSide", "c": [9, -70], "r": 9, "h": 3.0}, {"name": "noseBulb", "c": [0, -66], "r": 22, "h": 8.0}, {"name": "noseSide", "c": [13, -30], "r": 16, "h": 3.0},
       {"name": "muzzle", "c": [30, -98], "r": 18, "h": 1.6},
       {"name": "chinBall", "c": [0, -174], "r": 20, "h": 1.8}
     ]
@@ -46,8 +46,8 @@
   "pushes": {
     "note": "each: centre [x, z] mm, radius mm, the move at the centre [x, y, z] mm (x outward from the middle on both sides)",
     "spots": [
-      {"name": "noseWing", "c": [28, -56], "r": 13, "move": [5.0, 0, 3.0]},
-      {"name": "noseTipDown", "c": [0, -72], "r": 16, "move": [0, -3.0, -5.0]},
+      {"name": "noseWing", "c": [27, -64], "r": 15, "move": [4.0, 0, 9.0]},
+      {"name": "noseTipDown", "c": [0, -72], "r": 16, "move": [0, -3.0, -7.0]},
       {"name": "jawWide", "c": [66, -128], "r": 34, "move": [6.0, 0, 0]},
       {"name": "chinWide", "c": [30, -172], "r": 24, "move": [5.0, 0, -1.5]}
     ]
@@ -71,7 +71,7 @@
     "hairlineFrontNote": "the same edge as F2's rest panel shows it, as [distance from the middle, z] mm: the dip in the middle, the square corners, down the temples. The front of the head (y under frontUntilYM[0]) follows this, the back (y over frontUntilYM[1]) follows the profile's, between them a blend.",
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
-    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [30, 63], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0028, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
+    "axisYZM": [0.135, -0.05], "sideFromZM": 0.03, "strandPitchM": 0.0085, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [37, 68], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0032, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
     "frontWiden": 1.06, "frontWidenNote": "MEASURED Dec 4: with the outline at F2's own width the hair in the proof (camera 2.57 m off, the hair 100 mm behind the eyes) stood 8 px inside F2's at the brows; the outline is widened by this so the picture matches", "thickMostM": 0.046, "thickSideM": 0.024, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
   },
   "maps": {
@@ -85,16 +85,16 @@
     ],
     "strokes": {"count": 110, "seed": 5, "lengthMm": [5, 13], "wideMm": 0.6, "deepMm": 0.12},
     "lips": {"note": "the lips' outline from his right corner to the middle [x, z] mm on a face whose lips meet at lineZMm (moved to where the built lips meet); mirrored", "lineZMm": -109.2,
-             "upper": [[-47, -110.5], [-30, -106], [-9, -103.5], [0, -104.5]], "lower": [[-47, -110.5], [-32, -116.5], [-14, -120], [0, -120.5]], "softMm": 2.5, "edgeHighMm": 0.4, "tint": [0.92, 0.78, 0.77]},
-    "colour": {"bed": [0.16, 0.26, 0.28], "spots": [
+             "upper": [[-47, -110.5], [-30, -106], [-9, -103.5], [0, -104.5]], "lower": [[-47, -110.5], [-32, -116.5], [-14, -120], [0, -120.5]], "softMm": 2.5, "edgeHighMm": 0.4, "tint": [0.97, 0.88, 0.87]},
+    "colour": {"bed": [0.08, 0.14, 0.15], "spots": [
       {"name": "cheek", "c": [62, -62], "r": 30, "tint": [1.0, 0.93, 0.91]},
       {"name": "nose", "c": [0, -64], "r": 20, "tint": [1.0, 0.92, 0.90]},
-      {"name": "socket", "c": [55, -4], "r": 36, "tint": [0.96, 0.89, 0.87]}]},
-    "hair": {"size": 256, "seed": 3, "tileStrands": 4, "linesATile": 11, "tileWideMm": 25.6, "wideMm": 0.55, "deepMm": 0.45, "strength": 1.0, "strength_note": "tileWideMm = tileStrands x the hair's strandPitchM"}
+      {"name": "socket", "c": [55, -4], "r": 36, "tint": [0.985, 0.95, 0.94]}]},
+    "hair": {"size": 256, "seed": 3, "tileStrands": 4, "linesATile": 11, "tileWideMm": 34.0, "wideMm": 0.55, "deepMm": 0.45, "strength": 1.0, "strength_note": "tileWideMm = tileStrands x the hair's strandPitchM"}
   },
   "nostrils": {
-    "note": "F2 and P2 show a clay nose with no holes; the template's nostrils are closed over (finish_head.py). box: the nose, metres in the builder's frame; towards: the way the pockets open [x, y, z] (front and below); a point is in a pocket when blockedShare of the lines from it meet skin within rayReachM.",
-    "box": {"xHalfM": 0.032, "zM": [-0.09, -0.048], "frontOfYM": -0.03}, "towards": [0, -0.6, -0.8], "rayReachM": 0.025, "blockedShare": 0.55, "rounds": 60
+    "note": "F2 and P2 show a clay nose with no holes; the template's nostrils are closed over (finish_head.py). box: the nose, metres in the builder's frame; towards: the way the pockets open [x, y, z] (front and below); a point is in a pocket when blockedShare of the lines from it meet skin within rayReachM; points within rimM of a pocket point are smoothed with it; the closed sheet is then filled out by fillM in its middle.",
+    "box": {"xHalfM": 0.032, "zM": [-0.09, -0.048], "frontOfYM": -0.03}, "towards": [0, -0.6, -0.8], "rayReachM": 0.025, "blockedShare": 0.55, "rimM": 0.003, "fillM": 0.0, "rounds": 300
   },
   "jaw": {
     "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
