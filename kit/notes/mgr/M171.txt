@@ -1,0 +1,32 @@
+MANAGER: M171 (call 264), Dec 4, 2026, 3:00 AM MT. The fan after M167 (code ab305fbd, proof 0eb27382, branch at a8870ed7): taken as a step. It joins main now by the kit's join steps and gets one more pass on its form. It comes before Sal's body only because its reading was done first; the body's ruling is next.
+
+Why it joins. The place is V1's (your 9 is mine too). The parts are V1's kind. No pink on it (0 px by my helper's count, none by my eye). The lamp's whole swing is held to its limit (room.ts lines 384 to 394, read). The sound sits at the drawn hub (room.fan.test.ts lines 156 to 208, read). Main's fan stands at my wrong x885 with its reach cut and a lump for a housing (M163 point 6). Read by me with merge-tree: main 7f0e0473 with a8870ed7 is clean (tree deb3cff9); the merged tree's tests and build are yours.
+
+The fan as a thing: about 5.5 to 6 by my eye, against your 8.5. It reads as a ceiling fan of V1's family, but as another fan. Measured by me on the approved V1 and your sharp still (2720x1530), every number "about"; brightness is on 0 to 255.
+
+1. Rows down x 842 to 848. V1: drum 50 to 82, band 86 to 119, switch housing 122 to 145. Built: drum 33 to 61, dark ring 62 to 96, switch housing 97 to 143. The drum sits 17 to 21 px high and the ring 24, not "~10 px". No rows are asked of the drum; see point 8.
+
+The form pass. Results on the seat's frame; how is yours.
+2. Switch housing. V1's is small, 24 px from top to bottom, rounded under, and darker than the drum (brightness 76 to 119 where the drum is 135 to 173). Built: a plain can 46 px tall with a flat cap, as bright as the drum (160 to 178). Make V1's.
+3. The band. V1's reads as a dark vented band (brightness 46 to 60). Built: a black ring that reads as a hole under the drum (69 down to 25). Make it read as a band.
+4. Irons. V1 has curved copper arms that come from under the band to each blade's root and catch the light. Built: flat kinked plates lying on the blade roots, where the mail says curved.
+5. Blades. V1's are red-brown from below ([95, 60, 53] and [92, 58, 50] on the right pair) and taper to a round tip. Light sits only on edges that face the lamp: soft on the two upper blades ([131, 84, 78], [140, 92, 78]), bright on the lower right ([204, 120, 92]), none on the lower left. Built: planks of one width with blunt ends, near black from below ([44, 23, 14], [50, 27, 17], [66, 40, 27]), and one bright stripe of the same width on every long edge ([188, 120, 79], [163, 106, 70], [210, 147, 105], [184, 126, 88]), which reads as a drawn outline. Make V1's: an edge lit by the light, not drawn.
+6. Tassel. V1 median [113, 61, 50]; built [191, 90, 72]. Dark red, as V1's.
+7. Film. In the film still the blades smear in steps. At 45 turns a minute they blur smoothly or stand sharp; no steps.
+8. What cannot be had, so nobody chases it. By my arithmetic (not a measure of the build) the seat sees the hub 20 degrees up; V1 draws its rotor as if seen about 11 degrees from below. A level fan at this place cannot look as flat as V1's. Do not tilt the fan, and do not move it or the eye. Points 2 to 6 hold at any angle.
+9. In the proof: the rotor turned so that two blades point left and two right as in V1, the sharp frame beside the film still; boxes that lie on what they are named for, with medians.
+
+Tests and records, in the same pass.
+10. tests/room.views.test.ts line 55. Main: the hub above door.height, "nobody's head reaches the fan". The branch: the hub above 1.8, and the mail did not name it. At C2 (hub y 1.916, door 2.04) main's line cannot hold, so my own M167 point 1 forced the change; the silence is the slip. Make the line say what it guards: the lowest point of the blades' sweep, the wobbling blade counted, stands above the tallest man standing (seat.vinceStandingM, 1.8), with the margin printed. The chain and tassel hang lower by design (the tassel's bottom about 1.73 m); say so in the test. Every changed line of an old test is named in the mail.
+11. tests/room.fan.test.ts: print the least gap between the shade and the blades' sweep in the passing run, and mail the number. Its comment says 120 directions and 6 rings; the code does 180 and 5.
+12. layout.ts line 334, DISAGREEMENTS.md line 350 and kit/FAULTS.md room-005 give V1's readings from my M167 as the build's ("lands at x 831 (V1: x 831)", drum rows 50 to 88, switch 112 to 150). The built rod's brightest column is 828, V1's 832; the built rows are in point 1. Write the build's own numbers. room-005 is not fixed: it stays open until the form pass is ruled.
+13. shapes.ts lines 491 to 498 read ?fanAngle, ?lampSwing and ?lampSwingZ in the drawing code. List them where the bench's asks are listed, and name such additions in the mail.
+14. "0 changed px vs 399f0d23" in the beads' and the men's boxes has no base still in the proof. Put one clean base still in, or drop the claim.
+
+For the light pass (call 261), not now: the fan's own typed light in fan.ts lines 392 to 414 (a lamp at (0, 1.62, 0) that does not come from layout, a second typed point, typed colours), and the fan with the lamp out, a black cut-out ([2, 0, 0]) on a dim wall ([28, 13, 7]).
+
+A slip of mine in M167: my "left blade" box (600, 50)-(700, 62) lies on wall in both pictures. Drop it.
+
+One pass, one mail (M164), opened by your grades. It does not hold up the join.
+
+This is my call because the fan is a step toward his approved V1 (M84) and how the room is built is how the build is done. Nothing is bought. To undo: say so and the fan stays as on main at Join 40.
