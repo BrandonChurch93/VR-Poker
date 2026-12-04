@@ -469,6 +469,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       else {
         if (own.heldBy !== null) moveOwnThing(body, head, "head");
         own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
+        own.node.quaternion.copy(own.restTurn);
+        own.node.scale.copy(own.restSize);
         pose(now.name, cigar[now.name]!.out);
         root.updateMatrixWorld(true);
         moveOwnThing(body, head, want);
@@ -604,6 +606,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // 3 and 4.
     applyFace(head, face);
     if (own && own.heldBy === null) {
+      if (!own.rideM) own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
       own.node.quaternion.copy(own.restTurn);
       own.node.scale.copy(own.restSize);
     }

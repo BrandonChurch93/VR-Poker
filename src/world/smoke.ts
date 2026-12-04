@@ -32,7 +32,8 @@ uniform vec3 uFlagColour;
 vec3 smokeLight(vec3 at) {
   vec3 toBulb = at - uBulb;
   float d2 = dot(toBulb, toBulb);
-  float cone = smoothstep(uSoft.z - uSoft.w, uSoft.z + uSoft.w, dot(normalize(toBulb), uDown));
+  vec3 dirBulb = d2 > 1e-8 ? toBulb * inversesqrt(d2) : uDown;
+  float cone = smoothstep(uSoft.z - uSoft.w, uSoft.z + uSoft.w, dot(dirBulb, uDown));
   vec3 toNeon = at - uNeonAt;
   return uLamp * (mix(0.08, 1.0, cone) / (d2 + uSoft.x * uSoft.x)) + uNeon / (dot(toNeon, toNeon) + uSoft.y * uSoft.y) + uFill;
 }
@@ -99,7 +100,8 @@ void main() {
   vec2 drift = aDrift * driftGrow;
   vec2 bend = uThread.w * bendGrow * vec2(sin(along + n * 1.7) + 0.5 * sin(along * 2.3 + n * 4.1), cos(along * 0.8 + n * 2.9) + 0.5 * sin(along * 1.9 + n));
   vec3 middle = aStart.xyz + vec3(drift.x + bend.x, y, drift.y + bend.y);
-  vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - middle));
+  vec3 rawSide = cross(vec3(0.0, 1.0, 0.0), cameraPosition - middle);
+  vec3 side = dot(rawSide, rawSide) > 1e-8 ? normalize(rawSide) : vec3(1.0, 0.0, 0.0);
   vec3 room = middle + side * (uv.x - 0.5) * mix(uThread.y, uThread.z, widthGrow);
   vRoom = room;
   vAcross = uv;
@@ -212,10 +214,12 @@ export const buildSmoke = (
   threadsGeometry.setAttribute("position", ribbon.getAttribute("position"));
   threadsGeometry.setAttribute("uv", ribbon.getAttribute("uv"));
   ribbon.dispose();
+  const isFiniteTip = (p: readonly [number, number, number] | null | undefined): p is readonly [number, number, number] =>
+    !!p && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
   const starts = new Float32Array(s.thread.starts.length * 4);
   const drifts = new Float32Array(s.thread.starts.length * 2);
   s.thread.starts.forEach((at, i) => {
-    const p = i === 0 && cigarTip ? cigarTip : at;
+    const p = i === 0 && isFiniteTip(cigarTip) ? cigarTip : at;
     starts.set([p[0], p[1], p[2], i * 1.37], i * 4);
     const d = s.thread.driftM[i];
     drifts.set([d?.[0] ?? 0, d?.[1] ?? 0], i * 2);
@@ -255,9 +259,12 @@ export const buildSmoke = (
     sheetUniforms.uTime.value.set((seconds * s.sheet.driftMPerS) / s.sheet.cellM, seconds * s.sheet.turnPerS * Math.PI * 2, 0, 0);
     threadUniforms.uWave.value.y = seconds * s.thread.riseMPerS;
     if (liveCigarTip !== undefined && s.thread.starts.length > 0) {
-      const at = liveCigarTip ?? s.thread.starts[0]!;
-      if (starts[0] !== at[0] || starts[1] !== at[1] || starts[2] !== at[2]) {
-        startAttr.setXYZ(0, at[0], at[1], at[2]);
+      const at = isFiniteTip(liveCigarTip) ? liveCigarTip : s.thread.starts[0]!;
+      const fx = Math.fround(at[0]);
+      const fy = Math.fround(at[1]);
+      const fz = Math.fround(at[2]);
+      if (starts[0] !== fx || starts[1] !== fy || starts[2] !== fz) {
+        startAttr.setXYZ(0, fx, fy, fz);
         startAttr.needsUpdate = true;
       }
     }
