@@ -185,7 +185,7 @@
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 8503840,
+  "bytes": 8393460,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -194,7 +194,7 @@
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
-   "hair": 9066,
+   "hair": 8772,
    "fringe": 600,
    "eyeball_L": 338,
    "eyeball_R": 338
@@ -1278,7 +1278,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2727568,
+  "bytes": 2700988,
   "blenderPoints": {
    "head": 4855,
    "teeth_upper": 293,

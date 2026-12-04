@@ -870,7 +870,7 @@
   "squareTop": 2.5,
   "squareMullet": 3.2,
   "lockMm": 13,
-  "lockDeepMm": 1.0,
+  "lockDeepMm": 0.6,
   "dropInsideMm": 4,
   "fringe": {
    "note": "each lock from its root under the roll near the middle to its tip on the forehead [x, height], read off F3; bend bows it sideways; layer says which lies on top; pointed sets how late the lock narrows to its point; tileAcrossMm lays the strand picture across a lock",
@@ -1081,7 +1081,7 @@
   "lumpMm": 1.2,
   "topCalmMm": 22,
   "lumpFrontMm": 50,
-  "relaxRounds": 6,
+  "relaxRounds": 30,
   "hairlineNote": "P3's hairline as [depth from the cornea, height]: across the forehead under the roll, down the temple, the sideburn's front, its foot, up the front of the ear (the ear's own hole takes over there), then the front of the mullet behind the ear. The face side of this line is cut out of the lump.",
   "hairline": [
    [
@@ -1130,7 +1130,7 @@
    ]
   ],
   "flow": {
-   "note": "a strand is where the hair meets a flat sheet hinged on a line. `through` is a line from the root of the fringe back and down through the head: round it the strands of the sides, top and back sweep back and hang. `front` is a line in the air in front of the mouth: round it the strands of the roll rise from its lower edge and fan a little. mix: in front of frontAtY (depth, mm) only `front` counts, behind throughAtY only `through`. tilesRound is how many times the strand picture repeats round each line, locksPerTile how many grooves are cut in the clay per repeat, tileAlongMm the picture's length along a strand",
+   "note": "a strand is where the hair meets a flat sheet hinged on a line. `through` is a line from the root of the fringe back and down through the head: round it the strands of the sides, top and back sweep back and hang. `front` is a line in the air in front of the mouth: round it the strands of the roll rise from its lower edge and fan a little. mix: in front of frontAtY (depth, mm) only `front` counts, behind throughAtY only `through`. tilesRound is how many times the strand picture repeats round each line, locksPerTile how many grooves are cut in the clay per repeat, tileAlongMm the picture's length along a strand; frontWithinX: the `front` line counts only on the middle of the roll, fading out between these two distances from the middle",
    "through": {
     "from": [
      0,
@@ -1159,13 +1159,17 @@
    },
    "mix": {
     "frontAtY": -72,
-    "throughAtY": -15
+    "throughAtY": -15,
+    "frontWithinX": [
+     50,
+     85
+    ]
    },
    "locksPerTile": 2,
    "tileAlongMm": 70
   },
   "strandPicture": {
-   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head; wander is [waves along one repeat, waves across, sideways swing as a share of the repeat]",
+   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head; wander is [waves along one repeat, waves across, sideways swing as a share of the repeat]; uneven is [waves across one repeat, how far the strands are pushed sideways as a share of the repeat]: it makes locks of different widths; ownSwing lets each layer swing a little by itself",
    "px": {
     "film": 512,
     "rough": 256
@@ -1194,20 +1198,35 @@
     [
      1,
      1,
-     0.016
+     0.005
     ],
     [
      2,
      -1,
-     0.008
+     0.002
+    ]
+   ],
+   "ownSwing": 0.04,
+   "uneven": [
+    [
+     1,
+     0.035
+    ],
+    [
+     2,
+     0.03
     ],
     [
      3,
-     2,
-     0.004
+     0.02
+    ],
+    [
+     5,
+     0.012
     ]
    ]
-  }
+  },
+  "relaxAfterLayingRounds": 10
  },
  "eye": {
   "pupilDeg": 11,
@@ -1276,7 +1295,7 @@
     5
    ],
    "eyeSegments": 24,
-   "hairSkinMm": 4.2,
+   "hairSkinMm": 6.2,
    "hairPointsMost": 9000
   },
   "rough": {

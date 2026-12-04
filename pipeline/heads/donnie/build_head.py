@@ -781,6 +781,7 @@ class HairFlow:
         u1, _ = self._round(V, 1)
         m = self.f["mix"]
         w = smooth01((V[:, 1] - m["frontAtY"]) / (m["throughAtY"] - m["frontAtY"]))
+        w = np.maximum(w, smooth01((np.abs(V[:, 0]) - m["frontWithinX"][0]) / (m["frontWithinX"][1] - m["frontWithinX"][0])))
         return (1 - w) * u1 + w * u0, t
 
     def uv(self, V, faces):
@@ -799,10 +800,13 @@ def strand_picture(path, px=512):
     # every strand wanders a little sideways along its length, the fine ones with the lock they lie in; the wander
     # is a few hundredths of the repeat so a strand never turns more than a few degrees off the flow
     wander = sum(a_ * np.sin(2 * math.pi * (j * Vv + m * U + rng.uniform())) for j, m, a_ in sp["wander"])
+    # the strands are not all one width: the count across is squeezed here and spread there, the same for every
+    # layer, so fine hairs stay inside their lock
+    Uw = U + sum(b_ * np.sin(2 * math.pi * (n_ * U + rng.uniform())) for n_, b_ in sp["uneven"])
     for k, deep, sharp in sp["layers"]:
-        own = 0.15 * sum(np.sin(2 * math.pi * (j * Vv + rng.integers(1, 4) * U + rng.uniform())) / j for j in (1, 2))
+        own = sp["ownSwing"] * sum(np.sin(2 * math.pi * (j * Vv + rng.integers(1, 4) * U + rng.uniform())) / j for j in (1, 2))
         vary = 1 + 0.3 * np.sin(2 * math.pi * (U * rng.integers(1, 4) + Vv * rng.integers(1, 3) + rng.uniform()))
-        h += deep * vary * np.abs(np.cos(math.pi * k * (U + wander) + own)) ** sharp
+        h += deep * vary * np.abs(np.cos(math.pi * k * (Uw + wander) + own)) ** sharp
     mm_px = sp["tileAcrossMm"] / px, sp["tileAlongMm"] / px
     du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm_px[0])
     dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm_px[1])
@@ -896,6 +900,14 @@ def build_hair(nth, nz, skin, voxel, most):
         pv = np.array(pv)
         ob = solid(name, pv, outward(pv, pf, None))
         return ob
+    from mathutils.bvhtree import BVHTree
+    smooth_lump = BVHTree.FromPolygons([tuple(map(float, v)) for v in V], [tuple(f) for f in faces])
+
+    def on_lump(P_):
+        """each point brought to the nearest place on the lump as first drawn (before carving and re-skinning):
+        which strand a point belongs to is read there, so the small ripples of the re-skinned surface do not
+        put kinks in the strands"""
+        return np.array([smooth_lump.find_nearest(tuple(map(float, q_)))[0][:] for q_ in P_])
     lump = solid("hair_lump", V, faces)
     line = [tuple(p_) for p_ in hp["hairline"]]
     cutters = [prism("cut_face", [(-150.0, line[0][1])] + line + [(-150.0, line[-1][1])], -300.0, 300.0)]
@@ -952,7 +964,7 @@ def build_hair(nth, nz, skin, voxel, most):
         hitp[i] = hit; hitn[i] = n; gap[i] = float((p_ - hit) @ n)
     over = (gap > allow) & (allow < hp["edge"]["mostMm"])
     V[over] = hitp[over] + hitn[over] * allow[over, None]
-    V = relax(V, 3)
+    V = relax(V, hp["relaxAfterLayingRounds"])
     for i, p_ in enumerate(V):
         hit, n, fi, dist = skin.nearest(p_)
         gap[i] = float((p_ - hit) @ n)
@@ -964,7 +976,7 @@ def build_hair(nth, nz, skin, voxel, most):
     lam, amp = hp["lockMm"], hp["lockDeepMm"]
     dep, zz = V[:, 1] - off, V[:, 2]
     flow = HairFlow()
-    strand, along = flow.at(V)
+    strand, along = flow.at(on_lump(V))
     wob = 0.35 * np.sin(along / 37.0) + 0.25 * np.sin(along / 17.0 + 1.1)
     g = np.cos(2 * math.pi * strand * flow.locks_per_tile + wob)
     big = hp["lumpMm"] * np.sin(V[:, 0] / 37.0 + 1.3) * np.sin(zz / 29.0) * np.cos(dep / 41.0)
@@ -975,12 +987,13 @@ def build_hair(nth, nz, skin, voxel, most):
     used = np.unique(np.array([i for fc in keepf for i in fc]))
     remap = -np.ones(len(V), int); remap[used] = np.arange(len(used))
     V, faces = V[used], [tuple(int(remap[i]) for i in fc) for fc in keepf]
+    print("HAIR_POINTS", len(V), "most", most)
     if len(V) > most:
         ob = solid("hair_thin", V, faces)
         decimate(ob, most / len(V))
         V = np.array([v.co[:] for v in ob.data.vertices]); faces = [tuple(p_.vertices) for p_ in ob.data.polygons]
         dm = ob.data; bpy.data.objects.remove(ob); bpy.data.meshes.remove(dm)
-    return V, faces, flow.uv(V, faces)
+    return V, faces, flow.uv(on_lump(V), faces)
 
 
 def build_fringe(skin, nu, nv):
@@ -1157,7 +1170,7 @@ def build(tier, out_dir, core, record):
     P, part, polys = core["P"], core["part"], core["polys"]
     C = skin_colours(core)
     skin = Skin(core)
-    strands = strand_picture(os.path.join(out_dir, "donnie-hair-strands.png"), D["hair"]["strandPicture"]["px"][tier])
+    strands = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
     mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
