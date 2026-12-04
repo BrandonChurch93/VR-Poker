@@ -372,8 +372,8 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
 
     brow_mask = brow_thickness > 0.00005
     outer = head_verts.copy()
-    # Sink perimeter -0.65 mm into brow skin so carved clay brow sits crisp & smooth hugging the skull!
-    disp = (brow_thickness - 0.00065) + brow_strand
+    # Sink perimeter -0.85 mm into brow skin so pressed-clay beveled brow sits crisp & seated on the brow ridge!
+    disp = (brow_thickness - 0.00085) + brow_strand
     outer[:, :, 0] += nx * disp
     outer[:, :, 1] += ny * disp
     outer[:, :, 2] += nz * disp
@@ -408,7 +408,7 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
                 except ValueError:
                     pass
 
-    bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.35, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+    bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.18, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("brows_mesh")
     bm.to_mesh(mesh)
