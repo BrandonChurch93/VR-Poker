@@ -249,7 +249,7 @@ frames: `out/work/world/named.py` made the sheet; its numbers are in the hand-ov
 - The lamp's bounce off the table onto what moves is a STAND-IN (a sky light whose strength follows the lamp), not a bake.
 - Smoke: NOT DONE: disturbance by hands and thrown things; thickening over the night. The threads start at stand-in places.
 - The men, the table, the hands and the loose things are still unlit stand-ins of other folders: they do not wear these materials yet.
-- The headset path applies no gain, lift or saturation; `gradeNumbers()` is the one place to ask (kit/REQUESTS.md row 5).
+- The headset path applies the grade's gain, lift and saturation via `useHeadsetGrade` (`src/core/headsetgrade.ts`, called at `src/capture/api.ts:637`, reading `gradeNumbers()`), proven on the page and in the headset emulator only; a real headset check stays open for the Look lock (kit/REQUESTS.md row 5).
 - Sal's head file once had its eyeballs inside out, and the bench drew an inside-out eyeball's back (`insideOut()` in `bench.ts`). The head's builder turned them out at 54bcf06, which is in `main`, and `tests/look.winding.test.ts` holds it. The head the lead gave on Dec 2 (10:00 AM MT) has 696 of 696 triangles and every normal of each eyeball facing out, in both files (MEASURED). So `insideOut()` is gone from `bench.ts` (10:56 AM MT, Dec 2): three close stills before and after, 0 pixels differ. An older head file with inside-out eyeballs now shows dark eyes at the bench; build the head from `main`.
 - The bulb: raised in round 6 (`bulbAboveRim` 0.08 m).
 - The bake, round 6: the pass line and the four crops are in `pipeline/blender/room/README.md`. The side walls are lighter than their pictures (numbers there).

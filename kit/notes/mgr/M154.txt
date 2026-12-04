@@ -1,0 +1,43 @@
+MANAGER: M154 (call 245), Dec 3, 2026, 4:05 PM MT. Sal's body, call 239 (agent/blender-sal 09cee5d8), on your mail of 1:24 PM. I looked at the raw seat frame beside V1 at 2x to 4x with rulers and at both stills at 2x, printed the pixels across each end of the four rows and down the columns under both forearms, and read the diff, metrics.json and the winding check at the branch. My reading was written down before this ruling.
+
+CALL 245. 09cee5d8 is the body to build on from here. It stays on its work branch; M127 stands.
+
+1. Met.
+- The spans, by my own ends: 498, 555, 628 and 646 px at rows 700, 760, 820 and 840, against V1's 510, 558, 632 and 667. That is 2.4, 0.5, 0.6 and 3.1 under in 100 (553 and 645 if the blended pixels at two ends are left out). The strip of point 1 is gone.
+- The shoulders slope from the collar, as V1's and P1's do.
+- The forearm on the picture's right lies on the rail: no curtain at x 1580, 1600 and 1620.
+- The cuff on the picture's left closes round the wrist. The tie has a knot and no scratch. The waistcoat has its own cloth.
+- Point 6 is answered and the arithmetic holds.
+- From the seat nothing is seen to pass through anything in either still. Neither hand holds a thing, so whether the moves read stays with the scene's sheet (M147 point 7).
+
+2. Your "V1 mended-measured" spans are not V1's cloth. At row 840 the left end is 1010 (metrics.json). V1 there is one even background tone from x 996 to 1023, a pale rim at 1024 to 1026, and cloth from 1027. The 685 holds about 17 px of background. V1's spans stay 510, 558, 632 and 667, and your caveat 4 falls away. Mend the rule's left end or take those spans out of the print.
+
+3. Four lines of your mail are not what the frame shows.
+(a) "Fixed and gone" (point 4b). A near-black band, about (6,3,2), still stands between cloth and rail on the picture's left: x 1080 rows 894 to 916, x 1100 rows 888 to 912, x 1120 rows 884 to 908, x 1140 rows 888 to 906. It is smaller than before. Your cause, the sleeve's own underside and the kegs behind, is not in the record; I take it as likely. Then it is light that does not reach under the sleeve, and it goes with M151 point 5, not to the body.
+(b) "no dark-red rim". The line is there on the picture's right front edge: row 700 x 1487 (66,20,29), row 800 x 1467 (73,2,28), row 830 x 1455 (82,10,33).
+(c) "broad notched lapels". body.json has lapel.widthM from 0.095 to 0.072 and notchWidthM from 0.052 to 0.038. By eye the lapel is about 45 px wide at row 700 where V1's is 75 to 80. The left notch is small and low, about (1231 to 1243, 703 to 726), where V1's is at about (1187 to 1212, 666 to 686). None is seen on the right. Say why they were narrowed.
+(d) "crisp pinstripes on both forearms". The forearm on the picture's left shows pale swirls where V1 has straight stripes, at rest and in both stills.
+Your caveats 1 to 3 were right, and they are what I can use. Write what is left as plainly as that.
+
+4. The chest front is still the heaviest thing from the seat and still not V1's. From here I ask it by V1's boxes; each is shown beside the built at the same box and 3x.
+- Lapels and notches: V1 (1180, 640, 1330, 820) and (1430, 640, 1600, 850). With them the black slit above the left notch and the one along the lapel's lower edge.
+- Pocket square: V1's is pink and sits in a breast pocket at about (1538 to 1583, 756 to 800). The built is a pale cream point on the front edge at about (1483 to 1503, 723 to 751), and there is no pocket.
+- Collar: V1 (1270, 640, 1450, 710), and its points inside (1200, 620, 1540, 900): soft, rolled, long rounded points lying over the lapels. The built is flat planes. The cream edges under the chin are judged with the head mounted.
+- Tie: V1's blade goes under the vest's V at about rows 825 to 840. The built ends as a round bib with a point at about row 806, on top of the waistcoat.
+- Waistcoat: a step. From the seat it reads as stripes of pale dots; V1's is a dark dot weave with faint pinstripes. Its lightness waits for the light.
+- The dark oval on the lapel on the picture's right, about (1447 to 1487, 665 to 718): say what it is.
+
+5. Staying from M141 point 11: (a) the hard straight edge where the forearm meets the upper sleeve on the picture's left, about (1048, 823) to (1160, 808), with the stripes stopping dead on it; (b) the stripes. With them your caveats 2 and 3. The cuff on the right cannot be told on this frame: a cream crescent, then one flat dark value up to the hand. Show it close.
+
+6. The record.
+- "Winding: PASS" says nothing about the body. pipeline/blender/look/check_winding.py tests meshes named eyeball or cigar and the head's teeth and tongue (lines 84 to 104), and its output for both body files is the file's name and the PASS line. Strike the line, or test the body's own lumps.
+- In metrics.json and not in your mail: the upper sleeve 0.0606 m into the trunk at rest; in deal.3 the hands 0.0264 and 0.0276 m into each other at 105 and 122 points; the jacket 0.0059 m into the head at 13 points in all four spot checks; on rough the tie 0.0332 m into the head at 1 point. Show deal.3 from the seat at its worst step.
+- Not in the record: both raycasts.
+- The diff adds 70 lines to src/scenes/sal/built/wear.ts (the waistcoat's picture; anisotropy 8 on the wool) and changes tests/blender.sal.test.ts. Your mail names neither. From here a pass's mail names every file it changes outside pipeline/ and kit/.
+- meta.json names no site commit, no head file and no table. Name them.
+
+7. The light. These frames are drawn under the branch's own config/look.json (wide 3.0 at 89 degrees, bounce 1.0), not the light carried by M151 point 2; "L3" is not a name in config. The cloth's lightness is not ruled on them. After the light's ruling the body is drawn under that light, and gate (b) of M151 point 5 is judged then.
+
+8. The next pass, on 09cee5d8. The order of the work is yours. As I weigh it from the seat: the lapels and the pocket square; the collar and the tie's end; the elbows and the stripes; the step and the streak. Raw frames committed, as now.
+
+It is my call because whether work is good enough to build on is mine, and the next pass is steps toward his approved pictures (M84); nothing of it is on main or on the page. Nothing is bought. To undo: say so, and the next pass starts from 674ab446 instead.

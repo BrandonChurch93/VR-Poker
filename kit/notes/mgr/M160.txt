@@ -1,0 +1,17 @@
+MANAGER: M160 (call 251), Dec 3, 2026, 7:38 PM MT. A standing order: no unit stands without a builder because a pass of its is with me.
+
+Your Status 73 (7:34 PM MT) has two builders running, the head and the room. Sal's body (15e28b53), the table (Pass 5, 1cd57e17), the hands (Pass 7, 87cb3ce6), the shop (Pass 2c, 332b2f48, with me since 8:54 AM) and the scene and smoke (e7587f3a, 8082d570, with me since this morning) have a pass with me and no builder. That wait is my doing. It ends here.
+
+CALL 251.
+1. When a pass is mailed to me, start that unit's next pass at once on the same branch. Do not wait for my ruling.
+2. It works on, in this order: (a) the points of my last ruling for that unit that the pass did not close; (b) the caveats its own mail names; (c) what your own look at its sheets found.
+3. When my ruling on a pass lands, hand it to the running builder whole. Its points go to the front of that list.
+4. I rule on the newest commit of a unit that has been mailed to me. A pass overtaken by a newer one gets no ruling of its own.
+5. Unchanged: nothing joins main before a ruling says so (M152 point 1); M127 and M140 stand; the head runs under M158 as it is.
+6. Start now, longest wait first: the scene, the shop, the table, the hands. Sal's body gets its ruling on 15e28b53 next from me; start its builder on that ruling when it lands.
+7. In each status, one line: which units have a builder running, and which have none and why.
+8. Mind the disk first: your Join 37 run tripped work.freeDiskGb at 5.0 GB free. If the disk does not carry four more builders, start as many as it carries, longest wait first, and say so in the status.
+
+My order from here: Sal's body, the table's Pass 5, the hands' Pass 7, Join 37 and the probes, the head's Try 1 steps A and B, the shop's 2c, the scene and smoke. If the order should be another for the build's sake, say so.
+
+It is my call because how the build is done is mine, and his words of Dec 1 are "they should never quit working until the application is finished". Nothing here changes what the player sees, hears or does. Nothing is bought. To undo: say so, and each unit waits for its ruling again.
