@@ -1,0 +1,3997 @@
+{
+  "what": "the shop's 125 events, each raised by its own gag in a night played through (no browser, nothing drawn)",
+  "tool": "pipeline/look/bench/shop_tools/gag_table.ts",
+  "commit": "57ee925ddbcd58b027e4b273bba1c104afda0318",
+  "changes": 0,
+  "seed": 1987,
+  "tickHz": 60,
+  "summary": {
+    "events": 125,
+    "raised": 125,
+    "withAMoment": 98,
+    "momentSaid": 98,
+    "everyLineVoiced": 1,
+    "someLinesVoiced": 0,
+    "captionsOnly": 97,
+    "noMoment": 27,
+    "distinctLinesSaid": 121,
+    "distinctLinesWithAVoiceFile": 4,
+    "distinctLinesWithAnActInTheScript": 51,
+    "takeSecondsInAll": 2704
+  },
+  "rows": [
+    {
+      "event": "buy.card",
+      "when": "The player picks up the house card, or taps it where it lies, for the first time tonight",
+      "man": null,
+      "moment": "G1.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.buy.card",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.card.pick"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 30,
+      "lines": [
+        {
+          "id": "G1.01",
+          "speaker": "Sal",
+          "text": "House card. Anything on it, I got it under the table. No refunds, no receipts, no questions.",
+          "startTick": 102,
+          "endTick": 470,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.short",
+      "when": "The player taps Buy on a thing he has too little money for",
+      "man": null,
+      "moment": "G1.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.buy.short",
+        "seconds": 43,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:boombox",
+          "shop.buy:boombox",
+          "shop.buy:boombox",
+          "shop.buy:boombox",
+          "shop.buy:boombox"
+        ],
+        "pressesTaken": 5,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 1193,
+      "lines": [
+        {
+          "id": "G1.02",
+          "speaker": "Sal",
+          "text": "With what? I don't do credit. Ask the kid.",
+          "startTick": 2214,
+          "endTick": 2382,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.again",
+      "when": "Sal has slid the thing over, and the player had already bought that thing tonight",
+      "man": null,
+      "moment": "G1.m03",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.buy.again",
+        "seconds": 30,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:lighter",
+          "shop.buy:lighter"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 549,
+      "lines": [
+        {
+          "id": "G1.03",
+          "speaker": "Sal",
+          "text": "Another one? What happened to the... no. Don't tell me.",
+          "startTick": 774,
+          "endTick": 994,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.lighter",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.lighter",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:lighter"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.01",
+          "speaker": "Sal",
+          "text": "Funny thing, I found one just like it on the floor. That's the finder's fee.",
+          "startTick": 470,
+          "endTick": 774,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.whiskey_bottle",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.whiskey_bottle",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:whiskey_bottle"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.02",
+          "speaker": "Sal",
+          "text": "The first bottle was on the house. This one's on you.",
+          "startTick": 470,
+          "endTick": 682,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.glass",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m03",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.glass",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:glass"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.03",
+          "speaker": "Sal",
+          "text": "Careful with it, that's crystal... it's glass. It's a glass.",
+          "startTick": 470,
+          "endTick": 710,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.beer",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m04",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.beer",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:beer"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.04",
+          "speaker": "Donnie",
+          "text": "You're charging him for the beer? Uncle Sal!",
+          "startTick": 470,
+          "endTick": 646,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G2.05",
+          "speaker": "Sal",
+          "text": "I'm charging him for the rent. The beer's free.",
+          "startTick": 736,
+          "endTick": 924,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.dice",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m05",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.dice",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:dice"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.06",
+          "speaker": "Sal",
+          "text": "Those are the honest ones. The other ones aren't on the card.",
+          "startTick": 470,
+          "endTick": 714,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.peanuts",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G2.m06",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.peanuts",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:peanuts"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G2.07",
+          "speaker": "Donnie",
+          "text": "A new bowl! When did we ever get a new bowl?",
+          "startTick": 470,
+          "endTick": 646,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G2.08",
+          "speaker": "Sal",
+          "text": "When somebody paid for one.",
+          "startTick": 736,
+          "endTick": 844,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.darts",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G3.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.darts",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:darts"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G3.01",
+          "speaker": "Sal",
+          "text": "Darts — the board's on the wall. I'm not the board.",
+          "startTick": 470,
+          "endTick": 674,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.ball",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G3.m06",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.ball",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G3.07",
+          "speaker": "Donnie",
+          "text": "A pinky ball! Pal — over here! I'm open!",
+          "startTick": 470,
+          "endTick": 630,
+          "voiceFile": false,
+          "scriptAct": "he holds up both hands"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.quarters",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G3.m10",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.quarters",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:quarters"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G3.11",
+          "speaker": "Sal",
+          "text": "Quarters, for the jukebox I don't have.",
+          "startTick": 470,
+          "endTick": 626,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.camera",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G3.m12",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.camera",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:camera"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G3.13",
+          "speaker": "Sal",
+          "text": "No pictures of the back room, or of Vince. He's got a thing about it.",
+          "startTick": 470,
+          "endTick": 746,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.boombox",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G3.m16",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.boombox",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:boombox"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G3.17",
+          "speaker": "Donnie",
+          "text": "That's my tape! Pal, you bought my tape!",
+          "startTick": 470,
+          "endTick": 630,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G3.18",
+          "speaker": "Sal",
+          "text": "He bought the box. The tape I couldn't give away.",
+          "startTick": 720,
+          "endTick": 916,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.hairspray",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G4.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.hairspray",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G4.01",
+          "speaker": "Donnie",
+          "text": "Is that my hairspray?",
+          "startTick": 470,
+          "endTick": 554,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G4.02",
+          "speaker": "Sal",
+          "text": "Not anymore.",
+          "startTick": 650,
+          "endTick": 722,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.flare",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": null,
+      "temper": 0,
+      "gag": {
+        "preset": "shop.flare",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:flare"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "buy.firecrackers",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G4.m09",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.firecrackers",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:firecrackers"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G4.15",
+          "speaker": "Sal",
+          "text": "Fireworks — I never sold you those. We never met.",
+          "startTick": 470,
+          "endTick": 666,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.bottle_rocket",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G4.m09",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.bottle_rocket",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:bottle_rocket"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G4.15",
+          "speaker": "Sal",
+          "text": "Fireworks — I never sold you those. We never met.",
+          "startTick": 470,
+          "endTick": 666,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.extinguisher",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G4.m13",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.extinguisher",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:extinguisher"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G4.21",
+          "speaker": "Sal",
+          "text": "The extinguisher I sell at cost. I call it insurance.",
+          "startTick": 470,
+          "endTick": 682,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.clippers",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G5.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.clippers",
+        "seconds": 21,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G5.01",
+          "speaker": "Sal",
+          "text": "Clippers — don't look at me, I got nothing left to cut.",
+          "startTick": 470,
+          "endTick": 690,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G5.02",
+          "speaker": "Donnie",
+          "text": "Then why's he looking at me? Uncle Sal, why is he looking at me?",
+          "startTick": 780,
+          "endTick": 1036,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "buy.tonic",
+      "when": "Sal has slid the thing over, the first time tonight the player buys it",
+      "man": null,
+      "moment": "G5.m08",
+      "temper": 0,
+      "gag": {
+        "preset": "shop.tonic",
+        "seconds": 19,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 259,
+      "lines": [
+        {
+          "id": "G5.10",
+          "speaker": "Sal",
+          "text": "Hair tonic, works every time... what? Don't look at me like that.",
+          "startTick": 470,
+          "endTick": 730,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.lighter.flame.sal",
+      "when": "The player holds the lighter's flame out to Sal's cigar",
+      "man": "Sal",
+      "moment": "C9.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.lighter.flame.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:lighter",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flame_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "C9.03",
+          "speaker": "Sal",
+          "text": "Now that's respect. Kid, take notes.",
+          "startTick": 774,
+          "endTick": 918,
+          "voiceFile": false,
+          "scriptAct": "he leans in"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.lighter.flame.vince",
+      "when": "The player holds the lighter's flame toward Vince",
+      "man": "Vince",
+      "moment": "C9.m03",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.lighter.flame.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:lighter",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flame_at_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "C9.04",
+          "speaker": "Vince",
+          "text": "I quit.",
+          "startTick": 774,
+          "endTick": 846,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.lighter.flame.donnie",
+      "when": "The player holds the lighter's flame to Donnie",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.lighter.flame.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:lighter",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flame_at_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.darts.bull",
+      "when": "A dart the player threw sticks in the bullseye of the dartboard",
+      "man": null,
+      "moment": "G3.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.darts.bull",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:darts",
+          "shop.use:{\"item\":\"darts\",\"kind\":\"throw_board\",\"bullseye\":true}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.02",
+          "speaker": "Vince",
+          "text": "Not bad.",
+          "startTick": 674,
+          "endTick": 746,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G3.03",
+          "speaker": "Donnie",
+          "text": "From Vince, pal, that's a trophy.",
+          "startTick": 854,
+          "endTick": 986,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.darts.hit.sal",
+      "when": "A dart the player threw reaches Sal",
+      "man": "Sal",
+      "moment": "G3.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.darts.hit.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:darts",
+          "shop.use:{\"item\":\"darts\",\"kind\":\"throw_at_man\",\"man\":\"Sal\",\"caught\":false}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.04",
+          "speaker": "Sal",
+          "text": "What did I say? I said I'm not the board!",
+          "startTick": 674,
+          "endTick": 838,
+          "voiceFile": false,
+          "scriptAct": "he catches it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.darts.hit.vince",
+      "when": "A dart the player threw reaches Vince",
+      "man": "Vince",
+      "moment": "G3.m04",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.darts.hit.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:darts",
+          "shop.use:{\"item\":\"darts\",\"kind\":\"throw_at_man\",\"man\":\"Vince\",\"caught\":true}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.05",
+          "speaker": "Vince",
+          "text": "Like that.",
+          "startTick": 674,
+          "endTick": 746,
+          "voiceFile": false,
+          "scriptAct": "he catches it and throws it into the bullseye without looking, then says it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.darts.hit.donnie",
+      "when": "A dart the player threw reaches Donnie",
+      "man": "Donnie",
+      "moment": "G3.m05",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.darts.hit.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:darts",
+          "shop.use:{\"item\":\"darts\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\",\"caught\":false}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.06",
+          "speaker": "Donnie",
+          "text": "Whoa! Watch the face, pal! I meet people with this face!",
+          "startTick": 674,
+          "endTick": 898,
+          "voiceFile": false,
+          "scriptAct": "it bounces off his jacket"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.ball.catch.donnie",
+      "when": "Donnie catches the ball",
+      "man": "Donnie",
+      "moment": "G3.m07",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.ball.catch.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\",\"freeHandInReach\":true}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.08",
+          "speaker": "Donnie",
+          "text": "Got it! Go long, pal... go medium. You're in a chair.",
+          "startTick": 720,
+          "endTick": 932,
+          "voiceFile": false,
+          "scriptAct": "he throws it back when he has said it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.ball.catch.vince",
+      "when": "Vince catches the ball",
+      "man": "Vince",
+      "moment": "G3.m09",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.ball.catch.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Vince\",\"freeHandInReach\":true}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.10",
+          "speaker": "Vince",
+          "text": "Recess is over.",
+          "startTick": 720,
+          "endTick": 792,
+          "voiceFile": false,
+          "scriptAct": "he rolls it back across the felt"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.ball.head.sal",
+      "when": "The ball bounces off Sal's head",
+      "man": "Sal",
+      "moment": "G3.m08",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.ball.head.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Sal\",\"hitHead\":true}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.09",
+          "speaker": "Sal",
+          "text": "The head is not a backboard.",
+          "startTick": 720,
+          "endTick": 832,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.ball.hit.sal",
+      "when": "The ball bounces off Sal and he does not catch it (off Sal's head it is use.ball.head.sal)",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.ball.hit.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.ball.hit.vince",
+      "when": "The ball bounces off Vince and he does not catch it (off Sal's head it is use.ball.head.sal)",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.ball.hit.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.ball.hit.donnie",
+      "when": "The ball bounces off Donnie and he does not catch it (off Sal's head it is use.ball.head.sal)",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.ball.hit.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:ball",
+          "shop.use:{\"item\":\"ball\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.quarters.hit.sal",
+      "when": "Quarters the player threw reach Sal",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.quarters.hit.sal",
+        "seconds": 22,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:quarters",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"crack_roll\"}",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"throw_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 471,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.quarters.hit.vince",
+      "when": "Quarters the player threw reach Vince",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.quarters.hit.vince",
+        "seconds": 22,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:quarters",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"crack_roll\"}",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"throw_at_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 471,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.quarters.hit.donnie",
+      "when": "Quarters the player threw reach Donnie",
+      "man": "Donnie",
+      "moment": "G3.m11",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.quarters.hit.donnie",
+        "seconds": 22,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:quarters",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"crack_roll\"}",
+          "shop.use:{\"item\":\"quarters\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 471,
+      "lines": [
+        {
+          "id": "G3.12",
+          "speaker": "Donnie",
+          "text": "Keep it coming, pal! That's laundry money!",
+          "startTick": 626,
+          "endTick": 794,
+          "voiceFile": false,
+          "scriptAct": "he gathers them up"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.camera.shot.sal",
+      "when": "The camera flashes with Sal nearest the middle of the picture",
+      "man": "Sal",
+      "moment": "G3.m13",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.camera.shot.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:camera",
+          "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.14",
+          "speaker": "Sal",
+          "text": "Hold on, I wasn't ready. Get the good side... they're both the good side.",
+          "startTick": 746,
+          "endTick": 1038,
+          "voiceFile": false,
+          "scriptAct": "he turns his head the other way"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.camera.shot.vince",
+      "when": "The camera flashes with Vince nearest the middle of the picture",
+      "man": "Vince",
+      "moment": "G3.m14",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.camera.shot.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:camera",
+          "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.15",
+          "speaker": "Vince",
+          "text": "I'll hold on to that.",
+          "startTick": 746,
+          "endTick": 830,
+          "voiceFile": false,
+          "scriptAct": "he holds out his hand for the print"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.camera.shot.donnie",
+      "when": "The camera flashes with Donnie nearest the middle of the picture",
+      "man": "Donnie",
+      "moment": "G3.m15",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.camera.shot.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:camera",
+          "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.16",
+          "speaker": "Donnie",
+          "text": "Did I blink? I blinked. Do another one, I'll do the face.",
+          "startTick": 746,
+          "endTick": 974,
+          "voiceFile": false,
+          "scriptAct": "he strikes a pose"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.boombox.play",
+      "when": "The player presses play and the tape starts",
+      "man": null,
+      "moment": "G3.m17",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.boombox.play",
+        "seconds": 26,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:boombox",
+          "shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G3.19",
+          "speaker": "Donnie",
+          "text": "That's me! I made that! Turn it up, turn it up!",
+          "startTick": 916,
+          "endTick": 1104,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G3.20",
+          "speaker": "Sal",
+          "text": "Turn it down.",
+          "startTick": 1236,
+          "endTick": 1308,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G3.21",
+          "speaker": "Vince",
+          "text": "Turn it off.",
+          "startTick": 1353,
+          "endTick": 1425,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.boombox.stop",
+      "when": "The player presses stop or eject while the tape is playing",
+      "man": null,
+      "moment": "G3.m18",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.boombox.stop",
+        "seconds": 34,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:boombox",
+          "shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}",
+          "shop.use:{\"item\":\"boombox\",\"kind\":\"stop\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 831,
+      "lines": [
+        {
+          "id": "G3.22",
+          "speaker": "Donnie",
+          "text": "Hey! It was just getting to the good part!",
+          "startTick": 1443,
+          "endTick": 1611,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G3.23",
+          "speaker": "Vince",
+          "text": "There's a good part?",
+          "startTick": 1767,
+          "endTick": 1847,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.spray.sal",
+      "when": "Hairspray lands on Sal",
+      "man": "Sal",
+      "moment": "G4.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.hairspray.spray.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray\",\"men\":[\"Sal\"]}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G4.04",
+          "speaker": "Sal",
+          "text": "I'm bald! What's it gonna hold?",
+          "startTick": 740,
+          "endTick": 864,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.spray.vince",
+      "when": "Hairspray lands on Vince",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.hairspray.spray.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray\",\"men\":[\"Vince\"]}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.hairspray.spray.donnie",
+      "when": "Hairspray lands on Donnie",
+      "man": "Donnie",
+      "moment": "G4.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.hairspray.spray.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray\",\"men\":[\"Donnie\"]}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G4.03",
+          "speaker": "Donnie",
+          "text": "Ooh, get the back. A little higher... perfect.",
+          "startTick": 740,
+          "endTick": 924,
+          "voiceFile": false,
+          "scriptAct": "he turns his head for it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.fire",
+      "when": "The spray passes through the lighter's flame and makes the ball of fire",
+      "man": null,
+      "moment": "G4.m04",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.hairspray.fire",
+        "seconds": 28,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flick\"}",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray_through_flame\",\"men\":[\"Vince\"]}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.05",
+          "speaker": "Donnie",
+          "text": "Whoa, whoa! That's super dangerous! What are you doing, man?",
+          "startTick": 740,
+          "endTick": 980,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G4.06",
+          "speaker": "Sal",
+          "text": "He made a flamethrower. At my table. Out of the kid's hairspray.",
+          "startTick": 1124,
+          "endTick": 1380,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G4.07",
+          "speaker": "Vince",
+          "text": "It's a good one.",
+          "startTick": 1425,
+          "endTick": 1497,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.fire.sal",
+      "when": "The ball of fire reaches Sal. Raised after use.hairspray.fire",
+      "man": "Sal",
+      "moment": "G4.m05",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.hairspray.fire.sal",
+        "seconds": 30,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flick\"}",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray_through_flame\",\"men\":[\"Sal\"]}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.08",
+          "speaker": "Sal",
+          "text": "I already had a light.",
+          "startTick": 1515,
+          "endTick": 1603,
+          "voiceFile": false,
+          "scriptAct": "sooty, his cigar burning brighter"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.fire.vince",
+      "when": "The ball of fire reaches Vince. Raised after use.hairspray.fire",
+      "man": "Vince",
+      "moment": "G4.m06",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.hairspray.fire.vince",
+        "seconds": 30,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flick\"}",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray_through_flame\",\"men\":[\"Vince\"]}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.09",
+          "speaker": "Vince",
+          "text": "I said I quit.",
+          "startTick": 1515,
+          "endTick": 1587,
+          "voiceFile": false,
+          "scriptAct": "sooty, he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.hairspray.fire.donnie",
+      "when": "The ball of fire reaches Donnie. Raised after use.hairspray.fire",
+      "man": "Donnie",
+      "moment": "G4.m07",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.hairspray.fire.donnie",
+        "seconds": 37,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:hairspray",
+          "shop.use:{\"item\":\"lighter\",\"kind\":\"flick\"}",
+          "shop.use:{\"item\":\"hairspray\",\"kind\":\"spray_through_flame\",\"men\":[\"Donnie\"]}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.10",
+          "speaker": "Donnie",
+          "text": "The hair! Is it on fire? Somebody look at the hair!",
+          "startTick": 1515,
+          "endTick": 1719,
+          "voiceFile": false,
+          "scriptAct": "patting his head"
+        },
+        {
+          "id": "G4.11",
+          "speaker": "Vince",
+          "text": "It didn't move. It never moves.",
+          "startTick": 1875,
+          "endTick": 1999,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.flare.strike",
+      "when": "The player strikes the flare and it lights",
+      "man": null,
+      "moment": "G4.m08",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.flare.strike",
+        "seconds": 34,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:flare",
+          "shop.use:{\"item\":\"flare\",\"kind\":\"strike\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G4.12",
+          "speaker": "Sal",
+          "text": "That is a road flare! You see a road in here?",
+          "startTick": 470,
+          "endTick": 650,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G4.13",
+          "speaker": "Donnie",
+          "text": "Everybody looks so cool right now.",
+          "startTick": 740,
+          "endTick": 876,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G4.14",
+          "speaker": "Vince",
+          "text": "I can't see my cards.",
+          "startTick": 921,
+          "endTick": 1005,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.firecrackers.string",
+      "when": "The lit string of firecrackers goes off",
+      "man": null,
+      "moment": "G4.m10",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.firecrackers.string",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:firecrackers",
+          "shop.use:{\"item\":\"firecrackers\",\"kind\":\"light_string\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G4.16",
+          "speaker": "Donnie",
+          "text": "Get down! Get... oh. It's the little ones.",
+          "startTick": 666,
+          "endTick": 834,
+          "voiceFile": false,
+          "scriptAct": "he comes back up from below the table edge"
+        },
+        {
+          "id": "G4.17",
+          "speaker": "Vince",
+          "text": "Are we playing?",
+          "startTick": 954,
+          "endTick": 1026,
+          "voiceFile": false,
+          "scriptAct": "he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.firecrackers.single.sal",
+      "when": "A single firecracker the player threw goes off at Sal",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.firecrackers.single.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:firecrackers",
+          "shop.use:{\"item\":\"firecrackers\",\"kind\":\"throw_single\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.firecrackers.single.vince",
+      "when": "A single firecracker the player threw goes off at Vince",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.firecrackers.single.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:firecrackers",
+          "shop.use:{\"item\":\"firecrackers\",\"kind\":\"throw_single\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.firecrackers.single.donnie",
+      "when": "A single firecracker the player threw goes off at Donnie",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.firecrackers.single.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:firecrackers",
+          "shop.use:{\"item\":\"firecrackers\",\"kind\":\"throw_single\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.bottle_rocket.launch",
+      "when": "The lit bottle rocket takes off",
+      "man": null,
+      "moment": "G4.m11",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.bottle_rocket.launch",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:bottle_rocket",
+          "shop.use:{\"item\":\"bottle_rocket\",\"kind\":\"launch\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "G4.18",
+          "speaker": "Donnie",
+          "text": "It's chasing me! Uncle Sal, it's chasing me!",
+          "startTick": 666,
+          "endTick": 842,
+          "voiceFile": false,
+          "scriptAct": "ducking"
+        },
+        {
+          "id": "G4.19",
+          "speaker": "Sal",
+          "text": "Not the bottles! Not the... it's fine. There's nothing good up there.",
+          "startTick": 932,
+          "endTick": 1208,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.bottle_rocket.spent",
+      "when": "The bottle rocket has popped and come to rest",
+      "man": null,
+      "moment": "G4.m12",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.bottle_rocket.spent",
+        "seconds": 27,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:bottle_rocket",
+          "shop.use:{\"item\":\"bottle_rocket\",\"kind\":\"launch\"}",
+          "shop.use:{\"item\":\"bottle_rocket\",\"kind\":\"spent\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 531,
+      "lines": [
+        {
+          "id": "G4.20",
+          "speaker": "Vince",
+          "text": "Buy another.",
+          "startTick": 1208,
+          "endTick": 1280,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.extinguisher.blast.sal",
+      "when": "The extinguisher's blast reaches Sal",
+      "man": "Sal",
+      "moment": "G4.m14",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.extinguisher.blast.sal",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:extinguisher",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"pull_pin\"}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"blast\",\"men\":[\"Sal\"]}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"release\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.22",
+          "speaker": "Sal",
+          "text": "That was lit.",
+          "startTick": 682,
+          "endTick": 754,
+          "voiceFile": false,
+          "scriptAct": "frosted white, his cigar is out"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.extinguisher.blast.vince",
+      "when": "The extinguisher's blast reaches Vince",
+      "man": "Vince",
+      "moment": "G4.m15",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.extinguisher.blast.vince",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:extinguisher",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"pull_pin\"}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"blast\",\"men\":[\"Vince\"]}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"release\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.23",
+          "speaker": "Vince",
+          "text": "Brisk.",
+          "startTick": 682,
+          "endTick": 754,
+          "voiceFile": false,
+          "scriptAct": "frosted white, he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.extinguisher.blast.donnie",
+      "when": "The extinguisher's blast reaches Donnie",
+      "man": "Donnie",
+      "moment": "G4.m16",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.extinguisher.blast.donnie",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:extinguisher",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"pull_pin\"}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"blast\",\"men\":[\"Donnie\"]}",
+          "shop.use:{\"item\":\"extinguisher\",\"kind\":\"release\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G4.24",
+          "speaker": "Donnie",
+          "text": "W-w-what did I do? I didn't do anything!",
+          "startTick": 682,
+          "endTick": 842,
+          "voiceFile": false,
+          "scriptAct": "frosted white, shivering"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.mullet.donnie",
+      "when": "The clippers cut a strip of the hair on Donnie's head, wherever on it",
+      "man": "Donnie",
+      "moment": "G5.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.mullet.donnie",
+        "seconds": 28,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Donnie\",\"zone\":\"mullet\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G5.03",
+          "speaker": "Donnie",
+          "text": "Not the back! Pal, the back is the whole look!",
+          "startTick": 1036,
+          "endTick": 1220,
+          "voiceFile": false,
+          "scriptAct": "both hands go to the back of his head"
+        },
+        {
+          "id": "G5.r01",
+          "speaker": "Sal",
+          "text": "a big wheezing laugh that turns into a cough",
+          "startTick": 1352,
+          "endTick": 1400,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G5.04",
+          "speaker": "Sal",
+          "text": "Kid, you're gonna want a hat.",
+          "startTick": 1412,
+          "endTick": 1528,
+          "voiceFile": false,
+          "scriptAct": "wiping his eyes"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.mustache.donnie",
+      "when": "The clippers cut Donnie's mustache",
+      "man": "Donnie",
+      "moment": "G5.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.mustache.donnie",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Donnie\",\"zone\":\"mustache\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G5.05",
+          "speaker": "Donnie",
+          "text": "Eight months! That was eight months!",
+          "startTick": 1036,
+          "endTick": 1180,
+          "voiceFile": false,
+          "scriptAct": "he covers what is left of it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.hair.vince",
+      "when": "The clippers cut a strip of Vince's hair",
+      "man": "Vince",
+      "moment": "G5.m04",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.hair.vince",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Vince\",\"zone\":\"hair\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G5.06",
+          "speaker": "Vince",
+          "text": "Even it up.",
+          "startTick": 1036,
+          "endTick": 1108,
+          "voiceFile": false,
+          "scriptAct": "he turns the other side of his head to you"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.sides.sal",
+      "when": "The clippers cut the grey at the sides of Sal's head, before the tonic has grown his new hair",
+      "man": "Sal",
+      "moment": "G5.m05",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.sides.sal",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Sal\",\"zone\":\"sides\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G5.07",
+          "speaker": "Sal",
+          "text": "That's all I had! That was the whole collection!",
+          "startTick": 1036,
+          "endTick": 1228,
+          "voiceFile": false,
+          "scriptAct": "a hand goes to the side of his head"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.bald.sal",
+      "when": "The running clippers pass over the bald top of Sal's head, before the tonic has grown his new hair",
+      "man": "Sal",
+      "moment": "G5.m06",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.bald.sal",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Sal\",\"zone\":\"bald\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [
+        {
+          "id": "G5.08",
+          "speaker": "Sal",
+          "text": "There's nothing there! What are you mowing?",
+          "startTick": 1036,
+          "endTick": 1208,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.newhair.sal",
+      "when": "The clippers cut a strip of the hair the tonic grew on Sal",
+      "man": "Sal",
+      "moment": "G5.m07",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.newhair.sal",
+        "seconds": 41,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Sal\",\"zone\":\"newhair\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 7,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 1093,
+      "lines": [
+        {
+          "id": "G5.09",
+          "speaker": "Sal",
+          "text": "No, no, no! Not the hair! I had plans for that hair!",
+          "startTick": 1841,
+          "endTick": 2049,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.clippers.skin.sal",
+      "when": "The running clippers touch Sal where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.skin.sal",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Sal\",\"zone\":\"skin\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.clippers.skin.vince",
+      "when": "The running clippers touch Vince where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.skin.vince",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Vince\",\"zone\":\"skin\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.clippers.skin.donnie",
+      "when": "The running clippers touch Donnie where he has no hair to cut, and slide off (the bald top of Sal's head is use.clippers.bald.sal)",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.clippers.skin.donnie",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Donnie\",\"zone\":\"skin\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 411,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.tonic.grow.sal",
+      "when": "The tonic lands on Sal's head and hair grows: his full head of hair the first time tonight, and after that whatever the clippers have cut from it",
+      "man": "Sal",
+      "moment": "G5.m11",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.tonic.grow.sal",
+        "seconds": 23,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 381,
+      "lines": [
+        {
+          "id": "G5.13",
+          "speaker": "Sal",
+          "text": "What is that? What's... is that hair? That's hair!",
+          "startTick": 730,
+          "endTick": 930,
+          "voiceFile": false,
+          "scriptAct": "both hands go up to it"
+        },
+        {
+          "id": "G5.r02",
+          "speaker": "Vince",
+          "text": "a low \"huh\", surprised",
+          "startTick": 1020,
+          "endTick": 1068,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "G5.14",
+          "speaker": "Donnie",
+          "text": "Uncle Sal... you're beautiful.",
+          "startTick": 1113,
+          "endTick": 1233,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.tonic.grow.donnie",
+      "when": "The tonic lands on Donnie's head while some of his hair or his mustache is cut, and it grows back",
+      "man": "Donnie",
+      "moment": "G5.m09",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.tonic.grow.donnie",
+        "seconds": 47,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Donnie\",\"zone\":\"mullet\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 7,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 1214,
+      "lines": [
+        {
+          "id": "G5.11",
+          "speaker": "Donnie",
+          "text": "It's back! It's back, and it's better than before! Is it better? It's better.",
+          "startTick": 1986,
+          "endTick": 2294,
+          "voiceFile": false,
+          "scriptAct": "both hands in it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.tonic.grow.vince",
+      "when": "The tonic lands on Vince's head while some of his hair is cut, and it grows back",
+      "man": "Vince",
+      "moment": "G5.m10",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.tonic.grow.vince",
+        "seconds": 47,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:clippers",
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_on\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"cut\",\"man\":\"Vince\",\"zone\":\"hair\"}",
+          "shop.use:{\"item\":\"clippers\",\"kind\":\"switch_off\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 7,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 1214,
+      "lines": [
+        {
+          "id": "G5.12",
+          "speaker": "Vince",
+          "text": "We're even.",
+          "startTick": 1518,
+          "endTick": 1590,
+          "voiceFile": false,
+          "scriptAct": "he smooths it back with one hand"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.tonic.nothing.sal",
+      "when": "The tonic lands on Sal's head while his new hair is whole",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.tonic.nothing.sal",
+        "seconds": 38,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 5,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 923,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "use.tonic.nothing.donnie",
+      "when": "The tonic lands on Donnie's head while none of his hair or his mustache is cut",
+      "man": "Donnie",
+      "moment": "G5.m13",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.tonic.nothing.donnie",
+        "seconds": 21,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 381,
+      "lines": [
+        {
+          "id": "G5.16",
+          "speaker": "Donnie",
+          "text": "What, is it thinning? Is it thinning? Uncle Sal, is it thinning?",
+          "startTick": 730,
+          "endTick": 986,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.tonic.nothing.vince",
+      "when": "The tonic lands on Vince's head while none of his hair is cut",
+      "man": "Vince",
+      "moment": "G5.m14",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.use.tonic.nothing.vince",
+        "seconds": 21,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 381,
+      "lines": [
+        {
+          "id": "G5.17",
+          "speaker": "Vince",
+          "text": "I have hair.",
+          "startTick": 730,
+          "endTick": 802,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "use.tonic.shuffle",
+      "when": "Sal starts to shuffle, for the first time since the tonic grew his hair",
+      "man": null,
+      "moment": "G5.m12",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.use.tonic.shuffle",
+        "seconds": 171,
+        "autoplay": true,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 1315,
+      "lines": [
+        {
+          "id": "G5.15",
+          "speaker": "Sal",
+          "text": "Whose deal is it... mine, it's always mine. I just wanted to do that.",
+          "startTick": 1431,
+          "endTick": 1707,
+          "voiceFile": false,
+          "scriptAct": "he tosses his hair back first"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.slap.sal",
+      "when": "The player's open hand slaps Sal's cheek",
+      "man": "Sal",
+      "moment": "H1.m01",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.slap.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.01",
+          "speaker": "Sal",
+          "text": "You get one. That was the one.",
+          "startTick": 210,
+          "endTick": 330,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.slap.vince",
+      "when": "The player's open hand slaps Vince's cheek",
+      "man": "Vince",
+      "moment": "H1.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.slap.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.02",
+          "speaker": "Vince",
+          "text": "Feel better?",
+          "startTick": 210,
+          "endTick": 282,
+          "voiceFile": false,
+          "scriptAct": "he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.slap.donnie",
+      "when": "The player's open hand slaps Donnie's cheek",
+      "man": "Donnie",
+      "moment": "H1.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.slap.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.03",
+          "speaker": "Donnie",
+          "text": "Ow! What did I do... what did I do this time?",
+          "startTick": 102,
+          "endTick": 282,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.fist.sal",
+      "when": "The player swings a fast closed fist at Sal. It does not land",
+      "man": "Sal",
+      "moment": "H1.m04",
+      "temper": 2,
+      "gag": {
+        "preset": "gag.hands.fist.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"fist\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.04",
+          "speaker": "Sal",
+          "text": "Hey! We settle things with cards in here. That's why there's cards!",
+          "startTick": 102,
+          "endTick": 370,
+          "voiceFile": false,
+          "scriptAct": "he leans back out of reach"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.fist.vince",
+      "when": "The player swings a fast closed fist at Vince. It does not land",
+      "man": "Vince",
+      "moment": "H1.m05",
+      "temper": 2,
+      "gag": {
+        "preset": "gag.hands.fist.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"fist\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.05",
+          "speaker": "Vince",
+          "text": "Slow.",
+          "startTick": 102,
+          "endTick": 174,
+          "voiceFile": false,
+          "scriptAct": "he stops it with his open palm"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.fist.donnie",
+      "when": "The player swings a fast closed fist at Donnie. It does not land",
+      "man": "Donnie",
+      "moment": "H1.m06",
+      "temper": 2,
+      "gag": {
+        "preset": "gag.hands.fist.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"fist\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.06",
+          "speaker": "Donnie",
+          "text": "He swung at me! I ducked! Did everybody see me duck?",
+          "startTick": 102,
+          "endTick": 310,
+          "voiceFile": false,
+          "scriptAct": "he comes back up from below the table edge"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.pat.sal",
+      "when": "The player pokes or pats Sal's shoulder, chest or arm",
+      "man": "Sal",
+      "moment": "H1.m07",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.pat.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"pat\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.07",
+          "speaker": "Sal",
+          "text": "Yeah, yeah, I like you too. Play cards.",
+          "startTick": 102,
+          "endTick": 258,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.pat.vince",
+      "when": "The player pokes or pats Vince's shoulder, chest or arm",
+      "man": "Vince",
+      "moment": "H1.m08",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.pat.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"pat\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.08",
+          "speaker": "Vince",
+          "text": "We're not there yet.",
+          "startTick": 105,
+          "endTick": 185,
+          "voiceFile": false,
+          "scriptAct": "he looks at your hand, then at you"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.pat.donnie",
+      "when": "The player pokes or pats Donnie's shoulder, chest or arm",
+      "man": "Donnie",
+      "moment": "H1.m09",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.pat.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"pat\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.09",
+          "speaker": "Donnie",
+          "text": "Thanks, pal, I needed that.",
+          "startTick": 102,
+          "endTick": 210,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.drink.sal",
+      "when": "A drink the player poured or threw lands in Sal's face",
+      "man": "Sal",
+      "moment": "H1.m10",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.drink.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:glass",
+          "shop.use:{\"item\":\"glass\",\"kind\":\"throw_drink_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "H1.10",
+          "speaker": "Sal",
+          "text": "Kid, get me a towel... a clean one... forget it.",
+          "startTick": 710,
+          "endTick": 902,
+          "voiceFile": false,
+          "scriptAct": "dripping, he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.drink.vince",
+      "when": "A drink the player poured or threw lands in Vince's face",
+      "man": "Vince",
+      "moment": "H1.m11",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.drink.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:beer",
+          "shop.use:{\"item\":\"beer\",\"kind\":\"pour_on_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "H1.11",
+          "speaker": "Vince",
+          "text": "You missed the glass.",
+          "startTick": 924,
+          "endTick": 1008,
+          "voiceFile": false,
+          "scriptAct": "dripping, he has not moved"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.drink.donnie",
+      "when": "A drink the player poured or threw lands in Donnie's face",
+      "man": "Donnie",
+      "moment": "H1.m12",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.drink.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:whiskey_bottle",
+          "shop.use:{\"item\":\"whiskey_bottle\",\"kind\":\"pour_on_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "H1.12",
+          "speaker": "Donnie",
+          "text": "Ahh! Cold! Okay, okay. I probably had that coming.",
+          "startTick": 682,
+          "endTick": 882,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.hair.donnie",
+      "when": "The player's hand messes up Donnie's hair",
+      "man": "Donnie",
+      "moment": "H1.m13",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.hair.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"hair_ruffle\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.13",
+          "speaker": "Donnie",
+          "text": "Hey, hey, hey! Do you know how long this takes?",
+          "startTick": 102,
+          "endTick": 290,
+          "voiceFile": false,
+          "scriptAct": "both hands fixing it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.hair.vince",
+      "when": "The player's hand messes up Vince's hair",
+      "man": "Vince",
+      "moment": "H1.m14",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.hair.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"hair_ruffle\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.14",
+          "speaker": "Vince",
+          "text": "Wrong head.",
+          "startTick": 105,
+          "endTick": 177,
+          "voiceFile": false,
+          "scriptAct": "he smooths it back without looking at you"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.hair.sal",
+      "when": "The player's hand touches the hair the tonic grew on Sal",
+      "man": "Sal",
+      "moment": "H1.m15",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.hair.sal",
+        "seconds": 27,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:tonic",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"open\"}",
+          "shop.use:{\"item\":\"tonic\",\"kind\":\"shake_on_man\",\"man\":\"Sal\"}",
+          "shop.hands:{\"kind\":\"hair_ruffle\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 772,
+      "lines": [
+        {
+          "id": "H1.15",
+          "speaker": "Sal",
+          "text": "New rule. Nobody touches the hair.",
+          "startTick": 1233,
+          "endTick": 1369,
+          "voiceFile": false,
+          "scriptAct": "both hands shielding it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.head.sal",
+      "when": "The player's hand pats or rubs Sal's bald head, before the tonic has grown his new hair",
+      "man": "Sal",
+      "moment": "C14.m01",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.head.sal",
+        "seconds": 16,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"head_pat\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C14.01",
+          "speaker": "Sal",
+          "text": "Kid — your friend touched the head.",
+          "startTick": 210,
+          "endTick": 350,
+          "voiceFile": true,
+          "scriptAct": null
+        },
+        {
+          "id": "C14.02",
+          "speaker": "Donnie",
+          "text": "Nobody touches the head, pal!",
+          "startTick": 362,
+          "endTick": 478,
+          "voiceFile": true,
+          "scriptAct": null
+        },
+        {
+          "id": "C14.03",
+          "speaker": "Vince",
+          "text": "Lou touched the head.",
+          "startTick": 523,
+          "endTick": 607,
+          "voiceFile": true,
+          "scriptAct": null
+        },
+        {
+          "id": "C14.04",
+          "speaker": "Sal",
+          "text": "Florida.",
+          "startTick": 745,
+          "endTick": 817,
+          "voiceFile": true,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said, every line with a voice file"
+    },
+    {
+      "event": "hands.jacket.vince",
+      "when": "The player's hand closes on Vince's jacket or rests on it (a pat that lands and leaves is hands.pat.vince)",
+      "man": "Vince",
+      "moment": "C14.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.jacket.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"jacket\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C14.07",
+          "speaker": "Vince",
+          "text": "The jacket. No.",
+          "startTick": 102,
+          "endTick": 174,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.peanut.sal",
+      "when": "A peanut the player threw hits Sal",
+      "man": "Sal",
+      "moment": "C6.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.peanut.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:peanuts",
+          "shop.use:{\"item\":\"peanuts\",\"kind\":\"throw_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "C6.03",
+          "speaker": "Sal",
+          "text": "Who threw that? Who threw... New guy!",
+          "startTick": 844,
+          "endTick": 992,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "C6.04",
+          "speaker": "Donnie",
+          "text": "Right off the head!",
+          "startTick": 1004,
+          "endTick": 1080,
+          "voiceFile": false,
+          "scriptAct": "laughing"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.peanut.vince",
+      "when": "A peanut the player threw hits Vince",
+      "man": "Vince",
+      "moment": "C6.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.peanut.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:peanuts",
+          "shop.use:{\"item\":\"peanuts\",\"kind\":\"throw_at_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "C6.07",
+          "speaker": "Vince",
+          "text": "Don't.",
+          "startTick": 844,
+          "endTick": 916,
+          "voiceFile": false,
+          "scriptAct": "1st time; he looks at the peanut, then at you"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.peanut.donnie",
+      "when": "A peanut the player threw hits Donnie",
+      "man": "Donnie",
+      "moment": "C6.m04",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.peanut.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:peanuts",
+          "shop.use:{\"item\":\"peanuts\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [
+        {
+          "id": "C6.11",
+          "speaker": "Donnie",
+          "text": "Hey! Okay, you asked for it.",
+          "startTick": 844,
+          "endTick": 956,
+          "voiceFile": false,
+          "scriptAct": "1st time; he throws one back at you"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cards.sal",
+      "when": "Cards the player threw hit Sal, and the throw is not a fold",
+      "man": "Sal",
+      "moment": "C10.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cards.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cards\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C10.07",
+          "speaker": "Sal",
+          "text": "Was that a fold or an assault?",
+          "startTick": 105,
+          "endTick": 225,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cards.vince",
+      "when": "Cards the player threw hit Vince, and the throw is not a fold",
+      "man": "Vince",
+      "moment": "C10.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cards.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cards\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C10.07",
+          "speaker": "Sal",
+          "text": "Was that a fold or an assault?",
+          "startTick": 105,
+          "endTick": 225,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cards.donnie",
+      "when": "Cards the player threw hit Donnie, and the throw is not a fold",
+      "man": "Donnie",
+      "moment": "C10.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cards.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cards\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C10.07",
+          "speaker": "Sal",
+          "text": "Was that a fold or an assault?",
+          "startTick": 105,
+          "endTick": 225,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cash.sal",
+      "when": "Money the player threw reaches Sal",
+      "man": "Sal",
+      "moment": "C10.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.hands.cash.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cash\",\"man\":\"Sal\",\"stacks\":1}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C10.01",
+          "speaker": "Sal",
+          "text": "Finally, somebody paying me.",
+          "startTick": 102,
+          "endTick": 214,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cash.vince",
+      "when": "Money the player threw reaches Vince",
+      "man": "Vince",
+      "moment": "C10.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.hands.cash.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cash\",\"man\":\"Vince\",\"stacks\":1}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "C10.05",
+          "speaker": "Vince",
+          "text": "For the kid's debt.",
+          "startTick": 102,
+          "endTick": 178,
+          "voiceFile": false,
+          "scriptAct": "he catches the stack and pockets it"
+        },
+        {
+          "id": "C10.06",
+          "speaker": "Donnie",
+          "text": "So now I only owe fifty?",
+          "startTick": 282,
+          "endTick": 378,
+          "voiceFile": false,
+          "scriptAct": null
+        },
+        {
+          "id": "C10.06a",
+          "speaker": "Vince",
+          "text": "Sixty. That was interest.",
+          "startTick": 390,
+          "endTick": 490,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.cash.donnie",
+      "when": "Money the player threw reaches Donnie",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 0,
+      "gag": {
+        "preset": "gag.hands.cash.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"throw_cash\",\"man\":\"Donnie\",\"stacks\":1}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.throw.sal",
+      "when": "Any other thing the player threw reaches Sal",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.throw.sal",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:dice",
+          "shop.use:{\"item\":\"dice\",\"kind\":\"throw_at_man\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.throw.vince",
+      "when": "Any other thing the player threw reaches Vince",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.throw.vince",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:dice",
+          "shop.use:{\"item\":\"dice\",\"kind\":\"throw_at_man\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.throw.donnie",
+      "when": "Any other thing the player threw reaches Donnie",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.throw.donnie",
+        "seconds": 20,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:dice",
+          "shop.use:{\"item\":\"dice\",\"kind\":\"throw_at_man\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 350,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.cutter.sal",
+      "when": "The player holds the cigar cutter to Sal's finger, cigar or toothpick",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cutter.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"cigar_cutter\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.cutter.vince",
+      "when": "The player holds the cigar cutter to Vince's finger, cigar or toothpick",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cutter.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"cigar_cutter\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.cutter.donnie",
+      "when": "The player holds the cigar cutter to Donnie's finger, cigar or toothpick",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.cutter.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"cigar_cutter\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.cigar.sal",
+      "when": "The player takes hold of Sal's cigar",
+      "man": "Sal",
+      "moment": "H1.m16",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.cigar.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Sal\",\"thing\":\"cigar\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.16",
+          "speaker": "Sal",
+          "text": "Get your own. The box is right there.",
+          "startTick": 102,
+          "endTick": 250,
+          "voiceFile": false,
+          "scriptAct": "he pulls his head back, the cigar in his teeth"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.toothpick.vince",
+      "when": "The player takes hold of Vince's toothpick",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.toothpick.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"toothpick\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.chain.donnie",
+      "when": "The player takes hold of Donnie's chain",
+      "man": "Donnie",
+      "moment": "H1.m17",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.chain.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Donnie\",\"thing\":\"chain\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "H1.17",
+          "speaker": "Donnie",
+          "text": "Easy, easy! That's real gold... it's gold colored.",
+          "startTick": 102,
+          "endTick": 302,
+          "voiceFile": false,
+          "scriptAct": "a hand flat over it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.glass.sal",
+      "when": "The player takes hold of Sal's glass",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.glass.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Sal\",\"thing\":\"glass\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.glass.vince",
+      "when": "The player takes hold of Vince's glass",
+      "man": "Vince",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.glass.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"glass\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.glass.donnie",
+      "when": "The player takes hold of Donnie's glass",
+      "man": "Donnie",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.glass.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Donnie\",\"thing\":\"glass\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.cards.sal",
+      "when": "The player takes hold of Sal's cards",
+      "man": "Sal",
+      "moment": null,
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.cards.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Sal\",\"thing\":\"cards\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [],
+      "answer": "no moment in the script"
+    },
+    {
+      "event": "hands.grab.cards.vince",
+      "when": "The player takes hold of Vince's cards",
+      "man": "Vince",
+      "moment": "B8.m01",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.cards.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"cards\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "B8.01",
+          "speaker": "Vince",
+          "text": "Private.",
+          "startTick": 102,
+          "endTick": 174,
+          "voiceFile": false,
+          "scriptAct": "turns them face down"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.cards.donnie",
+      "when": "The player takes hold of Donnie's cards",
+      "man": "Donnie",
+      "moment": "B8.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.cards.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Donnie\",\"thing\":\"cards\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "B8.06",
+          "speaker": "Donnie",
+          "text": "No peeking! That's my move.",
+          "startTick": 102,
+          "endTick": 210,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.money.sal",
+      "when": "The player takes hold of money in Sal's pile",
+      "man": "Sal",
+      "moment": "B9.m03",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.money.sal",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Sal\",\"thing\":\"money\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "B9.09",
+          "speaker": "Sal",
+          "text": "You're robbing me? In my bar? While I'm sitting here?",
+          "startTick": 102,
+          "endTick": 314,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.money.vince",
+      "when": "The player takes hold of money in Vince's pile",
+      "man": "Vince",
+      "moment": "B9.m02",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.money.vince",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Vince\",\"thing\":\"money\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "B9.07",
+          "speaker": "Vince",
+          "text": "That's mine, I counted it.",
+          "startTick": 102,
+          "endTick": 206,
+          "voiceFile": false,
+          "scriptAct": "his hand lands on it"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "hands.grab.money.donnie",
+      "when": "The player takes hold of money in Donnie's pile",
+      "man": "Donnie",
+      "moment": "B9.m04",
+      "temper": 1,
+      "gag": {
+        "preset": "gag.hands.grab.money.donnie",
+        "seconds": 14,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"grab\",\"man\":\"Donnie\",\"thing\":\"money\"}"
+        ],
+        "pressesTaken": 1,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 60,
+      "lines": [
+        {
+          "id": "B9.11",
+          "speaker": "Donnie",
+          "text": "Buddy! I need that! That's all I got till Friday!",
+          "startTick": 102,
+          "endTick": 298,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.sal.2",
+      "when": "Sal ends on step 2 of his temper, and the act that took him there got no line of its own",
+      "man": "Sal",
+      "moment": "H2.m01",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.sal.2",
+        "seconds": 18,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 301,
+      "lines": [
+        {
+          "id": "H2.01",
+          "speaker": "Sal",
+          "text": "New guy, I'm a patient man. Ask anybody... don't ask Vince.",
+          "startTick": 346,
+          "endTick": 582,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.vince.2",
+      "when": "Vince ends on step 2 of his temper, and the act that took him there got no line of its own",
+      "man": "Vince",
+      "moment": "H2.m03",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.vince.2",
+        "seconds": 18,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Vince\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Vince\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 301,
+      "lines": [
+        {
+          "id": "H2.04",
+          "speaker": "Vince",
+          "text": "Last time.",
+          "startTick": 421,
+          "endTick": 493,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.donnie.2",
+      "when": "Donnie ends on step 2 of his temper, and the act that took him there got no line of its own",
+      "man": "Donnie",
+      "moment": "H2.m05",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.donnie.2",
+        "seconds": 18,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 2,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 301,
+      "lines": [
+        {
+          "id": "H2.06",
+          "speaker": "Donnie",
+          "text": "Okay, pal, now I'm getting mad. I'm serious. This is my serious face.",
+          "startTick": 372,
+          "endTick": 648,
+          "voiceFile": false,
+          "scriptAct": null
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.sal.3",
+      "when": "Sal, at the last step, has taken his fine from the money in front of the player",
+      "man": "Sal",
+      "moment": "H2.m02",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.sal.3",
+        "seconds": 22,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Sal\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 542,
+      "lines": [
+        {
+          "id": "H2.02",
+          "speaker": "Sal",
+          "text": "That's a fine, it's on the card... it's not on the card. It's still a fine.",
+          "startTick": 714,
+          "endTick": 1014,
+          "voiceFile": false,
+          "scriptAct": "1st time; he takes the money himself"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.vince.3",
+      "when": "Vince, at the last step, has taken a thing out of the player's hand",
+      "man": "Vince",
+      "moment": "H2.m04",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.vince.3",
+        "seconds": 28,
+        "autoplay": false,
+        "presses": [
+          "shop.buy:camera",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Vince\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Vince\"}",
+          "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":\"Vince\"}"
+        ],
+        "pressesTaken": 4,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 802,
+      "lines": [
+        {
+          "id": "H2.05",
+          "speaker": "Vince",
+          "text": "You get it back after the hand.",
+          "startTick": 1100,
+          "endTick": 1224,
+          "voiceFile": false,
+          "scriptAct": "he takes it out of your hand and sets it down out of your reach"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    },
+    {
+      "event": "temper.donnie.3",
+      "when": "Donnie, at the last step, has done it back to the player",
+      "man": "Donnie",
+      "moment": "H2.m06",
+      "temper": 0,
+      "gag": {
+        "preset": "gag.temper.donnie.3",
+        "seconds": 22,
+        "autoplay": false,
+        "presses": [
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}",
+          "shop.hands:{\"kind\":\"slap\",\"man\":\"Donnie\"}"
+        ],
+        "pressesTaken": 3,
+        "refused": 0,
+        "notes": []
+      },
+      "raisedTick": 542,
+      "lines": [
+        {
+          "id": "H2.07",
+          "speaker": "Donnie",
+          "text": "Ha! How do you like it... sorry. You okay?",
+          "startTick": 648,
+          "endTick": 816,
+          "voiceFile": false,
+          "scriptAct": "1st time; he does it back to you first"
+        }
+      ],
+      "answer": "said as captions, no voice file"
+    }
+  ]
+}
