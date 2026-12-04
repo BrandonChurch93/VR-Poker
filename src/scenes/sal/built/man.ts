@@ -340,7 +340,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Sal;
     const order: string[] = [];
-    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+    const play =
+      o.play ??
+      (typeof window !== "undefined"
+        ? (window as unknown as { __salBenchPlay?: { name: string; step: number } }).__salBenchPlay
+        : undefined);
+    const now: Now = play ? { name: play.name, step: play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
     // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.
