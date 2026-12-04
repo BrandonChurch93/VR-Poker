@@ -262,7 +262,7 @@ Everything below is MEASURED on this machine unless it is marked STATED.
 - `tests/livesound.played.test.ts` 16 passed, `tests/shop.take.test.ts` 3, `tests/shop.gags.test.ts` 133 (with the shop's `57ee925d`).
 - Sal's own files (`tests/scene.sal.*`, `men.cuts`, `men.lookstand`, `men.sipcut`): 14 files and 24 tests failed with the hoist and the old head; 13 files and 22 tests with the Pass 19 head and `places.json` written again. `tests/scene.sal.audio-and-perf.test.ts` and one test of `tests/scene.sal.pbr-and-budget.test.ts` passed with the new head; no test failed that had passed before. These are Sal's builder's to mend, not the join's.
 
-New, a meeting point of the table and the hands, mended by nobody yet (the lead, 4:33 PM MT: the table's builder mends it on `agent/blender-table`):
+New, a meeting point of the table and the hands, mended by nobody yet. The lead first gave it to the table's builder (4:33 PM MT), then changed that at 4:43 PM MT (ruling B357): both are the hands unit's to mend, the table's two tips stay as merged, the join mends neither and takes the commit the hands unit names. Until then the two lines stand in the whole-run report as known:
 
 - `tests/hands.twohand.test.ts:336` "right hand registered a felt knock: expected 0 to be greater than or equal to 1". Passes at `62d6a7bf`; fails from the merge of the table's `86e2c8b9` on.
 - `tests/hands.fuzz.test.ts:375` "expected 0 to be greater than 0" (`watchPresses`). Passes at `26a32303`; fails from the merge of the table's `9370dd47` on.
