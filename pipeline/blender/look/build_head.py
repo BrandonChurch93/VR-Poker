@@ -322,11 +322,11 @@ def make_iris_texture(size=256):
     vert_grad = 1.0 - 0.14 * np.clip(v, 0.0, 1.0) + 0.12 * np.clip(-v, 0.0, 1.0)
 
     lum = (0.76 + 0.46 * fibres * (0.45 + 0.55 * mid_ring)) * limbal * inner_ring * vert_grad
-    # Mid-charcoal cool slate sRGB palette calibrated so rendered stroma under upper-lid shadow hits ~#3a3e42-#4d5258
+    # Warm dark charcoal-brown / olive-grey sRGB palette matching F1's poker-table eyes while preserving crisp iris/pupil separation
     rgba = np.ones((size, size, 4), dtype=np.float32)
-    rgba[:, :, 0] = np.clip(0.70 * lum, 0.06, 0.84)
-    rgba[:, :, 1] = np.clip(0.74 * lum, 0.06, 0.87)
-    rgba[:, :, 2] = np.clip(0.77 * lum, 0.07, 0.90)
+    rgba[:, :, 0] = np.clip(0.72 * lum, 0.06, 0.84)
+    rgba[:, :, 1] = np.clip(0.67 * lum, 0.05, 0.79)
+    rgba[:, :, 2] = np.clip(0.58 * lum, 0.04, 0.70)
     return _pack_rgba_image("sal_iris_base", rgba, colorspace="sRGB")
 
 
@@ -1124,15 +1124,15 @@ def builder_shapes(H):
         T = max(1.05, min(cg["taperRadii"], 0.9 * in_from_corner / r))
         q = rho / r
         if MAN == "Sal":
-            # M160 / Try 1 P7: smooth continuous plump lip wrap OVER and UNDER the cigar barrel with ZERO pinched crease
-            # on the medial lower-lip entry (wider smooth medial tangent roll T_eff=1.42, no harsh step cliff!)
+            # M160 / Try 1 P8: smooth continuous plump lip wrap OVER and UNDER the cigar barrel with ZERO pinched rim
+            # on the medial lower-lip entry (broader smooth medial tangent roll T_eff=1.58, gentle fade)
             hs_sign = (rel @ hz) * side
-            med_w = SC.smooth(-0.004, 0.008, hs_sign)
-            T_eff = T + (1.42 - T) * med_w
+            med_w = SC.smooth(-0.005, 0.009, hs_sign)
+            T_eff = T + (1.58 - T) * med_w
             prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(np.maximum(T_eff * T_eff - 1.0, 1e-4)))
-            prof = prof * (1.0 - 0.12 * med_w * SC.smooth(0.85, 1.25, q))
+            prof = prof * (1.0 - 0.08 * med_w * SC.smooth(0.90, 1.35, q))
             # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while wrapping cleanly over/under cigar barrel
-            cigar_side_w = SC.smooth(0.004, 0.022, side * V[:, 0])
+            cigar_side_w = SC.smooth(0.006, 0.024, side * V[:, 0])
             clearance_eff = cg["clearance"] + (0.94 - cg["clearance"]) * cigar_side_w
         else:
             prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
@@ -1169,16 +1169,16 @@ def builder_shapes(H):
         wv = np.abs(v - s_at)
         G = np.maximum(gap - way * s_at, 0.0)
         ease = SC.smooth(0.0, 0.25 * r, gap)
-        reach_eff = max(cg["reachRadii"], 3.4) if MAN == "Sal" else cg["reachRadii"]
+        reach_eff = max(cg["reachRadii"], 3.8) if MAN == "Sal" else cg["reachRadii"]
         fade = 1 - SC.smooth(1.3 * r, reach_eff * r, wv)
         d = up[None] * (way * (np.sqrt(wv ** 2 + G ** 2) - wv) * ease * np.abs(way) * fade * softp)[:, None]
         if MAN == "Sal":
-            # Pull viewer-right upper & lower lip collar forward and slightly along the cigar butt so the lips
-            # visibly wrap OVER and UNDER the cigar rather than meeting a flat clay wall (F1).
-            wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.65 + ax * 0.35
+            # Upper lip drapes smoothly forward over the top of the cigar; lower lip rolls smoothly under without pinching
+            wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.68 + ax * 0.32
             wrap_dir /= np.linalg.norm(wrap_dir)
-            collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.35, rho)) * softp * cigar_side_w
-            d += wrap_dir[None] * (0.0052 * collar_w)[:, None]
+            collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.45, rho)) * softp * cigar_side_w
+            lip_wrap_amt = 0.0056 * (1.0 - lower) + 0.0036 * lower
+            d += wrap_dir[None] * (lip_wrap_amt * collar_w)[:, None]
         else:
             d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
         d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"]] = 0.0
@@ -1490,9 +1490,9 @@ def build_objects(H, names, one_material=False, extra=None):
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
                     u = (th - pa) / max(ia - pa, 1e-6)
-                    # Deep cool charcoal-slate iris fallback vertex colour matching F1
+                    # Warm dark charcoal-brown iris fallback vertex colour matching F1
                     limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                    iris_base = (0.036, 0.041, 0.045) if MAN == "Sal" else CLAY["iris"]
+                    iris_base = (0.044, 0.039, 0.032) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
                     # Subtle warm eyeball sclera ambient occlusion under upper lid, into inner/outer corners & lower rim
