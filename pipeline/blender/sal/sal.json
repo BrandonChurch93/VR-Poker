@@ -1628,7 +1628,7 @@
     "mouthShare": 0.36,
     "mouthHeightM": 0.21
   },
-  "irisHalfAngleDeg": 16.0,
+  "irisHalfAngleDeg": 22.0,
   "stand": {
     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
     "neckRadiusM": [
@@ -2170,7 +2170,7 @@
     "behindTeethM": 0.002,
     "belowEdgeM": -0.006
   },
-  "pupilHalfAngleDeg": 6.6,
+  "pupilHalfAngleDeg": 8.0,
   "eyeRoughness": 0.03,
   "speechJawShare": 1.19,
   "speechJawShareNote": "jawOpen's share in every speech shape of the recipe is taken 1.19 times on Sal. Since the jaw's shapes are the template's own (round 7) his jawOpen opens the lips 33.23 mm; on 2aa71f1 it opened them 38.74 mm, and the widest speech shape (viseme_aa, 0.6 of jawOpen) fell from 26.68 to 22.96 mm (MEASURED with the faces' own code on builds of both). jawOpen itself is not made larger: its stretch is at the limit of B70. viseme_PP and viseme_FF are fitted on the points and do not use this"

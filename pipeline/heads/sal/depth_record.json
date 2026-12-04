@@ -19,9 +19,9 @@
     "blur_sigma_px": 1.2
   },
   "calibration_fit": {
-    "scale_m_per_unit": -0.03328394544348101,
-    "offset_m": 0.1268691988611901,
-    "tilt_m_per_row": -9.091005121063676e-07,
+    "scale_m_per_unit": -0.03187481664644238,
+    "offset_m": 0.12051214070089418,
+    "tilt_m_per_row": -2.035915560839529e-06,
     "row_ref": 286.5,
     "fit_points": [
       {
@@ -30,10 +30,10 @@
           344,
           150
         ],
-        "raw_depth": 4.05329,
+        "raw_depth": 4.04039,
         "target_y_mm": -0.87,
-        "pred_y_mm": -7.92,
-        "err_mm": -7.05
+        "pred_y_mm": -8.0,
+        "err_mm": -7.13
       },
       {
         "landmark": "brow",
@@ -41,10 +41,10 @@
           344,
           240
         ],
-        "raw_depth": 4.22477,
+        "raw_depth": 4.21241,
         "target_y_mm": -24.26,
-        "pred_y_mm": -13.71,
-        "err_mm": 10.55
+        "pred_y_mm": -13.66,
+        "err_mm": 10.59
       },
       {
         "landmark": "nose_root",
@@ -52,10 +52,10 @@
           344,
           278
         ],
-        "raw_depth": 4.44133,
+        "raw_depth": 4.43708,
         "target_y_mm": -20.79,
-        "pred_y_mm": -20.95,
-        "err_mm": -0.16
+        "pred_y_mm": -20.9,
+        "err_mm": -0.11
       },
       {
         "landmark": "nose_tip",
@@ -63,10 +63,10 @@
           344,
           368
         ],
-        "raw_depth": 5.23115,
+        "raw_depth": 5.25257,
         "target_y_mm": -50.24,
-        "pred_y_mm": -47.32,
-        "err_mm": 2.93
+        "pred_y_mm": -47.08,
+        "err_mm": 3.17
       },
       {
         "landmark": "nose_base",
@@ -74,19 +74,19 @@
           344,
           400
         ],
-        "raw_depth": 4.88187,
+        "raw_depth": 4.90203,
         "target_y_mm": -29.45,
-        "pred_y_mm": -35.72,
-        "err_mm": -6.27
+        "pred_y_mm": -35.97,
+        "err_mm": -6.52
       }
     ],
     "diag_pred_y_mm": {
-      "chin_center": -31.21,
-      "second_chin_fullest": -21.56,
-      "cheek_pad_left_fullest": -10.32,
-      "cheek_pad_right_fullest": -7.12,
-      "eye_centre_left": -0.09,
-      "eye_centre_right": 1.85
+      "chin_center": -31.94,
+      "second_chin_fullest": -22.54,
+      "cheek_pad_left_fullest": -11.37,
+      "cheek_pad_right_fullest": -5.77,
+      "eye_centre_left": -0.99,
+      "eye_centre_right": 1.62
     }
   },
   "outputs": {

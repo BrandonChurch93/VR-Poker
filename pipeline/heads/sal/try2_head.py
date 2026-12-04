@@ -296,37 +296,108 @@ def apply_try2_depth_surface(W, part, polys, eyes):
     in_mouth_y = _smooth(-0.034, -0.025, W[:, 1])
     w *= 1.0 - (in_mouth_x * in_mouth_z * in_mouth_y)
 
-    # Keep-out 3: Nose underside / nostrils only (strictly underside normal, never damping nose tip!)
+    # Keep-out 3: Nose underside / nostrils only (strictly nostril floor below Z=-0.039, never damping nose ball!)
     nose_box = (
         (1.0 - _smooth(0.020, 0.030, np.abs(W[:, 0])))
-        * _smooth(-0.048, -0.040, W[:, 2])
-        * (1.0 - _smooth(-0.034, -0.028, W[:, 2]))
+        * _smooth(-0.052, -0.044, W[:, 2])
+        * (1.0 - _smooth(-0.041, -0.037, W[:, 2]))
     )
-    nose_under = _smooth(-0.55, -0.82, N[:, 2]) * nose_box
+    nose_under = _smooth(-0.62, -0.85, N[:, 2]) * nose_box
     w *= 1.0 - nose_under
 
     W[:, 1] = W[:, 1] * (1.0 - w) + y_depth * w
 
+    # Hanging nose ball fullness matching P1 side nose_tip (Y=-50.2mm, Z=-36.4mm)
+    # Depth Anything V2 peaks ~4.5mm higher than P1's hanging ball; fill the lower ball smoothly
+    nose_ball = (
+        skin
+        * np.exp(-((W[:, 0]) / 0.0175) ** 2)
+        * np.exp(-((W[:, 2] + 0.0365) / 0.0115) ** 2)
+        * _smooth(-0.022, -0.034, W[:, 1])
+    )
+    W[:, 1] -= 0.0062 * nose_ball
+    W[:, 2] -= 0.0022 * nose_ball
+
     trans_w = 4.0 * w * (1.0 - w) * skin
+    # Keep nose tip crisp (don't blur away nose ball projection)
+    trans_w *= 1.0 - 0.85 * nose_ball
     if trans_w.max() > 1e-4:
         W = _laplacian_smooth(W, polys, trans_w, iters=3, lam=0.38)
 
-    # Smoothly tuck only the very lowest neck rim below second-chin roll so the full second chin stays round
-    # while preventing any hanging flap on side profile
-    neck_low = skin & (W[:, 2] < -0.108)
+    # Heavy-lidded resting eyes matching F1:
+    # Lower upper eyelid heavily across top ~30% of iris + lift lower lid slightly to hug iris/sclera
+    # (clear_eyes() and fit_blink() run downstream, preserving 0 eyeball points showing at blink=1.0!)
+    for side in ("L", "R"):
+        ec = eyes[side]["c"]
+        er = eyes[side]["r"]
+        dx_e = W[:, 0] - ec[0]
+        dz_e = W[:, 2] - ec[2]
+        d_eye = np.linalg.norm(W - ec, axis=1)
+        upper_lid = (
+            skin
+            * np.exp(-((dx_e) / 0.0195) ** 2)
+            * _smooth(0.0005, 0.0038, dz_e)
+            * (1.0 - _smooth(0.0135, 0.0200, dz_e))
+            * _smooth(ec[1] + 0.004, ec[1] - 0.009, W[:, 1])
+        )
+        # Heavy flat-arched upper lid drape: ~3.4 mm drop over pupil center, slightly fuller toward outer canthus
+        sgn_e = 1.0 if side == "L" else -1.0
+        outer_bias = 1.0 + 0.14 * np.clip((dx_e * sgn_e) / 0.015, -0.5, 1.0)
+        W[:, 2] -= 0.0034 * outer_bias * upper_lid
+        W[:, 1] -= 0.0014 * upper_lid
+
+        lower_lid = (
+            skin
+            * np.exp(-((dx_e) / 0.0165) ** 2)
+            * _smooth(-0.0015, -0.0045, dz_e)
+            * (1.0 - _smooth(-0.0110, -0.0165, dz_e))
+            * _smooth(ec[1] + 0.004, ec[1] - 0.009, W[:, 1])
+        )
+        W[:, 2] += 0.0016 * lower_lid
+        W[:, 1] -= 0.0010 * lower_lid
+
+    # Close any thin mouth-corner dark slit to the left of the cigar (viewer-left / center-left lips)
+    lip_close = (
+        skin
+        * _smooth(-0.036, -0.022, W[:, 0])
+        * (1.0 - _smooth(0.008, 0.022, W[:, 0]))
+        * _smooth(-0.035, -0.055, W[:, 1])
+        * np.exp(-((W[:, 2] + 0.0633) / 0.0095) ** 2)
+    )
+    W[:, 2] += (-0.0633 - W[:, 2]) * (0.62 * lip_close)
+
+    # Soft rounded double chin & lower jowl matching F1 and P1 front profile (rows 380..398)
+    # Note: -Y is front (toward nose), +Y is back (toward nape)!
+    chin_roll = (
+        skin
+        * _smooth(-0.072, -0.095, W[:, 2])
+        * (1.0 - _smooth(-0.125, -0.145, W[:, 2]))
+        * (1.0 - _smooth(0.052, 0.088, np.abs(W[:, 0])))
+        * _smooth(0.020, -0.020, W[:, 1])
+    )
+    W[:, 1] -= 0.016 * chin_roll
+    W[:, 2] -= 0.005 * chin_roll
+
+    # Tuck the lower rear neck rim forward (-Y) below Z=-0.086 so it follows P1's green collar line
+    # cleanly instead of flaring backward past P1 rows 394..398!
+    rear_tuck = (
+        skin
+        * _smooth(0.050, 0.105, W[:, 1])
+        * _smooth(-0.084, -0.118, W[:, 2])
+    )
+    W[:, 1] -= 0.028 * rear_tuck
+
+    # Keep only the extreme collar-tuck rim below Z=-0.132 gently rounded
+    neck_low = skin & (W[:, 2] < -0.132)
     if neck_low.any():
-        W[neck_low, 2] = -0.108 + (W[neck_low, 2] + 0.108) * 0.35
-        front_n = neck_low & (W[:, 1] < 0.020)
-        if front_n.any():
-            nw = _smooth(-0.108, -0.114, W[front_n, 2]) * (1.0 - _smooth(-0.015, 0.020, W[front_n, 1]))
-            W[front_n, 1] += 0.014 * nw
+        W[neck_low, 2] = -0.132 + (W[neck_low, 2] + 0.132) * 0.50
 
     # Mend Step (B) rear-skull outline where volumes_proof_metrics failed on back (p1_row 296..374)
-    back_mend = skin & (W[:, 1] > 0.065) & (W[:, 2] > -0.085) & (W[:, 2] < 0.030)
+    back_mend = skin & (W[:, 1] > 0.065) & (W[:, 2] > -0.095) & (W[:, 2] < 0.030)
     if back_mend.any():
         bw = (
             _smooth(0.065, 0.105, W[back_mend, 1])
-            * _smooth(-0.085, -0.055, W[back_mend, 2])
+            * _smooth(-0.095, -0.055, W[back_mend, 2])
             * (1.0 - _smooth(0.005, 0.030, W[back_mend, 2]))
         )
         W[back_mend, 0] *= (1.0 + 0.055 * bw)
@@ -429,6 +500,12 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
         shutil.copyfile(APPROVED_P1, tmp_p1)
 
     f1_arr = _gentle_delight_f1(_load_png_srgb255(clean_f1_path), sil_l, sil_r)
+    # Dilate F1 face skin outward past sil_l / sil_r by ~18 px so grey studio background (218)
+    # NEVER bleeds onto the sides of the cheeks during UV projection!
+    f1_h, f1_w = f1_arr.shape[:2]
+    yy_f, xx_f = np.mgrid[0:f1_h, 0:f1_w]
+    f1_fg = (yy_f >= 46) & (yy_f <= 638) & (xx_f >= sil_l[:, None] + 4.0) & (xx_f <= sil_r[:, None] - 4.0)
+    f1_arr = _dilate_uv_gutters(f1_arr, f1_fg, iters=20)
     p1_arr = _load_png_srgb255(tmp_p1)
 
     f1_cheek = f1_arr[330:410, 180:250].mean(axis=(0, 1))
@@ -436,6 +513,8 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     p1_cheek = p1_arr[315:365, 1300:1355].mean(axis=(0, 1))
     p1_tone = np.clip(f1_cheek / np.maximum(p1_cheek, 20.0), 0.85, 1.20)
     p1_arr_matched = np.clip(p1_arr * p1_tone[None, None, :], 0.0, 255.0)
+    p1_ear_skin = p1_arr_matched[340:366, 1212:1236].mean(axis=(0, 1))
+    p1_hair_base = p1_arr_matched[242:272, 1150:1245].mean(axis=(0, 1))
 
     V = H["verts"]
     polys = H["polys"]
@@ -450,8 +529,14 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     e0, e1 = ear_poly_range if ear_poly_range else (-1, -1)
     h0, h1 = hair_poly_range if hair_poly_range else (-1, -1)
 
-    ear_y0, ear_y1 = 0.050, 0.122
-    ear_z0, ear_z1 = -0.075, 0.015
+    # Measure actual ear bounding box from ear polygons for exact P1 ear anatomy mapping
+    if e0 >= 0 and e1 > e0:
+        ear_vidx = sorted({vi for pi in range(e0, e1) for vi in polys[pi]})
+        ear_y0, ear_y1 = float(V[ear_vidx, 1].min()), float(V[ear_vidx, 1].max())
+        ear_z0, ear_z1 = float(V[ear_vidx, 2].min()), float(V[ear_vidx, 2].max())
+    else:
+        ear_y0, ear_y1 = 0.050, 0.122
+        ear_z0, ear_z1 = -0.075, 0.015
     hair_z0, hair_z1 = -0.068, 0.055
     y_c_hair = 0.072
 
@@ -466,23 +551,38 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     for pi, p in enumerate(polys):
         if e0 <= pi < e1:
             pid = 1
+            pts_e = V[list(p)]
+            fn_e = np.cross(pts_e[1] - pts_e[0], pts_e[2] - pts_e[0])
+            fn_e_len = float(np.linalg.norm(fn_e))
+            if fn_e_len > 1e-12:
+                fn_e = fn_e / fn_e_len
             is_left = V[p[0], 0] >= 0.0
-            u_lo, u_hi = (0.745, 0.860) if is_left else (0.875, 0.990)
+            is_back = float(fn_e[1]) > 0.25
+            # Split front/outer ear vs back-of-ear into non-overlapping UV sub-boxes so they NEVER overwrite each other!
+            if is_left:
+                u_lo, u_hi = (0.742, 0.800) if not is_back else (0.806, 0.862)
+            else:
+                u_lo, u_hi = (0.872, 0.930) if not is_back else (0.936, 0.992)
             uvp = []
             for vi in p:
-                ty = np.clip((V[vi, 1] - ear_y0) / (ear_y1 - ear_y0), 0.0, 1.0)
-                tz = np.clip((V[vi, 2] - ear_z0) / (ear_z1 - ear_z0), 0.0, 1.0)
+                ty = np.clip((V[vi, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
+                tz = np.clip((V[vi, 2] - ear_z0) / max(ear_z1 - ear_z0, 1e-5), 0.0, 1.0)
                 uvp.append((float(u_lo + ty * (u_hi - u_lo)), float(0.22 + tz * 0.27)))
             new_uvs.append(tuple(uvp))
             parts_poly.append(pid)
         elif h0 <= pi < h1:
             pid = 2
-            # Check if this hair polygon is on the outer visible shell (not the hidden inner cap inside the skull!)
+            # Include outer wall AND front/top/bottom bevel edges so ZERO sawtooth black triangles appear!
             pts_p = V[list(p)]
             ctr_p = pts_p.mean(axis=0)
             fn = np.cross(pts_p[1] - pts_p[0], pts_p[2] - pts_p[0])
+            fn_len = float(np.linalg.norm(fn))
+            if fn_len > 1e-12:
+                fn = fn / fn_len
             rad_dir = np.array([ctr_p[0], ctr_p[1] - y_c_hair, 0.0])
-            is_outer = float(np.dot(fn, rad_dir)) > 0.0 and float(np.linalg.norm(rad_dir)) > 0.045
+            rad_len = float(np.linalg.norm(rad_dir))
+            rad_unit = rad_dir / max(rad_len, 1e-8)
+            is_outer = float(np.dot(fn, rad_unit)) > -0.58 and rad_len > 0.035
             if is_outer:
                 uvp = []
                 for vi in p:
@@ -492,8 +592,8 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
                     uvp.append((float(0.750 + tu * 0.240), float(0.54 + tv * 0.44)))
                 new_uvs.append(tuple(uvp))
             else:
-                # Park hidden inner cap in a tiny corner so it NEVER overwrites the outer hair surface!
-                new_uvs.append(tuple((0.742, 0.522) for _ in p))
+                # Park truly hidden inner cap in a solid hair-colored UV box (painted below with valid=True)
+                new_uvs.append(tuple((0.735, 0.515) for _ in p))
             parts_poly.append(pid)
         else:
             pn = str(part[p[0]])
@@ -545,26 +645,34 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     dx_f1 = np.abs(fx - 344.0)
     f1_in = (
         _smooth(46.0, 56.0, fy)
-        * (1.0 - _smooth(612.0, 636.0, fy))
-        * _smooth(6.0, 26.0, f1_edge_d)
-        * (1.0 - _smooth(540.0, 585.0, fy) * _smooth(155.0, 210.0, dx_f1))
+        * (1.0 - _smooth(618.0, 648.0, fy))
+        * _smooth(12.0, 34.0, f1_edge_d)
+        * (1.0 - _smooth(545.0, 595.0, fy) * _smooth(155.0, 210.0, dx_f1))
     )
-    w_f1 = f1_in * _smooth(-0.08, -0.45, NM[:, 1]) * (1.0 - _smooth(0.020, 0.055, P[:, 1]))
+    # On the central face (nose/nostrils/lips/eyes), relax normal threshold so nostril wings sample F1 cleanly
+    front_center = (1.0 - _smooth(0.045, 0.072, np.abs(P[:, 0]))) * (1.0 - _smooth(-0.005, 0.025, P[:, 1]))
+    n_f1_std = _smooth(-0.08, -0.45, NM[:, 1])
+    n_f1_ctr = _smooth(0.15, -0.20, NM[:, 1])
+    w_f1 = f1_in * (n_f1_std * (1.0 - front_center) + n_f1_ctr * front_center) * (1.0 - _smooth(0.022, 0.058, P[:, 1]))
 
     # 2. P1 Side projection
     psx, psy = world_to_p1_side(P, cp)
     psy_i = np.clip(np.round(psy).astype(np.int32), 0, p1_h - 1)
-    psx_c = np.clip(psx, p1s_l[psy_i] + 4.0, p1s_r[psy_i] - 4.0)
+    # Clamp right edge of P1 side safely inside cheek/chin (never past x=1388 in cigar rows 365..415!)
+    p1s_r_clean = np.where((psy_i >= 365) & (psy_i <= 415), np.minimum(p1s_r[psy_i], 1384.0), p1s_r[psy_i])
+    psx_c = np.clip(psx, p1s_l[psy_i] + 4.0, p1s_r_clean - 4.0)
     psy_c = np.clip(psy, 180.0, 445.0)
     c_p1s = _bilinear_sample(p1_arr_matched, psx_c, psy_c)
-    p1s_edge_d = np.minimum(psx - p1s_l[psy_i], p1s_r[psy_i] - psx)
-    p1s_cigar_avoid = 1.0 - _smooth(1345.0, 1365.0, psx) * _smooth(352.0, 372.0, psy)
+    p1s_edge_d = np.minimum(psx - p1s_l[psy_i], p1s_r_clean - psx)
+    # Strictly avoid P1's open mouth / cigar zone ONLY (x > 1368, y = 365..405), never wiping out the lower cheek!
+    p1s_cigar_avoid = 1.0 - _smooth(1366.0, 1380.0, psx) * _smooth(362.0, 372.0, psy) * (1.0 - _smooth(398.0, 410.0, psy))
     w_p1s = (
         _smooth(178.0, 190.0, psy)
-        * (1.0 - _smooth(420.0, 455.0, psy))
+        * (1.0 - _smooth(425.0, 460.0, psy))
         * _smooth(-8.0, 12.0, p1s_edge_d)
         * p1s_cigar_avoid
         * _smooth(0.18, 0.58, np.abs(NM[:, 0]))
+        * (1.0 - 0.95 * front_center)
     )
 
     # 3. P1 Back projection
@@ -581,34 +689,75 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
         * _smooth(0.10, 0.48, NM[:, 1])
     )
 
-    # Suppress side/back bleed onto the clean front face (eliminates any brow/eye ghosting)
+    # Suppress side/back bleed onto the clean front face (eliminates any brow/eye/nostril ghosting)
     front_dom = (1.0 - np.clip(w_f1, 0.0, 1.0)) ** 2
     w_p1s = w_p1s * front_dom
     w_p1b = w_p1b * front_dom
 
+    # Ears: map actual ear (Y, Z) bounding box cleanly onto P1's verified ear anatomy box (x=1198..1250, y=286..372)
+    # Zero dark hair bleed and zero back-of-head bleed!
     is_ear = PM == 1
-    # Clamp ear sampling to P1's clean clay ear region (avoids dark hair bleed onto upper ear rim!)
     if is_ear.any():
-        psx_ear = np.clip(psx[is_ear], 1172.0, 1236.0)
-        psy_ear = np.clip(psy[is_ear], 298.0, 382.0)
-        c_p1s[is_ear] = _bilinear_sample(p1_arr_matched, psx_ear, psy_ear)
-    w_f1 = np.where(is_ear, w_f1 * 0.15, w_f1)
-    w_p1s = np.where(is_ear, np.maximum(w_p1s, 0.85 * (1.0 - _smooth(0.25, 0.65, NM[:, 1]))), w_p1s)
-    w_p1b = np.where(is_ear, np.maximum(w_p1b, 0.85 * _smooth(0.25, 0.65, NM[:, 1])), w_p1b)
+        ey_t = np.clip((P[is_ear, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
+        ez_t = np.clip((P[is_ear, 2] - ear_z0) / max(ear_z1 - ear_z0, 1e-5), 0.0, 1.0)
+        psx_ear = 1248.0 - ey_t * (1248.0 - 1200.0)
+        psy_ear = 370.0 - ez_t * (370.0 - 288.0)
+        c_ear_front = _bilinear_sample(p1_arr_matched, psx_ear, psy_ear)
+        ear_back_w = _smooth(0.20, 0.65, NM[is_ear, 1])[:, None]
+        c_p1s[is_ear] = c_ear_front * (1.0 - ear_back_w) + p1_ear_skin[None, :] * ear_back_w
+    w_f1 = np.where(is_ear, 0.0, w_f1)
+    w_p1s = np.where(is_ear, 1.0, w_p1s)
+    w_p1b = np.where(is_ear, 0.0, w_p1b)
 
-    # Hair: strictly from P1 side & P1 back combed hair pixels (never project front face/eyes or bare temple skin onto hair!)
+    # Hair: synthesize clean, smooth combed-hair texture directly from P1's pure hair swatch
+    # (x=1146..1188, y=262..332 — 100% pure combed brown-grey hair with zero skin and zero ear!)
+    # Mapped seamlessly along continuous head azimuth and vertical height -> zero horizontal banding,
+    # zero ear-skin bleed, and zero temple sawtooth artifacts!
     is_hair = PM == 2
     if is_hair.any():
-        # Gently clamp side hair vertical coord into P1's combed hair band above/behind ear
-        psx_h = np.clip(psx[is_hair], 1126.0, 1260.0)
-        psy_h = np.clip(psy[is_hair], 232.0, 310.0)
-        c_p1s[is_hair] = _bilinear_sample(p1_arr_matched, psx_h, psy_h)
-        pbx_h = np.clip(pbx[is_hair], 1860.0, 2038.0)
-        pby_h = np.clip(pby[is_hair], 255.0, 345.0)
-        c_p1b[is_hair] = _bilinear_sample(p1_arr_matched, pbx_h, pby_h)
+        swatch = p1_arr_matched[262:332, 1146:1188, :]  # (70, 42, 3) pure combed hair
+        sh_h, sh_w = swatch.shape[:2]
+        # Mirror-tile horizontally so seam is invisible
+        swatch_tile = np.concatenate([swatch, swatch[:, ::-1, :]], axis=1)  # (70, 84, 3)
+        tw = swatch_tile.shape[1]
+        ph_pts = P[is_hair]
+        # Continuous azimuth around hair center (y_c_hair = 0.072) -> flows smoothly from temple to nape
+        ang_h = np.arctan2(np.abs(ph_pts[:, 0]), ph_pts[:, 1] - y_c_hair)  # [0, pi]
+        u_tile = (ang_h / math.pi * 2.4 * tw) % (tw - 1.0)
+        # Vertical coordinate along hair height with gentle natural combed tilt toward the nape
+        v_norm = np.clip((ph_pts[:, 2] - (hair_z0 - 0.01)) / max(hair_z1 - hair_z0 + 0.02, 1e-4), 0.0, 1.0)
+        v_tile = np.clip((1.0 - v_norm) * (sh_h - 1.0), 0.0, sh_h - 1.0)
+        c_hair = _bilinear_sample(swatch_tile, u_tile, v_tile)
+        # Subtle top-to-bottom natural studio shading matching P1/F1
+        shade_h = (0.88 + 0.16 * v_norm)[:, None]
+        c_hair = np.clip(c_hair * shade_h, 0.0, 255.0)
+        c_p1s[is_hair] = c_hair
+        c_p1b[is_hair] = c_hair
     w_f1 = np.where(is_hair, 0.0, w_f1)
-    w_p1s = np.where(is_hair, np.maximum(w_p1s, 0.85 * _smooth(0.10, 0.45, np.abs(NM[:, 0]))), w_p1s)
-    w_p1b = np.where(is_hair, np.maximum(w_p1b, 0.85 * _smooth(0.10, 0.45, NM[:, 1])), w_p1b)
+    w_p1s = np.where(is_hair, 1.0, w_p1s)
+    w_p1b = np.where(is_hair, 0.0, w_p1b)
+
+    # Clean up any dark nostril-shadow blotch landing on the outer viewer-right nostril wing
+    nostril_wing = (
+        (PM == 0)
+        & (P[:, 0] > 0.011)
+        & (P[:, 0] < 0.032)
+        & (P[:, 1] < -0.052)
+        & (P[:, 2] > -0.044)
+        & (P[:, 2] < -0.024)
+    )
+    if nostril_wing.any():
+        lum_nw = 0.299 * c_f1[nostril_wing, 0] + 0.587 * c_f1[nostril_wing, 1] + 0.114 * c_f1[nostril_wing, 2]
+        dark_nw = _smooth(118.0, 62.0, lum_nw)[:, None]
+        clean_nw = (f1_cheek * 0.74)[None, :]
+        c_f1[nostril_wing] = c_f1[nostril_wing] * (1.0 - 0.85 * dark_nw) + clean_nw * (0.85 * dark_nw)
+
+    # Clean up any P1 hair shadow bleeding onto the bald scalp skin directly above the hair mesh (Side view)
+    scalp_above_hair = (PM == 0) & (P[:, 2] > 0.004) & (psx < 1278.0) & (psy < 276.0)
+    if scalp_above_hair.any():
+        lum_sc = 0.299 * c_p1s[scalp_above_hair, 0] + 0.587 * c_p1s[scalp_above_hair, 1] + 0.114 * c_p1s[scalp_above_hair, 2]
+        dark_sc = _smooth(175.0, 128.0, lum_sc)[:, None]
+        c_p1s[scalp_above_hair] = c_p1s[scalp_above_hair] * (1.0 - dark_sc) + f1_dome[None, :] * dark_sc
 
     # Top of bald dome: keep smooth blending from F1 forehead & P1 side/back crown
     dome_top = (PM == 0) * _smooth(0.045, 0.085, P[:, 2]) * _smooth(0.50, 0.90, NM[:, 2])
@@ -617,7 +766,7 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
 
     w_sum = w_f1 + w_p1s + w_p1b
     skin_fb = f1_cheek[None, :] * (1.0 - _smooth(0.02, 0.07, P[:, 2])[:, None]) + f1_dome[None, :] * _smooth(0.02, 0.07, P[:, 2])[:, None]
-    fallback_rgb = np.where(is_hair[:, None], np.array([104.0, 82.0, 70.0], dtype=np.float32), skin_fb)
+    fallback_rgb = np.where(is_hair[:, None], p1_hair_base[None, :], skin_fb)
     w_fb = np.clip(0.05 - w_sum, 0.0, 0.05)
     denom = np.maximum(w_sum + w_fb, 1e-6)
 
@@ -629,6 +778,12 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     ) / denom[:, None]
 
     albedo[sy, sx] = np.clip(c_blend, 0.0, 255.0)
+
+    # Paint solid hair-colored patch for parked interior hair cap UVs (0.735, 0.515) so zero black pixels ever show
+    hx0, hx1 = int(0.728 * tex_size), int(0.744 * tex_size)
+    hy0, hy1 = int((1.0 - 0.525) * tex_size), int((1.0 - 0.505) * tex_size)
+    albedo[hy0:hy1, hx0:hx1] = p1_hair_base
+    valid[hy0:hy1, hx0:hx1] = True
 
     def _lin_to_srgb255(rgb):
         out = []
@@ -666,24 +821,29 @@ def make_f1_iris_texture(size=256):
     yy, xx = np.mgrid[-22:23, -22:23].astype(np.float32)
     rr = np.hypot(xx, yy)
     lum = 0.299 * patch[..., 0] + 0.587 * patch[..., 1] + 0.114 * patch[..., 2]
-    iris_ring = (rr >= 7.0) & (rr <= 15.0) & (lum < 0.35)
+    iris_ring = (rr >= 8.0) & (rr <= 15.0) & (lum >= 0.14) & (lum < 0.40)
     limbal_ring = (rr >= 15.0) & (rr <= 19.0) & (lum < 0.30)
-    c_iris = patch[iris_ring].mean(axis=0) if iris_ring.any() else np.array([0.22, 0.21, 0.20])
+    c_iris = patch[iris_ring].mean(axis=0) if iris_ring.any() else np.array([0.26, 0.24, 0.22])
     c_limbal = patch[limbal_ring].mean(axis=0) if limbal_ring.any() else np.array([0.11, 0.11, 0.11])
 
     def _s2l(c):
         return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
 
-    lin_iris = _s2l(c_iris)
-    lin_limbal = _s2l(c_limbal)
+    # Warm slate-grey-brown iris ring matching F1's clearly visible iris around the dark pupil
+    lin_iris = np.maximum(_s2l(c_iris) * 1.65, np.array([0.095, 0.090, 0.086], dtype=np.float32))
+    lin_limbal = np.minimum(_s2l(c_limbal), np.array([0.016, 0.015, 0.015], dtype=np.float32))
 
     yy2, xx2 = np.mgrid[0:size, 0:size].astype(np.float32)
     u = (xx2 + 0.5) / size * 2.0 - 1.0
     v = (yy2 + 0.5) / size * 2.0 - 1.0
     r = np.hypot(u, v)
-    t_limb = _smooth(0.68, 0.96, r)
-    rgb = lin_iris[None, None, :] * (1.0 - t_limb[..., None]) + lin_limbal[None, None, :] * t_limb[..., None]
-    t_pup = 1.0 - _smooth(0.36, 0.44, r)
+    ang = np.arctan2(v, u)
+    # Subtle radial iris fiber variation + gentle upper-lid shadow gradient across top of iris
+    fibers = 1.0 + 0.12 * np.sin(ang * 28.0) + 0.07 * np.sin(ang * 47.0 + 1.1)
+    top_shade = 1.0 - 0.25 * _smooth(0.15, 0.90, v)
+    t_limb = _smooth(0.72, 0.96, r)
+    rgb = (lin_iris[None, None, :] * (fibers * top_shade)[..., None]) * (1.0 - t_limb[..., None]) + lin_limbal[None, None, :] * t_limb[..., None]
+    t_pup = 1.0 - _smooth(0.34, 0.42, r)
     rgb = rgb * (1.0 - t_pup[..., None]) + 0.001 * t_pup[..., None]
 
     rgba = np.concatenate([np.clip(rgb, 0.0, 1.0), np.ones((size, size, 1), dtype=np.float32)], axis=-1)

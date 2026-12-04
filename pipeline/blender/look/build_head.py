@@ -1469,22 +1469,25 @@ def build_objects(H, names, one_material=False, extra=None):
                 if th <= pa + 1e-9:
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
-                    u = (th - pa) / max(ia - pa, 1e-6)
-                    # Warm dark charcoal-brown iris fallback vertex colour matching F1
-                    limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                    iris_base = (0.044, 0.039, 0.032) if MAN == "Sal" else CLAY["iris"]
-                    C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
+                    if iris_img is not None:
+                        # glTF 2.0 multiplies baseColorTexture by COLOR_0: keep white so sal_try2_iris shows at true tone!
+                        C.append((1.0, 1.0, 1.0))
+                    else:
+                        u = (th - pa) / max(ia - pa, 1e-6)
+                        limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
+                        iris_base = (0.044, 0.039, 0.032) if MAN == "Sal" else CLAY["iris"]
+                        C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
-                    # Subtle warm eyeball sclera ambient occlusion under upper lid, into inner/outer corners & lower rim
-                    # (matches F1's warm shaded clay sclera while keeping center sclera clean and crisp!)
-                    u_top = max(0.0, min(1.0, (zn - 0.02) / 0.36))
-                    top_k = 1.0 - 0.44 * (u_top ** 1.25)
-                    u_bot = max(0.0, min(1.0, (-zn - 0.12) / 0.42))
-                    bot_k = 1.0 - 0.22 * (u_bot ** 1.35)
-                    u_cor = max(0.0, min(1.0, (xn - 0.34) / 0.44))
-                    corner_k = 1.0 - 0.36 * (u_cor ** 1.30)
+                    # Warm shaded clay sclera matching F1 (never glaring stark pure white!)
+                    # Stronger warm ambient occlusion under the heavy upper lid & into inner/outer corners
+                    u_top = max(0.0, min(1.0, (zn + 0.04) / 0.36))
+                    top_k = 1.0 - 0.54 * (u_top ** 1.15)
+                    u_bot = max(0.0, min(1.0, (-zn - 0.10) / 0.42))
+                    bot_k = 1.0 - 0.24 * (u_bot ** 1.35)
+                    u_cor = max(0.0, min(1.0, (xn - 0.30) / 0.44))
+                    corner_k = 1.0 - 0.38 * (u_cor ** 1.30)
                     k = top_k * bot_k * corner_k
-                    eye_white = (0.85, 0.80, 0.76) if MAN == "Sal" else CLAY["eye"]
+                    eye_white = (0.58, 0.52, 0.49) if MAN == "Sal" else CLAY["eye"]
                     # Slight warm tint shift in AO corners/upper shadow so sclera reads warm like F1, never stark grey
                     ao_amt = 1.0 - k
                     warm_r = 1.0 + 0.04 * ao_amt

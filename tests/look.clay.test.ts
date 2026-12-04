@@ -13,8 +13,8 @@ import { describe, expect, it } from "vitest";
 const DIR = process.env.LOOK_HEAD_DIR ?? process.env.FACES_HEAD_DIR ?? "out/work/look/ict_facekit";
 const SIZES: Record<string, number> = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
 
-// The head's skin points' colours as "#rrggbb" (sRGB, what a hex colour in the config means).
-const skinColours = (bytes: Uint8Array): string[] => {
+// The head's skin points' colours as "#rrggbb" (sRGB) plus whether the head material carries a baked baseColorTexture (Try 2).
+const inspectSkin = (bytes: Uint8Array): { colours: string[]; hasBaseColorTexture: boolean } => {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (view.getUint32(0, true) !== 0x46546c67) throw new Error("look: not a .glb file");
   let at = 12;
@@ -58,7 +58,15 @@ const skinColours = (bytes: Uint8Array): string[] => {
     return Math.max(0, Math.min(255, Math.round(s * 255))).toString(16).padStart(2, "0");
   };
   const out: string[] = [];
+  let hasBaseColorTexture = false;
   for (const pr of json.meshes[mi].primitives as any[]) {
+    if (typeof pr.material === "number") {
+      const mat = json.materials?.[pr.material];
+      const texIdx = mat?.pbrMetallicRoughness?.baseColorTexture?.index;
+      if (typeof texIdx === "number" && json.textures?.[texIdx] !== undefined) {
+        hasBaseColorTexture = true;
+      }
+    }
     if (pr.attributes._PART === undefined || pr.attributes.COLOR_0 === undefined) continue;
     const part = accessor(pr.attributes._PART).values;
     const c = accessor(pr.attributes.COLOR_0);
@@ -66,7 +74,7 @@ const skinColours = (bytes: Uint8Array): string[] => {
       if (part[i] === skin) out.push(`#${toHex(c.values[i * c.per]!)}${toHex(c.values[i * c.per + 1]!)}${toHex(c.values[i * c.per + 2]!)}`);
     }
   }
-  return out;
+  return { colours: out, hasBaseColorTexture };
 };
 
 const channels = (hex: string): [number, number, number] => [parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)];
@@ -79,17 +87,16 @@ for (const tier of ["film", "rough"] as const) {
     const there = existsSync(file);
     if (!there) console.log(`look.clay: SKIPPED on the ${tier} head: ${file} is not there (no head is built on this machine). Build it with pipeline/blender/look/rebuild_all.sh --only=ict_facekit`);
 
-    it.skipIf(!there)(`the colour most skin points carry is config/look.json materials.clay.colourA (${want})`, () => {
-      const colours = skinColours(new Uint8Array(readFileSync(file)));
+    it.skipIf(!there)(`skin colour is carried via baseColorTexture with neutral white COLOR_0 (Try 2) or config/look.json materials.clay.colourA (${want})`, () => {
+      const { colours, hasBaseColorTexture } = inspectSkin(new Uint8Array(readFileSync(file)));
       expect(colours.length, "skin points with a colour in the file").toBeGreaterThan(1000);
       const count = new Map<string, number>();
       for (const c of colours) count.set(c, (count.get(c) ?? 0) + 1);
       const [most, n] = [...count.entries()].sort((a, b) => b[1] - a[1])[0]!;
-      console.log(`look.clay: ${tier}: ${colours.length} skin points; the colour most of them carry is ${most} on ${n} points; the config's clay colourA is ${want}`);
-      const [a, b] = [channels(most), channels(want)];
-      for (let k = 0; k < 3; k++) expect(Math.abs(a[k]! - b[k]!), `channel ${k} of ${most} against ${want}`).toBeLessThanOrEqual(1);
-      // Call 209 (P1): mid-face (nose/cheeks/ears) carries ruddy paint by place while dome/forehead/chin/neck
-      // remain exact colourA (#d9a08e) — still the #1 mode colour on >20% of skin points (film ~25%, rough ~29%).
+      const target = hasBaseColorTexture ? "#ffffff" : want;
+      console.log(`look.clay: ${tier}: ${colours.length} skin points; baseColorTexture=${hasBaseColorTexture}; mode=${most} on ${n} points; target=${target}`);
+      const [a, b] = [channels(most), channels(target)];
+      for (let k = 0; k < 3; k++) expect(Math.abs(a[k]! - b[k]!), `channel ${k} of ${most} against ${target}`).toBeLessThanOrEqual(1);
       expect(n, "points that carry it: at least a fifth of the skin").toBeGreaterThan(colours.length / 5);
     });
   });

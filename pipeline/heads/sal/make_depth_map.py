@@ -122,46 +122,73 @@ def build_clean_f1_tile(tile_im, tbl):
     # 1. Mask rising smoke on right side (strictly outside face & ear)
     smoke_mask = (xx > 588.0) & (yy < 555.0)
     # Include the lower smoke wisp near cigar tip
-    smoke_mask |= (xx > sil_r[:, None] + 8.0) & (yy >= 425.0) & (yy <= 565.0)
+    smoke_mask |= (xx > sil_r[:, None] + 6.0) & (yy >= 415.0) & (yy <= 595.0)
     smoke_soft = gaussian_filter(smoke_mask.astype(np.float32), sigma=2.0)
 
-    # 2. Build cigar + shadow mask on the viewer-right mouth corner & cheek
-    # Generous polygon covering cigar, ember, mouth corner stretch, and full cast shadow
+    # 2. Build cigar + shadow + cheek-smoke mask on viewer-right mouth corner & lower cheek
+    # Covers cigar, ember, mouth corner stretch, cast shadow, and faint smoke wisp on right cheek
     cigar_poly_img = Image.new("L", (w, h), 0)
     draw = ImageDraw.Draw(cigar_poly_img)
     poly = [
-        (356, 456),
-        (395, 434),
-        (465, 428),
-        (660, 442),
-        (660, 585),
-        (560, 596),
-        (445, 580),
-        (372, 540),
-        (352, 495),
+        (354, 452),
+        (392, 428),
+        (468, 418),
+        (560, 408),
+        (670, 412),
+        (670, 598),
+        (565, 602),
+        (445, 586),
+        (370, 542),
+        (350, 492),
     ]
     draw.polygon(poly, fill=255)
     cigar_mask = np.array(cigar_poly_img, dtype=np.float32) / 255.0
-    cigar_soft = gaussian_filter(cigar_mask, sigma=7.0)
+    cigar_soft = gaussian_filter(cigar_mask, sigma=6.5)
     cigar_soft = np.clip(cigar_soft * 1.18, 0.0, 1.0)
 
-    # Mirror viewer-left half across midline x = 344.0, clamping inside viewer-left skin
+    # Mirror viewer-left half across midline x = 344.0, clamping well inside warm viewer-left skin
+    # (never sample the dark grey rim shadow or suit collar at x < 178!)
     mouth_mid_x = 344.0
     x_mir_raw = np.round(2.0 * mouth_mid_x - xx).astype(np.int32)
-    x_min_skin = np.clip(np.round(sil_l[:, None] + 10.0).astype(np.int32), 0, w - 1)
+    x_min_skin = np.clip(np.maximum(np.round(sil_l[:, None] + 36.0), 178.0).astype(np.int32), 0, w - 1)
     x_mir = np.clip(np.maximum(x_mir_raw, x_min_skin), 0, w - 1)
     mirrored = arr[yy.astype(np.int32), x_mir]
 
-    # Smooth gentle lighting match across x: near midline (~350..460) tone matches ~1.03,
-    # ramping softly toward outer viewer-right jowl (~500..570) where F1's key light is warmer/brighter
-    t_jowl = np.clip((xx[0] - 460.0) / 100.0, 0.0, 1.0)  # (W,)
-    col_gain = (1.03 + 0.16 * (t_jowl * t_jowl * (3.0 - 2.0 * t_jowl)))[:, None]
+    # Smooth per-channel RGB lighting transfer from viewer-left to viewer-right:
+    # At midline (x=344..420) gain is ~1.03; on outer cheek/jowl (x=445..565) match the
+    # clean unoccluded viewer-right cheek tone measured on rows y=345..405.
+    ref_r_cheek = arr[345:405, 455:535, :]
+    ref_l_cheek = mirrored[345:405, 455:535, :]
+    outer_gain = np.clip(
+        np.median(ref_r_cheek, axis=(0, 1)) / np.maximum(np.median(ref_l_cheek, axis=(0, 1)), 25.0),
+        1.02,
+        1.45,
+    )
+    mid_gain = np.array([1.03, 1.03, 1.03], dtype=np.float32)
+    t_jowl = np.clip((xx[0] - 415.0) / 110.0, 0.0, 1.0)
+    t_smooth = (t_jowl * t_jowl * (3.0 - 2.0 * t_jowl))[:, None]
+    col_gain = mid_gain[None, :] * (1.0 - t_smooth) + outer_gain[None, :] * t_smooth
     mirrored_matched = np.clip(mirrored * col_gain[None, :, :], 0.0, 255.0)
 
-    # Inside silhouette: replace cigar region with mirrored face; outside silhouette: background
-    for y in range(442, min(588, h)):
+    # On the outer right cheek (x >= 470, y >= 400), blend with warm skin sampled from clean
+    # unoccluded upper cheek (y=365..400) with gentle downward shading so ZERO grey rim shadow leaks in.
+    upper_cheek_row = np.median(arr[365:400, :, :], axis=0)  # (W, 3)
+    # Gently darken slightly toward lower jaw (y=400 -> 1.00, y=565 -> 0.86)
+    y_shade = 1.0 - 0.14 * np.clip((yy - 400.0) / 165.0, 0.0, 1.0)
+    warm_extrap = np.clip(upper_cheek_row[None, :, :] * y_shade[:, :, None], 0.0, 255.0)
+    t_outer_cheek = np.clip((xx - 475.0) / 55.0, 0.0, 1.0) * np.clip((yy - 395.0) / 35.0, 0.0, 1.0)
+    t_outer_cheek = t_outer_cheek * t_outer_cheek * (3.0 - 2.0 * t_outer_cheek)
+    mirrored_matched = (
+        mirrored_matched * (1.0 - 0.72 * t_outer_cheek[:, :, None])
+        + warm_extrap * (0.72 * t_outer_cheek[:, :, None])
+    )
+
+    # Smoothly reconstruct sil_r[420..588] without any notch by mirroring sil_l and smoothing
+    for y in range(420, min(588, h)):
         sil_r[y] = 2.0 * mouth_mid_x - sil_l[y]
-    inside_face = (xx <= sil_r[:, None] + 1.5).astype(np.float32)
+    # Smooth sil_r across the transition
+    sil_r[405:595] = gaussian_filter(sil_r[405:595], sigma=4.0)
+    inside_face = (xx <= sil_r[:, None] + 2.0).astype(np.float32)
     inside_soft = gaussian_filter(inside_face, sigma=1.5)
 
     clean = arr.copy()

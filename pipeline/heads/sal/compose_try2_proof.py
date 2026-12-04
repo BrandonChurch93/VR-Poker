@@ -20,9 +20,12 @@ TABLE_PATH = os.path.join(REPO, "pipeline", "blender", "look", "sal_table.json")
 TRY2_WORK = os.path.join(REPO, "out", "work", "try2")
 SEAT_IMG = os.path.join(REPO, "out", "work", "sal", "stills", "seated.film.v1cam.png")
 
-APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 1920x1920.png")
+APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 2400x1792.png")
 APPROVED_P1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
-APPROVED_V1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 V1 - 1920x1080.png")
+APPROVED_V1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 V1 - 2720x1530.png")
+
+PASS_NUM = 2
+PASS_TAG = f"p{PASS_NUM}"
 
 
 def _copy_approved():
@@ -70,7 +73,7 @@ def compose_front(f1_tile, built_front, out_dir, tag):
     pair = Image.new("RGB", (w * 2, h), (218, 218, 218))
     pair.paste(f1, (0, 0))
     pair.paste(bt, (w, 0))
-    pair.save(os.path.join(out_dir, "try2_p1_front_pair_only.png"))
+    pair.save(os.path.join(out_dir, f"try2_{PASS_TAG}_front_pair_only.png"))
 
     # 2. Split on exact midline x = 347.5 (left half F1, right half Built)
     mid = 348
@@ -108,13 +111,13 @@ def compose_front(f1_tile, built_front, out_dir, tag):
     f_cap = _font(20)
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass 1 — Front vs F1 (1:1 700x740, commit {tag})  |  sil L max {max(sil_l_errs or [0]):.1f}px  R max {max(sil_r_errs or [0]):.1f}px",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Front vs F1 (1:1 700x740, commit {tag})  |  sil L max {max(sil_l_errs or [0]):.1f}px  R max {max(sil_r_errs or [0]):.1f}px",
         fill=(25, 25, 25),
         font=f_hdr,
     )
     panels = [
         ("Approved F1 (rest tile)", f1),
-        ("Built Try 2 Pass 1 (rest)", bt),
+        (f"Built Try 2 Pass {PASS_NUM} (rest)", bt),
         ("Midline Split (F1 L | Built R)", split_im),
         ("50/50 Blend (F1 + Built)", blend_im),
     ]
@@ -122,7 +125,7 @@ def compose_front(f1_tile, built_front, out_dir, tag):
         x0 = pad + i * (w + pad)
         dr.text((x0 + 8, hdr + 6), label, fill=(30, 30, 30), font=f_cap)
         sheet.paste(im, (x0, hdr + cap))
-    sheet.save(os.path.join(out_dir, "try2_p1_front_split_blend.png"))
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_front_split_blend.png"))
 
     return dict(
         front_sil_left_max_px=round(float(max(sil_l_errs or [0])), 2),
@@ -234,13 +237,13 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
 
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass 1 — Side vs P1 (1:1 scale, commit {tag})  |  M158 pt 5 whole-edge distances (P1 px, bound <= 8.0 px)",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Side vs P1 (1:1 scale, commit {tag})  |  M158 pt 5 whole-edge distances (P1 px, bound <= 8.0 px)",
         fill=(25, 25, 25),
         font=f_hdr,
     )
     panels = [
         ("Approved P1 (side)", p1_600),
-        ("Built Try 2 Pass 1 (side)", built_side),
+        (f"Built Try 2 Pass {PASS_NUM} (side)", built_side),
         ("Overlay (green = P1 edge)", ov),
     ]
     for i, (label, im) in enumerate(panels):
@@ -282,7 +285,7 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
         dr.text((tx, ty), ln, fill=col, font=f_txt)
         ty += 22
 
-    sheet.save(os.path.join(out_dir, "try2_p1_side_edge.png"))
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_side_edge.png"))
 
     return dict(
         side_back_max_px=round(back_max, 2),
@@ -308,7 +311,7 @@ def compose_turned(raw_dir, out_dir, tag):
 
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass 1 — Turned 30 & 50 deg (commit {tag})  |  Top: Built head   Bottom: Lifted F1 tile (test picture, not approved)",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Turned 30 & 50 deg (commit {tag})  |  Top: Built head   Bottom: Lifted F1 tile (test picture, not approved)",
         fill=(25, 25, 25),
         font=f_hdr,
     )
@@ -325,7 +328,7 @@ def compose_turned(raw_dir, out_dir, tag):
         dr.text((x0 + 8, y_bot + 4), f"Lifted F1 tile {alabel} (test only)", fill=(60, 60, 60), font=f_cap)
         sheet.paste(lift_im, (x0, y_bot + cap))
 
-    sheet.save(os.path.join(out_dir, "try2_p1_turned_30_50.png"))
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_turned_30_50.png"))
 
 
 def compose_seat(v1_im, seat_path, out_dir, tag):
@@ -356,22 +359,22 @@ def compose_seat(v1_im, seat_path, out_dir, tag):
 
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass 1 — Seat beside V1 at one size (commit {tag})",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Seat beside V1 at one size (commit {tag})",
         fill=(25, 25, 25),
         font=f_hdr,
     )
     dr.text((pad + 8, hdr + 4), "Approved V1 (head crop)", fill=(25, 25, 25), font=f_cap)
     sheet.paste(v1_head, (pad, hdr + cap))
-    dr.text((pad + 600 + pad + 8, hdr + 4), "Built Try 2 Pass 1 at seat (headMount 1.55)", fill=(25, 25, 25), font=f_cap)
+    dr.text((pad + 600 + pad + 8, hdr + 4), f"Built Try 2 Pass {PASS_NUM} at seat (headMount 1.55)", fill=(25, 25, 25), font=f_cap)
     sheet.paste(bt_head, (pad + 600 + pad, hdr + cap))
 
     y2 = hdr + cap + 600 + pad
     dr.text((pad + 8, y2 + 4), "Approved V1 (seat context)", fill=(25, 25, 25), font=f_cap)
     sheet.paste(v1_ctx, (pad, y2 + cap))
-    dr.text((pad + 600 + pad + 8, y2 + 4), "Built Try 2 Pass 1 (seat context)", fill=(25, 25, 25), font=f_cap)
+    dr.text((pad + 600 + pad + 8, y2 + 4), f"Built Try 2 Pass {PASS_NUM} (seat context)", fill=(25, 25, 25), font=f_cap)
     sheet.paste(bt_ctx, (pad + 600 + pad, y2 + cap))
 
-    sheet.save(os.path.join(out_dir, "try2_p1_seat_v1.png"))
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_seat_v1.png"))
 
 
 def main():
@@ -405,7 +408,7 @@ def main():
         compose_seat(v1_im, SEAT_IMG, out_dir, commit)
 
     metrics = dict(commit=commit, **m_front, **m_side)
-    with open(os.path.join(out_dir, "try2_p1_metrics.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, f"try2_{PASS_TAG}_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
     print(json.dumps(metrics, indent=2))
 
