@@ -159,21 +159,21 @@ def build_profile_curves():
 
     # Keep smooth natural P1 dome curvature all the way to the crown apex (ZERO inflection/nipple, ZERO flat plateau!)
     y_front = gaussian_filter(y_front, sigma=2.2)
-    # Replace any triangular nose apex with a TRUE fat rounded superelliptical clay-ball arc (z in [-0.058..-0.016])!
-    # Mathematically guarantees a big, plump, round bulbous P1 potato nose ball curving smoothly underneath!
+    # Replace any triangular nose apex with a TRUE fat rounded superelliptical clay-ball arc (z in [-0.060..-0.016])!
+    # Mathematically guarantees P1's big, plump, downward-hanging round bulbous potato nose ball curving smoothly underneath!
     nose_tip_mask = (z_grid >= -0.048) & (z_grid <= -0.024)
-    y_tip_min = float(np.min(y_front[nose_tip_mask])) - 0.0006
-    z_ball_c = -0.0385
-    rz_ball = 0.0215
-    ry_ball = 0.0168
+    y_tip_min = float(np.min(y_front[nose_tip_mask])) - 0.0014
+    z_ball_c = -0.0405
+    rz_ball = 0.0235
+    ry_ball = 0.0185
     u_ball = np.clip(np.abs((z_grid - z_ball_c) / rz_ball), 0.0, 0.995)
-    y_ball_arc = y_tip_min + ry_ball * (1.0 - (1.0 - (u_ball ** 2.6)) ** 0.50)
-    # Smooth C2 blend window over the nose tip & bulbous lower underside (z in [-0.056..-0.018])
-    w_ball_top = np.clip((-0.0175 - z_grid) / 0.0095, 0.0, 1.0)
-    w_ball_bot = np.clip((z_grid - (-0.0575)) / 0.0095, 0.0, 1.0)
+    y_ball_arc = y_tip_min + ry_ball * (1.0 - (1.0 - (u_ball ** 2.7)) ** 0.50)
+    # Smooth C2 blend window over the nose tip & bulbous hanging lower underside (z in [-0.060..-0.017])
+    w_ball_top = np.clip((-0.0170 - z_grid) / 0.0095, 0.0, 1.0)
+    w_ball_bot = np.clip((z_grid - (-0.0600)) / 0.0100, 0.0, 1.0)
     w_ball_arc = w_ball_top * w_ball_bot
     w_ball_arc = w_ball_arc * w_ball_arc * (3.0 - 2.0 * w_ball_arc)
-    y_front = y_front * (1.0 - 0.94 * w_ball_arc) + y_ball_arc * (0.94 * w_ball_arc)
+    y_front = y_front * (1.0 - 0.95 * w_ball_arc) + y_ball_arc * (0.95 * w_ball_arc)
     y_front = gaussian_filter(y_front, sigma=1.8)
     # Extra smooth neck transition below double chin (z < -0.145) -> ZERO horizontal front neck crease!
     y_front_neck_sm = gaussian_filter(y_front, sigma=6.0)
@@ -405,32 +405,32 @@ def compute_head_verts():
         if -0.068 <= z <= 0.024:
             nose_w = np.exp(-0.5 * (x_base / 0.024) ** 2) * np.clip((ct - 0.40) / 0.38, 0.0, 1.0)
             y_blended = y_blended * (1.0 - 0.96 * nose_w) + yf_p1_z[iz] * (0.96 * nose_w)
-            # Big, round, blunt P1 potato nose ball (both in side profile AND broad in front — ZERO pointed tip!)
-            # Broad spherical bulge centered at (0, z=-0.0365) with full rounded dorsal-to-lower-belly curve
-            r_ball = np.sqrt((x_base / 0.0235) ** 2 + ((z - (-0.0365)) / 0.0175) ** 2)
-            ball_sphere = np.clip(1.0 - r_ball * r_ball, 0.0, 1.0) ** 1.15 * 0.0014
-            # Extra lower-belly drooping roundness so underside curves plumply like P1's clay ball (not a sharp V!)
+            # Big, round, blunt P1 potato nose ball (~12-15% plumper lower-front hanging bulb, crisp rounded nostril wings!)
+            # Broad spherical bulge centered at (0, z=-0.0390) with full rounded dorsal-to-lower-belly curve
+            r_ball = np.sqrt((x_base / 0.0245) ** 2 + ((z - (-0.0390)) / 0.0190) ** 2)
+            ball_sphere = np.clip(1.0 - r_ball * r_ball, 0.0, 1.0) ** 1.15 * 0.0026
+            # Extra lower-belly drooping roundness so underside curves plumply like P1's hanging clay ball (not a sharp V!)
             droop_belly = (
-                math.exp(-0.5 * ((z - (-0.0485)) / 0.0092) ** 2)
-                * np.exp(-0.5 * (x_base / 0.0225) ** 2)
-                * 0.0038
+                math.exp(-0.5 * ((z - (-0.0500)) / 0.0102) ** 2)
+                * np.exp(-0.5 * (x_base / 0.0235) ** 2)
+                * 0.0056
             )
             # Strictly lateral broad potato fullness & clearly separated rounded nostril wings (alae)
             lat_only = np.clip((np.abs(x_base) - 0.006) / 0.009, 0.0, 1.0)
             lat_only = lat_only * lat_only * (3.0 - 2.0 * lat_only)
             ball_lat = (
-                math.exp(-0.5 * ((z - (-0.0385)) / 0.0145) ** 2)
-                * np.exp(-0.5 * ((np.abs(x_base) - 0.0170) / 0.0115) ** 2)
-                * 0.0074 * lat_only
+                math.exp(-0.5 * ((z - (-0.0395)) / 0.0155) ** 2)
+                * np.exp(-0.5 * ((np.abs(x_base) - 0.0175) / 0.0118) ** 2)
+                * 0.0078 * lat_only
             )
             bridge_fill = math.exp(-0.5 * ((z - (-0.012)) / 0.0125) ** 2) * np.exp(-0.5 * (x_base / 0.0170) ** 2) * 0.0024
-            # Crisp, plump, clearly separated nostril wings (alae) with a clean 3D alar groove behind them
-            ala_z = math.exp(-0.5 * ((z - (-0.0445)) / 0.0094) ** 2)
-            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0240) / 0.0080) ** 2) * 0.0080 * lat_only
+            # Crisp, plump, clearly separated nostril wings (alae) with a deeper, cleaner 3D alar groove wrapping behind them
+            ala_z = math.exp(-0.5 * ((z - (-0.0450)) / 0.0096) ** 2)
+            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0242) / 0.0082) ** 2) * 0.0086 * lat_only
             ala_crease = (
-                math.exp(-0.5 * ((z - (-0.0425)) / 0.0080) ** 2)
-                * np.exp(-0.5 * ((np.abs(x_base) - 0.0312) / 0.0034) ** 2)
-                * 0.0042
+                math.exp(-0.5 * ((z - (-0.0428)) / 0.0092) ** 2)
+                * np.exp(-0.5 * ((np.abs(x_base) - 0.0315) / 0.0038) ** 2)
+                * 0.0058
             )
             # True 3D sculpted nasolabial fold & fleshy cheek roll above it (real clay shape, NOT painted red lines!)
             nl_x_center = 0.0305 + 0.42 * max(0.0, -0.040 - z)
@@ -477,12 +477,12 @@ def compute_head_verts():
         for ex in (-0.036, +0.036):
             sgn = 1.0 if ex > 0 else -1.0
             dx = x_base - ex
-            # Lower aperture center slightly (-0.0020) relative to eyeball (+0.0005) so upper lid drapes over top ~28% of iris!
-            dz = (z - (-0.0020)) + 0.075 * (dx * sgn)
+            # Lower aperture center slightly (-0.0018) with a gentle, unbroken rounded arch across full eye width!
+            dz = (z - (-0.0018)) + 0.042 * (dx * sgn)
             t_up = 0.5 * (1.0 + np.tanh(dz / 0.0020))
-            rx_open = 0.0146
-            rz_open = 0.0044 * (1.0 - t_up) + 0.0033 * t_up
-            p_eye = 2.0 + 0.40 * t_up
+            rx_open = 0.0148
+            rz_open = 0.0043 * (1.0 - t_up) + 0.0033 * t_up
+            p_eye = 2.0 + 0.28 * t_up
             r_norm = (np.abs(dx / rx_open) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
             front_m = np.clip((ct - 0.38) / 0.32, 0.0, 1.0)
             nose_clear = np.clip((np.abs(x_base) - 0.014) / 0.010, 0.0, 1.0)
@@ -498,18 +498,19 @@ def compute_head_verts():
 
             # Thick heavy-lidded clay upper hood & fleshy lower rim hugging the eyeball tightly
             rim_band = np.exp(-0.5 * ((r_norm - 1.24) / 0.38) ** 2) * front_m * nose_clear * (0.45 + 0.55 * lat_flush)
-            lid_push = -0.0062 * (1.0 - t_up) + (-0.0094) * t_up
+            lid_push = -0.0062 * (1.0 - t_up) + (-0.0092) * t_up
             y_blended = y_blended + lid_push * rim_band
 
-            # Heavy hooded upper-eyelid supratarsal fold tucked low over the upper lash line (matching F1 & P1!)
+            # Smooth continuous arched upper-eyelid supratarsal fold (ZERO inner pinch/crease over iris!)
+            dz_arch = dz + 0.0020 * ((dx / 0.0165) ** 2)
             up_hood = (
-                np.exp(-0.5 * ((dx / 0.0180) ** 2))
-                * np.exp(-0.5 * (((dz - 0.0052) / 0.0028) ** 2))
+                np.exp(-0.5 * ((dx / 0.0205) ** 2))
+                * np.exp(-0.5 * (((dz_arch - 0.0056) / 0.0032) ** 2))
                 * front_m * nose_clear * lat_flush
             )
             up_crease = (
-                np.exp(-0.5 * ((dx / 0.0185) ** 2))
-                * np.exp(-0.5 * (((dz - 0.0082) / 0.0018) ** 2))
+                np.exp(-0.5 * ((dx / 0.0200) ** 2))
+                * np.exp(-0.5 * (((dz_arch - 0.0090) / 0.0022) ** 2))
                 * front_m * nose_clear * lat_flush
             )
             # Thicker fleshy F1 lower under-eye bag roll + crisp infraorbital bag crease right underneath
@@ -523,7 +524,7 @@ def compute_head_verts():
                 * np.exp(-0.5 * (((dz + 0.0156) / 0.0022) ** 2))
                 * front_m * nose_clear * lat_flush
             )
-            y_blended = y_blended + (-0.0026 * up_hood + 0.0028 * up_crease - 0.0048 * bag_roll + 0.0032 * bag_crease)
+            y_blended = y_blended + (-0.0030 * up_hood + 0.0020 * up_crease - 0.0048 * bag_roll + 0.0032 * bag_crease)
 
         # 5) Slightly shorter, fuller sculpted clay lips + clean lip-grip around thicker cigar (NO detached dark dent!)
         if -0.098 <= z <= -0.046:
@@ -619,26 +620,36 @@ def compute_head_verts():
             cw = np.exp(-0.5 * (x_row / 0.022) ** 2) * np.clip((ct - 0.65) / 0.30, 0.0, 1.0) * z_cw_top * z_cw_bot
             verts[iz, :, 1] = verts[iz, :, 1] * (1.0 - 0.68 * cw) + yf_p1_z[iz] * (0.68 * cw)
 
-    # Re-enforce SMOOTH C2 heavy-lidded hooded F1/P1 eye opening (unbroken smooth curved upper lid hooding top ~28% of iris!)
+    # Re-enforce SMOOTH C2 heavy-lidded hooded F1/P1 eye opening (unbroken smooth rounded arch across full width of each eye!)
+    lid_sm_mask = np.zeros_like(verts[:, :, 1])
     for ex in (-0.036, +0.036):
         sgn = 1.0 if ex > 0 else -1.0
         dx = verts[:, :, 0] - ex
-        dz = (verts[:, :, 2] - (-0.0020)) + 0.048 * (dx * sgn)
-        t_up = 0.5 * (1.0 + np.tanh(dz / 0.0018))
-        rz_open = 0.0042 * (1.0 - t_up) + 0.0031 * t_up
-        p_eye = 2.0 + 0.38 * t_up
-        r_norm = (np.abs(dx / 0.0146) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
-        in_open = np.clip((1.03 - r_norm) / 0.28, 0.0, 1.0) * (verts[:, :, 1] < 0.015)
+        dz = (verts[:, :, 2] - (-0.0018)) + 0.042 * (dx * sgn)
+        t_up = 0.5 * (1.0 + np.tanh(dz / 0.0020))
+        rz_open = 0.0043 * (1.0 - t_up) + 0.0032 * t_up
+        p_eye = 2.0 + 0.25 * t_up
+        r_norm = (np.abs(dx / 0.0148) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
+        in_open = np.clip((1.03 - r_norm) / 0.30, 0.0, 1.0) * (verts[:, :, 1] < 0.015)
         in_open = in_open * in_open * (3.0 - 2.0 * in_open)
         verts[:, :, 1] = verts[:, :, 1] * (1.0 - in_open) + np.maximum(verts[:, :, 1], +0.0140) * in_open
-        # Wide, silky-smooth heavy clay upper-eyelid hood sweeping continuously across inner-to-outer upper margin!
+        # Silky-smooth continuous arched upper-eyelid hood (gentle rounded arch, ZERO inner horizontal pinch!)
+        dz_arch = dz + 0.0020 * ((dx / 0.0165) ** 2)
         up_curtain = (
             np.exp(-0.5 * ((dx / 0.0225) ** 2))
-            * np.exp(-0.5 * (((dz - 0.0046) / 0.0028) ** 2))
+            * np.exp(-0.5 * (((dz_arch - 0.0052) / 0.0034) ** 2))
             * (1.0 - in_open)
             * (verts[:, :, 1] < 0.012)
         )
-        verts[:, :, 1] = verts[:, :, 1] * (1.0 - 0.62 * up_curtain) + np.minimum(verts[:, :, 1], -0.0108) * (0.62 * up_curtain)
+        verts[:, :, 1] = verts[:, :, 1] - 0.0030 * up_curtain
+        # Guarantee smooth eyeball clearance across full width of BOTH upper lids (zero outer-corner sclera poke-through!)
+        w_clr = np.clip(up_curtain * 1.45, 0.0, 1.0)
+        w_clr = w_clr * w_clr * (3.0 - 2.0 * w_clr)
+        verts[:, :, 1] = verts[:, :, 1] * (1.0 - w_clr) + np.minimum(verts[:, :, 1], -0.0098) * w_clr
+        lid_sm_mask = np.maximum(lid_sm_mask, up_curtain)
+    # Tiny local smoothing strictly on the upper-eyelid hood band to guarantee an unbroken curved clay arch
+    y_lid_sm = gaussian_filter(verts[:, :, 1], sigma=(0.9, 1.1), mode=("nearest", "wrap"))
+    verts[:, :, 1] = verts[:, :, 1] * (1.0 - 0.55 * lid_sm_mask) + y_lid_sm * (0.55 * lid_sm_mask)
 
     # Re-enforce tight SMOOTH C2 viewer-right mouth corner recess hugging ~8% slimmer cigar
     r_cav = np.sqrt(((verts[:, :, 0] - 0.0258) / 0.0128) ** 2 + ((verts[:, :, 2] - (-0.0668)) / 0.0073) ** 2)
@@ -960,17 +971,17 @@ def bake_multiview_skin_texture(verts):
     )
     tex = np.clip(tex + nose_tan[:, :, None] * np.array([-4.0, +2.0, +1.0], dtype=np.float32)[None, None, :], 0, 255)
 
-    # Replace ALL F1 eye-interior pixels on the head mesh with clean warm tanned eyelid skin
+    # Replace ALL F1 eye-interior & outer-corner sclera pixels on the head mesh with clean warm tanned eyelid skin
     # and add subtle warm orbital hood/crease shading visible from both front & side (P1)!
     for ex in (-0.036, +0.036):
         sgn = 1.0 if ex > 0 else -1.0
         dx = wx - ex
-        dz = (wz - (-0.0002)) + 0.055 * (dx * sgn)
-        r_e = np.sqrt((dx / 0.0195) ** 2 + (dz / 0.0090) ** 2)
-        in_e = np.clip((1.06 - r_e) / 0.26, 0.0, 1.0) * np.clip((-ny - 0.15) / 0.35, 0.0, 1.0)
+        dz = (wz - (-0.0002)) + 0.045 * (dx * sgn)
+        r_e = np.sqrt((dx / 0.0240) ** 2 + (dz / 0.0120) ** 2)
+        in_e = np.clip((1.08 - r_e) / 0.30, 0.0, 1.0) * np.clip((-ny - 0.12) / 0.32, 0.0, 1.0)
         in_e = in_e * in_e * (3.0 - 2.0 * in_e)
-        lid_skin = np.array([194.0, 142.0, 114.0], dtype=np.float32)
-        tex = tex * (1.0 - in_e[:, :, None]) + lid_skin[None, None, :] * in_e[:, :, None]
+        lid_skin = 0.38 * np.array([196.0, 144.0, 116.0], dtype=np.float32)[None, None, :] + 0.62 * skin_base
+        tex = tex * (1.0 - in_e[:, :, None]) + lid_skin * in_e[:, :, None]
 
         # Subtle warm upper-eyelid hood crease & lower orbital bag crease shading
         r_hood = np.sqrt((dx / 0.0205) ** 2 + ((dz - 0.0082) / 0.0020) ** 2)
