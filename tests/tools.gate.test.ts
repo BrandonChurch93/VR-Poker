@@ -7,6 +7,8 @@ import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { asItWas, bare, captureLine, determinismLine, emulatorFresh, emulatorLine, hostcheckLine, judgedLine, judgedViews, liveLine, partsLine, sectionOf, statusLine, testsLine } from "../tools/lib/gate2.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { filmingDocLine, freezeLine, partsPassLine, signedOutLine } from "../tools/gate.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "vrp-gate-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -354,5 +356,59 @@ describe("g. a gate run leaves the tracked emulator record as it found it", () =
     asItWas(absent, kept, () => writeFileSync(absent, fresh));
     expect(existsSync(absent)).toBe(false);
     expect(readFileSync(kept, "utf8")).toBe(fresh);
+  });
+});
+
+describe("Phase 7 gate helpers (tools/gate.mjs)", () => {
+  it("partsPassLine passes only when all parts pass and 0 stand-in flags remain, and names waiting units otherwise", () => {
+    const allBuilt = file({
+      pass: true,
+      flags: 0,
+      strays: [],
+      register: { rows: 10 },
+      byUnit: { sal: { parts: 4, pass: 4, standIn: 0 }, code: { parts: 6, pass: 6, standIn: 0 } },
+    });
+    const ok: Line = partsPassLine(allBuilt, { exit: 0 });
+    expect(ok.ok).toBe(true);
+    expect(ok.detail).toContain("10 of 10 parts pass");
+
+    const waiting = file({
+      pass: false,
+      flags: 202,
+      strays: [],
+      register: { rows: 436 },
+      byUnit: { sal: { parts: 398, pass: 0, standIn: 398 }, shop: { parts: 38, pass: 0, standIn: 38 } },
+    });
+    const fail: Line = partsPassLine(waiting, { exit: 1 });
+    expect(fail.ok).toBe(false);
+    expect(fail.detail).toContain("0 of 436 parts pass");
+    expect(fail.detail).toContain("202 stand-in flags");
+    expect(fail.detail).toContain("sal (0/398)");
+    expect(fail.detail).toContain("shop (0/38)");
+
+    expect(partsPassLine(nowhere, { exit: 1 }).ok).toBe(false);
+  });
+
+  it("filmingDocLine requires FILMING.md with capture/film, camera interface, 1920x1080 & 3840x2160, and MEASURED/UNKNOWN", () => {
+    expect(filmingDocLine(nowhere).ok).toBe(false);
+    const full = file("# Filming\nRun capture at the film tier using window.vrPoker and setCamera.\n1920x1080: 70 s; 3840x2160: 233 s.\nMEASURED on CPU; UNKNOWN on Quest 3.\n");
+    expect(filmingDocLine(full).ok).toBe(true);
+    const incomplete = file("# Filming\nRun capture at the film tier.\n");
+    const bad: Line = filmingDocLine(incomplete);
+    expect(bad.ok).toBe(false);
+    expect(bad.detail).toContain("1920x1080");
+    expect(bad.detail).toContain("3840x2160");
+  });
+
+  it("freezeLine passes when Phase 7 freeze is logged under Phases or Status and fails otherwise", () => {
+    expect(freezeLine("## Phases\n| 7 | The whole game | Stop 3 | in progress |\n## Status\n- Build: running\n").ok).toBe(false);
+    expect(freezeLine("## Phases\n| 7 | The whole game | Stop 3 | frozen at commit abc1234 |\n").ok).toBe(true);
+    expect(freezeLine("## Status\n- Build: frozen for Phase 8\n").ok).toBe(true);
+  });
+
+  it("signedOutLine passes when a MEASURED signed-out open is logged under Status and fails otherwise", () => {
+    expect(signedOutLine("## Status\n- Live address: https://example.com (signed in only)\n").ok).toBe(false);
+    expect(signedOutLine("## Status\n- Signed-out check: MEASURED open signed out at https://example.com\n").ok).toBe(true);
+    expect(signedOutLine("## Status\n- Live address: https://example.com, MEASURED signed out on Dec 4\n").ok).toBe(true);
   });
 });
