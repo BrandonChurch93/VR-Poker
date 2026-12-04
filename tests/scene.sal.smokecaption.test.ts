@@ -187,4 +187,171 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       else process.env.FACES_HEAD_DIR = prevHead;
     }
   });
+
+  it("Call 251: smoke uses unscaled lamp strength under Join 37 liveScale, goes dark at lamp_out, and applies tone/colorspace chunks", () => {
+    const smoke = buildSmoke(new THREE.Group(), "rough", [0, 1.53, 0], [1.2, 2.0, -1.9]);
+    const threads = smoke.group.getObjectByName("world.smoke.threads") as THREE.Mesh;
+    const sheets = smoke.group.getObjectByName("world.smoke.sheets") as THREE.Mesh;
+    const uniforms = (threads.material as unknown as { uniforms: { uLamp: { value: THREE.Color } } }).uniforms;
+
+    // Lamp on: smoke reads unscaled lamp group strength (baked * candelaPerBaked * smoke.light.lamp), NOT liveScale (0.43)
+    smoke.set(lightsNow, frame(120), config.clock.tickHz);
+    const expectedScalar = look.lightGroups.lamp.baked * look.lightGroups.lamp.candelaPerBaked * look.smoke.light.lamp;
+    const expectedColour = new THREE.Color(look.lightGroups.lamp.colour).multiplyScalar(expectedScalar);
+    expect(uniforms.uLamp.value.r).toBeCloseTo(expectedColour.r, 5);
+    expect(uniforms.uLamp.value.g).toBeCloseTo(expectedColour.g, 5);
+    expect(uniforms.uLamp.value.b).toBeCloseTo(expectedColour.b, 5);
+
+    // Lamp out: uLamp goes to 0 cleanly
+    smoke.set({ ...lightsNow, lamp: 0 }, frame(121), config.clock.tickHz);
+    expect(uniforms.uLamp.value.r).toBe(0);
+    expect(uniforms.uLamp.value.g).toBe(0);
+    expect(uniforms.uLamp.value.b).toBe(0);
+
+    // Both smoke materials include tone-mapping and colorspace chunks so rough and film apply the G3 grade consistently
+    for (const mesh of [sheets, threads]) {
+      const mat = mesh.material as THREE.MeshBasicMaterial;
+      const shader = { uniforms: {}, vertexShader: "", fragmentShader: "" };
+      mat.onBeforeCompile(shader as never, null as never);
+      expect(shader.fragmentShader, mesh.name).toContain("#include <tonemapping_fragment>");
+      expect(shader.fragmentShader, mesh.name).toContain("#include <colorspace_fragment>");
+    }
+  });
+
+  it("Call 251: builtCigarTip tracks rest, head-turn, talk, and laugh on both film and rough tiers, and 1.55x head + cigar clear captions", async () => {
+    const prevBody = process.env.FACES_BODY_DIR;
+    const prevHead = process.env.FACES_HEAD_DIR;
+    process.env.FACES_BODY_DIR = "public/assets/men";
+    process.env.FACES_HEAD_DIR = "public/assets/men";
+    const ashtray1 = look.smoke.thread.starts[1]!;
+    try {
+      for (const tier of ["film", "rough"] as const) {
+        const root = new THREE.Group();
+        await builtSal({
+          files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+          load: () => joinFromDisk(tier),
+        })(SAL, { tier, root } as never, { config } as never);
+        expect(builtState().drawn).toBe("built");
+        const man = builtState().man!;
+        const world = emptyWorld(config, 2);
+        const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+        still.head = { yaw: 0, pitch: 0, roll: 0 };
+        still.shoulders = { yaw: 0 };
+        still.breath = { ...still.breath, chest: 0 };
+
+        // Rest
+        man.drawAt(world, 0, { face: still });
+        const tipRest = builtCigarTip()!;
+        expect(dist3(tipRest, salPlaces.cigarTip)).toBeLessThan(0.001);
+
+        // Head turn left & right
+        const turnL = structuredClone(still);
+        turnL.head = { yaw: 0.4, pitch: 0.05, roll: 0 };
+        man.drawAt(world, 0, { face: turnL });
+        const tipTurnL = builtCigarTip()!;
+        expect(tipTurnL[0] - tipRest[0]).toBeGreaterThan(0.08);
+
+        const turnR = structuredClone(still);
+        turnR.head = { yaw: -0.4, pitch: -0.05, roll: 0 };
+        man.drawAt(world, 0, { face: turnR });
+        const tipTurnR = builtCigarTip()!;
+        expect(tipRest[0] - tipTurnR[0]).toBeGreaterThan(0.08);
+
+        // Talk (jaw open + mouth funnel)
+        const talkFace = structuredClone(still);
+        talkFace.shapes = { ...talkFace.shapes, jawOpen: 0.6, mouthFunnel: 0.3 };
+        man.drawAt(world, 0, { face: talkFace });
+        const tipTalk = builtCigarTip()!;
+        expect(dist3(tipTalk, tipRest)).toBeGreaterThan(0.005);
+
+        // Laugh (action = "laugh", mid-action)
+        const wLaugh = emptyWorld(config, 2);
+        wLaugh.men.Sal.action = "laugh";
+        wLaugh.men.Sal.variant = 0;
+        wLaugh.men.Sal.actionSince = 0;
+        wLaugh.men.Sal.actionUntil = 96;
+        wLaugh.tick = 32;
+        const laughFace = structuredClone(still);
+        laughFace.shapes = { ...laughFace.shapes, jawOpen: 0.85, mouthSmileLeft: 0.8, mouthSmileRight: 0.8 };
+        man.drawAt(wLaugh, 32, { face: laughFace });
+        const tipLaugh = builtCigarTip()!;
+        expect(dist3(tipLaugh, tipRest)).toBeGreaterThan(0.1);
+
+        // Smoke thread 0 tracks every pose live on this tier while ashtray thread 1 stays fixed
+        const smoke = buildSmoke(new THREE.Group(), tier, [0, 1.53, 0], [1.2, 2.0, -1.9], tipRest);
+        for (const [k, tip] of [tipRest, tipTurnL, tipTurnR, tipTalk, tipLaugh].entries()) {
+          smoke.set(lightsNow, frame(100 + k), config.clock.tickHz, tip);
+          expect(dist3(readStart(smoke, 0), tip), `${tier} pose ${k}`).toBeLessThan(1e-5);
+          expect(dist3(readStart(smoke, 1), ashtray1), `${tier} ashtray ${k}`).toBeLessThan(1e-5);
+        }
+
+        // Caption clearance for 1.55x head + cigar across rest, talk, and laugh
+        if (tier === "film") {
+          man.body.mount.scale.setScalar(1.55);
+          const scaled = placesOf(man, { body: "test-155", head: "test-155" });
+          const view = eyesView(world.hands.head, config);
+          for (const [label, wTest, fTest] of [
+            ["rest", world, still],
+            ["talk", world, talkFace],
+            ["laugh", wLaugh, laughFace],
+          ] as const) {
+            man.drawAt(wTest, wTest.tick, { face: fTest });
+            const box = headBox(wTest, "Sal", config, { Sal: scaled.head });
+            const tipNow = builtCigarTip()!;
+            const cigarBox = {
+              min: [tipNow[0] - 0.02, tipNow[1] - 0.02, tipNow[2] - 0.02] as [number, number, number],
+              max: [tipNow[0] + 0.02, tipNow[1] + 0.02, tipNow[2] + 0.02] as [number, number, number],
+            };
+            const placed = placeCaption(
+              {
+                view,
+                speaker: box,
+                faces: [box, headBox(wTest, "Vince"), headBox(wTest, "Donnie")],
+                cards: null,
+                ...captionSize(["Five-card draw, that's two hundred in"], config),
+              },
+              config,
+            );
+            expect(placed.forced, `1.55x ${label} forced`).toBe(false);
+            const capRect = rectOfBox(view, boxOfPlacement(placed))!;
+            const headRect = rectOfBox(view, box)!;
+            const cigarRect = rectOfBox(view, cigarBox)!;
+            expect(overlaps(capRect, headRect), `1.55x ${label} head overlap`).toBe(false);
+            expect(overlaps(capRect, cigarRect), `1.55x ${label} cigar overlap`).toBe(false);
+          }
+        }
+      }
+    } finally {
+      if (prevBody === undefined) delete process.env.FACES_BODY_DIR;
+      else process.env.FACES_BODY_DIR = prevBody;
+      if (prevHead === undefined) delete process.env.FACES_HEAD_DIR;
+      else process.env.FACES_HEAD_DIR = prevHead;
+    }
+  });
+
+  it("Call 251: stand-in fallback when built Sal is absent returns null cigarTip and stand-in headBox", async () => {
+    const root = new THREE.Group();
+    await builtSal({
+      files: { body: "missing-body", head: "missing-head" },
+      load: async () => {
+        throw new Error("built files absent");
+      },
+      standIn: () => ({ draw() {} }),
+    })(SAL, { tier: "rough", root } as never, { config } as never);
+
+    expect(builtState().drawn).toBe("stand-in");
+    expect(builtCigarTip()).toBeNull();
+
+    const fallback0 = look.smoke.thread.starts[0]!;
+    const ashtray1 = look.smoke.thread.starts[1]!;
+    const smoke = buildSmoke(new THREE.Group(), "rough", [0, 1.53, 0], [1.2, 2.0, -1.9], [0.1, 1.2, -0.5]);
+    smoke.set(lightsNow, frame(50), config.clock.tickHz, builtCigarTip());
+    expect(dist3(readStart(smoke, 0), fallback0)).toBeLessThan(1e-5);
+    expect(dist3(readStart(smoke, 1), ashtray1)).toBeLessThan(1e-5);
+
+    const world = emptyWorld(config, 2);
+    const pose = manPose(world, "Sal");
+    const box = headBox(world, "Sal");
+    expect((box.max[1] - box.min[1]) / 2).toBeCloseTo(pose.headRadius * 1.2, 6);
+  });
 });

@@ -73,6 +73,8 @@ void main() {
   float alpha = uSheet.x * thick * edge * (0.35 + 0.65 * band);
   vec3 lit = uColour * smokeLight(vRoom);
   gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.5 * edge, flagged));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }`;
 const THREAD_VERTEX = /* glsl */ `
 ${COMMON}
@@ -107,6 +109,8 @@ void main() {
   float alpha = uThick * across * across * smoothstep(0.0, 0.06, vAcross.y) * (1.0 - smoothstep(0.45, 1.0, vAcross.y));
   vec3 lit = uColour * smokeLight(vRoom);
   gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.6 * across, flagged));
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }`;
 
 /**
@@ -218,7 +222,8 @@ export const buildSmoke = (
     shared.uShift.value.set(shift[0], shift[1], shift[2], shift[3]);
     shared.uBulb.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
     shared.uDown.value.set(now.bulb[0] - now.pivot[0], now.bulb[1] - now.pivot[1], now.bulb[2] - now.pivot[2]).normalize();
-    shared.uLamp.value.copy(lampColour).multiplyScalar(live.lamp * s.light.lamp);
+    const smokeLamp = now.lamp * g.lamp.baked * g.lamp.candelaPerBaked;
+    shared.uLamp.value.copy(lampColour).multiplyScalar(smokeLamp * s.light.lamp);
     shared.uNeon.value.copy(neonColour).multiplyScalar(live.neon * s.light.neon);
     shared.uFill.value.copy(fillColour).multiplyScalar(live.fill * s.light.fill);
     shared.flagged.value = frame.diagnostic === "standins" ? 1 : 0;
