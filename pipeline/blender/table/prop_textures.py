@@ -721,17 +721,22 @@ def generate_lighter_textures(size: int) -> dict[str, np.ndarray]:
     metal = np.full((size, size), 0.35, dtype=np.float32)
     rough = np.full((size, size), 0.36, dtype=np.float32)
 
-    # Warm aged brushed brass case & open lid (u < 0.55) with subtly worn bright brass edges
-    # Calibrated for main Join 37 light + G3 [1.13, 0.93, 0.93] (V1 lighter L* 27.4, a* 1.0, b* 31.7)
+    # Warm antique-gold brushed brass case & open lid (u < 0.55) with subtle metallic edge sheen
+    # Calibrated for main Join 37 light + G3 [1.13, 0.93, 0.93] (V1 lighter L* 27.4, a* 1.0..5.0, b* 31.7)
     brass = uu < 0.55
     bu = np.clip(uu / 0.55, 0.0, 1.0)
+    # Fine vertical brushed-brass grain (anisotropic along V) + subtle antique patina
+    brush_v = fbm(size, size, 32, 3, 2703) - 0.5
+    grain_v = np.sin(uu * 240.0 * np.pi + brush * 4.0) * 0.015
     edge_dist = np.minimum(np.minimum(bu, 1.0 - bu), np.minimum(vv, 1.0 - vv))
-    edge_wear = np.clip((0.12 - edge_dist) / 0.12, 0.0, 1.0)
-    col[brass, 0] = 0.76 + brush[brass] * 0.06 + n[brass] * 0.03 + edge_wear[brass] * 0.14
-    col[brass, 1] = 0.72 + brush[brass] * 0.05 + n[brass] * 0.03 + edge_wear[brass] * 0.14
-    col[brass, 2] = 0.28 + brush[brass] * 0.03 + n[brass] * 0.02 + edge_wear[brass] * 0.10
-    metal[brass] = 0.22
-    rough[brass] = np.clip(0.30 - edge_wear[brass] * 0.12 + n[brass] * 0.08, 0.14, 0.44)
+    edge_wear = np.clip((0.08 - edge_dist) / 0.08, 0.0, 1.0)
+    # Subtle darker antique tarnish near the bottom and corners
+    patina = np.clip((0.16 - vv) / 0.16, 0.0, 1.0) * 0.05
+    col[brass, 0] = 0.81 + brush[brass] * 0.05 + brush_v[brass] * 0.03 + grain_v[brass] + edge_wear[brass] * 0.03 - patina[brass]
+    col[brass, 1] = 0.72 + brush[brass] * 0.04 + brush_v[brass] * 0.025 + grain_v[brass] + edge_wear[brass] * 0.025 - patina[brass] * 0.9
+    col[brass, 2] = 0.23 + brush[brass] * 0.025 + brush_v[brass] * 0.015 + edge_wear[brass] * 0.015 - patina[brass] * 0.5
+    metal[brass] = np.clip(0.25 + edge_wear[brass] * 0.12, 0.22, 0.40)
+    rough[brass] = np.clip(0.22 - edge_wear[brass] * 0.10 + n[brass] * 0.06 + brush_v[brass] * 0.04, 0.12, 0.34)
 
     # Brushed stainless steel chimney windguard (0.55 <= u < 0.80)
     steel = (uu >= 0.55) & (uu < 0.80)
@@ -986,11 +991,18 @@ def generate_steel_tool_textures(size: int, seed: int, dark: bool = False) -> di
         col[:, :, 2] = 0.25 + brush * 0.04 + n * 0.035
         rough = np.clip(0.48 + n * 0.12, 0.36, 0.64).astype(np.float32)
     else:
-        # Brushed matte steel for V2 cigar cutter
-        col[:, :, 0] = 0.52 + brush * 0.06 + n * 0.04
-        col[:, :, 1] = 0.54 + brush * 0.06 + n * 0.04
-        col[:, :, 2] = 0.57 + brush * 0.06 + n * 0.04
-        rough = np.clip(0.36 + n * 0.10, 0.26, 0.50).astype(np.float32)
+        # Brushed gunmetal/stainless steel for V2 guillotine cigar cutter
+        # Anisotropic linear brush grain + subtle warm-neutral metallic tone
+        fine_brush = np.sin(vv * 190.0 * np.pi + brush * 5.0) * 0.028 + (fbm(size, size, 28, 3, seed + 2) - 0.5) * 0.05
+        col[:, :, 0] = 0.57 + brush * 0.06 + fine_brush + n * 0.035
+        col[:, :, 1] = 0.56 + brush * 0.06 + fine_brush + n * 0.035
+        col[:, :, 2] = 0.57 + brush * 0.06 + fine_brush + n * 0.035
+        rough = np.clip(0.24 + n * 0.08 - fine_brush * 0.8, 0.15, 0.36).astype(np.float32)
+        return {
+            "albedo": np.clip(col, 0.0, 1.0),
+            "roughness": rough,
+            "normal": height_to_normal(brush * 0.20 + fine_brush * 0.45 + n * 0.12, strength=1.8),
+        }
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,

@@ -1,11 +1,11 @@
 {
-  "file": "/home/user/workspace/VR-Poker/public/models/table/table_props.rough.glb",
-  "sizeBytes": 2237920,
-  "sizeMb": 2.134,
+  "file": "/home/user/workspace/vr-poker/public/models/table/table_props.rough.glb",
+  "sizeBytes": 2356832,
+  "sizeMb": 2.248,
   "propMeshCount": 20,
-  "uniqueTriangles": 9656,
+  "uniqueTriangles": 10324,
   "liveInstancedDrawsF33": 19,
-  "liveInstancedTrisF33": 17752,
+  "liveInstancedTrisF33": 18420,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -443,25 +443,25 @@
       "name": "table.thing.cigar-cutter",
       "kind": "cigar_cutter",
       "partId": "table.thing.cigar-cutter",
-      "triangles": 328,
-      "vertices": 168,
+      "triangles": 996,
+      "vertices": 504,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 328,
+      "liveInstancedTris": 996,
       "boundsYUp": {
         "min": [
-          -0.0338,
-          -0.0023,
+          -0.0344,
+          -0.003,
           -0.0155
         ],
         "max": [
-          0.0338,
-          0.0023,
+          0.0344,
+          0.003,
           0.0155
         ],
         "size": [
-          0.0676,
-          0.0046,
+          0.0688,
+          0.006,
           0.031
         ]
       }

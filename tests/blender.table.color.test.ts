@@ -86,18 +86,18 @@ const PATCHES: PatchSpec[] = [
     authoredRgb: [204, 171, 115],
   },
   {
-    name: "table_props.film lighter brass (#c2b747)",
+    name: "table_props.film lighter brass (#cfb83b)",
     glb: "public/models/table/table_props.film.glb",
     material: "prop.lighter.mat",
     uv: [0.10, 0.15, 0.45, 0.85],
-    authoredRgb: [194, 183, 71],
+    authoredRgb: [207, 184, 59],
   },
   {
-    name: "table_props.rough lighter brass (#c2b747)",
+    name: "table_props.rough lighter brass (#cfb83b)",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.lighter.mat",
     uv: [0.10, 0.15, 0.45, 0.85],
-    authoredRgb: [194, 183, 71],
+    authoredRgb: [207, 184, 59],
   },
   {
     name: "table_props.film roll paper",

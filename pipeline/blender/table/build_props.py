@@ -1317,97 +1317,139 @@ def _add_extruded_ring(
 
 
 # =============================================================================
-# 15. table.thing.cigar-cutter (cigar_cutter — flat steel plate with 1 round hole + curved D loop at each end, V2)
+# 15. table.thing.cigar-cutter (cigar_cutter — V2 heavy rectangular guillotine cutter + recessed D-loops)
 # =============================================================================
+def _add_beveled_ring(
+    bm: bmesh.types.BMesh,
+    uv_layer,
+    outer_pts: list[tuple[float, float]],
+    inner_pts: list[tuple[float, float]],
+    hh: float,
+    bevel_xy: float,
+    bevel_y: float,
+) -> None:
+    """Add a closed, watertight, manifold beveled ring between two 2D (x, z) contours.
+    Eliminates open end caps, coplanar faces, and z-fighting notches."""
+    n = len(outer_pts)
+    assert len(inner_pts) == n
+    rings: list[list[bmesh.types.BMVert]] = [[] for _ in range(8)]
+    for i in range(n):
+        ox, oz = outer_pts[i]
+        ix, iz = inner_pts[i]
+        dx, dz = ix - ox, iz - oz
+        dist = max(math.hypot(dx, dz), 1e-5)
+        t = min(bevel_xy / dist, 0.28)
+        o_in_x, o_in_z = ox + dx * t, oz + dz * t
+        i_out_x, i_out_z = ix - dx * t, iz - dz * t
+        coords = [
+            (o_in_x, hh, o_in_z),            # 0: top outer bevel inner
+            (ox, hh - bevel_y, oz),          # 1: top outer bevel outer
+            (ox, -hh + bevel_y, oz),         # 2: bot outer bevel outer
+            (o_in_x, -hh, o_in_z),           # 3: bot outer bevel inner
+            (i_out_x, -hh, i_out_z),         # 4: bot inner bevel outer
+            (ix, -hh + bevel_y, iz),         # 5: bot inner bevel inner
+            (ix, hh - bevel_y, iz),          # 6: top inner bevel inner
+            (i_out_x, hh, i_out_z),          # 7: top inner bevel outer
+        ]
+        for r_idx, (px, py, pz) in enumerate(coords):
+            rings[r_idx].append(bm.verts.new(r2b(px, py, pz)))
+
+    # Connect 8 closed strips around the ring profile with strictly orthogonal (perimeter, cross-section) UVs
+    # so MikkTSpace tangents are guaranteed non-singular (|N x T| ~ 1.0) on every wall, bevel, and flat face.
+    uv_scale = 12.0
+    s_perim = [0.0]
+    for i in range(n):
+        j = (i + 1) % n
+        ox0, oz0 = outer_pts[i]
+        ox1, oz1 = outer_pts[j]
+        s_perim.append(s_perim[-1] + math.hypot(ox1 - ox0, oz1 - oz0) * uv_scale)
+    for i in range(n):
+        j = (i + 1) % n
+        u0, u1 = s_perim[i], s_perim[i + 1]
+        for r_idx in range(8):
+            r_next = (r_idx + 1) % 8
+            v0_uv = r_idx * 0.125
+            v1_uv = (r_idx + 1) * 0.125
+            v0 = rings[r_idx][i]
+            v1 = rings[r_idx][j]
+            v2 = rings[r_next][j]
+            v3 = rings[r_next][i]
+            f = bm.faces.new((v0, v1, v2, v3))
+            for l, uv in zip(f.loops, ((u0, v0_uv), (u1, v0_uv), (u1, v1_uv), (u0, v1_uv))):
+                l[uv_layer].uv = uv
+
+
 def build_cigar_cutter(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    """Flat brushed steel cigar cutter: flat steel plate with 1 genuine round central hole and
-    a curved D-shaped finger loop at each end (M145 pt 2e, V2 — NOT three circles in a row)."""
-    h = 0.0046
+    """Heavy V2 brushed-steel rectangular guillotine cigar cutter: crisp beveled rectangular
+    center housing with chamfered circular cutting hole, recessed inner blade edge, stepped
+    slide necks, and twin recessed D-shaped finger loops. 100% closed manifold solids with
+    distinct Y heights so zero z-fighting or inverted end-cap normals can occur."""
+    h = 0.0060
     hh = h * 0.5
-    seg = 20 if detail == "rough" else 32
+    seg = 28 if detail == "rough" else 48
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # 1. Flat central steel plate (rounded-rectangle outer contour, circular inner cutting hole r_in = 0.0095 m)
-    plate_hx = 0.0185
+    # 1. Heavy rectangular brushed-steel guillotine housing (p=14 superellipse = crisp flat sides + ~1mm corners)
+    plate_hx = 0.0178
     plate_hz = 0.0155
-    r_in = 0.0095
-    top_out, top_in, bot_out, bot_in = [], [], [], []
+    r_in = 0.0094
+    outer_pts: list[tuple[float, float]] = []
+    inner_pts: list[tuple[float, float]] = []
     for i in range(seg):
         a = (i / seg) * math.tau
         ca, sa = math.cos(a), math.sin(a)
-        # Superellipse (p=6) gives a crisp flat rectangular steel plate with softly rounded corners!
-        denom = (abs(ca) ** 6.0 + abs(sa) ** 6.0) ** (1.0 / 6.0)
-        ox = (ca / max(denom, 1e-4)) * plate_hx
-        oz = (sa / max(denom, 1e-4)) * plate_hz
-        ix = ca * r_in
-        iz = sa * r_in
-        top_out.append(bm.verts.new(r2b(ox, hh, oz)))
-        top_in.append(bm.verts.new(r2b(ix, hh, iz)))
-        bot_out.append(bm.verts.new(r2b(ox, -hh, oz)))
-        bot_in.append(bm.verts.new(r2b(ix, -hh, iz)))
+        denom = (abs(ca) ** 14.0 + abs(sa) ** 14.0) ** (1.0 / 14.0)
+        outer_pts.append(((ca / max(denom, 1e-4)) * plate_hx, (sa / max(denom, 1e-4)) * plate_hz))
+        inner_pts.append((ca * r_in, sa * r_in))
+    _add_beveled_ring(bm, uv_layer, outer_pts, inner_pts, hh=hh, bevel_xy=0.00075, bevel_y=0.00075)
 
-    for i in range(seg):
-        j = (i + 1) % seg
-        u0, u1 = 0.10 + (i / seg) * 0.80, 0.10 + ((i + 1) / seg) * 0.80
-        f_top = bm.faces.new((top_out[j], top_out[i], top_in[i], top_in[j]))
-        for l, uv in zip(f_top.loops, ((u1, 0.88), (u0, 0.88), (u0, 0.52), (u1, 0.52))):
-            l[uv_layer].uv = uv
-        f_bot = bm.faces.new((bot_out[i], bot_out[j], bot_in[j], bot_in[i]))
-        for l, uv in zip(f_bot.loops, ((u0, 0.45), (u1, 0.45), (u1, 0.10), (u0, 0.10))):
-            l[uv_layer].uv = uv
-        f_out = bm.faces.new((bot_out[i], top_out[i], top_out[j], bot_out[j]))
-        for l, uv in zip(f_out.loops, ((u0, 0.15), (u0, 0.85), (u1, 0.85), (u1, 0.15))):
-            l[uv_layer].uv = uv
-        f_in = bm.faces.new((bot_in[j], top_in[j], top_in[i], bot_in[i]))
-        for l, uv in zip(f_in.loops, ((u1, 0.15), (u1, 0.85), (u0, 0.85), (u0, 0.15))):
-            l[uv_layer].uv = uv
+    # 2. Subtle recessed inner guillotine blade peeking ~1.5mm into the cutting hole on +X side
+    blade_hh = 0.00035
+    add_box(bm, uv_layer, (0.0094, 0.0, 0.0), (0.0032, blade_hh * 2.0, 0.0136), (0.20, 0.20, 0.80, 0.80))
 
-    # 2. Curved D-shaped finger loops attached cleanly to -X and +X ends of the flat steel plate
-    arc_n = 10 if detail == "rough" else 16
-    loop_hz_out = 0.0138
-    loop_hz_in = 0.0100
-    loop_ext_out = 0.0165
-    loop_ext_in = 0.0127
-    d_hh = hh * 0.90
+    # 3. Twin stepped recessed slide necks + closed manifold D-shaped finger loops
+    arc_n = 12 if detail == "rough" else 20
+    bar_n = 4 if detail == "rough" else 6
+    loop_hh = 0.00235
+    neck_hh = 0.00180
     for sx in (-1.0, 1.0):
-        base_x = sx * (plate_hx - 0.0012)
-        t_o, t_i, b_o, b_i = [], [], [], []
+        # Recessed slide neck tucked safely inside housing (0.0135..0.0215) with strictly smaller Y height
+        add_box(
+            bm,
+            uv_layer,
+            (sx * 0.0175, 0.0, 0.0),
+            (0.0080, neck_hh * 2.0, 0.0238),
+            (0.15, 0.15, 0.85, 0.85),
+        )
+
+        # Closed D-shaped finger loop (flat vertical back bar + smooth semicircular arc)
+        x_back_out = sx * 0.0196
+        x_back_in = sx * 0.0226
+        hz_out = 0.0148
+        hz_in = 0.0102
+        ext_out = 0.0148
+        ext_in = 0.0086
+
+        d_outer: list[tuple[float, float]] = []
+        d_inner: list[tuple[float, float]] = []
+        # Semicircular arc from -pi/2 to +pi/2
         for k in range(arc_n + 1):
-            # Semicircular arc from -pi/2 to +pi/2 projecting outward along sx * +X
             th = -math.pi * 0.5 + (k / arc_n) * math.pi
             ct, st = math.cos(th), math.sin(th)
-            ox = base_x + sx * (ct * loop_ext_out)
-            oz = st * loop_hz_out
-            ix = base_x + sx * (ct * loop_ext_in)
-            iz = st * loop_hz_in
-            t_o.append(bm.verts.new(r2b(ox, d_hh, oz)))
-            t_i.append(bm.verts.new(r2b(ix, d_hh, iz)))
-            b_o.append(bm.verts.new(r2b(ox, -d_hh, oz)))
-            b_i.append(bm.verts.new(r2b(ix, -d_hh, iz)))
+            d_outer.append((x_back_out + sx * ct * ext_out, st * hz_out))
+            d_inner.append((x_back_in + sx * ct * ext_in, st * hz_in))
+        # Straight vertical back bar from +hz back down to -hz (excluding endpoints already in arc)
+        for k in range(1, bar_n):
+            t = k / bar_n
+            d_outer.append((x_back_out, hz_out * (1.0 - 2.0 * t)))
+            d_inner.append((x_back_in, hz_in * (1.0 - 2.0 * t)))
 
-        for k in range(arc_n):
-            u0, u1 = 0.1 + (k / arc_n) * 0.8, 0.1 + ((k + 1) / arc_n) * 0.8
-            # Flip winding for sx < 0 so normals stay strictly outward
-            if sx > 0:
-                f_t = bm.faces.new((t_o[k + 1], t_o[k], t_i[k], t_i[k + 1]))
-                f_b = bm.faces.new((b_o[k], b_o[k + 1], b_i[k + 1], b_i[k]))
-                f_o = bm.faces.new((b_o[k], t_o[k], t_o[k + 1], b_o[k + 1]))
-                f_n = bm.faces.new((b_i[k + 1], t_i[k + 1], t_i[k], b_i[k]))
-            else:
-                f_t = bm.faces.new((t_o[k], t_o[k + 1], t_i[k + 1], t_i[k]))
-                f_b = bm.faces.new((b_o[k + 1], b_o[k], b_i[k], b_i[k + 1]))
-                f_o = bm.faces.new((b_o[k + 1], t_o[k + 1], t_o[k], b_o[k]))
-                f_n = bm.faces.new((b_i[k], t_i[k], t_i[k + 1], b_i[k + 1]))
-            for face in (f_t, f_b, f_o, f_n):
-                for l, uv in zip(face.loops, ((u0, 0.2), (u1, 0.2), (u1, 0.8), (u0, 0.8))):
-                    l[uv_layer].uv = uv
-        # End caps closing the D-loop where it meets the flat plate
-        for end_k in (0, arc_n):
-            f_end = bm.faces.new((b_o[end_k], t_o[end_k], t_i[end_k], b_i[end_k]))
-            for l in f_end.loops:
-                l[uv_layer].uv = (0.5, 0.5)
+        _add_beveled_ring(bm, uv_layer, d_outer, d_inner, hh=loop_hh, bevel_xy=0.00055, bevel_y=0.00055)
 
+    # Guarantee 100% outward-facing normals across all closed manifold components
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
     return finalize_mesh(bm, "table.thing.cigar-cutter", "cigar_cutter", "table.thing.cigar-cutter", mat, smooth=False)
 
 
@@ -1634,14 +1676,14 @@ def main() -> None:
         m_bcase = make_pbr_material("prop.bcase.mat", bc_tex, tmpdir, 0.0, 0.25, 0.75, albedo_png=_p(f"beer_carrier_{p_size}.png"))
         m_ashtray = make_pbr_material("prop.ashtray.mat", ptex.generate_ashtray_textures(hs), tmpdir, 0.0, 0.80, 0.30, ior=1.52, coat=0.15, force_blend=True)
         m_ashtray_ash = make_pbr_material("prop.ashtray.ash.mat", ptex.generate_ashtray_ash_textures(ts), tmpdir, 0.0, 0.22, 1.0)
-        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 1.0, 0.75, 0.8)
+        m_lighter = make_pbr_material("prop.lighter.mat", ptex.generate_lighter_textures(ts), tmpdir, 1.0, 0.85, 0.75, coat=0.14)
         m_dice = make_pbr_material("prop.dice.mat", ptex.generate_dice_textures(hs), tmpdir, 0.0, 0.42, 1.0)
         m_keys = make_pbr_material("prop.keys.mat", ptex.generate_car_keys_textures(ts), tmpdir, 1.0, 0.70, 0.7)
         m_pbowl = make_pbr_material("prop.pbowl.mat", ptex.generate_peanut_bowl_textures(ts), tmpdir, 0.0, 0.45, 0.95)
         m_peanut = make_pbr_material("prop.peanut.mat", ptex.generate_peanut_textures(ts), tmpdir, 0.0, 0.25, 1.0)
         m_cigar = make_pbr_material("prop.cigar.mat", ptex.generate_cigar_textures(ts), tmpdir, 0.0, 0.28, 0.8)
         m_cbox = make_pbr_material("prop.cbox.mat", ptex.generate_cigar_box_textures(ts), tmpdir, 1.0, 0.40, 0.9)
-        m_cutter = make_pbr_material("prop.cutter.mat", ptex.generate_steel_tool_textures(ts, 3401, dark=False), tmpdir, 0.30, 0.70, 0.7)
+        m_cutter = make_pbr_material("prop.cutter.mat", ptex.generate_steel_tool_textures(ts, 3401, dark=False), tmpdir, 0.36, 0.88, 0.65, coat=0.18)
         m_match = make_pbr_material("prop.match.mat", ptex.generate_matchbook_textures(ts), tmpdir, 0.0, 0.25, 0.8)
         m_opener = make_pbr_material("prop.opener.mat", ptex.generate_steel_tool_textures(ts, 3451, dark=True), tmpdir, 0.28, 0.55, 0.7)
         m_caps = make_pbr_material("prop.caps.mat", ptex.generate_bottle_caps_textures(ts), tmpdir, 0.35, 0.75, 0.8)
