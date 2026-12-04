@@ -353,8 +353,8 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
     }
   });
 
-  it("drives lampLevel to 0 at ?lamp=0, preserves strict room draw-call budget, and disposes cleanly", async () => {
-    const totalRoomDrawCalls: number[] = [];
+  it("drives lampLevel to 0 at ?lamp=0, preserves strict room mesh count, and disposes cleanly", async () => {
+    const totalRoomMeshCounts: number[] = [];
     for (const set of ["rough", "film"] as const) {
       const stage = makeStage(set);
       const ctx = makeCtx();
@@ -366,20 +366,21 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
 
       const drawing = buildRoomShapes(stage, ctx, shapes, { record, map: lightMap });
 
-      // Contact AO is folded into floorMaterial: room.floor remains a single mesh (0 extra draw calls).
+      // Contact AO is folded into floorMaterial: room.floor remains a single mesh (0 extra meshes).
       const floorMeshes: THREE.Mesh[] = [];
       drawing.parts["room.floor"].traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) floorMeshes.push(obj as THREE.Mesh);
       });
-      expect(floorMeshes.length, `${set} room.floor draw count`).toBe(1);
+      expect(floorMeshes.length, `${set} room.floor mesh count`).toBe(1);
 
-      // Strict room mesh count stability across the entire baked room assembly (0 extra AO meshes).
+      // Strict room mesh count stability across the entire baked room assembly (M163 8(b): counts
+      // scene-graph meshes in room, 24 total; full-frame renderer draw calls per sample are ~244).
       let roomMeshes = 0;
       stage.root.traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) roomMeshes++;
       });
-      totalRoomDrawCalls.push(roomMeshes);
-      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact meshes.
+      totalRoomMeshCounts.push(roomMeshes);
+      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact room meshes.
       expect(roomMeshes, `${set} total room mesh count`).toBe(PROPOSED_SHARE.drawCalls + 4);
 
       // Drive ?lamp=0 and verify floor lampLevel drops to 0 with all floor AO uniforms wired.
@@ -413,7 +414,7 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
       expect(mapDisposed).toBe(true);
       expect(stage.root.children.length).toBe(0);
     }
-    // Rough and Film room draw-call counts must stay strictly identical (no extra AO meshes).
-    expect(totalRoomDrawCalls[0]).toBe(totalRoomDrawCalls[1]);
+    // Rough and Film room mesh counts must stay strictly identical (no extra AO meshes).
+    expect(totalRoomMeshCounts[0]).toBe(totalRoomMeshCounts[1]);
   });
 });

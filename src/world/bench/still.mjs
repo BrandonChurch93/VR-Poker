@@ -34,6 +34,7 @@ const { page, close, consoleLines } = await openPage({ width: format.width, heig
 let code = 0;
 try {
   const loadSeconds = seconds(opened);
+  const info = await page.evaluate(() => window.vrPoker.info());
   await page.evaluate(async ({ preset, seed }) => {
     const t = await window.vrPoker.makeTake({ preset, seed });
     await window.vrPoker.loadTake(t.text);
@@ -77,7 +78,7 @@ try {
     });
   }
   writeFileSync(out, pngOf(dataUrl));
-  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, format, query, place, aim, fov, tried, loadSeconds, firstSeconds, drawSeconds, stats, world, layers });
+  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, samples: info.samples, format, query, place, aim, fov, tried, loadSeconds, firstSeconds, drawSeconds, stats, world, layers, renderer: info.renderer, standIns: info.standIns });
   console.log(`Still: ${relative(root, out)} (${format.width}x${format.height}, ${tier}); loaded ${loadSeconds.toFixed(1)} s, first drawing ${firstSeconds.toFixed(1)} s${drawSeconds === null ? "" : `, drawn again ${drawSeconds.toFixed(1)} s`}.`);
   console.log(`Stats: ${JSON.stringify(stats)}`);
   if (world) console.log(`World: ${JSON.stringify(world)}`);

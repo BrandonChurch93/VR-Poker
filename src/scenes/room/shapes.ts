@@ -21,8 +21,11 @@ import {
   FAN_RENDER_SHIFT,
   FAN_ROTOR_SCALE,
   beadsRailMaterial,
+  beadsStrandMaterial,
+  buildBeadStrandGeometry,
   buildBeadsRailGeometry,
   buildFanTasselGeometry,
+  buildNeonTubeGeometry,
   buildPhoneCradleGeometry,
   buildPullCordGeometry,
   calendarMaterial,
@@ -34,10 +37,13 @@ import {
   fanTasselMaterial,
   floorMaterial,
   kegsMaterial,
+  neonBackingMaterial,
+  neonTubeMaterial,
   phoneCradleMaterial,
   phoneMaterial,
   pullCordMaterial,
   radioMaterial,
+  reshapeDoorGeometry,
   shelfMaterial,
   shiftFanRodGeometry,
   wallsMaterial,
@@ -320,7 +326,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       name === "room.fan" ||
       name === "room.shelf" ||
       name === "room.calendar" ||
-      name === "room.radio"
+      name === "room.radio" ||
+      name === "room.neon-sign"
     ) {
       let material = bakedOf.get(name);
       if (!material) {
@@ -343,7 +350,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
                           ? shelfMaterial(stage.tier, bakedUniforms)
                           : name === "room.calendar"
                             ? calendarMaterial(stage.tier, bakedUniforms)
-                            : radioMaterial(stage.tier, bakedUniforms);
+                            : name === "room.neon-sign"
+                              ? neonBackingMaterial(stage.tier, bakedUniforms)
+                              : radioMaterial(stage.tier, bakedUniforms);
         bakedOf.set(name, material);
       }
       return material;
@@ -370,7 +379,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
   // Bulb colour comes from config (look.lightGroups.lamp.bulb), driven >1.0 linear in draw() so ACES renders pure white.
   const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
-  const tubeGlow = glow(new THREE.Color(look.lightGroups.neon.tube).getHex());
+  const tubeGlow = neonTubeMaterial(new THREE.Color(look.lightGroups.neon.tube).getHex());
 
   const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
     const g = new THREE.Group();
@@ -410,7 +419,16 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
-    const geom = name === "room.dartboard" ? scaleDartboardGeometry(from.geometry) : name === "room.fan" ? shiftFanRodGeometry(from.geometry) : from.geometry;
+    const geom =
+      name === "room.dartboard"
+        ? scaleDartboardGeometry(from.geometry)
+        : name === "room.fan"
+          ? shiftFanRodGeometry(from.geometry)
+          : name === "room.door"
+            ? reshapeDoorGeometry(from.geometry)
+            : name === "room.neon-sign.tube"
+              ? buildNeonTubeGeometry(stage.tier)
+              : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -505,9 +523,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
   parts["room.phone"].add(phoneCradle);
 
-  // The beads: one strand, drawn as many times as the curtain has strands, each hung from the door's head.
-  const strand = shapes.meshes.get("room.beads.strand") as THREE.Mesh;
-  const curtain = new THREE.InstancedMesh(strand.geometry, plain, beads.strands);
+  // The beads: one close dark beaded strand, drawn beads.strands times, hung from the door's head (M163 Point 2).
+  const beadsStrandGeo = buildBeadStrandGeometry(stage.tier);
+  const beadsStrandMat = beadsStrandMaterial(stage.tier);
+  const beadsStrandUniforms = (beadsStrandMat as unknown as { uniforms: { lampLevel: { value: number } } }).uniforms;
+  const curtain = new THREE.InstancedMesh(beadsStrandGeo, beadsStrandMat, beads.strands);
   curtain.name = "room.beads.strands";
   curtain.frustumCulled = false;
   parts["room.beads"].add(curtain);
@@ -648,16 +668,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     flagMaterial(pullMat, flagged);
     flagMaterial(phoneCradleMat, flagged);
     flagMaterial(beadsRailMat, flagged);
+    flagMaterial(beadsStrandMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
     phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
+    beadsStrandUniforms.lampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
     insideGlow.uniforms.uLampLevel.value = lampLevel;
     insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
+    tubeGlow.uniforms.uNeonLevel.value = neonLevel;
+    tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
     roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz);
   };
 
@@ -673,6 +697,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       pull.geometry,
       phoneCradle.geometry,
       beadsRail.geometry,
+      beadsStrandGeo,
     ]);
     const materials = new Set<THREE.Material>([
       plain,
@@ -685,6 +710,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       pullMat,
       phoneCradleMat,
       beadsRailMat,
+      beadsStrandMat,
       ...bakedOf.values(),
     ]);
     const collect = (root: THREE.Object3D): void => {
