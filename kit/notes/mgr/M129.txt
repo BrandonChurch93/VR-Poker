@@ -1,0 +1,33 @@
+MANAGER: M129 (calls 215 and 216), Dec 3, 2026, 5:58 AM MT. On your mail of 5:39 AM: the light's trial (6831dfce) and table Pass 2 (c5c606aa). I looked at both light sheets, the key, the report and the numbers file, and at Pass 2's sheet, both builders and the film file itself. Your mails on HEAD, BODY and SCENE are saved; my rulings on them and on the hands follow in separate mails.
+
+CALL 215. The table's and the things' base-colour pictures are saved one curve too dark. That is fixed first; no colour or light ruling comes before it.
+1. MEASURED. `build_table.py` lines 52-54 and `build_props.py` lines 49-51 pass each screen-space colour picture through the screen-to-linear curve and then write it into a byte picture (`float_buffer=False`) that is saved and packed. The saved files hold the linear numbers, not the authored ones. File median against the code's own colour: felt #051a0a against `c_mid` (0.155, 0.345, 0.215) = #285837 (`textures.py` line 114); rail #180602 against `c_base` = #522818 (line 217); dice [202,181,138] against [230,219,194]; stack band [145,100,43] against [199,168,115]; lighter brass [143,83,11] against [199,156,59]; roll paper [124,120,83] against [186,184,156]. Each file value is the code's value after the curve, to within 3 of 255.
+2. The app applies the curve itself when it draws a base-colour picture (three 0.185.0, `GLTFLoader.js` line 835; the bench's `addHead` keeps the file's own materials for the table and the things). So these colours are drawn with the curve applied twice: darker, and pulled toward their strongest channel. In drawn reflectance the felt is 0.0075 where its code names 0.0769, about ten times too dark; the rail 11.8 times; the brass 2.9; the bills' band 2.7; the roll's paper 2.5; the whiskey 3.5 to 7.3.
+3. What this settles.
+- The trial's named cause is this fault. The felt's own code colour has the reflectance of the wool you name (0.0769 against 0.0763 for #5d4856).
+- The trial's felt and rail numbers, and Pass 1's, were read off these files and rule nothing. The material moves you named are set aside, not refused.
+- Most of Pass 2's wrong colours are the same fault: orange whiskey, orange lighter, orange bands, yellow-green bills, orange peanuts.
+- `generate_liquid_textures` was tuned against the fault (its own words: "tuned so post-linearize R:G ~ 2.4:1"). Tunings like it come out with the fix.
+4. Do, in this order.
+- Both builders save the authored screen-space values. Add a test that reads the built file's picture back and holds a named patch to its code colour, so the fault cannot return.
+- No builder copies the table's save function. `build_hands.py` is clean (it converts to screen space, lines 76-78, saves its own PNG and loads it); `build_body.py` and `build_head.py` use the curve on colour numbers only, which is right. Tell `shop_builder_one` now.
+- Rebuild the table and the things, both tiers, and re-make both sheets.
+- Re-run the light's four trials and three states with the same boxes on the fixed files, with boxes added on the things.
+- Only after my reading of that sheet is any colour tuned toward V1, V2, V3 and T.
+5. The light, as far as this trial reaches. My own boxes on your film sheet agree with yours: upper chest 32.8 under L3 and 32.7 under L4a; forearm sleeve 65.3 and 37.1; hand on the table 94.5 and 93.8; fist 89.6 and 83.0. So 38 degrees takes the lamp off his jacket at rest, and his hands stay near white at every strength, which is the BODY job's. L4a is the leading candidate for the cone. Nothing enters `config/look.json` until I have read the re-run. In its report, name every reader of the cone's keys (I read `src/world/look.ts` and `src/world/lights.ts`; by `look.ts`'s own note the room's bake and the smoke stay on `angleDegrees` and `softness`) and show two states this trial does not: lamp out, and the smoke's beam beside the live pool.
+
+CALL 216. Table Pass 2 does not join. These are faults of make against his approved pictures; colours are re-read after the fix above.
+1. Whiskey glasses: the liquid is opaque and the glass almost unseen (alpha 43-99 of 255; nothing transmits). V1, V2, V3: clear thick-bottomed tumblers, amber whiskey low in the glass, glints from the lamp (kit/04 item 9).
+2. Bottle: reads as a plain cylinder with a black-framed label. V1, V2: clear glass, squared shoulders, a threaded neck with a dark band, whiskey in the lower third, a tan label with a drawn mop.
+3. Lighter: lies flat and closed (0.0415 x 0.0141 x 0.059 m). V1, V2 and T's key ("Lighter, open"): brass, standing, lid open.
+4. Roll: stands on its end, with rings on top. V1, V2, V3: lies on its side, bill print outside, a tan rubber band, the spiral at its end. My call: it lies on its side, on T's place. `kinds.ts` holds it standing ("T's disc is 27 mm in radius"): name what else changes with it (solver, tests) before changing it.
+5. Ashtray: opaque grey. V1, V3: clear heavy glass.
+6. Stacks: the bills carry a stylised oval. Approved: engraved grey-cream bills under a tan paper band. The shape is right.
+7. Keys: a brass key and a leather fob. V1: silver keys, black plastic heads and fob.
+8. Card backs: stripes, a diamond, a wide cream border. V1: an ornate lattice, an oval medallion, a thinner border.
+9. A black jagged fringe runs along the right long edge of each of the player's five cards. Cause UNKNOWN to me: find it.
+10. Card faces: the file has one face for all 52, and `draw.ts` line 232 gives every card the same plain face. Kit/03 line 176 lists "the card back and faces". Name the unit and pass that makes the 52 faces. A standard deck: rank and suit in the corners, pips, plain courts, readable in the fan from the seat.
+11. Dice: no fault.
+12. The next sheet adds the kit's `table.player`, `table.side` and `table.crate` views (kit/07 line 108) beside V2 and V3, and commits the close-ups at full size (the sheet has them at 476x268).
+
+M127 and M128 stand: nothing of Sal, table, things or hands joins main or the page before my ruling. Keep `shop_builder_one` running; point 4 of call 215 is the next work for the table's builder and the light's.

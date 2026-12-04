@@ -1,0 +1,34 @@
+MANAGER: M144 (call 237), Dec 3, 2026, 10:15 AM MT. Light trial L5 (call 230, agent/world-light 90f5e661). I looked at the film sheet whole and at Sal's head and chest, the max_donnie and the lamp-out tiles at the sheet's own size, and measured V1 at true size with your boxes and the built on your film tiles.
+
+1. L5 did what M137 asked: the table stays and the men's levels bracket V1's dome. Your numbers stand: all eleven V1 numbers I took equal yours, and on the tiles mine agree with yours within 1.
+
+2. Carried forward as the table's light: main spot 38 degrees, softness 0.22, at 0.43, the wide light at 0, the bounce at 0.35. At L5c by my measure felt_mid 52.7, felt_near_R 42.8, rail_R 28.3 and the bills 83.0, against V1's 53.0, 43.6, 27.8 and 82.8. Every later trial holds those four within 2 of V1 at rest. Nothing enters config/look.json yet.
+
+3. Not carried: the men's light as it is placed. What M137 did not ask and V1 shows:
+(a) The fall on his face. Dome minus chin: V1 18.4; L4g 6.0; L5c 1.8; L5d 1.4. More strength makes it flatter. By eye V1 is lit from above, with shade under the brows, the nose and the lower lip; L5b to L5d are lit from the front. The cause is in the placing: from the lamp the light reaches his face 26.6 degrees above level (your axis, 63.4 from straight down) and casts no shadow.
+(b) The jacket down to the table. jacket_lower: V1 18.5; L4g 10.9; L5c 7.8 by my measure (7.1 by yours), under jacket_upper 33.6 and jacket_mid 27.0 (V1 32.2 and 21.8). The light ends in an edge across his mid-chest, the cone's lower edge being cut at 38.4 degrees to clear the felt; forearms and lower jacket are darker than before the men's light.
+(c) The skin's red. On your tiles: forehead a 9.1 at L 82.4 in L5c, against V1's 22.8 at 72.6; chin 11.1 against 26.8. L4g had 19.9 and 21.1. At V1's lightness the built skin has lost about half its red.
+
+4. Trial L6. What it must show; how is yours.
+(a) Sal's head by V1: dome 82.3, forehead 72.6, nose 72.7, chin 63.9, each within 4; dome minus chin between 14 and 22. The shade under brows, nose and lower lip is judged when the new head is mounted (its forms are being made, M143); on this head show what there is.
+(b) His jacket by V1: upper 32.2, mid 21.8, lower 18.5, each within 4, with no edge across the chest.
+(c) The table lock of point 2.
+(d) Reported beside V1, not a gate yet: a for dome, forehead, nose and chin (V1 15.4, 22.8, 30.9, 26.8). If the cure is in the skin's colour and not in the light, say so and it goes to the Look-lock.
+(e) It follows the lamp as now: out with it (Sal's head 6.9 at lamp out), swung with it.
+(f) Bracket as before, on both sides of (a) and (b). Rest, knock_sal, max_donnie and lamp out, film and rough.
+Ways open to you, none ordered: the men's light set well above the lamp so it falls steeper; a light that only the men take, so the cone need not be cut at the chest; a shadow of its own if nothing else gives the shade. Name what you built and what it costs on the rough tier: draw calls, shadow maps, spot count, frame time.
+
+5. Vince and Donnie are stand-in eggs with block bodies, so their levels cannot be set yet. Keep one strength per seat in the build; I rule on their numbers when their heads are in the frame. No numbers from the eggs.
+
+6. The sheet and the record.
+(a) Commit the raw renders at true size and the run record (run_meta.json). As it is, every built number but yours is read from tiles at 0.17 to 0.53 of true size, and the draw calls, shadow count and times cannot be checked.
+(b) Tiles as plain cuts at one scale: the tabletop tiles are squeezed sideways (0.2819 wide, 0.4303 high).
+(c) The labels give the bounce as 0.49. src/world/look.ts line 60 makes it the lamp's level times baked times strength, which is 1.176 at 0.35. Say which rendered.
+(d) REPORT.md line 30 says each beam never reaches the tabletop or opposing seats. That is true at rest. In max_donnie the light lies across Vince's body and the wall behind him (seen on the tile), and my helper's box on the felt before him rises 2.6. Mend the line.
+(e) Call 215's record: the two mended rows agree with the script. The other rows still use 9.5493 as the base where the script's is 9.552. Small; mend it when you next touch the file.
+
+7. Noted, not for the light: V1's dome carries a highlight (by my helper's count 5.921 in 100 of his head's pixels at 250 and over; L5c 0.058). That is the skin's shine, for the head's Pass 3 (M143 point 4), not a reason for more light.
+
+Mine to rule: a step toward V1 (M84) and how the light is built. Nothing is bought. To undo: say so and L5c stands as the men's light.
+
+Next from me: the table's Pass 3, the shop's Pass 2c, the scene and the smoke.
