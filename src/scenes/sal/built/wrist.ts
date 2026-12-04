@@ -70,6 +70,8 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
   const qClamped = new THREE.Quaternion();
   const qExR = new THREE.Quaternion();
   const qExL = new THREE.Quaternion();
+  const qExRInv = new THREE.Quaternion();
+  const qExLInv = new THREE.Quaternion();
   const qBaseForeR = new THREE.Quaternion();
   const qBaseForeL = new THREE.Quaternion();
   const qStep = new THREE.Quaternion();
@@ -111,17 +113,32 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
     return true;
   };
 
-  const handsTooClose = (): boolean => {
+  const minHandDistSq = (): number => {
     sampleHand(bonesR, tipsR, ptsR, boxR);
     sampleHand(bonesL, tipsL, ptsL, boxL);
-    if (!boxR.intersectsBox(boxL)) return false;
+    if (!boxR.intersectsBox(boxL)) return Infinity;
+    let best = Infinity;
     for (let i = 0; i < ptsR.length; i++) {
       const a = ptsR[i]!;
       for (let j = 0; j < ptsL.length; j++) {
-        if (a.distanceToSquared(ptsL[j]!) < clearSq) return true;
+        const d2 = a.distanceToSquared(ptsL[j]!);
+        if (d2 < best) best = d2;
       }
     }
-    return false;
+    return best;
+  };
+
+  const applyForearmTransfer = (clampedR: boolean, clampedL: boolean, alpha: number, invert: boolean): number => {
+    if (clampedR) {
+      qStep.copy(qId).slerp(invert ? qExRInv : qExR, alpha);
+      forearmR.quaternion.copy(qBaseForeR).multiply(qStep);
+    }
+    if (clampedL) {
+      qStep.copy(qId).slerp(invert ? qExLInv : qExL, alpha);
+      forearmL.quaternion.copy(qBaseForeL).multiply(qStep);
+    }
+    root.updateMatrixWorld(true);
+    return minHandDistSq();
   };
 
   const apply = (): void => {
@@ -130,22 +147,50 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
     if (!clampedR && !clampedL) return;
 
     root.updateMatrixWorld(true);
-    if (!handsTooClose()) return;
+    const d0 = minHandDistSq();
+    if (d0 >= clearSq) return;
 
     qBaseForeR.copy(forearmR.quaternion);
     qBaseForeL.copy(forearmL.quaternion);
+    if (clampedR) qExRInv.copy(qExR).invert();
+    if (clampedL) qExLInv.copy(qExL).invert();
+
+    // Try the natural excess-transfer direction (+qExcess) first so hand world orientation is preserved
+    // whenever it separates the hands (e.g. deal.3). Only if +qExcess drives the hands closer than d0
+    // (e.g. deal.1 steps 16-19) fall back to the opposite swing (-qExcess), and never leave them closer than d0.
+    let bestPosDistSq = d0;
+    let bestPosAlpha = 0;
     for (let step = 1; step <= WRIST_LIMITS.clearSteps; step++) {
       const alpha = step / WRIST_LIMITS.clearSteps;
-      if (clampedR) {
-        qStep.copy(qId).slerp(qExR, alpha);
-        forearmR.quaternion.copy(qBaseForeR).multiply(qStep);
+      const d = applyForearmTransfer(clampedR, clampedL, alpha, false);
+      if (d > bestPosDistSq) {
+        bestPosDistSq = d;
+        bestPosAlpha = alpha;
       }
-      if (clampedL) {
-        qStep.copy(qId).slerp(qExL, alpha);
-        forearmL.quaternion.copy(qBaseForeL).multiply(qStep);
+      if (d >= clearSq) return;
+    }
+    if (bestPosAlpha > 0) {
+      applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
+      return;
+    }
+
+    let bestNegDistSq = d0;
+    let bestNegAlpha = 0;
+    for (let step = 1; step <= WRIST_LIMITS.clearSteps; step++) {
+      const alpha = step / WRIST_LIMITS.clearSteps;
+      const d = applyForearmTransfer(clampedR, clampedL, alpha, true);
+      if (d > bestNegDistSq) {
+        bestNegDistSq = d;
+        bestNegAlpha = alpha;
       }
+      if (d >= clearSq) return;
+    }
+    if (bestNegAlpha > 0) {
+      applyForearmTransfer(clampedR, clampedL, bestNegAlpha, true);
+    } else {
+      forearmR.quaternion.copy(qBaseForeR);
+      forearmL.quaternion.copy(qBaseForeL);
       root.updateMatrixWorld(true);
-      if (!handsTooClose()) return;
     }
   };
 

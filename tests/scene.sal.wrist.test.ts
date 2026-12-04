@@ -135,7 +135,10 @@ describe("Call 252 (M162 pt 8b): Sal wrist guard, hand clearance, caption cleara
         "sal.action.deal.1",
         "sal.action.deal.2",
         "sal.action.deal.3",
+        "sal.action.deal-the-draw.1",
         "sal.action.deal-the-draw.3",
+        "sal.action.call-the-ante.3",
+        "sal.action.lean-back.3",
         "sal.action.sip.1",
         "sal.action.sip.2",
         "sal.action.sip.3",
@@ -196,9 +199,13 @@ describe("Call 252 (M162 pt 8b): Sal wrist guard, hand clearance, caption cleara
       const v = new THREE.Vector3();
 
       for (const perf of [
-        "sal.action.deal.3",
+        "sal.action.deal.1",
         "sal.action.deal.2",
+        "sal.action.deal.3",
+        "sal.action.deal-the-draw.1",
         "sal.action.deal-the-draw.3",
+        "sal.action.call-the-ante.3",
+        "sal.action.lean-back.3",
         "sal.action.sip.3",
         "sal.action.laugh.1",
       ]) {
@@ -282,6 +289,9 @@ describe("Call 252 (M162 pt 8b): Sal wrist guard, hand clearance, caption cleara
         { label: "rest", play: undefined, expectCigar: "head" as const },
         { label: "deal.3@22", play: { name: "sal.action.deal.3", step: 22 }, expectCigar: "head" as const },
         { label: "sip.3@16", play: { name: "sal.action.sip.3", step: 16 }, expectCigar: "R" as const },
+        { label: "sip.3@24", play: { name: "sal.action.sip.3", step: 24 }, expectCigar: "R" as const },
+        { label: "lean-back.3@11", play: { name: "sal.action.lean-back.3", step: 11 }, expectCigar: "head" as const },
+        { label: "call-the-ante.3@17", play: { name: "sal.action.call-the-ante.3", step: 17 }, expectCigar: "head" as const },
         { label: "laugh.1@12", play: { name: "sal.action.laugh.1", step: 12 }, expectCigar: "head" as const },
       ];
 
