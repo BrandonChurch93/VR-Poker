@@ -970,6 +970,41 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False, H_p
             qx_s, qy_s = _project_outer_xy(V_all[vi, 0], V_all[vi, 1], V_all[vi, 2])
             V_all[vi, 0] = V_all[vi, 0] * (1.0 - w) + qx_s * w
             V_all[vi, 1] = V_all[vi, 1] * (1.0 - w) + qy_s * w
+
+        # Unified Pass 17: Eliminate sliced-in nape notch & compact over-bulging rear neck column
+        # into P1's smooth, natural flow from hair edge -> compact nape roll -> collar.
+        if target_form.get("brows_verts") is not None:
+            rear_nape_w = (
+                _smooth(0.085, 0.135, V_all[:, 1])
+                * _smooth(-0.204, -0.190, V_all[:, 2])
+                * (1.0 - _smooth(-0.048, -0.025, V_all[:, 2]))
+            )
+            # 1. Gently pull the massive rear neck bulge inward (-Y) to narrow front-to-back neck column
+            bulge_pull = (
+                _smooth(0.115, 0.168, V_all[:, 1])
+                * _smooth(-0.056, -0.092, V_all[:, 2])
+                * (0.0115 + 0.0045 * _smooth(-0.120, -0.195, V_all[:, 2]))
+            )
+            V_all[:, 1] -= bulge_pull
+            # 2. Add a subtle, compact natural nape roll at z ~ -0.088 (matching P1) instead of a huge shelf
+            compact_roll = (
+                _smooth(0.125, 0.172, V_all[:, 1])
+                * np.exp(-0.5 * ((V_all[:, 2] - (-0.088)) / 0.018) ** 2)
+                * np.exp(-0.5 * (V_all[:, 0] / 0.068) ** 2)
+            )
+            V_all[:, 1] += 0.0030 * compact_roll
+            # 3. C2 Laplacian fairing across the entire rear skull -> hair-edge -> nape -> collar transition
+            #    WITHOUT re-snapping to the notched Pass 16 target, eliminating the sliced-in notch completely!
+            rear_active = [vi for vi in np.where(rear_nape_w > 1e-4)[0] if vi in seam_adj]
+            for _ in range(16):
+                Vn = V_all.copy()
+                for vi in rear_active:
+                    nb = list(seam_adj[vi])
+                    if nb:
+                        w = float(rear_nape_w[vi]) * 0.45
+                        Vn[vi] = V_all[vi] * (1.0 - w) + V_all[nb].mean(axis=0) * w
+                V_all = Vn
+
         H_verts[:] = V_all[:n0]
         V_new = V_all[n0:]
 
@@ -1179,7 +1214,9 @@ def load_target_form_from_glb(glb_path: str):
         tex = read_tex(pr_m.get("material"))
         if "hair" in lname:
             if tex is not None:
-                hair_img = tex
+                # Warm combed brown hair matching Approved F1/P1 (less dark charcoal-grey)
+                wh = tex.astype(np.float32) * np.array([1.24, 1.07, 0.88], dtype=np.float32)[None, None, :] + np.array([8.0, 5.0, 2.0], dtype=np.float32)[None, None, :]
+                hair_img = np.clip(np.round(wh), 0, 255).astype(np.uint8)
             hair_verts = to_blender(read_acc(pr_m["attributes"]["POSITION"]))
             hair_tris = read_acc(pr_m["indices"]).astype(np.int32).reshape(-1, 3)
             if "TEXCOORD_0" in pr_m["attributes"]:
@@ -1188,7 +1225,9 @@ def load_target_form_from_glb(glb_path: str):
                 hair_uvs = h_uv
         elif "brow" in lname:
             if tex is not None:
-                brows_img = tex
+                # Warm combed brown-grey brows matching Approved F1
+                wb = tex.astype(np.float32) * np.array([1.18, 1.05, 0.90], dtype=np.float32)[None, None, :] + np.array([6.0, 4.0, 2.0], dtype=np.float32)[None, None, :]
+                brows_img = np.clip(np.round(wb), 0, 255).astype(np.uint8)
             brows_verts = to_blender(read_acc(pr_m["attributes"]["POSITION"]))
             brows_tris = read_acc(pr_m["indices"]).astype(np.int32).reshape(-1, 3)
             if "TEXCOORD_0" in pr_m["attributes"]:
@@ -1376,7 +1415,7 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         skin
         & (~mouth_inner)
         & (np.abs(W[:, 0]) < 0.024)
-        & (W[:, 2] > -0.074)
+        & (W[:, 2] > -0.082)
         & (W[:, 2] < -0.056)
         & (W[:, 1] < -0.014)
     )
@@ -1385,7 +1424,10 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         probe_c = W[lip_probe].mean(axis=0)
         q_m = _ray_target(np.array([0.0, probe_c[1], probe_c[2]], dtype=np.float64))
         if q_m is not None:
-            mouth_shift[1] = np.clip(float(q_m[1]) - float(probe_c[1]), -0.012, 0.012)
+            # Allow full forward lip projection (-22 mm) in .glb mode so lips match Pass 16's
+            # anterior plane instead of caving in 11 mm behind the nose & chin!
+            y_lo = -0.022 if has_glb_target else -0.012
+            mouth_shift[1] = np.clip(float(q_m[1]) - float(probe_c[1]), y_lo, 0.012)
 
     # 3. Fold-proof radial ray-cast projection onto target_form, smoothly blending into
     #    preserved eye rings & coherent mouth unit (zero tangential sliding -> zero folds!)
@@ -1521,8 +1563,8 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
             skin.astype(np.float64)
             * (1.0 - keep_mask)
             * np.exp(-0.5 * (W[:, 0] / 0.025) ** 2)
-            * np.exp(-0.5 * ((W[:, 2] - (-0.029)) / 0.019) ** 2)
-            * _smooth(-0.047, -0.038, W[:, 2])
+            * np.exp(-0.5 * ((W[:, 2] - (-0.032)) / 0.020) ** 2)
+            * _smooth(-0.055, -0.045, W[:, 2])
             * _smooth(0.005, -0.025, W[:, 1])
         )
         chin_reproj_w = (
@@ -1537,7 +1579,7 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
             * (1.0 - keep_mask)
             * np.maximum(
                 _smooth(0.038, 0.062, W[:, 2]),
-                _smooth(0.105, 0.135, W[:, 1]) * _smooth(-0.155, -0.130, W[:, 2]),
+                _smooth(0.105, 0.135, W[:, 1]) * _smooth(-0.075, -0.045, W[:, 2]),
             )
         )
         reproj_w = np.maximum(dome_reproj_w, np.maximum(0.82 * nose_reproj_w, 0.90 * chin_reproj_w))
@@ -1546,6 +1588,120 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
             if q_d is not None:
                 wd = float(reproj_w[i])
                 W[i] = W[i] * (1.0 - wd) + q_d * wd
+
+        # Unified Pass 17: Direct sculptural fixes on the 68-shape head (all zero-backface / zero-blink-leak safe)
+        not_inner_mouth = skin.astype(np.float64) * (~mouth_inner).astype(np.float64)
+        not_eye_inner = skin.astype(np.float64) * (1.0 - _smooth(0.65, 0.90, eye_preserve))
+
+        # (A) Heavier, downward-rounded bulbous potato nose tip (matching F1/P1 round nose ball)
+        nose_bulb_w = (
+            not_inner_mouth
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.021) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.038)) / 0.0165) ** 2)
+            * _smooth(-0.012, -0.036, W[:, 1])
+        )
+        nose_tip_round = (
+            not_inner_mouth
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.014) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.043)) / 0.0085) ** 2)
+            * _smooth(-0.046, -0.068, W[:, 1])
+        )
+        W[:, 1] -= 0.0026 * nose_bulb_w
+        W[:, 1] += 0.0018 * nose_tip_round
+        W[:, 2] -= 0.0032 * nose_bulb_w
+        W[:, 0] += np.sign(W[:, 0]) * 0.0020 * nose_bulb_w * _smooth(0.003, 0.014, np.abs(W[:, 0]))
+
+        # (B) Projecting, fleshy upper & lower lips around the cigar (strictly outer vermilion,
+        #     tapering cleanly to 0 at mouth_inner so 0 px lip backface is 100% preserved!)
+        outer_lip_front = not_inner_mouth * _smooth(-0.018, -0.034, W[:, 1])
+        up_lip_w = (
+            outer_lip_front
+            * np.exp(-0.5 * (W[:, 0] / 0.032) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.0625)) / 0.0075) ** 2)
+        )
+        lo_lip_w = (
+            outer_lip_front
+            * np.exp(-0.5 * (W[:, 0] / 0.034) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.0765)) / 0.0095) ** 2)
+        )
+        W[:, 1] -= 0.0044 * up_lip_w + 0.0058 * lo_lip_w
+        W[:, 2] += 0.0011 * up_lip_w - 0.0014 * lo_lip_w
+
+        # Smooth out the lower-face / mouth-corner diagonal clay-flap crease below the cigar
+        mouth_trans_w = (
+            not_inner_mouth
+            * (1.0 - eye_preserve)
+            * (1.0 - _smooth(0.048, 0.070, np.abs(W[:, 0])))
+            * _smooth(-0.106, -0.094, W[:, 2])
+            * (1.0 - _smooth(-0.072, -0.062, W[:, 2]))
+            * _smooth(0.020, -0.015, W[:, 1])
+        )
+        W = _laplacian_smooth(W, adj, mouth_trans_w, iters=8, lam=0.38)
+
+        # (C) Front silhouette: pull excessive horizontal lower-cheek/jowl flare slightly inward
+        #     into F1's taller, squarer heavy jaw + rounder drooping double chin
+        cheek_flare_w = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * _smooth(0.064, 0.092, np.abs(W[:, 0]))
+            * _smooth(-0.124, -0.098, W[:, 2])
+            * (1.0 - _smooth(-0.032, -0.010, W[:, 2]))
+            * _smooth(0.115, 0.030, W[:, 1])
+        )
+        W[:, 0] *= (1.0 - 0.058 * cheek_flare_w)
+
+        double_chin_round = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.044) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.138)) / 0.022) ** 2)
+            * _smooth(0.045, -0.012, W[:, 1])
+        )
+        W[:, 2] -= 0.0042 * double_chin_round
+        W[:, 1] -= 0.0024 * double_chin_round
+
+        # (D) Deeper hooded upper eyelids, fuller lower under-eye bags, subtle horizontal forehead
+        #     creases & glabella "11" lines (strictly outside inner eye socket so 0/288 blink leak holds!)
+        hood_w = (
+            not_eye_inner
+            * np.exp(-0.5 * ((np.abs(W[:, 0]) - 0.036) / 0.016) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - 0.0115) / 0.0055) ** 2)
+            * _smooth(0.005, -0.016, W[:, 1])
+        )
+        W[:, 1] -= 0.0022 * hood_w
+        W[:, 2] -= 0.0013 * hood_w
+
+        bag_w = (
+            not_eye_inner
+            * np.exp(-0.5 * ((np.abs(W[:, 0]) - 0.036) / 0.018) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.0175)) / 0.0065) ** 2)
+            * _smooth(0.008, -0.016, W[:, 1])
+        )
+        W[:, 1] -= 0.0024 * bag_w
+
+        fh_line1 = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.038) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - 0.046) / 0.0024) ** 2)
+            * _smooth(0.010, -0.014, W[:, 1])
+        )
+        fh_line2 = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.034) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - 0.058) / 0.0024) ** 2)
+            * _smooth(0.015, -0.008, W[:, 1])
+        )
+        glab_11 = (
+            not_eye_inner
+            * np.exp(-0.5 * ((np.abs(W[:, 0]) - 0.0075) / 0.0025) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - 0.023) / 0.009) ** 2)
+            * _smooth(0.005, -0.016, W[:, 1])
+        )
+        W[:, 1] += 0.0008 * (fh_line1 + fh_line2) + 0.0009 * glab_11
 
     # M190 Point 2/5 FIX: Iron out ICT-FaceKit's folded under-chin spike in legacy mode only
     # (in .glb mode, preserve Pass 12's sculpted two-tiered double chin & neck roll verbatim!)
@@ -1851,13 +2007,41 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             if need > 0.0:
                 y_push[bi] = need
     if brows_tris is not None and y_push.max() > 0.0:
-        for _ in range(3):
+        for _ in range(5):
             nxt_y = y_push.copy()
             for bi in range(nb):
                 if b_adj[bi]:
-                    nxt_y[bi] = max(y_push[bi], 0.5 * y_push[bi] + 0.5 * float(y_push[list(b_adj[bi])].mean()))
+                    nxt_y[bi] = 0.45 * y_push[bi] + 0.55 * float(y_push[list(b_adj[bi])].mean())
             y_push = nxt_y
     bv_out[:, 1] -= y_push
+
+    # Unified Pass 17: Smooth interior brow surface to remove the crumpled/lumpy dent on the
+    # viewer's right brow arch, then re-verify clean front clearance (+0.6 mm) with zero spikes.
+    if brows_tris is not None:
+        for _ in range(5):
+            nxt_b = bv_out.copy()
+            for bi in range(nb):
+                if b_adj[bi] and not bnd_adj[bi]:
+                    nxt_b[bi] = 0.55 * bv_out[bi] + 0.45 * bv_out[list(b_adj[bi])].mean(axis=0)
+            bv_out = nxt_b
+        y_push2 = np.zeros(nb, dtype=np.float64)
+        for bi in range(nb):
+            p = bv_out[bi]
+            orig = Vector((float(p[0]), float(p[1]) - 0.030, float(p[2])))
+            rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.060)
+            if rloc is not None:
+                min_clear = 0.0022 if bnd_adj[bi] else 0.0030
+                need = (float(p[1]) - (float(rloc.y) - min_clear))
+                if need > 0.0:
+                    y_push2[bi] = need
+        if y_push2.max() > 0.0:
+            for _ in range(4):
+                nxt_y2 = y_push2.copy()
+                for bi in range(nb):
+                    if b_adj[bi]:
+                        nxt_y2[bi] = 0.45 * y_push2[bi] + 0.55 * float(y_push2[list(b_adj[bi])].mean())
+                y_push2 = nxt_y2
+            bv_out[:, 1] -= (y_push2 + 0.0006)
 
     bdeltas = {}
     for k, sh in H_shapes.items():
@@ -2123,44 +2307,78 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 1] += 0.030 * fore_w
         sc[:, 2] += 0.036 * fore_w
 
-        # 2. Rosy warm blush on nose bulb/tip & alae
-        nose_blush = (
-            np.exp(-0.5 * (sx / 0.020) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.030)) / 0.015) ** 2)
-            * _smooth(0.005, -0.022, sy)
+        # 2. Gently even out any stray reddish blotch beside the nostril without shifting hue green
+        naso_blotch_zone = (
+            _smooth(0.018, 0.026, np.abs(sx))
+            * (1.0 - _smooth(0.042, 0.052, np.abs(sx)))
+            * _smooth(-0.056, -0.046, sz)
+            * (1.0 - _smooth(-0.028, -0.020, sz))
+            * _smooth(0.010, -0.016, sy)
         )
-        sc[:, 0] += 0.044 * nose_blush
-        sc[:, 1] -= 0.014 * nose_blush
-        sc[:, 2] -= 0.018 * nose_blush
+        warm_neutral = np.array([0.85, 0.63, 0.52], dtype=np.float64)
+        red_outlier = np.clip((sc[:, 0] - sc[:, 1]) - 0.25, 0.0, 0.20) * 3.0 * naso_blotch_zone
+        sc = sc * (1.0 - red_outlier[:, None]) + warm_neutral[None, :] * red_outlier[:, None]
 
-        # 3. Soft rosy-peach cheek warmth
+        # 3. Rosy warm blush on nose bulb/tip & alae
+        nose_blush = (
+            np.exp(-0.5 * (sx / 0.019) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.036)) / 0.015) ** 2)
+            * _smooth(0.005, -0.024, sy)
+        )
+        sc[:, 0] += 0.026 * nose_blush
+        sc[:, 1] -= 0.008 * nose_blush
+        sc[:, 2] -= 0.010 * nose_blush
+
+        # 4. Soft rosy-peach cheek warmth (lateral cheekbones, cleanly away from nasolabial crease)
         cheek_blush = (
-            np.exp(-0.5 * ((np.abs(sx) - 0.046) / 0.022) ** 2)
+            np.exp(-0.5 * ((np.abs(sx) - 0.054) / 0.022) ** 2)
             * np.exp(-0.5 * ((sz - (-0.022)) / 0.022) ** 2)
             * _smooth(0.025, -0.012, sy)
         )
-        sc[:, 0] += 0.028 * cheek_blush
-        sc[:, 1] -= 0.008 * cheek_blush
-        sc[:, 2] -= 0.012 * cheek_blush
+        sc[:, 0] += 0.026 * cheek_blush
+        sc[:, 1] -= 0.007 * cheek_blush
+        sc[:, 2] -= 0.010 * cheek_blush
 
-        # 4. Warm peach-pink lips
+        # 5. Warm peach-pink lips (matching Unified Pass 17 fuller projecting lip roll)
         lip_tint = (
-            np.exp(-0.5 * (sx / 0.028) ** 2)
-            * np.exp(-0.5 * ((sz - (-0.064)) / 0.010) ** 2)
-            * _smooth(0.000, -0.020, sy)
+            np.exp(-0.5 * (sx / 0.030) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.068)) / 0.011) ** 2)
+            * _smooth(0.000, -0.022, sy)
         )
-        sc[:, 0] += 0.042 * lip_tint
-        sc[:, 1] -= 0.016 * lip_tint
-        sc[:, 2] -= 0.014 * lip_tint
+        sc[:, 0] += 0.044 * lip_tint
+        sc[:, 1] -= 0.017 * lip_tint
+        sc[:, 2] -= 0.015 * lip_tint
 
-        # 5. Subtle warm crease AO: upper-lid hood/lashline, glabella frown, alar/under-nose, sub-mental roll
-        eye_r2 = ((np.abs(sx) - 0.033) / 0.019) ** 2 + ((sz - 0.004) / 0.010) ** 2
-        lid_ao = np.exp(-0.5 * ((np.sqrt(eye_r2) - 0.95) / 0.30) ** 2) * _smooth(-0.002, 0.008, sz) * _smooth(0.005, -0.018, sy)
-        glab_ao = np.exp(-0.5 * (sx / 0.007) ** 2) * np.exp(-0.5 * ((sz - 0.022) / 0.011) ** 2) * _smooth(0.005, -0.018, sy)
-        alar_ao = np.exp(-0.5 * (sx / 0.021) ** 2) * np.exp(-0.5 * ((sz - (-0.043)) / 0.0045) ** 2) * _smooth(0.005, -0.018, sy)
-        subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.111)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
+        # 6. Warm crease AO: deeper upper-lid hood/lashline, lower under-eye bag crease,
+        #    glabella "11" lines, subtle horizontal forehead creases, alar/under-nose, sub-mental roll
+        eye_r2 = ((np.abs(sx) - 0.035) / 0.019) ** 2 + ((sz - 0.004) / 0.010) ** 2
+        lid_ao = np.exp(-0.5 * ((np.sqrt(eye_r2) - 0.96) / 0.28) ** 2) * _smooth(-0.002, 0.009, sz) * _smooth(0.005, -0.018, sy)
+        bag_ao = (
+            np.exp(-0.5 * ((np.abs(sx) - 0.036) / 0.019) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.0225)) / 0.0038) ** 2)
+            * _smooth(0.005, -0.016, sy)
+        )
+        glab_ao = (
+            np.exp(-0.5 * ((np.abs(sx) - 0.0075) / 0.0028) ** 2)
+            * np.exp(-0.5 * ((sz - 0.023) / 0.010) ** 2)
+            * _smooth(0.005, -0.018, sy)
+        )
+        fh_ao = (
+            np.exp(-0.5 * (sx / 0.038) ** 2)
+            * (
+                np.exp(-0.5 * ((sz - 0.046) / 0.0022) ** 2)
+                + 0.85 * np.exp(-0.5 * ((sz - 0.058) / 0.0022) ** 2)
+            )
+            * _smooth(0.012, -0.012, sy)
+        )
+        alar_ao = np.exp(-0.5 * (sx / 0.022) ** 2) * np.exp(-0.5 * ((sz - (-0.048)) / 0.0045) ** 2) * _smooth(0.005, -0.018, sy)
+        subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.114)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
 
-        ao_k = np.clip(0.14 * lid_ao + 0.10 * glab_ao + 0.15 * alar_ao + 0.09 * subm_ao, 0.0, 0.24)
+        ao_k = np.clip(
+            0.20 * lid_ao + 0.11 * bag_ao + 0.13 * glab_ao + 0.08 * fh_ao + 0.16 * alar_ao + 0.09 * subm_ao,
+            0.0,
+            0.28,
+        )
         # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
         sc[:, 1] *= (1.0 - 1.04 * ao_k)

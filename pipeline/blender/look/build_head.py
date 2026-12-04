@@ -891,6 +891,33 @@ def make(levels):
         if use_glb_ears:
             ev = _RETARGET_OBJ["ear_verts"].copy()
             ep = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["ear_tris"]]
+            # Unified Pass 17: Smooth jagged/lumpy outer ear helix contour while preserving crisp inner
+            # antihelix/concha ridges, and tuck ears cleanly inward against the head (matching F1/P1).
+            e_adj = [set() for _ in range(len(ev))]
+            for a, b, c in ep:
+                e_adj[a].add(b); e_adj[a].add(c)
+                e_adj[b].add(a); e_adj[b].add(c)
+                e_adj[c].add(a); e_adj[c].add(b)
+            e_adj = [list(s) for s in e_adj]
+            for _ in range(3):
+                ev_n = ev.copy()
+                for vi in range(len(ev)):
+                    if e_adj[vi]:
+                        ev_n[vi] = 0.72 * ev[vi] + 0.28 * ev[e_adj[vi]].mean(axis=0)
+                ev = ev_n
+            max_ex = float(np.abs(ev[:, 0]).max())
+            rim_w = np.clip((np.abs(ev[:, 0]) - (max_ex - 0.016)) / 0.010, 0.0, 1.0)
+            rim_w = rim_w * rim_w * (3.0 - 2.0 * rim_w)
+            rim_idx = np.where(rim_w > 1e-4)[0]
+            for _ in range(8):
+                ev_n = ev.copy()
+                for vi in rim_idx:
+                    if e_adj[vi]:
+                        w = float(rim_w[vi]) * 0.48
+                        ev_n[vi] = ev[vi] * (1.0 - w) + ev[e_adj[vi]].mean(axis=0) * w
+                ev = ev_n
+            # Tuck ears cleanly inward against the skull (~4.5 mm)
+            ev[:, 0] -= np.sign(ev[:, 0]) * 0.0045
         else:
             ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
             if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
@@ -968,6 +995,47 @@ def make(levels):
                         ss[k] = np.vstack([ss[k], ndeltas.get(k, z_pad)])
             H["colour"] = np.vstack([H["colour"], np.ones((len(nv), 3), dtype=np.float64)])
             n_p1 = len(H["polys"])
+            if use_glb_hair and hair_v0 is not None:
+                # Unified Pass 17: Seat the bottom rim of the hair cap cleanly flush onto the
+                # faired skull/nape surface so zero floating gap shows beneath the back hair edge.
+                from mathutils import Vector as _Vec
+                from mathutils.bvhtree import BVHTree as _BVH
+
+                _sk_tris = []
+                for _pi in list(range(0, e_p0)) + list(range(n_p0, n_p1)):
+                    _p = H["polys"][_pi]
+                    if len(_p) == 3:
+                        _sk_tris.append((int(_p[0]), int(_p[1]), int(_p[2])))
+                    elif len(_p) == 4:
+                        _sk_tris.append((int(_p[0]), int(_p[1]), int(_p[2])))
+                        _sk_tris.append((int(_p[0]), int(_p[2]), int(_p[3])))
+                _hbvh = _BVH.FromPolygons([tuple(v) for v in H["verts"]], _sk_tris)
+                _hc = np.array([0.0, 0.08, -0.02], dtype=np.float64)
+                _hv_slice = H["verts"][hair_v0 : hair_v0 + len(hv)].copy()
+                for _hi in range(len(_hv_slice)):
+                    _pz = float(_hv_slice[_hi, 2])
+                    if _pz >= -0.026:
+                        continue
+                    _t = float(np.clip((-0.026 - _pz) / 0.034, 0.0, 1.0))
+                    _wb = _t * _t * (3.0 - 2.0 * _t)
+                    _loc, _nrm, _fi, _dist = _hbvh.find_nearest(_Vec((float(_hv_slice[_hi, 0]), float(_hv_slice[_hi, 1]), _pz)))
+                    if _loc is not None:
+                        _q = np.array([_loc.x, _loc.y, _loc.z], dtype=np.float64)
+                        _n = np.array([_nrm.x, _nrm.y, _nrm.z], dtype=np.float64)
+                        _nl = float(np.linalg.norm(_n))
+                        if _nl > 1e-8:
+                            _n /= _nl
+                            if float(np.dot(_n, _q - _hc)) < 0.0:
+                                _n = -_n
+                        else:
+                            _n = np.array([0.0, 1.0, 0.0], dtype=np.float64)
+                        # Seat bottom rim flush (+1.4 mm clay hair thickness, gently tucked at very bottom edge)
+                        _target_h = _q + _n * (0.0014 * (1.0 - 0.35 * _wb))
+                        _hv_slice[_hi, 0] = _hv_slice[_hi, 0] * (1.0 - 0.85 * _wb) + _target_h[0] * (0.85 * _wb)
+                        _hv_slice[_hi, 1] = _hv_slice[_hi, 1] * (1.0 - 0.90 * _wb) + _target_h[1] * (0.90 * _wb)
+                H["verts"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
+                if "rest0" in H:
+                    H["rest0"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
