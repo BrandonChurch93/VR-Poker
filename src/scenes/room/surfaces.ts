@@ -135,37 +135,46 @@ float wallChipSdf(vec2 uv) {
   vec2 g = uv / cellSize;
   vec2 id = floor(g);
   vec2 f = fract(g);
-  float best = 1.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
-      vec2 nid = id + vec2(float(i), float(j));
-      float keep = wallHash21(nid * 1.37 + 9.2);
-      if (keep < 0.82) continue;
-      vec2 h = wallHash22(nid * 2.13 + 4.7);
-      vec2 center = vec2(float(i), float(j)) + 0.22 + 0.56 * h;
-      vec2 d = (f - center) * cellSize;
-      float ang = wallHash21(nid + 13.7) * 6.2831;
-      float ca = cos(ang), sa = sin(ang);
-      vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
-      float asp = mix(0.60, 1.50, wallHash21(nid + 29.1));
-      dr.x *= asp;
-      float rad = mix(0.026, 0.052, wallHash21(nid + 41.3));
-      float jag = (wallFbm3(uv * 18.0 + nid * 3.1) - 0.5) * 0.046
-                + (wallFbm3(uv * 40.0 + nid * 5.7) - 0.5) * 0.020
-                + (wallNoise(uv * 85.0 + nid * 7.3) - 0.5) * 0.008;
-      float sd = length(dr) - rad + jag;
-      best = min(best, sd);
-    }
-  }
-  return best;
+  // Each chip center sits in [0.22, 0.78] of its 1.15 m cell, so neighbor cells are >= 0.253 m away
+  // and their SDF is >= 0.60*0.253 - 0.052 - 0.037 = 0.0628 m (far past the 0.007 m rim smoothstep).
+  // Only cell (0,0) can affect any pixel.
+  float keep = wallHash21(id * 1.37 + 9.2);
+  if (keep < 0.82) return 1.0;
+  vec2 h = wallHash22(id * 2.13 + 4.7);
+  vec2 center = 0.22 + 0.56 * h;
+  vec2 d = (f - center) * cellSize;
+  // Coarse reject before trig/fBm: max rad 0.052, max |jag| 0.5*(0.046+0.020+0.008) = 0.037, min asp 0.60
+  // -> |d| > 0.22 m gives sd >= 0.60*0.22 - 0.052 - 0.037 = 0.043 m >> 0.007 m.
+  if (dot(d, d) > 0.0484) return 1.0;
+  float ang = wallHash21(id + 13.7) * 6.2831;
+  float ca = cos(ang), sa = sin(ang);
+  vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+  float asp = mix(0.60, 1.50, wallHash21(id + 29.1));
+  dr.x *= asp;
+  float rad = mix(0.026, 0.052, wallHash21(id + 41.3));
+  float baseDist = length(dr) - rad;
+  // |jag| <= 0.037 -> baseDist > 0.085 gives sd > 0.048 m >> 0.007 m.
+  if (baseDist > 0.085) return 1.0;
+  float jag = (wallFbm3(uv * 18.0 + id * 3.1) - 0.5) * 0.046
+            + (wallFbm3(uv * 40.0 + id * 5.7) - 0.5) * 0.020
+            + (wallNoise(uv * 85.0 + id * 7.3) - 0.5) * 0.008;
+  return min(1.0, baseDist + jag);
 }
 // Placed irregular chipped-plaster patch SDF (metres on a wall plane) with tunable raggedness.
 float wallPlacedChip(vec2 p, vec2 center, vec2 halfSize, float rot, float seed) {
   vec2 d = p - center;
+  float minHalf = min(halfSize.x, halfSize.y);
+  float maxH = max(max(halfSize.x, halfSize.y), 0.005);
+  // |jag| <= 0.5*(0.54+0.28+0.14) = 0.48 -> sdf >= (length(q) - 1.34)*minHalf.
+  // All callers cut at <= 0.008 m, so length(q) > qMax = 1.34 + 0.025/max(minHalf,0.004) guarantees sdf > 0.025 m.
+  // Since length(q) >= length(d)/maxH, |d| > qMax*maxH rejects before cos/sin.
+  float qMax = 1.34 + 0.025 / max(minHalf, 0.004);
+  float rCut = qMax * maxH;
+  if (dot(d, d) > rCut * rCut) return 1.0;
   float ca = cos(rot), sa = sin(rot);
   vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
   vec2 q = dr / max(halfSize, vec2(0.005));
-  float minHalf = min(halfSize.x, halfSize.y);
+  if (dot(q, q) > qMax * qMax) return 1.0;
   float jag = (wallFbm3(p * 20.0 + vec2(seed * 3.7, seed * 5.1)) - 0.5) * 0.54
             + (wallFbm3(p * 48.0 + vec2(seed * 7.3, -seed * 2.9)) - 0.5) * 0.28
             + (wallNoise(p * 110.0 + vec2(seed * 11.1, seed * 4.3)) - 0.5) * 0.14;
@@ -174,65 +183,84 @@ float wallPlacedChip(vec2 p, vec2 center, vec2 halfSize, float rot, float seed) 
 // Ragged angular/torn flake SDF using L-infinity/L2 blend + strong multi-octave tear perturbation.
 float wallRaggedFlake(vec2 p, vec2 center, vec2 halfSize, float rot, float seed) {
   vec2 d = p - center;
+  float minHalf = min(halfSize.x, halfSize.y);
+  float maxH = max(max(halfSize.x, halfSize.y), 0.004);
+  // |jag| <= 0.5*(0.68+0.34+0.18) = 0.60 -> sdf >= (baseShape - 1.44)*minHalf.
+  // boxMetric >= length(q)/sqrt(2), so baseShape >= (0.58 + 0.42*0.7071)*length(q) > 0.876*length(q) >= 0.876*length(d)/maxH.
+  // All callers cut at <= 0.014 m (and shifted-rim checks at <= 0.020 m), so baseShape > 1.44 + 0.025/max(minHalf,0.004)
+  // guarantees sdf > 0.025 m; rejecting before cos/sin and before fBm cannot reach any cut.
+  float bMax = 1.44 + 0.025 / max(minHalf, 0.004);
+  float rCut = (bMax / 0.876) * maxH;
+  if (dot(d, d) > rCut * rCut) return 1.0;
   float ca = cos(rot), sa = sin(rot);
   vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
   vec2 q = dr / max(halfSize, vec2(0.004));
-  float minHalf = min(halfSize.x, halfSize.y);
   float boxMetric = max(abs(q.x), abs(q.y));
   float circMetric = length(q);
   float baseShape = mix(circMetric, boxMetric, 0.42);
+  if (baseShape > bMax) return 1.0;
   float jag = (wallFbm3(p * 24.0 + vec2(seed * 4.1, seed * 6.3)) - 0.5) * 0.68
             + (wallFbm3(p * 56.0 + vec2(seed * 8.7, -seed * 3.5)) - 0.5) * 0.34
             + (wallNoise(p * 125.0 + vec2(seed * 13.3, seed * 5.9)) - 0.5) * 0.18;
   return (baseShape - 0.84 + jag) * minHalf;
 }
 // Placed kinked hairline crack between two room-plane points a and b.
-float wallPlacedCrack(vec2 p, vec2 a, vec2 b, float width, float seed) {
+float wallPlacedCrack(vec2 p, vec2 a, vec2 b, float width, float seed, float aa) {
   vec2 ab = b - a;
   float len = max(length(ab), 0.001);
   vec2 dir = ab / len;
   vec2 nrm = vec2(-dir.y, dir.x);
   vec2 ap = p - a;
   float t = dot(ap, dir) / len;
-  if (t < -0.04 || t > 1.04) return 0.0;
+  // endTaper = smoothstep(0.0, 0.10, tc) * (1.0 - smoothstep(0.85, 1.0, tc)) is 0.0 for t <= 0.0 or t >= 1.0.
+  if (t <= 0.0 || t >= 1.0) return 0.0;
+  float drawW = max(width, aa);
+  // |kink * sin(...)| <= 0.5*(0.014 + 0.0045) = 0.00925; smoothstep cuts at perp >= drawW * 1.45.
+  if (abs(dot(ap, nrm)) > 0.00925 + drawW * 1.45) return 0.0;
   float tc = clamp(t, 0.0, 1.0);
   float kink = (wallFbm3(p * 32.0 + vec2(seed * 5.3, seed * 2.1)) - 0.5) * 0.014
              + (wallNoise(p * 88.0 + vec2(seed * 9.7, -seed * 4.3)) - 0.5) * 0.0045;
   float perp = abs(dot(ap, nrm) + kink * sin(tc * 3.14159));
-  float aa = max(0.0005, length(fwidth(p)) * 0.60);
-  float drawW = max(width, aa);
+  if (perp >= drawW * 1.45) return 0.0;
   float subPx = clamp(width / drawW, 0.25, 1.0);
   float endTaper = smoothstep(0.0, 0.10, tc) * (1.0 - smoothstep(0.85, 1.0, tc));
   float breakMask = 0.55 + 0.45 * smoothstep(0.18, 0.58, wallNoise(p * 52.0 + vec2(seed * 3.1, 7.4)));
   return (1.0 - smoothstep(drawW * 0.35, drawW * 1.45, perp)) * endTaper * subPx * breakMask;
 }
 // Placed organic curved/tapered plaster scuff stroke between a and b on a wall plane (metres).
-float wallPlacedStroke(vec2 p, vec2 a, vec2 b, float width, float bend, float seed) {
+float wallPlacedStroke(vec2 p, vec2 a, vec2 b, float width, float bend, float seed, float aa) {
   vec2 ab = b - a;
   float len = max(length(ab), 0.001);
   vec2 dir = ab / len;
   vec2 nrm = vec2(-dir.y, dir.x);
   vec2 ap = p - a;
   float t = dot(ap, dir) / len;
-  if (t < -0.08 || t > 1.08) return 0.0;
+  // End smoothsteps cut at t <= -0.04 and t >= 1.04.
+  if (t <= -0.04 || t >= 1.04) return 0.0;
   float tc = clamp(t, 0.0, 1.0);
   float curve = bend * sin(tc * 3.14159);
-  float wobble = (wallFbm3(p * 65.0 + vec2(seed * 4.3, seed * 7.1)) - 0.5) * (width * 1.45);
-  float perp = abs(dot(ap, nrm) - curve + wobble);
-  float aa = max(0.00055, length(fwidth(p)) * 0.65);
   float taper = smoothstep(0.0, 0.14, tc) * (1.0 - smoothstep(0.86, 1.0, tc));
   float w = width * (0.45 + 0.55 * taper);
   float drawW = max(w, aa);
+  // |wobble| <= 0.5 * width * 1.45 = 0.725 * width; smoothstep cuts at perp >= drawW * 1.55.
+  if (abs(dot(ap, nrm) - curve) > 0.725 * width + drawW * 1.55) return 0.0;
+  float wobble = (wallFbm3(p * 65.0 + vec2(seed * 4.3, seed * 7.1)) - 0.5) * (width * 1.45);
+  float perp = abs(dot(ap, nrm) - curve + wobble);
+  if (perp >= drawW * 1.55) return 0.0;
   float subPx = clamp(w / drawW, 0.28, 1.0);
   float breakTex = 0.42 + 0.58 * smoothstep(0.22, 0.68, wallNoise(p * 115.0 + vec2(seed * 5.7, -seed * 3.9)));
   return (1.0 - smoothstep(drawW * 0.30, drawW * 1.55, perp)) * smoothstep(-0.04, 0.06, t) * (1.0 - smoothstep(0.94, 1.04, t)) * subPx * breakTex;
 }
 // Placed organic spot/fleck on a wall plane (metres).
-float wallPlacedDot(vec2 p, vec2 c, float rad, float soft, float seed) {
+float wallPlacedDot(vec2 p, vec2 c, float rad, float soft, float seed, float pFw) {
   vec2 d = p - c;
+  float aa = max(soft, pFw * 0.65);
+  // |jag| <= 0.5 * rad * 0.48 = 0.24 * rad -> dist = length(d) + jag >= length(d) - 0.24 * rad.
+  // smoothstep cuts at dist >= rad + aa, so length(d) >= 1.24 * rad + aa returns 0.0 before fBm.
+  float rMax = 1.24 * rad + aa;
+  if (dot(d, d) >= rMax * rMax) return 0.0;
   float jag = (wallFbm3(p * 95.0 + vec2(seed * 3.1, seed * 6.7)) - 0.5) * (rad * 0.48);
   float dist = length(d) + jag;
-  float aa = max(soft, length(fwidth(p)) * 0.65);
   return 1.0 - smoothstep(max(0.0, rad - aa * 0.5), rad + aa, dist);
 }
 // Aperiodic jittered fine plaster specks & uneven tooth (M187 2(b): zero periodic pitch or lattice).
@@ -272,27 +300,38 @@ float wallFineSpecks(vec2 p) {
   return tooth * 0.85 - specks * 1.85;
 }
 // Fewer, varied-weight, varied-length irregular hairline cracks (M169(d)).
-float wallShortCrack(vec2 uv) {
+float wallShortCrack(vec2 uv, float aa) {
   float cellSize = 0.72;
   vec2 g = uv / cellSize;
   vec2 id = floor(g);
   vec2 f = fract(g);
-  float aa = max(0.00045, length(fwidth(uv)) * 0.65);
   float crack = 0.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
+  // Max |kink| = 0.5*(0.016 + 0.0045) = 0.01025, max w = 0.00165*1.25 = 0.0020625, smoothstep cuts at 1.35*max(w, aa).
+  // xReject = 0.011 + max(0.003, aa * 1.4) > 0.01025 + 1.35 * max(0.0020625, aa).
+  float xReject = 0.011 + max(0.003, aa * 1.4);
+  // Neighbor cell centers lie >= 0.18 cells (0.1296 m) behind the border, and max crack reach is ~0.16 m;
+  // only check a neighbor along an axis when within 0.06 cells of that border.
+  int iMin = (f.x < 0.06) ? -1 : 0;
+  int iMax = (f.x > 0.94) ? 1 : 0;
+  int jMin = (f.y < 0.06) ? -1 : 0;
+  int jMax = (f.y > 0.94) ? 1 : 0;
+  for (int j = jMin; j <= jMax; j++) {
+    for (int i = iMin; i <= iMax; i++) {
       vec2 nid = id + vec2(float(i), float(j));
       float keep = wallHash21(nid * 3.17 + 19.4);
       if (keep < 0.66) continue;
       vec2 h = wallHash22(nid * 1.91 + 7.3);
       vec2 center = vec2(float(i), float(j)) + 0.18 + 0.64 * h;
       vec2 d = (f - center) * cellSize;
+      // Coarse bounding-circle reject: max halfLen 0.135, xReject -> |d|^2 > 0.16^2 + xReject^2 cannot reach crack.
+      if (dot(d, d) > 0.0256 + xReject * xReject) continue;
       // Mostly vertical/diagonal cracks (-38..+38 deg from vertical)
       float ang = (wallHash21(nid + 5.7) - 0.5) * 1.32;
       float ca = cos(ang), sa = sin(ang);
       vec2 p = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
       // Varied length: 4.4 cm up to 27 cm
       float halfLen = mix(0.022, 0.135, pow(wallHash21(nid + 11.3), 1.6));
+      if (abs(p.y) >= halfLen || abs(p.x) > xReject) continue;
       float kink = (wallFbm3(uv * 28.0 + nid * 5.1) - 0.5) * 0.016
                  + (wallNoise(uv * 92.0 + nid * 2.3) - 0.5) * 0.0045;
       float along = abs(p.y) / halfLen;
@@ -353,208 +392,288 @@ float wallShortCrack(vec2 uv) {
     // NOT live cameraPosition, so nothing on any wall pops, fades, or shifts under 0.3 m head motion or
     // between stereo VR eyes (0.064 m apart). V2's box (2.50..2.64 m) keeps full 1.0 detail; back wall
     // (>=2.90 m everywhere) sits cleanly at 0.0 grain/weave/speckle.
+    vec2 rUV = vec2(wRoom.z, wRoom.y);
+    vec2 bUV = vec2(wRoom.x, wRoom.y);
+    // Keep all screen-space derivatives outside non-uniform branches.
+    float wallUvAa = max(0.00045, length(fwidth(wallUV)) * 0.65);
+    float bUvFw = length(fwidth(bUV));
+    float rUvFw = length(fwidth(rUV));
+    float bCrackAa = max(0.0005, bUvFw * 0.60);
+    float rCrackAa = max(0.0005, rUvFw * 0.60);
+    float rStrokeAa = max(0.00055, rUvFw * 0.65);
     float seatDist = length(vec3(0.0, 1.2, 0.9) - wRoom);
     float grainFade = 1.0 - smoothstep(2.66, 2.86, seatDist);
     float weaveFade = 1.0 - smoothstep(2.62, 2.84, seatDist);
     float speckFade = 1.0 - smoothstep(2.66, 2.86, seatDist);
+    // Alcove (wRoom.z < zBack - 0.18) overwrites diffuseColor and wDH below; horizontal faces have isVertWall == 0.
+    bool doVertWall = isVertWall > 0.0001 && wRoom.z >= zBack - 0.18;
 
     // 1. Broad multi-scale organic mottling + Touch 4 soft V1 plaster mottle (zero pepper, zero weave)
-    float mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
-    float mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
-    float mottleCloud = 0.45 + 0.55 * wallFbm3(wallUV * 2.1 + vec2(-6.4, 4.9));
-    float mottleSoft = (wallFbm3(wallUV * 16.5 + vec2(7.3, -9.1)) - 0.5) * mottleCloud;
-    float mottlePlaster = (wallFbm3(wallUV * 42.0 + vec2(-13.7, 5.8)) - 0.5) * mottleCloud;
-    // Continuous smooth fine plaster mottle (zero-mean bounded fBm, zero thresholding -> 0.00% pepper, 0 weave)
-    float mottleFine = (wallFbm3(wallUV * 96.0 + vec2(19.2, -11.4)) - 0.5) * mottleCloud;
-    float backSoftBoost = mix(1.0, 1.75, isBackWallFace);
-    float patina = 1.0 + isVertWall * (
-      0.20 * mottleBroad
-      + 0.12 * mottleMed
-      + 0.115 * backSoftBoost * mottleSoft
-      + 0.110 * backSoftBoost * mottlePlaster
-      + 0.145 * isBackWallFace * mottleFine
-    );
+    float mottleBroad = 0.0;
+    float mottleMed = 0.0;
+    float patina = 1.0;
+    float broadWash = 0.0;
+    float vertStreaks = 0.0;
+    float brownStains = 0.0;
+    if (doVertWall) {
+      mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
+      mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
+      float mottleCloud = 0.45 + 0.55 * wallFbm3(wallUV * 2.1 + vec2(-6.4, 4.9));
+      float mottleSoft = (wallFbm3(wallUV * 16.5 + vec2(7.3, -9.1)) - 0.5) * mottleCloud;
+      float mottlePlaster = (wallFbm3(wallUV * 42.0 + vec2(-13.7, 5.8)) - 0.5) * mottleCloud;
+      // Continuous smooth fine plaster mottle (zero-mean bounded fBm, zero thresholding -> 0.00% pepper, 0 weave)
+      float mottleFine = 0.0;
+      if (isBackWallFace > 0.0001) {
+        mottleFine = (wallFbm3(wallUV * 96.0 + vec2(19.2, -11.4)) - 0.5) * mottleCloud;
+      }
+      float backSoftBoost = mix(1.0, 1.75, isBackWallFace);
+      patina = 1.0 + isVertWall * (
+        0.20 * mottleBroad
+        + 0.12 * mottleMed
+        + 0.115 * backSoftBoost * mottleSoft
+        + 0.110 * backSoftBoost * mottlePlaster
+        + 0.145 * isBackWallFace * mottleFine
+      );
 
-    // 2. Gravity-straight soft vertical streaks & soft stains (M184: no brown run right of door; quiet plaster in V2's box)
-    float dripWarpMed = (wallFbm3(vec2(wallU * 1.8, wallV * 1.1) + vec2(5.4, 2.1)) - 0.5) * 0.028;
-    float dripWarpFine = (wallFbm3(vec2(wallU * 4.2, wallV * 1.6) + vec2(-3.1, 7.2)) - 0.5) * 0.011;
-    float broadWashCol = wallFbm3(vec2((wallU + dripWarpMed * 1.4) * 2.4, wallV * 0.42 + 2.1));
-    float broadWashBlob = wallFbm3(vec2(wallU * 2.2 - 3.7, wallV * 1.65 + 0.8));
-    float streakColMed = wallFbm3(vec2((wallU + dripWarpMed) * 5.8, wallV * 0.34 + 1.3));
-    float streakColFine = wallFbm3(vec2((wallU + dripWarpFine) * 16.5, wallV * 0.65 - 2.7));
-    float streakEnv = smoothstep(0.32, 0.64, wallFbm3(vec2(wallU * 1.25 + 6.7, wallV * 0.50 + 1.8)));
-    float vertTaper = smoothstep(0.22, 1.25, wallV) * (1.0 - 0.10 * smoothstep(ceilY - 0.10, ceilY, wallV));
-    // Softly calm generic heavy washes over V2's smooth plaster zone and right of the door (V1 has faint mottle there, no run)
-    float v2CalmZone = isRightWall * inMainRoom
-                     * smoothstep(0.18, 0.44, wRoom.z) * (1.0 - smoothstep(1.36, 1.62, wRoom.z))
-                     * smoothstep(0.86, 1.06, wRoom.y);
-    float rodCalmZone = isBackWallFace * inMainRoom
-                      * smoothstep(1.26, 1.44, wRoom.x) * smoothstep(1.58, 1.86, wRoom.y);
-    float washAtten = (1.0 - 0.82 * v2CalmZone) * (1.0 - 0.78 * rodCalmZone);
-    float broadWash = isVertWall * vertTaper * washAtten * (
-      0.56 * pow(smoothstep(0.42, 0.72, broadWashCol), 1.15)
-      + 0.44 * pow(smoothstep(0.46, 0.75, broadWashBlob), 1.25)
-    );
-    float vertStreaks = isVertWall * vertTaper * washAtten * (
-      0.42 * (0.35 + 0.65 * streakEnv) * pow(smoothstep(0.47, 0.72, streakColMed), 1.30)
-      + 0.28 * (0.25 + 0.75 * streakEnv) * pow(smoothstep(0.50, 0.74, streakColFine), 1.45)
-    );
-    // Soft dappled brown age stains across side walls & back-left (calm right of door & in V2's smooth plaster)
-    float brownDapple = wallFbm3(vec2((wallU + dripWarpMed * 0.8) * 6.5, wallV * 2.5 + 3.1));
-    float brownCluster = smoothstep(0.44, 0.70, wallFbm3(wallUV * vec2(1.8, 1.35) + vec2(-4.2, 2.8)));
-    float brownStains = isVertWall * vertTaper * washAtten * brownCluster * pow(smoothstep(0.46, 0.74, brownDapple), 1.25);
+      // 2. Gravity-straight soft vertical streaks & soft stains (M184: no brown run right of door; quiet plaster in V2's box)
+      float vertTaper = smoothstep(0.22, 1.25, wallV) * (1.0 - 0.10 * smoothstep(ceilY - 0.10, ceilY, wallV));
+      if (vertTaper > 0.0001) {
+        float dripWarpMed = (wallFbm3(vec2(wallU * 1.8, wallV * 1.1) + vec2(5.4, 2.1)) - 0.5) * 0.028;
+        float dripWarpFine = (wallFbm3(vec2(wallU * 4.2, wallV * 1.6) + vec2(-3.1, 7.2)) - 0.5) * 0.011;
+        float broadWashCol = wallFbm3(vec2((wallU + dripWarpMed * 1.4) * 2.4, wallV * 0.42 + 2.1));
+        float broadWashBlob = wallFbm3(vec2(wallU * 2.2 - 3.7, wallV * 1.65 + 0.8));
+        float streakColMed = wallFbm3(vec2((wallU + dripWarpMed) * 5.8, wallV * 0.34 + 1.3));
+        float streakColFine = wallFbm3(vec2((wallU + dripWarpFine) * 16.5, wallV * 0.65 - 2.7));
+        float streakEnv = smoothstep(0.32, 0.64, wallFbm3(vec2(wallU * 1.25 + 6.7, wallV * 0.50 + 1.8)));
+        // Softly calm generic heavy washes over V2's smooth plaster zone and right of the door (V1 has faint mottle there, no run)
+        float v2CalmZone = isRightWall * inMainRoom
+                         * smoothstep(0.18, 0.44, wRoom.z) * (1.0 - smoothstep(1.36, 1.62, wRoom.z))
+                         * smoothstep(0.86, 1.06, wRoom.y);
+        float rodCalmZone = isBackWallFace * inMainRoom
+                          * smoothstep(1.26, 1.44, wRoom.x) * smoothstep(1.58, 1.86, wRoom.y);
+        float washAtten = (1.0 - 0.82 * v2CalmZone) * (1.0 - 0.78 * rodCalmZone);
+        broadWash = isVertWall * vertTaper * washAtten * (
+          0.56 * pow(smoothstep(0.42, 0.72, broadWashCol), 1.15)
+          + 0.44 * pow(smoothstep(0.46, 0.75, broadWashBlob), 1.25)
+        );
+        vertStreaks = isVertWall * vertTaper * washAtten * (
+          0.42 * (0.35 + 0.65 * streakEnv) * pow(smoothstep(0.47, 0.72, streakColMed), 1.30)
+          + 0.28 * (0.25 + 0.75 * streakEnv) * pow(smoothstep(0.50, 0.74, streakColFine), 1.45)
+        );
+        // Soft dappled brown age stains across side walls & back-left (calm right of door & in V2's smooth plaster)
+        float brownCluster = smoothstep(0.44, 0.70, wallFbm3(wallUV * vec2(1.8, 1.35) + vec2(-4.2, 2.8)));
+        if (brownCluster > 0.0001) {
+          float brownDapple = wallFbm3(vec2((wallU + dripWarpMed * 0.8) * 6.5, wallV * 2.5 + 3.1));
+          brownStains = isVertWall * vertTaper * washAtten * brownCluster * pow(smoothstep(0.46, 0.74, brownDapple), 1.25);
+        }
+      }
+    }
 
     // M184 Item 1: V2's own stains and streaks on the right wall (placed by eye against V2, quiet wall between)
-    vec2 rUV = vec2(wRoom.z, wRoom.y);
     float onRightBack = isRightWall * inMainRoom;
     float rightGate = step(0.5, onRightBack);
-    // M187 2(a): Localized organic stain at upper left of V2 (~70 px wide in V2, soft upper end well below ceiling)
-    // with drip point near (1905,205) -> rUV (0.643, 1.508)
-    vec2 ulD = rUV - vec2(0.642, 1.645);
-    float ulDiag = ulD.x * 0.94 - ulD.y * 0.34;
-    float ulAlong = ulD.x * 0.34 + ulD.y * 0.94;
-    float ulWarpDiag = (wallFbm3(rUV * 8.5 + vec2(1.7, -3.1)) - 0.5) * 0.044;
-    float ulWarpAlong = (wallFbm3(rUV * 6.5 + vec2(-2.9, 4.3)) - 0.5) * 0.056;
-    float ulDiagW = ulDiag + ulWarpDiag;
-    float ulAlongW = ulAlong + ulWarpAlong;
-    // Across: ~0.11 m FWHM (~60-70 px in V2) with gentle taper toward upper end; Along: soft upper end fading out by y ~ 1.98 m
-    float ulHalfW = mix(0.064, 0.048, smoothstep(-0.08, 0.24, ulAlongW));
-    float v2ULBody = exp(-pow(ulDiagW / ulHalfW, 2.0))
+    float v2SoftStains = 0.0;
+    if (onRightBack > 0.0001) {
+      // M187 2(a): Localized organic stain at upper left of V2 (~70 px wide in V2, soft upper end well below ceiling)
+      // with drip point near (1905,205) -> rUV (0.643, 1.508)
+      float v2UpperLeftStain = 0.0;
+      if (rUV.y > 1.450) {
+        float v2ULBody = 0.0;
+        if (rUV.y > 1.495) {
+          vec2 ulD = rUV - vec2(0.642, 1.645);
+          float ulDiag = ulD.x * 0.94 - ulD.y * 0.34;
+          float ulAlong = ulD.x * 0.34 + ulD.y * 0.94;
+          float ulWarpDiag = (wallFbm3(rUV * 8.5 + vec2(1.7, -3.1)) - 0.5) * 0.044;
+          float ulWarpAlong = (wallFbm3(rUV * 6.5 + vec2(-2.9, 4.3)) - 0.5) * 0.056;
+          float ulDiagW = ulDiag + ulWarpDiag;
+          float ulAlongW = ulAlong + ulWarpAlong;
+          // Across: ~0.11 m FWHM (~60-70 px in V2) with gentle taper toward upper end; Along: soft upper end fading out by y ~ 1.98 m
+          float ulHalfW = mix(0.064, 0.048, smoothstep(-0.08, 0.24, ulAlongW));
+          v2ULBody = exp(-pow(ulDiagW / ulHalfW, 2.0))
                    * exp(-pow(max(0.0, -ulAlongW - 0.055) / 0.058, 2.0))
                    * exp(-pow(max(0.0, ulAlongW - 0.095) / 0.125, 2.0))
                    * smoothstep(1.495, 1.560, rUV.y);
-    // Narrow soft drip tongue descending through (0.643, 1.508) down to ~1.455
-    float dripCenterZ = 0.640 + 0.20 * (1.535 - rUV.y);
-    float v2ULDrip = exp(-pow((rUV.x - dripCenterZ) / 0.013, 2.0))
-                   * smoothstep(1.450, 1.490, rUV.y) * (1.0 - smoothstep(1.560, 1.615, rUV.y));
-    float ulTex = 0.54 + 0.46 * wallFbm3(rUV * 16.0 + vec2(2.7, -4.3));
-    float v2UpperLeftStain = onRightBack * clamp(max(v2ULBody * 0.94, v2ULDrip * 0.78), 0.0, 1.0) * ulTex;
-    // Two soft vertical streaks on right of V2: x 2270..2280 and x 2300..2330
-    float v2S1Z = 1.222 - 0.165 * (rUV.y - 1.386) + (wallFbm3(vec2(rUV.x * 6.0, rUV.y * 4.5)) - 0.5) * 0.015;
-    float v2Streak1 = onRightBack * exp(-pow((rUV.x - v2S1Z) / 0.016, 2.0))
+        }
+        // Narrow soft drip tongue descending through (0.643, 1.508) down to ~1.455
+        float dripCenterZ = 0.640 + 0.20 * (1.535 - rUV.y);
+        float v2ULDrip = exp(-pow((rUV.x - dripCenterZ) / 0.013, 2.0))
+                       * smoothstep(1.450, 1.490, rUV.y) * (1.0 - smoothstep(1.560, 1.615, rUV.y));
+        float ulEnv = clamp(max(v2ULBody * 0.94, v2ULDrip * 0.78), 0.0, 1.0);
+        if (ulEnv > 0.0001) {
+          float ulTex = 0.54 + 0.46 * wallFbm3(rUV * 16.0 + vec2(2.7, -4.3));
+          v2UpperLeftStain = onRightBack * ulEnv * ulTex;
+        }
+      }
+      // Two soft vertical streaks on right of V2: x 2270..2280 and x 2300..2330
+      float v2Streak1 = 0.0;
+      if (rUV.y > 1.02 && rUV.y < 1.82) {
+        float v2S1Z = 1.222 - 0.165 * (rUV.y - 1.386) + (wallFbm3(vec2(rUV.x * 6.0, rUV.y * 4.5)) - 0.5) * 0.015;
+        float s1Env = onRightBack * exp(-pow((rUV.x - v2S1Z) / 0.016, 2.0))
                     * smoothstep(1.02, 1.18, rUV.y) * (1.0 - smoothstep(1.66, 1.82, rUV.y))
-                    * (0.38 + 0.62 * exp(-pow((rUV.y - 1.36) / 0.075, 2.0)) + 0.25 * smoothstep(1.44, 1.64, rUV.y))
-                    * (0.48 + 0.52 * wallFbm3(vec2(rUV.x * 26.0, rUV.y * 7.5) + vec2(1.4, -3.2)));
-    float v2S2Z = 1.278 - 0.140 * (rUV.y - 1.386) + (wallFbm3(vec2(rUV.x * 5.0, rUV.y * 3.8) + vec2(3.1, 1.7)) - 0.5) * 0.018;
-    float v2Streak2 = onRightBack * exp(-pow((rUV.x - v2S2Z) / 0.032, 2.0))
+                    * (0.38 + 0.62 * exp(-pow((rUV.y - 1.36) / 0.075, 2.0)) + 0.25 * smoothstep(1.44, 1.64, rUV.y));
+        if (s1Env > 0.0001) {
+          v2Streak1 = s1Env * (0.48 + 0.52 * wallFbm3(vec2(rUV.x * 26.0, rUV.y * 7.5) + vec2(1.4, -3.2)));
+        }
+      }
+      float v2Streak2 = 0.0;
+      if (rUV.y > 1.02 && rUV.y < 1.84) {
+        float v2S2Z = 1.278 - 0.140 * (rUV.y - 1.386) + (wallFbm3(vec2(rUV.x * 5.0, rUV.y * 3.8) + vec2(3.1, 1.7)) - 0.5) * 0.018;
+        float s2Env = onRightBack * exp(-pow((rUV.x - v2S2Z) / 0.032, 2.0))
                     * smoothstep(1.02, 1.22, rUV.y) * (1.0 - smoothstep(1.68, 1.84, rUV.y))
-                    * (0.38 + 0.62 * smoothstep(1.26, 1.56, rUV.y))
-                    * (0.52 + 0.48 * wallFbm3(vec2(rUV.x * 20.0, rUV.y * 6.2) + vec2(-2.9, 4.1)));
-    float v2SoftStains = clamp(v2UpperLeftStain * 0.58 + v2Streak1 * 0.44 + v2Streak2 * 0.64, 0.0, 0.72);
+                    * (0.38 + 0.62 * smoothstep(1.26, 1.56, rUV.y));
+        if (s2Env > 0.0001) {
+          v2Streak2 = s2Env * (0.52 + 0.48 * wallFbm3(vec2(rUV.x * 20.0, rUV.y * 6.2) + vec2(-2.9, 4.1)));
+        }
+      }
+      v2SoftStains = clamp(v2UpperLeftStain * 0.58 + v2Streak1 * 0.44 + v2Streak2 * 0.64, 0.0, 0.72);
+    }
 
     // 3. Placed V1 chips & marks (M176 Touches 1 & 2, M184 Item 4 soft grey-lilac flakes)
+    float aboveBb = smoothstep(bbH + 0.05, bbH + 0.18, wallV);
     float allowScatter = isVertWall * inMainRoom * (1.0 - step(0.15, isRightWall))
                        * (1.0 - step(0.15, isBackWallFace) * step(1.20, wRoom.x))
                        * (1.0 - smoothstep(0.55, 0.85, wNormal.x));
-    float scatterSdf = mix(1.0, wallChipSdf(wallUV), allowScatter);
-    float scatterSdfShift = mix(1.0, wallChipSdf(wallUV + vec2(-0.0045, 0.0055)), allowScatter);
+    float scatterSdf = 1.0;
+    float scatterSdfShift = 1.0;
+    if (allowScatter > 0.0001 && aboveBb > 0.0001) {
+      scatterSdf = mix(1.0, wallChipSdf(wallUV), allowScatter);
+      // scatterSdfShift only feeds rimInnerDark/rimOuterLight, which cut at rimSdf <= 0.007 m.
+      if (scatterSdf < 0.02) {
+        scatterSdfShift = mix(1.0, wallChipSdf(wallUV + vec2(-0.0045, 0.0055)), allowScatter);
+      }
+    }
 
     float onBackRight = isBackWallFace * inMainRoom;
     float backGate = step(0.5, onBackRight);
-    vec2 bUV = vec2(wRoom.x, wRoom.y);
 
-    // M184 Item 4: chip1 (~x 2137..2178, y 278..312 -> bUV ~(1.996, 1.879))
-    // Soft ragged grey-lilac flake (soft feathered edge, NO cut-out step) + soft dark flaking along left/upper-left edge.
-    float sdfChip1Core = min(
-      wallRaggedFlake(bUV, vec2(1.994, 1.878), vec2(0.054, 0.035), 0.22, 1.7),
-      wallRaggedFlake(bUV, vec2(1.968, 1.868), vec2(0.032, 0.027), -0.15, 2.3)
-    );
-    float sdfChip1 = mix(1.0, sdfChip1Core, backGate);
-    float maskChip1 = isVertWall * inMainRoom * smoothstep(0.011, -0.008, sdfChip1);
-    // Soft dark flaking hugging the left & upper-left edge of chip1 (as in V1, no detached top-right bar)
-    float sdfChip1FlakeUL = min(
-      wallRaggedFlake(bUV, vec2(1.946, 1.902), vec2(0.022, 0.010), 0.30, 11.4),
-      min(
-        wallRaggedFlake(bUV, vec2(1.942, 1.880), vec2(0.011, 0.016), -0.08, 12.7),
-        wallRaggedFlake(bUV, vec2(1.944, 1.858), vec2(0.010, 0.010), 0.15, 13.9)
-      )
-    );
-    float maskChip1DarkFlake = backGate * smoothstep(0.009, -0.005, sdfChip1FlakeUL) * (1.0 - maskChip1 * 0.50);
-    // Subtle dark torn shadow streak just below-left of chip1 (as in V1)
-    float chip1UnderShadow = backGate * exp(-pow((bUV.x - 1.942) / 0.024, 2.0))
-                           * smoothstep(1.805, 1.855, bUV.y) * (1.0 - smoothstep(1.875, 1.915, bUV.y))
-                           * (0.45 + 0.55 * wallFbm3(bUV * 36.0 + vec2(3.1, 7.2))) * (1.0 - maskChip1 * 0.7);
-
-    // M187 2(c): Top peel — pale V1-toned flake in THREE pieces with ragged readable edges + soft shade under it.
-    float sdfTopLobe1 = wallRaggedFlake(bUV, vec2(2.138, 2.468), vec2(0.032, 0.026), -0.25, 4.1);
-    float sdfTopBody  = wallRaggedFlake(bUV, vec2(2.118, 2.408), vec2(0.052, 0.030), -0.48, 5.3);
-    float sdfTopTongue = wallRaggedFlake(bUV, vec2(2.050, 2.360), vec2(0.022, 0.038), 0.45, 6.7);
-    float sdfTopPeel = mix(1.0, min(min(sdfTopLobe1, sdfTopBody), sdfTopTongue), backGate);
-    float maskTopPeel = isVertWall * inMainRoom * smoothstep(0.0045, -0.0035, sdfTopPeel);
-    // Soft underside shade falling just below/lower-right of the torn flake pieces (as in V1, no hard black outline)
-    vec2 bUVTopSh = bUV + vec2(-0.0075, 0.0135);
-    float sdfTopPeelSh = mix(
-      1.0,
-      min(
+    float sdfChip1 = 1.0;
+    float maskChip1 = 0.0;
+    float maskChip1DarkFlake = 0.0;
+    float chip1UnderShadow = 0.0;
+    float sdfTopPeel = 1.0;
+    float maskTopPeel = 0.0;
+    float topPeelUnderShadow = 0.0;
+    float sdfCasingPeel = 1.0;
+    float maskCasingPeel = 0.0;
+    float casingRightEdge = 0.0;
+    float maskCasingFleck = 0.0;
+    float casingCracks = 0.0;
+    float maskMarkMid = 0.0;
+    if (backGate > 0.5) {
+      // M184 Item 4: chip1 (~x 2137..2178, y 278..312 -> bUV ~(1.996, 1.879))
+      // Soft ragged grey-lilac flake (soft feathered edge, NO cut-out step) + soft dark flaking along left/upper-left edge.
+      sdfChip1 = min(
+        wallRaggedFlake(bUV, vec2(1.994, 1.878), vec2(0.054, 0.035), 0.22, 1.7),
+        wallRaggedFlake(bUV, vec2(1.968, 1.868), vec2(0.032, 0.027), -0.15, 2.3)
+      );
+      maskChip1 = isVertWall * inMainRoom * smoothstep(0.011, -0.008, sdfChip1);
+      // Soft dark flaking hugging the left & upper-left edge of chip1 (as in V1, no detached top-right bar)
+      float sdfChip1FlakeUL = min(
+        wallRaggedFlake(bUV, vec2(1.946, 1.902), vec2(0.022, 0.010), 0.30, 11.4),
         min(
-          wallRaggedFlake(bUVTopSh, vec2(2.138, 2.468), vec2(0.032, 0.026), -0.25, 4.1),
-          wallRaggedFlake(bUVTopSh, vec2(2.118, 2.408), vec2(0.052, 0.030), -0.48, 5.3)
-        ),
-        wallRaggedFlake(bUVTopSh, vec2(2.050, 2.360), vec2(0.022, 0.038), 0.45, 6.7)
-      ),
-      backGate
-    );
-    float topPeelUnderShadow = backGate * (1.0 - maskTopPeel)
+          wallRaggedFlake(bUV, vec2(1.942, 1.880), vec2(0.011, 0.016), -0.08, 12.7),
+          wallRaggedFlake(bUV, vec2(1.944, 1.858), vec2(0.010, 0.010), 0.15, 13.9)
+        )
+      );
+      maskChip1DarkFlake = smoothstep(0.009, -0.005, sdfChip1FlakeUL) * (1.0 - maskChip1 * 0.50);
+      // Subtle dark torn shadow streak just below-left of chip1 (as in V1)
+      if (bUV.y > 1.805 && bUV.y < 1.915) {
+        float c1Env = exp(-pow((bUV.x - 1.942) / 0.024, 2.0))
+                    * smoothstep(1.805, 1.855, bUV.y) * (1.0 - smoothstep(1.875, 1.915, bUV.y));
+        if (c1Env > 0.0001) {
+          chip1UnderShadow = c1Env * (0.45 + 0.55 * wallFbm3(bUV * 36.0 + vec2(3.1, 7.2))) * (1.0 - maskChip1 * 0.7);
+        }
+      }
+
+      // M187 2(c): Top peel — pale V1-toned flake in THREE pieces with ragged readable edges + soft shade under it.
+      float sdfTopLobe1 = wallRaggedFlake(bUV, vec2(2.138, 2.468), vec2(0.032, 0.026), -0.25, 4.1);
+      float sdfTopBody  = wallRaggedFlake(bUV, vec2(2.118, 2.408), vec2(0.052, 0.030), -0.48, 5.3);
+      float sdfTopTongue = wallRaggedFlake(bUV, vec2(2.050, 2.360), vec2(0.022, 0.038), 0.45, 6.7);
+      sdfTopPeel = min(min(sdfTopLobe1, sdfTopBody), sdfTopTongue);
+      maskTopPeel = isVertWall * inMainRoom * smoothstep(0.0045, -0.0035, sdfTopPeel);
+      // Soft underside shade falling just below/lower-right of the torn flake pieces (as in V1, no hard black outline)
+      if (maskTopPeel < 0.9999) {
+        vec2 bUVTopSh = bUV + vec2(-0.0075, 0.0135);
+        float sdfTopPeelSh = min(
+          min(
+            wallRaggedFlake(bUVTopSh, vec2(2.138, 2.468), vec2(0.032, 0.026), -0.25, 4.1),
+            wallRaggedFlake(bUVTopSh, vec2(2.118, 2.408), vec2(0.052, 0.030), -0.48, 5.3)
+          ),
+          wallRaggedFlake(bUVTopSh, vec2(2.050, 2.360), vec2(0.022, 0.038), 0.45, 6.7)
+        );
+        if (sdfTopPeelSh < 0.014) {
+          topPeelUnderShadow = (1.0 - maskTopPeel)
                              * smoothstep(0.014, -0.005, sdfTopPeelSh)
                              * (0.65 + 0.35 * wallFbm3(bUV * 48.0 + vec2(4.3, -2.7)));
+        }
+      }
 
-    // Touch 1c: Casing peel — ONE ragged grey-lilac patch hugging the casing's right edge down beside
-    // the jamb (~x 1897..1927, y 155..250 -> bUV x 1.305..1.380, y 1.98..2.20), widening above the
-    // corner (~x 1865..1925, y 118..160 -> bUV x 1.235..1.380, y 2.19..2.29); NO clean round disc,
-    // NO near-black strip; small white fleck around (1905,212) -> bUV (1.356, 2.065); TWO cracks
-    // leaving top right ~(1918,118) -> bUV (1.361, 2.286) up to (1.377, 2.426) and left to (1.243, 2.300).
-    float casingJambPart = wallRaggedFlake(bUV, vec2(1.344, 2.095), vec2(0.044, 0.108), 0.03, 7.3);
-    float casingCornerPart = wallPlacedChip(bUV, vec2(1.318, 2.235), vec2(0.072, 0.048), -0.22, 8.9);
-    float casingTopTip = wallRaggedFlake(bUV, vec2(1.348, 2.264), vec2(0.030, 0.026), 0.14, 9.5);
-    float sdfCasingPeel = mix(1.0, min(min(casingJambPart, casingCornerPart), casingTopTip), backGate);
-    float maskCasingPeel = isVertWall * inMainRoom * smoothstep(0.008, -0.006, sdfCasingPeel);
-    // Subtle thin dark outer peel line along the jagged right border of the casing peel (NOT a black strip)
-    float casingRightEdge = backGate * (1.0 - maskCasingPeel) * smoothstep(0.0065, 0.0005, sdfCasingPeel)
-                          * smoothstep(1.342, 1.368, bUV.x);
-    // Small white fleck inside casing peel around (1905, 212) -> bUV (1.356, 2.065)
-    float sdfCasingFleck = mix(1.0, wallRaggedFlake(bUV, vec2(1.356, 2.065), vec2(0.009, 0.022), -0.08, 10.2), backGate);
-    float maskCasingFleck = backGate * smoothstep(0.0035, -0.0020, sdfCasingFleck);
-    // Two hairline cracks leaving casing peel top-right (1.361, 2.286)
-    float casingCrackUp = backGate * wallPlacedCrack(bUV, vec2(1.361, 2.282), vec2(1.377, 2.432), 0.0014, 15.1);
-    float casingCrackLeft = backGate * wallPlacedCrack(bUV, vec2(1.361, 2.286), vec2(1.240, 2.302), 0.0013, 16.3);
-    float casingCracks = clamp(casingCrackUp + casingCrackLeft, 0.0, 1.0);
+      // Touch 1c: Casing peel — ONE ragged grey-lilac patch hugging the casing's right edge down beside
+      // the jamb (~x 1897..1927, y 155..250 -> bUV x 1.305..1.380, y 1.98..2.20), widening above the
+      // corner (~x 1865..1925, y 118..160 -> bUV x 1.235..1.380, y 2.19..2.29); NO clean round disc,
+      // NO near-black strip; small white fleck around (1905,212) -> bUV (1.356, 2.065); TWO cracks
+      // leaving top right ~(1918,118) -> bUV (1.361, 2.286) up to (1.377, 2.426) and left to (1.243, 2.300).
+      float casingJambPart = wallRaggedFlake(bUV, vec2(1.344, 2.095), vec2(0.044, 0.108), 0.03, 7.3);
+      float casingCornerPart = wallPlacedChip(bUV, vec2(1.318, 2.235), vec2(0.072, 0.048), -0.22, 8.9);
+      float casingTopTip = wallRaggedFlake(bUV, vec2(1.348, 2.264), vec2(0.030, 0.026), 0.14, 9.5);
+      sdfCasingPeel = min(min(casingJambPart, casingCornerPart), casingTopTip);
+      maskCasingPeel = isVertWall * inMainRoom * smoothstep(0.008, -0.006, sdfCasingPeel);
+      // Subtle thin dark outer peel line along the jagged right border of the casing peel (NOT a black strip)
+      casingRightEdge = (1.0 - maskCasingPeel) * smoothstep(0.0065, 0.0005, sdfCasingPeel)
+                      * smoothstep(1.342, 1.368, bUV.x);
+      // Small white fleck inside casing peel around (1905, 212) -> bUV (1.356, 2.065)
+      float sdfCasingFleck = wallRaggedFlake(bUV, vec2(1.356, 2.065), vec2(0.009, 0.022), -0.08, 10.2);
+      maskCasingFleck = smoothstep(0.0035, -0.0020, sdfCasingFleck);
+      // Two hairline cracks leaving casing peel top-right (1.361, 2.286)
+      float casingCrackUp = wallPlacedCrack(bUV, vec2(1.361, 2.282), vec2(1.377, 2.432), 0.0014, 15.1, bCrackAa);
+      float casingCrackLeft = wallPlacedCrack(bUV, vec2(1.361, 2.286), vec2(1.240, 2.302), 0.0013, 16.3, bCrackAa);
+      casingCracks = clamp(casingCrackUp + casingCrackLeft, 0.0, 1.0);
 
-    // Touch 2: Additional V1 dark ragged marks + ragged chips 2 & 3 on right wall
-    // Mark B: small dark ragged crescent/arch mark at ~(1975,105)..(1990,115) -> back wall bUV (1.515, 2.304)
-    float sdfMarkMid = mix(
-      1.0,
-      min(
+      // Touch 2: Additional V1 dark ragged marks + ragged chips 2 & 3 on right wall
+      // Mark B: small dark ragged crescent/arch mark at ~(1975,105)..(1990,115) -> back wall bUV (1.515, 2.304)
+      float sdfMarkMid = min(
         wallRaggedFlake(bUV, vec2(1.515, 2.309), vec2(0.018, 0.006), -0.18, 17.4),
         wallRaggedFlake(bUV, vec2(1.528, 2.300), vec2(0.007, 0.011), 0.35, 18.2)
-      ),
-      backGate
-    );
-    float maskMarkMid = backGate * smoothstep(0.0060, -0.0025, sdfMarkMid);
+      );
+      maskMarkMid = smoothstep(0.0060, -0.0025, sdfMarkMid);
+    }
 
     // Right wall V1 group (projected past back-right corner onto right wall, >1.5 m from V2's box):
     // chip2 tall grey-lilac (2389,220..2429,307), chip3 large patch (2568,367..down past y 480),
     // and Mark A: far-right dark ragged patch ~(2550,80)..(2605,125) -> rUV (-1.548, 2.147)
-    float sdfChip2 = mix(1.0, wallRaggedFlake(rUV, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9), rightGate);
-    float sdfChip2Sh = mix(1.0, wallRaggedFlake(rUV + vec2(-0.0045, 0.0055), vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9), rightGate);
-    float sdfChip3 = mix(1.0, wallRaggedFlake(rUV, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2), rightGate);
-    float sdfChip3Sh = mix(1.0, wallRaggedFlake(rUV + vec2(-0.0045, 0.0055), vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2), rightGate);
-    float sdfMarkFar = mix(
-      1.0,
-      min(
+    float sdfChip2 = 1.0;
+    float sdfChip2Sh = 1.0;
+    float sdfChip3 = 1.0;
+    float sdfChip3Sh = 1.0;
+    float maskMarkFar = 0.0;
+    float markFarArch = 0.0;
+    float markFarDot = 0.0;
+    if (rightGate > 0.5) {
+      if (aboveBb > 0.0001) {
+        vec2 rUVSh = rUV + vec2(-0.0045, 0.0055);
+        sdfChip2 = wallRaggedFlake(rUV, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9);
+        // Shifted SDFs only feed rimInnerDark/rimOuterLight, which cut at rimSdf <= 0.007 m.
+        if (sdfChip2 < 0.02) {
+          sdfChip2Sh = wallRaggedFlake(rUVSh, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9);
+        }
+        sdfChip3 = wallRaggedFlake(rUV, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2);
+        if (sdfChip3 < 0.02) {
+          sdfChip3Sh = wallRaggedFlake(rUVSh, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2);
+        }
+      }
+      float sdfMarkFar = min(
         wallRaggedFlake(rUV, vec2(-1.548, 2.140), vec2(0.058, 0.018), 0.34, 19.7),
         wallRaggedFlake(rUV, vec2(-1.572, 2.152), vec2(0.026, 0.014), -0.15, 20.3)
-      ),
-      rightGate
-    );
-    float maskMarkFar = rightGate * smoothstep(0.006, -0.003, sdfMarkFar);
-    float markFarArch = rightGate * clamp(
-      wallPlacedCrack(rUV, vec2(-1.590, 2.148), vec2(-1.572, 2.212), 0.0016, 21.1)
-      + wallPlacedCrack(rUV, vec2(-1.572, 2.212), vec2(-1.515, 2.192), 0.0015, 22.4),
-      0.0, 1.0
-    );
-    float markFarDot = rightGate * smoothstep(0.003, -0.0015, wallRaggedFlake(rUV, vec2(-1.536, 2.060), vec2(0.005, 0.009), 0.1, 23.6));
+      );
+      maskMarkFar = smoothstep(0.006, -0.003, sdfMarkFar);
+      markFarArch = clamp(
+        wallPlacedCrack(rUV, vec2(-1.590, 2.148), vec2(-1.572, 2.212), 0.0016, 21.1, rCrackAa)
+        + wallPlacedCrack(rUV, vec2(-1.572, 2.212), vec2(-1.515, 2.192), 0.0015, 22.4, rCrackAa),
+        0.0, 1.0
+      );
+      markFarDot = smoothstep(0.003, -0.0015, wallRaggedFlake(rUV, vec2(-1.536, 2.060), vec2(0.005, 0.009), 0.1, 23.6));
+    }
 
-    float aboveBb = smoothstep(bbH + 0.05, bbH + 0.18, wallV);
     // Combine scattered chips (if any) + darker right-wall V1 patches (chip2 + chip3)
     float darkChipSdf = min(sdfChip2, sdfChip3);
     float darkChipSdfSh = min(sdfChip2Sh, sdfChip3Sh);
@@ -571,66 +690,85 @@ float wallShortCrack(vec2 uv) {
     float rimInnerDark = rimActive * smoothstep(-0.009, 0.001, rimSdf) * smoothstep(-0.001, 0.005, rimSdfShift - rimSdf);
     float rimOuterLight = isVertWall * inMainRoom * (1.0 - patchMask) * (1.0 - smoothstep(0.0, 0.007, rimSdf))
                         * smoothstep(-0.001, 0.005, rimSdf - rimSdfShift) * aboveBb;
-    float patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    float patchInnerTex = 1.0;
+    if (patchMask > 0.0001) {
+      patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    }
     wallPatchRough = patchMask;
 
     // 4. Fewer, varied-weight, varied-length irregular hairline cracks (M169(d))
-    float shortCrack = isVertWall * inMainRoom * wallShortCrack(wallUV) * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+    float crackEnv = isVertWall * inMainRoom * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+    float shortCrack = 0.0;
+    if (crackEnv > 0.0001) {
+      shortCrack = crackEnv * wallShortCrack(wallUV, wallUvAa);
+    }
 
     // 5. M184 Items 1 & 2: V2's own sharp marks placed on the right wall at V2's exact places; ZERO random dabs on any wall!
     float v2MarksDark = 0.0;
     float v2MarksSoft = 0.0;
     if (rightGate > 0.5 && rUV.x > 0.35 && rUV.x < 1.38 && rUV.y > 1.04 && rUV.y < 1.76) {
       // (a) Spatter and hooked scuff at (2092,175,2115,265) -> rUV z 0.952..0.982, y 1.390..1.528
-      float spBreak = smoothstep(0.24, 0.62, wallNoise(rUV * 170.0 + vec2(9.2, -4.1)));
-      float sp1 = wallPlacedStroke(rUV, vec2(0.957, 1.524), vec2(0.954, 1.506), 0.0020, 0.0018, 31.1) * (0.45 + 0.55 * spBreak);
-      float sp2 = wallPlacedStroke(rUV, vec2(0.958, 1.522), vec2(0.973, 1.494), 0.0022, -0.0024, 32.3) * (0.40 + 0.60 * spBreak);
+      float sp1 = wallPlacedStroke(rUV, vec2(0.957, 1.524), vec2(0.954, 1.506), 0.0020, 0.0018, 31.1, rStrokeAa);
+      float sp2 = wallPlacedStroke(rUV, vec2(0.958, 1.522), vec2(0.973, 1.494), 0.0022, -0.0024, 32.3, rStrokeAa);
+      if (sp1 > 0.0 || sp2 > 0.0) {
+        float spBreak = smoothstep(0.24, 0.62, wallNoise(rUV * 170.0 + vec2(9.2, -4.1)));
+        sp1 *= (0.45 + 0.55 * spBreak);
+        sp2 *= (0.40 + 0.60 * spBreak);
+      }
       float spDots = max(
-        max(wallPlacedDot(rUV, vec2(0.962, 1.514), 0.0025, 0.0011, 33.1),
-            wallPlacedDot(rUV, vec2(0.969, 1.501), 0.0022, 0.0010, 33.7)),
-        max(wallPlacedDot(rUV, vec2(0.975, 1.490), 0.0019, 0.0009, 34.2),
-            max(wallPlacedDot(rUV, vec2(0.957, 1.505), 0.0022, 0.0010, 34.8),
-                wallPlacedDot(rUV, vec2(0.966, 1.509), 0.0017, 0.0009, 35.1)))
+        max(wallPlacedDot(rUV, vec2(0.962, 1.514), 0.0025, 0.0011, 33.1, rUvFw),
+            wallPlacedDot(rUV, vec2(0.969, 1.501), 0.0022, 0.0010, 33.7, rUvFw)),
+        max(wallPlacedDot(rUV, vec2(0.975, 1.490), 0.0019, 0.0009, 34.2, rUvFw),
+            max(wallPlacedDot(rUV, vec2(0.957, 1.505), 0.0022, 0.0010, 34.8, rUvFw),
+                wallPlacedDot(rUV, vec2(0.966, 1.509), 0.0017, 0.0009, 35.1, rUvFw)))
       );
-      float hkTop = wallPlacedStroke(rUV, vec2(0.970, 1.451), vec2(0.973, 1.441), 0.0025, -0.0012, 35.4);
-      float hkMid = wallPlacedStroke(rUV, vec2(0.972, 1.438), vec2(0.962, 1.425), 0.0020, 0.0020, 36.1);
-      float hkBot = wallPlacedStroke(rUV, vec2(0.962, 1.425), vec2(0.977, 1.395), 0.0029, -0.0072, 36.9);
+      float hkTop = wallPlacedStroke(rUV, vec2(0.970, 1.451), vec2(0.973, 1.441), 0.0025, -0.0012, 35.4, rStrokeAa);
+      float hkMid = wallPlacedStroke(rUV, vec2(0.972, 1.438), vec2(0.962, 1.425), 0.0020, 0.0020, 36.1, rStrokeAa);
+      float hkBot = wallPlacedStroke(rUV, vec2(0.962, 1.425), vec2(0.977, 1.395), 0.0029, -0.0072, 36.9, rStrokeAa);
       float hkDots = max(
-        wallPlacedDot(rUV, vec2(0.959, 1.429), 0.0020, 0.0010, 37.3),
-        max(wallPlacedDot(rUV, vec2(0.965, 1.404), 0.0028, 0.0011, 37.9),
-            wallPlacedDot(rUV, vec2(0.980, 1.394), 0.0019, 0.0009, 38.4))
+        wallPlacedDot(rUV, vec2(0.959, 1.429), 0.0020, 0.0010, 37.3, rUvFw),
+        max(wallPlacedDot(rUV, vec2(0.965, 1.404), 0.0028, 0.0011, 37.9, rUvFw),
+            wallPlacedDot(rUV, vec2(0.980, 1.394), 0.0019, 0.0009, 38.4, rUvFw))
       );
       float markSpatterHook = clamp(max(max(sp1, sp2), spDots) * 0.96 + max(max(hkTop, hkMid), max(hkBot, hkDots)) * 0.98, 0.0, 1.0);
 
       // (b) Scuff of two or three thin leaning strokes at (1858,248,1885,302) -> rUV z 0.580..0.620, y 1.344..1.434
-      float lnBreak = 0.35 + 0.65 * smoothstep(0.22, 0.68, wallFbm3(rUV * 85.0 + vec2(-3.1, 6.4)));
-      float ln1 = wallPlacedStroke(rUV, vec2(0.594, 1.348), vec2(0.616, 1.428), 0.0028, -0.0028, 41.2) * lnBreak;
-      float ln2 = wallPlacedStroke(rUV, vec2(0.588, 1.362), vec2(0.606, 1.418), 0.0023, 0.0022, 42.5) * lnBreak;
-      float ln3 = wallPlacedStroke(rUV, vec2(0.583, 1.382), vec2(0.592, 1.404), 0.0024, 0.0010, 43.1) * lnBreak;
-      float lnSmudge = wallPlacedDot(rUV, vec2(0.598, 1.385), 0.010, 0.008, 43.8) * 0.28 * lnBreak;
-      float markLeanScuff = clamp(max(max(ln1 * 0.78, ln2 * 0.60), max(ln3 * 0.56, lnSmudge)), 0.0, 0.82);
+      float ln1 = wallPlacedStroke(rUV, vec2(0.594, 1.348), vec2(0.616, 1.428), 0.0028, -0.0028, 41.2, rStrokeAa);
+      float ln2 = wallPlacedStroke(rUV, vec2(0.588, 1.362), vec2(0.606, 1.418), 0.0023, 0.0022, 42.5, rStrokeAa);
+      float ln3 = wallPlacedStroke(rUV, vec2(0.583, 1.382), vec2(0.592, 1.404), 0.0024, 0.0010, 43.1, rStrokeAa);
+      float lnSmudge = wallPlacedDot(rUV, vec2(0.598, 1.385), 0.010, 0.008, 43.8, rUvFw) * 0.28;
+      float lnRaw = max(max(ln1 * 0.78, ln2 * 0.60), max(ln3 * 0.56, lnSmudge));
+      float markLeanScuff = 0.0;
+      if (lnRaw > 0.0001) {
+        float lnBreak = 0.35 + 0.65 * smoothstep(0.22, 0.68, wallFbm3(rUV * 85.0 + vec2(-3.1, 6.4)));
+        markLeanScuff = clamp(lnRaw * lnBreak, 0.0, 0.82);
+      }
 
       // (c) One thin hooked stroke at (2015,383,2022,413) -> rUV z 0.885..0.896, y 1.138..1.192
-      float markThinHook = wallPlacedStroke(rUV, vec2(0.889, 1.140), vec2(0.888, 1.190), 0.0017, 0.0040, 44.7) * 0.72;
+      float markThinHook = wallPlacedStroke(rUV, vec2(0.889, 1.140), vec2(0.888, 1.190), 0.0017, 0.0040, 44.7, rStrokeAa) * 0.72;
 
       // (d) Small strokes at (2033,234,2050,269) -> rUV z 0.872..0.892, y 1.390..1.445
-      float sm1 = wallPlacedStroke(rUV, vec2(0.881, 1.424), vec2(0.888, 1.442), 0.0025, 0.0010, 45.3);
-      float sm2 = wallPlacedStroke(rUV, vec2(0.874, 1.392), vec2(0.879, 1.407), 0.0026, -0.0008, 46.1);
-      float smDot = wallPlacedDot(rUV, vec2(0.880, 1.414), 0.0016, 0.0010, 46.8);
+      float sm1 = wallPlacedStroke(rUV, vec2(0.881, 1.424), vec2(0.888, 1.442), 0.0025, 0.0010, 45.3, rStrokeAa);
+      float sm2 = wallPlacedStroke(rUV, vec2(0.874, 1.392), vec2(0.879, 1.407), 0.0026, -0.0008, 46.1, rStrokeAa);
+      float smDot = wallPlacedDot(rUV, vec2(0.880, 1.414), 0.0016, 0.0010, 46.8, rUvFw);
       float markSmallStrokes = clamp(max(sm1 * 0.76, max(sm2 * 0.80, smDot * 0.48)), 0.0, 0.84);
 
       // (e) Thin faint stroke at (2051,138,2059,183) -> rUV z 0.864..0.886, y 1.528..1.598
-      float fnStr = wallPlacedStroke(rUV, vec2(0.866, 1.597), vec2(0.884, 1.530), 0.0015, -0.0014, 47.4) * 0.44;
-      float fnTip = wallPlacedDot(rUV, vec2(0.884, 1.531), 0.0023, 0.0012, 48.2) * 0.68;
+      float fnStr = wallPlacedStroke(rUV, vec2(0.866, 1.597), vec2(0.884, 1.530), 0.0015, -0.0014, 47.4, rStrokeAa) * 0.44;
+      float fnTip = wallPlacedDot(rUV, vec2(0.884, 1.531), 0.0023, 0.0012, 48.2, rUvFw) * 0.68;
       float markFaintStroke = max(fnStr, fnTip);
 
       // (f) Small round spot at (2139,122,2151,134) -> rUV (1.000, 1.601)
-      float spotTex = 0.72 + 0.28 * wallFbm3(rUV * 140.0 + vec2(3.3, -5.1));
-      float markRoundSpot = wallPlacedDot(rUV, vec2(1.000, 1.601), 0.0088, 0.0042, 49.6) * 0.44 * spotTex;
+      float spotDot = wallPlacedDot(rUV, vec2(1.000, 1.601), 0.0088, 0.0042, 49.6, rUvFw);
+      float markRoundSpot = 0.0;
+      if (spotDot > 0.0001) {
+        float spotTex = 0.72 + 0.28 * wallFbm3(rUV * 140.0 + vec2(3.3, -5.1));
+        markRoundSpot = spotDot * 0.44 * spotTex;
+      }
 
       // (g) Thin dashes at (1827,120,1832,152) -> rUV z 0.486..0.498, y 1.610..1.664
-      float dsh1 = wallPlacedStroke(rUV, vec2(0.488, 1.662), vec2(0.491, 1.645), 0.0017, 0.0006, 50.3);
-      float dsh2 = wallPlacedStroke(rUV, vec2(0.494, 1.631), vec2(0.497, 1.612), 0.0017, -0.0005, 51.1);
+      float dsh1 = wallPlacedStroke(rUV, vec2(0.488, 1.662), vec2(0.491, 1.645), 0.0017, 0.0006, 50.3, rStrokeAa);
+      float dsh2 = wallPlacedStroke(rUV, vec2(0.494, 1.631), vec2(0.497, 1.612), 0.0017, -0.0005, 51.1, rStrokeAa);
       float markThinDashes = max(dsh1, dsh2) * 0.42;
 
       v2MarksDark = clamp(max(markSpatterHook, max(markSmallStrokes, markThinHook)), 0.0, 1.0);
@@ -638,13 +776,22 @@ float wallShortCrack(vec2 uv) {
     }
 
     // 6. M184 Item 1: Quiet smooth plaster in V2's box + fine dotted grain at lower right of V2
-    float microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
-    float finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
-    // M187 2(b): Aperiodic uneven plaster tooth & fine irregular specks at lower right of V2 (zero fixed pitch / lattice)
+    float microGrain = 0.0;
+    float finePore = 0.0;
+    float fineSpeckGrain = 0.0;
     float v2LowerRightEnv = onRightBack
                           * smoothstep(0.90, 1.16, rUV.x) * (1.0 - smoothstep(1.40, 1.58, rUV.x))
                           * smoothstep(0.94, 1.10, rUV.y) * (1.0 - smoothstep(1.30, 1.50, rUV.y));
-    float fineSpeckGrain = wallFineSpecks(rUV);
+    if (doVertWall) {
+      if (grainFade > 0.0001) {
+        microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
+        finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
+      }
+      // M187 2(b): Aperiodic uneven plaster tooth & fine irregular specks at lower right of V2 (zero fixed pitch / lattice)
+      if (v2LowerRightEnv > 0.0001 && weaveFade > 0.0001) {
+        fineSpeckGrain = wallFineSpecks(rUV);
+      }
+    }
     float localGrain = 0.008 * microGrain * grainFade
                      + 0.006 * finePore * grainFade
                      + 0.055 * fineSpeckGrain * v2LowerRightEnv * weaveFade;
@@ -653,9 +800,12 @@ float wallShortCrack(vec2 uv) {
     // Soft lower-wall scuffing & warm age patina rising gently above baseboard molding (bbH..0.95 m)
     float mainVertMask = isVertWall * inMainRoom;
     float lowerZone = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
-    float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
-    float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
-    float lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    float lowerScuff = 0.0;
+    if (lowerZone > 0.0001) {
+      float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
+      float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
+      lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    }
     float lowerPatinaGrad = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
 
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)
@@ -692,7 +842,10 @@ float wallShortCrack(vec2 uv) {
     diffuseColor.rgb *= (1.0 - 0.42 * rimInnerDark);
     diffuseColor.rgb *= (1.0 + 0.14 * rimOuterLight);
     // Chip1 soft upper-left dark flaking & soft under-left shadow
-    float flakeTex = 0.68 + 0.32 * wallFbm3(wallUV * 72.0 + vec2(2.4, -4.1));
+    float flakeTex = 1.0;
+    if ((maskChip1DarkFlake + maskMarkFar + markFarArch + markFarDot + maskMarkMid) > 0.0001) {
+      flakeTex = 0.68 + 0.32 * wallFbm3(wallUV * 72.0 + vec2(2.4, -4.1));
+    }
     diffuseColor.rgb *= mix(vec3(1.0), vec3(0.32, 0.25, 0.21), clamp(maskChip1DarkFlake * 0.72 * flakeTex + chip1UnderShadow * 0.24, 0.0, 0.76));
     // Casing peel subtle thin dark right border & two hairline cracks
     diffuseColor.rgb *= (1.0 - 0.24 * casingRightEdge);
