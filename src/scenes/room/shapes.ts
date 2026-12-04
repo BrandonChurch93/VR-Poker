@@ -43,7 +43,11 @@ import {
   phoneMaterial,
   pullCordMaterial,
   radioMaterial,
+  reshapeCratesGeometry,
   reshapeDoorGeometry,
+  reshapeKegsGeometry,
+  reshapeRadioGeometry,
+  reshapeShelfGeometry,
   shelfMaterial,
   shiftFanRodGeometry,
   wallsMaterial,
@@ -426,9 +430,17 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
           ? shiftFanRodGeometry(from.geometry)
           : name === "room.door"
             ? reshapeDoorGeometry(from.geometry)
-            : name === "room.neon-sign.tube"
-              ? buildNeonTubeGeometry(stage.tier)
-              : from.geometry;
+            : name === "room.crates"
+              ? reshapeCratesGeometry(from.geometry)
+              : name === "room.kegs"
+                ? reshapeKegsGeometry(from.geometry)
+                : name === "room.radio"
+                  ? reshapeRadioGeometry(from.geometry)
+                  : name === "room.shelf"
+                    ? reshapeShelfGeometry(from.geometry)
+                    : name === "room.neon-sign.tube"
+                      ? buildNeonTubeGeometry(stage.tier)
+                      : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;

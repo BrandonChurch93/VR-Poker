@@ -458,13 +458,14 @@ uniform vec4 uKegRight;`,
 export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("wood", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Warm weathered red-brown timber crates (M163 1c: between f9994dc7 and V1 median L in all three boxes).
-  material.color.set("#e69470");
+  // M165 Point 6 + M163 1(c): weathered warm-brown timber desaturated toward V1 chroma (~25-28 vs prior 34-44)
+  // while keeping B1/B2/B3 median L* comfortably inside M163 1(c)'s two-sided gate.
+  material.color.set("#cca690");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#b26040");
-  (u.wRough.value as THREE.Vector2).set(0.58, 0.82);
+  (u.wColourB.value as THREE.Color).set("#a3826e");
+  (u.wRough.value as THREE.Vector2).set(0.60, 0.84);
   (u.wStain.value as THREE.Vector4).y = 0.06;
-  (u.wDetail.value as THREE.Vector4).z = 0.22;
+  (u.wDetail.value as THREE.Vector4).z = 0.20;
 
   const baseCompile = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
@@ -476,20 +477,20 @@ export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysica
   {
     bool isTopFace = abs(wNormal.y) > 0.55;
     if (isTopFace) {
-      // Crate lid: parallel boards running along x with dark plank seams & wood grain
+      // Crate lid: parallel boards running along x with soft recessed plank shadows & wood grain
       float lidPitch = 0.112;
       float lidIdx = floor(wRoom.z / lidPitch);
       float lidU = fract(wRoom.z / lidPitch);
       float edge = min(lidU, 1.0 - lidU);
-      crateSeamMask = 1.0 - smoothstep(0.018, 0.055, edge);
+      crateSeamMask = 1.0 - smoothstep(0.012, 0.085, edge);
       float h = fract(sin(lidIdx * 91.7 + 17.3) * 43758.5453);
-      float grain = 0.88 + 0.12 * sin(lidU * 38.0 + sin(wRoom.x * 5.5 + h * 6.28) * 1.7);
-      float plankTone = mix(0.84, 1.10, h);
-      diffuseColor.rgb = mix(diffuseColor.rgb * plankTone * grain, diffuseColor.rgb * 0.22, crateSeamMask * 0.88);
+      float grain = 0.90 + 0.10 * sin(lidU * 38.0 + sin(wRoom.x * 5.5 + h * 6.28) * 1.7);
+      float plankTone = mix(0.88, 1.08, h);
+      diffuseColor.rgb = mix(diffuseColor.rgb * plankTone * grain, diffuseColor.rgb * 0.56, crateSeamMask * 0.62);
     } else {
       // Side face of stacked crates: outer corner framing slats + horizontal infill planks
       float along = abs(wNormal.x) > 0.5 ? wRoom.z : wRoom.x;
-      float crateW = 0.455;
+      float crateW = 0.445;
       // Front-left column crates are 0.37 m tall; rear/right columns are ~0.56 m tall
       float crateH = (wRoom.x < -0.75 && wRoom.z > -1.35) ? 0.37 : 0.56;
       float uCrate = fract((along + 2.0) / crateW);
@@ -497,66 +498,107 @@ export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysica
       float cRow = floor(max(wRoom.y, 0.0) / crateH);
       float cCol = floor((along + 2.0) / crateW);
 
-      // Vertical corner framing battens & top/bottom horizontal rails (0.11 of crate width/height)
+      // Vertical corner framing battens & top/bottom horizontal rails (0.12 of crate width/height)
       float edgeU = min(uCrate, 1.0 - uCrate);
       float edgeV = min(vCrate, 1.0 - vCrate);
       bool isVertSlat = edgeU < 0.12;
       bool isHorizRail = !isVertSlat && edgeV < 0.12;
-      // Dark shadow groove where the recessed infill planks meet the outer framing battens
+      // Soft shadow groove where the recessed infill planks meet the outer framing battens (M165 Point 6)
       float innerFrameGroove =
-        (exp(-pow((edgeU - 0.12) / 0.016, 2.0)) * step(0.11, edgeV)) +
-        (exp(-pow((edgeV - 0.12) / 0.016, 2.0)) * step(0.11, edgeU));
-      // Dark seam between stacked crates
-      float stackSeam = 1.0 - smoothstep(0.008, 0.026, edgeV);
+        (exp(-pow((edgeU - 0.12) / 0.026, 2.0)) * step(0.11, edgeV) * 0.72) +
+        (exp(-pow((edgeV - 0.12) / 0.026, 2.0)) * step(0.11, edgeU) * 0.72);
+      // Soft shadow seam between stacked crates
+      float stackSeam = 1.0 - smoothstep(0.006, 0.038, edgeV);
 
       if (isVertSlat) {
         // Vertical corner batten with lengthwise vertical wood grain & worn outer edge
         float h = fract(sin((cCol * 37.1 + cRow * 11.7) * 12.9898) * 43758.5453);
-        float vGrain = 0.88 + 0.12 * sin(uCrate * 165.0 + sin(wRoom.y * 6.0 + h * 6.28) * 1.4);
+        float vGrain = 0.90 + 0.10 * sin(uCrate * 165.0 + sin(wRoom.y * 6.0 + h * 6.28) * 1.4);
         float outerWear = smoothstep(0.045, 0.006, edgeU);
-        // Subtle nail heads near top & bottom of corner slat
         float nailDist = min(
           length(vec2(edgeU - 0.06, vCrate - 0.06)),
           length(vec2(edgeU - 0.06, (1.0 - vCrate) - 0.06))
         );
-        float nail = 1.0 - smoothstep(0.012, 0.022, nailDist);
-        vec3 slatCol = diffuseColor.rgb * mix(0.92, 1.08, h) * vGrain;
-        slatCol = mix(slatCol, slatCol * 1.18 + vec3(0.016, 0.010, 0.005), outerWear * 0.35);
-        slatCol = mix(slatCol, vec3(0.06, 0.05, 0.045), nail * 0.72);
-        diffuseColor.rgb = mix(slatCol, slatCol * 0.24, stackSeam * 0.85);
+        float nail = 1.0 - smoothstep(0.010, 0.020, nailDist);
+        vec3 slatCol = diffuseColor.rgb * mix(0.93, 1.07, h) * vGrain;
+        slatCol = mix(slatCol, slatCol * 1.12 + vec3(0.010, 0.008, 0.006), outerWear * 0.28);
+        slatCol = mix(slatCol, slatCol * 0.42, nail * 0.55);
+        diffuseColor.rgb = mix(slatCol, slatCol * 0.54, stackSeam * 0.65);
         crateSeamMask = stackSeam;
       } else if (isHorizRail) {
         // Horizontal top/bottom crate frame rail
         float h = fract(sin((cCol * 53.3 + cRow * 29.1) * 12.9898) * 43758.5453);
-        float hGrain = 0.88 + 0.12 * sin(vCrate * 165.0 + sin(along * 6.5 + h * 6.28) * 1.5);
-        vec3 railCol = diffuseColor.rgb * mix(0.90, 1.08, h) * hGrain;
-        diffuseColor.rgb = mix(railCol, railCol * 0.22, stackSeam * 0.88);
+        float hGrain = 0.90 + 0.10 * sin(vCrate * 165.0 + sin(along * 6.5 + h * 6.28) * 1.5);
+        vec3 railCol = diffuseColor.rgb * mix(0.92, 1.06, h) * hGrain;
+        diffuseColor.rgb = mix(railCol, railCol * 0.54, stackSeam * 0.65);
         crateSeamMask = stackSeam;
       } else {
-        // Recessed horizontal infill planks (3 planks inside the frame)
+        // Recessed horizontal infill planks (3 planks inside the frame) with soft shadow gaps (not black slits)
         float innerV = (vCrate - 0.12) / 0.76;
         float plankF = innerV * 3.0;
         float pIdx = floor(plankF);
         float pU = fract(plankF);
         float pEdge = min(pU, 1.0 - pU);
-        float plankSeam = 1.0 - smoothstep(0.022, 0.072, pEdge);
+        float plankSeam = 1.0 - smoothstep(0.020, 0.125, pEdge);
         float h = fract(sin((pIdx * 41.7 + cRow * 17.3 + cCol * 67.9) * 12.9898) * 43758.5453);
-        float pTone = mix(0.88, 1.08, h);
-        float pGrain = 0.88 + 0.12 * sin(pU * 34.0 + sin(along * 7.2 + h * 6.28) * 1.8);
-        // Subtle bevel shading: top edge of each horizontal plank catches light, bottom edge shadows
-        float bevel = mix(0.92, 1.08, smoothstep(0.15, 0.85, pU));
+        float pTone = mix(0.91, 1.07, h);
+        float pGrain = 0.91 + 0.09 * sin(pU * 34.0 + sin(along * 7.2 + h * 6.28) * 1.8);
+        float bevel = mix(0.94, 1.06, smoothstep(0.15, 0.85, pU));
         vec3 plankCol = diffuseColor.rgb * pTone * pGrain * bevel;
-        crateSeamMask = clamp(max(plankSeam, innerFrameGroove), 0.0, 1.0);
-        diffuseColor.rgb = mix(plankCol, plankCol * 0.28, crateSeamMask * 0.85);
+        crateSeamMask = clamp(max(plankSeam * 0.72, innerFrameGroove * 0.85), 0.0, 1.0);
+        diffuseColor.rgb = mix(plankCol, plankCol * 0.68, crateSeamMask * 0.56);
       }
     }
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = mix(roughnessFactor, 0.95, crateSeamMask);`,
+  roughnessFactor = mix(roughnessFactor, 0.90, crateSeamMask);`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  // M165 Point 6: soft warm-wood bounce floor inside deeply recessed plank gaps so they read as soft shadows
+  // like V1 rather than black slits (strictly scaled by lampLevel, zero at ?lamp=0).
+  if (flagged < 0.5 && lampLevel > 0.001) {
+    vec3 softGapFloor = diffuseColor.rgb * vec3(0.068, 0.044, 0.030) * lampLevel;
+    reflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, softGapFloor);
+  }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.crates.baked.v1";
+  material.customProgramCacheKey = () => "world.room.crates.baked.v3";
   return material;
+};
+
+/**
+ * M163 Point 7: Shift and slightly narrow the rear tall crate column (crates.back.2) to match layout.ts
+ * so ~45-58 px of bare wall separates its upper-right corner from the dartboard's lower-left edge as in V1,
+ * while preserving baked lightmap UVs.
+ */
+export const reshapeCratesGeometry = (source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const geom = source.clone();
+  const pos = geom.getAttribute("position") as THREE.BufferAttribute;
+  const oldHalfW = 0.235;
+  const newHalfW = 0.21;
+  const newCx = -1.03;
+  const scaleX = newHalfW / oldHalfW;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    // Isolate crates.back.2 (rear tall column against zBack = -2.0, x in [-1.19, -0.68], z < -1.522)
+    // without touching crates.back.1 (z > -1.525) or crates.back.3 (x >= -0.67, y <= 1.20).
+    const isBack2 = z < -1.522 && ((y > 1.11 && x < -0.66) || x < -0.675);
+    if (isBack2) {
+      const oldCx = y > 1.11 ? -0.915 : -0.935;
+      const nx = newCx + (x - oldCx) * scaleX;
+      pos.setX(i, nx);
+    }
+  }
+  pos.needsUpdate = true;
+  geom.computeVertexNormals();
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
+  return geom;
 };
 
 /**
@@ -719,20 +761,88 @@ uniform vec3 uDoorHead;  // headHigh, zBack, doorX`,
 };
 
 /**
- * room-009: Brushed stainless steel beer kegs with weathered aged ochre-yellow center band
- * (matching both the left keg stacks in V1/V3 and the right keg in V2).
+ * M163 Point 7: Narrow back-left/back-right keg stacks to V1 width (~182 px top keg vs prior ~229 px)
+ * and sculpt raised rolling ribs and stepped chimes radially on all kegs while preserving baked lightmap UVs.
+ */
+export const reshapeKegsGeometry = (source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const geom = source.clone();
+  const pos = geom.getAttribute("position") as THREE.BufferAttribute;
+  const oldTallX = -0.67;
+  const oldTallZ = -1.0;
+  const oldLeftX = -1.04;
+  const oldLeftZ = -0.89;
+  const newTallX = -0.695;
+  const newLeftX = -0.985;
+  const rScale = 0.286 / 0.36;
+  const smooth = (e0: number, e1: number, x: number): number => {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  };
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    const y = pos.getY(i);
+    let z = pos.getZ(i);
+    let cx: number;
+    let cz: number;
+    let kegH: number;
+    if (x > 0) {
+      cx = 1.79;
+      cz = -0.34;
+      kegH = 0.6;
+    } else {
+      const dLeft = Math.hypot(x - oldLeftX, z - oldLeftZ);
+      const dTall = Math.hypot(x - oldTallX, z - oldTallZ);
+      kegH = 0.45;
+      if (dLeft < dTall) {
+        x = newLeftX + (x - oldLeftX) * rScale;
+        z = oldLeftZ + (z - oldLeftZ) * rScale;
+        cx = newLeftX;
+        cz = oldLeftZ;
+      } else {
+        x = newTallX + (x - oldTallX) * rScale;
+        z = oldTallZ + (z - oldTallZ) * rScale;
+        cx = newTallX;
+        cz = oldTallZ;
+      }
+    }
+    const dx = x - cx;
+    const dz = z - cz;
+    const r = Math.hypot(dx, dz);
+    if (r > 0.04) {
+      const h = ((y % kegH) + kegH) % kegH / kegH;
+      const rib1 = Math.exp(-Math.pow((h - 0.333) / 0.028, 2));
+      const rib2 = Math.exp(-Math.pow((h - 0.667) / 0.028, 2));
+      const chimeTop = smooth(0.89, 0.96, h);
+      const chimeBot = smooth(0.11, 0.04, h);
+      const waist = Math.exp(-Math.pow((h - 0.12) / 0.026, 2)) + Math.exp(-Math.pow((h - 0.88) / 0.026, 2));
+      const dr = 0.0085 * (rib1 + rib2) + 0.006 * (chimeTop + chimeBot) - 0.003 * waist;
+      const mul = (r + dr) / r;
+      x = cx + dx * mul;
+      z = cz + dz * mul;
+    }
+    pos.setXYZ(i, x, y, z);
+  }
+  pos.needsUpdate = true;
+  geom.computeVertexNormals();
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
+  return geom;
+};
+
+/**
+ * room-009: Warm dark brushed steel beer kegs with weathered aged ochre-yellow center band,
+ * sculpted rolling ribs, chime collar, and camera-facing upper-chime hand slot (M163 Point 7).
+ * Pass 10 sheen gating (lampLevel > 0.001) kept strictly intact.
  */
 export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("steel", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Cooler, darker gunmetal-silver stainless steel base so under warm lamp + Join 37 G3 grade
-  // the kegs read as darker brushed stainless steel rather than matte cream/off-white barrels.
-  material.color.set("#5c6168");
-  material.metalness = 0.74;
+  // M163 Point 7: warmer, darker pewter-bronze steel matching V1 (L 31-38, a* 16-17 vs prior L 46-49, a* 5.4-6.2).
+  material.color.set("#826764");
+  material.metalness = 0.48;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#3e4248");
+  (u.wColourB.value as THREE.Color).set("#624b48");
   (u.wRough.value as THREE.Vector2).set(0.24, 0.38);
-  // Tame noisy blotch stain while keeping subtle weathered brushed patina.
   (u.wStain.value as THREE.Vector4).y = 0.08;
   (u.wDetail.value as THREE.Vector4).z = 0.22;
 
@@ -745,6 +855,8 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
         `  float kegBandMask = 0.0;
   float kegRibCrevice = 0.0;
   float kegChime = 0.0;
+  float kegSlotCutout = 0.0;
+  float kegSlotRim = 0.0;
   float kegBrush = 1.0;
   {
     // Left/back stacks use 0.45 m tall kegs; right keg uses 0.60 m.
@@ -752,36 +864,59 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
     float h = fract(max(wRoom.y, 0.0) / kegH);
     // Horizontal brushed stainless micro-grain
     kegBrush = 0.90 + 0.10 * sin(h * 145.0 + wRoom.x * 11.0 + wRoom.z * 7.0);
-    // Darker weathered rolling-rib crevices (ribs sit at h = 1/3 and 2/3) + chime rims
-    kegRibCrevice = exp(-pow((h - 0.333) / 0.025, 2.0)) + exp(-pow((h - 0.667) / 0.025, 2.0));
-    float ribRidge = exp(-pow((h - 0.305) / 0.016, 2.0)) + exp(-pow((h - 0.695) / 0.016, 2.0));
-    kegChime = smoothstep(0.085, 0.0, h) + smoothstep(0.915, 1.0, h);
-    float steelMod = kegBrush * (1.0 - 0.48 * kegRibCrevice - 0.34 * kegChime + 0.14 * ribRidge);
-    // Painted aged ochre-yellow identification band between the two rolling ribs (h in 0.36..0.64)
+    // Pronounced rolling-rib troughs & specular crests (ribs at h = 1/3 and 2/3) + stepped chimes
+    float ribShadow = exp(-pow((h - 0.308) / 0.018, 2.0)) + exp(-pow((h - 0.642) / 0.018, 2.0));
+    float ribCrest = exp(-pow((h - 0.340) / 0.018, 2.0)) + exp(-pow((h - 0.674) / 0.018, 2.0));
+    kegRibCrevice = clamp(ribShadow, 0.0, 1.0);
+    float chimeStep = exp(-pow((h - 0.105) / 0.016, 2.0)) + exp(-pow((h - 0.895) / 0.016, 2.0));
+    float chimeLip = smoothstep(0.065, 0.0, h) + smoothstep(0.935, 1.0, h);
+    kegChime = clamp(chimeStep * 0.85 + chimeLip * 0.70, 0.0, 1.0);
+
+    // Camera-facing upper-chime stadium hand slot (V1 detail, h around 0.922)
     float sideFace = 1.0 - smoothstep(0.45, 0.85, abs(wNormal.y));
-    kegBandMask = sideFace * smoothstep(0.35, 0.382, h) * (1.0 - smoothstep(0.618, 0.65, h));
+    vec2 nHoriz = normalize(vec2(wNormal.x, wNormal.z) + vec2(1e-5));
+    vec2 slotFace = normalize(vec2(0.24, 0.97));
+    float azSin = nHoriz.x * slotFace.y - nHoriz.y * slotFace.x;
+    float azCos = dot(nHoriz, slotFace);
+    if (sideFace > 0.35 && azCos > 0.65 && h > 0.82 && h < 0.985) {
+      // Stadium SDF in (angular offset, vertical h offset)
+      vec2 sp = vec2(azSin, (h - 0.918) * 3.8);
+      vec2 q = abs(sp) - vec2(0.18, 0.045);
+      float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.055;
+      kegSlotCutout = 1.0 - smoothstep(-0.012, 0.012, sd);
+      kegSlotRim = smoothstep(-0.010, 0.014, sd) * (1.0 - smoothstep(0.014, 0.058, sd));
+    }
+
+    float steelMod = kegBrush * (1.0 - 0.36 * kegRibCrevice - 0.18 * kegChime + 0.24 * ribCrest + 0.32 * kegSlotRim);
+    // Balance vertical lamp-cone falloff across stacked kegs so lower kegs stay as dark as V1 (L 31-38 across stack)
+    // while upper kegs retain V1's brushed pewter highlight.
+    float stackShade = mix(0.28, 1.24, smoothstep(0.68, 1.22, wRoom.y));
+    // Painted aged ochre-yellow identification band between the two rolling ribs (narrower like V1: h in 0.40..0.58)
+    kegBandMask = sideFace * smoothstep(0.39, 0.415, h) * (1.0 - smoothstep(0.565, 0.59, h));
     // Weathered scuff wear on the muted aged ochre-yellow paint (not neon orange-yellow)
     float wear = clamp(0.84 + 0.16 * sin(wRoom.x * 29.0 + wRoom.z * 23.0 + h * 46.0), 0.70, 1.0);
     float scratch = smoothstep(0.72, 0.95, sin(h * 190.0 + wRoom.x * 37.0) * sin(wRoom.z * 19.0 + h * 42.0));
-    vec3 ochrePaint = vec3(0.268, 0.168, 0.030) * wear * (1.0 - 0.28 * kegRibCrevice);
-    vec3 steelBase = diffuseColor.rgb * steelMod;
-    diffuseColor.rgb = mix(steelBase, mix(ochrePaint, steelBase * 0.80, scratch * 0.30), kegBandMask * 0.92);
+    vec3 ochrePaint = vec3(0.215, 0.145, 0.036) * wear * stackShade * (1.0 - 0.22 * kegRibCrevice);
+    vec3 steelBase = diffuseColor.rgb * steelMod * stackShade;
+    steelBase = mix(steelBase, steelBase * 0.42, kegSlotCutout * 0.88);
+    diffuseColor.rgb = mix(steelBase, mix(ochrePaint, steelBase * 0.85, scratch * 0.32), kegBandMask * 0.78);
   }
 #include <roughnessmap_fragment>
-  // Steel is smooth-brushed (0.24..0.38); painted ochre band & weathered crevices are rougher.
-  roughnessFactor = mix(clamp(roughnessFactor + 0.20 * kegRibCrevice + 0.14 * kegChime, 0.22, 0.68), 0.66, kegBandMask);`,
+  // Steel is smooth-brushed (0.24..0.38); painted ochre band, recessed slot & crevices are rougher.
+  roughnessFactor = mix(clamp(roughnessFactor + 0.18 * kegRibCrevice + 0.10 * kegChime - 0.08 * kegSlotRim, 0.20, 0.68), 0.62, kegBandMask);
+  roughnessFactor = mix(roughnessFactor, 0.82, kegSlotCutout);`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
-  // High metalness on brushed stainless steel; low metalness on painted ochre band and crevices.
-  metalnessFactor = mix(0.78 * (1.0 - 0.38 * kegRibCrevice), 0.08, kegBandMask);`,
+  // Brushed warm pewter steel; low metalness on painted ochre band, slot recess, and crevices.
+  metalnessFactor = mix(0.50 * (1.0 - 0.35 * kegRibCrevice), 0.08, max(kegBandMask, kegSlotCutout));`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Anisotropic brushed stainless steel cylindrical vertical sheen & metallic roll-off under lamp.
+  // Anisotropic brushed warm steel cylindrical vertical sheen & metallic roll-off under lamp.
   if (flagged < 0.5) {
     vec2 nH = vec2(wNormal.x, wNormal.z);
     float nHLen = length(nH);
@@ -794,26 +929,27 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
       float ndh = max(dot(nH, hH), 0.0);
       float ndv = max(dot(normalize(wNormal), toCamW), 0.0);
       // Cylindrical roll-off: darken shadow flanks so the steel cylinder reads metallic, not flat.
-      float flank = mix(0.58, 1.05, smoothstep(0.12, 0.86, ndh));
-      reflectedLight.indirectDiffuse *= mix(flank, mix(0.76, 1.04, smoothstep(0.15, 0.85, ndh)), kegBandMask);
-      // Anisotropic vertical specular stripe + broad brushed metallic sheen + grazing Fresnel (zero at ?lamp=0).
+      float flank = mix(0.60, 1.04, smoothstep(0.12, 0.86, ndh));
+      reflectedLight.indirectDiffuse *= mix(flank, mix(0.76, 1.02, smoothstep(0.15, 0.85, ndh)), kegBandMask);
+      // Anisotropic vertical specular stripe + broad brushed metallic sheen + grazing Fresnel (Pass 10: zero at ?lamp=0).
       if (lampLevel > 0.001) {
+        float stackSpec = mix(0.45, 1.0, smoothstep(0.32, 1.28, wRoom.y));
         float anisoTight = pow(ndh, 20.0);
         float anisoBroad = pow(ndh, 4.2);
-        float fresnel = pow(1.0 - ndv, 3.2);
-        float steelFactor = (1.0 - kegBandMask) * (1.0 - 0.62 * kegRibCrevice) * (1.0 - 0.42 * kegChime);
-        vec3 coolSteelTint = vec3(0.72, 0.70, 0.72) * kegBrush;
-        vec3 lampTint = mix(coolSteelTint, uLampColour * coolSteelTint, 0.55);
-        vec3 anisoSpec = lampTint * lampLevel * steelFactor * (0.28 * anisoTight + 0.085 * anisoBroad + 0.055 * fresnel);
+        float fresnel = pow(1.0 - ndv, 3.0);
+        float steelFactor = (1.0 - kegBandMask) * (1.0 - 0.55 * kegSlotCutout) * (1.0 - 0.50 * kegRibCrevice) * (1.0 - 0.22 * kegChime) * stackSpec;
+        vec3 warmSteelTint = vec3(0.88, 0.66, 0.63) * kegBrush;
+        vec3 lampTint = mix(warmSteelTint, uLampColour * warmSteelTint, 0.36);
+        vec3 anisoSpec = lampTint * lampLevel * steelFactor * (0.18 * anisoTight + 0.058 * anisoBroad + 0.042 * fresnel + 0.14 * kegSlotRim * anisoBroad);
         // Subtle satin specular on the painted ochre band so it curves with the keg.
-        vec3 bandSpec = vec3(0.28, 0.20, 0.09) * lampLevel * kegBandMask * (0.06 * pow(ndh, 8.0));
+        vec3 bandSpec = vec3(0.24, 0.17, 0.07) * lampLevel * kegBandMask * stackSpec * (0.045 * pow(ndh, 8.0));
         reflectedLight.directSpecular += anisoSpec + bandSpec;
       }
     }
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.kegs.baked.v3";
+  material.customProgramCacheKey = () => "world.room.kegs.baked.v6";
   return material;
 };
 
@@ -1772,76 +1908,83 @@ const sampleGlyphText = (
 };
 
 // Signed-like emblem ink coverage (0..1) for each of the 6 V1/V3 bottle labels in normalized [0..1]x[0..1].
+/**
+ * M163 Point 7 (B25): V1 six-bottle emblems indexed along z from back wall (-z, right in V1)
+ * toward player (+z, left in V1):
+ *   0: cobalt-blue glass   -> cowboy boot
+ *   1: golden-amber glass  -> 5-pointed star
+ *   2: amber-brown glass   -> vintage shield / seal crest
+ *   3: emerald-green glass -> nautical anchor
+ *   4: tall clear glass    -> crown / crest emblem
+ *   5: tall clear glass    -> rooster silhouette
+ */
 const bottleEmblemInk = (idx: number, u: number, v: number): number => {
   const x = u * 2 - 1; // -1..1 left to right
   const y = 1 - v * 2; // +1 top, -1 bottom
   if (idx === 0) {
-    // Bottle 1 (short clear): vintage circular seal crest with flanking flourishes
-    const r = Math.hypot(x * 1.15, y * 1.15);
-    if (r < 0.34) return 1;
-    if (Math.abs(r - 0.44) < 0.045) return 0.9;
-    if (Math.abs(y) < 0.08 && Math.abs(x) < 0.68 && Math.abs(x) > 0.40) return 0.85;
-    return 0;
+    // Bottle 0 (rightmost in V1, cobalt-blue): fine cowboy boot silhouette
+    const shaft = x >= -0.34 && x <= 0.02 && y >= -0.30 && y <= 0.46 && y <= 0.46 - 0.06 * Math.cos(((x + 0.16) / 0.18) * Math.PI);
+    const foot = x >= -0.34 && x <= 0.48 && y >= -0.46 && y <= -0.14 && (x <= 0.08 || y <= -0.14 - 0.54 * Math.pow((x - 0.08) / 0.40, 1.3));
+    const toe = Math.hypot((x - 0.40) * 2.3, (y + 0.37) * 3.1) < 0.24;
+    const heelCut = x > -0.14 && x < 0.01 && y < -0.39;
+    return (shaft || foot || toe) && !heelCut ? 1 : 0;
   }
   if (idx === 1) {
-    // Bottle 2 (tall clear): vintage crown / diamond emblem
-    const r = Math.hypot(x * 1.1, (y - 0.05) * 1.1);
-    const diamond = Math.abs(x) * 1.15 + Math.abs(y - 0.06) * 0.95;
-    if (diamond < 0.24) return 1;
-    if (Math.abs(r - 0.38) < 0.055 && y > -0.18) return 0.95;
-    if (segDist(x, y, -0.62, -0.18, 0.62, -0.18) < 0.055) return 0.95;
-    if (segDist(x, y, -0.45, -0.30, 0.45, -0.30) < 0.04) return 0.85;
-    return 0;
-  }
-  if (idx === 2) {
-    // Bottle 3 (round blue flask): rooster silhouette on circular medallion
-    // Body ellipse + arched chest + head/comb + sweeping tail + legs
-    const body = Math.hypot((x + 0.04) * 1.45, (y + 0.02) * 1.85) < 0.42;
-    const neck = segDist(x, y, -0.16, 0.06, -0.22, 0.42) < 0.11;
-    const head = Math.hypot((x + 0.23) * 1.6, (y - 0.44) * 1.6) < 0.16;
-    const beak = segDist(x, y, -0.32, 0.44, -0.46, 0.40) < 0.045;
-    const comb = Math.hypot((x + 0.20) * 1.8, (y - 0.56) * 2.2) < 0.12;
-    const tail1 = segDist(x, y, 0.16, 0.08, 0.48, 0.34) < 0.095;
-    const tail2 = segDist(x, y, 0.22, 0.02, 0.54, 0.18) < 0.085;
-    const tail3 = segDist(x, y, 0.20, -0.04, 0.50, -0.02) < 0.07;
-    const leg1 = segDist(x, y, -0.06, -0.20, -0.09, -0.52) < 0.04;
-    const leg2 = segDist(x, y, 0.08, -0.20, 0.11, -0.52) < 0.04;
-    const foot = segDist(x, y, -0.18, -0.52, 0.20, -0.52) < 0.035;
-    return body || neck || head || beak || comb || tail1 || tail2 || tail3 || leg1 || leg2 || foot ? 1 : 0;
-  }
-  if (idx === 3) {
-    // Bottle 4 (square green): crisp 5-pointed star
+    // Bottle 1 (golden-yellow / honey amber): crisp 5-pointed star
     const ang = Math.atan2(y, x);
     const r = Math.hypot(x, y);
-    // Rotate so one point aims straight up (+y, ang = pi/2)
     const sector = (((ang - Math.PI / 2) % ((Math.PI * 2) / 5)) + (Math.PI * 2) / 5) % ((Math.PI * 2) / 5);
     const half = Math.PI / 5;
     const dAng = Math.abs(sector - half);
-    const rOuter = 0.62;
-    const rInner = 0.25;
-    // Linear interpolation along the star edge from inner valley to outer tip
-    const t = dAng / half; // 0 at valley, 1 at tip
+    const rOuter = 0.54;
+    const rInner = 0.22;
+    const t = dAng / half;
     const edgeR = (rInner * rOuter * Math.sin(half)) / (rInner * Math.sin(half * t) + rOuter * Math.sin(half * (1 - t)) + 1e-6);
     return r <= edgeR ? 1 : 0;
   }
-  if (idx === 4) {
-    // Bottle 5 (squat amber): cowboy boot silhouette
-    // Shaft rising up on the left, curved vamp/toe extending right, heel at bottom-left
-    const shaft = x >= -0.40 && x <= 0.04 && y >= -0.34 && y <= 0.52 && y <= 0.52 - 0.08 * Math.cos(((x + 0.18) / 0.22) * Math.PI);
-    const foot = x >= -0.40 && x <= 0.56 && y >= -0.52 && y <= -0.14 && (x <= 0.10 || y <= -0.14 - 0.58 * Math.pow((x - 0.10) / 0.46, 1.3));
-    const toe = Math.hypot((x - 0.46) * 2.2, (y + 0.41) * 3.0) < 0.28;
-    const heelCut = x > -0.16 && x < 0.02 && y < -0.44;
-    return (shaft || foot || toe) && !heelCut ? 1 : 0;
+  if (idx === 2) {
+    // Bottle 2 (amber-brown whiskey): fine vintage shield / seal crest with flourishes
+    const r = Math.hypot(x * 1.2, y * 1.2);
+    if (r < 0.28) return 0.95;
+    if (Math.abs(r - 0.38) < 0.035) return 0.85;
+    if (Math.abs(y) < 0.055 && Math.abs(x) < 0.58 && Math.abs(x) > 0.36) return 0.8;
+    if (segDist(x, y, -0.42, -0.46, 0.42, -0.46) < 0.03) return 0.75;
+    return 0;
   }
-  // Bottle 6 (tall clear long-neck): nautical anchor
-  const ring = Math.abs(Math.hypot(x, y - 0.56) - 0.11) < 0.045;
-  const shaft = segDist(x, y, 0, 0.45, 0, -0.52) < 0.062;
-  const crossbar = segDist(x, y, -0.30, 0.30, 0.30, 0.30) < 0.052;
-  const flukeR = Math.hypot(x, y + 0.06);
-  const flukes = Math.abs(flukeR - 0.48) < 0.065 && y < -0.12 && Math.abs(x) < 0.52;
-  const tipL = segDist(x, y, -0.46, -0.16, -0.56, -0.04) < 0.055;
-  const tipR = segDist(x, y, 0.46, -0.16, 0.56, -0.04) < 0.055;
-  return ring || shaft || crossbar || flukes || tipL || tipR ? 1 : 0;
+  if (idx === 3) {
+    // Bottle 3 (emerald-green): fine nautical anchor
+    const ring = Math.abs(Math.hypot(x, y - 0.48) - 0.09) < 0.034;
+    const shaft = segDist(x, y, 0, 0.39, 0, -0.46) < 0.044;
+    const crossbar = segDist(x, y, -0.26, 0.25, 0.26, 0.25) < 0.038;
+    const flukeR = Math.hypot(x, y + 0.06);
+    const flukes = Math.abs(flukeR - 0.42) < 0.048 && y < -0.10 && Math.abs(x) < 0.46;
+    const tipL = segDist(x, y, -0.40, -0.14, -0.48, -0.04) < 0.04;
+    const tipR = segDist(x, y, 0.40, -0.14, 0.48, -0.04) < 0.04;
+    return ring || shaft || crossbar || flukes || tipL || tipR ? 1 : 0;
+  }
+  if (idx === 4) {
+    // Bottle 4 (tall slim clear glass): fine vintage crown / diamond crest
+    const r = Math.hypot(x * 1.15, (y - 0.05) * 1.15);
+    const diamond = Math.abs(x) * 1.25 + Math.abs(y - 0.06) * 1.05;
+    if (diamond < 0.20) return 0.95;
+    if (Math.abs(r - 0.34) < 0.038 && y > -0.16) return 0.9;
+    if (segDist(x, y, -0.52, -0.18, 0.52, -0.18) < 0.038) return 0.9;
+    if (segDist(x, y, -0.38, -0.30, 0.38, -0.30) < 0.03) return 0.8;
+    return 0;
+  }
+  // Bottle 5 (leftmost in V1, tall clear glass): fine rooster silhouette
+  const body = Math.hypot((x + 0.04) * 1.6, (y + 0.02) * 2.0) < 0.38;
+  const neck = segDist(x, y, -0.14, 0.05, -0.20, 0.36) < 0.085;
+  const head = Math.hypot((x + 0.21) * 1.8, (y - 0.38) * 1.8) < 0.13;
+  const beak = segDist(x, y, -0.28, 0.38, -0.40, 0.35) < 0.034;
+  const comb = Math.hypot((x + 0.18) * 2.0, (y - 0.48) * 2.4) < 0.10;
+  const tail1 = segDist(x, y, 0.14, 0.06, 0.42, 0.28) < 0.072;
+  const tail2 = segDist(x, y, 0.18, 0.01, 0.46, 0.14) < 0.062;
+  const tail3 = segDist(x, y, 0.16, -0.04, 0.42, -0.02) < 0.052;
+  const leg1 = segDist(x, y, -0.05, -0.18, -0.08, -0.44) < 0.03;
+  const leg2 = segDist(x, y, 0.07, -0.18, 0.09, -0.44) < 0.03;
+  const foot = segDist(x, y, -0.15, -0.44, 0.17, -0.44) < 0.026;
+  return body || neck || head || beak || comb || tail1 || tail2 || tail3 || leg1 || leg2 || foot ? 1 : 0;
 };
 
 const bottleLabelTextures = new Map<number, THREE.DataTexture>();
@@ -1855,30 +1998,41 @@ const bottleLabelsTexture = (tier: Tier): THREE.DataTexture => {
   const width = cellW * 6;
   const height = cellH;
   const data = new Uint8Array(width * height * 4);
-  const paperBase: readonly [number, number, number] = [212, 190, 156];
-  const paperEdge: readonly [number, number, number] = [174, 150, 118];
-  const inkCol: readonly [number, number, number] = [36, 30, 26];
+  const paperBase: readonly [number, number, number] = [218, 198, 166];
+  const paperEdge: readonly [number, number, number] = [184, 160, 128];
+  const inkCol: readonly [number, number, number] = [44, 36, 30];
 
   for (let b = 0; b < 6; b++) {
     for (let py = 0; py < cellH; py++) {
       for (let px = 0; px < cellW; px++) {
         const u = (px + 0.5) / cellW;
         const v = (py + 0.5) / cellH;
-        // Alpha mask for label shape: bottle 2 (blue flask) has a circular medallion,
-        // bottle 4 (amber boot) has a gently arched top; others are rectangular parchment.
+        // Fine parchment label silhouettes with delicate inner hairline border (no thick black frame).
         let inside = true;
-        let border = false;
-        if (b === 2) {
-          const r = Math.hypot((u - 0.5) * 2.0, (v - 0.5) * 2.0);
-          inside = r <= 0.94;
-          border = r >= 0.84 && r <= 0.89;
-        } else if (b === 4) {
-          const topY = 0.05 + 0.10 * Math.pow((u - 0.5) * 2.0, 2.0);
-          inside = u >= 0.04 && u <= 0.96 && v >= topY && v <= 0.96;
-          border = inside && (u < 0.085 || u > 0.915 || v < topY + 0.035 || v > 0.92);
+        let hairline = false;
+        if (b === 0) {
+          // Cobalt-blue boot bottle: gently arched parchment label
+          const topY = 0.05 + 0.08 * Math.pow((u - 0.5) * 2.0, 2.0);
+          inside = u >= 0.05 && u <= 0.95 && v >= topY && v <= 0.95;
+          hairline =
+            inside &&
+            ((u >= 0.08 && u <= 0.10) ||
+              (u >= 0.90 && u <= 0.92) ||
+              (v >= topY + 0.025 && v <= topY + 0.045) ||
+              (v >= 0.905 && v <= 0.925));
+        } else if (b === 2) {
+          // Amber crest bottle: subtle oval-arched medallion label
+          const r = Math.hypot((u - 0.5) * 2.05, (v - 0.5) * 2.0);
+          inside = r <= 0.92;
+          hairline = r >= 0.84 && r <= 0.875;
         } else {
-          inside = u >= 0.03 && u <= 0.97 && v >= 0.03 && v <= 0.97;
-          border = inside && (u < 0.07 || u > 0.93 || v < 0.065 || v > 0.935);
+          inside = u >= 0.05 && u <= 0.95 && v >= 0.05 && v <= 0.95;
+          hairline =
+            inside &&
+            ((u >= 0.08 && u <= 0.10) ||
+              (u >= 0.90 && u <= 0.92) ||
+              (v >= 0.075 && v <= 0.095) ||
+              (v >= 0.905 && v <= 0.925));
         }
 
         const idx = (py * width + (b * cellW + px)) * 4;
@@ -1891,13 +2045,13 @@ const bottleLabelsTexture = (tier: Tier): THREE.DataTexture => {
         }
 
         const edgeDist = Math.min(u, 1 - u, v, 1 - v);
-        const ageVig = clamp01(1 - edgeDist * 3.5) * 0.45;
-        const grain = 0.94 + 0.11 * propHash2(px + b * 197, py);
+        const ageVig = clamp01(1 - edgeDist * 4.0) * 0.38;
+        const grain = 0.95 + 0.09 * propHash2(px + b * 197, py);
         let col = mixRgb(paperBase, paperEdge, ageVig);
         col = [col[0] * grain, col[1] * grain, col[2] * grain];
-        if (border) col = mixRgb(col, inkCol, 0.48);
+        if (hairline) col = mixRgb(col, inkCol, 0.34);
 
-        // 2x2 supersampled emblem ink
+        // 2x2 supersampled fine emblem ink
         let ink = 0;
         for (const oy of [-0.25, 0.25]) {
           for (const ox of [-0.25, 0.25]) {
@@ -1905,7 +2059,7 @@ const bottleLabelsTexture = (tier: Tier): THREE.DataTexture => {
           }
         }
         ink *= 0.25;
-        if (ink > 0) col = mixRgb(col, inkCol, ink * 0.92);
+        if (ink > 0) col = mixRgb(col, inkCol, ink * 0.86);
 
         data[idx] = Math.max(0, Math.min(255, Math.round(col[0])));
         data[idx + 1] = Math.max(0, Math.min(255, Math.round(col[1])));
@@ -1928,10 +2082,37 @@ const bottleLabelsTexture = (tier: Tier): THREE.DataTexture => {
 };
 
 /**
- * Left-wall bottle shelf & 6 distinct liquor bottles (V1/V3):
- * dark walnut shelf board/brackets below y = 1.487; above, six distinct tinted glass bottles
- * (clear/whiskey, tall clear, cobalt-blue flask, emerald-green square, rich amber squat,
- * tall clear/amber long-neck) with corks/caps and crisp illustrated parchment labels.
+ * M163 Point 7 (B25): Adjust the six shelf bottle heights along z to match V1's descending
+ * silhouette from left (+z: tall clear, tall clear) to right (-z: green, amber, gold, blue),
+ * while preserving baked lightmap UVs.
+ */
+export const reshapeShelfGeometry = (source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const geom = source.clone();
+  const pos = geom.getAttribute("position") as THREE.BufferAttribute;
+  const baseY = 1.49;
+  const glbH = [0.183, 0.236, 0.191, 0.211, 0.194, 0.252];
+  const v1H = [0.192, 0.198, 0.208, 0.222, 0.244, 0.252];
+  for (let i = 0; i < pos.count; i++) {
+    const y = pos.getY(i);
+    if (y <= baseY + 0.001) continue;
+    const z = pos.getZ(i);
+    const bi = z < -0.618 ? 0 : z < -0.5305 ? 1 : z < -0.428 ? 2 : z < -0.338 ? 3 : z < -0.232 ? 4 : 5;
+    const scaleY = v1H[bi] / glbH[bi];
+    pos.setY(i, baseY + (y - baseY) * scaleY);
+  }
+  pos.needsUpdate = true;
+  geom.computeVertexNormals();
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
+  return geom;
+};
+
+/**
+ * Left-wall bottle shelf & 6 distinct liquor bottles in V1's order (B25, M163 Point 7):
+ * dark walnut shelf board/brackets below y = 1.487; above, six tinted glass bottles
+ * reading left-to-right in V1 (+z to -z): tall clear/rooster, tall clear/crown,
+ * emerald-green/anchor, amber-brown/crest, golden-amber/star, cobalt-blue/boot.
+ * Clear bottles read as translucent glass with crisp specular streaks and finer labels.
  * All specular highlights scale strictly with lampLevel so ?lamp=0 stays completely dark.
  */
 export const shelfMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
@@ -1968,48 +2149,48 @@ uniform float uShelfTopY;`,
       float isBracket = smoothstep(uShelfTopY - 0.025, uShelfTopY - 0.04, wRoom.y);
       diffuseColor.rgb *= mix(vec3(0.66, 0.50, 0.38), vec3(0.46, 0.34, 0.26), isBracket);
     } else {
-      // Six bottles ordered along z from back wall (-0.67) toward player (-0.18)
+      // Six bottles ordered along z from back wall (-0.67, right in V1) toward player (-0.18, left in V1)
       float z = wRoom.z;
       int bi = 5;
       float midZ = -0.185;
       float botH = 0.252;
-      float labelHalfW = 0.030;
-      float labelY0 = 0.12;
+      float labelHalfW = 0.028;
+      float labelY0 = 0.14;
       float labelY1 = 0.44;
-      float capY0 = 0.92;
-      // Clear glass upper body has translucent smoky-warm wall-tinted interior rather than opaque beige
-      vec3 glassCol = vec3(0.22, 0.20, 0.17);
-      vec3 liquidCol = vec3(0.54, 0.24, 0.032);
-      vec3 meniscusCol = vec3(0.76, 0.46, 0.16);
-      float liquidFill = 0.44;
+      float capY0 = 0.91;
+      // Default bi=5 (leftmost in V1): tall clear glass bottle with rooster label & tan cork/cap
+      vec3 glassCol = vec3(0.38, 0.35, 0.28);
+      vec3 liquidCol = vec3(0.44, 0.38, 0.28);
+      vec3 meniscusCol = vec3(0.76, 0.72, 0.62);
+      float liquidFill = 0.26;
       float isClear = 1.0;
-      vec3 capCol = vec3(0.32, 0.19, 0.09);
+      vec3 capCol = vec3(0.46, 0.31, 0.16);
 
       if (z < -0.618) {
-        // Bottle 0: short clear glass bottle with warm amber whiskey fill (~38%) & brown cap
-        bi = 0; midZ = -0.671; botH = 0.183; labelHalfW = 0.032; labelY0 = 0.10; labelY1 = 0.52; capY0 = 0.87;
-        glassCol = vec3(0.23, 0.21, 0.18); liquidCol = vec3(0.52, 0.22, 0.028); meniscusCol = vec3(0.76, 0.44, 0.14);
-        liquidFill = 0.38; isClear = 1.0; capCol = vec3(0.16, 0.08, 0.045);
+        // Bottle 0 (rightmost in V1): cobalt-blue glass bottle with tan cap & cowboy boot label
+        bi = 0; midZ = -0.671; botH = 0.192; labelHalfW = 0.030; labelY0 = 0.11; labelY1 = 0.49; capY0 = 0.88;
+        glassCol = vec3(0.06, 0.21, 0.56); liquidCol = vec3(0.035, 0.12, 0.38); meniscusCol = vec3(0.24, 0.44, 0.80);
+        liquidFill = 0.52; isClear = 0.0; capCol = vec3(0.50, 0.34, 0.18);
       } else if (z < -0.5305) {
-        // Bottle 1: tall clear glass bottle with pale golden-amber liquid fill (~36%) & dark cap
-        bi = 1; midZ = -0.567; botH = 0.236; labelHalfW = 0.030; labelY0 = 0.12; labelY1 = 0.48; capY0 = 0.89;
-        glassCol = vec3(0.25, 0.23, 0.20); liquidCol = vec3(0.42, 0.28, 0.10); meniscusCol = vec3(0.68, 0.52, 0.26);
-        liquidFill = 0.36; isClear = 1.0; capCol = vec3(0.06, 0.055, 0.055);
+        // Bottle 1: golden-yellow / honey amber bottle with dark cap & 5-pointed star label
+        bi = 1; midZ = -0.567; botH = 0.198; labelHalfW = 0.030; labelY0 = 0.12; labelY1 = 0.49; capY0 = 0.89;
+        glassCol = vec3(0.48, 0.32, 0.055); liquidCol = vec3(0.62, 0.38, 0.045); meniscusCol = vec3(0.86, 0.66, 0.22);
+        liquidFill = 0.66; isClear = 0.20; capCol = vec3(0.07, 0.06, 0.055);
       } else if (z < -0.428) {
-        // Bottle 2: round cobalt-blue glass flask with tan cork, deeper liquid fill (~48%) & rooster medallion
-        bi = 2; midZ = -0.482; botH = 0.191; labelHalfW = 0.034; labelY0 = 0.08; labelY1 = 0.48; capY0 = 0.90;
-        glassCol = vec3(0.06, 0.21, 0.54); liquidCol = vec3(0.035, 0.12, 0.36); meniscusCol = vec3(0.24, 0.44, 0.78);
-        liquidFill = 0.48; isClear = 0.0; capCol = vec3(0.52, 0.37, 0.22);
+        // Bottle 2: amber-brown whiskey bottle with dark cap & shield/crest medallion label
+        bi = 2; midZ = -0.482; botH = 0.208; labelHalfW = 0.030; labelY0 = 0.12; labelY1 = 0.48; capY0 = 0.89;
+        glassCol = vec3(0.32, 0.15, 0.032); liquidCol = vec3(0.54, 0.21, 0.024); meniscusCol = vec3(0.80, 0.46, 0.12);
+        liquidFill = 0.70; isClear = 0.25; capCol = vec3(0.06, 0.05, 0.048);
       } else if (z < -0.338) {
-        // Bottle 3: square emerald-green bottle with cork, deep green liquid fill (~62%) & star label
-        bi = 3; midZ = -0.385; botH = 0.211; labelHalfW = 0.036; labelY0 = 0.11; labelY1 = 0.54; capY0 = 0.90;
-        glassCol = vec3(0.05, 0.30, 0.065); liquidCol = vec3(0.025, 0.18, 0.032); meniscusCol = vec3(0.18, 0.50, 0.16);
-        liquidFill = 0.62; isClear = 0.0; capCol = vec3(0.52, 0.37, 0.22);
+        // Bottle 3: emerald-green glass bottle with dark cap & nautical anchor label
+        bi = 3; midZ = -0.385; botH = 0.222; labelHalfW = 0.032; labelY0 = 0.12; labelY1 = 0.50; capY0 = 0.90;
+        glassCol = vec3(0.05, 0.30, 0.068); liquidCol = vec3(0.025, 0.18, 0.034); meniscusCol = vec3(0.18, 0.50, 0.16);
+        liquidFill = 0.62; isClear = 0.0; capCol = vec3(0.07, 0.08, 0.06);
       } else if (z < -0.232) {
-        // Bottle 4: squat rich-amber whiskey bottle with black cap, filled to shoulder (~74%) & boot label
-        bi = 4; midZ = -0.288; botH = 0.194; labelHalfW = 0.034; labelY0 = 0.09; labelY1 = 0.50; capY0 = 0.85;
-        glassCol = vec3(0.32, 0.16, 0.035); liquidCol = vec3(0.56, 0.22, 0.024); meniscusCol = vec3(0.82, 0.48, 0.12);
-        liquidFill = 0.74; isClear = 0.35; capCol = vec3(0.05, 0.048, 0.048);
+        // Bottle 4: tall slim clear glass bottle with tan cap & crown/crest label
+        bi = 4; midZ = -0.288; botH = 0.244; labelHalfW = 0.028; labelY0 = 0.14; labelY1 = 0.45; capY0 = 0.91;
+        glassCol = vec3(0.40, 0.37, 0.30); liquidCol = vec3(0.46, 0.40, 0.30); meniscusCol = vec3(0.78, 0.74, 0.64);
+        liquidFill = 0.28; isClear = 1.0; capCol = vec3(0.48, 0.32, 0.17);
       }
 
       float yRel = clamp((wRoom.y - 1.490) / botH, 0.0, 1.0);
@@ -2019,31 +2200,37 @@ uniform float uShelfTopY;`,
         vec3 nW = normalize(wNormal);
         vec3 toCamW = normalize(cameraPosition - wRoom);
         float ndv = clamp(abs(dot(nW, toCamW)), 0.0, 1.0);
-        float glassEdge = pow(1.0 - ndv, 2.0);
+        float glassEdge = pow(1.0 - ndv, 2.1);
 
         // Liquid fill below liquidFill with crisp glowing-albedo meniscus rim & thick glass base punt
         float liqMask = 1.0 - smoothstep(liquidFill - 0.020, liquidFill + 0.018, yRel);
         float meniscus = exp(-pow((yRel - liquidFill) / 0.014, 2.0));
-        float basePunt = smoothstep(0.085, 0.025, yRel) * (1.0 - smoothstep(0.022, 0.0, yRel));
+        float basePunt = smoothstep(0.095, 0.026, yRel) * (1.0 - smoothstep(0.022, 0.0, yRel));
         float baseShadow = smoothstep(0.032, 0.0, yRel);
 
-        // Translucent glass optical read: center lets background/liquid glow through, flanks catch brighter glass rim
-        vec3 emptyGlass = mix(glassCol * 0.78, glassCol * 1.55 + vec3(0.14, 0.13, 0.11) * isClear, glassEdge * 0.82);
-        // Filled liquor glows warmest in the center (transmitted light) and deepens to dark amber at curved edges
+        // Translucent clear glass optical read: warm wall-toned transparent center, dark refractive inner wall band,
+        // and bright cool-tinted Fresnel rim (so clear bottles read unmistakably as clear glass, not opaque beige).
+        float refractBand = exp(-pow((ndv - 0.34) / 0.14, 2.0));
+        vec3 clearCenter = glassCol * mix(1.05, 0.62, refractBand);
+        vec3 clearRim = glassCol * 1.45 + vec3(0.26, 0.27, 0.24);
+        vec3 clearBody = mix(clearCenter, clearRim, glassEdge * 0.88);
+        vec3 tintedEmpty = mix(glassCol * 0.78, glassCol * 1.55, glassEdge * 0.82);
+        vec3 emptyGlass = mix(tintedEmpty, clearBody, isClear);
+        // Filled liquor glows warmest in the center (transmitted light) and deepens at curved edges
         vec3 filledLiquid = liquidCol * mix(0.62, 1.24, ndv) * mix(0.82, 1.08, smoothstep(0.0, liquidFill, yRel));
-        vec3 col = mix(emptyGlass, filledLiquid, liqMask * 0.94);
+        vec3 col = mix(emptyGlass, filledLiquid, liqMask * mix(0.94, 0.52, isClear));
         // Crisp liquid surface meniscus line
-        col = mix(col, meniscusCol, meniscus * 0.65);
+        col = mix(col, meniscusCol, meniscus * 0.68);
         // Thick glass base refraction ring at foot of bottle
-        col = mix(col, mix(glassCol, meniscusCol, 0.45) * 1.25, basePunt * 0.42);
+        col = mix(col, mix(glassCol, meniscusCol, 0.55) * 1.32, basePunt * mix(0.42, 0.62, isClear));
         col *= (1.0 - 0.28 * baseShadow);
 
         bottleGlassMask = 1.0;
         bottleLiquidMask = liqMask;
         bottleClearGlass = isClear;
-        bottleGlassTint = mix(vec3(1.0), mix(glassCol, liquidCol, liqMask) * 1.65 + vec3(0.22), 0.50);
+        bottleGlassTint = mix(mix(vec3(1.0), mix(glassCol, liquidCol, liqMask) * 1.65 + vec3(0.22), 0.50), vec3(0.96, 0.98, 0.95), isClear * 0.75);
 
-        // Room-facing parchment label panel
+        // Room-facing fine parchment label panel
         if (wNormal.x > 0.18 && yRel >= labelY0 && yRel <= labelY1) {
           float lu = 0.5 - (z - midZ) / (labelHalfW * 2.0);
           float lv = 1.0 - (yRel - labelY0) / (labelY1 - labelY0);
@@ -2063,14 +2250,14 @@ uniform float uShelfTopY;`,
   }
 #include <roughnessmap_fragment>
   if (wRoom.y >= uShelfTopY) {
-    roughnessFactor = mix(0.78, 0.09, bottleGlassMask);
+    roughnessFactor = mix(0.78, mix(0.09, 0.05, bottleClearGlass), bottleGlassMask);
   }`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
   if (wRoom.y >= uShelfTopY) {
-    metalnessFactor = mix(0.0, 0.10, bottleGlassMask);
+    metalnessFactor = mix(0.0, mix(0.10, 0.16, bottleClearGlass), bottleGlassMask);
   }`,
       )
       .replace(
@@ -2085,15 +2272,18 @@ uniform float uShelfTopY;`,
     vec3 halfW = normalize(toLampW + toCamW);
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
-    float specTight = pow(ndh, 64.0);
-    float specBroad = pow(ndh, 14.0);
-    float fresnel = pow(1.0 - ndv, 2.6);
-    float clearBoost = mix(1.0, 1.38, bottleClearGlass);
-    reflectedLight.directSpecular += lampLevel * uLampColour * bottleGlassTint * clearBoost * (0.48 * specTight + 0.10 * specBroad + 0.13 * fresnel);
+    float specTight = pow(ndh, 72.0);
+    float specBroad = pow(ndh, 16.0);
+    float fresnel = pow(1.0 - ndv, 2.3);
+    // Secondary vertical specular streak on opposite glass flank for crisp clear-glass read
+    vec3 sideLight = normalize(vec3(0.45, 0.35, -0.82));
+    float specSide = pow(max(dot(nW, normalize(sideLight + toCamW)), 0.0), 48.0) * bottleClearGlass;
+    float clearBoost = mix(1.0, 1.55, bottleClearGlass);
+    reflectedLight.directSpecular += lampLevel * uLampColour * bottleGlassTint * clearBoost * (0.52 * specTight + 0.11 * specBroad + 0.16 * fresnel + 0.36 * specSide);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.shelf.bottles.v2";
+  material.customProgramCacheKey = () => "world.room.shelf.bottles.v3";
   return material;
 };
 
@@ -2370,16 +2560,122 @@ uniform vec4 uCalBounds; // zMin, zMax, yMin, yMax`,
  * carrying handle, and brushed chrome telescoping aerial.
  * Specular highlight scales strictly with lampLevel (zero emissive at ?lamp=0).
  */
+/**
+ * M163 Point 7: Resize and reposition the radio to match V1 (~144 px across vs prior 185 px,
+ * centered on V1), drop the top handle arc triangles, and move the telescoping aerial from
+ * top-left to top-right leaning up-left across the radio as in V1, preserving baked lightmap UVs.
+ */
+export const reshapeRadioGeometry = (source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const flat = source.index ? source.toNonIndexed() : source.clone();
+  const pos = flat.getAttribute("position") as THREE.BufferAttribute;
+  const uv = flat.getAttribute("uv") as THREE.BufferAttribute | undefined;
+
+  const row = places.find((p) => p.id === "radio");
+  const newCx = row ? row.at[0] : -0.902;
+  const newCy = row ? row.at[1] : 0.958;
+  const newCz = row ? row.at[2] : -0.89;
+  const newW = row ? row.size[0] : 0.202;
+  const newH = row ? row.size[1] : 0.144;
+  const newD = row ? row.size[2] : 0.068;
+
+  // Original GLB radio center & size (prior to M163 Point 7)
+  const oldCx = -0.99;
+  const oldCy = 0.98;
+  const oldCz = -0.89;
+  const oldW = 0.26;
+  const oldH = 0.16;
+  const oldD = 0.08;
+  const sx = newW / oldW;
+  const sy = newH / oldH;
+  const sz = newD / oldD;
+
+  const yawRad = (10.55 * Math.PI) / 180;
+  const cY = Math.cos(yawRad);
+  const sY = Math.sin(yawRad);
+
+  // Additional counter-clockwise tilt in radio-local XY so the top-right aerial leans up-left like V1
+  const tiltRad = (24 * Math.PI) / 180;
+  const cT = Math.cos(tiltRad);
+  const sT = Math.sin(tiltRad);
+
+  const keptPos: number[] = [];
+  const keptUv: number[] = [];
+
+  for (let i = 0; i < pos.count; i += 3) {
+    // Transform triangle vertices into old radio-local frame
+    const lxs: [number, number, number] = [0, 0, 0];
+    const lys: [number, number, number] = [0, 0, 0];
+    const lzs: [number, number, number] = [0, 0, 0];
+    for (let k = 0; k < 3; k++) {
+      const dx = pos.getX(i + k) - oldCx;
+      const dy = pos.getY(i + k) - oldCy;
+      const dz = pos.getZ(i + k) - oldCz;
+      lxs[k] = dx * cY - dz * sY;
+      lys[k] = dy;
+      lzs[k] = dx * sY + dz * cY;
+    }
+    const clx = (lxs[0] + lxs[1] + lxs[2]) / 3;
+    const cly = (lys[0] + lys[1] + lys[2]) / 3;
+    const isAerial = cly > oldH * 0.5 + 0.034 || (cly > oldH * 0.5 + 0.002 && clx < -oldW * 0.5 * 0.72);
+    const isHandle = !isAerial && cly > oldH * 0.5 + 0.002;
+    if (isHandle) continue;
+
+    for (let k = 0; k < 3; k++) {
+      let nlx: number;
+      let nly: number;
+      let nlz: number;
+      if (isAerial) {
+        // Re-anchor aerial base from old top-left (-0.112, +0.08, 0) to new top-right (+newW*0.5 - 0.016, +newH*0.5, -0.012)
+        const ax = lxs[k] - -0.112;
+        const ay = lys[k] - oldH * 0.5;
+        const az = lzs[k];
+        const rx = ax * cT - ay * sT;
+        const ry = ax * sT + ay * cT;
+        nlx = newW * 0.5 - 0.016 + rx * 0.94;
+        nly = newH * 0.5 + ry * 0.94;
+        nlz = -0.012 + az;
+      } else {
+        nlx = lxs[k] * sx;
+        nly = lys[k] * sy;
+        nlz = lzs[k] * sz;
+      }
+      // Rotate back by +yaw around Y and place at new radio center
+      const wx = newCx + nlx * cY + nlz * sY;
+      const wy = newCy + nly;
+      const wz = newCz - nlx * sY + nlz * cY;
+      keptPos.push(wx, wy, wz);
+      if (uv) keptUv.push(uv.getX(i + k), uv.getY(i + k));
+    }
+  }
+
+  flat.dispose();
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(keptPos, 3));
+  if (uv && keptUv.length === (keptPos.length / 3) * 2) {
+    out.setAttribute("uv", new THREE.Float32BufferAttribute(keptUv, 2));
+  }
+  if (source.index) {
+    const vCount = keptPos.length / 3;
+    const indices = vCount > 65535 ? new Uint32Array(vCount) : new Uint16Array(vCount);
+    for (let j = 0; j < vCount; j++) indices[j] = j;
+    out.setIndex(new THREE.BufferAttribute(indices, 1));
+  }
+  out.computeVertexNormals();
+  out.computeBoundingBox();
+  out.computeBoundingSphere();
+  return out;
+};
+
 export const radioMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
   const row = places.find((p) => p.id === "radio");
-  const cx = row ? row.at[0] : -0.95;
-  const cy = row ? row.at[1] : 0.98;
-  const cz = row ? row.at[2] : -0.9;
-  const rw = row ? row.size[0] : 0.26;
-  const rh = row ? row.size[1] : 0.16;
-  const rd = row ? row.size[2] : 0.08;
+  const cx = row ? row.at[0] : -0.902;
+  const cy = row ? row.at[1] : 0.958;
+  const cz = row ? row.at[2] : -0.89;
+  const rw = row ? row.size[0] : 0.202;
+  const rh = row ? row.size[1] : 0.144;
+  const rd = row ? row.size[2] : 0.068;
   // Measured front normal yaw in room.film.glb is +10.55 deg around Y.
   const yawRad = (10.55 * Math.PI) / 180;
   const extra = {
@@ -2416,49 +2712,43 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
     float hh = uRadioSize.y * 0.5;
     float hd = uRadioSize.z * 0.5;
 
-    bool isAerial = ly > hh + 0.034 || (ly > hh + 0.002 && lx < -hw * 0.72);
-    bool isHandle = !isAerial && ly > hh + 0.002;
-    bool isFront = !isAerial && !isHandle && lz > hd - 0.005;
+    bool isAerial = ly > hh + 0.002;
+    bool isFront = !isAerial && lz > hd - 0.005;
 
     if (isAerial) {
-      // Brushed chrome telescoping aerial
+      // Brushed chrome telescoping aerial (from top-right, leaning up-left, V1)
       diffuseColor.rgb = vec3(0.68, 0.67, 0.65);
       radioMetalMask = 0.85;
       radioRough = 0.22;
-    } else if (isHandle) {
-      // Dark warm charcoal-walnut carrying handle
-      diffuseColor.rgb = vec3(0.14, 0.11, 0.095);
-      radioMetalMask = 0.12;
-      radioRough = 0.52;
     } else if (isFront) {
-      // Subtle horizontal brushed silver-champagne front faceplate (V1 ref layout)
+      // Normalized faceplate coordinates (-1..1 across front face) so proportions stay crisp at V1 size
+      float nx = lx / hw;
+      float ny = ly / hh;
       float brush = 0.93 + 0.07 * sin(ly * 360.0 + lx * 24.0);
       // 1. Wide horizontal dark tuning dial band across the upper face
-      bool inDialBox = lx >= -0.114 && lx <= 0.114 && ly >= 0.022 && ly <= 0.064;
+      bool inDialBox = nx >= -0.88 && nx <= 0.88 && ny >= 0.28 && ny <= 0.80;
       // 2. Horizontal brushed chrome grille slats on the lower-left
-      bool inGrilleBox = lx >= -0.114 && lx <= 0.018 && ly >= -0.062 && ly <= 0.008;
+      bool inGrilleBox = nx >= -0.88 && nx <= 0.14 && ny >= -0.78 && ny <= 0.10;
       // 3. Prominent round speaker / tuning dial ring on the lower-right
-      vec2 ringOffset = vec2(lx - 0.072, ly + 0.027);
+      vec2 ringOffset = vec2(lx - hw * 0.55, ly + hh * 0.34);
       float ringR = length(ringOffset);
+      float ringOuter = min(hw, hh) * 0.46;
 
       if (inDialBox) {
-        float du = (lx + 0.114) / 0.228;
-        float dv = (ly - 0.022) / 0.042;
+        float du = (nx + 0.88) / 1.76;
+        float dv = (ny - 0.28) / 0.52;
         bool bezel = du < 0.028 || du > 0.972 || dv < 0.11 || dv > 0.89;
         if (bezel) {
           diffuseColor.rgb = vec3(0.60, 0.58, 0.54) * brush;
           radioMetalMask = 0.76;
           radioRough = 0.24;
         } else {
-          // Deep charcoal dial glass with fine pale-silver frequency ticks & warm red tuner needle
           vec3 dialCol = vec3(0.026, 0.025, 0.027);
           float majorTicks = smoothstep(0.76, 0.95, sin(du * 85.0)) * smoothstep(0.24, 0.34, dv) * (1.0 - smoothstep(0.68, 0.78, dv));
           float minorTicks = smoothstep(0.72, 0.92, sin(du * 170.0)) * smoothstep(0.36, 0.44, dv) * (1.0 - smoothstep(0.58, 0.66, dv));
           dialCol = mix(dialCol, vec3(0.48, 0.44, 0.36), clamp(majorTicks * 0.78 + minorTicks * 0.42, 0.0, 1.0));
-          // Horizontal tuning hairline band
           float bandLine = exp(-pow((dv - 0.50) / 0.045, 2.0));
           dialCol = mix(dialCol, vec3(0.38, 0.35, 0.30), bandLine * 0.48);
-          // Warm-red vertical tuner indicator needle (pure albedo, zero emissive glow)
           float needle = exp(-pow((du - 0.62) / 0.011, 2.0)) * smoothstep(0.14, 0.22, dv) * (1.0 - smoothstep(0.80, 0.88, dv));
           dialCol = mix(dialCol, vec3(0.62, 0.14, 0.08), needle * 0.92);
           diffuseColor.rgb = dialCol;
@@ -2466,42 +2756,35 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
           radioRough = 0.18;
         }
       } else if (inGrilleBox) {
-        // Horizontal brushed chrome grille slats (11 crisp horizontal bars over dark acoustic slots)
-        float gv = (ly + 0.062) / 0.070;
+        float gv = (ny + 0.78) / 0.88;
         float slatPhase = fract(gv * 11.0);
         float slatBar = smoothstep(0.18, 0.30, slatPhase) * (1.0 - smoothstep(0.74, 0.86, slatPhase));
-        // Subtle bevel shading across each chrome slat + shadowed left/right recessed margin
-        float gu = (lx + 0.114) / 0.132;
+        float gu = (nx + 0.88) / 1.02;
         float marginShadow = smoothstep(0.0, 0.04, gu) * smoothstep(1.0, 0.96, gu);
         vec3 slotCol = vec3(0.046, 0.042, 0.039);
         vec3 chromeSlat = vec3(0.58, 0.55, 0.51) * brush * mix(0.84, 1.08, slatPhase);
         diffuseColor.rgb = mix(slotCol, chromeSlat * mix(0.75, 1.0, marginShadow), slatBar);
         radioMetalMask = mix(0.05, 0.74, slatBar);
         radioRough = mix(0.88, 0.26, slatBar);
-      } else if (ringR < 0.0375) {
-        // Prominent lower-right round speaker / knob ring (brushed chrome bezel + deep dark concave center)
-        if (ringR > 0.0315) {
-          // Outer brushed metallic chrome ring with subtle top-lit bevel
+      } else if (ringR < ringOuter) {
+        if (ringR > ringOuter * 0.84) {
           float bevel = 0.86 + 0.18 * (ringOffset.y / (ringR + 1e-4));
           diffuseColor.rgb = vec3(0.60, 0.58, 0.54) * bevel;
           radioMetalMask = 0.78;
           radioRough = 0.22;
-        } else if (ringR > 0.0260) {
-          // Dark recessed shadow groove inside the chrome bezel
+        } else if (ringR > ringOuter * 0.69) {
           diffuseColor.rgb = vec3(0.038, 0.035, 0.034);
           radioMetalMask = 0.10;
           radioRough = 0.78;
         } else {
-          // Dark brushed gunmetal/bronze concave inner speaker/dial disc with subtle concentric rings
-          float radial = ringR / 0.0260;
-          float dish = 0.80 + 0.24 * (1.0 - radial) - 0.14 * (ringOffset.y / 0.0260);
+          float radial = ringR / (ringOuter * 0.69);
+          float dish = 0.80 + 0.24 * (1.0 - radial) - 0.14 * (ringOffset.y / (ringOuter * 0.69));
           float microRings = 0.94 + 0.06 * sin(radial * 42.0);
           diffuseColor.rgb = vec3(0.14, 0.125, 0.115) * dish * microRings;
           radioMetalMask = 0.42;
           radioRough = 0.34;
         }
       } else {
-        // Warm brushed silver-champagne faceplate with subtle dark recessed perimeter trim
         float edgeTrim = smoothstep(0.006, 0.0, min(hw - abs(lx), hh - abs(ly)));
         vec3 faceCol = vec3(0.46, 0.42, 0.38) * brush;
         diffuseColor.rgb = mix(faceCol, vec3(0.18, 0.15, 0.13), edgeTrim * 0.65);
@@ -2509,7 +2792,6 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
         radioRough = 0.35;
       }
     } else {
-      // Warm wooden/grey vintage cabinet sides, top & back
       float woodGrain = 0.91 + 0.09 * sin(lz * 180.0 + ly * 45.0);
       diffuseColor.rgb = vec3(0.24, 0.19, 0.15) * woodGrain;
       radioMetalMask = 0.08;
@@ -2540,7 +2822,7 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.radio.baked.v2";
+  material.customProgramCacheKey = () => "world.room.radio.baked.v3";
   return material;
 };
 
