@@ -20,10 +20,12 @@ import { lampPlaces } from "./room";
 import {
   FAN_RENDER_SHIFT,
   FAN_ROTOR_SCALE,
+  buildFanTasselGeometry,
   buildPullCordGeometry,
   doorFrameMaterial,
   fanRodMaterial,
   fanRotorMaterial,
+  fanTasselMaterial,
   kegsMaterial,
   phoneMaterial,
   pullCordMaterial,
@@ -409,6 +411,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
 
   // The fan's blades turn about the hub, shifted to match V1's placement (room-005).
   const fanRotorMat = fanRotorMaterial(stage.tier);
+  const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
   const rotor = take("room.fan.rotor", fanRotorMat);
   rotor.position.set(
     rotor.position.x + FAN_RENDER_SHIFT[0],
@@ -417,6 +420,12 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   );
   rotor.scale.setScalar(FAN_ROTOR_SCALE);
   parts["room.fan"].add(rotor);
+  // Short stationary pull-tassel hanging directly beneath the shifted hub (V1 room-005).
+  const fanTasselMat = fanTasselMaterial(stage.tier);
+  const fanTassel = new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat);
+  fanTassel.name = "room.fan.tassel";
+  fanTassel.position.set(rotor.position.x, rotor.position.y - 0.066, rotor.position.z);
+  parts["room.fan"].add(fanTassel);
 
   // The lamp: what swings was made about the pivot, hanging down; the pull chain about its handle's middle.
   const swinging = group("room.lamp.swinging", parts["room.lamp"]);
@@ -538,8 +547,10 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
     flagMaterial(fanRotorMat, flagged);
+    flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
+    fanRotorUniforms.uFanLampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
