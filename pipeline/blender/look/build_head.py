@@ -1036,6 +1036,10 @@ def make(levels):
                 H["verts"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
                 if "rest0" in H:
                     H["rest0"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
+            # Pass 18 Step 2: ONE smooth row-wise C2 warp of the whole head + all 68 shape deltas
+            RETARGET.apply_rowwise_mass_warp(
+                H, ear_v0=ear_v0, ear_count=(len(ev) if use_glb_ears else 0),
+            )
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,

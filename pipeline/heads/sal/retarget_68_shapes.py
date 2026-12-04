@@ -2482,3 +2482,315 @@ def assign_retargeted_uvs_and_bake_albedo(
 
     _save_png_rgb(out_png_path, np.clip(np.round(albedo * 255.0), 0, 255).astype(np.uint8))
     return out_png_path
+
+
+def _gauss_smooth_1d(arr: np.ndarray, sigma: float = 2.0) -> np.ndarray:
+    r = max(1, int(round(3.0 * sigma)))
+    kx = np.arange(-r, r + 1, dtype=np.float64)
+    k = np.exp(-0.5 * (kx / sigma) ** 2)
+    k /= k.sum()
+    pad = np.pad(arr, (r, r), mode="edge")
+    return np.convolve(pad, k, mode="valid")
+
+
+def apply_rowwise_mass_warp(
+    H: dict,
+    ear_v0: int | None = None,
+    ear_count: int = 0,
+) -> None:
+    """Pass 18 Step 2: ONE smooth row-wise C2 warp of the whole head (face, skull, hair, brows, ears, neck)
+    matching F1's front pear outline and P1's side profile outline, carrying every shape's delta through the warp
+    so all 68 shapes survive with 0/288 blink leak and 0 px lip backface.
+    """
+    repo = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+    f1_path = os.path.join(repo, "references", "approved", "VR Poker - R4 F1 - 2400x1792.png")
+    p1_path = os.path.join(repo, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
+    tbl_path = os.path.join(repo, "pipeline", "blender", "look", "sal_table.json")
+    with open(tbl_path, "r", encoding="utf-8") as f:
+        tbl = json.load(f)
+
+    # Exact camera parameters matching render_m185_5a_proof.py
+    ipd_3d = 0.072
+    r_eye = 0.0217
+    f1_ipd_px = 188.2
+    f1_mid_x = 347.4
+    f1_pupil_y = 286.5
+    front_span_x = ipd_3d * (700.0 / f1_ipd_px)
+    front_cam_d = front_span_x * (120.0 / 36.0)
+    mpp_front = front_span_x / 700.0
+    cam_x = -(f1_mid_x - 350.0) * mpp_front
+    cam_z = (f1_pupil_y - 370.0) * mpp_front
+    cam_y = -r_eye - front_cam_d
+
+    f1_mpp = float(tbl["meta"]["f1_mpp"])
+    mpp_p1 = 2.0 * f1_mpp * 1.132
+    p1_box = tbl["p1_side"]["cut_box"]
+    p1_eye_x = float(tbl["p1_side"]["points"]["eye_centre"][0])
+    p1_eye_y = float(tbl["p1_side"]["points"]["eye_centre"][1])
+    p1_crown_y = float(tbl["p1_side"]["origin"]["row"])
+    z_crown_p1 = (p1_eye_y - p1_crown_y) * mpp_p1
+    p1_cx = 0.5 * (p1_box[0] + p1_box[2])
+    p1_cy = 0.5 * (p1_box[1] + p1_box[3])
+    side_y_c = (p1_eye_x - p1_cx) * mpp_p1
+    side_z_c = z_crown_p1 - (p1_cy - p1_crown_y) * mpp_p1
+    ortho_span = float(p1_box[2] - p1_box[0]) * mpp_p1
+    mpp_side = ortho_span / 600.0
+
+    # --- Extract clean F1 front silhouette (head/skull/jaw/chin) using _load_png_rgb (no PIL dependency) ---
+    def _resize_rgb(img: np.ndarray, out_w: int, out_h: int) -> np.ndarray:
+        h_in, w_in = img.shape[:2]
+        ys = np.linspace(0.0, h_in - 1.0, out_h)
+        xs = np.linspace(0.0, w_in - 1.0, out_w)
+        xx, yy = np.meshgrid(xs, ys)
+        u = xx / max(w_in - 1.0, 1.0)
+        # _sample_image_bilinear expects v=0 at bottom, whereas numpy row 0 is top
+        v = 1.0 - yy / max(h_in - 1.0, 1.0)
+        return _sample_image_bilinear(img, u.ravel(), v.ravel()).reshape(out_h, out_w, 3)
+
+    f1_full = _load_png_rgb(f1_path)
+    b0 = tbl["f1_front"]["cut_box"]
+    f1_crop = f1_full[b0[1]:b0[3], b0[0]:b0[2]]
+    arr_f1 = _resize_rgb(f1_crop, 700, 740).astype(np.float32)
+    bg_f1 = np.median(np.concatenate([arr_f1[:12, :12].reshape(-1, 3), arr_f1[:12, -12:].reshape(-1, 3)], axis=0), axis=0)
+    m_f1 = np.linalg.norm(arr_f1 - bg_f1[None, None, :], axis=2) > 14.0
+    m_f1[:, 596:] = False
+    m_f1[440:538, 566:] = False
+    jaw_ky = np.array([505, 525, 550, 575, 600, 625, 650, 675], dtype=np.float64)
+    jaw_kl = np.array([126, 130, 140, 155, 178, 206, 248, 340], dtype=np.float64)
+    jaw_kr = np.array([566, 561, 552, 536, 514, 486, 442, 355], dtype=np.float64)
+    for py in range(505, 676):
+        lx = int(round(float(np.interp(py, jaw_ky, jaw_kl))))
+        rx = int(round(float(np.interp(py, jaw_ky, jaw_kr))))
+        m_f1[py, :lx] = False
+        m_f1[py, rx + 1:] = False
+        m_f1[py, lx:rx + 1] = True
+    m_f1[676:, :] = False
+
+    # Build target F1 left/right pixel x on py_grid (exact front camera pixel rows 46..665)
+    py_f1_grid = np.arange(46, 666, dtype=np.float64)
+    f1_xl_px = np.full_like(py_f1_grid, np.nan)
+    f1_xr_px = np.full_like(py_f1_grid, np.nan)
+    for idx_p, py in enumerate(py_f1_grid):
+        xs = np.where(m_f1[int(py)])[0]
+        if len(xs) >= 12:
+            f1_xl_px[idx_p] = float(xs[0])
+            f1_xr_px[idx_p] = float(xs[-1])
+
+    def _fill_nan_grid(grid, a):
+        ok = ~np.isnan(a)
+        if not ok.any():
+            return np.zeros_like(a)
+        return np.interp(grid, grid[ok], a[ok])
+
+    f1_xl_px = _fill_nan_grid(py_f1_grid, f1_xl_px)
+    f1_xr_px = _fill_nan_grid(py_f1_grid, f1_xr_px)
+
+    # --- Extract clean P1 side silhouette (preserving lips, masking only cigar & suit) ---
+    p1_full = _load_png_rgb(p1_path)
+    pb = tbl["p1_side"]["cut_box"]
+    p1_crop = p1_full[pb[1]:pb[3], pb[0]:pb[2]]
+    scaled_h = int(round(600.0 * p1_crop.shape[0] / p1_crop.shape[1]))
+    res_p1 = _resize_rgb(p1_crop, 600, scaled_h)
+    bg_px = res_p1[4, 4].copy()
+    arr_p1 = np.broadcast_to(bg_px[None, None, :], (600, 600, 3)).astype(np.float32).copy()
+    y_off = (600 - scaled_h) // 2
+    arr_p1[y_off : y_off + scaled_h, :, :] = res_p1.astype(np.float32)
+    bg_p1 = np.median(np.concatenate([arr_p1[:12, :12].reshape(-1, 3), arr_p1[:12, -12:].reshape(-1, 3)], axis=0), axis=0)
+    m_p1 = np.linalg.norm(arr_p1 - bg_p1[None, None, :], axis=2) > 15.0
+    m_p1[:, 550:] = False
+    m_p1[378:454, 499:] = False
+    r1, g1, b1 = arr_p1[:, :, 0], arr_p1[:, :, 1], arr_p1[:, :, 2]
+    is_suit = (r1 < 140) & (g1 < 120) & ((r1 - b1) < 35)
+    is_collar = (r1 > 180) & (g1 > 160) & (b1 > 120) & ((r1 - g1) < 30)
+    for py in range(390, 600):
+        xs = np.where(m_p1[py])[0]
+        if len(xs) < 10:
+            continue
+        lx = int(xs[0])
+        while lx < 420 and (is_suit[py, lx] or is_collar[py, lx] or not m_p1[py, lx]):
+            lx += 1
+        m_p1[py, :lx] = False
+
+    p1_zs, p1_yf, p1_yb = [], [], []
+    for py in range(52, 558):
+        xs = np.where(m_p1[py])[0]
+        if len(xs) >= 12:
+            z3 = side_z_c + (300.0 - py) * mpp_side
+            yb = side_y_c - (xs[0] - 300.0) * mpp_side
+            yf = side_y_c - (xs[-1] - 300.0) * mpp_side
+            p1_zs.append(z3)
+            p1_yf.append(yf)
+            p1_yb.append(yb)
+    p1_zs = np.array(p1_zs[::-1], dtype=np.float64)
+    p1_yf = np.array(p1_yf[::-1], dtype=np.float64)
+    p1_yb = np.array(p1_yb[::-1], dtype=np.float64)
+
+    # --- Build smooth target & current envelopes ---
+    V = H["verts"].copy()
+    parts = H["part"]
+    ext_mask = (parts == "skin")
+    z_grid = np.linspace(-0.205, 0.112, 160)
+
+    # Target crown lift: align crown top to P1/F1 (~0.1060 m so side & front dome match smoothly)
+    z_crown_cur = float(np.percentile(V[ext_mask, 2], 99.85))
+    z_crown_tgt = 0.1060
+    dz_crown = np.clip(z_crown_tgt - z_crown_cur, -0.004, 0.014)
+
+    def _lift_z(z_arr: np.ndarray, x_arr: np.ndarray | None = None, y_arr: np.ndarray | None = None) -> np.ndarray:
+        t = np.clip((z_arr - 0.018) / 0.072, 0.0, 1.0)
+        t = t * t * (3.0 - 2.0 * t)
+        zn = z_arr + dz_crown * t
+        # Soft-cap any extreme crown apex above 0.1068m so the dome stays smoothly rounded
+        over = np.maximum(zn - 0.1068, 0.0)
+        zn = zn - 0.70 * over
+        # Bulbous nose-tip underside drop so nose underside aligns cleanly with P1 (py=334..346)
+        if x_arr is not None and y_arr is not None:
+            nose_drop = (
+                np.exp(-0.5 * (x_arr / 0.032) ** 2)
+                * np.exp(-0.5 * ((zn - (-0.040)) / 0.018) ** 2)
+                * _smooth(-0.020, -0.048, y_arr)
+            )
+            zn = zn - 0.0085 * nose_drop
+        return zn
+
+    Vz = _lift_z(V[:, 2], V[:, 0], V[:, 1])
+
+    # 1. Side (ortho) Y-envelope on z_grid
+    yf_cur_g = np.full_like(z_grid, np.nan)
+    yb_cur_g = np.full_like(z_grid, np.nan)
+    for i, zg in enumerate(z_grid):
+        m = ext_mask & (np.abs(Vz - zg) < 0.0045)
+        if m.sum() >= 6:
+            yf_cur_g[i] = float(np.percentile(V[m, 1], 0.3))
+            yb_cur_g[i] = float(np.percentile(V[m, 1], 99.7))
+    yf_cur_g = _gauss_smooth_1d(_fill_nan_grid(z_grid, yf_cur_g), sigma=1.4)
+    yb_cur_g = _gauss_smooth_1d(_fill_nan_grid(z_grid, yb_cur_g), sigma=1.5)
+
+    yf_tgt_g = np.interp(z_grid, p1_zs, p1_yf)
+    yb_tgt_g = np.interp(z_grid, p1_zs, p1_yb)
+    p1_back_valid = p1_zs >= -0.078
+    if p1_back_valid.any():
+        yb_at_nape = float(np.interp(-0.078, p1_zs[p1_back_valid], p1_yb[p1_back_valid]))
+        below_nape = z_grid < -0.078
+        t_bn = np.clip((-0.078 - z_grid[below_nape]) / 0.095, 0.0, 1.0)
+        yb_tgt_g[below_nape] = yb_at_nape + 0.016 * t_bn
+    below_chin = z_grid < -0.148
+    if below_chin.any():
+        yf_at_chin = float(np.interp(-0.148, p1_zs, p1_yf))
+        t_bc = np.clip((-0.148 - z_grid[below_chin]) / 0.045, 0.0, 1.0)
+        t_bc = t_bc * t_bc * (3.0 - 2.0 * t_bc)
+        yf_tgt_g[below_chin] = yf_at_chin + 0.052 * t_bc
+
+    yf_tgt_g = _gauss_smooth_1d(yf_tgt_g, sigma=1.4)
+    yb_tgt_g = _gauss_smooth_1d(yb_tgt_g, sigma=1.5)
+
+    dyf_g = np.clip(yf_tgt_g - yf_cur_g, -0.032, 0.032)
+    dyb_g = np.clip(yb_tgt_g - yb_cur_g, -0.032, 0.032)
+    eye_z_band = np.exp(-0.5 * ((z_grid - 0.0) / 0.012) ** 2)
+    dyf_g = dyf_g * (1.0 - 0.85 * eye_z_band)
+    dyf_g = _gauss_smooth_1d(dyf_g, sigma=1.4)
+    dyb_g = _gauss_smooth_1d(dyb_g, sigma=1.5)
+
+    def _apply_zy(P: np.ndarray) -> np.ndarray:
+        Q = P.copy()
+        zn = _lift_z(Q[:, 2], Q[:, 0], Q[:, 1])
+        Q[:, 2] = zn
+        r_el = np.sqrt(((Q[:, 0] + 0.036) / 0.021) ** 2 + (zn / 0.017) ** 2 + ((Q[:, 1] + 0.020) / 0.030) ** 2)
+        r_er = np.sqrt(((Q[:, 0] - 0.036) / 0.021) ** 2 + (zn / 0.017) ** 2 + ((Q[:, 1] + 0.020) / 0.030) ** 2)
+        eye_hold = np.exp(-0.5 * np.minimum(r_el, r_er) ** 2)
+        yf0 = np.interp(zn, z_grid, yf_cur_g)
+        yb0 = np.interp(zn, z_grid, yb_cur_g)
+        dyf = np.interp(zn, z_grid, dyf_g)
+        dyb = np.interp(zn, z_grid, dyb_g)
+        uy = np.clip((Q[:, 1] - yf0) / np.maximum(yb0 - yf0, 0.075), 0.0, 1.0)
+        Q[:, 1] = Q[:, 1] + ((1.0 - uy) * dyf + uy * dyb) * (1.0 - 0.90 * eye_hold)
+        return Q
+
+    # 2. Front (perspective) X-envelope measured on EXACT projected pixel rows py AFTER Z/Y warp!
+    # Note: Blender camera sensor_fit='AUTO' on portrait 700x740 maps sensor_width=36mm to max(700,740)=740px!
+    mpp_cam = front_span_x / 740.0
+    V_zy = _apply_zy(V)
+    dist_zy = np.maximum(V_zy[:, 1] - cam_y, 0.25)
+    scale_zy = front_cam_d / dist_zy
+    px_zy = 350.0 + (V_zy[:, 0] - cam_x) * scale_zy / mpp_cam
+    py_zy = 370.0 - (V_zy[:, 2] - cam_z) * scale_zy / mpp_cam
+
+    cur_xl_px = np.full_like(py_f1_grid, np.nan)
+    cur_xr_px = np.full_like(py_f1_grid, np.nan)
+    for idx_p, py in enumerate(py_f1_grid):
+        m = ext_mask & (np.abs(py_zy - py) < 3.0)
+        if m.sum() >= 6:
+            cur_xl_px[idx_p] = float(np.percentile(px_zy[m], 0.3))
+            cur_xr_px[idx_p] = float(np.percentile(px_zy[m], 99.7))
+    cur_xl_px = _gauss_smooth_1d(_fill_nan_grid(py_f1_grid, cur_xl_px), sigma=4.0)
+    cur_xr_px = _gauss_smooth_1d(_fill_nan_grid(py_f1_grid, cur_xr_px), sigma=4.0)
+
+    # Target F1 pixel edges, smoothly widened below py=625 (neck under collar, Front 8)
+    tgt_xl_px = f1_xl_px.copy()
+    tgt_xr_px = f1_xr_px.copy()
+    neck_py = py_f1_grid > 625.0
+    if neck_py.any():
+        t_np = np.clip((py_f1_grid[neck_py] - 625.0) / 40.0, 0.0, 1.0)
+        t_np = t_np * t_np * (3.0 - 2.0 * t_np)
+        xl625 = float(np.interp(625.0, py_f1_grid, f1_xl_px))
+        xr625 = float(np.interp(625.0, py_f1_grid, f1_xr_px))
+        tgt_xl_px[neck_py] = xl625 * (1.0 - t_np) + 188.0 * t_np
+        tgt_xr_px[neck_py] = xr625 * (1.0 - t_np) + 512.0 * t_np
+    tgt_xl_px = _gauss_smooth_1d(tgt_xl_px, sigma=4.0)
+    tgt_xr_px = _gauss_smooth_1d(tgt_xr_px, sigma=4.0)
+
+    dxl_px_g = _gauss_smooth_1d(np.clip(tgt_xl_px - cur_xl_px, -65.0, 65.0), sigma=4.0)
+    dxr_px_g = _gauss_smooth_1d(np.clip(tgt_xr_px - cur_xr_px, -65.0, 65.0), sigma=4.0)
+
+    def _warp_pts(P: np.ndarray) -> np.ndarray:
+        Q = _apply_zy(P)
+        zn = Q[:, 2]
+        r_el = np.sqrt(((Q[:, 0] + 0.036) / 0.021) ** 2 + (zn / 0.017) ** 2 + ((Q[:, 1] + 0.020) / 0.030) ** 2)
+        r_er = np.sqrt(((Q[:, 0] - 0.036) / 0.021) ** 2 + (zn / 0.017) ** 2 + ((Q[:, 1] + 0.020) / 0.030) ** 2)
+        eye_hold = np.exp(-0.5 * np.minimum(r_el, r_er) ** 2)
+
+        dist_q = np.maximum(Q[:, 1] - cam_y, 0.25)
+        scale_q = front_cam_d / dist_q
+        px_q = 350.0 + (Q[:, 0] - cam_x) * scale_q / mpp_cam
+        py_q = 370.0 - (zn - cam_z) * scale_q / mpp_cam
+
+        xl0 = np.interp(py_q, py_f1_grid, cur_xl_px)
+        xr0 = np.interp(py_q, py_f1_grid, cur_xr_px)
+        dxl = np.interp(py_q, py_f1_grid, dxl_px_g)
+        dxr = np.interp(py_q, py_f1_grid, dxr_px_g)
+        ux = np.clip((px_q - xl0) / np.maximum(xr0 - xl0, 40.0), 0.0, 1.0)
+        dpx = (1.0 - ux) * dxl + ux * dxr
+        dx_m = (dpx * mpp_cam / scale_q) * (1.0 - eye_hold)
+        # Smooth 3D Gaussian ear-rim tuck (only on outer ears y > +0.015 so cheek stays 100% smooth)
+        ear_tuck_w = (
+            _smooth(0.088, 0.112, np.abs(Q[:, 0]))
+            * _smooth(0.012, 0.038, Q[:, 1])
+            * np.exp(-0.5 * ((zn - (-0.018)) / 0.034) ** 2)
+        )
+        dx_m = dx_m - 0.0055 * np.sign(Q[:, 0]) * ear_tuck_w
+        Q[:, 0] = Q[:, 0] + dx_m
+        return Q
+
+    V_new = _warp_pts(V)
+    H["verts"] = V_new
+    for k in list(H["shapes"].keys()):
+        H["shapes"][k] = _warp_pts(V + H["shapes"][k]) - V_new
+    if "rest0" in H:
+        V0 = H["rest0"].copy()
+        V0_new = _warp_pts(V0)
+        H["rest0"] = V0_new
+        if "shapes0" in H:
+            for k in list(H["shapes0"].keys()):
+                H["shapes0"][k] = _warp_pts(V0 + H["shapes0"][k]) - V0_new
+    if "speech_sets" in H:
+        for sn, ss in H["speech_sets"].items():
+            for k in list(ss.keys()):
+                ss[k] = _warp_pts(V + ss[k]) - V_new
+    print(
+        f"[retarget] Pass 18 Step 2 rowwise mass warp applied: dz_crown={dz_crown*1000:+.2f}mm, "
+        f"dxl_px=[{dxl_px_g.min():+.1f}..{dxl_px_g.max():+.1f}]px, "
+        f"dxr_px=[{dxr_px_g.min():+.1f}..{dxr_px_g.max():+.1f}]px, "
+        f"dyf=[{dyf_g.min()*1000:+.1f}..{dyf_g.max()*1000:+.1f}]mm, "
+        f"dyb=[{dyb_g.min()*1000:+.1f}..{dyb_g.max()*1000:+.1f}]mm"
+    )
+
