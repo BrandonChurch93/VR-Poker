@@ -1,0 +1,23 @@
+{
+  "task": "M195 Point 4 — whole-run test runner mend",
+  "branch": "agent/test-runner-m195",
+  "base_commit": "e57c541b",
+  "code_mend_commit": "bbb8242d0d40a4e2e12c9a2a0420172c858bef04",
+  "command": "npm test",
+  "machine_cores": 4,
+  "start_at_utc": "2026-12-04T18:39:52Z",
+  "total_seconds": 1837.54,
+  "exit_code": 0,
+  "files_passed": 189,
+  "files_failed": 0,
+  "files_skipped": 3,
+  "files_total": 192,
+  "tests_passed": 1924,
+  "tests_failed": 0,
+  "tests_skipped": 38,
+  "tests_total": 1962,
+  "clean_bar_met": true,
+  "output_path": "pipeline/look/bench/m195_test_runner/npm_test_output.txt",
+  "log_13a6a6c6_existed": true,
+  "log_13a6a6c6_path": "pipeline/look/bench/page_perf_join50/vitest_full_13a6a6c6.log"
+}

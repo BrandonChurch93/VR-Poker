@@ -1,0 +1,224 @@
+{
+  "task": "Manager M191 (Call 284, page-perf Join 50)",
+  "branch": "agent/page-perf-join50",
+  "base_commit": "04dad479f64796babb06d06a511d88a4490c88fd",
+  "clean_code_commit": "13a6a6c6bf7e8d4ab37d574c1780ab7a1f2f1442",
+  "audit_source_commit": "b1a09bf8",
+  "step_5a_and_5e_perf_harness": {
+    "config": {
+      "resolution": "1280x720",
+      "tier": "rough",
+      "renderer": "headless Chromium SwiftShader",
+      "isolation": "alone on machine",
+      "measured_frames": 8
+    },
+    "before_04dad479": {
+      "loadMs": 4065.9,
+      "sitClickMs": 42778.1,
+      "avgFrameMs": 2488.6,
+      "avgFrameMsNoWalls": 733.9,
+      "wallsMaterialMs": 1754.7,
+      "fullFramesMs": [2485.5, 2500.2, 2474.6, 2473.0, 2460.0, 2482.0, 2471.1, 2562.2],
+      "noWallsFramesMs": [720.4, 751.7, 737.1, 747.0, 754.5, 720.9, 718.9, 720.8]
+    },
+    "after_13a6a6c6": {
+      "loadMs": 4074.0,
+      "sitClickMs": 29594.7,
+      "avgFrameMs": 1590.0,
+      "avgFrameMsNoWalls": 778.5,
+      "wallsMaterialMs": 811.5,
+      "fullFramesMs": [1592.3, 1575.9, 1594.4, 1602.4, 1595.7, 1595.3, 1574.8, 1588.9],
+      "noWallsFramesMs": [778.7, 769.6, 757.6, 759.9, 870.4, 821.4, 749.5, 720.7]
+    },
+    "delta": {
+      "avgFrameMs_delta": -898.6,
+      "avgFrameMs_pct": -36.11,
+      "wallsMaterialMs_delta": -943.2,
+      "wallsMaterialMs_pct": -53.75,
+      "sitClickMs_delta": -13183.4,
+      "sitClickMs_pct": -30.82
+    }
+  },
+  "step_5b_code_checks": {
+    "speed_only_no_visual_constant_changes": true,
+    "page_seatpress_expect_count": 20,
+    "page_contextlost_expect_count": 78,
+    "assertion_lines_changed": 0,
+    "references_approved_manifest_ok": 15
+  },
+  "step_5c_pixel_diff_proof": {
+    "bar": "max_abs_diff <= 1 for floor and all 5 views; rendered outside repo from clean commits 04dad479 vs 13a6a6c6 with zero +changes",
+    "pass": true,
+    "floor_04dad479_vs_04dad479": {
+      "v1_film_2720x1530": {
+        "width": 2720,
+        "height": 1530,
+        "samples": 16,
+        "total_pixels": 4161600,
+        "differing_pixels": 0,
+        "differing_pct": 0.0,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0
+      },
+      "v1_rough_1280x720": {
+        "width": 1280,
+        "height": 720,
+        "samples": 1,
+        "total_pixels": 921600,
+        "differing_pixels": 0,
+        "differing_pct": 0.0,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0
+      }
+    },
+    "pairs_04dad479_vs_13a6a6c6": {
+      "v1_film_2720x1530": {
+        "width": 2720,
+        "height": 1530,
+        "samples": 16,
+        "total_pixels": 4161600,
+        "differing_pixels": 1,
+        "differing_pct": 0.000024,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.00000008,
+        "draw_seconds_before": 193.1,
+        "draw_seconds_after": 122.5
+      },
+      "v2_film_2720x1530": {
+        "width": 2720,
+        "height": 1530,
+        "samples": 16,
+        "total_pixels": 4161600,
+        "differing_pixels": 55,
+        "differing_pct": 0.001322,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.00000457,
+        "draw_seconds_before": 161.5,
+        "draw_seconds_after": 100.1
+      },
+      "side_right_wall_film_2720x1530": {
+        "width": 2720,
+        "height": 1530,
+        "samples": 16,
+        "total_pixels": 4161600,
+        "differing_pixels": 25,
+        "differing_pct": 0.000601,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.000002,
+        "draw_seconds_before": 178.3,
+        "draw_seconds_after": 99.8
+      },
+      "side_left_wall_film_2720x1530": {
+        "width": 2720,
+        "height": 1530,
+        "samples": 16,
+        "total_pixels": 4161600,
+        "differing_pixels": 1,
+        "differing_pct": 0.000024,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.00000008,
+        "draw_seconds_before": 175.8,
+        "draw_seconds_after": 104.1
+      },
+      "v1_rough_1280x720": {
+        "width": 1280,
+        "height": 720,
+        "samples": 1,
+        "total_pixels": 921600,
+        "differing_pixels": 1,
+        "differing_pct": 0.000109,
+        "pixels_gt_1": 0,
+        "max_abs_diff": 1,
+        "mean_abs_diff": 0.00000036,
+        "draw_seconds_before": 6.9,
+        "draw_seconds_after": 6.3
+      }
+    }
+  },
+  "step_5d_build_and_shader_checks": {
+    "tsc_noEmit": "PASS (0 errors)",
+    "npm_run_build": "PASS (1.5s)",
+    "room_shaders_test": {
+      "status": "PASS (not skipped)",
+      "rough": {
+        "compiled": 70,
+        "linked": 35,
+        "shaderErrors": 0,
+        "consoleShaderErrors": 0,
+        "wallRgb": [116, 83, 59]
+      },
+      "film": {
+        "compiled": 72,
+        "linked": 36,
+        "shaderErrors": 0,
+        "consoleShaderErrors": 0,
+        "wallRgb": [116, 82, 59]
+      }
+    }
+  },
+  "step_5e_vitest_runs": {
+    "full_suite_13a6a6c6": {
+      "command": "npx vitest run",
+      "files_passed": 181,
+      "files_failed": 8,
+      "files_skipped": 3,
+      "files_total": 192,
+      "tests_passed": 1913,
+      "tests_failed": 11,
+      "tests_skipped": 38,
+      "tests_total": 1962,
+      "duration_seconds": 1503.83,
+      "page_seatpress_test": {
+        "status": "PASS",
+        "tests_passed": 2,
+        "duration_seconds": 167.56
+      },
+      "room_shaders_test": {
+        "status": "PASS",
+        "tests_passed": 1,
+        "duration_seconds": 44.32
+      },
+      "failure_notes": "All 11 failures were timeouts under parallel CPU contention (0 assertion failures): 7 non-page files (faces.test.ts + 6 room.*.test.ts) hit the 5000ms default timeout while competing with engine.headset.test.ts (811s) and browser tests; tests/page.contextlost.test.ts (3 tests) hit 240000ms under the same contention."
+    },
+    "non_page_timeout_files_rerun_13a6a6c6": {
+      "files": [
+        "tests/faces.test.ts",
+        "tests/room.ceiling.test.ts",
+        "tests/room.floor.test.ts",
+        "tests/room.framing.test.ts",
+        "tests/room.geometry.test.ts",
+        "tests/room.parts.test.ts",
+        "tests/room.shell.test.ts"
+      ],
+      "files_passed": 7,
+      "files_failed": 0,
+      "tests_passed": 47,
+      "tests_failed": 0,
+      "duration_seconds": 16.76
+    },
+    "page_contextlost_solo_13a6a6c6": {
+      "command": "npx vitest run tests/page.contextlost.test.ts",
+      "files_passed": 1,
+      "files_failed": 0,
+      "tests_passed": 3,
+      "tests_failed": 0,
+      "duration_seconds": 506.80,
+      "test_durations_ms": [133635, 133116, 200339]
+    },
+    "page_contextlost_solo_main_04dad479": {
+      "command": "npx vitest run tests/page.contextlost.test.ts",
+      "files_passed": 0,
+      "files_failed": 1,
+      "tests_passed": 0,
+      "tests_skipped": 3,
+      "duration_seconds": 43.55,
+      "failure_reason": "TimeoutError: page.click: Timeout 30000ms exceeded on #sit in beforeAll (lines 96:16)"
+    }
+  }
+}

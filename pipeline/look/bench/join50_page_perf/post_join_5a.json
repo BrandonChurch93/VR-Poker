@@ -1,0 +1,20 @@
+{
+  "commit": "263fa41f",
+  "resolution": "1280x720",
+  "tier": "rough",
+  "renderer": "headless Chromium SwiftShader (lead 2-core machine)",
+  "measured_frames": 8,
+  "loadMs": 3987.3,
+  "sitClickMs": 55420.3,
+  "avgFrameMs": 3180.2,
+  "fullFramesMs": [
+    3123,
+    3162.7,
+    3127.3,
+    3127.3,
+    3182.4,
+    3312.8,
+    3211.2,
+    3194.7
+  ]
+}
