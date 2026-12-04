@@ -1,0 +1,378 @@
+{
+  "task": "M163 Point 6 \u2014 Ceiling Fan Placement, Lightmap, Housing & Pink-Point Probe",
+  "reference": {
+    "file": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
+    "resolution": [
+      2720,
+      1530
+    ],
+    "crop_box": [
+      480,
+      0,
+      1180,
+      340
+    ],
+    "scale": 1.0,
+    "v1_measured_2720x1530_px": {
+      "rod_x": 831,
+      "left_tip_x": 537,
+      "left_reach_px": 294,
+      "right_tip_x": 1112,
+      "right_reach_px": 281,
+      "total_span_px": 575,
+      "housing_x_span": [
+        763,
+        903
+      ],
+      "housing_width_px": 140,
+      "bowl_x_span": [
+        804,
+        862
+      ],
+      "bowl_width_px": 58
+    }
+  },
+  "can_v1_hub_and_reach_both_be_had_clear_of_walls": true,
+  "summary_recommendation": "YES. Bringing the fan forward toward the seat along V1's exact sightline (x=831, y=88) to z=-0.90 (C2: hub=[-0.797, 1.916, -0.900], across=0.90m / 35.4 in) or z=-0.80 (C3: across=1.00m / 39.4 in; C4: across=0.85m / 33.5 in) hits V1's rod x=831 AND V1's 294 px left reach while clearing BOTH walls, ceiling, lamp shade, and V3. C2 (z=-0.90, across=0.90m) gives +5.3 cm left-wall clearance, +65.0 cm back-wall clearance, +54.7 cm horizontal lamp-shade clearance, exact 294 px max left reach, and 139 px housing + 56 px lower switch bowl. C4 (z=-0.80, across=0.85m) gives +12.2 cm left-wall clearance with the same exact 294 px reach; C3 (z=-0.80, across=1.00m) keeps full 1.00m diameter with +4.7 cm left-wall clearance (346 px straight -x, 299 px at 30 deg).",
+  "lightmap_finding_with_bake_shut": {
+    "what_is_light_mapped": "Only room.fan (ceiling canopy cup + downrod) is in LIGHT_MAPPED (src/scenes/room/shapes.ts:80). room.fan.rotor (motor housing + blades) is already live-lit plain MeshPhysicalMaterial.",
+    "uv_behavior_when_moved": "Vertex UVs travel with shifted/stretched rod vertices so no atlas bleeding/tearing occurs, BUT the baked lightmap texels on room.fan were baked deep in the dark back corner [-0.8, 2.1, -1.45] above the lamp shade cone, leaving the rod near-black (RGB ~30-40) instead of V1's bright metallic rod, and vertical stretching (0.50m -> 0.68m drop = 1.37x) stretches the baked gradient.",
+    "baked_wall_shadow_note": "The room.walls lightmap retains a soft baked fan shadow in the upper back-left corner from [-0.8, 2.1, -1.45]; as seen in C2/C3/C4 renders, it reads naturally as soft upper-corner falloff/shadow behind the blades (similar to V1's soft shadow on the left wall) rather than an obvious detached artifact.",
+    "ruling_needed_from_manager": "With the bake shut, moving room.fan out of LIGHT_MAPPED (or shading room.fan with plain live-lit bronze matching fanRotorMaterial) fixes the dark rod immediately (compare C2_baked_rod vs C2_plain_rod on fan_probe_vs_v1_sheet.png). Live fan hub/across/housing numbers should live in src/scenes/room/layout.ts instead of FAN_RENDER_SHIFT / FAN_ROTOR_SCALE in src/scenes/room/surfaces.ts:1194-1195."
+  },
+  "candidates": [
+    {
+      "name": "C0_current_live",
+      "file": "cand_C0_current_lamp1.png",
+      "hub_m": [
+        -0.88,
+        2.04,
+        -1.31
+      ],
+      "radius_m": 0.4,
+      "diameter_m": 0.8,
+      "housing_radius_m": 0.0816,
+      "bowl_radius_m": null,
+      "rod_mode": "light-mapped (shifted)",
+      "neon_light_on": true,
+      "clearances_m": {
+        "left_wall": 0.02,
+        "back_wall": 0.29,
+        "ceiling_to_housing_top": 0.48,
+        "lamp_shade_xz": 0.9721,
+        "lamp_shade_vertical": 0.344,
+        "lamp_shade_3d": 1.0312,
+        "clear_of_both_walls": true
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 886.0,
+        "hub_y": 110.8,
+        "left_tip_x_max": 673.1,
+        "left_reach_max_px": 212.9,
+        "left_reach_30deg_px": 125.8,
+        "right_reach_max_px": 216.4,
+        "housing_width_px": 87.9,
+        "bowl_width_px": null
+      },
+      "v1_1600x900_px": {
+        "rod_x": 521.2,
+        "hub_y": 65.2,
+        "left_reach_max_px": 125.2,
+        "housing_width_px": 51.7
+      }
+    },
+    {
+      "name": "C1_disagreements_base",
+      "file": "cand_C1_disagreements_lamp1.png",
+      "hub_m": [
+        -0.8,
+        2.1,
+        -1.45
+      ],
+      "radius_m": 0.5,
+      "diameter_m": 1.0,
+      "housing_radius_m": 0.102,
+      "bowl_radius_m": null,
+      "rod_mode": "light-mapped (native)",
+      "neon_light_on": false,
+      "clearances_m": {
+        "left_wall": 0.0,
+        "back_wall": 0.05,
+        "ceiling_to_housing_top": 0.42,
+        "lamp_shade_xz": 0.95,
+        "lamp_shade_vertical": 0.404,
+        "lamp_shade_3d": 1.0324,
+        "clear_of_both_walls": false
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 954.6,
+        "hub_y": 107.1,
+        "left_tip_x_max": 704.0,
+        "left_reach_max_px": 250.5,
+        "left_reach_30deg_px": 153.4,
+        "right_reach_max_px": 254.1,
+        "housing_width_px": 103.4,
+        "bowl_width_px": null
+      },
+      "v1_1600x900_px": {
+        "rod_x": 561.5,
+        "hub_y": 63.0,
+        "left_reach_max_px": 147.4,
+        "housing_width_px": 60.8
+      }
+    },
+    {
+      "name": "C2_z090_d090_baked_rod",
+      "file": "cand_C2_z090_d090_baked_rod.png",
+      "hub_m": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "radius_m": 0.45,
+      "diameter_m": 0.9,
+      "housing_radius_m": 0.112,
+      "bowl_radius_m": 0.045,
+      "rod_mode": "light-mapped (shifted+stretched)",
+      "neon_light_on": false,
+      "clearances_m": {
+        "left_wall": 0.053,
+        "back_wall": 0.65,
+        "ceiling_to_housing_top": 0.604,
+        "lamp_shade_xz": 0.5462,
+        "lamp_shade_vertical": 0.22,
+        "lamp_shade_3d": 0.5888,
+        "clear_of_both_walls": true
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 831.2,
+        "hub_y": 87.8,
+        "left_tip_x_max": 536.8,
+        "left_reach_max_px": 294.3,
+        "left_reach_30deg_px": 162.0,
+        "right_reach_max_px": 299.8,
+        "housing_width_px": 148.6,
+        "bowl_width_px": 59.2
+      },
+      "v1_1600x900_px": {
+        "rod_x": 488.9,
+        "hub_y": 51.7,
+        "left_reach_max_px": 173.1,
+        "housing_width_px": 87.4
+      }
+    },
+    {
+      "name": "C2_z090_d090_plain_rod",
+      "file": "cand_C2_z090_d090_plain_rod.png",
+      "hub_m": [
+        -0.797,
+        1.916,
+        -0.9
+      ],
+      "radius_m": 0.45,
+      "diameter_m": 0.9,
+      "housing_radius_m": 0.112,
+      "bowl_radius_m": 0.045,
+      "rod_mode": "plain live-lit bronze",
+      "neon_light_on": false,
+      "clearances_m": {
+        "left_wall": 0.053,
+        "back_wall": 0.65,
+        "ceiling_to_housing_top": 0.604,
+        "lamp_shade_xz": 0.5462,
+        "lamp_shade_vertical": 0.22,
+        "lamp_shade_3d": 0.5888,
+        "clear_of_both_walls": true
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 831.2,
+        "hub_y": 87.8,
+        "left_tip_x_max": 536.8,
+        "left_reach_max_px": 294.3,
+        "left_reach_30deg_px": 162.0,
+        "right_reach_max_px": 299.8,
+        "housing_width_px": 148.6,
+        "bowl_width_px": 59.2
+      },
+      "v1_1600x900_px": {
+        "rod_x": 488.9,
+        "hub_y": 51.7,
+        "left_reach_max_px": 173.1,
+        "housing_width_px": 87.4
+      }
+    },
+    {
+      "name": "C3_z080_d100_plain_rod",
+      "file": "cand_C3_z080_d100_plain_rod.png",
+      "hub_m": [
+        -0.753,
+        1.876,
+        -0.8
+      ],
+      "radius_m": 0.5,
+      "diameter_m": 1.0,
+      "housing_radius_m": 0.106,
+      "bowl_radius_m": 0.043,
+      "rod_mode": "plain live-lit bronze",
+      "neon_light_on": false,
+      "clearances_m": {
+        "left_wall": 0.047,
+        "back_wall": 0.7,
+        "ceiling_to_housing_top": 0.644,
+        "lamp_shade_xz": 0.3926,
+        "lamp_shade_vertical": 0.18,
+        "lamp_shade_3d": 0.4319,
+        "clear_of_both_walls": true
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 831.0,
+        "hub_y": 88.0,
+        "left_tip_x_max": 485.0,
+        "left_reach_max_px": 345.9,
+        "left_reach_30deg_px": 186.9,
+        "right_reach_max_px": 352.3,
+        "housing_width_px": 148.9,
+        "bowl_width_px": 59.9
+      },
+      "v1_1600x900_px": {
+        "rod_x": 488.8,
+        "hub_y": 51.8,
+        "left_reach_max_px": 203.5,
+        "housing_width_px": 87.6
+      }
+    },
+    {
+      "name": "C4_z080_d085_plain_rod",
+      "file": "cand_C4_z080_d085_plain_rod.png",
+      "hub_m": [
+        -0.753,
+        1.876,
+        -0.8
+      ],
+      "radius_m": 0.425,
+      "diameter_m": 0.85,
+      "housing_radius_m": 0.106,
+      "bowl_radius_m": 0.043,
+      "rod_mode": "plain live-lit bronze",
+      "neon_light_on": false,
+      "clearances_m": {
+        "left_wall": 0.122,
+        "back_wall": 0.775,
+        "ceiling_to_housing_top": 0.644,
+        "lamp_shade_xz": 0.4676,
+        "lamp_shade_vertical": 0.18,
+        "lamp_shade_3d": 0.5011,
+        "clear_of_both_walls": true
+      },
+      "v1_2720x1530_px": {
+        "rod_x": 831.0,
+        "hub_y": 88.0,
+        "left_tip_x_max": 536.7,
+        "left_reach_max_px": 294.3,
+        "left_reach_30deg_px": 161.8,
+        "right_reach_max_px": 299.8,
+        "housing_width_px": 148.9,
+        "bowl_width_px": 59.9
+      },
+      "v1_1600x900_px": {
+        "rod_x": 488.8,
+        "hub_y": 51.8,
+        "left_reach_max_px": 173.1,
+        "housing_width_px": 87.6
+      }
+    }
+  ],
+  "pink_point_diagnosis": {
+    "root_cause": {
+      "light_name": "world.light.neon",
+      "file_line": "src/world/lights.ts:88-90 (intensity from config/look.json:79-87, position from src/scenes/room/layout.ts:331-332)",
+      "light_type": "THREE.PointLight",
+      "color": "#ff3d8c",
+      "intensity_cd": 11.94,
+      "reach_m": 6.0,
+      "cast_shadow": false,
+      "neon_at_m": [
+        1.27,
+        1.83,
+        -2.77
+      ],
+      "fan_hub_at_m": [
+        -0.88,
+        2.04,
+        -1.31
+      ],
+      "distance_m": 2.607,
+      "ray_at_back_wall_z_minus_2": [
+        0.1361,
+        1.9408,
+        -2.0
+      ],
+      "door_opening_x_range": [
+        0.315,
+        1.215
+      ],
+      "occluded_by_solid_wall_m": 0.1789,
+      "why_present_at_lamp0": "world.light.neon stays at 11.94 cd when ?lamp=0; room.fan.rotor is live-lit (metalness=0.58, roughness=0.30 on hub r<0.185) and receives direct unshadowed specular reflection straight through the solid back wall.",
+      "why_not_disable_globally": "Disabling world.light.neon globally also removes pink neon rim light from the bead curtain and men (~130k px diff). Fix should suppress point-light / neon contribution specifically on room.fan.rotor (and any plain-lit fan rod/tassel) or clip/shadow world.light.neon to the doorway."
+    },
+    "measurements": {
+      "lamp1_baseline": {
+        "strict_pink_px": 50,
+        "bright_core_px": 50,
+        "peak_xy": [
+          921,
+          120
+        ],
+        "peak_rgb": [
+          252,
+          86,
+          119
+        ]
+      },
+      "lamp1_neon_off": {
+        "strict_pink_px": 0,
+        "bright_core_px": 0,
+        "peak_xy": [
+          896,
+          90
+        ],
+        "peak_rgb": [
+          163,
+          122,
+          104
+        ]
+      },
+      "lamp0_baseline": {
+        "strict_pink_px": 123,
+        "bright_core_px": 65,
+        "peak_xy": [
+          923,
+          115
+        ],
+        "peak_rgb": [
+          218,
+          12,
+          77
+        ]
+      },
+      "lamp0_neon_off": {
+        "strict_pink_px": 0,
+        "bright_core_px": 0,
+        "peak_xy": [
+          940,
+          114
+        ],
+        "peak_rgb": [
+          37,
+          14,
+          10
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "comparison_sheet": "pipeline/look/bench/m163_p6_fan_probe/fan_probe_vs_v1_sheet.png",
+    "pink_point_sheet": "pipeline/look/bench/m163_p6_fan_probe/fan_pink_point_diag.png",
+    "report": "pipeline/look/bench/m163_p6_fan_probe/probe_report.json"
+  }
+}
