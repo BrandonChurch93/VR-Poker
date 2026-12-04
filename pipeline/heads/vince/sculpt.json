@@ -5,19 +5,17 @@
   "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "irisHalfAngleDeg": 18.5, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm read off a COPY of F2's rest panel; mirrored when 'both', else as drawn (his left is +x). A groove also raises a low ridge on both its sides. dark: how far the clay's colour is darkened in the groove's bed (0..1).",
-    "dark": 0.22,
+    "dark": 0.22, "ridge": 0.15,
     "lines": [
-      {"name": "nasolabial", "both": false, "w": 4.2, "depth": 5.0, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
-      {"name": "nasolabialRight", "both": false, "w": 4.2, "depth": 5.0, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
+      {"name": "nasolabial", "both": false, "w": 4.6, "depth": 7.0, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
+      {"name": "nasolabialRight", "both": false, "w": 4.6, "depth": 7.0, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
       {"name": "cheekFold", "both": true, "w": 4.5, "depth": 2.2, "pts": [[70, -58], [77, -72], [79, -88], [75, -108]]},
-      {"name": "lidCrease", "both": true, "w": 3.2, "depth": 3.6, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
-      {"name": "bag1", "both": true, "w": 3.2, "depth": 2.8, "pts": [[23, -11], [31, -19], [43, -25], [58, -27], [73, -24], [86, -16], [95, -8]]},
-      {"name": "bag2", "both": true, "w": 4.0, "depth": 3.6, "pts": [[19, -16], [25, -27], [36, -36], [52, -41], [68, -39], [82, -31], [93, -19]]},
-      {"name": "crow1", "both": true, "w": 2.6, "depth": 1.8, "pts": [[84, -1], [94, -5], [104, -11]]},
-      {"name": "crow2", "both": true, "w": 2.6, "depth": 1.6, "pts": [[85, 5], [96, 5], [106, 3]]},
+      {"name": "lidCrease", "both": true, "w": 4.2, "depth": 5.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
+      {"name": "bag", "both": true, "w": 5.0, "depth": 6.5, "pts": [[19, -16], [25, -27], [36, -36], [52, -41], [68, -39], [82, -31], [93, -19]]},
+      {"name": "crow", "both": true, "w": 3.6, "depth": 2.0, "pts": [[84, -1], [94, -5], [104, -11]]},
       {"name": "forehead1", "both": false, "w": 4.6, "depth": 2.6, "pts": [[-66, 78], [-45, 76], [-22, 72], [0, 69], [22, 72], [45, 76], [66, 78]]},
       {"name": "forehead2", "both": false, "w": 4.2, "depth": 1.8, "pts": [[-50, 93], [-25, 90], [0, 86], [25, 90], [50, 93]]},
-      {"name": "frown", "both": true, "w": 3.0, "depth": 3.0, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
+      {"name": "frown", "both": true, "w": 3.8, "depth": 3.0, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
       {"name": "noseRoot", "both": false, "w": 3.0, "depth": 1.6, "pts": [[-9, 21], [0, 19], [9, 21]]},
       {"name": "chinCrease", "both": false, "w": 4.5, "depth": 2.6, "pts": [[-26, -158], [-12, -161], [0, -162], [12, -161], [26, -158]]},
       {"name": "underLip", "both": false, "w": 5.0, "depth": 2.2, "pts": [[-28, -131], [0, -135], [28, -131]]},
@@ -28,47 +26,58 @@
     "note": "each: centre [x, z] mm, radius mm, height mm (forward when positive, pressed in when negative); mirrored",
     "spots": [
       {"name": "lowerLidRim", "c": [52, -15], "r": 12, "h": 1.6},
-      {"name": "bag", "c": [55, -32], "r": 15, "h": 3.2},
+      {"name": "bag", "c": [55, -27], "r": 15, "h": 6.0},
       {"name": "bagInner", "c": [33, -24], "r": 9, "h": 1.6},
       {"name": "cheekbone", "c": [76, -44], "r": 22, "h": 3.4},
       {"name": "cheekHollow", "c": [72, -92], "r": 24, "h": -4.0},
-      {"name": "hood", "c": [72, 15], "r": 15, "h": 4.2},
-      {"name": "hoodInner", "c": [38, 17], "r": 12, "h": 2.2},
+      {"name": "hood", "c": [72, 15], "r": 15, "h": 5.0},
+      {"name": "hoodInner", "c": [38, 17], "r": 12, "h": 3.0},
       {"name": "browBone", "c": [50, 44], "r": 26, "h": 2.4},
       {"name": "temple", "c": [98, 40], "r": 20, "h": -2.0},
-      {"name": "noseBulb", "c": [0, -64], "r": 17, "h": 3.2},
+      {"name": "noseBulb", "c": [0, -66], "r": 19, "h": 4.5},
       {"name": "muzzle", "c": [30, -98], "r": 18, "h": 1.6},
       {"name": "chinBall", "c": [0, -174], "r": 20, "h": 1.8}
     ]
   },
+  "domes": {
+    "note": "each: centre [x, z] mm, half width and half height mm, height mm, steep (0.5 = a ball's own rim, 1 = a soft mound); mirrored. The eye's dome is the mound F2 shows between the crease over the lid and the crease under the bag; its rim lies on those two grooves.",
+    "spots": [{"name": "eyeMound", "c": [58, -7], "halfWide": 43, "halfHigh": 35, "h": 5.5, "steep": 0.6, "carriesEye": true}]
+  },
   "pushes": {
     "note": "each: centre [x, z] mm, radius mm, the move at the centre [x, y, z] mm (x outward from the middle on both sides)",
     "spots": [
-      {"name": "noseWing", "c": [29, -60], "r": 12, "move": [5.5, 0, -1.5]},
-      {"name": "noseTipDown", "c": [0, -70], "r": 15, "move": [0, -1.5, -3.0]}
+      {"name": "noseWing", "c": [29, -60], "r": 13, "move": [8.5, 0, -1.5]},
+      {"name": "noseTipDown", "c": [0, -70], "r": 15, "move": [0, -2.0, -5.0]},
+      {"name": "jawWide", "c": [66, -128], "r": 34, "move": [6.0, 0, 0]},
+      {"name": "chinWide", "c": [30, -172], "r": 24, "move": [5.0, 0, -1.5]}
     ]
+  },
+  "ears": {
+    "note": "sheet: the ear on P2 as [front, back] y and [lobe, top] z, mm, read off a COPY with a grid. The template's ear is stretched from its lobe (tall) and its back edge (wide) and stood out from the head by standOffM at its rim. fromXM: the ear is the skin that stands this far from the middle inside the box.",
+    "sheet": {"yM": [0.105, 0.178], "zM": [-0.081, 0.018]},
+    "box": {"y": [0.085, 0.205], "z": [-0.105, 0.05]}, "fromXM": [0.110, 0.120], "lobeZM": -0.082, "backYM": 0.177, "tall": 1.37, "wide": 1.12, "standOffM": 0.013
   },
   "thumbMarks": {"count": 46, "seed": 7, "radiusM": [0.007, 0.013], "depthM": [0.00035, 0.0008]},
   "brows": {
     "note": "each brow: points along it from the nose end to the tail [x, z, half width] mm, read off a COPY of F2's rest panel. His left brow (image right) arches higher. The nose end is blunt, the tail runs to a point; hairsPitchM: combed grooves across it.",
-    "left": [[18, 48, 10], [30, 51, 10], [48, 55, 9.5], [68, 57.5, 8.5], [84, 51, 7], [92, 41, 4.5], [97, 30, 1.5]],
-    "right": [[-18, 46, 10], [-32, 48, 10], [-50, 51, 9.5], [-70, 52, 8.5], [-85, 46, 6.5], [-93, 37, 4.2], [-98, 28, 1.5]],
+    "left": [[17, 45, 13], [30, 49, 13.5], [48, 54, 13], [68, 57, 11.5], [84, 51, 9], [93, 41, 6], [99, 29, 2]],
+    "right": [[-17, 43, 13], [-32, 46, 13.5], [-50, 50, 13], [-70, 51.5, 11.5], [-85, 46, 8.5], [-94, 37, 5.5], [-100, 27, 2]],
     "thickM": 0.0052, "along": 46, "across": 9, "hairsPitchM": 0.0048, "hairsDepthM": 0.0011, "hairsLean": 0.9
   },
   "hair": {
     "note": "the hair is a grid of combed strands that turn about a line through the ears (axisYZM), each from the hairline to the hairline; its outer surface is the sheets' own outline (P2's profile, F2's width) held between thickLeastM and thickMostM off the scalp. hairline: the edge of the hair on P2 as [y, z] mm (y back from the eye middle), walked from the front middle up to the temple corner, down the temple, round the sideburn, up the front of the ear, over it, down behind it to the nape; everything above and behind it is hair",
     "hairline": [[-90, 104], [-22, 106], [3, 118], [27, 127], [58, 127], [78, 119], [84, 99], [72, 78], [60, 60], [57, 42], [66, 22], [82, 7], [82, -35], [105, -37], [109, -15], [112, 8], [124, 25], [150, 28], [172, 23], [181, 5], [181, -40], [168, -70], [158, -88], [149, -104], [151, -119], [330, -119], [330, 330], [-90, 330]],
-    "hairlineFront": [[0, 110], [12, 111], [30, 116], [55, 123], [80, 125], [92, 121], [99, 110], [103, 95], [105, 70], [106, 30], [107, 0], [108, -38], [150, -38], [150, 330], [0, 330]],
+    "hairlineFront": [[-40, 112], [14, 112], [30, 116], [55, 123], [80, 125], [92, 121], [99, 110], [103, 95], [105, 70], [106, 30], [107, 0], [108, -38], [150, -38], [150, 330], [-40, 330]],
     "hairlineFrontNote": "the same edge as F2's rest panel shows it, as [distance from the middle, z] mm: the dip in the middle, the square corners, down the temples. The front of the head (y under frontUntilYM[0]) follows this, the back (y over frontUntilYM[1]) follows the profile's, between them a blend.",
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
-    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.007, "rows": 26, "endsCloser": 0.55, "seed": 11, "grooveDepthM": 0.002, "wander": 0.5,
-    "thickMostM": 0.036, "thickSideM": 0.013, "thickLeastM": 0.005, "edgeM": 0.009, "tuckM": 0.0015
+    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.006, "columnsAStrand": 2, "rowStepDeg": 5, "seed": 11, "grooveDepthM": 0.0034, "wander": 0.35,
+    "thickMostM": 0.042, "thickSideM": 0.02, "thickLeastM": 0.005, "edgeM": 0.009, "tuckM": 0.0015
   },
   "jaw": {
     "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
     "edge": [[-21, -185], [10, -183], [39, -176], [75, -158], [105, -135], [121, -98], [128, -84], [165, -100], [195, -126], [260, -126]],
-    "neckMiddleYM": 0.108, "neckRadiusM": 0.06, "blendM": 0.026, "cutBelowEyeLineM": 0.26
+    "neckMiddleYM": 0.108, "neckRadiusM": 0.053, "blendM": 0.026, "cutBelowEyeLineM": 0.26
   },
   "mount": {"note": "STATED by pipeline/blender/vince/body.json standinHead.neckCy: the body's neck stands this far behind its head mount. The head file's root node steps forward (Blender -Y) by the head's own neck middle less this, so the neck meets the collar with the head's origin on vince_head_mount.", "neckBehindMountM": 0.010},
   "toothpick": {
@@ -77,9 +86,10 @@
     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
   },
   "tongue": {"outTaperM": 0.03},
+  "teeth": {"tipsOffTheLipLineM": 0.0006, "note": "MEASURED Dec 4: one tip of an upper front tooth lay exactly on the line where the lips meet (z -109.29 mm), so a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher and the exporter counted it as 1 point through. The longest tips of each row are pressed flat by this much."},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
-    "skin": [212, 160, 138], "hair": [34, 33, 34], "brow": [40, 36, 36], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+    "skin": [212, 160, 138], "hair": [44, 42, 45], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
     "mouth_interior": [52, 20, 20], "eye": [224, 214, 200], "iris": [44, 28, 22], "pupil": [8, 7, 7], "toothpick": [214, 170, 112]
   }
 }

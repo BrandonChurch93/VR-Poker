@@ -2,11 +2,11 @@
   "note": "The four faces of F2 as mixes of the head's own shapes (0..1). Left and Right are HIS left and right; on the sheet his left is the picture's right. Tuned by eye against copies of F2's four panels; proofs.py puts each render over its panel.",
   "panels": {"rest": "neutral", "laugh": "open laugh", "scowl": "scowl", "sideEye": "sceptical side-eye"},
   "faces": {
-    "rest": {"eyeLookDownLeft": 0.3, "eyeLookDownRight": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5},
-    "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "jawOpen": 0.32, "mouthUpperUpLeft": 0.45, "mouthUpperUpRight": 0.45, "mouthLowerDownLeft": 0.3, "mouthLowerDownRight": 0.3,
-              "cheekSquintLeft": 1.0, "cheekSquintRight": 1.0, "eyeSquintLeft": 0.9, "eyeSquintRight": 0.9, "eyeBlinkLeft": 0.55, "eyeBlinkRight": 0.55, "browInnerUp": 0.3, "browOuterUpLeft": 0.3, "browOuterUpRight": 0.3},
-    "scowl": {"browDownLeft": 0.9, "browDownRight": 0.9, "mouthFrownLeft": 1.0, "mouthFrownRight": 1.0, "mouthShrugLower": 0.8, "mouthShrugUpper": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3,
-              "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "noseSneerLeft": 0.35, "noseSneerRight": 0.35, "eyeLookDownLeft": 0.15, "eyeLookDownRight": 0.15},
+    "rest": {"eyeLookDownLeft": 0.12, "eyeLookDownRight": 0.12, "mouthPressLeft": 0.3, "mouthPressRight": 0.3, "mouthFrownLeft": 0.25, "mouthFrownRight": 0.3, "browOuterUpLeft": 0.25, "vince_toothpickBite": 0.5},
+    "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "jawOpen": 0.5, "mouthUpperUpLeft": 0.35, "mouthUpperUpRight": 0.35, "mouthLowerDownLeft": 0.12, "mouthLowerDownRight": 0.12,
+              "cheekSquintLeft": 1.0, "cheekSquintRight": 1.0, "eyeSquintLeft": 0.5, "eyeSquintRight": 0.5, "eyeBlinkLeft": 0.1, "eyeBlinkRight": 0.1, "browInnerUp": 0.3, "browOuterUpLeft": 0.3, "browOuterUpRight": 0.3},
+    "scowl": {"browDownLeft": 1.0, "browDownRight": 1.0, "mouthFrownLeft": 1.0, "mouthFrownRight": 1.0, "mouthShrugLower": 0.8, "mouthShrugUpper": 0.3, "mouthPressLeft": 0.3, "mouthPressRight": 0.3,
+              "eyeSquintLeft": 0.35, "eyeSquintRight": 0.35, "noseSneerLeft": 0.6, "noseSneerRight": 0.6, "eyeLookDownLeft": 0.15, "eyeLookDownRight": 0.15},
     "sideEye": {"eyeLookInLeft": 0.9, "eyeLookOutRight": 0.9, "browOuterUpLeft": 0.85, "browInnerUp": 0.25, "browDownRight": 0.5, "eyeSquintRight": 0.5, "eyeBlinkRight": 0.25, "eyeSquintLeft": 0.2,
                 "mouthDimpleLeft": 0.4, "mouthPressLeft": 0.4, "mouthSmileLeft": 0.2, "mouthFrownRight": 0.35, "mouthShrugLower": 0.25}
   }
