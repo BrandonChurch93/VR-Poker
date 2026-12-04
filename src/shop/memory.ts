@@ -1,0 +1,283 @@
+// Corruption-resistant persistence, sanitization, and state restoration for the Phase 6 Shop
+// (kit/13-SHOP.md). Guarantees that malformed, partial, truncated, or type-corrupt payloads never
+// throw uncaught exceptions or leave invalid catalog IDs, duplicate bought entries, or non-finite /
+// negative counters in ShopEngine or the 3D prop drawer.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import type { Store } from "../core/storage";
+import type { Mode } from "../core/world";
+import type { ManName } from "../game/events";
+import { MEN_NAMES, type ShopCategory, type ShopItem, type ShopItemId } from "./catalog";
+import type { HouseCardDetailFocus, HouseCardView } from "./menu";
+
+export const SHOP_STORAGE_KEY = "vr-poker.shop.memory";
+export const SHOP_MEMORY_VERSION = 1;
+
+export interface ShopBoughtEntry {
+  readonly item: ShopItemId;
+  readonly tick: number;
+}
+
+export interface ShopMemorySnapshot {
+  readonly version: typeof SHOP_MEMORY_VERSION;
+  readonly tick: number;
+  readonly wallet: {
+    readonly looseStacks: number;
+    readonly rolls: number;
+    readonly potDollars: number;
+  };
+  readonly menu: {
+    readonly open: boolean;
+    readonly pickedUpTonight: boolean;
+    readonly category: ShopCategory;
+    readonly view: HouseCardView;
+    readonly selectedItemId: ShopItemId | null;
+    readonly hoveredItemId: ShopItemId | null;
+    readonly detailFocus: HouseCardDetailFocus | null;
+  };
+  readonly bought: readonly ShopBoughtEntry[];
+  readonly temper: Record<ManName, number>;
+  readonly vinceDodging: boolean;
+  readonly boomboxPlaying: boolean;
+  readonly hair: {
+    readonly salBald: boolean;
+    readonly donnieMustacheWhole: boolean;
+  };
+  readonly nextOrderSeq: number;
+  readonly nextItemSeq: number;
+}
+
+/** Clamps any unknown value to a finite non-negative number (NaN/Infinity/negative/non-number -> fallback). */
+export const sanitizeNonNegFinite = (value: unknown, fallback = 0): number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : fallback;
+
+/** Clamps any unknown value to a finite non-negative integer (NaN/Infinity/negative/non-number -> fallback). */
+export const sanitizeNonNegInt = (value: unknown, fallback = 0): number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
+
+const isPlainRecord = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
+/**
+ * Sanitizes an untrusted `bought` list (e.g. from saved memory or deserialized World):
+ * - Drops non-objects, unknown item IDs, and non-finite / negative / non-integer ticks.
+ * - Deduplicates identical `(item, tick)` pairs while preserving first-occurrence order
+ *   (legitimate repeat purchases of the same item occur on distinct ticks).
+ */
+export const sanitizeShopBought = (
+  raw: unknown,
+  c: ShowcaseConfig = defaultConfig,
+): ShopBoughtEntry[] => {
+  if (!Array.isArray(raw)) return [];
+  const validIds = new Set<string>((c.shop.items as readonly ShopItem[]).map((it) => it.id));
+  const seen = new Set<string>();
+  const out: ShopBoughtEntry[] = [];
+  for (const entry of raw) {
+    if (!isPlainRecord(entry)) continue;
+    const item = entry.item;
+    const tick = entry.tick;
+    if (typeof item !== "string" || !validIds.has(item)) continue;
+    if (typeof tick !== "number" || !Number.isInteger(tick) || tick < 0) continue;
+    const key = `${item}:${tick}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ item: item as ShopItemId, tick });
+  }
+  return out;
+};
+
+/** Clean default shop memory snapshot for a fresh night. */
+export const defaultShopMemory = (c: ShowcaseConfig = defaultConfig): ShopMemorySnapshot => ({
+  version: SHOP_MEMORY_VERSION,
+  tick: 0,
+  wallet: {
+    looseStacks: sanitizeNonNegInt(c.game.startStacks, 10),
+    rolls: sanitizeNonNegInt(c.game.startRolls, 2),
+    potDollars: 0,
+  },
+  menu: {
+    open: false,
+    pickedUpTonight: false,
+    category: c.shop.categories[0] as ShopCategory,
+    view: "grid",
+    selectedItemId: null,
+    hoveredItemId: null,
+    detailFocus: null,
+  },
+  bought: [],
+  temper: { Sal: 0, Vince: 0, Donnie: 0 },
+  vinceDodging: false,
+  boomboxPlaying: false,
+  hair: {
+    salBald: true,
+    donnieMustacheWhole: true,
+  },
+  nextOrderSeq: 1,
+  nextItemSeq: 1,
+});
+
+/**
+ * Sanitizes an untrusted/partial/corrupt shop memory object into a valid `ShopMemorySnapshot`.
+ * Never throws; invalid or missing fields fall back safely to clean defaults.
+ */
+export const sanitizeShopMemory = (
+  raw: unknown,
+  c: ShowcaseConfig = defaultConfig,
+): ShopMemorySnapshot => {
+  const base = defaultShopMemory(c);
+  if (!isPlainRecord(raw)) return base;
+
+  // Reject mismatched explicit version numbers (treat as fresh night).
+  if (raw.version !== undefined && raw.version !== SHOP_MEMORY_VERSION) {
+    return base;
+  }
+
+  const items = c.shop.items as readonly ShopItem[];
+  const itemById = new Map<string, ShopItem>(items.map((it) => [it.id, it]));
+  const categories = c.shop.categories as readonly ShopCategory[];
+  const defaultCategory = categories[0];
+
+  const tick = sanitizeNonNegInt(raw.tick, base.tick);
+
+  const rawWallet = isPlainRecord(raw.wallet) ? raw.wallet : null;
+  const wallet = {
+    looseStacks: rawWallet
+      ? sanitizeNonNegInt(rawWallet.looseStacks, 0)
+      : base.wallet.looseStacks,
+    rolls: rawWallet ? sanitizeNonNegInt(rawWallet.rolls, 0) : base.wallet.rolls,
+    potDollars: rawWallet ? sanitizeNonNegInt(rawWallet.potDollars, 0) : base.wallet.potDollars,
+  };
+
+  const rawMenu = isPlainRecord(raw.menu) ? raw.menu : null;
+  const open = rawMenu && typeof rawMenu.open === "boolean" ? rawMenu.open : base.menu.open;
+  const pickedUpTonight =
+    rawMenu && typeof rawMenu.pickedUpTonight === "boolean"
+      ? rawMenu.pickedUpTonight
+      : base.menu.pickedUpTonight;
+  const rawCategory = rawMenu?.category;
+  const category: ShopCategory =
+    typeof rawCategory === "string" && (categories as readonly string[]).includes(rawCategory)
+      ? (rawCategory as ShopCategory)
+      : defaultCategory;
+
+  const rawSelected = rawMenu?.selectedItemId;
+  const selectedItem =
+    typeof rawSelected === "string" ? (itemById.get(rawSelected) ?? null) : null;
+  const rawView = rawMenu?.view;
+  const view: HouseCardView =
+    rawView === "detail" && selectedItem !== null ? "detail" : "grid";
+  const selectedItemId: ShopItemId | null = view === "detail" && selectedItem ? selectedItem.id : null;
+
+  const rawHovered = rawMenu?.hoveredItemId;
+  const hoveredItem =
+    view === "grid" && typeof rawHovered === "string" ? (itemById.get(rawHovered) ?? null) : null;
+  const hoveredItemId: ShopItemId | null =
+    hoveredItem && hoveredItem.category === category ? hoveredItem.id : null;
+
+  const rawDetailFocus = rawMenu?.detailFocus;
+  const detailFocus: HouseCardDetailFocus | null =
+    view === "detail" && (rawDetailFocus === "buy" || rawDetailFocus === "back")
+      ? rawDetailFocus
+      : null;
+
+  const bought = sanitizeShopBought(raw.bought, c);
+
+  const maxTemper = sanitizeNonNegInt(c.shop.tempers.steps, 3);
+  const rawTemper = isPlainRecord(raw.temper) ? raw.temper : null;
+  const temper: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+  for (const man of MEN_NAMES) {
+    const val = rawTemper ? sanitizeNonNegInt(rawTemper[man], 0) : 0;
+    temper[man] = Math.min(maxTemper, val);
+  }
+
+  const vinceDodging = typeof raw.vinceDodging === "boolean" ? raw.vinceDodging : false;
+  const boomboxPlaying = typeof raw.boomboxPlaying === "boolean" ? raw.boomboxPlaying : false;
+
+  const rawHair = isPlainRecord(raw.hair) ? raw.hair : null;
+  const hair = {
+    salBald: rawHair && typeof rawHair.salBald === "boolean" ? rawHair.salBald : true,
+    donnieMustacheWhole:
+      rawHair && typeof rawHair.donnieMustacheWhole === "boolean"
+        ? rawHair.donnieMustacheWhole
+        : true,
+  };
+
+  const nextOrderSeq = Math.max(1, sanitizeNonNegInt(raw.nextOrderSeq, 1));
+  const nextItemSeq = Math.max(1, sanitizeNonNegInt(raw.nextItemSeq, 1));
+
+  return {
+    version: SHOP_MEMORY_VERSION,
+    tick,
+    wallet,
+    menu: {
+      open,
+      pickedUpTonight,
+      category,
+      view,
+      selectedItemId,
+      hoveredItemId,
+      detailFocus,
+    },
+    bought,
+    temper,
+    vinceDodging,
+    boomboxPlaying,
+    hair,
+    nextOrderSeq,
+    nextItemSeq,
+  };
+};
+
+/** Serializes a shop memory snapshot after sanitizing it. */
+export const writeShopMemory = (
+  snapshot: ShopMemorySnapshot,
+  c: ShowcaseConfig = defaultConfig,
+): string => JSON.stringify(sanitizeShopMemory(snapshot, c));
+
+/**
+ * Parses and sanitizes a serialized shop memory string.
+ * Truncated JSON, null, wrong types, or incompatible versions safely fall back to `defaultShopMemory`.
+ */
+export const readShopMemory = (
+  saved: string | null | undefined,
+  c: ShowcaseConfig = defaultConfig,
+): ShopMemorySnapshot => {
+  if (typeof saved !== "string" || saved.trim().length === 0) {
+    return defaultShopMemory(c);
+  }
+  try {
+    const parsed: unknown = JSON.parse(saved);
+    return sanitizeShopMemory(parsed, c);
+  } catch {
+    return defaultShopMemory(c);
+  }
+};
+
+/** Loads shop memory from storage, mirroring `src/core/storage.ts:loadMemory`. Never throws. */
+export const loadShopMemory = (
+  mode: Mode,
+  store: Store | null | undefined,
+  c: ShowcaseConfig = defaultConfig,
+): ShopMemorySnapshot => {
+  if (mode === "capture" || !store) return defaultShopMemory(c);
+  try {
+    return readShopMemory(store.getItem(SHOP_STORAGE_KEY), c);
+  } catch {
+    return defaultShopMemory(c);
+  }
+};
+
+/** Saves shop memory to storage, mirroring `src/core/storage.ts:saveMemory`. Never throws. */
+export const saveShopMemory = (
+  mode: Mode,
+  store: Store | null | undefined,
+  snapshot: ShopMemorySnapshot,
+  c: ShowcaseConfig = defaultConfig,
+): boolean => {
+  if (mode === "capture" || !store) return false;
+  try {
+    store.setItem(SHOP_STORAGE_KEY, writeShopMemory(snapshot, c));
+    return true;
+  } catch {
+    return false;
+  }
+};

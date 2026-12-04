@@ -2,6 +2,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { ShopSpend } from "../core/world";
 import { getShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
+import { sanitizeNonNegFinite, sanitizeNonNegInt } from "./memory";
 
 export interface PlayerWallet {
   /** Loose stacks in front of the player (each worth game.stackValue, $10). */
@@ -112,10 +113,12 @@ export const rollStacksValue = (c: ShowcaseConfig = config): number =>
   Math.max(1, Math.round(c.game.rollValue / c.game.stackValue));
 
 export const nonPotDollars = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
-  Math.max(0, wallet.looseStacks) * c.game.stackValue + Math.max(0, wallet.rolls) * c.game.rollValue;
+  sanitizeNonNegFinite(wallet.looseStacks) * c.game.stackValue +
+  sanitizeNonNegFinite(wallet.rolls) * c.game.rollValue;
 
 export const nonPotStacks = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
-  Math.max(0, wallet.looseStacks) + Math.max(0, wallet.rolls) * rollStacksValue(c);
+  sanitizeNonNegFinite(wallet.looseStacks) +
+  sanitizeNonNegFinite(wallet.rolls) * rollStacksValue(c);
 
 /**
  * Net non-pot money available for the shop: off-pot wallet dollars minus any unpaid queued orders.
@@ -128,7 +131,7 @@ export const netAvailableDollars = (
 ): number => {
   const queuedUnpaidDollars = buying.queue
     .filter((o) => !o.paid)
-    .reduce((sum, o) => sum + o.paidDollars, 0);
+    .reduce((sum, o) => sum + sanitizeNonNegFinite(o.paidDollars), 0);
   return Math.max(0, nonPotDollars(wallet, c) - queuedUnpaidDollars);
 };
 
@@ -141,6 +144,11 @@ export const takePayment = (
   priceDollars: number,
   c: ShowcaseConfig = config,
 ): PaymentResult => {
+  // Sanitize corrupt/negative/non-finite wallet counters in place so bankroll can never go negative or NaN.
+  wallet.looseStacks = sanitizeNonNegInt(wallet.looseStacks, 0);
+  wallet.rolls = sanitizeNonNegInt(wallet.rolls, 0);
+  wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
+
   const available = nonPotDollars(wallet, c);
   if (!Number.isFinite(priceDollars) || priceDollars <= 0) {
     return { ok: false, reason: "invalid_amount", remainingNonPotDollars: available };
@@ -149,7 +157,7 @@ export const takePayment = (
   const stacksNeeded = Math.ceil(priceDollars / stackVal);
   const actualDollars = stacksNeeded * stackVal;
 
-  if (available < actualDollars) {
+  if (!(available >= actualDollars)) {
     return { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available };
   }
 
@@ -228,7 +236,7 @@ export const placePurchaseOrder = (
   const stacksNeeded = priceInStacks(item.id, c);
   const actualDollars = stacksNeeded * stackVal;
   const available = netAvailableDollars(buying, wallet, c);
-  if (available < actualDollars) {
+  if (!(available >= actualDollars)) {
     return {
       payment: { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available },
       order: null,

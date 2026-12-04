@@ -20,6 +20,7 @@ import {
   type ServeStepOutput,
 } from "./buying";
 import {
+  getShopItem,
   lookupShopEvent,
   MEN_NAMES,
   secondsToTicks,
@@ -28,6 +29,14 @@ import {
   type ShopItemId,
   type ShopSoundHook,
 } from "./catalog";
+import {
+  readShopMemory,
+  sanitizeNonNegFinite,
+  sanitizeNonNegInt,
+  sanitizeShopMemory,
+  SHOP_MEMORY_VERSION,
+  type ShopMemorySnapshot,
+} from "./memory";
 import {
   createRecoveryState,
   registerDisplacedObject,
@@ -107,11 +116,11 @@ export class ShopEngine {
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
-    this.tick = options.startTick ?? 0;
+    this.tick = sanitizeNonNegInt(options.startTick, 0);
     this.wallet = {
-      looseStacks: options.wallet?.looseStacks ?? 10,
-      rolls: options.wallet?.rolls ?? 2,
-      potDollars: options.wallet?.potDollars ?? 0,
+      looseStacks: sanitizeNonNegInt(options.wallet?.looseStacks, 10),
+      rolls: sanitizeNonNegInt(options.wallet?.rolls, 2),
+      potDollars: sanitizeNonNegFinite(options.wallet?.potDollars, 0),
     };
     this.menu = createHouseCardState(this.config);
     this.buying = createBuyingState();
@@ -365,6 +374,104 @@ export class ShopEngine {
     this.lastBuyShortTick = null;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
+  }
+
+  /** Exports a sanitized, JSON-serializable snapshot of the shop engine state. */
+  exportMemory(): ShopMemorySnapshot {
+    return sanitizeShopMemory(
+      {
+        version: SHOP_MEMORY_VERSION,
+        tick: this.tick,
+        wallet: {
+          looseStacks: this.wallet.looseStacks,
+          rolls: this.wallet.rolls,
+          potDollars: this.wallet.potDollars,
+        },
+        menu: {
+          open: this.menu.open,
+          pickedUpTonight: this.menu.pickedUpTonight,
+          category: this.menu.category,
+          view: this.menu.view,
+          selectedItemId: this.menu.selectedItemId,
+          hoveredItemId: this.menu.hoveredItemId ?? null,
+          detailFocus: this.menu.detailFocus ?? null,
+        },
+        bought: this.buying.purchaseHistory.map((h) => ({
+          item: h.itemId,
+          tick: h.tick,
+        })),
+        temper: {
+          Sal: this.temper.temper.Sal,
+          Vince: this.temper.temper.Vince,
+          Donnie: this.temper.temper.Donnie,
+        },
+        vinceDodging: this.temper.vinceDodgingThisHand,
+        boomboxPlaying: this.recovery.room.boomboxPlaying,
+        hair: {
+          salBald: this.recovery.hair.salBald,
+          donnieMustacheWhole: this.recovery.hair.donnieMustacheWhole,
+        },
+        nextOrderSeq: this.buying.nextOrderSeq,
+        nextItemSeq: this.buying.nextItemSeq,
+      },
+      this.config,
+    );
+  }
+
+  /**
+   * Restores shop engine state from a serialized JSON string or untrusted/partial object.
+   * Sanitizes every field so malformed payloads never throw or leave corrupt catalog/prop state.
+   */
+  restoreMemory(raw: unknown): ShopMemorySnapshot {
+    const snap =
+      typeof raw === "string"
+        ? readShopMemory(raw, this.config)
+        : sanitizeShopMemory(raw, this.config);
+
+    this.tick = snap.tick;
+    this.wallet.looseStacks = snap.wallet.looseStacks;
+    this.wallet.rolls = snap.wallet.rolls;
+    this.wallet.potDollars = snap.wallet.potDollars;
+
+    this.menu.open = snap.menu.open;
+    this.menu.pickedUpTonight = snap.menu.pickedUpTonight;
+    this.menu.category = snap.menu.category;
+    this.menu.view = snap.menu.view;
+    this.menu.selectedItemId = snap.menu.selectedItemId;
+    this.menu.hoveredItemId = snap.menu.hoveredItemId;
+    this.menu.detailFocus = snap.menu.detailFocus;
+
+    this.buying.queue = [];
+    this.buying.looseItems = [];
+    this.buying.boughtThisNight.clear();
+    this.buying.purchaseHistory = [];
+    this.buying.nextOrderSeq = snap.nextOrderSeq;
+    this.buying.nextItemSeq = snap.nextItemSeq;
+    for (const entry of snap.bought) {
+      const item = getShopItem(entry.item, this.config);
+      this.buying.boughtThisNight.add(entry.item);
+      this.buying.purchaseHistory.push({
+        itemId: entry.item,
+        tick: entry.tick,
+        priceDollars: item.price,
+      });
+    }
+
+    this.pendingSpends.length = 0;
+    this.lastBuyShortTick = null;
+
+    resetTemperForNewNight(this.temper);
+    for (const man of MEN_NAMES) {
+      this.temper.temper[man] = snap.temper[man];
+    }
+    this.temper.vinceDodgingThisHand = snap.vinceDodging;
+
+    resetRecoveryForNewNight(this.recovery);
+    this.recovery.room.boomboxPlaying = snap.boomboxPlaying;
+    this.recovery.hair.salBald = snap.hair.salBald;
+    this.recovery.hair.donnieMustacheWhole = snap.hair.donnieMustacheWhole;
+
+    return snap;
   }
 
   /** Mirrors current shop slice (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks onto World.

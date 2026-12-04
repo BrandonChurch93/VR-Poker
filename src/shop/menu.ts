@@ -7,8 +7,10 @@ import {
   itemsInCategory,
   priceInStacks,
   type ShopCategory,
+  type ShopItem,
   type ShopItemId,
 } from "./catalog";
+import { sanitizeNonNegFinite } from "./memory";
 
 export type HouseCardView = "grid" | "detail";
 
@@ -70,21 +72,23 @@ export const canAffordItem = (
   c: ShowcaseConfig = config,
 ): boolean => {
   const item = getShopItem(itemId, c);
-  return Math.max(0, playerNonPotDollars) >= item.price;
+  return sanitizeNonNegFinite(playerNonPotDollars) >= item.price;
 };
 
 export const getVisibleTiles = (
   state: Readonly<HouseCardState>,
   playerNonPotDollars: number,
   c: ShowcaseConfig = config,
-): readonly HouseCardTile[] =>
-  itemsInCategory(state.category, c).map((item) => ({
+): readonly HouseCardTile[] => {
+  const safeDollars = sanitizeNonNegFinite(playerNonPotDollars);
+  return itemsInCategory(state.category, c).map((item) => ({
     id: item.id,
     name: item.name,
     price: item.price,
     category: item.category,
-    affordable: Math.max(0, playerNonPotDollars) >= item.price,
+    affordable: safeDollars >= item.price,
   }));
+};
 
 export const getExpandedDetailView = (
   state: Readonly<HouseCardState>,
@@ -92,8 +96,9 @@ export const getExpandedDetailView = (
   c: ShowcaseConfig = config,
 ): HouseCardDetailView | null => {
   if (state.view !== "detail" || !state.selectedItemId) return null;
-  const item = getShopItem(state.selectedItemId, c);
-  const affordable = Math.max(0, playerNonPotDollars) >= item.price;
+  const item = (c.shop.items as readonly ShopItem[]).find((it) => it.id === state.selectedItemId);
+  if (!item) return null;
+  const affordable = sanitizeNonNegFinite(playerNonPotDollars) >= item.price;
   return {
     id: item.id,
     name: item.name,
@@ -258,8 +263,15 @@ export const tapBuyButton = (
       blockedReason: "not_in_detail_view",
     };
   }
-  const item = getShopItem(state.selectedItemId, c);
-  if (Math.max(0, playerNonPotDollars) < item.price) {
+  const item = (c.shop.items as readonly ShopItem[]).find((it) => it.id === state.selectedItemId);
+  if (!item) {
+    return {
+      sounds: [],
+      events: [],
+      blockedReason: "not_in_detail_view",
+    };
+  }
+  if (!(sanitizeNonNegFinite(playerNonPotDollars) >= item.price)) {
     return {
       sounds: ["menu.tap"],
       events: ["buy.short"],

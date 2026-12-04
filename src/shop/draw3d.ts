@@ -19,6 +19,7 @@ import {
   getVisibleTiles,
   type HouseCardState,
 } from "./menu";
+import { sanitizeNonNegFinite, sanitizeShopBought } from "./memory";
 import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
 
 export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
@@ -1302,12 +1303,14 @@ export const buildShopScene = (
 
   const syncActiveProps = (bought: readonly { item: string; tick: number }[], hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
+    const safeBought = sanitizeShopBought(bought, cfg);
     const activeKeys = new Set<string>();
-    bought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
+    safeBought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
       const propKey = `${entry.item}:${entry.tick}:${idx}`;
       activeKeys.add(propKey);
       if (!spawnedProps.has(propKey)) {
-        const mesh = buildShopPropMesh(entry.item as ShopItemId);
+        const mesh = buildShopPropMesh(entry.item);
+        if (!mesh) return;
         const slot = ACTIVE_PROP_SLOTS[idx];
         mesh.position.set(slot.x, TABLE.feltY, slot.z);
         mesh.rotation.y = slot.yaw;
@@ -1348,8 +1351,8 @@ export const buildShopScene = (
     ): void {
       if (disposed) return;
       const state = benchOverride?.cardState ?? liveState;
-      const dollars = benchOverride?.playerNonPotDollars ?? liveNonPotDollars;
-      const activeBought = benchOverride?.bought ?? world.shop.bought;
+      const dollars = sanitizeNonNegFinite(benchOverride?.playerNonPotDollars ?? liveNonPotDollars);
+      const activeBought = sanitizeShopBought(benchOverride?.bought ?? world.shop?.bought, cfg);
 
       const showPropsMode = benchOverride?.showProps ?? false;
       const showBenchProps = Boolean(showPropsMode);

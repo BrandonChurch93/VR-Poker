@@ -22,6 +22,7 @@ import {
   type HouseCardNavResult,
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
+import { sanitizeNonNegFinite, sanitizeNonNegInt } from "./memory";
 
 export interface DispatchedShopEvent {
   readonly event: string;
@@ -410,9 +411,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
       if (world.game.view) {
-        engine.wallet.looseStacks = world.game.view.player.looseStacks;
-        engine.wallet.rolls = world.game.view.player.rolls;
-        engine.wallet.potDollars = world.game.view.potDollars;
+        engine.wallet.looseStacks = sanitizeNonNegInt(world.game.view.player.looseStacks, 0);
+        engine.wallet.rolls = sanitizeNonNegInt(world.game.view.player.rolls, 0);
+        engine.wallet.potDollars = sanitizeNonNegFinite(world.game.view.potDollars, 0);
       }
 
       // React to poker hand / night lifecycle happenings from this tick.
@@ -437,13 +438,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (!gate.nightOver && (inputs.presses.length > 0 || world.hands.presses.length > 0)) {
         const seen = new Set<string>();
         for (const p of inputs.presses) {
-          if (p.startsWith("shop.") && !seen.has(p)) {
+          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p);
           }
         }
         for (const p of world.hands.presses) {
-          if (p.startsWith("shop.") && !seen.has(p)) {
+          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p);
           }
