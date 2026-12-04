@@ -17,11 +17,13 @@ import sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-REPO = "/home/user/workspace/repo"
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SAL_TABLE = os.path.join(REPO, "pipeline/heads/sal_alt/sal_table.json")
 F1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 F1 - 2400x1792.png")
 P1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 P1 - 2400x1792.png")
 V1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 V1 - 2720x1530.png")
+PASS1_DIR = os.path.join(REPO, "pipeline/look/bench/alt_take")
 
 BG_GRAY = 219
 
@@ -337,6 +339,72 @@ def make_turns_sheet(raw_dir, out_path):
     canvas.save(out_path)
 
 
+def make_pass1_vs_pass2(raw_dir, out_path):
+    """Compose Pass 1 (dd5bde4a) vs Pass 2 side-by-side at uniform scale for front, side, -30 deg, +30 deg."""
+    p1_front_sheet = Image.open(os.path.join(PASS1_DIR, "01_front_pair.png")).convert("RGB")
+    p1_side_sheet = Image.open(os.path.join(PASS1_DIR, "03_side_profile.png")).convert("RGB")
+    p1_turns_sheet = Image.open(os.path.join(PASS1_DIR, "04_turns.png")).convert("RGB")
+
+    # Exact tile crop coordinates from compose_alt_proof.py layout:
+    # 01_front_pair: pad=20, header=38, w=700, h=740
+    p1_front = p1_front_sheet.crop((20, 38, 20 + 700, 38 + 740))
+    # 03_side_profile: pad=16, header=36, w=600, h=600
+    p1_side = p1_side_sheet.crop((16, 36, 16 + 600, 36 + 600))
+    # 04_turns: pad=14, header=36, w=520, h=560 (indices 0=-50, 1=-30, 2=+30, 3=+50)
+    p1_m30 = p1_turns_sheet.crop((14 + 1 * (520 + 14), 36, 14 + 1 * (520 + 14) + 520, 36 + 560))
+    p1_p30 = p1_turns_sheet.crop((14 + 2 * (520 + 14), 36, 14 + 2 * (520 + 14) + 520, 36 + 560))
+
+    p2_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
+    p2_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
+    p2_m30 = Image.open(os.path.join(raw_dir, "built_turn_m30.png")).convert("RGB")
+    p2_p30 = Image.open(os.path.join(raw_dir, "built_turn_p30.png")).convert("RGB")
+
+    # Resize each column to uniform height H=520 preserving exact aspect ratio
+    H = 520
+    cols = [
+        ("Front", p1_front, p2_front),
+        ("Side Profile", p1_side, p2_side),
+        ("Turn -30 deg", p1_m30, p2_m30),
+        ("Turn +30 deg", p1_p30, p2_p30),
+    ]
+    resized = []
+    for title, im1, im2 in cols:
+        w_new = int(round(im1.width * (H / float(im1.height))))
+        resized.append(
+            (
+                title,
+                im1.resize((w_new, H), Image.Resampling.LANCZOS),
+                im2.resize((w_new, H), Image.Resampling.LANCZOS),
+                w_new,
+            )
+        )
+
+    pad = 16
+    header = 38
+    row_lbl = 30
+    total_w = sum(r[3] for r in resized) + pad * (len(resized) + 1)
+    total_h = header + (row_lbl + H) * 2 + pad * 3
+    canvas = Image.new("RGB", (total_w, total_h), (242, 242, 242))
+    draw = ImageDraw.Draw(canvas)
+    font_h = load_font(20)
+    font_r = load_font(17)
+
+    draw.text((pad, 8), "Alt Take Pass 1 (dd5bde4a) vs Pass 2 — Uniform Scale Comparison", fill=(25, 25, 25), font=font_h)
+    y_r1 = header + row_lbl
+    y_r2 = header + row_lbl + H + pad + row_lbl
+    draw.text((pad, header + 4), "ROW 1: Pass 1 (dd5bde4a)", fill=(150, 35, 35), font=font_r)
+    draw.text((pad, header + row_lbl + H + pad + 4), "ROW 2: Pass 2 (Fixed Cranium, Ears, Hair, Profile, Eyes, Mouth Cavity)", fill=(25, 115, 45), font=font_r)
+
+    x_cur = pad
+    for title, im1, im2, w_c in resized:
+        canvas.paste(im1, (x_cur, y_r1))
+        canvas.paste(im2, (x_cur, y_r2))
+        draw.text((x_cur + 8, y_r1 + 8), f"P1: {title}", fill=(30, 30, 30), font=font_r)
+        draw.text((x_cur + 8, y_r2 + 8), f"P2: {title}", fill=(30, 30, 30), font=font_r)
+        x_cur += w_c + pad
+    canvas.save(out_path)
+
+
 def main():
     raw_dir = sys.argv[1]
     out_dir = sys.argv[2]
@@ -353,6 +421,8 @@ def main():
     make_split_blend(built_front, f1_crop, os.path.join(out_dir, "02_split_blend.png"))
     make_side_profile(built_side, built_side_nocig, p1_side, os.path.join(out_dir, "03_side_profile.png"))
     make_turns_sheet(raw_dir, os.path.join(out_dir, "04_turns.png"))
+    if os.path.isdir(PASS1_DIR):
+        make_pass1_vs_pass2(raw_dir, os.path.join(out_dir, "06_pass1_vs_pass2.png"))
 
     metrics = {
         "front": measure_front(np.asarray(built_front), np.asarray(f1_crop)),

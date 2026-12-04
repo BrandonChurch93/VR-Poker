@@ -142,7 +142,7 @@ def create_eyeballs():
         bm.free()
         mesh.materials.append(mat)
         ob = bpy.data.objects.new(name, mesh)
-        ob.location = (ex, +0.0078, +0.0018)
+        ob.location = (ex, +0.0148, +0.0005)
         bpy.context.scene.collection.objects.link(ob)
 
 
@@ -159,39 +159,98 @@ def create_ears():
 
     mat = bpy.data.materials.new("SalEarMat")
     mat.use_nodes = True
-    bsdf = mat.node_tree.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (0.640, 0.365, 0.268, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.62
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out_n = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_ear.png"))
+    img.pack()
+    tex.image = img
+    bsdf.inputs["Roughness"].default_value = 0.58
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.34
     if "Subsurface Weight" in bsdf.inputs:
-        bsdf.inputs["Subsurface Weight"].default_value = 0.18
+        bsdf.inputs["Subsurface Weight"].default_value = 0.16
         bsdf.inputs["Subsurface Scale"].default_value = 0.008
+    nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 
     for side, sgn in [("ear_L", +1.0), ("ear_R", -1.0)]:
         bm = bmesh.new()
-        bmesh.ops.create_uvsphere(bm, u_segments=48, v_segments=36, radius=1.0)
+        bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=56, radius=1.0)
+        uv_layer = bm.loops.layers.uv.new("UVMap")
+
+        vert_uv = {}
         for v in bm.verts:
             lx, ly, lz = v.co.x, v.co.y, v.co.z
-            top_broad = 1.0 + 0.10 * max(0.0, lz) - 0.12 * max(0.0, -lz)
-            ly_shaped = ly * top_broad + 0.08 * lz
+            # Ear outline: broader rounded upper pinna, slightly backward tilt (~10 deg), plump lower lobe
+            top_broad = 1.0 + 0.12 * max(0.0, lz) - 0.14 * max(0.0, -lz)
+            ly_shaped = ly * top_broad + 0.11 * lz
             wy = yc + ly_shaped * ry
             wz = zc + lz * rz
 
-            flare = 0.0245 * (0.42 + 0.58 * max(0.0, min(1.0, 0.5 * (ly + 1.0))))
-            r_in = math.sqrt((ly_shaped * 0.95) ** 2 + (lz * 0.90) ** 2)
-            helix = 0.0055 * math.exp(-0.5 * ((r_in - 0.82) / 0.14) ** 2)
-            d_bowl = math.sqrt(((ly_shaped + 0.15) / 0.42) ** 2 + ((lz + 0.05) / 0.44) ** 2)
-            bowl = -0.0075 * max(0.0, 1.0 - d_bowl * d_bowl)
+            # Base pinna flare outward from skull (flares more at back/top than front attachment)
+            back_t = max(0.0, min(1.0, 0.5 * (ly + 1.0)))
+            flare = 0.0255 * (0.36 + 0.64 * back_t)
 
+            # Anatomical 3D ear sculpture on outer lateral face (lx > 0):
+            # In (ly, lz): ly=-1 is front (toward face), ly=+1 is back; lz=+1 is top, lz=-1 is lobe bottom
+            out_w = max(0.0, lx) ** 0.75
+
+            # 1) Bold rolled HELIX RIM wrapping around top, back, and lower-back margin
+            r_hel = math.sqrt((ly_shaped * 0.96) ** 2 + (lz * 0.92) ** 2)
+            # Open the helix rim slightly at front-middle where concha & tragus sit
+            hel_arc = 1.0 - 0.75 * math.exp(-0.5 * ((ly_shaped + 0.72) / 0.32) ** 2) * math.exp(
+                -0.5 * ((lz + 0.12) / 0.45) ** 2
+            )
+            helix = 0.0085 * math.exp(-0.5 * ((r_hel - 0.84) / 0.12) ** 2) * hel_arc
+
+            # 2) Crisp SCAPHA groove tucked just inside the helix rim
+            scapha = -0.0052 * math.exp(-0.5 * ((r_hel - 0.66) / 0.10) ** 2) * hel_arc * (
+                1.0 if lz > -0.55 else 0.2
+            )
+
+            # 3) Distinct ANTIHELIX Y-ridge curving parallel to helix inside scapha
+            r_anti = math.sqrt(((ly_shaped + 0.05) / 0.56) ** 2 + ((lz - 0.05) / 0.58) ** 2)
+            anti_arc = max(0.0, min(1.0, (ly_shaped + 0.35) / 0.35)) * max(0.0, min(1.0, (lz + 0.55) / 0.35))
+            antihelix = 0.0058 * math.exp(-0.5 * ((r_anti - 0.85) / 0.16) ** 2) * anti_arc
+
+            # 4) Deep CONCHA BOWL cavity recessed inward behind tragus
+            d_concha = math.sqrt(((ly_shaped + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
+            concha = -0.0125 * max(0.0, 1.0 - d_concha * d_concha) ** 1.3
+
+            # 5) TRAGUS flap at front of concha & ANTITRAGUS bump below
+            d_tragus = math.sqrt(((ly_shaped + 0.74) / 0.20) ** 2 + ((lz + 0.14) / 0.22) ** 2)
+            tragus = 0.0048 * math.exp(-0.5 * d_tragus * d_tragus)
+            d_antitragus = math.sqrt(((ly_shaped + 0.28) / 0.22) ** 2 + ((lz + 0.48) / 0.18) ** 2)
+            antitragus = 0.0032 * math.exp(-0.5 * d_antitragus * d_antitragus)
+
+            # 6) Plump rounded EARLOBE (lobule) at bottom
+            d_lobe = math.sqrt(((ly_shaped + 0.12) / 0.45) ** 2 + ((lz + 0.76) / 0.28) ** 2)
+            lobe = 0.0040 * math.exp(-0.5 * d_lobe * d_lobe)
+
+            # Blend subtle MoGe-2 P1 ear relief on top
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
             moge_h = float(ear_norm[iy, ix])
-            relief = (helix + bowl + 0.0040 * (moge_h - 0.5)) * max(0.0, lx)
 
+            relief = (helix + scapha + antihelix + concha + tragus + antitragus + lobe + 0.0025 * (moge_h - 0.5)) * out_w
             wx_mag = 0.0865 + flare * (0.5 + 0.5 * lx) + relief
             v.co = Vector((sgn * wx_mag, wy, wz))
 
+            if lx > 0.0:
+                u_e = max(0.0, min(1.0, 0.5 * (ly_shaped + 1.0)))
+                v_e = max(0.0, min(1.0, 0.5 * (lz + 1.0)))
+                vert_uv[v] = (u_e, v_e)
+            else:
+                vert_uv[v] = (0.04, 0.96)
+
         for f in bm.faces:
             f.smooth = True
+            for loop in f.loops:
+                loop[uv_layer].uv = vert_uv[loop.vert]
+
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         mesh = bpy.data.meshes.new(f"{side}_mesh")
         bm.to_mesh(mesh)
@@ -229,19 +288,26 @@ def create_sculpted_hair(head_verts, thickness, strand_disp):
             if hair_mask[iz, it]:
                 vmap[(iz, it)] = bm.verts.new(tuple(outer[iz, it]))
 
+    # Arched hair UV mapping so combed strands visibly sweep UP from the temple and curve BACK over the ear!
+    def hair_uv(iz_i, it_i):
+        u_raw = it_i / float(n_t)
+        v_raw = iz_i / float(n_z - 1)
+        y_v = float(head_verts[iz_i, it_i % n_t, 1])
+        px_v = 300.0 - (y_v - SIDE_Y_C) / MPP_P1_PANEL
+        # Arch peak at px=210 -> lift v at front (px>210) & back (px<195) so constant-v strands arch over ear!
+        dv = 0.0011 * max(0.0, px_v - 210.0) + 0.0014 * max(0.0, 195.0 - px_v)
+        return (u_raw, max(0.02, min(0.98, v_raw + dv)))
+
     for iz in range(n_z - 1):
-        v0 = iz / float(n_z - 1)
-        v1 = (iz + 1) / float(n_z - 1)
         for it in range(n_t):
             it2 = (it + 1) % n_t
             ks = [(iz, it), (iz, it2), (iz + 1, it2), (iz + 1, it)]
             if all(k in vmap for k in ks):
-                u0 = it / float(n_t)
-                u1 = (it + 1) / float(n_t)
+                uvs = [hair_uv(iz, it), hair_uv(iz, it2), hair_uv(iz + 1, it2), hair_uv(iz + 1, it)]
                 try:
                     f = bm.faces.new([vmap[k] for k in ks])
                     f.smooth = True
-                    for loop, uv in zip(f.loops, [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]):
+                    for loop, uv in zip(f.loops, uvs):
                         loop[uv_layer].uv = uv
                 except ValueError:
                     pass
@@ -354,10 +420,11 @@ def create_cigar():
         right_v = -right_v
     up_v = right_v.cross(d_vec).normalized()
 
-    p0 = Vector((+0.034, -0.027, -0.0665))
-    length = 0.072
-    r_mouth = 0.0124
-    r_tip = 0.0146
+    # Insert cigar butt deep inside the mouth corner cavity so zero butt cap shows at front or any 3/4 turn angle!
+    p0 = Vector((+0.017, -0.003, -0.0672))
+    length = 0.092
+    r_mouth = 0.0116
+    r_tip = 0.0144
 
     n_seg = 48
     n_len = 28

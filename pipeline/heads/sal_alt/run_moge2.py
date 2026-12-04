@@ -84,43 +84,45 @@ def make_f1_clean(f1_tile_rgb):
     mirrored = arr[yy, x_src]
 
     # Match tone of mirrored viewer-left skin to viewer-right skin (since viewer-right is brighter!)
-    # Use local horizontal tone profile so outer viewer-right jaw stays bright warm skin, not dark shadow
-    patch_r = arr[350:425, 420:510]
-    patch_l = arr[350:425, 178:268]
-    gain = np.clip(patch_r.mean(axis=(0, 1)) / np.maximum(patch_l.mean(axis=(0, 1)), 1.0), 0.90, 1.30)
+    patch_r = arr[350:420, 420:510]
+    patch_l = arr[350:420, 178:268]
+    gain = np.clip(patch_r.mean(axis=(0, 1)) / np.maximum(patch_l.mean(axis=(0, 1)), 1.0), 0.90, 1.32)
     mirrored_lit = np.clip(mirrored * gain[None, None, :], 0, 255)
 
-    # For outer viewer-right cheek/jaw (x >= 475), fill smoothly from clean viewer-right cheek above/below cigar
-    # instead of mirroring viewer-left's dark shadow!
-    outer_fill = mirrored_lit.copy()
-    for x in range(470, min(w, 575)):
-        # Clean skin just above cigar (y=415..432) and below cigar shadow (y=552..565)
-        top_col = np.median(arr[412:430, x], axis=0)
-        bot_col = np.median(arr[552:568, min(x, 540)], axis=0)
-        for y in range(430, 560):
-            t = (y - 430.0) / 130.0
-            outer_fill[y, x] = top_col * (1.0 - t) + bot_col * t
+    # Clean warm skin gradient for the viewer-right cigar+shadow zone (ZERO dark nasolabial streak, ZERO grey smudge!)
+    cheek_warm = np.median(arr[355:395, 465:525].reshape(-1, 3), axis=0)
+    chin_warm = np.median(arr[535:575, 290:360].reshape(-1, 3), axis=0)
+    jaw_warm = np.median(arr[555:585, 420:490].reshape(-1, 3), axis=0)
+    ty = np.clip((yy - 415.0) / 155.0, 0.0, 1.0)[..., None]
+    tx = np.clip((xx - 375.0) / 155.0, 0.0, 1.0)[..., None]
+    outer_fill = (
+        cheek_warm[None, None, :] * (1.0 - ty)
+        + (chin_warm[None, None, :] * (1.0 - tx) + jaw_warm[None, None, :] * tx) * ty
+    )
 
-    # Blend mirrored_lit (near mouth x<470) -> outer_fill (outer cheek x>495)
-    t_outer = np.clip((xx - 465.0) / 35.0, 0.0, 1.0)[..., None]
-    fill_skin = mirrored_lit * (1.0 - t_outer) + outer_fill * t_outer
+    # Keep clean mirrored upper/lower lip close to mouth (x<405, y in 455..510), warm cheek everywhere else
+    t_lip = np.clip((418.0 - xx) / 36.0, 0.0, 1.0) * np.clip(1.0 - np.abs(yy - 478.0) / 34.0, 0.0, 1.0)
+    t_lip = t_lip * t_lip * (3.0 - 2.0 * t_lip)
+    # Warm up mirrored_lit slightly so it never carries viewer-left's cool shadow
+    mirrored_warm = mirrored_lit * 0.65 + outer_fill * 0.35
+    fill_skin = outer_fill * (1.0 - t_lip[..., None]) + mirrored_warm * t_lip[..., None]
 
-    # Mask for cigar + cast shadow on viewer-right
+    # Mask for cigar + cast shadow on viewer-right (generous coverage to remove 100% of smudge)
     cigar_mask = np.zeros((h, w), dtype=np.float32)
     pts_cigar = np.array(
         [
-            [376, 442],
-            [445, 430],
-            [640, 448],
-            [640, 558],
-            [420, 555],
-            [372, 498],
+            [372, 438],
+            [455, 422],
+            [640, 442],
+            [640, 585],
+            [395, 585],
+            [362, 505],
         ],
         dtype=np.int32,
     )
     cv2.fillPoly(cigar_mask, [pts_cigar], 1.0)
-    cigar_mask = gaussian_filter(cigar_mask, sigma=6.0)
-    cigar_mask = np.clip(cigar_mask * 1.28, 0.0, 1.0)
+    cigar_mask = gaussian_filter(cigar_mask, sigma=8.0)
+    cigar_mask = np.clip(cigar_mask * 1.40, 0.0, 1.0)
 
     # Inside clean head boundary, replace cigar with fill_skin; outside, replace with bg
     inside_clean = np.zeros((h, w), dtype=bool)
