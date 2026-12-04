@@ -37,10 +37,19 @@ def _header(w, h=38, bg=(242, 242, 242)):
     return Image.new("RGB", (w, h), bg)
 
 
-def _git_info():
+def _git_info(out_dir=None):
     sha = subprocess.check_output(["git", "rev-parse", "--short=8", "HEAD"], cwd=REPO, text=True).strip()
-    porcelain = subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True).strip()
-    return sha, (len(porcelain) == 0)
+    porcelain = subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True).splitlines()
+    rel_out = os.path.relpath(out_dir, REPO).replace("\\", "/").rstrip("/") + "/" if out_dir else None
+    dirty = []
+    for line in porcelain:
+        if not line.strip():
+            continue
+        path = line[3:].strip()
+        if rel_out and path.startswith(rel_out):
+            continue
+        dirty.append(line)
+    return sha, (len(dirty) == 0)
 
 
 def _unstretched_p1_side(tbl):
@@ -91,7 +100,7 @@ def main():
 
     with open(TABLE_PATH, "r", encoding="utf-8") as f:
         tbl = json.load(f)
-    sha, clean_tree = _git_info()
+    sha, clean_tree = _git_info(out_dir)
     font = _font(22)
     font_sm = _font(18)
 
@@ -350,7 +359,7 @@ def main():
         side_back_80_400_px=round(float(np.mean(back_errs_head)), 2) if back_errs_head else None,
         likeness=likeness_data.get("likeness") if likeness_data else None,
         front_outline=likeness_data.get("front_outline") if likeness_data else None,
-        side_outline_40_rows=likeness_data.get("side_outline_40_rows") if likeness_data else None,
+        side_outline_40_rows=likeness_data.get("side_outline") if likeness_data else None,
         sheets=sheets,
     )
     with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as f:
