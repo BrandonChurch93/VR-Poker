@@ -251,6 +251,43 @@ for side, k in (("L", "eyeBlinkLeft"), ("R", "eyeBlinkRight")):
     REC["blink"][k] = {"lengthenedBy": round(float(f), 2), "showingAt1": share, "openHeightAt1M": hgt}
 lap("lids clear of the balls")
 
+# ------------------------------------------------------------------ teeth: no root stands through the mouth's lining at rest
+def crossings(P, soft_tr):
+    """for each point: how many times a line from it straight to the front crosses the soft surface (skin and mouth lining)."""
+    A, B, C = V[soft_tr[:, 0]], V[soft_tr[:, 1]], V[soft_tr[:, 2]]
+    lo = np.minimum(np.minimum(A, B), C); hi = np.maximum(np.maximum(A, B), C)
+    box = (hi[:, 0] >= P[:, 0].min()) & (lo[:, 0] <= P[:, 0].max()) & (hi[:, 2] >= P[:, 2].min()) & (lo[:, 2] <= P[:, 2].max()) & (lo[:, 1] <= P[:, 1].max())
+    A, B, C = A[box], B[box], C[box]
+    n = np.zeros(len(P), dtype=int)
+    d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    ok = np.abs(d) > 1e-16; dd = np.where(ok, d, 1)
+    for s in range(0, len(P), 400):
+        Q = P[s:s + 400]; x = Q[:, 0][:, None]; z = Q[:, 2][:, None]
+        w0 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / dd
+        w1 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / dd
+        y = w0 * A[:, 1] + w1 * B[:, 1] + (1 - w0 - w1) * C[:, 1]
+        n[s:s + 400] = (ok & (w0 >= 0) & (w1 >= 0) & (w0 + w1 <= 1) & (y < Q[:, 1][:, None])).sum(1)
+    return n
+
+
+soft_tr = tris_of([p for p in polys if part[p[0]] in ("skin", "mouth_interior")])
+REC["teethRoots"] = {}
+for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
+    ii = np.where(part == nm)[0]
+    first = None
+    for _ in range(6):
+        odd = crossings(V[ii], soft_tr) % 2 == 1
+        if first is None:
+            first = int(odd.sum())
+        if not odd.any():
+            break
+        # the roots that stand through are pressed flat, to 1 mm short of the nearest of them to the crown
+        lim = (V[ii[odd], 2].min() - 0.001) if sgn > 0 else (V[ii[odd], 2].max() + 0.001)
+        far = (V[ii, 2] > lim) if sgn > 0 else (V[ii, 2] < lim)
+        V[ii[far], 2] = lim
+    REC["teethRoots"][nm] = {"throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
+lap("teeth roots " + json.dumps(REC["teethRoots"]))
+
 # ------------------------------------------------------------------ the shapes the template lacks
 for nm, mix in SPEECH["mixes"].items():
     d = np.zeros_like(V)
@@ -329,9 +366,27 @@ for side in ("left", "right"):
     add_part(Pb, fs, "brow", COL["brow"], (ti, bw))
 lap("brows")
 
-# ------------------------------------------------------------------ hair: a shell over the scalp
+# ------------------------------------------------------------------ under the jaw and the neck
+# the template's neck and shoulders are drawn in to a column under the ear; what lies under the jaw's edge goes with it,
+# so the jaw has an under-side and an angle. Faces wholly under the cut are dropped (they sit inside the collar).
+J = SC["jaw"]
+jl = np.array(J["edge"], dtype=float) * 1e-3                       # [y, z] of the jaw's under-edge in profile, chin to ear
+ncy, nr = J["neckMiddleYM"], J["neckRadiusM"]
+below = np.interp(V[:, 1], jl[:, 0], jl[:, 1]) - V[:, 2]            # how far under the jaw's edge
+tj = smooth(0.0, J["blendM"], below) * smooth(jl[0, 0] - 0.004, jl[0, 0] + 0.03, V[:, 1]) * skin
+dxy = V[:, :2] - np.array([0.0, ncy])
+r = np.maximum(np.linalg.norm(dxy, axis=1), 1e-9)
+r_new = r * (1 - tj) + np.minimum(r, nr) * tj
+V[:, 0] = dxy[:, 0] / r * r_new
+V[:, 1] = ncy + dxy[:, 1] / r * r_new
+cut = J["cutBelowEyeLineM"]
+gone_low = skin & (V[:, 2] < -cut)
+polys = [p for p in polys if not (skin[p[0]] and all(gone_low[i] for i in p))]
+REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "middleYM": ncy}
+# ------------------------------------------------------------------ hair: combed strands, a grid that runs along them
 Hh = SC["hair"]
 HL = np.array(Hh["hairline"], dtype=float) * 1e-3
+eb = Hh["earBox"]                                  # the ears carry no hair
 
 
 def signed_inside(P2, poly):
@@ -346,77 +401,169 @@ def signed_inside(P2, poly):
     return np.where(ins, d, -d)
 
 
-sd = np.full(len(V), -1.0)
-sd[sk_i] = signed_inside(V[sk_i][:, [1, 2]], HL)
-eb = Hh["earBox"]                                  # the ears carry no hair
-ear = (np.abs(V[:, 0]) > eb["xOver"]) & (V[:, 1] > eb["y"][0]) & (V[:, 1] < eb["y"][1]) & (V[:, 2] > eb["z"][0]) & (V[:, 2] < eb["z"][1])
-sd[ear] = -1.0
-hair_faces = [p for p in polys if skin[p[0]] and max(sd[i] for i in p) > -0.004]
-used = sorted({i for p in hair_faces for i in p})
-hm = {i: k for k, i in enumerate(used)}
-HV = V[used].copy(); HF = [tuple(hm[i] for i in p) for p in hair_faces]
-for _ in range(Hh["levels"]):
-    edge, newV, newF = {}, [], []
-    nV = len(HV)
+def hair_sd(Q):
+    sdv = signed_inside(Q[:, [1, 2]], HL)
+    on_ear = (np.abs(Q[:, 0]) > eb["xOver"]) & (Q[:, 1] > eb["y"][0]) & (Q[:, 1] < eb["y"][1]) & (Q[:, 2] > eb["z"][0]) & (Q[:, 2] < eb["z"][1])
+    sdv[on_ear | np.isnan(sdv)] = -1.0
+    return sdv
 
-    def mid(a, b):
-        key = (a, b) if a < b else (b, a)
-        if key not in edge:
-            edge[key] = nV + len(newV); newV.append((HV[a] + HV[b]) / 2)
-        return edge[key]
-    for f in HF:
-        m = [mid(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]
-        if len(f) == 4:
-            c = nV + len(newV); newV.append(HV[list(f)].mean(0))
-            for i in range(4):
-                newF.append((f[i], m[i], c, m[i - 1]))
+
+def far_hits(C, Dn, P, tr, chunk=96):
+    """for rays from C along each row of Dn: how far the farthest crossing of the triangles is (nan: none)."""
+    v0 = P[tr[:, 0]]; e1 = P[tr[:, 1]] - v0; e2 = P[tr[:, 2]] - v0
+    tv = C - v0
+    q = np.cross(tv, e1)
+    tq = (e2 * q).sum(1)
+    out = np.full(len(Dn), np.nan)
+    for a in range(0, len(Dn), chunk):
+        d = Dn[a:a + chunk]
+        pv = np.cross(d[:, None, :], e2[None])
+        det = (e1[None] * pv).sum(2)
+        ok = np.abs(det) > 1e-14
+        det = np.where(ok, det, 1.0)
+        u = (tv[None] * pv).sum(2) / det
+        v = (d[:, None, :] * q[None]).sum(2) / det
+        t = tq[None] / det
+        hit = ok & (u >= -1e-9) & (v >= -1e-9) & (u + v <= 1 + 1e-9) & (t > 0)
+        t = np.where(hit, t, -1.0)
+        best = t.max(1)
+        out[a:a + chunk] = np.where(best > 0, best, np.nan)
+    return out
+
+
+sd = np.full(len(V), -1.0)
+sd[sk_i] = hair_sd(V[sk_i])
+Ch = np.array([0.0, Hh["axisYZM"][0], Hh["axisYZM"][1]])        # the strands turn about a line through the ears
+# the sheet's own outlines: the profile's by the angle about that line, the front's as width by height
+OP = D["hair_profile_yz"].astype(float)
+th_o = np.degrees(np.arctan2(OP[:, 1] - Ch[2], -(OP[:, 0] - Ch[1])))
+th_o = np.where(th_o < -90, th_o + 360, th_o)
+r_o = np.hypot(OP[:, 1] - Ch[2], OP[:, 0] - Ch[1])
+o = np.argsort(th_o); th_o, r_o = th_o[o], r_o[o]
+FZ = D["hair_front_zw"].astype(float)
+fz, fw = FZ[::-1, 0], FZ[::-1, 1]                              # rising height
+crown_f = float(fz.max())
+z_e = Hh["sideFromZM"]
+w_side = float(np.interp(z_e, fz, fw))
+zs = np.linspace(Ch[2] + 0.012, crown_f, 240)
+xs = np.where(zs >= z_e, np.interp(zs, fz, fw), w_side)
+for _ in range(6):
+    xs[1:-1] = (xs[:-2] + 2 * xs[1:-1] + xs[2:]) / 4
+xs[-1] = 0.0
+ss = (zs - Ch[2]) / (crown_f - Ch[2])                           # the share of the way from the axis to the crown
+arc = np.r_[0, np.cumsum(np.hypot(np.diff(xs), np.diff(zs)))]
+n_half = int(round(arc[-1] / Hh["strandPitchM"])) * 3
+arc_c = np.linspace(arc[-1], 0, n_half + 1)                      # from the crown out to the side
+psi_half = np.arctan2(np.interp(arc_c, arc, xs), np.interp(arc_c, arc, zs) - Ch[2])
+psi_cols = np.r_[-psi_half[:0:-1], psi_half]                    # his right ... crown ... his left
+Mc = len(psi_cols)
+th_t = np.arange(-90.0, 270.01, 2.0)
+htr = stris[(V[stris][:, :, 2].max(1) > -0.16)]
+TT, PP = np.meshgrid(np.radians(th_t), psi_half, indexing="ij")
+dirs = np.stack([np.sin(PP), -np.cos(PP) * np.cos(TT), np.cos(PP) * np.sin(TT)], axis=-1).reshape(-1, 3)
+Rs_half = far_hits(Ch, dirs, V, htr).reshape(len(th_t), -1)
+Rs_tab = np.c_[Rs_half[:, :0:-1], Rs_half]
+sd_half = hair_sd(Ch + dirs * np.nan_to_num(Rs_half.reshape(-1), nan=0.0)[:, None]); sd_half[np.isnan(Rs_half.reshape(-1))] = -1.0
+sd_tab = np.c_[sd_half.reshape(len(th_t), -1)[:, :0:-1], sd_half.reshape(len(th_t), -1)]
+# the sheet's outer surface along each ray: the front outline's width kept, its height scaled to the profile's radius at that angle
+Ro_tab = np.zeros((len(th_t), Mc))
+for i, th in enumerate(th_t):
+    rp = np.interp(th, th_o, r_o)
+    ang = np.arctan2(xs, ss * rp); rr = np.hypot(xs, ss * rp)
+    oo = np.argsort(ang)
+    Ro_tab[i] = np.interp(np.abs(psi_cols), ang[oo], rr[oo])
+for j in range(Mc):                                              # holes in the table take the nearest value along the strand
+    col = Rs_tab[:, j]; bad = np.isnan(col)
+    if bad.all():
+        Rs_tab[:, j] = 0.1
+    elif bad.any():
+        Rs_tab[bad, j] = np.interp(th_t[bad], th_t[~bad], col[~bad])
+# each strand runs from the hairline to the hairline: the longest stretch of its turn that lies inside the hair
+ends = np.full((Mc, 2), np.nan)
+for j in range(Mc):
+    inside = sd_tab[:, j] > 0
+    best, i = (0, 0, 0), 0
+    while i < len(th_t):
+        if inside[i]:
+            k = i
+            while k + 1 < len(th_t) and inside[k + 1]:
+                k += 1
+            if k - i + 1 > best[0]:
+                best = (k - i + 1, i, k)
+            i = k + 1
         else:
-            newF += [(f[0], m[0], m[2]), (m[0], f[1], m[1]), (m[2], m[1], f[2]), (m[0], m[1], m[2])]
-    HV = np.vstack([HV, np.array(newV)]); HF = newF
-# a smoothing pass so the scalp's facets do not show through
-htris = tris_of(HF)
-C0 = np.array([0.0, 0.115, 0.03])
-dirn = HV - C0; dirn /= np.linalg.norm(dirn, axis=1)[:, None]
-hn = vnormals(HV, htris)
-dirn = dirn * 0.5 + hn * 0.5; dirn /= np.linalg.norm(dirn, axis=1)[:, None]
-hsd = signed_inside(HV[:, [1, 2]], HL)
-hear = (np.abs(HV[:, 0]) > eb["xOver"]) & (HV[:, 1] > eb["y"][0]) & (HV[:, 1] < eb["y"][1]) & (HV[:, 2] > eb["z"][0]) & (HV[:, 2] < eb["z"][1])
-hsd[hear] = -1.0
-ht = np.array(json.load(open(os.path.join(HERE, "vince.json")))["fit"]["hairThickM"]["byAngleDeg"])
-side_thick = json.load(open(os.path.join(HERE, "vince.json")))["fit"]["hairThickM"]["side"]
-ang = np.degrees(np.arctan2(HV[:, 2] - C0[2], -(HV[:, 1] - C0[1]))) % 360
-thick = np.interp(ang, ht[:, 0], ht[:, 1])
-sidew = smooth(0.055, 0.095, np.abs(HV[:, 0])) * smooth(60, 30, np.abs(ang - 90) - 30)
-lowside = smooth(0.06, 0.02, HV[:, 2])                      # at and under the eye line the hair is the thin side hair
-thick = thick * (1 - np.maximum(sidew, lowside * smooth(0.04, 0.08, np.abs(HV[:, 0])))) + side_thick * np.maximum(sidew, lowside * smooth(0.04, 0.08, np.abs(HV[:, 0])))
-rise = smooth(0.0, Hh["edgeM"], hsd)
-phi = np.arctan2(HV[:, 0], HV[:, 2] - C0[2] + 0.06)
-rad = np.hypot(HV[:, 0], HV[:, 2] - C0[2] + 0.06)
-groove = 0.5 - 0.5 * np.cos(phi * rad.mean() * 2 * math.pi / Hh["groovePitchM"])
-HP = HV + dirn * (rise * (thick - Hh["grooveDepthM"] * groove * smooth(0.002, 0.012, hsd)) - (1 - rise) * Hh["tuckM"])[:, None]
-# faces wholly outside the hairline are dropped
-keepf = [f for f in HF if max(hsd[i] for i in f) > -0.001]
-usedh = sorted({i for f in keepf for i in f}); hm2 = {i: k for k, i in enumerate(usedh)}
-add_part(HP[usedh], [tuple(hm2[i] for i in f) for f in keepf], "hair", COL["hair"], None)
-REC["hair"] = {"points": len(usedh), "faces": len(keepf)}
+            i += 1
+    if best[0] < 3:
+        continue
+    _, i0, i1 = best
+    a, b = th_t[i0], th_t[i1]
+    if i0 > 0 and sd_tab[i0 - 1, j] > -0.5:
+        a = th_t[i0] - 2.0 * sd_tab[i0, j] / (sd_tab[i0, j] - sd_tab[i0 - 1, j])
+    if i1 + 1 < len(th_t) and sd_tab[i1 + 1, j] > -0.5:
+        b = th_t[i1] + 2.0 * sd_tab[i1, j] / (sd_tab[i1, j] - sd_tab[i1 + 1, j])
+    ends[j] = (a, b)
+okc = ~np.isnan(ends[:, 0])
+for _ in range(2):                                               # the ends run smoothly from strand to strand
+    e2 = ends.copy()
+    for j in range(1, Mc - 1):
+        if okc[j - 1] and okc[j] and okc[j + 1]:
+            e2[j] = (ends[j - 1] + 2 * ends[j] + ends[j + 1]) / 4
+    ends = e2
+nrow = Hh["rows"]
+tt = np.linspace(0, 1, nrow)
+uu = tt - Hh["endsCloser"] * np.sin(2 * math.pi * tt) / (2 * math.pi)
+rng_h = np.random.default_rng(Hh["seed"])
+depth_j = Hh["grooveDepthM"] * rng_h.uniform(0.55, 1.5, Mc)
+phase = np.cumsum(rng_h.normal(0, 0.35, Mc))
+HP = np.zeros((nrow, Mc, 3)); Hsd = np.zeros((nrow, Mc))
+
+
+def table(tab, th, jj):
+    fi = np.clip((th - th_t[0]) / 2.0, 0, len(th_t) - 1.001); i0 = fi.astype(int); fa = fi - i0
+    j0 = np.clip(jj.astype(int), 0, Mc - 2); fb = np.clip(jj - j0, 0, 1)
+    return (tab[i0, j0] * (1 - fa) + tab[i0 + 1, j0] * fa) * (1 - fb) + (tab[i0, j0 + 1] * (1 - fa) + tab[i0 + 1, j0 + 1] * fa) * fb
+
+
+for j in range(Mc):
+    if not okc[j]:
+        continue
+    th = ends[j, 0] + uu * (ends[j, 1] - ends[j, 0])
+    jj = j + Hh["wander"] * np.sin(2 * math.pi * (1.2 * tt + phase[j])) * np.sin(math.pi * tt)       # a strand wanders a little, never at its ends
+    psi = np.interp(jj, np.arange(Mc), psi_cols)
+    tr_, ps_ = np.radians(th), psi
+    dv = np.stack([np.sin(ps_), -np.cos(ps_) * np.cos(tr_), np.cos(ps_) * np.sin(tr_)], axis=1)
+    Rs = table(Rs_tab, th, jj)
+    Q = Ch + dv * Rs[:, None]
+    sdq = np.maximum(hair_sd(Q), 0.0)
+    sdq[0] = sdq[-1] = 0.0
+    low = smooth(0.075, 0.03, Q[:, 2]) * smooth(0.04, 0.085, np.abs(Q[:, 0]))
+    tmax = Hh["thickMostM"] - (Hh["thickMostM"] - Hh["thickSideM"]) * np.maximum(low, 0.8 * smooth(170, 215, th))
+    T = np.clip(table(Ro_tab, th, jj) - Rs, Hh["thickLeastM"], tmax)
+    e = smooth(0.0, Hh["edgeM"], sdq) ** 0.6
+    g = depth_j[j] * e if j % 3 == 0 else 0.0
+    HP[:, j] = Ch + dv * (Rs + e * T - (1 - e) * Hh["tuckM"] - g)[:, None]
+    Hsd[:, j] = sdq
+hv, hf, idx = [], [], -np.ones((nrow, Mc), dtype=np.int64)
+for j in range(Mc):
+    if okc[j]:
+        for i in range(nrow):
+            idx[i, j] = len(hv); hv.append(HP[i, j])
+for j in range(Mc - 1):
+    if okc[j] and okc[j + 1]:
+        for i in range(nrow - 1):
+            hf.append((idx[i, j], idx[i + 1, j], idx[i + 1, j + 1], idx[i, j + 1]))
+hv = np.array(hv)
+q = hf[len(hf) // 2]
+if np.cross(hv[q[1]] - hv[q[0]], hv[q[2]] - hv[q[0]]) @ (hv[q[0]] - Ch) < 0:
+    hf = [f[::-1] for f in hf]
+add_part(hv, hf, "hair", COL["hair"], None)
+REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // 3), "rowsAlongAStrand": nrow,
+               "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
 under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
 polys = [p for p in polys if not all(under[i] for i in p)]
-lap(f"hair {len(usedh)} points")
+lap(f"hair {len(hv)} points")
 
-# the neck ends inside the collar: the template's shoulders are drawn in to a plain stump and stop at the cut
-cut, nr = SC["neckCutBelowEyeLineM"], SC["neckRadiusM"]
-lowm = skin & (V[:, 2] < -(cut - 0.04))
-ring = skin & (np.abs(V[:, 2] + (cut - 0.04)) < 0.008)
-nc = np.array([0.0, (V[ring, 1].min() + V[ring, 1].max()) / 2])
-t = smooth(-(cut - 0.04), -cut, V[lowm, 2])
-dxy = V[lowm][:, :2] - nc
-r = np.maximum(np.linalg.norm(dxy, axis=1), 1e-9)
-r_new = r * (1 - t) + np.minimum(r, nr) * t
-V[lowm, 0] = nc[0] + dxy[:, 0] / r * r_new
-V[lowm, 1] = nc[1] + dxy[:, 1] / r * r_new
-V[lowm, 2] = np.maximum(V[lowm, 2], -cut - 0.012)
-REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "middleYM": float(nc[1])}
 # ------------------------------------------------------------------ all parts into one head
 nV0 = len(V)
 allV = np.vstack([V] + ADD_V)
@@ -533,6 +680,8 @@ for k in NAMES:
 REC["eyeballThroughLid"] = bt
 low = allV[skin2][allV[skin2][:, 2] < allV[skin2][:, 2].min() + 0.02]
 REC["neckMiddleM"] = [round(float(x), 5) for x in (low.min(0) + low.max(0)) / 2]
+REC["mountStepM"] = [0.0, round(-(REC["neckMiddleM"][1] - SC["mount"]["neckBehindMountM"]), 5), 0.0]
+REC["mountStepNote"] = "the head file's root node sits this far from the body's head mount (builder frame, -y is forward): the head's neck middle less the body's stated neck place"
 REC["neckNote"] = "the middle of the lowest 20 mm of the neck, from the point between the eyeballs"
 REC["points"] = {p: int((allpart == p).sum()) for p in sorted(set(allpart))}
 REC["points"]["all"] = int(len(allV))

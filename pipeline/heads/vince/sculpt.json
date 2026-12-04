@@ -32,20 +32,27 @@
     "thickM": 0.0044, "along": 30, "across": 8
   },
   "hair": {
-    "note": "the hair is a shell over the scalp. hairline: the edge of the hair on P2 as [y, z] mm (y back from the eye middle), walked from the front top round the temple, the sideburn, over and behind the ear to the nape; everything above and behind it is hair",
-    "hairline": [[-70, 114], [66, 114], [52, 60], [48, 8], [58, -24], [90, -24], [104, 2], [122, 20], [168, 16], [166, -60], [150, -118], [320, -118], [320, 320], [-70, 320]],
-    "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.022]}, "edgeM": 0.004, "levels": 1, "groovePitchM": 0.011, "grooveDepthM": 0.0016, "tuckM": 0.004
+    "note": "the hair is a grid of combed strands that turn about a line through the ears (axisYZM), each from the hairline to the hairline; its outer surface is the sheets' own outline (P2's profile, F2's width) held between thickLeastM and thickMostM off the scalp. hairline: the edge of the hair on P2 as [y, z] mm (y back from the eye middle), walked from the front middle up to the temple corner, down the temple, round the sideburn, up the front of the ear, over it, down behind it to the nape; everything above and behind it is hair",
+    "hairline": [[-80, 100], [-40, 104], [73, 126], [58, 55], [61, -6], [66, -34], [100, -40], [112, -20], [116, 10], [130, 24], [160, 26], [180, 14], [183, -30], [172, -80], [160, -118], [330, -118], [330, 330], [-80, 330]],
+    "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
+    "axisYZM": [0.143, -0.033], "sideFromZM": 0.03, "strandPitchM": 0.009, "rows": 32, "endsCloser": 0.55, "seed": 11, "grooveDepthM": 0.002, "wander": 0.5,
+    "thickMostM": 0.036, "thickSideM": 0.013, "thickLeastM": 0.005, "edgeM": 0.009, "tuckM": 0.0015
   },
+  "jaw": {
+    "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
+    "edge": [[-21, -185], [10, -182], [50, -166], [95, -130], [118, -100], [130, -88], [165, -100], [195, -126], [260, -126]],
+    "neckMiddleYM": 0.108, "neckRadiusM": 0.06, "blendM": 0.026, "cutBelowEyeLineM": 0.26
+  },
+  "mount": {"note": "STATED by pipeline/blender/vince/body.json standinHead.neckCy: the body's neck stands this far behind its head mount. The head file's root node steps forward (Blender -Y) by the head's own neck middle less this, so the neck meets the collar with the head's origin on vince_head_mount.", "neckBehindMountM": 0.010},
   "toothpick": {
     "note": "held between the lips left of the middle; the way it points [x, y, z]; metres",
     "atX": 0.027, "dir": [0.6, -0.68, -0.26], "lengthM": 0.066, "insideM": 0.012, "radiusM": 0.0013, "sides": 8,
     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
   },
-  "neckCutBelowEyeLineM": 0.205, "neckRadiusM": 0.06,
   "tongue": {"outTaperM": 0.03},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
-    "skin": [222, 168, 140], "hair": [34, 33, 34], "brow": [40, 36, 36], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
-    "mouth_interior": [52, 20, 20], "eye": [236, 230, 218], "iris": [58, 36, 26], "pupil": [8, 7, 7], "toothpick": [214, 170, 112]
+    "skin": [206, 150, 128], "hair": [34, 33, 34], "brow": [40, 36, 36], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+    "mouth_interior": [52, 20, 20], "eye": [224, 214, 200], "iris": [58, 36, 26], "pupil": [8, 7, 7], "toothpick": [214, 170, 112]
   }
 }

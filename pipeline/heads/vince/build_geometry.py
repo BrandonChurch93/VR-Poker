@@ -402,7 +402,7 @@ for kname, d in shapes.items():
     new_shapes[kname] = nd
 lap("shapes carried through the warp")
 np.savez_compressed(os.path.join(OUT, "warped.npz"), verts=W, template=V, part=part.astype(str), polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in polys]),
-                    P_t=P_t, S_xz=S_xz, on_skin=on_skin, **{"shape_" + k: v.astype(np.float32) for k, v in new_shapes.items()},
+                    P_t=P_t, S_xz=S_xz, on_skin=on_skin, hair_profile_yz=out_pts, hair_front_zw=np.c_[hz, hw], **{"shape_" + k: v.astype(np.float32) for k, v in new_shapes.items()},
                     **{"plain_" + k: v.astype(np.float32) for k, v in shapes.items()})
 json.dump(REC, open(os.path.join(OUT, "fit.json"), "w"), indent=1)
 

@@ -36,7 +36,7 @@ CHANGES = len([l for l in git("status", "--porcelain", "--untracked-files=no").s
 
 def record(name, what, extra=None):
     r = {"made": datetime.datetime.now(datetime.timezone.utc).strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_builder", "commit": COMMIT,
-         "changes": f"+{CHANGES} changes" if CHANGES else "0", "what": what, "engine": "Cycles, CPU", "light": "one soft area light from his upper right front, a dim even fill from all round (world 0.35), plain mid-grey behind",
+         "changes": f"+{CHANGES} changes" if CHANGES else "0", "what": what, "engine": "Cycles, CPU", "light": "one soft area light from his upper left front (the side F2 is lit from), a dim even fill from all round (world 0.35), plain mid-grey behind",
          "filmSha256": sha(FILM), "roughSha256": sha(ROUGH), "sha256": sha(os.path.join(OUT, name))}
     r.update(extra or {})
     json.dump(r, open(os.path.join(OUT, name + ".record.json"), "w"), indent=1)
@@ -129,7 +129,7 @@ M = {
     "partsFilm": R["points"],
     "fit": {"warp": FITJ["warp"], "constraints": FITJ["constraints"], "front": FITJ["front"], "prescale": FITJ["prescale"]},
     "eyes": R["eyes"], "restMix": {k: R["restMix"][k] for k in ("aimOpenHeightM", "sheetOpenHeightM", "blinkAtRest")}, "blink": R["blink"], "lids": R["lids"],
-    "toothpick": R["toothpick"], "neckMiddleM": R["neckMiddleM"],
+    "toothpick": R["toothpick"], "neckMiddleM": R["neckMiddleM"], "mountStepM": R["mountStepM"], "mountStepNote": R["mountStepNote"], "teethRoots": R["teethRoots"], "hair": R["hair"],
     "stretch": {"note": "per shape at 1, skin triangles that move: the largest and 99th-percentile longest stretch, the smallest shortest stretch; 1 = no change. Film head.",
                 "worst": sorted([r for r in R["stretch"] if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[:8], "all": R["stretch"]},
     "through": {"note": "film head. teethTongue: points of teeth or tongue that sit inside the flesh of a lip or cheek (a ray to the front crosses skin or mouth lining an odd number of times), each shape alone at 1, the rest's own count taken off. eyeball: skin points inside an eyeball.",

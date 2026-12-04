@@ -174,6 +174,12 @@ def export(H, names, path, ball_rings):
     objs = build_objects(H, names, ball_rings)
     pose(H, objs, {})
     head = objs["head"]
+    # the root carries the head's own step from the body's mount (see sculpt.json "mount")
+    root = bpy.data.objects.new("vince_head", None)
+    bpy.context.scene.collection.objects.link(root)
+    root.location = tuple(GEO["record"]["mountStepM"])
+    root["mountStepM"] = [float(x) for x in GEO["record"]["mountStepM"]]
+    head.parent = root
     head["eyeTurnDegrees"] = {k: float(v) for k, v in LOOK["eyeTurnDegrees"].items()}
     head["blinkShutAt"] = {("left" if s == "L" else "right"): (v["shut_at"] if v["shut_at"] is not None else -1.0) for s, v in GEO["lids"].items()}
     head["partNumbers"] = dict(PART_NUMBER)
@@ -326,9 +332,9 @@ def studio(samples):
     nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
     sc.world = w
     L = bpy.data.lights.new("key", "AREA")
-    L.energy, L.size = 150, 2.2
+    L.energy, L.size = 95, 2.2
     lo = bpy.data.objects.new("key", L)
-    lo.location = (-1.3, -1.8, 1.3)
+    lo.location = (1.3, -1.8, 1.3)
     sc.collection.objects.link(lo)
     lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     cam = bpy.data.cameras.new("cam")
@@ -378,8 +384,10 @@ def main():
     arm = bpy.data.objects["Armature"]
     bpy.context.view_layer.update()
     # the body is brought to the head (the head stays level at the origin, so every view is the sheet's own)
-    neck = GEO["record"].get("neckMiddleM", [0, 0, 0])
-    off = Matrix.Translation((0.0, neck[1] - 0.010, 0.0))
+    # the head keeps the origin so every view is the sheet's own; the body stands where the page puts it under the head:
+    # its mount at the head's root, which sits the file's own step from the head (so the body is set back by that step)
+    step = GEO["record"]["mountStepM"]
+    off = Matrix.Translation((-step[0], -step[1], -step[2]))
     mw = mount.matrix_world.copy()
     rot = mw.to_quaternion().to_matrix().to_4x4(); loc = Matrix.Translation(mw.translation)
     arm.matrix_world = off @ (loc @ rot).inverted() @ arm.matrix_world
