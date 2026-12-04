@@ -97,12 +97,9 @@ export function poseClayHand(
   for (const [name, b] of Object.entries(bones)) {
     b.quaternion.copy(restQ[name]);
   }
-  const safeQ = qSafe(wrist.q);
-  root.position.set(
-    Number.isFinite(wrist.p[0]) ? wrist.p[0] : 0,
-    Number.isFinite(wrist.p[1]) ? wrist.p[1] : 0,
-    Number.isFinite(wrist.p[2]) ? wrist.p[2] : 0,
-  );
+  const safeCoord = (v: number | undefined): number => (typeof v === "number" && Number.isFinite(v) && Math.abs(v) <= 1e6 ? v : 0);
+  const safeQ = wrist?.q ? qSafe(wrist.q) : ([0, 0, 0, 1] as const);
+  root.position.set(safeCoord(wrist?.p?.[0]), safeCoord(wrist?.p?.[1]), safeCoord(wrist?.p?.[2]));
   root.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
   root.updateMatrixWorld(true);
 
@@ -110,7 +107,7 @@ export function poseClayHand(
 
   const rotateBoneWristAxis = (boneName: string, wristAxis: Vec3, angleRad: number) => {
     const b = bones[boneName];
-    if (!b || !b.parent || Math.abs(angleRad) < 1e-6) return;
+    if (!b || !b.parent || !Number.isFinite(angleRad) || Math.abs(angleRad) < 1e-6) return;
     scratch.axis.set(wristAxis[0], wristAxis[1], wristAxis[2]).normalize().applyQuaternion(root.quaternion);
     scratch.qDeltaWorld.setFromAxisAngle(scratch.axis, angleRad);
     b.parent.updateMatrixWorld(true);

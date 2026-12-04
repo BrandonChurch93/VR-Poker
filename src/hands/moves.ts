@@ -17,19 +17,25 @@ import { emptyReader } from "./state";
 import { moreOf } from "./system";
 import { handsTuning as T } from "./tuning";
 
+const MAX_VALID_TICK = 1e9;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 const MEN: readonly ManName[] = ["Donnie", "Vince", "Sal"];
 
-export const movesSystem = (port: TablePort): System => ({
+export const movesSystem = (port: TablePort): System => {
+  let lastValidTick = 0;
+  return {
   name: "moves",
   slot: "moves",
   init(world) {
     standIn("hands.move-reading");
+    lastValidTick = 0;
     moreOf(world).reader = emptyReader();
     world.hands.reading = [];
     world.hands.moves = [];
   },
-  step(world: World, inputs, tick, ctx) {
+  step(world: World, inputs, rawTick, ctx) {
+    const tick = Number.isFinite(rawTick) && rawTick >= 0 && rawTick <= MAX_VALID_TICK ? rawTick : lastValidTick;
+    if (tick === rawTick) lastValidTick = tick;
     const more = moreOf(world);
     const r = more.reader;
     const out: PlayerInput[] = [];
@@ -191,4 +197,5 @@ export const movesSystem = (port: TablePort): System => ({
     world.hands.moves = out;
     world.hands.reading = reading;
   },
-});
+};
+};

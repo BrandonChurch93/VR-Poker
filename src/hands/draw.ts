@@ -6,7 +6,8 @@
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
-import { HAND_SIDES, type FrameInfo, type HandSide, type Stage, type World } from "../core/world";
+import { HAND_SIDES, type FiveFingers, type FrameInfo, type HandSide, type Pose, type Stage, type Vec3, type World } from "../core/world";
+import { clamp01, qSafe } from "./math";
 import { JOINT_NAMES, jointsOf } from "./skeleton";
 
 const COLOUR = { left: 0xc9a27c, right: 0xd1ab85, watch: 0x2b2b2b } as const;
@@ -133,6 +134,18 @@ export const buildHands = (stage: Stage): HandsDrawer => {
   stage.standIn("hands.left-hand", left.group);
   stage.standIn("hands.right-hand", right.group);
   const drawn = { left, right };
+  const lastGood: Record<HandSide, { p: Vec3; q: Pose["q"] }> = {
+    left: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+    right: { p: [0, 0, 0], q: [0, 0, 0, 1] },
+  };
+  const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
+    Array.isArray(v) &&
+    Number.isFinite(v[0]) &&
+    Number.isFinite(v[1]) &&
+    Number.isFinite(v[2]) &&
+    Math.abs(v[0]) <= 1e6 &&
+    Math.abs(v[1]) <= 1e6 &&
+    Math.abs(v[2]) <= 1e6;
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
   let disposed = false;
@@ -141,7 +154,19 @@ export const buildHands = (stage: Stage): HandsDrawer => {
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const d = drawn[side];
-      const j = jointsOf(side, hand.wrist, hand.pinch, hand.curl);
+      const safeP: Vec3 = finiteBounded3(hand?.wrist?.p) ? [hand.wrist.p[0], hand.wrist.p[1], hand.wrist.p[2]] : lastGood[side].p;
+      const safeQ = hand?.wrist?.q ? qSafe(hand.wrist.q) : lastGood[side].q;
+      lastGood[side] = { p: safeP, q: safeQ };
+      const safeWrist: Pose = { p: safeP, q: safeQ };
+      const safePinch = clamp01(hand?.pinch ?? 0);
+      const safeCurl: FiveFingers = [
+        clamp01(hand?.curl?.[0] ?? 0),
+        clamp01(hand?.curl?.[1] ?? 0),
+        clamp01(hand?.curl?.[2] ?? 0),
+        clamp01(hand?.curl?.[3] ?? 0),
+        clamp01(hand?.curl?.[4] ?? 0),
+      ];
+      const j = jointsOf(side, safeWrist, safePinch, safeCurl);
       d.joints.forEach((m, i) => m.position.set(j[i * 7], j[i * 7 + 1], j[i * 7 + 2]));
       d.bones.forEach((m, i) => {
         const [from, to] = BONES[i];
@@ -149,14 +174,14 @@ export const buildHands = (stage: Stage): HandsDrawer => {
         b.set(j[to * 7], j[to * 7 + 1], j[to * 7 + 2]);
         m.position.copy(a).add(b).multiplyScalar(0.5);
         const length = a.distanceTo(b);
-        m.scale.set(1, Math.max(length, 1e-6), 1);
-        if (length > 1e-9) m.quaternion.setFromUnitVectors(UP, b.sub(a).divideScalar(length));
+        m.scale.set(1, Number.isFinite(length) ? Math.max(length, 1e-6) : 1e-6, 1);
+        if (Number.isFinite(length) && length > 1e-9) m.quaternion.setFromUnitVectors(UP, b.sub(a).divideScalar(length));
       });
-      d.palm.quaternion.set(hand.wrist.q[0], hand.wrist.q[1], hand.wrist.q[2], hand.wrist.q[3]);
+      d.palm.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
       d.palm.position.set(DRAWN.palmAtM[0], DRAWN.palmAtM[1], DRAWN.palmAtM[2]).applyQuaternion(d.palm.quaternion);
-      d.palm.position.x += hand.wrist.p[0];
-      d.palm.position.y += hand.wrist.p[1];
-      d.palm.position.z += hand.wrist.p[2];
+      d.palm.position.x += safeP[0];
+      d.palm.position.y += safeP[1];
+      d.palm.position.z += safeP[2];
     }
   };
   return Object.assign(drawFn, {

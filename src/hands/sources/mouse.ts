@@ -115,9 +115,18 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const ticks = (seconds: number) => Math.max(1, Math.round(seconds * hz));
   const feltY = c.seat.tableHeightM;
   const headAt: Vec3 = [0, c.seat.eyeHeightM, c.seat.tableDiameterM / 2 + 0.3];
-  const tanHalf = Math.tan((((options.fovDegrees ?? keys.numbers.fovDegrees) * Math.PI) / 180) / 2);
-  const aspect = options.aspect ?? keys.numbers.aspect;
+  const fovDeg =
+    options.fovDegrees !== undefined && Number.isFinite(options.fovDegrees) && options.fovDegrees > 1 && options.fovDegrees < 179
+      ? options.fovDegrees
+      : keys.numbers.fovDegrees;
+  const tanHalf = Math.tan(((fovDeg * Math.PI) / 180) / 2);
+  const aspect =
+    options.aspect !== undefined && Number.isFinite(options.aspect) && options.aspect > 0
+      ? options.aspect
+      : keys.numbers.aspect;
   const N = keys.numbers;
+  const MAX_VALID_TICK = 1e9;
+  const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
   const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, upWaiting: false });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
@@ -125,7 +134,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const toTable = norm(sub([0, feltY, 0.12], headAt));
   const downOf = (v: Vec3) => Math.atan2(-v[1], Math.hypot(v[0], v[2]));
   const limit = (N.lookPitchDegrees * Math.PI) / 180;
-  const startPitch = options.ahead ? clamp(downOf(toTable) - downOf(norm(options.ahead)), -limit, limit) : 0;
+  const validAhead =
+    options.ahead !== undefined &&
+    Number.isFinite(options.ahead[0]) &&
+    Number.isFinite(options.ahead[1]) &&
+    Number.isFinite(options.ahead[2]) &&
+    len(options.ahead) > 1e-9;
+  const startPitch = validAhead ? clamp(downOf(toTable) - downOf(norm(options.ahead!)), -limit, limit) : 0;
   let s: State = { tick: -1, active: "right", x: 0, y: -0.2, button: false, looking: false, yaw: 0, pitch: startPitch, watchUp: false, left: hand("left"), right: hand("right") };
 
   // ---- the eyes: looking at the middle of the table, turned by a drag on empty space ----
@@ -140,10 +155,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return norm(add(cam.forward, add(scale(cam.right, s.x * tanHalf * aspect), scale(cam.up, s.y * tanHalf))));
   };
   const screenOf = (point: Vec3): [number, number] | null => {
+    if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1]) || !Number.isFinite(point[2])) return null;
     const cam = camera();
     const d = sub(point, headAt);
     const z = dot(d, cam.forward);
-    if (z <= 1e-6) return null;
+    if (!Number.isFinite(z) || z <= 1e-6) return null;
     return [dot(d, cam.right) / z / (tanHalf * aspect), dot(d, cam.up) / z / tanHalf];
   };
   /** Where the pointer meets the felt (kept on the table and on the player's reach). */
@@ -329,6 +345,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const side = s.active;
     const h = s[side];
     if (event.type === "move") {
+      if (!Number.isFinite(event.x) || !Number.isFinite(event.y)) return;
       if (s.looking) {
         s.yaw = clamp(s.yaw - (event.x - s.x) * ((N.lookYawDegrees * Math.PI) / 180), (-N.lookYawDegrees * Math.PI) / 180, (N.lookYawDegrees * Math.PI) / 180);
         s.pitch = clamp(s.pitch + (event.y - s.y) * ((N.lookPitchDegrees * Math.PI) / 180), (-N.lookPitchDegrees * Math.PI) / 180, (N.lookPitchDegrees * Math.PI) / 180);
@@ -359,6 +376,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         } else h.upWaiting = true;
       }
     } else if (event.type === "wheel") {
+      if (!Number.isFinite(event.dy)) return;
       const notches = -event.dy / N.wheelUnitsPerNotch;
       if (event.shift) turn(side, notches >= 0 ? 1 : -1);
       else lift(side, notches * N.wheelMetresPerNotch);
@@ -513,6 +531,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   return {
     name: "mouse",
     push(tick, event) {
+      if (!isValidTick(tick)) return;
       // kept in the order of their ticks; within a tick, in the order given
       let i = queue.length;
       while (i > 0 && queue[i - 1].tick > tick) i--;
@@ -521,11 +540,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     screenOf,
     active: () => s.active,
     at(tick: number, world: Readonly<World>): Inputs {
-      while (s.tick < tick) {
-        s.tick++;
-        stepOnce(world);
+      if (isValidTick(tick)) {
+        const targetTick = Math.floor(tick);
+        while (s.tick < targetTick) {
+          s.tick++;
+          stepOnce(world);
+        }
       }
-      return { tick, head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
+      return { tick: Math.max(0, s.tick), head: { p: headAt, q: tidyQ(headTurn()) }, hands: { left: input("left"), right: input("right") }, presses: [] };
     },
     save: () => JSON.parse(JSON.stringify({ s, queue })),
     load(state: unknown) {

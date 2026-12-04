@@ -157,8 +157,10 @@ export const OPEN_GAP = dist(thumbChain("right", 0)[3], fingerChain("right", 1, 
 /** The curls the fingers really show: a pinch brings thumb and index together whatever their own curl says, and thumb/index tips never pass into each other (< 2 * tipRadius). */
 export const shownCurls = (pinch: number, curl: FiveFingers): FiveFingers => {
   const p = clamp01(pinch);
-  let tc = clamp01(curl[0] + (PINCH.thumb - curl[0]) * p);
-  let ic = clamp01(curl[1] + (PINCH.index - curl[1]) * p);
+  const c0 = clamp01(curl?.[0] ?? 0);
+  const c1 = clamp01(curl?.[1] ?? 0);
+  let tc = clamp01(c0 + (PINCH.thumb - c0) * p);
+  let ic = clamp01(c1 + (PINCH.index - c1) * p);
   const minGap = 2 * HAND.tipRadius;
   if (dist(thumbChain("right", tc)[3], fingerChain("right", 1, ic)[3]) < minGap) {
     // Gently pull index back until thumb and index pads stay clear (>= 2 * tipRadius)
@@ -171,7 +173,7 @@ export const shownCurls = (pinch: number, curl: FiveFingers): FiveFingers => {
     }
     ic = lo;
   }
-  return [tc, ic, clamp01(curl[2]), clamp01(curl[3]), clamp01(curl[4])];
+  return [tc, ic, clamp01(curl?.[2] ?? 0), clamp01(curl?.[3] ?? 0), clamp01(curl?.[4] ?? 0)];
 };
 
 export interface HandPoints {

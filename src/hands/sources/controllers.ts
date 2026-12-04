@@ -5,7 +5,15 @@ import { standIn } from "../../core/parts";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Vec3, World } from "../../core/world";
 import { clamp01, qSafe, toRoom } from "../math";
 
-const finite3 = (v: Vec3): boolean => Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+const MAX_VALID_TICK = 1e9;
+const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
+  Array.isArray(v) &&
+  Number.isFinite(v[0]) &&
+  Number.isFinite(v[1]) &&
+  Number.isFinite(v[2]) &&
+  Math.abs(v[0]) <= 1e6 &&
+  Math.abs(v[1]) <= 1e6 &&
+  Math.abs(v[2]) <= 1e6;
 
 /** From a controller's grip to the wrist of the hand that holds it, in the grip's frame, metres. A stand-in number. */
 export const GRIP_TO_WRIST: [number, number, number] = [0, 0.02, 0.07];
@@ -17,7 +25,7 @@ export interface ControllerState {
   squeeze: number;
 }
 export const controllerHand = (_side: HandSide, state: ControllerState, last: HandInput): HandInput => {
-  if (!state.grip || !finite3(state.grip.p)) return { tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null };
+  if (!state?.grip || !finiteBounded3(state.grip.p)) return { tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null };
   const q = qSafe(state.grip.q);
   const trigger = clamp01(state.trigger);
   const squeeze = clamp01(state.squeeze);
@@ -35,9 +43,10 @@ export const controllerHands = (read: (tick: number, world: Readonly<World>) => 
   return {
     name: "controllers",
     at(tick, world) {
-      const f = read(tick, world);
-      const head: Pose = finite3(f.head.p) ? { p: [f.head.p[0], f.head.p[1], f.head.p[2]], q: qSafe(f.head.q) } : last.head;
-      last = { tick, head, hands: { left: controllerHand("left", f.left, last.hands.left), right: controllerHand("right", f.right, last.hands.right) }, presses: [] };
+      const safeTick = Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK ? tick : last.tick;
+      const f = read(safeTick, world);
+      const head: Pose = f?.head && finiteBounded3(f.head.p) ? { p: [f.head.p[0], f.head.p[1], f.head.p[2]], q: qSafe(f.head.q) } : last.head;
+      last = { tick: safeTick, head, hands: { left: controllerHand("left", f.left, last.hands.left), right: controllerHand("right", f.right, last.hands.right) }, presses: [] };
       return last;
     },
   };
