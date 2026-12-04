@@ -268,9 +268,12 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
       let bl: number;
 
       if (kind === "soft") {
-        // Understated warm-dark matte film-caption strip: subtle paper/felt grain, zero glossy border.
-        const fine = (valueAt(salt + 7, x >> 1, y >> 1) - 0.5) * 0.035;
-        const mul = (1.04 - ny * 0.08) * (1 + m * 0.8 + fine);
+        // Matte warm-dark linen/paper film-caption strip: subtle woven grain & organic matte variation, zero glossy toast chrome.
+        const weave = Math.sin(x * 1.65) * 0.018 + Math.sin(y * 1.65) * 0.018;
+        const fine = (valueAt(salt + 7, x >> 1, y >> 1) - 0.5) * 0.055;
+        const edgeN = 0.7 + mottleAt(x, y, cell * 1.1, salt + 3) * 0.6;
+        const edgeWear = 1 - 0.14 * edgeN * (1 - Math.min(1, inside / (capPx * 0.9))) ** 2;
+        const mul = edgeWear * (1.03 - ny * 0.06) * (1 + m * 0.95 + weave + fine);
         r = b.ground[0] * mul;
         g = b.ground[1] * mul;
         bl = b.ground[2] * mul;

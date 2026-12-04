@@ -49,12 +49,13 @@ const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by:
   return Math.hypot(pax - bax * h, pay - bay * h);
 };
 
-/** Smooth capsule ridge along a segment. */
+/** C1-smooth capsule ridge along a segment (zero infinite-slope edge artifacts). */
 const ridge = (px: number, py: number, ax: number, ay: number, bx: number, by: number, rad: number): number => {
   const d = segDist(px, py, ax, ay, bx, by);
   if (d >= rad) return 0;
   const t = d / rad;
-  return Math.sqrt(1 - t * t);
+  const w = 1 - t * t;
+  return w * w;
 };
 
 /** Smooth elliptical signed distance (negative inside). */
@@ -100,10 +101,10 @@ const faceHeight = (who: Who, x: number, y: number): number => {
     h += gauss(x, y, 0, 0.42, 0.28, 0.1) * 0.12;
     // Forehead horizontal worry creases
     h -= Math.sin(y * 38) * gauss(x, y, 0, -0.34, 0.24, 0.08) * 0.015;
-    // Heavy furrowed brow shelf + central vertical frown crease
-    h += ridge(x, y, -0.3, -0.17, -0.05, -0.13, 0.075) * 0.12;
-    h += ridge(x, y, 0.05, -0.13, 0.3, -0.17, 0.075) * 0.12;
-    h -= ridge(x, y, 0, -0.22, 0, -0.1, 0.03) * 0.05;
+    // Heavy furrowed brow shelf + soft central vertical frown crease (smoothly blended above nose bridge)
+    h += ridge(x, y, -0.3, -0.17, -0.055, -0.135, 0.078) * 0.12;
+    h += ridge(x, y, 0.055, -0.135, 0.3, -0.17, 0.078) * 0.12;
+    h -= gauss(x, y, 0, -0.175, 0.028, 0.05) * 0.032;
     // Carved eye sockets
     h -= gauss(x, y, -0.18, -0.07, 0.11, 0.085) * 0.13;
     h -= gauss(x, y, 0.18, -0.07, 0.11, 0.085) * 0.13;
@@ -267,11 +268,14 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
   const pxSize = 2 / s;
   const aa = (d: number) => clamp(0.5 - d / (pxSize * 1.35));
   const eps = 0.014;
+  // Tighter bust crop (~15% closer) so Sal's face + cigar and Vince/Donnie read larger at seat distance.
+  const cropZoom = 0.85;
+  const cropY = 0.03;
 
   for (let y = 0; y < s; y++) {
-    const ny = ((y + 0.5) / s) * 2 - 1;
+    const ny = (((y + 0.5) / s) * 2 - 1) * cropZoom + cropY;
     for (let x = 0; x < s; x++) {
-      const nx = ((x + 0.5) / s) * 2 - 1;
+      const nx = (((x + 0.5) / s) * 2 - 1) * cropZoom;
       const g = fbm(nx, ny, salt);
 
       // 1. Moody warm-dark back-room backdrop behind the puppet (warm walnut wall + soft lamp halo).
@@ -416,9 +420,9 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
         const fnx = -dhx * invLen;
         const fny = -dhy * invLen;
         const fnz = 1.35 * invLen;
-        // Cavity ambient occlusion from local Laplacian + contour edge darkening
+        // Cavity ambient occlusion from local Laplacian + contour edge darkening (capped at 1.0 to avoid bright pinholes)
         const lap = (hL + hR + hU + hD) * 0.25 - hC;
-        const cavityAo = clamp(1 - lap * 7.5, 0.55, 1.05);
+        const cavityAo = clamp(1 - lap * 6.5, 0.58, 1.0);
         const edgeAo = clamp(0.76 + smoothstep(0, -0.12, dHead) * 0.24, 0.72, 1.0);
 
         // Warm rosy cheek & nose-tip clay tint

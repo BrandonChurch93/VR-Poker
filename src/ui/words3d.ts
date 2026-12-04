@@ -134,7 +134,11 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
         if (!face) standIn("table.words.caption-face-pictures");
-        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}`, () => captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx }, c));
+        const spoken = world.talk.speaking.find((l) => l.lineId === caption.lineId);
+        const continues = Boolean(spoken && caption.toTick < spoken.endTick);
+        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}|${continues ? 1 : 0}`, () =>
+          captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx, continues }, c),
+        );
         show(s, texture);
         s.position.fromArray(caption.place.p);
         s.quaternion.fromArray(caption.place.q);

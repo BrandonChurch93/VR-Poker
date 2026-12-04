@@ -21,8 +21,8 @@ export const ui = {
     oversample: { rough: 2, preview: 2, film: 3 },
   },
   backing: {
-    /** The one soft backing: lamp-black, warm, see-through at the edge. Colours are sRGB 0 to 255. */
-    soft: { ground: [26, 20, 16], ink: [242, 229, 204], dim: [196, 178, 148], opacity: 0.86, feather: 0.38, corner: 0.45, mottle: 0.06 },
+    /** The one soft backing: warm-dark matte linen/paper film-caption strip. Colours are sRGB 0 to 255. */
+    soft: { ground: [36, 28, 22], ink: [244, 232, 208], dim: [198, 180, 150], opacity: 0.94, feather: 0.14, corner: 0.18, mottle: 0.11 },
     /** The same lettering on worn card stock, for a thing that lies on the table. */
     card: { ground: [214, 198, 166], ink: [42, 31, 23], dim: [74, 58, 43], opacity: 1, feather: 0.05, corner: 0.25, mottle: 0.1 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
@@ -60,8 +60,8 @@ export const ui = {
     upWithinDegrees: 55,
     /** The help card folds out over this many seconds, on the game clock. */
     foldSeconds: 0.25,
-    /** Where the card's lower edge sits from the wrist, in the wrist's own space, in metres: just clear of the watch on its back. */
-    cardOffsetM: [0, 0.03, -0.02],
+    /** Where the card's lower edge sits from the wrist, in the wrist's own space, in metres: clean daylight above the watch bezel. */
+    cardOffsetM: [-0.012, 0.03, -0.02],
   },
   help: {
     /** The watch card is read at the wrist: this far from the eyes, in metres. */

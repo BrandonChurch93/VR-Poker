@@ -48,8 +48,8 @@ export const capPxFor = (tier: Tier, c: ShowcaseConfig = config): number =>
 
 /** The edge kept free around a card's words: the padding and the part of the backing that fades out. */
 const edgePx = (kind: BackingKind, capPx: number) => Math.round((ui.backing.pad + ui.backing[kind].feather) * capPx);
-/** Horizontal padding for caption strips: extra breathing room so the last word never crowds the edge. */
-const capEdgeX = (capPx: number) => Math.round((ui.backing.pad + 0.35 + ui.backing.soft.feather) * capPx);
+/** Horizontal padding for caption strips: generous breathing room so the last word (and any continuation ellipsis) never crowds the edge. */
+const capEdgeX = (capPx: number) => Math.round((ui.backing.pad + 0.65 + ui.backing.soft.feather) * capPx);
 /** The baseline of row r, with the capital letters centred in their row. */
 const baselineOf = (top: number, row: number, capPx: number) => top + row * linePitchPx(capPx) + Math.round((linePitchPx(capPx) + capPx) / 2);
 
@@ -88,6 +88,7 @@ export const captionCard = (
     face: Pixels | null;
     speaker: string;
     capPx: number;
+    continues?: boolean;
     config?: ShowcaseConfig;
     standIn?: boolean;
   },
@@ -113,7 +114,12 @@ export const captionCard = (
   const textX = edgeX + faceSize + gap;
   const textTop = Math.round((height - wordsHeight) / 2);
   for (let i = 0; i < shown.length; i++) {
-    drawTextShadowed(pixels, shown[i], textX, baselineOf(textTop, i, capPx), capPx, ui.backing.soft.ink);
+    const by = baselineOf(textTop, i, capPx);
+    drawTextShadowed(pixels, shown[i], textX, by, capPx, ui.backing.soft.ink);
+    if (args.continues && i === shown.length - 1 && !/[.!?\u2026]$/.test(shown[i].trimEnd())) {
+      const ellX = textX + measureText(shown[i], capPx) + Math.round(capPx * 0.14);
+      drawTextShadowed(pixels, "\u2026", ellX, by, capPx, ui.backing.soft.dim);
+    }
   }
   return finish(pixels, capPx);
 };
@@ -166,10 +172,18 @@ export const helpCard = (args: {
   const gapY = Math.round(capPx * 0.5);
   const rulePx = Math.max(1, Math.round(capPx * 0.055));
 
+  const colonGap = Math.round(capPx * 0.55);
+  const measureHelpLine = (line: string): number => {
+    const colon = line.indexOf(":");
+    if (colon <= 0) return measureText(line, capPx);
+    const label = line.slice(0, colon + 1);
+    const rest = line.slice(colon + 1).trimStart();
+    return measureText(label, capPx) + colonGap + measureText(rest, capPx);
+  };
   const contentWidth = Math.ceil(
     Math.max(
       measureText(h.title, titleCap),
-      ...h.lines.map((line) => measureText(line, capPx)),
+      ...h.lines.map(measureHelpLine),
       measureText(h.holdHint, capPx),
       capPx * 15,
     ),
@@ -211,15 +225,15 @@ export const helpCard = (args: {
   drawText(pixels, h.title, edge, baselineOf(titleY, 0, titleCap), titleCap, ink);
   drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.55);
 
-  // Move instructions: muted rust keyword before ":", crisp sepia-charcoal action text after.
+  // Move instructions: muted rust keyword before ":", clear space after ":", crisp sepia-charcoal action text.
   h.lines.forEach((line, i) => {
     const by = baselineOf(movesTop, i, capPx);
     const colon = line.indexOf(":");
     if (colon > 0) {
       const label = line.slice(0, colon + 1);
-      const rest = line.slice(colon + 1);
+      const rest = line.slice(colon + 1).trimStart();
       drawText(pixels, label, edge, by, capPx, SUIT_RED);
-      drawText(pixels, rest, edge + measureText(label, capPx), by, capPx, ink);
+      drawText(pixels, rest, edge + measureText(label, capPx) + colonGap, by, capPx, ink);
     } else {
       drawText(pixels, line, edge, by, capPx, ink);
     }
@@ -283,11 +297,90 @@ export const helpCard = (args: {
   return finish(pixels, capPx, spots);
 };
 
-/** Draws a two-colour poker hand example with crisp extra breathing room between cards & pips. */
+/**
+ * Draws a crisp, 100% solid-filled, anti-aliased playing-card suit pip (♠ ♥ ♦ ♣) with zero hollow
+ * inner-stroke artifacts and unmistakable silhouettes at seat distance.
+ */
+const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number, capPx: number, col: Colour): void => {
+  const pipW = capPx * 0.74;
+  const pipH = capPx * 0.94;
+  const cx = x + pipW * 0.5;
+  const cy = baselineY - capPx * 0.49;
+  const rx = pipW * 0.5;
+  const ry = pipH * 0.5;
+  const x0 = Math.max(0, Math.floor(cx - rx - 1.5));
+  const x1 = Math.min(pixels.width - 1, Math.ceil(cx + rx + 1.5));
+  const y0 = Math.max(0, Math.floor(cy - ry - 1.5));
+  const y1 = Math.min(pixels.height - 1, Math.ceil(cy + ry + 1.5));
+  const pxScale = 2 / Math.min(pipW, pipH);
+  const d = pixels.data;
+
+  const triDist = (u: number, v: number, yTip: number, yBase: number, halfBase: number): number => {
+    const dir = yBase > yTip ? 1 : -1;
+    const t = (v - yTip) / (yBase - yTip);
+    const clampedT = t < 0 ? 0 : t > 1 ? 1 : t;
+    const allowedW = halfBase * clampedT;
+    const dx = Math.abs(u) - allowedW;
+    const dyTip = (yTip - v) * dir;
+    const dyBase = (v - yBase) * dir;
+    // Approximate signed distance to symmetric isosceles triangle (negative inside).
+    const slopeNorm = Math.hypot(halfBase, Math.abs(yBase - yTip));
+    const sideD = (Math.abs(u) * Math.abs(yBase - yTip) - halfBase * (v - yTip) * dir) / slopeNorm;
+    return Math.max(sideD, dyTip, dyBase, dx > 0 && t > 1 ? Math.hypot(dx, dyBase) : -1e9);
+  };
+
+  for (let py = y0; py <= y1; py++) {
+    const v = -(py + 0.5 - cy) / ry; // +1 at top, -1 at bottom
+    for (let px = x0; px <= x1; px++) {
+      const u = (px + 0.5 - cx) / rx;
+      let dist = 1;
+      if (suit === "\u2666") {
+        // Solid sharp diamond ♦
+        dist = (Math.abs(u) / 0.82 + Math.abs(v) / 0.96 - 1) * 0.62;
+      } else if (suit === "\u2665") {
+        // Solid classic heart ♥ with deep top cleft & clean pointed bottom
+        const l1 = Math.hypot(u + 0.45, v - 0.36) - 0.45;
+        const l2 = Math.hypot(u - 0.45, v - 0.36) - 0.45;
+        const body = triDist(u, v, -0.95, 0.32, 0.88);
+        dist = Math.min(l1, l2, body);
+      } else if (suit === "\u2660") {
+        // Solid classic spade ♠ (pointed upper blade + two plump lower lobes + flared pedestal stem)
+        const blade = triDist(u, v, 0.96, -0.22, 0.88);
+        const l1 = Math.hypot(u + 0.45, v + 0.24) - 0.43;
+        const l2 = Math.hypot(u - 0.45, v + 0.24) - 0.43;
+        const stemW = 0.13 + 0.31 * Math.max(0, Math.min(1, (-0.22 - v) / 0.74));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.22);
+        dist = Math.min(blade, l1, l2, stem);
+      } else if (suit === "\u2663") {
+        // Solid three-lobed trefoil club ♣ (distinct separated clover lobes + pedestal stem)
+        const top = Math.hypot(u, v - 0.47) - 0.43;
+        const left = Math.hypot(u + 0.49, v + 0.13) - 0.42;
+        const right = Math.hypot(u - 0.49, v + 0.13) - 0.42;
+        const core = Math.hypot(u, v - 0.04) - 0.24;
+        const stemW = 0.12 + 0.29 * Math.max(0, Math.min(1, (-0.14 - v) / 0.82));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.14);
+        dist = Math.min(top, left, right, core, stem);
+      }
+      const alpha = Math.max(0, Math.min(1, 0.5 - dist / (pxScale * 1.1)));
+      if (alpha <= 0) continue;
+      const idx = (py * pixels.width + px) * 4;
+      const da = d[idx + 3] / 255;
+      const out = alpha + da * (1 - alpha);
+      if (out <= 0) continue;
+      d[idx] = Math.round((col[0] * alpha + d[idx] * da * (1 - alpha)) / out);
+      d[idx + 1] = Math.round((col[1] * alpha + d[idx + 1] * da * (1 - alpha)) / out);
+      d[idx + 2] = Math.round((col[2] * alpha + d[idx + 2] * da * (1 - alpha)) / out);
+      d[idx + 3] = Math.round(out * 255);
+    }
+  }
+};
+
+/** Draws a two-colour poker hand example with crisp solid-filled suit pips and generous spacing. */
 const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY: number, capPx: number): number => {
   const cards = example.split(" ");
-  const cardGap = capPx * 0.48;
-  const pipGap = capPx * 0.08;
+  const cardGap = capPx * 0.54;
+  const pipGap = capPx * 0.12;
+  const pipW = capPx * 0.74;
   let pen = x;
   cards.forEach((token, idx) => {
     const isRed = token.includes("\u2665") || token.includes("\u2666");
@@ -298,8 +391,13 @@ const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY:
       drawText(pixels, rank, pen, baselineY, capPx, col);
       pen += measureText(rank, capPx) + pipGap;
     }
-    drawText(pixels, suit, pen, baselineY, capPx, col);
-    pen += measureText(suit, capPx);
+    if ("\u2660\u2665\u2666\u2663".includes(suit)) {
+      drawSuitPip(pixels, suit, pen, baselineY, capPx, col);
+      pen += pipW;
+    } else {
+      drawText(pixels, suit, pen, baselineY, capPx, col);
+      pen += measureText(suit, capPx);
+    }
     if (idx < cards.length - 1) pen += cardGap;
   });
   return pen - x;
@@ -308,14 +406,15 @@ const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY:
 /** Measures the exact width of a poker example drawn with drawPokerExample. */
 const measurePokerExample = (example: string, capPx: number): number => {
   const cards = example.split(" ");
-  const cardGap = capPx * 0.48;
-  const pipGap = capPx * 0.08;
+  const cardGap = capPx * 0.54;
+  const pipGap = capPx * 0.12;
+  const pipW = capPx * 0.74;
   let total = 0;
   cards.forEach((token, idx) => {
     const suit = token.slice(-1);
     const rank = token.slice(0, -1);
     if (rank) total += measureText(rank, capPx) + pipGap;
-    total += measureText(suit, capPx);
+    total += "\u2660\u2665\u2666\u2663".includes(suit) ? pipW : measureText(suit, capPx);
     if (idx < cards.length - 1) total += cardGap;
   });
   return total;

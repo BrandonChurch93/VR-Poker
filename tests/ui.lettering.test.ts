@@ -62,11 +62,11 @@ describe("the lettering", () => {
     const card = captionCard({ rows: ["Ante up."], face: null, speaker: "Sal", capPx: 35 });
     expect([card.pixels.width, card.pixels.height]).toMatchInlineSnapshot(`
       [
-        356,
-        177,
+        360,
+        161,
       ]
     `);
-    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"ded368a63eff8082a342fda6015a5327b1eb37f3ef5a68c6a2924df67a9ee0d8"`);
+    expect(sha(card.pixels.data)).toMatchInlineSnapshot(`"96cdf7e6b2f02687ba399228b80e995c9df7e70651ebe9390d9140b7700b74eb"`);
   });
   it("reads no wall clock, no unseeded random number and no font in its source", () => {
     for (const file of ["src/ui/lettering/glyphs.ts", "src/ui/lettering/lettering.ts", "src/ui/cards.ts", "src/ui/portraits.ts", "src/ui/watch3d.ts", "src/ui/placer.ts", "src/ui/system.ts", "src/ui/words3d.ts"]) {
