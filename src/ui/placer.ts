@@ -143,11 +143,9 @@ export const inside = (a: Rect, outer: Rect, margin = 0): boolean => a.x0 >= out
 const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: number, heightM: number) => {
   const ahead = unit(turn([x, y, -1], view.q));
   const p = add(view.eye, mul(ahead, distanceM));
-  // Square to the eye's sightline and level with the view's up axis so baselines do not slope when looking down.
+  // Square to the eye's sightline (facing = -ahead) with right chosen so Y/(-Z) is constant along the baseline (0.00 deg screen slope at every off-axis position).
   const facing = mul(ahead, -1);
-  const camUp = unit(turn([0, 1, 0], view.q));
-  let right = cross(camUp, facing);
-  right = len(right) > 1e-6 ? unit(right) : unit(turn([1, 0, 0], view.q));
+  const right = unit(turn([1 + y * y, -x * y, x], view.q));
   const up = cross(facing, right);
   const hw = mul(right, widthM / 2);
   const hh = mul(up, heightM / 2);

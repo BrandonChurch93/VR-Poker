@@ -9,7 +9,7 @@ import { watchFaceCard } from "./cards";
 import { helpOnWrist } from "./help";
 
 /** Left-wrist local placement seated directly on the wrist cuff edge beneath the unfolded help card's brass hinge. */
-const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.023, 0.006);
+const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.027, 0.006);
 
 export interface Watch3D {
   group: THREE.Group;
