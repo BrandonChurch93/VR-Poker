@@ -24,7 +24,7 @@ APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 2
 APPROVED_P1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
 APPROVED_V1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 V1 - 2720x1530.png")
 
-PASS_NUM = 4
+PASS_NUM = 5
 PASS_TAG = f"p{PASS_NUM}"
 
 
@@ -663,20 +663,20 @@ def compose_seat(v1_im, seat_path, out_dir, tag):
     sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_seat_v1.png"))
 
 
-def compose_vs_p3(built_front, built_side, out_dir, tag):
-    """M177 Point 6: Pass 3 vs Pass 4 side-by-side comparison sheet (built front & built side at one uniform size)."""
-    p3_front_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass3", "try2_p3_front_pair_only.png")
-    p3_side_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass3", "try2_p3_side_edge.png")
-    if not (os.path.isfile(p3_front_path) and os.path.isfile(p3_side_path)):
+def compose_vs_p4(built_front, built_side, out_dir, tag):
+    """M181 Pass 5: Pass 4 (de58183d) vs Pass 5 side-by-side comparison sheet (front & side at uniform size)."""
+    p4_front_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass4", "try2_p4_front_pair_only.png")
+    p4_side_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass4", "try2_p4_side_edge.png")
+    if not (os.path.isfile(p4_front_path) and os.path.isfile(p4_side_path)):
         return
-    p3_f = Image.open(p3_front_path).convert("RGB").crop((700, 0, 1400, 740))
-    p3_s = Image.open(p3_side_path).convert("RGB").crop((632, 92, 1232, 692))
+    p4_f = Image.open(p4_front_path).convert("RGB").crop((700, 0, 1400, 740))
+    p4_s = Image.open(p4_side_path).convert("RGB").crop((632, 92, 1232, 692))
     w_f, h_f = 600, 634
     w_s, h_s = 600, 600
-    p3_f_r = p3_f.resize((w_f, h_f), Image.Resampling.LANCZOS)
-    p4_f_r = built_front.resize((w_f, h_f), Image.Resampling.LANCZOS)
-    p3_s_r = p3_s.resize((w_s, h_s), Image.Resampling.LANCZOS)
-    p4_s_r = built_side.resize((w_s, h_s), Image.Resampling.LANCZOS)
+    p4_f_r = p4_f.resize((w_f, h_f), Image.Resampling.LANCZOS)
+    p5_f_r = built_front.resize((w_f, h_f), Image.Resampling.LANCZOS)
+    p4_s_r = p4_s.resize((w_s, h_s), Image.Resampling.LANCZOS)
+    p5_s_r = built_side.resize((w_s, h_s), Image.Resampling.LANCZOS)
 
     pad, hdr, cap = 16, 56, 34
     cw = pad + 2 * 600 + pad + pad
@@ -685,20 +685,20 @@ def compose_vs_p3(built_front, built_side, out_dir, tag):
     dr = ImageDraw.Draw(sheet)
     f_hdr = _font(22)
     f_cap = _font(19)
-    dr.text((pad, 14), f"Sal Head Try 2 — Pass 3 vs Pass {PASS_NUM} at one uniform size (commit {tag})", fill=(25, 25, 25), font=f_hdr)
+    dr.text((pad, 14), f"Sal Head Try 2 — Pass 4 vs Pass {PASS_NUM} at one uniform size (commit {tag})", fill=(25, 25, 25), font=f_hdr)
 
-    dr.text((pad + 8, hdr + 4), "Pass 3 Built Front (d4931aad)", fill=(25, 25, 25), font=f_cap)
-    sheet.paste(p3_f_r, (pad, hdr + cap))
+    dr.text((pad + 8, hdr + 4), "Pass 4 Built Front (de58183d)", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p4_f_r, (pad, hdr + cap))
     dr.text((pad + 600 + pad + 8, hdr + 4), f"Pass {PASS_NUM} Built Front ({tag})", fill=(25, 25, 25), font=f_cap)
-    sheet.paste(p4_f_r, (pad + 600 + pad, hdr + cap))
+    sheet.paste(p5_f_r, (pad + 600 + pad, hdr + cap))
 
     y2 = hdr + cap + h_f + pad
-    dr.text((pad + 8, y2 + 4), "Pass 3 Built Side (d4931aad)", fill=(25, 25, 25), font=f_cap)
-    sheet.paste(p3_s_r, (pad, y2 + cap))
+    dr.text((pad + 8, y2 + 4), "Pass 4 Built Side (de58183d)", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p4_s_r, (pad, y2 + cap))
     dr.text((pad + 600 + pad + 8, y2 + 4), f"Pass {PASS_NUM} Built Side ({tag})", fill=(25, 25, 25), font=f_cap)
-    sheet.paste(p4_s_r, (pad + 600 + pad, y2 + cap))
+    sheet.paste(p5_s_r, (pad + 600 + pad, y2 + cap))
 
-    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_vs_p3.png"))
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_vs_p4.png"))
 
 
 def main():
@@ -732,7 +732,7 @@ def main():
     compose_turned(raw_dir, out_dir, commit)
     if os.path.isfile(SEAT_IMG):
         compose_seat(v1_im, SEAT_IMG, out_dir, commit)
-    compose_vs_p3(built_front, built_side, out_dir, commit)
+    compose_vs_p4(built_front, built_side, out_dir, commit)
 
     diagnoses = dict(
         pass2_second_dark_line_rows_492_503=(

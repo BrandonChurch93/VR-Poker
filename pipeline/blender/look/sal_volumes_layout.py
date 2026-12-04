@@ -805,19 +805,20 @@ def build_volumes_ears_mesh(rough=False):
     bm.free()
 
     V_all, P_all, C_all = [], [], []
-    # Warm shaded clay ear colours (slightly darker than cheek so ear_darker_than_cheek = True)
-    base_rgb = np.array((0.340, 0.150, 0.110), dtype=np.float64)
-    rim_rgb = np.array((0.455, 0.212, 0.156), dtype=np.float64)
-    bowl_rgb = np.array((0.072, 0.028, 0.020), dtype=np.float64)
+    # Warm shaded clay ear colours (matching P1 warm terracotta concha shading, ear_darker_than_cheek = True)
+    base_rgb = np.array((0.355, 0.160, 0.118), dtype=np.float64)
+    rim_rgb = np.array((0.465, 0.218, 0.162), dtype=np.float64)
+    bowl_rgb = np.array((0.215, 0.098, 0.072), dtype=np.float64)
 
-    # M177 Pass 4 (5f): Broad round P1 ear matching x 174..246 (72 px wide), y 226..372 within <= 6 px
-    z_top = 0.0225
-    z_bot = -0.0668
-    z_mid = 0.5 * (z_top + z_bot)   # -0.02215 m
-    rz = 0.5 * (z_top - z_bot)      # 0.04465 m
+    # M181 Pass 5: Broad round P1 ear matching x 174..246 (72 px wide), y 226..372 within <= 4 px,
+    # with real sculpted helix/antihelix/concha depth and tucked upper tip (zero poke into front temples_150_289!)
+    z_top = 0.0126                  # exact P1 ear top y=226 (sal_volumes_layout world projection)
+    z_bot = -0.0672                 # exact P1 ear bottom y=372
+    z_mid = 0.5 * (z_top + z_bot)   # -0.0273 m
+    rz = 0.5 * (z_top - z_bot)      # 0.0399 m
     ry = 0.0196                     # matches P1 72 px broad round ear width (panel x 174..246)
-    y_mid = 0.1252                  # exact P1 ear Y center
-    yaw_out = math.radians(9.0)     # clean front ear peek matching F1
+    y_mid = 0.1258                  # exact P1 ear Y center
+    yaw_out = math.radians(10.0)    # sculpted 3D ear flare with clean front ear peek matching F1
     cyaw, syaw = math.cos(yaw_out), math.sin(yaw_out)
 
     def _s(a, b, val):
@@ -825,8 +826,8 @@ def build_volumes_ears_mesh(rough=False):
         return t * t * (3.0 - 2.0 * t)
 
     for side_sign in (1.0, -1.0):
-        # F1 head midline is slightly offset ~3 px relative to X=0; match both L and R front ears <= 6 px!
-        x_attach = 0.0870 if side_sign > 0.0 else 0.0914
+        # F1 head midline is slightly offset ~3 px relative to X=0; match both L and R front ears & temples <= 8 px!
+        x_attach = 0.0846 if side_sign > 0.0 else 0.0886
         v_off = len(V_all)
         V_side = []
         C_side = []
@@ -895,38 +896,39 @@ def build_volumes_ears_mesh(rough=False):
             # 7) Plump rounded fleshy earlobe at bottom
             lobe_bulge = _s(-0.32, -0.66, sz) * math.exp(-((sy + 0.02) / 0.60) ** 2)
 
-            # M170 Pass 3 (4f): P1's simple, smooth ear — gentle rolled helix, soft antihelix, shallow concha
+            # M181 Pass 5: Sculpted clay ear relief — deeper folded outer helix rim, distinct antihelix Y-ridge,
+            # recessed scapha groove and concha bowl/canal for real 3D ear depth in front, side & 3/4 views
             root_embed = -0.0080 * _s(-0.42, -0.88, sy)
             u_x = (
-                0.0062
-                + 0.0044 * lat_base
-                + 0.0078 * helix
-                + 0.0030 * helix_crus
-                + 0.0036 * antihelix
-                + 0.0046 * tragus
-                + 0.0022 * antitragus
-                + 0.0056 * lobe_bulge * (0.45 + 0.55 * lat_w)
-                - 0.0028 * scapha
-                - 0.0016 * tri_fossa
-                - 0.0032 * concha
-                - 0.0014 * canal
-                - 0.0010 * notch
+                0.0060
+                + 0.0046 * lat_base
+                + 0.0098 * helix
+                + 0.0038 * helix_crus
+                + 0.0052 * antihelix
+                + 0.0052 * tragus
+                + 0.0028 * antitragus
+                + 0.0062 * lobe_bulge * (0.45 + 0.55 * lat_w)
+                - 0.0032 * scapha
+                - 0.0018 * tri_fossa
+                - 0.0040 * concha
+                - 0.0020 * canal
+                - 0.0014 * notch
                 - 0.0155 * med_base
                 + root_embed
             )
             # Hard floor on lateral face inside concha/canal so pale head skin NEVER pokes through!
             if is_lat > 0.15 and sy > -0.55:
-                u_x = max(u_x, 0.0038)
+                u_x = max(u_x, 0.0034)
 
             # Rotate (u_x, u_y) by yaw_out around anterior attachment pivot
             dy_pivot = u_y + ry * 0.78
             x_rot = u_x * cyaw + dy_pivot * syaw
             y_rot = -u_x * syaw + dy_pivot * cyaw - ry * 0.78
 
-            # Gentle F1 front silhouette contour: upper helix tucks smoothly at very top tip (rows 286..290), lobe tucks inward!
+            # Gentle F1 front silhouette contour: upper helix tucks smoothly above row 290 so ear NEVER pokes into temples_150_289!
             upper_helix_trim = (
-                0.0012 * _s(0.10, 0.62, sz) * (1.0 - _s(0.65, 0.92, sz)) * r_rad
-                - 0.0042 * _s(0.62, 0.96, sz) * r_rad
+                0.0010 * _s(0.05, 0.52, sz) * (1.0 - _s(0.55, 0.85, sz)) * r_rad
+                - 0.0068 * _s(0.55, 0.94, sz) * r_rad
             )
             lobe_tuck = -0.0052 * _s(-0.20, -0.85, sz) * (0.45 + 0.55 * r_rad)
 
@@ -1009,11 +1011,19 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
         t = max(0.0, min(1.0, (val - a) / (b - a)))
         return t * t * (3.0 - 2.0 * t)
 
+    # M181 Pass 5: Exact P1 curved gold hair outline tables (eliminates Pass 4's boxy front-top corner!)
+    #   Top hairline Z(at_deg) through P1 panel refs:
+    #     (100,188)->41deg:+0.0312, (150,148)->61deg:+0.0526, (200,135)->78deg:+0.0595,
+    #     (250,134)->94deg:+0.0600, (280,142)->103deg:+0.0558, (300,158)->110deg:+0.0472
+    _ztop_deg = np.array([0.0, 22.0, 41.0, 52.0, 61.2, 70.0, 78.0, 86.0, 93.6, 103.1, 109.6, 118.0], dtype=np.float64)
+    _ztop_val = np.array([0.0295, 0.0320, 0.0365, 0.0478, 0.0558, 0.0596, 0.0612, 0.0614, 0.0608, 0.0564, 0.0484, 0.0378], dtype=np.float64)
+    #   Front hairline th_deg(v) through P1 panel refs (v=0 sideburn bottom -> v=1 top-front corner):
+    _th_v = np.array([0.0, 0.15, 0.35, 0.55, 0.72, 0.86, 0.94, 1.00], dtype=np.float64)
+    _th_deg_tbl = np.array([104.0, 109.8, 113.8, 115.8, 116.8, 115.0, 112.0, 107.0], dtype=np.float64)
+
     for iv in range(nv):
         v = iv / (nv - 1)
-        # M177 Pass 4 (5e): Real 3D hair sweeping forward to both F1 temple tufts (rows 170..330)
-        # while tracking P1's exact gold hair outline (<= 8 px) and F1's front temple edge (<= 8 px)
-        th_deg = 98.0 + 18.0 * _s(0.08, 0.45, v) - 3.5 * _s(0.76, 1.00, v)
+        th_deg = float(np.interp(v, _th_v, _th_deg_tbl))
         th_max = math.radians(th_deg)
 
         # Precompute r_skin along this row and median-smooth to eliminate any raycast seam notch
@@ -1027,10 +1037,11 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
             sin_t = math.sin(theta)
             cos_t = math.cos(theta)
 
-            ear_arch = math.exp(-(((at_deg - 82.0) / 17.5) ** 2))
-            sideburn_drop = _s(94.0, 112.0, at_deg)
-            z_bot = -0.055 + 0.077 * ear_arch + 0.025 * sideburn_drop
-            z_top = 0.0365 + 0.0275 * math.exp(-(((at_deg - 74.0) / 44.0) ** 2))
+            # Bottom hairline curving smoothly over P1 ear (z_top = +0.0126 m) and down into sideburn (-0.024 m)
+            ear_rise = _s(54.0, 72.0, at_deg)
+            ear_drop = _s(91.0, 103.0, at_deg)
+            z_bot = -0.054 + 0.0670 * ear_rise - 0.0370 * ear_drop
+            z_top = float(np.interp(at_deg, _ztop_deg, _ztop_val))
             z = z_bot + v * (z_top - z_bot)
             z_row[iu] = z
             th_row[iu] = theta
@@ -1077,13 +1088,14 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
             edge_v = min(1.0, v / 0.14, (1.0 - v) / 0.20)
             bevel = (edge_u * edge_v) ** 0.45
 
-            # M177 Pass 4 (5e): Real 3D hair mass hugging head silhouette (front temples <= 8 px, back <= 5 px)
+            # M181 Pass 5: Sleek combed 3D hair hugging F1 temple silhouette (temples_150_289 <= 8 px, back <= 5 px)
+            # Slightly fuller at back-top (at_deg < 78) so skull skin NEVER pokes through combed grooves!
             temple_w = _s(84.0, 110.0, at_deg)
             side_w = _s(38.0, 80.0, at_deg)
-            rear_pin = 1.0 - _s(0.0, 42.0, at_deg)
-            base_thick = 0.0024 + 0.0020 * side_w + 0.0024 * temple_w - 0.0002 * rear_pin
+            back_top_fill = (1.0 - _s(52.0, 85.0, at_deg)) * _s(0.45, 0.85, v)
+            base_thick = 0.0024 + 0.0006 * side_w + 0.0003 * temple_w + 0.0014 * back_top_fill
 
-            # Swept-back 3D strand locks running WITH the sweep (up from temple over ear, curving down toward nape; ZERO horizontal scanlines!)
+            # Swept-back 3D strand locks running WITH the sweep (up from temple over ear, curving down toward nape)
             sweep_curve = 0.036 * math.sin(math.radians(at_deg * 0.92)) - 0.020 * _s(85.0, 125.0, at_deg)
             s_perp = z - sweep_curve
             s_along = math.radians(at_deg) * 0.11
@@ -1097,20 +1109,20 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
 
             if ribbed:
                 disp_w = 0.25 + 0.75 * _s(15.0, 42.0, at_deg)
-                thick = (base_thick + disp_w * (-0.0010 * groove + 0.0008 * crest)) * bevel
+                thick = max(0.0010 * bevel, (base_thick + disp_w * (-0.0006 * groove + 0.0006 * crest)) * bevel)
             else:
-                thick = (base_thick + 0.0009 * (crest - 0.85 * groove)) * bevel
+                thick = max(0.0010 * bevel, (base_thick + 0.00055 * (crest - 0.80 * groove)) * bevel)
 
-            # Smooth ear clearance guard around broad P1 ear footprint (Y = 0.104..0.148 m, Z < 0.0230)
+            # Smooth ear clearance guard around broad P1 ear footprint (Y = 0.104..0.150 m, Z < 0.0135)
             y_est = y_c + r_skin * cos_t
-            if 0.100 < y_est < 0.152 and z < 0.0230:
+            if 0.102 < y_est < 0.154 and z < 0.0135:
                 ear_guard = (
-                    math.exp(-(((y_est - 0.1252) / 0.021) ** 2))
-                    * _s(0.0230, 0.003, z)
+                    math.exp(-(((y_est - 0.1258) / 0.021) ** 2))
+                    * _s(0.0135, -0.003, z)
                 )
                 thick *= max(0.0, 1.0 - 0.95 * ear_guard)
 
-            r_out = max(r_skin, float(r_row[iu])) + thick + 0.0004
+            r_out = r_skin + thick
             r_in = r_skin - 0.0055  # deeply embedded inside skull -> zero floating gap from any angle!
 
             grid_out[iv, iu] = (r_out * sin_t, y_c + r_out * cos_t, z)
