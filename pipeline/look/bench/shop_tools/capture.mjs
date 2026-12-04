@@ -166,24 +166,36 @@ const run = async () => {
       // ---- the card, in the left hand, on each tab ----
       if (only.includes("card")) {
         for (const [i, category] of CATEGORIES.entries()) {
-          // The left hand holds the card up in front of the chest; the head looks down at it.
-          const wrist = [-0.17, FELT_Y + 0.17, 0.56];
+          // The left hand goes to the card where it lies, takes it (the hands system grips a thing only within
+          // reach), lifts it in front of the chest, and the head looks down at it.
+          const wrist = [-0.17, FELT_Y + 0.17, 0.52];
           const start = await takeOf(page, [], 2);
           const rest = start.take.slices.hands[0][1].left.wrist;
-          const cardThing = start.take.slices.things[0][1].list.find((t) => t.kind === "house_card")?.id;
-          if (!cardThing) throw new Error("No thing of kind house_card is on the table.");
+          const card = start.take.slices.things[0][1].list.find((t) => t.kind === "house_card");
+          if (!card) throw new Error("No thing of kind house_card is on the table.");
+          const cardThing = card.id;
+          const over = [card.p[0] - 0.035, FELT_Y + 0.05, card.p[2] + 0.11];
           const cardAt = [wrist[0] + 0.058, wrist[1] + 0.052, wrist[2] - 0.092];
           const script = [
-            { tick: 0, head: { p: EYES, q: lookQuat(EYES, cardAt) }, left: { wrist: { p: wrist, q: rest.q }, holds: cardThing } },
-            { tick: 6, presses: ["shop.card.pick"] },
-            { tick: 12, presses: [`shop.category:${category}`] },
+            { tick: 0, head: { p: EYES, q: lookQuat(EYES, cardAt) }, left: { wrist: { p: over, q: rest.q }, holds: cardThing } },
+            { tick: 30, left: { wrist: { p: wrist, q: rest.q }, holds: cardThing } },
+            { tick: 40, presses: ["shop.card.pick"] },
+            { tick: 46, presses: [`shop.category:${category}`] },
           ];
-          const made = await takeOf(page, script, 60);
+          const made = await takeOf(page, script, 120);
           const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
           const shop = shopAt(made.take, made.ticks);
+          const heldBy = made.take.slices.things.at(-1)[1].list.find((t) => t.id === cardThing)?.heldBy ?? null;
+          if (heldBy !== "left") summary.errors.push(`card tab ${category}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
           const d = await draw(page, "eyes", frame, null);
           const name = `card.tab${i + 1}.${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${tier}.png`;
-          save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", frame, take: { ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, drawSeconds: d.drawSeconds, loadSeconds: o.loadSeconds });
+          const drawn = await page.evaluate(() => window.vrPokerShop.card());
+          const common = { frame, take: { ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
+          save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
+          // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
+          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: 26 };
+          const d2 = await draw(page, "eyes", frame, camera);
+          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...common, drawSeconds: d2.drawSeconds });
           summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
         }
       }
@@ -191,7 +203,11 @@ const run = async () => {
       // ---- each thing: bought by a press, served by Sal, then drawn close and from the seat ----
       if (only.includes("close") || only.includes("seat")) {
         for (const id of things) {
-          const script = [{ tick: 4, presses: [`shop.buy:${id}`] }];
+          // The right hand is drawn back to the table's edge at the start, so the thing is seen whole: the first
+          // thing of a night is left where that hand rests (the seat pictures of the lamp set keep both hands at rest).
+          const rightRest = (await takeOf(page, [], 2)).take.slices.hands[0][1].right.wrist;
+          const aside = [0.47, FELT_Y + 0.06, 0.6];
+          const script = [{ tick: 0, right: { wrist: { p: aside, q: rightRest.q } } }, { tick: 4, presses: [`shop.buy:${id}`] }];
           const made = await takeOf(page, script, 20 * HZ);
           const servedAt = firstTick(made.take, (s) => s.bought.some((b) => b.item === id));
           if (servedAt < 0) {
@@ -207,7 +223,7 @@ const run = async () => {
           if (only.includes("close")) {
             const fov = 22;
             const dist = Math.max(0.16, (r * 1.45) / Math.sin(((fov / 2) * Math.PI) / 180));
-            const dir = unit([0.28, 0.42, 1]);
+            const dir = unit([-0.45, 0.5, 0.74]);
             const camera = { place: add(centre, mul(dir, dist)).map((v) => +v.toFixed(4)), aim: centre.map((v) => +v.toFixed(4)), fov };
             const d = await draw(page, "room.v1", frame, camera);
             save(`thing.${id}.close.${tier}.${ext}`, d.dataUrl, { what: "one bought thing alone, close, where it is left on the felt", camera, ...common, drawSeconds: d.drawSeconds });

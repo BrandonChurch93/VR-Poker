@@ -1449,6 +1449,8 @@ export const buildShopScene = (
   // so a tool can aim a camera at it. Read-only; play never calls it.
   const toolHandle = {
     info: () => ({ slots: ACTIVE_PROP_SLOTS.length, feltY: TABLE.feltY }),
+    /** Where the card was drawn on the last frame: its middle in the room, and whether it was shown. */
+    card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
     /** The thing `id` as the `index`-th thing bought tonight: the middle of its box in the room and the radius of the ball around it. */
     landing: (id: string, index = 0) => {
       const slot = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(index)), ACTIVE_PROP_SLOTS.length - 1)];
