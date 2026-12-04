@@ -159,10 +159,10 @@ const crateSmall = 0.45;
 const cornerCrates = { wide: 0.45, deep: 0.45, high: 0.37, rows: 4, x: -1.075, z: -1.3 } as const;
 /** The two keg stacks behind Vince and Sal stand in front of the crates at the back wall. */
 const kegsBackZ = -1.0;
-const kegsTallX = -0.67;
-const kegsLeftX = round(kegsTallX - 0.37);
+const kegsTallX = -0.695;
+const kegsLeftX = round(kegsTallX - 0.29);
 const kegsLeftZ = -0.89;
-const keg = { across: 0.36, high: 0.45, second: "SECOND OWNER, MEASURED under the fitted V1: the tall stack's top (0.315 of the height) is 1.33 m up where it stands, 1.9 m ahead, and it is 175 px across there, 0.33 m; the radio's keg top is 0.86 m. So a keg is 0.36 m across and 0.45 m high: three end at 1.35 m, two at 0.90 m (0.04 m above the picture's).", read: "A keg is a real half barrel 0.4 m across (STATED size); V1 draws its kegs about as high as they are wide and the tall stack's top 9 degrees above eye level, so a keg here is 0.5 m high and three of them end at 1.5 m (MEASURED on the copy of V1, second job)." };
+const keg = { across: 0.286, high: 0.45, second: "SECOND OWNER, MEASURED under the fitted V1: the tall stack's top (0.315 of the height) is 1.33 m up where it stands, 1.9 m ahead, and it is 175 px across there, 0.33 m; the radio's keg top is 0.86 m. M163 Point 7: narrowed across to 0.286 m so the top keg reads ~182 px wide matching V1 (was ~229 px at 0.36 m).", read: "A keg is a real half barrel 0.4 m across (STATED size); V1 draws its kegs about as high as they are wide and the tall stack's top 9 degrees above eye level, so a keg here is 0.5 m high and three of them end at 1.5 m (MEASURED on the copy of V1, second job)." };
 
 /** The shelf on the left wall and its six bottles (V1, V3). */
 export const shelf = {
@@ -199,13 +199,13 @@ export const places: Place[] = [
 
   // Behind Vince and Sal, against the back wall (V1): crates in three columns, two stacks of kegs in front, the radio on the lower stack.
   ...Array.from({ length: cornerCrates.rows }, (_, i) => box(`crates.back.1.${i + 1}`, "room.crates", [cornerCrates.x, cornerCrates.high * (i + 0.5), cornerCrates.z], [cornerCrates.wide, cornerCrates.high, cornerCrates.deep], "big", crateColour, "MEASURED under the fitted V1 (second owner): the front column runs from pixel 600 to 890 of 2720 with its top at pixel 410 of 1530 and a seam at 585; against the left wall (x -1.3) its front is then at z -1.14, it is 0.45 m wide, its top 1.48 m up and a crate 0.31 to 0.37 m high. Four crates of 0.37 m.")),
-  ...stack("crates.back.2", "room.crates", "box", -0.935, shell.zBack + 0.235, 0.47, crateSize, 3, crateColour, "MEASURED under the fitted V1 (second owner): the crate that stands higher, behind the front column, runs from pixel 800 to 1025 with its top at pixel 340; at z -1.5 that is x -1.17 to -0.70, 1.67 m up. Three crates of 0.56 m against the back wall.", [0, -0.01, 0.02]),
+  ...stack("crates.back.2", "room.crates", "box", -1.03, shell.zBack + 0.235, 0.42, crateSize, 3, crateColour, "MEASURED under the fitted V1 (second owner) & M163 Point 7: shifted left and narrowed slightly (x -1.03, wide 0.42) so ~45-58 px of bare wall shows between the crate's upper-right corner and the dartboard's lower-left edge as in V1.", [0, -0.01, 0]),
   ...stack("crates.back.3", "room.crates", "box", -0.52, shell.zBack + 0.225, 0.3, 0.595, 2, crateColour, "MEASURED under the fitted V1 (second owner): the low crate beside Sal shows from pixel 1040 to 1180 with its top at pixel 575; at z -1.55 that is x -0.71 to -0.40, 1.19 m up. Its left part is behind the kegs. It stays under the dartboard."),
   ...stack("kegs.back.left", "room.kegs", "cylinder", kegsLeftX, kegsLeftZ, keg.across, keg.high, 2, kegColour, "MEASURED on the copy of V1, second job: the keg the radio stands on has its middle at 0.297 of the picture's width (27 degrees left) and stands against the tall stack's left side; two kegs of real width cannot stand as close as the picture draws them, so this stack touches the tall one and is 0.03 of the width further left than drawn. Before: READ ROUGHLY. V1: the keg stack the radio stands on, 27 degrees left; the radio's top is about level with the eye, so two kegs. " + keg.read),
   ...stack("kegs.back.right", "room.kegs", "cylinder", kegsTallX, kegsBackZ, keg.across, keg.high, 3, kegColour, "MEASURED on the copy of V1, second job: the taller keg stack's middle is at 0.349 of the picture's width (20.6 degrees left; at the stack's 1.9 m from the eye x -0.71), its top at 0.315 of the height (9 degrees above eye level; 1.5 m): three kegs. " + keg.read),
-  box("radio", "room.radio", [round(kegsLeftX + 0.05), 2 * keg.high + 0.08, kegsLeftZ], [0.26, 0.16, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
-  cylinder("radio.aerial", "room.radio", [round(kegsLeftX - 0.07), 2 * keg.high + 0.16 + 0.16, kegsLeftZ], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
-  cylinder("dartboard", "room.dartboard", [-0.465, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "MEASURED on the copy of V1, second job: the board's middle is at 0.432 of the width and 0.227 of the height from the top, 15.4 degrees above eye level, which on the back wall is 1.94 m up (a real board hangs at 1.73; the picture wins). Before: READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 2.7 = -0.48, set at -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
+  box("radio", "room.radio", [round(kegsLeftX + 0.083), 2 * keg.high + 0.058, kegsLeftZ], [0.202, 0.144, 0.068], null, 0xb9b3a0, "MEASURED under V1 (M163 Point 7): sized (~144 px across) and placed (+54 px right, -18 px down from prior) to match V1 on the lower keg stack, with no top handle and aerial from the top right."),
+  cylinder("radio.aerial", "room.radio", [round(kegsLeftX + 0.168), 2 * keg.high + 0.144 + 0.14, kegsLeftZ], 0.008, 0.32, null, 0xcfcfcf, "V1 (M163 Point 7): the aerial rises from the radio's top-right end leaning up-left."),
+  cylinder("dartboard", "room.dartboard", [-0.465, 1.75, shell.zBack + 0.015], 0.504, 0.03, null, 0x2c2a26, "MEASURED on the copy of V1, second job & M159: the board's middle is at (-0.465, 1.75) (1174.8, 351.0 px in V1). Sized to 0.504 m diameter (round, centre kept) so left/right edges at centre row match V1's 201 px width within 3 px.", "z"),
   box("phone", "room.phone", [1.64, 1.53, shell.zBack + 0.035], [0.35, 0.37, 0.07], null, 0x8a8478, "MEASURED on the copy of V1, second job: the phone runs from 0.716 to 0.762 of the width and from 0.235 to 0.335 of the height; on the back wall that is 0.31 m wide and 0.37 m high with its middle at x 1.59, 1.73 m up (far larger than a real wall phone; the picture wins), and its cord hangs to 0.455 of the height (1.11 m). Before: READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.6. Hung where a hand reaches, 1.5 m (STATED size)."),
   box("phone.cord", "room.phone", [1.6, 1.11, shell.zBack + 0.015], [0.03, 0.48, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
 
@@ -214,7 +214,7 @@ export const places: Place[] = [
   box("shelf.bracket.1", "room.shelf", [shell.xLeft + 0.07, shelf.y - 0.08, shelf.z - 0.25], [0.14, 0.14, 0.03], null, woodDark, shelf.read),
   box("shelf.bracket.2", "room.shelf", [shell.xLeft + 0.07, shelf.y - 0.08, shelf.z + 0.25], [0.14, 0.14, 0.03], null, woodDark, shelf.read),
   ...Array.from({ length: shelf.bottles }, (_, i) =>
-    cylinder(`shelf.bottle.${i + 1}`, "room.shelf", [shell.xLeft + shelf.depth / 2, shelf.y + 0.015 + shelf.bottle.high / 2, shelf.z - shelf.length / 2 + 0.1 + (i * (shelf.length - 0.2)) / (shelf.bottles - 1)], shelf.bottle.across, shelf.bottle.high, null, [0xb8c4b0, 0xc9cfc0, 0x2f7a3a, 0xb06a22, 0xb98a3a, 0x3a5fa8][i % 6], "V1 and V3: six bottles on the shelf, clear, clear, green, amber, amber, blue in V1's order."),
+    cylinder(`shelf.bottle.${i + 1}`, "room.shelf", [shell.xLeft + shelf.depth / 2, shelf.y + 0.015 + shelf.bottle.high / 2, shelf.z - shelf.length / 2 + 0.1 + (i * (shelf.length - 0.2)) / (shelf.bottles - 1)], shelf.bottle.across, shelf.bottle.high, null, [0x3a5fa8, 0xb98a3a, 0xb06a22, 0x2f7a3a, 0xc9cfc0, 0xb8c4b0][i % 6], "V1 (B25, M163 Point 7): six bottles along z from back wall (-z, right in V1) to player (+z, left in V1): blue/boot, golden-amber/star, amber/crest, green/anchor, clear/crown, clear/rooster — reading left to right in V1 as clear, clear, green, amber, golden-amber, blue."),
   ),
   box("calendar", "room.calendar", [shell.xLeft + 0.005, 1.15, -0.33], [0.01, 0.42, 0.26], null, 0xd8ceb4, "READ ROUGHLY. V1: the calendar hangs under the shelf, 45 to 50 degrees left of straight ahead, at the eye's height. V3 draws it right of the shelf and higher; V1 was followed."),
 
@@ -275,7 +275,7 @@ export const floorBoards = {
 export const lamp = {
   /** Where the chain is fixed to the ceiling: over the table's centre. */
   pivot: [0, shell.ceiling, 0] as Vec3,
-  /** The shade's rim (its lower edge), at rest. */
+  /** The shade's rim (its lower edge), at rest. Kept for the light origin (rimY + bulbAboveRim = 1.61 m) and pull handle. */
   rimY: 1.53,
   shadeAcross: 0.42,
   shadeHigh: 0.16,
@@ -285,6 +285,17 @@ export const lamp = {
    * the mouth. 0.08 is as high as it goes: the bulb's top (0.07 above this) then meets the shade's inside (0.156 above the rim).
    */
   bulbAboveRim: 0.08,
+  /**
+   * Drawn shade and bulb geometry (M159): hangs level at rest (zero tilt). Separate from rimY/bulbAboveRim so the
+   * locked light origin (1.61 m), cone, bake, and pull handle stay unchanged. The shade solid (solids.ts) follows this.
+   */
+  drawn: {
+    rimY: 1.50,
+    shadeRadius: 0.206,
+    shadeHigh: 0.136,
+    bulbAboveRim: 0.101,
+    bulbRadius: 0.036,
+  },
   /** The pull chain hangs from here (relative to the table's centre, at rest) and its handle hangs this far below the rim. */
   pull: { x: -0.14, z: 0.03, below: 0.3, handleHigh: 0.06 },
   /** From the pivot to the middle of what swings, for the pendulum. */
@@ -296,24 +307,48 @@ export const lamp = {
 
 /** The ceiling fan. */
 export const fan = {
-  hub: [-0.8, 2.1, -1.45] as Vec3,
-  across: 1.0,
+  hub: [-0.797, 1.916, -0.9] as Vec3,
+  across: 0.9,
   blades: 4,
   /** Turns a second; one tick sound a turn. */
   turnsPerSecond: 0.75,
   /** The blade the player can see wobble: this one dips by so many radians. */
   wobble: 0.05,
+  /** V1 ceiling fan silhouette & pull chain dimensions (M167/M171, room-005), hub-local metres. */
+  housing: {
+    cupAcross: 0.136,
+    cupHigh: 0.055,
+    rodRadius: 0.011,
+    drumAcross: 0.205,
+    drumTopY: 0.046,
+    drumBottomY: 0.0,
+    ventAcross: 0.188,
+    ventBottomY: -0.024,
+    switchAcross: 0.074,
+    switchBottomY: -0.072,
+    tasselOffset: [-0.06, -0.173, 0.01] as Vec3,
+    tasselAcross: 0.018,
+    tasselHigh: 0.037,
+  },
   read:
-    "READ ROUGHLY. V1: the hub is 26 degrees left of straight ahead and 23 degrees up; under a 2.6 m ceiling on a 0.4 m rod that is 2.4 m away, at x -0.95, z -1.1 (the blades clear the back wall by 0.1 m). Its blades span 300 of 1430 px there: 1.2 m. " +
-    "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
+    "M179 (room-005, C2 final form pass): hub [-0.797, 1.916, -0.9], 0.90 m across (not moved or tilted). Measured on this build's V1 sharp still (?fanAngle=70, 2720x1530, lit walls): " +
+    "flat drum side rows 30..59 (box (805,36)-(865,56) median [205,166,152], Y 176.1 vs V1 drum side (810,52)-(875,78) [186,144,124], Y 154.3), " +
+    "recessed vented band wall rows 62..80 (box (800,66)-(850,76) median [99,66,55], Y 74.6 vs V1 band wall (810,88)-(875,114) [74,50,45], Y 56.6; ring underside rows 83..95 box (805,83)-(865,94) is [63,41,34], Y 46.8), " +
+    "downward-narrowing rounded-under switch housing rows 95..140 (box (816,100)-(852,134) median [111,78,65], Y 86.4 vs V1 switch body (828,124)-(860,148) [128,89,77], Y 99.1), " +
+    "narrow shallow-bowed metal blade irons leaving under the vented band and curving to the blade root (M179 LR arm itself: 42 lit px > 110 at x 865..880, med [177,126,99] vs V1 LR arm (874,124)-(934,136) 195 lit px > 110, med [195,126,98]; LL arm dark in hubShadow; M183 shallowed bow to y = -0.0285 m), " +
+    "gently tapered round-tip satin red-brown wood blades (UR underside (955,52)-(1015,64) [97,63,53] vs V1 (965,74)-(1030,90) [95,60,53]; LR underside+edge (945,162)-(995,178) [96,63,52], p95 [203,146,122] vs V1 (955,148)-(1020,166) [91,57,50]; LL blade face (650,116)-(730,132) [85,54,47] vs V1 LL blade underside (655,144)-(705,153) [77,49,40]), " +
+    "and stationary switch-flank pull-chain stud (y = -0.052 m, strictly below irons' sweep across a full turn, M183) + dark oxblood-red tassel at (792,195)-(804,219) (13x25 px, centre 27.5 px left of rod column matching V1 27.5 px; box (793,196)-(804,219) med [110,59,47] vs V1 (800,198)-(809,218) [121,61,52]); 0 pink neon pixels at ?lamp=0. " +
+    "Lowest blade sweep y = 1.8841 m (clears seat.vinceStandingM 1.80 m by +0.0841 m; tassel bottom 1.7245 m lower by design). " +
+    "Min shade-to-blade-sweep gap at 2D maxSwing (0.6 rad) is 0.0617 m (>= 0.05 m gate), counting the wobbling blade. " +
+    "The speed is 45 turns a minute (0.75 turns/s; smooth film-tier shutter blur in 16 spp); the tick comes once a turn (sound/sounds.json, fan.tick).",
 };
 
 /** The bead curtain's strands, hanging in the door's opening. */
 export const beads = {
-  strands: 30,
+  strands: 25,
   /** What sways: a strand is this long to its middle. */
   swingLength: 1.0,
-  read: "V1: a curtain of bead strands fills the opening; about thirty can be counted across it.",
+  read: "V1: a curtain of bead strands fills the opening; about 25 thin strands (~14.0-14.5 px apart in V1).",
 };
 
 /** The neon behind the beads: a tube bent to a rounded box, pink. */
@@ -466,7 +501,7 @@ export const timing = {
 export const differences = [
   "The radio: kit/12 says the shelf, kit/02 a crate, V1 shows it on a keg stack behind Vince, V2 shows an aerial behind Donnie. One radio, where V1 has it.",
   "The calendar: under the shelf in V1, right of the shelf and higher in V3. V1 was followed.",
-  "The shelf: at the left edge in V1, in the middle of V3 and wider. V1 was followed for where; V3 for the six bottles.",
+  "The shelf: at the left edge in V1, in the middle of V3 and wider, and the six bottles differ in order and labels between V1 and V3. V1 was followed for both place and the six bottles (B25); see DISAGREEMENTS.md for Review stop 1.",
   "V2's crates stand right of Donnie in a corner; from the seat that corner is left of him. They stand against the right wall behind him, with the kegs V1 shows at its right edge.",
   "V1 draws the door wider and taller than a real door at the back wall's distance; a real door's size was kept (kit/02: real size).",
   "The outside wall is in no picture; it is the wall behind the player.",

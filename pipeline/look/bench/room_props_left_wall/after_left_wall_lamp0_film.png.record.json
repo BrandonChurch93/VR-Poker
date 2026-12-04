@@ -1,0 +1,77 @@
+{
+  "made": "Dec 3, 2026, 8:54 PM MT",
+  "agent": "lead",
+  "commit": "83ab73b7",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "world bench still",
+  "view": "room.v1",
+  "frame": 0,
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "tier": "film",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "name": "1920x1080"
+  },
+  "query": {
+    "preset": "hand.before-draw",
+    "lamp": "0"
+  },
+  "place": [
+    -0.15,
+    1.38,
+    -0.42
+  ],
+  "aim": [
+    -1.25,
+    1.38,
+    -0.42
+  ],
+  "fov": 52,
+  "tried": null,
+  "loadSeconds": 6.177694322,
+  "firstSeconds": 13.053671088,
+  "drawSeconds": null,
+  "stats": {
+    "calls": 817,
+    "triangles": 5653186,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 47,
+    "textures": 15,
+    "programs": 18,
+    "perSample": {
+      "calls": 50,
+      "triangles": 353322
+    }
+  },
+  "world": {
+    "names": [
+      "wool.1024",
+      "clay.1024",
+      "wood.1024",
+      "plain.1024",
+      "leather.1024",
+      "satin.1024",
+      "plaster.1024",
+      "floor.1024",
+      "steel.1024",
+      "enamel.1024",
+      "smoke.1024"
+    ],
+    "bytes": 61516455
+  },
+  "layers": null
+}
