@@ -1,0 +1,192 @@
+{
+ "widthsPx": {
+  "rule": "seat still against the same still with Sal switched off (plate.film.png): a pixel is the man's where any channel differs by over 40 in 2 of 3 rows; the span is from his outermost left to outermost right pixel on the row (shadow he casts on the wall may count)",
+  "v1SpansStatedBySalPass26": {
+   "700": 510,
+   "760": 558,
+   "820": 632,
+   "840": 667
+  },
+  "handBuiltSpansStatedBySalPass26": {
+   "700": 530,
+   "760": 578,
+   "820": 636,
+   "840": 650
+  },
+  "generated": {
+   "700": {
+    "xL": 1049,
+    "xR": 1651,
+    "span": 603,
+    "pctVsV1": 18.24
+   },
+   "760": {
+    "xL": 1033,
+    "xR": 1640,
+    "span": 608,
+    "pctVsV1": 8.96
+   },
+   "820": {
+    "xL": 1013,
+    "xR": 1635,
+    "span": 623,
+    "pctVsV1": -1.42
+   },
+   "840": {
+    "xL": 1009,
+    "xR": 1656,
+    "span": 648,
+    "pctVsV1": -2.85
+   }
+  },
+  "handBuilt": {
+   "700": {
+    "xL": 1088,
+    "xR": 1618,
+    "span": 531,
+    "pctVsV1": 4.12
+   },
+   "760": {
+    "xL": 1075,
+    "xR": 1651,
+    "span": 577,
+    "pctVsV1": 3.41
+   },
+   "820": {
+    "xL": 1050,
+    "xR": 1683,
+    "span": 634,
+    "pctVsV1": 0.32
+   },
+   "840": {
+    "xL": 1042,
+    "xR": 1692,
+    "span": 651,
+    "pctVsV1": -2.4
+   }
+  }
+ },
+ "colourPatches": {
+  "rule": "median RGB of a 24x24 px patch, places picked by eye (drawn on patches_drawn.png); distance = Euclidean in RGB to the V1 patch",
+  "patches": {
+   "sleeve (his right upper arm)": {
+    "generated": [
+     30,
+     13,
+     11
+    ],
+    "handBuilt": [
+     19,
+     6,
+     6
+    ],
+    "v1": [
+     83,
+     48,
+     55
+    ],
+    "generatedDistToV1": 77.3,
+    "handBuiltDistToV1": 90.9
+   },
+   "lapel (his right)": {
+    "generated": [
+     99,
+     54,
+     51
+    ],
+    "handBuilt": [
+     100,
+     58,
+     55
+    ],
+    "v1": [
+     106,
+     63,
+     66
+    ],
+    "generatedDistToV1": 18.8,
+    "handBuiltDistToV1": 13.5
+   },
+   "waistcoat": {
+    "generated": [
+     86,
+     46,
+     43
+    ],
+    "handBuilt": [
+     30,
+     14,
+     13
+    ],
+    "v1": [
+     68,
+     35,
+     41
+    ],
+    "generatedDistToV1": 21.2,
+    "handBuiltDistToV1": 51.7
+   },
+   "shirt": {
+    "generated": [
+     245,
+     210,
+     184
+    ],
+    "handBuilt": [
+     239,
+     202,
+     172
+    ],
+    "v1": [
+     243,
+     166,
+     129
+    ],
+    "generatedDistToV1": 70.5,
+    "handBuiltDistToV1": 56.2
+   },
+   "tie": {
+    "generated": [
+     173,
+     81,
+     75
+    ],
+    "handBuilt": [
+     101,
+     28,
+     48
+    ],
+    "v1": [
+     140,
+     57,
+     72
+    ],
+    "generatedDistToV1": 40.9,
+    "handBuiltDistToV1": 54.2
+   },
+   "back of his right hand": {
+    "generated": [
+     229,
+     114,
+     81
+    ],
+    "handBuilt": [
+     230,
+     114,
+     81
+    ],
+    "v1": [
+     247,
+     165,
+     118
+    ],
+    "generatedDistToV1": 65.5,
+    "handBuiltDistToV1": 65.3
+   }
+  }
+ },
+ "sheetsMadeAt": {
+  "codeCommit": "cf137ef33f8104eaf5a527b1608e8e8985171c35",
+  "uncommittedChanges": "none"
+ }
+}

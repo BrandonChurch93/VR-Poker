@@ -1,0 +1,111 @@
+{
+ "file": "sal-body.gen.film.glb",
+ "sha256": "23d95095ab0e7f4535f6b01d7f26feba1742604591204c8d30b6bd874350730e",
+ "bytes": 5706976,
+ "triangles": {
+  "sal_body": 3272,
+  "sal_ring": 256,
+  "sal_gen_suit": 50818
+ },
+ "trianglesTotal": 54346,
+ "points": 26578,
+ "texture": {
+  "px": [
+   2048,
+   2048
+  ],
+  "bytes": 572555,
+  "kind": "projected, not generated",
+  "frontBox": [
+   233,
+   1792,
+   76,
+   1949
+  ],
+  "backBox": [
+   255,
+   1768,
+   75,
+   1949
+  ],
+  "frontFaces": 25419,
+  "backFaces": 25180
+ },
+ "skeletonDigest": "af47bc5a02b5279f944d1791827b1142ff543caf90be62dc8309d63463b46965",
+ "performancesDigest": "f65b8c508873355092f8cf2ea54a5373b81c7a733897e10bc15218720ed3fe1a",
+ "performances": 143,
+ "sameAsBase": true,
+ "base": {
+  "file": "/tmp/gen/base/sal-body.film.glb",
+  "sha256": "f514b61164791291e610a2364055c4112d7fdeb6f00e81c47a9926421780c2d5"
+ },
+ "caps": [
+  {
+   "rim": "arm_R",
+   "points": 59
+  },
+  {
+   "rim": "collar",
+   "points": 104
+  },
+  {
+   "rim": "arm_L",
+   "points": 56
+  }
+ ],
+ "kept": [
+  "sal_body",
+  "sal_ring"
+ ],
+ "removed": [
+  "sal_jacket",
+  "sal_shirt",
+  "sal_tie",
+  "sal_waistcoat",
+  "sal_trousers",
+  "sal_buttons",
+  "sal_pocket_square",
+  "sal_shoes"
+ ],
+ "stretchAlongBone": {
+  "spine_1": 1.0256,
+  "upper_arm_L": 1.0871,
+  "forearm_L": 1.1323,
+  "upper_arm_R": 1.0834,
+  "forearm_R": 1.1281,
+  "thigh_L": 1.1287,
+  "shin_L": 1.1462,
+  "thigh_R": 1.1299,
+  "shin_R": 1.1462
+ },
+ "shoulderMoveM": {
+  "_L": [
+   0.0539,
+   0.0007,
+   0.1078
+  ],
+  "_R": [
+   -0.0548,
+   -0.0007,
+   0.1088
+  ]
+ },
+ "widen": 1.1912649841746554,
+ "weights": {
+  "source": "nearest 6 posed base cloth points, place + 0.05 x facing",
+  "smoothingRounds": 12,
+  "bonesPerPoint": 4
+ },
+ "restBounds": [
+  [
+   -0.5370000004768372,
+   0.1662999987602234,
+   -0.17309999465942383
+  ],
+  [
+   0.5371000170707703,
+   1.2847000360488892,
+   0.527899980545044
+  ]
+ ]
+}

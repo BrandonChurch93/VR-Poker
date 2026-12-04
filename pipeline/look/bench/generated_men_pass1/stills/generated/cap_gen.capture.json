@@ -1,0 +1,519 @@
+{
+  "code": {
+    "commit": "d9cd7da6c08c95b8328025813726a4a9e0aaf355",
+    "uncommittedChanges": "none"
+  },
+  "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+  },
+  "site": "/tmp/wt-sal",
+  "men": "/tmp/gen/men_gen",
+  "tier": "film",
+  "size": [
+    2720,
+    1530
+  ],
+  "seed": 1987,
+  "preset": "hand.before-draw",
+  "eye": [
+    0,
+    1.2,
+    0.9
+  ],
+  "restFace": {
+    "sal_cigarClench": 1,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6
+  },
+  "files": {
+    "body": {
+      "path": "assets/men/sal-body.film.glb",
+      "sha256": "23d95095ab0e7f4535f6b01d7f26feba1742604591204c8d30b6bd874350730e"
+    },
+    "head": {
+      "path": "assets/men/sal-head.film.glb",
+      "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+  },
+  "stills": {
+    "rest": {
+      "file": "rest.film.png",
+      "clip": null,
+      "action": null,
+      "variant": null,
+      "step": null,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 229,
+      "triangles": 568698,
+      "stats": {
+        "calls": 229,
+        "triangles": 568698
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56134,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 50818,
+            "material": "sal_gen_projected"
+          }
+        },
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8669,
+          -0.8327
+        ],
+        "headMountWorld": [
+          -0.0015,
+          1.2823,
+          -0.668
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 222.5
+    },
+    "plate": {
+      "file": "plate.film.png",
+      "clip": null,
+      "action": null,
+      "variant": null,
+      "step": null,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 206,
+      "triangles": 390586,
+      "stats": {
+        "calls": 206,
+        "triangles": 390586
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56134,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 50818,
+            "material": "sal_gen_projected"
+          }
+        },
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8669,
+          -0.8327
+        ],
+        "headMountWorld": [
+          -0.0015,
+          1.2823,
+          -0.668
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 172.2
+    },
+    "sip3": {
+      "file": "sip3.film.png",
+      "clip": "sal.action.sip.3",
+      "action": "sip",
+      "variant": 2,
+      "step": 24,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 223,
+      "triangles": 568626,
+      "stats": {
+        "calls": 223,
+        "triangles": 568626
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56134,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 50818,
+            "material": "sal_gen_projected"
+          }
+        },
+        "holdLWorld": [
+          0.2343,
+          0.8198,
+          -0.3591
+        ],
+        "holdRWorld": [
+          0.1191,
+          1.085,
+          -0.4356
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8666,
+          -0.8306
+        ],
+        "headMountWorld": [
+          -0.0014,
+          1.2634,
+          -0.611
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 164.5
+    },
+    "deal3": {
+      "file": "deal3.film.png",
+      "clip": "sal.action.deal.3",
+      "action": "deal",
+      "variant": 2,
+      "step": 19,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 223,
+      "triangles": 568626,
+      "stats": {
+        "calls": 223,
+        "triangles": 568626
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56134,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 50818,
+            "material": "sal_gen_projected"
+          }
+        },
+        "holdLWorld": [
+          0.049,
+          0.8764,
+          -0.4592
+        ],
+        "holdRWorld": [
+          -0.0207,
+          0.9349,
+          -0.359
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8666,
+          -0.8306
+        ],
+        "headMountWorld": [
+          -0.0014,
+          1.2741,
+          -0.6389
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 167.2
+    },
+    "push3": {
+      "file": "push3.film.png",
+      "clip": "sal.action.push-the-pot.3",
+      "action": "push the pot",
+      "variant": 2,
+      "step": 5,
+      "camera": "room.v1 (the player's eye)",
+      "draws": 223,
+      "triangles": 568626,
+      "stats": {
+        "calls": 223,
+        "triangles": 568626
+      },
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 56134,
+        "meshes": {
+          "sal_body": {
+            "tris": 3272,
+            "material": "sal_clay_skin"
+          },
+          "sal_ring": {
+            "tris": 256,
+            "material": "sal_metal_ring"
+          },
+          "cigar_1": {
+            "tris": 258,
+            "material": "clay_cigar.001"
+          },
+          "cigar_2": {
+            "tris": 40,
+            "material": "clay_band.001"
+          },
+          "cigar_3": {
+            "tris": 98,
+            "material": "clay_ember.001"
+          },
+          "eyeball_L_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_L_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_L_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "eyeball_R_1": {
+            "tris": 528,
+            "material": "clay_eye.001"
+          },
+          "eyeball_R_2": {
+            "tris": 96,
+            "material": "clay_iris.001"
+          },
+          "eyeball_R_3": {
+            "tris": 72,
+            "material": "clay_pupil.001"
+          },
+          "sal_gen_suit": {
+            "tris": 50818,
+            "material": "sal_gen_projected"
+          }
+        },
+        "holdLWorld": [
+          0.1419,
+          0.8532,
+          -0.2236
+        ],
+        "holdRWorld": [
+          -0.1428,
+          0.8532,
+          -0.223
+        ],
+        "chestWorld": [
+          -0.0017,
+          0.8666,
+          -0.8306
+        ],
+        "headMountWorld": [
+          -0.0014,
+          1.2664,
+          -0.6181
+        ],
+        "salWorld": [
+          -0.001780415430267062,
+          0,
+          -0.8590504451038574
+        ]
+      },
+      "hiddenForThisStill": {},
+      "seconds": 168.7
+    }
+  },
+  "pageErrors": [],
+  "totalSeconds": 902.9
+}

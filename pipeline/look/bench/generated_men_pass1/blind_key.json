@@ -1,0 +1,7 @@
+{
+ "rule": "A/B from the parity of the sha256 of the generated seat still",
+ "key": {
+  "A": "generated",
+  "B": "hand-built"
+ }
+}

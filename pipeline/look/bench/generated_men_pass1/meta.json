@@ -1,0 +1,253 @@
+{
+ "pass_": "generated_men_pass1",
+ "standing": "Hunyuan mesh: stand-in, never shipped (Tencent Hunyuan 3D 2.0 Community License). Made from a derived working input (lead, Dec 4, 3:00 PM MT). Colour projected, not generated.",
+ "captures": {
+  "generated seat (film, 2720x1530)": {
+   "code": {
+    "commit": "d9cd7da6c08c95b8328025813726a4a9e0aaf355",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.film.glb",
+     "sha256": "23d95095ab0e7f4535f6b01d7f26feba1742604591204c8d30b6bd874350730e"
+    },
+    "head": {
+     "path": "assets/men/sal-head.film.glb",
+     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+   },
+   "tier": "film",
+   "size": [
+    2720,
+    1530
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  },
+  "generated side (film, 1360x765)": {
+   "code": {
+    "commit": "d9cd7da6c08c95b8328025813726a4a9e0aaf355",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.film.glb",
+     "sha256": "23d95095ab0e7f4535f6b01d7f26feba1742604591204c8d30b6bd874350730e"
+    },
+    "head": {
+     "path": "assets/men/sal-head.film.glb",
+     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+   },
+   "tier": "film",
+   "size": [
+    1360,
+    765
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  },
+  "hand-built seat (film, 2720x1530)": {
+   "code": {
+    "commit": "d93e6d1cc4673a8e136f07e5db0f6e0f474e5317",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.film.glb",
+     "sha256": "f514b61164791291e610a2364055c4112d7fdeb6f00e81c47a9926421780c2d5"
+    },
+    "head": {
+     "path": "assets/men/sal-head.film.glb",
+     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+   },
+   "tier": "film",
+   "size": [
+    2720,
+    1530
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  },
+  "hand-built side (film, 1360x765)": {
+   "code": {
+    "commit": "d9cd7da6c08c95b8328025813726a4a9e0aaf355",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.film.glb",
+     "sha256": "f514b61164791291e610a2364055c4112d7fdeb6f00e81c47a9926421780c2d5"
+    },
+    "head": {
+     "path": "assets/men/sal-head.film.glb",
+     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+    }
+   },
+   "tier": "film",
+   "size": [
+    1360,
+    765
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  },
+  "generated seat (rough, 2720x1530)": {
+   "code": {
+    "commit": "d93e6d1cc4673a8e136f07e5db0f6e0f474e5317",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.rough.glb",
+     "sha256": "45562adf44cc7cd6509e07ff3cc13985fb22f9d1f99fda42db06fda4dc35351b"
+    },
+    "head": {
+     "path": "assets/men/sal-head.rough.glb",
+     "sha256": "a4c2103eea3e7c26a0e40e9623dd2c9f1b94d651ae3e0d00b68527d0553193ad"
+    }
+   },
+   "tier": "rough",
+   "size": [
+    2720,
+    1530
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  },
+  "hand-built seat (rough, 2720x1530)": {
+   "code": {
+    "commit": "d93e6d1cc4673a8e136f07e5db0f6e0f474e5317",
+    "uncommittedChanges": "none"
+   },
+   "siteTree": {
+    "commit": "2a7d9c65b465445389e3dcc20eec63fee8ee119b",
+    "changedTrackedFiles": "none"
+   },
+   "files": {
+    "body": {
+     "path": "assets/men/sal-body.rough.glb",
+     "sha256": "5ca6e35d2f49b8f43331fffa34ae9480737625b463a0056f7ef8ff5006bad8a6"
+    },
+    "head": {
+     "path": "assets/men/sal-head.rough.glb",
+     "sha256": "a4c2103eea3e7c26a0e40e9623dd2c9f1b94d651ae3e0d00b68527d0553193ad"
+    }
+   },
+   "tier": "rough",
+   "size": [
+    2720,
+    1530
+   ],
+   "seed": 1987,
+   "preset": "hand.before-draw",
+   "pageErrors": []
+  }
+ },
+ "recordWrittenAt": {
+  "commit": "cf137ef33f8104eaf5a527b1608e8e8985171c35",
+  "note": "sheets and stills were made at the code commit named in captures; this record and the sheets are added by the proof commit"
+ },
+ "handBuiltMoments": "sip3_worst, deal3_worst, push3_worst .film.png of pipeline/look/bench/sal_body_pass26 on agent/blender-sal 2a7d9c65 (same flow; this unit's hand-built rest still equals that folder's v1_rest.film.png pixel for pixel, MEASURED)",
+ "pictures": {
+  "1_seat_rest_vs_V1.png": {
+   "bytes": 1518956,
+   "sha256": "6632ab52d6c1c14946914c1ec5e78d9320cb9910f849070fe2a45893641b932b"
+  },
+  "2_hands_2x_vs_V1.png": {
+   "bytes": 2196376,
+   "sha256": "84d421e26ba2b063da12791d5b7a1efeb542865735eaa7bc83de2ed3967638ac"
+  },
+  "3_collar_tie_3x_vs_V1.png": {
+   "bytes": 1414904,
+   "sha256": "4dc2f02fcdd96752753dc0a7d9e70bf995980a3af139ca91c0340e9a1e1da929"
+  },
+  "4_three_moments.png": {
+   "bytes": 1676570,
+   "sha256": "a01fe0fbbd8461ae79450d992cfb2685a2c5dba9e2bd934f3971c1b5b5f50609"
+  },
+  "5_side_rest_vs_P1.png": {
+   "bytes": 828182,
+   "sha256": "2c1d007de4df413fa1ca14a71dc4e6075a109330bd974a4bc8020ba0e9abd5d7"
+  },
+  "6_side_moments.png": {
+   "bytes": 1036484,
+   "sha256": "848bd4a33cfd8d59910f8ff9e711c13e8e7cf85d306b887d79e631f27a2279b8"
+  },
+  "fit_debug.png": {
+   "bytes": 70087,
+   "sha256": "d92885c17759f9aeba5807e33ae01edd49eaac5ae40c443f6ef524d42911aaa2"
+  },
+  "patches_drawn.png": {
+   "bytes": 538241,
+   "sha256": "6aba89405a8378fdbd33d31e8653a2d48d93df942531443b440b5c01c0cb50cb"
+  },
+  "rest.rough.png": {
+   "bytes": 4135236,
+   "sha256": "eef0e25c9c198816e1eef476c2b598c97ce758af13424589801fb45093ebfccb"
+  },
+  "side.deal3.film.png": {
+   "bytes": 1034474,
+   "sha256": "bada4bab7d3229dfce2ecfb8d892f747aa5c0d279604053be0e4006f54977f0e"
+  },
+  "side.push3.film.png": {
+   "bytes": 1038038,
+   "sha256": "40a946d7010a92884ee0665316034e94ac80e0f99425d3c05ec7cfcb1c3c4d97"
+  },
+  "side.rest.film.png": {
+   "bytes": 1043756,
+   "sha256": "09d2cef65d229ca6b8d1ff54ce952dbd08e079f334f9f5412c76cd44300f483d"
+  },
+  "side.sip3.film.png": {
+   "bytes": 1054143,
+   "sha256": "5ef737268c95d6815ba5ea6c15eff040c29d69ab55cf34fa10ac9031262a5f71"
+  },
+  "deal3.film.png": {
+   "bytes": 4149338,
+   "sha256": "1a0ffa77e54439748fe0419c911631d2e41c91b5c6a0027c5d8060507825e416"
+  },
+  "plate.film.png": {
+   "bytes": 4022844,
+   "sha256": "1dba5ff9e23fabe0fd1540372652842f374ea19c4216ea4afffba7e37f2dc57d"
+  },
+  "push3.film.png": {
+   "bytes": 4173424,
+   "sha256": "11c8c006c7dcb95ec16fe0c99f4c25781ec8dddfc5bb1ba2462f23a2bb0413af"
+  },
+  "rest.film.png": {
+   "bytes": 4141776,
+   "sha256": "027538bdca566c0ce18e584f052c055ea30561e02d4c56618a6a81ae4c5dabcb"
+  },
+  "sip3.film.png": {
+   "bytes": 4150034,
+   "sha256": "77f05d593d5df5781be76770ab0ea0b9ef2b7a62f4c77d81140d21405b57a9d4"
+  }
+ }
+}
