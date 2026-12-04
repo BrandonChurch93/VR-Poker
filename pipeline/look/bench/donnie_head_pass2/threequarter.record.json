@@ -1,0 +1,27 @@
+{
+ "file": "threequarter.png",
+ "commit": "e474d4d37812551bcdf0aed89fd240c2c1e0131b",
+ "changes": 0,
+ "renders": [
+  {
+   "view": "threequarter",
+   "file": "threequarter.png",
+   "commit": "e474d4d37812551bcdf0aed89fd240c2c1e0131b",
+   "changes": 0,
+   "commitLabel": "e474d4d37812551bcdf0aed89fd240c2c1e0131b",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 72,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 370.0,
+   "cameraM": 6.0,
+   "turnDeg": 38,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0"
+  }
+ ],
+ "layout": "the render alone"
+}
