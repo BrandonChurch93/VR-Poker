@@ -504,9 +504,9 @@ def make_sal_alt_iris_texture(size=256):
         + 0.15 * np.sin(ang * 47.0 - r * 4.0)
         + 0.10 * np.cos(ang * 13.0)
     )
-    inner_rgb = np.array([72.0, 52.0, 40.0], dtype=np.float64)
-    mid_rgb = np.array([46.0, 34.0, 26.0], dtype=np.float64)
-    limbal_rgb = np.array([18.0, 13.0, 10.0], dtype=np.float64)
+    inner_rgb = np.array([44.0, 36.0, 30.0], dtype=np.float64)
+    mid_rgb = np.array([26.0, 21.0, 17.0], dtype=np.float64)
+    limbal_rgb = np.array([10.0, 8.0, 7.0], dtype=np.float64)
 
     t_rad = np.clip((r - 0.42) / 0.42, 0.0, 1.0)
     iris = inner_rgb[None, None, :] * (1.0 - t_rad[:, :, None]) + mid_rgb[None, None, :] * t_rad[:, :, None]
@@ -1395,12 +1395,12 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     nose_droop_z = np.zeros(len(W), dtype=np.float64)
     if has_glb_target:
         nose_droop_z = (
-            -0.0045
+            -0.0052
             * skin.astype(np.float64)
             * (1.0 - mouth_preserve)
             * (1.0 - eye_preserve)
-            * np.exp(-0.5 * (W[:, 0] / 0.022) ** 2)
-            * np.exp(-0.5 * ((W[:, 2] - (-0.038)) / 0.014) ** 2)
+            * np.exp(-0.5 * (W[:, 0] / 0.024) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.040)) / 0.015) ** 2)
             * _smooth(-0.010, -0.028, W[:, 1])
         )
     W_proj = W.copy()
@@ -1512,9 +1512,25 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[hard_mouth] = mouth_shift
     W = W_old + delta
 
-    # In .glb mode (Pass 13), re-snap the cranium dome and rear skull back onto target_form's exact
-    # surface after delta smoothing so the compact dome never shrinks by 4-6 mm!
+    # In .glb mode (Pass 13/14), re-snap the cranium dome, rear skull, bulbous nose/alae, and
+    # protruding primary chin + submental double-chin roll back onto target_form's exact surface
+    # after delta smoothing so none of Pass 14's sculpted profile depth is ironed out!
     if has_glb_target:
+        nose_reproj_w = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W[:, 0] / 0.025) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.032)) / 0.016) ** 2)
+            * _smooth(-0.047, -0.038, W[:, 2])
+            * _smooth(0.005, -0.025, W[:, 1])
+        )
+        chin_reproj_w = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * (1.0 - _smooth(0.055, 0.085, np.abs(W[:, 0])))
+            * (1.0 - _smooth(-0.108, -0.094, W[:, 2]))
+            * _smooth(0.045, -0.005, W[:, 1])
+        )
         dome_reproj_w = (
             skin.astype(np.float64)
             * (1.0 - keep_mask)
@@ -1523,10 +1539,11 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
                 _smooth(0.115, 0.145, W[:, 1]) * _smooth(-0.085, -0.055, W[:, 2]),
             )
         )
-        for i in np.where(dome_reproj_w > 1e-3)[0]:
+        reproj_w = np.maximum(dome_reproj_w, np.maximum(0.60 * nose_reproj_w, 0.75 * chin_reproj_w))
+        for i in np.where(reproj_w > 1e-3)[0]:
             q_d = _ray_target(W[i])
             if q_d is not None:
-                wd = float(dome_reproj_w[i])
+                wd = float(reproj_w[i])
                 W[i] = W[i] * (1.0 - wd) + q_d * wd
 
     # M190 Point 2/5 FIX: Iron out ICT-FaceKit's folded under-chin spike in legacy mode only

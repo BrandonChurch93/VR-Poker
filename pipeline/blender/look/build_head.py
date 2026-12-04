@@ -864,12 +864,12 @@ def make(levels):
                 dx_out = sgn * (V_cur[:, 0] - ec[0])
                 t_lat = np.clip((dx_out - (-0.004)) / 0.018, 0.0, 1.0)
                 t_lat = t_lat * t_lat * (3.0 - 2.0 * t_lat)
-                # Alert arched lid: 0.05 over inner/center pupil, rising smoothly to 0.17 at outer hood
-                w_lid = (0.05 + 0.12 * t_lat)[:, None]
+                # Unified Pass 14: shrewd wider eye aperture (0.01 over pupil, gentle 0.09 outer hood)
+                w_lid = (0.01 + 0.08 * t_lat)[:, None]
                 d_lid = w_lid * H["shapes"][bk]
                 H["verts"] = H["verts"] + d_lid
                 H["shapes"][bk] = H["shapes"][bk] - d_lid
-        squint_rest = 0.06
+        squint_rest = 0.02
         for sk in ("eyeSquintLeft", "eyeSquintRight"):
             if sk in H["shapes"]:
                 d_sq = squint_rest * H["shapes"][sk]
@@ -1292,11 +1292,11 @@ def builder_shapes(H):
         fade = 1 - SC.smooth(1.3 * r, reach_eff * r, wv)
         d = up[None] * (way * (np.sqrt(wv ** 2 + G ** 2) - wv) * ease * np.abs(way) * fade * softp)[:, None]
         if MAN == "Sal":
-            # M185 5(a) Pass 5: plump upper/lower lip cushion wrapping snugly around the deeper-tucked cigar
+            # Unified Pass 14: plump fleshy upper/lower lip roll cradling the tucked cigar cleanly
             wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.68 + ax * 0.32
             wrap_dir /= np.linalg.norm(wrap_dir)
             collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.45, rho)) * softp * cigar_side_w
-            lip_wrap_amt = 0.0074 * (1.0 - lower) + 0.0056 * lower
+            lip_wrap_amt = 0.0074 * (1.0 - lower) + 0.0060 * lower
             d += wrap_dir[None] * (lip_wrap_amt * collar_w)[:, None]
         else:
             d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
@@ -1588,7 +1588,7 @@ def build_objects(H, names, one_material=False, extra=None):
         iris_img = bpy.data.images.load(_iris_path, check_existing=True)
         iris_img.colorspace_settings.name = "sRGB"
         iris_img.pack()
-        _eye_rough, _eye_coat, _eye_coat_rough = 0.22, 0.14, 0.14
+        _eye_rough, _eye_coat, _eye_coat_rough = 0.05, 1.0, 0.025
     else:
         iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
         _eye_rough, _eye_coat, _eye_coat_rough = 0.03, 1.0, 0.018
@@ -1597,7 +1597,7 @@ def build_objects(H, names, one_material=False, extra=None):
         clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough, base_img=iris_img),
         clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
     ]
-    ia = math.radians(18.0 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
+    ia = math.radians(19.5 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
     pa = 0.0 if _sal_retarget_eye else math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
     rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
     # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
