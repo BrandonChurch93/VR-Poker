@@ -47,6 +47,9 @@ export interface RoomDrawing {
 }
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+const clamp = (v: number, lo: number, hi: number, fallback = lo): number => (Number.isNaN(v) ? fallback : Math.min(hi, Math.max(lo, v)));
+const safeTickOf = (tick: number): number => (Number.isFinite(tick) ? clamp(tick, -1e12, 1e12, 0) : 0);
 
 export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
   const hz = ctx.clock.tickHz;
@@ -225,20 +228,46 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
   // The plain stand-in light is not a shape: it is the tint in draw() below.
   standIn("room.light-bake");
 
+  // Ensure every blockout mesh geometry has precomputed finite bounds for reliable 360-degree VR frustum culling.
+  for (const partGroup of Object.values(still)) {
+    partGroup.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.geometry) return;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+    });
+  }
+
   const tint = new THREE.Color();
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const room = world.room;
     const next = frame.next?.room ?? null;
-    const s = next ? frame.shutter : 0;
-    const at = (now: number, then: number | undefined) => (then === undefined ? now : mix(now, then, s));
+    const safeShutter = clamp(frame.shutter, 0, 1, 0);
+    const safeTick = safeTickOf(frame.tick);
+    const safeSeed = Number.isFinite(frame.seed) ? frame.seed : 0;
+    const s = next ? safeShutter : 0;
+    const at = (now: number, then: number | undefined, fallback = 0) => {
+      const a = finiteOr(now, fallback);
+      if (then === undefined) return a;
+      const b = finiteOr(then, a);
+      return mix(a, b, s);
+    };
+    const atClamped = (now: number, then: number | undefined, lo: number, hi: number, fallback = lo) => {
+      const a = clamp(now, lo, hi, fallback);
+      if (then === undefined) return a;
+      const b = clamp(then, lo, hi, a);
+      return clamp(mix(a, b, s), lo, hi, fallback);
+    };
 
     // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
-    rotor.rotation.y = room.fan.angle + (room.fan.on ? (room.fan.speed * s) / hz : 0);
+    const fanAngle = finiteOr(room.fan.angle, 0);
+    const fanSpeed = finiteOr(room.fan.speed, 0);
+    rotor.rotation.y = fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
-    const swing = at(room.lamp.swing, next?.lamp.swing);
-    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ);
-    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull);
+    const swing = at(room.lamp.swing, next?.lamp.swing, 0);
+    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ, 0);
+    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull, 0);
     swinging.rotation.set(-swingZ, 0, swing);
     const lampNow = lampPlaces({ lamp: { ...room.lamp, swing, swingZ, chainPull } });
     pull.position.set(lampNow.pullTop[0], lampNow.pullTop[1], lampNow.pullTop[2]);
@@ -247,21 +276,21 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
     handle.position.y = -long;
 
     // The beads.
-    const sway = at(room.beads.swing, next?.beads.swing);
+    const sway = at(room.beads.swing, next?.beads.swing, 0);
     for (const strand of strands) strand.pivot.rotation.set(sway * strand.share, 0, sway * strand.skew);
 
     // The smoke's sheets drift in slow rings: a function of the tick and the seed, no state.
-    const seconds = (frame.tick + s) / hz;
+    const seconds = (safeTick + s) / hz;
     for (const sheet of sheets) {
-      const phase = valueAt(frame.seed, 0x736d6f6b, sheet.i) * Math.PI * 2;
+      const phase = valueAt(safeSeed, 0x736d6f6b, sheet.i) * Math.PI * 2;
       const turn = phase + seconds * (0.05 + 0.03 * sheet.i);
       sheet.mesh.position.set(Math.cos(turn) * 0.12, sheet.y + Math.sin(turn * 0.7) * 0.02, Math.sin(turn) * 0.1);
       sheet.mesh.rotation.y = turn * 0.5;
     }
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
-    const lampLevel = at(room.lamp.level, next?.lamp.level);
-    const neonLevel = at(room.neon.level, next?.neon.level);
+    const lampLevel = atClamped(room.lamp.level, next?.lamp.level, 0, 1, 0);
+    const neonLevel = atClamped(room.neon.level, next?.neon.level, 0, 1, 0);
     const flagged = frame.diagnostic === "standins";
     for (const l of lit) {
       if (flagged) {

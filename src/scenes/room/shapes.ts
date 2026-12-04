@@ -269,6 +269,9 @@ void main() {
 }`;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+const clamp = (v: number, lo: number, hi: number, fallback = lo): number => (Number.isNaN(v) ? fallback : Math.min(hi, Math.max(lo, v)));
+const safeTickOf = (tick: number): number => (Number.isFinite(tick) ? clamp(tick, -1e12, 1e12, 0) : 0);
 
 export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, light: RoomLight | null = null): RoomDrawing => {
   const hz = ctx.clock.tickHz;
@@ -547,25 +550,56 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
   standIn("room.light-bake");
 
+  // Ensure every room mesh geometry (including merged & procedural geometries) has precomputed finite bounds
+  // for reliable 360-degree VR frustum culling.
+  for (const partGroup of Object.values(parts)) {
+    partGroup.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.geometry) return;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+    });
+  }
+
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const room = world.room;
     const next = frame.next?.room ?? null;
-    const s = next ? frame.shutter : 0;
-    const at = (now: number, then: number | undefined) => (then === undefined ? now : mix(now, then, s));
+    const safeShutter = clamp(frame.shutter, 0, 1, 0);
+    const safeTick = safeTickOf(frame.tick);
+    const safeSeed = Number.isFinite(frame.seed) ? frame.seed : 0;
+    const safeFrame: FrameInfo =
+      safeShutter === frame.shutter && safeTick === frame.tick && safeSeed === frame.seed
+        ? frame
+        : { ...frame, shutter: safeShutter, tick: safeTick, seed: safeSeed };
+    const s = next ? safeShutter : 0;
+    const at = (now: number, then: number | undefined, fallback = 0) => {
+      const a = finiteOr(now, fallback);
+      if (then === undefined) return a;
+      const b = finiteOr(then, a);
+      return mix(a, b, s);
+    };
+    const atClamped = (now: number, then: number | undefined, lo: number, hi: number, fallback = lo) => {
+      const a = clamp(now, lo, hi, fallback);
+      if (then === undefined) return a;
+      const b = clamp(then, lo, hi, a);
+      return clamp(mix(a, b, s), lo, hi, fallback);
+    };
 
     // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
-    rotor.rotation.y = room.fan.angle + (room.fan.on ? (room.fan.speed * s) / hz : 0);
+    const fanAngle = finiteOr(room.fan.angle, 0);
+    const fanSpeed = finiteOr(room.fan.speed, 0);
+    rotor.rotation.y = fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
-    const swing = at(room.lamp.swing, next?.lamp.swing);
-    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ);
-    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull);
+    const swing = at(room.lamp.swing, next?.lamp.swing, 0);
+    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ, 0);
+    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull, 0);
     swinging.rotation.set(-swingZ, 0, swing);
     const lampNow = lampPlaces({ lamp: { ...room.lamp, swing, swingZ, chainPull } });
     pull.position.set(lampNow.handle[0], lampNow.handle[1], lampNow.handle[2]);
 
     // The beads.
-    const sway = at(room.beads.swing, next?.beads.swing);
+    const sway = at(room.beads.swing, next?.beads.swing, 0);
     strands.forEach((one, i) => {
       hung.position.set(one.x, door.height, beadsRow.at[2]);
       hung.rotation.set(sway * one.share, one.turn, sway * one.skew);
@@ -582,11 +616,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
     // (A still of the bench may ask for a level in the address; play never does.)
-    const lampLevel = ask.lamp ?? at(room.lamp.level, next?.lamp.level);
-    const neonLevel = ask.neon ?? at(room.neon.level, next?.neon.level);
-    const flagged = frame.diagnostic === "standins";
+    const lampLevel = ask.lamp != null ? clamp(ask.lamp, 0, 1, 0) : atClamped(room.lamp.level, next?.lamp.level, 0, 1, 0);
+    const neonLevel = ask.neon != null ? clamp(ask.neon, 0, 1, 0) : atClamped(room.neon.level, next?.neon.level, 0, 1, 0);
+    const flagged = safeFrame.diagnostic === "standins";
     uniforms.lampAt.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]).normalize();
+    uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]);
+    if (uniforms.lampDown.value.lengthSq() > 0) uniforms.lampDown.value.normalize();
+    else uniforms.lampDown.value.set(0, -1, 0);
     uniforms.lampLevel.value = lampLevel;
     uniforms.neonLevel.value = neonLevel;
     // Everything here is a stand-in: in the `standins` view it is all the stand-in colour, whoever paints first.
@@ -606,12 +642,12 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
+    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
     insideGlow.uniforms.uLampLevel.value = lampLevel;
     insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz);
+    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz);
   };
 
   let disposed = false;
