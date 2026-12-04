@@ -59,6 +59,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--renders", required=True); ap.add_argument("--sheets", default="/tmp/ref"); ap.add_argument("--out", required=True)
     ap.add_argument("--only", default="")
+    ap.add_argument("--tag", default="")          # added to each file name, e.g. the commit the pictures came from
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     shots = json.load(open(os.path.join(HERE, "shots.json")))
@@ -71,11 +72,13 @@ def main():
         return json.load(open(os.path.join(a.renders, n + ".json")))
 
     def write(name, im, sources):
+        layout = PAN["layouts"].get(name, "")
+        name = name + a.tag
         im.save(os.path.join(a.out, name + ".png"))
         recs = [rec(s) for s in sources]
         assert len({x["commitLabel"] for x in recs}) == 1, "renders from different commits"
         json.dump(dict(file=name + ".png", commit=recs[0]["commitLabel"], changes=recs[0]["changes"], renders=recs,
-                       layout=PAN["layouts"].get(name, "")), open(os.path.join(a.out, name + ".record.json"), "w"), indent=1)
+                       layout=layout), open(os.path.join(a.out, name + ".record.json"), "w"), indent=1)
         print("WROTE", name, recs[0]["commitLabel"])
 
     for name, lay in PAN["compose"].items():

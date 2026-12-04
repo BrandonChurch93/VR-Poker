@@ -897,7 +897,7 @@ def build_fringe(skin, nu, nv):
             c = (1 - u) ** 2 * r + 2 * u * (1 - u) * ctrl + u * u * t
             tg = 2 * (1 - u) * (ctrl - r) + 2 * u * (t - ctrl); tg /= np.linalg.norm(tg)
             nn = np.array([-tg[1], tg[0]])
-            w = W * (1 - u ** fr["taper"]) ** 0.8 + 0.35
+            w = W * (1 - 0.4 * u * u) * (1 - u ** 8) ** 0.5 + 0.35
             lift = fr["liftRootMm"] * (1 - u) ** 1.5 + fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0)
             for j in range(nv):
                 v = -1 + 2 * j / (nv - 1)
@@ -1048,7 +1048,7 @@ def build(tier, out_dir, core, record):
     P, part, polys = core["P"], core["part"], core["polys"]
     C = skin_colours(core)
     skin = Skin(core)
-    mats = dict(face=material("donnie_clay_face", 0.78), hair=material("donnie_clay_hair", 0.72), mouth=material("donnie_clay_mouth", 0.6),
+    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)

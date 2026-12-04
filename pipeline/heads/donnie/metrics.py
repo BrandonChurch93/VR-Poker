@@ -229,7 +229,52 @@ def main():
                     if h is None or h.y > c[1] + y:
                         hitn += 1
             seen[f"{side}_{label}"] = round(hitn / tot, 3)
-    M["lids"] = dict(shareOfIrisSeenFromTheFront=seen, closeFully=all(v == 0 for k, v in seen.items() if k.endswith("blink")))
+    # the whole eye, not only the iris: lines from the front, 0.3 mm apart, over 1.05 R across and 0.8 R up and down
+    whole = {}
+    step = 0.3
+    for side, c in eyes.items():
+        tot = ball = rear = 0
+        for dz in np.arange(-0.8 * R, 0.8 * R, step):
+            for dx in np.arange(-1.05 * R, 1.05 * R, step):
+                tot += 1
+                h, n, fi, dist = bvh.ray_cast(Vector((c[0] + dx, c[1] - 300.0, c[2] + dz)), Vector((0, 1, 0)))
+                r2 = R * R - dx * dx - dz * dz
+                if h is None or (r2 > 0 and h.y > c[1] - math.sqrt(r2)):
+                    ball += 1
+                elif n.y > 0.2:
+                    rear += 1
+        whole[side] = dict(lines=tot, reachTheEyeball=ball, landOnSkinTurnedAwayFromTheCamera=rear, squareMmOfEyeballSeen=round(ball * step * step, 2),
+                           squareMmOfSkinTurnedAway=round(rear * step * step, 2))
+    M["lids"] = dict(shareOfIrisSeenFromTheFront=seen, closeFully=all(v == 0 for k, v in seen.items() if k.endswith("blink")) and all(w["reachTheEyeball"] == 0 for w in whole.values()),
+                     wholeEyeWithBothBlinksAt1=whole,
+                     note="skin turned away from the camera is the inner lining of a lid showing at the seam: in the first build a strip of the upper lid's lining hung under the lower lid's edge, and the pocket between the two was the dark dot")
+    # the four faces: the same pass-through tests on each mix
+    pres = {}
+    for pname, mix in D.get("presets", {}).items():
+        if pname == "note":
+            continue
+        Q = HP.copy()
+        for k_, w_ in mix.items():
+            Q = Q + w_ * head["shapes"][k_]
+        b = bvh_of(Q, HT)
+        row = dict(shapes=mix, most=max(mix.values()) if mix else 0.0)
+        tooth_skin = tooth_lining = 0
+        deepest = 0.0
+        for k in inner:
+            Pk = G[k]["P"].copy()
+            for k_, w_ in mix.items():
+                dk = G[k]["shapes"].get(k_)
+                if dk is not None:
+                    Pk = Pk + w_ * dk
+            dep, fc = depth_inside(b, Pk)
+            new = (dep > TOL) & (dep > rest_depth[k] + TOL)
+            tooth_skin += int((new & ~lining_f[fc]).sum()); tooth_lining += int((new & lining_f[fc]).sum())
+            if (new & ~lining_f[fc]).any():
+                deepest = max(deepest, float(dep[new & ~lining_f[fc]].max()))
+        row["toothGumOrTonguePointsInSkin"] = tooth_skin; row["deepestMm"] = round(deepest, 2); row["pointsInTheMouthLining"] = tooth_lining
+        row["skinPointsInsideAnEyeball"] = int(sum((np.linalg.norm(Q[near_eye] - c, axis=1) < R - TOL).sum() for c in eyes.values()))
+        pres[pname] = row
+    M["presets"] = pres
     rec = json.load(open(rec_path))
     st = rec["stretch"]
     M["stretch"] = dict(note="per shape at value 1, on the skin's triangles: the largest and smallest stretch of any triangle (1 = unchanged), the 99th and 1st hundredths, and the share of triangles stretched past %.2f or squeezed under %.2f" % (D["stretch"]["stretchedOver"], D["stretch"]["squeezedUnder"]),
@@ -244,7 +289,7 @@ def main():
     M["insideTheMouthLining"] = dict(note="the same test against the dark lining of the mouth, which is behind the teeth and never seen from outside", cases=len(through_lining), list=through_lining)
     M["perShape"] = per
     json.dump(M, open(out_path, "w"), indent=1)
-    print("METRICS", json.dumps(dict(files={k: (v["points"], v["bytes"], v["shapeNamesFound"]) for k, v in M["files"].items()}, rest=M["atRest"], lids=M["lids"],
+    print("METRICS", json.dumps(dict(files={k: (v["points"], v["bytes"], v["shapeNamesFound"]) for k, v in M["files"].items()}, rest=M["atRest"], lids=M["lids"], presets=M["presets"],
                                      mustache={k: v for k, v in M["mustache"].items() if k != "stretchPerShape"}, cases=len(through), worstStretch=M["stretch"]["worst"], worst99=M["stretch"]["worst99"])))
 
 

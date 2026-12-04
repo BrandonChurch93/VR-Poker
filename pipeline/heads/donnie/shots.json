@@ -17,9 +17,9 @@
  },
  "clay": {
   "donnie_clay_face": {
-   "roughness": 0.72,
-   "specular": 0.35,
-   "bumpMm": 0.5,
+   "roughness": 0.86,
+   "specular": 0.22,
+   "bumpMm": 0.7,
    "bumpScale": 90
   },
   "donnie_clay_hair": {

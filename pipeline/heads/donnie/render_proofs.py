@@ -99,7 +99,7 @@ def main():
     scn = bpy.context.scene
     scn.render.engine = "CYCLES"
     scn.cycles.device = "CPU"
-    scn.cycles.samples = SHOTS["samples"]
+    scn.cycles.samples = int(arg("--samples", SHOTS["samples"]))      # --samples: fewer, for a quick look
     scn.cycles.use_denoising = True
     scn.cycles.max_bounces = 4
     scn.render.threads_mode = "FIXED"
@@ -192,7 +192,7 @@ def main():
         # where the eye line fell: the picture's centre row is the target's height
         eye_row = scn.render.resolution_y / 2.0 + v["centreMm"][1] * px
         rec = dict(view=name, file=name + ".png", commit=head_sha, changes=dirty, commitLabel=head_sha + ("" if dirty == 0 else f"+{dirty}changes"),
-                   head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=SHOTS["samples"], pxPerMm=px,
+                   head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=scn.cycles.samples, pxPerMm=px,
                    eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
                    blender=bpy.app.version_string)
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
