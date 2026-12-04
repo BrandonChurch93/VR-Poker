@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/vr-poker/public/models/table/table_props.film.glb",
-  "sizeBytes": 4813972,
-  "sizeMb": 4.591,
+  "sizeBytes": 5377920,
+  "sizeMb": 5.129,
   "propMeshCount": 20,
-  "uniqueTriangles": 14372,
-  "liveInstancedDrawsF33": 18,
-  "liveInstancedTrisF33": 27512,
+  "uniqueTriangles": 15252,
+  "liveInstancedDrawsF33": 19,
+  "liveInstancedTrisF33": 29160,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -92,11 +92,11 @@
       "name": "table.thing.whiskey-glass",
       "kind": "glass",
       "partId": "table.thing.whiskey-glass",
-      "triangles": 576,
-      "vertices": 290,
+      "triangles": 704,
+      "vertices": 354,
       "drawCalls": 1,
       "liveCountF33": 4,
-      "liveInstancedTris": 2304,
+      "liveInstancedTris": 2816,
       "boundsYUp": {
         "min": [
           -0.039,
@@ -119,15 +119,15 @@
       "name": "table.thing.liquid",
       "kind": "liquid",
       "partId": "table.thing.liquid",
-      "triangles": 240,
-      "vertices": 122,
+      "triangles": 336,
+      "vertices": 170,
       "drawCalls": 1,
       "liveCountF33": 5,
-      "liveInstancedTris": 1200,
+      "liveInstancedTris": 1680,
       "boundsYUp": {
         "min": [
           -1.0,
-          -0.34,
+          -0.5,
           -1.0
         ],
         "max": [
@@ -137,7 +137,7 @@
         ],
         "size": [
           2.0,
-          0.84,
+          1.0,
           2.0
         ]
       }
@@ -213,12 +213,12 @@
         ],
         "max": [
           0.12,
-          0.118,
+          0.138,
           0.083
         ],
         "size": [
           0.24,
-          0.238,
+          0.258,
           0.166
         ]
       }
@@ -227,11 +227,11 @@
       "name": "table.thing.ashtray",
       "kind": "ashtray",
       "partId": "table.thing.ashtray",
-      "triangles": 1088,
-      "vertices": 550,
-      "drawCalls": 1,
+      "triangles": 1424,
+      "vertices": 722,
+      "drawCalls": 2,
       "liveCountF33": 1,
-      "liveInstancedTris": 1088,
+      "liveInstancedTris": 1424,
       "boundsYUp": {
         "min": [
           -0.069,
@@ -308,26 +308,26 @@
       "name": "table.thing.car-keys",
       "kind": "keys",
       "partId": "table.thing.car-keys",
-      "triangles": 532,
-      "vertices": 296,
+      "triangles": 852,
+      "vertices": 480,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 532,
+      "liveInstancedTris": 852,
       "boundsYUp": {
         "min": [
           -0.0303,
           -0.004,
-          -0.03145
+          -0.02887
         ],
         "max": [
-          0.04513,
-          0.001,
-          0.03299
+          0.05038,
+          0.0014,
+          0.03105
         ],
         "size": [
-          0.07543,
-          0.005,
-          0.06444
+          0.08068,
+          0.0054,
+          0.05992
         ]
       }
     },

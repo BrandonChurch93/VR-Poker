@@ -43,18 +43,18 @@ const PATCHES: PatchSpec[] = [
     authoredRgb: [58, 85, 66],
   },
   {
-    name: "table.film rail (#522b28)",
+    name: "table.film rail (#492f20)",
     glb: "public/models/table/table.film.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [82, 43, 40],
+    authoredRgb: [73, 47, 32],
   },
   {
-    name: "table.rough rail (#522b28)",
+    name: "table.rough rail (#492f20)",
     glb: "public/models/table/table.rough.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [82, 43, 40],
+    authoredRgb: [73, 47, 32],
   },
   // Props (film + rough)
   {
@@ -104,14 +104,14 @@ const PATCHES: PatchSpec[] = [
     glb: "public/models/table/table_props.film.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [194, 189, 168],
+    authoredRgb: [198, 184, 152],
   },
   {
     name: "table_props.rough roll paper",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.roll.mat",
     uv: [0.05, 0.005, 0.40, 0.025],
-    authoredRgb: [194, 189, 168],
+    authoredRgb: [198, 184, 152],
   },
 ];
 

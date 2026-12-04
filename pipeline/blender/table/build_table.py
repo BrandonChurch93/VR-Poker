@@ -373,10 +373,10 @@ def build_betting_line(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy
     felt_y = float(tcfg["feltYM"])
     line_r = float(lcfg["radiusM"])
     half_ang = math.radians(float(lcfg["halfAngleDeg"]))
-    # Finer stitched thread segments (14 per seat, 3.6 mm cord width, rounded arch dipping into felt)
-    stitches = 14
-    cord_r = 0.0018
-    h_arch = 0.0016
+    # Crisp stitched thread segments (24 per seat, 4.4 mm braided cord arches dipping into felt, kit/02 line 37)
+    stitches = 24
+    cord_r = 0.0022
+    h_arch = 0.0024
 
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -388,7 +388,7 @@ def build_betting_line(layout: dict, scfg: dict, mat: bpy.types.Material) -> bpy
 
     for center_ang in seat_angles:
         step = (2.0 * half_ang) / stitches
-        dash_len = step * 0.62
+        dash_len = step * 0.52
         for k in range(stitches):
             a_mid = center_ang - half_ang + step * (k + 0.5)
             a0 = a_mid - dash_len * 0.5
@@ -628,16 +628,17 @@ def _add_wood_box(
         wz = cz - lx * syaw + lz * cyaw
         return r2b(wx, wy, wz)
 
-    # 8 corners in local Three.js Y-up
+    # 8 shared corners in local Three.js Y-up so every wood box is a watertight manifold
+    # (prevents recalc_face_normals from flipping disconnected quads upside-down, M153 4i).
     c = [
-        xform(-sx, -sy, -sz),  # 0
-        xform( sx, -sy, -sz),  # 1
-        xform( sx, -sy,  sz),  # 2
-        xform(-sx, -sy,  sz),  # 3
-        xform(-sx,  sy, -sz),  # 4
-        xform( sx,  sy, -sz),  # 5
-        xform( sx,  sy,  sz),  # 6
-        xform(-sx,  sy,  sz),  # 7
+        bm.verts.new(xform(-sx, -sy, -sz)),  # 0
+        bm.verts.new(xform( sx, -sy, -sz)),  # 1
+        bm.verts.new(xform( sx, -sy,  sz)),  # 2
+        bm.verts.new(xform(-sx, -sy,  sz)),  # 3
+        bm.verts.new(xform(-sx,  sy, -sz)),  # 4
+        bm.verts.new(xform( sx,  sy, -sz)),  # 5
+        bm.verts.new(xform( sx,  sy,  sz)),  # 6
+        bm.verts.new(xform(-sx,  sy,  sz)),  # 7
     ]
     faces = [
         ((4, 7, 6, 5), ((u0, v1), (u0, v0), (u1, v0), (u1, v1))),  # +Y top
@@ -648,8 +649,7 @@ def _add_wood_box(
         ((0, 3, 7, 4), ((u0, v0), (u1, v0), (u1, v1), (u0, v1))),  # -X left
     ]
     for idxs, uvs in faces:
-        vs = [bm.verts.new(c[i]) for i in idxs]
-        f = bm.faces.new(vs)
+        f = bm.faces.new([c[i] for i in idxs])
         f.smooth = False
         for loop, uv in zip(f.loops, uvs):
             loop[uv_layer].uv = uv
@@ -715,17 +715,17 @@ def build_side_table(mat: bpy.types.Material) -> bpy.types.Object:
 
 
 def build_side_crate(mat: bpy.types.Material) -> bpy.types.Object:
-    """Build rustic slatted wooden shipping crate at exact CRATE bounds (x: -0.966..-0.432, z: 0.617..1.014, top: 0.460)."""
+    """Build rustic slatted wooden shipping crate at exact CRATE bounds (x: -0.966..-0.432, z: 0.617..1.014, top: 0.450)."""
     x0, x1 = -0.966, -0.432
     z0, z1 = 0.617, 1.014
-    top_y = 0.460
+    top_y = 0.450
     cx, cz = (x0 + x1) * 0.5, (z0 + z1) * 0.5
     w, d = x1 - x0, z1 - z0
 
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # 1. Top planks (4 wide boards across Z, top at exact y = 0.460)
+    # 1. Top planks (4 wide boards across Z, top at exact y = 0.450 matching CRATE.top = SEAT_HEIGHT_M)
     plank_t = 0.022
     n_top = 4
     pd = (d - 0.008) / n_top
@@ -746,8 +746,8 @@ def build_side_crate(mat: bpy.types.Material) -> bpy.types.Object:
 
     # 4. Horizontal exterior slats on all 4 sides (4 rows with visible gaps, matching V3 crate)
     slat_t = 0.018
-    slat_h = 0.088
-    ys = [0.052, 0.158, 0.266, 0.378]
+    slat_h = 0.086
+    ys = [0.050, 0.154, 0.258, 0.366]
     for si, sy in enumerate(ys):
         v0 = (si * 0.22) % 0.78
         # Front (+Z) & Back (-Z)

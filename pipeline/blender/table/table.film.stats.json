@@ -1,9 +1,9 @@
 {
-  "file": "/home/user/workspace/repo/public/models/table/table.film.glb",
-  "sizeBytes": 4583780,
-  "sizeMb": 4.371,
-  "totalTriangles": 21716,
-  "totalVertices": 13637,
+  "file": "/home/user/workspace/vr-poker/public/models/table/table.film.glb",
+  "sizeBytes": 5040800,
+  "sizeMb": 4.807,
+  "totalTriangles": 23636,
+  "totalVertices": 13549,
   "totalDrawCalls": 8,
   "boundsYUp": {
     "min": [
@@ -77,19 +77,19 @@
     },
     {
       "name": "table.the-line",
-      "triangles": 2688,
-      "vertices": 1960,
+      "triangles": 4608,
+      "vertices": 3360,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [
-          -0.16176,
+          -0.16218,
           0.7399,
-          -0.16176
+          -0.16218
         ],
         "max": [
-          0.16176,
-          0.7415,
-          0.16176
+          0.16218,
+          0.7423,
+          0.16218
         ]
       }
     },
@@ -114,7 +114,7 @@
     {
       "name": "table.side-table",
       "triangles": 192,
-      "vertices": 384,
+      "vertices": 128,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [
@@ -132,7 +132,7 @@
     {
       "name": "table.side-crate",
       "triangles": 300,
-      "vertices": 600,
+      "vertices": 200,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [
@@ -142,7 +142,7 @@
         ],
         "max": [
           -0.432,
-          0.46,
+          0.45,
           1.014
         ]
       }
@@ -150,7 +150,7 @@
     {
       "name": "table.chairs",
       "triangles": 624,
-      "vertices": 1248,
+      "vertices": 416,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [

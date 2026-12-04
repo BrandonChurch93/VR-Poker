@@ -462,12 +462,12 @@ def make_cards_atlas(out_dir: Path, base_size: int) -> None:
 
 
 def _render_engraved_bill(bw: int, bh: int) -> Image.Image:
-    """Render a crisp engraved 1980s grey-cream $20 bill (S10: NEVER 100!, calibrated to V1 L* 82.8)."""
-    # Calibrated to V1 bills L* 82.8 under carried table light (down from 248/241/220 which read 91.1-92.2)
-    paper = (194, 189, 168)
-    ink = (48, 56, 42)
-    ink_light = (84, 92, 74)
-    ink_mid = (66, 74, 58)
+    """Render a crisp engraved 1980s warm-cream $20 bill (S10: NEVER 100!, M153 4e: darker/sharper print & warmer paper)."""
+    # Warmed slightly toward V1 (82.8, 7.4, 21.6) with deeper high-contrast intaglio ink for x8 crispness
+    paper = (198, 184, 152)
+    ink = (22, 34, 22)
+    ink_light = (64, 76, 58)
+    ink_mid = (40, 54, 38)
 
     img = Image.new("RGB", (bw, bh), paper)
     d = ImageDraw.Draw(img)
@@ -476,28 +476,28 @@ def _render_engraved_bill(bw: int, bh: int) -> Image.Image:
     m1 = int(bw * 0.04)
     m2 = int(bw * 0.068)
     m3 = int(bw * 0.088)
-    d.rectangle([m1, m1, bw - m1, bh - m1], outline=ink, width=max(2, bh // 120))
-    d.rectangle([m2, m2, bw - m2, bh - m2], outline=ink, width=max(3, bh // 75))
-    d.rectangle([m3, m3, bw - m3, bh - m3], outline=ink_light, width=max(1, bh // 180))
+    d.rectangle([m1, m1, bw - m1, bh - m1], outline=ink, width=max(3, bh // 100))
+    d.rectangle([m2, m2, bw - m2, bh - m2], outline=ink, width=max(4, bh // 62))
+    d.rectangle([m3, m3, bw - m3, bh - m3], outline=ink_light, width=max(2, bh // 150))
 
     # Fine engraved border hatching between m2 and m3
     step = max(4, bw // 90)
     for x in range(m2, bw - m2, step):
-        d.line([(x, m2), (x, m3)], fill=ink_light, width=1)
-        d.line([(x, bh - m3), (x, bh - m2)], fill=ink_light, width=1)
+        d.line([(x, m2), (x, m3)], fill=ink_mid, width=max(1, bw // 700))
+        d.line([(x, bh - m3), (x, bh - m2)], fill=ink_mid, width=max(1, bw // 700))
     for y in range(m2, bh - m2, step):
-        d.line([(m2, y), (m3, y)], fill=ink_light, width=1)
-        d.line([(bw - m3, y), (bw - m2, y)], fill=ink_light, width=1)
+        d.line([(m2, y), (m3, y)], fill=ink_mid, width=max(1, bw // 700))
+        d.line([(bw - m3, y), (bw - m2, y)], fill=ink_mid, width=max(1, bw // 700))
 
     # Subtle engraved horizontal background lines inside bill
     for y in range(m3 + 6, bh - m3 - 6, max(4, bh // 55)):
-        d.line([(m3 + 4, y), (bw - m3 - 4, y)], fill=(166, 162, 142), width=1)
+        d.line([(m3 + 4, y), (bw - m3 - 4, y)], fill=(164, 154, 128), width=1)
 
     # Central oval portrait medallion
     cx, cy = bw * 0.5, bh * 0.50
     rx, ry = bw * 0.145, bh * 0.32
-    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(174, 170, 148), outline=ink, width=max(3, bh // 85))
-    d.ellipse([cx - rx * 0.88, cy - ry * 0.88, cx + rx * 0.88, cy + ry * 0.88], outline=ink_mid, width=max(2, bh // 140))
+    d.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=(176, 164, 134), outline=ink, width=max(4, bh // 72))
+    d.ellipse([cx - rx * 0.88, cy - ry * 0.88, cx + rx * 0.88, cy + ry * 0.88], outline=ink_mid, width=max(2, bh // 120))
 
     # Engraved silhouette bust inside oval
     head_r = ry * 0.30
@@ -645,11 +645,11 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
     # Subtle metallic gold foil neck ring
     d.rectangle([0, y_cap - int(S * 0.012), S, y_cap + int(S * 0.008)], fill=(176, 138, 66, 255))
 
-    # Opaque cream paper label on front (+Z, u=0.25) of bottle body:
-    # Wrap u in [0.13, 0.37] (~0.24 of circumference -> ~3/5 of projected body width from front, matching V1!),
+    # Opaque cream paper label on front (+Z, u=0.75 with u_flip=True in build_whiskey_bottle -> faces player seat & reads L->R! M153 4f):
+    # Wrap u in [0.63, 0.87] (~0.24 of circumference -> ~3/5 of projected body width from front, matching V1!),
     # glTF v in [0.15, 0.54] -> PIL y in [S - 0.54*S, S - 0.15*S]
-    lx0 = int(round(S * 0.13))
-    lx1 = int(round(S * 0.37))
+    lx0 = int(round(S * 0.63))
+    lx1 = int(round(S * 0.87))
     ly0 = S - int(round(S * 0.54))
     ly1 = S - int(round(S * 0.15))
     lw, lh = lx1 - lx0, ly1 - ly0
@@ -706,7 +706,7 @@ def make_whiskey_bottle_texture(out_dir: Path, size: int) -> None:
         tw, th = bb[2] - bb[0], bb[3] - bb[1]
         d.text((cx - tw * 0.5 - bb[0], py - th * 0.5 - bb[1]), txt, fill=ink, font=fnt)
 
-    img.transpose(Image.FLIP_LEFT_RIGHT).resize((size, size), Image.LANCZOS).save(out_dir / f"whiskey_bottle_{size}.png")
+    img.resize((size, size), Image.LANCZOS).save(out_dir / f"whiskey_bottle_{size}.png")
 
 
 def make_beer_carrier_texture(out_dir: Path, size: int) -> None:
@@ -840,15 +840,16 @@ def main() -> None:
 
     card_base = 1024 if args.set == "film" else 512
     tex_size = 1024 if args.set == "film" else 512
+    bill_size = 2048 if args.set == "film" else 512
     peanut_size = 512 if args.set == "film" else 256
 
     make_cards_atlas(out_dir, card_base)
-    make_money_textures(out_dir, tex_size)
+    make_money_textures(out_dir, bill_size)
     make_whiskey_bottle_texture(out_dir, tex_size)
     make_beer_carrier_texture(out_dir, tex_size)
     make_beer_bottle_texture(out_dir, tex_size)
     make_peanut_texture(out_dir, peanut_size)
-    print(f"Generated Pass 4 print textures ({args.set}) in {out_dir}")
+    print(f"Generated Pass 5 print textures ({args.set}) in {out_dir}")
 
 
 if __name__ == "__main__":

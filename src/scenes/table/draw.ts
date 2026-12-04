@@ -198,7 +198,7 @@ interface LoadedTableAssets {
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
   if (mat instanceof THREE.MeshStandardMaterial) {
-    if (CLEAR_GLASS_KINDS.has(kindName)) {
+    if (CLEAR_GLASS_KINDS.has(kindName) && (kindName !== "ashtray" || raw.transparent)) {
       mat.transparent = true;
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
@@ -236,6 +236,13 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       if (obj instanceof THREE.Mesh) {
         obj.castShadow = true;
         obj.receiveShadow = true;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (m instanceof THREE.MeshStandardMaterial) {
+            if (m.map) m.map.anisotropy = 8;
+            if (m.normalMap) m.normalMap.anisotropy = 8;
+          }
+        }
       }
     });
     const norm = (s: string) => s.replace(/\./g, "");
@@ -255,15 +262,23 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
           : configurePropMaterial(kindName, node.material);
         props.set(kindName, { geometry: geom, material: mat });
       } else {
-        // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles) kept as a Group.
+        // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles; ashtray: glass + opaque ash/butts) kept as a Group.
         const grp = node.clone(true) as THREE.Group;
         grp.position.set(0, 0, 0);
         grp.rotation.set(0, 0, 0);
         grp.scale.set(1, 1, 1);
         grp.traverse((c) => {
           if (c instanceof THREE.Mesh) {
-            c.castShadow = !CLEAR_GLASS_KINDS.has(kindName);
+            const configured = Array.isArray(c.material)
+              ? c.material.map((m) => configurePropMaterial(kindName, m))
+              : configurePropMaterial(kindName, c.material);
+            c.material = configured;
+            const isTransparent = Array.isArray(configured)
+              ? configured.some((m) => m.transparent)
+              : configured.transparent;
+            c.castShadow = !isTransparent;
             c.receiveShadow = true;
+            if (isTransparent) c.renderOrder = 2;
           }
         });
         props.set(kindName, { group: grp });

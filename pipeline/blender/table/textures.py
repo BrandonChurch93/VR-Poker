@@ -101,15 +101,16 @@ def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
     fine = rng.normal(0.0, 1.0, (size, size)).astype(np.float32)
     fine = np.clip(fine * 0.22 + 0.5, 0.0, 1.0)
 
-    # Visible woven baize dotted grid (~2.7 mm pitch on 1.05 m felt -> ~390 dots across felt)
-    weave_freq = 390.0
+    # Visible woven baize dotted grid (~5.8 mm pitch -> ~180 dots across felt so weave survives mipmapping at x4)
+    weave_freq = 180.0
     wx = np.sin(uu * weave_freq * math.pi) ** 2
     wy = np.sin(vv * weave_freq * math.pi) ** 2
-    # Crisp staggered wool baize dots (matching V1 felt weave crop)
+    # Crisp staggered wool baize dots + fine wool cross-fibers (matching V1 felt weave crop)
     wx2 = np.sin((uu * weave_freq + 0.5) * math.pi) ** 2
     wy2 = np.sin((vv * weave_freq + 0.5) * math.pi) ** 2
-    weave = 0.50 * (wx * wy) + 0.50 * (wx2 * wy2)
-    nap = 0.36 * fine + 0.24 * med + 0.40 * weave
+    weave = 0.52 * (wx * wy) + 0.48 * (wx2 * wy2)
+    weave_fine = 0.5 * (np.sin(uu * 360.0 * math.pi) ** 2 * np.sin(vv * 360.0 * math.pi) ** 2)
+    nap = 0.28 * fine + 0.18 * med + 0.44 * weave + 0.10 * weave_fine
 
     # Base cooler billiard-baize green (sRGB, calibrated to V1 felt_mid L 53 a -18 b 24 under carried table light)
     c_mid = np.array([0.232, 0.340, 0.264], dtype=np.float32)
@@ -133,25 +134,37 @@ def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
     edge_ao = np.clip((rr - (felt_r - 0.036)) / 0.040, 0.0, 1.0) ** 1.6
     albedo *= (1.0 - 0.44 * edge_ao[:, :, None])
 
-    # Fine nap + visible dotted weave color modulation
-    albedo *= (0.86 + 0.28 * nap[:, :, None])
+    # Fine nap + strong visible dotted weave color modulation (readable at x4, M153 4g)
+    albedo *= (0.80 + 0.40 * nap[:, :, None])
 
     # Roughness & height base
     roughness = np.full((size, size), 0.93, dtype=np.float32) + (nap - 0.5) * 0.08
-    height = 0.5 + (weave - 0.5) * 0.34 + (fine - 0.5) * 0.16 + (broad - 0.5) * 0.10
+    height = 0.5 + (weave - 0.5) * 0.46 + (fine - 0.5) * 0.18 + (broad - 0.5) * 0.08
 
-    # Subtle dark stitch-bed groove under the betting line arcs (r = 0.16 m)
+    # Dark stitch-bed groove + crisp needle-puncture holes at the ends of each stitch (24 per seat)
     line_r = float(layout["line"]["radiusM"])
-    line_ring = np.exp(-(((rr - line_r) / 0.0055) ** 2))
+    line_ring = np.exp(-(((rr - line_r) / 0.0045) ** 2))
     ang_room = np.arctan2(rx, rz)  # 0 toward player (+z)
     seat_mask = np.zeros_like(rr)
+    needle_holes = np.zeros_like(rr)
     half_ang = math.radians(float(layout["line"]["halfAngleDeg"]))
+    stitches = 24
+    step = (2.0 * half_ang) / stitches
+    dash_len = step * 0.52
     for center_deg in (0.0, 90.0, 180.0, -90.0):
-        d = np.arctan2(np.sin(ang_room - math.radians(center_deg)), np.cos(ang_room - math.radians(center_deg)))
-        seat_mask = np.maximum(seat_mask, np.clip(1.0 - (np.abs(d) - half_ang) / 0.04, 0.0, 1.0))
+        c_rad = math.radians(center_deg)
+        d = np.arctan2(np.sin(ang_room - c_rad), np.cos(ang_room - c_rad))
+        seat_mask = np.maximum(seat_mask, np.clip(1.0 - (np.abs(d) - half_ang) / 0.03, 0.0, 1.0))
+        for k in range(stitches):
+            a_mid = c_rad - half_ang + step * (k + 0.5)
+            for a_end in (a_mid - dash_len * 0.5, a_mid + dash_len * 0.5):
+                hx = math.sin(a_end) * line_r
+                hz = math.cos(a_end) * line_r
+                hd2 = (rx - hx) ** 2 + (rz - hz) ** 2
+                needle_holes = np.maximum(needle_holes, np.exp(-hd2 / (0.0022 ** 2)))
     groove = line_ring * seat_mask
-    albedo *= (1.0 - 0.22 * groove[:, :, None])
-    height -= 0.08 * groove
+    albedo *= (1.0 - 0.18 * groove[:, :, None] - 0.45 * needle_holes[:, :, None])
+    height -= 0.06 * groove + 0.24 * needle_holes
 
     # Whiskey drink rings & damp stains (matching V3/V1 wear)
     c_stain = np.array([0.055, 0.155, 0.088], dtype=np.float32)
@@ -169,9 +182,10 @@ def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
         albedo = albedo * (1.0 - stain[:, :, None]) + c_stain[None, None, :] * stain[:, :, None]
         roughness -= stain * 0.16
 
-    # Cigarette burns / char marks (matching V1 burn1/burn2: deep black char core + warm brown halo)
-    c_char = np.array([0.014, 0.012, 0.010], dtype=np.float32)
-    c_scorch = np.array([0.140, 0.095, 0.048], dtype=np.float32)
+    # Cigarette burns / char marks (M153 4g: jagged irregular charred holes, ash-grey inner rim, brown scorch halo)
+    c_char = np.array([0.012, 0.010, 0.009], dtype=np.float32)
+    c_ash_rim = np.array([0.185, 0.175, 0.155], dtype=np.float32)
+    c_scorch = np.array([0.155, 0.100, 0.044], dtype=np.float32)
     for burn in layout["burns"]:
         bx = rx - float(burn["x"])
         bz = rz - float(burn["z"])
@@ -179,17 +193,27 @@ def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
         ct, st = math.cos(th), math.sin(th)
         lx = bx * ct + bz * st
         lz = -bx * st + bz * ct
-        q = np.sqrt((lx / float(burn["rx"])) ** 2 + (lz / float(burn["rz"])) ** 2)
-        q += (med - 0.5) * 0.24
+        ang_b = np.arctan2(lz, lx)
+        # Irregular jagged perimeter from multi-harmonic angular + fbm perturbation
+        jagged = (
+            0.16 * np.sin(ang_b * 3.0 + float(burn["x"]) * 37.0)
+            + 0.11 * np.cos(ang_b * 5.0 - float(burn["z"]) * 51.0)
+            + 0.08 * np.sin(ang_b * 9.0 + 1.3)
+            + (med - 0.5) * 0.42
+            + (fine - 0.5) * 0.18
+        )
+        q = np.sqrt((lx / float(burn["rx"])) ** 2 + (lz / float(burn["rz"])) ** 2) + jagged
         strength = float(burn["strength"])
-        halo = np.clip(1.0 - (q - 0.72) / 0.85, 0.0, 1.0) * 0.78 * strength
-        core = np.clip(1.0 - (q - 0.42) / 0.34, 0.0, 1.0) * min(1.0, strength * 1.12)
+        halo = np.clip(1.0 - (q - 0.78) / 0.85, 0.0, 1.0) * 0.82 * strength
+        ash_rim = np.exp(-(((q - 0.62) / 0.12) ** 2)) * 0.55 * strength
+        core = np.clip(1.0 - (q - 0.46) / 0.22, 0.0, 1.0) * min(1.0, strength * 1.18)
         albedo = albedo * (1.0 - halo[:, :, None]) + c_scorch[None, None, :] * halo[:, :, None]
+        albedo = albedo * (1.0 - ash_rim[:, :, None]) + c_ash_rim[None, None, :] * ash_rim[:, :, None]
         albedo = albedo * (1.0 - core[:, :, None]) + c_char[None, None, :] * core[:, :, None]
-        height -= core * 0.34
-        roughness = np.where(core > 0.25, np.minimum(roughness, 0.80), roughness)
+        height -= core * 0.55 - ash_rim * 0.08
+        roughness = np.where(core > 0.25, np.minimum(roughness, 0.84), roughness)
 
-    normal = _height_to_normal(height, strength=3.8, tile_x=False, tile_y=False)
+    normal = _height_to_normal(height, strength=5.0, tile_x=False, tile_y=False)
     return {
         "albedo": np.clip(albedo, 0.0, 1.0),
         "normal": normal,
@@ -208,56 +232,56 @@ def generate_rail_textures(width: int, height_px: int, layout: dict) -> dict[str
     v = np.linspace(0.0, 1.0, height_px, dtype=np.float32)
     uu, vv = np.meshgrid(u, v)
 
-    # Fine leather grain with gentle patina (no loud orange mottling)
-    broad = _fbm(height_px, width, [(4, 16, 0.55), (10, 40, 0.30), (24, 96, 0.15)], seed, tile_x=True, tile_y=False)
-    pebble = _fbm(height_px, width, [(56, 224, 0.50), (112, 448, 0.50)], seed + 29, tile_x=True, tile_y=False)
+    # Isotropic fine leather grain with gentle worn patina (no streaky directional noise, M153 4d)
+    broad = _fbm(height_px, width, [(6, 24, 0.55), (14, 56, 0.30), (28, 112, 0.15)], seed, tile_x=True, tile_y=False)
+    pebble = _fbm(height_px, width, [(64, 256, 0.50), (128, 512, 0.50)], seed + 29, tile_x=True, tile_y=False)
     rng = np.random.default_rng(seed + 53)
     micro = np.clip(rng.normal(0.5, 0.12, (height_px, width)).astype(np.float32), 0.0, 1.0)
 
-    # Warm saddle-mahogany leather palette (sRGB, calibrated to V1 rail_R L 27.8 a 18.1 b 14.0 under carried light)
-    c_base = np.array([0.320, 0.165, 0.155], dtype=np.float32)
-    c_worn = np.array([0.395, 0.210, 0.195], dtype=np.float32)
-    c_dark = np.array([0.150, 0.072, 0.068], dtype=np.float32)
+    # Dark saddle-brown leather palette (sRGB, lowered R/G & B vs Pass 4 so warm lamp + ACES lands near V1 L 27.8 a 18.1 b 14.0)
+    c_base = np.array([0.285, 0.185, 0.125], dtype=np.float32)
+    c_worn = np.array([0.355, 0.235, 0.160], dtype=np.float32)
+    c_dark = np.array([0.130, 0.080, 0.052], dtype=np.float32)
 
     # Subtle crest patina; inner & outer tucks darken naturally
     crest = np.exp(-(((vv - 0.44) / 0.26) ** 2))
     tuck_dark = np.clip((0.15 - vv) / 0.15, 0.0, 1.0) ** 1.4 + np.clip((vv - 0.80) / 0.20, 0.0, 1.0) ** 1.4
 
-    worn_mix = np.clip(crest * (0.28 + 0.32 * broad), 0.0, 1.0)
+    worn_mix = np.clip(crest * (0.24 + 0.28 * broad), 0.0, 1.0)
     albedo = c_base[None, None, :] * (1.0 - worn_mix[:, :, None]) + c_worn[None, None, :] * worn_mix[:, :, None]
-    albedo *= (0.91 + 0.18 * pebble[:, :, None])
+    albedo *= (0.92 + 0.16 * pebble[:, :, None])
     albedo = albedo * (1.0 - 0.55 * tuck_dark[:, :, None]) + c_dark[None, None, :] * (0.55 * tuck_dark[:, :, None])
 
-    # 8 radial leather panel seams (every 45 deg) with crisp recessed crease & visible stitched thread (matching V1 rail)
+    # 8 radial leather panel seams (every 45 deg) with crisp recessed crease & clear double-row saddle stitching (M153 4d)
     panels = 8
     phase = (uu * panels) % 1.0
     dist_seam = np.minimum(phase, 1.0 - phase)
-    seam_crease = np.exp(-((dist_seam / 0.0065) ** 2))
+    seam_crease = np.exp(-((dist_seam / 0.0080) ** 2))
     # Subtle puckering ripples near seams
-    pucker = np.exp(-((dist_seam / 0.032) ** 2)) * np.sin(vv * math.pi * 16.0) * 0.10
-    # Crisp double-row saddle stitching beside each seam
-    stitch_offset = np.abs(dist_seam - 0.014)
-    stitch_band = np.exp(-((stitch_offset / 0.0022) ** 2))
-    stitch_dash = (np.sin(vv * math.pi * 64.0) > 0.05).astype(np.float32)
+    pucker = np.exp(-((dist_seam / 0.036) ** 2)) * np.sin(vv * math.pi * 16.0) * 0.12
+    # Clearly legible double-row saddle stitching beside each seam
+    stitch_offset = np.abs(dist_seam - 0.017)
+    stitch_band = np.exp(-((stitch_offset / 0.0044) ** 2))
+    stitch_dash = (np.sin(vv * math.pi * 48.0) > 0.02).astype(np.float32)
     stitches = stitch_band * stitch_dash * (1.0 - tuck_dark)
 
-    albedo = albedo * (1.0 - 0.72 * seam_crease[:, :, None]) + c_dark[None, None, :] * (0.72 * seam_crease[:, :, None])
-    c_thread = np.array([0.36, 0.21, 0.14], dtype=np.float32)
-    albedo = albedo * (1.0 - 0.60 * stitches[:, :, None]) + c_thread[None, None, :] * (0.60 * stitches[:, :, None])
+    albedo = albedo * (1.0 - 0.76 * seam_crease[:, :, None]) + c_dark[None, None, :] * (0.76 * seam_crease[:, :, None])
+    c_thread = np.array([0.56, 0.42, 0.27], dtype=np.float32)
+    albedo = albedo * (1.0 - 0.78 * stitches[:, :, None]) + c_thread[None, None, :] * (0.78 * stitches[:, :, None])
 
     # Subtle dark scuffs
-    scuffs = np.clip((0.32 - broad) * 2.0, 0.0, 1.0) * 0.28
+    scuffs = np.clip((0.30 - broad) * 1.8, 0.0, 1.0) * 0.22
     albedo = albedo * (1.0 - scuffs[:, :, None]) + c_dark[None, None, :] * scuffs[:, :, None]
 
-    # Height & roughness
-    h_map = 0.5 + (pebble - 0.5) * 0.22 + (micro - 0.5) * 0.08 + pucker - 0.38 * seam_crease + 0.14 * stitches
-    roughness = 0.58 - 0.14 * crest + 0.14 * scuffs + (pebble - 0.5) * 0.10 + 0.16 * seam_crease
+    # Height & matte-satin roughness (0.74..0.88 kills far-rail hot-pink specular reflection from neon, M153 4d)
+    h_map = 0.5 + (pebble - 0.5) * 0.24 + (micro - 0.5) * 0.08 + pucker - 0.44 * seam_crease + 0.22 * stitches
+    roughness = 0.80 - 0.06 * crest + 0.08 * scuffs + (pebble - 0.5) * 0.08 + 0.08 * seam_crease
 
-    normal = _height_to_normal(h_map, strength=4.0, tile_x=True, tile_y=False)
+    normal = _height_to_normal(h_map, strength=4.2, tile_x=True, tile_y=False)
     return {
         "albedo": np.clip(albedo, 0.0, 1.0),
         "normal": normal,
-        "roughness": np.clip(roughness, 0.38, 0.85),
+        "roughness": np.clip(roughness, 0.70, 0.92),
     }
 
 
@@ -364,9 +388,10 @@ def generate_sidetable_wood_textures(size: int, layout: dict) -> dict[str, np.nd
     fibers = _fbm(size, size, [(96, 12, 0.60), (192, 24, 0.40)], seed + 19, tile_x=True, tile_y=True)
     wear = _fbm(size, size, [(8, 8, 0.55), (20, 20, 0.45)], seed + 41, tile_x=True, tile_y=True)
 
-    c_dark = np.array([0.135, 0.075, 0.044], dtype=np.float32)
-    c_mid = np.array([0.265, 0.155, 0.092], dtype=np.float32)
-    c_warm = np.array([0.365, 0.225, 0.135], dtype=np.float32)
+    # Lifted warm aged oak/walnut albedo (M153 4j: lifted from stored L* 16.4 so side table reads clearly under room light)
+    c_dark = np.array([0.240, 0.150, 0.090], dtype=np.float32)
+    c_mid = np.array([0.420, 0.280, 0.180], dtype=np.float32)
+    c_warm = np.array([0.540, 0.375, 0.245], dtype=np.float32)
 
     grain = 0.55 * rings + 0.45 * fibers
     albedo = c_dark[None, None, :] * (1.0 - grain[:, :, None]) + c_mid[None, None, :] * grain[:, :, None]
@@ -416,9 +441,10 @@ def generate_crate_wood_textures(size: int, layout: dict) -> dict[str, np.ndarra
     fibers = _fbm(size, size, [(96, 10, 0.60), (192, 20, 0.40)], seed + 23, tile_x=True, tile_y=True)
     wear = _fbm(size, size, [(10, 10, 0.55), (24, 24, 0.45)], seed + 51, tile_x=True, tile_y=True)
 
-    c_dark = np.array([0.155, 0.105, 0.068], dtype=np.float32)
-    c_mid = np.array([0.295, 0.205, 0.132], dtype=np.float32)
-    c_pale = np.array([0.395, 0.295, 0.198], dtype=np.float32)
+    # Lifted weathered pine crate albedo (M153 4j: lifted from stored L* 20.6 so crate slats & rings read clearly)
+    c_dark = np.array([0.285, 0.215, 0.145], dtype=np.float32)
+    c_mid = np.array([0.485, 0.375, 0.265], dtype=np.float32)
+    c_pale = np.array([0.610, 0.490, 0.355], dtype=np.float32)
 
     grain = 0.50 * rings + 0.50 * fibers
     albedo = c_dark[None, None, :] * (1.0 - grain[:, :, None]) + c_mid[None, None, :] * grain[:, :, None]
