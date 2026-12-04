@@ -1,11 +1,12 @@
 // The named presets a take or an address may start from (kit/05-ARCHITECTURE.md, The state).
 // Phase 0 has the two the test scene needs. Phase 2 adds the game's: the first night, a later night,
-// every phase of a hand and the keys hand. One per gag and per bought thing comes in Phase 6.
+// every phase of a hand and the keys hand. Phase 6 adds one per gag and per bought thing (src/shop/gags.ts).
 import type { ClockNumbers } from "../core/tick";
 import type { World } from "../core/world";
 import type { Card, GameEvent, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { defaultHands } from "../scenes/phase0/sim";
+import { presetOfGag, SHOP_GAGS } from "../shop/gags";
 import type { TalkMemory, TalkPicks } from "../talk";
 import { REVIEW_HAND_NUMBER, REVIEW_HAND_SEED, reviewHandDeck, reviewHandMoves, reviewHandPicks, reviewHandRecord } from "./reviewhand";
 import type { HandMove } from "./take";
@@ -51,6 +52,8 @@ export interface GamePreset {
   picks?: TalkPicks;
   /** What the take writes down about itself (WorldTake.review). */
   record?: () => unknown;
+  /** A gag of the shop played from the preset's start (src/shop/gags.ts): the presets `shop.<thing>` and `gag.<name>`. */
+  gag?: string;
 }
 
 const happened = (test: (e: GameEvent) => boolean) => (world: World) => world.game.happenings.some(test);
@@ -103,6 +106,13 @@ export const gamePresets: Record<string, GamePreset> = {
   "keys.offer": { what: "The keys hand: the player is out of money and Sal offers a hand for the car keys.", seconds: 30, reached: kind("keys_offered"), seed: 3, autoplay: false },
   "keys.hand": { what: "The keys hand, with the keys staked, played by the made-up player.", seconds: 60, reached: kind("keys_staked"), seed: 3, autoplay: true },
 };
+
+// One preset for each bought thing (`shop.<thing>`) and each gag (`gag.<name>`): kit/05-ARCHITECTURE.md, "It enters by
+// a preset and a seed". Each is a later night from sitting down (the house rules are skipped, so Sal is free to
+// serve at once), with the shop's gag of that name played from tick 0. The list is src/shop/gags.ts.
+for (const [name, gag] of Object.entries(SHOP_GAGS)) {
+  gamePresets[presetOfGag(name)] = { what: `The shop: ${gag.what}`, seconds: gag.seconds, memory: { nightsPlayed: 3, lastNightBust: false, heard: [] }, autoplay: gag.autoplay === true, gag: name };
+}
 
 export const defaultGamePreset = "night.first";
 export const isGamePreset = (name: string): boolean => Object.prototype.hasOwnProperty.call(gamePresets, name);

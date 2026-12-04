@@ -1,0 +1,296 @@
+#!/usr/bin/env node
+// Proof stills of the shop unit (kit/13-SHOP.md), drawn from the game's own page through a take:
+// every picture is the world of a scripted take at one frame, with no bench override, so what is
+// drawn is what the shop's code does with the presses a script (or, later, a hand) gives it.
+//
+//   node pipeline/look/bench/shop_tools/capture.mjs --out /tmp/shop_passNN --tier film|rough [--only card,close,seat,lamp] [--things a,b] [--allow-changes]
+//
+// The pictures are written OUTSIDE the tree (kit/addenda/015): --out must not be inside the repo. Each
+// picture gets a .record.json that names the full commit; with anything changed or untracked in the
+// tree the tool stops, unless --allow-changes is given (for trying things; such a record says so and
+// is not a proof).
+//
+// Sets:
+//   card   the house card open on each tab, in the left hand, from the player's eyes
+//   close  each bought thing alone, close, where Sal's slide leaves it
+//   seat   the same take, from the seat (the view room.v1 and the player's eyes looking down at the felt)
+//   lamp   the room from the seat after one pull of the lamp's chain, with three bought things on the felt
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync, unlinkSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { openPage, pngOf, now, seconds, record } from "../../../../tools/lib/page.mjs";
+import { root, config, git } from "../../../../tools/lib/paths.mjs";
+
+const argv = process.argv.slice(2);
+const flag = (name, fallback) => {
+  const i = argv.indexOf(`--${name}`);
+  return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith("--") ? argv[i + 1] : fallback;
+};
+const has = (name) => argv.includes(`--${name}`);
+
+const tier = flag("tier", "rough");
+const cfg = config();
+const FORMAT = tier === "film" ? cfg.formats.seatStill : cfg.formats.preview;
+const WIDTH = Number(flag("width", FORMAT.width));
+const HEIGHT = Number(flag("height", FORMAT.height));
+const outDir = resolve(flag("out", ""));
+if (!flag("out", "")) throw new Error("--out <folder outside the repo> is needed.");
+if (!relative(root, outDir).startsWith("..")) throw new Error(`--out must be outside the repo (kit/addenda/015): ${outDir}`);
+mkdirSync(outDir, { recursive: true });
+
+const fullCommit = git("rev-parse", "HEAD");
+const changes = git("status", "--porcelain").split("\n").filter((l) => l.trim().length > 0);
+if (changes.length > 0 && !has("allow-changes")) {
+  console.error(`The tree has ${changes.length} changed or untracked file(s); a proof is drawn from a clean commit. First: ${changes[0]}`);
+  process.exit(2);
+}
+
+const only = flag("only", "card,close,seat,lamp").split(",");
+const SEED = Number(flag("seed", cfg.seed));
+const PRESET = flag("preset", "hand.before-draw");
+const ITEMS = cfg.shop.items.map((it) => it.id);
+const things = flag("things", ITEMS.join(",")).split(",").filter((id) => ITEMS.includes(id));
+const CATEGORIES = cfg.shop.categories;
+const HZ = cfg.clock.tickHz;
+const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
+
+// ---- small vector help ----
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+const len = (a) => Math.hypot(a[0], a[1], a[2]);
+const unit = (a) => mul(a, 1 / (len(a) || 1));
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** The turn of a head (or a camera) at `from` that looks at `to`: it looks down its own -Z with +Y up. */
+const lookQuat = (from, to) => {
+  const z = unit(sub(from, to));
+  const x = unit(cross([0, 1, 0], z));
+  const y = cross(z, x);
+  const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]]; // row-major
+  const tr = m[0] + m[4] + m[8];
+  let q;
+  if (tr > 0) {
+    const s = Math.sqrt(tr + 1) * 2;
+    q = [(m[7] - m[5]) / s, (m[2] - m[6]) / s, (m[3] - m[1]) / s, s / 4];
+  } else if (m[0] > m[4] && m[0] > m[8]) {
+    const s = Math.sqrt(1 + m[0] - m[4] - m[8]) * 2;
+    q = [s / 4, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s];
+  } else if (m[4] > m[8]) {
+    const s = Math.sqrt(1 + m[4] - m[0] - m[8]) * 2;
+    q = [(m[1] + m[3]) / s, s / 4, (m[5] + m[7]) / s, (m[2] - m[6]) / s];
+  } else {
+    const s = Math.sqrt(1 + m[8] - m[0] - m[4]) * 2;
+    q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, s / 4, (m[3] - m[1]) / s];
+  }
+  return q.map((v) => +v.toFixed(6));
+};
+
+const sha256 = (data) => createHash("sha256").update(data).digest("hex");
+const written = [];
+/** Writes a picture and its record. `.jpg` names are turned from the page's PNG by ffmpeg (4:4:4, quality 2). */
+const save = (name, dataUrl, extra) => {
+  const png = pngOf(dataUrl);
+  let file = join(outDir, name);
+  if (name.endsWith(".jpg")) {
+    const tmp = file + ".tmp.png";
+    writeFileSync(tmp, png);
+    execFileSync("ffmpeg", ["-v", "error", "-nostdin", "-y", "-i", tmp, "-q:v", "2", "-pix_fmt", "yuvj444p", file]);
+    unlinkSync(tmp);
+  } else writeFileSync(file, png);
+  const rec = {
+    ...record(),
+    commit: fullCommit,
+    changes: changes.length,
+    ...(changes.length ? { notAProof: "drawn with changes in the tree (--allow-changes)" } : {}),
+    tier,
+    format: { width: WIDTH, height: HEIGHT },
+    seed: SEED,
+    ...extra,
+  };
+  writeFileSync(file + ".record.json", JSON.stringify(rec, null, 2) + "\n");
+  written.push(name);
+  console.log(`[${tier}] ${name}  ${extra.drawSeconds ?? ""}s`);
+};
+
+const open = async (query = {}) => {
+  const t0 = now();
+  const o = await openPage({ width: WIDTH, height: HEIGHT, tier, seed: SEED, query: { preset: PRESET, ...query } });
+  o.loadSeconds = +seconds(t0).toFixed(2);
+  return o;
+};
+/** Makes a take in the page from a script and loads it; returns the take (parsed) and its hash. */
+const takeOf = async (page, script, ticks) => {
+  const made = await page.evaluate(async ({ preset, seed, script, ticks }) => {
+    const t = await window.vrPoker.makeTake({ preset, seed, script, ticks });
+    await window.vrPoker.loadTake(t.text);
+    return t;
+  }, { preset: PRESET, seed: SEED, script, ticks });
+  return { take: JSON.parse(made.text), sha256: made.sha256, ticks: made.ticks };
+};
+const shopAt = (take, t) => {
+  let last = take.slices.shop[0][1];
+  for (const [at, slice] of take.slices.shop) {
+    if (at > t) break;
+    last = slice;
+  }
+  return last;
+};
+/** The first tick of the take on which `test(world.shop)` holds, or -1. */
+const firstTick = (take, test) => {
+  for (const [at, slice] of take.slices.shop) if (test(slice)) return at;
+  return -1;
+};
+const draw = async (page, view, frame, camera) => {
+  await page.evaluate((c) => window.vrPoker.setCamera(c ? c.place : null, c ? c.aim : undefined, c ? c.fov : undefined), camera ?? null);
+  const t0 = now();
+  const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), { view, frame });
+  return { dataUrl, drawSeconds: +seconds(t0).toFixed(2) };
+};
+const pageErrors = (o) => o.consoleLines.filter((l) => /^(error|pageerror)/.test(l));
+
+const EYES = [0, cfg.seat.eyeHeightM, cfg.seat.tableDiameterM / 2 + 0.3];
+const FELT_Y = cfg.seat.tableHeightM;
+const ext = tier === "film" ? "jpg" : "jpg";
+
+const run = async () => {
+  const summary = { commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, preset: PRESET, seed: SEED, shots: [], errors: [] };
+
+  if (only.some((s) => ["card", "close", "seat"].includes(s))) {
+    const o = await open();
+    const { page } = o;
+    try {
+      const shopInfo = await page.evaluate(() => (window.vrPokerShop ? window.vrPokerShop.info() : null));
+      if (!shopInfo) throw new Error("window.vrPokerShop is not there: the shop's scene was not built.");
+
+      // ---- the card, in the left hand, on each tab ----
+      if (only.includes("card")) {
+        for (const [i, category] of CATEGORIES.entries()) {
+          // The left hand goes to the card where it lies, takes it (the hands system grips a thing only within
+          // reach), lifts it in front of the chest, and the head looks down at it.
+          const wrist = [-0.17, FELT_Y + 0.17, 0.52];
+          const start = await takeOf(page, [], 2);
+          const rest = start.take.slices.hands[0][1].left.wrist;
+          const card = start.take.slices.things[0][1].list.find((t) => t.kind === "house_card");
+          if (!card) throw new Error("No thing of kind house_card is on the table.");
+          const cardThing = card.id;
+          const over = [card.p[0] - 0.035, FELT_Y + 0.05, card.p[2] + 0.11];
+          const cardAt = [wrist[0] + 0.058, wrist[1] + 0.052, wrist[2] - 0.092];
+          const script = [
+            { tick: 0, head: { p: EYES, q: lookQuat(EYES, cardAt) }, left: { wrist: { p: over, q: rest.q }, holds: cardThing } },
+            { tick: 30, left: { wrist: { p: wrist, q: rest.q }, holds: cardThing } },
+            { tick: 40, presses: ["shop.card.pick"] },
+            { tick: 46, presses: [`shop.category:${category}`] },
+          ];
+          const made = await takeOf(page, script, 120);
+          const frame = Math.floor(made.ticks / TICKS_PER_FRAME);
+          const shop = shopAt(made.take, made.ticks);
+          const heldBy = made.take.slices.things.at(-1)[1].list.find((t) => t.id === cardThing)?.heldBy ?? null;
+          if (heldBy !== "left") summary.errors.push(`card tab ${category}: the left hand does not hold the card at the take's end (heldBy ${heldBy})`);
+          const d = await draw(page, "eyes", frame, null);
+          const name = `card.tab${i + 1}.${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.${tier}.png`;
+          const drawn = await page.evaluate(() => window.vrPokerShop.card());
+          const common = { frame, take: { ticks: made.ticks, sha256: made.sha256, script }, worldShop: { cardOpen: shop.cardOpen, card: shop.card ?? null }, cardHeldBy: heldBy, cardDrawnAt: drawn, leftWrist: wrist, loadSeconds: o.loadSeconds };
+          save(name, d.dataUrl, { what: "the house card open on one tab, in the left hand, from the player's eyes", view: "eyes", ...common, drawSeconds: d.drawSeconds });
+          // The same frame from the same eyes through a narrow lens, to read the card's words and prices.
+          const camera = { place: EYES, aim: drawn.centre.map((v) => +v.toFixed(4)), fov: 26 };
+          const d2 = await draw(page, "eyes", frame, camera);
+          save(name.replace(`.${tier}.png`, `.read.${tier}.png`), d2.dataUrl, { what: "the same frame from the place of the player's eyes through a narrow lens, to read the card", camera, ...common, drawSeconds: d2.drawSeconds });
+          summary.shots.push({ name, cardOpen: shop.cardOpen, card: shop.card ?? null });
+        }
+      }
+
+      // ---- each thing: bought by a press, served by Sal, then drawn close and from the seat ----
+      if (only.includes("close") || only.includes("seat")) {
+        for (const id of things) {
+          // The right hand is drawn back to the table's edge at the start, so the thing is seen whole: the first
+          // thing of a night is left where that hand rests (the seat pictures of the lamp set keep both hands at rest).
+          const rightRest = (await takeOf(page, [], 2)).take.slices.hands[0][1].right.wrist;
+          const aside = [0.47, FELT_Y + 0.06, 0.6];
+          const script = [{ tick: 0, right: { wrist: { p: aside, q: rightRest.q } } }, { tick: 4, presses: [`shop.buy:${id}`] }];
+          const made = await takeOf(page, script, 20 * HZ);
+          const servedAt = firstTick(made.take, (s) => s.bought.some((b) => b.item === id));
+          if (servedAt < 0) {
+            summary.errors.push(`${id}: not served within ${made.ticks} ticks of the take`);
+            console.error(`[${tier}] ${id}: NOT SERVED in the take`);
+            continue;
+          }
+          const frame = Math.min(Math.floor(made.ticks / TICKS_PER_FRAME), Math.ceil((servedAt + 1.5 * HZ) / TICKS_PER_FRAME));
+          const where = await page.evaluate((id) => window.vrPokerShop.landing(id, 0), id);
+          const centre = where.centre;
+          const r = Math.max(0.012, where.radius);
+          const common = { item: id, price: cfg.shop.items.find((it) => it.id === id).price, frame, servedAtTick: servedAt, take: { ticks: made.ticks, sha256: made.sha256, script }, lands: where, loadSeconds: o.loadSeconds };
+          if (only.includes("close")) {
+            const fov = 22;
+            const dist = Math.max(0.16, (r * 1.45) / Math.sin(((fov / 2) * Math.PI) / 180));
+            const dir = unit([-0.45, 0.5, 0.74]);
+            const camera = { place: add(centre, mul(dir, dist)).map((v) => +v.toFixed(4)), aim: centre.map((v) => +v.toFixed(4)), fov };
+            const d = await draw(page, "room.v1", frame, camera);
+            save(`thing.${id}.close.${tier}.${ext}`, d.dataUrl, { what: "one bought thing alone, close, where it is left on the felt", camera, ...common, drawSeconds: d.drawSeconds });
+          }
+          if (only.includes("seat")) {
+            const d = await draw(page, "room.v1", frame, null);
+            save(`thing.${id}.seat.${tier}.${ext}`, d.dataUrl, { what: "the same thing where it lands, from the seat (view room.v1)", view: "room.v1", ...common, drawSeconds: d.drawSeconds });
+            // the player's eyes looking down at the felt in front of him
+            const aim = [0, FELT_Y, 0.12];
+            const camera = { place: EYES, aim, fov: cfg.formats.seatFovDegrees };
+            const d2 = await draw(page, "room.v1", frame, camera);
+            save(`thing.${id}.felt.${tier}.${ext}`, d2.dataUrl, { what: "the same thing where it lands, from the player's eyes looking down at the felt", camera, ...common, drawSeconds: d2.drawSeconds });
+          }
+          summary.shots.push({ item: id, servedAtTick: servedAt, lands: where });
+        }
+      }
+      summary.errors.push(...pageErrors(o));
+    } finally {
+      await o.close();
+    }
+  }
+
+  // ---- the room with the lamp pulled ----
+  if (only.includes("lamp")) {
+    const o = await open();
+    const { page } = o;
+    try {
+      // The chain is pulled once by the room's own press (src/scenes/room, PRESS.chain); three things are bought first.
+      const buys = ["flare", "boombox", "whiskey_bottle"];
+      const script = [...buys.map((id, i) => ({ tick: 4 + i * 4, presses: [`shop.buy:${id}`] })), { tick: 30, presses: ["lamp.chain"] }];
+      const made = await takeOf(page, script, 40 * HZ);
+      const servedAt = firstTick(made.take, (s) => buys.every((id) => s.bought.some((b) => b.item === id)));
+      const roomAt = (t) => {
+        let last = made.take.slices.room[0][1];
+        for (const [at, slice] of made.take.slices.room) {
+          if (at > t) break;
+          last = slice;
+        }
+        return last;
+      };
+      let darkAt = -1;
+      for (const [at, slice] of made.take.slices.room) if (!slice.lamp.on && slice.lamp.level <= 0) { darkAt = at; break; }
+      const lastFrame = Math.floor(made.ticks / TICKS_PER_FRAME);
+      const frame = servedAt < 0 || darkAt < 0 ? lastFrame : Math.min(lastFrame, Math.ceil((Math.max(servedAt, darkAt) + 1.5 * HZ) / TICKS_PER_FRAME));
+      const shop = shopAt(made.take, frame * TICKS_PER_FRAME);
+      const lamp = roomAt(frame * TICKS_PER_FRAME).lamp;
+      const lampSaid = { on: lamp.on, level: lamp.level, pulls: lamp.pulls };
+      if (servedAt < 0) summary.errors.push(`lamp: only ${shop.bought.map((b) => b.item).join(",") || "nothing"} was served within ${made.ticks} ticks`);
+      if (darkAt < 0) summary.errors.push(`lamp: the lamp never reached level 0 in ${made.ticks} ticks (on ${lamp.on}, level ${lamp.level}, pulls ${lamp.pulls})`);
+      const common = { frame, lamp: lampSaid, bought: shop.bought, take: { ticks: made.ticks, sha256: made.sha256, script }, loadSeconds: o.loadSeconds };
+      const d = await draw(page, "room.v1", frame, null);
+      save(`room.lamp-pulled.seat.${tier}.png`, d.dataUrl, { what: "the room from the seat (view room.v1) after one pull of the lamp's chain, with bought things on the felt", view: "room.v1", ...common, drawSeconds: d.drawSeconds });
+      const camera = { place: EYES, aim: [0, FELT_Y, 0.12], fov: cfg.formats.seatFovDegrees };
+      const d2 = await draw(page, "room.v1", frame, camera);
+      save(`room.lamp-pulled.felt.${tier}.png`, d2.dataUrl, { what: "the same frame from the player's eyes looking down at the felt", camera, ...common, drawSeconds: d2.drawSeconds });
+      summary.shots.push({ name: "room.lamp-pulled", lamp: lampSaid, bought: shop.bought });
+      summary.errors.push(...pageErrors(o));
+    } finally {
+      await o.close();
+    }
+  }
+
+  summary.files = written;
+  writeFileSync(join(outDir, `capture.${tier}.${only.join("-")}.json`), JSON.stringify(summary, null, 2) + "\n");
+  console.log(`[${tier}] ${written.length} pictures in ${outDir}; ${summary.errors.length} error(s)`);
+  if (summary.errors.length) console.error(summary.errors.join("\n"));
+};
+
+await run();
+process.exit(0);

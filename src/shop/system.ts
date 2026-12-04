@@ -22,6 +22,7 @@ import {
   type HouseCardNavResult,
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
+import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
 export interface DispatchedShopEvent {
@@ -41,9 +42,25 @@ export interface ShopSystemOptions {
   readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
 }
 
+/** A press of the shop that did nothing, and why: a use of a thing not served tonight, a press that names no known use. */
+export interface RefusedShopPress {
+  readonly press: string;
+  readonly tick: number;
+  readonly why: "not a use" | "not a hand on a man" | "not served tonight";
+}
+
 export interface ShopSystem extends System {
   /** The active night's ShopEngine (created in init, and pre-initialized for condition callbacks). */
   engine(): ShopEngine;
+  /**
+   * Starts a gag (src/shop/gags.ts) on the next tick: its presses are given to the shop in order, each after
+   * its wait. False when the name is no gag. One gag runs at a time; a new one takes the place of the old.
+   */
+  playGag(name: string): boolean;
+  /** The gag that is running or has run this night, and how many of its steps are done; null with none. */
+  gag(): { readonly name: string; readonly done: number; readonly steps: number } | null;
+  /** Presses of the shop that did nothing this night, with the reason. */
+  refusedPresses(): readonly RefusedShopPress[];
   /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
   /** Releases any live 3D shop drawer GPU resources (idempotent). */
@@ -125,7 +142,28 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
   };
 };
 
-const handlePress = (engine: ShopEngine, press: string): void => {
+/** True when the thing can be used now: it was in the room from the start, or one served tonight is loose and Vince has not taken it. */
+const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
+  IN_THE_ROOM_FROM_THE_START.includes(item) || engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true);
+
+const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
+  if (press.startsWith(USE_PRESS)) {
+    // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
+    const action = useOfPress(press);
+    if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
+    else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    else {
+      const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
+      engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+    }
+    return;
+  }
+  if (press.startsWith(HANDS_PRESS)) {
+    const action = handsOfPress(press);
+    if (!action) refused?.push({ press, tick: engine.tick, why: "not a hand on a man" });
+    else engine.handOnMan(action);
+    return;
+  }
   if (press === "shop.card.pick") {
     engine.pickUpCard();
     return;
@@ -356,12 +394,50 @@ export const applyHouseCardNav = (
   };
 };
 
+/** The house card's state as `world.shop` holds it (the face the engine mirrored on its last step). */
+export const cardStateOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ShopEngine["menu"] => {
+  const face = world.shop?.card;
+  const category = face && isShopCategory(face.category) ? face.category : (c.shop.categories[0] as ShopCategory);
+  const idOf = (id: unknown): ShopItemId | null => (typeof id === "string" && isShopItemId(id) ? id : null);
+  const selected = idOf(face?.selected);
+  return {
+    open: world.shop?.cardOpen === true,
+    pickedUpTonight: world.shop?.cardOpen === true,
+    category,
+    view: face?.view === "detail" && selected ? "detail" : "grid",
+    selectedItemId: selected,
+    hoveredItemId: idOf(face?.hovered),
+    detailFocus: face?.focus === "buy" || face?.focus === "back" ? face.focus : null,
+  };
+};
+
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
   let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
   let soundCursor = 0;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
+  let refused: RefusedShopPress[] = [];
+  // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
+  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
+    const out: string[] = [];
+    while (gag && gag.next < gag.steps.length) {
+      const step = gag.steps[gag.next];
+      if (step.needs && !world.shop.bought.some((b) => b.item === step.needs)) {
+        gag.readyAt = null;
+        break;
+      }
+      if (gag.readyAt === null) gag.readyAt = tick + Math.max(0, Math.round(step.wait * hz));
+      if (tick < gag.readyAt) break;
+      out.push(step.press);
+      gag.next += 1;
+      gag.readyAt = null;
+      // One step a tick: the next step's wait starts on the tick after this one was given.
+      break;
+    }
+    return out;
+  };
   let buildGen = 0;
   let drawer: {
     draw(
@@ -413,6 +489,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     slot: "shop",
     engine: () => engine,
     dispatchedEvents: () => dispatched,
+    playGag(name: string): boolean {
+      if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
+      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
+      return true;
+    },
+    gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
+    refusedPresses: () => refused,
     init(world: World, ctx: Ctx): void {
       engine = createShopEngine({
         config: ctx.config,
@@ -422,6 +505,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = 0;
       eventCursor = 0;
       dispatched = [];
+      refused = [];
+      gag = null;
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     step(world: World, inputs: Inputs, tick: number): void {
@@ -458,18 +543,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
       const inputPresses = Array.isArray(inputs?.presses) ? inputs.presses : [];
       const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
-      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0)) {
+      // The presses of the gag being played (src/shop/gags.ts) come after the script's and the hands' own.
+      const ownPresses = gate.nightOver ? [] : gagPresses(world, safeTick, engine.config.clock.tickHz);
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0)) {
         const seen = new Set<string>();
-        for (const p of inputPresses) {
+        for (const p of [...inputPresses, ...handPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
-            handlePress(engine, p);
-          }
-        }
-        for (const p of handPresses) {
-          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
-            seen.add(p);
-            handlePress(engine, p);
+            handlePress(engine, p, refused);
           }
         }
       }
@@ -497,7 +578,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     draw(world: Readonly<World>, frame: FrameInfo): void {
       if (drawer) {
-        drawer.draw(world, frame, engine.menu, engine.availableDollars);
+        // The card is drawn from the world alone: a take is played back by another night's systems, whose
+        // own engine never saw the take's presses (src/capture/worldtake.ts holds the world's slices only).
+        drawer.draw(world, frame, cardStateOfWorld(world, baseConfig), sanitizeNonNegFinite(world.shop?.card?.dollars, 0));
       }
     },
     dispose(): void {

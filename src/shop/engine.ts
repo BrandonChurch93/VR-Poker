@@ -541,6 +541,14 @@ export class ShopEngine {
    *  Strictly writes only `world.shop` and `world.sound` (via `addSound`), never `world.men` (CONTRACT.md:18,23). */
   syncWorld(world: World, fromSoundIndex = 0): number {
     world.shop.cardOpen = this.menu.open;
+    world.shop.card = {
+      view: this.menu.view,
+      category: this.menu.category,
+      selected: this.menu.selectedItemId,
+      hovered: this.menu.hoveredItemId ?? null,
+      focus: this.menu.detailFocus ?? null,
+      dollars: this.availableDollars,
+    };
     world.shop.bought = this.buying.purchaseHistory.map((h) => ({
       item: h.itemId,
       tick: h.tick,

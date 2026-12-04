@@ -18,6 +18,7 @@ import { createStage, defaultGamePreset, defaultPreset, diagnostics, modeNames, 
 import { buildNote, tableLine } from "./capture/pagewords";
 import { allPresetNames, isGamePreset } from "./capture/presets";
 import { gameViewNames } from "./capture/views";
+import { gagNames } from "./shop/gags";
 import { readAddress } from "./core/address";
 import { canHeadset } from "./core/headset";
 import type { Page, World } from "./core/world";
@@ -67,7 +68,7 @@ const address = readAddress(location.search, {
   views: diagnostics,
   cameras: ["eyes", ...gameViewNames()],
   lines: [...LINE.keys()],
-  gags: [],
+  gags: gagNames(),
   defaults: { mode: "live", tier: "rough", preset: defaultGamePreset, view: "none", camera: "eyes", seed: config.seed, width: config.formats.preview.width, height: config.formats.preview.height, captions: config.captions.on },
 });
 for (const line of address.notes) console.warn(line);
@@ -131,6 +132,7 @@ const makeStage = (): Api => {
     presetNamed: address.presetNamed,
     cards: address.cards,
     line: address.line,
+    gag: address.gag,
     preset,
     width: address.width,
     height: address.height,
