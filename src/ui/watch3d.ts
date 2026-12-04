@@ -1,13 +1,15 @@
-// Physical 1980s wristwatch on the back of the left wrist (table.words.watch; kit/02-SUBJECT.md).
-// Brushed aged-brass & gunmetal cushion case, dark stitched leather strap lugs, side crown button,
-// and an aged-ivory analog dial driven deterministically from the game clock.
+// Physical 1980s brushed-steel & aged-brass wristwatch on the back of the left wrist
+// (table.words.watch; kit/02-SUBJECT.md, kit/04-LOOK.md).
+// Round-cushion brushed-steel case with four sculpted strap lugs, stepped bezel rim,
+// right-side winding crown with guards, worn matte brown leather strap, and a recessed
+// warm-aged analog dial driven deterministically from the game clock.
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { watchFaceCard } from "./cards";
 import { helpOnWrist } from "./help";
 
-/** Left-wrist local placement right beneath the unfolded help card's bottom hinge (tuning.watch.cardOffsetM). */
-const WATCH_LOCAL_POS = new THREE.Vector3(0.025, 0.022, -0.02);
+/** Left-wrist local placement right beneath the unfolded help card's lower edge. */
+const WATCH_LOCAL_POS = new THREE.Vector3(0.027, 0.022, -0.02);
 
 export interface Watch3D {
   group: THREE.Group;
@@ -32,71 +34,104 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     ),
   );
 
-  // Warm clay-world materials (subtle warm emissive fill ensures readability even in unlit test benches,
-  // while MeshStandardMaterial responds naturally to the room's green lamp & pink neon in the real scene).
-  const caseMat = new THREE.MeshStandardMaterial({
-    color: 0x5c5044,
-    emissive: 0x26201a,
-    roughness: 0.48,
-    metalness: 0.42,
+  // Warm 1980s brushed-steel, aged-brass, and worn brown leather materials (matte-leaning clay world).
+  const steelMat = new THREE.MeshStandardMaterial({
+    color: 0xa89f92,
+    emissive: 0x3f3a34,
+    roughness: 0.42,
+    metalness: 0.48,
   });
   const bezelMat = new THREE.MeshStandardMaterial({
-    color: 0xb69458,
-    emissive: 0x3b2f1b,
+    color: 0xc2a874,
+    emissive: 0x453b27,
     roughness: 0.36,
-    metalness: 0.55,
+    metalness: 0.52,
   });
   const strapMat = new THREE.MeshStandardMaterial({
-    color: 0x35251a,
-    emissive: 0x160f0a,
+    color: 0x664730,
+    emissive: 0x261a11,
     roughness: 0.88,
     metalness: 0.04,
   });
-  const crownMat = new THREE.MeshStandardMaterial({
-    color: 0xc8a462,
-    emissive: 0x42351e,
-    roughness: 0.32,
-    metalness: 0.6,
+  const keeperMat = new THREE.MeshStandardMaterial({
+    color: 0x4e3522,
+    emissive: 0x1d130b,
+    roughness: 0.9,
+    metalness: 0.04,
+  });
+  const crystalRimMat = new THREE.MeshStandardMaterial({
+    color: 0xd8d2c6,
+    emissive: 0x403d38,
+    roughness: 0.18,
+    metalness: 0.25,
+    transparent: true,
+    opacity: 0.55,
   });
 
-  // 1. Matte dark leather strap lugs curving slightly around the left wrist (along watch +y / -y).
-  const strapTop = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, 0.005), strapMat);
-  strapTop.position.set(0, 0.024, -0.004);
-  strapTop.rotation.x = 0.38;
+  // 1. Worn matte brown leather strap curving around the wrist (+y / -y), with leather keeper loops.
+  const strapTop = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.028, 0.0048), strapMat);
+  strapTop.position.set(0, 0.027, -0.0042);
+  strapTop.rotation.x = 0.34;
   group.add(strapTop);
 
-  const strapBot = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.024, 0.005), strapMat);
-  strapBot.position.set(0, -0.024, -0.004);
-  strapBot.rotation.x = -0.38;
+  const strapBot = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.028, 0.0048), strapMat);
+  strapBot.position.set(0, -0.027, -0.0042);
+  strapBot.rotation.x = -0.34;
   group.add(strapBot);
 
-  // 2. 1980s gunmetal cushion case body.
-  const caseBody = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.038, 0.0085), caseMat);
+  const keeper = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.0055, 0.0062), keeperMat);
+  keeper.position.set(0, -0.031, -0.0052);
+  keeper.rotation.x = -0.34;
+  group.add(keeper);
+
+  // 2. Four sculpted brushed-steel strap lugs joining the round case to the strap.
+  const lugGeo = new THREE.BoxGeometry(0.0048, 0.011, 0.0065);
+  for (const sx of [-1, 1]) {
+    for (const sy of [-1, 1]) {
+      const lug = new THREE.Mesh(lugGeo, steelMat);
+      lug.position.set(sx * 0.0128, sy * 0.0195, -0.0012);
+      lug.rotation.x = sy * 0.16;
+      group.add(lug);
+    }
+  }
+
+  // 3. Round brushed-steel watch case barrel (replaces flat black square slab).
+  const caseBody = new THREE.Mesh(new THREE.CylinderGeometry(0.0215, 0.0222, 0.0085, 36), steelMat);
+  caseBody.rotation.x = Math.PI / 2;
   caseBody.position.set(0, 0, 0);
   group.add(caseBody);
 
-  // 3. Raised circular antique-brass bezel ring around the dial.
-  const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.0172, 0.0182, 0.0032, 28), bezelMat);
-  bezel.rotation.x = Math.PI / 2;
+  // 4. Stepped aged-brass bezel ring framing the recessed dial + subtle crystal rim.
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.0196, 0.0023, 12, 36), bezelMat);
   bezel.position.set(0, 0, 0.0048);
   group.add(bezel);
 
-  // 4. Tactile brass crown / help push-button on the right edge (+x, facing the right fingertip).
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0048, 16), crownMat);
+  const crystalRim = new THREE.Mesh(new THREE.TorusGeometry(0.0176, 0.0007, 8, 36), crystalRimMat);
+  crystalRim.position.set(0, 0, 0.0064);
+  group.add(crystalRim);
+
+  // 5. Right-side knurled winding crown + subtle crown guards (+x, facing right fingertip).
+  const guardGeo = new THREE.BoxGeometry(0.0042, 0.0032, 0.005);
+  for (const sy of [-1, 1]) {
+    const guard = new THREE.Mesh(guardGeo, steelMat);
+    guard.position.set(0.0218, sy * 0.0046, 0.0005);
+    group.add(guard);
+  }
+  const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.0052, 16), bezelMat);
   crown.rotation.z = Math.PI / 2;
-  crown.position.set(0.02, 0, 0.0012);
+  crown.position.set(0.0242, 0, 0.0008);
   group.add(crown);
 
-  // 5. Procedural aged-ivory analog dial face (top row at +y).
+  // 6. Recessed warm-aged analog dial face (top row at +y).
   const dialSize = stage.tier === "film" ? 256 : 192;
   const dialMat = new THREE.MeshBasicMaterial({ toneMapped: false });
-  const dialGeo = new THREE.CircleGeometry(0.0158, 32);
+  const dialGeo = new THREE.CircleGeometry(0.0184, 36);
   const dialUv = dialGeo.getAttribute("uv");
   for (let i = 0; i < dialUv.count; i++) dialUv.setY(i, 1 - dialUv.getY(i));
   dialUv.needsUpdate = true;
   const dialMesh = new THREE.Mesh(dialGeo, dialMat);
   dialMesh.name = "ui.watch.dial";
-  dialMesh.position.set(0, 0, 0.0066);
+  dialMesh.position.set(0, 0, 0.0056);
   group.add(dialMesh);
 
   let lastSec = -1;

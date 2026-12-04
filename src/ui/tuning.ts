@@ -5,26 +5,26 @@
 export const ui = {
   lettering: {
     /** Stroke thickness, in glyph units (a capital is 7 high). */
-    strokeUnits: 0.92,
+    strokeUnits: 0.86,
     /** Space between letters, in glyph units. */
     trackingUnits: 1.25,
     /** The lettering is drawn a little narrow, so a full caption row stays off the faces. */
-    condense: 0.9,
+    condense: 0.91,
     /** From one baseline to the next. */
     linePitch: 1.75,
     /** Hand-made, not ruled: each letter has this many slightly different drawings, in glyph units of wobble. */
     variants: 3,
-    wobbleUnits: 0.07,
-    baselineWobbleUnits: 0.06,
+    wobbleUnits: 0.025,
+    baselineWobbleUnits: 0.012,
     arcStepDegrees: 12,
     /** Texture pixels for one pixel of a reading-test frame, by tier: sharp at film, readable at rough. */
     oversample: { rough: 2, preview: 2, film: 3 },
   },
   backing: {
     /** The one soft backing: lamp-black, warm, see-through at the edge. Colours are sRGB 0 to 255. */
-    soft: { ground: [26, 19, 14], ink: [243, 228, 200], dim: [196, 178, 148], opacity: 0.8, feather: 0.6, corner: 0.9, mottle: 0.07 },
+    soft: { ground: [26, 20, 16], ink: [242, 229, 204], dim: [196, 178, 148], opacity: 0.86, feather: 0.38, corner: 0.45, mottle: 0.06 },
     /** The same lettering on worn card stock, for a thing that lies on the table. */
-    card: { ground: [214, 196, 160], ink: [52, 38, 28], dim: [112, 88, 64], opacity: 1, feather: 0.06, corner: 0.35, mottle: 0.1 },
+    card: { ground: [214, 198, 166], ink: [42, 31, 23], dim: [74, 58, 43], opacity: 1, feather: 0.05, corner: 0.25, mottle: 0.1 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
     standIn: [255, 0, 200],
     pad: 0.6,
