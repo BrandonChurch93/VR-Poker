@@ -1,0 +1,196 @@
+{
+  "commit": "d4931aad",
+  "front_sil_left_max_px": 8.0,
+  "front_sil_left_rms_px": 2.91,
+  "front_sil_right_max_px": 8.0,
+  "front_sil_right_rms_px": 3.35,
+  "front_row_bands_bound_8px": {
+    "left": {
+      "dome_60_150": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 8.0,
+        "rms_px": 3.3
+      },
+      "temples_150_289": {
+        "rows": 140,
+        "over_8px": 0,
+        "max_px": 6.0,
+        "rms_px": 3.26
+      },
+      "ears_290_459": {
+        "rows": 170,
+        "over_8px": 0,
+        "max_px": 7.0,
+        "rms_px": 3.25
+      },
+      "jaw_460_550": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 2.0,
+        "rms_px": 0.88
+      },
+      "neck_chin_551_620": {
+        "rows": 64,
+        "over_8px": 0,
+        "max_px": 5.0,
+        "rms_px": 2.4
+      }
+    },
+    "right": {
+      "dome_60_150": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 7.0,
+        "rms_px": 3.7
+      },
+      "temples_150_289": {
+        "rows": 140,
+        "over_8px": 0,
+        "max_px": 6.0,
+        "rms_px": 2.75
+      },
+      "ears_290_459": {
+        "rows": 150,
+        "over_8px": 0,
+        "max_px": 6.0,
+        "rms_px": 3.45
+      },
+      "jaw_460_550": {
+        "rows": 0,
+        "over_8px": 0,
+        "max_px": 0.0,
+        "rms_px": 0.0
+      },
+      "neck_chin_551_620": {
+        "rows": 30,
+        "over_8px": 0,
+        "max_px": 8.0,
+        "rms_px": 4.15
+      }
+    }
+  },
+  "front_excluded_prop_rows": {
+    "right_cigar_rows": [
+      440,
+      590
+    ],
+    "left_shirt_collar_corner_rows": [
+      598,
+      603
+    ]
+  },
+  "forehead_srgb_built": [
+    227.8,
+    191.8,
+    172.3
+  ],
+  "forehead_srgb_f1": [
+    222.2,
+    185.9,
+    166.6
+  ],
+  "viewer_right_hair_lab_l_built": 58.3,
+  "viewer_right_hair_lab_l_f1": 68.4,
+  "eyes_built": {
+    "L": {
+      "cx": 252.0,
+      "cy": 286.0,
+      "width_px": 31,
+      "catchlight_px": 12
+    },
+    "R": {
+      "cx": 441.0,
+      "cy": 284.0,
+      "width_px": 31,
+      "catchlight_px": 12
+    },
+    "spacing_px": 189.0
+  },
+  "eyes_f1": {
+    "L": {
+      "cx": 253.0,
+      "cy": 284.0,
+      "width_px": 39,
+      "catchlight_px": 38
+    },
+    "R": {
+      "cx": 442.0,
+      "cy": 282.0,
+      "width_px": 32,
+      "catchlight_px": 15
+    },
+    "spacing_px": 189.0
+  },
+  "side_panel_px_bound_6": {
+    "crown_x210_390": {
+      "rows": 181,
+      "over_6px": 0,
+      "max_px": 3.0
+    },
+    "front_80_322": {
+      "rows": 149,
+      "over_6px": 0,
+      "max_px": 4.59,
+      "rms_px": 1.7
+    },
+    "under_nose_323_352": {
+      "rows": 19,
+      "over_6px": 5,
+      "max_px": 11.3
+    },
+    "back_80_390_head": {
+      "rows": 191,
+      "over_6px": 16,
+      "max_px": 7.57
+    },
+    "back_80_400_all": {
+      "rows": 198,
+      "over_6px": 19,
+      "max_px": 9.08,
+      "rms_px": 4.1
+    },
+    "excluded_prop_rows": {
+      "p1_cigar_laugh_front": [
+        353,
+        400
+      ],
+      "p1_white_collar_back": [
+        392,
+        400
+      ]
+    }
+  },
+  "ear_box_panel_px_bound_6": {
+    "p1": [
+      178,
+      228,
+      245,
+      372
+    ],
+    "built": [
+      179,
+      231,
+      245,
+      370
+    ],
+    "diffs": {
+      "x_min_px": 1,
+      "y_top_px": 3,
+      "x_max_px": 0,
+      "y_bot_px": -2,
+      "max_abs_px": 3
+    }
+  },
+  "hair_outline_panel_px_bound_8": {
+    "top_max_px": 6.0,
+    "front_max_px": 10.0,
+    "back_max_px": 6.89
+  },
+  "side_dome_de76_vs_p1": 5.1,
+  "side_cheek_de76_vs_p1": 2.37,
+  "diagnoses": {
+    "pass2_second_dark_line_rows_492_503": "sal_volumes_layout.py picked mouth_line_center at mc_z + 0.003 (an upper-lip vertex ~11 mm above ICT-FaceKit's true lip seam), pushing the 3D mouth opening (jawOpen split) down to Z=-75 mm (rows 492-498) while F1's painted lip line sat at row 466. Fixed by locating the true lip seam via shapes0['jawOpen'] and pinning it directly to F1's mouth_line_center (row 466); jawOpen=0.34 inset proves the opening now lies on the lips' line.",
+    "pass2_side_back_edge_minus_33_45_rows_394_398": "Pass 2's compose_try2_proof.py indexed sal_table.json p1_side.silhouette_by_row in P1 global pixel rows 394-398 (600x600 panel rows 404-410), where P1's white shirt collar/jacket diagonal jumps forward from x=1142 to x=1166 while Built's bare rear nape edge sat at x=1132.5 (difference -33.45 P1 px)."
+  }
+}
