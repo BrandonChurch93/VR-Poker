@@ -1,0 +1,100 @@
+{
+  "codeCommit": "854bf7a0267dca337894a709af324d6e4c1ccb42",
+  "codeClean": true,
+  "siteDir": "/tmp/wt-site-p24",
+  "siteCommit": "854bf7a0267dca337894a709af324d6e4c1ccb42",
+  "siteClean": true,
+  "headFile": {
+    "path": "assets/men/sal-head.film.glb",
+    "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+  },
+  "bodyFile": {
+    "path": "assets/men/sal-body.film.glb",
+    "sha256": "eb622f664248a95578277442f5a43d12aa89bbd6db1dd3f50f20229de238b301"
+  },
+  "table": {
+    "layoutSource": "src/scenes/table/layout.ts",
+    "tableDiameterM": 1.2,
+    "tableHeightM": 0.74,
+    "railTopZ": 0.752,
+    "feltRadiusM": 0.517
+  },
+  "lightConfig": {
+    "file": "config/look.json",
+    "blobSha": "529b9e848f6f6b52fa51a917d2aa854e7c46bddc",
+    "grade": "G3",
+    "note": "main Join 37 config/look.json + G3 grade with no light overrides"
+  },
+  "tiers": {
+    "film": {
+      "file": "v1_rest.film.png",
+      "draws": 243,
+      "sceneInfo": {
+        "headTris": 35568,
+        "bodyTris": 49986,
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ]
+      },
+      "standinCards": {
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "cardsAdded": 3
+      }
+    }
+  },
+  "worstStills": {
+    "sip3_worst": {
+      "clip": "sal.action.sip.3",
+      "action": "sip",
+      "variant": 2,
+      "step": 24,
+      "label": "sal.action.sip.3 step 24 (upperSleeveDeepestStep)",
+      "file": "sip3_worst.film.png"
+    },
+    "ask2_worst": {
+      "clip": "sal.action.ask-for-cards.2",
+      "action": "ask for cards",
+      "variant": 1,
+      "step": 10,
+      "label": "sal.action.ask-for-cards.2 step 10 (upperSleeveDeepestStep)",
+      "file": "ask2_worst.film.png"
+    },
+    "deal3_worst": {
+      "clip": "sal.action.deal.3",
+      "action": "deal",
+      "variant": 2,
+      "step": 19,
+      "label": "sal.action.deal.3 step 19 (hand-in-hand worst step)",
+      "file": "deal3_worst.film.png"
+    },
+    "push3_worst": {
+      "clip": "sal.action.push-the-pot.3",
+      "action": "push the pot",
+      "variant": 2,
+      "step": 5,
+      "label": "sal.action.push-the-pot.3 step 5 (worst step)",
+      "file": "push3_worst.film.png"
+    },
+    "push2_worst": {
+      "clip": "sal.action.push-the-pot.2",
+      "action": "push the pot",
+      "variant": 1,
+      "step": 5,
+      "label": "sal.action.push-the-pot.2 step 5 (worst step)",
+      "file": "push2_worst.film.png"
+    }
+  },
+  "totalSeconds": 589.3,
+  "litRoomCommit": "dc2f8cce (room from merge-base 2e94c6fa, Join 37; config/look.json blob 529b9e848f6f6b52fa51a917d2aa854e7c46bddc)"
+}
