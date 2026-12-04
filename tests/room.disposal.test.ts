@@ -19,9 +19,9 @@ import {
   type LightRecord,
   type ShapeSet,
 } from "../src/scenes/room/shapes";
+import { buildFanTasselGeometry } from "../src/scenes/room/fan";
 import {
   buildBeadsRailGeometry,
-  buildFanTasselGeometry,
   buildPhoneCradleGeometry,
   buildPullCordGeometry,
 } from "../src/scenes/room/surfaces";

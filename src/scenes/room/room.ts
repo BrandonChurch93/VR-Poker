@@ -372,17 +372,31 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
   // The swing: a pendulum on its chain, dying away.
   const dt = 1 / hz;
   const w2 = gravity / lamp.swingLength;
-  const swing = (angle: number, speed: number): [number, number] => {
+  const stepAxis = (angle: number, speed: number): [number, number] => {
     if (!Number.isFinite(angle) || !Number.isFinite(speed)) return [0, 0];
     speed += (-w2 * Math.sin(angle) - T.damping * speed) * dt;
     angle += speed * dt;
     if (!Number.isFinite(angle) || !Number.isFinite(speed)) return [0, 0];
-    if (Math.abs(angle) > T.maxSwing) return [Math.sign(angle) * T.maxSwing, 0];
-    if (Math.abs(angle) < T.restSwing && Math.abs(speed) < T.restSwing * Math.sqrt(w2)) return [0, 0];
     return [angle, speed];
   };
-  [l.swing, l.swingSpeed] = swing(l.swing, l.swingSpeed);
-  [l.swingZ, l.swingZSpeed] = swing(l.swingZ, l.swingZSpeed);
+  [l.swing, l.swingSpeed] = stepAxis(l.swing, l.swingSpeed);
+  [l.swingZ, l.swingZSpeed] = stepAxis(l.swingZ, l.swingZSpeed);
+  // Hold the whole 2D swing, both axes together, to maxSwing (M167 pt 2).
+  const swingMag = Math.hypot(l.swing, l.swingZ);
+  if (swingMag > T.maxSwing) {
+    const nx = l.swing / swingMag;
+    const nz = l.swingZ / swingMag;
+    l.swing = nx * T.maxSwing;
+    l.swingZ = nz * T.maxSwing;
+    const outward = l.swingSpeed * nx + l.swingZSpeed * nz;
+    if (outward > 0) {
+      l.swingSpeed -= outward * nx;
+      l.swingZSpeed -= outward * nz;
+    }
+  }
+  const restSpeed = T.restSwing * Math.sqrt(w2);
+  if (Math.abs(l.swing) < T.restSwing && Math.abs(l.swingSpeed) < restSpeed) [l.swing, l.swingSpeed] = [0, 0];
+  if (Math.abs(l.swingZ) < T.restSwing && Math.abs(l.swingZSpeed) < restSpeed) [l.swingZ, l.swingZSpeed] = [0, 0];
 
   // The light: it never jumps. It ramps to dark after a pull, and back up after the next (kit/02, Comfort).
   if (l.on && l.level < 1) l.level += 1 / ticksOf(T.brightenSeconds, hz);

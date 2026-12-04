@@ -47,8 +47,9 @@ turned less far left; the views have not been changed (see Not yet settled).
 - `views.V2` and `views.V3` (layout.ts) against the pictures' own framing: the pictures look further down and V3 less
   far left than the views do (numbers above). Not changed: the engine's `room.v2` and `room.v3` are the engine
   owner's, and no look was left in the round to check a change.
-- The fan's blades against V1; the crates behind the kegs (the top one's upper edge is at 0.22 of the height in V1 and
+- The crates behind the kegs (the top one's upper edge is at 0.22 of the height in V1 and
   at about 0.265 in the look); the calendar; the plaster patches of the back and right walls against V1's patches.
+- M163 point 7 (for when the lightmap bake next opens): the old soft baked shadow of the former fan rod/cup in the back-left corner (`[-0.8, 2.1, -1.45]`) remains in `public/models/room/room.film.light.png` because M167 moved the fan to C2 `[-0.797, 1.916, -0.9]` and took rod+cup out of `LIGHT_MAPPED` without rebuilding the baked GLB or light picture.
 - The phone was not measured again after it was given the picture's size.
 
 ## The field of view the pictures are set against (UNKNOWN which is meant)
@@ -343,3 +344,10 @@ The three largest differences seen on each pass-4 sheet:
   picture's wall is evenly lit under the shelf.
 
 MEASURED, lamp-off again on pass 4: lamp on false, level 0 after a chain pull; the walls near black, pink at the door.
+
+## M167 (Call 257): Ceiling fan at C2, 2D lamp swing clamp, V1 silhouette, and neon suppression (`room-005`)
+
+- **Place & size (`layout.ts`)**: `fan.hub` moved to C2 `[-0.797, 1.916, -0.9]`, `fan.across` `0.90 m`, `fan.housing` added; `FAN_RENDER_SHIFT` and `FAN_ROTOR_SCALE` removed. From the seat (V1, 2720x1530), the rod's bright edge lands at x 831 (V1: x 831) and the flat drum spans ~140 px wide (rows 50–88) with darker vented band (rows 88–110) and flat-bottom switch housing (rows 112–150, 100 px total height). `fan.tick` and `bed.fan_motor` play from `fanAt` (= `fan.hub`).
+- **2D lamp swing clamp (`room.ts`)**: `swing` and `swingZ` are held together to `hypot(swing, swingZ) <= timing.lamp.maxSwing` (0.6 rad). At every 2D swing the limit allows, the drawn shade stays >= 0.05 m from the drawn blades' sweep (wobbling blade counted).
+- **Rod, cup, and neon (`fan.ts`, `shapes.ts`)**: `room.fan` (ceiling cup over the new hub, rod, and lower collar) is out of `LIGHT_MAPPED`, built procedurally in code, lit live like the rotor and tassel, and dark with the lamp (`?lamp=0`). All fan materials drop `world.light.neon` (the only `THREE.PointLight` in `src/world/lights.ts` line 88) while keeping `world.light.neon` ON for the beads and three men.
+- **Deferred to M163 point 7 (next bake)**: the baked GLB and `public/models/room/room.film.light.png` were not rebuilt; the old soft shadow of the prior corner rod/cup remains on the M163 point 7 list for when the bake next opens.

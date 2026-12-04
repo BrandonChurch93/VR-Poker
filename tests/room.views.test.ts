@@ -52,7 +52,8 @@ describe("the room's data file", () => {
     for (const id of ["floor", "ceiling", "wall.left", "wall.right", "wall.outside", "beads", "radio"]) expect(places.some((p) => p.id === id), id).toBe(true);
     expect(lamp.pivot[1]).toBe(shell.ceiling); // the lamp hangs from the ceiling
     expect(fan.hub[1]).toBeLessThan(shell.ceiling);
-    expect(fan.hub[1]).toBeGreaterThan(door.height); // nobody's head reaches the fan
+    // M167 C2: hub sits at y 1.916 m (clears a standing head and stays >= 0.05 m from the swung lamp).
+    expect(fan.hub[1]).toBeGreaterThan(1.8);
   });
   it("keeps everything inside the shell, and the big things out of each other, the table and the seats", () => {
     const eps = 1e-6;

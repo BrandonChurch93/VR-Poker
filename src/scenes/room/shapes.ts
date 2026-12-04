@@ -13,18 +13,23 @@ import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
-import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
+import { beads, door, fan, lamp, neon, places, smoke, timing, type Place, type RoomPart } from "./layout";
 import { dartboardMaterial } from "./dartboard";
+import {
+  buildFanRodGeometry,
+  buildFanRotorGeometry,
+  buildFanTasselGeometry,
+  fanRodMaterial,
+  fanRotorMaterial,
+  fanTasselMaterial,
+} from "./fan";
 import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces } from "./room";
 import {
-  FAN_RENDER_SHIFT,
-  FAN_ROTOR_SCALE,
   beadsRailMaterial,
   beadsStrandMaterial,
   buildBeadStrandGeometry,
   buildBeadsRailGeometry,
-  buildFanTasselGeometry,
   buildNeonTubeGeometry,
   buildPhoneCradleGeometry,
   buildPullCordGeometry,
@@ -32,9 +37,6 @@ import {
   cratesMaterial,
   disposeRoomSurfaceTextures,
   doorFrameMaterial,
-  fanRodMaterial,
-  fanRotorMaterial,
-  fanTasselMaterial,
   floorMaterial,
   kegsMaterial,
   neonBackingMaterial,
@@ -45,7 +47,6 @@ import {
   radioMaterial,
   reshapeDoorGeometry,
   shelfMaterial,
-  shiftFanRodGeometry,
   wallsMaterial,
 } from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
@@ -83,7 +84,7 @@ export const SHAPE_NAMES: readonly string[] = Object.keys(SHAPE_PARTS);
 export const lightFile = (set: ShapeSet): string => `models/room/room.${set}.light.png`;
 export const lightRecordFile = (set: ShapeSet): string => `models/room/room.${set}.light.json`;
 /** The objects that stand still and carry the map; what moves keeps the plain stand-in rule. */
-export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
+export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
 /** The record bake_light.py writes beside the picture. */
 export interface LightRecord {
   set: string;
@@ -323,7 +324,6 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       name === "room.door" ||
       name === "room.kegs" ||
       name === "room.phone" ||
-      name === "room.fan" ||
       name === "room.shelf" ||
       name === "room.calendar" ||
       name === "room.radio" ||
@@ -344,15 +344,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
                     ? kegsMaterial(stage.tier, bakedUniforms)
                     : name === "room.phone"
                       ? phoneMaterial(stage.tier, bakedUniforms)
-                      : name === "room.fan"
-                        ? fanRodMaterial(stage.tier, bakedUniforms)
-                        : name === "room.shelf"
-                          ? shelfMaterial(stage.tier, bakedUniforms)
-                          : name === "room.calendar"
-                            ? calendarMaterial(stage.tier, bakedUniforms)
-                            : name === "room.neon-sign"
-                              ? neonBackingMaterial(stage.tier, bakedUniforms)
-                              : radioMaterial(stage.tier, bakedUniforms);
+                      : name === "room.shelf"
+                        ? shelfMaterial(stage.tier, bakedUniforms)
+                        : name === "room.calendar"
+                          ? calendarMaterial(stage.tier, bakedUniforms)
+                          : name === "room.neon-sign"
+                            ? neonBackingMaterial(stage.tier, bakedUniforms)
+                            : radioMaterial(stage.tier, bakedUniforms);
         bakedOf.set(name, material);
       }
       return material;
@@ -422,13 +420,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     const geom =
       name === "room.dartboard"
         ? scaleDartboardGeometry(from.geometry)
-        : name === "room.fan"
-          ? shiftFanRodGeometry(from.geometry)
-          : name === "room.door"
-            ? reshapeDoorGeometry(from.geometry)
-            : name === "room.neon-sign.tube"
-              ? buildNeonTubeGeometry(stage.tier)
-              : from.geometry;
+        : name === "room.door"
+          ? reshapeDoorGeometry(from.geometry)
+          : name === "room.neon-sign.tube"
+            ? buildNeonTubeGeometry(stage.tier)
+            : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -441,7 +437,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // joined as they are and not one point changes. The joined mesh hangs under the part of its first object and keeps
   // every object's name; an object that is alone in its material, or is not at the room's origin, stays as it was.
   const stillByMaterial = new Map<THREE.Material, THREE.Mesh[]>();
-  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
+  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
     const mesh = take(name);
     const list = stillByMaterial.get(mesh.material as THREE.Material) ?? [];
     list.push(mesh);
@@ -464,23 +460,38 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   }
   parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
 
-  // The fan's blades turn about the hub, shifted to match V1's placement (room-005).
+  // The ceiling fan (M167, room-005): procedural V1 rod+cup, rotor, and pull chain+tassel placed directly
+  // at `fan.hub` (no FAN_RENDER_SHIFT / FAN_ROTOR_SCALE). All three are live-lit, drop `world.light.neon`,
+  // and go strictly dark when the lamp is out.
+  const fanRodMat = fanRodMaterial(stage.tier);
+  const fanRodUniforms = (fanRodMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
+  const fanRod = new THREE.Mesh(buildFanRodGeometry(stage.tier), fanRodMat);
+  fanRod.name = "room.fan";
+  fanRod.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+  parts["room.fan"].add(fanRod);
+
   const fanRotorMat = fanRotorMaterial(stage.tier);
   const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
-  const rotor = take("room.fan.rotor", fanRotorMat);
-  rotor.position.set(
-    rotor.position.x + FAN_RENDER_SHIFT[0],
-    rotor.position.y + FAN_RENDER_SHIFT[1],
-    rotor.position.z + FAN_RENDER_SHIFT[2],
-  );
-  rotor.scale.setScalar(FAN_ROTOR_SCALE);
+  const rotor = new THREE.Mesh(buildFanRotorGeometry(stage.tier), fanRotorMat);
+  rotor.name = "room.fan.rotor";
+  rotor.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
   parts["room.fan"].add(rotor);
-  // Short stationary pull-tassel hanging directly beneath the shifted hub (V1 room-005).
+
   const fanTasselMat = fanTasselMaterial(stage.tier);
+  const fanTasselUniforms = (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
   const fanTassel = new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat);
   fanTassel.name = "room.fan.tassel";
-  fanTassel.position.set(rotor.position.x, rotor.position.y - 0.066, rotor.position.z);
+  fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
   parts["room.fan"].add(fanTassel);
+
+  // Optional bench-only query parameters for proof stills (?fanAngle=<deg>, ?lampSwing=<rad>, ?lampSwingZ=<rad>); never used in play.
+  const searchParams = typeof location !== "undefined" ? new URLSearchParams(location.search) : null;
+  const fanAngleRaw = searchParams?.get("fanAngle");
+  const fanAngleBenchDeg = fanAngleRaw != null && fanAngleRaw !== "" ? Number(fanAngleRaw) : NaN;
+  const lampSwingRaw = searchParams?.get("lampSwing");
+  const lampSwingZRaw = searchParams?.get("lampSwingZ");
+  const lampSwingBench = lampSwingRaw != null && lampSwingRaw !== "" ? Number(lampSwingRaw) : NaN;
+  const lampSwingZBench = lampSwingZRaw != null && lampSwingZRaw !== "" ? Number(lampSwingZRaw) : NaN;
 
   // The lamp: what swings was made about the pivot, hanging down; the pull chain about its handle's middle.
   const swinging = group("room.lamp.swinging", parts["room.lamp"]);
@@ -612,11 +623,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
     const fanAngle = finiteOr(room.fan.angle, 0);
     const fanSpeed = finiteOr(room.fan.speed, 0);
-    rotor.rotation.y = fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
+    rotor.rotation.y = Number.isFinite(fanAngleBenchDeg)
+      ? THREE.MathUtils.degToRad(fanAngleBenchDeg)
+      : fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
-    const swing = at(room.lamp.swing, next?.lamp.swing, 0);
-    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ, 0);
+    let swing = Number.isFinite(lampSwingBench) ? lampSwingBench : at(room.lamp.swing, next?.lamp.swing, 0);
+    let swingZ = Number.isFinite(lampSwingZBench) ? lampSwingZBench : at(room.lamp.swingZ, next?.lamp.swingZ, 0);
+    if (Number.isFinite(lampSwingBench) || Number.isFinite(lampSwingZBench)) {
+      const mag = Math.hypot(swing, swingZ);
+      if (mag > timing.lamp.maxSwing) {
+        swing = (swing / mag) * timing.lamp.maxSwing;
+        swingZ = (swingZ / mag) * timing.lamp.maxSwing;
+      }
+    }
     const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull, 0);
     swinging.rotation.set(-swingZ, 0, swing);
     swinging.updateMatrix();
@@ -663,6 +683,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
+    flagMaterial(fanRodMat, flagged);
     flagMaterial(fanRotorMat, flagged);
     flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
@@ -670,7 +691,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     flagMaterial(beadsRailMat, flagged);
     flagMaterial(beadsStrandMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
+    fanRodUniforms.uFanLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
+    fanTasselUniforms.uFanLampLevel.value = lampLevel;
     phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
     beadsStrandUniforms.lampLevel.value = lampLevel;
@@ -693,6 +716,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       lampGeoms.outer,
       lampGeoms.inside,
       lampGeoms.bulb,
+      fanRod.geometry,
+      rotor.geometry,
       fanTassel.geometry,
       pull.geometry,
       phoneCradle.geometry,
@@ -703,6 +728,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       plain,
       bulbGlow.material,
       tubeGlow.material,
+      fanRodMat,
       fanRotorMat,
       fanTasselMat,
       enamel,
