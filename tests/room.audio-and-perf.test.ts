@@ -29,6 +29,7 @@ import {
   SOUND,
   SOUND_COOLDOWN_SECONDS,
   beadsAt,
+  bedGain,
   door,
   fanAt,
   fanTurnTicks,
@@ -425,7 +426,72 @@ describe("room Pass 14: spatial audio triggers, cooldown flood guard & 1,000-tic
     expect(world.sound.events.some((e) => e.id === SOUND.beadsClick)).toBe(true);
   });
 
-  it("allocates zero new Geometry/Material/Texture resources and keeps draw-call count constant across 1,000 ticks on rough, film, and blockout", async () => {
+  it("M163 1(d): never toggles lamp without lamp.chain click, keeps neon hum set aligned with lamp state, and stores cooldown ticks on world.room", () => {
+    const ctx = makeCtx(config.seed + 77);
+    const hz = ctx.clock.tickHz;
+    const minChainGap = ticksOf(SOUND_COOLDOWN_SECONDS.lampChain, hz);
+    const world = emptyWorld(config, config.seed + 77);
+    initRoom(world, ctx);
+
+    // 1 & 2: Every single pull that toggles lamp.on must emit lamp.chain on that tick,
+    // and on the room-alone path ("all") the last bed.neon set row must always match lamp.on.
+    for (let t = 0; t < 120; t++) {
+      const onBefore = world.room.lamp.on;
+      const pullsBefore = world.room.lamp.pulls;
+      const evBefore = world.sound.events.length;
+      // Press on every tick for the first 40 ticks, then every 3 ticks, then at exact cooldown spacing
+      const press = t < 40 || (t < 80 && t % 3 === 0) || t % minChainGap === 0;
+      world.tick = t;
+      stepRoom(world, makeInputs(press ? [PRESS.chain] : [], t), t, ctx, "all");
+      const emitted = world.sound.events.slice(evBefore);
+      const chainClicks = emitted.filter((e) => e.id === SOUND.lampChain);
+
+      if (world.room.lamp.on !== onBefore || world.room.lamp.pulls !== pullsBefore) {
+        expect(chainClicks.length, `tick ${t}: lamp toggled without lamp.chain click`).toBe(1);
+        expect(world.room.lamp.pulls).toBe(pullsBefore + 1);
+      } else {
+        expect(chainClicks.length, `tick ${t}: lamp.chain click without toggle`).toBe(0);
+      }
+
+      const neonSets = world.sound.events.filter((e) => e.id === SOUND.neonBed && e.action === "set");
+      if (neonSets.length > 0) {
+        const lastSet = neonSets[neonSets.length - 1];
+        const expectedGain = bedGain(SOUND.neonBed, { lamp: { ...world.room.lamp, level: world.room.lamp.on ? 1 : 0 } });
+        expect(lastSet.gain, `tick ${t}: last bed.neon set must match lamp.on=${world.room.lamp.on}`).toBeCloseTo(expectedGain, 9);
+      }
+    }
+
+    // 3: Cooldown ticks live in world.room.soundLastAt so a copied world carries its state cleanly.
+    const baseTick = 200;
+    world.tick = baseTick;
+    stepRoom(world, makeInputs([PRESS.chain], baseTick), baseTick, ctx, "all");
+    expect(world.room.soundLastAt?.[SOUND.lampChain]).toBe(baseTick);
+
+    const copied = structuredClone(world);
+    const copiedOnBefore = copied.room.lamp.on;
+    const copiedEvBefore = copied.sound.events.length;
+    copied.tick = baseTick + 2;
+    stepRoom(copied, makeInputs([PRESS.chain], baseTick + 2), baseTick + 2, ctx, "all");
+    expect(copied.room.lamp.on, "copied world must retain lamp.chain cooldown").toBe(copiedOnBefore);
+    expect(copied.sound.events.slice(copiedEvBefore).some((e) => e.id === SOUND.lampChain)).toBe(false);
+
+    // night_started clears world.room.soundLastAt so an immediate pull succeeds cleanly.
+    copied.game.happenings = [
+      { kind: "night_started", tick: baseTick + 3, hand: 0, seed: 42, nightNumber: 2, lastNightBust: false, startDollars: config.game.startMoney },
+    ];
+    copied.tick = baseTick + 3;
+    stepRoom(copied, makeInputs([], baseTick + 3), baseTick + 3, ctx, "all");
+    expect(Object.keys(copied.room.soundLastAt ?? {})).toEqual([]);
+
+    const afterResetEv = copied.sound.events.length;
+    copied.game.happenings = [];
+    copied.tick = baseTick + 4;
+    stepRoom(copied, makeInputs([PRESS.chain], baseTick + 4), baseTick + 4, ctx, "all");
+    expect(copied.room.lamp.on).toBe(!copiedOnBefore);
+    expect(copied.sound.events.slice(afterResetEv).some((e) => e.id === SOUND.lampChain)).toBe(true);
+  });
+
+  it("allocates zero new Geometry/Material/Texture resources and keeps mesh count constant across 1,000 ticks on rough, film, and blockout", async () => {
     const TICKS = 1000;
     const CHECKPOINTS = new Set([0, 250, 500, 750, TICKS - 1]);
 

@@ -290,7 +290,7 @@ export const lamp = {
    * locked light origin (1.61 m), cone, bake, and pull handle stay unchanged. The shade solid (solids.ts) follows this.
    */
   drawn: {
-    rimY: 1.49,
+    rimY: 1.50,
     shadeRadius: 0.206,
     shadeHigh: 0.136,
     bulbAboveRim: 0.090,

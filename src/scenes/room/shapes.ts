@@ -15,7 +15,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { dartboardMaterial } from "./dartboard";
-import { BULB_HDR_GAIN, buildLampGeometries, lampInsideMaterial, lampShadeMaterial } from "./lamp";
+import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces } from "./room";
 import {
   FAN_RENDER_SHIFT,
@@ -487,9 +487,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     mesh.position.set(0, 0, 0);
     swinging.add(mesh);
   }
-  const pullMat = pullCordMaterial(stage.tier);
+  const pullMat = pullCordMaterial(stage.tier, lampRimY);
+  const pullUniforms = (pullMat as unknown as { uniforms: { uCordTarget: { value: THREE.Vector3 } } }).uniforms;
+  const pullR = Math.hypot(lamp.pull.x, lamp.pull.z);
+  const pullAnchorLocal = new THREE.Vector3(lamp.pull.x, lampDomeInsideY(pullR + 0.005, lampRimY) - lamp.pivot[1], lamp.pull.z);
+  const pullAnchorWorld = new THREE.Vector3();
   const pull = take("room.lamp-chain", pullMat);
-  pull.geometry = buildPullCordGeometry(stage.tier);
+  pull.geometry = buildPullCordGeometry(stage.tier, lampRimY);
   parts["room.lamp-chain"].add(pull);
 
   // Pass 5: Brushed-chrome wall-phone cradle hooks & bottom cord grommet.
@@ -595,8 +599,15 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ, 0);
     const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull, 0);
     swinging.rotation.set(-swingZ, 0, swing);
+    swinging.updateMatrix();
     const lampNow = lampPlaces({ lamp: { ...room.lamp, swing, swingZ, chainPull } });
     pull.position.set(lampNow.handle[0], lampNow.handle[1], lampNow.handle[2]);
+    pullAnchorWorld.copy(pullAnchorLocal).applyMatrix4(swinging.matrix);
+    pullUniforms.uCordTarget.value.set(
+      pullAnchorWorld.x - lampNow.handle[0],
+      pullAnchorWorld.y - lampNow.handle[1],
+      pullAnchorWorld.z - lampNow.handle[2],
+    );
 
     // The beads.
     const sway = at(room.beads.swing, next?.beads.swing, 0);

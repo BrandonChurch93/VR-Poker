@@ -54,6 +54,24 @@ const domeRadiusAt = (u: number, rBase: number, rNeck: number): number => {
   return rNeck + (rBase - rNeck) * arc;
 };
 
+/**
+ * Room-space Y of the dome's inner reflector wall at radial distance `radius` from the lamp axis (at rest).
+ * Anchors the pull cord's upper end strictly at the dome's inside wall so nothing pokes out or hangs loose (M163 1b).
+ */
+export const lampDomeInsideY = (radius: number, rimYOverride?: number): number => {
+  const rimY = rimYOverride ?? lamp.drawn.rimY;
+  const R = lamp.drawn.shadeRadius;
+  const H = lamp.drawn.shadeHigh;
+  const rBase = R - 0.0085;
+  const rNeck = 0.044;
+  const yWallStart = 0.014;
+  const inset = 0.0035;
+  const rOuterTarget = Math.min(rBase, Math.max(rNeck, radius + inset));
+  const arc = Math.min(1, Math.max(0, (rOuterTarget - rNeck) / (rBase - rNeck)));
+  const u = Math.pow(Math.max(0, 1 - Math.pow(arc, 1 / 0.58)), 1 / 1.55);
+  return rimY + yWallStart + (H - yWallStart) * u - inset * 0.35;
+};
+
 export interface LampGeometries {
   outer: THREE.BufferGeometry;
   inside: THREE.BufferGeometry;

@@ -61,17 +61,12 @@ export const SOUND_COOLDOWN_SECONDS = {
   neonBedSet: 0.15,
 } as const;
 
-const soundCooldowns = new WeakMap<RoomSlice, Map<string, number>>();
 const canEmitSound = (room: RoomSlice, key: string, tick: number, cooldownSeconds: number, hz: number): boolean => {
-  let map = soundCooldowns.get(room);
-  if (!map) {
-    map = new Map<string, number>();
-    soundCooldowns.set(room, map);
-  }
-  const last = map.get(key);
+  if (!room.soundLastAt) room.soundLastAt = {};
+  const last = room.soundLastAt[key];
   const cooldownTicks = ticksOf(cooldownSeconds, hz);
-  if (last !== undefined && tick >= last && tick - last < cooldownTicks) return false;
-  map.set(key, tick);
+  if (last !== undefined && Number.isFinite(last) && tick >= last && tick - last < cooldownTicks) return false;
+  room.soundLastAt[key] = tick;
   return true;
 };
 
@@ -231,6 +226,7 @@ export const initRoom = (world: World, ctx: Ctx): void => {
       left: isFiniteVec3(world.hands.left.wrist.p) ? ([...world.hands.left.wrist.p] as Vec3) : [0, 0, 0],
       right: isFiniteVec3(world.hands.right.wrist.p) ? ([...world.hands.right.wrist.p] as Vec3) : [0, 0, 0],
     },
+    soundLastAt: {},
   };
 };
 
@@ -256,18 +252,18 @@ const stepFan = (world: World, ctx: Ctx, rows: RoomRows) => {
 };
 
 /** One pull of the chain: the lamp is asked to go out, or to come on. The light follows over the ticks after. */
-const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
+const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows): boolean => {
+  const hz = ctx.clock.tickHz;
+  // Gate the switch itself on the lamp.chain cooldown so no pull changes the light without writing its click,
+  // and on the room-alone path the neon hum's last set always matches the lamp's last state (M163 1d).
+  if (!canEmitSound(world.room, SOUND.lampChain, tick, SOUND_COOLDOWN_SECONDS.lampChain, hz)) return false;
   const l = world.room.lamp;
   l.on = !l.on;
   l.pulls += 1;
   l.changedAt = tick;
-  const hz = ctx.clock.tickHz;
-  if (canEmitSound(world.room, SOUND.lampChain, tick, SOUND_COOLDOWN_SECONDS.lampChain, hz)) {
-    addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
-  }
+  addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
   // The neon's hum comes up as the lamp goes out, and back down as it comes on, over the same ticks as the light.
-  if (rows !== "all") return;
-  if (canEmitSound(world.room, SOUND.neonBed, tick, SOUND_COOLDOWN_SECONDS.neonBedSet, hz)) {
+  if (rows === "all") {
     addSound(world, {
       action: "set",
       id: SOUND.neonBed,
@@ -277,6 +273,7 @@ const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
       fadeTicks: ticksOf(l.on ? timing.lamp.brightenSeconds : timing.lamp.dimSeconds, hz),
     });
   }
+  return true;
 };
 const chainLetGo = (world: World, tick: number, ctx: Ctx) => {
   const l = world.room.lamp;
@@ -326,8 +323,7 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
     else if (isFiniteVec3(h.wrist.p)) {
       l.chainPull = clamp(l.chainGrabY - h.wrist.p[1], 0, T.maxPullM, 0);
       if (l.chainArmed && l.chainPull >= T.pullM) {
-        l.chainArmed = false;
-        pullChain(world, tick, ctx, rows);
+        if (pullChain(world, tick, ctx, rows)) l.chainArmed = false;
       } else if (!l.chainArmed && l.chainPull <= T.rearmM) l.chainArmed = true;
     }
   }
@@ -533,7 +529,7 @@ const resetTransientOnNightStart = (world: World): void => {
   r.beads.swing = 0;
   r.beads.swingSpeed = 0;
   r.beads.touched = false;
-  soundCooldowns.delete(r);
+  r.soundLastAt = {};
 };
 
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */

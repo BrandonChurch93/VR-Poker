@@ -373,14 +373,14 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
       });
       expect(floorMeshes.length, `${set} room.floor draw count`).toBe(1);
 
-      // Strict room draw-call count stability across the entire baked room assembly (0 extra AO meshes).
+      // Strict room mesh count stability across the entire baked room assembly (0 extra AO meshes).
       let roomMeshes = 0;
       stage.root.traverse((obj) => {
         if ((obj as THREE.Mesh).isMesh) roomMeshes++;
       });
       totalRoomDrawCalls.push(roomMeshes);
-      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact draw calls.
-      expect(roomMeshes, `${set} total room mesh draw calls`).toBe(PROPOSED_SHARE.drawCalls + 4);
+      // 20 room shapes + 3 smoke sheets + 1 baked-light room assembly mesh = 24 exact meshes.
+      expect(roomMeshes, `${set} total room mesh count`).toBe(PROPOSED_SHARE.drawCalls + 4);
 
       // Drive ?lamp=0 and verify floor lampLevel drops to 0 with all floor AO uniforms wired.
       world.room.lamp.level = 0;

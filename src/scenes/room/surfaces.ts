@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { worldMaterial, type BakedLight, type Tier } from "../../world";
+import { lampDomeInsideY } from "./lamp";
 import { beads, door, fan, lamp, places, shelf, shell, wallRelief } from "./layout";
 
 /**
@@ -458,13 +459,13 @@ uniform vec4 uKegRight;`,
 export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("wood", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Rich weathered dark walnut/oak crate timber (matches V1/V3 crates without brightening the room).
-  material.color.set("#725036");
+  // Warm weathered red-brown timber crates (M163 1c: between f9994dc7 and V1 median L in all three boxes).
+  material.color.set("#e69470");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#48301e");
+  (u.wColourB.value as THREE.Color).set("#b26040");
   (u.wRough.value as THREE.Vector2).set(0.58, 0.82);
-  (u.wStain.value as THREE.Vector4).y = 0.12;
-  (u.wDetail.value as THREE.Vector4).z = 0.26;
+  (u.wStain.value as THREE.Vector4).y = 0.06;
+  (u.wDetail.value as THREE.Vector4).z = 0.22;
 
   const baseCompile = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
@@ -541,13 +542,13 @@ export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysica
         float pEdge = min(pU, 1.0 - pU);
         float plankSeam = 1.0 - smoothstep(0.022, 0.072, pEdge);
         float h = fract(sin((pIdx * 41.7 + cRow * 17.3 + cCol * 67.9) * 12.9898) * 43758.5453);
-        float pTone = mix(0.76, 1.02, h);
-        float pGrain = 0.86 + 0.14 * sin(pU * 34.0 + sin(along * 7.2 + h * 6.28) * 1.8);
+        float pTone = mix(0.88, 1.08, h);
+        float pGrain = 0.88 + 0.12 * sin(pU * 34.0 + sin(along * 7.2 + h * 6.28) * 1.8);
         // Subtle bevel shading: top edge of each horizontal plank catches light, bottom edge shadows
-        float bevel = mix(0.90, 1.08, smoothstep(0.15, 0.85, pU));
-        vec3 plankCol = diffuseColor.rgb * 0.88 * pTone * pGrain * bevel;
+        float bevel = mix(0.92, 1.08, smoothstep(0.15, 0.85, pU));
+        vec3 plankCol = diffuseColor.rgb * pTone * pGrain * bevel;
         crateSeamMask = clamp(max(plankSeam, innerFrameGroove), 0.0, 1.0);
-        diffuseColor.rgb = mix(plankCol, plankCol * 0.20, crateSeamMask * 0.90);
+        diffuseColor.rgb = mix(plankCol, plankCol * 0.28, crateSeamMask * 0.85);
       }
     }
   }
@@ -1352,15 +1353,34 @@ export const fanTasselMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
 };
 
 /**
- * room-004: Twisted dark-red & cream lamp pull cord with a dark tapered cone handle,
- * keeping handle origin at (0, 0, 0) so lampPlaces().handle stays exact.
+ * room-004: Twisted dark-red & cream lamp pull cord with a dark tapered cone handle and tan cone ferrule,
+ * keeping handle origin at (0, 0, 0) so lampPlaces().handle stays exact and anchoring the cord's upper end
+ * strictly at the dome's inside wall (M163 1b).
  */
-export const buildPullCordGeometry = (tier: Tier): THREE.BufferGeometry => {
+export const pullCordRestAnchorOffset = (rimYOverride?: number): number => {
+  const pullR = Math.hypot(lamp.pull.x, lamp.pull.z);
+  const anchorRestY = lampDomeInsideY(pullR + 0.005, rimYOverride);
+  const handleRestY = lamp.rimY - lamp.pull.below;
+  return Math.max(lamp.pull.handleHigh * 0.5 + 0.05, anchorRestY - handleRestY);
+};
+
+export const buildPullCordGeometry = (tier: Tier, rimYOverride?: number): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 10 : 18;
   const hh = lamp.pull.handleHigh; // 0.06 m
-  const cordTop = lamp.pull.below + 0.14; // rises into shade when pulled
+  const cordTop = pullCordRestAnchorOffset(rimYOverride);
 
-  // Dark tapered cone handle centered at y = 0 (wider rounded base at bottom, narrow top collar).
+  const tagPart = (g: THREE.BufferGeometry, partId: number): THREE.BufferGeometry => {
+    const flat = g.index ? g.toNonIndexed() : g.clone();
+    if (!flat.getAttribute("normal")) flat.computeVertexNormals();
+    const count = flat.getAttribute("position").count;
+    if (!flat.getAttribute("uv")) flat.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+    const arr = new Float32Array(count);
+    arr.fill(partId);
+    flat.setAttribute("aPullPart", new THREE.Float32BufferAttribute(arr, 1));
+    return flat;
+  };
+
+  // 0: Dark tapered cone handle centered at y = 0 (wider rounded base at bottom, narrow top collar).
   const conePts: THREE.Vector2[] = [
     new THREE.Vector2(0.0, -hh * 0.5),
     new THREE.Vector2(0.0085, -hh * 0.5),
@@ -1371,15 +1391,17 @@ export const buildPullCordGeometry = (tier: Tier): THREE.BufferGeometry => {
     new THREE.Vector2(0.0038, hh * 0.5),
     new THREE.Vector2(0.0, hh * 0.5),
   ];
-  const cone = new THREE.LatheGeometry(conePts, segs);
+  const coneRaw = new THREE.LatheGeometry(conePts, segs);
+  const cone = tagPart(coneRaw, 0);
+  coneRaw.dispose();
 
-  // Twisted cord rising straight from top of handle into the shade.
+  // 1: Twisted cord rising straight from top of handle to the dome's inside wall (stretched dynamically in shader).
   const cordLen = cordTop - hh * 0.5;
   const cordSegsY = tier === "rough" ? 20 : 48;
-  const cord = new THREE.CylinderGeometry(0.0031, 0.0031, cordLen, segs, cordSegsY, false);
-  cord.translate(0, hh * 0.5 + cordLen * 0.5, 0);
+  const cordRaw = new THREE.CylinderGeometry(0.0031, 0.0031, cordLen, segs, cordSegsY, false);
+  cordRaw.translate(0, hh * 0.5 + cordLen * 0.5, 0);
   // Subtle helical ridge on the cord so the silhouette reads as twisted cord, not smooth wire or beads.
-  const pos = cord.getAttribute("position");
+  const pos = cordRaw.getAttribute("position");
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
@@ -1393,18 +1415,35 @@ export const buildPullCordGeometry = (tier: Tier): THREE.BufferGeometry => {
     }
   }
   pos.needsUpdate = true;
-  cord.computeVertexNormals();
+  cordRaw.computeVertexNormals();
+  const cord = tagPart(cordRaw, 1);
+  cordRaw.dispose();
 
-  const merged = mergeGeometries([cone, cord], false);
+  // 2: Small tan cone ferrule seated at the dome's inside wall where the cord enters (V1: x 1157..1170, y 105..125).
+  const ferruleH = 0.022;
+  const ferrulePts: THREE.Vector2[] = [
+    new THREE.Vector2(0.0, cordTop - ferruleH),
+    new THREE.Vector2(0.0035, cordTop - ferruleH),
+    new THREE.Vector2(0.0044, cordTop - ferruleH * 0.65),
+    new THREE.Vector2(0.0068, cordTop - ferruleH * 0.12),
+    new THREE.Vector2(0.0070, cordTop),
+    new THREE.Vector2(0.0, cordTop),
+  ];
+  const ferruleRaw = new THREE.LatheGeometry(ferrulePts, segs);
+  const ferrule = tagPart(ferruleRaw, 2);
+  ferruleRaw.dispose();
+
+  const merged = mergeGeometries([cone, cord, ferrule], false);
   cone.dispose();
   cord.dispose();
+  ferrule.dispose();
   if (!merged) throw new Error("room: failed to merge pull cord geometry");
   merged.computeBoundingBox();
   merged.computeBoundingSphere();
   return merged;
 };
 
-export const pullCordMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
+export const pullCordMaterial = (tier: Tier, rimYOverride?: number): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
   material.side = THREE.DoubleSide;
   material.color.set("#442824");
@@ -1413,38 +1452,72 @@ export const pullCordMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   (u.wStain.value as THREE.Vector4).y = 0.04;
 
   const halfHandle = lamp.pull.handleHigh * 0.5;
-  const extra = { uHandleTop: { value: halfHandle } };
+  const restCordTop = pullCordRestAnchorOffset(rimYOverride);
+  const baseCordLen = Math.max(0.05, restCordTop - halfHandle);
+  const extra = {
+    uHandleTop: { value: halfHandle },
+    uBaseCordLen: { value: baseCordLen },
+    uCordTarget: { value: new THREE.Vector3(0, restCordTop, 0) },
+  };
   Object.assign(u, extra);
 
   const baseCompile = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer);
     Object.assign(shader.uniforms, extra);
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+attribute float aPullPart;
+varying float vPullPart;
+uniform float uHandleTop;
+uniform float uBaseCordLen;
+uniform vec3 uCordTarget;`,
+      )
+      .replace(
+        "  wAt = transformed;",
+        `  vPullPart = aPullPart;
+  if (aPullPart > 0.5 && aPullPart < 1.5) {
+    float t = clamp((transformed.y - uHandleTop) / max(uBaseCordLen, 0.001), 0.0, 1.0);
+    vec3 startPos = vec3(0.0, uHandleTop, 0.0);
+    vec3 span = uCordTarget - startPos;
+    transformed = startPos + span * t + vec3(transformed.x, 0.0, transformed.z);
+  } else if (aPullPart >= 1.5) {
+    float dy = transformed.y - (uHandleTop + uBaseCordLen);
+    transformed = uCordTarget + vec3(transformed.x, dy, transformed.z);
+  }
+  wAt = transformed;`,
+      );
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
         `#include <common>
+varying float vPullPart;
 uniform float uHandleTop;`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `  {
-    if (wAt.y <= uHandleTop + 0.002) {
+    if (vPullPart < 0.5) {
       // Dark bronze/espresso cone handle
       diffuseColor.rgb = vec3(0.032, 0.022, 0.019);
-    } else {
+    } else if (vPullPart < 1.5) {
       // Twisted dark-red and warm-cream cord strands
       float ang = atan(wAt.z, wAt.x);
       float spiral = smoothstep(-0.25, 0.25, sin(ang * 2.0 + wAt.y * 240.0));
       vec3 darkRed = vec3(0.13, 0.022, 0.020);
       vec3 cream = vec3(0.54, 0.46, 0.30);
       diffuseColor.rgb = mix(darkRed, cream, spiral);
+    } else {
+      // Tan cone ferrule at the dome's inside wall (V1)
+      diffuseColor.rgb = vec3(0.46, 0.36, 0.22);
     }
   }
 #include <roughnessmap_fragment>`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.pull.cord";
+  material.customProgramCacheKey = () => "world.room.pull.cord.v2";
   return material;
 };
 

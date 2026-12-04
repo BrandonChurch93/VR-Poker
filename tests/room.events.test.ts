@@ -232,20 +232,22 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       expect(world.room.lamp.pulls).toBe(1);
       expect(world.room.lamp.chainPull).toBeCloseTo(T.maxPullM, 9);
 
-      // Tick 3: lift above rearmM -> rearms chain
+      // Tick 3: lift above rearmM -> rearms chain (advance past lamp.chain cooldown so second pull toggles)
       world.hands.right.wrist.p = [restHandle[0], restHandle[1] - T.rearmM * 0.5, restHandle[2]];
-      stepRoom(world, makeInputs([], tick), tick, ctx, "all");
-      tick += 1;
+      for (let w = 0; w < 10; w++) {
+        stepRoom(world, makeInputs([], tick), tick, ctx, "all");
+        tick += 1;
+      }
       expect(world.room.lamp.chainArmed).toBe(true);
 
-      // Tick 4: pull down again -> toggles lamp back on
+      // Pull down again -> toggles lamp back on with its lamp.chain click
       world.hands.right.wrist.p = [restHandle[0], restHandle[1] - T.pullM - 0.01, restHandle[2]];
       stepRoom(world, makeInputs([], tick), tick, ctx, "all");
       tick += 1;
       expect(world.room.lamp.on).toBe(true);
       expect(world.room.lamp.pulls).toBe(2);
 
-      // Tick 5: release pinch -> lets go, resets chain state, kicks swing, emits lamp.swing
+      // Release pinch -> lets go, resets chain state, kicks swing, emits lamp.swing
       world.sound.events = [];
       world.hands.right.pinch = T.pinchOff - 0.1;
       stepRoom(world, makeInputs([], tick), tick, ctx, "all");
@@ -256,9 +258,13 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       expect(world.room.lamp.swingSpeed).not.toBe(0);
       expect(world.sound.events.some((s) => s.id === SOUND.lampSwing)).toBe(true);
 
-      // 2. CHAIN_THING hold lifecycle via left hand
+      // 2. CHAIN_THING hold lifecycle via left hand (advance past lamp.chain cooldown)
       world.hands.right.tracked = false;
       world.hands.right.wrist.p = [0, 0, 0];
+      for (let w = 0; w < 10; w++) {
+        stepRoom(world, makeInputs([], tick), tick, ctx, "seen");
+        tick += 1;
+      }
       world.hands.left.tracked = true;
       world.hands.left.holds = CHAIN_THING;
       world.hands.left.pinch = 0;
@@ -278,8 +284,9 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       world.hands.left.tracked = false;
       world.hands.left.wrist.p = [0, 0, 0];
 
-      // 3. Rapid repeated PRESS.chain pulls (25 pulls -> ends with lamp ON, pulls += 25)
+      // 3. Rapid repeated PRESS.chain pulls: every pull that toggles lamp.on must also emit lamp.chain (M163 1d)
       const pullsBeforeRapid = world.room.lamp.pulls;
+      const chainSoundsBeforeRapid = world.sound.events.filter((e) => e.id === SOUND.lampChain).length;
       for (let i = 0; i < 25; i++) {
         stepRoom(world, makeInputs([PRESS.chain], tick), tick, ctx, "seen");
         tick += 1;
@@ -290,9 +297,16 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
         drawing.draw(world, makeFrame(tier, tick, 0.5));
         assertTransformsFinite(stage.root, `${tier}:rapid-pull:${i}`);
       }
-      expect(world.room.lamp.pulls).toBe(pullsBeforeRapid + 25);
+      const rapidPullDelta = world.room.lamp.pulls - pullsBeforeRapid;
+      const rapidClickDelta = world.sound.events.filter((e) => e.id === SOUND.lampChain).length - chainSoundsBeforeRapid;
+      expect(rapidPullDelta).toBeGreaterThan(0);
+      expect(rapidPullDelta).toBe(rapidClickDelta);
 
       // 4. Lamp-out state propagation: ensure lamp is OFF and ramp all the way to 0
+      for (let w = 0; w < 10; w++) {
+        stepRoom(world, makeInputs([], tick), tick, ctx, "all");
+        tick += 1;
+      }
       if (world.room.lamp.on) {
         stepRoom(world, makeInputs([PRESS.chain], tick), tick, ctx, "all");
         tick += 1;
@@ -673,7 +687,7 @@ describe("room Pass 12: state machine, prop-event wiring & night-reset audit", (
       world.room.marks.push({ kind: "spill", at: [0.1, 0.75, 0.1], size: 0.08, tick: 12 });
       for (let t = 0; t < dirtyTicks; t++) {
         const presses: string[] = [];
-        if (t === 5 || t === 12 || t === 25) presses.push(PRESS.chain);
+        if (t === 5 || t === 15 || t === 25) presses.push(PRESS.chain);
         if (t === 10 || t === 20) presses.push(PRESS.knock);
         if (t === 15 || t === 30) presses.push(PRESS.beads);
         if (t === fanOffTick) world.room.fan.on = false;

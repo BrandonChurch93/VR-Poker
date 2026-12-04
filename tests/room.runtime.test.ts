@@ -508,7 +508,8 @@ describe("room runtime animation, lamp-dimming, determinism & cycle stress audit
         assertAllUniformsAndLightsFinite(stage, `${set}:rapid@${i}`);
       }
 
-      // Ensure lamp settles cleanly back to 1 after rapid toggles.
+      // Ensure lamp settles cleanly back to 1 after rapid toggles (advance past lamp.chain cooldown first).
+      for (let w = 0; w < 10; w++) stepRoom(world, makeInputs(), tick++, ctx, "all");
       if (!world.room.lamp.on) stepRoom(world, makeInputs([PRESS.chain]), tick++, ctx, "all");
       for (let i = 0; i < 300 && world.room.lamp.level < 1; i++) {
         stepRoom(world, makeInputs(), tick++, ctx, "all");
