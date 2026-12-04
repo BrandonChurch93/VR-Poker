@@ -23,10 +23,12 @@ import {
   buildFanTasselGeometry,
   buildPullCordGeometry,
   calendarMaterial,
+  cratesMaterial,
   doorFrameMaterial,
   fanRodMaterial,
   fanRotorMaterial,
   fanTasselMaterial,
+  floorMaterial,
   kegsMaterial,
   phoneMaterial,
   pullCordMaterial,
@@ -302,6 +304,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     }
     if (
       name === "room.walls" ||
+      name === "room.floor" ||
+      name === "room.crates" ||
       name === "room.door" ||
       name === "room.kegs" ||
       name === "room.phone" ||
@@ -315,19 +319,23 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
         material =
           name === "room.walls"
             ? wallsMaterial(stage.tier, bakedUniforms)
-            : name === "room.door"
-              ? doorFrameMaterial(stage.tier, bakedUniforms)
-              : name === "room.kegs"
-                ? kegsMaterial(stage.tier, bakedUniforms)
-                : name === "room.phone"
-                  ? phoneMaterial(stage.tier, bakedUniforms)
-                  : name === "room.fan"
-                    ? fanRodMaterial(stage.tier, bakedUniforms)
-                    : name === "room.shelf"
-                      ? shelfMaterial(stage.tier, bakedUniforms)
-                      : name === "room.calendar"
-                        ? calendarMaterial(stage.tier, bakedUniforms)
-                        : radioMaterial(stage.tier, bakedUniforms);
+            : name === "room.floor"
+              ? floorMaterial(stage.tier, bakedUniforms)
+              : name === "room.crates"
+                ? cratesMaterial(stage.tier, bakedUniforms)
+                : name === "room.door"
+                  ? doorFrameMaterial(stage.tier, bakedUniforms)
+                  : name === "room.kegs"
+                    ? kegsMaterial(stage.tier, bakedUniforms)
+                    : name === "room.phone"
+                      ? phoneMaterial(stage.tier, bakedUniforms)
+                      : name === "room.fan"
+                        ? fanRodMaterial(stage.tier, bakedUniforms)
+                        : name === "room.shelf"
+                          ? shelfMaterial(stage.tier, bakedUniforms)
+                          : name === "room.calendar"
+                            ? calendarMaterial(stage.tier, bakedUniforms)
+                            : radioMaterial(stage.tier, bakedUniforms);
         bakedOf.set(name, material);
       }
       return material;

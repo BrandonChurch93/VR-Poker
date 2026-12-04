@@ -10,6 +10,8 @@ import { door, fan, lamp, places, shelf, shell } from "./layout";
  * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
  * cool grey-olive lower dado band, and muted grey-stone peeled plaster patches without
  * peach bias or heavy brown blotches under Join 37's G3 working grade.
+ * Pass 4 adds subtle multi-scale plaster patina, vertical age streaks, lower-wall scuffing,
+ * and crisp light-rimmed peeled plaster edges at neutral mean luminance (zero room brightening).
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -28,6 +30,232 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   // Slightly gentler cavity darkening so peel edges read crisp rather than muddy brown.
   const detail = u.wDetail.value as THREE.Vector4;
   detail.z = 0.20;
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <roughnessmap_fragment>",
+      `  {
+    // Wall-plane coordinates for organic plaster trowel patina & subtle vertical aging
+    float wallU = abs(wNormal.x) > 0.5 ? wRoom.z : wRoom.x;
+    float wallV = wRoom.y;
+    // Zero-mean multi-scale plaster micro-mottling (keeps average room luminance unchanged)
+    float mottle1 = sin(wallU * 4.7 + sin(wallV * 3.1) * 1.4) * cos(wallV * 5.3 - wallU * 2.2);
+    float mottle2 = sin(wallU * 17.3 - wallV * 13.7) * cos(wallV * 19.1 + wallU * 11.3);
+    float patina = 1.0 + 0.036 * mottle1 + 0.020 * mottle2;
+    // Subtle vertical water/smoke patina streaks descending gently on upper/mid walls
+    float streakWave = sin(wallU * 9.5 + sin(wallU * 2.7) * 2.1);
+    float streakMask = smoothstep(0.55, 0.96, streakWave) * smoothstep(0.55, 2.15, wallV);
+    // Gentle lower-wall scuffing near dado/chair-rail & baseboard (y < 1.15 m)
+    float scuffNoise = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
+    float lowerScuff = (1.0 - smoothstep(0.15, 1.15, wallV)) * smoothstep(0.55, 0.92, scuffNoise);
+    // Crisp light-chipped paint/plaster rim around existing exposed under-plaster patches
+    float peelEdge = exp(-pow((wTone - 0.50) / 0.10, 2.0)) * (1.0 - smoothstep(0.6, 0.9, abs(wNormal.y)));
+    float peelShadow = exp(-pow((wTone - 0.62) / 0.09, 2.0)) * (1.0 - smoothstep(0.6, 0.9, abs(wNormal.y)));
+    diffuseColor.rgb *= patina * (1.0 - 0.045 * streakMask - 0.055 * lowerScuff - 0.08 * peelShadow);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14 + vec3(0.018, 0.016, 0.012), peelEdge * 0.42);
+  }
+#include <roughnessmap_fragment>`,
+    );
+  };
+  material.customProgramCacheKey = () => "world.room.walls.baked.v2";
+  return material;
+};
+
+/**
+ * Wooden floorboard planks running along z beside the left wall (V3/V2):
+ * warm worn dark-oak varnish, uneven plank widths with dark recessed longitudinal grooves,
+ * staggered cross-board end-joints, per-plank tonal variation, lengthwise wood grain,
+ * and subtle worn-varnish sheen strictly scaled by lampLevel (zero at ?lamp=0).
+ */
+export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("floor", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  // Deepen overly-pale default floor to match V3 ref's warm worn dark floorboards without brightening the room.
+  material.color.set("#846246");
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  (u.wColourB.value as THREE.Color).set("#583e2a");
+  (u.wRough.value as THREE.Vector2).set(0.38, 0.64);
+  (u.wStain.value as THREE.Vector4).y = 0.10;
+  (u.wDetail.value as THREE.Vector4).z = 0.24;
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  float floorGrooveMask = 0.0;
+  float floorVarnishMask = 0.0;
+  {
+    // Planks run along z (parallel to left wall in V3), ~0.145 m nominal width with slight organic warp
+    float plankPitch = 0.145;
+    float warpedX = wRoom.x + 0.008 * sin(floor(wRoom.x / plankPitch) * 12.9898);
+    float plankIdx = floor(warpedX / plankPitch);
+    float plankU = fract(warpedX / plankPitch);
+    // Deterministic per-plank hashes
+    float h1 = fract(sin(plankIdx * 127.1 + 31.7) * 43758.5453);
+    float h2 = fract(sin(plankIdx * 269.5 + 183.3) * 43758.5453);
+    // Dark recessed longitudinal plank grooves along x edges
+    float edgeX = min(plankU, 1.0 - plankU);
+    float grooveX = 1.0 - smoothstep(0.014, 0.044, edgeX);
+    // Staggered cross-board end-joints along z (every ~1.35 m, offset per plank)
+    float jointPitch = 1.35;
+    float zShift = wRoom.z + h1 * jointPitch;
+    float boardSeg = floor(zShift / jointPitch);
+    float jointU = fract(zShift / jointPitch);
+    float edgeZ = min(jointU, 1.0 - jointU);
+    float grooveZ = 1.0 - smoothstep(0.003, 0.011, edgeZ);
+    floorGrooveMask = clamp(max(grooveX, grooveZ), 0.0, 1.0);
+    // Per-board warm/dark wood tone variation
+    float segHash = fract(sin((plankIdx * 19.3 + boardSeg * 73.1) * 12.9898) * 43758.5453);
+    float plankTone = mix(0.82, 1.12, segHash);
+    vec3 warmShift = mix(vec3(0.95, 0.90, 0.84), vec3(1.06, 0.98, 0.88), h2);
+    // Lengthwise oak/pine grain along z + subtle plank-edge bevel wear
+    float grainWave = sin((plankU * 26.0 + h1 * 11.0) + sin(wRoom.z * 3.4 + h2 * 6.28) * 1.6);
+    float fineGrain = sin(plankU * 92.0 + wRoom.z * 6.5 + h2 * 15.0);
+    float grain = 0.90 + 0.075 * grainWave + 0.035 * fineGrain;
+    float edgeWear = smoothstep(0.12, 0.035, edgeX) * (1.0 - grooveX);
+    // Worn varnish scuff variation (smoother where boots polish the center of boards)
+    float scuff = 0.5 + 0.5 * sin(wRoom.x * 5.2 + wRoom.z * 4.1) * cos(wRoom.z * 7.8 - wRoom.x * 3.3);
+    floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.35, 0.95, scuff);
+    vec3 woodCol = diffuseColor.rgb * plankTone * warmShift * grain;
+    woodCol = mix(woodCol, woodCol * 1.12 + vec3(0.014, 0.009, 0.004), edgeWear * 0.28);
+    // Deepen recessed plank seams
+    diffuseColor.rgb = mix(woodCol, woodCol * 0.24, floorGrooveMask * 0.88);
+  }
+#include <roughnessmap_fragment>
+  roughnessFactor = mix(clamp(roughnessFactor - 0.10 * floorVarnishMask, 0.30, 0.72), 0.92, floorGrooveMask);`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  // Subtle warm worn-varnish floor sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  if (flagged < 0.5 && lampLevel > 0.001 && floorVarnishMask > 0.05) {
+    vec3 nW = normalize(wNormal);
+    vec3 toCamW = normalize(cameraPosition - wRoom);
+    vec3 toLampW = normalize(uBulb - wRoom);
+    vec3 halfW = normalize(toLampW + toCamW);
+    float ndh = max(dot(nW, halfW), 0.0);
+    float ndv = max(dot(nW, toCamW), 0.0);
+    float varnishSpec = pow(ndh, 18.0) * 0.09 + pow(ndh, 5.0) * 0.035;
+    float fresnel = pow(1.0 - ndv, 3.0) * 0.03;
+    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.76, 0.54, 0.34) * floorVarnishMask * (varnishSpec + fresnel);
+  }`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.floor.baked.v1";
+  return material;
+};
+
+/**
+ * Rustic weathered wooden crates (back-left stack behind radio/kegs in V1/V3 and right-wall stacks in V2):
+ * dark aged timber with horizontal infill plank seams, vertical corner framing slats/battens,
+ * top/bottom frame rails, directional wood grain, weathered edge scuffs, and dark recessed gaps.
+ */
+export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("wood", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  // Rich weathered dark walnut/oak crate timber (matches V1/V3 crates without brightening the room).
+  material.color.set("#725036");
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  (u.wColourB.value as THREE.Color).set("#48301e");
+  (u.wRough.value as THREE.Vector2).set(0.58, 0.82);
+  (u.wStain.value as THREE.Vector4).y = 0.12;
+  (u.wDetail.value as THREE.Vector4).z = 0.26;
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  float crateSeamMask = 0.0;
+  {
+    bool isTopFace = abs(wNormal.y) > 0.55;
+    if (isTopFace) {
+      // Crate lid: parallel boards running along x with dark plank seams & wood grain
+      float lidPitch = 0.112;
+      float lidIdx = floor(wRoom.z / lidPitch);
+      float lidU = fract(wRoom.z / lidPitch);
+      float edge = min(lidU, 1.0 - lidU);
+      crateSeamMask = 1.0 - smoothstep(0.018, 0.055, edge);
+      float h = fract(sin(lidIdx * 91.7 + 17.3) * 43758.5453);
+      float grain = 0.88 + 0.12 * sin(lidU * 38.0 + sin(wRoom.x * 5.5 + h * 6.28) * 1.7);
+      float plankTone = mix(0.84, 1.10, h);
+      diffuseColor.rgb = mix(diffuseColor.rgb * plankTone * grain, diffuseColor.rgb * 0.22, crateSeamMask * 0.88);
+    } else {
+      // Side face of stacked crates: outer corner framing slats + horizontal infill planks
+      float along = abs(wNormal.x) > 0.5 ? wRoom.z : wRoom.x;
+      float crateW = 0.455;
+      // Front-left column crates are 0.37 m tall; rear/right columns are ~0.56 m tall
+      float crateH = (wRoom.x < -0.75 && wRoom.z > -1.35) ? 0.37 : 0.56;
+      float uCrate = fract((along + 2.0) / crateW);
+      float vCrate = fract(max(wRoom.y, 0.0) / crateH);
+      float cRow = floor(max(wRoom.y, 0.0) / crateH);
+      float cCol = floor((along + 2.0) / crateW);
+
+      // Vertical corner framing battens & top/bottom horizontal rails (0.11 of crate width/height)
+      float edgeU = min(uCrate, 1.0 - uCrate);
+      float edgeV = min(vCrate, 1.0 - vCrate);
+      bool isVertSlat = edgeU < 0.12;
+      bool isHorizRail = !isVertSlat && edgeV < 0.12;
+      // Dark shadow groove where the recessed infill planks meet the outer framing battens
+      float innerFrameGroove =
+        (exp(-pow((edgeU - 0.12) / 0.016, 2.0)) * step(0.11, edgeV)) +
+        (exp(-pow((edgeV - 0.12) / 0.016, 2.0)) * step(0.11, edgeU));
+      // Dark seam between stacked crates
+      float stackSeam = 1.0 - smoothstep(0.008, 0.026, edgeV);
+
+      if (isVertSlat) {
+        // Vertical corner batten with lengthwise vertical wood grain & worn outer edge
+        float h = fract(sin((cCol * 37.1 + cRow * 11.7) * 12.9898) * 43758.5453);
+        float vGrain = 0.88 + 0.12 * sin(uCrate * 165.0 + sin(wRoom.y * 6.0 + h * 6.28) * 1.4);
+        float outerWear = smoothstep(0.045, 0.006, edgeU);
+        // Subtle nail heads near top & bottom of corner slat
+        float nailDist = min(
+          length(vec2(edgeU - 0.06, vCrate - 0.06)),
+          length(vec2(edgeU - 0.06, (1.0 - vCrate) - 0.06))
+        );
+        float nail = 1.0 - smoothstep(0.012, 0.022, nailDist);
+        vec3 slatCol = diffuseColor.rgb * mix(0.92, 1.08, h) * vGrain;
+        slatCol = mix(slatCol, slatCol * 1.18 + vec3(0.016, 0.010, 0.005), outerWear * 0.35);
+        slatCol = mix(slatCol, vec3(0.06, 0.05, 0.045), nail * 0.72);
+        diffuseColor.rgb = mix(slatCol, slatCol * 0.24, stackSeam * 0.85);
+        crateSeamMask = stackSeam;
+      } else if (isHorizRail) {
+        // Horizontal top/bottom crate frame rail
+        float h = fract(sin((cCol * 53.3 + cRow * 29.1) * 12.9898) * 43758.5453);
+        float hGrain = 0.88 + 0.12 * sin(vCrate * 165.0 + sin(along * 6.5 + h * 6.28) * 1.5);
+        vec3 railCol = diffuseColor.rgb * mix(0.90, 1.08, h) * hGrain;
+        diffuseColor.rgb = mix(railCol, railCol * 0.22, stackSeam * 0.88);
+        crateSeamMask = stackSeam;
+      } else {
+        // Recessed horizontal infill planks (3 planks inside the frame)
+        float innerV = (vCrate - 0.12) / 0.76;
+        float plankF = innerV * 3.0;
+        float pIdx = floor(plankF);
+        float pU = fract(plankF);
+        float pEdge = min(pU, 1.0 - pU);
+        float plankSeam = 1.0 - smoothstep(0.022, 0.072, pEdge);
+        float h = fract(sin((pIdx * 41.7 + cRow * 17.3 + cCol * 67.9) * 12.9898) * 43758.5453);
+        float pTone = mix(0.76, 1.02, h);
+        float pGrain = 0.86 + 0.14 * sin(pU * 34.0 + sin(along * 7.2 + h * 6.28) * 1.8);
+        // Subtle bevel shading: top edge of each horizontal plank catches light, bottom edge shadows
+        float bevel = mix(0.90, 1.08, smoothstep(0.15, 0.85, pU));
+        vec3 plankCol = diffuseColor.rgb * 0.88 * pTone * pGrain * bevel;
+        crateSeamMask = clamp(max(plankSeam, innerFrameGroove), 0.0, 1.0);
+        diffuseColor.rgb = mix(plankCol, plankCol * 0.20, crateSeamMask * 0.90);
+      }
+    }
+  }
+#include <roughnessmap_fragment>
+  roughnessFactor = mix(roughnessFactor, 0.95, crateSeamMask);`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.crates.baked.v1";
   return material;
 };
 
@@ -798,6 +1026,8 @@ uniform float uShelfTopY;`,
       .replace(
         "#include <roughnessmap_fragment>",
         `  float bottleGlassMask = 0.0;
+  float bottleLiquidMask = 0.0;
+  float bottleClearGlass = 0.0;
   vec3 bottleGlassTint = vec3(1.0);
   {
     if (wRoom.y < uShelfTopY) {
@@ -814,43 +1044,71 @@ uniform float uShelfTopY;`,
       float labelY0 = 0.12;
       float labelY1 = 0.44;
       float capY0 = 0.92;
-      vec3 glassCol = vec3(0.56, 0.52, 0.44);
-      vec3 liquidCol = vec3(0.44, 0.22, 0.04);
-      float liquidFill = 0.42;
+      // Clear glass upper body has translucent smoky-warm wall-tinted interior rather than opaque beige
+      vec3 glassCol = vec3(0.22, 0.20, 0.17);
+      vec3 liquidCol = vec3(0.54, 0.24, 0.032);
+      vec3 meniscusCol = vec3(0.76, 0.46, 0.16);
+      float liquidFill = 0.44;
+      float isClear = 1.0;
       vec3 capCol = vec3(0.32, 0.19, 0.09);
 
       if (z < -0.618) {
-        // Bottle 0: short clear bottle with amber whiskey base & brown cap
+        // Bottle 0: short clear glass bottle with warm amber whiskey fill (~38%) & brown cap
         bi = 0; midZ = -0.671; botH = 0.183; labelHalfW = 0.032; labelY0 = 0.10; labelY1 = 0.52; capY0 = 0.87;
-        glassCol = vec3(0.58, 0.54, 0.46); liquidCol = vec3(0.42, 0.19, 0.035); liquidFill = 0.34; capCol = vec3(0.16, 0.08, 0.045);
+        glassCol = vec3(0.23, 0.21, 0.18); liquidCol = vec3(0.52, 0.22, 0.028); meniscusCol = vec3(0.76, 0.44, 0.14);
+        liquidFill = 0.38; isClear = 1.0; capCol = vec3(0.16, 0.08, 0.045);
       } else if (z < -0.5305) {
-        // Bottle 1: tall clear bottle with dark cap
+        // Bottle 1: tall clear glass bottle with pale golden-amber liquid fill (~36%) & dark cap
         bi = 1; midZ = -0.567; botH = 0.236; labelHalfW = 0.030; labelY0 = 0.12; labelY1 = 0.48; capY0 = 0.89;
-        glassCol = vec3(0.62, 0.59, 0.52); liquidCol = vec3(0.46, 0.42, 0.35); liquidFill = 0.28; capCol = vec3(0.06, 0.055, 0.055);
+        glassCol = vec3(0.25, 0.23, 0.20); liquidCol = vec3(0.42, 0.28, 0.10); meniscusCol = vec3(0.68, 0.52, 0.26);
+        liquidFill = 0.36; isClear = 1.0; capCol = vec3(0.06, 0.055, 0.055);
       } else if (z < -0.428) {
-        // Bottle 2: round cobalt-blue glass flask with tan cork & circular rooster medallion
+        // Bottle 2: round cobalt-blue glass flask with tan cork, deeper liquid fill (~48%) & rooster medallion
         bi = 2; midZ = -0.482; botH = 0.191; labelHalfW = 0.034; labelY0 = 0.08; labelY1 = 0.48; capY0 = 0.90;
-        glassCol = vec3(0.06, 0.22, 0.58); liquidCol = vec3(0.05, 0.16, 0.44); liquidFill = 0.40; capCol = vec3(0.52, 0.37, 0.22);
+        glassCol = vec3(0.06, 0.21, 0.54); liquidCol = vec3(0.035, 0.12, 0.36); meniscusCol = vec3(0.24, 0.44, 0.78);
+        liquidFill = 0.48; isClear = 0.0; capCol = vec3(0.52, 0.37, 0.22);
       } else if (z < -0.338) {
-        // Bottle 3: square emerald-green bottle with cork & star label
+        // Bottle 3: square emerald-green bottle with cork, deep green liquid fill (~62%) & star label
         bi = 3; midZ = -0.385; botH = 0.211; labelHalfW = 0.036; labelY0 = 0.11; labelY1 = 0.54; capY0 = 0.90;
-        glassCol = vec3(0.06, 0.34, 0.08); liquidCol = vec3(0.04, 0.24, 0.05); liquidFill = 0.50; capCol = vec3(0.52, 0.37, 0.22);
+        glassCol = vec3(0.05, 0.30, 0.065); liquidCol = vec3(0.025, 0.18, 0.032); meniscusCol = vec3(0.18, 0.50, 0.16);
+        liquidFill = 0.62; isClear = 0.0; capCol = vec3(0.52, 0.37, 0.22);
       } else if (z < -0.232) {
-        // Bottle 4: squat rich-amber whiskey bottle with black cap & boot label
+        // Bottle 4: squat rich-amber whiskey bottle with black cap, filled to shoulder (~74%) & boot label
         bi = 4; midZ = -0.288; botH = 0.194; labelHalfW = 0.034; labelY0 = 0.09; labelY1 = 0.50; capY0 = 0.85;
-        glassCol = vec3(0.52, 0.24, 0.038); liquidCol = vec3(0.38, 0.14, 0.02); liquidFill = 0.62; capCol = vec3(0.05, 0.048, 0.048);
+        glassCol = vec3(0.32, 0.16, 0.035); liquidCol = vec3(0.56, 0.22, 0.024); meniscusCol = vec3(0.82, 0.48, 0.12);
+        liquidFill = 0.74; isClear = 0.35; capCol = vec3(0.05, 0.048, 0.048);
       }
 
       float yRel = clamp((wRoom.y - 1.490) / botH, 0.0, 1.0);
       if (yRel >= capY0) {
         diffuseColor.rgb = capCol;
       } else {
-        // Glass body with subtle darker liquid level and thicker glass base rim
-        float liqMask = 1.0 - smoothstep(liquidFill - 0.03, liquidFill + 0.03, yRel);
-        float baseRim = smoothstep(0.07, 0.0, yRel);
-        vec3 col = mix(glassCol, liquidCol, liqMask * 0.72) * (1.0 - 0.22 * baseRim);
+        vec3 nW = normalize(wNormal);
+        vec3 toCamW = normalize(cameraPosition - wRoom);
+        float ndv = clamp(abs(dot(nW, toCamW)), 0.0, 1.0);
+        float glassEdge = pow(1.0 - ndv, 2.0);
+
+        // Liquid fill below liquidFill with crisp glowing-albedo meniscus rim & thick glass base punt
+        float liqMask = 1.0 - smoothstep(liquidFill - 0.020, liquidFill + 0.018, yRel);
+        float meniscus = exp(-pow((yRel - liquidFill) / 0.014, 2.0));
+        float basePunt = smoothstep(0.085, 0.025, yRel) * (1.0 - smoothstep(0.022, 0.0, yRel));
+        float baseShadow = smoothstep(0.032, 0.0, yRel);
+
+        // Translucent glass optical read: center lets background/liquid glow through, flanks catch brighter glass rim
+        vec3 emptyGlass = mix(glassCol * 0.78, glassCol * 1.55 + vec3(0.14, 0.13, 0.11) * isClear, glassEdge * 0.82);
+        // Filled liquor glows warmest in the center (transmitted light) and deepens to dark amber at curved edges
+        vec3 filledLiquid = liquidCol * mix(0.62, 1.24, ndv) * mix(0.82, 1.08, smoothstep(0.0, liquidFill, yRel));
+        vec3 col = mix(emptyGlass, filledLiquid, liqMask * 0.94);
+        // Crisp liquid surface meniscus line
+        col = mix(col, meniscusCol, meniscus * 0.65);
+        // Thick glass base refraction ring at foot of bottle
+        col = mix(col, mix(glassCol, meniscusCol, 0.45) * 1.25, basePunt * 0.42);
+        col *= (1.0 - 0.28 * baseShadow);
+
         bottleGlassMask = 1.0;
-        bottleGlassTint = mix(vec3(1.0), glassCol * 1.45 + vec3(0.18), 0.45);
+        bottleLiquidMask = liqMask;
+        bottleClearGlass = isClear;
+        bottleGlassTint = mix(vec3(1.0), mix(glassCol, liquidCol, liqMask) * 1.65 + vec3(0.22), 0.50);
 
         // Room-facing parchment label panel
         if (wNormal.x > 0.18 && yRel >= labelY0 && yRel <= labelY1) {
@@ -862,6 +1120,7 @@ uniform float uShelfTopY;`,
             if (lbl.a > 0.5) {
               col = lbl.rgb;
               bottleGlassMask = 0.0;
+              bottleLiquidMask = 0.0;
             }
           }
         }
@@ -871,21 +1130,21 @@ uniform float uShelfTopY;`,
   }
 #include <roughnessmap_fragment>
   if (wRoom.y >= uShelfTopY) {
-    roughnessFactor = mix(0.78, 0.11, bottleGlassMask);
+    roughnessFactor = mix(0.78, 0.09, bottleGlassMask);
   }`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
   if (wRoom.y >= uShelfTopY) {
-    metalnessFactor = mix(0.0, 0.08, bottleGlassMask);
+    metalnessFactor = mix(0.0, 0.10, bottleGlassMask);
   }`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Crisp glass bottle specular & Fresnel rim under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  // Crisp glass bottle specular & cylindrical Fresnel rim under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
   if (flagged < 0.5 && bottleGlassMask > 0.5 && lampLevel > 0.001) {
     vec3 nW = normalize(wNormal);
     vec3 toCamW = normalize(cameraPosition - wRoom);
@@ -893,14 +1152,15 @@ uniform float uShelfTopY;`,
     vec3 halfW = normalize(toLampW + toCamW);
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
-    float specTight = pow(ndh, 52.0);
-    float specBroad = pow(ndh, 12.0);
-    float fresnel = pow(1.0 - ndv, 3.2);
-    reflectedLight.directSpecular += lampLevel * uLampColour * bottleGlassTint * (0.42 * specTight + 0.09 * specBroad + 0.08 * fresnel);
+    float specTight = pow(ndh, 64.0);
+    float specBroad = pow(ndh, 14.0);
+    float fresnel = pow(1.0 - ndv, 2.6);
+    float clearBoost = mix(1.0, 1.38, bottleClearGlass);
+    reflectedLight.directSpecular += lampLevel * uLampColour * bottleGlassTint * clearBoost * (0.48 * specTight + 0.10 * specBroad + 0.13 * fresnel);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.shelf.bottles.v1";
+  material.customProgramCacheKey = () => "world.room.shelf.bottles.v2";
   return material;
 };
 
@@ -1049,6 +1309,44 @@ const calendarTexture = (tier: Tier): THREE.DataTexture => {
                 col = cIdx === 0 ? [inkRed[0], inkRed[1], inkRed[2]] : [inkDark[0], inkDark[1], inkDark[2]];
               }
             }
+          }
+        }
+
+        // Subtle multi-page stack edge along bottom and left borders (V1 ref)
+        if (u < 0.022) {
+          const stackLine = Math.sin(u * 420.0) > 0.2 ? 0.82 : 0.94;
+          col = [col[0] * stackLine, col[1] * stackLine, col[2] * stackLine];
+        }
+        if (v > 0.976) {
+          const stackLine = Math.sin(v * 520.0) > 0.2 ? 0.80 : 0.92;
+          col = [col[0] * stackLine, col[1] * stackLine, col[2] * stackLine];
+        }
+
+        // Subtle curled bottom-right page corner matching V1 ref (pure matte paper albedo, zero emissive)
+        if (u > 0.74 && v > 0.79) {
+          // Gently curved diagonal fold line across bottom-right corner
+          const foldLine = 1.725 - 0.035 * Math.pow((u - 0.88) / 0.14, 2);
+          const diag = u + v * 0.84;
+          // Lifted flap boundary curves slightly inward toward the corner tip
+          const flapEdge = 1.635 + 0.028 * Math.pow((u - 0.86) / 0.15, 2);
+          if (diag > foldLine) {
+            // Exposed shadowed underlying calendar page behind the lifted corner
+            const depth = clamp01((diag - foldLine) / 0.12);
+            const underShadow = mixRgb([122, 110, 94], [166, 152, 134], depth * 0.72);
+            col = underShadow;
+          } else if (diag > flapEdge) {
+            // Curled-back paper underside with rounded highlight ridge & soft shadow near inner edge
+            const t = clamp01((diag - flapEdge) / (foldLine - flapEdge)); // 0 at flap tip, 1 at fold crease
+            const ridge = Math.sin(t * Math.PI);
+            const flapBase: readonly [number, number, number] = [208, 196, 176];
+            const flapPeak: readonly [number, number, number] = [244, 236, 222];
+            col = mixRgb(flapBase, flapPeak, ridge * 0.85);
+            // Crisp hairline crease along the outer edge of the curled flap
+            if (t < 0.12) col = mixRgb(col, [118, 106, 92], (0.12 - t) / 0.12 * 0.65);
+          } else if (diag > flapEdge - 0.045) {
+            // Soft cast shadow on the flat page just above/left of the curled flap
+            const sh = clamp01(1 - (flapEdge - diag) / 0.045);
+            col = mixRgb(col, [126, 114, 98], sh * sh * 0.42);
           }
         }
       }
@@ -1200,70 +1498,82 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
       radioMetalMask = 0.12;
       radioRough = 0.52;
     } else if (isFront) {
-      // Subtle horizontal brushed silver-taupe front faceplate
-      float brush = 0.93 + 0.07 * sin(ly * 340.0 + lx * 24.0);
-      // Speaker grille region on left of front face
-      bool inGrilleBox = lx >= -0.122 && lx <= 0.018 && ly >= -0.044 && ly <= 0.052;
-      // Dark tuning dial band on upper-right of front face
-      bool inDialBox = lx >= 0.032 && lx <= 0.122 && ly >= 0.004 && ly <= 0.054;
-      // Two tuning knobs on lower-right of front face
-      float k1 = length(vec2(lx - 0.0572, ly + 0.0352));
-      float k2 = length(vec2(lx - 0.0988, ly + 0.0352));
-      float kMin = min(k1, k2);
+      // Subtle horizontal brushed silver-champagne front faceplate (V1 ref layout)
+      float brush = 0.93 + 0.07 * sin(ly * 360.0 + lx * 24.0);
+      // 1. Wide horizontal dark tuning dial band across the upper face
+      bool inDialBox = lx >= -0.114 && lx <= 0.114 && ly >= 0.022 && ly <= 0.064;
+      // 2. Horizontal brushed chrome grille slats on the lower-left
+      bool inGrilleBox = lx >= -0.114 && lx <= 0.018 && ly >= -0.062 && ly <= 0.008;
+      // 3. Prominent round speaker / tuning dial ring on the lower-right
+      vec2 ringOffset = vec2(lx - 0.072, ly + 0.027);
+      float ringR = length(ringOffset);
 
-      if (inGrilleBox) {
-        if (lz > hd + 0.0005) {
-          // Protruding horizontal brushed silver/chrome grille bars
-          diffuseColor.rgb = vec3(0.60, 0.58, 0.55) * brush;
-          radioMetalMask = 0.72;
-          radioRough = 0.26;
-        } else {
-          // Dark shadowed speaker cloth behind the grille slats
-          diffuseColor.rgb = vec3(0.052, 0.048, 0.045);
-          radioMetalMask = 0.04;
-          radioRough = 0.88;
-        }
-      } else if (inDialBox) {
-        float du = (lx - 0.032) / 0.090;
-        float dv = (ly - 0.004) / 0.050;
-        bool bezel = du < 0.06 || du > 0.94 || dv < 0.10 || dv > 0.90;
+      if (inDialBox) {
+        float du = (lx + 0.114) / 0.228;
+        float dv = (ly - 0.022) / 0.042;
+        bool bezel = du < 0.028 || du > 0.972 || dv < 0.11 || dv > 0.89;
         if (bezel) {
-          diffuseColor.rgb = vec3(0.62, 0.60, 0.56);
-          radioMetalMask = 0.75;
+          diffuseColor.rgb = vec3(0.60, 0.58, 0.54) * brush;
+          radioMetalMask = 0.76;
           radioRough = 0.24;
         } else {
-          // Deep charcoal dial glass with fine silver frequency ticks & warm red tuner pointer
-          vec3 dialCol = vec3(0.028, 0.027, 0.030);
-          float ticks = smoothstep(0.65, 0.92, sin(du * 75.0)) * smoothstep(0.32, 0.42, dv) * (1.0 - smoothstep(0.62, 0.72, dv));
-          dialCol = mix(dialCol, vec3(0.46, 0.42, 0.34), ticks * 0.75);
-          // Horizontal hairline band
+          // Deep charcoal dial glass with fine pale-silver frequency ticks & warm red tuner needle
+          vec3 dialCol = vec3(0.026, 0.025, 0.027);
+          float majorTicks = smoothstep(0.76, 0.95, sin(du * 85.0)) * smoothstep(0.24, 0.34, dv) * (1.0 - smoothstep(0.68, 0.78, dv));
+          float minorTicks = smoothstep(0.72, 0.92, sin(du * 170.0)) * smoothstep(0.36, 0.44, dv) * (1.0 - smoothstep(0.58, 0.66, dv));
+          dialCol = mix(dialCol, vec3(0.48, 0.44, 0.36), clamp(majorTicks * 0.78 + minorTicks * 0.42, 0.0, 1.0));
+          // Horizontal tuning hairline band
           float bandLine = exp(-pow((dv - 0.50) / 0.045, 2.0));
-          dialCol = mix(dialCol, vec3(0.36, 0.34, 0.30), bandLine * 0.45);
-          // Warm-red tuner indicator needle (pure albedo, no emissive glow)
-          float needle = exp(-pow((du - 0.58) / 0.022, 2.0));
-          dialCol = mix(dialCol, vec3(0.58, 0.14, 0.08), needle * 0.90);
+          dialCol = mix(dialCol, vec3(0.38, 0.35, 0.30), bandLine * 0.48);
+          // Warm-red vertical tuner indicator needle (pure albedo, zero emissive glow)
+          float needle = exp(-pow((du - 0.62) / 0.011, 2.0)) * smoothstep(0.14, 0.22, dv) * (1.0 - smoothstep(0.80, 0.88, dv));
+          dialCol = mix(dialCol, vec3(0.62, 0.14, 0.08), needle * 0.92);
           diffuseColor.rgb = dialCol;
           radioMetalMask = 0.08;
           radioRough = 0.18;
         }
-      } else if (kMin < 0.0135) {
-        // Dark charcoal tuning knob with brushed chrome outer rim
-        if (kMin > 0.0082) {
-          diffuseColor.rgb = vec3(0.62, 0.60, 0.56);
-          radioMetalMask = 0.76;
-          radioRough = 0.24;
+      } else if (inGrilleBox) {
+        // Horizontal brushed chrome grille slats (11 crisp horizontal bars over dark acoustic slots)
+        float gv = (ly + 0.062) / 0.070;
+        float slatPhase = fract(gv * 11.0);
+        float slatBar = smoothstep(0.18, 0.30, slatPhase) * (1.0 - smoothstep(0.74, 0.86, slatPhase));
+        // Subtle bevel shading across each chrome slat + shadowed left/right recessed margin
+        float gu = (lx + 0.114) / 0.132;
+        float marginShadow = smoothstep(0.0, 0.04, gu) * smoothstep(1.0, 0.96, gu);
+        vec3 slotCol = vec3(0.046, 0.042, 0.039);
+        vec3 chromeSlat = vec3(0.58, 0.55, 0.51) * brush * mix(0.84, 1.08, slatPhase);
+        diffuseColor.rgb = mix(slotCol, chromeSlat * mix(0.75, 1.0, marginShadow), slatBar);
+        radioMetalMask = mix(0.05, 0.74, slatBar);
+        radioRough = mix(0.88, 0.26, slatBar);
+      } else if (ringR < 0.0375) {
+        // Prominent lower-right round speaker / knob ring (brushed chrome bezel + deep dark concave center)
+        if (ringR > 0.0315) {
+          // Outer brushed metallic chrome ring with subtle top-lit bevel
+          float bevel = 0.86 + 0.18 * (ringOffset.y / (ringR + 1e-4));
+          diffuseColor.rgb = vec3(0.60, 0.58, 0.54) * bevel;
+          radioMetalMask = 0.78;
+          radioRough = 0.22;
+        } else if (ringR > 0.0260) {
+          // Dark recessed shadow groove inside the chrome bezel
+          diffuseColor.rgb = vec3(0.038, 0.035, 0.034);
+          radioMetalMask = 0.10;
+          radioRough = 0.78;
         } else {
-          diffuseColor.rgb = vec3(0.075, 0.070, 0.068);
-          radioMetalMask = 0.15;
-          radioRough = 0.40;
+          // Dark brushed gunmetal/bronze concave inner speaker/dial disc with subtle concentric rings
+          float radial = ringR / 0.0260;
+          float dish = 0.80 + 0.24 * (1.0 - radial) - 0.14 * (ringOffset.y / 0.0260);
+          float microRings = 0.94 + 0.06 * sin(radial * 42.0);
+          diffuseColor.rgb = vec3(0.14, 0.125, 0.115) * dish * microRings;
+          radioMetalMask = 0.42;
+          radioRough = 0.34;
         }
       } else {
-        // Warm brushed silver-taupe faceplate with subtle dark recessed perimeter trim
+        // Warm brushed silver-champagne faceplate with subtle dark recessed perimeter trim
         float edgeTrim = smoothstep(0.006, 0.0, min(hw - abs(lx), hh - abs(ly)));
-        vec3 faceCol = vec3(0.44, 0.41, 0.37) * brush;
+        vec3 faceCol = vec3(0.46, 0.42, 0.38) * brush;
         diffuseColor.rgb = mix(faceCol, vec3(0.18, 0.15, 0.13), edgeTrim * 0.65);
-        radioMetalMask = 0.34;
-        radioRough = 0.36;
+        radioMetalMask = 0.36;
+        radioRough = 0.35;
       }
     } else {
       // Warm wooden/grey vintage cabinet sides, top & back
@@ -1297,6 +1607,6 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.radio.baked.v1";
+  material.customProgramCacheKey = () => "world.room.radio.baked.v2";
   return material;
 };
