@@ -1,13 +1,13 @@
 {
   "siteDir": "/tmp/wt-site",
-  "siteCommit": "d469aba8a75b38364aad2df9efe94cfebb6d84d2",
+  "siteCommit": "dc2f8ccef535dfa4bc023b9c903d1df5219bd7fd",
   "headFile": {
     "path": "assets/men/sal-head.film.glb",
     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
   },
   "bodyFile": {
     "path": "assets/men/sal-body.film.glb",
-    "sha256": "5f0bb67e79c6fb48f8d687e36946bc8e64a8d2a6f852e5c7aa002009a78e4235"
+    "sha256": "92882ba8611cc7c4572a1ad2315734f998608c1682139c1a3458bdaa66bb0dde"
   },
   "table": {
     "layoutSource": "src/scenes/table/layout.ts",
@@ -28,7 +28,7 @@
       "draws": 243,
       "sceneInfo": {
         "headTris": 35568,
-        "bodyTris": 48014,
+        "bodyTris": 49038,
         "holdLWorld": [
           0.2739,
           0.8249,
@@ -63,18 +63,18 @@
       "clip": "sal.action.ask-for-cards.2",
       "action": "ask for cards",
       "variant": 1,
-      "step": 16,
-      "label": "sal.action.ask-for-cards.2 step 16 (upperSleeveDeepestStep)",
+      "step": 10,
+      "label": "sal.action.ask-for-cards.2 step 10 (upperSleeveDeepestStep)",
       "file": "ask2_worst.film.png"
     },
     "deal3_worst": {
       "clip": "sal.action.deal.3",
       "action": "deal",
       "variant": 2,
-      "step": 17,
-      "label": "sal.action.deal.3 step 17 (hand-in-hand worst step)",
+      "step": 19,
+      "label": "sal.action.deal.3 step 19 (hand-in-hand worst step)",
       "file": "deal3_worst.film.png"
     }
   },
-  "totalSeconds": 380.2
+  "totalSeconds": 385.2
 }
