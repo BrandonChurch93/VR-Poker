@@ -396,11 +396,14 @@ for kname, d in shapes.items():
     mv = np.where(np.linalg.norm(d, axis=1) > 0)[0]
     nd = np.zeros_like(d)
     if len(mv):
-        nd[mv] = warp(V[mv] + d[mv]) - W[mv]
+        # the warp's own slope at the rest place carries the move (a tenth of the move is warped, then scaled back):
+        # a whole move warped at once reads the field far from where it was fitted
+        nd[mv] = (warp(V[mv] + 0.1 * d[mv]) - W[mv]) * 10.0
     new_shapes[kname] = nd
 lap("shapes carried through the warp")
 np.savez_compressed(os.path.join(OUT, "warped.npz"), verts=W, template=V, part=part.astype(str), polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in polys]),
-                    P_t=P_t, S_xz=S_xz, on_skin=on_skin, **{"shape_" + k: v.astype(np.float32) for k, v in new_shapes.items()})
+                    P_t=P_t, S_xz=S_xz, on_skin=on_skin, **{"shape_" + k: v.astype(np.float32) for k, v in new_shapes.items()},
+                    **{"plain_" + k: v.astype(np.float32) for k, v in shapes.items()})
 json.dump(REC, open(os.path.join(OUT, "fit.json"), "w"), indent=1)
 
 if DEBUG:

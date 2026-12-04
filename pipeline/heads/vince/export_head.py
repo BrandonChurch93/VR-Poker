@@ -1,0 +1,401 @@
+"""Vince's head from numbers to files and pictures (Blender).
+
+  blender --background --factory-startup --python pipeline/heads/vince/export_head.py -- <work folder> export <film.glb> <rough.glb>
+  blender --background --factory-startup --python pipeline/heads/vince/export_head.py -- <work folder> render <out folder> <body.glb> [samples]
+
+export: reads <work>/head.npz and geometry.json (finish_head.py), writes both files and <work>/export.json
+        (points, sizes, shape names found, teeth and tongue through lip or cheek for every shape).
+render: Cycles stills of the film head on his body: one soft light, a plain mid-grey ground behind him.
+"""
+import json, math, os, sys, time
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+ARGS = sys.argv[sys.argv.index("--") + 1:]
+WORK, MODE = ARGS[0], ARGS[1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+LOOK = json.load(open(os.path.join(ROOT, "pipeline", "blender", "look", "look.json")))
+GEO = json.load(open(os.path.join(WORK, "geometry.json")))
+NAMES = GEO["names"]
+PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5, "hair": 6, "brow": 7}
+SOFT = ("skin", "mouth_interior")
+ROUGH = {"budget": 7000, "parts": {"hair": 1300, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 260, "tongue": 120, "mouth_interior": 260}}
+T0 = time.time()
+
+
+def lap(s):
+    print(f"[{time.time() - T0:6.1f}s] {s}", flush=True)
+
+
+def load():
+    D = np.load(os.path.join(WORK, "head.npz"))
+    return dict(verts=D["verts"].astype(float), part=D["part"].astype(object), colour=D["colour"].astype(float),
+                polys=[tuple(int(i) for i in p if i >= 0) for p in D["polys"]],
+                shapes={k[6:]: D[k].astype(float) for k in D.files if k.startswith("shape_")})
+
+
+def new_object(name, verts, polys, mats=None, mat_of_poly=None):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(float(x) for x in v) for v in verts], [], [tuple(p) for p in polys])
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(ob)
+    for m in mats or []:
+        me.materials.append(m)
+    if mat_of_poly is not None:
+        me.polygons.foreach_set("material_index", list(mat_of_poly))
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    return ob
+
+
+def clay(name, rgb, vertex_colour=False, rough=0.78):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*rgb, 1)
+    b.inputs["Roughness"].default_value = rough
+    if vertex_colour:
+        a = m.node_tree.nodes.new("ShaderNodeVertexColor")
+        a.layer_name = "Col"
+        m.node_tree.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def ball(r, rings, cols=24):
+    V, P, M = [], [], []
+    ia, pa = math.radians(GEO["eye"]["irisHalfAngleDeg"]), math.radians(GEO["eye"]["pupilHalfAngleDeg"])
+    th_all = [0.0, pa * 0.5, pa, pa + (ia - pa) * 0.5, ia] + [ia + (math.pi - ia) * (i + 1) / rings for i in range(rings)]
+    for th in th_all:                              # pole on -Y: the way he looks
+        for j in range(cols):
+            ph = 2 * math.pi * j / cols
+            V.append((r * math.sin(th) * math.cos(ph), -r * math.cos(th), r * math.sin(th) * math.sin(ph)))
+    for i in range(len(th_all) - 1):
+        for j in range(cols):
+            if i == 0:
+                P.append((j, cols + j, cols + (j + 1) % cols))
+            else:
+                P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
+            M.append(2 if th_all[i + 1] <= pa + 1e-9 else 1 if th_all[i + 1] <= ia + 1e-9 else 0)
+    return V, P, M
+
+
+def pick_mesh():
+    t = GEO["toothpick"]
+    ax = Vector(t["axis"])
+    side = ax.cross(Vector((0, 0, 1))).normalized(); up = side.cross(ax).normalized()
+    stations = [(-t["insideM"], 0.15), (-t["insideM"] + 0.006, 1.0), (t["lengthM"] - t["insideM"] - 0.012, 1.0), (t["lengthM"] - t["insideM"], 0.12)]
+    V, P = [], []
+    n = t["sides"]
+    for s, k in stations:
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            V.append(tuple(ax * s + (side * math.cos(a) + up * math.sin(a)) * t["radiusM"] * k))
+    for i in range(len(stations) - 1):
+        for j in range(n):
+            P.append((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))
+    P.append(tuple(range(n))[::-1]); P.append(tuple(range((len(stations) - 1) * n, len(stations) * n)))
+    return V, P
+
+
+def build_objects(H, names, ball_rings=10):
+    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True)])
+    head.data.name = "head"
+    col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
+    col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
+    head.shape_key_add(name="Basis", from_mix=False)
+    for k in names:
+        kb = head.shape_key_add(name=k, from_mix=False)
+        kb.data.foreach_set("co", (H["verts"] + H["shapes"][k]).ravel())
+    objs = {"head": head}
+    em = [clay("clay_eye", GEO["colours"]["eye"], rough=0.3), clay("clay_iris", GEO["colours"]["iris"], rough=0.3), clay("clay_pupil", GEO["colours"]["pupil"], rough=0.3)]
+    for side, e in GEO["eyes"].items():
+        V, P, M = ball(e["r"], ball_rings)
+        ob = new_object("eyeball_" + side, V, P, em, M)
+        ob.location = e["c"]; ob.parent = head
+        objs["eyeball_" + side] = ob
+    V, P = pick_mesh()
+    ob = new_object("toothpick", V, P, [clay("clay_toothpick", GEO["colours"]["toothpick"], rough=0.6)])
+    ob.location = GEO["toothpick"]["a0"]; ob.parent = head
+    objs["toothpick"] = ob
+    return objs
+
+
+def ride_of(H):
+    return H.get("ride") or GEO["toothpick"]["ride"]
+
+
+def pose(H, objs, weights):
+    head = objs["head"]
+    for kb in head.data.shape_keys.key_blocks[1:]:
+        kb.value = float(weights.get(kb.name, 0.0))
+    at = Vector(GEO["toothpick"]["a0"])
+    for k, w in weights.items():
+        if k in ride_of(H):
+            at += Vector(ride_of(H)[k]) * w
+    objs["toothpick"].location = at
+
+
+def yup(v):
+    return [round(float(v[0]), 6), round(float(v[2]), 6), round(float(-v[1]), 6)]
+
+
+def glb_points(path):
+    import struct
+    with open(path, "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        g = json.loads(f.read(n))
+    out = {}
+    for node in g["nodes"]:
+        if "mesh" in node:
+            out[node["name"]] = sum(g["accessors"][p["attributes"]["POSITION"]]["count"] for p in g["meshes"][node["mesh"]]["primitives"])
+    names = g["meshes"][[n for n in g["nodes"] if n.get("name") == "head"][0]["mesh"]].get("extras", {}).get("targetNames", [])
+    return out, names
+
+
+def export(H, names, path, ball_rings):
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    for m in list(bpy.data.meshes):
+        if m.users == 0:
+            bpy.data.meshes.remove(m)
+    for m in list(bpy.data.materials):
+        bpy.data.materials.remove(m)
+    objs = build_objects(H, names, ball_rings)
+    pose(H, objs, {})
+    head = objs["head"]
+    head["eyeTurnDegrees"] = {k: float(v) for k, v in LOOK["eyeTurnDegrees"].items()}
+    head["blinkShutAt"] = {("left" if s == "L" else "right"): (v["shut_at"] if v["shut_at"] is not None else -1.0) for s, v in GEO["lids"].items()}
+    head["partNumbers"] = dict(PART_NUMBER)
+    pa = head.data.attributes.new("_PART", "FLOAT", "POINT")
+    pa.data.foreach_set("value", np.array([PART_NUMBER.get(p, 0) for p in H["part"]], dtype=np.float32))
+    ride = ride_of(H)
+    objs["toothpick"]["rideM"] = {k: yup(v) for k, v in ride.items() if k in names}
+    objs["toothpick"]["ridesOn"] = "head"
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,
+                              export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
+                              export_morph=True, export_morph_normal=False, export_morph_tangent=False,
+                              export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
+                              export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
+    pts, found = glb_points(path)
+    return dict(file=os.path.basename(path), bytes=os.path.getsize(path), mb=round(os.path.getsize(path) / 1e6, 3), points=pts,
+                points_all=int(sum(pts.values())), shapes_in_file=len(found), shapes_wanted=len(names), missing=[n for n in names if n not in found])
+
+
+# ---------------------------------------------------------------- fewer points
+def reduce(H, keep_names):
+    part = H["part"]
+    counts = {p: int((part == p).sum()) for p in sorted(set(part))}
+    want = {p: min(counts[p], ROUGH["parts"].get(p, counts[p])) for p in counts if p != "skin"}
+    want["skin"] = ROUGH["budget"] - sum(want.values())
+    Vn, Pn, partn, coln = [], [], [], []
+    Sn = {k: [] for k in keep_names}
+    off = 0
+    groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
+             [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
+    for grp in groups:
+        p = "+".join(grp)
+        counts[p], want[p] = sum(counts[q] for q in grp), sum(want[q] for q in grp)
+        sel = np.where(np.isin(part, grp))[0]
+        remap = -np.ones(len(part), dtype=np.int64); remap[sel] = np.arange(len(sel))
+        pp = [tuple(int(remap[i]) for i in q) for q in H["polys"] if remap[q[0]] >= 0]
+        assert min(min(q) for q in pp) >= 0, p
+        ob = new_object("tmp", H["verts"][sel], pp)
+        md = ob.modifiers.new("d", "DECIMATE"); md.ratio = min(1.0, want[p] / counts[p])
+        dg = bpy.context.evaluated_depsgraph_get()
+        dg.update()
+        eo = ob.evaluated_get(dg)
+        me = eo.to_mesh()
+        V = np.array([v.co[:] for v in me.vertices]); polys = [tuple(int(i) for i in q.vertices) for q in me.polygons]
+        eo.to_mesh_clear()
+        bpy.data.objects.remove(ob)
+        lap(f"reduced {p}: {counts[p]} -> {len(V)}")
+        old = H["verts"][sel]
+        tris = np.array([(q[0], q[i], q[i + 1]) for q in pp for i in range(1, len(q) - 1)])
+        tree = BVHTree.FromPolygons([tuple(v) for v in old], [tuple(int(i) for i in t) for t in tris])
+        n_new = np.zeros_like(V)
+        for q in polys:
+            a = V[list(q)]
+            n = np.cross(a[1] - a[0], a[2] - a[0])
+            for i in q:
+                n_new[i] += n
+        n_new /= np.maximum(np.linalg.norm(n_new, axis=1), 1e-12)[:, None]
+        tn = np.cross(old[tris[:, 1]] - old[tris[:, 0]], old[tris[:, 2]] - old[tris[:, 0]])
+        tn /= np.maximum(np.linalg.norm(tn, axis=1), 1e-12)[:, None]
+        idx = np.zeros((len(V), 3), dtype=np.int64); wts = np.zeros((len(V), 3))
+        for i, v in enumerate(V):
+            hits = tree.find_nearest_range(Vector(v), 0.002) or [tree.find_nearest(Vector(v))]
+            dmin = min(h[3] for h in hits)
+            best = max((h for h in hits if h[3] <= dmin + 0.0004), key=lambda h: float(tn[h[2]] @ n_new[i]))
+            t = tris[best[2]]
+            a, b, c = old[t]
+            q = np.array(best[0])
+            v0, v1, v2 = b - a, c - a, q - a
+            d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+            den = d00 * d11 - d01 * d01 or 1e-20
+            w1 = (d11 * d20 - d01 * d21) / den
+            w2 = (d00 * d21 - d01 * d20) / den
+            idx[i] = t; wts[i] = (1 - w1 - w2, w1, w2)
+        for k in keep_names:
+            d = H["shapes"][k][sel]
+            dd = (d[idx] * wts[:, :, None]).sum(1)
+            dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
+            Sn[k].append(dd)
+        coln.append((H["colour"][sel][idx] * wts[:, :, None]).sum(1))
+        Vn.append(V)
+        Pn += [tuple(int(i) + off for i in q) for q in polys]
+        partn += list(part[sel][idx[np.arange(len(V)), wts.argmax(1)]])
+        off += len(V)
+    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln))
+
+
+# ---------------------------------------------------------------- teeth and tongue through the flesh
+def through_table(H, names):
+    """a point of the teeth or the tongue is THROUGH when a ray from it straight to the front crosses the soft surface
+    (skin and the inside of the mouth) an odd number of times. Points that count so at rest are taken off each shape's row."""
+    V, part = H["verts"], H["part"]
+    soft = np.isin(part, SOFT)
+    polys = [p for p in H["polys"] if soft[p[0]]]
+    hard = {n: np.where(part == n)[0] for n in ("teeth_upper", "teeth_lower", "tongue") if (part == n).any()}
+    front = Vector((0, -1, 0))
+
+    def odd(P):
+        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+        res = {}
+        for n, ii in hard.items():
+            flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
+            for a, i in enumerate(ii):
+                o, hits = Vector(tuple(float(x) for x in P[i])), 0
+                while hits < 12:
+                    hit = tree.ray_cast(o, front, 0.3)
+                    if hit[0] is None:
+                        break
+                    hits += 1
+                    o = hit[0] + front * 1e-5
+                if hits % 2:
+                    near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
+                    flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
+            res[n] = (flags, depth)
+        return res
+    rest = odd(V)
+    rows = [dict(shape="(rest)", **{n: dict(points=int(f.sum()), of=int(len(f)), deepest_mm=round(float(d.max()) * 1000, 2)) for n, (f, d) in rest.items()})]
+    for k in names:
+        d = H["shapes"][k]
+        if not np.abs(d).any():
+            continue
+        now = odd(V + d)
+        row = dict(shape=k, points=0, deepest_mm=0.0)
+        for n, (f, dep) in now.items():
+            new = f & ~rest[n][0]
+            row[n] = dict(points=int(new.sum()), deepest_mm=round(float(dep[new].max()) * 1000, 2) if new.any() else 0.0)
+            row["points"] += row[n]["points"]
+            row["deepest_mm"] = max(row["deepest_mm"], row[n]["deepest_mm"])
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------- pictures
+def studio(samples):
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = samples
+    sc.cycles.use_denoising = True
+    sc.render.threads_mode = "FIXED"; sc.render.threads = 2
+    sc.view_settings.view_transform = "Standard"
+    w = bpy.data.worlds.new("w")
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = nt.nodes["Background"]
+    bg.inputs[0].default_value = (0.8, 0.8, 0.8, 1); bg.inputs[1].default_value = 0.35
+    seen = nt.nodes.new("ShaderNodeBackground")
+    seen.inputs[0].default_value = (0.5, 0.5, 0.5, 1)
+    mix, lp = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeLightPath")
+    nt.links.new(lp.outputs["Is Camera Ray"], mix.inputs[0])
+    nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(seen.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], nt.nodes["World Output"].inputs["Surface"])
+    sc.world = w
+    L = bpy.data.lights.new("key", "AREA")
+    L.energy, L.size = 150, 2.2
+    lo = bpy.data.objects.new("key", L)
+    lo.location = (-0.8, -2.0, 1.0)
+    sc.collection.objects.link(lo)
+    lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
+    cam = bpy.data.cameras.new("cam")
+    cam.sensor_fit, cam.sensor_height, cam.lens = "VERTICAL", 24, 110
+    co = bpy.data.objects.new("cam", cam)
+    sc.collection.objects.link(co)
+    sc.camera = co
+    return co
+
+
+def shoot(cam, path, centre, height, size, direction):
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = size
+    sc.render.resolution_percentage = 100
+    d = Vector(direction).normalized()
+    cam.location = Vector(centre) + d * (height * cam.data.lens / cam.data.sensor_height)
+    cam.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    sc.render.filepath = path
+    sc.render.image_settings.file_format = "PNG"
+    bpy.ops.render.render(write_still=True)
+
+
+def main():
+    H = load()
+    if MODE == "export":
+        film, rough = ARGS[2], ARGS[3]
+        rec = {"film": export(H, NAMES, film, 10)}
+        lap("film written: " + json.dumps(rec["film"]))
+        rec["throughFilm"] = through_table(H, NAMES)
+        lap("through table")
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o)
+        R = reduce(H, NAMES)
+        # the toothpick rides the same lip place on the rough head
+        rec["rough"] = export(R, NAMES, rough, 5)
+        lap("rough written: " + json.dumps(rec["rough"]))
+        json.dump(rec, open(os.path.join(WORK, "export.json"), "w"), indent=1)
+        return
+    out, body = ARGS[2], ARGS[3]
+    samples = int(ARGS[4]) if len(ARGS) > 4 else 64
+    os.makedirs(out, exist_ok=True)
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    objs = build_objects(H, NAMES)
+    bpy.ops.import_scene.gltf(filepath=body)
+    mount = bpy.data.objects["vince_head_mount"]
+    arm = bpy.data.objects["Armature"]
+    bpy.context.view_layer.update()
+    # the body is brought to the head (the head stays level at the origin, so every view is the sheet's own)
+    neck = GEO["record"].get("neckMiddleM", [0, 0, 0])
+    off = Matrix.Translation((0.0, neck[1] - 0.010, 0.0))
+    mw = mount.matrix_world.copy()
+    rot = mw.to_quaternion().to_matrix().to_4x4(); loc = Matrix.Translation(mw.translation)
+    arm.matrix_world = off @ (loc @ rot).inverted() @ arm.matrix_world
+    for n in ("vince_standin_head",):
+        if n in bpy.data.objects:
+            bpy.data.objects[n].hide_render = True
+    cam = studio(samples)
+    S = (920, 920)
+    views = {"front": ((0, -0.045, -0.045), 0.56, (0, -1, 0)), "side": ((0, 0.06, -0.045), 0.56, (1, 0, 0)), "threequarter": ((0, 0.02, -0.045), 0.56, (0.62, -0.78, 0.06))}
+    shots = [("front", "front", {}), ("side", "side", {}), ("threequarter", "threequarter", {}), ("jawOpen", "front", {"jawOpen": 1.0}),
+             ("blink", "front", {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0}), ("jawOpen_tq", "threequarter", {"jawOpen": 1.0}), ("blink_side", "side", {"eyeBlinkLeft": 1.0, "eyeBlinkRight": 1.0})]
+    only = [a for a in ARGS[5:]]
+    rec = {"metresPerPixel": 0.56 / S[1], "eyeRow": {}, "views": {}}
+    for name, view, weights in shots:
+        if only and name not in only:
+            continue
+        pose(H, objs, weights)
+        c, h, d = views[view]
+        shoot(cam, os.path.join(out, name + ".png"), c, h, S, d)
+        rec["views"][name] = {"view": view, "centreM": list(c), "heightM": h, "direction": list(d), "weights": weights, "size": list(S),
+                              "eyeLineRow": S[1] / 2 + c[2] / (h / S[1]), "samples": samples}
+        lap("shot " + name)
+    json.dump(rec, open(os.path.join(out, "shots.json"), "w"), indent=1)
+
+
+main()

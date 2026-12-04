@@ -1,0 +1,543 @@
+"""Vince's head, second half: from the warped template (build_geometry.py) to the finished head as numbers.
+Hooded rest lids, eyeballs, the clay sculpt, tongue, brows, hair, toothpick, the missing shapes, colours, and the
+measurements (surface stretch per shape, eyeball through lid). System Python (numpy); no Blender, no sheet is read.
+
+  python3 pipeline/heads/vince/finish_head.py <folder with warped.npz>
+
+Writes <folder>/head.npz and <folder>/geometry.json.
+"""
+import json, math, os, sys, time
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+OUT = sys.argv[1]
+CFG = json.load(open(os.path.join(ROOT, "config", "showcase.json")))
+LOOK = json.load(open(os.path.join(ROOT, "pipeline", "blender", "look", "look.json")))
+SPEECH = json.load(open(os.path.join(ROOT, "pipeline", "blender", "look", "speech_from_units.json")))
+SC = json.load(open(os.path.join(HERE, "sculpt.json")))
+FIT = json.load(open(os.path.join(OUT, "fit.json")))
+_s = CFG["faces"]["shapes"]
+NAMES = list(_s["arkit"]) + list(_s["visemes"]) + list(_s["extras"]["Vince"])
+REC = {"notes": []}
+T0 = time.time()
+
+
+def lap(s):
+    print(f"[{time.time() - T0:6.1f}s] {s}", flush=True)
+
+
+def smooth(a, b, x):
+    t = np.clip((np.asarray(x, dtype=float) - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def tris_of(polys):
+    out = []
+    for p in polys:
+        for k in range(1, len(p) - 1):
+            out.append((p[0], p[k], p[k + 1]))
+    return np.array(out, dtype=np.int64)
+
+
+def first_hit_y(xz, V, tris):
+    """for each (x, z): the frontmost (least y) place where a line along y meets the triangles: y, triangle, weights."""
+    A, B, C = V[tris[:, 0]], V[tris[:, 1]], V[tris[:, 2]]
+    lo = np.minimum(np.minimum(A, B), C); hi = np.maximum(np.maximum(A, B), C)
+    Y = np.full(len(xz), np.nan); TI = -np.ones(len(xz), dtype=np.int64); BW = np.zeros((len(xz), 3))
+    for i, (x, z) in enumerate(xz):
+        m = np.where((lo[:, 0] <= x) & (hi[:, 0] >= x) & (lo[:, 2] <= z) & (hi[:, 2] >= z))[0]
+        if not len(m):
+            continue
+        a, b, c = A[m], B[m], C[m]
+        d = (b[:, 2] - c[:, 2]) * (a[:, 0] - c[:, 0]) + (c[:, 0] - b[:, 0]) * (a[:, 2] - c[:, 2])
+        ok = np.abs(d) > 1e-14
+        d = np.where(ok, d, 1)
+        w0 = ((b[:, 2] - c[:, 2]) * (x - c[:, 0]) + (c[:, 0] - b[:, 0]) * (z - c[:, 2])) / d
+        w1 = ((c[:, 2] - a[:, 2]) * (x - c[:, 0]) + (a[:, 0] - c[:, 0]) * (z - c[:, 2])) / d
+        w2 = 1 - w0 - w1
+        inside = ok & (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9)
+        if not inside.any():
+            continue
+        y = w0 * a[:, 1] + w1 * b[:, 1] + w2 * c[:, 1]
+        y[~inside] = np.inf
+        k = int(np.argmin(y))
+        Y[i], TI[i], BW[i] = y[k], m[k], (w0[k], w1[k], w2[k])
+    return Y, TI, BW
+
+
+def eye_showing(P, tris, e, n=41):
+    """the share of the eyeball's front (as seen from straight ahead, within 0.85 of its radius) that no skin covers, and the tallest open column."""
+    g = np.linspace(-0.85, 0.85, n) * e["r"]
+    gx, gz = np.meshgrid(g, g)
+    m = gx ** 2 + gz ** 2 < (0.85 * e["r"]) ** 2
+    pts = np.c_[e["c"][0] + gx[m], e["c"][2] + gz[m]]
+    yb = e["c"][1] - np.sqrt(e["r"] ** 2 - gx[m] ** 2 - gz[m] ** 2)
+    sel = (np.abs(P[tris][:, :, 0] - e["c"][0]).min(1) < e["r"]) & (np.abs(P[tris][:, :, 2] - e["c"][2]).min(1) < e["r"])
+    y, _, _ = first_hit_y(pts, P, tris[sel])
+    show = np.isnan(y) | (y > yb)
+    grid = np.zeros(m.shape, dtype=bool); grid[m] = show
+    return float(show.mean()), float(grid.sum(0).max() * (g[1] - g[0]))
+
+
+def vnormals(V, tris):
+    n = np.zeros_like(V)
+    fn = np.cross(V[tris[:, 1]] - V[tris[:, 0]], V[tris[:, 2]] - V[tris[:, 0]])
+    for k in range(3):
+        np.add.at(n, tris[:, k], fn)
+    return n / np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
+
+
+def lin(rgb):
+    c = np.array(rgb, dtype=float) / 255.0
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+COL = {k: lin(v) for k, v in SC["colours"].items() if k != "note"}
+
+# ------------------------------------------------------------------ the warped template
+D = np.load(os.path.join(OUT, "warped.npz"))
+V = D["verts"].copy(); part = D["part"].astype(object)
+polys = [tuple(int(i) for i in p if i >= 0) for p in D["polys"]]
+# how a shape is carried onto his head: 0 = the template's own move at his size, 1 = the move pushed through the warp's slope
+CARRY = SC["carryThroughWarp"]["share"]
+shapes = {k[6:]: CARRY * D[k].astype(float) + (1 - CARRY) * D["plain_" + k[6:]].astype(float) for k in D.files if k.startswith("shape_")}
+S_xz = D["S_xz"]
+s0, ez = FIT["prescale"]["scale"], FIT["prescale"]["templateEyeLineZ"]
+common = D["template"] / s0; common[:, 2] += ez           # the template's own frame, for boxes stated in it
+lap(f"read {len(V)} points, {len(shapes)} shapes")
+
+# ------------------------------------------------------------------ eyeballs: the template's balls are dropped, his own are spheres
+E = SC["eyes"]
+eyes = {}
+for side, name in (("L", "eye_L"), ("R", "eye_R")):
+    P = V[part == name]
+    cx = float((P[:, 0].min() + P[:, 0].max()) / 2)
+    front = float(P[:, 1].min())
+    # the ball is set so that the lids lie on it: for the skin in front of the eye, the depth at which a ball of this
+    # radius would just touch each point; the ball takes the depth that E["lidShare"] of them are inside of
+    S = V[part == "skin"]
+    rho2 = (S[:, 0] - cx) ** 2 + (S[:, 2] - E["centreZM"]) ** 2
+    lid = (rho2 < (0.62 * E["radiusM"]) ** 2) & (S[:, 1] < front + 0.02)
+    touch = S[lid, 1] + np.sqrt(E["radiusM"] ** 2 - rho2[lid])
+    cy = float(np.quantile(touch, 1.0 - E["lidShare"]))
+    eyes[side] = {"c": np.array([cx, cy, E["centreZM"]]), "r": E["radiusM"], "lidPoints": int(lid.sum()), "templateFrontM": front}
+half = (abs(eyes["L"]["c"][0]) + abs(eyes["R"]["c"][0])) / 2
+eyes["L"]["c"][0], eyes["R"]["c"][0] = half, -half
+gone = np.isin(part, ("eye_L", "eye_R"))
+keep = np.where(~gone)[0]
+keep_first = keep
+remap = -np.ones(len(V), dtype=np.int64); remap[keep] = np.arange(len(keep))
+polys = [tuple(int(remap[i]) for i in p) for p in polys if not gone[p[0]]]
+V, part, common = V[keep], part[keep], common[keep]
+shapes = {k: d[keep] for k, d in shapes.items()}
+skin = part == "skin"
+REC["eyes"] = {s: {"centreM": [round(float(x), 5) for x in e["c"]], "radiusM": e["r"], "lidPoints": e["lidPoints"], "templateFrontM": e["templateFrontM"]} for s, e in eyes.items()}
+
+# ------------------------------------------------------------------ the tongue: the template's lies inside its one-piece gums
+tb = SPEECH["tongue"]["box"]
+tng = (part == "gums") & (np.abs(common[:, 0]) < tb["xHalf"]) & (common[:, 1] > tb["yFront"]) & (common[:, 1] < tb["yBack"]) & \
+      (common[:, 2] > tb["zLow"]) & (common[:, 2] < tb["zTop"])
+part[tng] = "tongue"
+ty = common[tng, 1]
+fwd = 1.0 - smooth(tb["yFront"], tb["yFront"] + SC["tongue"]["outTaperM"], ty)          # 1 at the tip, 0 at the root
+back = smooth(tb["yFront"] + 0.012, tb["yBack"] - 0.01, ty) * (1.0 - smooth(tb["yBack"] - 0.008, tb["yBack"], ty))
+own = {}
+for nm, vec, w in (("tongueOut", SPEECH["tongue"]["outM"], 0.25 + 0.75 * fwd), ("tongueTip", SPEECH["tongue"]["tipLiftM"], fwd),
+                   ("tongueBack", SPEECH["tongue"]["backLiftM"], back)):
+    d = np.zeros_like(V)
+    d[tng] = np.array(vec)[None] * s0 * w[:, None]
+    own[nm] = d
+shapes["tongueOut"] = own["tongueOut"]
+REC["tongue"] = {"points": int(tng.sum()), "note": "the template's tongue, taken out of its one-piece gums by the box of speech_from_units.json"}
+
+# ------------------------------------------------------------------ hooded rest: part of the blink is the rest
+sk_i = np.where(skin)[0]
+stris = tris_of([p for p in polys if skin[p[0]]])
+
+
+def clear_balls(P):
+    P = P.copy()
+    n = 0
+    for e in eyes.values():
+        d = P[sk_i] - e["c"]
+        r = np.linalg.norm(d, axis=1)
+        inside = r < e["r"] + E["lidGapM"]
+        P[sk_i[inside]] = e["c"] + d[inside] / np.maximum(r[inside], 1e-9)[:, None] * (e["r"] + E["lidGapM"])
+        n += int(inside.sum())
+    return P, n
+
+
+blink0 = {k: shapes[k].copy() for k in ("eyeBlinkLeft", "eyeBlinkRight")}
+aim_h = FIT["front"]["eyeOpeningHighM"] * SC["restMix"]["openShareOfSheet"]
+tried = []
+for w in np.arange(0.0, 0.62, 0.03):
+    P, _ = clear_balls(V + w * (shapes["eyeBlinkLeft"] + shapes["eyeBlinkRight"]))
+    tried.append((float(w), eye_showing(P, stris, eyes["L"], 61)[1]))
+w_rest = min(tried, key=lambda t: abs(t[1] - aim_h))[0]
+REC["restMix"] = {"aimOpenHeightM": aim_h, "sheetOpenHeightM": FIT["front"]["eyeOpeningHighM"], "blinkAtRest": w_rest, "tried": [[round(a, 2), round(b, 5)] for a, b in tried]}
+for k in ("eyeBlinkLeft", "eyeBlinkRight"):
+    V = V + w_rest * shapes[k]
+    shapes[k] = shapes[k] * (1.0 - w_rest)
+
+# ------------------------------------------------------------------ the clay sculpt, on the rest only (marks stay as the face moves)
+face = sk_i[V[sk_i, 1] < 0.07]
+disp = np.zeros(len(V))
+
+
+def seg_dist(P2, pts):
+    best = np.full(len(P2), np.inf)
+    for a, b in zip(pts[:-1], pts[1:]):
+        ab = b - a
+        t = np.clip(((P2 - a) @ ab) / (ab @ ab), 0, 1)
+        best = np.minimum(best, np.linalg.norm(P2 - (a + t[:, None] * ab), axis=1))
+    return best
+
+
+xz = V[face][:, [0, 2]]
+for g in SC["grooves"]["lines"]:
+    for sgn in ((1, -1) if g["both"] else (1,)):
+        pts = np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])
+        d = seg_dist(xz, pts)
+        w = g["w"] * 1e-3
+        disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - 0.35 * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
+for sp in SC["swells"]["spots"]:
+    for sgn in (1, -1):
+        c = np.array(sp["c"]) * 1e-3 * np.array([sgn, 1])
+        disp[face] -= sp["h"] * 1e-3 * np.exp(-(np.linalg.norm(xz - c, axis=1) / (sp["r"] * 1e-3)) ** 2)
+# nothing is sculpted on the lid edges or the lips' meeting line (they must still shut)
+lip_z = float(S_xz[[13, 14], 1].mean())
+guard = np.ones(len(V))
+for s, e in eyes.items():
+    guard *= smooth(0.016, 0.026, np.linalg.norm(V[:, [0, 2]] - e["c"][[0, 2]], axis=1))
+guard *= np.maximum(smooth(0.003, 0.008, np.abs(V[:, 2] - lip_z)), smooth(0.046, 0.052, np.abs(V[:, 0])))
+V[:, 1] += disp * guard
+# thumb marks: shallow dents pressed along the surface's own direction
+stris = tris_of([p for p in polys if skin[p[0]]])
+N = vnormals(V, stris)
+rng = np.random.default_rng(SC["thumbMarks"]["seed"])
+tm = SC["thumbMarks"]
+cand = sk_i[(V[sk_i, 1] < 0.12)]
+for c in rng.choice(cand, tm["count"], replace=False):
+    r = rng.uniform(*tm["radiusM"]); dp = rng.uniform(*tm["depthM"])
+    d = np.linalg.norm(V[sk_i] - V[c], axis=1)
+    V[sk_i] -= N[sk_i] * (dp * np.exp(-(d / r) ** 2) * guard[sk_i])[:, None]
+lap("sculpt")
+
+# ------------------------------------------------------------------ lids clear of the eyeballs, at rest and in every shape
+V0 = V.copy()
+V, n_rest = clear_balls(V)
+moved_rest = np.linalg.norm(V - V0, axis=1)
+REC["eyes"]["lidPointsMovedOutAtRest"] = n_rest
+REC["eyes"]["farthestLidMoveAtRestM"] = float(moved_rest.max())
+for k in list(shapes):
+    d = shapes[k]
+    if not np.abs(d[sk_i]).any():
+        continue
+    P, n = clear_balls(V0 + d)
+    shapes[k] = P - V
+    shapes[k][np.linalg.norm(shapes[k], axis=1) < LOOK["deltaFloorM"]] = 0.0
+# the blink is lengthened until no eyeball shows at 1 (his lids hang over a larger ball than the template's)
+REC["blink"] = {}
+for side, k in (("L", "eyeBlinkLeft"), ("R", "eyeBlinkRight")):
+    d0 = blink0[k] * (1.0 - w_rest)
+    for f in np.arange(1.0, 1.61, 0.05):
+        P, _ = clear_balls(V0 + f * d0)
+        share, hgt = eye_showing(P, stris, eyes[side])
+        if share <= 0.0:
+            break
+    shapes[k] = P - V
+    shapes[k][np.linalg.norm(shapes[k], axis=1) < LOOK["deltaFloorM"]] = 0.0
+    REC["blink"][k] = {"lengthenedBy": round(float(f), 2), "showingAt1": share, "openHeightAt1M": hgt}
+lap("lids clear of the balls")
+
+# ------------------------------------------------------------------ the shapes the template lacks
+for nm, mix in SPEECH["mixes"].items():
+    d = np.zeros_like(V)
+    for k, w in mix.items():
+        d += w * (own[k] if k in own and k not in shapes else shapes[k])
+    shapes[nm] = d
+bite = np.zeros_like(V)
+for k, w in SC["toothpick"]["bite"].items():
+    bite += w * shapes[k]
+shapes["vince_toothpickBite"] = bite
+missing = [n for n in NAMES if n not in shapes]
+REC["shapes"] = {"wanted": len(NAMES), "found": len(NAMES) - len(missing), "missing": missing}
+shapes = {n: shapes[n] for n in NAMES if n in shapes}
+
+colour = np.zeros((len(V), 3))
+for p in set(part):
+    colour[part == p] = COL.get(p, COL.get("teeth" if str(p).startswith("teeth") else "skin"))
+
+# ------------------------------------------------------------------ helpers to add a part bound to the skin
+stris = tris_of([p for p in polys if skin[p[0]]])
+ADD_V, ADD_P, ADD_PART, ADD_COL, ADD_BIND = [], [], [], [], []       # bind: (triangle, weights) or None
+
+
+def add_part(Vn, Pn, name, rgb, bind=None):
+    off = len(V) + sum(len(a) for a in ADD_V)
+    ADD_V.append(np.asarray(Vn)); ADD_P.extend(tuple(int(i) + off for i in p) for p in Pn)
+    ADD_PART.extend([name] * len(Vn)); ADD_COL.append(np.repeat(np.asarray(rgb)[None], len(Vn), axis=0))
+    ADD_BIND.append(bind)
+
+
+# ------------------------------------------------------------------ brows: raised dark clay, bound to the skin under them
+B = SC["brows"]
+for side in ("left", "right"):
+    sp = np.array(B[side], dtype=float) * 1e-3
+    t = np.r_[0, np.cumsum(np.linalg.norm(np.diff(sp[:, :2], axis=0), axis=1))]; t /= t[-1]
+    u = np.linspace(0, 1, B["along"])
+    cx, cz, hw = (np.interp(u, t, sp[:, j]) for j in range(3))
+    # a smooth run through the stated points
+    for _ in range(3):
+        cx[1:-1] = (cx[:-2] + 2 * cx[1:-1] + cx[2:]) / 4; cz[1:-1] = (cz[:-2] + 2 * cz[1:-1] + cz[2:]) / 4; hw[1:-1] = (hw[:-2] + 2 * hw[1:-1] + hw[2:]) / 4
+    tx, tz = np.gradient(cx), np.gradient(cz)
+    ln = np.hypot(tx, tz); nx, nz = -tz / ln, tx / ln
+    if nz.mean() < 0:
+        nx, nz = -nx, -nz
+    na = B["across"]
+    grid, lift = [], []
+    for i in range(len(u)):
+        endf = min(1.0, math.sin(math.pi * min(u[i] * 6, 0.5)) , math.sin(math.pi * min((1 - u[i]) * 6, 0.5))) if 0 < i < len(u) - 1 else 0.0
+        for j in range(na):
+            v = -1 + 2 * j / (na - 1)
+            grid.append((cx[i] + nx[i] * hw[i] * v, cz[i] + nz[i] * hw[i] * v))
+            lift.append(endf * (1 - v ** 4) ** 0.6 * (1.0 + 0.10 * math.sin(j * 2.4 + i * 0.5)))
+    grid = np.array(grid); lift = np.array(lift)
+    y, ti, bw = first_hit_y(grid, V, stris)
+    ok = ~np.isnan(y)
+    if not ok.all():
+        REC["notes"].append(f"brow {side}: {int((~ok).sum())} points found no skin and sit on the nearest that did")
+        j_ok = np.where(ok)[0]
+        for i in np.where(~ok)[0]:
+            j = j_ok[np.argmin(np.linalg.norm(grid[j_ok] - grid[i], axis=1))]
+            y[i], ti[i], bw[i] = y[j], ti[j], bw[j]
+    base = (V[stris[ti]] * bw[:, :, None]).sum(1)
+    nrm = (N[stris[ti]] * bw[:, :, None]).sum(1); nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
+    Pb = base + nrm * (B["thickM"] * lift - 0.0006 * (lift <= 0))[:, None]
+    Pb[:, 0], Pb[:, 2] = np.where(lift > 0, grid[:, 0], Pb[:, 0]), np.where(lift > 0, grid[:, 1], Pb[:, 2])
+    fs = []
+    for i in range(len(u) - 1):
+        for j in range(na - 1):
+            a = i * na + j
+            q = (a, a + na, a + na + 1, a + 1)
+            fs.append(q)
+    # wound to face the front
+    q = fs[len(fs) // 2]
+    if np.cross(Pb[q[1]] - Pb[q[0]], Pb[q[2]] - Pb[q[0]])[1] > 0:
+        fs = [f[::-1] for f in fs]
+    add_part(Pb, fs, "brow", COL["brow"], (ti, bw))
+lap("brows")
+
+# ------------------------------------------------------------------ hair: a shell over the scalp
+Hh = SC["hair"]
+HL = np.array(Hh["hairline"], dtype=float) * 1e-3
+
+
+def signed_inside(P2, poly):
+    """distance to the polygon's edge, positive inside."""
+    x, y = P2[:, 0], P2[:, 1]
+    ins = np.zeros(len(P2), dtype=bool)
+    for a, b in zip(poly, np.roll(poly, -1, axis=0)):
+        cond = ((a[1] > y) != (b[1] > y))
+        xi = a[0] + (y - a[1]) * (b[0] - a[0]) / np.where(b[1] - a[1] == 0, 1e-12, b[1] - a[1])
+        ins ^= cond & (x < xi)
+    d = seg_dist(P2, np.vstack([poly, poly[:1]]))
+    return np.where(ins, d, -d)
+
+
+sd = np.full(len(V), -1.0)
+sd[sk_i] = signed_inside(V[sk_i][:, [1, 2]], HL)
+eb = Hh["earBox"]                                  # the ears carry no hair
+ear = (np.abs(V[:, 0]) > eb["xOver"]) & (V[:, 1] > eb["y"][0]) & (V[:, 1] < eb["y"][1]) & (V[:, 2] > eb["z"][0]) & (V[:, 2] < eb["z"][1])
+sd[ear] = -1.0
+hair_faces = [p for p in polys if skin[p[0]] and max(sd[i] for i in p) > -0.004]
+used = sorted({i for p in hair_faces for i in p})
+hm = {i: k for k, i in enumerate(used)}
+HV = V[used].copy(); HF = [tuple(hm[i] for i in p) for p in hair_faces]
+for _ in range(Hh["levels"]):
+    edge, newV, newF = {}, [], []
+    nV = len(HV)
+
+    def mid(a, b):
+        key = (a, b) if a < b else (b, a)
+        if key not in edge:
+            edge[key] = nV + len(newV); newV.append((HV[a] + HV[b]) / 2)
+        return edge[key]
+    for f in HF:
+        m = [mid(f[i], f[(i + 1) % len(f)]) for i in range(len(f))]
+        if len(f) == 4:
+            c = nV + len(newV); newV.append(HV[list(f)].mean(0))
+            for i in range(4):
+                newF.append((f[i], m[i], c, m[i - 1]))
+        else:
+            newF += [(f[0], m[0], m[2]), (m[0], f[1], m[1]), (m[2], m[1], f[2]), (m[0], m[1], m[2])]
+    HV = np.vstack([HV, np.array(newV)]); HF = newF
+# a smoothing pass so the scalp's facets do not show through
+htris = tris_of(HF)
+C0 = np.array([0.0, 0.115, 0.03])
+dirn = HV - C0; dirn /= np.linalg.norm(dirn, axis=1)[:, None]
+hn = vnormals(HV, htris)
+dirn = dirn * 0.5 + hn * 0.5; dirn /= np.linalg.norm(dirn, axis=1)[:, None]
+hsd = signed_inside(HV[:, [1, 2]], HL)
+hear = (np.abs(HV[:, 0]) > eb["xOver"]) & (HV[:, 1] > eb["y"][0]) & (HV[:, 1] < eb["y"][1]) & (HV[:, 2] > eb["z"][0]) & (HV[:, 2] < eb["z"][1])
+hsd[hear] = -1.0
+ht = np.array(json.load(open(os.path.join(HERE, "vince.json")))["fit"]["hairThickM"]["byAngleDeg"])
+side_thick = json.load(open(os.path.join(HERE, "vince.json")))["fit"]["hairThickM"]["side"]
+ang = np.degrees(np.arctan2(HV[:, 2] - C0[2], -(HV[:, 1] - C0[1]))) % 360
+thick = np.interp(ang, ht[:, 0], ht[:, 1])
+sidew = smooth(0.055, 0.095, np.abs(HV[:, 0])) * smooth(60, 30, np.abs(ang - 90) - 30)
+lowside = smooth(0.06, 0.02, HV[:, 2])                      # at and under the eye line the hair is the thin side hair
+thick = thick * (1 - np.maximum(sidew, lowside * smooth(0.04, 0.08, np.abs(HV[:, 0])))) + side_thick * np.maximum(sidew, lowside * smooth(0.04, 0.08, np.abs(HV[:, 0])))
+rise = smooth(0.0, Hh["edgeM"], hsd)
+phi = np.arctan2(HV[:, 0], HV[:, 2] - C0[2] + 0.06)
+rad = np.hypot(HV[:, 0], HV[:, 2] - C0[2] + 0.06)
+groove = 0.5 - 0.5 * np.cos(phi * rad.mean() * 2 * math.pi / Hh["groovePitchM"])
+HP = HV + dirn * (rise * (thick - Hh["grooveDepthM"] * groove * smooth(0.002, 0.012, hsd)) - (1 - rise) * Hh["tuckM"])[:, None]
+# faces wholly outside the hairline are dropped
+keepf = [f for f in HF if max(hsd[i] for i in f) > -0.001]
+usedh = sorted({i for f in keepf for i in f}); hm2 = {i: k for k, i in enumerate(usedh)}
+add_part(HP[usedh], [tuple(hm2[i] for i in f) for f in keepf], "hair", COL["hair"], None)
+REC["hair"] = {"points": len(usedh), "faces": len(keepf)}
+# the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
+under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
+polys = [p for p in polys if not all(under[i] for i in p)]
+lap(f"hair {len(usedh)} points")
+
+# the neck ends inside the collar: the template's shoulders are cut away
+cut = SC["neckCutBelowEyeLineM"]
+polys = [p for p in polys if not (skin[p[0]] and min(V[i, 2] for i in p) < -cut)]
+# ------------------------------------------------------------------ all parts into one head
+nV0 = len(V)
+allV = np.vstack([V] + ADD_V)
+allpart = np.array(list(part) + ADD_PART, dtype=object)
+allcol = np.vstack([colour] + ADD_COL)
+allpolys = polys + ADD_P
+allshapes = {}
+for k, d in shapes.items():
+    blocks = [d]
+    for Vn, bind in zip(ADD_V, ADD_BIND):
+        if bind is None:
+            blocks.append(np.zeros_like(Vn))
+        else:
+            ti, bw = bind
+            dd = (d[stris[ti]] * bw[:, :, None]).sum(1)
+            dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
+            blocks.append(dd)
+    allshapes[k] = np.vstack(blocks)
+# points no face uses are dropped
+usedp = np.zeros(len(allV), dtype=bool)
+for p in allpolys:
+    usedp[list(p)] = True
+keep = np.where(usedp)[0]; remap = -np.ones(len(allV), dtype=np.int64); remap[keep] = np.arange(len(keep))
+allV, allpart, allcol = allV[keep], allpart[keep], allcol[keep]
+allpolys = [tuple(int(remap[i]) for i in p) for p in allpolys]
+allshapes = {k: d[keep] for k, d in allshapes.items()}
+
+# ------------------------------------------------------------------ the toothpick: its own node, riding the lower lip
+TP = SC["toothpick"]
+axis = np.array(TP["dir"], dtype=float); axis /= np.linalg.norm(axis)
+sk2 = np.where(allpart == "skin")[0]
+stris2 = tris_of([p for p in allpolys if allpart[p[0]] == "skin"])
+y, ti, bw = first_hit_y(np.array([[TP["atX"], lip_z]]), allV, stris2)
+a0 = np.array([TP["atX"], float(y[0]) + 0.0005, lip_z])
+near = sk2[(np.linalg.norm(allV[sk2] - a0, axis=1) < 0.012) & (allV[sk2, 2] < lip_z - 0.0005) & (allV[sk2, 1] < a0[1] + 0.006)]
+if len(near) < 4:
+    near = sk2[np.argsort(np.linalg.norm(allV[sk2] - (a0 + np.array([0, 0, -0.004])), axis=1))[:8]]
+ride = {k: allshapes[k][near].mean(0) for k in allshapes}
+REC["toothpick"] = {"heldAtM": [round(float(x), 5) for x in a0], "axis": [round(float(x), 4) for x in axis], "ridePoints": int(len(near)),
+                    "farthestRideM": {k: round(float(np.linalg.norm(v)), 5) for k, v in sorted(ride.items(), key=lambda kv: -np.linalg.norm(kv[1]))[:5]}}
+
+# ------------------------------------------------------------------ the origin goes to the middle of the eyeballs
+mid_eye = (eyes["L"]["c"] + eyes["R"]["c"]) / 2
+allV = allV - mid_eye
+for e in eyes.values():
+    e["c"] = e["c"] - mid_eye
+a0 = a0 - mid_eye
+REC["originShiftM"] = [round(float(x), 5) for x in mid_eye]
+
+# ------------------------------------------------------------------ measurements
+skin2 = allpart == "skin"
+tris = tris_of([p for p in allpolys if skin2[p[0]]])
+
+
+def stretch_table():
+    lim = LOOK["stretch"]
+
+    def metric(P):
+        a, b = P[tris[:, 1]] - P[tris[:, 0]], P[tris[:, 2]] - P[tris[:, 0]]
+        return (a * a).sum(1), (a * b).sum(1), (b * b).sum(1)
+    e0, f0, g0 = metric(allV)
+    area = 0.5 * np.sqrt(np.maximum(e0 * g0 - f0 * f0, 1e-30))
+    ok = area > 1e-12
+    rows = []
+    for k in NAMES:
+        d = allshapes[k]
+        mv = (d[tris] != 0).any(2).any(1) & ok
+        if not mv.any():
+            rows.append(dict(shape=k, triangles_moved=0)); continue
+        e1, f1, g1 = metric(allV + d)
+        A = e0 * g0 - f0 * f0
+        Bq = -(e0 * g1 + g0 * e1 - 2 * f0 * f1)
+        Cq = e1 * g1 - f1 * f1
+        disc = np.sqrt(np.maximum(Bq * Bq - 4 * A * Cq, 0))
+        smax = np.sqrt(np.maximum((-Bq + disc) / (2 * A), 0))[mv]
+        smin = np.sqrt(np.maximum((-Bq - disc) / (2 * A), 0))[mv]
+        ar = area[mv]
+        rows.append(dict(shape=k, farthest_mm=round(float(np.linalg.norm(d[skin2], axis=1).max()) * 1000, 1), triangles_moved=int(mv.sum()),
+                         stretch_max=round(float(smax.max()), 3), stretch_p99=round(float(np.percentile(smax, 99)), 3),
+                         squeeze_min=round(float(smin.min()), 3), squeeze_p01=round(float(np.percentile(smin, 1)), 3),
+                         area_stretched_cm2=round(float(ar[smax > lim["stretchedOver"]].sum()) * 1e4, 2),
+                         area_squeezed_cm2=round(float(ar[smin < lim["squeezedUnder"]].sum()) * 1e4, 2)))
+    return rows
+
+
+REC["stretch"] = stretch_table()
+
+
+def balls_through(P):
+    n, deep = 0, 0.0
+    for e in eyes.values():
+        r = np.linalg.norm(P[skin2] - e["c"], axis=1)
+        n += int((r < e["r"] - 1e-6).sum()); deep = max(deep, float((e["r"] - r).max()))
+    return n, max(deep, 0.0)
+
+
+lids = {}
+for side, e in eyes.items():
+    k = "eyeBlink" + ("Left" if side == "L" else "Right")
+    rest_share, rest_h = eye_showing(allV, tris, e)
+    shut_share, shut_h = eye_showing(allV + allshapes[k], tris, e)
+    lids[side] = {"shape": k, "showingAtRest": round(rest_share, 4), "openHeightAtRestM": round(rest_h, 5), "showingAtBlink1": round(shut_share, 4), "openHeightAtBlink1M": round(shut_h, 5)}
+    shut_at = None
+    for w in np.arange(0.5, 1.001, 0.05):
+        if eye_showing(allV + w * allshapes[k], tris, e)[0] <= 0.0:
+            shut_at = round(float(w), 2); break
+    lids[side]["shut_at"] = shut_at
+REC["lids"] = lids
+bt = [dict(shape="(rest)", points=balls_through(allV)[0], deepest_mm=round(balls_through(allV)[1] * 1000, 3))]
+for k in NAMES:
+    n, dp = balls_through(allV + allshapes[k])
+    if n:
+        bt.append(dict(shape=k, points=n, deepest_mm=round(dp * 1000, 3)))
+REC["eyeballThroughLid"] = bt
+low = allV[skin2][allV[skin2][:, 2] < allV[skin2][:, 2].min() + 0.02]
+REC["neckMiddleM"] = [round(float(x), 5) for x in (low.min(0) + low.max(0)) / 2]
+REC["neckNote"] = "the middle of the lowest 20 mm of the neck, from the point between the eyeballs"
+REC["points"] = {p: int((allpart == p).sum()) for p in sorted(set(allpart))}
+REC["points"]["all"] = int(len(allV))
+
+np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.astype(str), colour=allcol,
+                    polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
+                    **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
+GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
+       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg")},
+       "colours": {k: [float(x) for x in v] for k, v in COL.items()},
+       "toothpick": {"a0": [float(x) for x in a0], "axis": [float(x) for x in axis], "lengthM": TP["lengthM"], "insideM": TP["insideM"], "radiusM": TP["radiusM"], "sides": TP["sides"],
+                     "ride": {k: [float(x) for x in v] for k, v in ride.items() if np.linalg.norm(v) > 1e-5}},
+       "lids": lids, "record": REC}
+json.dump(GEO, open(os.path.join(OUT, "geometry.json"), "w"), indent=1)
+lap("written")
+worst = sorted([r for r in REC["stretch"] if r.get("triangles_moved")], key=lambda r: -r["stretch_p99"])[:5]
+print(json.dumps({k: REC[k] for k in ("eyes", "restMix", "blink", "shapes", "hair", "toothpick", "lids", "eyeballThroughLid", "points", "neckMiddleM", "notes")}, indent=1)[:5000])
+print("worst stretch:", json.dumps(worst)[:1500])
