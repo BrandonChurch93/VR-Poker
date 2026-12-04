@@ -134,7 +134,7 @@
       ],
       [
         1.12,
-        0.285,
+        0.294,
         0.142,
         0.18,
         -0.035,
@@ -142,23 +142,23 @@
       ],
       [
         1.17,
-        0.258,
-        0.134,
-        0.158,
+        0.283,
+        0.135,
+        0.16,
         -0.032,
         2.15
       ],
       [
         1.21,
-        0.205,
+        0.226,
         0.136,
-        0.146,
+        0.147,
         -0.022,
         2.1
       ],
       [
         1.242,
-        0.148,
+        0.152,
         0.139,
         0.136,
         -0.015,
@@ -211,14 +211,14 @@
     "lapel": {
       "breakZ": 0.86,
       "topZ": 1.214,
-      "widthM": 0.072,
+      "widthM": 0.105,
       "notchAt": [
-        0.68,
-        0.74
+        0.76,
+        0.85
       ],
-      "notchWidthM": 0.038,
-      "collarEndWidthM": 0.064,
-      "liftM": 0.0085
+      "notchWidthM": 0.058,
+      "collarEndWidthM": 0.074,
+      "liftM": 0.0012
     },
     "collar": {
       "fromZ": 1.212,
@@ -249,22 +249,22 @@
     },
     "chestPocket": {
       "x": [
-        0.155,
-        0.215
+        0.162,
+        0.228
       ],
       "z": [
-        1.028,
-        1.044
+        0.99,
+        1.012
       ]
     },
     "square": {
       "x": [
-        0.164,
-        0.21
+        0.168,
+        0.222
       ],
       "z": [
-        1.038,
-        1.052
+        1.0,
+        1.01
       ],
       "peakM": 0.048,
       "peaks": 1
@@ -285,16 +285,16 @@
     "pointM": 0.035,
     "pointAt": 0.12,
     "topZ": 1.162,
-    "vFromZ": 0.992,
-    "vHalfTopM": 0.125,
+    "vFromZ": 0.986,
+    "vHalfTopM": 0.126,
     "sideAngleDeg": 64,
     "buttonsZ": [
       0.7,
-      0.754,
-      0.808,
-      0.862,
-      0.915,
-      0.968
+      0.752,
+      0.804,
+      0.856,
+      0.908,
+      0.962
     ],
     "overlapM": 0.004
   },
@@ -313,38 +313,38 @@
       "leanBelowM": 0.002,
       "fromDeg": 25,
       "fullDeg": 45,
-      "overJacketM": 0.006,
-      "riseFromDeg": 35,
-      "riseFullDeg": 75,
-      "underSkinM": 0.004,
+      "overJacketM": -0.024,
+      "riseFromDeg": 84,
+      "riseFullDeg": 114,
+      "underSkinM": 0.014,
       "flareM": 0.012,
       "rimSmoothDeg": 7.5
     },
     "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
     "facing": {
-      "belowRimM": 0.004,
-      "jacketBelowRimM": 0.01,
+      "belowRimM": 0.02,
+      "jacketBelowRimM": 0.026,
       "underTheJacketM": 0.0005
     },
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "collarOpen": {
-      "halfDeg": 18,
+      "halfDeg": 20,
       "dipM": 0.006,
       "frontDipM": 0.024,
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.032,
-      "outerDeg": 62,
-      "closeFromDeg": 50,
-      "outerNote": "Call 239 (M147 pt 9a / M141 pt 11c): soft rolled collar leaves tucked neatly inside the broad jacket lapels with gently spreading points framing the large tie knot and neckband.",
-      "pointX": 0.082,
-      "pointZ": 1.072,
-      "innerX": 0.042,
-      "innerZ": 1.114,
+      "innerTopX": 0.036,
+      "outerDeg": 74,
+      "closeFromDeg": 58,
+      "outerNote": "Call 239 (M147 pt 9a) + Call 245 (M154 pt 4): soft rolled collar leaves with long rounded points lying cleanly over the upper lapels and no bare neck-band rim peeking under the chin sides.",
+      "pointX": 0.126,
+      "pointZ": 1.09,
+      "innerX": 0.066,
+      "innerZ": 1.126,
       "overLapelM": 0.002,
-      "rollM": 0.0145,
-      "thickM": 0.004,
+      "rollM": 0.022,
+      "thickM": 0.006,
       "outerTopX": 0.112
     },
     "cuffRadiusM": 0.049,
@@ -352,49 +352,49 @@
   },
   "tie": {
     "knotFromZ": 1.155,
-    "knotNote": "Call 239 (M147 pt 9a / M141 pt 11d): strictly descending stations with a large plump Windsor knot, sculpted central dimple pinch below the knot, and rich plum-burgundy silk shading with no white scratch.",
+    "knotNote": "Call 239 (M147 pt 9a / M141 pt 11d) + Call 243 (M152): lifted broad triangular Windsor knot with sculpted central dimple and visible neckband straps.",
     "knotSquareness": 2.3,
     "neckband": {
       "fromDeg": 14,
-      "toDeg": 42,
-      "heightM": 0.0105,
-      "thickM": 0.005
+      "toDeg": 52,
+      "heightM": 0.015,
+      "thickM": 0.006
     },
     "bodyColour": [
       0.32,
       0.11,
-      0.20
+      0.2
     ],
     "dimple": {
       "zMin": 1.025,
-      "zMax": 1.092,
-      "depthM": 0.010,
-      "halfWidthM": 0.010
+      "zMax": 1.104,
+      "depthM": 0.01,
+      "halfWidthM": 0.01
     },
     "stations": [
       [
-        1.224,
-        0.024,
-        0.009
-      ],
-      [
-        1.216,
-        0.036,
-        0.018
-      ],
-      [
-        1.202,
+        1.234,
         0.034,
+        0.011
+      ],
+      [
+        1.228,
+        0.042,
+        0.019
+      ],
+      [
+        1.214,
+        0.036,
         0.02
       ],
       [
-        1.186,
-        0.026,
+        1.198,
+        0.027,
         0.017
       ],
       [
-        1.174,
-        0.021,
+        1.184,
+        0.022,
         0.014
       ],
       [
@@ -404,23 +404,28 @@
       ],
       [
         1.062,
-        0.036,
-        0.0115
+        0.034,
+        0.01
       ],
       [
-        1.032,
-        0.043,
-        0.0105
+        1.028,
+        0.038,
+        0.009
       ],
       [
-        0.995,
-        0.044,
-        0.008
+        1.022,
+        0.045,
+        0.013
       ],
       [
-        0.962,
-        0.030,
-        0.003
+        0.992,
+        0.034,
+        0.005
+      ],
+      [
+        0.968,
+        0.014,
+        0.0025
       ]
     ]
   },
@@ -507,21 +512,42 @@
       -0.991
     ],
     "sleeveR": [
-      0.098,
       0.102,
+      0.096,
       0.06
     ],
     "sleeveCapPad": {
-      "note": "Call 239 (M147 pt 3): continuous downward shoulder slope from neck through deltoid with no level plateau or tight corner.",
-      "power": 1.8,
+      "note": "Call 239 (M147 pt 3) + Call 243 (M152): continuous downward shoulder slope from neck through deltoid with smooth sleeve-head blend and no step.",
+      "power": 1.45,
       "profile": [
-        [-0.052, 0.0],
-        [-0.025, 0.006],
-        [0.01, 0.016],
-        [0.045, 0.022],
-        [0.085, 0.019],
-        [0.125, 0.01],
-        [0.155, 0.0]
+        [
+          -0.045,
+          0.0
+        ],
+        [
+          -0.015,
+          0.01
+        ],
+        [
+          0.022,
+          0.024
+        ],
+        [
+          0.062,
+          0.029
+        ],
+        [
+          0.105,
+          0.023
+        ],
+        [
+          0.145,
+          0.012
+        ],
+        [
+          0.175,
+          0.0
+        ]
       ]
     },
     "sleeveEndsBeforeWristM": 0.021,
@@ -733,11 +759,11 @@
     ],
     "sal_pocket_square": [
       "sal_cloth_square",
-      "pale pink cotton pocket square",
+      "pink cotton pocket square",
       [
-        0.89,
-        0.72,
-        0.76
+        0.84,
+        0.56,
+        0.62
       ]
     ],
     "sal_shoes": [

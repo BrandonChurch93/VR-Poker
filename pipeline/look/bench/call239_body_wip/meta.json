@@ -1,0 +1,78 @@
+{
+  "siteDir": "/tmp/wt-site",
+  "siteCommit": "09cee5d8c7077d426278e325e7e2f5aa551d781c",
+  "headFile": {
+    "path": "assets/men/sal-head.film.glb",
+    "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
+  },
+  "bodyFile": {
+    "path": "assets/men/sal-body.film.glb",
+    "sha256": "cce9fde1b56c632e0f2a9afd2d7a78f155cccf04307faa47a3366544005e090e"
+  },
+  "table": {
+    "layoutSource": "src/scenes/table/layout.ts",
+    "tableDiameterM": 1.2,
+    "tableHeightM": 0.74,
+    "railTopZ": 0.752,
+    "feltRadiusM": 0.517
+  },
+  "lightConfig": {
+    "file": "config/look.json",
+    "note": "branch config/look.json with no light overrides"
+  },
+  "tiers": {
+    "film": {
+      "file": "v1_rest.film.png",
+      "draws": 246,
+      "sceneInfo": {
+        "headTris": 33780,
+        "bodyTris": 42108,
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "holdRWorld": [
+          -0.2172,
+          0.7867,
+          -0.4869
+        ]
+      },
+      "standinCards": {
+        "holdLWorld": [
+          0.2739,
+          0.8249,
+          -0.5196
+        ],
+        "cardsAdded": 3
+      }
+    }
+  },
+  "worstStills": {
+    "sip3_worst": {
+      "clip": "sal.action.sip.3",
+      "action": "sip",
+      "variant": 2,
+      "step": 9,
+      "label": "sal.action.sip.3 step 9 (glass_grab, upperSleeveDeepestStep)",
+      "file": "sip3_worst.film.png"
+    },
+    "ask2_worst": {
+      "clip": "sal.action.ask-for-cards.2",
+      "action": "ask for cards",
+      "variant": 1,
+      "step": 10,
+      "label": "sal.action.ask-for-cards.2 step 10 (upperSleeveDeepestStep)",
+      "file": "ask2_worst.film.png"
+    },
+    "deal3_worst": {
+      "clip": "sal.action.deal.3",
+      "action": "deal",
+      "variant": 2,
+      "step": 8,
+      "label": "sal.action.deal.3 step 8 (hand R in hand L worst step)",
+      "file": "deal3_worst.film.png"
+    }
+  },
+  "totalSeconds": 321.4
+}

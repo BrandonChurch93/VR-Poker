@@ -1,0 +1,994 @@
+{
+  "call": "Call 245 (M154) on top of 09cee5d8",
+  "widthGate": {
+    "rule": "pixel-edge rule on built seat frame against V1 true spans (M154 pt 2)",
+    "v1ReferenceFile": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
+    "v1NativeSize": [
+      2720,
+      1530
+    ],
+    "seatFrameSize": [
+      2720,
+      1530
+    ],
+    "v1SpansUsedForGate": {
+      "700": 510,
+      "760": 558,
+      "820": 632,
+      "840": 667
+    },
+    "rows": {
+      "700": {
+        "v1_span": 510,
+        "built_xL": 1107,
+        "built_xR": 1610,
+        "built_span": 504,
+        "pct_vs_v1": -1.18,
+        "within_5pct_v1": true
+      },
+      "760": {
+        "v1_span": 558,
+        "built_xL": 1083,
+        "built_xR": 1639,
+        "built_span": 557,
+        "pct_vs_v1": -0.18,
+        "within_5pct_v1": true
+      },
+      "820": {
+        "v1_span": 632,
+        "built_xL": 1048,
+        "built_xR": 1669,
+        "built_span": 622,
+        "pct_vs_v1": -1.58,
+        "within_5pct_v1": true
+      },
+      "840": {
+        "v1_span": 667,
+        "built_xL": 1040,
+        "built_xR": 1677,
+        "built_span": 638,
+        "pct_vs_v1": -4.35,
+        "within_5pct_v1": true
+      }
+    },
+    "allWithin5PctOfV1": true
+  },
+  "hashes": {
+    "filmGlbSha256": "cce9fde1b56c632e0f2a9afd2d7a78f155cccf04307faa47a3366544005e090e",
+    "roughGlbSha256": "ca9d2930a7d9efdb5422060b737b5f81982b04d04eddf4d645499085cdbf25de",
+    "recordFilmSha256": "351e6fc56a1e11dd952742995c0fcd68727dd679bf7598c518c156bfd53a0b9b"
+  },
+  "clearances": {
+    "film": {
+      "totals": {
+        "points": 20614,
+        "triangles": 40320,
+        "meshes": 10,
+        "materialSlots": 9
+      },
+      "laughBeat": {
+        "shoulderTurnDegAtBeat1": 9,
+        "shoulderRiseAtBeat1M": 0.0324,
+        "bones": {
+          "shoulder_L": 1.0,
+          "shoulder_R": 1.0
+        },
+        "turn": "each bone about its own X axis by shoulderTurnDegAtBeat1 x beat, on top of what the action holds (the same turn as the pose key `shrug` of actions.json)"
+      },
+      "collar": {
+        "topZ": 1.057110071416055,
+        "baseZ": 1.041,
+        "coversHeadCutByM": 0.024334180450439558
+      },
+      "performancesCount": 143,
+      "stepsSolved": 1145,
+      "layers": {
+        "sal_body under sal_shirt": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_body under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_shirt under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_shirt under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_waistcoat under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_tie under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "through": {
+        "sal_body under sal_shirt": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_body under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_shirt under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_shirt under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_waistcoat under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_tie under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_trousers under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_trousers under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ]
+      },
+      "table": {
+        "sal_body": [
+          0.0151,
+          23,
+          "sal.action.swap-cards.1"
+        ],
+        "sal_jacket": [
+          0.0036,
+          3,
+          "sal.action.raise.3"
+        ],
+        "sal_shirt": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_ring": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_buttons": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "armsInTrunk": {
+        "hand": {
+          "trunk": [
+            0.0,
+            0,
+            ""
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        },
+        "lowerSleeve": {
+          "trunk": [
+            0.0,
+            0,
+            ""
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        },
+        "upperSleeve": {
+          "trunk": [
+            0.1051,
+            145,
+            "sal.action.sip.3"
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        }
+      },
+      "armsInTrunkAtRest": {
+        "hand": 0.0,
+        "lowerSleeve": 0.0,
+        "upperSleeve": 0.0539
+      },
+      "maxHandInHead": {
+        "depthM": 0.0114,
+        "performance": "sal.action.look-at-his-cards.3"
+      },
+      "maxHandCoversFaceShare": {
+        "share": 0.262,
+        "performance": "sal.act.G5.04.1"
+      },
+      "maxHandOverMouthLineM": {
+        "depthM": 0.3133,
+        "performance": "sal.answer.use.clippers.newhair.sal.1"
+      },
+      "spotChecks": {
+        "sip.3": {
+          "name": "sal.action.sip.3",
+          "steps": 42,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0051,
+          "tablePointsIn": 6,
+          "tableWorstIn": "sal_body between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.1051
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 140
+          },
+          "upperSleeveDeepestStep": 24,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.197,
+            "R": 0.134
+          },
+          "handOverMouthLineM": {
+            "L": 0.0383,
+            "R": 0.0699
+          },
+          "touch": {
+            "jacket in head": [
+              0.0056,
+              12,
+              76,
+              41,
+              42,
+              0.0576
+            ],
+            "hand L in hand R": [
+              0.0031,
+              1,
+              27,
+              3,
+              2
+            ],
+            "hand R in hand L": [
+              0.0026,
+              1,
+              0,
+              3,
+              1
+            ]
+          }
+        },
+        "ask-for-cards.2": {
+          "name": "sal.action.ask-for-cards.2",
+          "steps": 40,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0027,
+          "tablePointsIn": 1,
+          "tableWorstIn": "sal_jacket between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0548
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 79
+          },
+          "upperSleeveDeepestStep": 10,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.0056,
+              12,
+              76,
+              39,
+              40,
+              0.0576
+            ]
+          }
+        },
+        "clippers.skin": {
+          "name": "sal.answer.use.clippers.skin.sal.1",
+          "steps": 28,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.004,
+          "tablePointsIn": 4,
+          "tableWorstIn": "sal_body between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0166
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 54
+          },
+          "upperSleeveDeepestStep": 3,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.0056,
+              12,
+              76,
+              27,
+              28,
+              0.0576
+            ]
+          }
+        },
+        "deal.3": {
+          "name": "sal.action.deal.3",
+          "steps": 57,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0009,
+          "tablePointsIn": 0,
+          "tableWorstIn": "sal_jacket between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0708
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 139
+          },
+          "upperSleeveDeepestStep": 35,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.014
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.0056,
+              12,
+              76,
+              56,
+              57,
+              0.0576
+            ],
+            "hand L in hand R": [
+              0.0254,
+              56,
+              421,
+              19,
+              29
+            ],
+            "hand R in hand L": [
+              0.0273,
+              108,
+              0,
+              8,
+              27
+            ]
+          }
+        }
+      }
+    },
+    "rough": {
+      "totals": {
+        "points": 8087,
+        "triangles": 15584,
+        "meshes": 10,
+        "materialSlots": 9
+      },
+      "laughBeat": {
+        "shoulderTurnDegAtBeat1": 9,
+        "shoulderRiseAtBeat1M": 0.0324,
+        "bones": {
+          "shoulder_L": 1.0,
+          "shoulder_R": 1.0
+        },
+        "turn": "each bone about its own X axis by shoulderTurnDegAtBeat1 x beat, on top of what the action holds (the same turn as the pose key `shrug` of actions.json)"
+      },
+      "collar": {
+        "topZ": 1.057110071416055,
+        "baseZ": 1.041,
+        "coversHeadCutByM": 0.024334180450439558
+      },
+      "performancesCount": 143,
+      "stepsSolved": 1145,
+      "layers": {
+        "sal_body under sal_shirt": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_body under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_shirt under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_shirt under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_waistcoat under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_tie under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers under sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers under sal_jacket": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "through": {
+        "sal_body under sal_shirt": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_body under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_shirt under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_shirt under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_waistcoat under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_tie under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_trousers under sal_waistcoat": [
+          0.0,
+          0,
+          "",
+          null
+        ],
+        "sal_trousers under sal_jacket": [
+          0.0,
+          0,
+          "",
+          null
+        ]
+      },
+      "table": {
+        "sal_body": [
+          0.0151,
+          6,
+          "sal.action.swap-cards.1"
+        ],
+        "sal_jacket": [
+          0.0046,
+          2,
+          "sal.action.raise.3"
+        ],
+        "sal_shirt": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_waistcoat": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_ring": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_buttons": [
+          0.0,
+          0,
+          ""
+        ],
+        "sal_trousers": [
+          0.0,
+          0,
+          ""
+        ]
+      },
+      "armsInTrunk": {
+        "hand": {
+          "trunk": [
+            0.0,
+            0,
+            ""
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        },
+        "lowerSleeve": {
+          "trunk": [
+            0.0,
+            0,
+            ""
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        },
+        "upperSleeve": {
+          "trunk": [
+            0.1003,
+            33,
+            "sal.action.sip.3"
+          ],
+          "thigh": [
+            0.0,
+            0,
+            ""
+          ]
+        }
+      },
+      "armsInTrunkAtRest": {
+        "hand": 0.0,
+        "lowerSleeve": 0.0,
+        "upperSleeve": 0.0442
+      },
+      "maxHandInHead": {
+        "depthM": 0.0112,
+        "performance": "sal.action.look-at-his-cards.3"
+      },
+      "maxHandCoversFaceShare": {
+        "share": 0.259,
+        "performance": "sal.act.G5.04.1"
+      },
+      "maxHandOverMouthLineM": {
+        "depthM": 0.3119,
+        "performance": "sal.answer.use.clippers.newhair.sal.1"
+      },
+      "spotChecks": {
+        "sip.3": {
+          "name": "sal.action.sip.3",
+          "steps": 42,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0024,
+          "tablePointsIn": 1,
+          "tableWorstIn": "sal_body between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.1003
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 33
+          },
+          "upperSleeveDeepestStep": 24,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.196,
+            "R": 0.132
+          },
+          "handOverMouthLineM": {
+            "L": 0.0383,
+            "R": 0.0688
+          },
+          "touch": {
+            "jacket in head": [
+              0.006,
+              12,
+              78,
+              0,
+              42,
+              0.0579
+            ],
+            "hand L in hand R": [
+              0.0019,
+              0,
+              19,
+              3,
+              1
+            ],
+            "hand R in hand L": [
+              0.0016,
+              0,
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        "ask-for-cards.2": {
+          "name": "sal.action.ask-for-cards.2",
+          "steps": 40,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0023,
+          "tablePointsIn": 1,
+          "tableWorstIn": "sal_jacket between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0494
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 19
+          },
+          "upperSleeveDeepestStep": 10,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.006,
+              12,
+              78,
+              0,
+              40,
+              0.0579
+            ]
+          }
+        },
+        "clippers.skin": {
+          "name": "sal.answer.use.clippers.skin.sal.1",
+          "steps": 28,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.004,
+          "tablePointsIn": 2,
+          "tableWorstIn": "sal_body between two poses",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0166
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 13
+          },
+          "upperSleeveDeepestStep": 3,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.006,
+              12,
+              78,
+              0,
+              28,
+              0.0579
+            ]
+          }
+        },
+        "deal.3": {
+          "name": "sal.action.deal.3",
+          "steps": 57,
+          "layersWorstM": 0.0,
+          "layerPointsThrough": 0,
+          "throughWorstM": 0.0,
+          "throughPoints": 0,
+          "tableWorstM": 0.0,
+          "tablePointsIn": 0,
+          "tableWorstIn": "",
+          "inTrunkM": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 0.0681
+          },
+          "inTrunkPoints": {
+            "hand": 0,
+            "lowerSleeve": 0,
+            "upperSleeve": 32
+          },
+          "upperSleeveDeepestStep": 35,
+          "handInHeadM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "handInHeadPoints": {
+            "L": 0,
+            "R": 0
+          },
+          "handCoversFaceShare": {
+            "L": 0.0,
+            "R": 0.014
+          },
+          "handOverMouthLineM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "touch": {
+            "jacket in head": [
+              0.006,
+              12,
+              78,
+              0,
+              57,
+              0.0579
+            ],
+            "hand L in hand R": [
+              0.0279,
+              31,
+              294,
+              19,
+              28
+            ],
+            "hand R in hand L": [
+              0.0273,
+              64,
+              0,
+              8,
+              25
+            ]
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "bodyWindingFilm": {
+      "cmd": "python3 /home/user/workspace/repo/pipeline/look/bench/call239_body_wip/check_body_winding.py /home/user/workspace/repo/out/work/sal/sal-body.film.glb",
+      "exitCode": 1,
+      "passed": false,
+      "stdoutTail": [
+        "Body winding check: /home/user/workspace/repo/out/work/sal/sal-body.film.glb",
+        "  sal_body                 tris=  2984  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_buttons              tris=   700  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_jacket               tris= 20144  inverted=   6  deg=  0  badNormals=  0",
+        "  sal_pocket_square        tris=   204  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_ring                 tris=   256  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_shirt                tris=  6692  inverted=   8  deg=  0  badNormals=  0",
+        "  sal_shoes                tris=  1260  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_tie                  tris=  1056  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_trousers             tris=  3768  inverted=   5  deg=  0  badNormals=  0",
+        "  sal_waistcoat            tris=  3256  inverted=   0  deg=  0  badNormals=  0",
+        "TOTAL: meshes=10 tris=40320 inverted=19 badNormals=0 nonFinite=0 -> FAIL"
+      ],
+      "stderrTail": []
+    },
+    "bodyWindingRough": {
+      "cmd": "python3 /home/user/workspace/repo/pipeline/look/bench/call239_body_wip/check_body_winding.py /home/user/workspace/repo/out/work/sal/sal-body.rough.glb",
+      "exitCode": 1,
+      "passed": false,
+      "stdoutTail": [
+        "Body winding check: /home/user/workspace/repo/out/work/sal/sal-body.rough.glb",
+        "  sal_body                 tris=  1512  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_buttons              tris=   420  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_jacket               tris=  6012  inverted=   7  deg=  0  badNormals=  0",
+        "  sal_pocket_square        tris=   108  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_ring                 tris=    64  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_shirt                tris=  4060  inverted=   8  deg=  0  badNormals=  0",
+        "  sal_shoes                tris=   640  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_tie                  tris=   696  inverted=   0  deg=  0  badNormals=  0",
+        "  sal_trousers             tris=  1144  inverted=   3  deg=  0  badNormals=  0",
+        "  sal_waistcoat            tris=   928  inverted=   0  deg=  0  badNormals=  0",
+        "TOTAL: meshes=10 tris=15584 inverted=18 badNormals=0 nonFinite=0 -> FAIL"
+      ],
+      "stderrTail": []
+    },
+    "tsc": {
+      "cmd": "npx tsc --noEmit",
+      "exitCode": 0,
+      "passed": true,
+      "stdoutTail": [],
+      "stderrTail": []
+    },
+    "vitestSal": {
+      "cmd": "npx vitest run tests/blender.sal.test.ts tests/scene.sal.loading.test.ts tests/faces.body.sal.test.ts",
+      "exitCode": 0,
+      "passed": true,
+      "stdoutTail": [
+        "",
+        "\u001b[90mstdout\u001b[2m | tests/scene.sal.loading.test.ts\u001b[2m > \u001b[22m\u001b[2mwhat the built Sal wears\u001b[2m > \u001b[22m\u001b[2mSKIPPED with no built files of Sal on this machine. With them: every material name of the body's and the head's files maps to a material of the world or is on the list of the kept",
+        "\u001b[22m\u001b[39mMEASURED the material names of the film files: sal_clay_skin: kept; sal_button: kept; sal_cloth_pinstripe: the world's wool; sal_cloth_square: kept; sal_metal_ring: kept; sal_cloth_shirt: kept; sal_leather_shoe: kept; sal_cloth_tie: kept; sal_cloth_waistcoat: kept; clay_cigar.001: kept; clay_band.001: kept; clay_ember.001: kept; clay_eye.001: kept; clay_iris.001: kept; clay_pupil.001: kept; clay_head: kept",
+        "",
+        " \u001b[32m\u2713\u001b[39m tests/scene.sal.loading.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 41\u001b[2mms\u001b[22m\u001b[39m",
+        "\u001b[90mstdout\u001b[2m | tests/faces.body.sal.test.ts\u001b[2m > \u001b[22m\u001b[2mbodyOf on Sal's rough body, as built (out/work/sal/sal-body.rough.glb)\u001b[2m > \u001b[22m\u001b[2mapplyBody on it: the head bone ends at face.head laid on the rest pose, the neck takes its share, and the mount turns with the head",
+        "\u001b[22m\u001b[39mfaces: Sal's rough body: a look 0.6 rad to his left with neckShare 0.4 carries the mount 73.8 mm",
+        "",
+        " \u001b[32m\u2713\u001b[39m tests/faces.body.sal.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 481\u001b[2mms\u001b[22m\u001b[39m",
+        "",
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m32 passed\u001b[39m\u001b[22m\u001b[90m (32)\u001b[39m",
+        "\u001b[2m   Start at \u001b[22m 00:06:36",
+        "\u001b[2m   Duration \u001b[22m 844ms\u001b[2m (transform 576ms, setup 0ms, import 835ms, tests 716ms, environment 0ms)\u001b[22m"
+      ],
+      "stderrTail": []
+    }
+  }
+}

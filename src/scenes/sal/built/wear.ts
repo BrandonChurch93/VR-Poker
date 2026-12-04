@@ -63,29 +63,26 @@ const waistcoatDotMap = (): THREE.CanvasTexture | null => {
   canvas.height = size;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
-  // Base dark plum-charcoal twill (multiplied with material baseColorFactor, so keep near-white value with darker base)
-  // Actually set material color to white when map is attached so exact dark-plum palette holds!
-  ctx.fillStyle = "#3a2b37";
+  // Dark plum-charcoal dot weave with faint vertical pinstripes (matching V1 waistcoat)
+  ctx.fillStyle = "#2d202b";
   ctx.fillRect(0, 0, size, size);
-  // Subtle micro-weave cross-hatch
-  ctx.fillStyle = "rgba(24, 16, 22, 0.35)";
-  for (let y = 0; y < size; y += 4) {
-    for (let x = (y % 8 === 0 ? 0 : 2); x < size; x += 4) {
+  // Dense all-over dark micro-dot weave
+  for (let y = 0; y < size; y += 6) {
+    const shift = (y / 6) % 2 === 0 ? 0 : 3;
+    for (let x = shift; x < size; x += 6) {
+      ctx.fillStyle = "#1d131c";
       ctx.fillRect(x, y, 2, 2);
+      ctx.fillStyle = "#463544";
+      ctx.fillRect((x + 2) % size, (y + 2) % size, 2, 2);
     }
   }
-  // Fine vertical columns of crisp pale-lavender dots (distinct from jacket's broad chalk pinstripes)
+  // Faint delicate vertical pinstripes over the dark dot weave
   const cols = 6;
   const stepX = size / cols;
-  const stepY = 12;
+  ctx.fillStyle = "rgba(156, 138, 158, 0.30)";
   for (let c = 0; c < cols; c++) {
     const cx = Math.round((c + 0.5) * stepX);
-    for (let y = 3; y < size; y += stepY) {
-      ctx.fillStyle = "#bfaebe";
-      ctx.beginPath();
-      ctx.arc(cx, y, 2.0, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.fillRect(cx, 0, 1.5, size);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -101,8 +98,8 @@ const waistcoatDotMap = (): THREE.CanvasTexture | null => {
 };
 
 const boostAnisotropy = (mat: THREE.Material, aniso: number): void => {
-  const std = mat as THREE.MeshStandardMaterial;
-  for (const tex of [std.map, std.normalMap, std.roughnessMap, std.bumpMap]) {
+  const std = mat as THREE.MeshStandardMaterial & { uniforms?: { wLayer?: { value?: THREE.Texture } } };
+  for (const tex of [std.map, std.normalMap, std.roughnessMap, std.bumpMap, std.uniforms?.wLayer?.value]) {
     if (tex && tex.anisotropy < aniso) {
       tex.anisotropy = aniso;
       tex.needsUpdate = true;
@@ -111,7 +108,11 @@ const boostAnisotropy = (mat: THREE.Material, aniso: number): void => {
 };
 
 /** Changes the materials under `root` by name. `make` is the world's `worldMaterial`; a test may give its own. */
-export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: MaterialName, tier: Tier, options: { name: string }) => THREE.Material = worldMaterial): Wear => {
+export const wearWorld = (
+  root: THREE.Object3D,
+  tier: Tier,
+  make: (name: MaterialName, tier: Tier, options: { name: string; space?: "object" | "room" | "uv"; uvMetres?: number }) => THREE.Material = worldMaterial,
+): Wear => {
   const made = new Map<MaterialName, THREE.Material>();
   const out: Wear = { worn: {}, kept: [], neither: [] };
   const one = (m: THREE.Material): THREE.Material => {
@@ -138,7 +139,10 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
     out.worn[m.name] = how.world;
     let world = made.get(how.world);
     if (!world) {
-      world = make(how.world, tier, { name: `sal.built.${how.world}` });
+      world =
+        how.world === "wool"
+          ? make(how.world, tier, { name: `sal.built.${how.world}`, space: "uv", uvMetres: 1 })
+          : make(how.world, tier, { name: `sal.built.${how.world}` });
       if (how.world === "wool") boostAnisotropy(world, 8);
       made.set(how.world, world);
     }
