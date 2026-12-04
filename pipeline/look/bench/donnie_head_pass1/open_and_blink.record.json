@@ -1,0 +1,90 @@
+{
+ "file": "open_and_blink.png",
+ "commit": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+ "changes": 0,
+ "renders": [
+  {
+   "view": "open_front",
+   "file": "open_front.png",
+   "commit": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "changes": 0,
+   "commitLabel": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 72,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 420.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {
+    "jawOpen": 1
+   },
+   "blender": "5.3.0"
+  },
+  {
+   "view": "open_threequarter",
+   "file": "open_threequarter.png",
+   "commit": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "changes": 0,
+   "commitLabel": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 72,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 370.0,
+   "cameraM": 6.0,
+   "turnDeg": 38,
+   "shapes": {
+    "jawOpen": 1
+   },
+   "blender": "5.3.0"
+  },
+  {
+   "view": "blink_front",
+   "file": "blink_front.png",
+   "commit": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "changes": 0,
+   "commitLabel": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 72,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 420.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "blender": "5.3.0"
+  },
+  {
+   "view": "blink_side",
+   "file": "blink_side.png",
+   "commit": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "changes": 0,
+   "commitLabel": "4a97362c1135f22f80e5234e0723edc1b4e5f733",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 72,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 230.0,
+   "cameraM": 6.0,
+   "turnDeg": 90,
+   "shapes": {
+    "eyeBlinkLeft": 1,
+    "eyeBlinkRight": 1
+   },
+   "blender": "5.3.0"
+  }
+ ],
+ "layout": "top: jawOpen at 1, front and three-quarter; bottom: both eyeBlink shapes at 1, front and side"
+}
