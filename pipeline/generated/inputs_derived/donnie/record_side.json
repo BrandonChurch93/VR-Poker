@@ -1,0 +1,189 @@
+{
+ "man": "donnie",
+ "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT). NOT an approved picture.",
+ "source": "message from the lead (/root), Dec 4, 2026, 4:19 PM MT",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "tripo_side_left.png": {
+   "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT)",
+   "what": "Donnie's own left side, arms down, level profile",
+   "lead_file": "VR Poker - Tripo Donnie Left Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/TD3.png",
+   "sha256_of_copy": "e53cf24423474faaf20c835743651ae6a89eee0afe40f8d9d5a70fa570e5573e",
+   "white_part_fixes": {
+    "tinted_px_added": 333,
+    "backdrop_keyed_px_that_matte_kept": 8126
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    206.0,
+    203.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "figure_height_px": 1865,
+   "alpha_box_in_crop": [
+    843,
+    87,
+    1245,
+    1956
+   ],
+   "scale": 1.0,
+   "canvas": 2020,
+   "placed_at": [
+    809,
+    75
+   ],
+   "content": [
+    402,
+    1869
+   ],
+   "bytes": 1604687,
+   "sha256": "a4baf197c0855d77e402b10560336cb451a27618e674eaa2e0d134b35071c9a5"
+  }
+ },
+ "noshadow": {
+  "how": "Third of three tries (the first replaced the whole backdrop and left the dark line under the soles; the second found the shoes by colour and left hard, ragged edges). Only the ground zone is changed: from 230 rows above the lowest row of the shoes to the bottom of the picture (the first 24 rows of the zone fade in). Above it the picture is the lead's, byte for byte. In the zone every pixel more than 4 px inside the matte's outline is left as it was. Everything outside the man is replaced by the backdrop without the shadow: one smooth surface per colour channel, fitted to the backdrop far from the man and outside the zone. Within 6 px of the outline a pixel that is dark and not denim (brightest channel under 150) counts as contact shadow, fading in from 150 down to 110. Rim pixels are a blend of the nearest untouched shoe colour and that surface, by the matte.",
+  "front_2048.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "lead_file": "VR Poker - WD1 Donnie A-Pose Front - 2048x2048.png",
+   "sha256_of_copy": "fd864d297235b3664d56d64a3e839d24afdf7a3d50d96ba5feb1cc7808a0b9ec",
+   "size": [
+    2048,
+    2048
+   ],
+   "lowest_shoe_row": 1947,
+   "zone_rows": [
+    1717,
+    2047
+   ],
+   "figure_height_px": 1859,
+   "rows_above_the_zone_changed": 0,
+   "px_changed": 469152,
+   "px_changed_deeper_than_4px_inside_the_outline": 61,
+   "deepest_changed_px_inside_the_outline": 6.0,
+   "shoe_coloured_px_in_zone": 52920,
+   "shoe_coloured_px_changed": 2082,
+   "shoe_coloured_px_changed_by_over_10": 763,
+   "largest_change_to_a_shoe_coloured_px": 110,
+   "rim_px_blended_not_denim": 6546,
+   "backdrop_fit_99pct_error": 1.79,
+   "ground_outside_the_man": {
+    "px_darker_than_backdrop_by_over_5_before": 19817,
+    "px_darker_than_backdrop_by_over_5_after": 0,
+    "darkest_px_below_backdrop_before": 200.1,
+    "darkest_px_below_backdrop_after": 0.1
+   },
+   "rim_px_darker_than_backdrop_by_over_20": {
+    "before": 1671,
+    "after": 773
+   },
+   "outline_hardness_in_zone_not_denim": {
+    "outline_px": 5141,
+    "matte_jump_over_0.5_per_1000": 116.1,
+    "matte_jump_over_0.8_per_1000": 35.2
+   },
+   "outline_hardness_above_the_zone_matte_unchanged": {
+    "outline_px": 35014,
+    "matte_jump_over_0.5_per_1000": 208.0,
+    "matte_jump_over_0.8_per_1000": 66.3
+   },
+   "bytes": 3577038,
+   "sha256": "e07065e01d81e31ec3c7f652e4a40fcc4f0152ec2fc0ce26cfdd64d4acf57ac2"
+  },
+  "back_2048.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "lead_file": "VR Poker - WD2 Donnie A-Pose Back - 2048x2048.png",
+   "sha256_of_copy": "b0bf13c2278fe6ee6708dafb5d7d3a8d17f785ac1578d5202a976f330d369e0d",
+   "size": [
+    2048,
+    2048
+   ],
+   "lowest_shoe_row": 1952,
+   "zone_rows": [
+    1722,
+    2047
+   ],
+   "figure_height_px": 1866,
+   "rows_above_the_zone_changed": 0,
+   "px_changed": 369945,
+   "px_changed_deeper_than_4px_inside_the_outline": 20,
+   "deepest_changed_px_inside_the_outline": 6.0,
+   "shoe_coloured_px_in_zone": 43223,
+   "shoe_coloured_px_changed": 1908,
+   "shoe_coloured_px_changed_by_over_10": 829,
+   "largest_change_to_a_shoe_coloured_px": 114,
+   "rim_px_blended_not_denim": 6713,
+   "backdrop_fit_99pct_error": 1.84,
+   "ground_outside_the_man": {
+    "px_darker_than_backdrop_by_over_5_before": 12845,
+    "px_darker_than_backdrop_by_over_5_after": 0,
+    "darkest_px_below_backdrop_before": 199.5,
+    "darkest_px_below_backdrop_after": 0.1
+   },
+   "rim_px_darker_than_backdrop_by_over_20": {
+    "before": 2306,
+    "after": 1098
+   },
+   "outline_hardness_in_zone_not_denim": {
+    "outline_px": 4779,
+    "matte_jump_over_0.5_per_1000": 114.5,
+    "matte_jump_over_0.8_per_1000": 10.0
+   },
+   "outline_hardness_above_the_zone_matte_unchanged": {
+    "outline_px": 35322,
+    "matte_jump_over_0.5_per_1000": 222.9,
+    "matte_jump_over_0.8_per_1000": 68.4
+   },
+   "bytes": 3785913,
+   "sha256": "64e06b34f735f2910f34f0f6ccd742cc0c6046c6f257fd96eec49a70a5ad18e3"
+  },
+  "left_2048.png": {
+   "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT)",
+   "lead_file": "VR Poker - Tripo Donnie Left Side - 2048x2048.png",
+   "sha256_of_copy": "e53cf24423474faaf20c835743651ae6a89eee0afe40f8d9d5a70fa570e5573e",
+   "size": [
+    2048,
+    2048
+   ],
+   "lowest_shoe_row": 1953,
+   "zone_rows": [
+    1723,
+    2047
+   ],
+   "figure_height_px": 1865,
+   "rows_above_the_zone_changed": 0,
+   "px_changed": 580167,
+   "px_changed_deeper_than_4px_inside_the_outline": 78,
+   "deepest_changed_px_inside_the_outline": 6.0,
+   "shoe_coloured_px_in_zone": 47951,
+   "shoe_coloured_px_changed": 1824,
+   "shoe_coloured_px_changed_by_over_10": 781,
+   "largest_change_to_a_shoe_coloured_px": 116,
+   "rim_px_blended_not_denim": 4480,
+   "backdrop_fit_99pct_error": 2.78,
+   "ground_outside_the_man": {
+    "px_darker_than_backdrop_by_over_5_before": 17342,
+    "px_darker_than_backdrop_by_over_5_after": 0,
+    "darkest_px_below_backdrop_before": 194.0,
+    "darkest_px_below_backdrop_after": 0.3
+   },
+   "rim_px_darker_than_backdrop_by_over_20": {
+    "before": 1797,
+    "after": 602
+   },
+   "outline_hardness_in_zone_not_denim": {
+    "outline_px": 3563,
+    "matte_jump_over_0.5_per_1000": 90.9,
+    "matte_jump_over_0.8_per_1000": 3.6
+   },
+   "outline_hardness_above_the_zone_matte_unchanged": {
+    "outline_px": 16362,
+    "matte_jump_over_0.5_per_1000": 206.8,
+    "matte_jump_over_0.8_per_1000": 69.9
+   },
+   "bytes": 4008515,
+   "sha256": "f64aaef671cd6410b0c8059632e1712e41d37c88982063c1ebefc6ae6395e9d9"
+  }
+ }
+}

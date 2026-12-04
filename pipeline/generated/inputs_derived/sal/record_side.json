@@ -1,0 +1,45 @@
+{
+ "man": "sal",
+ "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT). NOT an approved picture.",
+ "source": "message from the lead (/root), Dec 4, 2026, 4:19 PM MT",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "tripo_side_right.png": {
+   "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT)",
+   "what": "Sal's own right side, arms down, level profile",
+   "lead_file": "VR Poker - Tripo Sal Right Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/TS3.png",
+   "sha256_of_copy": "20da4722a396d793565279aa6e55b7f177d782ed447ae1227da678915a63a19e",
+   "white_part_fixes": {
+    "tinted_px_added": 834,
+    "backdrop_keyed_px_that_matte_kept": 6727
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    208.0,
+    203.0,
+    210.0
+   ],
+   "enlargement": 1.0,
+   "figure_height_px": 1881,
+   "alpha_box_in_crop": [
+    745,
+    86,
+    1310,
+    1970
+   ],
+   "scale": 1.0,
+   "canvas": 2036,
+   "placed_at": [
+    735,
+    76
+   ],
+   "content": [
+    565,
+    1884
+   ],
+   "bytes": 1599258,
+   "sha256": "708d80e51cd243236c4d8700e5c682a22c095cf4da631efb840e10d190a7dffd"
+  }
+ }
+}

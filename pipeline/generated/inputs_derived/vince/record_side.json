@@ -1,0 +1,45 @@
+{
+ "man": "vince",
+ "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT). NOT an approved picture.",
+ "source": "message from the lead (/root), Dec 4, 2026, 4:19 PM MT",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "tripo_side_right.png": {
+   "standing": "derived working input (lead, Dec 4, 4:19 PM MT; made by the lead from the derived pictures of 3:00 PM MT)",
+   "what": "Vince's own right side, arms down, level profile",
+   "lead_file": "VR Poker - Tripo Vince Right Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/TV3.png",
+   "sha256_of_copy": "3d51c1bdc9eaa96b06e2cb869af2bd0e033cee08c22108c49cba01e17e3bee74",
+   "white_part_fixes": {
+    "tinted_px_added": 399,
+    "backdrop_keyed_px_that_matte_kept": 5027
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    208.0,
+    203.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "figure_height_px": 1883,
+   "alpha_box_in_crop": [
+    823,
+    85,
+    1233,
+    1971
+   ],
+   "scale": 1.0,
+   "canvas": 2038,
+   "placed_at": [
+    814,
+    76
+   ],
+   "content": [
+    410,
+    1886
+   ],
+   "bytes": 1491692,
+   "sha256": "31666f06adaec82250f7dae51464f8768e8d264604ed90d38991e73c7355b5fe"
+  }
+ }
+}
