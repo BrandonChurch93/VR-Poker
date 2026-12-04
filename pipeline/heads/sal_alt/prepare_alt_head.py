@@ -152,13 +152,17 @@ def build_profile_curves():
         [+0.014, +0.001, -0.016, -0.0275, -0.0315, -0.0305, -0.0272, -0.0252, -0.0278, -0.0242, -0.0274, -0.0255, -0.0260]
     )
     y_front_rest = gaussian_filter(PchipInterpolator(z_rest_ctrl, y_rest_ctrl)(np.clip(z_grid, z_rest_ctrl[0], z_rest_ctrl[-1])), sigma=4.0)
-    # Keep P1's full drooping lower nose ball down to z = -0.051 before blending into upper lip!
-    w_rest = np.clip((-0.051 - z_grid) / 0.007, 0.0, 1.0)
+    # Keep P1's full drooping lower nose ball curving smoothly (NO sharp horizontal underside shelf!) into upper lip
+    w_rest = np.clip((-0.0505 - z_grid) / 0.0155, 0.0, 1.0)
     w_rest = w_rest * w_rest * (3.0 - 2.0 * w_rest)
     y_front = y_front_exact * (1.0 - w_rest) + y_front_rest * w_rest
 
     # Keep smooth natural P1 dome curvature all the way to the crown apex (ZERO inflection/nipple, ZERO flat plateau!)
     y_front = gaussian_filter(y_front, sigma=2.2)
+    # Extra smooth circular rounding across the nose-ball-to-lip underside (z in [-0.062..-0.028]) -> plump drooping potato ball!
+    y_front_nose_sm = gaussian_filter(y_front, sigma=4.2)
+    w_nsm = np.exp(-0.5 * ((z_grid - (-0.0485)) / 0.0110) ** 2)
+    y_front = y_front * (1.0 - 0.78 * w_nsm) + y_front_nose_sm * (0.78 * w_nsm)
     y_back = gaussian_filter(y_back, sigma=2.2)
 
     # Base hull front curve (without nose protrusion, smoothly bridging brow arch -> upper lip)
@@ -371,28 +375,30 @@ def compute_head_verts():
         y_blended = y_blended - 0.0046 * cig_fill
 
         # Pin smooth P1 profile along midline:
-        # 1) Big bulbous rounded P1 potato nose ball + full rounded nostril wings + sharp alar/nasolabial creases
+        # 1) Big bulbous drooping rounded P1 potato nose ball + full rounded nostril wings + sharp alar/nasolabial creases
         if -0.068 <= z <= 0.024:
             nose_w = np.exp(-0.5 * (x_base / 0.022) ** 2) * np.clip((ct - 0.40) / 0.38, 0.0, 1.0)
-            y_blended = y_blended * (1.0 - 0.94 * nose_w) + yf_p1_z[iz] * (0.94 * nose_w)
-            # Round bulbous potato nose tip ON P1's exact green silhouette: round the sharp tip into a plump hanging belly & wide lateral ball!
-            tip_soften = -0.0032 * math.exp(-0.5 * ((z - (-0.0365)) / 0.0055) ** 2) * np.exp(-0.5 * (x_base / 0.0140) ** 2)
+            y_blended = y_blended * (1.0 - 0.96 * nose_w) + yf_p1_z[iz] * (0.96 * nose_w)
+            # True drooping bulbous P1 nose silhouette: lock midline closely to P1's smooth round ball (NO beak, NO horizontal underside shelf!)
+            # Gentle dorsal-to-lower-belly rounding at midline; wide potato fullness & nostril wings stay strictly lateral!
             ball_round = (
-                math.exp(-0.5 * ((z - (-0.0245)) / 0.0092) ** 2) * 0.0022
-                + math.exp(-0.5 * ((z - (-0.0440)) / 0.0085) ** 2) * 0.0022
-                + math.exp(-0.5 * ((z - (-0.0510)) / 0.0068) ** 2) * 0.0032
-            ) * np.exp(-0.5 * (x_base / 0.0240) ** 2) + tip_soften
+                math.exp(-0.5 * ((z - (-0.0300)) / 0.0110) ** 2) * 0.0018
+                + math.exp(-0.5 * ((z - (-0.0470)) / 0.0075) ** 2) * 0.0024
+            ) * np.exp(-0.5 * (x_base / 0.0175) ** 2)
+            # Strictly lateral bulbous fullness (gated off midline so side silhouette stays pure P1 drooping ball!)
+            lat_only = np.clip((np.abs(x_base) - 0.005) / 0.009, 0.0, 1.0)
+            lat_only = lat_only * lat_only * (3.0 - 2.0 * lat_only)
             ball_lat = (
-                math.exp(-0.5 * ((z - (-0.0395)) / 0.0145) ** 2)
-                * np.exp(-0.5 * ((np.abs(x_base) - 0.0135) / 0.0115) ** 2)
-                * 0.0068
+                math.exp(-0.5 * ((z - (-0.0385)) / 0.0145) ** 2)
+                * np.exp(-0.5 * ((np.abs(x_base) - 0.0155) / 0.0115) ** 2)
+                * 0.0064 * lat_only
             )
-            bridge_fill = math.exp(-0.5 * ((z - (-0.010)) / 0.0115) ** 2) * np.exp(-0.5 * (x_base / 0.0160) ** 2) * 0.0026
-            ala_z = math.exp(-0.5 * ((z - (-0.0425)) / 0.0100) ** 2)
-            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0210) / 0.0092) ** 2) * 0.0064
+            bridge_fill = math.exp(-0.5 * ((z - (-0.012)) / 0.0115) ** 2) * np.exp(-0.5 * (x_base / 0.0160) ** 2) * 0.0018
+            ala_z = math.exp(-0.5 * ((z - (-0.0435)) / 0.0095) ** 2)
+            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0215) / 0.0092) ** 2) * 0.0062 * lat_only
             # Crisp nostril alar crease tucking neatly behind the alar wing
             ala_crease = (
-                math.exp(-0.5 * ((z - (-0.0425)) / 0.0075) ** 2)
+                math.exp(-0.5 * ((z - (-0.0415)) / 0.0075) ** 2)
                 * np.exp(-0.5 * ((np.abs(x_base) - 0.0285) / 0.0036) ** 2)
                 * 0.0028
             )
@@ -420,9 +426,11 @@ def compute_head_verts():
             cheek_fold = math.exp(-0.5 * ((z - (-0.056)) / 0.0075) ** 2)
             y_blended = y_blended + (-0.0026 * malar_swell + 0.0018 * cheek_fold) * side_m
 
-        # 3) Hefty rounded P1 double chin sweeping smoothly into neck (ZERO horizontal pinch/step!)
-        if -0.175 <= z <= -0.050:
-            chin_w = np.exp(-0.5 * (x_base / 0.034) ** 2) * np.clip((ct - 0.45) / 0.35, 0.0, 1.0)
+        # 3) Hefty rounded P1 double chin sweeping smoothly into neck (C2-smooth ramp below nose underside — ZERO knife-edge cliff!)
+        if -0.175 <= z <= -0.056:
+            z_chin_ramp = np.clip((-0.056 - z) / 0.020, 0.0, 1.0)
+            z_chin_ramp = z_chin_ramp * z_chin_ramp * (3.0 - 2.0 * z_chin_ramp)
+            chin_w = np.exp(-0.5 * (x_base / 0.034) ** 2) * np.clip((ct - 0.45) / 0.35, 0.0, 1.0) * z_chin_ramp
             y_blended = y_blended * (1.0 - 0.76 * chin_w) + yf_p1_z[iz] * (0.76 * chin_w)
             # Broad rounded double-chin mass sweeping naturally downward into the neck (NO pinch crease!)
             dc_roll = math.exp(-0.5 * ((z - (-0.136)) / 0.0185) ** 2) * np.exp(-0.5 * (x_base / 0.052) ** 2)
@@ -507,7 +515,34 @@ def compute_head_verts():
             nape_crease = -0.0025 * math.exp(-0.5 * ((z - (-0.058)) / 0.006) ** 2)
             y_blended = y_blended + (nape_bump + nape_crease) * back_m
 
-        verts[iz, :, 0] = x_base
+        # 7) Lateral 3D P1 fleshy sagging jowl, curved submental fold & cheek-to-ear depth (strictly side-face X!)
+        x_sculpted = x_base.copy()
+        if -0.175 <= z <= -0.015:
+            # Gated cleanly to the lateral cheek/jaw between chin and ear so front silhouette & ear stay untouched!
+            lat_gate = (
+                np.clip((np.abs(thetas) - 0.72) / 0.34, 0.0, 1.0)
+                * np.clip((2.28 - np.abs(thetas)) / 0.34, 0.0, 1.0)
+                * np.clip((y_base - (-0.015)) / 0.025, 0.0, 1.0)
+                * np.clip((0.118 - y_base) / 0.026, 0.0, 1.0)
+            )
+            sgn_x = np.sign(x_base)
+            # Hefty sagging jowl bulge sweeping diagonally down-and-forward from below ear toward chin
+            z_jowl_c = -0.098 + 0.24 * (y_base - 0.020)
+            jowl_bulge = np.exp(-0.5 * ((z - z_jowl_c) / 0.021) ** 2)
+            # Soft curved submental / under-jaw fold separating heavy jowl from rounded double-chin/neck roll
+            z_fold_c = -0.130 + 0.26 * (y_base - 0.020)
+            subm_fold = np.exp(-0.5 * ((z - z_fold_c) / 0.0105) ** 2)
+            # Rounded fleshy lower double-chin/neck roll directly underneath the curved submental fold
+            z_neck_c = -0.152 + 0.22 * (y_base - 0.020)
+            neck_roll = np.exp(-0.5 * ((z - z_neck_c) / 0.015) ** 2)
+            # Subtle cheek-to-ear hollow just in front of the ear under the cheekbone (gives P1's sculpted clay depth!)
+            ear_hollow = (
+                np.exp(-0.5 * ((y_base - 0.062) / 0.026) ** 2)
+                * math.exp(-0.5 * ((z - (-0.052)) / 0.022) ** 2)
+            )
+            x_sculpted = x_base + sgn_x * (0.0058 * jowl_bulge - 0.0052 * subm_fold + 0.0034 * neck_roll - 0.0038 * ear_hollow) * lat_gate
+
+        verts[iz, :, 0] = x_sculpted
         verts[iz, :, 1] = y_blended
         verts[iz, :, 2] = z
 
@@ -837,13 +872,24 @@ def bake_multiview_skin_texture(verts):
     crease_col = np.array([150.0, 96.0, 78.0], dtype=np.float32)
     tex = tex * (1.0 - 0.46 * cf_w[:, :, None]) + crease_col[None, None, :] * (0.46 * cf_w[:, :, None])
 
-    # Subtle warm submental double-chin fold shading (kept soft & lateral so front jaw-to-neck has NO harsh crease!)
+    # Warm curved P1 submental/under-jaw fold & cheek-to-ear hollow shading (strictly lateral so front jaw stays smooth!)
+    z_fold_tex = -0.130 + 0.26 * (wy - 0.020)
     subm_w = (
-        np.exp(-0.5 * ((wz - (-0.120)) / 0.0075) ** 2)
-        * np.clip((0.050 - wy) / 0.040, 0.0, 1.0)
-        * np.clip((np.abs(wx) - 0.018) / 0.032, 0.25, 1.0)
+        np.exp(-0.5 * ((wz - z_fold_tex) / 0.0095) ** 2)
+        * np.clip((0.112 - wy) / 0.032, 0.0, 1.0)
+        * np.clip((wy - (-0.015)) / 0.028, 0.0, 1.0)
+        * np.clip((np.abs(wx) - 0.042) / 0.024, 0.0, 1.0)
     )
-    tex = tex * (1.0 - 0.11 * subm_w[:, :, None]) + crease_col[None, None, :] * (0.11 * subm_w[:, :, None])
+    tex = tex * (1.0 - 0.24 * subm_w[:, :, None]) + crease_col[None, None, :] * (0.24 * subm_w[:, :, None])
+
+    # Warm rosy clay depth in the cheek-to-ear hollow & under-jowl transition visible in P1 side profile
+    ear_depth_w = (
+        np.exp(-0.5 * ((wy - 0.062) / 0.030) ** 2)
+        * np.exp(-0.5 * ((wz - (-0.056)) / 0.028) ** 2)
+        * np.clip((np.abs(wx) - 0.052) / 0.022, 0.0, 1.0)
+    )
+    depth_col = np.array([178.0, 122.0, 100.0], dtype=np.float32)
+    tex = tex * (1.0 - 0.18 * ear_depth_w[:, :, None]) + depth_col[None, None, :] * (0.18 * ear_depth_w[:, :, None])
 
     # Subtle warm rosy cheek blush on mid-cheeks matching F1's warm sculpted clay shading
     cheek_blush = (
