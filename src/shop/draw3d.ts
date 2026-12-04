@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import type { ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
-import { TABLE } from "../scenes/table/layout";
+import { SEATS, TABLE } from "../scenes/table/layout";
 import type { ShopCategory, ShopItemId } from "./catalog";
 import {
   getExpandedDetailView,
@@ -36,6 +36,42 @@ export const OPEN_CARD_FELT_POSE = {
   rot: [0.36, 0, 0] as readonly [number, number, number],
   scale: 0.86,
 } as const;
+
+/**
+ * Ergonomic held-in-hand reading pose for the house card when `hc.heldBy === "left" | "right"`.
+ * Shifts the card inward from the holding wrist (clear of palm/fingers), lifts it well above the
+ * fingers and table rim (feltY + railRise), and tilts the laminated face (~32 deg pitch + gentle
+ * inward yaw) toward the player's eyes while keeping strong overhead-lamp illumination (N.L > 0.45).
+ */
+export const HELD_CARD_SCALE = 0.90;
+export const HELD_CARD_PITCH_RAD = 0.56;
+
+export const computeHeldCardPose = (
+  side: "left" | "right",
+  wristPos: readonly [number, number, number],
+  eyePos: readonly [number, number, number],
+): {
+  p: [number, number, number];
+  rot: [number, number, number];
+  scale: number;
+} => {
+  const inward = side === "left" ? 1 : -1;
+  const x = wristPos[0] + inward * 0.105;
+  const minClearY = TABLE.feltY + TABLE.railRise + 0.150;
+  const y = Math.max(wristPos[1] + 0.080, minClearY);
+  const z = Math.min(wristPos[2] - 0.14, 0.40);
+
+  // Gentle yaw toward the player's eye without twisting the card away from the overhead lamp.
+  const dx = eyePos[0] - x;
+  const dz = Math.max(0.2, eyePos[2] - z);
+  const yaw = Math.max(-0.22, Math.min(0.22, Math.atan2(dx, dz) * 0.7));
+
+  return {
+    p: [x, y, z],
+    rot: [HELD_CARD_PITCH_RAD, yaw, 0],
+    scale: HELD_CARD_SCALE,
+  };
+};
 
 // Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
 const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
@@ -357,6 +393,153 @@ const drawItemIcon = (
       }
       break;
     }
+    case "quarters": {
+      // Kraft-paper coin roll
+      ctx.fillStyle = "#c28a46";
+      roundRect(ctx, -s * 0.26, -s * 0.12, s * 0.52, s * 0.20, s * 0.04);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      // Silver coin end-caps
+      ctx.fillStyle = "#a8a49c";
+      ctx.fillRect(-s * 0.28, -s * 0.11, s * 0.06, s * 0.18);
+      ctx.strokeRect(-s * 0.28, -s * 0.11, s * 0.06, s * 0.18);
+      ctx.fillRect(s * 0.22, -s * 0.11, s * 0.06, s * 0.18);
+      ctx.strokeRect(s * 0.22, -s * 0.11, s * 0.06, s * 0.18);
+      // Wrapper stripe
+      ctx.fillStyle = "#7a3b18";
+      ctx.fillRect(-s * 0.14, -s * 0.04, s * 0.28, s * 0.04);
+      // Two loose silver quarters in front
+      ctx.fillStyle = "#b4b0a8";
+      for (const [cxOff, cyOff] of [[-0.12, 0.20], [0.11, 0.22]]) {
+        ctx.beginPath();
+        ctx.ellipse(cxOff * s, cyOff * s, s * 0.10, s * 0.06, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      break;
+    }
+    case "hairspray": {
+      // Tall teal aerosol can
+      ctx.fillStyle = "#2b8a7d";
+      roundRect(ctx, -s * 0.14, -s * 0.16, s * 0.28, s * 0.48, s * 0.05);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      // Pink wrap band
+      ctx.fillStyle = "#c04f72";
+      ctx.fillRect(-s * 0.135, -s * 0.04, s * 0.27, s * 0.15);
+      ctx.strokeRect(-s * 0.135, -s * 0.04, s * 0.27, s * 0.15);
+      // Cream cap & dark nozzle
+      ctx.fillStyle = "#d8c8ae";
+      roundRect(ctx, -s * 0.09, -s * 0.30, s * 0.18, s * 0.14, s * 0.03);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#26211e";
+      ctx.fillRect(s * 0.04, -s * 0.26, s * 0.06, s * 0.05);
+      break;
+    }
+    case "flare": {
+      ctx.save();
+      ctx.rotate(-0.42);
+      // Red waxed tube
+      ctx.fillStyle = "#c4281c";
+      roundRect(ctx, -s * 0.30, -s * 0.09, s * 0.56, s * 0.18, s * 0.04);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      // Yellow caution band
+      ctx.fillStyle = "#dca936";
+      ctx.fillRect(-s * 0.06, -s * 0.085, s * 0.16, s * 0.17);
+      ctx.strokeRect(-s * 0.06, -s * 0.085, s * 0.16, s * 0.17);
+      // Dark striking cap
+      ctx.fillStyle = "#28211d";
+      ctx.fillRect(-s * 0.34, -s * 0.095, s * 0.10, s * 0.19);
+      ctx.strokeRect(-s * 0.34, -s * 0.095, s * 0.10, s * 0.19);
+      // Small orange ignition tip
+      ctx.fillStyle = "#e67e22";
+      ctx.beginPath();
+      ctx.arc(s * 0.30, 0, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      break;
+    }
+    case "firecrackers": {
+      // Braided center fuse
+      ctx.strokeStyle = "#4a3c2c";
+      ctx.lineWidth = Math.max(2, s * 0.035);
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.30);
+      ctx.lineTo(0, s * 0.26);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1.5, s * 0.024);
+      ctx.strokeStyle = stroke;
+      // 4 pairs of red-and-gold firecrackers
+      for (let i = 0; i < 4; i++) {
+        const py = -s * 0.18 + i * s * 0.13;
+        for (const side of [-1, 1]) {
+          const rx = side < 0 ? -s * 0.24 : s * 0.04;
+          ctx.fillStyle = "#be241c";
+          roundRect(ctx, rx, py, s * 0.20, s * 0.085, s * 0.02);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#d09e30";
+          ctx.fillRect(rx + s * 0.07, py + 1, s * 0.05, s * 0.085 - 2);
+        }
+      }
+      break;
+    }
+    case "bottle_rocket": {
+      ctx.save();
+      ctx.rotate(-0.62);
+      // Bamboo stick
+      ctx.fillStyle = "#b89660";
+      ctx.fillRect(-s * 0.34, -s * 0.025, s * 0.42, s * 0.05);
+      ctx.strokeStyle = stroke;
+      ctx.strokeRect(-s * 0.34, -s * 0.025, s * 0.42, s * 0.05);
+      // Rocket body (red + cream stripe)
+      ctx.fillStyle = "#9a1e18";
+      roundRect(ctx, -s * 0.04, -s * 0.09, s * 0.26, s * 0.18, s * 0.03);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#e8dcc2";
+      ctx.fillRect(s * 0.05, -s * 0.085, s * 0.08, s * 0.17);
+      // Pointed nose cone
+      ctx.fillStyle = "#b82420";
+      ctx.beginPath();
+      ctx.moveTo(s * 0.22, -s * 0.10);
+      ctx.lineTo(s * 0.38, 0);
+      ctx.lineTo(s * 0.22, s * 0.10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+      break;
+    }
+    case "clippers": {
+      // Dark toothed metal blade at top
+      ctx.fillStyle = "#3a3735";
+      ctx.fillRect(-s * 0.15, -s * 0.28, s * 0.30, s * 0.11);
+      ctx.strokeStyle = stroke;
+      ctx.strokeRect(-s * 0.15, -s * 0.28, s * 0.30, s * 0.11);
+      // Cream tapered body
+      ctx.fillStyle = "#c8ba9e";
+      roundRect(ctx, -s * 0.13, -s * 0.17, s * 0.26, s * 0.42, s * 0.05);
+      ctx.fill();
+      ctx.stroke();
+      // Red side power switch
+      ctx.fillStyle = "#b82420";
+      ctx.fillRect(s * 0.10, -s * 0.05, s * 0.06, s * 0.11);
+      ctx.strokeRect(s * 0.10, -s * 0.05, s * 0.06, s * 0.11);
+      // Short cord stub
+      ctx.strokeStyle = "#28211d";
+      ctx.lineWidth = Math.max(2, s * 0.035);
+      ctx.beginPath();
+      ctx.moveTo(0, s * 0.25);
+      ctx.quadraticCurveTo(s * 0.02, s * 0.34, -s * 0.10, s * 0.34);
+      ctx.stroke();
+      break;
+    }
     default: {
       ctx.fillStyle = "#9c6d48";
       roundRect(ctx, -s * 0.16, -s * 0.16, s * 0.32, s * 0.38, s * 0.05);
@@ -577,13 +760,13 @@ export const renderHouseCardCanvas = (
   });
 
   const tiles = getVisibleTiles(state, playerNonPotDollars, cfg);
-  const cols = 3;
+  const cols = tiles.length > 6 ? 4 : 3;
   const rows = 2;
   const gridX = w * 0.055;
   const gridY = h * 0.22;
   const gridW = w - gridX * 2;
   const gridH = h * 0.72;
-  const gapX = w * 0.022;
+  const gapX = cols === 4 ? w * 0.016 : w * 0.022;
   const gapY = h * 0.032;
   const cellW = (gridW - gapX * (cols - 1)) / cols;
   const cellH = (gridH - gapY * (rows - 1)) / rows;
@@ -619,6 +802,10 @@ export interface ShopBenchOverride {
   playerNonPotDollars?: number;
   /** Optional custom world position [x, y, z], Euler rotation [rx, ry, rz], and scale for the house card. */
   cardPose?: { p: [number, number, number]; rot: [number, number, number]; scale?: number } | null;
+  /** Optional override for live held-in-hand pose (`hc.heldBy = "left" | "right" | null`). */
+  heldBy?: "left" | "right" | null;
+  /** Optional override for live `world.shop.bought` active tabletop props. */
+  bought?: readonly { item: ShopItemId; tick: number }[];
   /** Show the 3D miniature shop props showcase on the table felt. */
   showProps?: boolean;
   /** Hide hands/stand-in clutter on the table for clean prop/card inspection. */
@@ -667,16 +854,23 @@ const BENCH_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: n
   { id: "darts", x: 0.19, z: 0.125, yaw: -0.22 },
 ];
 
-/** Tabletop felt slots for live bought props spawned from world.shop.bought (clear of open card & resting hands). */
-const ACTIVE_PROP_SLOTS: readonly { x: number; z: number; yaw: number }[] = [
-  { x: 0.20, z: 0.18, yaw: -0.25 },
-  { x: -0.22, z: 0.16, yaw: 0.30 },
-  { x: 0.28, z: 0.12, yaw: -0.40 },
-  { x: -0.28, z: 0.10, yaw: 0.45 },
-  { x: 0.16, z: 0.10, yaw: -0.15 },
-  { x: -0.14, z: 0.10, yaw: 0.20 },
-  { x: 0.32, z: 0.24, yaw: -0.35 },
-  { x: -0.32, z: 0.24, yaw: 0.35 },
+/**
+ * Collision-free tabletop felt slots for live bought props spawned from `world.shop.bought`.
+ * Every slot sits inside `TABLE.feltRadius` (0.517 m) at `y = TABLE.feltY`, with >= 0.049 m
+ * clearance from every table place and dealt card row in `src/scenes/table/layout.ts` (pot,
+ * player & men's cards, glasses, whiskey bottle, money stacks/rolls, ashtray, dice, lighter,
+ * keys, deck, discards, open/closed house card, and resting hands) and >= 0.140 m spacing
+ * from neighboring prop slots.
+ */
+export const ACTIVE_PROP_SLOTS: readonly { x: number; z: number; yaw: number }[] = [
+  { x: 0.22, z: 0.10, yaw: -0.35 },
+  { x: 0.32, z: -0.28, yaw: -0.45 },
+  { x: -0.14, z: -0.15, yaw: 0.25 },
+  { x: -0.20, z: 0.06, yaw: 0.25 },
+  { x: 0.10, z: -0.40, yaw: -0.10 },
+  { x: -0.38, z: -0.22, yaw: 0.55 },
+  { x: -0.28, z: 0.20, yaw: 0.35 },
+  { x: -0.12, z: -0.44, yaw: 0.15 },
 ];
 
 export const buildShopScene = (
@@ -859,7 +1053,8 @@ export const buildShopScene = (
       if (propsGroup) {
         propsGroup.visible = showBenchProps;
       }
-      syncActiveProps(world.shop.bought, showBenchProps);
+      const activeBought = benchOverride?.bought ?? world.shop.bought;
+      syncActiveProps(activeBought, showBenchProps);
 
       if (benchOverride?.cardPose) {
         cardMesh.visible = true;
@@ -888,7 +1083,22 @@ export const buildShopScene = (
       cardMesh.visible = true;
       syncStandInCardVisibility(true);
 
-      if (state.open && hc.heldBy === null) {
+      const effectiveHeldBy =
+        benchOverride?.heldBy !== undefined ? benchOverride.heldBy : hc.heldBy;
+
+      if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
+        // Held in hand: tilt ergonomically toward the player's eyes while clearing fingers, palm, and table rim.
+        const wrist = world.hands[effectiveHeldBy].wrist.p;
+        const eyePos: readonly [number, number, number] = [
+          0,
+          cfg.seat.eyeHeightM,
+          SEATS.You.at[1],
+        ];
+        const heldPose = computeHeldCardPose(effectiveHeldBy, wrist, eyePos);
+        cardMesh.position.set(heldPose.p[0], heldPose.p[1], heldPose.p[2]);
+        cardMesh.rotation.set(heldPose.rot[0], heldPose.rot[1], heldPose.rot[2]);
+        cardMesh.scale.setScalar(heldPose.scale);
+      } else if (state.open) {
         // Open on the felt: center cleanly between both resting hands and tilt toward the player seat.
         cardMesh.position.set(
           OPEN_CARD_FELT_POSE.p[0],

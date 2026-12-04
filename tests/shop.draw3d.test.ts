@@ -3,14 +3,18 @@ import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { restPose } from "../src/hands/poses";
-import { TABLE } from "../src/scenes/table/layout";
+import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
 import type { ShopItemId } from "../src/shop/catalog";
 import {
+  ACTIVE_PROP_SLOTS,
   buildShopScene,
   CARD_HEIGHT_M,
   CARD_THICKNESS_M,
   CARD_WIDTH_M,
+  computeHeldCardPose,
   GRID_PRICE_FONT_RATIO,
+  HELD_CARD_PITCH_RAD,
+  HELD_CARD_SCALE,
   OPEN_CARD_FELT_POSE,
 } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
@@ -56,6 +60,7 @@ const makeMockCanvas = (width: number, height: number): RecordedCanvas => {
     save: vi.fn(),
     restore: vi.fn(),
     translate: vi.fn(),
+    rotate: vi.fn(),
     beginPath: vi.fn(),
     closePath: vi.fn(),
     moveTo: vi.fn(),
@@ -289,14 +294,184 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(drawer.cardMesh.position.z).toBeCloseTo(0.29, 5);
     expect(drawer.cardMesh.scale.x).toBeCloseTo(1, 5);
 
-    // 6. Held card in hand also follows hc.p directly at scale 1 even when open
+    // 6. Held card in hand switches to the eye-tilted reading pose clear of palm and rail
     world.things.list[0].heldBy = "right";
     drawer.draw(world, frame, gridBuyAgain, 200);
-    expect(drawer.cardMesh.position.x).toBeCloseTo(0.055, 5);
-    expect(drawer.cardMesh.scale.x).toBeCloseTo(1, 5);
+    const eyePos: readonly [number, number, number] = [0, config.seat.eyeHeightM, SEATS.You.at[1]];
+    const expectedHeld = computeHeldCardPose("right", world.hands.right.wrist.p, eyePos);
+    expect(drawer.cardMesh.position.x).toBeCloseTo(expectedHeld.p[0], 5);
+    expect(drawer.cardMesh.position.y).toBeCloseTo(expectedHeld.p[1], 5);
+    expect(drawer.cardMesh.position.z).toBeCloseTo(expectedHeld.p[2], 5);
+    expect(drawer.cardMesh.rotation.x).toBeCloseTo(HELD_CARD_PITCH_RAD, 5);
+    expect(drawer.cardMesh.scale.x).toBeCloseTo(HELD_CARD_SCALE, 5);
 
     drawer.dispose();
     expect(standIn.visible).toBe(true);
+  });
+
+  it("renders all 5 Fun and games tiles and all 7 Bad ideas tiles (including Hair tonic) in 4x2 grid", () => {
+    const stage = makeStage("film");
+    let recorded!: RecordedCanvas;
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => {
+        recorded = makeMockCanvas(w, h);
+        return recorded.canvas;
+      },
+    });
+    const world = makeWorldWithHouseCard(null);
+    const frame = makeFrame();
+
+    // Fun and games: 5 items ($30->$20, $10, $10, $30->$40, $40->$50)
+    drawer.draw(
+      world,
+      frame,
+      {
+        open: true,
+        pickedUpTonight: true,
+        category: "Fun and games",
+        view: "grid",
+        selectedItemId: null,
+      },
+      200,
+    );
+    expect(recorded.texts).toContain("Fun and games");
+    expect(recorded.texts.filter((t) => t === "$10").length).toBeGreaterThanOrEqual(2);
+    expect(recorded.texts).toContain("$20");
+    expect(recorded.texts).toContain("$40");
+    expect(recorded.texts).toContain("$50");
+
+    // Bad ideas: 7 items — must include the 7th item (Hair tonic: $20 struck -> $30)
+    recorded.texts.length = 0;
+    drawer.draw(
+      world,
+      frame,
+      {
+        open: true,
+        pickedUpTonight: true,
+        category: "Bad ideas",
+        view: "grid",
+        selectedItemId: null,
+      },
+      200,
+    );
+    expect(recorded.texts).toContain("Bad ideas");
+    // 7 tiles produce 7 current prices plus 3 struck prices = 10 "$" labels
+    const dollarLabels = recorded.texts.filter((t) => t.startsWith("$"));
+    expect(dollarLabels).toHaveLength(10);
+    expect(dollarLabels.filter((t) => t === "$30")).toHaveLength(3); // bottle_rocket, clippers, tonic
+    expect(dollarLabels.filter((t) => t === "$40")).toHaveLength(1); // extinguisher
+
+    drawer.dispose();
+  });
+
+  it("keeps held-in-hand left and right poses tilted toward the player eye and clear of fingers and table rim", () => {
+    const eyePos: readonly [number, number, number] = [0, config.seat.eyeHeightM, SEATS.You.at[1]];
+    const leftRest = restPose("left", config);
+    const rightRest = restPose("right", config);
+    const leftPose = computeHeldCardPose("left", leftRest.p, eyePos);
+    const rightPose = computeHeldCardPose("right", rightRest.p, eyePos);
+
+    for (const [side, pose, wrist] of [
+      ["left", leftPose, leftRest],
+      ["right", rightPose, rightRest],
+    ] as const) {
+      // Lifted above wrist and above table rail so fingers/rim cannot clip bottom edge
+      const bottomEdgeY = pose.p[1] - ((CARD_HEIGHT_M * pose.scale) / 2) * Math.sin(pose.rot[0]);
+      expect(bottomEdgeY).toBeGreaterThan(TABLE.feltY + TABLE.railRise + 0.05);
+      expect(pose.p[1]).toBeGreaterThan(wrist.p[1] + 0.05);
+
+      // Shifted inward from wrist and forward inside the felt radius
+      if (side === "right") {
+        expect(pose.p[0]).toBeLessThan(wrist.p[0]);
+        expect(pose.rot[1]).toBeLessThan(0); // gentle inward yaw toward eye
+      } else {
+        expect(pose.p[0]).toBeGreaterThan(wrist.p[0]);
+        expect(pose.rot[1]).toBeGreaterThan(0);
+      }
+      expect(Math.hypot(pose.p[0], pose.p[2])).toBeLessThan(TABLE.feltRadius - 0.08);
+      expect(pose.rot[0]).toBeCloseTo(HELD_CARD_PITCH_RAD, 5);
+      expect(pose.scale).toBeCloseTo(HELD_CARD_SCALE, 5);
+    }
+
+    // Exercise live left-hand draw path
+    const stage = makeStage("film");
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h).canvas,
+    });
+    const world = makeWorldWithHouseCard("left");
+    drawer.draw(
+      world,
+      makeFrame(),
+      {
+        open: true,
+        pickedUpTonight: true,
+        category: "Bad ideas",
+        view: "grid",
+        selectedItemId: null,
+      },
+      200,
+    );
+    const expectedLeft = computeHeldCardPose("left", world.hands.left.wrist.p, eyePos);
+    expect(drawer.cardMesh.position.x).toBeCloseTo(expectedLeft.p[0], 5);
+    expect(drawer.cardMesh.position.y).toBeCloseTo(expectedLeft.p[1], 5);
+    expect(drawer.cardMesh.position.z).toBeCloseTo(expectedLeft.p[2], 5);
+    drawer.dispose();
+  });
+
+  it("places all ACTIVE_PROP_SLOTS flush on the felt and clear of pot, glasses, chips, cards, ashtray, hands, and house card", () => {
+    expect(ACTIVE_PROP_SLOTS.length).toBeGreaterThanOrEqual(8);
+
+    // Every showcase prop has local bounding-box base flush on y = 0 so feltY sits without floating or sinking
+    for (const id of SHOWCASE_PROP_IDS) {
+      const prop = buildShopPropMesh(id);
+      const box = new THREE.Box3().setFromObject(prop);
+      expect(Math.abs(box.min.y)).toBeLessThanOrEqual(0.002);
+      disposeObject3D(prop);
+    }
+
+    const leftRest = restPose("left", config);
+    const rightRest = restPose("right", config);
+    const hazards: Array<{ name: string; x: number; z: number; minClear: number }> = [
+      { name: "pot", x: 0, z: 0, minClear: 0.19 },
+      { name: "open_house_card", x: OPEN_CARD_FELT_POSE.p[0], z: OPEN_CARD_FELT_POSE.p[2], minClear: 0.16 },
+      { name: "left_hand", x: leftRest.p[0], z: leftRest.p[2], minClear: 0.18 },
+      { name: "right_hand", x: rightRest.p[0], z: rightRest.p[2], minClear: 0.18 },
+    ];
+    for (const place of PLACES) {
+      if (place.on !== "felt" || place.id === "pot") continue;
+      const minClear =
+        place.id === "whiskey_bottle"
+          ? 0.13
+          : place.id === "ashtray" || place.id === "house_card"
+            ? 0.11
+            : 0.085;
+      if (place.parts.length > 0) {
+        for (let pi = 0; pi < place.parts.length; pi++) {
+          const part = place.parts[pi];
+          hazards.push({ name: `${place.id}[${pi}]`, x: part.at[0], z: part.at[1], minClear });
+        }
+      } else {
+        hazards.push({ name: place.id, x: place.at[0], z: place.at[1], minClear });
+      }
+    }
+
+    for (let i = 0; i < ACTIVE_PROP_SLOTS.length; i++) {
+      const s = ACTIVE_PROP_SLOTS[i];
+      // Inside felt with margin from wooden rail
+      expect(Math.hypot(s.x, s.z)).toBeLessThan(TABLE.feltRadius - 0.05);
+
+      // Pairwise separation between prop slots
+      for (let j = i + 1; j < ACTIVE_PROP_SLOTS.length; j++) {
+        const o = ACTIVE_PROP_SLOTS[j];
+        expect(Math.hypot(s.x - o.x, s.z - o.z)).toBeGreaterThanOrEqual(0.14);
+      }
+
+      // Clearance against every felt hazard in PLACES + pot + resting hands + open card
+      for (const h of hazards) {
+        const d = Math.hypot(s.x - h.x, s.z - h.z);
+        expect(d, `slot ${i} (${s.x}, ${s.z}) too close to ${h.name}`).toBeGreaterThanOrEqual(h.minClear);
+      }
+    }
   });
 
   it("spawns active 3D shop props from world.shop.bought and cleans up all resources on dispose()", () => {
