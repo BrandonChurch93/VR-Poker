@@ -82,6 +82,36 @@ export const HOUSE_CARD_LAYOUT = {
   detailBackY: 0.72,
 } as const;
 
+/**
+ * House card palette tokens calibrated for Join 37's overhead lamp + G3 [1.13, 0.93, 0.93] + ACES:
+ * keeps red channel < 245 even when the card lies flat (N.L = 1.0) directly under the lamp.
+ */
+export const CARD_PALETTE = {
+  cardBg: "#c4b28d",
+  tileBg: "#c2b08b",
+  tileBorder: "#8c7654",
+  crimson: "#841715",
+  crimsonDark: "#62100e",
+  activeTabBg: "#6c100e",
+  activeTabAccent: "#d8a848",
+  inactiveTabBg: "#b9a580",
+  hoverTileBg: "#cfbc94",
+  hoverInnerRing: "#e4d8be",
+  unaffordableBg: "#a18c6b",
+  unaffordableHoverBg: "#ad9876",
+  shortBadgeBg: "#5f110f",
+  ownedBadgeBg: "#1b4b2c",
+  ink: "#0d0805",
+  inkMuted: "#3e2e20",
+  penBlue: "#041038",
+  struckFill: "#a59070",
+  struckBorder: "#705a3e",
+  struckText: "#3a2c1d",
+  backFill: "#bca985",
+  creamText: "#e4d8be",
+  coffeeRing: "rgba(116, 76, 38, 0.16)",
+} as const;
+
 /** Converts a normalized top-left canvas rect (nx, ny, nw, nh) to a Three.js UV box [u0, v0, u1, v1]. */
 export const canvasNormRectToUvBox = (
   nx: number,

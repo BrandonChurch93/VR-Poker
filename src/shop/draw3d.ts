@@ -7,6 +7,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { SEATS, TABLE } from "../scenes/table/layout";
 import {
   applyHouseCardHoverHit,
+  CARD_PALETTE,
   getHouseCardLayout,
   hitTestHouseCardUv,
   uvBoxToCanvasRect,
@@ -25,6 +26,7 @@ export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
 export {
   applyHouseCardHoverHit,
   canvasNormRectToUvBox,
+  CARD_PALETTE,
   getHouseCardLayout,
   hitTestHouseCardUv,
   HOUSE_CARD_LAYOUT,
@@ -181,33 +183,6 @@ const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
   tonic: 25,
 };
 
-// Calibrated for Join 37's overhead lamp + G3 [1.13, 0.93, 0.93] + ACES:
-// keeps red channel < 245 even when the card lies flat (N.L = 1.0) directly under the lamp.
-export const CARD_PALETTE = {
-  cardBg: "#c4b28d",
-  tileBg: "#c2b08b",
-  tileBorder: "#8c7654",
-  crimson: "#841715",
-  crimsonDark: "#62100e",
-  activeTabBg: "#6c100e",
-  activeTabAccent: "#d8a848",
-  inactiveTabBg: "#b9a580",
-  hoverTileBg: "#cfbc94",
-  hoverInnerRing: "#e4d8be",
-  unaffordableBg: "#a18c6b",
-  unaffordableHoverBg: "#ad9876",
-  shortBadgeBg: "#5f110f",
-  ownedBadgeBg: "#1b4b2c",
-  ink: "#0d0805",
-  inkMuted: "#3e2e20",
-  penBlue: "#041038",
-  struckFill: "#a59070",
-  struckBorder: "#705a3e",
-  struckText: "#3a2c1d",
-  backFill: "#bca985",
-  creamText: "#e4d8be",
-  coffeeRing: "rgba(116, 76, 38, 0.16)",
-} as const;
 const PALETTE = CARD_PALETTE;
 
 const roundRect = (
