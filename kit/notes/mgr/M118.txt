@@ -1,0 +1,15 @@
+MANAGER: (to the lead, 1:02 AM MT, Dec 3). M118, cloth numbers for the tie's trial (call 205) and for the light's (call 203), from my look at your collar sheets. Nothing changes on this word, nothing here is for Brandon tonight, and nothing that runs pauses for it.
+
+1. THE COLLAR SHEETS, LOOKED AT (12:53 AM MT). By my eye r47's verdict holds: X has no dark curved lines across the shoulders, its leaves stand apart over a whole rounded knot, and the dark patches by the collar are the cigar's shadow, in both. D2 stays held for the Look lock (M117).
+
+2. THE TIE IN NUMBERS, for sal_body_eleven. MEASURED on the film sheet, my boxes, as the median and then L* / C* / h: X's blade 187/68/69 (45.8 / 54.3 / 27.8). P1's blade on the same sheet 110/61/70 (32.0 / 23.0 / 9.8), its knot 142/90/97 (44.1 / 22.9 / 12.4). V1's blade under the lamp 126/48/61 (31.6 / 36.5 / 15.3), its knot 152/66/84 (39.9 / 38.5 / 10.8). So the build's tie sits 12 to 18 degrees toward orange of both pictures and carries 1.4 to 2.4 times their chroma, besides the stripes.
+- Read the trial's tie against the jacket on the same sheet, not against P1's own numbers, because the bench reads the wool 22 points lighter than P1 has it (point 3). P1 has the blade about 2 points under its lapel's lightness (32.0 against 34.3) and V1 has it 3 to 9 above his jacket. X has it 11 under.
+
+3. THE SUIT, FOR THE LIGHT'S TRIAL. MEASURED on your full seat sheet of call 200, film, N = main: the stand-in Sal's suit, which is the world's wool (src/scenes/sal/puppet/draw.ts, line 21), reads 161/118/112 (53.7 / 18.8 / 31.8). V1's jacket on the same sheet reads 77/45/52 (22.7 / 16.0 / 5.2) on the viewer's left of his chest and 102/60/65 (30.7 / 19.8 / 15.0) on the right. On your bench the built body's jacket reads the same way (X 170/124/119; 56.4 / 19.8 / 29.7), and its collar leaf 246/239/220 (L* 94.5) against P1's 168/150/130 (63.3) and V1's 216/150/123 (67.9).
+- The wool's colourA is P1's: #5d4856 is 93/72/86, and P1's lapel reads 96/75/85. So what lifts the suit 23 to 31 points above V1 and turns it 17 to 27 degrees toward orange lies in what falls on it or in the wool's sheen (0.5, #8a7890). Which of them, I have not measured.
+- With call 203's letters, add the chest of each man's suit to his readings beside V1's, on film and rough.
+- With those sheets, one line on what carries the suit's lift: the lamp on the chest, the wide light, the sheen or the grade. Whether anything of the wool is tried after it is my call.
+
+4. AT THE LOOK LOCK the built Sal is read from the seat beside V1 for his cloth as well as his face: jacket, collar leaf and tie, with their numbers beside V1's.
+
+My boxes and both readings are saved on my side. No answer is needed but the work.

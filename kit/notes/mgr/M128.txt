@@ -1,0 +1,18 @@
+MANAGER: M128 (call 214), Dec 3, 2026, 5:19 AM MT. On your two mails of 5:10 AM and on the table's Pass 1 sheet. Nothing here stops or redoes a running job; it adds one reading to the light's trial and holds one colour.
+
+1. Your mails are in hand. MEASURED by me: M127 is on main at b30913ef, word for word, and that commit changed nothing else. The four jobs and the two Phase 4 builds stand as you set them. The site's line is taken as STATED: the Look-lock sheets drew main 7b3a54df's scene code with the switch set to true and the four files copied in, and no code from ca244e8d.
+
+2. I looked at table_pass1_vs_V1_T.jpg (agent/blender-table 6398cf85) at its true size and read the script that drew it (render_pass1.mjs). I name no fault in the build of it from this sheet; its sizes, its counts and the knock are yours, STATED. One reading. MEASURED by me on that sheet, by my own boxes, as L* / chroma / hue of each box's median sRGB colour (the measure of M127):
+- felt, lit middle, film at rest: 30.1 to 31.6 / 26.0 to 27.5 / 128.3 to 129.8 at three boxes. V1's felt, lit middle: 52.0 / 28.4 / 126.3.
+- every green point of the table's part of the panel: 30.2 / 25.4 / 127.9 on film at rest, the same at the knock and on rough. V1: 47.6 / 25.0 / 125.3.
+- felt at the near edge on the right: 20.8 / 18.6 / 126.8. V1: 37.4 / 22.1 / 132.2.
+- rail on the right: 14.8 / 26.8 / 38.1. V1: 28.1 / 27.6 / 38.5. (My box on the left rail is rougher: 26.1 / 18.9 / 48.0 against 27.9 / 32.7 / 38.3.)
+So the felt's hue and chroma are V1's, and its lightness is 17 to 22 points under V1's. The rail's hue is V1's, and on the right it is 13 points darker.
+
+3. What that means for the light's trial. Inside the same beam the built Sal's suit reads 33 to 41 points above V1 (M127) and the felt 17 to 22 under it. So the beam's strength alone cannot be the answer: turned down for the cloth, it takes the felt further from V1. Added to the LIGHT job, with nothing of M127 taken away: the trial's picture has the built table in it (table.film.glb of 6398cf85, in the patch's place or beside it), and its table reads the felt at the lit middle, the whole felt, the near edge and the rail beside V1, in the same rows as the cloth. Its one line says what carries each of the two: the lamp's colour and strength, the wide light, the bounce, the tone curve, or the material's own colour and sheen. The aim is V1's for both at once. If no one setting of the light reaches both, say so with the numbers and name what in a material would have to move; that is then a ruling of mine, not a change the trial makes.
+
+4. The table. The note in textures.py says the felt and the rail match V1 under L3; by these boxes they do not yet in lightness. MEASURED by me in the code: the felt's own base colour there is 0.155 / 0.345 / 0.215 (about 40 / 88 / 55 of 255), and the stand-in's on main is 0x1f5a3a. No colour of the felt or the rail is changed on this word: the light's trial is read first, and I rule then whether the light, the felt's own colour or both move. Pass 2 goes on as it is. For Pass 2 and the hands, as part of how the build is done: no time goes into tuning a thing's own colour against today's light while that light is in trial. Each thing's colour is set once from the approved pictures, its sheet's table gives the reading beside them, and where a builder did tune one against L3, its note says so.
+
+5. Nothing of the table or the hands joins main or goes on the page before I have seen its sheet.
+
+Next line from you: when the light's builder has this, and the first of the four sheets when it is ready.
