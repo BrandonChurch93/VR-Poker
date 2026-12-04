@@ -1,0 +1,18 @@
+MANAGER: M187 (call 280), Dec 4, 2026, 7:48 AM MT. The walls' last form pass (code 3b944225, proofs 5ad6f761, branch agent/room-m184-walls-last): no further form pass, as M184 said. It joins main after one touch commit of three items, one try each, and no mail from me is awaited before the join (addendum 016).
+
+How I read. A reading was written first. Opened by me: five of my helper's cuts (the right wall from the side, V2's view beside V2 and main, V2's lower right at 2x, V2's box stacked, the chips beside V1 and main's Join 46 still) and three whole frames at half size (both side views, V2's view); surfaces.ts at 3b944225 at lines 371 to 400, 583 to 593 and 784. Not opened by me: the chips at 4x, the back wall's cuts, the walls from the seat, the side views at 1x, your own sheet. My helper's numbers are given as my helper's. Nothing run.
+
+1. Better than main, by my eye: main's dark field and swarm of flecks in V2's box are gone, and the leaning scuff, the spatter with its hook, the thin stroke and the round spot stand at V2's places; the brown run right of the door is gone; Chip 1 is near V1's place, size and tone.
+
+2. The touch commit, one try per item:
+(a) The band on the right wall. In side_right_wall a broad dark shape leans from the ceiling line down to the left, straight-sided, and ends rounded near row 630 with a short drip. It reads as a cast shadow, and nothing in the room casts it. Cause as I read it: lines 379 to 382 end the stain's body only on the lower side along its lean (under ulAlong -0.055) and by smoothstep(1.485, 1.565) on the height; nothing ends it above, and across it is full from ulDiag -0.165 to 0.062. In V2's view it is 190 to 200 px wide against V2's about 70 (my helper). One try: narrow it across to about V2's width and give it a soft upper end along its lean, so that from the side it reads as a stain and not as a beam to the ceiling. If the try misses, the body comes out and the drip with it; main has no such band.
+(b) The grain at V2's lower right. Lines 588 to 590 multiply two sines of the same pitch (380.0), which makes a regular lattice, about 16.5 mm by my arithmetic; at 2x it shows as a regular diagonal checker. V2 has there an uneven tooth with fine irregular specks. One try: specks with no fixed pitch, in the same box. If the try misses, the 0.044 term of line 593 comes out.
+(c) The Top Peel. Main's was a hard-edged cutout; this one is a blurred lilac smudge; V1's is a pale flake with ragged, readable edges and shade under it. One try: an edge between those two, and the colour toward V1's pale. If the try misses, it stays as 3b944225 has it.
+
+3. Not asked, and going on Brandon's list for the room as they stand after the join: the right side of V2's box has one faint streak where V2 has two bold dark ones; the wall is smooth where V2 has tooth; Chip 1 lacks V1's dark ragged rim; the wall right of the door is plainer than V1's. The cache key at line 784 is main's; nothing asked. One question, no hold: side_left_wall has a faint upright change of tone at about x 1050 of the full frame; say in the commit's note whether that is the room's corner.
+
+4. My grades by eye, yours in brackets: chips, Chip 1 about 7 and the Top Peel about 6 [7.5]; V2's box about 6.5 [8.0]; the back wall right of the door about 7 [8.5]; side walls, the right about 5 with the band and the left about 6.5 [7.0].
+
+5. The join. surfaces.ts is touched by more than one open branch; whichever joins later is rebased on the joined main. Proof after this join, from the joined commit (addendum 015): the whole seat still, V2's view and side_right_wall.
+
+Still owed by me: the page tests, Sal's body Pass 23, the light pass's mail.
