@@ -1,0 +1,232 @@
+{
+ "man": "sal",
+ "standing": "derived working input (lead, Dec 4, 3:00 PM MT). NOT approved pictures.",
+ "source": "message from the lead (/root), Dec 4, 2026, 3:01 PM MT",
+ "model": "Nano Banana Pro (STATED by the lead)",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "apose_front.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Sal A-pose front, rest face, no cigar, no smoke",
+   "lead_file": "VR Poker - WS1 Sal A-Pose Front - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WS1.png",
+   "sha256_of_copy": "dfa1ab440ef12dc3c7e6f6c1197576c070f3fbd765bd2b46c30cbd4e0738fdc0",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 904,
+    "backdrop_keyed_px_that_matte_kept": 10290
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    203.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    243,
+    89,
+    1804,
+    1964
+   ],
+   "scale": 1.0,
+   "canvas": 2026,
+   "placed_at": [
+    232,
+    75
+   ],
+   "content": [
+    1561,
+    1875
+   ],
+   "arms": {
+    "man_top_row": 90,
+    "man_bottom_row": 1962,
+    "man_height_px": 1872,
+    "rows_looked_at": [
+     464,
+     1550
+    ],
+    "picture_left_arm_is_his_right": {
+     "gap_opens_at_row": 766,
+     "gap_opens_at_fraction_of_height": 0.361,
+     "last_gap_row": 1299,
+     "clear_rows": 534,
+     "touching_rows_above_the_gap_from_20pct": 302,
+     "gap_px_median": 171.5,
+     "gap_px_max": 453,
+     "gap_px_at_quarter_points": [
+      114,
+      208,
+      18
+     ]
+    },
+    "picture_right_arm_is_his_left": {
+     "gap_opens_at_row": 767,
+     "gap_opens_at_fraction_of_height": 0.362,
+     "last_gap_row": 1300,
+     "clear_rows": 534,
+     "touching_rows_above_the_gap_from_20pct": 303,
+     "gap_px_median": 171.5,
+     "gap_px_max": 455,
+     "gap_px_at_quarter_points": [
+      114,
+      208,
+      19
+     ]
+    },
+    "note": "rows are in the view box before trimming; above gap_opens_at_row the sleeve touches the trunk (0 px clear)"
+   },
+   "bytes": 3353198,
+   "sha256": "10b62edaf6c9ba1f7d7a31021744a3b57a4e3f72b37f31105098597e223d3c15"
+  },
+  "apose_back.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Sal A-pose back",
+   "lead_file": "VR Poker - WS2 Sal A-Pose Back - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WS2.png",
+   "sha256_of_copy": "2a3de93b8bdee64cadc71083cfc405e6e014a6ef546e390a0c50ac40a1a429c8",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 930,
+    "backdrop_keyed_px_that_matte_kept": 10600
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    204.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    266,
+    88,
+    1781,
+    1962
+   ],
+   "scale": 1.0,
+   "canvas": 2024,
+   "placed_at": [
+    254,
+    75
+   ],
+   "content": [
+    1515,
+    1874
+   ],
+   "bytes": 3248633,
+   "sha256": "3c670438d48bbf47cfdc504ccb2da3b32323499a2ccd2ddc9c7ee7af77142afe"
+  },
+  "right.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Sal right side, arms down",
+   "lead_file": "VR Poker - WS3 Sal Right Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WS3.png",
+   "sha256_of_copy": "4c0422f4fc8fe37cd46f5eaf5ace705788d11b3d9b65a04ce5cdd978f91e94cd",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 472,
+    "backdrop_keyed_px_that_matte_kept": 7086
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    205.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    743,
+    88,
+    1305,
+    1962
+   ],
+   "scale": 1.0,
+   "canvas": 2024,
+   "placed_at": [
+    731,
+    75
+   ],
+   "content": [
+    562,
+    1874
+   ],
+   "bytes": 1620478,
+   "sha256": "b34f75d9de5b89eccbc93ca21982161759763e1bbf76433d69ac3f4543106676"
+  },
+  "head_front.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Sal head front, cigar removed",
+   "lead_file": "VR Poker - WS4 Sal Head Front No Cigar - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WS4.png",
+   "sha256_of_copy": "3b8e64321237fb0b55461e4c9d1e0ba34541a23b9ea81948bf2c9dd2e9275025",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 954,
+    "backdrop_keyed_px_that_matte_kept": 11123
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    205.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    58,
+    377,
+    1989,
+    1675
+   ],
+   "scale": 1.0,
+   "canvas": 2086,
+   "placed_at": [
+    77,
+    394
+   ],
+   "content": [
+    1931,
+    1298
+   ],
+   "bytes": 2863232,
+   "sha256": "9b036ddb4517d7932c1a5979bcdac1af15f0de4ea99ef6e68bacdbbeff5c8ca0"
+  },
+  "head_right.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Sal head right side at rest, mouth closed, no cigar",
+   "lead_file": "VR Poker - WS5 Sal Head Right Side At Rest - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WS5.png",
+   "sha256_of_copy": "0348d3ebbc09120bfc303a5422cc73cb5bd7bc12cc1eae2a67d5f11a0f9cb7f5",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 37186,
+    "backdrop_keyed_px_that_matte_kept": 294757
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    205.0,
+    210.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    138,
+    179,
+    1711,
+    1879
+   ],
+   "scale": 1.0,
+   "canvas": 1836,
+   "placed_at": [
+    131,
+    68
+   ],
+   "content": [
+    1573,
+    1700
+   ],
+   "bytes": 3256805,
+   "sha256": "77204bb7baa75eb85c71ccd6ec4e909640dc17bdd8f8fdbbb9a51cd663d8612a"
+  }
+ }
+}

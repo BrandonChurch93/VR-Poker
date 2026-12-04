@@ -1,0 +1,158 @@
+{
+ "man": "vince",
+ "standing": "derived working input (lead, Dec 4, 3:00 PM MT). NOT approved pictures.",
+ "source": "message from the lead (/root), Dec 4, 2026, 3:01 PM MT",
+ "model": "Nano Banana Pro (STATED by the lead)",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "apose_front.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Vince A-pose front, no toothpick (take 2)",
+   "lead_file": "VR Poker - WV1 Vince A-Pose Front - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WV1.png",
+   "sha256_of_copy": "8542973cff27dde7e311c7719bf352cbec748f7756402126c68c2ff31786cd4c",
+   "take": 2,
+   "white_part_fixes": {
+    "tinted_px_added": 1794,
+    "backdrop_keyed_px_that_matte_kept": 11110
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    205.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    435,
+    83,
+    1613,
+    1963
+   ],
+   "scale": 1.0,
+   "canvas": 2030,
+   "placed_at": [
+    426,
+    75
+   ],
+   "content": [
+    1178,
+    1880
+   ],
+   "arms": {
+    "man_top_row": 84,
+    "man_bottom_row": 1961,
+    "man_height_px": 1877,
+    "rows_looked_at": [
+     459,
+     1548
+    ],
+    "picture_left_arm_is_his_right": {
+     "gap_opens_at_row": 808,
+     "gap_opens_at_fraction_of_height": 0.386,
+     "last_gap_row": 1358,
+     "clear_rows": 551,
+     "touching_rows_above_the_gap_from_20pct": 349,
+     "gap_px_median": 86.0,
+     "gap_px_max": 289,
+     "gap_px_at_quarter_points": [
+      67,
+      124,
+      182
+     ]
+    },
+    "picture_right_arm_is_his_left": {
+     "gap_opens_at_row": 811,
+     "gap_opens_at_fraction_of_height": 0.387,
+     "last_gap_row": 1358,
+     "clear_rows": 548,
+     "touching_rows_above_the_gap_from_20pct": 352,
+     "gap_px_median": 88.0,
+     "gap_px_max": 294,
+     "gap_px_at_quarter_points": [
+      68,
+      123,
+      185
+     ]
+    },
+    "note": "rows are in the view box before trimming; above gap_opens_at_row the sleeve touches the trunk (0 px clear)"
+   },
+   "bytes": 2830010,
+   "sha256": "3ffcf0044244baee42052a323e3f37469de48cf528d4d0db14609c8acdec931c"
+  },
+  "apose_back.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Vince A-pose back (take 2)",
+   "lead_file": "VR Poker - WV2 Vince A-Pose Back - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WV2.png",
+   "sha256_of_copy": "bdd89cb1a257b9dfb3c5df1a79726c30807c759e514727421c5da548eec197f8",
+   "take": 2,
+   "white_part_fixes": {
+    "tinted_px_added": 1539,
+    "backdrop_keyed_px_that_matte_kept": 9102
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    206.0,
+    204.0,
+    207.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    441,
+    82,
+    1608,
+    1964
+   ],
+   "scale": 1.0,
+   "canvas": 2034,
+   "placed_at": [
+    433,
+    76
+   ],
+   "content": [
+    1167,
+    1882
+   ],
+   "bytes": 3089614,
+   "sha256": "95b6df40143c20b141f6bda5a6258a6894705cb0bd821550ed557944b1ab7d3b"
+  },
+  "left.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Vince left side, arms down",
+   "lead_file": "VR Poker - WV3 Vince Left Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WV3.png",
+   "sha256_of_copy": "44a45274f9c157cc5f32216a5ea41acafb8f4e305bb78785a8e282fd31a57c6a",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 440,
+    "backdrop_keyed_px_that_matte_kept": 4972
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    204.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    807,
+    87,
+    1243,
+    1963
+   ],
+   "scale": 1.0,
+   "canvas": 2026,
+   "placed_at": [
+    795,
+    75
+   ],
+   "content": [
+    436,
+    1876
+   ],
+   "bytes": 1424267,
+   "sha256": "ae82548cbb8791219865719223b3d796b9e6d2529a2de66d31ca63e6f13110c5"
+  }
+ }
+}

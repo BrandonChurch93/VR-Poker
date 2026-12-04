@@ -1,0 +1,195 @@
+{
+ "man": "donnie",
+ "standing": "derived working input (lead, Dec 4, 3:00 PM MT). NOT approved pictures.",
+ "source": "message from the lead (/root), Dec 4, 2026, 3:01 PM MT",
+ "model": "Nano Banana Pro (STATED by the lead)",
+ "cut_out": "cutout.py: rembg isnet-general-use + tint key + guided filter; not enlarged",
+ "files": {
+  "apose_front.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Donnie A-pose front, mouth closed",
+   "lead_file": "VR Poker - WD1 Donnie A-Pose Front - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WD1.png",
+   "sha256_of_copy": "fd864d297235b3664d56d64a3e839d24afdf7a3d50d96ba5feb1cc7808a0b9ec",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 1676,
+    "backdrop_keyed_px_that_matte_kept": 13972
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    203.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    299,
+    87,
+    1750,
+    1952
+   ],
+   "scale": 1.0,
+   "canvas": 2014,
+   "placed_at": [
+    281,
+    74
+   ],
+   "content": [
+    1451,
+    1865
+   ],
+   "arms": {
+    "man_top_row": 88,
+    "man_bottom_row": 1947,
+    "man_height_px": 1859,
+    "rows_looked_at": [
+     459,
+     1538
+    ],
+    "picture_left_arm_is_his_right": {
+     "gap_opens_at_row": 771,
+     "gap_opens_at_fraction_of_height": 0.367,
+     "last_gap_row": 1234,
+     "clear_rows": 464,
+     "touching_rows_above_the_gap_from_20pct": 312,
+     "gap_px_median": 117.5,
+     "gap_px_max": 414,
+     "gap_px_at_quarter_points": [
+      105,
+      221,
+      332
+     ]
+    },
+    "picture_right_arm_is_his_left": {
+     "gap_opens_at_row": 772,
+     "gap_opens_at_fraction_of_height": 0.368,
+     "last_gap_row": 1234,
+     "clear_rows": 463,
+     "touching_rows_above_the_gap_from_20pct": 313,
+     "gap_px_median": 125.0,
+     "gap_px_max": 411,
+     "gap_px_at_quarter_points": [
+      95,
+      220,
+      330
+     ]
+    },
+    "note": "rows are in the view box before trimming; above gap_opens_at_row the sleeve touches the trunk (0 px clear)"
+   },
+   "bytes": 3598265,
+   "sha256": "ac654912d44b0d57da50572ffcefeac17960ada4642db23272813cfc3739887f"
+  },
+  "apose_back.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Donnie A-pose back",
+   "lead_file": "VR Poker - WD2 Donnie A-Pose Back - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WD2.png",
+   "sha256_of_copy": "b0bf13c2278fe6ee6708dafb5d7d3a8d17f785ac1578d5202a976f330d369e0d",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 1681,
+    "backdrop_keyed_px_that_matte_kept": 10727
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    204.0,
+    209.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    301,
+    87,
+    1749,
+    1957
+   ],
+   "scale": 1.0,
+   "canvas": 2020,
+   "placed_at": [
+    286,
+    75
+   ],
+   "content": [
+    1448,
+    1870
+   ],
+   "bytes": 3726352,
+   "sha256": "ca94228b6f72fdaa8949af703b347b973192fdedb20abf44007518bf52660e92"
+  },
+  "left.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Donnie left side, arms down",
+   "lead_file": "VR Poker - WD3 Donnie Left Side - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WD3.png",
+   "sha256_of_copy": "ee3fd55552bc3ce9d3d03acc82e05ee5e8c3f25bc7e2d33f57918295f2133520",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 506,
+    "backdrop_keyed_px_that_matte_kept": 8795
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    205.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    817,
+    85,
+    1231,
+    1956
+   ],
+   "scale": 1.0,
+   "canvas": 2022,
+   "placed_at": [
+    804,
+    75
+   ],
+   "content": [
+    414,
+    1871
+   ],
+   "bytes": 1503755,
+   "sha256": "704439d6e0bf63400ac5945ac62feea55c41756592119e28a857ff23aff98ec3"
+  },
+  "head_left.png": {
+   "standing": "derived working input (lead, Dec 4, 3:00 PM MT)",
+   "what": "Donnie head left side at rest",
+   "lead_file": "VR Poker - WD4 Donnie Head Left Side At Rest - 2048x2048.png",
+   "copy": "/tmp/derived_copy/WD4.png",
+   "sha256_of_copy": "ff6626fe65da9ba872489b2e7747d59ba4e6973b7fc28aa9b8b4a8c57d2ca14f",
+   "take": 1,
+   "white_part_fixes": {
+    "tinted_px_added": 851,
+    "backdrop_keyed_px_that_matte_kept": 7008
+   },
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    203.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    410,
+    222,
+    1773,
+    1837
+   ],
+   "scale": 1.0,
+   "canvas": 1744,
+   "placed_at": [
+    190,
+    64
+   ],
+   "content": [
+    1363,
+    1615
+   ],
+   "bytes": 3278437,
+   "sha256": "b6e62090254c0a971e02443bda4b865f06f2b8907ec048469aa02bc21789f933"
+  }
+ }
+}
