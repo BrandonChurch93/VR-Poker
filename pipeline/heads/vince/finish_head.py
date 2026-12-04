@@ -243,13 +243,37 @@ stris = tris_of([p for p in polys if skin[p[0]]])
 LID_T = np.zeros(len(sk_i))                          # how far a skin point is held off the ball beyond the gap (set after the sculpt)
 
 
-def clear_balls(P):
+AHEAD = np.array([0.0, -1.0, 0.0])
+TURN = LOOK["eyeTurnDegrees"]
+
+
+def gaze_of(k):
+    """the way each eye looks when shape k is at 1: an eyeLook shape turns its own eye as the page does (src/faces)."""
+    g = {"L": AHEAD, "R": AHEAD}
+    if k and k.startswith("eyeLook"):
+        side = "L" if k.endswith("Left") else "R"
+        way = k[len("eyeLook"):-len("Left" if side == "L" else "Right")]
+        pitch = math.radians({"Down": TURN["down"], "Up": -TURN["up"]}.get(way, 0.0))
+        yaw = math.radians((1.0 if side == "L" else -1.0) * {"Out": TURN["out"], "In": -TURN["in"]}.get(way, 0.0))
+        g[side] = np.array([math.cos(pitch) * math.sin(yaw), -math.cos(pitch) * math.cos(yaw), -math.sin(pitch)])
+    return g
+
+
+def cornea(dh, g):
+    """how far the ball's clear dome over the iris stands off the ball along the unit rays dh, when the eye looks along g."""
+    ang = np.arccos(np.clip(dh @ g, -1.0, 1.0))
+    lim = math.radians(E["irisHalfAngleDeg"] + E["corneaPastIrisDeg"])
+    return np.where(ang < lim, E["corneaBulgeM"] * np.cos(0.5 * math.pi * ang / lim) ** 2, 0.0)
+
+
+def clear_balls(P, k=None):
     P = P.copy()
     n = 0
-    for e in eyes.values():
+    gz = gaze_of(k)
+    for s_, e in eyes.items():
         d = P[sk_i] - e["c"]
         r = np.linalg.norm(d, axis=1)
-        least = e["r"] + E["lidGapM"] + LID_T
+        least = e["r"] + E["lidGapM"] + LID_T + cornea(d / np.maximum(r, 1e-9)[:, None], gz[s_])
         inside = r < least
         P[sk_i[inside]] = e["c"] + d[inside] / np.maximum(r[inside], 1e-9)[:, None] * least[inside, None]
         n += int(inside.sum())
@@ -270,6 +294,48 @@ for k in ("eyeBlinkLeft", "eyeBlinkRight"):
 
 for k, w in SC["restMix"].get("shapes", {}).items():
     V = V + w * shapes[k]
+
+# ------------------------------------------------------------------ the nostrils are closed over, as a clay nose has none
+# The template's nostrils are pockets 30 to 40 mm deep. A skin point of the nose is in a pocket when most lines from it
+# towards the front and below meet skin again within rayReachM. Those points are drawn on to the sheet that spans the
+# pocket's rim (each the mean of its neighbours, the rim held), so the nose's under-side is whole. Shapes keep their moves.
+NS = SC["nostrils"]
+stris = tris_of([p for p in polys if skin[p[0]]])
+nb = NS["box"]
+in_nose = skin & (np.abs(V[:, 0]) < nb["xHalfM"]) & (V[:, 2] > nb["zM"][0]) & (V[:, 2] < nb["zM"][1]) & (V[:, 1] < nb["frontOfYM"])
+ni = np.where(in_nose)[0]
+ntr = stris[in_nose[stris].any(1)]
+ax_ = np.array(NS["towards"], dtype=float); ax_ /= np.linalg.norm(ax_)
+u_ = np.cross(ax_, [1.0, 0.0, 0.0]); u_ /= np.linalg.norm(u_); v_ = np.cross(ax_, u_)
+rays = [ax_] + [math.cos(math.radians(t)) * ax_ + math.sin(math.radians(t)) * (math.cos(f) * u_ + math.sin(f) * v_)
+                for t, nf in ((25, 6), (50, 10)) for f in np.arange(nf) * 2 * math.pi / nf]
+tA = V[ntr[:, 0]]; tE1 = V[ntr[:, 1]] - tA; tE2 = V[ntr[:, 2]] - tA
+blocked = np.zeros(len(ni))
+for dr in rays:
+    O = V[ni] + dr * 3e-4
+    pv = np.cross(dr, tE2)                                    # one ray direction against every triangle
+    det = (tE1 * pv).sum(1)
+    ok = np.abs(det) > 1e-14
+    det = np.where(ok, det, 1.0)
+    tv = O[:, None, :] - tA[None]
+    uu = (tv * pv[None]).sum(2) / det
+    qv = np.cross(tv, tE1[None])
+    vv = (qv * dr).sum(2) / det
+    tt = (qv * tE2[None]).sum(2) / det
+    hit = ok[None] & (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt > 0) & (tt < NS["rayReachM"])
+    blocked += hit.any(1)
+pocket = np.zeros(len(V), dtype=bool); pocket[ni[blocked / len(rays) >= NS["blockedShare"]]] = True
+nbrs = {int(i): set() for i in np.where(pocket)[0]}
+for t in ntr:
+    for a_ in t:
+        if pocket[a_]:
+            nbrs[int(a_)].update(int(b_) for b_ in t if b_ != a_)
+before_n = V[pocket].copy()
+for _ in range(NS["rounds"]):
+    for i, nn in nbrs.items():
+        V[i] = V[list(nn)].mean(0)
+REC["nostrils"] = {"pointsInPockets": int(pocket.sum()), "ofNosePoints": int(len(ni)), "farthestMoveM": float(np.linalg.norm(V[pocket] - before_n, axis=1).max()) if pocket.any() else 0.0}
+lap(f"nostrils closed: {int(pocket.sum())} points")
 
 # ------------------------------------------------------------------ the clay sculpt, on the rest only (marks stay as the face moves)
 face = sk_i[V[sk_i, 1] < 0.07]
@@ -371,7 +437,7 @@ for k in list(shapes):
     d = shapes[k]
     if not np.abs(d[sk_i]).any():
         continue
-    P, n = clear_balls(V0 + d)
+    P, n = clear_balls(V0 + d, k)
     shapes[k] = P - V
     shapes[k][np.linalg.norm(shapes[k], axis=1) < LOOK["deltaFloorM"]] = 0.0
 # the blink is lengthened until no eyeball shows at 1 (his lids hang over a larger ball than the template's)
@@ -841,11 +907,15 @@ def stretch_table():
 REC["stretch"] = stretch_table()
 
 
-def balls_through(P):
+def balls_through(P, k=None):
+    """skin points inside an eyeball (its clear dome over the iris counted, turned as shape k turns the eye)."""
     n, deep = 0, 0.0
-    for e in eyes.values():
-        r = np.linalg.norm(P[skin2] - e["c"], axis=1)
-        n += int((r < e["r"] - 1e-6).sum()); deep = max(deep, float((e["r"] - r).max()))
+    gz = gaze_of(k)
+    for s_, e in eyes.items():
+        d = P[skin2] - e["c"]
+        r = np.linalg.norm(d, axis=1)
+        rb = e["r"] + cornea(d / np.maximum(r, 1e-9)[:, None], gz[s_])
+        n += int((r < rb - 1e-6).sum()); deep = max(deep, float((rb - r).max()))
     return n, max(deep, 0.0)
 
 
@@ -863,7 +933,7 @@ for side, e in eyes.items():
 REC["lids"] = lids
 bt = [dict(shape="(rest)", points=balls_through(allV)[0], deepest_mm=round(balls_through(allV)[1] * 1000, 3))]
 for k in NAMES:
-    n, dp = balls_through(allV + allshapes[k])
+    n, dp = balls_through(allV + allshapes[k], k)
     if n:
         bt.append(dict(shape=k, points=n, deepest_mm=round(dp * 1000, 3)))
 REC["eyeballThroughLid"] = bt
@@ -881,7 +951,7 @@ np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.asty
                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
 GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
-       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg")},
+       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg")},
        "colours": {k: [float(x) for x in v] for k, v in COL.items()},
        "toothpick": {"a0": [float(x) for x in a0], "axis": [float(x) for x in axis], "lengthM": TP["lengthM"], "insideM": TP["insideM"], "radiusM": TP["radiusM"], "sides": TP["sides"],
                      "ride": {k: [float(x) for x in v] for k, v in ride.items() if np.linalg.norm(v) > 1e-5}},

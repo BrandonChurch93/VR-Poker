@@ -87,11 +87,13 @@ def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None):
 def ball(r, rings, cols=24):
     V, P, M = [], [], []
     ia, pa = math.radians(GEO["eye"]["irisHalfAngleDeg"]), math.radians(GEO["eye"]["pupilHalfAngleDeg"])
-    th_all = [0.0, pa * 0.5, pa, pa + (ia - pa) * 0.5, ia] + [ia + (math.pi - ia) * (i + 1) / rings for i in range(rings)]
+    ca, cb = ia + math.radians(GEO["eye"]["corneaPastIrisDeg"]), GEO["eye"]["corneaBulgeM"]
+    th_all = [0.0, pa * 0.5, pa, pa + (ia - pa) * 0.5, ia, ca] + [ca + (math.pi - ca) * (i + 1) / rings for i in range(rings)]
     for th in th_all:                              # pole on -Y: the way he looks
+        rr = r + (cb * math.cos(0.5 * math.pi * th / ca) ** 2 if th < ca else 0.0)        # the clear dome over the iris (finish_head.py cornea)
         for j in range(cols):
             ph = 2 * math.pi * j / cols
-            V.append((r * math.sin(th) * math.cos(ph), -r * math.cos(th), r * math.sin(th) * math.sin(ph)))
+            V.append((rr * math.sin(th) * math.cos(ph), -rr * math.cos(th), rr * math.sin(th) * math.sin(ph)))
     for i in range(len(th_all) - 1):
         for j in range(cols):
             if i == 0:
