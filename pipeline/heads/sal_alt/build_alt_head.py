@@ -221,25 +221,38 @@ def create_ears():
             helix = 0.0175 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
             crus_hel = 0.0096 * math.exp(-0.5 * ((lz - 0.06) / 0.095) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
 
-            # 2) Crisp SCAPHA groove tucked just inside the helix rim + continuous upper fossa trough (NO isolated dot!)
-            scapha = -0.0096 * math.exp(-0.5 * ((r_hel - 0.67) / 0.090) ** 2) * hel_arc * t_lobe
-            d_fossa = math.sqrt(((ly_shaped + 0.12) / 0.28) ** 2 + ((lz - 0.38) / 0.16) ** 2)
-            fossa = -0.0078 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.4
+            # 2) Crisp SCAPHA groove tucked just inside the helix rim + distinct triangular fossa between antihelix Y-branch!
+            scapha = -0.0108 * math.exp(-0.5 * ((r_hel - 0.67) / 0.088) ** 2) * hel_arc * t_lobe
+            d_fossa = math.sqrt(((ly_shaped + 0.14) / 0.24) ** 2 + ((lz - 0.42) / 0.14) ** 2)
+            fossa = -0.0104 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.35
 
-            # 3) Prominent continuous ANTIHELIX ridge sweeping smoothly from upper fossa down to antitragus
+            # 3) Crisp ANTIHELIX Y-BRANCH: main stem + superior crus (up-back) + inferior crus (forward-up) framing triangular fossa!
             r_anti = math.sqrt(((ly_shaped + 0.04) / 0.50) ** 2 + ((lz - 0.02) / 0.56) ** 2)
-            anti_arc = max(0.0, min(1.0, (ly_shaped + 0.32) / 0.32)) * t_lobe
-            antihelix = 0.0128 * math.exp(-0.5 * ((r_anti - 0.84) / 0.13) ** 2) * anti_arc
+            anti_arc = max(0.0, min(1.0, (ly_shaped + 0.32) / 0.30)) * max(0.0, min(1.0, (0.36 - lz) / 0.26)) * t_lobe
+            anti_stem = 0.0138 * math.exp(-0.5 * ((r_anti - 0.84) / 0.115) ** 2) * anti_arc
+            sup_crus = (
+                0.0110
+                * math.exp(-0.5 * ((ly_shaped - (0.34 - 0.42 * (lz - 0.28))) / 0.11) ** 2)
+                * max(0.0, min(1.0, (lz - 0.20) / 0.14))
+                * max(0.0, min(1.0, (0.70 - lz) / 0.16))
+            )
+            inf_crus = (
+                0.0110
+                * math.exp(-0.5 * ((lz - (0.28 + 0.18 * (ly_shaped + 0.15))) / 0.085) ** 2)
+                * max(0.0, min(1.0, (ly_shaped + 0.48) / 0.16))
+                * max(0.0, min(1.0, (0.28 - ly_shaped) / 0.18))
+            )
+            antihelix = max(anti_stem, sup_crus, inf_crus)
 
-            # 4) Sculpted CONCHA BOWL recessed cleanly behind tragus (split smoothly by helical crus)
+            # 4) Deeper sculpted CONCHA BOWL recessed cleanly behind tragus (split smoothly by helical crus)
             d_concha = math.sqrt(((ly_shaped + 0.28) / 0.36) ** 2 + ((lz + 0.06) / 0.34) ** 2)
-            concha = -0.0175 * max(0.0, 1.0 - d_concha * d_concha) ** 1.35
+            concha = -0.0205 * max(0.0, 1.0 - d_concha * d_concha) ** 1.30
 
-            # 5) Prominent TRAGUS flap at front of concha & ANTITRAGUS bump below
-            d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.18) ** 2 + ((lz + 0.14) / 0.20) ** 2)
-            tragus = 0.0098 * math.exp(-0.5 * d_tragus * d_tragus)
-            d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.20) ** 2 + ((lz + 0.44) / 0.16) ** 2)
-            antitragus = 0.0064 * math.exp(-0.5 * d_antitragus * d_antitragus)
+            # 5) Bolder TRAGUS flap at front of concha & crisp ANTITRAGUS bump below
+            d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.17) ** 2 + ((lz + 0.14) / 0.19) ** 2)
+            tragus = 0.0124 * math.exp(-0.5 * d_tragus * d_tragus)
+            d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.19) ** 2 + ((lz + 0.44) / 0.16) ** 2)
+            antitragus = 0.0074 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
             # 6) Smooth plump rounded EARLOBE (lobule) at bottom with ZERO horizontal crease across it!
             d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.54) ** 2 + ((lz + 0.72) / 0.36) ** 2)
@@ -261,7 +274,7 @@ def create_ears():
             else:
                 vert_uv[v] = (0.04, 0.96)
 
-        bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.30, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.18, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 
         for f in bm.faces:
             f.smooth = True
@@ -489,9 +502,9 @@ def create_cigar():
         right_v = -right_v
     up_v = right_v.cross(d_vec).normalized()
 
-    # Thicker chunky F1 clay cigar gripped cleanly between the lips (NO thin stick in a detached side dent!)
-    p0 = Vector((+0.014, -0.005, -0.0672))
-    length = 0.090
+    # Thicker chunky F1 clay cigar gripped cleanly between the projecting Pass 16 lips (NO cheek skin bridging over gold band!)
+    p0 = Vector((+0.016, -0.019, -0.0672))
+    length = 0.086
     r_mouth = 0.0124
     r_tip = 0.0148
 
