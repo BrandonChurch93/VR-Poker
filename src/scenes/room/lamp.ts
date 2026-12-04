@@ -11,16 +11,25 @@ import { lamp } from "./layout";
 /** Linear HDR multiplier for the bulb so look.lightGroups.lamp.bulb renders pure incandescent white after ACES + G3 grade. */
 export const BULB_HDR_GAIN = 45.0;
 
-/** Keeps only the ceiling chain links from the GLB's room.lamp geometry (above the dome's neck). */
-const extractChain = (glbLamp: THREE.BufferGeometry, cutY: number, shiftY: number): THREE.BufferGeometry | null => {
+/** Keeps only the ceiling chain links from the GLB's room.lamp geometry (strictly above the GLB's cap collar, zero spikes). */
+const extractChain = (glbLamp: THREE.BufferGeometry, cutY: number, shiftY: number, maxRadius = 0.020): THREE.BufferGeometry | null => {
   const flat = glbLamp.index ? glbLamp.toNonIndexed() : glbLamp.clone();
   const pos = flat.getAttribute("position");
   const norm = flat.getAttribute("normal");
   const keptPos: number[] = [];
   const keptNorm: number[] = [];
   for (let i = 0; i < pos.count; i += 3) {
-    const cy = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
-    if (cy < cutY) continue;
+    let keep = true;
+    for (let k = 0; k < 3; k++) {
+      const vx = pos.getX(i + k);
+      const vy = pos.getY(i + k);
+      const vz = pos.getZ(i + k);
+      if (vy < cutY || Math.hypot(vx, vz) > maxRadius) {
+        keep = false;
+        break;
+      }
+    }
+    if (!keep) continue;
     for (let k = 0; k < 3; k++) {
       keptPos.push(pos.getX(i + k), pos.getY(i + k) + shiftY, pos.getZ(i + k));
       if (norm) keptNorm.push(norm.getX(i + k), norm.getY(i + k), norm.getZ(i + k));
@@ -117,10 +126,10 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
   dome.translate(0, rimLocalY, 0);
   dome.computeVertexNormals();
 
-  // Keep GLB chain links above the GLB's original neck and align their base to our dome's socket top.
-  const glbNeckCutY = lamp.rimY - lamp.pivot[1] + lamp.shadeHigh + 0.02;
-  const chainShiftY = rimLocalY + H + 0.052 - glbNeckCutY;
-  const chain = extractChain(glbLamp, glbNeckCutY, Math.min(0, chainShiftY));
+  // Keep only pure GLB chain links strictly above the GLB's cap collar (M163 Point 7: removes cap comb of spikes).
+  const glbChainCutY = lamp.rimY - lamp.pivot[1] + lamp.shadeHigh + 0.038;
+  const chainShiftY = rimLocalY + H + 0.048 - glbChainCutY;
+  const chain = extractChain(glbLamp, glbChainCutY, Math.min(0, chainShiftY), 0.020);
   const outer = chain ? (mergeGeometries([stripToPosNorm(dome), stripToPosNorm(chain)], false) ?? stripToPosNorm(dome)) : stripToPosNorm(dome);
 
   // 2. Inset warm reflector interior (top-to-bottom for inward/downward FrontSide normals,
@@ -143,28 +152,29 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
   inside.translate(0, rimLocalY, 0);
   inside.computeVertexNormals();
 
-  // 3. Smooth spherical frosted incandescent bulb globe tucked high inside the bowl (only lower dome peeks out, V1).
-  const by = lamp.drawn.bulbAboveRim;
-  const br = lamp.drawn.bulbRadius;
+  // 3. Smooth oblate frosted incandescent bulb dome tucked gently inside the mouth so only the rounded
+  //    lower curve peeks cleanly past the front lip with soft curvature (no vertical/square corners, M163 Point 7).
+  const by = lamp.drawn.bulbAboveRim + 0.011;
+  const brX = lamp.drawn.bulbRadius * 1.12;
+  const brY = lamp.drawn.bulbRadius * 0.86;
   const bulbProfile: THREE.Vector2[] = [];
-  // Bottom pole (-PI/2) smoothly around the globe up to +0.72 rad above equator, clamped below the inner dome top.
-  const globeSteps = 22;
+  const globeSteps = 32;
   const phiStart = -Math.PI / 2;
-  const phiEnd = 0.72;
+  const phiEnd = 0.78;
   const maxBulbY = H - 0.008;
   for (let i = 0; i <= globeSteps; i++) {
     const phi = phiStart + (phiEnd - phiStart) * (i / globeSteps);
-    const r = Math.max(0.0008, br * Math.cos(phi));
-    const y = Math.min(maxBulbY - 0.004, by + br * Math.sin(phi));
+    const r = Math.max(0.0008, brX * Math.cos(phi));
+    const y = Math.min(maxBulbY - 0.004, by + brY * Math.sin(phi));
     bulbProfile.push(new THREE.Vector2(r, y));
   }
   // Smooth tapered glass neck into the socket, staying cleanly inside the reflector dome.
   bulbProfile.push(
-    new THREE.Vector2(br * 0.52, Math.min(maxBulbY - 0.002, by + br * 0.85)),
-    new THREE.Vector2(br * 0.36, Math.min(maxBulbY, by + br * 1.02)),
-    new THREE.Vector2(0.0008, Math.min(maxBulbY, by + br * 1.05)),
+    new THREE.Vector2(brX * 0.48, Math.min(maxBulbY - 0.002, by + brY * 0.90)),
+    new THREE.Vector2(brX * 0.32, Math.min(maxBulbY, by + brY * 1.05)),
+    new THREE.Vector2(0.0008, Math.min(maxBulbY, by + brY * 1.08)),
   );
-  const bulbSegs = tier === "rough" ? 40 : 64;
+  const bulbSegs = tier === "rough" ? 48 : 80;
   const bulb = new THREE.LatheGeometry(bulbProfile, bulbSegs, Math.PI);
   bulb.translate(0, rimLocalY, 0);
   bulb.computeVertexNormals();
@@ -239,25 +249,30 @@ uniform vec3 uShadeGeom;`,
     float glintL = pow(max(dot(Ns, normalize(L_glintL + V)), 0.0), 130.0);
     float glintR = pow(max(dot(Ns, normalize(L_glintR + V)), 0.0), 160.0);
 
-    // Rich glossy hunter-green enamel dome (balanced for Join 37 bounce & G3 grade) + soft warm-lit rolled lip.
+    // Rich glossy hunter-green enamel dome calibrated to V1 (Lab 38.9, -18.7, 20.7, C 27.0; M163 Point 7) + soft warm-lit rolled lip.
     float litFactor = mix(0.20, 1.0, uLampLevel);
     float isLip = smoothstep(0.014, 0.002, localY) * smoothstep(uShadeGeom.y * 0.85, uShadeGeom.y, rHoriz);
     float lipCrease = smoothstep(0.008, 0.013, localY) * (1.0 - smoothstep(0.013, 0.020, localY)) * smoothstep(uShadeGeom.y * 0.84, uShadeGeom.y * 0.96, rHoriz);
     // Subtle crease shadow right in the concave tuck above the proud rolled bead (no black-ring crush on the lip itself).
     reflectedLight.indirectDiffuse *= mix(1.0, 0.70, lipCrease);
 
-    float shoulderLift = isDome * (1.0 - isLip) * (0.16 + 0.18 * smoothstep(0.015, 0.095, localY));
-    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.76, 1.15, 0.80) * shoulderLift * litFactor;
+    // Push enamel dome toward V1's olive-hunter green enamel (Lab 38.9, -18.7, 20.7, C 27.0; M163 Point 7).
+    float domeBody = isDome * (1.0 - isLip);
+    reflectedLight.indirectDiffuse *= mix(vec3(1.0), vec3(0.60, 1.24, 0.58), domeBody);
+    reflectedLight.directDiffuse *= mix(vec3(1.0), vec3(0.60, 1.24, 0.58), domeBody);
+
+    float shoulderLift = domeBody * (0.14 + 0.17 * smoothstep(0.015, 0.095, localY));
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.50, 1.32, 0.50) * shoulderLift * litFactor;
 
     // Soft warm bounce on the lower/outer rolled lip so it catches warm incandescent bounce from the mouth like V1.
     float lipUnder = isLip * smoothstep(0.012, -0.001, localY);
-    vec3 lipWarmBounce = (diffuseColor.rgb * vec3(0.45, 0.56, 0.42) + vec3(0.048, 0.036, 0.020)) * (0.34 + 0.66 * lipUnder);
+    vec3 lipWarmBounce = (diffuseColor.rgb * vec3(0.40, 0.68, 0.38) + vec3(0.044, 0.036, 0.018)) * (0.34 + 0.66 * lipUnder);
     reflectedLight.indirectDiffuse += lipWarmBounce * isLip * litFactor;
 
-    // Smooth broad pale glossy enamel shoulder sheen + subtle crisp glints on shoulder and rolled lip.
-    vec3 sheenCol = vec3(0.48, 0.64, 0.48) * (0.52 * specL + 0.44 * specR);
+    // Smooth broad pale glossy enamel shoulder sheen (green-tinted so it preserves enamel chroma) + subtle crisp glints.
+    vec3 sheenCol = vec3(0.26, 0.56, 0.28) * (0.50 * specL + 0.42 * specR);
     float lipGlint = isLip * pow(max(dot(N, normalize(L_glintL + V)), 0.0), 38.0);
-    vec3 crispGlint = vec3(1.10, 1.15, 1.02) * (0.50 * glintL + 0.40 * glintR + 0.45 * lipGlint);
+    vec3 crispGlint = vec3(0.95, 1.10, 0.92) * (0.44 * glintL + 0.36 * glintR + 0.42 * lipGlint);
 
     reflectedLight.directSpecular += (sheenCol + crispGlint) * isDome * litFactor;
   }`,
