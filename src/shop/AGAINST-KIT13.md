@@ -1,0 +1,103 @@
+# The shop against `kit/13-SHOP.md`
+
+Read line by line on Dec 4, 2026, on the branch `agent/shop-unit`. Each line is labelled:
+
+- MEASURED: run or read in this build, with the file or the number.
+- STATED: something says so and it was not run here.
+- UNKNOWN: not found out.
+
+Nothing here says how a thing looks or sounds. The pictures are in `pipeline/look/bench/shop_pass*/`.
+
+## What is missing or wrong, worst first
+
+1. The bought things cannot be taken in the hand. MEASURED: `src/shop` never writes `world.things` (the only reads are of the house card, `src/shop/touch.ts`, `src/shop/draw3d.ts`, `src/shop/engine.ts:737,755`). A served thing is a still model drawn by `src/shop/draw3d.ts` at a slot of `ACTIVE_PROP_SLOTS`, in the order of buying. No hand grips it, throws it, strikes it, sprays it or points it. Every "What you do" of section 5 and every row of the table of section 6 is reached only by a press (`shop.use:<json>`, `shop.hands:<json>`), which a gag or a test gives. In live play with hands nothing gives those presses.
+2. Nothing a thing does is drawn. MEASURED: `world.shop` carries `cardOpen`, `card`, `bought`, `spends`, `temper`, `vinceDodging`, `boomboxPlaying` and no more (`src/core/world.ts`, `ShopSlice`). The flare's light and smoke, the ball of fire, soot, the firecrackers, the rocket's run, the white blast, frost, a wet man, cut and grown hair, the flash, the print, the loose quarters, the darts in the board: each is a number inside the shop's engine (`src/shop/comeback.ts`, `src/shop/items.ts`) and a sound, and no picture.
+3. The men do not act. MEASURED: one line outside the shop reads the shop's state for a man, `src/scenes/sal/puppet/system.ts:294` (`world.shop.temper`). No man's scene reads an event of the shop, `vinceDodging`, or an `act` of a said line. Of the 125 events 98 have a moment and each is said in its gag's take; 51 of the said lines carry an `act` that nothing draws; 27 events have no moment and so no answer at all (they wait on acts). Section 8 asks for the acts first.
+4. The serve is not drawn. MEASURED: buying takes the money in stacks, breaks a roll, queues behind Sal's deal and the game's talk, and plays `shop.under` and `shop.slide` (`src/shop/buying.ts:309,405,415`). Sal does not reach, take the stacks, give change, reach under or slide. The thing appears at its slot.
+5. The answers are captions. MEASURED: of 121 distinct lines of the shop, 4 have a voice file; 1 event is voiced whole and 97 are captions only. No voice may be bought by this builder (the lead's rule).
+6. An answer can come late. MEASURED in the gags' takes: the men speak one at a time, and Sal's words on the card and on the served thing come first, so an answer to a use starts up to about 18 seconds after it (`ANSWER`, `LONG_ANSWER` in `src/shop/gags.ts` are the waits that were needed). `kit/11-TALK.md`, section 4, gives the rule of interruption; whether these waits meet it is UNKNOWN.
+7. The card in the hands. MEASURED (pass 31): the card is read from the player's hands, taken up into the grip or tapped where it lies, by a fingertip coming onto its face (`src/shop/touch.ts`), and three plays show it with the made-up player's hands (`src/shop/cardhands.ts`). Still differing: the grip is the generic `pinch`, not a core grip `house card` (`hands.coreGrips` names it; the hands unit builds grips); an open card that is not held is drawn tilted 2.6 cm over the felt and not where it lies; the mouse's hands and a headset are UNKNOWN.
+8. The things' look. MEASURED: each of the eighteen is a model made in code of flat-coloured shapes (`src/shop/props3d.ts`), with no wear and no printed label; section 9 asks for the clay-and-miniature make of the props of picture T. The working sheet of section 9 was not sent by this builder; whether an earlier one was is UNKNOWN. A thing of "Buy it again" stands beside the table's own as a second copy and does not take its place.
+9. Where a thing lands. MEASURED: by the order of buying, not by the thing; the first slot is under the player's resting right hand.
+10. The judged views. MEASURED: `kit/07-QUALITY-BAR.md` names `shop.card`, `shop.big`, `shop.things`, `shop.hair`, `shop.clip`; `src/capture/views.ts` has none of them (`shop.things` is named in `src/main.ts`), and no score of the unit exists.
+11. The rough tier draws the men as blocks in the shop's seat pictures. MEASURED in `pipeline/look/bench/shop_pass29/`. It is the men's units' tier, not the shop's.
+
+## Section 3, the menu
+
+| Line | State |
+| --- | --- |
+| A house card that lies on the player's side, covers nothing of T's key | MEASURED: thing `house_card` at x 0.055, z 0.29, 0.19 by 0.125 m. Against T's key: STATED by the table unit |
+| One of `shop.alwaysComeBack` | MEASURED: `config/showcase.json` |
+| Picked up in one hand and tapped with the other, or tapped where it lies | MEASURED from pass 31 (item 7 above) |
+| Grip `house card` in `hands.coreGrips` | Not built; the generic pinch is used |
+| Tags across the top, square tiles with a small picture and the price, big view with name, price, Buy and Back, no other text, nothing in the air | MEASURED: `tests/shop.card-layout.test.ts`, `tests/shop.take.test.ts`; the face is drawn in the world on the card |
+| Card stock, a coffee ring, typewriter prices, corrected in pen | MEASURED: drawn in `src/shop/draw3d.ts` (ring at lines 302, 895, 1036; pen at 267, 781) |
+| The tiles' pictures made from the built things | MEASURED: drawn in code as small drawings, not made from the models |
+| Sounds `menu.pick` and `menu.tap` only | MEASURED: `src/shop/menu.ts` |
+
+## Section 4, buying
+
+| Line | State |
+| --- | --- |
+| The price comes from the money on the table, in stacks | MEASURED in a take: 200 dollars, a flare bought, 180 (`tests/shop.cardhands.test.ts`) |
+| Sal reaches, takes, breaks a roll, gives change, reaches under, slides | The sums and the two sounds: MEASURED. The acts: not drawn (item 4) |
+| Money in the pot cannot be spent; Buy struck through; Sal answers a tap on it | MEASURED: event `buy.short`, said in its gag's take |
+| Any time; served at the next gap of level 1, never during the deal; never takes the turn | The gate on the deal and on level 1: MEASURED, read at `src/shop/system.ts:125`. The turn: STATED by the shop's tests |
+| Running out by spending: the car keys or all in | STATED by `tests/shop.economy-stress.test.ts`; the game's rule is the game unit's |
+| Stock never runs out; at most `shop.maxLooseOfAKind` loose, the oldest out of view goes | MEASURED: `src/shop/buying.ts:195`. "Out of view" is a flag nothing sets from the player's eyes: UNKNOWN in play |
+| Money and cards are not sold; the keys are not sold | MEASURED: none of them is among the eighteen ids of `shop.items` |
+
+## Section 5, the eighteen things
+
+Prices, MEASURED against `shop.items`: lighter 10, whiskey_bottle 20, glass 10, beer 10, dice 10, peanuts 10, darts 20, ball 10, quarters 10, camera 40, boombox 50, hairspray 20, flare 20, firecrackers 20, bottle_rocket 30, extinguisher 40, clippers 30, tonic 30.
+
+For every thing: it is bought, paid, served and drawn where it lands (MEASURED, 18 of 18, `pipeline/look/bench/shop_pass29/`); what it does is counted in the engine and heard (MEASURED by its gag, `tests/shop.gags.test.ts`); it is not taken in a hand and what it does is not drawn (items 1 and 2).
+
+| Thing | What the engine counts today | Not there |
+| --- | --- | --- |
+| `lighter`, `whiskey_bottle`, `glass`, `beer`, `dice`, `peanuts` | a second one is served; flame at a man, drink on a man, a throw at a man raise their events | the new one does not take the place of a lost or broken one of the table; Vince's own bowl at E4.08 is not built |
+| `darts` | `shop.dartsPerBuy` to a buy; board, bull, a man catches or it bounces | no dart flies or sticks |
+| `ball` | bounce, a man catches and throws back, Sal's head | no ball moves |
+| `quarters` | the roll cracks, a handful at a man | no coin |
+| `camera` | flash, recharge, a print develops, `shop.printsKept` | no flash, no print |
+| `boombox` | play, stop, eject; the radio goes down (`world.shop.boomboxPlaying`, read by the room and the sound) | no key moves; the one effect that is live outside the shop |
+| `hairspray` | wet shine, fire through the flame, soot for `shop.sootFadeSeconds` | none drawn |
+| `flare` | burns for `shop.flareBurnSeconds` | no red light, no smoke |
+| `firecrackers` | string and single; cards and money go back | nothing jumps |
+| `bottle_rocket` | launch, spent, set right by the next hand | nothing flies |
+| `extinguisher` | pin, blast, puts out flare, lighter, cigar; frost for `shop.frostThawSeconds` | no blast, no frost |
+| `clippers` | on, cut by zone and man, skin leaves no mark, off | no hair changes |
+| `tonic` | grows cut hair, Sal's full head for the night, nothing on uncut hair | no hair changes |
+
+"Nothing catches fire", "fire never reaches the cards, the money or the menu": STATED by the engine's code and the shop's tests; with nothing drawn there is nothing yet to check by eye.
+
+## Section 6, hands on the men
+
+| Line | State |
+| --- | --- |
+| The eight rows of the table | Each raises its event by a press and plays its sound: MEASURED by the gags. No hand is read on a man in play (item 1) |
+| `shop.tempers.steps` steps, cooling after `shop.tempers.coolAfterHands` | The steps: MEASURED by the gags `temper.<man>.2` and `temper.<man>.3`. The cooling: STATED by `src/shop/temper.ts:350` |
+| Sal fines `shop.fineStacks` and takes it | The stack goes: STATED by the shop's tests. His hand: not drawn |
+| Vince takes the thing and keeps it to the hand's end; dodges with nothing to take; never takes a thing that always comes back | The state: MEASURED (`world.shop.vinceDodging`). The act: not drawn |
+| Donnie does it back; the peanut | The sound at the player's cheek or shoulder: read at `src/shop/engine.ts:708-729`, STATED. The hand and the peanut: not drawn |
+| A moment and a temper step on one act | STATED by `tests/shop.wiring.test.ts` |
+| Clippers, darts and the cigar cutter cannot hurt | STATED by the engine's code: the events `use.clippers.skin.<man>`, `use.darts.hit.<man>`, `hands.cutter.<man>` are raised (MEASURED by their gags) and change nothing on the man |
+| Thrown money is the man's; elsewhere it comes back | STATED by `tests/shop.items.test.ts` |
+| A man puts back his glass, cigar or toothpick | Not built in the men's scenes |
+| Hitting never changes cards or bets; the flinch at once | The first: MEASURED (each gag's night is played on to its end by `tests/shop.gags.test.ts`). The flinch: not drawn |
+
+## Section 7, coming back
+
+| Line | State |
+| --- | --- |
+| The things of `shop.alwaysComeBack` come back within `shop.returnSeconds`, by a man or out of view | The clock and the list: STATED by `tests/shop.comeback.test.ts`. The thing in the world is moved by its own unit; a man's hand: not drawn |
+| Tidied between hands | STATED for the engine's own state (`src/shop/comeback.ts:278`) |
+| Every thing at every man in every state of a hand, then the hand played out | MEASURED: `tests/shop.gags.test.ts` (125 gags, 133 tests passed). "Every state of a hand": STATED by the gauntlet of `tests/shop.wiring.test.ts` |
+
+## Section 8, what the men say
+
+MEASURED: `script/shop_events.json` holds 125 events; every one is raised by a gag named after it; 98 have a moment. The address `?gag=<event>` and the presets `shop.<thing>` (18) and `gag.<event>` (107) play them.
+
+## Section 9, the look
+
+See items 8 and 10 above.
