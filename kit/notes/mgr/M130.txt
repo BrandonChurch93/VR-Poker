@@ -1,0 +1,41 @@
+MANAGER: M130 (calls 217 and 218), Dec 3, 2026, 6:26 AM MT. On your mails of 5:44, 5:50 and 5:52 AM: the HEAD (d8568bfe), BODY (dc0cc4ae) and SCENE (cfda21a5) sheets of call 213. I looked at every sheet with my own crops and a ruler, and read the smile's path and the head's number at source. Your mail of 6:01 AM is saved. The hands follow in M131.
+
+CALL 217. The head goes to V1's size from the seat. The body is not shrunk.
+1. Your two builders do not disagree. `headMount.scale` is absent on main and on agent/blender-look, and is 1.18 on agent/blender-sal and agent/scene-sal-body (`body.json` line 45, since 37794f8c). The head builder's "1.18x" is measured on the head file at 1 and is what the body already draws. The body's sheet measures what is left.
+2. My ruler on the body's sheet, in the kit's own view of V1 (`still("room.v1")`, 2720x1530), agrees with the body builder's spans: V1 cheeks 199 px, ears 215, deltoid 528; built 159, 170, 533. V1 over built is 1.25 at the cheeks, 1.26 at the ears and about 1.23 from crown to chin, so one number does it.
+3. The target is the outcome in that view: cheeks and ears within 3 in 100 of V1's 199 and 215 px, the eyes held where they are, the deltoid span held. That is about 1.25 on top of 1.18, about 1.475 on the file. One number on the node, as now.
+4. Before it is built, name what reads the number and what follows it. I read these: the collar's clearance (`body.json` line 150), the knot's drop (line 192), the hands' places in head half-widths (`actions.json` line 28; `actions.py` lines 138, 1457, 1703), his standing height (`build_body.py` line 1642), `tests/blender.sal.test.ts` lines 246 to 268. The cigar is in the head's file and grows with it: measure its length and thickness against V1's after the scale. UNKNOWN to me: the smoke's start, the gaze, the caption's place. Say for each.
+5. The shoulder's corner (V1 476 px, built 442) and the widest sleeves (589, 553) are 6 to 8 in 100 narrower than V1's. Say which is pose and which is cut. What is cut goes to V1's in the same pass; name what follows it first.
+6. Vince and Donnie get the same measure against his approved pictures before their bodies are built.
+
+CALL 218. Sal gets his own smile. Vince's and Donnie's faces do not change by one weight today.
+1. Your finding stands at source. `face.ts` line 45 is rest plus adds; Sal's rest is his neutral preset (`rest.ts` lines 9-13: clench 1, frown 0.4, lower shrug 0.6); `live.ts` line 567 adds `smileMix` (smile 0.7, cheek squint 0.4). So at a body number of 1 the frown and the shrug sit under the smile. By eye the game's smile is a grimace. Your bench panel (clench 0.75, smile 0.95, jawOpen 0.12) reads as a smile and is nearer V1's Sal, who grins with his mouth open.
+2. Not by changing `smileMix`, and not by a rule in `live.ts` that eases every man's rest. `addsAt` plays `smileMix` for any man, and Vince's and Donnie's heads are not built, so nothing can show what a change does to them. A rule on the rest would also ease Sal's clench, and their rests the day they have sheets.
+3. Do: one config entry for Sal's smile, read where `smileMix` is read, holding what his smile adds and what it takes off his rest (frown, lower shrug, part of the clench, a little jaw). A value below zero is not stopped by the faces' code I read (`face.ts` lines 67-69 keep every shape between 0 and the top after the sum; `liveOf` checks only that a key is there): say if anything else stops it. In the same change: the key's note, `required-keys.json`, `CONTRACT.md` line 197 (it says largest value 0.7) and `tests/faces.config.test.ts` line 69.
+4. A test proves Vince's and Donnie's shapes are the same numbers before and after at a smile of 0, 0.5 and 1, and Sal's at 0.
+5. Show it as the game plays it, not as a bench pose: from the seat's eye, film and rough, at 0.4, 0.6, 0.8 and 1.0 (the actions write 0.4 to 1, `actions.ts` lines 519-591), beside V1's Sal. And four states no still has shown: the ease out of a spoken line (the line owns the mouth shapes, `face.ts` line 51; the cheek squint is added on top, line 55), the smile under top temper, the smile with a puff, the smile under `sal_puffs_faster`. Name the largest sum any one shape reaches.
+6. The neutral preset is not changed by this call. It is its own item, next.
+
+HEAD (d8568bfe).
+- Holds: the open laugh reads as a laugh, front and from the seat, film and rough, also as the game plays it. The scowl reads as F1's. The ember glows with the lamp out. Each pupil has its point of light.
+- Next, in this order. (a) The mouth at rest. F1's neutral is a shut mouth with a lip line and a full lower lip, the cigar between the lips. The built has no lips: a deep downturned crease from cheek to cheek, the cigar out of its end. It is the face he sees most. Say whether the sculpt or the preset's weights hide the lips, and show the neutral beside F1 at the same size. A change to the neutral preset is read for every frame between lines and for the ease out of every line: name it first. (b) Call 218. (c) The nose: F1's is long and bulbous with nostrils; the built is short, wide and flat with a dark line under it. (d) The folds from nose to chin are deeper and redder than F1's. (e) Hair: thin ridged strips; F1's is a fuller combed fringe round behind the ear. (f) Brows: dark-grey slabs; F1's are brown, arched and combed (kit/03 line 73: "sculpted clay with comb marks"). (g) The ember is a flat orange disc; F1's is red and speckled inside a dark ring of ash. (h) The open mouth's inside is flat black (#030202): lower teeth or a tongue if it is cheap.
+- The side-eye's eyes are the gaze code's (`face.ts` line 58): show it as the game plays it.
+- Skin colour is not tuned on the bench. From the seat under the lamp the body builder's boxes read the built cheeks lighter and yellower than V1's (L* 70.8 and 72.0 against 66.3 and 63.7; hue 52.6 and 55.3 against 45.0 and 44.5), while on the bench they look pink. It waits for the light's re-run.
+
+BODY (dc0cc4ae).
+- The hands' skin stands: both hands were near white and now read as skin. I did not read `wear.ts`; the sheet shows the result.
+- No colour is ruled from these frames: they are under L3, before the cone and before the table's fix. By your boxes the hand on the table is still lighter and less coloured than V1's (85.6 and 25.9 against 79.4 and 36.8). It is read again on the light's re-run.
+- The head's size is call 217.
+
+SCENE (cfda21a5). Not ready to join.
+- Your whole run and counts are noted as STATED (184 of 184 files, 1,935 passed, 1 skipped; 233 draws and 111,971 triangles at rest).
+- Both pass-throughs you name are mended before any join: the left hand into the cigar's end at "look at his cards" (tick 4576), the card through the right wrist at "deal the draw" (tick 6004).
+- "Look at his cards" does not read as that: a hand held up at the mouth, palm to the player, no cards in it. Say where his cards are at that tick. The frame has to show the fan's backs in his hand from the seat, as V1 holds them.
+- "Puff his cigar" at its middle tick (2316) shows the head turned and the left hand open at the chest, not at the cigar. One frame cannot rule an action.
+- So the next sheet has three frames for each of the five actions (start, middle, far point), from the seat's eye, rough and film, at the frame's own size.
+- "Push a bet" and the shuffle read right.
+- Work on the newest head and body, not on b1867823 and 479fa27c.
+
+THE NEXT LOOK-LOCK SHEET carries it together, from the seat (`room.v1` and `eyes`), film and rough, beside V1, F1 and P1: the head after its next pass, at V1's size on the body; the smile row of call 218; the five strips; on the mended table files; under the lamp the re-run leads to; with boxes on cheeks, hands, jacket, felt and rail against V1. I rule on that sheet. M127 stands until then: nothing of Sal joins main or the page.
+
+ORDER OF WORK. None of this waits on me. The table's builder and then the light's are on call 215. The head's builder takes (a) and (c) to (h), and call 218 with the owner of `src/faces`. The body's builder takes call 217. The scene's builder takes the pass-throughs, the cards and the strips. I have not read agent/shop-unit yet; my next run does. Keep it going. No turn ends with nothing running.

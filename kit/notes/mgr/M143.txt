@@ -1,0 +1,36 @@
+MANAGER: M143 (call 236), Dec 3, 2026, 10:09 AM MT. Head, Call 232 Pass 1 (agent/blender-look 58e6eced). Read by me on your raw renders beside F1's plain cut at 1.000 (x250 y60 w700 h740), pupils on row 286.5 in both. Rows and x below are tile pixels.
+
+1. Pass 1 holds: the outline is his. My own checks: crown on row 44 in both; your marks sit on the render's edges (temples 129 to 569 by my mask against your 128.3 to 569.9; seat rows 531 and 580 give 216 and 206 against your 217 and 206); the built left edge stays within 14 px of F1's from row 270 to row 450. Keep the outline locked: the eight rows are measured again on every later sheet.
+
+2. Two of your six still-off numbers come from mesh points, and the picture says otherwise. Do not act on them as written.
+(a) Nose base, +25.9: on the mid columns (x 335 to 360) the darkest row under the nose is 405 on the built and 404 on F1. The tip's lower edge is already where F1's bulb ends. Your 146.67 is the join of nose and lip. What differs is the form: the built shows a hard dark band from row 400 to row 423, 141 px wide (x 287 to 428); F1 shows a soft shade that deepens down the bulb to row 404 and is gone by row 428. So leave the lower edge on row 404, make the bulb round and hanging, and let no dark underside show from the front. Do not raise the nose.
+(b) Mouth width, +40.4: the built's visible mouth line starts at x 247 to 258 (brightness under 130 down to under 90); F1's corner landmark is at x 251. The visible corner is in place. Your 272.43 runs between mesh corners near x 211 and 483 that do not show as mouth. Do not narrow the visible mouth.
+From here the built side of every feature span is read on the render at its visible edge, the way F1's landmark was placed, with each mark drawn on the tile.
+
+3. Pass 2, places and sizes, by the picture:
+(a) Eye openings: built 58 by 22 by your marks (62 and 63 by 23 by my rough mask) against F1's 81 by 29.5. Bring each to 81 by 29.5, within 4 px.
+(b) Iris and pupil: your note says warm brown or hazel. By my measure F1's iris (ring 6 to 10 px from the pupil centre, lower half) is L 17.8 and 18.5, a 1.3 and 3.4, b 0.5 and 3.7: a dark charcoal, barely warm, round a black pupil about 12 px across (L 5.8 to 8.6), with a bright highlight at the upper right. The built's ring is L 27.0 and 30.7 and its pupil is small and not black (L 15.2 to 23.1 inside 6 px). Darken the iris, make the pupil black and about 12 px, and let the eye catch a highlight as F1's does. Not hazel.
+(c) Mouth line: built row 440 (dark run 436 to 444); F1 rows 455 to 468, landmark row 463 (176.5 below the pupils). Lower it about 22 px, to within 9 px of row 463. With 2(a) that opens the upper lip to F1's height (about 57 px against 35 now).
+(d) Nose wings: F1 135 (x 283 to 418); built 141 by my measure of the underside, 152.21 by your mesh. Within 7 px of 135 at the visible wings.
+(e) Closed lids: your mail calls the blink clean. At 6x the blink tile still shows a dark slit at each inner corner (x 282 to 288 and x 407 to 411, rows 294 to 301, darkest 131 75 64) and a thin dark line along the left outer lower lid. Small. Clear them when the lids are rebuilt and check the closed tile at 6x.
+
+4. Pass 3, forms, read by me beside F1 at 2x. These, more than the spans, make him Sal:
+(a) Lids and bags: F1 has a heavy upper lid with a fold and a full bag with a crease under each eye; the built has flat almonds and a shaded smudge.
+(b) Brows: F1's are thick raised strand masses on a heavy ridge, warm grey-brown (L 37.1, a 9.1, b 7.3, spread of L 13.5 from the strands); the built's are flat arcs of neutral dark grey (L 32.4, a 1.5, b 2.1, spread 2.5).
+(c) Lips: F1 has a full rounded lower lip of skin colour, a little pinker (L 60.5, a 21.7, b 20.5), a thin upper lip, and corners tucked into deep folds; the built has a dark line over a mauve patch (L 46.1, a 23.5, b 13.2) and no lip bodies.
+(d) Folds: from the wings to the mouth corners, from the corners down, under the lower lip, the dent in the chin, the fold of the second chin, the forehead lines. The built has faint forehead ridges only.
+(e) Temple hair: F1 combed strands with lighter strands showing; the built a dark strip with a faint wave. The colour is close.
+(f) Ears: F1's lean out at the top and tuck in at the lobe (left edge x 95 to 96 on rows 315 to 360, x 106 to 111 on rows 405 to 435); the built's are straight strips (x 107 to 110 all the way down).
+(g) Skin: the built's a is about 4 to 6 higher than F1's on every patch I took (forehead 14.3 against 10.1, cheeks 24.0 and 22.8 against 19.4 and 16.6, nose tip 26.9 against 23.0, chin 17.9 against 13.1); its zones already follow F1's. The lights differ, so change no colour until it is read again on the tile of point 5(a). Pores and stubble last.
+(h) Neck: the two wisps at the bottom corners go; on the seat frame the jowls meet the collar with no gap.
+(i) Cigar: F1's band is gold with a pale label and its end is a dark ash crust with glowing spots; the built's band is white with gold edges and its end is a bright disc in a grey ring. Lamp-out is right: the ember alone.
+
+5. The sheet from here: the same likeness sheet and table, plus (a) a built tile lit like F1's, a soft key from the viewer's upper right (F1's cheeks read L 53.0 on the viewer's left and 70.0 on the right; the built's 74.8 and 74.3), on F1's light grey backdrop (218 against your 121), so form and colour can be read beside it; (b) two pairs at 2x, F1 left and built right: box x170 y180 w360 h300 (brows, eyes, nose) and box x120 y380 w520 h340 (mouth, chin, neck); (c) the closed-lids tile; (d) raw renders committed as now.
+
+6. Order and gates. Pass 2 is point 3; its gate is its numbers, by marks on the render. Pass 3 is point 4; its gate is my reading of the 2x pairs (aim 9, floor 7). Then the faces on the finished head (blink, eye wide to 0.57 to 0.61, smile, laugh); M140's hold stands until then. Do not wait on me between Pass 2 and Pass 3: when Pass 2's numbers pass by your marks, send the sheet and go straight on. How is yours; forms built in Blender as you declared are fine, nothing bought. Nothing of the head joins main before I read its sheet (M127).
+
+Not ruled: the profile and three-quarter (no approved picture to set them beside; nothing in them stops the work). The seat frame: your V1 marks sit on V1's edges at 3x; the body is M141's.
+
+It is my call because these are steps toward his approved picture of Sal's face (M84) and how the build is done. Nothing is bought. To undo: say so and the head stays at Pass 1 of 58e6eced.
+
+Light L5: my ruling is next.
