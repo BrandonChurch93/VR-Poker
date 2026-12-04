@@ -340,9 +340,9 @@
    190
   ],
   "eye": [
-   235,
-   228,
-   215
+   246,
+   240,
+   230
   ],
   "iris": [
    70,
@@ -402,7 +402,7 @@
     16,
     8
    ],
-   "strength": 0.9
+   "strength": 0.95
   },
   {
    "colour": "nose",
@@ -453,15 +453,15 @@
     ]
    ],
    "half": [
+    7,
+    7,
+    6.5,
     5.5,
-    5.5,
-    5,
     4.5,
-    3.5,
-    2.5,
-    1.2
+    3.2,
+    1.6
    ],
-   "thick": 3.2,
+   "thick": 3.6,
    "groove": 0.0,
    "strands": 3,
    "lean": 0.7,
@@ -504,15 +504,15 @@
     ]
    ],
    "half": [
+    7,
+    7,
+    6.5,
     5.5,
-    5.5,
-    5,
     4.5,
-    3.5,
-    2.5,
-    1.2
+    3.2,
+    1.6
    ],
-   "thick": 3.2,
+   "thick": 3.6,
    "groove": 0.0,
    "strands": 3,
    "lean": 0.7,
@@ -557,15 +557,15 @@
     ]
    ],
    "half": [
+    10,
+    10,
+    9.5,
     8.5,
-    8.5,
-    8,
-    7,
-    5.5,
-    4.2,
-    2.8
+    6.8,
+    5.2,
+    3.4
    ],
-   "thick": 5.0,
+   "thick": 5.5,
    "groove": 0.0,
    "strands": 3,
    "lean": 0.35,
@@ -842,7 +842,7 @@
       -81,
       72
      ],
-     "width": 14,
+     "width": 20,
      "bend": -4,
      "layer": 0
     },
@@ -855,7 +855,7 @@
       -68,
       75
      ],
-     "width": 13,
+     "width": 19,
      "bend": -4,
      "layer": 1
     },
@@ -868,7 +868,7 @@
       -52,
       70
      ],
-     "width": 13,
+     "width": 19,
      "bend": -4,
      "layer": 0
     },
@@ -881,7 +881,7 @@
       -15,
       69
      ],
-     "width": 12,
+     "width": 18,
      "bend": -2,
      "layer": 1
     },
@@ -894,7 +894,7 @@
       40,
       72
      ],
-     "width": 15,
+     "width": 21,
      "bend": 4,
      "layer": 0
     },
@@ -907,7 +907,7 @@
       64,
       74
      ],
-     "width": 13,
+     "width": 19,
      "bend": 4,
      "layer": 1
     },
@@ -920,16 +920,16 @@
       80,
       75
      ],
-     "width": 13,
+     "width": 19,
      "bend": 4,
      "layer": 0
     }
    ],
-   "taper": 1.6,
-   "liftRootMm": 7,
-   "liftTipMm": 2.0,
+   "taper": 2.2,
+   "liftRootMm": 12,
+   "liftTipMm": 4.0,
    "layerMm": 1.5,
-   "thick": 3.2,
+   "thick": 3.6,
    "groove": 0.2,
    "strands": 5
   },
@@ -951,7 +951,8 @@
   "edge": {
    "thickMm": 5,
    "growPerMm": 0.6,
-   "sinkMm": 4
+   "sinkMm": 4,
+   "inAirMm": 30
   },
   "sideburn": {
    "thickMm": 4,
@@ -971,7 +972,11 @@
     2.0
    ]
   ],
-  "lumpMm": 1.2
+  "lumpMm": 1.2,
+  "stationsShare": 0.62,
+  "stationsFromMm": 48,
+  "stationsToMm": 182,
+  "topCalmMm": 22
  },
  "eye": {
   "pupilDeg": 11,
@@ -1186,11 +1191,10 @@
    "eyeBlinkRight": 1.1
   },
   "upperMovesOverMm": 3.0,
-  "meetAcrossR": 0.8,
-  "overlapMm": 0.8,
-  "closeMost": 1.6,
-  "restBlink": 0.18,
-  "note": "closeHarder: the upper lid's travel in a blink times this; then, column by column across the eye, the upper lid's edge is carried on until it lies overlapMm under the lower lid's (never more than closeMost times its travel). restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the iris)"
+  "restBlink": 0.08,
+  "note": "closeHarder: the upper lid's travel in a blink times this. Shut, the lower lid is brought out to the upper lid's edge within seamFullMm under the seam, fading over seamFadeMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
+  "seamFullMm": 1.0,
+  "seamFadeMm": 7.0
  },
  "mouthLineMm": -91,
  "sculpt": [
@@ -1259,14 +1263,14 @@
     -99
    ],
    "radius": [
-    20,
+    22,
     9,
-    6
+    6.5
    ],
    "push": [
     0,
-    -3.5,
-    -1.0
+    -4.5,
+    -1.5
    ]
   },
   {
@@ -1286,6 +1290,25 @@
     -5,
     -4
    ]
+  },
+  {
+   "what": "jowl: the lower cheek fuller, so the jaw is a wide round U (F3)",
+   "at": [
+    56,
+    -6,
+    -128
+   ],
+   "radius": [
+    22,
+    30,
+    22
+   ],
+   "push": [
+    9,
+    -5,
+    -3
+   ],
+   "both": true
   }
  ],
  "sculptNote": "clay put on and taken off, as numbers: at [x, y, z] (y is minus toward his front), each lobe moves the space round it by push, fading over radius; 'both' does the same on the other side",
@@ -1346,7 +1369,7 @@
    "zTop": -40,
    "yBack": 25
   },
-  "rounds": 4,
+  "rounds": 6,
   "tolMm": 0.15,
   "clearMm": 0.5,
   "sigmaMm": 6,
@@ -1364,5 +1387,10 @@
   ],
   "note": "box: the skin that may be carried; a tooth point deeper than tolMm inside skin is a fault; the skin is pushed clearMm past it with a spread of sigmaMm, up to rounds times; a shape that would need more than softMostMm of push is held back to the largest of shares that needs less"
  },
- "tongueOutOpensJaw": 0.3
+ "tongueOut": {
+  "note": "the tongue's own move out is the template recipe's; as it comes out it narrows and flattens by these shares, and the shape opens the jaw by opensJaw (more if it would still touch a tooth)",
+  "opensJaw": 0.3,
+  "narrow": 0.35,
+  "flatten": 0.45
+ }
 }

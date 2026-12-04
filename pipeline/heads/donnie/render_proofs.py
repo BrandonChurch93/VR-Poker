@@ -18,12 +18,14 @@ from mathutils import Matrix, Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
-SHOTS = json.load(open(os.path.join(HERE, "shots.json")))
 
 
 def arg(name, default=None):
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     return argv[argv.index(name) + 1] if name in argv else default
+
+
+SHOTS = json.load(open(arg("--shots", os.path.join(HERE, "shots.json"))))      # --shots: another list of pictures, for looking closely
 
 
 def commit():
