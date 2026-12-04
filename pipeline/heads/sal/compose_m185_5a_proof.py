@@ -212,6 +212,21 @@ def main():
         s5.paste(ref_im, (x, hdr * 2 + th + pad))
     s5.save(os.path.join(out_dir, "05_four_presets_vs_f1.png"))
 
+    # ------------------------------------------------------------------
+    # Blind comparison pairs (M190 Point 4(b)): unlabeled, neutral grey bg, matched size
+    # ------------------------------------------------------------------
+    blind_bg = (204, 204, 204)
+    bpad = 20
+    bf = Image.new("RGB", (700 * 2 + bpad * 3, 740 + bpad * 2), blind_bg)
+    bf.paste(front_rest, (bpad, bpad))
+    bf.paste(f1_panels[0], (bpad * 2 + 700, bpad))
+    bf.save(os.path.join(out_dir, "blind_front_pair.png"))
+
+    bs = Image.new("RGB", (600 * 2 + bpad * 3, 600 + bpad * 2), blind_bg)
+    bs.paste(side_rest, (bpad, bpad))
+    bs.paste(p1_side, (bpad * 2 + 600, bpad))
+    bs.save(os.path.join(out_dir, "blind_side_pair.png"))
+
     # Compute side-profile silhouette error vs unstretched P1
     m_built_side = _silhouette_mask(side_nocigar, tol=15.0)
     front_errs, back_errs = [], []
@@ -255,6 +270,8 @@ def main():
         "03_turns_30_50.png",
         "04_jaw_open_corners.png",
         "05_four_presets_vs_f1.png",
+        "blind_front_pair.png",
+        "blind_side_pair.png",
     ]
     metrics = dict(
         commit=sha,

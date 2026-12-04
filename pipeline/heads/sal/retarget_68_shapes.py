@@ -1131,13 +1131,33 @@ def load_target_form_from_glb(glb_path: str):
 
     hair_img = _make_sal_alt_hair_texture()
     ear_img = _make_sal_alt_ear_texture()
+    brows_img = None
+    hair_verts = hair_tris = hair_uvs = None
+    brows_verts = brows_tris = brows_uvs = None
     for name, (_, m) in meshes.items():
-        tex = read_tex(m["primitives"][0].get("material"))
-        if tex is not None:
-            if "hair" in name.lower():
+        lname = name.lower()
+        pr_m = m["primitives"][0]
+        tex = read_tex(pr_m.get("material"))
+        if "hair" in lname:
+            if tex is not None:
                 hair_img = tex
-            elif "ear" in name.lower():
-                ear_img = tex
+            hair_verts = to_blender(read_acc(pr_m["attributes"]["POSITION"]))
+            hair_tris = read_acc(pr_m["indices"]).astype(np.int32).reshape(-1, 3)
+            if "TEXCOORD_0" in pr_m["attributes"]:
+                h_uv = read_acc(pr_m["attributes"]["TEXCOORD_0"]).astype(np.float64)
+                h_uv[:, 1] = 1.0 - h_uv[:, 1]
+                hair_uvs = h_uv
+        elif "brow" in lname:
+            if tex is not None:
+                brows_img = tex
+            brows_verts = to_blender(read_acc(pr_m["attributes"]["POSITION"]))
+            brows_tris = read_acc(pr_m["indices"]).astype(np.int32).reshape(-1, 3)
+            if "TEXCOORD_0" in pr_m["attributes"]:
+                b_uv = read_acc(pr_m["attributes"]["TEXCOORD_0"]).astype(np.float64)
+                b_uv[:, 1] = 1.0 - b_uv[:, 1]
+                brows_uvs = b_uv
+        elif "ear" in lname and tex is not None:
+            ear_img = tex
 
     return dict(
         source=os.path.abspath(glb_path),
@@ -1146,6 +1166,13 @@ def load_target_form_from_glb(glb_path: str):
         head_uvs=uvs,
         skin_img=skin_img,
         hair_img=hair_img,
+        hair_verts=hair_verts,
+        hair_tris=hair_tris,
+        hair_uvs=hair_uvs,
+        brows_img=brows_img,
+        brows_verts=brows_verts,
+        brows_tris=brows_tris,
+        brows_uvs=brows_uvs,
         ear_img=ear_img,
         eye_L=np.array([+0.036, +0.0130, +0.0005], dtype=np.float64),
         eye_R=np.array([-0.036, +0.0130, +0.0005], dtype=np.float64),
@@ -1311,54 +1338,53 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta = W_proj - W_old
     keep_mask = np.maximum(eye_preserve, mouth_preserve)
 
-    # M185 5(a) Pass 3 — Add fuller 3D raised clay brow ridges, rounded slightly drooping P1 nose bulb,
-    # and smooth lower nape/chin-rim tuck into `delta` BEFORE Laplacian smoothing so both `film` AND
-    # decimated `rough` stay 100% fold-free (0 backface px)!
-    brow_m, brow_core, brow_fur = _brow_arch_sdf(W_proj[:, 0], W_proj[:, 1], W_proj[:, 2])
-    brow_lift = skin.astype(np.float64) * (0.0046 * brow_core + 0.0010 * brow_m + 0.0004 * brow_core * brow_fur)
-    delta[:, 1] -= brow_lift
-    delta[:, 2] += skin.astype(np.float64) * (0.0008 * brow_core)
-    delta[:, 0] += np.sign(W_proj[:, 0]) * (0.14 * brow_lift)
+    # Only apply Pass 3 procedural brow/nose/crown nudges when running in legacy Pass 3 local mode.
+    # In .glb mode (e.g. Second Take Pass 10/11 with dedicated brows_mesh & rounded P1 nose ball),
+    # preserve the input .glb's exact sculpted geometry 100% faithfully!
+    brow_core = np.zeros(len(W), dtype=np.float64)
+    if target_form.get("brows_verts") is None:
+        brow_m, brow_core, brow_fur = _brow_arch_sdf(W_proj[:, 0], W_proj[:, 1], W_proj[:, 2])
+        brow_lift = skin.astype(np.float64) * (0.0046 * brow_core + 0.0010 * brow_m + 0.0004 * brow_core * brow_fur)
+        delta[:, 1] -= brow_lift
+        delta[:, 2] += skin.astype(np.float64) * (0.0008 * brow_core)
+        delta[:, 0] += np.sign(W_proj[:, 0]) * (0.14 * brow_lift)
 
-    # Fuller, rounder, slightly drooping P1 lower nose bulb
-    nose_ball = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * np.exp(-0.5 * (W_proj[:, 0] / 0.0185) ** 2)
-        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0395)) / 0.0125) ** 2)
-        * _smooth(0.000, -0.038, W_proj[:, 1])
-    )
-    delta[:, 1] -= 0.0086 * nose_ball
-    delta[:, 2] -= 0.0084 * nose_ball
-    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0038 * nose_ball * _smooth(0.003, 0.015, np.abs(W_proj[:, 0]))
-    # Softly round the slightly pointed upper-tip apex so side profile reads as a plump rounded P1 bulb
-    nose_apex = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * np.exp(-0.5 * (W_proj[:, 0] / 0.0125) ** 2)
-        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0235)) / 0.0070) ** 2)
-        * _smooth(-0.042, -0.072, W_proj[:, 1])
-    )
-    delta[:, 1] += 0.0022 * nose_apex
-    delta[:, 2] -= 0.0036 * nose_apex
+        # Fuller, rounder, slightly drooping P1 lower nose bulb
+        nose_ball = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W_proj[:, 0] / 0.0185) ** 2)
+            * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0395)) / 0.0125) ** 2)
+            * _smooth(0.000, -0.038, W_proj[:, 1])
+        )
+        delta[:, 1] -= 0.0086 * nose_ball
+        delta[:, 2] -= 0.0084 * nose_ball
+        delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0038 * nose_ball * _smooth(0.003, 0.015, np.abs(W_proj[:, 0]))
+        nose_apex = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * (W_proj[:, 0] / 0.0125) ** 2)
+            * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0235)) / 0.0070) ** 2)
+            * _smooth(-0.042, -0.072, W_proj[:, 1])
+        )
+        delta[:, 1] += 0.0022 * nose_apex
+        delta[:, 2] -= 0.0036 * nose_apex
 
-    # M185 5(a) Pass 5: Lower the very top of the bald crown dome (~4.8mm) and round out the upper
-    # temples (~3.4mm) so the front skull reads as F1's broader dome rather than slightly egg-shaped.
-    crown_top = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * _smooth(0.042, 0.108, W_proj[:, 2])
-        * np.exp(-0.5 * (W_proj[:, 0] / 0.072) ** 2)
-    )
-    delta[:, 2] -= 0.0048 * crown_top
-    temple_round = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * np.exp(-0.5 * ((W_proj[:, 2] - 0.062) / 0.026) ** 2)
-        * _smooth(0.028, 0.066, np.abs(W_proj[:, 0]))
-        * (1.0 - _smooth(0.092, 0.112, W_proj[:, 2]))
-    )
-    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0034 * temple_round
+        crown_top = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * _smooth(0.042, 0.108, W_proj[:, 2])
+            * np.exp(-0.5 * (W_proj[:, 0] / 0.072) ** 2)
+        )
+        delta[:, 2] -= 0.0048 * crown_top
+        temple_round = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * ((W_proj[:, 2] - 0.062) / 0.026) ** 2)
+            * _smooth(0.028, 0.066, np.abs(W_proj[:, 0]))
+            * (1.0 - _smooth(0.092, 0.112, W_proj[:, 2]))
+        )
+        delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0034 * temple_round
 
     # Neck is now topologically stitched directly onto ICT's open bottom boundary loop in
     # build_sal_neck_mesh, so no artificial nape/side/chin rim tuck is needed!
@@ -1505,13 +1531,121 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
 
 
 # ---------------------------------------------------------------------------
-# Exact Texture Transfer: bake TargetForm's skin/ear/hair onto ICT UV atlas
+# Transfer all 68 blendshapes from HeadHull skin onto external 3D brows_mesh
+# ---------------------------------------------------------------------------
+def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, skin_poly_end=None, target_form=None):
+    """Seat carried-over 3D brows cleanly onto HeadHull skin and transfer all 68 blendshapes."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    p_lim = skin_poly_end if skin_poly_end is not None else len(H_polys)
+    sk_tris = []
+    for pi in range(p_lim):
+        p = H_polys[pi]
+        if not all(H_part[vi] == "skin" for vi in p):
+            continue
+        if len(p) == 3:
+            sk_tris.append((int(p[0]), int(p[1]), int(p[2])))
+        elif len(p) == 4:
+            sk_tris.append((int(p[0]), int(p[1]), int(p[2])))
+            sk_tris.append((int(p[0]), int(p[2]), int(p[3])))
+
+    bvh = BVHTree.FromPolygons([tuple(v) for v in H_verts], sk_tris)
+    bvh_ref = None
+    if target_form is not None and target_form.get("verts") is not None and target_form.get("tris") is not None:
+        rv = target_form["verts"]
+        rt = target_form["tris"]
+        rc = rv[rt].mean(axis=1)
+        rmask = (rc[:, 1] < 0.04) & (rc[:, 2] > 0.015) & (rc[:, 2] < 0.14)
+        rt_sub = [tuple(int(x) for x in t) for t in rt[rmask]]
+        if rt_sub:
+            bvh_ref = BVHTree.FromPolygons([tuple(v) for v in rv], rt_sub)
+
+    nb = len(brows_verts)
+    bv_out = np.asarray(brows_verts, dtype=np.float64).copy()
+    tri_idx = np.zeros((nb, 3), dtype=np.int64)
+    bary = np.zeros((nb, 3), dtype=np.float64)
+    head_center = np.array([0.0, 0.06, 0.03], dtype=np.float64)
+
+    for bi, p in enumerate(bv_out):
+        loc, nrm, fi, _dist = bvh.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
+        if loc is None or fi is None:
+            continue
+        i0, i1, i2 = sk_tris[fi]
+        a, b, c = H_verts[i0], H_verts[i1], H_verts[i2]
+        q = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
+        n = np.array([nrm.x, nrm.y, nrm.z], dtype=np.float64)
+        n_len = float(np.linalg.norm(n))
+        if n_len > 1e-8:
+            n /= n_len
+        else:
+            n = np.array([0.0, -1.0, 0.0], dtype=np.float64)
+        if float(np.dot(n, q - head_center)) < 0.0:
+            n = -n
+
+        # Match target GLB's exact proud brow elevation above skin + 2.2 mm clearance so zero forehead skin pokes through
+        hull_h = float(np.dot(p - q, n))
+        if bvh_ref is not None:
+            rloc, _rnrm, _rfi, _rdist = bvh_ref.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
+            if rloc is not None:
+                qr = np.array([rloc.x, rloc.y, rloc.z], dtype=np.float64)
+                ref_h = float(np.dot(p - qr, n))
+                shift = (ref_h + 0.0022) - hull_h
+                bv_out[bi] = p + n * shift
+        elif hull_h < 0.0022:
+            bv_out[bi] = p + n * (0.0022 - hull_h)
+
+        v0, v1, v2 = b - a, c - a, q - a
+        d00 = float(np.dot(v0, v0))
+        d01 = float(np.dot(v0, v1))
+        d11 = float(np.dot(v1, v1))
+        d20 = float(np.dot(v2, v0))
+        d21 = float(np.dot(v2, v1))
+        denom = d00 * d11 - d01 * d01
+        if abs(denom) > 1e-14:
+            bv = float(np.clip((d11 * d20 - d01 * d21) / denom, 0.0, 1.0))
+            bw = float(np.clip((d00 * d21 - d01 * d20) / denom, 0.0, 1.0))
+            bu = max(0.0, 1.0 - bv - bw)
+            s = bu + bv + bw
+            bu, bv, bw = bu / s, bv / s, bw / s
+        else:
+            bu, bv, bw = 1.0 / 3.0, 1.0 / 3.0, 1.0 / 3.0
+        tri_idx[bi] = (i0, i1, i2)
+        bary[bi] = (bu, bv, bw)
+
+    bdeltas = {}
+    for k, sh in H_shapes.items():
+        d = (
+            bary[:, 0:1] * sh[tri_idx[:, 0]]
+            + bary[:, 1:2] * sh[tri_idx[:, 1]]
+            + bary[:, 2:3] * sh[tri_idx[:, 2]]
+        )
+        bdeltas[k] = d
+    return bv_out, bdeltas
+
+
+# ---------------------------------------------------------------------------
+# Exact Texture Transfer: bake TargetForm's skin/ear/hair/brows onto ICT UV atlas
 # ---------------------------------------------------------------------------
 def _sample_image_bilinear(img, u, v):
     h, w, _ = img.shape
     px = np.clip(u * (w - 1), 0.0, w - 1.0)
     py = np.clip((1.0 - v) * (h - 1), 0.0, h - 1.0)
     return _bilinear(img.astype(np.float64), py, px).astype(np.float32)
+
+
+def _blit_uv_box(albedo, pid_map, img, u0, u1, v0, v1, pid_val):
+    """Directly blit `img` (uint8 HxWx3) into UV box [u0,u1]x[v0,v1] of `albedo` (float32 SxSx3)."""
+    S = albedo.shape[0]
+    px0 = max(0, int(round(u0 * S)))
+    px1 = min(S, int(round(u1 * S)))
+    py0 = max(0, int(round((1.0 - v1) * S)))
+    py1 = min(S, int(round((1.0 - v0) * S)))
+    if px1 <= px0 or py1 <= py0:
+        return
+    resized = _resize_rgb(img, py1 - py0, px1 - px0).astype(np.float32) / 255.0
+    albedo[py0:py1, px0:px1] = resized
+    pid_map[py0:py1, px0:px1] = pid_val
 
 
 def assign_retargeted_uvs_and_bake_albedo(
@@ -1523,8 +1657,11 @@ def assign_retargeted_uvs_and_bake_albedo(
     ear_poly_range=None,
     hair_poly_range=None,
     neck_poly_range=None,
+    brows_poly_range=None,
+    hair_v0=None,
+    brows_v0=None,
 ):
-    """Assign clean UVs and bake `target_form`'s exact skin/ear/hair/neck textures onto a 1536x1536 PNG."""
+    """Assign clean UVs and bake `target_form`'s exact skin/ear/hair/brows/neck textures onto a 1536x1536 PNG."""
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
 
@@ -1537,13 +1674,19 @@ def assign_retargeted_uvs_and_bake_albedo(
     S = tex_size
     N = _compute_vertex_normals(V, polys)
 
-    part_names = ["skin", "ear", "hair", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower"]
+    part_names = ["skin", "ear", "hair", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower", "brows"]
     new_uvs = []
     parts_poly = []
 
     e0, e1 = ear_poly_range if ear_poly_range else (-1, -1)
     h0, h1 = hair_poly_range if hair_poly_range else (-1, -1)
     n0, n1 = neck_poly_range if neck_poly_range else (-1, -1)
+    b0, b1 = brows_poly_range if brows_poly_range else (-1, -1)
+
+    hair_uvs_src = target_form.get("hair_uvs")
+    brows_uvs_src = target_form.get("brows_uvs")
+    use_direct_hair_uv = (hair_uvs_src is not None) and (hair_v0 is not None) and (h0 >= 0)
+    use_direct_brows_uv = (brows_uvs_src is not None) and (brows_v0 is not None) and (b0 >= 0)
 
     if e0 >= 0 and e1 > e0:
         ear_vidx = sorted({vi for pi in range(e0, e1) for vi in polys[pi]})
@@ -1575,31 +1718,51 @@ def assign_retargeted_uvs_and_bake_albedo(
             for vi in p:
                 ty = np.clip((V[vi, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
                 tz = np.clip((V[vi, 2] - ear_z0) / max(ear_z1 - ear_z0, 1e-5), 0.0, 1.0)
-                uvp.append((float(u_lo + ty * (u_hi - u_lo)), float(0.22 + tz * 0.27)))
+                uvp.append((float(u_lo + ty * (u_hi - u_lo)), float(0.285 + tz * 0.210)))
             new_uvs.append(tuple(uvp))
+            parts_poly.append(pid)
+        elif b0 <= pi < b1:
+            pid = 8
+            if use_direct_brows_uv:
+                uvp = []
+                for vi in p:
+                    bu_i = float(np.clip(brows_uvs_src[vi - brows_v0, 0], 0.0, 1.0))
+                    bv_i = float(np.clip(brows_uvs_src[vi - brows_v0, 1], 0.0, 1.0))
+                    uvp.append((float(0.750 + bu_i * 0.240), float(0.195 + bv_i * 0.075)))
+                new_uvs.append(tuple(uvp))
+            else:
+                new_uvs.append(tuple((0.87, 0.23) for _ in p))
             parts_poly.append(pid)
         elif h0 <= pi < h1:
             pid = 2
-            pts_p = V[list(p)]
-            ctr_p = pts_p.mean(axis=0)
-            fn = np.cross(pts_p[1] - pts_p[0], pts_p[2] - pts_p[0])
-            fn_len = float(np.linalg.norm(fn))
-            if fn_len > 1e-12:
-                fn = fn / fn_len
-            rad_dir = np.array([ctr_p[0], ctr_p[1] - y_c_hair, 0.0])
-            rad_len = float(np.linalg.norm(rad_dir))
-            rad_unit = rad_dir / max(rad_len, 1e-8)
-            is_outer = float(np.dot(fn, rad_unit)) > -0.58 and rad_len > 0.035
-            if is_outer:
+            if use_direct_hair_uv:
                 uvp = []
                 for vi in p:
-                    th = math.atan2(V[vi, 0], V[vi, 1] - y_c_hair)
-                    tu = np.clip(0.5 + th / (2.0 * math.radians(130.0)), 0.0, 1.0)
-                    tv = np.clip((V[vi, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
-                    uvp.append((float(0.750 + tu * 0.240), float(0.63 + tv * 0.35)))
+                    hu_i = float(np.clip(hair_uvs_src[vi - hair_v0, 0], 0.0, 1.0))
+                    hv_i = float(np.clip(hair_uvs_src[vi - hair_v0, 1], 0.0, 1.0))
+                    uvp.append((float(0.750 + hu_i * 0.240), float(0.630 + hv_i * 0.350)))
                 new_uvs.append(tuple(uvp))
             else:
-                new_uvs.append(tuple((0.735, 0.615) for _ in p))
+                pts_p = V[list(p)]
+                ctr_p = pts_p.mean(axis=0)
+                fn = np.cross(pts_p[1] - pts_p[0], pts_p[2] - pts_p[0])
+                fn_len = float(np.linalg.norm(fn))
+                if fn_len > 1e-12:
+                    fn = fn / fn_len
+                rad_dir = np.array([ctr_p[0], ctr_p[1] - y_c_hair, 0.0])
+                rad_len = float(np.linalg.norm(rad_dir))
+                rad_unit = rad_dir / max(rad_len, 1e-8)
+                is_outer = float(np.dot(fn, rad_unit)) > -0.58 and rad_len > 0.035
+                if is_outer:
+                    uvp = []
+                    for vi in p:
+                        th = math.atan2(V[vi, 0], V[vi, 1] - y_c_hair)
+                        tu = np.clip(0.5 + th / (2.0 * math.radians(130.0)), 0.0, 1.0)
+                        tv = np.clip((V[vi, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
+                        uvp.append((float(0.750 + tu * 0.240), float(0.63 + tv * 0.35)))
+                    new_uvs.append(tuple(uvp))
+                else:
+                    new_uvs.append(tuple((0.735, 0.615) for _ in p))
             parts_poly.append(pid)
         elif n0 <= pi < n1:
             pid = 0
@@ -1705,14 +1868,20 @@ def assign_retargeted_uvs_and_bake_albedo(
         v_e = np.clip((pos_e[:, 2] - ear_z0) / max(ear_z1 - ear_z0, 1e-5), 0.0, 1.0)
         albedo[ear_mask] = _sample_image_bilinear(e_img, u_e, v_e) / 255.0
 
-    hair_mask = pid_map == 2
-    if hair_mask.any():
-        h_img = target_form["hair_img"]
-        pos_h = pos_map[hair_mask]
-        th_h = np.arctan2(pos_h[:, 0], -(pos_h[:, 1] - 0.068))
-        u_h = np.mod((th_h + math.pi) / (2.0 * math.pi), 1.0)
-        v_h = np.clip((pos_h[:, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
-        albedo[hair_mask] = _sample_image_bilinear(h_img, u_h, v_h) / 255.0
+    if use_direct_hair_uv:
+        _blit_uv_box(albedo, pid_map, target_form["hair_img"], 0.750, 0.990, 0.630, 0.980, 2)
+    else:
+        hair_mask = pid_map == 2
+        if hair_mask.any():
+            h_img = target_form["hair_img"]
+            pos_h = pos_map[hair_mask]
+            th_h = np.arctan2(pos_h[:, 0], -(pos_h[:, 1] - 0.068))
+            u_h = np.mod((th_h + math.pi) / (2.0 * math.pi), 1.0)
+            v_h = np.clip((pos_h[:, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
+            albedo[hair_mask] = _sample_image_bilinear(h_img, u_h, v_h) / 255.0
+
+    if use_direct_brows_uv and target_form.get("brows_img") is not None:
+        _blit_uv_box(albedo, pid_map, target_form["brows_img"], 0.750, 0.990, 0.195, 0.270, 8)
 
     # Paint solid inner-hair UV box around (0.735, 0.615) so hidden inner cap never reads dark/skin
     hair_mean = target_form["hair_img"].astype(np.float32).mean(axis=(0, 1)) / 255.0

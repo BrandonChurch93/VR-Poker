@@ -879,7 +879,14 @@ def make(levels):
         # M165 Try 2 Pass 1: attach Step (B) ears and smooth (non-ribbed) horseshoe hair,
         # skip procedural 3D brow slabs (brows come from F1 pixels on the depth surface),
         # and bake the 1536x1536 F1+P1 UV albedo directly onto all head polygons.
-        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
+        use_glb_hair = (TARGET_FORM != "try2") and (_RETARGET_OBJ is not None) and (_RETARGET_OBJ.get("hair_verts") is not None)
+        use_glb_brows = (TARGET_FORM != "try2") and (_RETARGET_OBJ is not None) and (_RETARGET_OBJ.get("brows_verts") is not None)
+        if use_glb_hair:
+            hv = _RETARGET_OBJ["hair_verts"].copy()
+            hp = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["hair_tris"]]
+            hdeltas = {k: np.zeros((len(hv), 3), dtype=np.float64) for k in H["shapes"]}
+        else:
+            hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
         ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
             # M185 5(a) Pass 2 + M190 Point 5: broaden P1 sculpted ear proportion & tuck anterior root
@@ -895,23 +902,38 @@ def make(levels):
                     ant_t = np.clip((c_e[1] - 0.002 - ev[side_mask, 1]) / 0.022, 0.0, 1.0)
                     ant_t = ant_t * ant_t * (3.0 - 2.0 * ant_t)
                     ev[side_mask, 0] -= np.sign(c_e[0]) * (0.0085 * ant_t)
-            # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
-            hv = hv.copy()
-            tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
-            tw_x = np.clip((np.abs(hv[:, 0]) - 0.048) / 0.024, 0.0, 1.0)
-            tw = tw_y * tw_x
-            tw = tw * tw * (3.0 - 2.0 * tw)
-            hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
-            hv[:, 1] -= 0.0022 * tw
+            if not use_glb_hair:
+                # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
+                hv = hv.copy()
+                tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
+                tw_x = np.clip((np.abs(hv[:, 0]) - 0.048) / 0.024, 0.0, 1.0)
+                tw = tw_y * tw_x
+                tw = tw * tw * (3.0 - 2.0 * tw)
+                hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
+                hv[:, 1] -= 0.0022 * tw
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
         e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(ev), 3), dtype=np.float64)])
         e_p1 = len(H["polys"])
+        hair_v0 = len(H["verts"]) if use_glb_hair else None
         h_p0 = len(H["polys"])
         add_points(H, hv, hp, "skin", hdeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
         h_p1 = len(H["polys"])
+        brows_v0 = None
+        b_p0, b_p1 = -1, -1
+        if use_glb_brows:
+            bv = _RETARGET_OBJ["brows_verts"].copy()
+            bp = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["brows_tris"]]
+            bv, bdeltas = RETARGET.transfer_brows_blendshapes(
+                bv, H["verts"], H["polys"], H["part"], H["shapes"], skin_poly_end=e_p0, target_form=_RETARGET_OBJ,
+            )
+            brows_v0 = len(H["verts"])
+            b_p0 = len(H["polys"])
+            add_points(H, bv, bp, "skin", bdeltas)
+            H["colour"] = np.vstack([H["colour"], np.ones((len(bv), 3), dtype=np.float64)])
+            b_p1 = len(H["polys"])
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
             # M190 Point 5: topologically stitched manifold neck extruded directly from ICT's open
             # bottom boundary loop down to collar (z=-0.205) — zero mask edge, zero open-jaw ring!
@@ -944,9 +966,11 @@ def make(levels):
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
                 ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1), neck_poly_range=(n_p0, n_p1),
+                brows_poly_range=(b_p0, b_p1) if use_glb_brows else None,
+                hair_v0=hair_v0, brows_v0=brows_v0,
             )
             H["try2_albedo_path"] = albedo_path
-            REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts) + neck ({len(nv)} pts)")
+            REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts, glb={use_glb_hair}) + brows ({len(bv) if use_glb_brows else 0} pts) + neck ({len(nv)} pts)")
         else:
             albedo_path = os.path.join(TRY2.TRY2_WORK, "sal_try2_albedo.png")
             TRY2.assign_try2_uvs_and_bake_albedo(
