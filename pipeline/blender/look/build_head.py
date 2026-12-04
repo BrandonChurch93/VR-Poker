@@ -300,6 +300,36 @@ def make_ash_texture(width=512, height=256):
     return _pack_rgba_image("cigar_ash_base", rgba, colorspace="sRGB")
 
 
+def make_iris_texture(size=256):
+    """F1 deep charcoal-slate iris with subtle radial fibre detail and dark outer limbal ring."""
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
+    u = (xx + 0.5) / size * 2.0 - 1.0
+    v = (yy + 0.5) / size * 2.0 - 1.0
+    r = np.sqrt(u * u + v * v)
+    ang = np.arctan2(v, u)
+
+    # Multi-frequency radial stroma fibres (periodic in angle)
+    f1 = 0.5 + 0.5 * np.sin(ang * 24.0 + 0.45 * np.sin(ang * 7.0) + r * 3.5)
+    f2 = 0.5 + 0.5 * np.cos(ang * 43.0 - 0.35 * np.cos(ang * 11.0) - r * 5.0)
+    f3 = 0.5 + 0.5 * np.sin(ang * 71.0 + r * 7.0)
+    fibres = 0.45 * f1 + 0.35 * f2 + 0.20 * f3
+
+    # Subtle radial brightness profile: darker inner collarette, mid-iris slate glow, dark outer limbal ring
+    mid_ring = np.exp(-((r - 0.62) / 0.26) ** 2)
+    limbal = 1.0 - 0.68 * np.clip((r - 0.80) / 0.20, 0.0, 1.0) ** 1.35
+    inner_ring = 1.0 - 0.25 * np.clip((0.46 - r) / 0.16, 0.0, 1.0)
+    # Slightly darker top rim under upper lid shadow + slightly lighter lower-mid stroma like F1
+    vert_grad = 1.0 - 0.18 * np.clip(v, 0.0, 1.0) + 0.10 * np.clip(-v, 0.0, 1.0)
+
+    lum = (0.66 + 0.48 * fibres * (0.52 + 0.48 * mid_ring)) * limbal * inner_ring * vert_grad
+    # Deep cool charcoal-slate sRGB palette matching F1 (renders medium-dark slate grey ring around black pupil under Filmic/AgX)
+    rgba = np.ones((size, size, 4), dtype=np.float32)
+    rgba[:, :, 0] = np.clip(0.47 * lum, 0.05, 0.72)
+    rgba[:, :, 1] = np.clip(0.51 * lum, 0.05, 0.76)
+    rgba[:, :, 2] = np.clip(0.53 * lum, 0.06, 0.78)
+    return _pack_rgba_image("sal_iris_base", rgba, colorspace="sRGB")
+
+
 def _smooth_vertex_field(field, polys, n_verts, iters=2, lam=0.45):
     """Fast graph-Laplacian smoothing of a scalar vertex field to eliminate saw-tooth displacement steps."""
     if iters <= 0:
@@ -1094,16 +1124,20 @@ def builder_shapes(H):
         T = max(1.05, min(cg["taperRadii"], 0.9 * in_from_corner / r))
         q = rho / r
         if MAN == "Sal":
-            # M160 Target 5: wrap lips snugly on the medial side (facing midline: (rel @ hz)*side > 0)
-            # so there is zero open wedge / grey tooth gap beside the cigar at rest!
+            # M160 / Try 1 P5: wrap viewer-right upper & lower lips snugly OVER and UNDER the cigar butt
+            # so the cigar visibly sits tucked inside the mouth while staying tight on the medial side (zero gap)!
             hs_sign = (rel @ hz) * side
             T_eff = np.where(hs_sign > 0.0, 1.005, T)
             prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(T_eff * T_eff - 1.0))
-            prof = np.where((hs_sign > 0.0) & (q > 0.82), prof * 0.55, prof)
+            prof = np.where((hs_sign > 0.0) & (q > 0.82), prof * 0.50, prof)
+            # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while wrapping cleanly over/under cigar barrel
+            cigar_side_w = SC.smooth(0.008, 0.020, side * V[:, 0])
+            clearance_eff = cg["clearance"] + (0.92 - cg["clearance"]) * cigar_side_w
         else:
             prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
+            clearance_eff = cg["clearance"]
         taper = T * r
-        gap = r * cg["clearance"] * win * prof
+        gap = r * clearance_eff * win * prof
         fade = 1 - SC.smooth(1.3 * r, cg["reachRadii"] * r, np.abs(v))
         softp = np.isin(part, SOFT)
         way = 1 - 2 * lower                                   # +1 the upper lip goes up, -1 the lower lip goes down
@@ -1136,7 +1170,15 @@ def builder_shapes(H):
         ease = SC.smooth(0.0, 0.25 * r, gap)
         fade = 1 - SC.smooth(1.3 * r, cg["reachRadii"] * r, wv)
         d = up[None] * (way * (np.sqrt(wv ** 2 + G ** 2) - wv) * ease * np.abs(way) * fade * softp)[:, None]
-        d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
+        if MAN == "Sal":
+            # Pull viewer-right upper & lower lip collar forward and slightly along the cigar butt so the lips
+            # visibly wrap OVER and UNDER the cigar rather than meeting a flat clay wall (F1).
+            wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.65 + ax * 0.35
+            wrap_dir /= np.linalg.norm(wrap_dir)
+            collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.25, rho)) * softp * cigar_side_w
+            d += wrap_dir[None] * (0.0066 * collar_w)[:, None]
+        else:
+            d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
         d[np.linalg.norm(d, axis=1) < LOOK["deltaFloorM"]] = 0.0
         sh[cg["shape"]] = d
         made[cg["shape"]] = "builder: lips parted round the thing he holds"
@@ -1412,10 +1454,11 @@ def build_objects(H, names, one_material=False, extra=None):
     # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
     # the rings are set where the colours change, so the edge of the iris is a true circle
     er = MANCFG.get("eyeRoughness", 0.35)
+    iris_img = make_iris_texture(256) if MAN == "Sal" else None
     em = [
-        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.028),
-        clay("clay_iris", CLAY["iris"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.025),
-        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.04, coat=1.0, coat_rough=0.025),
+        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.03, coat=1.0, coat_rough=0.018),
+        clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=0.03, coat=1.0, coat_rough=0.018, base_img=iris_img),
+        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.03, coat=1.0, coat_rough=0.018),
     ]
     ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
     pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
@@ -1423,7 +1466,7 @@ def build_objects(H, names, one_material=False, extra=None):
     # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
     rings = [0.0] + rings + [ia + 0.008, ia + 0.025] + [ia + 0.025 + (math.pi - ia - 0.025) * (i + 1) / 10 for i in range(10)]
     for side, e in H["eyes"].items():
-        V, P, M, C = [], [], [], []
+        V, P, M, C, V_uv = [], [], [], [], []
         rows, cols = len(rings) - 1, 24
         r_ia = e["r"] * math.sin(ia)
         for th in rings:                       # pole on -Y: the way he looks
@@ -1431,23 +1474,23 @@ def build_objects(H, names, one_material=False, extra=None):
                 ph = 2 * math.pi * j / cols
                 x0 = e["r"] * math.sin(th) * math.cos(ph)
                 z0 = e["r"] * math.sin(th) * math.sin(ph)
-                if th < ia:
-                    # Gentle corneal dome so iris stays one uniform dark ring without two-tone shadow split (M149 3(d))
-                    d_dome = math.hypot(x0, z0)
-                    u_dome = min(1.0, d_dome / (r_ia * 1.15))
-                    bulge = 0.0007 * (math.cos(0.5 * math.pi * u_dome) ** 2) * (1.0 - (th / ia) ** 4)
+                if th < ia * 1.15:
+                    # Smooth corneal dome without derivative kink at iris rim so catchlight reflects cleanly (F1)
+                    u_dome = min(1.0, th / (ia * 1.15))
+                    bulge = 0.0006 * (math.cos(0.5 * math.pi * u_dome) ** 2)
                 else:
                     bulge = 0.0
                 V.append((x0, -e["r"] * math.cos(th) - bulge, z0))
+                V_uv.append((0.5 + 0.5 * (x0 / max(r_ia, 1e-6)), 0.5 + 0.5 * (z0 / max(r_ia, 1e-6))))
                 zn = math.sin(th) * math.sin(ph)
                 xn = abs(math.sin(th) * math.cos(ph))
                 if th <= pa + 1e-9:
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
                     u = (th - pa) / max(ia - pa, 1e-6)
-                    # M160 Target 6: crisp dark-brown iris with clean dark limbal border matching F1
+                    # Deep cool charcoal-slate iris fallback vertex colour matching F1
                     limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                    iris_base = (0.042, 0.025, 0.015) if MAN == "Sal" else CLAY["iris"]
+                    iris_base = (0.036, 0.041, 0.045) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
                     # Subtle natural eyeball sclera ambient occlusion around upper lid, corners & lower rim
@@ -1460,16 +1503,19 @@ def build_objects(H, names, one_material=False, extra=None):
                     k = top_k * bot_k * corner_k
                     eye_white = (0.94, 0.91, 0.88) if MAN == "Sal" else CLAY["eye"]
                     C.append((eye_white[0] * k, eye_white[1] * k, eye_white[2] * k))
+        UVs = []
         for i in range(rows):
             for j in range(cols):
                 # wound so that every face looks away from the ball's middle (check_winding.py); the other way round the
                 # eye takes no light from the front in a viewer that hides back faces or lights by the stored normals
                 if i == 0:      # the first ring is the pole itself: a triangle, not a four-sided face with one side of no length
-                    P.append((j, cols + j, cols + (j + 1) % cols))
+                    poly = (j, cols + j, cols + (j + 1) % cols)
                 else:
-                    P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
+                    poly = (i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols)
+                P.append(poly)
+                UVs.append(tuple(V_uv[idx] for idx in poly))
                 M.append(2 if rings[i + 1] <= pa + 1e-9 else 1 if rings[i + 1] <= ia + 1e-9 else 0)
-        ob = new_object("eyeball_" + side, V, P, None, em, M)
+        ob = new_object("eyeball_" + side, V, P, UVs if iris_img is not None else None, em, M)
         ec = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
         ec.data.foreach_set("color", np.c_[np.array(C, dtype=np.float32), np.ones(len(C), dtype=np.float32)].ravel())
         ob.location = e["c"]

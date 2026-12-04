@@ -121,7 +121,7 @@ def add_f1_soft_frontal_lights():
     dome_sheen = add_area("DomeSheen", (-0.22, -1.18, 0.58), (0.0, 0.0, 0.03), energy=22.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
     dome_sheen.visible_diffuse = False
     dome_sheen.visible_glossy = True
-    catch = add_area("Catchlight", (0.32, -1.15, 0.22), (0.0, 0.0, 0.0), energy=14.0, size=0.048, shape="DISK", color=(1.0, 1.0, 1.0))
+    catch = add_area("Catchlight", (0.38, -1.15, 0.25), (0.0, 0.0, 0.0), energy=52.0, size=0.105, shape="DISK", color=(1.0, 1.0, 1.0))
     catch.visible_diffuse = False
     catch.visible_glossy = True
     # Soft frontal-left fill so viewer-left dome & chin read clearly without dark shadow crush (no glossy catchlight)

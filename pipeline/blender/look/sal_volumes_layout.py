@@ -1102,27 +1102,27 @@ def apply_step_d_creases(W, part, polys, eyes):
     # A. Target 3: Broad, heavy, rounded lower jaw, fuller jowls, blunt chin & soft double-chin (NO pointed V-chin!)
     # Restrict front_jaw strictly to y < 0.035 (fading out before rear neck collar) so no neck-edge vertex spikes!
     front_jaw = _smooth(0.042, 0.005, y) * _smooth(-0.132, -0.114, z) * skin
-    # 1) Fuller hanging jowl cushions on both sides
+    # 1) Fuller, rounder hanging jowl cushions on both sides (heavy fleshy F1 mob-boss jowls!)
     jowl = (
-        np.exp(-((ax - 0.056) / 0.025) ** 2)
-        * np.exp(-((y + 0.004) / 0.036) ** 2)
-        * np.exp(-((z + 0.084) / 0.026) ** 2)
+        np.exp(-((ax - 0.058) / 0.027) ** 2)
+        * np.exp(-((y + 0.004) / 0.038) ** 2)
+        * np.exp(-((z + 0.082) / 0.028) ** 2)
         * front_jaw
     )
-    W[:, 0] += sx * 0.0068 * jowl
-    W[:, 1] -= 0.0028 * jowl
-    W[:, 2] -= 0.0038 * jowl
+    W[:, 0] += sx * 0.0112 * jowl
+    W[:, 1] -= 0.0042 * jowl
+    W[:, 2] -= 0.0046 * jowl * _smooth(0.012, 0.028, ax)
 
-    # 2) Broad rounded lower jaw / chin shoulders (replaces pointed V-chin with F1's heavy U-shaped jaw!)
+    # 2) Broad rounded lower jaw / chin shoulders (replaces square/V-chin with F1's heavy rounded U-shaped jowls!)
     jaw_shoulder = (
-        np.exp(-((ax - 0.042) / 0.026) ** 2)
-        * np.exp(-((y + 0.012) / 0.034) ** 2)
-        * np.exp(-((z + 0.106) / 0.020) ** 2)
+        np.exp(-((ax - 0.044) / 0.028) ** 2)
+        * np.exp(-((y + 0.010) / 0.036) ** 2)
+        * np.exp(-((z + 0.104) / 0.022) ** 2)
         * front_jaw
     )
-    W[:, 0] += sx * 0.0082 * jaw_shoulder
-    W[:, 1] -= 0.0026 * jaw_shoulder
-    W[:, 2] -= 0.0068 * jaw_shoulder
+    W[:, 0] += sx * 0.0108 * jaw_shoulder
+    W[:, 1] -= 0.0032 * jaw_shoulder
+    W[:, 2] -= 0.0072 * jaw_shoulder * _smooth(0.012, 0.028, ax)
 
     # 3) Blunt the sharp downward V-chin point below chin_center (z < -0.114) while keeping chin_center on landmark
     chin_point = (
@@ -1131,24 +1131,25 @@ def apply_step_d_creases(W, part, polys, eyes):
         * _smooth(-0.112, -0.128, z)
         * skin
     )
-    W[:, 2] += 0.0075 * chin_point
-    W[:, 1] += 0.0022 * chin_point
+    W[:, 2] += 0.0065 * chin_point
+    W[:, 1] += 0.0018 * chin_point
 
-    # 4) Soft heavy double-chin / submental roll directly beneath & behind the chin (matches P1 & F1!)
+    # 4) Soft heavy double-chin / submental pad directly beneath & behind the chin (matches P1 lower profile curve & F1!)
     dbl_chin = (
-        np.exp(-((ax) / 0.048) ** 2)
-        * np.exp(-((y - 0.020) / 0.036) ** 2)
-        * np.exp(-((z + 0.116) / 0.022) ** 2)
-        * _smooth(0.078, 0.045, y)
+        np.exp(-((ax) / 0.052) ** 2)
+        * np.exp(-((y - 0.014) / 0.040) ** 2)
+        * np.exp(-((z + 0.117) / 0.024) ** 2)
+        * _smooth(0.080, 0.042, y)
+        * _smooth(-0.106, -0.112, z)
         * skin
     )
-    W[:, 2] -= 0.0105 * dbl_chin
-    W[:, 1] -= 0.0032 * dbl_chin
+    W[:, 2] -= 0.0168 * dbl_chin
+    W[:, 1] -= 0.0060 * dbl_chin
     # Broaden the double-chin laterally so it frames the lower jaw cleanly in front view
-    W[:, 0] += sx * 0.0045 * dbl_chin * _smooth(0.010, 0.032, ax)
+    W[:, 0] += sx * 0.0062 * dbl_chin * _smooth(0.010, 0.034, ax)
 
     # B. Target 4: Nasal bridge fullness (keeps nose_root_behind_brow_px <= 10 AND side layout <= 6 px)
-    # + plump, rounded, bulbous nose tip, fuller rounded alar wings & soft curved septum/columella!
+    # + plump, rounder, slightly downward-hanging bulbous nose tip, fuller rounded alar wings & soft curved septum!
     nose_root_fwd = (
         np.exp(-((ax) / 0.013) ** 2)
         * np.exp(-((z - 0.003) / 0.012) ** 2)
@@ -1157,30 +1158,30 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     W[:, 1] -= 0.0028 * nose_root_fwd
 
-    # Rounded bulbous nose tip centered on F1's nose_tip Z (~-0.0290 m) -> plump spherical clay ball
-    # while keeping BOTH front.nose_tip and side.nose_tip within <= 6 px layout proof!
+    # Rounder, fuller, slightly downward-hanging bulbous nose tip (~2-3 px lower on 2x profile matching F1/P1)
+    # while keeping BOTH front.nose_tip <= 8 px and side.nose_tip <= 6 px layout proof!
     nose_bulb = (
-        np.exp(-((ax) / 0.0160) ** 2)
-        * np.exp(-((y + 0.048) / 0.0175) ** 2)
-        * np.exp(-((z + 0.0290) / 0.0138) ** 2)
+        np.exp(-((ax) / 0.0168) ** 2)
+        * np.exp(-((y + 0.049) / 0.0185) ** 2)
+        * np.exp(-((z + 0.0294) / 0.0138) ** 2)
         * _smooth(-0.022, -0.036, y)
         * skin
     )
-    W[:, 1] -= 0.0026 * nose_bulb
-    W[:, 2] -= 0.0004 * nose_bulb
-    W[:, 0] += sx * 0.0032 * nose_bulb * _smooth(0.002, 0.012, ax)
+    W[:, 1] -= 0.0018 * nose_bulb
+    W[:, 2] -= 0.0014 * nose_bulb
+    W[:, 0] += sx * 0.0036 * nose_bulb * _smooth(0.002, 0.012, ax)
 
-    # Soft curved columella/septum hanging gently in the center (|x| < 0.0070) while subtly arching
+    # Soft curved columella/septum hanging gently in the center (|x| < 0.0075) while subtly arching
     # the nostril rims at |x| ~ 0.0120 so the bottom nose silhouette is F1's soft seagull curve, NOT a flat wedge!
     columella = (
-        np.exp(-((ax) / 0.0070) ** 2)
-        * np.exp(-((y + 0.044) / 0.012) ** 2)
-        * np.exp(-((z + 0.0358) / 0.0068) ** 2)
+        np.exp(-((ax) / 0.0075) ** 2)
+        * np.exp(-((y + 0.045) / 0.013) ** 2)
+        * np.exp(-((z + 0.0364) / 0.0070) ** 2)
         * _smooth(-0.024, -0.034, y)
         * skin
     )
-    W[:, 2] -= 0.0032 * columella
-    W[:, 1] -= 0.0024 * columella
+    W[:, 2] -= 0.0022 * columella
+    W[:, 1] -= 0.0016 * columella
 
     nostril_arch = (
         np.exp(-((ax - 0.0120) / 0.0055) ** 2)
@@ -1270,29 +1271,50 @@ def apply_step_d_creases(W, part, polys, eyes):
     if ulip_smooth_w.max() > 1e-4:
         W = _laplacian_smooth_field(W, polys, ulip_smooth_w, iters=4, lam=0.42)
 
-    # Thick, rolled, fleshy lower lip volume matching F1 (kept strictly below slit & clear of cigar collar -> rest_gap_mm <= 0.30 mm!)
-    lower_lip = (
-        _smooth(-0.044, -0.028, x)
-        * (1.0 - _smooth(0.012, 0.026, x))
-        * np.exp(-((z + 0.0758) / 0.0080) ** 2)
-        * _smooth(-0.0695, -0.0732, z)
-        * _smooth(-0.012, -0.024, y)
-        * skin
-    )
-    W[:, 1] -= 0.0094 * lower_lip
-    W[:, 2] -= 0.0009 * lower_lip * _smooth(-0.0740, -0.0805, z)
-
-    # Focused rolled vermilion pillow cushion directly on the lower lip ridge (zero chin perturbation!)
-    lip_roll = (
-        _smooth(-0.038, -0.022, x)
-        * (1.0 - _smooth(0.008, 0.022, x))
-        * np.exp(-((z + 0.0732) / 0.0048) ** 2)
-        * _smooth(-0.0688, -0.0715, z)
-        * (1.0 - _smooth(-0.0785, -0.0820, z))
+    # Rolled fleshy upper lip vermilion pillow directly above parting edge (true W slit z ≈ -0.0740)
+    upper_lip_roll = (
+        _smooth(-0.040, -0.024, x)
+        * (1.0 - _smooth(0.018, 0.032, x))
+        * np.exp(-((z + 0.0695) / 0.0046) ** 2)
+        * _smooth(-0.0736, -0.0708, z)
+        * (1.0 - _smooth(-0.0645, -0.0605, z))
         * _smooth(-0.014, -0.025, y)
         * skin
     )
-    W[:, 1] -= 0.0026 * lip_roll
+    W[:, 1] -= 0.0024 * upper_lip_roll
+    # Keep midline rest_gap_mm <= 0.25 mm by gently seating the inner upper-lip edge (z ≈ -0.0738) onto lower-lip rim (z ≈ -0.0742)
+    upper_edge_seat = (
+        (1.0 - _smooth(0.010, 0.022, ax))
+        * np.exp(-((z + 0.0736) / 0.0022) ** 2)
+        * _smooth(-0.0741, -0.0739, z)
+        * _smooth(-0.015, -0.024, y)
+        * skin
+    )
+    W[:, 2] -= 0.00025 * upper_edge_seat
+
+    # Thick, rolled, fleshy lower lip volume matching F1 (kept strictly below slit & clear of cigar collar -> rest_gap_mm <= 0.30 mm!)
+    lower_lip = (
+        _smooth(-0.044, -0.028, x)
+        * (1.0 - _smooth(0.016, 0.030, x))
+        * np.exp(-((z + 0.0750) / 0.0076) ** 2)
+        * _smooth(-0.0695, -0.0730, z)
+        * _smooth(-0.012, -0.024, y)
+        * skin
+    )
+    W[:, 1] -= 0.0096 * lower_lip
+    W[:, 2] -= 0.0004 * lower_lip * _smooth(-0.0750, -0.0815, z)
+
+    # Focused rolled vermilion pillow cushion directly on the lower lip ridge (zero chin perturbation!)
+    lip_roll = (
+        _smooth(-0.040, -0.022, x)
+        * (1.0 - _smooth(0.014, 0.028, x))
+        * np.exp(-((z + 0.0728) / 0.0046) ** 2)
+        * _smooth(-0.0688, -0.0715, z)
+        * (1.0 - _smooth(-0.0775, -0.0810, z))
+        * _smooth(-0.014, -0.025, y)
+        * skin
+    )
+    W[:, 1] -= 0.0032 * lip_roll
 
     # Soft rounded chin-cleft pillow below mentolabial crease (keeps chin_center <= 6 px & even_under_the_lip clean)
     chin_pad = (
@@ -1331,13 +1353,23 @@ def apply_step_d_creases(W, part, polys, eyes):
     front = _smooth(0.015, -0.010, y) * skin
     disp_n = np.zeros(len(W), dtype=np.float64)
 
-    # 1. Glabella 11s (two vertical frown furrows between inner brows)
+    # 1. Glabella 11s (two crisp vertical frown furrows between inner brows + soft central pad + nasal-bridge crease)
     g11 = (
-        np.exp(-((ax - 0.0085) / 0.0038) ** 2)
-        * np.exp(-((z - 0.019) / 0.011) ** 2)
+        np.exp(-((ax - 0.0082) / 0.0026) ** 2)
+        * np.exp(-((z - 0.0195) / 0.0115) ** 2)
         * front
     )
-    disp_n -= 0.0024 * g11
+    g_mid = (
+        np.exp(-((ax) / 0.0052) ** 2)
+        * np.exp(-((z - 0.0195) / 0.0105) ** 2)
+        * front
+    )
+    g_horiz = (
+        np.exp(-((ax) / 0.0125) ** 2)
+        * np.exp(-((z - 0.0075) / 0.0022) ** 2)
+        * front
+    )
+    disp_n += -0.0034 * g11 + 0.0014 * g_mid - 0.0016 * g_horiz
 
     # 2. Horizontal forehead expression arcs (soft sculpted clay creases matching F1)
     fh_env = _smooth(0.064, 0.042, ax) * _smooth(0.028, 0.036, z) * _smooth(0.068, 0.056, z) * front
@@ -1345,24 +1377,34 @@ def apply_step_d_creases(W, part, polys, eyes):
         z_curve = z_arc - 0.004 * (ax / 0.055) ** 2
         disp_n -= amp * np.exp(-((z - z_curve) / 0.0028) ** 2) * fh_env
 
-    # 3. Heavy hooded upper-lid folds & prominent puffy curved under-eye pouches matching F1
-    #    (strictly outside eyelid margin so closed lids at blink=1.0 stay 0 leak!)
+    # 3. Heavy hooded upper-lid folds, sleepy resting upper-lid drop (~1.5 mm) & puffy under-eye pouches matching F1
+    #    (clear_eyes() and blink calibration run downstream, preserving closed lids showing_at_1 = 0!)
     for side in ("L", "R"):
         ec = eyes[side]["c"]
         er = eyes[side]["r"]
         dx_e = x - ec[0]
         dz_e = z - ec[2]
         d_eye = np.linalg.norm(W - ec, axis=1)
+        # Drop resting upper-lid margin & lower hood ~1.5 mm over top of iris for F1's heavier, world-weary gaze
+        upper_lid_drop = (
+            np.exp(-((dx_e) / 0.0155) ** 2)
+            * _smooth(0.0018, 0.0048, dz_e)
+            * (1.0 - _smooth(0.0120, 0.0175, dz_e))
+            * _smooth(ec[1] + 0.004, ec[1] - 0.008, y)
+            * skin
+        )
+        W[:, 2] -= 0.0016 * upper_lid_drop
+        W[:, 1] -= 0.0006 * upper_lid_drop
         # Heavy hooded upper-lid fold pressing down over top of eye
-        dz_hood_arc = dz_e - (0.0115 - 0.0028 * (dx_e / 0.020) ** 2)
+        dz_hood_arc = dz_e - (0.0110 - 0.0028 * (dx_e / 0.020) ** 2)
         hood = (
             np.exp(-((dx_e) / 0.0200) ** 2)
-            * np.exp(-(dz_hood_arc / 0.0050) ** 2)
+            * np.exp(-(dz_hood_arc / 0.0052) ** 2)
             * _smooth(er * 1.12, er * 1.30, d_eye)
             * front
         )
-        disp_n += 0.0058 * hood
-        W[:, 2] -= 0.0022 * hood
+        disp_n += 0.0062 * hood
+        W[:, 2] -= 0.0026 * hood
         # Deep crisp crease directly below upper-lid hood
         dz_hc_arc = dz_e - (0.0072 - 0.0024 * (dx_e / 0.019) ** 2)
         hood_crease = (

@@ -685,7 +685,7 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     fh_idx = skin_idx[fh_mask]
     Wfh = W[fh_idx]
 
-    nu = 32 if rough else 64
+    nu = 32 if rough else 76
     nv = 12 if rough else 22
 
     # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
@@ -742,19 +742,19 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
                 k_v = np.argsort(d2_v)[:6]
                 y_skin_v = float(np.min(Wfh[k_v, 1]))
-                # Crisp parallel diagonal combed clay ridges matching F1 (sweeping up-and-outward, zero moire!)
+                # Crisp parallel diagonal combed clay ridges matching F1 (carved INWARD into +Y so ridges catch real light!)
                 strand_coord = spine[i, 0] * 0.72 - (sa * hz) * 0.69
-                strand_phase = strand_coord * (2.0 * math.pi / 0.0052)
-                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.35
-                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0104) + 0.5)) ** 1.3
+                strand_phase = strand_coord * (2.0 * math.pi / 0.0044)
+                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.55
+                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0088) + 0.5)) ** 1.25
                 front_w = max(0.0, ca)
-                # Flat-fronted beveled slab cross-section with real 3D combed clay ridges (1.4 mm depth!)
+                # Flat-fronted beveled slab cross-section with real 3D carved clay hair ridges (+Y carves dark grooves IN!)
                 ca_slab = math.copysign(abs(ca) ** 0.75, ca)
-                strand_disp = -0.0014 * groove * front_w * end_taper
+                strand_disp = +0.0018 * groove * front_w * end_taper
                 y_off = (-hy * ca_slab + strand_disp) if ca >= 0.0 else (-hy * 1.15 * ca)
-                V_side.append((cx, y_skin_v - 0.0018 + y_off, cz + z_off))
-                base_strand = ridge_rgb * (1.0 - 0.45 * hi_strand) + crest_hi_rgb * (0.45 * hi_strand)
-                g_mix = min(1.0, 0.78 * groove * (0.28 + 0.72 * front_w))
+                V_side.append((cx, y_skin_v - 0.0020 + y_off, cz + z_off))
+                base_strand = ridge_rgb * (1.0 - 0.48 * hi_strand) + crest_hi_rgb * (0.48 * hi_strand)
+                g_mix = min(1.0, 0.84 * groove * (0.30 + 0.70 * front_w))
                 rgb = base_strand * (1.0 - g_mix) + groove_rgb * g_mix
                 C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
 
@@ -1015,8 +1015,8 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0020, 0.30),                     # crow's feet 1
         ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0020, 0.30),                     # crow's feet 2
         ([[0.058,  0.004], [0.071,  0.006]], 0.0020, 0.24),                                      # crow's feet 3
-        ([[0.0062, 0.009], [0.0084, 0.021], [0.0100, 0.032]], 0.0022, 0.42),                     # glabella vertical frown
-        ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.36),                                       # glabella horizontal bridge crease
+        ([[0.0062, 0.009], [0.0082, 0.021], [0.0096, 0.032]], 0.0020, 0.52),                     # glabella vertical frown
+        ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.40),                                       # glabella horizontal bridge crease
         ([[0.0, 0.039], [0.020, 0.0405], [0.046, 0.0370]], 0.0024, 0.24),                        # forehead line 1
         ([[0.0, 0.049], [0.022, 0.0505], [0.050, 0.0470]], 0.0024, 0.28),                        # forehead line 2
         ([[0.0, 0.058], [0.016, 0.0595], [0.038, 0.0565]], 0.0024, 0.20),                        # forehead line 3
@@ -1076,27 +1076,30 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 5) Clean warm lip vermilion tinting (NO painted dark mustache smudge on upper lip!)
-    frown_drop = 0.0065 * np.clip((-x_raw - 0.012) / 0.032, 0.0, 1.0) ** 1.35
-    wz_m = wz + frown_drop
-    m_mouth_x = (1.0 - _smooth(0.039, 0.049, -x_raw)) * (1.0 - _smooth(0.026, 0.040, x_raw))
+    # 5) Warm-pink/terracotta clay lip vermilion tinting aligned to true mouth slit (z ≈ -0.0718) + soft dark slit occlusion (F1)
+    frown_drop = (
+        0.0055 * np.clip((-x_raw - 0.010) / 0.034, 0.0, 1.0) ** 1.30
+        + 0.0022 * np.clip((x_raw - 0.012) / 0.030, 0.0, 1.0) ** 1.30
+    )
+    z_rel = wz - (-0.0740 - frown_drop)
+    m_mouth_x = (1.0 - _smooth(0.038, 0.048, -x_raw)) * (1.0 - _smooth(0.032, 0.044, x_raw))
     m_mouth_y = 1.0 - _smooth(-0.028, -0.012, wy)
-    m_ulip = _smooth(-0.0705, -0.0665, wz_m) * (1.0 - _smooth(-0.0630, -0.0585, wz_m)) * m_mouth_x * m_mouth_y * skin
-    ulip_rgb = np.array((0.64, 0.305, 0.222))
-    colour = colour * (1.0 - 0.52 * m_ulip[:, None]) + ulip_rgb[None] * (0.52 * m_ulip[:, None])
+    m_ulip = _smooth(-0.0012, 0.0010, z_rel) * (1.0 - _smooth(0.0040, 0.0074, z_rel)) * m_mouth_x * m_mouth_y * skin
+    ulip_rgb = np.array((0.68, 0.275, 0.215))
+    colour = colour * (1.0 - 0.62 * m_ulip[:, None]) + ulip_rgb[None] * (0.62 * m_ulip[:, None])
 
-    m_llip = _smooth(-0.0850, -0.0765, wz_m) * (1.0 - _smooth(-0.0705, -0.0665, wz_m)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.69, 0.330, 0.235))
-    colour = colour * (1.0 - 0.72 * m_llip[:, None]) + llip_rgb[None] * (0.72 * m_llip[:, None])
+    m_llip = _smooth(-0.0132, -0.0068, z_rel) * (1.0 - _smooth(-0.0012, 0.0008, z_rel)) * m_mouth_x * m_mouth_y * skin
+    llip_rgb = np.array((0.75, 0.305, 0.235))
+    colour = colour * (1.0 - 0.78 * m_llip[:, None]) + llip_rgb[None] * (0.78 * m_llip[:, None])
 
-    # Shade ONLY deeply recessed inner-slit vertices (normal facing down/up inside lip seam, NEVER front upper lip!)
+    # Soft dark inner-mouth-slit occlusion along the lip parting seam
     m_part = (
-        np.exp(-((wz_m + 0.0695) / 0.0014) ** 2)
+        np.exp(-(z_rel / 0.0019) ** 2)
         * m_mouth_x
-        * _smooth(-0.032, -0.022, wy)
-        * np.clip(1.0 - (-N[:, 1]), 0.0, 1.0)
+        * m_mouth_y
+        * np.clip(1.08 - (-N[:, 1]), 0.35, 1.0)
         * skin
     )
-    colour = colour * (1.0 - 0.55 * m_part[:, None]) + np.array((0.14, 0.062, 0.046))[None] * (0.55 * m_part[:, None])
+    colour = colour * (1.0 - 0.80 * m_part[:, None]) + np.array((0.08, 0.032, 0.024))[None] * (0.80 * m_part[:, None])
 
     return colour
