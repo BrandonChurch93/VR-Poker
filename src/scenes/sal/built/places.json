@@ -3,7 +3,7 @@
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
   "body": "68fc1b300fa71d1bc9b2076850518bb48e81b83602adc9962e24720171bb7ebc",
-  "head": "2b95c46ae26af4d7294f7dd34bb86e0740aca8867d20971f7a798fb879e8f2e6"
+  "head": "b994b0240bfc24c50fb438c9ab33a2ab539752ff1846397fdd233917e9369e2c"
  },
  "eyes": [
   -0.0014,
@@ -11,17 +11,17 @@
   -0.6562
  ],
  "mouth": [
-  -0.0085,
-  1.1632,
-  -0.6162
+  -0.0111,
+  1.1618,
+  -0.6161
  ],
  "head": {
   "centre": [
    -0.0049,
-   1.2146,
-   -0.7761
+   1.2157,
+   -0.7758
   ],
-  "radiusM": 0.272
+  "radiusM": 0.2746
  },
  "grip": {
   "L": [
@@ -36,9 +36,9 @@
   ]
  },
  "cigarTip": [
-  0.1617,
-  1.1554,
-  -0.6025
+  0.1536,
+  1.1572,
+  -0.6073
  ],
  "mount": [
   -0.0013,
