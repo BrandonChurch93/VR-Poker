@@ -22,7 +22,7 @@ export interface LoadOptions {
 
 export const loadBuiltVince = async (o: LoadOptions): Promise<BuiltVince> => {
   const gltf = await new GLTFLoader().loadAsync(headFile(o.files.body, o.tier));
-  const man = joinVince({ config: o.config, body: gltf.scene, animations: gltf.animations });
+  const man = joinVince({ config: o.config, body: gltf.scene, animations: gltf.animations, tier: o.tier });
   man.root.userData.set = headSetOf(o.tier);
   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
   man.root.traverse((x) => {

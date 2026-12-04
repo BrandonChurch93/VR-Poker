@@ -2,7 +2,7 @@
 // on `vince_head_mount`; finished head & face shapes wait for Brandon's answer at stop 1 per kit/08-BUILD-ORDER.md).
 // three.js and no drawing: both browser and Node tests run it.
 import * as THREE from "three";
-import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { World } from "../../../core/world";
 import { bodyOf, type Body } from "../../../faces/body";
 import { VINCE } from "../character";
@@ -32,6 +32,8 @@ export interface JoinOptions {
   /** The body file's scene and its performances, as GLTFLoader gives them. */
   body: THREE.Object3D;
   animations: readonly THREE.AnimationClip[];
+  /** The tier drawn. Given as "rough", his glass is made without three.js `transmission` (puppet/props.ts). */
+  tier?: Tier;
 }
 
 export interface DrawOptions {
@@ -119,7 +121,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
-  const props = attachVinceProps(root, body, c);
+  const props = attachVinceProps(root, body, c, options.tier);
 
   const bones: THREE.Object3D[] = [];
   options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));

@@ -4,7 +4,7 @@
 //    clear of the table rail and chin/head.
 // Pure Three.js geometry (no external asset requests; zero effect on room files or shut config/look.json).
 import * as THREE from "three";
-import type { ShowcaseConfig } from "../../../core/config";
+import type { ShowcaseConfig, Tier } from "../../../core/config";
 import type { Body } from "../../../faces/body";
 import { TABLE } from "../../table/layout";
 
@@ -118,8 +118,17 @@ const buildCardFan = (): THREE.Group => {
   return g;
 };
 
-/** Build a heavy-base whiskey rocks glass with amber whiskey inside (radius 3.5 cm, height 8.6 cm). */
-const buildWhiskeyGlass = (): THREE.Group => {
+/**
+ * Build a heavy-base whiskey rocks glass with amber whiskey inside (radius 3.5 cm, height 8.6 cm).
+ *
+ * On the rough tier the wall is see-through by its opacity alone, the way Donnie's glass and the table's glasses
+ * are (no three.js `transmission`, no depth written): `transmission` above 0 makes three.js draw every solid
+ * shape of the frame a second time into a texture for the glass to look through (MEASURED on the join
+ * 25262a5e, rough, room.v1: 609,494 triangles in 437 draws with it, 395,954 in 288 without; the lead's ruling
+ * B356, made in the join). Film and preview keep `transmission`.
+ */
+const buildWhiskeyGlass = (tier?: Tier): THREE.Group => {
+  const rough = tier === "rough";
   const g = new THREE.Group();
   g.name = "vince.prop.whiskeyGlass";
 
@@ -129,10 +138,11 @@ const buildWhiskeyGlass = (): THREE.Group => {
     color: 0xdde5e8,
     roughness: 0.12,
     metalness: 0.0,
-    transmission: 0.78,
+    transmission: rough ? 0 : 0.78,
     transparent: true,
     opacity: 0.42,
     ior: 1.5,
+    depthWrite: !rough,
   });
   const glassMesh = new THREE.Mesh(glassGeo, glassMat);
   glassMesh.name = "vince.prop.glassWall";
@@ -163,6 +173,7 @@ export const attachVinceProps = (
   root: THREE.Group,
   body: Body,
   _config: ShowcaseConfig,
+  tier?: Tier,
 ): VinceSeatProps => {
   const cardFan = buildCardFan();
   body.holds.L.add(cardFan);
@@ -182,7 +193,7 @@ export const attachVinceProps = (
   handGlassAnchor.rotation.set(0.18, 0.0, 0.0);
   body.holds.R.add(handGlassAnchor);
 
-  const whiskeyGlass = buildWhiskeyGlass();
+  const whiskeyGlass = buildWhiskeyGlass(tier);
   tableAnchor.add(whiskeyGlass);
 
   const state: VincePropState = { showCards: true, glassMode: "table" };
