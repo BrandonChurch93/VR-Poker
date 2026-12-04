@@ -1,0 +1,193 @@
+{
+  "code_commit": "63b4dce4",
+  "code_commit_full": "63b4dce41f5df7bd7993d55d59c2fa46cf754605",
+  "clean_tree": true,
+  "p1_side_unstretched": {
+    "cut_box": [
+      1090,
+      150,
+      1460,
+      510
+    ],
+    "scale_xy": 1.621622,
+    "scaled_size": [
+      600,
+      584
+    ],
+    "y_off": 8
+  },
+  "front": {
+    "bands": {
+      "crown_left_50_169": {
+        "rows": 120,
+        "counted": 120,
+        "missing": 0,
+        "mean_px": 1.18,
+        "p95_px": 5.0,
+        "max_px": 8.0
+      },
+      "crown_right_50_169": {
+        "rows": 120,
+        "counted": 120,
+        "missing": 0,
+        "mean_px": 1.11,
+        "p95_px": 3.05,
+        "max_px": 7.0
+      },
+      "temple_left_170_330": {
+        "rows": 161,
+        "counted": 161,
+        "missing": 0,
+        "mean_px": 4.71,
+        "p95_px": 8.0,
+        "max_px": 10.0
+      },
+      "temple_right_170_330": {
+        "rows": 161,
+        "counted": 161,
+        "missing": 0,
+        "mean_px": 3.9,
+        "p95_px": 7.0,
+        "max_px": 9.0
+      },
+      "cheek_jaw_left_331_535": {
+        "rows": 205,
+        "counted": 205,
+        "missing": 0,
+        "mean_px": 4.04,
+        "p95_px": 10.8,
+        "max_px": 22.0
+      },
+      "cheek_jaw_right_331_535": {
+        "rows": 205,
+        "counted": 205,
+        "missing": 0,
+        "mean_px": 1.9,
+        "p95_px": 9.0,
+        "max_px": 11.0
+      }
+    },
+    "temple_hair": {
+      "built_left_temple_px": 6152,
+      "f1_left_temple_px": 4901,
+      "built_right_temple_px": 1934,
+      "f1_right_temple_px": 1928
+    },
+    "eyes": {
+      "built_viewer_left": {
+        "w": 54,
+        "h": 26,
+        "iris_luma_std": 20.7,
+        "iris_luma_p10": 11.8,
+        "iris_luma_p90": 55.6
+      },
+      "f1_viewer_left": {
+        "w": 82,
+        "h": 26,
+        "iris_luma_std": 23.25,
+        "iris_luma_p10": 6.3,
+        "iris_luma_p90": 68.6
+      },
+      "built_viewer_right": {
+        "w": 47,
+        "h": 26,
+        "iris_luma_std": 28.48,
+        "iris_luma_p10": 12.7,
+        "iris_luma_p90": 93.5
+      },
+      "f1_viewer_right": {
+        "w": 49,
+        "h": 25,
+        "iris_luma_std": 29.33,
+        "iris_luma_p10": 4.6,
+        "iris_luma_p90": 80.7
+      }
+    },
+    "ember": {
+      "w_px": 56,
+      "h_px": 105,
+      "x_min": 560,
+      "x_max": 615,
+      "clipped_right": false
+    }
+  },
+  "side": {
+    "bands": {
+      "front_80_322": {
+        "rows": 243,
+        "counted": 243,
+        "missing": 0,
+        "mean_px": 4.95,
+        "p95_px": 12.0,
+        "max_px": 15.0
+      },
+      "under_nose_323_352": {
+        "rows": 30,
+        "counted": 30,
+        "missing": 0,
+        "mean_px": 13.63,
+        "p95_px": 24.75,
+        "max_px": 31.0
+      },
+      "back_80_400": {
+        "rows": 321,
+        "counted": 321,
+        "missing": 0,
+        "mean_px": 4.66,
+        "p95_px": 9.0,
+        "max_px": 12.0
+      },
+      "jaw_chin_353_510": {
+        "rows": 158,
+        "counted": 158,
+        "missing": 0,
+        "mean_px": 8.67,
+        "p95_px": 14.0,
+        "max_px": 15.0
+      },
+      "chin_clean_456_510": {
+        "rows": 55,
+        "counted": 55,
+        "missing": 0,
+        "mean_px": 7.96,
+        "p95_px": 14.0,
+        "max_px": 15.0
+      },
+      "p1_cigar_rows_440_452_unmasked": {
+        "rows": 13,
+        "counted": 13,
+        "missing": 0,
+        "mean_px": 32.85,
+        "p95_px": 52.4,
+        "max_px": 53.0
+      },
+      "nape_401_540": {
+        "rows": 140,
+        "counted": 140,
+        "missing": 0,
+        "mean_px": 85.79,
+        "p95_px": 124.05,
+        "max_px": 127.0
+      }
+    },
+    "hair": {
+      "side_hair_px": 20297,
+      "hair_lab_L_median": 22.9,
+      "hair_lab_L_p10": 15.9,
+      "hair_lab_L_p90": 30.7
+    },
+    "side_eye_white_px": 21,
+    "target_ear_box": [
+      174,
+      226,
+      246,
+      372
+    ]
+  },
+  "tile_key_light_pos": [
+    0.72,
+    -1.05,
+    0.45
+  ],
+  "tile_key_light_side": "viewer-right (+X)"
+}
