@@ -1,0 +1,51 @@
+--- a/pipeline/blender/look/build_head.py
++++ b/pipeline/blender/look/build_head.py
+@@ -51,7 +51,7 @@
+ MOUTH = ("teeth_upper", "teeth_lower", "tongue", "gums")
+ CLAY = {"skin": None, "hair": (0.12, 0.075, 0.05), "stand": (0.30, 0.24, 0.30), "mouth_interior": (0.05, 0.015, 0.015),
+         "gums": (0.55, 0.25, 0.25), "tongue": (0.27, 0.09, 0.09), "teeth_upper": (0.86, 0.82, 0.70),
+-        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.16, 0.085, 0.045), "pupil": (0.008, 0.008, 0.008),
++        "teeth_lower": (0.86, 0.82, 0.70), "eye": (0.92, 0.90, 0.84), "iris": (0.044, 0.045, 0.062), "pupil": (0.008, 0.008, 0.008),
+         "cigar": (0.36, 0.21, 0.11), "band": (0.78, 0.62, 0.22), "ember": (0.55, 0.12, 0.04)}
+ 
+ 
+@@ -107,12 +107,15 @@
+     return co.reshape(-1, 3).copy(), polys, uvs, mi
+ 
+ 
+-def clay(name, rgb, vertex_colour=False, rough=0.8):
++def clay(name, rgb, vertex_colour=False, rough=0.8, coat=0.0, coat_rough=0.05):
+     m = bpy.data.materials.new(name)
+     m.use_nodes = True
+     b = m.node_tree.nodes["Principled BSDF"]
+     b.inputs["Base Color"].default_value = (*rgb, 1)
+     b.inputs["Roughness"].default_value = rough
++    if coat > 0 and "Coat Weight" in b.inputs:
++        b.inputs["Coat Weight"].default_value = coat
++        b.inputs["Coat Roughness"].default_value = coat_rough
+     if vertex_colour:
+         a = m.node_tree.nodes.new("ShaderNodeVertexColor")
+         a.layer_name = "Col"
+@@ -947,10 +950,10 @@
+     # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
+     # the rings are set where the colours change, so the edge of the iris is a true circle
+     er = MANCFG.get("eyeRoughness", 0.35)
+-    em = [clay("clay_eye", CLAY["eye"], rough=er), clay("clay_iris", CLAY["iris"], rough=er), clay("clay_pupil", CLAY["pupil"], rough=er)]
++    em = [clay("clay_eye", CLAY["eye"], rough=0.05, coat=1.0, coat_rough=0.075), clay("clay_iris", CLAY["iris"], rough=0.05, coat=1.0, coat_rough=0.075), clay("clay_pupil", CLAY["pupil"], rough=0.05, coat=1.0, coat_rough=0.075)]
+     ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
+     pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
+-    rings = ([pa * 0.5, pa] if pa > 0 else []) + [pa + (ia - pa) * f for f in ((0.5, 1.0) if pa > 0 else (0.34, 0.67, 1.0))]
++    rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.75, 1.0)]
+     rings = [0.0] + rings + [ia + (math.pi - ia) * (i + 1) / 11 for i in range(11)]
+     for side, e in H["eyes"].items():
+         V, P, M = [], [], []
+@@ -958,7 +961,8 @@
+         for th in rings:                       # pole on -Y: the way he looks
+             for j in range(cols):
+                 ph = 2 * math.pi * j / cols
+-                V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th), e["r"] * math.sin(th) * math.sin(ph)))
++                bulge = (0.002 * (math.cos(0.5 * math.pi * th / ia) ** 2)) if th < ia else 0.0
++                V.append((e["r"] * math.sin(th) * math.cos(ph), -e["r"] * math.cos(th) - bulge, e["r"] * math.sin(th) * math.sin(ph)))
+         for i in range(rows):
+             for j in range(cols):
+                 # wound so that every face looks away from the ball's middle (check_winding.py); the other way round the

@@ -12,7 +12,7 @@ export const norm = (a: V3, fallback: V3 = [0, 0, 1]): V3 => {
 };
 export const lerp = (a: number, b: number, u: number): number => a + (b - a) * u;
 export const lerp3 = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
-export const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+export const clamp = (v: number, lo: number, hi: number): number => (Number.isNaN(v) ? lo : v < lo ? lo : v > hi ? hi : v);
 /** Turns v about the unit axis by the angle (right-hand rule). */
 export const turn = (v: V3, axis: V3, angle: number): V3 => {
   const c = Math.cos(angle);

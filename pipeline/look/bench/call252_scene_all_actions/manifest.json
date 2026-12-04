@@ -1,0 +1,635 @@
+{
+  "call": 252,
+  "order": "M160 Call 251 standing order / M162 pt 8(b) all-actions audit",
+  "baseCommit": "b505b4c1",
+  "sheet": "pipeline/look/bench/call252_scene_all_actions/call252_all_actions_before_after.jpg",
+  "rawRenders": [
+    "raw/after_callante3_s17.png",
+    "raw/after_deal1_s17.png",
+    "raw/after_deal3_s22.png",
+    "raw/after_dealdraw3_s27.png",
+    "raw/after_leanback3_s11.png",
+    "raw/after_sip3_s16.png",
+    "raw/after_sip3_s24.png",
+    "raw/before_callante3_s17.png",
+    "raw/before_deal1_s17.png",
+    "raw/before_deal3_s22.png",
+    "raw/before_dealdraw3_s27.png",
+    "raw/before_leanback3_s11.png",
+    "raw/before_sip3_s16.png",
+    "raw/before_sip3_s24.png"
+  ],
+  "limits": {
+    "flexMaxDeg": 45,
+    "radialMaxDeg": 15,
+    "ulnarMaxDeg": 35.5,
+    "handClearanceM": 0.06,
+    "fingertipOffsetM": 0.035,
+    "clearSteps": 8,
+    "forearmTransferMode": "bidirectional (+qExcess first, fallback to -qExcess if +qExcess reduces hand clearance; never worse than d0)"
+  },
+  "homePosePlacesDiffMm": 0,
+  "librarySweep": {
+    "totalClips": 143,
+    "handOverlapClipsAfter": 0,
+    "globalWorstCuffRecessRightMm": -13.2,
+    "globalWorstCuffRecessRightAt": "sal.answer.hands.cutter.sal.1@9",
+    "globalWorstCuffRecessLeftMm": -13.2,
+    "globalWorstCuffRecessLeftAt": "sal.answer.use.clippers.skin.sal.1@4",
+    "deal1RegressionFixed": "Single-sign +qExcess transfer previously swung forearm_L into hand_R on deal.1@16..19 (14/175 overlap verts), deal-the-draw.1@14..17,21..24, and sal.trial.draw.one-card-to-donnie.1@0..3. Bidirectional fallback eliminates all overlap (0/0 across all 143 clips)."
+  },
+  "actions": {
+    "sal.action.sip.3": {
+      "before": {
+        "steps": 42,
+        "rightWristDeg": {
+          "maxFlex": 10.3,
+          "maxRadial": 56.2,
+          "maxRadialStep": 16,
+          "maxUlnar": 35.6,
+          "maxUlnarStep": 30
+        },
+        "leftWristDeg": {
+          "maxFlex": 36.8,
+          "maxRadial": 19.2,
+          "maxRadialStep": 13,
+          "maxUlnar": 38.2,
+          "maxUlnarStep": 3
+        },
+        "cuffRecessMm": {
+          "right": -47.8,
+          "rightStep": 16,
+          "left": -7.7,
+          "leftStep": 3
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 10,
+          "minCheek": 1.2,
+          "minCheekStep": 24,
+          "minFaceInHand": 1.9,
+          "minFaceInHandStep": 24
+        }
+      },
+      "after": {
+        "steps": 42,
+        "rightWristDeg": {
+          "maxFlex": 10.3,
+          "maxRadial": 15,
+          "maxRadialStep": 11,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 30
+        },
+        "leftWristDeg": {
+          "maxFlex": 36.8,
+          "maxRadial": 15,
+          "maxRadialStep": 14,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 3
+        },
+        "cuffRecessMm": {
+          "right": -5.1,
+          "rightStep": 30,
+          "left": -4.9,
+          "leftStep": 3
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 10,
+          "minCheek": 1.2,
+          "minCheekStep": 24,
+          "minFaceInHand": 1.9,
+          "minFaceInHandStep": 24
+        }
+      }
+    },
+    "sal.action.lean-back.3": {
+      "before": {
+        "steps": 44,
+        "rightWristDeg": {
+          "maxFlex": 32.6,
+          "maxRadial": 67.8,
+          "maxRadialStep": 11,
+          "maxUlnar": 37.6,
+          "maxUlnarStep": 35
+        },
+        "leftWristDeg": {
+          "maxFlex": 37.5,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 26.2,
+          "maxUlnarStep": 4
+        },
+        "cuffRecessMm": {
+          "right": -74.1,
+          "rightStep": 11,
+          "left": -4.2,
+          "leftStep": 4
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 3,
+          "minCheek": 4.2,
+          "minCheekStep": 3,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 44,
+        "rightWristDeg": {
+          "maxFlex": 32.6,
+          "maxRadial": 15,
+          "maxRadialStep": 9,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 35
+        },
+        "leftWristDeg": {
+          "maxFlex": 37.5,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 26.2,
+          "maxUlnarStep": 4
+        },
+        "cuffRecessMm": {
+          "right": -7.6,
+          "rightStep": 11,
+          "left": -4.2,
+          "leftStep": 4
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 5,
+          "minCheek": 4.2,
+          "minCheekStep": 5,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.call-the-ante.3": {
+      "before": {
+        "steps": 34,
+        "rightWristDeg": {
+          "maxFlex": 34.5,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 74.6,
+          "maxUlnarStep": 17
+        },
+        "leftWristDeg": {
+          "maxFlex": 35.9,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 13.5,
+          "maxUlnarStep": 4
+        },
+        "cuffRecessMm": {
+          "right": -47.8,
+          "rightStep": 17,
+          "left": 4.6,
+          "leftStep": 4
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 4,
+          "minCheek": 4.2,
+          "minCheekStep": 4,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 34,
+        "rightWristDeg": {
+          "maxFlex": 34.5,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 10
+        },
+        "leftWristDeg": {
+          "maxFlex": 35.9,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 13.5,
+          "maxUlnarStep": 4
+        },
+        "cuffRecessMm": {
+          "right": -9.5,
+          "rightStep": 9,
+          "left": 4.6,
+          "leftStep": 4
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 23,
+          "minCheek": 4.2,
+          "minCheekStep": 23,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.deal-the-draw.3": {
+      "before": {
+        "steps": 63,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 7,
+          "maxRadialStep": 48,
+          "maxUlnar": 79.6,
+          "maxUlnarStep": 27
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 39.3,
+          "maxRadialStep": 37,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 54
+        },
+        "cuffRecessMm": {
+          "right": -54.2,
+          "rightStep": 27,
+          "left": -27.1,
+          "leftStep": 37
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 18,
+          "overlapSteps": 3
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 5,
+          "minCheek": 4.2,
+          "minCheekStep": 5,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 63,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 7,
+          "maxRadialStep": 48,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 20
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 15,
+          "maxRadialStep": 8,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 54
+        },
+        "cuffRecessMm": {
+          "right": -7.8,
+          "rightStep": 35,
+          "left": -4.2,
+          "leftStep": 54
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 27,
+          "minCheek": 4.2,
+          "minCheekStep": 27,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.deal.1": {
+      "before": {
+        "steps": 63,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 7,
+          "maxRadialStep": 48,
+          "maxUlnar": 81.8,
+          "maxUlnarStep": 30
+        },
+        "leftWristDeg": {
+          "maxFlex": 25.7,
+          "maxRadial": 38.7,
+          "maxRadialStep": 11,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 54
+        },
+        "cuffRecessMm": {
+          "right": -57.6,
+          "rightStep": 30,
+          "left": -26.6,
+          "leftStep": 11
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 17,
+          "overlapSteps": 4
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 5,
+          "minCheek": 4.2,
+          "minCheekStep": 5,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 63,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 7,
+          "maxRadialStep": 48,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 31
+        },
+        "leftWristDeg": {
+          "maxFlex": 25.7,
+          "maxRadial": 15,
+          "maxRadialStep": 20,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 54
+        },
+        "cuffRecessMm": {
+          "right": -6.4,
+          "rightStep": 38,
+          "left": -5.5,
+          "leftStep": 16
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 54,
+          "minCheek": 4.2,
+          "minCheekStep": 54,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.deal.2": {
+      "before": {
+        "steps": 73,
+        "rightWristDeg": {
+          "maxFlex": 32.1,
+          "maxRadial": 7,
+          "maxRadialStep": 57,
+          "maxUlnar": 66.4,
+          "maxUlnarStep": 31
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 40.1,
+          "maxRadialStep": 20,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 64
+        },
+        "cuffRecessMm": {
+          "right": -38.1,
+          "rightStep": 31,
+          "left": -28.2,
+          "leftStep": 20
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 56,
+          "minCheek": 4.2,
+          "minCheekStep": 56,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 73,
+        "rightWristDeg": {
+          "maxFlex": 32.1,
+          "maxRadial": 7,
+          "maxRadialStep": 57,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 31
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 15,
+          "maxRadialStep": 10,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 64
+        },
+        "cuffRecessMm": {
+          "right": -5.4,
+          "rightStep": 31,
+          "left": -4.2,
+          "leftStep": 64
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 64,
+          "minCheek": 4.2,
+          "minCheekStep": 64,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.laugh.1": {
+      "before": {
+        "steps": 43,
+        "rightWristDeg": {
+          "maxFlex": 16.1,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 36.5,
+          "maxUlnarStep": 22
+        },
+        "leftWristDeg": {
+          "maxFlex": 42.1,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 25.9,
+          "maxUlnarStep": 3
+        },
+        "cuffRecessMm": {
+          "right": -5.4,
+          "rightStep": 22,
+          "left": -4.7,
+          "leftStep": 3
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 26,
+          "minCheek": 4.2,
+          "minCheekStep": 26,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 43,
+        "rightWristDeg": {
+          "maxFlex": 16.1,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 34
+        },
+        "leftWristDeg": {
+          "maxFlex": 42.1,
+          "maxRadial": 0,
+          "maxRadialStep": 0,
+          "maxUlnar": 25.9,
+          "maxUlnarStep": 3
+        },
+        "cuffRecessMm": {
+          "right": -4.3,
+          "rightStep": 34,
+          "left": -4.7,
+          "leftStep": 3
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 6,
+          "minCheek": 4.2,
+          "minCheekStep": 6,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    },
+    "sal.action.deal.3": {
+      "before": {
+        "steps": 57,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 6.2,
+          "maxRadialStep": 42,
+          "maxUlnar": 79.6,
+          "maxUlnarStep": 22
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 39.3,
+          "maxRadialStep": 30,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 48
+        },
+        "cuffRecessMm": {
+          "right": -54.2,
+          "rightStep": 22,
+          "left": -27.1,
+          "leftStep": 30
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 18,
+          "overlapSteps": 3
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 5,
+          "minCheek": 4.2,
+          "minCheekStep": 5,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      },
+      "after": {
+        "steps": 57,
+        "rightWristDeg": {
+          "maxFlex": 30.1,
+          "maxRadial": 6.2,
+          "maxRadialStep": 42,
+          "maxUlnar": 35.5,
+          "maxUlnarStep": 17
+        },
+        "leftWristDeg": {
+          "maxFlex": 21.1,
+          "maxRadial": 15,
+          "maxRadialStep": 8,
+          "maxUlnar": 34.6,
+          "maxUlnarStep": 48
+        },
+        "cuffRecessMm": {
+          "right": -7.8,
+          "rightStep": 28,
+          "left": -4.2,
+          "leftStep": 48
+        },
+        "handOverlap": {
+          "maxRinL": 0,
+          "maxLinR": 0,
+          "overlapSteps": 0
+        },
+        "cigarClearanceMm": {
+          "minNose": 3.2,
+          "minNoseStep": 22,
+          "minCheek": 4.2,
+          "minCheekStep": 22,
+          "minFaceInHand": null,
+          "minFaceInHandStep": null
+        }
+      }
+    }
+  }
+}

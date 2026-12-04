@@ -99,8 +99,8 @@ const nightOf = (seed: number): Read => {
   return read;
 };
 
-/** MEASURED Dec 2, 2026 on the nights of this commit (the standing chains of tests/men.rowswhole.test.ts). */
-const PINNED: Record<number, number> = { 2: 21, 3: 32, 1987: 27 };
+/** MEASURED Dec 3, 2026 on the nights of this commit (with puff his cigar mapped to idle-at-the-table.1/.4/.5 in seconds.json; wrong=0 and big===bigOld on all 3 seeds). */
+const PINNED: Record<number, number> = { 2: 24, 3: 34, 1987: 25 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {

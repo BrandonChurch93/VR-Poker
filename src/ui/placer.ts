@@ -211,7 +211,8 @@ const clearOf = (input: PlacerInput, rect: Rect, room = 0, held = 0): boolean =>
   if (sp && overlaps(rect, sp, off)) return false;
   if (input.cards) {
     const r = rectOfBox(input.view, input.cards);
-    if (r && overlaps(rect, r, margin)) return false;
+    const cardOff = Math.tan(rad(ui.caption.marginDegrees + (room >= ui.caption.headRoomDegrees ? 1 : 0)));
+    if (r && overlaps(rect, r, cardOff)) return false;
   }
   return true;
 };
@@ -286,6 +287,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   const heldDegrees = c.captions.heldDegrees;
   for (const [room, held] of [
     [t.headRoomDegrees, heldDegrees],
+    [t.headRoomDegrees / 2, heldDegrees],
     [0, heldDegrees],
     [t.headRoomDegrees, 0],
     [0, 0],

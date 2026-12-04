@@ -11,7 +11,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
 import { cardsOf, handOf } from "../../table/cards";
-import { actionOf, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import type { Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -60,7 +60,13 @@ export const hasHisCards = (world: Readonly<World>, me: ManName): boolean => {
   return wanted > 0 && mine.length >= wanted && mine.every((t) => !t.data.path);
 };
 
-const ticksOf = (seconds: number, ctx: Ctx): number => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
+const isFiniteV3 = (p: readonly number[] | null | undefined): p is Vec3 =>
+  !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+const hasAction = (name: string): boolean => Object.prototype.hasOwnProperty.call(ACTIONS, name);
+const ticksOf = (seconds: number, ctx: Ctx): number => {
+  if (!Number.isFinite(seconds) || seconds <= 0) return 1;
+  return Math.max(1, Math.min(1e9, Math.round(seconds * ctx.clock.tickHz)));
+};
 const isMan = (s: string): s is ManName => (MEN as readonly string[]).includes(s);
 
 /** The point a look target names, room space. The player's head is read from the world when the look begins and held. */
@@ -72,8 +78,10 @@ export const lookPointOf = (target: string | null, ch: Character, s: ManState, w
   if (target === null) return aheadOf(ch, c);
   if (target === "You") {
     const p = world.hands.head.p;
-    // A head that was never placed (a night with no player's body, as on paper) sits at the player's seat at eye height.
-    return p[0] === 0 && p[1] === 0 && p[2] === 0 ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]]) : tidy3([p[0], p[1], p[2]]);
+    // A head that was never placed (a night with no player's body, as on paper) or has non-finite coordinates sits at the player's seat at eye height.
+    return !isFiniteV3(p) || (p[0] === 0 && p[1] === 0 && p[2] === 0)
+      ? tidy3([frameOf("You", c).seat[0], c.seat.eyeHeightM, frameOf("You", c).seat[2]])
+      : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
   if (target === "cards") return tidy3(pointOf(s.cards === "held" ? "fan" : "cards", ch, fr, sz, tr));
@@ -111,11 +119,17 @@ export interface ManSystemOptions {
    * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
    * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
    */
-  drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  drawer?: (
+    ch: Character,
+    stage: Stage,
+    ctx: Ctx,
+  ) =>
+    | { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }
+    | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }>;
   /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
   filesTimer?: Timer;
   /** For a test: the stand-in's builder, in place of draw.ts. */
-  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void };
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -125,9 +139,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   const gatesByRows = ROWS_WHOLE_MEN.includes(me);
 
   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
-    const point = lookPointOf(target, ch, s, world, ctx);
-    const same = s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
-    s.lookUntil = Math.max(s.lookUntil, T + holdTicks);
+    const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
+    const ahead = aheadOf(ch, ctx.config);
+    const rawPoint = lookPointOf(target, ch, s, world, ctx);
+    const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
+    const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+    s.lookUntil = Number.isFinite(s.lookUntil) ? Math.max(s.lookUntil, T + safeHold) : T + safeHold;
     if (same) return;
     // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
     // look is written: each part of the new look starts from where it is, so a look begun inside the look
@@ -137,23 +154,24 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
     // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
     // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
-    const stand = tidy3(headPointNow(s, T, k));
+    const rawStand = tidy3(headPointNow(s, T, k));
+    const stand: Vec3 = isFiniteV3(rawStand) ? rawStand : ahead;
     // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
     // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
     // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
     // stays as it was.
-    s.lookFromEyes = [from.eyes[0], from.eyes[1], from.eyes[2]];
-    s.lookFromPoint = [from.head[0], from.head[1], from.head[2]];
-    s.lookFromShoulders = [from.shoulders[0], from.shoulders[1], from.shoulders[2]];
+    s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
+    s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
     s.lookFromStand = stand;
     s.lookPoint = point;
     s.lookAt = target;
     if (target === "You") ch.flags.look("player");
     else if (target !== null && isMan(target)) ch.flags.look("man");
     s.lookSince = T;
-    s.lookUntil = T + holdTicks;
+    s.lookUntil = T + safeHold;
     // Three ways of turning to look, never the same twice running.
     const stream = ctx.random.stream(`${ch.unit}.look`);
     let v = stream.int(LOOK_VARIANTS);
@@ -161,8 +179,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lookVariant = v;
   };
 
-  const start = (s: ManState, name: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
-    const def = actionOf(name);
+  const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
+    const name = hasAction(rawName) ? rawName : "idle";
+    const def = safeActionOf(name);
     // Every action starts from where his hands and trunk are now.
     const before = toldAt(s, T, ch, ctx.config);
     // A cut: this action is started over one that had not run out (by the game, by a reaction, by a line of his).
@@ -276,10 +295,29 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
+    if (!Number.isFinite(tick) || tick < 0 || tick > 1e12) return;
     const s = world.men[me];
     const view = world.game.view;
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     const T = tick + 1;
+
+    // Self-heal externally corrupted action or non-finite state fields so the next valid tick recovers cleanly.
+    if (!hasAction(s.action)) {
+      s.action = "idle";
+      s.actionSince = T;
+      s.actionUntil = T;
+    }
+    if (!Number.isFinite(s.actionSince)) s.actionSince = 0;
+    if (!Number.isFinite(s.actionUntil)) s.actionUntil = s.actionSince;
+    if (!Number.isFinite(s.lookSince)) s.lookSince = 0;
+    if (!Number.isFinite(s.lookUntil)) s.lookUntil = T;
+    if (!Number.isFinite(s.nextBusinessAt)) s.nextBusinessAt = T + ticksOf(ch.businessSeconds[0], ctx);
+    const ahead = aheadOf(ch, ctx.config);
+    if (!isFiniteV3(s.lookPoint)) s.lookPoint = [ahead[0], ahead[1], ahead[2]];
+    if (!isFiniteV3(s.lookFromPoint)) s.lookFromPoint = [ahead[0], ahead[1], ahead[2]];
+    if (s.lookFromEyes !== null && !isFiniteV3(s.lookFromEyes)) s.lookFromEyes = null;
+    if (s.lookFromStand !== null && !isFiniteV3(s.lookFromStand)) s.lookFromStand = null;
+    if (s.lookFromShoulders !== null && !isFiniteV3(s.lookFromShoulders)) s.lookFromShoulders = null;
 
     // What happened this tick waits in his inbox for the next puppet step.
     if (world.game.happenings.length > 0) {
@@ -346,7 +384,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     // His cards have landed and no action of the game of his is going (the dealer's deal): what waited for
     // them is his to do now, as an action of the game.
-    const midGame = musts.length > 0 || s.queue.length > 0 || (T < s.actionUntil && actionOf(s.action).kind === "game");
+    const midGame = musts.length > 0 || s.queue.length > 0 || (T < s.actionUntil && safeActionOf(s.action).kind === "game");
     if (s.awaits.length > 0 && !midGame && (hasHisCards(world, me) || T - s.awaits[0].since >= ticksOf(CARDS_WAIT_AT_MOST_SECONDS, ctx))) {
       for (const a of s.awaits) {
         musts.push({ action: a.action, args: a.args, must: true });
@@ -357,18 +395,19 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
     const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
-    const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || actionOf(s.action).kind !== "game");
+    const free = s.queue.length === 0 && (s.action === "idle" || T >= s.actionUntil || safeActionOf(s.action).kind !== "game");
     if (musts.length > 0) {
       // An action of the game cuts what he is doing. Two of them on one step (he tops up, then he calls) are done one after the other.
-      const seconds = musts.map((r) => actionOf(r.action as string).seconds(r.args ?? []));
-      const squeeze = runMostSeconds(seconds) / seconds.reduce((a, b) => a + b, 0);
+      const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
+      const totalSeconds = seconds.reduce((a, b) => a + b, 0);
+      const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
       const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
       const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
-      const inRow = keeps && T < s.actionUntil && actionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
+      const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {
@@ -403,11 +442,14 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     if (s.awaits.length > 0 && (s.busyUntil === null || s.busyUntil < T + k)) s.busyUntil = T + k;
 
     // ---- the player moves: his head or a hand is somewhere else than a step ago ----
-    const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
-    if (s.playerAt.length === body.length) {
-      for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+    const handsFinite = isFiniteV3(world.hands.head.p) && isFiniteV3(world.hands.left.wrist.p) && isFiniteV3(world.hands.right.wrist.p);
+    if (handsFinite) {
+      const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
+      if (s.playerAt.length === body.length) {
+        for (let i = 0; i < body.length; i += 3) if (Math.hypot(body[i] - s.playerAt[i], body[i + 1] - s.playerAt[i + 1], body[i + 2] - s.playerAt[i + 2]) > PLAYER_MOVES_M) s.playerMovedAt = T;
+      }
+      s.playerAt = body;
     }
-    s.playerAt = body;
     // Eyes that are on the player follow him.
     if (s.playerMovedAt === T && s.lookAt === "You") look(s, "You", T, 0, world, ctx, k);
     const playerMoved = s.playerMovedAt !== null && T - s.playerMovedAt <= ticksOf(PLAYER_HOLDS_EYES_SECONDS, ctx);
@@ -416,7 +458,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const acting = T < s.actionUntil && s.action !== "idle";
     const lookStream = ctx.random.stream(`${ch.unit}.look`);
     const second = ctx.clock.tickHz;
-    if (lookTo !== undefined && !(acting && actionOf(s.action).look)) {
+    if (lookTo !== undefined && !(acting && safeActionOf(s.action).look)) {
       look(s, lookTo === me ? "cards" : lookTo, T, ticksOf(1.2 * ch.tempo, ctx), world, ctx, k);
     } else if (s.lineId !== null && s.lineId !== wasSaying && !acting) {
       // He looks at the one he speaks to.
@@ -470,8 +512,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
-  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    drawer?.dispose?.();
+    drawer = null;
     if (options.drawer) {
       // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
       // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
@@ -485,13 +529,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
         },
       });
-      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      const pending = Promise.resolve(options.drawer(ch, { ...stage, root }, ctx));
+      const given = await within(pending, limit);
       if (given) {
         drawer = given.value;
         noteDrawn(me, { drawn: "given", why: "" });
         return;
       }
       gate.open = false;
+      void pending.then((late) => late.dispose?.()).catch(() => {});
       noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
     } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
     const buildMan = options.standIn ?? (await import("./draw")).buildMan;

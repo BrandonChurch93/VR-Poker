@@ -12,6 +12,9 @@ import type { ManState, Vec3, World } from "../../../core/world";
 import type { ManName } from "../../../game/events";
 import { DONNIE } from "../../donnie/character";
 import { VINCE } from "../../vince/character";
+import { builtState } from "../built";
+import salPlaces from "../built/places.json";
+import { BUILT_FILES_ON_MAIN } from "../built/shipped";
 import { SAL } from "../character";
 import { actionOf } from "./actions";
 import type { Character } from "./character";
@@ -32,9 +35,30 @@ export interface Box {
   min: Vec3;
   max: Vec3;
 }
+export interface BuiltHead {
+  centre: readonly [number, number, number];
+  radiusM: number;
+}
+export type PinnedHeads = Partial<Record<ManName, BuiltHead>>;
+const PINNED_HEADS: PinnedHeads = {
+  Sal: {
+    centre: [salPlaces.head.centre[0]!, salPlaces.head.centre[1]!, salPlaces.head.centre[2]!],
+    radiusM: salPlaces.head.radiusM,
+  },
+};
+const activeBuiltHeads = (): PinnedHeads => (BUILT_FILES_ON_MAIN && builtState().drawn !== "stand-in" ? PINNED_HEADS : {});
 /** A box in room space around his head, his hair and what he has in his mouth. */
-export const headBox = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config): Box => {
+export const headBox = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = config, built: PinnedHeads = activeBuiltHeads()): Box => {
   const p = manPose(world, man, c);
+  const bh = built[man];
+  if (bh) {
+    const rest = trunkAtRest(CHARACTERS[man], c).head;
+    const cx = bh.centre[0] + (p.head[0] - rest[0]);
+    const cy = bh.centre[1] + (p.head[1] - rest[1]);
+    const cz = bh.centre[2] + (p.head[2] - rest[2]);
+    const r = bh.radiusM;
+    return { min: [cx - r, cy - r, cz - r], max: [cx + r, cy + r, cz + r] };
+  }
   const r = p.headRadius * 1.2;
   return { min: [p.head[0] - r, p.head[1] - r, p.head[2] - r], max: [p.head[0] + r, p.head[1] + r, p.head[2] + r] };
 };

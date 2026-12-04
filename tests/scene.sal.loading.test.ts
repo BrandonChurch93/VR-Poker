@@ -32,7 +32,7 @@ describe("loading the built Sal", () => {
     }
   });
 
-  it.skipIf(BUILT_FILES_ON_MAIN)("with no built file on main NOTHING CHANGES: no file is asked for, no loader runs, and the stand-in's own builder is called with the same three things and its drawer given back", async () => {
+  it("with no built file shipped NOTHING CHANGES: no file is asked for, no loader runs, and the stand-in's own builder is called with the same three things and its drawer given back", async () => {
     const fetched: string[] = [];
     vi.stubGlobal("fetch", (url: unknown) => {
       fetched.push(String(url));
@@ -41,6 +41,7 @@ describe("loading the built Sal", () => {
     const calls: unknown[][] = [];
     let loads = 0;
     const got = await builtSal({
+      shipped: false,
       standIn: (...a) => (calls.push(a), drawer),
       load: () => ((loads += 1), Promise.reject(new Error("never"))),
     })(SAL, stage, ctx);
@@ -97,7 +98,7 @@ describe("what the built Sal wears", () => {
       expect(KEPT, file).not.toContain(file);
     }
     expect(WORN.sal_cloth_pinstripe).toBe("wool");
-    expect(WORN.sal_clay_skin).toBe("clay");
+    expect(KEPT).toContain("sal_clay_skin");
     const source = readFileSync("src/scenes/sal/built/load.ts", "utf8");
     expect(source).toContain("man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);");
   });
@@ -105,19 +106,20 @@ describe("what the built Sal wears", () => {
   it("wearWorld changes a material for the world's by its name, one world material for every mesh of that name, and leaves the kept and the unnamed as they are, saying which", () => {
     const named = (name: string) => Object.assign(new THREE.MeshStandardMaterial(), { name });
     const suit = named("sal_cloth_pinstripe");
+    const skin = named("sal_clay_skin");
     const shirt = named("sal_cloth_shirt");
     const odd = named("sal_new_thing");
     const eye = named("clay_eye.001");
     const root = new THREE.Group();
-    const meshes = [suit, suit, named("sal_clay_skin"), shirt, odd, eye].map((m) => new THREE.Mesh(new THREE.BufferGeometry(), m));
+    const meshes = [suit, suit, skin, shirt, odd, eye].map((m) => new THREE.Mesh(new THREE.BufferGeometry(), m));
     root.add(...meshes);
     const made: string[] = [];
     const wear = wearWorld(root, "film", (name, _tier, options) => (made.push(name), Object.assign(new THREE.MeshBasicMaterial(), { name: options.name })));
-    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool", sal_clay_skin: "clay" }, kept: ["sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
-    expect(made).toEqual(["wool", "clay"]);
+    expect(wear).toEqual({ worn: { sal_cloth_pinstripe: "wool" }, kept: ["sal_clay_skin", "sal_cloth_shirt", "clay_eye.001"], neither: ["sal_new_thing"] });
+    expect(made).toEqual(["wool"]);
     expect((meshes[0]!.material as THREE.Material).name).toBe("sal.built.wool");
     expect(meshes[1]!.material).toBe(meshes[0]!.material);
-    expect((meshes[2]!.material as THREE.Material).name).toBe("sal.built.clay");
+    expect(meshes[2]!.material).toBe(skin);
     expect(meshes[3]!.material).toBe(shirt);
     expect(meshes[4]!.material).toBe(odd);
     expect(meshes[5]!.material).toBe(eye);

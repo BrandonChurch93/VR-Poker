@@ -10,14 +10,16 @@ import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/a
 import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import { readInput } from "../src/scenes/sal/built/played.tool";
 import { gameRows, tableText } from "../src/scenes/sal/built/table";
+import { builtPaths } from "../src/scenes/sal/built/testing";
 import { emptyWorld } from "../src/core/world";
 import { config } from "../src/core/config";
 
 const TABLE = "src/scenes/sal/built/PLAYED.md";
 const CIGAR = "src/scenes/sal/built/cigar.json";
-const DIR = process.env.FACES_BODY_DIR ?? "out/work/sal";
-const BODY = `${DIR}/sal-body.film.glb`;
-const RECORD = `${DIR}/record.seated.film.json`;
+const PUFF = "src/scenes/sal/built/puff.json";
+const PATHS = builtPaths("film");
+const BODY = PATHS.body;
+const RECORD = PATHS.record;
 const built = existsSync(BODY);
 const table = readFileSync(TABLE, "utf8");
 const sectionA = table.slice(table.indexOf("## A."), table.indexOf("## B."));
@@ -68,24 +70,39 @@ describe("the table from the game to Sal's body file", () => {
     const s = { ...world.men.Sal, action: "shuffle", variant: 1, actionSince: 40, actionUntil: 400 };
     expect(performanceAt(s, 60, 4, none)).toEqual({ name: HOME_PERFORMANCE, step: 0, as: "HOLD" });
     // with the name there: one step of the file each puppet step, from the action's first tick, and the same on the ticks between
-    const names = new Set(["sal.action.shuffle.1", "sal.action.shuffle.2", "sal.action.shuffle.3"]);
+    const names = new Set([
+      "sal.action.shuffle.1",
+      "sal.action.shuffle.2",
+      "sal.action.shuffle.3",
+      "sal.action.idle-at-the-table.1",
+      "sal.action.idle-at-the-table.2",
+      "sal.action.idle-at-the-table.3",
+      "sal.action.idle-at-the-table.4",
+      "sal.action.idle-at-the-table.5",
+      "sal.action.idle-at-the-table.6",
+    ]);
     expect(performanceAt(s, 40, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 0, as: "PLAYS" });
     for (const tick of [60, 61, 62, 63]) expect(performanceAt(s, tick, 4, names)).toEqual({ name: "sal.action.shuffle.2", step: 5, as: "PLAYS" });
     expect(performanceAt(s, 64, 4, names).step).toBe(6);
+    // puff his cigar: 3 variants explicitly mapped to the 3 actions.json `shows: ["puff his cigar"]` clips (.1, .4, .5)
+    expect(playedFor("puff his cigar", 0, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.idle-at-the-table.1" });
+    expect(playedFor("puff his cigar", 1, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.idle-at-the-table.4" });
+    expect(playedFor("puff his cigar", 2, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.idle-at-the-table.5" });
   });
 
-  it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md and cigar.json are what the tool gives for this file`, () => {
-    const { input, cigarText, secondsText } = readInput(BODY, RECORD);
+  it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md, cigar.json, seconds.json, and puff.json are what the tool gives for this file`, () => {
+    const { input, cigarText, secondsText, puffText } = readInput(BODY, RECORD);
     const rows = firstCells(sectionB).map((c) => c.replace(/`/g, ""));
     expect(input.performances.length).toBeGreaterThan(0);
     for (const p of input.performances) expect(rows.filter((r) => r === p.name), p.name).toHaveLength(1);
     expect(rows.length).toBe(input.performances.length);
     // the line numbers the table names move when another owner's file gains a line: they are found again at each run and not compared here
     const noLines = (text: string): string => text.replace(/(\.(?:ts|md)):\d+/g, "$1:n");
-    expect(noLines(tableText(input)) === noLines(table), `${TABLE} is not what this body file gives: run npm run sal:played`).toBe(true);
+    expect(noLines(tableText(input)) === noLines(table), `${TABLE} is not what this body file gives: run npm run sal:built`).toBe(true);
     for (const [key, at] of Object.entries(input.where)) expect(at, `the line the table names for ${key}`).toMatch(/:\d+$/);
-    expect(readFileSync("src/scenes/sal/built/seconds.json", "utf8") === secondsText, "src/scenes/sal/built/seconds.json is not what this body file gives: run npm run sal:played").toBe(true);
-    expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:played`).toBe(true);
+    expect(readFileSync("src/scenes/sal/built/seconds.json", "utf8") === secondsText, "src/scenes/sal/built/seconds.json is not what this body file gives: run npm run sal:built").toBe(true);
+    expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:built`).toBe(true);
+    expect(readFileSync(PUFF, "utf8") === puffText, `${PUFF} is not what this body's record gives: run npm run sal:built`).toBe(true);
     const game = gameRows(input);
     const count = (k: string) => game.filter((r) => r.kind === k).length;
     console.log(`MEASURED ${input.performances.length} performances in the file; ${game.length} rows of the game: ${count("PLAYS")} PLAYS, ${count("UNKNOWN")} UNKNOWN, ${count("NONE")} NONE; ${Object.keys(input.cigar).length} performance(s) move the cigar`);

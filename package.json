@@ -17,6 +17,7 @@
     "caps": "node tools/caps.mjs",
     "look": "node tools/look.mjs",
     "sal:body": "bash pipeline/blender/sal/make_body.sh",
+    "sal:built": "tsx src/scenes/sal/built/built.tool.ts",
     "sal:played": "tsx src/scenes/sal/built/played.tool.ts",
     "sal:places": "tsx src/scenes/sal/built/places.tool.ts",
     "still": "node tools/still.mjs",

@@ -13,7 +13,7 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, salLaysCardsDown, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
@@ -190,6 +190,28 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
 
 const safeVec3 = (v: Vec3, fallback: Vec3 = [0, 0, 0]): Vec3 =>
   v.every(Number.isFinite) ? [v[0], v[1], v[2]] : [fallback[0], fallback[1], fallback[2]];
+
+/** Test toggle for proving `syncSalFan` leaves gameplay (hands dealt, bets, pots) identical (M194 3g). */
+export const syncSalFanForTest = { enabled: true };
+
+/** Keeps Sal's cards in a fan while his puppet holds them (e.g. "look at his cards"), and laid down while both hands work the deck or he lifts his left hand to sip. */
+const syncSalFan = (world: World, tick: number) => {
+  if (!syncSalFanForTest.enabled) return;
+  const sal = world.men.Sal;
+  if (!sal) return;
+  const things = world.things;
+  if (salLaysCardsDown(sal, tick)) {
+    if (cardsAt(things, "fan", "Sal").length > 0) layFanDown(things, "Sal", false);
+    return;
+  }
+  if (sal.cards === "held") {
+    const row = cardsAt(things, "row", "Sal");
+    if (row.length > 0 && row.every((t) => !t.data.path && t.data.faceUp !== true)) {
+      pickUpRow(things, "Sal", holdPoseOf("Sal"));
+    }
+  }
+};
+
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 
 export const system: System = {
@@ -214,6 +236,7 @@ export const system: System = {
     // 1. The game's happenings of the tick before (the game steps after the things).
     for (const e of world.game.happenings) show(world, e, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    syncSalFan(world, safeTick);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
