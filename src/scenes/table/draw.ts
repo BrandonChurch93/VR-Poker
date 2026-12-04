@@ -165,6 +165,20 @@ const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.words.ranking-card": (s, o) => s.standIn("table.words.ranking-card", o),
   "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
   "shop.item.darts": (s, o) => s.standIn("shop.item.darts", o),
+  // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
+  // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
+  // stand-in shape under its own part of parts/PARTS.json until the shop builds its model.
+  "shop.item.ball": (s, o) => s.standIn("shop.item.ball", o),
+  "shop.item.quarters": (s, o) => s.standIn("shop.item.quarters", o),
+  "shop.item.camera": (s, o) => s.standIn("shop.item.camera", o),
+  "shop.item.boombox": (s, o) => s.standIn("shop.item.boombox", o),
+  "shop.item.hairspray": (s, o) => s.standIn("shop.item.hairspray", o),
+  "shop.item.flare": (s, o) => s.standIn("shop.item.flare", o),
+  "shop.item.firecrackers": (s, o) => s.standIn("shop.item.firecrackers", o),
+  "shop.item.bottle-rocket": (s, o) => s.standIn("shop.item.bottle-rocket", o),
+  "shop.item.extinguisher": (s, o) => s.standIn("shop.item.extinguisher", o),
+  "shop.item.clippers": (s, o) => s.standIn("shop.item.clippers", o),
+  "shop.item.tonic": (s, o) => s.standIn("shop.item.tonic", o),
 };
 /** Every kind's part has a flag above: a kind added without one fails here, in the browser's first build, and in tests/table.layout.test.ts. */
 export const FLAGGED_PARTS: readonly string[] = Object.keys(FLAG);
