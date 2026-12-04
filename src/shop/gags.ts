@@ -235,7 +235,8 @@ const stepsOf = (event: string): { steps: GagStep[]; autoplay?: boolean; extra?:
       // Through the flame of the lighter that is on the table from the start. With no man named it is aimed at Vince.
       return { steps: [buy(thing), use({ item: "lighter", kind: "flick" }, 1.5, "hairspray"), use({ item: "hairspray", kind: "spray_through_flame", men: [p.length === 4 ? man : "Vince"] }, 1)], extra: 3 };
     case "flare/strike":
-      return { steps: [buy(thing), use({ item: "flare", kind: "strike" })], extra: 14 };
+      // It burns shop.flareBurnSeconds and its smoke hangs ten more: the take runs until the room is clear again.
+      return { steps: [buy(thing), use({ item: "flare", kind: "strike" })], extra: 20 };
     case "firecrackers/string":
       return { steps: [buy(thing), use({ item: "firecrackers", kind: "light_string" })] };
     case "firecrackers/single":

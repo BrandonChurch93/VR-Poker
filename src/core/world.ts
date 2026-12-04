@@ -582,6 +582,15 @@ export interface ShopServe {
   /** Which of tonight's bought things it will be, from 0: where it comes to rest follows from it. */
   slot: number;
 }
+/** The flare that burns, or whose smoke still hangs (kit/13-SHOP.md, section 5: "Red light and smoke fill the room"). */
+export interface ShopFlare {
+  /** The tick of the first state in which it burns. */
+  since: number;
+  /** The tick it goes out: burnt down after shop.flareBurnSeconds, or put out before. */
+  until: number;
+  /** Which of tonight's bought things the flare is, from 0: where it lies follows from it. */
+  slot: number;
+}
 export interface ShopCardFace {
   view: "grid" | "detail";
   category: string;
@@ -608,6 +617,8 @@ export interface ShopSlice {
   boomboxPlaying: boolean;
   /** The serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
   serve: ShopServe | null;
+  /** The struck flare, kept until its smoke has cleared, or null. */
+  flare: ShopFlare | null;
 }
 
 export interface World {
@@ -798,6 +809,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       vinceDodging: false,
       boomboxPlaying: false,
       serve: null,
+      flare: null,
     },
   };
 };

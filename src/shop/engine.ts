@@ -2,7 +2,7 @@
 // Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
 // all 18 shop items, and escalating hands-on-men temper reactions.
 import { config, type ShowcaseConfig } from "../core/config";
-import type { ShopSpend, Vec3, World } from "../core/world";
+import type { ShopFlare, ShopSpend, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
@@ -32,6 +32,7 @@ import {
   type ShopItemId,
   type ShopSoundHook,
 } from "./catalog";
+import { FLARE_SMOKE_CLEAR_SECONDS } from "./flare";
 import {
   isValidTick,
   readShopMemory,
@@ -118,6 +119,8 @@ export class ShopEngine {
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
+  /** The flare as the world is told of it: kept past its burning until its smoke has cleared (src/shop/flare.ts). */
+  private flareShown: ShopFlare | null = null;
   private lastValidTick: number;
 
   constructor(options: ShopEngineOptions = {}) {
@@ -436,6 +439,7 @@ export class ShopEngine {
     this.lastBuyShortTick = null;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
+    this.flareShown = null;
   }
 
   /** Exports a sanitized, JSON-serializable snapshot of the shop engine state. */
@@ -560,6 +564,21 @@ export class ShopEngine {
     };
     world.shop.vinceDodging = this.temper.vinceDodgingThisHand;
     world.shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    const litUntil = this.recovery.room.flareLitUntilTick;
+    if (litUntil !== null && litUntil > this.tick) {
+      // Struck again while it burns, it only burns longer.
+      const burning = this.flareShown !== null && this.tick < this.flareShown.until;
+      let slot = 0;
+      this.buying.purchaseHistory.forEach((h, i) => {
+        if (h.itemId === "flare") slot = i;
+      });
+      this.flareShown = { since: burning ? (this.flareShown as ShopFlare).since : litUntil - secondsToTicks(this.config.shop.flareBurnSeconds, this.config), until: litUntil, slot };
+    } else if (this.flareShown && this.tick < this.flareShown.until) {
+      // Put out before its time (the extinguisher, a new night).
+      this.flareShown = { ...this.flareShown, until: this.tick };
+    }
+    if (this.flareShown && this.tick >= this.flareShown.until + secondsToTicks(FLARE_SMOKE_CLEAR_SECONDS, this.config)) this.flareShown = null;
+    world.shop.flare = this.flareShown ? { ...this.flareShown } : null;
     const serving = this.buying.queue.find((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
     world.shop.serve = serving
       ? {
