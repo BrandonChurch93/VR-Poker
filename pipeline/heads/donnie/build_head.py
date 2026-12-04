@@ -698,18 +698,21 @@ def lay_piece(skin, spec, nu, nv):
             binds.append(skin.bind(hit, fi))
     faces = [(i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv - 1)]
     verts = np.array(verts)
-    return verts, outward(verts, faces, np.array([0, -1.0, 0])), binds
+    # where each point sits in the strand picture: the hairs run across the strip, slanted
+    hr = spec.get("hairs", {"tileMm": 30.0, "slantMm": 0.0})
+    uv = np.array([((us[i] + hr["slantMm"] * vs[j]) / hr["tileMm"], vs[j] * hh[i] / 70.0) for i in range(nu) for j in range(nv)])
+    return verts, outward(verts, faces, np.array([0, -1.0, 0])), binds, uv
 
 
 def lay_pieces(skin, spec, nu, nv):
     """one strip, or with `mirror` the strip and its twin across the middle line, as one piece."""
-    V, F, binds = lay_piece(skin, spec, nu, nv)
+    V, F, binds, uv = lay_piece(skin, spec, nu, nv)
     if spec.get("mirror"):
         twin = dict(spec); twin["line"] = [[-x, z] for x, z in spec["line"]]
-        V2, F2, b2 = lay_piece(skin, twin, nu, nv)
+        V2, F2, b2, uv2 = lay_piece(skin, twin, nu, nv)
         F = F + [tuple(i + len(V) for i in f) for f in F2]
-        V = np.vstack([V, V2]); binds = binds + b2
-    return V, F, binds
+        V = np.vstack([V, V2]); binds = binds + b2; uv = np.vstack([uv, uv2 + np.array([0.37, 0.0])])
+    return V, F, binds, [[tuple(uv[i]) for i in f] for f in F]
 
 
 def ride_line(skin, spec, V):
@@ -749,34 +752,40 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
 
 # ------------------------------------------------------------------------ hair
 class HairFlow:
-    """where a point of the hair sits in the flow of the strands: its angle round the fan's axis (which strand),
-    how far along the axis, how far out from it. The same numbers lay the strand picture on the hair."""
+    """where a point of the hair sits in the flow of the strands. A strand is where the hair meets a flat sheet
+    hinged on a line. Two such lines are used: one through the head, from the root of the fringe back and down
+    (sides, top and back: the strands sweep back and hang), and one in the air in front of the face (the roll:
+    the strands rise out of its lower edge and fan a little). Between the two the count is mixed smoothly, so
+    there is no seam and no whorl. The same numbers lay the strand picture on the hair."""
 
-    def __init__(self, skin):
+    def __init__(self):
         f = D["hair"]["flow"]
-        hit, n, fi = skin.from_front(0.0, f["poleHeightMm"])
-        self.pole = np.array(hit) + np.array([0.0, -f["poleOutMm"], 0.0])
-        a = np.array(f["axis"], float); self.axis = a / np.linalg.norm(a)
+        self.f = f
         self.e1 = np.array([1.0, 0.0, 0.0])
-        self.e2 = np.cross(self.axis, self.e1)
-        self.locks = f["locksRound"]
-        self.tiles = f["tilesRound"]; self.tile_mm = f["tileAlongMm"]
+        self.lines = []
+        for key in ("through", "front"):
+            a = np.array(f[key]["axis"], float); a /= np.linalg.norm(a)
+            self.lines.append((np.array(f[key]["from"], float), a, np.cross(a, self.e1), f[key]["tilesRound"]))
+        self.locks_per_tile = f["locksPerTile"]; self.tile_mm = f["tileAlongMm"]
+
+    def _round(self, V, k):
+        p0, a, e2, tiles = self.lines[k]
+        w = V - p0
+        t = w @ a
+        perp = w - t[:, None] * a[None]
+        return np.arctan2(perp @ self.e1, -(perp @ e2)) / (2 * math.pi) * tiles, t
 
     def at(self, V):
-        w = V - self.pole
-        t = w @ self.axis
-        perp = w - t[:, None] * self.axis[None]
-        return np.arctan2(perp @ self.e1, -(perp @ self.e2)), t, np.linalg.norm(perp, axis=1)
+        """(which strand, counted in repeats of the picture; how far along, mm)"""
+        u0, t = self._round(V, 0)
+        u1, _ = self._round(V, 1)
+        m = self.f["mix"]
+        w = smooth01((V[:, 1] - m["frontAtY"]) / (m["throughAtY"] - m["frontAtY"]))
+        return (1 - w) * u1 + w * u0, t
 
     def uv(self, V, faces):
-        """one (u, v) for every corner of every face; a face that crosses the seam is unwrapped whole."""
-        phi, t, r = self.at(V)
-        out = []
-        for fc in faces:
-            ph = phi[list(fc)].copy()
-            ph = ph[0] + (ph - ph[0] + math.pi) % (2 * math.pi) - math.pi
-            out.append([(float(a) / (2 * math.pi) * self.tiles, float(t[i]) / self.tile_mm) for a, i in zip(ph, fc)])
-        return out
+        u, t = self.at(V)
+        return [[(float(u[i]), float(t[i]) / self.tile_mm) for i in fc] for fc in faces]
 
 
 def strand_picture(path, px=512):
@@ -787,11 +796,13 @@ def strand_picture(path, px=512):
     u = (np.arange(px) + 0.5) / px; v = (np.arange(px) + 0.5) / px
     U, Vv = np.meshgrid(u, v)
     h = np.zeros((px, px))
+    # every strand wanders a little sideways along its length, the fine ones with the lock they lie in; the wander
+    # is a few hundredths of the repeat so a strand never turns more than a few degrees off the flow
+    wander = sum(a_ * np.sin(2 * math.pi * (j * Vv + m * U + rng.uniform())) for j, m, a_ in sp["wander"])
     for k, deep, sharp in sp["layers"]:
-        ps = sum(rng.uniform(0.15, 0.5) / j * np.sin(2 * math.pi * (j * Vv + rng.uniform())) for j in (1, 2, 3))
-        # a strand is not the same depth all round the head: a slow change across and along that still repeats
-        vary = 1 + 0.35 * np.sin(2 * math.pi * (U * rng.integers(1, 4) + Vv * rng.integers(1, 3) + rng.uniform()))
-        h += deep * vary * np.abs(np.cos(math.pi * k * U + ps)) ** sharp
+        own = 0.15 * sum(np.sin(2 * math.pi * (j * Vv + rng.integers(1, 4) * U + rng.uniform())) / j for j in (1, 2))
+        vary = 1 + 0.3 * np.sin(2 * math.pi * (U * rng.integers(1, 4) + Vv * rng.integers(1, 3) + rng.uniform()))
+        h += deep * vary * np.abs(np.cos(math.pi * k * (U + wander) + own)) ** sharp
     mm_px = sp["tileAcrossMm"] / px, sp["tileAlongMm"] / px
     du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm_px[0])
     dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm_px[1])
@@ -952,10 +963,10 @@ def build_hair(nth, nz, skin, voxel, most):
     # run down and back to the collar (F3, P3). A strand is a line of one angle round the axis of that fan.
     lam, amp = hp["lockMm"], hp["lockDeepMm"]
     dep, zz = V[:, 1] - off, V[:, 2]
-    flow = HairFlow(skin)
-    phi, along, rperp = flow.at(V)
+    flow = HairFlow()
+    strand, along = flow.at(V)
     wob = 0.35 * np.sin(along / 37.0) + 0.25 * np.sin(along / 17.0 + 1.1)
-    g = np.cos(phi * flow.locks + wob)
+    g = np.cos(2 * math.pi * strand * flow.locks_per_tile + wob)
     big = hp["lumpMm"] * np.sin(V[:, 0] / 37.0 + 1.3) * np.sin(zz / 29.0) * np.cos(dep / 41.0)
     fade = np.clip((gap - 1.0) / 6.0, 0.0, 1.0) * smooth01((zs[0] + 4.0 - zz) / hp["topCalmMm"])
     V = V + N * ((amp * g + big) * fade)[:, None]
@@ -973,11 +984,11 @@ def build_hair(nth, nz, skin, voxel, most):
 
 
 def build_fringe(skin, nu, nv):
-    """the fringe: curved locks of clay that come out from under the roll and lie over the forehead, each one
-    overlapping the next, swept out from the middle (F3)."""
+    """the fringe: long thin locks of clay that come out from under the roll near the middle and fan out over the
+    forehead, each one lying over the next, each ending in a point (F3)."""
     fr = D["hair"]["fringe"]
-    V, F = [], []
-    for lock in fr["locks"]:
+    V, F, UV = [], [], []
+    for q, lock in enumerate(fr["locks"]):
         base = len(V)
         r = np.array(lock["root"], float); t = np.array(lock["tip"], float)
         ax = t - r; L = np.linalg.norm(ax); nrm = np.array([-ax[1], ax[0]]) / L
@@ -988,23 +999,25 @@ def build_fringe(skin, nu, nv):
             c = (1 - u) ** 2 * r + 2 * u * (1 - u) * ctrl + u * u * t
             tg = 2 * (1 - u) * (ctrl - r) + 2 * u * (t - ctrl); tg /= np.linalg.norm(tg)
             nn = np.array([-tg[1], tg[0]])
-            w = W * (1 - 0.4 * u * u) * (1 - u ** 8) ** 0.5 + 0.35
-            lift = fr["liftRootMm"] * (1 - u) ** 1.5 + fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0)
+            w = W * (1 - u ** fr["pointed"]) + 0.3
+            lift = fr["liftRootMm"] * (1 - u) ** 1.5 + fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0) * (1 - 0.6 * u)
             for j in range(nv):
                 v = -1 + 2 * j / (nv - 1)
-                q = c + nn * v * w
-                hit, n, fi = skin.from_front(q[0], q[1])
+                qq = c + nn * v * w
+                hit, n, fi = skin.from_front(qq[0], qq[1])
                 if hit is None:
-                    hit, n, fi, _ = skin.nearest((q[0], -60.0, q[1]))
-                h = fr["thick"] * (1 - abs(v) ** 2.2) * (0.45 + 0.55 * (1 - u) ** 0.5) * (1 + fr["groove"] * math.cos(math.pi * fr["strands"] * v))
+                    hit, n, fi, _ = skin.nearest((qq[0], -60.0, qq[1]))
+                h = fr["thick"] * (1 - abs(v) ** 2.2) * (0.5 + 0.5 * (1 - u) ** 0.5) * (1 + fr["groove"] * math.cos(math.pi * fr["strands"] * v))
                 if j in (0, nv - 1):
                     h = -fr["thick"] * 0.35
                 V.append(hit + np.array([0, -1.0, 0]) * (lift + h))
+                UV.append((q * 0.37 + v * W / fr["tileAcrossMm"], u * L / 70.0))
         for i in range(nu - 1):
             for j in range(nv - 1):
                 F.append((base + i * nv + j, base + i * nv + j + 1, base + (i + 1) * nv + j + 1, base + (i + 1) * nv + j))
     V = np.array(V)
-    return V, outward(V, F, np.array([0, -1.0, 0]))
+    F = outward(V, F, np.array([0, -1.0, 0]))
+    return V, F, [[UV[i] for i in f] for f in F]
 
 
 def build_eye(nseg, rings):
@@ -1145,8 +1158,7 @@ def build(tier, out_dir, core, record):
     C = skin_colours(core)
     skin = Skin(core)
     strands = strand_picture(os.path.join(out_dir, "donnie-hair-strands.png"), D["hair"]["strandPicture"]["px"][tier])
-    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]),
-                piece=material("donnie_clay_hair_plain", 0.72), mouth=material("donnie_clay_mouth", 0.6),
+    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
@@ -1178,15 +1190,17 @@ def build(tier, out_dir, core, record):
     pieces = {}
     for nm, spec in D["pieces"].items():
         nu, nv = tp["pieceGrid"][nm]
-        V, F, binds = lay_pieces(skin, spec, nu, nv)
+        V, F, binds, puv = lay_pieces(skin, spec, nu, nv)
         sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
-        made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["piece"], sh, root)
+        made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
+        lay_uv(made[nm], puv)
     hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
     made["hair"] = make_object("hair", hv, hf, np.tile(COL["hair"], (len(hv), 1)), mats["hair"], None, root)
     lay_uv(made["hair"], huv)
-    fv, ff = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1])
-    made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["piece"], None, root)
+    fv, ff, fuv = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1])
+    made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["hair"], None, root)
+    lay_uv(made["fringe"], fuv)
     ev, ef, ec = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):
         made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c)

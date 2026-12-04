@@ -459,102 +459,110 @@
    "line": [
     [
      -20,
-     28
-    ],
-    [
-     -35,
-     30
-    ],
-    [
-     -50,
-     31
-    ],
-    [
-     -62,
-     30
-    ],
-    [
-     -72,
      26
     ],
     [
-     -80,
-     20
+     -35,
+     28.5
     ],
     [
-     -84,
-     16
+     -50,
+     29
+    ],
+    [
+     -62,
+     27.5
+    ],
+    [
+     -72,
+     23
+    ],
+    [
+     -80,
+     17
+    ],
+    [
+     -85,
+     12
     ]
    ],
    "half": [
-    7,
-    7,
-    6.5,
-    5.5,
-    4.5,
+    8.5,
+    8.5,
+    7.5,
+    6.2,
+    4.8,
     3.2,
     1.6
    ],
-   "thick": 3.6,
+   "thick": 4.2,
    "groove": 0.0,
    "strands": 3,
    "lean": 0.7,
    "endRound": 0.06,
    "across": {
     "periodMm": 3.4,
-    "deep": 0.16,
+    "deep": 0.0,
     "slantMm": -3.0
+   },
+   "hairs": {
+    "tileMm": 30,
+    "slantMm": -5.0
    }
   },
   "brow_L": {
    "line": [
     [
      20,
-     28
-    ],
-    [
-     35,
-     30
-    ],
-    [
-     50,
-     31
-    ],
-    [
-     62,
-     30
-    ],
-    [
-     72,
      26
     ],
     [
-     80,
-     20
+     35,
+     28.5
     ],
     [
-     84,
-     16
+     50,
+     29
+    ],
+    [
+     62,
+     27.5
+    ],
+    [
+     72,
+     23
+    ],
+    [
+     80,
+     17
+    ],
+    [
+     85,
+     12
     ]
    ],
    "half": [
-    7,
-    7,
-    6.5,
-    5.5,
-    4.5,
+    8.5,
+    8.5,
+    7.5,
+    6.2,
+    4.8,
     3.2,
     1.6
    ],
-   "thick": 3.6,
+   "thick": 4.2,
    "groove": 0.0,
    "strands": 3,
    "lean": 0.7,
    "endRound": 0.06,
    "across": {
     "periodMm": 3.4,
-    "deep": 0.16,
+    "deep": 0.0,
     "slantMm": 3.0
+   },
+   "hairs": {
+    "tileMm": 30,
+    "slantMm": 5.0
    }
   },
   "mustache": {
@@ -599,14 +607,14 @@
     5,
     3.2
    ],
-   "thick": 5.5,
-   "groove": 0.14,
+   "thick": 7.0,
+   "groove": 0.0,
    "strands": 5,
    "lean": 0.35,
    "endRound": 0.05,
    "across": {
     "periodMm": 4.0,
-    "deep": 0.06,
+    "deep": 0.0,
     "slantMm": 1.5
    },
    "rideLine": {
@@ -614,6 +622,10 @@
     "places": 18,
     "sigmaMm": 11,
     "liftMm": 2.0
+   },
+   "hairs": {
+    "tileMm": 34,
+    "slantMm": 3.0
    }
   }
  },
@@ -861,145 +873,173 @@
   "lockDeepMm": 1.0,
   "dropInsideMm": 4,
   "fringe": {
-   "note": "each lock from its root under the roll to its tip on the forehead [x, height], read off F3; bend bows it sideways; layer lifts every other one so they overlap; a lock keeps most of its width to a blunt round tip",
+   "note": "each lock from its root under the roll near the middle to its tip on the forehead [x, height], read off F3; bend bows it sideways; layer says which lies on top; pointed sets how late the lock narrows to its point; tileAcrossMm lays the strand picture across a lock",
    "locks": [
     {
      "root": [
-      -62,
-      106
+      -34,
+      108
      ],
      "tip": [
-      -84,
+      -90,
+      82
+     ],
+     "width": 15,
+     "bend": -5,
+     "layer": 0
+    },
+    {
+     "root": [
+      -28,
+      110
+     ],
+     "tip": [
+      -80,
+      74
+     ],
+     "width": 16,
+     "bend": -5,
+     "layer": 1
+    },
+    {
+     "root": [
+      -21,
+      110
+     ],
+     "tip": [
+      -66,
+      77
+     ],
+     "width": 16,
+     "bend": -4,
+     "layer": 2
+    },
+    {
+     "root": [
+      -14,
+      110
+     ],
+     "tip": [
+      -50,
+      72
+     ],
+     "width": 16,
+     "bend": -4,
+     "layer": 1
+    },
+    {
+     "root": [
+      -8,
+      110
+     ],
+     "tip": [
+      -33,
+      75
+     ],
+     "width": 15,
+     "bend": -3,
+     "layer": 2
+    },
+    {
+     "root": [
+      -2,
+      110
+     ],
+     "tip": [
+      -10,
+      71
+     ],
+     "width": 16,
+     "bend": -2,
+     "layer": 3
+    },
+    {
+     "root": [
+      4,
+      110
+     ],
+     "tip": [
+      13,
       76
      ],
      "width": 15,
-     "bend": -3,
-     "layer": 0
+     "bend": 2,
+     "layer": 2
     },
     {
      "root": [
-      -48,
-      106
+      10,
+      110
      ],
      "tip": [
-      -72,
-      72
-     ],
-     "width": 15,
-     "bend": -3,
-     "layer": 1
-    },
-    {
-     "root": [
-      -35,
-      106
-     ],
-     "tip": [
-      -58,
+      31,
       70
      ],
-     "width": 15,
-     "bend": -3,
-     "layer": 0
+     "width": 16,
+     "bend": 3,
+     "layer": 3
     },
     {
      "root": [
-      -22,
-      106
+      16,
+      110
      ],
      "tip": [
-      -40,
-      69
+      50,
+      74
      ],
-     "width": 15,
-     "bend": -3,
+     "width": 16,
+     "bend": 4,
      "layer": 1
     },
     {
      "root": [
-      -9,
-      106
+      22,
+      110
      ],
      "tip": [
-      -18,
-      68
-     ],
-     "width": 15,
-     "bend": -3,
-     "layer": 0
-    },
-    {
-     "root": [
-      6,
-      106
-     ],
-     "tip": [
-      14,
-      70
-     ],
-     "width": 15,
-     "bend": 3,
-     "layer": 1
-    },
-    {
-     "root": [
-      19,
-      106
-     ],
-     "tip": [
-      36,
-      70
-     ],
-     "width": 15,
-     "bend": 3,
-     "layer": 0
-    },
-    {
-     "root": [
-      33,
-      106
-     ],
-     "tip": [
-      54,
-      72
-     ],
-     "width": 15,
-     "bend": 3,
-     "layer": 1
-    },
-    {
-     "root": [
-      47,
-      106
-     ],
-     "tip": [
-      70,
-      73
-     ],
-     "width": 15,
-     "bend": 3,
-     "layer": 0
-    },
-    {
-     "root": [
-      61,
-      106
-     ],
-     "tip": [
-      83,
+      66,
       77
      ],
-     "width": 15,
-     "bend": 3,
+     "width": 16,
+     "bend": 4,
+     "layer": 2
+    },
+    {
+     "root": [
+      28,
+      110
+     ],
+     "tip": [
+      81,
+      75
+     ],
+     "width": 16,
+     "bend": 5,
      "layer": 1
+    },
+    {
+     "root": [
+      34,
+      108
+     ],
+     "tip": [
+      92,
+      83
+     ],
+     "width": 15,
+     "bend": 5,
+     "layer": 0
     }
    ],
    "liftRootMm": 9,
-   "liftTipMm": 1.5,
-   "layerMm": 1.8,
-   "thick": 3.4,
-   "groove": 0.35,
-   "strands": 3
+   "liftTipMm": 1.2,
+   "layerMm": 1.3,
+   "thick": 3.0,
+   "groove": 0.25,
+   "strands": 2,
+   "pointed": 4.0,
+   "tileAcrossMm": 22
   },
   "ear": {
    "centre": [
@@ -1090,49 +1130,83 @@
    ]
   ],
   "flow": {
-   "note": "the strands fan out from a point at the middle of the front hairline (poleHeightMm above the eyes, poleOutMm in front of the skin) round an axis that runs from there back and down; locksRound is how many grooves in the clay go round, tilesRound how many times the strand picture repeats round, tileAlongMm its length along a strand",
-   "poleHeightMm": 104,
-   "poleOutMm": 14,
-   "axis": [
-    0,
-    0.62,
-    -0.78
-   ],
-   "locksRound": 44,
-   "tilesRound": 10,
+   "note": "a strand is where the hair meets a flat sheet hinged on a line. `through` is a line from the root of the fringe back and down through the head: round it the strands of the sides, top and back sweep back and hang. `front` is a line in the air in front of the mouth: round it the strands of the roll rise from its lower edge and fan a little. mix: in front of frontAtY (depth, mm) only `front` counts, behind throughAtY only `through`. tilesRound is how many times the strand picture repeats round each line, locksPerTile how many grooves are cut in the clay per repeat, tileAlongMm the picture's length along a strand",
+   "through": {
+    "from": [
+     0,
+     -88,
+     101
+    ],
+    "axis": [
+     0,
+     0.62,
+     -0.78
+    ],
+    "tilesRound": 14
+   },
+   "front": {
+    "from": [
+     0,
+     -100,
+     -20
+    ],
+    "axis": [
+     0,
+     0.62,
+     -0.78
+    ],
+    "tilesRound": 24
+   },
+   "mix": {
+    "frontAtY": -72,
+    "throughAtY": -15
+   },
+   "locksPerTile": 2,
    "tileAlongMm": 70
   },
   "strandPicture": {
-   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head",
+   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head; wander is [waves along one repeat, waves across, sideways swing as a share of the repeat]",
    "px": {
     "film": 512,
     "rough": 256
    },
    "layers": [
     [
-     3,
+     4,
      1.3,
      0.5
     ],
     [
-     8,
-     0.8,
+     12,
+     1.0,
      0.6
     ],
     [
-     24,
-     0.3,
+     36,
+     0.1,
      0.7
-    ],
-    [
-     64,
-     0.08,
-     0.8
     ]
    ],
    "tileAcrossMm": 60,
    "tileAlongMm": 70,
-   "strength": 1.0
+   "strength": 1.0,
+   "wander": [
+    [
+     1,
+     1,
+     0.016
+    ],
+    [
+     2,
+     -1,
+     0.008
+    ],
+    [
+     3,
+     2,
+     0.004
+    ]
+   ]
   }
  },
  "eye": {
