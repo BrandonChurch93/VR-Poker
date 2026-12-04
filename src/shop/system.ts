@@ -199,6 +199,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         }
       }
 
+      // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
+      // processing new shop presses so `netAvailableDollars` never double-deducts an order
+      // that `game` already took money for on this tick.
+      const gate = computeServeGate(world);
+      engine.tick = tick;
+      engine.settlePendingPayment(gate);
+
       // Process any scripted or hand-read shop presses for this tick.
       if (inputs.presses.length > 0 || world.hands.presses.length > 0) {
         const seen = new Set<string>();
@@ -217,8 +224,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       }
 
       // Step serve queue and recovery aligned with engine tick.
-      engine.tick = tick;
-      engine.step(computeServeGate(world));
+      engine.step(gate);
 
       // Dispatch any shop events raised before or during this tick into Talk (which steps next).
       dispatchNewEvents(world, tick);

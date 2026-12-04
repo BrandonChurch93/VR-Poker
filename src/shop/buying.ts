@@ -258,6 +258,58 @@ export const placePurchaseOrder = (
   };
 };
 
+export interface SettlePaymentOutput {
+  readonly sounds: ShopSoundHook[];
+  readonly events: string[];
+}
+
+/**
+ * Settles any `taking_payment` order against `game`'s happenings for this tick (`money_spent` /
+ * `move_refused` / `nightOver`). Safe to call before `handlePress` on the same tick so that
+ * `netAvailableDollars` never double-deducts an order that `game` just took money for, and
+ * idempotent if called again inside `stepServeQueue`.
+ */
+export const settleTakingPayment = (
+  buying: BuyingState,
+  tick: number,
+  gate: ServeGate,
+): SettlePaymentOutput => {
+  const sounds: ShopSoundHook[] = [];
+  const events: string[] = [];
+
+  if (gate.nightOver) {
+    // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
+    // (`taking_payment` and `queued`) without serving or delivering anything for free.
+    buying.queue = buying.queue.filter((o) => o.paid);
+    return { sounds, events };
+  }
+
+  const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
+  if (takingIdx >= 0) {
+    const taking = buying.queue[takingIdx];
+    const confirmed = (gate.gameMoneySpent ?? []).some(
+      (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
+    );
+    if (confirmed) {
+      // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
+      taking.paid = true;
+      taking.phase = "reaching_under";
+      taking.phaseSinceTick = tick;
+      sounds.push({ id: "shop.under", tick, source: "Sal" });
+    } else if (gate.gameSpendRefused) {
+      // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
+      buying.queue.splice(takingIdx, 1);
+      events.push("buy.short");
+    } else if (tick > taking.phaseSinceTick) {
+      // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
+      buying.queue.splice(takingIdx, 1);
+      events.push("buy.short");
+    }
+  }
+
+  return { sounds, events };
+};
+
 /**
  * Advances Sal's serve queue by one tick.
  * - Never starts serving while level-1 talk is active or while Sal is dealing.
@@ -274,43 +326,15 @@ export const stepServeQueue = (
   c: ShowcaseConfig = config,
   wallet?: PlayerWallet,
 ): ServeStepOutput => {
-  const sounds: ShopSoundHook[] = [];
-  const events: string[] = [];
+  const settled = settleTakingPayment(buying, tick, gate);
+  const sounds: ShopSoundHook[] = [...settled.sounds];
+  const events: string[] = [...settled.events];
   const spends: ShopSpend[] = [];
   const delivered: ServeStepOutput["delivered"] = [];
   const evictedUids: string[] = [];
 
   const reachTicks = secondsToTicks(c.shop.reachUnderSeconds, c);
   const slideTicks = secondsToTicks(c.shop.slideAcrossSeconds, c);
-
-  // Resolve any order currently waiting for `game` to confirm its spend (`taking_payment`).
-  const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
-  if (takingIdx >= 0) {
-    const taking = buying.queue[takingIdx];
-    if (gate.nightOver) {
-      // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop without serving.
-      buying.queue.splice(takingIdx, 1);
-    } else {
-      const confirmed = (gate.gameMoneySpent ?? []).some(
-        (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
-      );
-      if (confirmed) {
-        // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
-        taking.paid = true;
-        taking.phase = "reaching_under";
-        taking.phaseSinceTick = tick;
-        sounds.push({ id: "shop.under", tick, source: "Sal" });
-      } else if (gate.gameSpendRefused) {
-        // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
-        buying.queue.splice(takingIdx, 1);
-        events.push("buy.short");
-      } else if (tick > taking.phaseSinceTick) {
-        // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
-        buying.queue.splice(takingIdx, 1);
-        events.push("buy.short");
-      }
-    }
-  }
 
   // Find active serve in progress, if any.
   let active = buying.queue.find(

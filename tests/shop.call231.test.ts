@@ -430,4 +430,117 @@ describe("Manager Call 231 (M138) — shop rules 1 to 8", () => {
     expect(config.shop.cameraRechargeSeconds).toBe(Math.max(...chargeLengths)); // 3 s
     expect(config.shop.printDevelopSeconds).toBe(4);
   });
+
+  it("edge case: rapid consecutive-tick buys with exact budget settle taking_payment before new presses and deliver in FIFO order", () => {
+    const shop = createShopEngine({ wallet: { looseStacks: 2, rolls: 0, potDollars: 50 } }); // $20 non-pot
+
+    // Tick 1: buy $10 beer -> enters taking_payment, emits spend for beer.
+    const first = shop.buyDirect("beer");
+    expect(first.order?.itemId).toBe("beer");
+    const t1 = shop.step({
+      level1TalkActive: false,
+      salDealing: false,
+      deferSpendToGame: true,
+      gameMoneySpent: [],
+      gameSpendRefused: false,
+    });
+    expect(t1.serve.spends).toEqual([{ stacks: 1, to: "house", what: "beer" }]);
+    expect(shop.buying.queue[0].phase).toBe("taking_payment");
+    expect(shop.availableDollars).toBe(10);
+
+    // Tick 2: game takes $10 (wallet drops to $10) and emits money_spent for beer.
+    // Settle pending payment BEFORE processing a second $10 buy on the exact same tick.
+    shop.wallet.looseStacks = 1;
+    const confirmGate = {
+      level1TalkActive: false,
+      salDealing: false,
+      deferSpendToGame: true,
+      gameMoneySpent: [{ to: "house", stacks: 1, what: "beer" }],
+      gameSpendRefused: false,
+    };
+    shop.settlePendingPayment(confirmGate);
+    expect(shop.buying.queue[0].paid).toBe(true);
+    expect(shop.buying.queue[0].phase).toBe("reaching_under");
+    expect(shop.availableDollars).toBe(10);
+
+    // Second $10 buy (dice) succeeds on exact remaining $10; a third $10 buy (peanuts) is struck through -> buy.short.
+    const second = shop.buyDirect("dice");
+    expect(second.order?.itemId).toBe("dice");
+    expect(shop.availableDollars).toBe(0);
+    const third = shop.buyDirect("peanuts");
+    expect(third.order).toBeNull();
+    expect(third.menu.events).toContain("buy.short");
+
+    // Advance until beer delivers, then confirm dice spend and advance until dice delivers in FIFO order.
+    const deliveredOrder: string[] = [];
+    for (let i = 0; i < 400 && deliveredOrder.length < 1; i++) {
+      const out = shop.step({ level1TalkActive: false, salDealing: false, deferSpendToGame: true });
+      for (const d of out.serve.delivered) deliveredOrder.push(d.itemId);
+    }
+    expect(deliveredOrder).toEqual(["beer"]);
+
+    // Next tick starts dice taking_payment; confirm dice spend on the tick after.
+    const diceStart = shop.step({ level1TalkActive: false, salDealing: false, deferSpendToGame: true });
+    expect(diceStart.serve.spends).toEqual([{ stacks: 1, to: "house", what: "dice" }]);
+    shop.wallet.looseStacks = 0;
+    shop.step({
+      level1TalkActive: false,
+      salDealing: false,
+      deferSpendToGame: true,
+      gameMoneySpent: [{ to: "house", stacks: 1, what: "dice" }],
+    });
+    for (let i = 0; i < 400 && deliveredOrder.length < 2; i++) {
+      const out = shop.step({ level1TalkActive: false, salDealing: false, deferSpendToGame: true });
+      for (const d of out.serve.delivered) deliveredOrder.push(d.itemId);
+    }
+    expect(deliveredOrder).toEqual(["beer", "dice"]);
+  });
+
+  it("edge case: nightOver drops both taking_payment and queued unpaid orders with nothing delivered", () => {
+    const shop = createShopEngine({ wallet: { looseStacks: 5, rolls: 0, potDollars: 0 } });
+    shop.buyDirect("beer");
+    shop.buyDirect("dice");
+    shop.buyDirect("peanuts");
+    shop.step({ level1TalkActive: false, salDealing: false, deferSpendToGame: true });
+    expect(shop.buying.queue).toHaveLength(3);
+    expect(shop.buying.queue[0].phase).toBe("taking_payment");
+    expect(shop.buying.queue[1].phase).toBe("queued");
+
+    const out = shop.step({
+      level1TalkActive: false,
+      salDealing: false,
+      deferSpendToGame: true,
+      nightOver: true,
+    });
+    expect(shop.buying.queue).toHaveLength(0);
+    expect(out.serve.delivered).toHaveLength(0);
+    expect(shop.buying.looseItems).toHaveLength(0);
+  });
+
+  it("edge case: onNewNight cleanly resets menu, pendingSpends, hair, tempers, and stops active boombox audio", () => {
+    const shop = createShopEngine({ wallet: { looseStacks: 10, rolls: 0, potDollars: 0 } });
+    shop.tapCategory("Bad ideas");
+    shop.useItem({ item: "boombox", kind: "play" });
+    shop.useItem({ item: "tonic", kind: "shake_on_man", man: "Sal" });
+    shop.useItem({ item: "clippers", kind: "cut", man: "Donnie", zone: "mustache" });
+    shop.pendingSpends.push({ stacks: 1, to: "Sal", what: "fine" });
+    expect(shop.salBald()).toBe(false);
+    expect(shop.donnieMustacheWhole()).toBe(false);
+    expect(shop.recovery.room.boomboxPlaying).toBe(true);
+
+    const beforeSounds = shop.sounds.length;
+    shop.onNewNight();
+    const stopSounds = shop.sounds.slice(beforeSounds);
+
+    expect(shop.menu.open).toBe(false);
+    expect(shop.menu.category).toBe(config.shop.categories[0]);
+    expect(shop.pendingSpends).toHaveLength(0);
+    expect(shop.salBald()).toBe(true);
+    expect(shop.donnieMustacheWhole()).toBe(true);
+    expect(shop.recovery.room.boomboxPlaying).toBe(false);
+    expect(shop.temper.temper).toEqual({ Sal: 0, Vince: 0, Donnie: 0 });
+    expect(shop.temper.vinceDodgingThisHand).toBe(false);
+    expect(stopSounds.some((s) => s.key === "boombox.tape" && s.action === "stop")).toBe(true);
+    expect(stopSounds.some((s) => s.key === "boombox.hiss" && s.action === "stop")).toBe(true);
+  });
 });

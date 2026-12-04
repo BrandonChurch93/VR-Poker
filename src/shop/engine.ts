@@ -10,6 +10,7 @@ import {
   createBuyingState,
   netAvailableDollars,
   placePurchaseOrder,
+  settleTakingPayment,
   stepServeQueue,
   type BuyingState,
   type PaymentResult,
@@ -190,6 +191,13 @@ export class ShopEngine {
     return this.tapBuy();
   }
 
+  /** Settles any `taking_payment` order against `game`'s happenings for this tick before presses run. */
+  settlePendingPayment(gate: ServeGate): void {
+    const settled = settleTakingPayment(this.buying, this.tick + 1, gate);
+    for (const s of settled.sounds) this.sounds.push(s);
+    for (const eventName of settled.events) this.recordShopEvent(eventName);
+  }
+
   // ---- Simulation stepping ----
 
   step(gate: ServeGate = { level1TalkActive: false, salDealing: false }): {
@@ -311,14 +319,33 @@ export class ShopEngine {
 
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
+    if (this.recovery.room.boomboxPlaying) {
+      this.sounds.push({
+        id: this.config.music.tape.id,
+        tick: this.tick,
+        source: "boombox",
+        kind: "music",
+        action: "stop",
+        key: "boombox.tape",
+      });
+      this.sounds.push({
+        id: "tape.hiss",
+        tick: this.tick,
+        source: "boombox",
+        action: "stop",
+        key: "boombox.hiss",
+      });
+    }
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
+    this.menu.category = this.config.shop.categories[0] as ShopCategory;
     this.menu.view = "grid";
     this.menu.selectedItemId = null;
     this.buying.queue = [];
     this.buying.looseItems = [];
     this.buying.boughtThisNight.clear();
     this.buying.purchaseHistory = [];
+    this.pendingSpends.length = 0;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
   }
@@ -433,6 +460,7 @@ const vinceReachEventForHand = (action: HandOnManAction): string | null => {
       else if (action.thing === "cards") event = "hands.grab.cards.vince";
       else if (action.thing === "money") event = "hands.grab.money.vince";
       else if (action.thing === "jacket") event = "hands.jacket.vince";
+      else event = "hands.pat.vince";
       break;
     default:
       event = null;
