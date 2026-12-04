@@ -54,14 +54,17 @@ lo_m, lo_mx = measure_ribbon(lamp_out_film, 140, 210, 628, 676)
 ef_m, ef_mx = measure_ribbon(eyes_film, 20, 85, 628, 676)
 er_m, er_mx = measure_ribbon(eyes_rough, 20, 85, 628, 676)
 parity_delta = max(abs(ef_m[i] - er_m[i]) for i in range(3))
+# Measure ashtray thread 1 smoke plume against the dark keg/crates above the table (x=470..520, y=280..390)
+ash_vf_m, _ = measure_ribbon(v1_film, 280, 390, 470, 520)
+ash_lo_m, _ = measure_ribbon(lamp_out_film, 280, 390, 470, 520)
 
-# 4 rows x 2 columns at exact 16:9 (800 x 450) so full frames and 16:9 crops share exact sx == sy
+# 5 rows x 2 columns at exact 16:9 (800 x 450) so full frames and 16:9 crops share exact sx == sy
 PW, PH = 800, 450
 PAD = 20
-HEADER = 114
+HEADER = 136
 LABEL_H = 44
 W = PAD * 3 + PW * 2
-H = HEADER + PAD * 5 + (PH + LABEL_H) * 4
+H = HEADER + PAD * 6 + (PH + LABEL_H) * 5
 
 sheet = Image.new("RGB", (W, H), (18, 17, 16))
 draw = ImageDraw.Draw(sheet)
@@ -98,14 +101,21 @@ draw.text(
 )
 draw.text(
     (PAD, 88),
-    f"Lamp-out (?lamp=0) smoke RGB mean: ({lo_m[0]:.1f},{lo_m[1]:.1f},{lo_m[2]:.1f}), max=({lo_mx[0]},{lo_mx[1]},{lo_mx[2]})  |  v1_film max=({vf_mx[0]},{vf_mx[1]},{vf_mx[2]})",
+    f"Lamp-out (?lamp=0) cigar smoke RGB mean: ({lo_m[0]:.1f},{lo_m[1]:.1f},{lo_m[2]:.1f}), max=({lo_mx[0]},{lo_mx[1]},{lo_mx[2]})  |  v1_film max=({vf_mx[0]},{vf_mx[1]},{vf_mx[2]})",
     fill=(195, 185, 210),
     font=font_s,
 )
+draw.text(
+    (PAD, 110),
+    f"Ashtray thread 1 RGB mean: v1_film=({ash_vf_m[0]:.1f},{ash_vf_m[1]:.1f},{ash_vf_m[2]:.1f})  ->  lamp_out=({ash_lo_m[0]:.1f},{ash_lo_m[1]:.1f},{ash_lo_m[2]:.1f})",
+    fill=(195, 210, 195),
+    font=font_s,
+)
 
-# Exact 16:9 close crops on Sal's cigar ember, rising smoke plume, and overhead haze
+# Exact 16:9 close crops on Sal's cigar ember, rising smoke plume, overhead haze, and ashtray thread 1
 v1_crop_box = (960, 190, 800, 450)       # 16:9 exact (scale = 1.0000x)
 vf_crop_box = (448, 90, 400, 225)        # 16:9 exact (scale = 2.0000x)
+ash_crop_box = (260, 280, 560, 315)      # 16:9 exact (scale = 1.4286x)
 
 specs = [
     (v1_img, (0, 0, 2720, 1530), "1. Approved V1 — VR Poker - R4 V1 - 2720x1530.png", 0, 0),
@@ -113,9 +123,11 @@ specs = [
     (eyes_film, (0, 0, 1280, 720), f"3. Built eyes_film.png (seat eyes, film, draws={film_m['draws']})", 0, 1),
     (eyes_rough, (0, 0, 1280, 720), f"4. Built eyes_rough.png (seat eyes, rough, draws={rough_m['draws']})", 1, 1),
     (v1_img, v1_crop_box, "5. Approved V1 close crop — VR Poker - R4 V1 - 2720x1530.png", 0, 2),
-    (v1_film, vf_crop_box, "6. Built v1_film.png close crop — built cigar ember, curling smoke & haze", 1, 2),
+    (v1_film, vf_crop_box, "6. Built v1_film.png close crop — cigar smoke drifts clear of Sal's eye", 1, 2),
     (lamp_out_film, (0, 0, 1280, 720), f"7. Built lamp_out_film.png (room.v1, ?lamp=0, draws={lamp_out_m['draws']})", 0, 3),
     (lamp_out_film, vf_crop_box, "8. Built lamp_out_film.png close crop (?lamp=0) — dark smoke, lit ember", 1, 3),
+    (v1_film, ash_crop_box, "9. Built v1_film.png ashtray close crop — thread 1 anchored in ashtray", 0, 4),
+    (lamp_out_film, ash_crop_box, "10. Built lamp_out_film.png ashtray close crop (?lamp=0) — darkens cleanly", 1, 4),
 ]
 
 for img, box, title, col, row in specs:

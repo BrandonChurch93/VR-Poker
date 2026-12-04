@@ -17,6 +17,7 @@ import { trunkAtRest } from "../src/scenes/sal/puppet/pose";
 import { faceAt } from "../src/faces/face";
 import { captionSize } from "../src/ui/cards";
 import { boxOfPlacement, eyesView, overlaps, placeCaption, rectOfBox } from "../src/ui/placer";
+import { placeOf, TABLE } from "../src/scenes/table/layout";
 import { buildSmoke, type LightsNow } from "../src/world";
 
 const frame = (tick = 120): FrameInfo => ({
@@ -353,5 +354,30 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
     const pose = manPose(world, "Sal");
     const box = headBox(world, "Sal");
     expect((box.max[1] - box.min[1]) / 2).toBeCloseTo(pose.headRadius * 1.2, 6);
+  });
+
+  it("Call 251: thread 0 drifts positive-X clear of Sal's eye while anchored at up=0, and thread 1 starts cleanly in the ashtray", () => {
+    const builtTip = salPlaces.cigarTip as [number, number, number];
+    const smoke = buildSmoke(new THREE.Group(), "film", [0, 1.53, 0], [1.2, 2.0, -1.9], builtTip);
+    const threads = smoke.group.getObjectByName("world.smoke.threads") as THREE.Mesh;
+    const driftAttr = threads.geometry.getAttribute("aDrift") as THREE.InstancedBufferAttribute;
+    expect(driftAttr).toBeDefined();
+    // Thread 0 drifts gently viewer-right (+X) so it curls past Sal's temple without crossing his eye
+    expect(driftAttr.getX(0)).toBeGreaterThan(0.15);
+    expect(dist3(readStart(smoke, 0), builtTip)).toBeLessThan(1e-5);
+
+    // Vertex shader uses aDrift scaled by driftGrow (0 at up=0 so thread 0 stays anchored at builtCigarTip)
+    const mat = threads.material as THREE.MeshBasicMaterial;
+    const shader = { uniforms: {}, vertexShader: "", fragmentShader: "" };
+    mat.onBeforeCompile(shader as never, null as never);
+    expect(shader.vertexShader).toContain("attribute vec2 aDrift;");
+    expect(shader.vertexShader).toContain("vec2 drift = aDrift * driftGrow;");
+
+    // Thread 1 starts right in the ashtray bowl on the left of the table (no floating start)
+    const ashtray = placeOf("ashtray");
+    const start1 = readStart(smoke, 1);
+    expect(Math.hypot(start1[0] - ashtray.at[0], start1[2] - ashtray.at[1])).toBeLessThan(0.02);
+    expect(start1[1]).toBeGreaterThanOrEqual(TABLE.feltY);
+    expect(start1[1]).toBeLessThanOrEqual(TABLE.feltY + 0.035);
   });
 });

@@ -79,6 +79,7 @@ void main() {
 const THREAD_VERTEX = /* glsl */ `
 ${COMMON}
 attribute vec4 aStart; // where it starts, and its own number
+attribute vec2 aDrift; // gentle horizontal drift (x, z) over the thread's height
 uniform vec4 uThread; // high, width at the foot, width at the top, sway
 uniform vec4 uWave; // waves a metre, rise now, -, -
 uniform vec4 uShift;
@@ -93,8 +94,11 @@ void main() {
   float along = (y - uWave.y) * uWave.x;
   float bendGrow = pow(up, 1.15);
   float widthGrow = pow(up, 1.25);
+  // Zero at up = 0 (keeps the foot anchored to aStart / builtCigarTip), gently curving outward as it rises.
+  float driftGrow = up * (1.65 - 0.65 * up);
+  vec2 drift = aDrift * driftGrow;
   vec2 bend = uThread.w * bendGrow * vec2(sin(along + n * 1.7) + 0.5 * sin(along * 2.3 + n * 4.1), cos(along * 0.8 + n * 2.9) + 0.5 * sin(along * 1.9 + n));
-  vec3 middle = aStart.xyz + vec3(bend.x, y, bend.y);
+  vec3 middle = aStart.xyz + vec3(drift.x + bend.x, y, drift.y + bend.y);
   vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - middle));
   vec3 room = middle + side * (uv.x - 0.5) * mix(uThread.y, uThread.z, widthGrow);
   vRoom = room;
@@ -206,12 +210,16 @@ export const buildSmoke = (
   threadsGeometry.setAttribute("position", ribbon.getAttribute("position"));
   threadsGeometry.setAttribute("uv", ribbon.getAttribute("uv"));
   const starts = new Float32Array(s.thread.starts.length * 4);
+  const drifts = new Float32Array(s.thread.starts.length * 2);
   s.thread.starts.forEach((at, i) => {
     const p = i === 0 && cigarTip ? cigarTip : at;
     starts.set([p[0], p[1], p[2], i * 1.37], i * 4);
+    const d = s.thread.driftM[i];
+    drifts.set([d?.[0] ?? 0, d?.[1] ?? 0], i * 2);
   });
   const startAttr = new THREE.InstancedBufferAttribute(starts, 4);
   threadsGeometry.setAttribute("aStart", startAttr);
+  threadsGeometry.setAttribute("aDrift", new THREE.InstancedBufferAttribute(drifts, 2));
   threadsGeometry.instanceCount = s.thread.starts.length;
   const threadUniforms = {
     ...shared,
