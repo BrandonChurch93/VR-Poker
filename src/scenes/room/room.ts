@@ -491,6 +491,11 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   const hz = ctx.clock.tickHz;
   const ids = ctx.config.music.radio.map((p) => p.id);
   if (ids.length === 0) return;
+  if (Number.isNaN(q.offsetTicks) || !Number.isFinite(q.offsetTicks) || q.offsetTicks < 0) q.offsetTicks = 0;
+  if (Number.isNaN(q.endsAt)) q.endsAt = tick;
+  if (Number.isNaN(q.nextAt)) q.nextAt = tick;
+  if (!Number.isFinite(q.index) || q.index < -1) q.index = -1;
+  if (!Number.isFinite(r.since)) r.since = tick;
   if (r.pieceId !== null && tick >= q.endsAt) {
     // The piece is over: a short gap of static (bed.radio_static sounds only in this gap, never under a piece: M57), then the next.
     if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
@@ -513,9 +518,30 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   }
 };
 
+const resetTransientOnNightStart = (world: World): void => {
+  const r = world.room;
+  const l = r.lamp;
+  l.swing = 0;
+  l.swingSpeed = 0;
+  l.swingZ = 0;
+  l.swingZSpeed = 0;
+  l.chainHeldBy = null;
+  l.chainGrabY = 0;
+  l.chainPull = 0;
+  l.chainArmed = true;
+  l.touched = false;
+  r.beads.swing = 0;
+  r.beads.swingSpeed = 0;
+  r.beads.touched = false;
+  soundCooldowns.delete(r);
+};
+
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */
 export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows = "seen"): void => {
   const safeTick = safeTickOf(tick);
+  if (world.game?.happenings?.some((e) => e.kind === "night_started")) {
+    resetTransientOnNightStart(world);
+  }
   stepFan(world, ctx, rows);
   stepLamp(world, inputs, safeTick, ctx, rows);
   stepBeads(world, inputs, safeTick, ctx);
