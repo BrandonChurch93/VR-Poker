@@ -1445,6 +1445,32 @@ export const buildShopScene = (
   let hiddenStandIn: THREE.Object3D | null = null;
   let disposed = false;
 
+  // For the capture tools (pipeline/look/bench/shop_tools): where a bought thing is put and how big it is,
+  // so a tool can aim a camera at it. Read-only; play never calls it.
+  const toolHandle = {
+    info: () => ({ slots: ACTIVE_PROP_SLOTS.length, feltY: TABLE.feltY }),
+    /** The thing `id` as the `index`-th thing bought tonight: the middle of its box in the room and the radius of the ball around it. */
+    landing: (id: string, index = 0) => {
+      const slot = ACTIVE_PROP_SLOTS[Math.min(Math.max(0, Math.floor(index)), ACTIVE_PROP_SLOTS.length - 1)];
+      const mesh = buildShopPropMesh(id as ShopItemId);
+      if (!mesh) return null;
+      mesh.position.set(slot.x, TABLE.feltY, slot.z);
+      mesh.rotation.y = slot.yaw;
+      mesh.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(mesh);
+      const centre = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      disposeObject3D(mesh);
+      return {
+        slot: { x: slot.x, z: slot.z, yaw: slot.yaw },
+        centre: [centre.x, centre.y, centre.z] as [number, number, number],
+        size: [size.x, size.y, size.z] as [number, number, number],
+        radius: size.length() / 2,
+      };
+    },
+  };
+  if (typeof window !== "undefined") (window as unknown as { vrPokerShop?: unknown }).vrPokerShop = toolHandle;
+
   const syncStandInCardVisibility = (litVisible: boolean): void => {
     const standIn = stage.root.getObjectByName("every house_card") ?? hiddenStandIn;
     if (standIn) {
@@ -1650,6 +1676,10 @@ export const buildShopScene = (
       hiddenStandIn = null;
       group.clear();
       stage.root.remove(group);
+      if (typeof window !== "undefined") {
+        const w = window as unknown as { vrPokerShop?: unknown };
+        if (w.vrPokerShop === toolHandle) delete w.vrPokerShop;
+      }
       if (typeof window !== "undefined" && benchHandle !== null) {
         const w = window as unknown as { vrPokerShopBench?: unknown };
         if (w.vrPokerShopBench === benchHandle) delete w.vrPokerShopBench;

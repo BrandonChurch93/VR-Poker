@@ -567,9 +567,25 @@ export interface ShopSpend {
   what: string;
 }
 
+/**
+ * The face of the house card as it is drawn. A drawing reads the world alone (a take holds nothing else), so
+ * everything the card shows is here: the tab, the grid or one thing's big view, what is pointed at, and the
+ * money that can be spent (what the prices are checked against).
+ */
+export interface ShopCardFace {
+  view: "grid" | "detail";
+  category: string;
+  selected: string | null;
+  hovered: string | null;
+  focus: "buy" | "back" | null;
+  /** The player's money on the table that is not in the pot, less orders not yet paid for, in dollars. */
+  dollars: number;
+}
+
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
   cardOpen: boolean;
+  card: ShopCardFace;
   /** Item ids bought this night, in order, each with the tick. */
   bought: { item: string; tick: number }[];
   /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
@@ -763,6 +779,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
     shop: {
       cardOpen: false,
+      card: { view: "grid", category: String(c.shop.categories[0] ?? ""), selected: null, hovered: null, focus: null, dollars: 0 },
       bought: [],
       spends: [],
       temper: { Sal: 0, Vince: 0, Donnie: 0 },

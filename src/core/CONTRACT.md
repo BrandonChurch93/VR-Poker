@@ -20,7 +20,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
 | `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
 | `world.ui` | `src/ui` | `captionsOn`, `captions`, `helpOpen`, `handName`, `watchUp`, `screen` |
-| `world.shop` | `src/shop` (Phase 6) | `cardOpen`, `bought`, `spends` (this tick's spends for `game` to take), `temper` (`Sal`, `Vince`, `Donnie` 0..3), `vinceDodging`, `boomboxPlaying` |
+| `world.shop` | `src/shop` (Phase 6) | `cardOpen`, `card` (the card's face as drawn: `view`, `category`, `selected`, `hovered`, `focus`, `dollars`; a drawing reads it and nothing of the shop's own), `bought`, `spends` (this tick's spends for `game` to take), `temper` (`Sal`, `Vince`, `Donnie` 0..3), `vinceDodging`, `boomboxPlaying` |
 
 Lists marked "this tick" (`game.happenings`, `hands.moves`, `hands.presses`, `talk.started`) are emptied by their owner at the start of its own step, then filled. Because of the fixed order below, every later system sees them the same tick; an earlier system sees them the next tick.
 

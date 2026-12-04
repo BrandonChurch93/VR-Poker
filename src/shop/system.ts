@@ -356,6 +356,23 @@ export const applyHouseCardNav = (
   };
 };
 
+/** The house card's state as `world.shop` holds it (the face the engine mirrored on its last step). */
+export const cardStateOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): ShopEngine["menu"] => {
+  const face = world.shop?.card;
+  const category = face && isShopCategory(face.category) ? face.category : (c.shop.categories[0] as ShopCategory);
+  const idOf = (id: unknown): ShopItemId | null => (typeof id === "string" && isShopItemId(id) ? id : null);
+  const selected = idOf(face?.selected);
+  return {
+    open: world.shop?.cardOpen === true,
+    pickedUpTonight: world.shop?.cardOpen === true,
+    category,
+    view: face?.view === "detail" && selected ? "detail" : "grid",
+    selectedItemId: selected,
+    hoveredItemId: idOf(face?.hovered),
+    detailFocus: face?.focus === "buy" || face?.focus === "back" ? face.focus : null,
+  };
+};
+
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   const baseConfig = options.config ?? defaultConfig;
   let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
@@ -497,7 +514,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     draw(world: Readonly<World>, frame: FrameInfo): void {
       if (drawer) {
-        drawer.draw(world, frame, engine.menu, engine.availableDollars);
+        // The card is drawn from the world alone: a take is played back by another night's systems, whose
+        // own engine never saw the take's presses (src/capture/worldtake.ts holds the world's slices only).
+        drawer.draw(world, frame, cardStateOfWorld(world, baseConfig), sanitizeNonNegFinite(world.shop?.card?.dollars, 0));
       }
     },
     dispose(): void {
