@@ -1028,11 +1028,32 @@ export interface ShopSceneOptions {
   createCanvas?: (width: number, height: number) => HTMLCanvasElement | null;
 }
 
+/**
+ * Builds the canonical visual state key for the 3D house card's 2D canvas texture.
+ * Only changes to open state, view, active tab, selected item, hovered item, bankroll,
+ * or owned counts produce a new key, preventing redundant 2D canvas redraws while idle
+ * or while hovering the same tile across frames.
+ */
+export const buildHouseCardRenderKey = (
+  state: Readonly<HouseCardState>,
+  playerNonPotDollars: number,
+  ownedCounts: Readonly<Partial<Record<ShopItemId, number>>>,
+): string => {
+  const ownedKey = Object.entries(ownedCounts)
+    .filter(([, count]) => (count ?? 0) > 0)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([k, v]) => `${k}:${v}`)
+    .join(",");
+  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${playerNonPotDollars}|${ownedKey}`;
+};
+
 export interface ShopSceneDrawer {
   readonly group: THREE.Group;
   readonly cardMesh: THREE.Mesh;
   readonly activePropsGroup: THREE.Group;
   readonly lastRenderKey: () => string;
+  /** Number of 2D canvas redraws + CanvasTexture uploads performed since buildShopScene(). */
+  readonly canvasRedrawCount: number;
   hitTestRay(raycaster: THREE.Raycaster, state: Readonly<HouseCardState>): HouseCardRaycastResult;
   hoverFromRay(raycaster: THREE.Raycaster, state: HouseCardState): HouseCardRaycastResult;
   draw(
@@ -1271,6 +1292,7 @@ export const buildShopScene = (
   }
 
   let lastKey = "";
+  let redrawCount = 0;
   let hiddenStandIn: THREE.Object3D | null = null;
   let disposed = false;
 
@@ -1311,6 +1333,9 @@ export const buildShopScene = (
     cardMesh,
     activePropsGroup,
     lastRenderKey: () => lastKey,
+    get canvasRedrawCount(): number {
+      return redrawCount;
+    },
     hitTestRay(raycaster: THREE.Raycaster, state: Readonly<HouseCardState>): HouseCardRaycastResult {
       return raycastHouseCard(raycaster, cardMesh, state, cfg);
     },
@@ -1329,23 +1354,6 @@ export const buildShopScene = (
       const state = benchOverride?.cardState ?? liveState;
       const dollars = benchOverride?.playerNonPotDollars ?? liveNonPotDollars;
       const activeBought = benchOverride?.bought ?? world.shop.bought;
-      const ownedCounts: Partial<Record<ShopItemId, number>> = {};
-      for (const entry of activeBought) {
-        const id = entry.item as ShopItemId;
-        ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
-      }
-      const ownedKey = Object.entries(ownedCounts)
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([k, v]) => `${k}:${v}`)
-        .join(",");
-      const key = `${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${dollars}|${ownedKey}`;
-      if (key !== lastKey) {
-        if (canvas && canvas.getContext?.("2d")) {
-          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts });
-          if (tex) tex.needsUpdate = true;
-        }
-        lastKey = key;
-      }
 
       const showPropsMode = benchOverride?.showProps ?? false;
       const showBenchProps = Boolean(showPropsMode);
@@ -1359,6 +1367,32 @@ export const buildShopScene = (
         if (all18PropsItems) all18PropsItems.visible = isAll18;
       }
       syncActiveProps(activeBought, showBenchProps);
+
+      const hc = benchOverride?.cardPose
+        ? null
+        : (world.things.list.find((t) => t.kind === "house_card" && t.where !== "away") ?? null);
+      const cardVisible = Boolean(benchOverride?.cardPose || hc);
+
+      if (!cardVisible) {
+        cardMesh.visible = false;
+        syncStandInCardVisibility(false);
+        return;
+      }
+
+      const ownedCounts: Partial<Record<ShopItemId, number>> = {};
+      for (const entry of activeBought) {
+        const id = entry.item as ShopItemId;
+        ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
+      }
+      const key = buildHouseCardRenderKey(state, dollars, ownedCounts);
+      if (key !== lastKey) {
+        if (canvas && canvas.getContext?.("2d")) {
+          renderHouseCardCanvas(canvas, state, dollars, cfg, { ownedCounts });
+          if (tex) tex.needsUpdate = true;
+          redrawCount += 1;
+        }
+        lastKey = key;
+      }
 
       if (benchOverride?.cardPose) {
         cardMesh.visible = true;
@@ -1378,8 +1412,6 @@ export const buildShopScene = (
         return;
       }
 
-      // Follow the live house_card thing from world.things.list
-      const hc = world.things.list.find((t) => t.kind === "house_card" && t.where !== "away");
       if (!hc) {
         cardMesh.visible = false;
         syncStandInCardVisibility(false);
