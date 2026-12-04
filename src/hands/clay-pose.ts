@@ -49,8 +49,8 @@ const getScratch = (rig: ClayHandRig): ClayScratch => {
 /**
  * Captures the rest-pose bone map and quaternions of a loaded clay-hand GLB root,
  * precomputes finite geometry bounds, enables shadow casting/receiving on every mesh,
- * and disables frustum culling on every SkinnedMesh so bone-deformed hands, cuffs,
- * and the left wrist watch never falsely pop out in VR.
+ * and disables frustum culling on every hand/watch mesh (skinned or bone-attached) so
+ * bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
  */
 export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
   const bones: Record<string, THREE.Bone> = {};
@@ -68,12 +68,15 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
       mesh.receiveShadow = true;
       const geo = mesh.geometry;
       if (geo) {
-        if (!geo.boundingBox && typeof geo.computeBoundingBox === "function") geo.computeBoundingBox();
-        if (!geo.boundingSphere && typeof geo.computeBoundingSphere === "function") geo.computeBoundingSphere();
+        if ((!geo.boundingBox || geo.boundingBox.isEmpty()) && typeof geo.computeBoundingBox === "function") geo.computeBoundingBox();
+        if (
+          (!geo.boundingSphere || !Number.isFinite(geo.boundingSphere.radius) || geo.boundingSphere.radius <= 0) &&
+          typeof geo.computeBoundingSphere === "function"
+        ) {
+          geo.computeBoundingSphere();
+        }
       }
-      if ((o as THREE.SkinnedMesh).isSkinnedMesh) {
-        o.frustumCulled = false;
-      }
+      mesh.frustumCulled = false;
     }
   });
   return { root, bones, restQ };

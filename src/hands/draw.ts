@@ -50,6 +50,7 @@ const makeHand = (side: HandSide): DrawnHand => {
     m.name = `${side}.${name}`;
     m.castShadow = true;
     m.receiveShadow = true;
+    m.frustumCulled = false;
     group.add(m);
     return m;
   });
@@ -58,6 +59,7 @@ const makeHand = (side: HandSide): DrawnHand => {
     m.name = `${side}.bone.${JOINT_NAMES[a]}.${JOINT_NAMES[b]}`;
     m.castShadow = true;
     m.receiveShadow = true;
+    m.frustumCulled = false;
     group.add(m);
     return m;
   });
@@ -68,6 +70,7 @@ const makeHand = (side: HandSide): DrawnHand => {
   palm.name = `${side}.palm`;
   palm.castShadow = true;
   palm.receiveShadow = true;
+  palm.frustumCulled = false;
   group.add(palm);
   if (side === "left") {
     // the watch, on the back of the left wrist: a child of the palm so it turns with the wrist
@@ -86,6 +89,7 @@ const makeHand = (side: HandSide): DrawnHand => {
     watch.name = "left.watch";
     watch.castShadow = true;
     watch.receiveShadow = true;
+    watch.frustumCulled = false;
     watch.position.set(DRAWN.watchAtM[0] - DRAWN.palmAtM[0], DRAWN.watchAtM[1] - DRAWN.palmAtM[1], DRAWN.watchAtM[2] - DRAWN.palmAtM[2]);
     palm.add(watch);
   }
