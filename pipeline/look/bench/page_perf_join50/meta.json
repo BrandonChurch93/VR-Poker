@@ -1,0 +1,25 @@
+{
+  "task": "Manager M191 (Call 284, Dec 4, 2026) — page-perf Join 50",
+  "branch": "agent/page-perf-join50",
+  "base_commit": "04dad479f64796babb06d06a511d88a4490c88fd",
+  "clean_code_commit": "13a6a6c6bf7e8d4ab37d574c1780ab7a1f2f1442",
+  "audit_reference_commit": "b1a09bf8",
+  "generated_at": "2026-12-04T17:46:00Z",
+  "proof_stills": [
+    "v1.png",
+    "v2.png",
+    "side_right_wall.png",
+    "side_left_wall.png",
+    "v1_rough_1280x720.png"
+  ],
+  "record_files": [
+    "v1.png.record.json",
+    "v2.png.record.json",
+    "side_right_wall.png.record.json",
+    "side_left_wall.png.record.json",
+    "v1_rough_1280x720.png.record.json"
+  ],
+  "all_records_clean_commit": "13a6a6c6",
+  "zero_plus_changes": true,
+  "references_approved_manifest": "15 OK"
+}
