@@ -118,7 +118,7 @@ for side, name in (("L", "eye_L"), ("R", "eye_R")):
     # radius would just touch each point; the ball takes the depth that E["lidShare"] of them are inside of
     S = V[part == "skin"]
     rho2 = (S[:, 0] - cx) ** 2 + (S[:, 2] - E["centreZM"]) ** 2
-    lid = (rho2 < (0.62 * E["radiusM"]) ** 2) & (S[:, 1] < front + 0.02)
+    lid = (rho2 < (0.015) ** 2) & (S[:, 1] < front + 0.02)
     touch = S[lid, 1] + np.sqrt(E["radiusM"] ** 2 - rho2[lid])
     cy = float(np.quantile(touch, 1.0 - E["lidShare"]))
     eyes[side] = {"c": np.array([cx, cy, E["centreZM"]]), "r": E["radiusM"], "lidPoints": int(lid.sum()), "templateFrontM": front}
@@ -180,6 +180,9 @@ for k in ("eyeBlinkLeft", "eyeBlinkRight"):
     V = V + w_rest * shapes[k]
     shapes[k] = shapes[k] * (1.0 - w_rest)
 
+for k, w in SC["restMix"].get("shapes", {}).items():
+    V = V + w * shapes[k]
+
 # ------------------------------------------------------------------ the clay sculpt, on the rest only (marks stay as the face moves)
 face = sk_i[V[sk_i, 1] < 0.07]
 disp = np.zeros(len(V))
@@ -195,23 +198,35 @@ def seg_dist(P2, pts):
 
 
 xz = V[face][:, [0, 2]]
+bed = np.zeros(len(V))                               # how deep in a groove's bed, for the colour
 for g in SC["grooves"]["lines"]:
     for sgn in ((1, -1) if g["both"] else (1,)):
         pts = np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])
         d = seg_dist(xz, pts)
         w = g["w"] * 1e-3
         disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - 0.35 * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
+        bed[face] = np.maximum(bed[face], np.exp(-(d / (0.8 * w)) ** 2) * min(1.0, g["depth"] / 3.0))
 for sp in SC["swells"]["spots"]:
     for sgn in (1, -1):
         c = np.array(sp["c"]) * 1e-3 * np.array([sgn, 1])
         disp[face] -= sp["h"] * 1e-3 * np.exp(-(np.linalg.norm(xz - c, axis=1) / (sp["r"] * 1e-3)) ** 2)
+        if sp["c"][0] == 0:
+            break
 # nothing is sculpted on the lid edges or the lips' meeting line (they must still shut)
 lip_z = float(S_xz[[13, 14], 1].mean())
 guard = np.ones(len(V))
 for s, e in eyes.items():
-    guard *= smooth(0.016, 0.026, np.linalg.norm(V[:, [0, 2]] - e["c"][[0, 2]], axis=1))
+    guard *= smooth(0.85, 1.3, np.hypot((V[:, 0] - e["c"][0]) / E["noSculptHalfWideM"], (V[:, 2] - e["c"][2]) / E["noSculptHalfHighM"]))
 guard *= np.maximum(smooth(0.003, 0.008, np.abs(V[:, 2] - lip_z)), smooth(0.046, 0.052, np.abs(V[:, 0])))
 V[:, 1] += disp * guard
+bed *= guard
+for sp in SC["pushes"]["spots"]:
+    for sgn in (1, -1):
+        c = np.array(sp["c"]) * 1e-3 * np.array([sgn, 1])
+        wgt = np.exp(-(np.linalg.norm(V[face][:, [0, 2]] - c, axis=1) / (sp["r"] * 1e-3)) ** 2) * guard[face]
+        V[face] += wgt[:, None] * np.array(sp["move"]) * 1e-3 * np.array([sgn, 1, 1])
+        if sp["c"][0] == 0:
+            break
 # thumb marks: shallow dents pressed along the surface's own direction
 stris = tris_of([p for p in polys if skin[p[0]]])
 N = vnormals(V, stris)
@@ -279,13 +294,19 @@ for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
         odd = crossings(V[ii], soft_tr) % 2 == 1
         if first is None:
             first = int(odd.sum())
+        root_end = V[ii, 2].max() if sgn > 0 else V[ii, 2].min()
+        odd &= np.abs(V[ii, 2] - root_end) < 0.012          # only the roots are pressed; a crown inside a lip is counted, not hidden
         if not odd.any():
             break
         # the roots that stand through are pressed flat, to 1 mm short of the nearest of them to the crown
         lim = (V[ii[odd], 2].min() - 0.001) if sgn > 0 else (V[ii[odd], 2].max() + 0.001)
         far = (V[ii, 2] > lim) if sgn > 0 else (V[ii, 2] < lim)
         V[ii[far], 2] = lim
-    REC["teethRoots"][nm] = {"throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
+    # a crown that stands in a lip at rest: the row of teeth is set back until none does
+    back = 0.0
+    while (crossings(V[ii], soft_tr) % 2 == 1).any() and back < 0.006:
+        V[ii, 1] += 0.0005; back += 0.0005
+    REC["teethRoots"][nm] = {"setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
 lap("teeth roots " + json.dumps(REC["teethRoots"]))
 
 # ------------------------------------------------------------------ the shapes the template lacks
@@ -305,6 +326,7 @@ shapes = {n: shapes[n] for n in NAMES if n in shapes}
 colour = np.zeros((len(V), 3))
 for p in set(part):
     colour[part == p] = COL.get(p, COL.get("teeth" if str(p).startswith("teeth") else "skin"))
+colour[skin] *= (1.0 - SC["grooves"]["dark"] * bed[skin])[:, None]
 
 # ------------------------------------------------------------------ helpers to add a part bound to the skin
 stris = tris_of([p for p in polys if skin[p[0]]])
@@ -329,17 +351,21 @@ for side in ("left", "right"):
     for _ in range(3):
         cx[1:-1] = (cx[:-2] + 2 * cx[1:-1] + cx[2:]) / 4; cz[1:-1] = (cz[:-2] + 2 * cz[1:-1] + cz[2:]) / 4; hw[1:-1] = (hw[:-2] + 2 * hw[1:-1] + hw[2:]) / 4
     tx, tz = np.gradient(cx), np.gradient(cz)
+    blen = float(np.hypot(np.diff(cx), np.diff(cz)).sum())
     ln = np.hypot(tx, tz); nx, nz = -tz / ln, tx / ln
     if nz.mean() < 0:
         nx, nz = -nx, -nz
     na = B["across"]
     grid, lift = [], []
     for i in range(len(u)):
-        endf = min(1.0, math.sin(math.pi * min(u[i] * 6, 0.5)) , math.sin(math.pi * min((1 - u[i]) * 6, 0.5))) if 0 < i < len(u) - 1 else 0.0
+        endf = min(1.0, math.sin(math.pi * min(u[i] * 14, 0.5)), math.sin(math.pi * min((1 - u[i]) * 5, 0.5))) if 0 < i < len(u) - 1 else 0.0
         for j in range(na):
             v = -1 + 2 * j / (na - 1)
             grid.append((cx[i] + nx[i] * hw[i] * v, cz[i] + nz[i] * hw[i] * v))
-            lift.append(endf * (1 - v ** 4) ** 0.6 * (1.0 + 0.10 * math.sin(j * 2.4 + i * 0.5)))
+            # combed hairs: grooves that lean outward as they climb
+            run = u[i] * blen - B["hairsLean"] * v * hw[i]
+            hairs = 0.5 - 0.5 * math.cos(2 * math.pi * run / B["hairsPitchM"])
+            lift.append(endf * ((1 - v ** 4) ** 0.6 - (B["hairsDepthM"] / B["thickM"]) * hairs * (1 - v ** 4)))
     grid = np.array(grid); lift = np.array(lift)
     y, ti, bw = first_hit_y(grid, V, stris)
     ok = ~np.isnan(y)
@@ -401,8 +427,12 @@ def signed_inside(P2, poly):
     return np.where(ins, d, -d)
 
 
+HLF = np.array(Hh["hairlineFront"], dtype=float) * 1e-3
+
+
 def hair_sd(Q):
-    sdv = signed_inside(Q[:, [1, 2]], HL)
+    wb = smooth(Hh["frontUntilYM"][0], Hh["frontUntilYM"][1], Q[:, 1])
+    sdv = wb * signed_inside(Q[:, [1, 2]], HL) + (1 - wb) * signed_inside(np.c_[np.abs(Q[:, 0]), Q[:, 2]], HLF)
     on_ear = (np.abs(Q[:, 0]) > eb["xOver"]) & (Q[:, 1] > eb["y"][0]) & (Q[:, 1] < eb["y"][1]) & (Q[:, 2] > eb["z"][0]) & (Q[:, 2] < eb["z"][1])
     sdv[on_ear | np.isnan(sdv)] = -1.0
     return sdv
@@ -458,7 +488,9 @@ psi_half = np.arctan2(np.interp(arc_c, arc, xs), np.interp(arc_c, arc, zs) - Ch[
 psi_cols = np.r_[-psi_half[:0:-1], psi_half]                    # his right ... crown ... his left
 Mc = len(psi_cols)
 th_t = np.arange(-90.0, 270.01, 2.0)
-htr = stris[(V[stris][:, :, 2].max(1) > -0.16)]
+tv_ = V[stris]
+on_ear_t = ((np.abs(tv_[:, :, 0]) > eb["xOver"] - 0.004) & (tv_[:, :, 1] > eb["y"][0]) & (tv_[:, :, 1] < eb["y"][1]) & (tv_[:, :, 2] > eb["z"][0]) & (tv_[:, :, 2] < eb["z"][1])).any(1)
+htr = stris[(tv_[:, :, 2].max(1) > -0.16) & ~on_ear_t]
 TT, PP = np.meshgrid(np.radians(th_t), psi_half, indexing="ij")
 dirs = np.stack([np.sin(PP), -np.cos(PP) * np.cos(TT), np.cos(PP) * np.sin(TT)], axis=-1).reshape(-1, 3)
 Rs_half = far_hits(Ch, dirs, V, htr).reshape(len(th_t), -1)
