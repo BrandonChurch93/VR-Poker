@@ -1,0 +1,33 @@
+{
+  "made": "Dec 4, 2026, 4:03 PM MT",
+  "agent": "lead",
+  "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "whole-game join: v1, the build (left) beside the approved picture (right)",
+  "tier": "rough",
+  "size": {
+    "width": 2560,
+    "height": 720
+  },
+  "left": {
+    "file": "v1_rough.png",
+    "sha256": "df339f1b48e6d6d45c4156817bfb2c7368c02e6ac794b3f6272e7da5e1e5ac9a",
+    "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77"
+  },
+  "right": {
+    "approved": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
+    "readFromCopy": true,
+    "sha256": "417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26",
+    "fit": "scale=1280:720:flags=lanczos"
+  }
+}
