@@ -370,7 +370,7 @@ const buildFlare = (): THREE.Group => {
   const cap = mat(0x28211d, 0.8, 0.05);
 
   const body = new THREE.Group();
-  body.position.set(0, 0.011, 0);
+  body.position.set(0, 0.0112, 0);
   body.rotation.z = Math.PI / 2;
   addMesh(body, new THREE.CylinderGeometry(0.0105, 0.0105, 0.108, 18), redWax, [0, 0, 0]);
   addMesh(body, new THREE.CylinderGeometry(0.0108, 0.0108, 0.026, 18), yellow, [0, 0.008, 0]);
@@ -520,7 +520,7 @@ const buildBottleRocket = (): THREE.Group => {
   const cream = mat(0xb2a58e, 0.80, 0.0);
 
   const body = new THREE.Group();
-  body.position.set(0, 0.009, 0);
+  body.position.set(0, 0.0092, 0);
   body.rotation.z = Math.PI / 2;
   addMesh(body, new THREE.CylinderGeometry(0.0018, 0.0018, 0.11, 8), stick, [0, -0.020, 0]);
   addMesh(body, new THREE.CylinderGeometry(0.0085, 0.0085, 0.044, 16), red, [0, 0.018, 0]);
@@ -702,9 +702,9 @@ export interface ActivePropSlot {
  * keys, deck, discards, house card, ranking card), resting player hands, and open/held house-card zones.
  */
 export const ACTIVE_PROP_SLOTS: readonly ActivePropSlot[] = [
-  { x: 0.200, z: 0.235, yaw: -0.35 },
-  { x: -0.275, z: 0.240, yaw: 0.35 },
-  { x: -0.230, z: 0.105, yaw: 0.25 },
+  { x: 0.185, z: 0.215, yaw: 0.0 },
+  { x: -0.295, z: 0.185, yaw: 0.0 },
+  { x: -0.195, z: 0.045, yaw: 0.0 },
   { x: 0.235, z: 0.020, yaw: -0.30 },
   { x: -0.435, z: 0.125, yaw: 1.57 },
   { x: -0.450, z: -0.045, yaw: 1.57 },
