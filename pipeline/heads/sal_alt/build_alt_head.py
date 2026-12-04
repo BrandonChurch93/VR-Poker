@@ -152,7 +152,7 @@ def create_eyeballs():
         bm.free()
         mesh.materials.append(mat)
         ob = bpy.data.objects.new(name, mesh)
-        ob.location = (ex, +0.0069, +0.0005)
+        ob.location = (ex, +0.0086, +0.0018)
         bpy.context.scene.collection.objects.link(ob)
 
 
