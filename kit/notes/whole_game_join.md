@@ -122,4 +122,26 @@ Settled by hand in a merge (both sides' lines are inside these ranges; the join 
 
 - `npx tsc --noEmit`: exit 0 (MEASURED).
 - `npm run build`: exit 1 (MEASURED). Its one failing line: "Build failed: the largest file, assets/men/sal-head.film.glb, is 13.62 MB, over budgets.site.largestFileMb (10)." `dist/` is written all the same: 1,630 files, 163,972,861 bytes (163.97 MB of the 400 MB the build allows); the page and the code it asks for at once, 1.87 MB of 25 MB (the build's own words).
-- `npm test`: started 2:17 PM MT, running. At 2:33 PM MT (16 minutes in) 720 test lines were written and 16 files had a failed test (18 files at 2:42 PM MT, the run still going), most of them `tests/scene.sal.*`; each is to be run again alone and on its own unit's branch before it is called the join's or the unit's (see below when done).
+- `npm test`: exit 1 (MEASURED), 2,504.43 seconds. Files: 243 passed, 21 failed, 5 skipped (269). Tests: 2,304 passed, 30 failed, 49 skipped (2,383). `tests/room.shaders.test.ts` passed (rough and film: compiled 146, linked 73, shader errors 0).
+- `npm run hostcheck -- --strict`: exit 1 (MEASURED), 4 of 14 lines FAIL: the build (exit 1); the largest file `sal-head.film.glb` 13.62 MB of 10; 1 shipped file over the hosted limit; first load 423 files, 32,513,740 bytes (32.51 MB) of `budgets.site.firstLoadMb` 25.
+- `npm run parts`: exit 1 (MEASURED): 0 of 1,836 rows pass; all 1,836 read `stand-in`.
+
+### The failed tests, sorted (the lead's ruling of 3:06 PM MT), as far as sorted at 3:15 PM MT
+
+Method (MEASURED): each failed file was run again alone on the unit's own named commit, in a second checkout of that commit, and its first failing line read beside the join's.
+
+List (b), fails the same way on the unit's own commit (not mended here):
+
+| File | Fails the same on | Tests | First failing line |
+| --- | --- | --- | --- |
+| 11 files `tests/scene.sal.*` (transitions, audio-and-perf, smoke-stress, pbr-and-budget, lifecycle, vr-and-resilience, actions-props, all-clips, smokecaption, wrist, sip-glass) | Sal's body `ea57e34b` | 21 | listed one by one in the full report |
+| `tests/men.cuts.test.ts`, `tests/men.lookstand.test.ts`, `tests/men.sipcut.test.ts` | Sal's body `ea57e34b` (they pass on main `fc7c1554`) | 3 | `expected 207.70799… ≤ 19.5297…`; `expected 33 to be 34`; `expected 0 to be greater than 0` |
+| `tests/table.hands.test.ts` | the hands `d8744bc0` (passes on main, on the table's and on the shop's commit) | 1 | `expected { feltY: 0.74, tableRadius: 0.6, …(4) } to deeply equal { feltY: 0.74, tableRadius: 0.6, …(2) }` |
+| `tests/livesound.played.test.ts` | the shop `53b84f12` (passes on main, Sal's and the hands' commit): `src/sound/PLAYED.md` is not what `npm run sound:played` writes, since the shop's commit moved lines of `src/sound/system.ts` | 1 | `expected '# What plays each sound of the game…' to be '# What plays each sound of the game…'` at line 191 |
+
+Where two units meet (passes on each unit's own commit, fails in the join):
+
+- `tests/table.audio-and-events.test.ts` line 355: the table's test allows one `new WeakMap` in `src/scenes/table/`; Sal's commit `3ec8ceb6` adds a second (`grabHoldCache` in `draw.ts`). The test exists only on the table's branch, the line only on Sal's.
+- `tests/hands.vr-and-perf.test.ts` line 404: `Cannot read properties of null (reading 'p')`; cause being read.
+
+Still to sort: the three browser files that ran past their limits (`engine.headset`, `page.contextlost`, `page.seatpress`).
