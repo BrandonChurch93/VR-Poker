@@ -2521,3 +2521,33 @@ def apply_pass19_underchin_slope(H):
         for sn, ss in H["speech_sets"].items():
             for k in list(ss.keys()):
                 ss[k] = _warp(V + ss[k]) - V_new
+
+
+def apply_pass19_upper_lip_guard(H):
+    """Pass 19 Step 1(e): Gentle inner upper-lip backface guard on mouthUpperUpLeft/Right (+4.5 mm Z).
+    Zero change to rest pose; eliminates the 2 px back-face leak on film LP/u0.6 without thinning the lip."""
+    def _sm(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+
+    def _apply_to(V_ref, shapes_dict):
+        is_skin = np.array([str(p) == "skin" for p in H["part"]], dtype=bool)
+        if len(is_skin) != len(V_ref):
+            is_skin = np.ones(len(V_ref), dtype=bool)
+        w_base = (
+            is_skin.astype(np.float64)
+            * (1.0 - _sm(0.028, 0.036, np.abs(V_ref[:, 0])))
+            * _sm(-0.030, -0.024, V_ref[:, 1])
+            * (1.0 - _sm(-0.010, -0.004, V_ref[:, 1]))
+            * _sm(-0.084, -0.076, V_ref[:, 2])
+            * (1.0 - _sm(-0.062, -0.054, V_ref[:, 2]))
+        )
+        for k in ("mouthUpperUpLeft", "mouthUpperUpRight"):
+            if k in shapes_dict:
+                side_w = _sm(-0.006, 0.004, V_ref[:, 0]) if k.endswith("Left") else _sm(-0.006, 0.004, -V_ref[:, 0])
+                w_lip = w_base * np.maximum(side_w, 0.5)
+                shapes_dict[k][:, 2] += 0.0045 * w_lip
+
+    _apply_to(H["verts"], H["shapes"])
+    if "rest0" in H and "shapes0" in H:
+        _apply_to(H["rest0"], H["shapes0"])

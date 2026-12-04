@@ -1037,6 +1037,7 @@ def make(levels):
                 if "rest0" in H:
                     H["rest0"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
             RETARGET.apply_pass19_underchin_slope(H)
+            RETARGET.apply_pass19_upper_lip_guard(H)
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
