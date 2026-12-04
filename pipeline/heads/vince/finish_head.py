@@ -529,14 +529,14 @@ ncy, nr = J["neckMiddleYM"], J["neckRadiusM"]
 below = np.interp(V[:, 1], jl[:, 0], jl[:, 1]) - V[:, 2]            # how far under the jaw's edge
 tj = smooth(0.0, J["blendM"], below) * smooth(jl[0, 0] - 0.004, jl[0, 0] + 0.03, V[:, 1]) * skin
 dxy = V[:, :2] - np.array([0.0, ncy])
-r = np.maximum(np.linalg.norm(dxy, axis=1), 1e-9)
-r_new = r * (1 - tj) + np.minimum(r, nr) * tj
-V[:, 0] = dxy[:, 0] / r * r_new
-V[:, 1] = ncy + dxy[:, 1] / r * r_new
+nry = J.get("neckHalfDeepM", nr)                                    # the column is an oval: nr wide to a side, nry deep front to back
+out_by = np.maximum(np.hypot(dxy[:, 0] / nr, dxy[:, 1] / nry), 1.0)
+V[:, 0] = dxy[:, 0] * ((1 - tj) + tj / out_by)
+V[:, 1] = ncy + dxy[:, 1] * ((1 - tj) + tj / out_by)
 cut = J["cutBelowEyeLineM"]
 gone_low = skin & (V[:, 2] < -cut)
 polys = [p for p in polys if not (skin[p[0]] and all(gone_low[i] for i in p))]
-REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "middleYM": ncy}
+REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "halfDeepM": nry, "middleYM": ncy}
 # ------------------------------------------------------------------ hair: combed strands, a grid that runs along them
 Hh = SC["hair"]
 HL = np.array(Hh["hairline"], dtype=float) * 1e-3

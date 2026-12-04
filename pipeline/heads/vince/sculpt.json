@@ -2,7 +2,7 @@
   "note": "Vince's clay sculpt and added parts. Millimetres on the front view (x his left, z up from the eye line) unless a name says metres. Places were read off a COPY of F2's rest panel and of P2.",
   "carryThroughWarp": {"share": 0.0, "note": "MEASURED Dec 4: pushed through the warp's slope, jawOpen moved the chin 105.5 mm with a 99th-percentile stretch of 6.29; the warp is fitted to 439 front points and its slope is uneven between them. The template's own moves at his size are used instead."},
   "restMix": {"note": "his lids hang half shut at rest: this much of each blink is the rest; the blink shape is what is left, so 1 still shuts", "openShareOfSheet": 1.0, "shapes": {"mouthPressLeft": 0.12, "mouthPressRight": 0.12, "mouthFrownLeft": 0.35, "mouthFrownRight": 0.35, "mouthRollUpper": 0.05, "mouthRollLower": -0.3, "mouthShrugLower": 0.2}, "shapesNote": "this much of these shapes is also his rest (thin pressed lips, corners down); the shapes themselves are unchanged", "what": "the blink at rest is found by the builder: the one that leaves the eye open as high as the sheet's (fit.json front.eyeOpeningHighM) times openShareOfSheet"},
-  "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "irisHalfAngleDeg": 18.5, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
+  "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "irisHalfAngleDeg": 21, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm read off a COPY of F2's rest panel; mirrored when 'both', else as drawn (his left is +x). A groove also raises a low ridge on both its sides. dark: how far the clay's colour is darkened in the groove's bed (0..1).",
     "dark": 0.22, "ridge": 0.2,
@@ -72,7 +72,7 @@
     "hairlineFrontNote": "the same edge as F2's rest panel shows it, as [distance from the middle, z] mm: the dip in the middle, the square corners, down the temples. The front of the head (y under frontUntilYM[0]) follows this, the back (y over frontUntilYM[1]) follows the profile's, between them a blend.",
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
-    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [30, 63], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0046, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
+    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [30, 63], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0028, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
     "frontWiden": 1.06, "frontWidenNote": "MEASURED Dec 4: with the outline at F2's own width the hair in the proof (camera 2.57 m off, the hair 100 mm behind the eyes) stood 8 px inside F2's at the brows; the outline is widened by this so the picture matches", "thickMostM": 0.046, "thickSideM": 0.024, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
   },
   "maps": {
@@ -99,8 +99,9 @@
   },
   "jaw": {
     "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
-    "edge": [[-21, -185], [10, -183], [39, -176], [75, -158], [105, -135], [121, -98], [128, -84], [165, -100], [195, -126], [260, -126]],
-    "neckMiddleYM": 0.108, "neckRadiusM": 0.053, "blendM": 0.026, "cutBelowEyeLineM": 0.26
+    "edge": [[-21, -185], [10, -183], [39, -176], [75, -158], [105, -135], [121, -98], [128, -84], [162, -100], [188, -124], [260, -124]],
+    "neckMiddleYM": 0.124, "neckRadiusM": 0.064, "neckHalfDeepM": 0.066,
+    "neckNote": "MEASURED off a COPY of P2 beside the proof: the turtleneck there spans about 142 mm front to back from 81 mm behind the front of the chin, so the neck inside it is an oval about 132 mm deep whose middle lies 124 mm behind the eye middle. STATED by the body (body.json standinHead): its neck is 68 by 66 mm.", "blendM": 0.026, "cutBelowEyeLineM": 0.26
   },
   "mount": {"note": "STATED by pipeline/blender/vince/body.json standinHead.neckCy: the body's neck stands this far behind its head mount. The head file's root node steps forward (Blender -Y) by the head's own neck middle less this, so the neck meets the collar with the head's origin on vince_head_mount.", "neckBehindMountM": 0.010},
   "toothpick": {
