@@ -1,0 +1,757 @@
+// Deterministic, headless-testable Phase 6 Shop Engine (kit/13-SHOP.md, kit/addenda/001-shop-lines.md).
+// Orchestrates the house card menu, buying & Sal serve queue, always-come-back & physical recovery,
+// all 18 shop items, and escalating hands-on-men temper reactions.
+import { config, type ShowcaseConfig } from "../core/config";
+import type { ShopSpend, Vec3, World } from "../core/world";
+import { addSound } from "../core/world";
+import type { ManName } from "../game/events";
+import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
+import { placeOf } from "../sound/places";
+import {
+  createBuyingState,
+  netAvailableDollars,
+  placePurchaseOrder,
+  settleTakingPayment,
+  stepServeQueue,
+  type BuyingState,
+  type PaymentResult,
+  type PendingServe,
+  type PlayerWallet,
+  type ServeGate,
+  type ServeStepOutput,
+} from "./buying";
+import {
+  findShopItem,
+  getShopItem,
+  MEN_NAMES,
+  secondsToTicks,
+  SHOP_EVENT_BY_NAME,
+  SHOP_ITEM_BY_ID,
+  type RaisedShopEvent,
+  type ShopCategory,
+  type ShopItemId,
+  type ShopSoundHook,
+} from "./catalog";
+import {
+  isValidTick,
+  readShopMemory,
+  sanitizeNonNegFinite,
+  sanitizeShopMemory,
+  sanitizeTick,
+  sanitizeWalletCount,
+  SHOP_MEMORY_VERSION,
+  type ShopMemorySnapshot,
+} from "./memory";
+import {
+  createRecoveryState,
+  registerDisplacedObject,
+  resetRecoveryForNewNight,
+  setHomeInView,
+  stepRecovery,
+  tidyBetweenHands,
+  type DisplacedProtectedItem,
+  type RecoveryState,
+} from "./comeback";
+import {
+  applyHandOnManAction,
+  applyItemUseAction,
+  type ActionEffect,
+  type HandOnManAction,
+  type ItemUseAction,
+} from "./items";
+import {
+  createHouseCardState,
+  getExpandedDetailView,
+  getVisibleTiles,
+  hoverItemTile,
+  pickUpHouseCard,
+  putDownHouseCard,
+  tapBackButton,
+  tapBuyButton,
+  tapCategoryTab,
+  tapItemTile,
+  type HouseCardActionResult,
+  type HouseCardDetailView,
+  type HouseCardState,
+  type HouseCardTile,
+} from "./menu";
+import {
+  coolTempersOnHandEnd,
+  createTemperState,
+  isReachTowardVince,
+  resetTemperForNewNight,
+  resolveTemperEvent,
+  type HeldItemContext,
+  type TemperResolution,
+  type TemperState,
+} from "./temper";
+
+export interface ShopEngineOptions {
+  readonly config?: ShowcaseConfig;
+  /** Initial player wallet (defaults to 10 loose stacks + 2 rolls = $200 non-pot, $0 pot). */
+  readonly wallet?: Partial<PlayerWallet>;
+  /** Starting tick (defaults to 0). */
+  readonly startTick?: number;
+}
+
+export interface ShopBuyOutcome {
+  readonly menu: HouseCardActionResult;
+  readonly payment: PaymentResult | null;
+  readonly order: PendingServe | null;
+}
+
+export interface ShopActionOutcome {
+  readonly effect: ActionEffect;
+  readonly resolutions: readonly TemperResolution[];
+}
+
+export class ShopEngine {
+  readonly config: ShowcaseConfig;
+  tick: number;
+  readonly wallet: PlayerWallet;
+  readonly menu: HouseCardState;
+  readonly buying: BuyingState;
+  readonly recovery: RecoveryState;
+  readonly temper: TemperState;
+  readonly raisedEvents: RaisedShopEvent[] = [];
+  readonly sounds: ShopSoundHook[] = [];
+  /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
+  readonly pendingSpends: ShopSpend[] = [];
+  private lastBuyShortTick: number | null = null;
+  private lastValidTick: number;
+
+  constructor(options: ShopEngineOptions = {}) {
+    this.config = options.config ?? config;
+    this.tick = sanitizeTick(options.startTick, 0);
+    this.lastValidTick = this.tick;
+    this.wallet = {
+      looseStacks: sanitizeWalletCount(options.wallet?.looseStacks, 10),
+      rolls: sanitizeWalletCount(options.wallet?.rolls, 2),
+      potDollars: sanitizeNonNegFinite(options.wallet?.potDollars, 0),
+    };
+    this.menu = createHouseCardState(this.config);
+    this.buying = createBuyingState();
+    this.recovery = createRecoveryState();
+    this.temper = createTemperState();
+  }
+
+  /** Ensures `this.tick` is a valid finite non-negative integer within safe bounds, recovering from corrupt direct mutation. */
+  private ensureValidTick(): number {
+    if (isValidTick(this.tick)) {
+      this.lastValidTick = Math.floor(this.tick);
+      this.tick = this.lastValidTick;
+    } else {
+      this.tick = this.lastValidTick;
+    }
+    return this.tick;
+  }
+
+  /** Ensures wallet counters remain finite, non-negative, and within safe integer bounds. */
+  private ensureValidWallet(): void {
+    this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks, 0);
+    this.wallet.rolls = sanitizeWalletCount(this.wallet.rolls, 0);
+    this.wallet.potDollars = sanitizeNonNegFinite(this.wallet.potDollars, 0);
+  }
+
+  /** Net non-pot money available to spend in the shop (off-pot dollars minus unpaid queued orders). Pot money is never included. */
+  get availableDollars(): number {
+    return netAvailableDollars(this.buying, this.wallet, this.config);
+  }
+
+  /** Talk condition: sal=bald (true until tonic grows Sal's hair; resets on new night). */
+  salBald(): boolean {
+    return this.recovery.hair.salBald;
+  }
+
+  /** Talk condition: donnie_mustache=whole (false while clippers have cut it; restored by tonic/new night). */
+  donnieMustacheWhole(): boolean {
+    return this.recovery.hair.donnieMustacheWhole;
+  }
+
+  // ---- House card menu ----
+
+  getVisibleTiles(): readonly HouseCardTile[] {
+    return getVisibleTiles(this.menu, this.availableDollars, this.config);
+  }
+
+  getDetailView(): HouseCardDetailView | null {
+    return getExpandedDetailView(this.menu, this.availableDollars, this.config);
+  }
+
+  pickUpCard(): HouseCardActionResult {
+    const res = pickUpHouseCard(this.menu);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  putDownCard(): void {
+    putDownHouseCard(this.menu);
+  }
+
+  hoverTile(itemId: ShopItemId | null | undefined): void {
+    hoverItemTile(this.menu, itemId, this.config);
+  }
+
+  tapCategory(category: ShopCategory): HouseCardActionResult {
+    const res = tapCategoryTab(this.menu, category, this.config);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapTile(itemId: ShopItemId): HouseCardActionResult {
+    const res = tapItemTile(this.menu, itemId, this.config);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapBack(): HouseCardActionResult {
+    const res = tapBackButton(this.menu);
+    this.recordMenuResult(res);
+    return res;
+  }
+
+  tapBuy(): ShopBuyOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
+    const menuRes = tapBuyButton(this.menu, this.availableDollars, this.config);
+    this.recordMenuResult(menuRes);
+    if (!menuRes.purchaseRequest) {
+      return { menu: menuRes, payment: null, order: null };
+    }
+    const { payment, order } = placePurchaseOrder(
+      this.buying,
+      this.wallet,
+      menuRes.purchaseRequest.itemId,
+      tick,
+      this.config,
+    );
+    return { menu: menuRes, payment, order };
+  }
+
+  /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
+  buyDirect(itemId: ShopItemId): ShopBuyOutcome {
+    if (!findShopItem(itemId, this.config)) {
+      return {
+        menu: { sounds: [], events: [], blockedReason: "not_in_detail_view" },
+        payment: null,
+        order: null,
+      };
+    }
+    this.tapTile(itemId);
+    return this.tapBuy();
+  }
+
+  /** Settles any `taking_payment` order against `game`'s happenings for this tick before presses run. */
+  settlePendingPayment(gate: ServeGate): void {
+    const tick = this.ensureValidTick();
+    const settled = settleTakingPayment(this.buying, tick + 1, gate);
+    for (const s of settled.sounds) this.sounds.push(s);
+    for (const eventName of settled.events) this.recordShopEvent(eventName);
+  }
+
+  // ---- Simulation stepping ----
+
+  step(gate: ServeGate = { level1TalkActive: false, salDealing: false }): {
+    readonly serve: ServeStepOutput;
+    readonly returned: readonly DisplacedProtectedItem[];
+  } {
+    const baseTick = this.ensureValidTick();
+    this.ensureValidWallet();
+    this.tick = baseTick + 1;
+    this.lastValidTick = this.tick;
+    const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet);
+    for (const s of serve.sounds) this.sounds.push(s);
+    for (const sp of serve.spends) this.pendingSpends.push(sp);
+    for (const eventName of serve.events) {
+      // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
+      this.recordShopEvent(eventName);
+    }
+    if (gate.nightOver) {
+      this.menu.open = false;
+      this.menu.view = "grid";
+      this.menu.selectedItemId = null;
+      this.menu.hoveredItemId = null;
+      this.menu.detailFocus = null;
+    }
+    const returned = stepRecovery(this.recovery, this.tick);
+    return { serve, returned };
+  }
+
+  advanceTicks(
+    count: number,
+    gate: ServeGate = { level1TalkActive: false, salDealing: false },
+  ): {
+    readonly delivered: ServeStepOutput["delivered"];
+    readonly returned: DisplacedProtectedItem[];
+  } {
+    const delivered: ServeStepOutput["delivered"] = [];
+    const returned: DisplacedProtectedItem[] = [];
+    if (typeof count !== "number" || !Number.isFinite(count) || count <= 0 || count > 100_000) {
+      return { delivered, returned };
+    }
+    const steps = Math.floor(count);
+    for (let i = 0; i < steps; i++) {
+      const out = this.step(gate);
+      delivered.push(...out.serve.delivered);
+      returned.push(...out.returned);
+    }
+    return { delivered, returned };
+  }
+
+  // ---- Always-come-back ----
+
+  displaceObject(
+    id: string,
+    kind: string,
+    options: { manCanReach?: boolean; nearestMan?: ManName; homeInView?: boolean } = {},
+  ): DisplacedProtectedItem | null {
+    const tick = this.ensureValidTick();
+    return registerDisplacedObject(this.recovery, id, kind, tick, options, this.config);
+  }
+
+  setProtectedHomeInView(id: string, inView: boolean): void {
+    setHomeInView(this.recovery, id, inView);
+  }
+
+  // ---- Hands on men & 18 shop items ----
+
+  handOnMan(action: HandOnManAction): ShopActionOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
+    if (!action || typeof action !== "object") {
+      return { effect: { events: [], sounds: [], notes: [] }, resolutions: [] };
+    }
+    // Decide Vince's dodge BEFORE applying any physical mark or sound (kit/13-SHOP.md:104).
+    if (this.temper.vinceDodgingThisHand) {
+      const dodgedEvent = vinceReachEventForHand(action);
+      if (dodgedEvent !== null) {
+        const res = resolveTemperEvent(this.temper, this.wallet, dodgedEvent, tick, {}, this.config);
+        return {
+          effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
+          resolutions: [res],
+        };
+      }
+    }
+    const effect = applyHandOnManAction(this.recovery, action, tick, this.config);
+    const resolutions = this.resolveEffectEvents(effect);
+    for (const s of effect.sounds) {
+      this.sounds.push(s);
+    }
+    return { effect, resolutions };
+  }
+
+  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
+    if (!action || typeof action !== "object") {
+      return { effect: { events: [], sounds: [], notes: [] }, resolutions: [] };
+    }
+    // Decide Vince's dodge BEFORE applying any physical mark (hair cut, frost, wet, etc.) or sound (kit/13-SHOP.md:104).
+    if (this.temper.vinceDodgingThisHand) {
+      const dodgedEvent = vinceReachEventForItem(action);
+      if (dodgedEvent !== null) {
+        const res = resolveTemperEvent(
+          this.temper,
+          this.wallet,
+          dodgedEvent,
+          tick,
+          { heldItem },
+          this.config,
+        );
+        return {
+          effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
+          resolutions: [res],
+        };
+      }
+    }
+    const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
+    const resolutions = this.resolveEffectEvents(effect);
+    for (const s of effect.sounds) {
+      this.sounds.push(s);
+    }
+    return { effect, resolutions };
+  }
+
+  // ---- Poker hand / night lifecycle hooks ----
+
+  /** Called when Sal starts a shuffle; raises use.tonic.shuffle the first time after tonic grows Sal's hair. */
+  onShuffleStart(): boolean {
+    if (!this.recovery.hair.salShufflePending) return false;
+    this.recovery.hair.salShufflePending = false;
+    this.recordShopEvent("use.tonic.shuffle");
+    return true;
+  }
+
+  /** Called at the end of a poker hand: cools tempers, returns Vince's confiscated items, tidies mess. */
+  onHandEnd(): { readonly returnedVinceUids: string[]; readonly cooledMen: ManName[] } {
+    const cooled = coolTempersOnHandEnd(this.temper, this.config);
+    for (const uid of cooled.returnedVinceUids) {
+      const item = this.buying.looseItems.find((l) => l.uid === uid);
+      if (item) item.confiscatedByVince = false;
+    }
+    tidyBetweenHands(this.recovery);
+    return cooled;
+  }
+
+  /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
+  onNewNight(): void {
+    if (this.recovery.room.boomboxPlaying) {
+      this.sounds.push({
+        id: this.config.music.tape.id,
+        tick: this.tick,
+        source: "boombox",
+        kind: "music",
+        action: "stop",
+        key: "boombox.tape",
+      });
+      this.sounds.push({
+        id: "tape.hiss",
+        tick: this.tick,
+        source: "boombox",
+        action: "stop",
+        key: "boombox.hiss",
+      });
+    }
+    if (this.recovery.room.extinguisherBlasting) {
+      this.sounds.push({
+        id: "ext.blast",
+        tick: this.tick,
+        source: "extinguisher",
+        action: "stop",
+        key: "ext.blast",
+      });
+    }
+    this.menu.open = false;
+    this.menu.pickedUpTonight = false;
+    this.menu.category = this.config.shop.categories[0] as ShopCategory;
+    this.menu.view = "grid";
+    this.menu.selectedItemId = null;
+    this.menu.hoveredItemId = null;
+    this.menu.detailFocus = null;
+    this.buying.queue = [];
+    this.buying.looseItems = [];
+    this.buying.boughtThisNight.clear();
+    this.buying.purchaseHistory = [];
+    this.pendingSpends.length = 0;
+    this.lastBuyShortTick = null;
+    resetRecoveryForNewNight(this.recovery);
+    resetTemperForNewNight(this.temper);
+  }
+
+  /** Exports a sanitized, JSON-serializable snapshot of the shop engine state. */
+  exportMemory(): ShopMemorySnapshot {
+    return sanitizeShopMemory(
+      {
+        version: SHOP_MEMORY_VERSION,
+        tick: this.tick,
+        wallet: {
+          looseStacks: this.wallet.looseStacks,
+          rolls: this.wallet.rolls,
+          potDollars: this.wallet.potDollars,
+        },
+        menu: {
+          open: this.menu.open,
+          pickedUpTonight: this.menu.pickedUpTonight,
+          category: this.menu.category,
+          view: this.menu.view,
+          selectedItemId: this.menu.selectedItemId,
+          hoveredItemId: this.menu.hoveredItemId ?? null,
+          detailFocus: this.menu.detailFocus ?? null,
+        },
+        bought: this.buying.purchaseHistory.map((h) => ({
+          item: h.itemId,
+          tick: h.tick,
+        })),
+        temper: {
+          Sal: this.temper.temper.Sal,
+          Vince: this.temper.temper.Vince,
+          Donnie: this.temper.temper.Donnie,
+        },
+        vinceDodging: this.temper.vinceDodgingThisHand,
+        boomboxPlaying: this.recovery.room.boomboxPlaying,
+        hair: {
+          salBald: this.recovery.hair.salBald,
+          donnieMustacheWhole: this.recovery.hair.donnieMustacheWhole,
+        },
+        nextOrderSeq: this.buying.nextOrderSeq,
+        nextItemSeq: this.buying.nextItemSeq,
+      },
+      this.config,
+    );
+  }
+
+  /**
+   * Restores shop engine state from a serialized JSON string or untrusted/partial object.
+   * Sanitizes every field so malformed payloads never throw or leave corrupt catalog/prop state.
+   */
+  restoreMemory(raw: unknown): ShopMemorySnapshot {
+    const snap =
+      typeof raw === "string"
+        ? readShopMemory(raw, this.config)
+        : sanitizeShopMemory(raw, this.config);
+
+    this.tick = snap.tick;
+    this.lastValidTick = snap.tick;
+    this.wallet.looseStacks = snap.wallet.looseStacks;
+    this.wallet.rolls = snap.wallet.rolls;
+    this.wallet.potDollars = snap.wallet.potDollars;
+
+    this.menu.open = snap.menu.open;
+    this.menu.pickedUpTonight = snap.menu.pickedUpTonight;
+    this.menu.category = snap.menu.category;
+    this.menu.view = snap.menu.view;
+    this.menu.selectedItemId = snap.menu.selectedItemId;
+    this.menu.hoveredItemId = snap.menu.hoveredItemId;
+    this.menu.detailFocus = snap.menu.detailFocus;
+
+    this.buying.queue = [];
+    this.buying.looseItems = [];
+    this.buying.boughtThisNight.clear();
+    this.buying.purchaseHistory = [];
+    this.buying.nextOrderSeq = snap.nextOrderSeq;
+    this.buying.nextItemSeq = snap.nextItemSeq;
+    for (const entry of snap.bought) {
+      const item = getShopItem(entry.item, this.config);
+      this.buying.boughtThisNight.add(entry.item);
+      this.buying.purchaseHistory.push({
+        itemId: entry.item,
+        tick: entry.tick,
+        priceDollars: item.price,
+      });
+    }
+
+    this.pendingSpends.length = 0;
+    this.lastBuyShortTick = null;
+
+    resetTemperForNewNight(this.temper);
+    for (const man of MEN_NAMES) {
+      this.temper.temper[man] = snap.temper[man];
+    }
+    this.temper.vinceDodgingThisHand = snap.vinceDodging;
+
+    resetRecoveryForNewNight(this.recovery);
+    this.recovery.room.boomboxPlaying = snap.boomboxPlaying;
+    this.recovery.hair.salBald = snap.hair.salBald;
+    this.recovery.hair.donnieMustacheWhole = snap.hair.donnieMustacheWhole;
+
+    return snap;
+  }
+
+  /** Mirrors current shop slice (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks onto World.
+   *  Strictly writes only `world.shop` and `world.sound` (via `addSound`), never `world.men` (CONTRACT.md:18,23). */
+  syncWorld(world: World, fromSoundIndex = 0): number {
+    world.shop.cardOpen = this.menu.open;
+    world.shop.bought = this.buying.purchaseHistory.map((h) => ({
+      item: h.itemId,
+      tick: h.tick,
+    }));
+    world.shop.temper = {
+      Sal: this.temper.temper.Sal,
+      Vince: this.temper.temper.Vince,
+      Donnie: this.temper.temper.Donnie,
+    };
+    world.shop.vinceDodging = this.temper.vinceDodgingThisHand;
+    world.shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    world.shop.spends = this.pendingSpends.splice(0, this.pendingSpends.length);
+    for (let i = fromSoundIndex; i < this.sounds.length; i++) {
+      const s = this.sounds[i];
+      const placement = resolveSoundPlacement(s.source, world, this.config);
+      addSound(world, {
+        id: s.id,
+        source: placement.source,
+        ...(placement.at ? { at: placement.at } : {}),
+        ...(s.kind ? { kind: s.kind } : {}),
+        ...(s.action ? { action: s.action } : {}),
+        ...(s.key ? { key: s.key } : {}),
+      });
+    }
+    return this.sounds.length;
+  }
+
+  // ---- Internal helpers ----
+
+  private recordMenuResult(res: HouseCardActionResult): void {
+    const tick = this.ensureValidTick();
+    for (const id of res.sounds) {
+      this.sounds.push({ id, tick, source: "house_card" });
+    }
+    for (const eventName of res.events) {
+      this.recordShopEvent(eventName);
+    }
+  }
+
+  private recordShopEvent(eventName: string): RaisedShopEvent | null {
+    const tick = this.ensureValidTick();
+    if (eventName === "buy.short") {
+      const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
+      if (this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
+        return null;
+      }
+      this.lastBuyShortTick = tick;
+    }
+    const row = typeof eventName === "string" ? SHOP_EVENT_BY_NAME.get(eventName) : undefined;
+    if (!row) return null;
+    const entry: RaisedShopEvent = {
+      event: row.event,
+      tick,
+      man: (row.man as ManName | null) ?? null,
+      moment: row.moment,
+      temperDelta: row.temper,
+    };
+    this.raisedEvents.push(entry);
+    return entry;
+  }
+
+  private resolveEffectEvents(effect: ActionEffect): TemperResolution[] {
+    const resolutions: TemperResolution[] = [];
+    for (const item of effect.events) {
+      const res = resolveTemperEvent(
+        this.temper,
+        this.wallet,
+        item.event,
+        this.tick,
+        {
+          heldItem: item.heldItem,
+          momentNeedsTrue: item.momentNeedsTrue,
+        },
+        this.config,
+      );
+      resolutions.push(res);
+      if (!res.debounced) {
+        for (const s of res.sounds) this.sounds.push(s);
+        for (const ev of res.raisedEvents) this.recordShopEvent(ev);
+        if (res.spend) this.pendingSpends.push(res.spend);
+        if (res.answerBack.kind === "vince_take_item") {
+          const takenUid = res.answerBack.itemUid;
+          const loose = this.buying.looseItems.find((l) => l.uid === takenUid);
+          if (loose) loose.confiscatedByVince = true;
+        }
+      }
+    }
+    return resolutions;
+  }
+}
+
+const vinceReachEventForHand = (action: HandOnManAction): string | null => {
+  if (!action || typeof action !== "object" || action.man !== "Vince") return null;
+  let event: string | null = null;
+  switch (action.kind) {
+    case "slap":
+      event = "hands.slap.vince";
+      break;
+    case "fist":
+      event = "hands.fist.vince";
+      break;
+    case "pat":
+      event = "hands.pat.vince";
+      break;
+    case "hair_ruffle":
+      event = "hands.hair.vince";
+      break;
+    case "cigar_cutter":
+      event = "hands.cutter.vince";
+      break;
+    case "grab":
+      if (action.thing === "toothpick") event = "hands.grab.toothpick.vince";
+      else if (action.thing === "glass") event = "hands.grab.glass.vince";
+      else if (action.thing === "cards") event = "hands.grab.cards.vince";
+      else if (action.thing === "money") event = "hands.grab.money.vince";
+      else if (action.thing === "jacket") event = "hands.jacket.vince";
+      else event = "hands.pat.vince";
+      break;
+    default:
+      event = null;
+  }
+  return event !== null && isReachTowardVince(event) ? event : null;
+};
+
+const vinceReachEventForItem = (action: ItemUseAction): string | null => {
+  if (!action || typeof action !== "object") return null;
+  let event: string | null = null;
+  if (action.item === "lighter" && action.kind === "flame_at_man" && action.man === "Vince") {
+    event = "use.lighter.flame.vince";
+  } else if (action.item === "clippers" && action.kind === "cut" && action.man === "Vince") {
+    event = action.zone === "hair" ? "use.clippers.hair.vince" : "use.clippers.skin.vince";
+  }
+  return event !== null && isReachTowardVince(event) ? event : null;
+};
+
+const DARTBOARD_AT: Vec3 = (() => {
+  const found = roomPlaces.find((p) => p.id === "dartboard")?.at;
+  return found ? [found[0], found[1], found[2]] : [-0.465, 1.75, roomShell.zBack + 0.015];
+})();
+
+const isFiniteVec3 = (v: readonly number[] | null | undefined): v is Vec3 =>
+  Boolean(v && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]));
+
+const clampInRoom = (at: Vec3, fallback: Vec3): Vec3 => {
+  const src = isFiniteVec3(at) ? at : fallback;
+  return [
+    Math.min(roomShell.xRight, Math.max(roomShell.xLeft, src[0])),
+    Math.min(roomShell.ceiling, Math.max(0, src[1])),
+    Math.min(roomShell.zOutside, Math.max(roomShell.zBack, src[2])),
+  ];
+};
+
+/**
+ * Resolves a shop sound's `source` into the `(source, at)` pair written into `world.sound.events`
+ * for the sound player (`src/sound/player.ts`). Every shop sound resolves to finite, in-room
+ * spatial coordinates:
+ * - `"player.cheek"` -> right cheek (Donnie sits at `+x`) relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
+ * - `"player.shoulder"` -> right shoulder relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
+ * - `"seat:You"` -> felt directly in front of the player (`kit/13-SHOP.md:106`).
+ * - `"dartboard"`, `"wall"`, `"floor"` -> corresponding room surface coordinates inside `roomShell`.
+ * - Shop item sources (`"boombox"`, `"extinguisher"`, `"camera"`, etc.) -> live thing position if present,
+ *   else the player's table spot (`seat:You`).
+ */
+export const resolveSoundPlacement = (
+  source: string | undefined,
+  world: Readonly<World>,
+  c: ShowcaseConfig,
+): { readonly source: string | null; readonly at: Vec3 } => {
+  const tableFallback: Vec3 = [0, c.seat.tableHeightM, 0];
+  const seatYou: Vec3 = clampInRoom(placeOf("seat:You", world, c) ?? tableFallback, tableFallback);
+
+  if (source === "player.cheek") {
+    const h = world.hands.head.p;
+    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.08, h[1] - 0.05, h[2]] : seatYou;
+    return { source: "head", at: clampInRoom(raw, seatYou) };
+  }
+  if (source === "player.shoulder") {
+    const h = world.hands.head.p;
+    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.18, h[1] - 0.22, h[2]] : seatYou;
+    return { source: "head", at: clampInRoom(raw, seatYou) };
+  }
+  if (source === "seat:You") {
+    return { source: "seat:You", at: seatYou };
+  }
+  if (source === "house_card") {
+    const card = world.things.list.find((t) => t.kind === "house_card");
+    const raw: Vec3 = card && isFiniteVec3(card.p) ? [card.p[0], card.p[1], card.p[2]] : seatYou;
+    return { source: "house_card", at: clampInRoom(raw, seatYou) };
+  }
+  if (source === "Sal" || source === "Vince" || source === "Donnie") {
+    const at = placeOf(`seat:${source}`, world, c) ?? tableFallback;
+    return { source, at: clampInRoom(at, tableFallback) };
+  }
+  if (source === "dartboard") {
+    return { source: "dartboard", at: clampInRoom([DARTBOARD_AT[0], DARTBOARD_AT[1], DARTBOARD_AT[2]], tableFallback) };
+  }
+  if (source === "wall") {
+    return { source: "wall", at: clampInRoom([0, 1.4, roomShell.zBack + 0.02], tableFallback) };
+  }
+  if (source === "floor") {
+    return { source: "floor", at: clampInRoom([0, 0.02, 0.3], tableFallback) };
+  }
+  if (source && SHOP_ITEM_BY_ID.has(source as ShopItemId)) {
+    const live = world.things.list.find((t) => t.kind === source);
+    const raw: Vec3 = live && isFiniteVec3(live.p) ? [live.p[0], live.p[1], live.p[2]] : seatYou;
+    return { source, at: clampInRoom(raw, seatYou) };
+  }
+  const resolvedSource = source ?? null;
+  const placed = resolvedSource ? placeOf(resolvedSource, world, c) : null;
+  return { source: resolvedSource, at: clampInRoom(placed ?? tableFallback, tableFallback) };
+};
+
+export const createShopEngine = (options: ShopEngineOptions = {}): ShopEngine =>
+  new ShopEngine(options);

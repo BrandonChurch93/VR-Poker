@@ -1,0 +1,509 @@
+// Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
+// Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import type { Ctx, FrameInfo, Inputs, Stage, System, World } from "../core/world";
+import type { HookLine, ManName, TableView } from "../game/events";
+import type { NightTalk } from "../talk/adapter";
+import { MOMENT } from "../talk/data";
+import type { PlayerWallet, ServeGate } from "./buying";
+import {
+  itemsInCategory,
+  SHOP_CATEGORIES,
+  SHOP_ITEM_BY_ID,
+  type RaisedShopEvent,
+  type ShopCategory,
+  type ShopItemId,
+} from "./catalog";
+import {
+  HOUSE_CARD_NAV_DIRECTIONS,
+  navigateHouseCard,
+  type HouseCardHitResult,
+  type HouseCardNavDirection,
+  type HouseCardNavResult,
+} from "./card";
+import { createShopEngine, type ShopEngine } from "./engine";
+import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
+
+export interface DispatchedShopEvent {
+  readonly event: string;
+  readonly man: ManName | null;
+  readonly moment: string | null;
+  readonly raisedTick: number;
+  readonly dispatchedTick: number;
+  readonly lines: readonly HookLine[];
+}
+
+export interface ShopSystemOptions {
+  readonly config?: ShowcaseConfig;
+  /** Supplies the live night's NightTalk adapter so raised shop events flow into Talk. */
+  readonly getTalk?: () => NightTalk | null;
+  /** Optional observer called each time a shop event is dispatched to Talk. */
+  readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
+}
+
+export interface ShopSystem extends System {
+  /** The active night's ShopEngine (created in init, and pre-initialized for condition callbacks). */
+  engine(): ShopEngine;
+  /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
+  dispatchedEvents(): readonly DispatchedShopEvent[];
+  /** Releases any live 3D shop drawer GPU resources (idempotent). */
+  dispose(): void;
+}
+
+const isShopItemId = (id: string): id is ShopItemId => SHOP_ITEM_BY_ID.has(id as ShopItemId);
+const isShopCategory = (cat: string): cat is ShopCategory =>
+  (SHOP_CATEGORIES as readonly string[]).includes(cat);
+const isHouseCardNavDirection = (dir: string): dir is HouseCardNavDirection =>
+  (HOUSE_CARD_NAV_DIRECTIONS as readonly string[]).includes(dir);
+
+const hasCorruptBankrollField = (view: TableView): boolean => {
+  const maybe = view as unknown as Record<string, unknown>;
+  if (!Object.prototype.hasOwnProperty.call(maybe, "bankroll") || maybe.bankroll === undefined) {
+    return false;
+  }
+  const b = maybe.bankroll;
+  return typeof b !== "number" || !Number.isFinite(b) || b < 0 || b > Number.MAX_SAFE_INTEGER;
+};
+
+const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<PlayerWallet> => {
+  if (!view) {
+    return {
+      looseStacks: c.game.startStacks,
+      rolls: c.game.startRolls,
+      potDollars: 0,
+    };
+  }
+  if (hasCorruptBankrollField(view)) {
+    return {
+      looseStacks: 0,
+      rolls: 0,
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+    };
+  }
+  if (view.player) {
+    return {
+      looseStacks: sanitizeWalletCount(view.player.looseStacks, 0),
+      rolls: sanitizeWalletCount(view.player.rolls, 0),
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+    };
+  }
+  const youDollars = sanitizeSafeDollars(view.seats?.You?.dollars, 0);
+  const rollVal = c.game.rollValue;
+  const stackVal = c.game.stackValue;
+  const rolls = sanitizeWalletCount(Math.min(c.game.startRolls, Math.floor(youDollars / rollVal)), 0);
+  const rem = Math.max(0, youDollars - rolls * rollVal);
+  const looseStacks = sanitizeWalletCount(Math.floor(rem / stackVal), 0);
+  return {
+    looseStacks,
+    rolls,
+    potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+  };
+};
+
+const computeServeGate = (world: Readonly<World>): ServeGate => {
+  const salDealing =
+    world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
+  const level1TalkActive = world.talk.speaking.some(
+    (line) => line.momentId !== null && MOMENT.get(line.momentId)?.level === 1,
+  );
+  const gameMoneySpent: { readonly to: string; readonly stacks: number; readonly what: string }[] = [];
+  let gameSpendRefused = false;
+  for (const h of world.game.happenings) {
+    if (h.kind === "money_spent") {
+      gameMoneySpent.push({ to: h.to, stacks: h.stacks, what: h.what });
+    } else if (h.kind === "move_refused" && h.tried === "spend") {
+      gameSpendRefused = true;
+    }
+  }
+  return {
+    level1TalkActive,
+    salDealing,
+    nightOver: world.game.over,
+    deferSpendToGame: true,
+    gameMoneySpent,
+    gameSpendRefused,
+  };
+};
+
+const handlePress = (engine: ShopEngine, press: string): void => {
+  if (press === "shop.card.pick") {
+    engine.pickUpCard();
+    return;
+  }
+  if (press === "shop.card.put") {
+    engine.putDownCard();
+    return;
+  }
+  if (press === "shop.back") {
+    engine.tapBack();
+    return;
+  }
+  if (press === "shop.buy") {
+    engine.tapBuy();
+    return;
+  }
+  if (press.startsWith("shop.buy:")) {
+    const id = press.slice("shop.buy:".length);
+    if (isShopItemId(id)) engine.buyDirect(id);
+    return;
+  }
+  if (press.startsWith("shop.tile:")) {
+    const id = press.slice("shop.tile:".length);
+    if (isShopItemId(id)) engine.tapTile(id);
+    return;
+  }
+  if (press.startsWith("shop.category:")) {
+    const cat = press.slice("shop.category:".length);
+    if (isShopCategory(cat)) engine.tapCategory(cat);
+    return;
+  }
+  if (press === "shop.hover:none") {
+    engine.hoverTile(undefined);
+    return;
+  }
+  if (press.startsWith("shop.hover:")) {
+    const id = press.slice("shop.hover:".length);
+    if (isShopItemId(id)) engine.hoverTile(id);
+    return;
+  }
+  if (press.startsWith("shop.nav:")) {
+    const dir = press.slice("shop.nav:".length);
+    if (isHouseCardNavDirection(dir)) applyHouseCardNav(engine, dir);
+  }
+};
+
+/** Dispatches a house-card UV/raycast click hit result into the live ShopEngine. */
+export const applyHouseCardHit = (engine: ShopEngine, hit: HouseCardHitResult): boolean => {
+  if (hit.kind === "none" || !hit.press) return false;
+  handlePress(engine, hit.press);
+  return true;
+};
+
+/**
+ * Dispatches a keyboard / VR-controller directional navigation input into the live ShopEngine,
+ * keeping full parity with 3D raycast pointer input (`menu.pick` / `menu.tap`, `buy.card` /
+ * `buy.short`, `SHORT`/bankroll gating, and `hoveredItemId` highlight ring).
+ */
+export const applyHouseCardNav = (
+  engine: ShopEngine,
+  dir: HouseCardNavDirection,
+): HouseCardNavResult => {
+  const menu = engine.menu;
+  const c = engine.config;
+
+  if (dir === "left" || dir === "right" || dir === "up" || dir === "down") {
+    return navigateHouseCard(menu, dir, c);
+  }
+
+  if (dir === "nextTab" || dir === "prevTab") {
+    const cats = c.shop.categories as readonly ShopCategory[];
+    if (cats.length === 0) {
+      return {
+        changed: false,
+        focusedItemId: menu.hoveredItemId ?? null,
+        detailFocus: menu.detailFocus ?? null,
+        category: menu.category,
+        view: menu.view,
+        open: menu.open,
+      };
+    }
+    const curIdx = Math.max(0, cats.indexOf(menu.category));
+    const delta = dir === "nextTab" ? 1 : -1;
+    const nextCat = cats[(curIdx + delta + cats.length) % cats.length];
+    const nextFirst = itemsInCategory(nextCat, c)[0]?.id ?? null;
+    const changed =
+      !menu.open ||
+      menu.category !== nextCat ||
+      menu.view !== "grid" ||
+      menu.selectedItemId !== null ||
+      (menu.hoveredItemId ?? null) !== nextFirst ||
+      (menu.detailFocus ?? null) !== null;
+    engine.tapCategory(nextCat);
+    engine.hoverTile(nextFirst);
+    return {
+      changed,
+      press: `shop.category:${nextCat}`,
+      focusedItemId: nextFirst,
+      detailFocus: null,
+      category: nextCat,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+
+  if (dir === "back") {
+    if (!menu.open) {
+      engine.hoverTile(null);
+      menu.detailFocus = null;
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: null,
+        category: menu.category,
+        view: menu.view,
+        open: false,
+      };
+    }
+    if (menu.view === "detail") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    engine.putDownCard();
+    return {
+      changed: true,
+      press: "shop.card.put",
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: false,
+    };
+  }
+
+  // dir === "confirm"
+  if (!menu.open) {
+    const firstId = itemsInCategory(menu.category, c)[0]?.id ?? null;
+    engine.pickUpCard();
+    menu.view = "grid";
+    menu.selectedItemId = null;
+    engine.hoverTile(firstId);
+    menu.detailFocus = null;
+    return {
+      changed: true,
+      press: "shop.card.pick",
+      focusedItemId: firstId,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: true,
+    };
+  }
+
+  if (menu.view === "detail" && menu.selectedItemId) {
+    const focus = menu.detailFocus ?? "buy";
+    if (focus === "back") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    menu.detailFocus = "buy";
+    engine.tapBuy();
+    return {
+      changed: true,
+      press: "shop.buy",
+      focusedItemId: null,
+      detailFocus: "buy",
+      category: menu.category,
+      view: "detail",
+      open: menu.open,
+    };
+  }
+
+  const catItems = itemsInCategory(menu.category, c);
+  const targetId =
+    menu.hoveredItemId && catItems.some((it) => it.id === menu.hoveredItemId)
+      ? menu.hoveredItemId
+      : (catItems[0]?.id ?? null);
+  if (!targetId) {
+    return {
+      changed: false,
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+  engine.tapTile(targetId);
+  menu.detailFocus = "buy";
+  return {
+    changed: true,
+    press: `shop.tile:${targetId}`,
+    focusedItemId: null,
+    detailFocus: "buy",
+    category: menu.category,
+    view: "detail",
+    open: menu.open,
+  };
+};
+
+export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
+  const baseConfig = options.config ?? defaultConfig;
+  let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
+  let soundCursor = 0;
+  let eventCursor = 0;
+  let dispatched: DispatchedShopEvent[] = [];
+  let buildGen = 0;
+  let drawer: {
+    draw(
+      world: Readonly<World>,
+      frame: FrameInfo,
+      liveState: Readonly<ShopEngine["menu"]>,
+      liveNonPotDollars: number,
+    ): void;
+    dispose(): void;
+  } | null = null;
+
+  const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
+    if (eventCursor >= engine.raisedEvents.length) return;
+    const nightTalk = options.getTalk?.() ?? null;
+    const view = world.game.view;
+    const hand = view?.handNumber ?? 0;
+
+    while (eventCursor < engine.raisedEvents.length) {
+      const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
+      let lines: readonly HookLine[] = [];
+      if (nightTalk && view) {
+        const res = nightTalk.tell(
+          {
+            kind: "thing_done",
+            tick,
+            hand,
+            name: ev.event,
+            man: ev.man,
+          },
+          view,
+        );
+        if (res) lines = res;
+      }
+      const record: DispatchedShopEvent = {
+        event: ev.event,
+        man: ev.man,
+        moment: ev.moment,
+        raisedTick: ev.tick,
+        dispatchedTick: tick,
+        lines,
+      };
+      dispatched.push(record);
+      options.onEventDispatched?.(record);
+    }
+  };
+
+  return {
+    name: "shop",
+    slot: "shop",
+    engine: () => engine,
+    dispatchedEvents: () => dispatched,
+    init(world: World, ctx: Ctx): void {
+      engine = createShopEngine({
+        config: ctx.config,
+        startTick: world.tick,
+        wallet: walletFromView(world.game.view, ctx.config),
+      });
+      soundCursor = 0;
+      eventCursor = 0;
+      dispatched = [];
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    step(world: World, inputs: Inputs, tick: number): void {
+      // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
+      if (world.game.view) {
+        const synced = walletFromView(world.game.view, engine.config);
+        engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
+        engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
+        engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
+      }
+
+      // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
+      // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
+      const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
+      engine.tick = safeTick;
+
+      // React to poker hand / night lifecycle happenings from this tick.
+      for (const h of world.game.happenings) {
+        if (h.kind === "night_started" && safeTick > 0) {
+          engine.onNewNight();
+        } else if (h.kind === "shuffle_started") {
+          engine.onShuffleStart();
+        } else if (h.kind === "hand_ended") {
+          engine.onHandEnd();
+        }
+      }
+
+      // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
+      // processing new shop presses so `netAvailableDollars` never double-deducts an order
+      // that `game` already took money for on this tick.
+      const gate = computeServeGate(world);
+      engine.settlePendingPayment(gate);
+
+      // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
+      const inputPresses = Array.isArray(inputs?.presses) ? inputs.presses : [];
+      const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0)) {
+        const seen = new Set<string>();
+        for (const p of inputPresses) {
+          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
+            seen.add(p);
+            handlePress(engine, p);
+          }
+        }
+        for (const p of handPresses) {
+          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
+            seen.add(p);
+            handlePress(engine, p);
+          }
+        }
+      }
+
+      // Step serve queue and recovery aligned with engine tick.
+      engine.step(gate);
+
+      // Dispatch any shop events raised before or during this tick into Talk (which steps next).
+      dispatchNewEvents(world, safeTick);
+
+      // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    async build(stage: Stage, ctx: Ctx): Promise<void> {
+      const gen = ++buildGen;
+      drawer?.dispose();
+      drawer = null;
+      const { buildShopScene } = await import("./draw3d");
+      const next = buildShopScene(stage, ctx);
+      if (gen !== buildGen) {
+        next.dispose();
+        return;
+      }
+      drawer = next;
+    },
+    draw(world: Readonly<World>, frame: FrameInfo): void {
+      if (drawer) {
+        drawer.draw(world, frame, engine.menu, engine.availableDollars);
+      }
+    },
+    dispose(): void {
+      buildGen += 1;
+      drawer?.dispose();
+      drawer = null;
+    },
+  };
+};

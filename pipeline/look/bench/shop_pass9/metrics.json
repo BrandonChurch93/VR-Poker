@@ -1,0 +1,370 @@
+{
+  "pass": "shop_pass9",
+  "baseline_commit": "ec9ab933",
+  "catalog_bespoke_count": 18,
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "resolution": [
+    1280,
+    720
+  ],
+  "draw_call_audit": {
+    "prop_count": 18,
+    "before_total_meshes": 142,
+    "after_total_meshes": 63,
+    "mesh_reduction_pct": 55.6,
+    "before_total_draw_calls": 152,
+    "after_total_draw_calls": 63,
+    "draw_call_reduction_pct": 58.6,
+    "before_avg_draw_calls": 8.44,
+    "after_avg_draw_calls": 3.5,
+    "before_max_draw_calls": 25,
+    "after_max_draw_calls": 7,
+    "before_total_triangles": 9546,
+    "after_total_triangles": 9546,
+    "per_prop": {
+      "lighter": {
+        "before_meshes": 7,
+        "after_meshes": 5,
+        "before_draw_calls": 7,
+        "after_draw_calls": 5,
+        "draw_call_delta": -2,
+        "before_triangles": 140,
+        "after_triangles": 140
+      },
+      "whiskey_bottle": {
+        "before_meshes": 7,
+        "after_meshes": 4,
+        "before_draw_calls": 7,
+        "after_draw_calls": 4,
+        "draw_call_delta": -3,
+        "before_triangles": 272,
+        "after_triangles": 272
+      },
+      "glass": {
+        "before_meshes": 6,
+        "after_meshes": 4,
+        "before_draw_calls": 6,
+        "after_draw_calls": 4,
+        "draw_call_delta": -2,
+        "before_triangles": 664,
+        "after_triangles": 664
+      },
+      "beer": {
+        "before_meshes": 6,
+        "after_meshes": 3,
+        "before_draw_calls": 6,
+        "after_draw_calls": 3,
+        "draw_call_delta": -3,
+        "before_triangles": 376,
+        "after_triangles": 376
+      },
+      "dice": {
+        "before_meshes": 2,
+        "after_meshes": 1,
+        "before_draw_calls": 12,
+        "after_draw_calls": 1,
+        "draw_call_delta": -11,
+        "before_triangles": 24,
+        "after_triangles": 24
+      },
+      "peanuts": {
+        "before_meshes": 13,
+        "after_meshes": 4,
+        "before_draw_calls": 13,
+        "after_draw_calls": 4,
+        "draw_call_delta": -9,
+        "before_triangles": 2284,
+        "after_triangles": 2284
+      },
+      "tonic": {
+        "before_meshes": 6,
+        "after_meshes": 4,
+        "before_draw_calls": 6,
+        "after_draw_calls": 4,
+        "draw_call_delta": -2,
+        "before_triangles": 232,
+        "after_triangles": 232
+      },
+      "boombox": {
+        "before_meshes": 16,
+        "after_meshes": 5,
+        "before_draw_calls": 16,
+        "after_draw_calls": 5,
+        "draw_call_delta": -11,
+        "before_triangles": 960,
+        "after_triangles": 960
+      },
+      "extinguisher": {
+        "before_meshes": 8,
+        "after_meshes": 4,
+        "before_draw_calls": 8,
+        "after_draw_calls": 4,
+        "draw_call_delta": -4,
+        "before_triangles": 698,
+        "after_triangles": 698
+      },
+      "camera": {
+        "before_meshes": 10,
+        "after_meshes": 7,
+        "before_draw_calls": 10,
+        "after_draw_calls": 7,
+        "draw_call_delta": -3,
+        "before_triangles": 248,
+        "after_triangles": 248
+      },
+      "hairspray": {
+        "before_meshes": 5,
+        "after_meshes": 4,
+        "before_draw_calls": 5,
+        "after_draw_calls": 4,
+        "draw_call_delta": -1,
+        "before_triangles": 632,
+        "after_triangles": 632
+      },
+      "flare": {
+        "before_meshes": 3,
+        "after_meshes": 3,
+        "before_draw_calls": 3,
+        "after_draw_calls": 3,
+        "draw_call_delta": 0,
+        "before_triangles": 216,
+        "after_triangles": 216
+      },
+      "ball": {
+        "before_meshes": 1,
+        "after_meshes": 1,
+        "before_draw_calls": 1,
+        "after_draw_calls": 1,
+        "draw_call_delta": 0,
+        "before_triangles": 816,
+        "after_triangles": 816
+      },
+      "darts": {
+        "before_meshes": 15,
+        "after_meshes": 3,
+        "before_draw_calls": 15,
+        "after_draw_calls": 3,
+        "draw_call_delta": -12,
+        "before_triangles": 396,
+        "after_triangles": 396
+      },
+      "clippers": {
+        "before_meshes": 3,
+        "after_meshes": 3,
+        "before_draw_calls": 3,
+        "after_draw_calls": 3,
+        "draw_call_delta": 0,
+        "before_triangles": 36,
+        "after_triangles": 36
+      },
+      "quarters": {
+        "before_meshes": 5,
+        "after_meshes": 2,
+        "before_draw_calls": 5,
+        "after_draw_calls": 2,
+        "draw_call_delta": -3,
+        "before_triangles": 368,
+        "after_triangles": 368
+      },
+      "firecrackers": {
+        "before_meshes": 25,
+        "after_meshes": 3,
+        "before_draw_calls": 25,
+        "after_draw_calls": 3,
+        "draw_call_delta": -22,
+        "before_triangles": 992,
+        "after_triangles": 992
+      },
+      "bottle_rocket": {
+        "before_meshes": 4,
+        "after_meshes": 3,
+        "before_draw_calls": 4,
+        "after_draw_calls": 3,
+        "draw_call_delta": -1,
+        "before_triangles": 192,
+        "after_triangles": 192
+      }
+    }
+  },
+  "views": {
+    "pass9_all18_overview": {
+      "label": "1. All 18 Bespoke 3D PBR Props on Lit Felt Tray \u2014 Overview (Back: ext, whiskey, boombox, beer, tonic, hairspray | Mid: glass, flare, ball, cam, peanuts, crackers | Front: lighter, rocket, dice, quarters, clippers, darts)",
+      "film": {
+        "mean_rgb": [
+          106.02,
+          96.93,
+          64.67
+        ],
+        "max_rgb": [
+          255,
+          240,
+          235
+        ],
+        "lab": [
+          41.18,
+          -1.65,
+          19.73
+        ],
+        "mean_luminance": 0.1987,
+        "p99_luminance": 0.6754,
+        "pct_pixels_ge_250": 1.2758,
+        "pct_pixels_ge_254": 0.6664,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "rough": {
+        "mean_rgb": [
+          105.18,
+          96.26,
+          64.15
+        ],
+        "max_rgb": [
+          255,
+          240,
+          235
+        ],
+        "lab": [
+          40.9,
+          -1.7,
+          19.65
+        ],
+        "mean_luminance": 0.1978,
+        "p99_luminance": 0.6754,
+        "pct_pixels_ge_250": 1.3273,
+        "pct_pixels_ge_254": 0.7198,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "film_vs_rough_delta_e76": 0.3,
+      "film_draw_seconds": 14.99,
+      "rough_draw_seconds": 3.01,
+      "film_calls": 5249,
+      "rough_calls": 329,
+      "film_triangles": 6270626
+    },
+    "pass9_all18_low_angle": {
+      "label": "2. All 18 Bespoke 3D PBR Props on Lit Felt Tray \u2014 Low Hero Angle (Silhouettes, Labels, Dice Atlas, Camera Stripes)",
+      "film": {
+        "mean_rgb": [
+          117.75,
+          94.88,
+          67.3
+        ],
+        "max_rgb": [
+          255,
+          241,
+          236
+        ],
+        "lab": [
+          41.85,
+          5.17,
+          19.29
+        ],
+        "mean_luminance": 0.205,
+        "p99_luminance": 0.675,
+        "pct_pixels_ge_250": 0.8739,
+        "pct_pixels_ge_254": 0.4742,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "rough": {
+        "mean_rgb": [
+          116.48,
+          93.69,
+          66.36
+        ],
+        "max_rgb": [
+          255,
+          241,
+          237
+        ],
+        "lab": [
+          41.37,
+          5.2,
+          19.17
+        ],
+        "mean_luminance": 0.2033,
+        "p99_luminance": 0.675,
+        "pct_pixels_ge_250": 0.921,
+        "pct_pixels_ge_254": 0.5133,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "film_vs_rough_delta_e76": 0.5,
+      "film_draw_seconds": 13.66,
+      "rough_draw_seconds": 0.97,
+      "film_calls": 5441,
+      "rough_calls": 341,
+      "film_triangles": 6301602
+    },
+    "pass9_active_tabletop": {
+      "label": "3. Active Tabletop View \u2014 8 Merged Props Live on ACTIVE_PROP_SLOTS + Open House Card (Zero Collisions)",
+      "film": {
+        "mean_rgb": [
+          82.55,
+          67.7,
+          50.31
+        ],
+        "max_rgb": [
+          255,
+          237,
+          230
+        ],
+        "lab": [
+          29.79,
+          3.47,
+          12.93
+        ],
+        "mean_luminance": 0.1363,
+        "p99_luminance": 0.7132,
+        "pct_pixels_ge_250": 1.2,
+        "pct_pixels_ge_254": 0.7301,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "rough": {
+        "mean_rgb": [
+          81.62,
+          66.9,
+          49.63
+        ],
+        "max_rgb": [
+          255,
+          237,
+          230
+        ],
+        "lab": [
+          29.43,
+          3.45,
+          12.87
+        ],
+        "mean_luminance": 0.1354,
+        "p99_luminance": 0.7175,
+        "pct_pixels_ge_250": 1.2387,
+        "pct_pixels_ge_254": 0.7607,
+        "pct_all_channels_ge_245": 0.0,
+        "pct_blown_white_lum_ge_092": 0.0
+      },
+      "film_vs_rough_delta_e76": 0.37,
+      "film_draw_seconds": 11.86,
+      "rough_draw_seconds": 0.84,
+      "film_calls": 4617,
+      "rough_calls": 290,
+      "film_triangles": 6258434
+    }
+  },
+  "summary": {
+    "before_total_draw_calls": 152,
+    "after_total_draw_calls": 63,
+    "draw_call_reduction_pct": 58.6,
+    "before_avg_draw_calls": 8.44,
+    "after_avg_draw_calls": 3.5,
+    "after_max_draw_calls": 7,
+    "max_blown_white_pct_film": 0.0,
+    "max_film_vs_rough_delta_e76": 0.5,
+    "page_errors_film": 0,
+    "page_errors_rough": 0
+  }
+}

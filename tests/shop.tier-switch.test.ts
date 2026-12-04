@@ -1,0 +1,875 @@
+import * as THREE from "three";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Ctx, type FrameInfo, type Inputs, type Stage, type World } from "../src/core/world";
+import { TABLE } from "../src/scenes/table/layout";
+import {
+  resolveSoundPlacement,
+  SHOP_ITEMS,
+  shopSystem,
+  type ShopItemId,
+} from "../src/shop";
+import {
+  ACTIVE_PROP_SLOTS,
+  buildShopScene,
+  getHouseCardLayout,
+  houseCardUvToWorldPoint,
+} from "../src/shop/draw3d";
+import type { HouseCardState } from "../src/shop/menu";
+import { buildLights, liveStrengths, SEAT_NAMES } from "../src/world";
+
+const TIER_CYCLE: readonly Stage["tier"][] = ["film", "rough", "film", "rough"] as const;
+
+const makeMockCanvas = (width = 256, height = 160): HTMLCanvasElement => {
+  const ctx2d = {
+    fillStyle: "",
+    strokeStyle: "",
+    globalAlpha: 1,
+    lineWidth: 1,
+    lineJoin: "round",
+    lineCap: "round",
+    font: "",
+    textAlign: "left",
+    textBaseline: "middle",
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    beginPath: vi.fn(),
+    closePath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    quadraticCurveTo: vi.fn(),
+    arc: vi.fn(),
+    ellipse: vi.fn(),
+    fill: vi.fn(),
+    stroke: vi.fn(),
+    fillRect: vi.fn(),
+    strokeRect: vi.fn(),
+    fillText: vi.fn(),
+    strokeText: vi.fn(),
+    measureText: vi.fn((text: string) => ({ width: text.length * 14 })),
+  };
+
+  return {
+    width,
+    height,
+    getContext: (kind: string) => (kind === "2d" ? ctx2d : null),
+  } as unknown as HTMLCanvasElement;
+};
+
+interface MockCanvasEnv {
+  canvasCreateCount: () => number;
+  restore: () => void;
+}
+
+const installMockDocumentCanvas = (): MockCanvasEnv => {
+  const origDocument = globalThis.document;
+  let created = 0;
+  Object.defineProperty(globalThis, "document", {
+    configurable: true,
+    writable: true,
+    value: {
+      createElement: (tag: string) => {
+        if (tag === "canvas") {
+          created += 1;
+          return makeMockCanvas(256, 160);
+        }
+        return null;
+      },
+    },
+  });
+  return {
+    canvasCreateCount: () => created,
+    restore: () => {
+      if (origDocument === undefined) {
+        Reflect.deleteProperty(globalThis, "document");
+      } else {
+        Object.defineProperty(globalThis, "document", {
+          configurable: true,
+          writable: true,
+          value: origDocument,
+        });
+      }
+    },
+  };
+};
+
+interface ResourceSnapshot {
+  geometries: Set<THREE.BufferGeometry>;
+  materials: Set<THREE.Material>;
+  textures: Set<THREE.Texture>;
+}
+
+const collectResources = (root: THREE.Object3D): ResourceSnapshot => {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+
+  root.traverse((obj) => {
+    const r = obj as THREE.Object3D & {
+      geometry?: THREE.BufferGeometry;
+      material?: THREE.Material | THREE.Material[];
+    };
+    if (r.geometry) geometries.add(r.geometry);
+    if (!r.material) return;
+    const mats = Array.isArray(r.material) ? r.material : [r.material];
+    for (const m of mats) {
+      if (!m) continue;
+      materials.add(m);
+      for (const value of Object.values(m)) {
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+          textures.add(value as THREE.Texture);
+        }
+      }
+    }
+  });
+
+  return { geometries, materials, textures };
+};
+
+interface DisposeTracker {
+  geoCounts: Map<THREE.BufferGeometry, number>;
+  matCounts: Map<THREE.Material, number>;
+  texCounts: Map<THREE.Texture, number>;
+  totalDisposals: () => number;
+  restore: () => void;
+}
+
+const trackDisposals = (): DisposeTracker => {
+  const geoCounts = new Map<THREE.BufferGeometry, number>();
+  const matCounts = new Map<THREE.Material, number>();
+  const texCounts = new Map<THREE.Texture, number>();
+
+  const origGeo = THREE.BufferGeometry.prototype.dispose;
+  const origMat = THREE.Material.prototype.dispose;
+  const origTex = THREE.Texture.prototype.dispose;
+
+  const geoSpy = vi.spyOn(THREE.BufferGeometry.prototype, "dispose").mockImplementation(function (
+    this: THREE.BufferGeometry,
+  ) {
+    geoCounts.set(this, (geoCounts.get(this) ?? 0) + 1);
+    return origGeo.call(this);
+  });
+  const matSpy = vi.spyOn(THREE.Material.prototype, "dispose").mockImplementation(function (
+    this: THREE.Material,
+  ) {
+    matCounts.set(this, (matCounts.get(this) ?? 0) + 1);
+    return origMat.call(this);
+  });
+  const texSpy = vi.spyOn(THREE.Texture.prototype, "dispose").mockImplementation(function (
+    this: THREE.Texture,
+  ) {
+    texCounts.set(this, (texCounts.get(this) ?? 0) + 1);
+    return origTex.call(this);
+  });
+
+  return {
+    geoCounts,
+    matCounts,
+    texCounts,
+    totalDisposals: () => {
+      let sum = 0;
+      for (const n of geoCounts.values()) sum += n;
+      for (const n of matCounts.values()) sum += n;
+      for (const n of texCounts.values()) sum += n;
+      return sum;
+    },
+    restore: () => {
+      geoSpy.mockRestore();
+      matSpy.mockRestore();
+      texSpy.mockRestore();
+    },
+  };
+};
+
+const makeStage = (tier: Stage["tier"]): Stage => {
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  root.name = "stage.root";
+  scene.add(root);
+  return {
+    scene,
+    root,
+    tier,
+    standIn: vi.fn(),
+  } as unknown as Stage;
+};
+
+const makeCtx = (): Ctx => ({ config }) as unknown as Ctx;
+
+const makeFrame = (tier: Stage["tier"], frame = 0): FrameInfo => ({
+  tick: frame,
+  shutter: 0,
+  next: null,
+  frame,
+  seed: config.seed,
+  tier,
+  diagnostic: "none",
+  captions: false,
+});
+
+const emptyInputs = (presses: string[] = []): Inputs =>
+  ({
+    presses,
+  }) as unknown as Inputs;
+
+const makeWorldWithAll18Props = (opts?: {
+  heldBy?: "left" | "right" | null;
+  lampLevel?: number;
+}): World => {
+  const w = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+  const level = opts?.lampLevel ?? 1;
+  w.room.lamp.level = level;
+  w.room.lamp.on = level > 0;
+  w.things.list.push({
+    id: "house_card.0",
+    kind: "house_card",
+    p: [0.055, TABLE.feltY, 0.29],
+    q: [0, 0, 0, 1],
+    v: [0, 0, 0],
+    w: [0, 0, 0],
+    asleep: true,
+    heldBy: opts?.heldBy ?? null,
+    where: opts?.heldBy ? "hand" : "table",
+    owner: "You",
+    data: {},
+  });
+  SHOP_ITEMS.forEach((item, idx) => {
+    w.shop.bought.push({ item: item.id, tick: 10 + idx });
+    const slot = ACTIVE_PROP_SLOTS[idx];
+    w.things.list.push({
+      id: `prop.${item.id}`,
+      kind: item.id,
+      p: [slot.x, TABLE.feltY, slot.z],
+      q: [0, 0, 0, 1],
+      v: [0, 0, 0],
+      w: [0, 0, 0],
+      asleep: true,
+      heldBy: null,
+      where: "table",
+      owner: "You",
+      data: {},
+    });
+  });
+  return w;
+};
+
+interface TransformSnapshot {
+  readonly position: readonly [number, number, number];
+  readonly quaternion: readonly [number, number, number, number];
+  readonly scale: readonly [number, number, number];
+  readonly matrixWorld: readonly number[];
+  readonly boxMin: readonly [number, number, number];
+  readonly boxMax: readonly [number, number, number];
+}
+
+const snapshotObjectTransform = (obj: THREE.Object3D): TransformSnapshot => {
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj);
+  return {
+    position: [obj.position.x, obj.position.y, obj.position.z],
+    quaternion: [obj.quaternion.x, obj.quaternion.y, obj.quaternion.z, obj.quaternion.w],
+    scale: [obj.scale.x, obj.scale.y, obj.scale.z],
+    matrixWorld: Array.from(obj.matrixWorld.elements),
+    boxMin: [box.min.x, box.min.y, box.min.z],
+    boxMax: [box.max.x, box.max.y, box.max.z],
+  };
+};
+
+const expectTransformParity = (
+  actual: TransformSnapshot,
+  expected: TransformSnapshot,
+  label: string,
+): void => {
+  for (let i = 0; i < 3; i++) {
+    expect(actual.position[i], `${label}.position[${i}]`).toBeCloseTo(expected.position[i], 10);
+    expect(actual.scale[i], `${label}.scale[${i}]`).toBeCloseTo(expected.scale[i], 10);
+    expect(actual.boxMin[i], `${label}.boxMin[${i}]`).toBeCloseTo(expected.boxMin[i], 10);
+    expect(actual.boxMax[i], `${label}.boxMax[${i}]`).toBeCloseTo(expected.boxMax[i], 10);
+  }
+  for (let i = 0; i < 4; i++) {
+    expect(actual.quaternion[i], `${label}.quaternion[${i}]`).toBeCloseTo(expected.quaternion[i], 10);
+  }
+  for (let i = 0; i < 16; i++) {
+    expect(actual.matrixWorld[i], `${label}.matrixWorld[${i}]`).toBeCloseTo(expected.matrixWorld[i], 10);
+  }
+};
+
+interface MaterialResponseEntry {
+  readonly meshPath: string;
+  readonly materialIndex: number;
+  readonly type: string;
+  readonly colorHex: number;
+  readonly roughness: number;
+  readonly metalness: number;
+  readonly emissiveHex: number;
+  readonly emissiveIntensity: number;
+  readonly hasEmissiveMap: boolean;
+  readonly transparent: boolean;
+  readonly opacity: number;
+  readonly side: THREE.Side;
+  readonly vertexColors: boolean;
+  readonly toneMapped: boolean;
+  readonly hasMap: boolean;
+  readonly mapColorSpace: string | null;
+}
+
+const snapshotMaterials = (root: THREE.Object3D): MaterialResponseEntry[] => {
+  const entries: MaterialResponseEntry[] = [];
+  let meshIdx = 0;
+  root.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const meshPath = `${mesh.parent?.name ?? "root"}/${mesh.name || `mesh#${meshIdx}`}`;
+    meshIdx += 1;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    mats.forEach((m, materialIndex) => {
+      const std = m as THREE.MeshStandardMaterial;
+      entries.push({
+        meshPath,
+        materialIndex,
+        type: std.type,
+        colorHex: std.color.getHex(),
+        roughness: std.roughness,
+        metalness: std.metalness,
+        emissiveHex: std.emissive.getHex(),
+        emissiveIntensity: std.emissiveIntensity,
+        hasEmissiveMap: std.emissiveMap !== null,
+        transparent: std.transparent,
+        opacity: std.opacity,
+        side: std.side,
+        vertexColors: std.vertexColors,
+        toneMapped: std.toneMapped,
+        hasMap: std.map !== null,
+        mapColorSpace: std.map ? std.map.colorSpace : null,
+      });
+    });
+  });
+  return entries;
+};
+
+describe("Shop Pass 28: 4-cycle film <-> rough tier-switch rebuild, GPU disposal & spatial anchor parity", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("disposes 100% of geometries, materials, and canvas textures, detaches all scene children, is double-dispose idempotent, and allocates 0 GPU resources on post-dispose draw() across 4 film -> rough -> film -> rough cycles", () => {
+    const canvasEnv = installMockDocumentCanvas();
+    const tracker = trackDisposals();
+
+    try {
+      // Shared stage whose tier toggles film -> rough -> film -> rough
+      const stage = makeStage("film");
+      const standIn = new THREE.Mesh(
+        new THREE.BoxGeometry(0.19, 0.002, 0.125),
+        new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      );
+      standIn.name = "every house_card";
+      stage.root.add(standIn);
+
+      const openState: HouseCardState = {
+        open: true,
+        pickedUpTonight: true,
+        category: "Buy it again",
+        view: "grid",
+        selectedItemId: null,
+      };
+      const detailState: HouseCardState = {
+        open: true,
+        pickedUpTonight: true,
+        category: "Bad ideas",
+        view: "detail",
+        selectedItemId: "flare",
+        detailFocus: "buy",
+      };
+
+      for (let cycle = 0; cycle < TIER_CYCLE.length; cycle++) {
+        const tier = TIER_CYCLE[cycle];
+        (stage as { tier: Stage["tier"] }).tier = tier;
+        const frame = makeFrame(tier, cycle);
+        const drawer = buildShopScene(stage, makeCtx());
+
+        // Verify tier-specific House Card canvas texture dimensions & anisotropy
+        const cardMats = drawer.cardMesh.material as THREE.MeshStandardMaterial[];
+        const faceTex = cardMats[2].map as THREE.CanvasTexture;
+        expect(faceTex, `cycle ${cycle} (${tier}) card face texture`).toBeInstanceOf(THREE.CanvasTexture);
+        expect(faceTex.anisotropy).toBe(tier === "rough" ? 2 : 8);
+        const faceCanvas = faceTex.image as HTMLCanvasElement;
+        expect(faceCanvas.width).toBe(tier === "rough" ? 512 : 1024);
+
+        // Draw with all 18 props active and House Card open on felt, then held in hand
+        const worldOpen = makeWorldWithAll18Props({ heldBy: null });
+        drawer.draw(worldOpen, frame, openState, 250);
+        expect(drawer.activePropsGroup.children.length).toBe(18);
+        expect(standIn.visible).toBe(false);
+
+        const worldHeld = makeWorldWithAll18Props({ heldBy: cycle % 2 === 0 ? "left" : "right" });
+        drawer.draw(worldHeld, frame, detailState, 250);
+        expect(drawer.activePropsGroup.children.length).toBe(18);
+
+        // Snapshot 100% of live GPU resources owned by this cycle's shop scene
+        const snap = collectResources(drawer.group);
+        expect(snap.geometries.size).toBeGreaterThanOrEqual(19);
+        expect(snap.materials.size).toBeGreaterThanOrEqual(20);
+        // 1 House Card CanvasTexture + 5 prop procedural CanvasTextures (tonic, extinguisher, whiskey_bottle, beer, dice)
+        expect(snap.textures.size).toBe(6);
+
+        // Teardown this cycle
+        drawer.dispose();
+
+        // 100% of geometries, materials, and textures disposed exactly once
+        for (const g of snap.geometries) {
+          expect(tracker.geoCounts.get(g), `cycle ${cycle} (${tier}) geometry dispose count`).toBe(1);
+        }
+        for (const m of snap.materials) {
+          expect(tracker.matCounts.get(m), `cycle ${cycle} (${tier}) material dispose count`).toBe(1);
+        }
+        for (const t of snap.textures) {
+          expect(tracker.texCounts.get(t), `cycle ${cycle} (${tier}) texture dispose count`).toBe(1);
+        }
+
+        // 100% of shop scene children detached and stand-in restored
+        expect(stage.root.getObjectByName("shop.scene")).toBeUndefined();
+        expect(stage.root.children).toEqual([standIn]);
+        expect(standIn.visible).toBe(true);
+        expect(drawer.group.parent).toBeNull();
+        expect(drawer.group.children.length).toBe(0);
+        expect(drawer.activePropsGroup.parent).toBeNull();
+        expect(drawer.activePropsGroup.children.length).toBe(0);
+        expect(drawer.cardMesh.parent).toBeNull();
+        expect(drawer.cardMesh.visible).toBe(false);
+
+        // Double-dispose (and triple-dispose) idempotency
+        const disposalsAfterFirst = tracker.totalDisposals();
+        expect(() => drawer.dispose()).not.toThrow();
+        expect(() => drawer.dispose()).not.toThrow();
+        expect(tracker.totalDisposals()).toBe(disposalsAfterFirst);
+
+        // Post-dispose draw() & raycast calls allocate 0 GPU resources and throw 0 errors
+        const canvasesBeforePostDraw = canvasEnv.canvasCreateCount();
+        const redrawsBeforePostDraw = drawer.canvasRedrawCount;
+        const raycaster = new THREE.Raycaster(
+          new THREE.Vector3(0, 1.5, 0.24),
+          new THREE.Vector3(0, -1, 0),
+        );
+        for (let i = 0; i < 4; i++) {
+          expect(() => drawer.draw(worldOpen, frame, openState, 250)).not.toThrow();
+          expect(() => drawer.draw(worldHeld, frame, detailState, 250)).not.toThrow();
+          expect(drawer.hitTestRay(raycaster, openState)).toEqual({ kind: "none", hitMesh: false });
+          expect(drawer.hoverFromRay(raycaster, { ...openState })).toEqual({ kind: "none", hitMesh: false });
+        }
+        expect(canvasEnv.canvasCreateCount()).toBe(canvasesBeforePostDraw);
+        expect(drawer.canvasRedrawCount).toBe(redrawsBeforePostDraw);
+        expect(tracker.totalDisposals()).toBe(disposalsAfterFirst);
+        expect(stage.root.children).toEqual([standIn]);
+        expect(drawer.group.children.length).toBe(0);
+        expect(drawer.activePropsGroup.children.length).toBe(0);
+      }
+
+      // Clean up the test stand-in itself
+      standIn.geometry.dispose();
+      (standIn.material as THREE.Material).dispose();
+    } finally {
+      tracker.restore();
+      canvasEnv.restore();
+    }
+  });
+
+  it("rebuilds cleanly through shopSystem across 4 film -> rough -> film -> rough cycles, handles overlapping async builds, double-dispose, and post-dispose draw()", async () => {
+    const canvasEnv = installMockDocumentCanvas();
+    const tracker = trackDisposals();
+
+    try {
+      const sys = shopSystem({ config });
+      const world = makeWorldWithAll18Props({ heldBy: "right" });
+      const ctx = makeCtx();
+      sys.init(world, ctx);
+      sys.step(world, emptyInputs(["shop.card.pick"]), 1, ctx);
+      // Restore all 18 bought props on world.shop.bought so every build spawns all 18 props
+      world.shop.bought = SHOP_ITEMS.map((item, idx) => ({ item: item.id, tick: 10 + idx }));
+
+      const stage = makeStage("film");
+      let prevSnap: ResourceSnapshot | null = null;
+
+      for (let cycle = 0; cycle < TIER_CYCLE.length; cycle++) {
+        const tier = TIER_CYCLE[cycle];
+        (stage as { tier: Stage["tier"] }).tier = tier;
+        await sys.build!(stage, ctx);
+
+        // Previous cycle's resources were 100% disposed on rebuild
+        if (prevSnap) {
+          for (const g of prevSnap.geometries) expect(tracker.geoCounts.get(g)).toBe(1);
+          for (const m of prevSnap.materials) expect(tracker.matCounts.get(m)).toBe(1);
+          for (const t of prevSnap.textures) expect(tracker.texCounts.get(t)).toBe(1);
+        }
+
+        // Only 1 active shop.scene attached to stage.root
+        expect(stage.root.children.length).toBe(1);
+        const shopGroup = stage.root.getObjectByName("shop.scene")!;
+        expect(shopGroup).toBeDefined();
+
+        sys.draw!(world, makeFrame(tier, cycle));
+        const activeProps = shopGroup.getObjectByName("shop.active.props") as THREE.Group;
+        expect(activeProps.children.length).toBe(18);
+
+        prevSnap = collectResources(shopGroup);
+        expect(prevSnap.textures.size).toBe(6);
+      }
+
+      // Overlapping concurrent tier-switch builds (film superseded by rough) leak 0 resources
+      const overlapStageA = makeStage("film");
+      const overlapStageB = makeStage("rough");
+      const buildA = sys.build!(overlapStageA, ctx);
+      const buildB = sys.build!(overlapStageB, ctx);
+      await Promise.all([buildA, buildB]);
+
+      // Final cycle before overlap was disposed
+      if (prevSnap) {
+        for (const g of prevSnap.geometries) expect(tracker.geoCounts.get(g)).toBe(1);
+        for (const m of prevSnap.materials) expect(tracker.matCounts.get(m)).toBe(1);
+        for (const t of prevSnap.textures) expect(tracker.texCounts.get(t)).toBe(1);
+      }
+      expect(stage.root.children.length).toBe(0);
+      expect(overlapStageA.root.children.length).toBe(0);
+      expect(overlapStageB.root.children.length).toBe(1);
+
+      sys.draw!(world, makeFrame("rough", 99));
+      const finalSnap = collectResources(overlapStageB.root);
+      expect(finalSnap.textures.size).toBe(6);
+
+      // Teardown + double-dispose + post-dispose draw()
+      sys.dispose();
+      for (const g of finalSnap.geometries) expect(tracker.geoCounts.get(g)).toBe(1);
+      for (const m of finalSnap.materials) expect(tracker.matCounts.get(m)).toBe(1);
+      for (const t of finalSnap.textures) expect(tracker.texCounts.get(t)).toBe(1);
+      expect(overlapStageB.root.children.length).toBe(0);
+
+      const disposalsAfterDispose = tracker.totalDisposals();
+      const canvasesAfterDispose = canvasEnv.canvasCreateCount();
+      expect(() => sys.dispose()).not.toThrow();
+      expect(() => sys.draw!(world, makeFrame("rough", 100))).not.toThrow();
+      expect(tracker.totalDisposals()).toBe(disposalsAfterDispose);
+      expect(canvasEnv.canvasCreateCount()).toBe(canvasesAfterDispose);
+      expect(overlapStageB.root.children.length).toBe(0);
+    } finally {
+      tracker.restore();
+      canvasEnv.restore();
+    }
+  });
+
+  it("maintains bit-for-bit identical spatial anchors (House Card felt/held transforms, raycast UV hit points, all 18 prop placements, and resolveSoundPlacement coordinates) across film <-> rough and all 4 rebuilds", async () => {
+    const canvasEnv = installMockDocumentCanvas();
+
+    try {
+      const closedState: HouseCardState = {
+        open: false,
+        pickedUpTonight: false,
+        category: "Buy it again",
+        view: "grid",
+        selectedItemId: null,
+      };
+      const openGridState: HouseCardState = {
+        open: true,
+        pickedUpTonight: true,
+        category: "Fun and games",
+        view: "grid",
+        selectedItemId: null,
+      };
+      const openDetailState: HouseCardState = {
+        open: true,
+        pickedUpTonight: true,
+        category: "Bad ideas",
+        view: "detail",
+        selectedItemId: "boombox",
+        detailFocus: "buy",
+      };
+
+      const soundSources: readonly string[] = [
+        "player.cheek",
+        "player.shoulder",
+        "seat:You",
+        "house_card",
+        "Sal",
+        "Vince",
+        "Donnie",
+        "dartboard",
+        "wall",
+        "floor",
+        ...SHOP_ITEMS.map((it) => it.id),
+      ];
+
+      interface AnchorSnapshot {
+        cardClosed: TransformSnapshot;
+        cardOpenFelt: TransformSnapshot;
+        cardHeldLeft: TransformSnapshot;
+        cardHeldRight: TransformSnapshot;
+        props: Map<ShopItemId, TransformSnapshot>;
+        raycastHits: { press: string; worldPoint: [number, number, number] }[];
+        soundPlacements: Map<string, { source: string | null; at: readonly [number, number, number] }>;
+        emittedSoundCoords: readonly { id: string; source: string | null; at?: readonly [number, number, number] }[];
+      }
+
+      let baseline: AnchorSnapshot | null = null;
+      const stage = makeStage("film");
+
+      for (let cycle = 0; cycle < TIER_CYCLE.length; cycle++) {
+        const tier = TIER_CYCLE[cycle];
+        (stage as { tier: Stage["tier"] }).tier = tier;
+        const frame = makeFrame(tier, cycle);
+        const drawer = buildShopScene(stage, makeCtx());
+
+        // 1. Closed on felt
+        const worldFelt = makeWorldWithAll18Props({ heldBy: null });
+        drawer.draw(worldFelt, frame, closedState, 250);
+        const cardClosed = snapshotObjectTransform(drawer.cardMesh);
+
+        // 2. Open on felt + all 18 prop placements
+        drawer.draw(worldFelt, frame, openGridState, 250);
+        const cardOpenFelt = snapshotObjectTransform(drawer.cardMesh);
+
+        const props = new Map<ShopItemId, TransformSnapshot>();
+        expect(drawer.activePropsGroup.children.length).toBe(18);
+        for (let i = 0; i < SHOP_ITEMS.length; i++) {
+          const id = SHOP_ITEMS[i].id;
+          const propObj = drawer.activePropsGroup.children[i];
+          expect(propObj.name).toBe(`shop.prop.${id}`);
+          props.set(id, snapshotObjectTransform(propObj));
+        }
+
+        // 3. House Card 3D raycast UV hit parity on Grid + Detail layouts
+        const raycastHits: { press: string; worldPoint: [number, number, number] }[] = [];
+        const testLayoutHits = (state: HouseCardState): void => {
+          drawer.draw(worldFelt, frame, state, 250);
+          const layout = getHouseCardLayout(state, config);
+          const cardNormal = new THREE.Vector3(0, 1, 0)
+            .applyQuaternion(drawer.cardMesh.getWorldQuaternion(new THREE.Quaternion()))
+            .normalize();
+          for (const region of layout.regions) {
+            const u = (region.uv[0] + region.uv[2]) * 0.5;
+            const v = (region.uv[1] + region.uv[3]) * 0.5;
+            const target = houseCardUvToWorldPoint(drawer.cardMesh, u, v);
+            const origin = target.clone().addScaledVector(cardNormal, 0.25);
+            const raycaster = new THREE.Raycaster(origin, cardNormal.clone().negate());
+            const hit = drawer.hitTestRay(raycaster, state);
+            expect(hit.hitMesh, `cycle ${cycle} (${tier}) hit ${region.press}`).toBe(true);
+            expect(hit.press, `cycle ${cycle} (${tier}) press ${region.press}`).toBe(region.press);
+            raycastHits.push({
+              press: hit.press!,
+              worldPoint: [hit.point!.x, hit.point!.y, hit.point!.z],
+            });
+          }
+        };
+        testLayoutHits(openGridState);
+        testLayoutHits(openDetailState);
+
+        // 4. Held in left & right hand
+        const worldLeft = makeWorldWithAll18Props({ heldBy: "left" });
+        drawer.draw(worldLeft, frame, openGridState, 250);
+        const cardHeldLeft = snapshotObjectTransform(drawer.cardMesh);
+
+        const worldRight = makeWorldWithAll18Props({ heldBy: "right" });
+        drawer.draw(worldRight, frame, openGridState, 250);
+        const cardHeldRight = snapshotObjectTransform(drawer.cardMesh);
+
+        // 5. resolveSoundPlacement direct parity for every sound source
+        const soundPlacements = new Map<string, { source: string | null; at: readonly [number, number, number] }>();
+        for (const src of soundSources) {
+          const resolved = resolveSoundPlacement(src, worldFelt, config);
+          soundPlacements.set(src, { source: resolved.source, at: [...resolved.at] });
+        }
+
+        // 6. Live shopSystem sound event placement parity across rebuilds
+        const sys = shopSystem({ config });
+        const liveWorld = makeWorldWithAll18Props({ heldBy: null });
+        const sysStage = makeStage(tier);
+        const liveCtx = makeCtx();
+        sys.init(liveWorld, liveCtx);
+        await sys.build!(sysStage, liveCtx);
+        sys.step(liveWorld, emptyInputs(["shop.card.pick", "shop.buy:lighter"]), 2, liveCtx);
+        sys.draw!(liveWorld, frame);
+        const emittedSoundCoords = liveWorld.sound.events.map((ev) => ({
+          id: ev.id,
+          source: ev.source,
+          at: ev.at ? ([ev.at[0], ev.at[1], ev.at[2]] as const) : undefined,
+        }));
+        expect(emittedSoundCoords.length).toBeGreaterThan(0);
+        sys.dispose();
+
+        const current: AnchorSnapshot = {
+          cardClosed,
+          cardOpenFelt,
+          cardHeldLeft,
+          cardHeldRight,
+          props,
+          raycastHits,
+          soundPlacements,
+          emittedSoundCoords,
+        };
+
+        if (!baseline) {
+          baseline = current;
+        } else {
+          expectTransformParity(current.cardClosed, baseline.cardClosed, `cycle${cycle}(${tier}).cardClosed`);
+          expectTransformParity(current.cardOpenFelt, baseline.cardOpenFelt, `cycle${cycle}(${tier}).cardOpenFelt`);
+          expectTransformParity(current.cardHeldLeft, baseline.cardHeldLeft, `cycle${cycle}(${tier}).cardHeldLeft`);
+          expectTransformParity(current.cardHeldRight, baseline.cardHeldRight, `cycle${cycle}(${tier}).cardHeldRight`);
+
+          for (const item of SHOP_ITEMS) {
+            expectTransformParity(
+              current.props.get(item.id)!,
+              baseline.props.get(item.id)!,
+              `cycle${cycle}(${tier}).prop.${item.id}`,
+            );
+          }
+
+          expect(current.raycastHits.length).toBe(baseline.raycastHits.length);
+          for (let i = 0; i < baseline.raycastHits.length; i++) {
+            expect(current.raycastHits[i].press).toBe(baseline.raycastHits[i].press);
+            for (let k = 0; k < 3; k++) {
+              expect(current.raycastHits[i].worldPoint[k]).toBeCloseTo(
+                baseline.raycastHits[i].worldPoint[k],
+                10,
+              );
+            }
+          }
+
+          for (const src of soundSources) {
+            const act = current.soundPlacements.get(src)!;
+            const exp = baseline.soundPlacements.get(src)!;
+            expect(act.source, `cycle${cycle}(${tier}).sound.${src}.source`).toBe(exp.source);
+            for (let k = 0; k < 3; k++) {
+              expect(act.at[k], `cycle${cycle}(${tier}).sound.${src}.at[${k}]`).toBeCloseTo(exp.at[k], 10);
+            }
+          }
+
+          expect(current.emittedSoundCoords).toEqual(baseline.emittedSoundCoords);
+        }
+
+        drawer.dispose();
+      }
+    } finally {
+      canvasEnv.restore();
+    }
+  });
+
+  it("produces identical ?lamp=0 and lampLevel = 0, 0.5, 1 material & lighting responses before and after every film <-> rough tier switch", () => {
+    const canvasEnv = installMockDocumentCanvas();
+
+    try {
+      const lampLevels: readonly number[] = [0, 0.5, 1];
+      const openState: HouseCardState = {
+        open: true,
+        pickedUpTonight: true,
+        category: "Buy it again",
+        view: "grid",
+        selectedItemId: null,
+      };
+
+      interface LampLevelSnapshot {
+        readonly lampIntensity: number;
+        readonly lampCastShadow: boolean;
+        readonly wideIntensity: number;
+        readonly bounceIntensity: number;
+        readonly neonIntensity: number;
+        readonly fillIntensity: number;
+        readonly menIntensities: Record<string, { top: number; fill: number }>;
+        readonly materials: MaterialResponseEntry[];
+      }
+
+      const baselineByLamp = new Map<number, LampLevelSnapshot>();
+      const stage = makeStage("film");
+      const lights = buildLights(stage.root, [1.2, 2.0, -1.9]);
+
+      for (let cycle = 0; cycle < TIER_CYCLE.length; cycle++) {
+        const tier = TIER_CYCLE[cycle];
+        (stage as { tier: Stage["tier"] }).tier = tier;
+        const frame = makeFrame(tier, cycle);
+        const drawer = buildShopScene(stage, makeCtx());
+
+        for (const lampLevel of lampLevels) {
+          lights.set({ lamp: lampLevel, neon: 1, bulb: [0, 1.61, 0], pivot: [0, 2.4, 0] }, frame);
+          const world = makeWorldWithAll18Props({ heldBy: cycle % 2 === 0 ? null : "left", lampLevel });
+          drawer.draw(world, frame, openState, 250);
+
+          // Zero rogue lights injected by shop scene
+          const rogueLights: string[] = [];
+          drawer.group.traverse((obj) => {
+            if ((obj as THREE.Light).isLight) rogueLights.push(obj.name || obj.type);
+          });
+          expect(rogueLights, `cycle ${cycle} (${tier}) lamp=${lampLevel} rogue lights`).toEqual([]);
+
+          const materials = snapshotMaterials(drawer.group);
+          expect(materials.length).toBeGreaterThan(20);
+
+          // Strict PBR + ?lamp=0 emissive discipline on every mesh material
+          for (const entry of materials) {
+            expect(entry.type, `${entry.meshPath} must be MeshStandardMaterial`).toBe("MeshStandardMaterial");
+            expect(entry.emissiveHex, `${entry.meshPath} emissive must be 0x000000`).toBe(0x000000);
+            expect(entry.hasEmissiveMap, `${entry.meshPath} emissiveMap must be null`).toBe(false);
+            expect(entry.toneMapped, `${entry.meshPath} must remain toneMapped`).toBe(true);
+            if (entry.hasMap) {
+              expect(entry.mapColorSpace, `${entry.meshPath} map colorSpace`).toBe(THREE.SRGBColorSpace);
+            }
+          }
+
+          const bounce = lights.group.getObjectByName("world.light.lamp-bounce") as THREE.Light;
+          const fill = lights.group.getObjectByName("world.light.fill") as THREE.Light;
+          const expectedStrengths = liveStrengths({ lamp: lampLevel, neon: 1 });
+
+          expect(lights.lamp.intensity).toBeCloseTo(expectedStrengths.lamp, 12);
+          expect(lights.lamp.castShadow).toBe(lampLevel > 0);
+          expect(lights.wide.intensity).toBeCloseTo(expectedStrengths.wide, 12);
+          expect(bounce.intensity).toBeCloseTo(expectedStrengths.bounce, 12);
+
+          const menIntensities: Record<string, { top: number; fill: number }> = {};
+          for (const seat of SEAT_NAMES) {
+            menIntensities[seat] = {
+              top: lights.men[seat].top.intensity,
+              fill: lights.men[seat].fill.intensity,
+            };
+            if (lampLevel === 0) {
+              expect(lights.men[seat].top.intensity).toBe(0);
+              expect(lights.men[seat].fill.intensity).toBe(0);
+            } else {
+              expect(lights.men[seat].top.intensity).toBeGreaterThan(0);
+              expect(lights.men[seat].fill.intensity).toBeGreaterThan(0);
+            }
+          }
+
+          const current: LampLevelSnapshot = {
+            lampIntensity: lights.lamp.intensity,
+            lampCastShadow: lights.lamp.castShadow,
+            wideIntensity: lights.wide.intensity,
+            bounceIntensity: bounce.intensity,
+            neonIntensity: lights.neon.intensity,
+            fillIntensity: fill.intensity,
+            menIntensities,
+            materials,
+          };
+
+          const base = baselineByLamp.get(lampLevel);
+          if (!base) {
+            baselineByLamp.set(lampLevel, current);
+          } else {
+            expect(current.lampIntensity).toBeCloseTo(base.lampIntensity, 12);
+            expect(current.lampCastShadow).toBe(base.lampCastShadow);
+            expect(current.wideIntensity).toBeCloseTo(base.wideIntensity, 12);
+            expect(current.bounceIntensity).toBeCloseTo(base.bounceIntensity, 12);
+            expect(current.neonIntensity).toBeCloseTo(base.neonIntensity, 12);
+            expect(current.fillIntensity).toBeCloseTo(base.fillIntensity, 12);
+            expect(current.menIntensities).toEqual(base.menIntensities);
+            expect(current.materials).toEqual(base.materials);
+          }
+        }
+
+        drawer.dispose();
+        // Lights group remains intact on stage.root while shop.scene is completely detached
+        expect(stage.root.getObjectByName("shop.scene")).toBeUndefined();
+        expect(stage.root.children).toEqual([lights.group]);
+      }
+    } finally {
+      canvasEnv.restore();
+    }
+  });
+});

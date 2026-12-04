@@ -20,7 +20,7 @@ One rule over all of it: **the state changes only at a tick, from the seed and t
 | `world.talk` | `src/talk` | `started` (lines begun this tick), `speaking`, `said`, `memory` |
 | `world.sound` | `src/sound` | `events`: the log. Any system adds a row with `addSound(world, row)`; nobody writes it another way |
 | `world.ui` | `src/ui` | `captionsOn`, `captions`, `helpOpen`, `handName`, `watchUp`, `screen` |
-| `world.shop` | `src/shop` (Phase 6) | `cardOpen`, `bought` |
+| `world.shop` | `src/shop` (Phase 6) | `cardOpen`, `bought`, `spends` (this tick's spends for `game` to take), `temper` (`Sal`, `Vince`, `Donnie` 0..3), `vinceDodging`, `boomboxPlaying` |
 
 Lists marked "this tick" (`game.happenings`, `hands.moves`, `hands.presses`, `talk.started`) are emptied by their owner at the start of its own step, then filled. Because of the fixed order below, every later system sees them the same tick; an earlier system sees them the next tick.
 
@@ -53,7 +53,7 @@ interface System {
 }
 ```
 
-The order every tick, fixed: **inputs, hands, things, moves, game, men, room, talk, sound, ui** (`SYSTEM_ORDER`). `moves` is the move reader of `src/hands`; `sound` is the sound events. Several systems may share a slot (the three men: sal, vince, donnie, in that order). The engine sets `world.tick = tick + 1` after the last system.
+The order every tick, fixed: **inputs, hands, things, moves, game, men, room, shop, talk, sound, ui** (`SYSTEM_ORDER`). `moves` is the move reader of `src/hands`; `sound` is the sound events. Several systems may share a slot (the three men: sal, vince, donnie, in that order). The engine sets `world.tick = tick + 1` after the last system.
 
 `ctx` is `{ config, random, clock }` and nothing else. `ctx.random.stream("<your system name>.<anything>")` is yours; never take another system's stream. `ctx.clock` holds the numbers (`tickHz` and the rest); seconds become ticks with `Math.round(seconds * ctx.clock.tickHz)`, at least 1.
 
