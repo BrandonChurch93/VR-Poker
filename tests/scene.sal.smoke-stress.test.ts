@@ -602,9 +602,11 @@ describe("Call 258: Cigar smoke anchor continuity, lamp-out dark-room check, 20-
 
           const baseIntensity = emberMats[0]!.emissiveIntensity;
           const baseEmissive = emberMats[0]!.emissive.clone();
-          expect(baseIntensity).toBeCloseTo(1, 5);
-          expect(baseEmissive.r).toBeGreaterThan(baseEmissive.g);
-          expect(baseEmissive.g).toBeGreaterThan(baseEmissive.b);
+          // Ruling B356 (Dec 4, 4:17 PM MT): head file clay_ember.001 is source for cigar look (emissiveStrength 2.4 + emissiveMap);
+          // scene holds puff glow relative to that base.
+          expect(baseIntensity).toBeCloseTo(2.4, 4);
+          expect(emberMats[0]!.emissiveMap).not.toBeNull();
+          expect(baseEmissive.getHex()).not.toBe(0);
 
           // Mid-puff flares ember
           man.drawAt(world, 60, { play: { name: "sal.action.idle-at-the-table.1", step: 15 } });
