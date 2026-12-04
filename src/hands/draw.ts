@@ -30,7 +30,14 @@ const UP = new THREE.Vector3(0, 1, 0);
 const makeHand = (side: HandSide): DrawnHand => {
   const group = new THREE.Group();
   group.name = `hands.${side}-hand`;
-  const material = new THREE.MeshBasicMaterial({ color: COLOUR[side] });
+  const material = new THREE.MeshStandardMaterial({
+    color: COLOUR[side],
+    roughness: 0.9,
+    metalness: 0,
+    envMapIntensity: 1,
+    emissive: 0x000000,
+    emissiveIntensity: 0,
+  });
   const ball = new THREE.SphereGeometry(DRAWN.jointRadiusM, 10, 8);
   ball.computeBoundingBox();
   ball.computeBoundingSphere();
@@ -40,12 +47,16 @@ const makeHand = (side: HandSide): DrawnHand => {
   const joints = JOINT_NAMES.map((name) => {
     const m = new THREE.Mesh(ball, material);
     m.name = `${side}.${name}`;
+    m.castShadow = true;
+    m.receiveShadow = true;
     group.add(m);
     return m;
   });
   const bones = BONES.map(([a, b]) => {
     const m = new THREE.Mesh(stick, material);
     m.name = `${side}.bone.${JOINT_NAMES[a]}.${JOINT_NAMES[b]}`;
+    m.castShadow = true;
+    m.receiveShadow = true;
     group.add(m);
     return m;
   });
@@ -54,14 +65,26 @@ const makeHand = (side: HandSide): DrawnHand => {
   palmGeo.computeBoundingSphere();
   const palm = new THREE.Mesh(palmGeo, material);
   palm.name = `${side}.palm`;
+  palm.castShadow = true;
+  palm.receiveShadow = true;
   group.add(palm);
   if (side === "left") {
     // the watch, on the back of the left wrist: a child of the palm so it turns with the wrist
     const watchGeo = new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]);
     watchGeo.computeBoundingBox();
     watchGeo.computeBoundingSphere();
-    const watch = new THREE.Mesh(watchGeo, new THREE.MeshBasicMaterial({ color: COLOUR.watch }));
+    const watchMaterial = new THREE.MeshStandardMaterial({
+      color: COLOUR.watch,
+      roughness: 0.45,
+      metalness: 0.35,
+      envMapIntensity: 1,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+    });
+    const watch = new THREE.Mesh(watchGeo, watchMaterial);
     watch.name = "left.watch";
+    watch.castShadow = true;
+    watch.receiveShadow = true;
     watch.position.set(DRAWN.watchAtM[0] - DRAWN.palmAtM[0], DRAWN.watchAtM[1] - DRAWN.palmAtM[1], DRAWN.watchAtM[2] - DRAWN.palmAtM[2]);
     palm.add(watch);
   }

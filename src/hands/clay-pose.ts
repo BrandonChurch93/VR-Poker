@@ -48,8 +48,9 @@ const getScratch = (rig: ClayHandRig): ClayScratch => {
 
 /**
  * Captures the rest-pose bone map and quaternions of a loaded clay-hand GLB root,
- * precomputes finite geometry bounds, and disables frustum culling on every SkinnedMesh
- * so bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
+ * precomputes finite geometry bounds, enables shadow casting/receiving on every mesh,
+ * and disables frustum culling on every SkinnedMesh so bone-deformed hands, cuffs,
+ * and the left wrist watch never falsely pop out in VR.
  */
 export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
   const bones: Record<string, THREE.Bone> = {};
@@ -63,6 +64,8 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
     }
     const mesh = o as THREE.Mesh;
     if (mesh.isMesh) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
       const geo = mesh.geometry;
       if (geo) {
         if (!geo.boundingBox && typeof geo.computeBoundingBox === "function") geo.computeBoundingBox();
