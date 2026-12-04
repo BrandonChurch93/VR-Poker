@@ -43,6 +43,7 @@ if not os.path.isdir(_sal_heads_dir):
 if _sal_heads_dir not in sys.path:
     sys.path.insert(0, _sal_heads_dir)
 import try2_head as TRY2  # noqa: E402
+import retarget_68_shapes as RETARGET  # noqa: E402
 
 T0 = time.perf_counter()
 ARGV = sys.argv[sys.argv.index("--") + 1:]
@@ -50,6 +51,8 @@ CONFIG_PATH, MAN, TEMPLATE, OUT = ARGV[:4]
 FLAGS = set(ARGV[4:])
 SAMPLES = [int(f.split("=")[1]) for f in FLAGS if f.startswith("--samples=")]          # fewer samples for a quick look
 SPEECH_SET = ([f.split("=")[1] for f in FLAGS if f.startswith("--speech-set=")] or ["units"])[0]   # which set carries the 15 names
+TARGET_FORM = ([f.split("=", 1)[1] for f in FLAGS if f.startswith("--target-form=")] or ["sal_alt"])[0]
+_RETARGET_OBJ = None
 CFG = json.load(open(CONFIG_PATH))
 LOOK = json.load(open(os.path.join(HERE, "look.json")))
 SPEECH = json.load(open(os.path.join(HERE, "speech_from_units.json")))
@@ -406,7 +409,7 @@ def clay(name, rgb, vertex_colour=False, rough=0.8, coat=0.0, coat_rough=0.05, e
     return m
 
 
-def with_modifier(H, parts, kind, **kw):
+def with_modifier(H, parts, kind, protect_mask=None, **kw):
     """run a Blender modifier over the head's points; returns (evaluate(coords), cleanup)."""
     sel = np.where(np.isin(H["part"], parts))[0]
     remap = -np.ones(len(H["part"]), dtype=np.int64)
@@ -417,6 +420,12 @@ def with_modifier(H, parts, kind, **kw):
     ob = new_object("tmp", H["verts"][sel], [tuple(remap[list(p)]) for _, p in pp],
                     [H["uvs"][i] for i, _ in pp] if H["uvs"] else None, mats,
                     [order.index(H["part"][p[0]]) for _, p in pp])
+    if protect_mask is not None and kind == "DECIMATE":
+        vg = ob.vertex_groups.new(name="protect")
+        pm_sel = protect_mask[sel]
+        for idx_local in np.where(pm_sel > 0.01)[0]:
+            vg.add([int(idx_local)], float(pm_sel[idx_local]), "REPLACE")
+        kw = dict(kw, vertex_group="protect", invert_vertex_group=True, vertex_group_factor=1.0)
     mod = ob.modifiers.new("m", kind)
     for k, v in kw.items():
         setattr(mod, k, v)
@@ -473,7 +482,19 @@ def reduce(H, budget, keep_names):
     groups = [[p for p in SOFT if p in counts]] + [[p] for p in counts if p not in SOFT]   # skin and socket are one piece
     for grp in groups:
         have, aim = sum(counts[p] for p in grp), sum(want[p] for p in grp)
-        ev, done, order, sel = with_modifier(H, grp, "DECIMATE", ratio=min(1.0, aim / have))
+        pmask = None
+        if "skin" in grp:
+            V_all = H["verts"]
+            pmask = np.zeros(len(V_all), dtype=np.float64)
+            # Protect eyelid closure rings and upper/lower lip roll during rough decimation
+            for side in ("L", "R"):
+                if "eyes" in H and side in H["eyes"]:
+                    ec = H["eyes"][side]["c"]
+                    d_eye = ((V_all[:, 0] - ec[0]) / 0.025) ** 2 + ((V_all[:, 2] - ec[2]) / 0.017) ** 2
+                    pmask = np.maximum(pmask, (d_eye < 1.35) & (V_all[:, 1] < ec[1] + 0.010))
+            in_lip = (np.abs(V_all[:, 0]) < 0.044) & (V_all[:, 2] > -0.090) & (V_all[:, 2] < -0.046) & (V_all[:, 1] < 0.010)
+            pmask = np.maximum(pmask, in_lip.astype(np.float64))
+        ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
         old = H["verts"][sel]
@@ -647,13 +668,18 @@ def make(levels):
         P0[low, 2] = zr
         H["verts"] = P0
     if MAN == "Sal":
-        # M165 Try 2 Pass 1: Step (C) layout onto Step (A) sal_table.json + Step (B) skull/ears/hair/nape,
-        # then replace front face depth (dome to second-chin roll) with Depth Anything V2 Small calibrated depth.
+        global _RETARGET_OBJ
+        # M185 Point 5(a): Carry the full 68-shape ICT-FaceKit rig (teeth, tongue, eyeballs, lids)
+        # onto the second take's rest form (or any external rest head GLB via --target-form=<path>).
         W, shapes, eyes, _svl_info = SVL.layout_template_onto_volumes(P0, part, H["polys"], eyes, H["shapes"], MANCFG, REC)
         if _svl_info.get("cigar_corner") is not None:
             H["cigar_corner"] = _svl_info["cigar_corner"]
         H["svl_lm_idx"] = _svl_info["lm_idx"]
-        W = TRY2.apply_try2_depth_surface(W, part, H["polys"], eyes)
+        if TARGET_FORM == "try2":
+            W = TRY2.apply_try2_depth_surface(W, part, H["polys"], eyes)
+        else:
+            _RETARGET_OBJ = RETARGET.load_target_form(TARGET_FORM)
+            W, shapes = RETARGET.retarget_ict_onto_target_form(W, part, H["polys"], eyes, shapes, _RETARGET_OBJ)
         S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
         er = MANCFG["sculpt"]["eyeRigid"]
         back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])
@@ -840,13 +866,22 @@ def make(levels):
         add_points(H, hv, hp, "skin", hdeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
         h_p1 = len(H["polys"])
-        albedo_path = os.path.join(TRY2.TRY2_WORK, "sal_try2_albedo.png")
-        TRY2.assign_try2_uvs_and_bake_albedo(
-            H, CLAY, albedo_path, tex_size=1536,
-            ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1),
-        )
-        H["try2_albedo_path"] = albedo_path
-        REC["notes"].append(f"try2_pass1: depth surface + F1/P1 1536x1536 albedo, ears ({len(ev)} pts) + smooth hair ({len(hv)} pts), no procedural brows/creases/ribbing")
+        if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
+            albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
+            RETARGET.assign_retargeted_uvs_and_bake_albedo(
+                H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
+                ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1),
+            )
+            H["try2_albedo_path"] = albedo_path
+            REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts)")
+        else:
+            albedo_path = os.path.join(TRY2.TRY2_WORK, "sal_try2_albedo.png")
+            TRY2.assign_try2_uvs_and_bake_albedo(
+                H, CLAY, albedo_path, tex_size=1536,
+                ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1),
+            )
+            H["try2_albedo_path"] = albedo_path
+            REC["notes"].append(f"try2_pass1: depth surface + F1/P1 1536x1536 albedo, ears ({len(ev)} pts) + smooth hair ({len(hv)} pts), no procedural brows/creases/ribbing")
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")

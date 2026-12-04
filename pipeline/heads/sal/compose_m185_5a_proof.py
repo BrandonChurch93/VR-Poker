@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Compose M185 Point 5(a) + 5(c) + 6 proof sheets and metrics.json (system Python).
+
+Usage:
+  python3 pipeline/heads/sal/compose_m185_5a_proof.py /tmp/m185_5a_proof /tmp/m185_5a_proof/sheets
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 2400x1792.png")
+APPROVED_P1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
+TABLE_PATH = os.path.join(REPO, "pipeline", "blender", "look", "sal_table.json")
+
+
+def _font(size=20):
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    ):
+        if os.path.isfile(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+
+def _header(w, h=38, bg=(242, 242, 242)):
+    return Image.new("RGB", (w, h), bg)
+
+
+def _git_info():
+    sha = subprocess.check_output(["git", "rev-parse", "--short=8", "HEAD"], cwd=REPO, text=True).strip()
+    porcelain = subprocess.check_output(["git", "status", "--porcelain"], cwd=REPO, text=True).strip()
+    return sha, (len(porcelain) == 0)
+
+
+def _unstretched_p1_side(tbl):
+    p1 = Image.open(APPROVED_P1).convert("RGB")
+    pb = tbl["p1_side"]["cut_box"]  # [1090, 150, 1460, 510] -> 370x360
+    crop = p1.crop(tuple(pb))
+    cw, ch = crop.size
+    scaled_h = int(round(600.0 * ch / cw))  # 584 px, preserving true 370:360 aspect ratio!
+    res = crop.resize((600, scaled_h), Image.Resampling.LANCZOS)
+    bg = res.getpixel((4, 4))
+    canvas = Image.new("RGB", (600, 600), bg)
+    y_off = (600 - scaled_h) // 2
+    canvas.paste(res, (0, y_off))
+    return canvas, (600, scaled_h, y_off)
+
+
+def _extract_f1_panels():
+    """Crop the 4 panels of VR Poker - R4 F1 - 2400x1792.png (neutral, open laugh, scowl, sceptical side-eye)."""
+    f1 = Image.open(APPROVED_F1).convert("RGB")
+    # F1 is 2400x1792 = 2x2 grid of 1200x896 panels; crop centered head frame (700x740 aspect) from each panel
+    # Top-left: neutral, Top-right: open laugh, Bottom-left: scowl, Bottom-right: sceptical side-eye
+    with open(TABLE_PATH, "r", encoding="utf-8") as f:
+        tbl = json.load(f)
+    b0 = tbl["f1_front"]["cut_box"]  # [x0, y0, x1, y1] inside panel 0 (top-left)
+    w0, h0 = b0[2] - b0[0], b0[3] - b0[1]
+    panels = []
+    for py, px in ((0, 0), (0, 1200), (896, 0), (896, 1200)):
+        box = (px + b0[0], py + b0[1], px + b0[0] + w0, py + b0[1] + h0)
+        panels.append(f1.crop(box).resize((700, 740), Image.Resampling.LANCZOS))
+    return panels
+
+
+def _silhouette_mask(img_rgb, tol=16.0):
+    arr = np.asarray(img_rgb, dtype=np.float32)
+    corners = np.concatenate([
+        arr[:12, :12].reshape(-1, 3),
+        arr[:12, -12:].reshape(-1, 3),
+        arr[-12:, :12].reshape(-1, 3),
+    ], axis=0)
+    bg = np.median(corners, axis=0)
+    return np.linalg.norm(arr - bg[None, None, :], axis=2) > tol
+
+
+def main():
+    raw_dir = os.path.abspath(sys.argv[1])
+    out_dir = os.path.abspath(sys.argv[2])
+    os.makedirs(out_dir, exist_ok=True)
+
+    with open(TABLE_PATH, "r", encoding="utf-8") as f:
+        tbl = json.load(f)
+    sha, clean_tree = _git_info()
+    font = _font(22)
+    font_sm = _font(18)
+
+    f1_panels = _extract_f1_panels()
+    front_rest = Image.open(os.path.join(raw_dir, "front_rest.png")).convert("RGB")
+    side_rest = Image.open(os.path.join(raw_dir, "side_rest.png")).convert("RGB")
+    side_nocigar = Image.open(os.path.join(raw_dir, "side_nocigar.png")).convert("RGB")
+    turn_30 = Image.open(os.path.join(raw_dir, "turn_30.png")).convert("RGB")
+    turn_50 = Image.open(os.path.join(raw_dir, "turn_50.png")).convert("RGB")
+    jaw_open = Image.open(os.path.join(raw_dir, "jaw_open_front.png")).convert("RGB")
+    p1_side, p1_dims = _unstretched_p1_side(tbl)
+
+    # ------------------------------------------------------------------
+    # 01_front_pair.png: ONLY F1 rest tile beside Built Front
+    # ------------------------------------------------------------------
+    pad, hdr = 18, 42
+    w1 = 700 * 2 + pad * 3
+    h1 = 740 + hdr + pad * 2
+    s1 = Image.new("RGB", (w1, h1), (242, 242, 242))
+    d1 = ImageDraw.Draw(s1)
+    d1.text((pad, 10), "Built Front (68-Shape Rigged Head)", fill=(20, 20, 20), font=font)
+    d1.text((pad * 2 + 700, 10), "Approved F1 Rest Tile", fill=(20, 20, 20), font=font)
+    s1.paste(front_rest, (pad, hdr))
+    s1.paste(f1_panels[0], (pad * 2 + 700, hdr))
+    s1.save(os.path.join(out_dir, "01_front_pair.png"))
+
+    # ------------------------------------------------------------------
+    # 02_side_profile.png: Built Side | Built No-Cigar + Unstretched P1 Edge | Unstretched P1 Side
+    # ------------------------------------------------------------------
+    m_p1 = _silhouette_mask(p1_side, tol=15.0)
+    m_p1[340:456, 488:] = False
+    m_p1[:, 550:] = False
+    overlay = side_nocigar.copy()
+    ov_arr = np.asarray(overlay, dtype=np.uint8).copy()
+    for py in range(45, 555):
+        xs = np.where(m_p1[py])[0]
+        if len(xs) >= 10:
+            for ex in (int(xs[0]), int(xs[-1])):
+                ov_arr[py, max(0, ex - 1) : min(600, ex + 2)] = [30, 210, 45]
+    overlay = Image.fromarray(ov_arr)
+
+    w2 = 600 * 3 + pad * 4
+    h2 = 600 + hdr + pad * 2
+    s2 = Image.new("RGB", (w2, h2), (242, 242, 242))
+    d2 = ImageDraw.Draw(s2)
+    d2.text((pad, 10), "Built Side (68-Shape Rig)", fill=(20, 20, 20), font=font)
+    d2.text((pad * 2 + 600, 10), "Built No-Cigar + Unstretched P1 Edge", fill=(20, 20, 20), font=font)
+    d2.text((pad * 3 + 1200, 10), "Approved P1 Side (Unstretched 600x584)", fill=(20, 20, 20), font=font)
+    s2.paste(side_rest, (pad, hdr))
+    s2.paste(overlay, (pad * 2 + 600, hdr))
+    s2.paste(p1_side, (pad * 3 + 1200, hdr))
+    s2.save(os.path.join(out_dir, "02_side_profile.png"))
+
+    # ------------------------------------------------------------------
+    # 03_turns_30_50.png: 30 deg & 50 deg 3/4 turns
+    # ------------------------------------------------------------------
+    w3 = 600 * 2 + pad * 3
+    h3 = 640 + hdr + pad * 2
+    s3 = Image.new("RGB", (w3, h3), (242, 242, 242))
+    d3 = ImageDraw.Draw(s3)
+    d3.text((pad, 10), "30° Three-Quarter Turn", fill=(20, 20, 20), font=font)
+    d3.text((pad * 2 + 600, 10), "50° Three-Quarter Turn", fill=(20, 20, 20), font=font)
+    s3.paste(turn_30, (pad, hdr))
+    s3.paste(turn_50, (pad * 2 + 600, hdr))
+    s3.save(os.path.join(out_dir, "03_turns_30_50.png"))
+
+    # ------------------------------------------------------------------
+    # 04_jaw_open_corners.png: M177 5(c) Jaw Open (0.75) + zoomed viewer-left & viewer-right corners
+    # ------------------------------------------------------------------
+    # Mouth sits around x=240..460, y=420..570 in 700x740 front render
+    # Viewer-left corner box: (225, 425, 345, 545) -> 120x120 zoomed 3x to 360x360
+    # Viewer-right corner box: (355, 425, 475, 545) -> 120x120 zoomed 3x to 360x360
+    vl_crop = jaw_open.crop((225, 425, 345, 545)).resize((360, 360), Image.Resampling.LANCZOS)
+    vr_crop = jaw_open.crop((355, 425, 475, 545)).resize((360, 360), Image.Resampling.LANCZOS)
+    jaw_box = jaw_open.copy()
+    dj = ImageDraw.Draw(jaw_box)
+    dj.rectangle((225, 425, 345, 545), outline=(30, 160, 255), width=2)
+    dj.rectangle((355, 425, 475, 545), outline=(255, 130, 30), width=2)
+
+    w4 = 700 + 360 + pad * 3
+    h4 = 740 + hdr + pad * 2
+    s4 = Image.new("RGB", (w4, h4), (242, 242, 242))
+    d4 = ImageDraw.Draw(s4)
+    d4.text((pad, 10), "Jaw Open (jawOpen=0.75, No Cigar)", fill=(20, 20, 20), font=font)
+    d4.text((pad * 2 + 700, 10), "Viewer-Left Corner (3x)", fill=(20, 100, 200), font=font_sm)
+    s4.paste(jaw_box, (pad, hdr))
+    s4.paste(vl_crop, (pad * 2 + 700, hdr))
+    d4.text((pad * 2 + 700, hdr + 368), "Viewer-Right Corner (3x)", fill=(200, 90, 15), font=font_sm)
+    s4.paste(vr_crop, (pad * 2 + 700, hdr + 394))
+    s4.save(os.path.join(out_dir, "04_jaw_open_corners.png"))
+
+    # ------------------------------------------------------------------
+    # 05_four_presets_vs_f1.png: All 4 presets beside all 4 F1 panels
+    # ------------------------------------------------------------------
+    preset_files = [
+        ("preset_0_neutral.png", "1. Neutral (Rest)"),
+        ("preset_1_open_laugh.png", "2. Open Laugh"),
+        ("preset_2_scowl.png", "3. Scowl"),
+        ("preset_3_side_eye.png", "4. Sceptical Side-Eye"),
+    ]
+    tw, th = 420, 444
+    w5 = tw * 4 + pad * 5
+    h5 = th * 2 + hdr * 2 + pad * 3
+    s5 = Image.new("RGB", (w5, h5), (242, 242, 242))
+    d5 = ImageDraw.Draw(s5)
+    for i, (pf, label) in enumerate(preset_files):
+        x = pad + i * (tw + pad)
+        built_im = Image.open(os.path.join(raw_dir, pf)).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+        ref_im = f1_panels[i].resize((tw, th), Image.Resampling.LANCZOS)
+        d5.text((x, 10), f"Built: {label}", fill=(20, 20, 20), font=font_sm)
+        s5.paste(built_im, (x, hdr))
+        d5.text((x, hdr + th + pad + 6), f"F1 Ref: {label}", fill=(20, 20, 20), font=font_sm)
+        s5.paste(ref_im, (x, hdr * 2 + th + pad))
+    s5.save(os.path.join(out_dir, "05_four_presets_vs_f1.png"))
+
+    # Compute side-profile silhouette error vs unstretched P1
+    m_built_side = _silhouette_mask(side_nocigar, tol=15.0)
+    front_errs, back_errs = [], []
+    for py in range(70, 505):
+        xs_p = np.where(m_p1[py])[0]
+        xs_b = np.where(m_built_side[py])[0]
+        if len(xs_p) >= 10 and len(xs_b) >= 10:
+            back_errs.append(abs(int(xs_b[0]) - int(xs_p[0])))
+            front_errs.append(abs(int(xs_b[-1]) - int(xs_p[-1])))
+
+    metrics = dict(
+        commit=sha,
+        clean_tree=clean_tree,
+        p1_unstretched_size=list(p1_dims),
+        side_front_mean_abs_px=round(float(np.mean(front_errs)), 2) if front_errs else None,
+        side_back_mean_abs_px=round(float(np.mean(back_errs)), 2) if back_errs else None,
+        sheets=[
+            "01_front_pair.png",
+            "02_side_profile.png",
+            "03_turns_30_50.png",
+            "04_jaw_open_corners.png",
+            "05_four_presets_vs_f1.png",
+        ],
+    )
+    with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as f:
+        json.dump(metrics, f, indent=2)
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()

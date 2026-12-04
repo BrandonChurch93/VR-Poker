@@ -669,6 +669,11 @@ def layout_template_onto_volumes(P0, part, polys, eyes, shapes0, mancfg, rec):
     step = float(sc_cfg.get("carryStep", 1.0))
     stiff = set(sc_cfg.get("carriedAsTheJaw", []))
     jaw_sw = sc_cfg.get("jawSwing")
+    cf = sc_cfg.get("carryFloor") or {
+        "shapes": ["mouthUpperUpLeft", "mouthUpperUpRight", "mouthSmileLeft", "mouthSmileRight"],
+        "share": 0.70,
+        "band": {"zFrom": -0.070, "zTo": -0.050, "halfWidthM": 0.036, "frontUntilY": -0.015, "fadeM": 0.003},
+    }
 
     crown_z = float(W[skin, 2].max())
     head_h = crown_z - float(W[skin, 2].min())
@@ -706,6 +711,18 @@ def layout_template_onto_volumes(P0, part, polys, eyes, shapes0, mancfg, rec):
                     W[rs][:, 2],
                 )
                 nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
+            if cf and k in cf.get("shapes", []) and len(rs):
+                bx = cf["band"]
+                q = P0[rs]
+                m = (
+                    _smooth(bx["zFrom"] - bx["fadeM"], bx["zFrom"], q[:, 2])
+                    * (1.0 - _smooth(bx["zTo"], bx["zTo"] + bx["fadeM"], q[:, 2]))
+                    * (1.0 - _smooth(bx["halfWidthM"], bx["halfWidthM"] + bx["fadeM"], np.abs(q[:, 0])))
+                    * (1.0 - _smooth(bx["frontUntilY"], bx["frontUntilY"] + bx["fadeM"], q[:, 1]))
+                )
+                floor = float(cf["share"]) * d[rs][:, 2] * J[2]
+                more = np.where(d[rs][:, 2] > 0, np.maximum(floor - nd[rs][:, 2], 0.0), 0.0) * m
+                nd[rs, 2] = nd[rs][:, 2] + more
         nd[rm] = d[rm] * J
         shapes[k] = nd
 
@@ -812,10 +829,10 @@ def build_volumes_ears_mesh(rough=False):
 
     # M181 Pass 5: Broad round P1 ear matching x 174..246 (72 px wide), y 226..372 within <= 4 px,
     # with real sculpted helix/antihelix/concha depth and tucked upper tip (zero poke into front temples_150_289!)
-    z_top = 0.0126                  # exact P1 ear top y=226 (sal_volumes_layout world projection)
+    z_top = 0.0218                  # exact P1 ear top y=226
     z_bot = -0.0672                 # exact P1 ear bottom y=372
-    z_mid = 0.5 * (z_top + z_bot)   # -0.0273 m
-    rz = 0.5 * (z_top - z_bot)      # 0.0399 m
+    z_mid = 0.5 * (z_top + z_bot)   # -0.0227 m
+    rz = 0.5 * (z_top - z_bot)      # 0.0445 m
     ry = 0.0196                     # matches P1 72 px broad round ear width (panel x 174..246)
     y_mid = 0.1258                  # exact P1 ear Y center
     yaw_out = math.radians(10.0)    # sculpted 3D ear flare with clean front ear peek matching F1
@@ -1037,10 +1054,10 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
             sin_t = math.sin(theta)
             cos_t = math.cos(theta)
 
-            # Bottom hairline curving smoothly over P1 ear (z_top = +0.0126 m) and down into sideburn (-0.024 m)
+            # Bottom hairline curving smoothly over P1 ear (z_top = +0.0218 m) and down into sideburn (-0.024 m)
             ear_rise = _s(54.0, 72.0, at_deg)
             ear_drop = _s(91.0, 103.0, at_deg)
-            z_bot = -0.054 + 0.0670 * ear_rise - 0.0370 * ear_drop
+            z_bot = -0.054 + 0.0758 * ear_rise - 0.0458 * ear_drop
             z_top = float(np.interp(at_deg, _ztop_deg, _ztop_val))
             z = z_bot + v * (z_top - z_bot)
             z_row[iu] = z
@@ -1113,12 +1130,12 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
             else:
                 thick = max(0.0010 * bevel, (base_thick + 0.00055 * (crest - 0.80 * groove)) * bevel)
 
-            # Smooth ear clearance guard around broad P1 ear footprint (Y = 0.104..0.150 m, Z < 0.0135)
+            # Smooth ear clearance guard around broad P1 ear footprint (Y = 0.104..0.150 m, Z < 0.0230)
             y_est = y_c + r_skin * cos_t
-            if 0.102 < y_est < 0.154 and z < 0.0135:
+            if 0.102 < y_est < 0.154 and z < 0.0230:
                 ear_guard = (
                     math.exp(-(((y_est - 0.1258) / 0.021) ** 2))
-                    * _s(0.0135, -0.003, z)
+                    * _s(0.0230, 0.002, z)
                 )
                 thick *= max(0.0, 1.0 - 0.95 * ear_guard)
 
