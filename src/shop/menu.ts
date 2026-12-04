@@ -106,6 +106,12 @@ export const getExpandedDetailView = (
 
 /** Pick up the house card in one hand. Emits menu.pick and raises buy.card the first time tonight. */
 export const pickUpHouseCard = (state: HouseCardState): HouseCardActionResult => {
+  if (state.open) {
+    return {
+      sounds: [],
+      events: [],
+    };
+  }
   state.open = true;
   const events: ("buy.card" | "buy.short")[] = [];
   if (!state.pickedUpTonight) {
@@ -118,15 +124,32 @@ export const pickUpHouseCard = (state: HouseCardState): HouseCardActionResult =>
   };
 };
 
-/** Set the house card back down on the table. */
+/** Set the house card back down on the table, clearing any Detail View selection or focus state. */
 export const putDownHouseCard = (state: HouseCardState): void => {
   state.open = false;
+  state.view = "grid";
+  state.selectedItemId = null;
   state.hoveredItemId = null;
   state.detailFocus = null;
 };
 
 /** Hover or focus an item tile on the grid (VR pointer / mouse feedback). Pass null/undefined to clear. */
-export const hoverItemTile = (state: HouseCardState, itemId: ShopItemId | null | undefined): void => {
+export const hoverItemTile = (
+  state: HouseCardState,
+  itemId: ShopItemId | null | undefined,
+  c: ShowcaseConfig = config,
+): void => {
+  if (itemId == null) {
+    state.hoveredItemId = itemId;
+    return;
+  }
+  if (state.view !== "grid") {
+    state.hoveredItemId = null;
+    return;
+  }
+  if (!itemsInCategory(state.category, c).some((it) => it.id === itemId)) {
+    return;
+  }
   state.hoveredItemId = itemId;
 };
 
@@ -138,6 +161,17 @@ export const tapCategoryTab = (
 ): HouseCardActionResult => {
   if (!(c.shop.categories as readonly string[]).includes(category)) {
     throw new Error(`Unknown shop category: ${category}`);
+  }
+  if (
+    state.open &&
+    state.view === "grid" &&
+    state.category === category &&
+    state.selectedItemId === null
+  ) {
+    return {
+      sounds: [],
+      events: [],
+    };
   }
   const events: ("buy.card" | "buy.short")[] = [];
   if (!state.pickedUpTonight) {
@@ -163,6 +197,12 @@ export const tapItemTile = (
   c: ShowcaseConfig = config,
 ): HouseCardActionResult => {
   const item = getShopItem(itemId, c);
+  if (state.open && state.view === "detail" && state.selectedItemId === item.id) {
+    return {
+      sounds: [],
+      events: [],
+    };
+  }
   const events: ("buy.card" | "buy.short")[] = [];
   if (!state.pickedUpTonight) {
     state.pickedUpTonight = true;
@@ -182,6 +222,15 @@ export const tapItemTile = (
 
 /** Tap Back from the expanded item view to return to the category's tile grid. */
 export const tapBackButton = (state: HouseCardState): HouseCardActionResult => {
+  if (!state.open || state.view !== "detail") {
+    state.view = "grid";
+    state.selectedItemId = null;
+    state.detailFocus = null;
+    return {
+      sounds: [],
+      events: [],
+    };
+  }
   state.view = "grid";
   state.selectedItemId = null;
   state.hoveredItemId = null;
@@ -202,9 +251,9 @@ export const tapBuyButton = (
   playerNonPotDollars: number,
   c: ShowcaseConfig = config,
 ): HouseCardActionResult => {
-  if (state.view !== "detail" || !state.selectedItemId) {
+  if (!state.open || state.view !== "detail" || !state.selectedItemId) {
     return {
-      sounds: ["menu.tap"],
+      sounds: [],
       events: [],
       blockedReason: "not_in_detail_view",
     };

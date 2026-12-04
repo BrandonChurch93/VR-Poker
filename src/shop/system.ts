@@ -255,6 +255,8 @@ export const applyHouseCardNav = (
   if (!menu.open) {
     const firstId = itemsInCategory(menu.category, c)[0]?.id ?? null;
     engine.pickUpCard();
+    menu.view = "grid";
+    menu.selectedItemId = null;
     engine.hoverTile(firstId);
     menu.detailFocus = null;
     return {

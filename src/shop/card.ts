@@ -210,13 +210,20 @@ export const hoverPressFromHit = (hit: HouseCardHitResult): string =>
   hit.kind === "tile" && hit.id ? `shop.hover:${hit.id}` : "shop.hover:none";
 
 /**
- * Updates `state.hoveredItemId` from a hit-test result: sets the hovered tile's ShopItemId when
- * over a grid tile, and clears `hoveredItemId` to `undefined` when leaving tiles.
+ * Updates `state.hoveredItemId` (Grid View) or `state.detailFocus` (Detail View) from a hit-test
+ * result so pointer hover hands off cleanly to keyboard / VR-controller focus navigation.
  */
 export const applyHouseCardHoverHit = (
   state: HouseCardState,
   hit: HouseCardHitResult,
 ): ShopItemId | undefined => {
+  if (state.view === "detail") {
+    state.hoveredItemId = undefined;
+    if (hit.kind === "buy" || hit.kind === "back") {
+      state.detailFocus = hit.kind;
+    }
+    return undefined;
+  }
   const next = hit.kind === "tile" && hit.id ? (hit.id as ShopItemId) : undefined;
   state.hoveredItemId = next;
   return next;
@@ -467,6 +474,16 @@ export const navigateHouseCard = (
   }
 
   // Directional navigation: "left" | "right" | "up" | "down"
+  if (!state.open) {
+    return {
+      changed: false,
+      focusedItemId: null,
+      detailFocus: null,
+      category: state.category,
+      view: state.view,
+      open: false,
+    };
+  }
   if (state.view === "detail" && state.selectedItemId) {
     if (dir === "left" || dir === "right") {
       return {
@@ -545,4 +562,136 @@ export const navigateHouseCard = (
     view: "grid",
     open: state.open,
   };
+};
+
+/** Raw per-tick VR controller / keyboard input snapshot for edge-triggered house-card navigation. */
+export interface HouseCardRawInput {
+  readonly confirm?: boolean;
+  readonly back?: boolean;
+  readonly left?: boolean;
+  readonly right?: boolean;
+  readonly up?: boolean;
+  readonly down?: boolean;
+  readonly nextTab?: boolean;
+  readonly prevTab?: boolean;
+  /** Analog VR controller trigger in [0, 1] (Schmitt-trigger: press >= 0.75, release <= 0.35). */
+  readonly trigger?: number;
+  /** Analog VR thumbstick X in [-1, 1] (-1 left, +1 right; press >= 0.55, release <= 0.25). */
+  readonly stickX?: number;
+  /** Analog VR thumbstick Y in [-1, 1] (+1 up, -1 down; press >= 0.55, release <= 0.25). */
+  readonly stickY?: number;
+}
+
+export interface HouseCardInputLatch {
+  readonly held: Record<HouseCardNavDirection, boolean>;
+  triggerLatched: boolean;
+  stickXLatched: -1 | 0 | 1;
+  stickYLatched: -1 | 0 | 1;
+  lastCardOpen: boolean | null;
+}
+
+const TRIGGER_PRESS_THRESHOLD = 0.75;
+const TRIGGER_RELEASE_THRESHOLD = 0.35;
+const STICK_PRESS_THRESHOLD = 0.55;
+const STICK_RELEASE_THRESHOLD = 0.25;
+
+export const createHouseCardInputLatch = (): HouseCardInputLatch => ({
+  held: {
+    left: false,
+    right: false,
+    up: false,
+    down: false,
+    nextTab: false,
+    prevTab: false,
+    confirm: false,
+    back: false,
+  },
+  triggerLatched: false,
+  stickXLatched: 0,
+  stickYLatched: 0,
+  lastCardOpen: null,
+});
+
+export const resetHouseCardInputLatch = (latch: HouseCardInputLatch): void => {
+  for (const dir of HOUSE_CARD_NAV_DIRECTIONS) {
+    latch.held[dir] = false;
+  }
+  latch.triggerLatched = false;
+  latch.stickXLatched = 0;
+  latch.stickYLatched = 0;
+  latch.lastCardOpen = null;
+};
+
+/**
+ * Edge-triggered decoder for raw VR controller (trigger + thumbstick + buttons) and keyboard
+ * inputs. Emits each `HouseCardNavDirection` strictly on the rising edge (press) and requires
+ * physical release before re-arming, preventing double-fires when holding trigger/confirm or
+ * directional inputs across ticks or across card open/close transitions.
+ */
+export const readHouseCardNavDirections = (
+  latch: HouseCardInputLatch,
+  raw: Readonly<HouseCardRawInput>,
+  cardOpen?: boolean,
+): HouseCardNavDirection[] => {
+  const triggerVal = typeof raw.trigger === "number" && Number.isFinite(raw.trigger) ? raw.trigger : 0;
+  if (latch.triggerLatched) {
+    if (triggerVal <= TRIGGER_RELEASE_THRESHOLD) latch.triggerLatched = false;
+  } else if (triggerVal >= TRIGGER_PRESS_THRESHOLD) {
+    latch.triggerLatched = true;
+  }
+
+  const sx = typeof raw.stickX === "number" && Number.isFinite(raw.stickX) ? raw.stickX : 0;
+  if (latch.stickXLatched === 1) {
+    if (sx <= STICK_RELEASE_THRESHOLD) latch.stickXLatched = 0;
+  } else if (latch.stickXLatched === -1) {
+    if (sx >= -STICK_RELEASE_THRESHOLD) latch.stickXLatched = 0;
+  }
+  if (latch.stickXLatched === 0) {
+    if (sx >= STICK_PRESS_THRESHOLD) latch.stickXLatched = 1;
+    else if (sx <= -STICK_PRESS_THRESHOLD) latch.stickXLatched = -1;
+  }
+
+  const sy = typeof raw.stickY === "number" && Number.isFinite(raw.stickY) ? raw.stickY : 0;
+  if (latch.stickYLatched === 1) {
+    if (sy <= STICK_RELEASE_THRESHOLD) latch.stickYLatched = 0;
+  } else if (latch.stickYLatched === -1) {
+    if (sy >= -STICK_RELEASE_THRESHOLD) latch.stickYLatched = 0;
+  }
+  if (latch.stickYLatched === 0) {
+    if (sy >= STICK_PRESS_THRESHOLD) latch.stickYLatched = 1;
+    else if (sy <= -STICK_PRESS_THRESHOLD) latch.stickYLatched = -1;
+  }
+
+  const activeNow: Record<HouseCardNavDirection, boolean> = {
+    left: Boolean(raw.left) || latch.stickXLatched === -1,
+    right: Boolean(raw.right) || latch.stickXLatched === 1,
+    up: Boolean(raw.up) || latch.stickYLatched === 1,
+    down: Boolean(raw.down) || latch.stickYLatched === -1,
+    nextTab: Boolean(raw.nextTab),
+    prevTab: Boolean(raw.prevTab),
+    confirm: Boolean(raw.confirm) || latch.triggerLatched,
+    back: Boolean(raw.back),
+  };
+
+  // If the card's open/closed state changed externally while confirm/back was already held,
+  // keep it latched so it cannot immediately fire across the transition until released.
+  const openChanged =
+    cardOpen !== undefined && latch.lastCardOpen !== null && latch.lastCardOpen !== cardOpen;
+  if (cardOpen !== undefined) {
+    latch.lastCardOpen = cardOpen;
+  }
+
+  const emitted: HouseCardNavDirection[] = [];
+  for (const dir of HOUSE_CARD_NAV_DIRECTIONS) {
+    const now = activeNow[dir];
+    const prev = latch.held[dir];
+    latch.held[dir] = now;
+    if (now && !prev) {
+      if (openChanged && (dir === "confirm" || dir === "back")) {
+        continue;
+      }
+      emitted.push(dir);
+    }
+  }
+  return emitted;
 };

@@ -22,6 +22,7 @@ import {
 import {
   lookupShopEvent,
   MEN_NAMES,
+  secondsToTicks,
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
@@ -102,6 +103,7 @@ export class ShopEngine {
   readonly sounds: ShopSoundHook[] = [];
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
+  private lastBuyShortTick: number | null = null;
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
@@ -153,7 +155,7 @@ export class ShopEngine {
   }
 
   hoverTile(itemId: ShopItemId | null | undefined): void {
-    hoverItemTile(this.menu, itemId);
+    hoverItemTile(this.menu, itemId, this.config);
   }
 
   tapCategory(category: ShopCategory): HouseCardActionResult {
@@ -360,6 +362,7 @@ export class ShopEngine {
     this.buying.boughtThisNight.clear();
     this.buying.purchaseHistory = [];
     this.pendingSpends.length = 0;
+    this.lastBuyShortTick = null;
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
   }
@@ -406,7 +409,14 @@ export class ShopEngine {
     }
   }
 
-  private recordShopEvent(eventName: string): RaisedShopEvent {
+  private recordShopEvent(eventName: string): RaisedShopEvent | null {
+    if (eventName === "buy.short") {
+      const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
+      if (this.lastBuyShortTick !== null && this.tick - this.lastBuyShortTick < debounceTicks) {
+        return null;
+      }
+      this.lastBuyShortTick = this.tick;
+    }
     const row = lookupShopEvent(eventName);
     const entry: RaisedShopEvent = {
       event: row.event,
@@ -514,6 +524,17 @@ const resolveSoundPlacement = (
   }
   if (source === "seat:You") {
     return { source: "seat:You", at: placeOf("seat:You", world, c) };
+  }
+  if (source === "house_card") {
+    const card = world.things.list.find((t) => t.kind === "house_card");
+    const at: Vec3 | null = card
+      ? [card.p[0], card.p[1], card.p[2]]
+      : placeOf("seat:You", world, c);
+    return { source: "house_card", at };
+  }
+  if (source === "Sal" || source === "Vince" || source === "Donnie") {
+    const at = placeOf(`seat:${source}`, world, c);
+    return { source, at };
   }
   const resolvedSource = source ?? null;
   const at = resolvedSource ? placeOf(resolvedSource, world, c) : null;
