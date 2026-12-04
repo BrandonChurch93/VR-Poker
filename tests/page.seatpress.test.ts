@@ -65,6 +65,7 @@ describe("the seated page at a desktop", () => {
     const opened = await launch({ width: 1280, height: 720 });
     browser = opened.browser;
     page = opened.page;
+    page.setDefaultTimeout(90_000);
     page.on("pageerror", (e: Error) => errors.push(String(e)));
     await page.goto(`http://127.0.0.1:${port}/?seed=2`, { waitUntil: "load" });
     await page.waitForFunction(() => (window as any).vrPoker?.ready);

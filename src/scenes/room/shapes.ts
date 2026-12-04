@@ -13,8 +13,48 @@ import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
-import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
+import { beads, door, fan, lamp, neon, places, smoke, timing, type Place, type RoomPart } from "./layout";
+import { dartboardMaterial } from "./dartboard";
+import {
+  buildFanRodGeometry,
+  buildFanRotorGeometry,
+  buildFanTasselGeometry,
+  fanRodMaterial,
+  fanRotorMaterial,
+  fanTasselMaterial,
+} from "./fan";
+import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces } from "./room";
+import {
+  beadsRailMaterial,
+  beadsStrandMaterial,
+  buildBeadStrandGeometry,
+  buildBeadsRailGeometry,
+  buildNeonTubeGeometry,
+  buildPhoneCradleGeometry,
+  buildPhoneGeometry,
+  buildPullCordGeometry,
+  calendarMaterial,
+  cratesMaterial,
+  disposeRoomSurfaceTextures,
+  doorFrameMaterial,
+  extractPhoneFrontUv,
+  floorMaterial,
+  kegsMaterial,
+  neonBackingMaterial,
+  neonTubeMaterial,
+  phoneCradleMaterial,
+  phoneMaterial,
+  pullCordMaterial,
+  radioMaterial,
+  reshapeCratesGeometry,
+  reshapeDoorGeometry,
+  reshapeKegsGeometry,
+  reshapeRadioGeometry,
+  reshapeShelfGeometry,
+  shelfMaterial,
+  wallsMaterial,
+} from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 import { builtCigarTip } from "../sal/built";
 
@@ -51,7 +91,7 @@ export const SHAPE_NAMES: readonly string[] = Object.keys(SHAPE_PARTS);
 export const lightFile = (set: ShapeSet): string => `models/room/room.${set}.light.png`;
 export const lightRecordFile = (set: ShapeSet): string => `models/room/room.${set}.light.json`;
 /** The objects that stand still and carry the map; what moves keeps the plain stand-in rule. */
-export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
+export const LIGHT_MAPPED: readonly string[] = ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"];
 /** The record bake_light.py writes beside the picture. */
 export interface LightRecord {
   set: string;
@@ -94,26 +134,6 @@ export const loadLight = async (base: string, set: ShapeSet): Promise<RoomLight 
  */
 export const LIGHT_MAP: { readonly lamp: number; readonly neon: number; readonly fill: number } = groupGains();
 export { addGroups };
-/** The triangles of a shape that face the middle of another (the shade's inside faces the bulb): a copy, nothing shared. */
-const facing = (shape: THREE.BufferGeometry, other: THREE.BufferGeometry): THREE.BufferGeometry => {
-  other.computeBoundingBox();
-  const middle = other.boundingBox!.getCenter(new THREE.Vector3());
-  const flat = shape.index ? shape.toNonIndexed() : shape.clone();
-  const from = flat.getAttribute("position");
-  const kept: number[] = [];
-  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3(), to = new THREE.Vector3();
-  for (let i = 0; i < from.count; i += 3) {
-    a.fromBufferAttribute(from, i);
-    b.fromBufferAttribute(from, i + 1);
-    c.fromBufferAttribute(from, i + 2);
-    n.subVectors(b, a).cross(to.subVectors(c, a));
-    to.copy(middle).sub(a.add(b).add(c).divideScalar(3));
-    if (n.dot(to) > 0) for (let k = 0; k < 3; k++) kept.push(from.getX(i + k), from.getY(i + k), from.getZ(i + k));
-  }
-  const out = new THREE.BufferGeometry();
-  out.setAttribute("position", new THREE.Float32BufferAttribute(kept, 3));
-  return out;
-};
 
 /** Which shared material each still object of the room wears (src/world, config/look.json: materials). `plain` has no material of its own yet. */
 export const ROOM_MATERIALS: Record<string, MaterialName> = {
@@ -263,6 +283,9 @@ void main() {
 }`;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+const clamp = (v: number, lo: number, hi: number, fallback = lo): number => (Number.isNaN(v) ? fallback : Math.min(hi, Math.max(lo, v)));
+const safeTickOf = (tick: number): number => (Number.isFinite(tick) ? clamp(tick, -1e12, 1e12, 0) : 0);
 
 export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, light: RoomLight | null = null): RoomDrawing => {
   const hz = ctx.clock.tickHz;
@@ -293,6 +316,52 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const bakedUniforms = bakedLight(light?.map ?? null, light ? [light.record.groups.lamp.top, light.record.groups.neon.top, light.record.groups.fill.top] : [1, 1, 1]);
   const bakedOf = new Map<string, THREE.Material>();
   const bakedFor = (name: string): THREE.Material => {
+    if (name === "room.dartboard") {
+      let material = bakedOf.get("dartboard");
+      if (!material) {
+        material = dartboardMaterial(stage.tier, bakedUniforms);
+        bakedOf.set("dartboard", material);
+      }
+      return material;
+    }
+    if (
+      name === "room.walls" ||
+      name === "room.floor" ||
+      name === "room.crates" ||
+      name === "room.door" ||
+      name === "room.kegs" ||
+      name === "room.phone" ||
+      name === "room.shelf" ||
+      name === "room.calendar" ||
+      name === "room.neon-sign" ||
+      name === "room.radio"
+    ) {
+      let material = bakedOf.get(name);
+      if (!material) {
+        material =
+          name === "room.walls"
+            ? wallsMaterial(stage.tier, bakedUniforms)
+            : name === "room.floor"
+              ? floorMaterial(stage.tier, bakedUniforms)
+              : name === "room.crates"
+                ? cratesMaterial(stage.tier, bakedUniforms)
+                : name === "room.door"
+                  ? doorFrameMaterial(stage.tier, bakedUniforms)
+                  : name === "room.kegs"
+                    ? kegsMaterial(stage.tier, bakedUniforms)
+                    : name === "room.phone"
+                      ? phoneMaterial(stage.tier, bakedUniforms)
+                      : name === "room.shelf"
+                        ? shelfMaterial(stage.tier, bakedUniforms)
+                        : name === "room.calendar"
+                          ? calendarMaterial(stage.tier, bakedUniforms)
+                          : name === "room.neon-sign"
+                            ? neonBackingMaterial(stage.tier, bakedUniforms)
+                            : radioMaterial(stage.tier, bakedUniforms);
+        bakedOf.set(name, material);
+      }
+      return material;
+    }
     const wears = ROOM_MATERIALS[name] ?? "plain";
     let material = bakedOf.get(wears);
     if (!material) {
@@ -313,8 +382,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   if (bench) showBench(bench);
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
+  // Bulb colour comes from config (look.lightGroups.lamp.bulb), driven >1.0 linear in draw() so ACES renders pure white.
   const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
-  const tubeGlow = glow(new THREE.Color(look.lightGroups.neon.tube).getHex());
+  const tubeGlow = neonTubeMaterial(new THREE.Color(look.lightGroups.neon.tube).getHex());
 
   const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
     const g = new THREE.Group();
@@ -325,12 +395,54 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const parts = {} as Record<RoomPart, THREE.Group>;
   for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
 
+  const scaleDartboardGeometry = (src: THREE.BufferGeometry): THREE.BufferGeometry => {
+    const row = places.find((p) => p.id === "dartboard");
+    if (!row) return src;
+    const g = src.clone();
+    g.computeBoundingBox();
+    const bb = g.boundingBox;
+    if (!bb) return g;
+    const curW = bb.max.x - bb.min.x;
+    const targetW = row.size[0];
+    if (curW <= 0 || Math.abs(targetW - curW) < 1e-4) return g;
+    const s = targetW / curW;
+    const cx = row.at[0];
+    const cy = row.at[1];
+    const pos = g.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      pos.setX(i, cx + (pos.getX(i) - cx) * s);
+      pos.setY(i, cy + (pos.getY(i) - cy) * s);
+    }
+    pos.needsUpdate = true;
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    return g;
+  };
+
   /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
   const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
-    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? bakedFor(name) : plain));
+    const geom =
+      name === "room.dartboard"
+        ? scaleDartboardGeometry(from.geometry)
+        : name === "room.door"
+          ? reshapeDoorGeometry(from.geometry)
+          : name === "room.crates"
+            ? reshapeCratesGeometry(from.geometry)
+            : name === "room.kegs"
+              ? reshapeKegsGeometry(from.geometry)
+              : name === "room.radio"
+                ? reshapeRadioGeometry(from.geometry)
+                : name === "room.shelf"
+                  ? reshapeShelfGeometry(from.geometry)
+                  : name === "room.phone"
+                    ? buildPhoneGeometry(stage.tier, from.geometry)
+                    : name === "room.neon-sign.tube"
+                      ? buildNeonTubeGeometry(stage.tier)
+                      : from.geometry;
+    const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
     mesh.name = name;
@@ -342,7 +454,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // joined as they are and not one point changes. The joined mesh hangs under the part of its first object and keeps
   // every object's name; an object that is alone in its material, or is not at the room's origin, stays as it was.
   const stillByMaterial = new Map<THREE.Material, THREE.Mesh[]>();
-  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.fan", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
+  for (const name of ["room.walls", "room.floor", "room.door", "room.kegs", "room.crates", "room.shelf", "room.neon-sign", "room.dartboard", "room.radio", "room.phone", "room.calendar"]) {
     const mesh = take(name);
     const list = stillByMaterial.get(mesh.material as THREE.Material) ?? [];
     list.push(mesh);
@@ -355,6 +467,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       for (const mesh of list) parts[SHAPE_PARTS[mesh.name]].add(mesh);
       continue;
     }
+    for (const m of list) {
+      if (m.geometry !== shapes.meshes.get(m.name)?.geometry) m.geometry.dispose();
+    }
     const mesh = new THREE.Mesh(joined, list[0].material);
     mesh.receiveShadow = list[0].receiveShadow;
     mesh.name = list.map((m) => m.name).join("+");
@@ -362,39 +477,98 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   }
   parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
 
-  // The fan's blades turn about the hub, where the file put them.
-  const rotor = take("room.fan.rotor");
+  // The ceiling fan (M167, room-005): procedural V1 rod+cup, rotor, and pull chain+tassel placed directly
+  // at `fan.hub` (no FAN_RENDER_SHIFT / FAN_ROTOR_SCALE). All three are live-lit, drop `world.light.neon`,
+  // and go strictly dark when the lamp is out.
+  const fanRodMat = fanRodMaterial(stage.tier);
+  const fanRodUniforms = (fanRodMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
+  const fanRod = new THREE.Mesh(buildFanRodGeometry(stage.tier), fanRodMat);
+  fanRod.name = "room.fan";
+  fanRod.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+  parts["room.fan"].add(fanRod);
+
+  const fanRotorMat = fanRotorMaterial(stage.tier);
+  const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number }; uFanBlurArc: { value: number } } }).uniforms;
+  const rotor = new THREE.Mesh(buildFanRotorGeometry(stage.tier), fanRotorMat);
+  rotor.name = "room.fan.rotor";
+  rotor.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
   parts["room.fan"].add(rotor);
+
+  const fanTasselMat = fanTasselMaterial(stage.tier);
+  const fanTasselUniforms = (fanTasselMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
+  const fanTassel = new THREE.Mesh(buildFanTasselGeometry(stage.tier), fanTasselMat);
+  fanTassel.name = "room.fan.tassel";
+  fanTassel.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+  parts["room.fan"].add(fanTassel);
+
+  // Optional bench-only query parameters for proof stills (?fanAngle=<deg>, ?lampSwing=<rad>, ?lampSwingZ=<rad>); never used in play.
+  const searchParams = typeof location !== "undefined" ? new URLSearchParams(location.search) : null;
+  const fanAngleRaw = searchParams?.get("fanAngle");
+  const fanAngleBenchDeg = fanAngleRaw != null && fanAngleRaw !== "" ? Number(fanAngleRaw) : NaN;
+  const lampSwingRaw = searchParams?.get("lampSwing");
+  const lampSwingZRaw = searchParams?.get("lampSwingZ");
+  const lampSwingBench = lampSwingRaw != null && lampSwingRaw !== "" ? Number(lampSwingRaw) : NaN;
+  const lampSwingZBench = lampSwingZRaw != null && lampSwingZRaw !== "" ? Number(lampSwingZRaw) : NaN;
 
   // The lamp: what swings was made about the pivot, hanging down; the pull chain about its handle's middle.
   const swinging = group("room.lamp.swinging", parts["room.lamp"]);
   swinging.position.set(lamp.pivot[0], lamp.pivot[1], lamp.pivot[2]);
   swinging.rotation.order = "XYZ";
-  // The shade: enamel outside (the shared look's, under the one stand-in name), and its lit inside as a glow.
-  const enamel = worldMaterial("enamel", stage.tier, { space: "object", name: "room.stand-in.plain" });
-  enamel.side = THREE.FrontSide;
-  const insideGlow = glow(new THREE.Color(look.lightGroups.lamp.shadeInside).getHex());
-  insideGlow.material.side = THREE.DoubleSide;
+  // Optional bench query parameter (?lampRimY=1.48) for height comparison sheets; never used in play.
+  const lampRimYParam = typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("lampRimY")) : NaN;
+  const lampRimY = Number.isFinite(lampRimYParam) && lampRimYParam >= 1.3 && lampRimYParam <= 1.7 ? lampRimYParam : lamp.drawn.rimY;
+  // The shade: level rounded-bowl glossy enamel dome outside, HDR warm-lit reflector inside, smooth luminous bulb (room-001).
+  const lampGeoms = buildLampGeometries(stage.tier, (shapes.meshes.get("room.lamp") as THREE.Mesh).geometry, lampRimY);
+  const enamel = lampShadeMaterial(stage.tier, lampRimY);
+  const enamelUniforms = (enamel as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms;
+  const insideGlow = lampInsideMaterial(lampRimY);
+  const outerShade = take("room.lamp", enamel);
+  outerShade.geometry = lampGeoms.outer;
   const inside = take("room.lamp", insideGlow.material);
   inside.name = "room.lamp.inside";
-  inside.geometry = facing(inside.geometry, (shapes.meshes.get("room.lamp.bulb") as THREE.Mesh).geometry);
-  insideGlow.material.polygonOffset = true;
-  insideGlow.material.polygonOffsetFactor = -2;
-  insideGlow.material.polygonOffsetUnits = -2;
-  for (const mesh of [take("room.lamp", enamel), inside, take("room.lamp.bulb", bulbGlow.material)]) {
+  inside.geometry = lampGeoms.inside;
+  const bulbMesh = take("room.lamp.bulb", bulbGlow.material);
+  bulbMesh.geometry = lampGeoms.bulb;
+  for (const mesh of [outerShade, inside, bulbMesh]) {
     mesh.position.set(0, 0, 0);
     swinging.add(mesh);
   }
-  const pull = take("room.lamp-chain");
+  const pullMat = pullCordMaterial(stage.tier, lampRimY);
+  const pullUniforms = (pullMat as unknown as { uniforms: { uCordTarget: { value: THREE.Vector3 } } }).uniforms;
+  const pullR = Math.hypot(lamp.pull.x, lamp.pull.z);
+  const pullAnchorLocal = new THREE.Vector3(lamp.pull.x, lampDomeInsideY(pullR + 0.005, lampRimY) - lamp.pivot[1], lamp.pull.z);
+  const pullAnchorWorld = new THREE.Vector3();
+  const pull = take("room.lamp-chain", pullMat);
+  pull.geometry = buildPullCordGeometry(stage.tier, lampRimY);
   parts["room.lamp-chain"].add(pull);
 
-  // The beads: one strand, drawn as many times as the curtain has strands, each hung from the door's head.
-  const strand = shapes.meshes.get("room.beads.strand") as THREE.Mesh;
-  const curtain = new THREE.InstancedMesh(strand.geometry, plain, beads.strands);
+  // Pass 5 / M163 Point 5: Brushed-steel wall-phone cradle hooks & bottom cord grommet (baked lightmap UV blocks live neon at ?lamp=0).
+  const phoneRow = places.find((p) => p.id === "phone");
+  const phoneSource = (shapes.meshes.get("room.phone") as THREE.Mesh | undefined)?.geometry;
+  const phoneFrontUv = phoneSource ? extractPhoneFrontUv(phoneSource) : ([0.5, 0.5] as [number, number]);
+  const phoneCradleMat = phoneCradleMaterial(stage.tier, bakedUniforms);
+  const phoneCradleUniforms = (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
+  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat);
+  phoneCradle.name = "room.phone.cradle";
+  if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
+  parts["room.phone"].add(phoneCradle);
+
+  // The beads: one close dark beaded strand, drawn beads.strands times, hung from the door's head (M163 Point 2).
+  const beadsStrandGeo = buildBeadStrandGeometry(stage.tier);
+  const beadsStrandMat = beadsStrandMaterial(stage.tier);
+  const beadsStrandUniforms = (beadsStrandMat as unknown as { uniforms: { lampLevel: { value: number }; uNeonLevel: { value: number } } }).uniforms;
+  const curtain = new THREE.InstancedMesh(beadsStrandGeo, beadsStrandMat, beads.strands);
   curtain.name = "room.beads.strands";
   curtain.frustumCulled = false;
   parts["room.beads"].add(curtain);
   const beadsRow = places.find((p) => p.id === "beads") as Place;
+  // Pass 5: Dark-walnut beaded curtain top header rail & antique-brass mounting brackets/eyelets.
+  const beadsRailMat = beadsRailMaterial(stage.tier);
+  const beadsRailUniforms = (beadsRailMat as unknown as { uniforms: { uRailLampLevel: { value: number } } }).uniforms;
+  const beadsRail = new THREE.Mesh(buildBeadsRailGeometry(stage.tier), beadsRailMat);
+  beadsRail.name = "room.beads.rail";
+  beadsRail.position.set(door.x, door.height, beadsRow.at[2]);
+  parts["room.beads"].add(beadsRail);
   // Not from the seed: the strands are the same strands every night. A fixed spread by the strand's number.
   const strands = Array.from({ length: beads.strands }, (_, i) => ({
     x: door.x - door.width / 2 + ((i + 0.5) / beads.strands) * door.width + (valueAt(0, 0x62656167, i) - 0.5) * 0.008,
@@ -430,25 +604,77 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
   standIn("room.light-bake");
 
+  // Ensure every room mesh geometry (including merged & procedural geometries) has precomputed finite bounds
+  // for reliable 360-degree VR frustum culling.
+  for (const partGroup of Object.values(parts)) {
+    partGroup.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.geometry) return;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
+    });
+  }
+
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
     const room = world.room;
     const next = frame.next?.room ?? null;
-    const s = next ? frame.shutter : 0;
-    const at = (now: number, then: number | undefined) => (then === undefined ? now : mix(now, then, s));
+    const safeShutter = clamp(frame.shutter, 0, 1, 0);
+    const safeTick = safeTickOf(frame.tick);
+    const safeSeed = Number.isFinite(frame.seed) ? frame.seed : 0;
+    const safeFrame: FrameInfo =
+      safeShutter === frame.shutter && safeTick === frame.tick && safeSeed === frame.seed
+        ? frame
+        : { ...frame, shutter: safeShutter, tick: safeTick, seed: safeSeed };
+    const s = next ? safeShutter : 0;
+    const at = (now: number, then: number | undefined, fallback = 0) => {
+      const a = finiteOr(now, fallback);
+      if (then === undefined) return a;
+      const b = finiteOr(then, a);
+      return mix(a, b, s);
+    };
+    const atClamped = (now: number, then: number | undefined, lo: number, hi: number, fallback = lo) => {
+      const a = clamp(now, lo, hi, fallback);
+      if (then === undefined) return a;
+      const b = clamp(then, lo, hi, a);
+      return clamp(mix(a, b, s), lo, hi, fallback);
+    };
 
     // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
-    rotor.rotation.y = room.fan.angle + (room.fan.speed * s) / hz;
+    const fanAngle = finiteOr(room.fan.angle, 0);
+    const fanSpeed = finiteOr(room.fan.speed, 0);
+    rotor.rotation.y = Number.isFinite(fanAngleBenchDeg)
+      ? THREE.MathUtils.degToRad(fanAngleBenchDeg)
+      : fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
+    // M171 pt 7: smooth angular edge feathering on film tier when spinning across a multi-sample shutter.
+    fanRotorUniforms.uFanBlurArc.value =
+      stage.tier === "film" && next !== null && room.fan.on && fanSpeed > 0 && !Number.isFinite(fanAngleBenchDeg)
+        ? Math.min(0.25, fanSpeed / hz)
+        : 0;
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
-    const swing = at(room.lamp.swing, next?.lamp.swing);
-    const swingZ = at(room.lamp.swingZ, next?.lamp.swingZ);
-    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull);
+    let swing = Number.isFinite(lampSwingBench) ? lampSwingBench : at(room.lamp.swing, next?.lamp.swing, 0);
+    let swingZ = Number.isFinite(lampSwingZBench) ? lampSwingZBench : at(room.lamp.swingZ, next?.lamp.swingZ, 0);
+    if (Number.isFinite(lampSwingBench) || Number.isFinite(lampSwingZBench)) {
+      const mag = Math.hypot(swing, swingZ);
+      if (mag > timing.lamp.maxSwing) {
+        swing = (swing / mag) * timing.lamp.maxSwing;
+        swingZ = (swingZ / mag) * timing.lamp.maxSwing;
+      }
+    }
+    const chainPull = at(room.lamp.chainPull, next?.lamp.chainPull, 0);
     swinging.rotation.set(-swingZ, 0, swing);
+    swinging.updateMatrix();
     const lampNow = lampPlaces({ lamp: { ...room.lamp, swing, swingZ, chainPull } });
     pull.position.set(lampNow.handle[0], lampNow.handle[1], lampNow.handle[2]);
+    pullAnchorWorld.copy(pullAnchorLocal).applyMatrix4(swinging.matrix);
+    pullUniforms.uCordTarget.value.set(
+      pullAnchorWorld.x - lampNow.handle[0],
+      pullAnchorWorld.y - lampNow.handle[1],
+      pullAnchorWorld.z - lampNow.handle[2],
+    );
 
     // The beads.
-    const sway = at(room.beads.swing, next?.beads.swing);
+    const sway = at(room.beads.swing, next?.beads.swing, 0);
     strands.forEach((one, i) => {
       hung.position.set(one.x, door.height, beadsRow.at[2]);
       hung.rotation.set(sway * one.share, one.turn, sway * one.skew);
@@ -465,11 +691,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
     // (A still of the bench may ask for a level in the address; play never does.)
-    const lampLevel = ask.lamp ?? at(room.lamp.level, next?.lamp.level);
-    const neonLevel = ask.neon ?? at(room.neon.level, next?.neon.level);
-    const flagged = frame.diagnostic === "standins";
+    const lampLevel = ask.lamp != null ? clamp(ask.lamp, 0, 1, 0) : atClamped(room.lamp.level, next?.lamp.level, 0, 1, 0);
+    const neonLevel = ask.neon != null ? clamp(ask.neon, 0, 1, 0) : atClamped(room.neon.level, next?.neon.level, 0, 1, 0);
+    const flagged = safeFrame.diagnostic === "standins";
     uniforms.lampAt.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]).normalize();
+    uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]);
+    if (uniforms.lampDown.value.lengthSq() > 0) uniforms.lampDown.value.normalize();
+    else uniforms.lampDown.value.set(0, -1, 0);
     uniforms.lampLevel.value = lampLevel;
     uniforms.neonLevel.value = neonLevel;
     // Everything here is a stand-in: in the `standins` view it is all the stand-in colour, whoever paints first.
@@ -479,13 +707,101 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
+    flagMaterial(fanRodMat, flagged);
+    flagMaterial(fanRotorMat, flagged);
+    flagMaterial(fanTasselMat, flagged);
+    flagMaterial(pullMat, flagged);
+    flagMaterial(phoneCradleMat, flagged);
+    flagMaterial(beadsRailMat, flagged);
+    flagMaterial(beadsStrandMat, flagged);
+    enamelUniforms.uLampLevel.value = lampLevel;
+    fanRodUniforms.uFanLampLevel.value = lampLevel;
+    fanRotorUniforms.uFanLampLevel.value = lampLevel;
+    fanTasselUniforms.uFanLampLevel.value = lampLevel;
+    phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
+    beadsRailUniforms.uRailLampLevel.value = lampLevel;
+    beadsStrandUniforms.lampLevel.value = lampLevel;
+    beadsStrandUniforms.uNeonLevel.value = neonLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
-    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, 1, lampLevel));
-    insideGlow.material.color.copy(flagged ? flagColour : insideGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.shadeInsideWhenOff, 1, lampLevel));
+    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
+    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
+    insideGlow.uniforms.uLampLevel.value = lampLevel;
+    insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz, builtCigarTip());
+    tubeGlow.uniforms.uNeonLevel.value = neonLevel;
+    tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
+    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz, builtCigarTip());
   };
 
-  return { draw, parts };
+  let disposed = false;
+  const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
+    const geometries = new Set<THREE.BufferGeometry>([
+      lampGeoms.outer,
+      lampGeoms.inside,
+      lampGeoms.bulb,
+      fanRod.geometry,
+      rotor.geometry,
+      fanTassel.geometry,
+      pull.geometry,
+      phoneCradle.geometry,
+      beadsRail.geometry,
+      beadsStrandGeo,
+    ]);
+    const materials = new Set<THREE.Material>([
+      plain,
+      bulbGlow.material,
+      tubeGlow.material,
+      fanRodMat,
+      fanRotorMat,
+      fanTasselMat,
+      enamel,
+      insideGlow.material,
+      pullMat,
+      phoneCradleMat,
+      beadsRailMat,
+      beadsStrandMat,
+      ...bakedOf.values(),
+    ]);
+    const collect = (root: THREE.Object3D): void => {
+      root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (mesh.geometry) geometries.add(mesh.geometry);
+        if (mesh.material) {
+          for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(m);
+        }
+      });
+    };
+    for (const g of Object.values(parts)) {
+      collect(g);
+      g.removeFromParent();
+    }
+    if (bench) {
+      collect(bench.group);
+      bench.group.removeFromParent();
+    }
+    for (const srcMesh of shapes.meshes.values()) {
+      if (srcMesh.geometry) geometries.add(srcMesh.geometry);
+      if (srcMesh.material) {
+        for (const m of Array.isArray(srcMesh.material) ? srcMesh.material : [srcMesh.material]) materials.add(m);
+      }
+    }
+    curtain.dispose();
+    for (const geo of geometries) geo.dispose();
+    for (const mat of materials) mat.dispose();
+    light?.map.dispose();
+    disposeRoomSurfaceTextures();
+    lights.group.traverse((obj) => {
+      const l = obj as THREE.Light & { shadow?: { map?: { dispose(): void } | null } };
+      if (l.isLight) {
+        l.shadow?.map?.dispose();
+        l.dispose();
+      }
+    });
+    lights.wide.dispose();
+    lights.group.removeFromParent();
+  };
+
+  return { draw, dispose, parts };
 };

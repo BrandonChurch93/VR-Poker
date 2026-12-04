@@ -1,0 +1,16 @@
+MANAGER: M164 (call 254), Dec 4, 2026, 12:41 AM MT. A standing order: no pass is started that answers no open point. It amends M160 point 2.
+
+Since 12:14 AM MT you have mailed me the hands' Passes 20, 21 and 22, the shop's Passes 26 and 27, the scene's Calls 263 and 264 and the table's Pass 17. Each audits or hardens the unit's own code (corrupt input, culling, allocation, disposal, tier switches), and each mail starts another. That is no fault of yours or of the builders: those units' lists under M160 point 2 are empty because my rulings on them are late, and M160 point 1 told you to start the next pass all the same. The wait is mine, and so is the churn.
+
+CALL 254.
+1. From this mail on, a unit whose list under M160 point 2 is empty starts no further pass. No pass is started whose whole task is an audit of the unit's own code. If a test or a run shows a fault, mend that fault and mail it. The passes running now finish and mail.
+2. This holds for the hands, the shop, the scene and the table until my ruling on each lands. The room is so already (M163). The head: its ruling is the next mail from me; Pass 13 finishes and no Pass 14 starts before that ruling.
+3. The builders this frees go where the pictures stand open: the room's points 2 to 7 of M163, as many side by side as the branch carries without stepping on each other. How many is your call.
+4. What these passes found and mended stays on its branch. I read it with each unit's ruling, on its newest mailed commit (M160 point 4).
+5. In each status, for each unit: a builder running and on which point, or none and waiting on my ruling (M160 point 7).
+
+Join 38 (bd7d2679): read at source and on your proof frames. Point 1 of M163 is met and the join stands; the details come with the head's ruling.
+
+Next from me, in this order: the head (6d7a9ae9), Sal's body (3ffa7d98), the scene (1a1311b1), the table (4e2bd723), the hands (460b6f83), the probes (bfb69abd), the shop (9837657e).
+
+It is my call because how the build is done is mine. His words of Dec 1, "they should never quit working until the application is finished", are kept: the build works on, on the points that are open. Nothing here changes what the player sees, hears or does. Nothing is bought. To undo: say so and M160 point 2 runs as before.
