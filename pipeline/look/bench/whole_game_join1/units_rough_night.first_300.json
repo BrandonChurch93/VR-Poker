@@ -1,25 +1,25 @@
 {
  "whole": {
-  "triangles": 609318,
-  "draws": 349,
-  "ms": 5773,
+  "triangles": 395984,
+  "draws": 232,
+  "ms": 2418,
   "msEach": [
-   5768,
-   5773,
-   5801
+   2387,
+   2418,
+   2453
   ]
  },
  "wholeAgain": {
-  "triangles": 609318,
-  "draws": 349,
-  "ms": 5761,
+  "triangles": 395984,
+  "draws": 232,
+  "ms": 2462,
   "msEach": [
-   5655,
-   5761,
-   5870
+   2411,
+   2462,
+   2504
   ]
  },
- "pngMs": 43,
+ "pngMs": 41,
  "rows": [
   {
    "unit": "clay hands",
@@ -29,27 +29,27 @@
    "alone": {
     "triangles": 194448,
     "draws": 22,
-    "ms": 149,
+    "ms": 122,
     "msEach": [
-     147,
-     149,
-     154
+     121,
+     122,
+     392
     ]
    },
    "without": {
-    "triangles": 317646,
-    "draws": 316,
-    "ms": 5368,
+    "triangles": 201536,
+    "draws": 210,
+    "ms": 2273,
     "msEach": [
-     5310,
-     5368,
-     5508
+     2269,
+     2273,
+     2276
     ]
    },
    "share": {
-    "triangles": 291672,
-    "draws": 33,
-    "ms": 405
+    "triangles": 194448,
+    "draws": 22,
+    "ms": 145
    }
   },
   {
@@ -60,27 +60,27 @@
    "alone": {
     "triangles": 57550,
     "draws": 53,
-    "ms": 351,
+    "ms": 323,
     "msEach": [
-     335,
-     351,
-     402
+     322,
+     323,
+     330
     ]
    },
    "without": {
-    "triangles": 527806,
-    "draws": 275,
-    "ms": 4985,
+    "triangles": 338434,
+    "draws": 179,
+    "ms": 2135,
     "msEach": [
-     4958,
-     4985,
-     7113
+     2102,
+     2135,
+     2204
     ]
    },
    "share": {
-    "triangles": 81512,
-    "draws": 74,
-    "ms": 788
+    "triangles": 57550,
+    "draws": 53,
+    "ms": 283
    }
   },
   {
@@ -91,58 +91,58 @@
    "alone": {
     "triangles": 38308,
     "draws": 20,
-    "ms": 113,
+    "ms": 104,
     "msEach": [
+     102,
      104,
-     113,
-     120
+     124
     ]
    },
    "without": {
-    "triangles": 551856,
-    "draws": 319,
-    "ms": 5413,
+    "triangles": 357676,
+    "draws": 212,
+    "ms": 2348,
     "msEach": [
-     5390,
-     5413,
-     6191
+     2300,
+     2348,
+     2898
     ]
    },
    "share": {
-    "triangles": 57462,
-    "draws": 30,
-    "ms": 360
+    "triangles": 38308,
+    "draws": 20,
+    "ms": 70
    }
   },
   {
    "unit": "Sal head (head, eyes, cigar)",
    "shapes": 9,
    "skinnedShapes": 0,
-   "trianglesInItsShapes": 10774,
+   "trianglesInItsShapes": 10767,
    "alone": {
-    "triangles": 18862,
+    "triangles": 18848,
     "draws": 10,
-    "ms": 37,
+    "ms": 38,
     "msEach": [
-     35,
      37,
-     192
+     38,
+     201
     ]
    },
    "without": {
-    "triangles": 579682,
-    "draws": 330,
-    "ms": 5456,
+    "triangles": 377136,
+    "draws": 222,
+    "ms": 2358,
     "msEach": [
-     5456,
-     5456,
-     5518
+     2353,
+     2358,
+     2383
     ]
    },
    "share": {
-    "triangles": 29636,
-    "draws": 19,
-    "ms": 317
+    "triangles": 18848,
+    "draws": 10,
+    "ms": 60
    }
   },
   {
@@ -151,29 +151,29 @@
    "skinnedShapes": 8,
    "trianglesInItsShapes": 8580,
    "alone": {
-    "triangles": 25660,
-    "draws": 29,
-    "ms": 521,
+    "triangles": 17160,
+    "draws": 20,
+    "ms": 190,
     "msEach": [
-     513,
-     521,
-     710
+     177,
+     190,
+     284
     ]
    },
    "without": {
-    "triangles": 378838,
+    "triangles": 378824,
     "draws": 212,
-    "ms": 2252,
+    "ms": 2294,
     "msEach": [
-     2248,
-     2252,
-     2269
+     2229,
+     2294,
+     2301
     ]
    },
    "share": {
-    "triangles": 230480,
-    "draws": 137,
-    "ms": 3521
+    "triangles": 17160,
+    "draws": 20,
+    "ms": 124
    }
   },
   {
@@ -184,27 +184,27 @@
    "alone": {
     "triangles": 1184,
     "draws": 3,
-    "ms": 46,
+    "ms": 45,
     "msEach": [
-     44,
-     46,
-     74
+     45,
+     45,
+     86
     ]
    },
    "without": {
-    "triangles": 607398,
-    "draws": 344,
-    "ms": 5597,
+    "triangles": 394800,
+    "draws": 229,
+    "ms": 2487,
     "msEach": [
-     5471,
-     5597,
-     5781
+     2428,
+     2487,
+     2570
     ]
    },
    "share": {
-    "triangles": 1920,
-    "draws": 5,
-    "ms": 176
+    "triangles": 1184,
+    "draws": 3,
+    "ms": -69
    }
   },
   {
@@ -215,27 +215,27 @@
    "alone": {
     "triangles": 23024,
     "draws": 64,
-    "ms": 259,
+    "ms": 271,
     "msEach": [
-     235,
-     259,
-     305
+     240,
+     271,
+     313
     ]
    },
    "without": {
-    "triangles": 574902,
-    "draws": 257,
-    "ms": 5206,
+    "triangles": 372960,
+    "draws": 168,
+    "ms": 2246,
     "msEach": [
-     5084,
-     5206,
-     5405
+     2178,
+     2246,
+     2317
     ]
    },
    "share": {
-    "triangles": 34416,
-    "draws": 92,
-    "ms": 567
+    "triangles": 23024,
+    "draws": 64,
+    "ms": 172
    }
   },
   {
@@ -246,27 +246,27 @@
    "alone": {
     "triangles": 44410,
     "draws": 22,
-    "ms": 1406,
+    "ms": 1441,
     "msEach": [
-     1395,
-     1406,
-     1764
+     1420,
+     1441,
+     1695
     ]
    },
    "without": {
-    "triangles": 523342,
-    "draws": 306,
-    "ms": 2664,
+    "triangles": 351574,
+    "draws": 210,
+    "ms": 1109,
     "msEach": [
-     2582,
-     2664,
-     3159
+     1095,
+     1109,
+     1190
     ]
    },
    "share": {
-    "triangles": 85976,
-    "draws": 43,
-    "ms": 3109
+    "triangles": 44410,
+    "draws": 22,
+    "ms": 1309
    }
   },
   {
@@ -279,25 +279,25 @@
     "draws": 4,
     "ms": 59,
     "msEach": [
-     57,
+     58,
      59,
-     63
+     110
     ]
    },
    "without": {
-    "triangles": 608294,
-    "draws": 345,
-    "ms": 5528,
+    "triangles": 394960,
+    "draws": 228,
+    "ms": 2422,
     "msEach": [
-     5465,
-     5528,
-     5756
+     2349,
+     2422,
+     2449
     ]
    },
    "share": {
     "triangles": 1024,
     "draws": 4,
-    "ms": 245
+    "ms": -4
    }
   },
   {
@@ -308,27 +308,27 @@
    "alone": {
     "triangles": 24,
     "draws": 12,
-    "ms": 19,
+    "ms": 8,
     "msEach": [
-     12,
-     19,
-     21
+     6,
+     8,
+     15
     ]
    },
    "without": {
-    "triangles": 609282,
-    "draws": 331,
-    "ms": 5701,
+    "triangles": 395960,
+    "draws": 220,
+    "ms": 2530,
     "msEach": [
-     5563,
-     5701,
-     5763
+     2500,
+     2530,
+     2608
     ]
    },
    "share": {
-    "triangles": 36,
-    "draws": 18,
-    "ms": 72
+    "triangles": 24,
+    "draws": 12,
+    "ms": -112
    }
   },
   {
@@ -339,57 +339,55 @@
    "alone": {
     "triangles": 4,
     "draws": 2,
-    "ms": 6,
+    "ms": 4,
     "msEach": [
      2,
-     6,
-     22
+     4,
+     25
     ]
    },
    "without": {
-    "triangles": 609314,
-    "draws": 347,
-    "ms": 5946,
+    "triangles": 395980,
+    "draws": 230,
+    "ms": 2506,
     "msEach": [
-     5935,
-     5946,
-     6050
+     2484,
+     2506,
+     2616
     ]
    },
    "share": {
     "triangles": 4,
     "draws": 2,
-    "ms": -173
+    "ms": -88
    }
   }
  ],
  "shapes": 129,
- "trianglesInAllShapes": 222294,
- "bendingShapes": [
-  "Vince body (with his cards and glass): vince.prop.glassWall"
- ],
+ "trianglesInAllShapes": 222287,
+ "bendingShapes": [],
  "withoutBendingShapes": {
-  "triangles": 395838,
-  "draws": 230,
-  "ms": 2488,
+  "triangles": 395984,
+  "draws": 232,
+  "ms": 2471,
   "msEach": [
-   2482,
-   2488,
-   2503
+   2438,
+   2471,
+   2488
   ]
  },
  "stats": {
-  "calls": 351,
-  "triangles": 609322,
+  "calls": 234,
+  "triangles": 395988,
   "points": 0,
   "lines": 0,
   "samples": 1,
   "geometries": 117,
-  "textures": 120,
-  "programs": 74,
+  "textures": 119,
+  "programs": 73,
   "perSample": {
-   "calls": 349,
-   "triangles": 609318
+   "calls": 232,
+   "triangles": 395984
   }
  },
  "info": {

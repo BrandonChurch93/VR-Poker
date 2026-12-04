@@ -1,7 +1,7 @@
 {
-  "made": "Dec 4, 2026, 4:03 PM MT",
+  "made": "Dec 4, 2026, 4:32 PM MT",
   "agent": "lead",
-  "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77",
+  "commit": "693dee37e452dada55a1e8859fe86997490377f3",
   "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
   "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
   "browser": "Google Chrome for Testing 159.0.8154.6",
@@ -21,8 +21,8 @@
   },
   "left": {
     "file": "v1_rough.png",
-    "sha256": "df339f1b48e6d6d45c4156817bfb2c7368c02e6ac794b3f6272e7da5e1e5ac9a",
-    "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77"
+    "sha256": "7b988e745eb7358a3856766998d95cfda88ee5e49d821170699dd9b793f99b6d",
+    "commit": "693dee37e452dada55a1e8859fe86997490377f3"
   },
   "right": {
     "approved": "references/approved/VR Poker - R4 V1 - 2720x1530.png",

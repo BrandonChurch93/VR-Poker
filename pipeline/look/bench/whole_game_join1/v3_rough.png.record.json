@@ -1,7 +1,7 @@
 {
-  "made": "Dec 4, 2026, 4:02 PM MT",
+  "made": "Dec 4, 2026, 4:31 PM MT",
   "agent": "whole_game_joiner",
-  "commit": "4d0cab113510fb0f825787cfc78c9fc97dab4b77",
+  "commit": "693dee37e452dada55a1e8859fe86997490377f3",
   "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
   "lookSha256": "b05e11984984d01eb8f7571b58652c89ecf7a291f8bc57b3c8572fe959e2fbf7",
   "browser": "Google Chrome for Testing 159.0.8154.6",
@@ -25,21 +25,21 @@
   "view": "room.v3",
   "preset": "hand.before-draw",
   "frame": 33,
-  "takeSha256": "77bf4ee5d6a36de4f9744f82374ce1f4013519ebeed7935c8aa48834c4399565",
-  "loadSeconds": 7.601815375,
-  "drawSeconds": 4.424406556,
+  "takeSha256": "98c3adc25c0dd7cabc90c09c1de02ccf07aa08f0370ab17a72a534cbfe726744",
+  "loadSeconds": 7.192393109,
+  "drawSeconds": 2.125238944,
   "stats": {
-    "calls": 359,
-    "triangles": 571410,
+    "calls": 250,
+    "triangles": 377000,
     "points": 0,
     "lines": 0,
     "samples": 1,
     "geometries": 117,
-    "textures": 131,
-    "programs": 71,
+    "textures": 130,
+    "programs": 70,
     "perSample": {
-      "calls": 357,
-      "triangles": 571406
+      "calls": 248,
+      "triangles": 376996
     }
   },
   "drawn": {
