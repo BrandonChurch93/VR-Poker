@@ -63,6 +63,13 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
       potDollars: 0,
     };
   }
+  if (view.player) {
+    return {
+      looseStacks: view.player.looseStacks,
+      rolls: view.player.rolls,
+      potDollars: view.potDollars,
+    };
+  }
   const you = view.seats.You;
   const rollVal = c.game.rollValue;
   const stackVal = c.game.stackValue;
@@ -426,8 +433,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       engine.tick = tick;
       engine.settlePendingPayment(gate);
 
-      // Process any scripted or hand-read shop presses for this tick.
-      if (inputs.presses.length > 0 || world.hands.presses.length > 0) {
+      // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
+      if (!gate.nightOver && (inputs.presses.length > 0 || world.hands.presses.length > 0)) {
         const seen = new Set<string>();
         for (const p of inputs.presses) {
           if (p.startsWith("shop.") && !seen.has(p)) {

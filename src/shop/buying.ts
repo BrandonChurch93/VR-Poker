@@ -277,13 +277,6 @@ export const settleTakingPayment = (
   const sounds: ShopSoundHook[] = [];
   const events: string[] = [];
 
-  if (gate.nightOver) {
-    // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
-    // (`taking_payment` and `queued`) without serving or delivering anything for free.
-    buying.queue = buying.queue.filter((o) => o.paid);
-    return { sounds, events };
-  }
-
   const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
   if (takingIdx >= 0) {
     const taking = buying.queue[takingIdx];
@@ -292,10 +285,15 @@ export const settleTakingPayment = (
     );
     if (confirmed) {
       // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
+      // Check confirmation before `gate.nightOver` so a spend confirmed on the
+      // exact tick the night ends is never forfeited after money was taken.
       taking.paid = true;
       taking.phase = "reaching_under";
       taking.phaseSinceTick = tick;
       sounds.push({ id: "shop.under", tick, source: "Sal" });
+    } else if (gate.nightOver) {
+      // Night ended before `game` could take the stacks (`src/game/system.ts:119`):
+      // dropped below with all other unpaid orders without raising `buy.short`.
     } else if (gate.gameSpendRefused) {
       // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
       buying.queue.splice(takingIdx, 1);
@@ -305,6 +303,13 @@ export const settleTakingPayment = (
       buying.queue.splice(takingIdx, 1);
       events.push("buy.short");
     }
+  }
+
+  if (gate.nightOver) {
+    // Night ended before `game` could take the stacks (`src/game/system.ts:119`): drop all unpaid orders
+    // (`taking_payment` and `queued`) without serving or delivering anything for free.
+    buying.queue = buying.queue.filter((o) => o.paid);
+    return { sounds, events };
   }
 
   return { sounds, events };
