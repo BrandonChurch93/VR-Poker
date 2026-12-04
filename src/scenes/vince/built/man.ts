@@ -6,6 +6,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { World } from "../../../core/world";
 import { bodyOf, type Body } from "../../../faces/body";
 import { VINCE } from "../character";
+import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
 
@@ -51,6 +52,8 @@ export interface BuiltVince {
   body: Body;
   /** Clean clay stand-in head mesh mounted until stop 1 (can be hidden when finished head mounts on `body.mount`). */
   standinHead: THREE.Object3D;
+  /** Seat-side table props (card fan in left hand, whiskey glass on table / in right hand during sip). */
+  props: VinceSeatProps;
   /** Every performance name of the body's file. */
   names: ReadonlySet<string>;
   clips: ReadonlyMap<string, Clip>;
@@ -116,6 +119,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
+  const props = attachVinceProps(root, body, c);
 
   const bones: THREE.Object3D[] = [];
   options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
@@ -170,11 +174,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     riseOnTop(chest, BREATH_M * breathPhase);
     order.push("breath");
 
+    // 3. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
+    const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
+    props.update(now.name, now.step, holdingCards);
+    order.push("props");
+
     root.updateMatrixWorld(true);
     return { now, order };
   };
 
   const dispose = (): void => {
+    props.dispose();
     const mats = new Set<THREE.Material>();
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
@@ -189,7 +199,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  return { root, body, standinHead, names, clips, bones, drawAt, pose, dispose };
+  return { root, body, standinHead, props, names, clips, bones, drawAt, pose, dispose };
 };
 
 /** Places Vince on his seat in the room: hips over (0, 0), floor at y = 0, facing +z in local GLB space. */

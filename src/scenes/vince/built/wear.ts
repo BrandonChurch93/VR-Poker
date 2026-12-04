@@ -28,6 +28,12 @@ export const KEPT: readonly string[] = [
   "vince_metal_buckle",
   "vince_button",
   "vince_leather_shoe",
+  // Seat-side procedural props (src/scenes/vince/puppet/props.ts)
+  "vince.prop.cardEdge",
+  "vince.prop.cardFace",
+  "vince.prop.cardBack",
+  "vince.prop.glassWall",
+  "vince.prop.whiskeyLiquid",
 ];
 
 /** A file's material name without the ".001" Blender adds to a second copy. */

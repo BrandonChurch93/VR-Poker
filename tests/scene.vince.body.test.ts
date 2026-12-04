@@ -254,7 +254,7 @@ describe.skipIf(!HAS_GLBS)("vince built body: GLB budgets, structure, winding, a
     for (const [name, clip] of man.clips) {
       const mid = Math.floor(clip.steps / 2);
       const shown = man.drawAt(world, 60, { play: { name, step: mid } });
-      expect(shown.order).toEqual(["action", "breath"]);
+      expect(shown.order).toEqual(["action", "breath", "props"]);
       for (const b of man.bones) {
         expect(Number.isFinite(b.position.x) && Number.isFinite(b.quaternion.w), `${name} ${b.name}`).toBe(true);
       }
