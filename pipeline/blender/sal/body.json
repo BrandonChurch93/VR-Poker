@@ -102,7 +102,7 @@
       ],
       [
         0.68,
-        0.296,
+        0.264,
         0.238,
         0.175,
         0.0,
@@ -110,7 +110,7 @@
       ],
       [
         0.8,
-        0.326,
+        0.284,
         0.242,
         0.18,
         -0.005,
@@ -118,7 +118,7 @@
       ],
       [
         0.92,
-        0.358,
+        0.324,
         0.236,
         0.185,
         -0.012,
@@ -126,7 +126,7 @@
       ],
       [
         1.04,
-        0.354,
+        0.356,
         0.214,
         0.19,
         -0.025,
@@ -134,7 +134,7 @@
       ],
       [
         1.12,
-        0.352,
+        0.356,
         0.168,
         0.18,
         -0.032,
@@ -330,34 +330,34 @@
       "halfDeg": 40,
       "dipM": 0.008,
       "frontDipM": 0.054,
-      "note": "M172 pass 23 measured: opens the collar stand at +-40 deg and dips the front shirt panel 54 mm below the rim while the sal_neck plug (kept clay_head material with chin-shadow COLOR_0, plugBelowCutM 0.115) closes the throat with zero suit show-through in rest and sip.3; measured throat median RGB in v1_rest.film.png is [78, 26, 18] on y 696..709 (V1 [81, 25, 19]) and [83, 28, 20] on y 700..722, x 1326..1389 (V1 [120, 48, 52])."
+      "note": "M192 pass 24: opens the collar stand at +-40 deg and dips the front shirt panel 54 mm below the rim while the throat plug (merged into sal_body / sal_clay_skin with warm chin-shadow COLOR_0, plugBelowCutM 0.115) closes the throat with zero suit show-through in rest, sip.3, and ask-for-cards.2, warmed toward V1's [120, 48, 52] on y 700..722."
     },
     "leaf": {
-      "innerTopX": 0.056,
-      "outerDeg": 70,
-      "closeFromDeg": 54,
-      "outerNote": "M172 pass 23 measured: outward-leaning spread collar leaves ending in soft points at L=(1271, 751) and R=(1446, 751) in the 2720x1530 seat frame (175 px tip-to-tip spread, matching V1/P1 ~175-180 px).",
-      "pointX": 0.122,
-      "pointZ": 1.084,
-      "innerX": 0.112,
-      "innerZ": 1.102,
+      "innerTopX": 0.060,
+      "outerDeg": 58,
+      "closeFromDeg": 50,
+      "outerNote": "M192 pass 24: narrowed outward-leaning spread collar leaves (~V1 width at row 700) with warm 3D fold shading and crisp outward lean in rest, sip.3, and ask-for-cards.2.",
+      "pointX": 0.106,
+      "pointZ": 1.094,
+      "innerX": 0.082,
+      "innerZ": 1.106,
       "overLapelM": 0.002,
-      "rollM": 0.012,
-      "thickM": 0.009,
-      "outerTopX": 0.142
+      "rollM": 0.015,
+      "thickM": 0.0062,
+      "outerTopX": 0.106
     },
     "cuffRadiusM": 0.049,
     "cuffShowsM": 0.018
   },
   "tie": {
     "knotFromZ": 1.128,
-    "knotNote": "M172 pass 23 measured: broad silk neckbands emerging from under both outward-leaning collar leaves (18 px L / 19 px R wide at y=745 into the knot sides, continuous from y=704 down) wrapping diagonally into the knot at V1 height, with red rods above leaves removed (3 px L / 3 px R in y 668..690, down from 46 / 44).",
+    "knotNote": "M192 pass 24: flat wine-red silk ribbons emerging from under both collar leaves at V1 rows and running straight into the wrapped knot sides, with tucked shadowed knot top and matte silk roughness (no flat bright top in any pose).",
     "knotSquareness": 2.2,
     "neckband": {
-      "fromDeg": 8,
-      "toDeg": 48,
-      "heightM": 0.034,
-      "thickM": 0.013
+      "fromDeg": 10,
+      "toDeg": 44,
+      "heightM": 0.038,
+      "thickM": 0.0084
     },
     "bodyColour": [
       0.42,
@@ -372,29 +372,29 @@
     },
     "stations": [
       [
-        1.182,
-        0.024,
-        0.015
+        1.176,
+        0.010,
+        0.005
       ],
       [
-        1.178,
-        0.032,
-        0.022
-      ],
-      [
-        1.164,
-        0.032,
-        0.023
-      ],
-      [
-        1.148,
+        1.170,
         0.027,
-        0.02
+        0.018
+      ],
+      [
+        1.160,
+        0.030,
+        0.021
+      ],
+      [
+        1.146,
+        0.026,
+        0.019
       ],
       [
         1.132,
-        0.022,
-        0.017
+        0.021,
+        0.016
       ],
       [
         1.052,
@@ -511,9 +511,9 @@
       0.053
     ],
     "sleeveCapPad": {
-      "note": "M172 pass 23 measured: smooth continuous shoulder-to-sleeve slope with -14 mm inner-armhole overlap and +58 mm upper forward-inward fullness sealing both the viewer-right armhole crimson seam and lower curtain gap (0 px curtain show-through; 4/4 V1 outer width rows PASS: -3.53%, +4.84%, +1.74%, -0.45%).",
+      "note": "M192 pass 24: smooth continuous shoulder-to-sleeve slope with +4 mm inner-armhole tuck (restored to 43427b1f clearance) paired with jacket side-drape gusset sealing the viewer-right gap at rest.",
       "power": 1.8,
-      "innerTuckM": -0.014,
+      "innerTuckM": 0.004,
       "profile": [
         [
           -0.03,
@@ -692,12 +692,7 @@
     "note": "mesh name: [material slot, the cloth or clay it is, colour of the plain preview as screen values (the look's own materials are put on by slot name in the browser); the skin has ONE number, the head's and the hands' alike, so its entry names the key of config/look.json where it is read (the lead, Dec 2, 2026, 12:57 PM MT)]",
     "sal_body": [
       "sal_clay_skin",
-      "clay skin: his hands and wrists",
-      "config/look.json materials.clay.colourA"
-    ],
-    "sal_neck": [
-      "clay_head",
-      "clay skin: neck plug inside the collar in chin-cast throat shadow (kept clay_head material carrying COLOR_0)",
+      "clay skin: his hands, wrists and the neck inside the collar",
       "config/look.json materials.clay.colourA"
     ],
     "sal_shirt": [

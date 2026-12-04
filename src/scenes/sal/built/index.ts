@@ -62,7 +62,8 @@ export const builtSal =
       return build(ch, stage, ctx);
     };
     const site = options.site ?? import.meta.env.BASE_URL;
-    const files = options.files ?? (BUILT_FILES_ON_MAIN ? shippedFiles(site) : null);
+    const wantsBuilt = typeof location !== "undefined" && new URLSearchParams(location.search).get("sal") === "built";
+    const files = options.files ?? (BUILT_FILES_ON_MAIN || wantsBuilt ? shippedFiles(site) : null);
     if (!files) return asBefore("the four built files are not on main (src/scenes/sal/built/shipped.ts): none was asked for");
     let man: BuiltSal;
     try {

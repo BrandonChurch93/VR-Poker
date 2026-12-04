@@ -59,9 +59,17 @@ function patchSalLookAtPlayer(takeText, forceAction = null, actionStep = 0, vari
 mkdirSync(outDir, { recursive: true });
 const started = now();
 const sha256File = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
-let siteCommit = "unknown";
+let codeCommit = "unknown";
+let codeClean = false;
 try {
-  siteCommit = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim();
+  codeCommit = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim();
+  codeClean = execSync("git status --porcelain", { encoding: "utf8" }).trim() === "";
+} catch {}
+let siteCommit = "unknown";
+let siteClean = false;
+try {
+  siteCommit = execSync("git rev-parse HEAD", { cwd: siteDir, encoding: "utf8" }).trim();
+  siteClean = execSync("git status --porcelain", { cwd: siteDir, encoding: "utf8" }).trim() === "";
 } catch {}
 let lookBlobSha = "unknown";
 try {
@@ -76,8 +84,11 @@ const perfByName = new Map((buildRecord?.actions?.performances ?? []).map((p) =>
 const headPath = resolve(siteDir, "dist/assets/men/sal-head.film.glb");
 const bodyPath = resolve(siteDir, "dist/assets/men/sal-body.film.glb");
 const meta = {
+  codeCommit,
+  codeClean,
   siteDir,
   siteCommit,
+  siteClean,
   headFile: { path: "assets/men/sal-head.film.glb", sha256: sha256File(headPath) },
   bodyFile: { path: "assets/men/sal-body.film.glb", sha256: sha256File(bodyPath) },
   table: {
@@ -209,7 +220,7 @@ for (const tier of tiers) {
     tier,
     seed,
     from: siteDir,
-    query: { preset, bench: "men", lamp: "1" },
+    query: { preset, bench: "men", lamp: "1", sal: "built" },
   });
   try {
     const baseText = await page.evaluate(
@@ -299,6 +310,8 @@ for (const tier of tiers) {
       const sip3Rec = perfByName.get("sal.action.sip.3");
       const ask2Rec = perfByName.get("sal.action.ask-for-cards.2");
       const deal3Rec = perfByName.get("sal.action.deal.3");
+      const push3Rec = perfByName.get("sal.action.push-the-pot.3");
+      const push2Rec = perfByName.get("sal.action.push-the-pot.2");
       const sip3Step = sip3Rec?.upperSleeveDeepestStep ?? 24;
       const ask2Step = ask2Rec?.upperSleeveDeepestStep ?? 10;
       const deal3LR = deal3Rec?.touch?.["hand L in hand R"];
@@ -307,6 +320,8 @@ for (const tier of tiers) {
         (deal3RL && (!deal3LR || deal3RL[0] >= deal3LR[0]) ? deal3RL[3] : deal3LR?.[3]) ??
         deal3Rec?.upperSleeveDeepestStep ??
         19;
+      const push3Step = push3Rec?.upperSleeveDeepestStep ?? 5;
+      const push2Step = push2Rec?.upperSleeveDeepestStep ?? 5;
       const worstSpecs = [
         {
           key: "sip3_worst",
@@ -333,6 +348,24 @@ for (const tier of tiers) {
           step: deal3Step,
           clip: "sal.action.deal.3",
           label: `sal.action.deal.3 step ${deal3Step} (hand-in-hand worst step)`,
+          cards: false,
+        },
+        {
+          key: "push3_worst",
+          action: "push the pot",
+          variant: 2,
+          step: push3Step,
+          clip: "sal.action.push-the-pot.3",
+          label: `sal.action.push-the-pot.3 step ${push3Step} (worst step)`,
+          cards: false,
+        },
+        {
+          key: "push2_worst",
+          action: "push the pot",
+          variant: 1,
+          step: push2Step,
+          clip: "sal.action.push-the-pot.2",
+          label: `sal.action.push-the-pot.2 step ${push2Step} (worst step)`,
           cards: false,
         },
       ];
