@@ -1163,6 +1163,9 @@ def builder_shapes(H):
         a0[1] = V[lips][:, 1].min() + cg["behindLipM"]
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
         ax /= np.linalg.norm(ax)
+        if MAN == "Sal":
+            # M185 5(a) Pass 5: tuck cigar ~2.2mm deeper into the mouth corner along its own axis
+            a0 = a0 - ax * 0.0022
         hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
         up = np.cross(hz, ax); up /= np.linalg.norm(up)
         r = cg["radiusM"]
@@ -1183,9 +1186,9 @@ def builder_shapes(H):
             T_eff = T + (1.58 - T) * med_w
             prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(np.maximum(T_eff * T_eff - 1.0, 1e-4)))
             prof = prof * (1.0 - 0.08 * med_w * SC.smooth(0.90, 1.35, q))
-            # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while wrapping cleanly over/under cigar barrel
+            # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while hugging cigar barrel snugly
             cigar_side_w = SC.smooth(0.006, 0.024, side * V[:, 0])
-            clearance_eff = cg["clearance"] + (0.94 - cg["clearance"]) * cigar_side_w
+            clearance_eff = cg["clearance"] + (0.93 - cg["clearance"]) * cigar_side_w
         else:
             prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
             clearance_eff = cg["clearance"]
@@ -1225,11 +1228,11 @@ def builder_shapes(H):
         fade = 1 - SC.smooth(1.3 * r, reach_eff * r, wv)
         d = up[None] * (way * (np.sqrt(wv ** 2 + G ** 2) - wv) * ease * np.abs(way) * fade * softp)[:, None]
         if MAN == "Sal":
-            # Upper lip drapes smoothly forward over the top of the cigar; lower lip rolls smoothly under without pinching
+            # M185 5(a) Pass 5: plump upper/lower lip cushion wrapping snugly around the deeper-tucked cigar
             wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.68 + ax * 0.32
             wrap_dir /= np.linalg.norm(wrap_dir)
             collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.45, rho)) * softp * cigar_side_w
-            lip_wrap_amt = 0.0056 * (1.0 - lower) + 0.0036 * lower
+            lip_wrap_amt = 0.0058 * (1.0 - lower) + 0.0042 * lower
             d += wrap_dir[None] * (lip_wrap_amt * collar_w)[:, None]
         else:
             d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]

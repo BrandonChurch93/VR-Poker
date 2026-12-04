@@ -732,28 +732,36 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
         rxl_raw = float(np.interp(z, z_grid, rxl_grid))
         rxr_raw = float(np.interp(z, z_grid, rxr_grid))
         # Match HeadHull's back/side contour smoothly around z=-0.145..-0.105 so zero horizontal lip appears,
-        # while keeping the top ring cleanly below the mouth cavity (z <= -0.102) and tucked behind the chin!
+        # while keeping the FRONT top ring cleanly below the mouth cavity (z <= -0.102) and tucked behind the chin!
         front_tuck = float(_smooth(-0.172, -0.130, z))
         yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.024, -0.018) * front_tuck
-        # Back nape bridges smoothly from HeadHull's tucked nape down to P1 collar (zero overhang lip!)
-        yb = yb_raw + 0.017 * float(_smooth(-0.185, -0.108, z))
-        # Gentle top rim tuck only above z=-0.114 inside the jaw interior
-        tuck = 1.0 - 0.14 * float(_smooth(-0.114, -0.102, z))
+        # Keep back nape flush with ICT's lower nape rim (~0.202 at z=-0.105) and flow smoothly
+        # down along P1's sturdy collar contour (~0.208 at z=-0.205), tucking gently inward only on
+        # the top hidden ring so zero horizontal notch and zero fin appear at z ~ -0.105!
+        top_t = float(_smooth(-0.114, -0.102, z))
+        back_rise_z = float(_smooth(-0.150, -0.102, z))
+        t_down = float(np.clip((-0.102 - z) / 0.103, 0.0, 1.0))
+        yb_p1_neck = 0.204 + 0.014 * (t_down ** 1.15) - 0.002 * float(_smooth(-0.112, -0.102, z))
+        yb = max(yb_raw, yb_p1_neck)
         # Hefty Sal double-chin fullness cleanly below the chin roll (z in [-0.184, -0.145])
         dc = float(np.exp(-0.5 * ((z - (-0.164)) / 0.017) ** 2))
-        rx_bridge = 1.0 + 0.055 * float(_smooth(-0.175, -0.108, z))
+        rx_bridge = 1.0 + 0.045 * float(_smooth(-0.175, -0.115, z))
         for it, th in enumerate(thetas):
             s = math.sin(th)
             c = math.cos(th)
+            back_w = max(0.0, -c) ** 1.25
+            tuck = 1.0 - 0.14 * top_t * (1.0 - 0.78 * back_w)
             rx = (rxl_raw if s >= 0.0 else rxr_raw) * tuck * rx_bridge
             yc = 0.5 * (yf + yb)
             ry_f = max(yc - yf, 0.020) * tuck
-            ry_b = max(yb - yc, 0.020) * tuck
+            ry_b = max(yb - yc, 0.020) * (1.0 - 0.03 * top_t * back_w)
             ry = ry_f if c >= 0.0 else ry_b
             front_w = max(0.0, c) ** 1.4
             x = rx * s * (1.0 + 0.03 * dc * front_w)
             y = yc - ry * c - 0.0052 * dc * front_w
-            verts[iz, it] = (x, y, z)
+            # Raise back half of top neck rim smoothly inside ICT's nape (front stays <= -0.102 below mouth!)
+            z_eff = z + 0.016 * back_rise_z * back_w
+            verts[iz, it] = (x, y, z_eff)
 
     V = verts.reshape(n_z * n_t, 3)
     polys = []
@@ -1117,17 +1125,35 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[:, 1] += 0.0022 * nose_apex
     delta[:, 2] -= 0.0036 * nose_apex
 
-    # M185 5(a) Pass 4: Smoothly tuck ICT's bottom-back nape AND sub-ear side rim radially inward
-    # into the continuous outer neck wall so zero horizontal step/overlap edge appears in side profile!
+    # M185 5(a) Pass 5: Lower the very top of the bald crown dome (~4.8mm) and round out the upper
+    # temples (~3.4mm) so the front skull reads as F1's broader dome rather than slightly egg-shaped.
+    crown_top = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(0.042, 0.108, W_proj[:, 2])
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.072) ** 2)
+    )
+    delta[:, 2] -= 0.0048 * crown_top
+    temple_round = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * np.exp(-0.5 * ((W_proj[:, 2] - 0.062) / 0.026) ** 2)
+        * _smooth(0.028, 0.066, np.abs(W_proj[:, 0]))
+        * (1.0 - _smooth(0.092, 0.112, W_proj[:, 2]))
+    )
+    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0034 * temple_round
+
+    # M185 5(a) Pass 4-5: Smoothly tuck ICT's bottom-back nape AND sub-ear side rim gently onto the
+    # P1 neck contour so the nape-to-neck transition flows cleanly with zero horizontal notch or fin!
     nape_tuck = (
         skin.astype(np.float64)
         * (1.0 - keep_mask)
-        * _smooth(-0.088, -0.125, W_proj[:, 2])
-        * _smooth(0.015, 0.095, W_proj[:, 1])
+        * _smooth(-0.088, -0.124, W_proj[:, 2])
+        * _smooth(0.015, 0.090, W_proj[:, 1])
     )
-    delta[:, 1] -= 0.016 * nape_tuck
-    delta[:, 0] -= 0.11 * W_proj[:, 0] * nape_tuck
-    delta[:, 2] -= 0.008 * nape_tuck
+    delta[:, 1] -= 0.007 * nape_tuck
+    delta[:, 0] -= 0.08 * W_proj[:, 0] * nape_tuck
+    delta[:, 2] -= 0.006 * nape_tuck
 
     side_rim_tuck = (
         skin.astype(np.float64)
