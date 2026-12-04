@@ -32,7 +32,7 @@
    "rimY": 1.5,
    "shadeRadius": 0.206,
    "shadeHigh": 0.136,
-   "bulbAboveRim": 0.09,
+   "bulbAboveRim": 0.101,
    "bulbRadius": 0.036
   },
   "pull": {

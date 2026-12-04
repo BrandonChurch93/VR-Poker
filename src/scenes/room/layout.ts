@@ -293,7 +293,7 @@ export const lamp = {
     rimY: 1.50,
     shadeRadius: 0.206,
     shadeHigh: 0.136,
-    bulbAboveRim: 0.090,
+    bulbAboveRim: 0.101,
     bulbRadius: 0.036,
   },
   /** The pull chain hangs from here (relative to the table's centre, at rest) and its handle hangs this far below the rim. */
