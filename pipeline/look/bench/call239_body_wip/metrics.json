@@ -1,7 +1,7 @@
 {
-  "call": "Call 245 (M154) on top of 09cee5d8",
+  "call": "Call 252 (M162) on top of 15e28b53 + Join 37 (main)",
   "widthGate": {
-    "rule": "pixel-edge rule on built seat frame against V1 true spans (M154 pt 2)",
+    "rule": "mended pixel-edge rule on built seat frame against V1 true spans (M162 pt 1g, no curtain-bead bridging)",
     "v1ReferenceFile": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
     "v1NativeSize": [
       2720,
@@ -20,55 +20,219 @@
     "rows": {
       "700": {
         "v1_span": 510,
-        "built_xL": 1115,
-        "built_xR": 1603,
-        "built_span": 489,
-        "pct_vs_v1": -4.12,
+        "built_xL": 1101,
+        "built_xR": 1618,
+        "built_span": 518,
+        "pct_vs_v1": 1.57,
         "within_5pct_v1": true
       },
       "760": {
         "v1_span": 558,
-        "built_xL": 1083,
-        "built_xR": 1639,
-        "built_span": 557,
-        "pct_vs_v1": -0.18,
+        "built_xL": 1074,
+        "built_xR": 1638,
+        "built_span": 565,
+        "pct_vs_v1": 1.25,
         "within_5pct_v1": true
       },
       "820": {
         "v1_span": 632,
-        "built_xL": 1049,
-        "built_xR": 1669,
-        "built_span": 621,
-        "pct_vs_v1": -1.74,
+        "built_xL": 1044,
+        "built_xR": 1683,
+        "built_span": 640,
+        "pct_vs_v1": 1.27,
         "within_5pct_v1": true
       },
       "840": {
         "v1_span": 667,
-        "built_xL": 1040,
-        "built_xR": 1677,
-        "built_span": 638,
-        "pct_vs_v1": -4.35,
+        "built_xL": 1039,
+        "built_xR": 1689,
+        "built_span": 651,
+        "pct_vs_v1": -2.4,
         "within_5pct_v1": true
       }
     },
     "allWithin5PctOfV1": true
   },
+  "overlay1h": {
+    "rows": {
+      "700": {
+        "v1": {
+          "L_sleeve_inner": 1146,
+          "L_lapel_outer": 1172,
+          "R_lapel_outer": 1554,
+          "R_sleeve_inner": 1581
+        },
+        "built": {
+          "L_sleeve_inner": 1147,
+          "L_lapel_outer": 1160,
+          "R_lapel_outer": 1557,
+          "R_sleeve_inner": 1572
+        },
+        "diff_px": {
+          "L_sleeve_inner": 1,
+          "L_lapel_outer": -12,
+          "R_lapel_outer": 3,
+          "R_sleeve_inner": -9
+        }
+      },
+      "720": {
+        "v1": {
+          "L_sleeve_inner": 1147,
+          "L_lapel_outer": 1180,
+          "R_lapel_outer": 1546,
+          "R_sleeve_inner": 1587
+        },
+        "built": {
+          "L_sleeve_inner": 1165,
+          "L_lapel_outer": 1177,
+          "R_lapel_outer": 1545,
+          "R_sleeve_inner": 1559
+        },
+        "diff_px": {
+          "L_sleeve_inner": 18,
+          "L_lapel_outer": -3,
+          "R_lapel_outer": -1,
+          "R_sleeve_inner": -28
+        }
+      },
+      "740": {
+        "v1": {
+          "L_sleeve_inner": 1148,
+          "L_lapel_outer": 1188,
+          "R_lapel_outer": 1538,
+          "R_sleeve_inner": 1592
+        },
+        "built": {
+          "L_sleeve_inner": 1168,
+          "L_lapel_outer": 1181,
+          "R_lapel_outer": 1543,
+          "R_sleeve_inner": 1555
+        },
+        "diff_px": {
+          "L_sleeve_inner": 20,
+          "L_lapel_outer": -7,
+          "R_lapel_outer": 5,
+          "R_sleeve_inner": -37
+        }
+      },
+      "760": {
+        "v1": {
+          "L_sleeve_inner": 1150,
+          "L_lapel_outer": 1196,
+          "R_lapel_outer": 1529,
+          "R_sleeve_inner": 1595
+        },
+        "built": {
+          "L_sleeve_inner": 1176,
+          "L_lapel_outer": 1193,
+          "R_lapel_outer": 1541,
+          "R_sleeve_inner": 1557
+        },
+        "diff_px": {
+          "L_sleeve_inner": 26,
+          "L_lapel_outer": -3,
+          "R_lapel_outer": 12,
+          "R_sleeve_inner": -38
+        }
+      },
+      "780": {
+        "v1": {
+          "L_sleeve_inner": 1152,
+          "L_lapel_outer": 1205,
+          "R_lapel_outer": 1520,
+          "R_sleeve_inner": 1596
+        },
+        "built": {
+          "L_sleeve_inner": 1168,
+          "L_lapel_outer": 1186,
+          "R_lapel_outer": 1533,
+          "R_sleeve_inner": 1555
+        },
+        "diff_px": {
+          "L_sleeve_inner": 16,
+          "L_lapel_outer": -19,
+          "R_lapel_outer": 13,
+          "R_sleeve_inner": -41
+        }
+      },
+      "800": {
+        "v1": {
+          "L_sleeve_inner": 1150,
+          "L_lapel_outer": 1215,
+          "R_lapel_outer": 1510,
+          "R_sleeve_inner": 1595
+        },
+        "built": {
+          "L_sleeve_inner": 1158,
+          "L_lapel_outer": 1201,
+          "R_lapel_outer": 1508,
+          "R_sleeve_inner": 1578
+        },
+        "diff_px": {
+          "L_sleeve_inner": 8,
+          "L_lapel_outer": -14,
+          "R_lapel_outer": -2,
+          "R_sleeve_inner": -17
+        }
+      },
+      "820": {
+        "v1": {
+          "L_sleeve_inner": 1148,
+          "L_lapel_outer": 1226,
+          "R_lapel_outer": 1499,
+          "R_sleeve_inner": 1591
+        },
+        "built": {
+          "L_sleeve_inner": 1159,
+          "L_lapel_outer": 1206,
+          "R_lapel_outer": 1486,
+          "R_sleeve_inner": 1581
+        },
+        "diff_px": {
+          "L_sleeve_inner": 11,
+          "L_lapel_outer": -20,
+          "R_lapel_outer": -13,
+          "R_sleeve_inner": -10
+        }
+      },
+      "840": {
+        "v1": {
+          "L_sleeve_inner": 1144,
+          "L_lapel_outer": 1236,
+          "R_lapel_outer": 1488,
+          "R_sleeve_inner": 1585
+        },
+        "built": {
+          "L_sleeve_inner": 1139,
+          "L_lapel_outer": 1227,
+          "R_lapel_outer": 1478,
+          "R_sleeve_inner": 1604
+        },
+        "diff_px": {
+          "L_sleeve_inner": -5,
+          "L_lapel_outer": -9,
+          "R_lapel_outer": -10,
+          "R_sleeve_inner": 19
+        }
+      }
+    }
+  },
   "hashes": {
-    "filmGlbSha256": "861e666dd3c78dd55f0d8e2f9f9fb6dcb1c564880a8eab095ef579ec0ba48958",
-    "roughGlbSha256": "707a6681b8e49a7a3a55c618ee8389d43179ad8b0478a34bca7a3335b75b1dac",
-    "recordFilmSha256": "1f2fed4124bce3c6cfa6124975f3b15c4bb4ebc2c9b405cefe2711c85aacd9d0"
+    "filmGlbSha256": "d568f3e2fe70391eda398f6d595b74eb2c9077648d9efc8fe89446c7a90cbb67",
+    "roughGlbSha256": "06c1c62527e7d3a5a339dbaeed2697aa7dbd4dfcecf62fd984f955f1a983472c",
+    "recordFilmSha256": "301c424f08800a808e0c504ae254a73f2c44d686b8b2515bee11f001ab34a135"
   },
   "clearances": {
     "film": {
       "totals": {
-        "points": 20886,
-        "triangles": 40864,
+        "points": 22563,
+        "triangles": 44230,
         "meshes": 10,
         "materialSlots": 9
       },
       "laughBeat": {
         "shoulderTurnDegAtBeat1": 9,
-        "shoulderRiseAtBeat1M": 0.0324,
+        "shoulderRiseAtBeat1M": 0.0402,
         "bones": {
           "shoulder_L": 1.0,
           "shoulder_R": 1.0
@@ -94,24 +258,24 @@
           ""
         ],
         "sal_shirt under sal_waistcoat": [
-          0.0,
-          0,
-          ""
+          -0.0076,
+          24,
+          "sal.answer.hands.head.sal.1"
         ],
         "sal_shirt under sal_jacket": [
-          0.0,
-          0,
-          ""
+          -0.0172,
+          10,
+          "sal.answer.hands.head.sal.1"
         ],
         "sal_waistcoat under sal_jacket": [
-          0.0,
-          0,
-          ""
+          -0.0183,
+          7,
+          "sal.answer.hands.head.sal.1"
         ],
         "sal_tie under sal_waistcoat": [
-          0.0,
-          0,
-          ""
+          -0.0078,
+          10,
+          "sal.answer.hands.head.sal.1"
         ],
         "sal_trousers under sal_waistcoat": [
           0.0,
@@ -138,10 +302,14 @@
           null
         ],
         "sal_shirt under sal_waistcoat": [
-          0.0,
-          0,
-          "",
-          null
+          0.0242,
+          11,
+          "sal.answer.hands.head.sal.1",
+          [
+            0.141,
+            -0.215,
+            0.882
+          ]
         ],
         "sal_shirt under sal_jacket": [
           0.0,
@@ -150,16 +318,24 @@
           null
         ],
         "sal_waistcoat under sal_jacket": [
-          0.0,
-          0,
-          "",
-          null
+          0.0125,
+          6,
+          "sal.answer.hands.head.sal.1",
+          [
+            -0.142,
+            -0.223,
+            0.877
+          ]
         ],
         "sal_tie under sal_waistcoat": [
-          0.0,
-          0,
-          "",
-          null
+          0.0045,
+          8,
+          "sal.answer.hands.head.sal.1",
+          [
+            0.037,
+            -0.232,
+            0.868
+          ]
         ],
         "sal_trousers under sal_waistcoat": [
           0.0,
@@ -178,12 +354,12 @@
         "sal_body": [
           0.0151,
           23,
-          "sal.action.swap-cards.1"
+          "sal.action.look-at-his-cards.3"
         ],
         "sal_jacket": [
-          0.0036,
-          3,
-          "sal.action.raise.3"
+          0.004,
+          10,
+          "sal.act.G3.14.1"
         ],
         "sal_shirt": [
           0.0,
@@ -238,9 +414,9 @@
         },
         "upperSleeve": {
           "trunk": [
-            0.1101,
-            153,
-            "sal.action.sip.3"
+            0.1004,
+            271,
+            "sal.action.sip.2"
           ],
           "thigh": [
             0.0,
@@ -252,11 +428,11 @@
       "armsInTrunkAtRest": {
         "hand": 0.0,
         "lowerSleeve": 0.0,
-        "upperSleeve": 0.0503
+        "upperSleeve": 0.0678
       },
       "maxHandInHead": {
-        "depthM": 0.0114,
-        "performance": "sal.action.look-at-his-cards.3"
+        "depthM": 0.005,
+        "performance": "sal.action.swap-cards.1"
       },
       "maxHandCoversFaceShare": {
         "share": 0.262,
@@ -280,12 +456,12 @@
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.1101
+            "upperSleeve": 0.0987
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 150
+            "upperSleeve": 184
           },
           "upperSleeveDeepestStep": 24,
           "handInHeadM": {
@@ -302,35 +478,35 @@
           },
           "handOverMouthLineM": {
             "L": 0.0383,
-            "R": 0.0699
+            "R": 0.07
           },
           "touch": {
-            "shirt in head": [
-              0.0206,
+            "tie in head": [
+              0.0236,
               1,
               0,
-              41,
+              0,
               42,
-              -0.0129
+              -0.0322
             ],
             "jacket in head": [
-              0.0054,
-              9,
-              66,
-              41,
+              0.0105,
+              54,
+              507,
+              24,
               42,
-              0.0576
+              0.1138
             ],
             "hand L in hand R": [
-              0.0031,
-              1,
-              27,
+              0.004,
+              2,
+              26,
               3,
-              2
+              1
             ],
             "hand R in hand L": [
-              0.0026,
-              1,
+              0.0025,
+              2,
               0,
               3,
               1
@@ -344,18 +520,18 @@
           "layerPointsThrough": 0,
           "throughWorstM": 0.0,
           "throughPoints": 0,
-          "tableWorstM": 0.0027,
-          "tablePointsIn": 1,
-          "tableWorstIn": "sal_jacket between two poses",
+          "tableWorstM": 0.0,
+          "tablePointsIn": 0,
+          "tableWorstIn": "",
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.0582
+            "upperSleeve": 0.0505
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 84
+            "upperSleeve": 139
           },
           "upperSleeveDeepestStep": 10,
           "handInHeadM": {
@@ -375,21 +551,21 @@
             "R": 0.0
           },
           "touch": {
-            "shirt in head": [
-              0.0206,
+            "tie in head": [
+              0.0236,
               1,
               0,
-              39,
+              0,
               40,
-              -0.0129
+              -0.0322
             ],
             "jacket in head": [
-              0.0054,
-              9,
-              66,
-              39,
+              0.0022,
+              1,
+              35,
+              0,
               40,
-              0.0576
+              0.0572
             ]
           }
         },
@@ -406,14 +582,14 @@
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.0205
+            "upperSleeve": 0.0208
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 56
+            "upperSleeve": 71
           },
-          "upperSleeveDeepestStep": 3,
+          "upperSleeveDeepestStep": 10,
           "handInHeadM": {
             "L": 0.0,
             "R": 0.0
@@ -431,21 +607,21 @@
             "R": 0.0
           },
           "touch": {
-            "shirt in head": [
-              0.0206,
+            "tie in head": [
+              0.0236,
               1,
               0,
-              27,
+              0,
               28,
-              -0.0129
+              -0.0322
             ],
             "jacket in head": [
-              0.0054,
-              9,
-              66,
-              27,
+              0.0022,
+              1,
+              35,
+              0,
               28,
-              0.0576
+              0.0572
             ]
           }
         },
@@ -456,18 +632,18 @@
           "layerPointsThrough": 0,
           "throughWorstM": 0.0,
           "throughPoints": 0,
-          "tableWorstM": 0.0009,
+          "tableWorstM": 0.0,
           "tablePointsIn": 0,
-          "tableWorstIn": "sal_jacket between two poses",
+          "tableWorstIn": "",
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.076
+            "upperSleeve": 0.0544
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 147
+            "upperSleeve": 271
           },
           "upperSleeveDeepestStep": 35,
           "handInHeadM": {
@@ -487,35 +663,35 @@
             "R": 0.0
           },
           "touch": {
-            "shirt in head": [
-              0.0206,
+            "tie in head": [
+              0.0236,
               1,
               0,
-              56,
+              0,
               57,
-              -0.0129
+              -0.0322
             ],
             "jacket in head": [
-              0.0054,
-              9,
-              66,
-              56,
+              0.0022,
+              1,
+              35,
+              0,
               57,
-              0.0576
+              0.0572
             ],
             "hand L in hand R": [
-              0.0254,
-              56,
-              421,
-              19,
-              29
+              0.0176,
+              55,
+              139,
+              17,
+              13
             ],
             "hand R in hand L": [
-              0.0273,
-              108,
+              0.0128,
+              10,
               0,
-              8,
-              27
+              19,
+              12
             ]
           }
         }
@@ -523,14 +699,14 @@
     },
     "rough": {
       "totals": {
-        "points": 8295,
-        "triangles": 16000,
+        "points": 9420,
+        "triangles": 18258,
         "meshes": 10,
         "materialSlots": 9
       },
       "laughBeat": {
         "shoulderTurnDegAtBeat1": 9,
-        "shoulderRiseAtBeat1M": 0.0324,
+        "shoulderRiseAtBeat1M": 0.0402,
         "bones": {
           "shoulder_L": 1.0,
           "shoulder_R": 1.0
@@ -571,9 +747,9 @@
           ""
         ],
         "sal_tie under sal_waistcoat": [
-          0.0,
-          0,
-          ""
+          -0.0078,
+          12,
+          "sal.answer.hands.head.sal.1"
         ],
         "sal_trousers under sal_waistcoat": [
           0.0,
@@ -618,10 +794,14 @@
           null
         ],
         "sal_tie under sal_waistcoat": [
-          0.0,
-          0,
-          "",
-          null
+          0.0061,
+          9,
+          "sal.answer.hands.head.sal.1",
+          [
+            0.036,
+            -0.232,
+            0.868
+          ]
         ],
         "sal_trousers under sal_waistcoat": [
           0.0,
@@ -640,12 +820,12 @@
         "sal_body": [
           0.0151,
           6,
-          "sal.action.swap-cards.1"
+          "sal.action.look-at-his-cards.3"
         ],
         "sal_jacket": [
-          0.0046,
-          2,
-          "sal.action.raise.3"
+          0.004,
+          6,
+          "sal.act.G3.14.1"
         ],
         "sal_shirt": [
           0.0,
@@ -700,9 +880,9 @@
         },
         "upperSleeve": {
           "trunk": [
-            0.1038,
-            36,
-            "sal.action.sip.1"
+            0.1004,
+            64,
+            "sal.action.sip.2"
           ],
           "thigh": [
             0.0,
@@ -714,14 +894,14 @@
       "armsInTrunkAtRest": {
         "hand": 0.0,
         "lowerSleeve": 0.0,
-        "upperSleeve": 0.0405
+        "upperSleeve": 0.0608
       },
       "maxHandInHead": {
-        "depthM": 0.0112,
-        "performance": "sal.action.look-at-his-cards.3"
+        "depthM": 0.0038,
+        "performance": "sal.action.swap-cards.1"
       },
       "maxHandCoversFaceShare": {
-        "share": 0.259,
+        "share": 0.26,
         "performance": "sal.act.G5.04.1"
       },
       "maxHandOverMouthLineM": {
@@ -742,14 +922,14 @@
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.1038
+            "upperSleeve": 0.0987
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 33
+            "upperSleeve": 42
           },
-          "upperSleeveDeepestStep": 8,
+          "upperSleeveDeepestStep": 24,
           "handInHeadM": {
             "L": 0.0,
             "R": 0.0
@@ -768,22 +948,22 @@
           },
           "touch": {
             "jacket in head": [
-              0.0058,
-              9,
-              67,
-              0,
+              0.0097,
+              16,
+              454,
+              24,
               42,
-              0.058
+              0.0973
             ],
             "hand L in hand R": [
-              0.0019,
+              0.0008,
               0,
-              19,
+              22,
               3,
               1
             ],
             "hand R in hand L": [
-              0.0016,
+              0.0019,
               0,
               0,
               3,
@@ -798,18 +978,18 @@
           "layerPointsThrough": 0,
           "throughWorstM": 0.0,
           "throughPoints": 0,
-          "tableWorstM": 0.0023,
-          "tablePointsIn": 1,
-          "tableWorstIn": "sal_jacket between two poses",
+          "tableWorstM": 0.0,
+          "tablePointsIn": 0,
+          "tableWorstIn": "",
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.053
+            "upperSleeve": 0.0505
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 20
+            "upperSleeve": 31
           },
           "upperSleeveDeepestStep": 10,
           "handInHeadM": {
@@ -830,12 +1010,12 @@
           },
           "touch": {
             "jacket in head": [
-              0.0058,
-              9,
-              67,
-              0,
+              0.0024,
+              2,
+              35,
+              39,
               40,
-              0.058
+              0.0574
             ]
           }
         },
@@ -852,14 +1032,14 @@
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.0205
+            "upperSleeve": 0.0208
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 14
+            "upperSleeve": 17
           },
-          "upperSleeveDeepestStep": 3,
+          "upperSleeveDeepestStep": 10,
           "handInHeadM": {
             "L": 0.0,
             "R": 0.0
@@ -878,12 +1058,12 @@
           },
           "touch": {
             "jacket in head": [
-              0.0058,
-              9,
-              67,
-              0,
+              0.0024,
+              2,
+              35,
+              27,
               28,
-              0.058
+              0.0574
             ]
           }
         },
@@ -900,14 +1080,14 @@
           "inTrunkM": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 0.0727
+            "upperSleeve": 0.0524
           },
           "inTrunkPoints": {
             "hand": 0,
             "lowerSleeve": 0,
-            "upperSleeve": 36
+            "upperSleeve": 64
           },
-          "upperSleeveDeepestStep": 35,
+          "upperSleeveDeepestStep": 36,
           "handInHeadM": {
             "L": 0.0,
             "R": 0.0
@@ -926,26 +1106,26 @@
           },
           "touch": {
             "jacket in head": [
-              0.0058,
-              9,
-              67,
-              0,
+              0.0024,
+              2,
+              35,
+              56,
               57,
-              0.058
+              0.0574
             ],
             "hand L in hand R": [
-              0.0279,
-              31,
-              294,
+              0.0144,
+              32,
+              90,
               19,
-              28
+              13
             ],
             "hand R in hand L": [
-              0.0273,
-              64,
+              0.0116,
+              4,
               0,
-              8,
-              25
+              19,
+              11
             ]
           }
         }
@@ -958,18 +1138,18 @@
       "exitCode": 0,
       "passed": true,
       "stdoutTail": [
-        "Body winding check: /home/user/workspace/repo/out/work/sal/sal-body.film.glb",
-        "  sal_body                 tris=  2984  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_buttons              tris=   700  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_jacket               tris= 20144  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_pocket_square        tris=   204  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_ring                 tris=   256  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_shirt                tris=  7236  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_shoes                tris=  1260  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_tie                  tris=  1056  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_trousers             tris=  3768  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_waistcoat            tris=  3256  inverted=   0  deg=  0  badNormals=  0",
-        "TOTAL: meshes=10 tris=40864 inverted=0 badNormals=0 nonFinite=0 -> PASS"
+        "Body outward-orientation & normal-consistency check: /home/user/workspace/repo/out/work/sal/sal-body.film.glb",
+        "  sal_body                 tris=  2984  closed=13 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_buttons              tris=   650  closed= 0 open=13 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_jacket               tris= 20736  closed= 9 open= 7 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_pocket_square        tris=   204  closed= 1 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_ring                 tris=   256  closed= 1 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_shirt                tris= 10004  closed= 7 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_shoes                tris=  1260  closed= 4 open= 2 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_tie                  tris=  1112  closed= 3 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_trousers             tris=  3768  closed= 3 open= 2 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_waistcoat            tris=  3256  closed= 2 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "TOTAL: meshes=10 tris=44230 closed=43 open=24 inwardComps=0 nrmInv=0 badNrm=0 nonFinite=0 -> PASS"
       ],
       "stderrTail": []
     },
@@ -978,18 +1158,18 @@
       "exitCode": 0,
       "passed": true,
       "stdoutTail": [
-        "Body winding check: /home/user/workspace/repo/out/work/sal/sal-body.rough.glb",
-        "  sal_body                 tris=  1512  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_buttons              tris=   420  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_jacket               tris=  6012  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_pocket_square        tris=   108  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_ring                 tris=    64  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_shirt                tris=  4476  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_shoes                tris=   640  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_tie                  tris=   696  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_trousers             tris=  1144  inverted=   0  deg=  0  badNormals=  0",
-        "  sal_waistcoat            tris=   928  inverted=   0  deg=  0  badNormals=  0",
-        "TOTAL: meshes=10 tris=16000 inverted=0 badNormals=0 nonFinite=0 -> PASS"
+        "Body outward-orientation & normal-consistency check: /home/user/workspace/repo/out/work/sal/sal-body.rough.glb",
+        "  sal_body                 tris=  1512  closed=13 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_buttons              tris=   390  closed= 0 open=13 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_jacket               tris=  6164  closed= 9 open= 7 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_pocket_square        tris=   108  closed= 1 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_ring                 tris=    64  closed= 1 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_shirt                tris=  6564  closed= 7 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_shoes                tris=   640  closed= 4 open= 2 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_tie                  tris=   744  closed= 3 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_trousers             tris=  1144  closed= 3 open= 2 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "  sal_waistcoat            tris=   928  closed= 2 open= 0 inward= 0  nrmInv=   0  deg=  0  badNrm=  0",
+        "TOTAL: meshes=10 tris=18258 closed=43 open=24 inwardComps=0 nrmInv=0 badNrm=0 nonFinite=0 -> PASS"
       ],
       "stderrTail": []
     },
@@ -1009,16 +1189,16 @@
         "\u001b[90mstdout\u001b[2m | tests/scene.sal.loading.test.ts\u001b[2m > \u001b[22m\u001b[2mwhat the built Sal wears\u001b[2m > \u001b[22m\u001b[2mSKIPPED with no built files of Sal on this machine. With them: every material name of the body's and the head's files maps to a material of the world or is on the list of the kept",
         "\u001b[22m\u001b[39mMEASURED the material names of the film files: sal_clay_skin: kept; sal_button: kept; sal_cloth_pinstripe: the world's wool; sal_cloth_square: kept; sal_metal_ring: kept; sal_cloth_shirt: kept; sal_leather_shoe: kept; sal_cloth_tie: kept; sal_cloth_waistcoat: kept; clay_cigar.001: kept; clay_band.001: kept; clay_ember.001: kept; clay_eye.001: kept; clay_iris.001: kept; clay_pupil.001: kept; clay_head: kept",
         "",
-        " \u001b[32m\u2713\u001b[39m tests/scene.sal.loading.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 69\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m\u2713\u001b[39m tests/scene.sal.loading.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 47\u001b[2mms\u001b[22m\u001b[39m",
         "\u001b[90mstdout\u001b[2m | tests/faces.body.sal.test.ts\u001b[2m > \u001b[22m\u001b[2mbodyOf on Sal's rough body, as built (out/work/sal/sal-body.rough.glb)\u001b[2m > \u001b[22m\u001b[2mapplyBody on it: the head bone ends at face.head laid on the rest pose, the neck takes its share, and the mount turns with the head",
         "\u001b[22m\u001b[39mfaces: Sal's rough body: a look 0.6 rad to his left with neckShare 0.4 carries the mount 73.8 mm",
         "",
-        " \u001b[32m\u2713\u001b[39m tests/faces.body.sal.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 489\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m\u2713\u001b[39m tests/faces.body.sal.test.ts \u001b[2m(\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 512\u001b[2mms\u001b[22m\u001b[39m",
         "",
         "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m",
         "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m32 passed\u001b[39m\u001b[22m\u001b[90m (32)\u001b[39m",
-        "\u001b[2m   Start at \u001b[22m 01:13:34",
-        "\u001b[2m   Duration \u001b[22m 871ms\u001b[2m (transform 619ms, setup 0ms, import 870ms, tests 724ms, environment 0ms)\u001b[22m"
+        "\u001b[2m   Start at \u001b[22m 04:00:32",
+        "\u001b[2m   Duration \u001b[22m 881ms\u001b[2m (transform 576ms, setup 0ms, import 836ms, tests 730ms, environment 0ms)\u001b[22m"
       ],
       "stderrTail": []
     }

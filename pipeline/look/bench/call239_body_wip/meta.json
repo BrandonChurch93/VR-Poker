@@ -1,13 +1,13 @@
 {
   "siteDir": "/tmp/wt-site",
-  "siteCommit": "29e259cf88ee2f95c64db53b5f3385adfedbf292",
+  "siteCommit": "58857053f48702e6bc0025e393001a4ea9328286",
   "headFile": {
     "path": "assets/men/sal-head.film.glb",
     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
   },
   "bodyFile": {
     "path": "assets/men/sal-body.film.glb",
-    "sha256": "861e666dd3c78dd55f0d8e2f9f9fb6dcb1c564880a8eab095ef579ec0ba48958"
+    "sha256": "d568f3e2fe70391eda398f6d595b74eb2c9077648d9efc8fe89446c7a90cbb67"
   },
   "table": {
     "layoutSource": "src/scenes/table/layout.ts",
@@ -18,15 +18,17 @@
   },
   "lightConfig": {
     "file": "config/look.json",
-    "note": "branch config/look.json with no light overrides"
+    "blobSha": "529b9e848f6f6b52fa51a917d2aa854e7c46bddc",
+    "grade": "G3",
+    "note": "main Join 37 config/look.json + G3 grade with no light overrides"
   },
   "tiers": {
     "film": {
       "file": "v1_rest.film.png",
-      "draws": 246,
+      "draws": 243,
       "sceneInfo": {
-        "headTris": 33780,
-        "bodyTris": 42652,
+        "headTris": 35568,
+        "bodyTris": 44230,
         "holdLWorld": [
           0.2739,
           0.8249,
@@ -53,8 +55,8 @@
       "clip": "sal.action.sip.3",
       "action": "sip",
       "variant": 2,
-      "step": 9,
-      "label": "sal.action.sip.3 step 9 (glass_grab, upperSleeveDeepestStep)",
+      "step": 24,
+      "label": "sal.action.sip.3 step 24 (upperSleeveDeepestStep)",
       "file": "sip3_worst.film.png"
     },
     "ask2_worst": {
@@ -69,10 +71,10 @@
       "clip": "sal.action.deal.3",
       "action": "deal",
       "variant": 2,
-      "step": 8,
-      "label": "sal.action.deal.3 step 8 (hand R in hand L worst step)",
+      "step": 17,
+      "label": "sal.action.deal.3 step 17 (hand-in-hand worst step)",
       "file": "deal3_worst.film.png"
     }
   },
-  "totalSeconds": 316.6
+  "totalSeconds": 376.8
 }
