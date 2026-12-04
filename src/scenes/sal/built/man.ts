@@ -279,6 +279,60 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const fromQuat = bones.map(() => new THREE.Quaternion());
   const fromScale = bones.map(() => new THREE.Vector3());
 
+  // Stateless table-surface clearance guard used ONLY during FK-slerped clip transitions so
+  // hand/finger arcs between two clips never dip through the felt or rail.
+  const tableRadius = c.seat.tableDiameterM / 2;
+  const feltRadius = tableRadius - 0.083;
+  const feltY = c.seat.tableHeightM;
+  const railY = feltY + 0.012;
+  const blendArms = (["L", "R"] as const).map((side) => ({
+    arm: options.body.getObjectByName(`upper_arm_${side}`) ?? null,
+    probes: [
+      body.holds[side],
+      ...bones.filter((b) => new RegExp(`^(?:hand|index_3|middle_3|ring_3|little_3|thumb_3)_${side}$`).test(b.name)),
+    ],
+  }));
+  const liftBlendClearance = (): void => {
+    root.updateMatrixWorld(true);
+    for (const { arm, probes } of blendArms) {
+      if (!arm) continue;
+      for (let iter = 0; iter < 4; iter++) {
+        let maxDip = 0;
+        let worstX = 0;
+        let worstY = 0;
+        let worstZ = 0;
+        for (const p of probes) {
+          p.getWorldPosition(_v);
+          const r = Math.hypot(_v.x, _v.z);
+          if (r > tableRadius) continue;
+          const top = r <= feltRadius ? feltY : railY;
+          const dip = top + 0.002 - _v.y;
+          if (dip > maxDip) {
+            maxDip = dip;
+            worstX = _v.x;
+            worstY = _v.y;
+            worstZ = _v.z;
+          }
+        }
+        if (maxDip <= 1e-4) break;
+        arm.getWorldPosition(_a);
+        _b.set(worstX - _a.x, worstY - _a.y, worstZ - _a.z);
+        const horiz = Math.hypot(_b.x, _b.z);
+        if (horiz < 1e-4) break;
+        // Horizontal axis perpendicular to arm->tip vector so positive angle lifts the tip along +Y.
+        _v.set(-_b.z / horiz, 0, _b.x / horiz);
+        const angle = Math.min(0.35, Math.atan2(maxDip, horiz) * 1.15);
+        _about.setFromAxisAngle(_v, angle);
+        arm.getWorldQuaternion(_now);
+        _want.copy(_about).multiply(_now);
+        if (arm.parent) arm.parent.getWorldQuaternion(_parent);
+        else _parent.identity();
+        arm.quaternion.copy(_parent.invert()).multiply(_want);
+        arm.updateMatrixWorld(true);
+      }
+    }
+  };
+
   const poseRaw = (name: string, step: number): void => {
     for (let i = 0; i < bones.length; i++) {
       const o = bones[i]!;
@@ -481,11 +535,13 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (let i = 0; i < bones.length; i++) {
           const o = bones[i]!;
           o.position.lerpVectors(fromPos[i]!, o.position, w);
-          o.quaternion.slerpQuaternions(fromQuat[i]!, o.quaternion, w);
+          _q0.copy(o.quaternion);
+          o.quaternion.slerpQuaternions(fromQuat[i]!, _q0, w);
           o.scale.lerpVectors(fromScale[i]!, o.scale, w);
         }
       }
       wristGuard.apply();
+      liftBlendClearance();
     } else {
       pose(now.name, now.step);
     }

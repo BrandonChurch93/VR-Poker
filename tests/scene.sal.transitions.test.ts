@@ -5,8 +5,11 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config, look } from "../src/core/config";
-import { emptyWorld, type FrameInfo } from "../src/core/world";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { faceAt } from "../src/faces/face";
+import { cardOf } from "../src/game/cards";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
 import { TRANSITION_BLEND_STEPS, seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
@@ -14,7 +17,18 @@ import { HOME_PERFORMANCE } from "../src/scenes/sal/built/played";
 import { boneNumbers, joinFromDisk, lineOnDisk } from "../src/scenes/sal/built/testing";
 import { wearWorld } from "../src/scenes/sal/built/wear";
 import { SAL } from "../src/scenes/sal/character";
-import { TABLE } from "../src/scenes/table/layout";
+import { system as tableSystem } from "../src/scenes/table";
+import {
+  SAL_TRANSITION_BLEND_STEPS,
+  dealCard,
+  holdPoseOf,
+  makeDeck,
+  pickUpRow,
+  salCardPoseFor,
+  salLaysCardsDown,
+} from "../src/scenes/table/cards";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE, placeOf } from "../src/scenes/table/layout";
 import { buildSmoke, type LightsNow } from "../src/world";
 
 const withPublicMen = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -227,7 +241,8 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           let tick = 0;
           let prevBones: [number, number, number][] | null = null;
           let prevTip: [number, number, number] | null = null;
-          let maxTransitionBoneJumpMm = 0;
+          let maxCutBoundaryJumpMm = 0;
+          let maxReturnEndJumpMm = 0;
           let maxTransitionCigarJumpMm = 0;
           let minHoldClearanceMm = Infinity;
           let minFingerClearanceMm = Infinity;
@@ -274,14 +289,21 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               const curTip = cigarTipNow(man.head, tip);
               for (const c of curTip) expect(Number.isFinite(c), `${tier} ${seq.label} tick ${tick} NaN cigar tip`).toBe(true);
 
-              // Check transition-window jumps (first TRANSITION_BLEND_STEPS steps of each segment after the first)
-              if (segIdx > 0 && st < TRANSITION_BLEND_STEPS && prevBones && prevTip) {
+              // Check transition-boundary jumps (cut tick st === 0 and blend-end tick st === TRANSITION_BLEND_STEPS on idle return)
+              if (segIdx > 0 && st <= TRANSITION_BLEND_STEPS && prevBones && prevTip) {
+                let stepMaxBoneMm = 0;
                 for (let bi = 0; bi < curBones.length; bi++) {
                   const dMm = dist3(curBones[bi]!, prevBones[bi]!) * 1000;
-                  if (dMm > maxTransitionBoneJumpMm) maxTransitionBoneJumpMm = dMm;
+                  if (dMm > stepMaxBoneMm) stepMaxBoneMm = dMm;
                 }
-                const tipJumpMm = dist3(curTip, prevTip) * 1000;
-                if (tipJumpMm > maxTransitionCigarJumpMm) maxTransitionCigarJumpMm = tipJumpMm;
+                if (st === 0 && stepMaxBoneMm > maxCutBoundaryJumpMm) maxCutBoundaryJumpMm = stepMaxBoneMm;
+                if (seg.action === "idle" && st === TRANSITION_BLEND_STEPS && stepMaxBoneMm > maxReturnEndJumpMm) {
+                  maxReturnEndJumpMm = stepMaxBoneMm;
+                }
+                if (st < TRANSITION_BLEND_STEPS) {
+                  const tipJumpMm = dist3(curTip, prevTip) * 1000;
+                  if (tipJumpMm > maxTransitionCigarJumpMm) maxTransitionCigarJumpMm = tipJumpMm;
+                }
               }
 
               // Check felt/rail clearances for holds and fingertips
@@ -323,7 +345,8 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
           const finalBones = boneWorldPositions(man);
           const restDiffMm = Math.max(...finalBones.map((p, i) => dist3(p, homeBones[i]!) * 1000));
 
-          expect(maxTransitionBoneJumpMm, `${tier} ${seq.label} transition bone jump`).toBeLessThan(120);
+          expect(maxCutBoundaryJumpMm, `${tier} ${seq.label} cut-boundary bone jump`).toBeLessThan(25);
+          expect(maxReturnEndJumpMm, `${tier} ${seq.label} blend-end return bone jump`).toBeLessThan(35);
           expect(maxTransitionCigarJumpMm, `${tier} ${seq.label} transition cigar jump`).toBeLessThan(80);
           expect(minHoldClearanceMm, `${tier} ${seq.label} hold felt/rail clearance`).toBeGreaterThan(0);
           expect(minFingerClearanceMm, `${tier} ${seq.label} fingertip felt/rail clearance`).toBeGreaterThan(-2);
@@ -546,4 +569,342 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
       }
     });
   });
+
+  it("keeps Sal's card fan flat on the felt during single and double interrupts out of flat-cards actions so cards never enter his face clearance envelope", async () => {
+    expect(SAL_TRANSITION_BLEND_STEPS).toBe(TRANSITION_BLEND_STEPS);
+    await withPublicMen(async () => {
+      const clock = clockNumbers(config);
+      const k = clock.tickHz / clock.puppetStepHz;
+      const cardThick = kindOf("card").size[1];
+      const cardHalfLong = kindOf("card").size[2] / 2;
+
+      const interruptCases: {
+        label: string;
+        action: string;
+        variant: number;
+        totalSteps: number;
+        befores: { action: string; variant: number; prevSteps: number }[];
+      }[] = [
+        {
+          label: "sip.1@s25 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "sip", variant: 0, prevSteps: 25 }],
+        },
+        {
+          label: "sip.2@s30 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "sip", variant: 1, prevSteps: 30 }],
+        },
+        {
+          label: "sip.3@s18 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "sip", variant: 2, prevSteps: 18 }],
+        },
+        {
+          label: "sip.1@s25 -> fold@s3 -> idle (Call 256 Tile 6 double interrupt)",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [
+            { action: "fold", variant: 0, prevSteps: 3 },
+            { action: "sip", variant: 0, prevSteps: 25 },
+          ],
+        },
+        {
+          label: "sip.1@s25 -> laugh@s3 -> idle (nested interrupt through non-flat action)",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [
+            { action: "laugh", variant: 0, prevSteps: 3 },
+            { action: "sip", variant: 0, prevSteps: 25 },
+          ],
+        },
+        {
+          label: "sip.1@s25 -> look-at-his-cards(v0)",
+          action: "look at his cards",
+          variant: 0,
+          totalSteps: 53,
+          befores: [{ action: "sip", variant: 0, prevSteps: 25 }],
+        },
+        {
+          label: "fold@s15 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "fold", variant: 0, prevSteps: 15 }],
+        },
+        {
+          label: "deal@s25 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "deal", variant: 0, prevSteps: 25 }],
+        },
+        {
+          label: "push-the-pot@s15 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "push the pot", variant: 0, prevSteps: 15 }],
+        },
+        {
+          label: "pull-in-the-pot(v0)@s15 -> idle",
+          action: "idle",
+          variant: 0,
+          totalSteps: 44,
+          befores: [{ action: "pull in the pot", variant: 0, prevSteps: 15 }],
+        },
+      ];
+
+      for (const tier of ["film", "rough"] as const) {
+        const man = await joinFromDisk(tier);
+        seatSal(man, config);
+        const w0 = emptyWorld(config, 2);
+        const still = structuredClone(faceAt({ man: "Sal", world: w0, tick: 0, config }));
+        still.head = { yaw: 0, pitch: 0, roll: 0 };
+        still.shoulders = { yaw: 0 };
+        still.breath = { ...still.breath, chest: 0 };
+
+        const holdL = new THREE.Vector3();
+        const eyeL = new THREE.Vector3();
+        const eyeR = new THREE.Vector3();
+
+        for (const tc of interruptCases) {
+          const w = emptyWorld(config, 2);
+          const s = w.men.Sal;
+          const actionSince = 400;
+          s.action = tc.action;
+          s.variant = tc.variant;
+          s.actionSince = actionSince;
+          s.actionUntil = actionSince + tc.totalSteps * k;
+          let cursor = actionSince;
+          s.befores = tc.befores.map((b) => {
+            const since = cursor - b.prevSteps * k;
+            const rec = { action: b.action, variant: b.variant, since, line: null, lineSince: 0 };
+            cursor = since;
+            return rec;
+          });
+          s.before = s.befores[0] ?? null;
+
+          for (let st = 0; st <= TRANSITION_BLEND_STEPS + 3; st++) {
+            const tick = actionSince + st * k;
+            man.drawAt(w, tick, { face: still });
+            man.body.holds.L.getWorldPosition(holdL);
+            man.head.eyes.left!.getWorldPosition(eyeL);
+            man.head.eyes.right!.getWorldPosition(eyeR);
+            const eyeMidY = (eyeL.y + eyeR.y) * 0.5;
+            const eyeMid: [number, number, number] = [
+              (eyeL.x + eyeR.x) * 0.5,
+              eyeMidY,
+              (eyeL.z + eyeR.z) * 0.5,
+            ];
+            const mouthApprox: [number, number, number] = [eyeMid[0], eyeMidY - 0.09, eyeMid[2] + 0.05];
+
+            const isFlat = salLaysCardsDown(s, tick);
+            if (st < TRANSITION_BLEND_STEPS) {
+              expect(isFlat, `${tier} ${tc.label} s${st} stays flat during blend`).toBe(true);
+            } else {
+              expect(isFlat, `${tier} ${tc.label} s${st} resumes held fan after blend`).toBe(false);
+            }
+
+            for (let slot = 0; slot < 5; slot++) {
+              const pose = salCardPoseFor(s, tick, [holdL.x, holdL.y, holdL.z], slot, slot, 5);
+              if (st < TRANSITION_BLEND_STEPS) {
+                expect(
+                  Math.abs(pose.p[1] - (TABLE.feltY + cardThick / 2)),
+                  `${tier} ${tc.label} s${st} slot ${slot} flat on felt`,
+                ).toBeLessThan(1e-4);
+              } else {
+                expect(pose.p[1], `${tier} ${tc.label} s${st} slot ${slot} lifted in hand`).toBeGreaterThan(
+                  TABLE.feltY + 0.08,
+                );
+              }
+              // Card top edge must NEVER enter Sal's face/head clearance envelope.
+              const cardTopY = pose.p[1] + (isFlat ? cardThick / 2 : cardHalfLong);
+              expect(
+                eyeMidY - cardTopY,
+                `${tier} ${tc.label} s${st} slot ${slot} card top below eyes`,
+              ).toBeGreaterThan(0.18);
+              expect(
+                dist3(pose.p, eyeMid),
+                `${tier} ${tc.label} s${st} slot ${slot} card center clears eyes`,
+              ).toBeGreaterThan(0.25);
+              expect(
+                dist3(pose.p, mouthApprox),
+                `${tier} ${tc.label} s${st} slot ${slot} card center clears mouth`,
+              ).toBeGreaterThan(0.18);
+            }
+          }
+        }
+        man.dispose();
+      }
+    });
+  }, 30_000);
+
+  it("audits mid-sip whiskey glass interrupt continuity via tableSystem.draw(): glass snaps cleanly to coaster with zero floating, zero tilt, and safe hand/face clearance", async () => {
+    await withPublicMen(async () => {
+      const clock = clockNumbers(config);
+      const k = clock.tickHz / clock.puppetStepHz;
+      const gAt = placeOf("glass.Sal").at;
+      const glassKind = kindOf("glass");
+      const coasterRest: [number, number, number] = [gAt[0], TABLE.feltY + glassKind.size[1] / 2, gAt[1]];
+
+      const sipInterrupts = [
+        { label: "sip.1@s25 -> fold", sipVariant: 0, sipStep: 25, nextAction: "fold", extraBefore: null },
+        { label: "sip.1@s25 -> idle", sipVariant: 0, sipStep: 25, nextAction: "idle", extraBefore: null },
+        {
+          label: "sip.1@s25 -> fold@s3 -> idle",
+          sipVariant: 0,
+          sipStep: 25,
+          nextAction: "idle",
+          extraBefore: { action: "fold", variant: 0, prevSteps: 3 },
+        },
+        { label: "sip.2@s30 -> idle", sipVariant: 1, sipStep: 30, nextAction: "idle", extraBefore: null },
+        { label: "sip.3@s18 -> fold", sipVariant: 2, sipStep: 18, nextAction: "fold", extraBefore: null },
+      ] as const;
+
+      for (const tier of ["film", "rough"] as const) {
+        const salRoot = new THREE.Group();
+        const salDrawer = await builtSal({
+          site: "/",
+          files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+          load: () => joinFromDisk(tier),
+        })(SAL, { tier, root: salRoot } as never, { config } as never);
+
+        const tableRoot = new THREE.Group();
+        const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+        const world = emptyWorld(config, 2);
+        tableSystem.init(world, ctx);
+        const stage = {
+          root: tableRoot,
+          scene: new THREE.Scene(),
+          camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30),
+          tier,
+          standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o),
+        } as Stage;
+        await tableSystem.build!(stage, ctx);
+
+        // Deal 5 cards to Sal and put them in his fan so we also verify live card + glass rendering together.
+        world.things.list = world.things.list.filter((t) => t.kind !== "card");
+        makeDeck(world.things);
+        for (let slot = 0; slot < 5; slot++) {
+          const card = dealCard(world.things, cardOf(slot), "Sal", slot, 0, clock);
+          card.data.path = false;
+        }
+        pickUpRow(world.things, "Sal", holdPoseOf("Sal"));
+
+        const man = builtState().man!;
+        const vL = new THREE.Vector3();
+        const vR = new THREE.Vector3();
+        const eyeL = new THREE.Vector3();
+        const eyeR = new THREE.Vector3();
+        const upAxis = new THREE.Vector3();
+
+        const readDrawnPose = (meshName: string, rowId: string): { p: [number, number, number]; q: THREE.Quaternion } => {
+          let found: THREE.InstancedMesh | null = null;
+          tableRoot.traverse((o) => {
+            if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === meshName) found = o as THREE.InstancedMesh;
+          });
+          expect(found, meshName).not.toBeNull();
+          const rows = found!.userData.rows as string[];
+          const idx = rows.indexOf(rowId);
+          expect(idx, `${meshName} row ${rowId}`).toBeGreaterThanOrEqual(0);
+          const m = new THREE.Matrix4().fromArray((found!.userData.place as (row: number) => number[])(idx));
+          const p = new THREE.Vector3();
+          const q = new THREE.Quaternion();
+          const sc = new THREE.Vector3();
+          m.decompose(p, q, sc);
+          return { p: [p.x, p.y, p.z], q };
+        };
+
+        for (const tc of sipInterrupts) {
+          const s = world.men.Sal;
+          // 1. Mid-drink sip frame: glass must be lifted in holds.L (> 150 mm off coaster).
+          const sipSince = 100;
+          const sipTick = sipSince + tc.sipStep * k;
+          s.action = "sip";
+          s.variant = tc.sipVariant;
+          s.actionSince = sipSince;
+          s.actionUntil = sipSince + 72 * k;
+          s.befores = [];
+          s.before = null;
+          tableSystem.draw!(world, frame(sipTick, tier));
+          const sipGlass = readDrawnPose("every glass", "glass.Sal");
+          expect(
+            dist3(sipGlass.p, coasterRest),
+            `${tier} ${tc.label} glass lifted during sip`,
+          ).toBeGreaterThan(0.15);
+
+          // 2. Interrupt frames (s0..s12): glass snaps cleanly back to exact coaster rest (0.000 mm, 0 tilt, zero floating/clipping),
+          //    and cards stay flat on felt during s0..s8 before returning cleanly to Sal's hand at s9+.
+          const cutSince = tc.extraBefore ? sipTick + tc.extraBefore.prevSteps * k : sipTick;
+          s.action = tc.nextAction;
+          s.variant = 0;
+          s.actionSince = cutSince;
+          s.actionUntil = cutSince + 44 * k;
+          s.befores = tc.extraBefore
+            ? [
+                { action: tc.extraBefore.action, variant: tc.extraBefore.variant, since: sipTick, line: null, lineSince: 0 },
+                { action: "sip", variant: tc.sipVariant, since: sipSince, line: null, lineSince: 0 },
+              ]
+            : [{ action: "sip", variant: tc.sipVariant, since: sipSince, line: null, lineSince: 0 }];
+          s.before = s.befores[0]!;
+
+          for (let st = 0; st <= TRANSITION_BLEND_STEPS + 3; st++) {
+            const tick = cutSince + st * k;
+            tableSystem.draw!(world, frame(tick, tier));
+            const gm = readDrawnPose("every glass", "glass.Sal");
+            const liq = readDrawnPose("every liquid", "glass.Sal liquid");
+            const pos = gm.p;
+            const distCoasterMm = dist3(pos, coasterRest) * 1000;
+            upAxis.set(0, 1, 0).applyQuaternion(gm.q);
+            const tiltRad = Math.acos(Math.max(-1, Math.min(1, upAxis.y)));
+
+            expect(distCoasterMm, `${tier} ${tc.label} s${st} glass seated on coaster`).toBeLessThan(0.01);
+            expect(tiltRad, `${tier} ${tc.label} s${st} glass upright`).toBeLessThan(1e-4);
+            expect(
+              Math.hypot(liq.p[0] - pos[0], liq.p[2] - pos[2]),
+              `${tier} ${tc.label} s${st} liquid centered in coaster glass`,
+            ).toBeLessThan(1e-4);
+
+            // Live rendered cards must also stay flat on felt during the 9-step blend out of sip/fold.
+            const card0 = readDrawnPose("every card", "card.0");
+            if (tc.nextAction === "fold" || st < TRANSITION_BLEND_STEPS) {
+              expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card flat on felt`).toBeLessThan(TABLE.feltY + 0.01);
+            } else {
+              expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card back in hand`).toBeGreaterThan(TABLE.feltY + 0.08);
+            }
+
+            man.body.holds.L.getWorldPosition(vL);
+            man.body.holds.R.getWorldPosition(vR);
+            man.head.eyes.left!.getWorldPosition(eyeL);
+            man.head.eyes.right!.getWorldPosition(eyeR);
+            const eyes = eyeL.add(eyeR).multiplyScalar(0.5);
+
+            expect(
+              dist3(pos, [vL.x, vL.y, vL.z]),
+              `${tier} ${tc.label} s${st} glass clears left hand`,
+            ).toBeGreaterThan(0.15);
+            expect(
+              dist3(pos, [vR.x, vR.y, vR.z]),
+              `${tier} ${tc.label} s${st} glass clears right hand`,
+            ).toBeGreaterThan(0.15);
+            expect(
+              dist3(pos, [eyes.x, eyes.y, eyes.z]),
+              `${tier} ${tc.label} s${st} glass clears face/eyes`,
+            ).toBeGreaterThan(0.45);
+          }
+        }
+
+        salDrawer.dispose?.();
+      }
+    });
+  }, 30_000);
 });

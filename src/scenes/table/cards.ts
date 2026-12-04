@@ -438,18 +438,51 @@ export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
   "push the pot",
 ]);
 
-/** True when Sal's current action requires his card fan to lie face-down on the felt rather than stay attached to his left hand. */
+/** Puppet steps over which BuiltSal blends across action transitions / mid-clip interrupts (matches `TRANSITION_BLEND_STEPS`). */
+export const SAL_TRANSITION_BLEND_STEPS = 9;
+const DEFAULT_TICKS_PER_STEP = 4;
+
+/** True when a single action/variant requires Sal's cards to lie flat on the felt. */
+export const salActionLaysCardsDown = (action: string, variant: number): boolean =>
+  SAL_FLAT_TABLE_ACTIONS.has(action) ||
+  (action === "look at his cards" && variant === 1) ||
+  (action === "pull in the pot" && variant !== 1);
+
+export type SalCardActionState = Readonly<{
+  action: string;
+  variant: number;
+  actionSince: number;
+  actionUntil: number;
+  before?: Readonly<{ action: string; variant: number; since: number }> | null;
+  befores?: readonly Readonly<{ action: string; variant: number; since: number }>[];
+}>;
+
+/**
+ * True when Sal's current action — or an active transition blend out of a flat-cards action
+ * (including nested mid-clip interrupts such as `sip -> fold -> idle`) — requires his card fan
+ * to remain face-down on the felt until his left hand returns to card-rest height.
+ */
 export const salLaysCardsDown = (
-  sal: Readonly<{ action: string; variant: number; actionSince: number; actionUntil: number }> | null | undefined,
+  sal: SalCardActionState | null | undefined,
   tick?: number,
+  ticksPerStep = DEFAULT_TICKS_PER_STEP,
 ): boolean => {
   if (!sal) return false;
-  if (tick !== undefined && (tick < sal.actionSince || tick >= sal.actionUntil)) return false;
-  return (
-    SAL_FLAT_TABLE_ACTIONS.has(sal.action) ||
-    (sal.action === "look at his cards" && sal.variant === 1) ||
-    (sal.action === "pull in the pot" && sal.variant !== 1)
-  );
+  if (tick === undefined) return salActionLaysCardsDown(sal.action, sal.variant);
+  if (tick < sal.actionSince) return false;
+  if (tick < sal.actionUntil && salActionLaysCardsDown(sal.action, sal.variant)) return true;
+  const history = sal.befores && sal.befores.length > 0 ? sal.befores : sal.before ? [sal.before] : [];
+  let curStart = sal.actionSince;
+  let curTick = tick;
+  for (let hi = 0; hi < history.length; hi++) {
+    const elapsed = Math.floor((curTick - curStart) / ticksPerStep);
+    if (elapsed < 0 || elapsed >= SAL_TRANSITION_BLEND_STEPS) break;
+    const prev = history[hi]!;
+    if (salActionLaysCardsDown(prev.action, prev.variant)) return true;
+    curTick = curStart - ticksPerStep;
+    curStart = prev.since;
+  }
+  return false;
 };
 
 /** Pose of Sal's upright card fan held at his left-hand grip point `holdL` (room space). */
@@ -471,7 +504,7 @@ export const salFanHoldAt = (holdL: Readonly<Vec3>): Pose => {
 
 /** Effective draw pose for one of Sal's cards in `"fan"` spot: flat on the felt when laid down, or fanned at `holdL`. */
 export const salCardPoseFor = (
-  sal: Readonly<{ action: string; variant: number; actionSince: number; actionUntil: number }> | null | undefined,
+  sal: SalCardActionState | null | undefined,
   tick: number,
   holdL: Readonly<Vec3>,
   slot: number,
