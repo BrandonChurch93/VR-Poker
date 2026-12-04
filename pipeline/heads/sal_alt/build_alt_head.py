@@ -218,32 +218,32 @@ def create_ears():
             t_lobe = max(0.0, min(1.0, (lz - (-0.56)) / 0.34))
             t_lobe = t_lobe * t_lobe * (3.0 - 2.0 * t_lobe)
 
-            helix = 0.0145 * math.exp(-0.5 * ((r_hel - 0.84) / 0.12) ** 2) * hel_arc
-            crus_hel = 0.0080 * math.exp(-0.5 * ((lz - 0.06) / 0.10) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
+            helix = 0.0175 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
+            crus_hel = 0.0096 * math.exp(-0.5 * ((lz - 0.06) / 0.095) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
 
             # 2) Crisp SCAPHA groove tucked just inside the helix rim + continuous upper fossa trough (NO isolated dot!)
-            scapha = -0.0074 * math.exp(-0.5 * ((r_hel - 0.67) / 0.095) ** 2) * hel_arc * t_lobe
+            scapha = -0.0096 * math.exp(-0.5 * ((r_hel - 0.67) / 0.090) ** 2) * hel_arc * t_lobe
             d_fossa = math.sqrt(((ly_shaped + 0.12) / 0.28) ** 2 + ((lz - 0.38) / 0.16) ** 2)
-            fossa = -0.0062 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.4
+            fossa = -0.0078 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.4
 
             # 3) Prominent continuous ANTIHELIX ridge sweeping smoothly from upper fossa down to antitragus
             r_anti = math.sqrt(((ly_shaped + 0.04) / 0.50) ** 2 + ((lz - 0.02) / 0.56) ** 2)
             anti_arc = max(0.0, min(1.0, (ly_shaped + 0.32) / 0.32)) * t_lobe
-            antihelix = 0.0102 * math.exp(-0.5 * ((r_anti - 0.84) / 0.14) ** 2) * anti_arc
+            antihelix = 0.0128 * math.exp(-0.5 * ((r_anti - 0.84) / 0.13) ** 2) * anti_arc
 
             # 4) Sculpted CONCHA BOWL recessed cleanly behind tragus (split smoothly by helical crus)
             d_concha = math.sqrt(((ly_shaped + 0.28) / 0.36) ** 2 + ((lz + 0.06) / 0.34) ** 2)
-            concha = -0.0145 * max(0.0, 1.0 - d_concha * d_concha) ** 1.35
+            concha = -0.0175 * max(0.0, 1.0 - d_concha * d_concha) ** 1.35
 
             # 5) Prominent TRAGUS flap at front of concha & ANTITRAGUS bump below
             d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.18) ** 2 + ((lz + 0.14) / 0.20) ** 2)
-            tragus = 0.0082 * math.exp(-0.5 * d_tragus * d_tragus)
+            tragus = 0.0098 * math.exp(-0.5 * d_tragus * d_tragus)
             d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.20) ** 2 + ((lz + 0.44) / 0.16) ** 2)
-            antitragus = 0.0052 * math.exp(-0.5 * d_antitragus * d_antitragus)
+            antitragus = 0.0064 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
             # 6) Smooth plump rounded EARLOBE (lobule) at bottom with ZERO horizontal crease across it!
             d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.54) ** 2 + ((lz + 0.72) / 0.36) ** 2)
-            lobe = 0.0096 * math.exp(-0.5 * d_lobe * d_lobe)
+            lobe = 0.0112 * math.exp(-0.5 * d_lobe * d_lobe)
 
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
@@ -261,8 +261,7 @@ def create_ears():
             else:
                 vert_uv[v] = (0.04, 0.96)
 
-        for _ in range(2):
-            bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.45, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.30, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 
         for f in bm.faces:
             f.smooth = True
