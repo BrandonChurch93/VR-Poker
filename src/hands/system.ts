@@ -90,8 +90,13 @@ export interface HandsOptions {
   onSkip?: (side: HandSide, tick: number) => void;
 }
 
+export interface HandsSystem extends System {
+  /** Disposes any built hand GPU resources and clears cached grips. Safe to call repeatedly. */
+  dispose(): void;
+}
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
-export const handsSystem = (port: TablePort, options: HandsOptions = {}): System => {
+export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
   const skipStill = options.skipStill !== false;
   /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
   const grips = new Map<string, Grip>();
@@ -318,7 +323,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     }
   };
 
-  let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
+  let drawer: (((world: Readonly<World>, frame: FrameInfo) => void) & { dispose(): void }) | null = null;
   return {
     name: "hands",
     slot: "hands",
@@ -342,11 +347,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     },
     // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
     async build(stage) {
+      drawer?.dispose();
+      drawer = null;
       const { buildHands } = await import("./draw");
       drawer = buildHands(stage);
     },
     draw(world, frame) {
       drawer?.(world, frame);
+    },
+    dispose() {
+      drawer?.dispose();
+      drawer = null;
+      grips.clear();
     },
   };
 };

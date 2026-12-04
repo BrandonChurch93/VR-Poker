@@ -33,6 +33,8 @@ export const HAND = {
   /** Smooth thumb CMC/MCP/IP opposition (curl 0..0.45, O-pinch) and medial fist wrap (curl 0.45..0.60, across fore & middle). */
   thumbOpp: { cmcX: 0.24, cmcY: 0.45, mcpX: 0.0, mcpY: 0.06, ipX: -0.60, ipY: 0.25 },
   thumbWrap: { cmcX: 0.64, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: -0.10, ipY: 0.48 },
+  /** Smooth C1 thumb clearance arc (rad) active only for curl in (0.48, 0.60) — identically 0 for open/rest/grips/pinch (<= 0.48) and fist (>= 0.60) — preventing mid-transition thumb/index snap. */
+  thumbTransitionArc: { cmcX: -0.22, cmcY: 0.34, mcpY: 0.18 },
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
@@ -53,11 +55,13 @@ export const thumbJointAngles = (curl: number) => {
   const c = clamp01(curl);
   const opp = Math.min(c / 0.45, 1);
   const wrap = smoothstep01((c - 0.45) / 0.15);
+  const arcU = clamp01((c - 0.48) / 0.12);
+  const arc = Math.sin(Math.PI * arcU) ** 2;
   return {
-    cmcX: opp * HAND.thumbOpp.cmcX + wrap * HAND.thumbWrap.cmcX,
-    cmcY: opp * HAND.thumbOpp.cmcY + wrap * HAND.thumbWrap.cmcY,
+    cmcX: opp * HAND.thumbOpp.cmcX + wrap * HAND.thumbWrap.cmcX + arc * HAND.thumbTransitionArc.cmcX,
+    cmcY: opp * HAND.thumbOpp.cmcY + wrap * HAND.thumbWrap.cmcY + arc * HAND.thumbTransitionArc.cmcY,
     mcpX: opp * HAND.thumbOpp.mcpX + wrap * HAND.thumbWrap.mcpX,
-    mcpY: opp * HAND.thumbOpp.mcpY + wrap * HAND.thumbWrap.mcpY,
+    mcpY: opp * HAND.thumbOpp.mcpY + wrap * HAND.thumbWrap.mcpY + arc * HAND.thumbTransitionArc.mcpY,
     ipX: opp * HAND.thumbOpp.ipX + wrap * HAND.thumbWrap.ipX,
     ipY: opp * HAND.thumbOpp.ipY + wrap * HAND.thumbWrap.ipY,
   };

@@ -58,8 +58,38 @@ const makeHand = (side: HandSide): DrawnHand => {
   return { group, joints, bones, palm };
 };
 
-/** Builds both hands under the stage's root and gives back the function that sets them from a world. */
-export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: FrameInfo) => void) => {
+/** Disposes all unique geometries, materials, and textures under `root` and removes it from its parent. */
+export const disposeHandsObject = (root: THREE.Object3D): void => {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.geometry) geometries.add(mesh.geometry);
+    const mat = mesh.material;
+    const list = Array.isArray(mat) ? mat : mat ? [mat] : [];
+    for (const m of list) {
+      materials.add(m);
+      for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+        if (value && typeof value === "object" && (value as { isTexture?: boolean }).isTexture) {
+          textures.add(value as THREE.Texture);
+        }
+      }
+    }
+  });
+  for (const tex of textures) tex.dispose();
+  for (const mat of materials) mat.dispose();
+  for (const geo of geometries) geo.dispose();
+  root.parent?.remove(root);
+};
+
+export type HandsDrawer = ((world: Readonly<World>, frame: FrameInfo) => void) & {
+  /** Removes both hand groups from the stage and disposes all geometries, materials, and textures. Idempotent. */
+  dispose(): void;
+};
+
+/** Builds both hands under the stage's root and gives back the function that sets them from a world (with `.dispose()`). */
+export const buildHands = (stage: Stage): HandsDrawer => {
   const left = makeHand("left");
   const right = makeHand("right");
   stage.root.add(left.group, right.group);
@@ -68,7 +98,9 @@ export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: Frame
   const drawn = { left, right };
   const a = new THREE.Vector3();
   const b = new THREE.Vector3();
-  return (world) => {
+  let disposed = false;
+  const drawFn = (world: Readonly<World>) => {
+    if (disposed) return;
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const d = drawn[side];
@@ -90,4 +122,12 @@ export const buildHands = (stage: Stage): ((world: Readonly<World>, frame: Frame
       d.palm.position.z += hand.wrist.p[2];
     }
   };
+  return Object.assign(drawFn, {
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      disposeHandsObject(left.group);
+      disposeHandsObject(right.group);
+    },
+  });
 };

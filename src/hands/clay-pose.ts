@@ -113,3 +113,45 @@ export function poseClayHand(
   }
   return tipErrorsMm;
 }
+
+const disposedClayRigs = new WeakSet<ClayHandRig>();
+
+/**
+ * Cleanly disposes all unique geometries, materials, and textures owned by a clay-hand GLB rig,
+ * removes `rig.root` from its parent, and clears cached bone references. Idempotent across repeat calls.
+ */
+export function disposeClayHandRig(rig: ClayHandRig): void {
+  if (disposedClayRigs.has(rig)) return;
+  disposedClayRigs.add(rig);
+
+  const geometries = new Set<{ dispose(): void }>();
+  const materials = new Set<Record<string, unknown> & { dispose(): void }>();
+  const textures = new Set<{ dispose(): void }>();
+
+  rig.root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (mesh.geometry && typeof mesh.geometry.dispose === "function") {
+      geometries.add(mesh.geometry);
+    }
+    const mat = mesh.material;
+    const list = Array.isArray(mat) ? mat : mat ? [mat] : [];
+    for (const m of list) {
+      if (!m || typeof m.dispose !== "function") continue;
+      const rec = m as unknown as Record<string, unknown> & { dispose(): void };
+      materials.add(rec);
+      for (const value of Object.values(rec)) {
+        if (value && typeof value === "object" && (value as { isTexture?: boolean }).isTexture && typeof (value as { dispose?: () => void }).dispose === "function") {
+          textures.add(value as { dispose(): void });
+        }
+      }
+    }
+  });
+
+  for (const tex of textures) tex.dispose();
+  for (const mat of materials) mat.dispose();
+  for (const geo of geometries) geo.dispose();
+
+  rig.root.parent?.remove(rig.root);
+  for (const key of Object.keys(rig.bones)) delete rig.bones[key];
+  for (const key of Object.keys(rig.restQ)) delete rig.restQ[key];
+}
