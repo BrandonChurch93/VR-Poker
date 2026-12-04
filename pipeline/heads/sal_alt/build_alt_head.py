@@ -142,7 +142,7 @@ def create_eyeballs():
         bm.free()
         mesh.materials.append(mat)
         ob = bpy.data.objects.new(name, mesh)
-        ob.location = (ex, +0.0148, +0.0005)
+        ob.location = (ex, +0.0130, +0.0005)
         bpy.context.scene.collection.objects.link(ob)
 
 
@@ -176,7 +176,7 @@ def create_ears():
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 
-    for side, sgn in [("ear_L", +1.0), ("ear_R", -1.0)]:
+    for side, sgn, wx_base in [("ear_L", +1.0, 0.0832), ("ear_R", -1.0, 0.0862)]:
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=56, radius=1.0)
         uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -192,51 +192,50 @@ def create_ears():
 
             # Base pinna flare outward from skull (flares more at back/top than front attachment)
             back_t = max(0.0, min(1.0, 0.5 * (ly + 1.0)))
-            flare = 0.0255 * (0.36 + 0.64 * back_t)
+            flare = 0.0250 * (0.36 + 0.64 * back_t)
 
-            # Anatomical 3D ear sculpture on outer lateral face (lx > 0):
+            # Crisp anatomical 3D ear sculpture on outer lateral face (lx > 0):
             # In (ly, lz): ly=-1 is front (toward face), ly=+1 is back; lz=+1 is top, lz=-1 is lobe bottom
             out_w = max(0.0, lx) ** 0.75
 
             # 1) Bold rolled HELIX RIM wrapping around top, back, and lower-back margin
             r_hel = math.sqrt((ly_shaped * 0.96) ** 2 + (lz * 0.92) ** 2)
-            # Open the helix rim slightly at front-middle where concha & tragus sit
             hel_arc = 1.0 - 0.75 * math.exp(-0.5 * ((ly_shaped + 0.72) / 0.32) ** 2) * math.exp(
                 -0.5 * ((lz + 0.12) / 0.45) ** 2
             )
-            helix = 0.0085 * math.exp(-0.5 * ((r_hel - 0.84) / 0.12) ** 2) * hel_arc
+            helix = 0.0098 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
 
             # 2) Crisp SCAPHA groove tucked just inside the helix rim
-            scapha = -0.0052 * math.exp(-0.5 * ((r_hel - 0.66) / 0.10) ** 2) * hel_arc * (
+            scapha = -0.0068 * math.exp(-0.5 * ((r_hel - 0.66) / 0.095) ** 2) * hel_arc * (
                 1.0 if lz > -0.55 else 0.2
             )
 
             # 3) Distinct ANTIHELIX Y-ridge curving parallel to helix inside scapha
             r_anti = math.sqrt(((ly_shaped + 0.05) / 0.56) ** 2 + ((lz - 0.05) / 0.58) ** 2)
             anti_arc = max(0.0, min(1.0, (ly_shaped + 0.35) / 0.35)) * max(0.0, min(1.0, (lz + 0.55) / 0.35))
-            antihelix = 0.0058 * math.exp(-0.5 * ((r_anti - 0.85) / 0.16) ** 2) * anti_arc
+            antihelix = 0.0074 * math.exp(-0.5 * ((r_anti - 0.85) / 0.15) ** 2) * anti_arc
 
             # 4) Deep CONCHA BOWL cavity recessed inward behind tragus
             d_concha = math.sqrt(((ly_shaped + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
-            concha = -0.0125 * max(0.0, 1.0 - d_concha * d_concha) ** 1.3
+            concha = -0.0145 * max(0.0, 1.0 - d_concha * d_concha) ** 1.25
 
             # 5) TRAGUS flap at front of concha & ANTITRAGUS bump below
             d_tragus = math.sqrt(((ly_shaped + 0.74) / 0.20) ** 2 + ((lz + 0.14) / 0.22) ** 2)
-            tragus = 0.0048 * math.exp(-0.5 * d_tragus * d_tragus)
+            tragus = 0.0056 * math.exp(-0.5 * d_tragus * d_tragus)
             d_antitragus = math.sqrt(((ly_shaped + 0.28) / 0.22) ** 2 + ((lz + 0.48) / 0.18) ** 2)
-            antitragus = 0.0032 * math.exp(-0.5 * d_antitragus * d_antitragus)
+            antitragus = 0.0038 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
             # 6) Plump rounded EARLOBE (lobule) at bottom
             d_lobe = math.sqrt(((ly_shaped + 0.12) / 0.45) ** 2 + ((lz + 0.76) / 0.28) ** 2)
-            lobe = 0.0040 * math.exp(-0.5 * d_lobe * d_lobe)
+            lobe = 0.0044 * math.exp(-0.5 * d_lobe * d_lobe)
 
             # Blend subtle MoGe-2 P1 ear relief on top
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
             moge_h = float(ear_norm[iy, ix])
 
-            relief = (helix + scapha + antihelix + concha + tragus + antitragus + lobe + 0.0025 * (moge_h - 0.5)) * out_w
-            wx_mag = 0.0865 + flare * (0.5 + 0.5 * lx) + relief
+            relief = (helix + scapha + antihelix + concha + tragus + antitragus + lobe + 0.0028 * (moge_h - 0.5)) * out_w
+            wx_mag = wx_base + flare * (0.5 + 0.5 * lx) + relief
             v.co = Vector((sgn * wx_mag, wy, wz))
 
             if lx > 0.0:
@@ -327,9 +326,9 @@ def create_sculpted_hair(head_verts, thickness, strand_disp):
     img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_hair.png"))
     img.pack()
     tex.image = img
-    bsdf.inputs["Roughness"].default_value = 0.68
+    bsdf.inputs["Roughness"].default_value = 0.64
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.22
+        bsdf.inputs["Specular IOR Level"].default_value = 0.26
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 

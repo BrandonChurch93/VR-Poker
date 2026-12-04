@@ -23,7 +23,7 @@ SAL_TABLE = os.path.join(REPO, "pipeline/heads/sal_alt/sal_table.json")
 F1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 F1 - 2400x1792.png")
 P1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 P1 - 2400x1792.png")
 V1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 V1 - 2720x1530.png")
-PASS1_DIR = os.path.join(REPO, "pipeline/look/bench/alt_take")
+PASS2_DIR = os.path.join(REPO, "pipeline/look/bench/alt_take_pass2")
 
 BG_GRAY = 219
 
@@ -187,19 +187,27 @@ def measure_side(built_side_nocig_rgb, built_side_rgb, p1_side_rgb):
     m_b = foreground_mask(built_side_nocig_rgb, 14.0)
     m_p = foreground_mask(p1_side_rgb, 14.0)
 
-    # Mask P1 cigar & cigar smoke on far right (x >= 550) so head silhouette is measured cleanly
+    # Mask P1 cigar & cigar smoke on far right (x >= 550); in P1 the cigar occupies rows 340..455.
+    # Keep P1 rows 440..452 honest and clearly separated from unobscured chin (rows 456..510) in metrics.json!
     m_p_nocig = m_p.copy()
-    m_p_nocig[340:440, 488:] = False
+    m_p_nocig[340:456, 488:] = False
     m_p_nocig[:, 550:] = False
+
+    m_p_legacy = m_p.copy()
+    m_p_legacy[340:440, 488:] = False
+    m_p_legacy[:, 550:] = False
 
     lb, rb = row_edges(m_b)
     lp, rp = row_edges(m_p_nocig)
+    _, rp_leg = row_edges(m_p_legacy)
 
     bands = {
         "front_80_322": band_stats(rb, rp, 80, 322),
         "under_nose_323_352": band_stats(rb, rp, 323, 352),
         "back_80_400": band_stats(lb, lp, 80, 400),
         "jaw_chin_353_510": band_stats(rb, rp, 353, 510),
+        "chin_clean_456_510": band_stats(rb, rp, 456, 510),
+        "p1_cigar_rows_440_452_unmasked": band_stats(rb, rp_leg, 440, 452),
         "nape_401_540": band_stats(lb, lp, 401, 540),
     }
 
@@ -285,7 +293,7 @@ def make_side_profile(built_side, built_side_nocig, p1_side, out_path):
 
     # Draw P1 silhouette contour (green) onto built_side_nocig for direct edge check
     m_p = foreground_mask(np.asarray(p1_side), 14.0)
-    m_p[340:440, 488:] = False
+    m_p[340:456, 488:] = False
     m_p[:, 550:] = False
     lp, rp = row_edges(m_p)
 
@@ -339,33 +347,30 @@ def make_turns_sheet(raw_dir, out_path):
     canvas.save(out_path)
 
 
-def make_pass1_vs_pass2(raw_dir, out_path):
-    """Compose Pass 1 (dd5bde4a) vs Pass 2 side-by-side at uniform scale for front, side, -30 deg, +30 deg."""
-    p1_front_sheet = Image.open(os.path.join(PASS1_DIR, "01_front_pair.png")).convert("RGB")
-    p1_side_sheet = Image.open(os.path.join(PASS1_DIR, "03_side_profile.png")).convert("RGB")
-    p1_turns_sheet = Image.open(os.path.join(PASS1_DIR, "04_turns.png")).convert("RGB")
+def make_pass2_vs_pass3(raw_dir, out_path):
+    """Compose Pass 2 (b76f1c89) vs Pass 3 side-by-side at uniform scale for front, side, -30 deg, +30 deg."""
+    p2_front_sheet = Image.open(os.path.join(PASS2_DIR, "01_front_pair.png")).convert("RGB")
+    p2_side_sheet = Image.open(os.path.join(PASS2_DIR, "03_side_profile.png")).convert("RGB")
+    p2_turns_sheet = Image.open(os.path.join(PASS2_DIR, "04_turns.png")).convert("RGB")
 
     # Exact tile crop coordinates from compose_alt_proof.py layout:
-    # 01_front_pair: pad=20, header=38, w=700, h=740
-    p1_front = p1_front_sheet.crop((20, 38, 20 + 700, 38 + 740))
-    # 03_side_profile: pad=16, header=36, w=600, h=600
-    p1_side = p1_side_sheet.crop((16, 36, 16 + 600, 36 + 600))
-    # 04_turns: pad=14, header=36, w=520, h=560 (indices 0=-50, 1=-30, 2=+30, 3=+50)
-    p1_m30 = p1_turns_sheet.crop((14 + 1 * (520 + 14), 36, 14 + 1 * (520 + 14) + 520, 36 + 560))
-    p1_p30 = p1_turns_sheet.crop((14 + 2 * (520 + 14), 36, 14 + 2 * (520 + 14) + 520, 36 + 560))
+    p2_front = p2_front_sheet.crop((20, 38, 20 + 700, 38 + 740))
+    p2_side = p2_side_sheet.crop((16, 36, 16 + 600, 36 + 600))
+    p2_m30 = p2_turns_sheet.crop((14 + 1 * (520 + 14), 36, 14 + 1 * (520 + 14) + 520, 36 + 560))
+    p2_p30 = p2_turns_sheet.crop((14 + 2 * (520 + 14), 36, 14 + 2 * (520 + 14) + 520, 36 + 560))
 
-    p2_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
-    p2_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
-    p2_m30 = Image.open(os.path.join(raw_dir, "built_turn_m30.png")).convert("RGB")
-    p2_p30 = Image.open(os.path.join(raw_dir, "built_turn_p30.png")).convert("RGB")
+    p3_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
+    p3_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
+    p3_m30 = Image.open(os.path.join(raw_dir, "built_turn_m30.png")).convert("RGB")
+    p3_p30 = Image.open(os.path.join(raw_dir, "built_turn_p30.png")).convert("RGB")
 
     # Resize each column to uniform height H=520 preserving exact aspect ratio
     H = 520
     cols = [
-        ("Front", p1_front, p2_front),
-        ("Side Profile", p1_side, p2_side),
-        ("Turn -30 deg", p1_m30, p2_m30),
-        ("Turn +30 deg", p1_p30, p2_p30),
+        ("Front", p2_front, p3_front),
+        ("Side Profile", p2_side, p3_side),
+        ("Turn -30 deg", p2_m30, p3_m30),
+        ("Turn +30 deg", p2_p30, p3_p30),
     ]
     resized = []
     for title, im1, im2 in cols:
@@ -389,18 +394,18 @@ def make_pass1_vs_pass2(raw_dir, out_path):
     font_h = load_font(20)
     font_r = load_font(17)
 
-    draw.text((pad, 8), "Alt Take Pass 1 (dd5bde4a) vs Pass 2 — Uniform Scale Comparison", fill=(25, 25, 25), font=font_h)
+    draw.text((pad, 8), "Alt Take Pass 2 (b76f1c89) vs Pass 3 — Uniform Scale Comparison", fill=(25, 25, 25), font=font_h)
     y_r1 = header + row_lbl
     y_r2 = header + row_lbl + H + pad + row_lbl
-    draw.text((pad, header + 4), "ROW 1: Pass 1 (dd5bde4a)", fill=(150, 35, 35), font=font_r)
-    draw.text((pad, header + row_lbl + H + pad + 4), "ROW 2: Pass 2 (Fixed Cranium, Ears, Hair, Profile, Eyes, Mouth Cavity)", fill=(25, 115, 45), font=font_r)
+    draw.text((pad, header + 4), "ROW 1: Pass 2 (b76f1c89)", fill=(150, 35, 35), font=font_r)
+    draw.text((pad, header + row_lbl + H + pad + 4), "ROW 2: Pass 3 (Smooth Lip-Wrapped Cigar Entry, Clean Chin/Bridge/Cheeks, Full Dome & Crisp Sculpt)", fill=(25, 115, 45), font=font_r)
 
     x_cur = pad
     for title, im1, im2, w_c in resized:
         canvas.paste(im1, (x_cur, y_r1))
         canvas.paste(im2, (x_cur, y_r2))
-        draw.text((x_cur + 8, y_r1 + 8), f"P1: {title}", fill=(30, 30, 30), font=font_r)
-        draw.text((x_cur + 8, y_r2 + 8), f"P2: {title}", fill=(30, 30, 30), font=font_r)
+        draw.text((x_cur + 8, y_r1 + 8), f"P2: {title}", fill=(30, 30, 30), font=font_r)
+        draw.text((x_cur + 8, y_r2 + 8), f"P3: {title}", fill=(30, 30, 30), font=font_r)
         x_cur += w_c + pad
     canvas.save(out_path)
 
@@ -421,8 +426,8 @@ def main():
     make_split_blend(built_front, f1_crop, os.path.join(out_dir, "02_split_blend.png"))
     make_side_profile(built_side, built_side_nocig, p1_side, os.path.join(out_dir, "03_side_profile.png"))
     make_turns_sheet(raw_dir, os.path.join(out_dir, "04_turns.png"))
-    if os.path.isdir(PASS1_DIR):
-        make_pass1_vs_pass2(raw_dir, os.path.join(out_dir, "06_pass1_vs_pass2.png"))
+    if os.path.isdir(PASS2_DIR):
+        make_pass2_vs_pass3(raw_dir, os.path.join(out_dir, "06_pass2_vs_pass3.png"))
 
     metrics = {
         "front": measure_front(np.asarray(built_front), np.asarray(f1_crop)),

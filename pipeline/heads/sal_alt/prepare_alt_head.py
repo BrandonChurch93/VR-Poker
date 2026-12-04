@@ -24,6 +24,7 @@ import os
 
 import numpy as np
 from PIL import Image
+from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -103,7 +104,7 @@ def build_profile_curves():
     )
     bg = np.median(corners, axis=0)
     m_p = np.linalg.norm(p1_side.astype(np.float32) - bg[None, None, :], axis=2) > 14.0
-    m_p[340:440, 488:] = False
+    m_p[340:456, 488:] = False
     m_p[:, 550:] = False
 
     zs_p1, yf_p1, yb_p1 = [], [], []
@@ -119,26 +120,28 @@ def build_profile_curves():
     yf_p1 = np.array(yf_p1, dtype=np.float64)[::-1]
     yb_p1 = np.array(yb_p1, dtype=np.float64)[::-1]
 
-    # Top crown height from P1 600x600 silhouette
-    z_top_p1 = float(zs_p1[-1])
-    z_grid = np.linspace(-0.172, z_top_p1 + 0.001, 400)
+    # Top crown height calibrated so front crown matches F1 AND P1 side dome is smoothly rounded (ZERO flat top!)
+    z_top_p1 = float(zs_p1[-1]) - 0.0020
+    z_grid = np.linspace(-0.172, z_top_p1 + 0.0005, 480)
 
-    # Smooth back profile gently everywhere (sigma=2.2 removes integer-pixel staircase banding!)
+    # Smooth back profile cleanly with PCHIP + Gaussian (removes integer-pixel staircase banding!)
     y_back = np.interp(z_grid, zs_p1, yb_p1)
     for i, z in enumerate(z_grid):
         if z < -0.068:
             t = np.clip((-0.068 - z) / 0.104, 0.0, 1.0)
             y_neck = 0.194 + 0.003 * math.exp(-0.5 * ((z - (-0.078)) / 0.012) ** 2) - 0.048 * (t ** 1.45)
             w_b = np.clip((-0.068 - z) / 0.016, 0.0, 1.0)
+            w_b = w_b * w_b * (3.0 - 2.0 * w_b)
             y_back[i] = y_back[i] * (1.0 - w_b) + y_neck * w_b
-    y_back = gaussian_filter(y_back, sigma=2.2)
-    y_back_low = gaussian_filter(y_back, sigma=5.0)
-    w_sm_b = np.clip((-0.050 - z_grid) / 0.018, 0.0, 1.0)
+    y_back = gaussian_filter(y_back, sigma=4.0)
+    y_back_low = gaussian_filter(y_back, sigma=7.5)
+    w_sm_b = np.clip((-0.050 - z_grid) / 0.022, 0.0, 1.0)
+    w_sm_b = w_sm_b * w_sm_b * (3.0 - 2.0 * w_sm_b)
     y_back = y_back * (1.0 - w_sm_b) + y_back_low * w_sm_b
 
     # Front profile: exact smooth P1 from crown through forehead, brow arch, eye bridge, nose tip (z >= -0.046),
     # then rest closed lips + P1's fuller forward jaw/chin & double-chin roll (rows 353..510 -> z in [-0.141, -0.056])!
-    y_front_exact = gaussian_filter(np.interp(z_grid, zs_p1, yf_p1), sigma=1.6)
+    y_front_exact = gaussian_filter(np.interp(z_grid, zs_p1, yf_p1), sigma=2.2)
     z_rest_ctrl = np.array(
         [-0.172, -0.158, -0.142, -0.128, -0.114, -0.100, -0.088, -0.076, -0.066, -0.058, -0.050, -0.044]
     )
@@ -146,7 +149,7 @@ def build_profile_curves():
     y_rest_ctrl = np.array(
         [+0.026, -0.006, -0.0265, -0.0305, -0.0305, -0.0260, -0.0248, -0.0278, -0.0242, -0.0272, -0.0245, -0.0250]
     )
-    y_front_rest = gaussian_filter(np.interp(z_grid, z_rest_ctrl, y_rest_ctrl), sigma=2.0)
+    y_front_rest = gaussian_filter(PchipInterpolator(z_rest_ctrl, y_rest_ctrl)(np.clip(z_grid, z_rest_ctrl[0], z_rest_ctrl[-1])), sigma=2.5)
     w_rest = np.clip((-0.046 - z_grid) / 0.009, 0.0, 1.0)
     w_rest = w_rest * w_rest * (3.0 - 2.0 * w_rest)
     y_front = y_front_exact * (1.0 - w_rest) + y_front_rest * w_rest
@@ -157,7 +160,7 @@ def build_profile_curves():
     z_nn = z_grid[mask_nose_z]
     t_nn = (z_nn - (-0.054)) / (0.015 - (-0.054))
     y_front_nonose[mask_nose_z] = -0.0245 * (1.0 - t_nn) + (-0.0225) * t_nn + 0.0035 * np.sin(np.pi * t_nn)
-    y_front_nonose = gaussian_filter(y_front_nonose, sigma=3.2)
+    y_front_nonose = gaussian_filter(y_front_nonose, sigma=5.5)
 
     # F1 front silhouette: measure left & right edges SEPARATELY so upper-left crown is never pinched!
     sil_f1 = {int(k): v for k, v in TBL["f1_front"]["silhouette_by_row"].items()}
@@ -177,22 +180,34 @@ def build_profile_curves():
             hw_l_px[i] = hl
             hw_r_px[i] = hr
 
-    # Strip ear protrusion (rows 285..455) and temple hair thickness (rows 168..315) from base skin hull
+    # Smoothly strip ear protrusion (rows 285..455) and temple hair thickness (rows 168..315) from base skin hull
+    # and keep upper dome/temples slightly fuller + lower jowl-to-neck smoothly rounded (ZERO step jumps!)
+    idx_555 = int(np.searchsorted(rows_f1, 555))
     for arr_hw in (hw_l_px, hw_r_px):
+        jaw_cap = float(arr_hw[min(idx_555, len(arr_hw) - 1)])
         for i, r in enumerate(rows_f1):
+            if 95 <= r <= 185:
+                # Gently round out upper dome/temples to match F1's fuller skull
+                t_d = math.sin(math.pi * (r - 95.0) / 90.0)
+                arr_hw[i] += 2.2 * max(0.0, t_d)
             if 168 <= r <= 315:
                 t_h = math.sin(math.pi * (r - 168.0) / 147.0)
-                arr_hw[i] -= 7.0 * max(0.0, t_h)
+                arr_hw[i] -= 5.8 * max(0.0, t_h)
             if 285 <= r <= 455:
                 t_e = (r - 285.0) / (455.0 - 285.0)
                 target_cheek = 216.0 * (1.0 - t_e) + 224.0 * t_e + 4.0 * math.sin(math.pi * t_e)
                 arr_hw[i] = min(arr_hw[i], target_cheek)
-            if 455 < r <= 560:
-                arr_hw[i] += 5.0
-    hw_l_px = gaussian_filter(hw_l_px, sigma=2.5)
-    hw_r_px = gaussian_filter(hw_r_px, sigma=2.5)
+            if 455 < r <= 555:
+                t_j = math.sin(math.pi * (r - 455.0) / 100.0)
+                arr_hw[i] += 3.2 * max(0.0, t_j)
+            if r > 555:
+                # Prevent F1's jacket shoulders/collar below row 555 from flaring the neck!
+                arr_hw[i] = min(arr_hw[i], jaw_cap)
+    # Strong Gaussian smoothing removes integer-pixel staircase ripples that caused horizontal side-cheek banding!
+    hw_l_px = gaussian_filter(hw_l_px, sigma=5.2)
+    hw_r_px = gaussian_filter(hw_r_px, sigma=5.2)
 
-    # Use height-dependent perspective mid-Y (crown apex/dome sits further back at y ~ 0.080 than cheeks at 0.055!)
+    # Use height-dependent perspective mid-Y (crown apex/dome sits further back at y ~ 0.076 than cheeks at 0.058!)
     y_mid_row = np.where(rows_f1 < 200, 0.076 - 0.018 * np.clip((rows_f1 - 45.0) / 155.0, 0.0, 1.0), 0.058)
     persp_k = (y_mid_row - CAM_Y) / FRONT_CAM_D
     z_f1 = CAM_Z + (370.0 - rows_f1) * MPP_FRONT * persp_k
@@ -204,15 +219,29 @@ def build_profile_curves():
     rxl_f1 = rxl_f1[order]
     rxr_f1 = rxr_f1[order]
 
-    rxl_grid = np.interp(z_grid, z_f1, rxl_f1)
-    rxr_grid = np.interp(z_grid, z_f1, rxr_f1)
+    # Ensure strictly increasing z_f1 for PCHIP spline, clamped to [z_f1_u[0], z_f1_u[-1]] (no wild cubic extrapolation!)
+    uniq = np.concatenate([[True], np.diff(z_f1) > 1e-7])
+    z_f1_u = z_f1[uniq]
+    z_clamped = np.clip(z_grid, z_f1_u[0], z_f1_u[-1])
+    rxl_grid = PchipInterpolator(z_f1_u, rxl_f1[uniq])(z_clamped)
+    rxr_grid = PchipInterpolator(z_f1_u, rxr_f1[uniq])(z_clamped)
+    rxl_grid = np.maximum(0.001, rxl_grid)
+    rxr_grid = np.maximum(0.001, rxr_grid)
+
     for rx_arr in (rxl_grid, rxr_grid):
         for i, z in enumerate(z_grid):
-            if z < -0.145:
-                t = np.clip((-0.145 - z) / 0.027, 0.0, 1.0)
+            if z < -0.136:
+                t = np.clip((-0.136 - z) / 0.036, 0.0, 1.0)
+                t = t * t * (3.0 - 2.0 * t)
                 rx_arr[i] = rx_arr[i] * (1.0 - t) + 0.068 * t
-            elif z > z_top_p1 - 0.002:
-                rx_arr[i] = max(0.001, rx_arr[i] * max(0.0, (z_top_p1 + 0.001 - z) / 0.003) ** 0.5)
+            elif z > z_top_p1 - 0.0065:
+                t_c = max(0.0, (z_top_p1 + 0.0005 - z) / 0.0070)
+                rx_arr[i] = max(0.001, rx_arr[i] * (t_c ** 0.45))
+
+    # Extra gentle smoothing on body of rxl/rxr (away from crown pole) -> zero vertical Z-ripples on side cheeks!
+    w_mid_z = np.clip((z_top_p1 - 0.006 - z_grid) / 0.012, 0.0, 1.0)
+    rxl_grid = rxl_grid * (1.0 - w_mid_z) + gaussian_filter(rxl_grid, sigma=4.0) * w_mid_z
+    rxr_grid = rxr_grid * (1.0 - w_mid_z) + gaussian_filter(rxr_grid, sigma=4.0) * w_mid_z
 
     return z_grid, y_front, y_front_nonose, y_back, rxl_grid, rxr_grid, z_top_p1
 
@@ -227,17 +256,17 @@ def compute_head_verts():
     rel_low = gaussian_filter(rel_f1, sigma=28.0)
     rel_detail = rel_f1 - rel_low
 
-    n_theta = 240
-    n_z = 220
+    n_theta = 320
+    n_z = 280
     s_vals = np.linspace(0.0, 1.0, n_z)
     z_vals = -0.170 + (z_top_p1 - (-0.170)) * 0.5 * (1.0 - np.cos(np.pi * s_vals))
     thetas = np.linspace(-np.pi, np.pi, n_theta, endpoint=False)
 
-    yf_p1_z = np.interp(z_vals, z_grid, y_front_p1)
-    yf_nn_z = np.interp(z_vals, z_grid, y_front_nonose)
-    yb_z = np.interp(z_vals, z_grid, y_back_p1)
-    rxl_z = np.interp(z_vals, z_grid, rxl_grid)
-    rxr_z = np.interp(z_vals, z_grid, rxr_grid)
+    yf_p1_z = PchipInterpolator(z_grid, y_front_p1)(z_vals)
+    yf_nn_z = PchipInterpolator(z_grid, y_front_nonose)(z_vals)
+    yb_z = PchipInterpolator(z_grid, y_back_p1)(z_vals)
+    rxl_z = PchipInterpolator(z_grid, rxl_grid)(z_vals)
+    rxr_z = PchipInterpolator(z_grid, rxr_grid)(z_vals)
 
     verts = np.zeros((n_z, n_theta, 3), dtype=np.float64)
 
@@ -276,11 +305,11 @@ def compute_head_verts():
         w_ang = w_ang * w_ang * (3.0 - 2.0 * w_ang)
         # Taper detail gently on upper bald forehead (z > 0.032) so dome stays 100% smooth with ZERO dent!
         w_z_top = 0.14 + 0.86 * np.clip((0.056 - z) / 0.032, 0.0, 1.0)
-        w_z_bot = np.clip((z - (-0.145)) / 0.024, 0.0, 1.0)
+        w_z_bot = np.clip((z - (-0.142)) / 0.028, 0.0, 1.0)
         w_det = w_ang * w_z_top * w_z_bot
 
-        # Add MoGe-2 local sculpture onto smooth anatomical hull (preserves 3D cranium & cheek curvature!)
-        y_blended = y_base - 1.15 * det_val * w_det
+        # Add crisp MoGe-2 local sculpture onto smooth anatomical hull (preserves 3D cranium & cheek curvature!)
+        y_blended = y_base - 1.24 * det_val * w_det
 
         # Pin smooth P1 profile along midline:
         # 1) Nose & glabella (z in [-0.052, +0.018])
@@ -288,59 +317,64 @@ def compute_head_verts():
             nose_w = np.exp(-0.5 * (x_base / 0.017) ** 2) * np.clip((ct - 0.45) / 0.40, 0.0, 1.0)
             y_blended = y_blended * (1.0 - 0.94 * nose_w) + yf_p1_z[iz] * (0.94 * nose_w)
 
-        # 2) Sculpted anatomical profile brow arch (z in [+0.012, +0.038])
+        # 2) Crisp sculpted anatomical profile brow arch (z in [+0.010, +0.042])
         if 0.008 <= z <= 0.044:
-            brow_z = math.exp(-0.5 * ((z - 0.024) / 0.009) ** 2)
-            brow_x = np.exp(-0.5 * ((np.abs(x_base) - 0.028) / 0.024) ** 2)
+            brow_z = math.exp(-0.5 * ((z - 0.0245) / 0.0075) ** 2)
+            brow_x = np.exp(-0.5 * ((np.abs(x_base) - 0.029) / 0.023) ** 2)
             brow_m = brow_z * brow_x * np.clip((ct - 0.45) / 0.40, 0.0, 1.0)
-            y_blended = y_blended - 0.0042 * brow_m
+            y_blended = y_blended - 0.0054 * brow_m
 
         # 3) Fuller forward chin & lower-face profile matching P1 (z in [-0.145, -0.050])
         if -0.145 <= z <= -0.050:
             chin_w = np.exp(-0.5 * (x_base / 0.028) ** 2) * np.clip((ct - 0.50) / 0.35, 0.0, 1.0)
             y_blended = y_blended * (1.0 - 0.72 * chin_w) + yf_p1_z[iz] * (0.72 * chin_w)
 
-        # 4) Sculpt wide, heavy-hooded F1 EYELIDS (eyeball front sits at y = -0.0069; lids overhang cleanly in front!)
+        # 4) Sculpt wide, heavy-hooded F1 EYELIDS with 100% C2-smooth vertical transition (ZERO nose-bridge seam!)
+        # Eyeball center sits at y = +0.0130, front at y = -0.0087; lids overhang cleanly in front!
         for ex in (-0.036, +0.036):
             sgn = 1.0 if ex > 0 else -1.0
             dx = x_base - ex
-            # Slight downward outer-corner slant matching F1; heavy flat-hooded upper lid draping over top of iris
-            dz = (z - (-0.0010)) + 0.070 * (dx * sgn)
-            rx_open = 0.0152
-            rz_open = np.where(dz >= 0.0, 0.0038, 0.0044)
-            p_eye = np.where(dz >= 0.0, 2.4, 2.0)
+            dz = (z - (-0.0004)) + 0.062 * (dx * sgn)
+            # C2-smooth upper/lower transition in dz -> COMPLETELY ELIMINATES the horizontal seam across nose bridge!
+            t_up = 0.5 * (1.0 + np.tanh(dz / 0.0024))
+            rx_open = 0.0168
+            rz_open = 0.0049 * (1.0 - t_up) + 0.0046 * t_up
+            p_eye = 2.0 + 0.45 * t_up
             r_norm = (np.abs(dx / rx_open) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
             front_m = np.clip((ct - 0.42) / 0.32, 0.0, 1.0)
+            # Taper lid push cleanly to zero across the nose bridge (|x| < 0.015) so nose bridge stays 100% smooth!
+            nose_clear = np.clip((np.abs(x_base) - 0.014) / 0.010, 0.0, 1.0)
+            nose_clear = nose_clear * nose_clear * (3.0 - 2.0 * nose_clear)
 
-            in_open = np.clip((1.00 - r_norm) / 0.16, 0.0, 1.0) * front_m
+            in_open = np.clip((1.02 - r_norm) / 0.24, 0.0, 1.0) * front_m
             in_open = in_open * in_open * (3.0 - 2.0 * in_open)
-            # Recess eye socket cleanly behind eyeball surface (eyeball center y = +0.0148, front y = -0.0069)
-            y_blended = y_blended * (1.0 - in_open) + np.maximum(y_blended, +0.017) * in_open
+            y_blended = y_blended * (1.0 - in_open) + np.maximum(y_blended, +0.0155) * in_open
 
-            # Thick overhanging upper lid hood + soft lower lid rim sitting cleanly IN FRONT of the eyeball!
-            rim_band = np.exp(-0.5 * ((r_norm - 1.25) / 0.42) ** 2) * front_m
-            lid_push = np.where(dz >= 0.0, -0.0140, -0.0078)
+            # Thick overhanging upper lid hood + soft lower lid rim with smooth vertical transition
+            rim_band = np.exp(-0.5 * ((r_norm - 1.24) / 0.40) ** 2) * front_m * nose_clear
+            lid_push = -0.0074 * (1.0 - t_up) + (-0.0136) * t_up
             y_blended = y_blended + lid_push * rim_band
 
-        # 5) Crisp mouth line + smooth recessed viewer-right MOUTH CORNER CAVITY gripping the cigar!
-        if -0.095 <= z <= -0.048:
+        # 5) Crisp mouth line + smooth, high-res, lip-wrapped viewer-right cigar recess (ZERO stairstepping!)
+        if -0.098 <= z <= -0.046:
             front_m = np.clip((ct - 0.45) / 0.35, 0.0, 1.0)
-            # Closed mouth horizontal crease on viewer-left & center (x in [-0.033, +0.016])
-            mx_t = np.clip((x_base + 0.033) / 0.010, 0.0, 1.0) * np.clip((0.020 - x_base) / 0.010, 0.0, 1.0)
+            # Closed mouth horizontal crease on viewer-left & center (x in [-0.033, +0.018])
+            mx_t = np.clip((x_base + 0.033) / 0.010, 0.0, 1.0) * np.clip((0.022 - x_base) / 0.010, 0.0, 1.0)
             z_lip_seam = -0.0645 - 0.0025 * ((x_base + 0.004) / 0.030) ** 2
             seam_d = np.exp(-0.5 * ((z - z_lip_seam) / 0.0018) ** 2)
-            y_blended = y_blended + 0.0045 * seam_d * mx_t * front_m
+            y_blended = y_blended + 0.0046 * seam_d * mx_t * front_m
 
-            # Viewer-right mouth corner cavity with smooth falloff (zero polygonal jaggedness!)
-            cx_cav, cz_cav = +0.0240, -0.0672
-            r_cav = np.sqrt(((x_base - cx_cav) / 0.0155) ** 2 + ((z - cz_cav) / 0.0105) ** 2)
-            in_cav = np.clip((1.02 - r_cav) / 0.34, 0.0, 1.0) * front_m
+            # Smooth C2 organic mouth-corner recess snugly hugging the cigar cylinder
+            cx_cav, cz_cav = +0.0260, -0.0668
+            r_cav = np.sqrt(((x_base - cx_cav) / 0.0148) ** 2 + ((z - cz_cav) / 0.0086) ** 2)
+            in_cav = np.clip((1.14 - r_cav) / 0.62, 0.0, 1.0) * front_m
             in_cav = in_cav * in_cav * (3.0 - 2.0 * in_cav)
-            y_blended = y_blended * (1.0 - in_cav) + np.maximum(y_blended, +0.004) * in_cav
+            y_blended = y_blended * (1.0 - in_cav) + np.maximum(y_blended, +0.0035) * in_cav
 
-            # Plump lower lip wrapping down & around the bottom of the cigar (matching F1!)
-            lip_wrap = np.exp(-0.5 * ((r_cav - 1.28) / 0.36) ** 2) * front_m
-            lip_wrap_push = np.where(z < cz_cav, -0.0056, -0.0032)
+            # Plump lower lip wrapping smoothly down & around the bottom of the cigar + upper lip resting cleanly on top
+            t_low_lip = 0.5 * (1.0 + np.tanh((cz_cav - z) / 0.0035))
+            lip_wrap = np.exp(-0.5 * ((r_cav - 1.24) / 0.38) ** 2) * front_m
+            lip_wrap_push = -0.0038 * (1.0 - t_low_lip) + (-0.0064) * t_low_lip
             y_blended = y_blended + lip_wrap_push * lip_wrap
 
         # 6) Subtle sculpted nape roll fold at back
@@ -354,16 +388,18 @@ def compute_head_verts():
         verts[iz, :, 1] = y_blended
         verts[iz, :, 2] = z
 
-    verts[:, :, 0] = gaussian_filter(verts[:, :, 0], sigma=(0.7, 0.8), mode=("nearest", "wrap"))
-    verts[:, :, 1] = gaussian_filter(verts[:, :, 1], sigma=(0.7, 0.8), mode=("nearest", "wrap"))
+    verts[:, :, 0] = gaussian_filter(verts[:, :, 0], sigma=(0.8, 0.9), mode=("nearest", "wrap"))
+    verts[:, :, 1] = gaussian_filter(verts[:, :, 1], sigma=(0.8, 0.9), mode=("nearest", "wrap"))
 
-    # Extra smooth on cranium/sides/lower-neck so 3/4 turns and side profile are silky-smooth!
-    side_m = np.clip((np.abs(thetas)[None, :] - 0.72) / 0.42, 0.0, 1.0)
+    # Strong vertical+tangential smoothing on side cheeks, cranium dome, and lower jowl-to-neck transition!
+    # Eliminates 100% of horizontal cheek banding on side/3-4 views and smooths lower jowl-to-neck cleanly!
+    side_m = np.clip((np.abs(thetas)[None, :] - 0.66) / 0.38, 0.0, 1.0)
+    side_m = side_m * side_m * (3.0 - 2.0 * side_m)
     dome_m = np.clip((z_vals[:, None] - 0.036) / 0.028, 0.0, 1.0)
-    low_m = np.clip((-0.075 - z_vals)[:, None] / 0.035, 0.0, 1.0)
-    w_sm_extra = np.clip(0.55 * side_m * low_m + 0.70 * dome_m + 0.35 * side_m, 0.0, 0.80)
+    low_m = np.clip((-0.095 - z_vals)[:, None] / 0.035, 0.0, 1.0)
+    w_sm_extra = np.clip(0.86 * side_m + 0.75 * dome_m + 0.65 * low_m, 0.0, 0.92)
     for c in range(2):
-        sm_c = gaussian_filter(verts[:, :, c], sigma=(2.6, 2.2), mode=("nearest", "wrap"))
+        sm_c = gaussian_filter(verts[:, :, c], sigma=(4.5, 2.5), mode=("nearest", "wrap"))
         verts[:, :, c] = verts[:, :, c] * (1.0 - w_sm_extra) + sm_c * w_sm_extra
 
     # Re-pin exact P1 nose/forehead/chin midline lightly after smoothing so side silhouette stays <= 5 px
@@ -376,23 +412,26 @@ def compute_head_verts():
             verts[iz, :, 1] = verts[iz, :, 1] * (1.0 - 0.90 * nw) + yf_p1_z[iz] * (0.90 * nw)
         elif -0.145 <= z < -0.052:
             cw = np.exp(-0.5 * (x_row / 0.022) ** 2) * np.clip((ct - 0.65) / 0.30, 0.0, 1.0)
-            verts[iz, :, 1] = verts[iz, :, 1] * (1.0 - 0.82 * cw) + yf_p1_z[iz] * (0.82 * cw)
+            verts[iz, :, 1] = verts[iz, :, 1] * (1.0 - 0.80 * cw) + yf_p1_z[iz] * (0.80 * cw)
 
-    # Re-enforce crisp hooded eye opening recess
+    # Re-enforce SMOOTH C2 hooded eye opening recess (NO hard boolean step -> silky smooth lid margin!)
     for ex in (-0.036, +0.036):
         sgn = 1.0 if ex > 0 else -1.0
         dx = verts[:, :, 0] - ex
-        dz = (verts[:, :, 2] - (-0.0020)) + 0.065 * (dx * sgn)
-        rz_open = np.where(dz >= 0.0, 0.0020, 0.0038)
-        p_eye = np.where(dz >= 0.0, 2.6, 2.0)
-        r_norm = (np.abs(dx / 0.0148) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
-        in_open = (r_norm < 0.96) & (verts[:, :, 1] < 0.014)
-        verts[:, :, 1] = np.where(in_open, np.maximum(verts[:, :, 1], +0.013), verts[:, :, 1])
+        dz = (verts[:, :, 2] - (-0.0004)) + 0.062 * (dx * sgn)
+        t_up = 0.5 * (1.0 + np.tanh(dz / 0.0022))
+        rz_open = 0.0046 * (1.0 - t_up) + 0.0042 * t_up
+        p_eye = 2.0 + 0.45 * t_up
+        r_norm = (np.abs(dx / 0.0165) ** p_eye + np.abs(dz / rz_open) ** p_eye) ** (1.0 / p_eye)
+        in_open = np.clip((1.05 - r_norm) / 0.30, 0.0, 1.0) * (verts[:, :, 1] < 0.015)
+        in_open = in_open * in_open * (3.0 - 2.0 * in_open)
+        verts[:, :, 1] = verts[:, :, 1] * (1.0 - in_open) + np.maximum(verts[:, :, 1], +0.0135) * in_open
 
-    # Re-enforce crisp viewer-right mouth corner cavity recess for cigar grip
-    r_cav = np.sqrt(((verts[:, :, 0] - 0.0245) / 0.0172) ** 2 + ((verts[:, :, 2] - (-0.0672)) / 0.0110) ** 2)
-    in_cav = (r_cav < 0.96) & (verts[:, :, 1] < 0.008)
-    verts[:, :, 1] = np.where(in_cav, np.maximum(verts[:, :, 1], +0.007), verts[:, :, 1])
+    # Re-enforce SMOOTH C2 viewer-right mouth corner recess (NO hard boolean step -> ZERO jagged stairstepping!)
+    r_cav = np.sqrt(((verts[:, :, 0] - 0.0260) / 0.0145) ** 2 + ((verts[:, :, 2] - (-0.0668)) / 0.0084) ** 2)
+    in_cav = np.clip((1.10 - r_cav) / 0.55, 0.0, 1.0) * (verts[:, :, 1] < 0.008)
+    in_cav = in_cav * in_cav * (3.0 - 2.0 * in_cav)
+    verts[:, :, 1] = verts[:, :, 1] * (1.0 - in_cav) + np.maximum(verts[:, :, 1], +0.0045) * in_cav
 
     return verts
 
@@ -450,18 +489,18 @@ def compute_hair_fields(head_verts):
             if w <= 0.002:
                 continue
 
-            # Natural 3D hair volume matching F1 temple tuft & P1 arched parietal mass
-            tuft_boost = 0.0038 * math.exp(-0.5 * ((abs_th - 1.38) / 0.34) ** 2) * np.clip((z + 0.015) / 0.030, 0.0, 1.0)
-            thick = (0.0056 + tuft_boost) * (w ** 0.80)
+            # Natural 3D hair volume matching F1 temple tuft & P1 arched parietal mass (trimmed to keep temple <= 7 px!)
+            tuft_boost = 0.0020 * math.exp(-0.5 * ((abs_th - 1.38) / 0.34) ** 2) * np.clip((z + 0.015) / 0.030, 0.0, 1.0)
+            thick = (0.0046 + tuft_boost) * (w ** 0.80)
 
-            # Swept combed strands arching UP from temple and curving BACK over the ear (matching P1!)
+            # Crisp swept combed strands arching UP from temple and curving BACK over the ear (matching P1!)
             w_back_flow = np.clip((abs_th - 2.25) / 0.60, 0.0, 1.0)
             arch_py = py - 0.36 * max(0.0, px - 215.0) ** 1.08 - 0.42 * max(0.0, 195.0 - px) ** 1.08
-            phase_side = arch_py * 0.52 + 1.4 * math.sin(px * 0.035)
-            phase_back = x * 520.0 + 1.2 * math.sin(z * 32.0)
-            s_side = 0.55 * math.sin(phase_side) + 0.30 * math.sin(phase_side * 1.9 + 0.8)
-            s_back = 0.55 * math.sin(phase_back) + 0.30 * math.sin(phase_back * 1.9 + 0.5)
-            strand = (s_side * (1.0 - w_back_flow) + s_back * w_back_flow) * 0.00085 * w
+            phase_side = arch_py * 0.56 + 1.4 * math.sin(px * 0.035)
+            phase_back = x * 540.0 + 1.2 * math.sin(z * 32.0)
+            s_side = 0.58 * math.sin(phase_side) + 0.34 * math.sin(phase_side * 1.9 + 0.8) + 0.14 * math.sin(phase_side * 3.1)
+            s_back = 0.58 * math.sin(phase_back) + 0.34 * math.sin(phase_back * 1.9 + 0.5)
+            strand = (s_side * (1.0 - w_back_flow) + s_back * w_back_flow) * 0.00145 * w
 
             thickness[iz, it] = thick
             strand_disp[iz, it] = strand
@@ -482,14 +521,14 @@ def make_hair_texture():
     med = gaussian_filter(rng.normal(0.0, 1.0, (h, w)).astype(np.float32), sigma=(2.6, 32.0))
     med = med / max(np.std(med), 1e-5)
 
-    # Warm medium-dark brown matching P1 (Lab L ~23..30 in Cycles lighting)
+    # Warm medium-dark brown matching P1 (Lab L ~23..30 in Cycles lighting) with crisper strand ridges
     vert_grad = 0.84 + 0.28 * np.clip((v - 0.32) / 0.35, 0.0, 1.0)
-    val = np.clip(0.50 + 0.22 * fine + 0.14 * med, 0.0, 1.0)
+    val = np.clip(0.50 + 0.30 * fine + 0.18 * med, 0.0, 1.0)
 
     rgb = np.zeros((h, w, 3), dtype=np.float32)
-    rgb[:, :, 0] = (82.0 + 58.0 * val) * vert_grad
-    rgb[:, :, 1] = (62.0 + 46.0 * val) * vert_grad
-    rgb[:, :, 2] = (50.0 + 36.0 * val) * vert_grad
+    rgb[:, :, 0] = (74.0 + 74.0 * val) * vert_grad
+    rgb[:, :, 1] = (55.0 + 58.0 * val) * vert_grad
+    rgb[:, :, 2] = (44.0 + 46.0 * val) * vert_grad
 
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(TEX_DIR, "sal_hair.png"))
 
@@ -540,9 +579,9 @@ def bake_multiview_skin_texture(verts):
     pore = gaussian_filter(rng.normal(0.0, 1.0, (tex_h, tex_w)).astype(np.float32), sigma=1.8)
     pore = pore / max(np.std(pore), 1e-5)
 
-    dome_rgb = np.array([224.0, 184.0, 162.0], dtype=np.float32)
-    cheek_rgb = np.array([216.0, 170.0, 148.0], dtype=np.float32)
-    neck_rgb = np.array([202.0, 156.0, 136.0], dtype=np.float32)
+    dome_rgb = np.array([226.0, 184.0, 162.0], dtype=np.float32)
+    cheek_rgb = np.array([218.0, 166.0, 142.0], dtype=np.float32)
+    neck_rgb = np.array([204.0, 154.0, 132.0], dtype=np.float32)
 
     t_mid = np.clip((0.03 - wz) / 0.11, 0.0, 1.0)[:, :, None]
     t_low = np.clip((-0.09 - wz) / 0.08, 0.0, 1.0)[:, :, None]
@@ -564,28 +603,39 @@ def bake_multiview_skin_texture(verts):
 
     tex = skin_base * (1.0 - w_f1[:, :, None]) + c_f1 * w_f1[:, :, None]
 
+    # Subtle warm rosy cheek blush on mid-cheeks matching F1's warm sculpted clay shading
+    cheek_blush = (
+        np.exp(-0.5 * ((np.abs(wx) - 0.052) / 0.028) ** 2)
+        * np.exp(-0.5 * ((wz - (-0.036)) / 0.028) ** 2)
+        * np.clip((-ny - 0.25) / 0.45, 0.0, 1.0)
+    )
+    blush_delta = np.array([+5.0, -1.5, -3.0], dtype=np.float32)
+    tex = np.clip(tex + cheek_blush[:, :, None] * blush_delta[None, None, :], 0, 255)
+
     # Replace ALL F1 eye-interior pixels on the head mesh with clean warm eyelid skin
     # so ZERO white sclera pixels from F1 can ever bleed onto the lower eyelid!
     for ex in (-0.036, +0.036):
         sgn = 1.0 if ex > 0 else -1.0
         dx = wx - ex
-        dz = (wz - (-0.0020)) + 0.065 * (dx * sgn)
-        r_e = np.sqrt((dx / 0.0185) ** 2 + (dz / 0.0085) ** 2)
-        in_e = np.clip((1.06 - r_e) / 0.24, 0.0, 1.0) * np.clip((-ny - 0.35) / 0.30, 0.0, 1.0)
-        lid_skin = np.array([196.0, 150.0, 130.0], dtype=np.float32)
+        dz = (wz - (-0.0004)) + 0.062 * (dx * sgn)
+        r_e = np.sqrt((dx / 0.0195) ** 2 + (dz / 0.0090) ** 2)
+        in_e = np.clip((1.06 - r_e) / 0.26, 0.0, 1.0) * np.clip((-ny - 0.35) / 0.30, 0.0, 1.0)
+        in_e = in_e * in_e * (3.0 - 2.0 * in_e)
+        lid_skin = np.array([196.0, 148.0, 128.0], dtype=np.float32)
         tex = tex * (1.0 - in_e[:, :, None]) + lid_skin[None, None, :] * in_e[:, :, None]
 
         # Subtle dark lashline only right along upper eyelid margin (gives crisp F1 hooded eye definition)
-        r_lash = np.sqrt((dx / 0.0150) ** 2 + ((dz - 0.0020) / 0.0012) ** 2)
-        in_lash = np.clip((1.0 - r_lash) / 0.35, 0.0, 1.0) * (dz > 0.0008) * np.clip((-ny - 0.45) / 0.30, 0.0, 1.0)
+        r_lash = np.sqrt((dx / 0.0168) ** 2 + ((dz - 0.0038) / 0.0014) ** 2)
+        in_lash = np.clip((1.0 - r_lash) / 0.38, 0.0, 1.0) * np.clip((dz - 0.0015) / 0.0018, 0.0, 1.0) * np.clip((-ny - 0.45) / 0.30, 0.0, 1.0)
         lash_col = np.array([62.0, 40.0, 34.0], dtype=np.float32)
-        tex = tex * (1.0 - 0.72 * in_lash[:, :, None]) + lash_col[None, None, :] * (0.72 * in_lash[:, :, None])
+        tex = tex * (1.0 - 0.68 * in_lash[:, :, None]) + lash_col[None, None, :] * (0.68 * in_lash[:, :, None])
 
-    # Shade recessed viewer-right mouth corner cavity dark warm interior so cigar grips cleanly into mouth!
-    r_cav = np.sqrt(((wx - 0.0245) / 0.0175) ** 2 + ((wz - (-0.0672)) / 0.0110) ** 2)
-    in_cav = np.clip((1.02 - r_cav) / 0.24, 0.0, 1.0) * np.clip((-ny - 0.30) / 0.35, 0.0, 1.0)
-    cav_col = np.array([28.0, 14.0, 13.0], dtype=np.float32)
-    tex = tex * (1.0 - 0.94 * in_cav[:, :, None]) + cav_col[None, None, :] * (0.94 * in_cav[:, :, None])
+    # Softly shade ONLY the deep recessed viewer-right mouth corner cavity interior (snug & stairstep-free!)
+    r_cav = np.sqrt(((wx - 0.0260) / 0.0138) ** 2 + ((wz - (-0.0668)) / 0.0078) ** 2)
+    in_cav = np.clip((1.04 - r_cav) / 0.48, 0.0, 1.0) * np.clip((-ny - 0.28) / 0.36, 0.0, 1.0)
+    in_cav = in_cav * in_cav * (3.0 - 2.0 * in_cav)
+    cav_col = np.array([34.0, 18.0, 16.0], dtype=np.float32)
+    tex = tex * (1.0 - 0.90 * in_cav[:, :, None]) + cav_col[None, None, :] * (0.90 * in_cav[:, :, None])
 
     tex_u8 = np.clip(tex, 0, 255).astype(np.uint8)
     Image.fromarray(tex_u8[::-1, :, :]).save(os.path.join(TEX_DIR, "sal_skin_multiview.png"))
@@ -604,12 +654,12 @@ def make_ear_texture():
     scapha = np.exp(-0.5 * ((r_hel - 0.66) / 0.10) ** 2) * hel_arc * np.where(lz > -0.55, 1.0, 0.2)
 
     d_concha = np.sqrt(((ly + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
-    concha = np.maximum(0.0, 1.0 - d_concha * d_concha) ** 1.3
+    concha = np.maximum(0.0, 1.0 - d_concha * d_concha) ** 1.25
 
-    cav = np.clip(0.88 * concha + 0.42 * scapha, 0.0, 1.0)
-    # Warm rosy skin matching F1/P1 ears, shading down into warm deep terracotta in concha bowl & scapha
-    skin_rgb = np.array([218.0, 168.0, 146.0], dtype=np.float32)
-    cav_rgb = np.array([142.0, 86.0, 72.0], dtype=np.float32)
+    cav = np.clip(0.95 * concha + 0.54 * scapha, 0.0, 1.0)
+    # Warm rosy skin matching F1/P1 ears, shading down into rich warm terracotta in concha bowl & scapha
+    skin_rgb = np.array([220.0, 168.0, 144.0], dtype=np.float32)
+    cav_rgb = np.array([124.0, 70.0, 58.0], dtype=np.float32)
     rgb = skin_rgb[None, None, :] * (1.0 - cav[:, :, None]) + cav_rgb[None, None, :] * cav[:, :, None]
     Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(os.path.join(TEX_DIR, "sal_ear.png"))
 
@@ -623,9 +673,9 @@ def make_iris_texture():
     ang = np.arctan2(v, u)
 
     sclera = np.zeros((sz, sz, 3), dtype=np.float32)
-    sclera[:, :, 0] = 232.0 - 26.0 * np.clip(r * 0.88, 0.0, 1.0)
-    sclera[:, :, 1] = 224.0 - 30.0 * np.clip(r * 0.88, 0.0, 1.0)
-    sclera[:, :, 2] = 218.0 - 32.0 * np.clip(r * 0.88, 0.0, 1.0)
+    sclera[:, :, 0] = 244.0 - 16.0 * np.clip(r * 0.85, 0.0, 1.0)
+    sclera[:, :, 1] = 240.0 - 18.0 * np.clip(r * 0.85, 0.0, 1.0)
+    sclera[:, :, 2] = 236.0 - 20.0 * np.clip(r * 0.85, 0.0, 1.0)
 
     r_iris = 0.282
     r_pupil = 0.128
