@@ -1,0 +1,62 @@
+{
+ "what": "Sal's head, shape-only generated mesh. STAND-IN, NEVER SHIPPED.",
+ "written": "Dec 4, 2026, 3:42 PM MT",
+ "model": {
+  "space": "tencent/Hunyuan3D-2mv (public Hugging Face Space, no account)",
+  "endpoint": "/shape_generation",
+  "shapegen": "tencent/Hunyuan3D-2mv/hunyuan3d-dit-v2-mv-turbo",
+  "settings": {
+   "steps": 30,
+   "guidance_scale": 5.0,
+   "seed": 1234,
+   "octree_resolution": 384,
+   "check_box_rembg": true,
+   "num_chunks": 8000,
+   "randomize_seed": false
+  }
+ },
+ "licence": {
+  "name": "Tencent Hunyuan 3D 2.0 Community License Agreement",
+  "address": "https://huggingface.co/tencent/Hunyuan3D-2mv/blob/main/LICENSE",
+  "clause_5c": "You must not use, reproduce, modify, distribute, or display the Tencent Hunyuan 3D 2.0 Works, Output or results of the Tencent Hunyuan 3D 2.0 Works outside the Territory. Any such use outside the Territory is unlicensed and unauthorized under this Agreement.",
+  "clause_1l": "“Territory” shall mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South Korea."
+ },
+ "inputs": {
+  "front": {
+   "file": "pipeline/generated/inputs/sal/head_front_noprop.png",
+   "sha256": "96287a46d5af137889378db5c3ac1d68c6d186d005740e7c0bf59f8ff2bd4b57"
+  },
+  "right": {
+   "file": "pipeline/generated/inputs/sal/head_right_noprop.png",
+   "sha256": "3727345941a9728e2141adad02c0728a00460c1edd04a0d82754c477e44a6282"
+  }
+ },
+ "inputs_note": "cut-outs made from copies of the approved pictures F1 (rest face, front) and P1 (side view head, his right), the cigar taken out by this lane's own edit (pipeline/generated/edits.py). P1's side view is the laughing face: the two inputs do not show the same expression.",
+ "before": {
+  "file": "/tmp/gen/sal_head_hy2mv.shape.glb (not committed: over 10,000,000 bytes)",
+  "bytes": 19649860,
+  "sha256": "dc6bf9d9c8c44d363752fb4b898276af801def691c8ab6edb1e520d7c6d3ce2e",
+  "triangles_as_read_by_blender": 676924,
+  "points": 338466,
+  "faces_as_the_space_reported": 1298916,
+  "vertices_as_the_space_reported": 338466
+ },
+ "after": {
+  "file": "sal_head_shape.glb",
+  "bytes": 883088,
+  "sha256": "ca8a7c74db8e4e70222a3c198611d2782402ab06da8f98c6587b24fca9e88ecb",
+  "triangles": 676924,
+  "points": 338466,
+  "how": "not decimated. Draco mesh compression (KHR_draco_mesh_compression) by Blender 5.3.0's glTF exporter, level 6, positions quantised to 16 bits, no normals, no UVs, no material. Blender's glTF importer reads it.",
+  "frame": "glTF: +y up, +z his front, +x his left; size as the model gave it (about 2 units across the shoulders), not metres"
+ },
+ "stills": {
+  "front_vs_F1.png": "mesh left (clay, one sun, Cycles, orthographic), approved F1 rest panel right (copy under /tmp)",
+  "side_vs_P1.png": "mesh left (his right side), approved P1 side-view head right (copy under /tmp)",
+  "scale": "each pair set to one height from the crown to the lowest row of the cut-out the mesh was generated from; the yellow line is the picture's eye row (set by hand: 0.345 and 0.36 of the height)"
+ },
+ "commands": [
+  "blender --background --python pipeline/generated/trial/head_clay.py -- /tmp/gen/sal_head_hy2mv.shape.glb /tmp/gen/head_trial right /tmp/gen/head_trial/sal_head_shape.glb",
+  "python3 pipeline/generated/trial/head_sheet.py /tmp/gen/head_trial /tmp/approved_copy pipeline/generated/inputs/sal/record.json /tmp/gen/head_trial 0.345 0.36"
+ ]
+}
