@@ -64,10 +64,24 @@ const readAccessor = (glb: GlbParsed, idx: number): Float64Array => {
 const parseGlbThree = async (path: string) => {
   const raw = readFileSync(path);
   const ab = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength);
-  const loader = new GLTFLoader();
-  return await new Promise<Awaited<ReturnType<GLTFLoader["parseAsync"]>>>((resolve, reject) => {
-    loader.parse(ab, "", resolve, reject);
-  });
+  const g = globalThis as Record<string, unknown>;
+  const hadSelf = "self" in g;
+  const prevSelf = g.self;
+  const hadBitmap = "createImageBitmap" in g;
+  const prevBitmap = g.createImageBitmap;
+  if (!hadSelf) g.self = globalThis;
+  if (!hadBitmap) g.createImageBitmap = async () => ({ width: 256, height: 256, close: () => {} });
+  try {
+    const loader = new GLTFLoader();
+    return await new Promise<Awaited<ReturnType<GLTFLoader["parseAsync"]>>>((resolve, reject) => {
+      loader.parse(ab, "", resolve, reject);
+    });
+  } finally {
+    if (!hadSelf) delete g.self;
+    else g.self = prevSelf;
+    if (!hadBitmap) delete g.createImageBitmap;
+    else g.createImageBitmap = prevBitmap;
+  }
 };
 
 describe("Donnie Phase 4 body, skeleton, actions, and stand-in head", () => {

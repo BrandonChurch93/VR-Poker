@@ -371,7 +371,8 @@ def chain_w(s, cum, bones, blend=0.035):
 
 
 def build_tube(p, joints, stations, n_ring, bones, ref_vec, fillet=0.025, blend=0.035, caps=(True, True),
-               mirror=False, e=2.0, rib_amp=0.0, rib_freq=0, angle_range=None, lift_off=0.0, thick=0.0):
+               mirror=False, e=2.0, rib_amp=0.0, rib_freq=0, angle_range=None, lift_off=0.0, thick=0.0,
+               fold_fn=None):
     """Build a closed or strip tube along `joints`. stations = [(s, rx, ry), ...]."""
     ev, cum = chain_path(joints, fillet)
     ss = [st[0] for st in stations]
@@ -399,15 +400,19 @@ def build_tube(p, joints, stations, n_ring, bones, ref_vec, fillet=0.025, blend=
         angs = [a0 + (a1 - a0) * i / (n_ring - 1) for i in range(n_ring)]
         closed = False
 
+    L_max = max(1e-6, cum[-1])
     P, W = [], []
     for k, (s, rx, ry) in enumerate(stations):
         c = centres[k]
         u, v = frames[k]
         wt = chain_w(s, cum, bones, blend)
+        u_norm = s / L_max
         row_p, row_w = [], []
         for a in angs:
             cs, sn = sup(a, e)
             dr = rib_amp * math.cos(rib_freq * a) if rib_freq > 0 else 0.0
+            if fold_fn is not None:
+                dr += float(fold_fn(u_norm, a))
             pt = c + u * ((rx + lift_off + dr) * cs) + v * ((ry + lift_off + dr) * sn)
             row_p.append(pt)
             row_w.append(wt)
@@ -442,27 +447,35 @@ def build_trunk_clothes():
         C_t.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_tee, P_t, wgrid(P_t), closed=True, caps=(True, True), centre=C_t)
 
-    # B. Black satin bomber jacket body (open front, rounded blouson, watertight thick shell)
+    # B. Black satin bomber jacket body (open front, rounded blouson with sculpted satin folds, watertight thick shell)
     p_jac = part("donnie_jacket_body", "donnie_cloth_satin_black")
-    nz_j = nseg(18, 10)
-    na_j = nseg(30, 16)
+    nz_j = nseg(26, 12)
+    na_j = nseg(38, 18)
     zs_j = np.linspace(J["ribHemTopZ"] - 0.004, J["bodyTopZ"], nz_j)
     P_j, C_j = [], []
     for j, z in enumerate(zs_j):
+        t_j = j / max(1, nz_j - 1)
         a_open = angle_for_x(x_open_jacket(z), z, off=0.0)
         # Go from front-left (+a_open) around the back (pi) to front-right (2*pi - a_open)
         angs = np.linspace(a_open, 2.0 * math.pi - a_open, na_j)
-        # Subtle bomber blouson puff just above the ribbed waist hem
-        blouson = 0.014 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.16)) if z < J["ribHemTopZ"] + 0.16 else 0.0
-        row = [trunk_pt(a, z, off=blouson) for a in angs]
+        # Bomber blouson puff just above the ribbed waist hem
+        blouson = 0.016 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
+        row = []
+        for a in angs:
+            # Soft sculpted bomber gather creases near lower torso & gentle diagonal side folds
+            waist_env = math.exp(-((t_j - 0.16) / 0.14) ** 2)
+            gather = 0.0042 * waist_env * (math.sin(10.0 * a + 2.5 * t_j) * 0.55 + math.sin(26.0 * t_j + 1.8 * math.cos(a)) * 0.45)
+            side_env = math.sin(a) ** 2 * math.sin(math.pi * t_j)
+            drape = 0.0026 * side_env * math.sin(14.0 * t_j - 2.2 * abs(math.sin(a)))
+            row.append(trunk_pt(a, z, off=blouson + gather + drape))
         P_j.append(row)
         C_j.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_jac, P_j, wgrid(P_j), closed=False, thick=J["thickM"], centre=C_j)
 
-    # C. Black ribbed knit waist hem (open front aligned with jacket opening)
+    # C. Black ribbed knit waist hem (open front aligned with jacket opening, crisp vertical knit flutes)
     p_rib = part("donnie_jacket_rib", "donnie_cloth_rib_black")
     nz_r = nseg(7, 5)
-    na_r = nseg(44, 22)
+    na_r = nseg(56, 24)
     zs_r = np.linspace(J["ribHemBottomZ"], J["ribHemTopZ"] + 0.004, nz_r)
     P_r, C_r = [], []
     for z in zs_r:
@@ -470,7 +483,7 @@ def build_trunk_clothes():
         angs = np.linspace(a_open, 2.0 * math.pi - a_open, na_r)
         row = []
         for a in angs:
-            rib = 0.0018 * math.cos(36.0 * a)
+            rib = 0.0026 * math.cos(42.0 * a)
             row.append(trunk_pt(a, z, off=J["ribExpandM"] + rib))
         P_r.append(row)
         C_r.append([0.0, float(TOR(z)[3]), z + DZ])
@@ -479,17 +492,17 @@ def build_trunk_clothes():
     # D. Black ribbed knit bomber stand collar
     COL = J["collar"]
     nz_c = nseg(7, 5)
-    na_c = nseg(32, 16)
+    na_c = nseg(40, 18)
     zs_c = np.linspace(COL["fromZ"], COL["toZ"], nz_c)
     a0_c = math.radians(COL["openHalfDeg"])
     angs_c = np.linspace(a0_c, 2.0 * math.pi - a0_c, na_c)
     P_c, C_c = [], []
     for k, z in enumerate(zs_c):
         t = k / max(1, nz_c - 1)
-        r = COL["radiusOutM"] + 0.008 * (1.0 - t)
+        r = COL["radiusOutM"] + 0.007 * (1.0 - t)
         row = []
         for a in angs_c:
-            rib = 0.0014 * math.cos(28.0 * a)
+            rib = 0.0020 * math.cos(32.0 * a)
             x = (r + rib) * math.sin(a)
             y = NECK_Y - (r + rib) * math.cos(a)
             row.append(np.array([x, y, z + DZ]))
@@ -512,59 +525,69 @@ def build_trunk_clothes():
             u = (i / (n_wid - 1) - 0.5) * PK["widthM"]
             # Perpendicular to slant
             a = angle_for_x(x_mid + u, z, off=PK["liftM"])
-            blouson = 0.014 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.16)) if z < J["ribHemTopZ"] + 0.16 else 0.0
+            blouson = 0.016 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
             row.append(trunk_pt(a, z, off=blouson + PK["liftM"]))
         P_pk.append(row)
     grid(p_pk, P_pk, wgrid(P_pk), closed=False, thick=PK["thickM"], out=(0.3, -1.0, 0.0), mirror=True)
 
-    # F. Silver metal front zipper tracks (both sides) + zipper pull tab on left (+X)
+    # F. Silver metal front zipper tracks with sculpted visible zipper teeth + slider box & pull tab
     ZP = J["zipper"]
     p_zip = part("donnie_zipper", "donnie_metal_zipper")
-    nz_z = nseg(16, 10)
+    nz_z = nseg(44, 18)
     zs_z = np.linspace(J["ribHemBottomZ"] + 0.005, J["bodyTopZ"] - 0.008, nz_z)
     P_z = []
-    for z in zs_z:
+    for k, z in enumerate(zs_z):
         x_edge = x_open_jacket(z)
-        blouson = 0.014 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.16)) if z < J["ribHemTopZ"] + 0.16 else 0.0
+        blouson = 0.016 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
+        tooth_in = -0.0038 if (k % 2 == 0) else 0.0005
+        tooth_out = 0.0024 if (k % 2 == 0) else 0.0004
         row = []
-        for dx in (-ZP["widthM"] * 0.5, 0.0, ZP["widthM"] * 0.5):
-            a = angle_for_x(x_edge + dx, z, off=blouson + 0.003)
-            row.append(trunk_pt(a, z, off=blouson + 0.003))
+        for idx_dx, dx in enumerate((-ZP["widthM"] * 0.5 + tooth_in, 0.0, ZP["widthM"] * 0.5)):
+            lift = blouson + 0.004 + (tooth_out if idx_dx < 2 else 0.0)
+            a = angle_for_x(x_edge + dx, z, off=lift)
+            row.append(trunk_pt(a, z, off=lift))
         P_z.append(row)
-    grid(p_zip, P_z, wgrid(P_z), closed=False, thick=ZP["thickM"], out=(0.0, -1.0, 0.0), mirror=True)
+    grid(p_zip, P_z, wgrid(P_z), closed=False, thick=ZP["thickM"] + 0.001, out=(0.0, -1.0, 0.0), mirror=True)
 
-    # Zipper pull tab at bottom-left (+X) hem
-    z_pull = J["ribHemBottomZ"] + 0.010
-    a_pull = angle_for_x(x_open_jacket(z_pull), z_pull, off=0.009)
-    p_pull = trunk_pt(a_pull, z_pull, off=0.009)
-    pull_j = [p_pull + np.array([0, 0, 0.005]), p_pull + np.array([0.002, -0.004, -ZP["pullLengthM"]])]
+    # Zipper slider box + pull tab at bottom-left (+X) hem
+    z_pull = J["ribHemBottomZ"] + 0.012
+    a_pull = angle_for_x(x_open_jacket(z_pull), z_pull, off=0.011)
+    p_pull = trunk_pt(a_pull, z_pull, off=0.011)
+    box_j = [p_pull + np.array([0, 0, 0.009]), p_pull + np.array([0, 0, -0.005])]
+    build_tube(
+        p_zip, box_j,
+        [(0.0, 0.0075, 0.0055), (0.014, 0.0075, 0.0055)],
+        nseg(8, 6), ["hips"], (1, 0, 0), fillet=0.001, caps=(True, True), e=2.6,
+    )
+    pull_j = [p_pull + np.array([0, -0.002, 0.002]), p_pull + np.array([0.003, -0.006, -ZP["pullLengthM"]])]
     build_tube(
         p_zip, pull_j,
-        [(0.0, ZP["pullWidthM"] * 0.55, 0.0025), (ZP["pullLengthM"] + 0.005, ZP["pullWidthM"] * 0.5, 0.0022)],
+        [(0.0, ZP["pullWidthM"] * 0.62, 0.0030), (ZP["pullLengthM"] + 0.004, ZP["pullWidthM"] * 0.55, 0.0026)],
         nseg(8, 6), ["hips"], (1, 0, 0), fillet=0.002, caps=(True, True),
     )
 
-    # G. Gold chain necklace draping across upper chest of white tee
+    # G. Chunky gold Cuban-link chain necklace draping naturally across upper chest of white tee
     p_ch = part("donnie_chain", "donnie_metal_chain")
-    n_links = nseg(CH["links"], 14)
+    n_links = nseg(CH["links"], 16)
     a_max = math.radians(CH["halfAngleDeg"])
     ch_pts = []
     for k in range(n_links + 1):
         u = -1.0 + 2.0 * k / n_links  # -1..1
         a = u * a_max
-        # Catenary droop in Z: lowest at u=0
-        z = CH["dipZ"] + (CH["topZ"] - CH["dipZ"]) * (u * u)
-        pt = trunk_pt(a, z, off=-T["insetM"] + CH["radiusM"] * 1.1)
+        # Natural U-catenary droop in Z: lowest at u=0
+        z = CH["dipZ"] + (CH["topZ"] - CH["dipZ"]) * (0.35 * abs(u) + 0.65 * u * u)
+        pt = trunk_pt(a, z, off=-T["insetM"] + CH["radiusM"] * 1.12)
         ch_pts.append(pt)
-    # Build smooth continuous gold rope chain tube with subtle bead-link modulation
     ev_c, cum_c = chain_path(ch_pts, fillet=0.004)
-    n_st = nseg(44, 24)
+    n_st = nseg(58, 26)
     st_c = []
     for k in range(n_st):
         s = cum_c[-1] * k / (n_st - 1)
-        r = CH["radiusM"] * (1.0 + 0.16 * math.sin(k * math.pi))
-        st_c.append((s, r, r * 0.85))
-    build_tube(p_ch, ch_pts, st_c, nseg(8, 6), ["chest"] * (len(ch_pts) - 1), (0, -1, 0), fillet=0.003, caps=(True, True))
+        # Alternating chunky Cuban link pinch & flare
+        link_mod = 1.0 + 0.28 * math.sin(k * math.pi)
+        r = CH["radiusM"] * link_mod
+        st_c.append((s, r * 1.08, r * 0.78))
+    build_tube(p_ch, ch_pts, st_c, nseg(10, 6), ["chest"] * (len(ch_pts) - 1), (0, -1, 0), fillet=0.003, caps=(True, True), e=2.2)
 
 
 # ---------------------------------------------------------------- 2. Legs, jeans, white high-top sneakers
@@ -614,33 +637,74 @@ def build_legs_and_shoes():
         C_p.append([0.0, cy, z + DZ])
     grid(p_jeans, P_p, [[{"hips": 1.0} for _ in row] for row in P_p], closed=True, caps=(True, True), centre=C_p)
 
-    # Jeans back patch pockets (visible in P3 back view!)
+    # Jeans back patch pockets (visible in P3 back view!) + ochre contrast topstitching
+    p_stitch = part("donnie_jeans_stitch", "donnie_thread_denim")
     P_bp = []
-    for z in np.linspace(JN["crotchZ"] + 0.025, JN["waistTopZ"] - 0.055, 5):
+    bp_zs = np.linspace(JN["crotchZ"] + 0.025, JN["waistTopZ"] - 0.055, 6)
+    bp_as = np.linspace(math.pi - 0.62, math.pi - 0.14, 6)
+    for k_z, z in enumerate(bp_zs):
         row = []
-        for a in np.linspace(math.pi - 0.62, math.pi - 0.14, 5):
-            row.append(trunk_pt(a, z, off=0.008))
+        # Classic tapered pentagon bottom point on jeans back pocket
+        for k_a, a in enumerate(bp_as):
+            z_eff = z - (0.012 if (k_z == 0 and 2 <= k_a <= 3) else 0.0)
+            row.append(trunk_pt(a, z_eff, off=0.009))
         P_bp.append(row)
-    grid(p_jeans, P_bp, [[{"hips": 1.0} for _ in row] for row in P_bp], closed=False, thick=0.004, out=(0, 1, 0), mirror=True)
+    grid(p_jeans, P_bp, [[{"hips": 1.0} for _ in row] for row in P_bp], closed=False, thick=0.0045, out=(0, 1, 0), mirror=True)
+
+    # Back pocket topstitching border (ochre thread along top & sides)
+    bp_top = [trunk_pt(a, bp_zs[-1] - 0.004, off=0.0145) for a in bp_as]
+    build_tube(p_stitch, bp_top, [(0.0, 0.0018, 0.0018), (float(np.linalg.norm(bp_top[-1] - bp_top[0])), 0.0018, 0.0018)],
+               6, ["hips"] * (len(bp_top) - 1), (0, 0, 1), fillet=0.002, caps=(True, True), mirror=True)
+    for a_side in (bp_as[0] + 0.02, bp_as[-1] - 0.02):
+        side_pts = [trunk_pt(a_side, z, off=0.0145) for z in bp_zs]
+        build_tube(p_stitch, side_pts, [(0.0, 0.0018, 0.0018), (float(np.linalg.norm(side_pts[-1] - side_pts[0])), 0.0018, 0.0018)],
+                   6, ["hips"] * (len(side_pts) - 1), (1, 0, 0), fillet=0.002, caps=(True, True), mirror=True)
+
+    # Front fly placket (subtle raised denim flap) + clean vertical J-stitch ochre contrast seam
+    fly_zs = np.linspace(JN["crotchZ"] + 0.022, JN["waistTopZ"] - 0.030, 8)
+    P_fly = []
+    for z in fly_zs:
+        row = []
+        for a in np.linspace(-0.04, 0.11, 4):
+            row.append(trunk_pt(a, z, off=0.0005))
+        P_fly.append(row)
+    grid(p_jeans, P_fly, [[{"hips": 1.0} for _ in row] for row in P_fly], closed=False, thick=0.0025, out=(0, -1, 0))
+
+    # Clean vertical J-fly ochre stitch line curving smoothly into center seam at bottom
+    jfly_pts = []
+    for k_f, z in enumerate(fly_zs):
+        u_f = k_f / (len(fly_zs) - 1)
+        a_f = 0.105 if u_f >= 0.25 else 0.105 * smooth(u_f / 0.25)
+        jfly_pts.append(trunk_pt(a_f, z, off=0.0038))
+    _evjf, cumjf = chain_path(jfly_pts, 0.003)
+    build_tube(p_stitch, jfly_pts, [(0.0, 0.0017, 0.0017), (cumjf[-1], 0.0017, 0.0017)],
+               6, ["hips"] * (len(jfly_pts) - 1), (1, 0, 0), fillet=0.003, caps=(True, True))
+
+    # Front center waistband ochre topstitching (visible between open bomber edges, zero clipping through hem)
+    wb_angs = np.linspace(-0.26, 0.26, 9)
+    for z_wb in (JN["waistTopZ"] - 0.008, JN["waistTopZ"] - 0.034):
+        wb_pts = [trunk_pt(a, z_wb, off=-0.0035) for a in wb_angs]
+        _evw, cumw = chain_path(wb_pts, 0.003)
+        build_tube(p_stitch, wb_pts, [(0.0, 0.0015, 0.0015), (cumw[-1], 0.0015, 0.0015)],
+                   6, ["hips"] * (len(wb_pts) - 1), (0, 0, 1), fillet=0.003, caps=(True, True))
 
     # Silver jeans waist button at front center
     p_zip = part("donnie_zipper", "donnie_metal_zipper")
-    btn_pt = trunk_pt(0.0, JN["waistTopZ"] - 0.020, off=-0.005)
+    btn_pt = trunk_pt(0.0, JN["waistTopZ"] - 0.020, off=-0.002)
     build_tube(
         p_zip,
-        [btn_pt + np.array([0, 0.003, 0]), btn_pt + np.array([0, -0.005, 0])],
-        [(0.0, 0.010, 0.010), (0.008, 0.010, 0.010)],
+        [btn_pt + np.array([0, 0.003, 0]), btn_pt + np.array([0, -0.006, 0])],
+        [(0.0, 0.011, 0.011), (0.009, 0.011, 0.011)],
         nseg(12, 8), ["hips"], (1, 0, 0), fillet=0.001, caps=(True, True),
     )
 
-    # Denim leg tubes (left + mirrored right, tapered smoothly into pelvis at top)
+    # Denim leg tubes (left + mirrored right, sculpted knee creases & ankle stacking folds + stitched hem cuff)
     hip, knee, ankle = LEGJ["hip"], LEGJ["knee"], LEGJ["ankle"]
-    # Jeans hem stops just above sneaker ankle collar
     hem_pt = ankle + nrm(knee - ankle) * max(0.05, JN["hemZ"] - B["legs"]["ankleZ"])
     jts = [hip + np.array([-0.012, 0.0, 0.055]), hip, knee, hem_pt]
     _ev, cum = chain_path(jts, 0.035)
     L_tot = cum[-1]
-    n_st = nseg(18, 10)
+    n_st = nseg(28, 12)
     st = []
     for k in range(n_st):
         s = L_tot * k / (n_st - 1)
@@ -653,27 +717,75 @@ def build_legs_and_shoes():
         else:
             u = smooth((s - cum[2]) / max(1e-6, cum[3] - cum[2]))
             r = JN["kneeR"] + (JN["hemR"] - JN["kneeR"]) * u
+        # Slightly raised stitched hem cuff at very bottom of leg
+        if s > L_tot * 0.94:
+            r += 0.0032 * smooth((s - L_tot * 0.94) / (L_tot * 0.06))
         st.append((s, r, r * 1.03))
+
+    def jeans_folds(u_norm, a):
+        # Natural horizontal knee creases (u ~ 0.44..0.60) and ankle stacking folds (u ~ 0.80..0.96)
+        knee_env = math.exp(-((u_norm - 0.51) / 0.09) ** 2)
+        ankle_env = math.exp(-((u_norm - 0.89) / 0.07) ** 2)
+        thigh_env = math.exp(-((u_norm - 0.26) / 0.10) ** 2)
+        kf = 0.0038 * knee_env * math.sin(42.0 * u_norm + 0.9 * math.sin(a))
+        af = 0.0044 * ankle_env * math.sin(54.0 * u_norm - 0.7 * math.cos(a))
+        tf = 0.0022 * thigh_env * math.sin(32.0 * u_norm + 0.6 * math.cos(a))
+        return kf + af + tf
+
     build_tube(
-        p_jeans, jts, st, nseg(24, 14), ["hips", "thigh_L", "shin_L"], (1, 0, 0),
-        fillet=0.035, blend=0.04, caps=(True, True), mirror=True,
+        p_jeans, jts, st, nseg(28, 14), ["hips", "thigh_L", "shin_L"], (1, 0, 0),
+        fillet=0.035, blend=0.04, caps=(True, True), mirror=True, fold_fn=jeans_folds,
     )
 
-    # White high-top sneakers (left + mirrored right)
+    # White high-top sneakers (detailed: padded ankle collar, rising tongue, 5 crisscross laces, eyestays, toe bumper, grooved sole rim)
     p_shoe = part("donnie_shoes", "donnie_leather_sneaker")
     fwd = LEGJ["fwd"]
     side = np.array([-fwd[1], fwd[0], 0.0])
     a0 = np.array([ankle[0], ankle[1], 0.0])
 
-    # High-top ankle cuff + upper shaft
+    # High-top ankle shaft
+    shaft_h = SH["upperTopZ"] - SH["soleH"] - 0.03
     shaft_j = [a0 + np.array([0, 0, SH["soleH"] + 0.03]), a0 + np.array([0, 0, SH["upperTopZ"]])]
     build_tube(
         p_shoe, shaft_j,
-        [(0.0, SH["ankleR"] * 1.06, SH["ankleR"] * 1.15), (SH["upperTopZ"] - SH["soleH"] - 0.03, SH["ankleR"] * 0.96, SH["ankleR"] * 1.02)],
-        nseg(18, 12), ["foot_L"], side, fillet=0.005, caps=(True, True), mirror=True,
+        [
+            (0.0, SH["ankleR"] * 1.06, SH["ankleR"] * 1.15),
+            (shaft_h * 0.72, SH["ankleR"] * 0.98, SH["ankleR"] * 1.05),
+            (shaft_h, SH["ankleR"] * 0.95, SH["ankleR"] * 1.01),
+        ],
+        nseg(20, 12), ["foot_L"], side, fillet=0.005, caps=(True, True), mirror=True,
     )
 
-    # Foot body + toe box + thick flat cupsole (along heel -> toe)
+    # Padded high-top ankle collar cuff ring wrapping top opening of shaft
+    collar_pts = []
+    n_col = nseg(20, 12)
+    for k_c in range(n_col + 1):
+        ang_c = 2.0 * math.pi * k_c / n_col
+        # Slightly lower dip at rear Achilles (cos(ang_c) < 0 -> -fwd)
+        z_dip = -0.012 * max(0.0, -math.sin(ang_c))
+        pt_c = (a0 + np.array([0, 0, SH["upperTopZ"] - 0.008 + z_dip])
+                + side * (math.cos(ang_c) * SH["ankleR"] * 0.98)
+                + fwd * (math.sin(ang_c) * SH["ankleR"] * 1.04))
+        collar_pts.append(pt_c)
+    _evcol, cumcol = chain_path(collar_pts, 0.004)
+    build_tube(
+        p_shoe, collar_pts, [(0.0, 0.012, 0.011), (cumcol[-1], 0.012, 0.011)],
+        8, ["foot_L"] * (len(collar_pts) - 1), (0, 0, 1), fillet=0.004, caps=(True, True), mirror=True,
+    )
+
+    # Sculpted padded high-top tongue rising at front (+fwd) of ankle shaft
+    tongue_j = [
+        a0 + fwd * (SH["ankleR"] * 1.02) + np.array([0, 0, SH["soleH"] + 0.055]),
+        a0 + fwd * (SH["ankleR"] * 0.98) + np.array([0, 0, SH["upperTopZ"] + 0.014]),
+    ]
+    L_tng = float(np.linalg.norm(tongue_j[1] - tongue_j[0]))
+    build_tube(
+        p_shoe, tongue_j,
+        [(0.0, 0.030, 0.012), (L_tng * 0.65, 0.032, 0.013), (L_tng, 0.026, 0.010)],
+        nseg(12, 8), ["foot_L"], side, fillet=0.004, caps=(True, True), mirror=True, e=2.4,
+    )
+
+    # Foot body + toe box (along heel -> toe)
     foot_j = [
         a0 - fwd * SH["heelBackM"] + np.array([0, 0, SH["soleH"] + 0.035]),
         a0 + fwd * (SH["toeFrontM"] * 0.45) + np.array([0, 0, SH["soleH"] + 0.030]),
@@ -693,20 +805,51 @@ def build_legs_and_shoes():
         fillet=0.01, caps=(True, True), mirror=True, e=2.3,
     )
 
-    # Flat white rubber cupsole
+    # Sculpted eyestay ridges (left & right sides of vamp) + 5 pairs of crisscross white laces
+    for sgn in (-1.0, 1.0):
+        eye_j = [
+            a0 + fwd * (SH["toeFrontM"] * 0.56) + side * (sgn * 0.031) + np.array([0, 0, SH["soleH"] + 0.052]),
+            a0 + fwd * (SH["ankleR"] * 1.04) + side * (sgn * 0.033) + np.array([0, 0, SH["upperTopZ"] - 0.012]),
+        ]
+        Le = float(np.linalg.norm(eye_j[1] - eye_j[0]))
+        build_tube(
+            p_shoe, eye_j, [(0.0, 0.0085, 0.0045), (Le, 0.0085, 0.0045)],
+            6, ["foot_L"], side, fillet=0.002, caps=(True, True), mirror=True, e=2.2,
+        )
+
+    n_laces = 5
+    for k_l in range(n_laces):
+        tl = k_l / max(1, n_laces - 1)
+        tl_next = min(1.0, (k_l + 0.65) / max(1, n_laces - 1))
+        def lace_anchor(t_val, sgn_s):
+            f_d = SH["toeFrontM"] * 0.54 * (1.0 - t_val) + (SH["ankleR"] * 1.06) * t_val
+            z_h = (SH["soleH"] + 0.056) * (1.0 - t_val) + (SH["upperTopZ"] - 0.016) * t_val
+            return a0 + fwd * f_d + side * (sgn_s * 0.029) + np.array([0, 0, z_h])
+        for sgn_a in (-1.0, 1.0):
+            p_la = lace_anchor(tl, sgn_a)
+            p_lb = lace_anchor(tl_next, -sgn_a)
+            p_lm = 0.5 * (p_la + p_lb) + fwd * 0.006 + np.array([0, 0, 0.003])
+            _evl, cuml = chain_path([p_la, p_lm, p_lb], 0.003)
+            build_tube(
+                p_shoe, [p_la, p_lm, p_lb],
+                [(0.0, 0.0032, 0.0022), (cuml[-1], 0.0032, 0.0022)],
+                6, ["foot_L", "foot_L"], (0, 0, 1), fillet=0.003, caps=(True, True), mirror=True,
+            )
+
+    # Flush rubber toe-cap ridge + seamless vulcanized cupsole with crisp midsole rim
     sole_j = [
-        a0 - fwd * (SH["heelBackM"] + 0.006) + np.array([0, 0, SH["soleH"] * 0.5]),
-        a0 + fwd * (SH["toeFrontM"] + 0.008) + np.array([0, 0, SH["soleH"] * 0.5]),
+        a0 - fwd * (SH["heelBackM"] + 0.006) + np.array([0, 0, SH["soleH"] * 0.62]),
+        a0 + fwd * (SH["toeFrontM"] + 0.007) + np.array([0, 0, SH["soleH"] * 0.62]),
     ]
     Ls = float(np.linalg.norm(sole_j[1] - sole_j[0]))
     st_s = [
-        (0.0, SH["halfWidthM"] * 0.78, SH["soleH"] * 0.5),
-        (Ls * 0.25, SH["halfWidthM"] * 1.03, SH["soleH"] * 0.5),
-        (Ls * 0.75, SH["halfWidthM"] * 1.04, SH["soleH"] * 0.5),
-        (Ls, SH["halfWidthM"] * 0.62, SH["soleH"] * 0.48),
+        (0.0, SH["halfWidthM"] * 0.78, SH["soleH"] * 0.62),
+        (Ls * 0.25, SH["halfWidthM"] * 1.03, SH["soleH"] * 0.62),
+        (Ls * 0.75, SH["halfWidthM"] * 1.04, SH["soleH"] * 0.62),
+        (Ls, SH["halfWidthM"] * 0.62, SH["soleH"] * 0.58),
     ]
     build_tube(
-        p_shoe, sole_j, st_s, nseg(18, 12), ["foot_L"], side,
+        p_shoe, sole_j, st_s, nseg(20, 12), ["foot_L"], side,
         fillet=0.005, caps=(True, True), mirror=True, e=2.8,
     )
 
@@ -757,15 +900,16 @@ def build_arms_and_hands():
     p_rib = part("donnie_jacket_rib", "donnie_cloth_rib_black")
     p_skin = part("donnie_skin", "donnie_clay_skin")
 
-    # Smooth rounded raglan sleeve starting tucked cleanly inside upper chest/shoulder (zero shoulder spike)
-    sh_in = np.array([0.115, S_L[1], S_L[2] + 0.012])
-    sh_cap = S_L + np.array([0.008, 0.0, 0.006])
+    # Natural sloped raglan sleeve flowing smoothly from collar down over rounded shoulder (no flat boxy shelf)
+    sh_in = np.array([0.090, S_L[1], S_L[2] + 0.036])
+    sh_mid = np.array([0.158, S_L[1], S_L[2] + 0.016])
+    sh_cap = S_L + np.array([0.004, 0.0, -0.014])
     cuff_start = W_L - FD * float(ARM["cuffLengthM"])
-    arm_j = [sh_in, sh_cap, E_L, cuff_start]
-    _ev, cum = chain_path(arm_j, 0.048)
+    arm_j = [sh_in, sh_mid, sh_cap, E_L, cuff_start]
+    _ev, cum = chain_path(arm_j, 0.044)
     L_slv = cum[-1]
     radii = ARM["sleeveRadii"]
-    n_st = nseg(22, 13)
+    n_st = nseg(36, 16)
     st_slv = []
     for k in range(n_st):
         u = k / (n_st - 1)
@@ -774,66 +918,78 @@ def build_arms_and_hands():
         i1 = min(len(radii) - 1, i0 + 1)
         t = idx_f - i0
         r = radii[i0] * (1.0 - t) + radii[i1] * t
-        # Slight puffy bomber gather just before ribbed cuff
-        if u > 0.78:
-            r += 0.009 * math.sin(math.pi * (u - 0.78) / 0.22)
+        # Puffy bomber sleeve gather stacked just above ribbed cuff
+        if u > 0.72:
+            r += 0.012 * math.sin(math.pi * (u - 0.72) / 0.28)
         st_slv.append((L_slv * u, r, r * 0.96))
+
+    def sleeve_folds(u_norm, a):
+        # Deep horizontal satin cloth folds at elbow (u ~ 0.44..0.68) and stacked puff folds near cuff (u ~ 0.74..0.96)
+        elbow_env = math.exp(-((u_norm - 0.56) / 0.11) ** 2)
+        cuff_env = math.exp(-((u_norm - 0.85) / 0.09) ** 2)
+        upper_env = math.exp(-((u_norm - 0.30) / 0.09) ** 2)
+        # Slightly deeper folds on inner/lower bend side while still clearly visible along outer satin silhouette
+        ang_mod = 0.75 + 0.25 * math.cos(a - 1.2)
+        f_elbow = 0.0068 * elbow_env * ang_mod * (0.65 * math.sin(46.0 * u_norm + 0.8 * math.cos(a)) + 0.35 * math.sin(24.0 * u_norm - 0.5 * math.sin(a)))
+        f_cuff = 0.0074 * cuff_env * (0.70 * math.sin(54.0 * u_norm - 0.6 * math.cos(a)) + 0.30 * math.cos(28.0 * u_norm + 0.4 * math.sin(a)))
+        f_upper = 0.0032 * upper_env * math.sin(34.0 * u_norm + 0.7 * math.sin(a))
+        return f_elbow + f_cuff + f_upper
 
     # Outer reference vector (+X outward from arm) so angle=0 is the exact outer midline of the sleeve!
     ref_out = np.array([1.0, 0.0, 0.12])
     build_tube(
-        p_slv, arm_j, st_slv, nseg(24, 14), ["chest", "upper_arm_L", "forearm_L"], ref_out,
-        fillet=0.048, blend=0.045, caps=(True, True), mirror=True,
+        p_slv, arm_j, st_slv, nseg(28, 14), ["chest", "chest", "upper_arm_L", "forearm_L"], ref_out,
+        fillet=0.044, blend=0.045, caps=(True, True), mirror=True, fold_fn=sleeve_folds,
     )
 
-    # Bold black satin outer vertical stripe along angle [-halfDeg .. +halfDeg] starting smoothly past collar tuck
+    # Bold black satin outer vertical stripe hugging the exact same sleeve cloth folds (tapered flush at shoulder)
     ha = math.radians(float(ARM["stripeHalfAngleDeg"]))
-    st_str = [st for st in st_slv if st[0] >= L_slv * 0.10]
+    st_str = [st for st in st_slv if st[0] >= L_slv * 0.16]
     build_tube(
-        p_str, arm_j, st_str, nseg(8, 5), ["chest", "upper_arm_L", "forearm_L"], ref_out,
-        fillet=0.048, blend=0.045, caps=(False, False), mirror=True,
-        angle_range=(-ha, ha), lift_off=float(ARM["stripeLiftM"]), thick=0.003,
+        p_str, arm_j, st_str, nseg(8, 5), ["chest", "chest", "upper_arm_L", "forearm_L"], ref_out,
+        fillet=0.044, blend=0.045, caps=(False, False), mirror=True,
+        angle_range=(-ha, ha), lift_off=float(ARM["stripeLiftM"]), thick=0.0024, fold_fn=sleeve_folds,
     )
 
-    # Black ribbed knit wrist cuff (cuff_start -> W_L)
+    # Black ribbed knit wrist cuff (cuff_start -> W_L) with crisp knit flutes
     cuff_j = [cuff_start - FD * 0.005, W_L]
     L_c = float(np.linalg.norm(cuff_j[1] - cuff_j[0]))
     rc = float(ARM["cuffRadiusM"])
-    st_c = [(0.0, rc * 1.06, rc * 1.02), (L_c * 0.5, rc, rc * 0.96), (L_c, rc * 0.94, rc * 0.90)]
+    st_c = [(0.0, rc * 1.07, rc * 1.03), (L_c * 0.5, rc * 1.01, rc * 0.97), (L_c, rc * 0.95, rc * 0.91)]
     build_tube(
-        p_rib, cuff_j, st_c, nseg(24, 14), ["forearm_L"], ref_out,
-        fillet=0.005, caps=(True, True), mirror=True, rib_amp=0.0018, rib_freq=22,
+        p_rib, cuff_j, st_c, nseg(28, 14), ["forearm_L"], ref_out,
+        fillet=0.005, caps=(True, True), mirror=True, rib_amp=0.0026, rib_freq=26,
     )
 
-    # Clay wrist + palm
+    # Chunky stop-motion clay wrist + broad thick palm (matching V1/V2)
     HD = B["hand"]
-    palm_j = [W_L - FD * 0.025, W_L, W_L + HAND_D * (HD["palmLengthM"] * 0.55), W_L + HAND_D * HD["palmLengthM"]]
+    palm_j = [W_L - FD * 0.025, W_L, W_L + HAND_D * (HD["palmLengthM"] * 0.52), W_L + HAND_D * HD["palmLengthM"]]
     _evp, cump = chain_path(palm_j, 0.008)
     st_p = [
-        (cump[0], 0.036, 0.030),
-        (cump[1], 0.038, 0.028),
-        (cump[2], HD["palmWidthM"] * 0.52, HD["palmThickM"] * 0.55),
-        (cump[3], HD["palmWidthM"] * 0.48, HD["palmThickM"] * 0.44),
+        (cump[0], 0.041, 0.034),
+        (cump[1], 0.044, 0.034),
+        (cump[2], HD["palmWidthM"] * 0.54, HD["palmThickM"] * 0.58),
+        (cump[3], HD["palmWidthM"] * 0.51, HD["palmThickM"] * 0.48),
     ]
     build_tube(
-        p_skin, palm_j, st_p, nseg(16, 10), ["forearm_L", "hand_L", "hand_L"], HAND_OUT,
-        fillet=0.008, blend=0.015, caps=(True, True), mirror=True, e=2.3,
+        p_skin, palm_j, st_p, nseg(18, 10), ["forearm_L", "hand_L", "hand_L"], HAND_OUT,
+        fillet=0.008, blend=0.015, caps=(True, True), mirror=True, e=2.2,
     )
 
-    # 5 Articulated clay fingers (3 phalanges each, left + mirrored right)
+    # 5 Chunky articulated clay fingers (3 phalanges each, fuller stop-motion proportions, left + mirrored right)
     for fname, jts in HANDJ["fingers"].items():
         rs = HD["fingers"][fname]["r"]
         _evf, cumf = chain_path(jts, 0.004)
         st_f = [
-            (cumf[0], rs[0] * 1.05, rs[0] * 0.95),
-            (cumf[1], rs[0], rs[0] * 0.92),
-            (cumf[2], rs[1], rs[1] * 0.92),
-            (cumf[3] * 0.96, rs[2], rs[2] * 0.90),
-            (cumf[3], rs[2] * 0.45, rs[2] * 0.42),
+            (cumf[0], rs[0] * 1.08, rs[0] * 0.98),
+            (cumf[1], rs[0] * 1.03, rs[0] * 0.96),
+            (cumf[2], rs[1] * 1.02, rs[1] * 0.95),
+            (cumf[3] * 0.94, rs[2] * 1.00, rs[2] * 0.94),
+            (cumf[3], rs[2] * 0.56, rs[2] * 0.52),
         ]
         fbones = [f"{fname}_1_L", f"{fname}_2_L", f"{fname}_3_L"]
         build_tube(
-            p_skin, jts, st_f, nseg(10, 8), fbones, HAND_OUT,
+            p_skin, jts, st_f, nseg(12, 8), fbones, HAND_OUT,
             fillet=0.003, blend=0.008, caps=(True, True), mirror=True,
         )
 
@@ -917,6 +1073,58 @@ def build_standin_head_object(mount_obj):
 
 
 # ---------------------------------------------------------------- Blender objects & materials
+def _make_washed_denim_image():
+    """Deterministic 256x256 washed blue denim twill weave + thigh/knee fading texture (packed in GLB)."""
+    name = "donnie_denim_washed"
+    existing = bpy.data.images.get(name)
+    if existing:
+        return existing
+    W, H = 256, 256
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    u = xx / W
+    v = yy / H
+
+    # Fine 3x1 diagonal denim twill weave + vertical warp slubs + soft stone-washed thigh/knee fading
+    twill = np.sin(2.0 * np.pi * (xx * 0.50 + yy * 0.50)) * 0.5 + 0.5
+    warp_slub = np.sin(2.0 * np.pi * (xx * 0.35 + 0.45 * np.sin(yy * 0.11))) * 0.5 + 0.5
+    weft_slub = np.sin(2.0 * np.pi * (yy * 0.42 + 0.35 * np.cos(xx * 0.13))) * 0.5 + 0.5
+    # Deterministic hash-free multi-harmonic grain (bit-exact across runs)
+    grain = (
+        0.50 * np.sin(xx * 1.37 + yy * 2.13)
+        + 0.30 * np.cos(xx * 2.91 - yy * 1.63)
+        + 0.20 * np.sin(xx * 4.13 + yy * 3.71)
+    ) * 0.5 + 0.5
+
+    # Natural washed fade bands (lighter faded stone-wash down front thighs & knees, richer indigo along seams)
+    wash = (
+        0.48
+        + 0.34 * np.sin(np.pi * u) ** 2 * np.sin(np.pi * v)
+        + 0.12 * np.cos(2.0 * np.pi * v + 0.5 * np.sin(2.0 * np.pi * u))
+    )
+    wash = np.clip(wash, 0.20, 1.0)
+
+    # Combine deep indigo and faded stone-washed blue in sRGB space (Blender Image default is sRGB)
+    weave_mix = 0.28 * twill + 0.32 * warp_slub + 0.22 * weft_slub + 0.18 * grain
+    dark_r, dark_g, dark_b = 0.14, 0.25, 0.42
+    fade_r, fade_g, fade_b = 0.45, 0.57, 0.72
+
+    f = np.clip(0.24 * weave_mix + 0.76 * wash - 0.15, 0.0, 1.0)
+    r = dark_r + (fade_r - dark_r) * f + 0.035 * (weft_slub - 0.5)
+    g = dark_g + (fade_g - dark_g) * f + 0.035 * (weft_slub - 0.5)
+    b = dark_b + (fade_b - dark_b) * f + 0.025 * (twill - 0.5)
+
+    rgba = np.ones((H, W, 4), dtype=np.float32)
+    rgba[:, :, 0] = np.clip(r, 0.0, 1.0)
+    rgba[:, :, 1] = np.clip(g, 0.0, 1.0)
+    rgba[:, :, 2] = np.clip(b, 0.0, 1.0)
+
+    img = bpy.data.images.new(name, width=W, height=H, alpha=False)
+    img.colorspace_settings.name = "sRGB"
+    img.pixels.foreach_set(rgba.ravel())
+    img.pack()
+    return img
+
+
 def make_material(slot):
     m = bpy.data.materials.get(slot)
     if m:
@@ -924,12 +1132,29 @@ def make_material(slot):
     spec = B["materials"][slot]
     m = bpy.data.materials.new(slot)
     m.use_nodes = True
-    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    nt = m.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
     bsdf.inputs["Base Color"].default_value = (*spec["colour"], 1.0)
     bsdf.inputs["Roughness"].default_value = float(spec["roughness"])
     bsdf.inputs["Metallic"].default_value = float(spec["metallic"])
     if "Sheen Weight" in bsdf.inputs:
         bsdf.inputs["Sheen Weight"].default_value = float(spec.get("sheen", 0.0))
+    if "Sheen Roughness" in bsdf.inputs and slot in ("donnie_cloth_satin_black", "donnie_cloth_satin_cream"):
+        bsdf.inputs["Sheen Roughness"].default_value = 0.35
+    if "Specular IOR Level" in bsdf.inputs and slot in ("donnie_cloth_satin_black", "donnie_cloth_satin_cream"):
+        bsdf.inputs["Specular IOR Level"].default_value = 0.58
+
+    if slot == "donnie_cloth_denim":
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = _make_washed_denim_image()
+        tex.extension = "REPEAT"
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.22
+        bump.inputs["Distance"].default_value = 0.003
+        nt.links.new(tex.outputs["Color"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
     return m
 
 

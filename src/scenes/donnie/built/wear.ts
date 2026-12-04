@@ -18,6 +18,7 @@ export const KEPT: readonly string[] = [
   "donnie_cloth_satin_black",
   "donnie_cloth_rib_black",
   "donnie_cloth_tee",
+  "donnie_thread_denim",
   "donnie_leather_sneaker",
   "donnie_metal_chain",
   "donnie_metal_zipper",

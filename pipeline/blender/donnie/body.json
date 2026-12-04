@@ -53,10 +53,10 @@
       [0.865, 0.194, 0.142, 0.142, -0.002, 2.4],
       [0.95, 0.214, 0.166, 0.154, -0.004, 2.4],
       [1.05, 0.218, 0.172, 0.158, -0.006, 2.4],
-      [1.15, 0.215, 0.162, 0.154, -0.01, 2.5],
-      [1.24, 0.228, 0.142, 0.146, -0.014, 2.6],
-      [1.30, 0.205, 0.122, 0.126, -0.016, 2.4],
-      [1.34, 0.125, 0.098, 0.102, -0.016, 2.1]
+      [1.15, 0.214, 0.162, 0.154, -0.01, 2.5],
+      [1.22, 0.208, 0.144, 0.146, -0.013, 2.4],
+      [1.28, 0.168, 0.122, 0.126, -0.015, 2.2],
+      [1.335, 0.106, 0.096, 0.100, -0.016, 2.0]
     ],
     "bones": {
       "hipsBelow": 0.84,
@@ -105,11 +105,11 @@
     "crewRibWidthM": 0.014
   },
   "chain": {
-    "topZ": 1.305,
-    "dipZ": 1.192,
-    "halfAngleDeg": 34,
-    "radiusM": 0.0052,
-    "links": 24
+    "topZ": 1.292,
+    "dipZ": 1.188,
+    "halfAngleDeg": 25,
+    "radiusM": 0.0074,
+    "links": 28
   },
   "jeans": {
     "waistTopZ": 0.855,
@@ -156,27 +156,28 @@
     "seatedRestWrist": [0.235, -0.305, 0.775]
   },
   "hand": {
-    "palmLengthM": 0.088,
-    "palmWidthM": 0.084,
-    "palmThickM": 0.036,
+    "palmLengthM": 0.092,
+    "palmWidthM": 0.098,
+    "palmThickM": 0.046,
     "fingerScale": 1.0,
     "fingers": {
-      "thumb":  {"base": [-0.034, -0.022, -0.012], "dir": [-0.55, -0.78, -0.28], "lens": [0.032, 0.028, 0.024], "r": [0.0145, 0.013, 0.011]},
-      "index":  {"base": [-0.028, -0.084,  0.002], "dir": [-0.10, -0.98, -0.14], "lens": [0.034, 0.024, 0.020], "r": [0.0125, 0.011, 0.0095]},
-      "middle": {"base": [-0.006, -0.088,  0.004], "dir": [ 0.00, -0.99, -0.12], "lens": [0.038, 0.026, 0.021], "r": [0.0128, 0.0112, 0.0096]},
-      "ring":   {"base": [ 0.015, -0.085,  0.002], "dir": [ 0.07, -0.98, -0.14], "lens": [0.035, 0.024, 0.020], "r": [0.0122, 0.0108, 0.0092]},
-      "pinky":  {"base": [ 0.034, -0.078, -0.002], "dir": [ 0.14, -0.96, -0.18], "lens": [0.028, 0.020, 0.017], "r": [0.011, 0.0098, 0.0084]}
+      "thumb":  {"base": [-0.040, -0.022, -0.012], "dir": [-0.56, -0.76, -0.30], "lens": [0.034, 0.030, 0.025], "r": [0.0185, 0.0168, 0.0145]},
+      "index":  {"base": [-0.034, -0.088,  0.003], "dir": [-0.10, -0.98, -0.14], "lens": [0.035, 0.025, 0.021], "r": [0.0158, 0.0142, 0.0124]},
+      "middle": {"base": [-0.008, -0.092,  0.005], "dir": [ 0.00, -0.99, -0.12], "lens": [0.039, 0.027, 0.022], "r": [0.0162, 0.0146, 0.0128]},
+      "ring":   {"base": [ 0.018, -0.089,  0.003], "dir": [ 0.07, -0.98, -0.14], "lens": [0.036, 0.025, 0.021], "r": [0.0154, 0.0138, 0.0120]},
+      "pinky":  {"base": [ 0.041, -0.081, -0.002], "dir": [ 0.14, -0.96, -0.18], "lens": [0.029, 0.021, 0.018], "r": [0.0138, 0.0124, 0.0108]}
     }
   },
   "materials": {
-    "donnie_cloth_satin_black":  {"colour": [0.015, 0.015, 0.018], "roughness": 0.36, "metallic": 0.0, "sheen": 0.45},
-    "donnie_cloth_satin_cream":  {"colour": [0.760, 0.690, 0.550], "roughness": 0.36, "metallic": 0.0, "sheen": 0.55},
-    "donnie_cloth_rib_black":    {"colour": [0.011, 0.011, 0.013], "roughness": 0.90, "metallic": 0.0, "sheen": 0.20},
-    "donnie_cloth_tee":          {"colour": [0.830, 0.810, 0.775], "roughness": 0.88, "metallic": 0.0, "sheen": 0.18},
-    "donnie_cloth_denim":        {"colour": [0.095, 0.205, 0.385], "roughness": 0.90, "metallic": 0.0, "sheen": 0.18},
-    "donnie_leather_sneaker":    {"colour": [0.790, 0.770, 0.735], "roughness": 0.55, "metallic": 0.0, "sheen": 0.08},
-    "donnie_metal_chain":        {"colour": [0.830, 0.550, 0.095], "roughness": 0.26, "metallic": 0.94, "sheen": 0.0},
-    "donnie_metal_zipper":       {"colour": [0.680, 0.690, 0.715], "roughness": 0.28, "metallic": 0.90, "sheen": 0.0},
+    "donnie_cloth_satin_black":  {"colour": [0.018, 0.018, 0.022], "roughness": 0.42, "metallic": 0.0, "sheen": 0.62},
+    "donnie_cloth_satin_cream":  {"colour": [0.820, 0.720, 0.525], "roughness": 0.38, "metallic": 0.0, "sheen": 0.65},
+    "donnie_cloth_rib_black":    {"colour": [0.011, 0.011, 0.013], "roughness": 0.92, "metallic": 0.0, "sheen": 0.24},
+    "donnie_cloth_tee":          {"colour": [0.835, 0.810, 0.765], "roughness": 0.88, "metallic": 0.0, "sheen": 0.18},
+    "donnie_cloth_denim":        {"colour": [0.115, 0.225, 0.405], "roughness": 0.90, "metallic": 0.0, "sheen": 0.20},
+    "donnie_thread_denim":       {"colour": [0.560, 0.385, 0.145], "roughness": 0.82, "metallic": 0.0, "sheen": 0.10},
+    "donnie_leather_sneaker":    {"colour": [0.805, 0.785, 0.745], "roughness": 0.58, "metallic": 0.0, "sheen": 0.08},
+    "donnie_metal_chain":        {"colour": [0.860, 0.575, 0.105], "roughness": 0.24, "metallic": 0.95, "sheen": 0.0},
+    "donnie_metal_zipper":       {"colour": [0.710, 0.720, 0.745], "roughness": 0.26, "metallic": 0.92, "sheen": 0.0},
     "donnie_clay_skin":          {"colour": [0.680, 0.395, 0.275], "roughness": 0.78, "metallic": 0.0, "sheen": 0.20},
     "donnie_clay_standin_head":  {"colour": [0.665, 0.385, 0.270], "roughness": 0.80, "metallic": 0.0, "sheen": 0.20}
   },
