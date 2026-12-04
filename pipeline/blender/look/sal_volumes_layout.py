@@ -767,9 +767,9 @@ def build_volumes_ears_mesh(rough=False):
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
     if not rough:
-        # Pass 12 Target 4: Selectively subdivide ONLY the visible lateral ear face (sx > 0.08)
-        # so helix rim, scapha groove & antihelix Y-ridge have 2x linear resolution within the 30k budget!
-        lat_edges = [e for e in bm.edges if e.verts[0].co.x > 0.08 and e.verts[1].co.x > 0.08]
+        # Pass 12/13: Selectively subdivide the lateral ear face + full outer helix rim wrap (sx > -0.25)
+        # so the coarse/fine seam stays hidden behind the ear and the front 3x outer silhouette is uniform high-res!
+        lat_edges = [e for e in bm.edges if e.verts[0].co.x > -0.25 and e.verts[1].co.x > -0.25]
         if lat_edges:
             bmesh.ops.subdivide_edges(bm, edges=lat_edges, cuts=1, use_grid_fill=True)
             bmesh.ops.triangulate(bm, faces=bm.faces[:])
@@ -821,11 +821,15 @@ def build_volumes_ears_mesh(rough=False):
 
             is_lat = max(0.0, sx)
             is_med = max(0.0, -sx)
-            lat_w = is_lat ** 0.50
+            # C1-smooth lateral/medial ramps across sx = 0 (eliminates infinite-slope sawtooth ripples on front 3x ear silhouette!)
+            lat_w = _s(-0.04, 0.48, sx)
+            lat_base = _s(0.0, 0.72, sx)
+            med_base = _s(0.0, 0.80, -sx)
 
-            # 1) Pass 12 Target 4: Crisp folded outer helix rim sweeping from anterior crus around top & back into lobe
+            # 1) Pass 12/13: Crisp folded outer helix rim sweeping from anterior crus around top & back into lobe
+            # (sigma 0.140 avoids icosphere radial-aliasing ripples in front 3x view while keeping crisp side-ear ridge)
             helix_arc = _s(-0.74, -0.26, sy) * (1.0 - 0.36 * _s(-0.42, -0.80, sz))
-            helix = math.exp(-((r_rad - 0.885) / 0.115) ** 2) * helix_arc * (0.30 + 0.70 * lat_w)
+            helix = math.exp(-((r_rad - 0.885) / 0.140) ** 2) * helix_arc * (0.30 + 0.70 * lat_w)
             # Anterior crus of helix curving cleanly horizontally into upper concha
             helix_crus = math.exp(-(((sy + 0.28) / 0.30) ** 2 + ((sz - 0.18) / 0.095) ** 2)) * lat_w
 
@@ -872,19 +876,19 @@ def build_volumes_ears_mesh(rough=False):
             root_embed = -0.0080 * _s(-0.42, -0.88, sy)
             u_x = (
                 0.0064
-                + 0.0064 * (is_lat ** 0.60)
-                + 0.0102 * helix
-                + 0.0054 * helix_crus
-                + 0.0084 * antihelix
-                + 0.0072 * tragus
-                + 0.0040 * antitragus
-                + 0.0070 * lobe_bulge * (0.45 + 0.55 * lat_w)
-                - 0.0070 * scapha
+                + 0.0048 * lat_base
+                + 0.0114 * helix
+                + 0.0052 * helix_crus
+                + 0.0058 * antihelix
+                + 0.0068 * tragus
+                + 0.0038 * antitragus
+                + 0.0068 * lobe_bulge * (0.45 + 0.55 * lat_w)
+                - 0.0068 * scapha
                 - 0.0046 * tri_fossa
                 - 0.0058 * concha
                 - 0.0030 * canal
                 - 0.0024 * notch
-                - 0.0175 * (is_med ** 0.68)
+                - 0.0165 * med_base
                 + root_embed
             )
             # Hard floor on lateral face inside concha/canal so pale head skin NEVER pokes through!
@@ -910,6 +914,18 @@ def build_volumes_ears_mesh(rough=False):
             rgb = base_rgb * (1.0 - c_rim) + rim_rgb * c_rim
             rgb = rgb * (1.0 - c_bowl) + bowl_rgb * c_bowl
             C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
+
+        V_s = np.array(V_side, dtype=np.float64)
+        # Pass 13 Target 1: Light Laplacian fairing along the outer helix rim boundary (r_rad >= 0.78, inside uniform zone)
+        # so the front 3x ear silhouette reads smooth like F1 while preserving the crisp side-ear helix/antihelix Y-ridge
+        r_rad_arr = np.hypot(S_verts[:, 1], S_verts[:, 2])
+        rim_fair_w = _smooth(0.76, 0.90, r_rad_arr) * _smooth(-0.22, -0.02, S_verts[:, 0])
+        if rim_fair_w.max() > 1e-4:
+            V_s_sm = _laplacian_smooth_field(V_s, S_polys, rim_fair_w, iters=3, lam=0.35)
+            V_s[:, 0] = V_s_sm[:, 0]
+            V_s[:, 1] = 0.70 * V_s[:, 1] + 0.30 * V_s_sm[:, 1]
+            V_s[:, 2] = 0.70 * V_s[:, 2] + 0.30 * V_s_sm[:, 2]
+        V_side = [tuple(p) for p in V_s]
 
         P_side = _ensure_outward_winding_local(V_side, S_polys)
         V_all.extend(V_side)
@@ -1606,6 +1622,23 @@ def apply_step_d_creases(W, part, polys, eyes):
     if slit_post_fair_w.max() > 1e-4:
         W = _laplacian_smooth_field(W, polys, slit_post_fair_w, iters=4, lam=0.40)
 
+    # Pass 13 Target 2: Subtle rolled upper-lip cushion directly above the downturned mouth-slit curve
+    # (especially across viewer-left to center) so the upper lip reads sculpted rather than transitioning flatly
+    # into the dark mouth slit, without disturbing cigar seating (x > +0.014) or VL commissure (x < -0.038)
+    dz_ulip = W[:, 2] - frown_z
+    ulip_ridge = (
+        _smooth(-0.038, -0.022, x)
+        * (1.0 - _smooth(0.004, 0.014, x))
+        * np.exp(-((dz_ulip - 0.0044) / 0.0033) ** 2)
+        * _smooth(0.0008, 0.0024, dz_ulip)
+        * (1.0 - _smooth(0.0080, 0.0115, dz_ulip))
+        * _smooth(-0.014, -0.025, y)
+        * skin
+    )
+    W[:, 1] -= 0.0028 * ulip_ridge
+    W[:, 2] += 0.00045 * ulip_ridge * _smooth(0.0036, 0.0062, dz_ulip)
+    W[:, 2] -= 0.00035 * ulip_ridge * (1.0 - _smooth(0.0018, 0.0040, dz_ulip))
+
     # Gentle local Laplacian fairing on viewer-right lower-lip cigar-entry transition & viewer-left corner blend
     cigar_lip_smooth_w = (
         (
@@ -1732,11 +1765,21 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     disp_n += -0.0046 * g11 + 0.0022 * g_mid - 0.0018 * g_horiz
 
-    # 2. Horizontal forehead expression arcs (soft sculpted clay creases matching F1)
-    fh_env = _smooth(0.064, 0.042, ax) * _smooth(0.028, 0.036, z) * _smooth(0.068, 0.056, z) * front
-    for z_arc, amp in ((0.039, 0.0014), (0.049, 0.0016), (0.058, 0.0012)):
-        z_curve = z_arc - 0.004 * (ax / 0.055) ** 2
-        disp_n -= amp * np.exp(-((z - z_curve) / 0.0028) ** 2) * fh_env
+    # 2. Pass 13 Target 3: Two soft, low-amplitude horizontal forehead worry creases above the brow ridge
+    # matching F1's expression lines (strictly on front forehead y < 0.036, |x| < 0.058, z in [0.031, 0.064]
+    # so dome_rms stays <= 0.80 px and dome_ge250_px == 0)
+    fh_front = _smooth(0.036, 0.006, y) * skin
+    fh_env = _smooth(0.058, 0.038, ax) * _smooth(0.031, 0.037, z) * _smooth(0.064, 0.056, z) * fh_front
+    for z_arc, amp, x_w, arch_lift in (
+        (0.0405, 0.0018, 0.052, 0.0015),
+        (0.0518, 0.0015, 0.046, 0.0012),
+    ):
+        x_env = _smooth(x_w + 0.008, x_w - 0.012, ax)
+        z_curve = z_arc + arch_lift * np.exp(-((ax - 0.023) / 0.018) ** 2) - 0.0036 * (ax / 0.052) ** 2
+        dz_fh = z - z_curve
+        groove_fh = np.exp(-(dz_fh / 0.0026) ** 2)
+        cush_fh = np.exp(-((dz_fh - 0.0038) / 0.0030) ** 2)
+        disp_n += (-amp * groove_fh + 0.28 * amp * cush_fh) * fh_env * x_env
 
     # 3. Heavy-lidded poker-table eyes: lowered resting upper eyelid covering top ~25-30% of iris,
     #    fleshy upper-lid hood, thicker lower eyelid rim & puffy under-eye pouches matching F1

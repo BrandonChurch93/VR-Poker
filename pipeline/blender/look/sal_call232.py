@@ -1069,9 +1069,6 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         ([[0.058,  0.004], [0.071,  0.006]], 0.0020, 0.24),                                      # crow's feet 3
         ([[0.0064, 0.009], [0.0081, 0.021], [0.0098, 0.033]], 0.0018, 0.64),                     # glabella vertical frown (Pass 10 aligned)
         ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.40),                                       # glabella horizontal bridge crease
-        ([[0.0, 0.039], [0.020, 0.0405], [0.046, 0.0370]], 0.0024, 0.24),                        # forehead line 1
-        ([[0.0, 0.049], [0.022, 0.0505], [0.050, 0.0470]], 0.0024, 0.28),                        # forehead line 2
-        ([[0.0, 0.058], [0.016, 0.0595], [0.038, 0.0565]], 0.0024, 0.20),                        # forehead line 3
         ([[0.025, -0.032], [0.034, -0.045], [0.041, -0.060], [0.046, -0.075], [0.046, -0.090]], 0.0035, 0.52),  # deep curved nasolabial
         ([[0.040, -0.072], [0.044, -0.086], [0.045, -0.100]], 0.0038, 0.34),                     # marionette
         ([[0.0, -0.084], [0.018, -0.083], [0.034, -0.080]], 0.0036, 0.40),                       # mentolabial fold under rolled lower lip
@@ -1102,6 +1099,19 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     fold_shade = fold_shade * front_skin
     crease_rgb = np.array((0.30, 0.135, 0.098))
     colour = colour * (1.0 - fold_shade[:, None]) + crease_rgb[None] * fold_shade[:, None]
+
+    # Pass 13 Target 3: Subtle warm clay crease shading for the two horizontal forehead worry creases
+    # (uses forehead-appropriate Y range wy < 0.036 since forehead_fullest sits near wy = -0.001)
+    fh_front_skin = (1.0 - _smooth(0.006, 0.036, wy)) * skin
+    fh_crease_shade = np.zeros(len(W))
+    for seg_pts, rad, str_w in (
+        ([[0.0, 0.0405], [0.023, 0.0413], [0.046, 0.0378]], 0.0026, 0.24),  # lower forehead worry crease
+        ([[0.0, 0.0518], [0.022, 0.0524], [0.042, 0.0494]], 0.0026, 0.20),  # upper forehead worry crease
+    ):
+        d_fh = SC._seg_dist(wx, wz, seg_pts)
+        fh_crease_shade = np.maximum(fh_crease_shade, str_w * np.exp(-(d_fh / rad) ** 2))
+    fh_crease_shade = fh_crease_shade * fh_front_skin
+    colour = colour * (1.0 - fh_crease_shade[:, None]) + crease_rgb[None] * fh_crease_shade[:, None]
 
     # 3) Soft warm nostril underside shade (narrower & softer so underside reads rounded, never wide dark slits)
     nostril_under = (
@@ -1142,6 +1152,20 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     m_ulip = _smooth(-0.0008, 0.0014, z_rel) * (1.0 - _smooth(0.0060, 0.0102, z_rel)) * m_mouth_x * m_mouth_y * skin
     ulip_rgb = np.array((0.54, 0.215, 0.175))
     colour = colour * (1.0 - 0.58 * m_ulip[:, None]) + ulip_rgb[None] * (0.58 * m_ulip[:, None])
+
+    # Pass 13 Target 2: Subtle warm bevel highlight on the rolled upper-lip cushion (VL-to-center) matching F1
+    ulip_bevel_up = 0.50 + 0.50 * np.clip(N[:, 2] + 0.35, 0.0, 1.0)
+    m_ulip_hi = (
+        np.exp(-((z_rel - 0.0045) / 0.0026) ** 2)
+        * _smooth(0.0010, 0.0026, z_rel)
+        * _smooth(-0.036, -0.020, x_raw)
+        * (1.0 - _smooth(0.004, 0.014, x_raw))
+        * m_mouth_y
+        * ulip_bevel_up
+        * skin
+    )
+    ulip_hi_rgb = np.array((0.84, 0.52, 0.40))
+    colour = colour * (1.0 - 0.36 * m_ulip_hi[:, None]) + ulip_hi_rgb[None] * (0.36 * m_ulip_hi[:, None])
 
     m_llip = _smooth(-0.0168, -0.0082, z_rel) * (1.0 - _smooth(-0.0008, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
     llip_rgb = np.array((0.80, 0.445, 0.345))
