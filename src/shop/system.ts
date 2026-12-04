@@ -45,6 +45,8 @@ export interface ShopSystem extends System {
   engine(): ShopEngine;
   /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
   dispatchedEvents(): readonly DispatchedShopEvent[];
+  /** Releases any live 3D shop drawer GPU resources (idempotent). */
+  dispose(): void;
 }
 
 const isShopItemId = (id: string): id is ShopItemId => SHOP_ITEM_BY_ID.has(id as ShopItemId);
@@ -334,6 +336,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let soundCursor = 0;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
+  let buildGen = 0;
   let drawer: {
     draw(
       world: Readonly<World>,
@@ -448,14 +451,26 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     async build(stage: Stage, ctx: Ctx): Promise<void> {
+      const gen = ++buildGen;
       drawer?.dispose();
+      drawer = null;
       const { buildShopScene } = await import("./draw3d");
-      drawer = buildShopScene(stage, ctx);
+      const next = buildShopScene(stage, ctx);
+      if (gen !== buildGen) {
+        next.dispose();
+        return;
+      }
+      drawer = next;
     },
     draw(world: Readonly<World>, frame: FrameInfo): void {
       if (drawer) {
         drawer.draw(world, frame, engine.menu, engine.availableDollars);
       }
+    },
+    dispose(): void {
+      buildGen += 1;
+      drawer?.dispose();
+      drawer = null;
     },
   };
 };

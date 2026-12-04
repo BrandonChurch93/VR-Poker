@@ -242,15 +242,23 @@ export const disposeObject3D = (root: THREE.Object3D): void => {
   const textures = new Set<THREE.Texture>();
 
   root.traverse((obj) => {
-    const mesh = obj as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    if (mesh.geometry) geometries.add(mesh.geometry);
-    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    const renderable = obj as THREE.Object3D & {
+      geometry?: THREE.BufferGeometry;
+      material?: THREE.Material | THREE.Material[];
+    };
+    if (renderable.geometry) geometries.add(renderable.geometry);
+    if (!renderable.material) return;
+    const mats = Array.isArray(renderable.material)
+      ? renderable.material
+      : [renderable.material];
     for (const m of mats) {
       if (!m) continue;
       materials.add(m);
-      const std = m as THREE.MeshStandardMaterial;
-      if (std.map) textures.add(std.map);
+      for (const value of Object.values(m)) {
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+          textures.add(value as THREE.Texture);
+        }
+      }
     }
   });
 

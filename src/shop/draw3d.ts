@@ -1236,6 +1236,7 @@ export const buildShopScene = (
 
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
+  let benchHandle: unknown = null;
   let propsGroup: THREE.Group | null = null;
   let trayWoodMesh: THREE.Mesh | null = null;
   let trayFeltMesh: THREE.Mesh | null = null;
@@ -1299,7 +1300,7 @@ export const buildShopScene = (
     propsGroup.add(all18PropsItems);
     group.add(propsGroup);
 
-    (window as unknown as { vrPokerShopBench?: unknown }).vrPokerShopBench = {
+    benchHandle = {
       set(next: ShopBenchOverride | null) {
         benchOverride = next;
         lastKey = "";
@@ -1308,6 +1309,7 @@ export const buildShopScene = (
       getPropsGroup: () => propsGroup,
       propCount: BENCH_ALL18_PROP_LAYOUT.length,
     };
+    (window as unknown as { vrPokerShopBench?: unknown }).vrPokerShopBench = benchHandle;
   }
 
   let lastKey = "";
@@ -1484,12 +1486,20 @@ export const buildShopScene = (
       }
       spawnedProps.clear();
       disposeObject3D(group);
-      if (tex) tex.dispose();
+      // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);
+      // only dispose directly if it was detached from cardFaceMat.
+      if (tex && cardFaceMat.map !== tex) tex.dispose();
+      tex = null;
+      canvas = null;
+      benchOverride = null;
+      hiddenStandIn = null;
+      group.clear();
       stage.root.remove(group);
-      if (typeof window !== "undefined") {
+      if (typeof window !== "undefined" && benchHandle !== null) {
         const w = window as unknown as { vrPokerShopBench?: unknown };
-        if (w.vrPokerShopBench) delete w.vrPokerShopBench;
+        if (w.vrPokerShopBench === benchHandle) delete w.vrPokerShopBench;
       }
+      benchHandle = null;
     },
   };
 };
