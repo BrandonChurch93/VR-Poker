@@ -692,33 +692,22 @@ def build_dartboard():
 def build_radio():
     p = PLACES["radio"]
     w, h, d = p["size"]
-    r = rng("radio")
-    yaw = r.uniform(8, 16)  # turned toward the table, as in V1
-    spin = Matrix.Translation(Vector(p["at"])) @ Euler((0, math.radians(yaw), 0)).to_matrix().to_4x4()
+    spin = Matrix.Translation(Vector(p["at"]))
 
     def add(t, name):
-        thumbed(t, 0.0015, 0.1, "radio" + name)
+        thumbed(t, 0.0012, 0.1, "radio" + name)
         bmesh.ops.transform(t, matrix=spin, verts=t.verts)
         into("room.radio", t)
 
-    add(box((w, h, d), (3, 1, 0), 0.01), ".case")
-    # The speaker's grille on the left of the face, the dial's window on the right, two knobs under it.
-    bars = 7 if FULL else 3
-    for i in range(bars):
-        add(at(box((w * 0.5, h * 0.5 / bars * 0.55, 0.006), (1, 0, 0)), (-w * 0.2, -h * 0.22 + h * 0.5 * (i + 0.5) / bars, d / 2 + 0.002)), ".grille")
-    add(at(box((w * 0.3, h * 0.26, 0.006), (0, 0, 0), 0.003), (w * 0.3, h * 0.18, d / 2 + 0.002)), ".dial")
-    for kx in (w * 0.22, w * 0.38):
-        add(at(lathe([(0, 0), (0.011, 0), (0.0095, 0.012), (0, 0.012)], Q["small"]), (kx, -h * 0.22, d / 2), (90, 0, 0)), ".knob")
-    # The handle over the top.
-    k = 8 if FULL else 4
-    add(tube([(-w * 0.36 + w * 0.72 * i / k, h / 2 + 0.03 * math.sin(math.pi * i / k), 0) for i in range(k + 1)], 0.004, 5 if FULL else 3), ".handle")
-    # The aerial, pulled out and leaning as in V1: three lengths, each thinner than the last.
+    # V1 approved form (M173 / M188): upright (yaw 0), clean flat front face, no top handle.
+    add(box((w, h, d), (3, 1, 0), 0.008), ".case")
+    # The aerial, pulled out from top-right and leaning up-left as in V1: three telescopic lengths.
     a = PLACES["radio.aerial"]
-    long = a["size"][1] * 1.3
-    foot = Vector((-w / 2 + 0.02, h / 2, -d * 0.2))
-    lean = Vector((-0.42, 1, -0.12)).normalized()
+    long = a["size"][1] * 1.15
+    foot = Vector((w / 2 - 0.016, h / 2, -0.012))
+    lean = Vector((-0.32, 1.0, -0.08)).normalized()
     pts = [foot + lean * long * s for s in (0, 0.34, 0.35, 0.68, 0.69, 1.0)]
-    add(tube(pts, [0.0032, 0.0032, 0.0024, 0.0024, 0.0016, 0.0016], 5 if FULL else 3), ".aerial")
+    add(tube(pts, [0.0030, 0.0030, 0.0022, 0.0022, 0.0015, 0.0015], 5 if FULL else 3), ".aerial")
 
 
 def build_phone():

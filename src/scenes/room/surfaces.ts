@@ -1264,24 +1264,8 @@ export const reshapeCratesGeometry = (source: THREE.BufferGeometry): THREE.Buffe
   const geom = source.index ? source.toNonIndexed() : source.clone();
   const pos = geom.getAttribute("position") as THREE.BufferAttribute;
   const uvAttr = geom.getAttribute("uv") as THREE.BufferAttribute | undefined;
-  const oldHalfW = 0.235;
-  const newHalfW = 0.21;
-  const newCx = -1.03;
-  const scaleX = newHalfW / oldHalfW;
-  for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i);
-    const y = pos.getY(i);
-    const z = pos.getZ(i);
-    // Isolate crates.back.2 (rear tall column against zBack = -2.0, x in [-1.19, -0.68], z < -1.522)
-    // without touching crates.back.1 (z > -1.525) or crates.back.3 (x >= -0.67, y <= 1.20).
-    const isBack2 = z < -1.522 && ((y > 1.11 && x < -0.66) || x < -0.675);
-    if (isBack2) {
-      const oldCx = y > 1.11 ? -0.915 : -0.935;
-      const nx = newCx + (x - oldCx) * scaleX;
-      pos.setX(i, nx);
-    }
-  }
-  pos.needsUpdate = true;
+  // M193 6(a): room.crates is built directly from layout.ts in Blender (no load-time vertex moves).
+  // Keep only the .inside backing-box lightmap-UV remap so slat gaps read with the current shader's soft-gap level.
 
   const crateRows = places.filter((p) => p.id.startsWith("crates."));
   for (const row of crateRows) {

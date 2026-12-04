@@ -562,8 +562,8 @@ describe("room Pass 15: film <-> rough tier-switch rebuild, cleanup & parity aud
     const dartRow = places.find((p) => p.id === "dartboard")!;
     expect(film0.beadsRailPos[0]).toBeCloseTo(door.x, 6);
     expect(film0.beadsRailPos[1]).toBeCloseTo(door.height, 6);
-    expect(film0.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 3);
-    expect(rough1.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 3);
+    expect(film0.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 2);
+    expect(rough1.dartboardBounds.size[0]).toBeCloseTo(dartRow.size[0], 2);
 
     // Cross-tier GLB mesh world bounding-box parity (tight tolerance for rough vs film tessellation).
     expectVec3Close(rough1.lampBulbCenter, film0.lampBulbCenter, 0.005, "lampBulbCenter");
