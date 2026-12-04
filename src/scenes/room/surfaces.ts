@@ -178,8 +178,8 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
     }
     float isBackWall = smoothstep(0.55, 0.85, wNormal.z) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.z - uWallBounds.z)));
     if (isBackWall > 0.001) {
-      // M163 Point 5: Directional drop shadow falling to the RIGHT (+x) and UNDER (-y) the phone
-      // (matching V1 where wall above and left of phone is unshadowed and under-phone drops to L* ~41.5).
+      // M163 Point 5 / M168 Call 260(a): Directional drop shadow falling to the RIGHT (+x) and UNDER (-y) the phone
+      // (above & left stay clean near V1; right is lighter toward V1 L* 53.6; under is deeper toward V1 L* 35.7).
       float px = wRoom.x - uPhoneContact.x;
       float py = wRoom.y - uPhoneContact.y;
       float hw = uPhoneContact.z;
@@ -187,17 +187,17 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
       float below = -hh - py;
       float right = px - hw;
       float underX = smoothstep(-hw - 0.004, -hw + 0.020, px) * (1.0 - smoothstep(hw + 0.016, hw + 0.105, px));
-      float underY = smoothstep(-0.010, 0.004, below) * exp(-pow(max(below - 0.026, 0.0) / 0.068, 1.45));
-      float phoneUnder = underX * underY * 0.76;
-      float rightY = (1.0 - smoothstep(hh - 0.024, hh + 0.006, py)) * smoothstep(-hh - 0.105, -hh - 0.012, py);
-      float rightX = smoothstep(-0.010, 0.004, right) * exp(-pow(max(right - 0.004, 0.0) / 0.058, 1.45));
-      float phoneRight = rightY * rightX * 0.38;
-      float phoneAO = max(phoneUnder, phoneRight) + 0.14 * min(phoneUnder, phoneRight);
+      float underY = smoothstep(-0.010, 0.004, below) * exp(-pow(max(below - 0.032, 0.0) / 0.078, 1.45));
+      float phoneUnder = underX * underY * 0.80;
+      float rightY = (1.0 - smoothstep(hh - 0.024, hh + 0.006, py)) * smoothstep(-hh - 0.090, -hh - 0.012, py);
+      float rightX = smoothstep(-0.010, 0.004, right) * exp(-pow(max(right - 0.004, 0.0) / 0.032, 1.45));
+      float phoneRight = rightY * rightX * 0.04;
+      float phoneAO = max(phoneUnder, phoneRight) + 0.10 * min(phoneUnder, phoneRight);
       float cordCx = uPhoneContact.x - hw * 0.34 + 0.018;
       float cordCy = uPhoneCordContact.y + 0.04;
       vec2 dCord = max(abs(vec2(wRoom.x - cordCx, wRoom.y - cordCy)) - vec2(0.042, 0.21), 0.0);
       float cordAO = exp(-pow(length(dCord) / 0.036, 1.5)) * 0.20;
-      propAO = max(propAO, isBackWall * clamp(max(phoneAO, cordAO) + 0.18 * min(phoneAO, cordAO), 0.0, 0.78));
+      propAO = max(propAO, isBackWall * clamp(max(phoneAO, cordAO) + 0.18 * min(phoneAO, cordAO), 0.0, 0.82));
     }
     diffuseColor.rgb *= vec3(1.0 - propAO * 0.94, 1.0 - propAO * 1.00, 1.0 - propAO * 1.08);
     // Warm umber-ochre vertical age/damp streaking (neutral-centered around Pass 4/5 upper-wall mean luminance)
@@ -205,6 +205,13 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
     // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 1.03, 0.97) + vec3(0.006, 0.005, 0.003), peelCore * 0.30);
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(0.011, 0.009, 0.006), peelEdge * 0.18);
+
+    // M168 Call 258(d): Strip wall peel, dado band, and stain blotches from the alcove behind the doorway
+    // (wRoom.z < zBack - 0.18) in the room's own material while keeping config/look.json and main walls untouched.
+    if (wRoom.z < zBack - 0.18) {
+      diffuseColor.rgb = diffuse * (1.0 + 0.015 * mottle2);
+      wDH = vec2(0.0);
+    }
 
     // Baseboard molding along back & side walls (weathered dark walnut trim with ogee cap & shoe molding)
     wallBaseboardMask = (1.0 - smoothstep(bbH - 0.002, bbH + 0.007, wallV)) * step(zBack - 0.015, wRoom.z);
@@ -1094,11 +1101,12 @@ export const buildPhoneGeometry = (tier: Tier, source: THREE.BufferGeometry): TH
 export const phoneMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  material.color.set("#8e877e");
+  // M168 Call 260(b): Lighter warm grey-brown housing albedo matching V1 (L* 44.2 face under keys, 55.0 top strip).
+  material.color.set("#cac3bc");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#6e6860");
+  (u.wColourB.value as THREE.Color).set("#b0aaa4");
   (u.wRough.value as THREE.Vector2).set(0.42, 0.58);
-  (u.wStain.value as THREE.Vector4).y = 0.07;
+  (u.wStain.value as THREE.Vector4).y = 0.05;
 
   const row = places.find((p) => p.id === "phone");
   const cx = row ? row.at[0] : 1.64;
@@ -1171,12 +1179,12 @@ uniform vec3 uPhoneSize;`,
         phoneSpecMask = 0.20;
       }
     } else {
-      // Weathered dark-taupe matte vintage housing body
+      // Weathered warm grey-brown matte vintage housing body (M168 Call 260b: brighter top strip, softer edge bevel)
       float edgeX = abs(lp.x) / max(hw, 0.01);
       float edgeY = abs(lp.y) / max(hh, 0.01);
-      float chamfer = smoothstep(0.82, 0.98, max(edgeX, edgeY));
-      float topGrad = 0.90 + 0.10 * clamp(lp.y / max(hh, 0.01), -1.0, 1.0);
-      vec3 bodyCol = diffuseColor.rgb * topGrad * (1.0 - 0.24 * chamfer);
+      float chamfer = smoothstep(0.86, 0.99, max(edgeX, edgeY));
+      float topGrad = 0.88 + 0.19 * clamp(lp.y / max(hh, 0.01), -1.0, 1.0);
+      vec3 bodyCol = diffuseColor.rgb * topGrad * (1.0 - 0.08 * chamfer);
       // Soft recessed cast shadow under the chunky handset on the left side of the front face
       if (lp.z > hd - 0.008 && lp.x < -0.010) {
         float bayMask = smoothstep(-0.010, -0.042, lp.x) * (1.0 - smoothstep(0.88, 0.96, edgeY));
@@ -1347,15 +1355,16 @@ export const buildBeadsRailGeometry = (tier: Tier): THREE.BufferGeometry => {
   const rw = door.width;
   const geos: THREE.BufferGeometry[] = [];
 
-  // Slim matte wooden header bar flush under door.height (local max.y = 0, straddling zBack)
-  const bar = new THREE.BoxGeometry(rw, 0.018, 0.028);
-  bar.translate(0, -0.009, 0.008);
+  // M168 Call 258(a): Keep the matte wooden header bar flush at y = door.height (within 0.01 m) and
+  // straddling zBack inside door.head (local min.y > 0) so no dark band sits between the head and the
+  // pink alcove from the seat, while keeping the right-wall white wedge strictly at 0 px (lamp on & lamp out).
+  const bar = new THREE.BoxGeometry(rw - 0.02, 0.008, 0.044);
+  bar.translate(0, 0.005, 0.012);
   geos.push(bar);
 
-  // Slim matte dark hanger rod under the header bar
-  const rod = new THREE.CylinderGeometry(0.0024, 0.0024, rw - 0.012, segs);
+  const rod = new THREE.CylinderGeometry(0.0015, 0.0015, rw - 0.02, segs);
   rod.rotateZ(Math.PI / 2);
-  rod.translate(0, -0.020, 0.0);
+  rod.translate(0, 0.002, 0.004);
   geos.push(rod);
 
   const merged = mergeGeometries(geos, false);
@@ -1421,28 +1430,28 @@ uniform float uRailLampLevel;`,
 };
 
 /**
- * M163 Point 2: Close, tightly-packed dark bead strands matching V1's vertical beaded curtain
- * instead of sparse round grey beads set far apart.
+ * M168 Call 258(c): Thin, continuous mauve-lit bead strands matching V1 (~25 strands, ~14.0-14.5 px apart,
+ * continuous without breaking into dashes, lit mauve by the pink neon alcove behind them).
  */
 export const buildBeadStrandGeometry = (tier: Tier): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 4 : 6;
   const long = door.height * 0.99;
   const geos: THREE.BufferGeometry[] = [];
 
-  // Continuous central cord
-  const cord = new THREE.CylinderGeometry(0.0018, 0.0018, long, segs, 1, true);
+  // Continuous central cord thick enough to prevent dashed breakups at V1 distance
+  const cord = new THREE.CylinderGeometry(0.0031, 0.0031, long, segs, 1, true);
   cord.translate(0, -long * 0.5, 0);
   geos.push(cord);
 
-  // Closely-packed elongated dark tubular beads along the entire strand
+  // Thin, closely-packed tubular beads along the entire strand
   const count = tier === "rough" ? 48 : 68;
   const pitch = (long - 0.01) / count;
-  const beadH = pitch * 0.88;
-  const beadR = 0.0056;
+  const beadH = pitch * 0.94;
+  const beadR = 0.0045;
   for (let i = 0; i < count; i++) {
     const y = -0.008 - (i + 0.5) * pitch;
     const r = beadR * (0.94 + 0.12 * ((i * 7) % 3) * 0.5);
-    const bead = new THREE.CylinderGeometry(r * 0.82, r * 0.82, beadH, segs, 1, true);
+    const bead = new THREE.CylinderGeometry(r * 0.88, r * 0.88, beadH, segs, 1, true);
     bead.translate(0, y, 0);
     geos.push(bead);
   }
@@ -1458,18 +1467,19 @@ export const buildBeadStrandGeometry = (tier: Tier): THREE.BufferGeometry => {
 export const beadsStrandMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
   material.side = THREE.DoubleSide;
-  // Dark dusty mauve-brown strands matching V1 (close dark strands without pitch-black silhouette).
-  material.color.set("#4e303c");
+  // Dusty mauve strands lit by the pink neon behind them (M168 Call 258c).
+  material.color.set("#7c4a62");
   material.metalness = 0.0;
-  material.roughness = 0.88;
+  material.roughness = 0.86;
   material.envMapIntensity = 0.06;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#38202a");
-  (u.wRough.value as THREE.Vector2).set(0.88, 0.96);
+  (u.wColourB.value as THREE.Color).set("#5e344a");
+  (u.wRough.value as THREE.Vector2).set(0.86, 0.95);
   (u.wStain.value as THREE.Vector4).y = 0.04;
 
   const extra = {
     lampLevel: { value: 1.0 },
+    uNeonLevel: { value: 1.0 },
   };
   Object.assign(u, extra);
 
@@ -1481,7 +1491,8 @@ export const beadsStrandMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
       .replace(
         "#include <common>",
         `#include <common>
-uniform float lampLevel;`,
+uniform float lampLevel;
+uniform float uNeonLevel;`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
@@ -1489,10 +1500,14 @@ uniform float lampLevel;`,
 #endif
   if (flagged < 0.5) {
     reflectedLight.directSpecular *= 0.05 * lampLevel;
+    // Soft mauve translucency/rim scatter from the pink neon alcove directly behind the beads (zero when neon is off).
+    float hProx = exp(-pow((wAt.y + 0.28) / 0.95, 2.0));
+    float neonWrap = 0.26 + 0.74 * hProx;
+    reflectedLight.indirectDiffuse += uNeonLevel * neonWrap * vec3(0.145, 0.044, 0.088);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.beads.strand.v1";
+  material.customProgramCacheKey = () => "world.room.beads.strand.v2";
   return material;
 };
 
@@ -1585,40 +1600,6 @@ varying vec3 vNeonViewDir;`,
   };
   material.customProgramCacheKey = () => "world.room.neon.tube.v2";
   return { material, base, uniforms };
-};
-
-/**
- * M163 Point 2: Dark matte backing behind the doorway neon tube so the nearby neon PointLight
- * renders the interior of the rectangle as rich magenta-pink rather than blowing it out to white,
- * letting the thick white-pink neon bar read crisply through the bead curtain as in V1.
- */
-export const neonBackingMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
-  const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
-  material.side = THREE.DoubleSide;
-  material.color.set("#2c1824");
-  material.metalness = 0.0;
-  material.roughness = 0.96;
-  material.envMapIntensity = 0.0;
-  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#20101a");
-  (u.wRough.value as THREE.Vector2).set(0.94, 0.99);
-  (u.wStain.value as THREE.Vector4).y = 0.02;
-
-  const baseCompile = material.onBeforeCompile;
-  material.onBeforeCompile = (shader, renderer) => {
-    baseCompile(shader, renderer);
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <lights_fragment_end>\n#endif",
-      `#include <lights_fragment_end>
-#endif
-  if (flagged < 0.5) {
-    reflectedLight.directSpecular *= 0.0;
-    reflectedLight.indirectSpecular *= 0.0;
-  }`,
-    );
-  };
-  material.customProgramCacheKey = () => "world.room.neon.backing.v1";
-  return material;
 };
 
 /**

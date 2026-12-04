@@ -321,10 +321,10 @@ export const fan = {
 
 /** The bead curtain's strands, hanging in the door's opening. */
 export const beads = {
-  strands: 30,
+  strands: 25,
   /** What sways: a strand is this long to its middle. */
   swingLength: 1.0,
-  read: "V1: a curtain of bead strands fills the opening; about thirty can be counted across it.",
+  read: "V1: a curtain of bead strands fills the opening; about 25 thin strands (~14.0-14.5 px apart in V1).",
 };
 
 /** The neon behind the beads: a tube bent to a rounded box, pink. */
