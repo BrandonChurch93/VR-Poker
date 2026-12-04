@@ -434,6 +434,9 @@ for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
 lap("teeth roots " + json.dumps(REC["teethRoots"]))
 
 # ------------------------------------------------------------------ the shapes the template lacks
+# the tongue comes out between parted lips: tongueOut carries this much of the shapes that part them
+for k, w in SC["tongue"]["outOpens"].items():
+    shapes["tongueOut"] = shapes["tongueOut"] + w * shapes[k]
 for nm, mix in SPEECH["mixes"].items():
     d = np.zeros_like(V)
     for k, w in mix.items():

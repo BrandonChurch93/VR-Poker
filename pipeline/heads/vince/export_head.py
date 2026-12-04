@@ -309,40 +309,87 @@ def reduce(H, keep_names, plan=None):
 
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh
-def through_table(H, names):
-    """a point of the teeth or the tongue is THROUGH when a ray from it straight to the front crosses the soft surface
-    (skin and the inside of the mouth) an odd number of times. Points that count so at rest are taken off each shape's row."""
-    V, part = H["verts"], H["part"]
-    soft = np.isin(part, SOFT)
-    polys = [p for p in H["polys"] if soft[p[0]]]
-    hard = {n: np.where(part == n)[0] for n in ("teeth_upper", "teeth_lower", "tongue") if (part == n).any()}
-    front = Vector((0, -1, 0))
+HARD = ("teeth_upper", "teeth_lower", "tongue")
 
-    def odd(P):
-        tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
-        res = {}
-        for n, ii in hard.items():
-            flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
-            for a, i in enumerate(ii):
-                o, hits = Vector(tuple(float(x) for x in P[i])), 0
-                while hits < 12:
-                    hit = tree.ray_cast(o, front, 0.3)
-                    if hit[0] is None:
-                        break
-                    hits += 1
-                    o = hit[0] + front * 1e-5
-                if hits % 2:
-                    near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
-                    flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
-            res[n] = (flags, depth)
-        return res
-    rest = odd(V)
+
+def odd_points(P, polys, hard):
+    """a point of the teeth or the tongue is THROUGH when a ray from it straight to the front crosses the soft surface
+    (skin and the inside of the mouth) an odd number of times. Per part: (flags, how far from the nearest soft surface)."""
+    front = Vector((0, -1, 0))
+    tree = BVHTree.FromPolygons([tuple(float(x) for x in v) for v in P], polys)
+    res = {}
+    for n, ii in hard.items():
+        flags, depth = np.zeros(len(ii), bool), np.zeros(len(ii))
+        for a, i in enumerate(ii):
+            o, hits = Vector(tuple(float(x) for x in P[i])), 0
+            while hits < 12:
+                hit = tree.ray_cast(o, front, 0.3)
+                if hit[0] is None:
+                    break
+                hits += 1
+                o = hit[0] + front * 1e-5
+            if hits % 2:
+                near = tree.find_nearest(Vector(tuple(float(x) for x in P[i])))
+                flags[a], depth[a] = True, (near[3] if near[0] is not None else 0.0)
+        res[n] = (flags, depth)
+    return res
+
+
+def soft_and_hard(H):
+    soft = np.isin(H["part"], SOFT)
+    return [p for p in H["polys"] if soft[p[0]]], {n: np.where(H["part"] == n)[0] for n in HARD if (H["part"] == n).any()}
+
+
+def tuck(H, names, rounds=5):
+    """a tooth or tongue point that a shape leaves through the flesh is drawn, in that shape only, onto the nearest point of
+    its own part that is not through (it is hidden in the flesh there either way). The rest is untouched: it must already be 0."""
+    V = H["verts"]
+    polys, hard = soft_and_hard(H)
+    rest = odd_points(V, polys, hard)
+    out = {"restThrough": {n: int(f.sum()) for n, (f, _) in rest.items()}, "shapes": {}, "left": {}}
+    for k in names:
+        d = H["shapes"][k]
+        if not np.abs(d).any():
+            continue
+        drawn = 0
+        for _ in range(rounds):
+            P = V + d
+            now = odd_points(P, polys, hard)
+            n_bad = 0
+            for n, ii in hard.items():
+                f = now[n][0] & ~rest[n][0]
+                if not f.any() or f.all():
+                    n_bad += int(f.sum()) if f.all() else 0
+                    continue
+                safe = P[ii[~f]]
+                bad = P[ii[f]]
+                near = np.array([np.argmin(((safe - q) ** 2).sum(1)) for q in bad])
+                d[ii[f]] = safe[near] - V[ii[f]]
+                n_bad += int(f.sum())
+            if n_bad == 0:
+                break
+            drawn += n_bad
+        if drawn:
+            out["shapes"][k] = drawn
+        last = odd_points(V + d, polys, hard)
+        left = sum(int((f & ~rest[n][0]).sum()) for n, (f, _) in last.items())
+        if left:
+            out["left"][k] = left
+    return out
+
+
+def through_table(H, names):
+    """for the rest and for every shape at 1: how many points of the teeth and the tongue are through (odd_points).
+    Points that count so at rest are taken off each shape's row."""
+    V = H["verts"]
+    polys, hard = soft_and_hard(H)
+    rest = odd_points(V, polys, hard)
     rows = [dict(shape="(rest)", **{n: dict(points=int(f.sum()), of=int(len(f)), deepest_mm=round(float(d.max()) * 1000, 2)) for n, (f, d) in rest.items()})]
     for k in names:
         d = H["shapes"][k]
         if not np.abs(d).any():
             continue
-        now = odd(V + d)
+        now = odd_points(V + d, polys, hard)
         row = dict(shape=k, points=0, deepest_mm=0.0)
         for n, (f, dep) in now.items():
             new = f & ~rest[n][0]
@@ -404,15 +451,21 @@ def main():
     H = reduce(load(), NAMES, FILM)
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
+    tucked = tuck(H, NAMES)
+    lap("teeth and tongue drawn out of the flesh, shape by shape: " + json.dumps(tucked)[:600])
     if MODE == "export":
         film, rough = ARGS[2], ARGS[3]
         rec = {"film": export(H, NAMES, film, 10)}
         lap("film written: " + json.dumps(rec["film"]))
+        rec["tuckedFilm"] = tucked
         rec["throughFilm"] = through_table(H, NAMES)
         lap("through table")
         for o in list(bpy.data.objects):
             bpy.data.objects.remove(o)
         R = reduce(H, NAMES)
+        rec["tuckedRough"] = tuck(R, NAMES)
+        rec["throughRough"] = through_table(R, NAMES)
+        lap("rough: drawn out and counted")
         # the toothpick rides the same lip place on the rough head
         rec["rough"] = export(R, NAMES, rough, 5)
         lap("rough written: " + json.dumps(rec["rough"]))
