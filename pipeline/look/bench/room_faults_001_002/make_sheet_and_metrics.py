@@ -1,371 +1,383 @@
 #!/usr/bin/env python3
-"""Measure room-001 (lamp) and room-002 (dartboard) before/after fixes and compose a uniform-scale comparison sheet."""
-from __future__ import annotations
+"""
+M159 (Call 250) bench metrics and uniform-scale comparison sheets for room-001 (lamp) and room-002 (dartboard).
 
+Every reference tile is a plain uniform-scale cut (sx == sy) from
+references/approved/VR Poker - R4 V1 - 2720x1530.png (read-only), naming file, crop box, and scale factor.
+"""
 import json
-from collections import deque
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
-REPO = Path(__file__).resolve().parents[4]
-OUT_DIR = Path(__file__).resolve().parent
-V1_PATH = REPO / "references/approved/VR Poker - R4 V1 - 2720x1530.png"
-BEFORE_FILM = OUT_DIR / "before_v1_film.png"
-AFTER_FILM = OUT_DIR / "after_v1_film.png"
-BEFORE_ROUGH = OUT_DIR / "before_v1_rough.png"
-AFTER_ROUGH = OUT_DIR / "after_v1_rough.png"
+ROOT = Path(__file__).resolve().parents[4]
+BENCH = Path(__file__).resolve().parent
+REF_NAME = "VR Poker - R4 V1 - 2720x1530.png"
+REF_PATH = ROOT / "references" / "approved" / REF_NAME
 
+def load_rgb(path: Path) -> Image.Image:
+    return Image.open(path).convert("RGB")
 
-def largest_cc(mask: np.ndarray) -> list[tuple[int, int]]:
-    h, w = mask.shape
-    vis = np.zeros_like(mask, dtype=bool)
-    best: list[tuple[int, int]] = []
-    for y in range(h):
-        for x in range(w):
-            if mask[y, x] and not vis[y, x]:
-                q = deque([(y, x)])
-                vis[y, x] = True
-                pts: list[tuple[int, int]] = []
-                while q:
-                    cy, cx = q.popleft()
-                    pts.append((cy, cx))
-                    for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                        ny, nx = cy + dy, cx + dx
-                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and not vis[ny, nx]:
-                            vis[ny, nx] = True
-                            q.append((ny, nx))
-                if len(pts) > len(best):
-                    best = pts
-    return best
-
-
-def measure_image(path: Path) -> dict:
-    im = Image.open(path).convert("RGB")
-    arr = np.array(im)
-    h, w, _ = arr.shape
-    assert (w, h) == (2720, 1530), f"Unexpected size {(w, h)} for {path}"
-
-    # room-001: overhead lamp region [1000..1750, 0..260]
-    x_off = 1000
-    lamp_crop = arr[0:260, x_off:1750]
-    r = lamp_crop[:, :, 0].astype(float)
-    g = lamp_crop[:, :, 1].astype(float)
-    b = lamp_crop[:, :, 2].astype(float)
-    luma = 0.2126 * r + 0.7152 * g + 0.0722 * b
-
-    # Pale underside connected component
-    pale_mask = (luma > 205) & (r > 200) & (g > 185)
-    pale_pts = largest_cc(pale_mask)
-    if pale_pts:
-        pys = [p[0] for p in pale_pts]
-        pxs = [p[1] + x_off for p in pale_pts]
-        pale_info = {
-            "x_min": int(min(pxs)),
-            "x_max": int(max(pxs)),
-            "width_px": int(max(pxs) - min(pxs) + 1),
-            "y_min": int(min(pys)),
-            "y_max": int(max(pys)),
-            "height_px": int(max(pys) - min(pys) + 1),
-            "area_px": int(len(pale_pts)),
-            "touches_top_edge": bool(min(pys) == 0),
-        }
-    else:
-        pale_info = None
-
-    # Green enamel shade connected component
-    green_mask = (g > r + 10) & (g > b + 10) & (g > 35)
-    green_pts = largest_cc(green_mask)
-    if green_pts:
-        gys = [p[0] for p in green_pts]
-        gxs = [p[1] + x_off for p in green_pts]
-        green_info = {
-            "x_min": int(min(gxs)),
-            "x_max": int(max(gxs)),
-            "width_px": int(max(gxs) - min(gxs) + 1),
-            "y_min": int(min(gys)),
-            "y_max": int(max(gys)),
-            "height_px": int(max(gys) - min(gys) + 1),
-            "area_px": int(len(green_pts)),
-        }
-    else:
-        green_info = {"area_px": 0}
-
-    # Visible bright white bulb inside pale underside: high blue (>215) and neutral tint (r-b < 18)
-    # cleanly separates the incandescent white bulb from the warm cream reflector interior.
-    bulb_roi = arr[80:130, 1295:1425].astype(float)
-    bulb_mask = (
-        (bulb_roi[:, :, 0] > 220)
-        & (bulb_roi[:, :, 1] > 220)
-        & (bulb_roi[:, :, 2] > 215)
-        & ((bulb_roi[:, :, 0] - bulb_roi[:, :, 2]) < 18)
-    )
-    bulb_px = int(bulb_mask.sum())
-
-    # room-002: dartboard region centered near (1171, 353), radius ~88 px in our scene
-    # Measure inside a 150x150 square centered at (1171, 353)
-    cx, cy, rad = 1171, 353, 74
-    yy, xx = np.ogrid[cy - rad : cy + rad, cx - rad : cx + rad]
-    disc = (xx - cx) ** 2 + (yy - cy) ** 2 <= rad ** 2
-    d_patch = arr[cy - rad : cy + rad, cx - rad : cx + rad]
-    dr = d_patch[:, :, 0][disc].astype(float)
-    dg = d_patch[:, :, 1][disc].astype(float)
-    db = d_patch[:, :, 2][disc].astype(float)
-    dluma = 0.2126 * dr + 0.7152 * dg + 0.0722 * db
-    n_disc = int(disc.sum())
-    dark_frac = float((dluma < 55).sum() / n_disc)
-    cream_frac = float(((dluma > 135) & (dr > db + 15)).sum() / n_disc)
-    red_frac = float(((dr > dg + 35) & (dr > db + 35) & (dr > 80)).sum() / n_disc)
-    green_frac = float(((dg > dr + 12) & (dg > db + 10) & (dg > 35)).sum() / n_disc)
-
-    # Stability check: lower table / felt / hands region y=[900..1500]
-    lower = arr[900:1500, :, :].astype(float)
-    lower_mean_rgb = [round(float(lower[:, :, c].mean()), 2) for c in range(3)]
-
-    return {
-        "file": str(path.relative_to(REPO)),
-        "size": [w, h],
-        "room_001_lamp": {
-            "pale_underside": pale_info,
-            "green_shade": green_info,
-            "bulb_bright_white_px": bulb_px,
-        },
-        "room_002_dartboard": {
-            "roi_center_px": [cx, cy],
-            "roi_radius_px": rad,
-            "luma_std": round(float(dluma.std()), 2),
-            "dark_black_frac": round(dark_frac, 4),
-            "cream_segment_frac": round(cream_frac, 4),
-            "red_ring_frac": round(red_frac, 4),
-            "green_ring_frac": round(green_frac, 4),
-        },
-        "lower_frame_mean_rgb": lower_mean_rgb,
-    }
-
-
-def uniform_crop_resize(im: Image.Image, box: tuple[int, int, int, int], scale: float) -> Image.Image:
-    x0, y0, x1, y1 = box
-    crop = im.crop(box)
-    cw, ch = crop.size
-    tw = int(round(cw * scale))
-    th = int(round(ch * scale))
-    sx = tw / cw
-    sy = th / ch
-    assert abs(sx - sy) < 1e-3, f"Non-uniform scale: sx={sx} sy={sy}"
-    return crop.resize((tw, th), Image.Resampling.LANCZOS)
-
-
-def load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    for candidate in (
+def load_font(size: int):
+    for p in (
+        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
     ):
-        if Path(candidate).exists():
-            return ImageFont.truetype(candidate, size)
+        if Path(p).exists():
+            return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
+def uniform_cut(img: Image.Image, box: tuple[int, int, int, int], scale: float) -> Image.Image:
+    """Plain uniform-scale crop (sx == sy)."""
+    x0, y0, x1, y1 = box
+    crop = img.crop((x0, y0, x1, y1))
+    w = int(round((x1 - x0) * scale))
+    h = int(round((y1 - y0) * scale))
+    resample = Image.Resampling.LANCZOS if scale < 1.0 else Image.Resampling.BICUBIC
+    return crop.resize((w, h), resample)
 
-def build_sheet(metrics: dict) -> Path:
-    im_v1 = Image.open(V1_PATH).convert("RGB")
-    im_bef = Image.open(BEFORE_FILM).convert("RGB")
-    im_aft = Image.open(AFTER_FILM).convert("RGB")
+def draw_rulers(tile: Image.Image, box: tuple[int, int, int, int], scale: float, step: int = 50,
+                vlines: list[tuple[float, tuple[int, int, int]]] | None = None) -> Image.Image:
+    """Attach crisp pixel-coordinate top X and left Y rulers around a uniform-scale crop."""
+    x0, y0, x1, y1 = box
+    tw, th = tile.size
+    pad_l, pad_t = 46, 26
+    canvas = Image.new("RGB", (tw + pad_l, th + pad_t), (24, 24, 28))
+    canvas.paste(tile, (pad_l, pad_t))
+    d = ImageDraw.Draw(canvas)
+    font = load_font(12)
 
-    # Exact uniform scale factors (sx == sy)
-    # Row 1: full 2720x1530 -> 720x405 (exact 9/34 = 0.264706x)
-    full_box = (0, 0, 2720, 1530)
-    full_scale = 720 / 2720  # 0.264705882... -> 720x405 exact!
+    # Top X ruler
+    start_x = ((x0 + step - 1) // step) * step
+    for x in range(start_x, x1 + 1, step):
+        px = pad_l + int(round((x - x0) * scale))
+        d.line([(px, pad_t - 7), (px, pad_t)], fill=(220, 220, 220), width=1)
+        d.text((px - 14, 4), str(x), fill=(215, 215, 220), font=font)
 
-    # Row 2: room-001 lamp crop [1000, 0, 1720, 260] (720x260) at 1.000x (native pixels)
-    lamp_box = (1000, 0, 1720, 260)
-    lamp_scale = 1.0
+    # Left Y ruler
+    start_y = ((y0 + step - 1) // step) * step
+    for y in range(start_y, y1 + 1, step):
+        py = pad_t + int(round((y - y0) * scale))
+        d.line([(pad_l - 7, py), (pad_l, py)], fill=(220, 220, 220), width=1)
+        d.text((4, py - 6), str(y), fill=(215, 215, 220), font=font)
 
-    # Row 3: room-002 dartboard crop (280x280) at 2.000x -> 560x560
-    # V1 dartboard is at slightly different screen coords; center each crop cleanly on the dartboard
-    # while keeping identical 280x280 box size and exact 2.000x uniform scale!
-    dart_box_v1 = (1000, 210, 1280, 490)
-    dart_box_scene = (1030, 210, 1310, 490)
-    dart_scale = 2.0
+    # Optional vertical marker ticks in ruler margin only (never obscuring the image pixels)
+    if vlines:
+        for xv, col in vlines:
+            px = pad_l + int(round((xv - x0) * scale))
+            d.line([(px, pad_t - 10), (px, pad_t)], fill=col, width=2)
+    return canvas
 
-    col_w = 720
-    gap = 24
-    pad = 28
-    title_h = 74
-    cap_h = 34
-    row_gap = 26
+def measure_dartboard(arr: np.ndarray, y_row: int = 352) -> dict:
+    """
+    Named rule (both V1 and built):
+    On row y=352 through the board centre, compute local wall median luminance on the left
+    (x=1020..1055) and right (x=1295..1330), and the dark rim minimum luminance on the left
+    (x=1065..1095) and right (x=1255..1285). The edge is the sub-pixel crossing halfway
+    between wall median and dark rim minimum.
+    """
+    row = arr[y_row, :, :].astype(float)
+    lum = 0.2126 * row[:, 0] + 0.7152 * row[:, 1] + 0.0722 * row[:, 2]
+    lw = float(np.median(lum[1020:1055]))
+    rw = float(np.median(lum[1295:1330]))
+    l_min = float(np.min(lum[1065:1095]))
+    r_min = float(np.min(lum[1255:1285]))
+    l_thr = 0.5 * (lw + l_min)
+    r_thr = 0.5 * (rw + r_min)
 
-    row1_h = 405
-    row2_h = 260
-    row3_h = 560
-    footer_h = 68
+    lx = None
+    for x in range(1055, 1095):
+        if lum[x] >= l_thr and lum[x + 1] < l_thr:
+            lx = x + (lum[x] - l_thr) / (lum[x] - lum[x + 1])
+            break
+    rx = None
+    for x in range(1295, 1255, -1):
+        if lum[x] >= r_thr and lum[x - 1] < r_thr:
+            rx = x - (lum[x] - r_thr) / (lum[x] - lum[x - 1])
+            break
 
-    canvas_w = pad * 2 + col_w * 3 + gap * 2
-    canvas_h = (
-        pad
-        + title_h
-        + (cap_h + row1_h + row_gap)
-        + (cap_h + row2_h + row_gap)
-        + (cap_h + row3_h + row_gap)
-        + footer_h
-        + pad
-    )
+    # Vertical span along x=1175 (check roundness)
+    col = arr[:, 1175, :].astype(float)
+    clum = 0.2126 * col[:, 0] + 0.7152 * col[:, 1] + 0.0722 * col[:, 2]
+    tw = float(np.median(clum[215:240]))
+    bw = float(np.median(clum[468:492]))
+    t_min = float(np.min(clum[242:272]))
+    b_min = float(np.min(clum[435:465]))
+    t_thr = 0.5 * (tw + t_min)
+    b_thr = 0.5 * (bw + b_min)
+    ty = None
+    for y in range(238, 272):
+        if clum[y] >= t_thr and clum[y + 1] < t_thr:
+            ty = y + (clum[y] - t_thr) / (clum[y] - clum[y + 1])
+            break
+    by = None
+    for y in range(470, 435, -1):
+        if clum[y] >= b_thr and clum[y - 1] < b_thr:
+            by = y - (clum[y] - b_thr) / (clum[y] - clum[y - 1])
+            break
 
-    canvas = Image.new("RGB", (canvas_w, canvas_h), (18, 19, 22))
-    draw = ImageDraw.Draw(canvas)
-    f_title = load_font(26)
-    f_sub = load_font(16)
-    f_cap = load_font(15)
-    f_foot = load_font(15)
-
-    draw.text(
-        (pad, pad),
-        "VR Poker — Room Faults Fix Comparison (room-001 Lamp Shade/Bulb & room-002 Dartboard)",
-        fill=(242, 244, 248),
-        font=f_title,
-    )
-    draw.text(
-        (pad, pad + 36),
-        "Branch agent/room-unit  |  Preset hand.before-draw  |  View room.v1 (2720x1530, film tier)  |  All tiles uniform scale (sx == sy)",
-        fill=(168, 176, 190),
-        font=f_sub,
-    )
-
-    xs = [pad, pad + col_w + gap, pad + (col_w + gap) * 2]
-
-    def paste_tile(x: int, y: int, img: Image.Image, caption: str, accent=(215, 220, 228)) -> None:
-        draw.text((x, y), caption, fill=accent, font=f_cap)
-        # Center horizontally within col_w if narrower (e.g., 560 inside 720)
-        ox = x + (col_w - img.width) // 2
-        oy = y + cap_h
-        canvas.paste(img, (ox, oy))
-        draw.rectangle([ox - 1, oy - 1, ox + img.width, oy + img.height], outline=(62, 66, 76), width=1)
-
-    v1_l = metrics["v1_reference"]["room_001_lamp"]["pale_underside"]
-    bef_l = metrics["before_film"]["room_001_lamp"]["pale_underside"]
-    aft_l = metrics["after_film"]["room_001_lamp"]["pale_underside"]
-
-    # Row 1: Full Seat View
-    y = pad + title_h
-    paste_tile(
-        xs[0],
-        y,
-        uniform_crop_resize(im_v1, full_box, full_scale),
-        f"V1 Ref: VR Poker - R4 V1 - 2720x1530.png  box[0,0,2720,1530]  scale {full_scale:.3f}x",
-        accent=(140, 215, 165),
-    )
-    paste_tile(
-        xs[1],
-        y,
-        uniform_crop_resize(im_bef, full_box, full_scale),
-        f"BEFORE (film): before_v1_film.png  box[0,0,2720,1530]  scale {full_scale:.3f}x",
-        accent=(235, 165, 145),
-    )
-    paste_tile(
-        xs[2],
-        y,
-        uniform_crop_resize(im_aft, full_box, full_scale),
-        f"AFTER (film): after_v1_film.png  box[0,0,2720,1530]  scale {full_scale:.3f}x",
-        accent=(145, 205, 245),
-    )
-
-    # Row 2: room-001 Lamp Shade & Bulb
-    y += cap_h + row1_h + row_gap
-    paste_tile(
-        xs[0],
-        y,
-        uniform_crop_resize(im_v1, lamp_box, lamp_scale),
-        f"room-001 V1  box[1000,0,1720,260]  1.000x  underside {v1_l['width_px']}x{v1_l['height_px']} px",
-        accent=(140, 215, 165),
-    )
-    paste_tile(
-        xs[1],
-        y,
-        uniform_crop_resize(im_bef, lamp_box, lamp_scale),
-        f"room-001 BEFORE  box[1000,0,1720,260]  1.000x  underside {bef_l['width_px']}x{bef_l['height_px']} px (touches top)",
-        accent=(235, 165, 145),
-    )
-    paste_tile(
-        xs[2],
-        y,
-        uniform_crop_resize(im_aft, lamp_box, lamp_scale),
-        f"room-001 AFTER  box[1000,0,1720,260]  1.000x  underside {aft_l['width_px']}x{aft_l['height_px']} px",
-        accent=(145, 205, 245),
-    )
-
-    # Row 3: room-002 Dartboard (2.000x crop)
-    y += cap_h + row2_h + row_gap
-    paste_tile(
-        xs[0],
-        y,
-        uniform_crop_resize(im_v1, dart_box_v1, dart_scale),
-        f"room-002 V1  box[1000,210,1280,490]  2.000x  (vintage bristle dartboard)",
-        accent=(140, 215, 165),
-    )
-    paste_tile(
-        xs[1],
-        y,
-        uniform_crop_resize(im_bef, dart_box_scene, dart_scale),
-        f"room-002 BEFORE  box[1030,210,1310,490]  2.000x  (flat pale disc)",
-        accent=(235, 165, 145),
-    )
-    paste_tile(
-        xs[2],
-        y,
-        uniform_crop_resize(im_aft, dart_box_scene, dart_scale),
-        f"room-002 AFTER  box[1030,210,1310,490]  2.000x  (bristle + numbers + wire)",
-        accent=(145, 205, 245),
-    )
-
-    # Footer metrics summary
-    y += cap_h + row3_h + row_gap
-    draw.rectangle([pad, y, canvas_w - pad, y + footer_h], fill=(28, 30, 36), outline=(58, 62, 72))
-    bef_d = metrics["before_film"]["room_002_dartboard"]
-    aft_d = metrics["after_film"]["room_002_dartboard"]
-    line1 = (
-        f"room-001 Lamp (film): pale underside {bef_l['width_px']}x{bef_l['height_px']} -> {aft_l['width_px']}x{aft_l['height_px']} px "
-        f"(V1: {v1_l['width_px']}x{v1_l['height_px']} px)  |  green shade area {metrics['before_film']['room_001_lamp']['green_shade']['area_px']} -> "
-        f"{metrics['after_film']['room_001_lamp']['green_shade']['area_px']} px  |  bulb visible: {metrics['after_film']['room_001_lamp']['bulb_bright_white_px']} px"
-    )
-    line2 = (
-        f"room-002 Dartboard (film): luma std {bef_d['luma_std']} -> {aft_d['luma_std']}  |  "
-        f"dark {bef_d['dark_black_frac']*100:.1f}%->{aft_d['dark_black_frac']*100:.1f}%, "
-        f"red {bef_d['red_ring_frac']*100:.1f}%->{aft_d['red_ring_frac']*100:.1f}%, "
-        f"cream {bef_d['cream_segment_frac']*100:.1f}%->{aft_d['cream_segment_frac']*100:.1f}%  |  "
-        f"Lower-frame mean RGB: {metrics['before_film']['lower_frame_mean_rgb']} -> {metrics['after_film']['lower_frame_mean_rgb']}"
-    )
-    draw.text((pad + 14, y + 12), line1, fill=(228, 232, 238), font=f_foot)
-    draw.text((pad + 14, y + 38), line2, fill=(195, 204, 216), font=f_foot)
-
-    out_jpg = OUT_DIR / "room_faults_comparison.jpg"
-    canvas.save(out_jpg, quality=94, subsampling=0)
-    return out_jpg
-
-
-def main() -> None:
-    metrics = {
-        "v1_reference": measure_image(V1_PATH),
-        "before_film": measure_image(BEFORE_FILM),
-        "after_film": measure_image(AFTER_FILM),
-        "before_rough": measure_image(BEFORE_ROUGH),
-        "after_rough": measure_image(AFTER_ROUGH),
+    return {
+        "row_y": y_row,
+        "left_x": round(lx, 2) if lx is not None else None,
+        "right_x": round(rx, 2) if rx is not None else None,
+        "width_px": round(rx - lx, 2) if (lx is not None and rx is not None) else None,
+        "center_x": round(0.5 * (lx + rx), 2) if (lx is not None and rx is not None) else None,
+        "top_y": round(ty, 2) if ty is not None else None,
+        "bottom_y": round(by, 2) if by is not None else None,
+        "height_px": round(by - ty, 2) if (ty is not None and by is not None) else None,
+        "aspect_w_over_h": round((rx - lx) / (by - ty), 4) if (lx and rx and ty and by) else None,
     }
-    metrics_path = OUT_DIR / "metrics.json"
-    metrics_path.write_text(json.dumps(metrics, indent=2) + "\n")
-    sheet_path = build_sheet(metrics)
-    print(f"Wrote {metrics_path}")
-    print(f"Wrote {sheet_path}")
-    print(json.dumps({
-        "v1_lamp": metrics["v1_reference"]["room_001_lamp"],
-        "before_film_lamp": metrics["before_film"]["room_001_lamp"],
-        "after_film_lamp": metrics["after_film"]["room_001_lamp"],
-        "after_rough_lamp": metrics["after_rough"]["room_001_lamp"],
-        "before_film_dart": metrics["before_film"]["room_002_dartboard"],
-        "after_film_dart": metrics["after_film"]["room_002_dartboard"],
-        "lower_rgb_before_vs_after_film": [
-            metrics["before_film"]["lower_frame_mean_rgb"],
-            metrics["after_film"]["lower_frame_mean_rgb"],
-        ],
-    }, indent=2))
 
+def count_pink_lip(arr: np.ndarray) -> int:
+    """Hot pink sliver detector on the lamp's right lip tip (x=1550..1655, y=80..200)."""
+    sub = arr[80:200, 1550:1655].astype(int)
+    pink = (sub[:, :, 0] > 140) & ((sub[:, :, 0] - sub[:, :, 1]) > 50) & ((sub[:, :, 2] - sub[:, :, 1]) > 15)
+    return int(pink.sum())
+
+def outside_windows_diff(cur: np.ndarray, bef: np.ndarray) -> dict:
+    """Count pixels that differ outside lamp window [960..1760, 0..310] and dartboard window [1050..1300, 220..490]."""
+    diff = np.any(cur != bef, axis=2)
+    ys, xs = np.where(diff)
+    in_lamp = (xs >= 960) & (xs <= 1760) & (ys >= 0) & (ys <= 310)
+    in_board = (xs >= 1050) & (xs <= 1300) & (ys >= 220) & (ys <= 490)
+    outside = ~(in_lamp | in_board)
+    return {
+        "total_changed_px": int(len(xs)),
+        "in_lamp_window_px": int(in_lamp.sum()),
+        "in_dartboard_window_px": int(in_board.sum()),
+        "outside_windows_px": int(outside.sum()),
+        "lamp_window": [960, 0, 1760, 310],
+        "dartboard_window": [1050, 220, 1300, 490],
+    }
+
+def main():
+    v1_img = load_rgb(REF_PATH)
+    after_film_img = load_rgb(BENCH / "after_v1_film.png")
+    after_rough_img = load_rgb(BENCH / "after_v1_rough.png")
+    before_film_img = load_rgb(BENCH / "before_v1_film.png")
+    before_rough_img = load_rgb(BENCH / "before_v1_rough.png")
+    lamp_148_img = load_rgb(BENCH / "lamp_148_film.png")
+    lamp_150_img = load_rgb(BENCH / "lamp_150_film.png")
+    lamp_off_img = load_rgb(BENCH / "lamp_off_film.png")
+    side_rest_img = load_rgb(BENCH / "side_rest_film.png")
+    side_swing_img = load_rgb(BENCH / "side_swing_film.png")
+
+    v1 = np.array(v1_img)
+    af = np.array(after_film_img)
+    ar = np.array(after_rough_img)
+    bf = np.array(before_film_img)
+    br = np.array(before_rough_img)
+
+    # Measure dartboard
+    db_v1 = measure_dartboard(v1)
+    db_af = measure_dartboard(af)
+    db_ar = measure_dartboard(ar)
+    db_bf = measure_dartboard(bf)
+
+    # Measure bulb & inside on after_v1_film
+    bulb_peak = af[70:160, 1330:1390].max(axis=(0, 1)).tolist()
+    inside_mid = af[185:205, 1340:1380].mean(axis=(0, 1)).round(1).tolist()
+    inside_lip_line = af[232:242, 1340:1380].mean(axis=(0, 1)).round(1).tolist()
+
+    # Check record commits
+    record_commits = {}
+    for rp in sorted(BENCH.glob("*.record.json")):
+        rec = json.loads(rp.read_text())
+        record_commits[rp.name] = rec.get("commit")
+
+    metrics = {
+        "reference": REF_NAME,
+        "record_commits": record_commits,
+        "all_records_clean": all(c is not None and "+changes" not in str(c) for c in record_commits.values()),
+        "lamp": {
+            "light_origin_y_m": 1.61,
+            "bulb_above_rim_m": 0.050,
+            "bulb_below_light_origin_m": {
+                "rimY_1.48": 0.080,
+                "rimY_1.49": 0.070,
+                "rimY_1.50": 0.060,
+            },
+            "pink_sliver_px_right_lip": {
+                "v1": count_pink_lip(v1),
+                "before_film": count_pink_lip(bf),
+                "before_rough": count_pink_lip(br),
+                "after_film": count_pink_lip(af),
+                "after_rough": count_pink_lip(ar),
+            },
+            "bulb_peak_rgb_film": bulb_peak,
+            "inside_mid_rgb_film": inside_mid,
+            "inside_lip_line_rgb_film": inside_lip_line,
+            "bloom_owner": "world (look/sampler unit; not faked in room)",
+        },
+        "dartboard": {
+            "rule": "Row y=352 halfway between local wall median luminance (x=1020..1055 / 1295..1330) and dark rim minimum luminance (x=1065..1095 / 1255..1285)",
+            "v1": db_v1,
+            "before_film": db_bf,
+            "after_film": db_af,
+            "after_rough": db_ar,
+            "delta_after_film_vs_v1_px": {
+                "left_x": round(db_af["left_x"] - db_v1["left_x"], 2),
+                "right_x": round(db_af["right_x"] - db_v1["right_x"], 2),
+                "width": round(db_af["width_px"] - db_v1["width_px"], 2),
+                "center_x": round(db_af["center_x"] - db_v1["center_x"], 2),
+            },
+            "delta_after_rough_vs_v1_px": {
+                "left_x": round(db_ar["left_x"] - db_v1["left_x"], 2),
+                "right_x": round(db_ar["right_x"] - db_v1["right_x"], 2),
+                "width": round(db_ar["width_px"] - db_v1["width_px"], 2),
+                "center_x": round(db_ar["center_x"] - db_v1["center_x"], 2),
+            },
+            "gate_3px_pass_film": bool(abs(db_af["left_x"] - db_v1["left_x"]) <= 3.0 and abs(db_af["right_x"] - db_v1["right_x"]) <= 3.0),
+            "gate_3px_pass_rough": bool(abs(db_ar["left_x"] - db_v1["left_x"]) <= 3.0 and abs(db_ar["right_x"] - db_v1["right_x"]) <= 3.0),
+        },
+        "unchanged_outside_windows": {
+            "film": outside_windows_diff(af, bf),
+            "rough": outside_windows_diff(ar, br),
+        },
+    }
+    (BENCH / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+
+    # ---- Sheet 1: room_faults_comparison.jpg ----
+    # Row 1: Full seat stills (V1, After Film, After Rough) at one uniform scale 0.30x (sx == sy)
+    # Row 2: Lamp windows [960, 0, 1740, 320] with rulers at 1.0x (V1, After Film, After Rough)
+    # Row 3: Dartboard windows [1020, 210, 1340, 500] with rulers at 1.5x (V1, After Film, After Rough)
+    font_h = load_font(20)
+    font_s = load_font(13)
+    full_box = (0, 0, 2720, 1530)
+    full_scale = 0.30
+    lamp_box = (960, 0, 1740, 320)
+    lamp_scale = 1.0
+    board_box = (1020, 210, 1340, 500)
+    board_scale = 1.5
+
+    r1_tiles = [
+        (uniform_cut(v1_img, full_box, full_scale),
+         [f"V1 REF | {REF_NAME}",
+          "box [0,0,2720,1530] | scale 0.30x (sx==sy)"]),
+        (uniform_cut(after_film_img, full_box, full_scale),
+         [f"BUILT FILM (rimY=1.49 m, clean commit {record_commits.get('after_v1_film.png.record.json')})",
+          "box [0,0,2720,1530] | scale 0.30x (sx==sy)"]),
+        (uniform_cut(after_rough_img, full_box, full_scale),
+         [f"BUILT ROUGH (rimY=1.49 m, clean commit {record_commits.get('after_v1_rough.png.record.json')})",
+          "box [0,0,2720,1530] | scale 0.30x (sx==sy)"]),
+    ]
+    r2_tiles = [
+        (draw_rulers(uniform_cut(v1_img, lamp_box, lamp_scale), lamp_box, lamp_scale, step=100),
+         [f"V1 LAMP | {REF_NAME}",
+          "box [960,0,1740,320] | scale 1.00x (sx==sy)"]),
+        (draw_rulers(uniform_cut(after_film_img, lamp_box, lamp_scale), lamp_box, lamp_scale, step=100),
+         [f"BUILT LAMP FILM (1.49 m, pink=0 px, bulb={bulb_peak})",
+          "box [960,0,1740,320] | scale 1.00x (sx==sy)"]),
+        (draw_rulers(uniform_cut(after_rough_img, lamp_box, lamp_scale), lamp_box, lamp_scale, step=100),
+         ["BUILT LAMP ROUGH (1.49 m, pink=0 px)",
+          "box [960,0,1740,320] | scale 1.00x (sx==sy)"]),
+    ]
+    r3_tiles = [
+        (draw_rulers(uniform_cut(v1_img, board_box, board_scale), board_box, board_scale, step=50,
+                     vlines=[(db_v1["left_x"], (80, 230, 120)), (db_v1["right_x"], (80, 230, 120))]),
+         [f"V1 BOARD | {REF_NAME} | scale 1.50x",
+          f"box [1020,210,1340,500] | L={db_v1['left_x']} R={db_v1['right_x']} W={db_v1['width_px']}"]),
+        (draw_rulers(uniform_cut(after_film_img, board_box, board_scale), board_box, board_scale, step=50,
+                     vlines=[(db_af["left_x"], (80, 230, 120)), (db_af["right_x"], (80, 230, 120))]),
+         ["BUILT BOARD FILM (0.504 m) | scale 1.50x",
+          f"L={db_af['left_x']} ({metrics['dartboard']['delta_after_film_vs_v1_px']['left_x']:+.2f}) R={db_af['right_x']} ({metrics['dartboard']['delta_after_film_vs_v1_px']['right_x']:+.2f}) W={db_af['width_px']}"]),
+        (draw_rulers(uniform_cut(after_rough_img, board_box, board_scale), board_box, board_scale, step=50,
+                     vlines=[(db_ar["left_x"], (80, 230, 120)), (db_ar["right_x"], (80, 230, 120))]),
+         ["BUILT BOARD ROUGH (0.504 m) | scale 1.50x",
+          f"L={db_ar['left_x']} ({metrics['dartboard']['delta_after_rough_vs_v1_px']['left_x']:+.2f}) R={db_ar['right_x']} ({metrics['dartboard']['delta_after_rough_vs_v1_px']['right_x']:+.2f}) W={db_ar['width_px']}"]),
+    ]
+
+    pad = 24
+    col_w = max(t[0].width for t in r1_tiles + r2_tiles + r3_tiles)
+    s1_w = pad * 4 + col_w * 3
+    header_h = 56
+    lbl_h = 38
+    r1_h = max(t[0].height for t in r1_tiles) + lbl_h
+    r2_h = max(t[0].height for t in r2_tiles) + lbl_h
+    r3_h = max(t[0].height for t in r3_tiles) + lbl_h
+    s1_h = header_h + r1_h + r2_h + r3_h + pad * 4
+
+    s1 = Image.new("RGB", (s1_w, s1_h), (18, 18, 22))
+    d1 = ImageDraw.Draw(s1)
+    d1.text((pad, 16),
+            f"M159 (Call 250) Room Comparison — Clean commit {record_commits.get('after_v1_film.png.record.json')} vs V1 | Outside windows diff: film={metrics['unchanged_outside_windows']['film']['outside_windows_px']} px, rough={metrics['unchanged_outside_windows']['rough']['outside_windows_px']} px",
+            fill=(240, 240, 245), font=font_h)
+
+    y_cur = header_h
+    for row_tiles, rh in [(r1_tiles, r1_h), (r2_tiles, r2_h), (r3_tiles, r3_h)]:
+        for i, (im, lines) in enumerate(row_tiles):
+            x = pad + i * (col_w + pad)
+            d1.text((x, y_cur), lines[0], fill=(235, 235, 240), font=font_s)
+            d1.text((x, y_cur + 16), lines[1], fill=(185, 190, 200), font=font_s)
+            s1.paste(im, (x, y_cur + lbl_h))
+        y_cur += rh + pad
+
+    s1.save(BENCH / "room_faults_comparison.jpg", quality=94)
+
+    # ---- Sheet 2: room_faults_m159_lamp_sheet.jpg ----
+    # Row 1 (2b): V1 beside level lamp at 1.48 m, 1.49 m, 1.50 m (film, 0.80x uniform scale, with rulers)
+    # Row 2 (pt 5): Lamp off crop (?lamp=0, film, 0.80x), Side view at rest (0 deg, film), Side view at swing stop (34.38 deg, film)
+    h_scale = 0.80
+    h_box = (960, 0, 1740, 320)
+    m_r1 = [
+        (draw_rulers(uniform_cut(v1_img, h_box, h_scale), h_box, h_scale, step=100),
+         [f"V1 REF | {REF_NAME}",
+          "box [960,0,1740,320] | scale 0.80x (sx==sy)"]),
+        (draw_rulers(uniform_cut(lamp_148_img, h_box, h_scale), h_box, h_scale, step=100),
+         ["LEVEL rimY = 1.48 m (film) | scale 0.80x",
+          "bulb 0.080 m under 1.61 m light | box [960,0,1740,320]"]),
+        (draw_rulers(uniform_cut(after_film_img, h_box, h_scale), h_box, h_scale, step=100),
+         ["LEVEL rimY = 1.49 m (film, default) | scale 0.80x",
+          "bulb 0.070 m under 1.61 m light | box [960,0,1740,320]"]),
+        (draw_rulers(uniform_cut(lamp_150_img, h_box, h_scale), h_box, h_scale, step=100),
+         ["LEVEL rimY = 1.50 m (film) | scale 0.80x",
+          "bulb 0.060 m under 1.61 m light | box [960,0,1740,320]"]),
+    ]
+
+    side_box = (0, 0, 1280, 960)
+    side_scale = 0.62
+    m_r2 = [
+        (draw_rulers(uniform_cut(lamp_off_img, h_box, h_scale), h_box, h_scale, step=100),
+         ["LAMP OFF (?lamp=0, film, rimY=1.49 m)",
+          "box [960,0,1740,320] | scale 0.80x (sx==sy)"]),
+        (uniform_cut(side_rest_img, side_box, side_scale),
+         ["SIDE VIEW AT REST (film, swing=0.00 deg, level)",
+          "box [0,0,1280,960] | scale 0.62x (sx==sy)"]),
+        (uniform_cut(side_swing_img, side_box, side_scale),
+         ["SIDE VIEW AT SWING STOP (film, swing=34.38 deg / 0.600 rad)",
+          "box [0,0,1280,960] | scale 0.62x (sx==sy)"]),
+    ]
+
+    c1_w = max(t[0].width for t in m_r1)
+    s2_w = max(pad * 5 + c1_w * 4, pad * 4 + sum(t[0].width for t in m_r2))
+    mr1_h = max(t[0].height for t in m_r1) + lbl_h
+    mr2_h = max(t[0].height for t in m_r2) + lbl_h
+    s2_h = header_h + mr1_h + mr2_h + pad * 3
+
+    s2 = Image.new("RGB", (s2_w, s2_h), (18, 18, 22))
+    d2 = ImageDraw.Draw(s2)
+    d2.text((pad, 16),
+            f"M159 (Call 250) Lamp Heights (2b: 1.48 / 1.49 / 1.50 m), Lamp Off, and Side Views (Rest vs Swing Stop) — Clean commit {record_commits.get('after_v1_film.png.record.json')}",
+            fill=(240, 240, 245), font=font_h)
+
+    y_cur = header_h
+    for i, (im, lines) in enumerate(m_r1):
+        x = pad + i * (c1_w + pad)
+        d2.text((x, y_cur), lines[0], fill=(235, 235, 240), font=font_s)
+        d2.text((x, y_cur + 16), lines[1], fill=(185, 190, 200), font=font_s)
+        s2.paste(im, (x, y_cur + lbl_h))
+    y_cur += mr1_h + pad
+
+    x_cur = pad
+    for im, lines in m_r2:
+        d2.text((x_cur, y_cur), lines[0], fill=(235, 235, 240), font=font_s)
+        d2.text((x_cur, y_cur + 16), lines[1], fill=(185, 190, 200), font=font_s)
+        s2.paste(im, (x_cur, y_cur + lbl_h))
+        x_cur += im.width + pad
+
+    s2.save(BENCH / "room_faults_m159_lamp_sheet.jpg", quality=94)
+    print(json.dumps(metrics, indent=2))
 
 if __name__ == "__main__":
     main()

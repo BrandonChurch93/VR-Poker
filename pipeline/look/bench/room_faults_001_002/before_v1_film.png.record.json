@@ -1,7 +1,7 @@
 {
-  "made": "Dec 3, 2026, 2:46 PM MT",
+  "made": "Dec 3, 2026, 7:35 PM MT",
   "agent": "lead",
-  "commit": "4d7e6860+changes",
+  "commit": "4d7e6860",
   "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
   "lookSha256": "1433bb51aa38e3d4a0484fa751cd42016fb15a4e7b818299c7dd82c5293006dd",
   "browser": "Google Chrome for Testing 159.0.8154.6",
@@ -23,12 +23,12 @@
   "format": {
     "width": 2720,
     "height": 1530,
-    "name": "2720x1530"
+    "name": "seatStill"
   },
   "diagnostic": "none",
   "takeSha256": "cbbf6133323f5cae9e5f2fab5a804db9d112968a2b2460e5f6607a87038825c1",
-  "loadSeconds": 5.748718652,
-  "drawSeconds": 36.654633917,
+  "loadSeconds": 5.803002856,
+  "drawSeconds": 37.078967023,
   "stats": {
     "calls": 3761,
     "triangles": 6271810,

@@ -1,232 +1,146 @@
 {
-  "v1_reference": {
-    "file": "references/approved/VR Poker - R4 V1 - 2720x1530.png",
-    "size": [
-      2720,
-      1530
-    ],
-    "room_001_lamp": {
-      "pale_underside": {
-        "x_min": 1116,
-        "x_max": 1645,
-        "width_px": 530,
-        "y_min": 83,
-        "y_max": 172,
-        "height_px": 90,
-        "area_px": 35629,
-        "touches_top_edge": false
-      },
-      "green_shade": {
-        "x_min": 1142,
-        "x_max": 1600,
-        "width_px": 459,
-        "y_min": 0,
-        "y_max": 90,
-        "height_px": 91,
-        "area_px": 24373
-      },
-      "bulb_bright_white_px": 1998
-    },
-    "room_002_dartboard": {
-      "roi_center_px": [
-        1171,
-        353
-      ],
-      "roi_radius_px": 74,
-      "luma_std": 32.91,
-      "dark_black_frac": 0.0745,
-      "cream_segment_frac": 0.0569,
-      "red_ring_frac": 0.7231,
-      "green_ring_frac": 0.0
-    },
-    "lower_frame_mean_rgb": [
-      113.26,
-      86.55,
-      67.51
-    ]
+  "reference": "VR Poker - R4 V1 - 2720x1530.png",
+  "record_commits": {
+    "after_v1_film.png.record.json": "3776d4b4",
+    "after_v1_rough.png.record.json": "3776d4b4",
+    "before_v1_film.png.record.json": "4d7e6860",
+    "before_v1_rough.png.record.json": "4d7e6860",
+    "lamp_148_film.png.record.json": "3776d4b4",
+    "lamp_150_film.png.record.json": "3776d4b4",
+    "lamp_off_film.png.record.json": "3776d4b4",
+    "side_rest_film.png.record.json": "3776d4b4",
+    "side_swing_film.png.record.json": "3776d4b4"
   },
-  "before_film": {
-    "file": "pipeline/look/bench/room_faults_001_002/before_v1_film.png",
-    "size": [
-      2720,
-      1530
+  "all_records_clean": true,
+  "lamp": {
+    "light_origin_y_m": 1.61,
+    "bulb_above_rim_m": 0.05,
+    "bulb_below_light_origin_m": {
+      "rimY_1.48": 0.08,
+      "rimY_1.49": 0.07,
+      "rimY_1.50": 0.06
+    },
+    "pink_sliver_px_right_lip": {
+      "v1": 0,
+      "before_film": 99,
+      "before_rough": 90,
+      "after_film": 0,
+      "after_rough": 0
+    },
+    "bulb_peak_rgb_film": [
+      255,
+      255,
+      254
     ],
-    "room_001_lamp": {
-      "pale_underside": {
-        "x_min": 1070,
-        "x_max": 1651,
-        "width_px": 582,
-        "y_min": 0,
-        "y_max": 217,
-        "height_px": 218,
-        "area_px": 102935,
-        "touches_top_edge": true
-      },
-      "green_shade": {
-        "x_min": 1068,
-        "x_max": 1147,
-        "width_px": 80,
-        "y_min": 0,
-        "y_max": 63,
-        "height_px": 64,
-        "area_px": 1460
-      },
-      "bulb_bright_white_px": 0
-    },
-    "room_002_dartboard": {
-      "roi_center_px": [
-        1171,
-        353
-      ],
-      "roi_radius_px": 74,
-      "luma_std": 11.89,
-      "dark_black_frac": 0.0,
-      "cream_segment_frac": 0.0148,
-      "red_ring_frac": 0.0,
-      "green_ring_frac": 0.0
-    },
-    "lower_frame_mean_rgb": [
-      82.52,
-      82.62,
-      63.54
-    ]
+    "inside_mid_rgb_film": [
+      253.0,
+      227.7,
+      166.9
+    ],
+    "inside_lip_line_rgb_film": [
+      253.0,
+      237.0,
+      199.8
+    ],
+    "bloom_owner": "world (look/sampler unit; not faked in room)"
   },
-  "after_film": {
-    "file": "pipeline/look/bench/room_faults_001_002/after_v1_film.png",
-    "size": [
-      2720,
-      1530
-    ],
-    "room_001_lamp": {
-      "pale_underside": {
-        "x_min": 1095,
-        "x_max": 1624,
-        "width_px": 530,
-        "y_min": 82,
-        "y_max": 170,
-        "height_px": 89,
-        "area_px": 35850,
-        "touches_top_edge": false
-      },
-      "green_shade": {
-        "x_min": 1087,
-        "x_max": 1638,
-        "width_px": 552,
-        "y_min": 0,
-        "y_max": 108,
-        "height_px": 109,
-        "area_px": 36313
-      },
-      "bulb_bright_white_px": 2435
+  "dartboard": {
+    "rule": "Row y=352 halfway between local wall median luminance (x=1020..1055 / 1295..1330) and dark rim minimum luminance (x=1065..1095 / 1255..1285)",
+    "v1": {
+      "row_y": 352,
+      "left_x": 1073.44,
+      "right_x": 1274.71,
+      "width_px": 201.26,
+      "center_x": 1174.07,
+      "top_y": null,
+      "bottom_y": 468.04,
+      "height_px": null,
+      "aspect_w_over_h": null
     },
-    "room_002_dartboard": {
-      "roi_center_px": [
-        1171,
-        353
-      ],
-      "roi_radius_px": 74,
-      "luma_std": 50.13,
-      "dark_black_frac": 0.5261,
-      "cream_segment_frac": 0.0646,
-      "red_ring_frac": 0.0697,
-      "green_ring_frac": 0.002
+    "before_film": {
+      "row_y": 352,
+      "left_x": null,
+      "right_x": 1266.18,
+      "width_px": null,
+      "center_x": null,
+      "top_y": 243.47,
+      "bottom_y": 463.97,
+      "height_px": 220.51,
+      "aspect_w_over_h": null
     },
-    "lower_frame_mean_rgb": [
-      82.52,
-      82.62,
-      63.54
-    ]
+    "after_film": {
+      "row_y": 352,
+      "left_x": 1074.79,
+      "right_x": 1275.02,
+      "width_px": 200.23,
+      "center_x": 1174.9,
+      "top_y": 243.14,
+      "bottom_y": 447.43,
+      "height_px": 204.28,
+      "aspect_w_over_h": 0.9802
+    },
+    "after_rough": {
+      "row_y": 352,
+      "left_x": 1074.85,
+      "right_x": 1275.53,
+      "width_px": 200.68,
+      "center_x": 1175.19,
+      "top_y": 240.66,
+      "bottom_y": 449.43,
+      "height_px": 208.77,
+      "aspect_w_over_h": 0.9612
+    },
+    "delta_after_film_vs_v1_px": {
+      "left_x": 1.35,
+      "right_x": 0.31,
+      "width": -1.03,
+      "center_x": 0.83
+    },
+    "delta_after_rough_vs_v1_px": {
+      "left_x": 1.41,
+      "right_x": 0.82,
+      "width": -0.58,
+      "center_x": 1.12
+    },
+    "gate_3px_pass_film": true,
+    "gate_3px_pass_rough": true
   },
-  "before_rough": {
-    "file": "pipeline/look/bench/room_faults_001_002/before_v1_rough.png",
-    "size": [
-      2720,
-      1530
-    ],
-    "room_001_lamp": {
-      "pale_underside": {
-        "x_min": 1070,
-        "x_max": 1651,
-        "width_px": 582,
-        "y_min": 0,
-        "y_max": 216,
-        "height_px": 217,
-        "area_px": 102750,
-        "touches_top_edge": true
-      },
-      "green_shade": {
-        "x_min": 1073,
-        "x_max": 1149,
-        "width_px": 77,
-        "y_min": 0,
-        "y_max": 57,
-        "height_px": 58,
-        "area_px": 1551
-      },
-      "bulb_bright_white_px": 0
-    },
-    "room_002_dartboard": {
-      "roi_center_px": [
-        1171,
-        353
+  "unchanged_outside_windows": {
+    "film": {
+      "total_changed_px": 170924,
+      "in_lamp_window_px": 147555,
+      "in_dartboard_window_px": 37390,
+      "outside_windows_px": 0,
+      "lamp_window": [
+        960,
+        0,
+        1760,
+        310
       ],
-      "roi_radius_px": 74,
-      "luma_std": 11.72,
-      "dark_black_frac": 0.0042,
-      "cream_segment_frac": 0.0171,
-      "red_ring_frac": 0.0,
-      "green_ring_frac": 0.0
+      "dartboard_window": [
+        1050,
+        220,
+        1300,
+        490
+      ]
     },
-    "lower_frame_mean_rgb": [
-      81.61,
-      82.07,
-      63.1
-    ]
-  },
-  "after_rough": {
-    "file": "pipeline/look/bench/room_faults_001_002/after_v1_rough.png",
-    "size": [
-      2720,
-      1530
-    ],
-    "room_001_lamp": {
-      "pale_underside": {
-        "x_min": 1095,
-        "x_max": 1624,
-        "width_px": 530,
-        "y_min": 82,
-        "y_max": 170,
-        "height_px": 89,
-        "area_px": 36241,
-        "touches_top_edge": false
-      },
-      "green_shade": {
-        "x_min": 1086,
-        "x_max": 1638,
-        "width_px": 553,
-        "y_min": 0,
-        "y_max": 109,
-        "height_px": 110,
-        "area_px": 36486
-      },
-      "bulb_bright_white_px": 2502
-    },
-    "room_002_dartboard": {
-      "roi_center_px": [
-        1171,
-        353
+    "rough": {
+      "total_changed_px": 169062,
+      "in_lamp_window_px": 146082,
+      "in_dartboard_window_px": 36613,
+      "outside_windows_px": 0,
+      "lamp_window": [
+        960,
+        0,
+        1760,
+        310
       ],
-      "roi_radius_px": 74,
-      "luma_std": 53.73,
-      "dark_black_frac": 0.5426,
-      "cream_segment_frac": 0.2053,
-      "red_ring_frac": 0.0741,
-      "green_ring_frac": 0.0074
-    },
-    "lower_frame_mean_rgb": [
-      81.61,
-      82.07,
-      63.1
-    ]
+      "dartboard_window": [
+        1050,
+        220,
+        1300,
+        490
+      ]
+    }
   }
 }
