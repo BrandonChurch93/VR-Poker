@@ -685,18 +685,18 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     fh_idx = skin_idx[fh_mask]
     Wfh = W[fh_idx]
 
-    nu = 36 if rough else 64
-    nv = 12 if rough else 20
+    nu = 32 if rough else 48
+    nv = 10 if rough else 14
 
-    # Lowered ~2.2 mm closer to heavy upper lids & flush thickness (2.4 mm proud -> zero shelf in profile!)
+    # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
     # Columns: (x, z, half_height_z, half_thick_y)
     ctrl = np.array([
-        [0.0145, 0.0155, 0.0074, 0.0024],
-        [0.0265, 0.0196, 0.0080, 0.0026],
-        [0.0410, 0.0212, 0.0082, 0.0026],
-        [0.0545, 0.0192, 0.0072, 0.0025],
-        [0.0645, 0.0148, 0.0058, 0.0024],
-        [0.0705, 0.0106, 0.0044, 0.0020],
+        [0.0145, 0.0170, 0.0074, 0.0024],
+        [0.0275, 0.0218, 0.0080, 0.0026],
+        [0.0430, 0.0238, 0.0082, 0.0026],
+        [0.0565, 0.0215, 0.0072, 0.0025],
+        [0.0665, 0.0165, 0.0058, 0.0024],
+        [0.0725, 0.0120, 0.0044, 0.0020],
     ], dtype=np.float64)
 
     ts_ctrl = np.linspace(0.0, 1.0, len(ctrl))
@@ -741,7 +741,7 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 # Sample actual skin Y at this exact (cx, cz + z_off) so brow hugs curved forehead with zero poke-through!
                 d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
                 k_v = np.argsort(d2_v)[:6]
-                y_skin_v = float(np.percentile(Wfh[k_v, 1], 15))
+                y_skin_v = float(np.min(Wfh[k_v, 1]))
                 # Subtle fine one-way combed clay strokes (sculpted slab feel, not harsh stripes)
                 strand_coord = spine[i, 0] * 0.72 - (sa * hz) * 0.69
                 strand_phase = strand_coord * (2.0 * math.pi / 0.0038)
@@ -752,7 +752,7 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 ca_slab = math.copysign(abs(ca) ** 0.75, ca)
                 strand_disp = -0.0006 * groove * front_w * end_taper
                 y_off = (-hy * ca_slab + strand_disp) if ca >= 0.0 else (-hy * 1.15 * ca)
-                V_side.append((cx, y_skin_v - 0.0002 + y_off, cz + z_off))
+                V_side.append((cx, y_skin_v - 0.0032 + y_off, cz + z_off))
                 base_strand = ridge_rgb * (1.0 - 0.42 * hi_strand) + crest_hi_rgb * (0.42 * hi_strand)
                 g_mix = min(1.0, 0.52 * groove * (0.30 + 0.70 * front_w))
                 rgb = base_strand * (1.0 - g_mix) + groove_rgb * g_mix

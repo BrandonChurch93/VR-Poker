@@ -29,11 +29,13 @@ import sculpt as SC      # noqa: E402
 import templates as TP   # noqa: E402
 try:
     import sal_call232 as SAL232  # noqa: E402
+    import sal_volumes_layout as SVL  # noqa: E402
 except ImportError:
     _repo_look = os.path.join(os.getcwd(), "pipeline", "blender", "look")
     if _repo_look not in sys.path:
         sys.path.insert(0, _repo_look)
     import sal_call232 as SAL232  # noqa: E402
+    import sal_volumes_layout as SVL  # noqa: E402
 
 T0 = time.perf_counter()
 ARGV = sys.argv[sys.argv.index("--") + 1:]
@@ -558,109 +560,103 @@ def make(levels):
         P0 = P0.copy()
         P0[low, 2] = zr
         H["verts"] = P0
-    S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
-    dm = MANCFG["sculpt"].get("dome")
-    if dm:                      # templates differ in how high the skull is; both are brought to the man's own
-        top0 = float(P0[part == "skin"][:, 2].max())
-        S.dome = (dm["fromM"], (dm["topM"] - dm["fromM"]) / (top0 - dm["fromM"]))
-        REC["dome"] = dict(template_top_m=round(top0, 4), factor=round(S.dome[1], 3))
-    er = MANCFG["sculpt"]["eyeRigid"]
-    back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])      # the eyes sit back in their sockets
-    for e in eyes.values():
-        S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"], back))
-        e["c"] = S.raw(e["c0"][None])[0] + back
-        e["r"] = e["r0"] * MANCFG["sculpt"]["eyeScale"]
-    soft = np.isin(part, SOFT)
-    cm = P0[part == "teeth_upper"].mean(0)
-    J = S.jacobian_diag(cm)
-    Wc = S.raw(cm[None])[0]
-    W = np.empty_like(P0)
-    W[soft] = S.warp(P0[soft])
-    # the tooth rows, the gums and the tongue keep their own form; their width may be held below the skin's (a face
-    # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
-    W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
-    for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
-        if pname == "gums_lower":       # the lower gum is the part of the gums the jaw carries; it goes with its row of teeth
-            jo0 = H["shapes"].get("jawOpen")
-            if jo0 is not None:
-                W[(part == "gums") & (np.linalg.norm(jo0, axis=1) > 0.001)] += np.array(mv)
-        elif not pname.startswith("note") and not pname.endswith("Note"):
-            W[part == pname] += np.array(mv)
-    shapes = {}
-    step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
-    stiff = set(MANCFG["sculpt"].get("carriedAsTheJaw", []))
-    for k, d in H["shapes"].items():
-        nd = np.zeros_like(d)
-        rows = np.where((d != 0).any(1))[0]
-        rs, rm = rows[soft[rows]], rows[~soft[rows]]
-        if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
-            nd[rs] = d[rs] * J
-            sw = MANCFG["sculpt"].get("jawSwing")
-            tl = np.where(part == "teeth_lower")[0]
-            if sw and np.linalg.norm(d[tl], axis=1).max() > 0.001:
-                # below the lips the flesh swings with the jaw from where it hangs on THIS man. His chin was sculpted
-                # far down and forward of the template's, out of points that lie under the template's chin, where the
-                # template's move has begun to fade; scaled as the teeth it moved less than the fold under his lip.
-                # A jaw is one stiff thing on a hinge: the further from the hinge, the further it goes. So the row of
-                # lower teeth gives the jaw's stiff move (turn R, shift t), each point keeps the share of that move
-                # the template gave it, and the move is read at the place the point has on this man.
-                Pt, Qt = P0[tl], P0[tl] + d[tl]
-                cp, cq = Pt.mean(0), Qt.mean(0)
-                U, _s, Vt = np.linalg.svd((Pt - cp).T @ (Qt - cq))
-                R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
-                tt = cq - R @ cp
-                r0 = P0[rs] @ R.T + tt - P0[rs]
-                share = np.clip((d[rs] * r0).sum(1) / np.maximum((r0 * r0).sum(1), 1e-12), 0, 1)
-                own = d[rs] - share[:, None] * r0                  # what is not the jaw's stiff move: the lips' own
-                Ps = cm + (W[rs] - Wc) / J                          # his point, seen in the frame the teeth are placed from
-                swing = share[:, None] * (Ps @ R.T + tt - Ps) * J + own * J
-                fr = MANCFG["sculpt"]["formsFrame"]
-                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
-                nd[rs] = nd[rs] + blend[:, None] * (swing - nd[rs])
-                REC.setdefault("jaw_swing", {})[k] = dict(turn_degrees=round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2),
-                                                          teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
-                                                          points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
-        else:
-            nd[rs] = (S.warp(P0[rs] + step * d[rs], rest=P0[rs]) - W[rs]) / step
-            sw = MANCFG["sculpt"].get("jawSwing")
-            if sw and sw.get("lipShapesBelowAsTheTeeth"):
-                # below the lips the sculpt drew the chin far down, and a move carried through that stretch came out
-                # up to 2.75 times the template's (mouthShrugLower lifted the chin's underside 22.6 mm, the template's
-                # 8.2 mm). The flesh hangs lower; the muscles do not move it further. Below the band the lips' and the
-                # cheeks' shapes move a point as the template does, scaled as the teeth are.
-                fr = MANCFG["sculpt"]["formsFrame"]
-                blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
-                nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
-            cf = MANCFG["sculpt"].get("carryFloor")
-            if cf and k in cf["shapes"] and len(rs):
-                # between the nose and the lip the sculpt made the skin about a third as tall as the template's (3.4 mm
-                # for 10 mm in the middle column). A point there that the template lifts 8 mm is carried up through that
-                # squeezed band and comes out with 1.5 mm, while the lip's edge under it keeps 6 to 7.5 mm: the lip
-                # passes the skin above it and is seen from its back. In the band a named shape's lift is therefore no
-                # less than a share of the template's own lift (scaled as the teeth are); nothing is taken away.
-                bx = cf["band"]
-                q = P0[rs]
-                m = (SC.smooth(bx["zFrom"] - bx["fadeM"], bx["zFrom"], q[:, 2]) * (1 - SC.smooth(bx["zTo"], bx["zTo"] + bx["fadeM"], q[:, 2]))
-                     * (1 - SC.smooth(bx["halfWidthM"], bx["halfWidthM"] + bx["fadeM"], np.abs(q[:, 0]))) * (1 - SC.smooth(bx["frontUntilY"], bx["frontUntilY"] + bx["fadeM"], q[:, 1])))
-                floor = cf["share"] * d[rs][:, 2] * J[2]
-                more = np.where(d[rs][:, 2] > 0, np.maximum(floor - nd[rs][:, 2], 0.0), 0.0) * m
-                nd[rs, 2] = nd[rs][:, 2] + more
-                REC.setdefault("carry_floor", {})[k] = dict(points_lifted=int((more > 1e-5).sum()), most_mm=round(float(more.max()) * 1000, 2))
-        nd[rm] = d[rm] * J
-        shapes[k] = nd
-    REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
-    cgf = MANCFG.get("cigar")
-    if cgf and S.forms:
-        # the cigar sits a set way in from the mouth's corner, and the corner is the point the smile moves most.
-        # A named form (a hanging cheek) changes how far points near it are carried, so the corner is found as it
-        # was before the forms: the same point of the mesh, which the forms then carry with the rest
-        d = H["shapes"][cgf["cornerFrom"] + cgf["side"]]
-        rs = np.where((d != 0).any(1) & (part == "skin"))[0]
-        nd0 = S.warp(P0[rs] + step * d[rs], forms=False) - S.warp(P0[rs], forms=False)
-        H["cigar_corner"] = int(rs[np.argmax(np.linalg.norm(nd0, axis=1))])
-        REC["forms"] = [dict(name=f["name"], readOn=f["readOn"], parts=len(f["parts"])) for f in MANCFG["sculpt"]["forms"]]
     if MAN == "Sal":
-        W = SAL232.sculpt_outline_and_features(W, P0, part, H["polys"], eyes)
+        # M158 (Call 249 Try 1): Step (C) Layout directly onto Step (A) sal_table.json + Step (B) sal_volumes_clay.glb
+        W, shapes, eyes, _svl_info = SVL.layout_template_onto_volumes(P0, part, H["polys"], eyes, H["shapes"], MANCFG, REC)
+        if _svl_info.get("cigar_corner") is not None:
+            H["cigar_corner"] = _svl_info["cigar_corner"]
+        H["svl_lm_idx"] = _svl_info["lm_idx"]
+        # Step (D) sculpted facial creases as real form on the laid-out mesh
+        W = SVL.apply_step_d_creases(W, part, H["polys"], eyes)
+        S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
+        er = MANCFG["sculpt"]["eyeRigid"]
+        back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])
+        for e in eyes.values():
+            S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"], back))
+    else:
+        S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
+        dm = MANCFG["sculpt"].get("dome")
+        if dm:                      # templates differ in how high the skull is; both are brought to the man's own
+            top0 = float(P0[part == "skin"][:, 2].max())
+            S.dome = (dm["fromM"], (dm["topM"] - dm["fromM"]) / (top0 - dm["fromM"]))
+            REC["dome"] = dict(template_top_m=round(top0, 4), factor=round(S.dome[1], 3))
+        er = MANCFG["sculpt"]["eyeRigid"]
+        back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])      # the eyes sit back in their sockets
+        for e in eyes.values():
+            S.eyes.append((e["c0"], e["r0"] * er["innerRadii"], e["r0"] * er["outerRadii"], MANCFG["sculpt"]["eyeScale"], back))
+            e["c"] = S.raw(e["c0"][None])[0] + back
+            e["r"] = e["r0"] * MANCFG["sculpt"]["eyeScale"]
+        soft = np.isin(part, SOFT)
+        cm = P0[part == "teeth_upper"].mean(0)
+        J = S.jacobian_diag(cm)
+        Wc = S.raw(cm[None])[0]
+        W = np.empty_like(P0)
+        W[soft] = S.warp(P0[soft])
+        # the tooth rows, the gums and the tongue keep their own form; their width may be held below the skin's (a face
+        # made much wider at the jaw would push the back teeth out through the cheeks' inner side)
+        W[~soft] = Wc + (P0[~soft] - cm) * J * np.array([MANCFG["sculpt"].get("mouthPartsWidthShare", 1.0), 1.0, 1.0])
+        for pname, mv in LOOK["templates"][TEMPLATE].get("mouthPartsShiftM", {}).items():
+            if pname == "gums_lower":       # the lower gum is the part of the gums the jaw carries; it goes with its row of teeth
+                jo0 = H["shapes"].get("jawOpen")
+                if jo0 is not None:
+                    W[(part == "gums") & (np.linalg.norm(jo0, axis=1) > 0.001)] += np.array(mv)
+            elif not pname.startswith("note") and not pname.endswith("Note"):
+                W[part == pname] += np.array(mv)
+        shapes = {}
+        step = MANCFG["sculpt"].get("carryStep", 1.0)      # 1: a move is carried through the whole warp; smaller: by the warp's slope at the point
+        stiff = set(MANCFG["sculpt"].get("carriedAsTheJaw", []))
+        for k, d in H["shapes"].items():
+            nd = np.zeros_like(d)
+            rows = np.where((d != 0).any(1))[0]
+            rs, rm = rows[soft[rows]], rows[~soft[rows]]
+            if k in stiff:      # the jaw's own swing: the template's move, scaled as the teeth are, so no flesh is dragged across a steep push
+                nd[rs] = d[rs] * J
+                sw = MANCFG["sculpt"].get("jawSwing")
+                tl = np.where(part == "teeth_lower")[0]
+                if sw and np.linalg.norm(d[tl], axis=1).max() > 0.001:
+                    Pt, Qt = P0[tl], P0[tl] + d[tl]
+                    cp, cq = Pt.mean(0), Qt.mean(0)
+                    U, _s, Vt = np.linalg.svd((Pt - cp).T @ (Qt - cq))
+                    R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
+                    tt = cq - R @ cp
+                    r0 = P0[rs] @ R.T + tt - P0[rs]
+                    share = np.clip((d[rs] * r0).sum(1) / np.maximum((r0 * r0).sum(1), 1e-12), 0, 1)
+                    own = d[rs] - share[:, None] * r0
+                    Ps = cm + (W[rs] - Wc) / J
+                    swing = share[:, None] * (Ps @ R.T + tt - Ps) * J + own * J
+                    fr = MANCFG["sculpt"]["formsFrame"]
+                    blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                    nd[rs] = nd[rs] + blend[:, None] * (swing - nd[rs])
+                    REC.setdefault("jaw_swing", {})[k] = dict(turn_degrees=round(float(np.degrees(np.arccos(np.clip((np.trace(R) - 1) / 2, -1, 1)))), 2),
+                                                              teeth_fit_worst_mm=round(float(np.abs(Pt @ R.T + tt - Qt).max()) * 1000, 2),
+                                                              points_changed=int((np.linalg.norm(blend[:, None] * (swing - d[rs] * J), axis=1) > 1e-4).sum()))
+            else:
+                nd[rs] = (S.warp(P0[rs] + step * d[rs], rest=P0[rs]) - W[rs]) / step
+                sw = MANCFG["sculpt"].get("jawSwing")
+                if sw and sw.get("lipShapesBelowAsTheTeeth"):
+                    fr = MANCFG["sculpt"]["formsFrame"]
+                    blend = SC.smooth(fr["crownZM"] - sw["fromShare"] * fr["heightM"], fr["crownZM"] - sw["toShare"] * fr["heightM"], W[rs][:, 2])
+                    nd[rs] = nd[rs] + blend[:, None] * (d[rs] * J - nd[rs])
+                cf = MANCFG["sculpt"].get("carryFloor")
+                if cf and k in cf["shapes"] and len(rs):
+                    bx = cf["band"]
+                    q = P0[rs]
+                    m = (SC.smooth(bx["zFrom"] - bx["fadeM"], bx["zFrom"], q[:, 2]) * (1 - SC.smooth(bx["zTo"], bx["zTo"] + bx["fadeM"], q[:, 2]))
+                         * (1 - SC.smooth(bx["halfWidthM"], bx["halfWidthM"] + bx["fadeM"], np.abs(q[:, 0]))) * (1 - SC.smooth(bx["frontUntilY"], bx["frontUntilY"] + bx["fadeM"], q[:, 1])))
+                    floor = cf["share"] * d[rs][:, 2] * J[2]
+                    more = np.where(d[rs][:, 2] > 0, np.maximum(floor - nd[rs][:, 2], 0.0), 0.0) * m
+                    nd[rs, 2] = nd[rs][:, 2] + more
+                    REC.setdefault("carry_floor", {})[k] = dict(points_lifted=int((more > 1e-5).sum()), most_mm=round(float(more.max()) * 1000, 2))
+            nd[rm] = d[rm] * J
+            shapes[k] = nd
+        REC["mouth_parts_scale"] = [round(float(x), 3) for x in J]
+        cgf = MANCFG.get("cigar")
+        if cgf and S.forms:
+            d = H["shapes"][cgf["cornerFrom"] + cgf["side"]]
+            rs = np.where((d != 0).any(1) & (part == "skin"))[0]
+            nd0 = S.warp(P0[rs] + step * d[rs], forms=False) - S.warp(P0[rs], forms=False)
+            H["cigar_corner"] = int(rs[np.argmax(np.linalg.norm(nd0, axis=1))])
+            REC["forms"] = [dict(name=f["name"], readOn=f["readOn"], parts=len(f["parts"])) for f in MANCFG["sculpt"]["forms"]]
     # the clay surface: raised strips (brows, fringe) and thumb marks, along the normal
     N = vertex_normals(W, H["polys"])
     skin = part == "skin"
@@ -786,19 +782,18 @@ def make(levels):
         H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
     if MAN == "Sal":
-        # Call 232 pt 8: add sculpted 3D anatomical ears (with helix rim, concha hollow, lobe)
-        # and 3D sculpted brow strips (cool dark grey-brown, riding on underlying brow skin deltas)
-        ev, ep, ec = SAL232.build_sal_ears_mesh(rough=False)
+        # M158 (Call 249 Try 1): attach Step (B) exact ears & combed hair mass + Step (D) 3D brow slabs
+        ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
         add_points(H, ev, ep, "skin", edeltas)
         H["colour"] = np.vstack([H["colour"], ec])
         bv, bp, bc, bdeltas = SAL232.build_sal_brows_mesh(H["verts"], H["part"], H["shapes"], rough=False)
         add_points(H, bv, bp, "skin", bdeltas)
         H["colour"] = np.vstack([H["colour"], bc])
-        hv, hp, hc, hdeltas = SAL232.build_sal_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False)
+        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False)
         add_points(H, hv, hp, "skin", hdeltas)
         H["colour"] = np.vstack([H["colour"], hc])
-        REC["notes"].append(f"call247: added 3D sculpted ears ({len(ev)} pts), brows ({len(bv)} pts), and combed hair mass ({len(hv)} pts) directly in Blender")
+        REC["notes"].append(f"call249_try1: attached Step (B) exact ears ({len(ev)} pts), Step (D) brows ({len(bv)} pts), and combed Step (B) hair mass ({len(hv)} pts)")
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")
@@ -1032,7 +1027,10 @@ def builder_shapes(H):
         jref = np.median(jo[near & (jo > 0.6 * jo[near].max())])
         lower = SC.smooth(0.25, 0.6, jo / jref)
         frontal = near & (V[:, 1] < V[near][:, 1].min() + 0.008)          # the lips as seen from the front, not their inner sides
-        a0[2] = V[frontal & (lower > 0.5)][:, 2].max() + cg.get("aboveLipLineM", 0.0)
+        lo_front = frontal & (lower > 0.5)
+        if not lo_front.any():
+            lo_front = near & (lower > 0.5)
+        a0[2] = V[lo_front][:, 2].max() + cg.get("aboveLipLineM", 0.0)
         lips = near & (np.abs(V[:, 2] - a0[2]) < 0.012)
         a0[1] = V[lips][:, 1].min() + cg["behindLipM"]
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
@@ -1047,7 +1045,7 @@ def builder_shapes(H):
         win = SC.smooth(-cg["insideM"] - 0.008, -cg["insideM"] + 0.002, t) * (1 - SC.smooth(cg["lipReachM"] * 0.4, cg["lipReachM"], t))
         # the gap across the lips: the cigar's own roundness, then a straight run (the tangent) that closes
         # at taperRadii radii from its middle, and always before the corner
-        T = min(cg["taperRadii"], 0.9 * in_from_corner / r)
+        T = max(1.05, min(cg["taperRadii"], 0.9 * in_from_corner / r))
         q = rho / r
         prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
         taper = T * r

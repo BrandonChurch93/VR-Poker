@@ -1,0 +1,120 @@
+{
+  "lm_idx": {
+    "crown": 10299,
+    "back_of_skull": 10042,
+    "forehead_fullest": 974,
+    "brow_center": 1398,
+    "brow_left_arch": 127,
+    "brow_right_arch": 2368,
+    "nose_root": 1386,
+    "nose_tip": 4841,
+    "nose_base": 5,
+    "nose_wing_left": 4766,
+    "nose_wing_right": 5231,
+    "mouth_corner_left": 501,
+    "mouth_corner_right": 2742,
+    "mouth_line_center": 5523,
+    "chin_center": 5528,
+    "second_chin_fullest": 1596,
+    "cheek_pad_left": 1659,
+    "cheek_pad_right": 3866,
+    "nape_roll": 10495
+  },
+  "tgt_3d": {
+    "eye_L": [
+      0.036,
+      0.004,
+      0.0
+    ],
+    "eye_R": [
+      -0.036,
+      0.004,
+      0.0
+    ],
+    "crown": [
+      0.0,
+      0.093558,
+      0.107829
+    ],
+    "back_of_skull": [
+      0.0,
+      0.202708,
+      -0.005198
+    ],
+    "forehead_fullest": [
+      0.0,
+      -0.000866,
+      0.052902
+    ],
+    "brow_center": [
+      0.0,
+      -0.024256,
+      0.016887
+    ],
+    "brow_left_arch": [
+      -0.046563,
+      -0.010256,
+      0.027208
+    ],
+    "brow_right_arch": [
+      0.047326,
+      -0.010256,
+      0.027972
+    ],
+    "nose_root": [
+      0.0,
+      -0.020791,
+      0.002748
+    ],
+    "nose_tip": [
+      0.0,
+      -0.050244,
+      -0.031221
+    ],
+    "nose_base": [
+      0.0,
+      -0.029453,
+      -0.043153
+    ],
+    "nose_wing_left": [
+      -0.022166,
+      -0.038809,
+      -0.034166
+    ],
+    "nose_wing_right": [
+      0.026599,
+      -0.038809,
+      -0.034166
+    ],
+    "mouth_line_center": [
+      0.0,
+      -0.03032,
+      -0.064764
+    ],
+    "mouth_corner_left": [
+      -0.0355,
+      -0.01732,
+      -0.070264
+    ],
+    "mouth_corner_right": [
+      0.0355,
+      -0.01732,
+      -0.070264
+    ],
+    "chin_center": [
+      0.0,
+      -0.027721,
+      -0.105279
+    ],
+    "second_chin_fullest": [
+      0.0,
+      0.018,
+      -0.12468
+    ],
+    "nape_roll": [
+      0.0,
+      0.195778,
+      -0.071901
+    ]
+  }
+}

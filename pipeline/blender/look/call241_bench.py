@@ -112,9 +112,15 @@ def add_f1_soft_frontal_lights():
         return ob
 
     # Soft key brought toward front-upper-right (+X slightly, mostly -Y front, +Z above)
-    # Disable huge 1.1m glossy reflection streak on corneas; provide one small crisp catchlight disk instead (M156 3(d))
+    # Keep Key visible_glossy=False so corneas don't get a 1.1m streak, and provide:
+    #   1) Catchlight (0.065m crisp disk) for corneas, AND
+    #   2) DomeSheen (1.10m glossy-only, Cycles light-linked to `head` only, excluding eyeballs)
+    #      restoring Pass 4's glossy bald-dome sheen that Pass 5 lost when it killed key.visible_glossy!
     key = add_area("Key", (0.28, -1.24, 0.52), (0.0, 0.0, -0.02), energy=12.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
     key.visible_glossy = False
+    dome_sheen = add_area("DomeSheen", (-0.22, -1.18, 0.58), (0.0, 0.0, 0.03), energy=22.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
+    dome_sheen.visible_diffuse = False
+    dome_sheen.visible_glossy = True
     catch = add_area("Catchlight", (0.34, -1.15, 0.44), (0.0, 0.0, 0.0), energy=1.6, size=0.065, shape="DISK", color=(1.0, 1.0, 1.0))
     catch.visible_diffuse = False
     catch.visible_glossy = True
@@ -127,6 +133,19 @@ def add_f1_soft_frontal_lights():
     # Gentle top-back rim to separate crown/ears from RGB 218 ground cleanly
     rim = add_area("Rim", (0.15, 0.90, 0.50), (0.0, 0.0, 0.0), energy=2.0, size=0.90, shape="DISK", color=(1.0, 1.0, 1.0))
     rim.visible_glossy = False
+    return {"dome_sheen": dome_sheen, "catch": catch}
+
+
+def link_dome_sheen_to_head_only(lights, objs):
+    """Exclude eyeballs from DomeSheen via Cycles Light Linking so corneas keep one crisp catchlight dot."""
+    ds = lights.get("dome_sheen")
+    if ds is None or "head" not in objs:
+        return
+    coll = bpy.data.collections.new("DomeSheenReceivers")
+    coll.objects.link(objs["head"])
+    if "cigar" in objs:
+        coll.objects.link(objs["cigar"])
+    ds.light_linking.receiver_collection = coll
 
 
 def import_head(glb_path, clench=1.0, extra_shapes=None):
@@ -257,8 +276,9 @@ def add_look_cam(name, loc, target, lens=85.0):
 def main():
     clear_scene()
     setup_render(BW, BH, bg_srgb=218, ambient_strength=0.16, samples=44 if FULL else 28)
-    add_f1_soft_frontal_lights()
+    lights = add_f1_soft_frontal_lights()
     objs = import_head(FILM_GLB, clench=1.0)
+    link_dome_sheen_to_head_only(lights, objs)
     cam_front, pL_proj, pR_proj, mpp = setup_front_camera_pupils_aligned(objs, BW, BH)
 
     raw_front = os.path.join(RAW_DIR, "built_rest_front_700x740.png")
