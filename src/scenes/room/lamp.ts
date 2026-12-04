@@ -154,7 +154,7 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
 
   // 3. Smooth oblate frosted incandescent bulb dome tucked gently inside the mouth so only the rounded
   //    lower curve peeks cleanly past the front lip with soft curvature (no vertical/square corners, M163 Point 7).
-  const by = lamp.drawn.bulbAboveRim + 0.011;
+  const by = lamp.drawn.bulbAboveRim;
   const brX = lamp.drawn.bulbRadius * 1.12;
   const brY = lamp.drawn.bulbRadius * 0.86;
   const bulbProfile: THREE.Vector2[] = [];
