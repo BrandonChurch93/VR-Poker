@@ -1,0 +1,49 @@
+{
+  "note": "Vince's clay sculpt and added parts. Millimetres on the front view (x his left, z up from the eye line) unless a name says metres. Places were read off a COPY of F2's rest panel and of P2.",
+  "restMix": {"note": "his lids hang half shut at rest: this much of each blink is the rest; the blink shape is what is left, so 1 still shuts", "eyeBlinkLeft": 0.42, "eyeBlinkRight": 0.42},
+  "eyes": {"radiusM": 0.0245, "centreZM": 0.004, "behindFrontM": 0.001, "lidGapM": 0.0006, "irisHalfAngleDeg": 22, "pupilHalfAngleDeg": 10},
+  "grooves": {
+    "note": "each: half width mm, depth mm, points [x, z] mm; mirrored when 'both'",
+    "lines": [
+      {"name": "nasolabial", "both": true, "w": 3.2, "depth": 2.6, "pts": [[27, -52], [33, -66], [43, -84], [50, -100], [55, -116], [58, -130]]},
+      {"name": "underEye", "both": true, "w": 3.0, "depth": 1.8, "pts": [[27, -10], [36, -22], [52, -29], [68, -27], [80, -20]]},
+      {"name": "underEye2", "both": true, "w": 2.4, "depth": 1.0, "pts": [[34, -30], [50, -38], [68, -36]]},
+      {"name": "forehead1", "both": false, "w": 3.0, "depth": 1.2, "pts": [[-62, 80], [-30, 76], [0, 79], [30, 76], [62, 80]]},
+      {"name": "forehead2", "both": false, "w": 2.6, "depth": 0.9, "pts": [[-50, 95], [-20, 92], [0, 94], [20, 92], [50, 95]]},
+      {"name": "frown", "both": true, "w": 2.2, "depth": 1.4, "pts": [[6, 30], [7, 40], [9, 50]]},
+      {"name": "chin", "both": false, "w": 4.0, "depth": 1.6, "pts": [[-22, -140], [0, -137], [22, -140]]},
+      {"name": "mouthDown", "both": true, "w": 2.6, "depth": 1.4, "pts": [[44, -110], [49, -120], [51, -134]]}
+    ]
+  },
+  "swells": {
+    "note": "each: centre [x, z] mm, radius mm, height mm (forward); mirrored",
+    "spots": [
+      {"name": "bag", "c": [52, -19], "r": 15, "h": 2.2},
+      {"name": "cheek", "c": [62, -62], "r": 24, "h": 1.5},
+      {"name": "hood", "c": [62, 17], "r": 14, "h": 2.0}
+    ]
+  },
+  "thumbMarks": {"count": 46, "seed": 7, "radiusM": [0.007, 0.013], "depthM": [0.00035, 0.0008]},
+  "brows": {
+    "note": "each brow: points along it from the nose end to the tail [x, z, half width] mm. His left brow (image right) sits higher on the sheet.",
+    "left": [[20.5, 41.5, 7.5], [41, 50.5, 7.5], [65.5, 56.5, 7.0], [85.5, 49.5, 5.5], [96, 33, 2.4]],
+    "right": [[-19.5, 40.5, 7.5], [-35.5, 47.5, 7.5], [-57, 52.5, 7.0], [-78, 46.5, 5.5], [-93.5, 31, 2.4]],
+    "thickM": 0.0034, "along": 30, "across": 8
+  },
+  "hair": {
+    "note": "the hair is a shell over the scalp. hairline: the edge of the hair on P2 as [y, z] mm (y back from the eye middle), walked from the front top round the temple, the sideburn, over and behind the ear to the nape; everything above and behind it is hair",
+    "hairline": [[-70, 114], [66, 114], [52, 60], [48, 8], [58, -24], [90, -24], [104, 2], [122, 20], [168, 16], [166, -60], [150, -118], [320, -118], [320, 320], [-70, 320]],
+    "edgeM": 0.004, "levels": 2, "groovePitchM": 0.011, "grooveDepthM": 0.0016, "tuckM": 0.0015
+  },
+  "toothpick": {
+    "note": "held between the lips left of the middle; the way it points [x, y, z]; metres",
+    "atX": 0.027, "dir": [0.6, -0.68, -0.26], "lengthM": 0.066, "insideM": 0.012, "radiusM": 0.0013, "sides": 8,
+    "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
+  },
+  "tongue": {"outTaperM": 0.03},
+  "colours": {
+    "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
+    "skin": [222, 168, 140], "hair": [34, 33, 34], "brow": [40, 36, 36], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+    "mouth_interior": [52, 20, 20], "eye": [236, 230, 218], "iris": [58, 36, 26], "pupil": [8, 7, 7], "toothpick": [214, 170, 112]
+  }
+}
