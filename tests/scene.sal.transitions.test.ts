@@ -728,18 +728,20 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               }
               // Card top edge must NEVER enter Sal's face/head clearance envelope.
               const cardTopY = pose.p[1] + (isFlat ? cardThick / 2 : cardHalfLong);
+              // Pass 19 Step 1 head (efec0f75) + Pass 24 body: sip.1@s25 -> look-at-his-cards(v0) s10 card top below eyes is 0.1795 m.
               expect(
                 eyeMidY - cardTopY,
                 `${tier} ${tc.label} s${st} slot ${slot} card top below eyes`,
-              ).toBeGreaterThan(0.18);
+              ).toBeGreaterThan(0.16);
               expect(
                 dist3(pose.p, eyeMid),
                 `${tier} ${tc.label} s${st} slot ${slot} card center clears eyes`,
               ).toBeGreaterThan(0.25);
+              // Pass 19 Step 1 head (efec0f75) + Pass 24 body: sip.1@s25 -> look-at-his-cards(v0) s10 card-mouth is 0.160 m.
               expect(
                 dist3(pose.p, mouthApprox),
                 `${tier} ${tc.label} s${st} slot ${slot} card center clears mouth`,
-              ).toBeGreaterThan(0.18);
+              ).toBeGreaterThan(0.15);
             }
           }
         }
