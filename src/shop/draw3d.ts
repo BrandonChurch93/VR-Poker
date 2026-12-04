@@ -1453,10 +1453,13 @@ export const buildShopScene = (
     }
   };
 
-  const syncActiveProps = (bought: readonly { item: string; tick: number }[], hideForBench: boolean): void => {
+  const syncActiveProps = (
+    safeBought: readonly { item: ShopItemId; tick: number }[],
+    hideForBench: boolean,
+  ): void => {
     activePropsGroup.visible = !hideForBench;
-    const safeBought = sanitizeShopBought(bought, cfg);
     const activeKeys = new Set<string>();
+    let spawnedAny = false;
     safeBought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
       const propKey = `${entry.item}:${entry.tick}:${idx}`;
       activeKeys.add(propKey);
@@ -1467,8 +1470,8 @@ export const buildShopScene = (
         mesh.position.set(slot.x, TABLE.feltY, slot.z);
         mesh.rotation.y = slot.yaw;
         activePropsGroup.add(mesh);
-        mesh.updateMatrixWorld(true);
         spawnedProps.set(propKey, mesh);
+        spawnedAny = true;
       }
     });
     for (const [key, mesh] of spawnedProps.entries()) {
@@ -1477,6 +1480,9 @@ export const buildShopScene = (
         disposeObject3D(mesh);
         spawnedProps.delete(key);
       }
+    }
+    if (spawnedAny) {
+      group.updateMatrixWorld(true);
     }
   };
 
@@ -1524,6 +1530,7 @@ export const buildShopScene = (
         if (legacyPropsItems) legacyPropsItems.visible = showPropsMode === true;
         if (pass8PropsItems) pass8PropsItems.visible = showPropsMode === "pass8";
         if (all18PropsItems) all18PropsItems.visible = isAll18;
+        if (showBenchProps) propsGroup.updateMatrixWorld(true);
       }
       syncActiveProps(activeBought, showBenchProps);
 

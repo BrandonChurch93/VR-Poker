@@ -88,8 +88,8 @@ const mergeByMaterial = (group: THREE.Group): THREE.Group => {
   }
 
   for (const m of passthrough) {
-    if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-    if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+    m.geometry.computeBoundingBox();
+    m.geometry.computeBoundingSphere();
     m.castShadow = true;
     m.receiveShadow = true;
     group.add(m);
