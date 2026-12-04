@@ -1,0 +1,18 @@
+{
+  "pass": "vince_scene_pass2",
+  "branch": "agent/scene-vince",
+  "commit": "52c163e43d97ad6ebe098ea5c6593a8675bda18b",
+  "commit_short": "52c163e4",
+  "clean_tree": true,
+  "plus_changes": false,
+  "timestamp_utc": "2026-12-04T16:58:32.494555+00:00",
+  "samples": 32,
+  "sheets": [
+    "vince_in_room_V1_V3.png",
+    "vince_seat_props_actions.png"
+  ],
+  "assets": {
+    "room_glb": "public/models/room/room.film.glb",
+    "vince_glb": "out/work/vince/vince-body.film.glb"
+  }
+}
