@@ -1,0 +1,1140 @@
+{
+  "probe": "a",
+  "siteDir": "/tmp/wt-call243-site/dist",
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "props": {
+        "pBottle": [
+          0.06,
+          0.88,
+          -0.1
+        ],
+        "pGlassNear": [
+          0.238,
+          0.7825,
+          0.328
+        ],
+        "pLighter": [
+          0.428,
+          0.7746999999999999,
+          0.277
+        ]
+      },
+      "cams": {
+        "lighter_close": {
+          "place": [
+            0.398,
+            0.96,
+            0.768
+          ],
+          "aim": [
+            0.149,
+            0.8,
+            0.114
+          ],
+          "fov": 36
+        },
+        "lighter_tight": {
+          "place": [
+            0.288,
+            0.9347,
+            0.497
+          ],
+          "aim": [
+            0.45799999999999996,
+            0.7646999999999999,
+            0.28700000000000003
+          ],
+          "fov": 28
+        },
+        "seat_felt": {
+          "place": [
+            0,
+            1.26,
+            0.9
+          ],
+          "aim": [
+            0,
+            0.74,
+            -0.08
+          ],
+          "fov": 48
+        }
+      },
+      "cases": {
+        "A0_baseline": {
+          "spec": {
+            "id": "A0_baseline",
+            "castShadow": true,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Carried 5a49c07f baseline (two detached patches on rail)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.002,
+            "normalBias": 0.012,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A0_baseline_rough_lighter_close.png",
+              "firstMs": 3855.7,
+              "warmMs": 3582.98,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A0_baseline_rough_lighter_tight.png",
+              "firstMs": 3444.7,
+              "warmMs": 3444.7,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A0_baseline_rough_seat_felt.png",
+              "firstMs": 3209.8,
+              "warmMs": 3209.8,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A0_noshadow": {
+          "spec": {
+            "id": "A0_noshadow",
+            "castShadow": false,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Lamp castShadow=false reference (zero shadow, zero acne)"
+          },
+          "applied": {
+            "castShadow": false,
+            "bias": -0.002,
+            "normalBias": 0.012,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A0_noshadow_rough_lighter_close.png",
+              "firstMs": 5658.9,
+              "warmMs": 3270.7,
+              "calls": 43,
+              "triangles": 60466,
+              "shadowMaps": 0
+            },
+            "lighter_tight": {
+              "file": "A0_noshadow_rough_lighter_tight.png",
+              "firstMs": 2484.2,
+              "warmMs": 2484.2,
+              "calls": 42,
+              "triangles": 58954,
+              "shadowMaps": 0
+            },
+            "seat_felt": {
+              "file": "A0_noshadow_rough_seat_felt.png",
+              "firstMs": 3439.8,
+              "warmMs": 3439.8,
+              "calls": 45,
+              "triangles": 61162,
+              "shadowMaps": 0
+            }
+          }
+        },
+        "A1_nb006": {
+          "spec": {
+            "id": "A1_nb006",
+            "castShadow": true,
+            "normalBias": 0.006,
+            "bias": -0.001,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: half normalBias (6 mm)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.001,
+            "normalBias": 0.006,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A1_nb006_rough_lighter_close.png",
+              "firstMs": 4331.9,
+              "warmMs": 3639.74,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A1_nb006_rough_lighter_tight.png",
+              "firstMs": 3386.1,
+              "warmMs": 3386.1,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A1_nb006_rough_seat_felt.png",
+              "firstMs": 3535.5,
+              "warmMs": 3535.5,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A2_nb003": {
+          "spec": {
+            "id": "A2_nb003",
+            "castShadow": true,
+            "normalBias": 0.003,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 3 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0005,
+            "normalBias": 0.003,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A2_nb003_rough_lighter_close.png",
+              "firstMs": 3851.3,
+              "warmMs": 3571.02,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A2_nb003_rough_lighter_tight.png",
+              "firstMs": 2426.4,
+              "warmMs": 2426.4,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A2_nb003_rough_seat_felt.png",
+              "firstMs": 2714.8,
+              "warmMs": 2714.8,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A3_nb002": {
+          "spec": {
+            "id": "A3_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 2 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0005,
+            "normalBias": 0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A3_nb002_rough_lighter_close.png",
+              "firstMs": 3383.5,
+              "warmMs": 3466.36,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A3_nb002_rough_lighter_tight.png",
+              "firstMs": 2915.1,
+              "warmMs": 2915.1,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A3_nb002_rough_seat_felt.png",
+              "firstMs": 2882.2,
+              "warmMs": 2882.2,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A4_nb001": {
+          "spec": {
+            "id": "A4_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0003,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 1 mm normalBias, -0.0003 bias, near=0.05"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0003,
+            "normalBias": 0.001,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A4_nb001_rough_lighter_close.png",
+              "firstMs": 3106.9,
+              "warmMs": 3586.32,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A4_nb001_rough_lighter_tight.png",
+              "firstMs": 3745.6,
+              "warmMs": 3745.6,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A4_nb001_rough_seat_felt.png",
+              "firstMs": 3440.4,
+              "warmMs": 3440.4,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A5_nb000_near005": {
+          "spec": {
+            "id": "A5_nb000_near005",
+            "castShadow": true,
+            "normalBias": 0,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 0 normalBias, -0.0005 bias, near=0.05 (acne check)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0005,
+            "normalBias": 0,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A5_nb000_near005_rough_lighter_close.png",
+              "firstMs": 3310.4,
+              "warmMs": 3869.26,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A5_nb000_near005_rough_lighter_tight.png",
+              "firstMs": 3597.3,
+              "warmMs": 3597.3,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A5_nb000_near005_rough_seat_felt.png",
+              "firstMs": 3588.7,
+              "warmMs": 3588.7,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A6_tight_nb002": {
+          "spec": {
+            "id": "A6_tight_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 2 mm normalBias, -0.0002 bias"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0002,
+            "normalBias": 0.002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A6_tight_nb002_rough_lighter_close.png",
+              "firstMs": 4332.3,
+              "warmMs": 3730.7,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A6_tight_nb002_rough_lighter_tight.png",
+              "firstMs": 2409.6,
+              "warmMs": 2409.6,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A6_tight_nb002_rough_seat_felt.png",
+              "firstMs": 3360.9,
+              "warmMs": 3360.9,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A7_tight_nb001": {
+          "spec": {
+            "id": "A7_tight_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 1 mm normalBias, -0.0001 bias"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0001,
+            "normalBias": 0.001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A7_tight_nb001_rough_lighter_close.png",
+              "firstMs": 4265.5,
+              "warmMs": 3594.98,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A7_tight_nb001_rough_lighter_tight.png",
+              "firstMs": 3351.5,
+              "warmMs": 3351.5,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A7_tight_nb001_rough_seat_felt.png",
+              "firstMs": 3351.6,
+              "warmMs": 3351.6,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A8_tight_nb0005": {
+          "spec": {
+            "id": "A8_tight_nb0005",
+            "castShadow": true,
+            "normalBias": 0.0005,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 0.5 mm normalBias, -0.0001 bias"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0001,
+            "normalBias": 0.0005,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A8_tight_nb0005_rough_lighter_close.png",
+              "firstMs": 3585,
+              "warmMs": 3528.34,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A8_tight_nb0005_rough_lighter_tight.png",
+              "firstMs": 3418.3,
+              "warmMs": 3418.3,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A8_tight_nb0005_rough_seat_felt.png",
+              "firstMs": 3271.7,
+              "warmMs": 3271.7,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A9_tight_nb000": {
+          "spec": {
+            "id": "A9_tight_nb000",
+            "castShadow": true,
+            "normalBias": 0,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum (near=0.35, far=3.5), 0 normalBias, -0.0001 bias (acne check)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0001,
+            "normalBias": 0,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A9_tight_nb000_rough_lighter_close.png",
+              "firstMs": 4181.1,
+              "warmMs": 3400.42,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A9_tight_nb000_rough_lighter_tight.png",
+              "firstMs": 3055.2,
+              "warmMs": 3055.2,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A9_tight_nb000_rough_seat_felt.png",
+              "firstMs": 3482,
+              "warmMs": 3482,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A10_tight_nb001_1k": {
+          "spec": {
+            "id": "A10_tight_nb001_1k",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 1024,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum, 1024 px shadow map (rough cost comparison)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0002,
+            "normalBias": 0.001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 1024,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A10_tight_nb001_1k_rough_lighter_close.png",
+              "firstMs": 3223.9,
+              "warmMs": 3445.36,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A10_tight_nb001_1k_rough_lighter_tight.png",
+              "firstMs": 3214.6,
+              "warmMs": 3214.6,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A10_tight_nb001_1k_rough_seat_felt.png",
+              "firstMs": 3064.6,
+              "warmMs": 3064.6,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A11_tight_nb001_4k": {
+          "spec": {
+            "id": "A11_tight_nb001_4k",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 4096,
+            "radius": 1.5,
+            "film": false,
+            "note": "Tight frustum, 4096 px shadow map (high-res cost comparison)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0001,
+            "normalBias": 0.001,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 4096,
+            "radius": 1.5,
+            "lampPos": [
+              0,
+              1.61,
+              0
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A11_tight_nb001_4k_rough_lighter_close.png",
+              "firstMs": 4248.6,
+              "warmMs": 4122.38,
+              "calls": 66,
+              "triangles": 81702,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A11_tight_nb001_4k_rough_lighter_tight.png",
+              "firstMs": 3275.7,
+              "warmMs": 3275.7,
+              "calls": 65,
+              "triangles": 80190,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A11_tight_nb001_4k_rough_seat_felt.png",
+              "firstMs": 3186,
+              "warmMs": 3186,
+              "calls": 68,
+              "triangles": 82398,
+              "shadowMaps": 1
+            }
+          }
+        }
+      }
+    },
+    "film": {
+      "tier": "film",
+      "props": {
+        "pBottle": [
+          0.06,
+          0.88,
+          -0.1
+        ],
+        "pGlassNear": [
+          0.238,
+          0.7825,
+          0.328
+        ],
+        "pLighter": [
+          0.428,
+          0.7746999999999999,
+          0.277
+        ]
+      },
+      "cams": {
+        "lighter_close": {
+          "place": [
+            0.398,
+            0.96,
+            0.768
+          ],
+          "aim": [
+            0.149,
+            0.8,
+            0.114
+          ],
+          "fov": 36
+        },
+        "lighter_tight": {
+          "place": [
+            0.288,
+            0.9347,
+            0.497
+          ],
+          "aim": [
+            0.45799999999999996,
+            0.7646999999999999,
+            0.28700000000000003
+          ],
+          "fov": 28
+        },
+        "seat_felt": {
+          "place": [
+            0,
+            1.26,
+            0.9
+          ],
+          "aim": [
+            0,
+            0.74,
+            -0.08
+          ],
+          "fov": 48
+        }
+      },
+      "cases": {
+        "A0_baseline": {
+          "spec": {
+            "id": "A0_baseline",
+            "castShadow": true,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Carried 5a49c07f baseline (two detached patches on rail)"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.002,
+            "normalBias": 0.012,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              -0.007418394778910909,
+              1.61,
+              -0.027188908549992157
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A0_baseline_film_lighter_close.png",
+              "firstMs": 69676.4,
+              "warmMs": 69676.4,
+              "calls": 1041,
+              "triangles": 7283554,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A0_baseline_film_lighter_tight.png",
+              "firstMs": 52064.7,
+              "warmMs": 52064.7,
+              "calls": 1025,
+              "triangles": 7227234,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A0_baseline_film_seat_felt.png",
+              "firstMs": 62311.8,
+              "warmMs": 62311.8,
+              "calls": 1073,
+              "triangles": 7367266,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A0_noshadow": {
+          "spec": {
+            "id": "A0_noshadow",
+            "castShadow": false,
+            "normalBias": 0.012,
+            "bias": -0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Lamp castShadow=false reference (zero shadow, zero acne)"
+          },
+          "applied": {
+            "castShadow": false,
+            "bias": -0.002,
+            "normalBias": 0.012,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              -0.007418394778910909,
+              1.61,
+              -0.027188908549992157
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A0_noshadow_film_lighter_close.png",
+              "firstMs": 60656.6,
+              "warmMs": 60656.6,
+              "calls": 673,
+              "triangles": 6587618,
+              "shadowMaps": 0
+            },
+            "lighter_tight": {
+              "file": "A0_noshadow_film_lighter_tight.png",
+              "firstMs": 26675.8,
+              "warmMs": 26675.8,
+              "calls": 657,
+              "triangles": 6531298,
+              "shadowMaps": 0
+            },
+            "seat_felt": {
+              "file": "A0_noshadow_film_seat_felt.png",
+              "firstMs": 19476.6,
+              "warmMs": 19476.6,
+              "calls": 705,
+              "triangles": 6671330,
+              "shadowMaps": 0
+            }
+          }
+        },
+        "A3_nb002": {
+          "spec": {
+            "id": "A3_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0005,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Config-only: 2 mm normalBias, -0.0005 bias, near=0.05"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0005,
+            "normalBias": 0.002,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              -0.007418394778910909,
+              1.61,
+              -0.027188908549992157
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A3_nb002_film_lighter_close.png",
+              "firstMs": 25455.8,
+              "warmMs": 25455.8,
+              "calls": 1041,
+              "triangles": 7283554,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A3_nb002_film_lighter_tight.png",
+              "firstMs": 21211.1,
+              "warmMs": 21211.1,
+              "calls": 1025,
+              "triangles": 7227234,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A3_nb002_film_seat_felt.png",
+              "firstMs": 24935.9,
+              "warmMs": 24935.9,
+              "calls": 1073,
+              "triangles": 7367266,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A4_nb001": {
+          "spec": {
+            "id": "A4_nb001",
+            "castShadow": true,
+            "normalBias": 0.001,
+            "bias": -0.0003,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": false,
+            "note": "Config-only: 1 mm normalBias, -0.0003 bias, near=0.05"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0003,
+            "normalBias": 0.001,
+            "near": 0.05,
+            "far": 7,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              -0.007418394778910909,
+              1.61,
+              -0.027188908549992157
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A4_nb001_film_lighter_close.png",
+              "firstMs": 48649.9,
+              "warmMs": 48649.9,
+              "calls": 1041,
+              "triangles": 7283554,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A4_nb001_film_lighter_tight.png",
+              "firstMs": 45156.5,
+              "warmMs": 45156.5,
+              "calls": 1025,
+              "triangles": 7227234,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A4_nb001_film_seat_felt.png",
+              "firstMs": 41480.5,
+              "warmMs": 41480.5,
+              "calls": 1073,
+              "triangles": 7367266,
+              "shadowMaps": 1
+            }
+          }
+        },
+        "A6_tight_nb002": {
+          "spec": {
+            "id": "A6_tight_nb002",
+            "castShadow": true,
+            "normalBias": 0.002,
+            "bias": -0.0002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "film": true,
+            "note": "Tight frustum (near=0.35, far=3.5), 2 mm normalBias, -0.0002 bias"
+          },
+          "applied": {
+            "castShadow": true,
+            "bias": -0.0002,
+            "normalBias": 0.002,
+            "near": 0.35,
+            "far": 3.5,
+            "mapPx": 2048,
+            "radius": 1.5,
+            "lampPos": [
+              -0.007418394778910909,
+              1.61,
+              -0.027188908549992157
+            ],
+            "lampAngleDeg": 38,
+            "lampIntensity": 4.10736
+          },
+          "shots": {
+            "lighter_close": {
+              "file": "A6_tight_nb002_film_lighter_close.png",
+              "firstMs": 57278,
+              "warmMs": 57278,
+              "calls": 1041,
+              "triangles": 7283554,
+              "shadowMaps": 1
+            },
+            "lighter_tight": {
+              "file": "A6_tight_nb002_film_lighter_tight.png",
+              "firstMs": 42446.1,
+              "warmMs": 42446.1,
+              "calls": 1025,
+              "triangles": 7227234,
+              "shadowMaps": 1
+            },
+            "seat_felt": {
+              "file": "A6_tight_nb002_film_seat_felt.png",
+              "firstMs": 22567.8,
+              "warmMs": 22567.8,
+              "calls": 1073,
+              "triangles": 7367266,
+              "shadowMaps": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
