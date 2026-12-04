@@ -330,7 +330,9 @@ const HELPER = `
       rig.root.visible = true;
       const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl);
       rig.root.updateMatrixWorld(true);
-      out.push({ side: h.side, grip: h.grip || null, tipErrs, inside: hb.inside(rig) });
+      const all = hb.bones(rig), joints = {};
+      for (const k of ['wrist', 'thumb-tip', 'index-finger-tip', 'middle-finger-tip', 'ring-finger-tip', 'pinky-finger-tip', 'middle-finger-phalanx-proximal']) if (all[k]) joints[k] = all[k].map((x) => Number(x.toFixed(5)));
+      out.push({ side: h.side, grip: h.grip || null, tipErrs, inside: hb.inside(rig), joints });
     }
     return out;
   };
@@ -370,7 +372,7 @@ const HELPER = `
     }
     return res;
   };
-  /** Where a room point falls in the picture, pixels (for the sheets and the sums). */
+  /** Where each bone of a hand is in the room now. */
   hb.bones = (rig) => { const o = {}; const V = rig.root.position.constructor; for (const [k, b] of Object.entries(rig.bones)) { const p = new V(); b.getWorldPosition(p); o[k] = [p.x, p.y, p.z]; } return o; };
 })();
 `;
