@@ -21,18 +21,45 @@ export const HAND = {
   ],
   /** Radians of bend at full curl, knuckle then the two finger joints. */
   bend: [1.2, 1.3, 0.6],
-  thumbBase: [0.024, -0.012, -0.018] as Vec3,
-  thumbStraight: [0.56, -0.18, -0.81] as Vec3,
+  /** Natural MCP adduction (rad around wrist [0, t, 0]) as fingers close into a fist (index..pinky). */
+  fistAdduct: [0.105, 0.032, -0.072, -0.145],
+  thumbBase: [0.026, -0.012, -0.014] as Vec3,
+  thumbStraight: [0.60, -0.18, -0.78] as Vec3,
   thumbClose: [-0.78, -0.62, -0.05] as Vec3,
-  thumbBones: [0.035, 0.028, 0.024],
+  thumbBones: [0.030, 0.024, 0.017],
   thumbBend: [0.95, 1.85],
+  /** Smooth thumb CMC/MCP/IP opposition (curl 0..0.45, O-pinch) and medial fist wrap (curl 0.45..0.60, across fore & middle). */
+  thumbOpp: { cmcX: 0.40, cmcY: 0.45, mcpX: 0.0, mcpY: 0.06, ipX: -0.80, ipY: 0.25 },
+  thumbWrap: { cmcX: 0.48, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: 0.10, ipY: 0.48 },
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
 } as const;
 export const FINGER_BEND_TOTAL = HAND.bend[0] + HAND.bend[1] + HAND.bend[2];
 
-const fingerDir = (angle: number): Vec3 => [0, -Math.sin(angle), -Math.cos(angle)];
+const smoothstep01 = (x: number): number => {
+  const u = Math.max(0, Math.min(1, x));
+  return u * u * (3 - 2 * u);
+};
+
+/** Smooth MCP adduction angle (rad around wrist [0, t, 0]) for finger 1..4 at `curl`. Zero for open/rest (curl <= 0.35). */
+export const fingerAdductAngle = (finger: number, curl: number): number =>
+  smoothstep01((curl - 0.35) / 0.55) * HAND.fistAdduct[finger - 1];
+
+/** Thumb CMC, MCP and IP wrist-space rotation angles (rad) for `curl` in [0, 1]. */
+export const thumbJointAngles = (curl: number) => {
+  const c = clamp01(curl);
+  const opp = Math.min(c / 0.45, 1);
+  const wrap = smoothstep01((c - 0.45) / 0.15);
+  return {
+    cmcX: opp * HAND.thumbOpp.cmcX + wrap * HAND.thumbWrap.cmcX,
+    cmcY: opp * HAND.thumbOpp.cmcY + wrap * HAND.thumbWrap.cmcY,
+    mcpX: opp * HAND.thumbOpp.mcpX + wrap * HAND.thumbWrap.mcpX,
+    mcpY: opp * HAND.thumbOpp.mcpY + wrap * HAND.thumbWrap.mcpY,
+    ipX: opp * HAND.thumbOpp.ipX + wrap * HAND.thumbWrap.ipX,
+    ipY: opp * HAND.thumbOpp.ipY + wrap * HAND.thumbWrap.ipY,
+  };
+};
 
 /** The four points of a finger (index 1 to little 4) in the hand's frame: knuckle, two joints, tip. */
 export const fingerChain = (side: HandSide, finger: number, curl: number): Vec3[] => {
@@ -40,12 +67,14 @@ export const fingerChain = (side: HandSide, finger: number, curl: number): Vec3[
   const i = finger - 1;
   const b = HAND.bones[i];
   const knuckle: Vec3 = [t * HAND.knuckleX[i], 0, HAND.knuckleZ];
+  const qAdd = qAxis([0, t, 0], fingerAdductAngle(finger, curl));
+  const seg = (a: number, length: number): Vec3 => rot(qAxis([-1, 0, 0], a), rot(qAdd, [0, 0, -length]));
   const a1 = curl * HAND.bend[0];
   const a2 = a1 + curl * HAND.bend[1];
   const a3 = a2 + curl * HAND.bend[2];
-  const j1 = add(knuckle, scale(fingerDir(a1), b[0]));
-  const j2 = add(j1, scale(fingerDir(a2), b[1]));
-  return [knuckle, j1, j2, add(j2, scale(fingerDir(a3), b[2]))];
+  const j1 = add(knuckle, seg(a1, b[0]));
+  const j2 = add(j1, seg(a2, b[1]));
+  return [knuckle, j1, j2, add(j2, seg(a3, b[2]))];
 };
 
 const thumbFrame = (side: HandSide) => {
@@ -57,27 +86,37 @@ const thumbFrame = (side: HandSide) => {
 };
 /** The four points of the thumb in the hand's frame: base, two joints, tip. */
 export const thumbChain = (side: HandSide, curl: number): Vec3[] => {
-  const { d0, d1, base } = thumbFrame(side);
-  const dir = (a: number) => add(scale(d0, Math.cos(a)), scale(d1, Math.sin(a)));
-  const j1 = add(base, scale(d0, HAND.thumbBones[0]));
-  const j2 = add(j1, scale(dir(curl * HAND.thumbBend[0]), HAND.thumbBones[1]));
-  return [base, j1, j2, add(j2, scale(dir(curl * HAND.thumbBend[1]), HAND.thumbBones[2]))];
+  const t = THUMB_SIDE(side);
+  const { d0, base } = thumbFrame(side);
+  const a = thumbJointAngles(curl);
+  const q1 = qMul(qAxis([-1, 0, 0], a.cmcX), qAxis([0, t, 0], a.cmcY));
+  const q2 = qMul(qMul(qAxis([-1, 0, 0], a.mcpX), qAxis([0, t, 0], a.mcpY)), q1);
+  const q3 = qMul(qMul(qAxis([-1, 0, 0], a.ipX), qAxis([0, t, 0], a.ipY)), q2);
+  const j1 = add(base, scale(rot(q1, d0), HAND.thumbBones[0]));
+  const j2 = add(j1, scale(rot(q2, d0), HAND.thumbBones[1]));
+  return [base, j1, j2, add(j2, scale(rot(q3, d0), HAND.thumbBones[2]))];
 };
 
-/** The curls of thumb and index at which their pads first touch (gap >= 2 * tipRadius, open O-ring behind them). */
+/** The curls of thumb and index at which their pads meet at one spot (gap >= 2 * tipRadius) with an open O-ring behind them. */
 const findPinch = () => {
   const target = 2 * HAND.tipRadius;
-  let best = { thumb: 1, index: 0.5, gap: Infinity, score: Infinity };
+  let best = { thumb: 0.48, index: 0.81, gap: Infinity, score: -Infinity };
   for (let a = 0; a <= 100; a++)
-    for (let b = 0; b <= 100; b++) {
-      const gap = dist(thumbChain("right", a / 100)[3], fingerChain("right", 1, b / 100)[3]);
-      if (gap >= target && gap <= target + 0.0008) {
-        const score = a / 100 + b / 100 + 0.35 * Math.abs(a / 100 - b / 100);
-        if (score < best.score) best = { thumb: a / 100, index: b / 100, gap, score };
-      }
+    for (let b = 0; b <= 72; b++) {
+      const th = thumbChain("right", a / 100);
+      const ix = fingerChain("right", 1, b / 100);
+      const gap = dist(th[3], ix[3]);
+      if (gap < target || gap > target + 0.0012) continue;
+      const thDir = norm(sub(th[3], th[2]));
+      const ixDir = norm(sub(ix[3], ix[2]));
+      const angDeg = Math.acos(Math.max(-1, Math.min(1, dot(thDir, ixDir)))) * (180 / Math.PI);
+      const dxMm = Math.abs(th[3][0] - ix[3][0]) * 1000;
+      if (angDeg < 110 || dxMm > 4) continue;
+      const score = angDeg - dxMm * 5 - Math.abs(gap - target) * 5000;
+      if (score > best.score) best = { thumb: a / 100, index: b / 100, gap, score };
     }
   if (best.gap < Infinity) return { thumb: best.thumb, index: best.index, gap: best.gap };
-  let fallback = { thumb: 1, index: 0.5, gap: Infinity };
+  let fallback = { thumb: 0.48, index: 0.81, gap: Infinity };
   for (let a = 0; a <= 100; a++)
     for (let b = 0; b <= 100; b++) {
       const gap = dist(thumbChain("right", a / 100)[3], fingerChain("right", 1, b / 100)[3]);
@@ -89,16 +128,24 @@ export const PINCH = findPinch();
 /** The gap between thumb tip and index tip of an open hand of this model. */
 export const OPEN_GAP = dist(thumbChain("right", 0)[3], fingerChain("right", 1, 0)[3]);
 
-/** The curls the fingers really show: a pinch brings thumb and index together whatever their own curl says. */
+/** The curls the fingers really show: a pinch brings thumb and index together whatever their own curl says, and thumb/index tips never pass into each other (< 2 * tipRadius). */
 export const shownCurls = (pinch: number, curl: FiveFingers): FiveFingers => {
   const p = clamp01(pinch);
-  return [
-    curl[0] + (PINCH.thumb - curl[0]) * p,
-    curl[1] + (PINCH.index - curl[1]) * p,
-    clamp01(curl[2]),
-    clamp01(curl[3]),
-    clamp01(curl[4]),
-  ];
+  let tc = clamp01(curl[0] + (PINCH.thumb - curl[0]) * p);
+  let ic = clamp01(curl[1] + (PINCH.index - curl[1]) * p);
+  const minGap = 2 * HAND.tipRadius;
+  if (dist(thumbChain("right", tc)[3], fingerChain("right", 1, ic)[3]) < minGap) {
+    // Gently pull index back until thumb and index pads stay clear (>= 2 * tipRadius)
+    let lo = 0;
+    let hi = ic;
+    for (let k = 0; k < 16; k++) {
+      const mid = (lo + hi) * 0.5;
+      if (dist(thumbChain("right", tc)[3], fingerChain("right", 1, mid)[3]) < minGap) hi = mid;
+      else lo = mid;
+    }
+    ic = lo;
+  }
+  return [tc, ic, clamp01(curl[2]), clamp01(curl[3]), clamp01(curl[4])];
 };
 
 export interface HandPoints {

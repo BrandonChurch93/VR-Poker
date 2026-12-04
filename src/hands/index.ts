@@ -19,5 +19,6 @@ export { fakeTable, type FakeTable } from "./fake-table";
 export { handsBench, clearances, skinDepth, thumbFromSeat, underFelt, type Bench } from "./bench";
 export { handsTuning } from "./tuning";
 export { HAND, JOINT, handPoints, jointsOf } from "./skeleton";
+export { captureClayHandRest, poseClayHand, CLAY_FINGERS, type ClayHandRig } from "./clay-pose";
 export * from "./table-port";
 export * from "./watch";

@@ -86,17 +86,17 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     const body = gripBody(shape);
     if (shape.kind === "fan") {
       // Fan plate sits 50 mm below the cards' middles (table-port.ts FAN_PLATE_BELOW_MIDDLES_M),
-      // so place the plate near z = -80 mm, y = -39.5 mm: thumb pad presses the front face (-y)
+      // so place the plate near z = -92 mm, y = -56.2 mm: thumb pad presses the front face (-y)
       // without cutting any card edge, while index/middle/ring support the back face (+y) with zero air gap.
-      const held: Vec3 = [t * 0.034, -0.0395, -0.084];
-      const thumb = 0.66;
-      const index = 0.248;
+      const held: Vec3 = [t * 0.034, -0.042, -0.092];
+      const thumb = 0.46;
+      const index = 0.26;
       const tip = thumbChain(side, thumb)[3];
       return {
         name,
         twoStage: true,
         thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
-        curl: [thumb, index, 0.216, 0.275, 0.9],
+        curl: [thumb, index, 0.22, 0.28, 0.9],
         pinch: 0,
         thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
       };
@@ -104,9 +104,9 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     if (shape.kind === "card") {
       // Single card held between opposing pads: thumb pad on front face (-y), index pad on back face (+y),
       // kept within 20 mm of pinchPointLocal so pull-from-fan reaches cleanly within grabReachM.
-      const held: Vec3 = [t * 0.046, -0.0408, -0.114];
-      const thumb = 0.65;
-      const index = 0.26;
+      const held: Vec3 = [t * 0.036, -0.0415, -0.103];
+      const thumb = 0.24;
+      const index = 0.64;
       const tip = thumbChain(side, thumb)[3];
       return {
         name,
@@ -120,15 +120,15 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     if (shape.kind === "chip") {
       // Poker chip pinched cleanly face-to-face between opposing thumb and index pads,
       // extending palmar-outward (-y/-z) so all phalanges j0..j3 stay clear with zero interpenetration.
-      const thumb = 0.59;
-      const index = 0.45;
+      const thumb = 0.46;
+      const index = 0.52;
       const thTip = thumbChain(side, thumb)[3];
       const ixTip = fingerChain(side, 1, index)[3];
       const axis = norm(sub(ixTip, thTip));
       const mid = scale(add(thTip, ixTip), 0.5);
       const want: Vec3 = [0, -1, -0.4];
       const inPlaneOut = norm(sub(want, scale(axis, dot(want, axis))));
-      const held = add(mid, scale(inPlaneOut, body.radius * 0.6));
+      const held = add(mid, scale(inPlaneOut, body.radius * 0.55));
       return {
         name,
         twoStage: true,
