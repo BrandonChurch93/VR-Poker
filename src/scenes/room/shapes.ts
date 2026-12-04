@@ -433,6 +433,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       for (const mesh of list) parts[SHAPE_PARTS[mesh.name]].add(mesh);
       continue;
     }
+    for (const m of list) {
+      if (m.geometry !== shapes.meshes.get(m.name)?.geometry) m.geometry.dispose();
+    }
     const mesh = new THREE.Mesh(joined, list[0].material);
     mesh.receiveShadow = list[0].receiveShadow;
     mesh.name = list.map((m) => m.name).join("+");
@@ -551,7 +554,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     const at = (now: number, then: number | undefined) => (then === undefined ? now : mix(now, then, s));
 
     // The fan: its angle at the tick, and on by its own speed inside the shutter (the angle wraps, so it is not mixed).
-    rotor.rotation.y = room.fan.angle + (room.fan.speed * s) / hz;
+    rotor.rotation.y = room.fan.angle + (room.fan.on ? (room.fan.speed * s) / hz : 0);
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
     const swing = at(room.lamp.swing, next?.lamp.swing);
