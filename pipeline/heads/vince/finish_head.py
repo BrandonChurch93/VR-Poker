@@ -134,6 +134,88 @@ shapes = {k: d[keep] for k, d in shapes.items()}
 skin = part == "skin"
 REC["eyes"] = {s: {"centreM": [round(float(x), 5) for x in e["c"]], "radiusM": e["r"], "lidPoints": e["lidPoints"], "templateFrontM": e["templateFrontM"]} for s, e in eyes.items()}
 
+# ------------------------------------------------------------------ finer skin where the clay is creased
+# The template's skin has an edge every 3 mm or so; a crease 4 mm wide cannot be cut in it. The faces that lie within
+# bandM of a groove or of a dome's rim are each split in four (a point on every edge, one in the middle); a face beside
+# them that got a point on an edge is fanned from its middle, so the skin stays one closed sheet. A new point is the mean
+# of the points it lies between, in the rest and in every shape, so no shape changes.
+def _seg_dist(P2, pts):
+    best = np.full(len(P2), np.inf)
+    for a, b in zip(pts[:-1], pts[1:]):
+        ab = b - a
+        t = np.clip(((P2 - a) @ ab) / (ab @ ab), 0, 1)
+        best = np.minimum(best, np.linalg.norm(P2 - (a + t[:, None] * ab), axis=1))
+    return best
+
+
+RF = SC["finer"]
+near = np.full(len(V), np.inf)
+xz_all = V[:, [0, 2]]
+for g in SC["grooves"]["lines"]:
+    if g["name"] in RF["notFor"]:
+        continue
+    for sgn in ((1, -1) if g["both"] else (1,)):
+        near = np.minimum(near, _seg_dist(xz_all, np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])))
+for dm in SC["domes"]["spots"]:
+    for sgn in (1, -1):
+        c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
+        rho = np.sqrt(((xz_all[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz_all[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2)
+        near = np.minimum(near, np.abs(rho - 1) * dm["halfHigh"] * 1e-3)
+want = skin & (near < RF["bandM"]) & (V[:, 1] < RF["frontOfYM"])
+n0 = len(V)
+edge_pt, new_par = {}, []
+
+
+def _mid(a, b):
+    key = (a, b) if a < b else (b, a)
+    if key not in edge_pt:
+        edge_pt[key] = n0 + len(new_par); new_par.append(key)
+    return edge_pt[key]
+
+
+split = [len(p) in (3, 4) and all(want[i] for i in p) for p in polys]
+out_polys = []
+for p, sp_ in zip(polys, split):
+    if not sp_:
+        continue
+    n = len(p)
+    m = [_mid(p[k], p[(k + 1) % n]) for k in range(n)]
+    if n == 4:
+        c = n0 + len(new_par); new_par.append(tuple(p))
+        out_polys += [(p[k], m[k], c, m[k - 1]) for k in range(4)]
+    else:
+        out_polys += [(p[0], m[0], m[2]), (m[0], p[1], m[1]), (m[2], m[1], p[2]), (m[0], m[1], m[2])]
+fanned = 0
+for p, sp_ in zip(polys, split):
+    if sp_:
+        continue
+    n = len(p)
+    loop = []
+    for k in range(n):
+        loop.append(p[k])
+        a, b = p[k], p[(k + 1) % n]
+        key = (a, b) if a < b else (b, a)
+        if key in edge_pt:
+            loop.append(edge_pt[key])
+    if len(loop) == n:
+        out_polys.append(p)
+    else:
+        c = n0 + len(new_par); new_par.append(tuple(p)); fanned += 1
+        out_polys += [(c, loop[k], loop[(k + 1) % len(loop)]) for k in range(len(loop))]
+
+
+def _grown(A):
+    return np.concatenate([A, np.array([A[list(par)].mean(0) for par in new_par]).reshape((len(new_par),) + A.shape[1:])]) if new_par else A
+
+
+V, common = _grown(V), _grown(common)
+shapes = {k: _grown(d) for k, d in shapes.items()}
+part = np.concatenate([part, np.array(["skin"] * len(new_par), dtype=object)])
+polys = out_polys
+skin = part == "skin"
+REC["finer"] = {"facesSplit": int(sum(split)), "facesFanned": fanned, "pointsAdded": len(new_par), "skinPointsBefore": int((part[:n0] == "skin").sum()), "bandM": RF["bandM"]}
+lap(f"finer skin: {len(new_par)} points added")
+
 # ------------------------------------------------------------------ the tongue: the template's lies inside its one-piece gums
 tb = SPEECH["tongue"]["box"]
 tng = (part == "gums") & (np.abs(common[:, 0]) < tb["xHalf"]) & (common[:, 1] > tb["yFront"]) & (common[:, 1] < tb["yBack"]) & \
@@ -581,7 +663,7 @@ quad_on = inside[:-1, :-1] | inside[1:, :-1] | inside[:-1, 1:] | inside[1:, 1:]
 used = np.zeros((nrow, Mc), dtype=bool)
 used[:-1, :-1] |= quad_on; used[1:, :-1] |= quad_on; used[:-1, 1:] |= quad_on; used[1:, 1:] |= quad_on
 gid = np.arange(nrow * Mc).reshape(nrow, Mc)
-slid = 0
+slid, lipped = 0, set()
 for i, j in zip(*np.where(used & ~inside)):
     best = None
     for ring in (((1, 0), (-1, 0), (0, 1), (0, -1)), ((1, 1), (1, -1), (-1, 1), (-1, -1))):       # along a row or a column before a diagonal
@@ -604,6 +686,18 @@ for i, j in zip(*np.where(used & ~inside)):
             lo = mid
     gth[k], gjj[k] = gth[k] + lo * (gth[best] - gth[k]), gjj[k] + lo * (gjj[best] - gjj[k])
     slid += 1
+    # the hair's lip: the point inside is drawn up to lipM from the hairline, so the hair rises steeply from its edge
+    if best not in lipped and gsd[best] > Hh["lipM"]:
+        lo2, hi2 = 0.0, 1.0                                 # 0 = the inside point where it stands, 1 = the point on the hairline
+        for _ in range(7):
+            mid = (lo2 + hi2) / 2
+            q_, _, _ = scalp_at(np.array([gth[best] + mid * (gth[k] - gth[best])]), np.array([gjj[best] + mid * (gjj[k] - gjj[best])]))
+            if hair_sd(q_)[0] > Hh["lipM"]:
+                lo2 = mid
+            else:
+                hi2 = mid
+        gth[best], gjj[best] = gth[best] + lo2 * (gth[k] - gth[best]), gjj[best] + lo2 * (gjj[k] - gjj[best])
+        lipped.add(best)
 Q, dv, Rs = scalp_at(gth, gjj)
 sdq = np.maximum(hair_sd(Q), 0.0)
 sdq[~inside.reshape(-1)] = 0.0
@@ -622,7 +716,7 @@ q = hf[len(hf) // 2]
 if np.cross(hv[q[1]] - hv[q[0]], hv[q[2]] - hv[q[0]]) @ (hv[q[0]] - Ch) < 0:
     hf = [f[::-1] for f in hf]
 add_part(hv, hf, "hair", COL["hair"], None)
-REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid,
+REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
                "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
 under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012

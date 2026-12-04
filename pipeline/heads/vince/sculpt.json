@@ -5,17 +5,17 @@
   "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "irisHalfAngleDeg": 18.5, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm read off a COPY of F2's rest panel; mirrored when 'both', else as drawn (his left is +x). A groove also raises a low ridge on both its sides. dark: how far the clay's colour is darkened in the groove's bed (0..1).",
-    "dark": 0.22, "ridge": 0.15,
+    "dark": 0.22, "ridge": 0.2,
     "lines": [
-      {"name": "nasolabial", "both": false, "w": 4.6, "depth": 7.0, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
-      {"name": "nasolabialRight", "both": false, "w": 4.6, "depth": 7.0, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
+      {"name": "nasolabial", "both": false, "w": 3.2, "depth": 6.5, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
+      {"name": "nasolabialRight", "both": false, "w": 3.2, "depth": 6.5, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
       {"name": "cheekFold", "both": true, "w": 4.5, "depth": 2.2, "pts": [[70, -58], [77, -72], [79, -88], [75, -108]]},
-      {"name": "lidCrease", "both": true, "w": 4.2, "depth": 5.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
-      {"name": "bag", "both": true, "w": 5.0, "depth": 6.5, "pts": [[19, -16], [25, -27], [36, -36], [52, -41], [68, -39], [82, -31], [93, -19]]},
-      {"name": "crow", "both": true, "w": 3.6, "depth": 2.0, "pts": [[84, -1], [94, -5], [104, -11]]},
+      {"name": "lidCrease", "both": true, "w": 2.8, "depth": 5.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
+      {"name": "bag", "both": true, "w": 3.0, "depth": 6.0, "pts": [[19, -16], [25, -27], [36, -36], [52, -41], [68, -39], [82, -31], [93, -19]]},
+      {"name": "crow", "both": true, "w": 2.2, "depth": 2.6, "pts": [[84, -1], [94, -5], [104, -11]]},
       {"name": "forehead1", "both": false, "w": 4.6, "depth": 2.6, "pts": [[-66, 78], [-45, 76], [-22, 72], [0, 69], [22, 72], [45, 76], [66, 78]]},
       {"name": "forehead2", "both": false, "w": 4.2, "depth": 1.8, "pts": [[-50, 93], [-25, 90], [0, 86], [25, 90], [50, 93]]},
-      {"name": "frown", "both": true, "w": 3.8, "depth": 3.0, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
+      {"name": "frown", "both": true, "w": 2.6, "depth": 3.8, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
       {"name": "noseRoot", "both": false, "w": 3.0, "depth": 1.6, "pts": [[-9, 21], [0, 19], [9, 21]]},
       {"name": "chinCrease", "both": false, "w": 4.5, "depth": 2.6, "pts": [[-26, -158], [-12, -161], [0, -162], [12, -161], [26, -158]]},
       {"name": "underLip", "both": false, "w": 5.0, "depth": 2.2, "pts": [[-28, -131], [0, -135], [28, -131]]},
@@ -39,6 +39,7 @@
       {"name": "chinBall", "c": [0, -174], "r": 20, "h": 1.8}
     ]
   },
+  "finer": {"note": "skin faces within bandM (in the front view) of a groove or a dome's rim are split in four before the sculpt; notFor: grooves that are soft enough for the template's own points", "bandM": 0.005, "frontOfYM": 0.075, "notFor": ["cheekFold", "forehead1", "forehead2", "underLip", "chinCrease", "mouthDown"]},
   "domes": {
     "note": "each: centre [x, z] mm, half width and half height mm, height mm, steep (0.5 = a ball's own rim, 1 = a soft mound); mirrored. The eye's dome is the mound F2 shows between the crease over the lid and the crease under the bag; its rim lies on those two grooves.",
     "spots": [{"name": "eyeMound", "c": [58, -7], "halfWide": 43, "halfHigh": 35, "h": 5.5, "steep": 0.6, "carriesEye": true}]
@@ -71,8 +72,8 @@
     "hairlineFrontNote": "the same edge as F2's rest panel shows it, as [distance from the middle, z] mm: the dip in the middle, the square corners, down the temples. The front of the head (y under frontUntilYM[0]) follows this, the back (y over frontUntilYM[1]) follows the profile's, between them a blend.",
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
-    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.006, "columnsAStrand": 2, "rowStepDeg": 5, "seed": 11, "grooveDepthM": 0.0034, "wander": 0.35,
-    "thickMostM": 0.042, "thickSideM": 0.02, "thickLeastM": 0.005, "edgeM": 0.009, "tuckM": 0.0015
+    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 6, "seed": 11, "grooveDepthM": 0.0034, "wander": 0.35,
+    "thickMostM": 0.042, "thickSideM": 0.013, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
   },
   "jaw": {
     "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
