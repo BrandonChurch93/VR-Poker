@@ -13,6 +13,11 @@ import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
 import salPlaces from "../src/scenes/sal/built/places.json";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
+import { cardsAt, dealCard, makeDeck, salCardPoseFor, salLaysCardsDown, pickUpRow, holdPoseOf } from "../src/scenes/table/cards";
+import { system as tableSystem } from "../src/scenes/table";
+import { TABLE } from "../src/scenes/table/layout";
+import { cardOf } from "../src/game/cards";
+import { clockNumbers } from "../src/core/config";
 import { buildSmoke, type LightsNow } from "../src/world";
 
 const withPublicMen = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -228,6 +233,154 @@ describe("Call 252 (M160): Sal cigar-smoke continuity across sip.3 (0..41) and l
       man.drawAt(world, 104, { play: { name: "sal.action.sip.3", step: 26 } });
       const tipReturnAfter = builtCigarTip()!;
       expect(dist3(tipReturnBefore, tipReturnAfter)).toBeLessThan(1e-4);
+    });
+  });
+
+  it("lays Sal's card fan flat on the felt during sip.1..3 and deck actions, keeping it out of his face/mouth while holding it cleanly at rest and lean-back.1..3", async () => {
+    await withPublicMen(async () => {
+      const root = new THREE.Group();
+      await builtSal({
+        site: "/",
+        files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+        load: () => joinFromDisk("film"),
+      })(SAL, { tier: "film", root } as never, { config } as never);
+
+      const man = builtState().man!;
+      const world = emptyWorld(config, 2);
+      const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+      still.head = { yaw: 0, pitch: 0, roll: 0 };
+      still.shoulders = { yaw: 0 };
+      still.breath = { ...still.breath, chest: 0 };
+
+      const holdL = new THREE.Vector3();
+      const eyeL = new THREE.Vector3();
+      const eyeR = new THREE.Vector3();
+      const chest = man.root.getObjectByName("chest")!;
+      const chestPos = new THREE.Vector3();
+      const k = 4;
+
+      // 1. sip.1..3, deal.1..3, deal-the-draw.1..3: cards must lie flat face-down on the felt, never near his face/mouth
+      const laidDownCases = [
+        { action: "sip", variant: 0, clip: "sal.action.sip.1" },
+        { action: "sip", variant: 1, clip: "sal.action.sip.2" },
+        { action: "sip", variant: 2, clip: "sal.action.sip.3" },
+        { action: "deal", variant: 0, clip: "sal.action.deal.1" },
+        { action: "deal", variant: 1, clip: "sal.action.deal.2" },
+        { action: "deal", variant: 2, clip: "sal.action.deal.3" },
+        { action: "deal the draw", variant: 0, clip: "sal.action.deal-the-draw.1" },
+        { action: "deal the draw", variant: 1, clip: "sal.action.deal-the-draw.2" },
+        { action: "deal the draw", variant: 2, clip: "sal.action.deal-the-draw.3" },
+      ] as const;
+
+      for (const tc of laidDownCases) {
+        const clip = man.clips.get(tc.clip)!;
+        expect(clip, `clip ${tc.clip}`).toBeDefined();
+        for (let s = 0; s < clip.steps; s++) {
+          const tick = 100 + s * k;
+          world.men.Sal.action = tc.action;
+          world.men.Sal.variant = tc.variant;
+          world.men.Sal.actionSince = 100;
+          world.men.Sal.actionUntil = 100 + clip.steps * k;
+
+          expect(salLaysCardsDown(world.men.Sal, tick), `${tc.clip}@${s} lays cards down`).toBe(true);
+          man.drawAt(world, tick, { play: { name: tc.clip, step: s }, face: still });
+          man.body.holds.L.getWorldPosition(holdL);
+          man.head.eyes.left!.getWorldPosition(eyeL);
+          man.head.eyes.right!.getWorldPosition(eyeR);
+          const mouth: [number, number, number] = [
+            (eyeL.x + eyeR.x) * 0.5,
+            (eyeL.y + eyeR.y) * 0.5 - 0.055,
+            (eyeL.z + eyeR.z) * 0.5 + 0.02,
+          ];
+
+          for (let i = 0; i < 5; i++) {
+            const pose = salCardPoseFor(world.men.Sal, tick, [holdL.x, holdL.y, holdL.z], i, i, 5);
+            // Flat on the felt (well below face/mouth)
+            expect(pose.p[1], `${tc.clip}@${s} card ${i} on felt`).toBeLessThan(TABLE.feltY + 0.01);
+            expect(pose.p[1], `${tc.clip}@${s} card ${i} above felt`).toBeGreaterThanOrEqual(TABLE.feltY);
+            // Far outside Sal's face/mouth bounding zone (> 300 mm clearance)
+            expect(dist3(pose.p, mouth), `${tc.clip}@${s} card ${i} mouth clearance`).toBeGreaterThan(0.3);
+          }
+        }
+      }
+
+      // 2. idle-at-the-table.1 (rest) and lean-back.1..3: card fan stays held cleanly in left hand, clear of face, chest, and felt
+      const heldCases = [
+        { action: "idle", variant: 0, clip: "sal.action.idle-at-the-table.1" },
+        { action: "lean back", variant: 0, clip: "sal.action.lean-back.1" },
+        { action: "lean back", variant: 1, clip: "sal.action.lean-back.2" },
+        { action: "lean back", variant: 2, clip: "sal.action.lean-back.3" },
+      ] as const;
+
+      for (const tc of heldCases) {
+        const clip = man.clips.get(tc.clip)!;
+        expect(clip, `clip ${tc.clip}`).toBeDefined();
+        for (let s = 0; s < clip.steps; s++) {
+          const tick = 500 + s * k;
+          world.men.Sal.action = tc.action;
+          world.men.Sal.variant = tc.variant;
+          world.men.Sal.actionSince = 500;
+          world.men.Sal.actionUntil = 500 + clip.steps * k;
+
+          expect(salLaysCardsDown(world.men.Sal, tick), `${tc.clip}@${s} keeps fan held`).toBe(false);
+          man.drawAt(world, tick, { play: { name: tc.clip, step: s }, face: still });
+          man.body.holds.L.getWorldPosition(holdL);
+          man.head.eyes.left!.getWorldPosition(eyeL);
+          man.head.eyes.right!.getWorldPosition(eyeR);
+          chest.getWorldPosition(chestPos);
+          const mouth: [number, number, number] = [
+            (eyeL.x + eyeR.x) * 0.5,
+            (eyeL.y + eyeR.y) * 0.5 - 0.055,
+            (eyeL.z + eyeR.z) * 0.5 + 0.02,
+          ];
+
+          for (let i = 0; i < 5; i++) {
+            const pose = salCardPoseFor(world.men.Sal, tick, [holdL.x, holdL.y, holdL.z], i, i, 5);
+            expect(pose.p[1], `${tc.clip}@${s} card ${i} held upright above felt`).toBeGreaterThan(TABLE.feltY + 0.1);
+            expect(dist3(pose.p, mouth), `${tc.clip}@${s} card ${i} clears mouth`).toBeGreaterThan(0.25);
+            expect(pose.p[2] - chestPos.z, `${tc.clip}@${s} card ${i} in front of chest`).toBeGreaterThan(0.2);
+          }
+        }
+      }
+
+      // 3. Live tableSystem.step() (syncSalFan) lays fan down during sip.1..3 and returns it cleanly when back to idle
+      const simWorld = emptyWorld(config, 2);
+      const clock = clockNumbers(config);
+      const ctx = { config, clock, seed: 2 } as never;
+      tableSystem.init(simWorld, ctx);
+      simWorld.things.list = [];
+      makeDeck(simWorld.things);
+      for (let slot = 0; slot < 5; slot++) {
+        const c = dealCard(simWorld.things, cardOf(slot), "Sal", slot, 0, clock);
+        c.data.path = false;
+        c.where = "table";
+      }
+      simWorld.men.Sal.cards = "held";
+      pickUpRow(simWorld.things, "Sal", holdPoseOf("Sal"));
+      expect(cardsAt(simWorld.things, "fan", "Sal").length).toBe(5);
+
+      for (const variant of [0, 1, 2]) {
+        simWorld.men.Sal.action = "sip";
+        simWorld.men.Sal.variant = variant;
+        simWorld.men.Sal.actionSince = 100;
+        simWorld.men.Sal.actionUntil = 300;
+        tableSystem.step(simWorld, {} as never, 164, ctx);
+        expect(cardsAt(simWorld.things, "fan", "Sal").length, `sip.${variant + 1} fan empty`).toBe(0);
+        const row = cardsAt(simWorld.things, "row", "Sal");
+        expect(row.length, `sip.${variant + 1} laid in row`).toBe(5);
+        for (const t of row) {
+          expect(t.data.faceUp).toBe(false);
+          expect(t.p[1]).toBeLessThan(TABLE.feltY + 0.01);
+        }
+
+        // Returns cleanly to fan when sip completes / Sal is idle
+        simWorld.men.Sal.action = "idle";
+        simWorld.men.Sal.actionSince = 300;
+        simWorld.men.Sal.actionUntil = 300;
+        tableSystem.step(simWorld, {} as never, 304, ctx);
+        expect(cardsAt(simWorld.things, "fan", "Sal").length, `post-sip.${variant + 1} fan restored`).toBe(5);
+        expect(cardsAt(simWorld.things, "row", "Sal").length, `post-sip.${variant + 1} row empty`).toBe(0);
+      }
     });
   });
 });

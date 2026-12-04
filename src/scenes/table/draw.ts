@@ -6,8 +6,8 @@
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, Vec3, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, cross, kindOf, qFromAxes, unit } from "./kinds";
-import { fanCardPose, spotOf } from "./cards";
+import { KINDS, kindOf } from "./kinds";
+import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
@@ -313,24 +313,16 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
         .filter((t) => t.kind === "card" && t.data.seat === "Sal" && spotOf(t) === "fan")
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       if (salFan.length > 0) {
-        builtSal.drawAt(world, frame.tick);
-        root.updateMatrixWorld(true);
-        builtSal.body.holds.L.getWorldPosition(_holdL);
-        root.worldToLocal(_holdL);
-        // Upright poker fan held in Sal's left hand: faces angled toward Sal's eyes (-z, tilted ~19° up and ~13° inward)
-        // so the full red backs fan out cleanly above his cupped fingers toward the player's seat (matching V1) and stay well below the cigar.
-        const n = unit([-0.22, 0.32, -0.92]);
-        const upRaw: Vec3 = [0, 1, 0];
-        const d = upRaw[0] * n[0] + upRaw[1] * n[1] + upRaw[2] * n[2];
-        const up = unit([upRaw[0] - d * n[0], upRaw[1] - d * n[1], upRaw[2] - d * n[2]]);
-        const x = cross(up, n);
-        const pivot: Vec3 = [
-          _holdL.x + up[0] * 0.005 + n[0] * 0.012,
-          _holdL.y + up[1] * 0.005 + n[1] * 0.012,
-          _holdL.z + up[2] * 0.005 + n[2] * 0.012,
-        ];
-        const hold: Pose = { p: pivot, q: qFromAxes(x, up, n) };
-        salFan.forEach((t, i) => salFanPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+        if (salLaysCardsDown(world.men.Sal, frame.tick)) {
+          salFan.forEach((t) => salFanPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
+        } else {
+          builtSal.drawAt(world, frame.tick);
+          root.updateMatrixWorld(true);
+          builtSal.body.holds.L.getWorldPosition(_holdL);
+          root.worldToLocal(_holdL);
+          const hold = salFanHoldAt([_holdL.x, _holdL.y, _holdL.z]);
+          salFan.forEach((t, i) => salFanPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+        }
       }
     }
     const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);

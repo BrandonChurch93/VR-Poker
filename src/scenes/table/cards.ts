@@ -418,6 +418,55 @@ export const pinchOut = (things: ThingsSlice, id: string): Thing | undefined => 
   return t;
 };
 
+/** Pose of one card lying flat in a seat's dealt row on the felt. */
+export const rowCardPose = (seat: SeatName, slot: number, faceUp = false): Pose => {
+  const at = rowPlace(seat, slot);
+  return {
+    p: [at[0], groundAt(at[0], at[1]).y + THICK / 2, at[1]],
+    q: qLying(ROWS[seat].yaw, faceUp),
+  };
+};
+
+/** Actions during which Sal lays his own card fan face-down on the felt (two-handed deck work or lifting his left hand to sip). */
+export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set(["deal", "deal the draw", "dealer draws", "shuffle", "sip"]);
+
+/** True when Sal's current action requires his card fan to lie face-down on the felt rather than stay attached to his left hand. */
+export const salLaysCardsDown = (
+  sal: Readonly<{ action: string; variant: number; actionSince: number; actionUntil: number }> | null | undefined,
+  tick?: number,
+): boolean => {
+  if (!sal) return false;
+  if (tick !== undefined && (tick < sal.actionSince || tick >= sal.actionUntil)) return false;
+  return SAL_FLAT_TABLE_ACTIONS.has(sal.action) || (sal.action === "look at his cards" && sal.variant === 1);
+};
+
+/** Pose of Sal's upright card fan held at his left-hand grip point `holdL` (room space). */
+export const salFanHoldAt = (holdL: Readonly<Vec3>): Pose => {
+  // Upright poker fan held in Sal's left hand: faces angled toward Sal's eyes (-z, tilted ~19° up and ~13° inward)
+  // so the full red backs fan out cleanly above his cupped fingers toward the player's seat (matching V1) and stay well below the cigar.
+  const n = unit([-0.22, 0.32, -0.92]);
+  const upRaw: Vec3 = [0, 1, 0];
+  const d = upRaw[0] * n[0] + upRaw[1] * n[1] + upRaw[2] * n[2];
+  const up = unit([upRaw[0] - d * n[0], upRaw[1] - d * n[1], upRaw[2] - d * n[2]]);
+  const x = cross(up, n);
+  const pivot: Vec3 = [
+    holdL[0] + up[0] * 0.005 + n[0] * 0.012,
+    holdL[1] + up[1] * 0.005 + n[1] * 0.012,
+    holdL[2] + up[2] * 0.005 + n[2] * 0.012,
+  ];
+  return { p: pivot, q: qFromAxes(x, up, n) };
+};
+
+/** Effective draw pose for one of Sal's cards in `"fan"` spot: flat on the felt when laid down, or fanned at `holdL`. */
+export const salCardPoseFor = (
+  sal: Readonly<{ action: string; variant: number; actionSince: number; actionUntil: number }> | null | undefined,
+  tick: number,
+  holdL: Readonly<Vec3>,
+  slot: number,
+  index: number,
+  count: number,
+): Pose => (salLaysCardsDown(sal, tick) ? rowCardPose("Sal", slot, false) : fanCardPose(salFanHoldAt(holdL), index, count));
+
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
 export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean) => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
