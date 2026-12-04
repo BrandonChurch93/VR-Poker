@@ -732,9 +732,9 @@ def add_lofted_digit_bm(bm, pts, rx_list, rz_list, up_hint, segs=24, sub_steps=6
         # Dorsal tuck at thumb metacarpal & proximal base so the thumb wedge flows seamlessly into
         # the smooth H3 heel (zero protruding ridge or dark shadow canyon!), while tip stays centered
         # on th3 so thumb pad meets index pad cleanly in an O during pinch!
-        pts_loft[0] = pts[0] + np.array([0.0, 0.0, 0.0085])
-        pts_loft[1] = pts[1] + np.array([0.0, 0.0, 0.0055])
-        pts_loft[2] = pts[2] + np.array([0.0, 0.0, 0.0015])
+        pts_loft[0] = pts[0] + np.array([0.0, 0.0, 0.0110])
+        pts_loft[1] = pts[1] + np.array([0.0, 0.0, 0.0095])
+        pts_loft[2] = pts[2] + np.array([0.0, 0.0, 0.0030])
         pts_loft[3] = pts[3] - axis_all * dome_pullback
     else:
         pts_loft[3] = pts[3] - axis_all * dome_pullback
@@ -853,22 +853,22 @@ def build_clay_hand_mesh(side, joints, level):
 
     # 1. Smooth flush wrist stub extending cleanly inside the denim cuff
     #    Matched to H3 wrist widths at 5, 10, 15 mm above cuff (71.2, 75.6, 82.5 mm)
-    add_ellipsoid_bm(bm, [t * -0.002, -0.024, -0.0010], (0.0338, 0.032, 0.0165), u_segs=22, v_segs=14)
-    add_ellipsoid_bm(bm, [t * -0.002, 0.004, -0.0012], (0.0354, 0.025, 0.0168), u_segs=24, v_segs=14)
+    add_ellipsoid_bm(bm, [t * -0.002, -0.024, -0.0010], (0.0338, 0.034, 0.0165), u_segs=22, v_segs=14)
+    add_ellipsoid_bm(bm, [t * -0.002, 0.004, -0.0012], (0.0354, 0.036, 0.0166), u_segs=24, v_segs=14)
 
     # 2. Main sculpted H3 palm body (~90 mm under webs, ~88.6 mm at C's row, ~88 mm web-to-cuff)
     #    Tapers cleanly down into the narrower wrist while keeping upper palm full.
-    add_ellipsoid_bm(bm, [t * -0.004, 0.045, -0.0014], (0.0422, 0.042, 0.0178), u_segs=28, v_segs=16)
+    add_ellipsoid_bm(bm, [t * -0.004, 0.045, -0.0014], (0.0422, 0.044, 0.0176), u_segs=28, v_segs=16)
     # Square upper palm / metacarpal row right under index-ring (radial edge trimmed cleanly so thumb crotch drops to ~30.5 mm!)
     add_ellipsoid_bm(bm, [t * -0.001, 0.062, -0.0014], (0.0392, 0.022, 0.0168), u_segs=26, v_segs=14)
-    # Lower palm / heel tapering cleanly into the wrist above cuff lip
-    add_ellipsoid_bm(bm, [t * -0.003, 0.021, -0.0014], (0.0396, 0.022, 0.0170), u_segs=26, v_segs=14)
+    # Lower palm / heel tapering smoothly into the wrist above cuff lip (long ry eliminates horizontal ridge)
+    add_ellipsoid_bm(bm, [t * -0.003, 0.021, -0.0013], (0.0394, 0.034, 0.0164), u_segs=26, v_segs=14)
     # Smooth, flush thenar eminence (soft pad 1) flowing cleanly from heel into thumb wedge
-    add_ellipsoid_bm(bm, [t * 0.021, 0.024, -0.0018], (0.0235, 0.0280, 0.0160),
+    add_ellipsoid_bm(bm, [t * 0.021, 0.024, -0.0012], (0.0232, 0.0320, 0.0156),
                      rot_euler=(0.01, 0.0, -t * 0.22), u_segs=24, v_segs=14)
     # Smooth thenar-to-thumb wedge transition engulfing thumb-metacarpal (th0->th1) flush into heel
-    # (lowered so thumb crotch drops to H3's ~30.5 mm below middle|fore web, with zero pinch fold!)
-    add_ellipsoid_bm(bm, [t * 0.028, 0.028, -0.0016], (0.0202, 0.0180, 0.0154),
+    # (lowered so thumb crotch drops to H3's ~30.5 mm below middle|fore web, with zero pinch fold or base bulge!)
+    add_ellipsoid_bm(bm, [t * 0.028, 0.028, -0.0008], (0.0200, 0.0245, 0.0148),
                      rot_euler=(0.01, 0.0, -t * 0.30), u_segs=24, v_segs=14)
     # Soft hypothenar pad (soft pad 2, tapering cleanly toward cuff)
     add_ellipsoid_bm(bm, [t * -0.032, 0.041, -0.0030], (0.0155, 0.032, 0.0168),
@@ -957,7 +957,7 @@ def build_clay_hand_mesh(side, joints, level):
     # Organic clay smooth pass (eliminates all ellipsoid joins & seams!)
     sm = obj.modifiers.new("ClaySmooth", "SMOOTH")
     sm.factor = 0.5
-    sm.iterations = 20
+    sm.iterations = 24
     bpy.ops.object.modifier_apply(modifier=sm.name)
 
     # Deterministic anatomical clay sculpt pass directly on vertices:

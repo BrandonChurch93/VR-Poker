@@ -29,8 +29,8 @@ export const HAND = {
   thumbBones: [0.030, 0.024, 0.017],
   thumbBend: [0.95, 1.85],
   /** Smooth thumb CMC/MCP/IP opposition (curl 0..0.45, O-pinch) and medial fist wrap (curl 0.45..0.60, across fore & middle). */
-  thumbOpp: { cmcX: 0.40, cmcY: 0.45, mcpX: 0.0, mcpY: 0.06, ipX: -0.80, ipY: 0.25 },
-  thumbWrap: { cmcX: 0.48, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: 0.10, ipY: 0.48 },
+  thumbOpp: { cmcX: 0.24, cmcY: 0.45, mcpX: 0.0, mcpY: 0.06, ipX: -0.60, ipY: 0.25 },
+  thumbWrap: { cmcX: 0.64, cmcY: 0.12, mcpX: -0.18, mcpY: 0.44, ipX: -0.10, ipY: 0.48 },
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
