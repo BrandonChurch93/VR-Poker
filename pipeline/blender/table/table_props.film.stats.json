@@ -1,11 +1,11 @@
 {
-  "file": "/home/user/workspace/vr-poker/public/models/table/table_props.film.glb",
-  "sizeBytes": 5606684,
-  "sizeMb": 5.347,
+  "file": "/home/user/workspace/repo/public/models/table/table_props.film.glb",
+  "sizeBytes": 5775732,
+  "sizeMb": 5.508,
   "propMeshCount": 20,
-  "uniqueTriangles": 16368,
+  "uniqueTriangles": 18052,
   "liveInstancedDrawsF33": 19,
-  "liveInstancedTrisF33": 30276,
+  "liveInstancedTrisF33": 34888,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -497,26 +497,26 @@
       "name": "table.thing.bottle-opener",
       "kind": "bottle_opener",
       "partId": "table.thing.bottle-opener",
-      "triangles": 376,
-      "vertices": 192,
+      "triangles": 596,
+      "vertices": 304,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 376,
+      "liveInstancedTris": 596,
       "boundsYUp": {
         "min": [
-          -0.0465,
-          -0.00227,
-          -0.01435
+          -0.0482,
+          -0.0022,
+          -0.0148
         ],
         "max": [
-          0.0445,
-          0.00227,
-          0.01435
+          0.045,
+          0.0064,
+          0.0148
         ],
         "size": [
-          0.091,
-          0.00454,
-          0.0287
+          0.0932,
+          0.0086,
+          0.0296
         ]
       }
     },
@@ -524,26 +524,26 @@
       "name": "table.thing.bottle-caps",
       "kind": "cap",
       "partId": "table.thing.bottle-caps",
-      "triangles": 216,
-      "vertices": 146,
+      "triangles": 1680,
+      "vertices": 842,
       "drawCalls": 1,
       "liveCountF33": 3,
-      "liveInstancedTris": 648,
+      "liveInstancedTris": 5040,
       "boundsYUp": {
         "min": [
-          -0.013,
+          -0.01323,
           -0.003,
-          -0.013
+          -0.01334
         ],
         "max": [
-          0.013,
+          0.01338,
           0.003,
-          0.013
+          0.01334
         ],
         "size": [
-          0.026,
+          0.02661,
           0.006,
-          0.026
+          0.02669
         ]
       }
     }

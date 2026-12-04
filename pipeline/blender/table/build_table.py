@@ -725,37 +725,66 @@ def build_side_crate(mat: bpy.types.Material) -> bpy.types.Object:
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # 1. Top planks (4 wide boards across Z, top at exact y = 0.450 matching CRATE.top = SEAT_HEIGHT_M)
+    # 1. Top planks (4 wide boards across Z, top at exact y = 0.450 matching CRATE.top = SEAT_HEIGHT_M, 100% UP normals)
     plank_t = 0.022
     n_top = 4
-    pd = (d - 0.008) / n_top
+    pd = (d - 0.012) / n_top
     for pi in range(n_top):
-        pz = z0 + 0.004 + pd * (pi + 0.5)
-        _add_wood_box(bm, uv_layer, (cx, top_y - plank_t * 0.5, pz), (w, plank_t, pd - 0.003), (0.0, pi / n_top, 1.0, (pi + 1) / n_top))
+        pz = z0 + 0.006 + pd * (pi + 0.5)
+        u_shift = (pi * 0.17) % 0.45
+        _add_wood_box(
+            bm, uv_layer,
+            (cx, top_y - plank_t * 0.5, pz),
+            (w - 0.004, plank_t, pd - 0.005),
+            (u_shift, pi / n_top, u_shift + 0.55, (pi + 1) / n_top),
+        )
 
-    # 2. Inner recessed core box so gaps between slats show dark wood shadow, never void
-    core_in = 0.024
-    _add_wood_box(bm, uv_layer, (cx, (top_y - plank_t) * 0.5, cz), (w - core_in * 2, top_y - plank_t - 0.01, d - core_in * 2), (0.0, 0.0, 0.5, 0.5))
+    # 1b. Two low weathered end-cleat rails on outer -X/+X top edges (clear of beer_case & opener, matching V3 crate)
+    cleat_w = 0.030
+    cleat_h = 0.012
+    _add_wood_box(bm, uv_layer, (x0 + cleat_w * 0.5, top_y + cleat_h * 0.5, cz), (cleat_w, cleat_h, d - 0.006), (0.05, 0.05, 0.85, 0.25))
+    _add_wood_box(bm, uv_layer, (x1 - cleat_w * 0.5, top_y + cleat_h * 0.5, cz), (cleat_w, cleat_h, d - 0.006), (0.15, 0.72, 0.95, 0.92))
 
-    # 3. Four corner vertical posts
-    post_w = 0.040
+    # 2. Inner recessed core box so gaps between slats show deep dark wood shadow, never void
+    core_in = 0.034
+    _add_wood_box(bm, uv_layer, (cx, (top_y - plank_t) * 0.5, cz), (w - core_in * 2, top_y - plank_t - 0.01, d - core_in * 2), (0.0, 0.0, 0.4, 0.4))
+
+    # 3. Four proud exterior corner vertical framing posts (flush with outer bounds x0..x1, z0..z1, matching V3 crate)
+    post_w = 0.048
     post_h = top_y - plank_t
     for px in (x0 + post_w * 0.5, x1 - post_w * 0.5):
         for pz in (z0 + post_w * 0.5, z1 - post_w * 0.5):
-            _add_wood_box(bm, uv_layer, (px, post_h * 0.5, pz), (post_w, post_h, post_w), (0.0, 0.0, 0.25, 0.9))
+            _add_wood_box(bm, uv_layer, (px, post_h * 0.5, pz), (post_w, post_h, post_w), (0.0, 0.0, 0.22, 0.92))
 
-    # 4. Horizontal exterior slats on all 4 sides (4 rows with visible gaps, matching V3 crate)
-    slat_t = 0.018
-    slat_h = 0.086
-    ys = [0.050, 0.154, 0.258, 0.366]
+    # 4. Proud top & bottom horizontal perimeter framing rails on all 4 sides (matching V3 crate rim)
+    rail_t = 0.018
+    top_rail_h = 0.056
+    bot_rail_h = 0.036
+    top_rail_y = top_y - plank_t - top_rail_h * 0.5
+    bot_rail_y = bot_rail_h * 0.5
+    for ry, rh, v0 in ((top_rail_y, top_rail_h, 0.05), (bot_rail_y, bot_rail_h, 0.65)):
+        # Front (+Z) & Back (-Z) full-width proud rails
+        _add_wood_box(bm, uv_layer, (cx, ry, z1 - rail_t * 0.5), (w, rh, rail_t), (0.0, v0, 1.0, v0 + 0.18))
+        _add_wood_box(bm, uv_layer, (cx, ry, z0 + rail_t * 0.5), (w, rh, rail_t), (0.0, v0, 1.0, v0 + 0.18))
+        # Left (-X) & Right (+X) proud rails between front/back
+        _add_wood_box(bm, uv_layer, (x0 + rail_t * 0.5, ry, cz), (rail_t, rh, d - rail_t * 2), (0.0, v0, 0.85, v0 + 0.18))
+        _add_wood_box(bm, uv_layer, (x1 - rail_t * 0.5, ry, cz), (rail_t, rh, d - rail_t * 2), (0.0, v0, 0.85, v0 + 0.18))
+
+    # 5. Recessed horizontal exterior slats (3 rows between top & bottom rails, inset 10mm behind corner posts/rails)
+    slat_t = 0.016
+    slat_inset = 0.010
+    slat_h = 0.098
+    ys = [0.092, 0.200, 0.308]
+    span_x = w - post_w * 2 + 0.008
+    span_z = d - post_w * 2 + 0.008
     for si, sy in enumerate(ys):
-        v0 = (si * 0.22) % 0.78
-        # Front (+Z) & Back (-Z)
-        _add_wood_box(bm, uv_layer, (cx, sy, z1 - slat_t * 0.5), (w, slat_h, slat_t), (0.0, v0, 1.0, v0 + 0.20))
-        _add_wood_box(bm, uv_layer, (cx, sy, z0 + slat_t * 0.5), (w, slat_h, slat_t), (0.0, v0, 1.0, v0 + 0.20))
-        # Left (-X) & Right (+X)
-        _add_wood_box(bm, uv_layer, (x0 + slat_t * 0.5, sy, cz), (slat_t, slat_h, d - slat_t * 2), (0.0, v0, 0.85, v0 + 0.20))
-        _add_wood_box(bm, uv_layer, (x1 - slat_t * 0.5, sy, cz), (slat_t, slat_h, d - slat_t * 2), (0.0, v0, 0.85, v0 + 0.20))
+        v0 = (0.12 + si * 0.26) % 0.78
+        # Front (+Z) & Back (-Z) recessed slats
+        _add_wood_box(bm, uv_layer, (cx, sy, z1 - slat_inset - slat_t * 0.5), (span_x, slat_h, slat_t), (0.05, v0, 0.95, v0 + 0.20))
+        _add_wood_box(bm, uv_layer, (cx, sy, z0 + slat_inset + slat_t * 0.5), (span_x, slat_h, slat_t), (0.05, v0, 0.95, v0 + 0.20))
+        # Left (-X) & Right (+X) recessed slats
+        _add_wood_box(bm, uv_layer, (x0 + slat_inset + slat_t * 0.5, sy, cz), (slat_t, slat_h, span_z), (0.05, v0, 0.85, v0 + 0.20))
+        _add_wood_box(bm, uv_layer, (x1 - slat_inset - slat_t * 0.5, sy, cz), (slat_t, slat_h, span_z), (0.05, v0, 0.85, v0 + 0.20))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bmesh.ops.triangulate(bm, faces=bm.faces)

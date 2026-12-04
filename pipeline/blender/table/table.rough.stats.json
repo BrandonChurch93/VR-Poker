@@ -1,9 +1,9 @@
 {
-  "file": "/home/user/workspace/VR-Poker/public/models/table/table.rough.glb",
-  "sizeBytes": 1716352,
-  "sizeMb": 1.637,
-  "totalTriangles": 8972,
-  "totalVertices": 5705,
+  "file": "/home/user/workspace/repo/public/models/table/table.rough.glb",
+  "sizeBytes": 1724304,
+  "sizeMb": 1.644,
+  "totalTriangles": 9044,
+  "totalVertices": 5753,
   "totalDrawCalls": 8,
   "boundsYUp": {
     "min": [
@@ -131,8 +131,8 @@
     },
     {
       "name": "table.side-crate",
-      "triangles": 300,
-      "vertices": 200,
+      "triangles": 372,
+      "vertices": 248,
       "drawCalls": 1,
       "boundsYUp": {
         "min": [
@@ -142,7 +142,7 @@
         ],
         "max": [
           -0.432,
-          0.45,
+          0.462,
           1.014
         ]
       }

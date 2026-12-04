@@ -441,10 +441,10 @@ def generate_crate_wood_textures(size: int, layout: dict) -> dict[str, np.ndarra
     fibers = _fbm(size, size, [(96, 10, 0.60), (192, 20, 0.40)], seed + 23, tile_x=True, tile_y=True)
     wear = _fbm(size, size, [(10, 10, 0.55), (24, 24, 0.45)], seed + 51, tile_x=True, tile_y=True)
 
-    # Lifted weathered pine crate albedo (M153 4j: lifted from stored L* 20.6 so crate slats & rings read clearly)
-    c_dark = np.array([0.285, 0.215, 0.145], dtype=np.float32)
-    c_mid = np.array([0.485, 0.375, 0.265], dtype=np.float32)
-    c_pale = np.array([0.610, 0.490, 0.355], dtype=np.float32)
+    # Weathered driftwood-pine crate albedo (matching V3 crate's pale warm-grey weathered wood & chalky drink rings)
+    c_dark = np.array([0.275, 0.215, 0.155], dtype=np.float32)
+    c_mid = np.array([0.485, 0.395, 0.295], dtype=np.float32)
+    c_pale = np.array([0.635, 0.545, 0.425], dtype=np.float32)
 
     grain = 0.50 * rings + 0.50 * fibers
     albedo = c_dark[None, None, :] * (1.0 - grain[:, :, None]) + c_mid[None, None, :] * grain[:, :, None]

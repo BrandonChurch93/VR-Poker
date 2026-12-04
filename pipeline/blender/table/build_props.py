@@ -1468,64 +1468,120 @@ def build_matchbook(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
 
 
 # =============================================================================
-# 17. table.thing.bottle-opener (bottle_opener — dark forged steel churchkey with cutout head & hang hole)
+# 17. table.thing.bottle-opener (bottle_opener — brushed steel churchkey with cutout head & hang hole)
 # =============================================================================
 def build_bottle_opener(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
-    """Dark forged steel bar bottle opener with rounded handle, hang hole, and curved oval opener head (V3)."""
-    h = 0.0042
-    seg = 14 if detail == "rough" else 22
+    """Brushed steel bottle opener with chunky rounded handle, hang hole, and curved oval opener head (V3)."""
+    h = 0.0044
+    seg = 16 if detail == "rough" else 24
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    # Tapered flat dark-steel handle body
-    add_box(bm, uv_layer, (-0.010, 0.0, 0.0), (0.052, h, 0.0145), (0.1, 0.1, 0.9, 0.9))
+    # Rounded chunky brushed-steel handle body (sits flush at y=-h*0.5, slightly thicker crown matching V3 ref)
+    handle_h = 0.0086
+    handle_cy = -h * 0.5 + handle_h * 0.5
+    add_box(bm, uv_layer, (-0.015, handle_cy, 0.0), (0.048, handle_h, 0.0155), (0.08, 0.12, 0.92, 0.88))
+    if detail == "film":
+        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0018, segments=3, affect="EDGES", clamp_overlap=True)
+    # Tapered neck transition from handle to flat opener head
+    add_box(bm, uv_layer, (0.010, -h * 0.5 + h * 0.62, 0.0), (0.012, h * 1.24, 0.0125), (0.15, 0.15, 0.85, 0.85))
     # Rounded tail end with circular hang hole (-X end)
-    _add_extruded_ring(bm, uv_layer, -0.038, 0.0, 0.0, h, 0.0085, 0.0085, 0.0038, 0.0038, seg)
-    # Curved oval opener head with real cutout hole (+X end)
-    _add_extruded_ring(bm, uv_layer, 0.027, 0.0, 0.0, h * 1.08, 0.0175, 0.0145, 0.0105, 0.0085, seg)
+    _add_extruded_ring(bm, uv_layer, -0.040, 0.0, handle_cy, handle_h * 0.92, 0.0082, 0.0082, 0.0034, 0.0034, seg)
+    # Curved oval opener head with real cutout hole (+X end, flush at bottom y=-h*0.5)
+    _add_extruded_ring(bm, uv_layer, 0.027, 0.0, 0.0, h, 0.0180, 0.0148, 0.0106, 0.0084, seg)
     # Small inner prying lip tab inside the opener head
-    add_box(bm, uv_layer, (0.016, -0.0004, 0.0), (0.0065, h * 0.72, 0.010), (0.1, 0.1, 0.9, 0.9))
+    add_box(bm, uv_layer, (0.016, -0.0004, 0.0), (0.0070, h * 0.72, 0.0105), (0.12, 0.12, 0.88, 0.88))
 
     return finalize_mesh(bm, "table.thing.bottle-opener", "bottle_opener", "table.thing.bottle-opener", mat, smooth=True)
 
 
 # =============================================================================
-# 18. table.thing.bottle-caps (cap — crimped metal crown bottle cap)
+# 18. table.thing.bottle-caps (cap — 21-flute crimped metal crown bottle cap with concave underside)
 # =============================================================================
 def build_bottle_cap(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
+    """Watertight 21-flute crimped crown bottle cap with concave metallic silver/gold underside (V3)."""
     r = 0.013
     h = 0.006
     hh = h * 0.5
-    seg = 20 if detail == "rough" else 36
+    n_flutes = 21
+    # 2 samples/flute in rough (42), 4 samples/flute in film (84) so cos(21*ang) hits exact peaks & valleys
+    seg = 42 if detail == "rough" else 84
 
-    def crimp_fn(rad: float, y: float, ang: float) -> float:
-        if y < 0.0:
-            return rad * (1.0 + 0.065 * math.sin(ang * 18.0))
-        return rad
-
+    # Single closed manifold cross-section: (base_radius, y, crimp_amplitude, uv_radius, is_underside)
+    # Exterior mapped to left UV disc centered at (0.25, 0.5); concave underside to right UV disc at (0.75, 0.5).
     profile = [
-        (r * 1.00, -hh, 0.02),
-        (r * 0.94,  hh - 0.0012, 0.18),
-        (r * 0.86,  hh, 0.25),
+        # Outer crown top -> shoulder -> 21-flute flared skirt
+        (r * 0.14,  hh,          0.000, 0.032, False),
+        (r * 0.66,  hh,          0.000, 0.122, False),
+        (r * 0.79,  hh - 0.0003, 0.000, 0.148, False),
+        (r * 0.85,  hh - 0.0012, 0.028, 0.168, False),
+        (r * 0.90, -0.0006,      0.068, 0.198, False),
+        (r * 0.94, -hh,          0.095, 0.232, False),
+        # Bottom crimped rim thickness -> inner skirt -> concave underside ceiling
+        (r * 0.87, -hh,          0.082, 0.228, True),
+        (r * 0.81, -0.0004,      0.048, 0.192, True),
+        (r * 0.73,  hh - 0.0015, 0.000, 0.150, True),
+        (r * 0.14,  hh - 0.0018, 0.000, 0.032, True),
     ]
+
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
-    add_lathe(bm, uv_layer, profile, seg, cap_bottom=True, cap_top=False, cap_v_bot=0.05, radial_fn=crimp_fn)
 
-    # Top face mapped cleanly to circular center stamp
-    c = bm.verts.new(r2b(0.0, hh, 0.0))
-    ring = [
-        bm.verts.new(r2b(r * 0.86 * math.cos(i / seg * math.tau), hh, r * 0.86 * math.sin(i / seg * math.tau)))
-        for i in range(seg)
-    ]
+    rings: list[list[bmesh.types.BMVert]] = []
+    for base_r, y, amp, _uvr, _under in profile:
+        ring: list[bmesh.types.BMVert] = []
+        for i in range(seg):
+            ang = (i / seg) * math.tau
+            rad = base_r * (1.0 + amp * math.cos(ang * n_flutes))
+            ring.append(bm.verts.new(r2b(rad * math.cos(ang), y, rad * math.sin(ang))))
+        rings.append(ring)
+
+    def _uv(ang: float, uvr: float, under: bool) -> tuple[float, float]:
+        cx = 0.75 if under else 0.25
+        return (cx + uvr * math.cos(ang), 0.5 + uvr * math.sin(ang))
+
+    # Connect consecutive rings (quads); seam between exterior ring 5 and underside ring 6 uses underside UVs on the rim lip
+    for ri in range(len(rings) - 1):
+        r0 = rings[ri]
+        r1 = rings[ri + 1]
+        _, _, _, uvr0, under0 = profile[ri]
+        _, _, _, uvr1, under1 = profile[ri + 1]
+        use_under = under0 and under1
+        u0_rad = uvr0 if (under0 == use_under) else 0.235
+        u1_rad = uvr1 if (under1 == use_under) else 0.235
+        for i in range(seg):
+            j = (i + 1) % seg
+            a0 = (i / seg) * math.tau
+            a1 = (j / seg) * math.tau
+            f = bm.faces.new((r0[i], r0[j], r1[j], r1[i]))
+            uvs = (
+                _uv(a0, u0_rad, use_under),
+                _uv(a1, u0_rad, use_under),
+                _uv(a1, u1_rad, use_under),
+                _uv(a0, u1_rad, use_under),
+            )
+            for loop, uv in zip(f.loops, uvs):
+                loop[uv_layer].uv = uv
+
+    # Close outer top center (ring 0) with non-singular polar UVs
+    top_c = bm.verts.new(r2b(0.0, hh, 0.0))
     for i in range(seg):
         j = (i + 1) % seg
-        a0, a1 = i / seg * math.tau, j / seg * math.tau
-        f = bm.faces.new((c, ring[i], ring[j]))
-        for loop, uv in zip(
-            f.loops,
-            ((0.5, 0.5), (0.5 + 0.44 * math.cos(a0), 0.5 + 0.44 * math.sin(a0)), (0.5 + 0.44 * math.cos(a1), 0.5 + 0.44 * math.sin(a1))),
-        ):
+        a0 = (i / seg) * math.tau
+        a1 = (j / seg) * math.tau
+        f = bm.faces.new((top_c, rings[0][j], rings[0][i]))
+        for loop, uv in zip(f.loops, ((0.25, 0.5), _uv(a1, 0.032, False), _uv(a0, 0.032, False))):
+            loop[uv_layer].uv = uv
+
+    # Close inner concave ceiling center (last ring) with non-singular polar UVs
+    bot_c = bm.verts.new(r2b(0.0, hh - 0.0018, 0.0))
+    last_ring = rings[-1]
+    for i in range(seg):
+        j = (i + 1) % seg
+        a0 = (i / seg) * math.tau
+        a1 = (j / seg) * math.tau
+        f = bm.faces.new((bot_c, last_ring[i], last_ring[j]))
+        for loop, uv in zip(f.loops, ((0.75, 0.5), _uv(a0, 0.032, True), _uv(a1, 0.032, True))):
             loop[uv_layer].uv = uv
 
     return finalize_mesh(bm, "table.thing.bottle-caps", "cap", "table.thing.bottle-caps", mat, smooth=True)
@@ -1685,8 +1741,8 @@ def main() -> None:
         m_cbox = make_pbr_material("prop.cbox.mat", ptex.generate_cigar_box_textures(ts), tmpdir, 1.0, 0.40, 0.9)
         m_cutter = make_pbr_material("prop.cutter.mat", ptex.generate_steel_tool_textures(ts, 3401, dark=False), tmpdir, 0.36, 0.88, 0.65, coat=0.18)
         m_match = make_pbr_material("prop.match.mat", ptex.generate_matchbook_textures(ts), tmpdir, 0.0, 0.25, 0.8)
-        m_opener = make_pbr_material("prop.opener.mat", ptex.generate_steel_tool_textures(ts, 3451, dark=True), tmpdir, 0.28, 0.55, 0.7)
-        m_caps = make_pbr_material("prop.caps.mat", ptex.generate_bottle_caps_textures(ts), tmpdir, 0.35, 0.75, 0.8)
+        m_opener = make_pbr_material("prop.opener.mat", ptex.generate_steel_tool_textures(ts, 3451, dark=False), tmpdir, 0.44, 0.90, 0.65, coat=0.20)
+        m_caps = make_pbr_material("prop.caps.mat", ptex.generate_bottle_caps_textures(ts), tmpdir, 1.0, 0.88, 0.85, coat=0.18)
 
         # Build all 18 table.thing.* props + beer_case & cigar_box sub-variants
         build_card(detail, m_cards)

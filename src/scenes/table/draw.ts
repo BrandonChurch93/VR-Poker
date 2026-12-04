@@ -198,6 +198,8 @@ interface LoadedTableAssets {
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
   if (mat instanceof THREE.MeshStandardMaterial) {
+    mat.emissive.setHex(0x000000);
+    mat.emissiveIntensity = 0;
     if (CLEAR_GLASS_KINDS.has(kindName) && (kindName !== "ashtray" || raw.transparent)) {
       mat.transparent = true;
       mat.depthWrite = false;
@@ -206,8 +208,6 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
     } else if (kindName === "liquid") {
       mat.transparent = true;
       mat.depthWrite = true;
-      mat.emissive.setHex(0x000000);
-      mat.emissiveIntensity = 0;
     } else if (kindName === "card") {
       if (mat.map) mat.map.anisotropy = 8;
       return forGlbCardAtlas(mat);
@@ -413,6 +413,16 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const loaded = glb?.props.get(kindName);
       if (loaded?.material) {
         m = loaded.material;
+      } else if (glb) {
+        // Lit matte material (zero emissive) for table-owned cards/props without a GLB mesh (e.g. house_card, ranking_card)
+        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey.
+        m = new THREE.MeshStandardMaterial({
+          color: KINDS[kindName].colour,
+          roughness: 0.88,
+          metalness: 0.0,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+        });
       } else {
         // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
         // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
@@ -437,7 +447,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (!m) {
       const given = material();
       const isGlbProp = Boolean(glb?.props.has(kindName));
-      const mat = isGlbProp
+      const isLit = isGlbProp || Boolean(glb);
+      const mat = isLit
         ? given
         : Array.isArray(given)
           ? given.map((item, idx) => (name === "every card" && idx === 1 ? forCardFaces(forInstances(item)) : forInstances(item)))
@@ -450,8 +461,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
-      // Shadows and transparency draw order for GLB props (M145 pt 4).
-      if (isGlbProp) {
+      // Shadows and transparency draw order for lit props (M145 pt 4).
+      if (isLit) {
         if (kindName === "liquid") {
           m.mesh.renderOrder = 1;
           m.mesh.castShadow = false;
@@ -519,7 +530,17 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
     const box = kindOf("ranking_card").size;
     const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), new THREE.MeshBasicMaterial({ map: texture }));
+    const faceMaterial = glb
+      ? new THREE.MeshStandardMaterial({
+          map: texture,
+          roughness: 0.88,
+          metalness: 0.0,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+        })
+      : new THREE.MeshBasicMaterial({ map: texture });
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), faceMaterial);
+    if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
     face.position.y = Math.max(box[1], 0.001) / 2 + 0.0004;

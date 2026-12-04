@@ -1134,28 +1134,64 @@ def generate_beer_bottle_textures(size: int) -> dict[str, np.ndarray]:
 
 
 def generate_bottle_caps_textures(size: int) -> dict[str, np.ndarray]:
-    """Plain gold crimped crown bottle cap (V3, no red center)."""
+    """Crimped 21-flute gold crown bottle cap (left UV half) + concave silver-champagne metallic underside (right UV half)."""
     uu, vv = _grid(size)
     n = fbm(size, size, 12, 3, 3801) - 0.5
-    rad = np.sqrt((uu - 0.5) ** 2 + (vv - 0.5) ** 2) * 2.0
-    ang = np.arctan2(vv - 0.5, uu - 0.5)
-    crimp = np.sin(ang * 21.0) * 0.5 + 0.5
+    fine = fbm(size, size, 28, 3, 3802) - 0.5
+
+    # Left half (u < 0.5): exterior gold crown top + 21-flute crimped skirt, centered at (0.25, 0.5)
+    # Right half (u >= 0.5): concave silver/champagne-gold metallic underside, centered at (0.75, 0.5)
+    is_under = uu >= 0.5
+    cx = np.where(is_under, 0.75, 0.25)
+    dx = (uu - cx) / 0.24
+    dy = (vv - 0.5) / 0.24
+    rad = np.sqrt(dx * dx + dy * dy)
+    ang = np.arctan2(dy, dx)
+    flute = np.cos(ang * 21.0) * 0.5 + 0.5  # 21 crisp flutes matching geometry
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    # Plain metallic gold across top and crimped skirt
-    col[:, :, 0] = 0.79 + n * 0.05
-    col[:, :, 1] = 0.60 + n * 0.04
-    col[:, :, 2] = 0.22 + n * 0.025
-    # Subtle darker gold shading in crimp flutes & embossed top ring
-    skirt = rad >= 0.74
-    col[skirt] *= (0.86 + crimp[skirt, None] * 0.16)
-    ridge = (rad >= 0.66) & (rad < 0.74)
-    col[ridge] *= 1.06
+    # Exterior rich metallic gold crown
+    col[:, :, 0] = 0.80 + n * 0.05 + fine * 0.025
+    col[:, :, 1] = 0.59 + n * 0.04 + fine * 0.020
+    col[:, :, 2] = 0.20 + n * 0.02 + fine * 0.012
+    rough = np.clip(0.24 + n * 0.07 + fine * 0.04, 0.14, 0.38).astype(np.float32)
+    metal = np.full((size, size), 0.72, dtype=np.float32)
+    h = n * 0.14 + fine * 0.08
 
-    rough = np.clip(0.28 + n * 0.08, 0.18, 0.42).astype(np.float32)
-    h = n * 0.18 + np.where(skirt, crimp * 0.45, 0.0) + np.where(ridge, 0.20, 0.0)
+    # Exterior skirt crimps (rad >= 0.68) and embossed crown shoulder ridge (0.58..0.68)
+    ext = ~is_under
+    ext_skirt = ext & (rad >= 0.68)
+    col[ext_skirt] *= (0.76 + flute[ext_skirt, None] * 0.34)
+    rough[ext_skirt] = np.clip(0.28 - flute[ext_skirt] * 0.10, 0.14, 0.36)
+    h[ext_skirt] += flute[ext_skirt] * 0.65
+
+    ext_ridge = ext & (rad >= 0.58) & (rad < 0.68)
+    col[ext_ridge] *= 1.07
+    h[ext_ridge] += 0.22
+
+    # Concave underside (right half): brushed silver-champagne metallic inner seal + gold crimped rim
+    # Pale metallic silver-champagne center (matches V3 upturned cap)
+    under_center = is_under & (rad < 0.74)
+    ring_groove = np.exp(-(((rad - 0.56) / 0.035) ** 2))
+    col[under_center, 0] = 0.78 + n[under_center] * 0.05 - ring_groove[under_center] * 0.10
+    col[under_center, 1] = 0.74 + n[under_center] * 0.05 - ring_groove[under_center] * 0.10
+    col[under_center, 2] = 0.62 + n[under_center] * 0.04 - ring_groove[under_center] * 0.09
+    rough[under_center] = np.clip(0.22 + fine[under_center] * 0.06, 0.14, 0.32)
+    metal[under_center] = 0.78
+    h[under_center] -= ring_groove[under_center] * 0.28
+
+    # Inner crimped brass/gold rim around underside cavity
+    under_rim = is_under & (rad >= 0.74)
+    col[under_rim, 0] = (0.74 + n[under_rim] * 0.04) * (0.78 + flute[under_rim] * 0.28)
+    col[under_rim, 1] = (0.60 + n[under_rim] * 0.03) * (0.78 + flute[under_rim] * 0.28)
+    col[under_rim, 2] = (0.34 + n[under_rim] * 0.02) * (0.78 + flute[under_rim] * 0.28)
+    rough[under_rim] = np.clip(0.26 - flute[under_rim] * 0.08, 0.15, 0.35)
+    metal[under_rim] = 0.74
+    h[under_rim] += flute[under_rim] * 0.55
+
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=2.0),
+        "metallic": metal,
+        "normal": height_to_normal(h, strength=2.4),
     }
