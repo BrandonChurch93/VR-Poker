@@ -184,6 +184,26 @@ def main() -> None:
                 "stillSha256": sha256(still_path), "still": still_rec,
             })
 
+    for close in spec.get("closes", []):
+        for tier, w, h in TIERS:
+            still_path = work / f"{close['name']}_{tier}.png"
+            still_rec = json.loads(pathlib.Path(str(still_path) + ".record.json").read_text())
+            assert "+changes" not in still_rec["commit"], f"{still_path} was drawn from a changed tree"
+            assert a.commit.startswith(still_rec["commit"]), f"{still_path} is of another commit"
+            build = Image.open(still_path).convert("RGB")
+            assert build.size == (w, h), (still_path, build.size)
+            key_path = approved_dir / f"{close['key']}.png"
+            x, y, bw, bh = close["approved"]
+            appr = Image.open(key_path).convert("RGB").crop((x, y, x + bw, y + bh)).resize((w, h), Image.LANCZOS)
+            name = out / f"{close['name']}_{tier}.jpg"
+            beside(build, appr).save(name, quality=93, subsampling=0)
+            metrics["views"][f"{close['name']}_{tier}"] = {"whole": compare(build, appr)}
+            record(name, {
+                "left": f"the build, {close['view']} (a free camera: place {close['place']}, aim {close['aim']}, field of view {close['fov']} degrees)",
+                "right": f"a part of approved picture {close['key']}, box {close['approved']} at 2720x1530, scaled to the still's size (a /tmp copy; sha256 {sha256(key_path)})",
+                "size": [w, h], "tier": tier, "view": close["view"], "stillSha256": sha256(still_path), "still": still_rec,
+            })
+
     for crop in spec["crops"]:
         view = crop["view"]
         for tier, w, h in TIERS:

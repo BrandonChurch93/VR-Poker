@@ -37,6 +37,19 @@ pair room.v2  film 2720x1530 v2_film    room.v3 film 2720x1530 v3_film
 pair table.top rough 1280x720 top_rough room.v1 rough 1280x720 v1_rough
 pair room.v2  rough 1280x720 v2_rough   room.v3 rough 1280x720 v3_rough
 
+# The two close views the page has no camera for (crops.json, "closes"): still.mjs's free camera.
+close() { # name tier format
+  local nums; nums="$(python3 -c "
+import json,sys
+c=[c for c in json.load(open('pipeline/look/bench/table_tools/crops.json'))['closes'] if c['name']==sys.argv[1]][0]
+print(','.join(map(str,c['place'])), ','.join(map(str,c['aim'])), c['fov'])" "$1")"
+  set -- "$1" "$2" "$3" $nums
+  node src/world/bench/still.mjs --view table.top --place "$4" --aim "$5" --fov "$6" --tier "$2" --format "$3" --preset "$PRESET" --frame "$FRAME" --out "$WORK/$1_$2.png" >"$WORK/$1_$2.log" 2>&1 \
+    || { echo "make_proofs: $1_$2 failed" >&2; tail -20 "$WORK/$1_$2.log" >&2; return 1; }
+}
+close side film 2720x1530 & c1=$!; close crate film 2720x1530 & c2=$!; wait $c1; wait $c2
+close side rough 1280x720 & c1=$!; close crate rough 1280x720 & c2=$!; wait $c1; wait $c2
+
 # The tree must still be exactly the commit.
 if [ -n "$(git status --porcelain)" ]; then echo "make_proofs: the tree changed while drawing." >&2; exit 1; fi
 if grep -l '+changes' "$WORK"/*.record.json >/dev/null 2>&1; then echo "make_proofs: a record says +changes." >&2; exit 1; fi

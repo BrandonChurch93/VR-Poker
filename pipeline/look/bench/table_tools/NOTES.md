@@ -152,3 +152,30 @@ on the last tick alone; the numbers it expects are the same. MEASURED: the table
 files 30 passed of 30, 256 tests, 100.88 s; `npx tsc --noEmit` exit 0; the new file against the old
 code 6 failed, 11 passed (of the 8 new tests 6 fail on the old code; the two that pass there are the
 steady sweep and the coming back, which hold on both).
+
+## Dec 4, 2026, 4:33 PM MT: pass 20, the rail's leather and its tape (code)
+
+What changed, all in `pipeline/blender/table/textures.py` (the models are rebuilt from it):
+- The rail's colours: base (0.315, 0.221, 0.213), worn (0.400, 0.280, 0.262), dark (0.120, 0.078, 0.070);
+  before (0.276, 0.226, 0.190), (0.344, 0.287, 0.243), (0.126, 0.098, 0.079). A first try at
+  (0.300, 0.185, 0.180) drew green at 0.37 to 0.41 of red where V1 has 0.45 to 0.49; this one draws 0.45 to 0.49.
+- A seam round the rail at v 0.33, soft creases across the roll, roughness base 0.62 clipped to 0.44 to 0.80
+  (before 0.80, clipped to 0.70 to 0.92).
+- The tape: grey (0.60, 0.62, 0.65) (before 0.48, 0.48, 0.47), the weave cut from 0.10 to 0.03, long folds,
+  roughness 0.33 (before 0.42). Its shape is not changed.
+- `tests/blender.table.color.test.ts`: the rail's authored colour in the test follows the code, [80, 56, 54]
+  (before [71, 58, 49]); the check itself (the packed colour within 3 of 255 of the authored one) is unchanged.
+
+MEASURED before the commit, on scratch stills of `room.v1`, film tier, same boxes as pass 19 (mean Lab, dE2000
+against V1): rail near left 23.3, 20.9, 18.5 (dE 1.5; pass 19: 6.0); rail above the tape 26.8, 22.2, 19.4
+(5.1; 7.5); rail right 28.7, 26.2, 18.8 (6.4; 7.3); tape 58.5, 7.9, 12.6 (2.9; 10.8). Spread of lightness:
+near left 2.6 (V1 10.5), above the tape 5.1 (7.5), right 6.4 (6.4). The clean proofs give the numbers that count.
+The far rail's box of pass 19 was set partly off the rail (its lightness spread 22); it is set again for pass 20.
+
+Still different, seen on the same stills: the build's rail stands 12 mm over the felt (`TABLE.railRise`) and
+draws about 20 px tall at the far side, where V1's padded roll draws about 45 px tall under Sal's hand; the
+tape is one clean band where V1 has two torn pieces, one lying on to the felt; V1's leather has a broad
+highlight along its top that the build's has not.
+
+Proof tools: `table.side` and `table.crate` are drawn with `still.mjs`'s free camera (`crops.json`, `closes`),
+each beside its part of V2 or V3 (the lead's ruling, 4:22 PM MT).

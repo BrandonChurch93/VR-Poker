@@ -238,10 +238,15 @@ def generate_rail_textures(width: int, height_px: int, layout: dict) -> dict[str
     rng = np.random.default_rng(seed + 53)
     micro = np.clip(rng.normal(0.5, 0.12, (height_px, width)).astype(np.float32), 0.0, 1.0)
 
-    # Saddle-brown leather palette (sRGB, calibrated to V1 rail_R L 27.8 a 18.1 b 14.0 under main Join 37 light + G3 [1.13, 0.93, 0.93])
-    c_base = np.array([0.276, 0.226, 0.190], dtype=np.float32)
-    c_worn = np.array([0.344, 0.287, 0.243], dtype=np.float32)
-    c_dark = np.array([0.126, 0.098, 0.079], dtype=np.float32)
+    # Red-brown leather palette (sRGB). Set from picture V1 as the page draws the rail today
+    # (pass 20): on four patches of the rail the build was short of red, a* 13.7 to 17.7 against
+    # V1's 20.5 to 25.6, so green and blue come down against red. The numbers before were
+    # (0.276, 0.226, 0.190), (0.344, 0.287, 0.243), (0.126, 0.098, 0.079).
+    # A first try at (0.300, 0.185, 0.180) drew green at 0.39 of red where V1 has 0.47 (three patches),
+    # so green and blue sit between that try and the numbers before.
+    c_base = np.array([0.315, 0.221, 0.213], dtype=np.float32)
+    c_worn = np.array([0.400, 0.280, 0.262], dtype=np.float32)
+    c_dark = np.array([0.120, 0.078, 0.070], dtype=np.float32)
 
     # Subtle crest patina; inner & outer tucks darken naturally
     crest = np.exp(-(((vv - 0.44) / 0.26) ** 2))
@@ -273,15 +278,28 @@ def generate_rail_textures(width: int, height_px: int, layout: dict) -> dict[str
     scuffs = np.clip((0.30 - broad) * 1.8, 0.0, 1.0) * 0.22
     albedo = albedo * (1.0 - scuffs[:, :, None]) + c_dark[None, None, :] * scuffs[:, :, None]
 
-    # Height & matte-satin roughness (0.74..0.88 kills far-rail hot-pink specular reflection from neon, M153 4d)
+    # The seam that runs round the rail a third of the way over from the felt (V1, near left).
+    piping = np.exp(-(((vv - 0.33) / 0.012) ** 2))
+    albedo = albedo * (1.0 - 0.55 * piping[:, :, None]) + c_dark[None, None, :] * (0.55 * piping[:, :, None])
+
+    # Soft creases that run across the padded roll (V1: the leather is wrinkled where arms have lain).
+    # Long across the profile, short round the rail; deepest on the crest, none in the tucks.
+    wr = _fbm(height_px, width, [(2, 56, 0.55), (3, 120, 0.30), (5, 250, 0.15)], seed + 71, tile_x=True, tile_y=False)
+    crease = np.clip(1.0 - np.abs(wr - 0.5) * 6.0, 0.0, 1.0) ** 2
+    crease *= np.clip(crest * 1.3, 0.0, 1.0) * (0.35 + 0.65 * broad)
+    albedo = albedo * (1.0 - 0.30 * crease[:, :, None]) + c_dark[None, None, :] * (0.30 * crease[:, :, None])
+
+    # Height and roughness. The leather is a worn satin (pass 20): 0.74 to 0.88 before gave a
+    # spread of lightness of 2.5 to 3.7 on the near rail where V1 has 6.4 to 10.5.
     h_map = 0.5 + (pebble - 0.5) * 0.24 + (micro - 0.5) * 0.08 + pucker - 0.44 * seam_crease + 0.22 * stitches
-    roughness = 0.80 - 0.06 * crest + 0.08 * scuffs + (pebble - 0.5) * 0.08 + 0.08 * seam_crease
+    h_map = h_map - 0.34 * crease - 0.40 * piping
+    roughness = 0.62 - 0.08 * crest + 0.10 * scuffs + (pebble - 0.5) * 0.10 + 0.10 * seam_crease + 0.12 * crease + 0.10 * piping
 
     normal = _height_to_normal(h_map, strength=4.2, tile_x=True, tile_y=False)
     return {
         "albedo": np.clip(albedo, 0.0, 1.0),
         "normal": normal,
-        "roughness": np.clip(roughness, 0.70, 0.92),
+        "roughness": np.clip(roughness, 0.44, 0.80),
     }
 
 
@@ -295,25 +313,31 @@ def generate_tape_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
     crinkle = _fbm(size, size, [(8, 8, 0.45), (20, 10, 0.35), (42, 24, 0.20)], seed, tile_x=False, tile_y=False)
     # Cloth scrim weave inside duct tape
     scrim = 0.5 + 0.25 * np.sin(uu * size * 0.6 * math.pi) + 0.25 * np.sin(vv * size * 0.6 * math.pi)
+    # Long folds along the strip, where the tape was pulled tight and pressed down by hand (V1).
+    folds = _fbm(size, size, [(2, 7, 0.65), (3, 15, 0.35)], seed + 17, tile_x=False, tile_y=False)
+    fold = np.clip(1.0 - np.abs(folds - 0.5) * 5.0, 0.0, 1.0) ** 2
 
     is_silver = (vv >= 0.5).astype(np.float32)
-    c_silver = np.array([0.48, 0.48, 0.47], dtype=np.float32)
+    # Grey duct tape (pass 20): the build's tape drew at L 45.6, b 17.0 where V1's is L 55.7, b 11.7,
+    # so it is lighter and cooler than the (0.48, 0.48, 0.47) before.
+    c_silver = np.array([0.60, 0.62, 0.65], dtype=np.float32)
     c_tan = np.array([0.52, 0.43, 0.31], dtype=np.float32)
     base = c_silver[None, None, :] * is_silver[:, :, None] + c_tan[None, None, :] * (1.0 - is_silver[:, :, None])
 
     # Slightly darker dirty adhesive edges along U=0 and U=1
     edge_grime = np.clip((0.08 - uu) / 0.08, 0.0, 1.0) + np.clip((uu - 0.92) / 0.08, 0.0, 1.0)
-    albedo = base * (0.86 + 0.22 * crinkle[:, :, None]) * (0.94 + 0.10 * scrim[:, :, None])
-    albedo *= (1.0 - 0.24 * edge_grime[:, :, None])
+    # The weave shows faintly through the plastic face; it is not a woven cloth (it drew as one before).
+    albedo = base * (0.86 + 0.22 * crinkle[:, :, None]) * (0.98 + 0.03 * scrim[:, :, None])
+    albedo *= (1.0 - 0.24 * edge_grime[:, :, None]) * (1.0 - 0.10 * fold[:, :, None])
 
-    h_map = 0.5 + (crinkle - 0.5) * 0.45 + (scrim - 0.5) * 0.10
-    roughness = (0.42 * is_silver + 0.64 * (1.0 - is_silver)) + (crinkle - 0.5) * 0.14 + 0.15 * edge_grime
+    h_map = 0.5 + (crinkle - 0.5) * 0.45 + (scrim - 0.5) * 0.03 - 0.22 * fold
+    roughness = (0.33 * is_silver + 0.64 * (1.0 - is_silver)) + (crinkle - 0.5) * 0.14 + 0.15 * edge_grime
 
     normal = _height_to_normal(h_map, strength=3.6, tile_x=False, tile_y=False)
     return {
         "albedo": np.clip(albedo, 0.0, 1.0),
         "normal": normal,
-        "roughness": np.clip(roughness, 0.32, 0.85),
+        "roughness": np.clip(roughness, 0.24, 0.85),
     }
 
 
