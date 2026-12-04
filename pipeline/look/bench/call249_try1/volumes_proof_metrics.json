@@ -1,0 +1,64 @@
+{
+  "front": {
+    "crown_dy_px": -1,
+    "worst_left": {
+      "row": 318,
+      "diff_px": 10,
+      "abs_px": 10
+    },
+    "worst_right": {
+      "row": 399,
+      "diff_px": 9,
+      "abs_px": 9
+    },
+    "max_abs_px": 10,
+    "gate_px": 8.0,
+    "pass": false,
+    "occluded_rows_excluded": "viewer-right rows 445..528 (cigar); viewer-left rows 597..620 (shirt collar)"
+  },
+  "side": {
+    "back_edge_worst": {
+      "p1_row": 370,
+      "raw_row": 313,
+      "diff_px": -4.4,
+      "abs_px": 4.4
+    },
+    "front_edge_worst": {
+      "p1_row": 360,
+      "raw_row": 301,
+      "diff_px": 5.1,
+      "abs_px": 5.1
+    },
+    "edge_gate_px": 6.0,
+    "edge_pass": true,
+    "ear_box_errs": {
+      "x0_back_diff": 0.2,
+      "x1_front_diff": 0.3,
+      "y0_top_diff": 0.9,
+      "y1_bot_diff": -1.0,
+      "max_abs": 1.0
+    },
+    "ear_gate_px": 6.0,
+    "hair_max_dist_px": 19.4,
+    "hair_gate_px": 8.0,
+    "hair_pass": false
+  },
+  "back": {
+    "worst_left": {
+      "p1_row": 296,
+      "raw_row": 226,
+      "diff_px": -8.6,
+      "abs_px": 8.6
+    },
+    "worst_right": {
+      "p1_row": 374,
+      "raw_row": 315,
+      "diff_px": -9.4,
+      "abs_px": 9.4
+    },
+    "max_abs_px": 9.4,
+    "hair_max_abs_px": 7.1,
+    "gate_px": 8.0,
+    "pass": false
+  }
+}

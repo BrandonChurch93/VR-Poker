@@ -1,0 +1,37 @@
+{
+  "front": {
+    "w": 700,
+    "h": 740,
+    "origin_px": [
+      344.0,
+      286.5
+    ],
+    "mpp": 0.00038263,
+    "skull_persp_scale": 1.132
+  },
+  "side": {
+    "w": 600,
+    "h": 600,
+    "mpp": 0.0007540327968106311,
+    "p1_to_raw_scale": 1.148855,
+    "back_skull_raw_x": 140.0,
+    "crown_raw_y": 90.0
+  },
+  "back": {
+    "w": 600,
+    "h": 600,
+    "mpp": 0.0007540327968106311,
+    "p1_to_raw_scale": 1.148855,
+    "mid_raw_x": 300.0,
+    "crown_raw_y": 90.0
+  },
+  "ear_side_box_raw": {
+    "x0": 216.0,
+    "x1": 280.5,
+    "y0": 215.0,
+    "y1": 314.2
+  },
+  "verts_head": 143648,
+  "verts_ears": 15574,
+  "verts_hair": 5120
+}
