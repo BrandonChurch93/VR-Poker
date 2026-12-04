@@ -1,14 +1,17 @@
-// The struck flare as it is drawn: its light, its glare, its sparks and its smoke (kit/13-SHOP.md, section 5:
+// The struck flare as it is drawn: its glare, its sparks and its smoke (kit/13-SHOP.md, section 5:
 // "Red light and smoke fill the room"). Every number of it comes from src/shop/flare.ts, which reads only
-// world.shop.flare and the tick; this file turns them into a light and into flat pieces that face the lens.
+// world.shop.flare and the tick; this file turns them into flat pieces that face the lens.
 //
 // What it is and is not, written as it is:
-// - The light is one live point light at the burning end. It lights what the live lights light: the men, the
-//   hands, the loose things. The room's walls, floor and table are lit by the baked groups (src/world/materials.ts)
-//   and take no matte light from a live light, so the flare's red on them is NOT here: it needs a baked group of
-//   its own or a term in the room's material, which are the light builder's and the room's.
-// - In place of it there is a wide glare around the burning end that reddens the picture near the flare. It is
-//   a glare in the lens, not light on the walls.
+// - There is NO light here. A light of the shop's own in the scene is a light the room's lamp does not rule
+//   (tests/shop.pbr-and-budget, tests/shop.tier-switch: the shop's scene holds no light), and the room's walls,
+//   floor and table are lit by the baked groups (src/world/materials.ts), which take nothing from a live light.
+//   The flare's red on the room, the men, the hands and the loose things is the world light's to give: one live
+//   light at flareTipInRoom(world.shop.flare.slot, feltY), colour FLARE_LOOK.colour, reach FLARE_LOOK.lightReachM,
+//   strength FLARE_LOOK.lightStrength times flareLight(world.shop.flare, tick), which is 0 before the strike and
+//   after config shop.flareBurnSeconds. `last().light` is that level, for whoever draws it.
+// - What is drawn here is a wide glare around the burning end that reddens the picture near the flare. It is
+//   a glare in the lens, not light on anything.
 // - The smoke is the flare's own plume and a thin hanging layer. The room's smoke (src/world/smoke.ts) is not changed.
 import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
@@ -19,7 +22,7 @@ import { ACTIVE_PROP_SLOTS } from "./props3d";
 /** The look of it. Starting numbers, none judged. */
 export const FLARE_LOOK = {
   colour: 0xff3418,
-  /** The live light at full burn, in three.js's units for a point light, and how far it reaches. */
+  /** What the world's live light would be at full burn, in three.js's units for a point light, and how far it reaches. Not drawn here. */
   lightStrength: 1.6,
   lightReachM: 6,
   coreM: 0.045,
@@ -34,6 +37,15 @@ export const FLARE_LOOK = {
   sparkLifeSeconds: 0.55,
   sparkM: 0.012,
 } as const;
+
+// three.js makes one square for all sprites the first time a sprite is made and keeps it for the life of the
+// page. It is made here, when the file is read, so that it is not counted as made (and never let go of) by
+// whichever build is the first to make a sprite. A build's pieces use a copy of it that the build lets go of.
+const THREE_SQUARE: THREE.BufferGeometry = (() => {
+  const first = new THREE.Sprite();
+  first.material.dispose();
+  return first.geometry;
+})();
 
 /** A soft round spot, brightest in the middle. `lumps` breaks its edge up, for smoke. */
 const spotTexture = (px: number, lumps: number, name: string): THREE.DataTexture => {
@@ -73,7 +85,6 @@ const spotTexture = (px: number, lumps: number, name: string): THREE.DataTexture
 
 export interface FlareFx {
   readonly group: THREE.Group;
-  readonly light: THREE.PointLight;
   /** Places everything from the world and the frame alone. */
   draw(world: Readonly<World>, frame: FrameInfo | undefined): void;
   /** What was drawn last: for the capture tools and the tests. */
@@ -95,22 +106,20 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
   parent.add(group);
   const soft = spotTexture(64, 0, "shop.flare.spot");
   const lumpy = spotTexture(64, 0.45, "shop.flare.smoke");
+  // Every piece shares one square of this build's own, let go of in dispose (below).
+  const square = THREE_SQUARE.clone();
+  square.name = "shop.flare.square";
   const sprite = (name: string, map: THREE.Texture, blending: THREE.Blending, depthTest = true): THREE.Sprite => {
     const m = new THREE.SpriteMaterial({ map, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest, blending, fog: false });
     m.name = name;
     const s = new THREE.Sprite(m);
+    s.geometry = square;
     s.name = name;
     s.visible = false;
     s.frustumCulled = false;
     group.add(s);
     return s;
   };
-  // The light is in the scene from the start with no strength: a light that comes and goes makes every lit
-  // material be compiled again in the frame it appears.
-  const light = new THREE.PointLight(FLARE_LOOK.colour, 0, FLARE_LOOK.lightReachM, 2);
-  light.name = "shop.flare.light";
-  light.castShadow = false;
-  group.add(light);
   const glare = sprite("shop.flare.glare", soft, THREE.AdditiveBlending, false);
   glare.renderOrder = 20;
   const glow = sprite("shop.flare.glow", soft, THREE.AdditiveBlending);
@@ -130,13 +139,11 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
     m.color.setRGB(r, g, b);
   };
   const hideAll = (): void => {
-    light.intensity = 0;
     for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) s.visible = false;
   };
 
   return {
     group,
-    light,
     draw(world, frame): void {
       const flare = world.shop?.flare ?? null;
       const now = (Number.isFinite(world.tick) ? world.tick : 0) + (Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0);
@@ -153,8 +160,6 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       const lampLevel = Math.min(1, Math.max(0, Number(world.room?.lamp?.level ?? 1)));
       const grey = 0.22 + 0.78 * lampLevel;
 
-      light.position.set(tip[0], tip[1] + 0.02, tip[2]);
-      light.intensity = FLARE_LOOK.lightStrength * level;
       put(glare, tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
       put(glow, tip[0], tip[1] + 0.01, tip[2], FLARE_LOOK.glowM * (0.85 + 0.15 * level), 0.9 * level, red.r, red.g, red.b);
       put(core, tip[0], tip[1] + 0.004, tip[2], FLARE_LOOK.coreM * (0.7 + 0.5 * level), Math.min(1, 1.4 * level), 1, 0.86, 0.8);
@@ -228,6 +233,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) (s.material as THREE.SpriteMaterial).dispose();
       soft.dispose();
       lumpy.dispose();
+      square.dispose();
       parent.remove(group);
     },
   };

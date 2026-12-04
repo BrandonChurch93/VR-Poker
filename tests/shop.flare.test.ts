@@ -10,7 +10,8 @@ import { emptyWorld, type ShopFlare } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { createShopEngine } from "../src/shop/engine";
 import { FLARE_SMOKE_CLEAR_SECONDS, FLARE_SMOKE_FILL_SECONDS, flareLight, flarePuffs, flareSeconds, flareSmoke, PLUME } from "../src/shop/flare";
-import { flareTipInRoom } from "../src/shop/flare3d";
+import * as THREE from "three";
+import { buildFlareFx, flareTipInRoom } from "../src/shop/flare3d";
 import { ACTIVE_PROP_SLOTS } from "../src/shop/props3d";
 
 const HZ = config.clock.tickHz;
@@ -186,5 +187,47 @@ describe("the flare", () => {
     shop.onNewNight();
     shop.syncWorld(w);
     expect(w.shop.flare).toBeNull();
+  });
+  it("the pieces drawn hold no light of the shop's own, show only while there is a flare, and are all let go of with the build", () => {
+    const parent = new THREE.Group();
+    const fx = buildFlareFx(parent, TABLE.feltY, config);
+    const world = emptyWorld(config, 1);
+    const lights = (): string[] => {
+      const found: string[] = [];
+      parent.traverse((o) => void ((o as THREE.Light).isLight && found.push(o.name)));
+      return found;
+    };
+    const shown = (): number => fx.group.children.filter((o) => o.visible).length;
+    const children = fx.group.children.length;
+    fx.draw(world, undefined);
+    expect(shown()).toBe(0);
+    expect(fx.last()).toEqual({ light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null });
+    const burnTicks = Math.round(config.shop.flareBurnSeconds * config.clock.tickHz);
+    world.shop.flare = { since: 100, until: 100 + burnTicks, slot: 0 } as ShopFlare;
+    world.tick = 100 + Math.round(burnTicks / 2);
+    fx.draw(world, undefined);
+    expect(shown()).toBeGreaterThan(3);
+    expect(fx.last().light).toBeGreaterThan(0.5);
+    expect(fx.last().tip).toEqual(flareTipInRoom(0, TABLE.feltY));
+    // Striking makes nothing new and no light: the red on the room is the world light's to give.
+    expect(fx.group.children.length).toBe(children);
+    expect(lights()).toEqual([]);
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    const pictures = new Set<THREE.Texture>();
+    fx.group.traverse((o) => {
+      const s = o as THREE.Sprite;
+      if (!s.isSprite) return;
+      geometries.add(s.geometry);
+      materials.add(s.material);
+      if (s.material.map) pictures.add(s.material.map);
+    });
+    expect(geometries.size).toBe(1);
+    expect([...pictures].map((t) => t.name).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
+    let gone = 0;
+    for (const r of [...geometries, ...materials, ...pictures]) r.addEventListener("dispose", () => void gone++);
+    fx.dispose();
+    expect(gone).toBe(geometries.size + materials.size + pictures.size);
+    expect(parent.children.length).toBe(0);
   });
 });
