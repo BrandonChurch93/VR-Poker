@@ -642,10 +642,10 @@ def compute_head_verts():
             * (verts[:, :, 1] < 0.012)
         )
         verts[:, :, 1] = verts[:, :, 1] - 0.0030 * up_curtain
-        # Guarantee smooth eyeball clearance across full width of BOTH upper lids (zero outer-corner sclera poke-through!)
+        # Guarantee smooth eyeball clearance across full width of BOTH upper lids (R_EYE=0.0217 -> front at y=-0.0131 -> floor at -0.0145!)
         w_clr = np.clip(up_curtain * 1.45, 0.0, 1.0)
         w_clr = w_clr * w_clr * (3.0 - 2.0 * w_clr)
-        verts[:, :, 1] = verts[:, :, 1] * (1.0 - w_clr) + np.minimum(verts[:, :, 1], -0.0098) * w_clr
+        verts[:, :, 1] = verts[:, :, 1] * (1.0 - w_clr) + np.minimum(verts[:, :, 1], -0.0145) * w_clr
         lid_sm_mask = np.maximum(lid_sm_mask, up_curtain)
     # Tiny local smoothing strictly on the upper-eyelid hood band to guarantee an unbroken curved clay arch
     y_lid_sm = gaussian_filter(verts[:, :, 1], sigma=(0.9, 1.1), mode=("nearest", "wrap"))
