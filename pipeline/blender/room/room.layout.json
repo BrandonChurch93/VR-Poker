@@ -59,18 +59,18 @@
    "rodRadius": 0.011,
    "drumAcross": 0.205,
    "drumTopY": 0.046,
-   "drumBottomY": -0.004,
-   "ventAcross": 0.176,
+   "drumBottomY": 0,
+   "ventAcross": 0.188,
    "ventBottomY": -0.024,
-   "switchAcross": 0.072,
-   "switchBottomY": -0.07,
+   "switchAcross": 0.074,
+   "switchBottomY": -0.072,
    "tasselOffset": [
-    -0.045,
-    -0.17,
+    -0.06,
+    -0.173,
     0.01
    ],
-   "tasselAcross": 0.012,
-   "tasselHigh": 0.025
+   "tasselAcross": 0.018,
+   "tasselHigh": 0.037
   }
  },
  "beads": {

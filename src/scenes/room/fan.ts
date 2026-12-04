@@ -1,9 +1,11 @@
-// Procedural V1 ceiling fan geometry and live-lit materials (M167, room-005).
+// Procedural V1 ceiling fan geometry and live-lit materials (M167/M171, room-005).
 // Built in code so the baked GLB and lightmap stay untouched:
 //  - `room.fan`: ceiling cup (flush to shell.ceiling), downrod, and flared lower collar over fan.hub
-//  - `room.fan.rotor`: flat-drum housing, darker vented band, flat-bottom switch housing, 4 curved
-//    copper blade irons, and 4 sharp red-brown wood blades with lit copper edge (blade 0 wobbles)
-//  - `room.fan.tassel`: thin pull chain and small red tassel hanging left of the rod
+//  - `room.fan.rotor`: flat-drum motor housing (part 0), dark vented louver band with rim fillets (part 1),
+//    4 smooth curved copper/bronze blade irons (part 2), 4 gently tapered round-tip satin red-brown wood
+//    blades with naturally lamp-lit bevel edges (part 3, blade 0 wobbles), and compact rounded darker
+//    switch housing (part 5)
+//  - `room.fan.tassel`: thin pull chain and dark oxblood-red tassel hanging straight from the switch housing
 // Every fan material drops `world.light.neon` (the only PointLight in src/world/lights.ts) so the
 // fan takes zero pink neon light while the beads and three men stay untouched.
 import * as THREE from "three";
@@ -25,11 +27,14 @@ export const FAN_LIGHTS_BEGIN_NO_NEON = THREE.ShaderChunk.lights_fragment_begin.
 const tagPart = (g: THREE.BufferGeometry, attrName: string, partId: number): THREE.BufferGeometry => {
   const flat = g.index ? g.toNonIndexed() : g.clone();
   for (const key of Object.keys(flat.attributes)) {
-    if (key !== "position" && key !== "normal" && key !== "uv") flat.deleteAttribute(key);
+    if (key !== "position" && key !== "normal" && key !== "uv" && key !== "aBladeUv") flat.deleteAttribute(key);
   }
   if (!flat.getAttribute("normal")) flat.computeVertexNormals();
   const count = flat.getAttribute("position").count;
   if (!flat.getAttribute("uv")) flat.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+  if (attrName === "aFanPart" && !flat.getAttribute("aBladeUv")) {
+    flat.setAttribute("aBladeUv", new THREE.Float32BufferAttribute(new Float32Array(count * 2), 2));
+  }
   const arr = new Float32Array(count);
   arr.fill(partId);
   flat.setAttribute(attrName, new THREE.Float32BufferAttribute(arr, 1));
@@ -91,229 +96,374 @@ export const buildFanRodGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 /**
- * Builds one curved copper blade iron sweeping from the underside of the vented band
- * outward and upward to cradle a blade root.
+ * Builds one narrow shallow-bowed metal blade iron (M171 pt 4 / M179 pt 1 / M183 pt 2) that leaves
+ * the hub under the vented band, dips gently in open air, and rises smoothly to grip the blade's root
+ * so from the seat it reads as V1's near-level line into the blade's lit edge.
  */
 const buildCurvedIron = (tier: Tier): THREE.BufferGeometry => {
-  const steps = tier === "rough" ? 6 : 12;
-  // Centerline points (r, y, w) from under the vented band out along the blade underside.
-  const spine: readonly [number, number, number][] = [
-    [0.038, -0.018, 0.024],
-    [0.062, -0.022, 0.026],
-    [0.088, -0.018, 0.022],
-    [0.114, -0.009, 0.02],
-    [0.142, -0.006, 0.026],
-    [0.176, -0.0055, 0.032],
-    [0.21, -0.005, 0.022],
-  ];
-  const sampleSpine = (t: number): [number, number, number] => {
-    const f = t * (spine.length - 1);
-    const i = Math.min(spine.length - 2, Math.floor(f));
-    const u = f - i;
-    const a = spine[i];
-    const b = spine[i + 1];
-    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  const steps = tier === "rough" ? 12 : 20;
+  // Leaves under the vented band (ventBottomY = -0.024), dips gently to y = -0.0285 around r = 0.092
+  // in clear open air below the band rim, then rises smoothly to grip the blade root (root = 0.132).
+  const curve = new THREE.CatmullRomCurve3(
+    [
+      new THREE.Vector3(0.032, -0.024, 0),
+      new THREE.Vector3(0.064, -0.0265, 0),
+      new THREE.Vector3(0.092, -0.0285, 0),
+      new THREE.Vector3(0.112, -0.0235, 0),
+      new THREE.Vector3(0.131, -0.0115, 0),
+      new THREE.Vector3(0.146, -0.006, 0),
+      new THREE.Vector3(0.163, -0.005, 0),
+    ],
+    false,
+    "centripetal",
+  );
+
+  // Narrow rounded metal arm (~10 mm wide, ~7.5 mm thick) flaring gently only at the blade-root mounting foot.
+  const widthAt = (t: number): number => {
+    if (t < 0.72) {
+      return 0.0105 - 0.0012 * Math.sin((t / 0.72) * Math.PI);
+    }
+    if (t < 0.90) {
+      const u = (t - 0.72) / 0.18;
+      const s = u * u * (3 - 2 * u);
+      return 0.0105 + 0.0065 * s;
+    }
+    const u = (t - 0.90) / 0.10;
+    const s = u * u * (3 - 2 * u);
+    return 0.017 - 0.006 * s;
+  };
+  const thickAt = (t: number): number => {
+    if (t < 0.75) return 0.0078;
+    const u = (t - 0.75) / 0.25;
+    return 0.0078 - 0.0032 * u;
   };
 
-  // Rectangular bevelled cross-section (8 points around perimeter) swept along the spine.
-  const thick = 0.0055;
+  // 12-point smooth rounded oval cross-section swept along the curve tangent for crisp curved-metal specular.
+  const ringN = tier === "rough" ? 8 : 12;
   const rings: [number, number, number][][] = [];
+  const ringNormals: [number, number, number][][] = [];
   for (let s = 0; s <= steps; s++) {
-    const [r, y, w] = sampleSpine(s / steps);
-    const hw = w * 0.5;
-    const ht = thick * 0.5;
-    rings.push([
-      [r, y - ht, -hw * 0.85],
-      [r, y - ht, hw * 0.85],
-      [r, y, hw],
-      [r, y + ht, hw * 0.85],
-      [r, y + ht, -hw * 0.85],
-      [r, y, -hw],
-    ]);
+    const t = s / steps;
+    const p = curve.getPoint(t);
+    const tang = curve.getTangent(t).normalize();
+    // Curve lies in XY plane (z=0), so local "up" normal is (-tang.y, tang.x, 0) and side is (0, 0, 1).
+    const upX = -tang.y;
+    const upY = tang.x;
+    const hw = widthAt(t) * 0.5;
+    const ht = thickAt(t) * 0.5;
+    const ring: [number, number, number][] = [];
+    const nrm: [number, number, number][] = [];
+    for (let k = 0; k < ringN; k++) {
+      const a = (k / ringN) * Math.PI * 2;
+      const ca = Math.cos(a);
+      const sa = Math.sin(a);
+      // Slightly flattened top/bottom oval for crisp metallic highlights.
+      const vy = sa * ht;
+      const vz = ca * hw;
+      ring.push([p.x + upX * vy, p.y + upY * vy, vz]);
+      const ny = sa / Math.max(ht, 1e-4);
+      const nz = ca / Math.max(hw, 1e-4);
+      const nxW = upX * ny;
+      const nyW = upY * ny;
+      const len = Math.hypot(nxW, nyW, nz) || 1;
+      nrm.push([nxW / len, nyW / len, nz / len]);
+    }
+    rings.push(ring);
+    ringNormals.push(nrm);
   }
+
   const positions: number[] = [];
-  const pushTri = (a: [number, number, number], b: [number, number, number], c: [number, number, number]) => {
-    positions.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
+  const normals: number[] = [];
+  const pushVert = (v: [number, number, number], n: [number, number, number]) => {
+    positions.push(v[0], v[1], v[2]);
+    normals.push(n[0], n[1], n[2]);
   };
-  const ringN = rings[0].length;
   for (let s = 0; s < steps; s++) {
     const r0 = rings[s];
     const r1 = rings[s + 1];
+    const n0 = ringNormals[s];
+    const n1 = ringNormals[s + 1];
     for (let k = 0; k < ringN; k++) {
       const kn = (k + 1) % ringN;
-      pushTri(r0[k], r1[k], r1[kn]);
-      pushTri(r0[k], r1[kn], r0[kn]);
+      pushVert(r0[k], n0[k]);
+      pushVert(r1[k], n1[k]);
+      pushVert(r1[kn], n1[kn]);
+      pushVert(r0[k], n0[k]);
+      pushVert(r1[kn], n1[kn]);
+      pushVert(r0[kn], n0[kn]);
     }
   }
   // End caps.
-  for (const [ring, flip] of [
-    [rings[0], true],
-    [rings[steps], false],
+  for (const [sIdx, flip] of [
+    [0, true],
+    [steps, false],
   ] as const) {
-    const cx = ring[0][0];
-    const cy = (ring[0][1] + ring[3][1]) * 0.5;
-    const center: [number, number, number] = [cx, cy, 0];
+    const p = curve.getPoint(sIdx / steps);
+    const tang = curve.getTangent(sIdx / steps).normalize();
+    const cn: [number, number, number] = flip ? [-tang.x, -tang.y, 0] : [tang.x, tang.y, 0];
+    const center: [number, number, number] = [p.x, p.y, p.z];
+    const ring = rings[sIdx];
     for (let k = 0; k < ringN; k++) {
       const kn = (k + 1) % ringN;
-      if (flip) pushTri(center, ring[kn], ring[k]);
-      else pushTri(center, ring[k], ring[kn]);
+      if (flip) {
+        pushVert(center, cn);
+        pushVert(ring[kn], cn);
+        pushVert(ring[k], cn);
+      } else {
+        pushVert(center, cn);
+        pushVert(ring[k], cn);
+        pushVert(ring[kn], cn);
+      }
     }
   }
+
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-  g.computeVertexNormals();
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
   return g;
 };
 
 /**
- * Builds one crisp wooden fan blade paddle (part 3 = wood faces, part 4 = lit copper edge trim).
- * Spans from r = 0.118 to `reach` (= fan.across / 2 = 0.45 m), centered at y = 0, pitched 7 deg.
+ * Builds one gently tapered, round-tip satin red-brown wood blade paddle (M171 pt 5).
+ * Single continuous wood material (part 3) with a smooth rounded 3-step bevel perimeter so
+ * edges catch warm lamp light naturally by their surface normals — no painted bright outline.
+ * Stores `uv = (signedZ / localHalfWidth, x)` for smooth film-tier rotational shutter feathering.
  */
-const buildBladePaddle = (tier: Tier, reach: number): THREE.BufferGeometry[] => {
-  const root = 0.118;
-  const cornerR = 0.022;
-  const wRoot = 0.044; // half-width at root (0.088 m wide)
-  const wTip = 0.058; // half-width near tip (0.116 m wide)
-  const halfT = 0.0036; // 7.2 mm thick
-  const sideSegs = tier === "rough" ? 4 : 8;
-  const arcSegs = tier === "rough" ? 5 : 10;
+const buildBladePaddle = (tier: Tier, reach: number): THREE.BufferGeometry => {
+  const root = 0.132;
+  const tipLen = 0.044; // sleek rounded elliptical tip
+  const xTipStart = reach - tipLen;
+  const wRoot = 0.034; // half-width at root (68 mm)
+  const wPeak = 0.045; // widest half-width around 62% span (90 mm)
+  const wTip = 0.039; // gently tapered half-width entering the round tip (78 mm)
+  const halfT = 0.0040; // 8.0 mm blade thickness
+  const bevelIn = 0.0042;
+  const sideSegs = tier === "rough" ? 5 : 9;
+  const arcSegs = tier === "rough" ? 8 : 14;
 
-  // Outline in (x, z) plane, counter-clockwise when viewed from +y.
+  // Smooth gently-tapered half-width profile from root to xTipStart.
+  const halfWidthAt = (x: number): number => {
+    const u = Math.max(0, Math.min(1, (x - root) / (xTipStart - root)));
+    // Gentle swell to 0.62 then smooth taper toward the round tip.
+    const swell = Math.sin(u * Math.PI);
+    return wRoot + (wTip - wRoot) * u + (wPeak - (wRoot + wTip) * 0.5) * swell * 0.85;
+  };
+
+  // Build outline in (x, z) plane, counter-clockwise when viewed from +y.
   const outline: [number, number][] = [];
-  // Root edge (-z to +z)
+  // Root edge start (-z)
   outline.push([root, -wRoot]);
-  // Leading edge (from root to tip-corner)
-  const xCorner = reach - cornerR;
+  // Leading edge (-z) from root to tip start
   for (let k = 1; k <= sideSegs; k++) {
     const u = k / sideSegs;
-    const x = root + (xCorner - root) * u;
-    const z = -(wRoot + (wTip - wRoot) * u);
-    outline.push([x, z]);
+    const x = root + (xTipStart - root) * u;
+    outline.push([x, -halfWidthAt(x)]);
   }
-  // Rounded tip from -z corner around +x tip to +z corner
+  // Smooth elliptical rounded tip from -z around +x tip to +z
   for (let k = 1; k <= arcSegs; k++) {
     const a = -Math.PI * 0.5 + (Math.PI * k) / arcSegs;
-    const x = xCorner + cornerR * Math.cos(a);
-    const z = (wTip - cornerR) * Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), 0.7) + cornerR * Math.sin(a);
+    const x = xTipStart + tipLen * Math.cos(a);
+    const z = wTip * Math.sin(a);
     outline.push([x, z]);
   }
-  // Trailing edge (from tip-corner back to root)
+  // Trailing edge (+z) from tip start back to root
   for (let k = 1; k <= sideSegs; k++) {
     const u = k / sideSegs;
-    const x = xCorner - (xCorner - root) * u;
-    const z = wTip - (wTip - wRoot) * u;
-    outline.push([x, z]);
+    const x = xTipStart - (xTipStart - root) * u;
+    outline.push([x, halfWidthAt(x)]);
   }
 
   const n = outline.length;
-  const cx = (root + reach) * 0.5;
-  const facePos: number[] = [];
-  const edgePos: number[] = [];
-  const pushTri = (arr: number[], a: [number, number, number], b: [number, number, number], c: [number, number, number]) => {
-    arr.push(a[0], a[1], a[2], b[0], b[1], b[2], c[0], c[1], c[2]);
-  };
+  // Compute smooth outward unit 2D normal at every outline vertex.
+  const outN: [number, number][] = [];
   for (let i = 0; i < n; i++) {
-    const [x0, z0] = outline[i];
-    const [x1, z1] = outline[(i + 1) % n];
-    // Top wood face (+y)
-    pushTri(facePos, [cx, halfT, 0], [x1, halfT, z1], [x0, halfT, z0]);
-    // Bottom wood face (-y)
-    pushTri(facePos, [cx, -halfT, 0], [x0, -halfT, z0], [x1, -halfT, z1]);
-    // Perimeter copper edge strip
-    pushTri(edgePos, [x0, -halfT, z0], [x0, halfT, z0], [x1, halfT, z1]);
-    pushTri(edgePos, [x0, -halfT, z0], [x1, halfT, z1], [x1, -halfT, z1]);
+    const prev = outline[(i - 1 + n) % n];
+    const next = outline[(i + 1) % n];
+    // Tangent along CCW outline (viewed from +y, x right, z down): (tx, tz) -> outward normal is (-tz, tx) or (tz, -tx).
+    // Check at tip (x = reach, z = 0): prev has z < 0, next has z > 0, so tz > 0 -> outward (+x) is (+tz, -tx).
+    const tx = next[0] - prev[0];
+    const tz = next[1] - prev[1];
+    const len = Math.hypot(tx, tz) || 1;
+    outN.push([tz / len, -tx / len]);
+  }
+
+  // Normalized local half-width at any outline point for UV feather coordinate.
+  const uvOf = (x: number, z: number): [number, number] => {
+    const hw = x <= xTipStart ? halfWidthAt(x) : Math.max(0.012, wTip * Math.sqrt(Math.max(0, 1 - Math.pow((x - xTipStart) / tipLen, 2))));
+    return [Math.max(-1, Math.min(1, z / hw)), x];
+  };
+
+  // 5 bevel rings around the perimeter:
+  // 0: bottom flat face inner boundary (y = -halfT, inset bevelIn)
+  // 1: lower bevel shoulder (y = -halfT * 0.72, inset bevelIn * 0.28)
+  // 2: outer rounded rim (y = 0, inset 0)
+  // 3: upper bevel shoulder (y = +halfT * 0.72, inset bevelIn * 0.28)
+  // 4: top flat face inner boundary (y = +halfT, inset bevelIn)
+  const ringDefs: readonly [number, number, number, number][] = [
+    [-halfT, bevelIn, 0.0, -1.0],
+    [-halfT * 0.72, bevelIn * 0.28, 0.68, -0.73],
+    [0.0, 0.0, 1.0, 0.0],
+    [halfT * 0.72, bevelIn * 0.28, 0.68, 0.73],
+    [halfT, bevelIn, 0.0, 1.0],
+  ];
+
+  const pos: number[] = [];
+  const nrm: number[] = [];
+  const uvs: number[] = [];
+  const pushV = (p: [number, number, number], nn: [number, number, number], u: [number, number]) => {
+    pos.push(p[0], p[1], p[2]);
+    nrm.push(nn[0], nn[1], nn[2]);
+    uvs.push(u[0], u[1]);
+  };
+
+  const cx = (root + reach) * 0.5;
+  const ringVerts: [number, number, number][][] = ringDefs.map(([y, inset]) =>
+    outline.map(([x, z], i) => [x - outN[i][0] * inset, y, z - outN[i][1] * inset]),
+  );
+  const ringNorms: [number, number, number][][] = ringDefs.map(([, , nr, ny]) =>
+    outN.map(([nx, nz]) => [nx * nr, ny, nz * nr]),
+  );
+  const ringUvs: [number, number][][] = ringDefs.map(([, inset]) =>
+    outline.map(([x, z], i) => uvOf(x - outN[i][0] * inset, z - outN[i][1] * inset)),
+  );
+
+  // Bottom wood face (-y, ring 0) and Top wood face (+y, ring 4)
+  const botCenter: [number, number, number] = [cx, -halfT, 0];
+  const topCenter: [number, number, number] = [cx, halfT, 0];
+  const botN: [number, number, number] = [0, -1, 0];
+  const topN: [number, number, number] = [0, 1, 0];
+  const centerUv: [number, number] = [0, cx];
+
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n;
+    // Bottom face (winding for -y normal)
+    pushV(botCenter, botN, centerUv);
+    pushV(ringVerts[0][i], botN, ringUvs[0][i]);
+    pushV(ringVerts[0][j], botN, ringUvs[0][j]);
+    // Top face (winding for +y normal)
+    pushV(topCenter, topN, centerUv);
+    pushV(ringVerts[4][j], topN, ringUvs[4][j]);
+    pushV(ringVerts[4][i], topN, ringUvs[4][i]);
+
+    // 4 smooth rounded bevel strips around the perimeter (ring 0 -> 1 -> 2 -> 3 -> 4)
+    for (let r = 0; r < 4; r++) {
+      const v00 = ringVerts[r][i];
+      const v01 = ringVerts[r][j];
+      const v10 = ringVerts[r + 1][i];
+      const v11 = ringVerts[r + 1][j];
+      const n00 = ringNorms[r][i];
+      const n01 = ringNorms[r][j];
+      const n10 = ringNorms[r + 1][i];
+      const n11 = ringNorms[r + 1][j];
+      const u00 = ringUvs[r][i];
+      const u01 = ringUvs[r][j];
+      const u10 = ringUvs[r + 1][i];
+      const u11 = ringUvs[r + 1][j];
+      pushV(v00, n00, u00);
+      pushV(v10, n10, u10);
+      pushV(v11, n11, u11);
+      pushV(v00, n00, u00);
+      pushV(v11, n11, u11);
+      pushV(v01, n01, u01);
+    }
   }
 
   const pitch = THREE.MathUtils.degToRad(7);
-  const faceGeo = new THREE.BufferGeometry();
-  faceGeo.setAttribute("position", new THREE.Float32BufferAttribute(facePos, 3));
-  faceGeo.rotateX(pitch);
-  faceGeo.computeVertexNormals();
-
-  const edgeGeo = new THREE.BufferGeometry();
-  edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePos, 3));
-  edgeGeo.rotateX(pitch);
-  edgeGeo.computeVertexNormals();
-
-  return [tagPart(faceGeo, "aFanPart", 3), tagPart(edgeGeo, "aFanPart", 4)];
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3));
+  g.setAttribute("aBladeUv", new THREE.Float32BufferAttribute(uvs, 2));
+  g.rotateX(pitch);
+  return tagPart(g, "aFanPart", 3);
 };
 
 /**
  * Builds V1's complete rotating fan assembly (`room.fan.rotor`) in hub-local space:
- *  - Part 0: Flat-drum motor housing (rows 50-88) & flat-bottom switch housing (rows 112-150)
- *  - Part 1: Darker vented band under the drum (rows 88-110)
- *  - Part 2: Four curved copper blade irons
- *  - Part 3: Four sharp red-brown wooden blades (blade 0 dips by `fan.wobble`)
- *  - Part 4: Lit copper bevel edge around each blade
+ *  - Part 0: Flat-drum upper motor housing with top/bottom rim fillets
+ *  - Part 1: Dark vented louver band under the drum with solid rim fillets (M171 pt 3)
+ *  - Part 5: Compact rounded darker switch housing (~24 px tall, M171 pt 2)
+ *  - Part 2: Four smooth curved copper/bronze blade irons (M171 pt 4)
+ *  - Part 3: Four gently tapered round-tip satin red-brown wood blades (M171 pt 5; blade 0 wobbles)
+ * Hub parts (0, 1, 5, 2) are merged before blades (3) so opaque hub parts write depth first.
  */
 export const buildFanRotorGeometry = (tier: Tier): THREE.BufferGeometry => {
-  const segs = tier === "rough" ? 24 : 48;
+  const segs = tier === "rough" ? 24 : 44;
   const H = fan.housing;
-  const drumR = H.drumAcross / 2; // 0.105 m
+  const drumR = H.drumAcross / 2; // 0.1025 m
   const ventR = H.ventAcross / 2; // 0.092 m
-  const switchR = H.switchAcross / 2; // 0.044 m
+  const switchR = H.switchAcross / 2; // 0.037 m
   const reach = fan.across / 2; // 0.45 m
   const parts: THREE.BufferGeometry[] = [];
 
-  // 1. Flat-drum upper motor housing (part 0).
+  // 1. Flat-drum upper motor housing with crisp cylindrical side and rounded top/bottom rim fillets (part 0).
   const drumPts: THREE.Vector2[] = [
-    new THREE.Vector2(ventR, H.drumBottomY),
-    new THREE.Vector2(drumR - 0.004, H.drumBottomY + 0.003),
-    new THREE.Vector2(drumR, H.drumBottomY + 0.009),
-    new THREE.Vector2(drumR, H.drumTopY - 0.011),
-    new THREE.Vector2(drumR - 0.005, H.drumTopY - 0.004),
-    new THREE.Vector2(drumR - 0.016, H.drumTopY),
+    new THREE.Vector2(ventR + 0.002, H.drumBottomY),
+    new THREE.Vector2(drumR - 0.002, H.drumBottomY + 0.0018),
+    new THREE.Vector2(drumR, H.drumBottomY + 0.0055),
+    new THREE.Vector2(drumR, H.drumTopY - 0.0075),
+    new THREE.Vector2(drumR - 0.004, H.drumTopY - 0.0028),
+    new THREE.Vector2(drumR - 0.014, H.drumTopY),
     new THREE.Vector2(0.001, H.drumTopY),
   ];
   const drumRaw = new THREE.LatheGeometry(drumPts, segs);
   parts.push(tagPart(drumRaw, "aFanPart", 0));
   drumRaw.dispose();
 
-  // 2. Darker vented band under the flat drum (part 1).
+  // 2. Recessed vertical dark vented louver band under the flat drum with crisp top & bottom rim fillets (part 1).
   const ventPts: THREE.Vector2[] = [
-    new THREE.Vector2(switchR, H.ventBottomY),
-    new THREE.Vector2(ventR - 0.014, H.ventBottomY),
-    new THREE.Vector2(ventR - 0.006, H.ventBottomY + 0.009),
-    new THREE.Vector2(ventR, H.drumBottomY - 0.004),
-    new THREE.Vector2(ventR, H.drumBottomY),
+    new THREE.Vector2(switchR - 0.002, H.ventBottomY),
+    new THREE.Vector2(ventR - 0.005, H.ventBottomY),
+    new THREE.Vector2(ventR + 0.001, H.ventBottomY + 0.0025),
+    new THREE.Vector2(ventR - 0.001, H.ventBottomY + 0.0055),
+    new THREE.Vector2(ventR - 0.001, H.drumBottomY - 0.0045),
+    new THREE.Vector2(ventR + 0.002, H.drumBottomY - 0.0015),
+    new THREE.Vector2(ventR + 0.002, H.drumBottomY),
   ];
   const ventRaw = new THREE.LatheGeometry(ventPts, segs);
   parts.push(tagPart(ventRaw, "aFanPart", 1));
   ventRaw.dispose();
 
-  // 3. Small flat-bottom switch housing below the vented band (part 0).
-  const switchPts: THREE.Vector2[] = [
-    new THREE.Vector2(0.001, H.switchBottomY - 0.003),
-    new THREE.Vector2(0.011, H.switchBottomY - 0.003),
-    new THREE.Vector2(0.014, H.switchBottomY),
-    new THREE.Vector2(switchR - 0.005, H.switchBottomY),
-    new THREE.Vector2(switchR, H.switchBottomY + 0.005),
-    new THREE.Vector2(switchR, H.ventBottomY),
-    new THREE.Vector2(switchR - 0.004, H.ventBottomY),
-  ];
+  // 3. Downward-narrowing switch housing rounded off underneath like V1 (M179 pt 3, part 5).
+  const swH = H.ventBottomY - H.switchBottomY; // 0.048 m
+  const domeTopY = H.switchBottomY + swH * 0.46;
+  const domeR = switchR * 0.87;
+  const domeH = domeTopY - H.switchBottomY;
+  const switchPts: THREE.Vector2[] = [];
+  const domeSteps = tier === "rough" ? 5 : 9;
+  for (let i = 0; i <= domeSteps; i++) {
+    // Smooth rounded hemisphere/ellipsoid from bottom pole (i=0) up to dome shoulder (i=domeSteps).
+    const a = (i / domeSteps) * (Math.PI * 0.5);
+    const r = Math.max(0.0005, domeR * Math.sin(a));
+    const y = domeTopY - domeH * Math.cos(a);
+    switchPts.push(new THREE.Vector2(r, y));
+  }
+  // Gentle downward-narrowing upper barrel from dome shoulder up to the vented band underside.
+  switchPts.push(new THREE.Vector2(switchR * 0.93, H.switchBottomY + swH * 0.76));
+  switchPts.push(new THREE.Vector2(switchR, H.ventBottomY - 0.003));
+  switchPts.push(new THREE.Vector2(switchR - 0.002, H.ventBottomY));
   const switchRaw = new THREE.LatheGeometry(switchPts, segs);
-  parts.push(tagPart(switchRaw, "aFanPart", 0));
+  parts.push(tagPart(switchRaw, "aFanPart", 5));
   switchRaw.dispose();
 
-  // 4. Four curved copper blade irons and four wooden blades with lit copper edge.
+  // 4. Four smooth curved copper/bronze blade irons (part 2).
   for (let i = 0; i < fan.blades; i++) {
     const yaw = (i / fan.blades) * Math.PI * 2;
     const dip = i === 0 ? -fan.wobble : 0;
-
     const ironRaw = buildCurvedIron(tier);
     if (dip !== 0) ironRaw.rotateZ(dip);
     ironRaw.rotateY(yaw);
     parts.push(tagPart(ironRaw, "aFanPart", 2));
     ironRaw.dispose();
+  }
 
-    const [woodGeo, edgeGeo] = buildBladePaddle(tier, reach);
-    if (dip !== 0) {
-      woodGeo.rotateZ(dip);
-      edgeGeo.rotateZ(dip);
-    }
+  // 5. Four gently tapered round-tip satin red-brown wood blades (part 3; merged after hub).
+  for (let i = 0; i < fan.blades; i++) {
+    const yaw = (i / fan.blades) * Math.PI * 2;
+    const dip = i === 0 ? -fan.wobble : 0;
+    const woodGeo = buildBladePaddle(tier, reach);
+    if (dip !== 0) woodGeo.rotateZ(dip);
     woodGeo.rotateY(yaw);
-    edgeGeo.rotateY(yaw);
-    parts.push(woodGeo, edgeGeo);
+    parts.push(woodGeo);
   }
 
   const merged = mergeGeometries(parts, false);
@@ -325,26 +475,59 @@ export const buildFanRotorGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 /**
- * Builds V1's thin pull chain and small red tassel hanging left of the rod at `fan.housing.tasselOffset`
- * (hub-local space, placed at `fan.hub`).
+ * Builds V1's stationary pull-chain stud on the switch housing's left flank (below the irons' sweep,
+ * clear through a full 360-deg turn, M183 pt 1), thin pull chain, and small dark red tassel hanging
+ * to `fan.housing.tasselOffset` (hub-local space, placed at `fan.hub`).
  */
 export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 8 : 16;
   const H = fan.housing;
   const [tx, ty, tz] = H.tasselOffset;
-  const topY = H.switchBottomY + 0.004;
   const fobTopY = ty + H.tasselHigh * 0.5;
   const fobBotY = ty - H.tasselHigh * 0.5;
   const fobR = H.tasselAcross * 0.5;
 
-  // Thin pull chain from switch housing underside down to the top of the red tassel.
-  const chainLen = Math.max(0.02, topY - fobTopY);
-  const chainRaw = new THREE.CylinderGeometry(0.0014, 0.0014, chainLen, Math.max(6, segs >> 1), 1, false);
-  chainRaw.translate(tx, fobTopY + chainLen * 0.5, tz);
+  // Radial direction from hub axis toward the tassel (left flank of switch housing in V1).
+  const rTassel = Math.hypot(tx, tz) || 1;
+  const ux = tx / rTassel;
+  const uz = tz / rTassel;
+  const yAxis = new THREE.Vector3(0, 1, 0);
+
+  // Small stationary grommet/stud on the switch housing's lower left flank (y = -0.052 m,
+  // matching V1's stud near (812, 124)), strictly below the irons' lowest sweep across a full turn.
+  const studY = -0.052;
+  const studInnerR = 0.029;
+  const studOuterR = 0.036;
+  const studRadius = 0.0034;
+  const studLen = studOuterR - studInnerR;
+  const studMidR = (studInnerR + studOuterR) * 0.5;
+  const studRaw = new THREE.CylinderGeometry(studRadius * 0.85, studRadius, studLen, Math.max(8, segs), 1, false);
+  studRaw.applyMatrix4(
+    new THREE.Matrix4().makeRotationFromQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(yAxis, new THREE.Vector3(ux, 0, uz)),
+    ),
+  );
+  studRaw.translate(ux * studMidR, studY, uz * studMidR);
+  const stud = tagPart(studRaw, "aTasselPart", 0);
+  studRaw.dispose();
+
+  // Thin pull chain from the stationary stud's outer tip down to the top of the dark red tassel.
+  const chainStart = new THREE.Vector3(ux * studOuterR, studY, uz * studOuterR);
+  const chainEnd = new THREE.Vector3(tx, fobTopY, tz);
+  const chainVec = chainEnd.clone().sub(chainStart);
+  const chainLen = Math.max(0.02, chainVec.length());
+  const chainMid = chainStart.clone().add(chainEnd).multiplyScalar(0.5);
+  const chainRaw = new THREE.CylinderGeometry(0.0013, 0.0013, chainLen, Math.max(6, segs >> 1), 1, false);
+  chainRaw.applyMatrix4(
+    new THREE.Matrix4().makeRotationFromQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(yAxis, chainVec.clone().normalize()),
+    ),
+  );
+  chainRaw.translate(chainMid.x, chainMid.y, chainMid.z);
   const chain = tagPart(chainRaw, "aTasselPart", 0);
   chainRaw.dispose();
 
-  // Small tapered red tassel fob centered at (tx, ty, tz), ~8 px wide x 18 px high in V1.
+  // Small tapered dark oxblood-red tassel fob centered at (tx, ty, tz).
   const fobPts: THREE.Vector2[] = [
     new THREE.Vector2(0.0, fobBotY),
     new THREE.Vector2(fobR * 0.72, fobBotY + H.tasselHigh * 0.06),
@@ -359,7 +542,8 @@ export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   const fob = tagPart(fobRaw, "aTasselPart", 1);
   fobRaw.dispose();
 
-  const merged = mergeGeometries([chain, fob], false);
+  const merged = mergeGeometries([stud, chain, fob], false);
+  stud.dispose();
   chain.dispose();
   fob.dispose();
   if (!merged) throw new Error("room: failed to merge fan tassel geometry");
@@ -413,22 +597,29 @@ export const fanRodMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.fan.rod.v4";
+  material.customProgramCacheKey = () => "world.room.fan.rod.v5";
   return material;
 };
 
 /**
- * Live-lit V1 fan rotor material (`room.fan.rotor`):
- *  - Part 0: warm brushed rose-bronze flat drum & switch housing (V1 ~[113, 78, 69])
- *  - Part 1: darker vented band with radial louver slots
- *  - Part 2: bright copper curved blade irons
- *  - Part 3: warm red-brown mahogany wood blades (V1 ~[81, 51, 36])
- *  - Part 4: lit copper edge trim along each blade
- * Drops `world.light.neon` and goes strictly dark at `?lamp=0`.
+ * Live-lit V1 fan rotor material (`room.fan.rotor`, M171 form pass):
+ *  - Part 0: warm brushed rose-bronze flat drum (luma ~135..173)
+ *  - Part 1: dark vented metal band with solid rim fillets & 24 pill louvers (luma ~46..60)
+ *  - Part 5: compact rounded switch housing, darker than drum (luma ~76..119)
+ *  - Part 2: curved copper/bronze blade irons catching warm lamp light
+ *  - Part 3: gently tapered satin red-brown wood blades (underside ~[92..95, 58..60, 50..53]),
+ *    edges lit naturally by lamp direction (bright on lower-right, soft on upper pair, none on lower-left)
+ * Includes smooth angular edge feathering (`uFanBlurArc`) on `film` tier so spinning blades blur smoothly
+ * without stepped ghost edges. Drops `world.light.neon` and goes strictly dark at `?lamp=0`.
  */
 export const fanRotorMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
   material.side = THREE.DoubleSide;
+  if (tier === "film") {
+    material.transparent = true;
+    material.depthWrite = true;
+    material.depthTest = true;
+  }
   material.color.set("#9e7262");
   material.metalness = 0.45;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
@@ -436,18 +627,61 @@ export const fanRotorMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   (u.wRough.value as THREE.Vector2).set(0.24, 0.42);
   (u.wStain.value as THREE.Vector4).y = 0.05;
 
-  const extra = { uFanLampLevel: { value: 1.0 } };
+  const extra = {
+    uFanLampLevel: { value: 1.0 },
+    uFanBlurArc: { value: 0.0 },
+  };
   Object.assign(u, extra);
+
+  const H = fan.housing;
+  const ventBotY = H.ventBottomY.toFixed(4);
+  const ventSpanY = Math.max(0.005, H.drumBottomY - H.ventBottomY).toFixed(4);
 
   const baseCompile = material.onBeforeCompile;
   material.onBeforeCompile = (shader, renderer) => {
     baseCompile(shader, renderer);
     Object.assign(shader.uniforms, extra);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", `#include <common>\nattribute float aFanPart;\nvarying float vFanPart;`)
-      .replace("#include <begin_vertex>", `#include <begin_vertex>\nvFanPart = aFanPart;`);
+      .replace(
+        "#include <common>",
+        `#include <common>
+attribute float aFanPart;
+attribute vec2 aBladeUv;
+varying float vFanPart;
+varying vec2 vBladeUv;
+varying vec3 vFromHubV;
+uniform float uFanBlurArc;`,
+      )
+      .replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+vFanPart = aFanPart;
+vBladeUv = aBladeUv;
+vFromHubV = mat3(modelViewMatrix) * transformed;
+if (uFanBlurArc > 0.0001 && aFanPart > 2.5 && aFanPart < 3.5) {
+  // Smooth film shutter feathering: slightly widen blade tangent edges so 16 samples overlap seamlessly.
+  float rB = length(transformed.xz);
+  if (rB > 0.08) {
+    float sgn = aBladeUv.x >= 0.0 ? 1.0 : -1.0;
+    float edgeW = smoothstep(0.55, 1.0, abs(aBladeUv.x));
+    float deltaA = sgn * edgeW * (uFanBlurArc / 11.0);
+    float cA = cos(deltaA);
+    float sA = sin(deltaA);
+    vec2 rotXZ = vec2(transformed.x * cA - transformed.z * sA, transformed.x * sA + transformed.z * cA);
+    transformed.xz = rotXZ;
+  }
+}`,
+      );
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\nuniform float uFanLampLevel;\nvarying float vFanPart;`)
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float uFanLampLevel;
+uniform float uFanBlurArc;
+varying float vFanPart;
+varying vec2 vBladeUv;
+varying vec3 vFromHubV;`,
+      )
       .replace(
         "#include <roughnessmap_fragment>",
         `  float pId = floor(vFanPart + 0.5);
@@ -455,32 +689,40 @@ export const fanRotorMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
     float r = length(wAt.xz);
     float ang = atan(wAt.z, wAt.x);
     if (pId < 0.5) {
-      // Part 0: Flat drum & flat-bottom switch housing — warm brushed bronze-pewter (V1 ~[113, 78, 69]).
-      float lathe = 0.94 + 0.06 * sin(wAt.y * 160.0);
-      diffuseColor.rgb = vec3(0.42, 0.27, 0.23) * lathe;
+      // Part 0: Flat drum — warm brushed rose-bronze (V1 luma 135..173).
+      float lathe = 0.95 + 0.05 * sin(wAt.y * 170.0);
+      diffuseColor.rgb = vec3(0.46, 0.305, 0.258) * lathe;
     } else if (pId < 1.5) {
-      // Part 1: Darker vented band under the drum with 24 radial louver slots.
-      float slot = smoothstep(0.15, 0.65, abs(sin(ang * 12.0)));
-      float band = mix(0.32, 0.88, slot);
-      diffuseColor.rgb = vec3(0.22, 0.145, 0.125) * band;
+      // Part 1: Dark vented louver band under the drum (V1 luma 46..60), solid top & bottom rim fillets.
+      float bandV = clamp((wAt.y - (${ventBotY})) / (${ventSpanY}), 0.0, 1.0);
+      float inLouvers = smoothstep(0.16, 0.28, bandV) * smoothstep(0.84, 0.72, bandV);
+      float slotWave = smoothstep(0.24, 0.72, abs(sin(ang * 12.0)));
+      float ventShade = mix(1.0, mix(0.36, 0.96, slotWave), inLouvers);
+      diffuseColor.rgb = vec3(0.25, 0.168, 0.148) * ventShade;
     } else if (pId < 2.5) {
-      // Part 2: Curved copper blade irons catching warm lamp light.
-      diffuseColor.rgb = vec3(0.48, 0.27, 0.18);
+      // Part 2: Compact curved copper/bronze blade irons catching warm lamp light.
+      diffuseColor.rgb = vec3(0.35, 0.20, 0.145);
     } else if (pId < 3.5) {
-      // Part 3: Red-brown mahogany/walnut wooden blades (V1 left blade ~[81, 51, 36]).
-      float grain = 0.91 + 0.09 * sin(ang * 64.0 + r * 36.0);
-      diffuseColor.rgb = vec3(0.25, 0.13, 0.085) * grain;
+      // Part 3: Gently tapered satin red-brown mahogany/walnut wood blades (V1 ~[92..95, 58..60, 50..53]).
+      float grain = 0.93 + 0.07 * sin(ang * 58.0 + r * 42.0);
+      diffuseColor.rgb = vec3(0.35, 0.21, 0.175) * grain;
+      if (uFanBlurArc > 0.0001) {
+        float edgeDist = clamp(1.0 - abs(vBladeUv.x), 0.0, 1.0);
+        float feather = clamp((uFanBlurArc / 7.5) * vBladeUv.y / 0.052, 0.10, 0.62);
+        diffuseColor.a = smoothstep(0.0, feather, edgeDist);
+      }
     } else {
-      // Part 4: Lit copper bevel edge on blades.
-      diffuseColor.rgb = vec3(0.72, 0.36, 0.20);
+      // Part 5: Compact cylindrical-to-rounded switch housing — darker than drum, brighter than vented band (V1 luma 76..119).
+      float latheS = 0.96 + 0.04 * sin(wAt.y * 220.0);
+      diffuseColor.rgb = vec3(0.32, 0.215, 0.185) * latheS;
     }
   }
 #include <roughnessmap_fragment>
-  if (pId < 0.5) roughnessFactor = 0.26;
-  else if (pId < 1.5) roughnessFactor = 0.48;
-  else if (pId < 2.5) roughnessFactor = 0.24;
-  else if (pId < 3.5) roughnessFactor = 0.42;
-  else roughnessFactor = 0.22;`,
+  if (pId < 0.5) roughnessFactor = 0.25;
+  else if (pId < 1.5) roughnessFactor = 0.44;
+  else if (pId < 2.5) roughnessFactor = 0.19;
+  else if (pId < 3.5) roughnessFactor = 0.34;
+  else roughnessFactor = 0.32;`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
@@ -488,10 +730,10 @@ export const fanRotorMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   {
     float pIdM = floor(vFanPart + 0.5);
     if (pIdM < 0.5) metalnessFactor = 0.56;
-    else if (pIdM < 1.5) metalnessFactor = 0.40;
-    else if (pIdM < 2.5) metalnessFactor = 0.68;
-    else if (pIdM < 3.5) metalnessFactor = 0.06;
-    else metalnessFactor = 0.65;
+    else if (pIdM < 1.5) metalnessFactor = 0.42;
+    else if (pIdM < 2.5) metalnessFactor = 0.78;
+    else if (pIdM < 3.5) metalnessFactor = 0.08;
+    else metalnessFactor = 0.50;
   }`,
       )
       .replace("#include <lights_fragment_begin>", FAN_LIGHTS_BEGIN_NO_NEON)
@@ -499,67 +741,76 @@ export const fanRotorMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Warm lamp-side diffuse lift & copper-bronze specular gleam (strictly scaled by uFanLampLevel).
+  // Warm lamp-side diffuse lift & directional specular gleam (strictly scaled by uFanLampLevel).
   if (flagged < 0.5 && uFanLampLevel > 0.001) {
     float pIdL = floor(vFanPart + 0.5);
     vec3 nV = normalize(normal);
     if (!gl_FrontFacing) nV = -nV;
     vec3 toEyeV = normalize(vViewPosition);
-    vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.62, 0.0, 1.0)).xyz + vViewPosition);
-    vec3 toBounceV = normalize((viewMatrix * vec4(0.05, 1.45, 0.05, 1.0)).xyz + vViewPosition);
+    vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.56, 0.0, 1.0)).xyz + vViewPosition);
+    vec3 toBounceV = normalize((viewMatrix * vec4(0.05, 1.40, 0.05, 1.0)).xyz + vViewPosition);
     vec3 toUpperV = normalize((viewMatrix * vec4(0.20, 2.25, -0.35, 1.0)).xyz + vViewPosition);
     vec3 halfLamp = normalize(toLampV + toEyeV);
     vec3 halfBounce = normalize(toBounceV + toEyeV);
     vec3 halfUpper = normalize(toUpperV + toEyeV);
     float ndv = max(dot(nV, toEyeV), 0.0);
     float fresnel = pow(1.0 - ndv, 2.6);
-    float wrapLamp = 0.42 + 0.58 * max(dot(nV, toLampV), 0.0);
-    float wrapBounce = 0.50 + 0.50 * dot(nV, toBounceV);
+    float ndlLamp = max(dot(nV, toLampV), 0.0);
+    float wrapLamp = 0.40 + 0.60 * ndlLamp;
+    float wrapBounce = 0.55 + 0.45 * max(dot(nV, toBounceV), 0.0);
     if (pIdL < 0.5) {
-      // Flat drum & switch housing: warm rose-bronze sheen (V1 ~[113, 78, 69]).
-      float spec = pow(max(dot(nV, halfUpper), 0.0), 18.0) * 0.44 + pow(max(dot(nV, halfLamp), 0.0), 12.0) * 0.28;
-      reflectedLight.indirectDiffuse += vec3(0.105, 0.066, 0.054) * wrapLamp * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.88, 0.62, 0.50) * (spec + 0.08 * fresnel) * uFanLampLevel;
+      // Part 0: Flat drum — warm rose-bronze sheen (V1 luma 135..173).
+      float spec = pow(max(dot(nV, halfUpper), 0.0), 18.0) * 0.46 + pow(max(dot(nV, halfLamp), 0.0), 12.0) * 0.34;
+      reflectedLight.indirectDiffuse += vec3(0.125, 0.080, 0.066) * wrapLamp * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.95, 0.68, 0.55) * (spec + 0.08 * fresnel) * uFanLampLevel;
     } else if (pIdL < 1.5) {
-      // Darker vented band: recessed contrast under drum.
-      reflectedLight.indirectDiffuse += vec3(0.028, 0.017, 0.014) * wrapLamp * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.40, 0.26, 0.20) * pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.12 * uFanLampLevel;
+      // Part 1: Dark vented metal band — reads as dark pewter band (V1 luma 46..60), not a black hole.
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 16.0) * 0.16;
+      reflectedLight.indirectDiffuse += vec3(0.064, 0.042, 0.036) * (0.58 + 0.42 * ndlLamp) * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.42, 0.29, 0.23) * spec * uFanLampLevel;
     } else if (pIdL < 2.5) {
-      // Curved copper irons: warm metallic highlight catching the lamp.
-      float spec = pow(max(dot(nV, halfLamp), 0.0), 16.0) * 0.62 + pow(max(dot(nV, halfBounce), 0.0), 10.0) * 0.28;
-      reflectedLight.indirectDiffuse += vec3(0.09, 0.048, 0.030) * wrapLamp * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.98, 0.58, 0.36) * (spec + 0.12 * fresnel) * uFanLampLevel;
+      // Part 2: Narrow bowed metal blade irons — lamp-side arms catch curved-metal specular from the fan's light;
+      // analytic hub/switch-housing ray-sphere shadow keeps far-side (left) arms dark when the hub blocks the lamp.
+      float tHub = max(0.0, -dot(vFromHubV, toLampV));
+      float dHub = length(vFromHubV + tHub * toLampV);
+      float hubShadow = tHub <= 0.0001 ? 1.0 : smoothstep(0.038, 0.088, dHub);
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 1.35 + pow(max(dot(nV, halfBounce), 0.0), 10.0) * 0.35;
+      reflectedLight.indirectDiffuse += vec3(0.072, 0.040, 0.028) * mix(0.28, wrapLamp, hubShadow) * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.92, 0.54, 0.34) * (spec + 0.14 * fresnel) * hubShadow * uFanLampLevel;
     } else if (pIdL < 3.5) {
-      // Red-brown wood blades (V1 left blade ~[81, 51, 36]).
-      float spec = pow(max(dot(nV, halfBounce), 0.0), 10.0) * 0.10 + pow(max(dot(nV, halfLamp), 0.0), 8.0) * 0.06;
-      reflectedLight.indirectDiffuse += vec3(0.048, 0.025, 0.015) * wrapBounce * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.55, 0.32, 0.20) * (spec + 0.035 * fresnel) * uFanLampLevel;
+      // Part 3: Satin red-brown wood blades — underside warm red-brown (~[92..95, 58..60, 50..53]),
+      // and rounded bevel edges naturally catch warm lamp light ONLY where normal faces the lamp!
+      float directRim = pow(ndlLamp, 1.6);
+      float rimSpec = pow(max(dot(nV, halfLamp), 0.0), 16.0) * smoothstep(0.18, 0.72, ndlLamp);
+      float softSpec = pow(max(dot(nV, halfBounce), 0.0), 12.0) * 0.08;
+      reflectedLight.indirectDiffuse += vec3(0.124, 0.074, 0.063) * wrapBounce * uFanLampLevel;
+      reflectedLight.directDiffuse += vec3(0.78, 0.38, 0.24) * directRim * smoothstep(0.32, 0.85, ndlLamp) * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(1.70, 0.90, 0.60) * (rimSpec * 0.92 + softSpec) * uFanLampLevel;
     } else {
-      // Lit copper edge on blades: crisp warm copper rim highlight facing the lamp.
-      float ndl = max(dot(nV, toLampV), 0.0);
-      float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.95;
-      reflectedLight.indirectDiffuse += vec3(0.24, 0.10, 0.045) * (0.35 + 0.65 * ndl) * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(1.30, 0.68, 0.35) * (spec + 0.28 * ndl) * uFanLampLevel;
+      // Part 5: Compact rounded switch housing — noticeably darker than drum, brighter than vented band (V1 luma 76..119).
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.28 + pow(max(dot(nV, halfUpper), 0.0), 18.0) * 0.18;
+      reflectedLight.indirectDiffuse += vec3(0.072, 0.048, 0.041) * wrapLamp * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.70, 0.50, 0.41) * (spec + 0.05 * fresnel) * uFanLampLevel;
     }
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.fan.rotor.v4";
+  material.customProgramCacheKey = () => (tier === "film" ? "world.room.fan.rotor.v5.film" : "world.room.fan.rotor.v5.rough");
   return material;
 };
 
 /**
- * Live-lit pull chain (aged bronze) & small red tassel fob (V1 ~[132, 61, 54]).
+ * Live-lit pull chain (aged bronze) & small dark oxblood-red tassel fob (V1 median [113, 61, 50]).
  * Drops `world.light.neon` and goes strictly dark at `?lamp=0`.
  */
 export const fanTasselMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
   material.side = THREE.DoubleSide;
-  material.color.set("#9e4238");
+  material.color.set("#722b25");
   material.metalness = 0.12;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#7a2d26");
-  (u.wRough.value as THREE.Vector2).set(0.38, 0.52);
+  (u.wColourB.value as THREE.Color).set("#521c18");
+  (u.wRough.value as THREE.Vector2).set(0.42, 0.56);
   (u.wStain.value as THREE.Vector4).y = 0.03;
 
   const extra = { uFanLampLevel: { value: 1.0 } };
@@ -578,17 +829,18 @@ export const fanTasselMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
         "#include <roughnessmap_fragment>",
         `  float tId = floor(vTasselPart + 0.5);
   if (tId < 0.5) {
-    diffuseColor.rgb = vec3(0.34, 0.22, 0.18);
+    diffuseColor.rgb = vec3(0.24, 0.16, 0.13);
   } else {
-    diffuseColor.rgb = vec3(0.56, 0.17, 0.14);
+    // Dark oxblood-red tassel matching V1 median [113, 61, 50] (M171 pt 6).
+    diffuseColor.rgb = vec3(0.24, 0.115, 0.095);
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = tId < 0.5 ? 0.30 : 0.44;`,
+  roughnessFactor = tId < 0.5 ? 0.34 : 0.50;`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
-  metalnessFactor = floor(vTasselPart + 0.5) < 0.5 ? 0.62 : 0.08;`,
+  metalnessFactor = floor(vTasselPart + 0.5) < 0.5 ? 0.60 : 0.06;`,
       )
       .replace("#include <lights_fragment_begin>", FAN_LIGHTS_BEGIN_NO_NEON)
       .replace(
@@ -604,16 +856,16 @@ export const fanTasselMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
     vec3 halfLamp = normalize(toLampV + toEyeV);
     float wrap = 0.45 + 0.55 * max(dot(nV, toLampV), 0.0);
     if (tIdL < 0.5) {
-      reflectedLight.indirectDiffuse += vec3(0.075, 0.048, 0.038) * wrap * uFanLampLevel;
+      reflectedLight.indirectDiffuse += vec3(0.048, 0.032, 0.026) * wrap * uFanLampLevel;
     } else {
-      // Warm red tassel glow under lamp (V1 ~[132, 61, 54]), strictly dark when lamp is out.
-      float spec = pow(max(dot(nV, halfLamp), 0.0), 12.0) * 0.26;
-      reflectedLight.indirectDiffuse += vec3(0.32, 0.082, 0.064) * wrap * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.90, 0.38, 0.30) * spec * uFanLampLevel;
+      // Dark oxblood tassel under lamp (V1 median [113, 61, 50]), strictly dark when lamp is out.
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 0.12;
+      reflectedLight.indirectDiffuse += vec3(0.088, 0.044, 0.036) * wrap * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.45, 0.22, 0.18) * spec * uFanLampLevel;
     }
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.fan.tassel.v4";
+  material.customProgramCacheKey = () => "world.room.fan.tassel.v5";
   return material;
 };

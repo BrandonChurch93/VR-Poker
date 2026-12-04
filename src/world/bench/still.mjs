@@ -2,6 +2,10 @@
 // The look builder's own still: one frame like tools/still.mjs, with what the bench needs on top:
 //   --lamp 0..1 / --neon 0..1   the level a still asks for (the address carries it; play never does)
 //   --bench ball,head,cloths    the test things under the lamp (src/world/bench.ts)
+//   --fanAngle deg              room bench ask: fixed ceiling-fan rotor angle in degrees (?fanAngle, src/scenes/room/shapes.ts)
+//   --lampSwing rad             room bench ask: fixed lamp Z-axis swing in radians (?lampSwing, clamped to maxSwing)
+//   --lampSwingZ rad            room bench ask: fixed lamp X-axis swing in radians (?lampSwingZ, clamped to maxSwing)
+//   --lampRimY m                room bench ask: lamp shade rim height override (?lampRimY, height comparison sheets)
 //   --place x,y,z --aim x,y,z --fov degrees   a free camera
 //   --head FILE.glb             Sal's head, handed to the bench (needs --bench with anything)
 //   --trial JSON       a light tried on the page (trial.mjs); nothing of it is in the config or in src/
@@ -23,7 +27,7 @@ const preset = a.flag("preset", "hand.before-draw");
 const seed = Number(a.flag("seed", cfg.seed));
 const out = resolve(a.flag("out", "out/work/world/bench.png"));
 const query = { preset };
-for (const key of ["lamp", "neon", "bench"]) if (a.flag(key) !== undefined) query[key] = a.flag(key);
+for (const key of ["lamp", "neon", "bench", "fanAngle", "lampSwing", "lampSwingZ", "lampRimY"]) if (a.flag(key) !== undefined) query[key] = a.flag(key);
 const three = (text) => (text ? text.split(",").map(Number) : null);
 const place = three(a.flag("place"));
 const aim = three(a.flag("aim"));

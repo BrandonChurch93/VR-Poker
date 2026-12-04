@@ -487,7 +487,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   parts["room.fan"].add(fanRod);
 
   const fanRotorMat = fanRotorMaterial(stage.tier);
-  const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number } } }).uniforms;
+  const fanRotorUniforms = (fanRotorMat as unknown as { uniforms: { uFanLampLevel: { value: number }; uFanBlurArc: { value: number } } }).uniforms;
   const rotor = new THREE.Mesh(buildFanRotorGeometry(stage.tier), fanRotorMat);
   rotor.name = "room.fan.rotor";
   rotor.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
@@ -644,6 +644,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     rotor.rotation.y = Number.isFinite(fanAngleBenchDeg)
       ? THREE.MathUtils.degToRad(fanAngleBenchDeg)
       : fanAngle + (room.fan.on ? (fanSpeed * s) / hz : 0);
+    // M171 pt 7: smooth angular edge feathering on film tier when spinning across a multi-sample shutter.
+    fanRotorUniforms.uFanBlurArc.value =
+      stage.tier === "film" && next !== null && room.fan.on && fanSpeed > 0 && !Number.isFinite(fanAngleBenchDeg)
+        ? Math.min(0.25, fanSpeed / hz)
+        : 0;
 
     // The lamp: the same turn lampPlaces() makes (about z by swing, then about x by -swingZ).
     let swing = Number.isFinite(lampSwingBench) ? lampSwingBench : at(room.lamp.swing, next?.lamp.swing, 0);

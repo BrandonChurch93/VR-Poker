@@ -314,26 +314,33 @@ export const fan = {
   turnsPerSecond: 0.75,
   /** The blade the player can see wobble: this one dips by so many radians. */
   wobble: 0.05,
-  /** V1 ceiling fan silhouette & pull chain dimensions (M167, room-005), hub-local metres. */
+  /** V1 ceiling fan silhouette & pull chain dimensions (M167/M171, room-005), hub-local metres. */
   housing: {
     cupAcross: 0.136,
     cupHigh: 0.055,
     rodRadius: 0.011,
     drumAcross: 0.205,
     drumTopY: 0.046,
-    drumBottomY: -0.004,
-    ventAcross: 0.176,
+    drumBottomY: 0.0,
+    ventAcross: 0.188,
     ventBottomY: -0.024,
-    switchAcross: 0.072,
-    switchBottomY: -0.07,
-    tasselOffset: [-0.045, -0.17, 0.01] as Vec3,
-    tasselAcross: 0.012,
-    tasselHigh: 0.025,
+    switchAcross: 0.074,
+    switchBottomY: -0.072,
+    tasselOffset: [-0.06, -0.173, 0.01] as Vec3,
+    tasselAcross: 0.018,
+    tasselHigh: 0.037,
   },
   read:
-    "M167 (room-005): C2 place, hub [-0.797, 1.916, -0.9], 0.90 m across. From the seat (V1), the hub projects to x 831 with a flat drum 140 px wide (rows 50 to 88), darker vented band (rows 88 to 110), flat-bottom switch housing (rows 112 to 150, 100 px top to bottom), curved copper irons, red-brown wood blades with lit copper edge, and a thin pull chain to a small red tassel left of the rod at (805, 209). " +
-    "Stays >= 0.05 m clear of the lamp shade at every swing the 2D maxSwing (0.6 rad) allows, counting the wobbling blade. " +
-    "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
+    "M179 (room-005, C2 final form pass): hub [-0.797, 1.916, -0.9], 0.90 m across (not moved or tilted). Measured on this build's V1 sharp still (?fanAngle=70, 2720x1530, lit walls): " +
+    "flat drum side rows 30..59 (box (805,36)-(865,56) median [205,166,152], Y 176.1 vs V1 drum side (810,52)-(875,78) [186,144,124], Y 154.3), " +
+    "recessed vented band wall rows 62..80 (box (800,66)-(850,76) median [99,66,55], Y 74.6 vs V1 band wall (810,88)-(875,114) [74,50,45], Y 56.6; ring underside rows 83..95 box (805,83)-(865,94) is [63,41,34], Y 46.8), " +
+    "downward-narrowing rounded-under switch housing rows 95..140 (box (816,100)-(852,134) median [111,78,65], Y 86.4 vs V1 switch body (828,124)-(860,148) [128,89,77], Y 99.1), " +
+    "narrow shallow-bowed metal blade irons leaving under the vented band and curving to the blade root (M179 LR arm itself: 42 lit px > 110 at x 865..880, med [177,126,99] vs V1 LR arm (874,124)-(934,136) 195 lit px > 110, med [195,126,98]; LL arm dark in hubShadow; M183 shallowed bow to y = -0.0285 m), " +
+    "gently tapered round-tip satin red-brown wood blades (UR underside (955,52)-(1015,64) [97,63,53] vs V1 (965,74)-(1030,90) [95,60,53]; LR underside+edge (945,162)-(995,178) [96,63,52], p95 [203,146,122] vs V1 (955,148)-(1020,166) [91,57,50]; LL blade face (650,116)-(730,132) [85,54,47] vs V1 LL blade underside (655,144)-(705,153) [77,49,40]), " +
+    "and stationary switch-flank pull-chain stud (y = -0.052 m, strictly below irons' sweep across a full turn, M183) + dark oxblood-red tassel at (792,195)-(804,219) (13x25 px, centre 27.5 px left of rod column matching V1 27.5 px; box (793,196)-(804,219) med [110,59,47] vs V1 (800,198)-(809,218) [121,61,52]); 0 pink neon pixels at ?lamp=0. " +
+    "Lowest blade sweep y = 1.8841 m (clears seat.vinceStandingM 1.80 m by +0.0841 m; tassel bottom 1.7245 m lower by design). " +
+    "Min shade-to-blade-sweep gap at 2D maxSwing (0.6 rad) is 0.0617 m (>= 0.05 m gate), counting the wobbling blade. " +
+    "The speed is 45 turns a minute (0.75 turns/s; smooth film-tier shutter blur in 16 spp); the tick comes once a turn (sound/sounds.json, fan.tick).",
 };
 
 /** The bead curtain's strands, hanging in the door's opening. */
