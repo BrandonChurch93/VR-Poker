@@ -689,15 +689,16 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     nv = 12 if rough else 32
 
     # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
-    # Stronger sculpted 3D clay bolster volume & F1 arched sweep (heavier inner head, curved arch peak, tapered tail)
+    # Pass 11 Target 1: Flatter, heavier mobster-scowl brow arch (lowered mid-brow peak & flatter inner-to-mid slope
+    # sitting closer to the upper eyelid hood like F1, preserving crisp diagonal combed strokes & glabella 11s)
     # Columns: (x, z, half_height_z, half_thick_y)
     ctrl = np.array([
-        [0.0145, 0.0160, 0.0076, 0.0038],
-        [0.0275, 0.0222, 0.0082, 0.0044],
-        [0.0435, 0.0252, 0.0080, 0.0044],
-        [0.0565, 0.0224, 0.0068, 0.0038],
-        [0.0665, 0.0168, 0.0052, 0.0030],
-        [0.0725, 0.0110, 0.0036, 0.0022],
+        [0.0142, 0.0170, 0.0078, 0.0040],
+        [0.0280, 0.0204, 0.0084, 0.0046],
+        [0.0440, 0.0226, 0.0082, 0.0046],
+        [0.0570, 0.0208, 0.0069, 0.0039],
+        [0.0670, 0.0160, 0.0052, 0.0030],
+        [0.0725, 0.0108, 0.0036, 0.0022],
     ], dtype=np.float64)
 
     ts_ctrl = np.linspace(0.0, 1.0, len(ctrl))
@@ -743,10 +744,11 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 k_v = np.argsort(d2_v)[:12]
                 w_v = np.exp(-d2_v[k_v] / (0.0055 ** 2))
                 w_v /= max(float(w_v.sum()), 1e-12)
-                # Slightly bias toward frontmost surface (min of smooth avg and 20th pct) to prevent poke-through
+                # Bias toward frontmost surface (min of smooth avg and 10th pct) to prevent supraorbital skin poke-through
                 y_avg = float(np.dot(w_v, Wfh[k_v, 1]))
-                y_p20 = float(np.percentile(Wfh[k_v, 1], 20))
-                y_grid[i, j] = 0.65 * y_avg + 0.35 * y_p20
+                y_p10 = float(np.percentile(Wfh[k_v, 1], 10))
+                y_min = float(np.min(Wfh[k_v, 1]))
+                y_grid[i, j] = min(0.40 * y_avg + 0.60 * y_p10, y_min + 0.0005)
         # 2D separable smoothing along u and periodic v so underlying bolster is silky smooth clay
         if nu >= 5:
             k_u = np.array([0.15, 0.20, 0.30, 0.20, 0.15], dtype=np.float64)
@@ -1131,8 +1133,19 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     colour = colour * (1.0 - 0.58 * m_ulip[:, None]) + ulip_rgb[None] * (0.58 * m_ulip[:, None])
 
     m_llip = _smooth(-0.0168, -0.0082, z_rel) * (1.0 - _smooth(-0.0008, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.64, 0.265, 0.210))
-    colour = colour * (1.0 - 0.62 * m_llip[:, None]) + llip_rgb[None] * (0.62 * m_llip[:, None])
+    llip_rgb = np.array((0.69, 0.315, 0.245))
+    colour = colour * (1.0 - 0.56 * m_llip[:, None]) + llip_rgb[None] * (0.56 * m_llip[:, None])
+
+    # Pass 11 Target 4: Smooth upper-bevel highlight on the rolled central-to-VL lower lip cushion (matches F1)
+    m_llip_hi = (
+        np.exp(-((z_rel + 0.0046) / 0.0034) ** 2)
+        * _smooth(-0.032, -0.018, x_raw)
+        * (1.0 - _smooth(0.004, 0.015, x_raw))
+        * m_mouth_y
+        * skin
+    )
+    llip_hi_rgb = np.array((0.86, 0.59, 0.46))
+    colour = colour * (1.0 - 0.48 * m_llip_hi[:, None]) + llip_hi_rgb[None] * (0.48 * m_llip_hi[:, None])
 
     # Soft warm labiomental roll shadow directly beneath the thick lower lip cushion
     m_labio = (

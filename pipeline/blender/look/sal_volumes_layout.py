@@ -920,8 +920,10 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
     # Horseshoe parametric grid:
     #   u in [-1..+1]: right temple (-theta_max) -> rear occiput (0) -> left temple (+theta_max)
     #   v in [0..1]:   bottom hairline (sideburn / ear arch / nape) -> top hairline
+    # Pass 11 Target 3: Higher vertical resolution (nv=44 on film) + compact closed inner cap
+    # so sleek swept-back horizontal combed strands stay cleanly above Nyquist with zero aliasing!
     nu = 36 if rough else 84
-    nv = 10 if rough else 24
+    nv = 10 if rough else 44
 
     y_c = 0.072  # center of cranium in Y for radial projection
     grid_out = np.zeros((nv, nu, 3), dtype=np.float64)
@@ -989,9 +991,9 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
 
             # Smooth organic bevel around perimeter edges (front temple/sideburn, bottom, top)
             u_edge = 1.0 - abs(u)  # 0 at front temple edge, 1 at rear center
-            edge_u = min(1.0, u_edge / 0.045)
-            edge_v = min(1.0, v / 0.10, (1.0 - v) / 0.16)
-            bevel = (edge_u * edge_v) ** 0.42
+            edge_u = _s(0.0, 0.055, u_edge)
+            edge_v = min(1.0, v / 0.10, (1.0 - v) / 0.14)
+            bevel = (edge_u * edge_v) ** 0.44
 
             # Fuller temple/side clay thickness (~6.2 mm) tapering smoothly at rear occiput
             # with a subtle peak at z ~ +0.016 so rear back_of_skull lands right on sal_table.json!
@@ -1000,15 +1002,19 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
             occ_z_peak = math.exp(-(((z - 0.016) / 0.024) ** 2))
             base_thick = 0.0040 + 0.0022 * side_w - 0.0018 * rear_pin * (1.0 - 0.65 * occ_z_peak)
 
-            # Continuous horizontal backward-sweeping combed ridges (ZERO seam from temple to occiput!)
-            # Slight graceful downward sweep from front temple back over ear toward nape
-            z_flow = z + 0.0085 * math.cos(abs(theta) * 1.15)
-            strand1 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0044))
-            strand2 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0023) + 0.8)
-            groove = min(1.0, max(0.0, 0.74 * (strand1 ** 1.28) + 0.26 * (strand2 ** 1.18)))
-            silver_hi = max(0.0, math.sin(z_flow * (2.0 * math.pi / 0.0070) + 0.4)) ** 1.4
+            # Pass 11 Target 3: Sleek combed swept-back horizontal strands matching F1/P1 & Pass 10 brows
+            # Strands sweep gently upward-and-back from temple/sideburn over ear, then curve smoothly down at occiput
+            flow_arch = 0.009 * _s(18.0, 62.0, at_deg) - 0.015 * _s(88.0, 118.0, at_deg)
+            z_flow = z - 0.72 * flow_arch
+            strand_phase = z_flow * (2.0 * math.pi / 0.0038)
+            groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 2.00
+            crest = (0.5 + 0.5 * math.cos(strand_phase)) ** 1.35
+            silver_hi = (0.5 + 0.5 * math.cos(strand_phase * 0.5 + 0.4)) * crest
 
-            thick = (base_thick - 0.0020 * groove) * bevel
+            # Damp radial groove displacement near rear occiput midline (at_deg < 24 deg) so side.back_of_skull
+            # stays pinned cleanly to sal_table.json (<= 4 px) while keeping full combed color contrast!
+            disp_w = 0.25 + 0.75 * _s(8.0, 28.0, at_deg)
+            thick = (base_thick + disp_w * (-0.00165 * groove + 0.00030 * crest)) * bevel
 
             # Extra ear-bowl clearance guard: tuck hair cleanly inside skull if anywhere near ear footprint
             y_est = y_c + r_skin * cos_t
@@ -1035,32 +1041,66 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
 
     # Assemble single closed, manifold, outward-wound solid shell
     n_layer = nv * nu
-    V_all = np.vstack([grid_out.reshape(-1, 3), grid_in.reshape(-1, 3)])
-    C_all = np.vstack([grid_col.reshape(-1, 3), grid_col.reshape(-1, 3)])
-    P_all = []
 
     def _idx_o(iv, iu):
         return iv * nu + iu
 
-    def _idx_i(iv, iu):
-        return n_layer + iv * nu + iu
+    P_all = []
+    if rough:
+        V_all = np.vstack([grid_out.reshape(-1, 3), grid_in.reshape(-1, 3)])
+        C_all = np.vstack([grid_col.reshape(-1, 3), grid_col.reshape(-1, 3)])
 
-    for iv in range(nv - 1):
+        def _idx_i(iv, iu):
+            return n_layer + iv * nu + iu
+
+        for iv in range(nv - 1):
+            for iu in range(nu - 1):
+                P_all.append((_idx_o(iv, iu), _idx_o(iv, iu + 1), _idx_o(iv + 1, iu + 1), _idx_o(iv + 1, iu)))
+                P_all.append((_idx_i(iv, iu), _idx_i(iv + 1, iu), _idx_i(iv + 1, iu + 1), _idx_i(iv, iu + 1)))
         for iu in range(nu - 1):
-            P_all.append((_idx_o(iv, iu), _idx_o(iv, iu + 1), _idx_o(iv + 1, iu + 1), _idx_o(iv + 1, iu)))
-            P_all.append((_idx_i(iv, iu), _idx_i(iv + 1, iu), _idx_i(iv + 1, iu + 1), _idx_i(iv, iu + 1)))
-    # Perimeter walls closing the solid shell cleanly
-    for iu in range(nu - 1):
-        P_all.append((_idx_o(0, iu), _idx_i(0, iu), _idx_i(0, iu + 1), _idx_o(0, iu + 1)))
-        P_all.append((_idx_o(nv - 1, iu), _idx_o(nv - 1, iu + 1), _idx_i(nv - 1, iu + 1), _idx_i(nv - 1, iu)))
-    for iv in range(nv - 1):
-        P_all.append((_idx_o(iv, 0), _idx_o(iv + 1, 0), _idx_i(iv + 1, 0), _idx_i(iv, 0)))
-        P_all.append((_idx_o(iv, nu - 1), _idx_i(iv, nu - 1), _idx_i(iv + 1, nu - 1), _idx_o(iv + 1, nu - 1)))
+            P_all.append((_idx_o(0, iu), _idx_i(0, iu), _idx_i(0, iu + 1), _idx_o(0, iu + 1)))
+            P_all.append((_idx_o(nv - 1, iu), _idx_o(nv - 1, iu + 1), _idx_i(nv - 1, iu + 1), _idx_i(nv - 1, iu)))
+        for iv in range(nv - 1):
+            P_all.append((_idx_o(iv, 0), _idx_o(iv + 1, 0), _idx_i(iv + 1, 0), _idx_i(iv, 0)))
+            P_all.append((_idx_o(iv, nu - 1), _idx_i(iv, nu - 1), _idx_i(iv + 1, nu - 1), _idx_o(iv + 1, nu - 1)))
+        outer_face_count = (nv - 1) * (nu - 1)
+        outer_step = 2
+    else:
+        # Compact closed inner cap (inner perimeter ring + interior skull-center vertex)
+        # saves ~3,400 hidden vertices so film keeps nv=44 sleek combed strands well under 30,000 pts!
+        perim = (
+            [(0, iu) for iu in range(nu - 1)]
+            + [(iv, nu - 1) for iv in range(nv - 1)]
+            + [(nv - 1, iu) for iu in range(nu - 1, 0, -1)]
+            + [(iv, 0) for iv in range(nv - 1, 0, -1)]
+        )
+        n_perim = len(perim)
+        V_ring = np.array([grid_in[iv, iu] for (iv, iu) in perim], dtype=np.float64)
+        C_ring = np.array([grid_col[iv, iu] for (iv, iu) in perim], dtype=np.float64)
+        V_ctr = np.array([[0.0, y_c, 0.0]], dtype=np.float64)
+        C_ctr = np.array([groove_rgb], dtype=np.float64)
+        V_all = np.vstack([grid_out.reshape(-1, 3), V_ring, V_ctr])
+        C_all = np.vstack([grid_col.reshape(-1, 3), C_ring, C_ctr])
+        c_idx = n_layer + n_perim
+
+        for iv in range(nv - 1):
+            for iu in range(nu - 1):
+                P_all.append((_idx_o(iv, iu), _idx_o(iv, iu + 1), _idx_o(iv + 1, iu + 1), _idx_o(iv + 1, iu)))
+        for k in range(n_perim):
+            k1 = (k + 1) % n_perim
+            o0 = _idx_o(*perim[k])
+            o1 = _idx_o(*perim[k1])
+            i0 = n_layer + k
+            i1 = n_layer + k1
+            P_all.append((o1, o0, i0, i1))
+            P_all.append((c_idx, i1, i0))
+        outer_face_count = (nv - 1) * (nu - 1)
+        outer_step = 1
 
     # Ensure outward winding relative to local radial direction on outer faces
     # Check average dot of outer-layer face normals with radial outward vector (x, y - y_c, 0)
     dot_sum = 0.0
-    for q in P_all[: (nv - 1) * (nu - 1) * 2 : 2]:
+    for q in P_all[: outer_face_count * outer_step : outer_step]:
         v0, v1, v2 = V_all[q[0]], V_all[q[1]], V_all[q[2]]
         fn = np.cross(v1 - v0, v2 - v0)
         c_pt = (v0 + v1 + v2) / 3.0
@@ -1264,6 +1304,20 @@ def apply_step_d_creases(W, part, polys, eyes):
     W[:, 2] -= 0.0013 * columella
     W[:, 1] -= 0.0016 * columella
 
+    # Pass 11 Target 2: Subtle central nose-tip fleshy overhang/roundness toward F1's plump nose tip
+    # (focused tightly on central tip ball |x| < 0.012, fading above z=-0.041 so profile row y=320 stays 100% clean!)
+    nose_tip_overhang = (
+        np.exp(-((ax) / 0.0118) ** 2)
+        * np.exp(-((y + 0.049) / 0.0135) ** 2)
+        * np.exp(-((z + 0.0358) / 0.0052) ** 2)
+        * (1.0 - _smooth(-0.0352, -0.0324, z))
+        * _smooth(-0.0408, -0.0382, z)
+        * _smooth(-0.028, -0.038, y)
+        * skin
+    )
+    W[:, 2] -= 0.0011 * nose_tip_overhang
+    W[:, 1] -= 0.0016 * nose_tip_overhang
+
     # Keep flanking nostril arches subtly higher than the drooping central ball so the nose reads as a rounded ball
     nostril_arch = (
         np.exp(-((ax - 0.0130) / 0.0055) ** 2)
@@ -1324,7 +1378,7 @@ def apply_step_d_creases(W, part, polys, eyes):
         * skin
     )
     if nose_lobe_smooth_w.max() > 1e-4:
-        W = _laplacian_smooth_field(W, polys, nose_lobe_smooth_w, iters=3, lam=0.34)
+        W = _laplacian_smooth_field(W, polys, nose_lobe_smooth_w, iters=2, lam=0.28)
 
     # C. Plump rounded mid-cheeks (smooths out the angular malar cheekbone shelf!)
     cheek_apple = (
@@ -1473,6 +1527,32 @@ def apply_step_d_creases(W, part, polys, eyes):
         * skin
     )
     W[:, 1] -= 0.0036 * lip_roll
+
+    # Pass 11 Target 4: Fuller rolled fleshy lower-lip cushion (central-to-VL) with smooth upper-bevel highlight
+    # Fades out before VL mouth commissure (x < -0.030) and before VR cigar entry (x > +0.014)!
+    lower_lip_cushion = (
+        _smooth(-0.034, -0.020, x)
+        * (1.0 - _smooth(0.004, 0.016, x))
+        * np.exp(-((z + 0.0788) / 0.0056) ** 2)
+        * _smooth(-0.0725, -0.0752, z)
+        * (1.0 - _smooth(-0.0840, -0.0880, z))
+        * _smooth(-0.014, -0.025, y)
+        * skin
+    )
+    W[:, 1] -= 0.0034 * lower_lip_cushion
+    W[:, 2] += 0.0011 * lower_lip_cushion * (1.0 - _smooth(-0.0795, -0.0760, z))
+    W[:, 2] -= 0.0008 * lower_lip_cushion * _smooth(-0.0780, -0.0835, z)
+
+    llip_cush_smooth_w = (
+        _smooth(-0.032, -0.022, x)
+        * (1.0 - _smooth(0.004, 0.014, x))
+        * _smooth(-0.0865, -0.0825, z)
+        * (1.0 - _smooth(-0.0760, -0.0740, z))
+        * _smooth(-0.014, -0.024, y)
+        * skin
+    )
+    if llip_cush_smooth_w.max() > 1e-4:
+        W = _laplacian_smooth_field(W, polys, llip_cush_smooth_w, iters=2, lam=0.34)
 
     # Gentle local Laplacian fairing on viewer-right lower-lip cigar-entry transition & viewer-left corner blend
     cigar_lip_smooth_w = (
