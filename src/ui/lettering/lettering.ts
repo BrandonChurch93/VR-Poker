@@ -278,21 +278,22 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
         g = b.ground[1] * mul;
         bl = b.ground[2] * mul;
       } else {
-        // Worn 1980s cardstock: uneven organic scuffing & asymmetric thumb-wear ("nothing is evenly dirty").
+        // Worn 1980s cardstock: weathered edges & subtle perimeter thumb-wear, keeping the word interior clean & even.
         const fiber = fiberY + Math.sin(x * 1.35) * 0.008;
-        // Organic edge darkening modulated by noise so wear is uneven around the perimeter.
+        const perim = Math.pow(1 - Math.min(1, inside / (capPx * 1.15)), 1.7);
+        // Organic edge darkening modulated by noise so wear is uneven around the perimeter only.
         const edgeN = 0.55 + mottleAt(x, y, cell * 1.3, salt + 5) * 0.9;
-        const edgeWear = 1 - 0.2 * edgeN * (1 - Math.min(1, inside / (capPx * 1.5))) ** 2;
-        // Asymmetric thumb-smudge where a player's right thumb holds the lower-right & left edge.
-        const thumbR = Math.exp(-(((nx - 0.86) / 0.24) ** 2 + ((ny - 0.78) / 0.28) ** 2));
-        const thumbL = Math.exp(-(((nx - 0.08) / 0.16) ** 2 + ((ny - 0.24) / 0.22) ** 2)) * 0.55;
+        const edgeWear = 1 - 0.16 * edgeN * perim;
+        // Asymmetric thumb-smudge strictly along the outer margin (never behind words).
+        const thumbR = Math.exp(-(((nx - 0.96) / 0.14) ** 2 + ((ny - 0.86) / 0.18) ** 2)) * perim;
+        const thumbL = Math.exp(-(((nx - 0.03) / 0.10) ** 2 + ((ny - 0.24) / 0.16) ** 2)) * 0.45 * perim;
         const smudgeN = 0.65 + mottleAt(x, y, cell * 0.7, salt + 13) * 0.7;
-        const thumbWear = 1 - (thumbR + thumbL) * smudgeN * 0.11;
-        // Faint irregular dry scuffing & subtle paper specks.
+        const thumbWear = 1 - (thumbR + thumbL) * smudgeN * 0.09;
+        // Subtle edge scuffing (zero dark blotches on the text interior).
         const scuff = mottleAt(x, y, cell * 0.55, salt + 29);
-        const dryPatch = scuff < 0.24 ? 1 - (0.24 - scuff) * 0.22 : 1;
-        const speck = valueAt(salt + 19, x >> 1, y >> 1) > 0.994 ? 0.88 : 1;
-        const mul = edgeWear * thumbWear * dryPatch * speck * (1 + m * 0.85 + fiber);
+        const dryPatch = scuff < 0.24 ? 1 - (0.24 - scuff) * 0.18 * perim : 1;
+        const speck = valueAt(salt + 19, x >> 1, y >> 1) > 0.996 ? 0.93 : 1;
+        const mul = edgeWear * thumbWear * dryPatch * speck * (1 + m * 0.55 + fiber);
         r = b.ground[0] * mul;
         g = b.ground[1] * mul * 0.992;
         bl = b.ground[2] * mul * 0.978;
@@ -351,7 +352,7 @@ export const drawRound = (target: Pixels, cx: number, cy: number, radius: number
   const x1 = Math.min(target.width - 1, Math.ceil(cx + radius + 1));
   const y0 = Math.max(0, Math.floor(cy - radius - 1));
   const y1 = Math.min(target.height - 1, Math.ceil(cy + radius + 1));
-  const rimWidth = Math.max(1.5, radius * 0.05);
+  const rimWidth = Math.max(2.2, radius * 0.068);
   const innerR = radius - rimWidth;
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {

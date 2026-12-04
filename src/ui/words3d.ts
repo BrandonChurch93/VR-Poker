@@ -15,6 +15,18 @@ import { captionRows, playerCardsBox } from "./system";
 import { ui } from "./tuning";
 import { buildWatch3D } from "./watch3d";
 
+const turnByQ = (v: Vec3, q: readonly [number, number, number, number]): Vec3 => {
+  const [qx, qy, qz, qw] = q;
+  const tx = 2 * (qy * v[2] - qz * v[1]);
+  const ty = 2 * (qz * v[0] - qx * v[2]);
+  const tz = 2 * (qx * v[1] - qy * v[0]);
+  return [
+    v[0] + qw * tx + (qy * tz - qz * ty),
+    v[1] + qw * ty + (qz * tx - qx * tz),
+    v[2] + qw * tz + (qx * ty - qy * tx),
+  ];
+};
+
 const KEEP = 24;
 
 /** A texture of a card of words: the bytes as they are, top row first, in sRGB. */
@@ -74,8 +86,20 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     return have;
   };
 
-  const sheet = (name: string, overAll: boolean) => {
-    const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
+  const sheet = (name: string, overAll: boolean, roomLit = false) => {
+    const material = roomLit
+      ? new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.44,
+          roughness: 0.9,
+          metalness: 0.0,
+          transparent: true,
+          depthWrite: true,
+          depthTest: !overAll,
+          side: THREE.DoubleSide,
+        })
+      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
     const mesh = new THREE.Mesh(square, material);
     mesh.name = name;
     mesh.visible = false;
@@ -85,9 +109,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     return mesh;
   };
   const show = (mesh: THREE.Mesh, texture: THREE.Texture) => {
-    const m = mesh.material as THREE.MeshBasicMaterial;
+    const m = mesh.material as THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
     if (m.map !== texture) {
       m.map = texture;
+      if ("emissiveMap" in m) m.emissiveMap = texture;
       m.needsUpdate = true;
     }
     mesh.visible = true;
@@ -95,7 +120,16 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
 
   // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
   const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
-  const helpSheet = sheet("ui.help", false);
+  const helpSheet = sheet("ui.help", false, true);
+  // Thin cream cardstock backing behind the folded-out help card so it reads as a real physical card under room light.
+  const helpBack = new THREE.Mesh(
+    new THREE.BoxGeometry(1, 1, 0.0014),
+    new THREE.MeshStandardMaterial({ color: 0xddd1b6, emissive: 0x3b352a, roughness: 0.92, metalness: 0.0 }),
+  );
+  helpBack.name = "ui.help.back";
+  helpBack.visible = false;
+  helpBack.frustumCulled = false;
+  group.add(helpBack);
   const handSheet = sheet("ui.handName", false);
   for (const s of captionSheets) stage.standIn("table.words.captions", s);
   stage.standIn("table.words.watch-help", helpSheet);
@@ -134,10 +168,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
         if (!face) standIn("table.words.caption-face-pictures");
-        const spoken = world.talk.speaking.find((l) => l.lineId === caption.lineId);
-        const continues = Boolean(spoken && caption.toTick < spoken.endTick);
-        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}|${continues ? 1 : 0}`, () =>
-          captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx, continues }, c),
+        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}`, () =>
+          captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx }, c),
         );
         show(s, texture);
         s.position.fromArray(caption.place.p);
@@ -151,6 +183,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const since = Math.min(1, Math.max(0, (frame.tick - u.helpSince) / foldTicks));
     const open = u.helpOpen ? since : 1 - since;
     helpSheet.visible = false;
+    helpBack.visible = false;
     if (open > 0 && (u.helpOpen || u.helpSince > 0)) {
       const holdTicks = Math.max(1, Math.round(handsTuning.watchHoldSeconds * ctx.clock.tickHz));
       // The fill of a held item is drawn in a few steps, so a hold makes a handful of pictures and no more.
@@ -161,15 +194,21 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       wristTurn.fromArray(wrist.q);
       show(helpSheet, texture);
       helpSheet.quaternion.copy(wristTurn).multiply(onWrist);
-      // It unfolds from its lower edge, which stays at the watch.
+      // It unfolds from its lower edge, which stays at the watch's brass folding hinge.
       offset.set(on.foot[0], on.foot[1], on.foot[2]).applyQuaternion(wristTurn);
       helpSheet.position.fromArray(wrist.p).add(offset);
       offset.set(0, (on.heightM * open) / 2, 0).applyQuaternion(helpSheet.quaternion);
       helpSheet.position.add(offset);
       helpSheet.scale.set(on.widthM, on.heightM * open, 1);
+
+      helpBack.visible = true;
+      helpBack.quaternion.copy(helpSheet.quaternion);
+      offset.set(0, 0, -0.0009).applyQuaternion(helpSheet.quaternion);
+      helpBack.position.copy(helpSheet.position).add(offset);
+      helpBack.scale.set(on.widthM, on.heightM * open, 1);
     }
 
-    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned to the eyes,
+    // The name of the hand: directly under the fan as the eyes see it, fixed to it, turned square and level to the eyes,
     // and a little nearer than the cards so the fan never hides it.
     handSheet.visible = false;
     const fan = u.handName ? playerCardsBox(world) : null;
@@ -179,8 +218,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       sight.set(mid.x - eye[0], mid.y - eye[1], mid.z - eye[2]);
       const away = Math.max(sight.length(), 1e-6);
       sight.divideScalar(away);
-      // Down as the eyes see it: the room's down, with the part along the line of sight taken out.
-      down.set(0, -1, 0).addScaledVector(sight, sight.y);
+      // Down as the eyes see it: the camera's own down, with the part along the line of sight taken out.
+      const camUp = turnByQ([0, 1, 0], world.hands.head.q);
+      down.set(-camUp[0], -camUp[1], -camUp[2]);
+      down.addScaledVector(sight, -down.dot(sight));
       if (down.lengthSq() < 1e-8) down.set(0, 0, 1);
       down.normalize();
       // How far the fan's box reaches down the view and toward the eyes, from its middle.
@@ -204,7 +245,7 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
       const at: Vec3 = [mid.x, mid.y, mid.z];
       show(handSheet, texture);
       handSheet.position.copy(mid);
-      handSheet.quaternion.fromArray(turnedTo(eye, at));
+      handSheet.quaternion.fromArray(turnedTo(eye, at, camUp));
       handSheet.scale.set(card.widthCaps * capM, heightM, 1);
     }
   };

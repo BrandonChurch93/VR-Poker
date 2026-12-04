@@ -33,14 +33,14 @@ export interface WordCard {
   spots: Record<string, { x0: number; y0: number; x1: number; y1: number }>;
 }
 
-/** Warm-dark matte rim for caption portraits (plain clay-film edge, no glossy gold bezel). */
-const PORTRAIT_RIM: Colour = [76, 62, 50];
-/** Vintage crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock. */
-const SUIT_RED: Colour = [144, 42, 34];
+/** Warm aged-brass rim for caption portraits so the round face picture separates cleanly from the plate. */
+const PORTRAIT_RIM: Colour = [164, 142, 110];
+/** Deep vintage crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock. */
+const SUIT_RED: Colour = [132, 26, 20];
 /** Deep charcoal-sepia for black card suits (spades & clubs). */
-const SUIT_BLACK: Colour = [34, 28, 24];
+const SUIT_BLACK: Colour = [26, 20, 16];
 /** Understated printed sepia for rules & box outlines on worn cardstock. */
-const CARD_RULE: Colour = [92, 72, 52];
+const CARD_RULE: Colour = [82, 62, 44];
 
 /** Pixels in a capital letter for a tier: the reading-test size times the tier's oversampling. */
 export const capPxFor = (tier: Tier, c: ShowcaseConfig = config): number =>
@@ -48,8 +48,10 @@ export const capPxFor = (tier: Tier, c: ShowcaseConfig = config): number =>
 
 /** The edge kept free around a card's words: the padding and the part of the backing that fades out. */
 const edgePx = (kind: BackingKind, capPx: number) => Math.round((ui.backing.pad + ui.backing[kind].feather) * capPx);
-/** Horizontal padding for caption strips: generous breathing room so the last word (and any continuation ellipsis) never crowds the edge. */
-const capEdgeX = (capPx: number) => Math.round((ui.backing.pad + 0.65 + ui.backing.soft.feather) * capPx);
+/** Symmetric horizontal padding for caption strips so left and right margins match cleanly. */
+const capEdgeX = (capPx: number) => Math.round((ui.backing.pad + 0.6 + ui.backing.soft.feather) * capPx);
+/** Ensures contraction apostrophes (e.g. 'em) render with the closing apostrophe mark. */
+const fixContractionQuotes = (s: string): string => s.replace(/\u2018(?=[a-z])/gi, "\u2019");
 /** The baseline of row r, with the capital letters centred in their row. */
 const baselineOf = (top: number, row: number, capPx: number) => top + row * linePitchPx(capPx) + Math.round((linePitchPx(capPx) + capPx) / 2);
 
@@ -64,7 +66,7 @@ const finish = (pixels: Pixels, capPx: number, spots: WordCard["spots"] = {}): W
 /** The size of a caption card in capital-letter heights, without drawing it. */
 export const captionSize = (rows: string[], c: ShowcaseConfig = config): { widthCaps: number; heightCaps: number } => {
   const capPx = 100;
-  const shown = rows.slice(0, c.captions.maxLines);
+  const shown = rows.slice(0, c.captions.maxLines).map(fixContractionQuotes);
   const edgeX = capEdgeX(capPx);
   const edgeY = edgePx("soft", capPx);
   const face = c.captions.facePicture ? Math.round(ui.caption.face * capPx) : 0;
@@ -79,8 +81,8 @@ export const captionSize = (rows: string[], c: ShowcaseConfig = config): { width
 
 /**
  * A caption card: an understated warm-dark matte film-caption strip, the speaker's sculpted clay
- * puppet portrait in a plain matte rim on the left, and up to captions.maxLines rows of crisp
- * warm-ivory lettering on the right.
+ * puppet portrait in a distinct warm ring on the left, and up to captions.maxLines rows of crisp
+ * warm-ivory lettering on the right. No continuation dots: multi-plate lines split at clause boundaries.
  */
 export const captionCard = (
   args: {
@@ -96,7 +98,7 @@ export const captionCard = (
 ): WordCard => {
   const c = cfg ?? args.config ?? config;
   const { capPx } = args;
-  const shown = args.rows.slice(0, c.captions.maxLines);
+  const shown = args.rows.slice(0, c.captions.maxLines).map(fixContractionQuotes);
   const edgeX = capEdgeX(capPx);
   const edgeY = edgePx("soft", capPx);
   const faceSize = c.captions.facePicture ? Math.round(ui.caption.face * capPx) : 0;
@@ -108,7 +110,7 @@ export const captionCard = (
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
-    const portrait = args.face ?? speakerPortrait(args.speaker, Math.max(72, faceSize));
+    const portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
     drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
   }
   const textX = edgeX + faceSize + gap;
@@ -116,22 +118,19 @@ export const captionCard = (
   for (let i = 0; i < shown.length; i++) {
     const by = baselineOf(textTop, i, capPx);
     drawTextShadowed(pixels, shown[i], textX, by, capPx, ui.backing.soft.ink);
-    if (args.continues && i === shown.length - 1 && !/[.!?\u2026]$/.test(shown[i].trimEnd())) {
-      const ellX = textX + measureText(shown[i], capPx) + Math.round(capPx * 0.14);
-      drawTextShadowed(pixels, "\u2026", ellX, by, capPx, ui.backing.soft.dim);
-    }
   }
   return finish(pixels, capPx);
 };
 
-/** The hand's name under the player's fan ("Two pair"): understated matte dark strip. */
+/** The hand's name under the player's fan ("Two pair"): understated matte dark strip with generous side margins. */
 export const handNameCard = (name: string, capPx: number, standIn = false): WordCard => {
-  const edge = edgePx("soft", capPx);
-  const width = edge * 2 + Math.ceil(measureText(name, capPx));
-  const height = edge * 2 + linePitchPx(capPx);
+  const edgeY = edgePx("soft", capPx);
+  const edgeX = edgeY + Math.round(capPx * 0.75);
+  const width = edgeX * 2 + Math.ceil(measureText(name, capPx));
+  const height = edgeY * 2 + linePitchPx(capPx);
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, standIn);
-  drawTextShadowed(pixels, name, edge, baselineOf(edge, 0, capPx), capPx, ui.backing.soft.ink);
+  drawTextShadowed(pixels, name, edgeX, baselineOf(edgeY, 0, capPx), capPx, ui.backing.soft.ink);
   return finish(pixels, capPx);
 };
 
@@ -165,20 +164,22 @@ export const helpCard = (args: {
 }): WordCard => {
   const { capPx, hold = null } = args;
   const h = copy.world.help;
-  const edge = edgePx("card", capPx) + Math.round(capPx * 0.2);
+  const edge = edgePx("card", capPx) + Math.round(capPx * 0.35);
   const pitch = linePitchPx(capPx);
   const titleCap = Math.round(capPx * 1.1);
   const titleH = linePitchPx(titleCap);
   const gapY = Math.round(capPx * 0.5);
-  const rulePx = Math.max(1, Math.round(capPx * 0.055));
+  const rulePx = Math.max(2, Math.round(capPx * 0.065));
 
-  const colonGap = Math.round(capPx * 0.55);
+  const preColonGap = Math.round(capPx * 0.14);
+  const postColonGap = Math.round(capPx * 0.55);
+  const colonW = measureText(":", capPx);
   const measureHelpLine = (line: string): number => {
     const colon = line.indexOf(":");
     if (colon <= 0) return measureText(line, capPx);
-    const label = line.slice(0, colon + 1);
+    const word = line.slice(0, colon);
     const rest = line.slice(colon + 1).trimStart();
-    return measureText(label, capPx) + colonGap + measureText(rest, capPx);
+    return measureText(word, capPx) + preColonGap + colonW + postColonGap + measureText(rest, capPx);
   };
   const contentWidth = Math.ceil(
     Math.max(
@@ -186,7 +187,7 @@ export const helpCard = (args: {
       ...h.lines.map(measureHelpLine),
       measureText(h.holdHint, capPx),
       capPx * 15,
-    ),
+    ) + capPx * 0.55,
   );
   const boxGap = Math.round(capPx * 0.65);
   const boxW = Math.floor((contentWidth - boxGap) / 2);
@@ -194,9 +195,9 @@ export const helpCard = (args: {
   const setLines = wrapToWidth(h.setSeat, boxW - boxPadX * 2, capPx);
   const leaveLines = wrapToWidth(h.leave, boxW - boxPadX * 2, capPx);
   const maxBoxLines = Math.max(setLines.length, leaveLines.length, 2);
-  const barH = Math.max(5, Math.round(capPx * 0.26));
-  const barInset = Math.max(3, Math.round(capPx * 0.14));
-  const boxH = Math.round(capPx * 0.7) + maxBoxLines * pitch + barH + barInset * 2;
+  const barH = Math.max(8, Math.round(capPx * 0.38));
+  const barInset = Math.max(4, Math.round(capPx * 0.18));
+  const boxH = Math.round(capPx * 0.72) + maxBoxLines * pitch + barH + barInset * 2;
 
   const width = edge * 2 + contentWidth;
   let y = edge;
@@ -221,37 +222,36 @@ export const helpCard = (args: {
   const ink = ui.backing.card.ink;
   const dim = ui.backing.card.dim;
 
-  // Title ("How to play") + understated sepia rule
+  // Title ("How to play") + matching inset sepia rule
   drawText(pixels, h.title, edge, baselineOf(titleY, 0, titleCap), titleCap, ink);
-  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.55);
+  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
 
-  // Move instructions: muted rust keyword before ":", clear space after ":", crisp sepia-charcoal action text.
+  // Move instructions: deep crimson keyword with clean breathing space before & after ":", crisp ink action text.
   h.lines.forEach((line, i) => {
     const by = baselineOf(movesTop, i, capPx);
     const colon = line.indexOf(":");
     if (colon > 0) {
-      const label = line.slice(0, colon + 1);
+      const word = line.slice(0, colon);
       const rest = line.slice(colon + 1).trimStart();
-      drawText(pixels, label, edge, by, capPx, SUIT_RED);
-      drawText(pixels, rest, edge + measureText(label, capPx) + colonGap, by, capPx, ink);
+      drawText(pixels, word, edge, by, capPx, SUIT_RED);
+      const colonX = edge + measureText(word, capPx) + preColonGap;
+      drawText(pixels, ":", colonX, by, capPx, SUIT_RED);
+      drawText(pixels, rest, colonX + colonW + postColonGap, by, capPx, ink);
     } else {
       drawText(pixels, line, edge, by, capPx, ink);
     }
   });
 
-  // Subtle physical paper fold crease between the rules list and the press-and-hold section.
-  const featherPx = Math.round(ui.backing.card.feather * capPx);
-  const creaseH = Math.max(2, Math.round(capPx * 0.08));
-  drawBar(pixels, featherPx, foldY, width - featherPx * 2, creaseH, [120, 98, 72], 0.22);
-  drawBar(pixels, featherPx, foldY + creaseH, width - featherPx * 2, Math.max(1, Math.round(creaseH * 0.7)), [236, 224, 198], 0.32);
+  // Lower rule matches the upper rule's exact inset width (edge .. edge + contentWidth).
+  drawBar(pixels, edge, foldY, contentWidth, rulePx, CARD_RULE, 0.72);
 
-  // "Press and hold"
+  // "Press and hold" (high-contrast dark sepia)
   drawText(pixels, h.holdHint, edge, baselineOf(holdHintY, 0, capPx), capPx, dim);
 
   const drawBox = (item: "setSeat" | "leave", lines: string[], bx: number) => {
     const held = hold?.item === item ? Math.min(1, Math.max(0, hold.share)) : 0;
     const cornerR = Math.max(2, capPx * 0.16);
-    const borderPx = Math.max(1.2, capPx * 0.055);
+    const borderPx = Math.max(1.5, capPx * 0.065);
     drawRoundedBox(
       pixels,
       bx,
@@ -259,18 +259,18 @@ export const helpCard = (args: {
       boxW,
       boxH,
       cornerR,
-      held > 0 ? [188, 162, 122] : [200, 182, 148],
-      held > 0 ? 0.55 : 0.35,
+      held > 0 ? [206, 192, 162] : [206, 190, 158],
+      held > 0 ? 0.5 : 0.35,
       held > 0 ? SUIT_RED : CARD_RULE,
-      held > 0 ? 0.85 : 0.65,
+      held > 0 ? 0.92 : 0.72,
       borderPx,
     );
-    // Clean bottom progress bar strip (never slices awkwardly through the label text!).
+    // Thick bottom progress bar strip in a clean recessed track: keeps the label 100% dark and crisp.
     const barY = boxesY + boxH - barH - barInset;
     const barMaxW = boxW - barInset * 2;
-    drawBar(pixels, bx + barInset, barY, barMaxW, barH, [164, 144, 114], 0.45);
+    drawBar(pixels, bx + barInset, barY, barMaxW, barH, [156, 138, 110], 0.58);
     if (held > 0) {
-      drawBar(pixels, bx + barInset, barY, Math.max(2, Math.round(barMaxW * held)), barH, SUIT_RED, 0.88);
+      drawBar(pixels, bx + barInset, barY, Math.max(3, Math.round(barMaxW * held)), barH, SUIT_RED, 0.96);
     }
     // Center wrapped lines horizontally & vertically in the space above the progress bar.
     const textAreaH = boxH - barH - barInset * 2;
@@ -298,12 +298,12 @@ export const helpCard = (args: {
 };
 
 /**
- * Draws a crisp, 100% solid-filled, anti-aliased playing-card suit pip (♠ ♥ ♦ ♣) with zero hollow
- * inner-stroke artifacts and unmistakable silhouettes at seat distance.
+ * Draws a crisp, 100% solid-filled, anti-aliased playing-card suit pip (♠ ♥ ♦ ♣) with large,
+ * open silhouettes so spade vs club and heart vs diamond read effortlessly at seat distance.
  */
 const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number, capPx: number, col: Colour): void => {
-  const pipW = capPx * 0.74;
-  const pipH = capPx * 0.94;
+  const pipW = capPx * 0.94;
+  const pipH = capPx * 1.04;
   const cx = x + pipW * 0.5;
   const cy = baselineY - capPx * 0.49;
   const rx = pipW * 0.5;
@@ -323,7 +323,6 @@ const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number,
     const dx = Math.abs(u) - allowedW;
     const dyTip = (yTip - v) * dir;
     const dyBase = (v - yBase) * dir;
-    // Approximate signed distance to symmetric isosceles triangle (negative inside).
     const slopeNorm = Math.hypot(halfBase, Math.abs(yBase - yTip));
     const sideD = (Math.abs(u) * Math.abs(yBase - yTip) - halfBase * (v - yTip) * dir) / slopeNorm;
     return Math.max(sideD, dyTip, dyBase, dx > 0 && t > 1 ? Math.hypot(dx, dyBase) : -1e9);
@@ -335,30 +334,30 @@ const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number,
       const u = (px + 0.5 - cx) / rx;
       let dist = 1;
       if (suit === "\u2666") {
-        // Solid sharp diamond ♦
-        dist = (Math.abs(u) / 0.82 + Math.abs(v) / 0.96 - 1) * 0.62;
+        // Sharp, crisp concave-edged diamond ♦ (immediately distinct from round-lobed heart ♥)
+        dist = (Math.abs(u) / 0.78 + Math.abs(v) / 0.98 - 1) * 0.6;
       } else if (suit === "\u2665") {
-        // Solid classic heart ♥ with deep top cleft & clean pointed bottom
-        const l1 = Math.hypot(u + 0.45, v - 0.36) - 0.45;
-        const l2 = Math.hypot(u - 0.45, v - 0.36) - 0.45;
-        const body = triDist(u, v, -0.95, 0.32, 0.88);
+        // Broad, open classic heart ♥ with deep top cleft & full rounded upper lobes
+        const l1 = Math.hypot(u + 0.46, v - 0.34) - 0.48;
+        const l2 = Math.hypot(u - 0.46, v - 0.34) - 0.48;
+        const body = triDist(u, v, -0.96, 0.34, 0.92);
         dist = Math.min(l1, l2, body);
       } else if (suit === "\u2660") {
-        // Solid classic spade ♠ (pointed upper blade + two plump lower lobes + flared pedestal stem)
-        const blade = triDist(u, v, 0.96, -0.22, 0.88);
-        const l1 = Math.hypot(u + 0.45, v + 0.24) - 0.43;
-        const l2 = Math.hypot(u - 0.45, v + 0.24) - 0.43;
-        const stemW = 0.13 + 0.31 * Math.max(0, Math.min(1, (-0.22 - v) / 0.74));
-        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.22);
+        // Broad pointed spade ♠ (sharp tall spearhead + two lower lobes + flared pedestal stem)
+        const blade = triDist(u, v, 0.98, -0.24, 0.9);
+        const l1 = Math.hypot(u + 0.46, v + 0.25) - 0.43;
+        const l2 = Math.hypot(u - 0.46, v + 0.25) - 0.43;
+        const stemW = 0.12 + 0.32 * Math.max(0, Math.min(1, (-0.24 - v) / 0.72));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.24);
         dist = Math.min(blade, l1, l2, stem);
       } else if (suit === "\u2663") {
-        // Solid three-lobed trefoil club ♣ (distinct separated clover lobes + pedestal stem)
-        const top = Math.hypot(u, v - 0.47) - 0.43;
-        const left = Math.hypot(u + 0.49, v + 0.13) - 0.42;
-        const right = Math.hypot(u - 0.49, v + 0.13) - 0.42;
-        const core = Math.hypot(u, v - 0.04) - 0.24;
-        const stemW = 0.12 + 0.29 * Math.max(0, Math.min(1, (-0.14 - v) / 0.82));
-        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.14);
+        // Open three-lobed trefoil club ♣ (clearly separated round clover lobes + thin waist + flared stem)
+        const top = Math.hypot(u, v - 0.52) - 0.41;
+        const left = Math.hypot(u + 0.52, v + 0.14) - 0.41;
+        const right = Math.hypot(u - 0.52, v + 0.14) - 0.41;
+        const core = Math.hypot(u, v - 0.06) - 0.2;
+        const stemW = 0.11 + 0.3 * Math.max(0, Math.min(1, (-0.16 - v) / 0.8));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.16);
         dist = Math.min(top, left, right, core, stem);
       }
       const alpha = Math.max(0, Math.min(1, 0.5 - dist / (pxScale * 1.1)));
@@ -375,65 +374,58 @@ const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number,
   }
 };
 
-/** Draws a two-colour poker hand example with crisp solid-filled suit pips and generous spacing. */
+/** Fixed-column geometry for the five poker hand example cards on the ranking card. */
+const pokerGrid = (capPx: number) => {
+  const rankSlotW = Math.ceil(measureText("10", capPx));
+  const pipGap = Math.round(capPx * 0.24);
+  const pipW = Math.round(capPx * 0.94);
+  const colGap = Math.round(capPx * 0.46);
+  const cardW = rankSlotW + pipGap + pipW;
+  const colStep = cardW + colGap;
+  return { rankSlotW, pipGap, pipW, cardW, colStep, totalW: colStep * 4 + cardW };
+};
+
+/** Draws a five-card poker hand example in five fixed columns: rank right-aligned in its slot, clear gap, large suit pip. */
 const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY: number, capPx: number): number => {
   const cards = example.split(" ");
-  const cardGap = capPx * 0.54;
-  const pipGap = capPx * 0.12;
-  const pipW = capPx * 0.74;
-  let pen = x;
+  const g = pokerGrid(capPx);
   cards.forEach((token, idx) => {
+    const colX = x + idx * g.colStep;
     const isRed = token.includes("\u2665") || token.includes("\u2666");
     const col = isRed ? SUIT_RED : SUIT_BLACK;
     const suit = token.slice(-1);
     const rank = token.slice(0, -1);
     if (rank) {
-      drawText(pixels, rank, pen, baselineY, capPx, col);
-      pen += measureText(rank, capPx) + pipGap;
+      const rw = measureText(rank, capPx);
+      drawText(pixels, rank, colX + (g.rankSlotW - rw), baselineY, capPx, col);
     }
+    const pipX = colX + g.rankSlotW + g.pipGap;
     if ("\u2660\u2665\u2666\u2663".includes(suit)) {
-      drawSuitPip(pixels, suit, pen, baselineY, capPx, col);
-      pen += pipW;
+      drawSuitPip(pixels, suit, pipX, baselineY, capPx, col);
     } else {
-      drawText(pixels, suit, pen, baselineY, capPx, col);
-      pen += measureText(suit, capPx);
+      drawText(pixels, suit, pipX, baselineY, capPx, col);
     }
-    if (idx < cards.length - 1) pen += cardGap;
   });
-  return pen - x;
+  return g.totalW;
 };
 
-/** Measures the exact width of a poker example drawn with drawPokerExample. */
-const measurePokerExample = (example: string, capPx: number): number => {
-  const cards = example.split(" ");
-  const cardGap = capPx * 0.54;
-  const pipGap = capPx * 0.12;
-  const pipW = capPx * 0.74;
-  let total = 0;
-  cards.forEach((token, idx) => {
-    const suit = token.slice(-1);
-    const rank = token.slice(0, -1);
-    if (rank) total += measureText(rank, capPx) + pipGap;
-    total += "\u2660\u2665\u2666\u2663".includes(suit) ? pipW : measureText(suit, capPx);
-    if (idx < cards.length - 1) total += cardGap;
-  });
-  return total;
-};
+/** Exact width of the five-column poker example block. */
+const measurePokerExample = (_example: string, capPx: number): number => pokerGrid(capPx).totalW;
 
 /**
- * The worn printed poker hand-ranking card on the table (kit/02-SUBJECT.md): aged uneven cardstock,
- * sturdy vintage printed lettering, strong contrast on sub-labels, and well-spaced two-colour
- * poker hand examples so spades and clubs stay distinct at seat distance.
+ * The worn printed poker hand-ranking card on the table (kit/02-SUBJECT.md): aged uneven cardstock
+ * (wear kept to the perimeter so words stay clean), high-contrast labels, and five fixed columns
+ * with large open suit pips.
  */
 export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const r = copy.world.ranking;
-  const edge = edgePx("card", capPx) + Math.round(capPx * 0.25);
+  const edge = edgePx("card", capPx) + Math.round(capPx * 0.3);
   const pitch = linePitchPx(capPx);
   const titleCap = Math.round(capPx * 1.15);
   const titleH = linePitchPx(titleCap);
-  const colGap = Math.round(capPx * 1.65);
+  const colGap = Math.round(capPx * 1.5);
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
-  const exCol = Math.ceil(Math.max(...r.rows.map(([, ex]) => measurePokerExample(ex, capPx))));
+  const exCol = Math.ceil(pokerGrid(capPx).totalW);
   const contentWidth = Math.ceil(
     Math.max(
       measureText(r.title, titleCap),
@@ -443,7 +435,7 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
     ),
   );
   const gapY = Math.round(capPx * 0.45);
-  const rulePx = Math.max(1, Math.round(capPx * 0.06));
+  const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
 
   let y = edge;
@@ -469,18 +461,18 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   // Header
   drawText(pixels, r.title, edge, baselineOf(titleY, 0, titleCap), titleCap, ink);
   drawText(pixels, r.sub, edge, baselineOf(subY, 0, capPx), capPx, dim);
-  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.68);
+  drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
 
-  // Nine hands from best to worst: clean unstriped cardstock with well-spaced two-colour examples.
+  // Nine hands from best to worst: five fixed columns so every row's 5 cards align cleanly.
+  const exStartX = edge + contentWidth - exCol;
   r.rows.forEach(([name, example], i) => {
     const by = baselineOf(rowsTop, i, capPx);
     drawText(pixels, name, edge, by, capPx, ink);
-    const exW = measurePokerExample(example, capPx);
-    drawPokerExample(pixels, example, edge + contentWidth - exW, by, capPx);
+    drawPokerExample(pixels, example, exStartX, by, capPx);
   });
 
   // Footer
-  drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.68);
+  drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.72);
   drawText(pixels, r.foot, edge, baselineOf(footY, 0, capPx), capPx, dim);
 
   return finish(pixels, capPx);
@@ -527,18 +519,19 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const dist = Math.hypot(dx, dy);
       const i = (y * s + x) * 4;
       if (dist > r + 1.2) {
-        data[i] = 44;
-        data[i + 1] = 39;
-        data[i + 2] = 34;
-        data[i + 3] = 255;
+        data[i] = 0;
+        data[i + 1] = 0;
+        data[i + 2] = 0;
+        data[i + 3] = 0;
         continue;
       }
       if (dist > r * 0.935) {
         const bevel = 0.84 + ((-dx * 0.6 - dy * 0.8) / Math.max(1, dist)) * 0.16;
+        const edgeA = Math.max(0, Math.min(1, r + 1.0 - dist));
         data[i] = clampB(152 * bevel);
         data[i + 1] = clampB(142 * bevel);
         data[i + 2] = clampB(126 * bevel);
-        data[i + 3] = 255;
+        data[i + 3] = Math.round(edgeA * 255);
         continue;
       }
       const nr = dist / (r * 0.935);
@@ -556,13 +549,13 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const angErr = Math.abs(Math.atan2(Math.sin(ang - tickAng), Math.cos(ang - tickAng))) * dist;
       const isHour = ((idx60 % 5) + 5) % 5 === 0;
       const isCardinal = ((idx60 % 15) + 15) % 15 === 0;
-      const innerTick = isCardinal ? r * 0.85 : isHour ? r * 0.75 : r * 0.84;
-      const halfW = isCardinal ? s * 0.014 : isHour ? s * 0.015 : s * 0.0065;
+      const innerTick = isCardinal ? r * 0.85 : isHour ? r * 0.76 : r * 0.85;
+      const halfW = isCardinal ? s * 0.016 : isHour ? s * 0.017 : s * 0.007;
       if (dist >= innerTick && dist <= r * 0.905 && angErr < halfW) {
         const a = Math.min(1, (halfW - angErr) * 1.6);
-        pr = pr + (36 - pr) * a;
-        pg = pg + (30 - pg) * a;
-        pb = pb + (25 - pb) * a;
+        pr = pr + (30 - pr) * a;
+        pg = pg + (24 - pg) * a;
+        pb = pb + (20 - pb) * a;
       }
 
       data[i] = clampB(pr);
@@ -572,35 +565,39 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
     }
   }
 
-  // 2. Classic 1980s bold numerals 12, 3, 6, 9 inside the chapter ring.
-  const numCap = Math.max(9, Math.round(s * 0.135));
-  const numInk: Colour = [34, 28, 23];
+  // 2. Heavy classic 1980s numerals 12, 3, 6, 9 clearly readable at seat distance and 30 cm wrist view.
+  const numCap = Math.max(12, Math.round(s * 0.175));
+  const numInk: Colour = [26, 20, 16];
   const drawNum = (label: string, nx: number, ny: number) => {
     const w = measureText(label, numCap);
-    drawText(pixels, label, cx + nx - w / 2, cy + ny + numCap * 0.45, numCap, numInk);
+    const tx = cx + nx - w / 2;
+    const ty = cy + ny + numCap * 0.46;
+    // Slight double-strike emboldening so numerals stay thick and unmistakable even at seat distance.
+    drawText(pixels, label, tx, ty, numCap, numInk);
+    drawText(pixels, label, tx + 0.8, ty, numCap, numInk, 0.72);
   };
-  drawNum("12", 0, -r * 0.65);
-  drawNum("3", r * 0.66, 0);
-  drawNum("6", 0, r * 0.65);
-  drawNum("9", -r * 0.66, 0);
+  drawNum("12", 0, -r * 0.61);
+  drawNum("3", r * 0.62, 0);
+  drawNum("6", 0, r * 0.61);
+  drawNum("9", -r * 0.62, 0);
 
-  // 3. Bold high-contrast hands (hour, minute, vintage crimson sweep second) + brass center pin.
-  const hx = cx + Math.cos(hrAngle) * r * 0.5;
-  const hy = cy + Math.sin(hrAngle) * r * 0.5;
-  const hbx = cx - Math.cos(hrAngle) * r * 0.11;
-  const hby = cy - Math.sin(hrAngle) * r * 0.11;
-  const mx = cx + Math.cos(minAngle) * r * 0.72;
-  const my = cy + Math.sin(minAngle) * r * 0.72;
-  const mbx = cx - Math.cos(minAngle) * r * 0.14;
-  const mby = cy - Math.sin(minAngle) * r * 0.14;
-  const sx = cx + Math.cos(secAngle) * r * 0.8;
-  const sy = cy + Math.sin(secAngle) * r * 0.8;
-  const sbx = cx - Math.cos(secAngle) * r * 0.18;
-  const sby = cy - Math.sin(secAngle) * r * 0.18;
+  // 3. Heavy high-contrast hands (minute hand cleanly inside tick ring, short clean counterweights under brass cap).
+  const hx = cx + Math.cos(hrAngle) * r * 0.48;
+  const hy = cy + Math.sin(hrAngle) * r * 0.48;
+  const hbx = cx - Math.cos(hrAngle) * r * 0.04;
+  const hby = cy - Math.sin(hrAngle) * r * 0.04;
+  const mx = cx + Math.cos(minAngle) * r * 0.67;
+  const my = cy + Math.sin(minAngle) * r * 0.67;
+  const mbx = cx - Math.cos(minAngle) * r * 0.04;
+  const mby = cy - Math.sin(minAngle) * r * 0.04;
+  const sx = cx + Math.cos(secAngle) * r * 0.74;
+  const sy = cy + Math.sin(secAngle) * r * 0.74;
+  const sbx = cx - Math.cos(secAngle) * r * 0.08;
+  const sby = cy - Math.sin(secAngle) * r * 0.08;
 
-  const hrW = s * 0.036;
-  const minW = s * 0.025;
-  const secW = s * 0.011;
+  const hrW = s * 0.045;
+  const minW = s * 0.032;
+  const secW = s * 0.013;
 
   for (let y = 0; y < s; y++) {
     for (let x = 0; x < s; x++) {
@@ -614,8 +611,8 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const dHr = segDist(x, y, hbx, hby, hx, hy);
       if (dHr < hrW + 1) {
         const a = Math.min(1, Math.max(0, hrW + 0.5 - dHr));
-        const lume = dHr < hrW * 0.36 && dist > r * 0.12 && dist < r * 0.42 ? 1 : 0;
-        const hc = lume ? [214, 206, 174] : [30, 26, 22];
+        const lume = dHr < hrW * 0.34 && dist > r * 0.14 && dist < r * 0.4 ? 1 : 0;
+        const hc = lume ? [216, 208, 176] : [24, 20, 16];
         pr = pr + (hc[0] - pr) * a;
         pg = pg + (hc[1] - pg) * a;
         pb = pb + (hc[2] - pb) * a;
@@ -624,8 +621,8 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const dMin = segDist(x, y, mbx, mby, mx, my);
       if (dMin < minW + 1) {
         const a = Math.min(1, Math.max(0, minW + 0.5 - dMin));
-        const lume = dMin < minW * 0.34 && dist > r * 0.12 && dist < r * 0.62 ? 1 : 0;
-        const mc = lume ? [214, 206, 174] : [30, 26, 22];
+        const lume = dMin < minW * 0.32 && dist > r * 0.14 && dist < r * 0.57 ? 1 : 0;
+        const mc = lume ? [216, 208, 176] : [24, 20, 16];
         pr = pr + (mc[0] - pr) * a;
         pg = pg + (mc[1] - pg) * a;
         pb = pb + (mc[2] - pb) * a;
@@ -634,15 +631,15 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const dSec = segDist(x, y, sbx, sby, sx, sy);
       if (dSec < secW + 1) {
         const a = Math.min(1, Math.max(0, secW + 0.5 - dSec));
-        pr = pr + (164 - pr) * a;
-        pg = pg + (44 - pg) * a;
-        pb = pb + (36 - pb) * a;
+        pr = pr + (156 - pr) * a;
+        pg = pg + (36 - pg) * a;
+        pb = pb + (28 - pb) * a;
       }
 
-      if (dist < s * 0.044) {
-        const a = Math.min(1, Math.max(0, s * 0.044 - dist));
-        pr = pr + (176 - pr) * a;
-        pg = pg + (146 - pg) * a;
+      if (dist < s * 0.056) {
+        const a = Math.min(1, Math.max(0, s * 0.056 - dist));
+        pr = pr + (178 - pr) * a;
+        pg = pg + (148 - pg) * a;
         pb = pb + (88 - pb) * a;
       }
 

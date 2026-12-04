@@ -143,9 +143,10 @@ export const inside = (a: Rect, outer: Rect, margin = 0): boolean => a.x0 >= out
 const hang = (view: SeatView, x: number, y: number, distanceM: number, widthM: number, heightM: number) => {
   const ahead = unit(turn([x, y, -1], view.q));
   const p = add(view.eye, mul(ahead, distanceM));
-  // The card faces the eyes and stands upright in the room, whatever the tilt of the head.
+  // Square to the eye's sightline and level with the view's up axis so baselines do not slope when looking down.
   const facing = mul(ahead, -1);
-  let right = cross([0, 1, 0], facing);
+  const camUp = unit(turn([0, 1, 0], view.q));
+  let right = cross(camUp, facing);
   right = len(right) > 1e-6 ? unit(right) : unit(turn([1, 0, 0], view.q));
   const up = cross(facing, right);
   const hw = mul(right, widthM / 2);
@@ -377,10 +378,10 @@ export const eyesView = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config)
   return seatView(head.p, quatOfAxes(right, cross(facing, right), facing), c);
 };
 
-/** The turn of a card at p that faces the eyes and stands upright in the room. */
-export const turnedTo = (eye: Vec3, p: Vec3): Quat => {
+/** The turn of a card at p that faces the eyes and stands level with upHint (camera up or room up). */
+export const turnedTo = (eye: Vec3, p: Vec3, upHint: Vec3 = [0, 1, 0]): Quat => {
   const facing = unit(sub(eye, p));
-  let right = cross([0, 1, 0], facing);
+  let right = cross(upHint, facing);
   right = len(right) > 1e-6 ? unit(right) : [1, 0, 0];
   return quatOfAxes(right, cross(facing, right), facing);
 };

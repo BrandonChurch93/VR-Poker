@@ -122,9 +122,37 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
   crown.position.set(0.0242, 0, 0.0008);
   group.add(crown);
 
-  // 6. Recessed warm-aged analog dial face (top row at +y).
+  // 6. Folding aged-brass clasp & hinge joining the watch's upper lugs to the lifted help card's bottom edge
+  // (kit/02-SUBJECT.md:134: "A small card folds out from the watch").
+  const hingeGroup = new THREE.Group();
+  hingeGroup.name = "ui.watch.hinge";
+  hingeGroup.visible = false;
+  // Twin brass hinge arms rising cleanly from the upper lugs (y=0.020, z=0.004) to the card edge (y=0.044, z=0.014).
+  const armGeo = new THREE.BoxGeometry(0.0036, 0.027, 0.0024);
+  for (const sx of [-1, 1]) {
+    const arm = new THREE.Mesh(armGeo, bezelMat);
+    arm.position.set(sx * 0.0128, 0.032, 0.009);
+    arm.rotation.x = -0.39;
+    hingeGroup.add(arm);
+  }
+  // Horizontal brass hinge barrel pin seated right along the help card's lower edge (y=0.044, z=0.014).
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0021, 0.0021, 0.034, 16), bezelMat);
+  pin.rotation.z = Math.PI / 2;
+  pin.position.set(0, 0.044, 0.014);
+  hingeGroup.add(pin);
+  group.add(hingeGroup);
+
+  // 7. Recessed warm-aged analog dial face (lit by the room's pendant lamp, circular alpha cutout with no square backing).
   const dialSize = stage.tier === "film" ? 256 : 192;
-  const dialMat = new THREE.MeshBasicMaterial({ toneMapped: false });
+  const dialMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    emissive: 0xffffff,
+    emissiveIntensity: 0.28,
+    roughness: 0.48,
+    metalness: 0.04,
+    transparent: true,
+    alphaTest: 0.08,
+  });
   const dialGeo = new THREE.CircleGeometry(0.0184, 36);
   const dialUv = dialGeo.getAttribute("uv");
   for (let i = 0; i < dialUv.count; i++) dialUv.setY(i, 1 - dialUv.getY(i));
@@ -154,6 +182,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     if (dialTex) dialTex.dispose();
     dialTex = next;
     dialMat.map = dialTex;
+    dialMat.emissiveMap = dialTex;
     dialMat.needsUpdate = true;
   };
 
@@ -161,6 +190,7 @@ export const buildWatch3D = (stage: Stage, ctx: Ctx): Watch3D => {
     const show = world.ui.watchUp || world.ui.helpOpen;
     group.visible = show;
     if (!show) return;
+    hingeGroup.visible = world.ui.helpOpen;
     updateDial(frame.tick);
     const wrist = world.hands.left.wrist;
     wristQ.fromArray(wrist.q);

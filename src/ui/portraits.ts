@@ -268,9 +268,9 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
   const pxSize = 2 / s;
   const aa = (d: number) => clamp(0.5 - d / (pxSize * 1.35));
   const eps = 0.014;
-  // Tighter bust crop (~15% closer) so Sal's face + cigar and Vince/Donnie read larger at seat distance.
-  const cropZoom = 0.85;
-  const cropY = 0.03;
+  // Balanced bust crop per speaker: Donnie looser so his mullet crown clears the ring cleanly.
+  const cropZoom = who === "Donnie" ? 0.96 : 0.87;
+  const cropY = who === "Donnie" ? -0.05 : 0.02;
 
   for (let y = 0; y < s; y++) {
     const ny = (((y + 0.5) / s) * 2 - 1) * cropZoom + cropY;
@@ -278,13 +278,17 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
       const nx = (((x + 0.5) / s) * 2 - 1) * cropZoom;
       const g = fbm(nx, ny, salt);
 
-      // 1. Moody warm-dark back-room backdrop behind the puppet (warm walnut wall + soft lamp halo).
-      const halo = Math.exp(-((nx + 0.08) * (nx + 0.08) + (ny + 0.35) * (ny + 0.35)) * 1.45);
-      const neon = Math.exp(-((nx - 0.9) * (nx - 0.9) + (ny + 0.05) * (ny + 0.05)) * 2.4);
+      // 1. Lighter, distinct per-man warm studio backing so each portrait parts cleanly from the dark caption plate.
+      const halo = Math.exp(-((nx + 0.05) * (nx + 0.05) + (ny + 0.18) * (ny + 0.18)) * 1.15);
+      const bgBase: Colour =
+        who === "Sal" ? [98, 76, 52]
+        : who === "Vince" ? [72, 84, 98]
+        : who === "Donnie" ? [84, 92, 68]
+        : [84, 74, 62];
       let col: [number, number, number] = [
-        34 + halo * 38 + neon * 26 + g * 3,
-        28 + halo * 31 + neon * 10 + g * 2.5,
-        24 + halo * 22 + neon * 18 + g * 2,
+        bgBase[0] + halo * 44 + g * 3,
+        bgBase[1] + halo * 38 + g * 2.5,
+        bgBase[2] + halo * 30 + g * 2,
       ];
 
       // 2. Back hair layer for Donnie's mullet (tapered layered strands hugging the neck, NOT flat ear flaps).
@@ -330,43 +334,43 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
             coat = [122 * shade * knot, 62 * shade * knot, 78 * shade * knot];
           }
         } else if (who === "Vince") {
-          // Black grained leather jacket with notched lapels over ribbed tan turtleneck (F2).
-          const leather = 1 + g * 0.1;
-          const rimSheen = Math.exp(-((nx + 0.42) * (nx + 0.42) + (ny - 0.72) * (ny - 0.72)) * 10) * 28;
-          coat = [42 * shade * leather + rimSheen, 38 * shade * leather + rimSheen * 0.95, 38 * shade * leather + rimSheen * 0.92];
+          // Warm-lit dark leather jacket with clear shoulder modeling & notched lapels over ribbed tan turtleneck (F2).
+          const leather = 1 + g * 0.08;
+          const shLight =
+            Math.exp(-((nx + 0.36) * (nx + 0.36) + (ny - 0.66) * (ny - 0.66)) * 5.2) * 44 +
+            Math.exp(-((nx - 0.36) * (nx - 0.36) + (ny - 0.68) * (ny - 0.68)) * 5.6) * 32;
+          coat = [78 * shade * leather + shLight, 72 * shade * leather + shLight * 0.94, 70 * shade * leather + shLight * 0.9];
           // Lapel seam highlight
           const lap = Math.abs(Math.abs(nx) - (0.34 - (ny - 0.6) * 0.25));
-          if (lap < 0.022 && ny > 0.58) coat = [coat[0] + 18, coat[1] + 16, coat[2] + 15];
-          // Ribbed tan turtleneck center
-          if (Math.abs(nx) < 0.22 && ny > 0.42) {
-            const rib = Math.sin(nx * 74) * 6;
-            const fold = 0.82 + dome(nx, ny, 0, 0.62, 0.24, 0.24) * 0.26;
-            coat = [(164 * fold + rib) * shade, (136 * fold + rib) * shade, (104 * fold + rib) * shade];
+          if (lap < 0.025 && ny > 0.56) coat = [coat[0] + 24, coat[1] + 22, coat[2] + 20];
+          // Ribbed tan turtleneck center (brighter warm knit so chest never reads as a black hole)
+          if (Math.abs(nx) < 0.24 && ny > 0.42) {
+            const rib = Math.sin(nx * 68) * 5;
+            const fold = 0.88 + dome(nx, ny, 0, 0.62, 0.25, 0.25) * 0.24;
+            coat = [(186 * fold + rib) * shade, (158 * fold + rib) * shade, (124 * fold + rib) * shade];
           }
         } else if (who === "Donnie") {
-          // Black satin bomber jacket with wide cream/ivory raglan sleeves, white tee & thin gold chain (F3).
+          // Dark satin bomber jacket with warm-toned cream raglan sleeves & crew-neck tee (softened so collar never makes two pale specks).
           const raglanLine = 0.28 + (ny - 0.54) * 0.58;
           if (Math.abs(nx) > raglanLine) {
-            // Cream/ivory satin raglan sleeves with warm fold shading
-            const sleeveShade = clamp(0.88 - Math.abs(nx) * 0.18 - ny * 0.15 + g * 0.03, 0.52, 1.06);
-            coat = [224 * sleeveShade, 210 * sleeveShade, 186 * sleeveShade];
+            const sleeveShade = clamp(0.84 - Math.abs(nx) * 0.22 - ny * 0.16 + g * 0.03, 0.5, 1.0);
+            coat = [182 * sleeveShade, 170 * sleeveShade, 148 * sleeveShade];
           } else {
-            // Black satin jacket front
-            const sheen = Math.exp(-((Math.abs(nx) - 0.26) * (Math.abs(nx) - 0.26) + (ny - 0.74) * (ny - 0.74)) * 14) * 26;
-            coat = [40 * shade + sheen, 36 * shade + sheen, 36 * shade + sheen];
+            const sheen = Math.exp(-((Math.abs(nx) - 0.26) * (Math.abs(nx) - 0.26) + (ny - 0.72) * (ny - 0.72)) * 10) * 30;
+            coat = [62 * shade + sheen, 58 * shade + sheen, 56 * shade + sheen];
           }
           // Ribbed dark bomber collar hugging the neck
-          if (Math.abs(nx) < 0.28 && ny > 0.48 && ny < 0.66) {
-            coat = [36 * shade, 32 * shade, 32 * shade];
+          if (Math.abs(nx) < 0.27 && ny > 0.48 && ny < 0.64) {
+            coat = [54 * shade, 50 * shade, 48 * shade];
           }
-          // White crew-neck T-shirt center
-          if (Math.abs(nx) < 0.18 && ny > 0.56) {
-            coat = [224 * shade, 216 * shade, 204 * shade];
+          // Warm cream crew-neck T-shirt center
+          if (Math.abs(nx) < 0.19 && ny > 0.56) {
+            coat = [196 * shade, 188 * shade, 174 * shade];
           }
-          // Thin gold chain resting on the white tee
+          // Thin gold chain resting on the tee
           const chainR = Math.hypot(nx, (ny - 0.54) * 1.15);
           if (Math.abs(chainR - 0.19) < 0.018 && ny > 0.62) {
-            coat = [212, 174, 86];
+            coat = [208, 170, 84];
           }
         } else {
           coat = [72 * shade, 60 * shade, 52 * shade];
@@ -437,10 +441,10 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
       }
 
       // 7. Eyes (set deep inside the carved sockets, warm sclera, hooded upper lid shadow, dark iris + wet catchlight).
-      const eyeY = who === "Sal" ? -0.075 : who === "Vince" ? -0.075 : -0.065;
+      const eyeY = who === "Sal" ? -0.068 : who === "Vince" ? -0.075 : -0.065;
       const eyeSep = who === "Sal" ? 0.18 : who === "Vince" ? 0.16 : 0.155;
-      const eyeRx = who === "Sal" ? 0.072 : who === "Vince" ? 0.068 : 0.068;
-      const eyeRy = who === "Sal" ? 0.044 : who === "Vince" ? 0.038 : 0.048;
+      const eyeRx = who === "Sal" ? 0.074 : who === "Vince" ? 0.068 : 0.068;
+      const eyeRy = who === "Sal" ? 0.05 : who === "Vince" ? 0.042 : 0.048;
       for (const side of [-1, 1]) {
         const ex = side * eyeSep;
         const dWhite = sdEllipse(nx, ny, ex, eyeY, eyeRx, eyeRy);
@@ -448,39 +452,39 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
         if (aWhite > 0) {
           // Upper eyelid casts real shadow across top of sclera
           const lidShadow = smoothstep(eyeY - eyeRy, eyeY + eyeRy * 0.2, ny);
-          const sc = 0.68 + 0.32 * lidShadow;
-          col = blendOver(col, [224 * sc, 212 * sc, 196 * sc], aWhite);
+          const sc = 0.76 + 0.24 * lidShadow;
+          col = blendOver(col, [232 * sc, 222 * sc, 206 * sc], aWhite);
           // Dark brown iris
-          const dIris = sdEllipse(nx, ny, ex, eyeY + 0.005, eyeRy * 0.82, eyeRy * 0.86);
+          const dIris = sdEllipse(nx, ny, ex, eyeY + 0.005, eyeRy * 0.78, eyeRy * 0.82);
           col = blendOver(col, [42, 30, 24], aa(dIris));
           // Glossy wet catchlight from overhead lamp (kit/04-LOOK.md rule 1)
-          const dCatch = sdEllipse(nx, ny, ex - eyeRx * 0.22, eyeY - eyeRy * 0.18, eyeRy * 0.25, eyeRy * 0.25);
+          const dCatch = sdEllipse(nx, ny, ex - eyeRx * 0.22, eyeY - eyeRy * 0.18, eyeRy * 0.26, eyeRy * 0.26);
           col = blendOver(col, [246, 238, 224], aa(dCatch));
         }
         // Sculpted upper eyelid lash line
-        const dLid = segDist(nx, ny, ex - eyeRx * 1.02, eyeY - eyeRy * 0.2, ex + eyeRx * 1.02, eyeY - eyeRy * 0.25) - 0.011;
-        col = blendOver(col, [62, 42, 34], aa(dLid) * 0.82);
+        const dLid = segDist(nx, ny, ex - eyeRx * 1.02, eyeY - eyeRy * 0.2, ex + eyeRx * 1.02, eyeY - eyeRy * 0.25) - 0.01;
+        col = blendOver(col, [68, 48, 38], aa(dLid) * 0.72);
       }
 
-      // 8. Sculpted eyebrows (matching F1 thick furrowed, F2 strong arched, F3 medium friendly).
+      // 8. Sculpted eyebrows (lifted cleanly above eyes so Sal's brows read as expressive eyebrows, never dark glasses).
       if (who === "Sal") {
-        const bL = segDist(nx, ny, -0.29, -0.175, -0.06, -0.14) - 0.038;
-        const bR = segDist(nx, ny, 0.06, -0.14, 0.29, -0.175) - 0.038;
+        const bL = segDist(nx, ny, -0.28, -0.195, -0.07, -0.165) - 0.028;
+        const bR = segDist(nx, ny, 0.07, -0.165, 0.28, -0.195) - 0.028;
         const aB = aa(Math.min(bL, bR));
         if (aB > 0) {
-          const tex = 0.82 + Math.sin(nx * 90 + ny * 30) * 0.14;
-          col = blendOver(col, [hair[0] * tex, hair[1] * tex, hair[2] * tex], aB);
+          const tex = 0.92 + Math.sin(nx * 70 + ny * 24) * 0.08;
+          col = blendOver(col, [122 * tex, 102 * tex, 90 * tex], aB);
         }
       } else if (who === "Vince") {
-        const bL = segDist(nx, ny, -0.26, -0.155, -0.055, -0.18) - 0.03;
-        const bR = segDist(nx, ny, 0.055, -0.18, 0.26, -0.155) - 0.03;
+        const bL = segDist(nx, ny, -0.26, -0.16, -0.06, -0.185) - 0.027;
+        const bR = segDist(nx, ny, 0.06, -0.185, 0.26, -0.16) - 0.027;
         const aB = aa(Math.min(bL, bR));
-        if (aB > 0) col = blendOver(col, [38, 32, 30], aB);
+        if (aB > 0) col = blendOver(col, [42, 36, 34], aB);
       } else {
-        const bL = segDist(nx, ny, -0.24, -0.155, -0.06, -0.155) - 0.024;
-        const bR = segDist(nx, ny, 0.06, -0.155, 0.24, -0.155) - 0.024;
+        const bL = segDist(nx, ny, -0.24, -0.158, -0.06, -0.158) - 0.023;
+        const bR = segDist(nx, ny, 0.06, -0.158, 0.24, -0.158) - 0.023;
         const aB = aa(Math.min(bL, bR));
-        if (aB > 0) col = blendOver(col, [hair[0] * 0.85, hair[1] * 0.85, hair[2] * 0.85], aB);
+        if (aB > 0) col = blendOver(col, [hair[0] * 0.88, hair[1] * 0.88, hair[2] * 0.88], aB);
       }
 
       // 9. Sculpted front hair (F1 side tufts, F2 tall combed pompadour, F3 feathered mullet crown & bangs).
@@ -490,11 +494,11 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
         const tuftR = sdEllipse(nx, ny, 0.45, -0.15, 0.07, 0.17);
         const aT = aa(Math.min(tuftL, tuftR));
         if (aT > 0) {
-          const comb = 0.85 + Math.sin(ny * 65) * 0.12;
+          const comb = 0.88 + Math.sin(ny * 55) * 0.08;
           col = blendOver(col, [hair[0] * comb, hair[1] * comb, hair[2] * comb], aT);
         }
       } else if (who === "Vince") {
-        // High slicked-back dark pompadour rising above the forehead with combed vertical ridges & subtle sheen (F2).
+        // Soft sculpted dark pompadour rising above the forehead with gentle broad sheen (no hard vertical stripes).
         const crown = sdEllipse(nx, ny, 0, -0.46, 0.4, 0.31);
         const sideL = sdEllipse(nx, ny, -0.35, -0.18, 0.085, 0.24);
         const sideR = sdEllipse(nx, ny, 0.35, -0.18, 0.085, 0.24);
@@ -502,12 +506,12 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
         const dHair = Math.min(Math.max(crown, -browCut), sideL, sideR);
         const aH = aa(dHair);
         if (aH > 0) {
-          const comb = Math.sin(nx * 54) * 0.5 + 0.5;
-          const sheen = Math.exp(-((nx + 0.06) * (nx + 0.06) + (ny + 0.56) * (ny + 0.56)) * 12) * (0.4 + 0.6 * comb);
+          const comb = Math.sin(nx * 28 + g * 1.4) * 0.5 + 0.5;
+          const sheen = Math.exp(-((nx + 0.06) * (nx + 0.06) + (ny + 0.52) * (ny + 0.52)) * 7.5) * (0.75 + 0.25 * comb);
           const hCol: [number, number, number] = [
-            hair[0] * (0.78 + comb * 0.25) + sheen * 56,
-            hair[1] * (0.78 + comb * 0.25) + sheen * 52,
-            hair[2] * (0.78 + comb * 0.25) + sheen * 50,
+            hair[0] * (0.94 + comb * 0.14) + sheen * 34,
+            hair[1] * (0.94 + comb * 0.14) + sheen * 31,
+            hair[2] * (0.94 + comb * 0.14) + sheen * 30,
           ];
           col = blendOver(col, hCol, aH);
         }
@@ -560,10 +564,10 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
           let cigCol: [number, number, number] = [108 * cyl, 72 * cyl, 44 * cyl];
           // Classic yellow-gold cigar paper band
           if (nx > 0.19 && nx < 0.26) cigCol = [208 * cyl, 168 * cyl, 82 * cyl];
-          // Ash & glowing orange-red ember tip
+          // Ash & muted warm ember tip (toned down so it never steals focus on the caption plate)
           if (nx > 0.44) {
             const ember = clamp((nx - 0.44) / 0.06, 0, 1);
-            cigCol = mixC([88, 76, 70], [236, 98, 34], ember);
+            cigCol = mixC([86, 76, 70], [156, 82, 46], ember);
           }
           col = blendOver(col, cigCol, aC);
         }
