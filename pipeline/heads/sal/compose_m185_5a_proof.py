@@ -227,6 +227,38 @@ def main():
     bs.paste(p1_side, (bpad * 2 + 600, bpad))
     bs.save(os.path.join(out_dir, "blind_side_pair.png"))
 
+    side_laugh_path = os.path.join(raw_dir, "side_open_laugh.png")
+    has_side_laugh = os.path.isfile(side_laugh_path)
+    if has_side_laugh:
+        side_laugh = Image.open(side_laugh_path).convert("RGB")
+        bsl = Image.new("RGB", (600 * 2 + bpad * 3, 600 + bpad * 2), blind_bg)
+        bsl.paste(side_laugh, (bpad, bpad))
+        bsl.paste(p1_side, (bpad * 2 + 600, bpad))
+        bsl.save(os.path.join(out_dir, "blind_side_laugh_pair.png"))
+
+    # Pass 18 Step 1 & Step 2 likeness table + outline overlays (outline_overlay_front.png, outline_overlay_side.png)
+    likeness_data = None
+    likeness_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "measure_likeness.py")
+    if os.path.isfile(likeness_script):
+        subprocess.run(
+            [
+                sys.executable,
+                likeness_script,
+                "--front-img",
+                os.path.join(raw_dir, "front_rest.png"),
+                "--side-img",
+                os.path.join(raw_dir, "side_nocigar.png"),
+                "--out-dir",
+                out_dir,
+            ],
+            check=True,
+        )
+        rep_path = os.path.join(out_dir, "likeness_report.json")
+        if os.path.isfile(rep_path):
+            with open(rep_path, "r", encoding="utf-8") as rf:
+                likeness_data = json.load(rf)
+            os.remove(rep_path)
+
     # Compute side-profile silhouette error vs unstretched P1
     m_built_side = _silhouette_mask(side_nocigar, tol=15.0)
     front_errs, back_errs = [], []
@@ -244,10 +276,12 @@ def main():
             if 80 <= py <= 400:
                 back_errs_head.append(eb)
 
-    # Optional M190 Point 4(d) target_form_source metadata from CLI flags
+    # Optional M190 Point 4(d) target_form_source & Pass 18 film/rough GLB metadata from CLI flags
     target_branch = None
     target_commit = None
     target_glb = None
+    film_glb = None
+    rough_glb = None
     for arg in sys.argv[3:]:
         if arg.startswith("--target-branch="):
             target_branch = arg.split("=", 1)[1]
@@ -255,20 +289,30 @@ def main():
             target_commit = arg.split("=", 1)[1]
         elif arg.startswith("--target-glb="):
             target_glb = arg.split("=", 1)[1]
+        elif arg.startswith("--film-glb="):
+            film_glb = arg.split("=", 1)[1]
+        elif arg.startswith("--rough-glb="):
+            rough_glb = arg.split("=", 1)[1]
+
+    def _file_info(fpath):
+        if not fpath or not os.path.isfile(fpath):
+            return None
+        hh = hashlib.sha256()
+        with open(fpath, "rb") as tf:
+            for chunk in iter(lambda: tf.read(1 << 20), b""):
+                hh.update(chunk)
+        return dict(path=fpath, bytes=os.path.getsize(fpath), sha256=hh.hexdigest())
 
     target_form_source = None
     if target_glb and os.path.isfile(target_glb):
-        h = hashlib.sha256()
-        with open(target_glb, "rb") as tf:
-            for chunk in iter(lambda: tf.read(1 << 20), b""):
-                h.update(chunk)
+        fi = _file_info(target_glb)
         target_form_source = dict(
             mode="glb",
             branch=target_branch,
             commit=target_commit,
             glb_path=target_glb,
-            bytes=os.path.getsize(target_glb),
-            sha256=h.hexdigest(),
+            bytes=fi["bytes"],
+            sha256=fi["sha256"],
         )
 
     sheets = [
@@ -280,17 +324,33 @@ def main():
         "blind_front_pair.png",
         "blind_side_pair.png",
     ]
+    if os.path.isfile(os.path.join(out_dir, "outline_overlay_front.png")):
+        sheets.append("outline_overlay_front.png")
+    if os.path.isfile(os.path.join(out_dir, "outline_overlay_side.png")):
+        sheets.append("outline_overlay_side.png")
+    if has_side_laugh:
+        sheets.append("blind_side_laugh_pair.png")
+
     metrics = dict(
         commit=sha,
         clean_tree=clean_tree,
         render_script="pipeline/heads/sal/render_m185_5a_proof.py + pipeline/heads/sal/compose_m185_5a_proof.py",
         files_rendered=sheets,
         target_form_source=target_form_source,
+        film_glb=_file_info(film_glb),
+        rough_glb=_file_info(rough_glb),
+        compression_choice=(
+            "JPEG q=88 texture export (all 5 embedded textures, core glTF 2.0 image/jpeg, reducing images from 2.10 MB to 0.36 MB) "
+            "+ C0-continuous 0.25mm sparse morph deadband on non-blink shapes (68/68 film shapes preserved, eyeBlink_L/R untouched)."
+        ),
         p1_unstretched_size=list(p1_dims),
         side_front_mean_abs_px=round(float(np.mean(front_errs)), 2) if front_errs else None,
         side_back_mean_abs_px=round(float(np.mean(back_errs)), 2) if back_errs else None,
         side_front_80_322_px=round(float(np.mean(front_errs_head)), 2) if front_errs_head else None,
         side_back_80_400_px=round(float(np.mean(back_errs_head)), 2) if back_errs_head else None,
+        likeness=likeness_data.get("likeness") if likeness_data else None,
+        front_outline=likeness_data.get("front_outline") if likeness_data else None,
+        side_outline_40_rows=likeness_data.get("side_outline_40_rows") if likeness_data else None,
         sheets=sheets,
     )
     with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as f:

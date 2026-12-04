@@ -270,6 +270,13 @@ def main():
         _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, presets.get(pname, {}))
         render(fname)
 
+    # 6. Pass 18: Open laugh in profile at the exact same side framing (no cigar, for blind_side_laugh_pair.png beside P1)
+    if cigar_obj:
+        cigar_obj.hide_render = True
+    _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, presets.get("open laugh", {}))
+    _set_camera(cam_obj, side_loc, side_tgt, ortho_scale=cp["ortho_span"], res=(600, 600))
+    render("side_open_laugh.png")
+
     print(f"Rendered all M185 5(a) proof stills to {out_dir}")
 
 
