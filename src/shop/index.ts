@@ -6,6 +6,7 @@ export * from "./buying";
 export * from "./comeback";
 export * from "./temper";
 export * from "./items";
+export * from "./gags";
 export * from "./engine";
 export * from "./memory";
 export * from "./system";
