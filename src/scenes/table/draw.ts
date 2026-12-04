@@ -58,6 +58,50 @@ export const disposeTable = (): void => {
   fn?.();
 };
 
+const ensureBounds = (g: THREE.BufferGeometry): void => {
+  if (!g.boundingBox) g.computeBoundingBox();
+  if (!g.boundingSphere) g.computeBoundingSphere();
+};
+
+/** Clones a GLB prop Group while passing existing geometry/material to Mesh so zero throwaway GPU objects are allocated. */
+const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
+  const cloneNode = (node: THREE.Object3D): THREE.Object3D => {
+    const out =
+      node instanceof THREE.Mesh
+        ? new THREE.Mesh(node.geometry, node.material)
+        : new THREE.Group();
+    out.name = node.name;
+    out.position.copy(node.position);
+    out.quaternion.copy(node.quaternion);
+    out.scale.copy(node.scale);
+    out.castShadow = node.castShadow;
+    out.receiveShadow = node.receiveShadow;
+    out.renderOrder = node.renderOrder;
+    out.frustumCulled = node.frustumCulled;
+    for (const child of node.children) out.add(cloneNode(child));
+    return out;
+  };
+  return cloneNode(src) as THREE.Group;
+};
+
+/** Pre-allocated instance capacities per prop kind so draw() never grows buffers mid-game. */
+const DEFAULT_ROOM: Readonly<Record<string, number>> = {
+  card: 52,
+  stack: 128,
+  bill: 64,
+  roll: 16,
+  liquid: 16,
+  peanut: 32,
+  cap: 32,
+  die: 16,
+  dart: 16,
+  cigar: 16,
+  glass: 8,
+  whiskey_bottle: 8,
+  beer_bottle: 16,
+};
+const defaultRoomFor = (kindName: string): number => DEFAULT_ROOM[kindName] ?? 8;
+
 /**
  * A card's box with three runs of triangles in place of six: its four edges (one material) in one run,
  * then its face (+y, cards.ts, faceOf), then its back. The same points and the same triangles as the box
@@ -75,6 +119,7 @@ const cardBox = (wide: number, tall: number, deep: number): THREE.BufferGeometry
   g.addGroup(0, 24, 0);
   g.addGroup(24, 6, 1);
   g.addGroup(30, 6, 2);
+  ensureBounds(g);
   return g;
 };
 
@@ -93,6 +138,7 @@ const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry =>
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
+  ensureBounds(g);
   return g;
 };
 
@@ -138,6 +184,7 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
+  ensureBounds(g);
   return g;
 };
 
@@ -249,6 +296,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     ]);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
+        ensureBounds(obj.geometry);
         obj.castShadow = true;
         obj.receiveShadow = true;
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
@@ -276,6 +324,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       if (!node) continue;
       if (node instanceof THREE.Mesh) {
         const geom = node.geometry.clone();
+        ensureBounds(geom);
         const mat = Array.isArray(node.material)
           ? node.material.map((m) => configurePropMaterial(kindName, m))
           : configurePropMaterial(kindName, node.material);
@@ -290,6 +339,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         grp.traverse((c) => {
           if (c instanceof THREE.Mesh) {
             c.geometry = c.geometry.clone();
+            ensureBounds(c.geometry);
             const configured = Array.isArray(c.material)
               ? c.material.map((m) => configurePropMaterial(kindName, m))
               : configurePropMaterial(kindName, c.material);
@@ -346,6 +396,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const ownedInstancedMeshes = new Set<THREE.InstancedMesh>();
 
   const trackGeometry = <G extends THREE.BufferGeometry>(g: G): G => {
+    ensureBounds(g);
     ownedGeometries.add(g);
     return g;
   };
@@ -360,7 +411,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     obj.traverse((c) => {
       if (c instanceof THREE.InstancedMesh) ownedInstancedMeshes.add(c);
       if (c instanceof THREE.Mesh) {
-        if (c.geometry) ownedGeometries.add(c.geometry);
+        if (c.geometry) {
+          ensureBounds(c.geometry);
+          ownedGeometries.add(c.geometry);
+        }
         if (c.material) trackMaterial(c.material);
       }
     });
@@ -598,7 +652,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (!obj) {
       const grp = glb?.props.get(t.kind)?.group;
       if (grp) {
-        obj = grp.clone(true);
+        obj = cloneGroupZeroAlloc(grp);
         obj.name = t.id;
         root.add(obj);
       } else {
@@ -624,32 +678,70 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
    * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
    * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
+   * Pre-built once during buildTable so draw() performs zero GPU allocations.
    */
+  const rankingTex = rankingCardTexture(stage.tier, ctx.config);
+  ownedTextures.add(rankingTex.texture);
+  const rankingBox = kindOf("ranking_card").size;
+  const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
+  const rankingFaceMaterial = trackMaterial(
+    glb
+      ? new THREE.MeshStandardMaterial({
+          map: rankingTex.texture,
+          roughness: 0.88,
+          metalness: 0.0,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+        })
+      : new THREE.MeshBasicMaterial({ map: rankingTex.texture }),
+  );
+  const rankingFaceGeometry = trackGeometry(
+    new THREE.PlaneGeometry(rankingTex.widthM * rankingShrink, rankingTex.heightM * rankingShrink),
+  );
   const rankingFace = (): THREE.Mesh => {
-    const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
-    ownedTextures.add(texture);
-    const box = kindOf("ranking_card").size;
-    const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const faceMaterial = trackMaterial(
-      glb
-        ? new THREE.MeshStandardMaterial({
-            map: texture,
-            roughness: 0.88,
-            metalness: 0.0,
-            emissive: 0x000000,
-            emissiveIntensity: 0,
-          })
-        : new THREE.MeshBasicMaterial({ map: texture }),
-    );
-    const face = new THREE.Mesh(trackGeometry(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink)), faceMaterial);
+    const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
     if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(box[1], 0.001) / 2 + 0.0004;
-    face.userData.readAt = { widthM, heightM, shrink };
+    face.position.y = Math.max(rankingBox[1], 0.001) / 2 + 0.0004;
+    face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
     stage.standIn("table.words.ranking-card", face);
     return face;
   };
+
+  // Pre-allocate all prop geometries, materials, and instanced meshes during buildTable so draw()
+  // performs zero per-tick BufferGeometry / Material / Texture / InstancedBufferAttribute allocations.
+  for (const [kindName, kind] of Object.entries(KINDS)) {
+    if (isAlone(kindName)) {
+      if (!glb?.props.get(kindName)?.group) {
+        geometryOf(kindName);
+        materialOf(kindName);
+      }
+    } else {
+      const inst = manyOf(
+        kindShape(kindName),
+        kindName,
+        () => defaultRoomFor(kindName),
+        () => geometryOf(kindName),
+        () => materialOf(kindName),
+        kind.part,
+      );
+      inst.mesh.visible = false;
+    }
+  }
+  const liquidInstances = manyOf(
+    "every liquid",
+    "liquid",
+    () => defaultRoomFor("liquid"),
+    () => liquidGeometry,
+    () => liquidMaterial,
+    "table.thing.liquid",
+  );
+  liquidInstances.mesh.visible = false;
+
+  const liquidPos: [number, number, number] = [0, 0, 0];
+  const liquidScale: [number, number, number] = [1, 1, 1];
+
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     guides.visible = frame.diagnostic !== "none";
     for (const obj of shapes.values()) obj.visible = false;
@@ -660,7 +752,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (indices) indices.length = 0;
     }
     const list = world.things.list;
-    const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
+    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
       if (t.where === "away") continue;
       if (isAlone(t.kind)) {
@@ -670,7 +762,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         obj.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
-        const m = manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
+        const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
         const row = m.put(t.p, t.q);
         (m.mesh.userData.rows as string[])[row] = t.id;
         if (t.kind === "card") {
@@ -699,9 +791,15 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt) + baseLift;
       const tall = Math.max(0.001, liquid.topY - bottomY);
       const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
-      const m = manyOf("every liquid", "liquid", () => list.reduce((n, x) => n + (holdsLiquid(x) ? 1 : 0), 0), () => liquidGeometry, () => liquidMaterial, "table.thing.liquid");
-      (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [rad, tall, rad])] = `${t.id} liquid`;
+      liquidPos[0] = t.p[0];
+      liquidPos[1] = bottomY + tall / 2;
+      liquidPos[2] = t.p[2];
+      liquidScale[0] = rad;
+      liquidScale[1] = tall;
+      liquidScale[2] = rad;
+      (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id} liquid`;
     }
+    for (const m of many.values()) m.mesh.visible = m.count() > 0;
   });
 
   let disposed = false;
