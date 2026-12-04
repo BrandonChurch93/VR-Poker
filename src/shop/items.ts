@@ -505,10 +505,12 @@ export const applyItemUseAction = (
         return { events: [], sounds, notes: ["extinguisher_pin_pulled"] };
       }
       if (action.kind === "release") {
+        recovery.room.extinguisherBlasting = false;
         sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "stop" });
         sounds.push({ id: "ext.end", tick, source: "extinguisher" });
         return { events: [], sounds, notes: ["extinguisher_released"] };
       }
+      recovery.room.extinguisherBlasting = true;
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
       sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play" });
       // Puts out flare, lighter, cigar, and any soot fire (kit/13-SHOP.md §5).

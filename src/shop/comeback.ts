@@ -65,6 +65,7 @@ export interface RoomTransientState {
   sootFireActive: boolean;
   boomboxPlaying: boolean;
   radioDucked: boolean;
+  extinguisherBlasting: boolean;
   prints: CameraPrint[];
   nextPrintSeq: number;
   lastCameraFlashTick: number | null;
@@ -121,6 +122,7 @@ export const createRecoveryState = (): RecoveryState => ({
     sootFireActive: false,
     boomboxPlaying: false,
     radioDucked: false,
+    extinguisherBlasting: false,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,
@@ -280,6 +282,7 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     sootFireActive: false,
     boomboxPlaying: false,
     radioDucked: false,
+    extinguisherBlasting: false,
     prints: [],
     nextPrintSeq: 1,
     lastCameraFlashTick: null,

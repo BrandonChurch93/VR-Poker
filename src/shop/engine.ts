@@ -5,6 +5,7 @@ import { config, type ShowcaseConfig } from "../core/config";
 import type { ShopSpend, Vec3, World } from "../core/world";
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
+import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { placeOf } from "../sound/places";
 import {
   createBuyingState,
@@ -24,6 +25,7 @@ import {
   lookupShopEvent,
   MEN_NAMES,
   secondsToTicks,
+  SHOP_ITEM_BY_ID,
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
@@ -359,6 +361,15 @@ export class ShopEngine {
         key: "boombox.hiss",
       });
     }
+    if (this.recovery.room.extinguisherBlasting) {
+      this.sounds.push({
+        id: "ext.blast",
+        tick: this.tick,
+        source: "extinguisher",
+        action: "stop",
+        key: "ext.blast",
+      });
+    }
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
     this.menu.category = this.config.shop.categories[0] as ShopCategory;
@@ -609,43 +620,81 @@ const vinceReachEventForItem = (action: ItemUseAction): string | null => {
   return event !== null && isReachTowardVince(event) ? event : null;
 };
 
+const DARTBOARD_AT: Vec3 = (() => {
+  const found = roomPlaces.find((p) => p.id === "dartboard")?.at;
+  return found ? [found[0], found[1], found[2]] : [-0.465, 1.75, roomShell.zBack + 0.015];
+})();
+
+const isFiniteVec3 = (v: readonly number[] | null | undefined): v is Vec3 =>
+  Boolean(v && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]));
+
+const clampInRoom = (at: Vec3, fallback: Vec3): Vec3 => {
+  const src = isFiniteVec3(at) ? at : fallback;
+  return [
+    Math.min(roomShell.xRight, Math.max(roomShell.xLeft, src[0])),
+    Math.min(roomShell.ceiling, Math.max(0, src[1])),
+    Math.min(roomShell.zOutside, Math.max(roomShell.zBack, src[2])),
+  ];
+};
+
 /**
  * Resolves a shop sound's `source` into the `(source, at)` pair written into `world.sound.events`
- * for the sound player (`src/sound/player.ts`).
+ * for the sound player (`src/sound/player.ts`). Every shop sound resolves to finite, in-room
+ * spatial coordinates:
  * - `"player.cheek"` -> right cheek (Donnie sits at `+x`) relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
  * - `"player.shoulder"` -> right shoulder relative to `world.hands.head.p` (`kit/13-SHOP.md:105`).
  * - `"seat:You"` -> felt directly in front of the player (`kit/13-SHOP.md:106`).
+ * - `"dartboard"`, `"wall"`, `"floor"` -> corresponding room surface coordinates inside `roomShell`.
+ * - Shop item sources (`"boombox"`, `"extinguisher"`, `"camera"`, etc.) -> live thing position if present,
+ *   else the player's table spot (`seat:You`).
  */
 const resolveSoundPlacement = (
   source: string | undefined,
   world: Readonly<World>,
   c: ShowcaseConfig,
-): { readonly source: string | null; readonly at: Vec3 | null } => {
+): { readonly source: string | null; readonly at: Vec3 } => {
+  const tableFallback: Vec3 = [0, c.seat.tableHeightM, 0];
+  const seatYou: Vec3 = clampInRoom(placeOf("seat:You", world, c) ?? tableFallback, tableFallback);
+
   if (source === "player.cheek") {
     const h = world.hands.head.p;
-    return { source: "head", at: [h[0] + 0.08, h[1] - 0.05, h[2]] };
+    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.08, h[1] - 0.05, h[2]] : seatYou;
+    return { source: "head", at: clampInRoom(raw, seatYou) };
   }
   if (source === "player.shoulder") {
     const h = world.hands.head.p;
-    return { source: "head", at: [h[0] + 0.18, h[1] - 0.22, h[2]] };
+    const raw: Vec3 = isFiniteVec3(h) ? [h[0] + 0.18, h[1] - 0.22, h[2]] : seatYou;
+    return { source: "head", at: clampInRoom(raw, seatYou) };
   }
   if (source === "seat:You") {
-    return { source: "seat:You", at: placeOf("seat:You", world, c) };
+    return { source: "seat:You", at: seatYou };
   }
   if (source === "house_card") {
     const card = world.things.list.find((t) => t.kind === "house_card");
-    const at: Vec3 | null = card
-      ? [card.p[0], card.p[1], card.p[2]]
-      : placeOf("seat:You", world, c);
-    return { source: "house_card", at };
+    const raw: Vec3 = card && isFiniteVec3(card.p) ? [card.p[0], card.p[1], card.p[2]] : seatYou;
+    return { source: "house_card", at: clampInRoom(raw, seatYou) };
   }
   if (source === "Sal" || source === "Vince" || source === "Donnie") {
-    const at = placeOf(`seat:${source}`, world, c);
-    return { source, at };
+    const at = placeOf(`seat:${source}`, world, c) ?? tableFallback;
+    return { source, at: clampInRoom(at, tableFallback) };
+  }
+  if (source === "dartboard") {
+    return { source: "dartboard", at: clampInRoom([DARTBOARD_AT[0], DARTBOARD_AT[1], DARTBOARD_AT[2]], tableFallback) };
+  }
+  if (source === "wall") {
+    return { source: "wall", at: clampInRoom([0, 1.4, roomShell.zBack + 0.02], tableFallback) };
+  }
+  if (source === "floor") {
+    return { source: "floor", at: clampInRoom([0, 0.02, 0.3], tableFallback) };
+  }
+  if (source && SHOP_ITEM_BY_ID.has(source as ShopItemId)) {
+    const live = world.things.list.find((t) => t.kind === source);
+    const raw: Vec3 = live && isFiniteVec3(live.p) ? [live.p[0], live.p[1], live.p[2]] : seatYou;
+    return { source, at: clampInRoom(raw, seatYou) };
   }
   const resolvedSource = source ?? null;
-  const at = resolvedSource ? placeOf(resolvedSource, world, c) : null;
-  return { source: resolvedSource, at };
+  const placed = resolvedSource ? placeOf(resolvedSource, world, c) : null;
+  return { source: resolvedSource, at: clampInRoom(placed ?? tableFallback, tableFallback) };
 };
 
 export const createShopEngine = (options: ShopEngineOptions = {}): ShopEngine =>

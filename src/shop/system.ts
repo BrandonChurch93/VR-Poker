@@ -416,6 +416,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         engine.wallet.potDollars = sanitizeNonNegFinite(world.game.view.potDollars, 0);
       }
 
+      // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
+      engine.tick = tick;
+
       // React to poker hand / night lifecycle happenings from this tick.
       for (const h of world.game.happenings) {
         if (h.kind === "night_started" && tick > 0) {
@@ -431,7 +434,6 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // processing new shop presses so `netAvailableDollars` never double-deducts an order
       // that `game` already took money for on this tick.
       const gate = computeServeGate(world);
-      engine.tick = tick;
       engine.settlePendingPayment(gate);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
