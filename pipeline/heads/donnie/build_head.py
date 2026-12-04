@@ -450,37 +450,77 @@ def build_core(T):
             Q = off_eyes(Q, sk, rest=P)
             out[mv] = Q[mv] - P[mv]
         shapes[name] = out
-    # Shut, the upper lid's edge stands off the eyeball (it has to, so that half way down its straight path it does
-    # not cut through the ball). The lower lid is brought out to meet it, fading downward, so the two close as one
-    # surface with no shelf and no dark pocket between them.
+    # The lids meet part of the way up the opening: the upper lid comes down less far than the template's and the
+    # lower lid comes up to it. A shape travels in a straight line, so a lid that sweeps a long way round the ball
+    # has to end standing far off it or cut through it half way; the shorter sweep keeps both small. The upper
+    # lid's edge ends a little below the lower lid's (tucked behind it) and the lower lid is brought out to the
+    # upper lid's surface, so the two close as one surface with no shelf, no pocket and no ball between them.
     ld = D["lids"]
     lid_rec = {}
     for c, nm in ((eyeC[0], "eyeBlinkLeft"), (eyeC[1], "eyeBlinkRight")):
         d = shapes[nm]
-        Q = P + d
         reg = skin_i[(np.linalg.norm(P[skin_i] - c, axis=1) < 1.6 * R_EYE) & (P[skin_i, 1] < c[1])]
         up = reg[d[reg, 2] < -ld["upperMovesOverMm"]]
-        lo = reg[d[reg, 2] >= -ld["upperMovesOverMm"]]
+        rest_ = reg[d[reg, 2] >= -ld["upperMovesOverMm"]]
         xs = np.arange(c[0] - 1.1 * R_EYE, c[0] + 1.1 * R_EYE + 0.01, 1.5)
-        zs_, rs_ = np.full(len(xs), np.nan), np.full(len(xs), np.nan)
+
+        def by_column(idx, Q, low):
+            out = np.full(len(xs), np.nan)
+            for j, x in enumerate(xs):
+                u = idx[np.abs(Q[idx, 0] - x) < 1.6]
+                if len(u):
+                    out[j] = Q[u, 2].min() if low else Q[u, 2].max()
+            return out
+        zu_rest = by_column(up, P, True)                          # the upper lid's edge at rest
+        zu_shut = by_column(up, P + d, True)                      # and where the template's blink would leave it
+        okc = ~np.isnan(zu_rest)
+        col = lambda arr, x: np.interp(x, xs[okc], arr[okc])
+        lo = rest_[P[rest_, 2] < col(zu_rest, P[rest_, 0]) - 0.3]
+        lo = lo[(P[lo, 0] > xs[okc][0]) & (P[lo, 0] < xs[okc][-1]) & (P[lo, 2] > c[2] - 1.5 * R_EYE)]
+        zl_rest = np.full(len(xs), np.nan)
         for j, x in enumerate(xs):
-            u = up[np.abs(Q[up, 0] - x) < 1.6]
-            if len(u) == 0:
-                continue
-            zlow = Q[u, 2].min()
-            edge = u[Q[u, 2] < zlow + 2.0]
-            zs_[j] = zlow; rs_[j] = np.linalg.norm(Q[edge] - c, axis=1).max()
-        ok = ~np.isnan(zs_)
-        if ok.sum() >= 2:
-            zseam = np.interp(Q[lo, 0], xs[ok], zs_[ok]); rseam = np.interp(Q[lo, 0], xs[ok], rs_[ok])
-            inx = (Q[lo, 0] > xs[ok][0]) & (Q[lo, 0] < xs[ok][-1])
-            v = Q[lo] - c
-            r = np.linalg.norm(v, axis=1)
-            w = (1 - smooth01((zseam - Q[lo, 2] - ld["seamFullMm"]) / ld["seamFadeMm"])) * inx * (Q[lo, 2] < zseam + 1.5)
-            rn = r + np.maximum(rseam - r, 0.0) * w
-            Qn = c + v / r[:, None] * rn[:, None]
-            d[lo] = Qn - P[lo]
-            lid_rec[nm] = dict(lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2), upperEdgeStandsOffTheBallMm=round(float(np.nanmax(rs_) - R_EYE), 2))
+            u = lo[(np.abs(P[lo, 0] - x) < 1.6) & (np.linalg.norm(P[lo] - c, axis=1) < R_EYE + 6.0)]
+            if len(u):
+                zl_rest[j] = P[u, 2].max()                        # the lower lid's edge at rest
+        okc = okc & ~np.isnan(zl_rest) & ~np.isnan(zu_shut)
+        if okc.sum() < 3:
+            continue
+        opening = np.maximum(zu_rest - zl_rest, 0.0)
+        z_meet = zl_rest + ld["meetShareUp"] * opening
+        # the upper lid: its travel scaled, column by column, so its edge ends tuckMm under the meeting line
+        ku = np.where(zu_rest - zu_shut > 0.5, (zu_rest - (z_meet - ld["tuckMm"])) / np.maximum(zu_rest - zu_shut, 0.5), 1.0)
+        ku = np.clip(ku, 0.2, 1.6)
+        d[up] *= col(ku, P[up, 0])[:, None]
+        Q = off_eyes(P + d, up, rest=P)
+        d[up] = Q[up] - P[up]
+        # the lower lid: turned up about the eye's centre to the meeting line, less the further below its edge
+        rise = col(z_meet - zl_rest, P[lo, 0])
+        w = 1 - smooth01((col(zl_rest, P[lo, 0]) - P[lo, 2]) / ld["lowerFadeMm"])
+        Ql = P[lo] + d[lo]
+        rho = np.hypot(Ql[:, 1] - c[1], Ql[:, 2] - c[2])
+        zn = np.clip(Ql[:, 2] + rise * w - c[2], -rho, rho)
+        Ql[:, 2] = c[2] + zn
+        Ql[:, 1] = c[1] - np.sqrt(np.maximum(rho ** 2 - zn ** 2, 0.0))
+        # and out to the upper lid's surface at the seam
+        Qs = P + d
+        rs_ = np.full(len(xs), np.nan)
+        for j, x in enumerate(xs):
+            u = up[np.abs(Qs[up, 0] - x) < 1.6]
+            if len(u):
+                e_ = u[Qs[u, 2] < Qs[u, 2].min() + ld["tuckMm"] + 1.5]
+                rs_[j] = np.linalg.norm(Qs[e_] - c, axis=1).max()
+        ok2 = ~np.isnan(rs_)
+        rseam = np.interp(Ql[:, 0], xs[ok2], rs_[ok2]) + ld["lowerProudMm"]
+        v = Ql - c
+        r = np.linalg.norm(v, axis=1)
+        rn = r + np.maximum(rseam - r, 0.0) * w
+        Ql = c + v / r[:, None] * rn[:, None]
+        d[lo] = Ql - P[lo]
+        Q = off_eyes(P + d, lo, rest=P)
+        d[lo] = Q[lo] - P[lo]
+        lid_rec[nm] = dict(upperLidTravelTimes=[round(float(np.nanmin(ku[okc])), 2), round(float(np.nanmax(ku[okc])), 2)],
+                           lowerLidRisesUpToMm=round(float((rise * w).max()), 2), lowerLidBroughtOutByUpToMm=round(float((rn - r).max()), 2),
+                           upperEdgeStandsOffTheBallMm=round(float(np.nanmax(rs_) - R_EYE), 2))
     fitted["lidsSeam"] = lid_rec
     # at rest his upper lids lie on the iris (F3): a share of the blink is the rest; a blink at 1 still shuts
     a = ld["restBlink"]

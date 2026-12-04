@@ -1186,15 +1186,14 @@
   }
  },
  "lids": {
-  "closeHarder": {
-   "eyeBlinkLeft": 1.1,
-   "eyeBlinkRight": 1.1
-  },
+  "closeHarder": {},
   "upperMovesOverMm": 3.0,
   "restBlink": 0.08,
-  "note": "closeHarder: the upper lid's travel in a blink times this. Shut, the lower lid is brought out to the upper lid's edge within seamFullMm under the seam, fading over seamFadeMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
-  "seamFullMm": 1.0,
-  "seamFadeMm": 7.0
+  "note": "Shut, the lids meet meetShareUp of the way up the opening: the upper lid's travel is scaled column by column to end tuckMm under that line, the lower lid turns up to it (fading over lowerFadeMm below its edge) and is brought out to the upper lid's surface plus lowerProudMm. restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the top of the iris)",
+  "meetShareUp": 0.38,
+  "tuckMm": 1.5,
+  "lowerFadeMm": 11,
+  "lowerProudMm": 0.3
  },
  "mouthLineMm": -91,
  "sculpt": [
