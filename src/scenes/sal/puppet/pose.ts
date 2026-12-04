@@ -233,6 +233,11 @@ const blendCut = (a: V3, b: V3, u: number): V3 => {
 };
 /** STAND-IN number of the acting: the longest the first move after a cut is spread over, seconds. */
 export const CUT_MOVE_MOST_SECONDS = PLAIN_MOVE * 3;
+/**
+ * Peak travel speed (m/s) of a held thing carried home after a cut (ruling B237): bounds a single
+ * puppet step so a mid-sip cut returns Sal's glass smoothly instead of jumping >200 mm in one step.
+ */
+const CARRY_MAX_SPEED_MPS = 0.22;
 
 interface Said {
   at: number;
@@ -385,7 +390,11 @@ export const toldAt = (s: ManState, tick: number, ch: Character, c: ShowcaseConf
   };
   const carried: Told["carried"] = [];
   for (const c of s.carried ?? []) {
-    const u = t / Math.max(plain, Math.min(firstStop(c.hand), CUT_MOVE_MOST_SECONDS));
+    const baseSpan = Math.max(plain, Math.min(firstStop(c.hand), CUT_MOVE_MOST_SECONDS));
+    const home = homeOf(c.what, c.hand, s, ch, fr, sz, tr, tr.head);
+    const dist = len(sub(home, [c.from[0], c.from[1], c.from[2]]));
+    const span = Math.max(baseSpan, dist / CARRY_MAX_SPEED_MPS);
+    const u = t / span;
     if (u < 1 && holdL !== c.what && holdR !== c.what) carried.push({ what: c.what, hand: c.hand, from: [c.from[0], c.from[1], c.from[2]], u });
   }
   return { L: hand("L"), R: hand("R"), body, face, holdL, holdR, carried };
@@ -563,7 +572,7 @@ export const poseOf = (s: ManState, tick: number, seed: number, ch: Character, c
   if (ch.name === "Vince") mouthThing = s.tells.includes("vince_toothpick_stops") ? 0 : [-0.5, -0.2, 0.2, 0.5, 0.2, -0.2][Math.floor(fstep / 2) % 6];
 
   const mouth = add(tr.head, mul(norm(add(facing, [0, -0.45, 0])), sz.head * 0.98));
-  const carried = told.carried.map((c) => ({ what: c.what, hand: c.hand, at: tidy3(blendCut(c.from, homeOf(c.what, c.hand, s, ch, fr, sz, tr, mouth), c.u)) }));
+  const carried = told.carried.map((c) => ({ what: c.what, hand: c.hand, at: tidy3(lerp3(c.from, homeOf(c.what, c.hand, s, ch, fr, sz, tr, mouth), clamp(c.u, 0, 1))) }));
   return {
     man: ch.name,
     step,

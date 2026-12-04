@@ -199,8 +199,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const stepBefore = T - k >= s.actionSince ? toldAt(s, T - k, ch, ctx.config) : null;
       const seenR = stepBefore !== null && stepBefore.holdR === pose.holdsR;
       const seenL = stepBefore !== null && stepBefore.holdL === pose.holdsL;
-      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(pose.handR) });
-      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(pose.handL) });
+      const prevPose = cut && (seenR || seenL) ? poseOf(s, T - k, world.seed, ch, ctx.config) : null;
+      if (cut && pose.holdsR !== null && seenR) carried.push({ what: pose.holdsR, hand: "R", from: tidy3(prevPose!.handR) });
+      if (cut && pose.holdsL !== null && !keepsFan && seenL) carried.push({ what: pose.holdsL, hand: "L", from: tidy3(prevPose!.handL) });
     }
     s.from = fromOf(before);
     s.carried = carried;
