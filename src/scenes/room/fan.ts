@@ -96,21 +96,22 @@ export const buildFanRodGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 /**
- * Builds one narrow bowed/curved metal blade iron (M171 pt 4 / M179 pt 1) that leaves the hub
- * under the vented band, bows down clearly in open air, and curves up to grip the blade's root.
+ * Builds one narrow shallow-bowed metal blade iron (M171 pt 4 / M179 pt 1 / M183 pt 2) that leaves
+ * the hub under the vented band, dips gently in open air, and rises smoothly to grip the blade's root
+ * so from the seat it reads as V1's near-level line into the blade's lit edge.
  */
 const buildCurvedIron = (tier: Tier): THREE.BufferGeometry => {
   const steps = tier === "rough" ? 12 : 20;
-  // Leaves under the vented band (ventBottomY = -0.024), bows down to y = -0.041 around r = 0.092..0.112
-  // in clear open air below the hub, then rises smoothly up to grip the blade root (root = 0.132).
+  // Leaves under the vented band (ventBottomY = -0.024), dips gently to y = -0.0285 around r = 0.092
+  // in clear open air below the band rim, then rises smoothly to grip the blade root (root = 0.132).
   const curve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(0.032, -0.025, 0),
-      new THREE.Vector3(0.062, -0.030, 0),
-      new THREE.Vector3(0.092, -0.041, 0),
-      new THREE.Vector3(0.112, -0.039, 0),
-      new THREE.Vector3(0.131, -0.018, 0),
-      new THREE.Vector3(0.146, -0.0065, 0),
+      new THREE.Vector3(0.032, -0.024, 0),
+      new THREE.Vector3(0.064, -0.0265, 0),
+      new THREE.Vector3(0.092, -0.0285, 0),
+      new THREE.Vector3(0.112, -0.0235, 0),
+      new THREE.Vector3(0.131, -0.0115, 0),
+      new THREE.Vector3(0.146, -0.006, 0),
       new THREE.Vector3(0.163, -0.005, 0),
     ],
     false,
@@ -474,22 +475,55 @@ export const buildFanRotorGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 /**
- * Builds V1's thin pull chain and small dark red tassel hanging straight from the switch housing
- * at `fan.housing.tasselOffset` (hub-local space, placed at `fan.hub`).
+ * Builds V1's stationary pull-chain stud on the switch housing's left flank (below the irons' sweep,
+ * clear through a full 360-deg turn, M183 pt 1), thin pull chain, and small dark red tassel hanging
+ * to `fan.housing.tasselOffset` (hub-local space, placed at `fan.hub`).
  */
 export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 8 : 16;
   const H = fan.housing;
   const [tx, ty, tz] = H.tasselOffset;
-  const topY = H.ventBottomY + 0.002;
   const fobTopY = ty + H.tasselHigh * 0.5;
   const fobBotY = ty - H.tasselHigh * 0.5;
   const fobR = H.tasselAcross * 0.5;
 
-  // Thin pull chain from switch housing underside down to the top of the dark red tassel.
-  const chainLen = Math.max(0.02, topY - fobTopY);
+  // Radial direction from hub axis toward the tassel (left flank of switch housing in V1).
+  const rTassel = Math.hypot(tx, tz) || 1;
+  const ux = tx / rTassel;
+  const uz = tz / rTassel;
+  const yAxis = new THREE.Vector3(0, 1, 0);
+
+  // Small stationary grommet/stud on the switch housing's lower left flank (y = -0.052 m,
+  // matching V1's stud near (812, 124)), strictly below the irons' lowest sweep across a full turn.
+  const studY = -0.052;
+  const studInnerR = 0.029;
+  const studOuterR = 0.036;
+  const studRadius = 0.0034;
+  const studLen = studOuterR - studInnerR;
+  const studMidR = (studInnerR + studOuterR) * 0.5;
+  const studRaw = new THREE.CylinderGeometry(studRadius * 0.85, studRadius, studLen, Math.max(8, segs), 1, false);
+  studRaw.applyMatrix4(
+    new THREE.Matrix4().makeRotationFromQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(yAxis, new THREE.Vector3(ux, 0, uz)),
+    ),
+  );
+  studRaw.translate(ux * studMidR, studY, uz * studMidR);
+  const stud = tagPart(studRaw, "aTasselPart", 0);
+  studRaw.dispose();
+
+  // Thin pull chain from the stationary stud's outer tip down to the top of the dark red tassel.
+  const chainStart = new THREE.Vector3(ux * studOuterR, studY, uz * studOuterR);
+  const chainEnd = new THREE.Vector3(tx, fobTopY, tz);
+  const chainVec = chainEnd.clone().sub(chainStart);
+  const chainLen = Math.max(0.02, chainVec.length());
+  const chainMid = chainStart.clone().add(chainEnd).multiplyScalar(0.5);
   const chainRaw = new THREE.CylinderGeometry(0.0013, 0.0013, chainLen, Math.max(6, segs >> 1), 1, false);
-  chainRaw.translate(tx, fobTopY + chainLen * 0.5, tz);
+  chainRaw.applyMatrix4(
+    new THREE.Matrix4().makeRotationFromQuaternion(
+      new THREE.Quaternion().setFromUnitVectors(yAxis, chainVec.clone().normalize()),
+    ),
+  );
+  chainRaw.translate(chainMid.x, chainMid.y, chainMid.z);
   const chain = tagPart(chainRaw, "aTasselPart", 0);
   chainRaw.dispose();
 
@@ -508,7 +542,8 @@ export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   const fob = tagPart(fobRaw, "aTasselPart", 1);
   fobRaw.dispose();
 
-  const merged = mergeGeometries([chain, fob], false);
+  const merged = mergeGeometries([stud, chain, fob], false);
+  stud.dispose();
   chain.dispose();
   fob.dispose();
   if (!merged) throw new Error("room: failed to merge fan tassel geometry");

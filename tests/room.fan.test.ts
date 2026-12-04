@@ -241,4 +241,52 @@ describe("M167 ceiling fan & 2D lamp swing clamp (room-005)", () => {
       mat.dispose();
     }
   });
+
+  it("keeps the stationary pull-chain stud and chain top strictly below the irons' lowest sweep across a full 360-deg turn (M183 pt 1)", () => {
+    for (const tier of ["film", "rough"] as const) {
+      const rotorGeo = buildFanRotorGeometry(tier);
+      const tasselGeo = buildFanTasselGeometry(tier);
+
+      // Find the lowest Y reached by any vertex of the 4 blade irons (aFanPart === 2, including wobbling iron 0).
+      // Because the rotor spins purely around Y, the swept solid of revolution has the exact same minimum Y at every angle.
+      const rPos = rotorGeo.getAttribute("position");
+      const rPart = rotorGeo.getAttribute("aFanPart");
+      let ironsMinY = Infinity;
+      let ironsCount = 0;
+      for (let i = 0; i < rPos.count; i++) {
+        if (Math.round(rPart.getX(i)) === 2) {
+          ironsCount++;
+          const y = rPos.getY(i);
+          if (y < ironsMinY) ironsMinY = y;
+        }
+      }
+      expect(ironsCount).toBeGreaterThan(0);
+
+      // Find the highest Y reached by any vertex of the stationary tassel assembly (stud, chain, fob).
+      const tPos = tasselGeo.getAttribute("position");
+      let tasselMaxY = -Infinity;
+      let tasselMinR = Infinity;
+      for (let i = 0; i < tPos.count; i++) {
+        const y = tPos.getY(i);
+        const r = Math.hypot(tPos.getX(i), tPos.getZ(i));
+        if (y > tasselMaxY) tasselMaxY = y;
+        if (r < tasselMinR) tasselMinR = r;
+      }
+
+      const verticalClearanceM = ironsMinY - tasselMaxY;
+      console.log(
+        `[room.fan] (${tier}) ironsMinY=${ironsMinY.toFixed(4)} m, tasselMaxY=${tasselMaxY.toFixed(4)} m, clearance=${(verticalClearanceM * 1000).toFixed(2)} mm`,
+      );
+
+      // Strictly below the irons' lowest sweep with positive margin through all 360 degrees.
+      expect(tasselMaxY).toBeLessThan(ironsMinY);
+      expect(verticalClearanceM).toBeGreaterThanOrEqual(0.005);
+      // Stationary stud anchors into the switch housing's side (radius <= switchAcross / 2).
+      expect(tasselMinR).toBeLessThan(fan.housing.switchAcross / 2);
+      expect(tasselMaxY).toBeGreaterThan(fan.housing.switchBottomY);
+
+      rotorGeo.dispose();
+      tasselGeo.dispose();
+    }
+  });
 });
