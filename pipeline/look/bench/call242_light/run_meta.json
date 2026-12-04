@@ -1,0 +1,695 @@
+{
+  "call": "Call 242 (M151) — Game-Code Lighting Rig + Swing & Rig-Off States",
+  "machine": "Linux 6.1.155 x86_64 (4x Intel(R) Xeon(R) Processor @ 2.90GHz)",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "seed": 1987,
+  "knockPeak": {
+    "peak": 0.1539832845243413,
+    "peakTick": 29,
+    "peakDeg": 8.82259231880688,
+    "maxSwing": 0.6,
+    "maxSwingDeg": 34.37746770784939
+  },
+  "configLamp": {
+    "colour": "#ffe6c2",
+    "liveAngleDegrees": 38,
+    "liveSoftness": 0.22,
+    "liveShadowFocus": 0.95,
+    "liveScale": 0.43,
+    "baked": 2.4,
+    "candelaPerBaked": 3.98,
+    "bounceStrength": 0.49,
+    "bounceRendered": 1.176,
+    "wideStrength": 0,
+    "men": {
+      "seats": {
+        "sal": 1,
+        "vince": 1,
+        "donnie": 1
+      },
+      "top": {
+        "dy": 0.9,
+        "dr": 0.76,
+        "ty": 1.03,
+        "tr": 0.88,
+        "angleDegrees": 16,
+        "softness": 0.35,
+        "decay": 0,
+        "strength": 6.2
+      },
+      "fill": {
+        "dy": -0.34,
+        "dr": -0.25,
+        "ty": 0.95,
+        "tr": 0.82,
+        "angleDegrees": 14,
+        "softness": 0.45,
+        "decay": 0,
+        "strength": 1.88
+      },
+      "swing": {
+        "perMetre": 1,
+        "min": 0.45,
+        "max": 1.35,
+        "note": "Anchored overhead per-seat rig (Call 242, M151 pt 3): lights stay anchored to the rest bulb position and room-space seat target so lamp swing never flips which side a man is lit from. Each seat's intensity scales by clamp(1 + perMetre * dot(bulbDeltaXZ, seatDirXZ), min, max), giving a man more light as the lamp nears him and less as it leaves."
+      },
+      "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + back-set chest/chin `fill`), three per-seat strength multipliers (`seats`: sal, vince, donnie, all 1.00 until Vince and Donnie heads are judged). Scales by lamp level and goes out cleanly at lamp_out."
+    }
+  },
+  "salSiteCommit": "cfda21a54de01ffef58aa96456a00fd0834be852 (479fa27c D3 body + b1867823 E1 head)",
+  "tableCommit": "36e13bb40543f4373c61be29458dccde1ccfecf0",
+  "tiers": {
+    "rough": {
+      "shots": {
+        "rest.rig_on": {
+          "pose": "rest",
+          "mode": "rig_on",
+          "tier": "rough",
+          "file": "raw/rest.rig_on.rough.png",
+          "elapsedS": 12.72,
+          "drawCalls": 446,
+          "stats": {
+            "calls": 448,
+            "triangles": 221138,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 34,
+            "perSample": {
+              "calls": 446,
+              "triangles": 221134
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 6.2,
+            "salFill": 1.88,
+            "vinceTop": 6.2,
+            "vinceFill": 1.88,
+            "donnieTop": 6.2,
+            "donnieFill": 1.88,
+            "neonIntensity": 11.94
+          }
+        },
+        "rest.rig_off": {
+          "pose": "rest",
+          "mode": "rig_off",
+          "tier": "rough",
+          "file": "raw/rest.rig_off.rough.png",
+          "elapsedS": 9.18,
+          "drawCalls": 446,
+          "stats": {
+            "calls": 448,
+            "triangles": 221138,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 34,
+            "perSample": {
+              "calls": 446,
+              "triangles": 221134
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "knock_sal.rig_on": {
+          "pose": "knock_sal",
+          "mode": "rig_on",
+          "tier": "rough",
+          "file": "raw/knock_sal.rig_on.rough.png",
+          "elapsedS": 9.31,
+          "drawCalls": 450,
+          "stats": {
+            "calls": 452,
+            "triangles": 236449,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 450,
+              "triangles": 236445
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": -0.153983,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 7.141,
+            "salFill": 2.165,
+            "vinceTop": 6.2,
+            "vinceFill": 1.88,
+            "donnieTop": 6.2,
+            "donnieFill": 1.88,
+            "neonIntensity": 11.94
+          }
+        },
+        "knock_sal.rig_off": {
+          "pose": "knock_sal",
+          "mode": "rig_off",
+          "tier": "rough",
+          "file": "raw/knock_sal.rig_off.rough.png",
+          "elapsedS": 9.33,
+          "drawCalls": 450,
+          "stats": {
+            "calls": 452,
+            "triangles": 236449,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 450,
+              "triangles": 236445
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": -0.153983,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "max_donnie.rig_on": {
+          "pose": "max_donnie",
+          "mode": "rig_on",
+          "tier": "rough",
+          "file": "raw/max_donnie.rig_on.rough.png",
+          "elapsedS": 9.02,
+          "drawCalls": 434,
+          "stats": {
+            "calls": 436,
+            "triangles": 219934,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 434,
+              "triangles": 219930
+            }
+          },
+          "check": {
+            "swing": 0.6,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 6.2,
+            "salFill": 1.88,
+            "vinceTop": 2.79,
+            "vinceFill": 0.846,
+            "donnieTop": 8.37,
+            "donnieFill": 2.538,
+            "neonIntensity": 11.94
+          }
+        },
+        "max_donnie.rig_off": {
+          "pose": "max_donnie",
+          "mode": "rig_off",
+          "tier": "rough",
+          "file": "raw/max_donnie.rig_off.rough.png",
+          "elapsedS": 8.81,
+          "drawCalls": 434,
+          "stats": {
+            "calls": 436,
+            "triangles": 219934,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 434,
+              "triangles": 219930
+            }
+          },
+          "check": {
+            "swing": 0.6,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "lamp_out.rig_on": {
+          "pose": "lamp_out",
+          "mode": "rig_on",
+          "tier": "rough",
+          "file": "raw/lamp_out.rig_on.rough.png",
+          "elapsedS": 11.25,
+          "drawCalls": 396,
+          "stats": {
+            "calls": 398,
+            "triangles": 192012,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 88,
+            "programs": 28,
+            "perSample": {
+              "calls": 396,
+              "triangles": 192008
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 0,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 0,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "lamp_out.rig_off": {
+          "pose": "lamp_out",
+          "mode": "rig_off",
+          "tier": "rough",
+          "file": "raw/lamp_out.rig_off.rough.png",
+          "elapsedS": 8.51,
+          "drawCalls": 396,
+          "stats": {
+            "calls": 398,
+            "triangles": 192012,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 131,
+            "textures": 88,
+            "programs": 28,
+            "perSample": {
+              "calls": 396,
+              "triangles": 192008
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 0,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 0,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        }
+      },
+      "mountInfo": {
+        "hidden": 12,
+        "swappedCount": 17
+      },
+      "hookInfo": {
+        "spotCount": 7,
+        "shadowCount": 1
+      }
+    },
+    "film": {
+      "shots": {
+        "rest.rig_on": {
+          "pose": "rest",
+          "mode": "rig_on",
+          "tier": "film",
+          "file": "raw/rest.rig_on.film.png",
+          "elapsedS": 170.32,
+          "drawCalls": 446,
+          "stats": {
+            "calls": 7153,
+            "triangles": 16957634,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 35,
+            "perSample": {
+              "calls": 446,
+              "triangles": 1059850
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 6.2,
+            "salFill": 1.88,
+            "vinceTop": 6.2,
+            "vinceFill": 1.88,
+            "donnieTop": 6.2,
+            "donnieFill": 1.88,
+            "neonIntensity": 11.94
+          }
+        },
+        "rest.rig_off": {
+          "pose": "rest",
+          "mode": "rig_off",
+          "tier": "film",
+          "file": "raw/rest.rig_off.film.png",
+          "elapsedS": 211.17,
+          "drawCalls": 446,
+          "stats": {
+            "calls": 7153,
+            "triangles": 16957634,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 35,
+            "perSample": {
+              "calls": 446,
+              "triangles": 1059850
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "knock_sal.rig_on": {
+          "pose": "knock_sal",
+          "mode": "rig_on",
+          "tier": "film",
+          "file": "raw/knock_sal.rig_on.film.png",
+          "elapsedS": 167.39,
+          "drawCalls": 450,
+          "stats": {
+            "calls": 7217,
+            "triangles": 17506402,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 450,
+              "triangles": 1094148
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": -0.153983,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 7.141,
+            "salFill": 2.165,
+            "vinceTop": 6.2,
+            "vinceFill": 1.88,
+            "donnieTop": 6.2,
+            "donnieFill": 1.88,
+            "neonIntensity": 11.94
+          }
+        },
+        "knock_sal.rig_off": {
+          "pose": "knock_sal",
+          "mode": "rig_off",
+          "tier": "film",
+          "file": "raw/knock_sal.rig_off.film.png",
+          "elapsedS": 162.85,
+          "drawCalls": 450,
+          "stats": {
+            "calls": 7217,
+            "triangles": 17506402,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 450,
+              "triangles": 1094148
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": -0.153983,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "max_donnie.rig_on": {
+          "pose": "max_donnie",
+          "mode": "rig_on",
+          "tier": "film",
+          "file": "raw/max_donnie.rig_on.film.png",
+          "elapsedS": 160.23,
+          "drawCalls": 434,
+          "stats": {
+            "calls": 6961,
+            "triangles": 16919298,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 434,
+              "triangles": 1057454
+            }
+          },
+          "check": {
+            "swing": 0.6,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 6.2,
+            "salFill": 1.88,
+            "vinceTop": 2.79,
+            "vinceFill": 0.846,
+            "donnieTop": 8.37,
+            "donnieFill": 2.538,
+            "neonIntensity": 11.94
+          }
+        },
+        "max_donnie.rig_off": {
+          "pose": "max_donnie",
+          "mode": "rig_off",
+          "tier": "film",
+          "file": "raw/max_donnie.rig_off.film.png",
+          "elapsedS": 160.64,
+          "drawCalls": 434,
+          "stats": {
+            "calls": 6961,
+            "triangles": 16919298,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 90,
+            "programs": 36,
+            "perSample": {
+              "calls": 434,
+              "triangles": 1057454
+            }
+          },
+          "check": {
+            "swing": 0.6,
+            "swingZ": 0,
+            "lampIntensity": 4.107,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 1.176,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "lamp_out.rig_on": {
+          "pose": "lamp_out",
+          "mode": "rig_on",
+          "tier": "film",
+          "file": "raw/lamp_out.rig_on.film.png",
+          "elapsedS": 155.51,
+          "drawCalls": 396,
+          "stats": {
+            "calls": 6353,
+            "triangles": 15823202,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 88,
+            "programs": 28,
+            "perSample": {
+              "calls": 396,
+              "triangles": 988948
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 0,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 0,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        },
+        "lamp_out.rig_off": {
+          "pose": "lamp_out",
+          "mode": "rig_off",
+          "tier": "film",
+          "file": "raw/lamp_out.rig_off.film.png",
+          "elapsedS": 151.56,
+          "drawCalls": 396,
+          "stats": {
+            "calls": 6353,
+            "triangles": 15823202,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 131,
+            "textures": 88,
+            "programs": 28,
+            "perSample": {
+              "calls": 396,
+              "triangles": 988948
+            }
+          },
+          "check": {
+            "swing": 0,
+            "swingZ": 0,
+            "lampIntensity": 0,
+            "lampAngleDeg": 38,
+            "lampPenumbra": 0.22,
+            "wideIntensity": 0,
+            "bounceIntensity": 0,
+            "salTop": 0,
+            "salFill": 0,
+            "vinceTop": 0,
+            "vinceFill": 0,
+            "donnieTop": 0,
+            "donnieFill": 0,
+            "neonIntensity": 11.94
+          }
+        }
+      },
+      "mountInfo": {
+        "hidden": 12,
+        "swappedCount": 17
+      },
+      "hookInfo": {
+        "spotCount": 7,
+        "shadowCount": 1
+      }
+    }
+  }
+}

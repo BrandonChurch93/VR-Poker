@@ -13,7 +13,7 @@
   "width": 0.9,
   "height": 2.04,
   "frame": 0.1,
-  "headHigh": 0.16,
+  "headHigh": 0.112,
   "alcoveDepth": 0.6,
   "alcoveWiderRight": 0.45,
   "alcoveHigh": 2.2
@@ -411,13 +411,13 @@
    "axis": null,
    "at": [
     0.765,
-    2.12,
+    2.096,
     -1.97
    ],
    "size": [
-    1.14,
-    0.16,
-    0.07
+    1.1,
+    0.112,
+    0.06
    ]
   },
   {
