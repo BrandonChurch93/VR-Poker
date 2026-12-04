@@ -2421,8 +2421,22 @@ def yup(v):
 
 
 def export(H, names, path):
-    objs = build_objects(H, names, one_material=True)
-    pose(H, objs, {})
+    # C0-continuous 0.25 mm sparse morph deadband on non-blink shapes to keep 68/68 film GLB <= 10 MB
+    H_exp = H
+    if len(H["verts"]) > 20000 and "shapes" in H:
+        H_exp = dict(H)
+        sh_exp = {}
+        db = 0.00025
+        for k, d in H["shapes"].items():
+            if k in ("eyeBlinkLeft", "eyeBlinkRight"):
+                sh_exp[k] = d
+            else:
+                mag = np.linalg.norm(d, axis=1, keepdims=True)
+                scale = np.where(mag <= db, 0.0, (mag - db) / np.maximum(mag, 1e-12))
+                sh_exp[k] = d * scale
+        H_exp["shapes"] = sh_exp
+    objs = build_objects(H_exp, names, one_material=True)
+    pose(H_exp, objs, {})
     # what the face player reads from the file (src/faces/CONTRACT.md, sections 8 and 10), as extras on the nodes:
     head = objs["head"]
     head["eyeTurnDegrees"] = {k: float(v) for k, v in LOOK["eyeTurnDegrees"].items()}        # how far an eyeball turns at eyeLook* = 1
@@ -2439,6 +2453,7 @@ def export(H, names, path):
     t = time.perf_counter()
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,
                               export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
+                              export_image_format="JPEG", export_image_quality=88,
                               export_morph=True, export_morph_normal=False, export_morph_tangent=False,
                               export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
                               export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
