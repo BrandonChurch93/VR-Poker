@@ -776,23 +776,24 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
       // Cylindrical roll-off: darken shadow flanks so the steel cylinder reads metallic, not flat.
       float flank = mix(0.58, 1.05, smoothstep(0.12, 0.86, ndh));
       reflectedLight.indirectDiffuse *= mix(flank, mix(0.76, 1.04, smoothstep(0.15, 0.85, ndh)), kegBandMask);
-      // Anisotropic vertical specular stripe + broad brushed metallic sheen + grazing Fresnel.
-      float anisoTight = pow(ndh, 20.0);
-      float anisoBroad = pow(ndh, 4.2);
-      float fresnel = pow(1.0 - ndv, 3.2);
-      float steelFactor = (1.0 - kegBandMask) * (1.0 - 0.62 * kegRibCrevice) * (1.0 - 0.42 * kegChime);
-      vec3 coolSteelTint = vec3(0.72, 0.70, 0.72) * kegBrush;
-      vec3 lampTint = mix(coolSteelTint, uLampColour * coolSteelTint, 0.55);
-      float envLit = max(lampLevel * 0.85 + 0.15, 0.12);
-      vec3 anisoSpec = lampTint * envLit * steelFactor * (0.28 * anisoTight + 0.085 * anisoBroad + 0.055 * fresnel);
-      // Subtle satin specular on the painted ochre band so it curves with the keg.
-      vec3 bandSpec = vec3(0.28, 0.20, 0.09) * envLit * kegBandMask * (0.06 * pow(ndh, 8.0));
-      reflectedLight.directSpecular += anisoSpec + bandSpec;
+      // Anisotropic vertical specular stripe + broad brushed metallic sheen + grazing Fresnel (zero at ?lamp=0).
+      if (lampLevel > 0.001) {
+        float anisoTight = pow(ndh, 20.0);
+        float anisoBroad = pow(ndh, 4.2);
+        float fresnel = pow(1.0 - ndv, 3.2);
+        float steelFactor = (1.0 - kegBandMask) * (1.0 - 0.62 * kegRibCrevice) * (1.0 - 0.42 * kegChime);
+        vec3 coolSteelTint = vec3(0.72, 0.70, 0.72) * kegBrush;
+        vec3 lampTint = mix(coolSteelTint, uLampColour * coolSteelTint, 0.55);
+        vec3 anisoSpec = lampTint * lampLevel * steelFactor * (0.28 * anisoTight + 0.085 * anisoBroad + 0.055 * fresnel);
+        // Subtle satin specular on the painted ochre band so it curves with the keg.
+        vec3 bandSpec = vec3(0.28, 0.20, 0.09) * lampLevel * kegBandMask * (0.06 * pow(ndh, 8.0));
+        reflectedLight.directSpecular += anisoSpec + bandSpec;
+      }
     }
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.kegs.baked.v2";
+  material.customProgramCacheKey = () => "world.room.kegs.baked.v3";
   return material;
 };
 
@@ -1278,8 +1279,8 @@ uniform float uFanLampLevel;`,
         `#include <lights_fragment_end>
 #endif
   // Subtle warm metallic bronze hub gleam & satin walnut blade sheen under Join 37 G3
-  // (the fan sits above the lamp's downward spotlight cone, so it catches warm shade/table bounce).
-  if (flagged < 0.5) {
+  // (strictly scaled by uFanLampLevel so ?lamp=0 stays completely dark).
+  if (flagged < 0.5 && uFanLampLevel > 0.001) {
     vec3 nV = normalize(normal);
     if (!gl_FrontFacing) nV = -nV;
     vec3 toEyeV = normalize(vViewPosition);
@@ -1291,17 +1292,16 @@ uniform float uFanLampLevel;`,
     float fresnel = pow(1.0 - ndv, 2.8);
     float hubSpec = pow(max(dot(nV, halfUpper), 0.0), 22.0) * 0.28 + pow(max(dot(nV, halfBounce), 0.0), 9.0) * 0.10;
     float bladeSpec = pow(max(dot(nV, halfBounce), 0.0), 11.0) * 0.11 + pow(max(dot(nV, halfUpper), 0.0), 7.0) * 0.055;
-    float lvl = max(uFanLampLevel * 0.85 + 0.15, 0.12);
     vec3 bronzeTint = vec3(0.68, 0.47, 0.36);
     vec3 walnutTint = vec3(0.50, 0.33, 0.23);
-    // Gentle warm ambient bounce lift so dark walnut & bronze keep readable form, not flat black.
+    // Gentle warm ambient bounce lift when lamp is lit so dark walnut & bronze keep readable form.
     float wrap = 0.5 + 0.5 * dot(nV, toBounceV);
-    reflectedLight.indirectDiffuse += mix(vec3(0.032, 0.021, 0.017), vec3(0.034, 0.021, 0.014), fanBladeMask) * wrap * lvl;
-    reflectedLight.directSpecular += mix(bronzeTint * (hubSpec + 0.065 * fresnel), walnutTint * (bladeSpec + 0.045 * fresnel), fanBladeMask) * lvl;
+    reflectedLight.indirectDiffuse += mix(vec3(0.032, 0.021, 0.017), vec3(0.034, 0.021, 0.014), fanBladeMask) * wrap * uFanLampLevel;
+    reflectedLight.directSpecular += mix(bronzeTint * (hubSpec + 0.065 * fresnel), walnutTint * (bladeSpec + 0.045 * fresnel), fanBladeMask) * uFanLampLevel;
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.fan.rotor.v2";
+  material.customProgramCacheKey = () => "world.room.fan.rotor.v3";
   return material;
 };
 
