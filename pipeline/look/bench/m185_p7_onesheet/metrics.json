@@ -289,11 +289,38 @@
       "height_px": 554
     }
   },
+  "scripts": {
+    "render_script": "pipeline/look/bench/m185_p7_onesheet/m185_p7_render.py",
+    "render_script_sha256": "20efa28567fd30cac73441cbd64e16c360cfff9ba1f351d2b169fa0d35875d65",
+    "compose_script": "pipeline/look/bench/m185_p7_onesheet/m185_p7_compose.py",
+    "compose_script_sha256": "a3d7fbb4049f06c24f31c120d4ff05e90ab35e55fd8d0156ef2b06ec689e1d20"
+  },
+  "rendered_files": {
+    "raw_stills_600x600": [
+      "try2_front.png",
+      "try2_side.png",
+      "try2_turn_30.png",
+      "try2_turn_50.png",
+      "second_take_front.png",
+      "second_take_side.png",
+      "second_take_turn_30.png",
+      "second_take_turn_50.png"
+    ],
+    "composed_sheets": [
+      "pipeline/look/bench/m185_p7_onesheet/m185_p7_both_heads_onesheet.png",
+      "pipeline/look/bench/m185_p7_onesheet/blind_front_pair_try2.png",
+      "pipeline/look/bench/m185_p7_onesheet/blind_front_pair_second_take.png",
+      "pipeline/look/bench/m185_p7_onesheet/blind_front_trio.png"
+    ],
+    "renders_commit": "445f8916"
+  },
   "outputs": [
     "m185_p7_both_heads_onesheet.png",
     "blind_front_pair_try2.png",
     "blind_front_pair_second_take.png",
     "blind_front_trio.png",
-    "metrics.json"
+    "metrics.json",
+    "m185_p7_render.py",
+    "m185_p7_compose.py"
   ]
 }
