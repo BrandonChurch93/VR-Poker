@@ -270,6 +270,340 @@
    ],
    "bytes": 742735,
    "sha256": "fc1aeb12561dc8c8d721ccdebac1ad058ee08f0c65f0f6ec1131b5dcdfd49a1e"
+  },
+  "head_front_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "F1",
+   "what": "cigar taken out of the rest face; lips closed by the mirror of his other mouth corner",
+   "method": "mirror of his other mouth corner and cheek about the face centre line, rim colour difference spread inward (sigma 22 px), feathered 5 px",
+   "mask_poly_sheet_px": [
+    [
+     632,
+     512
+    ],
+    [
+     660,
+     497
+    ],
+    [
+     740,
+     500
+    ],
+    [
+     830,
+     512
+    ],
+    [
+     872,
+     535
+    ],
+    [
+     874,
+     570
+    ],
+    [
+     858,
+     590
+    ],
+    [
+     800,
+     588
+    ],
+    [
+     700,
+     572
+    ],
+    [
+     650,
+     560
+    ],
+    [
+     630,
+     540
+    ]
+   ],
+   "mask_grow_px": 14,
+   "mirror_axis_x": 594.2,
+   "masked_px": 26045,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    11,
+    99,
+    1188,
+    892
+   ],
+   "scale": 1.0,
+   "canvas": 1248,
+   "placed_at": [
+    35,
+    227
+   ],
+   "content": [
+    1177,
+    793
+   ],
+   "bytes": 1281868,
+   "sha256": "96287a46d5af137889378db5c3ac1d68c6d186d005740e7c0bf59f8ff2bd4b57"
+  },
+  "right_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P1",
+   "what": "cigar taken out of the side view; the mouth in this view is open (laugh) and stays open",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     1378,
+     383
+    ],
+    [
+     1392,
+     378
+    ],
+    [
+     1440,
+     388
+    ],
+    [
+     1462,
+     395
+    ],
+    [
+     1468,
+     410
+    ],
+    [
+     1462,
+     424
+    ],
+    [
+     1440,
+     424
+    ],
+    [
+     1390,
+     412
+    ],
+    [
+     1380,
+     400
+    ]
+   ],
+   "mask_grow_px": 4,
+   "over_the_man": "worked out from the outline",
+   "painted_px": 18,
+   "cleared_px": 3873,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    40,
+    113,
+    488,
+    1611
+   ],
+   "scale": 1.0,
+   "canvas": 1634,
+   "placed_at": [
+    593,
+    68
+   ],
+   "content": [
+    448,
+    1498
+   ],
+   "bytes": 1124435,
+   "sha256": "7cff4e623fbbb5a3b23b8cd6e85854b3fa99b50ee702dab3308b2c47b12b3787"
+  },
+  "head_right_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P1",
+   "what": "cigar taken out of the side view; the mouth in this view is open (laugh) and stays open",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     1378,
+     383
+    ],
+    [
+     1392,
+     378
+    ],
+    [
+     1440,
+     388
+    ],
+    [
+     1462,
+     395
+    ],
+    [
+     1468,
+     410
+    ],
+    [
+     1462,
+     424
+    ],
+    [
+     1440,
+     424
+    ],
+    [
+     1390,
+     412
+    ],
+    [
+     1380,
+     400
+    ]
+   ],
+   "mask_grow_px": 4,
+   "over_the_man": "worked out from the outline",
+   "painted_px": 18,
+   "cleared_px": 3873,
+   "enlargement": 2.0,
+   "enlargement_method": "PIL Lanczos, RGBA, after the cut-out",
+   "alpha_box_in_crop": [
+    45,
+    113,
+    441,
+    540
+   ],
+   "scale": 2.0,
+   "canvas": 1024,
+   "placed_at": [
+    116,
+    85
+   ],
+   "content": [
+    792,
+    854
+   ],
+   "bytes": 721471,
+   "sha256": "3727345941a9728e2141adad02c0728a00460c1edd04a0d82754c477e44a6282"
+  },
+  "front_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P1",
+   "what": "cigar taken out of the whole-body front view (the laughing mouth stays open; its hidden corner is the mirror of the other corner)",
+   "method": "mirror of his other mouth corner and cheek about the face centre line, rim colour difference spread inward (sigma 12 px), feathered 3 px",
+   "mask_poly_sheet_px": [
+    [
+     520,
+     368
+    ],
+    [
+     580,
+     364
+    ],
+    [
+     630,
+     366
+    ],
+    [
+     652,
+     378
+    ],
+    [
+     654,
+     395
+    ],
+    [
+     645,
+     406
+    ],
+    [
+     600,
+     404
+    ],
+    [
+     540,
+     400
+    ],
+    [
+     520,
+     392
+    ]
+   ],
+   "mask_grow_px": 8,
+   "mirror_axis_x_sheet": 511.0,
+   "masked_px": 7610,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    52,
+    106,
+    856,
+    1614
+   ],
+   "scale": 1.0,
+   "canvas": 1644,
+   "placed_at": [
+    420,
+    68
+   ],
+   "content": [
+    804,
+    1508
+   ],
+   "bytes": 1830825,
+   "sha256": "e2d51091ff93440489f0919ff51a9392d2b57019029f93a436bd8b4ebbda1981"
+  },
+  "back_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P1",
+   "what": "cigar stub that shows past the neck taken out of the back view",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     1808,
+     410
+    ],
+    [
+     1822,
+     402
+    ],
+    [
+     1841,
+     400
+    ],
+    [
+     1841,
+     420
+    ],
+    [
+     1836,
+     436
+    ],
+    [
+     1818,
+     436
+    ],
+    [
+     1808,
+     425
+    ]
+   ],
+   "mask_grow_px": 4,
+   "over_the_man": "worked out from the outline",
+   "painted_px": 17,
+   "cleared_px": 1572,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    34,
+    114,
+    808,
+    1601
+   ],
+   "scale": 1.0,
+   "canvas": 1622,
+   "placed_at": [
+    424,
+    67
+   ],
+   "content": [
+    774,
+    1487
+   ],
+   "bytes": 1702973,
+   "sha256": "febaf7a625cdf13fc5a9d321f84dd694b6abed919e4efd1dc5fd4eb656f7c9b6"
   }
  }
 }

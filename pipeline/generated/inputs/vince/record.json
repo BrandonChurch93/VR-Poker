@@ -242,6 +242,273 @@
    ],
    "bytes": 751339,
    "sha256": "780f38d59288a23f1a644ec95a943125c79d37518bebd4a2d4ea14fba49faf6c"
+  },
+  "head_front_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "F2",
+   "what": "toothpick taken out of the rest face",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     642,
+     560
+    ],
+    [
+     652,
+     562
+    ],
+    [
+     708,
+     598
+    ],
+    [
+     706,
+     604
+    ],
+    [
+     696,
+     602
+    ],
+    [
+     645,
+     572
+    ],
+    [
+     640,
+     566
+    ]
+   ],
+   "mask_grow_px": 4,
+   "over_the_man": "all",
+   "painted_px": 1614,
+   "cleared_px": 0,
+   "enlargement": 1.43,
+   "alpha_box_in_crop": [
+    222,
+    87,
+    979,
+    892
+   ],
+   "scale": 1.43,
+   "canvas": 1220,
+   "placed_at": [
+    68,
+    34
+   ],
+   "content": [
+    1083,
+    1151
+   ],
+   "bytes": 1247591,
+   "sha256": "2fa5e81bf1e73597ab9789e2a7eca0044ef5558c6b0663b5f2f615985e16d6fb"
+  },
+  "left_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P2",
+   "what": "toothpick taken out of the side view",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     1054,
+     436
+    ],
+    [
+     1062,
+     433
+    ],
+    [
+     1098,
+     412
+    ],
+    [
+     1106,
+     414
+    ],
+    [
+     1104,
+     421
+    ],
+    [
+     1075,
+     434
+    ],
+    [
+     1056,
+     441
+    ]
+   ],
+   "mask_grow_px": 6,
+   "over_the_man": [
+    [
+     1077,
+     406
+    ],
+    [
+     1112,
+     406
+    ],
+    [
+     1112,
+     430
+    ],
+    [
+     1077,
+     430
+    ]
+   ],
+   "painted_px": 687,
+   "cleared_px": 643,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    38,
+    55,
+    419,
+    1651
+   ],
+   "scale": 1.0,
+   "canvas": 1740,
+   "placed_at": [
+    679,
+    72
+   ],
+   "content": [
+    381,
+    1596
+   ],
+   "bytes": 1133049,
+   "sha256": "fb4ae194718634cbdcfb8a4e3d754afd23efada8d3fd65eac07a89b1aac06c84"
+  },
+  "head_left_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P2",
+   "what": "toothpick taken out of the side view",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     1054,
+     436
+    ],
+    [
+     1062,
+     433
+    ],
+    [
+     1098,
+     412
+    ],
+    [
+     1106,
+     414
+    ],
+    [
+     1104,
+     421
+    ],
+    [
+     1075,
+     434
+    ],
+    [
+     1056,
+     441
+    ]
+   ],
+   "mask_grow_px": 6,
+   "over_the_man": [
+    [
+     1077,
+     406
+    ],
+    [
+     1112,
+     406
+    ],
+    [
+     1112,
+     430
+    ],
+    [
+     1077,
+     430
+    ]
+   ],
+   "painted_px": 687,
+   "cleared_px": 643,
+   "enlargement": 2.0,
+   "enlargement_method": "PIL Lanczos, RGBA, after the cut-out",
+   "alpha_box_in_crop": [
+    38,
+    55,
+    387,
+    500
+   ],
+   "scale": 2.0,
+   "canvas": 1024,
+   "placed_at": [
+    163,
+    67
+   ],
+   "content": [
+    698,
+    890
+   ],
+   "bytes": 743964,
+   "sha256": "54e99d305a5ed2bed1d0c097db09596840c044de0096b6b029f09af99f8f1f7c"
+  },
+  "front_noprop.png": {
+   "status": "ALTERED working input made by us from the approved picture; NOT an approved picture",
+   "from": "P2",
+   "what": "toothpick taken out of the whole-body front view",
+   "method": "cleared over the backdrop; OpenCV Telea inpaint radius 5 where it lies over the man",
+   "mask_poly_sheet_px": [
+    [
+     503,
+     413
+    ],
+    [
+     511,
+     414
+    ],
+    [
+     546,
+     437
+    ],
+    [
+     545,
+     442
+    ],
+    [
+     538,
+     441
+    ],
+    [
+     505,
+     422
+    ]
+   ],
+   "mask_grow_px": 3,
+   "over_the_man": "all",
+   "painted_px": 796,
+   "cleared_px": 0,
+   "enlargement": 1.0,
+   "alpha_box_in_crop": [
+    45,
+    56,
+    667,
+    1649
+   ],
+   "scale": 1.0,
+   "canvas": 1736,
+   "placed_at": [
+    557,
+    71
+   ],
+   "content": [
+    622,
+    1593
+   ],
+   "bytes": 1732855,
+   "sha256": "9d15e808c3f30e36f2bb0a72b897adea1caa457774e025c4c39a8ceffc206606"
   }
  }
 }

@@ -67,7 +67,191 @@
     1200,
     892
    ],
-   "head_side_cut_row": 600
+   "head_side_cut_row": 600,
+   "prop_edits": {
+    "head_front_mirror": {
+     "what": "cigar taken out of the rest face; lips closed by the mirror of his other mouth corner",
+     "poly": [
+      [
+       632,
+       512
+      ],
+      [
+       660,
+       497
+      ],
+      [
+       740,
+       500
+      ],
+      [
+       830,
+       512
+      ],
+      [
+       872,
+       535
+      ],
+      [
+       874,
+       570
+      ],
+      [
+       858,
+       590
+      ],
+      [
+       800,
+       588
+      ],
+      [
+       700,
+       572
+      ],
+      [
+       650,
+       560
+      ],
+      [
+       630,
+       540
+      ]
+     ],
+     "grow": 14,
+     "rows_for_axis": [
+      470,
+      474,
+      478,
+      482,
+      486,
+      490
+     ]
+    },
+    "front_mirror": {
+     "what": "cigar taken out of the whole-body front view (the laughing mouth stays open; its hidden corner is the mirror of the other corner)",
+     "poly": [
+      [
+       520,
+       368
+      ],
+      [
+       580,
+       364
+      ],
+      [
+       630,
+       366
+      ],
+      [
+       652,
+       378
+      ],
+      [
+       654,
+       395
+      ],
+      [
+       645,
+       406
+      ],
+      [
+       600,
+       404
+      ],
+      [
+       540,
+       400
+      ],
+      [
+       520,
+       392
+      ]
+     ],
+     "grow": 8,
+     "rows_for_axis": [
+      340,
+      344,
+      348,
+      352
+     ]
+    },
+    "side_paint": {
+     "what": "cigar taken out of the side view; the mouth in this view is open (laugh) and stays open",
+     "poly": [
+      [
+       1378,
+       383
+      ],
+      [
+       1392,
+       378
+      ],
+      [
+       1440,
+       388
+      ],
+      [
+       1462,
+       395
+      ],
+      [
+       1468,
+       410
+      ],
+      [
+       1462,
+       424
+      ],
+      [
+       1440,
+       424
+      ],
+      [
+       1390,
+       412
+      ],
+      [
+       1380,
+       400
+      ]
+     ],
+     "grow": 4
+    },
+    "back_paint": {
+     "what": "cigar stub that shows past the neck taken out of the back view",
+     "poly": [
+      [
+       1808,
+       410
+      ],
+      [
+       1822,
+       402
+      ],
+      [
+       1841,
+       400
+      ],
+      [
+       1841,
+       420
+      ],
+      [
+       1836,
+       436
+      ],
+      [
+       1818,
+       436
+      ],
+      [
+       1808,
+       425
+      ]
+     ],
+     "grow": 4
+    }
+   }
   },
   "vince": {
    "turnaround": "P2",
@@ -101,7 +285,127 @@
     1200,
     892
    ],
-   "head_side_cut_row": 560
+   "head_side_cut_row": 560,
+   "prop_edits": {
+    "head_front_paint": {
+     "what": "toothpick taken out of the rest face",
+     "poly": [
+      [
+       642,
+       560
+      ],
+      [
+       652,
+       562
+      ],
+      [
+       708,
+       598
+      ],
+      [
+       706,
+       604
+      ],
+      [
+       696,
+       602
+      ],
+      [
+       645,
+       572
+      ],
+      [
+       640,
+       566
+      ]
+     ],
+     "grow": 4,
+     "over": "all"
+    },
+    "front_paint": {
+     "what": "toothpick taken out of the whole-body front view",
+     "poly": [
+      [
+       503,
+       413
+      ],
+      [
+       511,
+       414
+      ],
+      [
+       546,
+       437
+      ],
+      [
+       545,
+       442
+      ],
+      [
+       538,
+       441
+      ],
+      [
+       505,
+       422
+      ]
+     ],
+     "grow": 3,
+     "over": "all"
+    },
+    "side_paint": {
+     "what": "toothpick taken out of the side view",
+     "poly": [
+      [
+       1054,
+       436
+      ],
+      [
+       1062,
+       433
+      ],
+      [
+       1098,
+       412
+      ],
+      [
+       1106,
+       414
+      ],
+      [
+       1104,
+       421
+      ],
+      [
+       1075,
+       434
+      ],
+      [
+       1056,
+       441
+      ]
+     ],
+     "grow": 6,
+     "over": [
+      [
+       1077,
+       406
+      ],
+      [
+       1112,
+       406
+      ],
+      [
+       1112,
+       430
+      ],
+      [
+       1077,
+       430
+      ]
+     ]
+    }
+   }
   },
   "donnie": {
    "turnaround": "P3",

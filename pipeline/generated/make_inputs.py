@@ -103,7 +103,7 @@ def do_man(man):
                            "sha256_of_copy": sha(os.path.join(CFG["copies_dir"], k + ".png"))} for k in (c["turnaround"], c["faces"])},
            "side_view_shows_his": c["side"], "files": {}}
     sheet = []
-    side_alpha = None
+    kept = {}
     for view, box in c["views"].items():
         x0, y0, x1, y1 = box
         crop = P[y0:y1, x0:x1]
@@ -123,7 +123,8 @@ def do_man(man):
         if view == "front": r["arms"] = arm_gaps(a)
         rec["files"][name + ".png"] = r
         sheet.append((name, canvas))
-        if view == "side": side_keep = (crop, a, (x0, y0))
+        kept[view] = (crop, a, (x0, y0))
+        if view == "side": side_keep = kept[view]
     # head, front: the rest face = top-left of the four-face sheet
     x0, y0, x1, y1 = c["head_front_box"]
     crop = F[y0:y1, x0:x1]
@@ -143,6 +144,8 @@ def do_man(man):
                                       "enlargement": hf_scale, "enlargement_method": "PIL Lanczos, RGBA, after the cut-out" if hf_scale != 1.0 else "none", "bust_cut_by_the_sheet_at_bottom": True, "white_part_fixes": hf_notes, **place}
     sheet.append(("head_front", canvas))
     head_front = (crop, a)
+    if c.get("prop_edits", {}).get("head_front_mirror"): c["prop_edits"]["head_front_mirror"]["scale"] = hf_scale
+    if c.get("prop_edits", {}).get("head_front_paint"): c["prop_edits"]["head_front_paint"]["scale"] = hf_scale
     # head, side: from the turnaround's side view, cut on a level line below the collar, enlarged 2x (Lanczos)
     crop, a, org = side_keep
     cut = c["head_side_cut_row"] - org[1]
@@ -157,7 +160,7 @@ def do_man(man):
     sheet.append((hname[:-4], canvas))
     # prop-free working inputs (ALTERED, not approved pictures)
     if c.get("prop"):
-        for nm, cv_, info in edits.prop_free(man, c, head_front, (hs_rgb, hs_a, org), P, F):
+        for nm, cv_, info in edits.prop_free(man, c, head_front, (hs_rgb, hs_a, org), P, F, kept):
             Image.fromarray(cv_).save(os.path.join(out, nm + ".png"), optimize=True)
             rec["files"][nm + ".png"] = info
             sheet.append((nm, cv_))
