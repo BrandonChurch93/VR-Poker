@@ -27,6 +27,7 @@ import {
   buildPullCordGeometry,
   calendarMaterial,
   cratesMaterial,
+  disposeRoomSurfaceTextures,
   doorFrameMaterial,
   fanRodMaterial,
   fanRotorMaterial,
@@ -610,5 +611,70 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz);
   };
 
-  return { draw, parts };
+  let disposed = false;
+  const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
+    const geometries = new Set<THREE.BufferGeometry>([
+      lampGeoms.outer,
+      lampGeoms.inside,
+      lampGeoms.bulb,
+      fanTassel.geometry,
+      pull.geometry,
+      phoneCradle.geometry,
+      beadsRail.geometry,
+    ]);
+    const materials = new Set<THREE.Material>([
+      plain,
+      bulbGlow.material,
+      tubeGlow.material,
+      fanRotorMat,
+      fanTasselMat,
+      enamel,
+      insideGlow.material,
+      pullMat,
+      phoneCradleMat,
+      beadsRailMat,
+      ...bakedOf.values(),
+    ]);
+    const collect = (root: THREE.Object3D): void => {
+      root.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (mesh.geometry) geometries.add(mesh.geometry);
+        if (mesh.material) {
+          for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(m);
+        }
+      });
+    };
+    for (const g of Object.values(parts)) {
+      collect(g);
+      g.removeFromParent();
+    }
+    if (bench) {
+      collect(bench.group);
+      bench.group.removeFromParent();
+    }
+    for (const srcMesh of shapes.meshes.values()) {
+      if (srcMesh.geometry) geometries.add(srcMesh.geometry);
+      if (srcMesh.material) {
+        for (const m of Array.isArray(srcMesh.material) ? srcMesh.material : [srcMesh.material]) materials.add(m);
+      }
+    }
+    curtain.dispose();
+    for (const geo of geometries) geo.dispose();
+    for (const mat of materials) mat.dispose();
+    light?.map.dispose();
+    disposeRoomSurfaceTextures();
+    lights.group.traverse((obj) => {
+      const l = obj as THREE.Light & { shadow?: { map?: { dispose(): void } | null } };
+      if (l.isLight) {
+        l.shadow?.map?.dispose();
+        l.dispose();
+      }
+    });
+    lights.wide.dispose();
+    lights.group.removeFromParent();
+  };
+
+  return { draw, dispose, parts };
 };

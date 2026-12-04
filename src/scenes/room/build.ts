@@ -40,6 +40,8 @@ interface Lit {
 
 export interface RoomDrawing {
   draw(world: Readonly<World>, frame: FrameInfo): void;
+  /** Releases every Three.js geometry, material, texture, and scene node owned by this drawing. */
+  dispose(): void;
   /** The groups, by part id, for a test or a harness to look at. */
   parts: Record<string, THREE.Object3D>;
 }
@@ -279,5 +281,26 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
     for (const sheet of sheets) (sheet.mesh.material as THREE.MeshBasicMaterial).opacity = flagged ? 0.6 : 0.07;
   };
 
-  return { draw, parts: still };
+  let disposed = false;
+  const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    for (const g of Object.values(still)) {
+      g.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (mesh.geometry) geometries.add(mesh.geometry);
+        if (mesh.material) {
+          for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) materials.add(m);
+        }
+      });
+      g.removeFromParent();
+    }
+    for (const l of lit) materials.add(l.material);
+    for (const geo of geometries) geo.dispose();
+    for (const mat of materials) mat.dispose();
+  };
+
+  return { draw, dispose, parts: still };
 };

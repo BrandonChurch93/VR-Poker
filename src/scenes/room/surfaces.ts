@@ -12,6 +12,9 @@ import { beads, door, fan, lamp, places, shelf, shell, wallRelief } from "./layo
  * peach bias or harsh dark gray blotches under Join 37's G3 working grade.
  * Pass 6 softens peel-patch contrast with warmer ochre-taupe exposed plaster, feathered edges,
  * and gentle multi-scale vertical age/damp streaking at neutral mean luminance (within +/- 1 L* of Pass 4/5).
+ * Pass 7 adds gentle architectural corner AO along vertical wall-to-wall intersections
+ * (xLeft/xRight meeting zBack/zOutside) and soft lower-wall scuff/age patina above the baseboard,
+ * strictly modulated with surface albedo (zero self-emission under ?lamp=0).
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -33,6 +36,7 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
 
   const extra = {
     uWallGeom: { value: new THREE.Vector4(wallRelief.baseboardHigh, shell.ceiling, shell.zBack, 0) },
+    uWallBounds: { value: new THREE.Vector4(shell.xLeft, shell.xRight, shell.zBack, shell.zOutside) },
   };
   Object.assign(u, extra);
 
@@ -44,7 +48,8 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
       .replace(
         "#include <common>",
         `#include <common>
-uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
+uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused
+uniform vec4 uWallBounds; // xLeft, xRight, zBack, zOutside`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -63,6 +68,19 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
     float mottle2 = sin(wallU * 17.3 - wallV * 13.7) * cos(wallV * 19.1 + wallU * 11.3);
     float patina = 1.0 + 0.036 * mottle1 + 0.020 * mottle2;
     float isVertWall = 1.0 - smoothstep(0.6, 0.9, abs(wNormal.y));
+    float inMainRoom = step(zBack - 0.03, wRoom.z);
+    // Architectural corner AO along vertical wall-to-wall intersections (xLeft/xRight meeting zBack/zOutside)
+    float distZ = min(abs(wRoom.z - uWallBounds.z), abs(wRoom.z - uWallBounds.w));
+    float distX = min(abs(wRoom.x - uWallBounds.x), abs(wRoom.x - uWallBounds.y));
+    float isSideWall = smoothstep(0.35, 0.65, abs(wNormal.x));
+    float cornerDist = mix(distX, distZ, isSideWall);
+    float cornerMask = isVertWall * inMainRoom;
+    float cornerTight = pow(1.0 - smoothstep(0.0, 0.22, cornerDist), 1.6);
+    float cornerBroadSide = pow(1.0 - smoothstep(0.0, 1.45, cornerDist), 1.35);
+    float cornerBroadBack = pow(1.0 - smoothstep(0.0, 0.85, cornerDist), 1.6);
+    float cornerAO = cornerMask * (0.19 * cornerTight + mix(0.045 * cornerBroadBack, 0.26 * cornerBroadSide, isSideWall));
+    // Gentle mid-wall tonal lift away from corners to preserve broad corner-to-center falloff & mean luminance
+    float centerLift = cornerMask * smoothstep(0.35, 1.45, cornerDist) * 0.042;
     // Gentle multi-scale vertical age/damp/smoke streaking descending on upper/mid walls (matches V2 ref)
     float streakBroad = 0.5 + 0.5 * sin(wallU * 3.1 + sin(wallU * 1.3) * 1.4 + wallV * 0.45);
     float streakMed = sin(wallU * 8.4 + sin(wallU * 2.5) * 1.8 + wallV * 0.30);
@@ -73,9 +91,12 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
       + 0.38 * smoothstep(0.35, 0.95, streakMed)
       + 0.20 * smoothstep(0.45, 0.96, streakFine)
     );
-    // Gentle lower-wall scuffing near dado/chair-rail & baseboard (y < 1.15 m)
-    float scuffNoise = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
-    float lowerScuff = isVertWall * (1.0 - smoothstep(0.15, 1.15, wallV)) * smoothstep(0.55, 0.92, scuffNoise);
+    // Soft lower-wall scuffing & warm age patina rising gently above baseboard molding (bbH..0.95 m)
+    float lowerZone = cornerMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
+    float scuffBroad = 0.5 + 0.5 * sin(wallU * 5.2 + sin(wallV * 6.5) * 1.1) * cos(wallU * 2.9 - wallV * 4.2);
+    float scuffFine = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
+    float lowerScuff = lowerZone * (0.48 * smoothstep(0.32, 0.88, scuffBroad) + 0.52 * smoothstep(0.50, 0.92, scuffFine));
+    float lowerPatinaGrad = cornerMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
     // Softly feathered plaster peel rim & subtle recessed edge (no harsh dark gray cutout)
     float peelEdge = exp(-pow((wTone - 0.48) / 0.17, 2.0)) * isVertWall;
     float peelShadow = exp(-pow((wTone - 0.64) / 0.17, 2.0)) * isVertWall;
@@ -83,9 +104,12 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)
     float aboveBbShadow = smoothstep(bbH - 0.002, bbH + 0.008, wallV) * (1.0 - smoothstep(bbH + 0.008, bbH + 0.042, wallV)) * step(zBack - 0.015, wRoom.z);
     float crownShadow = smoothstep(ceilY - 0.075, ceilY - 0.004, wallV) * (1.0 - smoothstep(0.50, 0.80, abs(wNormal.y)));
-    diffuseColor.rgb *= patina * (1.0 - 0.055 * lowerScuff - 0.032 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
-    // Warm umber-ochre vertical age/damp streaking (softly darkens with warm undertone)
-    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.915, 0.895, 0.855), streakMask * 0.82);
+    diffuseColor.rgb *= patina * (1.0 + centerLift - 0.085 * lowerScuff - 0.032 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
+    // Architectural corner AO & soft lower-wall age patina (warm umber-ochre shadow undertone, pure albedo modulation)
+    diffuseColor.rgb *= vec3(1.0 - cornerAO * 0.95, 1.0 - cornerAO * 1.00, 1.0 - cornerAO * 1.06);
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.89, 0.86, 0.81), lowerPatinaGrad);
+    // Warm umber-ochre vertical age/damp streaking (neutral-centered around Pass 4/5 upper-wall mean luminance)
+    diffuseColor.rgb *= mix(vec3(1.042, 1.038, 1.032), vec3(0.945, 0.925, 0.885), streakMask * 0.82);
     // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 1.03, 0.97) + vec3(0.006, 0.005, 0.003), peelCore * 0.30);
     diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(0.011, 0.009, 0.006), peelEdge * 0.18);
@@ -160,7 +184,7 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.walls.baked.v4";
+  material.customProgramCacheKey = () => "world.room.walls.baked.v5";
   return material;
 };
 
@@ -1131,6 +1155,9 @@ export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   ];
   const fob = new THREE.LatheGeometry(fobPts, segs);
   const merged = mergeGeometries([collar, cord, fob], false);
+  collar.dispose();
+  cord.dispose();
+  fob.dispose();
   if (!merged) throw new Error("room: failed to merge fan tassel geometry");
   merged.computeBoundingBox();
   merged.computeBoundingSphere();
@@ -1194,6 +1221,8 @@ export const buildPullCordGeometry = (tier: Tier): THREE.BufferGeometry => {
   cord.computeVertexNormals();
 
   const merged = mergeGeometries([cone, cord], false);
+  cone.dispose();
+  cord.dispose();
   if (!merged) throw new Error("room: failed to merge pull cord geometry");
   merged.computeBoundingBox();
   merged.computeBoundingSphere();
@@ -2090,4 +2119,12 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
   };
   material.customProgramCacheKey = () => "world.room.radio.baked.v2";
   return material;
+};
+
+/** Disposes and clears all procedural textures owned by room surface materials. */
+export const disposeRoomSurfaceTextures = (): void => {
+  for (const tex of bottleLabelTextures.values()) tex.dispose();
+  bottleLabelTextures.clear();
+  for (const tex of calendarTextures.values()) tex.dispose();
+  calendarTextures.clear();
 };
