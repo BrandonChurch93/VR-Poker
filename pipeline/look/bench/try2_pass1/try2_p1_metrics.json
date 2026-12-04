@@ -1,0 +1,25 @@
+{
+  "commit": "e8fb1106",
+  "front_sil_left_max_px": 37.0,
+  "front_sil_left_rms_px": 11.75,
+  "front_sil_right_max_px": 210.0,
+  "front_sil_right_rms_px": 97.23,
+  "side_back_max_px": 34.68,
+  "side_back_rms_px": 5.33,
+  "side_front_max_px": 60.37,
+  "side_front_rms_px": 11.65,
+  "side_named_px": {
+    "forehead_fullest": 5.58,
+    "brow": -6.62,
+    "nose_root": -0.15,
+    "nose_tip": -8.25,
+    "nose_base": -0.9,
+    "back_of_skull": -3.0
+  },
+  "side_over_8px": [
+    {
+      "point": "nose_tip",
+      "err_px": -8.25
+    }
+  ]
+}
