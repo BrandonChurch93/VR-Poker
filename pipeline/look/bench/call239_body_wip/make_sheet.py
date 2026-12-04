@@ -300,7 +300,7 @@ def main() -> None:
                 f"box={p1_box_ov}, uniform scale={p1_ov_scale:.4f} (sx==sy)",
             ),
         ],
-        "Call 252 (M162) — Sal Body Overview (Uniform Scale, Join 37 Light + G3)",
+        "Call 265 (M172, Pass 23) — Sal Body Overview (Uniform Scale)",
         footer_rows,
     )
     sheet_ov.save(OUT / "sheet_overview.png")
@@ -346,7 +346,7 @@ def main() -> None:
         ],
         "Shoulders' Line at 2x (continuous slope, viewer-right sleeve-head smoothed)",
     )
-    vstack([row_chest, row_sh], "Call 252 (M162) — Chest & Shoulders 2x Verification").save(
+    vstack([row_chest, row_sh], "Call 265 (M172, Pass 23) — Chest & Shoulders 2x Verification").save(
         OUT / "sheet_chest_shoulders_2x.png"
     )
 
@@ -372,7 +372,7 @@ def main() -> None:
     b_lapR = pair_3x((1430, 640, 1600, 850), "Right Lapel, Notch & Pocket Square")
     b_col = pair_3x((1270, 640, 1450, 710), "Collar Under Chin")
     b_full = pair_3x((1200, 620, 1540, 900), "Full Chest Front (Collar Points, Tie Under Vest V, Waistcoat)")
-    vstack([b_lapL, b_lapR, b_col, b_full], "Call 252 (M162) — Exact 3x Chest Boxes Verification").save(
+    vstack([b_lapL, b_lapR, b_col, b_full], "Call 265 (M172, Pass 23) — Exact 3x Chest Boxes Verification").save(
         OUT / "sheet_chest_3x.png"
     )
 
@@ -426,7 +426,7 @@ def main() -> None:
         ],
         "M154 pt 5 — Viewer-Right Cuff Close-Up at 3x",
     )
-    vstack([row_vl, row_vr, row_cuff_r], "Call 252 (M162) — Forearms, Elbows & Cuffs Verification").save(
+    vstack([row_vl, row_vr, row_cuff_r], "Call 265 (M172, Pass 23) — Forearms, Elbows & Cuffs Verification").save(
         OUT / "sheet_arms_cuffs_2x.png"
     )
 
@@ -455,7 +455,7 @@ def main() -> None:
                 f"deal3_worst.film.png | box={act_box}, scale=1.0000 (sx==sy)",
             ),
         ],
-        "Call 252 (M162 pt 8a-b) — Worst-Step Seat Stills (sip.3, ask-for-cards.2, deal.3)",
+        "Call 265 (M172, Pass 23) — Worst-Step Seat Stills (sip.3, ask-for-cards.2, deal.3)",
     )
     sheet_worst.save(OUT / "sheet_worst_stills.png")
 
@@ -527,7 +527,7 @@ def main() -> None:
         "Built Rest Frame at 4x with V1 Trace Overlaid (v1_rest.film.png)",
         f"box={ov_box}, uniform scale=4.0000 (sx==sy) | V1 lines overlaid + magenta X = Built detected edges",
     )
-    sheet_1h = vstack([t_v1_4x, t_bt_4x], "Call 252 (M162 pt 1h) — 4x V1 Trace & Built Rest-Frame Overlay (Rows 700..840)")
+    sheet_1h = vstack([t_v1_4x, t_bt_4x], "Call 265 (M172, Pass 23) — 4x V1 Trace & Built Rest-Frame Overlay (Rows 700..840)")
     # Append footer lines under sheet_1h
     ftr_h = len(overlay_footer) * 22 + 24
     sheet_1h_full = Image.new("RGB", (sheet_1h.width, sheet_1h.height + ftr_h), (10, 10, 14))
@@ -618,7 +618,7 @@ def main() -> None:
     film_sha = sha256_file(GLB_FILM)
     rec_sha = sha256_file(REC_FILM)
     metrics = {
-        "call": "Call 252 (M162) on top of 15e28b53 + Join 37 (main)",
+        "call": "Call 265 (M172, Pass 23) on top of 43427b1f (agent/blender-sal)",
         "widthGate": {
             "rule": "mended pixel-edge rule on built seat frame against V1 true spans (M162 pt 1g, no curtain-bead bridging)",
             "v1ReferenceFile": str(REF_V1.relative_to(ROOT)),
