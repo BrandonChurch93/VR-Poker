@@ -626,6 +626,15 @@
    "hairs": {
     "tileMm": 34,
     "slantMm": 3.0
+   },
+   "follow": {
+    "patches": 1,
+    "blend": 1.0,
+    "steerToU": 0.7,
+    "steerHalfSpanMm": 34,
+    "steerAboveMouthMm": 2.0,
+    "evenRounds": 0,
+    "evenPower": 4.0
    }
   }
  },

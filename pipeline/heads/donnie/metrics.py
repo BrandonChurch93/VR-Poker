@@ -168,6 +168,9 @@ def main():
         ufi[i] = fi; uw[i] = (1 - v - w, v, w)
         on_lip[i] = abs(q[0]) <= span and h.z > D["mouthLineMm"] + 2.0
     M["mustache"] = dict(points=len(mu["P"]), pointsOverUpperLip=int(on_lip.sum()), pointsHangingPastTheLip=int((~on_lip).sum()))
+    mu_rest = depth_inside(rest_bvh, mu["P"])[0]          # plus = under the skin (its edge is tucked in), minus = standing off it
+    mu_out = mu_rest < -TOL; mu_edge = mu_rest > 0
+    worst_under = (None, 0, 0.0); worst_lift = (None, 0.0)
 
     per = {}
     through = []
@@ -205,12 +208,29 @@ def main():
         s_on = float(sl[on_lip].max()) if on_lip.any() else 0.0
         s_off = float(sl[~on_lip].max()) if (~on_lip).any() else 0.0
         row["mustacheSlideOnLipMm"] = round(s_on, 2)
+        # does the skin come out through the mustache (a point of it that stood off the skin now lies under it), and
+        # does its tucked edge over the lip lift clear of the skin
+        mdep = depth_inside(bvh, mu["P"] + dm)[0]
+        und = mu_out & (mdep > TOL)
+        if und.any():
+            row["mustachePointsUnderSkin"] = dict(points=int(und.sum()), deepestMm=round(float(mdep[und].max()), 2))
+            if mdep[und].max() > worst_under[2]:
+                worst_under = (name, int(und.sum()), float(mdep[und].max()))
+        lift = mu_edge & on_lip
+        if lift.any():
+            gap = float((-mdep[lift]).max())
+            row["mustacheEdgeLiftMm"] = round(max(gap, 0.0), 2)
+            if gap > worst_lift[1]:
+                worst_lift = (name, gap)
         if s_on > worst_slide[1]:
             worst_slide = (name, s_on)
         if s_off > worst_hang[1]:
             worst_hang = (name, s_off)
         per[name] = row
     M["mustache"].update(worstSlideOnTheLipMm=round(worst_slide[1], 2), worstSlideShape=worst_slide[0],
+                         skinComesThrough=dict(worstShape=worst_under[0], points=worst_under[1], deepestMm=round(worst_under[2], 2),
+                                               shapes=sorted(n for n, r in per.items() if "mustachePointsUnderSkin" in r)),
+                         edgeOverTheLipLiftsClearMm=round(worst_lift[1], 2), edgeLiftShape=worst_lift[0],
                          hangingEndsWorstPartingFromSkinBeneathMm=round(worst_hang[1], 2), hangingEndsWorstShape=worst_hang[0],
                          hangingNote="the ends hang past the corners of the mouth; they are stuck to the upper lip and cheek, not to the skin under them, which drops with the jaw")
     # lids closed fully?

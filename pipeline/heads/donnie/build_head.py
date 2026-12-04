@@ -750,6 +750,58 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
     return out
 
 
+def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
+    """A piece of clay stuck on skin that stretches under it (the mustache on the upper lip). Stuck point by
+    point it would stretch with the lip; held as one stiff lump it would slide where the lip stretches. It is
+    cut, in thought, into `patches` overlapping lengths along each half; in every shape each length is moved as
+    a stiff body (a turn and a step, no change of size) to where the skin under it went, as nearly as a stiff
+    body can, and each point takes a smooth mix of the lengths beside it. One length a half = no stretch at all
+    and the most slide; many = less slide, more stretch. Only the points over the upper lip steer; the ends
+    that hang past the corners of the mouth go with the last length."""
+    f = spec["follow"]
+    tri = np.array([b[0] for b in binds]); w = np.array([b[1] for b in binds])
+    under = (skin.P[tri] * w[:, :, None]).sum(1)
+    steer = ((np.abs(under[:, 0]) <= f["steerHalfSpanMm"]) & (under[:, 2] > D["mouthLineMm"] + f["steerAboveMouthMm"])).astype(float) + 1e-4
+    per = nu * nv
+    halves = len(V) // per
+    u = (np.arange(len(V)) % per) // nv / (nu - 1.0)            # 0 at the parting, 1 at the hanging end
+    half = np.arange(len(V)) // per
+    K = f["patches"]
+    cen = np.linspace(0, f["steerToU"], K) if K > 1 else np.array([0.0])
+    sig = f["blend"] * (cen[1] - cen[0]) if K > 1 else 1.0
+    Wk = np.exp(-0.5 * ((u[:, None] - cen[None, :]) / sig) ** 2) if K > 1 else np.ones((len(V), 1))
+    Wk /= Wk.sum(1, keepdims=True)
+    Wfit = np.exp(-0.5 * ((u[:, None] - cen[None, :]) / (sig * f.get("fitWide", 1.0))) ** 2) if K > 1 else np.ones((len(V), 1))
+    out = {}
+    for name, d in core["shapes"].items():
+        g = (d[tri] * w[:, :, None]).sum(1)
+        if np.abs(g).max() < floor:
+            continue
+        T = V + g
+        X = np.zeros_like(V)
+        for h in range(halves):
+            m = half == h
+            for k in range(K):
+                w0 = steer[m] * Wfit[m, k]
+                ww = w0 / w0.sum()
+                for it in range(1 + f.get("evenRounds", 0)):         # then lean on the points left furthest behind, so the worst slide is the least it can be
+                    a, b = (V[m] * ww[:, None]).sum(0), (T[m] * ww[:, None]).sum(0)
+                    H = ((V[m] - a) * ww[:, None]).T @ (T[m] - b)
+                    U, S, Vt = np.linalg.svd(H)
+                    sgn = np.sign(np.linalg.det(Vt.T @ U.T))
+                    R = Vt.T @ np.diag([1, 1, sgn]) @ U.T
+                    Y = (V[m] - a) @ R.T + b
+                    res = np.linalg.norm(Y - T[m], axis=1)
+                    ww = w0 * (res + 1e-3 * (res.max() + 1e-9)) ** f.get("evenPower", 4.0)
+                    ww = ww / ww.sum()
+                X[m] += Wk[m, k][:, None] * Y
+        o = X - V
+        o[np.linalg.norm(o, axis=1) < floor] = 0
+        if np.abs(o).max() > 0:
+            out[name] = o
+    return out
+
+
 # ------------------------------------------------------------------------ hair
 class HairFlow:
     """where a point of the hair sits in the flow of the strands. A strand is where the hair meets a flat sheet
@@ -1295,7 +1347,10 @@ def build(tier, out_dir, core, record):
     for nm, spec in D["pieces"].items():
         nu, nv = tp["pieceGrid"][nm]
         V, F, binds, puv = lay_pieces(skin, spec, nu, nv)
-        sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
+        if "follow" in spec:
+            sh = stiff_ride(skin, V, binds, core, spec, nu, nv)
+        else:
+            sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
         lay_uv(made[nm], puv)
