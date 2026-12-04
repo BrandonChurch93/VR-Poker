@@ -2813,6 +2813,15 @@ def apply_pass19_step3_rest_sculpt(H):
         w_cor = _sm(0.020, 0.032, ax) * (1.0 - _sm(0.046, 0.068, ax)) * _sm(-0.084, -0.074, z) * (1.0 - _sm(-0.062, -0.052, z)) * w_my
         Q[:, 1] += 0.0028 * w_cor
 
+        # --- Step 3(d): F1 vertical chin dimple / cleft at midline chin pad ---
+        w_chin_y = 1.0 - _sm(-0.018, 0.002, y)
+        w_dimple_z = np.exp(-(((z - (-0.108)) / 0.0095) ** 2))
+        w_dimple_x = np.exp(-((ax / 0.0048) ** 2))
+        w_pad_x = np.exp(-(((ax - 0.0110) / 0.0065) ** 2))
+        # Indent vertical cleft (+Y = inward) and cushion the flanking chin pads (-Y = outward)
+        Q[:, 1] += 0.0072 * w_dimple_x * w_dimple_z * w_chin_y
+        Q[:, 1] -= 0.0020 * w_pad_x * w_dimple_z * w_chin_y
+
         return Q
 
     V = H["verts"].copy()
