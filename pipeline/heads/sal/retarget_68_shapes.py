@@ -1263,6 +1263,7 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
 
     # 1. Preserve the ICT-FaceKit mouth opening & upper/lower lip roll cleanly so lip thickness
     #    and outward normal winding are NEVER crushed (guarantees tests/look.lip.test.ts = 0 px!).
+    has_glb_target = target_form.get("brows_verts") is not None
     mouth_inner = (
         skin
         & (np.abs(W[:, 0]) < 0.048)
@@ -1270,18 +1271,19 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         & (W[:, 2] < -0.042)
         & ((W[:, 1] > -0.015) | (N0[:, 1] > 0.10))
     )
-    nose_tip_overhang = (
-        (1.0 - _smooth(0.020, 0.032, np.abs(W[:, 0])))
-        * _smooth(-0.056, -0.046, W[:, 2])
-        * _smooth(-0.036, -0.044, W[:, 1])
-    )
+    # In .glb mode (e.g. Pass 11's hanging P1 nose bulb reaching down to z = -56 mm),
+    # keep mouth_preserve strictly below the nose bulb (z < -56 mm) while leaving legacy
+    # base-B mouth_preserve (-48..-28 mm) untouched.
+    if has_glb_target:
+        mouth_z_top = 1.0 - _smooth(-0.062, -0.055, W[:, 2])
+    else:
+        mouth_z_top = 1.0 - _smooth(-0.048, -0.028, W[:, 2])
     mouth_preserve = (
         skin.astype(np.float64)
         * (1.0 - _smooth(0.032, 0.062, np.abs(W[:, 0])))
         * _smooth(-0.104, -0.082, W[:, 2])
-        * (1.0 - _smooth(-0.048, -0.028, W[:, 2]))
+        * mouth_z_top
         * _smooth(0.025, -0.008, W[:, 1])
-        * (1.0 - nose_tip_overhang)
     )
     mouth_preserve = np.where(mouth_inner, 1.0, mouth_preserve)
 
@@ -1338,6 +1340,20 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
 
     # 3. Fold-proof radial ray-cast projection onto target_form, smoothly blending into
     #    preserved eye rings & coherent mouth unit (zero tangential sliding -> zero folds!)
+    #    In .glb mode (Pass 11), gently droop ICT's higher nose-tip rays downward by ~8.5 mm
+    #    so ICT's dense nose-tip vertices wrap cleanly around Pass 11's round hanging P1 nose bulb
+    #    (z = -34..-56 mm) instead of pinching into a sharp beak.
+    nose_droop_z = np.zeros(len(W), dtype=np.float64)
+    if has_glb_target:
+        nose_droop_z = (
+            -0.0085
+            * skin.astype(np.float64)
+            * (1.0 - mouth_preserve)
+            * (1.0 - eye_preserve)
+            * np.exp(-0.5 * (W[:, 0] / 0.022) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.038)) / 0.014) ** 2)
+            * _smooth(-0.010, -0.028, W[:, 1])
+        )
     W_proj = W.copy()
     for i in sk_idx:
         p = W[i]
@@ -1347,7 +1363,9 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         if w_keep >= 0.999:
             W_proj[i] = p + (mouth_shift if w_m >= w_e else 0.0)
             continue
-        q = _ray_target(p)
+        p_ray = p.copy()
+        p_ray[2] += float(nose_droop_z[i])
+        q = _ray_target(p_ray)
         if q is None:
             continue
         p_ref = p + mouth_shift * (w_m / max(w_keep, 1e-6)) if w_m > 0.0 else p
