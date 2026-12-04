@@ -1,0 +1,720 @@
+{
+  "after_commit": "235666f4",
+  "all_records_clean": true,
+  "records": {
+    "room_faults_003_009/before_v1_film.png.record.json": {
+      "commit": "11aab654",
+      "clean": true
+    },
+    "room_props_pass4/after_v1_film.png.record.json": {
+      "commit": "f4ca2338",
+      "clean": true
+    },
+    "room_props_pass5/after_v1_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_v2_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass6/after_v1_film.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v1_rough.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v2_film.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v2_rough.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v2_lamp0_film.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v3_film.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    },
+    "room_props_pass6/after_v3_rough.png.record.json": {
+      "commit": "235666f4",
+      "clean": true
+    }
+  },
+  "m161_invariants": {
+    "lamp_dome_mean_abs_diff_rgb": 0.319,
+    "lamp_dome_max_abs_diff_rgb": 7.0,
+    "dartboard_right_half_mean_abs_diff_rgb": 3.308,
+    "dartboard_right_half_max_abs_diff_rgb": 25.0
+  },
+  "m161_lamp_pass": true,
+  "v1_upper_wall_invariance": {
+    "box": [
+      2040,
+      120,
+      2480,
+      420
+    ],
+    "pass4_f4ca2338": {
+      "mean_rgb": [
+        177.4,
+        127.7,
+        97.4
+      ],
+      "median_rgb": [
+        165.0,
+        121.0,
+        91.0
+      ],
+      "mean_lab": [
+        57.43,
+        15.48,
+        24.15
+      ]
+    },
+    "pass5_1e0e755a": {
+      "mean_rgb": [
+        177.3,
+        127.6,
+        97.4
+      ],
+      "median_rgb": [
+        165.0,
+        121.0,
+        91.0
+      ],
+      "mean_lab": [
+        57.4,
+        15.47,
+        24.16
+      ]
+    },
+    "pass6_after": {
+      "mean_rgb": [
+        176.5,
+        126.5,
+        95.9
+      ],
+      "median_rgb": [
+        163.0,
+        120.0,
+        88.0
+      ],
+      "mean_lab": [
+        57.0,
+        15.57,
+        24.48
+      ]
+    },
+    "delta_L_vs_pass4": -0.43,
+    "delta_L_vs_pass5": -0.4,
+    "pass_within_1L": true
+  },
+  "v2_right_wall_peel_softening": {
+    "box": [
+      1700,
+      50,
+      2650,
+      520
+    ],
+    "v2_ref": {
+      "mean_lab": [
+        57.39,
+        12.88,
+        23.65
+      ],
+      "std_L": 5.09,
+      "p2_p5_p25_p50_p75_p95_L": [
+        46.88,
+        48.57,
+        53.18,
+        58.91,
+        61.58,
+        63.46
+      ],
+      "peel_contrast_p50_minus_p2_L": 12.03,
+      "dark5_mean_lab": [
+        46.3,
+        11.63,
+        22.38
+      ]
+    },
+    "before_pass5": {
+      "mean_lab": [
+        60.98,
+        10.72,
+        22.15
+      ],
+      "std_L": 3.13,
+      "p2_p5_p25_p50_p75_p95_L": [
+        44.14,
+        58.51,
+        60.54,
+        61.66,
+        62.41,
+        63.16
+      ],
+      "peel_contrast_p50_minus_p2_L": 17.51,
+      "dark5_mean_lab": [
+        51.14,
+        10.01,
+        21.24
+      ]
+    },
+    "after_pass6_film": {
+      "mean_lab": [
+        61.35,
+        10.84,
+        22.49
+      ],
+      "std_L": 1.79,
+      "p2_p5_p25_p50_p75_p95_L": [
+        55.13,
+        58.88,
+        60.5,
+        61.66,
+        62.66,
+        63.27
+      ],
+      "peel_contrast_p50_minus_p2_L": 6.53,
+      "dark5_mean_lab": [
+        56.27,
+        11.63,
+        24.46
+      ]
+    },
+    "after_pass6_rough": {
+      "mean_lab": [
+        61.38,
+        10.89,
+        22.49
+      ],
+      "std_L": 1.77,
+      "p2_p5_p25_p50_p75_p95_L": [
+        55.15,
+        58.88,
+        60.5,
+        61.66,
+        62.66,
+        63.28
+      ],
+      "peel_contrast_p50_minus_p2_L": 6.51,
+      "dark5_mean_lab": [
+        56.33,
+        11.62,
+        24.49
+      ]
+    }
+  },
+  "film_vs_rough_parity_dE76": {
+    "v1": {
+      "upper_wall": {
+        "box": [
+          2040,
+          120,
+          2480,
+          420
+        ],
+        "mean_pixel_dE76": 0.983,
+        "p95_pixel_dE76": 2.948,
+        "mean_patch_dE76": 0.018,
+        "film_mean_lab": [
+          57.0,
+          15.57,
+          24.48
+        ],
+        "rough_mean_lab": [
+          57.01,
+          15.57,
+          24.46
+        ]
+      },
+      "back_wall_kegs_crates": {
+        "box": [
+          580,
+          350,
+          1100,
+          780
+        ],
+        "mean_pixel_dE76": 2.083,
+        "p95_pixel_dE76": 8.843,
+        "mean_patch_dE76": 0.281,
+        "film_mean_lab": [
+          17.36,
+          6.77,
+          8.86
+        ],
+        "rough_mean_lab": [
+          17.55,
+          6.96,
+          8.96
+        ]
+      },
+      "beaded_door_frame": {
+        "box": [
+          1480,
+          200,
+          1860,
+          720
+        ],
+        "mean_pixel_dE76": 5.768,
+        "p95_pixel_dE76": 30.453,
+        "mean_patch_dE76": 1.299,
+        "film_mean_lab": [
+          44.64,
+          34.76,
+          10.35
+        ],
+        "rough_mean_lab": [
+          43.39,
+          35.03,
+          10.57
+        ]
+      },
+      "full_frame": {
+        "box": [
+          0,
+          0,
+          2720,
+          1530
+        ],
+        "mean_pixel_dE76": 1.224,
+        "p95_pixel_dE76": 4.225,
+        "mean_patch_dE76": 0.212,
+        "film_mean_lab": [
+          31.78,
+          8.25,
+          14.27
+        ],
+        "rough_mean_lab": [
+          31.57,
+          8.22,
+          14.24
+        ]
+      }
+    },
+    "v2": {
+      "right_wall_plaster": {
+        "box": [
+          1700,
+          50,
+          2650,
+          520
+        ],
+        "mean_pixel_dE76": 0.481,
+        "p95_pixel_dE76": 1.022,
+        "mean_patch_dE76": 0.056,
+        "film_mean_lab": [
+          61.35,
+          10.84,
+          22.49
+        ],
+        "rough_mean_lab": [
+          61.38,
+          10.89,
+          22.49
+        ]
+      },
+      "right_baseboard_and_floor": {
+        "box": [
+          2050,
+          920,
+          2650,
+          1320
+        ],
+        "mean_pixel_dE76": 2.193,
+        "p95_pixel_dE76": 6.069,
+        "mean_patch_dE76": 0.228,
+        "film_mean_lab": [
+          24.99,
+          15.1,
+          20.72
+        ],
+        "rough_mean_lab": [
+          25.14,
+          15.16,
+          20.88
+        ]
+      },
+      "phone_and_back_wall": {
+        "box": [
+          520,
+          100,
+          760,
+          360
+        ],
+        "mean_pixel_dE76": 3.355,
+        "p95_pixel_dE76": 13.41,
+        "mean_patch_dE76": 0.298,
+        "film_mean_lab": [
+          41.83,
+          9.57,
+          18.73
+        ],
+        "rough_mean_lab": [
+          42.12,
+          9.61,
+          18.73
+        ]
+      },
+      "full_frame": {
+        "box": [
+          0,
+          0,
+          2720,
+          1530
+        ],
+        "mean_pixel_dE76": 1.389,
+        "p95_pixel_dE76": 4.826,
+        "mean_patch_dE76": 0.215,
+        "film_mean_lab": [
+          40.36,
+          10.82,
+          18.85
+        ],
+        "rough_mean_lab": [
+          40.15,
+          10.88,
+          18.87
+        ]
+      }
+    },
+    "v3": {
+      "left_wall_shelf_calendar": {
+        "box": [
+          80,
+          150,
+          900,
+          700
+        ],
+        "mean_pixel_dE76": 1.154,
+        "p95_pixel_dE76": 2.999,
+        "mean_patch_dE76": 0.192,
+        "film_mean_lab": [
+          44.46,
+          13.91,
+          20.7
+        ],
+        "rough_mean_lab": [
+          44.54,
+          14.08,
+          20.71
+        ]
+      },
+      "floorboards": {
+        "box": [
+          200,
+          1300,
+          900,
+          1500
+        ],
+        "mean_pixel_dE76": 2.208,
+        "p95_pixel_dE76": 4.723,
+        "mean_patch_dE76": 0.164,
+        "film_mean_lab": [
+          24.62,
+          21.15,
+          26.74
+        ],
+        "rough_mean_lab": [
+          24.75,
+          21.17,
+          26.84
+        ]
+      },
+      "full_frame": {
+        "box": [
+          0,
+          0,
+          2720,
+          1530
+        ],
+        "mean_pixel_dE76": 1.133,
+        "p95_pixel_dE76": 3.72,
+        "mean_patch_dE76": 0.079,
+        "film_mean_lab": [
+          37.84,
+          10.01,
+          17.79
+        ],
+        "rough_mean_lab": [
+          37.89,
+          10.07,
+          17.79
+        ]
+      }
+    }
+  },
+  "draw_calls": {
+    "after_v1_film": {
+      "view": "room.v1",
+      "tier": "film",
+      "samples": 16,
+      "total_calls": 3921,
+      "per_sample_calls": 244,
+      "per_sample_triangles": 397740,
+      "geometries": 117,
+      "textures": 21,
+      "programs": 33
+    },
+    "after_v1_rough": {
+      "view": "room.v1",
+      "tier": "rough",
+      "samples": 1,
+      "total_calls": 246,
+      "per_sample_calls": 244,
+      "per_sample_triangles": 62050,
+      "geometries": 117,
+      "textures": 21,
+      "programs": 33
+    },
+    "after_v2_film": {
+      "view": "room.v2",
+      "tier": "film",
+      "samples": 16,
+      "total_calls": 2817,
+      "per_sample_calls": 175,
+      "per_sample_triangles": 365706,
+      "geometries": 86,
+      "textures": 17,
+      "programs": 24
+    },
+    "after_v2_rough": {
+      "view": "room.v2",
+      "tier": "rough",
+      "samples": 1,
+      "total_calls": 177,
+      "per_sample_calls": 175,
+      "per_sample_triangles": 44406,
+      "geometries": 86,
+      "textures": 17,
+      "programs": 24
+    },
+    "after_v2_lamp0_film": {
+      "view": "room.v2",
+      "tier": "film",
+      "samples": 16,
+      "total_calls": 2337,
+      "per_sample_calls": 145,
+      "per_sample_triangles": 364110,
+      "geometries": 72,
+      "textures": 15,
+      "programs": 23
+    },
+    "after_v3_film": {
+      "view": "room.v3",
+      "tier": "film",
+      "samples": 16,
+      "total_calls": 2689,
+      "per_sample_calls": 167,
+      "per_sample_triangles": 360046,
+      "geometries": 80,
+      "textures": 17,
+      "programs": 21
+    },
+    "after_v3_rough": {
+      "view": "room.v3",
+      "tier": "rough",
+      "samples": 1,
+      "total_calls": 169,
+      "per_sample_calls": 167,
+      "per_sample_triangles": 43862,
+      "geometries": 80,
+      "textures": 17,
+      "programs": 21
+    }
+  },
+  "room_parts_rough_draws": {
+    "total_room_shapes": 24,
+    "total_room_draws": 26,
+    "total_room_triangles": 44772,
+    "room_walls_draws": 1,
+    "scene_rest_draws": 238,
+    "scene_turn_draws": 246
+  },
+  "lamp_out_proof_v2": {
+    "v2_right_wall_plaster": {
+      "box": [
+        1700,
+        50,
+        2650,
+        520
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          180.1,
+          140.3,
+          109.0
+        ],
+        "median_rgb": [
+          181.0,
+          141.0,
+          110.0
+        ],
+        "mean_lab": [
+          61.35,
+          10.84,
+          22.49
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          70.3,
+          41.7,
+          28.5
+        ],
+        "median_rgb": [
+          71.0,
+          42.0,
+          29.0
+        ],
+        "mean_lab": [
+          20.18,
+          11.65,
+          14.18
+        ]
+      },
+      "L_drop": 41.17,
+      "L_ratio_off_over_on": 0.329
+    },
+    "v2_phone_face": {
+      "box": [
+        555,
+        125,
+        745,
+        315
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          100.3,
+          72.9,
+          52.7
+        ],
+        "median_rgb": [
+          87.0,
+          60.0,
+          41.0
+        ],
+        "mean_lab": [
+          32.87,
+          8.74,
+          16.49
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          27.1,
+          13.8,
+          8.9
+        ],
+        "median_rgb": [
+          20.0,
+          9.0,
+          5.0
+        ],
+        "mean_lab": [
+          5.99,
+          4.86,
+          4.9
+        ]
+      },
+      "L_drop": 26.88,
+      "L_ratio_off_over_on": 0.182
+    },
+    "v2_right_baseboard": {
+      "box": [
+        2150,
+        960,
+        2600,
+        1080
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          88.3,
+          55.7,
+          35.5
+        ],
+        "median_rgb": [
+          67.0,
+          33.0,
+          16.0
+        ],
+        "mean_lab": [
+          26.03,
+          12.42,
+          17.94
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          13.2,
+          5.0,
+          2.7
+        ],
+        "median_rgb": [
+          7.0,
+          1.0,
+          0.0
+        ],
+        "mean_lab": [
+          2.17,
+          2.82,
+          2.18
+        ]
+      },
+      "L_drop": 23.86,
+      "L_ratio_off_over_on": 0.083
+    },
+    "v2_pink_neon_door": {
+      "box": [
+        10,
+        40,
+        420,
+        420
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          209.2,
+          109.6,
+          134.3
+        ],
+        "median_rgb": [
+          221.0,
+          99.0,
+          110.0
+        ],
+        "mean_lab": [
+          59.49,
+          40.3,
+          7.38
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          196.8,
+          90.8,
+          122.0
+        ],
+        "median_rgb": [
+          218.0,
+          58.0,
+          94.0
+        ],
+        "mean_lab": [
+          53.79,
+          42.52,
+          6.73
+        ]
+      },
+      "L_drop": 5.7,
+      "L_ratio_off_over_on": 0.904
+    }
+  },
+  "lamp_out_pass": true
+}
