@@ -881,37 +881,43 @@ def make(levels):
         # and bake the 1536x1536 F1+P1 UV albedo directly onto all head polygons.
         use_glb_hair = (TARGET_FORM != "try2") and (_RETARGET_OBJ is not None) and (_RETARGET_OBJ.get("hair_verts") is not None)
         use_glb_brows = (TARGET_FORM != "try2") and (_RETARGET_OBJ is not None) and (_RETARGET_OBJ.get("brows_verts") is not None)
+        use_glb_ears = (TARGET_FORM != "try2") and (_RETARGET_OBJ is not None) and (_RETARGET_OBJ.get("ear_verts") is not None)
         if use_glb_hair:
             hv = _RETARGET_OBJ["hair_verts"].copy()
             hp = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["hair_tris"]]
             hdeltas = {k: np.zeros((len(hv), 3), dtype=np.float64) for k in H["shapes"]}
         else:
             hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
-        ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
-        if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
-            # M185 5(a) Pass 2 + M190 Point 5: broaden P1 sculpted ear proportion & tuck anterior root
-            # cleanly into the cheek so zero ridge/arc shows beside the ear lobe.
-            ev = ev.copy()
-            for side_mask in (ev[:, 0] >= 0.0, ev[:, 0] < 0.0):
-                if side_mask.any():
-                    c_e = ev[side_mask].mean(axis=0)
-                    ev[side_mask, 0] = c_e[0] + (ev[side_mask, 0] - c_e[0]) * 1.06
-                    ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.16
-                    ev[side_mask, 2] = c_e[2] + (ev[side_mask, 2] - c_e[2]) * 1.08
-                    # Tuck anterior cheek-adjacent root cleanly inward so zero ridge/arc shows beside the lobe
-                    ant_t = np.clip((c_e[1] - 0.002 - ev[side_mask, 1]) / 0.022, 0.0, 1.0)
-                    ant_t = ant_t * ant_t * (3.0 - 2.0 * ant_t)
-                    ev[side_mask, 0] -= np.sign(c_e[0]) * (0.0085 * ant_t)
-            if not use_glb_hair:
-                # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
-                hv = hv.copy()
-                tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
-                tw_x = np.clip((np.abs(hv[:, 0]) - 0.048) / 0.024, 0.0, 1.0)
-                tw = tw_y * tw_x
-                tw = tw * tw * (3.0 - 2.0 * tw)
-                hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
-                hv[:, 1] -= 0.0022 * tw
+        if use_glb_ears:
+            ev = _RETARGET_OBJ["ear_verts"].copy()
+            ep = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["ear_tris"]]
+        else:
+            ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
+            if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
+                # M185 5(a) Pass 2 + M190 Point 5: broaden P1 sculpted ear proportion & tuck anterior root
+                # cleanly into the cheek so zero ridge/arc shows beside the ear lobe.
+                ev = ev.copy()
+                for side_mask in (ev[:, 0] >= 0.0, ev[:, 0] < 0.0):
+                    if side_mask.any():
+                        c_e = ev[side_mask].mean(axis=0)
+                        ev[side_mask, 0] = c_e[0] + (ev[side_mask, 0] - c_e[0]) * 1.06
+                        ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.16
+                        ev[side_mask, 2] = c_e[2] + (ev[side_mask, 2] - c_e[2]) * 1.08
+                        # Tuck anterior cheek-adjacent root cleanly inward so zero ridge/arc shows beside the lobe
+                        ant_t = np.clip((c_e[1] - 0.002 - ev[side_mask, 1]) / 0.022, 0.0, 1.0)
+                        ant_t = ant_t * ant_t * (3.0 - 2.0 * ant_t)
+                        ev[side_mask, 0] -= np.sign(c_e[0]) * (0.0085 * ant_t)
+        if TARGET_FORM != "try2" and _RETARGET_OBJ is not None and not use_glb_hair:
+            # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
+            hv = hv.copy()
+            tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
+            tw_x = np.clip((np.abs(hv[:, 0]) - 0.048) / 0.024, 0.0, 1.0)
+            tw = tw_y * tw_x
+            tw = tw * tw * (3.0 - 2.0 * tw)
+            hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
+            hv[:, 1] -= 0.0022 * tw
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
+        ear_v0 = len(H["verts"]) if use_glb_ears else None
         e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(ev), 3), dtype=np.float64)])
@@ -967,7 +973,7 @@ def make(levels):
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
                 ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1), neck_poly_range=(n_p0, n_p1),
                 brows_poly_range=(b_p0, b_p1) if use_glb_brows else None,
-                hair_v0=hair_v0, brows_v0=brows_v0,
+                ear_v0=ear_v0, hair_v0=hair_v0, brows_v0=brows_v0,
             )
             H["try2_albedo_path"] = albedo_path
             REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts, glb={use_glb_hair}) + brows ({len(bv) if use_glb_brows else 0} pts) + neck ({len(nv)} pts)")
@@ -1221,8 +1227,9 @@ def builder_shapes(H):
         ax = np.array(cg["direction"], dtype=float) * (side, 1, 1)
         ax /= np.linalg.norm(ax)
         if MAN == "Sal":
-            # M185 5(a) Pass 5: tuck cigar ~2.2mm deeper into the mouth corner along its own axis
-            a0 = a0 - ax * 0.0022
+            # Unified Pass 13: tuck cigar ~8.5mm deeper into the mouth corner along its own axis
+            # so it is genuinely clamped between the upper/lower lips (not pasted onto the lip front)
+            a0 = a0 - ax * 0.0085
         hz = np.cross(ax, (0, 0, 1.0)); hz /= np.linalg.norm(hz)      # along the line of the lips
         up = np.cross(hz, ax); up /= np.linalg.norm(up)
         r = cg["radiusM"]
@@ -1289,7 +1296,7 @@ def builder_shapes(H):
             wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.68 + ax * 0.32
             wrap_dir /= np.linalg.norm(wrap_dir)
             collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.45, rho)) * softp * cigar_side_w
-            lip_wrap_amt = 0.0058 * (1.0 - lower) + 0.0042 * lower
+            lip_wrap_amt = 0.0074 * (1.0 - lower) + 0.0056 * lower
             d += wrap_dir[None] * (lip_wrap_amt * collar_w)[:, None]
         else:
             d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]

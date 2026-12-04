@@ -217,21 +217,23 @@ def main():
         bpy.context.scene.render.filepath = os.path.join(out_dir, filename)
         bpy.ops.render.render(write_still=True)
 
-    # 1. Front rest
-    _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, {})
+    # 1. Front rest (cigar clamped cleanly between lips via sal_cigarClench=1.0)
+    _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, {"sal_cigarClench": 1.0})
     if cigar_obj:
         cigar_obj.hide_render = False
     _set_camera(cam_obj, front_loc, front_tgt, lens=120.0, res=(700, 740))
     render("front_rest.png")
 
-    # 2. Side rest (with cigar and without cigar)
+    # 2. Side rest (with cigar clamped and without cigar at pure unclenched rest)
     side_loc = (-1.2, cp["side_y_c"], cp["side_z_c"])
     side_tgt = (0.0, cp["side_y_c"], cp["side_z_c"])
     _set_camera(cam_obj, side_loc, side_tgt, ortho_scale=cp["ortho_span"], res=(600, 600))
     render("side_rest.png")
+    _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, {})
     if cigar_obj:
         cigar_obj.hide_render = True
     render("side_nocigar.png")
+    _apply_weights(head_obj, cigar_obj, eye_L, eye_R, cigar_rest_loc, ride_m, {"sal_cigarClench": 1.0})
     if cigar_obj:
         cigar_obj.hide_render = False
 

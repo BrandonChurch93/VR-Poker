@@ -230,12 +230,19 @@ def main():
     # Compute side-profile silhouette error vs unstretched P1
     m_built_side = _silhouette_mask(side_nocigar, tol=15.0)
     front_errs, back_errs = [], []
+    front_errs_head, back_errs_head = [], []
     for py in range(70, 505):
         xs_p = np.where(m_p1[py])[0]
         xs_b = np.where(m_built_side[py])[0]
         if len(xs_p) >= 10 and len(xs_b) >= 10:
-            back_errs.append(abs(int(xs_b[0]) - int(xs_p[0])))
-            front_errs.append(abs(int(xs_b[-1]) - int(xs_p[-1])))
+            eb = abs(int(xs_b[0]) - int(xs_p[0]))
+            ef = abs(int(xs_b[-1]) - int(xs_p[-1]))
+            back_errs.append(eb)
+            front_errs.append(ef)
+            if 80 <= py <= 322:
+                front_errs_head.append(ef)
+            if 80 <= py <= 400:
+                back_errs_head.append(eb)
 
     # Optional M190 Point 4(d) target_form_source metadata from CLI flags
     target_branch = None
@@ -282,6 +289,8 @@ def main():
         p1_unstretched_size=list(p1_dims),
         side_front_mean_abs_px=round(float(np.mean(front_errs)), 2) if front_errs else None,
         side_back_mean_abs_px=round(float(np.mean(back_errs)), 2) if back_errs else None,
+        side_front_80_322_px=round(float(np.mean(front_errs_head)), 2) if front_errs_head else None,
+        side_back_80_400_px=round(float(np.mean(back_errs_head)), 2) if back_errs_head else None,
         sheets=sheets,
     )
     with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as f:
