@@ -46,3 +46,47 @@ All MEASURED (`git log`). `npx tsc --noEmit` exit 0 after every merge from 5 on 
 - Sal's body branch also touches `src/ui/placer.ts` (caption clear of the cards), `src/scenes/room/shapes.ts` (smoke thread starts at Sal's cigar tip), `package.json` (`sal:built`), and `src/scenes/table/cards.ts`.
 - The shop branch touches `config/showcase.json`, `src/core/*`, `src/game/system.ts`, `src/sound/system.ts`, `src/talk/*`, `src/scenes/sal/puppet/system.ts`.
 - The hands branch added a section to `README.md` (see conflict 6).
+
+## Stage 2: the built things made to show (Dec 4, 2026)
+
+Read first: `kit/notes/phase7_readiness_audit.md`.
+
+### Flags turned (MEASURED, `git diff`)
+
+- `src/scenes/vince/built/shipped.ts`: `BUILT_FILES_ON_MAIN` `false` to `true`. It is the only flag turned.
+
+Flags read and left as they were:
+
+- `src/scenes/sal/built/shipped.ts`: `BUILT_FILES_ON_MAIN = true` already; his four files are in `public/assets/men/`.
+- `src/scenes/donnie/built/shipped.ts`: `BODY_FILES_ON_MAIN = true` already. `HEAD_FILES_ON_MAIN = false` is left: no finished head of Donnie is built anywhere (see below).
+- The table has no flag: `src/scenes/table/draw.ts` loads `public/models/table/*.glb`.
+- The shop has no flag: `shopSystem` is in the list of `src/core/systems.ts` (merge 4) and draws through `src/shop/draw3d.ts`.
+
+### Files added (MEASURED)
+
+- `public/assets/men/vince-body.film.glb`, 1,857,748 bytes, sha256 `038fc079e5139281da29a794fc6b296387b0ee696678e9878d89bae90875578e`.
+- `public/assets/men/vince-body.rough.glb`, 1,192,796 bytes, sha256 `2cc644539fba02832367f44288c9b611a3c67750e5212e9ada0f28e5dda8f5b4`.
+  Made here with `bash pipeline/blender/vince/make_body.sh quick` (Blender 5.3.0 from `pipeline/blender/install.sh`). The script's own checks: winding PASS for both, 26,084 and 8,876 triangles, 33 animations, built twice with the same bytes. The byte sizes are the ones written in `pipeline/look/bench/vince_body_pass3/metrics.json`.
+- `src/hands/built.ts` (new) and four lines in `build()` of `src/hands/system.ts`. The hands unit ships its two sculpted hands (`public/models/hands/{left,right}-hand.{film,rough}.glb`) and its poser (`src/hands/clay-pose.ts`), but the game's drawer (`src/hands/draw.ts`) drew only the stand-in balls and sticks: nothing in the page loaded the files. `built.ts` loads the two files of the tier, poses them with the unit's own `poseClayHand` from `world.hands` on every draw, and hides the two stand-in groups. With no browser, or when a file does not load, the stand-ins draw as before. This is wiring written by the join, not by the hands unit: its builder should read it.
+- `pipeline/look/bench/whole_game_join1/capture.mjs` and `beside.mjs`: the two scripts that draw the pictures of Stage 4.
+
+### What draws now (MEASURED, one rough frame, take `hand.before-draw`, frame 0, `room.v1`, looked at)
+
+- Before the wiring: 202,448 triangles in 417 draws. After: 609,908 triangles in 438 draws.
+- Sal: built body and built head, cigar and smoke.
+- Vince: built body (leather jacket, cream scarf), with the clay stand-in head.
+- Donnie: built body (two-tone jacket, chain), with the two-tone stand-in head.
+- The table and its things: the built table, money, cards, glasses, bottle, ashtray, dice, lighter, ranking card.
+- The player's hands: the built clay hands with cuffs, sleeves and the watch.
+- The buy menu: the house card lies on the felt and shows its grid of things. Opened the live way (the press `shop.card.pick`, then the night stepped) `world.shop.cardOpen` reads `true` and Sal says the house-card line with its caption.
+
+### Still a stand-in, and why
+
+- Vince's head and Donnie's head. The finished heads wait for Review stop 1 (STATED, `kit/notes/phase7_readiness_audit.md`); no head file of either man is in the repo (MEASURED, `ls public/assets/men`).
+- `window.vrPoker.info().men` names only Sal, as `built` (MEASURED). Vince and Donnie are not in that list though their built bodies draw: the capture's list is written for Sal alone (`src/capture/meninfo.ts`). Not changed: it draws nothing.
+- The page's own list of stand-ins, `info().standIns`, still has 53 names at that frame (MEASURED). They are flags a unit registers, and the join turned none of them off, so some name a thing that now draws built (the two hands; the room's parts drawn from the room's model):
+  `donnie.action.*` (6), `sal.action.*` (10), `vince.action.*` (7) and `vince.act.E1.06`; `hands.left-hand`, `hands.right-hand`, `hands.move-reading`, `hands.scripted-hands`; `room.*` (17: beads, calendar, crates, dartboard, door, fan, floor, kegs, lamp, lamp-chain, light-bake, neon-sign, phone, radio, shelf, smoke-in-the-room, walls); `shop.house-card`, `shop.item.darts`; `table.thing.banded-stack`, `table.words.caption-face-pictures`, `table.words.captions`, `table.words.ranking-card`, `table.words.watch`, `table.words.watch-help`.
+  UNKNOWN for each of these whether the flag is still true of what is drawn: the join did not check them one by one.
+- The things bought from the menu, the gags (`?gag=` is not wired), and a held house card: no preset of `src/capture/presets.ts` presses anything of the shop, so no take shows them. A take read back also draws the menu from the live engine's own state (`engine.menu` in `src/shop/system.ts`), not from `world.shop` of the take: the menu can only be shown open in a night that is stepped, which is how the Stage 4 picture is made.
+- The camera names `sal.seat`, `vince.seat`, `donnie.seat`, `hands.seat`, `shop.things` and `head.close` are named in `src/main.ts` and are not in `src/capture/views.ts` (STATED by the audit, MEASURED by `rg`). The hands picture of Stage 4 uses the free camera of capture instead.
+- `parts/PARTS.json`: see the count of `npm run parts` in Stage 3.
