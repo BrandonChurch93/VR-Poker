@@ -470,6 +470,71 @@ def subdivide(H, levels):
     return dict(verts=V, polys=polys, uvs=uvs, part=part, shapes=shapes)
 
 
+def reduce_gums_for_film_budget(H, keep_names, gums_target=2000):
+    """Pass 19 Step 1: Decimate ONLY the hidden disconnected 'gums' part (8,309 -> ~2,000 pts)
+    so sal-head.film.glb stays <= 30,000 points with ZERO vertices removed from skin, eyes, lips, teeth, or tongue."""
+    g_count = int((H["part"] == "gums").sum())
+    if g_count <= gums_target:
+        return H
+    ev, done, order, sel = with_modifier(H, ["gums"], "DECIMATE", ratio=min(1.0, gums_target / g_count))
+    Vg, pg, uvg, _ = ev(full=True)
+    done()
+    old = H["verts"][sel]
+    remap_g = -np.ones(len(H["part"]), dtype=np.int64)
+    remap_g[sel] = np.arange(len(sel))
+    tris = []
+    for q in H["polys"]:
+        if remap_g[q[0]] >= 0:
+            r = remap_g[list(q)]
+            tris += [(r[0], r[i], r[i + 1]) for i in range(1, len(r) - 1)]
+    tris = np.array(tris)
+    tree = BVHTree.FromPolygons([tuple(v) for v in old], [tuple(t) for t in tris])
+    idx = np.zeros((len(Vg), 3), dtype=np.int64)
+    wts = np.zeros((len(Vg), 3))
+    for i, v in enumerate(Vg):
+        hit = tree.find_nearest(Vector(v))
+        t = tris[hit[2]]
+        a, b, c = old[t]
+        q = np.array(hit[0])
+        v0, v1, v2 = b - a, c - a, q - a
+        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+        den = d00 * d11 - d01 * d01 or 1e-20
+        w1 = (d11 * d20 - d01 * d21) / den
+        w2 = (d00 * d21 - d01 * d20) / den
+        idx[i] = t
+        wts[i] = (1 - w1 - w2, w1, w2)
+
+    keep_idx = np.where(H["part"] != "gums")[0]
+    k_remap = -np.ones(len(H["part"]), dtype=np.int64)
+    k_remap[keep_idx] = np.arange(len(keep_idx))
+    off = len(keep_idx)
+    polys_k = [tuple(int(k_remap[i]) for i in q) for q in H["polys"] if k_remap[q[0]] >= 0]
+    uvs_k = [H["uvs"][pi] for pi, q in enumerate(H["polys"]) if k_remap[q[0]] >= 0] if H.get("uvs") else None
+    polys_g = [tuple(int(i) + off for i in q) for q in pg]
+    new_V = np.vstack([H["verts"][keep_idx], Vg])
+    new_part = np.concatenate([H["part"][keep_idx], np.array(["gums"] * len(Vg), dtype=object)])
+    new_col = np.vstack([H["colour"][keep_idx], (H["colour"][sel][idx] * wts[:, :, None]).sum(1)])
+    new_shapes = {}
+    for k in keep_names:
+        d = H["shapes"][k]
+        dg = (d[sel][idx] * wts[:, :, None]).sum(1)
+        dg[np.linalg.norm(dg, axis=1) < LOOK["deltaFloorM"]] = 0.0
+        new_shapes[k] = np.vstack([d[keep_idx], dg])
+    HF = dict(H)
+    HF["verts"] = new_V
+    HF["polys"] = polys_k + polys_g
+    if uvs_k is not None:
+        HF["uvs"] = uvs_k + (uvg if uvg else [])
+    HF["part"] = new_part
+    HF["colour"] = new_col
+    HF["shapes"] = new_shapes
+    if H.get("cigar") is not None:
+        cg = dict(H["cigar"])
+        cg["ring"] = k_remap[H["cigar"]["ring"]]
+        HF["cigar"] = cg
+    return HF
+
+
 def reduce(H, budget, keep_names):
     """fewer points: each part is decimated on its own, then every shape is carried
     over by where each new point sits on the old surface."""
@@ -2422,10 +2487,10 @@ def yup(v):
     return [round(float(v[0]), 6), round(float(v[2]), 6), round(float(-v[1]), 6)]
 
 
-def export(H, names, path):
+def export(H, names, path, is_film=False):
     # C0-continuous 0.25 mm sparse morph deadband on non-blink shapes to keep 68/68 film GLB <= 10 MB
     H_exp = H
-    if len(H["verts"]) > 20000 and "shapes" in H:
+    if is_film and "shapes" in H:
         H_exp = dict(H)
         sh_exp = {}
         db = 0.00025
@@ -2518,7 +2583,8 @@ def main():
     if "--export" in FLAGS:
         base = os.path.join(OUT, f"{MAN.lower()}-head")
         REC["exports"] = []
-        e = export(H, NAMES, base + ".film.glb")
+        H_film = reduce_gums_for_film_budget(H, NAMES, gums_target=600)
+        e = export(H_film, NAMES, base + ".film.glb", is_film=True)
         e["budget"] = film_b
         REC["exports"].append(e)
         lap("export_film")
