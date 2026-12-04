@@ -38,7 +38,7 @@ Next: draw the opaque table things on one side only (the models are closed solid
 open edges in the GLB files), order the draw so hidden parts are not shaded, then run the file again.
 The limit is not touched.
 
-## Dec 4, 2026, 3:20 PM MT: the table's solid materials drawn on the outer side only
+## Dec 4, 2026, 3:13 PM MT: the table's solid materials drawn on the outer side only
 
 MEASURED, same machine and method as above. `src/scenes/table/draw.ts`, `outerSideOnly`.
 
@@ -52,3 +52,19 @@ MEASURED, same machine and method as above. `src/scenes/table/draw.ts`, `outerSi
 - Each of these alone changed the still's time by 0.05 s or less (the noise): texture filtering 8 -> 1,
   2 or 4; no normal maps; no shadows from the small things; the order the table is drawn in; drawing
   the table before the room.
+
+## Dec 4, 2026, 3:36 PM MT: the context-loss file alone, on 4eb0edcf
+
+MEASURED: `npx vitest run tests/page.contextlost.test.ts`: 3 passed of 3, 609.82 s. Case 1: 161.7 s,
+case 2: 161.1 s (182 s each on the merge), case 3: 237.3 s of its 240 s (over 240 s on the merge).
+A live frame: 2.09 s (62,813 ms for 30 frames); 2.36 s on the merge.
+
+Case 3 has 2.7 s to spare on this machine. What was tried to find more and what it gave (one still of
+`room.v1`, 1280x720): the table's eight model parts unlit 1.96 -> 1.84 s; every solid table thing unlit
+1.75 s (the time on `main`); the plain material in place of the physical one, with or without the
+normal and roughness maps: no change. So what is left of the table's time is the lighting of its pixels
+by the room's ten lights, the same sum every lit surface of the room and the men pays. Nothing more was
+found that leaves the picture as it is.
+
+The build crop boxes in `crops.json` are now set on the build's own `room.v1` still. The glass crop of
+the build is the glass at the left seat, because the hands at rest cover the player's glass.
