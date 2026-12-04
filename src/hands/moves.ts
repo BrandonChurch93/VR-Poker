@@ -150,7 +150,7 @@ export const movesSystem = (port: TablePort): System => ({
       const turned = showing && held.length > 0 && cards.every((c) => c.heldBy !== null || !c.inFan) && seenNow.length >= 1;
       if (!laid && !turned) {
         r.showSince = -1;
-        r.showGiven = false;
+        if (!showing || cards.length === 0) r.showGiven = false;
       } else {
         if (r.showSince < 0) r.showSince = tick;
         // a show a script named this tick is the show: the reader does not tell it a second time

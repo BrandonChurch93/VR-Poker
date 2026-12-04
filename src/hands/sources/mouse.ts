@@ -284,7 +284,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const knock = (side: HandSide) => {
     const h = s[side];
     const a = side === s.active ? aim() : ([side === "left" ? -0.12 : 0.22, feltY, 0.36] as Vec3);
-    const at: Vec3 = [a[0], feltY, clamp(a[2], -0.3, 0.45)];
+    // Keep the knock on the player's side of the felt (z > 0) and inside the table radius,
+    // even when the mouse pointer is aimed across the table toward the pot or the men.
+    const z = clamp(a[2], 0.08, 0.45);
+    const maxR = c.seat.tableDiameterM / 2 - 0.06;
+    const maxX = Math.sqrt(Math.max(0, maxR * maxR - z * z));
+    const at: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
     const over = knockPose(side, c, at, 0.06);
     const into = knockPose(side, c, at, -0.006);
     play(h, [
