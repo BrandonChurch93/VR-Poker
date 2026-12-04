@@ -582,16 +582,17 @@ def build_trunk_clothes():
             x = S['x'][0] + u * (S['x'][1] - S['x'][0])
             tilt = 0.008 * u
             if S['peaks'] == 1:
-                # broad softly rounded hill/mound peaking gently left of center (matching V1)
-                u_warp = u ** 0.92
-                arch = math.sin(math.pi * u_warp) ** 1.15
+                # broad, low, softly rounded mound/dome peaking gently left of center (matching V1)
+                u_warp = u ** 0.94
+                arch = math.sin(math.pi * u_warp) ** 0.68
             else:
                 arch = abs(math.sin(math.pi * S['peaks'] * u + 0.6))
-            top = S['z'][1] + tilt + S['peakM'] * arch
+            # both ends tuck smoothly behind the 14 mm welt (no sharp right corner cliff, well-formed corner tris)
+            top = S['z'][0] + tilt + 0.006 + S['peakM'] * arch
             z = S['z'][0] + tilt + v * (top - (S['z'][0] + tilt))
             # base (v=0) tucks cleanly BEHIND the welt (off+0.0038); mound puffs gently then hugs chest at rim (no gap)
-            puff = 0.0032 * math.sin(math.pi * (v ** 0.75)) * (0.35 + 0.65 * arch)
-            depth_off = off + 0.0012 + puff + 0.0006 * v
+            puff = 0.0030 * math.sin(math.pi * (v ** 0.72)) * (0.25 + 0.75 * arch)
+            depth_off = off + 0.0012 + puff + 0.0005 * v
             row.append(front_pt(x, z, depth_off))
         P.append(row)
     grid(sq, P, wgrid(P), thick=0.0026, out=(0.3, -1, 0))
@@ -820,7 +821,8 @@ def build_trunk_clothes():
         Kc = J['collar']
         zf = ctop - DZ - Fc['belowRimM']                                 # standing height of its inner edge, at the shirt's band
         zj = Kc['toZ'] - Fc['jacketBelowRimM']                           # and of its outer edge, inside the jacket's collar
-        fx = min(Kc['frontX'], TOR(zj)[0] * 0.9)
+        # keep facing cleanly tucked behind the front lapel/jacket-collar seam so zero saw-tooth poke-through occurs
+        fx = min(Kc['frontX'] + 0.018, TOR(zj)[0] * 0.90)
         a0 = a_front(fx, zj)
         a1 = a_front(-fx, zj) + 2 * math.pi
         nf = nring(40)
@@ -830,17 +832,29 @@ def build_trunk_clothes():
             row, wrow = [], []
             for i in range(nf):
                 a = a0 + (a1 - a0) * i / (nf - 1)
-                outer = jcollar_pt(a, zj, joff)
-                d = outer[:2] - [0.0, NECK_C]
+                outer_ref = jcollar_pt(a, zj, joff)
+                d = outer_ref[:2] - [0.0, NECK_C]
                 ai = math.atan2(d[1], d[0])
-                # the facing lies level: at the band it stands belowRimM under the rim, and never higher than its place
-                # inside the jacket's collar (the rim now stands over that collar at his sides and behind); its outer edge
-                # lies at the same height on the inside of the jacket's collar. It rose on its way out before, from the low
-                # rim up to the jacket's collar, and the player saw its curled edge at each side of the neck.
-                zo = max(min(rim_z(ai) - Fc['belowRimM'] - DZ, zj), Kc['fromZ'] + 0.004)
-                jo = LAY['jacket'][0] + jcollar_lift(zo) - LAY['jacket'][1] - Fc['underTheJacketM']
-                outer = jcollar_pt(a, zo, jo)
-                inner = collar_pt(ai, min(zo + DZ, rim_z(ai) - Fc['belowRimM']), 0.0005)
+                # keep facing strictly inside BOTH jacket collar AND jacket shell inner walls (zero Z-fighting)
+                zo = max(min(rim_z(ai) - Fc['belowRimM'] - DZ, zj), Kc['fromZ'] + 0.006)
+                jo_col = LAY['jacket'][0] + jcollar_lift(zo) - LAY['jacket'][1] - Fc['underTheJacketM']
+                outer = np.array(jcollar_pt(a, zo, jo_col), dtype=float)
+                if zo <= J['topZ'] + 0.004:
+                    outer_sh = np.array(trunk_pt(a, zo, LAY['jacket'][0] - LAY['jacket'][1] - Fc['underTheJacketM']), dtype=float)
+                    d_col = outer[:2] - np.array([0.0, NECK_C])
+                    d_sh = outer_sh[:2] - np.array([0.0, NECK_C])
+                    if float(np.hypot(*d_sh)) < float(np.hypot(*d_col)):
+                        outer[:2] = outer_sh[:2]
+                inner = np.array(collar_pt(ai, min(zo + DZ, rim_z(ai) - Fc['belowRimM']), 0.0005), dtype=float)
+                # ensure outer stays >= 1.5 mm outside inner band so facing never folds inward
+                d_in = inner[:2] - np.array([0.0, NECK_C])
+                d_out = outer[:2] - np.array([0.0, NECK_C])
+                r_in = float(np.hypot(*d_in))
+                r_out = float(np.hypot(*d_out))
+                if r_out < r_in + 0.0015 and r_out > 1e-6:
+                    outer[:2] = np.array([0.0, NECK_C]) + d_out * ((r_in + 0.0015) / r_out)
+                # drop outer Z slightly below inner when facing spans near the front so it tucks cleanly under the jacket neck
+                outer[2] = min(outer[2], inner[2])
                 row.append(inner + (outer - inner) * u)
                 # its inner edge moves with the band (the chest), its outer edge with the jacket's collar over it, so that
                 # a raised shoulder does not push the jacket's collar through the facing's edge
@@ -848,14 +862,14 @@ def build_trunk_clothes():
                 wrow.append({k: v for k, v in ((k, (1 - u) * (1.0 if k == 'chest' else 0.0) + u * wj.get(k, 0.0)) for k in set(wj) | {'chest'}) if v > 1e-4})
             P.append(row)
             Wf.append(wrow)
-        grid(sh_, P, Wf, thick=0.002, out=(0, 0, 1))
-    # ---- two collar leaves: soft, thick, softly rounded pillowed collar points (V1/P1), radially clear of neckband & head BVH
+        grid(sh_, P, Wf, thick=0.0015, out=(0, 0, 1))
+    # ---- two collar leaves: continuous curved leaves flowing smoothly from the rounded collar stand around the tie neckband
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
-    roll_m = Lf.get('rollM', 0.018)
-    leaf_thick = Lf.get('thickM', 0.010)
-    nu, nv = max(24, int(28 * DENS)), max(16, int(20 * DENS))
+    roll_m = Lf.get('rollM', 0.015)
+    leaf_thick = Lf.get('thickM', 0.0085)
+    nu, nv = max(28, int(32 * DENS)), max(16, int(20 * DENS))
     P = []
     th_leaf = []
     for jv in range(nv + 1):
@@ -865,39 +879,50 @@ def build_trunk_clothes():
         for iu in range(nu + 1):
             u = iu / nu
             a_u = a_in + (a_out - a_in) * u
-            # Outer surface sits well outside the collar band & tie neckband (>= leaf_thick + 0.0075) at ALL v
-            # so the inner face never clips the tie neckband (outer <= 0.0046) or head BVH (0 shirt-in-head).
-            top = collar_pt(a_u, rim_z(a_u) + 0.0030, leaf_thick + 0.0075)
-            # Broad, softly rounded pillowed collar point contour (no sharp flat triangle)
-            w_tip = math.sin(math.pi * (u ** 0.78)) ** 0.72
-            w_end = smooth((u - 0.72) / 0.28)
-            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (u ** 0.80)
-            bz = Lf['innerZ'] * (1.0 - w_tip) + Lf['pointZ'] * w_tip
-            # Sit cleanly IN FRONT of the upper lapel & side neckband so zero clipping shards appear
-            bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0155)
-            bot_side = collar_pt(a_u, rim_z(a_u) - 0.022, leaf_thick + 0.0090)
-            bot = bot_front * (1.0 - w_end) + bot_side * w_end
-            q = np.array(top + (bot - top) * v, dtype=float)
-            # Drape smoothly OVER the convex upper chest/lapel surface at every (u,v)
-            y_surf = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0145)[1]
-            q[1] = min(q[1], y_surf)
-            # Plump, softly rounded pillowed roll arching over the tie neckband, with soft inward tip curl
-            roll_prof = math.sin(math.pi * (v ** 0.70)) * (0.45 + 0.55 * math.sin(math.pi * u))
-            q[1] -= roll_m * roll_prof * (1.0 - 0.45 * w_end)
-            q[1] += 0.0030 * smooth((v - 0.75) / 0.25) * (1.0 - w_end)
-            q[2] += 0.0040 * math.sin(math.pi * v) * (1.0 - 0.45 * w_end)
-            # Uniform radial clearance floor over collar band + tie neckband (outer neckband <= 0.0046):
-            # guarantees inner face of collar leaf stays >= 0.0075 outside collar band at every (u, v).
+            # Smooth continuous top fold locked onto the collar stand rim (no gap exposing the tie neckband,
+            # and staying cleanly below the chin/jowl head BVH ceiling across all 143 actions)
             edge_u = math.sin(math.pi * u) ** 0.28
             edge_v = math.sin(math.pi * v) ** 0.28
-            th_uv = leaf_thick * (0.48 + 0.52 * edge_u * edge_v)
+            th_uv = leaf_thick * (0.34 + 0.66 * edge_u * edge_v)
+            top_th = leaf_thick * 0.34
+            top_z = rim_z(a_u) + 0.0012
+            top = collar_pt(a_u, top_z, top_th + 0.0010)
+            # Smooth C1 V1/P1 shirt-collar silhouette: inner edge sweeps diagonally outward & downward from next to the tie knot
+            # to a softly rounded collar point at the outer-lower corner (peak at u~0.68, right beside the jacket lapel),
+            # then curves smoothly upward along the lapel edge into the collar stand (u -> 1).
+            w_drop = math.sin(math.pi * (u ** 1.48)) ** 0.65
+            w_end = smooth((u - 0.68) / 0.32)
+            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (u ** 0.78) + 0.010 * w_end
+            bz = Lf['innerZ'] * (1.0 - w_drop) + Lf['pointZ'] * w_drop
+            # Sit cleanly IN FRONT of the upper lapel & side neckband so zero clipping shards appear
+            bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0125)
+            bot_side = collar_pt(a_u, rim_z(a_u) - 0.014, top_th + 0.0020)
+            bot = bot_front * (1.0 - w_end) + bot_side * w_end
+            q = np.array(top + (bot - top) * v, dtype=float)
+            # Drape smoothly OVER the convex upper chest/lapel surface ONLY below the top fold (v > 0),
+            # keeping v=0 locked onto the collar stand rim so the tie neckband never peeks through a top gap.
+            v_drape = smooth(v / 0.34)
+            y_surf = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0115)[1]
+            y_target = q[1] * w_end + min(q[1], y_surf) * (1.0 - w_end)
+            q[1] = q[1] * (1.0 - v_drape) + y_target * v_drape
+            # Smooth continuous collar-fold arch over the collar stand and tie neckband (no flat top ledge)
+            fold_arch = math.sin(math.pi * (v ** 0.62))
+            roll_prof = fold_arch * (0.45 + 0.55 * math.sin(math.pi * (u ** 0.85)))
+            q[1] -= roll_m * roll_prof * (1.0 - 0.75 * w_end)
+            q[1] += 0.0022 * smooth((v - 0.78) / 0.22) * (1.0 - w_end)
+            # Gentle fold roll near the top without crossing rim_z + 0.0015 (keeps shirt in head == 0)
+            q[2] += 0.0012 * math.sin(math.pi * min(v / 0.52, 1.0)) * (1.0 - 0.65 * w_end)
+            # Radial clearance floor: flush with collar stand at top fold (v=0, above neckband), ramping smoothly
+            # to >= 0.0068 outside collar band where the tie neckband sits (outer neckband <= 0.0046), and tapering
+            # cleanly back toward the collar stand at the side (u -> 1) so it never clips the jacket collar or head BVH.
             dv_xy = q[:2] - np.array([0.0, NECK_C])
             r_cur = float(np.hypot(*dv_xy))
             if r_cur > 1e-6:
                 a_q = math.atan2(dv_xy[1], dv_xy[0])
                 cb_xy = collar_pt(a_q, min(q[2], rim_z(a_q)), 0.0)[:2] - np.array([0.0, NECK_C])
                 r_band = float(np.hypot(*cb_xy))
-                r_min = r_band + th_uv + 0.0075
+                nb_clear = 0.0010 + 0.0058 * smooth(v / 0.24) * (1.0 - 0.80 * smooth((u - 0.76) / 0.24))
+                r_min = r_band + th_uv + nb_clear
                 if r_cur < r_min:
                     q[:2] = np.array([0.0, NECK_C]) + dv_xy * (r_min / r_cur)
             row.append(q)
@@ -1293,10 +1318,11 @@ def build_arms():
                 amp = float(np.interp(s, _s, _v, left=0.0, right=0.0))
                 return amp * (out ** _p)
             # gentle inner-armhole tuck (+v side: sin(a) > 0) so upper sleeve clears the open chest panel
-            if _it > 0.0 and out < 0.0 and -0.025 < s < 0.175:
-                in_w = (-out) ** 1.3
-                s_w = math.sin(math.pi * (s + 0.025) / 0.200)
-                return -_it * in_w * max(0.0, s_w)
+            # note: v points inward toward the body and tube() applies q - v * pad, so POSITIVE pad moves outward
+            if _it > 0.0 and out < 0.0 and -0.020 < s < 0.210:
+                in_w = (-out) ** 1.25
+                s_w = math.sin(math.pi * (s + 0.020) / 0.230)
+                return _it * in_w * max(0.0, s_w)
             return 0.0
 
     def elbow_crease(s, a, _l1=l1):

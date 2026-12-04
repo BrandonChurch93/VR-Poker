@@ -229,8 +229,8 @@
       "frontX": 0.146,
       "leanToShirt": {
         "aboveZ": 1.22,
-        "gapM": 0.002,
-        "fromDeg": 62,
+        "gapM": 0.0055,
+        "fromDeg": 60,
         "fullDeg": 82
       },
       "leanToShirtNote": "the eighth builder (Dec 2, 2026): at his sides the jacket's collar leans in to the shirt's band above aboveZ (the jacket shell's top is 1.218), to gapM off the band at its rim, growing from fromDeg to fullDeg from his front. Before, its rim followed the trunk 113 to 120 mm from the neck's axis and the band stood at 82 to 89 mm: a level cream floor 25 to 33 mm wide lay between them, seen from the eye over the shoulder (MEASURED: rays on the facing from the eye 1129, from the front 950; after this and the leaf below 292 and 166). Without the key the collar is built where it was (the film file byte for byte the same, MEASURED)."
@@ -249,22 +249,22 @@
     },
     "chestPocket": {
       "x": [
-        0.24,
-        0.3
+        0.238,
+        0.306
       ],
       "z": [
-        1.008,
-        1.024
+        1.024,
+        1.038
       ]
     },
     "square": {
       "x": [
-        0.244,
-        0.294
+        0.242,
+        0.302
       ],
       "z": [
-        1.014,
-        1.024
+        1.026,
+        1.036
       ],
       "peakM": 0.042,
       "peaks": 1
@@ -321,9 +321,9 @@
     },
     "collarFitNote": "the gap at his neck (the manager, Dec 2, 2026, 4:15 PM MT; read on P1's copy by neck_read.py: at each side the shirt's rim lies on the skin and stands up to the jacket's collar). Away from the throat the band follows the head's own skin, read by rays at build time. At each height of the band its INNER skin stands clearM outside the outermost skin found at that angle (within spreadDeg each way, from leanBelowM under that height to aboveRimM over it); the band is 3 mm thick; his two sides are made the same. The fit comes in between fromDeg and fullDeg from the middle of his front: before that the band is the old oval, as collarClearFrontM set it. The rim rises between riseFromDeg and riseFullDeg from the middle of his front to overJacketM over the rim of the jacket's collar (ONE number for the rise), and nowhere higher than underSkinM under the place where the skin over it comes out to within flareM of the band (the jowls); rimSmoothDeg evens the rim round the neck. The facing between the two collars lies level from the band to the inside of the jacket's collar. MEASURED Dec 2, 2026: at rest and at all 789 held steps of the 133 rows no cloth point in the head, the shirt 2.3 mm from the head's skin at the least. NOT AT REST: the faces' live turn of the head (config faces.live.headMaxDegrees) sweeps the jaw through the raised rim; the numbers are in HANDOVER.md S7",
     "facing": {
-      "belowRimM": 0.006,
-      "jacketBelowRimM": 0.012,
-      "underTheJacketM": 0.0005
+      "belowRimM": 0.008,
+      "jacketBelowRimM": 0.014,
+      "underTheJacketM": 0.0035
     },
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "collarOpen": {
@@ -333,17 +333,17 @@
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.044,
-      "outerDeg": 46,
-      "closeFromDeg": 40,
-      "outerNote": "Soft, thick, pillowed rounded hanging collar leaves matching V1/P1, radially clear of neckband and head BVH.",
-      "pointX": 0.088,
-      "pointZ": 1.088,
-      "innerX": 0.056,
-      "innerZ": 1.118,
+      "innerTopX": 0.042,
+      "outerDeg": 60,
+      "closeFromDeg": 44,
+      "outerNote": "Continuous curved collar leaves flowing smoothly from the rounded collar stand around the tie neckband to softly rounded outer-corner points along the lapel (V1/P1), radially clear of neckband, jacket neck, and head BVH.",
+      "pointX": 0.098,
+      "pointZ": 1.090,
+      "innerX": 0.046,
+      "innerZ": 1.140,
       "overLapelM": 0.002,
-      "rollM": 0.018,
-      "thickM": 0.011,
+      "rollM": 0.014,
+      "thickM": 0.0085,
       "outerTopX": 0.104
     },
     "cuffRadiusM": 0.049,
@@ -523,7 +523,7 @@
     "sleeveCapPad": {
       "note": "Smooth continuous shoulder-to-sleeve slope with no cap step and gentle inner-armhole tuck for open chest span.",
       "power": 1.8,
-      "innerTuckM": 0.012,
+      "innerTuckM": 0.018,
       "profile": [
         [
           -0.03,
