@@ -41,7 +41,10 @@ import bpy
 import numpy as np
 
 # The grain the path tracer leaves is smoothed over this many texels (a bell curve), inside the pieces only.
+# Blender 5.3.0 bpy.ops.object.bake(type="DIFFUSE") does not run OpenImageDenoise (MEASURED max_diff=0.000000);
+# the neon channel uses a wider mask-aware kernel (NEON_SMOOTH_TEXELS) to clear Monte Carlo blotch noise on walls.
 SMOOTH_TEXELS = 2.0
+NEON_SMOOTH_TEXELS = 5.0
 # The lamp of the bake, in Blender's watts. A three.js light of 1 candela is 4 pi of these (STATED, from the two
 # programs' rules for a plain surface; not measured against a drawn frame).
 LAMP_WATTS = 100.0
@@ -132,14 +135,20 @@ def finish(raw, kept, record, out_png):
         held = np.maximum(held, (raw[kind] > 0).astype(np.float32))
     for kind in kept:
         held = np.maximum(held, (kept[kind]["channel"] > 0).astype(np.float32))
-    share = np.maximum(spread(held, SMOOTH_TEXELS), 1e-6)
+    share_by_sigma = {}
     packed = np.ones((size, size, 4), dtype=np.float32)
     for k, kind in enumerate(kinds):
         if kind in kept:
             packed[:, :, k] = kept[kind]["channel"]
             record["groups"][kind] = kept[kind]["record"]
             continue
-        values = np.where(held > 0, spread(raw[kind] * held, SMOOTH_TEXELS) / share, 0.0)
+        sigma = NEON_SMOOTH_TEXELS if kind == "neon" else SMOOTH_TEXELS
+        if sigma not in share_by_sigma:
+            share_by_sigma[sigma] = np.maximum(spread(held, sigma), 1e-6)
+        # M196 6(a): physical multi-bounce room-ambient crevice floor on held surface texels so deep
+        # enclosed canyons (0.15 m between crates.back.2 and crates.back.3 behind kegs) stay above pure black.
+        src = np.where(held > 0, 0.16 + 0.84 * raw[kind], 0.0).astype(np.float32) if kind == "fill" else raw[kind]
+        values = np.where(held > 0, spread(src * held, sigma) / share_by_sigma[sigma], 0.0)
         lit = values[held > 0]
         top = float(np.quantile(lit, 0.999)) if lit.size else 1.0
         record["groups"][kind].update({"top": round(top, 6), "mean": round(float(lit.mean()) if lit.size else 0.0, 6)})
@@ -231,6 +240,7 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
             g = (table_grey if o.name == "bake.table" else greys.get(o.name, greys_else)) if lamp_pass else 0.5
             o.color = (g, g, g, 1)
     obs["room.lamp.bulb"].hide_render = True  # the light stands where the bulb is
+    obs["room.fan.rotor"].hide_render = True  # M196 6(c): the turning fan rotor casts no static shadow into the bake
 
     helpers = []
     # The beads: the file holds one strand; the curtain's other strands stand in the bake as copies of it.
@@ -428,7 +438,7 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
             screen.hide_render = True
         return parts, seconds
 
-    record = {"set": set_name, "size": size, "samples": samples, "smoothTexels": SMOOTH_TEXELS, "lamp": {"watts": LAMP_WATTS, "halfAngleDegrees": round(math.degrees(half), 2), "blend": round(ld.spot_blend, 4), "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"}, "unwrapSeconds": round(unwrap_seconds, 1), "channels": {"lamp": "r", "neon": "g", "fill": "b"}, "encoding": "channel = sqrt(value / top)", "objects": STILL, "uv": "TEXCOORD_0", "groups": {}}
+    record = {"set": set_name, "size": size, "samples": samples, "smoothTexels": SMOOTH_TEXELS, "neonSmoothTexels": NEON_SMOOTH_TEXELS, "lamp": {"watts": LAMP_WATTS, "halfAngleDegrees": round(math.degrees(half), 2), "blend": round(ld.spot_blend, 4), "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"}, "unwrapSeconds": round(unwrap_seconds, 1), "channels": {"lamp": "r", "neon": "g", "fill": "b"}, "encoding": "channel = sqrt(value / top)", "objects": STILL, "uv": "TEXCOORD_0", "groups": {}}
     kinds = ("lamp", "neon", "fill")
     raw = {}
     kept, old = keep(out_png, [k for k in kinds if k not in groups]) if len(groups) < 3 else ({}, None)
@@ -452,4 +462,5 @@ def bake(L, set_name, out_png, table, size=2048, samples=48, groups=("lamp", "ne
     for o in obs.values():
         o.data.materials.clear()
     obs["room.lamp.bulb"].hide_render = False
+    obs["room.fan.rotor"].hide_render = False
     return record

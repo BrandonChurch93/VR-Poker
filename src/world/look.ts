@@ -91,14 +91,37 @@ export interface MenRigConfig {
     perMetre: number;
     min: number;
     max: number;
+    duckStart?: number;
+    duckEnd?: number;
   };
 }
 
 export const menRigConfig = (): MenRigConfig => (look.lightGroups.lamp as unknown as { men: MenRigConfig }).men;
 
+export interface SideSpotSpec {
+  target: readonly [number, number, number];
+  angleDegrees: number;
+  softness: number;
+  decay: number;
+  reachM: number;
+  strength: number;
+  shadowMapPx: number;
+  shadowRadius: number;
+}
+
+export interface SideSpotsConfig {
+  right: SideSpotSpec;
+  left: SideSpotSpec;
+}
+
+export const sideSpotsConfig = (): SideSpotsConfig | undefined =>
+  (look.lightGroups.lamp as unknown as { sides?: SideSpotsConfig }).sides;
+
 /**
- * Per-seat intensity multiplier from lamp swing (Call 242, M151 pt 3):
- * 1.00 at rest, rising smoothly as the bulb swings toward the seat and falling as it swings away.
+ * Per-seat intensity multiplier from lamp swing (Call 242, M151 pt 3; M193 pt 3 smooth handoff):
+ * 1.00 at rest; falls smoothly toward `min` as the bulb leaves the seat (`proj < 0`);
+ * holds a gentle knock lift up to `duckStart` and then smoothly ducks to 0 by `duckEnd` as the bulb
+ * swings into the stop toward the seat so the rig hands off cleanly to the main lamp cone.
  */
 export const menSwingGain = (
   bulb: readonly [number, number, number],
@@ -108,7 +131,16 @@ export const menSwingGain = (
 ): number => {
   const [ux, uz] = SEAT_DIRECTIONS[seat];
   const proj = (bulb[0] - pivot[0]) * ux + (bulb[2] - pivot[2]) * uz;
-  return Math.min(swing.max, Math.max(swing.min, 1 + swing.perMetre * proj));
+  if (proj <= 0) {
+    return Math.max(swing.min, 1 + swing.perMetre * proj);
+  }
+  const raw = Math.min(swing.max, 1 + swing.perMetre * proj);
+  const start = swing.duckStart ?? 0.16;
+  const end = swing.duckEnd ?? 0.44;
+  if (end <= start) return raw;
+  const t = Math.min(1, Math.max(0, (proj - start) / (end - start)));
+  const smooth = t * t * (3 - 2 * t);
+  return raw * (1 - smooth);
 };
 
 /**

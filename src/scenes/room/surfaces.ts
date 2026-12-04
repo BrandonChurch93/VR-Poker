@@ -990,15 +990,10 @@ float wallShortCrack(vec2 uv, float aa) {
     float bbSpec = (pow(ndh, 20.0) * 0.085 + pow(ndh, 6.0) * 0.03) * (0.35 + 0.65 * wallBaseboardCap);
     float fresnel = pow(1.0 - ndv, 3.0) * 0.025 * wallBaseboardCap;
     reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.66, 0.45, 0.28) * wallBaseboardMask * (bbSpec + fresnel);
-  }
-  // M174 Point 2 / M182 Point 6: Soft mauve-pink bounce floor on the underside of wall.back.lintel so dark slivers under the head = 0 px
-  // (strictly scaled by lampLevel, zero at ?lamp=0; right-wall white wedge stays 0 px).
-  if (flagged < 0.5 && lampLevel > 0.001 && wNormal.y < -0.4 && wRoom.y > 2.01 && wRoom.y < 2.07 && wRoom.z < uWallBounds.z + 0.02 && wRoom.z > uWallBounds.z - 0.22 && wRoom.x > 0.25 && wRoom.x < 1.38) {
-    reflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, vec3(0.155, 0.062, 0.098) * lampLevel);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.walls.baked.v7";
+  material.customProgramCacheKey = () => "world.room.walls.baked.v8";
   return material;
 };
 
@@ -1394,16 +1389,10 @@ ${crateBoxesGlsl}
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
-#endif
-  // M165 Point 6 / M186 Point 2(a): soft warm-wood bounce floor inside recessed plank gaps & keg-crate shadow slot
-  // (strictly scaled by lampLevel, zero at ?lamp=0; leaves lit right-crate 0.53 gaps unchanged).
-  if (flagged < 0.5 && lampLevel > 0.001) {
-    vec3 softGapFloor = crateBaseAlbedo * vec3(0.105, 0.070, 0.048) * lampLevel;
-    reflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, softGapFloor);
-  }`,
+#endif`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.crates.baked.v8";
+  material.customProgramCacheKey = () => "world.room.crates.baked.v9";
   return material;
 };
 
@@ -1632,15 +1621,10 @@ uniform vec3 uDoorHead;  // headHigh, zBack, doorX`,
     float ndv = max(dot(nW, toCamW), 0.0);
     float brassSpec = (pow(ndh, 28.0) * 0.24 + pow(1.0 - ndv, 3.0) * 0.06) * doorBrassMask;
     reflectedLight.directSpecular += lampLevel * uLampColour * (vec3(0.85, 0.66, 0.34) * brassSpec);
-  }
-  // M174 Point 2: Soft mauve-pink bounce floor on the underside soffit of door.head so dark slivers under the head = 0 px
-  // (strictly scaled by lampLevel, zero at ?lamp=0; right-wall white wedge stays 0 px).
-  if (flagged < 0.5 && lampLevel > 0.001 && wNormal.y < -0.4 && wRoom.y >= uDoorFrame.z - 0.012 && wRoom.y <= uDoorFrame.z + 0.015 && wRoom.x >= uDoorFrame.x - 0.02 && wRoom.x <= uDoorFrame.y + 0.02) {
-    reflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, vec3(0.085, 0.032, 0.052) * lampLevel);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.door.baked.v4";
+  material.customProgramCacheKey = () => "world.room.door.baked.v5";
   return material;
 };
 
@@ -1707,7 +1691,7 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
 
     float steelMod = kegBrush * (1.0 - 0.32 * kegRibCrevice - 0.16 * kegChime + 0.22 * ribCrest + 0.30 * kegSlotRim);
     // Balance vertical lamp-cone falloff across stacked kegs so lower kegs stay as dark as V1 (L 31-38 across stack)
-    // while upper kegs retain V1's smooth pewter highlight.
+    // while upper kegs retain V1's smooth pewter highlight (kept in M193 6(b) because bake.lamp.wide shines evenly down).
     float stackShade = mix(0.28, 1.24, smoothstep(0.68, 1.22, wRoom.y));
     // Painted aged ochre-yellow identification band between the two rolling ribs (narrower like V1: h in 0.40..0.58)
     kegBandMask = sideFace * smoothstep(0.39, 0.415, h) * (1.0 - smoothstep(0.565, 0.59, h));
@@ -3794,21 +3778,21 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
         radioMetalMask = 0.08;
         radioRough = mix(0.56, 0.48, slatBar);
       } else if (ringR < ringOuter) {
-        // M186 Point 2(b): Round dial disc back to V1 tone (~56 lum) with upper-left & lower-right bevel glints
+        // M196 Point 6(b): Restore V1 dark round dial disc (L* ~23.8 on rebuilt bake) with upper-left & lower-right bevel glints
         if (ringR > ringOuter * 0.78) {
           vec2 rd = ringOffset / (ringR + 1e-4);
           float glintUL = smoothstep(0.35, 0.96, dot(rd, normalize(vec2(-0.55, 0.84))));
           float glintLR = smoothstep(0.45, 0.96, dot(rd, normalize(vec2(0.65, -0.76))));
           float glint = clamp(glintUL + glintLR * 0.85, 0.0, 1.0);
-          vec3 rimBase = vec3(0.15, 0.115, 0.135);
-          vec3 rimHi = vec3(0.86, 0.72, 0.64);
-          diffuseColor.rgb = mix(rimBase, rimHi, glint * 0.88);
+          vec3 rimBase = vec3(0.085, 0.065, 0.078);
+          vec3 rimHi = vec3(0.68, 0.56, 0.50);
+          diffuseColor.rgb = mix(rimBase, rimHi, glint * 0.82);
           radioMetalMask = mix(0.14, 0.38, glint);
           radioRough = mix(0.50, 0.26, glint);
         } else {
           float radial = ringR / (ringOuter * 0.78);
           float dome = 0.88 + 0.18 * (1.0 - radial * radial);
-          diffuseColor.rgb = vec3(0.215, 0.165, 0.195) * dome;
+          diffuseColor.rgb = vec3(0.112, 0.086, 0.102) * dome;
           radioMetalMask = 0.16;
           radioRough = 0.40;
         }

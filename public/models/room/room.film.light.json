@@ -3,13 +3,14 @@
  "size": 2048,
  "samples": 48,
  "smoothTexels": 2.0,
+ "neonSmoothTexels": 5.0,
  "lamp": {
   "watts": 100.0,
   "halfAngleDegrees": 72.0,
   "blend": 0.7747,
   "grey": "bake.lamp.greys of config/look.json (the neon and the fill: 0.5)"
  },
- "unwrapSeconds": 0.6,
+ "unwrapSeconds": 1.2,
  "channels": {
   "lamp": "r",
   "neon": "g",
@@ -33,12 +34,12 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 415.1,
+   "seconds": 426.4,
    "parts": {
-    "coneDirect": 83.5,
-    "coneBack": 115.8,
-    "wideDirect": 90.5,
-    "wideBack": 125.3
+    "coneDirect": 88.6,
+    "coneBack": 117.2,
+    "wideDirect": 91.4,
+    "wideBack": 129.2
    },
    "mix": {
     "cone": 1.0,
@@ -70,20 +71,20 @@
     "room.calendar": 0.3845,
     "bake.table": 0.1
    },
-   "top": 0.680449,
-   "mean": 0.067944
+   "top": 0.680456,
+   "mean": 0.068005
   },
   "neon": {
-   "seconds": 239.9,
-   "top": 5.147478,
-   "mean": 0.039825
+   "seconds": 242.9,
+   "top": 4.665586,
+   "mean": 0.039441
   },
   "fill": {
-   "seconds": 79.3,
-   "top": 0.999978,
-   "mean": 0.4159
+   "seconds": 144.5,
+   "top": 0.999981,
+   "mean": 0.510577
   }
  },
- "heldShare": 0.43,
- "bytes": 1986266
+ "heldShare": 0.4301,
+ "bytes": 1737264
 }

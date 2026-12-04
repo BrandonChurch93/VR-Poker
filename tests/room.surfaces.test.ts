@@ -160,7 +160,7 @@ describe("room wallsMaterial shader & contact AO regression", () => {
         lightMap.dispose();
       }
     }
-    expect(cacheKeys[0]).toBe("world.room.walls.baked.v7");
+    expect(cacheKeys[0]).toBe("world.room.walls.baked.v8");
     expect(cacheKeys[0]).toBe(cacheKeys[1]);
   });
 

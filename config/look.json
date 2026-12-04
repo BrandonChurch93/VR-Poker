@@ -20,7 +20,7 @@
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
-      "shadowBias": -0.002,
+      "shadowBias": -0.0005,
       "shadowRadius": 1.5,
       "bounce": {
         "sky": "#ffe6c2",
@@ -65,11 +65,36 @@
           "perMetre": 1.0,
           "min": 0.45,
           "max": 1.35,
-          "note": "Anchored overhead per-seat rig (Call 242, M151 pt 3): lights stay anchored to the rest bulb position and room-space seat target so lamp swing never flips which side a man is lit from. Each seat's intensity scales by clamp(1 + perMetre * dot(bulbDeltaXZ, seatDirXZ), min, max), giving a man more light as the lamp nears him and less as it leaves."
+          "duckStart": 0.16,
+          "duckEnd": 0.44,
+          "note": "Anchored overhead per-seat rig (Call 242, M151 pt 3; M193 pt 3 smooth handoff): stays anchored at rest geometry so lamp swing never flips light side. Away from seat (proj < 0) drops smoothly to min 0.45; toward seat (proj > 0) holds gentle knock lift up to duckStart (0.16 m) then smoothly ducks to 0 by duckEnd (0.44 m) so at a stop the rig hands off cleanly to the main lamp cone without blowing out the face."
         },
         "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + back-set chest/chin `fill`), three per-seat strength multipliers (`seats`: sal, vince, donnie, all 1.00 until Vince and Donnie heads are judged). Scales by lamp level and goes out cleanly at lamp_out."
       },
-      "shadowNormalBias": 0.012,
+      "sides": {
+        "right": {
+          "target": [0.697, 0.72, 0.807],
+          "angleDegrees": 16,
+          "softness": 0.55,
+          "decay": 2,
+          "reachM": 4.0,
+          "strength": 5.5,
+          "shadowMapPx": 512,
+          "shadowRadius": 2.5
+        },
+        "left": {
+          "target": [-0.699, 0.36, 0.816],
+          "angleDegrees": 18,
+          "softness": 0.55,
+          "decay": 2,
+          "reachM": 4.0,
+          "strength": 7.5,
+          "shadowMapPx": 512,
+          "shadowRadius": 2.5
+        },
+        "note": "M193 pt 5 side-piece spots in the lamp's group: originate at the live lamp bulb (follows bulb swing and lamp level, off at lamp_out) aimed at the side table (right, V2) and side crate (left, V3). Small 512x512 shadow maps cast soft shadows from items on the tops while keeping the side table apron/leg in overhang shadow and lighting the crate's room-facing front planks."
+      },
+      "shadowNormalBias": 0.002,
       "shadowFocus": 0.7,
       "shadeInside": "#fff0c8",
       "bulb": "#ffe9b0",

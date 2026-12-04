@@ -3,6 +3,7 @@
  "size": 2048,
  "samples": 48,
  "smoothTexels": 2.0,
+ "neonSmoothTexels": 5.0,
  "lamp": {
   "watts": 100.0,
   "halfAngleDegrees": 72.0,
@@ -33,12 +34,12 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 636.0,
+   "seconds": 409.2,
    "parts": {
-    "coneDirect": 150.8,
-    "coneBack": 189.4,
-    "wideDirect": 133.4,
-    "wideBack": 162.4
+    "coneDirect": 83.9,
+    "coneBack": 112.8,
+    "wideDirect": 89.7,
+    "wideBack": 122.8
    },
    "mix": {
     "cone": 1.0,
@@ -70,20 +71,20 @@
     "room.calendar": 0.3845,
     "bake.table": 0.1
    },
-   "top": 0.671754,
-   "mean": 0.069793
+   "top": 0.671773,
+   "mean": 0.069857
   },
   "neon": {
-   "seconds": 221.3,
-   "top": 4.499004,
-   "mean": 0.036664
+   "seconds": 225.7,
+   "top": 4.310766,
+   "mean": 0.036138
   },
   "fill": {
-   "seconds": 76.9,
+   "seconds": 148.2,
    "top": 1.0,
-   "mean": 0.428561
+   "mean": 0.521188
   }
  },
- "heldShare": 0.4618,
- "bytes": 1884085
+ "heldShare": 0.4619,
+ "bytes": 1625457
 }

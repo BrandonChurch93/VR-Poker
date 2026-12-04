@@ -129,6 +129,8 @@ const LINEAR_UNIFORM_TEXTURES = new Set(["wLayer", "uBake", "uShapes"]);
 
 const EXPECTED_WORLD_LIGHT_NAMES = new Set([
   "world.light.lamp",
+  "world.light.side-right",
+  "world.light.side-left",
   "world.light.neon",
   "world.light.fill",
   "world.light.lamp-bounce",
@@ -337,9 +339,9 @@ describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster &
       for (const lampLevel of [1, 0.5, 0]) {
         world.room.lamp.level = lampLevel;
         drawing.draw(world, makeFrame(tier));
-        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name);
+        const casters = sceneLights.filter((l) => l.castShadow).map((l) => l.name).sort();
         expect(casters, `${tier} shadow casters at lampLevel=${lampLevel}`).toEqual(
-          lampLevel > 0 ? ["world.light.lamp"] : [],
+          lampLevel > 0 ? ["world.light.lamp", "world.light.side-left", "world.light.side-right"] : [],
         );
       }
 

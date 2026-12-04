@@ -26,7 +26,7 @@ describe("the live lights on what moves", () => {
     lights.group.traverse((o) => {
       if ((o as THREE.SpotLight).isSpotLight) spotCount++;
     });
-    expect(spotCount).toBe(7); // 1 shadowed lamp + 6 non-shadow men spots
+    expect(spotCount).toBe(9); // 1 shadowed lamp + 6 non-shadow men spots + 2 shadowed side spots
 
     lights.set(now(1), frame());
     for (const seat of SEAT_NAMES) {
@@ -50,11 +50,15 @@ describe("the live lights on what moves", () => {
     }
   });
 
-  it("throw one shadow, the lamp's own: none of the six men spots cast shadows at any lamp level", () => {
+  it("throw three shadows (main lamp + two side-piece spots) when lamp > 0 and zero when lamp is out; men spots never cast shadows", () => {
     const lights = built();
+    expect(lights.lamp.shadow.bias).toBe(-0.0005);
+    expect(lights.lamp.shadow.normalBias).toBe(0.002);
     for (const level of [1, 0.4, 0]) {
       lights.set(now(level), frame());
       expect(lights.lamp.castShadow, `lamp at ${level}`).toBe(level > 0);
+      expect(lights.sides.right.castShadow, `side-right at ${level}`).toBe(level > 0);
+      expect(lights.sides.left.castShadow, `side-left at ${level}`).toBe(level > 0);
       for (const seat of SEAT_NAMES) {
         expect(lights.men[seat].top.castShadow, `${seat}.top at ${level}`).toBe(false);
         expect(lights.men[seat].fill.castShadow, `${seat}.fill at ${level}`).toBe(false);
@@ -63,7 +67,9 @@ describe("the live lights on what moves", () => {
       lights.group.traverse((o) => {
         if ((o as THREE.Light).isLight && o.castShadow) casting.push(o.name);
       });
-      expect(casting, `at ${level}`).toEqual(level > 0 ? ["world.light.lamp"] : []);
+      expect(casting, `at ${level}`).toEqual(
+        level > 0 ? ["world.light.side-right", "world.light.side-left", "world.light.lamp"] : [],
+      );
     }
   });
 
@@ -77,6 +83,8 @@ describe("the live lights on what moves", () => {
     lights.set(now(0), frame());
     expect(lights.lamp.intensity).toBe(0);
     expect(lights.wide.intensity).toBe(0);
+    expect(lights.sides.right.intensity).toBe(0);
+    expect(lights.sides.left.intensity).toBe(0);
     for (const seat of SEAT_NAMES) {
       expect(lights.men[seat].top.intensity).toBe(0);
       expect(lights.men[seat].fill.intensity).toBe(0);
@@ -112,14 +120,17 @@ describe("the live lights on what moves", () => {
       }
     }
 
-    // Swing toward Donnie (+X): Donnie gains light, Vince loses light, Sal unchanged, positions stay anchored.
+    // Swing to full stop toward Donnie (+X): Donnie's rig smoothly hands off to the main lamp cone (ducks to 0),
+    // Vince loses light (< 1), Sal unchanged (1), and side spots follow the bulb position.
     const maxDonnieBulb: [number, number, number] = [0.79 * Math.sin(0.6), 2.4 - 0.79 * Math.cos(0.6), 0];
     lights.set(now(1, maxDonnieBulb, pivot), frame());
-    expect(menSwingGain(maxDonnieBulb, pivot, "donnie")).toBeGreaterThan(1);
+    expect(menSwingGain(maxDonnieBulb, pivot, "donnie")).toBe(0);
     expect(menSwingGain(maxDonnieBulb, pivot, "vince")).toBeLessThan(1);
     expect(menSwingGain(maxDonnieBulb, pivot, "sal")).toBeCloseTo(1, 12);
     expect(lights.men.vince.top.intensity).toBeLessThan(menRigConfig().top.strength);
-    expect(lights.men.donnie.top.intensity).toBeGreaterThan(menRigConfig().top.strength);
+    expect(lights.men.donnie.top.intensity).toBe(0);
+    expect(lights.sides.right.position.x).toBeCloseTo(lights.lamp.position.x, 12);
+    expect(lights.sides.left.position.x).toBeCloseTo(lights.lamp.position.x, 12);
   });
 
   it("read the bounce from config/look.json: lamp level * baked * bounce.strength", () => {
