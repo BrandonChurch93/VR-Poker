@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""True body-mesh winding & normal verification for sal-body.*.glb (M154 pt 6).
+"""True body-mesh outward-orientation & normal-consistency verification for sal-body.*.glb (M162 pt 8e).
 
-Unlike pipeline/blender/look/check_winding.py (which only inspects head meshes named
-eyeball/cigar/teeth/tongue), this script inspects EVERY mesh primitive in a body GLB:
+Inspects EVERY mesh primitive in a body GLB:
   - checks finite positions and unit-length vertex normals
-  - checks triangle geometric winding normal against averaged stored vertex normals
-  - reports per-mesh triangle counts, inverted-winding count, and degenerate count.
+  - checks triangle geometric winding normal against averaged stored vertex normals (normal-consistency)
+  - splits each primitive into connected components and tests TRUE outward face orientation:
+      * closed (watertight, 0 boundary edges) components: signed volume must be > 0
+      * open components: majority of triangles must face outward from the component's centroid
+  - reports per-mesh triangle counts, closed/open component counts, inward-oriented component count,
+    normal-inverted triangle count, and degenerate triangle count.
 """
 from __future__ import annotations
 
@@ -66,11 +69,79 @@ def read_accessor(gltf: dict, bin_blob: bytes, idx: int) -> np.ndarray:
     return out if ncomp > 1 else out.reshape((count,))
 
 
+def connected_components_orientation(pos: np.ndarray, idx: np.ndarray) -> tuple[int, int, int]:
+    """Return (closed_components, open_components, inward_components).
+
+    Vertices are welded by rounded 3D position (1e-5 m) so UV seams don't split closed shells.
+    A closed component (every undirected edge shared by >= 2 triangles) is outward iff signed volume > 0.
+    An open component is outward iff the area-weighted radial dot product from its centroid is > 0.
+    """
+    keys = np.round(pos * 1e5).astype(np.int64)
+    _, inv = np.unique(keys, axis=0, return_inverse=True)
+    w_idx = inv[idx]
+    n_verts = int(inv.max()) + 1
+    parent = list(range(n_verts))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a, b, c in w_idx:
+        ra, rb, rc = find(int(a)), find(int(b)), find(int(c))
+        if ra != rb:
+            parent[rb] = ra
+        if ra != rc:
+            parent[rc] = ra
+
+    comp_tris: dict[int, list[int]] = {}
+    for ti, (a, _, _) in enumerate(w_idx):
+        r = find(int(a))
+        comp_tris.setdefault(r, []).append(ti)
+
+    n_closed = 0
+    n_open = 0
+    n_inward = 0
+    for tris in comp_tris.values():
+        t_arr = idx[tris]
+        wt_arr = w_idx[tris]
+        edge_counts: dict[tuple[int, int], int] = {}
+        for a, b, c in wt_arr:
+            for u, v in ((a, b), (b, c), (c, a)):
+                e = (int(u), int(v)) if u < v else (int(v), int(u))
+                edge_counts[e] = edge_counts.get(e, 0) + 1
+        boundary = sum(1 for cnt in edge_counts.values() if cnt == 1)
+        v0, v1, v2 = pos[t_arr[:, 0]], pos[t_arr[:, 1]], pos[t_arr[:, 2]]
+        if boundary == 0:
+            n_closed += 1
+            vol6 = float(np.sum(np.einsum("ij,ij->i", v0, np.cross(v1, v2))))
+            if vol6 <= 0.0:
+                n_inward += 1
+        else:
+            n_open += 1
+            # Open strip/patch (e.g. seam welt or button): test radial orientation away from the
+            # body's central axis (0, y, 0) at each triangle's height, or from component centroid
+            # if the component straddles the centerline.
+            mids = (v0 + v1 + v2) / 3.0
+            gn = np.cross(v1 - v0, v2 - v0)
+            cen = pos[np.unique(t_arr)].mean(axis=0)
+            axis_pts = np.column_stack([np.zeros(len(mids)), mids[:, 1], np.zeros(len(mids))])
+            radial_body = float(np.sum(np.einsum("ij,ij->i", gn, mids - axis_pts)))
+            radial_self = float(np.sum(np.einsum("ij,ij->i", gn, mids - cen)))
+            if radial_body <= 0.0 and radial_self <= 0.0:
+                n_inward += 1
+    return n_closed, n_open, n_inward
+
+
 def check_glb(path: Path) -> int:
     gltf, bin_blob = load_glb(path)
-    print(f"Body winding check: {path}")
+    print(f"Body outward-orientation & normal-consistency check: {path}")
     total_tris = 0
     total_inverted = 0
+    total_inward_comps = 0
+    total_closed = 0
+    total_open = 0
     total_bad_normals = 0
     total_nonfinite = 0
     for mi, mesh in enumerate(gltf.get("meshes", [])):
@@ -79,6 +150,9 @@ def check_glb(path: Path) -> int:
         m_inv = 0
         m_deg = 0
         m_bad_n = 0
+        m_closed = 0
+        m_open = 0
+        m_inward = 0
         for prim in mesh.get("primitives", []):
             attrs = prim["attributes"]
             pos = read_accessor(gltf, bin_blob, attrs["POSITION"]).astype(np.float64)
@@ -100,12 +174,31 @@ def check_glb(path: Path) -> int:
             dots = np.einsum("ij,ij->i", gn[valid], vn_avg)
             m_inv += int(np.sum(dots < 0.0))
             m_tris += len(idx)
+            nc, no, ni = connected_components_orientation(pos, idx)
+            m_closed += nc
+            m_open += no
+            m_inward += ni
         total_tris += m_tris
         total_inverted += m_inv
+        total_closed += m_closed
+        total_open += m_open
+        total_inward_comps += m_inward
         total_bad_normals += m_bad_n
-        print(f"  {mname:24s} tris={m_tris:6d}  inverted={m_inv:4d}  deg={m_deg:3d}  badNormals={m_bad_n:3d}")
-    ok = (total_nonfinite == 0) and (total_bad_normals == 0) and (total_inverted == 0)
-    print(f"TOTAL: meshes={len(gltf.get('meshes', []))} tris={total_tris} inverted={total_inverted} badNormals={total_bad_normals} nonFinite={total_nonfinite} -> {'PASS' if ok else 'FAIL'}")
+        print(
+            f"  {mname:24s} tris={m_tris:6d}  closed={m_closed:2d} open={m_open:2d} inward={m_inward:2d}  "
+            f"nrmInv={m_inv:4d}  deg={m_deg:3d}  badNrm={m_bad_n:3d}"
+        )
+    ok = (
+        (total_nonfinite == 0)
+        and (total_bad_normals == 0)
+        and (total_inverted == 0)
+        and (total_inward_comps == 0)
+    )
+    print(
+        f"TOTAL: meshes={len(gltf.get('meshes', []))} tris={total_tris} closed={total_closed} open={total_open} "
+        f"inwardComps={total_inward_comps} nrmInv={total_inverted} badNrm={total_bad_normals} "
+        f"nonFinite={total_nonfinite} -> {'PASS' if ok else 'FAIL'}"
+    )
     return 0 if ok else 1
 
 

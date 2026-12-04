@@ -30,6 +30,15 @@ GLB_ROUGH = ROOT / "out" / "work" / "sal" / "sal-body.rough.glb"
 V1_SPANS = {700: 510, 760: 558, 820: 632, 840: 667}
 ROWS = (700, 760, 820, 840)
 
+# M162 pt 1(h): 4x V1 trace (2720x1530 coordinates) on every 20th row from 700 to 840
+V1_TRACE_ROWS = (700, 720, 740, 760, 780, 800, 820, 840)
+V1_TRACE_1H = {
+    "L_sleeve_inner": {700: 1146, 720: 1147, 740: 1148, 760: 1150, 780: 1152, 800: 1150, 820: 1148, 840: 1144},
+    "L_lapel_outer":  {700: 1172, 720: 1180, 740: 1188, 760: 1196, 780: 1205, 800: 1215, 820: 1226, 840: 1236},
+    "R_lapel_outer":  {700: 1554, 720: 1546, 740: 1538, 760: 1529, 780: 1520, 800: 1510, 820: 1499, 840: 1488},
+    "R_sleeve_inner": {700: 1581, 720: 1587, 740: 1592, 760: 1595, 780: 1596, 800: 1595, 820: 1591, 840: 1585},
+}
+
 
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -74,17 +83,21 @@ def close1d(mask: np.ndarray, gap: int) -> np.ndarray:
 
 
 def measure_span_built(arr: np.ndarray, y: int) -> tuple[int, int, int]:
-    """Pixel-edge span rule on a 2720x1530 built seat frame (M147 pt 8 / M154 pt 2)."""
+    """Mended pixel-edge span rule on a 2720x1530 built seat frame (M162 pt 1g).
+
+    Never bridges across neutral grey/cream curtain beads (R-G < 16 or (R-G < 28 and G-B >= 5))
+    on the viewer-right edge, stopping strictly on Sal's outer wool sleeve pixel.
+    """
     row = arr[y].astype(np.float32)
     R, G, B = row[:, 0], row[:, 1], row[:, 2]
 
     cloth_L = (
-        ((G - B) <= 6.8)
+        ((G - B) <= 7.5)
         & ~(((G - B) >= 4.5) & ((R - B) >= 44.0))
-        & ((R - G) >= 11.0)
-        & (R >= 30.0)
+        & ((R - G) >= 10.0)
+        & (R >= 24.0)
     )
-    cloth_L_stripe = ((G - B) <= 9.5) & ((R - G) >= 8.0) & (R >= 90.0)
+    cloth_L_stripe = ((G - B) <= 10.0) & ((R - G) >= 7.0) & (R >= 80.0)
     cL = close1d(cloth_L | (cloth_L_stripe & close1d(cloth_L, 5)), 3)
 
     xL = -1
@@ -101,26 +114,60 @@ def measure_span_built(arr: np.ndarray, y: int) -> tuple[int, int, int]:
         while xL > 1005 and cloth_L[xL - 1]:
             xL -= 1
 
-    cloth_R_lit = ((R - G) >= 15.0) & ((R - G) <= 53.0) & ((G - B) <= 9.5) & (R >= 35.0)
-    cloth_R_dark = (R < 35.0) & ((R - G) <= 18.0) & ((G - B) <= 10.0)
-    cR = close1d(cloth_R_lit, 2)
-
+    # Exclude neutral grey/cream curtain beads and bright red curtain (R-G > 53)
+    not_bead = ~(((R - G) < 28.0) & ((G - B) >= 5.0))
+    cloth_R_lit = ((R - G) >= 15.0) & ((R - G) <= 53.0) & ((G - B) <= 9.5) & (R >= 26.0) & not_bead
+    # Do NOT bridge across curtain beads with close1d; require contiguous wool run from right
     xR = -1
     run = 0
-    for x in range(1710, 1519, -1):
-        if cR[x]:
+    for x in range(1710, 1500, -1):
+        if cloth_R_lit[x]:
             run += 1
-            if run >= 18:
-                xR = x + 17
+            if run >= 14:
+                xR = x + 13
                 break
         else:
             run = 0
     if xR >= 0:
-        while xR < 1720 and (cloth_R_lit[xR + 1] or cloth_R_dark[xR + 1]):
+        while xR < 1715 and cloth_R_lit[xR + 1]:
             xR += 1
 
     span = (xR - xL + 1) if (xL >= 0 and xR >= 0) else 0
     return xL, xR, span
+
+
+def detect_built_edges_1h(arr: np.ndarray, y: int) -> dict[str, int]:
+    """Detect Built's 4 internal edges on row y: L_sleeve_inner, L_lapel_outer, R_lapel_outer, R_sleeve_inner.
+
+    Uses the dark luminance trough of each armhole fold and each lapel outer-edge shadow
+    within anatomically bounded search windows around Sal's chest.
+    """
+    row = arr[y].astype(np.float32)
+    lum = 0.299 * row[:, 0] + 0.587 * row[:, 1] + 0.114 * row[:, 2]
+    # Smooth slightly horizontally (3-px box) to suppress single-pixel pinstripe spikes
+    sm = np.convolve(lum, np.array([0.25, 0.5, 0.25]), mode="same")
+
+    def min_trough(x0: int, x1: int) -> int:
+        seg = sm[x0 : x1 + 1]
+        return int(x0 + np.argmin(seg))
+
+    # Left armhole fold: dark crease between left sleeve and chest front
+    l_slv = min_trough(1125, 1185)
+    # Left lapel outer edge: shadow right of left armhole fold, sloping inward with y
+    t = (y - 700) / 140.0
+    l_lap_c = int(round(1185 + t * 55))
+    l_lap = min_trough(max(l_slv + 12, l_lap_c - 30), min(1280, l_lap_c + 30))
+    # Right armhole fold: dark crease between chest front and right sleeve
+    r_slv = min_trough(1555, 1615)
+    # Right lapel outer edge: shadow left of right armhole fold, sloping inward with y
+    r_lap_c = int(round(1540 - t * 55))
+    r_lap = min_trough(max(1445, r_lap_c - 30), min(r_slv - 12, r_lap_c + 30))
+    return {
+        "L_sleeve_inner": l_slv,
+        "L_lapel_outer": l_lap,
+        "R_lapel_outer": r_lap,
+        "R_sleeve_inner": r_slv,
+    }
 
 
 def uniform_crop_scale(img: Image.Image, box: tuple[int, int, int, int], scale: float) -> Image.Image:
@@ -253,7 +300,7 @@ def main() -> None:
                 f"box={p1_box_ov}, uniform scale={p1_ov_scale:.4f} (sx==sy)",
             ),
         ],
-        "Call 245 (M154) — Sal Body Overview (Uniform Scale)",
+        "Call 252 (M162) — Sal Body Overview (Uniform Scale, Join 37 Light + G3)",
         footer_rows,
     )
     sheet_ov.save(OUT / "sheet_overview.png")
@@ -281,7 +328,7 @@ def main() -> None:
                 f"box={p1_chest_box}, uniform scale={p1_chest_scale:.4f} (sx==sy)",
             ),
         ],
-        "Front of Chest at 2x (broad lapels, pink pocket square in breast pocket, rolled collar, tie under vest V, dark dot-weave vest)",
+        "Front of Chest at 2x (broad lapels, cream pocket square in breast pocket, rounded collar, tie knot wrap & lowered vest V)",
     )
     sh_box = (1030, 560, 1700, 770)
     row_sh = hstack(
@@ -299,7 +346,7 @@ def main() -> None:
         ],
         "Shoulders' Line at 2x (continuous slope, viewer-right sleeve-head smoothed)",
     )
-    vstack([row_chest, row_sh], "Call 245 (M154) — Chest & Shoulders 2x Verification").save(
+    vstack([row_chest, row_sh], "Call 252 (M162) — Chest & Shoulders 2x Verification").save(
         OUT / "sheet_chest_shoulders_2x.png"
     )
 
@@ -325,7 +372,7 @@ def main() -> None:
     b_lapR = pair_3x((1430, 640, 1600, 850), "Right Lapel, Notch & Pocket Square")
     b_col = pair_3x((1270, 640, 1450, 710), "Collar Under Chin")
     b_full = pair_3x((1200, 620, 1540, 900), "Full Chest Front (Collar Points, Tie Under Vest V, Waistcoat)")
-    vstack([b_lapL, b_lapR, b_col, b_full], "Call 245 (M154 pt 4) — Exact 3x Chest Boxes Verification").save(
+    vstack([b_lapL, b_lapR, b_col, b_full], "Call 252 (M162) — Exact 3x Chest Boxes Verification").save(
         OUT / "sheet_chest_3x.png"
     )
 
@@ -379,33 +426,118 @@ def main() -> None:
         ],
         "M154 pt 5 — Viewer-Right Cuff Close-Up at 3x",
     )
-    vstack([row_vl, row_vr, row_cuff_r], "Call 245 (M154) — Forearms, Elbows & Cuffs Verification").save(
+    vstack([row_vl, row_vr, row_cuff_r], "Call 252 (M162) — Forearms, Elbows & Cuffs Verification").save(
         OUT / "sheet_arms_cuffs_2x.png"
     )
 
-    # 6. Sheet 5: Worst-step seat stills (sip.3 step 9, ask-for-cards.2 step 10, deal.3 step 8)
+    # 6. Sheet 5: Worst-step seat stills (steps read from meta.json — M162 pt 8a-b)
+    meta_json = json.loads((OUT / "meta.json").read_text()) if (OUT / "meta.json").exists() else {}
+    ws = meta_json.get("worstStills", {})
+    sip3_lbl = ws.get("sip3_worst", {}).get("label", "sal.action.sip.3 (worst upperSleeve)")
+    ask2_lbl = ws.get("ask2_worst", {}).get("label", "sal.action.ask-for-cards.2 (worst upperSleeve)")
+    deal3_lbl = ws.get("deal3_worst", {}).get("label", "sal.action.deal.3 (worst hand-in-hand)")
     act_box = (960, 440, 1780, 990)
     sheet_worst = hstack(
         [
             make_labeled_tile(
                 uniform_crop_scale(sip3_img, act_box, 1.0),
-                "sal.action.sip.3 — step 9 (worst upperSleeve)",
+                sip3_lbl,
                 f"sip3_worst.film.png | box={act_box}, scale=1.0000 (sx==sy)",
             ),
             make_labeled_tile(
                 uniform_crop_scale(ask2_img, act_box, 1.0),
-                "sal.action.ask-for-cards.2 — step 10 (worst upperSleeve)",
+                ask2_lbl,
                 f"ask2_worst.film.png | box={act_box}, scale=1.0000 (sx==sy)",
             ),
             make_labeled_tile(
                 uniform_crop_scale(deal3_img, act_box, 1.0),
-                "sal.action.deal.3 — step 8 (worst hand R in hand L)",
+                deal3_lbl,
                 f"deal3_worst.film.png | box={act_box}, scale=1.0000 (sx==sy)",
             ),
         ],
-        "M147 pt 5 & M154 pt 6 — Worst-Step Seat Stills (sip.3, ask-for-cards.2, deal.3)",
+        "Call 252 (M162 pt 8a-b) — Worst-Step Seat Stills (sip.3, ask-for-cards.2, deal.3)",
     )
     sheet_worst.save(OUT / "sheet_worst_stills.png")
+
+    # 6b. Sheet 6: M162 pt 1(h) — 4x V1 trace + 4x Built rest-frame overlay + distance table every 20th row
+    ov_box = (1060, 680, 1660, 860)  # 600x180 -> 4x = 2400x720
+    scale_1h = 4
+    v1_4x = uniform_crop_scale(v1_img, ov_box, float(scale_1h))
+    built_4x = uniform_crop_scale(rest_img, ov_box, float(scale_1h))
+    d_v1 = ImageDraw.Draw(v1_4x)
+    d_bt = ImageDraw.Draw(built_4x)
+    line_colors = {
+        "L_sleeve_inner": (0, 255, 255),    # cyan
+        "L_lapel_outer":  (255, 230, 0),    # yellow
+        "R_lapel_outer":  (255, 160, 0),    # orange
+        "R_sleeve_inner": (0, 255, 120),    # green
+    }
+    for y in V1_TRACE_ROWS:
+        yy = (y - ov_box[1]) * scale_1h
+        d_v1.line([(0, yy), (v1_4x.width, yy)], fill=(255, 255, 255), width=1)
+        d_bt.line([(0, yy), (built_4x.width, yy)], fill=(255, 255, 255), width=1)
+        d_v1.text((6, yy + 3), f"y={y}", fill=(255, 255, 255), font=FONT_SMALL)
+        d_bt.text((6, yy + 3), f"y={y}", fill=(255, 255, 255), font=FONT_SMALL)
+    for key, col in line_colors.items():
+        pts = [((V1_TRACE_1H[key][y] - ov_box[0]) * scale_1h, (y - ov_box[1]) * scale_1h) for y in V1_TRACE_ROWS]
+        d_v1.line(pts, fill=col, width=4)
+        d_bt.line(pts, fill=col, width=4)
+        for px, py in pts:
+            d_v1.ellipse((px - 5, py - 5, px + 5, py + 5), fill=col, outline=(0, 0, 0))
+            d_bt.ellipse((px - 5, py - 5, px + 5, py + 5), fill=col, outline=(0, 0, 0))
+
+    print("\n=== M162 PT 1(h) 4x OVERLAY EDGE DISTANCES (Built - V1, px) ===")
+    overlay_rows = {}
+    overlay_footer = [
+        "V1 traced lines (cyan=L_slv_in, yellow=L_lap_out, orange=R_lap_out, green=R_slv_in) drawn on V1 4x (top) & Built 4x (bottom):",
+    ]
+    for y in V1_TRACE_ROWS:
+        b_edges = detect_built_edges_1h(rest_arr, y)
+        diffs = {k: b_edges[k] - V1_TRACE_1H[k][y] for k in line_colors}
+        overlay_rows[str(y)] = {
+            "v1": {k: V1_TRACE_1H[k][y] for k in line_colors},
+            "built": b_edges,
+            "diff_px": diffs,
+        }
+        ln = (
+            f"  y={y}: L_slv {b_edges['L_sleeve_inner']} vs {V1_TRACE_1H['L_sleeve_inner'][y]} ({diffs['L_sleeve_inner']:+d}px) | "
+            f"L_lap {b_edges['L_lapel_outer']} vs {V1_TRACE_1H['L_lapel_outer'][y]} ({diffs['L_lapel_outer']:+d}px) | "
+            f"R_lap {b_edges['R_lapel_outer']} vs {V1_TRACE_1H['R_lapel_outer'][y]} ({diffs['R_lapel_outer']:+d}px) | "
+            f"R_slv {b_edges['R_sleeve_inner']} vs {V1_TRACE_1H['R_sleeve_inner'][y]} ({diffs['R_sleeve_inner']:+d}px)"
+        )
+        print(ln)
+        overlay_footer.append(ln.strip())
+
+    # Also mark Built's detected edges as small magenta crosses on Built 4x
+    for y in V1_TRACE_ROWS:
+        b_edges = overlay_rows[str(y)]["built"]
+        py = (y - ov_box[1]) * scale_1h
+        for k in line_colors:
+            px = (b_edges[k] - ov_box[0]) * scale_1h
+            d_bt.line([(px - 7, py - 7), (px + 7, py + 7)], fill=(255, 0, 220), width=3)
+            d_bt.line([(px - 7, py + 7), (px + 7, py - 7)], fill=(255, 0, 220), width=3)
+
+    t_v1_4x = make_labeled_tile(
+        v1_4x,
+        "V1 Trace at 4x (VR Poker - R4 V1 - 2720x1530.png)",
+        f"box={ov_box}, uniform scale=4.0000 (sx==sy) | 4 traced lines: sleeve inner folds & lapel outer edges",
+    )
+    t_bt_4x = make_labeled_tile(
+        built_4x,
+        "Built Rest Frame at 4x with V1 Trace Overlaid (v1_rest.film.png)",
+        f"box={ov_box}, uniform scale=4.0000 (sx==sy) | V1 lines overlaid + magenta X = Built detected edges",
+    )
+    sheet_1h = vstack([t_v1_4x, t_bt_4x], "Call 252 (M162 pt 1h) — 4x V1 Trace & Built Rest-Frame Overlay (Rows 700..840)")
+    # Append footer lines under sheet_1h
+    ftr_h = len(overlay_footer) * 22 + 24
+    sheet_1h_full = Image.new("RGB", (sheet_1h.width, sheet_1h.height + ftr_h), (10, 10, 14))
+    sheet_1h_full.paste(sheet_1h, (0, 0))
+    df = ImageDraw.Draw(sheet_1h_full)
+    yy = sheet_1h.height + 10
+    for ln in overlay_footer:
+        df.text((18, yy), ln, fill=(225, 230, 240), font=FONT_SUB)
+        yy += 22
+    sheet_1h_full.save(OUT / "sheet_overlay_1h.png")
 
     # 7. Collect ALL measured clearance/check metrics into metrics.json
     rec_film = json.loads(REC_FILM.read_text())
@@ -486,15 +618,18 @@ def main() -> None:
     film_sha = sha256_file(GLB_FILM)
     rec_sha = sha256_file(REC_FILM)
     metrics = {
-        "call": "Call 245 (M154) on top of 09cee5d8",
+        "call": "Call 252 (M162) on top of 15e28b53 + Join 37 (main)",
         "widthGate": {
-            "rule": "pixel-edge rule on built seat frame against V1 true spans (M154 pt 2)",
+            "rule": "mended pixel-edge rule on built seat frame against V1 true spans (M162 pt 1g, no curtain-bead bridging)",
             "v1ReferenceFile": str(REF_V1.relative_to(ROOT)),
             "v1NativeSize": list(v1_size),
             "seatFrameSize": list(rest_size),
             "v1SpansUsedForGate": V1_SPANS,
             "rows": widths_out,
             "allWithin5PctOfV1": all_pass,
+        },
+        "overlay1h": {
+            "rows": overlay_rows,
         },
         "hashes": {
             "filmGlbSha256": film_sha,

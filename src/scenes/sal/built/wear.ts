@@ -141,7 +141,7 @@ export const wearWorld = (
     if (!world) {
       world =
         how.world === "wool"
-          ? make(how.world, tier, { name: `sal.built.${how.world}`, space: "uv", uvMetres: 1 })
+          ? make(how.world, tier, { name: `sal.built.${how.world}`, space: "uv", uvMetres: 1.32 })
           : make(how.world, tier, { name: `sal.built.${how.world}` });
       if (how.world === "wool") boostAnisotropy(world, 8);
       made.set(how.world, world);

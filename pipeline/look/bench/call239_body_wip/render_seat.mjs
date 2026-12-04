@@ -63,6 +63,16 @@ let siteCommit = "unknown";
 try {
   siteCommit = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim();
 } catch {}
+let lookBlobSha = "unknown";
+try {
+  lookBlobSha = execSync("git hash-object config/look.json", { encoding: "utf8" }).trim();
+} catch {}
+const recordPath = resolve("out/work/sal/record.seated.film.json");
+let buildRecord = null;
+try {
+  buildRecord = JSON.parse(readFileSync(recordPath, "utf8"));
+} catch {}
+const perfByName = new Map((buildRecord?.actions?.performances ?? []).map((p) => [p.name, p]));
 const headPath = resolve(siteDir, "dist/assets/men/sal-head.film.glb");
 const bodyPath = resolve(siteDir, "dist/assets/men/sal-body.film.glb");
 const meta = {
@@ -79,7 +89,9 @@ const meta = {
   },
   lightConfig: {
     file: "config/look.json",
-    note: "branch config/look.json with no light overrides",
+    blobSha: lookBlobSha,
+    grade: "G3",
+    note: "main Join 37 config/look.json + G3 grade with no light overrides",
   },
   tiers: {},
   worstStills: {},
@@ -217,12 +229,22 @@ for (const tier of tiers) {
       let headMesh = null;
       let headTris = 0;
       let bodyTris = 0;
+      const isUnderHeadMount = (obj) => {
+        let cur = obj;
+        while (cur && cur !== sal) {
+          if (cur.name === "sal_head_mount") return true;
+          cur = cur.parent;
+        }
+        return false;
+      };
       sal.traverse((o) => {
         if (!o.isMesh) return;
         const g = o.geometry;
         const tris = (g.index ? g.index.count : g.getAttribute("position").count) / 3;
         if (o.morphTargetDictionary && o.morphTargetInfluences) {
           headMesh = o;
+          headTris += tris;
+        } else if (isUnderHeadMount(o)) {
           headTris += tris;
         } else {
           bodyTris += tris;
@@ -273,33 +295,44 @@ for (const tier of tiers) {
     );
 
     if (doWorst && tier === "film") {
-      // M147 pt 5: one seat still of sip.3 and one of ask-for-cards.2 at their worst steps.
+      // M162 pt 8(a)-(b): read exact worst steps dynamically from record.seated.film.json
+      const sip3Rec = perfByName.get("sal.action.sip.3");
+      const ask2Rec = perfByName.get("sal.action.ask-for-cards.2");
+      const deal3Rec = perfByName.get("sal.action.deal.3");
+      const sip3Step = sip3Rec?.upperSleeveDeepestStep ?? 24;
+      const ask2Step = ask2Rec?.upperSleeveDeepestStep ?? 10;
+      const deal3LR = deal3Rec?.touch?.["hand L in hand R"];
+      const deal3RL = deal3Rec?.touch?.["hand R in hand L"];
+      const deal3Step =
+        (deal3RL && (!deal3LR || deal3RL[0] >= deal3LR[0]) ? deal3RL[3] : deal3LR?.[3]) ??
+        deal3Rec?.upperSleeveDeepestStep ??
+        19;
       const worstSpecs = [
         {
           key: "sip3_worst",
           action: "sip",
           variant: 2,
-          step: 9,
+          step: sip3Step,
           clip: "sal.action.sip.3",
-          label: "sal.action.sip.3 step 9 (glass_grab, upperSleeveDeepestStep)",
+          label: `sal.action.sip.3 step ${sip3Step} (upperSleeveDeepestStep)`,
           cards: false,
         },
         {
           key: "ask2_worst",
           action: "ask for cards",
           variant: 1,
-          step: 10,
+          step: ask2Step,
           clip: "sal.action.ask-for-cards.2",
-          label: "sal.action.ask-for-cards.2 step 10 (upperSleeveDeepestStep)",
+          label: `sal.action.ask-for-cards.2 step ${ask2Step} (upperSleeveDeepestStep)`,
           cards: false,
         },
         {
           key: "deal3_worst",
           action: "deal",
           variant: 2,
-          step: 8,
+          step: deal3Step,
           clip: "sal.action.deal.3",
-          label: "sal.action.deal.3 step 8 (hand R in hand L worst step)",
+          label: `sal.action.deal.3 step ${deal3Step} (hand-in-hand worst step)`,
           cards: false,
         },
       ];
