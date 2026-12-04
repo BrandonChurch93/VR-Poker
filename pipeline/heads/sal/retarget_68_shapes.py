@@ -2830,6 +2830,14 @@ def apply_pass19_step3_rest_sculpt(H):
         w_sh_x = _sm(0.020, 0.052, ax) * (1.0 - _sm(0.072, 0.096, ax))
         Q[:, 2] += 0.0010 * _sm(0.072, 0.094, z) * w_sh_x
 
+        # --- Step 3(f): Flare ears slightly outward & forward so they read from the front (F1/P1) ---
+        w_ear_x = _sm(0.088, 0.104, ax)
+        w_ear_y = _sm(0.065, 0.088, y) * (1.0 - _sm(0.135, 0.155, y))
+        w_ear_z = _sm(-0.078, -0.055, z) * (1.0 - _sm(0.015, 0.036, z))
+        w_ear = w_ear_x * w_ear_y * w_ear_z
+        Q[:, 0] += np.sign(x) * 0.0068 * w_ear
+        Q[:, 1] -= 0.0032 * w_ear
+
         return Q
 
     V = H["verts"].copy()
