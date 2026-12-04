@@ -1,0 +1,195 @@
+{
+  "code_commit": "15e7dfc1",
+  "code_commit_full": "15e7dfc1f737d760e29994fe54a3ec58fa9a3ef0",
+  "clean_tree": true,
+  "render_script": "pipeline/heads/sal_alt/render_alt_views.py",
+  "glb_path": "out/work/sal_alt/sal-head.film.glb",
+  "p1_side_unstretched": {
+    "cut_box": [
+      1090,
+      150,
+      1460,
+      510
+    ],
+    "scale_xy": 1.621622,
+    "scaled_size": [
+      600,
+      584
+    ],
+    "y_off": 8
+  },
+  "front": {
+    "bands": {
+      "crown_left_50_169": {
+        "rows": 120,
+        "counted": 120,
+        "missing": 0,
+        "mean_px": 1.77,
+        "p95_px": 5.0,
+        "max_px": 7.0
+      },
+      "crown_right_50_169": {
+        "rows": 120,
+        "counted": 120,
+        "missing": 0,
+        "mean_px": 1.53,
+        "p95_px": 5.0,
+        "max_px": 5.0
+      },
+      "temple_left_170_330": {
+        "rows": 161,
+        "counted": 161,
+        "missing": 0,
+        "mean_px": 6.46,
+        "p95_px": 10.0,
+        "max_px": 12.0
+      },
+      "temple_right_170_330": {
+        "rows": 161,
+        "counted": 161,
+        "missing": 0,
+        "mean_px": 5.69,
+        "p95_px": 11.0,
+        "max_px": 12.0
+      },
+      "cheek_jaw_left_331_535": {
+        "rows": 205,
+        "counted": 205,
+        "missing": 0,
+        "mean_px": 13.15,
+        "p95_px": 25.0,
+        "max_px": 26.0
+      },
+      "cheek_jaw_right_331_535": {
+        "rows": 205,
+        "counted": 205,
+        "missing": 0,
+        "mean_px": 3.12,
+        "p95_px": 15.0,
+        "max_px": 16.0
+      }
+    },
+    "temple_hair": {
+      "built_left_temple_px": 8950,
+      "f1_left_temple_px": 4901,
+      "built_right_temple_px": 1935,
+      "f1_right_temple_px": 1928
+    },
+    "eyes": {
+      "built_viewer_left": {
+        "w": 38,
+        "h": 23,
+        "iris_luma_std": 21.9,
+        "iris_luma_p10": 12.7,
+        "iris_luma_p90": 78.3
+      },
+      "f1_viewer_left": {
+        "w": 82,
+        "h": 26,
+        "iris_luma_std": 23.25,
+        "iris_luma_p10": 6.3,
+        "iris_luma_p90": 68.6
+      },
+      "built_viewer_right": {
+        "w": 38,
+        "h": 23,
+        "iris_luma_std": 22.42,
+        "iris_luma_p10": 12.7,
+        "iris_luma_p90": 80.2
+      },
+      "f1_viewer_right": {
+        "w": 49,
+        "h": 25,
+        "iris_luma_std": 29.33,
+        "iris_luma_p10": 4.6,
+        "iris_luma_p90": 80.7
+      }
+    },
+    "ember": {
+      "w_px": 43,
+      "h_px": 128,
+      "x_min": 560,
+      "x_max": 602,
+      "clipped_right": false
+    }
+  },
+  "side": {
+    "bands": {
+      "front_80_322": {
+        "rows": 243,
+        "counted": 243,
+        "missing": 0,
+        "mean_px": 2.49,
+        "p95_px": 6.0,
+        "max_px": 9.0
+      },
+      "under_nose_323_352": {
+        "rows": 30,
+        "counted": 30,
+        "missing": 0,
+        "mean_px": 14.97,
+        "p95_px": 41.1,
+        "max_px": 43.0
+      },
+      "back_80_400": {
+        "rows": 321,
+        "counted": 321,
+        "missing": 0,
+        "mean_px": 3.94,
+        "p95_px": 8.0,
+        "max_px": 9.0
+      },
+      "jaw_chin_353_510": {
+        "rows": 158,
+        "counted": 158,
+        "missing": 0,
+        "mean_px": 19.29,
+        "p95_px": 33.0,
+        "max_px": 34.0
+      },
+      "chin_clean_456_510": {
+        "rows": 55,
+        "counted": 55,
+        "missing": 0,
+        "mean_px": 13.18,
+        "p95_px": 25.3,
+        "max_px": 26.0
+      },
+      "p1_cigar_rows_440_452_unmasked": {
+        "rows": 13,
+        "counted": 13,
+        "missing": 0,
+        "mean_px": 32.38,
+        "p95_px": 43.0,
+        "max_px": 43.0
+      },
+      "nape_401_540": {
+        "rows": 140,
+        "counted": 140,
+        "missing": 0,
+        "mean_px": 85.79,
+        "p95_px": 124.05,
+        "max_px": 127.0
+      }
+    },
+    "hair": {
+      "side_hair_px": 20232,
+      "hair_lab_L_median": 22.3,
+      "hair_lab_L_p10": 17.0,
+      "hair_lab_L_p90": 28.3
+    },
+    "side_eye_white_px": 13,
+    "target_ear_box": [
+      174,
+      226,
+      246,
+      372
+    ]
+  },
+  "tile_key_light_pos": [
+    0.72,
+    -1.05,
+    0.45
+  ],
+  "tile_key_light_side": "viewer-right (+X)"
+}
