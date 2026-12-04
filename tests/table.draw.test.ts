@@ -215,4 +215,26 @@ describe("the table drawn as stand-ins", () => {
     expect(new THREE.Vector3(0, TABLE.feltY, TABLE.radius).project(camera).y).toBeLessThan(0);
     expect(new THREE.Vector3(0.3, TABLE.feltY, 0).project(camera).x).toBeGreaterThan(0);
   });
+
+  it("maps all 52 distinct card faces through one 13x4 atlas and per-instance cardUvOffset in a single instanced draw call", async () => {
+    const { world, root } = await build();
+    const cards = meshesOf(root).find((m) => m.name === "every card") as THREE.InstancedMesh;
+    expect(cards).toBeTruthy();
+    expect(cards.count).toBe(52);
+    const mats = cards.material as THREE.MeshBasicMaterial[];
+    expect(mats).toHaveLength(3);
+    const faceMap = mats[1].map as THREE.DataTexture;
+    expect(faceMap).toBeTruthy();
+    expect(faceMap.image.width % 13).toBe(0);
+    expect(faceMap.image.height % 4).toBe(0);
+    const uvAttr = cards.geometry.getAttribute("cardUvOffset") as THREE.InstancedBufferAttribute;
+    expect(uvAttr).toBeTruthy();
+    expect(uvAttr.itemSize).toBe(2);
+    const seen = new Set<string>();
+    for (let i = 0; i < cards.count; i++) {
+      seen.add(`${Math.round(uvAttr.getX(i) * 13)},${Math.round(uvAttr.getY(i) * 4)}`);
+    }
+    expect(seen.size).toBe(52);
+    expect(world.things.list.filter((t) => t.kind === "card")).toHaveLength(52);
+  });
 });

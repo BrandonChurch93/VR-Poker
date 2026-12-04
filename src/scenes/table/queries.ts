@@ -8,8 +8,8 @@ import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
-import { kindOf, qAxis, qLying, qMul, qTurn, yawOf } from "./kinds";
-import { SIM, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, thingById, tipOver, wake } from "./things";
+import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
+import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -148,6 +148,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.where = "hand";
   t.data.path = false;
   t.data.tip = false;
+  if ("leftTable" in t.data) delete t.data.leftTable;
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   wake(t);
@@ -176,15 +177,16 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
 
 /** What a hand holds goes where the hand is. */
 export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose) => {
-  if (id === FAN_ID) return void poseFan(things, "You", grip, side);
+  const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
+  if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side);
   const t = thingById(things, id);
   if (!t || t.heldBy !== side) return;
   // A single card is held as a fan of one: its face to the holder. Everything else turns with the hand.
-  const pose = isCard(t) ? fanCardPose(grip, 0, 1) : grip;
+  const pose = isCard(t) ? fanCardPose(safeGrip, 0, 1) : safeGrip;
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
   t.p = keepOut(pose.p, half, radiusOf(t));
-  t.q = [pose.q[0], pose.q[1], pose.q[2], pose.q[3]];
+  t.q = qUnit(pose.q);
 };
 
 /** Gentler than this over the table, the fan is laid down as a row; faster, or over the floor, the cards fly. */
@@ -201,11 +203,13 @@ const dropFree = (t: Thing, v: Vec3, w: Vec3) => {
 
 /** A hand lets go, with the velocity it had. Nothing is put anywhere by this but where the hand left it. */
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
+  const sv = clampVelocity(v, SIM.maxSpeed);
+  const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
     const cards = playersFan(things).sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     if (cards.length === 0) return;
     const mid: Flat = [cards.reduce((s, t) => s + t.p[0], 0) / cards.length, cards.reduce((s, t) => s + t.p[2], 0) / cards.length];
-    const speed = Math.hypot(v[0], v[1], v[2]);
+    const speed = Math.hypot(sv[0], sv[1], sv[2]);
     const ground = groundAt(mid[0], mid[1]);
     // The faces looked up when the fan was let go: it is laid face up (a show). Otherwise face down.
     const faceUp = cards.reduce((s, t) => s + qTurn(t.q, [0, 1, 0])[1], 0) / cards.length > 0.6;
@@ -229,13 +233,13 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
       t.data.spot = "loose";
       const n = Number(t.data.index);
       const spread: Vec3 = [(valueAt(config.seed, n, 21) - 0.5) * 0.6, (valueAt(config.seed, n, 22) - 0.5) * 0.3, (valueAt(config.seed, n, 23) - 0.5) * 0.6];
-      dropFree(t, [v[0] + spread[0], v[1] + spread[1], v[2] + spread[2]], [valueAt(config.seed, n, 24) * 8 - 4, valueAt(config.seed, n, 25) * 8 - 4, 0]);
+      dropFree(t, [sv[0] + spread[0], sv[1] + spread[1], sv[2] + spread[2]], [valueAt(config.seed, n, 24) * 8 - 4, valueAt(config.seed, n, 25) * 8 - 4, 0]);
     }
     return;
   }
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
-  dropFree(t, v, w);
+  dropFree(t, sv, sw);
 };
 
 // ---- a knock ----
@@ -245,6 +249,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
  */
 export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: Vec3, holds: string | null, tickHz: number): ThingHappening | null => {
   if (holds !== null) return null;
+  if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return null;
   if (Math.hypot(now[0], now[2]) > TABLE.radius) return null;
   const ground = groundAt(now[0], now[2]);
   const speed = (was[1] - now[1]) * tickHz;
@@ -256,15 +261,17 @@ export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: V
  * it is written into world.things.happened and the light things near it hop.
  */
 export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: number): ThingHappening => {
-  const ground = groundAt(at[0], at[2]);
-  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [at[0], ground.y, at[2]], speed, on: ground.name };
+  const safeAt = clampInRoom(at);
+  const safeSpeed = sanitizeEventSpeed(speed);
+  const ground = groundAt(safeAt[0], safeAt[2]);
+  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: clampInRoom([safeAt[0], ground.y, safeAt[2]]), speed: safeSpeed, on: ground.name };
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
-    const far = Math.hypot(t.p[0] - at[0], t.p[2] - at[2]);
+    const far = Math.hypot(t.p[0] - safeAt[0], t.p[2] - safeAt[2]);
     if (far > KNOCK.hopRadiusM) continue;
     wake(t);
-    t.v[1] = Math.min(KNOCK.hopMost, speed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
+    t.v[1] = Math.min(KNOCK.hopMost, safeSpeed * KNOCK.hopPerSpeed) * (1 - far / KNOCK.hopRadiusM);
   }
   return knock;
 };
@@ -277,15 +284,13 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
  */
 export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number): string[] => {
   if (holds !== null) return [];
+  if (!was.every(Number.isFinite) || !now.every(Number.isFinite)) return [];
   const mx = now[0] - was[0];
   const mz = now[2] - was[2];
   const moved = Math.hypot(mx, mz);
-  if (moved < 1e-6) return [];
+  if (!Number.isFinite(moved) || moved < 1e-6) return [];
   const palm = now[1] - HAND.palmBelowM;
-  let vx = mx * tickHz;
-  let vz = mz * tickHz;
-  const speed = Math.hypot(vx, vz);
-  if (speed > SIM.maxSpeed) { vx *= SIM.maxSpeed / speed; vz *= SIM.maxSpeed / speed; }
+  const [vx, , vz] = clampVelocity([mx * tickHz, 0, mz * tickHz], SIM.maxSpeed);
   const pushed: string[] = [];
   for (const t of things.list) {
     if (!isFree(t) || t.where === "air") continue;
@@ -344,13 +349,14 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
 export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
   const home = homeOf(things, t);
   if (!home) return false;
+  const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
-  if (!by) for (const m of MEN) if (Math.hypot(t.p[0] - SEATS[m].at[0], t.p[2] - SEATS[m].at[1]) < Math.hypot(t.p[0] - SEATS[man].at[0], t.p[2] - SEATS[man].at[1])) man = m;
+  if (!by) for (const m of MEN) if (Math.hypot(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < Math.hypot(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
-  const from: Vec3 = [t.p[0], t.p[1], t.p[2]];
   t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
+  if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
   startPath(t, home.at, home.q, tick, clock, { waitsWith: "man" });
   // It leaves his hand as late as still lands it inside the time allowed.
@@ -370,7 +376,7 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
 export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
-    if (t.where !== "floor" || !t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
+    if (!t || t.where !== "floor" || !t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
     if (comeBack(things, t, tick, clock)) back.push(t.id);
   }
   return back;

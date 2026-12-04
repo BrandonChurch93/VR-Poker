@@ -12,7 +12,7 @@ import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, stepFreeThings } from "./things";
+import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanDown, leavesOf, pickUpRow, spotOf, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
@@ -188,6 +188,8 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   things.waitingDeal = null;
 };
 
+const safeVec3 = (v: Vec3, fallback: Vec3 = [0, 0, 0]): Vec3 =>
+  v.every(Number.isFinite) ? [v[0], v[1], v[2]] : [fallback[0], fallback[1], fallback[2]];
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 
 export const system: System = {
@@ -198,24 +200,27 @@ export const system: System = {
     world.things.list = [];
     world.things.made = {};
     world.things.happened = [];
+    world.things.waitingDeal = null;
     setTable(world.things);
-    for (const side of HAND_SIDES) world.things.handWas[side] = { p: handPoint(world, side), holds: null };
+    for (const side of HAND_SIDES) world.things.handWas[side] = { p: safeVec3(handPoint(world, side)), holds: null };
   },
 
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
     const clock = ctx.clock;
+    const safeTick = Number.isFinite(tick) ? tick : 0;
     things.happened = [];
 
     // 1. The game's happenings of the tick before (the game steps after the things).
-    for (const e of world.game.happenings) show(world, e, tick, clock);
-    dealWaiting(world, tick, clock);
+    for (const e of world.game.happenings) show(world, e, safeTick, clock);
+    dealWaiting(world, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
       const hand = world.hands[side];
       const was = things.handWas[side];
-      const now = handPoint(world, side);
+      const rawNow = handPoint(world, side);
+      const now = safeVec3(rawNow, was.p);
       // The hands unit (src/hands) says where the held thing is and how fast the real hand moves. Until it
       // steps (a stand-in hand, a test that sets a wrist), the stand-in grip point of queries.ts is used.
       const more = world.hands.more?.[side];
@@ -223,10 +228,10 @@ export const system: System = {
       const byGrip = held !== null;
       let knockTick = was.knockTick;
       const grip = held && hand.holds !== null ? heldPoseOf(things, hand.holds, held) : gripPoseOf(hand.wrist);
-      const v: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
-      const w: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
-      const speed = Math.hypot(v[0], v[1], v[2]);
-      if (speed > SIM.maxSpeed) for (let i = 0; i < 3; i++) v[i] *= SIM.maxSpeed / speed;
+      const rawV: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
+      const rawW: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
+      const v = clampVelocity(rawV, SIM.maxSpeed);
+      const w = sanitizeSpin(rawW);
       if (was.holds !== hand.holds) {
         if (was.holds !== null) release(things, was.holds, v, w);
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
@@ -236,25 +241,25 @@ export const system: System = {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
         const told = world.hands.more?.knocks.find((k) => k.side === side);
-        const free = was.knockTick === undefined || tick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
-        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = tick;
+        const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
+        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
         pushWith(things, was.p, now, null, clock.tickHz);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}) };
     }
 
     // 3 and 4. Paths, then the free things.
-    stepPaths(things, tick);
-    stepFreeThings(things, clock);
+    stepPaths(things, safeTick);
+    stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.
     stepLiquids(things);
-    bringBackStrays(things, tick, clock);
+    bringBackStrays(things, safeTick, clock);
   },
 
   async build(stage: Stage, ctx: Ctx) {
     const { buildTable } = await import("./draw");
-    buildTable(stage, ctx);
+    await buildTable(stage, ctx);
   },
   draw(world: Readonly<World>, frame: FrameInfo) {
     drawer?.(world, frame);

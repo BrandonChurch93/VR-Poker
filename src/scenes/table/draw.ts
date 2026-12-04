@@ -4,13 +4,15 @@
 //
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, kindOf } from "./kinds";
+import { KINDS, hasKind, kindOf } from "./kinds";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
+import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 
 /** The two named views of the table, as numbers. The scene that owns the views registers them (see applyView). */
 export const VIEWS = { [VIEW_FROM_ABOVE.name]: VIEW_FROM_ABOVE, [VIEW_FROM_SEAT.name]: VIEW_FROM_SEAT } as const;
@@ -30,18 +32,73 @@ const COLOUR = {
   wood: 0x4a2f1c, felt: 0x1f5a3a, rail: 0x2a1a12, line: 0xf4e7b0, potDisc: 0x2a6b47, reach: 0xe23b2e,
   box: 0x6b5236, chair: 0x3a2a20, cardFace: 0xf3ead8, cardBack: 0x7a1f1f, cardEdge: 0xd8d2c4, liquid: 0xc8842a,
 } as const;
-/**
- * A plain unlit material of one colour. One material serves every shape that asks for the same colour and
- * the same sides: the chairs, the two boxes, the card's four edges (the lead's ruling B109: one material
- * where several are the same).
- */
-const plains = new Map<string, THREE.MeshBasicMaterial>();
-const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
-  const key = `${color}/${more.side ?? THREE.FrontSide}`;
-  let m = plains.get(key);
-  if (!m) plains.set(key, (m = new THREE.MeshBasicMaterial({ color, ...more })));
-  return m;
+const TEXTURE_SLOTS = [
+  "map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap", "alphaMap",
+  "bumpMap", "envMap", "lightMap", "specularMap", "clearcoatMap", "clearcoatNormalMap",
+  "clearcoatRoughnessMap", "sheenColorMap", "sheenRoughnessMap", "transmissionMap",
+  "thicknessMap", "iridescenceMap", "iridescenceThicknessMap", "specularColorMap",
+  "specularIntensityMap",
+] as const;
+
+const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): void => {
+  const rec = mat as unknown as Record<string, unknown>;
+  for (const slot of TEXTURE_SLOTS) {
+    const tex = rec[slot];
+    if (tex instanceof THREE.Texture) out.add(tex);
+  }
 };
+
+/** Teardown handle for the currently mounted table scene, if any. */
+let activeDispose: (() => void) | null = null;
+
+/** Disposes all GPU resources (geometries, materials, textures, instanced meshes) owned by the active table mount. */
+export const disposeTable = (): void => {
+  activeDispose?.();
+};
+
+const ensureBounds = (g: THREE.BufferGeometry): void => {
+  if (!g.boundingBox) g.computeBoundingBox();
+  if (!g.boundingSphere) g.computeBoundingSphere();
+};
+
+/** Clones a GLB prop Group while passing existing geometry/material to Mesh so zero throwaway GPU objects are allocated. */
+const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
+  const cloneNode = (node: THREE.Object3D): THREE.Object3D => {
+    const out =
+      node instanceof THREE.Mesh
+        ? new THREE.Mesh(node.geometry, node.material)
+        : new THREE.Group();
+    out.name = node.name;
+    out.position.copy(node.position);
+    out.quaternion.copy(node.quaternion);
+    out.scale.copy(node.scale);
+    out.castShadow = node.castShadow;
+    out.receiveShadow = node.receiveShadow;
+    out.renderOrder = node.renderOrder;
+    out.frustumCulled = node.frustumCulled;
+    for (const child of node.children) out.add(cloneNode(child));
+    return out;
+  };
+  return cloneNode(src) as THREE.Group;
+};
+
+/** Pre-allocated instance capacities per prop kind so draw() never grows buffers mid-game. */
+const DEFAULT_ROOM: Readonly<Record<string, number>> = {
+  card: 52,
+  stack: 128,
+  bill: 64,
+  roll: 16,
+  liquid: 16,
+  peanut: 32,
+  cap: 32,
+  die: 16,
+  dart: 16,
+  cigar: 16,
+  glass: 8,
+  whiskey_bottle: 8,
+  beer_bottle: 16,
+};
+const defaultRoomFor = (kindName: string): number => DEFAULT_ROOM[kindName] ?? 8;
 
 /**
  * A card's box with three runs of triangles in place of six: its four edges (one material) in one run,
@@ -60,6 +117,7 @@ const cardBox = (wide: number, tall: number, deep: number): THREE.BufferGeometry
   g.addGroup(0, 24, 0);
   g.addGroup(24, 6, 1);
   g.addGroup(30, 6, 2);
+  ensureBounds(g);
   return g;
 };
 
@@ -78,6 +136,7 @@ const joined = (parts: readonly THREE.BufferGeometry[]): THREE.BufferGeometry =>
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
+  ensureBounds(g);
   return g;
 };
 
@@ -123,84 +182,342 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
   g.setIndex(index);
+  ensureBounds(g);
   return g;
 };
 
-export const buildTable = (stage: Stage, ctx: Ctx): void => {
+/**
+ * Patches a GLB playing-card MeshStandardMaterial so each instance in `every card` samples its own 13x4 face
+ * cell via `cardUvOffset` while keeping the plum lattice back (`v <= 0.33`) and card edges untouched.
+ * Single draw call for all 52 distinct cards (M145 pt 2d, pt 3).
+ */
+const forGlbCardAtlas = <M extends THREE.MeshStandardMaterial>(material: M): M => {
+  const copy = material.clone() as M;
+  copy.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace("void main() {", `attribute vec2 ${CARD_UV_OFFSET_ATTR};\nvarying vec2 vCardUvOff;\nvoid main() {`)
+      .replace("#include <uv_vertex>", `#include <uv_vertex>\nvCardUvOff = ${CARD_UV_OFFSET_ATTR};`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace("void main() {", "varying vec2 vCardUvOff;\nvoid main() {")
+      .replace(
+        "#include <map_fragment>",
+        `#ifdef USE_MAP
+          vec2 cardUv = vMapUv;
+          if (cardUv.y > 0.33) {
+            cardUv += vec2(vCardUvOff.x, -vCardUvOff.y * 0.66);
+          }
+          vec4 sampledDiffuseColor = texture2D( map, cardUv );
+          diffuseColor *= sampledDiffuseColor;
+        #endif`,
+      );
+  };
+  copy.customProgramCacheKey = () => "table/glb-card-atlas-v1";
+  return copy;
+};
+
+/** Part name -> GLB mesh name mapping for table_props.{film,rough}.glb. */
+const PROP_GLB_NAME: Readonly<Record<string, string>> = {
+  card: "table.thing.cards",
+  stack: "table.thing.banded-stack",
+  roll: "table.thing.roll",
+  glass: "table.thing.whiskey-glass",
+  liquid: "table.thing.liquid",
+  whiskey_bottle: "table.thing.whiskey-bottle",
+  beer_bottle: "table.thing.beer-bottle",
+  beer_case: "table.thing.beer-case",
+  ashtray: "table.thing.ashtray",
+  lighter: "table.thing.lighter",
+  die: "table.thing.dice",
+  keys: "table.thing.car-keys",
+  peanut_bowl: "table.thing.peanut-bowl",
+  peanut: "table.thing.peanut",
+  cigar: "table.thing.cigars",
+  cigar_box: "table.thing.cigar-box",
+  cigar_cutter: "table.thing.cigar-cutter",
+  matchbook: "table.thing.matchbook",
+  bottle_opener: "table.thing.bottle-opener",
+  cap: "table.thing.bottle-caps",
+};
+
+const CLEAR_GLASS_KINDS = new Set(["glass", "whiskey_bottle", "ashtray"]);
+
+interface LoadedGlbProp {
+  geometry?: THREE.BufferGeometry;
+  material?: THREE.Material | THREE.Material[];
+  group?: THREE.Group;
+}
+
+interface LoadedTableAssets {
+  tableScene: THREE.Group;
+  props: Map<string, LoadedGlbProp>;
+}
+
+/** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
+const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
+  const mat = raw.clone();
+  if (mat instanceof THREE.MeshStandardMaterial) {
+    mat.emissive.setHex(0x000000);
+    mat.emissiveIntensity = 0;
+    mat.emissiveMap = null;
+    if (CLEAR_GLASS_KINDS.has(kindName) && (kindName !== "ashtray" || raw.transparent)) {
+      mat.transparent = true;
+      mat.depthWrite = false;
+      mat.side = THREE.DoubleSide;
+      if ("transmission" in mat) (mat as THREE.MeshPhysicalMaterial).transmission = 0;
+    } else if (kindName === "liquid") {
+      mat.transparent = true;
+      mat.depthWrite = true;
+    } else if (kindName === "card") {
+      if (mat.map) mat.map.anisotropy = 8;
+      const atlasMat = forGlbCardAtlas(mat);
+      mat.dispose();
+      return atlasMat;
+    } else if (kindName === "stack" || kindName === "roll") {
+      if (mat.map) mat.map.anisotropy = 8;
+    }
+  }
+  return mat;
+};
+
+/**
+ * Loads the built table and loose-prop GLBs (`table.{film,rough}.glb` and `table_props.{film,rough}.glb`)
+ * when running in a browser. Returns null in headless Node tests so stand-in geometry stays available.
+ */
+const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | null> => {
+  if (typeof window === "undefined") return null;
+  const set = tier === "film" ? "film" : "rough";
+  const base = ((import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? "/").replace(/\/?$/, "/");
+  const loader = new GLTFLoader();
+  try {
+    const [tableGltf, propsGltf] = await Promise.all([
+      loader.loadAsync(`${base}models/table/table.${set}.glb`),
+      loader.loadAsync(`${base}models/table/table_props.${set}.glb`),
+    ]);
+    tableGltf.scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        ensureBounds(obj.geometry);
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          if (m instanceof THREE.MeshStandardMaterial) {
+            m.emissive.setHex(0x000000);
+            m.emissiveIntensity = 0;
+            m.emissiveMap = null;
+            if (m.map) m.map.anisotropy = 8;
+            if (m.normalMap) m.normalMap.anisotropy = 8;
+          }
+        }
+      }
+    });
+    const norm = (s: string) => s.replace(/\./g, "");
+    const byName = new Map<string, THREE.Object3D>();
+    for (const child of propsGltf.scene.children) byName.set(norm(child.name), child);
+    propsGltf.scene.traverse((obj) => {
+      if (obj.name && !byName.has(norm(obj.name))) byName.set(norm(obj.name), obj);
+    });
+    const props = new Map<string, LoadedGlbProp>();
+    const keptTextures = new Set<THREE.Texture>();
+    const trackKeptMat = (m: THREE.Material | THREE.Material[]) => {
+      for (const item of Array.isArray(m) ? m : [m]) collectMaterialTextures(item, keptTextures);
+    };
+    for (const [kindName, glbName] of Object.entries(PROP_GLB_NAME)) {
+      const node = byName.get(norm(glbName));
+      if (!node) continue;
+      if (node instanceof THREE.Mesh) {
+        const geom = node.geometry.clone();
+        ensureBounds(geom);
+        const mat = Array.isArray(node.material)
+          ? node.material.map((m) => configurePropMaterial(kindName, m))
+          : configurePropMaterial(kindName, node.material);
+        trackKeptMat(mat);
+        props.set(kindName, { geometry: geom, material: mat });
+      } else {
+        // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles; ashtray: glass + opaque ash/butts) kept as a Group.
+        const grp = node.clone(true) as THREE.Group;
+        grp.position.set(0, 0, 0);
+        grp.rotation.set(0, 0, 0);
+        grp.scale.set(1, 1, 1);
+        grp.traverse((c) => {
+          if (c instanceof THREE.Mesh) {
+            c.geometry = c.geometry.clone();
+            ensureBounds(c.geometry);
+            const configured = Array.isArray(c.material)
+              ? c.material.map((m) => configurePropMaterial(kindName, m))
+              : configurePropMaterial(kindName, c.material);
+            c.material = configured;
+            trackKeptMat(configured);
+            const isTransparent = Array.isArray(configured)
+              ? configured.some((m) => m.transparent)
+              : configured.transparent;
+            c.castShadow = !isTransparent;
+            c.receiveShadow = true;
+            if (isTransparent) c.renderOrder = 2;
+          }
+        });
+        props.set(kindName, { group: grp });
+      }
+    }
+    // Dispose temporary source geometries/materials (and any unreferenced textures) from propsGltf.scene.
+    propsGltf.scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        obj.geometry.dispose();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          const unused = new Set<THREE.Texture>();
+          collectMaterialTextures(m, unused);
+          for (const tex of unused) if (!keptTextures.has(tex)) tex.dispose();
+          m.dispose();
+        }
+      }
+    });
+    return { tableScene: tableGltf.scene, props };
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Builds the table and every loose thing it can show, and registers the function that moves them each frame.
+ * Loads the built GLB files in the browser (`table.{film,rough}.glb`, `table_props.{film,rough}.glb`) and
+ * falls back to stand-ins in headless Node tests.
+ */
+export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+  const glb = await loadTableGlbs(stage.tier);
+
+  // Tear down any previous table mount before installing the new one so re-mounts never leak GPU resources.
+  disposeTable();
+
   const root = new THREE.Group();
-  root.name = "table (stand-ins)";
+  root.name = "table";
   stage.root.add(root);
 
-  // ---- what does not move ----
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.feltY, 48), plain(COLOUR.wood));
-  drum.position.y = TABLE.feltY / 2;
-  root.add(drum);
-  stage.standIn("table.table", drum);
+  const ownedGeometries = new Set<THREE.BufferGeometry>();
+  const ownedMaterials = new Set<THREE.Material>();
+  const ownedTextures = new Set<THREE.Texture>();
+  const ownedInstancedMeshes = new Set<THREE.InstancedMesh>();
 
-  const felt = new THREE.Group();
-  const feltTop = new THREE.Mesh(new THREE.CircleGeometry(TABLE.feltRadius, 64), plain(COLOUR.felt));
-  feltTop.rotation.x = -Math.PI / 2;
-  feltTop.position.y = TABLE.feltY + 0.0005;
-  const potDisc = new THREE.Mesh(new THREE.CircleGeometry(LINE.potDiscRadius, 48), plain(COLOUR.potDisc));
-  potDisc.rotation.x = -Math.PI / 2;
-  potDisc.position.y = TABLE.feltY + 0.0008;
-  felt.add(feltTop, potDisc);
-  root.add(felt);
-  stage.standIn("table.felt", felt);
-
-  const rail = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.railRise, 64, 1, true), plain(COLOUR.rail, { side: THREE.DoubleSide }));
-  rail.position.y = TABLE.feltY + TABLE.railRise / 2;
-  const railTop = new THREE.Mesh(new THREE.RingGeometry(TABLE.feltRadius, TABLE.radius, 64), plain(COLOUR.rail));
-  railTop.rotation.x = -Math.PI / 2;
-  railTop.position.y = TABLE.feltY + TABLE.railRise;
-  const railGroup = new THREE.Group();
-  railGroup.add(rail, railTop);
-  root.add(railGroup);
-  stage.standIn("table.rail", railGroup);
-
-  // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as
-  // stitches. A seat's stitches never move apart, so they are one shape: 4 draws for the line, not 36.
-  const line = new THREE.Group();
-  const lineMaterial = plain(COLOUR.line, { side: THREE.DoubleSide });
-  const STITCHES = 9;
-  for (const name of SEAT_NAMES) {
-    const f = SEATS[name].facing;
-    const middle = Math.atan2(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
-    const span = (LINE.halfAngle * 2) / STITCHES;
-    const stitches: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < STITCHES; i++) {
-      const from = middle - LINE.halfAngle + span * (i + 0.12);
-      stitches.push(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012));
-    }
-    const arcOfSeat = new THREE.Mesh(joined(stitches), lineMaterial);
-    arcOfSeat.name = `the line before ${name}`;
-    line.add(arcOfSeat);
-  }
-  root.add(line);
-  stage.standIn("table.the-line", line);
-
-  const boxOf = (b: { x0: number; x1: number; z0: number; z1: number; top: number }, color: number) => {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, b.top, b.z1 - b.z0), plain(color));
-    mesh.position.set((b.x0 + b.x1) / 2, b.top / 2, (b.z0 + b.z1) / 2);
-    root.add(mesh);
-    return mesh;
+  const trackGeometry = <G extends THREE.BufferGeometry>(g: G): G => {
+    ensureBounds(g);
+    ownedGeometries.add(g);
+    return g;
   };
-  stage.standIn("table.side-table", boxOf(SIDE_TABLE, COLOUR.box));
-  stage.standIn("table.side-crate", boxOf(CRATE, COLOUR.box));
+  const trackMaterial = <M extends THREE.Material | THREE.Material[]>(m: M): M => {
+    for (const item of Array.isArray(m) ? m : [m]) {
+      ownedMaterials.add(item);
+      collectMaterialTextures(item, ownedTextures);
+    }
+    return m;
+  };
+  const trackObject = (obj: THREE.Object3D): void => {
+    obj.traverse((c) => {
+      if (c instanceof THREE.InstancedMesh) ownedInstancedMeshes.add(c);
+      if (c instanceof THREE.Mesh) {
+        if (c.geometry) {
+          ensureBounds(c.geometry);
+          ownedGeometries.add(c.geometry);
+        }
+        if (c.material) trackMaterial(c.material);
+      }
+    });
+  };
 
-  const chairs = new THREE.Group();
-  for (const name of SEAT_NAMES) {
-    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.42), plain(COLOUR.chair));
-    seat.position.set(SEATS[name].at[0], SEAT_HEIGHT_M - 0.02, SEATS[name].at[1]);
-    chairs.add(seat);
+  /**
+   * A plain unlit material of one colour, scoped to this mount so teardown disposes it cleanly
+   * without leaving stale entries in a module-level cache.
+   */
+  const plains = new Map<string, THREE.MeshBasicMaterial>();
+  const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
+    const key = `${color}/${more.side ?? THREE.FrontSide}`;
+    let m = plains.get(key);
+    if (!m) {
+      m = trackMaterial(new THREE.MeshBasicMaterial({ color, ...more }));
+      plains.set(key, m);
+    }
+    return m;
+  };
+
+  if (glb) {
+    root.add(glb.tableScene);
+    trackObject(glb.tableScene);
+    for (const prop of glb.props.values()) {
+      if (prop.geometry) trackGeometry(prop.geometry);
+      if (prop.material) trackMaterial(prop.material);
+      if (prop.group) trackObject(prop.group);
+    }
+  } else {
+    root.name = "table (stand-ins)";
+    // ---- what does not move (Node / fallback stand-ins) ----
+    const drum = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.feltY, 48), plain(COLOUR.wood));
+    drum.position.y = TABLE.feltY / 2;
+    root.add(drum);
+    stage.standIn("table.table", drum);
+
+    const felt = new THREE.Group();
+    const feltTop = new THREE.Mesh(new THREE.CircleGeometry(TABLE.feltRadius, 64), plain(COLOUR.felt));
+    feltTop.rotation.x = -Math.PI / 2;
+    feltTop.position.y = TABLE.feltY + 0.0005;
+    const potDisc = new THREE.Mesh(new THREE.CircleGeometry(LINE.potDiscRadius, 48), plain(COLOUR.potDisc));
+    potDisc.rotation.x = -Math.PI / 2;
+    potDisc.position.y = TABLE.feltY + 0.0008;
+    felt.add(feltTop, potDisc);
+    root.add(felt);
+    stage.standIn("table.felt", felt);
+
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(TABLE.radius, TABLE.radius, TABLE.railRise, 64, 1, true), plain(COLOUR.rail, { side: THREE.DoubleSide }));
+    rail.position.y = TABLE.feltY + TABLE.railRise / 2;
+    const railTop = new THREE.Mesh(new THREE.RingGeometry(TABLE.feltRadius, TABLE.radius, 64), plain(COLOUR.rail));
+    railTop.rotation.x = -Math.PI / 2;
+    railTop.position.y = TABLE.feltY + TABLE.railRise;
+    const railGroup = new THREE.Group();
+    railGroup.add(rail, railTop);
+    root.add(railGroup);
+    stage.standIn("table.rail", railGroup);
+
+    // The line stitched on the felt: one arc for each seat, by the one rule (the ring of LINE.radius), drawn as
+    // stitches. A seat's stitches never move apart, so they are one shape: 4 draws for the line, not 36.
+    const line = new THREE.Group();
+    const lineMaterial = plain(COLOUR.line, { side: THREE.DoubleSide });
+    const STITCHES = 9;
+    for (const name of SEAT_NAMES) {
+      const f = SEATS[name].facing;
+      const middle = Math.atan2(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
+      const span = (LINE.halfAngle * 2) / STITCHES;
+      const stitches: THREE.BufferGeometry[] = [];
+      for (let i = 0; i < STITCHES; i++) {
+        const from = middle - LINE.halfAngle + span * (i + 0.12);
+        stitches.push(arc(LINE.radius, 0.008, from, from + span * 0.76, TABLE.feltY + 0.0012));
+      }
+      const arcOfSeat = new THREE.Mesh(joined(stitches), lineMaterial);
+      arcOfSeat.name = `the line before ${name}`;
+      line.add(arcOfSeat);
+    }
+    root.add(line);
+    stage.standIn("table.the-line", line);
+
+    const boxOf = (b: { x0: number; x1: number; z0: number; z1: number; top: number }, color: number) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, b.top, b.z1 - b.z0), plain(color));
+      mesh.position.set((b.x0 + b.x1) / 2, b.top / 2, (b.z0 + b.z1) / 2);
+      root.add(mesh);
+      return mesh;
+    };
+    stage.standIn("table.side-table", boxOf(SIDE_TABLE, COLOUR.box));
+    stage.standIn("table.side-crate", boxOf(CRATE, COLOUR.box));
+
+    const chairs = new THREE.Group();
+    for (const name of SEAT_NAMES) {
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.04, 0.42), plain(COLOUR.chair));
+      seat.position.set(SEATS[name].at[0], SEAT_HEIGHT_M - 0.02, SEATS[name].at[1]);
+      chairs.add(seat);
+    }
+    root.add(chairs);
+    stage.standIn("table.chairs", chairs);
   }
-  root.add(chairs);
-  stage.standIn("table.chairs", chairs);
 
   // The dashed line of the seated reach is T's own drawing, not a thing in the room: shown only in a diagnostic view.
   const guides = new THREE.Group();
   guides.name = "reach line of picture T (a guide, not a part)";
-  const dash = new THREE.CircleGeometry(0.012, 8);
+  const dash = trackGeometry(new THREE.CircleGeometry(0.012, 8));
   const reachMaterial = plain(COLOUR.reach);
   for (const at of REACH_LINE) {
     const m = new THREE.Mesh(dash, reachMaterial);
@@ -210,6 +527,7 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   }
   guides.visible = false;
   root.add(guides);
+  trackObject(root);
 
   // ---- the loose things: one shape for each, made when first seen, set from the world on each draw ----
   const geometries = new Map<string, THREE.BufferGeometry>();
@@ -217,117 +535,368 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const geometryOf = (kindName: string): THREE.BufferGeometry => {
     let g = geometries.get(kindName);
     if (!g) {
-      const kind = kindOf(kindName);
-      // A sheet thinner than a millimetre is drawn a millimetre thick, so it does not flicker against the felt.
-      const tall = Math.max(kind.size[1], 0.001);
-      g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : kindName === "card" ? cardBox(kind.size[0], tall, kind.size[2]) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
+      const loaded = glb?.props.get(kindName);
+      if (loaded?.geometry) {
+        g = loaded.geometry;
+      } else {
+        const kind = kindOf(kindName);
+        // A sheet thinner than a millimetre is drawn a millimetre thick, so it does not flicker against the felt.
+        const tall = Math.max(kind.size[1], 0.001);
+        g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : kindName === "card" ? cardBox(kind.size[0], tall, kind.size[2]) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
+      }
+      trackGeometry(g);
       geometries.set(kindName, g);
     }
     return g;
   };
+  const cardFaceMap = glb ? null : cardFaceAtlasTexture(stage.tier);
+  if (cardFaceMap) ownedTextures.add(cardFaceMap);
   const materialOf = (kindName: string): THREE.Material | THREE.Material[] => {
     let m = materials.get(kindName);
     if (!m) {
-      // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
-      m = kindName === "card" ? [plain(COLOUR.cardEdge), plain(COLOUR.cardFace), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
+      const loaded = glb?.props.get(kindName);
+      if (loaded?.material) {
+        m = loaded.material;
+      } else if (glb) {
+        // Lit matte material (zero emissive) for table-owned cards/props without a GLB mesh (e.g. house_card, ranking_card)
+        // so they darken naturally under ?lamp=0 alongside felt, bills, and whiskey.
+        m = new THREE.MeshStandardMaterial({
+          color: KINDS[kindName].colour,
+          roughness: 0.88,
+          metalness: 0.0,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+        });
+      } else {
+        // A card's face is its own +y side (cards.ts, faceOf). The list is in the order of CARD_MATERIALS: the edges, the face, the back.
+        // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
+        m = kindName === "card" ? [plain(COLOUR.cardEdge), new THREE.MeshBasicMaterial({ map: cardFaceMap! }), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
+      }
+      trackMaterial(m);
       materials.set(kindName, m);
     }
     return m;
   };
-  const shapes = new Map<string, THREE.Mesh>();
-  const liquidGeometry = new THREE.CylinderGeometry(1, 1, 1, 20);
-  const liquidMaterial = plain(COLOUR.liquid);
+  const shapes = new Map<string, THREE.Object3D>();
+  const loadedLiquid = glb?.props.get("liquid");
+  const liquidGeometry = trackGeometry(loadedLiquid?.geometry ?? new THREE.CylinderGeometry(1, 1, 1, 20));
+  const liquidMaterial = trackMaterial(
+    (loadedLiquid?.material as THREE.Material | undefined) ??
+      (glb
+        ? new THREE.MeshStandardMaterial({
+            color: COLOUR.liquid,
+            roughness: 0.15,
+            metalness: 0.0,
+            transparent: true,
+            opacity: 0.72,
+            emissive: 0x000000,
+            emissiveIntensity: 0,
+          })
+        : plain(COLOUR.liquid)),
+  );
   /**
    * The things of one kind share a shape and never differ but in where they are: they are drawn together,
-   * one draw for a kind (three for the cards), each at its own place (src/core/instances.ts). A kind is
-   * made at its first thing, with room for as many as the world holds of it.
+   * one draw for a kind, each at its own place (src/core/instances.ts). A kind is made at its first thing,
+   * with room for as many as the world holds of it.
    */
   const many = new Map<string, Instances>();
-  const manyOf = (name: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
+  const manyOf = (name: string, kindName: string, room: () => number, geometry: () => THREE.BufferGeometry, material: () => THREE.Material | THREE.Material[], part: string): Instances => {
     let m = many.get(name);
     if (!m) {
       const given = material();
-      m = instancesOf({ name, geometry: geometry(), material: Array.isArray(given) ? given.map((m) => forInstances(m)) : forInstances(given), room: room(), scene: stage.scene });
+      const isGlbProp = Boolean(glb?.props.has(kindName));
+      const isLit = isGlbProp || Boolean(glb);
+      const mat = isLit
+        ? given
+        : Array.isArray(given)
+          ? given.map((item, idx) => {
+              if (name === "every card" && idx === 1) {
+                const inst = forInstances(item);
+                const face = forCardFaces(inst);
+                inst.dispose();
+                return face;
+              }
+              return forInstances(item);
+            })
+          : forInstances(given);
+      trackMaterial(mat);
+      const geom = trackGeometry(geometry());
+      const initialRoom = Math.max(1, room());
+      if (name === "every card") {
+        const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
+        uvAttr.setUsage(THREE.DynamicDrawUsage);
+        geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+      }
+      m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
+      ownedInstancedMeshes.add(m.mesh);
+      // Shadows and transparency draw order for lit props (M145 pt 4).
+      if (isLit) {
+        if (kindName === "liquid") {
+          m.mesh.renderOrder = 1;
+          m.mesh.castShadow = false;
+          m.mesh.receiveShadow = true;
+        } else if (CLEAR_GLASS_KINDS.has(kindName)) {
+          m.mesh.renderOrder = 2;
+          m.mesh.castShadow = false;
+          m.mesh.receiveShadow = true;
+        } else {
+          m.mesh.castShadow = true;
+          m.mesh.receiveShadow = true;
+        }
+      }
       // Which thing each row is, this frame: the picture's own record of what it drew where.
       m.mesh.userData.rows = [] as string[];
       m.mesh.userData.place = m.place;
+      if (name === "every card") m.mesh.userData.cardIndices = [] as number[];
       root.add(m.mesh);
-      const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
-      if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
-      flag(stage, m.mesh);
+      if (!isGlbProp) {
+        const flag = part === "table.thing.liquid" ? (s: Stage, o: THREE.Object3D) => s.standIn("table.thing.liquid", o) : FLAG[part];
+        if (!flag) throw new Error(`The shape ${name} has no stand-in flag for its part ${part}.`);
+        flag(stage, m.mesh);
+      }
       many.set(name, m);
     }
     return m;
   };
   /** The name of the one shape that draws every thing of a kind. */
   const kindShape = (kindName: string): string => `every ${kindName}`;
-  /** A kind with something of its own hung on it is drawn one by one. */
-  const ALONE: readonly string[] = ["ranking_card"];
-  const shapeOf = (t: Thing): THREE.Mesh => {
-    let mesh = shapes.get(t.id);
-    if (!mesh) {
-      mesh = new THREE.Mesh(geometryOf(t.kind), materialOf(t.kind));
-      mesh.name = t.id;
-      root.add(mesh);
-      const flag = FLAG[kindOf(t.kind).part];
-      if (!flag) throw new Error(`The kind ${t.kind} has no stand-in flag for its part ${kindOf(t.kind).part}.`);
-      flag(stage, mesh);
-      shapes.set(t.id, mesh);
-      if (t.kind === "ranking_card") mesh.add(rankingFace());
+  /** A kind drawn individually (ranking card with its own face, or multi-material GLB group like beer_case). */
+  const isAlone = (kindName: string): boolean => kindName === "ranking_card" || Boolean(glb?.props.get(kindName)?.group);
+  const shapeOf = (t: Thing): THREE.Object3D => {
+    let obj = shapes.get(t.id);
+    if (!obj) {
+      const grp = glb?.props.get(t.kind)?.group;
+      if (grp) {
+        obj = cloneGroupZeroAlloc(grp);
+        obj.name = t.id;
+        root.add(obj);
+      } else {
+        const mesh = new THREE.Mesh(geometryOf(t.kind), materialOf(t.kind));
+        mesh.name = t.id;
+        if (glb) {
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+        }
+        root.add(mesh);
+        const flag = FLAG[kindOf(t.kind).part];
+        if (!flag) throw new Error(`The kind ${t.kind} has no stand-in flag for its part ${kindOf(t.kind).part}.`);
+        flag(stage, mesh);
+        if (t.kind === "ranking_card") mesh.add(rankingFace());
+        obj = mesh;
+      }
+      shapes.set(t.id, obj);
     }
-    return mesh;
+    return obj;
   };
   /**
    * The ranking card's face (the page's own picture, src/ui/words3d.ts) on the card's upper side: the whole
    * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
    * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
    * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
+   * Pre-built once during buildTable so draw() performs zero GPU allocations.
    */
+  const rankingTex = rankingCardTexture(stage.tier, ctx.config);
+  ownedTextures.add(rankingTex.texture);
+  const rankingBox = kindOf("ranking_card").size;
+  const rankingShrink = Math.min(rankingBox[0] / rankingTex.widthM, rankingBox[2] / rankingTex.heightM);
+  const rankingFaceMaterial = trackMaterial(
+    glb
+      ? new THREE.MeshStandardMaterial({
+          map: rankingTex.texture,
+          roughness: 0.88,
+          metalness: 0.0,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+        })
+      : new THREE.MeshBasicMaterial({ map: rankingTex.texture }),
+  );
+  const rankingFaceGeometry = trackGeometry(
+    new THREE.PlaneGeometry(rankingTex.widthM * rankingShrink, rankingTex.heightM * rankingShrink),
+  );
   const rankingFace = (): THREE.Mesh => {
-    const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
-    const box = kindOf("ranking_card").size;
-    const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), new THREE.MeshBasicMaterial({ map: texture }));
+    const face = new THREE.Mesh(rankingFaceGeometry, rankingFaceMaterial);
+    if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(box[1], 0.001) / 2 + 0.0004;
-    face.userData.readAt = { widthM, heightM, shrink };
+    face.position.y = Math.max(rankingBox[1], 0.001) / 2 + 0.0004;
+    face.userData.readAt = { widthM: rankingTex.widthM, heightM: rankingTex.heightM, shrink: rankingShrink };
     stage.standIn("table.words.ranking-card", face);
     return face;
   };
+
+  // Pre-allocate all prop geometries, materials, and instanced meshes during buildTable so draw()
+  // performs zero per-tick BufferGeometry / Material / Texture / InstancedBufferAttribute allocations.
+  for (const [kindName, kind] of Object.entries(KINDS)) {
+    if (isAlone(kindName)) {
+      if (!glb?.props.get(kindName)?.group) {
+        geometryOf(kindName);
+        materialOf(kindName);
+      }
+    } else {
+      const inst = manyOf(
+        kindShape(kindName),
+        kindName,
+        () => defaultRoomFor(kindName),
+        () => geometryOf(kindName),
+        () => materialOf(kindName),
+        kind.part,
+      );
+      inst.mesh.visible = false;
+    }
+  }
+  const liquidInstances = manyOf(
+    "every liquid",
+    "liquid",
+    () => defaultRoomFor("liquid"),
+    () => liquidGeometry,
+    () => liquidMaterial,
+    "table.thing.liquid",
+  );
+  liquidInstances.mesh.visible = false;
+
+  const MAX_DRAW_COORD = 1e4;
+  const drawPos: [number, number, number] = [0, 0, 0];
+  const drawQuat: [number, number, number, number] = [0, 0, 0, 1];
+  const liquidPos: [number, number, number] = [0, 0, 0];
+  const liquidScale: [number, number, number] = [1, 1, 1];
+
+  const sanitizeDrawPos = (p: unknown): [number, number, number] => {
+    if (!Array.isArray(p) || p.length < 3) {
+      drawPos[0] = 0; drawPos[1] = 0; drawPos[2] = 0;
+      return drawPos;
+    }
+    for (let i = 0; i < 3; i++) {
+      const v = p[i];
+      drawPos[i] = Number.isFinite(v) ? Math.max(-MAX_DRAW_COORD, Math.min(MAX_DRAW_COORD, v)) : 0;
+    }
+    return drawPos;
+  };
+  const sanitizeDrawQuat = (q: unknown): [number, number, number, number] => {
+    if (!Array.isArray(q) || q.length < 4) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    const q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+    if (!Number.isFinite(q0) || !Number.isFinite(q1) || !Number.isFinite(q2) || !Number.isFinite(q3)) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    const n = Math.hypot(q0, q1, q2, q3);
+    if (!Number.isFinite(n) || n < 1e-12) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    if (Math.abs(n - 1) <= 1e-6) {
+      drawQuat[0] = q0;
+      drawQuat[1] = q1;
+      drawQuat[2] = q2;
+      drawQuat[3] = q3;
+      return drawQuat;
+    }
+    drawQuat[0] = q0 / n;
+    drawQuat[1] = q1 / n;
+    drawQuat[2] = q2 / n;
+    drawQuat[3] = q3 / n;
+    return drawQuat;
+  };
+
+  let disposed = false;
+
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
-    guides.visible = frame.diagnostic !== "none";
-    for (const mesh of shapes.values()) mesh.visible = false;
+    if (disposed) return;
+    guides.visible = (frame?.diagnostic ?? "none") !== "none";
+    for (const obj of shapes.values()) obj.visible = false;
     for (const m of many.values()) {
       m.clear();
       (m.mesh.userData.rows as string[]).length = 0;
+      const indices = m.mesh.userData.cardIndices as number[] | undefined;
+      if (indices) indices.length = 0;
     }
-    const list = world.things.list;
-    const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
+    const list = world?.things?.list;
+    if (!Array.isArray(list)) {
+      for (const m of many.values()) m.mesh.visible = false;
+      return;
+    }
+    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
-      if (t.where === "away") continue;
-      if (ALONE.includes(t.kind)) {
-        const mesh = shapeOf(t);
-        mesh.visible = true;
-        mesh.position.set(t.p[0], t.p[1], t.p[2]);
-        mesh.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+      if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
+      const pos = sanitizeDrawPos(t.p);
+      const quat = sanitizeDrawQuat(t.q);
+      if (isAlone(t.kind)) {
+        const obj = shapeOf(t);
+        obj.visible = true;
+        obj.position.set(pos[0], pos[1], pos[2]);
+        obj.quaternion.set(quat[0], quat[1], quat[2], quat[3]);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
-        const m = manyOf(kindShape(t.kind), roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
-        (m.mesh.userData.rows as string[])[m.put(t.p, t.q)] = t.id;
+        const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
+        const row = m.put(pos, quat);
+        (m.mesh.userData.rows as string[])[row] = t.id ?? "";
+        if (t.kind === "card") {
+          const rawIdx = Number(t.data?.index ?? 0);
+          const cardIdx = Number.isFinite(rawIdx) ? ((Math.trunc(rawIdx) % 52) + 52) % 52 : 0;
+          (m.mesh.userData.cardIndices as number[])[row] = cardIdx;
+          let uvAttr = m.mesh.geometry.getAttribute(CARD_UV_OFFSET_ATTR) as THREE.InstancedBufferAttribute;
+          if (row >= uvAttr.count) {
+            const grown = new Float32Array(Math.max(row + 1, uvAttr.count * 2) * 2);
+            grown.set(uvAttr.array as Float32Array);
+            uvAttr = new THREE.InstancedBufferAttribute(grown, 2);
+            uvAttr.setUsage(THREE.DynamicDrawUsage);
+            m.mesh.geometry.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
+          }
+          const [uOff, vOff] = cardAtlasOffset(cardIdx);
+          uvAttr.setXY(row, uOff, vOff);
+          uvAttr.needsUpdate = true;
+        }
       }
       if (!holdsLiquid(t)) continue;
-      // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.
+      // Level and tilt only: a level-topped column from above the thick glass base up to the liquid's top.
       const liquid = liquidOf(t);
-      if (liquid.fill <= 0) continue;
+      if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
       const kind = kindOf(t.kind);
-      const lean = Math.cos(liquid.tilt);
-      const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt);
-      const tall = Math.max(0.001, liquid.topY - bottomY);
-      const m = manyOf("every liquid", () => list.reduce((n, x) => n + (holdsLiquid(x) ? 1 : 0), 0), () => liquidGeometry, () => liquidMaterial, "table.thing.liquid");
-      (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
+      const tilt = Number.isFinite(liquid.tilt) ? liquid.tilt : 0;
+      const lean = Math.cos(tilt);
+      const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
+      const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
+      const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
+      const maxTall = Math.hypot(kind.size[0], kind.size[1]);
+      const tall = Math.max(0.001, Math.min(maxTall, topY - bottomY));
+      const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      liquidPos[0] = pos[0];
+      liquidPos[1] = bottomY + tall / 2;
+      liquidPos[2] = pos[2];
+      liquidScale[0] = rad;
+      liquidScale[1] = tall;
+      liquidScale[2] = rad;
+      (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id ?? ""} liquid`;
     }
+    for (const m of many.values()) m.mesh.visible = m.count() > 0;
   });
+
+  const disposeMount = (): void => {
+    if (disposed) return;
+    disposed = true;
+    if (activeDispose === disposeMount) {
+      activeDispose = null;
+      setDrawer(null);
+    }
+    root.removeFromParent();
+    for (const im of ownedInstancedMeshes) im.dispose();
+    for (const g of ownedGeometries) g.dispose();
+    for (const m of ownedMaterials) m.dispose();
+    for (const t of ownedTextures) t.dispose();
+    ownedInstancedMeshes.clear();
+    ownedGeometries.clear();
+    ownedMaterials.clear();
+    ownedTextures.clear();
+    geometries.clear();
+    materials.clear();
+    shapes.clear();
+    many.clear();
+    plains.clear();
+  };
+  root.userData.dispose = disposeMount;
+  activeDispose = disposeMount;
 };
 
 const UPRIGHT: readonly number[] = [0, 0, 0, 1];

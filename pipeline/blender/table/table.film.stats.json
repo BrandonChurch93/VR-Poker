@@ -1,0 +1,169 @@
+{
+  "file": "/home/user/workspace/repo/public/models/table/table.film.glb",
+  "sizeBytes": 5085980,
+  "sizeMb": 4.85,
+  "totalTriangles": 23708,
+  "totalVertices": 13597,
+  "totalDrawCalls": 8,
+  "boundsYUp": {
+    "min": [
+      -1.069,
+      0.0,
+      -1.069
+    ],
+    "max": [
+      1.067,
+      0.896,
+      1.108
+    ],
+    "diameterXM": 2.136,
+    "heightYM": 0.896,
+    "diameterZM": 2.177
+  },
+  "parts": [
+    {
+      "name": "table.felt",
+      "triangles": 6016,
+      "vertices": 3073,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.52,
+          0.7388,
+          -0.52
+        ],
+        "max": [
+          0.52,
+          0.74,
+          0.52
+        ]
+      }
+    },
+    {
+      "name": "table.rail",
+      "triangles": 6144,
+      "vertices": 3200,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.59929,
+          0.7,
+          -0.5995
+        ],
+        "max": [
+          0.6,
+          0.752,
+          0.59982
+        ]
+      }
+    },
+    {
+      "name": "table.rail.tape",
+      "triangles": 1024,
+      "vertices": 612,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.59338,
+          0.70014,
+          -0.20317
+        ],
+        "max": [
+          -0.33808,
+          0.7528,
+          0.47456
+        ]
+      }
+    },
+    {
+      "name": "table.the-line",
+      "triangles": 4608,
+      "vertices": 3360,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.16218,
+          0.7399,
+          -0.16218
+        ],
+        "max": [
+          0.16218,
+          0.7423,
+          0.16218
+        ]
+      }
+    },
+    {
+      "name": "table.table",
+      "triangles": 4728,
+      "vertices": 2560,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.593,
+          0.0,
+          -0.593
+        ],
+        "max": [
+          0.593,
+          0.732,
+          0.593
+        ]
+      }
+    },
+    {
+      "name": "table.side-table",
+      "triangles": 192,
+      "vertices": 128,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          0.469,
+          0.0,
+          0.584
+        ],
+        "max": [
+          0.925,
+          0.74,
+          1.029
+        ]
+      }
+    },
+    {
+      "name": "table.side-crate",
+      "triangles": 372,
+      "vertices": 248,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -0.966,
+          0.0,
+          0.617
+        ],
+        "max": [
+          -0.432,
+          0.462,
+          1.014
+        ]
+      }
+    },
+    {
+      "name": "table.chairs",
+      "triangles": 624,
+      "vertices": 416,
+      "drawCalls": 1,
+      "boundsYUp": {
+        "min": [
+          -1.069,
+          0.0,
+          -1.069
+        ],
+        "max": [
+          1.067,
+          0.896,
+          1.108
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "note": "Deterministic poker table structure & felt layout, mirrored from config/showcase.json (seat) and src/scenes/table/layout.ts (TABLE, LINE, SEATS).",
+  "seed": 1987,
+  "table": {
+    "diameterM": 1.2,
+    "radiusM": 0.6,
+    "feltRadiusM": 0.517,
+    "feltYM": 0.74,
+    "railRiseM": 0.012,
+    "railTopYM": 0.752,
+    "railBottomYM": 0.700,
+    "rimTopYM": 0.703,
+    "rimOuterRadiusM": 0.590,
+    "rimBottomYM": 0.646,
+    "apronRadiusM": 0.548,
+    "apronBottomYM": 0.616,
+    "pedestalTopYM": 0.624,
+    "pedestalFootRadiusM": 0.415
+  },
+  "line": {
+    "radiusM": 0.16,
+    "halfAngleDeg": 45.0,
+    "stitchesPerSeat": 9,
+    "widthM": 0.008,
+    "heightAboveFeltM": 0.0009,
+    "potDiscRadiusM": 0.125
+  },
+  "burns": [
+    { "x": -0.175, "z": 0.305, "rx": 0.022, "rz": 0.009, "angleDeg": -12, "strength": 0.92 },
+    { "x": -0.255, "z": 0.135, "rx": 0.018, "rz": 0.008, "angleDeg": 8, "strength": 0.85 },
+    { "x": -0.345, "z": -0.045, "rx": 0.015, "rz": 0.007, "angleDeg": 24, "strength": 0.78 },
+    { "x": -0.085, "z": 0.055, "rx": 0.014, "rz": 0.006, "angleDeg": -28, "strength": 0.72 },
+    { "x": 0.315, "z": 0.155, "rx": 0.017, "rz": 0.007, "angleDeg": 15, "strength": 0.80 },
+    { "x": 0.195, "z": 0.255, "rx": 0.013, "rz": 0.006, "angleDeg": -35, "strength": 0.70 },
+    { "x": -0.110, "z": -0.215, "rx": 0.015, "rz": 0.007, "angleDeg": 18, "strength": 0.74 }
+  ],
+  "drinkRings": [
+    { "x": 0.238, "z": 0.328, "r": 0.041, "strength": 0.42 },
+    { "x": -0.382, "z": -0.105, "r": 0.040, "strength": 0.48 },
+    { "x": -0.285, "z": 0.205, "r": 0.043, "strength": 0.36 },
+    { "x": 0.392, "z": -0.135, "r": 0.040, "strength": 0.35 },
+    { "x": 0.165, "z": -0.355, "r": 0.042, "strength": 0.32 }
+  ],
+  "tapePatches": [
+    {
+      "name": "front_left_silver_a",
+      "style": "silver",
+      "centerDeg": 133.0,
+      "widthDeg": 8.5,
+      "tiltDeg": -16.0,
+      "vMin": 0.14,
+      "vMax": 0.90,
+      "liftM": 0.0014
+    },
+    {
+      "name": "front_left_silver_b",
+      "style": "silver",
+      "centerDeg": 138.5,
+      "widthDeg": 7.5,
+      "tiltDeg": 12.0,
+      "vMin": 0.10,
+      "vMax": 0.93,
+      "liftM": 0.0022
+    },
+    {
+      "name": "vince_left_tan_a",
+      "style": "tan",
+      "centerDeg": 168.0,
+      "widthDeg": 6.5,
+      "tiltDeg": -8.0,
+      "vMin": 0.12,
+      "vMax": 0.88,
+      "liftM": 0.0014
+    },
+    {
+      "name": "vince_left_tan_b",
+      "style": "tan",
+      "centerDeg": 196.0,
+      "widthDeg": 6.0,
+      "tiltDeg": 10.0,
+      "vMin": 0.16,
+      "vMax": 0.86,
+      "liftM": 0.0014
+    }
+  ],
+  "sets": {
+    "film": {
+      "radialSegments": 128,
+      "feltRings": 24,
+      "railProfileSteps": 24,
+      "pedestalSegments": 48,
+      "tex": {
+        "felt": 2048,
+        "railW": 2048,
+        "railH": 512,
+        "tape": 512,
+        "wood": 1024,
+        "line": 256
+      }
+    },
+    "rough": {
+      "radialSegments": 64,
+      "feltRings": 10,
+      "railProfileSteps": 12,
+      "pedestalSegments": 24,
+      "tex": {
+        "felt": 1024,
+        "railW": 1024,
+        "railH": 256,
+        "tape": 256,
+        "wood": 512,
+        "line": 128
+      }
+    }
+  }
+}

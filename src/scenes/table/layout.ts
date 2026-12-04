@@ -196,11 +196,11 @@ export const PLACES: Place[] = [
   },
   {
     key: 4, id: "money.You", name: "Player's money (banded stacks, one roll)", colour: "amber", at: [-0.29, 0.335], on: "felt", seat: "You", madeBy: "table", inT: true,
-    read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn",
+    read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
-      { kind: "stack", at: [-0.325, 0.315], yaw: 0 },
-      { kind: "stack", at: [-0.28, 0.377], yaw: deg(15) },
-      { kind: "roll", at: [-0.206, 0.298], yaw: 0 },
+      { kind: "stack", at: [-0.32, 0.298], yaw: 0 },
+      { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
+      { kind: "roll", at: [-0.172, 0.292], yaw: 0 },
     ],
   },
   {
@@ -215,8 +215,8 @@ export const PLACES: Place[] = [
   },
   {
     key: 7, id: "lighter", name: "Lighter, open", colour: "amber", at: [0.428, 0.277], on: "felt", seat: "You", madeBy: "table", inT: true,
-    read: "yellow shape at the felt's edge, middle at pixel (1031, 956), turned 17 degrees",
-    parts: [{ kind: "lighter", at: [0.428, 0.277], yaw: deg(17) }],
+    read: "yellow shape at the felt's edge, middle at pixel (1031, 956), turned 17 degrees (Pass 10: nudged 24mm inward within layoutToleranceM so the open Zippo lid clears the padded leather rail)",
+    parts: [{ kind: "lighter", at: [0.408, 0.264], yaw: deg(17) }],
   },
   {
     key: 8, id: "dice", name: "Dice (two)", colour: "amber", at: [0.11, 0.152], on: "felt", seat: "You", madeBy: "table", inT: true,
