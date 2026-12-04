@@ -45,7 +45,7 @@ const play = (name: string) => {
 
 describe("the house card under the player's hands", () => {
   it("each play of the card is a preset of the game with hands of its own and no gag", () => {
-    expect(cardPlayNames()).toEqual(["in-hand", "where-it-lies"]);
+    expect(cardPlayNames()).toEqual(["in-hand", "held", "where-it-lies"]);
     for (const name of cardPlayNames()) {
       const preset = gamePresets[presetOfCardPlay(name)];
       expect(preset, name).toBeDefined();
@@ -99,6 +99,28 @@ describe("the house card under the player's hands", () => {
       presses += source.at(t, night.engine.world).presses.length;
     }
     expect(presses).toBe(0);
+  });
+
+  it("held to the eyes: the head looks at the card, and of a script given with the preset only the presses are taken", () => {
+    const last = config.shop.categories[config.shop.categories.length - 1];
+    const night = startNight({
+      preset: presetOfCardPlay("held"),
+      script: [{ tick: 200, presses: [`shop.category:${last}`], left: { wrist: { p: [0, 2, 0], q: [0, 0, 0, 1] } }, head: { p: [0, 3, 0], q: [0, 0, 0, 1] } }],
+    });
+    const w = night.engine.world;
+    night.engine.step(6 * HZ);
+    expect(cardOf(w).heldBy).toBe("left");
+    expect(w.shop.cardOpen).toBe(true);
+    expect(w.shop.card.category).toBe(last);
+    // the script's hand and head were not taken
+    expect(w.hands.left.wrist.p[1]).toBeLessThan(1.2);
+    expect(far(w.hands.head.p, EYES)).toBeLessThan(1e-6);
+    // the head looks at the card's middle: its -z, turned by the head's turn, points at it
+    const pose = cardPoseOfWorld(w)!;
+    const forward = rot(w.hands.head.q, [0, 0, -1]);
+    const to: Vec3 = [pose.p[0] - EYES[0], pose.p[1] - EYES[1], pose.p[2] - EYES[2]];
+    const d = Math.hypot(...to);
+    expect((forward[0] * to[0] + forward[1] * to[1] + forward[2] * to[2]) / d).toBeGreaterThan(0.999);
   });
 
   it("a take of a play is played back to the same card, tick by tick", () => {

@@ -58,8 +58,8 @@ export interface GamePreset {
   record?: () => unknown;
   /** A gag of the shop played from the preset's start (src/shop/gags.ts): the presets `shop.<thing>` and `gag.<name>`. */
   gag?: string;
-  /** The player's hands from the preset's start, when the take or the address gives no script of its own
-   *  (src/shop/cardhands.ts): the presets `shop.card.<play>`. Given the tick the preset starts on. */
+  /** The player's hands and head from the preset's start (src/shop/cardhands.ts): the presets `shop.card.<play>`.
+   *  Given the tick the preset starts on. Of a script given with such a preset only the presses are taken. */
   hands?: (c: ShowcaseConfig, startTick: number) => InputSource;
 }
 

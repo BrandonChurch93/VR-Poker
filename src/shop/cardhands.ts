@@ -97,6 +97,13 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
   let lastTick = -1;
   // where the card lay when it was taken, for `put`
   let lay: { p: Vec3; q: Quat } | null = null;
+  // The eyes go to the card while it is open (in the hand, or on the felt), and back to the table when it is shut.
+  const ahead: Vec3 = [0, c.seat.tableHeightM + 0.25, -0.2];
+  let gaze: Vec3 = ahead;
+  const look = (world: Readonly<World>): void => {
+    const pose = world.shop?.cardOpen ? cardPoseOfWorld(world, c) : null;
+    gaze = lerp3(gaze, pose ? pose.p : ahead, 0.1);
+  };
 
   const holder = (): HandSide | null => (now.left.holds === CARD ? "left" : now.right.holds === CARD ? "right" : null);
   const stay = (hand: HandSide, seconds: number, holds?: string | null): Phase => ({ hand, ticks: ticks(seconds), to: () => ({ ...now[hand] }), ...(holds !== undefined ? { holds } : {}) });
@@ -226,7 +233,9 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
       if (tick >= startTick && tick > lastTick) {
         lastTick = tick;
         advance(world);
+        look(world);
       }
+      inputs.head = { p: eyes, q: qFacing(norm(sub(gaze, eyes)), [0, -1, 0]) };
       inputs.hands.left = inputOf("left");
       inputs.hands.right = inputOf("right");
       return inputs;
@@ -258,6 +267,15 @@ export const CARD_PLAYS: Readonly<Record<string, CardPlay>> = {
       { do: "rest", hand: "right" },
       { do: "wait", seconds: 0.5 },
       { do: "put" },
+    ],
+  },
+  held: {
+    what: "the left hand takes the house card up and holds it to the eyes.",
+    seconds: 8,
+    steps: [
+      { do: "wait", seconds: 0.5 },
+      { do: "take", hand: "left" },
+      { do: "wait", seconds: 30 },
     ],
   },
   "where-it-lies": {
