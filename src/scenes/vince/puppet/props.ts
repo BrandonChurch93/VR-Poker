@@ -111,9 +111,10 @@ const buildCardFan = (): THREE.Group => {
     card.receiveShadow = true;
     g.add(card);
   }
-  // Seated grip offset inside vince_hold_L so the fan clears the felt rail and angles toward Vince's chest
-  g.position.set(0.0, 0.018, 0.022);
-  g.rotation.set(-0.22, 0.18, 0.05);
+  // Lifted +3.2 cm into the thumb-to-finger pinch inside vince_hold_L so the full 5-card fan reads above the hand
+  // with zero finger poke-through in idle (home) and look-at-his-cards.
+  g.position.set(0.0, 0.050, 0.020);
+  g.rotation.set(-0.14, 0.16, 0.04);
   return g;
 };
 
@@ -167,11 +168,11 @@ export const attachVinceProps = (
   body.holds.L.add(cardFan);
 
   // Local Vince space in glTF: +Z is forward toward table center, +X is Vince's left (-X is right), +Y is up.
-  // Matches `glass.Vince` in src/scenes/table/layout.ts (world [-0.39, -0.112] from Vince at [-0.859, 0]):
-  // local (0.112, TABLE.feltY, 0.469) -> world (-0.390, TABLE.feltY, -0.112), 11.1 cm inside the felt edge (clear of rail).
+  // Nudged ~6 cm clear of Vince's resting left hand in idle (home) while staying 14.7 cm inside the felt edge:
+  // local (0.157, TABLE.feltY, 0.524) -> world (-0.335, TABLE.feltY, -0.157), radius 0.370 m < 0.517 m felt.
   const tableAnchor = new THREE.Group();
   tableAnchor.name = "vince.prop.tableGlassAnchor";
-  tableAnchor.position.set(0.112, TABLE.feltY, 0.469);
+  tableAnchor.position.set(0.157, TABLE.feltY, 0.524);
   root.add(tableAnchor);
 
   // Hand-sip anchor inside vince_hold_R: offset forward & slightly up so glass rim approaches mouth cleanly, clear of chin/rail.

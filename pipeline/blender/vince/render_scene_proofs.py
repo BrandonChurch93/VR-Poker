@@ -39,8 +39,8 @@ FELT_Y = 0.735
 RAIL_RISE = 0.012
 RAIL_TOP_Z = FELT_Y + RAIL_RISE
 VINCE_SEAT = (-0.859, 0.0, 0.0)
-# glass.Vince in layout.ts is Three.js [-0.390, FELT_Y, -0.112] -> Blender [-0.390, +0.112, FELT_Y]
-GLASS_TABLE_POS = (-0.390, 0.112, FELT_Y)
+# Table glass nudged ~6 cm clear of Vince's resting left hand (Three.js [-0.335, FELT_Y, -0.157] -> Blender [-0.335, +0.157, FELT_Y])
+GLASS_TABLE_POS = (-0.335, 0.157, FELT_Y)
 
 
 def parse_args() -> argparse.Namespace:
@@ -233,8 +233,8 @@ def build_card_fan():
             if p.normal.x > 0.5:
                 p.material_index = 1
         c.parent = root
-        c.location = (i * 0.0018, math.sin(ang) * 0.024, math.cos(ang) * 0.012 + 0.036)
-        c.rotation_euler = (-ang, 0.14, 0.0)
+        c.location = (i * 0.0018, math.sin(ang) * 0.026, math.cos(ang) * 0.012 + 0.044)
+        c.rotation_euler = (-ang, 0.10, 0.0)
         cards.append(c)
     return root, cards
 
@@ -422,8 +422,8 @@ def compose_all(out_dir: Path):
         ],
         cols=2,
         rows=1,
-        title="Vince Scene Wiring Pass 1 — In-Room Player-Eye V1 & V3 Proofs",
-        subtitle=f"branch={branch}  commit={short}  clean={clean}  |  room.film.glb + vince-body.film.glb  |  clay stand-in head only",
+        title="Vince Scene Wiring Pass 2 — In-Room Player-Eye V1 & V3 Proofs",
+        subtitle=f"branch={branch}  commit={short}  clean={clean}  |  room.film.glb + vince-body.film.glb  |  raised 5-card fan + table glass clearance",
         out_path=out_dir / "vince_in_room_V1_V3.png",
     )
 
@@ -432,20 +432,24 @@ def compose_all(out_dir: Path):
     a_bet = Image.open(raw_dir / "act_bet.png").convert("RGB")
     a_sip = Image.open(raw_dir / "act_sip.png").convert("RGB")
     sip_m = metrics["actions"]["sip_drink_f26"]
+    idle_m = metrics["actions"]["idle_home"]
     compose_sheet(
         [
-            (a_idle, "idle (home, f0) — cards in hold_L, whiskey glass on table felt"),
-            (a_cards, "look-at-his-cards (f12) — 5-card fan lifted clear of leather rail"),
+            (
+                a_idle,
+                f"idle (home, f0) — full card fan above hand, glass {idle_m['glass_to_left_hand_xy_m']*100:.1f} cm clear of left hand",
+            ),
+            (a_cards, "look-at-his-cards (f12) — 5-card fan cleanly pinched above fingers"),
             (a_bet, "push-a-bet (f14) — right hand forward over felt, cards held steady"),
             (
                 a_sip,
-                f"sip drink (f26) — glass in hold_R (rail +{sip_m['glass_clearance_above_rail_m']*100:.1f} cm, head {sip_m['glass_to_head_clearance_m']*100:.1f} cm)",
+                f"sip drink (f26) — glass in hold_R (rail +{sip_m['glass_clearance_above_rail_m']*100:.1f} cm, head +{sip_m['glass_to_head_clearance_m']*100:.1f} cm)",
             ),
         ],
         cols=2,
         rows=2,
-        title="Vince Scene Wiring Pass 1 — Key Seated Actions & Seat-Side Props",
-        subtitle=f"branch={branch}  commit={short}  clean={clean}  |  15 Hz STEP playback  |  clear of table rail & stand-in head",
+        title="Vince Scene Wiring Pass 2 — Key Seated Actions & Seat-Side Props",
+        subtitle=f"branch={branch}  commit={short}  clean={clean}  |  15 Hz STEP playback  |  clear of table rail, left hand & stand-in head",
         out_path=out_dir / "vince_seat_props_actions.png",
     )
 
@@ -503,9 +507,9 @@ def main():
         deps = bpy.context.evaluated_depsgraph_get()
         hl_pos = hold_l.evaluated_get(deps).matrix_world.translation
         hr_pos = hold_r.evaluated_get(deps).matrix_world.translation
-        # Keep card fan upright in Vince's left hand, facing Vince (-X) with crimson backs toward table (+X)
-        card_root.location = (hl_pos.x + 0.022, hl_pos.y + 0.008, hl_pos.z + 0.010)
-        card_root.rotation_euler = (0.0, 0.0, -0.22)
+        # Keep full 5-card fan clearly above the thumb-to-finger pinch (+3.4 cm up, zero finger poke-through)
+        card_root.location = (hl_pos.x + 0.016, hl_pos.y + 0.012, hl_pos.z + 0.044)
+        card_root.rotation_euler = (0.0, -0.10, -0.20)
         if glass_mode == "table":
             glass_root.location = GLASS_TABLE_POS
             glass_root.rotation_euler = (0.0, 0.0, 0.0)
@@ -537,6 +541,8 @@ def main():
     }
 
     def measure_action(key: str, glass_mode: str):
+        deps = bpy.context.evaluated_depsgraph_get()
+        hl_pos = hold_l.evaluated_get(deps).matrix_world.translation
         cmn, cmx = world_bbox(card_meshes)
         gmn, gmx = world_bbox(glass_meshes)
         hmn, hmx = world_bbox([standin_head])
@@ -544,13 +550,19 @@ def main():
         dy = max(0.0, hmn.y - gmx.y, gmn.y - hmx.y)
         dz = max(0.0, hmn.z - gmx.z, gmn.z - hmx.z)
         glass_to_head_m = math.sqrt(dx * dx + dy * dy + dz * dz)
+        # Shortest horizontal distance from hold_L palm/fingers center to glass outer bbox
+        gx = max(0.0, gmn.x - hl_pos.x, hl_pos.x - gmx.x)
+        gy = max(0.0, gmn.y - hl_pos.y, hl_pos.y - gmx.y)
+        glass_to_left_hand_xy_m = math.hypot(gx, gy)
         metrics["actions"][key] = {
             "glass_mode": glass_mode,
             "card_fan_min_z_m": round(cmn.z, 4),
+            "card_fan_max_z_m": round(cmx.z, 4),
             "card_fan_clearance_above_rail_m": round(cmn.z - RAIL_TOP_Z, 4),
             "glass_min_z_m": round(gmn.z, 4),
             "glass_clearance_above_rail_m": round(gmn.z - RAIL_TOP_Z, 4),
             "glass_to_head_clearance_m": round(glass_to_head_m, 4),
+            "glass_to_left_hand_xy_m": round(glass_to_left_hand_xy_m, 4),
         }
 
     def render_shot(filename: str, w: int, h: int, loc, target, lens: float):
@@ -596,7 +608,7 @@ def main():
     # Write metrics.json & meta.json
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
     meta = {
-        "pass": "vince_scene_pass1",
+        "pass": "vince_scene_pass2",
         "branch": ginfo["branch"],
         "commit": ginfo["sha"],
         "commit_short": ginfo["short"],
