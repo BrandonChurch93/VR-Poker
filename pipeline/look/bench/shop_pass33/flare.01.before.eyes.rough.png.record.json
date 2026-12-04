@@ -1,0 +1,41 @@
+{
+  "made": "Dec 4, 2026, 4:20 PM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "what": "one frame of the flare's take, from the player's eyes, the seat's own lens",
+  "view": "eyes",
+  "preset": "gag.use.flare.strike",
+  "moment": "before",
+  "secondsFrom": {
+    "since": -1
+  },
+  "frame": 145,
+  "tickOfTheTake": 290,
+  "flareInTheWorld": null,
+  "flareAsDrawn": {
+    "light": 0,
+    "smoke": 0,
+    "puffs": 0,
+    "sparks": 0,
+    "tip": null
+  },
+  "drawSeconds": 12.37
+}
