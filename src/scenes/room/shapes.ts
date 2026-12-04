@@ -20,7 +20,10 @@ import { lampPlaces } from "./room";
 import {
   FAN_RENDER_SHIFT,
   FAN_ROTOR_SCALE,
+  beadsRailMaterial,
+  buildBeadsRailGeometry,
   buildFanTasselGeometry,
+  buildPhoneCradleGeometry,
   buildPullCordGeometry,
   calendarMaterial,
   cratesMaterial,
@@ -30,6 +33,7 @@ import {
   fanTasselMaterial,
   floorMaterial,
   kegsMaterial,
+  phoneCradleMaterial,
   phoneMaterial,
   pullCordMaterial,
   radioMaterial,
@@ -481,6 +485,15 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   pull.geometry = buildPullCordGeometry(stage.tier);
   parts["room.lamp-chain"].add(pull);
 
+  // Pass 5: Brushed-chrome wall-phone cradle hooks & bottom cord grommet.
+  const phoneRow = places.find((p) => p.id === "phone");
+  const phoneCradleMat = phoneCradleMaterial(stage.tier);
+  const phoneCradleUniforms = (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
+  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier), phoneCradleMat);
+  phoneCradle.name = "room.phone.cradle";
+  if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
+  parts["room.phone"].add(phoneCradle);
+
   // The beads: one strand, drawn as many times as the curtain has strands, each hung from the door's head.
   const strand = shapes.meshes.get("room.beads.strand") as THREE.Mesh;
   const curtain = new THREE.InstancedMesh(strand.geometry, plain, beads.strands);
@@ -488,6 +501,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   curtain.frustumCulled = false;
   parts["room.beads"].add(curtain);
   const beadsRow = places.find((p) => p.id === "beads") as Place;
+  // Pass 5: Dark-walnut beaded curtain top header rail & antique-brass mounting brackets/eyelets.
+  const beadsRailMat = beadsRailMaterial(stage.tier);
+  const beadsRailUniforms = (beadsRailMat as unknown as { uniforms: { uRailLampLevel: { value: number } } }).uniforms;
+  const beadsRail = new THREE.Mesh(buildBeadsRailGeometry(stage.tier), beadsRailMat);
+  beadsRail.name = "room.beads.rail";
+  beadsRail.position.set(door.x, door.height, beadsRow.at[2]);
+  parts["room.beads"].add(beadsRail);
   // Not from the seed: the strands are the same strands every night. A fixed spread by the strand's number.
   const strands = Array.from({ length: beads.strands }, (_, i) => ({
     x: door.x - door.width / 2 + ((i + 0.5) / beads.strands) * door.width + (valueAt(0, 0x62656167, i) - 0.5) * 0.008,
@@ -575,8 +595,12 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     flagMaterial(fanRotorMat, flagged);
     flagMaterial(fanTasselMat, flagged);
     flagMaterial(pullMat, flagged);
+    flagMaterial(phoneCradleMat, flagged);
+    flagMaterial(beadsRailMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
     fanRotorUniforms.uFanLampLevel.value = lampLevel;
+    phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
+    beadsRailUniforms.uRailLampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
