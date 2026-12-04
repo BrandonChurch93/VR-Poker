@@ -63,8 +63,11 @@ export const KINDS: Record<string, Kind> = {
   dart: k("shop.item.darts", "box", [0.012, 0.012, 0.14], 0.022, "pinch", 0xcc3333, { bounce: 0.05 }),
 };
 
+export const hasKind = (name: unknown): name is string =>
+  typeof name === "string" && Object.prototype.hasOwnProperty.call(KINDS, name);
+
 export const kindOf = (name: string): Kind => {
-  const kind = KINDS[name];
+  const kind = hasKind(name) ? KINDS[name] : undefined;
   if (!kind) throw new Error(`No kind of loose thing named ${name}.`);
   return kind;
 };
@@ -80,8 +83,9 @@ export const qMul = (a: Quat, b: Quat): Quat => [
   a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
 ];
 export const qAxis = (axis: Vec3, angle: number): Quat => {
-  const s = Math.sin(angle / 2);
-  return [axis[0] * s, axis[1] * s, axis[2] * s, Math.cos(angle / 2)];
+  const a = Number.isFinite(angle) ? angle : 0;
+  const s = Math.sin(a / 2);
+  return [axis[0] * s, axis[1] * s, axis[2] * s, Math.cos(a / 2)];
 };
 export const qTurn = (q: Quat, v: Vec3): Vec3 => {
   const [x, y, z, w] = q;
@@ -91,7 +95,7 @@ export const qTurn = (q: Quat, v: Vec3): Vec3 => {
   return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
 };
 export const qUnit = (q: Quat): Quat => {
-  if (!Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3])) return [0, 0, 0, 1];
+  if (!Array.isArray(q) || q.length < 4 || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3])) return [0, 0, 0, 1];
   const n = Math.hypot(q[0], q[1], q[2], q[3]);
   if (!Number.isFinite(n) || n < 1e-12) return [0, 0, 0, 1];
   return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];

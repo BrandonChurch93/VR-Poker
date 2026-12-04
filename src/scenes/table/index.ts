@@ -208,11 +208,12 @@ export const system: System = {
   step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
     const things = world.things;
     const clock = ctx.clock;
+    const safeTick = Number.isFinite(tick) ? tick : 0;
     things.happened = [];
 
     // 1. The game's happenings of the tick before (the game steps after the things).
-    for (const e of world.game.happenings) show(world, e, tick, clock);
-    dealWaiting(world, tick, clock);
+    for (const e of world.game.happenings) show(world, e, safeTick, clock);
+    dealWaiting(world, safeTick, clock);
 
     // 2. The hands.
     for (const side of HAND_SIDES) {
@@ -240,20 +241,20 @@ export const system: System = {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
         const told = world.hands.more?.knocks.find((k) => k.side === side);
-        const free = was.knockTick === undefined || tick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
-        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = tick;
+        const free = was.knockTick === undefined || !Number.isFinite(was.knockTick) || safeTick < was.knockTick || safeTick - was.knockTick >= Math.round(handsTuning.knockAgainSeconds * clock.tickHz);
+        if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
         pushWith(things, was.p, now, null, clock.tickHz);
       }
       things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}) };
     }
 
     // 3 and 4. Paths, then the free things.
-    stepPaths(things, tick);
+    stepPaths(things, safeTick);
     stepFreeThings(things, clock);
 
     // 5. Liquids and strays.
     stepLiquids(things);
-    bringBackStrays(things, tick, clock);
+    bringBackStrays(things, safeTick, clock);
   },
 
   async build(stage: Stage, ctx: Ctx) {

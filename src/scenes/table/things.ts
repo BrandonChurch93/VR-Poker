@@ -19,7 +19,7 @@
 import type { ClockNumbers } from "../../core/tick";
 import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/world";
 import { CRATE, ROOM, SEATS, SIDE_TABLE, TABLE, type Box } from "./layout";
-import { kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+import { hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 
 export const SIM = {
   gravity: 9.81,
@@ -46,6 +46,7 @@ export const SIM = {
 
 /** Replaces non-finite velocity components with 0 and clamps magnitude to `maxSpeed` without overflow or Infinity*0 NaNs. */
 export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 => {
+  if (!Array.isArray(v) || v.length < 3) return [0, 0, 0];
   const x = Number.isFinite(v[0]) ? v[0] : 0;
   const y = Number.isFinite(v[1]) ? v[1] : 0;
   const z = Number.isFinite(v[2]) ? v[2] : 0;
@@ -69,8 +70,8 @@ export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 =>
 /** Replaces non-finite angular velocity components with 0 and caps spin magnitude to `SIM.maxSpin`. */
 export const sanitizeSpin = (w: Vec3): Vec3 => clampVelocity(w, SIM.maxSpin);
 
-export const isFlat = (t: Thing): boolean => kindOf(t.kind).flat;
-export const tipped = (t: Thing): boolean => t.data.tip === true;
+export const isFlat = (t: Thing): boolean => Boolean(t && hasKind(t.kind) && kindOf(t.kind).flat);
+export const tipped = (t: Thing): boolean => Boolean(t?.data?.tip === true);
 /** Half the height of a thing as it stands or lies now. */
 export const halfOf = (t: Thing): number => {
   const kind = kindOf(t.kind);
@@ -79,7 +80,8 @@ export const halfOf = (t: Thing): number => {
 export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
 export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
 /** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
-export const isFree = (t: Thing): boolean => t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data.path;
+export const isFree = (t: Thing): boolean =>
+  Boolean(t && hasKind(t.kind) && t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data?.path);
 
 // ---- the solids ----
 export interface Ground {
@@ -141,13 +143,14 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => {
   let selfAt = -1;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
+    if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
     const dx = x - g.p[0];
     if (dx > FAR || dx < -FAR) continue;
     const dz = z - g.p[2];
     if (dz > FAR || dz < -FAR) continue;
-    if (g === self || g.p[1] > y) continue;
+    if (g.p[1] > y) continue;
     // A flat thing that lies on something holds up what lies on it, moving or not; one in the air holds up nothing.
-    if (g.heldBy !== null || g.data.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
+    if (g.heldBy !== null || g.data?.path || (g.where !== "table" && g.where !== "floor") || !isFlat(g)) continue;
     if (g.p[1] === y) {
       // Two at the very same height (two cards that slid to one spot): the earlier of the list is the lower.
       if (selfAt < 0) selfAt = list.indexOf(self);
@@ -178,9 +181,12 @@ export const supportOf = (list: readonly Thing[], t: Thing): number => groundAt(
  * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
  */
 export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
-  let x = Number.isFinite(p[0]) ? p[0] : (p[0] === Infinity ? ROOM.x1 - radius : p[0] === -Infinity ? ROOM.x0 + radius : 0);
-  let y = Number.isFinite(p[1]) ? p[1] : (p[1] === Infinity ? ROOM.ceiling - half : p[1] === -Infinity ? half : TABLE.feltY + half);
-  let z = Number.isFinite(p[2]) ? p[2] : (p[2] === Infinity ? ROOM.z1 - radius : p[2] === -Infinity ? ROOM.z0 + radius : 0);
+  const px = Array.isArray(p) ? p[0] : NaN;
+  const py = Array.isArray(p) ? p[1] : NaN;
+  const pz = Array.isArray(p) ? p[2] : NaN;
+  let x = Number.isFinite(px) ? px : (px === Infinity ? ROOM.x1 - radius : px === -Infinity ? ROOM.x0 + radius : 0);
+  let y = Number.isFinite(py) ? py : (py === Infinity ? ROOM.ceiling - half : py === -Infinity ? half : TABLE.feltY + half);
+  let z = Number.isFinite(pz) ? pz : (pz === Infinity ? ROOM.z1 - radius : pz === -Infinity ? ROOM.z0 + radius : 0);
   x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
   y = Math.min(ROOM.ceiling - half, Math.max(half, y));
@@ -215,6 +221,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
 // ---- making and waking ----
 export const wake = (t: Thing) => {
   t.asleep = false;
+  if (!t.data) t.data = {};
   t.data.rest = 0;
 };
 const say = (things: ThingsSlice, row: ThingHappening) => void things.happened.push(row);
@@ -258,7 +265,7 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   t.data.rest = 0;
   t.where = ground.name === "floor" ? "floor" : "table";
   t.data.on = ground.name;
-  t.p[1] = ground.y + pileUnder(things.list, t) + halfOf(t);
+  t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
 };
 
 // ---- one thing, one piece of its path ----
@@ -405,25 +412,43 @@ const settleTurn = (t: Thing, kind: Kind) => {
   t.w = [0, 0, 0];
 };
 
+const isBadPos = (p: unknown): boolean =>
+  !Array.isArray(p) ||
+  p.length < 3 ||
+  !Number.isFinite(p[0]) ||
+  !Number.isFinite(p[1]) ||
+  !Number.isFinite(p[2]) ||
+  Math.abs(p[0]) > 1e3 ||
+  Math.abs(p[1]) > 1e3 ||
+  Math.abs(p[2]) > 1e3;
+
+const isBadQuat = (q: unknown): boolean =>
+  !Array.isArray(q) || q.length < 4 || !Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3]);
+
+const isBadVec3 = (v: unknown): boolean =>
+  !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
+
 const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
+  if (!hasKind(t.kind)) return;
+  if (!t.data) t.data = {};
   const kind = kindOf(t.kind);
   const half = halfOf(t);
-  if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) {
+  if (isBadPos(t.p)) {
     t.p = keepOut(t.p, half, radiusOf(t));
   }
-  if (!Number.isFinite(t.q[0]) || !Number.isFinite(t.q[1]) || !Number.isFinite(t.q[2]) || !Number.isFinite(t.q[3])) {
+  if (isBadQuat(t.q)) {
     t.q = qUnit(t.q);
   }
-  if (!Number.isFinite(t.v[0]) || !Number.isFinite(t.v[1]) || !Number.isFinite(t.v[2])) {
+  if (isBadVec3(t.v)) {
     t.v = clampVelocity(t.v, SIM.maxSpeed);
   }
-  if (!Number.isFinite(t.w[0]) || !Number.isFinite(t.w[1]) || !Number.isFinite(t.w[2])) {
+  if (isBadVec3(t.w)) {
     t.w = sanitizeSpin(t.w);
   }
   const top = supportOf(things.list, t);
   const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
   if (onSomething) {
-    t.p[1] = top + half;
+    t.p[1] = Math.min(ROOM.ceiling - half, top + half);
     t.v[1] = 0;
     // Sliding or rolling: the surface slows it by a fixed amount each step and stops it dead at the end.
     const speed = Math.hypot(t.v[0], t.v[2]);
@@ -543,7 +568,7 @@ interface Seen {
 }
 const seen = new WeakMap<ThingsSlice, Seen>();
 const WHERE_CODE: Record<string, number> = { table: 1, floor: 2, hand: 3, man: 4, air: 5, away: 6 };
-const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data.path ? 4 : 0) + (t.data.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
+const flagsOf = (t: Thing): number => (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7);
 const remember = (things: ThingsSlice) => {
   const list = things.list;
   let s = seen.get(things);
@@ -554,11 +579,11 @@ const remember = (things: ThingsSlice) => {
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
-    s.ids[i] = t.id;
-    s.kinds[i] = t.kind;
-    s.n[o] = t.p[0]; s.n[o + 1] = t.p[1]; s.n[o + 2] = t.p[2];
-    s.n[o + 3] = t.q[0]; s.n[o + 4] = t.q[1]; s.n[o + 5] = t.q[2]; s.n[o + 6] = t.q[3];
-    s.n[o + 7] = flagsOf(t);
+    s.ids[i] = t?.id ?? "";
+    s.kinds[i] = t?.kind ?? "";
+    s.n[o] = t?.p?.[0] ?? 0; s.n[o + 1] = t?.p?.[1] ?? 0; s.n[o + 2] = t?.p?.[2] ?? 0;
+    s.n[o + 3] = t?.q?.[0] ?? 0; s.n[o + 4] = t?.q?.[1] ?? 0; s.n[o + 5] = t?.q?.[2] ?? 0; s.n[o + 6] = t?.q?.[3] ?? 1;
+    s.n[o + 7] = t ? flagsOf(t) : 0;
   }
 };
 /**
@@ -573,10 +598,17 @@ const changedSince = (things: ThingsSlice): number[] | null => {
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     const o = i * SEEN_PER;
-    if (s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
+    if (!t || s.ids[i] !== t.id || s.kinds[i] !== t.kind) return null;
     const n = s.n;
-    if (n[o] === t.p[0] && n[o + 1] === t.p[1] && n[o + 2] === t.p[2] && n[o + 3] === t.q[0] && n[o + 4] === t.q[1] && n[o + 5] === t.q[2] && n[o + 6] === t.q[3] && n[o + 7] === flagsOf(t)) continue;
-    out.push(n[o], n[o + 2], t.p[0], t.p[2]);
+    const px = t.p?.[0] ?? NaN;
+    const py = t.p?.[1] ?? NaN;
+    const pz = t.p?.[2] ?? NaN;
+    const qx = t.q?.[0] ?? NaN;
+    const qy = t.q?.[1] ?? NaN;
+    const qz = t.q?.[2] ?? NaN;
+    const qw = t.q?.[3] ?? NaN;
+    if (n[o] === px && n[o + 1] === py && n[o + 2] === pz && n[o + 3] === qx && n[o + 4] === qy && n[o + 5] === qz && n[o + 6] === qw && n[o + 7] === flagsOf(t)) continue;
+    out.push(n[o], n[o + 2], px, pz);
   }
   return out;
 };
@@ -590,7 +622,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   const list = things.list;
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
   let awake = false;
-  for (let i = 0; i < list.length && !awake; i++) awake = !list[i].asleep && isFree(list[i]);
+  for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
   if (awake) {
     for (let s = 0; s < clock.physicsSubsteps; s++) {
       for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
@@ -598,6 +630,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
     }
     for (const t of list) {
       if (!isFree(t) || t.asleep) continue;
+      if (!t.data) t.data = {};
       const ground = groundAt(t.p[0], t.p[2]);
       const on = undersideOf(t) <= supportOf(list, t) + SIM.eps;
       const was = t.where;
@@ -610,7 +643,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
         t.v = [0, 0, 0];
         settleTurn(t, kindOf(t.kind));
         // Laid to rest by rule: on the top under it and on the flat things lying lower there.
-        t.p[1] = supportOf(list, t) + halfOf(t);
+        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), supportOf(list, t) + halfOf(t));
         t.asleep = true;
       }
     }
@@ -621,7 +654,15 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   const changed = changedSince(things);
   if (changed === null || changed.length > 0) {
     for (const t of list) {
-      if (!t.asleep || !isFree(t)) continue;
+      if (!t || !t.asleep || !isFree(t)) continue;
+      if (isBadPos(t.p) || isBadQuat(t.q) || isBadVec3(t.v) || isBadVec3(t.w)) {
+        if (isBadPos(t.p)) t.p = keepOut(t.p, halfOf(t), radiusOf(t));
+        if (isBadQuat(t.q)) t.q = qUnit(t.q);
+        if (isBadVec3(t.v)) t.v = clampVelocity(t.v, SIM.maxSpeed);
+        if (isBadVec3(t.w)) t.w = sanitizeSpin(t.w);
+        wake(t);
+        continue;
+      }
       if (changed !== null) {
         let near = false;
         for (let c = 0; c < changed.length && !near; c += 2) near = Math.abs(t.p[0] - changed[c]) <= FAR && Math.abs(t.p[2] - changed[c + 1]) <= FAR;

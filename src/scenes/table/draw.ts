@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Ctx, FrameInfo, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, kindOf } from "./kinds";
+import { KINDS, hasKind, kindOf } from "./kinds";
 import { holdsLiquid, liquidOf } from "./glass";
 import { setDrawer } from "./index";
 import { rankingCardTexture } from "../../ui/words3d";
@@ -754,14 +754,57 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   );
   liquidInstances.mesh.visible = false;
 
+  const MAX_DRAW_COORD = 1e4;
+  const drawPos: [number, number, number] = [0, 0, 0];
+  const drawQuat: [number, number, number, number] = [0, 0, 0, 1];
   const liquidPos: [number, number, number] = [0, 0, 0];
   const liquidScale: [number, number, number] = [1, 1, 1];
+
+  const sanitizeDrawPos = (p: unknown): [number, number, number] => {
+    if (!Array.isArray(p) || p.length < 3) {
+      drawPos[0] = 0; drawPos[1] = 0; drawPos[2] = 0;
+      return drawPos;
+    }
+    for (let i = 0; i < 3; i++) {
+      const v = p[i];
+      drawPos[i] = Number.isFinite(v) ? Math.max(-MAX_DRAW_COORD, Math.min(MAX_DRAW_COORD, v)) : 0;
+    }
+    return drawPos;
+  };
+  const sanitizeDrawQuat = (q: unknown): [number, number, number, number] => {
+    if (!Array.isArray(q) || q.length < 4) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    const q0 = q[0], q1 = q[1], q2 = q[2], q3 = q[3];
+    if (!Number.isFinite(q0) || !Number.isFinite(q1) || !Number.isFinite(q2) || !Number.isFinite(q3)) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    const n = Math.hypot(q0, q1, q2, q3);
+    if (!Number.isFinite(n) || n < 1e-12) {
+      drawQuat[0] = 0; drawQuat[1] = 0; drawQuat[2] = 0; drawQuat[3] = 1;
+      return drawQuat;
+    }
+    if (Math.abs(n - 1) <= 1e-6) {
+      drawQuat[0] = q0;
+      drawQuat[1] = q1;
+      drawQuat[2] = q2;
+      drawQuat[3] = q3;
+      return drawQuat;
+    }
+    drawQuat[0] = q0 / n;
+    drawQuat[1] = q1 / n;
+    drawQuat[2] = q2 / n;
+    drawQuat[3] = q3 / n;
+    return drawQuat;
+  };
 
   let disposed = false;
 
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     if (disposed) return;
-    guides.visible = frame.diagnostic !== "none";
+    guides.visible = (frame?.diagnostic ?? "none") !== "none";
     for (const obj of shapes.values()) obj.visible = false;
     for (const m of many.values()) {
       m.clear();
@@ -769,22 +812,29 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const indices = m.mesh.userData.cardIndices as number[] | undefined;
       if (indices) indices.length = 0;
     }
-    const list = world.things.list;
-    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0));
+    const list = world?.things?.list;
+    if (!Array.isArray(list)) {
+      for (const m of many.values()) m.mesh.visible = false;
+      return;
+    }
+    const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
-      if (t.where === "away") continue;
+      if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
+      const pos = sanitizeDrawPos(t.p);
+      const quat = sanitizeDrawQuat(t.q);
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
-        obj.position.set(t.p[0], t.p[1], t.p[2]);
-        obj.quaternion.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+        obj.position.set(pos[0], pos[1], pos[2]);
+        obj.quaternion.set(quat[0], quat[1], quat[2], quat[3]);
       } else {
         // A geometry of its own for the kind's one shape: the rows are written into it.
         const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
-        const row = m.put(t.p, t.q);
-        (m.mesh.userData.rows as string[])[row] = t.id;
+        const row = m.put(pos, quat);
+        (m.mesh.userData.rows as string[])[row] = t.id ?? "";
         if (t.kind === "card") {
-          const cardIdx = Number(t.data.index ?? 0);
+          const rawIdx = Number(t.data?.index ?? 0);
+          const cardIdx = Number.isFinite(rawIdx) ? ((Math.trunc(rawIdx) % 52) + 52) % 52 : 0;
           (m.mesh.userData.cardIndices as number[])[row] = cardIdx;
           let uvAttr = m.mesh.geometry.getAttribute(CARD_UV_OFFSET_ATTR) as THREE.InstancedBufferAttribute;
           if (row >= uvAttr.count) {
@@ -802,20 +852,23 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from above the thick glass base up to the liquid's top.
       const liquid = liquidOf(t);
-      if (liquid.fill <= 0) continue;
+      if (!Number.isFinite(liquid.fill) || liquid.fill <= 0) continue;
       const kind = kindOf(t.kind);
-      const lean = Math.cos(liquid.tilt);
+      const tilt = Number.isFinite(liquid.tilt) ? liquid.tilt : 0;
+      const lean = Math.cos(tilt);
       const baseLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
-      const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt) + baseLift;
-      const tall = Math.max(0.001, liquid.topY - bottomY);
+      const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
+      const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
+      const maxTall = Math.hypot(kind.size[0], kind.size[1]);
+      const tall = Math.max(0.001, Math.min(maxTall, topY - bottomY));
       const rad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
-      liquidPos[0] = t.p[0];
+      liquidPos[0] = pos[0];
       liquidPos[1] = bottomY + tall / 2;
-      liquidPos[2] = t.p[2];
+      liquidPos[2] = pos[2];
       liquidScale[0] = rad;
       liquidScale[1] = tall;
       liquidScale[2] = rad;
-      (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id} liquid`;
+      (liquidInstances.mesh.userData.rows as string[])[liquidInstances.put(liquidPos, UPRIGHT, liquidScale)] = `${t.id ?? ""} liquid`;
     }
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
   });

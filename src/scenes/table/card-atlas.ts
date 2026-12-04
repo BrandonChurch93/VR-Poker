@@ -18,7 +18,8 @@ const SUITS = ["c", "d", "h", "s"] as const;
 
 /** Per-instance UV offset [uOffset, vOffset] in the 13x4 atlas for deck card index 0..51. */
 export const cardAtlasOffset = (index: number): [number, number] => {
-  const safe = ((Math.trunc(index) % 52) + 52) % 52;
+  const finite = Number.isFinite(index) ? Math.trunc(index) : 0;
+  const safe = ((finite % 52) + 52) % 52;
   const col = safe >> 2;
   const row = safe & 3;
   return [col / CARD_ATLAS_COLS, row / CARD_ATLAS_ROWS];
