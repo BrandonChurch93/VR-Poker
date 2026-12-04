@@ -540,6 +540,11 @@ def build_core(T):
                 d[mv] = Q[mv] - P2[mv]
         P = P2
     fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
+    # the top of the upper gum and the roots of the upper teeth, which no face ever shows, lean back out of the way of
+    # the fold of the upper lip: a grin with the lip raised lifts that fold up over them
+    gt = D["gumTopLeansBack"]
+    up = np.isin(part_k, ["gums", "teeth_upper"]) & (P[:, 2] > gt["fromZ"]) & (P[:, 1] < gt["frontOfY"])
+    P[up, 1] += gt["backMm"] * smooth01((P[up, 2] - gt["fromZ"]) / (gt["fullZ"] - gt["fromZ"]))
     lips = LipsOffTeeth(P, polys, part_k)
     for nm in list(shapes):
         shapes[nm] = lips.settle(nm, lambda sh, d=shapes[nm]: d * sh)
@@ -569,6 +574,26 @@ def build_core(T):
         for k, w in mix.items():
             o += w * (own[k] if k in own and k != "tongueOut" else shapes[k])
         shapes[name] = lips.settle(name, lambda sh, o=o: o * sh)
+    # The four faces are mixes of shapes, and a mix can lay a lid on the eye where no one shape does. Each face is
+    # taken as a whole, its lids are put back off the eyeballs, and what that took goes into the shape named as its
+    # carrier, on each side. (Lips against teeth in a mix are dealt with in the mix itself: see presets in donnie.json.)
+    wl = smooth01((P[:, 0] + 6.0) / 12.0)                            # 1 on his left (+x), 0 on his right
+    settled = {}
+    for rnd in range(3):
+        for pname, mix in D["presets"].items():
+            base = D["presetLidCarriers"].get(pname)
+            if not base or not mix:
+                continue
+            o = np.zeros_like(P)
+            for k, w in mix.items():
+                o += w * shapes[k]
+            c = off_eyes(P + o, skin_i) - P - o
+            moved = int((np.abs(c).max(1) > 1e-4).sum())
+            settled[pname] = dict(lidPointsMoved=moved, byUpToMm=round(float(np.linalg.norm(c, axis=1).max()), 2), round=rnd)
+            if moved:
+                for side, ws in (("Left", wl), ("Right", 1.0 - wl)):
+                    shapes[base + side] = shapes[base + side] + c * ws[:, None] / mix[base + side]
+    fitted["presetLidsSettledInto"] = dict(carriers=D["presetLidCarriers"], lastRound=settled)
     names = templates.shape_names(CFG, "Donnie")
     shapes = {n: shapes[n] for n in names}
     fitted["lipsCarriedOffTeeth"] = lips.report

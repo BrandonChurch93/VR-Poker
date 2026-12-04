@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Proofs of Donnie's head from the commit that is checked out, with nothing changed.
-#   bash pipeline/heads/donnie/make_proofs.sh pipeline/look/bench/donnie_head_pass1 [/tmp/ref]
+#   bash pipeline/heads/donnie/make_proofs.sh pipeline/look/bench/donnie_head_pass2 [/tmp/ref]
 # Refuses to run on a tree with changes. Renders with two processes at most. The model sheets are read
 # from copies in the second argument's folder (never from references/approved).
 set -euo pipefail
@@ -12,9 +12,9 @@ H=pipeline/heads/donnie
 W=out/work/donnie_head/proofs_$(git rev-parse --short HEAD)
 mkdir -p "$W" "$OUT"
 HEAD_BASE=public/assets/men/donnie-head
-$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views front,side,threequarter,blink_side --threads 2 > "$W/render_a.log" 2>&1 &
+$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views front,side,threequarter,blink_side,preset_neutral,preset_open_laugh --threads 2 > "$W/render_a.log" 2>&1 &
 A=$!
-$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views open_front,open_threequarter,blink_front --threads 2 > "$W/render_b.log" 2>&1 &
+$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views open_front,open_threequarter,blink_front,preset_scowl,preset_side_eye --threads 2 > "$W/render_b.log" 2>&1 &
 C=$!
 wait $A; wait $C
 python3 $H/compose_proofs.py --renders "$W" --sheets "$SHEETS" --out "$OUT"
