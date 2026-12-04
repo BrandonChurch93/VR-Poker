@@ -24,7 +24,7 @@ SAL_TABLE = os.path.join(REPO, "pipeline/heads/sal_alt/sal_table.json")
 F1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 F1 - 2400x1792.png")
 P1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 P1 - 2400x1792.png")
 V1_PATH = os.path.join(REPO, "references/approved/VR Poker - R4 V1 - 2720x1530.png")
-PASS11_DIR = os.path.join(REPO, "pipeline/look/bench/alt_take_pass11")
+PASS12_DIR = os.path.join(REPO, "pipeline/look/bench/second_take_pass12")
 
 BG_GRAY = 219
 
@@ -348,29 +348,29 @@ def make_turns_sheet(raw_dir, out_path):
     canvas.save(out_path)
 
 
-def make_pass11_vs_pass12(raw_dir, out_path):
-    """Compose Pass 11 (5e340c22) vs Pass 12 side-by-side at uniform scale for front, side, -50 deg, +50 deg."""
-    p11_front_sheet = Image.open(os.path.join(PASS11_DIR, "01_front_pair.png")).convert("RGB")
-    p11_side_sheet = Image.open(os.path.join(PASS11_DIR, "03_side_profile.png")).convert("RGB")
-    p11_turns_sheet = Image.open(os.path.join(PASS11_DIR, "04_turns.png")).convert("RGB")
+def make_pass12_vs_pass13(raw_dir, out_path):
+    """Compose Pass 12 (15e7dfc1) vs Pass 13 side-by-side at uniform scale for front, side, -50 deg, +50 deg."""
+    p12_front_sheet = Image.open(os.path.join(PASS12_DIR, "01_front_pair.png")).convert("RGB")
+    p12_side_sheet = Image.open(os.path.join(PASS12_DIR, "03_side_profile.png")).convert("RGB")
+    p12_turns_sheet = Image.open(os.path.join(PASS12_DIR, "04_turns.png")).convert("RGB")
 
     # Exact tile crop coordinates from compose_alt_proof.py layout:
-    p11_front = p11_front_sheet.crop((20, 38, 20 + 700, 38 + 740))
-    p11_side = p11_side_sheet.crop((16, 36, 16 + 600, 36 + 600))
-    p11_m50 = p11_turns_sheet.crop((14, 36, 14 + 520, 36 + 560))
-    p11_p50 = p11_turns_sheet.crop((14 + 3 * (520 + 14), 36, 14 + 3 * (520 + 14) + 520, 36 + 560))
+    p12_front = p12_front_sheet.crop((20, 38, 20 + 700, 38 + 740))
+    p12_side = p12_side_sheet.crop((16, 36, 16 + 600, 36 + 600))
+    p12_m50 = p12_turns_sheet.crop((14, 36, 14 + 520, 36 + 560))
+    p12_p50 = p12_turns_sheet.crop((14 + 3 * (520 + 14), 36, 14 + 3 * (520 + 14) + 520, 36 + 560))
 
-    p12_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
-    p12_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
-    p12_m50 = Image.open(os.path.join(raw_dir, "built_turn_m50.png")).convert("RGB")
-    p12_p50 = Image.open(os.path.join(raw_dir, "built_turn_p50.png")).convert("RGB")
+    p13_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
+    p13_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
+    p13_m50 = Image.open(os.path.join(raw_dir, "built_turn_m50.png")).convert("RGB")
+    p13_p50 = Image.open(os.path.join(raw_dir, "built_turn_p50.png")).convert("RGB")
 
     H = 520
     cols = [
-        ("Front", p11_front, p12_front),
-        ("Side Profile", p11_side, p12_side),
-        ("Turn -50 deg", p11_m50, p12_m50),
-        ("Turn +50 deg", p11_p50, p12_p50),
+        ("Front", p12_front, p13_front),
+        ("Side Profile", p12_side, p13_side),
+        ("Turn -50 deg", p12_m50, p13_m50),
+        ("Turn +50 deg", p12_p50, p13_p50),
     ]
     resized = []
     for title, im1, im2 in cols:
@@ -394,18 +394,18 @@ def make_pass11_vs_pass12(raw_dir, out_path):
     font_h = load_font(20)
     font_r = load_font(17)
 
-    draw.text((pad, 8), "Alt Take Pass 11 (5e340c22) vs Pass 12 — Uniform Scale Comparison", fill=(25, 25, 25), font=font_h)
+    draw.text((pad, 8), "Alt Take Pass 12 (15e7dfc1) vs Pass 13 — Uniform Scale Comparison", fill=(25, 25, 25), font=font_h)
     y_r1 = header + row_lbl
     y_r2 = header + row_lbl + H + pad + row_lbl
-    draw.text((pad, header + 4), "ROW 1: Pass 11 (5e340c22)", fill=(150, 35, 35), font=font_r)
-    draw.text((pad, header + row_lbl + H + pad + 4), "ROW 2: Pass 12 (Rounded Overhanging P1 Nose Ball, Projecting Lips, Two-Tiered Double Chin, Broader F1 Jowls, Thick Eye Bags, Chin Cleft)", fill=(25, 115, 45), font=font_r)
+    draw.text((pad, header + 4), "ROW 1: Pass 12 (15e7dfc1)", fill=(150, 35, 35), font=font_r)
+    draw.text((pad, header + row_lbl + H + pad + 4), "ROW 2: Pass 13 (Compact Dome, Bold Bulbous Nose, Chunky Ears, Squared Sideburn, Warm Chestnut Hair/Brows, Rounded Nape Roll, Stacked Double Chin)", fill=(25, 115, 45), font=font_r)
 
     x_cur = pad
     for title, im1, im2, w_c in resized:
         canvas.paste(im1, (x_cur, y_r1))
         canvas.paste(im2, (x_cur, y_r2))
-        draw.text((x_cur + 8, y_r1 + 8), f"P11: {title}", fill=(30, 30, 30), font=font_r)
-        draw.text((x_cur + 8, y_r2 + 8), f"P12: {title}", fill=(30, 30, 30), font=font_r)
+        draw.text((x_cur + 8, y_r1 + 8), f"P12: {title}", fill=(30, 30, 30), font=font_r)
+        draw.text((x_cur + 8, y_r2 + 8), f"P13: {title}", fill=(30, 30, 30), font=font_r)
         x_cur += w_c + pad
     canvas.save(out_path)
 
@@ -435,8 +435,8 @@ def main():
     make_split_blend(built_front, f1_crop, os.path.join(out_dir, "02_split_blend.png"))
     make_side_profile(built_side, built_side_nocig, p1_side, os.path.join(out_dir, "03_side_profile.png"))
     make_turns_sheet(raw_dir, os.path.join(out_dir, "04_turns.png"))
-    if os.path.isdir(PASS11_DIR):
-        make_pass11_vs_pass12(raw_dir, os.path.join(out_dir, "06_pass11_vs_pass12.png"))
+    if os.path.isdir(PASS12_DIR):
+        make_pass12_vs_pass13(raw_dir, os.path.join(out_dir, "06_pass12_vs_pass13.png"))
 
     repo_root = os.path.abspath(os.path.join(HERE, "../../.."))
     try:

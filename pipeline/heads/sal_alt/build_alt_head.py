@@ -161,8 +161,8 @@ def create_ears():
     y_back, z_bot = p1_panel_to_yz(170.0, 382.0)
     yc = 0.5 * (y_front + y_back)
     zc = 0.5 * (z_top + z_bot)
-    # P1's broad round ear: broader horizontally (~1.16x) with longer fleshy rounded earlobe reaching P1 box bottom
-    ry = 0.5 * abs(y_back - y_front) * 1.16
+    # P1's chunky clay ear: wider front-to-back (~1.28x) with plump fleshy earlobe reaching P1 box bottom
+    ry = 0.5 * abs(y_back - y_front) * 1.28
     rz = 0.5 * abs(z_top - z_bot)
 
     ear_norm = np.load(os.path.join(PREP_DIR, "ear_relief.npy"))
@@ -187,7 +187,7 @@ def create_ears():
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 
-    for side, sgn, wx_base in [("ear_L", +1.0, 0.0842), ("ear_R", -1.0, 0.0862)]:
+    for side, sgn, wx_base in [("ear_L", +1.0, 0.0888), ("ear_R", -1.0, 0.0898)]:
         bm = bmesh.new()
         bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=56, radius=1.0)
         uv_layer = bm.loops.layers.uv.new("UVMap")
@@ -195,16 +195,16 @@ def create_ears():
         vert_uv = {}
         for v in bm.verts:
             lx, ly, lz = v.co.x, v.co.y, v.co.z
-            # Broad round P1 ear outline: wide rounded upper pinna, tilted ~14 deg back, plump fleshy lobe
-            top_broad = 1.0 + 0.16 * max(0.0, lz) - 0.06 * max(0.0, -lz)
+            # Chunky broad P1 clay ear outline: wide rounded upper pinna, tilted ~14 deg back, plump fleshy lobe
+            top_broad = 1.0 + 0.20 * max(0.0, lz) - 0.04 * max(0.0, -lz)
             ly_shaped = ly * top_broad + 0.16 * lz
             wy = yc + ly_shaped * ry
             wz = zc + lz * rz
 
-            # Clean outward pinna flare: front-visible ear helix & lobe silhouette reads crisply while staying inside F1 temple bound!
+            # Outward pinna flare so both ears frame the front silhouette cleanly like F1!
             back_t = max(0.0, min(1.0, 0.5 * (ly + 1.0)))
-            top_flare = 1.0 + 0.12 * max(0.0, lz)
-            flare = 0.0242 * (0.40 + 0.60 * back_t) * top_flare
+            top_flare = 1.0 + 0.14 * max(0.0, lz)
+            flare = 0.0285 * (0.42 + 0.58 * back_t) * top_flare
 
             # Crisp anatomical 3D ear sculpture on outer lateral face (lx > 0):
             out_w = max(0.0, lx) ** 0.75
@@ -218,8 +218,8 @@ def create_ears():
             t_lobe = max(0.0, min(1.0, (lz - (-0.56)) / 0.34))
             t_lobe = t_lobe * t_lobe * (3.0 - 2.0 * t_lobe)
 
-            helix = 0.0118 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
-            crus_hel = 0.0076 * math.exp(-0.5 * ((lz - 0.06) / 0.10) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
+            helix = 0.0145 * math.exp(-0.5 * ((r_hel - 0.84) / 0.12) ** 2) * hel_arc
+            crus_hel = 0.0080 * math.exp(-0.5 * ((lz - 0.06) / 0.10) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
 
             # 2) Crisp SCAPHA groove tucked just inside the helix rim + continuous upper fossa trough (NO isolated dot!)
             scapha = -0.0074 * math.exp(-0.5 * ((r_hel - 0.67) / 0.095) ** 2) * hel_arc * t_lobe
@@ -242,8 +242,8 @@ def create_ears():
             antitragus = 0.0052 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
             # 6) Smooth plump rounded EARLOBE (lobule) at bottom with ZERO horizontal crease across it!
-            d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.52) ** 2 + ((lz + 0.72) / 0.34) ** 2)
-            lobe = 0.0076 * math.exp(-0.5 * d_lobe * d_lobe)
+            d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.54) ** 2 + ((lz + 0.72) / 0.36) ** 2)
+            lobe = 0.0096 * math.exp(-0.5 * d_lobe * d_lobe)
 
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
@@ -372,8 +372,8 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
 
     brow_mask = brow_thickness > 0.00005
     outer = head_verts.copy()
-    # Sink perimeter -0.50 mm into brow skin so carved clay brow sits ultra-flush (~0.35 mm peak) hugging the skull!
-    disp = (brow_thickness - 0.00050) + brow_strand
+    # Sink perimeter -0.65 mm into brow skin so carved clay brow sits crisp & smooth hugging the skull!
+    disp = (brow_thickness - 0.00065) + brow_strand
     outer[:, :, 0] += nx * disp
     outer[:, :, 1] += ny * disp
     outer[:, :, 2] += nz * disp
@@ -408,6 +408,7 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
                 except ValueError:
                     pass
 
+    bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.35, use_axis_x=True, use_axis_y=True, use_axis_z=True)
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("brows_mesh")
     bm.to_mesh(mesh)
