@@ -102,8 +102,8 @@ export const SKIN = [0.011, 0.0113, 0.0116, 0.0109, 0.0095] as const;
 export const PALM_SKIN_Y = -0.0175;
 /** The hand's lowest edge when the thumb is up: the little finger's knuckle as the table keeps it out (its solid ball, and 2 mm), along the hand's x from the wrist, metres. */
 const LITTLE_EDGE = Math.abs(HAND.knuckleX[3]) + HAND.knuckleRadius + 0.002;
-/** Where along a tall thing the hand's middle sits, as a share of its height from its bottom. */
-const HOLD_AT = 0.36;
+/** How far a tall thing's bottom hangs below the hand's lowest edge, metres. STATED from the approved picture H4: the beer bottle's bottom is about a finger's width under the little finger. */
+const BELOW_HAND = 0.015;
 /** How far a point is outside a standing round thing (negative: inside), in the thing's own frame. */
 const outsideRound = (d: Vec3, radius: number, halfHeight: number): number => {
   const dr = Math.hypot(d[0], d[2]) - radius;
@@ -165,8 +165,8 @@ const wrapGrip = (side: HandSide, shape: ThingShape): Grip => {
   const t = THUMB_SIDE(side);
   const r = shape.radius, hh = shape.halfHeight;
   // Along the hand's x: a short thing's bottom is level with the little finger's edge, so the hand sets it down
-  // without the felt in the way; a tall one is held HOLD_AT up its height.
-  const up = Math.min(hh - LITTLE_EDGE, hh * (1 - 2 * HOLD_AT) - 0.002);
+  // without the felt in the way; a tall one hangs BELOW_HAND under that edge, held low as in the approved picture.
+  const up = hh - LITTLE_EDGE - Math.min(BELOW_HAND, Math.max(0, hh - 0.06));
   // top to the thumb's side: the thing's +y on the hand's x
   const q = qAxis([0, 0, 1], (-t * Math.PI) / 2);
   // Its wall on the palm's skin. Along the fingers: the place nearest the wrist where the four fingers close round

@@ -27,7 +27,7 @@ import { HAND, fingerChain, qFacing, thumbChain } from "../../../../src/hands/sk
 import { CURLS } from "../../../../src/hands/poses";
 import { gripFor, gripNameFor } from "../../../../src/hands/grips";
 import type { ThingShape } from "../../../../src/hands/port";
-import { add, norm, qAxis, qMul, rot, scale, sub } from "../../../../src/hands/math";
+import { add, norm, qAxis, qConj, qMul, rot, scale, sub } from "../../../../src/hands/math";
 import { FAN, fanCardPose } from "../../../../src/scenes/table/cards";
 import { KINDS } from "../../../../src/scenes/table/kinds";
 import { TABLE } from "../../../../src/scenes/table/layout";
@@ -60,7 +60,7 @@ const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
 
 interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
-interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; grip?: string; gripName?: string }
+interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; forearm?: Pose; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
 interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string }
 
@@ -74,12 +74,43 @@ const shapeOfKind = (kind: string): ThingShape => {
   return { id: `${kind}.0`, kind, p: [0, 0, 0], q: [0, 0, 0, 1], radius: Math.min(k.size[0], k.size[2]) / 2, halfHeight: k.flat ? Math.min(half, 0.004) : half, ...(kind === "card" ? { halfLength: k.size[2] / 2 } : {}), flat: k.flat, where: "hand" };
 };
 
+/**
+ * How far a thing held in the whole hand leans from upright in the approved pictures, degrees, toward the thumb.
+ * MEASURED by measure.py (approved.thingTilt): the glass on H3, the roll and the beer bottle on H4. No approved picture
+ * shows the whiskey bottle held; it takes the beer bottle's.
+ */
+const APPROVED_LEAN_DEG: Record<string, number> = { glass: 10.6, roll: 59.1, beer_bottle: 16.1, whiskey_bottle: 16.1 };
+/**
+ * How much of that bend is made (1: all of it), and where the bent hand's wrist goes from the sleeve's top, metres at
+ * a right angle's bend. Tried on the rough tier: at 0.03 up the hand's heel is down inside the cuff, at 0.065 the
+ * clay between hand and cuff shows as a thin neck.
+ */
+const BEND = Number(a.flag("bend", "1")), BEND_ASIDE = Number(a.flag("bendAside", "0.035")), BEND_UP = Number(a.flag("bendUp", "0.055"));
+/**
+ * How far the bent hand is then turned about the thing's own axis, degrees, so the fingers' side of the thing comes
+ * round toward the viewer. STATED from H3 and H4: the fingers lie over the front of the thing with their nails to the
+ * viewer and the thumb is seen on its other side; at 40 the thumb is hidden behind the thing, at 0 the fingers are.
+ */
+const ROUND = Number(a.flag("round", "25"));
 /** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
 const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
   const shape = shapeOfKind(kind);
   const grip = gripFor(side, shape);
-  const wrist = wristIn;
-  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, grip: kind, gripName: grip.core ?? gripNameFor(shape) };
+  // A whole-hand grip has its thing across the palm. Shown palm to the viewer, the hand is bent at the wrist in the
+  // picture's plane until the thing leans as it does in the approved picture, and the sleeve stays where it stood.
+  const lean = APPROVED_LEAN_DEG[kind];
+  const bent = grip.reach === "side" && wristIn.q === palmToViewer && lean !== undefined && BEND > 0;
+  const turn = bent ? ((90 - lean!) * Math.PI) / 180 * BEND : 0;
+  const s = side === "right" ? 1 : -1;
+  const bentOnly: Pose = bent
+    ? { p: add(wristIn.p, [s * Math.sin(turn) * BEND_ASIDE, Math.sin(turn) * BEND_UP, 0]), q: qMul(qAxis([0, 0, 1], s * turn), wristIn.q) }
+    : wristIn;
+  // ... and turned about the thing's own axis, so the fingers' side of the thing comes round toward the viewer
+  const about = bent ? rot(qMul(bentOnly.q, grip.thingInHand.q), [0, 1, 0]) : ([0, 1, 0] as Vec3);
+  const wrist: Pose = bent && ROUND !== 0 ? { p: bentOnly.p, q: qMul(qAxis(about, (s * ROUND * Math.PI) / 180), bentOnly.q) } : bentOnly;
+  // the sleeve's place in the bent hand's own frame
+  const forearm: Pose | undefined = bent ? { p: rot(qConj(wrist.q), sub(wristIn.p, wrist.p)), q: qMul(qConj(wrist.q), wristIn.q) } : undefined;
+  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, ...(forearm ? { forearm } : {}), grip: kind, gripName: grip.core ?? gripNameFor(shape) };
   const held = composePose(wrist, grip.thingInHand);
   const card = KINDS.card!;
   if (kind === "fan") {
@@ -332,7 +363,7 @@ const HELPER = `
       const rig = hb.rigs[h.side][used[h.side]++];
       if (!rig) throw new Error('not enough ' + h.side + ' hands loaded');
       rig.root.visible = true;
-      const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl, h.around || 0);
+      const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl, h.around || 0, h.forearm);
       rig.root.updateMatrixWorld(true);
       const all = hb.bones(rig), joints = {};
       for (const k of ['wrist', 'thumb-tip', 'index-finger-tip', 'middle-finger-tip', 'ring-finger-tip', 'pinky-finger-tip', 'middle-finger-phalanx-proximal']) if (all[k]) joints[k] = all[k].map((x) => Number(x.toFixed(5)));
