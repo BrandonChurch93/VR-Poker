@@ -1,0 +1,299 @@
+{
+  "m185_point": 7,
+  "clean_tree": true,
+  "base_branch_commit": "336d781e",
+  "heads": {
+    "try2": {
+      "label": "Try 2 (68-Shape Rig)",
+      "blind_trio_slot": "Head A",
+      "branch": "origin/agent/blender-look",
+      "code_commit": "f45fe998",
+      "code_commit_full": "f45fe99807d25932152237823851b7d7c89ee25b",
+      "proof_commit": "82082204"
+    },
+    "second_take": {
+      "label": "Second Take (Pass 8)",
+      "blind_trio_slot": "Head B",
+      "branch": "origin/agent/blender-look-alt",
+      "code_commit": "402be592",
+      "code_commit_full": "402be592531f7e2ba1f5ce758b8cbf778665e687",
+      "proof_commit": "589f8076"
+    }
+  },
+  "f1_unstretched_size": [
+    568,
+    600
+  ],
+  "f1_x_off": 16,
+  "f1_cut_box": [
+    250,
+    60,
+    950,
+    800
+  ],
+  "p1_unstretched_size": [
+    600,
+    584
+  ],
+  "p1_y_off": 8,
+  "p1_cut_box": [
+    1090,
+    150,
+    1460,
+    510
+  ],
+  "p1_uniform_scale_sx_eq_sy": true,
+  "p1_scale_xy": 1.621622,
+  "shared_render_spec": {
+    "studio": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 64,
+      "use_denoising": true,
+      "view_transform": "AgX",
+      "look": "None",
+      "exposure": 0.0,
+      "world_background_rgb": [
+        0.84,
+        0.84,
+        0.85
+      ],
+      "world_camera_strength": 1.0,
+      "world_ambient_strength": 0.28,
+      "resolution": [
+        600,
+        600
+      ],
+      "lights": [
+        {
+          "name": "Key_ViewerRight",
+          "type": "AREA",
+          "shape": "DISK",
+          "loc": [
+            0.65,
+            -0.95,
+            0.45
+          ],
+          "target": [
+            0.0,
+            0.03,
+            -0.02
+          ],
+          "energy": 24.0,
+          "size": 0.95,
+          "color": [
+            1.0,
+            0.98,
+            0.95
+          ],
+          "visible_glossy": false
+        },
+        {
+          "name": "Fill_ViewerLeft",
+          "type": "AREA",
+          "shape": "DISK",
+          "loc": [
+            -0.75,
+            -0.7,
+            0.24
+          ],
+          "target": [
+            0.0,
+            0.03,
+            -0.02
+          ],
+          "energy": 9.5,
+          "size": 1.15,
+          "color": [
+            0.95,
+            0.97,
+            1.0
+          ],
+          "visible_glossy": false
+        },
+        {
+          "name": "Rim_TopBack",
+          "type": "AREA",
+          "shape": "DISK",
+          "loc": [
+            -0.25,
+            0.85,
+            0.55
+          ],
+          "target": [
+            0.0,
+            0.04,
+            -0.01
+          ],
+          "energy": 9.0,
+          "size": 0.9,
+          "color": [
+            1.0,
+            0.99,
+            0.97
+          ],
+          "visible_glossy": false
+        }
+      ]
+    },
+    "cameras": {
+      "front": {
+        "type": "PERSP",
+        "res": [
+          600,
+          600
+        ],
+        "loc": [
+          0.000995,
+          -0.914367,
+          -0.031945
+        ],
+        "target": [
+          0.000995,
+          0.0,
+          -0.031945
+        ],
+        "lens_mm": 113.513514,
+        "sensor_width_mm": 36.0,
+        "sensor_fit": "HORIZONTAL"
+      },
+      "side": {
+        "type": "ORTHO",
+        "res": [
+          600,
+          600
+        ],
+        "loc": [
+          -1.2,
+          0.077098,
+          -0.028587
+        ],
+        "target": [
+          0.0,
+          0.077098,
+          -0.028587
+        ],
+        "ortho_scale": 0.320521
+      },
+      "turn_30": {
+        "type": "PERSP",
+        "res": [
+          600,
+          600
+        ],
+        "pivot": [
+          0.0,
+          0.042,
+          -0.025
+        ],
+        "dist": 0.9,
+        "yaw_deg": 30,
+        "lens_mm": 85.0,
+        "sensor_width_mm": 36.0
+      },
+      "turn_50": {
+        "type": "PERSP",
+        "res": [
+          600,
+          600
+        ],
+        "pivot": [
+          0.0,
+          0.042,
+          -0.025
+        ],
+        "dist": 0.9,
+        "yaw_deg": 50,
+        "lens_mm": 85.0,
+        "sensor_width_mm": 36.0
+      }
+    }
+  },
+  "tile_measurements": {
+    "f1_front": {
+      "bg_rgb": [
+        218.0,
+        218.0,
+        217.0
+      ],
+      "x_min": 16,
+      "x_max": 583,
+      "y_min": 0,
+      "y_max": 599,
+      "width_px": 568,
+      "height_px": 600
+    },
+    "try2_front": {
+      "bg_rgb": [
+        190.0,
+        190.0,
+        191.0
+      ],
+      "x_min": 95,
+      "x_max": 532,
+      "y_min": 37,
+      "y_max": 599,
+      "width_px": 438,
+      "height_px": 563
+    },
+    "second_take_front": {
+      "bg_rgb": [
+        190.0,
+        190.0,
+        191.0
+      ],
+      "x_min": 97,
+      "x_max": 514,
+      "y_min": 35,
+      "y_max": 599,
+      "width_px": 418,
+      "height_px": 565
+    },
+    "p1_side": {
+      "bg_rgb": [
+        217.0,
+        218.0,
+        218.0
+      ],
+      "x_min": 0,
+      "x_max": 599,
+      "y_min": 50,
+      "y_max": 591,
+      "width_px": 600,
+      "height_px": 542
+    },
+    "try2_side": {
+      "bg_rgb": [
+        190.0,
+        190.0,
+        191.0
+      ],
+      "x_min": 57,
+      "x_max": 598,
+      "y_min": 49,
+      "y_max": 599,
+      "width_px": 542,
+      "height_px": 551
+    },
+    "second_take_side": {
+      "bg_rgb": [
+        190.0,
+        190.0,
+        191.0
+      ],
+      "x_min": 57,
+      "x_max": 567,
+      "y_min": 46,
+      "y_max": 599,
+      "width_px": 511,
+      "height_px": 554
+    }
+  },
+  "outputs": [
+    "m185_p7_both_heads_onesheet.png",
+    "blind_front_pair_try2.png",
+    "blind_front_pair_second_take.png",
+    "blind_front_trio.png",
+    "metrics.json"
+  ]
+}
