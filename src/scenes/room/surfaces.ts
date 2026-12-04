@@ -3405,6 +3405,9 @@ export const reshapeRadioGeometry = (source: THREE.BufferGeometry): THREE.Buffer
 
   const keptPos: number[] = [];
   const keptUv: number[] = [];
+  let frontUvDist = Infinity;
+  let frontU = 0.5;
+  let frontV = 0.5;
 
   for (let i = 0; i < pos.count; i += 3) {
     // Transform triangle vertices into old radio-local frame
@@ -3424,9 +3427,22 @@ export const reshapeRadioGeometry = (source: THREE.BufferGeometry): THREE.Buffer
     const clz = (lzs[0] + lzs[1] + lzs[2]) / 3;
     const isAerial = cly > oldH * 0.5 + 0.034 || (cly > oldH * 0.5 + 0.002 && clx < -oldW * 0.5 * 0.72);
     const isHandle = !isAerial && cly > oldH * 0.5 + 0.002;
+    // Sample a clean unobstructed front-face UV (lower-left margin of the case front, away from the old 3D dial box/knobs)
+    if (!isAerial && !isHandle && uv && Math.abs(clz - oldD * 0.5) < 0.004) {
+      for (let k = 0; k < 3; k++) {
+        if (Math.abs(lzs[k] - oldD * 0.5) < 0.003) {
+          const d = Math.hypot(lxs[k] - 0.0, lys[k] + oldH * 0.34);
+          if (d < frontUvDist) {
+            frontUvDist = d;
+            frontU = uv.getX(i + k);
+            frontV = uv.getY(i + k);
+          }
+        }
+      }
+    }
     // M182 Point 3: Drop protruding 3D GLB grille bars, rectangular dial box, and 2 lower knobs on the front face
-    // so the solid case front carries V1's ~12 faint fine grille lines and single dark round dial cleanly.
-    const isFrontProtrusion = !isAerial && !isHandle && clz > oldD * 0.5 + 0.0006;
+    // so our sealed flat front panel carries V1's ~12 faint fine grille lines and single dark round dial cleanly.
+    const isFrontProtrusion = !isAerial && !isHandle && clz > oldD * 0.5 - 0.001;
     if (isHandle || isFrontProtrusion) continue;
 
     for (let k = 0; k < 3; k++) {
@@ -3455,6 +3471,28 @@ export const reshapeRadioGeometry = (source: THREE.BufferGeometry): THREE.Buffer
       const wz = newCz + nlz;
       keptPos.push(wx, wy, wz);
       if (uv) keptUv.push(uv.getX(i + k), uv.getY(i + k));
+    }
+  }
+
+  // Seal the radio front face with a clean 2-triangle quad using the unobstructed mid-front-face UV
+  // (zero missing triangles, zero dark baked shadow blotches from the stripped 3D dial box/knobs).
+  {
+    const x0 = newCx - newW * 0.5 + 0.002;
+    const x1 = newCx + newW * 0.5 - 0.002;
+    const y0 = newCy - newH * 0.5 + 0.002;
+    const y1 = newCy + newH * 0.5 - 0.002;
+    const zf = newCz + newD * 0.5;
+    // CCW winding facing +Z (toward the room)
+    keptPos.push(
+      x0, y0, zf,
+      x1, y0, zf,
+      x1, y1, zf,
+      x0, y0, zf,
+      x1, y1, zf,
+      x0, y1, zf,
+    );
+    if (uv) {
+      for (let k = 0; k < 6; k++) keptUv.push(frontU, frontV);
     }
   }
 
@@ -3563,12 +3601,12 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
         // M182 Point 3: ~12 fine low-contrast horizontal speaker grille lines that barely show (V1: 113.1..122.3)
         float gv = (ny + 0.76) / 0.92;
         float slatPhase = fract(gv * 12.0);
-        float slatBar = smoothstep(0.14, 0.30, slatPhase) * (1.0 - smoothstep(0.70, 0.86, slatPhase));
-        vec3 slotCol = vec3(0.66, 0.62, 0.56);
-        vec3 barCol = vec3(0.76, 0.72, 0.65) * brush;
+        float slatBar = smoothstep(0.12, 0.30, slatPhase) * (1.0 - smoothstep(0.70, 0.88, slatPhase));
+        vec3 slotCol = vec3(0.70, 0.66, 0.60);
+        vec3 barCol = vec3(0.77, 0.73, 0.66) * brush;
         diffuseColor.rgb = mix(slotCol, barCol, slatBar);
         radioMetalMask = 0.08;
-        radioRough = mix(0.60, 0.48, slatBar);
+        radioRough = mix(0.56, 0.48, slatBar);
       } else if (ringR < ringOuter) {
         // M182 Point 3: Single dark round dial disc matching V1 ([79, 48, 47], brightness ~54.5) with subtle warm rim glint
         if (ringR > ringOuter * 0.84) {
@@ -3623,7 +3661,7 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.radio.baked.v5";
+  material.customProgramCacheKey = () => "world.room.radio.baked.v6";
   return material;
 };
 
