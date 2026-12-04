@@ -289,7 +289,9 @@ describe("the table behind the hands' port (src/hands/table-port.ts, the one por
   it("gives the layout from the one place: the felt, the table's radius, the line's radius, the men's eyes", () => {
     const { world } = night();
     const layout = tablePort.layout(world);
-    expect(layout).toEqual({ feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius, menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") } });
+    // The felt's radius and the rail's rise are the two fields the hands' port also gives (agent/blender-hands
+    // d8744bc0): read here from the table's own TABLE, not typed again (the lead's ruling B356, mended in the join).
+    expect(layout).toEqual({ feltY: TABLE.feltY, tableRadius: config.seat.tableDiameterM / 2, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Donnie: eyesOf("Donnie"), Vince: eyesOf("Vince"), Sal: eyesOf("Sal") } });
     const solids = tablePort.solids(world);
     expect(solids.filter((s) => s.kind === "ball").length).toBe(6);
     expect(solids.filter((s) => s.kind === "room").length).toBe(1);
