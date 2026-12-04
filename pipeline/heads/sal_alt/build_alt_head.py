@@ -157,11 +157,11 @@ def create_eyeballs():
 
 
 def create_ears():
-    y_front, z_top = p1_panel_to_yz(248.0, 232.0)
-    y_back, z_bot = p1_panel_to_yz(170.0, 372.0)
+    y_front, z_top = p1_panel_to_yz(248.0, 230.0)
+    y_back, z_bot = p1_panel_to_yz(170.0, 382.0)
     yc = 0.5 * (y_front + y_back)
     zc = 0.5 * (z_top + z_bot)
-    # P1's broad round ear: broader horizontally (~1.16x) with fleshy rounded lobe
+    # P1's broad round ear: broader horizontally (~1.16x) with longer fleshy rounded earlobe reaching P1 box bottom
     ry = 0.5 * abs(y_back - y_front) * 1.16
     rz = 0.5 * abs(z_top - z_bot)
 
@@ -178,9 +178,9 @@ def create_ears():
     img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_ear.png"))
     img.pack()
     tex.image = img
-    bsdf.inputs["Roughness"].default_value = 0.58
+    bsdf.inputs["Roughness"].default_value = 0.66
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.34
+        bsdf.inputs["Specular IOR Level"].default_value = 0.28
     if "Subsurface Weight" in bsdf.inputs:
         bsdf.inputs["Subsurface Weight"].default_value = 0.16
         bsdf.inputs["Subsurface Scale"].default_value = 0.008
@@ -370,8 +370,8 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
 
     brow_mask = brow_thickness > 0.00005
     outer = head_verts.copy()
-    # Sink perimeter -0.6 mm into brow skin so carved clay brow sits flush (~0.75 mm peak) with ZERO shelf on side/3-4!
-    disp = (brow_thickness - 0.0006) + brow_strand
+    # Sink perimeter -0.50 mm into brow skin so carved clay brow sits ultra-flush (~0.35 mm peak) hugging the skull!
+    disp = (brow_thickness - 0.00050) + brow_strand
     outer[:, :, 0] += nx * disp
     outer[:, :, 1] += ny * disp
     outer[:, :, 2] += nz * disp
