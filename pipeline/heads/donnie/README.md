@@ -32,8 +32,13 @@ bash pipeline/heads/donnie/make_proofs.sh pipeline/look/bench/<folder>     # the
 3. The fine fit is one smooth warp of space (thin-plate-like, `Rbf` in `build_head.py`): the middle line of the face is sent to P3's profile, the eyes' surroundings and the back are held. Both views weigh the same: the profile gives depth, the front gives width, the heights are common to both.
 4. Every shape is carried by the same warp: a shape's end place is the warp of the template's end place. Lids are kept off the eyeballs at rest, at the end and along the way.
 5. Brows, mustache and fringe are clay strips laid on the skin from the front view. Brows are stuck point by point to the skin under them. The mustache follows a row of 18 places on the upper lip, so it moves with the lip and does not stretch with the skin.
-6. The hair is one clay shell built from slices measured on both sheets, with lock grooves.
+6. The hair is one carved lump: a closed shape from slices measured on both sheets, with P3's hairline (a prism) and the ear holes cut out of it, re-meshed as one skin, its cut edges laid onto the head, then strand grooves.
 7. The head file's root steps 72 mm forward of the body's mount (see `mountOffsetNote` in `donnie.json`).
+
+8. Lids: a blink is rebuilt so the upper lid comes down to a meeting line part-way up the opening, tucks under it, and the lower lid comes up and out to it. Nothing of the eyeball is left in sight (`lids` in `metrics.json`).
+9. Lips and teeth: each shape is settled so no tooth, gum or tongue point is inside a lip; a shape whose lip would go far through the teeth is held to the largest share that settles (`lipsCarriedOffTeeth` in `build_record.json` lists them). The top of the upper gum leans back out of the way of the lip's fold.
+10. The four faces of F3 are mixes of shapes in `donnie.json` `presets`. Each mix is measured as a whole (`presets` in `metrics.json`). Lids that a mix lays on an eyeball are put back and the difference goes into one shape of the mix (`presetLidCarriers`).
+11. `wip_stills.sh <folder>`: two quick stills (front beside F3, side beside P3) from the commit checked out, at few samples, the commit in the file names.
 
 ## Frame
 

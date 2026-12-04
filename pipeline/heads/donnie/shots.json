@@ -6,10 +6,10 @@
  "cameraM": 6.0,
  "lensMm": 85,
  "backdropGrey": 0.18,
- "skyStrength": 1.6,
+ "skyStrength": 1.1,
  "light": {
   "sizeM": 3.6,
-  "watts": 150,
+  "watts": 100,
   "distM": 2.6,
   "turnDeg": 18,
   "riseDeg": 22,
