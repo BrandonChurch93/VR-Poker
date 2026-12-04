@@ -105,7 +105,7 @@ describe("M167 ceiling fan & 2D lamp swing clamp (room-005)", () => {
     let worstSwing: [number, number] = [0, 0];
 
     const maxS = timing.lamp.maxSwing;
-    // Check 120 azimuths on the boundary circle r = maxSwing, plus 6 interior rings.
+    // Check 180 azimuths on the boundary circle r = maxSwing, plus 5 interior rings (36 azimuths each).
     for (const frac of [0.25, 0.5, 0.75, 0.9, 0.95, 1.0]) {
       const r = maxS * frac;
       const steps = frac === 1.0 ? 180 : 36;
@@ -131,6 +131,9 @@ describe("M167 ceiling fan & 2D lamp swing clamp (room-005)", () => {
     lampGeoms.bulb.dispose();
     rotorGeo.dispose();
 
+    console.log(
+      `[room.fan] min shade-to-blade-sweep gap = ${minGap.toFixed(4)} m (gate >= 0.0500 m) at swing (${worstSwing[0].toFixed(3)}, ${worstSwing[1].toFixed(3)}) rad`,
+    );
     expect(minGap, `min shade-to-blade gap ${minGap.toFixed(4)} m at swing (${worstSwing[0].toFixed(3)}, ${worstSwing[1].toFixed(3)})`).toBeGreaterThanOrEqual(0.05);
   });
 

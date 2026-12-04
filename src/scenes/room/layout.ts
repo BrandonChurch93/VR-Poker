@@ -314,26 +314,31 @@ export const fan = {
   turnsPerSecond: 0.75,
   /** The blade the player can see wobble: this one dips by so many radians. */
   wobble: 0.05,
-  /** V1 ceiling fan silhouette & pull chain dimensions (M167, room-005), hub-local metres. */
+  /** V1 ceiling fan silhouette & pull chain dimensions (M167/M171, room-005), hub-local metres. */
   housing: {
     cupAcross: 0.136,
     cupHigh: 0.055,
     rodRadius: 0.011,
     drumAcross: 0.205,
     drumTopY: 0.046,
-    drumBottomY: -0.004,
-    ventAcross: 0.176,
+    drumBottomY: 0.0,
+    ventAcross: 0.188,
     ventBottomY: -0.024,
     switchAcross: 0.072,
-    switchBottomY: -0.07,
-    tasselOffset: [-0.045, -0.17, 0.01] as Vec3,
+    switchBottomY: -0.056,
+    tasselOffset: [-0.024, -0.17, 0.008] as Vec3,
     tasselAcross: 0.012,
     tasselHigh: 0.025,
   },
   read:
-    "M167 (room-005): C2 place, hub [-0.797, 1.916, -0.9], 0.90 m across. From the seat (V1), the hub projects to x 831 with a flat drum 140 px wide (rows 50 to 88), darker vented band (rows 88 to 110), flat-bottom switch housing (rows 112 to 150, 100 px top to bottom), curved copper irons, red-brown wood blades with lit copper edge, and a thin pull chain to a small red tassel left of the rod at (805, 209). " +
-    "Stays >= 0.05 m clear of the lamp shade at every swing the 2D maxSwing (0.6 rad) allows, counting the wobbling blade. " +
-    "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
+    "M171 (room-005, C2 form pass): hub [-0.797, 1.916, -0.9], 0.90 m across (not moved or tilted). Measured on this build's V1 sharp still (?fanAngle=70, 2720x1530): " +
+    "flat drum spans rows 30..59 (box (805,36)-(865,56) median [205,166,152], luma 173.3 vs V1 151.7), recessed dark vented louver band rows 60..94 (box (805,78)-(865,94) median [63,41,34], luma 45.2 vs V1 54.5), " +
+    "compact rounded switch housing rows 97..122 (~25 px tall, box (820,98)-(855,116) median [129,92,78], luma 98.8 vs V1 103.4), " +
+    "compact S-curved copper/bronze blade irons, gently tapered round-tip satin red-brown wood blades (UR underside [98,64,54], LR underside [96,63,52], LR lamp-facing lit edge p95 [194,137,112], LL top edge [85,54,47] with no lit edge), " +
+    "and short cord + dark oxblood-red tassel at (819,198)-(826,214) (median [110,60,47] vs V1 [113,61,50]); 0 pink neon pixels at ?lamp=0. " +
+    "Lowest blade sweep y = 1.8841 m (clears seat.vinceStandingM 1.80 m by +0.0841 m; tassel bottom 1.7335 m lower by design). " +
+    "Min shade-to-blade-sweep gap at 2D maxSwing (0.6 rad) is 0.0617 m (>= 0.05 m gate), counting the wobbling blade. " +
+    "The speed is 45 turns a minute (0.75 turns/s; smooth film-tier shutter blur in 16 spp); the tick comes once a turn (sound/sounds.json, fan.tick).",
 };
 
 /** The bead curtain's strands, hanging in the door's opening. */

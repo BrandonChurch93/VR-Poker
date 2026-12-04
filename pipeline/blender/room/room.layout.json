@@ -59,15 +59,15 @@
    "rodRadius": 0.011,
    "drumAcross": 0.205,
    "drumTopY": 0.046,
-   "drumBottomY": -0.004,
-   "ventAcross": 0.176,
+   "drumBottomY": 0,
+   "ventAcross": 0.188,
    "ventBottomY": -0.024,
    "switchAcross": 0.072,
-   "switchBottomY": -0.07,
+   "switchBottomY": -0.056,
    "tasselOffset": [
-    -0.045,
+    -0.024,
     -0.17,
-    0.01
+    0.008
    ],
    "tasselAcross": 0.012,
    "tasselHigh": 0.025
