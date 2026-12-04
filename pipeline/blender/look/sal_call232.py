@@ -685,16 +685,16 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     fh_idx = skin_idx[fh_mask]
     Wfh = W[fh_idx]
 
-    nu = 32 if rough else 48
-    nv = 10 if rough else 14
+    nu = 32 if rough else 64
+    nv = 12 if rough else 22
 
     # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
     # Columns: (x, z, half_height_z, half_thick_y)
     ctrl = np.array([
-        [0.0145, 0.0170, 0.0074, 0.0024],
-        [0.0275, 0.0218, 0.0080, 0.0026],
-        [0.0430, 0.0238, 0.0082, 0.0026],
-        [0.0565, 0.0215, 0.0072, 0.0025],
+        [0.0145, 0.0170, 0.0074, 0.0026],
+        [0.0275, 0.0218, 0.0080, 0.0028],
+        [0.0430, 0.0238, 0.0082, 0.0028],
+        [0.0565, 0.0215, 0.0072, 0.0026],
         [0.0665, 0.0165, 0.0058, 0.0024],
         [0.0725, 0.0120, 0.0044, 0.0020],
     ], dtype=np.float64)
@@ -703,10 +703,10 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     ts = np.linspace(0.0, 1.0, nu)
     spine = np.column_stack([np.interp(ts, ts_ctrl, ctrl[:, k]) for k in range(4)])
 
-    # Warm grey-brown clay slab colours (softer groove contrast -> sculpted clay slab, not zebra stripes!)
-    crest_hi_rgb = np.array((0.355, 0.212, 0.162), dtype=np.float64)
-    ridge_rgb = np.array((0.285, 0.168, 0.128), dtype=np.float64)
-    groove_rgb = np.array((0.145, 0.086, 0.066), dtype=np.float64)
+    # Warm grey-brown combed clay brow colours matching F1's sculpted locks
+    crest_hi_rgb = np.array((0.375, 0.238, 0.185), dtype=np.float64)
+    ridge_rgb = np.array((0.275, 0.168, 0.128), dtype=np.float64)
+    groove_rgb = np.array((0.065, 0.038, 0.028), dtype=np.float64)
 
     z_lift = 0.0005
     V_all, P_all, C_all = [], [], []
@@ -742,19 +742,19 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
                 k_v = np.argsort(d2_v)[:6]
                 y_skin_v = float(np.min(Wfh[k_v, 1]))
-                # Subtle fine one-way combed clay strokes (sculpted slab feel, not harsh stripes)
+                # Crisp parallel diagonal combed clay ridges matching F1 (sweeping up-and-outward, zero moire!)
                 strand_coord = spine[i, 0] * 0.72 - (sa * hz) * 0.69
-                strand_phase = strand_coord * (2.0 * math.pi / 0.0038)
-                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.45
-                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0095) + 0.5)) ** 1.4
+                strand_phase = strand_coord * (2.0 * math.pi / 0.0052)
+                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.35
+                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0104) + 0.5)) ** 1.3
                 front_w = max(0.0, ca)
-                # Flat-fronted beveled slab cross-section (thick sculpted clay slab laid flush on face)
+                # Flat-fronted beveled slab cross-section with real 3D combed clay ridges (1.4 mm depth!)
                 ca_slab = math.copysign(abs(ca) ** 0.75, ca)
-                strand_disp = -0.0006 * groove * front_w * end_taper
+                strand_disp = -0.0014 * groove * front_w * end_taper
                 y_off = (-hy * ca_slab + strand_disp) if ca >= 0.0 else (-hy * 1.15 * ca)
-                V_side.append((cx, y_skin_v - 0.0032 + y_off, cz + z_off))
-                base_strand = ridge_rgb * (1.0 - 0.42 * hi_strand) + crest_hi_rgb * (0.42 * hi_strand)
-                g_mix = min(1.0, 0.52 * groove * (0.30 + 0.70 * front_w))
+                V_side.append((cx, y_skin_v - 0.0018 + y_off, cz + z_off))
+                base_strand = ridge_rgb * (1.0 - 0.45 * hi_strand) + crest_hi_rgb * (0.45 * hi_strand)
+                g_mix = min(1.0, 0.78 * groove * (0.28 + 0.72 * front_w))
                 rgb = base_strand * (1.0 - g_mix) + groove_rgb * g_mix
                 C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
 
@@ -991,72 +991,71 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
 
     # 1) Skin colour zones: keep exact #d9a08e untouched on back/sides (wy > 0.006)
     front_skin = (1.0 - _smooth(-0.018, 0.006, wy)) * skin
-    peach_zone = front_skin * (_smooth(0.014, 0.036, wz) + (1.0 - _smooth(-0.118, -0.095, wz)))
+    peach_zone = front_skin * (_smooth(0.016, 0.040, wz) + (1.0 - _smooth(-0.105, -0.082, wz)))
     peach_zone = np.clip(peach_zone, 0.0, 1.0)
     peach_rgb = np.array((0.76, 0.50, 0.36))
-    colour = colour * (1.0 - 0.72 * peach_zone[:, None]) + peach_rgb[None] * (0.72 * peach_zone[:, None])
+    colour = colour * (1.0 - 0.70 * peach_zone[:, None]) + peach_rgb[None] * (0.70 * peach_zone[:, None])
 
-    # Warm peach-ruddy nose bulb & mid-cheeks
+    # Warm peach-ruddy nose bulb & mid-cheeks (wide soft falloff so zero sharp ring under eyes!)
     ruddy = 1.0 - (
-        (1.0 - 0.60 * _lobe3(wx, wy, wz, 0.000, -0.058, -0.040, 0.026, 0.030, 0.022))
-        * (1.0 - 0.28 * _lobe3(wx, wy, wz, 0.000, -0.045, -0.018, 0.016, 0.022, 0.018))
-        * (1.0 - 0.36 * _lobe3(wx, wy, wz, 0.056, -0.024, -0.038, 0.030, 0.036, 0.026))
-        * (1.0 - 0.20 * _lobe3(wx, wy, wz, 0.068, -0.010, -0.060, 0.026, 0.032, 0.022))
+        (1.0 - 0.55 * _lobe3(wx, wy, wz, 0.000, -0.052, -0.036, 0.028, 0.032, 0.022))
+        * (1.0 - 0.24 * _lobe3(wx, wy, wz, 0.000, -0.040, -0.016, 0.018, 0.024, 0.018))
+        * (1.0 - 0.34 * _lobe3(wx, wy, wz, 0.054, -0.020, -0.036, 0.036, 0.040, 0.032))
+        * (1.0 - 0.20 * _lobe3(wx, wy, wz, 0.066, -0.008, -0.062, 0.030, 0.036, 0.026))
     )
-    ruddy = ruddy * (1.0 - _smooth(0.010, 0.032, wz)) * _smooth(-0.098, -0.074, wz) * front_skin
+    ruddy = ruddy * (1.0 - _smooth(0.012, 0.036, wz)) * _smooth(-0.092, -0.068, wz) * front_skin
     ruddy_rgb = np.array((0.62, 0.265, 0.185))
     colour = colour * (1.0 - ruddy[:, None]) + ruddy_rgb[None] * ruddy[:, None]
 
-    # 2) M156 3(c): Crisp hand-sculpted clay crease shading (stronger so creases & chin fold clearly read!)
+    # 2) M160 / Step (D): Hand-sculpted clay crease shading aligned to Step (C) world Z coordinates
     fold_shade = np.zeros(len(W))
     x_raw = W[:, 0]
     for seg_pts, rad, str_w in (
-        ([[0.019, -0.021], [0.035, -0.0275], [0.052, -0.0265], [0.064, -0.017]], 0.0032, 0.22),  # under-eye bag crease
-        ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0019, 0.34),                     # crow's feet 1
-        ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0019, 0.34),                     # crow's feet 2
-        ([[0.058,  0.004], [0.071,  0.006]], 0.0019, 0.26),                                      # crow's feet 3
-        ([[0.0062, 0.009], [0.0084, 0.023], [0.0102, 0.035]], 0.0022, 0.44),                     # glabella vertical frown
-        ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.40),                                       # glabella horizontal bridge crease
-        ([[0.0, 0.043], [0.020, 0.0448], [0.046, 0.0408]], 0.0020, 0.22),                        # forehead line 1
-        ([[0.0, 0.055], [0.022, 0.0568], [0.050, 0.0528]], 0.0020, 0.26),                        # forehead line 2
-        ([[0.0, 0.067], [0.016, 0.0685], [0.038, 0.0648]], 0.0020, 0.18),                        # forehead line 3
-        ([[0.030, -0.045], [0.040, -0.059], [0.048, -0.076], [0.052, -0.092], [0.050, -0.108]], 0.0032, 0.48),  # deep nasolabial
-        ([[0.044, -0.089], [0.048, -0.105], [0.049, -0.120]], 0.0036, 0.34),                     # marionette
-        ([[0.0, -0.106], [0.018, -0.105], [0.036, -0.102]], 0.0034, 0.30),                       # under lower lip
-        ([[0.0, -0.128], [0.0, -0.139]], 0.0021, 0.48),                                          # central chin dimple
-        ([[0.0, -0.145], [0.025, -0.142], [0.048, -0.134], [0.068, -0.122]], 0.0085, 0.74),      # deep double-chin fold shade (brings chin box L* toward F1's 48!)
+        ([[0.020, -0.018], [0.036, -0.0225], [0.052, -0.0215], [0.062, -0.014]], 0.0055, 0.14),  # softly blended under-eye tear trough
+        ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0020, 0.30),                     # crow's feet 1
+        ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0020, 0.30),                     # crow's feet 2
+        ([[0.058,  0.004], [0.071,  0.006]], 0.0020, 0.24),                                      # crow's feet 3
+        ([[0.0062, 0.009], [0.0084, 0.021], [0.0100, 0.032]], 0.0022, 0.42),                     # glabella vertical frown
+        ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.36),                                       # glabella horizontal bridge crease
+        ([[0.0, 0.039], [0.020, 0.0405], [0.046, 0.0370]], 0.0022, 0.20),                        # forehead line 1
+        ([[0.0, 0.049], [0.022, 0.0505], [0.050, 0.0470]], 0.0022, 0.24),                        # forehead line 2
+        ([[0.0, 0.058], [0.016, 0.0595], [0.038, 0.0565]], 0.0022, 0.16),                        # forehead line 3
+        ([[0.027, -0.036], [0.035, -0.048], [0.042, -0.062], [0.046, -0.076], [0.046, -0.090]], 0.0034, 0.46),  # deep nasolabial
+        ([[0.040, -0.072], [0.044, -0.086], [0.045, -0.100]], 0.0038, 0.32),                     # marionette
+        ([[0.0, -0.083], [0.018, -0.082], [0.034, -0.079]], 0.0034, 0.28),                       # mentolabial fold under lower lip
+        ([[0.0, -0.098], [0.0, -0.109]], 0.0022, 0.42),                                          # central chin dimple
+        ([[0.0, -0.118], [0.024, -0.116], [0.046, -0.110], [0.064, -0.100]], 0.0085, 0.62),      # double-chin fold shade
     ):
         d_f = SC._seg_dist(wx, wz, seg_pts)
         fold_shade = np.maximum(fold_shade, str_w * np.exp(-(d_f / rad) ** 2))
-    # Broad lower-chin / second-chin underside ambient shadow so chin box (315..385, 575..625) reads near F1's L* 48
+    # Broad lower-chin / second-chin underside ambient shadow so chin box reads near F1
     m_chin_under = (
-        (1.0 - _smooth(-0.148, -0.128, wz))
+        (1.0 - _smooth(-0.124, -0.106, wz))
         * (1.0 - _smooth(0.055, 0.085, wx))
-        * (1.0 - _smooth(-0.012, 0.025, wy))
+        * (1.0 - _smooth(-0.010, 0.035, wy))
     )
-    fold_shade = np.maximum(fold_shade, 0.48 * m_chin_under)
+    fold_shade = np.maximum(fold_shade, 0.44 * m_chin_under)
     # Viewer-left (-X) frowning mouth corner crease & viewer-right (+X) cigar lower-lip fold
-    d_vlf = SC._seg_dist(-x_raw, wz, [[0.034, -0.084], [0.041, -0.092], [0.046, -0.106]])
-    fold_shade = np.maximum(fold_shade, 0.48 * np.exp(-(d_vlf / 0.0026) ** 2) * _smooth(-0.020, -0.032, x_raw))
-    d_vrl = SC._seg_dist(x_raw, wz, [[0.010, -0.106], [0.026, -0.110], [0.040, -0.116]])
-    fold_shade = np.maximum(fold_shade, 0.34 * np.exp(-(d_vrl / 0.0034) ** 2) * _smooth(0.008, 0.018, x_raw))
+    d_vlf = SC._seg_dist(-x_raw, wz, [[0.036, -0.068], [0.043, -0.075], [0.046, -0.088]])
+    fold_shade = np.maximum(fold_shade, 0.46 * np.exp(-(d_vlf / 0.0028) ** 2) * _smooth(-0.022, -0.034, x_raw))
+    d_vrl = SC._seg_dist(x_raw, wz, [[0.010, -0.082], [0.024, -0.086], [0.038, -0.092]])
+    fold_shade = np.maximum(fold_shade, 0.32 * np.exp(-(d_vrl / 0.0034) ** 2) * _smooth(0.008, 0.018, x_raw))
     # Upper-lid heavy fold crease shade
-    d_lid = SC._seg_dist(wx, wz, [[0.024, 0.0095], [0.040, 0.0110], [0.056, 0.0080]])
-    fold_shade = np.maximum(fold_shade, 0.36 * np.exp(-(d_lid / 0.0022) ** 2))
+    d_lid = SC._seg_dist(wx, wz, [[0.024, 0.0075], [0.038, 0.0090], [0.052, 0.0065]])
+    fold_shade = np.maximum(fold_shade, 0.34 * np.exp(-(d_lid / 0.0024) ** 2))
 
     fold_shade = fold_shade * front_skin
     crease_rgb = np.array((0.30, 0.135, 0.098))
     colour = colour * (1.0 - fold_shade[:, None]) + crease_rgb[None] * fold_shade[:, None]
 
-    # 3) M156 3(e): Soft warm nostril underside shade (F1 has ~371 px < grey 60 in x270..430 y395..445,
-    #    ZERO hard isolated speck at x269..274 y394..397!)
+    # 3) Soft warm nostril underside shade (strictly downward-facing underside, never front-facing!)
     nostril_under = (
-        _lobe3(wx, wy, wz, 0.0108, -0.048, -0.0485, 0.0072, 0.0095, 0.0055)
-        * np.clip((-N[:, 2] - 0.35) / 0.45, 0.0, 1.0)
+        _lobe3(wx, wy, wz, 0.0105, -0.040, -0.042, 0.0070, 0.0090, 0.0050)
+        * np.clip((-N[:, 2] - 0.52) / 0.38, 0.0, 1.0)
         * skin
     )
     nostril_rgb = np.array((0.125, 0.060, 0.046))
-    colour = colour * (1.0 - 0.56 * nostril_under[:, None]) + nostril_rgb[None] * (0.56 * nostril_under[:, None])
+    colour = colour * (1.0 - 0.54 * nostril_under[:, None]) + nostril_rgb[None] * (0.54 * nostril_under[:, None])
 
     # 4) Clean upper-lid inner-socket crease (fade out at inner corner |X| < 0.028 for clean 6x closed lids)
     lid_occ = np.zeros(len(W))
@@ -1077,21 +1076,21 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 5) M156 3(f) + Pt 2: Warm full lower lip + wider downturned SOFT BROWN mouth line (viewer-left to x~265!)
-    frown_drop = 0.0085 * np.clip((-x_raw - 0.010) / 0.030, 0.0, 1.0) ** 1.35
+    # 5) M160 Target 5: Wide downturned mouth parting line + warm fuller lower lip at exact lip parting Z (-0.0695 m)!
+    frown_drop = 0.0075 * np.clip((-x_raw - 0.012) / 0.032, 0.0, 1.0) ** 1.35
     wz_m = wz + frown_drop
-    m_mouth_x = (1.0 - _smooth(0.038, 0.048, -x_raw)) * (1.0 - _smooth(0.028, 0.042, x_raw))
-    m_mouth_y = 1.0 - _smooth(-0.038, -0.022, wy)
-    m_ulip = _smooth(-0.0875, -0.0835, wz_m) * (1.0 - _smooth(-0.0805, -0.0755, wz_m)) * m_mouth_x * m_mouth_y * skin
-    ulip_rgb = np.array((0.66, 0.315, 0.230))
-    colour = colour * (1.0 - 0.60 * m_ulip[:, None]) + ulip_rgb[None] * (0.60 * m_ulip[:, None])
+    m_mouth_x = (1.0 - _smooth(0.039, 0.049, -x_raw)) * (1.0 - _smooth(0.026, 0.040, x_raw))
+    m_mouth_y = 1.0 - _smooth(-0.028, -0.012, wy)
+    m_ulip = _smooth(-0.0705, -0.0665, wz_m) * (1.0 - _smooth(-0.0630, -0.0585, wz_m)) * m_mouth_x * m_mouth_y * skin
+    ulip_rgb = np.array((0.64, 0.305, 0.222))
+    colour = colour * (1.0 - 0.56 * m_ulip[:, None]) + ulip_rgb[None] * (0.56 * m_ulip[:, None])
 
-    m_llip = _smooth(-0.1035, -0.0950, wz_m) * (1.0 - _smooth(-0.0875, -0.0830, wz_m)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.70, 0.335, 0.240))
+    m_llip = _smooth(-0.0850, -0.0765, wz_m) * (1.0 - _smooth(-0.0705, -0.0665, wz_m)) * m_mouth_x * m_mouth_y * skin
+    llip_rgb = np.array((0.69, 0.330, 0.235))
     colour = colour * (1.0 - 0.72 * m_llip[:, None]) + llip_rgb[None] * (0.72 * m_llip[:, None])
 
-    # Soft warm brown mouth parting line following the wider downturned frown (mean grey ~45-65)
-    m_part = np.exp(-((wz_m + 0.0855) / 0.0018) ** 2) * m_mouth_x * m_mouth_y * skin
-    colour = colour * (1.0 - 0.52 * m_part[:, None]) + np.array((0.20, 0.095, 0.072))[None] * (0.52 * m_part[:, None])
+    # Crisp dark-brown mouth parting line right inside the actual lip parting (zero upper-lip smudge!)
+    m_part = np.exp(-((wz_m + 0.0695) / 0.0018) ** 2) * m_mouth_x * m_mouth_y * skin
+    colour = colour * (1.0 - 0.72 * m_part[:, None]) + np.array((0.11, 0.050, 0.038))[None] * (0.72 * m_part[:, None])
 
     return colour

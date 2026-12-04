@@ -1047,7 +1047,15 @@ def builder_shapes(H):
         # at taperRadii radii from its middle, and always before the corner
         T = max(1.05, min(cg["taperRadii"], 0.9 * in_from_corner / r))
         q = rho / r
-        prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
+        if MAN == "Sal":
+            # M160 Target 5: wrap lips snugly on the medial side (facing midline: (rel @ hz)*side > 0)
+            # so there is zero open wedge / grey tooth gap beside the cigar at rest!
+            hs_sign = (rel @ hz) * side
+            T_eff = np.where(hs_sign > 0.0, 1.005, T)
+            prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(T_eff * T_eff - 1.0))
+            prof = np.where((hs_sign > 0.0) & (q > 0.82), prof * 0.55, prof)
+        else:
+            prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
         taper = T * r
         gap = r * cg["clearance"] * win * prof
         fade = 1 - SC.smooth(1.3 * r, cg["reachRadii"] * r, np.abs(v))
@@ -1344,7 +1352,8 @@ def build_objects(H, names, one_material=False, extra=None):
     ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
     pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
     rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
-    rings = [0.0] + rings + [ia + (math.pi - ia) * (i + 1) / 11 for i in range(11)]
+    # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
+    rings = [0.0] + rings + [ia + 0.008, ia + 0.025] + [ia + 0.025 + (math.pi - ia - 0.025) * (i + 1) / 10 for i in range(10)]
     for side, e in H["eyes"].items():
         V, P, M, C = [], [], [], []
         rows, cols = len(rings) - 1, 24
@@ -1368,9 +1377,9 @@ def build_objects(H, names, one_material=False, extra=None):
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
                     u = (th - pa) / max(ia - pa, 1e-6)
-                    # M149 3(d): single uniform dark ring round a black pupil (NO top/bottom two-tone split!)
-                    limbal = 1.0 - 0.35 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                    iris_base = (0.024, 0.022, 0.020) if MAN == "Sal" else CLAY["iris"]
+                    # M160 Target 6: crisp dark-brown iris with clean dark limbal border matching F1
+                    limbal = 1.0 - 0.55 * max(0.0, min(1.0, (u - 0.78) / 0.22))
+                    iris_base = (0.042, 0.025, 0.015) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
                     # M149 3(d): bright clean sclera whites peaking ~175-195 on row 288 like F1

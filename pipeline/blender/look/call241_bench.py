@@ -121,7 +121,7 @@ def add_f1_soft_frontal_lights():
     dome_sheen = add_area("DomeSheen", (-0.22, -1.18, 0.58), (0.0, 0.0, 0.03), energy=22.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
     dome_sheen.visible_diffuse = False
     dome_sheen.visible_glossy = True
-    catch = add_area("Catchlight", (0.34, -1.15, 0.44), (0.0, 0.0, 0.0), energy=1.6, size=0.065, shape="DISK", color=(1.0, 1.0, 1.0))
+    catch = add_area("Catchlight", (0.32, -1.15, 0.22), (0.0, 0.0, 0.0), energy=14.0, size=0.048, shape="DISK", color=(1.0, 1.0, 1.0))
     catch.visible_diffuse = False
     catch.visible_glossy = True
     # Soft frontal-left fill so viewer-left dome & chin read clearly without dark shadow crush (no glossy catchlight)
@@ -137,15 +137,22 @@ def add_f1_soft_frontal_lights():
 
 
 def link_dome_sheen_to_head_only(lights, objs):
-    """Exclude eyeballs from DomeSheen via Cycles Light Linking so corneas keep one crisp catchlight dot."""
+    """Exclude eyeballs from DomeSheen AND restrict Catchlight to eyeballs only so corneas keep one crisp catchlight dot and dome stays unclipped."""
     ds = lights.get("dome_sheen")
-    if ds is None or "head" not in objs:
-        return
-    coll = bpy.data.collections.new("DomeSheenReceivers")
-    coll.objects.link(objs["head"])
-    if "cigar" in objs:
-        coll.objects.link(objs["cigar"])
-    ds.light_linking.receiver_collection = coll
+    if ds is not None and "head" in objs:
+        coll = bpy.data.collections.new("DomeSheenReceivers")
+        coll.objects.link(objs["head"])
+        if "cigar" in objs:
+            coll.objects.link(objs["cigar"])
+        ds.light_linking.receiver_collection = coll
+    ca = lights.get("catch")
+    if ca is not None:
+        eye_objs = [o for k, o in objs.items() if k.startswith("eyeball")]
+        if eye_objs:
+            ecoll = bpy.data.collections.new("CatchlightReceivers")
+            for o in eye_objs:
+                ecoll.objects.link(o)
+            ca.light_linking.receiver_collection = ecoll
 
 
 def import_head(glb_path, clench=1.0, extra_shapes=None):

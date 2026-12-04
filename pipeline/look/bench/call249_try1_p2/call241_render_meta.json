@@ -1,0 +1,42 @@
+{
+  "ipd_px": 188.17,
+  "pL_proj": [
+    253.32,
+    286.5
+  ],
+  "pR_proj": [
+    441.48,
+    286.5
+  ],
+  "ray_eye_L": {
+    "x0": 200.3,
+    "x1": 291.3,
+    "y0": 271.5,
+    "y1": 305.5,
+    "w": 92.0,
+    "h": 35.0
+  },
+  "ray_eye_R": {
+    "x0": 403.5,
+    "x1": 493.5,
+    "y0": 272.5,
+    "y1": 305.5,
+    "w": 91.0,
+    "h": 34.0
+  },
+  "eye_wide": {
+    "w": 92.0,
+    "h": 49.0,
+    "ratio": 0.533
+  },
+  "raw_files": {
+    "front": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_rest_front_700x740.png",
+    "blink": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_blink_front_700x740.png",
+    "three_quarter": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_3q_left_600x600.png",
+    "profile": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_profile_left_600x600.png",
+    "ember_lit": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_ember_lit_film_600x600.png",
+    "ember_lampout": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_ember_lampout_film_600x600.png",
+    "ember_lit_rough": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_ember_lit_rough_600x600.png",
+    "ember_lampout_rough": "/home/user/workspace/repo/pipeline/look/bench/call249_try1_p2/raw/built_ember_lampout_rough_600x600.png"
+  }
+}

@@ -657,7 +657,7 @@ def compose_sheets(metrics, f1_full, p1_full, f1_cut, built, blink, im_3q, im_pr
     # Row 2 Right: Ear from side at 3.000x beside P1's ear at matched 3x (plain uniform scale sx==sy!)
     p1_ear_box = (1195, 275, 1320, 420)  # 125x145 around P1 side ear
     p1_ear_sc = round(p1_raw_scale * 3.0, 4)
-    b_ear_box = (200, 255, 325, 400)     # 125x145 around built side ear -> @ 3.0x = 375x435
+    b_ear_box = (172, 238, 297, 383)     # 125x145 centered on built side ear -> @ 3.0x = 375x435
     p1_ear_tile = uniform_crop(p1_full, p1_ear_box, p1_ear_sc)
     b_ear_tile = uniform_crop(im_prof, b_ear_box, 3.0)
     d6.text((880, 886), f"Side Ear 3x — Left: P1 box={p1_ear_box} scale={p1_ear_sc:.3f}x | Right: Built box={b_ear_box} scale=3.000x (sx==sy)", fill=(215, 215, 220), font=f14)
