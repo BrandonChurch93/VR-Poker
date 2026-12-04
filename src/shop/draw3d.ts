@@ -2,10 +2,17 @@
 // Uses MeshStandardMaterial so the laminated house card and 3D miniature props receive Join 37's live
 // tungsten lamp, bounce, neon, fill (src/world/lights.ts) and G3 grade (src/world/look.ts).
 import * as THREE from "three";
-import type { ShowcaseConfig } from "../core/config";
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { SEATS, TABLE } from "../scenes/table/layout";
-import type { ShopCategory, ShopItemId } from "./catalog";
+import {
+  applyHouseCardHoverHit,
+  getHouseCardLayout,
+  hitTestHouseCardUv,
+  uvBoxToCanvasRect,
+  type HouseCardHitResult,
+} from "./card";
+import type { ShopItemId } from "./catalog";
 import {
   getExpandedDetailView,
   getVisibleTiles,
@@ -13,10 +20,91 @@ import {
 } from "./menu";
 import { buildShopPropMesh, disposeObject3D } from "./props3d";
 
+export {
+  applyHouseCardHoverHit,
+  canvasNormRectToUvBox,
+  getHouseCardLayout,
+  hitTestHouseCardUv,
+  HOUSE_CARD_LAYOUT,
+  hoverPressFromHit,
+  updateHouseCardHoverFromUv,
+  uvBoxToCanvasRect,
+  type CanvasRect,
+  type HouseCardButtonRegion,
+  type HouseCardHitKind,
+  type HouseCardHitRegion,
+  type HouseCardHitResult,
+  type HouseCardLayout,
+  type HouseCardTabRegion,
+  type HouseCardTileRegion,
+  type UvBox,
+} from "./card";
+
 // Exact physical dimensions of house_card from src/scenes/table/kinds.ts (0.19 m x 0.125 m).
 export const CARD_WIDTH_M = 0.19;
 export const CARD_HEIGHT_M = 0.125;
 export const CARD_THICKNESS_M = 0.0016;
+/** Material index of the +Y printed menu face on the house card's THREE.BoxGeometry. */
+export const HOUSE_CARD_FACE_MATERIAL_INDEX = 2;
+
+export interface HouseCardRaycastResult extends HouseCardHitResult {
+  readonly hitMesh: boolean;
+  readonly hitUv?: readonly [number, number];
+  readonly point?: THREE.Vector3;
+  readonly distance?: number;
+}
+
+/** Maps a normalized UV `(u, v)` on the card's printed +Y face to local mesh coordinates. */
+export const houseCardUvToLocalPoint = (u: number, v: number, target = new THREE.Vector3()): THREE.Vector3 =>
+  target.set((u - 0.5) * CARD_WIDTH_M, CARD_THICKNESS_M * 0.5, (0.5 - v) * CARD_HEIGHT_M);
+
+/** Maps a normalized UV `(u, v)` on the card's printed +Y face to world coordinates for its current pose. */
+export const houseCardUvToWorldPoint = (
+  cardMesh: THREE.Mesh,
+  u: number,
+  v: number,
+  target = new THREE.Vector3(),
+): THREE.Vector3 => {
+  cardMesh.updateMatrixWorld(true);
+  return houseCardUvToLocalPoint(u, v, target).applyMatrix4(cardMesh.matrixWorld);
+};
+
+/**
+ * Raycasts a Three.js `Raycaster` against the 3D house card mesh in its current world pose
+ * (felt-rest, open-on-felt, or held-in-hand) and resolves the hit UV via `hitTestHouseCardUv`.
+ */
+export const raycastHouseCard = (
+  raycaster: THREE.Raycaster,
+  cardMesh: THREE.Mesh,
+  state: Readonly<HouseCardState>,
+  cfg: ShowcaseConfig = defaultConfig,
+): HouseCardRaycastResult => {
+  if (!cardMesh.visible) {
+    return { kind: "none", hitMesh: false };
+  }
+  cardMesh.updateMatrixWorld(true);
+  const hits = raycaster.intersectObject(cardMesh, false);
+  const first = hits[0];
+  if (!first) {
+    return { kind: "none", hitMesh: false };
+  }
+  if (first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX || !first.uv) {
+    return {
+      kind: "none",
+      hitMesh: true,
+      point: first.point.clone(),
+      distance: first.distance,
+    };
+  }
+  const hit = hitTestHouseCardUv(first.uv.x, first.uv.y, state, cfg);
+  return {
+    ...hit,
+    hitMesh: true,
+    hitUv: [first.uv.x, first.uv.y],
+    point: first.point.clone(),
+    distance: first.distance,
+  };
+};
 
 /**
  * Grid tile price font size as a fraction of canvas width (~21% larger than Pass 4's 0.026 ->
@@ -688,7 +776,9 @@ export const renderHouseCardCanvas = (
   roundRect(ctx, padIn, padIn, w - padIn * 2, h - padIn * 2, w * 0.012);
   ctx.stroke();
 
-  if (state.view === "detail") {
+  const layout = getHouseCardLayout(state, cfg);
+
+  if (layout.view === "detail" && layout.buy && layout.back) {
     const detail = getExpandedDetailView(state, playerNonPotDollars, cfg);
     if (detail) {
       drawCoffeeRing(ctx, w * 0.14, h * 0.80, w * 0.10);
@@ -706,9 +796,11 @@ export const renderHouseCardCanvas = (
       ctx.stroke();
       drawItemIcon(ctx, detail.id, tileX + tileW / 2, tileY + tileH / 2, Math.min(tileW, tileH) * 0.78);
 
-      // Right info column
-      const rx = w * 0.46;
-      const rw = w * 0.48;
+      // Right info column (aligned to the shared BUY/BACK UV boxes)
+      const buyRect = uvBoxToCanvasRect(layout.buy.uv, w, h);
+      const backRect = uvBoxToCanvasRect(layout.back.uv, w, h);
+      const rx = buyRect.x;
+      const rw = buyRect.w;
       ctx.fillStyle = PALETTE.ink;
       ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
       ctx.textAlign = "left";
@@ -743,12 +835,10 @@ export const renderHouseCardCanvas = (
         );
       }
 
-      // BUY button
-      const btnH = h * 0.17;
-      const buyY = h * 0.50;
+      // BUY button (drawn from shared layout.buy.uv)
       if (detail.canBuy) {
         ctx.fillStyle = PALETTE.crimson;
-        roundRect(ctx, rx, buyY, rw, btnH, w * 0.016);
+        roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
         ctx.fill();
         ctx.strokeStyle = PALETTE.crimsonDark;
         ctx.lineWidth = Math.max(2, w * 0.003);
@@ -757,10 +847,10 @@ export const renderHouseCardCanvas = (
         ctx.font = `bold ${Math.round(w * 0.040)}px 'Courier New', monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("BUY", rx + rw / 2, buyY + btnH / 2);
+        ctx.fillText("BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
       } else {
         ctx.fillStyle = PALETTE.struckFill;
-        roundRect(ctx, rx, buyY, rw, btnH, w * 0.016);
+        roundRect(ctx, buyRect.x, buyRect.y, buyRect.w, buyRect.h, w * 0.016);
         ctx.fill();
         ctx.strokeStyle = PALETTE.struckBorder;
         ctx.lineWidth = Math.max(2, w * 0.003);
@@ -769,20 +859,19 @@ export const renderHouseCardCanvas = (
         ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("BUY", rx + rw / 2, buyY + btnH / 2);
+        ctx.fillText("BUY", buyRect.x + buyRect.w / 2, buyRect.y + buyRect.h / 2);
         // Clear crimson strikethrough across BUY button
         ctx.strokeStyle = PALETTE.crimson;
         ctx.lineWidth = Math.max(3, w * 0.006);
         ctx.beginPath();
-        ctx.moveTo(rx + rw * 0.08, buyY + btnH * 0.54);
-        ctx.lineTo(rx + rw * 0.92, buyY + btnH * 0.46);
+        ctx.moveTo(buyRect.x + buyRect.w * 0.08, buyRect.y + buyRect.h * 0.54);
+        ctx.lineTo(buyRect.x + buyRect.w * 0.92, buyRect.y + buyRect.h * 0.46);
         ctx.stroke();
       }
 
-      // BACK button
-      const backY = h * 0.72;
+      // BACK button (drawn from shared layout.back.uv)
       ctx.fillStyle = PALETTE.backFill;
-      roundRect(ctx, rx, backY, rw, btnH, w * 0.016);
+      roundRect(ctx, backRect.x, backRect.y, backRect.w, backRect.h, w * 0.016);
       ctx.fill();
       ctx.strokeStyle = PALETTE.ink;
       ctx.lineWidth = Math.max(2, w * 0.0032);
@@ -791,26 +880,19 @@ export const renderHouseCardCanvas = (
       ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("BACK", rx + rw / 2, backY + btnH / 2);
+      ctx.fillText("BACK", backRect.x + backRect.w / 2, backRect.y + backRect.h / 2);
       return;
     }
   }
 
-  // ---- Grid view: 3 category tabs across top + 3x2 item tiles ----
+  // ---- Grid view: 3 category tabs across top + 3x2 / 4x2 item tiles ----
   drawCoffeeRing(ctx, w * 0.84, h * 0.34, w * 0.11);
 
-  const cats = cfg.shop.categories as readonly ShopCategory[];
-  const tabPadX = w * 0.055;
-  const tabGap = w * 0.02;
-  const tabW = (w - tabPadX * 2 - tabGap * (cats.length - 1)) / cats.length;
-  const tabY = h * 0.068;
-  const tabH = h * 0.115;
-
-  cats.forEach((cat, idx) => {
-    const tx = tabPadX + idx * (tabW + tabGap);
-    const active = cat === state.category;
+  for (const tabRegion of layout.tabs) {
+    const rect = uvBoxToCanvasRect(tabRegion.uv, w, h);
+    const active = tabRegion.id === state.category;
     ctx.fillStyle = active ? PALETTE.activeTabBg : PALETTE.inactiveTabBg;
-    roundRect(ctx, tx, tabY, tabW, tabH, w * 0.014);
+    roundRect(ctx, rect.x, rect.y, rect.w, rect.h, w * 0.014);
     ctx.fill();
     ctx.strokeStyle = active ? PALETTE.crimsonDark : PALETTE.tileBorder;
     ctx.lineWidth = Math.max(2, w * (active ? 0.0036 : 0.0024));
@@ -818,41 +900,36 @@ export const renderHouseCardCanvas = (
 
     if (active) {
       // Warm brass underline accent inside active tab for unmistakable active-tab state
-      const accentH = Math.max(3, tabH * 0.11);
+      const accentH = Math.max(3, rect.h * 0.11);
       const accentInset = w * 0.014;
       ctx.fillStyle = PALETTE.activeTabAccent;
-      ctx.fillRect(tx + accentInset, tabY + tabH - accentH - Math.max(2, tabH * 0.06), tabW - accentInset * 2, accentH);
+      ctx.fillRect(
+        rect.x + accentInset,
+        rect.y + rect.h - accentH - Math.max(2, rect.h * 0.06),
+        rect.w - accentInset * 2,
+        accentH,
+      );
     }
 
     ctx.fillStyle = active ? PALETTE.creamText : PALETTE.ink;
     ctx.font = `bold ${Math.round(w * 0.025)}px 'Courier New', monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(cat, tx + tabW / 2, tabY + tabH * (active ? 0.45 : 0.50), tabW * 0.92);
-  });
+    ctx.fillText(tabRegion.id, rect.x + rect.w / 2, rect.y + rect.h * (active ? 0.45 : 0.50), rect.w * 0.92);
+  }
 
-  const tiles = getVisibleTiles(state, playerNonPotDollars, cfg);
-  const cols = tiles.length > 6 ? 4 : 3;
-  const rows = 2;
-  const gridX = w * 0.055;
-  const gridY = h * 0.22;
-  const gridW = w - gridX * 2;
-  const gridH = h * 0.72;
-  const gapX = cols === 4 ? w * 0.016 : w * 0.022;
-  const gapY = h * 0.032;
-  const cellW = (gridW - gapX * (cols - 1)) / cols;
-  const cellH = (gridH - gapY * (rows - 1)) / rows;
+  const tilesById = new Map(getVisibleTiles(state, playerNonPotDollars, cfg).map((t) => [t.id, t]));
+  const cols = layout.cols;
 
   const badgeFontPx = Math.round(w * (cols === 4 ? 0.0135 : 0.0155));
   const badgeH = Math.round(h * 0.046);
   const badgeInsetX = w * 0.009;
   const badgeInsetY = h * 0.014;
 
-  tiles.slice(0, cols * rows).forEach((tile, idx) => {
-    const col = idx % cols;
-    const row = Math.floor(idx / cols);
-    const x = gridX + col * (cellW + gapX);
-    const y = gridY + row * (cellH + gapY);
+  for (const tileRegion of layout.tiles) {
+    const tile = tilesById.get(tileRegion.id);
+    if (!tile) continue;
+    const { x, y, w: cellW, h: cellH } = uvBoxToCanvasRect(tileRegion.uv, w, h);
     const affordable = tile.affordable;
     const hovered = state.hoveredItemId === tile.id;
     const ownedCount = ownedCounts?.[tile.id] ?? 0;
@@ -928,7 +1005,7 @@ export const renderHouseCardCanvas = (
       Math.round(w * GRID_PRICE_FONT_RATIO),
       "right",
     );
-  });
+  }
 };
 
 export interface ShopBenchOverride {
@@ -956,6 +1033,8 @@ export interface ShopSceneDrawer {
   readonly cardMesh: THREE.Mesh;
   readonly activePropsGroup: THREE.Group;
   readonly lastRenderKey: () => string;
+  hitTestRay(raycaster: THREE.Raycaster, state: Readonly<HouseCardState>): HouseCardRaycastResult;
+  hoverFromRay(raycaster: THREE.Raycaster, state: HouseCardState): HouseCardRaycastResult;
   draw(
     world: Readonly<World>,
     frame: FrameInfo,
@@ -1232,6 +1311,14 @@ export const buildShopScene = (
     cardMesh,
     activePropsGroup,
     lastRenderKey: () => lastKey,
+    hitTestRay(raycaster: THREE.Raycaster, state: Readonly<HouseCardState>): HouseCardRaycastResult {
+      return raycastHouseCard(raycaster, cardMesh, state, cfg);
+    },
+    hoverFromRay(raycaster: THREE.Raycaster, state: HouseCardState): HouseCardRaycastResult {
+      const res = raycastHouseCard(raycaster, cardMesh, state, cfg);
+      applyHouseCardHoverHit(state, res);
+      return res;
+    },
     draw(
       world: Readonly<World>,
       _frame: FrameInfo,
@@ -1286,6 +1373,7 @@ export const buildShopScene = (
           benchOverride.cardPose.rot[2],
         );
         cardMesh.scale.setScalar(benchOverride.cardPose.scale ?? 1);
+        cardMesh.updateMatrixWorld(true);
         syncStandInCardVisibility(true);
         return;
       }
@@ -1333,6 +1421,7 @@ export const buildShopScene = (
         cardMesh.quaternion.set(hc.q[0], hc.q[1], hc.q[2], hc.q[3]);
         cardMesh.scale.setScalar(1);
       }
+      cardMesh.updateMatrixWorld(true);
     },
     dispose(): void {
       if (disposed) return;

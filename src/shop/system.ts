@@ -13,6 +13,7 @@ import {
   type ShopCategory,
   type ShopItemId,
 } from "./catalog";
+import { type HouseCardHitResult } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
 
 export interface DispatchedShopEvent {
@@ -122,13 +123,20 @@ const handlePress = (engine: ShopEngine, press: string): void => {
     return;
   }
   if (press === "shop.hover:none") {
-    engine.hoverTile(null);
+    engine.hoverTile(undefined);
     return;
   }
   if (press.startsWith("shop.hover:")) {
     const id = press.slice("shop.hover:".length);
     if (isShopItemId(id)) engine.hoverTile(id);
   }
+};
+
+/** Dispatches a house-card UV/raycast click hit result into the live ShopEngine. */
+export const applyHouseCardHit = (engine: ShopEngine, hit: HouseCardHitResult): boolean => {
+  if (hit.kind === "none" || !hit.press) return false;
+  handlePress(engine, hit.press);
+  return true;
 };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {

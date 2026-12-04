@@ -119,8 +119,8 @@ export const putDownHouseCard = (state: HouseCardState): void => {
   state.hoveredItemId = null;
 };
 
-/** Hover or focus an item tile on the grid (VR pointer / mouse feedback). Pass null to clear. */
-export const hoverItemTile = (state: HouseCardState, itemId: ShopItemId | null): void => {
+/** Hover or focus an item tile on the grid (VR pointer / mouse feedback). Pass null/undefined to clear. */
+export const hoverItemTile = (state: HouseCardState, itemId: ShopItemId | null | undefined): void => {
   state.hoveredItemId = itemId;
 };
 

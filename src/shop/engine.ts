@@ -152,7 +152,7 @@ export class ShopEngine {
     putDownHouseCard(this.menu);
   }
 
-  hoverTile(itemId: ShopItemId | null): void {
+  hoverTile(itemId: ShopItemId | null | undefined): void {
     hoverItemTile(this.menu, itemId);
   }
 
