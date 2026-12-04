@@ -436,17 +436,17 @@ def build_trunk_clothes():
         angs = np.linspace(a0, a1, ni_j)
         row_p, row_w = [], []
         for a in angs:
-            # Subtle organic leather drape creases along torso sides, waist, and back
+            # Sculpted organic leather drape creases along torso sides, waist, and back
             z_norm = (z - J['hemZ']) / max(1e-4, J['topZ'] - J['hemZ'])
-            waist_bell = math.exp(-((z_norm - 0.38) / 0.26) ** 2)
+            waist_bell = math.exp(-((z_norm - 0.38) / 0.28) ** 2)
             fold = (
-                0.0022 * waist_bell * math.sin(6.0 * a + 4.5 * z_norm)
-                + 0.0014 * math.sin(11.0 * z_norm - 2.0 * a) * (0.35 + 0.65 * math.sin(math.pi * z_norm))
+                0.0036 * waist_bell * math.sin(6.0 * a + 4.5 * z_norm)
+                + 0.0022 * math.sin(13.0 * z_norm - 2.0 * a) * (0.35 + 0.65 * math.sin(math.pi * z_norm))
             )
-            p_pt = trunk_pt(a, z, LAY['jacket'][0] + fold)
-            # subtle center-back seam indent
+            p_pt = trunk_pt(a, z, LAY['jacket'][0] + max(-0.0015, fold))
+            # Subtle center-back seam indent (never pokes into inner turtleneck)
             if abs(a - math.pi / 2) < 0.05:
-                p_pt = p_pt - np.array([0, 0.0020, 0])
+                p_pt = p_pt - np.array([0, 0.0010, 0])
             row_p.append(p_pt)
             row_w.append(trunk_w(z))
         P.append(row_p)
@@ -485,12 +485,12 @@ def build_trunk_clothes():
             row_w.append(trunk_w(z))
         P.append(row_p)
         W.append(row_w)
-    grid(jk, P, W, closed=False, thick=0.004, out=(0.0, -1.0, 0.0), mirror=True)
+    grid(jk, P, W, closed=False, thick=0.0070, out=(0.0, -1.0, 0.0), mirror=True)
 
     # Standing leather blazer back collar
     CL = J['collar']
-    nj_cl = 5
-    ni_cl = nring(14)
+    nj_cl = 6
+    ni_cl = nring(16)
     P, W = [], []
     a_start = a_for_x_front(CL['fromZ'], CL['frontX'], LAY['jacket'][0])
     for j in range(nj_cl):
@@ -500,12 +500,12 @@ def build_trunk_clothes():
         for i in range(ni_cl):
             v = i / (ni_cl - 1)
             a = a_start + (math.pi / 2 - a_start) * v
-            lift = CL['liftM'] * (0.4 + 0.6 * u)
+            lift = CL['liftM'] * (0.45 + 0.55 * u)
             row_p.append(trunk_pt(a, z, LAY['jacket'][0] + lift))
             row_w.append({'chest': 1.0 - 0.5 * u, 'neck': 0.5 * u})
         P.append(row_p)
         W.append(row_w)
-    grid(jk, P, W, closed=False, thick=0.0045, out=(0.0, 1.0, 0.0), mirror=True)
+    grid(jk, P, W, closed=False, thick=0.0075, out=(0.0, 1.0, 0.0), mirror=True)
 
     # Two hip pocket flaps (mirrored)
     FL = J['flap']
@@ -527,11 +527,11 @@ def build_trunk_clothes():
         row_p, row_w = [], []
         for x in np.linspace(CP['x'][0], CP['x'][1], 6):
             a = a_for_x_front(z, x, LAY['jacket'][0])
-            row_p.append(trunk_pt(a, z, LAY['jacket'][0] + 0.0035))
+            row_p.append(trunk_pt(a, z, LAY['jacket'][0] + 0.0060))
             row_w.append(trunk_w(z))
         P.append(row_p)
         W.append(row_w)
-    grid(jk, P, W, closed=False, thick=0.0035, out=(0.0, -1.0, 0.0), mirror=False)
+    grid(jk, P, W, closed=False, thick=0.0050, out=(0.0, -1.0, 0.0), mirror=False)
 
     # Two front jacket buttons on viewer-left / Vince's right side (-X in Blender, matching P2!)
     btns = part('vince_buttons')
@@ -626,7 +626,17 @@ def build_legs():
         row_p, row_w = [], []
         for i in range(ni_l):
             ang = 2 * math.pi * i / ni_l
-            row_p.append(c + r * (math.cos(ang) * u_ax + math.sin(ang) * v_ax))
+            dir_v = math.cos(ang) * u_ax + math.sin(ang) * v_ax
+            # Crisp pressed front/back trouser crease + soft knee & ankle drape folds matching P2
+            fb_align = abs(dir_v[1])
+            press_crease = 0.0032 * (fb_align ** 5) * math.sin(math.pi * u)
+            knee_bell = math.exp(-((u - 0.52) / 0.14) ** 2)
+            ankle_bell = math.exp(-((u - 0.90) / 0.10) ** 2)
+            leg_fold = (
+                0.0024 * knee_bell * math.sin((u - 0.52) * 38.0 + 0.5 * math.cos(ang))
+                + 0.0022 * ankle_bell * math.sin((u - 0.90) * 44.0)
+            )
+            row_p.append(c + (r + press_crease + leg_fold) * dir_v)
             row_w.append(w)
         P.append(row_p)
         W.append(row_w)
@@ -803,10 +813,10 @@ def build_arms():
         for i in range(ni_sl):
             ang = 2 * math.pi * i / ni_sl
             dir_v = math.cos(ang) * ua_cur + math.sin(ang) * va_cur
-            # Sculpted organic leather sleeve creases peaking around inner elbow & upper arm
-            inner_bias = 0.55 + 0.45 * max(0.0, -dir_v[1])
-            elbow_fold = 0.0038 * elbow_bell * inner_bias * math.sin((u - 0.54) * 44.0 + 0.6 * math.cos(ang))
-            drape_fold = 0.0018 * math.sin(18.0 * u + 2.0 * ang) * math.sin(math.pi * u)
+            # Sculpted organic horizontal leather sleeve creases peaking around elbow & upper arm
+            inner_bias = 0.60 + 0.40 * max(0.0, -dir_v[1])
+            elbow_fold = 0.0062 * elbow_bell * inner_bias * math.sin((u - 0.54) * 48.0 + 0.5 * math.cos(ang))
+            drape_fold = 0.0028 * math.sin(24.0 * u + 1.5 * ang) * math.sin(math.pi * u)
             rad = r_base + elbow_fold + drape_fold
             row_p.append(c + rad * dir_v)
             row_w.append(w)
@@ -1046,44 +1056,44 @@ def make_material(slot, rgb):
 
     if 'leather' in slot:
         is_jacket = 'jacket' in slot
-        bsdf.inputs['Roughness'].default_value = 0.70 if is_jacket else 0.48
+        bsdf.inputs['Roughness'].default_value = 0.55 if is_jacket else 0.45
         if 'Specular IOR Level' in bsdf.inputs:
-            bsdf.inputs['Specular IOR Level'].default_value = 0.28 if is_jacket else 0.36
+            bsdf.inputs['Specular IOR Level'].default_value = 0.34 if is_jacket else 0.38
         if 'Coat Weight' in bsdf.inputs:
             bsdf.inputs['Coat Weight'].default_value = 0.0
         if is_jacket:
-            # Procedural matte pebbled leather grain + organic leather crease bump & roughness variation
+            # Procedural satin-matte pebbled leather grain + stronger organic leather crease bump & sheen variation
             tc = add_tex_coord()
             grain = nt.nodes.new('ShaderNodeTexNoise')
-            grain.inputs['Scale'].default_value = 72.0
+            grain.inputs['Scale'].default_value = 76.0
             grain.inputs['Detail'].default_value = 6.0
             grain.inputs['Roughness'].default_value = 0.65
             nt.links.new(tc.outputs['Object'], grain.inputs['Vector'])
 
             crease = nt.nodes.new('ShaderNodeTexNoise')
-            crease.inputs['Scale'].default_value = 11.5
-            crease.inputs['Detail'].default_value = 5.0
-            crease.inputs['Roughness'].default_value = 0.60
-            crease.inputs['Distortion'].default_value = 0.45
+            crease.inputs['Scale'].default_value = 12.5
+            crease.inputs['Detail'].default_value = 5.5
+            crease.inputs['Roughness'].default_value = 0.62
+            crease.inputs['Distortion'].default_value = 0.60
             nt.links.new(tc.outputs['Object'], crease.inputs['Vector'])
 
             mix_h = nt.nodes.new('ShaderNodeMath')
             mix_h.operation = 'MULTIPLY_ADD'
-            mix_h.inputs[1].default_value = 0.35
+            mix_h.inputs[1].default_value = 0.32
             nt.links.new(grain.outputs['Fac'], mix_h.inputs[0])
             nt.links.new(crease.outputs['Fac'], mix_h.inputs[2])
 
             bump = nt.nodes.new('ShaderNodeBump')
-            bump.inputs['Strength'].default_value = 0.24
-            bump.inputs['Distance'].default_value = 0.004
+            bump.inputs['Strength'].default_value = 0.34
+            bump.inputs['Distance'].default_value = 0.005
             nt.links.new(mix_h.outputs['Value'], bump.inputs['Height'])
             nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
 
             r_map = nt.nodes.new('ShaderNodeMapRange')
             r_map.inputs['From Min'].default_value = 0.25
             r_map.inputs['From Max'].default_value = 0.75
-            r_map.inputs['To Min'].default_value = 0.62
-            r_map.inputs['To Max'].default_value = 0.80
+            r_map.inputs['To Min'].default_value = 0.47
+            r_map.inputs['To Max'].default_value = 0.64
             nt.links.new(crease.outputs['Fac'], r_map.inputs['Value'])
             nt.links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
     elif 'knit' in slot:

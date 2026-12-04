@@ -69,7 +69,7 @@
       "underSleeveWithinM": 0.11
     },
     "layers": {
-      "jacket": [0.0, 0.0045],
+      "jacket": [0.0, 0.0060],
       "turtleneck": [-0.008, 0.003],
       "trousers": [-0.010, 0.0]
     }
@@ -77,31 +77,31 @@
   "jacket": {
     "hemZ": 0.775,
     "topZ": 1.345,
-    "openHalfM": 0.078,
-    "openHalfTopM": 0.068,
+    "openHalfM": 0.076,
+    "openHalfTopM": 0.064,
     "openNarrowsFromZ": 1.14,
     "cutawayFromZ": 0.83,
     "cutawayM": 0.025,
     "lapel": {
-      "breakZ": 1.05,
-      "topZ": 1.33,
-      "widthM": 0.068,
-      "notchAt": [0.78, 0.85],
-      "notchWidthM": 0.036,
-      "collarEndWidthM": 0.056,
-      "liftM": 0.0055
+      "breakZ": 1.04,
+      "topZ": 1.335,
+      "widthM": 0.082,
+      "notchAt": [0.76, 0.84],
+      "notchWidthM": 0.042,
+      "collarEndWidthM": 0.064,
+      "liftM": 0.0115
     },
     "collar": {
-      "fromZ": 1.315,
-      "toZ": 1.365,
-      "liftM": 0.006,
-      "frontX": 0.072
+      "fromZ": 1.310,
+      "toZ": 1.380,
+      "liftM": 0.012,
+      "frontX": 0.068
     },
     "flap": {
-      "x": [0.095, 0.175],
-      "z": [0.855, 0.895],
-      "liftM": 0.003,
-      "thickM": 0.004
+      "x": [0.095, 0.178],
+      "z": [0.855, 0.898],
+      "liftM": 0.0065,
+      "thickM": 0.0055
     },
     "chestPocket": {
       "x": [0.085, 0.155],
@@ -233,8 +233,8 @@
     ],
     "vince_jacket": [
       "vince_leather_jacket",
-      "matte wrinkled dark-charcoal leather sport coat / blazer: continuous sleeves, notched lapels, stitched collar, flaps, welt pocket, organic folds",
-      [0.020, 0.020, 0.023]
+      "satin-matte wrinkled dark-charcoal leather sport coat / blazer: continuous sleeves, bold notched lapels, stand-up collar, flaps, welt pocket, deep organic folds",
+      [0.014, 0.014, 0.017]
     ],
     "vince_belt": [
       "vince_leather_belt",
