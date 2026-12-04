@@ -11,12 +11,31 @@ import {
   getVisibleTiles,
   type HouseCardState,
 } from "./menu";
-import { buildShopPropMesh } from "./props3d";
+import { buildShopPropMesh, disposeObject3D } from "./props3d";
 
 // Exact physical dimensions of house_card from src/scenes/table/kinds.ts (0.19 m x 0.125 m).
-const CARD_WIDTH_M = 0.19;
-const CARD_HEIGHT_M = 0.125;
-const CARD_THICKNESS_M = 0.0016;
+export const CARD_WIDTH_M = 0.19;
+export const CARD_HEIGHT_M = 0.125;
+export const CARD_THICKNESS_M = 0.0016;
+
+/**
+ * Grid tile price font size as a fraction of canvas width (~21% larger than Pass 4's 0.026 ->
+ * 32 px vs 27 px at 1024 px film width) for crisp legibility with zero tile overflow.
+ */
+export const GRID_PRICE_FONT_RATIO = 0.0315;
+
+/**
+ * Ergonomic open-on-felt pose for the house card when the buy menu is open and not held in hand.
+ * Centered at x = 0.0 between the player's resting hands (wrists at x = +/-0.14, z = 0.52,
+ * thumbs reaching ~x = +/-0.075 at z = 0.34..0.45), placed in the clear felt patch at z = 0.24,
+ * gently scaled (0.86x -> 0.163 m wide, x in [-0.082, +0.082]) and tilted toward the player seat
+ * (rx = 0.36 rad ~ 20.6 deg) so both resting hands stay completely clear of the card edges.
+ */
+export const OPEN_CARD_FELT_POSE = {
+  p: [0.0, TABLE.feltY + 0.026, 0.24] as readonly [number, number, number],
+  rot: [0.36, 0, 0] as readonly [number, number, number],
+  scale: 0.86,
+} as const;
 
 // Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
 const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
@@ -34,16 +53,16 @@ const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
 // keeps red channel < 245 even when the card lies flat (N.L = 1.0) directly under the lamp.
 const PALETTE = {
   cardBg: "#c4b28d",
-  tileBg: "#bca985",
+  tileBg: "#c2b08b",
   tileBorder: "#8c7654",
   crimson: "#841715",
   crimsonDark: "#62100e",
-  ink: "#1c130d",
-  inkMuted: "#4e3c2c",
-  penBlue: "#0c2464",
+  ink: "#0d0805",
+  inkMuted: "#3e2e20",
+  penBlue: "#041038",
   struckFill: "#a59070",
   struckBorder: "#705a3e",
-  struckText: "#443524",
+  struckText: "#3a2c1d",
   backFill: "#bca985",
   creamText: "#dbd0b6",
   coffeeRing: "rgba(116, 76, 38, 0.16)",
@@ -389,12 +408,18 @@ const drawPrice = (
 
     ctx.font = `bold italic ${Math.round(fontPx * 1.04)}px Georgia, serif`;
     ctx.fillStyle = PALETTE.penBlue;
+    ctx.strokeStyle = PALETTE.penBlue;
+    ctx.lineWidth = Math.max(0.8, fontPx * 0.032);
     ctx.textAlign = align === "right" ? "right" : "left";
+    ctx.strokeText(newText, newX, y - fontPx * 0.03);
     ctx.fillText(newText, newX, y - fontPx * 0.03);
   } else {
     ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
     ctx.fillStyle = PALETTE.ink;
+    ctx.strokeStyle = PALETTE.ink;
+    ctx.lineWidth = Math.max(0.7, fontPx * 0.025);
     ctx.textAlign = align;
+    ctx.strokeText(`$${price}`, x, y);
     ctx.fillText(`$${price}`, x, y);
   }
   ctx.restore();
@@ -576,29 +601,47 @@ export const renderHouseCardCanvas = (
     ctx.lineWidth = Math.max(1.5, w * 0.0024);
     ctx.stroke();
 
-    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.42, Math.min(cellW, cellH) * 0.70);
-    drawPrice(ctx, tile.id, tile.price, x + cellW - w * 0.014, y + cellH - h * 0.036, Math.round(w * 0.026), "right");
+    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.39, Math.min(cellW, cellH) * 0.66);
+    drawPrice(
+      ctx,
+      tile.id,
+      tile.price,
+      x + cellW - w * 0.015,
+      y + cellH - h * 0.042,
+      Math.round(w * GRID_PRICE_FONT_RATIO),
+      "right",
+    );
   });
 };
 
 export interface ShopBenchOverride {
   cardState?: HouseCardState;
   playerNonPotDollars?: number;
-  /** Optional custom world position [x, y, z] and Euler rotation [rx, ry, rz] for the house card. */
-  cardPose?: { p: [number, number, number]; rot: [number, number, number] } | null;
+  /** Optional custom world position [x, y, z], Euler rotation [rx, ry, rz], and scale for the house card. */
+  cardPose?: { p: [number, number, number]; rot: [number, number, number]; scale?: number } | null;
   /** Show the 3D miniature shop props showcase on the table felt. */
   showProps?: boolean;
   /** Hide hands/stand-in clutter on the table for clean prop/card inspection. */
   hideTableCards?: boolean;
 }
 
+export interface ShopSceneOptions {
+  /** Optional canvas factory (for headless Node unit tests without a DOM). */
+  createCanvas?: (width: number, height: number) => HTMLCanvasElement | null;
+}
+
 export interface ShopSceneDrawer {
+  readonly group: THREE.Group;
+  readonly cardMesh: THREE.Mesh;
+  readonly activePropsGroup: THREE.Group;
+  readonly lastRenderKey: () => string;
   draw(
     world: Readonly<World>,
     frame: FrameInfo,
     liveState: Readonly<HouseCardState>,
     liveNonPotDollars: number,
   ): void;
+  dispose(): void;
 }
 
 const isShopBenchQuery = (): boolean =>
@@ -624,7 +667,23 @@ const BENCH_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: n
   { id: "darts", x: 0.19, z: 0.125, yaw: -0.22 },
 ];
 
-export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
+/** Tabletop felt slots for live bought props spawned from world.shop.bought (clear of open card & resting hands). */
+const ACTIVE_PROP_SLOTS: readonly { x: number; z: number; yaw: number }[] = [
+  { x: 0.20, z: 0.18, yaw: -0.25 },
+  { x: -0.22, z: 0.16, yaw: 0.30 },
+  { x: 0.28, z: 0.12, yaw: -0.40 },
+  { x: -0.28, z: 0.10, yaw: 0.45 },
+  { x: 0.16, z: 0.10, yaw: -0.15 },
+  { x: -0.14, z: 0.10, yaw: 0.20 },
+  { x: 0.32, z: 0.24, yaw: -0.35 },
+  { x: -0.32, z: 0.24, yaw: 0.35 },
+];
+
+export const buildShopScene = (
+  stage: Stage,
+  ctx: Ctx,
+  options: ShopSceneOptions = {},
+): ShopSceneDrawer => {
   const cfg = ctx.config;
   const group = new THREE.Group();
   group.name = "shop.scene";
@@ -633,18 +692,29 @@ export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
   // Offscreen canvas for the laminated house card face (1024x674 at film/preview, 512x337 at rough).
   const pxW = stage.tier === "rough" ? 512 : 1024;
   const pxH = Math.round(pxW * (CARD_HEIGHT_M / CARD_WIDTH_M));
-  const canvas = document.createElement("canvas");
-  canvas.width = pxW;
-  canvas.height = pxH;
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = stage.tier === "rough" ? 2 : 8;
-  tex.generateMipmaps = true;
-  tex.minFilter = THREE.LinearMipmapLinearFilter;
-  tex.magFilter = THREE.LinearFilter;
+  let canvas: HTMLCanvasElement | null = null;
+  if (options.createCanvas) {
+    canvas = options.createCanvas(pxW, pxH);
+  } else if (typeof document !== "undefined") {
+    const c = document.createElement("canvas");
+    c.width = pxW;
+    c.height = pxH;
+    canvas = c;
+  }
+
+  let tex: THREE.CanvasTexture | null = null;
+  if (canvas) {
+    tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = stage.tier === "rough" ? 2 : 8;
+    tex.generateMipmaps = true;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+  }
 
   // Laminated card stock PBR material: responds genuinely to Join 37's lights & G3 grade.
   const cardFaceMat = new THREE.MeshStandardMaterial({
+    color: tex ? 0xffffff : 0xc4b28d,
     map: tex,
     roughness: 0.72,
     metalness: 0.0,
@@ -673,6 +743,12 @@ export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
   cardMesh.receiveShadow = true;
   cardMesh.visible = false;
   group.add(cardMesh);
+
+  // Live active props spawned on the felt when bought via world.shop.bought.
+  const activePropsGroup = new THREE.Group();
+  activePropsGroup.name = "shop.active.props";
+  group.add(activePropsGroup);
+  const spawnedProps = new Map<string, THREE.Group>();
 
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
@@ -721,26 +797,69 @@ export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
   }
 
   let lastKey = "";
+  let hiddenStandIn: THREE.Object3D | null = null;
+  let disposed = false;
+
+  const syncStandInCardVisibility = (litVisible: boolean): void => {
+    const standIn = stage.root.getObjectByName("every house_card") ?? hiddenStandIn;
+    if (standIn) {
+      standIn.visible = !litVisible;
+      hiddenStandIn = litVisible ? standIn : null;
+    }
+  };
+
+  const syncActiveProps = (bought: readonly { item: string; tick: number }[], hideForBench: boolean): void => {
+    activePropsGroup.visible = !hideForBench;
+    const activeKeys = new Set<string>();
+    bought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
+      const propKey = `${entry.item}:${entry.tick}:${idx}`;
+      activeKeys.add(propKey);
+      if (!spawnedProps.has(propKey)) {
+        const mesh = buildShopPropMesh(entry.item as ShopItemId);
+        const slot = ACTIVE_PROP_SLOTS[idx];
+        mesh.position.set(slot.x, TABLE.feltY, slot.z);
+        mesh.rotation.y = slot.yaw;
+        activePropsGroup.add(mesh);
+        spawnedProps.set(propKey, mesh);
+      }
+    });
+    for (const [key, mesh] of spawnedProps.entries()) {
+      if (!activeKeys.has(key)) {
+        activePropsGroup.remove(mesh);
+        disposeObject3D(mesh);
+        spawnedProps.delete(key);
+      }
+    }
+  };
 
   return {
+    group,
+    cardMesh,
+    activePropsGroup,
+    lastRenderKey: () => lastKey,
     draw(
       world: Readonly<World>,
       _frame: FrameInfo,
       liveState: Readonly<HouseCardState>,
       liveNonPotDollars: number,
     ): void {
+      if (disposed) return;
       const state = benchOverride?.cardState ?? liveState;
       const dollars = benchOverride?.playerNonPotDollars ?? liveNonPotDollars;
       const key = `${state.view}|${state.category}|${state.selectedItemId ?? ""}|${dollars}`;
       if (key !== lastKey) {
-        renderHouseCardCanvas(canvas, state, dollars, cfg);
-        tex.needsUpdate = true;
+        if (canvas && canvas.getContext?.("2d")) {
+          renderHouseCardCanvas(canvas, state, dollars, cfg);
+          if (tex) tex.needsUpdate = true;
+        }
         lastKey = key;
       }
 
+      const showBenchProps = Boolean(benchOverride?.showProps);
       if (propsGroup) {
-        propsGroup.visible = Boolean(benchOverride?.showProps);
+        propsGroup.visible = showBenchProps;
       }
+      syncActiveProps(world.shop.bought, showBenchProps);
 
       if (benchOverride?.cardPose) {
         cardMesh.visible = true;
@@ -754,6 +873,8 @@ export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
           benchOverride.cardPose.rot[1],
           benchOverride.cardPose.rot[2],
         );
+        cardMesh.scale.setScalar(benchOverride.cardPose.scale ?? 1);
+        syncStandInCardVisibility(true);
         return;
       }
 
@@ -761,11 +882,47 @@ export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
       const hc = world.things.list.find((t) => t.kind === "house_card" && t.where !== "away");
       if (!hc) {
         cardMesh.visible = false;
+        syncStandInCardVisibility(false);
         return;
       }
       cardMesh.visible = true;
-      cardMesh.position.set(hc.p[0], hc.p[1] + 0.0009, hc.p[2]);
-      cardMesh.quaternion.set(hc.q[0], hc.q[1], hc.q[2], hc.q[3]);
+      syncStandInCardVisibility(true);
+
+      if (state.open && hc.heldBy === null) {
+        // Open on the felt: center cleanly between both resting hands and tilt toward the player seat.
+        cardMesh.position.set(
+          OPEN_CARD_FELT_POSE.p[0],
+          OPEN_CARD_FELT_POSE.p[1],
+          OPEN_CARD_FELT_POSE.p[2],
+        );
+        cardMesh.rotation.set(
+          OPEN_CARD_FELT_POSE.rot[0],
+          OPEN_CARD_FELT_POSE.rot[1],
+          OPEN_CARD_FELT_POSE.rot[2],
+        );
+        cardMesh.scale.setScalar(OPEN_CARD_FELT_POSE.scale);
+      } else {
+        cardMesh.position.set(hc.p[0], hc.p[1] + 0.0009, hc.p[2]);
+        cardMesh.quaternion.set(hc.q[0], hc.q[1], hc.q[2], hc.q[3]);
+        cardMesh.scale.setScalar(1);
+      }
+    },
+    dispose(): void {
+      if (disposed) return;
+      disposed = true;
+      syncStandInCardVisibility(false);
+      for (const mesh of spawnedProps.values()) {
+        activePropsGroup.remove(mesh);
+        disposeObject3D(mesh);
+      }
+      spawnedProps.clear();
+      disposeObject3D(group);
+      if (tex) tex.dispose();
+      stage.root.remove(group);
+      if (typeof window !== "undefined") {
+        const w = window as unknown as { vrPokerShopBench?: unknown };
+        if (w.vrPokerShopBench) delete w.vrPokerShopBench;
+      }
     },
   };
 };

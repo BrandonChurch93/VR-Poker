@@ -135,6 +135,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       liveState: Readonly<ShopEngine["menu"]>,
       liveNonPotDollars: number,
     ): void;
+    dispose(): void;
   } | null = null;
 
   const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
@@ -241,6 +242,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       soundCursor = engine.syncWorld(world, soundCursor);
     },
     async build(stage: Stage, ctx: Ctx): Promise<void> {
+      drawer?.dispose();
       const { buildShopScene } = await import("./draw3d");
       drawer = buildShopScene(stage, ctx);
     },

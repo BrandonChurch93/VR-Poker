@@ -40,11 +40,13 @@ const labelTexture = (
   lines: string[],
   textColor = "#1f1510",
   accent?: string,
-): THREE.CanvasTexture => {
+): THREE.CanvasTexture | null => {
+  if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
   canvas.width = 256;
   canvas.height = 160;
-  const ctx = canvas.getContext("2d")!;
+  const ctx = canvas.getContext?.("2d");
+  if (!ctx) return null;
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, 256, 160);
   if (accent) {
@@ -68,6 +70,30 @@ const labelTexture = (
   return tex;
 };
 
+/** Disposes every BufferGeometry, Material, and Texture owned by an Object3D subtree. */
+export const disposeObject3D = (root: THREE.Object3D): void => {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+
+  root.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    if (mesh.geometry) geometries.add(mesh.geometry);
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of mats) {
+      if (!m) continue;
+      materials.add(m);
+      const std = m as THREE.MeshStandardMaterial;
+      if (std.map) textures.add(std.map);
+    }
+  });
+
+  for (const t of textures) t.dispose();
+  for (const m of materials) m.dispose();
+  for (const g of geometries) g.dispose();
+};
+
 /** Hair tonic bottle (emerald glass, brass cap, cream label "CROWN TONIC"). Base at y = 0. */
 const buildTonic = (): THREE.Group => {
   const g = new THREE.Group();
@@ -86,8 +112,10 @@ const buildTonic = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.0115, 0.0115, 0.013, 18), brass, [0, 0.104, 0]);
 
   // Front & back cream label
+  const tonicTex = labelTexture("#e6d5b2", "#8e1b18", ["CROWN", "TONIC"], "#23170e", "#c98b2c");
   const lblMat = new THREE.MeshStandardMaterial({
-    map: labelTexture("#e6d5b2", "#8e1b18", ["CROWN", "TONIC"], "#23170e", "#c98b2c"),
+    color: tonicTex ? 0xffffff : 0xe6d5b2,
+    map: tonicTex,
     roughness: 0.82,
     metalness: 0,
   });
@@ -149,8 +177,10 @@ const buildExtinguisher = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.055, 10), rubber, [-0.028, 0.092, 0.004], [0, 0, 0.16]);
   addMesh(g, new THREE.ConeGeometry(0.010, 0.024, 14), rubber, [-0.034, 0.058, 0.006], [Math.PI, 0, 0.08]);
   // Front label
+  const extTex = labelTexture("#e8dcc2", "#1e1612", ["SAFE-CO", "B · C"], "#1e1612");
   const lbl = new THREE.MeshStandardMaterial({
-    map: labelTexture("#e8dcc2", "#1e1612", ["SAFE-CO", "B · C"], "#1e1612"),
+    color: extTex ? 0xffffff : 0xe8dcc2,
+    map: extTex,
     roughness: 0.78,
     metalness: 0,
   });
