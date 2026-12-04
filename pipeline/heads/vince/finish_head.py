@@ -312,10 +312,6 @@ soft_tr = tris_of([p for p in polys if part[p[0]] in ("skin", "mouth_interior")]
 REC["teethRoots"] = {}
 for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
     ii = np.where(part == nm)[0]
-    # the longest tips are pressed flat by a hair, so none lies exactly on the line where the lips meet
-    tip = V[ii, 2].min() if sgn > 0 else V[ii, 2].max()
-    lift = SC["teeth"]["tipsOffTheLipLineM"]
-    V[ii, 2] = np.maximum(V[ii, 2], tip + lift) if sgn > 0 else np.minimum(V[ii, 2], tip - lift)
     first = None
     for _ in range(6):
         odd = crossings(V[ii], soft_tr) % 2 == 1
@@ -335,7 +331,16 @@ for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
         V[ii, 1] += 0.0005; back += 0.0005
     if back > 0:                                            # and a step more, so the exporter's own test (another method) agrees
         V[ii, 1] += 0.0005; back += 0.0005
-    REC["teethRoots"][nm] = {"tipsPressedFlatM": lift, "setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
+    # a point level with an edge of the soft surface (the line where the lips meet): a line to the front crosses a different
+    # number of times a tenth of a millimetre higher and lower. Such a point is moved into its own row by a hair.
+    lift, on_edge = SC["teeth"]["offAnEdgeM"], 0
+    for _ in range(3):
+        up, dn = V[ii] + [0, 0, 1e-4], V[ii] - [0, 0, 1e-4]
+        edge = crossings(up, soft_tr) != crossings(dn, soft_tr)
+        if not edge.any():
+            break
+        V[ii[edge], 2] += sgn * lift; on_edge += int(edge.sum())
+    REC["teethRoots"][nm] = {"pointsMovedOffAnEdge": on_edge, "setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
 lap("teeth roots " + json.dumps(REC["teethRoots"]))
 
 # ------------------------------------------------------------------ the shapes the template lacks

@@ -86,7 +86,7 @@
     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
   },
   "tongue": {"outTaperM": 0.03},
-  "teeth": {"tipsOffTheLipLineM": 0.0006, "note": "MEASURED Dec 4: one tip of an upper front tooth lay exactly on the line where the lips meet (z -109.29 mm), so a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher and the exporter counted it as 1 point through. The longest tips of each row are pressed flat by this much."},
+  "teeth": {"offAnEdgeM": 0.0006, "note": "MEASURED Dec 4: one point of an upper front tooth lay level with the line where the lips meet (z -109.29 mm): a line to the front crossed the lips 0 times 0.1 mm lower and 2 times 0.1 mm higher, and the exporter counted it as 1 point through. A tooth point that lies level with such an edge is moved this far into its own row (upper up, lower down)."},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
     "skin": [212, 160, 138], "hair": [44, 42, 45], "brow": [56, 52, 58], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
