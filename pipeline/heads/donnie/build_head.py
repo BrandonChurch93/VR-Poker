@@ -553,22 +553,66 @@ def build_core(T):
     tb = SPEECH["tongue"]
     front = smooth01((b["yFront"] + 0.03 - Vk[ti, 1]) / 0.03)       # 1 at the tip, 0 well back
     own = {}
-    for nm, mv, wt in (("tongueOut", tb["outM"], 0.35 + 0.65 * front), ("tongueTip", tb["tipLiftM"], front), ("tongueBack", tb["backLiftM"], 1 - front)):
+    # the tongue is the part of the mouth's inside within a box; the floor of that box and its back end are the floor
+    # of the mouth and the throat, which stay where they are when the tongue comes out (carried forward with it,
+    # they came out through the skin under the chin)
+    to = D["tongueOut"]
+    stays = smooth01((Vk[ti, 2] - b["zLow"]) / to["floorStaysOverM"]) * smooth01((b["yBack"] - Vk[ti, 1]) / to["backStaysOverM"])
+    wt_out = (0.35 + 0.65 * front) * stays
+    for nm, mv, wt in (("tongueOut", tb["outM"], wt_out), ("tongueTip", tb["tipLiftM"], front), ("tongueBack", tb["backLiftM"], 1 - front)):
         o = np.zeros_like(P)
         o[ti] = np.array(mv)[None] * 1000.0 * S * wt[:, None]
         own[nm] = o
     # a tongue comes out of an open mouth: the shape opens the jaw by the least share that lets it past the teeth
     jaw_share = {}
+    lt = np.where(part_k == "teeth_lower")[0]
+    lipz = skin_i[(P[skin_i, 2] < D["mouthLineMm"] + 1.0) & (P[skin_i, 2] > D["mouthLineMm"] - to["lipBandMm"]) & (np.abs(P[skin_i, 0]) < P[ti, 0].max() + 4.0)
+                  & (P[skin_i, 1] < P[lt, 1].min() + 6.0)]
+    jm = np.linalg.norm(shapes["jawOpen"][lipz], axis=1)
+    lipz = lipz[jm > 0.6 * jm.max()]                                  # the lower lip: what goes down with the jaw
     def tongue_out(sh):
+        """out past the lower teeth and over the lower lip: what of it is in front of the back of the lower teeth is
+        lifted until its underside clears the tops of those teeth and the top of the lip, less and less further back."""
         jaw_share["kept"] = D["tongueOut"]["opensJaw"] + 0.5 * (1 - sh)
-        return own["tongueOut"] + jaw_share["kept"] * shapes["jawOpen"]
-    to = D["tongueOut"]
-    wt_out = 0.35 + 0.65 * front
+        o = own["tongueOut"] + jaw_share["kept"] * shapes["jawOpen"]
+        Q = P + o
+        cols = np.arange(-24.0, 24.01, 4.0)
+        top = np.full(len(cols), -1e9); back = np.full(len(cols), -1e9); face = np.full(len(cols), -1e9)
+        for j, x in enumerate(cols):
+            a = lt[np.abs(Q[lt, 0] - x) < 3.0]; l = lipz[np.abs(Q[lipz, 0] - x) < 3.0]
+            if len(a):
+                top[j] = max(top[j], Q[a, 2].max()); back[j] = Q[a, 1].max(); face[j] = Q[a, 1].min()
+            if len(l):
+                top[j] = max(top[j], Q[l, 2].max())
+        okc = top > -1e8
+        top = np.interp(cols, cols[okc], top[okc]); okb = back > -1e8; back = np.interp(cols, cols[okb], back[okb])
+        yb = np.interp(Q[ti, 0], cols, back) + to["behindTeethMm"]
+        need = np.interp(Q[ti, 0], cols, top) + to["clearMm"] - Q[ti, 2]
+        okf = face > -1e8; face = np.interp(cols, cols[okf], face[okf])
+        infront = (Q[ti, 1] < np.interp(Q[ti, 0], cols, face) + to["overTeethFromMm"]) & (wt_out > to["comesOutShare"])       # what comes out and has come as far as the teeth's front
+        colneed = np.zeros(len(cols))
+        for j, x in enumerate(cols):
+            u = infront & (np.abs(Q[ti, 0] - x) < 3.0)
+            if u.any():
+                colneed[j] = max(need[u].max(), 0.0)
+        colneed = np.convolve(np.pad(colneed, 1, mode="edge"), [0.25, 0.5, 0.25], mode="valid")
+        colneed = np.maximum(colneed, to["evenShare"] * colneed.max())
+        lift = float(colneed.max())
+        o[ti, 2] += (np.interp(Q[ti, 0], cols, colneed) * smooth01((wt_out - 0.5 * to["comesOutShare"]) / (0.5 * to["comesOutShare"]))
+                     * smooth01((yb + to["liftFadeMm"] - Q[ti, 1]) / to["liftFadeMm"]))
+        # and whatever of it has come forward and still lies lower than that is brought up onto it: the underside rests on the lip
+        Q2 = P[ti] + o[ti]
+        short = np.interp(Q2[:, 0], cols, top) + to["clearMm"] - Q2[:, 2]
+        came = smooth01((-own["tongueOut"][ti, 1] - to["restsFromMm"][0]) / (to["restsFromMm"][1] - to["restsFromMm"][0]))
+        o[ti, 2] += np.where(Q2[:, 1] < yb, np.maximum(short, 0.0) * came, 0.0)
+        jaw_share["lift"] = lift
+        return o
     mid_z = P[ti, 2].mean()
     own["tongueOut"][ti, 0] += -P[ti, 0] * to["narrow"] * wt_out
     own["tongueOut"][ti, 2] += -(P[ti, 2] - mid_z) * to["flatten"] * wt_out
     shapes["tongueOut"] = lips.settle("tongueOut", tongue_out)
     fitted["tongueOutOpensJawBy"] = round(jaw_share["kept"], 2)
+    fitted["tongueOutLiftedOverTeethAndLipMm"] = round(jaw_share["lift"], 2)
     for name, mix in SPEECH["mixes"].items():
         o = np.zeros_like(P)
         for k, w in mix.items():
@@ -1261,17 +1305,36 @@ def make_object(name, V, faces, colours, mat, shapes=None, parent=None, origin=N
     return ob
 
 
-def decimate(ob, ratio):
+def decimate(ob, ratio, apart=None, apart_ratio=None):
+    """fewer points. `apart` marks points thinned on their own, never merged with the rest: merged, a point of the
+    tongue and a point of the gum beside it become one point that goes half the way with each."""
     if ratio >= 0.999:
         return
     bpy.context.view_layer.objects.active = ob
     for o in bpy.context.selected_objects:
         o.select_set(False)
     ob.select_set(True)
+    if apart is None or not apart.any():
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.decimate(ratio=ratio)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        return
+    g = ob.vertex_groups.new(name="apart")
+    g.add([int(i) for i in np.where(apart)[0]], 1.0, "REPLACE")
     bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.mesh.decimate(ratio=ratio)
+    bpy.ops.mesh.select_mode(type="VERT")
+    for turn in (0, 1):
+        bpy.ops.mesh.select_all(action="DESELECT")
+        ob.vertex_groups.active_index = g.index
+        bpy.ops.object.vertex_group_select()
+        if turn:
+            bpy.ops.mesh.select_all(action="INVERT")
+        r = ratio if turn or apart_ratio is None else apart_ratio
+        if r < 0.999:
+            bpy.ops.mesh.decimate(ratio=r)
     bpy.ops.object.mode_set(mode="OBJECT")
+    ob.vertex_groups.remove(g)
 
 
 def stretch_of(P, tris, shapes, over, under):
@@ -1340,7 +1403,11 @@ def build(tier, out_dir, core, record):
         idx, f, sh = sub(parts)
         sh = {n: d for n, d in sh.items() if np.abs(d).max() > 0.02}
         ob = make_object(nm, P[idx], f, C[idx], mats[mat], sh, root)
-        decimate(ob, ratio)
+        comes_out = None
+        if nm == "gums":            # the points that come out with the tongue: what tongueOut moves beyond its share of the jaw's opening
+            own_move = core["shapes"]["tongueOut"][idx] - core["fitted"]["tongueOutOpensJawBy"] * core["shapes"]["jawOpen"][idx]
+            comes_out = np.linalg.norm(own_move, axis=1) > D["tongueOut"]["thinnedApartOverMm"]
+        decimate(ob, ratio, apart=comes_out, apart_ratio=tp.get("tongueRatio"))
         made[nm] = ob
     # brows and mustache ride the skin
     pieces = {}

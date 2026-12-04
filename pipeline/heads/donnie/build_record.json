@@ -101,7 +101,8 @@
    }
   },
   "teethBroughtOutOfTissueAtRest": 342,
-  "tongueOutOpensJawBy": 0.8,
+  "tongueOutOpensJawBy": 0.3,
+  "tongueOutLiftedOverTeethAndLipMm": 18.91,
   "presetLidsSettledInto": {
    "carriers": {
     "open laugh": "cheekSquint",
@@ -171,26 +172,21 @@
     "pushedMm": 3.66,
     "shareKept": 0.3
    },
-   "tongueOut": {
-    "pushedMm": 6.17,
-    "shareKept": 0.0,
-    "pointsStillInside": 99
-   },
    "viseme_TH": {
-    "pushedMm": 1.89,
-    "shareKept": 0.3
+    "pushedMm": 1.59,
+    "shareKept": 1.0
    }
   }
  },
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 8462564,
+  "bytes": 8539056,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
    "teeth_lower": 792,
-   "gums": 924,
+   "gums": 1141,
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
@@ -610,12 +606,12 @@
    "squeezedShare": 0.0765
   },
   "tongueOut": {
-   "worstStretch": 49.224,
-   "worstSqueeze": 0.113,
-   "stretch99": 2.907,
-   "squeeze01": 0.482,
-   "stretchedShare": 0.1304,
-   "squeezedShare": 0.103
+   "worstStretch": 18.397,
+   "worstSqueeze": 0.057,
+   "stretch99": 1.628,
+   "squeeze01": 0.781,
+   "stretchedShare": 0.0279,
+   "squeezedShare": 0.0125
   },
   "viseme_sil": {
    "worstStretch": 1.0,
@@ -642,12 +638,12 @@
    "squeezedShare": 0.013
   },
   "viseme_TH": {
-   "worstStretch": 13.241,
-   "worstSqueeze": 0.357,
-   "stretch99": 1.46,
-   "squeeze01": 0.852,
-   "stretchedShare": 0.0185,
-   "squeezedShare": 0.0045
+   "worstStretch": 25.85,
+   "worstSqueeze": 0.07,
+   "stretch99": 2.075,
+   "squeeze01": 0.738,
+   "stretchedShare": 0.0511,
+   "squeezedShare": 0.0271
   },
   "viseme_DD": {
    "worstStretch": 13.298,
@@ -1278,16 +1274,16 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2705468,
+  "bytes": 2746724,
   "blenderPoints": {
-   "head": 4855,
+   "head": 4789,
    "teeth_upper": 293,
    "teeth_lower": 292,
-   "gums": 318,
+   "gums": 594,
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,
-   "hair": 1556,
+   "hair": 1142,
    "fringe": 225,
    "eyeball_L": 122,
    "eyeball_R": 122

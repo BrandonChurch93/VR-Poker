@@ -632,9 +632,7 @@
     "blend": 1.0,
     "steerToU": 0.7,
     "steerHalfSpanMm": 34,
-    "steerAboveMouthMm": 2.0,
-    "evenRounds": 0,
-    "evenPower": 4.0
+    "steerAboveMouthMm": 2.0
    }
   }
  },
@@ -1373,10 +1371,11 @@
    ],
    "eyeSegments": 24,
    "hairSkinMm": 6.2,
-   "hairPointsMost": 9000
+   "hairPointsMost": 9000,
+   "tongueRatio": 1.0
   },
   "rough": {
-   "skinRatio": 0.36,
+   "skinRatio": 0.355,
    "teethRatio": 0.12,
    "gumsRatio": 0.1,
    "pieceGrid": {
@@ -1403,7 +1402,8 @@
    ],
    "eyeSegments": 12,
    "hairSkinMm": 8.5,
-   "hairPointsMost": 1320
+   "hairPointsMost": 900,
+   "tongueRatio": 1.0
   }
  },
  "widen": {
@@ -1833,10 +1833,24 @@
   "note": "box: the skin that may be carried; a tooth point deeper than tolMm inside skin is a fault; the skin is pushed clearMm past it with a spread of sigmaMm, up to rounds times; a shape that would need more than softMostMm of push is held back to the largest of shares that needs less"
  },
  "tongueOut": {
-  "note": "the tongue's own move out is the template recipe's; as it comes out it narrows and flattens by these shares, and the shape opens the jaw by opensJaw (more if it would still touch a tooth)",
+  "note": "the tongue's own move out is the template recipe's; as it comes out it narrows and flattens by these shares, and the shape opens the jaw by opensJaw (more if it would still touch a tooth); the floor of the tongue's box (over floorStaysOverM, template metres) and its back end (over backStaysOverM) do not come out with it; what of the tongue is in front of the back of the lower teeth (plus behindTeethMm) is lifted until its underside is clearMm over the tops of those teeth and of the lower lip (skin within lipBandMm under the mouth's line), fading out over liftFadeMm further back",
   "opensJaw": 0.3,
-  "narrow": 0.35,
-  "flatten": 0.45
+  "narrow": 0.55,
+  "flatten": 0.45,
+  "floorStaysOverM": 0.005,
+  "backStaysOverM": 0.02,
+  "lipBandMm": 22.0,
+  "behindTeethMm": 3.0,
+  "clearMm": 3.0,
+  "liftFadeMm": 30.0,
+  "overTeethFromMm": 1.0,
+  "comesOutShare": 0.3,
+  "evenShare": 0.6,
+  "restsFromMm": [
+   4.0,
+   10.0
+  ],
+  "thinnedApartOverMm": 3.0
  },
  "presets": {
   "note": "The four faces of F3 as mixes of the 67 shapes (names as in config/showcase.json faces.shapes). Left and Right are his own. The eyeballs turn by the eyeLook shares times eyeTurnDegrees, as on the page.",
