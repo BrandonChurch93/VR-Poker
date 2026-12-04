@@ -2822,6 +2822,14 @@ def apply_pass19_step3_rest_sculpt(H):
         Q[:, 1] += 0.0072 * w_dimple_x * w_dimple_z * w_chin_y
         Q[:, 1] -= 0.0020 * w_pad_x * w_dimple_z * w_chin_y
 
+        # --- Step 3(e): Broaden upper crown dome toward F1's 127 px at 10 px below top ---
+        w_cr_z = _sm(0.050, 0.092, z)
+        w_cr_x = _sm(0.010, 0.048, ax)
+        # Gently widen upper crown dome (+3.5 mm per side near top, smooth round arch)
+        Q[:, 0] += np.sign(x) * 0.0035 * w_cr_z * w_cr_x
+        w_sh_x = _sm(0.020, 0.052, ax) * (1.0 - _sm(0.072, 0.096, ax))
+        Q[:, 2] += 0.0010 * _sm(0.072, 0.094, z) * w_sh_x
+
         return Q
 
     V = H["verts"].copy()
