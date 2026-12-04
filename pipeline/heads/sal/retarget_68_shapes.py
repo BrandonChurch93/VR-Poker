@@ -2385,20 +2385,24 @@ def assign_retargeted_uvs_and_bake_albedo(
         sc[:, 2] *= (1.0 - 1.12 * ao_k)
         albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
 
-        # Smooth lower back/side neck below the ear (z < -0.105) so bottom-edge UV clamping never shows diagonal streaks
+        # Smooth lower back/side neck below the ear with a smooth Y ramp (no hard vertical cutoff at y=0.015)
         neck_probe = (
             skin_mask
-            & (pos_map[:, :, 2] > -0.118)
-            & (pos_map[:, :, 2] < -0.088)
-            & (pos_map[:, :, 1] > 0.035)
+            & (pos_map[:, :, 2] > -0.115)
+            & (pos_map[:, :, 2] < -0.080)
+            & (pos_map[:, :, 1] > -0.010)
+            & (pos_map[:, :, 1] < 0.075)
         )
         if neck_probe.any():
             neck_rgb = np.median(albedo[neck_probe], axis=0).astype(np.float32)
-            neck_low = skin_mask & (pos_map[:, :, 2] < -0.102) & (pos_map[:, :, 1] > 0.015)
+            neck_low = skin_mask & (pos_map[:, :, 2] < -0.102) & (pos_map[:, :, 1] > -0.015)
             if neck_low.any():
                 tz = np.clip((-0.102 - pos_map[neck_low, 2]) / 0.032, 0.0, 1.0)
-                tz = (tz * tz * (3.0 - 2.0 * tz))[:, None].astype(np.float32)
-                albedo[neck_low] = albedo[neck_low] * (1.0 - 0.88 * tz) + neck_rgb[None, :] * (0.88 * tz)
+                tz = tz * tz * (3.0 - 2.0 * tz)
+                ty = np.clip((pos_map[neck_low, 1] - (-0.015)) / 0.050, 0.0, 1.0)
+                ty = ty * ty * (3.0 - 2.0 * ty)
+                w_n = (0.85 * tz * ty)[:, None].astype(np.float32)
+                albedo[neck_low] = albedo[neck_low] * (1.0 - w_n) + neck_rgb[None, :] * w_n
 
     if use_direct_ear_uv and target_form.get("ear_img") is not None:
         _blit_uv_box(albedo, pid_map, target_form["ear_img"], 0.742, 0.992, 0.285, 0.495, 1)
