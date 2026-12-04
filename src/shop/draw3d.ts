@@ -808,8 +808,8 @@ export interface ShopBenchOverride {
   heldBy?: "left" | "right" | null;
   /** Optional override for live `world.shop.bought` active tabletop props. */
   bought?: readonly { item: ShopItemId; tick: number }[];
-  /** Show the 3D miniature shop props showcase on the table felt (`true` = 12 legacy showcase props, `"pass8"` = 6 Buy-it-again props). */
-  showProps?: boolean | "pass8";
+  /** Show the 3D miniature shop props showcase on the table felt (`true` = 12 legacy showcase props, `"pass8"` = 6 Buy-it-again props, `"all18"` = all 18 bespoke props together). */
+  showProps?: boolean | "pass8" | "all18";
   /** Hide hands/stand-in clutter on the table for clean prop/card inspection. */
   hideTableCards?: boolean;
 }
@@ -866,6 +866,31 @@ const BENCH_PASS8_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; 
   { id: "lighter", x: -0.15, z: 0.080, yaw: 0.24 },
   { id: "dice", x: 0.0, z: 0.085, yaw: 0.06 },
   { id: "peanuts", x: 0.15, z: 0.080, yaw: -0.18 },
+];
+
+/** Curated 3x6 tabletop layout of all 18 bespoke 3D PBR shop props together on the lit felt tray (Pass 9). */
+const BENCH_ALL18_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: number }[] = [
+  // Back row (6 tall props)
+  { id: "extinguisher", x: -0.265, z: -0.105, yaw: 0.22 },
+  { id: "whiskey_bottle", x: -0.170, z: -0.105, yaw: 0.14 },
+  { id: "boombox", x: -0.025, z: -0.105, yaw: 0.04 },
+  { id: "beer", x: 0.105, z: -0.105, yaw: -0.08 },
+  { id: "tonic", x: 0.185, z: -0.105, yaw: -0.16 },
+  { id: "hairspray", x: 0.265, z: -0.105, yaw: 0.18 },
+  // Middle row (6 medium props)
+  { id: "glass", x: -0.265, z: 0.020, yaw: 0.18 },
+  { id: "flare", x: -0.155, z: 0.020, yaw: 0.14 },
+  { id: "ball", x: -0.055, z: 0.020, yaw: 0.0 },
+  { id: "camera", x: 0.045, z: 0.020, yaw: -0.14 },
+  { id: "peanuts", x: 0.155, z: 0.020, yaw: -0.15 },
+  { id: "firecrackers", x: 0.260, z: 0.020, yaw: -0.10 },
+  // Front row (6 small & low tabletop props)
+  { id: "lighter", x: -0.265, z: 0.135, yaw: 0.24 },
+  { id: "bottle_rocket", x: -0.145, z: 0.135, yaw: -0.08 },
+  { id: "dice", x: -0.030, z: 0.135, yaw: 0.06 },
+  { id: "quarters", x: 0.065, z: 0.135, yaw: 0.12 },
+  { id: "clippers", x: 0.160, z: 0.135, yaw: 0.32 },
+  { id: "darts", x: 0.260, z: 0.135, yaw: -0.22 },
 ];
 
 /**
@@ -961,8 +986,11 @@ export const buildShopScene = (
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
   let propsGroup: THREE.Group | null = null;
+  let trayWoodMesh: THREE.Mesh | null = null;
+  let trayFeltMesh: THREE.Mesh | null = null;
   let legacyPropsItems: THREE.Group | null = null;
   let pass8PropsItems: THREE.Group | null = null;
+  let all18PropsItems: THREE.Group | null = null;
 
   if (isShopBenchQuery()) {
     propsGroup = new THREE.Group();
@@ -970,22 +998,22 @@ export const buildShopScene = (
     propsGroup.visible = false;
 
     // Lit PBR green-felt presentation tray with walnut trim (clears unlit stand-in ashtray/pot/dice and receives Join 37 shadows).
-    const trayWood = new THREE.Mesh(
+    trayWoodMesh = new THREE.Mesh(
       new THREE.BoxGeometry(0.58, 0.034, 0.36),
       new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 0.78, metalness: 0.0 }),
     );
-    trayWood.position.set(0, TABLE.feltY + 0.017, 0.02);
-    trayWood.castShadow = true;
-    trayWood.receiveShadow = true;
-    propsGroup.add(trayWood);
+    trayWoodMesh.position.set(0, TABLE.feltY + 0.017, 0.02);
+    trayWoodMesh.castShadow = true;
+    trayWoodMesh.receiveShadow = true;
+    propsGroup.add(trayWoodMesh);
 
-    const trayFelt = new THREE.Mesh(
+    trayFeltMesh = new THREE.Mesh(
       new THREE.BoxGeometry(0.54, 0.003, 0.32),
       new THREE.MeshStandardMaterial({ color: 0x1a4d31, roughness: 0.92, metalness: 0.0 }),
     );
-    trayFelt.position.set(0, TABLE.feltY + 0.0345, 0.02);
-    trayFelt.receiveShadow = true;
-    propsGroup.add(trayFelt);
+    trayFeltMesh.position.set(0, TABLE.feltY + 0.0345, 0.02);
+    trayFeltMesh.receiveShadow = true;
+    propsGroup.add(trayFeltMesh);
 
     legacyPropsItems = new THREE.Group();
     legacyPropsItems.name = "shop.bench.props.legacy12";
@@ -1007,6 +1035,17 @@ export const buildShopScene = (
       pass8PropsItems.add(prop);
     }
     propsGroup.add(pass8PropsItems);
+
+    all18PropsItems = new THREE.Group();
+    all18PropsItems.name = "shop.bench.props.all18";
+    all18PropsItems.visible = false;
+    for (const entry of BENCH_ALL18_PROP_LAYOUT) {
+      const prop = buildShopPropMesh(entry.id);
+      prop.position.set(entry.x, BENCH_MAT_Y, entry.z);
+      prop.rotation.y = entry.yaw;
+      all18PropsItems.add(prop);
+    }
+    propsGroup.add(all18PropsItems);
     group.add(propsGroup);
 
     (window as unknown as { vrPokerShopBench?: unknown }).vrPokerShopBench = {
@@ -1016,7 +1055,7 @@ export const buildShopScene = (
       },
       getCardMesh: () => cardMesh,
       getPropsGroup: () => propsGroup,
-      propCount: BENCH_PROP_LAYOUT.length + BENCH_PASS8_PROP_LAYOUT.length,
+      propCount: BENCH_ALL18_PROP_LAYOUT.length,
     };
   }
 
@@ -1083,8 +1122,12 @@ export const buildShopScene = (
       const showBenchProps = Boolean(showPropsMode);
       if (propsGroup) {
         propsGroup.visible = showBenchProps;
+        const isAll18 = showPropsMode === "all18";
+        if (trayWoodMesh) trayWoodMesh.scale.set(isAll18 ? 1.24 : 1, 1, isAll18 ? 1.18 : 1);
+        if (trayFeltMesh) trayFeltMesh.scale.set(isAll18 ? 1.24 : 1, 1, isAll18 ? 1.18 : 1);
         if (legacyPropsItems) legacyPropsItems.visible = showPropsMode === true;
         if (pass8PropsItems) pass8PropsItems.visible = showPropsMode === "pass8";
+        if (all18PropsItems) all18PropsItems.visible = isAll18;
       }
       const activeBought = benchOverride?.bought ?? world.shop.bought;
       syncActiveProps(activeBought, showBenchProps);

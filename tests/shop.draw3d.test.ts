@@ -151,25 +151,32 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     expect(new Set(SHOWCASE_PROP_IDS)).toEqual(new Set(catalogIds));
 
     const fingerprints = new Set<string>();
+    let totalDrawCalls = 0;
     for (const id of catalogIds) {
       const prop = buildShopPropMesh(id);
       expect(prop).toBeInstanceOf(THREE.Group);
       expect(prop.name).toBe(`shop.prop.${id}`);
 
       const meshes: THREE.Mesh[] = [];
+      let drawCalls = 0;
       let totalTris = 0;
       prop.traverse((child) => {
         if ((child as THREE.Mesh).isMesh) {
           const m = child as THREE.Mesh;
           meshes.push(m);
+          drawCalls += Array.isArray(m.material)
+            ? Math.max(1, m.geometry.groups.length || m.material.length)
+            : 1;
           const idx = m.geometry.index;
           totalTris += idx ? idx.count / 3 : m.geometry.attributes.position.count / 3;
         }
       });
       expect(meshes.length, `${id} has no meshes`).toBeGreaterThan(0);
-      // Bounded draw & triangle counts per miniature prop
-      expect(meshes.length, `${id} mesh count too high`).toBeLessThanOrEqual(28);
+      // Pass 9 tightened per-prop draw-call & triangle budgets after same-material merging
+      expect(meshes.length, `${id} mesh count too high`).toBeLessThanOrEqual(8);
+      expect(drawCalls, `${id} draw call count too high`).toBeLessThanOrEqual(8);
       expect(totalTris, `${id} triangle count too high`).toBeLessThanOrEqual(3500);
+      totalDrawCalls += drawCalls;
 
       for (const m of meshes) {
         expect(m.castShadow).toBe(true);
@@ -200,6 +207,7 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
     }
 
     expect(fingerprints.size).toBe(18);
+    expect(totalDrawCalls / catalogIds.length).toBeLessThanOrEqual(5);
   });
 
   it("creates house card mesh with physical dimensions, PBR materials, bumped grid price ratio, and resting-hand clearance", () => {

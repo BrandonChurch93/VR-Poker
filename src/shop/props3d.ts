@@ -1,6 +1,7 @@
 // 3D miniature clay-style shop props for live WebGL rendering under Join 37's world lights & G3 grade.
 // Loaded only in the browser via src/shop/draw3d.ts (never imported in Node unit tests).
 import * as THREE from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { ShopItemId } from "./catalog";
 
 const mat = (
@@ -10,14 +11,100 @@ const mat = (
 ): THREE.MeshStandardMaterial =>
   new THREE.MeshStandardMaterial({ color, roughness, metalness });
 
-const shadowOn = <T extends THREE.Object3D>(obj: T): T => {
-  obj.traverse((child) => {
-    if ((child as THREE.Mesh).isMesh) {
-      child.castShadow = true;
-      child.receiveShadow = true;
+/**
+ * Merges static same-material sub-meshes within a prop group into one BufferGeometry per material,
+ * baking local/nested transforms so silhouette, Box3 bounds, and PBR materials stay identical while
+ * eliminating redundant per-part draw calls.
+ */
+const mergeByMaterial = (group: THREE.Group): THREE.Group => {
+  group.updateMatrixWorld(true);
+  const invRoot = new THREE.Matrix4().copy(group.matrixWorld).invert();
+  const relMatrix = new THREE.Matrix4();
+
+  const buckets = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const passthrough: THREE.Mesh[] = [];
+  const originalGeos = new Set<THREE.BufferGeometry>();
+
+  group.traverse((child) => {
+    const mesh = child as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    if (Array.isArray(mesh.material)) {
+      passthrough.push(mesh);
+      return;
     }
+    originalGeos.add(mesh.geometry);
+    const cloned = mesh.geometry.clone();
+    cloned.clearGroups();
+    relMatrix.multiplyMatrices(invRoot, mesh.matrixWorld);
+    cloned.applyMatrix4(relMatrix);
+    const list = buckets.get(mesh.material);
+    if (list) list.push(cloned);
+    else buckets.set(mesh.material, [cloned]);
   });
-  return obj;
+
+  // Clear old hierarchy and dispose unmerged source geometries
+  while (group.children.length > 0) {
+    group.remove(group.children[0]);
+  }
+  for (const g of originalGeos) g.dispose();
+
+  for (const [material, geos] of buckets.entries()) {
+    let finalGeo: THREE.BufferGeometry;
+    if (geos.length === 1) {
+      finalGeo = geos[0];
+    } else {
+      const allIndexed = geos.every((g) => g.index !== null);
+      const anyIndexed = geos.some((g) => g.index !== null);
+      const normalized = geos.map((g) => {
+        const out = anyIndexed && !allIndexed && g.index !== null ? g.toNonIndexed() : g;
+        if (out !== g) g.dispose();
+        return out;
+      });
+      // Ensure identical attribute keys across all geometries in the bucket
+      const commonKeys = new Set(Object.keys(normalized[0].attributes));
+      for (let i = 1; i < normalized.length; i++) {
+        for (const k of [...commonKeys]) {
+          if (!(k in normalized[i].attributes)) commonKeys.delete(k);
+        }
+      }
+      for (const g of normalized) {
+        for (const k of Object.keys(g.attributes)) {
+          if (!commonKeys.has(k)) g.deleteAttribute(k);
+        }
+      }
+      const merged = mergeGeometries(normalized, false);
+      for (const g of normalized) g.dispose();
+      if (!merged) {
+        throw new Error(`mergeByMaterial failed for ${group.name}`);
+      }
+      finalGeo = merged;
+    }
+    const mergedMesh = new THREE.Mesh(finalGeo, material);
+    mergedMesh.castShadow = true;
+    mergedMesh.receiveShadow = true;
+    group.add(mergedMesh);
+  }
+
+  for (const m of passthrough) {
+    m.castShadow = true;
+    m.receiveShadow = true;
+    group.add(m);
+  }
+
+  return group;
+};
+
+const withVertexColor = (geo: THREE.BufferGeometry, hex: number): THREE.BufferGeometry => {
+  const count = geo.attributes.position.count;
+  const c = new THREE.Color(hex);
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  return geo;
 };
 
 const addMesh = (
@@ -70,20 +157,16 @@ const labelTexture = (
   return tex;
 };
 
-const dieFaceTexture = (pips: number): THREE.CanvasTexture | null => {
+const dieAtlasTexture = (): THREE.CanvasTexture | null => {
   if (typeof document === "undefined") return null;
-  const size = 128;
+  const cell = 128;
+  const cols = 3;
+  const rows = 2;
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = cell * cols;
+  canvas.height = cell * rows;
   const ctx = canvas.getContext?.("2d");
   if (!ctx) return null;
-
-  ctx.fillStyle = "#9c1e1a";
-  ctx.fillRect(0, 0, size, size);
-  ctx.strokeStyle = "#6e1310";
-  ctx.lineWidth = 10;
-  ctx.strokeRect(5, 5, size - 10, size - 10);
 
   const coords: Record<number, readonly [number, number][]> = {
     1: [[0, 0]],
@@ -95,17 +178,61 @@ const dieFaceTexture = (pips: number): THREE.CanvasTexture | null => {
   };
   const step = 30;
   const radius = 11;
-  ctx.fillStyle = "#ece0c4";
-  for (const [px, py] of coords[pips] ?? coords[1]) {
-    ctx.beginPath();
-    ctx.arc(size / 2 + px * step, size / 2 + py * step, radius, 0, Math.PI * 2);
-    ctx.fill();
+
+  for (let pips = 1; pips <= 6; pips++) {
+    const col = (pips - 1) % cols;
+    const row = Math.floor((pips - 1) / cols);
+    const ox = col * cell;
+    const oy = row * cell;
+
+    ctx.fillStyle = "#9c1e1a";
+    ctx.fillRect(ox, oy, cell, cell);
+    ctx.strokeStyle = "#6e1310";
+    ctx.lineWidth = 10;
+    ctx.strokeRect(ox + 5, oy + 5, cell - 10, cell - 10);
+
+    ctx.fillStyle = "#ece0c4";
+    for (const [px, py] of coords[pips]) {
+      ctx.beginPath();
+      ctx.arc(ox + cell / 2 + px * step, oy + cell / 2 + py * step, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
   return tex;
+};
+
+/** Builds a BoxGeometry whose 6 faces map onto the 3x2 die pip atlas (1..3 top row, 4..6 bottom row). */
+const makeDieGeometry = (
+  size: number,
+  faces: readonly [number, number, number, number, number, number],
+): THREE.BoxGeometry => {
+  const geo = new THREE.BoxGeometry(size, size, size);
+  const uv = geo.attributes.uv;
+  const epsU = 1 / 384;
+  const epsV = 1 / 256;
+  for (let f = 0; f < 6; f++) {
+    const pips = faces[f];
+    const col = (pips - 1) % 3;
+    const row = Math.floor((pips - 1) / 3);
+    const u0 = col / 3 + epsU;
+    const u1 = (col + 1) / 3 - epsU;
+    // CanvasTexture has flipY = true: row 0 (top of canvas) is v in [0.5, 1.0], row 1 is [0.0, 0.5]
+    const v0 = (row === 0 ? 0.5 : 0.0) + epsV;
+    const v1 = (row === 0 ? 1.0 : 0.5) - epsV;
+    for (let k = 0; k < 4; k++) {
+      const vi = f * 4 + k;
+      const u = uv.getX(vi);
+      const v = uv.getY(vi);
+      uv.setXY(vi, u0 + u * (u1 - u0), v0 + v * (v1 - v0));
+    }
+  }
+  uv.needsUpdate = true;
+  geo.clearGroups();
+  return geo;
 };
 
 /** Disposes every BufferGeometry, Material, and Texture owned by an Object3D subtree. */
@@ -159,7 +286,7 @@ const buildTonic = (): THREE.Group => {
   });
   addMesh(g, new THREE.PlaneGeometry(0.036, 0.048), lblMat, [0, 0.037, 0.0144]);
   addMesh(g, new THREE.PlaneGeometry(0.036, 0.048), lblMat, [0, 0.037, -0.0144], [0, Math.PI, 0]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Boombox with Donnie's tape (charcoal body, dual speakers, yellow cassette deck, silver handle). Base at y = 0. */
@@ -193,7 +320,7 @@ const buildBoombox = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.0032, 0.0032, 0.007, 12), darkTrim, [0.007, 0.028, 0.0245], [Math.PI / 2, 0, 0]);
   // Tuning dial strip above deck
   addMesh(g, new THREE.BoxGeometry(0.084, 0.010, 0.005), darkTrim, [0, 0.056, 0.022]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Fire extinguisher (crimson cylinder, brass valve, black hose & horn, SAFE-CO label). Base at y = 0. */
@@ -223,7 +350,7 @@ const buildExtinguisher = (): THREE.Group => {
     metalness: 0,
   });
   addMesh(g, new THREE.PlaneGeometry(0.030, 0.038), lbl, [0, 0.054, 0.0245]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Road flare (red waxed tube, yellow band, striking cap, resting slightly angled). Base at y = 0. */
@@ -241,7 +368,7 @@ const buildFlare = (): THREE.Group => {
   addMesh(body, new THREE.CylinderGeometry(0.0108, 0.0108, 0.026, 18), yellow, [0, 0.008, 0]);
   addMesh(body, new THREE.CylinderGeometry(0.0112, 0.0112, 0.016, 18), cap, [0, -0.054, 0]);
   g.add(body);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Pink rubber ball (matte rubber sphere). Base at y = 0. */
@@ -250,7 +377,7 @@ const buildBall = (): THREE.Group => {
   g.name = "shop.prop.ball";
   const pink = mat(0xb25a5e, 0.78, 0.0);
   addMesh(g, new THREE.SphereGeometry(0.022, 24, 18), pink, [0, 0.022, 0]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Three darts (brass barrels, crimson flights, steel tips, fanned on table). Base at y = 0. */
@@ -272,7 +399,7 @@ const buildDarts = (): THREE.Group => {
     addMesh(dart, new THREE.BoxGeometry(0.0014, 0.014, 0.020), red, [0, 0, -0.044]);
     g.add(dart);
   });
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Instant camera (retro 80s dark charcoal body, lens, flash, rainbow stripe, protruding print). Base at y = 0. */
@@ -283,9 +410,12 @@ const buildCamera = (): THREE.Group => {
   const chrome = mat(0x9a9892, 0.35, 0.55);
   const lensGlass = mat(0x16242c, 0.15, 0.3);
   const flashGlass = mat(0xb8ab94, 0.52, 0.08);
-  const stripeRed = mat(0xc42d24, 0.7, 0);
-  const stripeGold = mat(0xd89f2c, 0.7, 0);
-  const stripeTeal = mat(0x2a8676, 0.7, 0);
+  const stripeMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    vertexColors: true,
+    roughness: 0.7,
+    metalness: 0,
+  });
   const printPaper = mat(0xb4a994, 0.80, 0);
   const printPhoto = mat(0x3a4d3f, 0.55, 0);
 
@@ -297,14 +427,14 @@ const buildCamera = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.011, 0.011, 0.018, 18), lensGlass, [0, 0.040, 0.023], [Math.PI / 2, 0, 0]);
   // Flash window
   addMesh(g, new THREE.BoxGeometry(0.020, 0.012, 0.008), flashGlass, [0.020, 0.052, 0.018]);
-  // Retro color stripes
-  addMesh(g, new THREE.BoxGeometry(0.004, 0.018, 0.003), stripeRed, [-0.004, 0.013, 0.029]);
-  addMesh(g, new THREE.BoxGeometry(0.004, 0.018, 0.003), stripeGold, [0, 0.013, 0.029]);
-  addMesh(g, new THREE.BoxGeometry(0.004, 0.018, 0.003), stripeTeal, [0.004, 0.013, 0.029]);
+  // Retro color stripes (vertex-colored into one merged draw call)
+  addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0xc42d24), stripeMat, [-0.004, 0.013, 0.029]);
+  addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0xd89f2c), stripeMat, [0, 0.013, 0.029]);
+  addMesh(g, withVertexColor(new THREE.BoxGeometry(0.004, 0.018, 0.003), 0x2a8676), stripeMat, [0.004, 0.013, 0.029]);
   // Protruding instant photo
   addMesh(g, new THREE.BoxGeometry(0.046, 0.002, 0.036), printPaper, [0, 0.006, 0.040]);
   addMesh(g, new THREE.BoxGeometry(0.038, 0.0024, 0.026), printPhoto, [0, 0.0065, 0.039]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Can of hairspray (tall teal aerosol can, pink wrap band, cream cap). Base at y = 0. */
@@ -321,7 +451,7 @@ const buildHairspray = (): THREE.Group => {
   addMesh(g, new THREE.SphereGeometry(0.019, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), teal, [0, 0.094, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.013, 0.016, 16), cap, [0, 0.114, 0]);
   addMesh(g, new THREE.BoxGeometry(0.004, 0.004, 0.005), nozzle, [0, 0.116, 0.012]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Electric clippers (cream tapered body, dark blade teeth, red side switch). Base at y = 0. */
@@ -335,7 +465,7 @@ const buildClippers = (): THREE.Group => {
   addMesh(g, new THREE.BoxGeometry(0.032, 0.020, 0.088), cream, [0, 0.010, 0]);
   addMesh(g, new THREE.BoxGeometry(0.036, 0.006, 0.018), darkMetal, [0, 0.009, 0.050]);
   addMesh(g, new THREE.BoxGeometry(0.008, 0.009, 0.014), redSwitch, [0.017, 0.013, 0.010]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Roll of quarters (kraft-paper roll + two loose silver coins). Base at y = 0. */
@@ -351,7 +481,7 @@ const buildQuarters = (): THREE.Group => {
   // Two loose quarters lying beside the roll
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [-0.016, 0.0012, 0.022]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.0022, 18), silver, [0.014, 0.0012, 0.024]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** String of firecrackers (rows of red-and-gold firecrackers along a fuse). Base at y = 0. */
@@ -370,7 +500,7 @@ const buildFirecrackers = (): THREE.Group => {
       addMesh(g, new THREE.CylinderGeometry(0.0044, 0.0044, 0.006, 10), gold, [side * 0.014, 0.0045, z], [0, 0, Math.PI / 2]);
     }
   }
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Bottle rocket (bamboo stick, red-and-white striped tube, red nose cone). Base at y = 0. */
@@ -389,7 +519,7 @@ const buildBottleRocket = (): THREE.Group => {
   addMesh(body, new THREE.CylinderGeometry(0.0088, 0.0088, 0.014, 16), cream, [0, 0.018, 0]);
   addMesh(body, new THREE.ConeGeometry(0.0092, 0.022, 16), red, [0, 0.051, 0]);
   g.add(body);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Flip-top brass & crimson pub lighter (hinged open lid, steel chimney, flint wheel, unlit wick). Base at y = 0. */
@@ -418,7 +548,7 @@ const buildLighter = (): THREE.Group => {
   addMesh(g, new THREE.BoxGeometry(0.012, 0.003, 0.008), darkRecess, [0.003, 0.054, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.005, 0.005, 0.004, 12), steel, [-0.008, 0.047, 0], [Math.PI / 2, 0, 0]);
   addMesh(g, new THREE.CylinderGeometry(0.0018, 0.0018, 0.007, 8), wick, [0.004, 0.057, 0]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Square-shouldered amber whiskey bottle (dark cork cap, brass collar, cream "OLD SAL / BOURBON" label). Base at y = 0. */
@@ -444,7 +574,7 @@ const buildWhiskeyBottle = (): THREE.Group => {
   });
   addMesh(g, new THREE.PlaneGeometry(0.036, 0.044), lblMat, [0, 0.036, 0.0234]);
   addMesh(g, new THREE.PlaneGeometry(0.036, 0.044), lblMat, [0, 0.036, -0.0234], [0, Math.PI, 0]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Heavy-bottomed rocks whiskey tumbler with amber pour and two clay ice cubes. Base at y = 0. */
@@ -469,7 +599,7 @@ const buildGlass = (): THREE.Group => {
   addMesh(g, new THREE.CylinderGeometry(0.0226, 0.0196, 0.032, 20), amber, [0, 0.027, 0]);
   addMesh(g, new THREE.BoxGeometry(0.013, 0.013, 0.013), ice, [-0.006, 0.043, 0.003], [0.22, 0.45, -0.18]);
   addMesh(g, new THREE.BoxGeometry(0.012, 0.012, 0.012), ice, [0.007, 0.041, -0.005], [-0.18, -0.35, 0.25]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Longneck brown pub beer bottle (gold neck foil, crown cap, curved cream "HOUSE / LAGER" label). Base at y = 0. */
@@ -493,42 +623,26 @@ const buildBeer = (): THREE.Group => {
     metalness: 0,
   });
   addMesh(g, new THREE.CylinderGeometry(0.0196, 0.0196, 0.034, 16, 1, true, -0.85, 1.7), lblMat, [0, 0.034, 0]);
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
-/** Pair of casino-crimson clay dice with crisp cream pips. Base at y = 0. */
+/** Pair of casino-crimson clay dice with crisp cream pips (single 6-face atlas, 1 merged draw call). Base at y = 0. */
 const buildDice = (): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.dice";
 
-  const makeDieMaterials = (faces: readonly [number, number, number, number, number, number]) =>
-    faces.map((pips) => {
-      const tex = dieFaceTexture(pips);
-      return new THREE.MeshStandardMaterial({
-        color: tex ? 0xffffff : 0x9c1e1a,
-        map: tex,
-        roughness: 0.62,
-        metalness: 0.02,
-      });
-    });
+  const atlasTex = dieAtlasTexture();
+  const dieMat = new THREE.MeshStandardMaterial({
+    color: atlasTex ? 0xffffff : 0x9c1e1a,
+    map: atlasTex,
+    roughness: 0.62,
+    metalness: 0.02,
+  });
 
-  const die1 = new THREE.Mesh(
-    new THREE.BoxGeometry(0.022, 0.022, 0.022),
-    makeDieMaterials([2, 5, 3, 4, 1, 6]),
-  );
-  die1.position.set(-0.016, 0.011, -0.005);
-  die1.rotation.y = 0.28;
-  g.add(die1);
+  addMesh(g, makeDieGeometry(0.022, [2, 5, 3, 4, 1, 6]), dieMat, [-0.016, 0.011, -0.005], [0, 0.28, 0]);
+  addMesh(g, makeDieGeometry(0.022, [4, 3, 6, 1, 5, 2]), dieMat, [0.016, 0.011, 0.007], [0, -0.34, 0]);
 
-  const die2 = new THREE.Mesh(
-    new THREE.BoxGeometry(0.022, 0.022, 0.022),
-    makeDieMaterials([4, 3, 6, 1, 5, 2]),
-  );
-  die2.position.set(0.016, 0.011, 0.007);
-  die2.rotation.y = -0.34;
-  g.add(die2);
-
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 /** Warm pub snack bowl heaped with roasted tan peanut shells. Base at y = 0. */
@@ -561,7 +675,7 @@ const buildPeanuts = (): THREE.Group => {
   for (const s of shells) {
     addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
   }
-  return shadowOn(g);
+  return mergeByMaterial(g);
 };
 
 export const SHOWCASE_PROP_IDS: readonly ShopItemId[] = [
