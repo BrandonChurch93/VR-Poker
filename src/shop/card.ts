@@ -7,7 +7,7 @@
 //   v in [0, 1]: bottom (0) -> top (1)   (canvas y = (1 - v) * height)
 import { config, type ShowcaseConfig } from "../core/config";
 import { itemsInCategory, type ShopCategory, type ShopItemId } from "./catalog";
-import type { HouseCardState } from "./menu";
+import type { HouseCardDetailFocus, HouseCardState } from "./menu";
 
 /** Normalized UV rectangle [u0, v0, u1, v1] with 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1. */
 export type UvBox = readonly [u0: number, v0: number, u1: number, v1: number];
@@ -239,4 +239,310 @@ export const updateHouseCardHoverFromUv = (
   const hit = hitTestHouseCardUv(u, v, state, c);
   applyHouseCardHoverHit(state, hit);
   return hit;
+};
+
+export type HouseCardNavDirection =
+  | "left"
+  | "right"
+  | "up"
+  | "down"
+  | "nextTab"
+  | "prevTab"
+  | "confirm"
+  | "back";
+
+export const HOUSE_CARD_NAV_DIRECTIONS: readonly HouseCardNavDirection[] = [
+  "left",
+  "right",
+  "up",
+  "down",
+  "nextTab",
+  "prevTab",
+  "confirm",
+  "back",
+] as const;
+
+export interface HouseCardNavResult {
+  readonly changed: boolean;
+  readonly press?: string;
+  readonly focusedItemId: ShopItemId | null;
+  readonly detailFocus: HouseCardDetailFocus | null;
+  readonly category: ShopCategory;
+  readonly view: "grid" | "detail";
+  readonly open: boolean;
+}
+
+/**
+ * Deterministic keyboard / VR-controller (thumbstick / d-pad) focus navigation for the house card.
+ * Shares the exact `getHouseCardLayout` grid geometry (3x2 on Tabs 1–2, 4x2 on Tab 3),
+ * `hoveredItemId` highlight ring, and Detail View `BUY`/`BACK` controls with 3D raycast pointer input.
+ *
+ * - `"left"` / `"right"`: wraps horizontally across occupied tiles in the current row (Grid View).
+ * - `"up"` / `"down"`: wraps vertically across occupied rows, clamping column to the last occupied
+ *   tile in the destination row (e.g. Tab 2's 5-item 3x2 and Tab 3's 7-item 4x2 grids), or cycles
+ *   Detail View `BUY` <-> `BACK`.
+ * - `"nextTab"` / `"prevTab"`: cycles category tabs, returns to Grid View, and focuses the new tab's
+ *   first tile cleanly in one atomic transition (at most 1 canvas redraw).
+ * - `"confirm"`: opens the card if closed, opens Detail View (`detailFocus = "buy"`) from Grid View,
+ *   or activates the focused `BUY` (`shop.buy`) / `BACK` (`shop.back`) button in Detail View.
+ * - `"back"`: returns from Detail View to Grid View (restoring tile focus), or closes the card and
+ *   clears `hoveredItemId` / `detailFocus` from Grid View.
+ */
+export const navigateHouseCard = (
+  state: HouseCardState,
+  dir: HouseCardNavDirection,
+  c: ShowcaseConfig = config,
+): HouseCardNavResult => {
+  if (dir === "nextTab" || dir === "prevTab") {
+    const cats = c.shop.categories as readonly ShopCategory[];
+    if (cats.length === 0) {
+      return {
+        changed: false,
+        focusedItemId: state.hoveredItemId ?? null,
+        detailFocus: state.detailFocus ?? null,
+        category: state.category,
+        view: state.view,
+        open: state.open,
+      };
+    }
+    const curIdx = Math.max(0, cats.indexOf(state.category));
+    const delta = dir === "nextTab" ? 1 : -1;
+    const nextCat = cats[(curIdx + delta + cats.length) % cats.length];
+    const nextItems = itemsInCategory(nextCat, c);
+    const nextHovered = nextItems[0]?.id ?? null;
+    const changed =
+      !state.open ||
+      state.category !== nextCat ||
+      state.view !== "grid" ||
+      state.selectedItemId !== null ||
+      (state.hoveredItemId ?? null) !== nextHovered ||
+      (state.detailFocus ?? null) !== null;
+    state.open = true;
+    state.category = nextCat;
+    state.view = "grid";
+    state.selectedItemId = null;
+    state.hoveredItemId = nextHovered;
+    state.detailFocus = null;
+    return {
+      changed,
+      press: `shop.category:${nextCat}`,
+      focusedItemId: nextHovered,
+      detailFocus: null,
+      category: nextCat,
+      view: "grid",
+      open: true,
+    };
+  }
+
+  if (dir === "back") {
+    if (!state.open) {
+      state.hoveredItemId = null;
+      state.detailFocus = null;
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: null,
+        category: state.category,
+        view: state.view,
+        open: false,
+      };
+    }
+    if (state.view === "detail") {
+      const prevSelected = state.selectedItemId;
+      const catItems = itemsInCategory(state.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      state.view = "grid";
+      state.selectedItemId = null;
+      state.hoveredItemId = restoredHover;
+      state.detailFocus = null;
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: state.category,
+        view: "grid",
+        open: state.open,
+      };
+    }
+    state.open = false;
+    state.selectedItemId = null;
+    state.hoveredItemId = null;
+    state.detailFocus = null;
+    return {
+      changed: true,
+      press: "shop.card.put",
+      focusedItemId: null,
+      detailFocus: null,
+      category: state.category,
+      view: "grid",
+      open: false,
+    };
+  }
+
+  if (dir === "confirm") {
+    if (!state.open) {
+      const items = itemsInCategory(state.category, c);
+      const firstId = items[0]?.id ?? null;
+      state.open = true;
+      state.view = "grid";
+      state.selectedItemId = null;
+      state.hoveredItemId = firstId;
+      state.detailFocus = null;
+      return {
+        changed: true,
+        press: "shop.card.pick",
+        focusedItemId: firstId,
+        detailFocus: null,
+        category: state.category,
+        view: "grid",
+        open: true,
+      };
+    }
+    if (state.view === "detail" && state.selectedItemId) {
+      const focus: HouseCardDetailFocus = state.detailFocus ?? "buy";
+      if (focus === "back") {
+        const prevSelected = state.selectedItemId;
+        const catItems = itemsInCategory(state.category, c);
+        const restoredHover =
+          prevSelected && catItems.some((it) => it.id === prevSelected)
+            ? prevSelected
+            : (catItems[0]?.id ?? null);
+        state.view = "grid";
+        state.selectedItemId = null;
+        state.hoveredItemId = restoredHover;
+        state.detailFocus = null;
+        return {
+          changed: true,
+          press: "shop.back",
+          focusedItemId: restoredHover,
+          detailFocus: null,
+          category: state.category,
+          view: "grid",
+          open: state.open,
+        };
+      }
+      state.detailFocus = "buy";
+      return {
+        changed: true,
+        press: "shop.buy",
+        focusedItemId: null,
+        detailFocus: "buy",
+        category: state.category,
+        view: "detail",
+        open: state.open,
+      };
+    }
+    const layout = getHouseCardLayout(state, c);
+    const targetId =
+      state.hoveredItemId && layout.tiles.some((t) => t.id === state.hoveredItemId)
+        ? state.hoveredItemId
+        : (layout.tiles[0]?.id ?? null);
+    if (!targetId) {
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: null,
+        category: state.category,
+        view: "grid",
+        open: state.open,
+      };
+    }
+    state.view = "detail";
+    state.selectedItemId = targetId;
+    state.hoveredItemId = null;
+    state.detailFocus = "buy";
+    return {
+      changed: true,
+      press: `shop.tile:${targetId}`,
+      focusedItemId: null,
+      detailFocus: "buy",
+      category: state.category,
+      view: "detail",
+      open: state.open,
+    };
+  }
+
+  // Directional navigation: "left" | "right" | "up" | "down"
+  if (state.view === "detail" && state.selectedItemId) {
+    if (dir === "left" || dir === "right") {
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: state.detailFocus ?? null,
+        category: state.category,
+        view: "detail",
+        open: state.open,
+      };
+    }
+    const cur = state.detailFocus ?? null;
+    const next: HouseCardDetailFocus =
+      cur === null ? (dir === "down" ? "back" : "buy") : cur === "buy" ? "back" : "buy";
+    const changed = next !== cur;
+    state.detailFocus = next;
+    return {
+      changed,
+      press: `shop.detailFocus:${next}`,
+      focusedItemId: null,
+      detailFocus: next,
+      category: state.category,
+      view: "detail",
+      open: state.open,
+    };
+  }
+
+  const layout = getHouseCardLayout(state, c);
+  if (layout.tiles.length === 0) {
+    return {
+      changed: false,
+      focusedItemId: null,
+      detailFocus: null,
+      category: state.category,
+      view: "grid",
+      open: state.open,
+    };
+  }
+
+  const curTile = state.hoveredItemId
+    ? (layout.tiles.find((t) => t.id === state.hoveredItemId) ?? null)
+    : null;
+
+  let nextTile: HouseCardTileRegion;
+  if (!curTile) {
+    nextTile = layout.tiles[0];
+  } else if (dir === "left" || dir === "right") {
+    const rowTiles = layout.tiles
+      .filter((t) => t.row === curTile.row)
+      .sort((a, b) => a.col - b.col);
+    const idxInRow = rowTiles.findIndex((t) => t.id === curTile.id);
+    const delta = dir === "right" ? 1 : -1;
+    nextTile = rowTiles[(idxInRow + delta + rowTiles.length) % rowTiles.length];
+  } else {
+    const occupiedRows = Array.from(new Set(layout.tiles.map((t) => t.row))).sort((a, b) => a - b);
+    const rowIdx = occupiedRows.indexOf(curTile.row);
+    const delta = dir === "down" ? 1 : -1;
+    const targetRow = occupiedRows[(rowIdx + delta + occupiedRows.length) % occupiedRows.length];
+    const targetRowTiles = layout.tiles
+      .filter((t) => t.row === targetRow)
+      .sort((a, b) => a.col - b.col);
+    nextTile =
+      targetRowTiles.find((t) => t.col === curTile.col) ??
+      targetRowTiles[targetRowTiles.length - 1];
+  }
+
+  const changed = state.hoveredItemId !== nextTile.id;
+  state.hoveredItemId = nextTile.id;
+  state.detailFocus = null;
+  return {
+    changed,
+    press: `shop.hover:${nextTile.id}`,
+    focusedItemId: nextTile.id,
+    detailFocus: null,
+    category: state.category,
+    view: "grid",
+    open: state.open,
+  };
 };

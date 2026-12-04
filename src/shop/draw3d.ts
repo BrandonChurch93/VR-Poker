@@ -26,7 +26,9 @@ export {
   getHouseCardLayout,
   hitTestHouseCardUv,
   HOUSE_CARD_LAYOUT,
+  HOUSE_CARD_NAV_DIRECTIONS,
   hoverPressFromHit,
+  navigateHouseCard,
   updateHouseCardHoverFromUv,
   uvBoxToCanvasRect,
   type CanvasRect,
@@ -35,6 +37,8 @@ export {
   type HouseCardHitRegion,
   type HouseCardHitResult,
   type HouseCardLayout,
+  type HouseCardNavDirection,
+  type HouseCardNavResult,
   type HouseCardTabRegion,
   type HouseCardTileRegion,
   type UvBox,
@@ -868,14 +872,46 @@ export const renderHouseCardCanvas = (
         ctx.lineTo(buyRect.x + buyRect.w * 0.92, buyRect.y + buyRect.h * 0.46);
         ctx.stroke();
       }
+      if (state.detailFocus === "buy") {
+        const inset = Math.max(4, w * 0.0052);
+        ctx.strokeStyle = PALETTE.hoverInnerRing;
+        ctx.lineWidth = Math.max(2.2, w * 0.0028);
+        roundRect(
+          ctx,
+          buyRect.x + inset,
+          buyRect.y + inset,
+          buyRect.w - inset * 2,
+          buyRect.h - inset * 2,
+          w * 0.012,
+        );
+        ctx.stroke();
+      }
 
       // BACK button (drawn from shared layout.back.uv)
       ctx.fillStyle = PALETTE.backFill;
       roundRect(ctx, backRect.x, backRect.y, backRect.w, backRect.h, w * 0.016);
       ctx.fill();
-      ctx.strokeStyle = PALETTE.ink;
-      ctx.lineWidth = Math.max(2, w * 0.0032);
-      ctx.stroke();
+      if (state.detailFocus === "back") {
+        ctx.strokeStyle = PALETTE.crimson;
+        ctx.lineWidth = Math.max(4.5, w * 0.0064);
+        ctx.stroke();
+        const inset = Math.max(4, w * 0.0052);
+        ctx.strokeStyle = PALETTE.hoverInnerRing;
+        ctx.lineWidth = Math.max(1.8, w * 0.0024);
+        roundRect(
+          ctx,
+          backRect.x + inset,
+          backRect.y + inset,
+          backRect.w - inset * 2,
+          backRect.h - inset * 2,
+          w * 0.012,
+        );
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = PALETTE.ink;
+        ctx.lineWidth = Math.max(2, w * 0.0032);
+        ctx.stroke();
+      }
       ctx.fillStyle = PALETTE.ink;
       ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
       ctx.textAlign = "center";
@@ -1044,7 +1080,7 @@ export const buildHouseCardRenderKey = (
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}:${v}`)
     .join(",");
-  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${playerNonPotDollars}|${ownedKey}`;
+  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${playerNonPotDollars}|${ownedKey}`;
 };
 
 export interface ShopSceneDrawer {

@@ -7,13 +7,20 @@ import type { NightTalk } from "../talk/adapter";
 import { MOMENT } from "../talk/data";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
+  itemsInCategory,
   SHOP_CATEGORIES,
   SHOP_ITEM_BY_ID,
   type RaisedShopEvent,
   type ShopCategory,
   type ShopItemId,
 } from "./catalog";
-import { type HouseCardHitResult } from "./card";
+import {
+  HOUSE_CARD_NAV_DIRECTIONS,
+  navigateHouseCard,
+  type HouseCardHitResult,
+  type HouseCardNavDirection,
+  type HouseCardNavResult,
+} from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
 
 export interface DispatchedShopEvent {
@@ -43,6 +50,8 @@ export interface ShopSystem extends System {
 const isShopItemId = (id: string): id is ShopItemId => SHOP_ITEM_BY_ID.has(id as ShopItemId);
 const isShopCategory = (cat: string): cat is ShopCategory =>
   (SHOP_CATEGORIES as readonly string[]).includes(cat);
+const isHouseCardNavDirection = (dir: string): dir is HouseCardNavDirection =>
+  (HOUSE_CARD_NAV_DIRECTIONS as readonly string[]).includes(dir);
 
 const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<PlayerWallet> => {
   if (!view) {
@@ -129,6 +138,11 @@ const handlePress = (engine: ShopEngine, press: string): void => {
   if (press.startsWith("shop.hover:")) {
     const id = press.slice("shop.hover:".length);
     if (isShopItemId(id)) engine.hoverTile(id);
+    return;
+  }
+  if (press.startsWith("shop.nav:")) {
+    const dir = press.slice("shop.nav:".length);
+    if (isHouseCardNavDirection(dir)) applyHouseCardNav(engine, dir);
   }
 };
 
@@ -137,6 +151,181 @@ export const applyHouseCardHit = (engine: ShopEngine, hit: HouseCardHitResult): 
   if (hit.kind === "none" || !hit.press) return false;
   handlePress(engine, hit.press);
   return true;
+};
+
+/**
+ * Dispatches a keyboard / VR-controller directional navigation input into the live ShopEngine,
+ * keeping full parity with 3D raycast pointer input (`menu.pick` / `menu.tap`, `buy.card` /
+ * `buy.short`, `SHORT`/bankroll gating, and `hoveredItemId` highlight ring).
+ */
+export const applyHouseCardNav = (
+  engine: ShopEngine,
+  dir: HouseCardNavDirection,
+): HouseCardNavResult => {
+  const menu = engine.menu;
+  const c = engine.config;
+
+  if (dir === "left" || dir === "right" || dir === "up" || dir === "down") {
+    return navigateHouseCard(menu, dir, c);
+  }
+
+  if (dir === "nextTab" || dir === "prevTab") {
+    const cats = c.shop.categories as readonly ShopCategory[];
+    if (cats.length === 0) {
+      return {
+        changed: false,
+        focusedItemId: menu.hoveredItemId ?? null,
+        detailFocus: menu.detailFocus ?? null,
+        category: menu.category,
+        view: menu.view,
+        open: menu.open,
+      };
+    }
+    const curIdx = Math.max(0, cats.indexOf(menu.category));
+    const delta = dir === "nextTab" ? 1 : -1;
+    const nextCat = cats[(curIdx + delta + cats.length) % cats.length];
+    const nextFirst = itemsInCategory(nextCat, c)[0]?.id ?? null;
+    const changed =
+      !menu.open ||
+      menu.category !== nextCat ||
+      menu.view !== "grid" ||
+      menu.selectedItemId !== null ||
+      (menu.hoveredItemId ?? null) !== nextFirst ||
+      (menu.detailFocus ?? null) !== null;
+    engine.tapCategory(nextCat);
+    engine.hoverTile(nextFirst);
+    return {
+      changed,
+      press: `shop.category:${nextCat}`,
+      focusedItemId: nextFirst,
+      detailFocus: null,
+      category: nextCat,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+
+  if (dir === "back") {
+    if (!menu.open) {
+      engine.hoverTile(null);
+      menu.detailFocus = null;
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: null,
+        category: menu.category,
+        view: menu.view,
+        open: false,
+      };
+    }
+    if (menu.view === "detail") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    engine.putDownCard();
+    return {
+      changed: true,
+      press: "shop.card.put",
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: false,
+    };
+  }
+
+  // dir === "confirm"
+  if (!menu.open) {
+    const firstId = itemsInCategory(menu.category, c)[0]?.id ?? null;
+    engine.pickUpCard();
+    engine.hoverTile(firstId);
+    menu.detailFocus = null;
+    return {
+      changed: true,
+      press: "shop.card.pick",
+      focusedItemId: firstId,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: true,
+    };
+  }
+
+  if (menu.view === "detail" && menu.selectedItemId) {
+    const focus = menu.detailFocus ?? "buy";
+    if (focus === "back") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    menu.detailFocus = "buy";
+    engine.tapBuy();
+    return {
+      changed: true,
+      press: "shop.buy",
+      focusedItemId: null,
+      detailFocus: "buy",
+      category: menu.category,
+      view: "detail",
+      open: menu.open,
+    };
+  }
+
+  const catItems = itemsInCategory(menu.category, c);
+  const targetId =
+    menu.hoveredItemId && catItems.some((it) => it.id === menu.hoveredItemId)
+      ? menu.hoveredItemId
+      : (catItems[0]?.id ?? null);
+  if (!targetId) {
+    return {
+      changed: false,
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+  engine.tapTile(targetId);
+  menu.detailFocus = "buy";
+  return {
+    changed: true,
+    press: `shop.tile:${targetId}`,
+    focusedItemId: null,
+    detailFocus: "buy",
+    category: menu.category,
+    view: "detail",
+    open: menu.open,
+  };
 };
 
 export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {

@@ -217,6 +217,13 @@ export class ShopEngine {
       // buy.clippers triggers G5.m01 which requires sal=bald (addendum 001 §6).
       this.recordShopEvent(eventName);
     }
+    if (gate.nightOver) {
+      this.menu.open = false;
+      this.menu.view = "grid";
+      this.menu.selectedItemId = null;
+      this.menu.hoveredItemId = null;
+      this.menu.detailFocus = null;
+    }
     const returned = stepRecovery(this.recovery, this.tick);
     return { serve, returned };
   }
@@ -347,6 +354,7 @@ export class ShopEngine {
     this.menu.view = "grid";
     this.menu.selectedItemId = null;
     this.menu.hoveredItemId = null;
+    this.menu.detailFocus = null;
     this.buying.queue = [];
     this.buying.looseItems = [];
     this.buying.boughtThisNight.clear();
