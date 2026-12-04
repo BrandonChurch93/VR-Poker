@@ -1011,7 +1011,7 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     fold_shade = np.zeros(len(W))
     x_raw = W[:, 0]
     for seg_pts, rad, str_w in (
-        ([[0.020, -0.018], [0.036, -0.0225], [0.052, -0.0215], [0.062, -0.014]], 0.0055, 0.14),  # softly blended under-eye tear trough
+        ([[0.018, -0.014], [0.035, -0.0195], [0.051, -0.0180], [0.060, -0.011]], 0.0036, 0.34),  # curved under-eye pouch / tear-trough crease
         ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0020, 0.30),                     # crow's feet 1
         ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0020, 0.30),                     # crow's feet 2
         ([[0.058,  0.004], [0.071,  0.006]], 0.0020, 0.24),                                      # crow's feet 3
@@ -1020,9 +1020,9 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         ([[0.0, 0.039], [0.020, 0.0405], [0.046, 0.0370]], 0.0022, 0.20),                        # forehead line 1
         ([[0.0, 0.049], [0.022, 0.0505], [0.050, 0.0470]], 0.0022, 0.24),                        # forehead line 2
         ([[0.0, 0.058], [0.016, 0.0595], [0.038, 0.0565]], 0.0022, 0.16),                        # forehead line 3
-        ([[0.027, -0.036], [0.035, -0.048], [0.042, -0.062], [0.046, -0.076], [0.046, -0.090]], 0.0034, 0.46),  # deep nasolabial
+        ([[0.025, -0.032], [0.034, -0.045], [0.041, -0.060], [0.046, -0.075], [0.046, -0.090]], 0.0034, 0.48),  # deep curved nasolabial
         ([[0.040, -0.072], [0.044, -0.086], [0.045, -0.100]], 0.0038, 0.32),                     # marionette
-        ([[0.0, -0.083], [0.018, -0.082], [0.034, -0.079]], 0.0034, 0.28),                       # mentolabial fold under lower lip
+        ([[0.0, -0.083], [0.018, -0.082], [0.034, -0.079]], 0.0034, 0.34),                       # mentolabial fold under rolled lower lip
         ([[0.0, -0.098], [0.0, -0.109]], 0.0022, 0.42),                                          # central chin dimple
         ([[0.0, -0.118], [0.024, -0.116], [0.046, -0.110], [0.064, -0.100]], 0.0085, 0.62),      # double-chin fold shade
     ):
@@ -1076,21 +1076,27 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 5) M160 Target 5: Wide downturned mouth parting line + warm fuller lower lip at exact lip parting Z (-0.0695 m)!
-    frown_drop = 0.0075 * np.clip((-x_raw - 0.012) / 0.032, 0.0, 1.0) ** 1.35
+    # 5) Clean warm lip vermilion tinting (NO painted dark mustache smudge on upper lip!)
+    frown_drop = 0.0065 * np.clip((-x_raw - 0.012) / 0.032, 0.0, 1.0) ** 1.35
     wz_m = wz + frown_drop
     m_mouth_x = (1.0 - _smooth(0.039, 0.049, -x_raw)) * (1.0 - _smooth(0.026, 0.040, x_raw))
     m_mouth_y = 1.0 - _smooth(-0.028, -0.012, wy)
     m_ulip = _smooth(-0.0705, -0.0665, wz_m) * (1.0 - _smooth(-0.0630, -0.0585, wz_m)) * m_mouth_x * m_mouth_y * skin
     ulip_rgb = np.array((0.64, 0.305, 0.222))
-    colour = colour * (1.0 - 0.56 * m_ulip[:, None]) + ulip_rgb[None] * (0.56 * m_ulip[:, None])
+    colour = colour * (1.0 - 0.52 * m_ulip[:, None]) + ulip_rgb[None] * (0.52 * m_ulip[:, None])
 
     m_llip = _smooth(-0.0850, -0.0765, wz_m) * (1.0 - _smooth(-0.0705, -0.0665, wz_m)) * m_mouth_x * m_mouth_y * skin
     llip_rgb = np.array((0.69, 0.330, 0.235))
     colour = colour * (1.0 - 0.72 * m_llip[:, None]) + llip_rgb[None] * (0.72 * m_llip[:, None])
 
-    # Crisp dark-brown mouth parting line right inside the actual lip parting (zero upper-lip smudge!)
-    m_part = np.exp(-((wz_m + 0.0695) / 0.0018) ** 2) * m_mouth_x * m_mouth_y * skin
-    colour = colour * (1.0 - 0.72 * m_part[:, None]) + np.array((0.11, 0.050, 0.038))[None] * (0.72 * m_part[:, None])
+    # Shade ONLY deeply recessed inner-slit vertices (normal facing down/up inside lip seam, NEVER front upper lip!)
+    m_part = (
+        np.exp(-((wz_m + 0.0695) / 0.0014) ** 2)
+        * m_mouth_x
+        * _smooth(-0.032, -0.022, wy)
+        * np.clip(1.0 - (-N[:, 1]), 0.0, 1.0)
+        * skin
+    )
+    colour = colour * (1.0 - 0.55 * m_part[:, None]) + np.array((0.14, 0.062, 0.046))[None] * (0.55 * m_part[:, None])
 
     return colour

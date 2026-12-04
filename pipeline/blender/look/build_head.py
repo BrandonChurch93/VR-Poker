@@ -255,6 +255,51 @@ def make_ember_textures(size=512):
     return img_base, img_emit
 
 
+def make_ash_texture(width=512, height=256):
+    """High-res dark charred ash crust with crisp grey-white ash flecks meeting the cigar ember (F1)."""
+    rng = np.random.default_rng(251)
+    u = np.linspace(0.0, 2.0 * math.pi, width, endpoint=False)[None, :]  # wraps seamlessly around cigar!
+    v = np.linspace(0.0, 1.0, height)[:, None]  # 0 = brown tobacco burn line, 1 = ember rim
+
+    # Multi-frequency organic charred tobacco grain + flaking ash ridges (periodic in u)
+    grain1 = 0.5 + 0.5 * np.sin(u * 14.0 + v * 22.0 + 0.9 * np.cos(u * 7.0 - v * 15.0))
+    grain2 = 0.5 + 0.5 * np.cos(u * 31.0 - v * 41.0 + 0.7 * np.sin(u * 19.0 + v * 27.0))
+    crackle = np.clip((grain1 * grain2) ** 0.85, 0.0, 1.0)
+
+    # Fine high-resolution salt-and-pepper ash flecks matching F1's crisp charred ash crust
+    n_fine = rng.random((height, width))
+    n_med = rng.random((height // 2, width // 2)).repeat(2, axis=0).repeat(2, axis=1)
+    n_coarse = rng.random((height // 4, width // 4)).repeat(4, axis=0).repeat(4, axis=1)
+    fleck_field = 0.42 * n_fine + 0.36 * n_med + 0.22 * n_coarse
+    bright_fleck = np.clip((fleck_field - 0.56) / 0.22, 0.0, 1.0) ** 1.25
+    mid_fleck = np.clip((fleck_field - 0.38) / 0.30, 0.0, 1.0)
+
+    # Organic jagged burn line near v ~ 0.10..0.20 transitioning from dark scorched brown leaf to dark charcoal
+    burn_edge = 0.13 + 0.045 * np.sin(u * 5.0 + 0.4) + 0.025 * np.cos(u * 11.0 - 0.7)
+    is_char = np.clip((v - burn_edge) / 0.08, 0.0, 1.0)
+    # Near the glowing ember edge (v -> 1.0), crisp grey-white ash flecks are denser & brighter like F1
+    ember_prox = np.clip((v - 0.22) / 0.72, 0.0, 1.0)
+
+    # Deep dark charcoal base (0.028..0.075) + crisp light-grey/white ash flecks (up to 0.78)
+    char_base = 0.028 + 0.048 * crackle
+    ash_grey = np.clip(
+        char_base + (0.14 + 0.22 * ember_prox) * mid_fleck + (0.42 + 0.36 * ember_prox) * bright_fleck,
+        0.0,
+        0.86,
+    )
+
+    # Scorched dark brown tobacco right behind the burn line
+    scorch_r = 0.075 + 0.025 * grain1
+    scorch_g = 0.038 + 0.012 * grain1
+    scorch_b = 0.018 + 0.006 * grain1
+
+    rgba = np.ones((height, width, 4), dtype=np.float32)
+    rgba[:, :, 0] = scorch_r * (1.0 - is_char) + (ash_grey * 1.03) * is_char
+    rgba[:, :, 1] = scorch_g * (1.0 - is_char) + (ash_grey * 1.00) * is_char
+    rgba[:, :, 2] = scorch_b * (1.0 - is_char) + (ash_grey * 0.99) * is_char
+    return _pack_rgba_image("cigar_ash_base", rgba, colorspace="sRGB")
+
+
 def _smooth_vertex_field(field, polys, n_verts, iters=2, lam=0.45):
     """Fast graph-Laplacian smoothing of a scalar vertex field to eliminate saw-tooth displacement steps."""
     if iters <= 0:
@@ -1198,12 +1243,12 @@ def cigar_mesh(c, axis):
         (L * 0.350, 1.06, "band_gold", 0.0),
         (L * 0.385, 1.06, "band_gold", 0.0),
         (L * 0.385, 1.00, "wrap", 0.0),
-        (L - 0.0145, 1.00, "wrap", 0.0),
-        (L - 0.0130, 0.985, "char", 0.0),
-        (L - 0.0095, 0.965, "char_ash", 0.0),
-        (L - 0.0052, 0.935, "ash_body", 0.0),
-        (L - 0.0014, 0.895, "ash_collar", 1.00),
-        (L - 0.0002, 0.805, "ember_rim", 0.90),
+        (L - 0.0092, 1.00, "wrap", 0.0),
+        (L - 0.0086, 0.992, "char", -0.01),
+        (L - 0.0060, 0.972, "char_ash", -0.35),
+        (L - 0.0034, 0.945, "ash_body", -0.70),
+        (L - 0.0012, 0.905, "ash_collar", -1.00),
+        (L - 0.0002, 0.815, "ember_rim", 0.90),
         (L + 0.0007, 0.545, "ember_mid", 0.60),
         (L + 0.0014, 0.275, "ember_in", 0.30),
     ]
@@ -1216,12 +1261,15 @@ def cigar_mesh(c, axis):
             a = 2 * math.pi * j / seg
             crag = 0.0
             if kind in ("char", "char_ash", "ash_body", "ash_collar", "ember_rim"):
-                crag = 0.025 * math.sin(3 * a + si * 1.7) + 0.016 * math.cos(5 * a - si * 2.3)
+                crag = 0.018 * math.sin(5 * a + si * 1.7) + 0.012 * math.cos(9 * a - si * 2.3)
             rk = r * k * (1.0 + crag)
-            tk = t + (0.00040 * math.sin(4 * a + si) if kind in ("char", "char_ash", "ash_body", "ash_collar") else 0.0)
+            tk = t + (0.00035 * math.sin(6 * a + si) if kind in ("char", "char_ash", "ash_body", "ash_collar") else 0.0)
             V.append(z * tk + (x * math.cos(a) + y * math.sin(a)) * rk)
             if uv_r > 0.0:
                 v_uv.append((0.5 + 0.5 * uv_r * math.cos(a), 0.5 + 0.5 * uv_r * math.sin(a)))
+            elif uv_r < 0.0:
+                # Cylindrical UV for textured charred ash collar (u wraps around, v=0..1 from burn line to ember)
+                v_uv.append((j / seg, min(1.0, abs(uv_r))))
             else:
                 v_uv.append((j / seg, 0.5))
             mottle = 0.5 + 0.5 * math.sin(3 * a + si * 2.1) * math.cos(2 * a - si)
@@ -1258,15 +1306,34 @@ def cigar_mesh(c, axis):
     v_uv.append((0.5, 0.5))
     for i in range(len(stations) - 1):
         for j in range(seg):
-            q = (i * seg + j, i * seg + (j + 1) % seg, (i + 1) * seg + (j + 1) % seg, (i + 1) * seg + j)
+            j1 = (j + 1) % seg
+            q = (i * seg + j, i * seg + j1, (i + 1) * seg + j1, (i + 1) * seg + j)
             P.append(q)
-            UVs.append(tuple(v_uv[idx] for idx in q))
             if 3 <= i <= 7:
                 M.append(1)
+                UVs.append(tuple(v_uv[idx] for idx in q))
+            elif 11 <= i <= 13:
+                # Textured charred ash collar (pure cylindrical UV, seamless at j=seg-1 -> 1.0)
+                M.append(3)
+                u0, u1 = j / seg, (j + 1) / seg
+                v0 = min(1.0, abs(stations[i][3]))
+                v1 = min(1.0, abs(stations[i + 1][3]))
+                UVs.append(((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
             elif i >= 14:
+                # Glowing ember face (pure radial UV from ash_collar r=1.0 inward to ember tip)
                 M.append(2)
+                r0 = 1.0 if i == 14 else stations[i][3]
+                r1 = stations[i + 1][3]
+                a0, a1 = 2 * math.pi * j / seg, 2 * math.pi * j1 / seg
+                UVs.append((
+                    (0.5 + 0.5 * r0 * math.cos(a0), 0.5 + 0.5 * r0 * math.sin(a0)),
+                    (0.5 + 0.5 * r0 * math.cos(a1), 0.5 + 0.5 * r0 * math.sin(a1)),
+                    (0.5 + 0.5 * r1 * math.cos(a1), 0.5 + 0.5 * r1 * math.sin(a1)),
+                    (0.5 + 0.5 * r1 * math.cos(a0), 0.5 + 0.5 * r1 * math.sin(a0)),
+                ))
             else:
                 M.append(0)
+                UVs.append(tuple(v_uv[idx] for idx in q))
     cap_back = tuple(range(seg))[::-1]
     P.append(cap_back); M.append(0); UVs.append(tuple(v_uv[idx] for idx in cap_back))
     last = (len(stations) - 1) * seg
@@ -1382,12 +1449,15 @@ def build_objects(H, names, one_material=False, extra=None):
                     iris_base = (0.042, 0.025, 0.015) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
-                    # M149 3(d): bright clean sclera whites peaking ~175-195 on row 288 like F1
-                    u_top = max(0.0, min(1.0, (zn - 0.14) / 0.45))
-                    top_k = 1.0 - 0.14 * (u_top ** 1.4)
-                    corner_k = 1.0 - 0.06 * max(0.0, min(1.0, (xn - 0.62) / 0.35))
-                    k = top_k * corner_k
-                    eye_white = (0.98, 0.96, 0.93) if MAN == "Sal" else CLAY["eye"]
+                    # Subtle natural eyeball sclera ambient occlusion around upper lid, corners & lower rim
+                    # (eliminates flat paper-white sclera while keeping center white bright like F1!)
+                    u_top = max(0.0, min(1.0, (zn - 0.08) / 0.42))
+                    top_k = 1.0 - 0.34 * (u_top ** 1.35)
+                    u_bot = max(0.0, min(1.0, (-zn - 0.16) / 0.45))
+                    bot_k = 1.0 - 0.15 * (u_bot ** 1.40)
+                    corner_k = 1.0 - 0.24 * (max(0.0, min(1.0, (xn - 0.48) / 0.42)) ** 1.35)
+                    k = top_k * bot_k * corner_k
+                    eye_white = (0.94, 0.91, 0.88) if MAN == "Sal" else CLAY["eye"]
                     C.append((eye_white[0] * k, eye_white[1] * k, eye_white[2] * k))
         for i in range(rows):
             for j in range(cols):
@@ -1408,10 +1478,12 @@ def build_objects(H, names, one_material=False, extra=None):
     if cg:
         c = MANCFG["cigar"]
         ember_base, ember_emit = make_ember_textures(512)
+        ash_base = make_ash_texture(512, 256)
         cm = [
             clay("clay_cigar", CLAY["cigar"], vertex_colour=True, rough=0.92),
             clay("clay_band", CLAY["band"], vertex_colour=True, rough=0.55),
             clay("clay_ember", CLAY["ember"], rough=0.92, emit=2.4, base_img=ember_base, emit_img=ember_emit),
+            clay("clay_ash", (0.04, 0.04, 0.04), rough=0.92, base_img=ash_base),
         ]
         V, P, M, C, UVs = cigar_mesh(c, cg["axis"])
         ob = new_object("cigar", V, P, UVs, cm, M)
