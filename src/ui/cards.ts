@@ -607,9 +607,9 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
       const grain = (valueAt(77, x >> 1, y >> 1) - 0.5) * 0.04;
       const speck = valueAt(91, x >> 1, y >> 1) > 0.992 ? 0.88 : 1;
       const shade = innerShadow * (1.02 - (dy / r) * 0.05 + grain) * speck;
-      let pr = 224 * shade;
-      let pg = 212 * shade;
-      let pb = 184 * shade;
+      let pr = 246 * shade;
+      let pg = 238 * shade;
+      let pb = 222 * shade;
 
       const ang = Math.atan2(dy, dx);
       const idx60 = Math.round(((ang + Math.PI / 2) / (Math.PI * 2)) * 60);
@@ -634,8 +634,8 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
   }
 
   // 2. Heavy classic 1980s numerals 12, 3, 6, 9 clearly readable at seat distance and 30 cm wrist view.
-  const numCap = Math.max(12, Math.round(s * 0.175));
-  const numInk: Colour = [26, 20, 16];
+  const numCap = Math.max(12, Math.round(s * 0.19));
+  const numInk: Colour = [12, 8, 6];
   const drawNum = (label: string, nx: number, ny: number) => {
     const w = measureText(label, numCap);
     const tx = cx + nx - w / 2;
