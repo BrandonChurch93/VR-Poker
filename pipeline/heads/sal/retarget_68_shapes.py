@@ -2551,3 +2551,216 @@ def apply_pass19_upper_lip_guard(H):
     _apply_to(H["verts"], H["shapes"])
     if "rest0" in H and "shapes0" in H:
         _apply_to(H["rest0"], H["shapes0"])
+
+
+def apply_pass19_laugh_smile_shapes(H):
+    """Pass 19 Step 2: Mend laugh & smile shape deltas (keeping all 68 names, zero rest-pose change).
+    - jawOpen: forward-translating jaw hinge (reduce excessive +Y backward chin slide),
+      zero upper-lip/nose pull, smooth neck taper to 0 by z=-0.175 (eliminates under-chin notch).
+    - mouthSmileLeft/Right: zero nose-tip shift; keep upper lip thick & forward over teeth (reduce
+      excessive center lift so gums stay hidden); keep lower lip forward & free to open with jaw.
+    - mouthUpperUpLeft/Right: zero nose-tip shift; moderate outer upper-lip lift with forward wrap
+      while preserving Step 1(e) inner-lip backface guard.
+    - cheekSquintLeft/Right: zero nose-tip push; stronger apple-cheek rise & lower-eyelid squeeze
+      (clamped outside eyeballs so eyes narrow into laughing crescents without clipping).
+    """
+    def _sm(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+
+    def _apply_to(V_ref, shapes_dict, part_arr, log=False):
+        x, y, z = V_ref[:, 0], V_ref[:, 1], V_ref[:, 2]
+        is_skin = np.array([str(p) == "skin" for p in part_arr], dtype=bool)
+        is_teeth_u = np.array([str(p) == "teeth_upper" for p in part_arr], dtype=bool)
+        is_teeth_l = np.array([str(p) == "teeth_lower" for p in part_arr], dtype=bool)
+        is_lower_oral = is_teeth_l | (
+            np.array([str(p) in ("tongue", "gums", "mouth_interior") for p in part_arr], dtype=bool)
+            & (z < -0.068)
+        )
+
+        # Shared smooth masks
+        w_nose = (
+            (1.0 - _sm(0.016, 0.028, np.abs(x)))
+            * (1.0 - _sm(-0.022, -0.008, y))
+            * _sm(-0.052, -0.044, z)
+            * (1.0 - _sm(-0.016, -0.006, z))
+        )
+        w_ulip_center = (
+            is_skin.astype(np.float64)
+            * (1.0 - _sm(0.022, 0.036, np.abs(x)))
+            * (1.0 - _sm(-0.010, 0.002, y))
+            * _sm(-0.071, -0.065, z)
+            * (1.0 - _sm(-0.052, -0.044, z))
+        )
+        w_ulip_wide = (
+            is_skin.astype(np.float64)
+            * (1.0 - _sm(0.034, 0.046, np.abs(x)))
+            * (1.0 - _sm(-0.008, 0.004, y))
+            * _sm(-0.071, -0.065, z)
+            * (1.0 - _sm(-0.052, -0.044, z))
+        )
+        w_llip_center = (
+            is_skin.astype(np.float64)
+            * (1.0 - _sm(0.022, 0.036, np.abs(x)))
+            * (1.0 - _sm(-0.010, 0.002, y))
+            * _sm(-0.092, -0.084, z)
+            * (1.0 - _sm(-0.070, -0.065, z))
+        )
+
+        # 1. jawOpen
+        if "jawOpen" in shapes_dict:
+            D0 = shapes_dict["jawOpen"].copy()
+            D = D0.copy()
+            # (a) Zero nose & upper-lip backward pull in jawOpen
+            w_upper_keep = (1.0 - _sm(-0.066, -0.058, -z))  # 1 above z=-0.058, 0 below -0.066
+            # Actually: _sm(-0.066, -0.058, z) is 0 below -0.066 and 1 above -0.058
+            w_above_mouth = _sm(-0.066, -0.058, z) * is_skin.astype(np.float64)
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.85 * w_above_mouth), D[:, 1])
+            D[:, 0] *= (1.0 - w_nose)
+            D[:, 1] *= (1.0 - w_nose)
+            D[:, 2] *= (1.0 - w_nose)
+
+            # (b) Forward-translating jaw hinge: reduce backward +dY slide by 65% on chin/jaw/lower-lip/lower-oral
+            w_jaw = (1.0 - _sm(-0.070, -0.062, z)) * (is_skin | is_lower_oral).astype(np.float64)
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_jaw), D[:, 1])
+            # Also keep downward swing natural (~82% of raw so chin drops cleanly without over-stretching)
+            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.15 * w_jaw), D[:, 2])
+
+            # (c) Smoothly taper jawOpen to 0 on the neck (z from -0.120 down to -0.172) to remove the V-notch
+            w_neck_fade = 1.0 - _sm(-0.172, -0.120, z)  # 0 above -0.120, 1 below -0.172
+            w_neck_fade = w_neck_fade * is_skin.astype(np.float64)
+            D *= (1.0 - w_neck_fade[:, None])
+
+            shapes_dict["jawOpen"] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass19_step2] jawOpen max delta edit: {mx:.2f} mm")
+
+        # 2. mouthSmileLeft / mouthSmileRight
+        for k in ("mouthSmileLeft", "mouthSmileRight"):
+            if k not in shapes_dict:
+                continue
+            D0 = shapes_dict[k].copy()
+            D = D0.copy()
+            sgn = 1.0 if k.endswith("Left") else -1.0
+            # Side weight (1 on active side, smooth 0.5 at midline, 0 on far side)
+            w_side = _sm(-0.016, 0.016, sgn * x)
+
+            # (a) Zero nose-tip displacement
+            D *= (1.0 - w_nose[:, None])
+
+            # (b) Upper lip: keep outer lip thick & forward over teeth; cap outer center upward lift so
+            # gums stay covered, while keeping inner lip lining tucked ABOVE the outer rim (0 backface px).
+            w_outer_ulip_c = w_ulip_center * (1.0 - _sm(-0.024, -0.019, y))
+            w_outer_ulip_w = w_ulip_wide * (1.0 - _sm(-0.024, -0.019, y))
+            w_inner_ulip = (
+                is_skin.astype(np.float64)
+                * (1.0 - _sm(0.030, 0.042, np.abs(x)))
+                * _sm(-0.026, -0.020, y)
+                * (1.0 - _sm(-0.008, -0.002, y))
+                * _sm(-0.082, -0.072, z)
+                * (1.0 - _sm(-0.056, -0.048, z))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.56 * w_outer_ulip_c), D[:, 2])
+            D[:, 2] += 0.0055 * w_inner_ulip * (0.5 + 0.5 * w_side)
+            # Remove backward +dY pull on outer upper lip and add gentle forward -dY wrap (-2.2 mm per side)
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.90 * w_outer_ulip_w), D[:, 1])
+            D[:, 1] -= 0.0022 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
+
+            # (c) Lower lip: remove backward +dY tuck and soften center upward lift so jawOpen opens cleanly
+            w_outer_llip_c = w_llip_center * (1.0 - _sm(-0.023, -0.018, y))
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.90 * w_outer_llip_c), D[:, 1])
+            D[:, 1] -= 0.0018 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.65 * w_outer_llip_c), D[:, 2])
+
+            shapes_dict[k] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
+
+        # 3. mouthUpperUpLeft / mouthUpperUpRight
+        for k in ("mouthUpperUpLeft", "mouthUpperUpRight"):
+            if k not in shapes_dict:
+                continue
+            D0 = shapes_dict[k].copy()
+            D = D0.copy()
+            sgn = 1.0 if k.endswith("Left") else -1.0
+            w_side = _sm(-0.016, 0.016, sgn * x)
+            # Zero nose-tip shift
+            D *= (1.0 - w_nose[:, None])
+            # Moderate outer upper-lip upward lift (keep inner lip backface guard at y > -0.022 untouched!)
+            w_outer_ulip = w_ulip_wide * (1.0 - _sm(-0.023, -0.018, y))
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_outer_ulip), D[:, 2])
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.85 * w_outer_ulip), D[:, 1])
+            D[:, 1] -= 0.0015 * w_outer_ulip * (0.5 + 0.5 * w_side)
+
+            shapes_dict[k] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
+
+        # 4. cheekSquintLeft / cheekSquintRight
+        eye_centers = {
+            "Left": np.array([0.0360, 0.0031, 0.0000]),
+            "Right": np.array([-0.0360, 0.0031, 0.0000]),
+        }
+        eye_r_safe = 0.0214 + 0.0018  # eyeball radius + 1.8 mm clearance
+
+        for k in ("cheekSquintLeft", "cheekSquintRight"):
+            if k not in shapes_dict:
+                continue
+            D0 = shapes_dict[k].copy()
+            D = D0.copy()
+            side = "Left" if k.endswith("Left") else "Right"
+            sgn = 1.0 if side == "Left" else -1.0
+            ax = sgn * x
+
+            # (a) Zero nose-tip forward push
+            D *= (1.0 - w_nose[:, None])
+
+            # (b) Push lower eyelid up into a warm laughing crescent
+            w_llid = (
+                is_skin.astype(np.float64)
+                * _sm(0.016, 0.024, ax)
+                * (1.0 - _sm(0.050, 0.060, ax))
+                * (1.0 - _sm(-0.002, 0.008, y))
+                * _sm(-0.026, -0.016, z)
+                * (1.0 - _sm(-0.004, 0.002, z))
+            )
+            D[:, 2] += 0.0048 * w_llid
+            D[:, 1] -= 0.0016 * w_llid
+
+            # (c) Stronger apple-cheek bunching under the eyes
+            w_cheek = (
+                is_skin.astype(np.float64)
+                * _sm(0.026, 0.038, ax)
+                * (1.0 - _sm(0.066, 0.080, ax))
+                * (1.0 - _sm(0.000, 0.016, y))
+                * _sm(-0.052, -0.038, z)
+                * (1.0 - _sm(-0.018, -0.008, z))
+            )
+            D[:, 2] += 0.0032 * w_cheek
+            D[:, 1] -= 0.0011 * w_cheek
+
+            # (d) Eyeball clearance guard: ensure deformed skin stays >= eye_r_safe from eyeball center
+            ec = eye_centers[side]
+            P_def = V_ref + D
+            rel = P_def - ec[None, :]
+            dist = np.linalg.norm(rel, axis=1)
+            hit = is_skin & (dist < eye_r_safe) & (w_llid > 0.01) & (dist > 1e-6)
+            if np.any(hit):
+                push = rel[hit] * ((eye_r_safe / dist[hit]) - 1.0)[:, None]
+                D[hit] += push
+
+            shapes_dict[k] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
+
+    _apply_to(H["verts"], H["shapes"], H["part"], log=True)
+    if "rest0" in H and "shapes0" in H:
+        p0 = H.get("part0", H["part"])
+        if len(p0) != len(H["rest0"]):
+            p0 = ["skin"] * len(H["rest0"])
+        _apply_to(H["rest0"], H["shapes0"], p0, log=False)
+
