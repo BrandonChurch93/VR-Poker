@@ -50,15 +50,66 @@ export const addGroups = (value: { lamp: number; neon: number; fill: number }, l
 });
 /**
  * How strong each live light is at these levels: candela for the lamp and the neon, plain strength for the fill, the
- * bounce and the lamp's wide light (the men's light, M46: the lamp's level times its key, out when the lamp is out).
+ * bounce and the lamp's wide light (0 now that the men's light rig lives in `lightGroups.lamp.men`, Call 242 / M151).
  */
-export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number; neon: number; fill: number; bounce: number } => ({
-  lamp: levels.lamp * look.lightGroups.lamp.baked * look.lightGroups.lamp.candelaPerBaked,
-  wide: levels.lamp * look.lightGroups.lamp.wide.strength,
-  neon: levels.neon * look.lightGroups.neon.baked * look.lightGroups.neon.candelaPerBaked,
-  fill: look.lightGroups.fill.live,
-  bounce: levels.lamp * look.lightGroups.lamp.baked * look.lightGroups.lamp.bounce.strength,
-});
+export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number; neon: number; fill: number; bounce: number } => {
+  const lampCfg = look.lightGroups.lamp as typeof look.lightGroups.lamp & { liveScale?: number };
+  return {
+    lamp: levels.lamp * lampCfg.baked * lampCfg.candelaPerBaked * (lampCfg.liveScale ?? 1),
+    wide: levels.lamp * lampCfg.wide.strength,
+    neon: levels.neon * look.lightGroups.neon.baked * look.lightGroups.neon.candelaPerBaked,
+    fill: look.lightGroups.fill.live,
+    bounce: levels.lamp * lampCfg.baked * lampCfg.bounce.strength,
+  };
+};
+
+export type SeatName = "sal" | "vince" | "donnie";
+export const SEAT_NAMES: readonly SeatName[] = ["sal", "vince", "donnie"];
+// Fixed unit compass axes from the table centre to the three seats' room-layout positions (room geometry, not look numbers).
+export const SEAT_DIRECTIONS: Record<SeatName, readonly [number, number]> = {
+  sal: [0, -1],
+  vince: [-1, 0],
+  donnie: [1, 0],
+};
+
+export interface MenSpotSpec {
+  dy: number;
+  dr: number;
+  ty: number;
+  tr: number;
+  angleDegrees: number;
+  softness: number;
+  decay: number;
+  strength: number;
+}
+
+export interface MenRigConfig {
+  seats: Record<SeatName, number>;
+  top: MenSpotSpec;
+  fill: MenSpotSpec;
+  swing: {
+    perMetre: number;
+    min: number;
+    max: number;
+  };
+}
+
+export const menRigConfig = (): MenRigConfig => (look.lightGroups.lamp as unknown as { men: MenRigConfig }).men;
+
+/**
+ * Per-seat intensity multiplier from lamp swing (Call 242, M151 pt 3):
+ * 1.00 at rest, rising smoothly as the bulb swings toward the seat and falling as it swings away.
+ */
+export const menSwingGain = (
+  bulb: readonly [number, number, number],
+  pivot: readonly [number, number, number],
+  seat: SeatName,
+  swing = menRigConfig().swing,
+): number => {
+  const [ux, uz] = SEAT_DIRECTIONS[seat];
+  const proj = (bulb[0] - pivot[0]) * ux + (bulb[2] - pivot[2]) * uz;
+  return Math.min(swing.max, Math.max(swing.min, 1 + swing.perMetre * proj));
+};
 
 /**
  * The live lamp spot's own cone and shadow focus (Call 207, M119 pt 3): falls back to `angleDegrees`, `softness` and

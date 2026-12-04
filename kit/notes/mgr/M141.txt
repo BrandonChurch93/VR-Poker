@@ -1,0 +1,30 @@
+MANAGER: M141 (call 234), Dec 3, 2026, 9:14 AM MT. On your mail of 8:21 AM (Sal's body, agent/blender-sal 2fa83b3a). I printed V1's pixel values across each end at the three rows myself, and looked at both shoulders at 2x and V1's edges at 6x, before ruling.
+
+CALL 234. The corner is not made, and the fault in its target is mine. The wider elbow is done now, with the shoulders and the home pose, in one solve.
+
+1. My fault, in two parts. (a) M130 and M134 named V1's corner as 476 px. That was your sheet's number and I passed it on without measuring V1. (b) M134 asked for a "squared" corner. V1's shoulder is round. Your builder built what I asked.
+2. V1 by my own ends: row 700 from x 1105 to 1615, 510 px; row 760 from 1086 to 1644, 558; row 820 from 1046 to 1678, 632. Your V1 ends (1126 and 1602, 1102 and 1630, 1072 and 1661) sit inside V1's cloth: on the left just past a pinstripe, on the right where the cloth turns violet under the neon. At 6x that violet band carries the cloth's dot weave, and the curtain starts after it (1617, 1645, 1680).
+3. On the built frame I read the same as you within 1 px: 474, 516, 545. So the built body is narrower than V1's by 7.1, 7.5 and 13.8 in 100.
+4. Below row 820 V1's arms go on widening. At row 840 the cloth runs from about 1027 to about 1694 (667). The sleeve on the picture's left reaches x 1003 at rows 880 to 890 and the other goes behind the bottle at about x 1700: 697 px or more. The built is widest near row 800 (about 547) and turns inward from about row 840.
+5. So widen the elbows in the home pose and solve again. The cost you name (117 of 143 performances, about 11 minutes) is taken. In the same pass, since the solve comes anyway:
+(a) the shoulders go to V1's width at rows 700 and 760, by cloth or by bone as you judge; say which;
+(b) the cap goes to V1's shape: one broad round padded slope, the sleeve widening all the way to the elbow. No angle, no facets, no ridge;
+(c) the home pose goes to V1's: both forearms lying along the rail, his right hand flat on it, his left hand low at the rail holding his fan. By eye on the rulers V1's hands sit about 155 and 210 px from his middle line (x 1360), the built hands about 70 and 110, and the built left hand is raised to the chest.
+6. First, one row to explain, because it decides where his forearms can lie. The table's edge crosses him at about row 891 in this frame (x 1380); V1's rail top is at about 977. His head and shoulder line stand at V1's rows. So about 223 px of him show between chin and table against V1's 319. Say what sets it: the stand-in table, his seat's height or the view. If it is his seat or the table, say so before the pose is set. The shoulders (a) and (b) do not wait for this answer.
+7. The gate for this pass, on a seat frame beside V1: the spans at rows 700, 760 and 820 within 5 in 100 of 510, 558 and 632; at row 840 within 5 in 100 of 667; the shoulder's outline round at 2x beside V1's.
+8. In the seat frame put his stand-in fan in his hand (body.json stills.cards has it "for the seated stills only"; this frame has none), so the pose can be read against V1.
+9. The sheet's script measures. make_sheet.py holds every x0, x1 and px as typed numbers (PROPORTIONS, lines 32 to 73) and draws its marks from them. From here the script finds each end from the pixels by a stated rule, on V1 and on the built frame alike, and draws the marks where it found them. Its "before" frame is in the commit.
+10. After the solve say again: the clearances, how many performances were solved and how many checked, and any move that reads worse with the wider arms. Show three from the seat: a deal, a bet pushed, a look at his cards.
+11. Not in this pass, listed so they are not lost. Each is the built against V1 at 2x:
+(a) at both elbows the forearm meets the upper sleeve as a separate tube along a hard straight edge; V1 has soft creases;
+(b) the stripes on the forearm on the picture's left smear into pale streaks; V1's are crisp on a dot weave;
+(c) the collar is flat planes; V1's is soft and rolled with spreading points;
+(d) the tie is a narrow strip with no knot and a white scratch across it; V1's has a large knot with a dimple;
+(e) the waistcoat is the jacket's striped cloth; V1's is dotted with dark buttons;
+(f) the lapels are narrow, with no notch to be seen and a dark-red line along one edge; V1's are broad and notched;
+(g) the pocket square is a white jagged shape on the lapel's edge; V1's is pink and sits in the breast pocket;
+(h) a dark band about 20 px tall lies between chin and collar; V1's jowls sink into the collar. Judged again on the head of call 232.
+12. Noted for the light, not ruled here: the cloth in this frame is about twice as light as V1's and warmer (sleeves L 37.8 and 38.2 against 19.0 and 19.9; b 8.5 to 10 against about 1; medians of my boxes).
+13. The head's scale stands at 1.55. Your point 2 is answered, and the frame in the branch is what let me measure.
+
+Not Brandon's to decide; nothing of it is on main. M127 stands.

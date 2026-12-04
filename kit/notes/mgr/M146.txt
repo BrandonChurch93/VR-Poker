@@ -1,0 +1,35 @@
+MANAGER: M146 (call 238, second part), Dec 3, 2026, 11:23 AM MT. Table Pass 3 (agent/blender-table fee298f9): points 8 to 11 of M145. The ruling, my withdrawn faults, the glass, the cards and the colours are in M145.
+
+8. Pass 4's sheets. Each thing alone beside its approved crop, at the same angle and about the same size, in sharp focus, film tier, under the carried table light. I read each at 2x. Boxes in the approved picture's own pixels (x0,y0,x1,y1), each checked by me on a drawn overlay:
+- V1: ashtray (450,1185,730,1350); banded stacks (1810,1110,2140,1305); roll (1165,1085,1430,1280), for its make: T gives a seat one roll; lighter (2075,1140,2305,1385); bottle (1665,690,1855,1130); glasses (795,1005,955,1190), (1510,945,1660,1115), (1860,1260,2080,1530); keys (555,1265,805,1450), for place and size only, S5 for the make; rail leather (2250,1130,2620,1530); silver tape (200,1245,535,1410); burns (985,1150,1075,1205) and (1040,1320,1160,1362); felt weave (1060,1130,1175,1168).
+- V2: side table (1420,540,2720,1272); cigar box (1830,540,2640,1110); cutter (1810,1075,2300,1375); matchbook (2175,1120,2480,1300); bowl (2400,965,2720,1305).
+- V3: crate (20,160,1260,858); carrier (190,160,770,735); star (510,400,695,625); bottles (245,165,690,430); caps (510,632,740,745); opener (725,545,980,695); tan tapes (1780,735,1910,830), (1470,885,1690,1040), (1535,1170,1815,1385).
+- H4, closer views of the same things, for form and make: stack (250,900,730,1100); roll (760,470,1150,820); lighter (1300,450,1650,790); peanut (1750,490,1890,680); beer bottle (2270,320,2630,960). H4's bills are green and V1's grey-cream: V1 to V3 win for how things look (S1).
+- H5's money and glasses are not targets (S6).
+
+9. What I saw on Pass 3's sheets, thing by thing (built, then the picture):
+- Ashtray: milky green-white, one thin cigarette, no ash. V1: clear heavy glass, grey ash, two butts with tan filters.
+- Banded stack: white thick layers, a pale band, blurred print. V1: engraved bills, a tan band.
+- Roll: a ringed end and a green patterned band. V1: rolled bills under a tan rubber band.
+- Lighter: two dark boxes, brass on the lid's top only, a grey noisy chimney. V1 and H4: a rounded brass case and lid, a chimney with holes, a wheel, a hinge.
+- Bottle: grey and milky, facets on the shoulder, a bold thick-line broom on a label about 0.69 of the body's width. V1: clear glass, whiskey to about two fifths, a fine-line mop on a label about 0.62 of the width, a threaded neck with a dark band.
+- Rail: orange and mottled. V1: dark red-brown leather with a stitched seam.
+- Keys: in no close-up. Show them.
+- Cigar box: orange with bold stripes, the lid nearly upright, five cigars with black and yellow bands. V2: a long box with fine grain, the lid leaning back, six cigars with red-brown bands.
+- Matchbook: a cream slab with a brown strip. V2: plain tan, a folded cover.
+- Bowl: deep, white inside, small smooth peanuts. V2: shallow, heaped peanuts in netted shells.
+- Carrier: a pale low-walled box with a plank handle and a small blurred star. V3: a kraft carrier up to the bottles' shoulders, a centre panel with a hand hole, a crisp star in a thick ring.
+- Beer bottles: cones. V3: long necks. H4: a long-neck brown bottle, a cream label with an anchor.
+- Caps: plain gold discs. V3: crimped crowns. Opener: glossy black and flat. V3: grey cast steel.
+- Felt: the burns are soft dark ovals. V1 and V3: black char with a brown halo. V1's felt shows a dotted weave at true size; the built felt is flat there.
+- The line: flat cream dashes that read as paint. kit/02 line 37: "a line stitched on the felt".
+- No fault: the two ivory dice (kit/02 line 37: "two dice") and the tape's four patches, silver as V1's and tan as V3's.
+
+10. Whose thing is what.
+- The side table, the crate and the chairs are the table unit's (kit/03 line 51: "Table, felt, rail, chairs, the two side spots"; parts/PARTS.json has table.chairs, table.side-table and table.side-crate among the table's 30 rows, all 30 still "stand-in"). Your mail calls the two furniture pieces "from the room unit": not so. They are owed by the table's builder: V2 (1420,540,2720,1272) shows worn wood with rings, V3 (20,160,1260,858) a plank crate. table.film.glb holds five nodes and none of the three.
+- The grey rectangle on the player's side is the shop's house card (kinds.ts line 52; kit/13 line 29), the shop's to make. The white lined sheet by the lighter is the ranking card (kinds.ts line 51; kit/02 line 136). Neither is a fault of the table.
+- A question: two dull red patches on the rail by the lighter on close_glasses_bottle_lighter (about x 985 to 1000, y 440 to 480). Are they T's reach line (draw.ts lines 201 to 213, shown when frame.diagnostic is not "none", line 313)? If so, judged sheets are drawn with the diagnostic off.
+
+11. Order, as I see it; the order of the work is yours. Point 3 first, since every later ruling stands on it. Then glass and whiskey, the cards, the print, the two colours, the forms, the furniture.
+
+Next from me: the shop's Pass 2c, the scene and the smoke, Sal's body, the head's Pass 3, the hands' Pass 5.

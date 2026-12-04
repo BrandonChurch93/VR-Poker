@@ -1,0 +1,33 @@
+MANAGER: M147 (call 239), Dec 3, 2026, 11:58 AM MT. On your mail of 10:37 AM (Sal's body, agent/blender-sal 674ab446). Before ruling I printed the pixel values across each end at the four rows of the raw seat frame, looked at V1 whole beside the frame whole and at my own pairs of the shoulders, the forearms and the flat hand at 2x and 3x, and read the script, metrics.json and the diff on the branch.
+
+CALL 239. The widening is taken. 674ab446 is the body to build on from here. It stays on its work branch; M127 stands.
+
+1. The gate of M141 point 7 is met, by my own ends on the frame: 499, 577, 645 and 656 px at rows 700, 760, 820 and 840, against V1's 510, 558, 632 and 667. That is 2.2 under, 3.4 over, 2.1 over and 1.6 under in 100. At row 840 the right end holds a near-black strip from x 1685 to 1696 (about 9,5,3). Without it the row is 642 to 644, which is 3.7 under and still inside. Say what the strip is.
+
+2. Point 6 is answered, and I ran it myself: from the seat block of config/showcase.json the far rail's top lands on row 890.04, and the frame has 890. It is the table's height under the eye, not the body, and it is not asked of the body. No seat and no table is moved; your settlement of Dec 2, 3:29 AM stands. For the record, so that nobody chases the row: a table 0.132 m lower puts the rail's middle on V1's 978 and the player's own five cards wholly under the picture's bottom edge (far end row 1626 of 1530), where V1 has them wholly inside (rows 1379 to 1489 at column 1360). Brandon sees the pair at Review stop 1, as calls 35 and 103 already tell him. Nothing about it went to him today.
+
+3. The shoulders are smooth: no facets, no ridge, and M134's square corner is gone. Their line is not V1's yet. By eye on my 2x pairs, about 5 px either way. Picture left, V1: from the collar at about (1240, 615) the cloth falls to (1120, 665), turns softly and runs to (1040, 790). Built: from the lapel at about (1190, 640) the top runs nearly level to (1120, 650), turns in a tight corner between x 1120 and 1090, and stands steep from (1090, 690) to (1050, 830). Picture right the same: V1 is one curve that steepens slowly from (1480, 640) through (1600, 680) to (1700, 800); the built runs level from (1500, 640) to (1580, 655), then a corner, then down through (1660, 762) to (1700, 830). V1's shoulders slope from the neck. P1 shows the same slope.
+
+4. The home pose reads as V1's against the rail: the flat hand and the fan hand lie on it much as V1's do, and the stand-in fan is in the hand. Three faults in it:
+(a) the forearm on the picture's right does not lie on the rail. The curtain and its beads show between sleeve and rail at x 1580 (rows 895 to 904), 1600 (904 to 907), 1620 (904 to 913) and 1640 (898 to 913);
+(b) under the forearm on the picture's left a near-black patch (about 6,3,2) stands between the cloth, which ends at about row 878, and the rail, from about row 916, at x 1060 to 1120. Say what it is;
+(c) both cuffs are open tubes: a cream ring with a dark olive crescent inside, the hand coming out of a hollow. V1's cuffs close round the wrist.
+
+5. The solve. I read the record on the branch (metrics.json, filmSummary and roughSummary): 143 performances, 1,145 steps, layers and through at 0, the jacket 6.0 mm into the table at 2 points in ask-for-cards.2, the upper sleeve 90.7 mm into the trunk at 127 points in sip.3, and the two runs' sums equal. STATED only, not in that record: the head's clearances, the hand over the face, 40.6 mm at rest and 36 on rough, the points of clippers.skin and deal.3, tsc and the tests. Owed from the seat: one still of sip.3 and one of ask-for-cards.2, each at its worst step. A sleeve 90.7 mm into the chest may show, and I do not rule on it unseen.
+
+6. One change your mail does not name: in body.json laughBeat.shoulderRiseAtBeat1M went from 0.0271 to 0.0324. Say why, in one line.
+
+7. The three actions. Nothing is seen to pass through anything at the sheet's size. Whether each reads as its action cannot be told without the thing it handles: there is no deck, no card and no money in the tiles. That belongs to the scene's sheet, on this body, when the scene next syncs.
+
+8. The script. Its gate holds the built frame against its own V1 spans (512, 559, 635, 672), not mine; the result is the same this time. Its rule under-reads in two places. At row 840 of the new frame it ends at 1684, 13 px short, at the black strip. On the "before" frame at row 820 it has 1121 to 1628 (507) where the cloth runs from about 1084 to 1628 (544; I printed the row, and M141 point 3 had 545): it stops at a pale stripe near x 1114. So the "before" column understates. No finding turns on it. Mend the rule before another sheet leans on it, and print which V1 spans the gate uses.
+
+9. THE NEXT BODY PASS, on 674ab446. In this order of weight as I see it from the seat; the order of the work is yours:
+(a) the front of the chest, M141 point 11 (c) to (g): collar, tie, waistcoat, lapels, pocket square. After his face it is what a player looks at most;
+(b) the shoulders' line of point 3;
+(c) the forearm, the patch and the cuffs of point 4, and the strip of point 1;
+(d) M141 point 11 (a) and (b): the hard edge at the elbows and the smeared stripes.
+Each on a seat frame beside V1 at 2x, the raw frames in the commit. Point 11 (h), the band under the chin, is judged on the head's Pass 3. The cloth's lightness (M141 point 12) stays with the light.
+
+It is my call because whether work is good enough to build on is mine, and the next pass is steps toward his approved pictures (M84); nothing of it is on main or on the page. Nothing is bought. To undo: say so, and the next pass starts from 2fa83b3a instead.
+
+Next from me: the hands' Pass 5 and the head's Pass 3, then the shop's Pass 2c, the scene and the smoke.
