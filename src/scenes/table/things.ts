@@ -42,6 +42,13 @@ export const SIM = {
   dipM: 0.12,
   /** How much of its speed a thing keeps off a wall, a man or the side of the table. */
   wallBounce: 0.25,
+  /**
+   * A flat thing wider than the rail (today the house card: 0.125 m against the rail's 0.083 m) cannot lie
+   * on the rail, nor on the felt with an end up the rail's inner face: it slides toward the middle of the
+   * table at this speed, metres a second, until the whole of it lies on the felt. kit/13-SHOP.md, line 29:
+   * the house card "lies on the player's side of the table".
+   */
+  railSlipSpeed: 0.3,
   /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
   impactCooldownTicks: 3,
 } as const;
@@ -500,6 +507,24 @@ const isBadQuat = (q: unknown): boolean =>
 const isBadVec3 = (v: unknown): boolean =>
   !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
 
+/**
+ * The way toward the middle of the table for a flat thing that is wider than the rail and does not lie
+ * wholly on the felt (its middle on the rail, or on the felt nearer the rail than its own reach that way);
+ * null for every other thing and place.
+ */
+export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
+  if (!kind.flat || Math.min(kind.size[0], kind.size[2]) <= TABLE.radius - TABLE.feltRadius) return null;
+  const d = Math.hypot(t.p[0], t.p[2]);
+  if (!(d > 1e-9) || d > TABLE.radius) return null;
+  const nx = -t.p[0] / d;
+  const nz = -t.p[2] / d;
+  // How far the thing reaches from its middle toward the rail, as it is turned.
+  const ax = qTurn(t.q, [1, 0, 0]);
+  const az = qTurn(t.q, [0, 0, 1]);
+  const reach = (Math.abs(nx * ax[0] + nz * ax[2]) * kind.size[0] + Math.abs(nx * az[0] + nz * az[2]) * kind.size[2]) / 2;
+  return d > TABLE.feltRadius - reach ? [nx, nz] : null;
+};
+
 const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   if (!hasKind(t.kind)) return;
   if (!t.data) t.data = {};
@@ -534,6 +559,14 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
       t.v[2] *= keep;
     }
     if (t.w[0] !== 0 || t.w[1] !== 0 || t.w[2] !== 0 || t.kind === "card") settleTurn(t, kind);
+    const slip = slipOffRail(t, kind);
+    if (slip) {
+      const inward = t.v[0] * slip[0] + t.v[2] * slip[1];
+      if (inward < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - inward) * slip[0];
+        t.v[2] += (SIM.railSlipSpeed - inward) * slip[1];
+      }
+    }
   } else {
     t.v[1] -= SIM.gravity * h;
     const keep = Math.max(0, 1 - kind.air * h);
