@@ -48,6 +48,8 @@ export interface WatchMore {
   touchingSince: number;
   /** A held item has already been given for this touch. */
   given: boolean;
+  /** The tick of the last accepted watch.help tap (-1 before any), for tap debounce. */
+  helpAt?: number;
   /** Whether the help was open at the watch's last whole step. */
   helpOpen?: boolean;
 }
@@ -130,7 +132,7 @@ export const emptyReader = (): ReaderMore => ({
 export const emptyHandsMore = (left: Pose, right: Pose): HandsMore => ({
   left: hand(left),
   right: hand(right),
-  watch: { up: false, touching: null, touchingSince: 0, given: false },
+  watch: { up: false, touching: null, touchingSince: 0, given: false, helpAt: -1 },
   reader: emptyReader(),
   knocks: [],
 });

@@ -374,13 +374,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       w.touching = touching;
       w.touchingSince = tick;
       w.given = false;
-      // the watch's own button answers at once; the help's two items want a hold
+      // the watch's own button answers at once (with tap debounce); the help's two items want a hold
       if (touching === "watch") {
-        world.hands.presses.push("watch.help");
+        if ((w.helpAt === undefined || w.helpAt < 0 || tick - w.helpAt >= ticksOf(T.watchTapAgainSeconds, ctx)) && !world.hands.presses.includes("watch.help")) {
+          world.hands.presses.push("watch.help");
+          w.helpAt = tick;
+        }
         w.given = true;
       }
     } else if (touching && touching !== "watch" && !w.given && tick - w.touchingSince >= ticksOf(T.watchHoldSeconds, ctx)) {
-      world.hands.presses.push(`watch.${touching}`);
+      const press = `watch.${touching}`;
+      if (!world.hands.presses.includes(press)) world.hands.presses.push(press);
       w.given = true;
     }
   };
