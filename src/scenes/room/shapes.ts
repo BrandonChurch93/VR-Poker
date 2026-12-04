@@ -332,8 +332,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       name === "room.phone" ||
       name === "room.shelf" ||
       name === "room.calendar" ||
-      name === "room.radio" ||
-      name === "room.neon-sign"
+      name === "room.neon-sign" ||
+      name === "room.radio"
     ) {
       let material = bakedOf.get(name);
       if (!material) {
@@ -555,7 +555,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // The beads: one close dark beaded strand, drawn beads.strands times, hung from the door's head (M163 Point 2).
   const beadsStrandGeo = buildBeadStrandGeometry(stage.tier);
   const beadsStrandMat = beadsStrandMaterial(stage.tier);
-  const beadsStrandUniforms = (beadsStrandMat as unknown as { uniforms: { lampLevel: { value: number } } }).uniforms;
+  const beadsStrandUniforms = (beadsStrandMat as unknown as { uniforms: { lampLevel: { value: number }; uNeonLevel: { value: number } } }).uniforms;
   const curtain = new THREE.InstancedMesh(beadsStrandGeo, beadsStrandMat, beads.strands);
   curtain.name = "room.beads.strands";
   curtain.frustumCulled = false;
@@ -715,6 +715,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     phoneCradleUniforms.uCradleLampLevel.value = lampLevel;
     beadsRailUniforms.uRailLampLevel.value = lampLevel;
     beadsStrandUniforms.lampLevel.value = lampLevel;
+    beadsStrandUniforms.uNeonLevel.value = neonLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
