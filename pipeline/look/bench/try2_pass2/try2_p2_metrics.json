@@ -1,0 +1,20 @@
+{
+  "commit": "0974cb14",
+  "front_sil_left_max_px": 37.0,
+  "front_sil_left_rms_px": 11.77,
+  "front_sil_right_max_px": 210.0,
+  "front_sil_right_rms_px": 97.2,
+  "side_back_max_px": 33.45,
+  "side_back_rms_px": 5.25,
+  "side_front_max_px": 51.12,
+  "side_front_rms_px": 9.78,
+  "side_named_px": {
+    "forehead_fullest": 6.2,
+    "brow": -4.77,
+    "nose_root": 0.47,
+    "nose_tip": 2.23,
+    "nose_base": -1.52,
+    "back_of_skull": -3.0
+  },
+  "side_over_8px": []
+}
