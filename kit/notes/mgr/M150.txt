@@ -1,0 +1,13 @@
+MANAGER: M150 (call 241, added), Dec 3, 2026, 1:07 PM MT. Head: a fault of mine behind M149 point 3(a), and what it changes. Short.
+
+1. The fault. M144 point 7 called the bright cap on V1's dome "the skin's shine" and sent it to the head's Pass 3. Your Pass 3 took it in: build_head.py line 1305 carries the comment and your commit names it (roughness 0.48, coat 0.12, coat roughness 0.24, where Pass 2 of 5db80f88 had the clay's own 0.8 and no coat). I wrote point 7 from a count without looking at what the pixels are, and M149 then ruled against the shine without saying that I had asked for it. That is mine, not yours.
+
+2. What V1 shows, looked at now on an overlay. The pixels with a channel at 250 or over sit in a band along the top of the dome, in patches on the forehead over the brows, on the bridge of the nose and on the cheeks beside the eyes. Those in the dome (x1270..1450 y395..470; 2,093 px) have a median of 252, 201, 168. None of them has all three channels at 250 or over and none has its lowest channel at 215 or over. That is warm skin lit bright enough that red tops out. It is not a gloss.
+
+3. So M144 point 7 is taken back. V1's bright dome belongs to the lamp's light on matte, slightly waxy skin and to the skin's red (M144 3(c) and 4(d)); those are the light trial's. It is not a reason for a coat or a lower roughness. On the seat frame do not aim the surface at V1's 5.921; your seat render's light is a stand-in for the room's.
+
+4. What stands, made exact. The first step of M149 point 6 is: Sal's skin back to what it was at Pass 2, roughness 0.8 and coat 0. If F1 beside it at 2x then asks for a slightly waxier skin, lower the roughness in small steps and say what you chose; no coat. Then the softer key of M149 point 4. F1 is the check: its dome has no pixel at 250 or over, and its red channel tops at 246 (99th percentile 232) where the built's 99th is 255.
+
+5. What the count in M149 3(a) is. It counts red topping out, and the built's such pixels are warm too (median 255, 202, 179 on the front raw; 4.88 in 100 of them have the lowest channel at 215 or over). On the built front it can come from the surface, from the tile's hard key, or both; I have not separated them. That the surface is glossy rests on my look at the pairs (streaks with sharp edges that follow the lumps), your note 1 and the coat in the code. So render the front once with the skin back at Pass 2's and the light unchanged, and write down the count: that separates the two.
+
+Nothing else in M149 changes. It is my call because it corrects a ruling of mine (M84, how the build is done). Nothing is bought. To undo: this mail changes nothing but M144 point 7, which is withdrawn.
