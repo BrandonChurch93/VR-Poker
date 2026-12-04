@@ -8,8 +8,8 @@ import { STAND_IN_COLOUR } from "../../core/parts";
 import { worldMaterial, type Tier } from "../../world";
 import { lamp } from "./layout";
 
-/** Linear HDR multiplier for the bulb so look.lightGroups.lamp.bulb renders pure incandescent white after ACES. */
-export const BULB_HDR_GAIN = 22.0;
+/** Linear HDR multiplier for the bulb so look.lightGroups.lamp.bulb renders pure incandescent white after ACES + G3 grade. */
+export const BULB_HDR_GAIN = 45.0;
 
 /** Keeps only the ceiling chain links from the GLB's room.lamp geometry (above the dome's neck). */
 const extractChain = (glbLamp: THREE.BufferGeometry, cutY: number, shiftY: number): THREE.BufferGeometry | null => {
@@ -125,26 +125,26 @@ export const buildLampGeometries = (tier: Tier, glbLamp: THREE.BufferGeometry, r
   inside.translate(0, rimLocalY, 0);
   inside.computeVertexNormals();
 
-  // 3. Smooth spherical/pear incandescent bulb globe peeking at top-center of the mouth (no polygon facets, no flat top).
+  // 3. Smooth spherical frosted incandescent bulb globe tucked high inside the bowl (only lower dome peeks out, V1).
   const by = lamp.drawn.bulbAboveRim;
   const br = lamp.drawn.bulbRadius;
   const bulbProfile: THREE.Vector2[] = [];
-  // Bottom pole (-PI/2) smoothly around the globe up to +0.82 rad above equator.
+  // Bottom pole (-PI/2) smoothly around the globe up to +0.72 rad above equator, clamped below the inner dome top.
   const globeSteps = 22;
   const phiStart = -Math.PI / 2;
-  const phiEnd = 0.82;
+  const phiEnd = 0.72;
+  const maxBulbY = H - 0.008;
   for (let i = 0; i <= globeSteps; i++) {
     const phi = phiStart + (phiEnd - phiStart) * (i / globeSteps);
     const r = Math.max(0.0008, br * Math.cos(phi));
-    const y = by + br * Math.sin(phi);
+    const y = Math.min(maxBulbY - 0.004, by + br * Math.sin(phi));
     bulbProfile.push(new THREE.Vector2(r, y));
   }
-  // Smooth tapered glass neck into the socket.
+  // Smooth tapered glass neck into the socket, staying cleanly inside the reflector dome.
   bulbProfile.push(
-    new THREE.Vector2(br * 0.50, by + br * 0.94),
-    new THREE.Vector2(br * 0.42, by + br * 1.18),
-    new THREE.Vector2(br * 0.38, by + br * 1.40),
-    new THREE.Vector2(0.0008, by + br * 1.46),
+    new THREE.Vector2(br * 0.52, Math.min(maxBulbY - 0.002, by + br * 0.85)),
+    new THREE.Vector2(br * 0.36, Math.min(maxBulbY, by + br * 1.02)),
+    new THREE.Vector2(0.0008, Math.min(maxBulbY, by + br * 1.05)),
   );
   const bulbSegs = tier === "rough" ? 40 : 64;
   const bulb = new THREE.LatheGeometry(bulbProfile, bulbSegs, Math.PI);
@@ -196,44 +196,50 @@ uniform vec3 uShadeGeom;`,
         "#include <lights_fragment_end>",
         `#include <lights_fragment_end>
   {
-    // Fine porcelain-enamel micro-dimples + glossy shoulder sheen patches + small glints (V1).
+    // Smooth glossy porcelain-enamel finish + broad shoulder sheen + subtle glints + soft warm-lit rolled lip (V1).
     float localY = wAt.y - uShadeGeom.x;
     float rHoriz = length(wAt.xz);
     float ang = atan(wAt.z, wAt.x);
     float isDome = step(-0.01, localY) * step(localY, uShadeGeom.z + 0.012);
 
-    // Fine pebbled/hammered enamel dimple grid across the curved dome shoulders (V1's crisp micro-stipple).
-    float dimpleU = ang * 145.0;
-    float dimpleV = localY * 1050.0;
-    float d1 = sin(dimpleU + dimpleV) * sin(dimpleU - dimpleV);
-    float dimpleMask = isDome * smoothstep(0.012, 0.028, localY) * (1.0 - smoothstep(uShadeGeom.z * 0.88, uShadeGeom.z, localY));
+    // Very gentle low-frequency glazed-enamel surface undulation (smooth, zero high-frequency stipple/aliasing).
+    float glazeWave = sin(ang * 10.0 + localY * 36.0) * cos(ang * 6.0 - localY * 28.0);
+    float glazeMask = isDome * smoothstep(0.014, 0.032, localY) * (1.0 - smoothstep(uShadeGeom.z * 0.88, uShadeGeom.z, localY));
 
     vec3 N = normalize(vNormal);
     vec3 V = normalize(vViewPosition);
-    // Overhead & warm room-bounce highlight directions in view space for pale shoulder sheen patches & small glints.
-    vec3 L_sheenL = normalize((viewMatrix * vec4(-0.48, 0.68, 0.55, 0.0)).xyz);
-    vec3 L_sheenR = normalize((viewMatrix * vec4(0.46, 0.66, 0.59, 0.0)).xyz);
-    vec3 L_glintL = normalize((viewMatrix * vec4(-0.66, 0.34, 0.67, 0.0)).xyz);
-    vec3 L_glintR = normalize((viewMatrix * vec4(0.58, 0.48, 0.66, 0.0)).xyz);
+    // Overhead & warm room-bounce highlight directions in view space for broad pale shoulder sheen & subtle glints.
+    vec3 L_sheenL = normalize((viewMatrix * vec4(-0.56, 0.62, 0.55, 0.0)).xyz);
+    vec3 L_sheenR = normalize((viewMatrix * vec4(0.54, 0.62, 0.57, 0.0)).xyz);
+    vec3 L_glintL = normalize((viewMatrix * vec4(-0.64, 0.36, 0.68, 0.0)).xyz);
+    vec3 L_glintR = normalize((viewMatrix * vec4(0.58, 0.46, 0.67, 0.0)).xyz);
 
-    // Subtle micro-dimple normal perturbation so pale sheen patches break into fine enameled dimples.
-    vec3 Nd = normalize(N + vec3(d1 * 0.024 * dimpleMask, -d1 * 0.018 * dimpleMask, 0.0));
-    float specL = pow(max(dot(Nd, normalize(L_sheenL + V)), 0.0), 26.0);
-    float specR = pow(max(dot(Nd, normalize(L_sheenR + V)), 0.0), 32.0);
-    float glintL = pow(max(dot(Nd, normalize(L_glintL + V)), 0.0), 150.0);
-    float glintR = pow(max(dot(Nd, normalize(L_glintR + V)), 0.0), 180.0);
+    // Smooth normal with barely perceptible glaze undulation so the shoulder sheen reads as glossy porcelain enamel.
+    vec3 Ns = normalize(N + vec3(glazeWave * 0.0045 * glazeMask, -glazeWave * 0.0035 * glazeMask, 0.0));
+    float specL = pow(max(dot(Ns, normalize(L_sheenL + V)), 0.0), 24.0);
+    float specR = pow(max(dot(Ns, normalize(L_sheenR + V)), 0.0), 28.0);
+    float glintL = pow(max(dot(Ns, normalize(L_glintL + V)), 0.0), 130.0);
+    float glintR = pow(max(dot(Ns, normalize(L_glintR + V)), 0.0), 160.0);
 
-    // Rich forest-green enamel tone: keep rolled lip deep glossy green (not washed-out grey) and gently lift upper shoulders.
+    // Rich glossy hunter-green enamel dome (balanced for Join 37 bounce & G3 grade) + soft warm-lit rolled lip.
     float litFactor = mix(0.20, 1.0, uLampLevel);
-    float isLip = smoothstep(0.014, 0.003, localY) * smoothstep(uShadeGeom.y * 0.85, uShadeGeom.y, rHoriz);
-    reflectedLight.indirectDiffuse *= mix(1.0, 0.46, isLip);
-    float shoulderLift = isDome * (1.0 - isLip) * (0.14 + 0.24 * smoothstep(0.015, 0.095, localY));
-    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.85, 1.08, 0.78) * shoulderLift * litFactor;
+    float isLip = smoothstep(0.014, 0.002, localY) * smoothstep(uShadeGeom.y * 0.85, uShadeGeom.y, rHoriz);
+    float lipCrease = smoothstep(0.008, 0.013, localY) * (1.0 - smoothstep(0.013, 0.020, localY)) * smoothstep(uShadeGeom.y * 0.84, uShadeGeom.y * 0.96, rHoriz);
+    // Subtle crease shadow right in the concave tuck above the proud rolled bead (no black-ring crush on the lip itself).
+    reflectedLight.indirectDiffuse *= mix(1.0, 0.70, lipCrease);
 
-    // Pale glossy enamel sheen patches on the rounded shoulders + crisp small glints on the rolled lip & shoulder.
-    vec3 sheenCol = vec3(0.58, 0.66, 0.52) * (0.62 * specL + 0.50 * specR) * (0.85 + 0.38 * d1 * dimpleMask);
-    float lipGlint = isLip * pow(max(dot(N, normalize(L_glintL + V)), 0.0), 48.0);
-    vec3 crispGlint = vec3(1.25, 1.20, 1.08) * (0.72 * glintL + 0.55 * glintR + 0.55 * lipGlint) * (0.78 + 0.35 * d1 * dimpleMask);
+    float shoulderLift = isDome * (1.0 - isLip) * (0.16 + 0.18 * smoothstep(0.015, 0.095, localY));
+    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.76, 1.15, 0.80) * shoulderLift * litFactor;
+
+    // Soft warm bounce on the lower/outer rolled lip so it catches warm incandescent bounce from the mouth like V1.
+    float lipUnder = isLip * smoothstep(0.012, -0.001, localY);
+    vec3 lipWarmBounce = (diffuseColor.rgb * vec3(0.45, 0.56, 0.42) + vec3(0.048, 0.036, 0.020)) * (0.34 + 0.66 * lipUnder);
+    reflectedLight.indirectDiffuse += lipWarmBounce * isLip * litFactor;
+
+    // Smooth broad pale glossy enamel shoulder sheen + subtle crisp glints on shoulder and rolled lip.
+    vec3 sheenCol = vec3(0.48, 0.64, 0.48) * (0.52 * specL + 0.44 * specR);
+    float lipGlint = isLip * pow(max(dot(N, normalize(L_glintL + V)), 0.0), 38.0);
+    vec3 crispGlint = vec3(1.10, 1.15, 1.02) * (0.50 * glintL + 0.40 * glintR + 0.45 * lipGlint);
 
     reflectedLight.directSpecular += (sheenCol + crispGlint) * isDome * litFactor;
   }`,
@@ -300,11 +306,11 @@ uniform vec3 uFlagColour;`,
     // - Near rim (rFrac 0.80..0.94): warm amber-peach band ~[252, 217, 160].
     // - Inner lip line (rFrac ~0.955..0.975): warm bright line ~[254, 237, 199] inside the lip.
     // - Outer edge (rFrac 0.975..1.0): soft warm fade into the dark rolled green lip (no hard stepped edge).
-    vec3 coreMul = vec3(4.15, 1.78, 0.58);
-    vec3 midMul = vec3(3.85, 1.62, 0.48);
-    vec3 amberMul = vec3(2.80, 1.02, 0.22);
-    vec3 lipLineMul = vec3(4.00, 1.72, 0.54);
-    vec3 edgeFadeMul = vec3(0.85, 0.34, 0.11);
+    vec3 coreMul = vec3(4.15, 2.22, 0.82);
+    vec3 midMul = vec3(3.85, 2.02, 0.70);
+    vec3 amberMul = vec3(2.80, 1.24, 0.32);
+    vec3 lipLineMul = vec3(4.00, 2.15, 0.78);
+    vec3 edgeFadeMul = vec3(0.90, 0.42, 0.16);
 
     vec3 mul = mix(coreMul, midMul, smoothstep(0.15, 0.72, rFrac));
     mul = mix(mul, amberMul, smoothstep(0.76, 0.92, rFrac));
