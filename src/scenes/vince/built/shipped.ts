@@ -3,7 +3,7 @@
 // While they are not on main, the page asks for none of them and draws the stand-in exactly as before: a file
 // asked for and not there would print an error line on the page, and the page's tests hold that it prints none.
 // tests/scene.vince.body.test.ts holds this flag against the disk.
-export const BUILT_FILES_ON_MAIN = false;
+export const BUILT_FILES_ON_MAIN = true;
 
 /** Vince's Phase 4 body files (stand-in head mounted on vince_head_mount), as repository paths. */
 export const BUILT_FILES = [

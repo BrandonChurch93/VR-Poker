@@ -466,7 +466,28 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       drawer = null;
       const { buildHands } = await import("./draw");
       if (gen !== buildGen) return;
-      drawer = buildHands(stage);
+      const standIns = buildHands(stage);
+      drawer = standIns;
+      // The whole-game join: the unit's built clay hands in place of the stand-ins, where their files load (./built.ts).
+      const { loadBuiltHands } = await import("./built");
+      const built = await loadBuiltHands(stage);
+      if (!built) return;
+      if (gen !== buildGen) {
+        built.dispose();
+        return;
+      }
+      drawer = Object.assign(
+        (world: Readonly<World>, frame: FrameInfo) => {
+          standIns(world, frame);
+          built.draw(world);
+        },
+        {
+          dispose() {
+            built.dispose();
+            standIns.dispose();
+          },
+        },
+      );
     },
     draw(world, frame) {
       drawer?.(world, frame);
