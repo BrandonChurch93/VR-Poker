@@ -685,8 +685,8 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     fh_idx = skin_idx[fh_mask]
     Wfh = W[fh_idx]
 
-    nu = 32 if rough else 72
-    nv = 12 if rough else 26
+    nu = 32 if rough else 84
+    nv = 12 if rough else 32
 
     # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
     # Stronger sculpted 3D clay bolster volume & F1 arched sweep (heavier inner head, curved arch peak, tapered tail)
@@ -725,41 +725,75 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
         if nu >= 5:
             spine_y = np.convolve(np.pad(spine_y, 2, mode="edge"), [0.15, 0.2, 0.3, 0.2, 0.15], mode="valid")
 
+        # Pre-compute smooth Gaussian-weighted forehead skin surface Y on the (nu, nv) brow grid
+        # (replaces discontinuous per-vertex np.min that caused pebbly bumps across the brow bolster!)
+        y_grid = np.zeros((nu, nv), dtype=np.float64)
         for i in range(nu):
             u = ts[i]
             d_end = min(u, 1.0 - u)
             end_taper = 1.0 if d_end >= 0.08 else math.sqrt(max(0.12, d_end / 0.08))
             cx = side_sign * spine[i, 0]
-            # Lay brow flush on the actual skin surface (rounded sculpted 3D arch, zero shelf in profile!)
-            cy = spine_y[i] - 0.0002
+            cz = spine[i, 1] + z_lift
+            hz = spine[i, 2] * end_taper
+            for j in range(nv):
+                ang = 2.0 * math.pi * j / nv
+                sa = math.sin(ang)
+                z_off = hz * math.copysign(abs(sa) ** 0.88, sa)
+                d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
+                k_v = np.argsort(d2_v)[:12]
+                w_v = np.exp(-d2_v[k_v] / (0.0055 ** 2))
+                w_v /= max(float(w_v.sum()), 1e-12)
+                # Slightly bias toward frontmost surface (min of smooth avg and 20th pct) to prevent poke-through
+                y_avg = float(np.dot(w_v, Wfh[k_v, 1]))
+                y_p20 = float(np.percentile(Wfh[k_v, 1], 20))
+                y_grid[i, j] = 0.65 * y_avg + 0.35 * y_p20
+        # 2D separable smoothing along u and periodic v so underlying bolster is silky smooth clay
+        if nu >= 5:
+            k_u = np.array([0.15, 0.20, 0.30, 0.20, 0.15], dtype=np.float64)
+            for j in range(nv):
+                y_grid[:, j] = np.convolve(np.pad(y_grid[:, j], 2, mode="edge"), k_u, mode="valid")
+        if nv >= 6:
+            k_v3 = np.array([0.25, 0.50, 0.25], dtype=np.float64)
+            for i in range(nu):
+                row_p = np.concatenate([y_grid[i, -1:], y_grid[i, :], y_grid[i, :1]])
+                y_grid[i, :] = np.convolve(row_p, k_v3, mode="valid")
+
+        for i in range(nu):
+            u = ts[i]
+            d_end = min(u, 1.0 - u)
+            end_taper = 1.0 if d_end >= 0.08 else math.sqrt(max(0.12, d_end / 0.08))
+            cx = side_sign * spine[i, 0]
             cz = spine[i, 1] + z_lift
             hz = spine[i, 2] * end_taper
             hy = spine[i, 3] * end_taper
+            # Target 3 (Pass 10): Crisp combed upward-outward diagonal brow strokes matching F1
+            # Angle fans smoothly from ~56 deg at inner head (u=0) -> ~44 deg at arch (u=0.5) -> ~30 deg at tail (u=1)
+            theta = 0.98 * (1.0 - u) + 0.52 * u
+            sin_t, cos_t = math.sin(theta), math.cos(theta)
+            dx_brow = spine[i, 0] - 0.0145
             for j in range(nv):
                 ang = 2.0 * math.pi * j / nv
                 ca, sa = math.cos(ang), math.sin(ang)
                 z_off = hz * math.copysign(abs(sa) ** 0.88, sa)
-                # Sample actual skin Y at this exact (cx, cz + z_off) so brow hugs curved forehead with zero poke-through!
-                d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
-                k_v = np.argsort(d2_v)[:6]
-                y_skin_v = float(np.min(Wfh[k_v, 1]))
-                # Clean sweeping clay hair grooves following the natural F1 brow arch (NO diagonal herringbone/plaid!)
-                # Inner brow hairs sweep gently upward-outward; arch & tail flow cleanly along the brow curve.
-                sweep_slope = 0.30 * (1.0 - 0.62 * u)
-                strand_coord = (sa * hz) - sweep_slope * (spine[i, 0] - 0.0145)
-                strand_phase = strand_coord * (2.0 * math.pi / 0.0036)
-                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.65
-                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0072) + 0.6)) ** 1.25
+                y_skin_v = float(y_grid[i, j])
+                # Coordinate perpendicular to upward-outward diagonal strokes (bottom-inner -> top-outer)
+                strand_coord = dx_brow * sin_t - z_off * cos_t
+                strand_phase = strand_coord * (2.0 * math.pi / 0.0028)
+                # Crisp narrow V-grooves separating rounded convex clay hair locks (NO pebbly noise!)
+                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 2.15
+                crest = (0.5 + 0.5 * math.cos(strand_phase)) ** 1.35
+                # Subtle secondary lock-pair variation so strokes read hand-combed, not mechanical
+                hi_strand = (0.5 + 0.5 * math.cos(strand_phase * 0.5 + 0.5)) * crest
                 front_w = max(0.0, ca)
-                # Rounded 3D sculpted clay bolster cross-section (stronger crown relief + carved hair grooves!)
+                # Rounded 3D sculpted clay bolster cross-section + crisp carved diagonal hair ridges
                 ca_dome = math.copysign(abs(ca) ** 0.92, ca)
-                strand_disp = +0.0014 * groove * front_w * end_taper
+                strand_disp = (+0.00145 * groove - 0.00036 * crest) * front_w * end_taper
                 y_off = (-hy * ca_dome + strand_disp) if ca >= 0.0 else (-hy * 0.90 * ca)
-                V_side.append((cx, y_skin_v - 0.0018 + y_off, cz + z_off))
-                # Top-to-bottom 3D clay shading (subtle lighter upper crest, deeper lower brow underside)
-                vert_shade = 0.86 + 0.20 * max(0.0, sa) - 0.18 * max(0.0, -sa)
-                base_strand = (ridge_rgb * (1.0 - 0.46 * hi_strand) + crest_hi_rgb * (0.46 * hi_strand)) * vert_shade
-                g_mix = min(1.0, 0.78 * groove * (0.25 + 0.75 * front_w))
+                V_side.append((cx, y_skin_v - 0.0026 + y_off, cz + z_off))
+                # Top-to-bottom 3D clay shading + crisp combed diagonal ridge/groove contrast
+                vert_shade = 0.86 + 0.19 * max(0.0, sa) - 0.17 * max(0.0, -sa)
+                base_strand = (ridge_rgb * (1.0 - 0.52 * hi_strand) + crest_hi_rgb * (0.52 * hi_strand)) * vert_shade
+                g_mix = min(1.0, 0.74 * groove * (0.28 + 0.72 * front_w))
                 rgb = np.clip(base_strand * (1.0 - g_mix) + groove_rgb * g_mix, 0.02, 0.95)
                 C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
 
@@ -1020,7 +1054,7 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         ([[0.055, -0.006], [0.068, -0.012], [0.078, -0.016]], 0.0020, 0.30),                     # crow's feet 1
         ([[0.056, -0.001], [0.070, -0.003], [0.079, -0.005]], 0.0020, 0.30),                     # crow's feet 2
         ([[0.058,  0.004], [0.071,  0.006]], 0.0020, 0.24),                                      # crow's feet 3
-        ([[0.0062, 0.009], [0.0082, 0.021], [0.0096, 0.032]], 0.0020, 0.52),                     # glabella vertical frown
+        ([[0.0064, 0.009], [0.0081, 0.021], [0.0098, 0.033]], 0.0018, 0.64),                     # glabella vertical frown (Pass 10 aligned)
         ([[0.0, 0.0075], [0.0120, 0.0085]], 0.0020, 0.40),                                       # glabella horizontal bridge crease
         ([[0.0, 0.039], [0.020, 0.0405], [0.046, 0.0370]], 0.0024, 0.24),                        # forehead line 1
         ([[0.0, 0.049], [0.022, 0.0505], [0.050, 0.0470]], 0.0024, 0.28),                        # forehead line 2
@@ -1028,7 +1062,7 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         ([[0.025, -0.032], [0.034, -0.045], [0.041, -0.060], [0.046, -0.075], [0.046, -0.090]], 0.0035, 0.52),  # deep curved nasolabial
         ([[0.040, -0.072], [0.044, -0.086], [0.045, -0.100]], 0.0038, 0.34),                     # marionette
         ([[0.0, -0.084], [0.018, -0.083], [0.034, -0.080]], 0.0036, 0.40),                       # mentolabial fold under rolled lower lip
-        ([[0.0, -0.098], [0.0, -0.109]], 0.0022, 0.42),                                          # central chin dimple
+        ([[0.0, -0.101], [0.0, -0.112]], 0.0032, 0.34),                                          # subtle central chin dimple (Pass 10 aligned)
         ([[0.0, -0.118], [0.024, -0.116], [0.046, -0.110], [0.064, -0.100]], 0.0085, 0.62),      # double-chin fold shade
     ):
         d_f = SC._seg_dist(wx, wz, seg_pts)
