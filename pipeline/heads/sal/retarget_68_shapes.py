@@ -1271,17 +1271,20 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         & (W[:, 2] < -0.042)
         & ((W[:, 1] > -0.015) | (N0[:, 1] > 0.10))
     )
-    # In .glb mode (e.g. Pass 11's hanging P1 nose bulb reaching down to z = -56 mm),
-    # keep mouth_preserve strictly below the nose bulb (z < -56 mm) while leaving legacy
-    # base-B mouth_preserve (-48..-28 mm) untouched.
+    # In .glb mode (e.g. Pass 11/12's hanging P1 nose bulb reaching down to z = -56 mm
+    # and crisp mentolabial fold + two-tiered double chin below z = -82 mm), keep
+    # mouth_preserve tightly around the upper & lower lip roll (-88..-55 mm) while
+    # leaving legacy base-B mouth_preserve (-104..-28 mm) untouched.
     if has_glb_target:
+        mouth_z_bot = _smooth(-0.088, -0.078, W[:, 2])
         mouth_z_top = 1.0 - _smooth(-0.062, -0.055, W[:, 2])
     else:
+        mouth_z_bot = _smooth(-0.104, -0.082, W[:, 2])
         mouth_z_top = 1.0 - _smooth(-0.048, -0.028, W[:, 2])
     mouth_preserve = (
         skin.astype(np.float64)
         * (1.0 - _smooth(0.032, 0.062, np.abs(W[:, 0])))
-        * _smooth(-0.104, -0.082, W[:, 2])
+        * mouth_z_bot
         * mouth_z_top
         * _smooth(0.025, -0.008, W[:, 1])
     )
@@ -1346,7 +1349,7 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     nose_droop_z = np.zeros(len(W), dtype=np.float64)
     if has_glb_target:
         nose_droop_z = (
-            -0.0085
+            -0.0045
             * skin.astype(np.float64)
             * (1.0 - mouth_preserve)
             * (1.0 - eye_preserve)
@@ -1426,17 +1429,36 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     # Neck is now topologically stitched directly onto ICT's open bottom boundary loop in
     # build_sal_neck_mesh, so no artificial nape/side/chin rim tuck is needed!
 
-    # Protect Pass 11's round hanging P1 nose bulb/tip (z = -0.025..-0.056) from Laplacian shrinkage
+    # Protect Pass 11/12's sculpted landmarks from Laplacian flattening:
+    # round hanging P1 nose bulb, thick 3D under-eye bags, chin cleft, and two-tiered double chin
     nose_protect = (
         skin.astype(np.float64)
         * (1.0 - keep_mask)
-        * np.exp(-0.5 * (W_proj[:, 0] / 0.022) ** 2)
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.024) ** 2)
         * np.exp(-0.5 * ((W_proj[:, 2] - (-0.042)) / 0.018) ** 2)
         * _smooth(0.000, -0.025, W_proj[:, 1])
     )
-
-    delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core) * (1.0 - 0.92 * nose_protect)
-    delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
+    if has_glb_target:
+        eye_bag_protect = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * np.exp(-0.5 * ((np.abs(W_proj[:, 0]) - 0.036) / 0.022) ** 2)
+            * np.exp(-0.5 * ((W_proj[:, 2] - (-0.020)) / 0.014) ** 2)
+            * _smooth(0.010, -0.015, W_proj[:, 1])
+        )
+        chin_detail_protect = (
+            skin.astype(np.float64)
+            * (1.0 - keep_mask)
+            * (1.0 - _smooth(0.055, 0.085, np.abs(W_proj[:, 0])))
+            * (1.0 - _smooth(-0.105, -0.088, W_proj[:, 2]))
+            * _smooth(0.045, -0.005, W_proj[:, 1])
+        )
+        detail_protect = np.maximum(nose_protect, np.maximum(eye_bag_protect, chin_detail_protect))
+        delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.82 * detail_protect)
+        delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=4, lam=0.28)
+    else:
+        delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core) * (1.0 - 0.92 * nose_protect)
+        delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
     # Restore exact 100% preservation on inner eyes and inner mouth so blink & lip roll stay crisp
     hard_eye = eye_preserve > 0.92
     hard_mouth = mouth_preserve > 0.92
@@ -1444,16 +1466,16 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[hard_mouth] = mouth_shift
     W = W_old + delta
 
-    # M190 Point 2/5 FIX: Iron out ICT-FaceKit's folded under-chin spike (which creates a sharp chin fin
-    # in side profile and a horizontal ring under the open jaw) AND ICT's residual ear-root crease on HeadHull
-    # (which leaves a faint arc right in front of the ear lobe).
+    # M190 Point 2/5 FIX: Iron out ICT-FaceKit's folded under-chin spike in legacy mode only
+    # (in .glb mode, preserve Pass 12's sculpted two-tiered double chin & neck roll verbatim!)
     chin_fold_w = (
         skin.astype(np.float64)
         * (1.0 - keep_mask)
         * _smooth(-0.125, -0.145, W[:, 2])
         * _smooth(0.065, 0.015, W[:, 1])
     )
-    W = _laplacian_smooth(W, adj, chin_fold_w, iters=18, lam=0.45)
+    if not has_glb_target:
+        W = _laplacian_smooth(W, adj, chin_fold_w, iters=18, lam=0.45)
 
     ear_root_w = (
         skin.astype(np.float64)
@@ -1651,6 +1673,7 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
     bary = np.zeros((nb, 3), dtype=np.float64)
     head_center = np.array([0.0, 0.06, 0.03], dtype=np.float64)
     shifts = np.zeros(nb, dtype=np.float64)
+    hull_hs = np.full(nb, 0.005, dtype=np.float64)
     normals = np.zeros((nb, 3), dtype=np.float64)
 
     for bi, p in enumerate(bv_out):
@@ -1672,14 +1695,15 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
         normals[bi] = n
 
         hull_h = float(np.dot(p - q, n))
+        hull_hs[bi] = hull_h
         if bvh_ref is not None:
             rloc, _rnrm, _rfi, _rdist = bvh_ref.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
             if rloc is not None:
                 qr = np.array([rloc.x, rloc.y, rloc.z], dtype=np.float64)
                 ref_h = float(np.dot(p - qr, n))
-                shifts[bi] = (ref_h + 0.0014) - hull_h
-        elif hull_h < 0.0018:
-            shifts[bi] = 0.0018 - hull_h
+                shifts[bi] = (ref_h + 0.0020) - hull_h
+        elif hull_h < 0.0020:
+            shifts[bi] = 0.0020 - hull_h
 
         v0, v1, v2 = b - a, c - a, q - a
         d00 = float(np.dot(v0, v0))
@@ -1707,10 +1731,44 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
                 if b_adj[bi]:
                     nxt_s[bi] = 0.5 * shifts[bi] + 0.5 * float(shifts[list(b_adj[bi])].mean())
             shifts = nxt_s
-    # Tuck open boundary rim gently (-0.8 mm) into the forehead skin so the clay brow seats flush with zero floating lip
+    # Enforce a minimum post-smooth clearance floor so forehead skin NEVER pokes through either brow
+    # (even over Pass 12's thicker brow ridge), then gently smooth the final shift field.
+    s_arr = np.zeros(nb, dtype=np.float64)
     for bi in range(nb):
-        tuck = -0.0008 if bnd_adj[bi] else 0.0
-        bv_out[bi] = bv_out[bi] + normals[bi] * (shifts[bi] + tuck)
+        if bnd_adj[bi]:
+            s_arr[bi] = max(shifts[bi] - 0.0004, 0.0012 - hull_hs[bi])
+        else:
+            s_arr[bi] = max(shifts[bi], 0.0026 - hull_hs[bi])
+    if brows_tris is not None:
+        for _ in range(2):
+            nxt_s = s_arr.copy()
+            for bi in range(nb):
+                if b_adj[bi]:
+                    nxt_s[bi] = max(s_arr[bi], 0.5 * s_arr[bi] + 0.5 * float(s_arr[list(b_adj[bi])].mean()))
+            s_arr = nxt_s
+    for bi in range(nb):
+        bv_out[bi] = bv_out[bi] + normals[bi] * s_arr[bi]
+
+    # Front-ray clearance guarantee: cast a ray from in front of each brow vertex along +Y
+    # onto the retargeted head skin so ZERO forehead/brow-ridge skin can ever poke through.
+    y_push = np.zeros(nb, dtype=np.float64)
+    for bi in range(nb):
+        p = bv_out[bi]
+        orig = Vector((float(p[0]), float(p[1]) - 0.030, float(p[2])))
+        rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.060)
+        if rloc is not None:
+            min_clear = 0.0008 if bnd_adj[bi] else 0.0020
+            need = (float(p[1]) - (float(rloc.y) - min_clear))
+            if need > 0.0:
+                y_push[bi] = need
+    if brows_tris is not None and y_push.max() > 0.0:
+        for _ in range(3):
+            nxt_y = y_push.copy()
+            for bi in range(nb):
+                if b_adj[bi]:
+                    nxt_y[bi] = max(y_push[bi], 0.5 * y_push[bi] + 0.5 * float(y_push[list(b_adj[bi])].mean()))
+            y_push = nxt_y
+    bv_out[:, 1] -= y_push
 
     bdeltas = {}
     for k, sh in H_shapes.items():
