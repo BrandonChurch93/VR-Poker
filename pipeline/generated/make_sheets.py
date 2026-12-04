@@ -9,7 +9,7 @@ sip3_worst.film.png and so on). The approved pictures are read from COPIES under
 Every labelled sheet has a twin in <out>/blind/ where the two built men are only called A and B (which is which is
 in <out>/blind_key.json, not in blind/). Numbers go to <out>/picture_metrics.json.
 """
-import sys, os, json, hashlib
+import sys, os, json, hashlib, subprocess
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -65,8 +65,8 @@ three = lambda box, k, tag="": [(GEN + tag, "generated", crop(g_rest, box, k)), 
 # 1 seated at rest from the player's eye
 sheet("1_seat_rest_vs_V1.png", "Sal seated at rest, the player's eye (room.v1), film, 2720x1530 frame, crop x 920-1800, y 340-980 at 0.9 — generated trial | hand-built | approved V1", [three((920, 340, 1800, 980), 0.9)])
 # 2 the two hands close
-sheet("2_hands_2x_vs_V1.png", "Sal's two hands and cuffs, same seat stills, crop x 980-1720, y 720-960 at 2x — generated trial / hand-built / approved V1",
-      [[c] for c in three((980, 720, 1720, 960), 2.0)])
+sheet("2_hands_2x_vs_V1.png", "Sal's two hands and cuffs, same seat stills, crop x 980-1720, y 730-1020 at 2x (V1's hands lie lower in its frame than the built ones) — generated trial / hand-built / approved V1",
+      [[c] for c in three((980, 730, 1720, 1020), 2.0)])
 # 3 collar and tie close
 sheet("3_collar_tie_3x_vs_V1.png", "Sal's collar and tie, same seat stills, crop x 1230-1510, y 590-830 at 3x — generated trial | hand-built | approved V1", [three((1230, 590, 1510, 830), 3.0)])
 # 4 three playing moments
@@ -121,6 +121,8 @@ for nm, where in PATCH.items():
     rec["colourPatches"]["patches"][nm] = row
 s = Image.new("RGB", (880 * 3, 640)); [s.paste(drawn[k], (i * 880, 0)) for i, k in enumerate(("generated", "handBuilt", "v1"))]
 s.resize((1320, 320), Image.LANCZOS).save(os.path.join(OUT, "patches_drawn.png"))
+git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+rec["sheetsMadeAt"] = dict(codeCommit=git("rev-parse", "HEAD"), uncommittedChanges=git("status", "--short") or "none")
 json.dump(rec, open(os.path.join(OUT, "picture_metrics.json"), "w"), indent=1)
 print(json.dumps(rec["widthsPx"]["generated"]), json.dumps(rec["widthsPx"]["handBuilt"]))
 for nm, row in rec["colourPatches"]["patches"].items(): print(nm, row)
