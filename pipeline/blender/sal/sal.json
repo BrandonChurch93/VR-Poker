@@ -1510,8 +1510,8 @@
     "behindLipM": 0.006,
     "direction": [
       0.70,
-      -0.71,
-      -0.04
+      -0.66,
+      -0.26
     ],
     "radiusM": 0.0154,
     "lengthM": 0.101,
@@ -1523,7 +1523,7 @@
     "clearance": 0.72,
     "taperRadii": 1.2,
     "poutM": 0.003,
-    "aboveLipLineM": -0.0045,
+    "aboveLipLineM": 0.0,
     "axisOnTheLipLine": true,
     "axisOnTheLipLineNote": "the cigar's middle line lies on the line where the lips meet at the cigar's own place, so both lips part round it. Before, it lay 3.5 mm under that line and the lower lip alone was pushed down, 9 to 11 mm at the middle of the mouth; with the clench on, the lower lip stood 4.48 to 8.10 mm from the upper teeth at the F and V sounds (MEASURED with the faces' own code)",
     "acrossFromMiddleM": 0.0241,
@@ -1628,7 +1628,7 @@
     "mouthShare": 0.36,
     "mouthHeightM": 0.21
   },
-  "irisHalfAngleDeg": 22.0,
+  "irisHalfAngleDeg": 16.5,
   "stand": {
     "note": "a plain clay neck and shoulders under the head, for the stills only; never exported",
     "neckRadiusM": [
@@ -2170,7 +2170,7 @@
     "behindTeethM": 0.002,
     "belowEdgeM": -0.006
   },
-  "pupilHalfAngleDeg": 8.0,
+  "pupilHalfAngleDeg": 6.5,
   "eyeRoughness": 0.03,
   "speechJawShare": 1.19,
   "speechJawShareNote": "jawOpen's share in every speech shape of the recipe is taken 1.19 times on Sal. Since the jaw's shapes are the template's own (round 7) his jawOpen opens the lips 33.23 mm; on 2aa71f1 it opened them 38.74 mm, and the widest speech shape (viseme_aa, 0.6 of jawOpen) fell from 26.68 to 22.96 mm (MEASURED with the faces' own code on builds of both). jawOpen itself is not made larger: its stretch is at the limit of B70. viseme_PP and viseme_FF are fitted on the points and do not use this"

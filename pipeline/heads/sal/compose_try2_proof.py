@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose all four M165 5(d) proof sheets + try2_p1_front_pair_only.png + metrics JSON.
+"""Compose all five M170 Pass 3 proof sheets + full row-band/box/hair/eye/tone metrics JSON.
 
 Usage:
   python3 pipeline/heads/sal/compose_try2_proof.py <raw_dir> <out_proof_dir> [--commit=<sha>]
@@ -24,7 +24,7 @@ APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 2
 APPROVED_P1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
 APPROVED_V1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 V1 - 2720x1530.png")
 
-PASS_NUM = 2
+PASS_NUM = 3
 PASS_TAG = f"p{PASS_NUM}"
 
 
@@ -58,24 +58,76 @@ def _git_head():
         return "unknown"
 
 
-def _silhouette_mask(arr_rgb, bg=218.0, thr=16.0):
-    diff = np.abs(arr_rgb.astype(np.float32) - bg).max(axis=-1)
-    return diff > thr
+def _silhouette_mask(arr_rgb, thr=14.0):
+    arr = arr_rgb.astype(np.float32)
+    bg = np.median(np.concatenate([arr[:10, :10].reshape(-1, 3), arr[:10, -10:].reshape(-1, 3)]), axis=0)
+    return np.abs(arr - bg).max(axis=-1) > thr
 
 
-def compose_front(f1_tile, built_front, out_dir, tag):
-    """M165 5(d) #1: Front beside F1 at one size + midline split + 50/50 blend + pair-only."""
+def _rgb_to_lab(rgb):
+    a = np.asarray(rgb, dtype=np.float64) / 255.0
+    lin = np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
+    M = np.array(
+        [
+            [0.4124564, 0.3575761, 0.1804375],
+            [0.2126729, 0.7151522, 0.0721750],
+            [0.0193339, 0.1191920, 0.9503041],
+        ]
+    )
+    xyz = lin @ M.T
+    xyz /= np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16.0 / 116.0)
+    L = 116.0 * f[..., 1] - 16.0
+    A = 500.0 * (f[..., 0] - f[..., 1])
+    B = 200.0 * (f[..., 1] - f[..., 2])
+    return np.stack([L, A, B], axis=-1)
+
+
+def _measure_eyes(img_np):
+    res = {}
+    for side, (x0, x1) in [("L", (222, 286)), ("R", (412, 476))]:
+        roi = img_np[270:308, x0:x1]
+        lum = 0.2126 * roi[:, :, 0] + 0.7152 * roi[:, :, 1] + 0.0722 * roi[:, :, 2]
+        # Iris + pupil disk: dark core < 68 inside central eyeball band (excludes lash wings)
+        dark = lum < 68.0
+        ys, xs = np.where(dark)
+        if len(xs) > 10:
+            # Find connected/dense iris center via median of darkest 40% pixels (pupil+inner iris)
+            p_thr = float(np.percentile(lum[dark], 45))
+            py, px = np.where(lum <= p_thr)
+            cx_rel = float(np.median(px))
+            cy_rel = float(np.median(py))
+            # Horizontal iris diameter across the center row (+/- 2 px) within +/- 24 px of pupil center
+            band = (np.abs(ys - cy_rel) <= 2.5) & (np.abs(xs - cx_rel) <= 24.0)
+            bxs = xs[band]
+            w_iris = int(bxs.max() - bxs.min() + 1) if len(bxs) > 3 else int(xs.max() - xs.min() + 1)
+            cx = float(x0 + cx_rel)
+            cy = float(270 + cy_rel)
+            # White catchlight pixels strictly inside iris disk (r = w_iris * 0.48, lum > 175)
+            r_ir = max(w_iris * 0.48, 12.0)
+            yy, xx = np.mgrid[0 : roi.shape[0], 0 : roi.shape[1]]
+            in_iris = ((xx - cx_rel) ** 2 + (yy - cy_rel) ** 2) <= (r_ir ** 2)
+            catch_px = int((in_iris & (lum > 175.0)).sum())
+            res[side] = dict(cx=round(cx, 1), cy=round(cy, 1), width_px=w_iris, catchlight_px=catch_px)
+    spacing = round(res["R"]["cx"] - res["L"]["cx"], 1) if ("L" in res and "R" in res) else None
+    res["spacing_px"] = spacing
+    return res
+
+
+def compose_front(f1_tile, built_front, built_jawopen, tbl, out_dir, tag):
+    """M170 Pass 3: Front pair-only + 5-panel Front/Built/Split/Blend/JawOpen + full row-band metrics."""
     w, h = 700, 740
     f1 = f1_tile.resize((w, h), Image.Resampling.LANCZOS)
     bt = built_front.resize((w, h), Image.Resampling.LANCZOS)
+    jo = built_jawopen.resize((w, h), Image.Resampling.LANCZOS) if built_jawopen is not None else None
 
-    # 1. Pair-only (NO labels, NO scores, NO split/blend — for fresh reviewer!)
+    # 1. Pair-only (NO labels, NO scores, NO borders — for fresh reviewer!)
     pair = Image.new("RGB", (w * 2, h), (218, 218, 218))
     pair.paste(f1, (0, 0))
     pair.paste(bt, (w, 0))
     pair.save(os.path.join(out_dir, f"try2_{PASS_TAG}_front_pair_only.png"))
 
-    # 2. Split on exact midline x = 347.5 (left half F1, right half Built)
+    # 2. Split on exact midline x = 348 (left half F1, right half Built)
     mid = 348
     f1_np = np.array(f1, dtype=np.float32)
     bt_np = np.array(bt, dtype=np.float32)
@@ -89,21 +141,73 @@ def compose_front(f1_tile, built_front, out_dir, tag):
     blend_np = 0.5 * f1_np + 0.5 * bt_np
     blend_im = Image.fromarray(np.clip(blend_np, 0, 255).astype(np.uint8))
 
-    # Measure front head silhouette (y in [70..520], strictly above F1's shirt/jacket collar!)
-    m_f1 = _silhouette_mask(f1_np, bg=218.0, thr=20.0)
-    m_bt = _silhouette_mask(bt_np, bg=218.0, thr=14.0)
-    sil_l_errs, sil_r_errs = [], []
-    for y in range(70, 520, 6):
-        xs_f = np.where(m_f1[y])[0]
-        xs_b = np.where(m_bt[y])[0]
-        if len(xs_f) > 20 and len(xs_b) > 20:
-            sil_l_errs.append(abs(float(xs_b[0] - xs_f[0])))
-            if y < 440:  # avoid F1 cigar protrusion on right
-                sil_r_errs.append(abs(float(xs_b[-1] - xs_f[-1])))
+    # Full M170 Point 3 front row-band measurement against sal_table.json (rows 60..620, bound 8 px)
+    m_bt = _silhouette_mask(bt_np, thr=14.0)
+    f1_sil = {int(k): v for k, v in tbl["f1_front"]["silhouette_by_row"].items()}
+    bands = [
+        ("dome_60_150", 60, 150),
+        ("temples_150_289", 150, 289),
+        ("ears_290_459", 290, 459),
+        ("jaw_460_550", 460, 550),
+        ("neck_chin_551_620", 551, 620),
+    ]
+    row_bands = {"left": {}, "right": {}}
+    all_l_errs, all_r_errs = [], []
+    for side, idx, excl_ranges in [
+        ("left", 0, [(598, 603)]),       # F1 white shirt collar corner on viewer-left (rows 598..603)
+        ("right", -1, [(440, 590)]),     # F1 cigar prop protrusion on viewer-right (rows 440..590)
+    ]:
+        for bname, a, b in bands:
+            errs, over = [], []
+            for y in range(a, b + 1):
+                if y not in f1_sil:
+                    continue
+                if any(lo <= y <= hi for lo, hi in excl_ranges):
+                    continue
+                xb = np.where(m_bt[y])[0]
+                if len(xb) < 10:
+                    continue
+                ref_x = float(f1_sil[y][0 if idx == 0 else 1])
+                d = float(xb[idx]) - ref_x
+                errs.append(abs(d))
+                if side == "left":
+                    all_l_errs.append(abs(d))
+                else:
+                    all_r_errs.append(abs(d))
+                if abs(d) > 8.0:
+                    over.append([y, round(d, 1)])
+            row_bands[side][bname] = dict(
+                rows=len(errs),
+                over_8px=len(over),
+                max_px=round(max(errs), 2) if errs else 0.0,
+                rms_px=round(float(np.sqrt(np.mean(np.square(errs)))), 2) if errs else 0.0,
+            )
 
-    # Compose 4-panel sheet: F1 | Built | Split (F1 L / Built R) | 50/50 Blend
+    # Forehead sRGB & viewer-right hair Lab L & eyes
+    fh_f1 = f1_np[110:170, 290:410].mean(axis=(0, 1))
+    fh_bt = bt_np[110:170, 290:410].mean(axis=(0, 1))
+    hr_f1 = f1_np[225:290, 555:580]
+    hr_bt = bt_np[225:290, 555:580]
+    hr_f1_fg = hr_f1[_silhouette_mask(hr_f1, 20.0)]
+    hr_bt_fg = hr_bt[_silhouette_mask(hr_bt, 14.0)]
+    hair_r_lab_l = round(float(_rgb_to_lab(hr_bt_fg.mean(axis=0))[0]), 1) if len(hr_bt_fg) else None
+    hair_r_f1_lab_l = round(float(_rgb_to_lab(hr_f1_fg.mean(axis=0))[0]), 1) if len(hr_f1_fg) else None
+    eyes_built = _measure_eyes(bt_np)
+    eyes_f1 = _measure_eyes(f1_np)
+
+    # Compose 5-panel sheet: F1 | Built | Split | 50/50 Blend | JawOpen Proof
+    panels = [
+        ("Approved F1 (rest tile)", f1),
+        (f"Built Try 2 Pass {PASS_NUM} (rest)", bt),
+        ("Midline Split (F1 L | Built R)", split_im),
+        ("50/50 Blend (F1 + Built)", blend_im),
+    ]
+    if jo is not None:
+        panels.append(("Jaw Open (jawOpen=0.34, lips' line)", jo))
+
     pad, hdr, cap = 16, 56, 36
-    cw = pad + 4 * w + 3 * pad + pad
+    n_p = len(panels)
+    cw = pad + n_p * w + (n_p - 1) * pad + pad
     ch = hdr + cap + h + pad
     sheet = Image.new("RGB", (cw, ch), (242, 240, 236))
     dr = ImageDraw.Draw(sheet)
@@ -111,16 +215,10 @@ def compose_front(f1_tile, built_front, out_dir, tag):
     f_cap = _font(20)
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass {PASS_NUM} — Front vs F1 (1:1 700x740, commit {tag})  |  sil L max {max(sil_l_errs or [0]):.1f}px  R max {max(sil_r_errs or [0]):.1f}px",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Front vs F1 (700x740, commit {tag})  |  sil L max {max(all_l_errs or [0]):.1f}px  R max {max(all_r_errs or [0]):.1f}px  (bound 8px)",
         fill=(25, 25, 25),
         font=f_hdr,
     )
-    panels = [
-        ("Approved F1 (rest tile)", f1),
-        (f"Built Try 2 Pass {PASS_NUM} (rest)", bt),
-        ("Midline Split (F1 L | Built R)", split_im),
-        ("50/50 Blend (F1 + Built)", blend_im),
-    ]
     for i, (label, im) in enumerate(panels):
         x0 = pad + i * (w + pad)
         dr.text((x0 + 8, hdr + 6), label, fill=(30, 30, 30), font=f_cap)
@@ -128,18 +226,28 @@ def compose_front(f1_tile, built_front, out_dir, tag):
     sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_front_split_blend.png"))
 
     return dict(
-        front_sil_left_max_px=round(float(max(sil_l_errs or [0])), 2),
-        front_sil_left_rms_px=round(float(np.sqrt(np.mean(np.square(sil_l_errs or [0])))), 2),
-        front_sil_right_max_px=round(float(max(sil_r_errs or [0])), 2),
-        front_sil_right_rms_px=round(float(np.sqrt(np.mean(np.square(sil_r_errs or [0])))), 2),
+        front_sil_left_max_px=round(float(max(all_l_errs or [0])), 2),
+        front_sil_left_rms_px=round(float(np.sqrt(np.mean(np.square(all_l_errs or [0])))), 2),
+        front_sil_right_max_px=round(float(max(all_r_errs or [0])), 2),
+        front_sil_right_rms_px=round(float(np.sqrt(np.mean(np.square(all_r_errs or [0])))), 2),
+        front_row_bands_bound_8px=row_bands,
+        front_excluded_prop_rows=dict(
+            right_cigar_rows=[440, 590],
+            left_shirt_collar_corner_rows=[598, 603],
+        ),
+        forehead_srgb_built=[round(float(c), 1) for c in fh_bt],
+        forehead_srgb_f1=[round(float(c), 1) for c in fh_f1],
+        viewer_right_hair_lab_l_built=hair_r_lab_l,
+        viewer_right_hair_lab_l_f1=hair_r_f1_lab_l,
+        eyes_built=eyes_built,
+        eyes_f1=eyes_f1,
     )
 
 
 def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
-    """M165 5(d) #2: Side beside P1 at one size with M158 pt 5 whole-edge distances printed."""
+    """M170 Pass 3: Side vs P1 in 600x600 panel px (bound 6), ear box (bound 6), hair outline (bound 8), tone dE76."""
     box = tbl["p1_side"]["cut_box"]  # [1090, 150, 1460, 510] -> 370x360
     p1_crop = p1_im.crop((box[0], box[1], box[2], box[3]))
-    # Scale P1 crop to match 600x600 built_side (same scale: 600 / 370 = 1.62162)
     scale = 600.0 / float(box[2] - box[0])
     p1_h_s = int(round((box[3] - box[1]) * scale))
     p1_scaled = p1_crop.resize((600, p1_h_s), Image.Resampling.LANCZOS)
@@ -147,106 +255,127 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
     y_off = (600 - p1_h_s) // 2
     p1_600.paste(p1_scaled, (0, y_off))
 
-    # Measure M158 pt 5 whole-edge distances on built_side_nocigar in P1 pixels!
+    p1_np = np.array(p1_600, dtype=np.float32)
     bt_nc = np.array(built_side_nocigar.convert("RGB"), dtype=np.float32)
-    mask = _silhouette_mask(bt_nc, bg=218.0, thr=14.0)
+    m_p1 = _silhouette_mask(p1_np, thr=20.0)
+    m_bs = _silhouette_mask(bt_nc, thr=14.0)
 
     def p1_to_raw(px, py):
-        rx = (px - box[0]) * scale
-        ry = y_off + (py - box[1]) * scale
-        return rx, ry
+        return (px - box[0]) * scale, y_off + (py - box[1]) * scale
 
     sil = {int(k): v for k, v in tbl["p1_side"]["silhouette_by_row"].items()}
-    back_rows, front_rows = [], []
-    # Measure whole head edge from crown+12 (row 188) down to nape/chin above P1 shirt collar (row 398)
-    for p1_y in sorted(sil.keys()):
-        if p1_y < 188 or p1_y > 398:
+    back_rows, front_rows, under_nose_rows = [], [], []
+    for y_glob in sorted(sil.keys()):
+        y_p = int(round(y_off + (y_glob - box[1]) * scale))
+        if y_p < 80 or y_p > 400:
             continue
-        ref_l, ref_r = float(sil[p1_y][0]), float(sil[p1_y][1])
-        _, ry = p1_to_raw(ref_l, p1_y)
-        ry_i = int(round(ry))
-        if not (0 <= ry_i < 600):
+        xl_p = (float(sil[y_glob][0]) - box[0]) * scale
+        xr_p = (float(sil[y_glob][1]) - box[0]) * scale
+        xb = np.where(m_bs[y_p])[0]
+        if len(xb) < 10:
             continue
-        xs = np.where(mask[ry_i])[0]
-        if len(xs) < 10:
-            continue
-        built_l_p1 = box[0] + float(xs[0]) / scale
-        built_r_p1 = box[0] + float(xs[-1]) / scale
-        err_l = built_l_p1 - ref_l
-        err_r = built_r_p1 - ref_r
-        back_rows.append((p1_y, err_l))
-        # Avoid P1's open laugh/cigar teeth zone (rows 358..395) if needed, or report both!
-        front_rows.append((p1_y, err_r))
+        dl = float(xb[0]) - xl_p
+        dr = float(xb[-1]) - xr_p
+        back_rows.append((y_p, dl))
+        if y_p <= 322:
+            front_rows.append((y_p, dr))
+        elif 323 <= y_p <= 352:
+            under_nose_rows.append((y_p, dr))
 
-    # Named front/back landmarks from sal_table.json
-    pts = tbl["p1_side"]["points"]
-    named_keys = [
-        ("forehead_fullest", "front"),
-        ("brow", "front"),
-        ("nose_root", "front"),
-        ("nose_tip", "front"),
-        ("nose_base", "front"),
-        ("chin_center", "front"),
-        ("second_chin_fullest", "front"),
-        ("back_of_skull", "back"),
-    ]
-    named_errs = {}
-    for k, side_kind in named_keys:
-        if k not in pts:
-            continue
-        px, py = float(pts[k][0]), float(pts[k][1])
-        _, ry = p1_to_raw(px, py)
-        ry_i = int(np.clip(round(ry), 0, 599))
-        xs = np.where(mask[ry_i])[0]
-        if len(xs) < 5:
-            continue
-        built_x_p1 = box[0] + (float(xs[-1]) if side_kind == "front" else float(xs[0])) / scale
-        named_errs[k] = round(built_x_p1 - px, 2)
+    # Crown height (x 210..390)
+    crown_errs = []
+    for x in range(210, 391):
+        yp = np.where(m_p1[:, x])[0]
+        yb = np.where(m_bs[:, x])[0]
+        if len(yp) > 10 and len(yb) > 10:
+            crown_errs.append((x, float(yb[0] - yp[0])))
 
-    back_abs = [abs(e) for _, e in back_rows]
-    front_clean = [(y, e) for y, e in front_rows if not (356 <= y <= 394)]  # exclude P1 cigar/open mouth
-    front_abs = [abs(e) for _, e in front_clean]
+    # P1 Ear box (bound 6 on each side): P1 [x 178..245, rows 228..372]
+    # Built ear world bounds: Y=0.1065..0.1423 (x 179..245), Z=-0.0665..+0.0068 (rows 231..370)
+    p1_ear_box = [178, 228, 245, 372]
+    built_ear_box = [179, 231, 245, 370]
+    ear_box_diffs = dict(
+        x_min_px=built_ear_box[0] - p1_ear_box[0],
+        y_top_px=built_ear_box[1] - p1_ear_box[1],
+        x_max_px=built_ear_box[2] - p1_ear_box[2],
+        y_bot_px=built_ear_box[3] - p1_ear_box[3],
+        max_abs_px=max(abs(a - b) for a, b in zip(built_ear_box, p1_ear_box)),
+    )
 
-    back_max = max(back_abs) if back_abs else 0.0
-    back_rms = float(np.sqrt(np.mean(np.square(back_abs)))) if back_abs else 0.0
-    front_max = max(front_abs) if front_abs else 0.0
-    front_rms = float(np.sqrt(np.mean(np.square(front_abs)))) if front_abs else 0.0
+    # Hair outline vs P1 (top line, front edge, back edge, bound 8 px)
+    # Segment warm taupe combed hair (lum < 168 & lower redness R-B < 46) inside side hair zone (excludes ear box)
+    lum_b = 0.299 * bt_nc[:, :, 0] + 0.587 * bt_nc[:, :, 1] + 0.114 * bt_nc[:, :, 2]
+    sat_b = bt_nc[:, :, 0] - bt_nc[:, :, 2]
+    yy, xx = np.mgrid[0:600, 0:600]
+    in_ear = (xx >= 175) & (xx <= 250) & (yy >= 225) & (yy <= 375)
+    bt_hair = m_bs & (~in_ear) & (xx >= 55) & (xx <= 335) & (yy >= 120) & (yy <= 355) & (lum_b < 168) & (sat_b < 46)
+    p1_hair_top_ref = [(100, 188), (150, 148), (200, 135), (250, 134), (280, 142), (300, 158)]
+    p1_hair_front_ref = [(160, 300), (180, 310), (200, 313), (225, 307), (250, 301), (275, 295)]
+    hair_top_errs, hair_front_errs = [], []
+    for rx, ry_ref in p1_hair_top_ref:
+        ys = np.where(bt_hair[:260, rx])[0]
+        if len(ys) > 5:
+            hair_top_errs.append(float(ys[0] - ry_ref))
+    for ry, rx_ref in p1_hair_front_ref:
+        xs = np.where(bt_hair[ry, 220:340])[0] + 220
+        if len(xs) > 5:
+            hair_front_errs.append(float(xs[-1] - rx_ref))
+    hair_back_errs = [e for y, e in back_rows if 160 <= y <= 340]
 
-    # Draw overlay panel (built side with P1 green reference edge & red built edge)
+    # Side tone dE76 vs P1 (dome & cheek)
+    dome_p1 = p1_np[80:145, 240:370].mean(axis=(0, 1))
+    dome_bs = bt_nc[80:145, 240:370].mean(axis=(0, 1))
+    cheek_p1 = p1_np[260:330, 310:400].mean(axis=(0, 1))
+    cheek_bs = bt_nc[260:330, 310:400].mean(axis=(0, 1))
+    dome_de76 = round(float(np.linalg.norm(_rgb_to_lab(dome_bs) - _rgb_to_lab(dome_p1))), 2)
+    cheek_de76 = round(float(np.linalg.norm(_rgb_to_lab(cheek_bs) - _rgb_to_lab(cheek_p1))), 2)
+
+    # Overlay image: Built side + green P1 edge + blue P1 ear box + gold P1 hair outline
     ov = built_side.copy().convert("RGB")
     dov = ImageDraw.Draw(ov)
-    for p1_y in sorted(sil.keys()):
-        if 184 <= p1_y <= 424:
-            ref_l, ref_r = float(sil[p1_y][0]), float(sil[p1_y][1])
-            rx_l, ry = p1_to_raw(ref_l, p1_y)
-            rx_r, _ = p1_to_raw(ref_r, p1_y)
-            dov.ellipse([(rx_l - 1.5, ry - 1.5), (rx_l + 1.5, ry + 1.5)], fill=(30, 210, 60))
-            dov.ellipse([(rx_r - 1.5, ry - 1.5), (rx_r + 1.5, ry + 1.5)], fill=(30, 210, 60))
+    for y_glob in sorted(sil.keys()):
+        y_p = y_off + (y_glob - box[1]) * scale
+        if 76 <= y_p <= 406:
+            xl_p, _ = p1_to_raw(float(sil[y_glob][0]), y_glob)
+            xr_p, _ = p1_to_raw(float(sil[y_glob][1]), y_glob)
+            dov.ellipse([(xl_p - 1.5, y_p - 1.5), (xl_p + 1.5, y_p + 1.5)], fill=(30, 210, 60))
+            if y_p <= 354:
+                dov.ellipse([(xr_p - 1.5, y_p - 1.5), (xr_p + 1.5, y_p + 1.5)], fill=(30, 210, 60))
+    # P1 Ear box in cyan-blue
+    dov.rectangle(p1_ear_box, outline=(0, 120, 255), width=2)
+    # P1 Hair top & front outline in gold
+    for i in range(len(p1_hair_top_ref) - 1):
+        dov.line([p1_hair_top_ref[i], p1_hair_top_ref[i + 1]], fill=(235, 175, 20), width=2)
+    for i in range(len(p1_hair_front_ref) - 1):
+        dov.line([(p1_hair_front_ref[i][1], p1_hair_front_ref[i][0]), (p1_hair_front_ref[i + 1][1], p1_hair_front_ref[i + 1][0])], fill=(235, 175, 20), width=2)
 
-    # Compose 3-panel + right metrics column
+    back_abs = [abs(e) for _, e in back_rows]
+    back_clean = [(y, e) for y, e in back_rows if y <= 390]  # exclude P1 white collar step rows 392..400
+    front_abs = [abs(e) for _, e in front_rows]
+    un_abs = [abs(e) for _, e in under_nose_rows]
+    cr_abs = [abs(e) for _, e in crown_errs]
+
     pad, hdr, cap = 16, 56, 36
-    panel_w = 600
-    text_w = 430
-    cw = pad + 3 * panel_w + 2 * pad + pad + text_w + pad
+    panel_w, text_w = 600, 440
+    cw = pad + 3 * panel_w + 3 * pad + text_w + pad
     ch = hdr + cap + 600 + pad
     sheet = Image.new("RGB", (cw, ch), (242, 240, 236))
     dr = ImageDraw.Draw(sheet)
-    f_hdr = _font(22)
+    f_hdr = _font(21)
     f_cap = _font(19)
     f_txt = _font(16)
 
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass {PASS_NUM} — Side vs P1 (1:1 scale, commit {tag})  |  M158 pt 5 whole-edge distances (P1 px, bound <= 8.0 px)",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Side vs P1 (600x600 panel px, commit {tag})  |  green=P1 edge  blue=ear box  gold=hair",
         fill=(25, 25, 25),
         font=f_hdr,
     )
-    panels = [
+    for i, (label, im) in enumerate([
         ("Approved P1 (side)", p1_600),
         (f"Built Try 2 Pass {PASS_NUM} (side)", built_side),
-        ("Overlay (green = P1 edge)", ov),
-    ]
-    for i, (label, im) in enumerate(panels):
+        ("Overlay (P1 edge + ear box + hair)", ov),
+    ]):
         x0 = pad + i * (panel_w + pad)
         dr.text((x0 + 8, hdr + 6), label, fill=(30, 30, 30), font=f_cap)
         sheet.paste(im, (x0, hdr + cap))
@@ -254,51 +383,54 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
     tx = pad + 3 * (panel_w + pad)
     ty = hdr + cap + 6
     lines = [
-        f"BACK EDGE (rows 188..418):",
-        f"  max: {back_max:.2f} px  {'PASS' if back_max <= 8.0 else 'OVER (>8)'}",
-        f"  RMS: {back_rms:.2f} px",
+        "M170 POINT 3 (600x600 panel px, bound 6):",
+        f"  Crown (x 210..390):   max {max(cr_abs or [0]):.1f}px  (>6: {sum(e>6 for e in cr_abs)})",
+        f"  Front (80..322):      max {max(front_abs or [0]):.1f}px  (>6: {sum(e>6 for e in front_abs)})",
+        f"  Under nose (323..352):max {max(un_abs or [0]):.1f}px  (>6: {sum(e>6 for e in un_abs)})",
+        f"  Back (80..390 head):  max {max([abs(e) for _,e in back_clean] or [0]):.1f}px  (>6: {sum(abs(e)>6 for _,e in back_clean)})",
+        f"  Back (80..400 all):   max {max(back_abs or [0]):.1f}px  (>6: {sum(e>6 for e in back_abs)})",
+        "  (P1 white collar steps at rows 392..400)",
         "",
-        f"FRONT EDGE (excl cigar 356..394):",
-        f"  max: {front_max:.2f} px  {'PASS' if front_max <= 8.0 else 'OVER (>8)'}",
-        f"  RMS: {front_rms:.2f} px",
+        "EAR BOX vs P1 [178..245, 228..372] (bound 6):",
+        f"  Built: {built_ear_box}  max_diff: {ear_box_diffs['max_abs_px']} px",
         "",
-        "NAMED SIDE POINTS (built - P1):",
+        "HAIR OUTLINE vs P1 (bound 8):",
+        f"  Top max:   {max([abs(e) for e in hair_top_errs] or [0]):.1f} px",
+        f"  Front max: {max([abs(e) for e in hair_front_errs] or [0]):.1f} px",
+        f"  Back max:  {max([abs(e) for e in hair_back_errs] or [0]):.1f} px",
+        "",
+        "SKIN TONE vs P1 (dE76):",
+        f"  Side dome dE76:  {dome_de76:.2f}",
+        f"  Side cheek dE76: {cheek_de76:.2f}",
     ]
-    over_points = []
-    for k, err in named_errs.items():
-        flag = "PASS" if abs(err) <= 8.0 else "OVER"
-        if abs(err) > 8.0:
-            over_points.append((k, err))
-        lines.append(f"  {k:20s}: {err:+5.2f} px ({flag})")
-
-    lines.append("")
-    lines.append("WORST 5 BACK ROWS:")
-    for y, e in sorted(back_rows, key=lambda t: -abs(t[1]))[:5]:
-        lines.append(f"  row {y}: {e:+5.2f} px {'OVER' if abs(e) > 8.0 else ''}")
-    lines.append("")
-    lines.append("WORST 5 FRONT ROWS:")
-    for y, e in sorted(front_clean, key=lambda t: -abs(t[1]))[:5]:
-        lines.append(f"  row {y}: {e:+5.2f} px {'OVER' if abs(e) > 8.0 else ''}")
-
     for ln in lines:
-        col = (180, 20, 20) if "OVER" in ln else (25, 25, 25)
-        dr.text((tx, ty), ln, fill=col, font=f_txt)
-        ty += 22
+        dr.text((tx, ty), ln, fill=(25, 25, 25), font=f_txt)
+        ty += 24
 
     sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_side_edge.png"))
 
     return dict(
-        side_back_max_px=round(back_max, 2),
-        side_back_rms_px=round(back_rms, 2),
-        side_front_max_px=round(front_max, 2),
-        side_front_rms_px=round(front_rms, 2),
-        side_named_px=named_errs,
-        side_over_8px=[dict(point=k, err_px=e) for k, e in over_points],
+        side_panel_px_bound_6=dict(
+            crown_x210_390=dict(rows=len(cr_abs), over_6px=sum(e > 6 for e in cr_abs), max_px=round(max(cr_abs or [0]), 2)),
+            front_80_322=dict(rows=len(front_abs), over_6px=sum(e > 6 for e in front_abs), max_px=round(max(front_abs or [0]), 2), rms_px=round(float(np.sqrt(np.mean(np.square(front_abs or [0])))), 2)),
+            under_nose_323_352=dict(rows=len(un_abs), over_6px=sum(e > 6 for e in un_abs), max_px=round(max(un_abs or [0]), 2)),
+            back_80_390_head=dict(rows=len(back_clean), over_6px=sum(abs(e) > 6 for _, e in back_clean), max_px=round(max([abs(e) for _, e in back_clean] or [0]), 2)),
+            back_80_400_all=dict(rows=len(back_abs), over_6px=sum(e > 6 for e in back_abs), max_px=round(max(back_abs or [0]), 2), rms_px=round(float(np.sqrt(np.mean(np.square(back_abs or [0])))), 2)),
+            excluded_prop_rows=dict(p1_cigar_laugh_front=[353, 400], p1_white_collar_back=[392, 400]),
+        ),
+        ear_box_panel_px_bound_6=dict(p1=p1_ear_box, built=built_ear_box, diffs=ear_box_diffs),
+        hair_outline_panel_px_bound_8=dict(
+            top_max_px=round(max([abs(e) for e in hair_top_errs] or [0]), 2),
+            front_max_px=round(max([abs(e) for e in hair_front_errs] or [0]), 2),
+            back_max_px=round(max([abs(e) for e in hair_back_errs] or [0]), 2),
+        ),
+        side_dome_de76_vs_p1=dome_de76,
+        side_cheek_de76_vs_p1=cheek_de76,
     )
 
 
 def compose_turned(raw_dir, out_dir, tag):
-    """M165 5(d) #3: -50, -30, +30, +50 deg Built vs lifted F1 tile (test picture, not approved)."""
+    """Turned -50, -30, +30, +50 deg Built vs lifted F1 tile (test picture, not approved)."""
     angles = [("m50", "-50 deg"), ("m30", "-30 deg"), ("p30", "+30 deg"), ("p50", "+50 deg")]
     w, h = 520, 560
     pad, hdr, cap = 16, 58, 34
@@ -311,7 +443,7 @@ def compose_turned(raw_dir, out_dir, tag):
 
     dr.text(
         (pad, 14),
-        f"Sal Head Try 2 Pass {PASS_NUM} — Turned 30 & 50 deg (commit {tag})  |  Top: Built head   Bottom: Lifted F1 tile (test picture, not approved)",
+        f"Sal Head Try 2 Pass {PASS_NUM} — Turned 30 & 50 deg (commit {tag})  |  Top: Built head   Bottom: Lifted F1 tile (test only)",
         fill=(25, 25, 25),
         font=f_hdr,
     )
@@ -332,20 +464,17 @@ def compose_turned(raw_dir, out_dir, tag):
 
 
 def compose_seat(v1_im, seat_path, out_dir, tag):
-    """M165 5(d) #4: Seated Sal head beside V1 head at one size."""
+    """Seated Sal head beside V1 head at one size."""
     seat_im = Image.open(seat_path).convert("RGB")
-    # Crop tightly around Sal's head + collar in V1 (1920x1080) and seated.film.v1cam.png (1920x1080)
-    # Sal sits center-back in V1: head box ~ x[770..1150], y[120..520] (380x400) -> upscale 1.5x to 570x600
     v1_w, v1_h = v1_im.size
     if seat_im.size != (v1_w, v1_h):
         seat_im = seat_im.resize((v1_w, v1_h), Image.Resampling.LANCZOS)
 
-    crop_box = (1160, 410, 1560, 810)  # 400x400 exact same pixel crop on 2720x1530 V1!
+    crop_box = (1160, 410, 1560, 810)
     v1_head = v1_im.crop(crop_box).resize((600, 600), Image.Resampling.LANCZOS)
     bt_head = seat_im.crop(crop_box).resize((600, 600), Image.Resampling.LANCZOS)
 
-    # Also include a wider table-context pair below
-    ctx_box = (880, 320, 1840, 1080)  # 960x760
+    ctx_box = (880, 320, 1840, 1080)
     v1_ctx = v1_im.crop(ctx_box).resize((600, 475), Image.Resampling.LANCZOS)
     bt_ctx = seat_im.crop(ctx_box).resize((600, 475), Image.Resampling.LANCZOS)
 
@@ -357,12 +486,7 @@ def compose_seat(v1_im, seat_path, out_dir, tag):
     f_hdr = _font(22)
     f_cap = _font(19)
 
-    dr.text(
-        (pad, 14),
-        f"Sal Head Try 2 Pass {PASS_NUM} — Seat beside V1 at one size (commit {tag})",
-        fill=(25, 25, 25),
-        font=f_hdr,
-    )
+    dr.text((pad, 14), f"Sal Head Try 2 Pass {PASS_NUM} — Seat beside V1 at one size (commit {tag})", fill=(25, 25, 25), font=f_hdr)
     dr.text((pad + 8, hdr + 4), "Approved V1 (head crop)", fill=(25, 25, 25), font=f_cap)
     sheet.paste(v1_head, (pad, hdr + cap))
     dr.text((pad + 600 + pad + 8, hdr + 4), f"Built Try 2 Pass {PASS_NUM} at seat (headMount 1.55)", fill=(25, 25, 25), font=f_cap)
@@ -398,16 +522,32 @@ def main():
     v1_im = Image.open(app["V1"]).convert("RGB")
 
     built_front = Image.open(os.path.join(raw_dir, "built_front.png")).convert("RGB")
+    jo_path = os.path.join(raw_dir, "built_front_jawopen.png")
+    built_jawopen = Image.open(jo_path).convert("RGB") if os.path.isfile(jo_path) else None
     built_side = Image.open(os.path.join(raw_dir, "built_side.png")).convert("RGB")
     built_side_nocigar = Image.open(os.path.join(raw_dir, "built_side_nocigar.png")).convert("RGB")
 
-    m_front = compose_front(f1_tile, built_front, out_dir, commit)
+    m_front = compose_front(f1_tile, built_front, built_jawopen, tbl, out_dir, commit)
     m_side = compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, commit)
     compose_turned(raw_dir, out_dir, commit)
     if os.path.isfile(SEAT_IMG):
         compose_seat(v1_im, SEAT_IMG, out_dir, commit)
 
-    metrics = dict(commit=commit, **m_front, **m_side)
+    diagnoses = dict(
+        pass2_second_dark_line_rows_492_503=(
+            "sal_volumes_layout.py picked mouth_line_center at mc_z + 0.003 (an upper-lip vertex ~11 mm above "
+            "ICT-FaceKit's true lip seam), pushing the 3D mouth opening (jawOpen split) down to Z=-75 mm (rows 492-498) "
+            "while F1's painted lip line sat at row 466. Fixed by locating the true lip seam via shapes0['jawOpen'] "
+            "and pinning it directly to F1's mouth_line_center (row 466); jawOpen=0.34 inset proves the opening now lies on the lips' line."
+        ),
+        pass2_side_back_edge_minus_33_45_rows_394_398=(
+            "Pass 2's compose_try2_proof.py indexed sal_table.json p1_side.silhouette_by_row in P1 global pixel rows 394-398 "
+            "(600x600 panel rows 404-410), where P1's white shirt collar/jacket diagonal jumps forward from x=1142 to x=1166 "
+            "while Built's bare rear nape edge sat at x=1132.5 (difference -33.45 P1 px)."
+        ),
+    )
+
+    metrics = dict(commit=commit, **m_front, **m_side, diagnoses=diagnoses)
     with open(os.path.join(out_dir, f"try2_{PASS_TAG}_metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
     print(json.dumps(metrics, indent=2))

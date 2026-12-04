@@ -95,13 +95,17 @@ def add_f1_soft_lights():
         ob.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return ob
 
-    key = add_area("Key", (0.26, -1.25, 0.45), (0.0, 0.0, -0.02), energy=19.0, size=1.15)
+    # M170 Pass 3 (4a & 4g): Balanced studio light so forehead matches F1 sRGB ~[223, 186, 167]
+    # (never burnt out to 255!) and side dome/cheek match P1 cleanly; crisp corneal catchlight in iris.
+    key = add_area("Key", (0.26, -1.25, 0.42), (0.0, 0.0, -0.02), energy=13.0, size=1.20)
     key.visible_glossy = False
-    fill = add_area("Fill", (-0.55, -1.10, 0.15), (0.0, 0.0, -0.02), energy=12.5, size=1.20)
+    fill = add_area("Fill", (-0.65, -1.05, 0.16), (0.0, 0.0, -0.02), energy=9.2, size=1.25)
     fill.visible_glossy = False
-    rim = add_area("Rim", (-0.45, 0.70, 0.45), (0.0, 0.04, 0.0), energy=7.5, size=0.90)
+    side_fill = add_area("SideFill", (-1.20, 0.10, 0.26), (0.0, 0.06, -0.01), energy=6.5, size=1.10)
+    side_fill.visible_glossy = False
+    rim = add_area("Rim", (-0.45, 0.70, 0.45), (0.0, 0.04, 0.0), energy=6.0, size=0.90)
     rim.visible_glossy = False
-    catch = add_area("Catchlight", (0.22, -0.90, 0.34), (0.0, 0.0, 0.0), energy=1.6, size=0.065)
+    catch = add_area("Catchlight", (0.16, -0.88, 0.16), (0.0, 0.0, 0.0), energy=8.0, size=0.095)
     catch.visible_diffuse = False
 
 
@@ -138,12 +142,12 @@ def make_cam(name, loc, target, lens=120.0, ortho_scale=None):
 
 def main():
     clear_scene()
-    setup_render(700, 740, bg_srgb=218, ambient_strength=0.28, samples=SAMPLES)
+    setup_render(700, 740, bg_srgb=218, ambient_strength=0.22, samples=SAMPLES)
     add_f1_soft_lights()
     objs = import_sal_head(FILM_GLB)
     sc = bpy.context.scene
 
-    # 1. Exact F1 front camera (700x740, pupils-on-pupils, sensor_fit=HORIZONTAL, zero stretch)
+    # 1. Exact F1 front camera (700x740, pupils-on-pupils at F1's true 188.2 px iris-front spacing!)
     eL = objs["eyeball_L"]
     eR = objs["eyeball_R"]
     cL = np.array(eL.matrix_world.translation, dtype=np.float64)
@@ -153,22 +157,40 @@ def main():
     mid_x_3d = 0.5 * (v_left[0] + v_right[0])
     mid_y_3d = 0.5 * (v_left[1] + v_right[1])
     mid_z_3d = 0.5 * (v_left[2] + v_right[2])
+    # Measure camera scale at the iris front plane (mid_y_3d - r_eye) so rendered iris centers are ~188 px apart
+    iris_front_y = mid_y_3d - 0.0217
 
-    f1_ipd_px = 197.0
-    f1_mid_x = 347.5
-    f1_pupil_y = 285.0
+    f1_ipd_px = 188.2
+    f1_mid_x = 347.4
+    f1_pupil_y = 286.5
     front_span_x = ipd_3d * (700.0 / f1_ipd_px)
     front_cam_d = front_span_x * (120.0 / 36.0)
     mpp_front = front_span_x / 700.0
     cam_x = mid_x_3d - (f1_mid_x - 350.0) * mpp_front
     cam_z = mid_z_3d + (f1_pupil_y - 370.0) * mpp_front
-    cam_y = mid_y_3d - front_cam_d
+    cam_y = iris_front_y - front_cam_d
 
     cam_front = make_cam("FrontCam", (cam_x, cam_y, cam_z), (cam_x, mid_y_3d, cam_z), lens=120.0)
     sc.render.resolution_x = 700
     sc.render.resolution_y = 740
     sc.render.filepath = os.path.join(OUT_RAW, "built_front.png")
     bpy.ops.render.render(write_still=True)
+
+    # 1b. M170 Pass 3 (4c): Jaw-open proof render (jawOpen = 0.34) showing mouth opening cleanly on lips' line
+    head = objs["head"]
+    if head.data.shape_keys and "jawOpen" in head.data.shape_keys.key_blocks:
+        head.data.shape_keys.key_blocks["jawOpen"].value = 0.34
+        if "sal_cigarClench" in head.data.shape_keys.key_blocks:
+            head.data.shape_keys.key_blocks["sal_cigarClench"].value = 0.0
+        if "cigar" in objs:
+            objs["cigar"].hide_render = True
+        sc.render.filepath = os.path.join(OUT_RAW, "built_front_jawopen.png")
+        bpy.ops.render.render(write_still=True)
+        head.data.shape_keys.key_blocks["jawOpen"].value = 0.0
+        if "sal_cigarClench" in head.data.shape_keys.key_blocks:
+            head.data.shape_keys.key_blocks["sal_cigarClench"].value = 1.0
+        if "cigar" in objs:
+            objs["cigar"].hide_render = False
 
     # 2. Exact P1 side ortho camera (600x600 matching sal_volumes.py / sal_table.json)
     # Sal's right profile (looking from -X toward +X, face points right, matching P1!)

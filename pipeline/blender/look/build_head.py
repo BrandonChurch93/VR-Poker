@@ -1255,14 +1255,10 @@ def cigar_mesh(c, axis):
     stations = [
         (-c["insideM"], 0.45, "wrap", 0.0),
         (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap", 0.0),
-        (L * 0.22, 1.00, "wrap", 0.0),
-        (L * 0.22, 1.06, "band_gold", 0.0),
-        (L * 0.255, 1.06, "band_gold", 0.0),
-        (L * 0.260, 1.06, "band_white", 0.0),
-        (L * 0.345, 1.06, "band_white", 0.0),
-        (L * 0.350, 1.06, "band_gold", 0.0),
-        (L * 0.385, 1.06, "band_gold", 0.0),
-        (L * 0.385, 1.00, "wrap", 0.0),
+        (L * 0.24, 1.00, "wrap", 0.0),
+        (L * 0.24, 1.05, "band_gold", 0.0),
+        (L * 0.35, 1.05, "band_gold", 0.0),
+        (L * 0.35, 1.00, "wrap", 0.0),
         (L - 0.0092, 1.00, "wrap", 0.0),
         (L - 0.0086, 0.992, "char", -0.01),
         (L - 0.0060, 0.972, "char_ash", -0.35),
@@ -1459,7 +1455,7 @@ def build_objects(H, names, one_material=False, extra=None):
                 if th < ia * 1.15:
                     # Smooth corneal dome without derivative kink at iris rim so catchlight reflects cleanly (F1)
                     u_dome = min(1.0, th / (ia * 1.15))
-                    bulge = 0.0006 * (math.cos(0.5 * math.pi * u_dome) ** 2)
+                    bulge = 0.00025 * (math.cos(0.5 * math.pi * u_dome) ** 2)
                 else:
                     bulge = 0.0
                 V.append((x0, -e["r"] * math.cos(th) - bulge, z0))
@@ -1501,6 +1497,8 @@ def build_objects(H, names, one_material=False, extra=None):
                 # eye takes no light from the front in a viewer that hides back faces or lights by the stored normals
                 if i == 0:      # the first ring is the pole itself: a triangle, not a four-sided face with one side of no length
                     poly = (j, cols + j, cols + (j + 1) % cols)
+                elif i == rows - 1:  # the last ring is the back pole: a triangle so no zero-area degenerate face is emitted
+                    poly = (i * cols + j, (i + 1) * cols + j, i * cols + (j + 1) % cols)
                 else:
                     poly = (i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols)
                 P.append(poly)
