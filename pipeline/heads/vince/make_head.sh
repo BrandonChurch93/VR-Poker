@@ -15,8 +15,8 @@ python3 pipeline/heads/vince/build_geometry.py "$WORK" > "$WORK/build.log"
 python3 pipeline/heads/vince/finish_head.py "$WORK" > "$WORK/finish.log"
 $BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" export public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb > "$WORK/export.log" 2>&1
 rm -rf "$WORK/shots_a" "$WORK/shots_b"
-$BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" render "$WORK/shots_a" out/work/vince/vince-body.film.glb "$SAMPLES" front side threequarter blink > "$WORK/render_a.log" 2>&1 &
-$BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" render "$WORK/shots_b" out/work/vince/vince-body.film.glb "$SAMPLES" jawOpen jawOpen_tq blink_side > "$WORK/render_b.log" 2>&1 &
+$BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" render "$WORK/shots_a" out/work/vince/vince-body.film.glb "$SAMPLES" front side threequarter blink preset_rest preset_laugh > "$WORK/render_a.log" 2>&1 &
+$BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" render "$WORK/shots_b" out/work/vince/vince-body.film.glb "$SAMPLES" jawOpen jawOpen_tq blink_side preset_scowl preset_sideEye > "$WORK/render_b.log" 2>&1 &
 wait
 mkdir -p "$WORK/shots"; cp "$WORK"/shots_a/*.png "$WORK"/shots_b/*.png "$WORK/shots/"
 python3 - "$WORK" <<'P'

@@ -36,7 +36,7 @@ CHANGES = len([l for l in git("status", "--porcelain", "--untracked-files=no").s
 
 def record(name, what, extra=None):
     r = {"made": datetime.datetime.now(datetime.timezone.utc).strftime("%b %-d, %Y, %H:%M UTC"), "agent": "vince_head_builder", "commit": COMMIT,
-         "changes": f"+{CHANGES} changes" if CHANGES else "0", "what": what, "engine": "Cycles, CPU", "light": "one soft area light, plain mid-grey behind",
+         "changes": f"+{CHANGES} changes" if CHANGES else "0", "what": what, "engine": "Cycles, CPU", "light": "one soft area light from his upper right front, a dim even fill from all round (world 0.35), plain mid-grey behind",
          "filmSha256": sha(FILM), "roughSha256": sha(ROUGH), "sha256": sha(os.path.join(OUT, name))}
     r.update(extra or {})
     json.dump(r, open(os.path.join(OUT, name + ".record.json"), "w"), indent=1)
@@ -96,6 +96,27 @@ can.paste(a, (0, 0)); can.paste(b, (0, a.size[1] + 16))
 can.save(os.path.join(OUT, "open_and_blink.png"))
 record("open_and_blink.png", "top: jawOpen at 1, front and three-quarter. bottom: eyeBlinkLeft and eyeBlinkRight at 1, front and left profile",
        {"weights": [SH["views"]["jawOpen"]["weights"], SH["views"]["blink"]["weights"]], "samples": SH["views"]["jawOpen"]["samples"]})
+
+# ---- the four faces of F2: each render over its own panel, same scale, eye lines level
+PRE = json.load(open(os.path.join(HERE, "presets.json")))
+if all(os.path.exists(os.path.join(SHOTS, "preset_" + n + ".png")) for n in PRE["faces"]):
+    box = (150, 50, 770, 800)                       # the head and collar, cut from each 920 x 920 still
+    cw, ch = box[2] - box[0], box[3] - box[1]
+    can = Image.new("RGB", (4 * cw + 3 * 16, 2 * ch + 16), GREY)
+    used = {}
+    for k, (n, mix) in enumerate(PRE["faces"].items()):
+        v = SH["views"]["preset_" + n]
+        eye_row = S[1] / 2 + (v["centreM"][2] - (-shift[2])) / mpp
+        px = FP["panels"][PRE["panels"][n]]
+        pts = FP["sheetFaces"][PRE["panels"][n]]["points"]            # pixels of the panel's own crop
+        pm = [sum(pts[i][0] for i in ec) / 4, sum(pts[i][1] for i in ec) / 4]
+        pan = f2.crop(tuple(px))
+        ref = sheet_at(pan, FITJ["front"]["metresPerPixel"], pm, mpp, (S[0] / 2, eye_row), tuple(S))
+        can.paste(shot("preset_" + n).crop(box), (k * (cw + 16), 0)); can.paste(ref.crop(box), (k * (cw + 16), ch + 16))
+        used[n] = mix
+    can.save(os.path.join(OUT, "presets_vs_F2.png"))
+    record("presets_vs_F2.png", "top row: the film head on his body with each of the four mixes of presets.json, from the front. bottom row: copies of F2's four panels in the same order. Same metres a pixel, eye lines on one row",
+           {"metresPerPixel": mpp, "order": list(used), "weights": used, "samples": SH["views"]["preset_" + list(used)[0]]["samples"]})
 
 # ---- the numbers
 R = GEO["record"]
