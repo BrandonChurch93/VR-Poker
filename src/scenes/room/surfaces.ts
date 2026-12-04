@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { worldMaterial, type BakedLight, type Tier } from "../../world";
 import { lampDomeInsideY } from "./lamp";
-import { beads, door, fan, lamp, places, shelf, shell, wallRelief } from "./layout";
+import { beads, door, fan, lamp, neon, places, shelf, shell, wallRelief } from "./layout";
 
 /**
  * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
@@ -287,17 +287,16 @@ export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   (u.wStain.value as THREE.Vector4).y = 0.10;
   (u.wDetail.value as THREE.Vector4).z = 0.24;
 
-  const crateFootprint = (id: string, fallback: [number, number, number, number]) => {
+  // M163 8(c): layout.ts is the sole source of truth for floor footprints; fail loudly if an id is missing.
+  const crateFootprint = (id: string) => {
     const row = places.find((p) => p.id === id);
-    return row
-      ? new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, row.size[2] * 0.5)
-      : new THREE.Vector4(...fallback);
+    if (!row) throw new Error(`room: missing layout place "${id}" for floor crate footprint`);
+    return new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, row.size[2] * 0.5);
   };
-  const kegFootprint = (id: string, fallback: [number, number, number]) => {
+  const kegFootprint = (id: string) => {
     const row = places.find((p) => p.id === id);
-    return row
-      ? new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, 0)
-      : new THREE.Vector4(fallback[0], fallback[1], fallback[2], 0);
+    if (!row) throw new Error(`room: missing layout place "${id}" for floor keg footprint`);
+    return new THREE.Vector4(row.at[0], row.at[2], row.size[0] * 0.5, 0);
   };
 
   const extra = {
@@ -305,15 +304,15 @@ export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
     uFloorBounds: { value: new THREE.Vector4(shell.xLeft, shell.xRight, shell.zBack, shell.zOutside) },
     uFloorDoor: { value: new THREE.Vector4(door.x, door.width * 0.5, shell.zBack, 0) },
     // Standing floor-crate XZ footprints: (centerX, centerZ, halfW_X, halfD_Z)
-    uCrateBack1: { value: crateFootprint("crates.back.1.1", [-1.075, -1.3, 0.225, 0.225]) },
-    uCrateBack2: { value: crateFootprint("crates.back.2.1", [-0.935, -1.765, 0.235, 0.235]) },
-    uCrateBack3: { value: crateFootprint("crates.back.3.1", [-0.52, -1.775, 0.15, 0.15]) },
-    uCrateRight1: { value: crateFootprint("crates.right.1.1", [2.26, -0.45, 0.21, 0.21]) },
-    uCrateRight2: { value: crateFootprint("crates.right.2.1", [2.25, -1.77, 0.225, 0.225]) },
+    uCrateBack1: { value: crateFootprint("crates.back.1.1") },
+    uCrateBack2: { value: crateFootprint("crates.back.2.1") },
+    uCrateBack3: { value: crateFootprint("crates.back.3.1") },
+    uCrateRight1: { value: crateFootprint("crates.right.1.1") },
+    uCrateRight2: { value: crateFootprint("crates.right.2.1") },
     // Standing floor-keg XZ footprints: (centerX, centerZ, radius, unused)
-    uKegBackLeft: { value: kegFootprint("kegs.back.left.1", [-1.04, -0.89, 0.18]) },
-    uKegBackRight: { value: kegFootprint("kegs.back.right.1", [-0.67, -1.0, 0.18]) },
-    uKegRight: { value: kegFootprint("kegs.right.1", [1.82, -0.6, 0.2]) },
+    uKegBackLeft: { value: kegFootprint("kegs.back.left.1") },
+    uKegBackRight: { value: kegFootprint("kegs.back.right.1") },
+    uKegRight: { value: kegFootprint("kegs.right.1") },
   };
   Object.assign(u, extra);
 
@@ -561,25 +560,59 @@ export const cratesMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysica
 };
 
 /**
- * room-007: Dark moulded wood doorway frame (vertical jambs + moulded head) replacing
- * the shared orange horizontal-plank crate wood.
+ * M163 Point 2: Drawn door head height (~65 px in V1 instead of ~90 px) and flush outer edges
+ * (zero overhang over left/right jambs, flush Z depth with jambs) while preserving baked lightmap UVs.
+ */
+export const DOOR_HEAD_DRAWN_HIGH = 0.112;
+
+export const reshapeDoorGeometry = (source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const geom = source.clone();
+  const pos = geom.getAttribute("position") as THREE.BufferAttribute;
+  const oldHalfW = door.width * 0.5 + door.frame + 0.02;
+  const flushHalfW = door.width * 0.5 + door.frame;
+  const xScale = flushHalfW / oldHalfW;
+  const headBaseY = door.height - 0.002;
+  const zFrontScale = 0.06 / 0.065;
+  for (let i = 0; i < pos.count; i++) {
+    let x = pos.getX(i);
+    let y = pos.getY(i);
+    let z = pos.getZ(i);
+    if (y > headBaseY) {
+      const t = Math.max(0, Math.min(1, (y - door.height) / door.headHigh));
+      y = door.height + t * DOOR_HEAD_DRAWN_HIGH;
+      x = door.x + (x - door.x) * xScale;
+      if (z > shell.zBack) {
+        z = shell.zBack + (z - shell.zBack) * zFrontScale;
+      }
+      pos.setXYZ(i, x, y, z);
+    }
+  }
+  pos.needsUpdate = true;
+  geom.computeVertexNormals();
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
+  return geom;
+};
+
+/**
+ * M163 Point 2: Plain, flat dusty mauve-brown doorway casing (flush head, flat un-fluted jambs)
+ * matching V1's dusty mauve-brown tone (L ~34.7, 31.7, 39.2) instead of dark fluted walnut.
  */
 export const doorFrameMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Rich dark walnut-mahogany wood base (reads as V1's dark moulded timber frame without
-  // the shared crate's orange horizontal planks or any lavender cast).
-  material.color.set("#684840");
+  // Dusty mauve-brown albedo calibrated under warm lamp + Join 37 G3 grade to hit V1's mauve-brown Lab.
+  material.color.set("#95818f");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#48302a");
-  (u.wRough.value as THREE.Vector2).set(0.46, 0.72);
-  (u.wStain.value as THREE.Vector4).y = 0.09;
+  (u.wColourB.value as THREE.Color).set("#7b6976");
+  (u.wRough.value as THREE.Vector2).set(0.68, 0.86);
+  (u.wStain.value as THREE.Vector4).y = 0.06;
 
   const doorLeft = door.x - door.width / 2;
   const doorRight = door.x + door.width / 2;
   const extra = {
     uDoorFrame: { value: new THREE.Vector4(doorLeft, doorRight, door.height, door.frame) },
-    uDoorHead: { value: new THREE.Vector3(door.headHigh, shell.zBack, door.x) },
+    uDoorHead: { value: new THREE.Vector3(DOOR_HEAD_DRAWN_HIGH, shell.zBack, door.x) },
   };
   Object.assign(u, extra);
 
@@ -608,16 +641,15 @@ uniform vec3 uDoorHead;  // headHigh, zBack, doorX`,
     float dX = uDoorHead.z;
     bool isThreshold = wRoom.y < 0.04;
     if (isThreshold) {
-      // Worn dark-oak doorway threshold under the beaded curtain with center foot-traffic wear & brass scuff lip
+      // Worn doorway threshold under the beaded curtain with center foot-traffic wear & brass scuff lip
       float centerWear = exp(-pow((wRoom.x - dX) / 0.28, 2.0));
       float tGrain = 0.88 + 0.12 * sin(wRoom.z * 95.0 + sin(wRoom.x * 5.0) * 1.4);
-      vec3 oakBase = diffuseColor.rgb * mix(0.76, 1.08, centerWear) * tGrain;
-      // Worn antique-brass front threshold scuff plate along the room-side lip
+      vec3 oakBase = diffuseColor.rgb * 0.55 * mix(0.76, 1.08, centerWear) * tGrain;
       doorBrassMask = smoothstep(zBack - 0.025, zBack - 0.008, wRoom.z) * (1.0 - smoothstep(zBack + 0.018, zBack + 0.032, wRoom.z)) * smoothstep(0.45, 0.85, wNormal.y);
       float brassScuff = 0.86 + 0.14 * sin(wRoom.x * 38.0 + wRoom.z * 55.0);
       vec3 brassCol = vec3(0.42, 0.30, 0.14) * brassScuff;
       diffuseColor.rgb = mix(oakBase, brassCol, doorBrassMask * 0.90);
-      doorRidgeMask = centerWear * 0.6;
+      doorRidgeMask = centerWear * 0.4;
     } else {
       bool isHead = wRoom.y >= dH - 0.005;
       float u;
@@ -632,45 +664,33 @@ uniform vec3 uDoorHead;  // headHigh, zBack, doorX`,
         u = clamp((wRoom.x - dRight) / fW, 0.0, 1.0);
         along = wRoom.y;
       }
-      // Architectural walnut casing profile: inner rabbet bevel, two recessed coves, raised ogee bead & outer backband
-      float innerBevel = smoothstep(0.14, 0.03, u);
-      float groove1 = exp(-pow((u - 0.22) / 0.052, 2.0));
-      float groove2 = exp(-pow((u - 0.68) / 0.060, 2.0));
-      float ogeeRidge = exp(-pow((u - 0.45) / 0.092, 2.0));
-      float backband = exp(-pow((u - 0.87) / 0.065, 2.0));
-      float outerShadow = smoothstep(0.92, 1.0, u);
-      float moulding = 1.0 - 0.34 * groove1 - 0.30 * groove2 + 0.20 * ogeeRidge + 0.14 * backband + 0.08 * innerBevel - 0.26 * outerShadow;
-      // Crisp 45-degree mitered corner joinery lines where head casing meets left & right jambs
+      // Plain, flat casing boards (M163 Point 2): subtle inner opening shade & faint miter join, no flutes/grooves.
+      float innerShade = 1.0 - 0.08 * smoothstep(0.08, 0.0, u);
+      float outerShade = 1.0 - 0.06 * smoothstep(0.92, 1.0, u);
       float miterLine = 0.0;
-      if (wRoom.y >= dH - 0.015 && wRoom.y <= dH + hH + 0.015) {
+      if (wRoom.y >= dH - 0.012 && wRoom.y <= dH + hH + 0.012) {
         float dy = wRoom.y - dH;
         float dxL = dLeft - wRoom.x;
         float dxR = wRoom.x - dRight;
-        if (dxL > -0.01 && dxL < fW + 0.03) {
-          miterLine = max(miterLine, exp(-pow((dy - dxL * (hH / max(fW, 0.02))) / 0.0045, 2.0)));
+        if (dxL > -0.005 && dxL < fW + 0.005) {
+          miterLine = max(miterLine, exp(-pow((dy - dxL * (hH / max(fW, 0.02))) / 0.0035, 2.0)));
         }
-        if (dxR > -0.01 && dxR < fW + 0.03) {
-          miterLine = max(miterLine, exp(-pow((dy - dxR * (hH / max(fW, 0.02))) / 0.0045, 2.0)));
+        if (dxR > -0.005 && dxR < fW + 0.005) {
+          miterLine = max(miterLine, exp(-pow((dy - dxR * (hH / max(fW, 0.02))) / 0.0035, 2.0)));
         }
       }
-      // Rich multi-frequency dark walnut wood grain along jamb/head length
-      float grain1 = sin(u * 58.0 + sin(along * 6.5) * 1.6);
-      float grain2 = sin(u * 138.0 + along * 11.0);
-      float grain = 0.90 + 0.07 * grain1 + 0.03 * grain2;
-      // Subtle edge-rub patina on raised beads
-      float edgeWear = clamp(ogeeRidge * 0.7 + backband * 0.5, 0.0, 1.0);
-      // Darken inner recessed door stop & rabbet for crisp depth step
-      float recess = wRoom.z < zBack + 0.005 ? 0.68 : 1.0;
-      // Head casing sits slightly brighter under the lamp ceiling bounce as in V1
-      float headTone = isHead ? 1.05 : 1.0;
-      vec3 walnut = diffuseColor.rgb * moulding * grain * recess * headTone * (1.0 - 0.42 * miterLine);
-      walnut = mix(walnut, walnut * 1.12 + vec3(0.012, 0.008, 0.005), edgeWear * 0.22);
-      diffuseColor.rgb = walnut;
-      doorRidgeMask = clamp(ogeeRidge + 0.75 * backband + 0.5 * innerBevel, 0.0, 1.0) * (1.0 - max(groove1, groove2)) * step(zBack + 0.002, wRoom.z);
+      // Fine subtle wood grain along board length (flat matte finish)
+      float grain1 = sin(u * 42.0 + sin(along * 5.0) * 1.2);
+      float grain2 = sin(u * 105.0 + along * 8.0);
+      float grain = 0.96 + 0.028 * grain1 + 0.012 * grain2;
+      // Gentle recess darkening on the inner door stop behind the jamb plane
+      float recess = wRoom.z < zBack + 0.005 ? 0.78 : 1.0;
+      diffuseColor.rgb = diffuseColor.rgb * innerShade * outerShade * grain * recess * (1.0 - 0.16 * miterLine);
+      doorRidgeMask = 0.0;
     }
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = mix(mix(0.68, 0.38, doorRidgeMask), 0.30, doorBrassMask);`,
+  roughnessFactor = mix(0.80, 0.30, doorBrassMask);`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
@@ -681,21 +701,20 @@ uniform vec3 uDoorHead;  // headHigh, zBack, doorX`,
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Subtle warm satin walnut bevel sheen & brass threshold glint strictly scaled by lampLevel (zero at ?lamp=0).
-  if (flagged < 0.5 && lampLevel > 0.001 && (doorRidgeMask > 0.05 || doorBrassMask > 0.05)) {
+  // Subtle brass threshold glint strictly scaled by lampLevel (zero at ?lamp=0); casing stays matte flat.
+  if (flagged < 0.5 && lampLevel > 0.001 && doorBrassMask > 0.05) {
     vec3 nW = normalize(wNormal);
     vec3 toCamW = normalize(cameraPosition - wRoom);
     vec3 toLampW = normalize(uBulb - wRoom);
     vec3 halfW = normalize(toLampW + toCamW);
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
-    float walnutSpec = (pow(ndh, 22.0) * 0.11 + pow(ndh, 6.0) * 0.04) * doorRidgeMask;
     float brassSpec = (pow(ndh, 28.0) * 0.24 + pow(1.0 - ndv, 3.0) * 0.06) * doorBrassMask;
-    reflectedLight.directSpecular += lampLevel * uLampColour * (vec3(0.66, 0.44, 0.30) * walnutSpec + vec3(0.85, 0.66, 0.34) * brassSpec);
+    reflectedLight.directSpecular += lampLevel * uLampColour * (vec3(0.85, 0.66, 0.34) * brassSpec);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.door.baked.v2";
+  material.customProgramCacheKey = () => "world.room.door.baked.v3";
   return material;
 };
 
@@ -1059,52 +1078,25 @@ uniform float uCradleLampLevel;`,
 };
 
 /**
- * Pass 5: Beaded curtain top header rail, antique-brass end mounting brackets,
- * screw heads, lower trim strip, hanger rod & strand eyelets (positioned at door head).
+ * M163 Point 2: Slim matte wooden beaded-curtain top header rail tucked flush under door.height.
+ * Removes the Pass 5 glossy metallic brass brackets/screws/lip that caught a blinding white
+ * specular wedge (x 820..876, y 151..168) from the live world.light.neon PointLight at ?lamp=0.
  */
 export const buildBeadsRailGeometry = (tier: Tier): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 5 : 8;
   const rw = door.width;
   const geos: THREE.BufferGeometry[] = [];
 
-  // Main dark-walnut wooden header bar sitting right under the lintel
-  const bar = new THREE.BoxGeometry(rw + 0.008, 0.024, 0.032);
-  bar.translate(0, -0.011, 0.004);
+  // Slim matte wooden header bar flush under door.height (local max.y = 0, straddling zBack)
+  const bar = new THREE.BoxGeometry(rw, 0.018, 0.028);
+  bar.translate(0, -0.009, 0.008);
   geos.push(bar);
 
-  // Thin decorative brass lower front lip strip
-  const lip = new THREE.BoxGeometry(rw + 0.008, 0.0045, 0.004);
-  lip.translate(0, -0.022, 0.020);
-  geos.push(lip);
-
-  // Two antique-brass end mounting brackets + twin front screw heads
-  for (const sx of [-1, 1]) {
-    const bx = sx * (rw * 0.5 - 0.015);
-    const bracket = new THREE.BoxGeometry(0.026, 0.032, 0.038);
-    bracket.translate(bx, -0.013, 0.006);
-    geos.push(bracket);
-    for (const sy of [-0.006, -0.020]) {
-      const screw = new THREE.CylinderGeometry(0.0032, 0.0032, 0.004, segs);
-      screw.rotateX(Math.PI / 2);
-      screw.translate(bx, sy, 0.026);
-      geos.push(screw);
-    }
-  }
-
-  // Continuous horizontal brass hanger rod under the header bar
-  const rod = new THREE.CylinderGeometry(0.0028, 0.0028, rw - 0.012, segs);
+  // Slim matte dark hanger rod under the header bar
+  const rod = new THREE.CylinderGeometry(0.0024, 0.0024, rw - 0.012, segs);
   rod.rotateZ(Math.PI / 2);
-  rod.translate(0, -0.025, 0.0);
+  rod.translate(0, -0.020, 0.0);
   geos.push(rod);
-
-  // Small brass eyelet collars at each bead strand attachment point
-  const count = tier === "rough" ? Math.min(beads.strands, 12) : beads.strands;
-  for (let i = 0; i < count; i++) {
-    const x = -rw * 0.5 + ((i + 0.5) / count) * rw;
-    const ring = new THREE.CylinderGeometry(0.0042, 0.0042, 0.0065, segs);
-    ring.translate(x, -0.025, 0.0);
-    geos.push(ring);
-  }
 
   const merged = mergeGeometries(geos, false);
   for (const g of geos) g.dispose();
@@ -1115,14 +1107,16 @@ export const buildBeadsRailGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 export const beadsRailMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
-  const material = worldMaterial("steel", tier, { space: "object", name: "room.stand-in.plain" });
+  const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
   material.side = THREE.DoubleSide;
-  material.color.set("#5c4030");
-  material.metalness = 0.25;
+  material.color.set("#36252a");
+  material.metalness = 0.0;
+  material.roughness = 0.95;
+  material.envMapIntensity = 0.0;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#3a261c");
-  (u.wRough.value as THREE.Vector2).set(0.34, 0.56);
-  (u.wStain.value as THREE.Vector4).y = 0.06;
+  (u.wColourB.value as THREE.Color).set("#24181c");
+  (u.wRough.value as THREE.Vector2).set(0.92, 0.98);
+  (u.wStain.value as THREE.Vector4).y = 0.04;
 
   const extra = {
     uRailHalfW: { value: door.width * 0.5 },
@@ -1143,46 +1137,227 @@ uniform float uRailLampLevel;`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
-        `  float railBrassMask = 0.0;
-  {
-    // End brackets (|x| > halfW - 0.030), lower brass trim/rod/eyelets (y < -0.0195) are antique brass;
-    // central header bar is dark moulded walnut wood.
-    float isEndBracket = smoothstep(uRailHalfW - 0.031, uRailHalfW - 0.027, abs(wAt.x));
-    float isLowerHardware = 1.0 - smoothstep(-0.0205, -0.0185, wAt.y);
-    railBrassMask = clamp(max(isEndBracket, isLowerHardware), 0.0, 1.0);
-    float grain = 0.88 + 0.12 * sin(wAt.y * 160.0 + sin(wAt.x * 10.0) * 1.4);
-    vec3 walnutBar = vec3(0.16, 0.10, 0.072) * grain;
-    vec3 antiqueBrass = vec3(0.46, 0.34, 0.17) * (0.90 + 0.10 * sin(wAt.x * 65.0 + wAt.y * 140.0));
-    diffuseColor.rgb = mix(walnutBar, antiqueBrass, railBrassMask);
-  }
-#include <roughnessmap_fragment>
-  roughnessFactor = mix(0.48, 0.35, railBrassMask);`,
+        `#include <roughnessmap_fragment>
+  roughnessFactor = 0.96;`,
       )
       .replace(
         "#include <metalnessmap_fragment>",
         `#include <metalnessmap_fragment>
-  metalnessFactor = mix(0.06, 0.66, railBrassMask);`,
+  metalnessFactor = 0.0;`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Subtle antique-brass & walnut specular strictly scaled by uRailLampLevel (zero at ?lamp=0).
-  if (flagged < 0.5 && uRailLampLevel > 0.001) {
-    vec3 nV = normalize(normal);
-    if (!gl_FrontFacing) nV = -nV;
-    vec3 toEyeV = normalize(vViewPosition);
-    vec3 toLampV = normalize((viewMatrix * vec4(0.0, 1.56, 0.0, 1.0)).xyz + vViewPosition);
-    vec3 halfV = normalize(toLampV + toEyeV);
-    float ndh = max(dot(nV, halfV), 0.0);
-    float ndv = max(dot(nV, toEyeV), 0.0);
-    float brassSpec = (pow(ndh, 28.0) * 0.34 + pow(1.0 - ndv, 3.0) * 0.07) * railBrassMask;
-    float woodSpec = pow(ndh, 16.0) * 0.07 * (1.0 - railBrassMask);
-    reflectedLight.directSpecular += uRailLampLevel * (vec3(0.88, 0.68, 0.36) * brassSpec + vec3(0.64, 0.44, 0.30) * woodSpec);
+  // Keep underside of header rail dark matte (no neon specular blowout even at ?lamp=0).
+  if (flagged < 0.5) {
+    reflectedLight.directSpecular *= 0.0;
+    reflectedLight.directDiffuse *= mix(0.22, 1.0, uRailLampLevel);
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.beads.rail.v1";
+  material.customProgramCacheKey = () => "world.room.beads.rail.v2";
+  return material;
+};
+
+/**
+ * M163 Point 2: Close, tightly-packed dark bead strands matching V1's vertical beaded curtain
+ * instead of sparse round grey beads set far apart.
+ */
+export const buildBeadStrandGeometry = (tier: Tier): THREE.BufferGeometry => {
+  const segs = tier === "rough" ? 4 : 6;
+  const long = door.height * 0.99;
+  const geos: THREE.BufferGeometry[] = [];
+
+  // Continuous central cord
+  const cord = new THREE.CylinderGeometry(0.0018, 0.0018, long, segs, 1, true);
+  cord.translate(0, -long * 0.5, 0);
+  geos.push(cord);
+
+  // Closely-packed elongated dark tubular beads along the entire strand
+  const count = tier === "rough" ? 48 : 68;
+  const pitch = (long - 0.01) / count;
+  const beadH = pitch * 0.88;
+  const beadR = 0.0056;
+  for (let i = 0; i < count; i++) {
+    const y = -0.008 - (i + 0.5) * pitch;
+    const r = beadR * (0.94 + 0.12 * ((i * 7) % 3) * 0.5);
+    const bead = new THREE.CylinderGeometry(r * 0.82, r * 0.82, beadH, segs, 1, true);
+    bead.translate(0, y, 0);
+    geos.push(bead);
+  }
+
+  const merged = mergeGeometries(geos, false);
+  for (const g of geos) g.dispose();
+  if (!merged) throw new Error("room: failed to merge bead strand geometry");
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return merged;
+};
+
+export const beadsStrandMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("plain", tier, { space: "object", name: "room.stand-in.plain" });
+  material.side = THREE.DoubleSide;
+  // Dark dusty mauve-brown strands matching V1 (close dark strands without pitch-black silhouette).
+  material.color.set("#4e303c");
+  material.metalness = 0.0;
+  material.roughness = 0.88;
+  material.envMapIntensity = 0.06;
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  (u.wColourB.value as THREE.Color).set("#38202a");
+  (u.wRough.value as THREE.Vector2).set(0.88, 0.96);
+  (u.wStain.value as THREE.Vector4).y = 0.04;
+
+  const extra = {
+    lampLevel: { value: 1.0 },
+  };
+  Object.assign(u, extra);
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float lampLevel;`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  if (flagged < 0.5) {
+    reflectedLight.directSpecular *= 0.05 * lampLevel;
+  }`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.beads.strand.v1";
+  return material;
+};
+
+/**
+ * M163 Point 2: Thick rounded-rectangle neon tube matching V1's thick blazing white-pink bar
+ * instead of a thin pink line.
+ */
+export const buildNeonTubeGeometry = (tier: Tier): THREE.BufferGeometry => {
+  const [cx, cy, cz] = neon.at;
+  const w = neon.size[0];
+  const h = neon.size[1];
+  const rad = 0.022;
+  const corner = h * 0.36;
+  const perCorner = tier === "rough" ? 4 : 8;
+  const radialSegs = tier === "rough" ? 8 : 14;
+
+  const pts: THREE.Vector3[] = [];
+  const corners: Array<[number, number, number]> = [
+    [w * 0.5 - corner, -h * 0.5 + corner, -90],
+    [w * 0.5 - corner, h * 0.5 - corner, 0],
+    [-w * 0.5 + corner, h * 0.5 - corner, 90],
+    [-w * 0.5 + corner, -h * 0.5 + corner, 180],
+  ];
+  for (const [ccx, ccy, a0] of corners) {
+    for (let k = 0; k <= perCorner; k++) {
+      const a = THREE.MathUtils.degToRad(a0 + (90 * k) / perCorner);
+      pts.push(new THREE.Vector3(cx + ccx + corner * Math.cos(a), cy + ccy + corner * Math.sin(a), cz + 0.012));
+    }
+  }
+  const curve = new THREE.CatmullRomCurve3(pts, true, "centripetal", 0.25);
+  const tubularSegs = tier === "rough" ? 44 : 88;
+  const geom = new THREE.TubeGeometry(curve, tubularSegs, rad, radialSegs, true);
+  geom.computeBoundingBox();
+  geom.computeBoundingSphere();
+  return geom;
+};
+
+export interface NeonTubeMat {
+  material: THREE.MeshBasicMaterial;
+  base: THREE.Color;
+  uniforms: {
+    uNeonLevel: { value: number };
+    uFlagged: { value: number };
+  };
+}
+
+export const neonTubeMaterial = (colour: number): NeonTubeMat => {
+  const base = new THREE.Color(colour);
+  const material = new THREE.MeshBasicMaterial({ color: base.clone(), name: "room.stand-in.glow" });
+  const uniforms = {
+    uNeonLevel: { value: 1.0 },
+    uFlagged: { value: 0.0 },
+  };
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+varying vec3 vNeonNormal;
+varying vec3 vNeonViewDir;`,
+      )
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+  vNeonNormal = normalize(normalMatrix * normal);
+  vNeonViewDir = normalize(-mvPosition.xyz);`,
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform float uNeonLevel;
+uniform float uFlagged;
+varying vec3 vNeonNormal;
+varying vec3 vNeonViewDir;`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `  if (uFlagged < 0.5 && uNeonLevel > 0.001) {
+    float facing = abs(dot(normalize(vNeonNormal), normalize(vNeonViewDir)));
+    float core = smoothstep(0.16, 0.58, facing);
+    vec3 edgePink = vec3(2.10, 0.28, 0.95);
+    vec3 coreWhitePink = vec3(3.85, 3.20, 3.55);
+    vec3 litTube = mix(edgePink, coreWhitePink, core);
+    outgoingLight = mix(outgoingLight, litTube, uNeonLevel);
+  }
+#include <opaque_fragment>`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.neon.tube.v2";
+  return { material, base, uniforms };
+};
+
+/**
+ * M163 Point 2: Dark matte backing behind the doorway neon tube so the nearby neon PointLight
+ * renders the interior of the rectangle as rich magenta-pink rather than blowing it out to white,
+ * letting the thick white-pink neon bar read crisply through the bead curtain as in V1.
+ */
+export const neonBackingMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  material.color.set("#2c1824");
+  material.metalness = 0.0;
+  material.roughness = 0.96;
+  material.envMapIntensity = 0.0;
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  (u.wColourB.value as THREE.Color).set("#20101a");
+  (u.wRough.value as THREE.Vector2).set(0.94, 0.99);
+  (u.wStain.value as THREE.Vector4).y = 0.02;
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <lights_fragment_end>\n#endif",
+      `#include <lights_fragment_end>
+#endif
+  if (flagged < 0.5) {
+    reflectedLight.directSpecular *= 0.0;
+    reflectedLight.indirectSpecular *= 0.0;
+  }`,
+    );
+  };
+  material.customProgramCacheKey = () => "world.room.neon.backing.v1";
   return material;
 };
 
