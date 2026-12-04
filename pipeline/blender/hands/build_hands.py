@@ -56,6 +56,8 @@ for a in argv:
 
 LEVEL = OPT.get("level", "film")  # "film" | "rough"
 SIDE_OPT = OPT.get("side", "both")  # "left" | "right" | "both"
+# The share of the film clay's triangles the rough clay keeps. A trial of another count: --roughRatio=0.09
+ROUGH_CLAY_RATIO = float(OPT.get("roughRatio", 0.38))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT_DIR = os.path.abspath(os.path.join(ROOT, OPT.get("out", "public/models/hands")))
@@ -1109,7 +1111,7 @@ def build_clay_hand_mesh(side, joints, level):
     # zero dark pinhole/slanting specks on thumb root or palm.
     if level == "rough":
         dec = obj.modifiers.new("RoughDecimate", "DECIMATE")
-        dec.ratio = 0.38
+        dec.ratio = ROUGH_CLAY_RATIO
         bpy.ops.object.modifier_apply(modifier=dec.name)
         bpy.ops.object.mode_set(mode="EDIT")
         bpy.ops.mesh.select_all(action="SELECT")
