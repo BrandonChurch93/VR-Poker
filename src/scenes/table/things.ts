@@ -42,7 +42,24 @@ export const SIM = {
   dipM: 0.12,
   /** How much of its speed a thing keeps off a wall, a man or the side of the table. */
   wallBounce: 0.25,
+  /** Minimum ticks between repeated physics impact events for the same thing and surface (~50 ms at 60 Hz). */
+  impactCooldownTicks: 3,
 } as const;
+
+/** Clamps a 3D point to finite coordinates inside the room bounds (`ROOM`), for safe spatial audio & event placement. */
+export const clampInRoom = (at: Vec3): Vec3 => {
+  const rx = Array.isArray(at) ? at[0] : NaN;
+  const ry = Array.isArray(at) ? at[1] : NaN;
+  const rz = Array.isArray(at) ? at[2] : NaN;
+  const x = Number.isFinite(rx) ? Math.min(ROOM.x1, Math.max(ROOM.x0, rx)) : (rx === Infinity ? ROOM.x1 : rx === -Infinity ? ROOM.x0 : 0);
+  const y = Number.isFinite(ry) ? Math.min(ROOM.ceiling, Math.max(0, ry)) : (ry === Infinity ? ROOM.ceiling : ry === -Infinity ? 0 : TABLE.feltY);
+  const z = Number.isFinite(rz) ? Math.min(ROOM.z1, Math.max(ROOM.z0, rz)) : (rz === Infinity ? ROOM.z1 : rz === -Infinity ? ROOM.z0 : 0);
+  return [x, y, z];
+};
+
+/** Clamps an event speed to a finite non-negative number bounded by `SIM.maxSpeed`. */
+export const sanitizeEventSpeed = (speed: number): number =>
+  Number.isFinite(speed) ? Math.max(0, Math.min(SIM.maxSpeed, speed)) : 0;
 
 /** Replaces non-finite velocity components with 0 and clamps magnitude to `maxSpeed` without overflow or Infinity*0 NaNs. */
 export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 => {
@@ -224,7 +241,59 @@ export const wake = (t: Thing) => {
   if (!t.data) t.data = {};
   t.data.rest = 0;
 };
-const say = (things: ThingsSlice, row: ThingHappening) => void things.happened.push(row);
+const say = (things: ThingsSlice, row: ThingHappening) => {
+  const safeRow: ThingHappening = {
+    ...row,
+    at: clampInRoom(row.at),
+    speed: sanitizeEventSpeed(row.speed),
+  };
+  if (safeRow.what === "hit" || safeRow.what === "landed") {
+    for (let i = things.happened.length - 1; i >= 0; i--) {
+      const prev = things.happened[i];
+      if (prev.what === safeRow.what && prev.id === safeRow.id && prev.on === safeRow.on) {
+        if (safeRow.speed > prev.speed) {
+          prev.speed = safeRow.speed;
+          prev.at = safeRow.at;
+        }
+        return;
+      }
+    }
+  }
+  things.happened.push(safeRow);
+};
+/**
+ * Emits a physics impact ("hit" or "landed") with per-thing/per-surface cooldown stored in `t.data`
+ * (plain world state per kit/03-METHOD.md, never a side WeakMap) so substep/piece chatter cannot flood audio.
+ */
+const sayImpact = (
+  things: ThingsSlice,
+  t: Thing,
+  what: "hit" | "landed",
+  at: Vec3,
+  speed: number,
+  on: string,
+  tick?: number,
+) => {
+  if (!t.data) t.data = {};
+  if (tick !== undefined && Number.isFinite(tick)) {
+    const tickKey = what === "hit" ? "lastHitTick" : "lastLandTick";
+    const onKey = what === "hit" ? "lastHitOn" : "lastLandOn";
+    const prevTick = t.data[tickKey];
+    const prevOn = t.data[onKey];
+    if (
+      prevOn === on &&
+      typeof prevTick === "number" &&
+      Number.isFinite(prevTick) &&
+      tick > prevTick &&
+      tick - prevTick < SIM.impactCooldownTicks
+    ) {
+      return;
+    }
+    t.data[tickKey] = tick;
+    t.data[onKey] = on;
+  }
+  say(things, { what, id: t.id, at, speed, on });
+};
 const q3 = (p: Vec3): Vec3 => [p[0], p[1], p[2]];
 
 export const makeThing = (things: ThingsSlice, kind: string, at: Vec3, more: Partial<Pick<Thing, "id" | "q" | "owner" | "data" | "where">> = {}): Thing => {
@@ -252,8 +321,10 @@ export const thingById = (things: ThingsSlice, id: string): Thing | undefined =>
 /** Sets a thing down at rest at a place, by rule: on the top under it and on any flat things there. */
 export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
   const r = radiusOf(t);
-  const sx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
-  const sz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
+  const rx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
+  const rz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
+  const sx = Math.min(ROOM.x1 - r, Math.max(ROOM.x0 + r, rx));
+  const sz = Math.min(ROOM.z1 - r, Math.max(ROOM.z0 + r, rz));
   const ground = groundAt(sx, sz);
   t.p = [sx, 1e9, sz];
   t.q = qUnit(q);
@@ -265,6 +336,7 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   t.data.rest = 0;
   t.where = ground.name === "floor" ? "floor" : "table";
   t.data.on = ground.name;
+  if (ground.name !== "floor" && "leftTable" in t.data) delete t.data.leftTable;
   t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
 };
 
@@ -278,7 +350,7 @@ const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
 };
 
 /** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
-const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind) => {
+const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick?: number) => {
   const half = halfOf(t);
   const r = radiusOf(t);
   const under = t.p[1] - half;
@@ -380,7 +452,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     y = top + half;
     const fall = -t.v[1];
     if (fall > SIM.bounceMin) {
-      say(things, { what: "landed", id: t.id, at: [x, y, z], speed: fall, on: ground.name });
+      sayImpact(things, t, "landed", [x, y, z], fall, ground.name, tick);
       t.v[1] = fall * kind.bounce;
       t.v[0] *= 0.8;
       t.v[2] *= 0.8;
@@ -396,7 +468,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     touched = "wall";
   }
   t.p[1] = y;
-  if (touched && speed > SIM.bounceMin) say(things, { what: "hit", id: t.id, at: q3(t.p), speed, on: touched });
+  if (touched && speed > SIM.bounceMin) sayImpact(things, t, "hit", q3(t.p), speed, touched, tick);
   return touched;
 };
 
@@ -428,7 +500,7 @@ const isBadQuat = (q: unknown): boolean =>
 const isBadVec3 = (v: unknown): boolean =>
   !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
 
-const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
+const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {
   if (!hasKind(t.kind)) return;
   if (!t.data) t.data = {};
   const kind = kindOf(t.kind);
@@ -479,11 +551,11 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
   const far = Math.hypot(dx, dy, dz);
   if (!Number.isFinite(far) || far === 0) return;
   const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
-  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind);
+  for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind, tick);
 };
 
 /** Things that are not flat push each other apart, seen from above, and the tall ones may go over. */
-const pushApart = (things: ThingsSlice) => {
+const pushApart = (things: ThingsSlice, tick?: number) => {
   // The free things that are not flat, in the order of the list: nothing in here makes a thing free or not
   // free, so the pairs are the same pairs in the same order as over the whole list.
   const list = things.list.filter((t) => isFree(t) && !isFlat(t));
@@ -514,15 +586,15 @@ const pushApart = (things: ThingsSlice) => {
         for (const [t, dv] of [[a, push / ma], [b, push / mb]] as const) {
           if (kindOf(t.kind).tips && !tipped(t) && dv > SIM.tipSpeed) tipOver(things, t);
         }
-        if (closing > SIM.bounceMin) say(things, { what: "hit", id: a.id, at: q3(a.p), speed: closing, on: b.id });
+        if (closing > SIM.bounceMin) sayImpact(things, a, "hit", q3(a.p), closing, b.id, tick);
       }
       // Apart, by weight, each along the line between them; a solid in the way stops its share.
       const over = ra + rb - d;
       const shareA = mb / (ma + mb);
       wake(a);
       wake(b);
-      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind));
-      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind));
+      movePiece(things, a, -nx * over * shareA, 0, -nz * over * shareA, kindOf(a.kind), tick);
+      movePiece(things, b, nx * over * (1 - shareA), 0, nz * over * (1 - shareA), kindOf(b.kind), tick);
     }
   }
 };
@@ -532,12 +604,16 @@ export const tipOver = (things: ThingsSlice, t: Thing) => {
   if (tipped(t) || !kindOf(t.kind).tips) return;
   const under = undersideOf(t);
   t.data.tip = true;
-  t.p[1] = under + halfOf(t);
-  t.q = qOnItsSide(Math.atan2(t.v[0], t.v[2]) + Math.PI / 2);
+  t.p[1] = Number.isFinite(under) ? under + halfOf(t) : TABLE.feltY + halfOf(t);
+  t.p = clampInRoom(t.p);
+  const vx = Number.isFinite(t.v[0]) ? t.v[0] : 0;
+  const vz = Number.isFinite(t.v[2]) ? t.v[2] : 0;
+  t.q = qOnItsSide(Math.atan2(vx, vz) + Math.PI / 2);
   wake(t);
-  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[2]), on: String(t.data.on) });
-  if (typeof t.data.fill === "number" && t.data.fill > 0) {
-    say(things, { what: "spill", id: t.id, at: q3(t.p), speed: t.data.fill, on: String(t.data.on) });
+  say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: Math.hypot(vx, vz), on: String(t.data.on ?? "felt") });
+  if (typeof t.data.fill === "number" && Number.isFinite(t.data.fill) && t.data.fill > 0) {
+    const fill = Math.min(1, t.data.fill);
+    say(things, { what: "spill", id: t.id, at: q3(t.p), speed: fill, on: String(t.data.on ?? "felt") });
     t.data.fill = 0;
   }
 };
@@ -617,7 +693,7 @@ const changedSince = (things: ThingsSlice): number[] | null => {
 export const forgetWhatWasSeen = (things: ThingsSlice): void => void seen.delete(things);
 
 /** One tick of every free thing: the substeps of the fixed clock, then what rests goes to sleep, then what lost its support wakes. */
-export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
+export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: number) => {
   const h = 1 / (clock.tickHz * clock.physicsSubsteps);
   const list = things.list;
   // Nothing free is awake: no substep moves anything and no pair is pushed apart (a pair needs one awake).
@@ -625,8 +701,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
   for (let i = 0; i < list.length && !awake; i++) awake = Boolean(list[i] && !list[i].asleep && isFree(list[i]));
   if (awake) {
     for (let s = 0; s < clock.physicsSubsteps; s++) {
-      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h);
-      pushApart(things);
+      for (const t of list) if (isFree(t) && !t.asleep) stepOne(things, t, h, tick);
+      pushApart(things, tick);
     }
     for (const t of list) {
       if (!isFree(t) || t.asleep) continue;
@@ -636,7 +712,11 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers) => {
       const was = t.where;
       t.where = !on ? "air" : ground.name === "floor" ? "floor" : "table";
       if (on) t.data.on = ground.name;
-      if (t.where === "floor" && was !== "floor") say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      if (t.where === "table" && "leftTable" in t.data) delete t.data.leftTable;
+      if (t.where === "floor" && was !== "floor" && t.data.leftTable !== true) {
+        t.data.leftTable = true;
+        say(things, { what: "left_table", id: t.id, at: q3(t.p), speed: Math.hypot(t.v[0], t.v[1], t.v[2]), on: "floor" });
+      }
       const slow = on && Math.hypot(t.v[0], t.v[1], t.v[2]) < SIM.restSpeed;
       t.data.rest = slow ? Number(t.data.rest ?? 0) + 1 : 0;
       if (slow && Number(t.data.rest) >= SIM.restTicks) {

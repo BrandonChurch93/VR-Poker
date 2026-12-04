@@ -9,7 +9,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf } from "./kinds";
-import { SIM, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { SIM, clampInRoom, clampVelocity, groundAt, halfOf, isFlat, isFree, keepOut, layAt, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, fanCardPose, holdPointOf, isCard, pathEnd, pinchOut, poseFan, spotOf, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -148,6 +148,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   t.where = "hand";
   t.data.path = false;
   t.data.tip = false;
+  if ("leftTable" in t.data) delete t.data.leftTable;
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   wake(t);
@@ -260,10 +261,10 @@ export const readKnock = (things: ThingsSlice, side: HandSide, was: Vec3, now: V
  * it is written into world.things.happened and the light things near it hop.
  */
 export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: number): ThingHappening => {
-  const safeAt: Vec3 = [Number.isFinite(at[0]) ? at[0] : 0, Number.isFinite(at[1]) ? at[1] : TABLE.feltY, Number.isFinite(at[2]) ? at[2] : 0];
-  const safeSpeed = Number.isFinite(speed) ? Math.max(0, speed) : 0;
+  const safeAt = clampInRoom(at);
+  const safeSpeed = sanitizeEventSpeed(speed);
   const ground = groundAt(safeAt[0], safeAt[2]);
-  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: [safeAt[0], ground.y, safeAt[2]], speed: safeSpeed, on: ground.name };
+  const knock: ThingHappening = { what: "knock", id: `hand:${side}`, at: clampInRoom([safeAt[0], ground.y, safeAt[2]]), speed: safeSpeed, on: ground.name };
   things.happened.push(knock);
   for (const t of things.list) {
     if (!isFree(t) || t.where !== "table" || isFlat(t) || kindOf(t.kind).mass > KNOCK.hopLightestKg) continue;
@@ -348,13 +349,14 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
 export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, by?: ManName): boolean => {
   const home = homeOf(things, t);
   if (!home) return false;
+  const from = clampInRoom(t.p);
   let man = by ?? MEN[0];
-  if (!by) for (const m of MEN) if (Math.hypot(t.p[0] - SEATS[m].at[0], t.p[2] - SEATS[m].at[1]) < Math.hypot(t.p[0] - SEATS[man].at[0], t.p[2] - SEATS[man].at[1])) man = m;
+  if (!by) for (const m of MEN) if (Math.hypot(from[0] - SEATS[m].at[0], from[2] - SEATS[m].at[1]) < Math.hypot(from[0] - SEATS[man].at[0], from[2] - SEATS[man].at[1])) man = m;
   const hold = holdPointOf(man);
-  const from: Vec3 = [t.p[0], t.p[1], t.p[2]];
   t.p = [hold[0], hold[1], hold[2]];
   t.heldBy = null;
   t.data.tip = false;
+  if ("leftTable" in t.data) delete t.data.leftTable;
   if (isCard(t) && t.data.seat !== "" && (spotOf(t) === "loose" || spotOf(t) === "fan")) t.data.spot = "row";
   startPath(t, home.at, home.q, tick, clock, { waitsWith: "man" });
   // It leaves his hand as late as still lands it inside the time allowed.

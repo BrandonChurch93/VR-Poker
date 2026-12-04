@@ -10,7 +10,7 @@ import { cardOf, indexOf } from "../../game/cards";
 import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
-import { groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -153,6 +153,7 @@ export const startPath = (
   // Until it starts it is where it waits (in a man's hand, or lying where it was); then it is in the air.
   t.where = options.waitsWith ?? (safeDelay > 0 ? t.where : "air");
   if (t.where === "hand") t.where = "air";
+  if ("leftTable" in t.data) delete t.data.leftTable;
   wake(t);
 };
 export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
@@ -215,7 +216,7 @@ export const stepPaths = (things: ThingsSlice, tick: number) => {
       layAt(things, t, at.p[0], at.p[2], at.q);
       if (t.kind === "card") t.data.faceUp = t.data.toFaceUp === true;
       if (t.data.pathThen === "away") t.where = "away";
-      else things.happened.push({ what: "landed", id: t.id, at: [t.p[0], t.p[1], t.p[2]], speed: 0, on: String(t.data.on) });
+      else things.happened.push({ what: "landed", id: t.id, at: clampInRoom(t.p), speed: 0, on: String(t.data.on) });
     } else {
       if (Number.isFinite(tick) && tick > fin(t.data.pathT0, 0)) t.where = "air";
       t.p = at.p;
@@ -246,7 +247,7 @@ export const dealCard = (things: ThingsSlice, card: Card, seat: SeatName, slot: 
   startPath(t, to, qLying(ROWS[seat].yaw, false), tick, clock, from ? { turns, delayTicks, from } : { turns, delayTicks });
   // M49 (ruling B165): the row a sound can be timed by, written now, before the card leaves.
   const ground = groundAt(to[0], to[1]);
-  things.happened.push({ what: "dealt", id: t.id, at: [to[0], ground.y + halfOf(t), to[1]], speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
+  things.happened.push({ what: "dealt", id: t.id, at: clampInRoom([to[0], ground.y + halfOf(t), to[1]]), speed: 0, on: ground.name, seat, slot, leaveTick: Number(t.data.pathT0), restTick: pathEnd(t), draw });
   return t;
 };
 

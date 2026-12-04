@@ -4,6 +4,7 @@
 // side empties: things.ts). The drawn liquid, the pour and the wet felt are later phases.
 import type { Thing, ThingsSlice, Vec3 } from "../../core/world";
 import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
+import { clampInRoom } from "./things";
 
 const sanitizeFill = (raw: unknown): number => {
   const n = Number(raw);
@@ -51,10 +52,7 @@ export const stepLiquids = (things: ThingsSlice): void => {
     if (fill <= 0) continue;
     const most = mostFillAt(t, tiltOf(t));
     if (most < fill - 1e-9) {
-      const px = Array.isArray(t.p) && Number.isFinite(t.p[0]) ? t.p[0] : 0;
-      const py = Array.isArray(t.p) && Number.isFinite(t.p[1]) ? t.p[1] : 0;
-      const pz = Array.isArray(t.p) && Number.isFinite(t.p[2]) ? t.p[2] : 0;
-      things.happened.push({ what: "spill", id: t.id, at: [px, py, pz], speed: fill - most, on: String(t.data.on ?? "felt") });
+      things.happened.push({ what: "spill", id: t.id, at: clampInRoom(t.p), speed: fill - most, on: String(t.data.on ?? "felt") });
       t.data.fill = most;
     }
   }

@@ -250,7 +250,7 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
-    stepFreeThings(things, clock);
+    stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.
     stepLiquids(things);
