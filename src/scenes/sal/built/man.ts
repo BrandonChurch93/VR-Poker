@@ -16,7 +16,7 @@ import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
-import { frameOf, poseOf } from "../puppet/pose";
+import { aheadOf, frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { plainName } from "./wear";
@@ -35,7 +35,7 @@ export const TRANSITION_BLEND_STEPS = 9;
  * Drives both `faceAt`'s `body.puff` (`puffMix`: `mouthPucker` + `cheekSquint`) and the cigar ember glow.
  */
 export const builtPuffAt = (now: Readonly<Now>): number => {
-  if (now.as !== "PLAYS") return 0;
+  if (now.as !== "PLAYS" || !Number.isFinite(now.step)) return 0;
   const s = now.step;
   const ramp = (a: number, b: number) => Math.max(0, Math.min(1, (s - a) / Math.max(1, b - a)));
   if (now.name === "sal.action.idle-at-the-table.1") {
@@ -106,7 +106,7 @@ export const CIGAR: Readonly<Record<string, CigarStepsRow>> = cigarSteps.perform
 export const LOOK_STILL = { stillSteps: 1, easeSteps: 6 } as const;
 /** 0 to 1: how much of the live look's head turn is laid on at this step of a performance whose cigar steps are `row`. */
 export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
-  if (!row) return 1;
+  if (!row || !Number.isFinite(step)) return 1;
   const near = Math.min(Math.abs(step - row.out), Math.abs(step - row.back));
   const t = Math.max(0, Math.min(1, (near - LOOK_STILL.stillSteps) / LOOK_STILL.easeSteps));
   return t * t * (3 - 2 * t);
@@ -125,7 +125,7 @@ export const lookWeight = (step: number, row: Readonly<CigarStepsRow> | undefine
 export const RIDE_IN_HAND = { easeSteps: 6 } as const;
 /** 0 to 1: how much of the lips' ride the cigar keeps in his hand at this step; 0 when the row does not hold it in a hand then. */
 export const rideWeight = (step: number, row: Readonly<CigarStepsRow> | undefined): number => {
-  if (!row || step < row.out || step >= row.back) return 0;
+  if (!row || !Number.isFinite(step) || step < row.out || step >= row.back) return 0;
   const t = Math.max(0, 1 - Math.min(step - row.out, row.back - 1 - step) / RIDE_IN_HAND.easeSteps);
   return t * t * (3 - 2 * t);
 };
@@ -250,6 +250,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
   mountHead(body, head);
+  // VR frustum-culling safety: skinned meshes deform far outside bind-pose bounds (e.g. sal_ring, hands, jacket)
+  // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
+      mesh.frustumCulled = false;
+    } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
+      mesh.geometry.computeBoundingSphere();
+    }
+  });
   // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
   const embers: { mat: THREE.MeshStandardMaterial; baseColor: THREE.Color; baseIntensity: number }[] = [];
   if (head.own) {
@@ -343,7 +354,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     const clip = clips.get(name);
     if (!clip) return;
-    const time = (Math.min(Math.max(step, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
+    const safeStep = Number.isFinite(step) ? step : 0;
+    const time = (Math.min(Math.max(safeStep, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
     for (const t of clip.tracks) {
       const at = keyAt(t.times, time);
       if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
@@ -357,18 +369,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
 
   const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
-    if (b.action === "idle") return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+    if (b.action === "idle" || !Number.isFinite(atTick) || !Number.isFinite(b.since)) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const prevName =
       actFor({ action: b.action, actionSince: b.since, lineId: b.line, lineSince: b.lineSince, lastLineId: b.line }, k, names) ??
       playedFor(b.action, b.variant, names).name;
     if (prevName === null) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const clip = clips.get(prevName);
     const maxStep = clip ? Math.max(0, clip.steps - 1) : 0;
-    const step = Math.max(0, Math.min(maxStep, Math.floor((atTick - b.since) / k)));
+    const rawStep = Math.floor((atTick - b.since) / k);
+    const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
     return { name: prevName, step, as: "PLAYS" };
   };
 
   const smoothstep01 = (u: number): number => {
+    if (!Number.isFinite(u)) return 0;
     const t = Math.max(0, Math.min(1, u));
     return t * t * (3 - 2 * t);
   };
@@ -450,15 +464,112 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return m;
   };
 
-  const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
+  const maxShape = c.faces.checks.maxShapeValue;
+  const aheadPoint = aheadOf(SAL, c);
+  const isFinite3 = (v: readonly number[] | null | undefined): v is [number, number, number] =>
+    !!v && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+  const finiteClamp = (v: number, lo: number, hi: number): number => (Number.isFinite(v) ? (v < lo ? lo : v > hi ? hi : v) : 0);
+
+  /** Returns `world` unchanged when every field Sal's face/pose reads is finite (zero-alloc hot path). */
+  const sanitizeWorld = (world: Readonly<FaceWorld>): Readonly<FaceWorld> => {
     const s = world.men.Sal;
+    const ok =
+      Number.isFinite(world.seed) &&
+      Number.isFinite(s.actionSince) &&
+      Number.isFinite(s.actionUntil) &&
+      Number.isFinite(s.lookSince) &&
+      Number.isFinite(s.lookUntil) &&
+      Number.isFinite(s.lineSince) &&
+      Number.isFinite(s.lineUntil) &&
+      (s.startledAt === null || Number.isFinite(s.startledAt)) &&
+      isFinite3(s.lookPoint) &&
+      isFinite3(s.lookFromPoint) &&
+      isFinite3(s.lookFromEyes) &&
+      isFinite3(s.lookFromShoulders) &&
+      (s.lookFromStand === undefined || isFinite3(s.lookFromStand));
+    if (ok) return world;
+    const cleanSal = {
+      ...s,
+      actionSince: Number.isFinite(s.actionSince) ? s.actionSince : 0,
+      actionUntil: Number.isFinite(s.actionUntil) ? s.actionUntil : 0,
+      lookSince: Number.isFinite(s.lookSince) ? s.lookSince : 0,
+      lookUntil: Number.isFinite(s.lookUntil) ? s.lookUntil : 0,
+      lineSince: Number.isFinite(s.lineSince) ? s.lineSince : 0,
+      lineUntil: Number.isFinite(s.lineUntil) ? s.lineUntil : 0,
+      startledAt: s.startledAt !== null && Number.isFinite(s.startledAt) ? s.startledAt : null,
+      lookPoint: isFinite3(s.lookPoint) ? s.lookPoint : ([aheadPoint[0], aheadPoint[1], aheadPoint[2]] as [number, number, number]),
+      lookFromPoint: isFinite3(s.lookFromPoint) ? s.lookFromPoint : ([aheadPoint[0], aheadPoint[1], aheadPoint[2]] as [number, number, number]),
+      lookFromEyes: isFinite3(s.lookFromEyes) ? s.lookFromEyes : ([aheadPoint[0], aheadPoint[1], aheadPoint[2]] as [number, number, number]),
+      lookFromShoulders: isFinite3(s.lookFromShoulders) ? s.lookFromShoulders : ([aheadPoint[0], aheadPoint[1], aheadPoint[2]] as [number, number, number]),
+      lookFromStand: s.lookFromStand === undefined || isFinite3(s.lookFromStand) ? s.lookFromStand : ([aheadPoint[0], aheadPoint[1], aheadPoint[2]] as [number, number, number]),
+    };
+    return {
+      ...world,
+      seed: Number.isFinite(world.seed) ? world.seed : 0,
+      men: { ...world.men, Sal: cleanSal },
+    };
+  };
+
+  /** Returns `face` unchanged when all weights/rotations/breath are finite and in range (zero-alloc hot path). */
+  const sanitizeFace = (f: Face): Face => {
+    let dirty =
+      !Number.isFinite(f.eyes.left.yaw) ||
+      !Number.isFinite(f.eyes.left.pitch) ||
+      !Number.isFinite(f.eyes.right.yaw) ||
+      !Number.isFinite(f.eyes.right.pitch) ||
+      !Number.isFinite(f.head.yaw) ||
+      !Number.isFinite(f.head.pitch) ||
+      !Number.isFinite(f.head.roll) ||
+      !Number.isFinite(f.shoulders.yaw) ||
+      !Number.isFinite(f.breath.chest) ||
+      !Number.isFinite(f.breath.depth) ||
+      !Number.isFinite(f.breath.beat);
+    if (!dirty) {
+      for (const name in f.shapes) {
+        const v = f.shapes[name]!;
+        if (!Number.isFinite(v) || v < 0 || v > maxShape) {
+          dirty = true;
+          break;
+        }
+      }
+    }
+    if (!dirty) return f;
+    const shapes: Record<string, number> = {};
+    for (const name in f.shapes) shapes[name] = finiteClamp(f.shapes[name]!, 0, maxShape);
+    return {
+      ...f,
+      shapes,
+      eyes: {
+        left: { yaw: finiteClamp(f.eyes.left.yaw, -Math.PI / 2, Math.PI / 2), pitch: finiteClamp(f.eyes.left.pitch, -Math.PI / 2, Math.PI / 2) },
+        right: { yaw: finiteClamp(f.eyes.right.yaw, -Math.PI / 2, Math.PI / 2), pitch: finiteClamp(f.eyes.right.pitch, -Math.PI / 2, Math.PI / 2) },
+      },
+      head: {
+        yaw: finiteClamp(f.head.yaw, -Math.PI, Math.PI),
+        pitch: finiteClamp(f.head.pitch, -Math.PI, Math.PI),
+        roll: finiteClamp(f.head.roll, -Math.PI, Math.PI),
+      },
+      shoulders: { yaw: finiteClamp(f.shoulders.yaw, -Math.PI, Math.PI) },
+      breath: {
+        chest: Number.isFinite(f.breath.chest) ? f.breath.chest : 0,
+        depth: Number.isFinite(f.breath.depth) ? f.breath.depth : 0,
+        beat: Number.isFinite(f.breath.beat) ? f.breath.beat : 0,
+      },
+    };
+  };
+
+  const MAX_FACE_TICK = 360_000;
+  const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
+    const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000, tick)) : 0;
+    const faceTick = Math.max(0, Math.min(MAX_FACE_TICK, safeTick));
+    const safeWorld = sanitizeWorld(world);
+    const s = safeWorld.men.Sal;
     const order: string[] = [];
     const play =
       o.play ??
       (typeof window !== "undefined"
         ? (window as unknown as { __salBenchPlay?: { name: string; step: number } }).__salBenchPlay
         : undefined);
-    const now: Now = play ? { name: play.name, step: play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+    const now: Now = play ? { name: play.name, step: Number.isFinite(play.step) ? play.step : 0, as: "PLAYS" } : performanceAt(s, safeTick, k, names);
     // 0. The cigar. Into a hand it is taken at the pose of the step the record names, with the head as the
     // performance leaves it and the cigar at its rest place: so where it sits in the hand does not hang on
     // which frames were drawn before.
@@ -493,16 +604,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (history.length > 0) {
         let curNow = now;
         let curStart = s.actionSince;
-        let curTick = tick;
+        let curTick = safeTick;
         let carryWeight = 1;
         for (let hi = 0; hi < history.length; hi++) {
+          if (!Number.isFinite(curStart) || !Number.isFinite(curTick)) break;
           const curCigar = cigar[curNow.name];
           const blendSteps =
             curNow.as === "PLAYS" && curCigar && clips.get(curNow.name)?.steps === curCigar.steps
               ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
               : TRANSITION_BLEND_STEPS;
           const elapsed = Math.floor((curTick - curStart) / k);
-          if (elapsed < 0 || elapsed >= blendSteps) break;
+          if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
           const prev = beforeNowAt(history[hi]!, curStart - k);
           if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) break;
           const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
@@ -563,12 +675,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
       const forward = _a.set(0, 0, 1).applyQuaternion(_want);
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
-      const told = poseOf(s, tick, world.seed, SAL, c);
+      const told = poseOf(s, safeTick, safeWorld.seed, SAL, c);
       const puff = Math.max(told.puff, builtPuffAt(now));
       face = faceAt({
         man: "Sal",
-        world,
-        tick,
+        world: safeWorld,
+        tick: faceTick,
         config: c,
         performance: options.lines?.get(s.lineId) ?? null,
         lastPerformance: options.lines?.get(s.lastLineId) ?? null,
@@ -578,8 +690,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         head: head.numbers,
       });
     }
+    face = sanitizeFace(face);
     // Flare the cigar's glowing red ember during puff draws; restore rest glow otherwise.
-    const emberPuff = Math.max(builtPuffAt(now), Math.min(1, (face.shapes.mouthPucker ?? 0) * 2));
+    const emberPuff = Math.max(0, Math.min(1, Math.max(builtPuffAt(now), Math.min(1, (face.shapes.mouthPucker ?? 0) * 2))));
     for (const e of embers) {
       e.mat.emissive.copy(e.baseColor).lerp(EMBER_HOT, emberPuff);
       e.mat.emissiveIntensity = e.baseIntensity + 8.0 * emberPuff;

@@ -15,8 +15,16 @@ export const smokeShift = (seed: number): [number, number, number, number] => {
   const part = (n: number) => (((Math.imul(seed | 0, 0x9e3779b1) ^ Math.imul(n, 0x85ebca6b)) >>> 0) % 4096) / 4096;
   return [part(1), part(2), part(3), part(4)];
 };
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+
 /** The smoke's time in seconds at a tick and a place inside the shutter. */
-export const smokeSeconds = (tick: number, shutter: number, tickHz: number): number => (tick + shutter) / tickHz;
+export const smokeSeconds = (tick: number, shutter: number, tickHz: number): number => {
+  const hz = Number.isFinite(tickHz) && tickHz > 0 ? tickHz : 60;
+  const t = finiteOr(tick, 0);
+  const sh = finiteOr(shutter, 0);
+  const sec = (t + sh) / hz;
+  return Number.isFinite(sec) ? Math.max(-1e9, Math.min(1e9, sec)) : 0;
+};
 
 const COMMON = /* glsl */ `
 uniform vec3 uColour;
@@ -246,18 +254,40 @@ export const buildSmoke = (
   const fillColour = new THREE.Color(g.fill.sky);
   const set = (now: LightsNow, frame: FrameInfo, tickHz: number, liveCigarTip?: readonly [number, number, number] | null): void => {
     const seconds = smokeSeconds(frame.tick, frame.next ? frame.shutter : 0, tickHz);
-    const live = liveStrengths(now);
+    const safeNow: LightsNow =
+      Number.isFinite(now.lamp) &&
+      Number.isFinite(now.neon) &&
+      isFiniteTip(now.bulb) &&
+      isFiniteTip(now.pivot)
+        ? now
+        : {
+            lamp: finiteOr(now.lamp, 0),
+            neon: finiteOr(now.neon, 0),
+            bulb: isFiniteTip(now.bulb) ? now.bulb : [0, 1.61, 0],
+            pivot: isFiniteTip(now.pivot) ? now.pivot : [0, 2.3, 0],
+          };
+    const live = liveStrengths(safeNow);
     const shift = smokeShift(frame.seed);
     shared.uShift.value.set(shift[0], shift[1], shift[2], shift[3]);
-    shared.uBulb.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
-    shared.uDown.value.set(now.bulb[0] - now.pivot[0], now.bulb[1] - now.pivot[1], now.bulb[2] - now.pivot[2]).normalize();
-    const smokeLamp = now.lamp * g.lamp.baked * g.lamp.candelaPerBaked;
-    shared.uLamp.value.copy(lampColour).multiplyScalar(smokeLamp * s.light.lamp);
-    shared.uNeon.value.copy(neonColour).multiplyScalar(live.neon * s.light.neon);
-    shared.uFill.value.copy(fillColour).multiplyScalar(live.fill * s.light.fill);
+    shared.uBulb.value.set(safeNow.bulb[0], safeNow.bulb[1], safeNow.bulb[2]);
+    const dx = safeNow.bulb[0] - safeNow.pivot[0];
+    const dy = safeNow.bulb[1] - safeNow.pivot[1];
+    const dz = safeNow.bulb[2] - safeNow.pivot[2];
+    const dSq = dx * dx + dy * dy + dz * dz;
+    if (Number.isFinite(dSq) && dSq > 1e-12) shared.uDown.value.set(dx, dy, dz).multiplyScalar(1 / Math.sqrt(dSq));
+    else shared.uDown.value.set(0, -1, 0);
+    const lampScale = Math.min(1e6, Math.max(0, finiteOr(safeNow.lamp, 0)) * g.lamp.baked * g.lamp.candelaPerBaked * s.light.lamp);
+    const neonScale = Math.min(1e6, Math.max(0, finiteOr(live.neon, 0)) * s.light.neon);
+    const fillScale = Math.min(1e6, Math.max(0, finiteOr(live.fill, 0)) * s.light.fill);
+    shared.uLamp.value.copy(lampColour).multiplyScalar(finiteOr(lampScale, 0));
+    shared.uNeon.value.copy(neonColour).multiplyScalar(finiteOr(neonScale, 0));
+    shared.uFill.value.copy(fillColour).multiplyScalar(finiteOr(fillScale, 0));
     shared.flagged.value = frame.diagnostic === "standins" ? 1 : 0;
-    sheetUniforms.uTime.value.set((seconds * s.sheet.driftMPerS) / s.sheet.cellM, seconds * s.sheet.turnPerS * Math.PI * 2, 0, 0);
-    threadUniforms.uWave.value.y = seconds * s.thread.riseMPerS;
+    const driftNow = (seconds * s.sheet.driftMPerS) / s.sheet.cellM;
+    const turnNow = seconds * s.sheet.turnPerS * Math.PI * 2;
+    const riseNow = seconds * s.thread.riseMPerS;
+    sheetUniforms.uTime.value.set(finiteOr(driftNow, 0), finiteOr(turnNow, 0), 0, 0);
+    threadUniforms.uWave.value.y = finiteOr(riseNow, 0);
     if (liveCigarTip !== undefined && s.thread.starts.length > 0) {
       const at = isFiniteTip(liveCigarTip) ? liveCigarTip : s.thread.starts[0]!;
       const fx = Math.fround(at[0]);
