@@ -1,0 +1,279 @@
+{
+  "commit": "b7858867",
+  "front_sil_left_max_px": 8.0,
+  "front_sil_left_rms_px": 2.55,
+  "front_sil_right_max_px": 9.0,
+  "front_sil_right_rms_px": 3.31,
+  "front_row_bands_bound_8px": {
+    "left": {
+      "dome_60_150": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 7.0,
+        "rms_px": 2.82
+      },
+      "temples_150_289": {
+        "rows": 140,
+        "over_8px": 0,
+        "max_px": 8.0,
+        "rms_px": 1.92
+      },
+      "ears_290_459": {
+        "rows": 170,
+        "over_8px": 0,
+        "max_px": 6.0,
+        "rms_px": 3.43
+      },
+      "jaw_460_550": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 2.0,
+        "rms_px": 0.88
+      },
+      "neck_chin_551_620": {
+        "rows": 64,
+        "over_8px": 0,
+        "max_px": 4.0,
+        "rms_px": 2.14
+      }
+    },
+    "right": {
+      "dome_60_150": {
+        "rows": 91,
+        "over_8px": 0,
+        "max_px": 8.0,
+        "rms_px": 4.22
+      },
+      "temples_150_289": {
+        "rows": 140,
+        "over_8px": 0,
+        "max_px": 5.0,
+        "rms_px": 2.04
+      },
+      "ears_290_459": {
+        "rows": 150,
+        "over_8px": 0,
+        "max_px": 6.0,
+        "rms_px": 3.56
+      },
+      "jaw_460_550": {
+        "rows": 0,
+        "over_8px": 0,
+        "max_px": 0.0,
+        "rms_px": 0.0
+      },
+      "neck_chin_551_620": {
+        "rows": 30,
+        "over_8px": 2,
+        "max_px": 9.0,
+        "rms_px": 3.67
+      }
+    }
+  },
+  "front_excluded_prop_rows": {
+    "right_cigar_rows": [
+      440,
+      590
+    ],
+    "left_shirt_collar_corner_rows": [
+      598,
+      603
+    ]
+  },
+  "forehead_srgb_built": [
+    215.0,
+    180.7,
+    162.1
+  ],
+  "forehead_srgb_f1": [
+    222.2,
+    185.9,
+    166.6
+  ],
+  "viewer_right_hair_lab_l_built": 70.3,
+  "viewer_right_hair_lab_l_f1": 68.4,
+  "front_ears_lab_l_built": {
+    "viewer_left": 37.4,
+    "viewer_right": 66.0
+  },
+  "front_ears_lab_l_f1": {
+    "viewer_left": 36.7,
+    "viewer_right": 68.8
+  },
+  "temple_hair_rows_170_330_built": {
+    "viewer_left": {
+      "hair_px": 7935,
+      "median_width_px": 43.0
+    },
+    "viewer_right": {
+      "hair_px": 1047,
+      "median_width_px": 7.0
+    }
+  },
+  "temple_hair_rows_170_330_f1": {
+    "viewer_left": {
+      "hair_px": 5404,
+      "median_width_px": 38.0
+    },
+    "viewer_right": {
+      "hair_px": 0,
+      "median_width_px": 0.0
+    }
+  },
+  "mouth_cigar_corner_pale_gap_px": {
+    "built": 0,
+    "f1": 0
+  },
+  "eyes_built": {
+    "L": {
+      "cx": 252.0,
+      "cy": 284.0,
+      "width_px": 31,
+      "catchlight_px": 12,
+      "opening_wh": [
+        51,
+        20
+      ],
+      "sclera_white_px": 301,
+      "iris_luma_p10_p90": [
+        30.2,
+        117.2
+      ]
+    },
+    "R": {
+      "cx": 440.0,
+      "cy": 285.0,
+      "width_px": 31,
+      "catchlight_px": 13,
+      "opening_wh": [
+        60,
+        30
+      ],
+      "sclera_white_px": 565,
+      "iris_luma_p10_p90": [
+        28.7,
+        111.8
+      ]
+    },
+    "spacing_px": 188.0
+  },
+  "eyes_f1": {
+    "L": {
+      "cx": 253.0,
+      "cy": 283.0,
+      "width_px": 31,
+      "catchlight_px": 17,
+      "opening_wh": [
+        54,
+        26
+      ],
+      "sclera_white_px": 385,
+      "iris_luma_p10_p90": [
+        17.5,
+        121.5
+      ]
+    },
+    "R": {
+      "cx": 441.5,
+      "cy": 282.0,
+      "width_px": 32,
+      "catchlight_px": 15,
+      "opening_wh": [
+        58,
+        23
+      ],
+      "sclera_white_px": 393,
+      "iris_luma_p10_p90": [
+        14.0,
+        124.1
+      ]
+    },
+    "spacing_px": 188.5
+  },
+  "side_panel_px_bound_6": {
+    "crown_x210_390": {
+      "rows": 181,
+      "over_6px": 0,
+      "max_px": 3.0
+    },
+    "front_80_322": {
+      "rows": 243,
+      "over_6px": 0,
+      "max_px": 2.97,
+      "rms_px": 1.23
+    },
+    "under_nose_323_352": {
+      "rows": 30,
+      "over_6px": 4,
+      "max_px": 12.41
+    },
+    "back_80_390_head": {
+      "rows": 311,
+      "over_6px": 0,
+      "max_px": 5.57
+    },
+    "back_80_400_all": {
+      "rows": 311,
+      "over_6px": 0,
+      "max_px": 5.57,
+      "rms_px": 1.94
+    },
+    "excluded_prop_rows": {
+      "p1_cigar_laugh_front": [
+        353,
+        400
+      ],
+      "p1_white_collar_back": [
+        392,
+        400
+      ]
+    }
+  },
+  "ear_box_panel_px_bound_6": {
+    "p1": [
+      174,
+      226,
+      246,
+      372
+    ],
+    "built": [
+      175,
+      247,
+      250,
+      374
+    ],
+    "diffs": {
+      "x_min_px": 1,
+      "y_top_px": 21,
+      "x_max_px": 4,
+      "y_bot_px": 2,
+      "width_px": 75,
+      "p1_width_px": 72,
+      "max_abs_px": 21
+    }
+  },
+  "hair_outline_panel_px_bound_8": {
+    "top_max_px": 14.0,
+    "front_max_px": 8.0,
+    "back_max_px": 4.57
+  },
+  "side_hair_lab_l": {
+    "above_behind_ear_built": 29.9,
+    "above_behind_ear_p1": 32.6,
+    "low_back_built": 22.1,
+    "low_back_p1": 17.0
+  },
+  "side_eye_white_px": {
+    "built": 36,
+    "p1": 36
+  },
+  "side_dome_de76_vs_p1": 1.75,
+  "side_cheek_de76_vs_p1": 3.27,
+  "diagnoses": {
+    "pass2_second_dark_line_rows_492_503": "sal_volumes_layout.py picked mouth_line_center at mc_z + 0.003 (an upper-lip vertex ~11 mm above ICT-FaceKit's true lip seam), pushing the 3D mouth opening (jawOpen split) down to Z=-75 mm (rows 492-498) while F1's painted lip line sat at row 466. Fixed by locating the true lip seam via shapes0['jawOpen'] and pinning it directly to F1's mouth_line_center (row 466); jawOpen=0.34 inset proves the opening now lies on the lips' line.",
+    "pass2_side_back_edge_minus_33_45_rows_394_398": "Pass 2's compose_try2_proof.py indexed sal_table.json p1_side.silhouette_by_row in P1 global pixel rows 394-398 (600x600 panel rows 404-410), where P1's white shirt collar/jacket diagonal jumps forward from x=1142 to x=1166 while Built's bare rear nape edge sat at x=1132.5 (difference -33.45 P1 px).",
+    "pass2_to_pass3_ember_change": "In pipeline/blender/look/build_head.py:cigar_mesh(), Pass 3 removed 4 band_white/band_gold stations (reducing stations from 18 to 14, so loop index i ran 0..12) without updating hardcoded material indices (if 3 <= i <= 7; elif 11 <= i <= 13; elif i >= 14). As a result i >= 14 never executed, ember_rim/ember_mid/ember_in (i = 11, 12) fell into elif 11 <= i <= 13 and received material 3 (char_ash), leaving only the tiny tip fan (r=0.275) with material 2 (ember) \u2014 shrinking the glowing face from ~40x53 px to 14x22 px inside a black disc. Pass 4 assigns materials by station kind name (band_gold/band_label/char_ash/ember) so the full glowing face fills the end inside a thin dark rim.",
+    "pass3_side_omitted_rows": "Pass 3's compose_try2_proof.py iterated over integer y_glob keys in sal_table.json p1_side.silhouette_by_row (P1 crop height 370 px scaled by 600/370 = 1.6216 to the 600x600 panel) and mapped y_p = int(round(y_off + (y_glob - box[1]) * scale)). That skipped every panel row not hit by the 1.6216-step integer grid (~38.3% of rows: 94/243 skipped in 80..322 giving 149, 11/30 skipped in 323..352 giving 19, and 120/311 skipped in 80..390 giving 191). Pass 4 iterates over every integer panel row and linearly interpolates sal_table.json so 100% of rows in every band are counted (243/243, 30/30, 311/311, 181/181).",
+    "tile_key_light_position": "FrontCam looks from -Y toward +Y (+X is viewer-right, -X is viewer-left). Pass 3 had Fill (-0.65, 9.2 W), SideFill (-1.20, 6.5 W), and Rim (-0.45, 6.0 W) all on -X overpowering Key (+0.26, 13.0 W), lighting Built from the opposite side of F1 (ears Lab L 67.4 L / 52.0 R vs F1 36.7 L / 68.8 R). Pass 4 places Key on F1's viewer-right (+X) at (0.95, -0.95, 0.36) energy 22.0 W, Fill at (-0.75, -1.10, 0.16) 3.8 W, Rim at (0.55, 0.70, 0.42) 5.5 W, Catchlight at (0.16, -0.88, 0.16) 9.0 W, and SideFill at (-1.20, 0.10, 0.28) OFF (0.0 W) for FrontCam and ON (15.0 W) only for SideCam."
+  }
+}
