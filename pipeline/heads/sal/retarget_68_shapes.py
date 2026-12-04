@@ -459,27 +459,27 @@ def _brow_arch_sdf(wx, wy, wz):
     Returns (mask, core, furrow) in [0, 1] for any array or scalar (wx, wy, wz).
     """
     ax = np.abs(wx)
-    # Arch centerline matching Approved F1: rises from inner brow (+0.0190) to peak (+0.0265) at |x|=0.043,
-    # then tapers softly down to outer tail (+0.0205) at |x|=0.058.
-    t_x = np.clip((ax - 0.0115) / 0.0475, 0.0, 1.0)
-    z_arch = 0.0190 + 0.0075 * np.sin(math.pi * (t_x ** 0.80)) + 0.0018 * t_x
+    # Fuller, wider arch centerline matching Approved F1's chunky sculpted clay brows:
+    # starts near glabella (|x|=0.0095), rises to peak (+0.0275) at |x|=0.044, tapers out to |x|=0.0645.
+    t_x = np.clip((ax - 0.0095) / 0.0550, 0.0, 1.0)
+    z_arch = 0.0195 + 0.0080 * np.sin(math.pi * (t_x ** 0.82)) + 0.0014 * t_x
     # Slight asymmetric Sal quirk: viewer-left brow (+x) sits ~0.5mm higher at inner arch
     z_arch = z_arch + np.where(wx > 0.0, 0.0005, 0.0)
-    # Crisp F1 clay brow thickness: 4.7mm half-height at inner/mid tapering to 2.7mm at outer tail
-    hz = 0.0047 * (1.0 - 0.44 * (t_x ** 1.35))
+    # Chunkier F1 clay brow thickness: 6.4mm half-height at inner/mid tapering softly to 4.2mm at outer tail
+    hz = 0.0064 * (1.0 - 0.34 * (t_x ** 1.45))
     dz = (wz - z_arch) / np.maximum(hz, 1e-5)
 
-    in_x = _smooth(0.0105, 0.0155, ax) * (1.0 - _smooth(0.0545, 0.0610, ax))
-    front = _smooth(0.012, -0.014, wy)
+    in_x = _smooth(0.0085, 0.0135, ax) * (1.0 - _smooth(0.0600, 0.0665, ax))
+    front = _smooth(0.006, -0.014, wy)
     # Crisp rounded-bevel vertical profile
-    in_z = np.clip((1.04 - np.abs(dz)) / 0.30, 0.0, 1.0)
+    in_z = np.clip((1.05 - np.abs(dz)) / 0.28, 0.0, 1.0)
     in_z = in_z * in_z * (3.0 - 2.0 * in_z)
     mask = in_x * in_z * front
-    # Raised plateau core for 3D clay ridge bevel
-    core = np.clip((0.92 - np.abs(dz)) / 0.45, 0.0, 1.0)
+    # Raised plateau core for chunky 3D clay ridge bevel
+    core = np.clip((0.94 - np.abs(dz)) / 0.42, 0.0, 1.0)
     core = (core * core * (3.0 - 2.0 * core)) * in_x * front
     # Subtle diagonal sculpted clay hair grooves sweeping outward along the brow arch
-    slope_coord = ax * 240.0 - (wz - z_arch) * 140.0
+    slope_coord = ax * 220.0 - (wz - z_arch) * 135.0
     furrow = 0.5 + 0.5 * np.sin(slope_coord * 2.0 * math.pi)
     furrow = 0.65 * furrow + 0.35 * (0.5 + 0.5 * np.sin(slope_coord * 4.3 * math.pi + 1.1))
     return mask, core, furrow
@@ -608,7 +608,8 @@ def _bake_sal_alt_skin_texture(verts, cp):
 
     m_u = np.clip((180.0 - np.abs(u_f1 - 344.0)) / 46.0, 0.0, 1.0)
     m_v_top = np.clip((v_f1 - 52.0) / 32.0, 0.0, 1.0)
-    m_v_bot = np.clip((615.0 - v_f1) / 38.0, 0.0, 1.0)
+    # Fade F1 projection cleanly above F1's collar/under-chin shadow so zero dark patches leak under the chin
+    m_v_bot = np.clip((588.0 - v_f1) / 38.0, 0.0, 1.0) * _smooth(-0.146, -0.126, wz)
     m_front = np.clip((-ny - 0.34) / 0.44, 0.0, 1.0)
     w_f1 = _gauss2d(m_u * m_v_top * m_v_bot * m_front, 5.0, wrap_x=True)
 
@@ -642,26 +643,26 @@ def _bake_sal_alt_skin_texture(verts, cp):
     # Neutralize F1's original blurry painted brows on the brow bone BEFORE painting our crisp 3D-aligned clay brows
     # so there is zero double-brow smudge halo underneath.
     old_brow_zone = (
-        _smooth(0.006, 0.014, np.abs(wx))
-        * (1.0 - _smooth(0.058, 0.068, np.abs(wx)))
-        * _smooth(0.008, 0.015, wz)
-        * (1.0 - _smooth(0.032, 0.042, wz))
-        * np.clip((-ny - 0.30) / 0.35, 0.0, 1.0)
+        _smooth(0.005, 0.012, np.abs(wx))
+        * (1.0 - _smooth(0.064, 0.074, np.abs(wx)))
+        * _smooth(0.006, 0.014, wz)
+        * (1.0 - _smooth(0.036, 0.046, wz))
+        * np.clip((-ny - 0.25) / 0.35, 0.0, 1.0)
     )
     brow_skin_fill = np.array([204.0, 146.0, 120.0], dtype=np.float64)
     # Only lift darker brow pixels (leave brighter forehead skin untouched)
     dark_brow_px = np.clip((172.0 - tex.mean(axis=2)) / 52.0, 0.0, 1.0) * old_brow_zone
     tex = tex * (1.0 - dark_brow_px[:, :, None]) + brow_skin_fill[None, None, :] * dark_brow_px[:, :, None]
 
-    # M185 5(a) Pass 2: Dark warm-brown sculpted clay brows matching F1 (aligned with 3D brow ridge!)
+    # M185 5(a) Pass 3: Fuller, chunkier dark warm-brown sculpted clay brows matching F1
     brow_m, brow_core, brow_fur = _brow_arch_sdf(wx, wy, wz)
-    brow_ao_m, _, _ = _brow_arch_sdf(wx, wy, wz + 0.0045)
+    brow_ao_m, _, _ = _brow_arch_sdf(wx, wy, wz + 0.0050)
     brow_ao = np.clip(brow_ao_m * (1.0 - brow_m), 0.0, 1.0)
-    tex = tex * (1.0 - 0.14 * brow_ao[:, :, None])
-    brow_ridge_rgb = np.array([104.0, 78.0, 62.0], dtype=np.float64)
-    brow_groove_rgb = np.array([58.0, 42.0, 33.0], dtype=np.float64)
+    tex = tex * (1.0 - 0.16 * brow_ao[:, :, None])
+    brow_ridge_rgb = np.array([106.0, 80.0, 64.0], dtype=np.float64)
+    brow_groove_rgb = np.array([56.0, 40.0, 31.0], dtype=np.float64)
     brow_rgb = brow_groove_rgb[None, None, :] * (1.0 - brow_fur[:, :, None]) + brow_ridge_rgb[None, None, :] * brow_fur[:, :, None]
-    b_alpha = np.clip(brow_m * 1.15, 0.0, 1.0)
+    b_alpha = np.clip(brow_m * 1.18, 0.0, 1.0)
     tex = tex * (1.0 - b_alpha[:, :, None]) + brow_rgb * b_alpha[:, :, None]
 
     return np.clip(np.round(tex[::-1, :, :]), 0, 255).astype(np.uint8)
@@ -730,27 +731,29 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
         yb_raw = float(np.interp(z, z_grid, y_back_p1))
         rxl_raw = float(np.interp(z, z_grid, rxl_grid))
         rxr_raw = float(np.interp(z, z_grid, rxr_grid))
-        # Match HeadHull's back/side width smoothly around z=-0.125..-0.105 so zero horizontal notch appears,
-        # while keeping the upper front tucked cleanly BEHIND the chin (y >= -0.048) so jawOpen never clips!
-        front_tuck = float(_smooth(-0.155, -0.115, z))
-        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.022, -0.046) * front_tuck
-        # Back nape bridges smoothly from HeadHull's nape (y ~ +0.135 at z=-0.115) down to P1 collar (+0.112)
-        yb = yb_raw + 0.014 * float(_smooth(-0.150, -0.105, z))
+        # Match HeadHull's back/side contour smoothly around z=-0.135..-0.105 so zero horizontal lip appears,
+        # while tucking the upper front cleanly BEHIND the chin underside (z > -0.165) to eliminate any
+        # coplanar grazing or dark interpenetration triangles under the chin!
+        front_tuck = float(_smooth(-0.172, -0.132, z))
+        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.024, -0.020) * front_tuck
+        # Back nape bridges smoothly from HeadHull's tucked nape down to P1 collar (zero overhang lip!)
+        yb = yb_raw + 0.024 * float(_smooth(-0.180, -0.105, z))
         # Gentle top rim tuck only at the very top ring (z > -0.106) inside the jaw interior
-        tuck = 1.0 - 0.10 * float(_smooth(-0.106, -0.095, z))
-        # Hefty Sal double-chin fullness right below the chin (z in [-0.172, -0.135])
-        dc = float(np.exp(-0.5 * ((z - (-0.152)) / 0.016) ** 2))
+        tuck = 1.0 - 0.12 * float(_smooth(-0.106, -0.095, z))
+        # Hefty Sal double-chin fullness cleanly below the chin roll (z in [-0.184, -0.145])
+        dc = float(np.exp(-0.5 * ((z - (-0.164)) / 0.017) ** 2))
+        rx_bridge = 1.0 + 0.04 * float(_smooth(-0.165, -0.115, z))
         for it, th in enumerate(thetas):
             s = math.sin(th)
             c = math.cos(th)
-            rx = (rxl_raw if s >= 0.0 else rxr_raw) * tuck
+            rx = (rxl_raw if s >= 0.0 else rxr_raw) * tuck * rx_bridge
             yc = 0.5 * (yf + yb)
             ry_f = max(yc - yf, 0.020) * tuck
             ry_b = max(yb - yc, 0.020) * tuck
             ry = ry_f if c >= 0.0 else ry_b
             front_w = max(0.0, c) ** 1.4
             x = rx * s * (1.0 + 0.03 * dc * front_w)
-            y = yc - ry * c - 0.0045 * dc * front_w
+            y = yc - ry * c - 0.0052 * dc * front_w
             verts[iz, it] = (x, y, z)
 
     V = verts.reshape(n_z * n_t, 3)
@@ -1084,23 +1087,55 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta = W_proj - W_old
     keep_mask = np.maximum(eye_preserve, mouth_preserve)
 
-    # M185 5(a) Pass 2 — Add 3D raised clay brow ridges & rounded lower P1 nose ball into `delta`
-    # BEFORE Laplacian smoothing so both `film` AND decimated `rough` stay 100% fold-free (0 backface px)!
+    # M185 5(a) Pass 3 — Add fuller 3D raised clay brow ridges, rounded slightly drooping P1 nose bulb,
+    # and smooth lower nape/chin-rim tuck into `delta` BEFORE Laplacian smoothing so both `film` AND
+    # decimated `rough` stay 100% fold-free (0 backface px)!
     brow_m, brow_core, brow_fur = _brow_arch_sdf(W_proj[:, 0], W_proj[:, 1], W_proj[:, 2])
-    brow_lift = skin.astype(np.float64) * (0.0032 * brow_core + 0.0004 * brow_core * brow_fur)
+    brow_lift = skin.astype(np.float64) * (0.0046 * brow_core + 0.0010 * brow_m + 0.0004 * brow_core * brow_fur)
     delta[:, 1] -= brow_lift
+    delta[:, 2] += skin.astype(np.float64) * (0.0008 * brow_core)
     delta[:, 0] += np.sign(W_proj[:, 0]) * (0.14 * brow_lift)
 
+    # Fuller, rounder, slightly drooping P1 lower nose bulb
     nose_ball = (
         skin.astype(np.float64)
         * (1.0 - keep_mask)
-        * np.exp(-0.5 * (W_proj[:, 0] / 0.0195) ** 2)
-        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0355)) / 0.0145) ** 2)
-        * _smooth(0.000, -0.042, W_proj[:, 1])
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.0185) ** 2)
+        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0395)) / 0.0125) ** 2)
+        * _smooth(0.000, -0.038, W_proj[:, 1])
     )
-    delta[:, 1] -= 0.0052 * nose_ball
-    delta[:, 2] -= 0.0030 * nose_ball
-    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0026 * nose_ball * _smooth(0.004, 0.016, np.abs(W_proj[:, 0]))
+    delta[:, 1] -= 0.0086 * nose_ball
+    delta[:, 2] -= 0.0084 * nose_ball
+    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0038 * nose_ball * _smooth(0.003, 0.015, np.abs(W_proj[:, 0]))
+    # Softly round the slightly pointed upper-tip apex so side profile reads as a plump rounded P1 bulb
+    nose_apex = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.0125) ** 2)
+        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0235)) / 0.0070) ** 2)
+        * _smooth(-0.042, -0.072, W_proj[:, 1])
+    )
+    delta[:, 1] += 0.0022 * nose_apex
+    delta[:, 2] -= 0.0036 * nose_apex
+
+    # Smoothly tuck ICT's bottom-back nape overhang and very bottom chin rim so the head shell
+    # flows tangentially into the neck with zero overhang lip or grazing seam!
+    nape_tuck = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(-0.088, -0.125, W_proj[:, 2])
+        * _smooth(0.045, 0.135, W_proj[:, 1])
+    )
+    delta[:, 1] -= 0.020 * nape_tuck
+    delta[:, 2] -= 0.009 * nape_tuck
+
+    chin_rim = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(-0.136, -0.156, W_proj[:, 2])
+        * _smooth(0.035, -0.025, W_proj[:, 1])
+    )
+    delta[:, 1] += 0.0065 * chin_rim
 
     delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core)
     delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
