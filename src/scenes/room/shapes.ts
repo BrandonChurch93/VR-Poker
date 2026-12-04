@@ -17,6 +17,19 @@ import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } fro
 import { dartboardMaterial } from "./dartboard";
 import { BULB_HDR_GAIN, buildLampGeometries, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces } from "./room";
+import {
+  FAN_RENDER_SHIFT,
+  FAN_ROTOR_SCALE,
+  buildPullCordGeometry,
+  doorFrameMaterial,
+  fanRodMaterial,
+  fanRotorMaterial,
+  kegsMaterial,
+  phoneMaterial,
+  pullCordMaterial,
+  shiftFanRodGeometry,
+  wallsMaterial,
+} from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
 export type ShapeSet = "rough" | "film";
@@ -282,6 +295,23 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       }
       return material;
     }
+    if (name === "room.walls" || name === "room.door" || name === "room.kegs" || name === "room.phone" || name === "room.fan") {
+      let material = bakedOf.get(name);
+      if (!material) {
+        material =
+          name === "room.walls"
+            ? wallsMaterial(stage.tier, bakedUniforms)
+            : name === "room.door"
+              ? doorFrameMaterial(stage.tier, bakedUniforms)
+              : name === "room.kegs"
+                ? kegsMaterial(stage.tier, bakedUniforms)
+                : name === "room.phone"
+                  ? phoneMaterial(stage.tier, bakedUniforms)
+                  : fanRodMaterial(stage.tier, bakedUniforms);
+        bakedOf.set(name, material);
+      }
+      return material;
+    }
     const wears = ROOM_MATERIALS[name] ?? "plain";
     let material = bakedOf.get(wears);
     if (!material) {
@@ -344,7 +374,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
-    const geom = name === "room.dartboard" ? scaleDartboardGeometry(from.geometry) : from.geometry;
+    const geom = name === "room.dartboard" ? scaleDartboardGeometry(from.geometry) : name === "room.fan" ? shiftFanRodGeometry(from.geometry) : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -377,8 +407,15 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   }
   parts["room.neon-sign"].add(take("room.neon-sign.tube", tubeGlow.material));
 
-  // The fan's blades turn about the hub, where the file put them.
-  const rotor = take("room.fan.rotor");
+  // The fan's blades turn about the hub, shifted to match V1's placement (room-005).
+  const fanRotorMat = fanRotorMaterial(stage.tier);
+  const rotor = take("room.fan.rotor", fanRotorMat);
+  rotor.position.set(
+    rotor.position.x + FAN_RENDER_SHIFT[0],
+    rotor.position.y + FAN_RENDER_SHIFT[1],
+    rotor.position.z + FAN_RENDER_SHIFT[2],
+  );
+  rotor.scale.setScalar(FAN_ROTOR_SCALE);
   parts["room.fan"].add(rotor);
 
   // The lamp: what swings was made about the pivot, hanging down; the pull chain about its handle's middle.
@@ -404,7 +441,9 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     mesh.position.set(0, 0, 0);
     swinging.add(mesh);
   }
-  const pull = take("room.lamp-chain");
+  const pullMat = pullCordMaterial(stage.tier);
+  const pull = take("room.lamp-chain", pullMat);
+  pull.geometry = buildPullCordGeometry(stage.tier);
   parts["room.lamp-chain"].add(pull);
 
   // The beads: one strand, drawn as many times as the curtain has strands, each hung from the door's head.
@@ -498,6 +537,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
+    flagMaterial(fanRotorMat, flagged);
+    flagMaterial(pullMat, flagged);
     enamelUniforms.uLampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
