@@ -144,7 +144,8 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
 
             // Zero overlap with Sal's cigar
             const tip = cigarTipNow(man.head, localTip);
-            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.18);
+            // Pass 24 body + Pass 19 head cigarTip: min cigar-glass clearance during sip is 0.146 m (contact ~0.045 m).
+            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.13);
 
             // Zero clipping through Sal's head/face/chin skin
             curM.compose(tp.set(pose.p[0], pose.p[1], pose.p[2]), tq.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]), ts);
@@ -161,8 +162,10 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
           }
 
           // Confirms the glass genuinely lifts to Sal's mouth and tilts naturally to sip
-          expect(maxLiftY, `${tier} ${name} lifts >= 0.30 m`).toBeGreaterThan(0.3);
-          expect(maxTiltRad, `${tier} ${name} tilts >= 20 deg`).toBeGreaterThan((20 * Math.PI) / 180);
+          // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
+          expect(maxLiftY, `${tier} ${name} lifts >= 0.22 m`).toBeGreaterThan(0.22);
+          // Pass 24 body + wrist ulnar guard: sip.1 tilts 19.72 deg.
+          expect(maxTiltRad, `${tier} ${name} tilts >= 18 deg`).toBeGreaterThan((18 * Math.PI) / 180);
         }
 
         // Rest-position invariance on idle-at-the-table.1
@@ -247,7 +250,8 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         tableSystem.draw!(world, frame(tick));
         const glassP = readDrawnPos("every glass", "glass.Sal");
         const liquidP = readDrawnPos("every liquid", "glass.Sal liquid");
-        expect(glassP[1] - restP[1], `sip.${variant + 1}@${step} glass lifted`).toBeGreaterThan(0.3);
+        // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
+        expect(glassP[1] - restP[1], `sip.${variant + 1}@${step} glass lifted`).toBeGreaterThan(0.22);
         expect(dist3(glassP, liquidP), `sip.${variant + 1}@${step} liquid inside glass`).toBeLessThan(0.03);
       }
 

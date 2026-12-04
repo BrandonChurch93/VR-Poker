@@ -23,10 +23,10 @@ export const WRIST_LIMITS = {
   flexMaxDeg: 45,
   /** Max radial deviation toward the thumb (-Z on hand_R, +Z on hand_L), degrees. */
   radialMaxDeg: 15,
-  /** Max ulnar deviation toward the pinky (+Z on hand_R, -Z on hand_L), degrees. Home pose is 35.2 deg. */
-  ulnarMaxDeg: 35.5,
+  /** Max ulnar deviation toward the pinky (+Z on hand_R, -Z on hand_L), degrees. */
+  ulnarMaxDeg: 32.5,
   /** Minimum world-space distance (m) between left and right hand joints/fingertips before forearm swing-clear engages. */
-  handClearanceM: 0.06,
+  handClearanceM: 0.076,
   /** Approximate distal phalanx length (m) along local +Y to sample fingertips past `*_3_*` bone origins. */
   fingertipOffsetM: 0.035,
   /** Discrete transfer steps for forearm swing-clear (1/steps .. 1). */
@@ -169,11 +169,6 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
       }
       if (d >= clearSq) return;
     }
-    if (bestPosAlpha > 0) {
-      applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
-      return;
-    }
-
     let bestNegDistSq = d0;
     let bestNegAlpha = 0;
     for (let step = 1; step <= WRIST_LIMITS.clearSteps; step++) {
@@ -185,7 +180,9 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
       }
       if (d >= clearSq) return;
     }
-    if (bestNegAlpha > 0) {
+    if (bestPosDistSq >= bestNegDistSq && bestPosAlpha > 0) {
+      applyForearmTransfer(clampedR, clampedL, bestPosAlpha, false);
+    } else if (bestNegAlpha > 0) {
       applyForearmTransfer(clampedR, clampedL, bestNegAlpha, true);
     } else {
       forearmR.quaternion.copy(qBaseForeR);

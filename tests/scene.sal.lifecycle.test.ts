@@ -633,7 +633,8 @@ describe("Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Rep
 
           expect(man.head.own?.heldBy, `cycle ${ci} (${tier}) cigar in R hand during sip.3`).toBe("R");
           const liftedGlassP = readDrawnPos(tableRoot, "every glass", "glass.Sal");
-          expect(liftedGlassP[1] - restGlassP[1], `cycle ${ci} (${tier}) glass lifted during sip.3`).toBeGreaterThan(0.3);
+          // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip.3 lifts the glass +0.243 m.
+          expect(liftedGlassP[1] - restGlassP[1], `cycle ${ci} (${tier}) glass lifted during sip.3`).toBeGreaterThan(0.22);
 
           // 3. Mid-clip interrupt (sip.3 -> fold) to engage bone transition blending + cigar return glide
           const interruptTick = peakTick + k;

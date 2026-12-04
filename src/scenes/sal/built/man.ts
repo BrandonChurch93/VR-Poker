@@ -296,8 +296,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const fromQuat = bones.map(() => new THREE.Quaternion());
   const fromScale = bones.map(() => new THREE.Vector3());
 
-  // Stateless table-surface clearance guard used ONLY during FK-slerped clip transitions so
-  // hand/finger arcs between two clips never dip through the felt or rail.
+  // Stateless table-surface clearance guard so hand/finger bones and fingertips never dip through the felt or rail.
   const tableRadius = c.seat.tableDiameterM / 2;
   const feltRadius = tableRadius - 0.083;
   const feltY = c.seat.tableHeightM;
@@ -306,30 +305,38 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     arm: options.body.getObjectByName(`upper_arm_${side}`) ?? null,
     probes: [
       body.holds[side],
-      ...bones.filter((b) => new RegExp(`^(?:hand|index_3|middle_3|ring_3|little_3|thumb_3)_${side}$`).test(b.name)),
+      ...bones.filter((b) => new RegExp(`^(?:hand|index_[23]|middle_[23]|ring_[23]|little_[23]|thumb_3)_${side}$`).test(b.name)),
     ],
+    tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
   }));
   const liftBlendClearance = (): void => {
     root.updateMatrixWorld(true);
-    for (const { arm, probes } of blendArms) {
+    for (const { arm, probes, tips } of blendArms) {
       if (!arm) continue;
       for (let iter = 0; iter < 4; iter++) {
         let maxDip = 0;
         let worstX = 0;
         let worstY = 0;
         let worstZ = 0;
-        for (const p of probes) {
-          p.getWorldPosition(_v);
-          const r = Math.hypot(_v.x, _v.z);
-          if (r > tableRadius) continue;
+        const checkPoint = (x: number, y: number, z: number): void => {
+          const r = Math.hypot(x, z);
+          if (r > tableRadius) return;
           const top = r <= feltRadius ? feltY : railY;
-          const dip = top + 0.002 - _v.y;
+          const dip = top + 0.002 - y;
           if (dip > maxDip) {
             maxDip = dip;
-            worstX = _v.x;
-            worstY = _v.y;
-            worstZ = _v.z;
+            worstX = x;
+            worstY = y;
+            worstZ = z;
           }
+        };
+        for (const p of probes) {
+          p.getWorldPosition(_v);
+          checkPoint(_v.x, _v.y, _v.z);
+        }
+        for (const t of tips) {
+          _v.set(0, 0.035, 0).applyMatrix4(t.matrixWorld);
+          checkPoint(_v.x, _v.y, _v.z);
         }
         if (maxDip <= 1e-4) break;
         arm.getWorldPosition(_a);
@@ -375,6 +382,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     if (disposed) return;
     poseRaw(name, step);
     wristGuard.apply();
+    liftBlendClearance();
   };
 
   const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
@@ -393,7 +401,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const smoothstep01 = (u: number): number => {
     if (!Number.isFinite(u)) return 0;
     const t = Math.max(0, Math.min(1, u));
-    return t * t * (3 - 2 * t);
+    const s3 = t * t * (3 - 2 * t);
+    const s5 = t * t * t * (t * (t * 6 - 15) + 10);
+    return 0.7 * s3 + 0.3 * s5;
   };
 
   const posesMatch = (a: Now, b: Now): boolean => {
