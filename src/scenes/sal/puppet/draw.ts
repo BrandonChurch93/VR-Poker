@@ -110,7 +110,9 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
     m.scale.set(1, length, 1);
   };
 
+  let disposed = false;
   const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+    if (disposed) return;
     const p = poseOf(world.men[ch.name], frame.tick, frame.seed, ch, ctx.config);
     const up = v(p.trunkUp);
     const across = v(p.across);
@@ -159,7 +161,6 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
       if (c) mark.position.copy(v(c.at)).add(new THREE.Vector3(0, 0.03, 0));
     });
   };
-  let disposed = false;
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;

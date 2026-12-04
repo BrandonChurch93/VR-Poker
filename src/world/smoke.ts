@@ -252,7 +252,9 @@ export const buildSmoke = (
   const lampColour = new THREE.Color(g.lamp.colour);
   const neonColour = new THREE.Color(g.neon.colour);
   const fillColour = new THREE.Color(g.fill.sky);
+  let disposed = false;
   const set = (now: LightsNow, frame: FrameInfo, tickHz: number, liveCigarTip?: readonly [number, number, number] | null): void => {
+    if (disposed) return;
     const seconds = smokeSeconds(frame.tick, frame.next ? frame.shutter : 0, tickHz);
     const safeNow: LightsNow =
       Number.isFinite(now.lamp) &&
@@ -299,7 +301,6 @@ export const buildSmoke = (
       }
     }
   };
-  let disposed = false;
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;

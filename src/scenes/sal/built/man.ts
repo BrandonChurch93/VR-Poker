@@ -199,6 +199,26 @@ const _s1 = new THREE.Vector3();
 const _q0 = new THREE.Quaternion();
 const _q1 = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
+const DISPOSED_SHOWN: Shown = {
+  now: { name: HOME_PERFORMANCE, step: 0, as: "HOLD" },
+  face: {
+    man: "Sal",
+    tick: 0,
+    step: 0,
+    shapes: {},
+    eyes: { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } },
+    head: { yaw: 0, pitch: 0, roll: 0 },
+    shoulders: { yaw: 0 },
+    breath: { chest: 0, depth: 1, beat: 0 },
+    blink: 0,
+    gaze: { point: [0, 0, 0], held: false, away: false },
+    line: { id: null, state: "none", frame: -1, closed: false, silent: false, mood: null },
+    layers: { mouth: "live", lids: "live", ease: 0 },
+  },
+  cigar: "head",
+  look: 1,
+  order: [],
+};
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
   const clips = new Map<string, Clip>();
@@ -363,7 +383,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
   };
 
+  let disposed = false;
+
   const pose = (name: string, step: number): void => {
+    if (disposed) return;
     poseRaw(name, step);
     wristGuard.apply();
   };
@@ -559,6 +582,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
 
   const MAX_FACE_TICK = 360_000;
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
+    if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000, tick)) : 0;
     const faceTick = Math.max(0, Math.min(MAX_FACE_TICK, safeTick));
     const safeWorld = sanitizeWorld(world);
@@ -757,7 +781,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return { now, face, cigar: want, look, order };
   };
 
-  let disposed = false;
   const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
     for (const value of Object.values(m as unknown as Record<string, unknown>)) {
       if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) {
@@ -786,7 +809,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const geometries = new Set<THREE.BufferGeometry>();
     const materials = new Set<THREE.Material>();
     const textures = new Set<THREE.Texture>();
+    const skeletons = new Set<THREE.Skeleton>();
     root.traverse((o) => {
+      const skel = (o as THREE.SkinnedMesh).skeleton;
+      if ((o as THREE.SkinnedMesh).isSkinnedMesh && skel instanceof THREE.Skeleton) {
+        skeletons.add(skel);
+      }
       const geom = (o as { geometry?: unknown }).geometry;
       if (geom instanceof THREE.BufferGeometry) geometries.add(geom);
       const rawMat = (o as { material?: unknown }).material;
@@ -798,6 +826,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         collectMaterialTextures(m, textures);
       }
     });
+    for (const s of skeletons) s.dispose();
     for (const g of geometries) g.dispose();
     for (const t of textures) t.dispose();
     for (const m of materials) m.dispose();

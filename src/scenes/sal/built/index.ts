@@ -85,12 +85,16 @@ export const builtSal =
     state.drawn = "built";
     state.why = `body ${files.body}, head ${files.head}`;
     state.man = man;
+    let disposed = false;
     return {
       draw(world, frame) {
+        if (disposed) return;
         man.stepped = stepped;
         man.drawAt(world, frame.tick);
       },
       dispose() {
+        if (disposed) return;
+        disposed = true;
         man.dispose();
         if (state.man === man) {
           state.man = null;
