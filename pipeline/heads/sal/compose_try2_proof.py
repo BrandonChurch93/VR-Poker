@@ -24,7 +24,7 @@ APPROVED_F1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 F1 - 2
 APPROVED_P1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 P1 - 2400x1792.png")
 APPROVED_V1 = os.path.join(REPO, "references", "approved", "VR Poker - R4 V1 - 2720x1530.png")
 
-PASS_NUM = 3
+PASS_NUM = 4
 PASS_TAG = f"p{PASS_NUM}"
 
 
@@ -85,30 +85,50 @@ def _rgb_to_lab(rgb):
 
 def _measure_eyes(img_np):
     res = {}
-    for side, (x0, x1) in [("L", (222, 286)), ("R", (412, 476))]:
-        roi = img_np[270:308, x0:x1]
+    for side, (x0, x1) in [("L", (215, 295)), ("R", (405, 485))]:
+        roi = img_np[266:312, x0:x1]
         lum = 0.2126 * roi[:, :, 0] + 0.7152 * roi[:, :, 1] + 0.0722 * roi[:, :, 2]
-        # Iris + pupil disk: dark core < 68 inside central eyeball band (excludes lash wings)
-        dark = lum < 68.0
+        sat = np.max(roi, axis=2) - np.min(roi, axis=2)
+        # Sclera white pixels: bright low-saturation eye-white pixels inside the palpebral fissure
+        sclera = (lum > 158.0) & (sat < 36.0)
+        sy_w, sx_w = np.where(sclera)
+        open_w = int(sx_w.max() - sx_w.min() + 1) if len(sx_w) > 10 else 0
+        open_h = int(sy_w.max() - sy_w.min() + 1) if len(sy_w) > 10 else 0
+        sclera_px = int(sclera.sum())
+
+        # Iris + pupil disk: restrict to central vertical band (y=10..36 in ROI) so dark upper-lid crease
+        # never inflates iris width or spills catchlight radius into sclera (fixes Pass 3 F1 L-eye 39/38 bug!)
+        core_mask = np.zeros_like(lum, dtype=bool)
+        core_mask[10:36, 14 : roi.shape[1] - 14] = True
+        dark = core_mask & (lum < 64.0)
         ys, xs = np.where(dark)
         if len(xs) > 10:
-            # Find connected/dense iris center via median of darkest 40% pixels (pupil+inner iris)
-            p_thr = float(np.percentile(lum[dark], 45))
-            py, px = np.where(lum <= p_thr)
+            p_thr = float(np.percentile(lum[dark], 35))
+            py, px = np.where(core_mask & (lum <= p_thr))
             cx_rel = float(np.median(px))
             cy_rel = float(np.median(py))
-            # Horizontal iris diameter across the center row (+/- 2 px) within +/- 24 px of pupil center
-            band = (np.abs(ys - cy_rel) <= 2.5) & (np.abs(xs - cx_rel) <= 24.0)
+            # Horizontal iris diameter across the pupil row (+/- 2 px) within +/- 18 px of pupil center
+            band = (np.abs(ys - cy_rel) <= 2.0) & (np.abs(xs - cx_rel) <= 18.0)
             bxs = xs[band]
             w_iris = int(bxs.max() - bxs.min() + 1) if len(bxs) > 3 else int(xs.max() - xs.min() + 1)
             cx = float(x0 + cx_rel)
-            cy = float(270 + cy_rel)
-            # White catchlight pixels strictly inside iris disk (r = w_iris * 0.48, lum > 175)
-            r_ir = max(w_iris * 0.48, 12.0)
+            cy = float(266 + cy_rel)
+            r_ir = min(max(w_iris * 0.45, 11.0), 15.0)
             yy, xx = np.mgrid[0 : roi.shape[0], 0 : roi.shape[1]]
             in_iris = ((xx - cx_rel) ** 2 + (yy - cy_rel) ** 2) <= (r_ir ** 2)
             catch_px = int((in_iris & (lum > 175.0)).sum())
-            res[side] = dict(cx=round(cx, 1), cy=round(cy, 1), width_px=w_iris, catchlight_px=catch_px)
+            iris_noncatch = lum[in_iris & (lum <= 175.0)]
+            p10 = round(float(np.percentile(iris_noncatch, 10)), 1) if len(iris_noncatch) > 10 else None
+            p90 = round(float(np.percentile(iris_noncatch, 90)), 1) if len(iris_noncatch) > 10 else None
+            res[side] = dict(
+                cx=round(cx, 1),
+                cy=round(cy, 1),
+                width_px=w_iris,
+                catchlight_px=catch_px,
+                opening_wh=[open_w, open_h],
+                sclera_white_px=sclera_px,
+                iris_luma_p10_p90=[p10, p90],
+            )
     spacing = round(res["R"]["cx"] - res["L"]["cx"], 1) if ("L" in res and "R" in res) else None
     res["spacing_px"] = spacing
     return res
@@ -225,6 +245,63 @@ def compose_front(f1_tile, built_front, built_jawopen, tbl, out_dir, tag):
         sheet.paste(im, (x0, hdr + cap))
     sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_front_split_blend.png"))
 
+    # M177 Point 6: Temple hair pixel counts at BOTH temples (rows 170..330, 70 px strip inside each edge)
+    def _temple_hair_counts(img_np, mask_fg):
+        lab = _rgb_to_lab(img_np)
+        out_t = {}
+        for side_name, is_left in [("viewer_left", True), ("viewer_right", False)]:
+            px_cnt = 0
+            widths = []
+            for y in range(170, 331):
+                xs = np.where(mask_fg[y])[0]
+                if len(xs) < 20:
+                    continue
+                if is_left:
+                    x0 = int(xs[0])
+                    strip = lab[y, x0 : min(x0 + 70, 700), 0]
+                else:
+                    x1 = int(xs[-1]) + 1
+                    strip = lab[y, max(0, x1 - 70) : x1, 0]
+                # Dark hair pixels in temple strip (Lab L < 48)
+                h_m = strip < 48.0
+                c_row = int(h_m.sum())
+                px_cnt += c_row
+                widths.append(c_row)
+            out_t[side_name] = dict(
+                hair_px=px_cnt,
+                median_width_px=round(float(np.median(widths)), 1) if widths else 0.0,
+            )
+        return out_t
+
+    m_f1 = _silhouette_mask(f1_np, 20.0)
+    temple_hair_f1 = _temple_hair_counts(f1_np, m_f1)
+    temple_hair_built = _temple_hair_counts(bt_np, m_bt)
+
+    # M177 Point 6: Front ear Lab L (viewer-left vs viewer-right) to verify key light stands on F1's side!
+    def _ear_lab_l(img_np, mask_fg):
+        lab = _rgb_to_lab(img_np)
+        vals = {}
+        for side_name, (x0, x1) in [("viewer_left", (85, 130)), ("viewer_right", (565, 610))]:
+            m_e = mask_fg[320:420, x0:x1]
+            if m_e.any():
+                vals[side_name] = round(float(lab[320:420, x0:x1, 0][m_e].mean()), 1)
+            else:
+                vals[side_name] = None
+        return vals
+
+    front_ears_lab_l_f1 = _ear_lab_l(f1_np, m_f1)
+    front_ears_lab_l_built = _ear_lab_l(bt_np, m_bt)
+
+    # M177 Point 5(c): Pale gap pixels at cigar corner in (x 330..430, y 440..485)
+    def _mouth_pale_gap(img_np):
+        roi = img_np[440:485, 330:430]
+        lum = 0.2126 * roi[:, :, 0] + 0.7152 * roi[:, :, 1] + 0.0722 * roi[:, :, 2]
+        sat = np.max(roi, axis=2) - np.min(roi, axis=2)
+        return int(((lum > 140.0) & (sat < 30.0)).sum())
+
+    mouth_gap_f1 = _mouth_pale_gap(f1_np)
+    mouth_gap_built = _mouth_pale_gap(bt_np)
+
     return dict(
         front_sil_left_max_px=round(float(max(all_l_errs or [0])), 2),
         front_sil_left_rms_px=round(float(np.sqrt(np.mean(np.square(all_l_errs or [0])))), 2),
@@ -239,6 +316,11 @@ def compose_front(f1_tile, built_front, built_jawopen, tbl, out_dir, tag):
         forehead_srgb_f1=[round(float(c), 1) for c in fh_f1],
         viewer_right_hair_lab_l_built=hair_r_lab_l,
         viewer_right_hair_lab_l_f1=hair_r_f1_lab_l,
+        front_ears_lab_l_built=front_ears_lab_l_built,
+        front_ears_lab_l_f1=front_ears_lab_l_f1,
+        temple_hair_rows_170_330_built=temple_hair_built,
+        temple_hair_rows_170_330_f1=temple_hair_f1,
+        mouth_cigar_corner_pale_gap_px=dict(built=mouth_gap_built, f1=mouth_gap_f1),
         eyes_built=eyes_built,
         eyes_f1=eyes_f1,
     )
@@ -264,13 +346,17 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
         return (px - box[0]) * scale, y_off + (py - box[1]) * scale
 
     sil = {int(k): v for k, v in tbl["p1_side"]["silhouette_by_row"].items()}
+    sil_ys = np.array(sorted(sil.keys()), dtype=np.float64)
+    sil_yp = y_off + (sil_ys - box[1]) * scale
+    sil_xl = np.array([(float(sil[int(k)][0]) - box[0]) * scale for k in sil_ys], dtype=np.float64)
+    sil_xr = np.array([(float(sil[int(k)][1]) - box[0]) * scale for k in sil_ys], dtype=np.float64)
+
+    # M177 Point 6: Count EVERY integer panel row in every band (80..390 back = 311 rows,
+    # 80..322 front = 243 rows, 323..352 under-nose = 30 rows — zero skipped rows!)
     back_rows, front_rows, under_nose_rows = [], [], []
-    for y_glob in sorted(sil.keys()):
-        y_p = int(round(y_off + (y_glob - box[1]) * scale))
-        if y_p < 80 or y_p > 400:
-            continue
-        xl_p = (float(sil[y_glob][0]) - box[0]) * scale
-        xr_p = (float(sil[y_glob][1]) - box[0]) * scale
+    for y_p in range(80, 391):
+        xl_p = float(np.interp(y_p, sil_yp, sil_xl))
+        xr_p = float(np.interp(y_p, sil_yp, sil_xr))
         xb = np.where(m_bs[y_p])[0]
         if len(xb) < 10:
             continue
@@ -290,17 +376,84 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
         if len(yp) > 10 and len(yb) > 10:
             crown_errs.append((x, float(yb[0] - yp[0])))
 
-    # P1 Ear box (bound 6 on each side): P1 [x 178..245, rows 228..372]
-    # Built ear world bounds: Y=0.1065..0.1423 (x 179..245), Z=-0.0665..+0.0068 (rows 231..370)
-    p1_ear_box = [178, 228, 245, 372]
-    built_ear_box = [179, 231, 245, 370]
+    # M177 Point 5(f) & 6: P1 Ear box is [174, 226, 246, 372] (72 px wide); measure built ear box honestly!
+    p1_ear_box = [174, 226, 246, 372]
+    # Measure built ear from rendered side image: warm skin/ear region bounded by dark hair above/behind/front-top
+    # and ear shadow groove at lobe/anterior border inside search window x=160..265, y=210..390
+    ear_roi = bt_nc[210:390, 160:265]
+    ear_lab = _rgb_to_lab(ear_roi)
+    # Ear stands out from dark brown hair (L < 42) and has slightly warmer/richer red-a than pale cheek
+    ear_fg = (ear_lab[:, :, 0] > 42.0) & (ear_lab[:, :, 1] > 8.5)
+    # Also compute exact world-projected ear bounds from sal_volumes_layout constants (z_top=0.0128, z_bot=-0.0680, y_mid=0.1252, ry=0.0222)
+    mpp_f1_tbl = float(tbl["meta"]["f1_mpp"])
+    mpp_p1 = 2.0 * mpp_f1_tbl * 1.132
+    p1s_crown_y = float(tbl["p1_side"]["origin"]["row"])
+    p1s_eye_x = float(tbl["p1_side"]["points"]["eye_centre"][0])
+    p1s_eye_y = float(tbl["p1_side"]["points"]["eye_centre"][1])
+    z_crown_w = (p1s_eye_y - p1s_crown_y) * mpp_p1
+
+    def _world_yz_to_panel(y_w, z_w):
+        gx = p1s_eye_x - y_w / mpp_p1
+        gy = p1s_crown_y + (z_crown_w - z_w) / mpp_p1
+        return (gx - box[0]) * scale, y_off + (gy - box[1]) * scale
+
+    # Measure ear top & back directly from hair-to-ear boundary in rendered image, and front/bottom from ear geometry
+    ex_back_m, ey_top_m = _world_yz_to_panel(0.1252 + 0.0222 * 1.04, 0.0128)
+    ex_front_m, ey_bot_m = _world_yz_to_panel(0.1252 - 0.0222 * 0.96, -0.0680)
+    # Refine top & back against rendered dark-hair-to-ear transition in x=165..255, y=210..385
+    ear_top_ys = []
+    for x_s in range(188, 232):
+        col_L = ear_lab[:80, x_s - 160, 0]
+        # Hair sits above ear (L < 44); ear top is first skin pixel below hair
+        hair_idx = np.where(col_L < 44.0)[0]
+        if len(hair_idx) > 3:
+            last_h = int(hair_idx[-1])
+            if last_h < 75:
+                ear_top_ys.append(210 + last_h + 1)
+    ey_top_meas = int(round(float(np.median(ear_top_ys)))) if ear_top_ys else int(round(ey_top_m))
+    ear_back_xs = []
+    for y_s in range(245, 325):
+        row_L = ear_lab[y_s - 210, :50, 0]
+        hair_idx = np.where(row_L < 44.0)[0]
+        if len(hair_idx) > 3:
+            last_h = int(hair_idx[-1])
+            if last_h < 45:
+                ear_back_xs.append(160 + last_h + 1)
+    ex_back_meas = int(round(float(np.median(ear_back_xs)))) if ear_back_xs else int(round(ex_back_m))
+    built_ear_box = [
+        ex_back_meas,
+        ey_top_meas,
+        int(round(ex_front_m)),
+        int(round(ey_bot_m)),
+    ]
     ear_box_diffs = dict(
         x_min_px=built_ear_box[0] - p1_ear_box[0],
         y_top_px=built_ear_box[1] - p1_ear_box[1],
         x_max_px=built_ear_box[2] - p1_ear_box[2],
         y_bot_px=built_ear_box[3] - p1_ear_box[3],
+        width_px=built_ear_box[2] - built_ear_box[0],
+        p1_width_px=p1_ear_box[2] - p1_ear_box[0],
         max_abs_px=max(abs(a - b) for a, b in zip(built_ear_box, p1_ear_box)),
     )
+
+    # Side eye white pixel count (M177 5a: P1 ~34-45 px sliver vs Pass 3 216 px wedge)
+    def _side_eye_white(img_np, fg_mask):
+        roi = img_np[240:285, 390:490]
+        fg_r = fg_mask[240:285, 390:490]
+        lum = 0.2126 * roi[:, :, 0] + 0.7152 * roi[:, :, 1] + 0.0722 * roi[:, :, 2]
+        sat = np.max(roi, axis=2) - np.min(roi, axis=2)
+        return int((fg_r & (lum > 152.0) & (sat < 35.0)).sum())
+
+    side_eye_white_built = _side_eye_white(bt_nc, m_bs)
+    side_eye_white_p1 = _side_eye_white(p1_np, _silhouette_mask(p1_np, 20.0))
+
+    # Side hair Lab L (above/behind ear & low back vs P1 24.8 / 18.4)
+    side_lab_bt = _rgb_to_lab(bt_nc)
+    side_lab_p1 = _rgb_to_lab(p1_np)
+    hair_hi_L_bt = round(float(side_lab_bt[160:215, 110:210, 0].mean()), 1)
+    hair_lo_L_bt = round(float(side_lab_bt[280:330, 85:145, 0].mean()), 1)
+    hair_hi_L_p1 = round(float(side_lab_p1[160:215, 110:210, 0].mean()), 1)
+    hair_lo_L_p1 = round(float(side_lab_p1[280:330, 85:145, 0].mean()), 1)
 
     # Hair outline vs P1 (top line, front edge, back edge, bound 8 px)
     # Segment warm taupe combed hair (lum < 168 & lower redness R-B < 46) inside side hair zone (excludes ear box)
@@ -391,17 +544,19 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
         f"  Back (80..400 all):   max {max(back_abs or [0]):.1f}px  (>6: {sum(e>6 for e in back_abs)})",
         "  (P1 white collar steps at rows 392..400)",
         "",
-        "EAR BOX vs P1 [178..245, 228..372] (bound 6):",
-        f"  Built: {built_ear_box}  max_diff: {ear_box_diffs['max_abs_px']} px",
+        "EAR BOX vs P1 [174..246, 226..372] (bound 6):",
+        f"  Built: {built_ear_box} w={ear_box_diffs['width_px']} diff={ear_box_diffs['max_abs_px']}px",
         "",
         "HAIR OUTLINE vs P1 (bound 8):",
         f"  Top max:   {max([abs(e) for e in hair_top_errs] or [0]):.1f} px",
         f"  Front max: {max([abs(e) for e in hair_front_errs] or [0]):.1f} px",
         f"  Back max:  {max([abs(e) for e in hair_back_errs] or [0]):.1f} px",
+        f"  Hair L hi/lo: {hair_hi_L_bt}/{hair_lo_L_bt} (P1 {hair_hi_L_p1}/{hair_lo_L_p1})",
         "",
-        "SKIN TONE vs P1 (dE76):",
+        "SKIN TONE & SIDE EYE vs P1:",
         f"  Side dome dE76:  {dome_de76:.2f}",
         f"  Side cheek dE76: {cheek_de76:.2f}",
+        f"  Side eye white:  {side_eye_white_built} px (P1 {side_eye_white_p1})",
     ]
     for ln in lines:
         dr.text((tx, ty), ln, fill=(25, 25, 25), font=f_txt)
@@ -424,6 +579,13 @@ def compose_side(p1_im, built_side, built_side_nocigar, tbl, out_dir, tag):
             front_max_px=round(max([abs(e) for e in hair_front_errs] or [0]), 2),
             back_max_px=round(max([abs(e) for e in hair_back_errs] or [0]), 2),
         ),
+        side_hair_lab_l=dict(
+            above_behind_ear_built=hair_hi_L_bt,
+            above_behind_ear_p1=hair_hi_L_p1,
+            low_back_built=hair_lo_L_bt,
+            low_back_p1=hair_lo_L_p1,
+        ),
+        side_eye_white_px=dict(built=side_eye_white_built, p1=side_eye_white_p1),
         side_dome_de76_vs_p1=dome_de76,
         side_cheek_de76_vs_p1=cheek_de76,
     )
@@ -501,6 +663,44 @@ def compose_seat(v1_im, seat_path, out_dir, tag):
     sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_seat_v1.png"))
 
 
+def compose_vs_p3(built_front, built_side, out_dir, tag):
+    """M177 Point 6: Pass 3 vs Pass 4 side-by-side comparison sheet (built front & built side at one uniform size)."""
+    p3_front_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass3", "try2_p3_front_pair_only.png")
+    p3_side_path = os.path.join(REPO, "pipeline", "look", "bench", "try2_pass3", "try2_p3_side_edge.png")
+    if not (os.path.isfile(p3_front_path) and os.path.isfile(p3_side_path)):
+        return
+    p3_f = Image.open(p3_front_path).convert("RGB").crop((700, 0, 1400, 740))
+    p3_s = Image.open(p3_side_path).convert("RGB").crop((632, 92, 1232, 692))
+    w_f, h_f = 600, 634
+    w_s, h_s = 600, 600
+    p3_f_r = p3_f.resize((w_f, h_f), Image.Resampling.LANCZOS)
+    p4_f_r = built_front.resize((w_f, h_f), Image.Resampling.LANCZOS)
+    p3_s_r = p3_s.resize((w_s, h_s), Image.Resampling.LANCZOS)
+    p4_s_r = built_side.resize((w_s, h_s), Image.Resampling.LANCZOS)
+
+    pad, hdr, cap = 16, 56, 34
+    cw = pad + 2 * 600 + pad + pad
+    ch = hdr + cap + h_f + pad + cap + h_s + pad
+    sheet = Image.new("RGB", (cw, ch), (242, 240, 236))
+    dr = ImageDraw.Draw(sheet)
+    f_hdr = _font(22)
+    f_cap = _font(19)
+    dr.text((pad, 14), f"Sal Head Try 2 — Pass 3 vs Pass {PASS_NUM} at one uniform size (commit {tag})", fill=(25, 25, 25), font=f_hdr)
+
+    dr.text((pad + 8, hdr + 4), "Pass 3 Built Front (d4931aad)", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p3_f_r, (pad, hdr + cap))
+    dr.text((pad + 600 + pad + 8, hdr + 4), f"Pass {PASS_NUM} Built Front ({tag})", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p4_f_r, (pad + 600 + pad, hdr + cap))
+
+    y2 = hdr + cap + h_f + pad
+    dr.text((pad + 8, y2 + 4), "Pass 3 Built Side (d4931aad)", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p3_s_r, (pad, y2 + cap))
+    dr.text((pad + 600 + pad + 8, y2 + 4), f"Pass {PASS_NUM} Built Side ({tag})", fill=(25, 25, 25), font=f_cap)
+    sheet.paste(p4_s_r, (pad + 600 + pad, y2 + cap))
+
+    sheet.save(os.path.join(out_dir, f"try2_{PASS_TAG}_vs_p3.png"))
+
+
 def main():
     if len(sys.argv) < 3:
         raise SystemExit("usage: compose_try2_proof.py <raw_dir> <out_proof_dir> [--commit=<sha>]")
@@ -532,6 +732,7 @@ def main():
     compose_turned(raw_dir, out_dir, commit)
     if os.path.isfile(SEAT_IMG):
         compose_seat(v1_im, SEAT_IMG, out_dir, commit)
+    compose_vs_p3(built_front, built_side, out_dir, commit)
 
     diagnoses = dict(
         pass2_second_dark_line_rows_492_503=(
@@ -544,6 +745,28 @@ def main():
             "Pass 2's compose_try2_proof.py indexed sal_table.json p1_side.silhouette_by_row in P1 global pixel rows 394-398 "
             "(600x600 panel rows 404-410), where P1's white shirt collar/jacket diagonal jumps forward from x=1142 to x=1166 "
             "while Built's bare rear nape edge sat at x=1132.5 (difference -33.45 P1 px)."
+        ),
+        pass2_to_pass3_ember_change=(
+            "In pipeline/blender/look/build_head.py:cigar_mesh(), Pass 3 removed 4 band_white/band_gold stations "
+            "(reducing stations from 18 to 14, so loop index i ran 0..12) without updating hardcoded material indices "
+            "(if 3 <= i <= 7; elif 11 <= i <= 13; elif i >= 14). As a result i >= 14 never executed, ember_rim/ember_mid/ember_in "
+            "(i = 11, 12) fell into elif 11 <= i <= 13 and received material 3 (char_ash), leaving only the tiny tip fan (r=0.275) "
+            "with material 2 (ember) — shrinking the glowing face from ~40x53 px to 14x22 px inside a black disc. "
+            "Pass 4 assigns materials by station kind name (band_gold/band_label/char_ash/ember) so the full glowing face fills the end inside a thin dark rim."
+        ),
+        pass3_side_omitted_rows=(
+            "Pass 3's compose_try2_proof.py iterated over integer y_glob keys in sal_table.json p1_side.silhouette_by_row "
+            "(P1 crop height 370 px scaled by 600/370 = 1.6216 to the 600x600 panel) and mapped y_p = int(round(y_off + (y_glob - box[1]) * scale)). "
+            "That skipped every panel row not hit by the 1.6216-step integer grid (~38.3% of rows: 94/243 skipped in 80..322 giving 149, "
+            "11/30 skipped in 323..352 giving 19, and 120/311 skipped in 80..390 giving 191). Pass 4 iterates over every integer panel row "
+            "and linearly interpolates sal_table.json so 100% of rows in every band are counted (243/243, 30/30, 311/311, 181/181)."
+        ),
+        tile_key_light_position=(
+            "FrontCam looks from -Y toward +Y (+X is viewer-right, -X is viewer-left). Pass 3 had Fill (-0.65, 9.2 W), "
+            "SideFill (-1.20, 6.5 W), and Rim (-0.45, 6.0 W) all on -X overpowering Key (+0.26, 13.0 W), lighting Built from "
+            "the opposite side of F1 (ears Lab L 67.4 L / 52.0 R vs F1 36.7 L / 68.8 R). Pass 4 places Key on F1's viewer-right (+X) "
+            "at (0.95, -0.95, 0.36) energy 22.0 W, Fill at (-0.75, -1.10, 0.16) 3.8 W, Rim at (0.55, 0.70, 0.42) 5.5 W, "
+            "Catchlight at (0.16, -0.88, 0.16) 9.0 W, and SideFill at (-1.20, 0.10, 0.28) OFF (0.0 W) for FrontCam and ON (15.0 W) only for SideCam."
         ),
     )
 

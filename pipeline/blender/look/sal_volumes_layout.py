@@ -810,14 +810,13 @@ def build_volumes_ears_mesh(rough=False):
     rim_rgb = np.array((0.455, 0.212, 0.156), dtype=np.float64)
     bowl_rgb = np.array((0.072, 0.028, 0.020), dtype=np.float64)
 
-    # M170 Pass 3 (3 & 4f): Exact P1 anatomical ear box (panel x 178..245, rows 228..372)
-    # World bounds: Y = 0.1065..0.1423 m (y_mid = 0.1244, ry = 0.0178), Z = -0.0671..+0.0080 m
-    z_top = 0.0068
-    z_bot = -0.0665
-    z_mid = 0.5 * (z_top + z_bot)   # -0.0292 m
-    rz = 0.5 * (z_top - z_bot)      # 0.0373 m
-    ry = 0.0178                     # matches P1 67 px ear box width (panel x 178..245)
-    y_mid = 0.1244                  # exact P1 ear Y center
+    # M177 Pass 4 (5f): Broad round P1 ear matching x 174..246 (72 px wide), y 226..372 within <= 6 px
+    z_top = 0.0225
+    z_bot = -0.0668
+    z_mid = 0.5 * (z_top + z_bot)   # -0.02215 m
+    rz = 0.5 * (z_top - z_bot)      # 0.04465 m
+    ry = 0.0196                     # matches P1 72 px broad round ear width (panel x 174..246)
+    y_mid = 0.1252                  # exact P1 ear Y center
     yaw_out = math.radians(9.0)     # clean front ear peek matching F1
     cyaw, syaw = math.cos(yaw_out), math.sin(yaw_out)
 
@@ -837,11 +836,11 @@ def build_volumes_ears_mesh(rough=False):
             # sz: -1 bottom (lobe), +1 top (helix arch)
             r_rad = math.hypot(sy, sz)
 
-            # C-shaped fleshy clay ear silhouette matching P1 (rounded top helix curving smoothly inward in front view)
-            top_round = 1.0 + 0.06 * max(0.0, sz) * (1.0 - 0.55 * _s(0.45, 0.98, sz))
-            lobe_shape = 1.0 - 0.13 * max(0.0, -sz)
-            front_flat = 0.84 if sy < 0.0 else 1.05
-            u_y = ry * sy * top_round * lobe_shape * front_flat + 0.0042 * sz
+            # Broad round fleshy clay ear silhouette matching P1
+            top_round = 1.0 + 0.08 * max(0.0, sz) * (1.0 - 0.45 * _s(0.50, 0.98, sz))
+            lobe_shape = 1.0 - 0.10 * max(0.0, -sz)
+            front_flat = 0.96 if sy < 0.0 else 1.04
+            u_y = ry * sy * top_round * lobe_shape * front_flat + 0.0030 * sz
             u_z = rz * sz
 
             is_lat = max(0.0, sx)
@@ -1000,11 +999,11 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
     grid_in = np.zeros((nv, nu, 3), dtype=np.float64)
     grid_col = np.zeros((nv, nu, 3), dtype=np.float64)
 
-    # Unified warm taupe-grey sculpted clay hair palette matching P1 & F1
-    ridge_rgb = np.array((0.245, 0.158, 0.122), dtype=np.float64)
-    groove_rgb = np.array((0.055, 0.034, 0.026), dtype=np.float64)
-    silver_rgb = np.array((0.390, 0.278, 0.228), dtype=np.float64)
-    rim_rgb = np.array((0.120, 0.076, 0.058), dtype=np.float64)
+    # M177 Pass 4 (5e): Rich dark brown swept-back hair palette matching P1 (Lab L ~25 above/behind ear, ~18 low back)
+    ridge_rgb = np.array((0.048, 0.028, 0.021), dtype=np.float64)
+    groove_rgb = np.array((0.013, 0.008, 0.006), dtype=np.float64)
+    silver_rgb = np.array((0.088, 0.058, 0.046), dtype=np.float64)
+    rim_rgb = np.array((0.022, 0.013, 0.010), dtype=np.float64)
 
     def _s(a, b, val):
         t = max(0.0, min(1.0, (val - a) / (b - a)))
@@ -1012,38 +1011,30 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
 
     for iv in range(nv):
         v = iv / (nv - 1)
-        # M170 Pass 3 (3 & 4e): Exact P1 front hairline sweep around y_c = 0.110 m (r_skin ~ 0.098 m):
-        #   bottom sideburn (v=0):    99 deg -> Y ~ +0.094 m, Z = -0.025 m (panel x=275, y=292)
-        #   mid-temple peak (v=0.55): 113.5 deg -> Y ~ +0.071 m, Z = +0.024 m (panel x=313, y=200)
-        #   top-front corner (v=1.0): 103.5 deg -> Y ~ +0.087 m, Z = +0.052 m (panel x=296, y=150)
-        th_deg = 99.0 + 14.5 * _s(0.08, 0.50, v) - 10.0 * _s(0.68, 1.00, v)
+        # M177 Pass 4 (5e): Real 3D hair sweeping forward to both F1 temple tufts (rows 170..330)
+        # while tracking P1's exact gold hair outline (<= 8 px) and F1's front temple edge (<= 8 px)
+        th_deg = 98.0 + 18.0 * _s(0.08, 0.45, v) - 3.5 * _s(0.76, 1.00, v)
         th_max = math.radians(th_deg)
 
+        # Precompute r_skin along this row and median-smooth to eliminate any raycast seam notch
+        r_row = np.zeros(nu, dtype=np.float64)
+        z_row = np.zeros(nu, dtype=np.float64)
+        th_row = np.zeros(nu, dtype=np.float64)
         for iu in range(nu):
-            u = -1.0 + 2.0 * (iu / (nu - 1))  # -1 (right temple) to +1 (left temple)
+            u = -1.0 + 2.0 * (iu / (nu - 1))
             theta = u * th_max
             at_deg = math.degrees(abs(theta))
             sin_t = math.sin(theta)
             cos_t = math.cos(theta)
 
-            # Bottom hairline z_bot(at_deg) curving smoothly over P1 ear (Y = 0.106..0.145 m => at_deg ~ 66..93 deg):
-            #   0..54 deg (occiput/nape):  -0.052 m (P1 rear hairline y=345)
-            #   54..72 deg (behind ear):   curves smoothly up to +0.0115 m
-            #   72..91 deg (over ear):     +0.0115 m (hugs top of ear arch at y=226!)
-            #   91..102 deg (front ear):   sweeps smoothly down to -0.025 m (P1 sideburn bottom y=292!)
-            ear_rise = _s(54.0, 72.0, at_deg)
-            ear_drop = _s(91.0, 102.0, at_deg)
-            z_bot = -0.052 + 0.0635 * ear_rise - 0.0365 * ear_drop
-
-            # Top hairline z_top(at_deg) matching P1 hair_outline smoothly (single clean arch, zero step!):
-            #   0 deg (rear occiput):      +0.031 m (P1 panel x=100, y=188)
-            #   76 deg (above ear):        +0.060 m (P1 panel x=200..250, y=134..135)
-            #   108 deg (temple):          +0.048 m (P1 panel x=300, y=158)
-            z_top = 0.031 + 0.0290 * math.exp(-(((at_deg - 76.0) / 42.0) ** 2))
-
+            ear_arch = math.exp(-(((at_deg - 82.0) / 17.5) ** 2))
+            sideburn_drop = _s(94.0, 112.0, at_deg)
+            z_bot = -0.055 + 0.077 * ear_arch + 0.025 * sideburn_drop
+            z_top = 0.0365 + 0.0275 * math.exp(-(((at_deg - 74.0) / 44.0) ** 2))
             z = z_bot + v * (z_top - z_bot)
+            z_row[iu] = z
+            th_row[iu] = theta
 
-            # Exact radial skull surface lookup at (theta, z)
             r_skin = None
             if bvh is not None:
                 origin = Vector((0.0, y_c, z))
@@ -1052,7 +1043,6 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
                 if loc is not None:
                     r_skin = float(loc.x * sin_t + (loc.y - y_c) * cos_t)
             if r_skin is None:
-                # Fallback: nearest skull vertices in (angle, z)
                 dz = Ws[:, 2] - z
                 th_w = np.arctan2(Ws[:, 0], Ws[:, 1] - y_c)
                 dth = np.arctan2(np.sin(th_w - theta), np.cos(th_w - theta))
@@ -1060,53 +1050,78 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=Tru
                 k_near = np.argsort(d2)[:6]
                 r_vals = Ws[k_near, 0] * sin_t + (Ws[k_near, 1] - y_c) * cos_t
                 r_skin = float(np.median(r_vals))
+            r_row[iu] = r_skin
+
+        # 5-tap median + 3-tap box smooth on r_row eliminates any single-triangle raycast notch
+        r_med = r_row.copy()
+        for iu in range(nu):
+            lo_i = max(0, iu - 2)
+            hi_i = min(nu, iu + 3)
+            r_med[iu] = float(np.median(r_row[lo_i:hi_i]))
+        r_sm = r_med.copy()
+        for iu in range(1, nu - 1):
+            r_sm[iu] = 0.25 * r_med[iu - 1] + 0.50 * r_med[iu] + 0.25 * r_med[iu + 1]
+
+        for iu in range(nu):
+            u = -1.0 + 2.0 * (iu / (nu - 1))  # -1 (right temple) to +1 (left temple)
+            theta = th_row[iu]
+            at_deg = math.degrees(abs(theta))
+            sin_t = math.sin(theta)
+            cos_t = math.cos(theta)
+            z = z_row[iu]
+            r_skin = float(r_sm[iu])
 
             # Smooth organic bevel around perimeter edges (front temple/sideburn, bottom, top)
             u_edge = 1.0 - abs(u)  # 0 at front temple edge, 1 at rear center
-            edge_u = _s(0.0, 0.065, u_edge)
-            edge_v = min(1.0, v / 0.12, (1.0 - v) / 0.16)
+            edge_u = _s(0.0, 0.10, u_edge)
+            edge_v = min(1.0, v / 0.14, (1.0 - v) / 0.20)
             bevel = (edge_u * edge_v) ** 0.45
 
-            # M170 Pass 3 (4e): Sleek hair strands lying ON the head (never bloating temples or rear occiput!)
-            side_w = _s(30.0, 75.0, at_deg)
-            rear_pin = 1.0 - _s(0.0, 38.0, at_deg)
-            base_thick = 0.0020 + 0.0012 * side_w - 0.0007 * rear_pin
+            # M177 Pass 4 (5e): Real 3D hair mass hugging head silhouette (front temples <= 8 px, back <= 5 px)
+            temple_w = _s(84.0, 110.0, at_deg)
+            side_w = _s(38.0, 80.0, at_deg)
+            rear_pin = 1.0 - _s(0.0, 42.0, at_deg)
+            base_thick = 0.0024 + 0.0020 * side_w + 0.0024 * temple_w - 0.0002 * rear_pin
 
-            # Swept-back horizontal combed strand flow
-            flow_arch = 0.012 * _s(18.0, 62.0, at_deg) - 0.016 * _s(88.0, 118.0, at_deg)
-            z_flow = z - 0.72 * flow_arch
-            strand_phase = z_flow * (2.0 * math.pi / 0.0038)
-            groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 2.00
-            crest = (0.5 + 0.5 * math.cos(strand_phase)) ** 1.35
-            silver_hi = (0.5 + 0.5 * math.cos(strand_phase * 0.5 + 0.4)) * crest
+            # Swept-back 3D strand locks running WITH the sweep (up from temple over ear, curving down toward nape; ZERO horizontal scanlines!)
+            sweep_curve = 0.036 * math.sin(math.radians(at_deg * 0.92)) - 0.020 * _s(85.0, 125.0, at_deg)
+            s_perp = z - sweep_curve
+            s_along = math.radians(at_deg) * 0.11
+            lock1 = math.sin(s_perp * (2.0 * math.pi / 0.015) + 0.65 * math.sin(s_along * 18.0))
+            lock2 = math.sin(s_perp * (2.0 * math.pi / 0.0085) - 0.55 * math.cos(s_along * 26.0 + 1.1))
+            lock3 = math.sin(s_perp * (2.0 * math.pi / 0.0048) + 0.45 * math.sin(s_along * 38.0 - 0.7))
+            wave = 0.52 * lock1 + 0.32 * lock2 + 0.16 * lock3
+            groove = max(0.0, -wave) ** 1.35
+            crest = max(0.0, wave) ** 1.20
+            silver_hi = (0.5 + 0.5 * math.cos(s_perp * (2.0 * math.pi / 0.019) + s_along * 9.0)) * crest
 
             if ribbed:
-                disp_w = 0.25 + 0.75 * _s(8.0, 28.0, at_deg)
-                thick = (base_thick + disp_w * (-0.00075 * groove + 0.00020 * crest)) * bevel
+                disp_w = 0.25 + 0.75 * _s(15.0, 42.0, at_deg)
+                thick = (base_thick + disp_w * (-0.0010 * groove + 0.0008 * crest)) * bevel
             else:
-                # Subtle organic strand relief (0.4 mm) + P1/F1 hair texture -> strands lying on the head!
-                thick = (base_thick + 0.00035 * (crest - groove)) * bevel
+                thick = (base_thick + 0.0009 * (crest - 0.85 * groove)) * bevel
 
-            # Extra ear-bowl clearance guard around new P1 ear footprint (Y = 0.106..0.145 m)
+            # Smooth ear clearance guard around broad P1 ear footprint (Y = 0.104..0.148 m, Z < 0.0230)
             y_est = y_c + r_skin * cos_t
-            if 0.098 < y_est < 0.150 and z < 0.011:
+            if 0.100 < y_est < 0.152 and z < 0.0230:
                 ear_guard = (
-                    math.exp(-(((y_est - 0.1244) / 0.020) ** 2))
-                    * _s(0.011, -0.004, z)
+                    math.exp(-(((y_est - 0.1252) / 0.021) ** 2))
+                    * _s(0.0230, 0.003, z)
                 )
                 thick *= max(0.0, 1.0 - 0.95 * ear_guard)
 
-            r_out = r_skin + thick
+            r_out = max(r_skin, float(r_row[iu])) + thick + 0.0004
             r_in = r_skin - 0.0055  # deeply embedded inside skull -> zero floating gap from any angle!
 
             grid_out[iv, iu] = (r_out * sin_t, y_c + r_out * cos_t, z)
             grid_in[iv, iu] = (r_in * sin_t, y_c + r_in * cos_t, z)
 
-            # Unified warm grey-brown clay hair shading with subtle hairline rim AO
-            c = ridge_rgb * (1.0 - 0.78 * groove) + groove_rgb * (0.78 * groove)
-            sw = 0.42 * silver_hi * (1.0 - 0.70 * groove)
+            # Rich dark brown swept hair shading, darker toward low back/nape (P1 L ~25 above/behind ear, ~18 low back)
+            nape_dark = 1.0 - 0.38 * (1.0 - _s(15.0, 62.0, at_deg)) * (1.0 - _s(-0.045, 0.015, z))
+            c = (ridge_rgb * (1.0 - 0.65 * groove) + groove_rgb * (0.65 * groove)) * nape_dark
+            sw = 0.32 * silver_hi * (1.0 - 0.65 * groove) * nape_dark
             c = c * (1.0 - sw) + silver_rgb * sw
-            rim_ao = (1.0 - bevel) * 0.42
+            rim_ao = (1.0 - bevel) * 0.35
             c = c * (1.0 - rim_ao) + rim_rgb * rim_ao
             grid_col[iv, iu] = c
 

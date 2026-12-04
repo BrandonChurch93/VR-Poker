@@ -38,6 +38,8 @@ except ImportError:
     import sal_volumes_layout as SVL  # noqa: E402
 
 _sal_heads_dir = os.path.abspath(os.path.join(HERE, "..", "..", "heads", "sal"))
+if not os.path.isdir(_sal_heads_dir):
+    _sal_heads_dir = os.path.abspath(os.path.join(os.getcwd(), "pipeline", "heads", "sal"))
 if _sal_heads_dir not in sys.path:
     sys.path.insert(0, _sal_heads_dir)
 import try2_head as TRY2  # noqa: E402
@@ -1257,16 +1259,20 @@ def cigar_mesh(c, axis):
         (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap", 0.0),
         (L * 0.24, 1.00, "wrap", 0.0),
         (L * 0.24, 1.05, "band_gold", 0.0),
+        (L * 0.265, 1.05, "band_gold", 0.0),
+        (L * 0.265, 1.055, "band_white", 0.0),
+        (L * 0.325, 1.055, "band_white", 0.0),
+        (L * 0.325, 1.05, "band_gold", 0.0),
         (L * 0.35, 1.05, "band_gold", 0.0),
         (L * 0.35, 1.00, "wrap", 0.0),
-        (L - 0.0092, 1.00, "wrap", 0.0),
-        (L - 0.0086, 0.992, "char", -0.01),
-        (L - 0.0060, 0.972, "char_ash", -0.35),
-        (L - 0.0034, 0.945, "ash_body", -0.70),
-        (L - 0.0012, 0.905, "ash_collar", -1.00),
-        (L - 0.0002, 0.815, "ember_rim", 0.90),
-        (L + 0.0007, 0.545, "ember_mid", 0.60),
-        (L + 0.0014, 0.275, "ember_in", 0.30),
+        (L - 0.0078, 1.00, "wrap", 0.0),
+        (L - 0.0070, 0.992, "char", -0.01),
+        (L - 0.0046, 0.972, "char_ash", -0.45),
+        (L - 0.0022, 0.945, "ash_body", -0.85),
+        (L - 0.0006, 0.915, "ash_collar", -1.00),
+        (L + 0.0002, 0.835, "ember_rim", 0.90),
+        (L + 0.0010, 0.560, "ember_mid", 0.60),
+        (L + 0.0016, 0.285, "ember_in", 0.30),
     ]
     z = axis
     x = np.cross(z, (0, 0, 1.0)); x /= np.linalg.norm(x)
@@ -1295,10 +1301,10 @@ def cigar_mesh(c, axis):
             elif kind == "band_gold":
                 C.append((0.76, 0.54, 0.11))
             elif kind == "band_white":
-                # M143 pt 4(i): F1's band is GOLD all around with a pale cream label on the viewer-facing side!
+                # M177 pt 5(d): F1's band is gold all around with a cool grey label on the viewer-facing side
                 rad_vec = x * math.cos(a) + y * math.sin(a)
-                if rad_vec[1] < -0.52:
-                    C.append((0.84, 0.81, 0.75))  # pale cream front label
+                if rad_vec[1] < -0.45:
+                    C.append((0.46, 0.46, 0.45))  # F1 grey front label
                 else:
                     C.append((0.76, 0.54, 0.11))  # gold band around sides/top/bottom
             elif kind == "char":
@@ -1321,24 +1327,26 @@ def cigar_mesh(c, axis):
     C.append((0.05, 0.04, 0.04))
     v_uv.append((0.5, 0.5))
     for i in range(len(stations) - 1):
+        kind_i = stations[i][2]
+        kind_n = stations[i + 1][2]
         for j in range(seg):
             j1 = (j + 1) % seg
             q = (i * seg + j, i * seg + j1, (i + 1) * seg + j1, (i + 1) * seg + j)
             P.append(q)
-            if 3 <= i <= 7:
+            if kind_i in ("band_gold", "band_white") and kind_n in ("band_gold", "band_white"):
                 M.append(1)
                 UVs.append(tuple(v_uv[idx] for idx in q))
-            elif 11 <= i <= 13:
+            elif kind_i in ("char", "char_ash", "ash_body"):
                 # Textured charred ash collar (pure cylindrical UV, seamless at j=seg-1 -> 1.0)
                 M.append(3)
                 u0, u1 = j / seg, (j + 1) / seg
                 v0 = min(1.0, abs(stations[i][3]))
                 v1 = min(1.0, abs(stations[i + 1][3]))
                 UVs.append(((u0, v0), (u1, v0), (u1, v1), (u0, v1)))
-            elif i >= 14:
+            elif kind_i in ("ash_collar", "ember_rim", "ember_mid", "ember_in"):
                 # Glowing ember face (pure radial UV from ash_collar r=1.0 inward to ember tip)
                 M.append(2)
-                r0 = 1.0 if i == 14 else stations[i][3]
+                r0 = 1.0 if kind_i == "ash_collar" else stations[i][3]
                 r1 = stations[i + 1][3]
                 a0, a1 = 2 * math.pi * j / seg, 2 * math.pi * j1 / seg
                 UVs.append((

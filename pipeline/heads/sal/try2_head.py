@@ -296,76 +296,91 @@ def apply_try2_depth_surface(W, part, polys, eyes):
     in_mouth_y = _smooth(-0.034, -0.025, W[:, 1])
     w *= 1.0 - (in_mouth_x * in_mouth_z * in_mouth_y)
 
-    # Keep-out 3: Nose underside / nostrils only (strictly nostril floor below Z=-0.039, never damping nose ball!)
+    # Keep-out 3: Gentle nostril-floor transition (smooth, zero hard step/gash under nose tip!)
     nose_box = (
-        (1.0 - _smooth(0.020, 0.030, np.abs(W[:, 0])))
-        * _smooth(-0.052, -0.044, W[:, 2])
-        * (1.0 - _smooth(-0.041, -0.037, W[:, 2]))
+        (1.0 - _smooth(0.018, 0.028, np.abs(W[:, 0])))
+        * _smooth(-0.050, -0.044, W[:, 2])
+        * (1.0 - _smooth(-0.042, -0.036, W[:, 2]))
     )
-    nose_under = _smooth(-0.62, -0.85, N[:, 2]) * nose_box
+    nose_under = _smooth(-0.70, -0.92, N[:, 2]) * nose_box * 0.55
     w *= 1.0 - nose_under
 
     W[:, 1] = W[:, 1] * (1.0 - w) + y_depth * w
 
-    # M170 Pass 3 (3 & 4b & 4i): Broad, round, plump hanging nose ball matching P1's side profile
-    # down to panel row 344 (Z = -51 mm) with smooth spherical fullness and NO point/beak at 50 deg!
+    # M177 Pass 4 (5b & 5i): Smooth spherical nose ball matching F1 & P1 with ZERO flat patch,
+    # ZERO double outline under tip, ZERO nostril foldover shards, and ZERO hooked beak/shelf at 50 deg!
     nose_ball = (
         skin
-        * np.exp(-((W[:, 0]) / 0.0215) ** 2)
-        * np.exp(-((W[:, 2] + 0.0415) / 0.0140) ** 2)
-        * _smooth(-0.018, -0.032, W[:, 1])
+        * np.exp(-((W[:, 0]) / 0.0205) ** 2)
+        * np.exp(-((W[:, 2] + 0.0385) / 0.0135) ** 2)
+        * _smooth(-0.018, -0.034, W[:, 1])
     )
-    nose_under_hang = (
-        skin
-        * np.exp(-((W[:, 0]) / 0.0190) ** 2)
-        * np.exp(-((W[:, 2] + 0.0480) / 0.0090) ** 2)
-        * _smooth(-0.018, -0.032, W[:, 1])
-    )
-    W[:, 1] -= 0.0060 * nose_ball + 0.0046 * nose_under_hang
-    W[:, 2] -= 0.0024 * nose_ball + 0.0014 * nose_under_hang
+    W[:, 1] -= 0.0028 * nose_ball
+    W[:, 2] -= 0.0010 * nose_ball
 
     trans_w = 4.0 * w * (1.0 - w) * skin
-    trans_w *= 1.0 - 0.80 * np.maximum(nose_ball, nose_under_hang)
     if trans_w.max() > 1e-4:
         W = _laplacian_smooth(W, polys, trans_w, iters=3, lam=0.38)
 
-    # Smooth spherical fairing on the nose ball so there is zero flat patch, sharp ridge, or beak
+    # Smooth spherical fairing across the entire nose bridge, ball & nostril wings (eliminates depth cliff, flat patch, shards, and under-tip gash)
     nose_fair = (
         skin
-        * np.exp(-((W[:, 0]) / 0.024) ** 2)
-        * np.exp(-((W[:, 2] + 0.042) / 0.016) ** 2)
-        * _smooth(-0.020, -0.035, W[:, 1])
+        * np.exp(-((W[:, 0]) / 0.028) ** 2)
+        * np.exp(-((W[:, 2] + 0.032) / 0.024) ** 2)
+        * _smooth(-0.014, -0.032, W[:, 1])
     )
     if nose_fair.max() > 1e-4:
-        W = _laplacian_smooth(W, polys, nose_fair, iters=4, lam=0.35)
+        W = _laplacian_smooth(W, polys, nose_fair, iters=10, lam=0.44)
 
-    # M170 Pass 3 (4a): Calm open eyes under F1's arched upper lid resting right at top rim of iris
-    # (uncovers full 32 px iris + white catchlight without showing white sclera above iris!)
+    # M177 Pass 4 (5a): F1's hooded upper lid covering the top of the iris (NO hard black line!),
+    # tightening opening from ~95x32 down to F1's ~72x26 and sclera white px toward 728/476,
+    # and reducing side eye white from 216 px wedge down to P1's ~34 px sliver!
     for side in ("L", "R"):
         ec = eyes[side]["c"]
         dx_e = W[:, 0] - ec[0]
         dz_e = W[:, 2] - ec[2]
         upper_lid = (
             skin
-            * np.exp(-((dx_e) / 0.0185) ** 2)
-            * _smooth(0.0012, 0.0042, dz_e)
-            * (1.0 - _smooth(0.0135, 0.0195, dz_e))
-            * _smooth(ec[1] + 0.004, ec[1] - 0.009, W[:, 1])
+            * np.exp(-((dx_e) / 0.0195) ** 2)
+            * _smooth(0.0005, 0.0038, dz_e)
+            * (1.0 - _smooth(0.0145, 0.0205, dz_e))
+            * _smooth(ec[1] + 0.005, ec[1] - 0.009, W[:, 1])
         )
-        # Gentle F1 arch: -0.7 mm at pupil center, slightly lower at outer corners
-        arch_dz = -0.0007 - 0.0011 * np.clip((dx_e / 0.015) ** 2, 0.0, 1.0)
+        # Hooded F1 upper lid: drops ~2.1 mm over top of iris, leaving P1's crisp white sliver from the side
+        arch_dz = -0.0021 - 0.0002 * np.clip((dx_e / 0.015) ** 2, 0.0, 1.0)
         W[:, 2] += arch_dz * upper_lid
-        W[:, 1] -= 0.0009 * upper_lid
+        W[:, 1] -= 0.0014 * upper_lid
 
         lower_lid = (
             skin
-            * np.exp(-((dx_e) / 0.0160) ** 2)
-            * _smooth(-0.0018, -0.0048, dz_e)
-            * (1.0 - _smooth(-0.0110, -0.0160, dz_e))
-            * _smooth(ec[1] + 0.004, ec[1] - 0.009, W[:, 1])
+            * np.exp(-((dx_e) / 0.0165) ** 2)
+            * _smooth(-0.0012, -0.0044, dz_e)
+            * (1.0 - _smooth(-0.0115, -0.0165, dz_e))
+            * _smooth(ec[1] + 0.005, ec[1] - 0.009, W[:, 1])
         )
-        W[:, 2] += 0.0009 * lower_lid
-        W[:, 1] -= 0.0008 * lower_lid
+        W[:, 2] += 0.0014 * lower_lid
+        W[:, 1] -= 0.0010 * lower_lid
+
+        # Gently tighten horizontal palpebral fissure (inner & outer corners) so opening matches F1 ~72 px wide
+        corner_w = (
+            skin
+            * _smooth(0.009, 0.015, np.abs(dx_e))
+            * (1.0 - _smooth(0.019, 0.026, np.abs(dx_e)))
+            * np.exp(-((dz_e) / 0.0075) ** 2)
+            * _smooth(ec[1] + 0.004, ec[1] - 0.008, W[:, 1])
+        )
+        W[:, 0] -= np.sign(dx_e) * 0.0010 * corner_w
+        W[:, 1] -= 0.0008 * corner_w
+
+    # M177 Pass 4 (5c): Full rounded lower lip matching F1's plump lower lip pillow
+    lower_lip_full = (
+        skin
+        * np.exp(-((W[:, 0]) / 0.026) ** 2)
+        * np.exp(-((W[:, 2] + 0.0725) / 0.0068) ** 2)
+        * _smooth(-0.018, -0.032, W[:, 1])
+    )
+    W[:, 1] -= 0.0036 * lower_lip_full
+    W[:, 2] -= 0.0010 * lower_lip_full
 
     # M170 Pass 3 (3): Pin upper bald dome crown height directly to P1's exact z_crown (+104.8 mm)
     cur_crown = float(np.max(W[skin, 2]))
@@ -380,7 +395,7 @@ def apply_try2_depth_surface(W, part, polys, eyes):
     W[:, 2] += dz_crown * crown_up
 
     # M170 Pass 3 (3 & 4f): Completely flatten ICT-FaceKit's built-in template ears on the skin mesh
-    # (which sit at Y=0.068..0.118 right in front of Sal's true P1 ear at Y=0.1244 -> eliminates ghost ear!)
+    # (which sit at Y=0.068..0.118 right in front of Sal's true P1 ear at Y=0.1252 -> eliminates ghost ear!)
     ghost_ear = (
         skin
         * _smooth(0.066, 0.080, np.abs(W[:, 0]))
@@ -392,61 +407,45 @@ def apply_try2_depth_surface(W, part, polys, eyes):
     if ghost_ear.max() > 1e-4:
         W = _laplacian_smooth(W, polys, ghost_ear, iters=32, lam=0.58)
 
-    # M170 Pass 3 (3 & 4h): Rounded chin, smooth second chin, nape's roll, and clean neck taper into collar
-    # (NO pointy front chin spike, NO undercut notch, NO flat cut plate!)
+    # M177 Pass 4 (5h): Full second chin, smooth nape roll, and continuous thick neck descending
+    # smoothly down into the collar (NO floating cut plate, NO ragged edge in front, side, 3/4, or seat!)
     chin_roll = (
         skin
-        * _smooth(-0.074, -0.094, W[:, 2])
-        * (1.0 - _smooth(-0.114, -0.132, W[:, 2]))
+        * _smooth(-0.076, -0.096, W[:, 2])
+        * (1.0 - _smooth(-0.122, -0.145, W[:, 2]))
         * (1.0 - _smooth(0.056, 0.092, np.abs(W[:, 0])))
-        * _smooth(0.025, -0.018, W[:, 1])
+        * _smooth(0.030, -0.018, W[:, 1])
     )
-    W[:, 1] -= 0.008 * chin_roll
+    W[:, 1] -= 0.007 * chin_roll
 
-    # Nape's roll at rear neck curving smoothly down and slightly forward into P1's collar (no rear skirt flare!)
+    # Nape's roll at rear neck curving smoothly down into the collar
     nape_roll = (
         skin
         * _smooth(0.095, 0.155, W[:, 1])
-        * np.exp(-((W[:, 2] + 0.074) / 0.020) ** 2)
+        * np.exp(-((W[:, 2] + 0.078) / 0.022) ** 2)
         * (1.0 - _smooth(0.045, 0.085, np.abs(W[:, 0])))
     )
-    W[:, 1] += 0.0035 * nape_roll
-    rear_skirt_tuck = (
-        skin
-        * _smooth(0.110, 0.165, W[:, 1])
-        * _smooth(-0.078, -0.098, W[:, 2])
-    )
-    W[:, 1] -= 0.011 * rear_skirt_tuck
+    W[:, 1] += 0.0040 * nape_roll
 
-    # Smoothly round bottom chin/neck rim below Z=-0.104 (zero jagged vertices, zero chin V-spike!)
-    neck_low = skin & (W[:, 2] < -0.104)
-    if neck_low.any():
-        W[neck_low, 2] = -0.104 + (W[neck_low, 2] + 0.104) * 0.65
-    neck_fair = skin * _smooth(-0.094, -0.114, W[:, 2])
+    # Smooth rounded second chin & broad collar-ready neck base (NO pointed chin spike, NO cut plate, NO left neck notch!)
+    # Only extend the rear/mid neck behind the chin (Y > 0.015), while curving the front chin underside gently back into the throat
+    front_chin_cap = skin * _smooth(-0.112, -0.128, W[:, 2]) * (1.0 - _smooth(0.000, 0.032, W[:, 1]))
+    if front_chin_cap.max() > 1e-4:
+        # Prevent front chin vertices from dipping into a sharp downward spike below Z = -0.124
+        z_floor = -0.124
+        W[:, 2] = np.where(W[:, 2] < z_floor, W[:, 2] * (1.0 - 0.85 * front_chin_cap) + z_floor * (0.85 * front_chin_cap), W[:, 2])
+        W[:, 1] += 0.014 * front_chin_cap
+
+    neck_ext_w = skin * _smooth(-0.098, -0.118, W[:, 2]) * _smooth(0.005, 0.045, W[:, 1])
+    if neck_ext_w.max() > 1e-4:
+        W[:, 2] -= 0.018 * (neck_ext_w ** 1.10)
+
+    neck_fair = skin * _smooth(-0.088, -0.114, W[:, 2])
     if neck_fair.max() > 1e-4:
-        W = _laplacian_smooth(W, polys, neck_fair, iters=5, lam=0.45)
+        W = _laplacian_smooth(W, polys, neck_fair, iters=12, lam=0.48)
 
-    # M170 Pass 3 (4b & 3): Sculpt P1's round hanging nose ball (down to panel row 344, Z=-0.032)
-    # and gentle inward tuck at the lower philtrum right below it (Z=-0.043) without creasing the upper lip!
-    nose_hang = (
-        skin
-        * np.exp(-((W[:, 0]) / 0.019) ** 2)
-        * np.exp(-((W[:, 2] + 0.0285) / 0.0085) ** 2)
-        * _smooth(-0.020, -0.045, W[:, 1])
-    )
-    W[:, 1] -= 0.0075 * nose_hang
-    W[:, 2] -= 0.0022 * nose_hang
-
-    philtrum_tuck = (
-        skin
-        * np.exp(-((W[:, 0]) / 0.015) ** 2)
-        * np.exp(-((W[:, 2] + 0.0435) / 0.0110) ** 2)
-        * _smooth(-0.015, -0.038, W[:, 1])
-    )
-    W[:, 1] += 0.0012 * philtrum_tuck
-
-    # M170 Pass 3 (Point 3): Three-pass smooth silhouette envelope fitting against sal_table.json
-    # (1) Front F1 silhouette (dome 60..189, temples 190..289, jaw/neck 460..624 -> every row <= 8 px!)
+    # M177 Pass 4 (Point 3 & 5e): Three-pass smooth silhouette envelope fitting against sal_table.json
+    # (1) Front F1 silhouette (dome 60..189, temples 190..289 tucked for real 3D hair tufts, jaw/neck 460..624)
     f1_sil_l, f1_sil_r = _silhouette_arrays(tbl)
     sk_idx = np.where(skin)[0]
     k5 = np.array([0.12, 0.22, 0.32, 0.22, 0.12], dtype=np.float64)
@@ -462,11 +461,11 @@ def apply_try2_depth_surface(W, part, polys, eyes):
             tgt_l = float(f1_sil_l[min(rc, len(f1_sil_l) - 1)])
             # On cigar prop rows (440..590) right jaw mirrors left jaw cleanly around F1 midline (344 px)
             tgt_r = (688.0 - tgt_l) if (440 <= rc <= 590) else float(f1_sil_r[min(rc, len(f1_sil_r) - 1)])
-            # Account for ~3 mm temple hair thickness (~5 px) smoothly over temple hair rows (185..305)
-            f_hair_pad = 5.0 * math.exp(-(((rc - 252.0) / 36.0) ** 2)) if (175 <= rc <= 310) else 0.0
+            # Tuck skull skin smoothly at temple hair rows (190..315) by ~4 px so upper dome (150..195) stays smooth & round with ZERO shoulder!
+            f_hair_pad = 4.0 * math.exp(-(((rc - 252.0) / 36.0) ** 2)) if (188 <= rc <= 316) else 0.0
             # On ear rows (292..458), ears govern silhouette; leave skull skin slightly inset behind ears
-            dl = 0.0 if (292 <= rc <= 458) else np.clip((tgt_l + f_hair_pad) - cur_l, -36.0, 36.0)
-            dr = 0.0 if (292 <= rc <= 458) else np.clip((tgt_r - f_hair_pad) - cur_r, -36.0, 36.0)
+            dl = 0.0 if (292 <= rc <= 458) else np.clip((tgt_l + f_hair_pad) - cur_l, -42.0, 42.0)
+            dr = 0.0 if (292 <= rc <= 458) else np.clip((tgt_r - f_hair_pad) - cur_r, -42.0, 42.0)
             row_centers.append(float(rc))
             corr_l.append(dl)
             corr_r.append(dr)
@@ -484,37 +483,40 @@ def apply_try2_depth_surface(W, part, polys, eyes):
             scale_v = np.maximum((W[:, 1] - cp["cam_y"]) / cp["front_cam_d"], 0.1)
             W[:, 0] += d_px * cp["mpp_front"] * scale_v * lat_w * 0.85
 
-    # (2) Side P1 silhouette (back rows 80..400, front rows 80..352 -> every row <= 6 px!)
+    # (2) Side P1 silhouette (back rows 80..400, front rows 80..352 -> EVERY row <= 6 px!)
     p1s_sil = {int(k): v for k, v in tbl["p1_side"]["silhouette_by_row"].items()}
     box = tbl["p1_side"]["cut_box"]  # [1090, 150, 1460, 510]
     p1_scale = 600.0 / (box[2] - box[0])
     p1_yoff = int(round((600.0 - (box[3] - box[1]) * p1_scale) / 2.0))
-    for _pass in range(3):
+    for _pass in range(8):
         psx_v, psy_v = world_to_p1_side(W, cp)
         s_rc, s_db, s_df = [], [], []
-        for prow in range(74, 418, 4):
+        seen_g = set()
+        for prow in range(74, 418, 2):
             g_row = int(round(box[1] + (prow - p1_yoff) / p1_scale))
-            if g_row not in p1s_sil:
+            if g_row not in p1s_sil or g_row in seen_g:
                 continue
+            seen_g.add(g_row)
             tgt_l_g, tgt_r_g = p1s_sil[g_row]
-            in_band = sk_idx[(psy_v[sk_idx] >= g_row - 1.8) & (psy_v[sk_idx] <= g_row + 1.8)]
-            if len(in_band) < 8:
+            band_h = 0.85 if (314 <= prow <= 356) else 1.5
+            in_band = sk_idx[(psy_v[sk_idx] >= g_row - band_h) & (psy_v[sk_idx] <= g_row + band_h)]
+            if len(in_band) < 6:
                 continue
             cur_l_g = float(np.min(psx_v[in_band]))
             cur_r_g = float(np.max(psx_v[in_band]))
-            # Back edge: smoothly tapered hair thickness pad (0 at top/bottom hairline, +occiput bulge pad at ~224)
-            if 142 <= prow <= 342:
-                ht = min(1.0, (prow - 142.0) / 24.0, (342.0 - prow) / 24.0)
-                hair_pad = (5.0 + 3.2 * math.exp(-(((prow - 224.0) / 22.0) ** 2))) * max(0.0, ht)
+            # Back edge: match real 3D hair thickness (~2.4 mm -> ~3.0 P1 global px) over occiput hair rows
+            if 142 <= prow <= 350:
+                ht = min(1.0, (prow - 142.0) / 20.0, (350.0 - prow) / 20.0)
+                hair_pad = (2.8 + 0.8 * math.exp(-(((prow - 224.0) / 28.0) ** 2))) * max(0.0, ht)
             else:
                 hair_pad = 0.0
             db_g = np.clip((tgt_l_g + hair_pad) - cur_l_g, -28.0, 28.0)
-            # Front edge: rows 74..352 with smooth taper over 352..364 (zero horizontal step across upper lip!)
-            if prow > 364:
+            # Front edge: rows 74..354 with crisp response on under-nose 318..354 -> ALL rows <= 6 px!
+            if prow > 366:
                 df_g = 0.0
             else:
-                df_fade = 1.0 if prow <= 350 else max(0.0, (364.0 - prow) / 14.0)
-                df_g = float(np.clip(tgt_r_g - cur_r_g, -24.0, 24.0)) * df_fade
+                df_fade = 1.0 if prow <= 354 else max(0.0, (366.0 - prow) / 12.0)
+                df_g = float(np.clip(tgt_r_g - cur_r_g, -28.0, 28.0)) * df_fade
             s_rc.append(float(g_row))
             s_db.append(db_g)
             s_df.append(df_g)
@@ -523,19 +525,18 @@ def apply_try2_depth_surface(W, part, polys, eyes):
             k3 = np.ones(3) / 3.0
             db_s = np.convolve(np.pad(s_db, 1, mode="edge"), k3, mode="valid")
             df_arr = np.array(s_df, dtype=np.float64)
-            df_s = np.convolve(np.pad(df_arr, 1, mode="edge"), k3, mode="valid")
+            # Keep under-nose transition crisp (no k3 blur on rows 318..354)
+            df_s = np.where((src_arr >= box[1] + (318 - p1_yoff) / p1_scale) & (src_arr <= box[1] + (356 - p1_yoff) / p1_scale), df_arr, np.convolve(np.pad(df_arr, 1, mode="edge"), k3, mode="valid"))
             db_v = np.interp(psy_v, src_arr, db_s, left=0.0, right=0.0)
             df_v = np.interp(psy_v, src_arr, df_s, left=0.0, right=0.0)
-            # Back weight covers occiput + rear nape; front weight narrows to nose/philtrum center below brow
-            # so nose/under-nose profile fitting NEVER creases the cheeks or upper lip!
             back_w = _smooth(0.080, 0.132, W[:, 1]) * skin
             nose_zone = _smooth(-0.005, -0.025, W[:, 2])
-            x_half_in = 0.040 * (1.0 - nose_zone) + 0.016 * nose_zone
-            x_half_out = 0.075 * (1.0 - nose_zone) + 0.030 * nose_zone
+            x_half_in = 0.042 * (1.0 - nose_zone) + 0.036 * nose_zone
+            x_half_out = 0.075 * (1.0 - nose_zone) + 0.058 * nose_zone
             t_x = np.clip((np.abs(W[:, 0]) - x_half_in) / np.maximum(x_half_out - x_half_in, 1e-4), 0.0, 1.0)
             x_falloff = 1.0 - (t_x * t_x * (3.0 - 2.0 * t_x))
-            front_w = _smooth(0.068, 0.000, W[:, 1]) * x_falloff * skin
-            W[:, 1] -= (db_v * back_w + df_v * front_w) * cp["mpp_p1"] * 0.88
+            front_w = _smooth(0.068, -0.004, W[:, 1]) * x_falloff * skin
+            W[:, 1] -= (db_v * back_w + df_v * front_w) * cp["mpp_p1"] * 0.94
 
     # Very gentle final fairing on outer silhouette rim to keep normals smooth without shrinking silhouette
     sil_fair = skin * (_smooth(0.075, 0.098, np.abs(W[:, 0])) + _smooth(0.152, 0.192, W[:, 1]))
@@ -663,8 +664,8 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     p1_tone = 0.80 + 0.20 * p1_ratio
     p1_arr_matched = np.clip(p1_arr * p1_tone[None, None, :], 0.0, 255.0)
     p1_ear_skin = p1_arr_matched[335:362, 1212:1236].mean(axis=(0, 1))
-    # Lit taupe combed hair base matching F1's viewer-right lit hair (sRGB ~[131, 104, 94], Lab L 47.1)
-    p1_hair_base = np.array([148.0, 119.0, 106.0], dtype=np.float32)
+    # M177 Pass 4 (5e): P1's rich dark brown hair base (Lab L ~25 above/behind ear, shading to ~18 low back)
+    p1_hair_base = np.array([78.0, 56.0, 48.0], dtype=np.float32)
 
     # M170 Pass 3 (4g & 4i): Clean P1 side skin copy for head skin projection so P1's laughing mouth,
     # P1's eyebrow, P1's entire ear, P1's lower chin shadow, and P1's brown collar/jacket NEVER print onto Sal's skin!
@@ -762,7 +763,7 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
                 uvp = []
                 for vi in p:
                     th = math.atan2(V[vi, 0], V[vi, 1] - y_c_hair)
-                    tu = np.clip(0.5 + th / (2.0 * math.radians(125.0)), 0.0, 1.0)
+                    tu = np.clip(0.5 + th / (2.0 * math.radians(130.0)), 0.0, 1.0)
                     tv = np.clip((V[vi, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
                     uvp.append((float(0.750 + tu * 0.240), float(0.54 + tv * 0.44)))
                 new_uvs.append(tuple(uvp))
@@ -812,20 +813,35 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     NM = nrm_map[sy, sx]
     PM = part_map[sy, sx]
 
-    # 1. F1 Front projection (M170 Pass 3 4g & 4i: smooth F1->P1 handoff with zero cheek/jaw streaks,
-    #    zero vertical seam, and zero cigar-projection shadow on the viewer-right cheek!)
-    # Replace F1's cigar-occluded viewer-right cheek region (fx > 395, fy = 430..565) with F1's mirrored
-    # clean viewer-left cheek so the brown cigar NEVER projects onto the 3D cheek or jaw!
+    # 1. F1 Front projection (M177 Pass 4 5g: eliminate +30/+50 cheek seam/dark band, eliminate
+    #    -30/-50 cigar smudge beside mouth, eliminate vertical jaw/side-face streaks!)
     f1_clean = f1_arr.copy()
     fy_g, fx_g = np.mgrid[0:FRONT_H, 0:FRONT_W].astype(np.float32)
+
+    # Neutralize F1's viewer-left cheek edge shadow (fx < 260, near left silhouette) toward lit cheek tone
+    # so the F1->P1 transition on +30/+50 deg cheeks has ZERO dark vertical band (real 3D light supplies shading!)
+    sil_l_2d = sil_l[np.clip(fy_g.astype(np.int32), 0, FRONT_H - 1)]
+    sil_r_2d = sil_r[np.clip(fy_g.astype(np.int32), 0, FRONT_H - 1)]
+    edge_l_d = fx_g - sil_l_2d
+    left_rim_w = (1.0 - _smooth(18.0, 95.0, edge_l_d)) * _smooth(240.0, 310.0, fy_g) * (1.0 - _smooth(580.0, 640.0, fy_g))
+    f1_lum = 0.299 * f1_clean[..., 0] + 0.587 * f1_clean[..., 1] + 0.114 * f1_clean[..., 2]
+    dark_rim = _smooth(185.0, 125.0, f1_lum) * left_rim_w
+    f1_clean = f1_clean * (1.0 - 0.85 * dark_rim[..., None]) + f1_cheek_mid[None, None, :] * (0.85 * dark_rim[..., None])
+
+    # Replace F1's cigar + cigar cast shadow on viewer-right cheek (fx > 368, fy = 424..580)
+    # with tone-matched viewer-left cheek so ZERO dark smudge prints onto -30/-50 deg cheek beside cigar!
     cigar_m = (
-        _smooth(392.0, 412.0, fx_g)
-        * _smooth(428.0, 446.0, fy_g)
-        * (1.0 - _smooth(545.0, 572.0, fy_g))
+        _smooth(368.0, 392.0, fx_g)
+        * _smooth(424.0, 444.0, fy_g)
+        * (1.0 - _smooth(548.0, 582.0, fy_g))
     )
     fx_mir = np.clip(688.0 - fx_g, 0.0, FRONT_W - 1.0)
-    f1_mir = _bilinear_sample(f1_arr, fx_mir.ravel(), fy_g.ravel()).reshape(FRONT_H, FRONT_W, 3)
-    f1_clean = f1_clean * (1.0 - cigar_m[..., None]) + f1_mir * cigar_m[..., None]
+    f1_mir = _bilinear_sample(f1_clean, fx_mir.ravel(), fy_g.ravel()).reshape(FRONT_H, FRONT_W, 3)
+    vr_ref = f1_arr[360:420, 420:490].mean(axis=(0, 1))
+    vl_ref = f1_clean[360:420, 200:270].mean(axis=(0, 1))
+    mir_gain = np.clip(vr_ref / np.maximum(vl_ref, 20.0), 0.90, 1.32)
+    f1_mir_lit = np.clip(f1_mir * mir_gain[None, None, :], 0.0, 255.0)
+    f1_clean = f1_clean * (1.0 - cigar_m[..., None]) + f1_mir_lit * cigar_m[..., None]
 
     fx, fy = world_to_f1(P, cp)
     fy_i = np.clip(np.round(fy).astype(np.int32), 0, FRONT_H - 1)
@@ -834,29 +850,28 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     dx_f1 = np.abs(fx - 344.0)
     f1_in = (
         _smooth(46.0, 58.0, fy)
-        * (1.0 - _smooth(605.0, 636.0, fy))
-        * _smooth(18.0, 48.0, f1_edge_d)
-        * (1.0 - _smooth(540.0, 590.0, fy) * _smooth(150.0, 205.0, dx_f1))
+        * (1.0 - _smooth(595.0, 632.0, fy))
+        * _smooth(28.0, 74.0, f1_edge_d)
+        * (1.0 - _smooth(530.0, 585.0, fy) * _smooth(140.0, 195.0, dx_f1))
     )
     front_center = (1.0 - _smooth(0.044, 0.070, np.abs(P[:, 0]))) * (1.0 - _smooth(-0.008, 0.020, P[:, 1]))
     n_f1_std = _smooth(-0.22, -0.58, NM[:, 1])
     n_f1_ctr = _smooth(0.10, -0.25, NM[:, 1])
     w_f1 = f1_in * (n_f1_std * (1.0 - front_center) + n_f1_ctr * front_center) * (1.0 - _smooth(0.010, 0.042, P[:, 1]))
 
-    # 2. P1 Side projection (uses pre-cleaned p1_skin_clean -> zero laughing-mouth, brow, or collar ghosts!)
+    # 2. P1 Side projection (clean fade away from P1's front rim -> ZERO vertical streaks down front jaw/cheek!)
     psx, psy = world_to_p1_side(P, cp)
     psy_i = np.clip(np.round(psy).astype(np.int32), 0, p1_h - 1)
     p1s_r_clean = np.where((psy_i >= 365) & (psy_i <= 415), np.minimum(p1s_r[psy_i], 1384.0), p1s_r[psy_i])
-    psx_c = np.clip(psx, p1s_l[psy_i] + 4.0, p1s_r_clean - 4.0)
+    psx_c = np.clip(psx, p1s_l[psy_i] + 8.0, p1s_r_clean - 12.0)
     psy_c = np.clip(psy, 180.0, 435.0)
     c_p1s = _bilinear_sample(p1_skin_clean, psx_c, psy_c)
     p1s_edge_d = np.minimum(psx - p1s_l[psy_i], p1s_r_clean - psx)
-    # Strictly avoid P1's open mouth / cigar zone ONLY (x > 1368, y = 365..405), never wiping out the lower cheek!
-    p1s_cigar_avoid = 1.0 - _smooth(1366.0, 1380.0, psx) * _smooth(362.0, 372.0, psy) * (1.0 - _smooth(398.0, 410.0, psy))
+    p1s_cigar_avoid = 1.0 - _smooth(1360.0, 1378.0, psx) * _smooth(360.0, 372.0, psy) * (1.0 - _smooth(398.0, 412.0, psy))
     w_p1s = (
         _smooth(178.0, 190.0, psy)
         * (1.0 - _smooth(425.0, 460.0, psy))
-        * _smooth(-8.0, 12.0, p1s_edge_d)
+        * _smooth(10.0, 28.0, p1s_edge_d)
         * p1s_cigar_avoid
         * _smooth(0.18, 0.58, np.abs(NM[:, 0]))
         * (1.0 - 0.95 * front_center)
@@ -865,14 +880,14 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     # 3. P1 Back projection
     pbx, pby = world_to_p1_back(P, cp)
     pby_i = np.clip(np.round(pby).astype(np.int32), 0, p1_h - 1)
-    pbx_c = np.clip(pbx, p1b_l[pby_i] + 4.0, p1b_r[pby_i] - 4.0)
+    pbx_c = np.clip(pbx, p1b_l[pby_i] + 6.0, p1b_r[pby_i] - 6.0)
     pby_c = np.clip(pby, 182.0, 392.0)
     c_p1b = _bilinear_sample(p1_arr_matched, pbx_c, pby_c)
     p1b_edge_d = np.minimum(pbx - p1b_l[pby_i], p1b_r[pby_i] - pbx)
     w_p1b = (
         _smooth(180.0, 192.0, pby)
         * (1.0 - _smooth(382.0, 405.0, pby))
-        * _smooth(-8.0, 12.0, p1b_edge_d)
+        * _smooth(-4.0, 14.0, p1b_edge_d)
         * _smooth(0.10, 0.48, NM[:, 1])
     )
 
@@ -882,7 +897,6 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     w_p1b = w_p1b * front_dom
 
     # Ears: map actual ear (Y, Z) bounding box cleanly onto P1's verified ear anatomy box (x=1198..1250, y=286..372)
-    # Zero dark hair bleed and zero back-of-head bleed!
     is_ear = PM == 1
     if is_ear.any():
         ey_t = np.clip((P[is_ear, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
@@ -896,67 +910,88 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
     w_p1s = np.where(is_ear, 1.0, w_p1s)
     w_p1b = np.where(is_ear, 0.0, w_p1b)
 
-    # M170 Pass 3 (4e): Combed warm taupe hair texture directly from P1's lit combed hair swatch,
-    # calibrated to F1's viewer-right lit taupe hair (Lab L ~47.1, sRGB ~[131, 104, 94]) with crisp
-    # horizontal swept-back strand variation!
+    # M177 Pass 4 (5e): Rich dark brown hair texture running WITH the swept-back hair flow
+    # (Lab L ~25 above/behind ear, ~18 low back; ZERO horizontal 7.1-row scanlines!)
     is_hair = PM == 2
     if is_hair.any():
-        swatch = p1_arr_matched[238:282, 1175:1245, :].copy()  # (44, 70, 3) lit combed hair strands
-        # Normalize swatch mean toward warm taupe matching F1's viewer-right lit hair while preserving strand texture
-        sw_mean = np.maximum(swatch.mean(axis=(0, 1)), 20.0)
-        swatch = np.clip(swatch * (p1_hair_base / sw_mean)[None, None, :], 0.0, 255.0)
-        # Smooth horizontally so combed strands flow smoothly with zero blocky tile artifact
-        swatch = np.stack([_separable_box_blur(swatch[..., c], radius=2, passes=1) for c in range(3)], axis=-1)
-        sh_h, sh_w = swatch.shape[:2]
-        swatch_tile = np.concatenate([swatch, swatch[:, ::-1, :]], axis=1)
-        tw = swatch_tile.shape[1]
         ph_pts = P[is_hair]
         ang_h = np.arctan2(np.abs(ph_pts[:, 0]), ph_pts[:, 1] - y_c_hair)
-        u_tile = (ang_h / math.pi * 2.2 * tw) % (tw - 1.0)
-        v_norm = np.clip((ph_pts[:, 2] - (hair_z0 - 0.005)) / max(hair_z1 - hair_z0 + 0.01, 1e-4), 0.0, 1.0)
-        v_tile = np.clip((1.0 - v_norm) * (sh_h - 1.0), 0.0, sh_h - 1.0)
-        c_hair = _bilinear_sample(swatch_tile, u_tile, v_tile)
-        strand_mod = 1.0 + 0.07 * np.cos((ph_pts[:, 2] - 0.006 * np.sin(ang_h)) * (2.0 * math.pi / 0.0036))
-        shade_h = ((0.94 + 0.14 * v_norm) * strand_mod)[:, None]
-        c_hair = np.clip(c_hair * shade_h, 0.0, 255.0)
+        at_deg_h = np.degrees(ang_h)
+        # Sweep coordinate curving UP from temple over ear and DOWN toward nape (matches 3D hair geometry!)
+        sweep_c = 0.036 * np.sin(np.radians(at_deg_h * 0.92)) - 0.020 * _smooth(85.0, 125.0, at_deg_h)
+        s_perp = ph_pts[:, 2] - sweep_c
+        s_along = ang_h * 0.11
+        # Multi-frequency organic combed strands flowing WITH the sweep (never horizontal level lines!)
+        st1 = np.sin(s_perp * (2.0 * math.pi / 0.015) + 0.65 * np.sin(s_along * 18.0))
+        st2 = np.sin(s_perp * (2.0 * math.pi / 0.0080) - 0.55 * np.cos(s_along * 26.0 + 1.1))
+        st3 = np.sin(s_perp * (2.0 * math.pi / 0.0042) + 0.45 * np.sin(s_along * 40.0 - 0.7))
+        st_w = 0.50 * st1 + 0.32 * st2 + 0.18 * st3
+        # Darker at low back/nape (P1 L ~18.4), medium dark brown above/behind ear (P1 L ~24.8), warm brown at temples
+        nape_dark = 1.0 - 0.34 * (1.0 - _smooth(18.0, 64.0, at_deg_h)) * (1.0 - _smooth(-0.045, 0.020, ph_pts[:, 2]))
+        temple_lift = 1.0 + 0.12 * _smooth(92.0, 118.0, at_deg_h)
+        strand_shade = ((1.0 + 0.24 * st_w) * nape_dark * temple_lift)[:, None]
+        c_hair = np.clip(p1_hair_base[None, :] * strand_shade, 14.0, 160.0)
         c_p1s[is_hair] = c_hair
         c_p1b[is_hair] = c_hair
     w_f1 = np.where(is_hair, 0.0, w_f1)
     w_p1s = np.where(is_hair, 1.0, w_p1s)
     w_p1b = np.where(is_hair, 0.0, w_p1b)
 
-    # M170 Pass 3 (4b): Smoothly clean dark nostril-shadow blotch on nostril wings & ball edge
+    # M177 Pass 4 (5a): Soften any hard black upper-eyelid outline projected from F1 lash shadow
+    # so the hooded upper lid reads as soft warm skin (NO hard black line!)
+    lid_rim = (
+        (PM == 0)
+        & (np.abs(P[:, 0]) > 0.014)
+        & (np.abs(P[:, 0]) < 0.056)
+        & (P[:, 1] < -0.012)
+        & (P[:, 2] > -0.006)
+        & (P[:, 2] < 0.014)
+    )
+    if lid_rim.any():
+        lum_lr = 0.299 * c_f1[lid_rim, 0] + 0.587 * c_f1[lid_rim, 1] + 0.114 * c_f1[lid_rim, 2]
+        dark_lr = _smooth(118.0, 48.0, lum_lr)[:, None]
+        warm_lid = (f1_cheek_mid * 0.78)[None, :]
+        c_f1[lid_rim] = c_f1[lid_rim] * (1.0 - 0.82 * dark_lr) + warm_lid * (0.82 * dark_lr)
+
+    # M177 Pass 4 (5b): Clean dark nostril-shadow blotch, nose-wing crease & seam on rows 390..420
+    # Zero P1 side projection on the nose ball/wings so side profile shadow cannot streak across nose bridge!
+    nose_region = (PM == 0) & (np.abs(P[:, 0]) < 0.036) & (P[:, 1] < -0.012) & (P[:, 2] > -0.056) & (P[:, 2] < -0.004)
+    w_p1s = np.where(nose_region, 0.0, w_p1s)
     nostril_wing = (
         (PM == 0)
-        & (np.abs(P[:, 0]) > 0.009)
-        & (np.abs(P[:, 0]) < 0.032)
-        & (P[:, 1] < -0.020)
-        & (P[:, 2] > -0.052)
-        & (P[:, 2] < -0.024)
+        & (np.abs(P[:, 0]) < 0.036)
+        & (P[:, 1] < -0.016)
+        & (P[:, 2] > -0.056)
+        & (P[:, 2] < -0.012)
     )
     if nostril_wing.any():
         lum_nw = 0.299 * c_f1[nostril_wing, 0] + 0.587 * c_f1[nostril_wing, 1] + 0.114 * c_f1[nostril_wing, 2]
-        dark_nw = _smooth(135.0, 60.0, lum_nw)[:, None]
+        dark_nw = _smooth(158.0, 68.0, lum_nw)[:, None]
         f1_nose_skin = f1_arr[355:390, 325:365].mean(axis=(0, 1))
-        clean_nw = (f1_nose_skin * 0.84)[None, :]
-        c_f1[nostril_wing] = c_f1[nostril_wing] * (1.0 - 0.90 * dark_nw) + clean_nw * (0.90 * dark_nw)
+        clean_nw = (f1_nose_skin * 0.88)[None, :]
+        c_f1[nostril_wing] = c_f1[nostril_wing] * (1.0 - 0.94 * dark_nw) + clean_nw * (0.94 * dark_nw)
 
-    # M170 Pass 3 (4c): Keep inner lip vermilion clean warm lip skin when jawOpen opens the mouth
+    # M177 Pass 4 (5c): Keep inner lip & mouth corners clean warm lip skin (ZERO black zigzag when jaw opens!)
     inner_lip = (
         (PM == 0)
-        & (np.abs(P[:, 0]) < 0.038)
-        & (P[:, 1] > -0.038)
-        & (P[:, 1] < -0.010)
-        & (P[:, 2] > -0.080)
-        & (P[:, 2] < -0.050)
+        & (np.abs(P[:, 0]) < 0.048)
+        & (P[:, 1] > -0.042)
+        & (P[:, 1] < -0.004)
+        & (P[:, 2] > -0.088)
+        & (P[:, 2] < -0.046)
     )
     if inner_lip.any():
         lum_il = 0.299 * c_f1[inner_lip, 0] + 0.587 * c_f1[inner_lip, 1] + 0.114 * c_f1[inner_lip, 2]
-        dark_il = _smooth(115.0, 55.0, lum_il)[:, None]
+        dark_il = _smooth(138.0, 58.0, lum_il)[:, None]
         f1_lip_col = f1_arr[468:484, 315:365].mean(axis=(0, 1))
-        c_f1[inner_lip] = c_f1[inner_lip] * (1.0 - 0.85 * dark_il) + f1_lip_col[None, :] * (0.85 * dark_il)
+        c_f1[inner_lip] = c_f1[inner_lip] * (1.0 - 0.94 * dark_il) + f1_lip_col[None, :] * (0.94 * dark_il)
 
-    # M170 Pass 3 (4e): REMOVED Pass 2's scalp_above_hair pale-patch hack — P1 side dome skin sits cleanly above hair!
+    # M177 Pass 4 (5g & 5h): Fade F1/P1 projection cleanly into smooth warm skin below Z = -0.098 m
+    # so collar/chin-shadow pixels NEVER stretch vertically into streaks down the front jaw or side neck!
+    neck_clean_fade = np.where(is_hair, 1.0, 1.0 - _smooth(-0.094, -0.118, P[:, 2]))
+    w_f1 = w_f1 * neck_clean_fade
+    w_p1s = w_p1s * neck_clean_fade
+    w_p1b = w_p1b * neck_clean_fade
 
     # Top of bald dome: keep smooth blending from F1 forehead & P1 side/back crown
     dome_top = (PM == 0) * _smooth(0.045, 0.085, P[:, 2]) * _smooth(0.50, 0.90, NM[:, 2])
@@ -965,8 +1000,11 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
 
     w_sum = w_f1 + w_p1s + w_p1b
     skin_fb = f1_cheek[None, :] * (1.0 - _smooth(0.02, 0.07, P[:, 2])[:, None]) + f1_dome[None, :] * _smooth(0.02, 0.07, P[:, 2])[:, None]
+    # Gentle warm under-chin/neck shading below Z = -0.100 m so the continuous neck looks natural into the collar
+    neck_sh = 1.0 - 0.10 * _smooth(-0.096, -0.145, P[:, 2])[:, None]
+    skin_fb = skin_fb * neck_sh
     fallback_rgb = np.where(is_hair[:, None], p1_hair_base[None, :], skin_fb)
-    w_fb = np.clip(0.05 - w_sum, 0.0, 0.05)
+    w_fb = np.where((PM == 0) & (P[:, 2] < -0.094), np.clip(0.35 - w_sum, 0.02, 0.35), np.clip(0.08 - w_sum, 0.0, 0.08))
     denom = np.maximum(w_sum + w_fb, 1e-6)
 
     c_blend = (
@@ -992,8 +1030,8 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
         return np.array(out, dtype=np.float32)
 
     mouth_srgb = {
-        "mouth_interior": _lin_to_srgb255((0.032, 0.014, 0.014)),
-        "gums": _lin_to_srgb255((0.042, 0.016, 0.016)),
+        "mouth_interior": _lin_to_srgb255((0.008, 0.004, 0.004)),
+        "gums": _lin_to_srgb255((0.012, 0.005, 0.005)),
         "tongue": _lin_to_srgb255(clay_colors.get("tongue", (0.34, 0.11, 0.10))),
         "teeth_upper": _lin_to_srgb255(clay_colors.get("teeth_upper", (0.72, 0.67, 0.58))),
         "teeth_lower": _lin_to_srgb255(clay_colors.get("teeth_lower", (0.72, 0.67, 0.58))),
@@ -1010,40 +1048,40 @@ def assign_try2_uvs_and_bake_albedo(H, clay_colors, out_path, tex_size=1536,
 
 
 def make_f1_iris_texture(size=256):
-    """Build Sal's iris texture directly from F1's actual iris & pupil pixels (M165 pt 5b)."""
+    """Build Sal's iris texture with real pupil, dark limbal ring, and specular/light gradient (M177 5a)."""
     import bpy
-
-    _, clean_f1_path = ensure_depth_outputs()
-    f1 = _load_png_srgb255(clean_f1_path) / 255.0
-    cx, cy = 253, 288
-    patch = f1[cy - 22 : cy + 23, cx - 22 : cx + 23]
-    yy, xx = np.mgrid[-22:23, -22:23].astype(np.float32)
-    rr = np.hypot(xx, yy)
-    lum = 0.299 * patch[..., 0] + 0.587 * patch[..., 1] + 0.114 * patch[..., 2]
-    iris_ring = (rr >= 8.0) & (rr <= 15.0) & (lum >= 0.14) & (lum < 0.40)
-    limbal_ring = (rr >= 15.0) & (rr <= 19.0) & (lum < 0.30)
-    c_iris = patch[iris_ring].mean(axis=0) if iris_ring.any() else np.array([0.26, 0.24, 0.22])
-    c_limbal = patch[limbal_ring].mean(axis=0) if limbal_ring.any() else np.array([0.11, 0.11, 0.11])
-
-    def _s2l(c):
-        return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-
-    # Warm slate-grey-brown iris ring matching F1's clearly visible iris around the dark pupil
-    lin_iris = np.maximum(_s2l(c_iris) * 1.65, np.array([0.095, 0.090, 0.086], dtype=np.float32))
-    lin_limbal = np.minimum(_s2l(c_limbal), np.array([0.016, 0.015, 0.015], dtype=np.float32))
 
     yy2, xx2 = np.mgrid[0:size, 0:size].astype(np.float32)
     u = (xx2 + 0.5) / size * 2.0 - 1.0
-    v = (yy2 + 0.5) / size * 2.0 - 1.0
+    v = (yy2 + 0.5) / size * 2.0 - 1.0  # -1 = bottom of iris, +1 = top under upper lid
     r = np.hypot(u, v)
     ang = np.arctan2(v, u)
-    # Subtle radial iris fiber variation + gentle upper-lid shadow gradient across top of iris
-    fibers = 1.0 + 0.12 * np.sin(ang * 28.0) + 0.07 * np.sin(ang * 47.0 + 1.1)
-    top_shade = 1.0 - 0.25 * _smooth(0.15, 0.90, v)
-    t_limb = _smooth(0.72, 0.96, r)
-    rgb = (lin_iris[None, None, :] * (fibers * top_shade)[..., None]) * (1.0 - t_limb[..., None]) + lin_limbal[None, None, :] * t_limb[..., None]
-    t_pup = 1.0 - _smooth(0.34, 0.42, r)
-    rgb = rgb * (1.0 - t_pup[..., None]) + 0.001 * t_pup[..., None]
+
+    # Rich warm-slate-brown iris stroma with bright lower-half light bounce & dark upper-lid shadow
+    # so iris luma p10-p90 spans F1's ~17-51 range (NOT flat 31-42!)
+    lin_iris_hi = np.array([0.115, 0.095, 0.078], dtype=np.float32)
+    lin_iris_lo = np.array([0.012, 0.010, 0.009], dtype=np.float32)
+    lin_limbal = np.array([0.0045, 0.0040, 0.0038], dtype=np.float32)
+
+    # Radial iris fibers + collarette ring around pupil
+    fibers = 0.85 + 0.22 * np.sin(ang * 32.0 + 0.6 * np.sin(r * 14.0)) + 0.14 * np.sin(ang * 53.0 - 0.9)
+    collarette = 1.0 + 0.25 * np.exp(-(((r - 0.54) / 0.08) ** 2))
+
+    # Strong realistic vertical light gradient: upper iris shaded by hooded lid, lower crescent illuminated
+    t_light = 1.0 - _smooth(-0.55, 0.55, v)  # 1 at bottom, 0 at top
+    # Extra specular/caustic glow on lower-viewer-left crescent matching F1's key light bounce
+    crescent = np.exp(-(((u + 0.18) / 0.48) ** 2 + ((v + 0.42) / 0.36) ** 2))
+    grad = np.clip(0.18 + 0.82 * (t_light ** 1.25) + 0.45 * crescent, 0.08, 1.45)
+
+    stroma = (lin_iris_lo[None, None, :] + (lin_iris_hi - lin_iris_lo)[None, None, :] * grad[..., None]) * (fibers * collarette)[..., None]
+
+    # Crisp dark limbal ring at outer iris rim (r = 0.78..1.00)
+    t_limb = _smooth(0.76, 0.95, r)
+    rgb = stroma * (1.0 - t_limb[..., None]) + lin_limbal[None, None, :] * t_limb[..., None]
+
+    # Crisp deep-black pupil at center (r < 0.42)
+    t_pup = 1.0 - _smooth(0.38, 0.45, r)
+    rgb = rgb * (1.0 - t_pup[..., None]) + 0.0004 * t_pup[..., None]
 
     rgba = np.concatenate([np.clip(rgb, 0.0, 1.0), np.ones((size, size, 1), dtype=np.float32)], axis=-1)
     img = bpy.data.images.new("sal_try2_iris", width=size, height=size, alpha=True, float_buffer=False)

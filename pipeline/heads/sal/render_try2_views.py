@@ -95,18 +95,20 @@ def add_f1_soft_lights():
         ob.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         return ob
 
-    # M170 Pass 3 (4a & 4g): Balanced studio light so forehead matches F1 sRGB ~[223, 186, 167]
-    # (never burnt out to 255!) and side dome/cheek match P1 cleanly; crisp corneal catchlight in iris.
-    key = add_area("Key", (0.26, -1.25, 0.42), (0.0, 0.0, -0.02), energy=13.0, size=1.20)
+    # M177 Pass 4 (Point 6): Key light on F1's side (viewer-right, +X) so the front pair is lit
+    # from the SAME side as F1 (viewer-right ear bright ~L 72, viewer-left ear shaded ~L 38).
+    # SideFill (-X) is switched on only for SideCam profile renders so it never reverses front lighting.
+    key = add_area("Key", (0.95, -0.95, 0.36), (0.0, 0.0, -0.02), energy=22.0, size=1.15)
     key.visible_glossy = False
-    fill = add_area("Fill", (-0.65, -1.05, 0.16), (0.0, 0.0, -0.02), energy=9.2, size=1.25)
+    fill = add_area("Fill", (-0.75, -1.10, 0.16), (0.0, 0.0, -0.02), energy=3.8, size=1.35)
     fill.visible_glossy = False
-    side_fill = add_area("SideFill", (-1.20, 0.10, 0.26), (0.0, 0.06, -0.01), energy=6.5, size=1.10)
+    side_fill = add_area("SideFill", (-1.20, 0.10, 0.28), (0.0, 0.06, -0.01), energy=0.0, size=1.20)
     side_fill.visible_glossy = False
-    rim = add_area("Rim", (-0.45, 0.70, 0.45), (0.0, 0.04, 0.0), energy=6.0, size=0.90)
+    rim = add_area("Rim", (0.55, 0.70, 0.42), (0.0, 0.04, 0.0), energy=5.5, size=0.90)
     rim.visible_glossy = False
-    catch = add_area("Catchlight", (0.16, -0.88, 0.16), (0.0, 0.0, 0.0), energy=8.0, size=0.095)
+    catch = add_area("Catchlight", (0.16, -0.88, 0.16), (0.0, 0.0, 0.0), energy=9.0, size=0.095)
     catch.visible_diffuse = False
+    return {"Key": key, "Fill": fill, "SideFill": side_fill, "Rim": rim, "Catchlight": catch}
 
 
 def import_sal_head(glb_path):
@@ -143,7 +145,7 @@ def make_cam(name, loc, target, lens=120.0, ortho_scale=None):
 def main():
     clear_scene()
     setup_render(700, 740, bg_srgb=218, ambient_strength=0.22, samples=SAMPLES)
-    add_f1_soft_lights()
+    lights = add_f1_soft_lights()
     objs = import_sal_head(FILM_GLB)
     sc = bpy.context.scene
 
@@ -208,12 +210,11 @@ def main():
     side_z_c = z_crown - (p1_cy - p1s_crown_y) * mpp_p1
     ortho_span = span_px * mpp_p1
 
-    # Add a soft side fill light so profile is evenly lit like P1
+    # Enable soft side fill light ONLY for SideCam profile renders (so front stays lit from viewer-right like F1)
+    lights["SideFill"].data.energy = 15.0
     side_cam = make_cam("SideCam", (-1.0, side_y_c, side_z_c), (0.0, side_y_c, side_z_c), ortho_scale=ortho_span)
     sc.render.resolution_x = 600
     sc.render.resolution_y = 600
-    # Hide cigar for clean M158 pt 5 head-edge measurement on side profile? Keep cigar visible on beauty,
-    # also render cigar-hidden silhouette for exact nose/lip/chin edge measurement!
     sc.render.filepath = os.path.join(OUT_RAW, "built_side.png")
     bpy.ops.render.render(write_still=True)
 
@@ -222,6 +223,7 @@ def main():
         sc.render.filepath = os.path.join(OUT_RAW, "built_side_nocigar.png")
         bpy.ops.render.render(write_still=True)
         objs["cigar"].hide_render = False
+    lights["SideFill"].data.energy = 3.5
 
     # 3. Turned views: -50, -30, +30, +50 degrees yaw (520x560, matching make_depth_map.py lifted tile scale!)
     sc.render.resolution_x = 520
