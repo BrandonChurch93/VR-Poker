@@ -258,6 +258,7 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
   if (mat instanceof THREE.MeshStandardMaterial) {
     mat.emissive.setHex(0x000000);
     mat.emissiveIntensity = 0;
+    mat.emissiveMap = null;
     if (CLEAR_GLASS_KINDS.has(kindName) && (kindName !== "ashtray" || raw.transparent)) {
       mat.transparent = true;
       mat.depthWrite = false;
@@ -300,6 +301,9 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
           if (m instanceof THREE.MeshStandardMaterial) {
+            m.emissive.setHex(0x000000);
+            m.emissiveIntensity = 0;
+            m.emissiveMap = null;
             if (m.map) m.map.anisotropy = 8;
             if (m.normalMap) m.normalMap.anisotropy = 8;
           }
@@ -576,7 +580,20 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const shapes = new Map<string, THREE.Object3D>();
   const loadedLiquid = glb?.props.get("liquid");
   const liquidGeometry = trackGeometry(loadedLiquid?.geometry ?? new THREE.CylinderGeometry(1, 1, 1, 20));
-  const liquidMaterial = trackMaterial((loadedLiquid?.material as THREE.Material | undefined) ?? plain(COLOUR.liquid));
+  const liquidMaterial = trackMaterial(
+    (loadedLiquid?.material as THREE.Material | undefined) ??
+      (glb
+        ? new THREE.MeshStandardMaterial({
+            color: COLOUR.liquid,
+            roughness: 0.15,
+            metalness: 0.0,
+            transparent: true,
+            opacity: 0.72,
+            emissive: 0x000000,
+            emissiveIntensity: 0,
+          })
+        : plain(COLOUR.liquid)),
+  );
   /**
    * The things of one kind share a shape and never differ but in where they are: they are drawn together,
    * one draw for a kind, each at its own place (src/core/instances.ts). A kind is made at its first thing,

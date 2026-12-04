@@ -1,0 +1,415 @@
+/**
+ * Table & Props Pass 16 — PBR Material Bounds, Texture ColorSpace, `?lamp=0` Emissive Discipline
+ * & Film/Rough Budget Audit.
+ *
+ * Audits every mesh, material, and texture across the Table & Props scene on both `film` and
+ * `rough` tiers (shipped GLBs + runtime `buildTable` / `system.draw` wrappers):
+ * 1. PBR bounds: finite `roughness` in [0.04, 1.0], `metalness` in [0, 1], `opacity` in [0, 1],
+ *    and non-negative finite `envMapIntensity`.
+ * 2. Texture `colorSpace`: color/albedo maps use `THREE.SRGBColorSpace` and linear data maps
+ *    (`normalMap`, `roughnessMap`, `metalnessMap`, `aoMap`, `bumpMap`, etc.) use
+ *    `THREE.NoColorSpace`.
+ * 3. `?lamp=0` emissive discipline: zero unintended emissive materials (`emissive === 0`,
+ *    `emissiveIntensity === 0`, `emissiveMap === null`) and zero unlit visible `MeshBasicMaterial`
+ *    leaks in the GLB-backed scene.
+ * 4. Tier budget & parity: `rough` triangle, vertex, and draw-call counts are `<= film` and
+ *    finite across both raw GLBs and the full drawn scene, with consistent shadow-caster and
+ *    shadow-receiver flags across all table and prop meshes.
+ */
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
+import { makeThing, setPictureT, system } from "../src/scenes/table";
+import { cardFaceAtlasTexture } from "../src/scenes/table/card-atlas";
+import { buildTable, disposeTable } from "../src/scenes/table/draw";
+
+const TIERS = ["film", "rough"] as const;
+type Tier = (typeof TIERS)[number];
+
+const FRAME: FrameInfo = { diagnostic: "none" } as FrameInfo;
+
+const SRGB_TEXTURE_SLOTS = [
+  "map",
+  "emissiveMap",
+  "sheenColorMap",
+  "specularColorMap",
+] as const;
+
+const LINEAR_TEXTURE_SLOTS = [
+  "normalMap",
+  "roughnessMap",
+  "metalnessMap",
+  "aoMap",
+  "bumpMap",
+  "alphaMap",
+  "displacementMap",
+  "clearcoatMap",
+  "clearcoatNormalMap",
+  "clearcoatRoughnessMap",
+  "sheenRoughnessMap",
+  "transmissionMap",
+  "thicknessMap",
+  "iridescenceMap",
+  "iridescenceThicknessMap",
+  "specularIntensityMap",
+] as const;
+
+const CLEAR_GLASS_INSTANCED = new Set(["every glass", "every whiskey_bottle"]);
+
+const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
+  const abs = resolve(process.cwd(), relPath);
+  const buf = readFileSync(abs);
+  const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+  const loader = new GLTFLoader();
+  return new Promise((res, rej) => {
+    loader.parse(ab, "", (gltf) => res({ scene: gltf.scene }), rej);
+  });
+};
+
+const stubGlbEnvironment = () => {
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("self", globalThis);
+  vi.stubGlobal("createImageBitmap", async () => ({ width: 1, height: 1, close() {} }));
+};
+
+const mountRealGlbLoader = () => {
+  stubGlbEnvironment();
+  vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
+    const set = url.includes(".film.glb") ? "film" : "rough";
+    if (url.includes("table_props.")) {
+      return parseGlbFromDisk(`public/models/table/table_props.${set}.glb`) as never;
+    }
+    return parseGlbFromDisk(`public/models/table/table.${set}.glb`) as never;
+  });
+};
+
+const makeStageAndCtx = (tier: Tier): { stage: Stage; ctx: Ctx } => {
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  root.name = `stage-root-${tier}`;
+  scene.add(root);
+  const stage: Stage = {
+    scene,
+    root,
+    tier,
+    standIn: (id: string, object: THREE.Object3D) => markStandIn(id, object),
+  } as Stage;
+  const ctx: Ctx = {
+    clock: clockNumbers(),
+    config,
+  } as Ctx;
+  return { stage, ctx };
+};
+
+interface BudgetMetrics {
+  drawCalls: number;
+  triangles: number;
+  vertices: number;
+  uniqueGeometries: number;
+  visibleMeshNames: string[];
+}
+
+const trianglesOfGeometry = (g: THREE.BufferGeometry): number => {
+  const idx = g.getIndex();
+  if (idx) return idx.count / 3;
+  const pos = g.getAttribute("position");
+  return pos ? pos.count / 3 : 0;
+};
+
+const drawCallsOfMesh = (mesh: THREE.Mesh): number => {
+  if (Array.isArray(mesh.material)) {
+    return Math.max(1, mesh.geometry.groups.length || mesh.material.length);
+  }
+  return 1;
+};
+
+const isEffectivelyVisible = (obj: THREE.Object3D): boolean => {
+  let cur: THREE.Object3D | null = obj;
+  while (cur) {
+    if (!cur.visible) return false;
+    cur = cur.parent;
+  }
+  return true;
+};
+
+const measureSceneBudget = (root: THREE.Object3D): BudgetMetrics => {
+  let drawCalls = 0;
+  let triangles = 0;
+  let vertices = 0;
+  const seenGeoms = new Set<THREE.BufferGeometry>();
+  const visibleMeshNames: string[] = [];
+
+  root.traverse((obj) => {
+    if (!(obj instanceof THREE.Mesh) || !isEffectivelyVisible(obj)) return;
+    const isInstanced = obj instanceof THREE.InstancedMesh;
+    const instances = isInstanced ? obj.count : 1;
+    if (isInstanced && instances <= 0) return;
+
+    visibleMeshNames.push(obj.name || "<unnamed>");
+    drawCalls += drawCallsOfMesh(obj);
+    triangles += trianglesOfGeometry(obj.geometry) * instances;
+    if (!seenGeoms.has(obj.geometry)) {
+      seenGeoms.add(obj.geometry);
+      const pos = obj.geometry.getAttribute("position");
+      if (pos) vertices += pos.count;
+    }
+  });
+
+  visibleMeshNames.sort();
+  return {
+    drawCalls,
+    triangles,
+    vertices,
+    uniqueGeometries: seenGeoms.size,
+    visibleMeshNames,
+  };
+};
+
+const assertPbrAndTextureDiscipline = (
+  mat: THREE.Material,
+  label: string,
+  options: { requireZeroEmissiveIntensity: boolean },
+): void => {
+  expect(mat, `${label} must be MeshStandardMaterial`).toBeInstanceOf(THREE.MeshStandardMaterial);
+  const std = mat as THREE.MeshStandardMaterial;
+
+  // PBR scalar bounds
+  expect(Number.isFinite(std.roughness), `${label} roughness must be finite`).toBe(true);
+  expect(std.roughness, `${label} roughness >= 0.04`).toBeGreaterThanOrEqual(0.04);
+  expect(std.roughness, `${label} roughness <= 1.0`).toBeLessThanOrEqual(1.0);
+
+  expect(Number.isFinite(std.metalness), `${label} metalness must be finite`).toBe(true);
+  expect(std.metalness, `${label} metalness >= 0`).toBeGreaterThanOrEqual(0);
+  expect(std.metalness, `${label} metalness <= 1.0`).toBeLessThanOrEqual(1.0);
+
+  expect(Number.isFinite(std.opacity), `${label} opacity must be finite`).toBe(true);
+  expect(std.opacity, `${label} opacity >= 0`).toBeGreaterThanOrEqual(0);
+  expect(std.opacity, `${label} opacity <= 1.0`).toBeLessThanOrEqual(1.0);
+
+  expect(Number.isFinite(std.envMapIntensity), `${label} envMapIntensity must be finite`).toBe(true);
+  expect(std.envMapIntensity, `${label} envMapIntensity >= 0`).toBeGreaterThanOrEqual(0);
+
+  // ?lamp=0 emissive discipline
+  expect(std.emissive.getHex(), `${label} emissive color must be 0x000000`).toBe(0);
+  expect(std.emissiveMap, `${label} emissiveMap must be null`).toBeNull();
+  if (options.requireZeroEmissiveIntensity) {
+    expect(std.emissiveIntensity, `${label} emissiveIntensity must be 0`).toBe(0);
+  } else {
+    expect(
+      std.emissive.getHex() === 0 || std.emissiveIntensity === 0,
+      `${label} must have zero effective emission`,
+    ).toBe(true);
+  }
+
+  // Texture colorSpace discipline
+  const rec = std as unknown as Record<string, unknown>;
+  for (const slot of SRGB_TEXTURE_SLOTS) {
+    const tex = rec[slot];
+    if (tex instanceof THREE.Texture) {
+      expect(
+        tex.colorSpace,
+        `${label}.${slot} color/albedo map must use THREE.SRGBColorSpace`,
+      ).toBe(THREE.SRGBColorSpace);
+    }
+  }
+  for (const slot of LINEAR_TEXTURE_SLOTS) {
+    const tex = rec[slot];
+    if (tex instanceof THREE.Texture) {
+      expect(
+        tex.colorSpace,
+        `${label}.${slot} linear data map must use THREE.NoColorSpace`,
+      ).toBe(THREE.NoColorSpace);
+    }
+  }
+};
+
+afterEach(() => {
+  disposeTable();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("Table & Props Pass 16 — PBR bounds, texture colorSpace, ?lamp=0 emissive & tier budget", () => {
+  it("shipped GLBs (table & table_props, film & rough): PBR bounds, texture colorSpace, zero emissive & rough <= film budgets", async () => {
+    stubGlbEnvironment();
+
+    const groups = [
+      {
+        name: "table",
+        film: "public/models/table/table.film.glb",
+        rough: "public/models/table/table.rough.glb",
+      },
+      {
+        name: "table_props",
+        film: "public/models/table/table_props.film.glb",
+        rough: "public/models/table/table_props.rough.glb",
+      },
+    ] as const;
+
+    for (const grp of groups) {
+      const metricsByTier: Record<Tier, BudgetMetrics> = {} as Record<Tier, BudgetMetrics>;
+
+      for (const tier of TIERS) {
+        const rel = grp[tier];
+        const gltf = await parseGlbFromDisk(rel);
+        let auditedMaterials = 0;
+
+        gltf.scene.traverse((obj) => {
+          if (!(obj instanceof THREE.Mesh)) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            assertPbrAndTextureDiscipline(m, `${rel}:${obj.name}/${m.name}`, {
+              requireZeroEmissiveIntensity: false,
+            });
+            auditedMaterials++;
+          }
+        });
+
+        expect(auditedMaterials, `${rel} audited materials`).toBeGreaterThan(0);
+        const budget = measureSceneBudget(gltf.scene);
+        expect(Number.isFinite(budget.triangles) && budget.triangles > 0).toBe(true);
+        expect(Number.isFinite(budget.vertices) && budget.vertices > 0).toBe(true);
+        expect(Number.isFinite(budget.drawCalls) && budget.drawCalls > 0).toBe(true);
+        metricsByTier[tier] = budget;
+      }
+
+      // Rough tier must be <= film tier across triangles, vertices, and draw calls, with matching mesh names.
+      expect(
+        metricsByTier.rough.triangles,
+        `${grp.name} rough triangles (${metricsByTier.rough.triangles}) <= film (${metricsByTier.film.triangles})`,
+      ).toBeLessThanOrEqual(metricsByTier.film.triangles);
+      expect(
+        metricsByTier.rough.vertices,
+        `${grp.name} rough vertices (${metricsByTier.rough.vertices}) <= film (${metricsByTier.film.vertices})`,
+      ).toBeLessThanOrEqual(metricsByTier.film.vertices);
+      expect(
+        metricsByTier.rough.drawCalls,
+        `${grp.name} rough drawCalls (${metricsByTier.rough.drawCalls}) <= film (${metricsByTier.film.drawCalls})`,
+      ).toBeLessThanOrEqual(metricsByTier.film.drawCalls);
+      expect(
+        metricsByTier.rough.visibleMeshNames,
+        `${grp.name} film vs rough mesh name parity`,
+      ).toEqual(metricsByTier.film.visibleMeshNames);
+    }
+  });
+
+  it("runtime built Table & Props scene (film & rough, GLB-backed): PBR bounds, colorSpace, ?lamp=0 zero-emissive, shadow flags & rough <= film budgets", async () => {
+    mountRealGlbLoader();
+
+    const sceneBudgets: Record<Tier, BudgetMetrics> = {} as Record<Tier, BudgetMetrics>;
+
+    for (const tier of TIERS) {
+      const { stage, ctx } = makeStageAndCtx(tier);
+      const world = emptyWorld(config, 1987);
+      setPictureT(world.things);
+      // Also spawn a loose bill and a dart so every single prop kind in KINDS is visible and audited.
+      makeThing(world.things, "bill", [0.02, 0.7405, 0.04], { id: "audit.bill" });
+      makeThing(world.things, "dart", [0.65, 0.75, 0.78], { id: "audit.dart" });
+
+      await buildTable(stage, ctx);
+      system.draw?.(world, FRAME);
+
+      const tableRoot = stage.root.getObjectByName("table");
+      expect(tableRoot, `[${tier}] table root group must exist`).toBeDefined();
+
+      // Diagnostic guides must remain hidden under normal rendering.
+      const guides = tableRoot!.getObjectByName("reach line of picture T (a guide, not a part)");
+      expect(guides, `[${tier}] diagnostic guides group must exist`).toBeDefined();
+      expect(guides!.visible, `[${tier}] diagnostic guides must be hidden when diagnostic="none"`).toBe(false);
+
+      let auditedVisibleMeshes = 0;
+      let auditedOpaqueShadowCasters = 0;
+      let auditedTransparentProps = 0;
+
+      tableRoot!.traverse((obj) => {
+        if (!(obj instanceof THREE.Mesh) || !isEffectivelyVisible(obj)) return;
+        if (obj instanceof THREE.InstancedMesh && obj.count === 0) return;
+
+        auditedVisibleMeshes++;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+
+        // 1. PBR bounds, texture colorSpace & strict ?lamp=0 zero-emissive discipline
+        for (const m of mats) {
+          assertPbrAndTextureDiscipline(m, `[${tier}] ${obj.name}/${m.name}`, {
+            requireZeroEmissiveIntensity: true,
+          });
+        }
+
+        // 2. Shadow caster / receiver & transparency renderOrder discipline
+        const isTransparent = mats.some((m) => m.transparent);
+        if (obj.name === "every liquid") {
+          expect(isTransparent, `[${tier}] liquid must be transparent`).toBe(true);
+          expect(obj.castShadow, `[${tier}] liquid castShadow`).toBe(false);
+          expect(obj.receiveShadow, `[${tier}] liquid receiveShadow`).toBe(true);
+          expect(obj.renderOrder, `[${tier}] liquid renderOrder`).toBe(1);
+          auditedTransparentProps++;
+        } else if (CLEAR_GLASS_INSTANCED.has(obj.name) || isTransparent) {
+          expect(obj.castShadow, `[${tier}] transparent ${obj.name} must not cast opaque shadow`).toBe(false);
+          expect(obj.receiveShadow, `[${tier}] transparent ${obj.name} must receive shadow`).toBe(true);
+          expect(obj.renderOrder, `[${tier}] transparent ${obj.name} renderOrder`).toBe(2);
+          auditedTransparentProps++;
+        } else if (obj.name === "ranking_card face") {
+          // Flat decal plane sitting 0.4mm above the ranking_card base box (which casts shadow).
+          expect(obj.castShadow, `[${tier}] ranking_card face castShadow`).toBe(false);
+          expect(obj.receiveShadow, `[${tier}] ranking_card face receiveShadow`).toBe(true);
+        } else {
+          expect(obj.castShadow, `[${tier}] opaque ${obj.name} must cast shadow`).toBe(true);
+          expect(obj.receiveShadow, `[${tier}] opaque ${obj.name} must receive shadow`).toBe(true);
+          auditedOpaqueShadowCasters++;
+        }
+      });
+
+      // Sanity floor: table (8 meshes) + instanced props + alone props (ashtray, beer_case, ranking_card + face)
+      expect(auditedVisibleMeshes, `[${tier}] visible meshes audited`).toBeGreaterThanOrEqual(28);
+      expect(auditedOpaqueShadowCasters, `[${tier}] opaque shadow casters audited`).toBeGreaterThanOrEqual(23);
+      expect(auditedTransparentProps, `[${tier}] transparent glass/liquid meshes audited`).toBeGreaterThanOrEqual(4);
+
+      const budget = measureSceneBudget(tableRoot!);
+      expect(Number.isFinite(budget.triangles) && budget.triangles > 0).toBe(true);
+      expect(Number.isFinite(budget.vertices) && budget.vertices > 0).toBe(true);
+      expect(Number.isFinite(budget.drawCalls) && budget.drawCalls > 0).toBe(true);
+      sceneBudgets[tier] = budget;
+
+      disposeTable();
+    }
+
+    // Tier budget & parity: rough <= film across drawn triangles, unique vertices, and draw calls.
+    expect(
+      sceneBudgets.rough.triangles,
+      `drawn rough triangles (${sceneBudgets.rough.triangles}) <= film (${sceneBudgets.film.triangles})`,
+    ).toBeLessThanOrEqual(sceneBudgets.film.triangles);
+    expect(
+      sceneBudgets.rough.vertices,
+      `drawn rough vertices (${sceneBudgets.rough.vertices}) <= film (${sceneBudgets.film.vertices})`,
+    ).toBeLessThanOrEqual(sceneBudgets.film.vertices);
+    expect(
+      sceneBudgets.rough.drawCalls,
+      `drawn rough drawCalls (${sceneBudgets.rough.drawCalls}) <= film (${sceneBudgets.film.drawCalls})`,
+    ).toBeLessThanOrEqual(sceneBudgets.film.drawCalls);
+    expect(
+      sceneBudgets.rough.visibleMeshNames,
+      "drawn film vs rough visible mesh parity",
+    ).toEqual(sceneBudgets.film.visibleMeshNames);
+  });
+
+  it("procedural card face atlas & stand-in textures use SRGBColorSpace and rough <= film resolution", () => {
+    const filmAtlas = cardFaceAtlasTexture("film");
+    const roughAtlas = cardFaceAtlasTexture("rough");
+    try {
+      expect(filmAtlas.colorSpace).toBe(THREE.SRGBColorSpace);
+      expect(roughAtlas.colorSpace).toBe(THREE.SRGBColorSpace);
+      expect(roughAtlas.image.width).toBeLessThanOrEqual(filmAtlas.image.width);
+      expect(roughAtlas.image.height).toBeLessThanOrEqual(filmAtlas.image.height);
+      expect(roughAtlas.image.width).toBeGreaterThan(0);
+      expect(roughAtlas.image.height).toBeGreaterThan(0);
+    } finally {
+      filmAtlas.dispose();
+      roughAtlas.dispose();
+    }
+  });
+});
