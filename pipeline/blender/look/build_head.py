@@ -37,6 +37,11 @@ except ImportError:
     import sal_call232 as SAL232  # noqa: E402
     import sal_volumes_layout as SVL  # noqa: E402
 
+_sal_heads_dir = os.path.abspath(os.path.join(HERE, "..", "..", "heads", "sal"))
+if _sal_heads_dir not in sys.path:
+    sys.path.insert(0, _sal_heads_dir)
+import try2_head as TRY2  # noqa: E402
+
 T0 = time.perf_counter()
 ARGV = sys.argv[sys.argv.index("--") + 1:]
 CONFIG_PATH, MAN, TEMPLATE, OUT = ARGV[:4]
@@ -640,13 +645,13 @@ def make(levels):
         P0[low, 2] = zr
         H["verts"] = P0
     if MAN == "Sal":
-        # M158 (Call 249 Try 1): Step (C) Layout directly onto Step (A) sal_table.json + Step (B) sal_volumes_clay.glb
+        # M165 Try 2 Pass 1: Step (C) layout onto Step (A) sal_table.json + Step (B) skull/ears/hair/nape,
+        # then replace front face depth (dome to second-chin roll) with Depth Anything V2 Small calibrated depth.
         W, shapes, eyes, _svl_info = SVL.layout_template_onto_volumes(P0, part, H["polys"], eyes, H["shapes"], MANCFG, REC)
         if _svl_info.get("cigar_corner") is not None:
             H["cigar_corner"] = _svl_info["cigar_corner"]
         H["svl_lm_idx"] = _svl_info["lm_idx"]
-        # Step (D) sculpted facial creases as real form on the laid-out mesh
-        W = SVL.apply_step_d_creases(W, part, H["polys"], eyes)
+        W = TRY2.apply_try2_depth_surface(W, part, H["polys"], eyes)
         S = SC.Sculpt(MANCFG["sculpt"], TEMPLATE)
         er = MANCFG["sculpt"]["eyeRigid"]
         back = np.array([0.0, MANCFG["sculpt"].get("eyeSetBackM", 0.0), 0.0])
@@ -786,71 +791,29 @@ def make(levels):
     for c, r_in, r_out, _s, _b in S.eyes:
         calm = np.minimum(calm, SC.smooth(r_in, r_out, np.linalg.norm(P0 - c, axis=1)))
     if MAN == "Sal":
-        # M149 3(i): keep upper dome smooth egg without thumbMark lumps
-        calm = calm * (1.0 - SC.smooth(0.022, 0.042, W[:, 2]))
-    lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin * calm
-    W = W + N * lift[:, None]
-    colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
-    colour = colour * shade[:, None]
-    if MAN == "Sal":
-        colour = SAL232.paint_sal_call232_colours(W, N, part, eyes, colour, CLAY["skin"])
-        # Call 210 E1 / Call 213 M127: darken gums, mouth interior & deep upper-lip underside (strictly inside mouth to avoid cigar shards)
-        _gums = part == "gums"
-        if _gums.any():
-            colour[_gums] = np.array((0.036, 0.014, 0.014))
-            _tu = part == "teeth_upper"
-            if _tu.any():
-                _tu_z = float(W[_tu][:, 2].mean())
-                _upper_g = _gums & (W[:, 2] > _tu_z - 0.004)
-                colour[_upper_g] = np.array((0.042, 0.016, 0.016))
-                _lip_under = skin & (np.abs(W[:, 0]) < 0.038) & (W[:, 1] > -0.046) & (W[:, 1] < -0.018) & (W[:, 2] > _tu_z - 0.002) & (W[:, 2] < _tu_z + 0.013)
-                _lip_in = np.clip((-N[:, 2] - 0.45) / 0.45, 0.0, 1.0) * _lip_under
-                colour = colour * (1.0 - 0.72 * _lip_in[:, None]) + np.array((0.030, 0.012, 0.012))[None] * (0.72 * _lip_in[:, None])
-        # Call 227 (h): clearer warm pink tongue (slightly lifted forward) & distinct tooth shading in open laugh
+        # M165 Try 2: front-face form comes strictly from the calibrated depth map (no procedural relief/thumbMarks/creases)
+        # and colour comes strictly from F1+P1 pixel projection (no painted crease shade, colour ramp, cross-hatch, or ribbing).
+        # Vertex color COLOR_0 MUST be pure white (1,1,1) because glTF 2.0 multiplies baseColorTexture * COLOR_0!
+        colour = np.ones((len(part), 3), dtype=np.float64)
         _tg = part == "tongue"
         if _tg.any():
             W[_tg, 2] += 0.0028
             W[_tg, 1] -= 0.0020
-            _ty = W[_tg, 1]
-            _tx = np.abs(W[_tg, 0])
-            _tfront = 1.0 - np.clip((_ty - _ty.min()) / max(_ty.max() - _ty.min(), 1e-4), 0.0, 1.0)
-            _tfurrow = 1.0 - 0.22 * np.exp(-(_tx / 0.0038) ** 2)
-            _tk = (0.58 + 0.56 * _tfront) * _tfurrow
-            colour[_tg] = np.clip(np.array(CLAY["tongue"])[None] * _tk[:, None], 0.0, 1.0)
-        for _tp in ("teeth_upper", "teeth_lower"):
-            _tm = part == _tp
-            if _tm.any():
-                # subtle darkening at gum root & inter-tooth side normals so individual teeth read cleanly
-                _tz = W[_tm, 2]
-                _side = np.clip(np.abs(N[_tm, 0]), 0.0, 1.0)
-                _gap_shade = 1.0 - 0.24 * (_side ** 1.4)
-                if _tp == "teeth_lower":
-                    _root = SC.smooth(float(_tz.min()), float(_tz.min()) + 0.0035, _tz)
-                else:
-                    _root = 1.0 - SC.smooth(float(_tz.max()) - 0.0035, float(_tz.max()), _tz)
-                _tk = _gap_shade * (0.78 + 0.22 * _root)
-                colour[_tm] = np.array(CLAY[_tp])[None] * _tk[:, None]
-    for m, rgb in tints:
-        colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
-    if MAN == "Sal":
-        # M149 3(f): warm grey-brown combed temple hair strands (target a* > 6 on both left & right temple boxes!)
-        _hair_ridge = np.array((0.215, 0.132, 0.100))
-        _hair_groove = np.array((0.075, 0.046, 0.035))
-        _hair_silver = np.array((0.320, 0.218, 0.172))
-        # Smooth backward-sweeping combed strand highlights along temple hair
-        _strand_wave = 0.5 + 0.5 * np.sin((W[:, 2] * 0.94 + W[:, 1] * 0.34) * (2.0 * math.pi / 0.0056))
-        _silver_w = (np.clip((_strand_wave - 0.58) / 0.42, 0.0, 1.0) * (1.0 - 0.6 * hair_groove) * 0.55)[:, None]
-        _hair_rgb = _hair_ridge[None] * (1.0 - 0.72 * hair_groove[:, None]) + _hair_groove[None] * (0.72 * hair_groove[:, None])
-        _hair_rgb = _hair_rgb * (1.0 - _silver_w) + _hair_silver[None] * _silver_w
     else:
+        lift += SC.thumb_marks(P0, MANCFG["sculpt"]["thumbMarks"]) * skin * calm
+        W = W + N * lift[:, None]
+        colour = np.array([CLAY.get(p, CLAY["skin"]) for p in part])
+        colour = colour * shade[:, None]
+        for m, rgb in tints:
+            colour = colour * (1 - m[:, None]) + rgb[None] * m[:, None]
         _hair_ridge = np.array((0.088, 0.062, 0.046))
         _hair_groove = np.array((0.022, 0.015, 0.011))
         _hair_rgb = _hair_ridge[None] * (1.0 - hair_groove[:, None]) + _hair_groove[None] * hair_groove[:, None]
-    colour = colour * (1 - hair[:, None]) + _hair_rgb * hair[:, None]
-    _brow_ridge = np.array((0.112, 0.068, 0.042))
-    _brow_groove = np.array((0.024, 0.015, 0.010))
-    _brow_rgb = _brow_ridge[None] * (1.0 - brow_groove[:, None]) + _brow_groove[None] * brow_groove[:, None]
-    colour = colour * (1 - brow[:, None]) + _brow_rgb * brow[:, None]
+        colour = colour * (1 - hair[:, None]) + _hair_rgb * hair[:, None]
+        _brow_ridge = np.array((0.112, 0.068, 0.042))
+        _brow_groove = np.array((0.024, 0.015, 0.010))
+        _brow_rgb = _brow_ridge[None] * (1.0 - brow_groove[:, None]) + _brow_groove[None] * brow_groove[:, None]
+        colour = colour * (1 - brow[:, None]) + _brow_rgb * brow[:, None]
     H.update(verts=W, shapes=shapes, colour=colour, eyes=eyes, rest0=P0, shapes0=H["shapes"])
     builder_shapes(H)
     even_under_the_lip(H)
@@ -861,19 +824,27 @@ def make(levels):
         H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
     if MAN == "Sal":
-        # M158/M160 (Call 251 Try 1 P4): build unified horseshoe hair against pure skull skin first (zero ear interference),
-        # then attach exact icosphere clay ears, 3D brow slabs, and unified combed hair mass
-        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"])
+        # M165 Try 2 Pass 1: attach Step (B) ears and smooth (non-ribbed) horseshoe hair,
+        # skip procedural 3D brow slabs (brows come from F1 pixels on the depth surface),
+        # and bake the 1536x1536 F1+P1 UV albedo directly onto all head polygons.
+        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
         ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
+        e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
-        H["colour"] = np.vstack([H["colour"], ec])
-        bv, bp, bc, bdeltas = SAL232.build_sal_brows_mesh(H["verts"], H["part"], H["shapes"], rough=False)
-        add_points(H, bv, bp, "skin", bdeltas)
-        H["colour"] = np.vstack([H["colour"], bc])
+        H["colour"] = np.vstack([H["colour"], np.ones((len(ev), 3), dtype=np.float64)])
+        e_p1 = len(H["polys"])
+        h_p0 = len(H["polys"])
         add_points(H, hv, hp, "skin", hdeltas)
-        H["colour"] = np.vstack([H["colour"], hc])
-        REC["notes"].append(f"call249_try1_p4: attached ears ({len(ev)} pts), brows ({len(bv)} pts), and unified horseshoe hair ({len(hv)} pts)")
+        H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
+        h_p1 = len(H["polys"])
+        albedo_path = os.path.join(TRY2.TRY2_WORK, "sal_try2_albedo.png")
+        TRY2.assign_try2_uvs_and_bake_albedo(
+            H, CLAY, albedo_path, tex_size=1536,
+            ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1),
+        )
+        H["try2_albedo_path"] = albedo_path
+        REC["notes"].append(f"try2_pass1: depth surface + F1/P1 1536x1536 albedo, ears ({len(ev)} pts) + smooth hair ({len(hv)} pts), no procedural brows/creases/ribbing")
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")
@@ -1431,21 +1402,26 @@ def build_objects(H, names, one_material=False, extra=None):
         if m.users == 0:
             bpy.data.meshes.remove(m)
     order = [p for p in ("skin", "mouth_interior", "gums", "tongue", "teeth_upper", "teeth_lower") if (H["part"] == p).any()]
-    stipple_img = make_clay_stipple_normal_image(512) if MAN == "Sal" else None
-    # M149 pt 6 + M150: Sal's skin back to Pass 2 roughness 0.8 and coat 0 (matte clay; fine stipple readable at 2x)
+    try2_albedo = None
+    if MAN == "Sal" and H.get("try2_albedo_path") and os.path.isfile(H["try2_albedo_path"]):
+        try2_albedo = bpy.data.images.load(H["try2_albedo_path"], check_existing=True)
+        try2_albedo.colorspace_settings.name = "sRGB"
+        try2_albedo.pack()
+    stipple_img = None if try2_albedo is not None else (make_clay_stipple_normal_image(512) if MAN == "Sal" else None)
     skin_rough = 0.8
     skin_coat = 0.0
     skin_coat_rough = 0.05
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
-        mats = [clay("clay_head", CLAY["skin"], vertex_colour=True, rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
-                     normal_img=stipple_img, normal_strength=0.50, normal_scale=6.5)]
+        mats = [clay("clay_head", CLAY["skin"], vertex_colour=(try2_albedo is None), rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
+                     normal_img=stipple_img, normal_strength=0.50, normal_scale=6.5, base_img=try2_albedo)]
     else:
-        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin"),
+        mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin" and try2_albedo is None),
                      rough=(skin_rough if p == "skin" else 0.8),
                      coat=(skin_coat if p == "skin" else 0.0),
                      coat_rough=(skin_coat_rough if p == "skin" else 0.05),
-                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.50, normal_scale=6.5) for p in order]
+                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.50, normal_scale=6.5,
+                     base_img=(try2_albedo if p == "skin" else None)) for p in order]
     head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
@@ -1460,7 +1436,7 @@ def build_objects(H, names, one_material=False, extra=None):
     # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
     # the rings are set where the colours change, so the edge of the iris is a true circle
     er = MANCFG.get("eyeRoughness", 0.35)
-    iris_img = make_iris_texture(256) if MAN == "Sal" else None
+    iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
     em = [
         clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.03, coat=1.0, coat_rough=0.018),
         clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=0.03, coat=1.0, coat_rough=0.018, base_img=iris_img),
@@ -2317,6 +2293,8 @@ def main():
         for attempt in range(5):
             if attempt or n0 * 1.06 > rough_b:
                 HR = reduce(H0, int(target), rn)
+                if H0.get("try2_albedo_path"):
+                    HR["try2_albedo_path"] = H0["try2_albedo_path"]
                 how = "template layout decimated (collapse), shapes carried over by nearest place on the old surface"
             if HR is not H or "lids" not in HR:
                 HR["lids"] = fit_blink(HR, "rough")

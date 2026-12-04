@@ -1,0 +1,107 @@
+{
+  "model": {
+    "name": "onnx-community/depth-anything-v2-small (onnx/model.onnx)",
+    "url": "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx",
+    "license": "apache-2.0",
+    "bytes": 99060839,
+    "sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+    "local_path": ".tools/depth-anything-v2-small/model.onnx"
+  },
+  "source_tile": {
+    "source": "references/approved/VR Poker - R4 F1 - 2400x1792.png (copied to /tmp/ before read)",
+    "cut_box": [
+      250,
+      60,
+      950,
+      800
+    ],
+    "cigar_smoke_masked_and_mirrored_across_x": 344.0,
+    "blur_sigma_px": 1.2
+  },
+  "calibration_fit": {
+    "scale_m_per_unit": -0.03328394544348101,
+    "offset_m": 0.1268691988611901,
+    "tilt_m_per_row": -9.091005121063676e-07,
+    "row_ref": 286.5,
+    "fit_points": [
+      {
+        "landmark": "forehead_fullest",
+        "f1_xy": [
+          344,
+          150
+        ],
+        "raw_depth": 4.05329,
+        "target_y_mm": -0.87,
+        "pred_y_mm": -7.92,
+        "err_mm": -7.05
+      },
+      {
+        "landmark": "brow",
+        "f1_xy": [
+          344,
+          240
+        ],
+        "raw_depth": 4.22477,
+        "target_y_mm": -24.26,
+        "pred_y_mm": -13.71,
+        "err_mm": 10.55
+      },
+      {
+        "landmark": "nose_root",
+        "f1_xy": [
+          344,
+          278
+        ],
+        "raw_depth": 4.44133,
+        "target_y_mm": -20.79,
+        "pred_y_mm": -20.95,
+        "err_mm": -0.16
+      },
+      {
+        "landmark": "nose_tip",
+        "f1_xy": [
+          344,
+          368
+        ],
+        "raw_depth": 5.23115,
+        "target_y_mm": -50.24,
+        "pred_y_mm": -47.32,
+        "err_mm": 2.93
+      },
+      {
+        "landmark": "nose_base",
+        "f1_xy": [
+          344,
+          400
+        ],
+        "raw_depth": 4.88187,
+        "target_y_mm": -29.45,
+        "pred_y_mm": -35.72,
+        "err_mm": -6.27
+      }
+    ],
+    "diag_pred_y_mm": {
+      "chin_center": -31.21,
+      "second_chin_fullest": -21.56,
+      "cheek_pad_left_fullest": -10.32,
+      "cheek_pad_right_fullest": -7.12,
+      "eye_centre_left": -0.09,
+      "eye_centre_right": 1.85
+    }
+  },
+  "outputs": {
+    "clean_f1_front": "out/work/try2/f1_clean_front.png",
+    "depth_world_y_npy": "out/work/try2/f1_depth_world_y.npy",
+    "depth_vis": "out/work/try2/f1_depth_vis.png",
+    "lifted_tiles": {
+      "color_m50": "out/work/try2/lifted_tile_color_m50.png",
+      "clay_m50": "out/work/try2/lifted_tile_clay_m50.png",
+      "color_m30": "out/work/try2/lifted_tile_color_m30.png",
+      "clay_m30": "out/work/try2/lifted_tile_clay_m30.png",
+      "color_p30": "out/work/try2/lifted_tile_color_p30.png",
+      "clay_p30": "out/work/try2/lifted_tile_clay_p30.png",
+      "color_p50": "out/work/try2/lifted_tile_color_p50.png",
+      "clay_p50": "out/work/try2/lifted_tile_clay_p50.png"
+    }
+  }
+}

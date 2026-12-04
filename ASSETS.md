@@ -50,7 +50,7 @@ Filled in at Phase 0, one row per tool that makes a picture, a sound, a voice or
 
 | Tool | Terms | Read on | What they allow |
 | --- | --- | --- | --- |
-| none yet | | | |
+| Depth Anything V2 Small ONNX (`onnx-community/depth-anything-v2-small`, `onnx/model.onnx`, 99,060,839 bytes, SHA-256 `afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c`; kept in `.tools/`, git-ignored) | [onnx-community/depth-anything-v2-small](https://huggingface.co/onnx-community/depth-anything-v2-small), [depth-anything/Depth-Anything-V2-Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small), [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Dec 4, 2026 | MEASURED on both model cards: `License: apache-2.0`. Apache-2.0 permits commercial and public game/video use (and redistribution/derivatives) with attribution and license notice; only the Small model is used (Base/Large/Giant are CC-BY-NC-4.0 and are not used). Runs locally on CPU; no image is sent to an external service. |
 
 ## Generated sounds and voices
 

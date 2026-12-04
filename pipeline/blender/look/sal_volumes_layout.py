@@ -935,7 +935,7 @@ def build_volumes_ears_mesh(rough=False):
     return np.array(V_all, dtype=np.float64), P_all, np.array(C_all, dtype=np.float64)
 
 
-def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
+def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None, ribbed=True):
     """Build ONE continuous, manifold, horizontally combed horseshoe hair wreath hugging the skull.
 
     Unifies the temple/sideburn tabs, over-ear arches, and back-of-head occiput hair into a
@@ -1056,8 +1056,12 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
 
             # Damp radial groove displacement near rear occiput midline (at_deg < 24 deg) so side.back_of_skull
             # stays pinned cleanly to sal_table.json (<= 4 px) while keeping full combed color contrast!
-            disp_w = 0.25 + 0.75 * _s(8.0, 28.0, at_deg)
-            thick = (base_thick + disp_w * (-0.00165 * groove + 0.00030 * crest)) * bevel
+            if ribbed:
+                disp_w = 0.25 + 0.75 * _s(8.0, 28.0, at_deg)
+                thick = (base_thick + disp_w * (-0.00165 * groove + 0.00030 * crest)) * bevel
+            else:
+                # M165 Try 2: smooth hair volume with zero procedural ribbing; colour comes directly from P1/F1 pixels
+                thick = base_thick * bevel
 
             # Extra ear-bowl clearance guard: tuck hair cleanly inside skull if anywhere near ear footprint
             y_est = y_c + r_skin * cos_t
