@@ -2623,8 +2623,10 @@ def apply_pass19_laugh_smile_shapes(H):
             # (b) Forward-translating jaw hinge: reduce backward +dY slide by 65% on chin/jaw/lower-lip/lower-oral
             w_jaw = (1.0 - _sm(-0.070, -0.062, z)) * (is_skin | is_lower_oral).astype(np.float64)
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.65 * w_jaw), D[:, 1])
-            # Also keep downward swing natural (~82% of raw so chin drops cleanly without over-stretching)
-            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.15 * w_jaw), D[:, 2])
+            # Step 2b (#5): moderate vertical mouth opening (0.82x drop) & push lower lip forward/full like F1
+            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.18 * w_jaw), D[:, 2])
+            w_llip_out = w_llip_center * (1.0 - _sm(-0.022, -0.015, y)) * (1.0 - _sm(0.010, 0.020, x))
+            D[:, 1] -= 0.0034 * w_llip_out
 
             # (c) Smoothly taper jawOpen to 0 on the neck (z from -0.120 down to -0.172) to remove the V-notch
             w_neck_fade = 1.0 - _sm(-0.172, -0.120, z)  # 0 above -0.120, 1 below -0.172
@@ -2643,14 +2645,15 @@ def apply_pass19_laugh_smile_shapes(H):
             D0 = shapes_dict[k].copy()
             D = D0.copy()
             sgn = 1.0 if k.endswith("Left") else -1.0
+            ax = sgn * x
             # Side weight (1 on active side, smooth 0.5 at midline, 0 on far side)
-            w_side = _sm(-0.016, 0.016, sgn * x)
+            w_side = _sm(-0.016, 0.016, ax)
 
             # (a) Zero nose-tip displacement
             D *= (1.0 - w_nose[:, None])
 
-            # (b) Upper lip: keep outer lip thick & forward over teeth; cap outer center upward lift so
-            # gums stay covered, while keeping inner lip lining tucked ABOVE the outer rim (0 backface px).
+            # (b) Upper lip: keep outer lip thick & forward under nose (Step 2b #2) while keeping
+            # inner lip lining tucked ABOVE the outer rim (0 backface px).
             w_outer_ulip_c = w_ulip_center * (1.0 - _sm(-0.024, -0.019, y))
             w_outer_ulip_w = w_ulip_wide * (1.0 - _sm(-0.024, -0.019, y))
             w_inner_ulip = (
@@ -2663,15 +2666,59 @@ def apply_pass19_laugh_smile_shapes(H):
             )
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.56 * w_outer_ulip_c), D[:, 2])
             D[:, 2] += 0.0055 * w_inner_ulip * (0.5 + 0.5 * w_side)
-            # Remove backward +dY pull on outer upper lip and add gentle forward -dY wrap (-2.2 mm per side)
-            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.90 * w_outer_ulip_w), D[:, 1])
-            D[:, 1] -= 0.0022 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
+            # Remove backward +dY pull on outer upper lip & philtrum and push forward (-3.6 mm)
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_ulip_w), D[:, 1])
+            D[:, 1] -= 0.0036 * w_outer_ulip_c * (0.5 + 0.5 * w_side)
 
-            # (c) Lower lip: remove backward +dY tuck and soften center upward lift so jawOpen opens cleanly
+            # (c) Lower lip: remove backward +dY tuck and push forward/full (Step 2b #5)
             w_outer_llip_c = w_llip_center * (1.0 - _sm(-0.023, -0.018, y))
-            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.90 * w_outer_llip_c), D[:, 1])
-            D[:, 1] -= 0.0018 * w_outer_llip_c * (0.5 + 0.5 * w_side)
+            D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.92 * w_outer_llip_c), D[:, 1])
+            D[:, 1] -= 0.0032 * w_outer_llip_c * (0.5 + 0.5 * w_side)
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.65 * w_outer_llip_c), D[:, 2])
+
+            # (d) Step 2b (#4): Eliminate dark corner-of-mouth blotch (keep mouth_interior tucked behind skin)
+            is_mint = np.array([str(p) == "mouth_interior" for p in part_arr], dtype=bool)
+            w_mint_cor = is_mint.astype(np.float64) * _sm(0.018, 0.028, ax)
+            D[:, 1] += 0.0040 * w_mint_cor
+            D[:, 0] -= sgn * 0.0030 * w_mint_cor
+            w_cor_clean = (
+                is_skin.astype(np.float64)
+                * _sm(0.020, 0.028, ax) * (1.0 - _sm(0.036, 0.046, ax))
+                * _sm(-0.076, -0.068, z) * (1.0 - _sm(-0.058, -0.050, z))
+                * (1.0 - _sm(-0.018, -0.008, y))
+            )
+            D[:, 1] -= 0.0026 * w_cor_clean
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.30 * w_cor_clean), D[:, 2])
+
+            # (e) Step 2b (#1): Pull mouth corner further back in cheek (+Y) & sculpt natural nasolabial fold
+            w_cor_back = (
+                is_skin.astype(np.float64)
+                * _sm(0.036, 0.048, ax) * (1.0 - _sm(0.060, 0.078, ax))
+                * _sm(-0.088, -0.074, z) * (1.0 - _sm(-0.056, -0.044, z))
+                * (1.0 - _sm(0.006, 0.026, y))
+            )
+            D[:, 1] += 0.0048 * w_cor_back
+            D[:, 0] += sgn * 0.0036 * w_cor_back
+
+            # Nasolabial arc from nostril wing (ax=22 mm, z=-36 mm) around mouth corner to jowl
+            x_fold = 0.022 + 0.50 * np.clip(-z - 0.036, 0.0, 0.060)
+            w_fold_z = _sm(-0.098, -0.080, z) * (1.0 - _sm(-0.038, -0.026, z))
+            w_fold_y = 1.0 - _sm(-0.002, 0.022, y)
+            w_crease = is_skin.astype(np.float64) * np.exp(-(((ax - x_fold) / 0.0075) ** 2)) * w_fold_z * w_fold_y
+            w_roll = is_skin.astype(np.float64) * np.exp(-(((ax - (x_fold + 0.018)) / 0.0170) ** 2)) * w_fold_z * w_fold_y
+            D[:, 1] += 0.0020 * w_crease
+            D[:, 1] -= 0.0020 * w_roll
+            D[:, 2] += 0.0022 * w_roll
+            D[:, 0] += sgn * 0.0030 * w_roll
+
+            # (f) Step 2b (#6): Spread lower cheeks and jowls wide in the laugh
+            w_jowl = (
+                is_skin.astype(np.float64)
+                * _sm(0.038, 0.058, ax) * (1.0 - _sm(0.086, 0.106, ax))
+                * _sm(-0.112, -0.088, z) * (1.0 - _sm(-0.036, -0.018, z))
+                * (1.0 - _sm(0.018, 0.048, y))
+            )
+            D[:, 0] += sgn * 0.0068 * w_jowl
 
             shapes_dict[k] = D
             if log:
@@ -2692,7 +2739,7 @@ def apply_pass19_laugh_smile_shapes(H):
             w_outer_ulip = w_ulip_wide * (1.0 - _sm(-0.023, -0.018, y))
             D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_outer_ulip), D[:, 2])
             D[:, 1] = np.where(D[:, 1] > 0.0, D[:, 1] * (1.0 - 0.85 * w_outer_ulip), D[:, 1])
-            D[:, 1] -= 0.0015 * w_outer_ulip * (0.5 + 0.5 * w_side)
+            D[:, 1] -= 0.0020 * w_outer_ulip * (0.5 + 0.5 * w_side)
 
             shapes_dict[k] = D
             if log:
@@ -2718,29 +2765,41 @@ def apply_pass19_laugh_smile_shapes(H):
             # (a) Zero nose-tip forward push
             D *= (1.0 - w_nose[:, None])
 
-            # (b) Push lower eyelid up into a warm laughing crescent
+            # (b) Step 2b (#3): Hold lids open enough at laugh peak (1.0) so iris & catchlight stay visible
+            # Damp upper-eyelid downward closing (z > -0.003, dZ < 0) by 78%
+            w_ulid = (
+                is_skin.astype(np.float64)
+                * _sm(0.014, 0.022, ax) * (1.0 - _sm(0.052, 0.062, ax))
+                * (1.0 - _sm(-0.002, 0.010, y))
+                * _sm(-0.004, 0.004, z) * (1.0 - _sm(0.018, 0.028, z))
+            )
+            D[:, 2] = np.where(D[:, 2] < 0.0, D[:, 2] * (1.0 - 0.78 * w_ulid), D[:, 2])
+
+            # Moderate lower-eyelid upward rise so lower lid kisses bottom of iris without slitting the eye
             w_llid = (
                 is_skin.astype(np.float64)
                 * _sm(0.016, 0.024, ax)
                 * (1.0 - _sm(0.050, 0.060, ax))
                 * (1.0 - _sm(-0.002, 0.008, y))
-                * _sm(-0.026, -0.016, z)
-                * (1.0 - _sm(-0.004, 0.002, z))
+                * _sm(-0.022, -0.014, z)
+                * (1.0 - _sm(-0.006, -0.001, z))
             )
-            D[:, 2] += 0.0048 * w_llid
-            D[:, 1] -= 0.0016 * w_llid
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_llid), D[:, 2])
+            D[:, 2] += 0.0010 * w_llid
+            D[:, 1] -= 0.0008 * w_llid
 
-            # (c) Stronger apple-cheek bunching under the eyes
+            # (c) Step 2b (#1 & #6): Natural rounded apple-cheek bunching under the eye & wide cheek spread
             w_cheek = (
                 is_skin.astype(np.float64)
-                * _sm(0.026, 0.038, ax)
-                * (1.0 - _sm(0.066, 0.080, ax))
-                * (1.0 - _sm(0.000, 0.016, y))
-                * _sm(-0.052, -0.038, z)
+                * _sm(0.024, 0.042, ax)
+                * (1.0 - _sm(0.072, 0.094, ax))
+                * (1.0 - _sm(0.004, 0.028, y))
+                * _sm(-0.062, -0.040, z)
                 * (1.0 - _sm(-0.018, -0.008, z))
             )
-            D[:, 2] += 0.0032 * w_cheek
-            D[:, 1] -= 0.0011 * w_cheek
+            D[:, 2] += 0.0028 * w_cheek
+            D[:, 1] -= 0.0020 * w_cheek
+            D[:, 0] += sgn * 0.0042 * w_cheek
 
             # (d) Eyeball clearance guard: ensure deformed skin stays >= eye_r_safe from eyeball center
             ec = eye_centers[side]
