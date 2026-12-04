@@ -135,36 +135,38 @@ float wallChipSdf(vec2 uv) {
   vec2 g = uv / cellSize;
   vec2 id = floor(g);
   vec2 f = fract(g);
-  float best = 1.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
-      vec2 nid = id + vec2(float(i), float(j));
-      float keep = wallHash21(nid * 1.37 + 9.2);
-      if (keep < 0.82) continue;
-      vec2 h = wallHash22(nid * 2.13 + 4.7);
-      vec2 center = vec2(float(i), float(j)) + 0.22 + 0.56 * h;
-      vec2 d = (f - center) * cellSize;
-      float ang = wallHash21(nid + 13.7) * 6.2831;
-      float ca = cos(ang), sa = sin(ang);
-      vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
-      float asp = mix(0.60, 1.50, wallHash21(nid + 29.1));
-      dr.x *= asp;
-      float rad = mix(0.026, 0.052, wallHash21(nid + 41.3));
-      float jag = (wallFbm3(uv * 18.0 + nid * 3.1) - 0.5) * 0.046
-                + (wallFbm3(uv * 40.0 + nid * 5.7) - 0.5) * 0.020
-                + (wallNoise(uv * 85.0 + nid * 7.3) - 0.5) * 0.008;
-      float sd = length(dr) - rad + jag;
-      best = min(best, sd);
-    }
-  }
-  return best;
+  // Each chip center sits in [0.22, 0.78] of its 1.15 m cell, so neighbor cells are >= 0.253 m away
+  // and their SDF is >= 0.0628 m (far past the 0.007 m rim smoothstep). Only cell (0,0) can affect a pixel.
+  float keep = wallHash21(id * 1.37 + 9.2);
+  if (keep < 0.82) return 1.0;
+  vec2 h = wallHash22(id * 2.13 + 4.7);
+  vec2 center = 0.22 + 0.56 * h;
+  vec2 d = (f - center) * cellSize;
+  // Fast coarse reject before trig/fBm: max rad 0.052, max |jag| 0.037, min asp 0.60 -> outside 0.22 m cannot affect chip or rim.
+  if (dot(d, d) > 0.0484) return 1.0;
+  float ang = wallHash21(id + 13.7) * 6.2831;
+  float ca = cos(ang), sa = sin(ang);
+  vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+  float asp = mix(0.60, 1.50, wallHash21(id + 29.1));
+  dr.x *= asp;
+  float rad = mix(0.026, 0.052, wallHash21(id + 41.3));
+  float baseDist = length(dr) - rad;
+  if (baseDist > 0.085) return 1.0;
+  float jag = (wallFbm3(uv * 18.0 + id * 3.1) - 0.5) * 0.046
+            + (wallFbm3(uv * 40.0 + id * 5.7) - 0.5) * 0.020
+            + (wallNoise(uv * 85.0 + id * 7.3) - 0.5) * 0.008;
+  return min(1.0, baseDist + jag);
 }
 // Placed irregular chipped-plaster patch SDF (metres on a wall plane).
 float wallPlacedChip(vec2 p, vec2 center, vec2 halfSize, float rot, float seed) {
   vec2 d = p - center;
+  float maxH = max(halfSize.x, halfSize.y);
+  // Fast bounding-circle reject: |jag| <= 0.355 so length(q) > 2.2 is strictly outside every chip/rim smoothstep.
+  if (dot(d, d) > 5.0 * maxH * maxH) return 1.0;
   float ca = cos(rot), sa = sin(rot);
   vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
   vec2 q = dr / max(halfSize, vec2(0.005));
+  if (dot(q, q) > 4.5) return 1.0;
   float minHalf = min(halfSize.x, halfSize.y);
   float jag = (wallFbm3(p * 18.0 + vec2(seed * 3.7, seed * 5.1)) - 0.5) * 0.42
             + (wallFbm3(p * 42.0 + vec2(seed * 7.3, -seed * 2.9)) - 0.5) * 0.20
@@ -172,27 +174,36 @@ float wallPlacedChip(vec2 p, vec2 center, vec2 halfSize, float rot, float seed) 
   return (length(q) - 0.88 + jag) * minHalf;
 }
 // Fewer, varied-weight, varied-length irregular hairline cracks (M169(d)).
-float wallShortCrack(vec2 uv) {
+float wallShortCrack(vec2 uv, float aa) {
   float cellSize = 0.72;
   vec2 g = uv / cellSize;
   vec2 id = floor(g);
   vec2 f = fract(g);
-  float aa = max(0.00045, length(fwidth(uv)) * 0.65);
   float crack = 0.0;
-  for (int j = -1; j <= 1; j++) {
-    for (int i = -1; i <= 1; i++) {
+  float xReject = 0.011 + max(0.003, aa * 1.4);
+  // Neighbor cell centers lie >= 0.18 cells (0.1296 m) behind the border, and max crack reach is ~0.16 m;
+  // only check a neighbor along an axis when within 0.06 cells of that border.
+  int iMin = (f.x < 0.06) ? -1 : 0;
+  int iMax = (f.x > 0.94) ? 1 : 0;
+  int jMin = (f.y < 0.06) ? -1 : 0;
+  int jMax = (f.y > 0.94) ? 1 : 0;
+  for (int j = jMin; j <= jMax; j++) {
+    for (int i = iMin; i <= iMax; i++) {
       vec2 nid = id + vec2(float(i), float(j));
       float keep = wallHash21(nid * 3.17 + 19.4);
       if (keep < 0.66) continue;
       vec2 h = wallHash22(nid * 1.91 + 7.3);
       vec2 center = vec2(float(i), float(j)) + 0.18 + 0.64 * h;
       vec2 d = (f - center) * cellSize;
+      // Coarse bounding-circle reject: max halfLen 0.135, max xReject ~0.02 -> 0.16 m radius.
+      if (dot(d, d) > 0.0256 + xReject * xReject) continue;
       // Mostly vertical/diagonal cracks (-38..+38 deg from vertical)
       float ang = (wallHash21(nid + 5.7) - 0.5) * 1.32;
       float ca = cos(ang), sa = sin(ang);
       vec2 p = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
       // Varied length: 4.4 cm up to 27 cm
       float halfLen = mix(0.022, 0.135, pow(wallHash21(nid + 11.3), 1.6));
+      if (abs(p.y) >= halfLen || abs(p.x) > xReject) continue;
       float kink = (wallFbm3(uv * 28.0 + nid * 5.1) - 0.5) * 0.016
                  + (wallNoise(uv * 92.0 + nid * 2.3) - 0.5) * 0.0045;
       float along = abs(p.y) / halfLen;
@@ -251,95 +262,129 @@ float wallShortCrack(vec2 uv) {
     // --- Wall plaster form & texture (M169 Call 262(a)-(e): distance-faded grain/speckle, vertical streaks/stains, placed V1 chips, hairline cracks) ---
     // Distance falloff (M169(a)): full plaster grain at V2 (~2.50-2.64 m), smoothly fading weave, fine speckle,
     // and micro-grain by V1's back wall (~3.05-3.85 m) so V1 at 1x shows no weave and no pepper.
+    float wallUvAa = max(0.00045, length(fwidth(wallUV)) * 0.65);
     float camDist = length(cameraPosition - wRoom);
     float grainFade = 1.0 - smoothstep(2.68, 3.06, camDist);
     float weaveFade = 1.0 - smoothstep(2.62, 2.96, camDist);
     float speckFade = 1.0 - smoothstep(2.68, 3.02, camDist);
+    bool doVertWall = isVertWall > 0.0001 && wRoom.z >= zBack - 0.18;
 
     // 1. Broad multi-scale organic mottling (zero-mean around 1.0 so overall taken tone stays intact)
-    float mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
-    float mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
-    float patina = 1.0 + isVertWall * (0.20 * mottleBroad + 0.10 * mottleMed);
+    float mottleBroad = 0.0;
+    float mottleMed = 0.0;
+    float patina = 1.0;
+    float vertStreaks = 0.0;
+    float brownStains = 0.0;
+    float b4Runs = 0.0;
+    if (doVertWall) {
+      mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
+      mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
+      patina = 1.0 + isVertWall * (0.20 * mottleBroad + 0.10 * mottleMed);
 
-    // 2. Gravity-straight long soft vertical streaks (V2 & V1) and brown seepage runs/stains (M169(b))
-    float dripWarpMed = (wallFbm3(vec2(wallU * 1.8, wallV * 1.1) + vec2(5.4, 2.1)) - 0.5) * 0.024;
-    float dripWarpFine = (wallFbm3(vec2(wallU * 4.2, wallV * 1.6) + vec2(-3.1, 7.2)) - 0.5) * 0.010;
-    float streakColMed = wallFbm3(vec2((wallU + dripWarpMed) * 7.5, wallV * 0.34 + 1.3));
-    float streakColFine = wallFbm3(vec2((wallU + dripWarpFine) * 19.0, wallV * 0.65 - 2.7));
-    float streakEnv = smoothstep(0.30, 0.62, wallFbm3(vec2(wallU * 1.25 + 6.7, wallV * 0.50 + 1.8)));
-    float vertTaper = smoothstep(0.22, 1.25, wallV) * (1.0 - 0.10 * smoothstep(ceilY - 0.10, ceilY, wallV));
-    float vertStreaks = isVertWall * vertTaper * (
-      0.66 * (0.35 + 0.65 * streakEnv) * pow(smoothstep(0.46, 0.71, streakColMed), 1.30)
-      + 0.50 * (0.25 + 0.75 * streakEnv) * pow(smoothstep(0.48, 0.73, streakColFine), 1.40)
-    );
-    // Dappled brown water-run stains across walls + V1 right-of-door seepage cluster (B4: x 1.36..2.00, y 1.78..2.40)
-    float brownDapple = wallFbm3(vec2((wallU + dripWarpMed * 0.8) * 7.2, wallV * 2.8 + 3.1));
-    float brownCluster = smoothstep(0.42, 0.68, wallFbm3(wallUV * vec2(1.9, 1.4) + vec2(-4.2, 2.8)));
-    float brownStains = isVertWall * vertTaper * brownCluster * pow(smoothstep(0.45, 0.73, brownDapple), 1.25);
-    float b4Env = isBackWallFace * inMainRoom
-                * smoothstep(1.36, 1.52, wRoom.x) * (1.0 - smoothstep(1.84, 2.02, wRoom.x))
-                * smoothstep(1.76, 1.92, wRoom.y) * (1.0 - smoothstep(2.24, 2.42, wRoom.y));
-    float b4RunCol = pow(smoothstep(0.42, 0.70, wallFbm3(vec2((wallU + dripWarpFine) * 14.5, wallV * 2.3 + 0.9))), 1.20);
-    float b4Mottle = pow(smoothstep(0.44, 0.74, wallFbm3(vec2(wallU * 22.0, wallV * 12.0) + vec2(3.7, -1.9))), 1.30);
-    float b4Runs = b4Env * clamp(b4RunCol * 0.78 + b4Mottle * 0.58, 0.0, 1.0);
+      // 2. Gravity-straight long soft vertical streaks (V2 & V1) and brown seepage runs/stains (M169(b))
+      float vertTaper = smoothstep(0.22, 1.25, wallV) * (1.0 - 0.10 * smoothstep(ceilY - 0.10, ceilY, wallV));
+      float dripWarpFine = 0.0;
+      if (vertTaper > 0.0001) {
+        float dripWarpMed = (wallFbm3(vec2(wallU * 1.8, wallV * 1.1) + vec2(5.4, 2.1)) - 0.5) * 0.024;
+        dripWarpFine = (wallFbm3(vec2(wallU * 4.2, wallV * 1.6) + vec2(-3.1, 7.2)) - 0.5) * 0.010;
+        float streakColMed = wallFbm3(vec2((wallU + dripWarpMed) * 7.5, wallV * 0.34 + 1.3));
+        float streakColFine = wallFbm3(vec2((wallU + dripWarpFine) * 19.0, wallV * 0.65 - 2.7));
+        float streakEnv = smoothstep(0.30, 0.62, wallFbm3(vec2(wallU * 1.25 + 6.7, wallV * 0.50 + 1.8)));
+        vertStreaks = isVertWall * vertTaper * (
+          0.66 * (0.35 + 0.65 * streakEnv) * pow(smoothstep(0.46, 0.71, streakColMed), 1.30)
+          + 0.50 * (0.25 + 0.75 * streakEnv) * pow(smoothstep(0.48, 0.73, streakColFine), 1.40)
+        );
+        // Dappled brown water-run stains across walls + V1 right-of-door seepage cluster (B4: x 1.36..2.00, y 1.78..2.40)
+        float brownCluster = smoothstep(0.42, 0.68, wallFbm3(wallUV * vec2(1.9, 1.4) + vec2(-4.2, 2.8)));
+        if (brownCluster > 0.0001) {
+          float brownDapple = wallFbm3(vec2((wallU + dripWarpMed * 0.8) * 7.2, wallV * 2.8 + 3.1));
+          brownStains = isVertWall * vertTaper * brownCluster * pow(smoothstep(0.45, 0.73, brownDapple), 1.25);
+        }
+      }
+      float b4Env = isBackWallFace * inMainRoom
+                  * smoothstep(1.36, 1.52, wRoom.x) * (1.0 - smoothstep(1.84, 2.02, wRoom.x))
+                  * smoothstep(1.76, 1.92, wRoom.y) * (1.0 - smoothstep(2.24, 2.42, wRoom.y));
+      if (b4Env > 0.0001) {
+        if (vertTaper <= 0.0001) {
+          dripWarpFine = (wallFbm3(vec2(wallU * 4.2, wallV * 1.6) + vec2(-3.1, 7.2)) - 0.5) * 0.010;
+        }
+        float b4RunCol = pow(smoothstep(0.42, 0.70, wallFbm3(vec2((wallU + dripWarpFine) * 14.5, wallV * 2.3 + 0.9))), 1.20);
+        float b4Mottle = pow(smoothstep(0.44, 0.74, wallFbm3(vec2(wallU * 22.0, wallV * 12.0) + vec2(3.7, -1.9))), 1.30);
+        b4Runs = b4Env * clamp(b4RunCol * 0.78 + b4Mottle * 0.58, 0.0, 1.0);
+      }
+    }
 
     // 3. Placed V1 chips right of door + sparse elsewhere, ZERO in V2's box (M169(c))
     // Exclude scattered chips from right wall (V2's box + back-right) and back wall right of door (V1's placed group).
+    float aboveBb = smoothstep(bbH + 0.05, bbH + 0.18, wallV);
     float allowScatter = isVertWall * inMainRoom * (1.0 - step(0.15, isRightWall))
                        * (1.0 - step(0.15, isBackWallFace) * step(1.20, wRoom.x));
-    float scatterSdf = mix(1.0, wallChipSdf(wallUV), allowScatter);
-    float scatterSdfShift = mix(1.0, wallChipSdf(wallUV + vec2(-0.0045, 0.0055)), allowScatter);
+    float scatterSdf = 1.0;
+    float scatterSdfShift = 1.0;
+    if (allowScatter > 0.0001 && aboveBb > 0.0001) {
+      scatterSdf = mix(1.0, wallChipSdf(wallUV), allowScatter);
+      if (scatterSdf < 0.02) {
+        scatterSdfShift = mix(1.0, wallChipSdf(wallUV + vec2(-0.0045, 0.0055)), allowScatter);
+      }
+    }
 
     // Placed V1 back-wall chips: white-lilac chip1 (2137,275..2183,313), top peel (x 2185..2260), door casing peel
     float onBackRight = isBackWallFace * inMainRoom;
-    vec2 bUV = vec2(wRoom.x, wRoom.y);
-    float sdfChip1 = mix(1.0, wallPlacedChip(bUV, vec2(2.003, 1.881), vec2(0.058, 0.043), 0.25, 1.7), step(0.5, onBackRight));
-    float sdfChip1Sh = mix(1.0, wallPlacedChip(bUV + vec2(-0.0045, 0.0055), vec2(2.003, 1.881), vec2(0.058, 0.043), 0.25, 1.7), step(0.5, onBackRight));
-
-    float sdfTopPeel = mix(
-      1.0,
-      min(
+    float sdfChip1 = 1.0;
+    float sdfChip1Sh = 1.0;
+    float sdfTopPeel = 1.0;
+    float sdfTopPeelSh = 1.0;
+    float sdfCasingPeel = 1.0;
+    float sdfCasingPeelSh = 1.0;
+    if (onBackRight > 0.5 && aboveBb > 0.0001) {
+      vec2 bUV = vec2(wRoom.x, wRoom.y);
+      vec2 bUVSh = bUV + vec2(-0.0045, 0.0055);
+      sdfChip1 = wallPlacedChip(bUV, vec2(2.003, 1.881), vec2(0.058, 0.043), 0.25, 1.7);
+      if (sdfChip1 < 0.02) {
+        sdfChip1Sh = wallPlacedChip(bUVSh, vec2(2.003, 1.881), vec2(0.058, 0.043), 0.25, 1.7);
+      }
+      sdfTopPeel = min(
         wallPlacedChip(bUV, vec2(2.075, 2.385), vec2(0.085, 0.068), -0.55, 4.3),
         wallPlacedChip(bUV, vec2(2.145, 2.435), vec2(0.055, 0.048), 0.35, 5.9)
-      ),
-      step(0.5, onBackRight)
-    );
-    float sdfTopPeelSh = mix(
-      1.0,
-      min(
-        wallPlacedChip(bUV + vec2(-0.0045, 0.0055), vec2(2.075, 2.385), vec2(0.085, 0.068), -0.55, 4.3),
-        wallPlacedChip(bUV + vec2(-0.0045, 0.0055), vec2(2.145, 2.435), vec2(0.055, 0.048), 0.35, 5.9)
-      ),
-      step(0.5, onBackRight)
-    );
-
-    float sdfCasingPeel = mix(
-      1.0,
-      min(
+      );
+      if (sdfTopPeel < 0.02) {
+        sdfTopPeelSh = min(
+          wallPlacedChip(bUVSh, vec2(2.075, 2.385), vec2(0.085, 0.068), -0.55, 4.3),
+          wallPlacedChip(bUVSh, vec2(2.145, 2.435), vec2(0.055, 0.048), 0.35, 5.9)
+        );
+      }
+      sdfCasingPeel = min(
         wallPlacedChip(bUV, vec2(1.340, 2.135), vec2(0.036, 0.095), 0.08, 7.1),
         wallPlacedChip(bUV, vec2(1.375, 2.242), vec2(0.048, 0.030), -0.20, 8.4)
-      ),
-      step(0.5, onBackRight)
-    );
-    float sdfCasingPeelSh = mix(
-      1.0,
-      min(
-        wallPlacedChip(bUV + vec2(-0.0045, 0.0055), vec2(1.340, 2.135), vec2(0.036, 0.095), 0.08, 7.1),
-        wallPlacedChip(bUV + vec2(-0.0045, 0.0055), vec2(1.375, 2.242), vec2(0.048, 0.030), -0.20, 8.4)
-      ),
-      step(0.5, onBackRight)
-    );
+      );
+      if (sdfCasingPeel < 0.02) {
+        sdfCasingPeelSh = min(
+          wallPlacedChip(bUVSh, vec2(1.340, 2.135), vec2(0.036, 0.095), 0.08, 7.1),
+          wallPlacedChip(bUVSh, vec2(1.375, 2.242), vec2(0.048, 0.030), -0.20, 8.4)
+        );
+      }
+    }
 
     // Placed V1 right-wall chips (projected past built back-right corner onto right wall, >1.5 m away from V2's box):
     // chip2 tall grey-lilac (2389,220..2429,307) and chip3 large patch (2568,367..down past y 480)
     float onRightBack = isRightWall * inMainRoom;
-    vec2 rUV = vec2(wRoom.z, wRoom.y);
-    float sdfChip2 = mix(1.0, wallPlacedChip(rUV, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9), step(0.5, onRightBack));
-    float sdfChip2Sh = mix(1.0, wallPlacedChip(rUV + vec2(-0.0045, 0.0055), vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9), step(0.5, onRightBack));
-    float sdfChip3 = mix(1.0, wallPlacedChip(rUV, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2), step(0.5, onRightBack));
-    float sdfChip3Sh = mix(1.0, wallPlacedChip(rUV + vec2(-0.0045, 0.0055), vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2), step(0.5, onRightBack));
+    float sdfChip2 = 1.0;
+    float sdfChip2Sh = 1.0;
+    float sdfChip3 = 1.0;
+    float sdfChip3Sh = 1.0;
+    if (onRightBack > 0.5 && aboveBb > 0.0001) {
+      vec2 rUV = vec2(wRoom.z, wRoom.y);
+      vec2 rUVSh = rUV + vec2(-0.0045, 0.0055);
+      sdfChip2 = wallPlacedChip(rUV, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9);
+      if (sdfChip2 < 0.02) {
+        sdfChip2Sh = wallPlacedChip(rUVSh, vec2(-1.873, 1.920), vec2(0.068, 0.114), -0.06, 2.9);
+      }
+      sdfChip3 = wallPlacedChip(rUV, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2);
+      if (sdfChip3 < 0.02) {
+        sdfChip3Sh = wallPlacedChip(rUVSh, vec2(-1.365, 1.445), vec2(0.102, 0.165), 0.08, 6.2);
+      }
+    }
 
-    float aboveBb = smoothstep(bbH + 0.05, bbH + 0.18, wallV);
     // Combine regular grey-lilac chips (scatter + top peel + casing peel)
     float midChipSdf = min(scatterSdf, min(sdfTopPeel, sdfCasingPeel));
     float midChipSdfSh = min(scatterSdfShift, min(sdfTopPeelSh, sdfCasingPeelSh));
@@ -360,33 +405,55 @@ float wallShortCrack(vec2 uv) {
                         * smoothstep(-0.001, 0.005, chipSdf - chipSdfShift) * aboveBb;
     // Extra crisp pale rim around V1's white-lilac chip1
     float chip1Rim = isVertWall * inMainRoom * (1.0 - smoothstep(0.0, 0.009, abs(sdfChip1))) * aboveBb;
-    float patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    float patchInnerTex = 1.0;
+    if (patchMask > 0.0001) {
+      patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    }
     wallPatchRough = patchMask;
 
     // 4. Fewer, varied-weight, varied-length irregular hairline cracks (M169(d))
-    float shortCrack = isVertWall * inMainRoom * wallShortCrack(wallUV) * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+    float crackEnv = isVertWall * inMainRoom * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+    float shortCrack = 0.0;
+    if (crackEnv > 0.0001) {
+      shortCrack = crackEnv * wallShortCrack(wallUV, wallUvAa);
+    }
 
     // 5. Fine speckle & plaster pinholes (halved dark flecks in V2, faded out by V1 distance; M169(a))
-    float speckFine = smoothstep(0.58, 0.83, wallNoise(wallUV * 155.0) * wallNoise(wallUV * 245.0 + vec2(17.3, 9.1)));
-    float speckCluster = smoothstep(0.39, 0.73, wallNoise(wallUV * 6.5 + vec2(3.4, -2.1)));
-    float speckMed = speckCluster * smoothstep(0.57, 0.82, wallNoise(wallUV * 54.0 + vec2(1.9, 6.3)) * wallNoise(wallUV * 98.0 + vec2(12.1, 4.7)));
-    float speckleDark = isVertWall * speckFade * clamp(speckFine * 0.48 + speckMed * 0.62, 0.0, 0.82);
+    float speckleDark = 0.0;
+    if (doVertWall && speckFade > 0.0001) {
+      float speckFine = smoothstep(0.58, 0.83, wallNoise(wallUV * 155.0) * wallNoise(wallUV * 245.0 + vec2(17.3, 9.1)));
+      float speckCluster = smoothstep(0.39, 0.73, wallNoise(wallUV * 6.5 + vec2(3.4, -2.1)));
+      float speckMed = speckCluster * smoothstep(0.57, 0.82, wallNoise(wallUV * 54.0 + vec2(1.9, 6.3)) * wallNoise(wallUV * 98.0 + vec2(12.1, 4.7)));
+      speckleDark = isVertWall * speckFade * clamp(speckFine * 0.48 + speckMed * 0.62, 0.0, 0.82);
+    }
 
     // 6. Fine weave & troweled plaster micro-grain (kept at V2 distance, faded out by V1 distance; M169(a))
-    float wWarp = wallNoise(wallUV * 9.5) * 3.2;
-    float weaveU = sin(wallU * 940.0 + wWarp);
-    float weaveV = sin(wallV * 910.0 + wallNoise(wallUV * 9.5 + vec2(27.3, 14.1)) * 3.2);
-    float weave = 0.5 * (0.5 * weaveU + 0.5 * weaveV) + 0.5 * (weaveU * weaveV);
-    float microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
-    float finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
+    float weave = 0.0;
+    float microGrain = 0.0;
+    float finePore = 0.0;
+    if (doVertWall) {
+      if (weaveFade > 0.0001) {
+        float wWarp = wallNoise(wallUV * 9.5) * 3.2;
+        float weaveU = sin(wallU * 940.0 + wWarp);
+        float weaveV = sin(wallV * 910.0 + wallNoise(wallUV * 9.5 + vec2(27.3, 14.1)) * 3.2);
+        weave = 0.5 * (0.5 * weaveU + 0.5 * weaveV) + 0.5 * (weaveU * weaveV);
+      }
+      if (grainFade > 0.0001) {
+        microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
+        finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
+      }
+    }
     float weaveFactor = 1.0 + isVertWall * (0.022 * weave * weaveFade + 0.092 * microGrain * grainFade + 0.068 * finePore * grainFade);
 
     // Soft lower-wall scuffing & warm age patina rising gently above baseboard molding (bbH..0.95 m)
     float mainVertMask = isVertWall * inMainRoom;
     float lowerZone = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
-    float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
-    float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
-    float lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    float lowerScuff = 0.0;
+    if (lowerZone > 0.0001) {
+      float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
+      float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
+      lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    }
     float lowerPatinaGrad = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
 
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)

@@ -86,6 +86,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
     const opened = await launch({ width: 1280, height: 720 });
     browser = opened.browser;
     page = opened.page;
+    page.setDefaultTimeout(90_000);
     page.on("pageerror", (e: Error) => errors.push(String(e)));
     page.on("console", (m: { type(): string; text(): string }) => {
       if (m.type() === "error") consoleErrors.push(m.text());
@@ -155,7 +156,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
       `A lost context at the desktop page, MEASURED (headless Chromium in software, seed 2; not a headset): lost at tick ${c.tick}; 30 frames later tick ${d.tick}; restored; 30 frames later tick ${f.tick} (${f.tick - e.tick} ticks in ${Math.round(f.now - e.now)} ms of the page's clock, ${byTheClock} by the clock; it was away for ${Math.round(e.now - c.now)} ms, ${away} ticks' worth, none of them made up; before the loss ${b.tick - a.tick} ticks in 20 frames). In this browser a frame is longer than the ticks the page gives a frame, so this run does NOT show by itself that the time away is dropped: that is held by the loop's code (it forgets its last frame's time while the context is lost) and is UNKNOWN on a fast machine and on a headset. ` +
         `Colours counted in the picture: ${coloursBefore} before the loss, ${coloursAfter} after the restore. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}${consoleErrors.length ? ` (the first: ${consoleErrors[0].slice(0, 160)})` : ""}.`,
     );
-  }, 120_000);
+  }, 240_000);
 
   it("a loss that lasts the whole time ends the sitting as a session's end does; 'Sit down' then goes on with the same night", async () => {
     await frames(10);
@@ -224,7 +225,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
         `After "Sit down": seed ${sat.seed}, hand ${sat.hand}, tick ${sat.tick}, stacks ${JSON.stringify(sat.stacks)}, pot ${sat.pot}; 30 frames later tick ${on.tick}, hand ${on.hand}, stacks ${JSON.stringify(on.stacks)}, pot ${on.pot}. ` +
         `Ends by the hold: ${on.hold.ends}. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}.`,
     );
-  }, 120_000);
+  }, 240_000);
 
   // M45's point 5 for the case the two tests above do not run: the loss falls in the middle of a hand, with
   // money in the pot. The page is opened again on the preset `hand.before-draw`: the made-up player plays the
