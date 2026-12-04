@@ -430,6 +430,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   };
 
   let drawer: (((world: Readonly<World>, frame: FrameInfo) => void) & { dispose(): void }) | null = null;
+  let buildGen = 0;
   return {
     name: "hands",
     slot: "hands",
@@ -460,15 +461,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     },
     // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
     async build(stage) {
+      const gen = ++buildGen;
       drawer?.dispose();
       drawer = null;
       const { buildHands } = await import("./draw");
+      if (gen !== buildGen) return;
       drawer = buildHands(stage);
     },
     draw(world, frame) {
       drawer?.(world, frame);
     },
     dispose() {
+      buildGen++;
       drawer?.dispose();
       drawer = null;
       grips.clear();

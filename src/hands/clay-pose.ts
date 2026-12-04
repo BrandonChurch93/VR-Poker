@@ -93,6 +93,7 @@ export function poseClayHand(
   pinch: number,
   curl: FiveFingers,
 ): Record<string, number> {
+  if (disposedClayRigs.has(rig)) return {};
   const { root, bones, restQ } = rig;
   const t = THUMB_SIDE(side);
   const c = shownCurls(pinch, curl);

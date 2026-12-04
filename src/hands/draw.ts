@@ -96,8 +96,15 @@ const makeHand = (side: HandSide): DrawnHand => {
   return { group, joints, bones, palm };
 };
 
-/** Disposes all unique geometries, materials, textures, and SkinnedMesh skeletons under `root` and removes it from its parent. */
+const disposedHandsObjects = new WeakSet<THREE.Object3D>();
+
+/** Disposes all unique geometries, materials, textures, and SkinnedMesh skeletons under `root` and removes it from its parent. Idempotent. */
 export const disposeHandsObject = (root: THREE.Object3D): void => {
+  if (disposedHandsObjects.has(root)) {
+    root.parent?.remove(root);
+    return;
+  }
+  disposedHandsObjects.add(root);
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
