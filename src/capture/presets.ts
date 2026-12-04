@@ -1,11 +1,15 @@
 // The named presets a take or an address may start from (kit/05-ARCHITECTURE.md, The state).
 // Phase 0 has the two the test scene needs. Phase 2 adds the game's: the first night, a later night,
-// every phase of a hand and the keys hand. Phase 6 adds one per gag and per bought thing (src/shop/gags.ts).
+// every phase of a hand and the keys hand. Phase 6 adds one per gag and per bought thing (src/shop/gags.ts)
+// and one per play of the house card by hand (src/shop/cardhands.ts).
 import type { ClockNumbers } from "../core/tick";
-import type { World } from "../core/world";
+import type { ShowcaseConfig } from "../core/config";
+import type { InputSource, World } from "../core/world";
 import type { Card, GameEvent, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
+import { tablePort } from "../hands/table-port";
 import { defaultHands } from "../scenes/phase0/sim";
+import { CARD_PLAYS, cardHands, presetOfCardPlay } from "../shop/cardhands";
 import { presetOfGag, SHOP_GAGS } from "../shop/gags";
 import type { TalkMemory, TalkPicks } from "../talk";
 import { REVIEW_HAND_NUMBER, REVIEW_HAND_SEED, reviewHandDeck, reviewHandMoves, reviewHandPicks, reviewHandRecord } from "./reviewhand";
@@ -54,6 +58,9 @@ export interface GamePreset {
   record?: () => unknown;
   /** A gag of the shop played from the preset's start (src/shop/gags.ts): the presets `shop.<thing>` and `gag.<name>`. */
   gag?: string;
+  /** The player's hands from the preset's start, when the take or the address gives no script of its own
+   *  (src/shop/cardhands.ts): the presets `shop.card.<play>`. Given the tick the preset starts on. */
+  hands?: (c: ShowcaseConfig, startTick: number) => InputSource;
 }
 
 const happened = (test: (e: GameEvent) => boolean) => (world: World) => world.game.happenings.some(test);
@@ -112,6 +119,18 @@ export const gamePresets: Record<string, GamePreset> = {
 // serve at once), with the shop's gag of that name played from tick 0. The list is src/shop/gags.ts.
 for (const [name, gag] of Object.entries(SHOP_GAGS)) {
   gamePresets[presetOfGag(name)] = { what: `The shop: ${gag.what}`, seconds: gag.seconds, memory: { nightsPlayed: 3, lastNightBust: false, heard: [] }, autoplay: gag.autoplay === true, gag: name };
+}
+
+// One preset for each play of the house card by hands (`shop.card.<play>`): a later night from sitting down, the
+// player's hands scripted (src/shop/cardhands.ts). The taps are read from the fingertips; the script gives no press.
+for (const [name, play] of Object.entries(CARD_PLAYS)) {
+  gamePresets[presetOfCardPlay(name)] = {
+    what: `The house card by hand: ${play.what}`,
+    seconds: play.seconds,
+    memory: { nightsPlayed: 3, lastNightBust: false, heard: [] },
+    autoplay: false,
+    hands: (c, startTick) => cardHands(play.steps, tablePort, c, startTick),
+  };
 }
 
 export const defaultGamePreset = "night.first";

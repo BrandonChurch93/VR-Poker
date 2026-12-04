@@ -1618,8 +1618,22 @@ export const buildShopScene = (
       const effectiveHeldBy =
         benchOverride?.heldBy !== undefined ? benchOverride.heldBy : hc.heldBy;
 
-      if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
-        // Held in hand: tilt ergonomically toward the player's eyes while clearing fingers, palm, and table rim.
+      const inTheGrip =
+        benchOverride?.heldBy === undefined &&
+        (hc.heldBy === "left" || hc.heldBy === "right") &&
+        world.hands?.[hc.heldBy]?.holds === hc.id;
+      if (inTheGrip) {
+        // The hand has it (src/hands says so, and the table keeps the thing in the grip): the card is drawn
+        // where the thing is, so it is between the fingers and the fingertip of the other hand taps what it shows
+        // (src/shop/touch.ts places it the same way).
+        const safeP = clampInRoomTuple3(hc.p, OPEN_CARD_FELT_POSE.p);
+        const safeQ = sanitizeQuaternionTuple4(hc.q);
+        cardMesh.position.set(safeP[0], safeP[1], safeP[2]);
+        cardMesh.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+        cardMesh.scale.setScalar(1);
+      } else if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
+        // Held with no grip to go by (a bench's override, a world made by hand): by the wrist alone, tilted
+        // toward the player's eyes while clearing fingers, palm, and table rim.
         const wrist = world.hands?.[effectiveHeldBy]?.wrist?.p as readonly [number, number, number];
         const eyePos: readonly [number, number, number] = [
           0,

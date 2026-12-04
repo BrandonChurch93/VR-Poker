@@ -1,0 +1,244 @@
+// The house card under the player's hands (kit/13-SHOP.md, section 3): "The player picks it up in one hand and
+// taps it with a fingertip of the other, or taps it where it lies." Here the hands are scripted poses and nothing
+// else: no press is given by the script. Every press of the shop in these nights is read by the shop from the
+// fingertips (src/shop/touch.ts).
+import { describe, expect, it } from "vitest";
+import { gamePresets } from "../src/capture/presets";
+import { makeWorldTake, startNight, worldAt } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { HandSide, Vec3, World } from "../src/core/world";
+import { tablePort } from "../src/hands";
+import { rot } from "../src/hands/math";
+import { CURLS } from "../src/hands/poses";
+import { handPoints } from "../src/hands/skeleton";
+import { hitTestHouseCardUv } from "../src/shop/card";
+import { CARD_PLAYS, cardHands, cardPlayNames, presetOfCardPlay, tapPose } from "../src/shop/cardhands";
+import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld, createCardTouchReader, fingerOnCard, TOUCH } from "../src/shop/touch";
+
+const HZ = config.clock.tickHz;
+const EYES: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const cardOf = (w: World) => w.things.list.find((t) => t.kind === "house_card")!;
+const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+/** Plays a preset of the card by hands and writes down, tick by tick, what the shop read and what the script itself pressed. */
+const play = (name: string) => {
+  const preset = presetOfCardPlay(name);
+  const night = startNight({ preset });
+  const w = night.engine.world;
+  const lay = { p: [...cardOf(w).p], q: [...cardOf(w).q] };
+  const read: { tick: number; press: string }[] = [];
+  const held: { tick: number; side: HandSide; facing: number; fromEyes: number; drawnOff: number; grip: string | null }[] = [];
+  for (let i = 0; i < gamePresets[preset].seconds * HZ; i++) {
+    night.engine.step(1);
+    for (const press of night.set.shop.cardTouch().presses) if (!press.startsWith("shop.hover:")) read.push({ tick: w.tick, press });
+    const hc = cardOf(w);
+    const pose = cardPoseOfWorld(w);
+    if (pose?.how === "held" && hc.heldBy) {
+      const normal = rot(pose.q, [0, 1, 0]);
+      const toEyes: Vec3 = [EYES[0] - pose.p[0], EYES[1] - pose.p[1], EYES[2] - pose.p[2]];
+      const d = Math.hypot(...toEyes);
+      held.push({ tick: w.tick, side: hc.heldBy, facing: (normal[0] * toEyes[0] + normal[1] * toEyes[1] + normal[2] * toEyes[2]) / d, fromEyes: d, drawnOff: far(pose.p, hc.p), grip: w.hands[hc.heldBy].grip });
+    }
+  }
+  return { night, w, lay, read, held };
+};
+
+describe("the house card under the player's hands", () => {
+  it("each play of the card is a preset of the game with hands of its own and no gag", () => {
+    expect(cardPlayNames()).toEqual(["in-hand", "where-it-lies"]);
+    for (const name of cardPlayNames()) {
+      const preset = gamePresets[presetOfCardPlay(name)];
+      expect(preset, name).toBeDefined();
+      expect(preset.hands, name).toBeTypeOf("function");
+      expect(preset.gag, name).toBeUndefined();
+      expect(preset.autoplay, name).toBe(false);
+    }
+  });
+
+  it("picked up in one hand: the card opens, the other index taps a tag, a tile, Buy and Back, the thing is served, and the card is laid down shut where it lay", () => {
+    const { night, w, lay, read, held } = play("in-hand");
+    expect(read.map((r) => r.press)).toEqual(["shop.card.pick", "shop.category:Bad ideas", "shop.tile:flare", "shop.buy", "shop.back", "shop.card.put"]);
+    expect(night.set.shop.refusedPresses()).toEqual([]);
+    expect(night.set.shop.dispatchedEvents().map((e) => e.event)).toEqual(["buy.card", "buy.flare"]);
+    expect(w.shop.bought.map((b) => b.item)).toEqual(["flare"]);
+    // the price went from the money that is not in the pot
+    expect(w.shop.card.dollars).toBe(config.game.startStacks * config.game.stackValue + config.game.startRolls * config.game.rollValue - 20);
+    // in the hand: the left hand's own grip, the card where the thing is, its face to the eyes at reading distance
+    expect(held.length).toBeGreaterThan(5 * HZ);
+    expect(new Set(held.map((h) => h.side))).toEqual(new Set(["left"]));
+    expect(Math.max(...held.map((h) => h.drawnOff))).toBe(0);
+    const buyTick = read.find((r) => r.press === "shop.buy")!.tick;
+    const atBuy = held.find((h) => h.tick === buyTick)!;
+    expect(atBuy.facing).toBeGreaterThan(0.99);
+    expect(atBuy.fromEyes).toBeGreaterThan(0.35);
+    expect(atBuy.fromEyes).toBeLessThan(0.6);
+    // laid down again: shut, in nobody's hand, where it lay and as it lay
+    const hc = cardOf(w);
+    expect(w.shop.cardOpen).toBe(false);
+    expect(hc.heldBy).toBeNull();
+    expect(hc.where).toBe("table");
+    expect(far(hc.p, lay.p)).toBeLessThan(0.005);
+    expect(Math.abs(hc.q[0] * lay.q[0] + hc.q[1] * lay.q[1] + hc.q[2] * lay.q[2] + hc.q[3] * lay.q[3])).toBeGreaterThan(0.999);
+  });
+
+  it("tapped where it lies: the card opens under the finger, a tile, Buy and Back are tapped, and the thing is served", () => {
+    const { night, w, read, held } = play("where-it-lies");
+    expect(read.map((r) => r.press)).toEqual(["shop.card.pick", "shop.tile:lighter", "shop.buy", "shop.back"]);
+    expect(held).toEqual([]);
+    expect(night.set.shop.refusedPresses()).toEqual([]);
+    expect(w.shop.bought.map((b) => b.item)).toEqual(["lighter"]);
+    expect(w.shop.cardOpen).toBe(true);
+    expect(cardOf(w).heldBy).toBeNull();
+  });
+
+  it("the script of a play gives poses and what a hand holds, and never a press", () => {
+    const night = startNight({ preset: "night.later" });
+    const source = cardHands(CARD_PLAYS["in-hand"].steps, tablePort, config, night.engine.world.tick);
+    let presses = 0;
+    for (let t = 1; t <= CARD_PLAYS["in-hand"].seconds * HZ; t++) {
+      presses += source.at(t, night.engine.world).presses.length;
+    }
+    expect(presses).toBe(0);
+  });
+
+  it("a take of a play is played back to the same card, tick by tick", () => {
+    const take = makeWorldTake({ preset: presetOfCardPlay("in-hand"), ticks: 9 * HZ });
+    const night = startNight({ preset: presetOfCardPlay("in-hand") });
+    for (const t of [1, 2 * HZ, 4 * HZ, 6 * HZ, 9 * HZ - 1]) {
+      while (night.engine.world.tick < t) night.engine.step(1);
+      const back = worldAt(take, t);
+      expect(back.shop.card, `tick ${t}`).toEqual(night.engine.world.shop.card);
+      expect(back.shop.cardOpen, `tick ${t}`).toBe(night.engine.world.shop.cardOpen);
+      expect(cardPoseOfWorld(back), `tick ${t}`).toEqual(cardPoseOfWorld(night.engine.world));
+    }
+  });
+
+  it("no hand of the game opens the card: a whole hand played by the made-up player's hands gives the shop no press", () => {
+    const night = startNight({ preset: "hand.whole" });
+    let presses = 0;
+    let nearest = Infinity;
+    for (let i = 0; i < gamePresets["hand.whole"].seconds * HZ; i++) {
+      night.engine.step(1);
+      const seen = night.set.shop.cardTouch();
+      presses += seen.presses.length;
+      for (const f of seen.fingers) if (f.uv) nearest = Math.min(nearest, f.gapM);
+    }
+    expect(presses).toBe(0);
+    expect(night.engine.world.shop.cardOpen).toBe(false);
+    expect(nearest).toBeGreaterThan(TOUCH.touchM);
+  });
+});
+
+describe("a fingertip against the card", () => {
+  /** A later night with the card open on the felt and the right hand put where it is said to be. */
+  const openNight = () => {
+    const night = startNight({ preset: "night.later", script: [{ tick: 2, presses: ["shop.card.pick"] }] });
+    night.engine.step(6);
+    const w = night.engine.world;
+    expect(w.shop.cardOpen).toBe(true);
+    return w;
+  };
+  const putRight = (w: World, point: Vec3, normal: Vec3, off: number) => {
+    const pose = tapPose("right", point, normal, off);
+    w.hands.right = { ...w.hands.right, wrist: { p: pose.p, q: pose.q }, pinch: pose.pinch, curl: pose.curl, holds: null };
+  };
+
+  it("the spot under the fingertip is the spot the print gives for that u and v, for every tag and tile of the first view", () => {
+    const w = openNight();
+    const pose = cardPoseOfWorld(w)!;
+    const state = cardStateOfWorld(w);
+    const normal = rot(pose.q, [0, 1, 0]);
+    let tried = 0;
+    for (const [u, v] of [[0.1, 0.9], [0.5, 0.9], [0.85, 0.9], [0.2, 0.6], [0.5, 0.6], [0.8, 0.6], [0.2, 0.25], [0.5, 0.25], [0.8, 0.25], [0.5, 0.5]] as const) {
+      putRight(w, cardPointOfUv(pose, u, v), normal, 0);
+      const f = fingerOnCard(w, "right", pose, state);
+      expect(f.uv![0]).toBeCloseTo(u, 5);
+      expect(f.uv![1]).toBeCloseTo(v, 5);
+      expect(f.gapM).toBeCloseTo(0, 6);
+      expect(f.touching).toBe(true);
+      expect(f.hit).toEqual(hitTestHouseCardUv(u, v, state));
+      tried += 1;
+    }
+    expect(tried).toBe(10);
+    // the fingertip the reader uses is the index tip of the hand as it is drawn
+    const tip = handPoints("right", w.hands.right.wrist, w.hands.right.pinch, w.hands.right.curl).tips[1];
+    expect(fingerOnCard(w, "right", pose, state).tip).toEqual(tip);
+    expect(w.hands.right.curl).toEqual(CURLS.point);
+  });
+
+  it("a tap is the finger coming onto the face; resting on it, coming from behind it, a full hand or a card swung into the finger is none", () => {
+    const w = openNight();
+    const pose = cardPoseOfWorld(w)!;
+    const state = cardStateOfWorld(w);
+    const normal = rot(pose.q, [0, 1, 0]);
+    const tile = cardPointOfUv(pose, 0.2, 0.6);
+    const press = hitTestHouseCardUv(0.2, 0.6, state).press!;
+    expect(press.startsWith("shop.tile:")).toBe(true);
+    const taps = (presses: string[]) => presses.filter((p) => !p.startsWith("shop.hover:"));
+
+    // onto the face from 5 cm off: one tap, on the tick the skin comes within the touch distance
+    let reader = createCardTouchReader(config);
+    let tick = 100;
+    const got: string[] = [];
+    for (const off of [0.05, 0.03, 0.015, 0.003, -0.002, -0.002, -0.002]) {
+      putRight(w, tile, normal, off);
+      got.push(...taps(reader.read(w, tick++, state)));
+    }
+    expect(got).toEqual([press]);
+    // still on it: no second tap; off and on again inside the wait: none; after the wait: one
+    for (let i = 0; i < 30; i++) expect(taps(reader.read(w, tick++, state))).toEqual([]);
+
+    // from behind the card, through it: none
+    reader = createCardTouchReader(config);
+    const fromBehind: string[] = [];
+    for (const off of [-0.06, -0.045, -0.02, -0.002, 0.002]) {
+      putRight(w, tile, normal, off);
+      fromBehind.push(...taps(reader.read(w, tick++, state)));
+    }
+    expect(fromBehind).toEqual([]);
+
+    // a hand that holds something: none
+    reader = createCardTouchReader(config);
+    const full: string[] = [];
+    for (const off of [0.05, 0.02, 0.003, -0.002]) {
+      putRight(w, tile, normal, off);
+      w.hands.right.holds = "stack.You.1";
+      full.push(...taps(reader.read(w, tick++, state)));
+    }
+    expect(full).toEqual([]);
+    w.hands.right.holds = null;
+
+    // a card swung up into a still finger (the card not open, lying, lifted 1 cm a tick): the touch is not the finger's, and it is no tap
+    const shut = startNight({ preset: "night.later" }).engine.world;
+    shut.tick = 0;
+    const hc = shut.things.list.find((t) => t.kind === "house_card")!;
+    const lying = cardPoseOfWorld(shut)!;
+    expect(lying.how).toBe("lying");
+    putRight(shut, cardPointOfUv(lying, 0.5, 0.5), [0, 1, 0], 0.04);
+    reader = createCardTouchReader(config);
+    const swung: string[] = [];
+    for (let i = 0; i < 6; i++) {
+      swung.push(...taps(reader.read(shut, tick++, cardStateOfWorld(shut))));
+      hc.p = [hc.p[0], hc.p[1] + 0.01, hc.p[2]];
+    }
+    expect(swung).toEqual([]);
+    // and the same finger coming down onto the same card, lying still, is the tap that opens it
+    reader = createCardTouchReader(config);
+    const still = cardPoseOfWorld(shut)!;
+    const opened: string[] = [];
+    for (const off of [0.04, 0.02, 0.003, -0.002]) {
+      putRight(shut, cardPointOfUv(still, 0.5, 0.5), [0, 1, 0], off);
+      opened.push(...taps(reader.read(shut, tick++, cardStateOfWorld(shut))));
+    }
+    expect(opened).toEqual(["shop.card.pick"]);
+
+    // a finger that only rests at the touch distance is no tap
+    reader = createCardTouchReader(config);
+    const resting: string[] = [];
+    for (let i = 0; i < 20; i++) {
+      putRight(w, tile, normal, 0.003);
+      resting.push(...taps(reader.read(w, tick++, state)));
+    }
+    expect(resting).toEqual([]);
+  });
+});

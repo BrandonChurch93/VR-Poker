@@ -152,7 +152,9 @@ export const startNight = (o: NightOptions = {}): StartedNight => {
   if (gag && !set.shop.playGag(gag)) notes.push(`VR Poker: gag=${gag} is no gag of the shop (src/shop/gags.ts); no gag is played.`);
   const script = cleanScript(o.script ?? []);
   // The script counts its ticks from the preset's start.
-  setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
+  // With no script given, a preset that has hands of its own is played by them (the house card by hand).
+  if (script.length === 0 && preset.hands) setSource(preset.hands(config, startTick));
+  else setSource(scriptedSource(script.map((row) => ({ ...row, tick: row.tick + startTick })), config));
   return { engine, set, preset: name, seed, startTick, autoplay, notes, setSource };
 };
 
