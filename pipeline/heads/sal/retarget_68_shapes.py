@@ -2484,5 +2484,40 @@ def assign_retargeted_uvs_and_bake_albedo(
                 albedo[fill] = np.roll(albedo, (dy, dx), axis=(0, 1))[fill]
                 valid[fill] = True
 
-    _save_png_rgb(out_png_path, np.clip(np.round(albedo * 255.0), 0, 255).astype(np.uint8))
+    _save_png_rgb(out_png_path, np.clip(np.round(albedo * 255.0), 0, 1.0 * 255.0).astype(np.uint8))
     return out_png_path
+
+
+def apply_pass19_underchin_slope(H):
+    """Pass 19 Step 1(d): Smoothly recess the under-chin and front of the neck toward P1 (~71 px behind chin).
+    Leaves chin, jaw, face, and back of neck untouched; carries all 68 shape deltas smoothly."""
+    def _sm(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+
+    def _warp(P):
+        Q = P.copy()
+        # Smooth ramp starting under the chin (z < -0.118 -> full by z = -0.155) on front of neck (y < 0.035)
+        wz = _sm(-0.118, -0.155, P[:, 2])
+        wy = 1.0 - _sm(-0.005, 0.045, P[:, 1])
+        wx = 1.0 - _sm(0.055, 0.095, np.abs(P[:, 0]))
+        w = wz * wy * wx
+        Q[:, 1] += 0.0150 * w
+        return Q
+
+    V = H["verts"].copy()
+    V_new = _warp(V)
+    H["verts"] = V_new
+    for k in list(H["shapes"].keys()):
+        H["shapes"][k] = _warp(V + H["shapes"][k]) - V_new
+    if "rest0" in H:
+        V0 = H["rest0"].copy()
+        V0_new = _warp(V0)
+        H["rest0"] = V0_new
+        if "shapes0" in H:
+            for k in list(H["shapes0"].keys()):
+                H["shapes0"][k] = _warp(V0 + H["shapes0"][k]) - V0_new
+    if "speech_sets" in H:
+        for sn, ss in H["speech_sets"].items():
+            for k in list(ss.keys()):
+                ss[k] = _warp(V + ss[k]) - V_new
