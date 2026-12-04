@@ -27,34 +27,34 @@ interface PatchSpec {
 }
 
 const PATCHES: PatchSpec[] = [
-  // Table (film + rough) — Pass 4 calibrated sRGB albedos
+  // Table (film + rough) — Pass 6 calibrated sRGB albedos for main Join 37 light + G3 [1.13, 0.93, 0.93]
   {
-    name: "table.film felt (#3a5542)",
+    name: "table.film felt (#385a47)",
     glb: "public/models/table/table.film.glb",
     material: "table.felt.mat",
     uv: [0.25, 0.25, 0.35, 0.35],
-    authoredRgb: [58, 85, 66],
+    authoredRgb: [56, 90, 71],
   },
   {
-    name: "table.rough felt (#3a5542)",
+    name: "table.rough felt (#385a47)",
     glb: "public/models/table/table.rough.glb",
     material: "table.felt.mat",
     uv: [0.25, 0.25, 0.35, 0.35],
-    authoredRgb: [58, 85, 66],
+    authoredRgb: [56, 90, 71],
   },
   {
-    name: "table.film rail (#492f20)",
+    name: "table.film rail (#473a31)",
     glb: "public/models/table/table.film.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [73, 47, 32],
+    authoredRgb: [71, 58, 49],
   },
   {
-    name: "table.rough rail (#492f20)",
+    name: "table.rough rail (#473a31)",
     glb: "public/models/table/table.rough.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [73, 47, 32],
+    authoredRgb: [71, 58, 49],
   },
   // Props (film + rough)
   {
@@ -86,18 +86,18 @@ const PATCHES: PatchSpec[] = [
     authoredRgb: [204, 171, 115],
   },
   {
-    name: "table_props.film lighter brass",
+    name: "table_props.film lighter brass (#c2b747)",
     glb: "public/models/table/table_props.film.glb",
     material: "prop.lighter.mat",
     uv: [0.10, 0.15, 0.45, 0.85],
-    authoredRgb: [181, 140, 51],
+    authoredRgb: [194, 183, 71],
   },
   {
-    name: "table_props.rough lighter brass",
+    name: "table_props.rough lighter brass (#c2b747)",
     glb: "public/models/table/table_props.rough.glb",
     material: "prop.lighter.mat",
     uv: [0.10, 0.15, 0.45, 0.85],
-    authoredRgb: [181, 140, 51],
+    authoredRgb: [194, 183, 71],
   },
   {
     name: "table_props.film roll paper",

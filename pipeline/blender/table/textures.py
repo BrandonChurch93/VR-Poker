@@ -112,10 +112,10 @@ def generate_felt_textures(size: int, layout: dict) -> dict[str, np.ndarray]:
     weave_fine = 0.5 * (np.sin(uu * 360.0 * math.pi) ** 2 * np.sin(vv * 360.0 * math.pi) ** 2)
     nap = 0.28 * fine + 0.18 * med + 0.44 * weave + 0.10 * weave_fine
 
-    # Base cooler billiard-baize green (sRGB, calibrated to V1 felt_mid L 53 a -18 b 24 under carried table light)
-    c_mid = np.array([0.232, 0.340, 0.264], dtype=np.float32)
-    c_worn = np.array([0.275, 0.390, 0.302], dtype=np.float32)
-    c_dark = np.array([0.142, 0.224, 0.174], dtype=np.float32)
+    # Base cooler billiard-baize green (sRGB, calibrated to V1 felt_mid L 53 a -18 b 24 under main Join 37 light + G3 [1.13, 0.93, 0.93])
+    c_mid = np.array([0.230, 0.372, 0.292], dtype=np.float32)
+    c_worn = np.array([0.273, 0.426, 0.333], dtype=np.float32)
+    c_dark = np.array([0.140, 0.245, 0.192], dtype=np.float32)
 
     wear_mask = np.clip((broad - 0.35) * 1.4, 0.0, 1.0)
     # Slightly lighter worn playing center & subtle pot disc
@@ -238,10 +238,10 @@ def generate_rail_textures(width: int, height_px: int, layout: dict) -> dict[str
     rng = np.random.default_rng(seed + 53)
     micro = np.clip(rng.normal(0.5, 0.12, (height_px, width)).astype(np.float32), 0.0, 1.0)
 
-    # Dark saddle-brown leather palette (sRGB, lowered R/G & B vs Pass 4 so warm lamp + ACES lands near V1 L 27.8 a 18.1 b 14.0)
-    c_base = np.array([0.285, 0.185, 0.125], dtype=np.float32)
-    c_worn = np.array([0.355, 0.235, 0.160], dtype=np.float32)
-    c_dark = np.array([0.130, 0.080, 0.052], dtype=np.float32)
+    # Saddle-brown leather palette (sRGB, calibrated to V1 rail_R L 27.8 a 18.1 b 14.0 under main Join 37 light + G3 [1.13, 0.93, 0.93])
+    c_base = np.array([0.276, 0.226, 0.190], dtype=np.float32)
+    c_worn = np.array([0.344, 0.287, 0.243], dtype=np.float32)
+    c_dark = np.array([0.126, 0.098, 0.079], dtype=np.float32)
 
     # Subtle crest patina; inner & outer tucks darken naturally
     crest = np.exp(-(((vv - 0.44) / 0.26) ** 2))
