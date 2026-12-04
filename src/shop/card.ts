@@ -6,7 +6,13 @@
 //   u in [0, 1]: left (0) -> right (1)   (canvas x = u * width)
 //   v in [0, 1]: bottom (0) -> top (1)   (canvas y = (1 - v) * height)
 import { config, type ShowcaseConfig } from "../core/config";
-import { itemsInCategory, type ShopCategory, type ShopItem, type ShopItemId } from "./catalog";
+import {
+  itemsInCategory,
+  SHOP_ITEM_BY_ID,
+  type ShopCategory,
+  type ShopItem,
+  type ShopItemId,
+} from "./catalog";
 import type { HouseCardDetailFocus, HouseCardState } from "./menu";
 
 /** Normalized UV rectangle [u0, v0, u1, v1] with 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1. */
@@ -264,7 +270,10 @@ export const applyHouseCardHoverHit = (
     }
     return undefined;
   }
-  const next = hit.kind === "tile" && hit.id ? (hit.id as ShopItemId) : undefined;
+  const next =
+    hit.kind === "tile" && typeof hit.id === "string" && SHOP_ITEM_BY_ID.has(hit.id as ShopItemId)
+      ? (hit.id as ShopItemId)
+      : undefined;
   state.hoveredItemId = next;
   return next;
 };
@@ -341,6 +350,16 @@ export const navigateHouseCard = (
   dir: HouseCardNavDirection,
   c: ShowcaseConfig = config,
 ): HouseCardNavResult => {
+  if (!(HOUSE_CARD_NAV_DIRECTIONS as readonly string[]).includes(dir)) {
+    return {
+      changed: false,
+      focusedItemId: state.hoveredItemId ?? null,
+      detailFocus: state.detailFocus ?? null,
+      category: state.category,
+      view: state.view,
+      open: state.open,
+    };
+  }
   if (dir === "nextTab" || dir === "prevTab") {
     const cats = c.shop.categories as readonly ShopCategory[];
     if (cats.length === 0) {

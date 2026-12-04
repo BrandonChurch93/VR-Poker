@@ -4,11 +4,13 @@ import { config, type ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
 import {
   isAlwaysComeBack,
+  isManName,
   MEN_NAMES,
   normalizeComeBackKind,
   secondsToTicks,
   type AlwaysComeBackKind,
 } from "./catalog";
+import { isValidTick, sanitizeTick } from "./memory";
 
 export interface DisplacedProtectedItem {
   readonly id: string;
@@ -153,13 +155,15 @@ export const registerDisplacedObject = (
   const existing = state.displaced.find((d) => d.id === id && !d.returned);
   if (existing) return existing;
 
+  const safeTick = sanitizeTick(tick, 0);
+  const nearestMan = isManName(options.nearestMan) ? options.nearestMan : "Sal";
   const entry: DisplacedProtectedItem = {
     id,
     kind: normalized,
-    displacedAtTick: tick,
-    returnByTick: tick + secondsToTicks(c.shop.returnSeconds, c),
+    displacedAtTick: safeTick,
+    returnByTick: safeTick + secondsToTicks(c.shop.returnSeconds, c),
     manCanReach: options.manCanReach ?? true,
-    nearestMan: options.nearestMan ?? "Sal",
+    nearestMan,
     homeInView: options.homeInView ?? true,
     returned: false,
     returnedAtTick: null,
@@ -181,7 +185,9 @@ export const applyFrost = (
   tick: number,
   c: ShowcaseConfig = config,
 ): void => {
-  state.men[man].frostedUntilTick = tick + secondsToTicks(c.shop.frostThawSeconds, c);
+  if (!isManName(man)) return;
+  const safeTick = sanitizeTick(tick, 0);
+  state.men[man].frostedUntilTick = safeTick + secondsToTicks(c.shop.frostThawSeconds, c);
 };
 
 export const applySoot = (
@@ -190,7 +196,9 @@ export const applySoot = (
   tick: number,
   c: ShowcaseConfig = config,
 ): void => {
-  state.men[man].sootyUntilTick = tick + secondsToTicks(c.shop.sootFadeSeconds, c);
+  if (!isManName(man)) return;
+  const safeTick = sanitizeTick(tick, 0);
+  state.men[man].sootyUntilTick = safeTick + secondsToTicks(c.shop.sootFadeSeconds, c);
 };
 
 export const applyWet = (
@@ -199,37 +207,52 @@ export const applyWet = (
   tick: number,
   c: ShowcaseConfig = config,
 ): void => {
-  state.men[man].wetUntilTick = tick + secondsToTicks(c.shop.dryOffSeconds, c);
+  if (!isManName(man)) return;
+  const safeTick = sanitizeTick(tick, 0);
+  state.men[man].wetUntilTick = safeTick + secondsToTicks(c.shop.dryOffSeconds, c);
 };
 
 export const isManFrosted = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
-  state.men[man].frostedUntilTick !== null && tick < state.men[man].frostedUntilTick;
+  isManName(man) &&
+  isValidTick(tick) &&
+  state.men[man].frostedUntilTick !== null &&
+  tick < state.men[man].frostedUntilTick;
 
 export const isManSooty = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
-  state.men[man].sootyUntilTick !== null && tick < state.men[man].sootyUntilTick;
+  isManName(man) &&
+  isValidTick(tick) &&
+  state.men[man].sootyUntilTick !== null &&
+  tick < state.men[man].sootyUntilTick;
 
 export const isManWet = (state: Readonly<RecoveryState>, man: ManName, tick: number): boolean =>
-  state.men[man].wetUntilTick !== null && tick < state.men[man].wetUntilTick;
+  isManName(man) &&
+  isValidTick(tick) &&
+  state.men[man].wetUntilTick !== null &&
+  tick < state.men[man].wetUntilTick;
 
 export const isFlareLit = (state: Readonly<RecoveryState>, tick: number): boolean =>
-  state.room.flareLitUntilTick !== null && tick < state.room.flareLitUntilTick;
+  isValidTick(tick) &&
+  state.room.flareLitUntilTick !== null &&
+  tick < state.room.flareLitUntilTick;
 
 /** Steps all timers: always-come-back returns, frost thaw, soot fade, wet dry-off, flare burnout. */
 export const stepRecovery = (state: RecoveryState, tick: number): DisplacedProtectedItem[] => {
   const returnedNow: DisplacedProtectedItem[] = [];
+  if (!isValidTick(tick)) return returnedNow;
+  const safeTick = Math.floor(tick);
 
   for (const item of state.displaced) {
     if (item.returned) continue;
-    if (item.manCanReach && tick >= item.returnByTick) {
+    if (item.manCanReach && safeTick >= item.returnByTick) {
       item.returned = true;
-      item.returnedAtTick = tick;
+      item.returnedAtTick = safeTick;
       item.returnedBy = item.nearestMan;
       state.returnedLog.push(item);
       returnedNow.push(item);
     } else if (!item.manCanReach && !item.homeInView) {
       // Where no man can reach it, it is back in its place the next time that place is out of view.
       item.returned = true;
-      item.returnedAtTick = tick;
+      item.returnedAtTick = safeTick;
       item.returnedBy = "out_of_view";
       state.returnedLog.push(item);
       returnedNow.push(item);
@@ -239,12 +262,12 @@ export const stepRecovery = (state: RecoveryState, tick: number): DisplacedProte
 
   for (const man of MEN_NAMES) {
     const m = state.men[man];
-    if (m.frostedUntilTick !== null && tick >= m.frostedUntilTick) m.frostedUntilTick = null;
-    if (m.sootyUntilTick !== null && tick >= m.sootyUntilTick) m.sootyUntilTick = null;
-    if (m.wetUntilTick !== null && tick >= m.wetUntilTick) m.wetUntilTick = null;
+    if (m.frostedUntilTick !== null && safeTick >= m.frostedUntilTick) m.frostedUntilTick = null;
+    if (m.sootyUntilTick !== null && safeTick >= m.sootyUntilTick) m.sootyUntilTick = null;
+    if (m.wetUntilTick !== null && safeTick >= m.wetUntilTick) m.wetUntilTick = null;
   }
 
-  if (state.room.flareLitUntilTick !== null && tick >= state.room.flareLitUntilTick) {
+  if (state.room.flareLitUntilTick !== null && safeTick >= state.room.flareLitUntilTick) {
     state.room.flareLitUntilTick = null;
   }
 

@@ -3,14 +3,15 @@
 // Buy and Back, Buy struck through when non-pot money is below price, and menu.pick / menu.tap hooks.
 import { config, type ShowcaseConfig } from "../core/config";
 import {
-  getShopItem,
+  findShopItem,
+  isValidShopCategory,
   itemsInCategory,
   priceInStacks,
   type ShopCategory,
   type ShopItem,
   type ShopItemId,
 } from "./catalog";
-import { sanitizeNonNegFinite } from "./memory";
+import { sanitizeSafeDollars } from "./memory";
 
 export type HouseCardView = "grid" | "detail";
 
@@ -71,8 +72,9 @@ export const canAffordItem = (
   playerNonPotDollars: number,
   c: ShowcaseConfig = config,
 ): boolean => {
-  const item = getShopItem(itemId, c);
-  return sanitizeNonNegFinite(playerNonPotDollars) >= item.price;
+  const item = findShopItem(itemId, c);
+  if (!item) return false;
+  return sanitizeSafeDollars(playerNonPotDollars) >= item.price;
 };
 
 export const getVisibleTiles = (
@@ -80,7 +82,7 @@ export const getVisibleTiles = (
   playerNonPotDollars: number,
   c: ShowcaseConfig = config,
 ): readonly HouseCardTile[] => {
-  const safeDollars = sanitizeNonNegFinite(playerNonPotDollars);
+  const safeDollars = sanitizeSafeDollars(playerNonPotDollars);
   return itemsInCategory(state.category, c).map((item) => ({
     id: item.id,
     name: item.name,
@@ -98,7 +100,7 @@ export const getExpandedDetailView = (
   if (state.view !== "detail" || !state.selectedItemId) return null;
   const item = (c.shop.items as readonly ShopItem[]).find((it) => it.id === state.selectedItemId);
   if (!item) return null;
-  const affordable = sanitizeNonNegFinite(playerNonPotDollars) >= item.price;
+  const affordable = sanitizeSafeDollars(playerNonPotDollars) >= item.price;
   return {
     id: item.id,
     name: item.name,
@@ -164,8 +166,11 @@ export const tapCategoryTab = (
   category: ShopCategory,
   c: ShowcaseConfig = config,
 ): HouseCardActionResult => {
-  if (!(c.shop.categories as readonly string[]).includes(category)) {
-    throw new Error(`Unknown shop category: ${category}`);
+  if (!isValidShopCategory(category, c)) {
+    return {
+      sounds: [],
+      events: [],
+    };
   }
   if (
     state.open &&
@@ -201,7 +206,13 @@ export const tapItemTile = (
   itemId: ShopItemId,
   c: ShowcaseConfig = config,
 ): HouseCardActionResult => {
-  const item = getShopItem(itemId, c);
+  const item = findShopItem(itemId, c);
+  if (!item) {
+    return {
+      sounds: [],
+      events: [],
+    };
+  }
   if (state.open && state.view === "detail" && state.selectedItemId === item.id) {
     return {
       sounds: [],
@@ -271,7 +282,7 @@ export const tapBuyButton = (
       blockedReason: "not_in_detail_view",
     };
   }
-  if (!(sanitizeNonNegFinite(playerNonPotDollars) >= item.price)) {
+  if (!(sanitizeSafeDollars(playerNonPotDollars) >= item.price)) {
     return {
       sounds: ["menu.tap"],
       events: ["buy.short"],

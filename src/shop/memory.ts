@@ -11,6 +11,10 @@ import type { HouseCardDetailFocus, HouseCardView } from "./menu";
 
 export const SHOP_STORAGE_KEY = "vr-poker.shop.memory";
 export const SHOP_MEMORY_VERSION = 1;
+/** Upper bound for valid simulation ticks (well below MAX_SAFE_INTEGER so tick + duration never loses precision). */
+export const MAX_SAFE_TICK = 1_000_000_000_000;
+/** Upper bound for wallet stack/roll counts so multiplying by rollValue never overflows MAX_SAFE_INTEGER. */
+export const MAX_SAFE_WALLET_COUNT = 1_000_000_000;
 
 export interface ShopBoughtEntry {
   readonly item: ShopItemId;
@@ -54,6 +58,26 @@ export const sanitizeNonNegFinite = (value: unknown, fallback = 0): number =>
 export const sanitizeNonNegInt = (value: unknown, fallback = 0): number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 ? Math.floor(value) : fallback;
 
+/** True when `value` is a finite non-negative number within safe tick bounds `[0, MAX_SAFE_TICK]`. */
+export const isValidTick = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_SAFE_TICK;
+
+/** Sanitizes a tick value (NaN / +/-Infinity / negative / > MAX_SAFE_TICK -> fallback). */
+export const sanitizeTick = (value: unknown, fallback = 0): number =>
+  isValidTick(value) ? Math.floor(value) : fallback;
+
+/** Sanitizes a wallet stack or roll count to a safe non-negative integer in `[0, MAX_SAFE_WALLET_COUNT]`. */
+export const sanitizeWalletCount = (value: unknown, fallback = 0): number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_SAFE_WALLET_COUNT
+    ? Math.floor(value)
+    : fallback;
+
+/** Sanitizes a dollar amount to a finite non-negative number within safe JS integer precision (`<= MAX_SAFE_INTEGER`). */
+export const sanitizeSafeDollars = (value: unknown, fallback = 0): number =>
+  typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER
+    ? value
+    : fallback;
+
 const isPlainRecord = (v: unknown): v is Record<string, unknown> =>
   typeof v === "object" && v !== null && !Array.isArray(v);
 
@@ -76,7 +100,7 @@ export const sanitizeShopBought = (
     const item = entry.item;
     const tick = entry.tick;
     if (typeof item !== "string" || !validIds.has(item)) continue;
-    if (typeof tick !== "number" || !Number.isInteger(tick) || tick < 0) continue;
+    if (typeof tick !== "number" || !Number.isInteger(tick) || tick < 0 || tick > MAX_SAFE_TICK) continue;
     const key = `${item}:${tick}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -136,14 +160,14 @@ export const sanitizeShopMemory = (
   const categories = c.shop.categories as readonly ShopCategory[];
   const defaultCategory = categories[0];
 
-  const tick = sanitizeNonNegInt(raw.tick, base.tick);
+  const tick = sanitizeTick(raw.tick, base.tick);
 
   const rawWallet = isPlainRecord(raw.wallet) ? raw.wallet : null;
   const wallet = {
     looseStacks: rawWallet
-      ? sanitizeNonNegInt(rawWallet.looseStacks, 0)
+      ? sanitizeWalletCount(rawWallet.looseStacks, 0)
       : base.wallet.looseStacks,
-    rolls: rawWallet ? sanitizeNonNegInt(rawWallet.rolls, 0) : base.wallet.rolls,
+    rolls: rawWallet ? sanitizeWalletCount(rawWallet.rolls, 0) : base.wallet.rolls,
     potDollars: rawWallet ? sanitizeNonNegInt(rawWallet.potDollars, 0) : base.wallet.potDollars,
   };
 

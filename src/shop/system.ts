@@ -22,7 +22,7 @@ import {
   type HouseCardNavResult,
 } from "./card";
 import { createShopEngine, type ShopEngine } from "./engine";
-import { sanitizeNonNegFinite, sanitizeNonNegInt } from "./memory";
+import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
 export interface DispatchedShopEvent {
   readonly event: string;
@@ -56,6 +56,15 @@ const isShopCategory = (cat: string): cat is ShopCategory =>
 const isHouseCardNavDirection = (dir: string): dir is HouseCardNavDirection =>
   (HOUSE_CARD_NAV_DIRECTIONS as readonly string[]).includes(dir);
 
+const hasCorruptBankrollField = (view: TableView): boolean => {
+  const maybe = view as unknown as Record<string, unknown>;
+  if (!Object.prototype.hasOwnProperty.call(maybe, "bankroll") || maybe.bankroll === undefined) {
+    return false;
+  }
+  const b = maybe.bankroll;
+  return typeof b !== "number" || !Number.isFinite(b) || b < 0 || b > Number.MAX_SAFE_INTEGER;
+};
+
 const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<PlayerWallet> => {
   if (!view) {
     return {
@@ -64,23 +73,30 @@ const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<Play
       potDollars: 0,
     };
   }
-  if (view.player) {
+  if (hasCorruptBankrollField(view)) {
     return {
-      looseStacks: view.player.looseStacks,
-      rolls: view.player.rolls,
-      potDollars: view.potDollars,
+      looseStacks: 0,
+      rolls: 0,
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
     };
   }
-  const you = view.seats.You;
+  if (view.player) {
+    return {
+      looseStacks: sanitizeWalletCount(view.player.looseStacks, 0),
+      rolls: sanitizeWalletCount(view.player.rolls, 0),
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+    };
+  }
+  const youDollars = sanitizeSafeDollars(view.seats?.You?.dollars, 0);
   const rollVal = c.game.rollValue;
   const stackVal = c.game.stackValue;
-  const rolls = Math.min(c.game.startRolls, Math.floor(you.dollars / rollVal));
-  const rem = Math.max(0, you.dollars - rolls * rollVal);
-  const looseStacks = Math.floor(rem / stackVal);
+  const rolls = sanitizeWalletCount(Math.min(c.game.startRolls, Math.floor(youDollars / rollVal)), 0);
+  const rem = Math.max(0, youDollars - rolls * rollVal);
+  const looseStacks = sanitizeWalletCount(Math.floor(rem / stackVal), 0);
   return {
     looseStacks,
     rolls,
-    potDollars: view.potDollars,
+    potDollars: sanitizeNonNegFinite(view.potDollars, 0),
   };
 };
 
@@ -411,17 +427,20 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
       if (world.game.view) {
-        engine.wallet.looseStacks = sanitizeNonNegInt(world.game.view.player.looseStacks, 0);
-        engine.wallet.rolls = sanitizeNonNegInt(world.game.view.player.rolls, 0);
-        engine.wallet.potDollars = sanitizeNonNegFinite(world.game.view.potDollars, 0);
+        const synced = walletFromView(world.game.view, engine.config);
+        engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
+        engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
+        engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
       }
 
       // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
-      engine.tick = tick;
+      // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
+      const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
+      engine.tick = safeTick;
 
       // React to poker hand / night lifecycle happenings from this tick.
       for (const h of world.game.happenings) {
-        if (h.kind === "night_started" && tick > 0) {
+        if (h.kind === "night_started" && safeTick > 0) {
           engine.onNewNight();
         } else if (h.kind === "shuffle_started") {
           engine.onShuffleStart();
@@ -437,15 +456,17 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       engine.settlePendingPayment(gate);
 
       // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
-      if (!gate.nightOver && (inputs.presses.length > 0 || world.hands.presses.length > 0)) {
+      const inputPresses = Array.isArray(inputs?.presses) ? inputs.presses : [];
+      const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0)) {
         const seen = new Set<string>();
-        for (const p of inputs.presses) {
+        for (const p of inputPresses) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p);
           }
         }
-        for (const p of world.hands.presses) {
+        for (const p of handPresses) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
             handlePress(engine, p);
@@ -457,7 +478,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       engine.step(gate);
 
       // Dispatch any shop events raised before or during this tick into Talk (which steps next).
-      dispatchNewEvents(world, tick);
+      dispatchNewEvents(world, safeTick);
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);

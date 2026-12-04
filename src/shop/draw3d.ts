@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
+import { shell as roomShell } from "../scenes/room/index";
 import { SEATS, TABLE } from "../scenes/table/layout";
 import {
   applyHouseCardHoverHit,
@@ -119,6 +120,9 @@ export const raycastHouseCard = (
     return { kind: "none", hitMesh: false };
   }
   cardMesh.updateMatrixWorld(true);
+  if (!cardMesh.matrixWorld.elements.every(Number.isFinite)) {
+    return { kind: "none", hitMesh: false };
+  }
   const hits = raycaster.intersectObject(cardMesh, false);
   const first = hits[0];
   if (!first || !Number.isFinite(first.distance) || !isFiniteVec3(first.point)) {
@@ -177,6 +181,50 @@ export const OPEN_CARD_FELT_POSE = {
 export const HELD_CARD_SCALE = 0.88;
 export const HELD_CARD_PITCH_RAD = 0.50;
 
+const isFiniteTuple3 = (v: unknown): v is readonly [number, number, number] =>
+  Array.isArray(v) &&
+  v.length === 3 &&
+  typeof v[0] === "number" &&
+  typeof v[1] === "number" &&
+  typeof v[2] === "number" &&
+  Number.isFinite(v[0]) &&
+  Number.isFinite(v[1]) &&
+  Number.isFinite(v[2]);
+
+const clampInRoomTuple3 = (
+  v: unknown,
+  fallback: readonly [number, number, number],
+): [number, number, number] => {
+  const src = isFiniteTuple3(v) ? v : fallback;
+  return [
+    Math.min(roomShell.xRight, Math.max(roomShell.xLeft, src[0])),
+    Math.min(roomShell.ceiling, Math.max(0, src[1])),
+    Math.min(roomShell.zOutside, Math.max(roomShell.zBack, src[2])),
+  ];
+};
+
+const sanitizeQuaternionTuple4 = (q: unknown): [number, number, number, number] => {
+  if (
+    Array.isArray(q) &&
+    q.length === 4 &&
+    typeof q[0] === "number" &&
+    typeof q[1] === "number" &&
+    typeof q[2] === "number" &&
+    typeof q[3] === "number" &&
+    Number.isFinite(q[0]) &&
+    Number.isFinite(q[1]) &&
+    Number.isFinite(q[2]) &&
+    Number.isFinite(q[3])
+  ) {
+    const lenSq = q[0] * q[0] + q[1] * q[1] + q[2] * q[2] + q[3] * q[3];
+    if (Number.isFinite(lenSq) && lenSq > 1e-12) {
+      const inv = 1 / Math.sqrt(lenSq);
+      return [q[0] * inv, q[1] * inv, q[2] * inv, q[3] * inv];
+    }
+  }
+  return [0, 0, 0, 1];
+};
+
 export const computeHeldCardPose = (
   side: "left" | "right",
   wristPos: readonly [number, number, number],
@@ -186,15 +234,27 @@ export const computeHeldCardPose = (
   rot: [number, number, number];
   scale: number;
 } => {
+  const defaultWrist: readonly [number, number, number] = [
+    side === "left" ? -0.14 : 0.14,
+    TABLE.feltY + 0.08,
+    0.52,
+  ];
+  const defaultEye: readonly [number, number, number] = [
+    0,
+    defaultConfig.seat.eyeHeightM,
+    SEATS.You.at[1],
+  ];
+  const safeWrist = clampInRoomTuple3(wristPos, defaultWrist);
+  const safeEye = clampInRoomTuple3(eyePos, defaultEye);
   const inward = side === "left" ? 1 : -1;
-  const x = wristPos[0] + inward * 0.058;
+  const x = safeWrist[0] + inward * 0.058;
   const minClearY = TABLE.feltY + TABLE.railRise + 0.070;
-  const y = Math.max(wristPos[1] + 0.052, minClearY);
-  const z = Math.min(wristPos[2] - 0.092, 0.425);
+  const y = Math.max(safeWrist[1] + 0.052, minClearY);
+  const z = Math.min(safeWrist[2] - 0.092, 0.425);
 
   // Gentle yaw toward the player's eye without twisting the card away from the overhead lamp.
-  const dx = eyePos[0] - x;
-  const dz = Math.max(0.2, eyePos[2] - z);
+  const dx = safeEye[0] - x;
+  const dz = Math.max(0.2, safeEye[2] - z);
   const yaw = Math.max(-0.22, Math.min(0.22, Math.atan2(dx, dz) * 0.7));
 
   return {
@@ -686,7 +746,10 @@ const drawPrice = (
   align: CanvasTextAlign = "right",
   maxWidth?: number,
 ): void => {
-  const oldP = OLD_PRICE[itemId];
+  const oldP =
+    typeof itemId === "string" && Object.prototype.hasOwnProperty.call(OLD_PRICE, itemId)
+      ? OLD_PRICE[itemId]
+      : undefined;
   ctx.save();
   ctx.textBaseline = "middle";
   const newText = formatShopDollars(price);
@@ -1475,7 +1538,7 @@ export const buildShopScene = (
         return;
       }
 
-      const ownedCounts: Partial<Record<ShopItemId, number>> = {};
+      const ownedCounts: Partial<Record<ShopItemId, number>> = Object.create(null);
       for (const entry of activeBought) {
         const id = entry.item as ShopItemId;
         ownedCounts[id] = (ownedCounts[id] ?? 0) + 1;
@@ -1491,18 +1554,19 @@ export const buildShopScene = (
       }
 
       if (benchOverride?.cardPose) {
+        const safeP = clampInRoomTuple3(benchOverride.cardPose.p, OPEN_CARD_FELT_POSE.p);
+        const safeRot = isFiniteTuple3(benchOverride.cardPose.rot)
+          ? benchOverride.cardPose.rot
+          : OPEN_CARD_FELT_POSE.rot;
+        const rawScale = benchOverride.cardPose.scale;
+        const safeScale =
+          typeof rawScale === "number" && Number.isFinite(rawScale) && rawScale > 0 && rawScale <= 10
+            ? rawScale
+            : 1;
         cardMesh.visible = true;
-        cardMesh.position.set(
-          benchOverride.cardPose.p[0],
-          benchOverride.cardPose.p[1],
-          benchOverride.cardPose.p[2],
-        );
-        cardMesh.rotation.set(
-          benchOverride.cardPose.rot[0],
-          benchOverride.cardPose.rot[1],
-          benchOverride.cardPose.rot[2],
-        );
-        cardMesh.scale.setScalar(benchOverride.cardPose.scale ?? 1);
+        cardMesh.position.set(safeP[0], safeP[1], safeP[2]);
+        cardMesh.rotation.set(safeRot[0], safeRot[1], safeRot[2]);
+        cardMesh.scale.setScalar(safeScale);
         cardMesh.updateMatrixWorld(true);
         syncStandInCardVisibility(true);
         return;
@@ -1521,7 +1585,7 @@ export const buildShopScene = (
 
       if (effectiveHeldBy === "left" || effectiveHeldBy === "right") {
         // Held in hand: tilt ergonomically toward the player's eyes while clearing fingers, palm, and table rim.
-        const wrist = world.hands[effectiveHeldBy].wrist.p;
+        const wrist = world.hands?.[effectiveHeldBy]?.wrist?.p as readonly [number, number, number];
         const eyePos: readonly [number, number, number] = [
           0,
           cfg.seat.eyeHeightM,
@@ -1545,8 +1609,15 @@ export const buildShopScene = (
         );
         cardMesh.scale.setScalar(OPEN_CARD_FELT_POSE.scale);
       } else {
-        cardMesh.position.set(hc.p[0], hc.p[1] + 0.0009, hc.p[2]);
-        cardMesh.quaternion.set(hc.q[0], hc.q[1], hc.q[2], hc.q[3]);
+        const restFallback: readonly [number, number, number] = [
+          OPEN_CARD_FELT_POSE.p[0],
+          TABLE.feltY,
+          OPEN_CARD_FELT_POSE.p[2],
+        ];
+        const safeP = clampInRoomTuple3(hc.p, restFallback);
+        const safeQ = sanitizeQuaternionTuple4(hc.q);
+        cardMesh.position.set(safeP[0], safeP[1] + 0.0009, safeP[2]);
+        cardMesh.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
         cardMesh.scale.setScalar(1);
       }
       cardMesh.updateMatrixWorld(true);

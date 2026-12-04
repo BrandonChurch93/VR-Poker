@@ -1,8 +1,8 @@
 // Buying flow, roll-breaking/change, Sal serve queue, and maxLooseOfAKind tracking (kit/13-SHOP.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
 import type { ShopSpend } from "../core/world";
-import { getShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
-import { sanitizeNonNegFinite, sanitizeNonNegInt } from "./memory";
+import { findShopItem, priceInStacks, secondsToTicks, type ShopItemId, type ShopSoundHook } from "./catalog";
+import { sanitizeNonNegFinite, sanitizeTick, sanitizeWalletCount } from "./memory";
 
 export interface PlayerWallet {
   /** Loose stacks in front of the player (each worth game.stackValue, $10). */
@@ -113,12 +113,12 @@ export const rollStacksValue = (c: ShowcaseConfig = config): number =>
   Math.max(1, Math.round(c.game.rollValue / c.game.stackValue));
 
 export const nonPotDollars = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
-  sanitizeNonNegFinite(wallet.looseStacks) * c.game.stackValue +
-  sanitizeNonNegFinite(wallet.rolls) * c.game.rollValue;
+  sanitizeWalletCount(wallet.looseStacks) * c.game.stackValue +
+  sanitizeWalletCount(wallet.rolls) * c.game.rollValue;
 
 export const nonPotStacks = (wallet: Readonly<PlayerWallet>, c: ShowcaseConfig = config): number =>
-  sanitizeNonNegFinite(wallet.looseStacks) +
-  sanitizeNonNegFinite(wallet.rolls) * rollStacksValue(c);
+  sanitizeWalletCount(wallet.looseStacks) +
+  sanitizeWalletCount(wallet.rolls) * rollStacksValue(c);
 
 /**
  * Net non-pot money available for the shop: off-pot wallet dollars minus any unpaid queued orders.
@@ -145,8 +145,8 @@ export const takePayment = (
   c: ShowcaseConfig = config,
 ): PaymentResult => {
   // Sanitize corrupt/negative/non-finite wallet counters in place so bankroll can never go negative or NaN.
-  wallet.looseStacks = sanitizeNonNegInt(wallet.looseStacks, 0);
-  wallet.rolls = sanitizeNonNegInt(wallet.rolls, 0);
+  wallet.looseStacks = sanitizeWalletCount(wallet.looseStacks, 0);
+  wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
   wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
 
   const available = nonPotDollars(wallet, c);
@@ -231,11 +231,18 @@ export const placePurchaseOrder = (
   tick: number,
   c: ShowcaseConfig = config,
 ): { readonly payment: PaymentResult; readonly order: PendingServe | null } => {
-  const item = getShopItem(itemId, c);
+  const safeTick = sanitizeTick(tick, 0);
+  const available = netAvailableDollars(buying, wallet, c);
+  const item = findShopItem(itemId, c);
+  if (!item) {
+    return {
+      payment: { ok: false, reason: "invalid_amount", remainingNonPotDollars: available },
+      order: null,
+    };
+  }
   const stackVal = c.game.stackValue;
   const stacksNeeded = priceInStacks(item.id, c);
   const actualDollars = stacksNeeded * stackVal;
-  const available = netAvailableDollars(buying, wallet, c);
   if (!(available >= actualDollars)) {
     return {
       payment: { ok: false, reason: "insufficient_funds", remainingNonPotDollars: available },
@@ -245,12 +252,12 @@ export const placePurchaseOrder = (
   const order: PendingServe = {
     orderId: `order_${buying.nextOrderSeq++}`,
     itemId: item.id,
-    orderedAtTick: tick,
+    orderedAtTick: safeTick,
     paidDollars: actualDollars,
     paidStacks: stacksNeeded,
     paid: false,
     phase: "queued",
-    phaseSinceTick: tick,
+    phaseSinceTick: safeTick,
   };
   buying.queue.push(order);
   return {
@@ -282,6 +289,7 @@ export const settleTakingPayment = (
   tick: number,
   gate: ServeGate,
 ): SettlePaymentOutput => {
+  const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
   const events: string[] = [];
 
@@ -297,8 +305,8 @@ export const settleTakingPayment = (
       // exact tick the night ends is never forfeited after money was taken.
       taking.paid = true;
       taking.phase = "reaching_under";
-      taking.phaseSinceTick = tick;
-      sounds.push({ id: "shop.under", tick, source: "Sal" });
+      taking.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
     } else if (gate.nightOver) {
       // Night ended before `game` could take the stacks (`src/game/system.ts:119`):
       // dropped below with all other unpaid orders without raising `buy.short`.
@@ -306,7 +314,7 @@ export const settleTakingPayment = (
       // Game refused the spend (`src/game/game.ts:1114`): drop order and answer with `buy.short` (`kit/13-SHOP.md:38`).
       buying.queue.splice(takingIdx, 1);
       events.push("buy.short");
-    } else if (tick > taking.phaseSinceTick) {
+    } else if (safeTick > taking.phaseSinceTick) {
       // Spend was neither confirmed nor explicitly refused on the tick `game` stepped: never serve unpaid.
       buying.queue.splice(takingIdx, 1);
       events.push("buy.short");
@@ -339,7 +347,13 @@ export const stepServeQueue = (
   c: ShowcaseConfig = config,
   wallet?: PlayerWallet,
 ): ServeStepOutput => {
-  const settled = settleTakingPayment(buying, tick, gate);
+  const safeTick = sanitizeTick(tick, 0);
+  if (wallet) {
+    wallet.looseStacks = sanitizeWalletCount(wallet.looseStacks, 0);
+    wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
+    wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
+  }
+  const settled = settleTakingPayment(buying, safeTick, gate);
   const sounds: ShopSoundHook[] = [...settled.sounds];
   const events: string[] = [...settled.events];
   const spends: ShopSpend[] = [];
@@ -370,7 +384,7 @@ export const stepServeQueue = (
           }
           spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
           next.phase = "taking_payment";
-          next.phaseSinceTick = tick;
+          next.phaseSinceTick = safeTick;
           active = next;
           break;
         }
@@ -387,21 +401,21 @@ export const stepServeQueue = (
         spends.push({ stacks: next.paidStacks, to: "house", what: next.itemId });
       }
       next.phase = "reaching_under";
-      next.phaseSinceTick = tick;
-      sounds.push({ id: "shop.under", tick, source: "Sal" });
+      next.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
       active = next;
       break;
     }
   }
 
   if (active) {
-    if (active.phase === "reaching_under" && tick - active.phaseSinceTick >= reachTicks) {
+    if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
       active.phase = "sliding";
-      active.phaseSinceTick = tick;
-      sounds.push({ id: "shop.slide", tick, source: "Sal" });
-    } else if (active.phase === "sliding" && tick - active.phaseSinceTick >= slideTicks) {
+      active.phaseSinceTick = safeTick;
+      sounds.push({ id: "shop.slide", tick: safeTick, source: "Sal" });
+    } else if (active.phase === "sliding" && safeTick - active.phaseSinceTick >= slideTicks) {
       active.phase = "delivered";
-      active.phaseSinceTick = tick;
+      active.phaseSinceTick = safeTick;
 
       const countToSpawn = active.itemId === "darts" ? c.shop.dartsPerBuy : 1;
       const spawnedUids: string[] = [];
@@ -410,7 +424,7 @@ export const stepServeQueue = (
         buying.looseItems.push({
           uid,
           itemId: active.itemId,
-          spawnedAtTick: tick,
+          spawnedAtTick: safeTick,
           inView: true,
           onTable: true,
           confiscatedByVince: false,
@@ -430,7 +444,7 @@ export const stepServeQueue = (
       buying.boughtThisNight.add(active.itemId);
       buying.purchaseHistory.push({
         itemId: active.itemId,
-        tick,
+        tick: safeTick,
         priceDollars: active.paidDollars,
       });
 

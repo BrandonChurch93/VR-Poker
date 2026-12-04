@@ -21,10 +21,11 @@ import {
   type ServeStepOutput,
 } from "./buying";
 import {
+  findShopItem,
   getShopItem,
-  lookupShopEvent,
   MEN_NAMES,
   secondsToTicks,
+  SHOP_EVENT_BY_NAME,
   SHOP_ITEM_BY_ID,
   type RaisedShopEvent,
   type ShopCategory,
@@ -32,10 +33,12 @@ import {
   type ShopSoundHook,
 } from "./catalog";
 import {
+  isValidTick,
   readShopMemory,
   sanitizeNonNegFinite,
-  sanitizeNonNegInt,
   sanitizeShopMemory,
+  sanitizeTick,
+  sanitizeWalletCount,
   SHOP_MEMORY_VERSION,
   type ShopMemorySnapshot,
 } from "./memory";
@@ -115,19 +118,39 @@ export class ShopEngine {
   /** Spends queued for the game's `spend` input (`src/game/game.ts:1112`), drained into `world.shop.spends` by `syncWorld`. */
   readonly pendingSpends: ShopSpend[] = [];
   private lastBuyShortTick: number | null = null;
+  private lastValidTick: number;
 
   constructor(options: ShopEngineOptions = {}) {
     this.config = options.config ?? config;
-    this.tick = sanitizeNonNegInt(options.startTick, 0);
+    this.tick = sanitizeTick(options.startTick, 0);
+    this.lastValidTick = this.tick;
     this.wallet = {
-      looseStacks: sanitizeNonNegInt(options.wallet?.looseStacks, 10),
-      rolls: sanitizeNonNegInt(options.wallet?.rolls, 2),
+      looseStacks: sanitizeWalletCount(options.wallet?.looseStacks, 10),
+      rolls: sanitizeWalletCount(options.wallet?.rolls, 2),
       potDollars: sanitizeNonNegFinite(options.wallet?.potDollars, 0),
     };
     this.menu = createHouseCardState(this.config);
     this.buying = createBuyingState();
     this.recovery = createRecoveryState();
     this.temper = createTemperState();
+  }
+
+  /** Ensures `this.tick` is a valid finite non-negative integer within safe bounds, recovering from corrupt direct mutation. */
+  private ensureValidTick(): number {
+    if (isValidTick(this.tick)) {
+      this.lastValidTick = Math.floor(this.tick);
+      this.tick = this.lastValidTick;
+    } else {
+      this.tick = this.lastValidTick;
+    }
+    return this.tick;
+  }
+
+  /** Ensures wallet counters remain finite, non-negative, and within safe integer bounds. */
+  private ensureValidWallet(): void {
+    this.wallet.looseStacks = sanitizeWalletCount(this.wallet.looseStacks, 0);
+    this.wallet.rolls = sanitizeWalletCount(this.wallet.rolls, 0);
+    this.wallet.potDollars = sanitizeNonNegFinite(this.wallet.potDollars, 0);
   }
 
   /** Net non-pot money available to spend in the shop (off-pot dollars minus unpaid queued orders). Pot money is never included. */
@@ -188,6 +211,8 @@ export class ShopEngine {
   }
 
   tapBuy(): ShopBuyOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
     const menuRes = tapBuyButton(this.menu, this.availableDollars, this.config);
     this.recordMenuResult(menuRes);
     if (!menuRes.purchaseRequest) {
@@ -197,7 +222,7 @@ export class ShopEngine {
       this.buying,
       this.wallet,
       menuRes.purchaseRequest.itemId,
-      this.tick,
+      tick,
       this.config,
     );
     return { menu: menuRes, payment, order };
@@ -205,13 +230,21 @@ export class ShopEngine {
 
   /** Convenience for scripted `shop.buy:<itemId>` presses: opens detail view and taps Buy. */
   buyDirect(itemId: ShopItemId): ShopBuyOutcome {
+    if (!findShopItem(itemId, this.config)) {
+      return {
+        menu: { sounds: [], events: [], blockedReason: "not_in_detail_view" },
+        payment: null,
+        order: null,
+      };
+    }
     this.tapTile(itemId);
     return this.tapBuy();
   }
 
   /** Settles any `taking_payment` order against `game`'s happenings for this tick before presses run. */
   settlePendingPayment(gate: ServeGate): void {
-    const settled = settleTakingPayment(this.buying, this.tick + 1, gate);
+    const tick = this.ensureValidTick();
+    const settled = settleTakingPayment(this.buying, tick + 1, gate);
     for (const s of settled.sounds) this.sounds.push(s);
     for (const eventName of settled.events) this.recordShopEvent(eventName);
   }
@@ -222,7 +255,10 @@ export class ShopEngine {
     readonly serve: ServeStepOutput;
     readonly returned: readonly DisplacedProtectedItem[];
   } {
-    this.tick += 1;
+    const baseTick = this.ensureValidTick();
+    this.ensureValidWallet();
+    this.tick = baseTick + 1;
+    this.lastValidTick = this.tick;
     const serve = stepServeQueue(this.buying, this.tick, gate, this.config, this.wallet);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
@@ -250,7 +286,11 @@ export class ShopEngine {
   } {
     const delivered: ServeStepOutput["delivered"] = [];
     const returned: DisplacedProtectedItem[] = [];
-    for (let i = 0; i < count; i++) {
+    if (typeof count !== "number" || !Number.isFinite(count) || count <= 0 || count > 100_000) {
+      return { delivered, returned };
+    }
+    const steps = Math.floor(count);
+    for (let i = 0; i < steps; i++) {
       const out = this.step(gate);
       delivered.push(...out.serve.delivered);
       returned.push(...out.returned);
@@ -265,7 +305,8 @@ export class ShopEngine {
     kind: string,
     options: { manCanReach?: boolean; nearestMan?: ManName; homeInView?: boolean } = {},
   ): DisplacedProtectedItem | null {
-    return registerDisplacedObject(this.recovery, id, kind, this.tick, options, this.config);
+    const tick = this.ensureValidTick();
+    return registerDisplacedObject(this.recovery, id, kind, tick, options, this.config);
   }
 
   setProtectedHomeInView(id: string, inView: boolean): void {
@@ -275,18 +316,23 @@ export class ShopEngine {
   // ---- Hands on men & 18 shop items ----
 
   handOnMan(action: HandOnManAction): ShopActionOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
+    if (!action || typeof action !== "object") {
+      return { effect: { events: [], sounds: [], notes: [] }, resolutions: [] };
+    }
     // Decide Vince's dodge BEFORE applying any physical mark or sound (kit/13-SHOP.md:104).
     if (this.temper.vinceDodgingThisHand) {
       const dodgedEvent = vinceReachEventForHand(action);
       if (dodgedEvent !== null) {
-        const res = resolveTemperEvent(this.temper, this.wallet, dodgedEvent, this.tick, {}, this.config);
+        const res = resolveTemperEvent(this.temper, this.wallet, dodgedEvent, tick, {}, this.config);
         return {
           effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
           resolutions: [res],
         };
       }
     }
-    const effect = applyHandOnManAction(this.recovery, action, this.tick, this.config);
+    const effect = applyHandOnManAction(this.recovery, action, tick, this.config);
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -295,6 +341,11 @@ export class ShopEngine {
   }
 
   useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+    const tick = this.ensureValidTick();
+    this.ensureValidWallet();
+    if (!action || typeof action !== "object") {
+      return { effect: { events: [], sounds: [], notes: [] }, resolutions: [] };
+    }
     // Decide Vince's dodge BEFORE applying any physical mark (hair cut, frost, wet, etc.) or sound (kit/13-SHOP.md:104).
     if (this.temper.vinceDodgingThisHand) {
       const dodgedEvent = vinceReachEventForItem(action);
@@ -303,7 +354,7 @@ export class ShopEngine {
           this.temper,
           this.wallet,
           dodgedEvent,
-          this.tick,
+          tick,
           { heldItem },
           this.config,
         );
@@ -313,7 +364,7 @@ export class ShopEngine {
         };
       }
     }
-    const effect = applyItemUseAction(this.recovery, action, this.tick, heldItem, this.config);
+    const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -440,6 +491,7 @@ export class ShopEngine {
         : sanitizeShopMemory(raw, this.config);
 
     this.tick = snap.tick;
+    this.lastValidTick = snap.tick;
     this.wallet.looseStacks = snap.wallet.looseStacks;
     this.wallet.rolls = snap.wallet.rolls;
     this.wallet.potDollars = snap.wallet.potDollars;
@@ -519,8 +571,9 @@ export class ShopEngine {
   // ---- Internal helpers ----
 
   private recordMenuResult(res: HouseCardActionResult): void {
+    const tick = this.ensureValidTick();
     for (const id of res.sounds) {
-      this.sounds.push({ id, tick: this.tick, source: "house_card" });
+      this.sounds.push({ id, tick, source: "house_card" });
     }
     for (const eventName of res.events) {
       this.recordShopEvent(eventName);
@@ -528,17 +581,19 @@ export class ShopEngine {
   }
 
   private recordShopEvent(eventName: string): RaisedShopEvent | null {
+    const tick = this.ensureValidTick();
     if (eventName === "buy.short") {
       const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
-      if (this.lastBuyShortTick !== null && this.tick - this.lastBuyShortTick < debounceTicks) {
+      if (this.lastBuyShortTick !== null && tick - this.lastBuyShortTick < debounceTicks) {
         return null;
       }
-      this.lastBuyShortTick = this.tick;
+      this.lastBuyShortTick = tick;
     }
-    const row = lookupShopEvent(eventName);
+    const row = typeof eventName === "string" ? SHOP_EVENT_BY_NAME.get(eventName) : undefined;
+    if (!row) return null;
     const entry: RaisedShopEvent = {
       event: row.event,
-      tick: this.tick,
+      tick,
       man: (row.man as ManName | null) ?? null,
       moment: row.moment,
       temperDelta: row.temper,
@@ -578,7 +633,7 @@ export class ShopEngine {
 }
 
 const vinceReachEventForHand = (action: HandOnManAction): string | null => {
-  if (action.man !== "Vince") return null;
+  if (!action || typeof action !== "object" || action.man !== "Vince") return null;
   let event: string | null = null;
   switch (action.kind) {
     case "slap":
@@ -611,6 +666,7 @@ const vinceReachEventForHand = (action: HandOnManAction): string | null => {
 };
 
 const vinceReachEventForItem = (action: ItemUseAction): string | null => {
+  if (!action || typeof action !== "object") return null;
   let event: string | null = null;
   if (action.item === "lighter" && action.kind === "flame_at_man" && action.man === "Vince") {
     event = "use.lighter.flame.vince";

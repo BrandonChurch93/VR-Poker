@@ -98,7 +98,9 @@ const COMEBACK_ALIASES: Readonly<Record<string, AlwaysComeBackKind>> = {
 };
 
 export const normalizeComeBackKind = (kind: string): AlwaysComeBackKind | null =>
-  COMEBACK_ALIASES[kind] ?? null;
+  typeof kind === "string" && Object.prototype.hasOwnProperty.call(COMEBACK_ALIASES, kind)
+    ? COMEBACK_ALIASES[kind]
+    : null;
 
 export const isAlwaysComeBack = (kind: string, c: ShowcaseConfig = config): boolean => {
   const normalized = normalizeComeBackKind(kind);
@@ -106,8 +108,22 @@ export const isAlwaysComeBack = (kind: string, c: ShowcaseConfig = config): bool
   return c.shop.alwaysComeBack.includes(normalized);
 };
 
+export const isManName = (man: unknown): man is ManName =>
+  man === "Sal" || man === "Vince" || man === "Donnie";
+
+export const isValidShopCategory = (
+  category: unknown,
+  c: ShowcaseConfig = config,
+): category is ShopCategory =>
+  typeof category === "string" && (c.shop.categories as readonly string[]).includes(category);
+
+export const findShopItem = (id: unknown, c: ShowcaseConfig = config): ShopItem | null => {
+  if (typeof id !== "string" || id.length === 0) return null;
+  return (c.shop.items as readonly ShopItem[]).find((item) => item.id === id) ?? null;
+};
+
 export const getShopItem = (id: ShopItemId, c: ShowcaseConfig = config): ShopItem => {
-  const found = (c.shop.items as readonly ShopItem[]).find((item) => item.id === id);
+  const found = findShopItem(id, c);
   if (!found) throw new Error(`Unknown shop item id: ${id}`);
   return found;
 };
@@ -116,7 +132,9 @@ export const itemsInCategory = (
   category: ShopCategory,
   c: ShowcaseConfig = config,
 ): readonly ShopItem[] =>
-  (c.shop.items as readonly ShopItem[]).filter((item) => item.category === category);
+  isValidShopCategory(category, c)
+    ? (c.shop.items as readonly ShopItem[]).filter((item) => item.category === category)
+    : [];
 
 export const priceInStacks = (itemId: ShopItemId, c: ShowcaseConfig = config): number => {
   const item = getShopItem(itemId, c);
@@ -124,8 +142,11 @@ export const priceInStacks = (itemId: ShopItemId, c: ShowcaseConfig = config): n
   return Math.ceil(item.price / stackValue);
 };
 
-export const secondsToTicks = (seconds: number, c: ShowcaseConfig = config): number =>
-  Math.max(1, Math.round(seconds * c.clock.tickHz));
+export const secondsToTicks = (seconds: number, c: ShowcaseConfig = config): number => {
+  if (typeof seconds !== "number" || !Number.isFinite(seconds)) return 1;
+  const ticks = Math.round(seconds * c.clock.tickHz);
+  return Number.isFinite(ticks) ? Math.max(1, ticks) : 1;
+};
 
 export const manKey = (man: ManName): "sal" | "vince" | "donnie" =>
   man.toLowerCase() as "sal" | "vince" | "donnie";

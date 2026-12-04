@@ -10,8 +10,10 @@ import {
   manKey,
   MEN_NAMES,
   secondsToTicks,
+  SHOP_EVENT_BY_NAME,
   type ShopSoundHook,
 } from "./catalog";
+import { sanitizeTick } from "./memory";
 
 export type ReactionTier = "none" | "surprised_or_amused" | "warn" | "answer_back";
 
@@ -130,14 +132,32 @@ export const resolveTemperEvent = (
   options: ResolveEventOptions = {},
   c: ShowcaseConfig = config,
 ): TemperResolution => {
-  const row = lookupShopEvent(eventName);
+  const safeTick = sanitizeTick(tick, 0);
+  const row = typeof eventName === "string" ? SHOP_EVENT_BY_NAME.get(eventName) : undefined;
+  if (!row) {
+    return {
+      debounced: false,
+      event: typeof eventName === "string" ? eventName : "",
+      man: null,
+      previousTemper: 0,
+      newTemper: 0,
+      tier: "none",
+      raisedEvents: [],
+      sounds: [],
+      answerBack: { kind: "none" },
+      spend: null,
+      dodgedByVince: false,
+      injured: false,
+      playerViewMoved: false,
+    };
+  }
   const man = row.man as ManName | null;
   const maxSteps = c.shop.tempers.steps;
   const debounceTicks = secondsToTicks(c.talk.betweenCausesSeconds, c);
 
   // Two acts of the same event less than talk.betweenCausesSeconds apart are one act (addendum 001 §4).
   const prevTick = state.lastEventTick.get(eventName);
-  if (prevTick !== undefined && tick - prevTick < debounceTicks) {
+  if (prevTick !== undefined && safeTick - prevTick < debounceTicks) {
     const cur = man ? state.temper[man] : 0;
     return {
       debounced: true,
@@ -155,7 +175,7 @@ export const resolveTemperEvent = (
       playerViewMoved: false,
     };
   }
-  state.lastEventTick.set(eventName, tick);
+  state.lastEventTick.set(eventName, safeTick);
 
   // Vince in rest-of-hand dodge/block stance (kit/13-SHOP.md:104):
   // - Every direct reach toward him is dodged/blocked: nothing lands on him and he says nothing.
@@ -198,7 +218,7 @@ export const resolveTemperEvent = (
     // C6.m04 ("1st time; he throws one back at you") plays Donnie's returned peanut landing in front
     // of the player at any temper step (kit/addenda/001-shop-lines.md:129; kit/13-SHOP.md:106,108).
     if (eventName === "hands.peanut.donnie") {
-      sounds.push({ id: "peanut.land", tick, source: "seat:You" });
+      sounds.push({ id: "peanut.land", tick: safeTick, source: "seat:You" });
     }
   }
 
@@ -285,17 +305,17 @@ export const resolveTemperEvent = (
       if (eventName === "hands.slap.donnie" || eventName === "hands.fist.donnie") {
         answerBack = { kind: "donnie_return_slap" };
         // kit/13-SHOP.md:105: plays at the player's cheek (resolved in ShopEngine.syncWorld).
-        sounds.push({ id: "hit.slap", tick, source: "player.cheek" });
+        sounds.push({ id: "hit.slap", tick: safeTick, source: "player.cheek" });
       } else if (eventName === "hands.pat.donnie") {
         answerBack = { kind: "donnie_return_pat" };
         // kit/13-SHOP.md:105: plays at the player's shoulder (resolved in ShopEngine.syncWorld).
-        sounds.push({ id: "hit.pat", tick, source: "player.shoulder" });
+        sounds.push({ id: "hit.pat", tick: safeTick, source: "player.shoulder" });
       } else {
         answerBack = { kind: "donnie_throw_peanut" };
         const alreadyDoneByC6 = eventName === "hands.peanut.donnie" && ownMomentGivesLine;
         if (!alreadyDoneByC6) {
           // kit/13-SHOP.md:106: peanut flies past the player or lands in front of him on the felt.
-          sounds.push({ id: "peanut.land", tick, source: "seat:You" });
+          sounds.push({ id: "peanut.land", tick: safeTick, source: "seat:You" });
         }
       }
       const t3 = "temper.donnie.3";

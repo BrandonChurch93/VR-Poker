@@ -2,7 +2,8 @@
 // (kit/13-SHOP.md, sections 5 & 6; kit/addenda/001-shop-lines.md, section 4).
 import { config, type ShowcaseConfig } from "../core/config";
 import type { ManName } from "../game/events";
-import { manKey, secondsToTicks, type ShopSoundHook } from "./catalog";
+import { isManName, manKey, secondsToTicks, type ShopSoundHook } from "./catalog";
+import { sanitizeTick } from "./memory";
 import {
   applyFrost,
   applySoot,
@@ -111,8 +112,16 @@ export const applyHandOnManAction = (
   tick: number,
   c: ShowcaseConfig = config,
 ): ActionEffect => {
+  const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
   const notes: string[] = [];
+  if (!action || typeof action !== "object") {
+    return { events: [], sounds, notes };
+  }
+  if (action.kind !== "head_pat" && !isManName((action as { man?: unknown }).man)) {
+    return { events: [], sounds, notes };
+  }
+  tick = safeTick;
 
   switch (action.kind) {
     case "slap":
@@ -197,6 +206,9 @@ export const applyHandOnManAction = (
       // Nearest fallback if a non-matching grab combo is ever passed.
       return { events: [{ event: `hands.pat.${manKey(action.man)}` }], sounds, notes };
     }
+
+    default:
+      return { events: [], sounds, notes };
   }
 };
 
@@ -208,8 +220,16 @@ export const applyItemUseAction = (
   heldItem: HeldItemContext | null = null,
   c: ShowcaseConfig = config,
 ): ActionEffect => {
+  const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
   const notes: string[] = [];
+  if (!action || typeof action !== "object") {
+    return { events: [], sounds, notes };
+  }
+  if ("man" in action && (action as { man?: unknown }).man !== undefined && !isManName((action as { man?: unknown }).man)) {
+    return { events: [], sounds, notes };
+  }
+  tick = safeTick;
 
   switch (action.item) {
     case "lighter":
@@ -349,21 +369,22 @@ export const applyItemUseAction = (
       sounds.push({ id: "camera.print", tick, source: "camera" });
       sounds.push({ id: "camera.charge", tick, source: "camera" });
 
+      const validSubject = isManName(action.centerMan) ? action.centerMan : null;
       recovery.room.prints.push({
         id: `print_${recovery.room.nextPrintSeq++}`,
         tick,
-        subject: action.centerMan,
+        subject: validSubject,
         developedAtTick: tick + secondsToTicks(c.shop.printDevelopSeconds, c),
       });
       while (recovery.room.prints.length > c.shop.printsKept) {
         recovery.room.prints.shift();
       }
 
-      if (!action.centerMan) {
+      if (!validSubject) {
         return { events: [], sounds, notes: ["no_man_in_frame"] };
       }
       return {
-        events: [{ event: `use.camera.shot.${manKey(action.centerMan)}`, heldItem }],
+        events: [{ event: `use.camera.shot.${manKey(validSubject)}`, heldItem }],
         sounds,
         notes,
       };
@@ -437,7 +458,8 @@ export const applyItemUseAction = (
     case "hairspray":
       if (action.kind === "spray") {
         sounds.push({ id: action.stream ? "spray.stream" : "spray.burst", tick, source: "hairspray" });
-        const events = action.men.map((man) => {
+        const validSprayMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
+        const events = validSprayMen.map((man) => {
           applyWet(recovery, man, tick, c);
           return {
             event: `use.hairspray.spray.${manKey(man)}`,
@@ -453,10 +475,11 @@ export const applyItemUseAction = (
       recovery.room.sootFireActive = true;
       recovery.room.betweenHandsMess.scorch = true;
       notes.push("nothing_catches_fire");
+      const validFireMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
       return {
         events: [
           { event: "use.hairspray.fire" },
-          ...action.men.map((man) => {
+          ...validFireMen.map((man) => {
             applySoot(recovery, man, tick, c);
             return { event: `use.hairspray.fire.${manKey(man)}`, heldItem };
           }),
@@ -522,8 +545,9 @@ export const applyItemUseAction = (
       for (const obj of action.displacedProtected ?? []) {
         registerDisplacedObject(recovery, obj.id, obj.kind, tick, { manCanReach: true }, c);
       }
+      const validBlastMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
       return {
-        events: action.men.map((man) => {
+        events: validBlastMen.map((man) => {
           applyFrost(recovery, man, tick, c);
           return { event: `use.extinguisher.blast.${manKey(man)}`, heldItem };
         }),
@@ -549,6 +573,9 @@ export const applyItemUseAction = (
         return { events: [], sounds, notes };
       }
       return resolveTonicShake(recovery, action.man, tick, heldItem);
+
+    default:
+      return { events: [], sounds, notes };
   }
 };
 

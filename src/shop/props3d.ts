@@ -785,5 +785,10 @@ export const buildShopPropMesh = (id: ShopItemId): THREE.Group => {
       return buildFirecrackers();
     case "bottle_rocket":
       return buildBottleRocket();
+    default: {
+      const empty = new THREE.Group();
+      empty.name = "shop.prop.unknown";
+      return empty;
+    }
   }
 };
