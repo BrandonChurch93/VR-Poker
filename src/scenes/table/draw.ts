@@ -53,9 +53,7 @@ let activeDispose: (() => void) | null = null;
 
 /** Disposes all GPU resources (geometries, materials, textures, instanced meshes) owned by the active table mount. */
 export const disposeTable = (): void => {
-  const fn = activeDispose;
-  activeDispose = null;
-  fn?.();
+  activeDispose?.();
 };
 
 const ensureBounds = (g: THREE.BufferGeometry): void => {
@@ -742,7 +740,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const liquidPos: [number, number, number] = [0, 0, 0];
   const liquidScale: [number, number, number] = [1, 1, 1];
 
+  let disposed = false;
+
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
+    if (disposed) return;
     guides.visible = frame.diagnostic !== "none";
     for (const obj of shapes.values()) obj.visible = false;
     for (const m of many.values()) {
@@ -802,7 +803,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     for (const m of many.values()) m.mesh.visible = m.count() > 0;
   });
 
-  let disposed = false;
   const disposeMount = (): void => {
     if (disposed) return;
     disposed = true;
