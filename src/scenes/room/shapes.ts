@@ -15,7 +15,7 @@ import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
 import { beads, door, lamp, neon, places, smoke, type Place, type RoomPart } from "./layout";
 import { dartboardMaterial } from "./dartboard";
-import { buildLampGeometries } from "./lamp";
+import { BULB_HDR_GAIN, buildLampGeometries, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces } from "./room";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 
@@ -302,8 +302,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   if (bench) showBench(bench);
   /** What glows by itself is no material either: a flat colour made brighter or darker by its own level. */
   const glow = (colour: number) => ({ material: new THREE.MeshBasicMaterial({ color: colour }), base: new THREE.Color(colour) });
-  // Luminous crisp white-warm bulb (brighter than the warm-cream shade interior so it pops in V1).
-  const bulbGlow = { material: new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), base: new THREE.Color(0xfffef8) };
+  // Bulb colour comes from config (look.lightGroups.lamp.bulb), driven >1.0 linear in draw() so ACES renders pure white.
+  const bulbGlow = glow(new THREE.Color(look.lightGroups.lamp.bulb).getHex());
   const tubeGlow = glow(new THREE.Color(look.lightGroups.neon.tube).getHex());
 
   const group = (name: string, parent: THREE.Object3D = stage.root): THREE.Group => {
@@ -315,12 +315,37 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const parts = {} as Record<RoomPart, THREE.Group>;
   for (const part of new Set<RoomPart>([...Object.values(SHAPE_PARTS), "room.smoke-in-the-room", "room.light-bake"])) parts[part] = group(part);
 
+  const scaleDartboardGeometry = (src: THREE.BufferGeometry): THREE.BufferGeometry => {
+    const row = places.find((p) => p.id === "dartboard");
+    if (!row) return src;
+    const g = src.clone();
+    g.computeBoundingBox();
+    const bb = g.boundingBox;
+    if (!bb) return g;
+    const curW = bb.max.x - bb.min.x;
+    const targetW = row.size[0];
+    if (curW <= 0 || Math.abs(targetW - curW) < 1e-4) return g;
+    const s = targetW / curW;
+    const cx = row.at[0];
+    const cy = row.at[1];
+    const pos = g.getAttribute("position");
+    for (let i = 0; i < pos.count; i++) {
+      pos.setX(i, cx + (pos.getX(i) - cx) * s);
+      pos.setY(i, cy + (pos.getY(i) - cy) * s);
+    }
+    pos.needsUpdate = true;
+    g.computeBoundingBox();
+    g.computeBoundingSphere();
+    return g;
+  };
+
   /** A copy of one object of the file, where the file put it, in the plain material (or a glow). */
   const take = (name: string, material?: THREE.Material): THREE.Mesh => {
     const from = shapes.meshes.get(name) as THREE.Mesh;
     // What stands still wears the light map when there is one and the file gave the object the map's UVs.
     const mapped = baked && LIGHT_MAPPED.includes(name) && from.geometry.getAttribute("uv") !== undefined;
-    const mesh = new THREE.Mesh(from.geometry, material ?? (mapped ? bakedFor(name) : plain));
+    const geom = name === "room.dartboard" ? scaleDartboardGeometry(from.geometry) : from.geometry;
+    const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
     mesh.name = name;
@@ -360,15 +385,14 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const swinging = group("room.lamp.swinging", parts["room.lamp"]);
   swinging.position.set(lamp.pivot[0], lamp.pivot[1], lamp.pivot[2]);
   swinging.rotation.order = "XYZ";
-  // The shade: curved enamel dome outside (the shared look's, under the one stand-in name),
-  // cleanly inset warm-lit reflector inside, and luminous white bulb (room-001).
-  const lampGeoms = buildLampGeometries(stage.tier, (shapes.meshes.get("room.lamp") as THREE.Mesh).geometry);
-  const enamel = worldMaterial("enamel", stage.tier, { space: "object", name: "room.stand-in.plain" });
-  enamel.side = THREE.FrontSide;
-  const insideGlow = {
-    material: new THREE.MeshBasicMaterial({ color: new THREE.Color(look.lightGroups.lamp.shadeInside), vertexColors: true, side: THREE.FrontSide }),
-    base: new THREE.Color(look.lightGroups.lamp.shadeInside),
-  };
+  // Optional bench query parameter (?lampRimY=1.48) for height comparison sheets; never used in play.
+  const lampRimYParam = typeof location !== "undefined" ? Number(new URLSearchParams(location.search).get("lampRimY")) : NaN;
+  const lampRimY = Number.isFinite(lampRimYParam) && lampRimYParam >= 1.3 && lampRimYParam <= 1.7 ? lampRimYParam : lamp.drawn.rimY;
+  // The shade: level rounded-bowl glossy enamel dome outside, HDR warm-lit reflector inside, smooth luminous bulb (room-001).
+  const lampGeoms = buildLampGeometries(stage.tier, (shapes.meshes.get("room.lamp") as THREE.Mesh).geometry, lampRimY);
+  const enamel = lampShadeMaterial(stage.tier, lampRimY);
+  const enamelUniforms = (enamel as unknown as { uniforms: { uLampLevel: { value: number } } }).uniforms;
+  const insideGlow = lampInsideMaterial(lampRimY);
   const outerShade = take("room.lamp", enamel);
   outerShade.geometry = lampGeoms.outer;
   const inside = take("room.lamp", insideGlow.material);
@@ -474,10 +498,12 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.neonLevel.value = neonLevel;
     bakedUniforms.flagged.value = flagged ? 1 : 0;
     flagMaterial(enamel, flagged);
+    enamelUniforms.uLampLevel.value = lampLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame);
-    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, 1, lampLevel));
-    insideGlow.material.color.copy(flagged ? flagColour : insideGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.shadeInsideWhenOff, 1, lampLevel));
+    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
+    insideGlow.uniforms.uLampLevel.value = lampLevel;
+    insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, frame, hz);
   };

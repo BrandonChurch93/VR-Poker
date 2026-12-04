@@ -2,7 +2,7 @@
 // Pure integer/math RGBA DataTexture (no HTML Canvas): deterministic in Node/Vitest and browser.
 // Matches V1's vintage bristle dartboard: dark charcoal number ring with crisp cream numbers,
 // 20 alternating charcoal-black and warm-cream sectors, vintage crimson-red and dark-green
-// double/triple rings, red/green bullseye, subtle wire spider, and sisal grain.
+// double/triple rings, red/green bullseye, and sisal grain.
 import * as THREE from "three";
 import { worldMaterial, type BakedLight, type Tier } from "../../world";
 import { places } from "./layout";
