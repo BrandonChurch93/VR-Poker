@@ -1,0 +1,37 @@
+{
+  "made": "Dec 4, 2026, 3:34 PM MT",
+  "agent": "lead",
+  "commit": "8cc6465d",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "6fe3ea37a1e885494b18c815c8b24f3c5f1712f5f9dd5ab3721b8edc184872bc",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "m193 stage2 proof",
+  "view": "room.v1",
+  "tier": "rough",
+  "rigOff": true,
+  "query": {
+    "lampSwingZ": "-0.60"
+  },
+  "stats": {
+    "calls": 118,
+    "triangles": 245818,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 66,
+    "textures": 58,
+    "programs": 50,
+    "perSample": {
+      "calls": 116,
+      "triangles": 245814
+    }
+  }
+}
