@@ -7,7 +7,7 @@
 //   mouseKeys           the keys of the mouse hands, for the page's How to play
 // `port` is the table as the hands meet it (./port.ts). Until src/scenes/table is fitted, the fake
 // table of ./fake-table.ts stands behind it.
-export { handsSystem, moreOf, type HandsSystem } from "./system";
+export { handsSystem, keepOut, moreOf, type HandsSystem, type TableRail } from "./system";
 export { movesSystem } from "./moves";
 export type { TablePort, ThingShape, TableLayout, PlayerCard, PastTheLine, Solid } from "./port";
 export { scriptedHands, type ScriptedHands, type ScriptStep, type ScriptedOptions } from "./sources/scripted";

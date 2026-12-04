@@ -38,6 +38,14 @@ export const HAND = {
   tipRadius: 0.0095,
   knuckleRadius: 0.0115,
   wristRadius: 0.026,
+  /** Central palm solid offset (wrist frame) and radius, keeping palm surface clear of felt & rail. */
+  palmCollider: [0, -0.012, -0.05] as Vec3,
+  palmRadius: 0.012,
+  /** Left-wrist dorsal watch colliders (stand-in band + sculpted watch case top), wrist frame. */
+  watchColliders: [
+    { at: [0, 0.018, 0.035] as Vec3, r: 0.006 },
+    { at: [0, 0.016, 0.002] as Vec3, r: 0.008 },
+  ],
 } as const;
 export const FINGER_BEND_TOTAL = HAND.bend[0] + HAND.bend[1] + HAND.bend[2];
 
@@ -206,27 +214,32 @@ export const TIP_JOINTS = [JOINT["thumb-tip"], JOINT["index-finger-tip"], JOINT[
 
 /** A rotation whose -z looks along `forward` (a bone), with -y near `palmward`. */
 const boneTurn = (forward: Vec3, palmward: Vec3): Quat => {
-  const z = scale(norm(forward), -1);
+  const f = norm(forward);
+  if (len(f) < 1e-9) return [0, 0, 0, 1];
+  const z = scale(f, -1);
   let x = cross(scale(palmward, -1), z);
-  if (len(x) < 1e-6) x = [1, 0, 0];
+  if (len(x) < 1e-6) {
+    const ref: Vec3 = Math.abs(z[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0];
+    x = cross(ref, z);
+  }
   x = norm(x);
   const y = cross(z, x);
   // rotation matrix columns x, y, z to a quaternion
   const m00 = x[0], m01 = y[0], m02 = z[0], m10 = x[1], m11 = y[1], m12 = z[1], m20 = x[2], m21 = y[2], m22 = z[2];
   const tr = m00 + m11 + m22;
   if (tr > 0) {
-    const s = Math.sqrt(tr + 1) * 2;
+    const s = Math.sqrt(Math.max(1e-12, tr + 1)) * 2;
     return [(m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s, s / 4];
   }
   if (m00 > m11 && m00 > m22) {
-    const s = Math.sqrt(1 + m00 - m11 - m22) * 2;
+    const s = Math.sqrt(Math.max(1e-12, 1 + m00 - m11 - m22)) * 2;
     return [s / 4, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s];
   }
   if (m11 > m22) {
-    const s = Math.sqrt(1 + m11 - m00 - m22) * 2;
+    const s = Math.sqrt(Math.max(1e-12, 1 + m11 - m00 - m22)) * 2;
     return [(m01 + m10) / s, s / 4, (m12 + m21) / s, (m02 - m20) / s];
   }
-  const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
+  const s = Math.sqrt(Math.max(1e-12, 1 + m22 - m00 - m11)) * 2;
   return [(m02 + m20) / s, (m12 + m21) / s, s / 4, (m10 - m01) / s];
 };
 

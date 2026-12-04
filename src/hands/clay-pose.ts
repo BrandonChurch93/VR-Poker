@@ -6,6 +6,7 @@
 import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
+import { qSafe } from "./math";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -48,8 +49,13 @@ export function poseClayHand(
   for (const [name, b] of Object.entries(bones)) {
     b.quaternion.copy(restQ[name]);
   }
-  root.position.set(wrist.p[0], wrist.p[1], wrist.p[2]);
-  root.quaternion.set(wrist.q[0], wrist.q[1], wrist.q[2], wrist.q[3]);
+  const safeQ = qSafe(wrist.q);
+  root.position.set(
+    Number.isFinite(wrist.p[0]) ? wrist.p[0] : 0,
+    Number.isFinite(wrist.p[1]) ? wrist.p[1] : 0,
+    Number.isFinite(wrist.p[2]) ? wrist.p[2] : 0,
+  );
+  root.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
   root.updateMatrixWorld(true);
 
   const rotateBoneWristAxis = (boneName: string, wristAxis: Vec3, angleRad: number) => {

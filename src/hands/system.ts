@@ -8,7 +8,7 @@ import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { closeLimits, gripFor, type Grip } from "./grips";
-import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
+import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
@@ -18,8 +18,20 @@ import { handsTuning as T } from "./tuning";
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 
+export interface TableRail {
+  feltRadius: number;
+  railRise: number;
+}
+
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
-export const keepOut = (wrist: Vec3, offsets: { d: Vec3; r: number }[], feltY: number, tableRadius: number, solids: Solid[]): { p: Vec3; moved: boolean } => {
+export const keepOut = (
+  wrist: Vec3,
+  offsets: { d: Vec3; r: number }[],
+  feltY: number,
+  tableRadius: number,
+  solids: Solid[],
+  rail?: TableRail,
+): { p: Vec3; moved: boolean } => {
   let p = wrist;
   let moved = false;
   for (let pass = 0; pass < 4; pass++) {
@@ -27,12 +39,16 @@ export const keepOut = (wrist: Vec3, offsets: { d: Vec3; r: number }[], feltY: n
     let deepest = 0;
     for (const o of offsets) {
       const c = add(p, o.d);
-      // the table: a round slab under the felt
-      if (Math.hypot(c[0], c[2]) <= tableRadius && c[1] - o.r < feltY && c[1] > feltY - 0.04) {
-        const depth = feltY - (c[1] - o.r);
-        if (depth > deepest) {
-          deepest = depth;
-          push = [0, depth, 0];
+      const r = Math.hypot(c[0], c[2]);
+      // the table: a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)
+      if (r <= tableRadius) {
+        const surfaceY = rail && r > rail.feltRadius ? feltY + rail.railRise : feltY;
+        if (c[1] - o.r < surfaceY && c[1] > feltY - 0.08) {
+          const depth = surfaceY - (c[1] - o.r);
+          if (depth > deepest) {
+            deepest = depth;
+            push = [0, depth, 0];
+          }
         }
       }
       for (const s of solids) {
@@ -112,8 +128,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
-    st.tracked = input.tracked;
-    if (!input.tracked) {
+    const validPos = Number.isFinite(input.wrist.p[0]) && Number.isFinite(input.wrist.p[1]) && Number.isFinite(input.wrist.p[2]);
+    st.tracked = input.tracked && validPos;
+    if (!st.tracked) {
       // The source lost the hand: the last pose stays and nothing is let go.
       m.v = [0, 0, 0];
       m.w = [0, 0, 0];
@@ -145,7 +162,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const hz = ctx.clock.tickHz;
     const layout = port.layout(world);
     const before = m.real;
-    m.real = copyPose(input.wrist);
+    m.real = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
     const gp = pinchPointLocal(side);
     m.v = tidy3(scale(sub(toRoom(m.real, gp), toRoom(before, gp)), hz));
     const turn = qMul(m.real.q, qConj(before.q));
@@ -237,9 +254,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, st.pinch, st.curl);
     const offsets: { d: Vec3; r: number }[] = [
       { d: [0, 0, 0], r: HAND.wristRadius },
+      { d: rot(m.real.q, HAND.palmCollider), r: HAND.palmRadius },
       ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
       ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
     ];
+    if (side === "left") {
+      for (const wc of HAND.watchColliders) offsets.push({ d: rot(m.real.q, wc.at), r: wc.r });
+    }
     if (st.holds !== null) {
       if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
     }
@@ -247,7 +268,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const gap = sub(m.real.p, st.wrist.p);
     const most = T.catchUpMetresPerSecond / hz;
     const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids);
+    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     m.blocked = kept.moved;

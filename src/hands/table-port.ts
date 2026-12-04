@@ -133,7 +133,7 @@ export const realTablePort = (): TablePort => {
     return out;
   };
   const port: TablePort = {
-    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
+    layout: (): TableLayout => ({ feltY: TABLE.feltY, tableRadius: TABLE.radius, lineRadius: LINE.radius, feltRadius: TABLE.feltRadius, railRise: TABLE.railRise, menEyes: { Sal: eyesOf("Sal"), Vince: eyesOf("Vince"), Donnie: eyesOf("Donnie") } }),
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
