@@ -19,15 +19,15 @@
   ],
   [
    -115.2,
-   -104
+   -106
   ],
   [
    -100.5,
-   -86
+   -91
   ],
   [
    -88,
-   -69
+   -71
   ],
   [
    -69.6,
@@ -58,7 +58,7 @@
    170
   ]
  ],
- "heightsNote": "[the template's height times scale, Donnie's height]: chin, under the lower lip, the line of the mouth, top of the upper lip, under the nose, nose tip, the eye band kept, brow",
+ "heightsNote": "[the template's height times scale, Donnie's height]: chin, under the lower lip, the line of the mouth, top of the upper lip, under the nose, nose tip, the eye band kept, brow. The mouth's line is 91 under the eyes and the lower lip ends at 106 (read again on F3's rest panel with a ruled grid)",
  "profile": [
   [
    100,
@@ -310,9 +310,9 @@
    150
   ],
   "lip": [
-   214,
-   140,
-   125
+   205,
+   125,
+   115
   ],
   "hair": [
    64,
@@ -395,14 +395,14 @@
    "at": [
     0,
     -45,
-    -95
+    -97
    ],
    "radius": [
-    27,
+    30,
     16,
-    7
+    8
    ],
-   "strength": 0.85
+   "strength": 0.9
   },
   {
    "colour": "nose",
@@ -424,150 +424,157 @@
   "brow_R": {
    "line": [
     [
-     -19,
-     25
+     -20,
+     28
     ],
     [
      -35,
-     28
+     30
     ],
     [
      -50,
-     29.5
+     31
     ],
     [
-     -65,
-     28
+     -62,
+     30
     ],
     [
-     -78,
-     23
+     -72,
+     26
     ],
     [
-     -86,
-     18
+     -80,
+     20
+    ],
+    [
+     -84,
+     16
     ]
    ],
    "half": [
-    7.5,
-    7.5,
-    7,
-    6,
+    5.5,
+    5.5,
+    5,
     4.5,
-    1.5
+    3.5,
+    2.5,
+    1.2
    ],
-   "thick": 3.5,
-   "groove": 0.15,
-   "strands": 4,
+   "thick": 3.2,
+   "groove": 0.0,
+   "strands": 3,
    "lean": 0.7,
-   "endRound": 0.1
+   "endRound": 0.06,
+   "across": {
+    "periodMm": 3.4,
+    "deep": 0.16,
+    "slantMm": -3.0
+   }
   },
   "brow_L": {
    "line": [
     [
-     19,
-     25
+     20,
+     28
     ],
     [
      35,
-     28
+     30
     ],
     [
      50,
-     29.5
+     31
     ],
     [
-     65,
-     28
+     62,
+     30
     ],
     [
-     78,
-     23
+     72,
+     26
     ],
     [
-     86,
-     18
+     80,
+     20
+    ],
+    [
+     84,
+     16
     ]
    ],
    "half": [
-    7.5,
-    7.5,
-    7,
-    6,
+    5.5,
+    5.5,
+    5,
     4.5,
-    1.5
+    3.5,
+    2.5,
+    1.2
    ],
-   "thick": 3.5,
-   "groove": 0.15,
-   "strands": 4,
+   "thick": 3.2,
+   "groove": 0.0,
+   "strands": 3,
    "lean": 0.7,
-   "endRound": 0.1
+   "endRound": 0.06,
+   "across": {
+    "periodMm": 3.4,
+    "deep": 0.16,
+    "slantMm": 3.0
+   }
   },
   "mustache": {
+   "note": "one half, from the parting out to the hanging end (F3, ruled grid); the other half is its twin",
+   "mirror": true,
    "line": [
     [
-     -57,
-     -100
-    ],
-    [
-     -51,
-     -91
-    ],
-    [
-     -43,
-     -84
-    ],
-    [
-     -30,
-     -79
-    ],
-    [
-     -15,
-     -76.5
-    ],
-    [
-     0,
-     -75
+     1.5,
+     -71.5
     ],
     [
      15,
-     -76.5
+     -71.5
     ],
     [
-     30,
-     -79
+     28,
+     -73.5
     ],
     [
-     43,
-     -84
+     40,
+     -78
     ],
     [
-     51,
-     -91
+     48,
+     -85
     ],
     [
-     57,
-     -100
+     53,
+     -93
+    ],
+    [
+     55.5,
+     -101
     ]
    ],
    "half": [
-    2.5,
-    6.5,
-    9.5,
-    11,
-    10.5,
-    9,
-    10.5,
-    11,
-    9.5,
-    6.5,
-    2.5
+    8.5,
+    8.5,
+    8,
+    7,
+    5.5,
+    4.2,
+    2.8
    ],
-   "thick": 7.5,
-   "groove": 0.12,
-   "strands": 5,
+   "thick": 5.0,
+   "groove": 0.0,
+   "strands": 3,
    "lean": 0.35,
-   "endRound": 0.08,
+   "endRound": 0.05,
+   "across": {
+    "periodMm": 4.0,
+    "deep": 0.14,
+    "slantMm": 1.5
+   },
    "rideLine": {
     "halfSpanMm": 34,
     "places": 18,
@@ -824,86 +831,147 @@
   ],
   "dropInsideMm": 9,
   "fringe": {
-   "tips": [
-    [
-     -74,
-     84
-    ],
-    [
-     -57,
-     76
-    ],
-    [
-     -40,
-     71
-    ],
-    [
-     -22,
-     77
-    ],
-    [
-     -4,
-     69
-    ],
-    [
-     14,
-     77
-    ],
-    [
-     32,
-     71
-    ],
-    [
-     50,
-     75
-    ],
-    [
-     68,
-     82
-    ]
+   "note": "each lock from its root under the roll to its tip on the forehead [x, height], read off F3; bend bows it sideways; layer lifts every other one so they overlap",
+   "locks": [
+    {
+     "root": [
+      -50,
+      106
+     ],
+     "tip": [
+      -81,
+      72
+     ],
+     "width": 14,
+     "bend": -4,
+     "layer": 0
+    },
+    {
+     "root": [
+      -34,
+      106
+     ],
+     "tip": [
+      -68,
+      75
+     ],
+     "width": 13,
+     "bend": -4,
+     "layer": 1
+    },
+    {
+     "root": [
+      -16,
+      106
+     ],
+     "tip": [
+      -52,
+      70
+     ],
+     "width": 13,
+     "bend": -4,
+     "layer": 0
+    },
+    {
+     "root": [
+      -2,
+      105
+     ],
+     "tip": [
+      -15,
+      69
+     ],
+     "width": 12,
+     "bend": -2,
+     "layer": 1
+    },
+    {
+     "root": [
+      12,
+      105
+     ],
+     "tip": [
+      40,
+      72
+     ],
+     "width": 15,
+     "bend": 4,
+     "layer": 0
+    },
+    {
+     "root": [
+      30,
+      105
+     ],
+     "tip": [
+      64,
+      74
+     ],
+     "width": 13,
+     "bend": 4,
+     "layer": 1
+    },
+    {
+     "root": [
+      48,
+      105
+     ],
+     "tip": [
+      80,
+      75
+     ],
+     "width": 13,
+     "bend": 4,
+     "layer": 0
+    }
    ],
-   "roots": [
-    [
-     -52,
-     108
-    ],
-    [
-     -40,
-     109
-    ],
-    [
-     -28,
-     110
-    ],
-    [
-     -15,
-     110
-    ],
-    [
-     -2,
-     110
-    ],
-    [
-     10,
-     110
-    ],
-    [
-     23,
-     110
-    ],
-    [
-     36,
-     109
-    ],
-    [
-     50,
-     108
-    ]
-   ],
-   "rootHalf": 9,
+   "taper": 1.6,
+   "liftRootMm": 7,
+   "liftTipMm": 2.0,
+   "layerMm": 1.5,
    "thick": 3.2,
-   "lift": 4
-  }
+   "groove": 0.2,
+   "strands": 5
+  },
+  "ear": {
+   "centre": [
+    146,
+    -28
+   ],
+   "radius": [
+    34,
+    44
+   ],
+   "fadeShare": 0.2,
+   "underMm": 1.0,
+   "zTop": 11,
+   "zLow": -68,
+   "frontDepthMm": 116
+  },
+  "edge": {
+   "thickMm": 5,
+   "growPerMm": 0.6,
+   "sinkMm": 4
+  },
+  "sideburn": {
+   "thickMm": 4,
+   "topMm": 8,
+   "backDepthMm": 150,
+   "lowMm": -40
+  },
+  "rollFromMm": 96,
+  "rollFullMm": 101,
+  "dome": [
+   [
+    0.72,
+    1.2
+   ],
+   [
+    0.4,
+    2.0
+   ]
+  ],
+  "lumpMm": 1.2
  },
  "eye": {
   "pupilDeg": 11,
@@ -951,16 +1019,16 @@
    "gumsRatio": 0.3,
    "pieceGrid": {
     "brow_R": [
-     26,
+     30,
      9
     ],
     "brow_L": [
-     26,
+     30,
      9
     ],
     "mustache": [
      64,
-     17
+     9
     ]
    },
    "hairGrid": [
@@ -968,8 +1036,8 @@
     76
    ],
    "fringeGrid": [
-    7,
-    5
+    10,
+    7
    ],
    "eyeSegments": 24
   },
@@ -987,8 +1055,8 @@
      5
     ],
     "mustache": [
-     28,
-     9
+     16,
+     5
     ]
    },
    "hairGrid": [
@@ -996,8 +1064,8 @@
     34
    ],
    "fringeGrid": [
-    4,
-    3
+    5,
+    4
    ],
    "eyeSegments": 12
   }
@@ -1053,7 +1121,7 @@
   "fullToMm": 120,
   "noneFromMm": 190,
   "earFromMm": 112,
-  "earKeep": 0.9
+  "earKeep": 1.0
  },
  "neck": {
   "note": "the body's own neck is a column 71 mm in radius whose middle sits here (to the side, to the back) once the head is on its mount; the template's neck is drawn inside it",
@@ -1102,14 +1170,199 @@
   ],
   "fromDepthMm": 70,
   "fullDepthMm": 105,
-  "outsideMm": 92
+  "outsideMm": 92,
+  "depth": {
+   "note": "P3: the ear runs from 116 to 175 behind the cornea; the template's is shorter and further forward",
+   "outsideFromMm": 104,
+   "outsideFullMm": 113,
+   "fromMm": 98,
+   "gain": 1.55,
+   "shiftMm": 5
+  }
  },
  "lids": {
   "closeHarder": {
    "eyeBlinkLeft": 1.1,
    "eyeBlinkRight": 1.1
   },
-  "upperMovesOverMm": 3.0
+  "upperMovesOverMm": 3.0,
+  "meetAcrossR": 0.8,
+  "overlapMm": 0.8,
+  "closeMost": 1.6,
+  "restBlink": 0.18,
+  "note": "closeHarder: the upper lid's travel in a blink times this; then, column by column across the eye, the upper lid's edge is carried on until it lies overlapMm under the lower lid's (never more than closeMost times its travel). restBlink: this share of a blink is his face at rest (F3: the upper lid lies on the iris)"
  },
- "mouthLineMm": -86
+ "mouthLineMm": -91,
+ "sculpt": [
+  {
+   "what": "cheek, fuller and rounder",
+   "at": [
+    58,
+    -20,
+    -58
+   ],
+   "radius": [
+    24,
+    30,
+    24
+   ],
+   "push": [
+    1.5,
+    -6.5,
+    0
+   ],
+   "both": true
+  },
+  {
+   "what": "side of the nose drawn back so the tip stands as a ball",
+   "at": [
+    22,
+    -58,
+    -40
+   ],
+   "radius": [
+    5.5,
+    10,
+    10
+   ],
+   "push": [
+    0,
+    6,
+    0
+   ],
+   "both": true
+  },
+  {
+   "what": "the ball of the nose, rounder each side of the middle",
+   "at": [
+    9,
+    -66,
+    -43
+   ],
+   "radius": [
+    6,
+    8,
+    8
+   ],
+   "push": [
+    1.0,
+    -2.0,
+    -1.0
+   ],
+   "both": true
+  },
+  {
+   "what": "lower lip fuller",
+   "at": [
+    0,
+    -44,
+    -99
+   ],
+   "radius": [
+    20,
+    9,
+    6
+   ],
+   "push": [
+    0,
+    -3.5,
+    -1.0
+   ]
+  },
+  {
+   "what": "under the chin, the soft second chin",
+   "at": [
+    0,
+    -20,
+    -158
+   ],
+   "radius": [
+    38,
+    26,
+    12
+   ],
+   "push": [
+    0,
+    -5,
+    -4
+   ]
+  }
+ ],
+ "sculptNote": "clay put on and taken off, as numbers: at [x, y, z] (y is minus toward his front), each lobe moves the space round it by push, fading over radius; 'both' does the same on the other side",
+ "claySmooth": {
+  "note": "the skin is smoothed this many rounds (each a step in and a step out, so it keeps its size); nothing moves within eyeKeepR eyeball radii of an eye; 'keep' holds back a share at the lips' line, the under side of the nose and the ears",
+  "rounds": 30,
+  "lambda": 0.5,
+  "mu": -0.52,
+  "eyeKeepR": 1.35,
+  "eyeFadeR": 0.5,
+  "keep": [
+   {
+    "at": [
+     0,
+     -42,
+     -91
+    ],
+    "radius": [
+     40,
+     14,
+     5
+    ],
+    "share": 0.9
+   },
+   {
+    "at": [
+     0,
+     -55,
+     -54
+    ],
+    "radius": [
+     22,
+     14,
+     6
+    ],
+    "share": 0.5
+   },
+   {
+    "at": [
+     118,
+     125,
+     -28
+    ],
+    "radius": [
+     12,
+     40,
+     50
+    ],
+    "share": 0.85,
+    "both": true
+   }
+  ]
+ },
+ "lipsOffTeeth": {
+  "box": {
+   "xHalf": 75,
+   "zLow": -150,
+   "zTop": -40,
+   "yBack": 25
+  },
+  "rounds": 4,
+  "tolMm": 0.15,
+  "clearMm": 0.5,
+  "sigmaMm": 6,
+  "restClearMm": 0.5,
+  "softMostMm": 4.0,
+  "shares": [
+   1.0,
+   0.85,
+   0.7,
+   0.55,
+   0.4,
+   0.3,
+   0.2,
+   0.1
+  ],
+  "note": "box: the skin that may be carried; a tooth point deeper than tolMm inside skin is a fault; the skin is pushed clearMm past it with a spread of sigmaMm, up to rounds times; a shape that would need more than softMostMm of push is held back to the largest of shares that needs less"
+ },
+ "tongueOutOpensJaw": 0.3
 }

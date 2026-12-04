@@ -160,7 +160,23 @@ def make_warp(T):
         ax_ = np.abs(P[:, 0])
         out_ = np.maximum(ax_ - wd["earFromMm"], 0.0)
         P[:, 0] = np.sign(P[:, 0]) * (ax_ - out_ * (1 - wd["earKeep"]))
+        # ... and are longer from front to back (P3: 116 to 175 behind the cornea)
+        ed = eh["depth"]
+        we = smooth01((np.abs(P[:, 0]) - ed["outsideFromMm"]) / (ed["outsideFullMm"] - ed["outsideFromMm"])) * smooth01((P[:, 1] - 60.0) / 30.0)
+        P[:, 1] = P[:, 1] + we * (ed["shiftMm"] + (ed["gain"] - 1) * np.maximum(P[:, 1] - ed["fromMm"], 0.0))
         return P
+
+    def sculpt(P):
+        """clay put on and taken off by hand, written down: each lobe moves the space around a place by `push`,
+        fading with distance. It moves space, not points, so every shape goes through it too."""
+        out = np.array(P, float)
+        for lobe in D.get("sculpt", []):
+            c = np.array(lobe["at"], float); r = np.array(lobe["radius"], float); push = np.array(lobe["push"], float)
+            for sgn in ((1, -1) if lobe.get("both") else (1,)):
+                m = np.array([sgn, 1, 1])
+                w = np.exp(-0.5 * (((P - c * m) / r) ** 2).sum(1))
+                out += w[:, None] * (push * m)[None]
+        return out
 
     P1 = p1(V)
     src, dst, kind = [], [], []
@@ -210,10 +226,143 @@ def make_warp(T):
     rbf = Rbf(src[keep], dst[keep], ridge=D["rbfRidge"])
 
     def warp(Pm):
-        return rbf(p1(np.asarray(Pm) * 1000.0 * S))
+        return sculpt(rbf(p1(np.asarray(Pm) * 1000.0 * S)))
     fitted = {k: int(sum(1 for i in keep if kind[i] == k)) for k in sorted(set(kind))}
     fitted["templateHalfWidths"] = {str(int(z)): round(float(h), 1) for z, h in zip(lv, have)}
     return warp, fitted
+
+
+
+def edges_of(polys):
+    E = {}
+    for p in polys:
+        for a, b in zip(p, p[1:] + p[:1]):
+            k = (a, b) if a < b else (b, a)
+            E[k] = E.get(k, 0) + 1
+    return np.array(list(E.keys())), np.array(list(E.values()))
+
+
+def clay_smooth(P, polys, part, eyeC):
+    """The template's hard planes are worked over as clay is: the skin is smoothed (in a way that keeps its size)
+    everywhere but round the eyes, at the lips' meeting line, on the ears and at its open edges."""
+    cs = D["claySmooth"]
+    n = len(P)
+    skin = part == "skin"
+    E, cnt = edges_of(polys)
+    ok = skin[E[:, 0]] & skin[E[:, 1]]
+    hold = np.zeros(n, bool)
+    hold[E[~ok].ravel()] = True                     # joined to the mouth's lining
+    hold[E[cnt == 1].ravel()] = True                # open edges
+    E = E[ok]
+    deg = np.maximum(np.bincount(E.ravel(), minlength=n).astype(float), 1.0)
+    w = skin.astype(float)
+    w[hold] = 0.0
+    for c in eyeC:
+        w *= smooth01((np.linalg.norm(P - c, axis=1) - cs["eyeKeepR"] * R_EYE) / (cs["eyeFadeR"] * R_EYE))
+    for k in cs["keep"]:
+        c = np.array(k["at"], float); r = np.array(k["radius"], float)
+        for sgn in ((1, -1) if k.get("both") else (1,)):
+            w *= 1 - k["share"] * np.exp(-0.5 * (((P - c * np.array([sgn, 1, 1])) / r) ** 2).sum(1))
+    Q = P.copy()
+    for _ in range(cs["rounds"]):
+        for f in (cs["lambda"], cs["mu"]):
+            L = np.zeros_like(Q)
+            np.add.at(L, E[:, 0], Q[E[:, 1]]); np.add.at(L, E[:, 1], Q[E[:, 0]])
+            Q += f * w[:, None] * (L / deg[:, None] - Q)
+    return Q
+
+
+def head_tris(polys, part):
+    hp = np.isin(part, ["skin", "mouth_interior"])
+    lin = part == "mouth_interior"
+    tris, lining = [], []
+    for p in polys:
+        if all(hp[i] for i in p):
+            for k in range(1, len(p) - 1):
+                tris.append((p[0], p[k], p[k + 1])); lining.append(all(lin[i] for i in p))
+    return tris, np.array(lining)
+
+
+def out_of_lining(P, polys, part, clear):
+    """at rest no tooth, gum or tongue point may sit inside the head's tissue (the template's roots do): each is
+    brought to the open side of the surface nearest it."""
+    tris, lining = head_tris(polys, part)
+    bvh = BVHTree.FromPolygons([Vector(v) for v in P], tris)
+    inner = np.where(np.isin(part, ["teeth_upper", "teeth_lower", "gums", "tongue"]))[0]
+    moved = 0
+    for _ in range(3):
+        for i in inner:
+            hit, n, fi, dist = bvh.find_nearest(Vector(P[i]))
+            if -float((Vector(P[i]) - hit).dot(n)) > -clear * 0.5:
+                P[i] = np.array(hit) + np.array(n) * clear
+                moved += 1
+    return moved
+
+
+class LipsOffTeeth:
+    """In no shape may a tooth, the gums or the tongue come through a lip or cheek. Where one would by a little,
+    the skin there is carried out past it (a soft push that fades with distance), so the lip lies on the tooth.
+    Where a shape drives a lip far through the teeth (the template's lip rolls do), the whole shape is held back
+    to the largest share at which a soft push is enough."""
+
+    def __init__(self, P, polys, part):
+        self.lo = lo = D["lipsOffTeeth"]
+        self.P = P
+        self.tris, self.lining = head_tris(polys, part)
+        self.inner = np.where(np.isin(part, ["teeth_upper", "teeth_lower", "gums", "tongue"]))[0]
+        b = lo["box"]
+        self.mov = np.where((part == "skin") & (np.abs(P[:, 0]) < b["xHalf"]) & (P[:, 2] > b["zLow"]) & (P[:, 2] < b["zTop"]) & (P[:, 1] < b["yBack"]))[0]
+        self.report = {}
+
+    def push(self, d):
+        """returns the shape with the skin carried off the teeth, the largest push, and the points still inside."""
+        lo, P, mov, inner = self.lo, self.P, self.mov, self.inner
+        d = d.copy()
+        pushed = 0.0; left = 0
+        for it in range(lo["rounds"] + 1):
+            Q = P + d
+            bvh = BVHTree.FromPolygons([Vector(v) for v in Q], self.tris)
+            H, Dr, A = [], [], []
+            for i in inner:
+                hit, n, fi, dist = bvh.find_nearest(Vector(Q[i]))
+                dep = -float((Vector(Q[i]) - hit).dot(n))
+                if dep > lo["tolMm"] and not self.lining[fi]:
+                    v = Q[i] - np.array(hit)
+                    H.append(np.array(hit)); Dr.append(v / max(np.linalg.norm(v), 1e-6)); A.append(dep + lo["clearMm"])
+            left = len(H)
+            if not H or it == lo["rounds"]:
+                break
+            H, Dr, A = np.array(H), np.array(Dr), np.array(A)
+            pushed = max(pushed, float(A.max()))
+            if pushed > lo["softMostMm"]:
+                break
+            Qm = Q[mov]
+            best = np.zeros(len(mov)); disp = np.zeros((len(mov), 3))
+            for a in range(0, len(H), 400):
+                dist = np.linalg.norm(Qm[:, None] - H[None, a:a + 400], axis=2)
+                wgt = np.exp(-0.5 * (dist / lo["sigmaMm"]) ** 2) * A[None, a:a + 400]
+                j = wgt.argmax(1); wj = wgt[np.arange(len(mov)), j]
+                better = wj > best
+                best[better] = wj[better]; disp[better] = Dr[a + j[better]] * wj[better, None]
+            d[mov] += disp
+        return d, pushed, left
+
+    def active(self, d):
+        return max(np.abs(d[self.mov]).max(), np.abs(d[self.inner]).max()) >= 0.3
+
+    def settle(self, name, make):
+        """make(share) gives the shape at a share of its full move; the largest share that settles is kept."""
+        for share in self.lo["shares"]:
+            d = make(share)
+            if not self.active(d):
+                return d
+            d2, pushed, left = self.push(d)
+            if left == 0 and pushed <= self.lo["softMostMm"]:
+                if pushed > 0 or share < 1:
+                    self.report[name] = dict(pushedMm=round(pushed, 2), shareKept=share)
+                return d2
+        self.report[name] = dict(pushedMm=round(pushed, 2), shareKept=0.0, pointsStillInside=left)
+        return make(0.0)
 
 
 def build_core(T):
@@ -224,6 +373,7 @@ def build_core(T):
     keep = np.where((part != "eye_L") & (part != "eye_R"))[0]
     remap = -np.ones(len(V), int); remap[keep] = np.arange(len(keep))
     P = warp(V[keep])
+    PW = P.copy()                       # as the warp leaves it, before any working over
     part_k = part[keep]
     polys = [tuple(int(remap[i]) for i in p) for p in T["polys"] if all(remap[i] >= 0 for i in p)]
     # the tongue: the piece of "gums" in the template's tongue box
@@ -263,6 +413,8 @@ def build_core(T):
     r = np.linalg.norm(v, axis=1)
     kk = np.where(r > nk["radiusMm"], nk["radiusMm"] / np.maximum(r, 1e-6), 1.0)
     P[skin_i, :2] = ax + v * (1 + t * (kk - 1))[:, None]
+    P = clay_smooth(P, polys, part_k, eyeC)
+    P = off_eyes(P, skin_i)
     # how well the two views were met (MEASURED on the built skin)
     fit = {}
     mid = skin_i[np.abs(P[skin_i, 0]) < 0.6]
@@ -289,7 +441,7 @@ def build_core(T):
         out = np.zeros_like(P)
         if len(mv):
             Q = P.copy()
-            Q[mv] = warp(Vk[mv] + dk[mv])
+            Q[mv] = P[mv] + (warp(Vk[mv] + dk[mv]) - PW[mv])
             if name in D["lids"]["closeHarder"]:
                 # the upper lid comes a little further down than the template's, so no slit is left
                 down = (Q[mv, 2] - P[mv, 2]) < -D["lids"]["upperMovesOverMm"]
@@ -298,6 +450,54 @@ def build_core(T):
             Q = off_eyes(Q, sk, rest=P)
             out[mv] = Q[mv] - P[mv]
         shapes[name] = out
+    # the lids must meet when shut: seen from the front the upper lid's edge has to come down past the lower lid's
+    ld = D["lids"]
+    lid_rec = {}
+    for c, nm in ((eyeC[0], "eyeBlinkLeft"), (eyeC[1], "eyeBlinkRight")):
+        d = shapes[nm]
+        reg = skin_i[(np.linalg.norm(P[skin_i] - c, axis=1) < 1.5 * R_EYE) & (P[skin_i, 1] < c[1])]
+        xs = np.arange(c[0] - ld["meetAcrossR"] * R_EYE, c[0] + ld["meetAcrossR"] * R_EYE + 0.01, 1.5)
+        worst = 0.0
+        for _ in range(4):
+            Q = P + d
+            up = reg[d[reg, 2] < -ld["upperMovesOverMm"]]
+            lo = reg[(d[reg, 2] >= -ld["upperMovesOverMm"]) & (P[reg, 2] < c[2] + 1.0)]
+            k = np.ones(len(xs)); gap = np.zeros(len(xs))
+            for j, x in enumerate(xs):
+                u = up[np.abs(Q[up, 0] - x) < 1.5]; l = lo[np.abs(Q[lo, 0] - x) < 1.5]
+                if len(u) == 0 or len(l) == 0:
+                    continue
+                iu = u[np.argmin(Q[u, 2])]
+                need = Q[iu, 2] - (Q[l, 2].max() - ld["overlapMm"])
+                gap[j] = need - ld["overlapMm"]
+                if need > 0:
+                    k[j] = min(ld["closeMost"], 1 + need / max(P[iu, 2] - Q[iu, 2], 1e-6))
+            worst = max(worst, float(gap.max()))
+            if k.max() <= 1.0:
+                break
+            k = np.maximum(k, np.r_[k[1:], 1.0]); k = np.maximum(k, np.r_[1.0, k[:-1]])
+            k = np.convolve(np.r_[k[0], k, k[-1]], [0.25, 0.5, 0.25], mode="valid")
+            d[up] *= np.interp(Q[up, 0], xs, k)[:, None]
+            Qn = off_eyes(P + d, up, rest=P)
+            d[up] = Qn[up] - P[up]
+        lid_rec[nm] = dict(widestGapBeforeMm=round(worst, 2))
+    fitted["lidsMeet"] = lid_rec
+    # at rest his upper lids lie on the iris (F3): a share of the blink is the rest; a blink at 1 still shuts
+    a = ld["restBlink"]
+    if a:
+        P2 = P + a * (shapes["eyeBlinkLeft"] + shapes["eyeBlinkRight"])
+        for nm, d in shapes.items():
+            if nm in ("eyeBlinkLeft", "eyeBlinkRight"):
+                d *= (1 - a)
+            mv = skin_i[np.linalg.norm(d[skin_i], axis=1) > 0]
+            if len(mv):
+                Q = off_eyes(P2 + d, mv, rest=P2)
+                d[mv] = Q[mv] - P2[mv]
+        P = P2
+    fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
+    lips = LipsOffTeeth(P, polys, part_k)
+    for nm in list(shapes):
+        shapes[nm] = lips.settle(nm, lambda sh, d=shapes[nm]: d * sh)
     # tongue moves of our own (the template has none): out, tip up, back up
     ti = np.where(tongue)[0]
     tb = SPEECH["tongue"]
@@ -307,14 +507,21 @@ def build_core(T):
         o = np.zeros_like(P)
         o[ti] = np.array(mv)[None] * 1000.0 * S * wt[:, None]
         own[nm] = o
-    shapes["tongueOut"] = own["tongueOut"]
+    # a tongue comes out of an open mouth: the shape opens the jaw by the least share that lets it past the teeth
+    jaw_share = {}
+    def tongue_out(sh):
+        jaw_share["kept"] = D["tongueOutOpensJaw"] + (1 - sh)
+        return own["tongueOut"] + jaw_share["kept"] * shapes["jawOpen"]
+    shapes["tongueOut"] = lips.settle("tongueOut", tongue_out)
+    fitted["tongueOutOpensJawBy"] = round(jaw_share["kept"], 2)
     for name, mix in SPEECH["mixes"].items():
         o = np.zeros_like(P)
         for k, w in mix.items():
             o += w * (own[k] if k in own and k != "tongueOut" else shapes[k])
-        shapes[name] = o
+        shapes[name] = lips.settle(name, lambda sh, o=o: o * sh)
     names = templates.shape_names(CFG, "Donnie")
     shapes = {n: shapes[n] for n in names}
+    fitted["lipsCarriedOffTeeth"] = lips.report
     return dict(P=P, polys=polys, part=part_k, shapes=shapes, eyeC=eyeC, fitted=fitted, names=names)
 
 
@@ -402,6 +609,9 @@ def lay_piece(skin, spec, nu, nv):
                 hit, n, fi, _ = skin.nearest((x, -60.0, z))
             edge = (1 - v ** 4) ** 0.5 * (1 - (1 - e) ** 3)
             groove = 1 + spec["groove"] * math.cos(math.pi * spec["strands"] * (v + 0.13 * math.sin(i * 0.9)))
+            if "across" in spec and spec["across"]["periodMm"] >= 3 * seg[-1] / nu:        # strands that run across the strip (a combed mustache, brow hairs)
+                ac = spec["across"]
+                groove *= 1 + ac["deep"] * math.cos(2 * math.pi * (us[i] + ac.get("slantMm", 0.0) * v) / ac["periodMm"])
             t = spec["thick"] * edge * groove
             if j in (0, nv - 1) or i in (0, nu - 1):
                 t = -spec.get("tuck", 0.8)
@@ -416,12 +626,25 @@ def lay_piece(skin, spec, nu, nv):
     return verts, outward(verts, faces, np.array([0, -1.0, 0])), binds
 
 
+def lay_pieces(skin, spec, nu, nv):
+    """one strip, or with `mirror` the strip and its twin across the middle line, as one piece."""
+    V, F, binds = lay_piece(skin, spec, nu, nv)
+    if spec.get("mirror"):
+        twin = dict(spec); twin["line"] = [[-x, z] for x, z in spec["line"]]
+        V2, F2, b2 = lay_piece(skin, twin, nu, nv)
+        F = F + [tuple(i + len(V) for i in f) for f in F2]
+        V = np.vstack([V, V2]); binds = binds + b2
+    return V, F, binds
+
+
 def ride_line(skin, spec, V):
     """A piece that must not stretch (the mustache) is not stuck point by point: it follows a short row of
     places on the upper lip under its own middle line, each of its points taking a smooth mix of the places
     beside it. Its ends, hanging past the corners of the mouth, go with the last places of the row."""
     rl = spec["rideLine"]
     line = np.array(spec["line"], float)
+    if spec.get("mirror"):
+        line = np.vstack([line[::-1] * np.array([-1, 1]), line])
     xs = np.linspace(-rl["halfSpanMm"], rl["halfSpanMm"], rl["places"])
     zs = np.interp(xs, line[:, 0], line[:, 1]) + rl.get("liftMm", 0.0)
     anchors = []
@@ -451,59 +674,135 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
 
 # ------------------------------------------------------------------------ hair
 def build_hair(nth, nz, skin):
-    H = np.array(D["hair"]["slices"], float)          # z, halfwidth, front depth, back depth
+    """The hair as one shell. Over the forehead and crown it is the outline measured on both sheets (a rounded
+    section at each height). At the temple, the sideburn, round the ear and down the mullet its edge is the
+    hairline of P3: there each section starts on the skin at the measured depth with a thick rounded clay edge,
+    then stands off the skull by a thickness that grows going back, and lies flat under the ear."""
+    hp = D["hair"]
+    H = np.array(hp["slices"], float)          # z, halfwidth, front depth, back depth
     H = H[np.argsort(H[:, 0])]
     zs = np.linspace(H[-1, 0], H[0, 0], nz)
-    # put more rows where the front depth jumps (the under side of the roll)
     a = np.interp(zs, H[:, 0], H[:, 1]); f = np.interp(zs, H[:, 0], H[:, 2]); b = np.interp(zs, H[:, 0], H[:, 3])
-    f = f - R_EYE + DSHIFT; b = b - R_EYE + DSHIFT     # depth from the cornea -> y
-    th = np.linspace(0, 2 * math.pi, nth, endpoint=False)
-    verts = []
+    off = -R_EYE + DSHIFT                      # depth from the cornea -> y
+    half = nth // 2
+    n_wall = 2; n_bev = max(3, round(0.09 * half)); n_front = round(0.36 * half); n_back = half - n_wall - n_bev - n_front
+    ear = hp["ear"]; edge = hp["edge"]
+
+    def skull(depth, z):
+        """half width of the head at this depth and height, the ear left out."""
+        if z < ear["zTop"] + 6 and z > ear["zLow"] - 6 and depth > ear["frontDepthMm"] - 4:
+            depth = ear["frontDepthMm"] - 4
+        hit, n, fi, _ = skin.bvh.ray_cast(Vector((400.0, depth + off, z)), Vector((-1, 0, 0)))
+        return float(hit[0]) if hit is not None else None
+
+    def thick(depth, z, f0):
+        t = edge["thickMm"] + edge["growPerMm"] * max(depth - f0 - edge["thickMm"], 0.0)
+        rho = math.hypot((depth - ear["centre"][0]) / ear["radius"][0], (z - ear["centre"][1]) / ear["radius"][1])
+        t = min(t, ear["underMm"] + 60.0 * float(smooth01((rho - 1.0) / ear["fadeShare"])))
+        sb = hp["sideburn"]
+        t = min(t, sb["thickMm"] + 60.0 * float(smooth01((z - sb["topMm"]) / 10.0)) + 60.0 * float(smooth01((depth - sb["backDepthMm"]) / 8.0)) + 60.0 * float(smooth01((sb["lowMm"] - z) / 8.0)))
+        return t
+    rows = []
+    buried = []
     for k in range(nz):
-        n = D["hair"]["squareTop"] if zs[k] > -60 else D["hair"]["squareMullet"]
-        cy = (f[k] + b[k]) / 2
-        c, s = np.cos(th), np.sin(th)
-        x = a[k] * np.sign(c) * np.abs(c) ** (2 / n)
-        ry = np.where(s > 0, b[k] - cy, cy - f[k])
-        y = cy + ry * np.sign(s) * np.abs(s) ** (2 / n)
-        for i in range(nth):
-            verts.append((x[i], y[i], zs[k]))
-    top = len(verts); verts.append((0.0, (f[0] + b[0]) / 2, zs[0] + 2.0))
-    bot = len(verts); verts.append((0.0, (f[-1] + b[-1]) / 2, zs[-1] + 6.0))
+        z = zs[k]
+        roll = float(smooth01((z - hp["rollFromMm"]) / (hp["rollFullMm"] - hp["rollFromMm"])))      # 1 = the roll and crown, 0 = hairline rows
+        ym = f[k] + 0.5 * (b[k] - f[k])
+        # (a) the rounded section, by even steps along its length
+        th = np.linspace(-math.pi / 2, math.pi / 2, 400)
+        n_ = hp["squareTop"] if z > -60 else hp["squareMullet"]
+        c, s_ = np.cos(th), np.sin(th)
+        rx = a[k] * np.abs(c) ** (2 / n_)
+        ry = ym + np.where(s_ > 0, b[k] - ym, ym - f[k]) * np.sign(s_) * np.abs(s_) ** (2 / n_)
+        seg = np.r_[0, np.cumsum(np.hypot(np.diff(rx), np.diff(ry)))]
+        u = np.linspace(0, seg[-1], half + 1)
+        round_x, round_y = np.interp(u, seg, rx), np.interp(u, seg, ry)
+        bur = np.zeros(half + 1, bool)
+        if roll >= 1.0:
+            X, Y = round_x, round_y
+        else:
+            # (b) the hairline section
+            xs0 = skull(f[k], z)
+            if xs0 is None:
+                xs0 = skull(f[k] + 12.0, z) or 55.0
+            e = edge["thickMm"]
+            X = [0.0, 0.5 * (xs0 - edge["sinkMm"])]; Y = [f[k], f[k]]
+            for q in range(n_bev + 1):
+                ph = 0.5 * math.pi * q / n_bev
+                X.append(xs0 - edge["sinkMm"] + (e + edge["sinkMm"]) * math.sin(ph)); Y.append(f[k] + e * (1 - math.cos(ph)))
+            for q in range(1, n_front + 1):
+                d_ = f[k] + e + (ym - f[k] - e) * q / n_front
+                sx = skull(d_, z)
+                X.append(min(a[k], (sx if sx is not None else xs0) + thick(d_, z, f[k]))); Y.append(d_)
+            for q in range(1, n_back + 1):
+                t_ = 0.5 * math.pi * q / n_back
+                d_ = ym + (b[k] - ym) * math.sin(t_)
+                xb = a[k] * (1 - math.sin(t_) ** n_) ** (1 / n_) if q < n_back else 0.0
+                sx = skull(d_, z)
+                if sx is not None and q < n_back:
+                    xb = min(xb, max(sx + thick(d_, z, f[k]), 0.0))
+                X.append(xb); Y.append(d_)
+            X, Y = np.array(X), np.array(Y)
+            bur[:2] = True
+            if roll > 0:
+                X = roll * round_x + (1 - roll) * X; Y = roll * round_y + (1 - roll) * Y
+        rows.append((X, Y + off, z)); buried.append(bur)
+    verts, bury = [], []
+    for (X, Y, z), bur in zip(rows, buried):
+        # round the ring: his left side front to back, then his right side back to front
+        for i in range(half + 1):
+            verts.append((X[i], Y[i], z)); bury.append(bur[i])
+        for i in range(half - 1, 0, -1):
+            verts.append((-X[i], Y[i], z)); bury.append(bur[i])
+    nring = 2 * half
+    top0 = rows[0]
+    cy0 = float((top0[1].min() + top0[1].max()) / 2)
+    # the crown closes as a low dome, not a point
+    base = len(verts)
+    dome = hp["dome"]
+    for share, lift in dome:
+        for i in range(nring):
+            x, y, z = verts[i]
+            verts.append((x * share, cy0 + (y - cy0) * share, z + lift)); bury.append(False)
+    top = len(verts); verts.append((0.0, cy0, zs[0] + dome[-1][1] + 0.4)); bury.append(False)
+    bot = len(verts); verts.append((0.0, float((rows[-1][1].min() + rows[-1][1].max()) / 2), zs[-1] + 6.0)); bury.append(False)
     faces = []
     for k in range(nz - 1):
-        for i in range(nth):
-            j = (i + 1) % nth
-            faces.append((k * nth + i, k * nth + j, (k + 1) * nth + j, (k + 1) * nth + i))
-    for i in range(nth):
-        j = (i + 1) % nth
-        faces.append((top, j, i))
-        faces.append((bot, (nz - 1) * nth + i, (nz - 1) * nth + j))
-    V = np.array(verts)
-    # locks: clay strands. Over the top and down the back they run front to back
-    # (stripes in x); on the sides they sweep back around the ear then hang.
+        for i in range(nring):
+            j = (i + 1) % nring
+            faces.append((k * nring + i, k * nring + j, (k + 1) * nring + j, (k + 1) * nring + i))
+    ring_of = [0] + [base + q * nring for q in range(len(dome))]
+    for q in range(len(dome)):
+        for i in range(nring):
+            j = (i + 1) % nring
+            faces.append((ring_of[q + 1] + i, ring_of[q + 1] + j, ring_of[q] + j, ring_of[q] + i))
+    for i in range(nring):
+        j = (i + 1) % nring
+        faces.append((top, ring_of[-1] + j, ring_of[-1] + i))
+        faces.append((bot, (nz - 1) * nring + i, (nz - 1) * nring + j))
+    V = np.array(verts); bury = np.array(bury)
+    faces = outward(V, faces, None)
     me = bpy.data.meshes.new("tmp"); me.from_pydata([tuple(v) for v in V], [], faces); me.update()
     N = np.array([v.normal[:] for v in me.vertices])
-    cen = V.mean(0)
-    flip = ((V - cen) * N).sum(1).mean() < 0
-    if flip:
-        N = -N; faces = [f[::-1] for f in faces]
     bpy.data.meshes.remove(me)
-    hp = D["hair"]
+    # locks: clay strands. Over the top and down the back they run front to back
+    # (stripes in x); on the sides they sweep back around the ear then hang.
     lam, amp = hp["lockMm"], hp["lockDeepMm"]
-    yy = V[:, 1] + R_EYE - DSHIFT
-    ear = hp["sweepCentre"]
-    rho = np.where(V[:, 2] > ear[1], np.hypot(yy - ear[0], V[:, 2] - ear[1]), np.abs(yy - ear[0]))
+    yy = V[:, 1] - off
+    sw = hp["sweepCentre"]
+    rho = np.where(V[:, 2] > sw[1], np.hypot(yy - sw[0], V[:, 2] - sw[1]), np.abs(yy - sw[0]))
     wob = 0.35 * np.sin(V[:, 2] / 31.0) + 0.3 * np.sin(yy / 23.0)
     wside = np.clip(N[:, 0] ** 2 * 1.6, 0, 1)
     g = (1 - wside) * np.cos(2 * math.pi * V[:, 0] / lam + wob) + wside * np.cos(2 * math.pi * rho / lam + wob)
-    lump = 1.2 * np.sin(V[:, 0] / 37.0 + 1.3) * np.sin(V[:, 2] / 29.0) * np.cos(yy / 41.0)
-    V = V + N * (amp * g + lump)[:, None]
-    # drop what lies well inside the head: it is never seen and costs points
-    inside = np.zeros(len(V), bool)
+    lump = hp["lumpMm"] * np.sin(V[:, 0] / 37.0 + 1.3) * np.sin(V[:, 2] / 29.0) * np.cos(yy / 41.0)
+    # how far each point stands off the skin: grooves fade out where the hair is thin (they must not cut to the skin)
+    gap = np.zeros(len(V)); inside = np.zeros(len(V), bool)
     for i, p in enumerate(V):
         hit, n, fi, dist = skin.nearest(p)
-        inside[i] = ((p - hit) @ n) < -hp["dropInsideMm"]
+        sd = float((p - hit) @ n)
+        gap[i] = sd; inside[i] = sd < -hp["dropInsideMm"]
+    fade = np.where(bury, 0.0, np.clip((gap - 1.0) / 6.0, 0.0, 1.0))
+    V = V + N * ((amp * g + lump) * fade)[:, None]
     keepf = [fc for fc in faces if not all(inside[list(fc)])]
     used = np.unique(np.array([i for fc in keepf for i in fc]))
     remap = -np.ones(len(V), int); remap[used] = np.arange(len(used))
@@ -511,25 +810,33 @@ def build_hair(nth, nz, skin):
 
 
 def build_fringe(skin, nu, nv):
+    """the fringe: curved locks of clay that come out from under the roll and lie over the forehead, each one
+    overlapping the next, swept out from the middle (F3)."""
     fr = D["hair"]["fringe"]
     V, F = [], []
-    for tip, root in zip(fr["tips"], fr["roots"]):
+    for lock in fr["locks"]:
         base = len(V)
-        t = np.array(tip, float); r = np.array(root, float)
-        ax = t - r; L = np.linalg.norm(ax); ax /= L; nrm = np.array([-ax[1], ax[0]])
+        r = np.array(lock["root"], float); t = np.array(lock["tip"], float)
+        ax = t - r; L = np.linalg.norm(ax); nrm = np.array([-ax[1], ax[0]]) / L
+        ctrl = (r + t) / 2 + nrm * lock.get("bend", 0.0)
+        W = lock["width"] / 2
         for i in range(nu):
             u = i / (nu - 1)
-            w = fr["rootHalf"] * (1 - u) ** 0.8 + 0.6
+            c = (1 - u) ** 2 * r + 2 * u * (1 - u) * ctrl + u * u * t
+            tg = 2 * (1 - u) * (ctrl - r) + 2 * u * (t - ctrl); tg /= np.linalg.norm(tg)
+            nn = np.array([-tg[1], tg[0]])
+            w = W * (1 - u ** fr["taper"]) ** 0.8 + 0.35
+            lift = fr["liftRootMm"] * (1 - u) ** 1.5 + fr["liftTipMm"] + fr["layerMm"] * lock.get("layer", 0)
             for j in range(nv):
                 v = -1 + 2 * j / (nv - 1)
-                q = r + ax * L * u + nrm * v * w
+                q = c + nn * v * w
                 hit, n, fi = skin.from_front(q[0], q[1])
                 if hit is None:
                     hit, n, fi, _ = skin.nearest((q[0], -60.0, q[1]))
-                h = fr["thick"] * (1 - abs(v) ** 2.5) * (0.35 + 0.65 * (1 - u) ** 0.5) + fr["lift"] * (1 - u)
+                h = fr["thick"] * (1 - abs(v) ** 2.2) * (0.45 + 0.55 * (1 - u) ** 0.5) * (1 + fr["groove"] * math.cos(math.pi * fr["strands"] * v))
                 if j in (0, nv - 1):
-                    h = -0.6
-                V.append(hit + np.array([0, -1.0, 0]) * h)
+                    h = -fr["thick"] * 0.35
+                V.append(hit + np.array([0, -1.0, 0]) * (lift + h))
         for i in range(nu - 1):
             for j in range(nv - 1):
                 F.append((base + i * nv + j, base + i * nv + j + 1, base + (i + 1) * nv + j + 1, base + (i + 1) * nv + j))
@@ -701,7 +1008,7 @@ def build(tier, out_dir, core, record):
     pieces = {}
     for nm, spec in D["pieces"].items():
         nu, nv = tp["pieceGrid"][nm]
-        V, F, binds = lay_piece(skin, spec, nu, nv)
+        V, F, binds = lay_pieces(skin, spec, nu, nv)
         sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
