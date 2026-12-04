@@ -145,10 +145,10 @@ Why:
 
 ## 6. M151 Point 6 Record Mends (All 6 Complete)
 
-- **(a)** `pipeline/look/bench/call237_light/run_trial.mjs`: updated to record `runs`, `drawCalls`, `seconds`, `extraDrawCalls`, `extraShadowMaps`, `spotLightsInBench`, `spotLightsProd`, `shadowMaps`, and `seed` matching `run_meta.json`.
-- **(b)** `pipeline/look/bench/call237_light/REPORT.md`: fixed rough mean from `9.97 s` to `10.03 s` (`(11.33 + 9.57 + 9.60 + 9.62) / 4 = 10.03 s`).
-- **(c)** `pipeline/look/bench/call237_light/REPORT.md`: replaced `+0 ms` unmeasured claim with `+0` extra draw calls / `+0` extra shadow maps and cross-referenced Call 242's same-machine `rig_on` vs `rig_off` rough frame timings (`Section 2` above).
-- **(d)** `pipeline/look/bench/call237_light/REPORT.md` line 88: fixed `61.1 / 62.1` to `62.1 / 61.1` matching `metrics.json` (`film` 62.1, `rough` 61.1).
+- **(a)** `pipeline/look/bench/call237_light/run_trial.mjs`: updated to record `runs`, `drawCalls`, `seconds`, `extraDrawCalls`, `extraShadowMaps`, `spotLightsInBench`, `spotLightsProd`, `shadowMaps`, and `seed` matching `run_meta.json` (updated to name the file's keys; not rerun).
+- **(b)** `pipeline/look/bench/call237_light/REPORT.md`: fixed rough mean from `9.97 s` to `10.03 s` across all 13 rough shots (`130.4 s / 13`).
+- **(c)** `pipeline/look/bench/call237_light/REPORT.md`: qualified the `+0 extra` draw-call claim with a cross-reference to Call 242's same-machine `rig_on` vs `rig_off` rough frame timings (`Section 2` above).
+- **(d)** `pipeline/look/bench/call237_light/REPORT.md` line 88: fixed `62.9 / 61.9` to `62.1 / 61.1` matching `metrics.json` (`film` 62.1, `rough` 61.1).
 - **(e)** `pipeline/look/bench/call237_light/make_sheets.py` line 194: removed `[:5]` truncation so all failed gates are displayed.
 - **(f)** `pipeline/look/bench/call230_light/REPORT.md` (lines 22, 47–51) and `pipeline/look/bench/call230_light/call230_light.key.txt` (lines 22, 35–39): updated bounce rendered strength from `0.49` to `1.176 (0.35x)` (`config.bounce.strength = 0.49`, `liveStrengths` multiplier `2.4`).
 

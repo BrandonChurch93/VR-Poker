@@ -150,8 +150,8 @@ def evaluate_rest_gates(m, v1):
         if ok:
             passed += 1
     dc = m["dome_minus_chin"]
-    dc_ok = dc >= 12.0
-    gates["dome_minus_chin"] = {"val": dc, "v1_val": v1["dome_minus_chin"], "min": 12.0, "pass": dc_ok}
+    dc_ok = 14.0 <= dc <= 22.0
+    gates["dome_minus_chin"] = {"val": dc, "v1_val": v1["dome_minus_chin"], "min": 14.0, "max": 22.0, "pass": dc_ok}
     if dc_ok:
         passed += 1
     return {"passed": passed, "total": len(REST_GATES) + 1, "all_pass": passed == len(REST_GATES) + 1, "gates": gates}

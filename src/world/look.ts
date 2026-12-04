@@ -65,6 +65,7 @@ export const liveStrengths = (levels: GroupLevels): { lamp: number; wide: number
 
 export type SeatName = "sal" | "vince" | "donnie";
 export const SEAT_NAMES: readonly SeatName[] = ["sal", "vince", "donnie"];
+// Fixed unit compass axes from the table centre to the three seats' room-layout positions (room geometry, not look numbers).
 export const SEAT_DIRECTIONS: Record<SeatName, readonly [number, number]> = {
   sal: [0, -1],
   vince: [-1, 0],
