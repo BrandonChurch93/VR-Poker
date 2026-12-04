@@ -1,0 +1,418 @@
+{
+  "after_commit": "1e0e755a",
+  "all_records_clean": true,
+  "records": {
+    "room_faults_003_009/before_v1_film.png.record.json": {
+      "commit": "11aab654",
+      "clean": true
+    },
+    "room_props_pass4/after_v1_film.png.record.json": {
+      "commit": "f4ca2338",
+      "clean": true
+    },
+    "room_props_pass4/after_v3_film.png.record.json": {
+      "commit": "f4ca2338",
+      "clean": true
+    },
+    "room_props_pass5/before_v2_film.png.record.json": {
+      "commit": "ca8751cb",
+      "clean": true
+    },
+    "room_props_pass5/before_right_wall_film.png.record.json": {
+      "commit": "ca8751cb",
+      "clean": true
+    },
+    "room_props_pass5/after_v1_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_v2_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_v2_lamp0_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_v3_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_right_wall_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    },
+    "room_props_pass5/after_right_wall_lamp0_film.png.record.json": {
+      "commit": "1e0e755a",
+      "clean": true
+    }
+  },
+  "m161_invariants": {
+    "lamp_dome_mean_abs_diff_rgb": 0.319,
+    "lamp_dome_max_abs_diff_rgb": 8.0,
+    "dartboard_right_half_mean_abs_diff_rgb": 2.741,
+    "dartboard_right_half_max_abs_diff_rgb": 20.0
+  },
+  "m161_lamp_pass": true,
+  "invariance_metrics": {
+    "v1_upper_wall": {
+      "box": [
+        2040,
+        120,
+        2480,
+        420
+      ],
+      "before_pass4": {
+        "mean_rgb": [
+          177.4,
+          127.7,
+          97.4
+        ],
+        "median_rgb": [
+          165.0,
+          121.0,
+          91.0
+        ],
+        "mean_lab": [
+          57.43,
+          15.48,
+          24.15
+        ]
+      },
+      "after_pass5": {
+        "mean_rgb": [
+          177.3,
+          127.6,
+          97.4
+        ],
+        "median_rgb": [
+          165.0,
+          121.0,
+          91.0
+        ],
+        "mean_lab": [
+          57.4,
+          15.47,
+          24.16
+        ]
+      },
+      "delta_L": -0.03,
+      "pass_within_1L": true
+    },
+    "v3_floorboards_mean_abs_diff_rgb_vs_pass4": 1.171,
+    "v3_left_wall_mean_abs_diff_rgb_vs_pass4": 0.0
+  },
+  "lamp_out_proof_right_wall": {
+    "phone_keypad_and_label": {
+      "box": [
+        1185,
+        415,
+        1300,
+        610
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          125.5,
+          94.6,
+          69.8
+        ],
+        "median_rgb": [
+          126.0,
+          94.0,
+          69.0
+        ],
+        "mean_lab": [
+          42.43,
+          9.1,
+          19.01
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          37.0,
+          20.6,
+          13.0
+        ],
+        "median_rgb": [
+          36.0,
+          20.0,
+          12.0
+        ],
+        "mean_lab": [
+          8.86,
+          6.54,
+          7.38
+        ]
+      },
+      "L_drop": 33.57,
+      "L_ratio_off_over_on": 0.209
+    },
+    "phone_housing_and_cradle": {
+      "box": [
+        1065,
+        385,
+        1185,
+        640
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          69.1,
+          47.5,
+          33.2
+        ],
+        "median_rgb": [
+          70.0,
+          48.0,
+          33.0
+        ],
+        "mean_lab": [
+          21.61,
+          7.66,
+          13.0
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          13.5,
+          5.2,
+          3.6
+        ],
+        "median_rgb": [
+          11.0,
+          4.0,
+          2.0
+        ],
+        "mean_lab": [
+          2.16,
+          2.25,
+          1.5
+        ]
+      },
+      "L_drop": 19.45,
+      "L_ratio_off_over_on": 0.1
+    },
+    "door_walnut_lintel": {
+      "box": [
+        120,
+        0,
+        960,
+        105
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          54.9,
+          20.9,
+          11.9
+        ],
+        "median_rgb": [
+          51.0,
+          19.0,
+          10.0
+        ],
+        "mean_lab": [
+          11.76,
+          15.64,
+          12.28
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          15.7,
+          1.5,
+          0.9
+        ],
+        "median_rgb": [
+          13.0,
+          2.0,
+          1.0
+        ],
+        "mean_lab": [
+          1.52,
+          4.67,
+          1.97
+        ]
+      },
+      "L_drop": 10.24,
+      "L_ratio_off_over_on": 0.129
+    },
+    "beads_top_rail": {
+      "box": [
+        110,
+        75,
+        875,
+        125
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          65.5,
+          23.6,
+          18.4
+        ],
+        "median_rgb": [
+          53.0,
+          19.0,
+          13.0
+        ],
+        "mean_lab": [
+          14.77,
+          18.72,
+          12.61
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          32.5,
+          3.7,
+          6.2
+        ],
+        "median_rgb": [
+          17.0,
+          1.0,
+          1.0
+        ],
+        "mean_lab": [
+          5.09,
+          12.15,
+          4.39
+        ]
+      },
+      "L_drop": 9.68,
+      "L_ratio_off_over_on": 0.345
+    }
+  },
+  "lamp_out_proof_v2": {
+    "v2_phone_face": {
+      "box": [
+        555,
+        125,
+        745,
+        315
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          100.5,
+          73.2,
+          53.2
+        ],
+        "median_rgb": [
+          87.0,
+          60.0,
+          42.0
+        ],
+        "mean_lab": [
+          33.0,
+          8.72,
+          16.39
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          27.3,
+          13.9,
+          9.1
+        ],
+        "median_rgb": [
+          20.0,
+          9.0,
+          5.0
+        ],
+        "mean_lab": [
+          6.06,
+          4.86,
+          4.9
+        ]
+      },
+      "L_drop": 26.94,
+      "L_ratio_off_over_on": 0.184
+    },
+    "v2_right_baseboard": {
+      "box": [
+        2150,
+        960,
+        2600,
+        1080
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          87.9,
+          55.4,
+          35.2
+        ],
+        "median_rgb": [
+          67.0,
+          33.0,
+          16.0
+        ],
+        "mean_lab": [
+          25.89,
+          12.41,
+          17.9
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          13.0,
+          4.9,
+          2.7
+        ],
+        "median_rgb": [
+          7.0,
+          1.0,
+          0.0
+        ],
+        "mean_lab": [
+          2.13,
+          2.79,
+          2.14
+        ]
+      },
+      "L_drop": 23.76,
+      "L_ratio_off_over_on": 0.082
+    },
+    "v2_pink_neon_door": {
+      "box": [
+        10,
+        40,
+        420,
+        420
+      ],
+      "lamp_on": {
+        "mean_rgb": [
+          208.3,
+          108.7,
+          133.8
+        ],
+        "median_rgb": [
+          218.0,
+          99.0,
+          110.0
+        ],
+        "mean_lab": [
+          59.17,
+          40.33,
+          7.23
+        ]
+      },
+      "lamp_off": {
+        "mean_rgb": [
+          195.9,
+          90.0,
+          121.5
+        ],
+        "median_rgb": [
+          215.0,
+          58.0,
+          93.0
+        ],
+        "mean_lab": [
+          53.47,
+          42.51,
+          6.58
+        ]
+      },
+      "L_drop": 5.7,
+      "L_ratio_off_over_on": 0.904
+    }
+  },
+  "lamp_out_pass": true
+}

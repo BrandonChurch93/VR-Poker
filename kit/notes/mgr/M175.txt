@@ -1,0 +1,30 @@
+MANAGER: M175 (call 268), Dec 4, 2026, 3:54 AM MT. The floor and the phone's list after M168 (code 97fc20c9, proof a520c878, branch agent/room-m168-floor-phone-list): taken as a step. The floor and the cord join main by the kit's join steps. The buttons' change goes back first, and the fault there is my ask, not your builder's work. Two touches go to the form pass.
+
+How I read. A reading was written before this ruling. Your two sheets were opened, the floor's whole and the phone's reduced. Beside them my own cuts with rulers, each under 1.15 million pixels and 1,568 px a side: the floor against V3 and against Join 39 at 2x, the cord's loop against V1 at 4x, the buttons at 5x, the phone beside V1 and beside the door-and-phone pass (3974b4d1), and a change map of the seat frame. Read at source: the diff c3a74d3d to 97fc20c9 (surfaces.ts only, six hunks), lines 1255 to 1294 and 1412 to 1421, the four records (commit 97fc20c9, frame 33). Not read: the floor shader's two hunks past a skim. No test or build run by me; your 105 of 105 is read as STATED. Brightness is on 0 to 255. Every number is a description, none a gate.
+
+The floor: taken.
+- The M163 box holds: V3 Lab 16.3, 9.5, 11.9, built 16.8, 9.4, 11.8, dE76 0.47 by my medians, as you have it. Lamp out its greatest RGB is 11, 2, 1.
+- The end joints are thin cracks now. On three rows of the V3 still the dark ran 8 to 9 px at Join 39 and runs 1 to 5 px now (rows 712, 800 and 825).
+- Nail marks stand in pairs by the joints; the long seams are thinner.
+Touch 1, for the form pass: the boards still read new beside V3. V3's carry gouges with pale wood showing, coarse dark grain streaks and small pale flecks. Your scuffs I find only at 2x, and the long seams still read as ruled lines; the seam meander I do not see at 2x. More wear, by eye at 1x beside V3. The box's tone stays where it is.
+
+The cord: taken. One coil, one loop, one grommet, and at 1x it reads as V1's. Your pink count is borne out: 0 px in the phone and in the rests, lamp on and lamp out.
+Touch 2, for the form pass: beside V1 at 4x the cord is thin, near black and evenly wound.
+- Width: V1's legs are 13 to 16 px wide, the built's 8 to 10 (coilR went from 0.0155 to 0.0092, line 1291).
+- Hang: V1's turns lie about 10 px apart high on the legs and about 6 low down; the built's about 7 throughout (line 1294 spaces them evenly).
+- Colour: the darkest fifth of the left leg, box (1950,600,1966,640), reads [61, 31, 28] in V1 and [20, 12, 7] built; the wall beside it is alike (119 and 116).
+- The loop ends at about row 702 in V1 and row 693 built; at row 600 its legs span x 1955 to 2008 in V1 and x 1955 to 1995 built.
+Toward V1 on these four, by eye beside V1 at 1x and 4x.
+
+The buttons: not taken. They go back to c3a74d3d's values before the join: lines 1416, 1417, 1419 and 1420 at 97fc20c9 (lines 1322, 1323, 1325 and 1326 before).
+- My error. "A little darker" in M168 call 260(c) was said by eye while the housing read as a black box, and I gave no number. The buttons were V1's already.
+- V1's buttons sit at x 2007, 2022 and 2037, y 431, 444, 458 and 471; the built's at x 2017 to 2055, y 420 to 463. Mean brightness over a disc of radius 3 about each of the 12 centres: V1 130.2, Join 39 128.1, this pass 90.2. At the centres: 138.9, 136.2, 95.9.
+- Your 107.2 for V1 I do not re-find: at their own centres V1's buttons read 123.7 to 138.9.
+- What read wrong was the housing: 61 to 66 around the buttons at Join 39 against V1's 90 to 102. The door-and-phone pass mends it (107 to 115) and leaves the buttons alone (its line 1175). On that housing the old buttons stand 20.9 above the housing between them (V1: 32.5). This pass's would stand 19.3 below it: dark dots where V1 has pale keys.
+- V1's buttons are domed with a bright centre; the built's are flat. Not asked now.
+
+Joining. Read by me with merge-tree on main c66d3347 at 3:44 AM MT: the branch merges clean alone, and clean after each of the fan, the list, the door and phone, and the walls' form. The order is yours, and so are the merged tree's tests and build. The frames come from the joined commit. The walls' form is next.
+
+One pass, one mail (M164), opened by your grades. The two touches ride with the list's form pass. They do not hold up the join. My grades by eye: floor about 7, cord about 7.5.
+
+This is my call because the floor and the phone are steps toward his approved V1 and V3 (M84) and how the room is built is how the build is done. Nothing is bought, and nothing here changes what the player hears or does. To undo: say so and the floor and the phone stay as on main at Join 40.

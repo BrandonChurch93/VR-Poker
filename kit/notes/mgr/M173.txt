@@ -1,0 +1,32 @@
+MANAGER: M173 (call 266), Dec 4, 2026, 3:26 AM MT. The room's list (code b9a28172, proof 69591506, branch at 1788a040): taken as a step. It joins main now by the kit's join steps and gets one more pass on its form. The three black strips it brings go first on the light pass's list.
+
+Why it joins. Item by item it is nearer V1 than main's: the lamp's green, bulb and cap; the six bottles in V1's order; the radio at V1's place and size, no handle, the aerial from the top right; the kegs narrowed and warm (a 15.3 to 20.6 against V1's 14.7 to 17.2, where M163 had 5.4 to 6.2); the crates' orange gone (chroma 24.4, 29.9, 31.3 against V1's 25.0, 28.3, 29.1); the crate clear of the board. My grades by eye on the seat frame: lamp about 8, crates about 7 for tone, radio about 7 for place and size, shelf about 6, kegs about 5.5.
+
+The strips. Measured by me on your seat still (2720x1530), pixels with every channel 2 or less. V1: 0 in the whole frame. Main's still before the pass: 41 in my box (980,300)-(1150,960). Built: 10,964 there, nearly all in three regions: 6,964 px in (1037,382)-(1090,573), on the wall between the crate column and the board; 2,145 px in (1040,614)-(1073,752) and 1,815 px in (1053,807)-(1082,920), right of the tall keg. They are jagged; the first is 36 to 42 px wide, mid-frame from the seat. As I read the code, not a run: reshapeCratesGeometry (surfaces.ts lines 577 to 602) and reshapeKegsGeometry (767 on) move vertices at load and keep the UVs, and no file under public/ is in the diff, so the wall the old crate and kegs covered has no baked light. They come of moving things while the bake is shut, which M163 point 7 and call 261 together asked of you: no fault of the pass. Your mail names one strip; there are three. At the light pass the model is rebuilt from layout.ts so that nothing is moved at load, then baked; how is yours. The mail that opens the bake comes after my rulings on the door and phone, the floor, the walls' form and the probes. Until that pass has cleared the strips the public page stays as it is.
+
+The form pass. Results on the seat frame and the shelf view; how is yours. Nothing is moved or resized in it.
+1. Kegs. V1: smooth steel with two rolled ribs. Built: fine ridges over the whole body, which reads as stacked rings. Make V1's; slot and chime stay.
+2. The right-wall keg. reshapeKegsGeometry takes (1.79, -0.34) as its centre for x > 0; layout.ts line 222 has kegs.right at 1.82, -0.6. Its ribs are pushed out round a point 0.26 m off the keg. Take the centre from the layout.
+3. The radio's face. V1: pale, a dim strip, faint grille lines, upright. Built: a black strip with a red needle, heavy black bars, the body a little turned. Place, size, handle and aerial are taken: about 136 px across against V1's about 143 by my rows (your mail: about 154), middles 809.5 and 807.
+4. The bottles. The two clear ones read as pearl metal. V1's are clear glass: the wall is seen through them, with a violet line of drink at the foot. The bottles show flat facets; V1's are round. Label 2 is a diamond in an arch, V1's a crown; label 4 a ring in an oval, V1's a badge with a star.
+5. Crate gaps. V1: soft thin lines; the darkest row is 0.76 and 0.60 of the plank's brightness. Built: hard slits 5 to 7 px high (0.28 and 0.29), and fine upright ribbing on every plank. Make V1's.
+6. lamp.ts line 157 adds 0.011 to lamp.drawn.bulbAboveRim in the code. The number belongs in layout.ts. The light's own numbers are untouched, as ruled.
+7. The shelf view. M163 point 5 asked place [-0.15, 1.38, -0.42] without stand-ins; the record has 1.45 and 72 stand-ins listed. As asked.
+
+For the light pass (call 261), not now.
+- The strips, and the model rebuilt.
+- The crates' tone. My M163 1(c) boxes read L 19.8 (inside), 28.7 and 32.4. Box 2 now holds two faces; on one face, (840,360)-(1000,425), 30.5 against V1's 29.9. Box 3 is 2.0 over V1's 30.4. Your "inside gate" is on your own boxes, not the gate's.
+- The kegs' tone. The top keg under its band reads L 49.3 against V1's 30.6; the tall stack's second keg 25.6 against 36.1, under the typed stackShade (surfaces.ts line 893). That shade and the crates' softGapFloor (lines 563, 564) are named there and stand or go with the bake.
+- The radio's grey cast.
+
+Records.
+- The mail's layout.ts labels do not fit the lines: 162 is kegsTallX, 163 kegsLeftX, 165 keg.across, 202 crates.back.2, 206 radio, 207 radio.aerial, 216 and 217 the bottles.
+- room.layout.json is changed and the model is not. When a file stops describing what is drawn, the mail says so.
+- Enamel in your box: dE 3.5 by my run, yours 1.2. Kegs: 5.3 to 21.5 in my helper's boxes, re-run by me; yours 11.2 to 13.1.
+- From my helper, not checked by me: the crate function's own test (surfaces.ts line 590) catches vertices outside crates.back.2 and leaves some 0.069 m beyond the left wall. It falls away with the rebuilt model.
+
+Joining. Read by me with merge-tree on main c66d3347: the list merges clean alone; after the fan it conflicts in shapes.ts. Which of the two joins first is yours, and so are the merged tree's tests and build. The door and phone, the floor and the walls' form are not ruled yet; they are next.
+
+One pass, one mail (M164), opened by your grades. It does not hold up the join.
+
+This is my call because the list is a step toward his approved V1 (M84) and how the room is built is how the build is done. The radio's sound stays at the drawn radio (room.ts lines 143 to 146, read). Nothing is bought. To undo: say so and the list stays on its branch, off main.
