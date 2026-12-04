@@ -355,10 +355,10 @@ def create_sculpted_brows(head_verts, brow_thickness, brow_strand):
     if ny[n_z // 2, n_t // 2] > 0:
         nx, ny, nz = -nx, -ny, -nz
 
-    brow_mask = brow_thickness > 0.00006
+    brow_mask = brow_thickness > 0.00005
     outer = head_verts.copy()
-    # Sink perimeter -0.8 mm cleanly into brow skin so carved clay edges emerge crisply with zero gap
-    disp = (brow_thickness - 0.0008) + brow_strand
+    # Sink perimeter -0.6 mm into brow skin so carved clay brow sits flush (~0.75 mm peak) with ZERO shelf on side/3-4!
+    disp = (brow_thickness - 0.0006) + brow_strand
     outer[:, :, 0] += nx * disp
     outer[:, :, 1] += ny * disp
     outer[:, :, 2] += nz * disp
