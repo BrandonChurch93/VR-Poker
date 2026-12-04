@@ -84,29 +84,42 @@ uniform vec4 uWave; // waves a metre, rise now, -, -
 uniform vec4 uShift;
 varying vec3 vRoom;
 varying vec2 vAcross;
+varying float vSeed;
 void main() {
   float up = uv.y;
   float n = aStart.w + uShift.x * 7.0;
   float y = up * uThread.x;
   // The thread's bends travel up with the smoke: the same bend is higher a moment later.
   float along = (y - uWave.y) * uWave.x;
-  float grow = up * up;
-  vec2 bend = uThread.w * grow * vec2(sin(along + n * 1.7) + 0.5 * sin(along * 2.3 + n * 4.1), cos(along * 0.8 + n * 2.9) + 0.5 * sin(along * 1.9 + n));
+  float bendGrow = pow(up, 1.15);
+  float widthGrow = pow(up, 1.25);
+  vec2 bend = uThread.w * bendGrow * vec2(sin(along + n * 1.7) + 0.5 * sin(along * 2.3 + n * 4.1), cos(along * 0.8 + n * 2.9) + 0.5 * sin(along * 1.9 + n));
   vec3 middle = aStart.xyz + vec3(bend.x, y, bend.y);
   vec3 side = normalize(cross(vec3(0.0, 1.0, 0.0), cameraPosition - middle));
-  vec3 room = middle + side * (uv.x - 0.5) * mix(uThread.y, uThread.z, grow);
+  vec3 room = middle + side * (uv.x - 0.5) * mix(uThread.y, uThread.z, widthGrow);
   vRoom = room;
   vAcross = uv;
+  vSeed = n;
   gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0);
 }`;
 const THREAD_FRAGMENT = /* glsl */ `
 ${COMMON}
+uniform sampler2D uShapes;
+uniform vec4 uWave;
+uniform vec4 uShift;
 uniform float uThick;
 varying vec3 vRoom;
 varying vec2 vAcross;
+varying float vSeed;
 void main() {
   float across = 1.0 - abs(vAcross.x * 2.0 - 1.0);
-  float alpha = uThick * across * across * smoothstep(0.0, 0.06, vAcross.y) * (1.0 - smoothstep(0.45, 1.0, vAcross.y));
+  // Soft curling wisp filaments rising with the plume; cohesive at the ember tip, wispy as it widens.
+  vec2 sp = vec2(vAcross.x * 1.15 + sin(vAcross.y * 7.0 - uWave.y * 3.5) * 0.14, vAcross.y * 1.25 - uWave.y * 0.9);
+  float wA = texture2D(uShapes, sp + uShift.xy + vec2(vSeed * 0.13, vSeed * 0.21)).b;
+  float wB = texture2D(uShapes, sp * 2.2 + uShift.zw + vec2(0.37, -uWave.y * 0.55)).b;
+  float wisp = mix(0.30, 1.15, smoothstep(0.26, 0.78, wA * 0.65 + wB * 0.35));
+  float body = mix(1.0, wisp, smoothstep(0.06, 0.30, vAcross.y));
+  float alpha = uThick * pow(across, 1.85) * body * smoothstep(0.0, 0.05, vAcross.y) * (1.0 - smoothstep(0.55, 1.0, vAcross.y));
   vec3 lit = uColour * smokeLight(vRoom);
   gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.6 * across, flagged));
   #include <tonemapping_fragment>
@@ -202,6 +215,7 @@ export const buildSmoke = (
   threadsGeometry.instanceCount = s.thread.starts.length;
   const threadUniforms = {
     ...shared,
+    uShapes: sheetUniforms.uShapes,
     uThread: { value: new THREE.Vector4(s.thread.highM, s.thread.widthM[0], s.thread.widthM[1], s.thread.swayM) },
     uWave: { value: new THREE.Vector4(s.thread.wavesPerM, 0, 0, 0) },
     uThick: { value: s.thread.density },

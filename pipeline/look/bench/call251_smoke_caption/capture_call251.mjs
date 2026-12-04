@@ -11,14 +11,14 @@ import { openPage, pngOf, now, seconds } from "../../../../tools/lib/page.mjs";
 const outDir = resolve("pipeline/look/bench/call251_smoke_caption");
 mkdirSync(outDir, { recursive: true });
 
-async function captureTier(tier) {
+async function captureTier(tier, extraQuery = {}, label = tier) {
   const started = now();
   const opened = await openPage({
     width: 1280,
     height: 720,
     tier,
     seed: 2,
-    query: { preset: "hand.whole", captions: "on" },
+    query: { preset: "hand.whole", captions: "on", ...extraQuery },
   });
 
   try {
@@ -55,14 +55,17 @@ async function captureTier(tier) {
 
     if (!hit) throw new Error("Did not find a live Sal caption frame within step budget");
 
-    const eyesPng = pngOf(
-      await page.evaluate(() => {
-        window.vrPoker.setCamera(null);
-        return window.vrPoker.still("eyes");
-      }),
-    );
-    const eyesFile = resolve(outDir, `eyes_${tier}.png`);
-    writeFileSync(eyesFile, eyesPng);
+    let eyesFile = null;
+    if (extraQuery.lamp === undefined) {
+      const eyesPng = pngOf(
+        await page.evaluate(() => {
+          window.vrPoker.setCamera(null);
+          return window.vrPoker.still("eyes");
+        }),
+      );
+      eyesFile = resolve(outDir, `eyes_${label}.png`);
+      writeFileSync(eyesFile, eyesPng);
+    }
 
     let v1File = null;
     if (tier === "film") {
@@ -72,16 +75,18 @@ async function captureTier(tier) {
           return window.vrPoker.still("room.v1");
         }),
       );
-      v1File = resolve(outDir, `v1_${tier}.png`);
+      const name = extraQuery.lamp === "0" ? "lamp_out_film.png" : `v1_${label}.png`;
+      v1File = resolve(outDir, name);
       writeFileSync(v1File, v1Png);
     }
 
     const stats = await page.evaluate(() => window.vrPoker.stats());
     console.log(
-      `[${tier}] Captured Call 251 frame at tick ${hit.tick} (${hit.lineId}: ${JSON.stringify(hit.text)}) draws=${stats.perSample.calls} in ${seconds(started).toFixed(1)} s`,
+      `[${label}] Captured Call 251 frame at tick ${hit.tick} (${hit.lineId}: ${JSON.stringify(hit.text)}) draws=${stats.perSample.calls} in ${seconds(started).toFixed(1)} s`,
     );
     return {
       tier,
+      lamp: extraQuery.lamp === undefined ? 1 : Number(extraQuery.lamp),
       tick: hit.tick,
       lineId: hit.lineId,
       captionText: hit.text,
@@ -89,8 +94,10 @@ async function captureTier(tier) {
       salAction: hit.salAction,
       draws: stats.perSample.calls,
       triangles: stats.perSample.triangles,
-      eyesFile: `pipeline/look/bench/call251_smoke_caption/eyes_${tier}.png`,
-      v1File: v1File ? `pipeline/look/bench/call251_smoke_caption/v1_${tier}.png` : null,
+      eyesFile: eyesFile ? `pipeline/look/bench/call251_smoke_caption/eyes_${label}.png` : null,
+      v1File: v1File
+        ? `pipeline/look/bench/call251_smoke_caption/${extraQuery.lamp === "0" ? "lamp_out_film.png" : `v1_${label}.png`}`
+        : null,
     };
   } finally {
     await opened.close();
@@ -99,6 +106,7 @@ async function captureTier(tier) {
 
 const rough = await captureTier("rough");
 const film = await captureTier("film");
-const manifest = { rough, film };
+const lampOut = await captureTier("film", { lamp: "0" }, "lamp_out_film");
+const manifest = { rough, film, lampOut };
 writeFileSync(resolve(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 console.log("Wrote manifest.json");

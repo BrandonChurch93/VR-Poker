@@ -1,6 +1,7 @@
 {
   "rough": {
     "tier": "rough",
+    "lamp": 1,
     "tick": 1911,
     "lineId": "E1.14",
     "captionText": "Five-card draw, that's two hundred in",
@@ -23,12 +24,13 @@
     },
     "salAction": "idle",
     "draws": 230,
-    "triangles": 94009,
+    "triangles": 94073,
     "eyesFile": "pipeline/look/bench/call251_smoke_caption/eyes_rough.png",
     "v1File": null
   },
   "film": {
     "tier": "film",
+    "lamp": 1,
     "tick": 1911,
     "lineId": "E1.14",
     "captionText": "Five-card draw, that's two hundred in",
@@ -51,8 +53,37 @@
     },
     "salAction": "idle",
     "draws": 234,
-    "triangles": 494180,
+    "triangles": 494244,
     "eyesFile": "pipeline/look/bench/call251_smoke_caption/eyes_film.png",
     "v1File": "pipeline/look/bench/call251_smoke_caption/v1_film.png"
+  },
+  "lampOut": {
+    "tier": "film",
+    "lamp": 0,
+    "tick": 1911,
+    "lineId": "E1.14",
+    "captionText": "Five-card draw, that's two hundred in",
+    "captionPlace": {
+      "p": [
+        -0.03278277099350367,
+        0.8971646754402023,
+        -0.22759532179545916
+      ],
+      "q": [
+        -0.13074581045484182,
+        0.014407210007409375,
+        0.0019001961667109168,
+        0.9913094141602999
+      ],
+      "widthM": 0.6888677815509427,
+      "heightM": 0.1641582668340635,
+      "atEdge": false,
+      "sinceTick": 1909
+    },
+    "salAction": "idle",
+    "draws": 206,
+    "triangles": 459550,
+    "eyesFile": null,
+    "v1File": "pipeline/look/bench/call251_smoke_caption/lamp_out_film.png"
   }
 }
