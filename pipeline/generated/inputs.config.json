@@ -1,0 +1,178 @@
+{
+ "note": "Boxes are x0,y0,x1,y1 in pixels of the full-size sheet copy. 'side' is the man's own side shown by the turnaround's middle view, worked out from the nose (nose toward picture-right = his right side toward the camera).",
+ "copies_dir": "/tmp/approved_copy",
+ "men": {
+  "sal": {
+   "turnaround": "P1",
+   "faces": "F1",
+   "side": "right",
+   "prop": "cigar",
+   "views": {
+    "front": [
+     60,
+     60,
+     960,
+     1750
+    ],
+    "side": [
+     980,
+     60,
+     1520,
+     1750
+    ],
+    "back": [
+     1530,
+     60,
+     2380,
+     1750
+    ]
+   },
+   "smoke": {
+    "front": [
+     [
+      622,
+      80,
+      745,
+      392
+     ]
+    ],
+    "side": [
+     [
+      1418,
+      170,
+      1505,
+      400
+     ]
+    ],
+    "back": [
+     [
+      1735,
+      195,
+      1836,
+      412
+     ]
+    ],
+    "head_front": [
+     [
+      838,
+      0,
+      1010,
+      520
+     ]
+    ]
+   },
+   "head_front_box": [
+    0,
+    0,
+    1200,
+    892
+   ],
+   "head_side_cut_row": 600
+  },
+  "vince": {
+   "turnaround": "P2",
+   "faces": "F2",
+   "side": "left",
+   "prop": "toothpick",
+   "views": {
+    "front": [
+     120,
+     60,
+     830,
+     1750
+    ],
+    "side": [
+     1000,
+     60,
+     1460,
+     1750
+    ],
+    "back": [
+     1600,
+     60,
+     2300,
+     1750
+    ]
+   },
+   "smoke": {},
+   "head_front_box": [
+    0,
+    0,
+    1200,
+    892
+   ],
+   "head_side_cut_row": 560
+  },
+  "donnie": {
+   "turnaround": "P3",
+   "faces": "F3",
+   "side": "left",
+   "prop": null,
+   "views": {
+    "front": [
+     50,
+     40,
+     820,
+     1750
+    ],
+    "side": [
+     1010,
+     40,
+     1455,
+     1750
+    ],
+    "back": [
+     1600,
+     40,
+     2365,
+     1750
+    ]
+   },
+   "smoke": {},
+   "head_front_box": [
+    0,
+    0,
+    1200,
+    892
+   ],
+   "head_side_cut_row": 500,
+   "rescue": {
+    "front": [
+     [
+      200,
+      1440,
+      700,
+      1740
+     ]
+    ],
+    "side": [
+     [
+      1015,
+      1400,
+      1450,
+      1745
+     ]
+    ],
+    "back": [
+     [
+      1750,
+      1440,
+      2220,
+      1745
+     ]
+    ]
+   },
+   "fill": {
+    "front": [
+     [
+      330,
+      420,
+      560,
+      960
+     ]
+    ]
+   },
+   "rescue_note": "Donnie's white shoes and white shirt are within a few grey levels of the backdrop; the matting model drops them. Inside these boxes the flood key in cutout.py adds them back (shoes) or the shut-in hole is filled (shirt)."
+  }
+ }
+}

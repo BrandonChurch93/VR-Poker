@@ -1,0 +1,287 @@
+{
+ "man": "donnie",
+ "method": "see cutout.py docstring; rembg isnet-general-use + guided filter r=4 eps=2e-4; no AI picture model was used on any pixel",
+ "sources": {
+  "P3": {
+   "approved_file": "VR Poker - R4 P3 - 2400x1792.png",
+   "copy": "/tmp/approved_copy/P3.png",
+   "sha256_of_copy": "c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772"
+  },
+  "F3": {
+   "approved_file": "VR Poker - R4 F3 - 2400x1792.png",
+   "copy": "/tmp/approved_copy/F3.png",
+   "sha256_of_copy": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff"
+  }
+ },
+ "side_view_shows_his": "left",
+ "files": {
+  "front.png": {
+   "from": "P3",
+   "sheet_box": [
+    50,
+    40,
+    820,
+    1750
+   ],
+   "smoke_boxes": [],
+   "smoke_pixels_cleared": 0,
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    203.0,
+    205.0
+   ],
+   "enlargement": 1.0,
+   "white_part_fixes": {
+    "tinted_px_added": 2177,
+    "rescued_px": [
+     7382
+    ],
+    "filled_px": [
+     38938
+    ],
+    "rescue_boxes": [
+     [
+      200,
+      1440,
+      700,
+      1740
+     ]
+    ],
+    "fill_boxes": [
+     [
+      330,
+      420,
+      560,
+      960
+     ]
+    ]
+   },
+   "alpha_box_in_crop": [
+    44,
+    55,
+    726,
+    1677
+   ],
+   "scale": 1.0,
+   "canvas": 1768,
+   "placed_at": [
+    543,
+    73
+   ],
+   "content": [
+    682,
+    1622
+   ],
+   "arms": {
+    "man_top_row": 58,
+    "man_bottom_row": 1672,
+    "man_height_px": 1614,
+    "rows_looked_at": [
+     380,
+     1316
+    ],
+    "picture_left_arm_is_his_right": {
+     "gap_opens_at_row": 802,
+     "gap_opens_at_fraction_of_height": 0.461,
+     "last_gap_row": 1118,
+     "clear_rows": 317,
+     "touching_rows_above_the_gap_from_20pct": 422,
+     "gap_px_median": 50.0,
+     "gap_px_max": 88,
+     "gap_px_at_quarter_points": [
+      34,
+      63,
+      25
+     ]
+    },
+    "picture_right_arm_is_his_left": {
+     "gap_opens_at_row": 802,
+     "gap_opens_at_fraction_of_height": 0.461,
+     "last_gap_row": 1113,
+     "clear_rows": 312,
+     "touching_rows_above_the_gap_from_20pct": 422,
+     "gap_px_median": 47.0,
+     "gap_px_max": 85,
+     "gap_px_at_quarter_points": [
+      35,
+      58,
+      28
+     ]
+    },
+    "note": "rows are in the view box before trimming; above gap_opens_at_row the sleeve touches the trunk (0 px clear)"
+   },
+   "bytes": 2208390,
+   "sha256": "5196a69525c3e0b1b903bbdd61b7a156aa6bff7171753bcff41a318a6f8be4eb"
+  },
+  "left.png": {
+   "from": "P3",
+   "sheet_box": [
+    1010,
+    40,
+    1455,
+    1750
+   ],
+   "smoke_boxes": [],
+   "smoke_pixels_cleared": 0,
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    207.0,
+    206.0,
+    208.0
+   ],
+   "enlargement": 1.0,
+   "white_part_fixes": {
+    "tinted_px_added": 614,
+    "rescued_px": [
+     45431
+    ],
+    "rescue_boxes": [
+     [
+      1015,
+      1400,
+      1450,
+      1745
+     ]
+    ],
+    "fill_boxes": []
+   },
+   "alpha_box_in_crop": [
+    40,
+    55,
+    403,
+    1678
+   ],
+   "scale": 1.0,
+   "canvas": 1770,
+   "placed_at": [
+    703,
+    73
+   ],
+   "content": [
+    363,
+    1623
+   ],
+   "bytes": 1250208,
+   "sha256": "618c1c8db705b020c2174980bbe1bca2ff0a3bb5c82c6b6e1fd4198cfb0719b8"
+  },
+  "back.png": {
+   "from": "P3",
+   "sheet_box": [
+    1600,
+    40,
+    2365,
+    1750
+   ],
+   "smoke_boxes": [],
+   "smoke_pixels_cleared": 0,
+   "stray_pixels_dropped": 0,
+   "backdrop_rgb_removed_from_edge": [
+    205.0,
+    203.0,
+    205.0
+   ],
+   "enlargement": 1.0,
+   "white_part_fixes": {
+    "tinted_px_added": 1329,
+    "rescued_px": [
+     6321
+    ],
+    "rescue_boxes": [
+     [
+      1750,
+      1440,
+      2220,
+      1745
+     ]
+    ],
+    "fill_boxes": []
+   },
+   "alpha_box_in_crop": [
+    40,
+    54,
+    726,
+    1673
+   ],
+   "scale": 1.0,
+   "canvas": 1766,
+   "placed_at": [
+    540,
+    73
+   ],
+   "content": [
+    686,
+    1619
+   ],
+   "bytes": 2185916,
+   "sha256": "c1125208c77d0de2ecb0c3a0b5e3f73cc3f6a630d619e073970196b3c6614427"
+  },
+  "head_front.png": {
+   "from": "F3",
+   "face": "rest (top-left of four)",
+   "sheet_box": [
+    0,
+    0,
+    1200,
+    892
+   ],
+   "smoke_boxes": [],
+   "smoke_pixels_cleared": 0,
+   "stray_pixels_dropped": 0,
+   "enlargement": 1.19,
+   "enlargement_method": "PIL Lanczos, RGBA, after the cut-out",
+   "bust_cut_by_the_sheet_at_bottom": true,
+   "white_part_fixes": {
+    "tinted_px_added": 295
+   },
+   "alpha_box_in_crop": [
+    118,
+    60,
+    1084,
+    892
+   ],
+   "scale": 1.19,
+   "canvas": 1220,
+   "placed_at": [
+    35,
+    115
+   ],
+   "content": [
+    1150,
+    990
+   ],
+   "bytes": 1195563,
+   "sha256": "3c22464afc6833ac0f308902a9c783100a105c3bbbcdc001ca990eab9220b111"
+  },
+  "head_left.png": {
+   "from": "P3",
+   "sheet_box": [
+    1010,
+    40,
+    1455,
+    500
+   ],
+   "cut": "level line at sheet row 500, below the collar",
+   "enlargement": 2.0,
+   "enlargement_method": "PIL Lanczos, RGBA, after the cut-out",
+   "alpha_box_in_crop": [
+    40,
+    55,
+    374,
+    460
+   ],
+   "scale": 2.0,
+   "canvas": 1024,
+   "placed_at": [
+    178,
+    107
+   ],
+   "content": [
+    668,
+    810
+   ],
+   "bytes": 722967,
+   "sha256": "0969d72d19375d4e5a065dd557df5097c9dcaf68a51bac933955c9b57005167b"
+  }
+ }
+}
