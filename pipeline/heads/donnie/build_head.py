@@ -119,13 +119,44 @@ def make_warp(T):
     pz = np.array([p[0] for p in prof][::-1])
     pd = np.array([p[1] for p in prof][::-1])
 
-    def p1(P):
+    def p0(P):
         """P: mm scaled template. Depth squeeze behind the eyes, heights of the features in front."""
         P = np.array(P, float)
         y = P[:, 1]
         P[:, 1] = np.where(y > 0, y * (1 - D["backSqueeze"] * smooth01(y / 90.0)), y)
         fade = 1 - smooth01((y - 45.0) / 60.0)          # heights are the face's; the ears and the back keep theirs
         P[:, 2] = P[:, 2] + fade * (zmap(P[:, 2]) - P[:, 2])
+        return P
+
+    # the outline from the front: how wide the template is at each height (ears left out), and how wide F3 is
+    wd = D["widen"]
+    cz_ = [c[0] for c in wd["outlineDepth"]][::-1]; cy_ = [c[1] for c in wd["outlineDepth"]][::-1]
+    P0 = p0(V)
+    lv = np.array(sorted(w[0] for w in D["widths"]))
+    tgt = np.interp(lv, [w[0] for w in D["widths"]][::-1], [w[1] for w in D["widths"]][::-1])
+    have = []
+    for z in lv:
+        cut = float(np.interp(z, cz_, cy_))
+        band = skin[(np.abs(P0[skin, 2] - z) < 4.0) & (P0[skin, 1] < cut)]
+        have.append(np.abs(P0[band, 0]).max())
+    have = np.array(have)
+    lv2 = np.r_[wd["neckLevelMm"], lv, wd["crownLevelMm"]]
+    have2 = np.r_[have[0], have, have[-1]]
+    gain2 = np.r_[0.0, tgt - have, 0.0]
+    w_have = pchip(lv2, have2); w_gain = pchip(lv2, gain2)
+
+    def p1(P):
+        P = p0(P)
+        z = np.clip(P[:, 2], lv2[0], lv2[-1])
+        wt, gain = w_have(z), w_gain(z)
+        x0 = np.minimum(wd["innerMm"], wd["innerShare"] * wt)
+        s_ = np.clip(smooth01((np.abs(P[:, 0]) - x0) / np.maximum(wt - x0, 1.0)), 0, 1)
+        fade = 1 - smooth01((P[:, 1] - wd["fullToMm"]) / (wd["noneFromMm"] - wd["fullToMm"]))
+        P[:, 0] = P[:, 0] + np.sign(P[:, 0]) * gain * s_ * fade
+        # the ears stand out less than the template's
+        ax_ = np.abs(P[:, 0])
+        out_ = np.maximum(ax_ - wd["earFromMm"], 0.0)
+        P[:, 0] = np.sign(P[:, 0]) * (ax_ - out_ * (1 - wd["earKeep"]))
         return P
 
     P1 = p1(V)
@@ -178,6 +209,7 @@ def make_warp(T):
     def warp(Pm):
         return rbf(p1(np.asarray(Pm) * 1000.0 * S))
     fitted = {k: int(sum(1 for i in keep if kind[i] == k)) for k in sorted(set(kind))}
+    fitted["templateHalfWidths"] = {str(int(z)): round(float(h), 1) for z, h in zip(lv, have)}
     return warp, fitted
 
 
@@ -208,6 +240,33 @@ def build_core(T):
         return Q
     skin_i = np.where(part_k == "skin")[0]
     P = off_eyes(P, skin_i)
+    # under the jaw the template's neck is drawn in to sit inside the body's own neck
+    nk = D["neck"]
+    t = smooth01((nk["fromMm"] - P[skin_i, 2]) / (nk["fromMm"] - nk["fullMm"]))
+    ax = np.array(nk["axis"], float)
+    v = P[skin_i, :2] - ax
+    r = np.linalg.norm(v, axis=1)
+    kk = np.where(r > nk["radiusMm"], nk["radiusMm"] / np.maximum(r, 1e-6), 1.0)
+    P[skin_i, :2] = ax + v * (1 + t * (kk - 1))[:, None]
+    # how well the two views were met (MEASURED on the built skin)
+    fit = {}
+    mid = skin_i[np.abs(P[skin_i, 0]) < 0.6]
+    errs = []
+    for z, d in D["profile"]:
+        bb = mid[(np.abs(P[mid, 2] - z) < 3.0) & (P[mid, 1] < 40)]
+        if len(bb):
+            errs.append((z, float(P[bb, 1].min() - (d - R_EYE + DSHIFT))))
+    fit["profileWorstMm"] = max(errs, key=lambda e: abs(e[1])) if errs else None
+    fit["profileMeanAbsMm"] = round(float(np.mean([abs(e[1]) for e in errs])), 2)
+    fit["profileErrByHeightMm"] = {str(int(z)): round(e, 1) for z, e in errs}
+    wd = D["widen"]
+    werr = {}
+    for z, w in D["widths"]:
+        cut = float(np.interp(z, [c[0] for c in wd["outlineDepth"]][::-1], [c[1] for c in wd["outlineDepth"]][::-1]))
+        bb = skin_i[(np.abs(P[skin_i, 2] - z) < 4.0) & (P[skin_i, 1] < cut)]
+        werr[str(int(z))] = round(float(np.abs(P[bb, 0]).max() - w), 1)
+    fit["halfWidthErrByHeightMm"] = werr
+    fitted["fit"] = fit
     shapes = {}
     for name, d in T["shapes"].items():
         dk = d[keep]
@@ -273,6 +332,14 @@ class Skin:
         sk = core["part"] == "skin"
         self.tris = np.array([t for t in tris_of(core["polys"]) if sk[t[0]] and sk[t[1]] and sk[t[2]]])
         self.bvh = BVHTree.FromPolygons([Vector(p) for p in self.P], [tuple(int(i) for i in t) for t in self.tris])
+        # the skin that stays with the upper lip when the jaw drops: what a mustache is stuck to
+        mv = np.linalg.norm(core["shapes"]["jawOpen"], axis=1)
+        self.still = np.where(mv[self.tris].max(1) < D["stillUnderMm"])[0]
+        self.bvh_still = BVHTree.FromPolygons([Vector(p) for p in self.P], [tuple(int(i) for i in self.tris[k]) for k in self.still])
+
+    def nearest_still(self, p):
+        hit, n, fi, dist = self.bvh_still.find_nearest(Vector(p))
+        return np.array(hit), np.array(n), int(self.still[fi]), dist
 
     def from_front(self, x, z):
         hit, n, fi, _ = self.bvh.ray_cast(Vector((x, -400.0, z)), Vector((0, 1, 0)))
@@ -322,6 +389,8 @@ def lay_piece(skin, spec, nu, nv):
             dirn = spec["lean"] * n + (1 - spec["lean"]) * np.array([0, -1.0, 0])
             dirn /= np.linalg.norm(dirn)
             verts.append(hit + dirn * t)
+            if spec.get("stuckToStill"):
+                hit, _, fi, _ = skin.nearest_still(hit)
             binds.append(skin.bind(hit, fi))
     faces = [(i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j) for i in range(nu - 1) for j in range(nv - 1)]
     verts = np.array(verts)
@@ -531,11 +600,11 @@ def stretch_of(P, tris, shapes, over, under):
         y2 = np.sqrt(np.maximum((e2 * e2).sum(1) - x2 * x2, 1e-12))
         return l1, x2, y2
     l1, x2, y2 = frames(a, b, c)
-    ok = (l1 > 1e-4) & (y2 > 1e-4)
+    ok = (l1 * y2 > 0.02)          # slivers under a hundredth of a square millimetre say nothing
     out = {}
     for name, d in shapes.items():
         if np.abs(d).max() == 0:
-            out[name] = dict(worstStretch=1.0, worstSqueeze=1.0, stretchedShare=0.0, squeezedShare=0.0)
+            out[name] = dict(worstStretch=1.0, worstSqueeze=1.0, stretch99=1.0, squeeze01=1.0, stretchedShare=0.0, squeezedShare=0.0)
             continue
         m1, mx2, my2 = frames(a + d[tris[:, 0]], b + d[tris[:, 1]], c + d[tris[:, 2]])
         # deformation gradient of each triangle in its own plane
@@ -548,6 +617,7 @@ def stretch_of(P, tris, shapes, over, under):
         s1 = np.sqrt(tr / 2 + disc); s2 = np.sqrt(np.maximum(tr / 2 - disc, 0))
         s1, s2 = s1[ok], s2[ok]
         out[name] = dict(worstStretch=round(float(s1.max()), 3), worstSqueeze=round(float(s2.min()), 3),
+                         stretch99=round(float(np.percentile(s1, 99)), 3), squeeze01=round(float(np.percentile(s2, 1)), 3),
                          stretchedShare=round(float((s1 > over).mean()), 4), squeezedShare=round(float((s2 < under).mean()), 4))
     return out
 
@@ -562,6 +632,7 @@ def build(tier, out_dir, core, record):
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
+    root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
 
     def sub(parts):
         sel = np.isin(part, parts)

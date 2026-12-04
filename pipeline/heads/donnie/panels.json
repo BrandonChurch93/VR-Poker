@@ -1,0 +1,19 @@
+{
+ "note": "Where the faces sit on the model sheets, in the sheet's own pixels (MEASURED by measure_sheet.py and by eye on copies in /tmp). midX is the face's middle line (for the profile: the front of the eye), eyeY the eye line, mmPerPx the size of a sheet pixel on him.",
+ "panels": {
+  "F3_rest": {"sheet": "F3.png", "mmPerPx": 0.594, "midX": 597.5, "eyeY": 362, "clip": [0, 0, 1196, 892]},
+  "P3_profile": {"sheet": "P3.png", "mmPerPx": 1.0595, "midX": 1110, "eyeY": 258, "centreMm": 132.4, "clip": [960, 0, 1500, 700]}
+ },
+ "layouts": {
+  "front_vs_F3": "left: the render; right: the sheet's rest panel",
+  "side_vs_P3": "left: the render; right: the sheet's profile",
+  "threequarter": "the render alone",
+  "open_and_blink": "top: jawOpen at 1, front and three-quarter; bottom: both eyeBlink shapes at 1, front and side"
+ },
+ "compose": {
+  "front_vs_F3": [["front", "panel:F3_rest@front"]],
+  "side_vs_P3": [["side", "panel:P3_profile@side"]],
+  "threequarter": [["threequarter"]],
+  "open_and_blink": [["open_front", "open_threequarter"], ["blink_front", "blink_side"]]
+ }
+}

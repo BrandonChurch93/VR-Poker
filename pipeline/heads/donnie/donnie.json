@@ -287,21 +287,7 @@
    70
   ]
  ],
- "widthLevels": [
-  16,
-  0,
-  -14,
-  -28,
-  -42,
-  -56,
-  -70,
-  -84,
-  -98,
-  -110,
-  -122,
-  -134,
-  -146
- ],
+ "widthLevels": [],
  "widthsFrontOfMm": 62,
  "landmarkX": {
   "31": -25,
@@ -309,9 +295,9 @@
  },
  "colours": {
   "skin": [
-   223,
-   180,
-   160
+   218,
+   172,
+   149
   ],
   "cheek": [
    222,
@@ -581,17 +567,18 @@
    "groove": 0.12,
    "strands": 5,
    "lean": 0.35,
-   "endRound": 0.08
+   "endRound": 0.08,
+   "stuckToStill": true
   }
  },
  "hair": {
   "slicesNote": "[height, half width from the front, front depth, back depth]. Above 100 the front is the roll over the forehead; under it the front is the hairline at the temple, then the sideburn, then behind the ear, then the mullet",
   "slices": [
    [
-    177,
-    4,
-    95,
-    110
+    178,
+    24,
+    90,
+    116
    ],
    [
     172,
@@ -1009,5 +996,75 @@
    ],
    "eyeSegments": 12
   }
- }
+ },
+ "widen": {
+  "note": "the face is widened to F3's outline before the fine fit. At each height F3's outline is the skin's edge where the hair, the ear or the open air begins; outlineDepth says how far back (from the point between the eyes) that edge lies on P3. The template's half width in front of that depth is brought to the sheet's; the middle of the face (inside innerMm or innerShare of the width) is left alone, behind noneFromMm nothing moves, and what stands out past earFromMm (the ears) keeps only earKeep of its reach",
+  "outlineDepth": [
+   [
+    28,
+    63
+   ],
+   [
+    16,
+    75
+   ],
+   [
+    4,
+    80
+   ],
+   [
+    -14,
+    83
+   ],
+   [
+    -28,
+    86
+   ],
+   [
+    -40,
+    92
+   ],
+   [
+    -70,
+    95
+   ],
+   [
+    -84,
+    120
+   ],
+   [
+    -100,
+    135
+   ],
+   [
+    -150,
+    135
+   ]
+  ],
+  "neckLevelMm": -215,
+  "crownLevelMm": 120,
+  "innerMm": 66,
+  "innerShare": 0.62,
+  "fullToMm": 120,
+  "noneFromMm": 190,
+  "earFromMm": 112,
+  "earKeep": 0.6
+ },
+ "neck": {
+  "note": "the body's own neck is a column 71 mm in radius whose middle sits here (to the side, to the back) once the head is on its mount; the template's neck is drawn inside it",
+  "fromMm": -162,
+  "fullMm": -188,
+  "axis": [
+   0,
+   92
+  ],
+  "radiusMm": 62
+ },
+ "mountOffsetMm": [
+  0,
+  -72,
+  0
+ ],
+ "mountOffsetNote": "MEASURED: the body's stand-in head is an ovoid centred on the mount (124 mm in front of it and behind), so the mount is the middle of the head, not the eyes; on P3 the collar's front edge is about 55 mm behind the chin's front. The head file therefore carries its own step forward (Blender -Y) at its root, so the eyes stay at the mount's height.",
+ "stillUnderMm": 1.2
 }

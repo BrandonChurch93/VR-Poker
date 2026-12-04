@@ -1,0 +1,193 @@
+"""Render Donnie's head on his body for the proof sheets. Cycles on the processor, one soft light, mid-grey ground.
+
+    .tools/blender/blender --background --python pipeline/heads/donnie/render_proofs.py -- \
+        --head public/assets/men/donnie-head.film --out out/work/donnie_head/renders --views front,side
+
+Every view is set in the head's own frame (the body's `donnie_head_mount`), so the eye line is level in the
+picture whatever the body is doing. Beside each picture a .json says where the eye line fell, how many
+pixels a millimetre is at the eyes, and which commit the files came from.
+"""
+import json
+import math
+import os
+import subprocess
+import sys
+
+import bpy
+from mathutils import Matrix, Vector
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
+SHOTS = json.load(open(os.path.join(HERE, "shots.json")))
+
+
+def arg(name, default=None):
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return argv[argv.index(name) + 1] if name in argv else default
+
+
+def commit():
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = [l for l in subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines() if l.strip()]
+    return head, len(dirty)
+
+
+def clay(mat, spec):
+    """the page reads the colour from the points; here the same colour is wired in by hand, with the clay's own finish."""
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    for l in list(bsdf.inputs["Base Color"].links):
+        nt.links.remove(l)
+    att = nt.nodes.new("ShaderNodeVertexColor")
+    nt.links.new(att.outputs["Color"], bsdf.inputs["Base Color"])
+    bsdf.inputs["Roughness"].default_value = spec["roughness"]
+    bsdf.inputs["Subsurface Weight"].default_value = 0.0
+    if "Coat Weight" in bsdf.inputs:
+        bsdf.inputs["Coat Weight"].default_value = spec.get("coat", 0.0)
+        bsdf.inputs["Coat Roughness"].default_value = 0.08
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec.get("specular", 0.5)
+    if spec.get("bumpMm"):
+        tex = nt.nodes.new("ShaderNodeTexNoise")
+        tex.inputs["Scale"].default_value = spec["bumpScale"]
+        tex.inputs["Detail"].default_value = 3.0
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(co.outputs["Object"], tex.inputs["Vector"])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 1.0
+        bump.inputs["Distance"].default_value = spec["bumpMm"] / 1000.0
+        nt.links.new(tex.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+def main():
+    head_base = arg("--head", os.path.join(ROOT, "public/assets/men/donnie-head.film"))
+    out = arg("--out", os.path.join(ROOT, "out/work/donnie_head/renders"))
+    views = arg("--views", ",".join(SHOTS["views"])).split(",")
+    threads = int(arg("--threads", "2"))
+    os.makedirs(out, exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    body = os.path.join(ROOT, SHOTS["body"])
+    bpy.ops.import_scene.gltf(filepath=body)
+    mount = bpy.data.objects["donnie_head_mount"]
+    for o in bpy.data.objects:
+        if o.name.startswith("donnie_standin_head"):
+            o.hide_render = True
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=head_base + ".glb" if not head_base.endswith(".glb") else head_base)
+    new = [o for o in bpy.data.objects if o not in before]
+    root = next(o for o in new if o.name.startswith("donnie_head") and o.parent is None)
+    bpy.context.view_layer.update()
+    M = mount.matrix_world.copy()
+    root.matrix_world = M @ root.matrix_local.copy()      # the file's own step forward is kept, as on the page
+    M = root.matrix_world.copy()
+    bpy.context.view_layer.update()
+    for mat in bpy.data.materials:
+        key = mat.name.split(".")[0]
+        if key in SHOTS["clay"]:
+            clay(mat, SHOTS["clay"][key])
+    for o in new:
+        if o.type == "MESH":
+            for p in o.data.polygons:
+                p.use_smooth = True
+
+    scn = bpy.context.scene
+    scn.render.engine = "CYCLES"
+    scn.cycles.device = "CPU"
+    scn.cycles.samples = SHOTS["samples"]
+    scn.cycles.use_denoising = True
+    scn.cycles.max_bounces = 4
+    scn.render.threads_mode = "FIXED"
+    scn.render.threads = threads
+    scn.render.image_settings.file_format = "PNG"
+    scn.view_settings.view_transform = "Standard"
+    world = bpy.data.worlds.new("w")
+    scn.world = world
+    world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]
+    g = SHOTS["backdropGrey"]
+    bg.inputs["Color"].default_value = (g, g, g, 1)
+    bg.inputs["Strength"].default_value = SHOTS["skyStrength"]
+    # mid-grey ground
+    bpy.ops.mesh.primitive_plane_add(size=40, location=(0, 0, 0))
+    ground = bpy.context.object
+    gm = bpy.data.materials.new("ground")
+    gm.use_nodes = True
+    gm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.18, 0.18, 0.18, 1)
+    gm.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.9
+    ground.data.materials.append(gm)
+
+    # the head's own frame: it looks down -Y of the mount (the file's +Z), its left is +X, up is +Z
+    eye = M.translation.copy()
+    R = M.to_3x3().normalized()
+    fwd, left, up = R @ Vector((0, -1, 0)), R @ Vector((1, 0, 0)), R @ Vector((0, 0, 1))
+
+    light_d = bpy.data.lights.new("soft", "AREA")
+    light_d.shape = "DISK"
+    light_d.size = SHOTS["light"]["sizeM"]
+    light_d.energy = SHOTS["light"]["watts"]
+    light = bpy.data.objects.new("soft", light_d)
+    scn.collection.objects.link(light)
+    cam_d = bpy.data.cameras.new("cam")
+    cam = bpy.data.objects.new("cam", cam_d)
+    scn.collection.objects.link(cam)
+    scn.camera = cam
+    cam_d.lens = SHOTS["lensMm"]
+    cam_d.sensor_fit = "VERTICAL"
+    cam_d.sensor_height = 24.0
+
+    def look(obj, frm, to, upv):
+        z = (frm - to).normalized()
+        x = upv.cross(z).normalized()
+        y = z.cross(x)
+        obj.matrix_world = Matrix(((x.x, y.x, z.x, frm.x), (x.y, y.y, z.y, frm.y), (x.z, y.z, z.z, frm.z), (0, 0, 0, 1)))
+
+    head_sha, dirty = commit()
+    for name in views:
+        v = SHOTS["views"][name]
+        # shapes
+        for o in new:
+            if o.type == "MESH" and o.data.shape_keys:
+                for kb in o.data.shape_keys.key_blocks[1:]:
+                    kb.value = float(v.get("shapes", {}).get(kb.name, 0.0))
+        for side, nm in (("L", "eyeball_L"), ("R", "eyeball_R")):
+            ob = next((o for o in new if o.name.split(".")[0] == nm), None)
+            if ob is not None:
+                ob.rotation_mode = "XYZ"
+                yaw, pitch = v.get("eyes", [0, 0])
+                # the imported eyeball's own axes are the file's turned to z-up: x left, -y forward, z up
+                ob.rotation_euler = (math.radians(-pitch), 0, math.radians(yaw))
+        az = math.radians(v["turnDeg"])       # 0 from the front, +90 from his left
+        el = math.radians(v.get("riseDeg", 0))
+        direction = (fwd * math.cos(az) + left * math.sin(az)) * math.cos(el) + up * math.sin(el)
+        right = (-direction).cross(up).normalized()
+        target = eye + up * (v["centreMm"][1] / 1000.0) + right * (v["centreMm"][0] / 1000.0)
+        hmm, wmm = v["frameMm"][1], v["frameMm"][0]
+        dist = SHOTS["cameraM"]
+        cam_d.lens = 24.0 * dist / (hmm / 1000.0)
+        frm = target + direction * dist
+        look(cam, frm, target, up)
+        px = SHOTS["pxPerMm"]
+        scn.render.resolution_x = int(round(wmm * px))
+        scn.render.resolution_y = int(round(hmm * px))
+        scn.render.resolution_percentage = 100
+        la = math.radians(SHOTS["light"]["turnDeg"]) + az * SHOTS["light"].get("followsCamera", 1.0)
+        le = math.radians(SHOTS["light"]["riseDeg"])
+        ldir = (fwd * math.cos(la) + left * math.sin(la)) * math.cos(le) + up * math.sin(le)
+        look(light, eye + ldir * SHOTS["light"]["distM"], eye, up)
+        scn.render.filepath = os.path.join(out, name + ".png")
+        bpy.context.view_layer.update()
+        bpy.ops.render.render(write_still=True)
+        # where the eye line fell: the picture's centre row is the target's height
+        eye_row = scn.render.resolution_y / 2.0 + v["centreMm"][1] * px
+        rec = dict(view=name, file=name + ".png", commit=head_sha, changes=dirty, commitLabel=head_sha + ("" if dirty == 0 else f"+{dirty}changes"),
+                   head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=SHOTS["samples"], pxPerMm=px,
+                   eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=v.get("shapes", {}),
+                   blender=bpy.app.version_string)
+        json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
+        print("RENDERED", name, rec["commitLabel"])
+
+
+if __name__ == "__main__":
+    main()

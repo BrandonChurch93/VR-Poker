@@ -1,0 +1,27 @@
+{
+ "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side.",
+ "body": "public/assets/men/donnie-body.film.glb",
+ "samples": 32,
+ "pxPerMm": 2.0,
+ "cameraM": 6.0,
+ "lensMm": 85,
+ "backdropGrey": 0.18,
+ "skyStrength": 0.6,
+ "light": {"sizeM": 2.4, "watts": 150, "distM": 2.6, "turnDeg": 28, "riseDeg": 32, "followsCamera": 1.0},
+ "clay": {
+  "donnie_clay_face": {"roughness": 0.72, "specular": 0.35, "bumpMm": 0.5, "bumpScale": 90},
+  "donnie_clay_hair": {"roughness": 0.68, "specular": 0.35, "bumpMm": 0.3, "bumpScale": 160},
+  "donnie_clay_mouth": {"roughness": 0.6, "specular": 0.3},
+  "donnie_clay_teeth": {"roughness": 0.45, "specular": 0.4},
+  "donnie_clay_eye": {"roughness": 0.1, "specular": 0.5, "coat": 1.0}
+ },
+ "views": {
+  "front": {"turnDeg": 0, "frameMm": [420, 520], "centreMm": [0, -40]},
+  "side": {"turnDeg": 90, "frameMm": [460, 520], "centreMm": [115, -40]},
+  "threequarter": {"turnDeg": 38, "frameMm": [460, 520], "centreMm": [45, -40]},
+  "open_front": {"turnDeg": 0, "frameMm": [420, 520], "centreMm": [0, -40], "shapes": {"jawOpen": 1}},
+  "open_threequarter": {"turnDeg": 38, "frameMm": [460, 520], "centreMm": [45, -40], "shapes": {"jawOpen": 1}},
+  "blink_front": {"turnDeg": 0, "frameMm": [420, 520], "centreMm": [0, -40], "shapes": {"eyeBlinkLeft": 1, "eyeBlinkRight": 1}},
+  "blink_side": {"turnDeg": 90, "frameMm": [460, 520], "centreMm": [115, -40], "shapes": {"eyeBlinkLeft": 1, "eyeBlinkRight": 1}}
+ }
+}
