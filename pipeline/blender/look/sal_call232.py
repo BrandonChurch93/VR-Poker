@@ -1045,9 +1045,12 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     fold_shade = np.maximum(fold_shade, 0.46 * np.exp(-(d_vlf / 0.0028) ** 2) * _smooth(-0.022, -0.034, x_raw))
     d_vrl = SC._seg_dist(x_raw, wz, [[0.010, -0.082], [0.024, -0.086], [0.038, -0.092]])
     fold_shade = np.maximum(fold_shade, 0.32 * np.exp(-(d_vrl / 0.0034) ** 2) * _smooth(0.008, 0.018, x_raw))
-    # Upper-lid heavy fold crease shade
-    d_lid = SC._seg_dist(wx, wz, [[0.024, 0.0075], [0.038, 0.0090], [0.052, 0.0065]])
-    fold_shade = np.maximum(fold_shade, 0.34 * np.exp(-(d_lid / 0.0024) ** 2))
+    # Upper-lid arched hood crease shade (follows softer arched F1 hood curve)
+    d_lid = SC._seg_dist(wx, wz, [[0.023, 0.0062], [0.036, 0.0102], [0.050, 0.0060]])
+    fold_shade = np.maximum(fold_shade, 0.28 * np.exp(-(d_lid / 0.0026) ** 2))
+    # Subtle warm lateral nasal-bridge sidewall shade (enhances vertical tall nose dorsum read like F1)
+    d_nbridge = SC._seg_dist(wx, wz, [[0.0135, -0.002], [0.0150, -0.014], [0.0170, -0.025]])
+    fold_shade = np.maximum(fold_shade, 0.16 * np.exp(-(d_nbridge / 0.0042) ** 2))
 
     fold_shade = fold_shade * front_skin
     crease_rgb = np.array((0.30, 0.135, 0.098))
@@ -1056,11 +1059,11 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     # 3) Soft warm nostril underside shade (strictly downward-facing underside, never front-facing!)
     nostril_under = (
         _lobe3(wx, wy, wz, 0.0105, -0.040, -0.042, 0.0070, 0.0090, 0.0050)
-        * np.clip((-N[:, 2] - 0.60) / 0.34, 0.0, 1.0)
+        * np.clip((-N[:, 2] - 0.62) / 0.34, 0.0, 1.0)
         * skin
     )
-    nostril_rgb = np.array((0.145, 0.070, 0.054))
-    colour = colour * (1.0 - 0.38 * nostril_under[:, None]) + nostril_rgb[None] * (0.38 * nostril_under[:, None])
+    nostril_rgb = np.array((0.155, 0.075, 0.058))
+    colour = colour * (1.0 - 0.34 * nostril_under[:, None]) + nostril_rgb[None] * (0.34 * nostril_under[:, None])
 
     # 4) Clean upper-lid inner-socket crease (fade out at inner corner |X| < 0.028 for clean 6x closed lids)
     lid_occ = np.zeros(len(W))
@@ -1081,39 +1084,40 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 5) Warm-pink/terracotta clay lip vermilion tinting aligned to plump rolled lips + soft labiomental roll shadow (F1)
+    # 5) Subtle warm rosy-vermilion clay lip tinting aligned to full rolled upper & lower lips + soft labiomental shadow (F1)
     frown_drop = (
         0.0055 * np.clip((-x_raw - 0.010) / 0.034, 0.0, 1.0) ** 1.30
-        + 0.0022 * np.clip((x_raw - 0.012) / 0.030, 0.0, 1.0) ** 1.30
+        + 0.0018 * np.clip((x_raw - 0.012) / 0.030, 0.0, 1.0) ** 1.30
     )
     z_rel = wz - (-0.0740 - frown_drop)
-    m_mouth_x = (1.0 - _smooth(0.038, 0.048, -x_raw)) * (1.0 - _smooth(0.032, 0.044, x_raw))
+    m_mouth_x = (1.0 - _smooth(0.038, 0.048, -x_raw)) * (1.0 - _smooth(0.036, 0.048, x_raw))
     m_mouth_y = 1.0 - _smooth(-0.028, -0.012, wy)
-    m_ulip = _smooth(-0.0010, 0.0012, z_rel) * (1.0 - _smooth(0.0052, 0.0088, z_rel)) * m_mouth_x * m_mouth_y * skin
-    ulip_rgb = np.array((0.68, 0.285, 0.220))
-    colour = colour * (1.0 - 0.64 * m_ulip[:, None]) + ulip_rgb[None] * (0.64 * m_ulip[:, None])
+    m_ulip = _smooth(-0.0008, 0.0014, z_rel) * (1.0 - _smooth(0.0062, 0.0105, z_rel)) * m_mouth_x * m_mouth_y * skin
+    ulip_rgb = np.array((0.52, 0.168, 0.142))
+    colour = colour * (1.0 - 0.74 * m_ulip[:, None]) + ulip_rgb[None] * (0.74 * m_ulip[:, None])
 
-    m_llip = _smooth(-0.0145, -0.0075, z_rel) * (1.0 - _smooth(-0.0010, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.76, 0.320, 0.242))
-    colour = colour * (1.0 - 0.78 * m_llip[:, None]) + llip_rgb[None] * (0.78 * m_llip[:, None])
+    m_llip = _smooth(-0.0165, -0.0080, z_rel) * (1.0 - _smooth(-0.0008, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
+    llip_rgb = np.array((0.63, 0.208, 0.172))
+    colour = colour * (1.0 - 0.80 * m_llip[:, None]) + llip_rgb[None] * (0.80 * m_llip[:, None])
 
     # Soft warm labiomental roll shadow directly beneath the rolled lower lip pillow (gives F1 3D lower-lip read)
     m_labio = (
-        np.exp(-((z_rel + 0.0148) / 0.0040) ** 2)
-        * (1.0 - _smooth(0.024, 0.042, wx))
+        np.exp(-((z_rel + 0.0156) / 0.0044) ** 2)
+        * (1.0 - _smooth(0.026, 0.044, wx))
         * m_mouth_y
         * skin
     )
     colour = colour * (1.0 - 0.34 * m_labio[:, None]) + np.array((0.28, 0.132, 0.095))[None] * (0.34 * m_labio[:, None])
 
-    # Soft dark inner-mouth-slit occlusion along the lip parting seam
+    # Soft warm terracotta parting shadow along lip seam (NO harsh black slit; fades cleanly at cigar entry!)
     m_part = (
-        np.exp(-(z_rel / 0.0018) ** 2)
+        np.exp(-(z_rel / 0.0016) ** 2)
         * m_mouth_x
+        * (1.0 - _smooth(0.010, 0.024, x_raw))
         * m_mouth_y
-        * np.clip(1.05 - (-N[:, 1]), 0.30, 1.0)
+        * np.clip(1.02 - (-N[:, 1]), 0.25, 1.0)
         * skin
     )
-    colour = colour * (1.0 - 0.76 * m_part[:, None]) + np.array((0.08, 0.032, 0.024))[None] * (0.76 * m_part[:, None])
+    colour = colour * (1.0 - 0.56 * m_part[:, None]) + np.array((0.17, 0.068, 0.052))[None] * (0.56 * m_part[:, None])
 
     return colour
