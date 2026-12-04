@@ -22,6 +22,7 @@ import {
   FAN_ROTOR_SCALE,
   buildFanTasselGeometry,
   buildPullCordGeometry,
+  calendarMaterial,
   doorFrameMaterial,
   fanRodMaterial,
   fanRotorMaterial,
@@ -29,6 +30,8 @@ import {
   kegsMaterial,
   phoneMaterial,
   pullCordMaterial,
+  radioMaterial,
+  shelfMaterial,
   shiftFanRodGeometry,
   wallsMaterial,
 } from "./surfaces";
@@ -297,7 +300,16 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       }
       return material;
     }
-    if (name === "room.walls" || name === "room.door" || name === "room.kegs" || name === "room.phone" || name === "room.fan") {
+    if (
+      name === "room.walls" ||
+      name === "room.door" ||
+      name === "room.kegs" ||
+      name === "room.phone" ||
+      name === "room.fan" ||
+      name === "room.shelf" ||
+      name === "room.calendar" ||
+      name === "room.radio"
+    ) {
       let material = bakedOf.get(name);
       if (!material) {
         material =
@@ -309,7 +321,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
                 ? kegsMaterial(stage.tier, bakedUniforms)
                 : name === "room.phone"
                   ? phoneMaterial(stage.tier, bakedUniforms)
-                  : fanRodMaterial(stage.tier, bakedUniforms);
+                  : name === "room.fan"
+                    ? fanRodMaterial(stage.tier, bakedUniforms)
+                    : name === "room.shelf"
+                      ? shelfMaterial(stage.tier, bakedUniforms)
+                      : name === "room.calendar"
+                        ? calendarMaterial(stage.tier, bakedUniforms)
+                        : radioMaterial(stage.tier, bakedUniforms);
         bakedOf.set(name, material);
       }
       return material;

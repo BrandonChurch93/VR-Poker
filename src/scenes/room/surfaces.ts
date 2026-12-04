@@ -4,7 +4,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { worldMaterial, type BakedLight, type Tier } from "../../world";
-import { door, fan, lamp, places, shell } from "./layout";
+import { door, fan, lamp, places, shelf, shell } from "./layout";
 
 /**
  * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
@@ -532,5 +532,771 @@ uniform float uHandleTop;`,
       );
   };
   material.customProgramCacheKey = () => "world.room.pull.cord";
+  return material;
+};
+
+// ---- Left-wall background props: bottle shelf, wall calendar, vintage radio ----
+
+const propHash2 = (x: number, y: number): number => {
+  let h = Math.imul(x | 0, 0x27d4eb2d) ^ Math.imul(y | 0, 0x165667b1) ^ 0x9e3779b9;
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b);
+  h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+};
+
+const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
+
+const mixRgb = (a: readonly [number, number, number], b: readonly [number, number, number], t: number): [number, number, number] => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+];
+
+// Distance from point (px, py) to line segment (ax, ay)-(bx, by).
+const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  const t = lenSq > 1e-8 ? clamp01(((px - ax) * dx + (py - ay) * dy) / lenSq) : 0;
+  return Math.hypot(px - (ax + dx * t), py - (ay + dy * t));
+};
+
+// 5x7 crisp bitmap glyphs for calendar header & day digits.
+const CAL_GLYPHS: Record<string, readonly string[]> = {
+  "0": ["01110", "10001", "10011", "10101", "11001", "10001", "01110"],
+  "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+  "2": ["01110", "10001", "00001", "00110", "01000", "10000", "11111"],
+  "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+  "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+  "5": ["11111", "10000", "11110", "00001", "00001", "10001", "01110"],
+  "6": ["01110", "10000", "11110", "10001", "10001", "10001", "01110"],
+  "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+  "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+  "9": ["01110", "10001", "10001", "01111", "00001", "00010", "01100"],
+  O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+  C: ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
+  T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+  B: ["11110", "10001", "10001", "11110", "10001", "10001", "11110"],
+  E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
+  R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+  S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+  M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
+  W: ["10001", "10001", "10001", "10101", "10101", "11011", "10001"],
+  F: ["11111", "10000", "10000", "11110", "10000", "10000", "10000"],
+};
+
+const sampleGlyphText = (
+  text: string,
+  u: number,
+  v: number,
+  u0: number,
+  v0: number,
+  charW: number,
+  charH: number,
+  gap: number,
+): boolean => {
+  if (v < v0 || v >= v0 + charH) return false;
+  const stride = charW + gap;
+  const relU = u - u0;
+  if (relU < 0) return false;
+  const ci = Math.floor(relU / stride);
+  if (ci < 0 || ci >= text.length) return false;
+  const localU = relU - ci * stride;
+  if (localU >= charW) return false;
+  const glyph = CAL_GLYPHS[text[ci]];
+  if (!glyph) return false;
+  const gx = Math.min(4, Math.floor((localU / charW) * 5));
+  const gy = Math.min(6, Math.floor(((v - v0) / charH) * 7));
+  return glyph[gy]?.[gx] === "1";
+};
+
+// Signed-like emblem ink coverage (0..1) for each of the 6 V1/V3 bottle labels in normalized [0..1]x[0..1].
+const bottleEmblemInk = (idx: number, u: number, v: number): number => {
+  const x = u * 2 - 1; // -1..1 left to right
+  const y = 1 - v * 2; // +1 top, -1 bottom
+  if (idx === 0) {
+    // Bottle 1 (short clear): vintage circular seal crest with flanking flourishes
+    const r = Math.hypot(x * 1.15, y * 1.15);
+    if (r < 0.34) return 1;
+    if (Math.abs(r - 0.44) < 0.045) return 0.9;
+    if (Math.abs(y) < 0.08 && Math.abs(x) < 0.68 && Math.abs(x) > 0.40) return 0.85;
+    return 0;
+  }
+  if (idx === 1) {
+    // Bottle 2 (tall clear): vintage crown / diamond emblem
+    const r = Math.hypot(x * 1.1, (y - 0.05) * 1.1);
+    const diamond = Math.abs(x) * 1.15 + Math.abs(y - 0.06) * 0.95;
+    if (diamond < 0.24) return 1;
+    if (Math.abs(r - 0.38) < 0.055 && y > -0.18) return 0.95;
+    if (segDist(x, y, -0.62, -0.18, 0.62, -0.18) < 0.055) return 0.95;
+    if (segDist(x, y, -0.45, -0.30, 0.45, -0.30) < 0.04) return 0.85;
+    return 0;
+  }
+  if (idx === 2) {
+    // Bottle 3 (round blue flask): rooster silhouette on circular medallion
+    // Body ellipse + arched chest + head/comb + sweeping tail + legs
+    const body = Math.hypot((x + 0.04) * 1.45, (y + 0.02) * 1.85) < 0.42;
+    const neck = segDist(x, y, -0.16, 0.06, -0.22, 0.42) < 0.11;
+    const head = Math.hypot((x + 0.23) * 1.6, (y - 0.44) * 1.6) < 0.16;
+    const beak = segDist(x, y, -0.32, 0.44, -0.46, 0.40) < 0.045;
+    const comb = Math.hypot((x + 0.20) * 1.8, (y - 0.56) * 2.2) < 0.12;
+    const tail1 = segDist(x, y, 0.16, 0.08, 0.48, 0.34) < 0.095;
+    const tail2 = segDist(x, y, 0.22, 0.02, 0.54, 0.18) < 0.085;
+    const tail3 = segDist(x, y, 0.20, -0.04, 0.50, -0.02) < 0.07;
+    const leg1 = segDist(x, y, -0.06, -0.20, -0.09, -0.52) < 0.04;
+    const leg2 = segDist(x, y, 0.08, -0.20, 0.11, -0.52) < 0.04;
+    const foot = segDist(x, y, -0.18, -0.52, 0.20, -0.52) < 0.035;
+    return body || neck || head || beak || comb || tail1 || tail2 || tail3 || leg1 || leg2 || foot ? 1 : 0;
+  }
+  if (idx === 3) {
+    // Bottle 4 (square green): crisp 5-pointed star
+    const ang = Math.atan2(y, x);
+    const r = Math.hypot(x, y);
+    // Rotate so one point aims straight up (+y, ang = pi/2)
+    const sector = (((ang - Math.PI / 2) % ((Math.PI * 2) / 5)) + (Math.PI * 2) / 5) % ((Math.PI * 2) / 5);
+    const half = Math.PI / 5;
+    const dAng = Math.abs(sector - half);
+    const rOuter = 0.62;
+    const rInner = 0.25;
+    // Linear interpolation along the star edge from inner valley to outer tip
+    const t = dAng / half; // 0 at valley, 1 at tip
+    const edgeR = (rInner * rOuter * Math.sin(half)) / (rInner * Math.sin(half * t) + rOuter * Math.sin(half * (1 - t)) + 1e-6);
+    return r <= edgeR ? 1 : 0;
+  }
+  if (idx === 4) {
+    // Bottle 5 (squat amber): cowboy boot silhouette
+    // Shaft rising up on the left, curved vamp/toe extending right, heel at bottom-left
+    const shaft = x >= -0.40 && x <= 0.04 && y >= -0.34 && y <= 0.52 && y <= 0.52 - 0.08 * Math.cos(((x + 0.18) / 0.22) * Math.PI);
+    const foot = x >= -0.40 && x <= 0.56 && y >= -0.52 && y <= -0.14 && (x <= 0.10 || y <= -0.14 - 0.58 * Math.pow((x - 0.10) / 0.46, 1.3));
+    const toe = Math.hypot((x - 0.46) * 2.2, (y + 0.41) * 3.0) < 0.28;
+    const heelCut = x > -0.16 && x < 0.02 && y < -0.44;
+    return (shaft || foot || toe) && !heelCut ? 1 : 0;
+  }
+  // Bottle 6 (tall clear long-neck): nautical anchor
+  const ring = Math.abs(Math.hypot(x, y - 0.56) - 0.11) < 0.045;
+  const shaft = segDist(x, y, 0, 0.45, 0, -0.52) < 0.062;
+  const crossbar = segDist(x, y, -0.30, 0.30, 0.30, 0.30) < 0.052;
+  const flukeR = Math.hypot(x, y + 0.06);
+  const flukes = Math.abs(flukeR - 0.48) < 0.065 && y < -0.12 && Math.abs(x) < 0.52;
+  const tipL = segDist(x, y, -0.46, -0.16, -0.56, -0.04) < 0.055;
+  const tipR = segDist(x, y, 0.46, -0.16, 0.56, -0.04) < 0.055;
+  return ring || shaft || crossbar || flukes || tipL || tipR ? 1 : 0;
+};
+
+const bottleLabelTextures = new Map<number, THREE.DataTexture>();
+
+const bottleLabelsTexture = (tier: Tier): THREE.DataTexture => {
+  const cellW = tier === "rough" ? 64 : 128;
+  const cellH = tier === "rough" ? 80 : 160;
+  const cached = bottleLabelTextures.get(cellW);
+  if (cached) return cached;
+
+  const width = cellW * 6;
+  const height = cellH;
+  const data = new Uint8Array(width * height * 4);
+  const paperBase: readonly [number, number, number] = [212, 190, 156];
+  const paperEdge: readonly [number, number, number] = [174, 150, 118];
+  const inkCol: readonly [number, number, number] = [36, 30, 26];
+
+  for (let b = 0; b < 6; b++) {
+    for (let py = 0; py < cellH; py++) {
+      for (let px = 0; px < cellW; px++) {
+        const u = (px + 0.5) / cellW;
+        const v = (py + 0.5) / cellH;
+        // Alpha mask for label shape: bottle 2 (blue flask) has a circular medallion,
+        // bottle 4 (amber boot) has a gently arched top; others are rectangular parchment.
+        let inside = true;
+        let border = false;
+        if (b === 2) {
+          const r = Math.hypot((u - 0.5) * 2.0, (v - 0.5) * 2.0);
+          inside = r <= 0.94;
+          border = r >= 0.84 && r <= 0.89;
+        } else if (b === 4) {
+          const topY = 0.05 + 0.10 * Math.pow((u - 0.5) * 2.0, 2.0);
+          inside = u >= 0.04 && u <= 0.96 && v >= topY && v <= 0.96;
+          border = inside && (u < 0.085 || u > 0.915 || v < topY + 0.035 || v > 0.92);
+        } else {
+          inside = u >= 0.03 && u <= 0.97 && v >= 0.03 && v <= 0.97;
+          border = inside && (u < 0.07 || u > 0.93 || v < 0.065 || v > 0.935);
+        }
+
+        const idx = (py * width + (b * cellW + px)) * 4;
+        if (!inside) {
+          data[idx] = 0;
+          data[idx + 1] = 0;
+          data[idx + 2] = 0;
+          data[idx + 3] = 0;
+          continue;
+        }
+
+        const edgeDist = Math.min(u, 1 - u, v, 1 - v);
+        const ageVig = clamp01(1 - edgeDist * 3.5) * 0.45;
+        const grain = 0.94 + 0.11 * propHash2(px + b * 197, py);
+        let col = mixRgb(paperBase, paperEdge, ageVig);
+        col = [col[0] * grain, col[1] * grain, col[2] * grain];
+        if (border) col = mixRgb(col, inkCol, 0.48);
+
+        // 2x2 supersampled emblem ink
+        let ink = 0;
+        for (const oy of [-0.25, 0.25]) {
+          for (const ox of [-0.25, 0.25]) {
+            ink += bottleEmblemInk(b, (px + 0.5 + ox) / cellW, (py + 0.5 + oy) / cellH);
+          }
+        }
+        ink *= 0.25;
+        if (ink > 0) col = mixRgb(col, inkCol, ink * 0.92);
+
+        data[idx] = Math.max(0, Math.min(255, Math.round(col[0])));
+        data[idx + 1] = Math.max(0, Math.min(255, Math.round(col[1])));
+        data[idx + 2] = Math.max(0, Math.min(255, Math.round(col[2])));
+        data[idx + 3] = 255;
+      }
+    }
+  }
+
+  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.UnsignedByteType);
+  tex.name = `room.shelf.bottle-labels.${cellW}`;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  bottleLabelTextures.set(cellW, tex);
+  return tex;
+};
+
+/**
+ * Left-wall bottle shelf & 6 distinct liquor bottles (V1/V3):
+ * dark walnut shelf board/brackets below y = 1.487; above, six distinct tinted glass bottles
+ * (clear/whiskey, tall clear, cobalt-blue flask, emerald-green square, rich amber squat,
+ * tall clear/amber long-neck) with corks/caps and crisp illustrated parchment labels.
+ * All specular highlights scale strictly with lampLevel so ?lamp=0 stays completely dark.
+ */
+export const shelfMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("wood", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  const labels = bottleLabelsTexture(tier);
+  const extra = {
+    uBottleLabels: { value: labels },
+    uShelfTopY: { value: shelf.y + 0.017 }, // 1.487 m: board top is 1.485, bottles start at 1.490
+  };
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  Object.assign(u, extra);
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform sampler2D uBottleLabels;
+uniform float uShelfTopY;`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  float bottleGlassMask = 0.0;
+  vec3 bottleGlassTint = vec3(1.0);
+  {
+    if (wRoom.y < uShelfTopY) {
+      // Dark weathered walnut shelf board and brackets (V1/V3)
+      float isBracket = smoothstep(uShelfTopY - 0.025, uShelfTopY - 0.04, wRoom.y);
+      diffuseColor.rgb *= mix(vec3(0.66, 0.50, 0.38), vec3(0.46, 0.34, 0.26), isBracket);
+    } else {
+      // Six bottles ordered along z from back wall (-0.67) toward player (-0.18)
+      float z = wRoom.z;
+      int bi = 5;
+      float midZ = -0.185;
+      float botH = 0.252;
+      float labelHalfW = 0.030;
+      float labelY0 = 0.12;
+      float labelY1 = 0.44;
+      float capY0 = 0.92;
+      vec3 glassCol = vec3(0.56, 0.52, 0.44);
+      vec3 liquidCol = vec3(0.44, 0.22, 0.04);
+      float liquidFill = 0.42;
+      vec3 capCol = vec3(0.32, 0.19, 0.09);
+
+      if (z < -0.618) {
+        // Bottle 0: short clear bottle with amber whiskey base & brown cap
+        bi = 0; midZ = -0.671; botH = 0.183; labelHalfW = 0.032; labelY0 = 0.10; labelY1 = 0.52; capY0 = 0.87;
+        glassCol = vec3(0.58, 0.54, 0.46); liquidCol = vec3(0.42, 0.19, 0.035); liquidFill = 0.34; capCol = vec3(0.16, 0.08, 0.045);
+      } else if (z < -0.5305) {
+        // Bottle 1: tall clear bottle with dark cap
+        bi = 1; midZ = -0.567; botH = 0.236; labelHalfW = 0.030; labelY0 = 0.12; labelY1 = 0.48; capY0 = 0.89;
+        glassCol = vec3(0.62, 0.59, 0.52); liquidCol = vec3(0.46, 0.42, 0.35); liquidFill = 0.28; capCol = vec3(0.06, 0.055, 0.055);
+      } else if (z < -0.428) {
+        // Bottle 2: round cobalt-blue glass flask with tan cork & circular rooster medallion
+        bi = 2; midZ = -0.482; botH = 0.191; labelHalfW = 0.034; labelY0 = 0.08; labelY1 = 0.48; capY0 = 0.90;
+        glassCol = vec3(0.06, 0.22, 0.58); liquidCol = vec3(0.05, 0.16, 0.44); liquidFill = 0.40; capCol = vec3(0.52, 0.37, 0.22);
+      } else if (z < -0.338) {
+        // Bottle 3: square emerald-green bottle with cork & star label
+        bi = 3; midZ = -0.385; botH = 0.211; labelHalfW = 0.036; labelY0 = 0.11; labelY1 = 0.54; capY0 = 0.90;
+        glassCol = vec3(0.06, 0.34, 0.08); liquidCol = vec3(0.04, 0.24, 0.05); liquidFill = 0.50; capCol = vec3(0.52, 0.37, 0.22);
+      } else if (z < -0.232) {
+        // Bottle 4: squat rich-amber whiskey bottle with black cap & boot label
+        bi = 4; midZ = -0.288; botH = 0.194; labelHalfW = 0.034; labelY0 = 0.09; labelY1 = 0.50; capY0 = 0.85;
+        glassCol = vec3(0.52, 0.24, 0.038); liquidCol = vec3(0.38, 0.14, 0.02); liquidFill = 0.62; capCol = vec3(0.05, 0.048, 0.048);
+      }
+
+      float yRel = clamp((wRoom.y - 1.490) / botH, 0.0, 1.0);
+      if (yRel >= capY0) {
+        diffuseColor.rgb = capCol;
+      } else {
+        // Glass body with subtle darker liquid level and thicker glass base rim
+        float liqMask = 1.0 - smoothstep(liquidFill - 0.03, liquidFill + 0.03, yRel);
+        float baseRim = smoothstep(0.07, 0.0, yRel);
+        vec3 col = mix(glassCol, liquidCol, liqMask * 0.72) * (1.0 - 0.22 * baseRim);
+        bottleGlassMask = 1.0;
+        bottleGlassTint = mix(vec3(1.0), glassCol * 1.45 + vec3(0.18), 0.45);
+
+        // Room-facing parchment label panel
+        if (wNormal.x > 0.18 && yRel >= labelY0 && yRel <= labelY1) {
+          float lu = 0.5 - (z - midZ) / (labelHalfW * 2.0);
+          float lv = 1.0 - (yRel - labelY0) / (labelY1 - labelY0);
+          if (lu >= 0.0 && lu <= 1.0 && lv >= 0.0 && lv <= 1.0) {
+            float stripU = (float(bi) + clamp(lu, 0.01, 0.99)) / 6.0;
+            vec4 lbl = texture2D(uBottleLabels, vec2(stripU, clamp(lv, 0.01, 0.99)));
+            if (lbl.a > 0.5) {
+              col = lbl.rgb;
+              bottleGlassMask = 0.0;
+            }
+          }
+        }
+        diffuseColor.rgb = col;
+      }
+    }
+  }
+#include <roughnessmap_fragment>
+  if (wRoom.y >= uShelfTopY) {
+    roughnessFactor = mix(0.78, 0.11, bottleGlassMask);
+  }`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+  if (wRoom.y >= uShelfTopY) {
+    metalnessFactor = mix(0.0, 0.08, bottleGlassMask);
+  }`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  // Crisp glass bottle specular & Fresnel rim under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  if (flagged < 0.5 && bottleGlassMask > 0.5 && lampLevel > 0.001) {
+    vec3 nW = normalize(wNormal);
+    vec3 toCamW = normalize(cameraPosition - wRoom);
+    vec3 toLampW = normalize(uBulb - wRoom);
+    vec3 halfW = normalize(toLampW + toCamW);
+    float ndh = max(dot(nW, halfW), 0.0);
+    float ndv = max(dot(nW, toCamW), 0.0);
+    float specTight = pow(ndh, 52.0);
+    float specBroad = pow(ndh, 12.0);
+    float fresnel = pow(1.0 - ndv, 3.2);
+    reflectedLight.directSpecular += lampLevel * uLampColour * bottleGlassTint * (0.42 * specTight + 0.09 * specBroad + 0.08 * fresnel);
+  }`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.shelf.bottles.v1";
+  return material;
+};
+
+const calendarTextures = new Map<number, THREE.DataTexture>();
+
+const calendarTexture = (tier: Tier): THREE.DataTexture => {
+  const width = tier === "rough" ? 128 : 256;
+  const height = tier === "rough" ? 208 : 416;
+  const cached = calendarTextures.get(width);
+  if (cached) return cached;
+
+  const data = new Uint8Array(width * height * 4);
+  const paperCol: readonly [number, number, number] = [234, 226, 212];
+  const inkDark: readonly [number, number, number] = [44, 38, 34];
+  const inkRed: readonly [number, number, number] = [168, 52, 42];
+  const gridLine: readonly [number, number, number] = [118, 108, 96];
+
+  // October 31-day layout starting on Wednesday (col 3) for authentic 5-row vintage calendar
+  const startCol = 3;
+  const weekLetters = ["S", "M", "T", "W", "T", "F", "S"];
+
+  for (let py = 0; py < height; py++) {
+    for (let px = 0; px < width; px++) {
+      const u = (px + 0.5) / width;
+      const v = (py + 0.5) / height;
+      const grain = 0.95 + 0.09 * propHash2(px, py);
+      let col: [number, number, number];
+
+      if (v < 0.474) {
+        // ---- Top half: vintage painted rainbow trout over river stones & mossy water ----
+        const tv = v / 0.474; // 0..1 inside top picture
+        // River backdrop: mossy olive-green upper left bank, misty warm slate water, pale river stones at foot
+        const bank = clamp01(1.0 - (u * 1.15 + tv * 0.72));
+        const waterBase = mixRgb([152, 150, 138], [104, 108, 96], tv * 0.55);
+        col = mixRgb(waterBase, [96, 108, 76], bank * 0.80);
+        // Pale river pebbles along bottom of illustration
+        if (tv > 0.64) {
+          const r1 = Math.hypot((u - 0.50) * 2.4, (tv - 0.80) * 4.8);
+          const r2 = Math.hypot((u - 0.65) * 2.9, (tv - 0.88) * 5.8);
+          const r3 = Math.hypot((u - 0.32) * 3.0, (tv - 0.89) * 5.2);
+          const rock = Math.max(clamp01(1 - r1), clamp01(1 - r2) * 0.90, clamp01(1 - r3) * 0.85);
+          col = mixRgb(col, [206, 196, 180], rock * 0.85);
+        }
+        // Soft foliage vignette at very top corners
+        const topVig = clamp01((0.14 - tv) * 4.0) * 0.32;
+        col = mixRgb(col, [58, 64, 50], topVig);
+
+        // Rainbow trout facing right: u in [0.10..0.88], tv in [0.22..0.70]
+        const fx = (u - 0.51) / 0.36; // -1..1 along trout body (head at +1, tail at -1)
+        const fy = (tv - 0.48) / 0.165; // -1..1 vertically (-1 top back, +1 bottom belly)
+        // Tapered fusiform trout silhouette
+        const bodyHalfH = fx > -0.68 && fx < 1.0 ? Math.sqrt(Math.max(0, 1 - Math.pow((fx - 0.08) / 0.92, 2))) * (fx < -0.35 ? 0.55 + 0.45 * ((fx + 0.68) / 0.33) : 1.0) : 0;
+        const inBody = bodyHalfH > 0.02 && Math.abs(fy) < bodyHalfH;
+        // Forked tail fin on left (fx in [-1.14..-0.62])
+        const tailSpan = fx >= -1.14 && fx <= -0.62 ? 0.30 + 0.72 * ((-0.62 - fx) / 0.52) : 0;
+        const tailFork = fx < -0.96 ? 0.42 * ((-0.96 - fx) / 0.18) : 0;
+        const inTail = tailSpan > 0 && Math.abs(fy) < tailSpan && Math.abs(fy) >= tailFork;
+        // Dorsal fin on top back
+        const inDorsal = fx > -0.22 && fx < 0.18 && fy < -bodyHalfH + 0.08 && fy > -1.52 + 1.15 * Math.abs(fx + 0.04);
+        // Reddish-orange pelvic & anal fins on lower belly
+        const inFin1 = Math.hypot((fx + 0.38) * 3.8, (fy - 0.96) * 2.6) < 0.52;
+        const inFin2 = Math.hypot((fx - 0.02) * 4.4, (fy - 1.02) * 2.5) < 0.46;
+
+        if (inTail || inDorsal) {
+          col = mixRgb([146, 102, 72], [98, 74, 54], clamp01((Math.abs(fy) + 0.2) * 0.7));
+        } else if (inFin1 || inFin2) {
+          col = [196, 86, 56];
+        }
+        if (inBody) {
+          const vPos = fy / (bodyHalfH + 1e-4); // -1 back, 0 mid-flank, +1 belly
+          const backCol: readonly [number, number, number] = [88, 92, 66];
+          const midCol: readonly [number, number, number] = [192, 176, 148];
+          const bellyCol: readonly [number, number, number] = [226, 216, 196];
+          col = vPos < 0 ? mixRgb(midCol, backCol, clamp01(-vPos * 1.15)) : mixRgb(midCol, bellyCol, clamp01(vPos * 1.15));
+          // Characteristic coral-pink rainbow lateral stripe
+          const stripe = Math.exp(-Math.pow((vPos - 0.02) / 0.30, 2));
+          col = mixRgb(col, [208, 122, 100], stripe * 0.65);
+          // Fine dark trout speckles along upper back
+          if (vPos < 0.05 && propHash2(Math.floor(px / 2), Math.floor(py / 2)) > 0.86) {
+            col = mixRgb(col, [42, 40, 34], 0.55);
+          }
+          // Gill plate & eye near right snout
+          const gill = Math.abs(Math.hypot((fx - 0.56) * 2.4, (fy - 0.04) * 1.4) - 0.42) < 0.055 && fx < 0.58;
+          if (gill) col = mixRgb(col, [84, 62, 48], 0.65);
+          const eyeD = Math.hypot((fx - 0.78) * 3.8, (fy + 0.14) * 3.8);
+          if (eyeD < 0.22) col = eyeD < 0.11 ? [28, 24, 22] : [214, 196, 158];
+        }
+        // Subtle dark border around top print
+        if (u < 0.02 || u > 0.98 || tv < 0.02) col = mixRgb(col, [44, 40, 34], 0.48);
+      } else if (v < 0.488) {
+        // ---- Fold crease shadow between picture card and calendar sheet ----
+        col = [96, 88, 78];
+      } else {
+        // ---- Bottom half: crisp cream/white calendar sheet with month title & 7x5 grid ----
+        col = [paperCol[0], paperCol[1], paperCol[2]];
+        // Subtle fold shadow just below crease
+        if (v < 0.505) col = mixRgb(col, [152, 142, 128], (0.505 - v) / 0.017 * 0.45);
+
+        // Bold month title "OCTOBER" centered in v in [0.512..0.550]
+        const title = "OCTOBER";
+        const tCharW = 0.052;
+        const tGap = 0.014;
+        const tW = title.length * tCharW + (title.length - 1) * tGap;
+        if (sampleGlyphText(title, u, v, 0.5 - tW * 0.5, 0.512, tCharW, 0.038, tGap)) {
+          col = [inkDark[0], inkDark[1], inkDark[2]];
+        }
+
+        // Calendar grid box: u in [0.065..0.935], v in [0.602..0.942]
+        const gx0 = 0.065;
+        const gx1 = 0.935;
+        const gy0 = 0.602;
+        const gy1 = 0.942;
+        const cw = (gx1 - gx0) / 7;
+        const ch = (gy1 - gy0) / 5;
+
+        // Weekday letters above each column (clear breathing room above grid line)
+        if (v >= 0.564 && v <= 0.588 && u >= gx0 && u <= gx1) {
+          const cIdx = Math.min(6, Math.floor((u - gx0) / cw));
+          const cMid = gx0 + (cIdx + 0.5) * cw;
+          if (sampleGlyphText(weekLetters[cIdx], u, v, cMid - 0.013, 0.566, 0.026, 0.019, 0.004)) {
+            col = cIdx === 0 ? [inkRed[0], inkRed[1], inkRed[2]] : [inkDark[0], inkDark[1], inkDark[2]];
+          }
+        }
+
+        // Grid lines & day numbers 1..31
+        if (u >= gx0 - 0.004 && u <= gx1 + 0.004 && v >= gy0 - 0.004 && v <= gy1 + 0.004) {
+          const fu = (u - gx0) / cw;
+          const fv = (v - gy0) / ch;
+          const nearVLine = Math.abs(fu - Math.round(fu)) < 0.045;
+          const nearHLine = Math.abs(fv - Math.round(fv)) < 0.055;
+          if (nearVLine || nearHLine) {
+            col = mixRgb(col, gridLine, 0.78);
+          } else if (fu >= 0 && fu < 7 && fv >= 0 && fv < 5) {
+            const cIdx = Math.floor(fu);
+            const rIdx = Math.floor(fv);
+            const day = rIdx * 7 + cIdx - startCol + 1;
+            if (day >= 1 && day <= 31) {
+              const s = String(day);
+              const dW = 0.025;
+              const dH = 0.026;
+              const dGap = 0.005;
+              const totalW = s.length * dW + (s.length - 1) * dGap;
+              const cellRight = gx0 + (cIdx + 1) * cw - 0.014;
+              const cellTop = gy0 + rIdx * ch + 0.011;
+              if (sampleGlyphText(s, u, v, cellRight - totalW, cellTop, dW, dH, dGap)) {
+                col = cIdx === 0 ? [inkRed[0], inkRed[1], inkRed[2]] : [inkDark[0], inkDark[1], inkDark[2]];
+              }
+            }
+          }
+        }
+      }
+
+      const idx = (py * width + px) * 4;
+      data[idx] = Math.max(0, Math.min(255, Math.round(col[0] * grain)));
+      data[idx + 1] = Math.max(0, Math.min(255, Math.round(col[1] * grain)));
+      data[idx + 2] = Math.max(0, Math.min(255, Math.round(col[2] * grain)));
+      data[idx + 3] = 255;
+    }
+  }
+
+  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.UnsignedByteType);
+  tex.name = `room.calendar.sheet.${width}x${height}`;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.needsUpdate = true;
+  calendarTextures.set(width, tex);
+  return tex;
+};
+
+/**
+ * Left-wall hanging calendar (V1/V3): crisp off-white paper month sheet with bold header,
+ * 7x5 grid lines and day numerals below, and a vintage rainbow trout river illustration above.
+ * Pure matte paper albedo driven strictly by baked lighting (zero emissive at ?lamp=0).
+ */
+export const calendarMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  const tex = calendarTexture(tier);
+  const row = places.find((p) => p.id === "calendar");
+  const cy = row ? row.at[1] : 1.15;
+  const cz = row ? row.at[2] : -0.33;
+  const ch = row ? row.size[1] : 0.42;
+  const cw = row ? row.size[2] : 0.26;
+  const extra = {
+    uCalMap: { value: tex },
+    uCalBounds: { value: new THREE.Vector4(cz - cw * 0.5, cz + cw * 0.5, cy - ch * 0.5, cy + ch * 0.5) },
+  };
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  Object.assign(u, extra);
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform sampler2D uCalMap;
+uniform vec4 uCalBounds; // zMin, zMax, yMin, yMax`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  {
+    if (wNormal.x > 0.2) {
+      // Viewing left wall from inside room (+x -> -x): +z is left, -z is right; +y is top.
+      float cu = clamp((uCalBounds.y - wRoom.z) / (uCalBounds.y - uCalBounds.x), 0.002, 0.998);
+      float cv = clamp((uCalBounds.w - wRoom.y) / (uCalBounds.w - uCalBounds.z), 0.002, 0.998);
+      // Small metallic nail/tack at top center
+      float nailD = length(vec2(cu - 0.5, (cv - 0.03) * 1.6));
+      if (nailD < 0.032) {
+        diffuseColor.rgb = vec3(0.28, 0.26, 0.24);
+      } else {
+        diffuseColor.rgb = texture2D(uCalMap, vec2(cu, cv)).rgb;
+      }
+    } else {
+      diffuseColor.rgb = vec3(0.66, 0.62, 0.56);
+    }
+  }
+#include <roughnessmap_fragment>
+  roughnessFactor = 0.82;`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.calendar.baked.v1";
+  return material;
+};
+
+/**
+ * Vintage tabletop radio on the left keg/crate stack (V1):
+ * brushed silver/chrome slatted speaker grille over dark acoustic cloth, crisp dark tuning
+ * dial band with fine scale markings and tuner needle, dark charcoal knobs with chrome rings,
+ * warm brushed silver-taupe front faceplate, warm walnut-grey cabinet sides, dark leather
+ * carrying handle, and brushed chrome telescoping aerial.
+ * Specular highlight scales strictly with lampLevel (zero emissive at ?lamp=0).
+ */
+export const radioMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
+  material.side = THREE.DoubleSide;
+  const row = places.find((p) => p.id === "radio");
+  const cx = row ? row.at[0] : -0.95;
+  const cy = row ? row.at[1] : 0.98;
+  const cz = row ? row.at[2] : -0.9;
+  const rw = row ? row.size[0] : 0.26;
+  const rh = row ? row.size[1] : 0.16;
+  const rd = row ? row.size[2] : 0.08;
+  // Measured front normal yaw in room.film.glb is +10.55 deg around Y.
+  const yawRad = (10.55 * Math.PI) / 180;
+  const extra = {
+    uRadioPos: { value: new THREE.Vector3(cx, cy, cz) },
+    uRadioSize: { value: new THREE.Vector3(rw, rh, rd) },
+    uRadioRot: { value: new THREE.Vector2(Math.cos(yawRad), Math.sin(yawRad)) },
+  };
+  const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
+  Object.assign(u, extra);
+
+  const baseCompile = material.onBeforeCompile;
+  material.onBeforeCompile = (shader, renderer) => {
+    baseCompile(shader, renderer);
+    Object.assign(shader.uniforms, extra);
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+uniform vec3 uRadioPos;
+uniform vec3 uRadioSize;
+uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
+      )
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `  float radioMetalMask = 0.0;
+  float radioRough = 0.45;
+  {
+    vec3 dp = wRoom - uRadioPos;
+    // Rotate into radio-local frame (-yaw around Y)
+    float lx = dp.x * uRadioRot.x - dp.z * uRadioRot.y;
+    float lz = dp.x * uRadioRot.y + dp.z * uRadioRot.x;
+    float ly = dp.y;
+    float hw = uRadioSize.x * 0.5;
+    float hh = uRadioSize.y * 0.5;
+    float hd = uRadioSize.z * 0.5;
+
+    bool isAerial = ly > hh + 0.034 || (ly > hh + 0.002 && lx < -hw * 0.72);
+    bool isHandle = !isAerial && ly > hh + 0.002;
+    bool isFront = !isAerial && !isHandle && lz > hd - 0.005;
+
+    if (isAerial) {
+      // Brushed chrome telescoping aerial
+      diffuseColor.rgb = vec3(0.68, 0.67, 0.65);
+      radioMetalMask = 0.85;
+      radioRough = 0.22;
+    } else if (isHandle) {
+      // Dark warm charcoal-walnut carrying handle
+      diffuseColor.rgb = vec3(0.14, 0.11, 0.095);
+      radioMetalMask = 0.12;
+      radioRough = 0.52;
+    } else if (isFront) {
+      // Subtle horizontal brushed silver-taupe front faceplate
+      float brush = 0.93 + 0.07 * sin(ly * 340.0 + lx * 24.0);
+      // Speaker grille region on left of front face
+      bool inGrilleBox = lx >= -0.122 && lx <= 0.018 && ly >= -0.044 && ly <= 0.052;
+      // Dark tuning dial band on upper-right of front face
+      bool inDialBox = lx >= 0.032 && lx <= 0.122 && ly >= 0.004 && ly <= 0.054;
+      // Two tuning knobs on lower-right of front face
+      float k1 = length(vec2(lx - 0.0572, ly + 0.0352));
+      float k2 = length(vec2(lx - 0.0988, ly + 0.0352));
+      float kMin = min(k1, k2);
+
+      if (inGrilleBox) {
+        if (lz > hd + 0.0005) {
+          // Protruding horizontal brushed silver/chrome grille bars
+          diffuseColor.rgb = vec3(0.60, 0.58, 0.55) * brush;
+          radioMetalMask = 0.72;
+          radioRough = 0.26;
+        } else {
+          // Dark shadowed speaker cloth behind the grille slats
+          diffuseColor.rgb = vec3(0.052, 0.048, 0.045);
+          radioMetalMask = 0.04;
+          radioRough = 0.88;
+        }
+      } else if (inDialBox) {
+        float du = (lx - 0.032) / 0.090;
+        float dv = (ly - 0.004) / 0.050;
+        bool bezel = du < 0.06 || du > 0.94 || dv < 0.10 || dv > 0.90;
+        if (bezel) {
+          diffuseColor.rgb = vec3(0.62, 0.60, 0.56);
+          radioMetalMask = 0.75;
+          radioRough = 0.24;
+        } else {
+          // Deep charcoal dial glass with fine silver frequency ticks & warm red tuner pointer
+          vec3 dialCol = vec3(0.028, 0.027, 0.030);
+          float ticks = smoothstep(0.65, 0.92, sin(du * 75.0)) * smoothstep(0.32, 0.42, dv) * (1.0 - smoothstep(0.62, 0.72, dv));
+          dialCol = mix(dialCol, vec3(0.46, 0.42, 0.34), ticks * 0.75);
+          // Horizontal hairline band
+          float bandLine = exp(-pow((dv - 0.50) / 0.045, 2.0));
+          dialCol = mix(dialCol, vec3(0.36, 0.34, 0.30), bandLine * 0.45);
+          // Warm-red tuner indicator needle (pure albedo, no emissive glow)
+          float needle = exp(-pow((du - 0.58) / 0.022, 2.0));
+          dialCol = mix(dialCol, vec3(0.58, 0.14, 0.08), needle * 0.90);
+          diffuseColor.rgb = dialCol;
+          radioMetalMask = 0.08;
+          radioRough = 0.18;
+        }
+      } else if (kMin < 0.0135) {
+        // Dark charcoal tuning knob with brushed chrome outer rim
+        if (kMin > 0.0082) {
+          diffuseColor.rgb = vec3(0.62, 0.60, 0.56);
+          radioMetalMask = 0.76;
+          radioRough = 0.24;
+        } else {
+          diffuseColor.rgb = vec3(0.075, 0.070, 0.068);
+          radioMetalMask = 0.15;
+          radioRough = 0.40;
+        }
+      } else {
+        // Warm brushed silver-taupe faceplate with subtle dark recessed perimeter trim
+        float edgeTrim = smoothstep(0.006, 0.0, min(hw - abs(lx), hh - abs(ly)));
+        vec3 faceCol = vec3(0.44, 0.41, 0.37) * brush;
+        diffuseColor.rgb = mix(faceCol, vec3(0.18, 0.15, 0.13), edgeTrim * 0.65);
+        radioMetalMask = 0.34;
+        radioRough = 0.36;
+      }
+    } else {
+      // Warm wooden/grey vintage cabinet sides, top & back
+      float woodGrain = 0.91 + 0.09 * sin(lz * 180.0 + ly * 45.0);
+      diffuseColor.rgb = vec3(0.24, 0.19, 0.15) * woodGrain;
+      radioMetalMask = 0.08;
+      radioRough = 0.58;
+    }
+  }
+#include <roughnessmap_fragment>
+  roughnessFactor = radioRough;`,
+      )
+      .replace(
+        "#include <metalnessmap_fragment>",
+        `#include <metalnessmap_fragment>
+  metalnessFactor = radioMetalMask;`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  // Subtle brushed-chrome metallic sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  if (flagged < 0.5 && radioMetalMask > 0.25 && lampLevel > 0.001) {
+    vec3 nW = normalize(wNormal);
+    vec3 toCamW = normalize(cameraPosition - wRoom);
+    vec3 toLampW = normalize(uBulb - wRoom);
+    vec3 halfW = normalize(toLampW + toCamW);
+    float ndh = max(dot(nW, halfW), 0.0);
+    float spec = pow(ndh, 24.0) * 0.24 + pow(ndh, 6.0) * 0.065;
+    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.76, 0.74, 0.72) * radioMetalMask * spec;
+  }`,
+      );
+  };
+  material.customProgramCacheKey = () => "world.room.radio.baked.v1";
   return material;
 };
