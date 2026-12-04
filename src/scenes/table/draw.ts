@@ -254,6 +254,23 @@ interface LoadedTableAssets {
   props: Map<string, LoadedGlbProp>;
 }
 
+/**
+ * A built model's solid (not see-through) material is drawn on its outer side only. The files mark every
+ * material two-sided, so each hidden inner face was lit and shaded as well: MEASURED at 1280x720 in the
+ * headless browser (software drawing), one still of `room.v1` took 2.2 to 2.3 s two-sided and 1.9 to 2.0 s
+ * one-sided; of each still's 921,600 pixels, 7 to 35 changed in `table.top`, `room.v1`, `room.v2`, `room.v3`
+ * and `table.player` (thin lines where an inner face used to show through a seam;
+ * pipeline/look/bench/table_tools/NOTES.md).
+ * Shadows are still cast by both sides, as before. Glass and whiskey stay as they were.
+ */
+const outerSideOnly = <M extends THREE.Material>(mat: M): M => {
+  if (!mat.transparent) {
+    mat.side = THREE.FrontSide;
+    mat.shadowSide = THREE.DoubleSide;
+  }
+  return mat;
+};
+
 /** Configures a GLB prop material with the game's glass, whiskey, and card-atlas rules (M145 pt 3 & 4). */
 const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Material => {
   const mat = raw.clone();
@@ -273,12 +290,12 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
       if (mat.map) mat.map.anisotropy = 8;
       const atlasMat = forGlbCardAtlas(mat);
       mat.dispose();
-      return atlasMat;
+      return outerSideOnly(atlasMat);
     } else if (kindName === "stack" || kindName === "roll") {
       if (mat.map) mat.map.anisotropy = 8;
     }
   }
-  return mat;
+  return outerSideOnly(mat);
 };
 
 /**
@@ -308,6 +325,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
             m.emissiveMap = null;
             if (m.map) m.map.anisotropy = 8;
             if (m.normalMap) m.normalMap.anisotropy = 8;
+            outerSideOnly(m);
           }
         }
       }

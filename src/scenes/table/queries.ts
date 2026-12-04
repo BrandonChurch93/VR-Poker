@@ -28,6 +28,19 @@ export const HAND = {
   palmBelowM: 0.025,
   /** A push faster than this puts a tall thing on its side. */
   tipPushSpeed: 1.2,
+  /**
+   * No push gives a thing more speed than this, metres a second, however far the hand stepped in the tick:
+   * a hard shove with the flat of the hand. A tracked hand can jump in one frame in a headset; the jump is
+   * not a shove (the lead's ruling of Dec 4, 2026, 3:41 PM MT).
+   */
+  pushMostSpeed: 3,
+  /**
+   * A hand that was not at a thing a tick ago and is inside it now eases it out: the thing is given the
+   * speed that would clear the overlap in this many ticks, never more than the hand's own speed and never
+   * more than easeMostSpeed. easeMostSpeed is under tipPushSpeed: a hand that arrives never tips a glass.
+   */
+  easeTicks: 6,
+  easeMostSpeed: 1,
 } as const;
 export const KNOCK = {
   /** The knuckles are on the felt when the grip point is this near the top, metres. */
@@ -281,6 +294,12 @@ export const knockAt = (things: ThingsSlice, side: HandSide, at: Vec3, speed: nu
  * The flat of an empty hand moving low over the table pushes what is in front of it. The pushed thing is
  * given the hand's own speed and is then the solver's: a stack drags over the felt and stops like paper as
  * soon as the hand stops or leaves it. A whole pile goes together when the hand is lower than its top.
+ *
+ * Two limits, for a hand that jumps (a tracked hand can move any distance in one tick):
+ *   - no push gives more than HAND.pushMostSpeed;
+ *   - a hand that was not at the thing a tick ago (it came down on it, or stepped into it) eases it out:
+ *     the speed that clears the overlap in HAND.easeTicks ticks, at most the hand's own speed and at most
+ *     HAND.easeMostSpeed. From the next tick on, a hand still at it pushes it as above.
  */
 export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: string | null, tickHz: number): string[] => {
   if (holds !== null) return [];
@@ -290,7 +309,9 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   const moved = Math.hypot(mx, mz);
   if (!Number.isFinite(moved) || moved < 1e-6) return [];
   const palm = now[1] - HAND.palmBelowM;
-  const [vx, , vz] = clampVelocity([mx * tickHz, 0, mz * tickHz], SIM.maxSpeed);
+  const handSpeed = Math.min(moved * tickHz, HAND.pushMostSpeed);
+  const ux = mx / moved;
+  const uz = mz / moved;
   const pushed: string[] = [];
   for (const t of things.list) {
     if (!isFree(t) || t.where === "air") continue;
@@ -298,12 +319,19 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
     const reach = HAND.pushRadiusM + (isFlat(t) ? Math.min(kindOf(t.kind).size[0], kindOf(t.kind).size[2]) / 2 : radiusOf(t));
-    if (Math.hypot(dx, dz) > reach || dx * mx + dz * mz <= 0) continue;
-    // Never slower than the hand along the hand's way: it is pushed, not passed through.
-    const along = (t.v[0] * vx + t.v[2] * vz) / Math.max(1e-9, Math.hypot(vx, vz));
-    if (along < Math.hypot(vx, vz)) { t.v[0] = vx; t.v[2] = vz; }
+    const far = Math.hypot(dx, dz);
+    if (far > reach || dx * mx + dz * mz <= 0) continue;
+    // Was the hand at it a tick ago? The thing is looked for where it was then (it has moved since by its
+    // own speed), and the hand at the height it had then.
+    const wx = t.p[0] - t.v[0] / tickHz - was[0];
+    const wz = t.p[2] - t.v[2] / tickHz - was[2];
+    const wasAtIt = Math.hypot(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
+    const speed = wasAtIt ? handSpeed : Math.min(handSpeed, HAND.easeMostSpeed, ((reach - far) * tickHz) / HAND.easeTicks);
+    // Never slower than this along the hand's way: it is pushed, not passed through.
+    const along = t.v[0] * ux + t.v[2] * uz;
+    if (along < speed) { t.v[0] = ux * speed; t.v[2] = uz * speed; }
     wake(t);
-    if (kindOf(t.kind).tips && Math.hypot(vx, vz) > HAND.tipPushSpeed) tipOver(things, t);
+    if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }
   return pushed;
