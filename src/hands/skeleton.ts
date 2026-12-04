@@ -21,6 +21,8 @@ export const HAND = {
   ],
   /** Radians of bend at full curl, knuckle then the two finger joints. */
   bend: [1.2, 1.3, 0.6],
+  /** Zero-sum index flex redistribution across MCP/PIP/DIP in the mid-curl O-pinch range (0 for open <= 0.15 and fist >= 0.85). */
+  indexPinchBendDelta: [0.03, -0.35, 0.32],
   /** Natural MCP adduction (rad around wrist [0, t, 0]) as fingers close into a fist (index..pinky). */
   fistAdduct: [0.105, 0.032, -0.072, -0.145],
   thumbBase: [0.026, -0.012, -0.014] as Vec3,
@@ -61,6 +63,17 @@ export const thumbJointAngles = (curl: number) => {
   };
 };
 
+/** Per-joint flex angles (rad) [MCP, PIP, DIP] for finger 1..4 at `curl`. Zero-sum for index in mid-curl so total bend, open hand, and fist are unchanged. */
+export const fingerJointAngles = (finger: number, curl: number): [number, number, number] => {
+  if (finger !== 1) return [curl * HAND.bend[0], curl * HAND.bend[1], curl * HAND.bend[2]];
+  const w = smoothstep01((curl - 0.15) / 0.3) * (1 - smoothstep01((curl - 0.75) / 0.1));
+  return [
+    curl * (HAND.bend[0] + w * HAND.indexPinchBendDelta[0]),
+    curl * (HAND.bend[1] + w * HAND.indexPinchBendDelta[1]),
+    curl * (HAND.bend[2] + w * HAND.indexPinchBendDelta[2]),
+  ];
+};
+
 /** The four points of a finger (index 1 to little 4) in the hand's frame: knuckle, two joints, tip. */
 export const fingerChain = (side: HandSide, finger: number, curl: number): Vec3[] => {
   const t = THUMB_SIDE(side);
@@ -69,9 +82,10 @@ export const fingerChain = (side: HandSide, finger: number, curl: number): Vec3[
   const knuckle: Vec3 = [t * HAND.knuckleX[i], 0, HAND.knuckleZ];
   const qAdd = qAxis([0, t, 0], fingerAdductAngle(finger, curl));
   const seg = (a: number, length: number): Vec3 => rot(qAxis([-1, 0, 0], a), rot(qAdd, [0, 0, -length]));
-  const a1 = curl * HAND.bend[0];
-  const a2 = a1 + curl * HAND.bend[1];
-  const a3 = a2 + curl * HAND.bend[2];
+  const [j1a, j2a, j3a] = fingerJointAngles(finger, curl);
+  const a1 = j1a;
+  const a2 = a1 + j2a;
+  const a3 = a2 + j3a;
   const j1 = add(knuckle, seg(a1, b[0]));
   const j2 = add(j1, seg(a2, b[1]));
   return [knuckle, j1, j2, add(j2, seg(a3, b[2]))];

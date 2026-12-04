@@ -998,19 +998,19 @@ def build_clay_hand_mesh(side, joints, level):
     life_fade_y = np.clip((co[:, 1] - 0.012) / 0.008, 0.0, 1.0) * np.clip((0.064 - co[:, 1]) / 0.012, 0.0, 1.0)
     life_fade_x = np.clip((hx + 0.008) / 0.012, 0.0, 1.0)
     life_mask = np.where(is_palm, life_fade_y * life_fade_x, 0.0)
-    disp += crease_profile(life_d, 0.125, 0.00014) * life_mask
+    disp += crease_profile(life_d, 0.095, 0.00009) * life_mask
 
     # 2) H3 head line sweeping diagonally from radial edge (near life line) across mid-palm
     head_y = 0.052 + 0.14 * hx - 0.0012 * np.cos(hx * 32.0)
     head_fade = np.clip((hx + 0.034) / 0.010, 0.0, 1.0) * np.clip((0.026 - hx) / 0.010, 0.0, 1.0)
     head_mask = np.where(is_palm, head_fade, 0.0)
-    disp += crease_profile(co[:, 1] - head_y, 0.0025, 0.00034) * head_mask
+    disp += crease_profile(co[:, 1] - head_y, 0.0019, 0.00019) * head_mask
 
     # 3) H3 heart line sweeping across upper palm below the knuckles
     heart_y = 0.063 - 0.11 * hx + 0.0014 * np.sin(hx * 28.0)
     heart_fade = np.clip((hx + 0.036) / 0.010, 0.0, 1.0) * np.clip((0.020 - hx) / 0.010, 0.0, 1.0)
     heart_mask = np.where(is_palm, heart_fade, 0.0)
-    disp += crease_profile(co[:, 1] - heart_y, 0.0025, 0.00036) * heart_mask
+    disp += crease_profile(co[:, 1] - heart_y, 0.0019, 0.00020) * heart_mask
 
     # 4) Gentle H3 palmar flexion creases at finger base, PIP, and DIP
     #    Narrow (~1 mm) and shallow so they read as delicate creases, NEVER thick caterpillar bars

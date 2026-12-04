@@ -6,8 +6,8 @@
       "side": "left",
       "level": "film",
       "file": "public/models/hands/left-hand.film.glb",
-      "bytes": 9351664,
-      "kb": 9132.5,
+      "bytes": 9351456,
+      "kb": 9132.3,
       "totalTris": 142684,
       "meshCount": 7,
       "boneCount": 25,
@@ -42,15 +42,15 @@
           "tris": 32
         }
       },
-      "seconds": 2.39,
+      "seconds": 9.87,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "film",
       "file": "public/models/hands/right-hand.film.glb",
-      "bytes": 8951880,
-      "kb": 8742.1,
+      "bytes": 8951516,
+      "kb": 8741.7,
       "totalTris": 141524,
       "meshCount": 4,
       "boneCount": 25,
@@ -73,7 +73,7 @@
           "tris": 612
         }
       },
-      "seconds": 2.29,
+      "seconds": 6.32,
       "blender": "5.3.0"
     }
   ]

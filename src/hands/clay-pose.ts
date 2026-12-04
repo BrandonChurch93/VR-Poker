@@ -5,7 +5,7 @@
 // Uses `import type` for Three.js so `src/hands/` stays runtime-free of Three.js outside `draw.ts`.
 import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
-import { HAND, THUMB_SIDE, fingerAdductAngle, fingerChain, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
+import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
@@ -78,9 +78,10 @@ export function poseClayHand(
     if (Math.abs(adduct) > 1e-6) {
       rotateBoneWristAxis(`${fname}-phalanx-proximal`, [0, t, 0], adduct);
     }
-    rotateBoneWristAxis(`${fname}-phalanx-proximal`, [-1, 0, 0], fc * HAND.bend[0]);
-    rotateBoneWristAxis(`${fname}-phalanx-intermediate`, [-1, 0, 0], fc * HAND.bend[1]);
-    rotateBoneWristAxis(`${fname}-phalanx-distal`, [-1, 0, 0], fc * HAND.bend[2]);
+    const [j1a, j2a, j3a] = fingerJointAngles(fi + 1, fc);
+    rotateBoneWristAxis(`${fname}-phalanx-proximal`, [-1, 0, 0], j1a);
+    rotateBoneWristAxis(`${fname}-phalanx-intermediate`, [-1, 0, 0], j2a);
+    rotateBoneWristAxis(`${fname}-phalanx-distal`, [-1, 0, 0], j3a);
   }
 
   const tc = c[0];
