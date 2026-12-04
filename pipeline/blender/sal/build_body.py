@@ -648,13 +648,12 @@ def build_trunk_clothes():
         P = lap(P)
         grid(wc, P, wgrid(P), thick=th, out=(0, -1, 0))
 
-    # ---- shirt front
+    # ---- shirt front (M192 pass 25: sculpted soft fabric folds + warm AO around tie & collar, tucked cleanly behind raised knot)
     sh_ = part('sal_shirt')
     Sh = B['shirt']
     off, th = LAY['shirt']
     a_s = math.radians(Sh['sideAngleDeg'])
     # the front's top edge stands inside the band, 0.012 over its base, and never nearer than 0.004 under the band's rim
-    # (with the head at 1.18 the band is 10.6 mm high and the fold under the jaw met the old top edge: 9 points, 1.4 mm)
     front_top = min(Sh['collarBaseZ'] + 0.012, EYE[2] - DZ - Sh['collarBelowEyesM'] * HEAD_K - 0.004)
     nsh_rows = nz(Sh['fromZ'], Sh['collarBaseZ']) + 1
     ni = nring(28)
@@ -670,15 +669,32 @@ def build_trunk_clothes():
             top_i = front_top
             df = abs(math.degrees(a_col + math.pi / 2))
             if Op and df < Op['halfDeg']:
-                top_i -= Op.get('frontDipM', Op['dipM']) * ((1.0 - df / Op['halfDeg']) ** 1.35)
+                top_i -= Op.get('frontDipM', Op['dipM']) * ((1.0 - df / Op['halfDeg']) ** 1.25)
             z_i = Sh['fromZ'] + vf * (top_i - Sh['fromZ'])
             a_i = -math.pi / 2 + a_side_clear(z_i, off, a_s) * u_s
-            row.append(trunk_pt(a_i, z_i, off))
-            # Soft warm chest/throat shadow under collar leaves and behind the tie
-            throat_ao = 0.72 + 0.28 * smooth((df - 12.0) / 28.0)
-            top_ao = 1.0 - 0.16 * smooth((vf - 0.65) / 0.35)
-            s_sh = throat_ao * top_ao
-            vc_sh_front.append((s_sh, s_sh * 0.96, s_sh * 0.91, 1.0))
+            pt = np.array(trunk_pt(a_i, z_i, off), dtype=float)
+            # Subtle 3D cloth folds strictly in the visible upper shirt V (zero clearance impact on lower shirt)
+            vis_x = smooth((40.0 - df) / 12.0) * smooth((df - 6.0) / 8.0)
+            vis_z = smooth((z_i - 0.965) / 0.030) * smooth((1.100 - z_i) / 0.025)
+            vis = vis_x * vis_z
+            ax_abs = abs(pt[0])
+            # Two soft diagonal fabric creases radiating from under the collar leaves toward the tie blade
+            f1_phase = (z_i - 1.036) - 0.55 * (ax_abs - 0.064)
+            f2_phase = (z_i - 0.996) - 0.35 * (ax_abs - 0.052)
+            fold1 = math.exp(-((f1_phase / 0.015) ** 2)) - 0.80 * math.exp(-(((f1_phase + 0.014) / 0.010) ** 2))
+            fold2 = math.exp(-((f2_phase / 0.014) ** 2)) - 0.75 * math.exp(-(((f2_phase + 0.013) / 0.010) ** 2))
+            fold_disp = (0.0014 * fold1 + 0.0010 * fold2) * vis
+            pt[1] -= fold_disp
+            row.append(pt)
+            # Warm V1 peachy-cream AO shading: contact shadow beside the tie, under the collar leaves, and in fold troughs
+            tie_ao = 0.54 + 0.46 * smooth((ax_abs - 0.022) / 0.038)
+            collar_ao = 1.0 - 0.36 * smooth((vf - 0.64) / 0.36)
+            wc_v_x = B['waistcoat']['vHalfTopM'] * max(0.0, (z_i - B['waistcoat']['vFromZ']) / max(B['waistcoat']['topZ'] - B['waistcoat']['vFromZ'], 1e-6))
+            wc_ao = 0.74 + 0.26 * smooth((wc_v_x - ax_abs) / 0.028)
+            fold_sh = 1.0 + (0.22 * fold1 + 0.18 * fold2) * vis
+            s_sh = min(1.0, max(0.38, tie_ao * collar_ao * wc_ao * fold_sh))
+            warm = 1.0 - s_sh
+            vc_sh_front.append((s_sh, s_sh * (0.93 - 0.24 * warm), s_sh * (0.84 - 0.32 * warm), 1.0))
         P.append(row)
     P = lap(P)
     grid(sh_, P, wgrid(P), thick=th, out=(0, -1, 0), vcol=vc_sh_front)
@@ -794,21 +810,27 @@ def build_trunk_clothes():
         ang_band = np.linspace(-math.pi / 2 + a_op, 3 * math.pi / 2 - a_op, ni + 1)
     else:
         ang_band = [2 * math.pi * i / ni for i in range(ni)]
-    # Collar stand wall stops 1.8 mm below rim_z so its flat top is replaced by a smooth rounded rim roll
-    rim_roll_h = 0.0018
-    rim_roll_r = 0.0025
+    # Collar stand wall stops 2.2 mm below rim_z so its flat top is replaced by a soft rounded rim roll
+    rim_roll_h = 0.0022
+    rim_roll_r = 0.0030
     P = []
+    vc_band = []
     for j in range(nrow):
+        vf_b = j / (nrow - 1)
         row = []
         for ai in ang_band:
             rz_i = max(rim_z(ai) - rim_roll_h, cbase + 0.005)
-            row.append(collar_pt(ai, cbase + (rz_i - cbase) * j / (nrow - 1)))
+            row.append(collar_pt(ai, cbase + (rz_i - cbase) * vf_b))
+            df_b = from_front(ai)
+            # Warm chin-shadow shading on the collar stand so no stark bright rim cuts under the jaw
+            s_b = (0.54 + 0.30 * smooth((df_b - 20.0) / 55.0)) * (0.82 + 0.18 * (1.0 - vf_b))
+            warm_b = 1.0 - s_b
+            vc_band.append((s_b, s_b * (0.92 - 0.22 * warm_b), s_b * (0.84 - 0.28 * warm_b), 1.0))
         P.append(row)
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=(not open_band), thick=0.003, centre=[(0, NECK_C, float(np.mean([q[2] for q in r]))) for r in P])
-    # Smooth rounded collar-stand top rim roll: crest at rim_z(ai), inner wall at o=-0.0027 (>= -0.0030 stand wall),
-    # outer wall at o=+0.0023 so there is zero sharp 90-deg edge or dark serrated crevice under the chin
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], closed=(not open_band), thick=0.003, centre=[(0, NECK_C, float(np.mean([q[2] for q in r]))) for r in P], vcol=vc_band)
+    # Soft rounded collar-stand top rim roll with warm chin-fold AO (eliminating the thin bright razor rim)
     nr_rim = nring(12)
-    P_rim, c_rim = [], []
+    P_rim, c_rim, vc_rim = [], [], []
     for ai in ang_band:
         rz_i = max(rim_z(ai), cbase + 0.006)
         zc = rz_i - rim_roll_h
@@ -816,8 +838,17 @@ def build_trunk_clothes():
         rad_xy = nrm(np.array([c_pt[0], c_pt[1] - NECK_C, 0.0]))
         up_z = np.array([0.0, 0.0, 1.0])
         c_rim.append(c_pt)
-        P_rim.append([c_pt + rad_xy * (rim_roll_r * math.cos(2 * math.pi * k / nr_rim)) + up_z * (rim_roll_h * math.sin(2 * math.pi * k / nr_rim)) for k in range(nr_rim)])
-    grid(sh_, P_rim, [[{'chest': 1.0} for _ in r] for r in P_rim], closed=True, centre=c_rim, caps=(open_band, open_band))
+        df_b = from_front(ai)
+        s_base = 0.50 + 0.34 * smooth((df_b - 22.0) / 55.0)
+        row_rim = []
+        for k in range(nr_rim):
+            ang_k = 2 * math.pi * k / nr_rim
+            row_rim.append(c_pt + rad_xy * (rim_roll_r * math.cos(ang_k)) + up_z * (rim_roll_h * math.sin(ang_k)))
+            s_rk = s_base * (0.86 + 0.14 * max(0.0, math.cos(ang_k)))
+            warm_rk = 1.0 - s_rk
+            vc_rim.append((s_rk, s_rk * (0.92 - 0.22 * warm_rk), s_rk * (0.84 - 0.28 * warm_rk), 1.0))
+        P_rim.append(row_rim)
+    grid(sh_, P_rim, [[{'chest': 1.0} for _ in r] for r in P_rim], closed=True, centre=c_rim, caps=(open_band, open_band), vcol=vc_rim)
     if Ft:
         REC['collar']['fit'] = {'byDeg (0 his left, 90 behind, -90 before him)': [int(round(math.degrees(a))) for a in AA[::2]],
                                 'rimRiseM': [round(float(RISE[i]), 4) for i in range(0, NA, 2)],
@@ -908,17 +939,18 @@ def build_trunk_clothes():
             P.append(row)
             Wf.append(wrow)
         grid(sh_, P, Wf, thick=0.0015, out=(0, 0, 1))
-    # ---- two collar leaves: outward-leaning V1 spread leaves ending in soft points ~175-180 px apart (M172 pt 2)
+    # ---- two collar leaves (M192 pass 25): soft, full, continuously folded dress-shirt collar leaves wrapping snugly
+    # around the neck from +-15 deg to 76 deg, with C2-rounded triangular points resting cleanly on the chest/lapel edge
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
-    roll_m = Lf.get('rollM', 0.011)
-    leaf_thick = Lf.get('thickM', 0.0085)
-    nu, nv = max(28, int(34 * DENS)), max(16, int(22 * DENS))
+    roll_m = Lf.get('rollM', 0.022)
+    leaf_thick = Lf.get('thickM', 0.0082)
+    nu, nv = max(32, int(44 * DENS)), max(18, int(26 * DENS))
     P = []
     th_leaf = []
     vc_leaf = []
-    u_tip = 0.34
+    u_tip = 0.44
     for jv in range(nv + 1):
         v = jv / nv
         row = []
@@ -926,42 +958,46 @@ def build_trunk_clothes():
         for iu in range(nu + 1):
             u = iu / nu
             a_u = a_in + (a_out - a_in) * u
-            # Softly tapered dress-shirt collar thickness: fuller in the upper fold, crisp and soft at the pointed tip
-            edge_u = math.sin(math.pi * u) ** 0.30
-            edge_v = (1.0 - 0.55 * (v ** 1.4)) * (0.35 + 0.65 * (math.sin(math.pi * v) ** 0.35))
-            th_uv = leaf_thick * (0.28 + 0.72 * edge_u * edge_v)
-            top_th = leaf_thick * 0.48
+            # Softly padded dress-shirt collar fold thickness: plush along the upper fold, tapering softly at edges & point
+            edge_u = math.sin(math.pi * u) ** 0.28
+            edge_v = (1.0 - 0.48 * (v ** 1.35)) * (0.40 + 0.60 * (math.sin(math.pi * v) ** 0.32))
+            th_uv = leaf_thick * (0.32 + 0.68 * edge_u * edge_v)
+            top_th = leaf_thick * 0.42
             top_z = rim_z(a_u) + 0.0002
             top = collar_pt(a_u, top_z, top_th)
-            # Outward-leaning V1 spread collar leaf:
-            # inner edge (u=0) sweeps cleanly down-and-outward from innerTopX to a soft point at (pointX, pointZ)
-            # near u=u_tip (~0.34), then the outer edge rises cleanly in front of the lapel to the collar side
-            w_end = smooth((u - 0.76) / 0.24)
-            if u <= u_tip:
-                t_i = u / u_tip
-                bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (1.0 - (1.0 - t_i) ** 1.8)
-                bz = Lf['innerZ'] + (Lf['pointZ'] - Lf['innerZ']) * math.sin(0.5 * math.pi * t_i)
-            else:
-                t_o = (u - u_tip) / (1.0 - u_tip)
-                bx = Lf['pointX'] + (Lf['outerTopX'] - Lf['pointX']) * (t_o ** 0.85)
-                bz_side = rim_z(a_u) - DZ - 0.016
-                bz = Lf['pointZ'] + (bz_side - Lf['pointZ']) * (t_o ** 1.25)
-            # Sit cleanly IN FRONT of both the collar stand and the upper jacket lapel (zero clipping or concave bite)
+            # Smooth C2-blended bottom contour (NO sharp piecewise kink at u_tip -> eliminates faceted vertical ridge!)
+            w_end = smooth((u - 0.72) / 0.28)
+            w_side = smooth((u - (u_tip - 0.14)) / 0.28)
+            # Inner branch (sweeping outward and downward from beside the knot to the collar point)
+            t_i = min(max(u / u_tip, 0.0), 1.0)
+            bx_in = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (t_i ** 0.85)
+            bz_in = Lf['innerZ'] + (Lf['pointZ'] - Lf['innerZ']) * math.sin(0.5 * math.pi * t_i)
+            # Outer branch (rising softly from the collar point back around the side of the neck)
+            t_o = min(max((u - u_tip) / (1.0 - u_tip), 0.0), 1.0)
+            bx_out = Lf['pointX'] + (Lf['outerTopX'] - Lf['pointX']) * (t_o ** 0.78)
+            bz_side = rim_z(a_u) - DZ - 0.015
+            bz_out = Lf['pointZ'] + (bz_side - Lf['pointZ']) * (t_o ** 1.15)
+            bx = bx_in * (1.0 - w_side) + bx_out * w_side
+            bz = bz_in * (1.0 - w_side) + bz_out * w_side
+            # Sit cleanly IN FRONT of both the collar stand and the upper jacket lapel
             bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0165)
-            bot_side = collar_pt(a_u, rim_z(a_u) - 0.016, top_th + 0.005)
+            bot_side = collar_pt(a_u, rim_z(a_u) - 0.015, top_th + 0.006)
             bot = bot_front * (1.0 - w_end) + bot_side * w_end
             q = np.array(top + (bot - top) * v, dtype=float)
-            # Crisp sculpted outward fold roll over the tie neckband & upper lapel, tapering cleanly toward the pointed tip
-            fold_arch = math.sin(math.pi * (v ** 0.58))
-            roll_prof = fold_arch * (0.42 + 0.58 * math.sin(math.pi * (u ** 0.82)))
-            q[1] -= roll_m * roll_prof * (1.0 - 0.55 * w_end)
-            # Keep every vertex cleanly in front of the jacket shell so zero dark specks poke through the outer edge
-            y_jk = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0115)[1]
-            if q[1] > y_jk and u < 0.90:
-                blend_jk = smooth((0.90 - u) / 0.14) * smooth(v / 0.25)
+            # Soft plush dress-shirt fold roll arching smoothly over the tie neckband & upper lapel
+            fold_arch = math.sin(math.pi * (v ** 0.52))
+            roll_prof = fold_arch * (0.38 + 0.62 * math.sin(math.pi * (u ** 0.78)))
+            q[1] -= roll_m * roll_prof * (1.0 - 0.60 * w_end)
+            # Gently curve the collar point outward/downward so it rests softly on the chest/lapel edge
+            tip_bell = math.exp(-(((u - u_tip) / 0.22) ** 2)) * (v ** 1.4)
+            q[1] -= 0.0045 * tip_bell
+            # Keep every vertex cleanly in front of the jacket shell & lapel so zero dark notches poke through the outer edge
+            y_jk = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0135)[1]
+            if q[1] > y_jk and u < 0.96:
+                blend_jk = smooth((0.96 - u) / 0.12) * smooth(v / 0.16)
                 q[1] = q[1] * (1.0 - blend_jk) + y_jk * blend_jk
             # Gentle fold roll near top without crossing rim_z + 0.0012 (keeps shirt in head == 0)
-            q[2] += 0.0008 * math.sin(math.pi * min(v / 0.50, 1.0)) * (1.0 - 0.65 * w_end)
+            q[2] += 0.0007 * math.sin(math.pi * min(v / 0.48, 1.0)) * (1.0 - 0.65 * w_end)
             # Smooth radial clearance floor over the collar stand
             dv_xy = q[:2] - np.array([0.0, NECK_C])
             r_cur = float(np.hypot(*dv_xy))
@@ -969,21 +1005,19 @@ def build_trunk_clothes():
                 a_q = math.atan2(dv_xy[1], dv_xy[0])
                 cb_xy = collar_pt(a_q, min(q[2], rim_z(a_q)), 0.0)[:2] - np.array([0.0, NECK_C])
                 r_band = float(np.hypot(*cb_xy))
-                r_min = r_band + th_uv + 0.0030 * smooth(v / 0.35)
+                r_min = r_band + th_uv + 0.0032 * smooth(v / 0.35)
                 if r_cur < r_min:
                     q[:2] = np.array([0.0, NECK_C]) + dv_xy * (r_min / r_cur)
             row.append(q)
             th_row.append(th_uv)
-            # Rich 3D sculptural shading matching V1's warm peachy-cream collar leaves (M192 pt 6c):
-            # deep warm shadow in the upper chin fold (v->0), along the inner edge over the tie (u->0),
-            # and along the outer lapel tuck (u->1); warm lit ridge along the outer-front belly of the leaf.
-            ridge = math.exp(-(((u - 0.42) / 0.30) ** 2)) * math.sin(math.pi * (v ** 0.70))
-            chin_ao = 0.46 + 0.54 * smooth(v / 0.42)
-            inner_ao = 0.52 + 0.48 * smooth(u / 0.34)
-            outer_ao = 1.0 - 0.38 * smooth((u - 0.62) / 0.38)
-            tip_ao = 1.0 - 0.16 * smooth((v - 0.80) / 0.20)
-            sh_l = min(1.0, (0.58 + 0.44 * ridge) * chin_ao * inner_ao * outer_ao * tip_ao)
-            # Warm peachy tint in the shadows (less G/B where sh_l is lower), creamy highlight on the ridge
+            # Soft sculptural V1 peachy-cream shading: warm shadow tucked under the chin (v->0), along the inner fold over
+            # the tie (u->0), and wrapping softly around the outer neck (u->1); broad warm cream highlight across the fold belly
+            belly = math.exp(-(((u - 0.46) / 0.36) ** 2)) * (math.sin(math.pi * (v ** 0.65)) ** 0.85)
+            chin_ao = 0.50 + 0.50 * smooth(v / 0.36)
+            inner_ao = 0.62 + 0.38 * smooth(u / 0.26)
+            outer_ao = 1.0 - 0.32 * smooth((u - 0.68) / 0.32)
+            tip_ao = 1.0 - 0.14 * smooth((v - 0.82) / 0.18)
+            sh_l = min(1.0, (0.64 + 0.38 * belly) * chin_ao * inner_ao * outer_ao * tip_ao)
             warm = 1.0 - sh_l
             vc_leaf.append((sh_l, sh_l * (0.94 - 0.22 * warm), sh_l * (0.86 - 0.30 * warm), 1.0))
         P.append(row)
@@ -1036,10 +1070,10 @@ def build_trunk_clothes():
         ry_eff = ry * (1.0 - 0.45 * tuck) if not is_knot else ry
         wc_inner_y = front_pt(0.0, z, LAY['waistcoat'][0] - LAY['waistcoat'][1] - 0.0032)[1]
         y_free = y0 - ry_eff - 0.001
-        # M192 pt 6b: slope the topmost knot station backward into the throat shadow so no bright flat top disc appears in any pose
-        if is_knot and z_raw > 1.178:
-            t_top = min(max((z_raw - 1.178) / 0.008, 0.0), 1.0)
-            y_free += 0.011 * (t_top ** 1.3)
+        # Gently slope the topmost pinched knot station into the chin/collar shadow (no flat top cap or back nub)
+        if is_knot and z_raw > 1.186:
+            t_top = min(max((z_raw - 1.186) / 0.010, 0.0), 1.0)
+            y_free += 0.008 * (t_top ** 1.15)
         y_tucked = wc_inner_y + ry_eff
         c = np.array([0.0, y_free * (1.0 - tuck) + y_tucked * tuck, z + DZ])
         cen.append(c)
@@ -1059,46 +1093,48 @@ def build_trunk_clothes():
             if Dim and sy_a < 0.0:
                 if (not is_knot) and Dim['zMin'] <= z <= Dim['zMax']:
                     u_z = (z - Dim['zMin']) / max(Dim['zMax'] - Dim['zMin'], 1e-6)
-                    # Peak dimple near top of blade (just below knot) and taper gracefully down toward waistcoat V
-                    tz = (math.sin(math.pi * (u_z ** 0.72)) ** 0.85)
-                    # deep vertical dimple crease at x=0, puffed silk lobes at |x| ~ 1.35 * halfWidthM
-                    u_d = abs(dx) / max(Dim['halfWidthM'] * (1.0 + 0.25 * (1.0 - u_z)), 1e-5)
-                    pinch = math.exp(-(u_d ** 2))
-                    lobe = math.exp(-((u_d - 1.35) ** 2) / 0.52)
+                    # Peak dimple right below the knot waist and taper gracefully down toward the waistcoat V
+                    tz = (math.sin(math.pi * (u_z ** 0.68)) ** 0.80)
+                    # Sharp deep vertical dimple crease at x=0, sleek plum-silk flanking ridges at |x| ~ 1.45 * halfWidthM
+                    u_d = abs(dx) / max(Dim['halfWidthM'] * (1.0 + 0.30 * (1.0 - u_z)), 1e-5)
+                    pinch = math.exp(-(u_d ** 2.2))
+                    lobe = math.exp(-((u_d - 1.45) ** 2) / 0.42)
                     # Subtle diagonal silk drape fold across mid-blade (matching V1 silk sheen)
-                    drape_phase = (z - 0.995) + 0.48 * dx
-                    drape_crest = math.exp(-((drape_phase / 0.016) ** 2)) * math.sin(math.pi * u_z)
-                    drape_trough = math.exp(-(((drape_phase + 0.016) / 0.008) ** 2)) * math.sin(math.pi * u_z)
+                    drape_phase = (z - 1.005) + 0.42 * dx
+                    drape_crest = math.exp(-((drape_phase / 0.015) ** 2)) * math.sin(math.pi * u_z)
+                    drape_trough = math.exp(-(((drape_phase + 0.015) / 0.008) ** 2)) * math.sin(math.pi * u_z)
                     front_w = (-sy_a) ** 1.15
                     untuck_w = (1.0 - tuck) ** 2
-                    dy += (Dim['depthM'] * tz * (pinch - 0.72 * lobe) - 0.0034 * drape_crest + 0.0022 * drape_trough) * front_w * untuck_w
+                    dy += (Dim['depthM'] * tz * (pinch - 0.68 * lobe) - 0.0030 * drape_crest + 0.0020 * drape_trough) * front_w * untuck_w
                     # Keep the sculpted front face cleanly in front of the shirt so cream never pokes through the dimple
                     shirt_y_dx = front_pt(dx, z, LAY['shirt'][0])[1]
                     if c[1] + dy > shirt_y_dx - 0.0025:
                         dy = (shirt_y_dx - 0.0025) - c[1]
-                    shade = 0.88 + (-0.58 * tz * pinch + 0.66 * tz * lobe + 0.34 * drape_crest - 0.30 * drape_trough) * front_w
+                    # Crisp V1 plum-silk contrast: deep plum shadow in the dimple crease, soft rose-plum highlight on flanking ridges
+                    shade = 0.86 + (-0.64 * tz * pinch + 0.56 * tz * lobe + 0.28 * drape_crest - 0.24 * drape_trough) * front_w
                 elif is_knot:
-                    # 3D diagonal Windsor knot wrap & secondary silk gather crease across front of lowered knot
-                    wrap_line = 1.162 - 0.48 * dx
+                    # Crisp diagonal trapezoidal Windsor knot wrap & secondary silk fold (raised z_raw 1.154..1.200)
+                    wrap_line = 1.182 - 0.52 * dx
                     dw = z_raw - wrap_line
-                    wrap_band = math.exp(-((dw / 0.011) ** 2))
-                    wrap_crease = math.exp(-(((dw + 0.010) / 0.0045) ** 2))
-                    upper_fold = math.exp(-(((dw - 0.013) / 0.0065) ** 2))
+                    wrap_band = math.exp(-((dw / 0.010) ** 2))
+                    wrap_crease = math.exp(-(((dw + 0.009) / 0.0042) ** 2))
+                    upper_fold = math.exp(-(((dw - 0.012) / 0.0060) ** 2))
                     front_w = (-sy_a) ** 1.1
-                    dy -= (0.0052 * wrap_band + 0.0018 * upper_fold) * front_w
-                    dy += 0.0030 * wrap_crease * front_w
-                    shade = 0.76 + (0.48 * wrap_band + 0.20 * upper_fold - 0.48 * wrap_crease) * front_w
-            # Tuck & shadow the very top of the knot sharply back into the throat so NO upward-facing flat cap
-            # catches the overhead lamp in rest, sip.3, or ask-for-cards.2 (M192 pt 6b)
-            if is_knot and z_raw > 1.164:
-                t_top_s = min(max((z_raw - 1.164) / 0.012, 0.0), 1.0)
-                dy += 0.022 * (t_top_s ** 1.3)
-                shade *= 1.0 - 0.65 * (t_top_s ** 1.0)
+                    dy -= (0.0048 * wrap_band + 0.0020 * upper_fold) * front_w
+                    dy += 0.0032 * wrap_crease * front_w
+                    shade = 0.78 + (0.44 * wrap_band + 0.22 * upper_fold - 0.50 * wrap_crease) * front_w
+            # Shadow the topmost knot rim deeply into the chin/throat shadow so NO bright pink top cap appears in any pose
+            if is_knot and z_raw > 1.184:
+                t_top_s = min(max((z_raw - 1.184) / 0.012, 0.0), 1.0)
+                dy += 0.006 * (t_top_s ** 1.1)
+                shade *= 1.0 - 0.74 * (t_top_s ** 0.85)
             ring.append(c + np.array([dx, dy, 0.0]))
             if tie_body_vcol is not None:
                 vcol_tie.append(tuple(min(1.0, max(0.0, ch * shade)) for ch in tie_base_vc) + (1.0,))
         P.append(ring)
-    grid(tie, P, wgrid(P), closed=True, centre=cen, caps=(True, True), vcol=(vcol_tie if tie_body_vcol is not None else None))
+    # Keep the entire knot rigidly on 'chest' (matching wrap, keeper, and neckbands) while blade uses trunk_w
+    W_tie = [[{'chest': 1.0} for _ in r] if st[5] else wgrid([r])[0] for r, st in zip(P, tie_st)]
+    grid(tie, P, W_tie, closed=True, centre=cen, caps=(True, True), vcol=(vcol_tie if tie_body_vcol is not None else None))
     # thin pale diagonal stripes on the tie blade and knot (read from P1; same mesh & material slot, COLOR_0 = white)
     Str = B['tie'].get('stripes')
     if Str and tie_body_vcol is not None:
@@ -1161,17 +1197,17 @@ def build_trunk_clothes():
             add_stripe(blade_st, Str.get('bladeSlope', 1.0), z_off, 1.005, 1.164, nseg=14)
         if 'knotOffset' in Str and len(knot_st) >= 2:
             add_stripe(knot_st, Str.get('knotSlope', -0.65), Str['knotOffset'], 1.174, 1.213, nseg=12)
-    # tie neckband: flat wine-red silk ribbons as broad as V1's (~18/17 px at y=704), emerging from under each collar leaf
-    # at V1's rows (y ~ 688..691) and running straight diagonally into the knot's sides (M192 pt 6a)
+    # tie neckband (M192 pass 25): smooth, high-res folded plum-silk ribbons emerging cleanly from under the wide
+    # folded collar leaves (zero stair-stepping, zero red fragments poking above/behind leaf corners) into the raised knot
     Nb = B['tie'].get('neckband')
     if Nb and knot_top_z is not None:
-        nb_nu = max(16, int(22 * DENS))
-        nb_nr = nring(16)
+        nb_nu = max(22, int(32 * DENS))
+        nb_nr = nring(20)
         nb_h = Nb['heightM'] * 0.5
         nb_t = Nb['thickM'] * 0.5
         a_nb0 = -math.pi / 2 + math.radians(Nb['fromDeg'])
         a_nb1 = -math.pi / 2 + math.radians(Nb['toDeg'])
-        knot_ref_y = float(tie_st[2][1][1]) if len(tie_st) > 2 else front_pt(0.0, 1.16 - knot_down, LAY['shirt'][0])[1] - 0.018
+        knot_ref_y = float(tie_st[2][1][1]) if len(tie_st) > 2 else front_pt(0.0, 1.18 - knot_down, LAY['shirt'][0])[1] - 0.018
         cnb = []
         a_list = []
         h_list = []
@@ -1179,19 +1215,21 @@ def build_trunk_clothes():
             u = ju / nb_nu
             a_u = a_nb0 + (a_nb1 - a_nb0) * u
             a_list.append(a_u)
-            # Broad flat ribbon all the way from the knot side out under the collar leaf
-            h_u = nb_h * (0.90 + 0.14 * math.sin(math.pi * u)) * (1.0 - 0.30 * smooth((u - 0.78) / 0.22))
+            # Smoothly tapered silk ribbon: full near the knot, tapering gently as it tucks under the folded collar leaf
+            h_u = nb_h * (0.94 + 0.08 * math.sin(math.pi * u)) * (1.0 - 0.42 * smooth((u - 0.62) / 0.38))
             h_list.append(h_u)
-            # Straight diagonal line (linear in u, NO U-sag!) from upper side of knot straight up under the leaf at V1's rows
-            z_lo = knot_top_z - 0.018
-            z_hi = rim_z(a_u) - h_u * 0.55 - 0.003
-            z_u = z_lo + max(0.0, z_hi - z_lo) * u
-            tuck_end = smooth((u - 0.60) / 0.32)
-            c_u = collar_pt(a_u, z_u, 0.0040 * (1.0 - 0.90 * tuck_end))
+            # Smooth V-angled diagonal path from upper sides of knot up under the collar fold (no stair-steps or corner poke)
+            z_lo = knot_top_z - 0.014
+            z_hi = rim_z(a_u) - h_u * 0.52 - 0.0045
+            z_u = z_lo + max(0.0, z_hi - z_lo) * (u ** 0.90)
+            tuck_end = smooth((u - 0.55) / 0.38)
+            c_u = collar_pt(a_u, z_u, 0.0038 * (1.0 - 0.92 * tuck_end))
             sh_y_u = front_pt(c_u[0], z_u - DZ, LAY['shirt'][0])[1] - nb_t - 0.002
-            y_target = min(sh_y_u, knot_ref_y + 0.003) if u < 0.42 else sh_y_u
+            # Smooth C1 blend from knot_ref_y to shirt surface (NO hard step at u=0.42!)
+            w_knot = 1.0 - smooth((u - 0.18) / 0.36)
+            y_target = min(sh_y_u, knot_ref_y + 0.002) * w_knot + sh_y_u * (1.0 - w_knot)
             front_w_nb = 1.0 - tuck_end
-            c_u[1] = c_u[1] * (1.0 - front_w_nb) + min(c_u[1], y_target) * front_w_nb + 0.010 * smooth((u - 0.35) / 0.35)
+            c_u[1] = c_u[1] * (1.0 - front_w_nb) + min(c_u[1], y_target) * front_w_nb + 0.009 * smooth((u - 0.45) / 0.40)
             cnb.append(c_u)
         Pnb, vcol_nb = [], []
         for ju in range(nb_nu + 1):
@@ -1208,48 +1246,44 @@ def build_trunk_clothes():
             rad_u = nrm(np.cross(t_u, up_u))
             if float(np.dot(rad_u, rad_xy)) < 0.0:
                 rad_u = -rad_u
+            # Warm overhang shadow where the ribbon tucks under the collar leaf
+            leaf_ao = 1.0 - 0.35 * smooth((u - 0.58) / 0.42)
             ring_nb = []
             for i in range(nb_nr):
                 ang_r = 2 * math.pi * i / nb_nr
                 cs_r, sn_r = math.cos(ang_r), math.sin(ang_r)
-                # Two longitudinal gathered silk creases along the outer face (cs_r > 0) for V1 folded-ribbon sheen
-                g1 = math.exp(-(((sn_r - 0.28) / 0.22) ** 2)) * max(0.0, cs_r)
-                g2 = math.exp(-(((sn_r + 0.30) / 0.22) ** 2)) * max(0.0, cs_r)
+                # Two crisp longitudinal silk folds along the outer face (cs_r > 0) for V1 folded-ribbon sheen
+                g1 = math.exp(-(((sn_r - 0.26) / 0.20) ** 2)) * max(0.0, cs_r)
+                g2 = math.exp(-(((sn_r + 0.28) / 0.20) ** 2)) * max(0.0, cs_r)
                 gather = g1 + g2
-                r_off = nb_t * cs_r - 0.0014 * gather
+                r_off = nb_t * cs_r - 0.0016 * gather
                 pt_nb = c_u + rad_u * r_off + up_u * (h_u * sn_r)
-                # Keep strictly below collar rim so zero red pixels ever appear above the leaves
-                z_ceil = rim_z(a_u) - 0.0025
-                if pt_nb[2] > z_ceil:
-                    pt_nb[2] = z_ceil
                 ring_nb.append(pt_nb)
                 if tie_body_vcol is not None:
-                    sh_nb = 0.78 + 0.42 * max(0.0, cs_r) * (1.0 - 0.70 * gather) - 0.26 * gather
+                    sh_nb = (0.76 + 0.46 * max(0.0, cs_r) * (1.0 - 0.72 * gather) - 0.28 * gather) * leaf_ao
                     vcol_nb.append(tuple(min(1.0, max(0.0, ch * sh_nb)) for ch in tie_base_vc) + (1.0,))
             Pnb.append(ring_nb)
         grid(tie, Pnb, [[{'chest': 1.0} for _ in r] for r in Pnb], closed=True, centre=cnb, caps=(True, True), mirror=True, vcol=(vcol_nb if tie_body_vcol is not None else None))
 
-        # 3D asymmetric diagonal wrap band across the front/upper knot (M172 pt 3b & M192 pt 6b):
-        # sweeps from upper-viewer-left (-X) diagonally across to lower-viewer-right (+X) covering the top seam
-        # so the knot reads as wrapped silk with no flat top in any pose
+        # 3D diagonal silk wrap band across the front/upper trapezoidal knot + lower horizontal waist keeper (M192 pass 25)
         knot_rows = [s for s in tie_st if s[5]]
         if len(knot_rows) >= 2:
             z_k_hi = float(knot_rows[0][1][2])
             z_k_lo = float(knot_rows[-1][1][2])
-            z_k_mid = 0.5 * (z_k_hi + z_k_lo) + 0.012
+            z_k_mid = 0.5 * (z_k_hi + z_k_lo) + 0.0085
             c_k_mid = np.mean([s[1] for s in knot_rows[2:-1]], axis=0) if len(knot_rows) > 3 else knot_rows[1][1]
             rx_k_mid = float(np.mean([s[2] for s in knot_rows[2:-1]])) if len(knot_rows) > 3 else float(knot_rows[1][2])
             ry_k_mid = float(np.mean([s[3] for s in knot_rows[2:-1]])) if len(knot_rows) > 3 else float(knot_rows[1][3])
-            w_nu = max(14, int(18 * DENS))
-            w_nr = nring(14)
+            w_nu = max(18, int(24 * DENS))
+            w_nr = nring(16)
             Pw, cw, vcol_w = [], [], []
             for ju in range(w_nu + 1):
                 s = 2.0 * ju / w_nu - 1.0  # -1 (viewer-left, -X) to +1 (viewer-right, +X)
-                ang = -math.pi / 2 + s * (0.56 * math.pi)
+                ang = -math.pi / 2 + s * (0.54 * math.pi)
                 sx_w, sy_w = sup(ang, knot_e)
-                rx_w = rx_k_mid + 0.0025 * (1.0 - 0.35 * (s ** 2))
-                ry_w = ry_k_mid + 0.0038 * (1.0 - 0.25 * (s ** 2))
-                z_w = z_k_mid - 0.011 * s
+                rx_w = rx_k_mid + 0.0022 * (1.0 - 0.35 * (s ** 2))
+                ry_w = ry_k_mid + 0.0032 * (1.0 - 0.25 * (s ** 2))
+                z_w = z_k_mid - 0.0095 * s
                 c_w = np.array([rx_w * sx_w, float(c_k_mid[1]) + ry_w * sy_w, z_w], dtype=float)
                 cw.append(c_w)
             for ju in range(w_nu + 1):
@@ -1264,22 +1298,54 @@ def build_trunk_clothes():
                 rad_w = nrm(np.cross(t_w, up_w))
                 if float(np.dot(rad_w, out_xy)) < 0.0:
                     rad_w = -rad_w
-                # Broad silk ribbon across front/upper knot, tapering slightly around the sides
-                wh = 0.0175 * (1.0 - 0.25 * (s ** 2))
-                wt = 0.0054 * (1.0 - 0.20 * (s ** 2))
+                wh = 0.0155 * (1.0 - 0.25 * (s ** 2))
+                wt = 0.0048 * (1.0 - 0.20 * (s ** 2))
                 ring_w = []
                 for i in range(w_nr):
                     ang_r = 2 * math.pi * i / w_nr
                     cs_r, sn_r = math.cos(ang_r), math.sin(ang_r)
-                    # Soft diagonal silk fold highlight + shadow crease along lower edge
-                    crease = math.exp(-(((sn_r + 0.55) / 0.25) ** 2)) * max(0.0, cs_r)
+                    crease = math.exp(-(((sn_r + 0.55) / 0.24) ** 2)) * max(0.0, cs_r)
                     r_off = wt * cs_r - 0.0014 * crease
                     ring_w.append(c_w + rad_w * r_off + up_w * (wh * sn_r))
                     if tie_body_vcol is not None:
-                        sh_w = 0.82 + 0.40 * max(0.0, cs_r) * (1.0 - 0.65 * crease) - 0.30 * crease
+                        sh_w = 0.80 + 0.44 * max(0.0, cs_r) * (1.0 - 0.65 * crease) - 0.32 * crease
                         vcol_w.append(tuple(min(1.0, max(0.0, ch * sh_w)) for ch in tie_base_vc) + (1.0,))
                 Pw.append(ring_w)
             grid(tie, Pw, [[{'chest': 1.0} for _ in r] for r in Pw], closed=True, centre=cw, caps=(True, True), vcol=(vcol_w if tie_body_vcol is not None else None))
+
+            # Crisp horizontal lower waist/keeper band at the bottom of the knot (matching V1's clean knot-to-blade cinch)
+            c_lo = knot_rows[-1][1]
+            rx_lo = float(knot_rows[-1][2]) + 0.0022
+            ry_lo = float(knot_rows[-1][3]) + 0.0028
+            Pk, ck, vcol_k = [], [], []
+            for ju in range(w_nu + 1):
+                s = 2.0 * ju / w_nu - 1.0
+                ang = -math.pi / 2 + s * (0.52 * math.pi)
+                sx_k, sy_k = sup(ang, knot_e)
+                c_k = np.array([rx_lo * sx_k, float(c_lo[1]) + ry_lo * sy_k, float(c_lo[2]) + 0.0035], dtype=float)
+                ck.append(c_k)
+            for ju in range(w_nu + 1):
+                s = 2.0 * ju / w_nu - 1.0
+                c_k = ck[ju]
+                t_vec = ck[min(ju + 1, w_nu)] - ck[max(ju - 1, 0)]
+                t_k = nrm(t_vec) if float(np.linalg.norm(t_vec)) > 1e-6 else np.array([1.0, 0.0, 0.0])
+                out_xy = nrm(np.array([c_k[0], c_k[1] - float(c_lo[1]), 0.0]))
+                up_k = np.array([0.0, 0.0, 1.0])
+                rad_k = nrm(np.cross(t_k, up_k))
+                if float(np.dot(rad_k, out_xy)) < 0.0:
+                    rad_k = -rad_k
+                kh = 0.0068 * (1.0 - 0.18 * (s ** 2))
+                kt = 0.0036 * (1.0 - 0.18 * (s ** 2))
+                ring_k = []
+                for i in range(w_nr):
+                    ang_r = 2 * math.pi * i / w_nr
+                    cs_r, sn_r = math.cos(ang_r), math.sin(ang_r)
+                    ring_k.append(c_k + rad_k * (kt * cs_r) + up_k * (kh * sn_r))
+                    if tie_body_vcol is not None:
+                        sh_k = 0.72 + 0.36 * max(0.0, cs_r) - 0.18 * max(0.0, -sn_r)
+                        vcol_k.append(tuple(min(1.0, max(0.0, ch * sh_k)) for ch in tie_base_vc) + (1.0,))
+                Pk.append(ring_k)
+            grid(tie, Pk, [[{'chest': 1.0} for _ in r] for r in Pk], closed=True, centre=ck, caps=(True, True), vcol=(vcol_k if tie_body_vcol is not None else None))
 
     # ---- trousers: the seat (under the waistcoat) down to the crotch
     tr = part('sal_trousers')
@@ -1711,16 +1777,14 @@ def paint_sal_body_skin():
     for v in body.v:
         x, y, z = float(v[0]), float(v[1]), float(v[2])
         if abs(x) < 0.15 and z > 0.90:
-            # Neck plug inside collar (M192 pt 6d): warm rose-brown throat shadow matching V1 [120, 48, 52] on y 700..722
-            # and deeper chin-cast shadow ~[81, 25, 19] right under the jaw (y 696..709)
+            # Neck plug inside collar (M192 pass 25): soft deep chin-cast shadow in the small V above the raised knot
             t_up = float(np.clip((z - (cut - 0.055)) / 0.055, 0.0, 1.0))
             front = float(np.clip(-(y - NECK_C) / 0.075, 0.0, 1.0))
-            chin_drop = (t_up ** 1.6) * (0.45 + 0.55 * front)
-            # Blend from lower throat warm rose-brown (0.25, 0.095, 0.125) to upper chin shadow (0.12, 0.036, 0.032)
+            chin_drop = (t_up ** 1.4) * (0.45 + 0.55 * front)
             c_lin = np.array([
-                0.25 * (1.0 - 0.52 * chin_drop),
-                0.095 * (1.0 - 0.62 * chin_drop),
-                0.125 * (1.0 - 0.74 * chin_drop),
+                0.15 * (1.0 - 0.45 * chin_drop),
+                0.048 * (1.0 - 0.55 * chin_drop),
+                0.044 * (1.0 - 0.62 * chin_drop),
             ], float)
             vc = tuple(float(np.clip(c_lin[i] / max(base_lin[i], 1e-6), 0.0, 1.0)) for i in range(3)) + (1.0,)
             vcs.append(vc)
@@ -1796,7 +1860,7 @@ def make_material(slot, colour, use_vcol=False):
         nt.links.new(mix.outputs['Result'], bsdf.inputs['Base Color'])
     else:
         bsdf.inputs['Base Color'].default_value = (*colour, 1)
-    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else (0.62 if 'tie' in slot else (0.8 if ('skin' in slot or 'clay' in slot) else 0.85))
+    bsdf.inputs['Roughness'].default_value = 0.35 if 'metal' in slot else (0.46 if 'tie' in slot else (0.8 if ('skin' in slot or 'clay' in slot) else 0.85))
     bsdf.inputs['Metallic'].default_value = 1.0 if 'metal' in slot else 0.0
     return m
 

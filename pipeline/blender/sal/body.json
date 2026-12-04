@@ -327,92 +327,92 @@
     },
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "collarOpen": {
-      "halfDeg": 40,
-      "dipM": 0.008,
-      "frontDipM": 0.054,
-      "note": "M192 pass 24: opens the collar stand at +-40 deg and dips the front shirt panel 54 mm below the rim while the throat plug (merged into sal_body / sal_clay_skin with warm chin-shadow COLOR_0, plugBelowCutM 0.115) closes the throat with zero suit show-through in rest, sip.3, and ask-for-cards.2, warmed toward V1's [120, 48, 52] on y 700..722."
+      "halfDeg": 20,
+      "dipM": 0.010,
+      "frontDipM": 0.036,
+      "note": "M192 pass 25: snugly wraps the collar stand to +-20 deg so only V1's small shadowed throat V shows above the raised knot, and tucks the front shirt opening cleanly behind the raised knot with zero horizontal cream seam in rest, sip.3, or ask-for-cards.2."
     },
     "leaf": {
-      "innerTopX": 0.060,
-      "outerDeg": 58,
-      "closeFromDeg": 50,
-      "outerNote": "M192 pass 24: narrowed outward-leaning spread collar leaves (~V1 width at row 700) with warm 3D fold shading and crisp outward lean in rest, sip.3, and ask-for-cards.2.",
-      "pointX": 0.106,
-      "pointZ": 1.094,
-      "innerX": 0.082,
-      "innerZ": 1.106,
+      "innerTopX": 0.028,
+      "outerDeg": 72,
+      "closeFromDeg": 62,
+      "outerNote": "M192 pass 25: soft, full, continuously folded dress-shirt collar leaves wrapping snugly from +-13 deg to 72 deg with clean vertical outer fall and C2-rounded triangular points resting softly on the chest/lapel edge.",
+      "pointX": 0.118,
+      "pointZ": 1.084,
+      "innerX": 0.080,
+      "innerZ": 1.102,
       "overLapelM": 0.002,
-      "rollM": 0.015,
-      "thickM": 0.0062,
-      "outerTopX": 0.106
+      "rollM": 0.016,
+      "thickM": 0.0072,
+      "outerTopX": 0.122
     },
     "cuffRadiusM": 0.049,
     "cuffShowsM": 0.018
   },
   "tie": {
-    "knotFromZ": 1.128,
-    "knotNote": "M192 pass 24: flat wine-red silk ribbons emerging from under both collar leaves at V1 rows and running straight into the wrapped knot sides, with tucked shadowed knot top and matte silk roughness (no flat bright top in any pose).",
-    "knotSquareness": 2.2,
+    "knotFromZ": 1.148,
+    "knotNote": "M192 pass 25: raised trapezoidal plum-silk Windsor knot tucked cleanly into the collar V at V1 height with pinched shadowed top (no flat cap in any pose), sculpted diagonal wrap, lower waist keeper, crisp center blade dimple, smooth V-angled neckbands tucked under the folded collar leaves, and subtle plum-silk sheen (roughness 0.46).",
+    "knotSquareness": 2.1,
     "neckband": {
       "fromDeg": 10,
       "toDeg": 44,
-      "heightM": 0.038,
-      "thickM": 0.0084
+      "heightM": 0.032,
+      "thickM": 0.0074
     },
     "bodyColour": [
-      0.42,
-      0.16,
-      0.27
+      0.54,
+      0.21,
+      0.32
     ],
     "dimple": {
-      "zMin": 0.945,
-      "zMax": 1.054,
-      "depthM": 0.012,
-      "halfWidthM": 0.0105
+      "zMin": 0.940,
+      "zMax": 1.070,
+      "depthM": 0.016,
+      "halfWidthM": 0.0078
     },
     "stations": [
       [
-        1.176,
-        0.010,
-        0.005
+        1.196,
+        0.006,
+        0.004
       ],
       [
-        1.170,
-        0.027,
-        0.018
-      ],
-      [
-        1.160,
-        0.030,
-        0.021
-      ],
-      [
-        1.146,
-        0.026,
+        1.190,
+        0.034,
         0.019
       ],
       [
-        1.132,
-        0.021,
-        0.016
+        1.178,
+        0.031,
+        0.021
       ],
       [
-        1.052,
-        0.022,
-        0.016
+        1.164,
+        0.023,
+        0.018
       ],
       [
-        1.028,
-        0.036,
+        1.150,
+        0.016,
+        0.014
+      ],
+      [
+        1.064,
+        0.019,
         0.015
       ],
       [
-        0.992,
+        1.040,
+        0.034,
+        0.015
+      ],
+      [
+        1.008,
         0.044,
         0.013
       ],
       [
-        0.945,
+        0.960,
         0.045,
         0.011
       ],
