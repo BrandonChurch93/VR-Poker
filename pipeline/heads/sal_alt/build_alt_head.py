@@ -152,7 +152,7 @@ def create_eyeballs():
         bm.free()
         mesh.materials.append(mat)
         ob = bpy.data.objects.new(name, mesh)
-        ob.location = (ex, +0.0130, +0.0005)
+        ob.location = (ex, +0.0069, +0.0005)
         bpy.context.scene.collection.objects.link(ob)
 
 
@@ -209,39 +209,41 @@ def create_ears():
             # Crisp anatomical 3D ear sculpture on outer lateral face (lx > 0):
             out_w = max(0.0, lx) ** 0.75
 
-            # 1) Bold rolled HELIX RIM wrapping around top, back, and lower-back margin + helical crus entering concha
+            # 1) Bold rolled HELIX RIM wrapping smoothly around top, back, and tapering seamlessly into the plump earlobe
             r_hel = math.sqrt((ly_shaped * 0.94) ** 2 + (lz * 0.90) ** 2)
             hel_arc = 1.0 - 0.80 * math.exp(-0.5 * ((ly_shaped + 0.72) / 0.30) ** 2) * math.exp(
                 -0.5 * ((lz + 0.14) / 0.42) ** 2
             )
-            helix = 0.0108 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
-            crus_hel = 0.0068 * math.exp(-0.5 * ((lz - 0.04) / 0.09) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.44) / 0.30) ** 2)
+            # C2 smooth taper into the plump earlobe (ZERO horizontal level step line at lz = -0.50!)
+            t_lobe = max(0.0, min(1.0, (lz - (-0.56)) / 0.34))
+            t_lobe = t_lobe * t_lobe * (3.0 - 2.0 * t_lobe)
 
-            # 2) Crisp SCAPHA groove tucked just inside the helix rim + upper TRIANGULAR FOSSA
-            scapha = -0.0068 * math.exp(-0.5 * ((r_hel - 0.66) / 0.095) ** 2) * hel_arc * (
-                1.0 if lz > -0.50 else 0.15
-            )
-            d_fossa = math.sqrt(((ly_shaped + 0.14) / 0.24) ** 2 + ((lz - 0.36) / 0.18) ** 2)
-            fossa = -0.0065 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.3
+            helix = 0.0118 * math.exp(-0.5 * ((r_hel - 0.84) / 0.11) ** 2) * hel_arc
+            crus_hel = 0.0076 * math.exp(-0.5 * ((lz - 0.06) / 0.10) ** 2) * math.exp(-0.5 * ((ly_shaped + 0.42) / 0.34) ** 2)
 
-            # 3) Prominent ANTIHELIX Y-ridge curving parallel to helix inside scapha
-            r_anti = math.sqrt(((ly_shaped + 0.04) / 0.52) ** 2 + ((lz - 0.04) / 0.56) ** 2)
-            anti_arc = max(0.0, min(1.0, (ly_shaped + 0.35) / 0.35)) * max(0.0, min(1.0, (lz + 0.55) / 0.35))
-            antihelix = 0.0086 * math.exp(-0.5 * ((r_anti - 0.86) / 0.14) ** 2) * anti_arc
+            # 2) Crisp SCAPHA groove tucked just inside the helix rim + continuous upper fossa trough (NO isolated dot!)
+            scapha = -0.0074 * math.exp(-0.5 * ((r_hel - 0.67) / 0.095) ** 2) * hel_arc * t_lobe
+            d_fossa = math.sqrt(((ly_shaped + 0.12) / 0.28) ** 2 + ((lz - 0.38) / 0.16) ** 2)
+            fossa = -0.0062 * max(0.0, 1.0 - d_fossa * d_fossa) ** 1.4
 
-            # 4) Sculpted CONCHA BOWL recessed behind tragus (split by helical crus -> NO plain oval dot!)
-            d_concha = math.sqrt(((ly_shaped + 0.26) / 0.34) ** 2 + ((lz + 0.10) / 0.32) ** 2)
-            concha = -0.0138 * max(0.0, 1.0 - d_concha * d_concha) ** 1.25
+            # 3) Prominent continuous ANTIHELIX ridge sweeping smoothly from upper fossa down to antitragus
+            r_anti = math.sqrt(((ly_shaped + 0.04) / 0.50) ** 2 + ((lz - 0.02) / 0.56) ** 2)
+            anti_arc = max(0.0, min(1.0, (ly_shaped + 0.32) / 0.32)) * t_lobe
+            antihelix = 0.0102 * math.exp(-0.5 * ((r_anti - 0.84) / 0.14) ** 2) * anti_arc
+
+            # 4) Sculpted CONCHA BOWL recessed cleanly behind tragus (split smoothly by helical crus)
+            d_concha = math.sqrt(((ly_shaped + 0.28) / 0.36) ** 2 + ((lz + 0.06) / 0.34) ** 2)
+            concha = -0.0145 * max(0.0, 1.0 - d_concha * d_concha) ** 1.35
 
             # 5) Prominent TRAGUS flap at front of concha & ANTITRAGUS bump below
-            d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.18) ** 2 + ((lz + 0.16) / 0.20) ** 2)
-            tragus = 0.0074 * math.exp(-0.5 * d_tragus * d_tragus)
-            d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.20) ** 2 + ((lz + 0.48) / 0.16) ** 2)
-            antitragus = 0.0046 * math.exp(-0.5 * d_antitragus * d_antitragus)
+            d_tragus = math.sqrt(((ly_shaped + 0.68) / 0.18) ** 2 + ((lz + 0.14) / 0.20) ** 2)
+            tragus = 0.0082 * math.exp(-0.5 * d_tragus * d_tragus)
+            d_antitragus = math.sqrt(((ly_shaped + 0.26) / 0.20) ** 2 + ((lz + 0.44) / 0.16) ** 2)
+            antitragus = 0.0052 * math.exp(-0.5 * d_antitragus * d_antitragus)
 
-            # 6) Plump rounded EARLOBE (lobule) at bottom matching P1's fleshy lobe
-            d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.48) ** 2 + ((lz + 0.74) / 0.30) ** 2)
-            lobe = 0.0068 * math.exp(-0.5 * d_lobe * d_lobe)
+            # 6) Smooth plump rounded EARLOBE (lobule) at bottom with ZERO horizontal crease across it!
+            d_lobe = math.sqrt(((ly_shaped + 0.10) / 0.52) ** 2 + ((lz + 0.72) / 0.34) ** 2)
+            lobe = 0.0076 * math.exp(-0.5 * d_lobe * d_lobe)
 
             iy = int(max(0, min(eh - 1, round((1.0 - (lz + 1.0) * 0.5) * (eh - 1)))))
             ix = int(max(0, min(ew - 1, round((1.0 - (ly_shaped + 1.0) * 0.5) * (ew - 1)))))
@@ -487,11 +489,11 @@ def create_cigar():
         right_v = -right_v
     up_v = right_v.cross(d_vec).normalized()
 
-    # Insert ~8% slimmer cigar butt deep inside mouth corner cavity matching F1's cigar proportion
-    p0 = Vector((+0.017, -0.003, -0.0672))
-    length = 0.092
-    r_mouth = 0.0107
-    r_tip = 0.0132
+    # Thicker chunky F1 clay cigar gripped cleanly between the lips (NO thin stick in a detached side dent!)
+    p0 = Vector((+0.014, -0.005, -0.0672))
+    length = 0.090
+    r_mouth = 0.0124
+    r_tip = 0.0148
 
     n_seg = 48
     n_len = 28
