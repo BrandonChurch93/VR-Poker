@@ -2,39 +2,39 @@
   "note": "Vince's clay sculpt and added parts. Millimetres on the front view (x his left, z up from the eye line) unless a name says metres. Places were read off a COPY of F2's rest panel and of P2.",
   "carryThroughWarp": {"share": 0.0, "note": "MEASURED Dec 4: pushed through the warp's slope, jawOpen moved the chin 105.5 mm with a 99th-percentile stretch of 6.29; the warp is fitted to 439 front points and its slope is uneven between them. The template's own moves at his size are used instead."},
   "restMix": {"note": "his lids hang half shut at rest: this much of each blink is the rest; the blink shape is what is left, so 1 still shuts", "openShareOfSheet": 1.0, "shapes": {"mouthPressLeft": 0.12, "mouthPressRight": 0.12, "mouthFrownLeft": 0.35, "mouthFrownRight": 0.35, "mouthRollUpper": 0.05, "mouthRollLower": -0.3, "mouthShrugLower": 0.2}, "shapesNote": "this much of these shapes is also his rest (thin pressed lips, corners down); the shapes themselves are unchanged", "what": "the blink at rest is found by the builder: the one that leaves the eye open as high as the sheet's (fit.json front.eyeOpeningHighM) times openShareOfSheet"},
-  "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "irisHalfAngleDeg": 21, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
+  "eyes": {"radiusM": 0.032, "centreZM": 0.004, "lidShare": 0.7, "lidGapM": 0.0006, "lidThickM": 0.0022, "irisHalfAngleDeg": 19.5, "pupilHalfAngleDeg": 9, "noSculptHalfWideM": 0.027, "noSculptHalfHighM": 0.0105},
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm read off a COPY of F2's rest panel; mirrored when 'both', else as drawn (his left is +x). A groove also raises a low ridge on both its sides. dark: how far the clay's colour is darkened in the groove's bed (0..1).",
     "dark": 0.22, "ridge": 0.2,
     "lines": [
-      {"name": "nasolabial", "both": false, "w": 3.2, "depth": 6.5, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
-      {"name": "nasolabialRight", "both": false, "w": 3.2, "depth": 6.5, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
-      {"name": "cheekFold", "both": true, "w": 4.5, "depth": 2.2, "pts": [[70, -58], [77, -72], [79, -88], [75, -108]]},
-      {"name": "lidCrease", "both": true, "w": 2.8, "depth": 5.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
-      {"name": "bag", "both": true, "w": 3.0, "depth": 6.0, "pts": [[19, -16], [25, -27], [36, -36], [52, -41], [68, -39], [82, -31], [93, -19]]},
-      {"name": "crow", "both": true, "w": 2.2, "depth": 2.6, "pts": [[84, -1], [94, -5], [104, -11]]},
+      {"name": "nasolabial", "both": false, "w": 4.4, "depth": 6.0, "pts": [[27, -40], [31, -50], [38, -61], [48, -78], [58, -94], [64, -108], [65, -120]]},
+      {"name": "nasolabialRight", "both": false, "w": 4.4, "depth": 6.0, "pts": [[-28, -42], [-33, -52], [-42, -63], [-52, -79], [-59, -95], [-62, -108], [-62, -120]]},
+      {"name": "cheekFold", "both": true, "w": 4.5, "depth": 1.2, "pts": [[70, -58], [77, -72], [79, -88], [75, -108]]},
+      {"name": "lidCrease", "both": true, "w": 3.2, "depth": 7.5, "pts": [[21, 12], [28, 20], [38, 25], [52, 27], [68, 25], [82, 19], [93, 10], [100, -1]]},
+      {"name": "bag", "both": true, "w": 3.0, "depth": 6.5, "pts": [[19, -9], [25, -18], [36, -25], [50, -28.5], [66, -27], [80, -21], [91, -12]]},
+      {"name": "crow", "both": true, "w": 2.2, "depth": 2.2, "pts": [[88, -4], [97, -8], [105, -14]]},
       {"name": "forehead1", "both": false, "w": 4.0, "depth": 3.8, "pts": [[-66, 78], [-45, 76], [-22, 72], [0, 69], [22, 72], [45, 76], [66, 78]]},
       {"name": "forehead2", "both": false, "w": 3.8, "depth": 3.0, "pts": [[-50, 93], [-25, 90], [0, 86], [25, 90], [50, 93]]},
       {"name": "frown", "both": true, "w": 2.6, "depth": 3.8, "pts": [[7, 24], [8, 36], [10, 47], [13, 56]]},
       {"name": "noseRoot", "both": false, "w": 3.0, "depth": 1.6, "pts": [[-9, 21], [0, 19], [9, 21]]},
-      {"name": "chinCrease", "both": false, "w": 4.5, "depth": 2.6, "pts": [[-26, -158], [-12, -161], [0, -162], [12, -161], [26, -158]]},
-      {"name": "underLip", "both": false, "w": 5.0, "depth": 2.2, "pts": [[-28, -131], [0, -135], [28, -131]]},
+      {"name": "browFold", "both": true, "w": 5.0, "depth": -4.0, "pts": [[25, 24], [36, 32], [52, 35], [70, 33], [86, 26], [97, 16], [104, 4]]}, {"name": "lowerLidRoll", "both": true, "w": 2.6, "depth": -2.4, "pts": [[25, -9.5], [36, -13], [50, -14.5], [64, -13.5], [78, -10]]},
+      {"name": "underLip", "both": false, "w": 6.0, "depth": 3.4, "pts": [[-28, -131], [0, -135], [28, -131]]},
       {"name": "mouthDown", "both": true, "w": 3.2, "depth": 2.6, "pts": [[49, -108], [54, -118], [56, -132], [54, -146]]}
     ]
   },
   "swells": {
     "note": "each: centre [x, z] mm, radius mm, height mm (forward when positive, pressed in when negative); mirrored",
     "spots": [
-      {"name": "lowerLidRim", "c": [52, -15], "r": 12, "h": 1.6},
-      {"name": "bag", "c": [55, -27], "r": 15, "h": 6.0},
-      {"name": "bagInner", "c": [33, -24], "r": 9, "h": 1.6},
+      {"name": "chinDimple", "c": [0, -171], "r": 7, "h": -2.5},
+      {"name": "bag", "c": [52, -20], "r": 12, "h": 4.5},
+      {"name": "bagInner", "c": [32, -17], "r": 8, "h": 1.5},
       {"name": "cheekbone", "c": [76, -44], "r": 22, "h": 3.4},
       {"name": "cheekHollow", "c": [72, -92], "r": 24, "h": -4.0},
-      {"name": "hood", "c": [72, 15], "r": 15, "h": 5.0},
-      {"name": "hoodInner", "c": [38, 17], "r": 12, "h": 3.0},
-      {"name": "browBone", "c": [50, 44], "r": 26, "h": 2.4},
+      {"name": "hood", "c": [78, 22], "r": 13, "h": 4.0},
+      {"name": "nostrilFill", "c": [14, -72], "r": 7, "h": 4.0},
+      {"name": "browBone", "c": [50, 42], "r": 24, "h": 5.0},
       {"name": "temple", "c": [98, 40], "r": 20, "h": -2.0},
-      {"name": "noseBulb", "c": [0, -66], "r": 21, "h": 7.0},
+      {"name": "noseBulb", "c": [0, -66], "r": 22, "h": 8.0},
       {"name": "muzzle", "c": [30, -98], "r": 18, "h": 1.6},
       {"name": "chinBall", "c": [0, -174], "r": 20, "h": 1.8}
     ]
@@ -42,7 +42,7 @@
   "finer": {"note": "skin faces within bandM (in the front view) of a groove or a dome's rim are split in four before the sculpt; notFor: grooves that are soft enough for the template's own points", "bandM": 0.005, "frontOfYM": 0.075, "notFor": ["cheekFold", "forehead1", "forehead2", "underLip", "chinCrease", "mouthDown"]},
   "domes": {
     "note": "each: centre [x, z] mm, half width and half height mm, height mm, steep (0.5 = a ball's own rim, 1 = a soft mound); mirrored. The eye's dome is the mound F2 shows between the crease over the lid and the crease under the bag; its rim lies on those two grooves.",
-    "spots": [{"name": "eyeMound", "c": [58, -7], "halfWide": 43, "halfHigh": 35, "h": 5.5, "steep": 0.6, "carriesEye": true}]
+    "spots": [{"name": "eyeMound", "c": [57, -1], "halfWide": 41, "halfHigh": 28.5, "h": 6.0, "steep": 0.55, "carriesEye": true}]
   },
   "pushes": {
     "note": "each: centre [x, z] mm, radius mm, the move at the centre [x, y, z] mm (x outward from the middle on both sides)",
@@ -78,12 +78,8 @@
   "maps": {
     "note": "the fine tool work, as pictures written by maps.py: a normal map and a colour map for the skin (the face from the front over box, metres; a point behind behindYM is put on the flat margin), and a tiling normal map of comb lines for the hair. Every groove above also gets a sharp bed here (coreWideMm, coreDeepMm at a groove 4 mm deep or more); lines: more creases that are only in the pictures, [x, z] mm as the grooves, mirrored unless both is false.",
     "size": 1024, "box": {"x": 0.120, "z": [-0.200, 0.125]}, "behindYM": 0.075,
-    "coreWideMm": 1.0, "coreDeepMm": 0.6, "normalStrength": 1.0, "notFor": ["cheekFold"],
+    "coreWideMm": 1.0, "coreDeepMm": 0.6, "normalStrength": 1.0, "notFor": ["cheekFold", "lowerLidRoll", "browFold"],
     "lines": [
-      {"name": "crow2", "pts": [[86, 5], [97, 6], [107, 3]], "w": 0.9, "depth": 0.5},
-      {"name": "crow3", "pts": [[85, -8], [95, -14], [103, -22]], "w": 0.9, "depth": 0.5},
-      {"name": "underEye", "pts": [[30, -19], [42, -27], [56, -30], [70, -27], [80, -21]], "w": 0.9, "depth": 0.45},
-      {"name": "underBag", "pts": [[40, -46], [55, -50], [70, -47]], "w": 0.9, "depth": 0.35},
       {"name": "forehead3", "both": false, "pts": [[-42, 105], [-20, 102], [0, 100], [20, 102], [42, 105]], "w": 1.2, "depth": 0.5},
       {"name": "philtrum", "pts": [[5, -82], [6.5, -99]], "w": 1.6, "depth": 0.35},
       {"name": "lipCorner", "pts": [[49, -110], [56, -115]], "w": 1.0, "depth": 0.5}

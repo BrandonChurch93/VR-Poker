@@ -240,14 +240,18 @@ sk_i = np.where(skin)[0]
 stris = tris_of([p for p in polys if skin[p[0]]])
 
 
+LID_T = np.zeros(len(sk_i))                          # how far a skin point is held off the ball beyond the gap (set after the sculpt)
+
+
 def clear_balls(P):
     P = P.copy()
     n = 0
     for e in eyes.values():
         d = P[sk_i] - e["c"]
         r = np.linalg.norm(d, axis=1)
-        inside = r < e["r"] + E["lidGapM"]
-        P[sk_i[inside]] = e["c"] + d[inside] / np.maximum(r[inside], 1e-9)[:, None] * (e["r"] + E["lidGapM"])
+        least = e["r"] + E["lidGapM"] + LID_T
+        inside = r < least
+        P[sk_i[inside]] = e["c"] + d[inside] / np.maximum(r[inside], 1e-9)[:, None] * least[inside, None]
         n += int(inside.sum())
     return P, n
 
@@ -351,6 +355,14 @@ lap("sculpt")
 
 # ------------------------------------------------------------------ lids clear of the eyeballs, at rest and in every shape
 V0 = V.copy()
+# a lid has a front and a lining. Pressed on to one ball they would lie in each other; the front (a point whose own
+# direction faces away from the ball's middle) is held lidThickM farther off than the lining, so the lid keeps its thickness.
+N0 = vnormals(V0, stris)
+for e in eyes.values():
+    dh = V0[sk_i] - e["c"]
+    rr = np.linalg.norm(dh, axis=1)
+    facing = (N0[sk_i] * dh).sum(1) / np.maximum(rr, 1e-9)
+    LID_T = np.maximum(LID_T, np.where(rr < e["r"] + 0.02, E["lidThickM"] * smooth(0.0, 0.7, facing), 0.0))
 V, n_rest = clear_balls(V)
 moved_rest = np.linalg.norm(V - V0, axis=1)
 REC["eyes"]["lidPointsMovedOutAtRest"] = n_rest
