@@ -486,14 +486,16 @@ def reduce(H, budget, keep_names):
         if "skin" in grp:
             V_all = H["verts"]
             pmask = np.zeros(len(V_all), dtype=np.float64)
-            # Protect eyelid closure rings and upper/lower lip roll during rough decimation
+            # Protect eyelid closure rings and upper/lower lip roll during rough decimation,
+            # while keeping a floor weight on the rest of the head so DECIMATE never collapses dome/chin/neck.
+            pmask[:] = 0.25
             for side in ("L", "R"):
                 if "eyes" in H and side in H["eyes"]:
                     ec = H["eyes"][side]["c"]
-                    d_eye = ((V_all[:, 0] - ec[0]) / 0.025) ** 2 + ((V_all[:, 2] - ec[2]) / 0.017) ** 2
-                    pmask = np.maximum(pmask, (d_eye < 1.35) & (V_all[:, 1] < ec[1] + 0.010))
-            in_lip = (np.abs(V_all[:, 0]) < 0.044) & (V_all[:, 2] > -0.090) & (V_all[:, 2] < -0.046) & (V_all[:, 1] < 0.010)
-            pmask = np.maximum(pmask, in_lip.astype(np.float64))
+                    d_eye = ((V_all[:, 0] - ec[0]) / 0.023) ** 2 + ((V_all[:, 2] - ec[2]) / 0.015) ** 2
+                    pmask = np.maximum(pmask, 0.90 * ((d_eye < 1.25) & (V_all[:, 1] < ec[1] + 0.010)))
+            in_lip = (np.abs(V_all[:, 0]) < 0.042) & (V_all[:, 2] > -0.088) & (V_all[:, 2] < -0.048) & (V_all[:, 1] < 0.010)
+            pmask = np.maximum(pmask, 0.95 * in_lip.astype(np.float64))
         ev, done, order, sel = with_modifier(H, grp, "DECIMATE", protect_mask=pmask, ratio=min(1.0, aim / have))
         V, polys, uvs, mi = ev(full=True)
         done()
@@ -857,6 +859,15 @@ def make(levels):
         # and bake the 1536x1536 F1+P1 UV albedo directly onto all head polygons.
         hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
         ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
+        if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
+            # M185 5(a) Pass 2: broaden P1 sculpted ear proportion (wider Y front-to-back, slightly taller Z)
+            ev = ev.copy()
+            for side_mask in (ev[:, 0] >= 0.0, ev[:, 0] < 0.0):
+                if side_mask.any():
+                    c_e = ev[side_mask].mean(axis=0)
+                    ev[side_mask, 0] = c_e[0] + (ev[side_mask, 0] - c_e[0]) * 1.06
+                    ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.18
+                    ev[side_mask, 2] = c_e[2] + (ev[side_mask, 2] - c_e[2]) * 1.08
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
         e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
@@ -867,13 +878,19 @@ def make(levels):
         H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
         h_p1 = len(H["polys"])
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
+            # M185 5(a) Pass 2: add watertight double-chin + sturdy P1 neck down to collar zone (z=-0.205)
+            nv, npolys, ndeltas = RETARGET.build_sal_neck_mesh(_RETARGET_OBJ, H["verts"], H["part"], H["shapes"], rough=(levels == 0))
+            n_p0 = len(H["polys"])
+            add_points(H, nv, npolys, "skin", ndeltas)
+            H["colour"] = np.vstack([H["colour"], np.ones((len(nv), 3), dtype=np.float64)])
+            n_p1 = len(H["polys"])
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
-                ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1),
+                ear_poly_range=(e_p0, e_p1), hair_poly_range=(h_p0, h_p1), neck_poly_range=(n_p0, n_p1),
             )
             H["try2_albedo_path"] = albedo_path
-            REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts)")
+            REC["notes"].append(f"m185_5a_retarget: target={_RETARGET_OBJ['source']}, 68 shapes + teeth/tongue/eyeballs/lids, ears ({len(ev)} pts) + hair ({len(hv)} pts) + neck ({len(nv)} pts)")
         else:
             albedo_path = os.path.join(TRY2.TRY2_WORK, "sal_try2_albedo.png")
             TRY2.assign_try2_uvs_and_bake_albedo(
@@ -1475,14 +1492,23 @@ def build_objects(H, names, one_material=False, extra=None):
     # the eyeball: a wet white, a dark iris no wider than irisHalfAngleDeg and a black centre (pupilHalfAngleDeg);
     # the rings are set where the colours change, so the edge of the iris is a true circle
     er = MANCFG.get("eyeRoughness", 0.35)
-    iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
+    _sal_retarget_eye = (MAN == "Sal" and TARGET_FORM != "try2")
+    if _sal_retarget_eye:
+        _iris_path = RETARGET.save_sal_alt_iris_texture(size=256)
+        iris_img = bpy.data.images.load(_iris_path, check_existing=True)
+        iris_img.colorspace_settings.name = "sRGB"
+        iris_img.pack()
+        _eye_rough, _eye_coat, _eye_coat_rough = 0.22, 0.14, 0.14
+    else:
+        iris_img = TRY2.make_f1_iris_texture(256) if MAN == "Sal" else None
+        _eye_rough, _eye_coat, _eye_coat_rough = 0.03, 1.0, 0.018
     em = [
-        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=0.03, coat=1.0, coat_rough=0.018),
-        clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=0.03, coat=1.0, coat_rough=0.018, base_img=iris_img),
-        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=0.03, coat=1.0, coat_rough=0.018),
+        clay("clay_eye", CLAY["eye"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
+        clay("clay_iris", CLAY["iris"], vertex_colour=(iris_img is None), rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough, base_img=iris_img),
+        clay("clay_pupil", CLAY["pupil"], vertex_colour=True, rough=_eye_rough, coat=_eye_coat, coat_rough=_eye_coat_rough),
     ]
-    ia = math.radians(MANCFG.get("irisHalfAngleDeg", 26))
-    pa = math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
+    ia = math.radians(18.0 if _sal_retarget_eye else MANCFG.get("irisHalfAngleDeg", 26))
+    pa = 0.0 if _sal_retarget_eye else math.radians(MANCFG.get("pupilHalfAngleDeg", 0))
     rings = ([pa * f for f in (0.25, 0.5, 0.75, 1.0)] if pa > 0 else []) + [pa + (ia - pa) * f for f in (0.25, 0.5, 0.72, 0.86, 1.0)]
     # M160 Target 6: tight sclera boundary ring immediately outside `ia` eliminates the fuzzy grey vertex-color halo!
     rings = [0.0] + rings + [ia + 0.008, ia + 0.025] + [ia + 0.025 + (math.pi - ia - 0.025) * (i + 1) / 10 for i in range(10)]
@@ -1495,7 +1521,7 @@ def build_objects(H, names, one_material=False, extra=None):
                 ph = 2 * math.pi * j / cols
                 x0 = e["r"] * math.sin(th) * math.cos(ph)
                 z0 = e["r"] * math.sin(th) * math.sin(ph)
-                if th < ia * 1.15:
+                if (not _sal_retarget_eye) and th < ia * 1.15:
                     # Smooth corneal dome without derivative kink at iris rim so catchlight reflects cleanly (F1)
                     u_dome = min(1.0, th / (ia * 1.15))
                     bulge = 0.00025 * (math.cos(0.5 * math.pi * u_dome) ** 2)
@@ -1505,7 +1531,7 @@ def build_objects(H, names, one_material=False, extra=None):
                 V_uv.append((0.5 + 0.5 * (x0 / max(r_ia, 1e-6)), 0.5 + 0.5 * (z0 / max(r_ia, 1e-6))))
                 zn = math.sin(th) * math.sin(ph)
                 xn = abs(math.sin(th) * math.cos(ph))
-                if th <= pa + 1e-9:
+                if pa > 0 and th <= pa + 1e-9:
                     C.append((0.0005, 0.0005, 0.0005) if MAN == "Sal" else CLAY["pupil"])
                 elif th <= ia + 1e-9:
                     if iris_img is not None:

@@ -110,10 +110,11 @@ def _setup_scene(samples: int):
     l_key = add_area("Key", (0.55, -0.95, 0.48), target, 18.0, 0.85, (1.0, 0.96, 0.92))
     l_fill = add_area("Fill", (-0.65, -0.80, 0.25), target, 7.5, 1.05, (0.94, 0.96, 1.0))
     l_rim = add_area("Rim", (-0.25, 0.85, 0.55), target, 9.0, 0.85, (1.0, 0.99, 0.97))
-    # Prevent giant studio softboxes from washing out Sal's dark irises; add a crisp tiny catchlight like F1
+    # Prevent giant studio softboxes from washing out Sal's dark irises (clean F1 catchlight lives on iris texture)
     for lo in (l_key, l_fill, l_rim):
         lo.visible_glossy = False
-    add_area("Catch", (0.28, -0.95, 0.32), target, 3.2, 0.08, (1.0, 0.99, 0.98))
+    l_catch = add_area("Catch", (-0.24, -0.95, 0.30), target, 0.6, 0.06, (1.0, 0.99, 0.98))
+    l_catch.visible_glossy = False
 
 
 def _set_camera(cam_obj, loc, target, lens=120.0, ortho_scale=None, res=(700, 740)):

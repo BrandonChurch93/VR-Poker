@@ -453,8 +453,102 @@ def _build_sal_alt_head_grid(tbl, cp):
     return verts
 
 
+def _brow_arch_sdf(wx, wy, wz):
+    """Shared F1 arched clay brow mask (geometry + albedo) for Sal.
+
+    Returns (mask, core, furrow) in [0, 1] for any array or scalar (wx, wy, wz).
+    """
+    ax = np.abs(wx)
+    # Arch centerline matching Approved F1: rises from inner brow (+0.0190) to peak (+0.0265) at |x|=0.043,
+    # then tapers softly down to outer tail (+0.0205) at |x|=0.058.
+    t_x = np.clip((ax - 0.0115) / 0.0475, 0.0, 1.0)
+    z_arch = 0.0190 + 0.0075 * np.sin(math.pi * (t_x ** 0.80)) + 0.0018 * t_x
+    # Slight asymmetric Sal quirk: viewer-left brow (+x) sits ~0.5mm higher at inner arch
+    z_arch = z_arch + np.where(wx > 0.0, 0.0005, 0.0)
+    # Crisp F1 clay brow thickness: 4.7mm half-height at inner/mid tapering to 2.7mm at outer tail
+    hz = 0.0047 * (1.0 - 0.44 * (t_x ** 1.35))
+    dz = (wz - z_arch) / np.maximum(hz, 1e-5)
+
+    in_x = _smooth(0.0105, 0.0155, ax) * (1.0 - _smooth(0.0545, 0.0610, ax))
+    front = _smooth(0.012, -0.014, wy)
+    # Crisp rounded-bevel vertical profile
+    in_z = np.clip((1.04 - np.abs(dz)) / 0.30, 0.0, 1.0)
+    in_z = in_z * in_z * (3.0 - 2.0 * in_z)
+    mask = in_x * in_z * front
+    # Raised plateau core for 3D clay ridge bevel
+    core = np.clip((0.92 - np.abs(dz)) / 0.45, 0.0, 1.0)
+    core = (core * core * (3.0 - 2.0 * core)) * in_x * front
+    # Subtle diagonal sculpted clay hair grooves sweeping outward along the brow arch
+    slope_coord = ax * 240.0 - (wz - z_arch) * 140.0
+    furrow = 0.5 + 0.5 * np.sin(slope_coord * 2.0 * math.pi)
+    furrow = 0.65 * furrow + 0.35 * (0.5 + 0.5 * np.sin(slope_coord * 4.3 * math.pi + 1.1))
+    return mask, core, furrow
+
+
+def make_sal_alt_iris_texture(size=256):
+    """Clean F1-matched iris + centered round black pupil + crisp upper-right pinpoint catchlight.
+
+    Replaces the procedural mirror-glossy cornea bulge that caused a Pac-Man highlight wedge.
+    """
+    yy, xx = np.mgrid[0:size, 0:size]
+    # u, v in [-1, 1]; v=+1 is top of eye, u=+1 is viewer-right (+X)
+    u = (xx / float(size - 1)) * 2.0 - 1.0
+    v = 1.0 - (yy / float(size - 1)) * 2.0
+    r = np.sqrt(u * u + v * v)
+    ang = np.arctan2(v, u)
+
+    # Rich dark warm charcoal-brown iris matching Approved F1
+    fibers = (
+        0.5
+        + 0.25 * np.sin(ang * 28.0 + r * 6.0)
+        + 0.15 * np.sin(ang * 47.0 - r * 4.0)
+        + 0.10 * np.cos(ang * 13.0)
+    )
+    inner_rgb = np.array([72.0, 52.0, 40.0], dtype=np.float64)
+    mid_rgb = np.array([46.0, 34.0, 26.0], dtype=np.float64)
+    limbal_rgb = np.array([18.0, 13.0, 10.0], dtype=np.float64)
+
+    t_rad = np.clip((r - 0.42) / 0.42, 0.0, 1.0)
+    iris = inner_rgb[None, None, :] * (1.0 - t_rad[:, :, None]) + mid_rgb[None, None, :] * t_rad[:, :, None]
+    iris = iris * (0.86 + 0.24 * fibers[:, :, None])
+    # Dark limbal ring near outer iris edge
+    limbal = _smooth(0.76, 0.94, r)
+    iris = iris * (1.0 - limbal[:, :, None]) + limbal_rgb[None, None, :] * limbal[:, :, None]
+    # Soft blend into sclera at very outer rim
+    sclera_rgb = np.array([224.0, 214.0, 204.0], dtype=np.float64)
+    outer = _smooth(0.92, 1.00, r)
+    rgb = iris * (1.0 - outer[:, :, None]) + sclera_rgb[None, None, :] * outer[:, :, None]
+
+    # Clean round centered deep-black pupil (r <= 0.43)
+    pupil = 1.0 - _smooth(0.41, 0.46, r)
+    pupil_rgb = np.array([7.0, 6.0, 6.0], dtype=np.float64)
+    rgb = rgb * (1.0 - pupil[:, :, None]) + pupil_rgb[None, None, :] * pupil[:, :, None]
+
+    # ONE small crisp pinpoint white catchlight at viewer's upper-right (-X, +Z), cleanly outside the pupil
+    d_catch = np.sqrt((u + 0.36) ** 2 + (v - 0.36) ** 2)
+    catch = 1.0 - _smooth(0.065, 0.105, d_catch)
+    rgb = rgb * (1.0 - catch[:, :, None]) + np.array([252.0, 250.0, 248.0])[None, None, :] * catch[:, :, None]
+
+    # Tiny secondary subtle glint at viewer's lower-left iris edge (+X, -Z)
+    d_glint = np.sqrt((u - 0.42) ** 2 + (v + 0.36) ** 2)
+    glint = 0.24 * (1.0 - _smooth(0.04, 0.08, d_glint))
+    rgb = rgb * (1.0 - glint[:, :, None]) + np.array([220.0, 210.0, 200.0])[None, None, :] * glint[:, :, None]
+
+    return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+
+
+def save_sal_alt_iris_texture(out_path=None, size=256):
+    """Save clean F1-matched iris PNG and return its path."""
+    if out_path is None:
+        os.makedirs(RETARGET_WORK, exist_ok=True)
+        out_path = os.path.join(RETARGET_WORK, "sal_retarget_iris.png")
+    img = make_sal_alt_iris_texture(size=size)
+    _save_png_rgb(out_path, img)
+    return out_path
+
+
 def _bake_sal_alt_skin_texture(verts, cp):
-    """Bake 768x768 seamless skin texture matching sal_alt Pass 3 (F1 clean front -> warm P1 side/back)."""
+    """Bake 768x768 seamless warm F1 clay skin texture with crisp dark sculpted brows."""
     f1_clean = _load_png_rgb(os.path.join(TRY2_WORK, "f1_clean_front.png")).astype(np.float64)
     h1, w1, _ = f1_clean.shape
     yy1, xx1 = np.mgrid[0:h1, 0:w1]
@@ -467,8 +561,10 @@ def _bake_sal_alt_skin_texture(verts, cp):
         * np.clip((180.0 - np.abs(xx1 - 344.0)) / 40.0, 0.0, 1.0)
     )
     f1_clean = np.clip(f1_clean + 0.55 * fh_mask[:, :, None] * (fh_med[None, None, :] - fh_low), 0, 255)
-    delight = 1.0 + 0.080 * np.clip((344.0 - xx1.astype(np.float64)) / 220.0, -0.5, 1.0)
-    f1_delit = np.clip(f1_clean * delight[:, :, None], 0, 255)
+    delight = 1.0 + 0.065 * np.clip((344.0 - xx1.astype(np.float64)) / 220.0, -0.5, 1.0)
+    # Warm rosy-tan clay grade matching Approved F1 (avoid pale washed-out porcelain)
+    warm_grade = np.array([0.94, 0.87, 0.82], dtype=np.float64)
+    f1_delit = np.clip(f1_clean * delight[:, :, None] * warm_grade[None, None, :], 0, 255)
 
     tex_w, tex_h = 768, 768
     n_z, n_t, _ = verts.shape
@@ -494,15 +590,16 @@ def _bake_sal_alt_skin_texture(verts, cp):
     pore = _gauss2d(rng.normal(0.0, 1.0, (tex_h, tex_w)), 1.6, wrap_x=True)
     pore = pore / max(np.std(pore), 1e-5)
 
-    dome_rgb = np.array([226.0, 184.0, 162.0], dtype=np.float64)
-    cheek_rgb = np.array([218.0, 166.0, 142.0], dtype=np.float64)
-    neck_rgb = np.array([204.0, 154.0, 132.0], dtype=np.float64)
+    # Rich warm tanned terracotta-peach clay tones matching F1 & P1
+    dome_rgb = np.array([210.0, 156.0, 130.0], dtype=np.float64)
+    cheek_rgb = np.array([202.0, 140.0, 114.0], dtype=np.float64)
+    neck_rgb = np.array([186.0, 126.0, 102.0], dtype=np.float64)
 
     t_mid = np.clip((0.03 - wz) / 0.11, 0.0, 1.0)[:, :, None]
     t_low = np.clip((-0.09 - wz) / 0.08, 0.0, 1.0)[:, :, None]
     skin_base = dome_rgb * (1.0 - t_mid) + cheek_rgb * t_mid
     skin_base = skin_base * (1.0 - t_low) + neck_rgb * t_low
-    skin_base = np.clip(skin_base + 2.0 * pore[:, :, None], 0, 255)
+    skin_base = np.clip(skin_base + 2.2 * pore[:, :, None], 0, 255)
 
     u_f1, v_f1 = _world_to_f1_px(wx, wy, wz, cp)
     u_f1_c = np.clip(u_f1, 165.0, 525.0)
@@ -517,15 +614,21 @@ def _bake_sal_alt_skin_texture(verts, cp):
 
     tex = skin_base * (1.0 - w_f1[:, :, None]) + c_f1 * w_f1[:, :, None]
 
+    # Rosy terracotta warmth on cheeks, bulbous nose tip, and under-chin crease
     cheek_blush = (
-        np.exp(-0.5 * ((np.abs(wx) - 0.052) / 0.028) ** 2)
-        * np.exp(-0.5 * ((wz - (-0.036)) / 0.028) ** 2)
-        * np.clip((-ny - 0.25) / 0.45, 0.0, 1.0)
+        np.exp(-0.5 * ((np.abs(wx) - 0.050) / 0.030) ** 2)
+        * np.exp(-0.5 * ((wz - (-0.036)) / 0.030) ** 2)
+        * np.clip((-ny - 0.22) / 0.45, 0.0, 1.0)
     )
-    blush_delta = np.array([+5.0, -1.5, -3.0], dtype=np.float64)
-    tex = np.clip(tex + cheek_blush[:, :, None] * blush_delta[None, None, :], 0, 255)
+    nose_blush = (
+        np.exp(-0.5 * (wx / 0.022) ** 2)
+        * np.exp(-0.5 * ((wz - (-0.032)) / 0.020) ** 2)
+        * np.clip((-ny - 0.35) / 0.40, 0.0, 1.0)
+    )
+    blush_delta = np.array([+10.0, -4.0, -7.0], dtype=np.float64)
+    tex = np.clip(tex + (cheek_blush + 0.85 * nose_blush)[:, :, None] * blush_delta[None, None, :], 0, 255)
 
-    # Replace F1 eye-interior pixels on head skin with clean warm eyelid skin
+    # Replace F1 eye-interior pixels on head skin with clean warm tanned eyelid skin
     for ex in (-0.036, +0.036):
         sgn = 1.0 if ex > 0 else -1.0
         dx = wx - ex
@@ -533,31 +636,64 @@ def _bake_sal_alt_skin_texture(verts, cp):
         r_e = np.sqrt((dx / 0.0205) ** 2 + (dz / 0.0105) ** 2)
         in_e = np.clip((1.08 - r_e) / 0.28, 0.0, 1.0) * np.clip((-ny - 0.35) / 0.30, 0.0, 1.0)
         in_e = in_e * in_e * (3.0 - 2.0 * in_e)
-        lid_skin = np.array([196.0, 148.0, 128.0], dtype=np.float64)
+        lid_skin = np.array([176.0, 124.0, 102.0], dtype=np.float64)
         tex = tex * (1.0 - in_e[:, :, None]) + lid_skin[None, None, :] * in_e[:, :, None]
+
+    # Neutralize F1's original blurry painted brows on the brow bone BEFORE painting our crisp 3D-aligned clay brows
+    # so there is zero double-brow smudge halo underneath.
+    old_brow_zone = (
+        _smooth(0.006, 0.014, np.abs(wx))
+        * (1.0 - _smooth(0.058, 0.068, np.abs(wx)))
+        * _smooth(0.008, 0.015, wz)
+        * (1.0 - _smooth(0.032, 0.042, wz))
+        * np.clip((-ny - 0.30) / 0.35, 0.0, 1.0)
+    )
+    brow_skin_fill = np.array([204.0, 146.0, 120.0], dtype=np.float64)
+    # Only lift darker brow pixels (leave brighter forehead skin untouched)
+    dark_brow_px = np.clip((172.0 - tex.mean(axis=2)) / 52.0, 0.0, 1.0) * old_brow_zone
+    tex = tex * (1.0 - dark_brow_px[:, :, None]) + brow_skin_fill[None, None, :] * dark_brow_px[:, :, None]
+
+    # M185 5(a) Pass 2: Dark warm-brown sculpted clay brows matching F1 (aligned with 3D brow ridge!)
+    brow_m, brow_core, brow_fur = _brow_arch_sdf(wx, wy, wz)
+    brow_ao_m, _, _ = _brow_arch_sdf(wx, wy, wz + 0.0045)
+    brow_ao = np.clip(brow_ao_m * (1.0 - brow_m), 0.0, 1.0)
+    tex = tex * (1.0 - 0.14 * brow_ao[:, :, None])
+    brow_ridge_rgb = np.array([104.0, 78.0, 62.0], dtype=np.float64)
+    brow_groove_rgb = np.array([58.0, 42.0, 33.0], dtype=np.float64)
+    brow_rgb = brow_groove_rgb[None, None, :] * (1.0 - brow_fur[:, :, None]) + brow_ridge_rgb[None, None, :] * brow_fur[:, :, None]
+    b_alpha = np.clip(brow_m * 1.15, 0.0, 1.0)
+    tex = tex * (1.0 - b_alpha[:, :, None]) + brow_rgb * b_alpha[:, :, None]
 
     return np.clip(np.round(tex[::-1, :, :]), 0, 255).astype(np.uint8)
 
 
 def _make_sal_alt_hair_texture():
+    """Curved swept-back sculpted clay hair grooves matching Approved P1/F1 warm brown."""
     w, h = 512, 512
-    vv, _ = np.mgrid[0:h, 0:w]
+    vv, uu = np.mgrid[0:h, 0:w]
+    u = uu / float(w)
     v = vv / float(h)
+    # Symmetric side sweep coordinate: flows curved up-and-back from temples over ear down to nape
+    d_back = np.abs(u - 0.5) * 2.0  # 0 at back center, 1 at front
+    # Swept-back P1 arch: rises from temple, arches over ear, sweeps smoothly down into nape
+    sweep_phase = v * 15.0 + 4.2 * np.sin(math.pi * d_back) - 3.6 * (d_back ** 1.25)
+    # Soft multi-frequency sculpted clay hair strands (not high-contrast zebra stripes)
+    g1 = 0.5 + 0.5 * np.sin(sweep_phase * 2.0 * math.pi + 0.7 * np.sin(u * 10.0 * math.pi))
+    g2 = 0.5 + 0.5 * np.sin((sweep_phase * 2.15 + 0.35) * 2.0 * math.pi - 0.5 * np.cos(u * 7.0 * math.pi))
     rng = np.random.default_rng(19)
-    fine = _gauss2d(rng.normal(0.0, 1.0, (h, w)), (1.1, 12.0), wrap_x=True)
-    fine = fine / max(np.std(fine), 1e-5)
-    med = _gauss2d(rng.normal(0.0, 1.0, (h, w)), (2.4, 20.0), wrap_x=True)
-    med = med / max(np.std(med), 1e-5)
-    vert_grad = 0.84 + 0.28 * np.clip((v - 0.32) / 0.35, 0.0, 1.0)
-    val = np.clip(0.50 + 0.30 * fine + 0.18 * med, 0.0, 1.0)
-    rgb = np.zeros((h, w, 3), dtype=np.float64)
-    rgb[:, :, 0] = (74.0 + 74.0 * val) * vert_grad
-    rgb[:, :, 1] = (55.0 + 58.0 * val) * vert_grad
-    rgb[:, :, 2] = (44.0 + 46.0 * val) * vert_grad
+    clay_grain = _gauss2d(rng.normal(0.0, 1.0, (h, w)), (1.8, 4.5), wrap_x=True)
+    clay_grain = clay_grain / max(np.std(clay_grain), 1e-5)
+
+    val = np.clip(0.45 * g1 + 0.30 * g2 + 0.14 * clay_grain + 0.12, 0.0, 1.0)
+    vert_grad = 0.84 + 0.24 * np.clip((v - 0.25) / 0.50, 0.0, 1.0)
+    ridge_rgb = np.array([116.0, 86.0, 68.0], dtype=np.float64)
+    groove_rgb = np.array([62.0, 45.0, 35.0], dtype=np.float64)
+    rgb = (groove_rgb[None, None, :] * (1.0 - val[:, :, None]) + ridge_rgb[None, None, :] * val[:, :, None]) * vert_grad[:, :, None]
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
 
 
 def _make_sal_alt_ear_texture():
+    """Warm tanned clay ear texture with deep terracotta concha & scapha matching P1."""
     sz = 256
     yy, xx = np.mgrid[0:sz, 0:sz]
     ly = (xx / float(sz - 1)) * 2.0 - 1.0
@@ -567,11 +703,81 @@ def _make_sal_alt_ear_texture():
     scapha = np.exp(-0.5 * ((r_hel - 0.66) / 0.10) ** 2) * hel_arc * np.where(lz > -0.55, 1.0, 0.2)
     d_concha = np.sqrt(((ly + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
     concha = np.maximum(0.0, 1.0 - d_concha * d_concha) ** 1.25
-    cav = np.clip(0.95 * concha + 0.54 * scapha, 0.0, 1.0)
-    skin_rgb = np.array([220.0, 168.0, 144.0], dtype=np.float64)
-    cav_rgb = np.array([124.0, 70.0, 58.0], dtype=np.float64)
+    cav = np.clip(0.95 * concha + 0.58 * scapha, 0.0, 1.0)
+    skin_rgb = np.array([202.0, 140.0, 114.0], dtype=np.float64)
+    cav_rgb = np.array([108.0, 56.0, 44.0], dtype=np.float64)
     rgb = skin_rgb[None, None, :] * (1.0 - cav[:, :, None]) + cav_rgb[None, None, :] * cav[:, :, None]
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+
+
+def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
+    """Build a lean outward-wound sculpted double-chin + sturdy neck mesh matching Approved P1.
+
+    Tucks smoothly inside the lower jaw/nape from z=-0.095 down to the collar at z=-0.205,
+    eliminating the floating chin cutoff while staying clear of jawOpen and rough decimation.
+    """
+    tbl = _load_table()
+    cp = _cam_params(tbl)
+    z_grid, y_front_p1, _y_front_nonose, y_back_p1, rxl_grid, rxr_grid, _z_top_p1 = _build_profile_curves(tbl, cp)
+    n_z = 5 if rough else 12
+    n_t = 16 if rough else 28
+    zs = np.linspace(-0.205, -0.095, n_z)
+    thetas = np.linspace(0.0, 2.0 * math.pi, n_t, endpoint=False)
+
+    verts = np.zeros((n_z, n_t, 3), dtype=np.float64)
+    for iz, z in enumerate(zs):
+        yf_raw = float(np.interp(z, z_grid, y_front_p1))
+        yb_raw = float(np.interp(z, z_grid, y_back_p1))
+        rxl_raw = float(np.interp(z, z_grid, rxl_grid))
+        rxr_raw = float(np.interp(z, z_grid, rxr_grid))
+        # Match HeadHull's back/side width smoothly around z=-0.125..-0.105 so zero horizontal notch appears,
+        # while keeping the upper front tucked cleanly BEHIND the chin (y >= -0.048) so jawOpen never clips!
+        front_tuck = float(_smooth(-0.155, -0.115, z))
+        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.022, -0.046) * front_tuck
+        # Back nape bridges smoothly from HeadHull's nape (y ~ +0.135 at z=-0.115) down to P1 collar (+0.112)
+        yb = yb_raw + 0.014 * float(_smooth(-0.150, -0.105, z))
+        # Gentle top rim tuck only at the very top ring (z > -0.106) inside the jaw interior
+        tuck = 1.0 - 0.10 * float(_smooth(-0.106, -0.095, z))
+        # Hefty Sal double-chin fullness right below the chin (z in [-0.172, -0.135])
+        dc = float(np.exp(-0.5 * ((z - (-0.152)) / 0.016) ** 2))
+        for it, th in enumerate(thetas):
+            s = math.sin(th)
+            c = math.cos(th)
+            rx = (rxl_raw if s >= 0.0 else rxr_raw) * tuck
+            yc = 0.5 * (yf + yb)
+            ry_f = max(yc - yf, 0.020) * tuck
+            ry_b = max(yb - yc, 0.020) * tuck
+            ry = ry_f if c >= 0.0 else ry_b
+            front_w = max(0.0, c) ** 1.4
+            x = rx * s * (1.0 + 0.03 * dc * front_w)
+            y = yc - ry * c - 0.0045 * dc * front_w
+            verts[iz, it] = (x, y, z)
+
+    V = verts.reshape(n_z * n_t, 3)
+    polys = []
+    # Outward-wound side quads only (no high-valence pole fans -> zero rough-decimate flips!)
+    for iz in range(n_z - 1):
+        for it in range(n_t):
+            it1 = (it + 1) % n_t
+            a = iz * n_t + it
+            b = iz * n_t + it1
+            c = (iz + 1) * n_t + it
+            d = (iz + 1) * n_t + it1
+            polys.append((a, b, d, c))
+
+    # Smooth jawOpen / mouth-open follow on upper front double-chin so jawOpen stays 100% clean
+    deltas = {k: np.zeros((len(V), 3), dtype=np.float64) for k in H_shapes}
+    chin_sel = (H_part == "skin") & (np.abs(H_verts[:, 0]) < 0.035) & (H_verts[:, 2] < -0.118) & (H_verts[:, 1] < -0.020)
+    if chin_sel.any():
+        front_w = _smooth(0.025, -0.045, V[:, 1]) * (1.0 - _smooth(0.055, 0.088, np.abs(V[:, 0])))
+        z_follow = _smooth(-0.182, -0.125, V[:, 2])
+        w_follow = (front_w * z_follow)[:, None]
+        for k in ("jawOpen", "jawForward", "jawLeft", "jawRight", "viseme_aa", "viseme_O", "viseme_oh"):
+            if k in H_shapes:
+                c_disp = H_shapes[k][chin_sel].mean(axis=0)
+                deltas[k] = w_follow * (0.78 * c_disp[None, :])
+
+    return V, polys, deltas
 
 
 def _grid_to_tri_mesh(grid_verts):
@@ -808,14 +1014,15 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     )
     mouth_preserve = np.where(mouth_inner, 1.0, mouth_preserve)
 
-    # 2. Preserve ICT-FaceKit eyelid sockets & blink closure rings 100% intact relative to eyeballs
+    # 2. Preserve ICT-FaceKit eyelid sockets (including inner socket & back wall!) 100% intact relative to eyeballs
+    #    so ray-casting onto closed target_form NEVER pulls eye-socket skin forward in front of the pupils!
     eye_preserve = np.zeros(len(W), dtype=np.float64)
     for side in ("L", "R"):
         ec = eyes[side]["c"]
         dx = (W[:, 0] - ec[0]) / 0.0255
         dz = (W[:, 2] - ec[2]) / 0.0175
         r = np.sqrt(dx * dx + dz * dz)
-        front_w = _smooth(ec[1] + 0.014, ec[1] - 0.014, W[:, 1])
+        front_w = _smooth(0.058, 0.032, W[:, 1])
         w_e = (1.0 - _smooth(0.95, 1.85, r)) * front_w
         eye_preserve = np.maximum(eye_preserve, w_e)
 
@@ -876,7 +1083,26 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     # Smooth the displacement field delta = W_proj - W_old (C2 transition with ZERO cliffs on rough/film!)
     delta = W_proj - W_old
     keep_mask = np.maximum(eye_preserve, mouth_preserve)
-    delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask)
+
+    # M185 5(a) Pass 2 — Add 3D raised clay brow ridges & rounded lower P1 nose ball into `delta`
+    # BEFORE Laplacian smoothing so both `film` AND decimated `rough` stay 100% fold-free (0 backface px)!
+    brow_m, brow_core, brow_fur = _brow_arch_sdf(W_proj[:, 0], W_proj[:, 1], W_proj[:, 2])
+    brow_lift = skin.astype(np.float64) * (0.0032 * brow_core + 0.0004 * brow_core * brow_fur)
+    delta[:, 1] -= brow_lift
+    delta[:, 0] += np.sign(W_proj[:, 0]) * (0.14 * brow_lift)
+
+    nose_ball = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.0195) ** 2)
+        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.0355)) / 0.0145) ** 2)
+        * _smooth(0.000, -0.042, W_proj[:, 1])
+    )
+    delta[:, 1] -= 0.0052 * nose_ball
+    delta[:, 2] -= 0.0030 * nose_ball
+    delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0026 * nose_ball * _smooth(0.004, 0.016, np.abs(W_proj[:, 0]))
+
+    delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core)
     delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
     # Restore exact 100% preservation on inner eyes and inner mouth so blink & lip roll stay crisp
     hard_eye = eye_preserve > 0.92
@@ -997,8 +1223,9 @@ def assign_retargeted_uvs_and_bake_albedo(
     tex_size=1536,
     ear_poly_range=None,
     hair_poly_range=None,
+    neck_poly_range=None,
 ):
-    """Assign clean UVs and bake `target_form`'s exact skin/ear/hair textures onto a 1536x1536 PNG."""
+    """Assign clean UVs and bake `target_form`'s exact skin/ear/hair/neck textures onto a 1536x1536 PNG."""
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
 
@@ -1017,6 +1244,7 @@ def assign_retargeted_uvs_and_bake_albedo(
 
     e0, e1 = ear_poly_range if ear_poly_range else (-1, -1)
     h0, h1 = hair_poly_range if hair_poly_range else (-1, -1)
+    n0, n1 = neck_poly_range if neck_poly_range else (-1, -1)
 
     if e0 >= 0 and e1 > e0:
         ear_vidx = sorted({vi for pi in range(e0, e1) for vi in polys[pi]})
@@ -1075,10 +1303,24 @@ def assign_retargeted_uvs_and_bake_albedo(
                     th = math.atan2(V[vi, 0], V[vi, 1] - y_c_hair)
                     tu = np.clip(0.5 + th / (2.0 * math.radians(130.0)), 0.0, 1.0)
                     tv = np.clip((V[vi, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
-                    uvp.append((float(0.750 + tu * 0.240), float(0.54 + tv * 0.44)))
+                    uvp.append((float(0.750 + tu * 0.240), float(0.63 + tv * 0.35)))
                 new_uvs.append(tuple(uvp))
             else:
-                new_uvs.append(tuple((0.735, 0.515) for _ in p))
+                new_uvs.append(tuple((0.735, 0.615) for _ in p))
+            parts_poly.append(pid)
+        elif n0 <= pi < n1:
+            pid = 0
+            uvp = []
+            # Cylindrical wrap around neck axis (x, y - 0.030) with seam at back (+Y)
+            # Avoid wrap-around stretching by keeping angles consistent per polygon
+            ths = [math.atan2(V[vi, 0], -(V[vi, 1] - 0.030)) for vi in p]
+            if max(ths) - min(ths) > math.pi:
+                ths = [t + 2.0 * math.pi if t < 0.0 else t for t in ths]
+            for vi, th in zip(p, ths):
+                tu = np.clip((th + math.pi) / (2.0 * math.pi), 0.0, 1.0)
+                tv = np.clip((V[vi, 2] - (-0.205)) / 0.105, 0.0, 1.0)
+                uvp.append((float(0.750 + tu * 0.238), float(0.508 + tv * 0.095)))
+            new_uvs.append(tuple(uvp))
             parts_poly.append(pid)
         else:
             pn = str(part[p[0]])
@@ -1102,7 +1344,7 @@ def assign_retargeted_uvs_and_bake_albedo(
     pos_map, nrm_map, pid_map = TRY2._rasterize_uv_maps(V, N, polys, new_uvs, parts_poly, tex_size=S)
 
     albedo = np.full((S, S, 3), 0.5, dtype=np.float32)
-    albedo[:, :] = np.array([218.0, 166.0, 142.0], dtype=np.float32) / 255.0
+    albedo[:, :] = np.array([202.0, 140.0, 114.0], dtype=np.float32) / 255.0
 
     t_verts = target_form["head_verts"]
     t_tris = target_form["head_tris"]
@@ -1165,10 +1407,10 @@ def assign_retargeted_uvs_and_bake_albedo(
         v_h = np.clip((pos_h[:, 2] - hair_z0) / (hair_z1 - hair_z0), 0.0, 1.0)
         albedo[hair_mask] = _sample_image_bilinear(h_img, u_h, v_h) / 255.0
 
-    # Paint solid inner-hair UV box around (0.735, 0.515) so hidden inner cap never reads dark/skin
+    # Paint solid inner-hair UV box around (0.735, 0.615) so hidden inner cap never reads dark/skin
     hair_mean = target_form["hair_img"].astype(np.float32).mean(axis=(0, 1)) / 255.0
     ix0, ix1 = int(0.725 * S), int(0.745 * S)
-    iy0, iy1 = int((1.0 - 0.530) * S), int((1.0 - 0.500) * S)
+    iy0, iy1 = int((1.0 - 0.628) * S), int((1.0 - 0.602) * S)
     albedo[iy0:iy1, ix0:ix1] = hair_mean
     pid_map[iy0:iy1, ix0:ix1] = 2
 
