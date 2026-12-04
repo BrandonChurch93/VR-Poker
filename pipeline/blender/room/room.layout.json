@@ -45,14 +45,33 @@
  },
  "fan": {
   "hub": [
-   -0.8,
-   2.1,
-   -1.45
+   -0.797,
+   1.916,
+   -0.9
   ],
-  "across": 1,
+  "across": 0.9,
   "blades": 4,
   "turnsPerSecond": 0.75,
-  "wobble": 0.05
+  "wobble": 0.05,
+  "housing": {
+   "cupAcross": 0.136,
+   "cupHigh": 0.055,
+   "rodRadius": 0.011,
+   "drumAcross": 0.205,
+   "drumTopY": 0.046,
+   "drumBottomY": -0.004,
+   "ventAcross": 0.176,
+   "ventBottomY": -0.024,
+   "switchAcross": 0.072,
+   "switchBottomY": -0.07,
+   "tasselOffset": [
+    -0.045,
+    -0.17,
+    0.01
+   ],
+   "tasselAcross": 0.012,
+   "tasselHigh": 0.025
+  }
  },
  "beads": {
   "strands": 30,

@@ -13,6 +13,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
 import { PRESS, beads, door, fan, lamp, lampPlaces, neon, places, shell, system } from "../src/scenes/room";
 import { PROPOSED_SHARE, SHAPE_NAMES, buildRoomShapes, loadShapes, shapeFile, shapeSetOf, type RoomShapes, type ShapeSet } from "../src/scenes/room/shapes";
+import { buildFanRodGeometry, buildFanRotorGeometry } from "../src/scenes/room/fan";
 
 const clock = clockNumbers();
 const ctx = (seed: number): Ctx => ({ config, random: createRandom(seed), clock });
@@ -107,10 +108,21 @@ describe("the room's shapes from Blender", () => {
     expect(walls.max.x).toBeGreaterThan(shell.xRight - 0.01);
     expect(walls.max.y).toBeCloseTo(shell.ceiling, 1);
     expect(walls.max.z).toBeGreaterThan(shell.zOutside - 0.01);
-    const rotor = boxOf(sets.rough.meshes.get("room.fan.rotor") as THREE.Mesh);
-    expect((rotor.min.x + rotor.max.x) / 2).toBeCloseTo(fan.hub[0], 1);
-    expect((rotor.min.z + rotor.max.z) / 2).toBeCloseTo(fan.hub[2], 1);
-    expect(rotor.max.x - rotor.min.x).toBeCloseTo(fan.across, 1);
+    // M167 pt 3 & 5: the fan rod+cup and rotor are built procedurally in fan.ts at fan.hub (the baked GLB is not rebuilt).
+    const rotorMesh = new THREE.Mesh(buildFanRotorGeometry("rough"));
+    rotorMesh.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+    const rotor = boxOf(rotorMesh);
+    expect((rotor.min.x + rotor.max.x) / 2).toBeCloseTo(fan.hub[0], 3);
+    expect((rotor.min.z + rotor.max.z) / 2).toBeCloseTo(fan.hub[2], 3);
+    expect(rotor.max.x - rotor.min.x).toBeCloseTo(fan.across, 2);
+    const rodMesh = new THREE.Mesh(buildFanRodGeometry("rough"));
+    rodMesh.position.set(fan.hub[0], fan.hub[1], fan.hub[2]);
+    const rod = boxOf(rodMesh);
+    expect((rod.min.x + rod.max.x) / 2).toBeCloseTo(fan.hub[0], 3);
+    expect((rod.min.z + rod.max.z) / 2).toBeCloseTo(fan.hub[2], 3);
+    expect(rod.max.y).toBeCloseTo(shell.ceiling, 3);
+    rotorMesh.geometry.dispose();
+    rodMesh.geometry.dispose();
     const hung = boxOf(sets.rough.meshes.get("room.lamp") as THREE.Mesh);
     expect(hung.max.y).toBeCloseTo(lamp.pivot[1], 2);
     expect(hung.min.y).toBeCloseTo(lamp.rimY, 2);

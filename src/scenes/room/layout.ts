@@ -307,15 +307,32 @@ export const lamp = {
 
 /** The ceiling fan. */
 export const fan = {
-  hub: [-0.8, 2.1, -1.45] as Vec3,
-  across: 1.0,
+  hub: [-0.797, 1.916, -0.9] as Vec3,
+  across: 0.9,
   blades: 4,
   /** Turns a second; one tick sound a turn. */
   turnsPerSecond: 0.75,
   /** The blade the player can see wobble: this one dips by so many radians. */
   wobble: 0.05,
+  /** V1 ceiling fan silhouette & pull chain dimensions (M167, room-005), hub-local metres. */
+  housing: {
+    cupAcross: 0.136,
+    cupHigh: 0.055,
+    rodRadius: 0.011,
+    drumAcross: 0.205,
+    drumTopY: 0.046,
+    drumBottomY: -0.004,
+    ventAcross: 0.176,
+    ventBottomY: -0.024,
+    switchAcross: 0.072,
+    switchBottomY: -0.07,
+    tasselOffset: [-0.045, -0.17, 0.01] as Vec3,
+    tasselAcross: 0.012,
+    tasselHigh: 0.025,
+  },
   read:
-    "READ ROUGHLY. V1: the hub is 26 degrees left of straight ahead and 23 degrees up; under a 2.6 m ceiling on a 0.4 m rod that is 2.4 m away, at x -0.95, z -1.1 (the blades clear the back wall by 0.1 m). Its blades span 300 of 1430 px there: 1.2 m. " +
+    "M167 (room-005): C2 place, hub [-0.797, 1.916, -0.9], 0.90 m across. From the seat (V1), the hub projects to x 831 with a flat drum 140 px wide (rows 50 to 88), darker vented band (rows 88 to 110), flat-bottom switch housing (rows 112 to 150, 100 px top to bottom), curved copper irons, red-brown wood blades with lit copper edge, and a thin pull chain to a small red tassel left of the rod at (805, 209). " +
+    "Stays >= 0.05 m clear of the lamp shade at every swing the 2D maxSwing (0.6 rad) allows, counting the wobbling blade. " +
     "The speed is a slow room fan's (45 turns a minute), the room builder's starting number; the tick comes once a turn (sound/sounds.json, fan.tick).",
 };
 
