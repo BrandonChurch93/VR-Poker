@@ -763,9 +763,18 @@ def build_volumes_ears_mesh(rough=False):
     """
     import bmesh
 
-    subdiv = 2 if rough else 3  # 162 verts/ear rough, 642 verts/ear film
+    subdiv = 2 if rough else 3  # 162 verts/ear rough, ~1,250 verts/ear film (lateral-refined within 30k budget)
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=1.0)
+    if not rough:
+        # Pass 12 Target 4: Selectively subdivide ONLY the visible lateral ear face (sx > 0.08)
+        # so helix rim, scapha groove & antihelix Y-ridge have 2x linear resolution within the 30k budget!
+        lat_edges = [e for e in bm.edges if e.verts[0].co.x > 0.08 and e.verts[1].co.x > 0.08]
+        if lat_edges:
+            bmesh.ops.subdivide_edges(bm, edges=lat_edges, cuts=1, use_grid_fill=True)
+            bmesh.ops.triangulate(bm, faces=bm.faces[:])
+            for v in bm.verts:
+                v.co.normalize()
     bm.verts.ensure_lookup_table()
     bm.faces.ensure_lookup_table()
     S_verts = np.array([tuple(v.co) for v in bm.verts], dtype=np.float64)
@@ -774,9 +783,9 @@ def build_volumes_ears_mesh(rough=False):
 
     V_all, P_all, C_all = [], [], []
     # Warm shaded clay ear colours (slightly darker than cheek so ear_darker_than_cheek = True)
-    base_rgb = np.array((0.350, 0.156, 0.114), dtype=np.float64)
-    rim_rgb = np.array((0.435, 0.200, 0.148), dtype=np.float64)
-    bowl_rgb = np.array((0.088, 0.036, 0.026), dtype=np.float64)
+    base_rgb = np.array((0.340, 0.150, 0.110), dtype=np.float64)
+    rim_rgb = np.array((0.455, 0.212, 0.156), dtype=np.float64)
+    bowl_rgb = np.array((0.072, 0.028, 0.020), dtype=np.float64)
 
     # P1 anatomical ear envelope in Step (C) world coordinates
     z_top = 0.0075
@@ -814,49 +823,67 @@ def build_volumes_ears_mesh(rough=False):
             is_med = max(0.0, -sx)
             lat_w = is_lat ** 0.50
 
-            # 1) Thick rolled outer helix rim sweeping from anterior crus around top & back into lobe
-            helix_arc = _s(-0.70, -0.22, sy) * (1.0 - 0.40 * _s(-0.40, -0.78, sz))
-            helix = math.exp(-((r_rad - 0.86) / 0.165) ** 2) * helix_arc * (0.35 + 0.65 * lat_w)
-            # Anterior crus of helix curving horizontally into upper concha
-            helix_crus = math.exp(-(((sy + 0.30) / 0.34) ** 2 + ((sz - 0.22) / 0.13) ** 2)) * lat_w
+            # 1) Pass 12 Target 4: Crisp folded outer helix rim sweeping from anterior crus around top & back into lobe
+            helix_arc = _s(-0.74, -0.26, sy) * (1.0 - 0.36 * _s(-0.42, -0.80, sz))
+            helix = math.exp(-((r_rad - 0.885) / 0.115) ** 2) * helix_arc * (0.30 + 0.70 * lat_w)
+            # Anterior crus of helix curving cleanly horizontally into upper concha
+            helix_crus = math.exp(-(((sy + 0.28) / 0.30) ** 2 + ((sz - 0.18) / 0.095) ** 2)) * lat_w
 
-            # 2) Scapha valley (shaded groove between helix rim and antihelix)
-            scapha = math.exp(-((r_rad - 0.67) / 0.105) ** 2) * _s(-0.18, 0.26, sy) * _s(-0.52, 0.06, sz) * lat_w
+            # 2) Crisp scapha valley (distinct recessed groove right inside folded outer helix rim)
+            scapha = math.exp(-((r_rad - 0.725) / 0.085) ** 2) * _s(-0.20, 0.16, sy) * _s(-0.46, 0.04, sz) * lat_w
 
-            # 3) Distinct curved fleshy antihelix ridge (inner C-ridge)
-            antihelix = math.exp(-((r_rad - 0.48) / 0.145) ** 2) * _s(-0.42, 0.12, sy) * _s(-0.56, -0.14, sz) * lat_w
+            # 3) Distinct structured antihelix Y-ridge (main stem + superior & inferior crura + triangular fossa)
+            ah_stem = (
+                math.exp(-((r_rad - 0.515) / 0.095) ** 2)
+                * _s(-0.18, 0.18, sy)
+                * _s(-0.50, -0.18, sz)
+                * (1.0 - _s(0.18, 0.42, sz))
+                * lat_w
+            )
+            # Superior crus angling up-back toward upper helix
+            d_sup = (sy - (0.38 - 0.38 * max(0.0, sz - 0.12))) / 0.105
+            ah_sup = math.exp(-(d_sup ** 2)) * _s(0.08, 0.24, sz) * (1.0 - _s(0.56, 0.74, sz)) * lat_w
+            # Inferior crus curving forward-up under the upper helix arch
+            d_inf = (sz - (0.28 + 0.22 * (0.28 - sy))) / 0.085
+            ah_inf = math.exp(-(d_inf ** 2)) * _s(-0.34, -0.14, sy) * (1.0 - _s(0.24, 0.42, sy)) * lat_w
+            antihelix = min(1.0, max(ah_stem, 0.88 * ah_sup, 0.92 * ah_inf))
+            # Recessed triangular fossa nestled between superior and inferior crura
+            tri_fossa = math.exp(-(((sy + 0.04) / 0.17) ** 2 + ((sz - 0.48) / 0.14) ** 2)) * lat_w
 
             # 4) Smooth deep concha bowl / ear canal opening (zero pole -> zero swirl!)
-            d_concha = math.hypot((sy + 0.14) / 0.34, (sz + 0.06) / 0.35)
-            concha = (max(0.0, 1.0 - d_concha * d_concha) ** 1.35) * lat_w
+            d_concha = math.hypot((sy + 0.15) / 0.31, (sz + 0.06) / 0.32)
+            concha = (max(0.0, 1.0 - d_concha * d_concha) ** 1.30) * lat_w
             # Deep ear canal recess directly behind tragus
-            d_canal = math.hypot((sy + 0.34) / 0.17, (sz + 0.10) / 0.18)
+            d_canal = math.hypot((sy + 0.34) / 0.16, (sz + 0.10) / 0.17)
             canal = (max(0.0, 1.0 - d_canal * d_canal) ** 1.20) * lat_w
 
-            # 5) Real fleshy tragus tab on anterior edge projecting over ear canal
-            tragus = math.exp(-(((sy + 0.58) / 0.21) ** 2 + ((sz + 0.11) / 0.22) ** 2)) * lat_w
+            # 5) Real fleshy tragus tab on anterior edge + subtle antitragus across intertragic notch
+            tragus = math.exp(-(((sy + 0.56) / 0.19) ** 2 + ((sz + 0.12) / 0.20) ** 2)) * lat_w
+            antitragus = math.exp(-(((sy + 0.06) / 0.14) ** 2 + ((sz + 0.39) / 0.11) ** 2)) * lat_w
 
             # 6) Intertragic notch separating tragus from plump earlobe
-            notch = math.exp(-(((sy + 0.34) / 0.16) ** 2 + ((sz + 0.44) / 0.14) ** 2)) * lat_w
+            notch = math.exp(-(((sy + 0.34) / 0.15) ** 2 + ((sz + 0.44) / 0.13) ** 2)) * lat_w
 
             # 7) Plump rounded fleshy earlobe at bottom
-            lobe_bulge = _s(-0.30, -0.66, sz) * math.exp(-((sy + 0.02) / 0.62) ** 2)
+            lobe_bulge = _s(-0.32, -0.66, sz) * math.exp(-((sy + 0.02) / 0.60) ** 2)
 
             # Outward lateral relief (+u_x) & deep medial/anterior embedding into skull (-u_x)
             # Keep root_embed strictly at the anterior border (sy < -0.42) so it NEVER pulls the canal inside head skin!
             root_embed = -0.0080 * _s(-0.42, -0.88, sy)
             u_x = (
-                0.0068
-                + 0.0072 * (is_lat ** 0.60)
-                + 0.0082 * helix
-                + 0.0046 * helix_crus
-                + 0.0066 * antihelix
-                + 0.0068 * tragus
+                0.0064
+                + 0.0064 * (is_lat ** 0.60)
+                + 0.0102 * helix
+                + 0.0054 * helix_crus
+                + 0.0084 * antihelix
+                + 0.0072 * tragus
+                + 0.0040 * antitragus
                 + 0.0070 * lobe_bulge * (0.45 + 0.55 * lat_w)
-                - 0.0040 * scapha
-                - 0.0050 * concha
-                - 0.0028 * canal
-                - 0.0022 * notch
+                - 0.0070 * scapha
+                - 0.0046 * tri_fossa
+                - 0.0058 * concha
+                - 0.0030 * canal
+                - 0.0024 * notch
                 - 0.0175 * (is_med ** 0.68)
                 + root_embed
             )
@@ -878,8 +905,8 @@ def build_volumes_ears_mesh(rough=False):
             z_pos = z_mid + u_z
 
             V_side.append((x_pos, y_pos, z_pos))
-            c_rim = min(1.0, 0.88 * helix + 0.78 * antihelix + 0.82 * tragus + 0.72 * lobe_bulge + 0.50 * helix_crus)
-            c_bowl = min(1.0, 0.94 * concha + 1.00 * canal + 0.56 * scapha + 0.45 * notch)
+            c_rim = min(1.0, 0.95 * helix + 0.88 * antihelix + 0.84 * tragus + 0.72 * lobe_bulge + 0.58 * helix_crus + 0.55 * antitragus)
+            c_bowl = min(1.0, 0.95 * concha + 1.00 * canal + 0.78 * scapha + 0.68 * tri_fossa + 0.52 * notch)
             rgb = base_rgb * (1.0 - c_rim) + rim_rgb * c_rim
             rgb = rgb * (1.0 - c_bowl) + bowl_rgb * c_bowl
             C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
@@ -1469,10 +1496,22 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     W[:, 1] -= 0.0024 * upper_tubercle
 
+    # Pass 12 Target 1: Gentle Laplacian fairing along center-left mouth-slit margins BEFORE seam seating
+    # so slight waviness along the center-left lip border smooths into a clean continuous downturned scowl curve!
+    frown_z = -0.0740 - 0.0034 * _smooth(0.008, -0.042, x)
+    slit_fair_w = (
+        _smooth(-0.040, -0.026, x)
+        * (1.0 - _smooth(0.006, 0.015, x))
+        * np.exp(-((W[:, 2] - frown_z) / 0.0048) ** 2)
+        * _smooth(-0.012, -0.022, y)
+        * skin
+    )
+    if slit_fair_w.max() > 1e-4:
+        W = _laplacian_smooth_field(W, polys, slit_fair_w, iters=3, lam=0.36)
+
     # Firmly seat upper & lower lip edges together along the closed inner mouth seam (fading smoothly before viewer-left
     # commissure x < -0.024 so upper & lower vertices NEVER cross/fold into a horizontal crease pocket at the corner!)
     z_cur = W[:, 2].copy()
-    frown_z = -0.0740 - 0.0034 * _smooth(0.008, -0.042, x)
     dz_seam = z_cur - frown_z
     upper_edge_seat = (
         _smooth(-0.036, -0.022, x)
@@ -1482,7 +1521,7 @@ def apply_step_d_creases(W, part, polys, eyes):
         * _smooth(-0.012, -0.022, y)
         * skin
     )
-    W[:, 2] -= 0.0014 * upper_edge_seat
+    W[:, 2] -= 0.0015 * upper_edge_seat
     lower_edge_seat = (
         _smooth(-0.036, -0.022, x)
         * (1.0 - _smooth(0.006, 0.016, x))
@@ -1491,7 +1530,7 @@ def apply_step_d_creases(W, part, polys, eyes):
         * _smooth(-0.012, -0.022, y)
         * skin
     )
-    W[:, 2] += 0.0014 * lower_edge_seat
+    W[:, 2] += 0.0015 * lower_edge_seat
 
     # Gentle viewer-left commissure forward fill & non-folding taper (zero pinched flap or dark crease pocket!)
     vl_corner_close = (
@@ -1528,31 +1567,44 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     W[:, 1] -= 0.0036 * lip_roll
 
-    # Pass 11 Target 4: Fuller rolled fleshy lower-lip cushion (central-to-VL) with smooth upper-bevel highlight
-    # Fades out before VL mouth commissure (x < -0.030) and before VR cigar entry (x > +0.014)!
+    # Pass 11/12 Target 1: Fuller rolled fleshy lower-lip cushion (central-to-VL) with brighter smooth upper-bevel roll
+    # Fades out smoothly before VL mouth commissure and before VR cigar entry (x > +0.014)!
     lower_lip_cushion = (
-        _smooth(-0.034, -0.020, x)
+        _smooth(-0.038, -0.022, x)
         * (1.0 - _smooth(0.004, 0.016, x))
-        * np.exp(-((z + 0.0788) / 0.0056) ** 2)
+        * np.exp(-((z + 0.0786) / 0.0056) ** 2)
         * _smooth(-0.0725, -0.0752, z)
         * (1.0 - _smooth(-0.0840, -0.0880, z))
         * _smooth(-0.014, -0.025, y)
         * skin
     )
-    W[:, 1] -= 0.0034 * lower_lip_cushion
-    W[:, 2] += 0.0011 * lower_lip_cushion * (1.0 - _smooth(-0.0795, -0.0760, z))
-    W[:, 2] -= 0.0008 * lower_lip_cushion * _smooth(-0.0780, -0.0835, z)
+    W[:, 1] -= 0.0038 * lower_lip_cushion
+    W[:, 2] += 0.0012 * lower_lip_cushion * (1.0 - _smooth(-0.0792, -0.0758, z))
+    W[:, 2] -= 0.0009 * lower_lip_cushion * _smooth(-0.0780, -0.0835, z)
 
     llip_cush_smooth_w = (
-        _smooth(-0.032, -0.022, x)
+        _smooth(-0.038, -0.024, x)
         * (1.0 - _smooth(0.004, 0.014, x))
         * _smooth(-0.0865, -0.0825, z)
-        * (1.0 - _smooth(-0.0760, -0.0740, z))
+        * (1.0 - _smooth(-0.0758, -0.0738, z))
         * _smooth(-0.014, -0.024, y)
         * skin
     )
     if llip_cush_smooth_w.max() > 1e-4:
-        W = _laplacian_smooth_field(W, polys, llip_cush_smooth_w, iters=2, lam=0.34)
+        W = _laplacian_smooth_field(W, polys, llip_cush_smooth_w, iters=3, lam=0.38)
+
+    # Pass 12 Target 1: Post-cushion continuous mouth-slit fairing along the upper-lip border (x in [-0.044, +0.014])
+    # so the upper-lip seam flows as one smooth downturned scowl curve WITHOUT flattening the rolled lower-lip bevel!
+    slit_post_fair_w = (
+        _smooth(-0.044, -0.032, x)
+        * (1.0 - _smooth(0.006, 0.014, x))
+        * np.exp(-((W[:, 2] - frown_z) / 0.0052) ** 2)
+        * _smooth(-0.0010, 0.0015, W[:, 2] - frown_z)
+        * _smooth(-0.012, -0.022, y)
+        * skin
+    )
+    if slit_post_fair_w.max() > 1e-4:
+        W = _laplacian_smooth_field(W, polys, slit_post_fair_w, iters=4, lam=0.40)
 
     # Gentle local Laplacian fairing on viewer-right lower-lip cigar-entry transition & viewer-left corner blend
     cigar_lip_smooth_w = (
@@ -1695,8 +1747,8 @@ def apply_step_d_creases(W, part, polys, eyes):
         dx_e = x - ec[0]
         dz_e = z - ec[2]
         d_eye = np.linalg.norm(W - ec, axis=1)
-        # Target 3 (Pass 9): Heavy-lidded poker-table upper-lid margin (~25-30% upper-iris coverage) with a gentle
-        # natural arch curving over the middle of the pupil instead of a straight horizontal segment!
+        # Pass 12 Target 2: Rounder upper-lid arch over pupil (less horizontally flat) while preserving
+        # heavy-lidded outer drape & 0 blink sclera leak at 6x closed lids!
         upper_lid_drop = (
             np.exp(-((dx_e) / 0.0210) ** 2)
             * _smooth(0.0012, 0.0042, dz_e)
@@ -1704,10 +1756,10 @@ def apply_step_d_creases(W, part, polys, eyes):
             * _smooth(ec[1] + 0.004, ec[1] - 0.008, y)
             * skin
         )
-        lid_arch_profile = 0.00135 + 0.00205 * np.clip((dx_e / 0.0135) ** 2, 0.0, 1.2)
+        lid_arch_profile = 0.00055 + 0.00275 * np.clip((dx_e / 0.0135) ** 2, 0.0, 1.2)
         W[:, 2] -= lid_arch_profile * upper_lid_drop
         W[:, 1] -= 0.0008 * upper_lid_drop
-        # Slightly raised & thickened lower eyelid rim hugging bottom of iris like F1
+        # Slightly rounder lower eyelid rim hugging bottom of iris like F1
         lower_lid_lift = (
             np.exp(-((dx_e) / 0.0155) ** 2)
             * _smooth(-0.0018, -0.0048, dz_e)
@@ -1715,10 +1767,11 @@ def apply_step_d_creases(W, part, polys, eyes):
             * _smooth(ec[1] + 0.004, ec[1] - 0.008, y)
             * skin
         )
-        W[:, 2] += 0.0013 * lower_lid_lift
+        lower_lid_profile = 0.00075 + 0.00055 * np.clip((dx_e / 0.0135) ** 2, 0.0, 1.0)
+        W[:, 2] += lower_lid_profile * lower_lid_lift
         W[:, 1] -= 0.0011 * lower_lid_lift
         # Heavy fleshy arched upper-lid hood draping over lowered upper lid (matching F1!)
-        dz_hood_arc = dz_e - (0.0108 - 0.0048 * (dx_e / 0.020) ** 2)
+        dz_hood_arc = dz_e - (0.0110 - 0.0052 * (dx_e / 0.020) ** 2)
         hood = (
             np.exp(-((dx_e) / 0.0205) ** 2)
             * np.exp(-(dz_hood_arc / 0.0056) ** 2)
@@ -1726,9 +1779,9 @@ def apply_step_d_creases(W, part, polys, eyes):
             * front
         )
         disp_n += 0.0068 * hood
-        W[:, 2] -= 0.0026 * hood * (0.55 + 0.45 * np.clip((dx_e / 0.016) ** 2, 0.0, 1.0))
+        W[:, 2] -= 0.0024 * hood * (0.48 + 0.52 * np.clip((dx_e / 0.016) ** 2, 0.0, 1.0))
         # Arched crease directly below upper-lid hood
-        dz_hc_arc = dz_e - (0.0072 - 0.0042 * (dx_e / 0.019) ** 2)
+        dz_hc_arc = dz_e - (0.0074 - 0.0046 * (dx_e / 0.019) ** 2)
         hood_crease = (
             np.exp(-((dx_e) / 0.0185) ** 2)
             * np.exp(-(dz_hc_arc / 0.0024) ** 2)
@@ -1736,23 +1789,24 @@ def apply_step_d_creases(W, part, polys, eyes):
             * front
         )
         disp_n -= 0.0026 * hood_crease
-        # Prominent puffy curved under-eye pouch / bag directly beneath thicker lower lid rim
-        dz_bag_arc = dz_e + (0.0114 - 0.0036 * (dx_e / 0.021) ** 2)
+        # Pass 12 Target 2: Fuller, plumper curved lower eye-bag pillow roll beneath lower lid margin (matches F1!)
+        dz_bag_arc = dz_e + (0.0110 - 0.0042 * (dx_e / 0.020) ** 2)
         bag = (
             np.exp(-((dx_e) / 0.0205) ** 2)
-            * np.exp(-(dz_bag_arc / 0.0054) ** 2)
-            * _smooth(er * 1.08, er * 1.25, d_eye)
+            * np.exp(-(dz_bag_arc / 0.0058) ** 2)
+            * _smooth(er * 1.07, er * 1.24, d_eye)
             * front
         )
         # Clear curved tear-trough / infraorbital crease directly beneath the puffy pouch
-        dz_trough_arc = dz_e + (0.0186 - 0.0044 * (dx_e / 0.023) ** 2)
+        dz_trough_arc = dz_e + (0.0188 - 0.0046 * (dx_e / 0.023) ** 2)
         trough = (
             np.exp(-((dx_e) / 0.0230) ** 2)
-            * np.exp(-(dz_trough_arc / 0.0035) ** 2)
+            * np.exp(-(dz_trough_arc / 0.0036) ** 2)
             * _smooth(er * 1.18, er * 1.38, d_eye)
             * front
         )
-        disp_n += 0.0082 * bag - 0.0048 * trough
+        disp_n += 0.0104 * bag - 0.0058 * trough
+        W[:, 1] -= 0.0018 * bag
         # Crow's feet radiating at outer eye corner
         sgn = 1.0 if side == "L" else -1.0
         ox_e = dx_e * sgn - 0.018

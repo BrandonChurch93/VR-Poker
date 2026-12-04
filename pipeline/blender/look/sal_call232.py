@@ -744,11 +744,12 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 k_v = np.argsort(d2_v)[:12]
                 w_v = np.exp(-d2_v[k_v] / (0.0055 ** 2))
                 w_v /= max(float(w_v.sum()), 1e-12)
-                # Bias toward frontmost surface (min of smooth avg and 10th pct) to prevent supraorbital skin poke-through
+                # Pass 12 Target 3: Soften front-most brow bias slightly so profile nose_root_behind_brow
+                # returns from 8 px toward P1's ~4-5 px while keeping zero supraorbital skin poke-through
                 y_avg = float(np.dot(w_v, Wfh[k_v, 1]))
-                y_p10 = float(np.percentile(Wfh[k_v, 1], 10))
+                y_p15 = float(np.percentile(Wfh[k_v, 1], 15))
                 y_min = float(np.min(Wfh[k_v, 1]))
-                y_grid[i, j] = min(0.40 * y_avg + 0.60 * y_p10, y_min + 0.0005)
+                y_grid[i, j] = min(0.55 * y_avg + 0.45 * y_p15, y_min + 0.0011)
         # 2D separable smoothing along u and periodic v so underlying bolster is silky smooth clay
         if nu >= 5:
             k_u = np.array([0.15, 0.20, 0.30, 0.20, 0.15], dtype=np.float64)
@@ -791,7 +792,7 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
                 ca_dome = math.copysign(abs(ca) ** 0.92, ca)
                 strand_disp = (+0.00145 * groove - 0.00036 * crest) * front_w * end_taper
                 y_off = (-hy * ca_dome + strand_disp) if ca >= 0.0 else (-hy * 0.90 * ca)
-                V_side.append((cx, y_skin_v - 0.0026 + y_off, cz + z_off))
+                V_side.append((cx, y_skin_v - 0.0013 + y_off, cz + z_off))
                 # Top-to-bottom 3D clay shading + crisp combed diagonal ridge/groove contrast
                 vert_shade = 0.86 + 0.19 * max(0.0, sa) - 0.17 * max(0.0, -sa)
                 base_strand = (ridge_rgb * (1.0 - 0.52 * hi_strand) + crest_hi_rgb * (0.52 * hi_strand)) * vert_shade
@@ -1048,6 +1049,16 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     ruddy_rgb = np.array((0.62, 0.265, 0.185))
     colour = colour * (1.0 - ruddy[:, None]) + ruddy_rgb[None] * ruddy[:, None]
 
+    # Pass 12 Target 3: Subtle warm ruddy-pink tint on bulbous nose tip & nostril wings matching F1
+    # (fades cleanly above z=-0.044 so nose underside dark-pixel gate stays 0)
+    nose_tip_rosy = (
+        0.38 * _lobe3(wx, wy, wz, 0.000, -0.056, -0.034, 0.019, 0.022, 0.015)
+        + 0.26 * _lobe3(wx, wy, wz, 0.017, -0.045, -0.036, 0.012, 0.016, 0.011)
+    )
+    nose_tip_rosy = np.clip(nose_tip_rosy, 0.0, 0.44) * _smooth(-0.045, -0.038, wz) * front_skin
+    nose_rosy_rgb = np.array((0.74, 0.275, 0.230))
+    colour = colour * (1.0 - nose_tip_rosy[:, None]) + nose_rosy_rgb[None] * nose_tip_rosy[:, None]
+
     # 2) M160 / Step (D): Hand-sculpted clay crease shading aligned to Step (C) world Z coordinates
     fold_shade = np.zeros(len(W))
     x_raw = W[:, 0]
@@ -1133,19 +1144,22 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     colour = colour * (1.0 - 0.58 * m_ulip[:, None]) + ulip_rgb[None] * (0.58 * m_ulip[:, None])
 
     m_llip = _smooth(-0.0168, -0.0082, z_rel) * (1.0 - _smooth(-0.0008, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.69, 0.315, 0.245))
-    colour = colour * (1.0 - 0.56 * m_llip[:, None]) + llip_rgb[None] * (0.56 * m_llip[:, None])
+    llip_rgb = np.array((0.80, 0.445, 0.345))
+    colour = colour * (1.0 - 0.54 * m_llip[:, None]) + llip_rgb[None] * (0.54 * m_llip[:, None])
 
-    # Pass 11 Target 4: Smooth upper-bevel highlight on the rolled central-to-VL lower lip cushion (matches F1)
+    # Pass 12 Target 1: Brighter, rounder upper-bevel highlight on rolled central-to-VL lower lip cushion
+    # (lifts lower_lip_lab.L from 51.6 toward ~58-60 matching F1's 63.7)
+    bevel_up = 0.55 + 0.45 * np.clip(N[:, 2] + 0.45, 0.0, 1.0)
     m_llip_hi = (
-        np.exp(-((z_rel + 0.0046) / 0.0034) ** 2)
-        * _smooth(-0.032, -0.018, x_raw)
-        * (1.0 - _smooth(0.004, 0.015, x_raw))
+        np.exp(-((z_rel + 0.0052) / 0.0046) ** 2)
+        * _smooth(-0.036, -0.018, x_raw)
+        * (1.0 - _smooth(0.005, 0.016, x_raw))
         * m_mouth_y
+        * bevel_up
         * skin
     )
-    llip_hi_rgb = np.array((0.86, 0.59, 0.46))
-    colour = colour * (1.0 - 0.48 * m_llip_hi[:, None]) + llip_hi_rgb[None] * (0.48 * m_llip_hi[:, None])
+    llip_hi_rgb = np.array((0.96, 0.72, 0.56))
+    colour = colour * (1.0 - 0.72 * m_llip_hi[:, None]) + llip_hi_rgb[None] * (0.72 * m_llip_hi[:, None])
 
     # Soft warm labiomental roll shadow directly beneath the thick lower lip cushion
     m_labio = (
