@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import { standIn } from "../core/parts";
 import type { Ctx, FrameInfo, Stage, Vec3, World } from "../core/world";
-import { capPxFor, captionCard, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
+import { capPxFor, captionCard, captionSize, handNameCard, helpCard, rankingCard, type WordCard } from "./cards";
 import type { Pixels } from "./lettering/lettering";
 import { handsTuning } from "../hands/tuning";
 import { helpOnWrist } from "./help";
@@ -90,9 +90,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const material = roomLit
       ? new THREE.MeshStandardMaterial({
           color: 0xffffff,
-          emissive: 0xffffff,
-          emissiveIntensity: 0.44,
-          roughness: 0.9,
+          emissive: 0x000000,
+          emissiveIntensity: 0,
+          roughness: 0.88,
           metalness: 0.0,
           transparent: true,
           depthWrite: true,
@@ -104,6 +104,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     mesh.name = name;
     mesh.visible = false;
     mesh.frustumCulled = false;
+    if (roomLit) {
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    }
     mesh.renderOrder = overAll ? 1000 : 900;
     group.add(mesh);
     return mesh;
@@ -112,7 +116,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     const m = mesh.material as THREE.MeshBasicMaterial | THREE.MeshStandardMaterial;
     if (m.map !== texture) {
       m.map = texture;
-      if ("emissiveMap" in m) m.emissiveMap = texture;
       m.needsUpdate = true;
     }
     mesh.visible = true;
@@ -121,14 +124,16 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   // A caption is never hidden by a glass or a sleeve; the cards on the wrist and under the fan are things of the room.
   const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true));
   const helpSheet = sheet("ui.help", false, true);
-  // Thin cream cardstock backing behind the folded-out help card so it reads as a real physical card under room light.
+  // Thin cream cardstock backing behind the folded-out help card, 100% lit by the room (no self-light).
   const helpBack = new THREE.Mesh(
-    new THREE.BoxGeometry(1, 1, 0.0014),
-    new THREE.MeshStandardMaterial({ color: 0xddd1b6, emissive: 0x3b352a, roughness: 0.92, metalness: 0.0 }),
+    new THREE.BoxGeometry(1, 1, 0.0012),
+    new THREE.MeshStandardMaterial({ color: 0xdfd3b8, emissive: 0x000000, roughness: 0.9, metalness: 0.0 }),
   );
   helpBack.name = "ui.help.back";
   helpBack.visible = false;
   helpBack.frustumCulled = false;
+  helpBack.castShadow = true;
+  helpBack.receiveShadow = true;
   group.add(helpBack);
   const handSheet = sheet("ui.handName", false);
   for (const s of captionSheets) stage.standIn("table.words.captions", s);
@@ -137,9 +142,45 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
 
   /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
   const faces = new Map<string, Pixels>();
-  // The round picture on a caption is a stand-in (a round of the stand-in colour with the speaker's first
-  // letter) until a man's face picture is handed in by setFace: flagged from the build on, not only on the
-  // first tick one is drawn, so the list of stand-ins of a page names it whenever captions can be drawn.
+  const evictSpeaker = (man: string) => {
+    for (const [k, v] of kept.entries()) {
+      if (k.startsWith(`caption|${man}|`)) {
+        v.texture.dispose();
+        kept.delete(k);
+      }
+    }
+  };
+  const setFace = (man: string, picture: Pixels) => {
+    faces.set(man, picture);
+    evictSpeaker(man);
+  };
+  // Load built-head portrait renders when running in a browser (Sal's head is built on main; Vince and Donnie stay stand-ins until joined).
+  const portraitLoads: Promise<void>[] = [];
+  if (typeof window !== "undefined" && typeof Image !== "undefined" && typeof document !== "undefined") {
+    const loadPortrait = (man: string, url: string) =>
+      new Promise<void>((resolve) => {
+        const done = () => resolve();
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          const cvs = document.createElement("canvas");
+          cvs.width = img.naturalWidth || img.width;
+          cvs.height = img.naturalHeight || img.height;
+          const g = cvs.getContext("2d");
+          if (g && cvs.width > 0 && cvs.height > 0) {
+            g.drawImage(img, 0, 0);
+            const im = g.getImageData(0, 0, cvs.width, cvs.height);
+            setFace(man, { width: cvs.width, height: cvs.height, data: im.data });
+          }
+          done();
+        };
+        img.onerror = done;
+        img.src = url;
+      });
+    portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+  }
+  const ready = Promise.all(portraitLoads).then(() => undefined);
+  // Vince and Donnie remain stand-ins in the register until their built heads are joined.
   if (c.captions.facePicture) standIn("table.words.caption-face-pictures");
 
   const watch3d = buildWatch3D(stage, ctx);
@@ -168,8 +209,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
         if (!face) standIn("table.words.caption-face-pictures");
-        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}`, () =>
-          captionCard({ rows: captionRows(caption), face, speaker: caption.speaker, capPx }, c),
+        const rows = captionRows(caption);
+        const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
+        const { texture } = cardOf(`caption|${caption.speaker}|${caption.text}|${Math.round(minWidthCaps * 10)}`, () =>
+          captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps }, c),
         );
         show(s, texture);
         s.position.fromArray(caption.place.p);
@@ -253,7 +296,8 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
   return {
     draw,
     group,
+    ready,
     /** Gives a man's round face picture, drawn from his built head. */
-    setFace: (man: string, picture: Pixels) => void faces.set(man, picture),
+    setFace,
   };
 };

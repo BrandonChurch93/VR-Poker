@@ -268,9 +268,9 @@ export const speakerPortrait = (speaker: string, size: number): Pixels => {
   const pxSize = 2 / s;
   const aa = (d: number) => clamp(0.5 - d / (pxSize * 1.35));
   const eps = 0.014;
-  // Balanced bust crop per speaker: Donnie looser so his mullet crown clears the ring cleanly.
-  const cropZoom = who === "Donnie" ? 0.96 : 0.87;
-  const cropY = who === "Donnie" ? -0.05 : 0.02;
+  // Tight face-filling bust crop so eyes measure >= 5 px across at 9 px/deg (E2).
+  const cropZoom = who === "Donnie" ? 0.78 : 0.72;
+  const cropY = who === "Donnie" ? -0.06 : -0.02;
 
   for (let y = 0; y < s; y++) {
     const ny = (((y + 0.5) / s) * 2 - 1) * cropZoom + cropY;

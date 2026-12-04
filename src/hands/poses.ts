@@ -82,11 +82,13 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   const k = pts.knuckles[1];
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
-/** The left wrist raised, the back of the hand (the watch) to the eyes. */
-export const watchPose = (c: ShowcaseConfig, eyes: Vec3): HandPose => {
-  const p: Vec3 = [-0.17, c.seat.tableHeightM + 0.26, 0.52];
+/** The left wrist raised to the reading pose (~27 cm from the eyes), card square to the eye, level with the room, clear of every man's head. */
+export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
+  const p: Vec3 = [eyes[0] - 0.08, eyes[1] - 0.145, eyes[2] - 0.25];
   const toEyes = norm(sub(eyes, p));
-  return { p, q: qFacing([1, 0, 0], [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.loose };
+  const rawRight = cross([0, 1, 0], toEyes);
+  const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);
+  return { p, q: qFacing(right, [-toEyes[0], -toEyes[1], -toEyes[2]]), pinch: 0, curl: CURLS.loose };
 };
 /** The right hand pointing, its index tip `off` metres above a spot of the watch (in the left wrist's frame). `ready`: drawn back to the player's side first. */
 export const pressPose = (c: ShowcaseConfig, leftWrist: Pose, item: WatchItem, off: number, ready = false): HandPose => {

@@ -98,7 +98,7 @@ export interface CaptionPart {
  * A take and live play call this with the same times, so a video's captions and the game's agree.
  * Positions are given, never the words, so no line's text is copied anywhere.
  */
-/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans of at most `width` characters. */
+/** Breaks a slice `text.slice(from, to)` into `[start, end]` row spans of at most `width` characters, balancing 2-row splits. */
 const wrapSpan = (text: string, from: number, to: number, width: number): [number, number][] => {
   const rows: [number, number][] = [];
   let rowStart = from;
@@ -113,7 +113,37 @@ const wrapSpan = (text: string, from: number, to: number, width: number): [numbe
     }
     if (end && rowStart < to) rows.push([rowStart, to]);
   }
-  return rows;
+  if (rows.length !== 2) return rows;
+  // Balance a two-row slice so the shorter row is as close to the longer as words allow,
+  // avoiding a lone short dangling word at the end of row 1 or a 1-word orphan on row 2.
+  let bestSplit = rows[0][1];
+  let bestScore = Infinity;
+  for (let i = from + 1; i < to - 1; i++) {
+    if (text[i] !== " ") continue;
+    const len1 = i - from;
+    const len2 = to - (i + 1);
+    if (len1 > width || len2 > width || len1 <= 0 || len2 <= 0) continue;
+    const left = text.slice(from, i);
+    const right = text.slice(i + 1, to);
+    const leftWords = left.split(" ");
+    const rightWords = right.split(" ");
+    const lastLeftWord = leftWords[leftWords.length - 1];
+    let score = Math.abs(len1 - len2);
+    // Avoid a 1-word row when a multi-word split exists.
+    if (leftWords.length < 2 || rightWords.length < 2) score += 24;
+    // Avoid a lone dangling pronoun/article like "I", "a", "to" at the end of line 1.
+    if (lastLeftWord.length <= 2 && /^[A-Za-z]+$/.test(lastLeftWord)) score += 14;
+    // Small preference for breaking cleanly after punctuation (— , . ? ! ; :).
+    if (/[.,?!;:\u2014]["'\u2019\u201d)]*$/.test(lastLeftWord)) score -= 5;
+    if (score < bestScore) {
+      bestScore = score;
+      bestSplit = i;
+    }
+  }
+  return [
+    [from, bestSplit],
+    [bestSplit + 1, to],
+  ];
 };
 
 /**

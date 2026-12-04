@@ -278,19 +278,47 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     return mesh;
   };
   /**
-   * The ranking card's face (the page's own picture, src/ui/words3d.ts) on the card's upper side: the whole
-   * picture, unstretched, as large as the card's box lets it be, its top away from whoever it lies before.
-   * The box is the size of a card that fits the spot on the felt (layout.ts), which is smaller than the
-   * size the picture is read at (`widthM` by `heightM`): `RANKING_FACE.readAt` says how much smaller.
+   * The ranking card's face (src/ui/words3d.ts) on the card's upper side: fills the entire card outline
+   * (no extra margin bands or jutting corners), lit by the room (zero self-light), with a subtle 3D
+   * dog-ear bend at the lower-right corner.
    */
   const rankingFace = (): THREE.Mesh => {
     const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
     const box = kindOf("ranking_card").size;
     const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), new THREE.MeshBasicMaterial({ map: texture }));
+    const geo = new THREE.PlaneGeometry(box[0], box[2], 8, 10);
+    // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
+    const pos = geo.getAttribute("position");
+    const hw = box[0] / 2;
+    const hh = box[2] / 2;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i);
+      const vy = pos.getY(i);
+      const fromRight = hw - vx;
+      const fromBottom = hh + vy;
+      const d = fromRight + fromBottom;
+      if (d < 0.022) {
+        const lift = ((0.022 - d) / 0.022) ** 2 * 0.0045;
+        pos.setZ(i, lift);
+      }
+    }
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({
+      map: texture,
+      color: 0xffffff,
+      emissive: 0x000000,
+      emissiveIntensity: 0,
+      roughness: 0.86,
+      metalness: 0.0,
+      side: THREE.DoubleSide,
+    });
+    const face = new THREE.Mesh(geo, mat);
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
-    face.position.y = Math.max(box[1], 0.001) / 2 + 0.0004;
+    face.position.y = Math.max(box[1], 0.0008) / 2 + 0.0002;
+    face.castShadow = true;
+    face.receiveShadow = true;
     face.userData.readAt = { widthM, heightM, shrink };
     stage.standIn("table.words.ranking-card", face);
     return face;

@@ -7,9 +7,9 @@ export const ui = {
     /** Stroke thickness, in glyph units (a capital is 7 high). */
     strokeUnits: 1.04,
     /** Space between letters, in glyph units. */
-    trackingUnits: 1.48,
+    trackingUnits: 1.88,
     /** The lettering is drawn a little narrow, so a full caption row stays off the faces. */
-    condense: 0.91,
+    condense: 0.94,
     /** From one baseline to the next. */
     linePitch: 1.75,
     /** Hand-made, not ruled: each letter has this many slightly different drawings, in glyph units of wobble. */
@@ -22,9 +22,9 @@ export const ui = {
   },
   backing: {
     /** The one soft backing: warm-dark matte linen/paper film-caption strip. Colours are sRGB 0 to 255. */
-    soft: { ground: [36, 28, 22], ink: [246, 235, 212], dim: [204, 186, 156], opacity: 0.94, feather: 0.14, corner: 0.18, mottle: 0.09 },
+    soft: { ground: [30, 23, 18], ink: [248, 239, 218], dim: [208, 192, 162], opacity: 0.95, feather: 0.12, corner: 0.18, mottle: 0.06 },
     /** The same lettering on worn card stock, for a thing that lies on the table. */
-    card: { ground: [218, 203, 173], ink: [34, 24, 18], dim: [52, 39, 29], opacity: 1, feather: 0.05, corner: 0.25, mottle: 0.045 },
+    card: { ground: [236, 226, 204], ink: [20, 14, 10], dim: [38, 28, 20], opacity: 1, feather: 0.04, corner: 0.22, mottle: 0.04 },
     /** The flat warning colour a stand-in part carries (kit/04-LOOK.md, section 9, standins). */
     standIn: [255, 0, 200],
     pad: 0.6,
@@ -32,7 +32,7 @@ export const ui = {
   },
   caption: {
     /** The round face picture: its width, and the gap to the words. */
-    face: 3.65,
+    face: 4.3,
     faceGap: 0.72,
     /** How far from the eyes toward the speaker the caption hangs: a share of the way. */
     depthShare: 0.72,
@@ -60,16 +60,16 @@ export const ui = {
     upWithinDegrees: 55,
     /** The help card folds out over this many seconds, on the game clock. */
     foldSeconds: 0.25,
-    /** Where the card's lower edge sits from the wrist, in the wrist's own space, in metres: lifted clear of the upper strap, joined to the watch lugs by the brass folding hinge. */
-    cardOffsetM: [-0.046, 0.041, 0.006],
+    /** Where the card's lower edge sits from the wrist, in the wrist's own space, in metres: directly at the watch's upper edge, attached by its own paper fold crease. */
+    cardOffsetM: [-0.02, 0.031, 0.006],
   },
   help: {
-    /** The watch card is read at the wrist: this far from the eyes, in metres. */
-    readingDistanceM: 0.38,
+    /** The watch card is read at the wrist: this far from the eyes, in metres (25 to 30 cm reading pose). */
+    readingDistanceM: 0.265,
   },
   ranking: {
-    /** The ranking card is read in the hand, a little farther than the wrist. */
-    readingDistanceM: 0.42,
+    /** The ranking card is read in the hand at about 30 cm from the eyes. */
+    readingDistanceM: 0.3,
   },
   stats: {
     /** The frame-time readout averages this many drawn frames. */

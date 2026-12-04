@@ -35,10 +35,10 @@ export interface WordCard {
 
 /** Warm aged-brass rim for caption portraits so the round face picture separates cleanly from the plate. */
 const PORTRAIT_RIM: Colour = [164, 142, 110];
-/** Deep vintage crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock. */
-const SUIT_RED: Colour = [132, 26, 20];
-/** Deep charcoal-sepia for black card suits (spades & clubs). */
-const SUIT_BLACK: Colour = [26, 20, 16];
+/** Clean vintage crimson for red card suits (hearts & diamonds) and move keywords on aged cardstock (high contrast >= 4.5:1 under room light). */
+const SUIT_RED: Colour = [174, 24, 20];
+/** Deep charcoal-black for black card suits (spades & clubs) on aged cardstock (>= 7:1 under room light). */
+const SUIT_BLACK: Colour = [18, 12, 9];
 /** Understated printed sepia for rules & box outlines on worn cardstock. */
 const CARD_RULE: Colour = [82, 62, 44];
 
@@ -64,7 +64,7 @@ const finish = (pixels: Pixels, capPx: number, spots: WordCard["spots"] = {}): W
 });
 
 /** The size of a caption card in capital-letter heights, without drawing it. */
-export const captionSize = (rows: string[], c: ShowcaseConfig = config): { widthCaps: number; heightCaps: number } => {
+export const captionSize = (rows: string[], c: ShowcaseConfig = config, minWidthCaps = 0): { widthCaps: number; heightCaps: number } => {
   const capPx = 100;
   const shown = rows.slice(0, c.captions.maxLines).map(fixContractionQuotes);
   const edgeX = capEdgeX(capPx);
@@ -74,7 +74,7 @@ export const captionSize = (rows: string[], c: ShowcaseConfig = config): { width
   const wordsWidth = Math.ceil(shown.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
   return {
-    widthCaps: (edgeX * 2 + face + gap + wordsWidth) / capPx,
+    widthCaps: Math.max(minWidthCaps, (edgeX * 2 + face + gap + wordsWidth) / capPx),
     heightCaps: (edgeY * 2 + Math.max(face, wordsHeight)) / capPx,
   };
 };
@@ -93,6 +93,8 @@ export const captionCard = (
     continues?: boolean;
     config?: ShowcaseConfig;
     standIn?: boolean;
+    /** Fixed width in capital-letter heights so multi-part lines keep one plate width and the face disc never hops. */
+    minWidthCaps?: number;
   },
   cfg?: ShowcaseConfig,
 ): WordCard => {
@@ -106,7 +108,8 @@ export const captionCard = (
   const wordsWidth = Math.ceil(shown.reduce((best, r) => Math.max(best, measureText(r, capPx)), 0));
   const wordsHeight = Math.max(1, shown.length) * linePitchPx(capPx);
   const height = edgeY * 2 + Math.max(faceSize, wordsHeight);
-  const width = edgeX * 2 + faceSize + gap + wordsWidth;
+  const minW = args.minWidthCaps ? Math.round(args.minWidthCaps * capPx) : 0;
+  const width = Math.max(minW, edgeX * 2 + faceSize + gap + wordsWidth);
   const pixels = makePixels(width, height);
   drawBacking(pixels, "soft", capPx, args.standIn);
   if (c.captions.facePicture) {
@@ -134,28 +137,106 @@ export const handNameCard = (name: string, capPx: number, standIn = false): Word
   return finish(pixels, capPx);
 };
 
-/** Wraps words to fit cleanly within maxWidthPx using exact measured text width. */
-const wrapToWidth = (text: string, maxWidthPx: number, capPx: number): string[] => {
-  const words = text.split(/\s+/).filter(Boolean);
-  const rows: string[] = [];
-  let cur = "";
-  for (const w of words) {
-    const next = cur ? `${cur} ${w}` : w;
-    if (!cur || measureText(next, capPx) <= maxWidthPx) cur = next;
-    else {
-      rows.push(cur);
-      cur = w;
+/** Adds realistic matte paper wear onto a card backing: rubbed corners, fold crease, optional dog-ear & whiskey ring stain. */
+const applyPaperWear = (
+  pixels: Pixels,
+  capPx: number,
+  opts: { creaseY?: number; diagCrease?: boolean; dogEar?: boolean; ringStain?: boolean },
+): void => {
+  const { width, height, data } = pixels;
+  const blend = (px: number, py: number, col: Colour, alpha: number) => {
+    if (px < 0 || py < 0 || px >= width || py >= height || alpha <= 0) return;
+    const i = (py * width + px) * 4;
+    if (data[i + 3] < 8) return;
+    const a = Math.min(1, alpha);
+    data[i] = Math.round(data[i] * (1 - a) + col[0] * a);
+    data[i + 1] = Math.round(data[i + 1] * (1 - a) + col[1] * a);
+    data[i + 2] = Math.round(data[i + 2] * (1 - a) + col[2] * a);
+  };
+  const wearCol: Colour = [138, 108, 72];
+  const creaseDark: Colour = [110, 84, 54];
+  const creaseLight: Colour = [250, 244, 230];
+  const stainCol: Colour = [136, 86, 42];
+  const cornerR = Math.max(capPx * 2.4, Math.min(width, height) * 0.16);
+  const dogSize = Math.round(Math.min(width, height) * 0.085);
+  // Ring stain centered near the lower-left / lower-right margin so it reads clearly under the lamp without hurting text contrast.
+  const ringCx = width * 0.81;
+  const ringCy = height * 0.83;
+  const ringR = Math.min(width, height) * 0.24;
+  const ringW = Math.max(3, capPx * 0.28);
+
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      // 1. Rubbed / thumb-worn corners
+      const dTL = Math.hypot(x, y);
+      const dTR = Math.hypot(width - 1 - x, y);
+      const dBL = Math.hypot(x, height - 1 - y);
+      const dBR = Math.hypot(width - 1 - x, height - 1 - y);
+      const dCorner = Math.min(dTL, dTR, dBL, dBR);
+      if (dCorner < cornerR) {
+        const t = 1 - dCorner / cornerR;
+        const n = 0.72 + 0.28 * valueAt(91, Math.floor(x / 6), Math.floor(y / 6));
+        blend(x, y, wearCol, t * t * 0.26 * n);
+      }
+
+      // 2. Horizontal fold crease (e.g. help card bottom hinge fold)
+      if (opts.creaseY !== undefined) {
+        const dy = y - opts.creaseY;
+        if (Math.abs(dy) < capPx * 0.32) {
+          if (dy < 0) blend(x, y, creaseDark, (1 + dy / (capPx * 0.32)) * 0.28);
+          else blend(x, y, creaseLight, (1 - dy / (capPx * 0.32)) * 0.25);
+        }
+      }
+
+      // 3. Diagonal worn fold crease across the lower-middle of the ranking card
+      if (opts.diagCrease) {
+        const lineY = height * 0.62 - (x / width) * height * 0.14;
+        const d = y - lineY;
+        const span = Math.max(3, capPx * 0.26);
+        if (Math.abs(d) < span) {
+          const w = 1 - Math.abs(d) / span;
+          if (d < 0) blend(x, y, creaseDark, w * 0.24);
+          else blend(x, y, creaseLight, w * 0.22);
+        }
+      }
+
+      // 4. Whiskey / coffee glass ring stain
+      if (opts.ringStain) {
+        const dr = Math.abs(Math.hypot(x - ringCx, y - ringCy) - ringR);
+        if (dr < ringW * 1.4) {
+          const wobble = 0.75 + 0.25 * valueAt(147, Math.floor(x / 5), Math.floor(y / 5));
+          const edgeBoost = Math.abs(dr - ringW * 0.55) < ringW * 0.4 ? 1.0 : 0.45;
+          const a = Math.max(0, 1 - dr / (ringW * 1.4)) * 0.24 * wobble * edgeBoost;
+          blend(x, y, stainCol, a);
+        }
+      }
+
+      // 5. Dog-eared lower-right corner crease (triangle fold shadow + slightly lighter underside)
+      if (opts.dogEar) {
+        const rx = width - 1 - x;
+        const ry = height - 1 - y;
+        const sum = rx + ry;
+        if (sum < dogSize) {
+          // Inside the folded dog-ear flap
+          const foldDist = dogSize - sum;
+          const creaseShade = Math.max(0, 1 - foldDist / (capPx * 0.35));
+          blend(x, y, [212, 198, 172], 0.55);
+          blend(x, y, creaseDark, creaseShade * 0.42);
+        } else if (sum < dogSize + capPx * 0.45) {
+          // Cast shadow right alongside the dog-ear crease
+          const s = 1 - (sum - dogSize) / (capPx * 0.45);
+          blend(x, y, creaseDark, s * 0.34);
+        }
+      }
     }
   }
-  if (cur) rows.push(cur);
-  return rows;
 };
 
 /**
  * The help card that folds out of the left wristwatch (kit/02-SUBJECT.md): a small physical
- * matte cream-tan folded pocket card with dark sepia ink, a subtle horizontal paper fold crease,
- * muted rust move labels, and two centered press-and-hold printed boxes whose hold progress
- * fills cleanly along the lower bar without slicing through the label text.
+ * matte cream-tan folded pocket card with dark sepia ink, a visible bottom paper fold crease,
+ * muted crimson move labels, and two stacked single-line press-and-hold printed boxes
+ * ("Set my seat again" and "Leave the table", set apart by space, a rule, and a distinct look).
  */
 export const helpCard = (args: {
   capPx: number;
@@ -164,15 +245,15 @@ export const helpCard = (args: {
 }): WordCard => {
   const { capPx, hold = null } = args;
   const h = copy.world.help;
-  const edge = edgePx("card", capPx) + Math.round(capPx * 0.35);
-  const pitch = linePitchPx(capPx);
-  const titleCap = Math.round(capPx * 1.1);
-  const titleH = linePitchPx(titleCap);
-  const gapY = Math.round(capPx * 0.5);
+  const edge = Math.round(capPx * 0.52);
+  const rowPitch = Math.round(capPx * 1.42);
+  const titleCap = Math.round(capPx * 1.05);
+  const titleH = Math.round(titleCap * 1.32);
+  const gapY = Math.round(capPx * 0.36);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
 
-  const preColonGap = Math.round(capPx * 0.14);
-  const postColonGap = Math.round(capPx * 0.55);
+  const preColonGap = Math.round(capPx * 0.12);
+  const postColonGap = Math.round(capPx * 0.42);
   const colonW = measureText(":", capPx);
   const measureHelpLine = (line: string): number => {
     const colon = line.indexOf(":");
@@ -181,54 +262,86 @@ export const helpCard = (args: {
     const rest = line.slice(colon + 1).trimStart();
     return measureText(word, capPx) + preColonGap + colonW + postColonGap + measureText(rest, capPx);
   };
+  const boxPadX = Math.round(capPx * 0.55);
   const contentWidth = Math.ceil(
     Math.max(
       measureText(h.title, titleCap),
       ...h.lines.map(measureHelpLine),
       measureText(h.holdHint, capPx),
-      capPx * 15,
-    ) + capPx * 0.55,
+      measureText(h.setSeat, capPx) + boxPadX * 2,
+      measureText(h.leave, capPx) + boxPadX * 2,
+      capPx * 12.2,
+    ),
   );
-  const boxGap = Math.round(capPx * 0.65);
-  const boxW = Math.floor((contentWidth - boxGap) / 2);
-  const boxPadX = Math.round(capPx * 0.55);
-  const setLines = wrapToWidth(h.setSeat, boxW - boxPadX * 2, capPx);
-  const leaveLines = wrapToWidth(h.leave, boxW - boxPadX * 2, capPx);
-  const maxBoxLines = Math.max(setLines.length, leaveLines.length, 2);
-  const barH = Math.max(8, Math.round(capPx * 0.38));
-  const barInset = Math.max(4, Math.round(capPx * 0.18));
-  const boxH = Math.round(capPx * 0.72) + maxBoxLines * pitch + barH + barInset * 2;
-
+  const barH = Math.max(7, Math.round(capPx * 0.32));
+  const barInset = Math.max(4, Math.round(capPx * 0.16));
+  const boxH = Math.round(capPx * 0.46) + rowPitch + barH + barInset * 2;
   const width = edge * 2 + contentWidth;
+
   let y = edge;
   const titleY = y;
-  y += titleH + Math.round(gapY * 0.4);
+  y += titleH + Math.round(gapY * 0.2);
   const ruleTopY = y;
-  y += Math.round(gapY * 0.65);
+  y += Math.round(gapY * 0.45);
+  const setSeatY = y;
+  y += boxH + Math.round(gapY * 0.55);
+  const ruleMidY = y;
+  y += Math.round(gapY * 0.45);
   const movesTop = y;
-  y += h.lines.length * pitch + Math.round(gapY * 0.6);
-  const foldY = y;
-  y += Math.round(gapY * 0.85);
+  y += h.lines.length * rowPitch + Math.round(gapY * 0.45);
+  const sepRuleY = y;
+  y += Math.round(gapY * 0.5);
   const holdHintY = y;
-  y += pitch + Math.round(gapY * 0.25);
-  const boxesY = y;
+  y += rowPitch + Math.round(gapY * 0.2);
+  const leaveY = y;
   y += boxH;
-  const bottomLip = Math.round(capPx * 0.8);
-  const height = y + bottomLip + edge;
+  const foldCreaseY = y + Math.round(capPx * 0.4);
+  const height = foldCreaseY + Math.round(capPx * 0.46);
 
   const pixels = makePixels(width, height);
   drawBacking(pixels, "card", capPx, args.standIn);
+  applyPaperWear(pixels, capPx, { creaseY: foldCreaseY });
 
   const ink = ui.backing.card.ink;
   const dim = ui.backing.card.dim;
 
   // Title ("How to play") + matching inset sepia rule
-  drawText(pixels, h.title, edge, baselineOf(titleY, 0, titleCap), titleCap, ink);
+  drawText(pixels, h.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
   drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
 
-  // Move instructions: deep crimson keyword with clean breathing space before & after ":", crisp ink action text.
+  const drawBox = (item: "setSeat" | "leave", label: string, by: number, destructive: boolean) => {
+    const held = hold?.item === item ? Math.min(1, Math.max(0, hold.share)) : 0;
+    const cornerR = Math.max(2, capPx * 0.16);
+    const borderPx = Math.max(1.5, capPx * (destructive ? 0.08 : 0.06));
+    const fillCol: Colour = destructive ? [222, 198, 186] : [218, 206, 182];
+    const borderCol: Colour = held > 0 || destructive ? SUIT_RED : CARD_RULE;
+    drawRoundedBox(pixels, edge, by, contentWidth, boxH, cornerR, fillCol, destructive ? 0.55 : 0.4, borderCol, held > 0 || destructive ? 0.9 : 0.72, borderPx);
+    const barY = by + boxH - barH - barInset;
+    const barMaxW = contentWidth - barInset * 2;
+    drawBar(pixels, edge + barInset, barY, barMaxW, barH, [166, 148, 122], 0.55);
+    if (held > 0) {
+      drawBar(pixels, edge + barInset, barY, Math.max(3, Math.round(barMaxW * held)), barH, SUIT_RED, 0.96);
+    }
+    const textAreaH = boxH - barH - barInset * 2;
+    const lw = measureText(label, capPx);
+    const tx = edge + Math.round((contentWidth - lw) / 2);
+    const baseline = by + Math.round((textAreaH + capPx) / 2);
+    drawText(pixels, label, tx, baseline, capPx, destructive ? [124, 18, 14] : ink);
+    return {
+      x0: edge / width,
+      y0: by / height,
+      x1: (edge + contentWidth) / width,
+      y1: (by + boxH) / height,
+    };
+  };
+
+  // "Set my seat again" at top, separated from "Leave the table" by the full moves list, a rule, and distinct styling.
+  const setSeatSpot = drawBox("setSeat", h.setSeat, setSeatY, false);
+  drawBar(pixels, edge, ruleMidY, contentWidth, rulePx, CARD_RULE, 0.65);
+
+  // Move instructions: crimson keyword + crisp dark ink action text
   h.lines.forEach((line, i) => {
-    const by = baselineOf(movesTop, i, capPx);
+    const by = movesTop + i * rowPitch + Math.round((rowPitch + capPx) / 2);
     const colon = line.indexOf(":");
     if (colon > 0) {
       const word = line.slice(0, colon);
@@ -242,59 +355,12 @@ export const helpCard = (args: {
     }
   });
 
-  // Lower rule matches the upper rule's exact inset width (edge .. edge + contentWidth).
-  drawBar(pixels, edge, foldY, contentWidth, rulePx, CARD_RULE, 0.72);
+  // Separator rule + "Hold for a second" + "Leave the table" set apart at the bottom
+  drawBar(pixels, edge, sepRuleY, contentWidth, rulePx, CARD_RULE, 0.72);
+  drawText(pixels, h.holdHint, edge, holdHintY + Math.round((rowPitch + capPx) / 2), capPx, dim);
+  const leaveSpot = drawBox("leave", h.leave, leaveY, true);
 
-  // "Press and hold" (high-contrast dark sepia)
-  drawText(pixels, h.holdHint, edge, baselineOf(holdHintY, 0, capPx), capPx, dim);
-
-  const drawBox = (item: "setSeat" | "leave", lines: string[], bx: number) => {
-    const held = hold?.item === item ? Math.min(1, Math.max(0, hold.share)) : 0;
-    const cornerR = Math.max(2, capPx * 0.16);
-    const borderPx = Math.max(1.5, capPx * 0.065);
-    drawRoundedBox(
-      pixels,
-      bx,
-      boxesY,
-      boxW,
-      boxH,
-      cornerR,
-      held > 0 ? [206, 192, 162] : [206, 190, 158],
-      held > 0 ? 0.5 : 0.35,
-      held > 0 ? SUIT_RED : CARD_RULE,
-      held > 0 ? 0.92 : 0.72,
-      borderPx,
-    );
-    // Thick bottom progress bar strip in a clean recessed track: keeps the label 100% dark and crisp.
-    const barY = boxesY + boxH - barH - barInset;
-    const barMaxW = boxW - barInset * 2;
-    drawBar(pixels, bx + barInset, barY, barMaxW, barH, [156, 138, 110], 0.58);
-    if (held > 0) {
-      drawBar(pixels, bx + barInset, barY, Math.max(3, Math.round(barMaxW * held)), barH, SUIT_RED, 0.96);
-    }
-    // Center wrapped lines horizontally & vertically in the space above the progress bar.
-    const textAreaH = boxH - barH - barInset * 2;
-    const textBlockH = lines.length * pitch;
-    const textTop = boxesY + Math.round((textAreaH - textBlockH) / 2);
-    lines.forEach((line, i) => {
-      const lw = measureText(line, capPx);
-      const tx = bx + Math.round((boxW - lw) / 2);
-      drawText(pixels, line, tx, baselineOf(textTop, i, capPx), capPx, ink);
-    });
-    return {
-      x0: bx / width,
-      y0: boxesY / height,
-      x1: (bx + boxW) / width,
-      y1: (boxesY + boxH) / height,
-    };
-  };
-
-  const spots: WordCard["spots"] = {
-    setSeat: drawBox("setSeat", setLines, edge),
-    leave: drawBox("leave", leaveLines, edge + boxW + boxGap),
-  };
-
-  return finish(pixels, capPx, spots);
+  return finish(pixels, capPx, { setSeat: setSeatSpot, leave: leaveSpot });
 };
 
 /**
@@ -343,21 +409,22 @@ const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number,
         const body = triDist(u, v, -0.96, 0.34, 0.92);
         dist = Math.min(l1, l2, body);
       } else if (suit === "\u2660") {
-        // Broad pointed spade ♠ (sharp tall spearhead + two lower lobes + flared pedestal stem)
+        // Broad pointed spade ♠ (solid center disc eliminates any pale pinhole between lobes and stem)
         const blade = triDist(u, v, 0.98, -0.24, 0.9);
-        const l1 = Math.hypot(u + 0.46, v + 0.25) - 0.43;
-        const l2 = Math.hypot(u - 0.46, v + 0.25) - 0.43;
-        const stemW = 0.12 + 0.32 * Math.max(0, Math.min(1, (-0.24 - v) / 0.72));
-        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.24);
-        dist = Math.min(blade, l1, l2, stem);
+        const l1 = Math.hypot(u + 0.44, v + 0.25) - 0.44;
+        const l2 = Math.hypot(u - 0.44, v + 0.25) - 0.44;
+        const core = Math.hypot(u, v + 0.16) - 0.34;
+        const stemW = 0.14 + 0.32 * Math.max(0, Math.min(1, (-0.22 - v) / 0.74));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.2);
+        dist = Math.min(blade, l1, l2, core, stem);
       } else if (suit === "\u2663") {
-        // Open three-lobed trefoil club ♣ (clearly separated round clover lobes + thin waist + flared stem)
-        const top = Math.hypot(u, v - 0.52) - 0.41;
-        const left = Math.hypot(u + 0.52, v + 0.14) - 0.41;
-        const right = Math.hypot(u - 0.52, v + 0.14) - 0.41;
-        const core = Math.hypot(u, v - 0.06) - 0.2;
-        const stemW = 0.11 + 0.3 * Math.max(0, Math.min(1, (-0.16 - v) / 0.8));
-        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.16);
+        // Open three-lobed trefoil club ♣ (solid central hub eliminates any pale nick between lobes)
+        const top = Math.hypot(u, v - 0.5) - 0.42;
+        const left = Math.hypot(u + 0.5, v + 0.14) - 0.42;
+        const right = Math.hypot(u - 0.5, v + 0.14) - 0.42;
+        const core = Math.hypot(u, v - 0.04) - 0.34;
+        const stemW = 0.13 + 0.3 * Math.max(0, Math.min(1, (-0.14 - v) / 0.82));
+        const stem = Math.max(Math.abs(u) - stemW, -0.96 - v, v + 0.12);
         dist = Math.min(top, left, right, core, stem);
       }
       const alpha = Math.max(0, Math.min(1, 0.5 - dist / (pxScale * 1.1)));
@@ -377,15 +444,15 @@ const drawSuitPip = (pixels: Pixels, suit: string, x: number, baselineY: number,
 /** Fixed-column geometry for the five poker hand example cards on the ranking card. */
 const pokerGrid = (capPx: number) => {
   const rankSlotW = Math.ceil(measureText("10", capPx));
-  const pipGap = Math.round(capPx * 0.24);
-  const pipW = Math.round(capPx * 0.94);
-  const colGap = Math.round(capPx * 0.46);
+  const pipGap = Math.round(capPx * 0.18);
+  const pipW = Math.round(capPx * 0.96);
+  const colGap = Math.round(capPx * 0.38);
   const cardW = rankSlotW + pipGap + pipW;
   const colStep = cardW + colGap;
   return { rankSlotW, pipGap, pipW, cardW, colStep, totalW: colStep * 4 + cardW };
 };
 
-/** Draws a five-card poker hand example in five fixed columns: rank right-aligned in its slot, clear gap, large suit pip. */
+/** Draws a five-card poker hand example in five fixed left-aligned columns so "10♥" aligns flush with every other row. */
 const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY: number, capPx: number): number => {
   const cards = example.split(" ");
   const g = pokerGrid(capPx);
@@ -395,11 +462,11 @@ const drawPokerExample = (pixels: Pixels, example: string, x: number, baselineY:
     const col = isRed ? SUIT_RED : SUIT_BLACK;
     const suit = token.slice(-1);
     const rank = token.slice(0, -1);
+    let pipX = colX;
     if (rank) {
-      const rw = measureText(rank, capPx);
-      drawText(pixels, rank, colX + (g.rankSlotW - rw), baselineY, capPx, col);
+      drawText(pixels, rank, colX, baselineY, capPx, col);
+      pipX = colX + Math.ceil(measureText(rank, capPx)) + g.pipGap;
     }
-    const pipX = colX + g.rankSlotW + g.pipGap;
     if ("\u2660\u2665\u2666\u2663".includes(suit)) {
       drawSuitPip(pixels, suit, pipX, baselineY, capPx, col);
     } else {
@@ -419,11 +486,11 @@ const measurePokerExample = (_example: string, capPx: number): number => pokerGr
  */
 export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const r = copy.world.ranking;
-  const edge = edgePx("card", capPx) + Math.round(capPx * 0.3);
-  const pitch = linePitchPx(capPx);
+  const edge = Math.round(capPx * 0.72);
+  const pitch = Math.round(capPx * 1.56);
   const titleCap = Math.round(capPx * 1.15);
-  const titleH = linePitchPx(titleCap);
-  const colGap = Math.round(capPx * 1.5);
+  const titleH = Math.round(titleCap * 1.38);
+  const colGap = Math.round(capPx * 0.95);
   const nameCol = Math.ceil(Math.max(...r.rows.map(([name]) => measureText(name, capPx))));
   const exCol = Math.ceil(pokerGrid(capPx).totalW);
   const contentWidth = Math.ceil(
@@ -434,7 +501,7 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
       measureText(r.foot, capPx),
     ),
   );
-  const gapY = Math.round(capPx * 0.45);
+  const gapY = Math.round(capPx * 0.36);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
   const width = edge * 2 + contentWidth;
 
@@ -442,38 +509,39 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const titleY = y;
   y += titleH;
   const subY = y;
-  y += pitch + Math.round(gapY * 0.55);
+  y += pitch + Math.round(gapY * 0.4);
   const ruleTopY = y;
-  y += Math.round(gapY * 0.75);
+  y += Math.round(gapY * 0.55);
   const rowsTop = y;
-  y += r.rows.length * pitch + Math.round(gapY * 0.65);
+  y += r.rows.length * pitch + Math.round(gapY * 0.5);
   const ruleBotY = y;
-  y += Math.round(gapY * 0.65);
+  y += Math.round(gapY * 0.55);
   const footY = y;
   const height = footY + pitch + edge;
 
   const pixels = makePixels(width, height);
   drawBacking(pixels, "card", capPx, standIn);
+  applyPaperWear(pixels, capPx, { diagCrease: true, dogEar: true, ringStain: true });
 
   const ink = ui.backing.card.ink;
   const dim = ui.backing.card.dim;
 
   // Header
-  drawText(pixels, r.title, edge, baselineOf(titleY, 0, titleCap), titleCap, ink);
-  drawText(pixels, r.sub, edge, baselineOf(subY, 0, capPx), capPx, dim);
+  drawText(pixels, r.title, edge, titleY + Math.round((titleH + titleCap) / 2), titleCap, ink);
+  drawText(pixels, r.sub, edge, subY + Math.round((pitch + capPx) / 2), capPx, dim);
   drawBar(pixels, edge, ruleTopY, contentWidth, rulePx, CARD_RULE, 0.72);
 
-  // Nine hands from best to worst: five fixed columns so every row's 5 cards align cleanly.
+  // Nine hands from best to worst: five fixed left-aligned columns.
   const exStartX = edge + contentWidth - exCol;
   r.rows.forEach(([name, example], i) => {
-    const by = baselineOf(rowsTop, i, capPx);
+    const by = rowsTop + i * pitch + Math.round((pitch + capPx) / 2);
     drawText(pixels, name, edge, by, capPx, ink);
     drawPokerExample(pixels, example, exStartX, by, capPx);
   });
 
-  // Footer
+  // Footer: two short sentences
   drawBar(pixels, edge, ruleBotY, contentWidth, rulePx, CARD_RULE, 0.72);
-  drawText(pixels, r.foot, edge, baselineOf(footY, 0, capPx), capPx, dim);
+  drawText(pixels, r.foot, edge, footY + Math.round((pitch + capPx) / 2), capPx, dim);
 
   return finish(pixels, capPx);
 };

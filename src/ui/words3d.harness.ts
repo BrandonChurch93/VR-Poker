@@ -48,6 +48,11 @@ export const makeBench = (canvas: HTMLCanvasElement) => {
   renderer.setSize(canvas.width, canvas.height, false);
   renderer.setClearColor(WALL, 1);
   const scene = new THREE.Scene();
+  // Room-like lighting for lit MeshStandardMaterial meshes (watch and help card, B3).
+  scene.add(new THREE.AmbientLight(0xfff1dc, 0.7));
+  const key = new THREE.DirectionalLight(0xffe8c8, 1.4);
+  key.position.set(0.3, 1.8, 0.9);
+  scene.add(key);
   const root = new THREE.Group();
   scene.add(root);
   const view0 = seatView([0, 0, 0], [0, 0, 0, 1]);

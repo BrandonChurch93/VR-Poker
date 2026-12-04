@@ -31,6 +31,7 @@ const BROWSER_TESTS = [
   "tests/tools.browser.test.ts",
   "tests/tools.emulator.test.ts",
   "tests/tools.page.test.ts",
+  "tests/ui.words.pass5.browser.test.ts",
   "tests/ui.words3d.test.ts",
 ];
 
