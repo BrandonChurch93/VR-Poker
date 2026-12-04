@@ -321,7 +321,7 @@ def studio(samples):
     L = bpy.data.lights.new("key", "AREA")
     L.energy, L.size = 150, 2.2
     lo = bpy.data.objects.new("key", L)
-    lo.location = (-0.8, -2.0, 1.0)
+    lo.location = (-1.3, -1.8, 1.3)
     sc.collection.objects.link(lo)
     lo.rotation_euler = (Vector((0, 0, -0.03)) - lo.location).to_track_quat("-Z", "Y").to_euler()
     cam = bpy.data.cameras.new("cam")

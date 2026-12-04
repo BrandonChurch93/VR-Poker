@@ -404,9 +404,19 @@ under = np.zeros(len(V), dtype=bool); under[sk_i] = sd[sk_i] > 0.012
 polys = [p for p in polys if not all(under[i] for i in p)]
 lap(f"hair {len(usedh)} points")
 
-# the neck ends inside the collar: the template's shoulders are cut away
-cut = SC["neckCutBelowEyeLineM"]
-polys = [p for p in polys if not (skin[p[0]] and min(V[i, 2] for i in p) < -cut)]
+# the neck ends inside the collar: the template's shoulders are drawn in to a plain stump and stop at the cut
+cut, nr = SC["neckCutBelowEyeLineM"], SC["neckRadiusM"]
+lowm = skin & (V[:, 2] < -(cut - 0.04))
+ring = skin & (np.abs(V[:, 2] + (cut - 0.04)) < 0.008)
+nc = np.array([0.0, (V[ring, 1].min() + V[ring, 1].max()) / 2])
+t = smooth(-(cut - 0.04), -cut, V[lowm, 2])
+dxy = V[lowm][:, :2] - nc
+r = np.maximum(np.linalg.norm(dxy, axis=1), 1e-9)
+r_new = r * (1 - t) + np.minimum(r, nr) * t
+V[lowm, 0] = nc[0] + dxy[:, 0] / r * r_new
+V[lowm, 1] = nc[1] + dxy[:, 1] / r * r_new
+V[lowm, 2] = np.maximum(V[lowm, 2], -cut - 0.012)
+REC["neck"] = {"cutBelowEyeLineM": cut, "radiusM": nr, "middleYM": float(nc[1])}
 # ------------------------------------------------------------------ all parts into one head
 nV0 = len(V)
 allV = np.vstack([V] + ADD_V)

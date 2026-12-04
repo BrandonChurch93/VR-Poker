@@ -6,10 +6,10 @@
   "grooves": {
     "note": "each: half width mm, depth mm, points [x, z] mm; mirrored when 'both'",
     "lines": [
-      {"name": "nasolabial", "both": true, "w": 3.2, "depth": 2.6, "pts": [[27, -52], [33, -66], [43, -84], [50, -100], [55, -116], [58, -130]]},
-      {"name": "underEye", "both": true, "w": 3.0, "depth": 1.8, "pts": [[27, -10], [36, -22], [52, -29], [68, -27], [80, -20]]},
+      {"name": "nasolabial", "both": true, "w": 3.4, "depth": 3.8, "pts": [[27, -52], [33, -66], [43, -84], [50, -100], [55, -116], [58, -130]]},
+      {"name": "underEye", "both": true, "w": 3.0, "depth": 2.8, "pts": [[27, -10], [36, -22], [52, -29], [68, -27], [80, -20]]},
       {"name": "underEye2", "both": true, "w": 2.4, "depth": 1.0, "pts": [[34, -30], [50, -38], [68, -36]]},
-      {"name": "forehead1", "both": false, "w": 3.0, "depth": 1.2, "pts": [[-62, 80], [-30, 76], [0, 79], [30, 76], [62, 80]]},
+      {"name": "forehead1", "both": false, "w": 3.0, "depth": 1.8, "pts": [[-62, 80], [-30, 76], [0, 79], [30, 76], [62, 80]]},
       {"name": "forehead2", "both": false, "w": 2.6, "depth": 0.9, "pts": [[-50, 95], [-20, 92], [0, 94], [20, 92], [50, 95]]},
       {"name": "frown", "both": true, "w": 2.2, "depth": 1.4, "pts": [[6, 30], [7, 40], [9, 50]]},
       {"name": "chin", "both": false, "w": 4.0, "depth": 1.6, "pts": [[-22, -140], [0, -137], [22, -140]]},
@@ -19,9 +19,9 @@
   "swells": {
     "note": "each: centre [x, z] mm, radius mm, height mm (forward); mirrored",
     "spots": [
-      {"name": "bag", "c": [52, -19], "r": 15, "h": 2.2},
+      {"name": "bag", "c": [52, -19], "r": 15, "h": 3.4},
       {"name": "cheek", "c": [62, -62], "r": 24, "h": 1.5},
-      {"name": "hood", "c": [62, 17], "r": 14, "h": 2.0}
+      {"name": "hood", "c": [62, 17], "r": 14, "h": 3.0}
     ]
   },
   "thumbMarks": {"count": 46, "seed": 7, "radiusM": [0.007, 0.013], "depthM": [0.00035, 0.0008]},
@@ -34,14 +34,14 @@
   "hair": {
     "note": "the hair is a shell over the scalp. hairline: the edge of the hair on P2 as [y, z] mm (y back from the eye middle), walked from the front top round the temple, the sideburn, over and behind the ear to the nape; everything above and behind it is hair",
     "hairline": [[-70, 114], [66, 114], [52, 60], [48, 8], [58, -24], [90, -24], [104, 2], [122, 20], [168, 16], [166, -60], [150, -118], [320, -118], [320, 320], [-70, 320]],
-    "earBox": {"xOver": 0.104, "y": [0.09, 0.2], "z": [-0.1, 0.035]}, "edgeM": 0.004, "levels": 1, "groovePitchM": 0.011, "grooveDepthM": 0.0016, "tuckM": 0.0015
+    "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.022]}, "edgeM": 0.004, "levels": 1, "groovePitchM": 0.011, "grooveDepthM": 0.0016, "tuckM": 0.004
   },
   "toothpick": {
     "note": "held between the lips left of the middle; the way it points [x, y, z]; metres",
     "atX": 0.027, "dir": [0.6, -0.68, -0.26], "lengthM": 0.066, "insideM": 0.012, "radiusM": 0.0013, "sides": 8,
     "bite": {"mouthPressLeft": 0.7, "mouthDimpleLeft": 0.4, "mouthStretchLeft": 0.12, "mouthRollLower": 0.15}
   },
-  "neckCutBelowEyeLineM": 0.222,
+  "neckCutBelowEyeLineM": 0.205, "neckRadiusM": 0.06,
   "tongue": {"outTaperM": 0.03},
   "colours": {
     "note": "sRGB 0-255, read off the sheets by eye; turned to linear in the file",
