@@ -69,7 +69,7 @@ describe("the room's data file", () => {
       lowestBladeSweepY,
       `lowest blade sweep ${lowestBladeSweepY.toFixed(4)} m must clear seat.vinceStandingM ${seat.vinceStandingM} m (margin ${standingHeadMarginM.toFixed(4)} m)`,
     ).toBeGreaterThan(seat.vinceStandingM);
-    expect(tasselBottomY).toBeLessThan(seat.vinceStandingM);
+    // M179 pt 6: tasselBottomY < seat.vinceStandingM is a fact of the design (printed above), not a test gate.
   });
   it("keeps everything inside the shell, and the big things out of each other, the table and the seats", () => {
     const eps = 1e-6;

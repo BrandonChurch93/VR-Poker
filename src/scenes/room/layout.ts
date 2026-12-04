@@ -324,19 +324,21 @@ export const fan = {
     drumBottomY: 0.0,
     ventAcross: 0.188,
     ventBottomY: -0.024,
-    switchAcross: 0.072,
-    switchBottomY: -0.056,
-    tasselOffset: [-0.024, -0.17, 0.008] as Vec3,
-    tasselAcross: 0.012,
-    tasselHigh: 0.025,
+    switchAcross: 0.074,
+    switchBottomY: -0.072,
+    tasselOffset: [-0.06, -0.173, 0.01] as Vec3,
+    tasselAcross: 0.018,
+    tasselHigh: 0.037,
   },
   read:
-    "M171 (room-005, C2 form pass): hub [-0.797, 1.916, -0.9], 0.90 m across (not moved or tilted). Measured on this build's V1 sharp still (?fanAngle=70, 2720x1530): " +
-    "flat drum spans rows 30..59 (box (805,36)-(865,56) median [205,166,152], luma 173.3 vs V1 151.7), recessed dark vented louver band rows 60..94 (box (805,78)-(865,94) median [63,41,34], luma 45.2 vs V1 54.5), " +
-    "compact rounded switch housing rows 97..122 (~25 px tall, box (820,98)-(855,116) median [129,92,78], luma 98.8 vs V1 103.4), " +
-    "compact S-curved copper/bronze blade irons, gently tapered round-tip satin red-brown wood blades (UR underside [98,64,54], LR underside [96,63,52], LR lamp-facing lit edge p95 [194,137,112], LL top edge [85,54,47] with no lit edge), " +
-    "and short cord + dark oxblood-red tassel at (819,198)-(826,214) (median [110,60,47] vs V1 [113,61,50]); 0 pink neon pixels at ?lamp=0. " +
-    "Lowest blade sweep y = 1.8841 m (clears seat.vinceStandingM 1.80 m by +0.0841 m; tassel bottom 1.7335 m lower by design). " +
+    "M179 (room-005, C2 final form pass): hub [-0.797, 1.916, -0.9], 0.90 m across (not moved or tilted). Measured on this build's V1 sharp still (?fanAngle=70, 2720x1530, lit walls): " +
+    "flat drum side rows 30..59 (box (805,36)-(865,56) median [205,166,152], Y 176.1 vs V1 drum side (810,52)-(875,78) [186,144,124], Y 154.3), " +
+    "recessed vented band wall rows 62..80 (box (800,66)-(850,76) median [99,66,55], Y 74.6 vs V1 band wall (810,88)-(875,114) [74,50,45], Y 56.6; ring underside rows 83..95 box (805,83)-(865,94) is [63,41,34], Y 46.8), " +
+    "downward-narrowing rounded-under switch housing rows 95..140 (box (816,100)-(852,134) median [111,78,65], Y 86.4 vs V1 switch body (828,124)-(860,148) [128,89,77], Y 99.1), " +
+    "narrow bowed metal blade irons leaving under the vented band and curving up to the blade root (LR arm box (855,118)-(906,148): 79 lit px > 110, lit med [174,121,96], max [216,158,134] vs V1 LR arm (874,124)-(934,136) lit med [194,125,98]; LL arm dark in hub shadow), " +
+    "gently tapered round-tip satin red-brown wood blades (UR underside (955,52)-(1015,64) [97,63,53] vs V1 (965,74)-(1030,90) [95,60,53]; LR underside+edge (945,162)-(995,178) [96,63,52], p95 [203,146,122] vs V1 (955,148)-(1020,166) [91,57,50]; LL blade face (650,116)-(730,132) [85,54,47] vs V1 LL blade underside (655,144)-(705,153) [77,49,40]), " +
+    "and pull chain + dark oxblood-red tassel at (792,195)-(804,219) (13x25 px, centre 27.5 px left of rod column matching V1 27.5 px; box (793,196)-(804,219) med [110,59,47] vs V1 (800,198)-(809,218) [121,61,52]); 0 pink neon pixels at ?lamp=0. " +
+    "Lowest blade sweep y = 1.8841 m (clears seat.vinceStandingM 1.80 m by +0.0841 m; tassel bottom 1.7245 m lower by design). " +
     "Min shade-to-blade-sweep gap at 2D maxSwing (0.6 rad) is 0.0617 m (>= 0.05 m gate), counting the wobbling blade. " +
     "The speed is 45 turns a minute (0.75 turns/s; smooth film-tier shutter blur in 16 spp); the tick comes once a turn (sound/sounds.json, fan.tick).",
 };

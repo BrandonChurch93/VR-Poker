@@ -96,45 +96,49 @@ export const buildFanRodGeometry = (tier: Tier): THREE.BufferGeometry => {
 };
 
 /**
- * Builds one smooth curved copper/bronze blade iron (M171 pt 4) sweeping from under the vented band
- * outward in a graceful S-curve and flaring into a rounded mounting bracket under the blade root.
+ * Builds one narrow bowed/curved metal blade iron (M171 pt 4 / M179 pt 1) that leaves the hub
+ * under the vented band, bows down clearly in open air, and curves up to grip the blade's root.
  */
 const buildCurvedIron = (tier: Tier): THREE.BufferGeometry => {
-  const steps = tier === "rough" ? 8 : 14;
-  // Compact S-curved bronze bracket: mounts tucked under the vented band and sweeps cleanly out
-  // to grip only the blade root (stopping at r = 0.150 m, matching V1's sleek brackets).
+  const steps = tier === "rough" ? 12 : 20;
+  // Leaves under the vented band (ventBottomY = -0.024), bows down to y = -0.041 around r = 0.092..0.112
+  // in clear open air below the hub, then rises smoothly up to grip the blade root (root = 0.132).
   const curve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(0.042, -0.0175, 0),
-      new THREE.Vector3(0.068, -0.0190, 0),
-      new THREE.Vector3(0.094, -0.0125, 0),
-      new THREE.Vector3(0.118, -0.0058, 0),
-      new THREE.Vector3(0.136, -0.0044, 0),
-      new THREE.Vector3(0.150, -0.0038, 0),
+      new THREE.Vector3(0.032, -0.025, 0),
+      new THREE.Vector3(0.062, -0.030, 0),
+      new THREE.Vector3(0.092, -0.041, 0),
+      new THREE.Vector3(0.112, -0.039, 0),
+      new THREE.Vector3(0.131, -0.018, 0),
+      new THREE.Vector3(0.146, -0.0065, 0),
+      new THREE.Vector3(0.163, -0.005, 0),
     ],
     false,
     "centripetal",
   );
 
-  // Sleek narrow neck under the vented band flaring into a compact rounded teardrop root bracket.
+  // Narrow rounded metal arm (~10 mm wide, ~7.5 mm thick) flaring gently only at the blade-root mounting foot.
   const widthAt = (t: number): number => {
-    if (t < 0.42) {
-      const u = t / 0.42;
-      return 0.012 - 0.0018 * Math.sin(u * Math.PI);
+    if (t < 0.72) {
+      return 0.0105 - 0.0012 * Math.sin((t / 0.72) * Math.PI);
     }
-    if (t < 0.80) {
-      const u = (t - 0.42) / 0.38;
+    if (t < 0.90) {
+      const u = (t - 0.72) / 0.18;
       const s = u * u * (3 - 2 * u);
-      return 0.012 + 0.016 * s;
+      return 0.0105 + 0.0065 * s;
     }
-    const u = (t - 0.80) / 0.20;
+    const u = (t - 0.90) / 0.10;
     const s = u * u * (3 - 2 * u);
-    return 0.028 - 0.016 * s;
+    return 0.017 - 0.006 * s;
   };
-  const thickAt = (t: number): number => 0.0048 - 0.0014 * t;
+  const thickAt = (t: number): number => {
+    if (t < 0.75) return 0.0078;
+    const u = (t - 0.75) / 0.25;
+    return 0.0078 - 0.0032 * u;
+  };
 
-  // 8-point rounded oval cross-section swept smoothly along the curve tangent.
-  const ringN = 8;
+  // 12-point smooth rounded oval cross-section swept along the curve tangent for crisp curved-metal specular.
+  const ringN = tier === "rough" ? 8 : 12;
   const rings: [number, number, number][][] = [];
   const ringNormals: [number, number, number][][] = [];
   for (let s = 0; s <= steps; s++) {
@@ -225,7 +229,7 @@ const buildCurvedIron = (tier: Tier): THREE.BufferGeometry => {
  * Stores `uv = (signedZ / localHalfWidth, x)` for smooth film-tier rotational shutter feathering.
  */
 const buildBladePaddle = (tier: Tier, reach: number): THREE.BufferGeometry => {
-  const root = 0.098;
+  const root = 0.132;
   const tipLen = 0.044; // sleek rounded elliptical tip
   const xTipStart = reach - tipLen;
   const wRoot = 0.034; // half-width at root (68 mm)
@@ -418,17 +422,24 @@ export const buildFanRotorGeometry = (tier: Tier): THREE.BufferGeometry => {
   parts.push(tagPart(ventRaw, "aFanPart", 1));
   ventRaw.dispose();
 
-  // 3. Compact cylindrical-to-rounded switch housing below the vented band (~24 px tall, darker than drum, part 5).
-  const swH = H.ventBottomY - H.switchBottomY; // ~0.032 m
-  const switchPts: THREE.Vector2[] = [
-    new THREE.Vector2(0.0005, H.switchBottomY - 0.002),
-    new THREE.Vector2(0.009, H.switchBottomY - 0.0015),
-    new THREE.Vector2(switchR * 0.56, H.switchBottomY + swH * 0.06),
-    new THREE.Vector2(switchR * 0.88, H.switchBottomY + swH * 0.18),
-    new THREE.Vector2(switchR, H.switchBottomY + swH * 0.34),
-    new THREE.Vector2(switchR, H.ventBottomY - 0.003),
-    new THREE.Vector2(switchR - 0.003, H.ventBottomY),
-  ];
+  // 3. Downward-narrowing switch housing rounded off underneath like V1 (M179 pt 3, part 5).
+  const swH = H.ventBottomY - H.switchBottomY; // 0.048 m
+  const domeTopY = H.switchBottomY + swH * 0.46;
+  const domeR = switchR * 0.87;
+  const domeH = domeTopY - H.switchBottomY;
+  const switchPts: THREE.Vector2[] = [];
+  const domeSteps = tier === "rough" ? 5 : 9;
+  for (let i = 0; i <= domeSteps; i++) {
+    // Smooth rounded hemisphere/ellipsoid from bottom pole (i=0) up to dome shoulder (i=domeSteps).
+    const a = (i / domeSteps) * (Math.PI * 0.5);
+    const r = Math.max(0.0005, domeR * Math.sin(a));
+    const y = domeTopY - domeH * Math.cos(a);
+    switchPts.push(new THREE.Vector2(r, y));
+  }
+  // Gentle downward-narrowing upper barrel from dome shoulder up to the vented band underside.
+  switchPts.push(new THREE.Vector2(switchR * 0.93, H.switchBottomY + swH * 0.76));
+  switchPts.push(new THREE.Vector2(switchR, H.ventBottomY - 0.003));
+  switchPts.push(new THREE.Vector2(switchR - 0.002, H.ventBottomY));
   const switchRaw = new THREE.LatheGeometry(switchPts, segs);
   parts.push(tagPart(switchRaw, "aFanPart", 5));
   switchRaw.dispose();
@@ -470,7 +481,7 @@ export const buildFanTasselGeometry = (tier: Tier): THREE.BufferGeometry => {
   const segs = tier === "rough" ? 8 : 16;
   const H = fan.housing;
   const [tx, ty, tz] = H.tasselOffset;
-  const topY = H.switchBottomY + 0.006;
+  const topY = H.ventBottomY + 0.002;
   const fobTopY = ty + H.tasselHigh * 0.5;
   const fobBotY = ty - H.tasselHigh * 0.5;
   const fobR = H.tasselAcross * 0.5;
@@ -603,6 +614,7 @@ attribute float aFanPart;
 attribute vec2 aBladeUv;
 varying float vFanPart;
 varying vec2 vBladeUv;
+varying vec3 vFromHubV;
 uniform float uFanBlurArc;`,
       )
       .replace(
@@ -610,6 +622,7 @@ uniform float uFanBlurArc;`,
         `#include <begin_vertex>
 vFanPart = aFanPart;
 vBladeUv = aBladeUv;
+vFromHubV = mat3(modelViewMatrix) * transformed;
 if (uFanBlurArc > 0.0001 && aFanPart > 2.5 && aFanPart < 3.5) {
   // Smooth film shutter feathering: slightly widen blade tangent edges so 16 samples overlap seamlessly.
   float rB = length(transformed.xz);
@@ -631,7 +644,8 @@ if (uFanBlurArc > 0.0001 && aFanPart > 2.5 && aFanPart < 3.5) {
 uniform float uFanLampLevel;
 uniform float uFanBlurArc;
 varying float vFanPart;
-varying vec2 vBladeUv;`,
+varying vec2 vBladeUv;
+varying vec3 vFromHubV;`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -671,7 +685,7 @@ varying vec2 vBladeUv;`,
 #include <roughnessmap_fragment>
   if (pId < 0.5) roughnessFactor = 0.25;
   else if (pId < 1.5) roughnessFactor = 0.44;
-  else if (pId < 2.5) roughnessFactor = 0.23;
+  else if (pId < 2.5) roughnessFactor = 0.19;
   else if (pId < 3.5) roughnessFactor = 0.34;
   else roughnessFactor = 0.32;`,
       )
@@ -682,7 +696,7 @@ varying vec2 vBladeUv;`,
     float pIdM = floor(vFanPart + 0.5);
     if (pIdM < 0.5) metalnessFactor = 0.56;
     else if (pIdM < 1.5) metalnessFactor = 0.42;
-    else if (pIdM < 2.5) metalnessFactor = 0.70;
+    else if (pIdM < 2.5) metalnessFactor = 0.78;
     else if (pIdM < 3.5) metalnessFactor = 0.08;
     else metalnessFactor = 0.50;
   }`,
@@ -720,10 +734,14 @@ varying vec2 vBladeUv;`,
       reflectedLight.indirectDiffuse += vec3(0.064, 0.042, 0.036) * (0.58 + 0.42 * ndlLamp) * uFanLampLevel;
       reflectedLight.directSpecular += vec3(0.42, 0.29, 0.23) * spec * uFanLampLevel;
     } else if (pIdL < 2.5) {
-      // Part 2: Compact curved copper/bronze irons — warm metallic glint catching the lamp.
-      float spec = pow(max(dot(nV, halfLamp), 0.0), 18.0) * 0.65 + pow(max(dot(nV, halfBounce), 0.0), 10.0) * 0.22;
-      reflectedLight.indirectDiffuse += vec3(0.072, 0.040, 0.028) * wrapLamp * uFanLampLevel;
-      reflectedLight.directSpecular += vec3(0.92, 0.54, 0.34) * (spec + 0.10 * fresnel) * uFanLampLevel;
+      // Part 2: Narrow bowed metal blade irons — lamp-side arms catch curved-metal specular from the fan's light;
+      // analytic hub/switch-housing ray-sphere shadow keeps far-side (left) arms dark when the hub blocks the lamp.
+      float tHub = max(0.0, -dot(vFromHubV, toLampV));
+      float dHub = length(vFromHubV + tHub * toLampV);
+      float hubShadow = tHub <= 0.0001 ? 1.0 : smoothstep(0.038, 0.088, dHub);
+      float spec = pow(max(dot(nV, halfLamp), 0.0), 14.0) * 1.35 + pow(max(dot(nV, halfBounce), 0.0), 10.0) * 0.35;
+      reflectedLight.indirectDiffuse += vec3(0.072, 0.040, 0.028) * mix(0.28, wrapLamp, hubShadow) * uFanLampLevel;
+      reflectedLight.directSpecular += vec3(0.92, 0.54, 0.34) * (spec + 0.14 * fresnel) * hubShadow * uFanLampLevel;
     } else if (pIdL < 3.5) {
       // Part 3: Satin red-brown wood blades — underside warm red-brown (~[92..95, 58..60, 50..53]),
       // and rounded bevel edges naturally catch warm lamp light ONLY where normal faces the lamp!
