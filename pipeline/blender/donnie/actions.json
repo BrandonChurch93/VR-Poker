@@ -1,15 +1,15 @@
 {
   "about": "Donnie's seated table actions and scripted acts, solved at 15 Hz (config.clock.puppetStepHz) as STEP-keyed animations with zero keys on neck or head (left free for the live look layer per src/faces/CONTRACT.md).",
   "grips": {
-    "rest":   {"thumb": 0.20, "index": 0.35, "middle": 0.42, "ring": 0.48, "pinky": 0.52},
-    "cards":  {"thumb": 0.55, "index": 0.45, "middle": 0.50, "ring": 0.58, "pinky": 0.62},
-    "pinch":  {"thumb": 0.65, "index": 0.72, "middle": 0.45, "ring": 0.55, "pinky": 0.60},
-    "push":   {"thumb": 0.25, "index": 0.15, "middle": 0.18, "ring": 0.22, "pinky": 0.26},
-    "knock":  {"thumb": 0.65, "index": 0.88, "middle": 0.90, "ring": 0.92, "pinky": 0.92},
-    "glass":  {"thumb": 0.60, "index": 0.75, "middle": 0.78, "ring": 0.78, "pinky": 0.75},
-    "open":   {"thumb": 0.12, "index": 0.10, "middle": 0.12, "ring": 0.15, "pinky": 0.18},
-    "two":    {"thumb": 0.75, "index": 0.08, "middle": 0.10, "ring": 0.88, "pinky": 0.90},
-    "sweep":  {"thumb": 0.35, "index": 0.40, "middle": 0.42, "ring": 0.45, "pinky": 0.48}
+    "rest":   {"thumb": 0.28, "index": 0.48, "middle": 0.56, "ring": 0.62, "pinky": 0.68},
+    "cards":  {"thumb": 0.58, "index": 0.52, "middle": 0.58, "ring": 0.64, "pinky": 0.68},
+    "pinch":  {"thumb": 0.65, "index": 0.72, "middle": 0.48, "ring": 0.56, "pinky": 0.62},
+    "push":   {"thumb": 0.30, "index": 0.38, "middle": 0.44, "ring": 0.50, "pinky": 0.54},
+    "knock":  {"thumb": 0.68, "index": 0.90, "middle": 0.92, "ring": 0.94, "pinky": 0.94},
+    "glass":  {"thumb": 0.62, "index": 0.78, "middle": 0.80, "ring": 0.80, "pinky": 0.78},
+    "open":   {"thumb": 0.16, "index": 0.20, "middle": 0.24, "ring": 0.28, "pinky": 0.32},
+    "two":    {"thumb": 0.75, "index": 0.12, "middle": 0.14, "ring": 0.88, "pinky": 0.90},
+    "sweep":  {"thumb": 0.35, "index": 0.44, "middle": 0.48, "ring": 0.52, "pinky": 0.56}
   },
   "poses": {
     "home": {
@@ -115,7 +115,7 @@
     "glass_sip": {
       "lean": -0.04, "side": -0.02, "twist": -0.04,
       "L": {"at": [0.195, -0.330, 0.830], "grip": "cards", "roll": -0.35},
-      "R": {"at": [-0.055, -0.225, 1.165], "grip": "glass", "roll": 0.55}
+      "R": {"at": [-0.055, -0.245, 1.185], "grip": "glass", "roll": 0.45}
     },
     "lean_back": {
       "lean": -0.16, "side": 0.03, "twist": 0.06,

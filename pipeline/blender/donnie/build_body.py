@@ -19,7 +19,7 @@ import time
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 T0 = time.time()
 ARGV = sys.argv[sys.argv.index("--") + 1:]
@@ -447,10 +447,10 @@ def build_trunk_clothes():
         C_t.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_tee, P_t, wgrid(P_t), closed=True, caps=(True, True), centre=C_t)
 
-    # B. Black satin bomber jacket body (open front, rounded blouson with sculpted satin folds, watertight thick shell)
+    # B. Black satin bomber jacket body (open front, rounded blouson with sculpted diagonal chest/waist satin folds)
     p_jac = part("donnie_jacket_body", "donnie_cloth_satin_black")
-    nz_j = nseg(26, 12)
-    na_j = nseg(38, 18)
+    nz_j = nseg(32, 14)
+    na_j = nseg(44, 18)
     zs_j = np.linspace(J["ribHemTopZ"] - 0.004, J["bodyTopZ"], nz_j)
     P_j, C_j = [], []
     for j, z in enumerate(zs_j):
@@ -459,15 +459,20 @@ def build_trunk_clothes():
         # Go from front-left (+a_open) around the back (pi) to front-right (2*pi - a_open)
         angs = np.linspace(a_open, 2.0 * math.pi - a_open, na_j)
         # Bomber blouson puff just above the ribbed waist hem
-        blouson = 0.016 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
+        blouson = 0.015 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
         row = []
         for a in angs:
-            # Soft sculpted bomber gather creases near lower torso & gentle diagonal side folds
-            waist_env = math.exp(-((t_j - 0.16) / 0.14) ** 2)
-            gather = 0.0042 * waist_env * (math.sin(10.0 * a + 2.5 * t_j) * 0.55 + math.sin(26.0 * t_j + 1.8 * math.cos(a)) * 0.45)
-            side_env = math.sin(a) ** 2 * math.sin(math.pi * t_j)
-            drape = 0.0026 * side_env * math.sin(14.0 * t_j - 2.2 * abs(math.sin(a)))
-            row.append(trunk_pt(a, z, off=blouson + gather + drape))
+            # Mirror-symmetric angle from front centerline (0..pi)
+            a_sym = a if a <= math.pi else (2.0 * math.pi - a)
+            # Soft sculpted bomber gather creases near lower torso above ribbed waistband
+            waist_env = math.exp(-((t_j - 0.15) / 0.13) ** 2)
+            gather = 0.0048 * waist_env * (math.sin(11.0 * a_sym + 2.4 * t_j) * 0.55 + math.sin(28.0 * t_j + 1.8 * math.cos(a_sym)) * 0.45)
+            # Natural diagonal chest-to-waist satin drape folds (front chest & back torso, reducing balloon smoothness)
+            chest_env = math.sin(math.pi * t_j) * (0.55 + 0.45 * math.sin(a_sym) ** 2)
+            diag_front = 0.0036 * chest_env * math.sin(13.0 * t_j - 4.2 * a_sym)
+            back_env = math.sin(math.pi * t_j) * max(0.0, -math.cos(a_sym)) ** 1.5
+            diag_back = 0.0038 * back_env * math.sin(11.0 * t_j + 3.6 * (math.pi - a_sym))
+            row.append(trunk_pt(a, z, off=blouson + gather + diag_front + diag_back))
         P_j.append(row)
         C_j.append([0.0, float(TOR(z)[3]), z + DZ])
     grid(p_jac, P_j, wgrid(P_j), closed=False, thick=J["thickM"], centre=C_j)
@@ -530,40 +535,41 @@ def build_trunk_clothes():
         P_pk.append(row)
     grid(p_pk, P_pk, wgrid(P_pk), closed=False, thick=PK["thickM"], out=(0.3, -1.0, 0.0), mirror=True)
 
-    # F. Silver metal front zipper tracks with sculpted visible zipper teeth + slider box & pull tab
+    # F. Fine dark-brass front zipper tracks hugging the black satin placket edge + sleek slider box & pull tab
     ZP = J["zipper"]
     p_zip = part("donnie_zipper", "donnie_metal_zipper")
-    nz_z = nseg(44, 18)
+    nz_z = nseg(96, 28)
     zs_z = np.linspace(J["ribHemBottomZ"] + 0.005, J["bodyTopZ"] - 0.008, nz_z)
     P_z = []
     for k, z in enumerate(zs_z):
-        x_edge = x_open_jacket(z)
-        blouson = 0.016 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
-        tooth_in = -0.0038 if (k % 2 == 0) else 0.0005
-        tooth_out = 0.0024 if (k % 2 == 0) else 0.0004
+        # Hug the black satin placket edge cleanly instead of sticking into the white tee
+        x_edge = x_open_jacket(z) + 0.0018
+        blouson = 0.015 * math.sin(math.pi * smooth((z - J["ribHemTopZ"]) / 0.17)) if z < J["ribHemTopZ"] + 0.17 else 0.0
+        tooth_in = -0.0012 if (k % 2 == 0) else 0.0002
+        tooth_out = 0.0009 if (k % 2 == 0) else 0.0002
         row = []
         for idx_dx, dx in enumerate((-ZP["widthM"] * 0.5 + tooth_in, 0.0, ZP["widthM"] * 0.5)):
-            lift = blouson + 0.004 + (tooth_out if idx_dx < 2 else 0.0)
+            lift = blouson + 0.0026 + (tooth_out if idx_dx < 2 else 0.0)
             a = angle_for_x(x_edge + dx, z, off=lift)
             row.append(trunk_pt(a, z, off=lift))
         P_z.append(row)
-    grid(p_zip, P_z, wgrid(P_z), closed=False, thick=ZP["thickM"] + 0.001, out=(0.0, -1.0, 0.0), mirror=True)
+    grid(p_zip, P_z, wgrid(P_z), closed=False, thick=ZP["thickM"], out=(0.0, -1.0, 0.0), mirror=True)
 
     # Zipper slider box + pull tab at bottom-left (+X) hem
     z_pull = J["ribHemBottomZ"] + 0.012
-    a_pull = angle_for_x(x_open_jacket(z_pull), z_pull, off=0.011)
-    p_pull = trunk_pt(a_pull, z_pull, off=0.011)
-    box_j = [p_pull + np.array([0, 0, 0.009]), p_pull + np.array([0, 0, -0.005])]
+    a_pull = angle_for_x(x_open_jacket(z_pull) + 0.0018, z_pull, off=0.008)
+    p_pull = trunk_pt(a_pull, z_pull, off=0.008)
+    box_j = [p_pull + np.array([0, 0, 0.007]), p_pull + np.array([0, 0, -0.004])]
     build_tube(
         p_zip, box_j,
-        [(0.0, 0.0075, 0.0055), (0.014, 0.0075, 0.0055)],
+        [(0.0, 0.0055, 0.0040), (0.011, 0.0055, 0.0040)],
         nseg(8, 6), ["hips"], (1, 0, 0), fillet=0.001, caps=(True, True), e=2.6,
     )
-    pull_j = [p_pull + np.array([0, -0.002, 0.002]), p_pull + np.array([0.003, -0.006, -ZP["pullLengthM"]])]
+    pull_j = [p_pull + np.array([0, -0.0015, 0.001]), p_pull + np.array([0.002, -0.0045, -ZP["pullLengthM"]])]
     build_tube(
         p_zip, pull_j,
-        [(0.0, ZP["pullWidthM"] * 0.62, 0.0030), (ZP["pullLengthM"] + 0.004, ZP["pullWidthM"] * 0.55, 0.0026)],
-        nseg(8, 6), ["hips"], (1, 0, 0), fillet=0.002, caps=(True, True),
+        [(0.0, ZP["pullWidthM"] * 0.55, 0.0022), (ZP["pullLengthM"] + 0.003, ZP["pullWidthM"] * 0.48, 0.0018)],
+        nseg(8, 6), ["hips"], (1, 0, 0), fillet=0.0015, caps=(True, True),
     )
 
     # G. Chunky gold Cuban-link chain necklace draping naturally across upper chest of white tee
@@ -614,51 +620,64 @@ def build_legs_and_shoes():
     p_jeans = part("donnie_jeans", "donnie_cloth_denim")
 
     # Jeans pelvis / waistband block (smoothly widens from waist to full hip+thigh width so there is no step)
-    nz_p = nseg(12, 7)
+    nz_p = nseg(14, 8)
     na_p = nseg(32, 16)
-    zs_p = np.linspace(JN["crotchZ"] - 0.015, JN["waistTopZ"], nz_p)
+    pelvis_z0 = JN["crotchZ"] - 0.032
+    zs_p = np.linspace(pelvis_z0, JN["waistTopZ"], nz_p)
     P_p, C_p = [], []
     hip_full_rx = B["legs"]["hipHalfM"] + JN["thighR"] * 0.96
-    for z in zs_p:
-        t = smooth((z - (JN["crotchZ"] - 0.015)) / (JN["waistTopZ"] - (JN["crotchZ"] - 0.015)))
+
+    def pelvis_pt(a, z, off=0.0):
+        t = smooth((z - pelvis_z0) / max(1e-6, JN["waistTopZ"] - pelvis_z0))
         rx_b, ry_f, ry_b, cy, ex = TOR(z)
-        # Blend X half-width smoothly from hip_full_rx at crotch up to trunk waist width
-        rx = hip_full_rx * (1.0 - t * 0.68) + (rx_b - 0.006) * (t * 0.68)
-        ry_f_p = max(ry_f - 0.006, JN["thighR"] * 1.04) * (1.0 - t * 0.45) + (ry_f - 0.006) * (t * 0.45)
-        ry_b_p = max(ry_b - 0.006, JN["thighR"] * 1.08) * (1.0 - t * 0.45) + (ry_b - 0.006) * (t * 0.45)
-        row = []
-        for i in range(na_p):
-            a = 2.0 * math.pi * i / na_p
-            cx, cy_a = math.sin(a), -math.cos(a)
-            ry = ry_f_p if cy_a <= 0 else ry_b_p
-            r_se = (abs(cx) ** ex + abs(cy_a) ** ex) ** (-1.0 / ex)
-            row.append(np.array([cx * r_se * rx, cy + cy_a * r_se * ry, z + DZ]))
+        rx = hip_full_rx * (1.0 - t * 0.68) + (rx_b - 0.006) * (t * 0.68) + off
+        ry_f_p = max(ry_f - 0.006, JN["thighR"] * 1.04) * (1.0 - t * 0.45) + (ry_f - 0.006) * (t * 0.45) + off
+        ry_b_p = max(ry_b - 0.006, JN["thighR"] * 1.08) * (1.0 - t * 0.45) + (ry_b - 0.006) * (t * 0.45) + off
+        cx, cy_a = math.sin(a), -math.cos(a)
+        ry = ry_f_p if cy_a <= 0 else ry_b_p
+        r_se = (abs(cx) ** ex + abs(cy_a) ** ex) ** (-1.0 / ex)
+        return np.array([cx * r_se * rx, cy + cy_a * r_se * ry, z + DZ])
+
+    for z in zs_p:
+        rx_b, ry_f, ry_b, cy, ex = TOR(z)
+        row = [pelvis_pt(2.0 * math.pi * i / na_p, z, off=0.0) for i in range(na_p)]
         P_p.append(row)
         C_p.append([0.0, cy, z + DZ])
     grid(p_jeans, P_p, [[{"hips": 1.0} for _ in row] for row in P_p], closed=True, caps=(True, True), centre=C_p)
 
-    # Jeans back patch pockets (visible in P3 back view!) + ochre contrast topstitching
+    # Larger, lower jeans back patch pockets (matching P3 back view!) + ochre contrast topstitching
     p_stitch = part("donnie_jeans_stitch", "donnie_thread_denim")
     P_bp = []
-    bp_zs = np.linspace(JN["crotchZ"] + 0.025, JN["waistTopZ"] - 0.055, 6)
-    bp_as = np.linspace(math.pi - 0.62, math.pi - 0.14, 6)
+    bp_zs = np.linspace(JN["crotchZ"] - 0.020, JN["waistTopZ"] - 0.056, 7)
+    bp_as = np.linspace(math.pi - 0.80, math.pi - 0.17, 7)
     for k_z, z in enumerate(bp_zs):
         row = []
         # Classic tapered pentagon bottom point on jeans back pocket
         for k_a, a in enumerate(bp_as):
-            z_eff = z - (0.012 if (k_z == 0 and 2 <= k_a <= 3) else 0.0)
-            row.append(trunk_pt(a, z_eff, off=0.009))
+            v_drop = 0.018 * (1.0 - abs(k_a - 3.0) / 3.0)
+            z_eff = z - (v_drop if k_z == 0 else (0.4 * v_drop if k_z == 1 else 0.0))
+            row.append(pelvis_pt(a, z_eff, off=0.0025))
         P_bp.append(row)
-    grid(p_jeans, P_bp, [[{"hips": 1.0} for _ in row] for row in P_bp], closed=False, thick=0.0045, out=(0, 1, 0), mirror=True)
+    grid(p_jeans, P_bp, [[{"hips": 1.0} for _ in row] for row in P_bp], closed=False, thick=0.0042, out=(0, 1, 0), mirror=True)
 
-    # Back pocket topstitching border (ochre thread along top & sides)
-    bp_top = [trunk_pt(a, bp_zs[-1] - 0.004, off=0.0145) for a in bp_as]
-    build_tube(p_stitch, bp_top, [(0.0, 0.0018, 0.0018), (float(np.linalg.norm(bp_top[-1] - bp_top[0])), 0.0018, 0.0018)],
+    # Back pocket topstitching border (clean continuous pentagon perimeter: top, sides, bottom V)
+    bp_top = [pelvis_pt(a, bp_zs[-1] - 0.004, off=0.0082) for a in bp_as]
+    _evbt, cumbt = chain_path(bp_top, 0.002)
+    build_tube(p_stitch, bp_top, [(0.0, 0.0016, 0.0016), (cumbt[-1], 0.0016, 0.0016)],
                6, ["hips"] * (len(bp_top) - 1), (0, 0, 1), fillet=0.002, caps=(True, True), mirror=True)
-    for a_side in (bp_as[0] + 0.02, bp_as[-1] - 0.02):
-        side_pts = [trunk_pt(a_side, z, off=0.0145) for z in bp_zs]
-        build_tube(p_stitch, side_pts, [(0.0, 0.0018, 0.0018), (float(np.linalg.norm(side_pts[-1] - side_pts[0])), 0.0018, 0.0018)],
+    for a_side in (bp_as[0] + 0.018, bp_as[-1] - 0.018):
+        side_pts = [pelvis_pt(a_side, z, off=0.0082) for z in bp_zs]
+        _evs, cums = chain_path(side_pts, 0.002)
+        build_tube(p_stitch, side_pts, [(0.0, 0.0016, 0.0016), (cums[-1], 0.0016, 0.0016)],
                    6, ["hips"] * (len(side_pts) - 1), (1, 0, 0), fillet=0.002, caps=(True, True), mirror=True)
+    bp_bot = [
+        pelvis_pt(bp_as[0] + 0.018, bp_zs[0] + 0.003, off=0.0084),
+        pelvis_pt(bp_as[3], bp_zs[0] - 0.014, off=0.0084),
+        pelvis_pt(bp_as[-1] - 0.018, bp_zs[0] + 0.003, off=0.0084),
+    ]
+    _evbb, cumbb = chain_path(bp_bot, 0.002)
+    build_tube(p_stitch, bp_bot, [(0.0, 0.0016, 0.0016), (cumbb[-1], 0.0016, 0.0016)],
+               6, ["hips"] * (len(bp_bot) - 1), (0, 0, 1), fillet=0.002, caps=(True, True), mirror=True)
 
     # Front fly placket (subtle raised denim flap) + clean vertical J-stitch ochre contrast seam
     fly_zs = np.linspace(JN["crotchZ"] + 0.022, JN["waistTopZ"] - 0.030, 8)
@@ -900,16 +919,22 @@ def build_arms_and_hands():
     p_rib = part("donnie_jacket_rib", "donnie_cloth_rib_black")
     p_skin = part("donnie_skin", "donnie_clay_skin")
 
-    # Natural sloped raglan sleeve flowing smoothly from collar down over rounded shoulder (no flat boxy shelf)
-    sh_in = np.array([0.090, S_L[1], S_L[2] + 0.036])
-    sh_mid = np.array([0.158, S_L[1], S_L[2] + 0.016])
-    sh_cap = S_L + np.array([0.004, 0.0, -0.014])
+    # Smooth continuous sloped raglan sleeve flowing from collar over rounded shoulder (zero corner step/dent)
+    u_arm = nrm(E_L - S_L)
+    sh_p0 = np.array([0.084, S_L[1] - 0.002, S_L[2] + 0.044])
+    sh_p1 = np.array([0.168, S_L[1] - 0.001, S_L[2] + 0.028])
+    sh_p2 = S_L + u_arm * 0.078
+    raglan_pts = [
+        ((1.0 - t) ** 2) * sh_p0 + 2.0 * t * (1.0 - t) * sh_p1 + (t ** 2) * sh_p2
+        for t in (0.0, 0.28, 0.56, 0.82, 1.0)
+    ]
     cuff_start = W_L - FD * float(ARM["cuffLengthM"])
-    arm_j = [sh_in, sh_mid, sh_cap, E_L, cuff_start]
-    _ev, cum = chain_path(arm_j, 0.044)
+    arm_j = raglan_pts + [E_L, cuff_start]
+    arm_bones = ["chest", "chest", "shoulder_L", "upper_arm_L", "upper_arm_L", "forearm_L"]
+    _ev, cum = chain_path(arm_j, 0.032)
     L_slv = cum[-1]
     radii = ARM["sleeveRadii"]
-    n_st = nseg(36, 16)
+    n_st = nseg(40, 18)
     st_slv = []
     for k in range(n_st):
         u = k / (n_st - 1)
@@ -938,17 +963,17 @@ def build_arms_and_hands():
     # Outer reference vector (+X outward from arm) so angle=0 is the exact outer midline of the sleeve!
     ref_out = np.array([1.0, 0.0, 0.12])
     build_tube(
-        p_slv, arm_j, st_slv, nseg(28, 14), ["chest", "chest", "upper_arm_L", "forearm_L"], ref_out,
-        fillet=0.044, blend=0.045, caps=(True, True), mirror=True, fold_fn=sleeve_folds,
+        p_slv, arm_j, st_slv, nseg(28, 14), arm_bones, ref_out,
+        fillet=0.032, blend=0.048, caps=(True, True), mirror=True, fold_fn=sleeve_folds,
     )
 
-    # Bold black satin outer vertical stripe hugging the exact same sleeve cloth folds (tapered flush at shoulder)
+    # Bold black satin outer vertical stripe flowing continuously from collar over shoulder & elbow folds
     ha = math.radians(float(ARM["stripeHalfAngleDeg"]))
-    st_str = [st for st in st_slv if st[0] >= L_slv * 0.16]
+    st_str = [st for st in st_slv if st[0] >= L_slv * 0.05]
     build_tube(
-        p_str, arm_j, st_str, nseg(8, 5), ["chest", "chest", "upper_arm_L", "forearm_L"], ref_out,
-        fillet=0.044, blend=0.045, caps=(False, False), mirror=True,
-        angle_range=(-ha, ha), lift_off=float(ARM["stripeLiftM"]), thick=0.0024, fold_fn=sleeve_folds,
+        p_str, arm_j, st_str, nseg(8, 5), arm_bones, ref_out,
+        fillet=0.032, blend=0.048, caps=(False, False), mirror=True,
+        angle_range=(-ha, ha), lift_off=float(ARM["stripeLiftM"]), thick=0.0018, fold_fn=sleeve_folds,
     )
 
     # Black ribbed knit wrist cuff (cuff_start -> W_L) with crisp knit flutes
@@ -1103,15 +1128,15 @@ def _make_washed_denim_image():
     )
     wash = np.clip(wash, 0.20, 1.0)
 
-    # Combine deep indigo and faded stone-washed blue in sRGB space (Blender Image default is sRGB)
-    weave_mix = 0.28 * twill + 0.32 * warp_slub + 0.22 * weft_slub + 0.18 * grain
-    dark_r, dark_g, dark_b = 0.14, 0.25, 0.42
-    fade_r, fade_g, fade_b = 0.45, 0.57, 0.72
+    # Combine deep indigo and faded stone-washed blue in sRGB space (softer natural weave, organic stone-wash)
+    weave_mix = 0.38 * twill + 0.22 * warp_slub + 0.16 * weft_slub + 0.24 * grain
+    dark_r, dark_g, dark_b = 0.13, 0.24, 0.41
+    fade_r, fade_g, fade_b = 0.44, 0.56, 0.71
 
-    f = np.clip(0.24 * weave_mix + 0.76 * wash - 0.15, 0.0, 1.0)
-    r = dark_r + (fade_r - dark_r) * f + 0.035 * (weft_slub - 0.5)
-    g = dark_g + (fade_g - dark_g) * f + 0.035 * (weft_slub - 0.5)
-    b = dark_b + (fade_b - dark_b) * f + 0.025 * (twill - 0.5)
+    f = np.clip(0.16 * weave_mix + 0.84 * wash - 0.14, 0.0, 1.0)
+    r = dark_r + (fade_r - dark_r) * f + 0.020 * (weft_slub - 0.5)
+    g = dark_g + (fade_g - dark_g) * f + 0.020 * (weft_slub - 0.5)
+    b = dark_b + (fade_b - dark_b) * f + 0.018 * (twill - 0.5)
 
     rgba = np.ones((H, W, 4), dtype=np.float32)
     rgba[:, :, 0] = np.clip(r, 0.0, 1.0)
@@ -1139,10 +1164,16 @@ def make_material(slot):
     bsdf.inputs["Metallic"].default_value = float(spec["metallic"])
     if "Sheen Weight" in bsdf.inputs:
         bsdf.inputs["Sheen Weight"].default_value = float(spec.get("sheen", 0.0))
-    if "Sheen Roughness" in bsdf.inputs and slot in ("donnie_cloth_satin_black", "donnie_cloth_satin_cream"):
-        bsdf.inputs["Sheen Roughness"].default_value = 0.35
-    if "Specular IOR Level" in bsdf.inputs and slot in ("donnie_cloth_satin_black", "donnie_cloth_satin_cream"):
-        bsdf.inputs["Specular IOR Level"].default_value = 0.58
+    if "Sheen Roughness" in bsdf.inputs:
+        if slot == "donnie_cloth_satin_black":
+            bsdf.inputs["Sheen Roughness"].default_value = 0.28
+        elif slot == "donnie_cloth_satin_cream":
+            bsdf.inputs["Sheen Roughness"].default_value = 0.32
+    if "Specular IOR Level" in bsdf.inputs:
+        if slot == "donnie_cloth_satin_black":
+            bsdf.inputs["Specular IOR Level"].default_value = 0.48
+        elif slot == "donnie_cloth_satin_cream":
+            bsdf.inputs["Specular IOR Level"].default_value = 0.56
 
     if slot == "donnie_cloth_denim":
         tex = nt.nodes.new("ShaderNodeTexImage")
@@ -1150,8 +1181,8 @@ def make_material(slot):
         tex.extension = "REPEAT"
         nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
         bump = nt.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 0.22
-        bump.inputs["Distance"].default_value = 0.003
+        bump.inputs["Strength"].default_value = 0.13
+        bump.inputs["Distance"].default_value = 0.0025
         nt.links.new(tex.outputs["Color"], bump.inputs["Height"])
         nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
@@ -1366,6 +1397,37 @@ if POSE == "seated":
         sys.path.insert(0, HERE)
         import actions
         actions.run(globals(), OPT["actions"])
+        # Measure exact world-space minimum clearance between right hand & stand-in head in glass_sip
+        actions.pose_named(globals(), "glass_sip")
+        deps = bpy.context.evaluated_depsgraph_get()
+        skin_ob = OBJS["donnie_skin"]
+        skin_eval = skin_ob.evaluated_get(deps)
+        skin_me = skin_eval.to_mesh()
+        r_gids = {
+            g.index for g in skin_ob.vertex_groups
+            if g.name == "hand_R" or g.name.endswith("_R") and any(g.name.startswith(f + "_") for f in ("thumb", "index", "middle", "ring", "pinky"))
+        }
+        hand_r_pts = []
+        for v in skin_me.vertices:
+            if any(gr.group in r_gids and gr.weight > 0.25 for gr in v.groups):
+                hand_r_pts.append(np.array(skin_eval.matrix_world @ v.co, float))
+        skin_eval.to_mesh_clear()
+        head_eval = STANDIN_HEAD.evaluated_get(deps)
+        head_me = head_eval.to_mesh()
+        head_pts = np.array([head_eval.matrix_world @ v.co for v in head_me.vertices], float)
+        head_eval.to_mesh_clear()
+        if hand_r_pts and len(head_pts):
+            hr = np.array(hand_r_pts, float)
+            d2 = ((hr[:, None, :] - head_pts[None, :, :]) ** 2).sum(axis=2)
+            min_clear = float(math.sqrt(float(d2.min())))
+            REC["clearances"] = {"glass_sip_min_hand_head_m": round(min_clear, 4)}
+        # Reset armature back to rest pose before GLB export!
+        for pb in ARMO.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = Quaternion((1, 0, 0, 0))
+            pb.location = Vector((0, 0, 0))
+            pb.scale = Vector((1, 1, 1))
+        bpy.context.view_layer.update()
 else:
     # Standing mode (stills only): mount stand-in head at standing eye height
     hm_tmp = bpy.data.objects.new(B["headMount"]["node"], None)
@@ -1470,4 +1532,4 @@ if OPT.get("stills"):
 
 REC["seconds"] = round(time.time() - T0, 1)
 json.dump(REC, open(os.path.join(OUT, f"record.{tag}.json"), "w"), indent=2)
-print("RECORD", json.dumps({k: REC[k] for k in ("totals", "sizes", "seconds")}))
+print("RECORD", json.dumps({k: REC.get(k) for k in ("totals", "sizes", "clearances", "seconds")}))

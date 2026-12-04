@@ -91,10 +91,10 @@
       "thickM": 0.004
     },
     "zipper": {
-      "widthM": 0.009,
-      "thickM": 0.004,
-      "pullLengthM": 0.028,
-      "pullWidthM": 0.011
+      "widthM": 0.0042,
+      "thickM": 0.0026,
+      "pullLengthM": 0.022,
+      "pullWidthM": 0.0085
     }
   },
   "tee": {
@@ -146,10 +146,10 @@
     "upperM": 0.255,
     "forearmM": 0.245,
     "cuffLengthM": 0.052,
-    "sleeveRadii": [0.036, 0.068, 0.080, 0.078, 0.072, 0.064, 0.052],
+    "sleeveRadii": [0.044, 0.066, 0.076, 0.077, 0.072, 0.064, 0.052],
     "cuffRadiusM": 0.052,
-    "stripeHalfAngleDeg": 24,
-    "stripeLiftM": 0.0025,
+    "stripeHalfAngleDeg": 23,
+    "stripeLiftM": 0.0016,
     "standingElbow": [0.278, 0.008, 1.025],
     "standingWrist": [0.305, -0.035, 0.795],
     "seatedRestElbow": [0.295, -0.095, 0.855],
@@ -169,15 +169,15 @@
     }
   },
   "materials": {
-    "donnie_cloth_satin_black":  {"colour": [0.018, 0.018, 0.022], "roughness": 0.42, "metallic": 0.0, "sheen": 0.62},
-    "donnie_cloth_satin_cream":  {"colour": [0.820, 0.720, 0.525], "roughness": 0.38, "metallic": 0.0, "sheen": 0.65},
-    "donnie_cloth_rib_black":    {"colour": [0.011, 0.011, 0.013], "roughness": 0.92, "metallic": 0.0, "sheen": 0.24},
+    "donnie_cloth_satin_black":  {"colour": [0.006, 0.006, 0.008], "roughness": 0.36, "metallic": 0.0, "sheen": 0.28},
+    "donnie_cloth_satin_cream":  {"colour": [0.835, 0.705, 0.495], "roughness": 0.34, "metallic": 0.0, "sheen": 0.52},
+    "donnie_cloth_rib_black":    {"colour": [0.008, 0.008, 0.010], "roughness": 0.92, "metallic": 0.0, "sheen": 0.20},
     "donnie_cloth_tee":          {"colour": [0.835, 0.810, 0.765], "roughness": 0.88, "metallic": 0.0, "sheen": 0.18},
     "donnie_cloth_denim":        {"colour": [0.115, 0.225, 0.405], "roughness": 0.90, "metallic": 0.0, "sheen": 0.20},
     "donnie_thread_denim":       {"colour": [0.560, 0.385, 0.145], "roughness": 0.82, "metallic": 0.0, "sheen": 0.10},
     "donnie_leather_sneaker":    {"colour": [0.805, 0.785, 0.745], "roughness": 0.58, "metallic": 0.0, "sheen": 0.08},
     "donnie_metal_chain":        {"colour": [0.860, 0.575, 0.105], "roughness": 0.24, "metallic": 0.95, "sheen": 0.0},
-    "donnie_metal_zipper":       {"colour": [0.710, 0.720, 0.745], "roughness": 0.26, "metallic": 0.92, "sheen": 0.0},
+    "donnie_metal_zipper":       {"colour": [0.240, 0.190, 0.110], "roughness": 0.34, "metallic": 0.88, "sheen": 0.0},
     "donnie_clay_skin":          {"colour": [0.680, 0.395, 0.275], "roughness": 0.78, "metallic": 0.0, "sheen": 0.20},
     "donnie_clay_standin_head":  {"colour": [0.665, 0.385, 0.270], "roughness": 0.80, "metallic": 0.0, "sheen": 0.20}
   },

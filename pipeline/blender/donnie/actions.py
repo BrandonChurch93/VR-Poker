@@ -215,16 +215,15 @@ class Solver:
             hand_dir = _unit(fa_dir * 0.75 + np.array([-sx * 0.15, -0.55, -0.10]) * 0.25)
             aim_bone_world(ha_name, hand_dir, twist_rad=p[sd]["roll"] * 0.55)
 
-            # 3. Fingers: curl around bone-local X axis
+            # 3. Fingers: curl around bone-local +X axis (rotates +Y toward +Z = inward palm normal on both hands)
             gv = p[sd]["grip_vals"]
             for fname in ("thumb", "index", "middle", "ring", "pinky"):
                 c = float(gv[fname])
                 # Progressive curl across the 3 phalanges
-                angles = (c * 0.65, c * 0.85, c * 0.60) if fname != "thumb" else (c * 0.45, c * 0.55, c * 0.40)
+                angles = (c * 0.72, c * 0.92, c * 0.68) if fname != "thumb" else (c * 0.50, c * 0.60, c * 0.45)
                 for idx, ang in enumerate(angles, 1):
                     bname = f"{fname}_{idx}{suf}"
-                    # Curl inward toward palm (negative X in our aligned finger frame)
-                    dq = Quaternion(Vector((1, 0, 0)), ang if sx > 0 else -ang)
+                    dq = Quaternion(Vector((1, 0, 0)), ang)
                     set_local_delta(bname, dq)
 
         return Q
