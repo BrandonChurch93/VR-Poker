@@ -90,3 +90,36 @@ Flags read and left as they were:
 - The things bought from the menu, the gags (`?gag=` is not wired), and a held house card: no preset of `src/capture/presets.ts` presses anything of the shop, so no take shows them. A take read back also draws the menu from the live engine's own state (`engine.menu` in `src/shop/system.ts`), not from `world.shop` of the take: the menu can only be shown open in a night that is stepped, which is how the Stage 4 picture is made.
 - The camera names `sal.seat`, `vince.seat`, `donnie.seat`, `hands.seat`, `shop.things` and `head.close` are named in `src/main.ts` and are not in `src/capture/views.ts` (STATED by the audit, MEASURED by `rg`). The hands picture of Stage 4 uses the free camera of capture instead.
 - `parts/PARTS.json`: see the count of `npm run parts` in Stage 3.
+
+### Code written by the join, not by a unit's builder (for each builder to read)
+
+Line numbers are those of commit `25262a5e542e5e58b71099203209e731fbec5795` (MEASURED, `git diff -U0` and `git show --cc -U0` of the merge commits).
+
+Written new by the join:
+
+| File | Lines | What | Whose unit |
+|---|---|---|---|
+| `src/hands/built.ts` | 1 to 58 (the whole file) | loads the two clay hands of the tier and poses them with `poseClayHand`; hides the stand-in groups | hands |
+| `src/hands/system.ts` | 469 to 490 | `build()`: the stand-in drawer first, then the built hands; one drawer that calls both | hands |
+| `src/scenes/vince/built/shipped.ts` | 6 | `BUILT_FILES_ON_MAIN = true` | Vince |
+| `pipeline/look/bench/whole_game_join1/*.mjs` | whole files | the scripts of the Stage 4 pictures and counts | the join |
+
+Settled by hand in a merge (both sides' lines are inside these ranges; the join chose how they sit together):
+
+| File | Lines | What | Whose units |
+|---|---|---|---|
+| `src/scenes/room/room.ts` | 504 to 518 | `stepRadio`: the room's guards, then the shop's tape block | room, shop |
+| `src/scenes/table/draw.ts` | 7 to 8, 10 to 12 | imports | table, Sal |
+| `src/scenes/table/draw.ts` | 728 to 819 | the draw loop: the table's loop with Sal's `salPropPoses` and `readHoldLPose` carried in | table, Sal |
+| `src/scenes/table/draw.ts` | 835 to 882, 884 to 892, 916 to 951 | Sal's fan of cards in his hand; his glass and its liquid while he sips | table, Sal |
+| `src/scenes/table/glass.ts` | 5 to 8 | imports | table, Sal |
+| `src/scenes/table/index.ts` | 15 to 16, 191 to 214, 237 to 239 | imports; `safeVec3` and `syncSalFan` both kept; `syncSalFan(world, safeTick)` | table, Sal |
+| `src/core/systems.ts` | 13 to 14 | imports | gate branch, shop |
+| `tests/scene.sal.loading.test.ts` | 81 to 83 | one assertion rewritten: both Vince's and Donnie's scene give a drawer | Vince, Donnie |
+| `README.md` | 62 to 70 | the hands' pinch note kept as a line under UNKNOWN | README unit, hands |
+
+## Stage 3: the checks, on `25262a5e542e5e58b71099203209e731fbec5795` (in progress)
+
+- `npx tsc --noEmit`: exit 0 (MEASURED).
+- `npm run build`: exit 1 (MEASURED). Its one failing line: "Build failed: the largest file, assets/men/sal-head.film.glb, is 13.62 MB, over budgets.site.largestFileMb (10)." `dist/` is written all the same: 1,630 files, 163,972,861 bytes (163.97 MB of the 400 MB the build allows); the page and the code it asks for at once, 1.87 MB of 25 MB (the build's own words).
+- `npm test`: started 2:17 PM MT, running.
