@@ -1,0 +1,53 @@
+{
+  "code_commit": "910b4c4ca13b87bd5164ea52e4e1523d61035038",
+  "film_glb": {
+    "size_bytes": 1848604,
+    "size_mb": 1.763,
+    "triangles": 25876,
+    "draws": 9,
+    "inward_lumps": 0,
+    "open_edges": 0,
+    "animations": 33,
+    "interpolation": "STEP",
+    "head_mount": "vince_head_mount",
+    "standin_head": "vince_standin_head",
+    "morph_targets": 0
+  },
+  "rough_glb": {
+    "size_bytes": 1189916,
+    "size_mb": 1.135,
+    "triangles": 8812,
+    "draws": 9,
+    "inward_lumps": 0,
+    "open_edges": 0,
+    "animations": 33,
+    "interpolation": "STEP",
+    "head_mount": "vince_head_mount",
+    "standin_head": "vince_standin_head",
+    "morph_targets": 0
+  },
+  "determinism": {
+    "first": "49057e7665d9b8b3d2fd04abe53672e02930b40ac9c0562cfb1b5e77943187a8",
+    "second": "49057e7665d9b8b3d2fd04abe53672e02930b40ac9c0562cfb1b5e77943187a8",
+    "match": true
+  },
+  "m186_clearances": {
+    "vinceStandingM": 1.8,
+    "fan_hub_xyz": [
+      -0.797,
+      1.916,
+      -0.9
+    ],
+    "fan_lowest_blade_sweep_y_m": 1.8841,
+    "fan_tassel_foot_y_m": 1.7245,
+    "vince_seat_xz": [
+      -0.859,
+      0.0
+    ],
+    "horizontal_distance_seat_to_tassel_m": 0.9021,
+    "vince_seated_crown_y_m": 1.525,
+    "seated_vertical_clearance_below_tassel_m": 0.1995,
+    "standing_vertical_clearance_below_blades_m": 0.0841,
+    "standing_delta_vs_tassel_foot_if_directly_under_m": -0.0755
+  }
+}
