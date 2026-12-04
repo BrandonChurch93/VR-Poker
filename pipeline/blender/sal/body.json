@@ -58,7 +58,7 @@
   "eyeForwardOfHipsM": 0.125,
   "laughBeat": {
     "shoulderTurnDegAtBeat1": 9,
-    "shoulderRiseAtBeat1M": 0.0402,
+    "shoulderRiseAtBeat1M": 0.0433,
     "bones": {
       "shoulder_L": 1.0,
       "shoulder_R": 1.0
@@ -118,43 +118,43 @@
       ],
       [
         0.92,
-        0.28,
+        0.296,
         0.236,
         0.185,
         -0.012,
-        2.6
+        3.2
       ],
       [
         1.04,
-        0.296,
+        0.318,
         0.214,
         0.19,
         -0.025,
-        2.65
+        3.4
       ],
       [
         1.12,
-        0.312,
+        0.324,
         0.168,
         0.18,
         -0.032,
-        2.45
+        3.0
       ],
       [
         1.17,
-        0.298,
-        0.148,
-        0.16,
+        0.308,
+        0.15,
+        0.162,
         -0.03,
-        2.25
+        2.35
       ],
       [
         1.21,
-        0.244,
-        0.138,
-        0.147,
+        0.254,
+        0.14,
+        0.148,
         -0.022,
-        2.1
+        2.15
       ],
       [
         1.242,
@@ -249,24 +249,24 @@
     },
     "chestPocket": {
       "x": [
-        0.196,
-        0.264
+        0.24,
+        0.3
       ],
       "z": [
-        0.996,
-        1.018
+        1.008,
+        1.024
       ]
     },
     "square": {
       "x": [
-        0.202,
-        0.252
+        0.244,
+        0.294
       ],
       "z": [
-        1.004,
-        1.018
+        1.014,
+        1.024
       ],
-      "peakM": 0.046,
+      "peakM": 0.042,
       "peaks": 1
     },
     "frontButtonsZ": [
@@ -333,17 +333,17 @@
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.034,
-      "outerDeg": 56,
-      "closeFromDeg": 44,
-      "outerNote": "Call 252 (M162 pt 5): soft, thick, long, rounded hanging collar leaves matching P1/F1/V1, clear of head BVH.",
-      "pointX": 0.086,
-      "pointZ": 1.084,
+      "innerTopX": 0.044,
+      "outerDeg": 46,
+      "closeFromDeg": 40,
+      "outerNote": "Soft, thick, pillowed rounded hanging collar leaves matching V1/P1, radially clear of neckband and head BVH.",
+      "pointX": 0.088,
+      "pointZ": 1.088,
       "innerX": 0.056,
-      "innerZ": 1.124,
+      "innerZ": 1.118,
       "overLapelM": 0.002,
-      "rollM": 0.016,
-      "thickM": 0.0085,
+      "rollM": 0.018,
+      "thickM": 0.011,
       "outerTopX": 0.104
     },
     "cuffRadiusM": 0.049,
@@ -354,10 +354,10 @@
     "knotNote": "Call 252 (M162 pt 4): broad Windsor knot with 3D diagonal knot wrap, deep central dimple, and broad blade running down under lowered waistcoat V (~row 842).",
     "knotSquareness": 2.3,
     "neckband": {
-      "fromDeg": 14,
-      "toDeg": 44,
-      "heightM": 0.014,
-      "thickM": 0.005
+      "fromDeg": 12,
+      "toDeg": 42,
+      "heightM": 0.011,
+      "thickM": 0.0036
     },
     "bodyColour": [
       0.42,
@@ -499,9 +499,9 @@
   },
   "arm": {
     "shoulder": [
-      0.296,
+      0.316,
       -0.008,
-      1.112
+      1.096
     ],
     "upperM": 0.295,
     "foreM": 0.25,
@@ -516,13 +516,14 @@
       -0.991
     ],
     "sleeveR": [
-      0.082,
-      0.078,
+      0.07,
+      0.071,
       0.054
     ],
     "sleeveCapPad": {
-      "note": "Call 252 (M162 pt 1 & 7): smooth continuous shoulder-to-sleeve slope with no cap step.",
-      "power": 1.7,
+      "note": "Smooth continuous shoulder-to-sleeve slope with no cap step and gentle inner-armhole tuck for open chest span.",
+      "power": 1.8,
+      "innerTuckM": 0.012,
       "profile": [
         [
           -0.03,
@@ -530,22 +531,22 @@
         ],
         [
           0.0,
-          0.006
+          0.0
         ],
         [
-          0.04,
-          0.011
+          0.045,
+          0.002
         ],
         [
-          0.085,
-          0.008
+          0.095,
+          0.002
         ],
         [
-          0.135,
-          0.003
+          0.145,
+          0.001
         ],
         [
-          0.175,
+          0.18,
           0.0
         ]
       ]

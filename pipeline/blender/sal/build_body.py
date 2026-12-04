@@ -547,18 +547,19 @@ def build_trunk_clothes():
     P = lap(P)
     grid(jk, P, wgrid(P), thick=F['thickM'], out=(0.3, -1, 0), mirror=True)
     Q = J['chestPocket']
-    nx_q = max(4, int(7 * DENS))
+    nx_q = max(6, int(10 * DENS))
     P = []
-    for vz in (0.0, 1.0):
+    for vz in (0.0, 0.5, 1.0):
         row = []
         for i in range(nx_q):
             u = i / (nx_q - 1)
             x = Q['x'][0] + u * (Q['x'][1] - Q['x'][0])
-            z = Q['z'][0] + vz * (Q['z'][1] - Q['z'][0]) + 0.007 * u
-            # flush crisp welt embedded 0.5 mm into chest panel (thick=0.0050) so zero dark gap appears underneath
-            row.append(front_pt(x, z, off + 0.0045))
+            z = Q['z'][0] + vz * (Q['z'][1] - Q['z'][0]) + 0.008 * u
+            # snug angled welt embedded cleanly into chest panel so zero dark shadow gap appears underneath
+            bulge = 0.0004 * math.sin(math.pi * vz)
+            row.append(front_pt(x, z, off + 0.0038 + bulge))
         P.append(row)
-    grid(jk, P, wgrid(P), thick=0.0050, out=(0.3, -1, 0))
+    grid(jk, P, wgrid(P), thick=0.0046, out=(0.3, -1, 0))
     # ---- seams as raised welts: the middle of the back, the two sides (side seam ends below the armhole)
     sw, sh = J['seamM']
     for a_seam, mir, z_end in ((math.pi / 2, False, J['topZ'] - 0.03), (0.0, True, 1.12)):
@@ -569,30 +570,31 @@ def build_trunk_clothes():
             P.append([trunk_pt(a_seam - da, z, off + 0.0003), trunk_pt(a_seam, z, off + sh), trunk_pt(a_seam + da, z, off + 0.0003)])
         P = lap(P)
         grid(jk, P, wgrid(P), out=(math.cos(a_seam), math.sin(a_seam), 0), mirror=mir)
-    # ---- pocket square: crisp folded pink triangle seated cleanly inside the flush breast pocket welt
+    # ---- pocket square: broad softly rounded cream hill/mound emerging cleanly from behind the breast-pocket welt
     sq = part('sal_pocket_square')
     S = J['square']
-    nx = max(7, int(13 * DENS))
+    nx = max(12, int(18 * DENS))
     P = []
-    for v in (0.0, 0.30, 0.65, 1.0):
+    for v in (0.0, 0.20, 0.45, 0.72, 0.90, 1.0):
         row = []
         for i in range(nx):
             u = i / (nx - 1)
             x = S['x'][0] + u * (S['x'][1] - S['x'][0])
-            tilt = 0.0065 * u
+            tilt = 0.008 * u
             if S['peaks'] == 1:
-                # crisp folded triangle with gentle off-center peak matching V1
-                u_s = (u / 0.46) if u < 0.46 else ((1.0 - u) / 0.54)
-                arch = (max(0.0, u_s) ** 0.85) * (math.sin(math.pi * u) ** 0.30)
+                # broad softly rounded hill/mound peaking gently left of center (matching V1)
+                u_warp = u ** 0.92
+                arch = math.sin(math.pi * u_warp) ** 1.15
             else:
                 arch = abs(math.sin(math.pi * S['peaks'] * u + 0.6))
             top = S['z'][1] + tilt + S['peakM'] * arch
             z = S['z'][0] + tilt + v * (top - (S['z'][0] + tilt))
-            # base (v=0) sits at off+0.0030 cleanly BEHIND the welt (off+0.0045); upper fold rises out of pocket slit
-            depth_off = off + 0.0030 + 0.0035 * (v ** 0.70)
+            # base (v=0) tucks cleanly BEHIND the welt (off+0.0038); mound puffs gently then hugs chest at rim (no gap)
+            puff = 0.0032 * math.sin(math.pi * (v ** 0.75)) * (0.35 + 0.65 * arch)
+            depth_off = off + 0.0012 + puff + 0.0006 * v
             row.append(front_pt(x, z, depth_off))
         P.append(row)
-    grid(sq, P, wgrid(P), thick=0.0030, out=(0.3, -1, 0))
+    grid(sq, P, wgrid(P), thick=0.0026, out=(0.3, -1, 0))
 
     # ---- waistcoat: two front panels that meet at the buttons, a V at the top, two points at the hem
     wc = part('sal_waistcoat')
@@ -847,13 +849,13 @@ def build_trunk_clothes():
             P.append(row)
             Wf.append(wrow)
         grid(sh_, P, Wf, thick=0.002, out=(0, 0, 1))
-    # ---- two collar leaves: soft, thick, long, rounded hanging leaves (P1/F1/V1), outer offset clear of head BVH
+    # ---- two collar leaves: soft, thick, softly rounded pillowed collar points (V1/P1), radially clear of neckband & head BVH
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
-    roll_m = Lf.get('rollM', 0.014)
-    leaf_thick = Lf.get('thickM', 0.008)
-    nu, nv = max(24, int(28 * DENS)), max(14, int(18 * DENS))
+    roll_m = Lf.get('rollM', 0.018)
+    leaf_thick = Lf.get('thickM', 0.010)
+    nu, nv = max(24, int(28 * DENS)), max(16, int(20 * DENS))
     P = []
     th_leaf = []
     for jv in range(nv + 1):
@@ -863,32 +865,43 @@ def build_trunk_clothes():
         for iu in range(nu + 1):
             u = iu / nu
             a_u = a_in + (a_out - a_in) * u
-            # Place outer surface well outside the collar band (>= leaf_thick + 0.0025) so the inner face
-            # never pushes inward through the collar band into the head's neck/jaw BVH (0 shirt-in-head).
-            top = collar_pt(a_u, rim_z(a_u) + 0.0025, leaf_thick + 0.0030)
-            # Soft rounded hanging leaf contour: curves smoothly from inner throat to a broad rounded tip
-            # around u=0.55 and rolls cleanly back into the collar stand at u=1.0 (covering side neckband)
-            w_belly = math.sin(math.pi * (u ** 0.85)) ** 1.05
-            w_end = smooth((u - 0.68) / 0.32)
-            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (u ** 0.85)
-            bz = Lf['innerZ'] * (1.0 - w_belly) + Lf['pointZ'] * w_belly
-            # sit cleanly IN FRONT of the upper lapel & side neckband so zero poke-through notches appear
-            bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0125)
-            bot_side = collar_pt(a_u, rim_z(a_u) - 0.004, leaf_thick + 0.0055)
+            # Outer surface sits well outside the collar band & tie neckband (>= leaf_thick + 0.0075) at ALL v
+            # so the inner face never clips the tie neckband (outer <= 0.0046) or head BVH (0 shirt-in-head).
+            top = collar_pt(a_u, rim_z(a_u) + 0.0030, leaf_thick + 0.0075)
+            # Broad, softly rounded pillowed collar point contour (no sharp flat triangle)
+            w_tip = math.sin(math.pi * (u ** 0.78)) ** 0.72
+            w_end = smooth((u - 0.72) / 0.28)
+            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (u ** 0.80)
+            bz = Lf['innerZ'] * (1.0 - w_tip) + Lf['pointZ'] * w_tip
+            # Sit cleanly IN FRONT of the upper lapel & side neckband so zero clipping shards appear
+            bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0155)
+            bot_side = collar_pt(a_u, rim_z(a_u) - 0.022, leaf_thick + 0.0090)
             bot = bot_front * (1.0 - w_end) + bot_side * w_end
             q = np.array(top + (bot - top) * v, dtype=float)
             # Drape smoothly OVER the convex upper chest/lapel surface at every (u,v)
-            y_surf = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0115)[1]
+            y_surf = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0145)[1]
             q[1] = min(q[1], y_surf)
-            # plump, softly rounded pillowed fold along the leaf
-            roll_prof = math.sin(math.pi * (v ** 0.78)) * (0.40 + 0.60 * math.sin(math.pi * u))
-            q[1] -= roll_m * roll_prof * (1.0 - 0.55 * w_end)
-            q[2] += 0.0035 * math.sin(math.pi * v) * (1.0 - 0.55 * w_end)
+            # Plump, softly rounded pillowed roll arching over the tie neckband, with soft inward tip curl
+            roll_prof = math.sin(math.pi * (v ** 0.70)) * (0.45 + 0.55 * math.sin(math.pi * u))
+            q[1] -= roll_m * roll_prof * (1.0 - 0.45 * w_end)
+            q[1] += 0.0030 * smooth((v - 0.75) / 0.25) * (1.0 - w_end)
+            q[2] += 0.0040 * math.sin(math.pi * v) * (1.0 - 0.45 * w_end)
+            # Uniform radial clearance floor over collar band + tie neckband (outer neckband <= 0.0046):
+            # guarantees inner face of collar leaf stays >= 0.0075 outside collar band at every (u, v).
+            edge_u = math.sin(math.pi * u) ** 0.28
+            edge_v = math.sin(math.pi * v) ** 0.28
+            th_uv = leaf_thick * (0.48 + 0.52 * edge_u * edge_v)
+            dv_xy = q[:2] - np.array([0.0, NECK_C])
+            r_cur = float(np.hypot(*dv_xy))
+            if r_cur > 1e-6:
+                a_q = math.atan2(dv_xy[1], dv_xy[0])
+                cb_xy = collar_pt(a_q, min(q[2], rim_z(a_q)), 0.0)[:2] - np.array([0.0, NECK_C])
+                r_band = float(np.hypot(*cb_xy))
+                r_min = r_band + th_uv + 0.0075
+                if r_cur < r_min:
+                    q[:2] = np.array([0.0, NECK_C]) + dv_xy * (r_min / r_cur)
             row.append(q)
-            # Softly pillowed thickness tapering smoothly to rounded edges (no hard stepped paper edge)
-            edge_u = math.sin(math.pi * u) ** 0.35
-            edge_v = math.sin(math.pi * v) ** 0.35
-            th_row.append(leaf_thick * (0.35 + 0.65 * edge_u * edge_v))
+            th_row.append(th_uv)
         P.append(row)
         th_leaf.append(th_row)
     grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=th_leaf, out=(0, -1, 0.25), mirror=True)
@@ -921,20 +934,24 @@ def build_trunk_clothes():
         cfront = NECK_C - cry * (1.0 + cwide * max(0.0, 1.0 - (z + DZ - cbase) / (ctop - cbase)))
         y0 = min(fy, cfront) if z + DZ >= cbase - 0.015 else fy
         # tuck the lower blade cleanly BEHIND the waistcoat V-opening so the V closes cleanly over the tie
-        tuck = smooth((B['waistcoat']['vFromZ'] + 0.048 - z) / 0.045)
-        wc_inner_y = front_pt(0.0, z, LAY['waistcoat'][0] - LAY['waistcoat'][1] - 0.0022)[1]
-        y_free = y0 - ry - 0.001
-        y_tucked = wc_inner_y + ry
+        tuck = smooth((B['waistcoat']['vFromZ'] + 0.113 - z) / 0.060) if not is_knot else 0.0
+        ry_eff = ry * (1.0 - 0.45 * tuck) if not is_knot else ry
+        wc_inner_y = front_pt(0.0, z, LAY['waistcoat'][0] - LAY['waistcoat'][1] - 0.0032)[1]
+        y_free = y0 - ry_eff - 0.001
+        y_tucked = wc_inner_y + ry_eff
         c = np.array([0.0, y_free * (1.0 - tuck) + y_tucked * tuck, z + DZ])
         cen.append(c)
         e_st = knot_e if is_knot else 2.6
-        tie_st.append((z_raw, c, rx, ry, e_st, is_knot))
+        tie_st.append((z_raw, c, rx, ry_eff, e_st, is_knot))
         ring = []
         for i in range(ni):
             ang = 2 * math.pi * i / ni
             sx_a, sy_a = sup(ang, e_st)
             dx = rx * sx_a
-            dy = ry * sy_a
+            dy = ry_eff * sy_a
+            # Curve the tie blade along the convex chest surface so outer blade edges never poke past the waistcoat V
+            if not is_knot:
+                dy += front_pt(dx, z, LAY['shirt'][0])[1] - fy
             shade = 1.0
             # Sculpted central dimple & flanking lobes right below the knot (front face: sy_a < 0)
             if Dim and sy_a < 0.0:
@@ -1037,9 +1054,9 @@ def build_trunk_clothes():
         for ju in range(nb_nu + 1):
             u = ju / nb_nu
             a_u = a_nb0 + (a_nb1 - a_nb0) * u
-            z_u = (knot_top_z - 0.007) + 0.012 * smooth(u)
-            z_u = min(z_u, rim_z(a_u) - nb_h - 0.004)
-            c_u = collar_pt(a_u, z_u, 0.009 * (1.0 - 0.45 * u))
+            z_u = (knot_top_z - 0.010) + 0.006 * smooth(u)
+            z_u = min(z_u, rim_z(a_u) - nb_h - 0.009)
+            c_u = collar_pt(a_u, z_u, 0.0028 * (1.0 - 0.15 * u))
             rad = nrm(np.array([math.cos(a_u), math.sin(a_u), 0.0]))
             up = np.array([0.0, 0.0, 1.0])
             cnb.append(c_u)
@@ -1268,12 +1285,18 @@ def build_arms():
         cp_s = [pt[0] for pt in cap_cfg['profile']]
         cp_v = [pt[1] for pt in cap_cfg['profile']]
         cp_pow = float(cap_cfg.get('power', 1.2))
-        def cap_pad(s, a, _s=cp_s, _v=cp_v, _p=cp_pow):
+        inner_tuck = float(cap_cfg.get('innerTuckM', 0.0))
+        def cap_pad(s, a, _s=cp_s, _v=cp_v, _p=cp_pow, _it=inner_tuck):
             # outward shoulder cap padding (-v side: sin(a) < 0)
             out = -math.sin(a)
             if out > 0.0:
                 amp = float(np.interp(s, _s, _v, left=0.0, right=0.0))
                 return amp * (out ** _p)
+            # gentle inner-armhole tuck (+v side: sin(a) > 0) so upper sleeve clears the open chest panel
+            if _it > 0.0 and out < 0.0 and -0.025 < s < 0.175:
+                in_w = (-out) ** 1.3
+                s_w = math.sin(math.pi * (s + 0.025) / 0.200)
+                return -_it * in_w * max(0.0, s_w)
             return 0.0
 
     def elbow_crease(s, a, _l1=l1):
