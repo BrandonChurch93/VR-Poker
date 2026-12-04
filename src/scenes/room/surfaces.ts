@@ -655,10 +655,11 @@ float wallShortCrack(vec2 uv) {
     }
     diffuseColor.rgb *= vec3(1.0 - propAO * 0.94, 1.0 - propAO * 1.00, 1.0 - propAO * 1.08);
 
-    // M168 Call 258(d): Strip wall peel, dado band, and stain blotches from the alcove behind the doorway
+    // M168 Call 258(d) / M178 Call 271: Strip wall peel, dado band, and stain blotches from the alcove behind the doorway
     // (wRoom.z < zBack - 0.18) in the room's own material while keeping config/look.json and main walls untouched.
     if (wRoom.z < zBack - 0.18) {
-      diffuseColor.rgb = diffuse * (1.0 + 0.015 * mottleMed);
+      float alcoveMottle = (wallFbm3(wallUV * 3.1 + vec2(4.2, -1.7)) - 0.5) * 2.0;
+      diffuseColor.rgb = diffuse * (1.0 + 0.015 * alcoveMottle);
       wDH = vec2(0.0);
     }
 
