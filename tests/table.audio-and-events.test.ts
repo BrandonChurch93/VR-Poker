@@ -341,18 +341,31 @@ describe("Pass 18: Table & Props spatial audio placement, gain/rate bounds & sou
     expect(hasWorldCooldownState).toBe(true);
     expect(() => JSON.stringify(res.world.things)).not.toThrow();
 
-    // Verify src/scenes/table/ introduces zero side-WeakMap cooldown/audio state (kit/03-METHOD.md);
-    // only the pre-existing read-only `seen` cache in things.ts uses WeakMap.
+    // Verify src/scenes/table/ introduces zero side-WeakMap cooldown/audio state (kit/03-METHOD.md).
+    // A WeakMap is allowed only by name, and only made once when its module loads (a line that starts
+    // in column 0 with `const <name> = new WeakMap`), never inside a function (per call, per build or
+    // per frame). The names: the table's own read-only `seen` cache in things.ts, and Sal's
+    // `grabHoldCache` in draw.ts (his hold pose at the grab row, kept per built Sal; ruled by the lead
+    // on Dec 4, 2026, 3:47 PM MT). `seen` must be there; `grabHoldCache` is there only on a tree
+    // that carries Sal's scene.
+    const ALLOWED_WEAKMAPS: Record<string, string> = { seen: "things.ts", grabHoldCache: "draw.ts" };
     const tableDir = join(process.cwd(), "src", "scenes", "table");
-    const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts"));
+    const tsFiles = readdirSync(tableDir).filter((f) => f.endsWith(".ts")).sort();
     const weakMapDecls: string[] = [];
+    const notAllowed: string[] = [];
     for (const file of tsFiles) {
       const src = readFileSync(join(tableDir, file), "utf8");
-      for (const line of src.split("\n")) {
-        if (/new\s+WeakMap\b/.test(line)) weakMapDecls.push(`${file}:${line.trim()}`);
-      }
+      src.split("\n").forEach((line, i) => {
+        if (!/new\s+WeakMap\b/.test(line)) return;
+        const atModuleLevel = /^(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*new\s+WeakMap\b/.exec(line);
+        const name = atModuleLevel?.[1];
+        if (name !== undefined && ALLOWED_WEAKMAPS[name] === file) weakMapDecls.push(`${file}:${name}`);
+        else notAllowed.push(`${file}:${i + 1}:${line.trim()}`);
+      });
     }
-    expect(weakMapDecls).toEqual(["things.ts:const seen = new WeakMap<ThingsSlice, Seen>();"]);
+    expect(notAllowed, "a WeakMap in src/scenes/table/ that is not a named, module-level one").toEqual([]);
+    expect(weakMapDecls).toContain("things.ts:seen");
+    expect(new Set(weakMapDecls).size, "each named map made once").toBe(weakMapDecls.length);
   });
 
   it("distinct collision targets are not suppressed by per-surface cooldown and floor left_table resets when prop returns to table", () => {

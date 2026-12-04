@@ -53,7 +53,7 @@ MEASURED, same machine and method as above. `src/scenes/table/draw.ts`, `outerSi
   2 or 4; no normal maps; no shadows from the small things; the order the table is drawn in; drawing
   the table before the room.
 
-## Dec 4, 2026, 3:36 PM MT: the context-loss file alone, on 4eb0edcf
+## Dec 4, 2026, 3:32 PM MT: the context-loss file alone, on 4eb0edcf
 
 MEASURED: `npx vitest run tests/page.contextlost.test.ts`: 3 passed of 3, 609.82 s. Case 1: 161.7 s,
 case 2: 161.1 s (182 s each on the merge), case 3: 237.3 s of its 240 s (over 240 s on the merge).
@@ -68,3 +68,24 @@ found that leaves the picture as it is.
 
 The build crop boxes in `crops.json` are now set on the build's own `room.v1` still. The glass crop of
 the build is the glass at the left seat, because the hands at rest cover the player's glass.
+
+## Dec 4, 2026, 3:48 PM MT: pass 19 proofs; the lead's two meeting points
+
+Pass 19 proofs are in `pipeline/look/bench/table_pass19/` (proof commit `ba60b5ed`, drawn from clean
+`d1d66b70`).
+
+Point (a), the WeakMap test (`tests/table.audio-and-events.test.ts`): it now allows a named list, each
+made at module level: `seen` in `things.ts` and `grabHoldCache` in `draw.ts`; any other `new WeakMap`
+in `src/scenes/table/`, or one of those two inside a function, fails. MEASURED: on this branch 4 passed
+of 4 (one map). On the join `e7ed1b71` as it stands 1 failed (it names `draw.ts:810`, the map made
+inside `buildTable`). On the join with that one line moved to module level (scratch, not pushed)
+4 passed of 4 (two maps).
+
+Point (b), read tick by tick with a copy of the hands' test that writes the card's state each tick
+(scratch, `/tmp/wg`). MEASURED: the test aims the hand at the card's place of that tick, every tick, so
+the hand chases the card. Tick 0: the hand steps 0.085 m in one tick and the card takes its speed,
+5.07 m/s (both trees). On `main`'s table code the card stops dead at the felt's edge on tick 16; on
+this branch it slides along the edge, the hand takes it on tick 25 while both move, and lets it go on
+tick 28 with its middle at radius 0.520 m, 3 mm past the felt's 0.517 m: it rests `on: rail`. Tick
+200: the hand steps 0.96 m in one tick to the card on the far rail; the push is the step times 60,
+clamped to `SIM.maxSpeed` 18: the card leaves at 17.84 m/s with nothing between the rail and the room.
