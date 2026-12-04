@@ -137,8 +137,8 @@ def make_clay_stipple_normal_image(size=512):
     u = 2.0 * np.pi * x / size
     v = 2.0 * np.pi * y / size
     h = np.zeros((size, size), dtype=np.float64)
-    # fine clay stipple (subtle micro-texture readable at 2x, without low-frequency lumps)
-    for freqs, amp in [((13, 19, 27), 0.22), ((41, 53, 67), 0.32), ((89, 113, 139), 0.30)]:
+    # fine hand-tooled clay micro-grain (subtle organic pores/stipple readable at 1x & 2x like F1, without harsh noise)
+    for freqs, amp in [((8, 13, 19), 0.28), ((27, 37, 51), 0.34), ((71, 93, 117), 0.24)]:
         for f in freqs:
             for _ in range(3):
                 kx = int(rng.integers(-f, f + 1))
@@ -148,13 +148,13 @@ def make_clay_stipple_normal_image(size=512):
                 ph = float(rng.uniform(0.0, 2.0 * np.pi))
                 h += (amp / (3.0 * len(freqs))) * np.sin(kx * u + ky * v + ph)
     # fine clay grain stipple (lightly smoothed)
-    grain = rng.normal(0.0, 0.24, (size, size))
+    grain = rng.normal(0.0, 0.26, (size, size))
     grain = (grain + np.roll(grain, 1, 0) + np.roll(grain, -1, 0) + np.roll(grain, 1, 1) + np.roll(grain, -1, 1)) / 5.0
     h += grain
     h /= max(float(np.std(h)), 1e-6)
     gx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5
     gy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5
-    strength = 0.28
+    strength = 0.34
     nx = -gx * strength
     ny = -gy * strength
     nz = np.ones_like(nx)
@@ -827,7 +827,9 @@ def make(levels):
         H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
     if MAN == "Sal":
-        # M158 (Call 249 Try 1): attach Step (B) exact ears & combed hair mass + Step (D) 3D brow slabs
+        # M158/M160 (Call 251 Try 1 P4): build unified horseshoe hair against pure skull skin first (zero ear interference),
+        # then attach exact icosphere clay ears, 3D brow slabs, and unified combed hair mass
+        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"])
         ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
         add_points(H, ev, ep, "skin", edeltas)
@@ -835,10 +837,9 @@ def make(levels):
         bv, bp, bc, bdeltas = SAL232.build_sal_brows_mesh(H["verts"], H["part"], H["shapes"], rough=False)
         add_points(H, bv, bp, "skin", bdeltas)
         H["colour"] = np.vstack([H["colour"], bc])
-        hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False)
         add_points(H, hv, hp, "skin", hdeltas)
         H["colour"] = np.vstack([H["colour"], hc])
-        REC["notes"].append(f"call249_try1: attached Step (B) exact ears ({len(ev)} pts), Step (D) brows ({len(bv)} pts), and combed Step (B) hair mass ({len(hv)} pts)")
+        REC["notes"].append(f"call249_try1_p4: attached ears ({len(ev)} pts), brows ({len(bv)} pts), and unified horseshoe hair ({len(hv)} pts)")
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")
@@ -1390,13 +1391,13 @@ def build_objects(H, names, one_material=False, extra=None):
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
         mats = [clay("clay_head", CLAY["skin"], vertex_colour=True, rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
-                     normal_img=stipple_img, normal_strength=0.42, normal_scale=12.5)]
+                     normal_img=stipple_img, normal_strength=0.50, normal_scale=6.5)]
     else:
         mats = [clay("clay_" + p, CLAY[p], vertex_colour=(p == "skin"),
                      rough=(skin_rough if p == "skin" else 0.8),
                      coat=(skin_coat if p == "skin" else 0.0),
                      coat_rough=(skin_coat_rough if p == "skin" else 0.05),
-                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.42, normal_scale=12.5) for p in order]
+                     normal_img=(stipple_img if p == "skin" else None), normal_strength=0.50, normal_scale=6.5) for p in order]
     head = new_object("head", H["verts"], H["polys"], H["uvs"], mats, [0 if one_material else order.index(H["part"][p[0]]) for p in H["polys"]])
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())

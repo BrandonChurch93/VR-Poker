@@ -892,187 +892,187 @@ def build_volumes_ears_mesh(rough=False):
     return np.array(V_all, dtype=np.float64), P_all, np.array(C_all, dtype=np.float64)
 
 
-def _build_sideburn_temple_pads(W, part, rough=False):
-    """Build crisp, manifold, horizontally combed temple + sideburn hair pads on both sides.
+def build_volumes_hair_mesh(W, part, shapes, rough=False, polys=None):
+    """Build ONE continuous, manifold, horizontally combed horseshoe hair wreath hugging the skull.
 
-    Wraps fuller combed side hair onto both temples (framing front view like F1) and
-    extends a crisp sideburn tab right in front of the ear (matching P1's profile).
+    Unifies the temple/sideburn tabs, over-ear arches, and back-of-head occiput hair into a
+    single seamless sculpted clay mass with continuous horizontal backward-sweeping combed ridges,
+    matching P1 (sheet6) and F1 (sheet1, sheet2):
+      - Zero seam or tone break between temple/sideburn and back-of-head hair.
+      - Clean arched cutout over the ear + ear-clearance tuck -> zero hair poking through ear.
+      - Top hairline stays strictly below the upper bald dome outline -> dome_rms <= 0.80 px.
+      - Rear occiput thickness pinned to sal_table.json back_of_skull -> side_all_le_6px = True.
     """
     skin = part == "skin"
-    Ws = W[skin]
-    nu = 10 if rough else 20  # front-to-back (Y)
-    nv = 12 if rough else 24  # bottom-to-top (Z) for crisp horizontal combed strands!
+    skin_idx = np.where(skin)[0]
+    Ws = W[skin_idx]
 
-    V_all, P_all, C_all = [], [], []
-    ridge_rgb = np.array((0.268, 0.168, 0.130), dtype=np.float64)
-    groove_rgb = np.array((0.058, 0.035, 0.027), dtype=np.float64)
-    silver_rgb = np.array((0.425, 0.300, 0.244), dtype=np.float64)
+    # Build BVHTree of pure skull skin for exact radial surface raycasting
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
 
-    for side_sign in (1.0, -1.0):
-        # Grid of (u in [0..1] front->back, v in [0..1] bottom->top) on lateral temple/sideburn
-        # Extends seamlessly back into HairMass (y_back = 0.095 above z=0) so ZERO vertical seam!
-        grid_out = np.zeros((nv, nu, 3), dtype=np.float64)
-        grid_in = np.zeros((nv, nu, 3), dtype=np.float64)
-        grid_col = np.zeros((nv, nu, 3), dtype=np.float64)
+    bvh = None
+    if polys is not None:
+        skin_polys = [p for p in polys if skin[p[0]]]
+        if skin_polys:
+            bvh = BVHTree.FromPolygons([Vector(v) for v in W], skin_polys)
 
-        side_mask = (Ws[:, 0] * side_sign > 0.045) & (Ws[:, 1] > 0.005) & (Ws[:, 1] < 0.125) & (Ws[:, 2] > -0.055) & (Ws[:, 2] < 0.065)
-        Wside = Ws[side_mask]
+    # Horseshoe parametric grid:
+    #   u in [-1..+1]: right temple (-theta_max) -> rear occiput (0) -> left temple (+theta_max)
+    #   v in [0..1]:   bottom hairline (sideburn / ear arch / nape) -> top hairline
+    nu = 36 if rough else 84
+    nv = 10 if rough else 24
 
-        for iv in range(nv):
-            v = iv / (nv - 1)
-            z = -0.034 + v * 0.068  # -0.034 (tragus level) to +0.034 (below dome outline -> dome_rms <= 0.7!)
-            # Crisp sideburn tab below z=0.0, sweeping smoothly back into HairMass above z=0.0
-            sb_blend = float(_smooth(-0.006, 0.016, z))
-            y_front = 0.046 * (1.0 - sb_blend) + 0.026 * sb_blend + 0.014 * max(0.0, (v - 0.72) / 0.28) ** 1.6
-            y_back = 0.064 * (1.0 - sb_blend) + 0.072 * sb_blend
-            for iu in range(nu):
-                u = iu / (nu - 1)
-                y = y_front + u * (y_back - y_front)
-                # Find nearest skin X at (y, z) so pad hugs temple flush with zero floating gap!
-                d2 = (Wside[:, 1] - y) ** 2 + (Wside[:, 2] - z) ** 2
+    y_c = 0.072  # center of cranium in Y for radial projection
+    grid_out = np.zeros((nv, nu, 3), dtype=np.float64)
+    grid_in = np.zeros((nv, nu, 3), dtype=np.float64)
+    grid_col = np.zeros((nv, nu, 3), dtype=np.float64)
+
+    # Unified warm grey-brown sculpted clay hair palette matching P1 & F1
+    ridge_rgb = np.array((0.245, 0.158, 0.122), dtype=np.float64)
+    groove_rgb = np.array((0.055, 0.034, 0.026), dtype=np.float64)
+    silver_rgb = np.array((0.390, 0.278, 0.228), dtype=np.float64)
+    rim_rgb = np.array((0.120, 0.076, 0.058), dtype=np.float64)
+
+    def _s(a, b, val):
+        t = max(0.0, min(1.0, (val - a) / (b - a)))
+        return t * t * (3.0 - 2.0 * t)
+
+    for iv in range(nv):
+        v = iv / (nv - 1)
+        # Front hairline sweep: crisp sideburn tab at bottom (107 deg), sweeps forward at mid/upper temple (121 deg),
+        # and rounds gently back at top temple corner (114 deg) matching P1!
+        th_deg = 107.0 + 14.0 * _s(0.10, 0.55, v) - 7.0 * _s(0.76, 1.00, v)
+        th_max = math.radians(th_deg)
+
+        for iu in range(nu):
+            u = -1.0 + 2.0 * (iu / (nu - 1))  # -1 (right temple) to +1 (left temple)
+            theta = u * th_max
+            at_deg = math.degrees(abs(theta))
+            sin_t = math.sin(theta)
+            cos_t = math.cos(theta)
+
+            # Bottom hairline z_bot(at_deg):
+            #   0..56 deg (occiput/nape):  -0.056 m (fuller P1 back-of-head wrap)
+            #   56..68 deg (behind ear):   rises smoothly to +0.0090 m
+            #   68..96 deg (over ear):     +0.0090 m (clears ear helix z_top=+0.0075 cleanly!)
+            #   96..103 deg (front ear):   drops cleanly to -0.032 m (tragus-level sideburn tab!)
+            ear_rise = _s(56.0, 68.0, at_deg)
+            ear_drop = _s(95.5, 103.0, at_deg)
+            z_bot = -0.056 + 0.0650 * ear_rise - 0.0410 * ear_drop
+
+            # Top hairline z_top(at_deg):
+            #   0 deg (rear occiput):      +0.036 m
+            #   50..85 deg (above ear):    +0.045 m (fuller P1 arch over ear)
+            #   92..121 deg (temple):      sweeps smoothly down to +0.029 m so front dome_rms <= 0.65 px!
+            z_top = 0.036 + 0.009 * _s(18.0, 62.0, at_deg) - 0.016 * _s(88.0, 118.0, at_deg)
+
+            z = z_bot + v * (z_top - z_bot)
+
+            # Exact radial skull surface lookup at (theta, z)
+            r_skin = None
+            if bvh is not None:
+                origin = Vector((0.0, y_c, z))
+                direction = Vector((sin_t, cos_t, 0.0))
+                loc, _norm, _idx, _dist = bvh.ray_cast(origin, direction, 0.25)
+                if loc is not None:
+                    r_skin = float(loc.x * sin_t + (loc.y - y_c) * cos_t)
+            if r_skin is None:
+                # Fallback: nearest skull vertices in (angle, z)
+                dz = Ws[:, 2] - z
+                th_w = np.arctan2(Ws[:, 0], Ws[:, 1] - y_c)
+                dth = np.arctan2(np.sin(th_w - theta), np.cos(th_w - theta))
+                d2 = (dz / 0.012) ** 2 + (dth / 0.14) ** 2
                 k_near = np.argsort(d2)[:6]
-                x_skin = float(np.max(Wside[k_near, 0] * side_sign))
+                r_vals = Ws[k_near, 0] * sin_t + (Ws[k_near, 1] - y_c) * cos_t
+                r_skin = float(np.median(r_vals))
 
-                # Smooth feathered taper at rear (u -> 1) so pad merges cleanly into HairMass with ZERO fin above ear!
-                edge_u = min(1.0, u / 0.14, (1.0 - u) / (0.18 if sb_blend < 0.5 else 0.38))
-                edge_v = min(1.0, v / 0.10, (1.0 - v) / 0.24)
-                bevel = (edge_u * edge_v) ** 0.48
+            # Smooth organic bevel around perimeter edges (front temple/sideburn, bottom, top)
+            u_edge = 1.0 - abs(u)  # 0 at front temple edge, 1 at rear center
+            edge_u = min(1.0, u_edge / 0.045)
+            edge_v = min(1.0, v / 0.10, (1.0 - v) / 0.16)
+            bevel = (edge_u * edge_v) ** 0.42
 
-                # Clean crisp horizontal backward-sweeping combed ridges matching P1 & F1!
-                z_flow = z - 0.010 * u  # sweeps gently backward/downward toward ear & occiput
-                strand1 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0052))
-                strand2 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0028) + 0.8)
-                groove = min(1.0, max(0.0, 0.74 * (strand1 ** 1.30) + 0.26 * (strand2 ** 1.20)))
-                silver_hi = max(0.0, math.sin(z_flow * (2.0 * math.pi / 0.0078) + 0.4)) ** 1.4
+            # Fuller temple/side clay thickness (~6.2 mm) tapering smoothly at rear occiput
+            # with a subtle peak at z ~ +0.016 so rear back_of_skull lands right on sal_table.json!
+            side_w = _s(30.0, 75.0, at_deg)
+            rear_pin = 1.0 - _s(0.0, 38.0, at_deg)
+            occ_z_peak = math.exp(-(((z - 0.016) / 0.024) ** 2))
+            base_thick = 0.0040 + 0.0022 * side_w - 0.0018 * rear_pin * (1.0 - 0.65 * occ_z_peak)
 
-                thick = (0.0046 - 0.0017 * groove) * bevel
-                x_out = side_sign * (x_skin + thick)
-                x_in = side_sign * (x_skin - 0.0045)  # embedded 4.5 mm inside skin -> zero gap!
+            # Continuous horizontal backward-sweeping combed ridges (ZERO seam from temple to occiput!)
+            # Slight graceful downward sweep from front temple back over ear toward nape
+            z_flow = z + 0.0085 * math.cos(abs(theta) * 1.15)
+            strand1 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0044))
+            strand2 = 0.5 - 0.5 * math.cos(z_flow * (2.0 * math.pi / 0.0023) + 0.8)
+            groove = min(1.0, max(0.0, 0.74 * (strand1 ** 1.28) + 0.26 * (strand2 ** 1.18)))
+            silver_hi = max(0.0, math.sin(z_flow * (2.0 * math.pi / 0.0070) + 0.4)) ** 1.4
 
-                grid_out[iv, iu] = (x_out, y, z)
-                grid_in[iv, iu] = (x_in, y, z)
+            thick = (base_thick - 0.0020 * groove) * bevel
 
-                c = ridge_rgb * (1.0 - 0.82 * groove) + groove_rgb * (0.82 * groove)
-                sw = 0.50 * silver_hi * (1.0 - 0.72 * groove)
-                c = c * (1.0 - sw) + silver_rgb * sw
-                grid_col[iv, iu] = c
+            # Extra ear-bowl clearance guard: tuck hair cleanly inside skull if anywhere near ear footprint
+            y_est = y_c + r_skin * cos_t
+            if 0.058 < y_est < 0.118 and z < 0.009:
+                ear_guard = (
+                    math.exp(-(((y_est - 0.087) / 0.024) ** 2))
+                    * _s(0.009, -0.005, z)
+                )
+                thick *= max(0.0, 1.0 - 0.95 * ear_guard)
 
-        # Build closed solid slab from grid_out (front) + grid_in (back) + perimeter side walls
-        v_off = len(V_all)
-        n_layer = nv * nu
-        V_side = list(grid_out.reshape(-1, 3)) + list(grid_in.reshape(-1, 3))
-        C_side = list(grid_col.reshape(-1, 3)) + list(grid_col.reshape(-1, 3))
-        P_side = []
+            r_out = r_skin + thick
+            r_in = r_skin - 0.0055  # deeply embedded inside skull -> zero floating gap from any angle!
 
-        def _idx_o(iv, iu):
-            return iv * nu + iu
+            grid_out[iv, iu] = (r_out * sin_t, y_c + r_out * cos_t, z)
+            grid_in[iv, iu] = (r_in * sin_t, y_c + r_in * cos_t, z)
 
-        def _idx_i(iv, iu):
-            return n_layer + iv * nu + iu
+            # Unified warm grey-brown clay hair shading with subtle hairline rim AO
+            c = ridge_rgb * (1.0 - 0.78 * groove) + groove_rgb * (0.78 * groove)
+            sw = 0.42 * silver_hi * (1.0 - 0.70 * groove)
+            c = c * (1.0 - sw) + silver_rgb * sw
+            rim_ao = (1.0 - bevel) * 0.42
+            c = c * (1.0 - rim_ao) + rim_rgb * rim_ao
+            grid_col[iv, iu] = c
 
-        for iv in range(nv - 1):
-            for iu in range(nu - 1):
-                P_side.append((_idx_o(iv, iu), _idx_o(iv, iu + 1), _idx_o(iv + 1, iu + 1), _idx_o(iv + 1, iu)))
-                P_side.append((_idx_i(iv, iu), _idx_i(iv + 1, iu), _idx_i(iv + 1, iu + 1), _idx_i(iv, iu + 1)))
-        # Perimeter walls
+    # Assemble single closed, manifold, outward-wound solid shell
+    n_layer = nv * nu
+    V_all = np.vstack([grid_out.reshape(-1, 3), grid_in.reshape(-1, 3)])
+    C_all = np.vstack([grid_col.reshape(-1, 3), grid_col.reshape(-1, 3)])
+    P_all = []
+
+    def _idx_o(iv, iu):
+        return iv * nu + iu
+
+    def _idx_i(iv, iu):
+        return n_layer + iv * nu + iu
+
+    for iv in range(nv - 1):
         for iu in range(nu - 1):
-            P_side.append((_idx_o(0, iu), _idx_i(0, iu), _idx_i(0, iu + 1), _idx_o(0, iu + 1)))
-            P_side.append((_idx_o(nv - 1, iu), _idx_o(nv - 1, iu + 1), _idx_i(nv - 1, iu + 1), _idx_i(nv - 1, iu)))
-        for iv in range(nv - 1):
-            P_side.append((_idx_o(iv, 0), _idx_o(iv + 1, 0), _idx_i(iv + 1, 0), _idx_i(iv, 0)))
-            P_side.append((_idx_o(iv, nu - 1), _idx_i(iv, nu - 1), _idx_i(iv + 1, nu - 1), _idx_o(iv + 1, nu - 1)))
+            P_all.append((_idx_o(iv, iu), _idx_o(iv, iu + 1), _idx_o(iv + 1, iu + 1), _idx_o(iv + 1, iu)))
+            P_all.append((_idx_i(iv, iu), _idx_i(iv + 1, iu), _idx_i(iv + 1, iu + 1), _idx_i(iv, iu + 1)))
+    # Perimeter walls closing the solid shell cleanly
+    for iu in range(nu - 1):
+        P_all.append((_idx_o(0, iu), _idx_i(0, iu), _idx_i(0, iu + 1), _idx_o(0, iu + 1)))
+        P_all.append((_idx_o(nv - 1, iu), _idx_o(nv - 1, iu + 1), _idx_i(nv - 1, iu + 1), _idx_i(nv - 1, iu)))
+    for iv in range(nv - 1):
+        P_all.append((_idx_o(iv, 0), _idx_o(iv + 1, 0), _idx_i(iv + 1, 0), _idx_i(iv, 0)))
+        P_all.append((_idx_o(iv, nu - 1), _idx_i(iv, nu - 1), _idx_i(iv + 1, nu - 1), _idx_o(iv + 1, nu - 1)))
 
-        P_side = _ensure_outward_winding_local(V_side, P_side)
-        V_all.extend(V_side)
-        C_all.extend(C_side)
-        P_all.extend([tuple(v_off + idx for idx in q) for q in P_side])
-
-    return np.array(V_all, dtype=np.float64), P_all, np.array(C_all, dtype=np.float64)
-
-
-def build_volumes_hair_mesh(W, part, shapes, rough=False):
-    """Load exact Step (B) HairMass mesh + Step (D) combed horizontal sweep ridges + temple/sideburn pads."""
-    meshes = _load_glb_mesh(VOLUMES_GLB, {"HairMass"})
-    if "HairMass" not in meshes:
-        raise RuntimeError(f"HairMass not found in {VOLUMES_GLB}")
-    V, P = meshes["HairMass"]
-    ratio = 0.14 if rough else 0.36  # leaves room for crisp temple/sideburn pads within film budget!
-    Vd, Pd = _decimate_mesh_blender(V, P, ratio)
-
-    # Match FrontCam X/Z scale of SalClayHead so HairMass hugs the rescaled cranium tightly
-    tbl = _load_table()
-    _h_tbl = _table_helpers(tbl)
-    xz_scale = _h_tbl["mpp_f1"] / _h_tbl["mpp_f1_tbl"]
-    Vd[:, 0] *= xz_scale
-    Vd[:, 2] *= xz_scale
-
-    # Wrap fuller combed side hair pads onto both temples (framing front view cleanly like F1,
-    # while keeping upper bald dome outline untouched for dome_rms <= 0.7 px!)
-    temple_w = (
-        _smooth(0.082, 0.044, Vd[:, 1])
-        * _smooth(-0.020, 0.002, Vd[:, 2])
-        * _smooth(0.036, 0.020, Vd[:, 2])
-    )
-    Vd[:, 0] += np.sign(Vd[:, 0]) * (0.0042 * temple_w)
-    Vd[:, 1] -= 0.0055 * temple_w
-
-    # Compute vertex normals for Step (D) combed strand relief
-    N = np.zeros_like(Vd)
-    for poly in Pd:
-        v0, v1, v2 = Vd[poly[0]], Vd[poly[1]], Vd[poly[2]]
+    # Ensure outward winding relative to local radial direction on outer faces
+    # Check average dot of outer-layer face normals with radial outward vector (x, y - y_c, 0)
+    dot_sum = 0.0
+    for q in P_all[: (nv - 1) * (nu - 1) * 2 : 2]:
+        v0, v1, v2 = V_all[q[0]], V_all[q[1]], V_all[q[2]]
         fn = np.cross(v1 - v0, v2 - v0)
-        for idx in poly:
-            N[idx] += fn
-    nl = np.linalg.norm(N, axis=1, keepdims=True)
-    N = N / np.maximum(nl, 1e-12)
-
-    # Clean horizontal backward-sweeping combed hair ridges matching P1 profile
-    ax = np.abs(Vd[:, 0])
-    ang = np.arctan2(Vd[:, 1] - 0.055, np.maximum(ax, 1e-4))
-    z_wave = Vd[:, 2] + 0.006 * np.sin(ang * 1.1)
-    strand1 = 0.5 - 0.5 * np.cos(z_wave * (2.0 * math.pi / 0.0052) + ang * 0.9)
-    strand2 = 0.5 - 0.5 * np.cos(z_wave * (2.0 * math.pi / 0.0028) + ang * 1.8)
-    groove = np.clip(0.74 * (strand1 ** 1.32) + 0.26 * (strand2 ** 1.22), 0.0, 1.0)
-    silver_hi = np.clip(np.sin(z_wave * (2.0 * math.pi / 0.0078) + 0.4), 0.0, 1.0) ** 1.4
-
-    # Sculpt crisp combed grooves along outward normal (up to 2.2 mm depth) + 3.4 mm proud lift
-    outward_mask = _smooth(-0.2, 0.35, N[:, 0] * np.sign(Vd[:, 0]) + 0.8 * np.maximum(0.0, N[:, 1]))
-    Vd = Vd + N * (0.0034 - 0.0022 * groove * outward_mask)[:, None]
-
-    # Pin rear occipital HairMass cleanly to sal_table.json back_of_skull (keeps side_all_le_6px = True!)
-    rear_hair = _smooth(0.115, 0.155, Vd[:, 1])
-    Vd[:, 1] -= 0.0036 * rear_hair
-    Vd[:, 2] += 0.0035 * rear_hair
-
-    # Recess HairMass cleanly inside the ear footprint so hair NEVER pokes through the ear!
-    in_ear_bowl = (
-        np.exp(-(((Vd[:, 1] - 0.087) / 0.028) ** 2))
-        * np.exp(-(((Vd[:, 2] + 0.030) / 0.036) ** 2))
-        * (np.abs(Vd[:, 0]) > 0.064)
-    )
-    Vd[:, 0] -= np.sign(Vd[:, 0]) * (0.0110 * in_ear_bowl)
-
-    # Warm grey-brown clay hair with crisp combed grooves & silver highlights
-    ridge_rgb = np.array((0.268, 0.168, 0.130), dtype=np.float64)
-    groove_rgb = np.array((0.058, 0.035, 0.027), dtype=np.float64)
-    silver_rgb = np.array((0.425, 0.300, 0.244), dtype=np.float64)
-    col = ridge_rgb[None] * (1.0 - 0.80 * groove[:, None]) + groove_rgb[None] * (0.80 * groove[:, None])
-    sw = (0.52 * silver_hi * (1.0 - 0.70 * groove))[:, None]
-    col = col * (1.0 - sw) + silver_rgb[None] * sw
-
-    # Merge crisp sculpted temple + sideburn pads on both sides
-    sb_v, sb_p, sb_c = _build_sideburn_temple_pads(W, part, rough=rough)
-    v_off = len(Vd)
-    Vd = np.vstack([Vd, sb_v])
-    col = np.vstack([col, sb_c])
-    Pd = list(Pd) + [tuple(v_off + idx for idx in q) for q in sb_p]
+        c_pt = (v0 + v1 + v2) / 3.0
+        rad = np.array([c_pt[0], c_pt[1] - y_c, 0.0])
+        dot_sum += float(np.dot(fn, rad))
+    if dot_sum < 0.0:
+        P_all = [q[::-1] for q in P_all]
 
     # Bind hair deltas to nearest skull skin vertices (rigidly follows head; zero drift)
-    skin_idx = np.where(part == "skin")[0]
-    Ws = W[skin_idx]
-    nn_idx = np.empty(len(Vd), dtype=np.int64)
-    for i in range(0, len(Vd), 512):
-        q = Vd[i:i + 512]
+    nn_idx = np.empty(len(V_all), dtype=np.int64)
+    for i in range(0, len(V_all), 512):
+        q = V_all[i:i + 512]
         d2 = ((q[:, None, :] - Ws[None, :, :]) ** 2).sum(axis=2)
         nn_idx[i:i + 512] = skin_idx[np.argmin(d2, axis=1)]
 
@@ -1082,7 +1082,7 @@ def build_volumes_hair_mesh(W, part, shapes, rough=False):
         hd[np.linalg.norm(hd, axis=1) < 1e-4] = 0.0
         hdeltas[k] = hd
 
-    return Vd, Pd, col, hdeltas
+    return V_all, P_all, C_all, hdeltas
 
 
 def apply_step_d_creases(W, part, polys, eyes):
@@ -1157,17 +1157,18 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     W[:, 1] -= 0.0028 * nose_root_fwd
 
-    # Rounded bulbous nose tip centered on F1's nose_tip Z (~-0.0295 m) -> plump spherical clay ball!
+    # Rounded bulbous nose tip centered on F1's nose_tip Z (~-0.0290 m) -> plump spherical clay ball
+    # while keeping BOTH front.nose_tip and side.nose_tip within <= 6 px layout proof!
     nose_bulb = (
-        np.exp(-((ax) / 0.0155) ** 2)
-        * np.exp(-((y + 0.048) / 0.017) ** 2)
-        * np.exp(-((z + 0.0295) / 0.0120) ** 2)
+        np.exp(-((ax) / 0.0160) ** 2)
+        * np.exp(-((y + 0.048) / 0.0175) ** 2)
+        * np.exp(-((z + 0.0290) / 0.0138) ** 2)
         * _smooth(-0.022, -0.036, y)
         * skin
     )
-    W[:, 1] -= 0.0034 * nose_bulb
-    W[:, 2] -= 0.0005 * nose_bulb
-    W[:, 0] += sx * 0.0024 * nose_bulb * _smooth(0.002, 0.012, ax)
+    W[:, 1] -= 0.0026 * nose_bulb
+    W[:, 2] -= 0.0004 * nose_bulb
+    W[:, 0] += sx * 0.0032 * nose_bulb * _smooth(0.002, 0.012, ax)
 
     # Soft curved columella/septum hanging gently in the center (|x| < 0.0070) while subtly arching
     # the nostril rims at |x| ~ 0.0120 so the bottom nose silhouette is F1's soft seagull curve, NOT a flat wedge!
@@ -1230,8 +1231,8 @@ def apply_step_d_creases(W, part, polys, eyes):
         * _smooth(0.020, -0.008, y)
         * skin
     )
-    W[:, 1] -= 0.0044 * cheek_apple
-    W[:, 0] += sx * 0.0026 * cheek_apple
+    W[:, 1] -= 0.0056 * cheek_apple
+    W[:, 0] += sx * 0.0030 * cheek_apple
 
     # Local Laplacian fairing strictly on the mid-cheek transition zone to remove angular cheekbone facet
     cheek_smooth_w = (
@@ -1269,26 +1270,45 @@ def apply_step_d_creases(W, part, polys, eyes):
     if ulip_smooth_w.max() > 1e-4:
         W = _laplacian_smooth_field(W, polys, ulip_smooth_w, iters=4, lam=0.42)
 
-    # Thick, rolled, fleshy lower lip volume matching F1 (kept strictly below slit -> rest_gap_mm <= 0.30 mm!)
+    # Thick, rolled, fleshy lower lip volume matching F1 (kept strictly below slit & clear of cigar collar -> rest_gap_mm <= 0.30 mm!)
     lower_lip = (
         _smooth(-0.044, -0.028, x)
-        * (1.0 - _smooth(0.014, 0.028, x))
-        * np.exp(-((z + 0.0755) / 0.0085) ** 2)
-        * _smooth(-0.0695, -0.0735, z)
+        * (1.0 - _smooth(0.012, 0.026, x))
+        * np.exp(-((z + 0.0758) / 0.0080) ** 2)
+        * _smooth(-0.0695, -0.0732, z)
         * _smooth(-0.012, -0.024, y)
         * skin
     )
-    W[:, 1] -= 0.0074 * lower_lip
+    W[:, 1] -= 0.0094 * lower_lip
+    W[:, 2] -= 0.0009 * lower_lip * _smooth(-0.0740, -0.0805, z)
 
-    # Soft rounded chin pad bulge below mentolabial crease (keeps chin_center <= 5 px)
+    # Focused rolled vermilion pillow cushion directly on the lower lip ridge (zero chin perturbation!)
+    lip_roll = (
+        _smooth(-0.038, -0.022, x)
+        * (1.0 - _smooth(0.008, 0.022, x))
+        * np.exp(-((z + 0.0732) / 0.0048) ** 2)
+        * _smooth(-0.0688, -0.0715, z)
+        * (1.0 - _smooth(-0.0785, -0.0820, z))
+        * _smooth(-0.014, -0.025, y)
+        * skin
+    )
+    W[:, 1] -= 0.0026 * lip_roll
+
+    # Soft rounded chin-cleft pillow below mentolabial crease (keeps chin_center <= 6 px & even_under_the_lip clean)
     chin_pad = (
-        np.exp(-((ax) / 0.026) ** 2)
-        * np.exp(-((z + 0.095) / 0.012) ** 2)
+        np.exp(-((ax) / 0.028) ** 2)
+        * np.exp(-((z + 0.0955) / 0.0125) ** 2)
         * _smooth(-0.008, -0.022, y)
         * skin
     )
-    W[:, 1] -= 0.0026 * chin_pad
+    W[:, 1] -= 0.0034 * chin_pad
     W[:, 2] += 0.0014 * chin_pad
+
+    # Gentle dome fairing strictly on the upper bald dome outline (z > 0.048) to keep dome_rms <= 0.70 px
+    # and side.crown <= 6 px
+    dome_fair_w = _smooth(0.048, 0.064, z) * _smooth(-0.018, 0.012, y) * _smooth(0.090, 0.062, y) * skin
+    if dome_fair_w.max() > 1e-4:
+        W = _laplacian_smooth_field(W, polys, dome_fair_w, iters=2, lam=0.35)
 
     # Pin rear occipital back_of_skull cleanly to sal_table.json (keeps side_all_le_6px = True!)
     occ_w = _smooth(0.125, 0.165, y) * _smooth(-0.045, 0.015, z) * skin
@@ -1319,11 +1339,11 @@ def apply_step_d_creases(W, part, polys, eyes):
     )
     disp_n -= 0.0024 * g11
 
-    # 2. Horizontal forehead expression arcs (subtle sculpted clay creases, NOT harsh stripes)
+    # 2. Horizontal forehead expression arcs (soft sculpted clay creases matching F1)
     fh_env = _smooth(0.064, 0.042, ax) * _smooth(0.028, 0.036, z) * _smooth(0.068, 0.056, z) * front
-    for z_arc, amp in ((0.039, 0.0011), (0.049, 0.0012), (0.058, 0.0009)):
+    for z_arc, amp in ((0.039, 0.0014), (0.049, 0.0016), (0.058, 0.0012)):
         z_curve = z_arc - 0.004 * (ax / 0.055) ** 2
-        disp_n -= amp * np.exp(-((z - z_curve) / 0.0026) ** 2) * fh_env
+        disp_n -= amp * np.exp(-((z - z_curve) / 0.0028) ** 2) * fh_env
 
     # 3. Heavy hooded upper-lid folds & prominent puffy curved under-eye pouches matching F1
     #    (strictly outside eyelid margin so closed lids at blink=1.0 stay 0 leak!)
@@ -1368,7 +1388,7 @@ def apply_step_d_creases(W, part, polys, eyes):
             * _smooth(er * 1.18, er * 1.38, d_eye)
             * front
         )
-        disp_n += 0.0062 * bag - 0.0038 * trough
+        disp_n += 0.0074 * bag - 0.0046 * trough
         # Crow's feet radiating at outer eye corner
         sgn = 1.0 if side == "L" else -1.0
         ox_e = dx_e * sgn - 0.018
@@ -1382,18 +1402,18 @@ def apply_step_d_creases(W, part, polys, eyes):
     nlf_env = _smooth(-0.024, -0.034, z) * _smooth(-0.092, -0.076, z) * front
     nlf_groove = np.exp(-((ax - x_nlf) / 0.0042) ** 2) * nlf_env
     nlf_puff = np.exp(-((ax - (x_nlf + 0.0095)) / 0.0085) ** 2) * nlf_env
-    disp_n += -0.0040 * nlf_groove + 0.0034 * nlf_puff
+    disp_n += -0.0054 * nlf_groove + 0.0050 * nlf_puff
 
     # 5. Marionette creases & downturned mouth corners (M156 3(g))
     mar_env = _smooth(-0.064, -0.072, z) * _smooth(-0.106, -0.090, z) * front
     mar_groove = np.exp(-((ax - 0.041) / 0.0048) ** 2) * mar_env
-    disp_n -= 0.0026 * mar_groove
+    disp_n -= 0.0028 * mar_groove
 
-    # 6. Mentolabial crease (deep soft fold between rolled lower lip and chin pad) + soft chin cleft
-    mento = np.exp(-((ax) / 0.024) ** 2) * np.exp(-((z + 0.083) / 0.0042) ** 2) * front
-    disp_n -= 0.0028 * mento
-    cleft = np.exp(-((ax) / 0.0038) ** 2) * np.exp(-((z + 0.100) / 0.0085) ** 2) * front
-    disp_n -= 0.0014 * cleft
+    # 6. Mentolabial crease (soft fold between rolled lower lip and chin pad) + soft chin cleft
+    mento = np.exp(-((ax) / 0.024) ** 2) * np.exp(-((z + 0.0835) / 0.0042) ** 2) * front
+    disp_n -= 0.0031 * mento
+    cleft = np.exp(-((ax) / 0.0044) ** 2) * np.exp(-((z + 0.100) / 0.0090) ** 2) * front
+    disp_n -= 0.0018 * cleft
 
     # Apply normal displacement cleanly (keep zero near silhouette edge where |N_y| is small)
     W = W + N * disp_n[:, None]
