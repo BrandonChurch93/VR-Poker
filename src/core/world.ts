@@ -572,6 +572,16 @@ export interface ShopSpend {
  * everything the card shows is here: the tab, the grid or one thing's big view, what is pointed at, and the
  * money that can be spent (what the prices are checked against).
  */
+/** The thing Sal is serving now (kit/13-SHOP.md, section 4): he takes the price, reaches under his side, slides it across. */
+export interface ShopServe {
+  item: string;
+  /** "pay": he takes the stacks. "under": he reaches under the table. "slide": the thing is on the felt and coming. */
+  phase: "pay" | "under" | "slide";
+  /** The tick the phase began. */
+  since: number;
+  /** Which of tonight's bought things it will be, from 0: where it comes to rest follows from it. */
+  slot: number;
+}
 export interface ShopCardFace {
   view: "grid" | "detail";
   category: string;
@@ -596,6 +606,8 @@ export interface ShopSlice {
   vinceDodging: boolean;
   /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */
   boomboxPlaying: boolean;
+  /** The serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
+  serve: ShopServe | null;
 }
 
 export interface World {
@@ -785,6 +797,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,
       boomboxPlaying: false,
+      serve: null,
     },
   };
 };

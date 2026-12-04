@@ -37,6 +37,9 @@ if (changes.length > 0 && !argv.includes("--allow-changes")) {
 }
 
 const plays = flag("plays", "in-hand,where-it-lies").split(",").filter((p) => ["in-hand", "where-it-lies"].includes(p));
+// --lens eyes|read|both: which of the two lenses. --whats a,b: only these changes of the card (taken-up, in-the-fingers, opened, tag, tile, buy, back, laid-down, shut).
+const lens = flag("lens", "both");
+const whats = flag("whats", "").split(",").filter((w) => w.length > 0);
 const SEED = Number(flag("seed", cfg.seed));
 const HZ = cfg.clock.tickHz;
 const TICKS_PER_FRAME = HZ / cfg.clock.captureFps;
@@ -96,12 +99,17 @@ try {
     if (up) shots.push({ tick: up.tick, what: "in-the-fingers", face: up.face, at: up.tick + Math.round(0.35 * HZ), n: 0 });
     shots.sort((a, b) => a.at - b.at);
     for (const shot of shots) {
+      if (whats.length && !whats.includes(shot.what)) continue;
       const frame = Math.max(0, Math.min(Math.floor((made.ticks - 1) / TICKS_PER_FRAME), Math.round(shot.at / TICKS_PER_FRAME)));
       const tick = frame * TICKS_PER_FRAME;
       await page.evaluate(() => window.vrPoker.setCamera(null));
       let t0 = now();
-      const eyes = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
-      const drawn = await page.evaluate(() => window.vrPokerShop.card());
+      let eyes = null;
+      let drawn = null;
+      if (lens !== "read") {
+        eyes = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
+        drawn = await page.evaluate(() => window.vrPokerShop.card());
+      }
       const common = {
         play,
         preset,
@@ -114,12 +122,15 @@ try {
         loadSeconds,
       };
       const base = `cardhands.${play}.${String(shots.indexOf(shot) + 1).padStart(2, "0")}.${shot.what}`;
-      save(`${base}.eyes.${tier}.png`, eyes, { what: "one frame of a play of the house card by hands, from the player's eyes (the head as the take turns it), the seat's own lens", view: "eyes", ...common, drawSeconds: +seconds(t0).toFixed(2) });
-      const camera = { place: EYES, aim: (drawn?.centre ?? cardOf(tick).p).map((v) => +v.toFixed(4)), fov: 30 };
-      await page.evaluate((c) => window.vrPoker.setCamera(c.place, c.aim, c.fov), camera);
-      t0 = now();
-      const near = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
-      save(`${base}.read.${tier}.png`, near, { what: "the same frame from the place of the player's eyes through a narrow lens aimed at the card", camera, ...common, drawSeconds: +seconds(t0).toFixed(2) });
+      if (lens !== "read") save(`${base}.eyes.${tier}.png`, eyes, { what: "one frame of a play of the house card by hands, from the player's eyes (the head as the take turns it), the seat's own lens", view: "eyes", ...common, drawSeconds: +seconds(t0).toFixed(2) });
+      if (lens !== "eyes") {
+        const camera = { place: EYES, aim: (drawn?.centre ?? cardOf(tick).p).map((v) => +v.toFixed(4)), fov: 30 };
+        await page.evaluate((c) => window.vrPoker.setCamera(c.place, c.aim, c.fov), camera);
+        t0 = now();
+        const near = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
+        common.cardDrawnAt = await page.evaluate(() => window.vrPokerShop.card());
+        save(`${base}.read.${tier}.png`, near, { what: "the same frame from the place of the player's eyes through a narrow lens aimed at the card", camera, ...common, drawSeconds: +seconds(t0).toFixed(2) });
+      }
     }
     const end = faceOf(made.ticks - 1);
     rows.push({ play, preset, ticks: made.ticks, changes: changesOfTheCard.map((c) => `${c.tick} ${c.what}`), boughtAtTheEnd: sliceAt("shop", made.ticks - 1).bought.map((b) => b.item), cardAtTheEnd: end });

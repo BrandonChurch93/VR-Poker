@@ -560,6 +560,15 @@ export class ShopEngine {
     };
     world.shop.vinceDodging = this.temper.vinceDodgingThisHand;
     world.shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
+    const serving = this.buying.queue.find((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding");
+    world.shop.serve = serving
+      ? {
+          item: serving.itemId,
+          phase: serving.phase === "taking_payment" ? "pay" : serving.phase === "reaching_under" ? "under" : "slide",
+          since: serving.phaseSinceTick,
+          slot: this.buying.purchaseHistory.length,
+        }
+      : null;
     world.shop.spends = this.pendingSpends.splice(0, this.pendingSpends.length);
     for (let i = fromSoundIndex; i < this.sounds.length; i++) {
       const s = this.sounds[i];
