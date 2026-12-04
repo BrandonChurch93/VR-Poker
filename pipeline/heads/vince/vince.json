@@ -1,0 +1,35 @@
+{
+  "note": "Vince's head: every number of the two-view fit and of the sculpt. Pixels are pixels of a COPY of the named sheet. Metres in the builder's frame: +x his left, -y the way he faces, +z up, the origin on the eye line.",
+  "template": "ict_facekit",
+  "chinBelowEyeLineM": 0.185,
+  "chinNote": "STATED by pipeline/blender/vince/body.json standinHead.chinBelowEyeM: the body's collar and neck were built for a chin this far under the eyes",
+  "fit": {
+    "smoothing": 0.0015,
+    "kernel": "linear",
+    "eyeCorners": [33, 133, 362, 263],
+    "dropFrontPoints": {
+      "note": "MediaPipe point numbers left out of the front fit: the irises, and the lid edges between the corners (his lids are half shut on the sheet; that is the rest mix of the blink, not the warp)",
+      "iris": [468, 469, 470, 471, 472, 473, 474, 475, 476, 477],
+      "lids": [7, 163, 144, 145, 153, 154, 155, 173, 157, 158, 159, 160, 161, 246, 249, 390, 373, 374, 380, 381, 382, 398, 384, 385, 386, 387, 388, 466]
+    },
+    "profile": {
+      "note": "P2, left profile. eyeRow: the row of the eye line. yZeroCol: the column taken as y = 0 (the middle of the eyeball, behind the cornea seen at column 1110)",
+      "eyeRow": 307, "mentonRow": 497, "yZeroCol": 1134,
+      "features": {
+        "note": "row, column of the named place on the outline; a column of -1 is read from the outline at that row",
+        "trichion": [200, -1], "glabella": [264, -1], "nasion": [285, -1], "pronasale": [370, -1], "subnasale": [392, -1],
+        "labraleSuperius": [405, 1077], "stomion": [416, 1089], "labraleInferius": [428, 1085], "sublabiale": [449, -1],
+        "pogonion": [471, -1], "menton": [497, 1112]
+      },
+      "sidePoints": {
+        "note": "places off the middle line seen in the profile, as row, column, and the MediaPipe points (his right, his left) that name the same place",
+        "mouthCorner": [418, 1118, 61, 291], "alar": [366, 1097, 129, 358], "outerCanthus": [309, 1139, 33, 263], "browTail": [279, 1148, 46, 276]
+      },
+      "ear": {"note": "the ear on P2: columns of its front and back edge, rows of its top and bottom", "front": 1246, "back": 1316, "top": 290, "bottom": 391},
+      "hairNapeRow": 428
+    },
+    "frontEar": {"note": "F2 rest panel: the ears' outer edges (columns), top and bottom rows", "outerRight": 386, "outerLeft": 815, "top": 348, "bottom": 527},
+    "hairThickM": {"note": "how far the hair's surface stands off the skull, by the angle round the head seen from his left (0 = straight ahead, 90 = up, 180 = behind), and at the sides", "byAngleDeg": [[40, 0.010], [70, 0.020], [95, 0.026], [135, 0.020], [180, 0.016], [215, 0.010]], "side": 0.011},
+    "polarCentre": [0.115, 0.03]
+  }
+}
