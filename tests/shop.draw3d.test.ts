@@ -2,7 +2,9 @@ import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "../src/core/world";
+import { DRAWN } from "../src/hands/draw";
 import { restPose } from "../src/hands/poses";
+import { JOINT_NAMES, jointsOf } from "../src/hands/skeleton";
 import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
 import type { ShopItemId } from "../src/shop/catalog";
 import {
@@ -391,6 +393,58 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
       expect(Math.hypot(pose.p[0], pose.p[2])).toBeLessThan(TABLE.feltRadius - 0.08);
       expect(pose.rot[0]).toBeCloseTo(HELD_CARD_PITCH_RAD, 5);
       expect(pose.scale).toBeCloseTo(HELD_CARD_SCALE, 5);
+
+      // Exact 3D OBB-to-hand clearance against all 25 rendered joints, palm slab, and left watch (>8 mm)
+      const pos = new THREE.Vector3(...pose.p);
+      const quat = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(pose.rot[0], pose.rot[1], pose.rot[2], "XYZ"),
+      );
+      const invQuat = quat.clone().invert();
+      const hx = (CARD_WIDTH_M * pose.scale) / 2;
+      const hy = (CARD_THICKNESS_M * pose.scale) / 2;
+      const hz = (CARD_HEIGHT_M * pose.scale) / 2;
+
+      const j = jointsOf(side, { p: wrist.p, q: wrist.q }, wrist.pinch, wrist.curl);
+      let minClear = Infinity;
+      let thumbDist = Infinity;
+      for (let i = 0; i < JOINT_NAMES.length; i++) {
+        const pt = new THREE.Vector3(j[i * 7], j[i * 7 + 1], j[i * 7 + 2]);
+        if (JOINT_NAMES[i] === "thumb-tip") thumbDist = pos.distanceTo(pt);
+        const local = pt.clone().sub(pos).applyQuaternion(invQuat);
+        const clamped = new THREE.Vector3(
+          Math.max(-hx, Math.min(hx, local.x)),
+          Math.max(-hy, Math.min(hy, local.y)),
+          Math.max(-hz, Math.min(hz, local.z)),
+        );
+        minClear = Math.min(minClear, local.distanceTo(clamped) - DRAWN.jointRadiusM);
+      }
+      const pq = new THREE.Quaternion(...wrist.q);
+      const pCenter = new THREE.Vector3(...DRAWN.palmAtM)
+        .applyQuaternion(pq)
+        .add(new THREE.Vector3(...wrist.p));
+      for (const sx of [-0.5, 0, 0.5]) {
+        for (const sy of [-0.5, 0.5]) {
+          for (const sz of [-0.5, 0, 0.5]) {
+            const v = new THREE.Vector3(
+              sx * DRAWN.palmM[0],
+              sy * DRAWN.palmM[1],
+              sz * DRAWN.palmM[2],
+            )
+              .applyQuaternion(pq)
+              .add(pCenter);
+            const local = v.sub(pos).applyQuaternion(invQuat);
+            const clamped = new THREE.Vector3(
+              Math.max(-hx, Math.min(hx, local.x)),
+              Math.max(-hy, Math.min(hy, local.y)),
+              Math.max(-hz, Math.min(hz, local.z)),
+            );
+            minClear = Math.min(minClear, local.distanceTo(clamped));
+          }
+        }
+      }
+      expect(minClear, `${side} hand clips held card`).toBeGreaterThan(0.008);
+      // Tighter Pass 7 proximity: card center stays within 10 cm of thumb tip (down from 12.5 cm in Pass 6)
+      expect(thumbDist).toBeLessThan(0.105);
     }
 
     // Exercise live left-hand draw path

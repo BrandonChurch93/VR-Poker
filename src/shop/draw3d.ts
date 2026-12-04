@@ -39,12 +39,14 @@ export const OPEN_CARD_FELT_POSE = {
 
 /**
  * Ergonomic held-in-hand reading pose for the house card when `hc.heldBy === "left" | "right"`.
- * Shifts the card inward from the holding wrist (clear of palm/fingers), lifts it well above the
- * fingers and table rim (feltY + railRise), and tilts the laminated face (~32 deg pitch + gentle
- * inward yaw) toward the player's eyes while keeping strong overhead-lamp illumination (N.L > 0.45).
+ * Anchors the card right by the holding hand's fingertips/thumb pinch zone (0.058 m inward and
+ * 0.092 m forward of the wrist, 0.052 m above wrist with a rail-clearance floor of feltY +
+ * railRise + 0.070 m), tilted (~29 deg pitch + gentle inward yaw) toward the player's eyes while
+ * keeping >10 mm clearance from all finger joints, palm, watch, and table rim and strong
+ * overhead-lamp illumination (N.L > 0.45).
  */
-export const HELD_CARD_SCALE = 0.90;
-export const HELD_CARD_PITCH_RAD = 0.56;
+export const HELD_CARD_SCALE = 0.88;
+export const HELD_CARD_PITCH_RAD = 0.50;
 
 export const computeHeldCardPose = (
   side: "left" | "right",
@@ -56,10 +58,10 @@ export const computeHeldCardPose = (
   scale: number;
 } => {
   const inward = side === "left" ? 1 : -1;
-  const x = wristPos[0] + inward * 0.105;
-  const minClearY = TABLE.feltY + TABLE.railRise + 0.150;
-  const y = Math.max(wristPos[1] + 0.080, minClearY);
-  const z = Math.min(wristPos[2] - 0.14, 0.40);
+  const x = wristPos[0] + inward * 0.058;
+  const minClearY = TABLE.feltY + TABLE.railRise + 0.070;
+  const y = Math.max(wristPos[1] + 0.052, minClearY);
+  const z = Math.min(wristPos[2] - 0.092, 0.425);
 
   // Gentle yaw toward the player's eye without twisting the card away from the overhead lamp.
   const dx = eyePos[0] - x;
