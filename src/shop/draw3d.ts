@@ -808,8 +808,8 @@ export interface ShopBenchOverride {
   heldBy?: "left" | "right" | null;
   /** Optional override for live `world.shop.bought` active tabletop props. */
   bought?: readonly { item: ShopItemId; tick: number }[];
-  /** Show the 3D miniature shop props showcase on the table felt. */
-  showProps?: boolean;
+  /** Show the 3D miniature shop props showcase on the table felt (`true` = 12 legacy showcase props, `"pass8"` = 6 Buy-it-again props). */
+  showProps?: boolean | "pass8";
   /** Hide hands/stand-in clutter on the table for clean prop/card inspection. */
   hideTableCards?: boolean;
 }
@@ -854,6 +854,18 @@ const BENCH_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: n
   { id: "quarters", x: -0.05, z: 0.105, yaw: 0.10 },
   { id: "clippers", x: 0.07, z: 0.105, yaw: 0.35 },
   { id: "darts", x: 0.19, z: 0.125, yaw: -0.22 },
+];
+
+/** Curated 2x3 tabletop layout of the 6 Pass 8 Buy-it-again 3D PBR props on the lit felt tray. */
+const BENCH_PASS8_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: number }[] = [
+  // Back row (tall/medium vessels)
+  { id: "whiskey_bottle", x: -0.15, z: -0.055, yaw: 0.16 },
+  { id: "beer", x: 0.0, z: -0.060, yaw: -0.08 },
+  { id: "glass", x: 0.15, z: -0.050, yaw: -0.20 },
+  // Front row (small/low pub items)
+  { id: "lighter", x: -0.15, z: 0.080, yaw: 0.24 },
+  { id: "dice", x: 0.0, z: 0.085, yaw: 0.06 },
+  { id: "peanuts", x: 0.15, z: 0.080, yaw: -0.18 },
 ];
 
 /**
@@ -949,6 +961,8 @@ export const buildShopScene = (
   // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
   let benchOverride: ShopBenchOverride | null = null;
   let propsGroup: THREE.Group | null = null;
+  let legacyPropsItems: THREE.Group | null = null;
+  let pass8PropsItems: THREE.Group | null = null;
 
   if (isShopBenchQuery()) {
     propsGroup = new THREE.Group();
@@ -973,12 +987,26 @@ export const buildShopScene = (
     trayFelt.receiveShadow = true;
     propsGroup.add(trayFelt);
 
+    legacyPropsItems = new THREE.Group();
+    legacyPropsItems.name = "shop.bench.props.legacy12";
     for (const entry of BENCH_PROP_LAYOUT) {
       const prop = buildShopPropMesh(entry.id);
       prop.position.set(entry.x, BENCH_MAT_Y, entry.z);
       prop.rotation.y = entry.yaw;
-      propsGroup.add(prop);
+      legacyPropsItems.add(prop);
     }
+    propsGroup.add(legacyPropsItems);
+
+    pass8PropsItems = new THREE.Group();
+    pass8PropsItems.name = "shop.bench.props.pass8";
+    pass8PropsItems.visible = false;
+    for (const entry of BENCH_PASS8_PROP_LAYOUT) {
+      const prop = buildShopPropMesh(entry.id);
+      prop.position.set(entry.x, BENCH_MAT_Y, entry.z);
+      prop.rotation.y = entry.yaw;
+      pass8PropsItems.add(prop);
+    }
+    propsGroup.add(pass8PropsItems);
     group.add(propsGroup);
 
     (window as unknown as { vrPokerShopBench?: unknown }).vrPokerShopBench = {
@@ -988,7 +1016,7 @@ export const buildShopScene = (
       },
       getCardMesh: () => cardMesh,
       getPropsGroup: () => propsGroup,
-      propCount: BENCH_PROP_LAYOUT.length,
+      propCount: BENCH_PROP_LAYOUT.length + BENCH_PASS8_PROP_LAYOUT.length,
     };
   }
 
@@ -1051,9 +1079,12 @@ export const buildShopScene = (
         lastKey = key;
       }
 
-      const showBenchProps = Boolean(benchOverride?.showProps);
+      const showPropsMode = benchOverride?.showProps ?? false;
+      const showBenchProps = Boolean(showPropsMode);
       if (propsGroup) {
         propsGroup.visible = showBenchProps;
+        if (legacyPropsItems) legacyPropsItems.visible = showPropsMode === true;
+        if (pass8PropsItems) pass8PropsItems.visible = showPropsMode === "pass8";
       }
       const activeBought = benchOverride?.bought ?? world.shop.bought;
       syncActiveProps(activeBought, showBenchProps);

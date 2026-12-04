@@ -70,6 +70,44 @@ const labelTexture = (
   return tex;
 };
 
+const dieFaceTexture = (pips: number): THREE.CanvasTexture | null => {
+  if (typeof document === "undefined") return null;
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext?.("2d");
+  if (!ctx) return null;
+
+  ctx.fillStyle = "#9c1e1a";
+  ctx.fillRect(0, 0, size, size);
+  ctx.strokeStyle = "#6e1310";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(5, 5, size - 10, size - 10);
+
+  const coords: Record<number, readonly [number, number][]> = {
+    1: [[0, 0]],
+    2: [[-1, -1], [1, 1]],
+    3: [[-1, -1], [0, 0], [1, 1]],
+    4: [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+    5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]],
+    6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]],
+  };
+  const step = 30;
+  const radius = 11;
+  ctx.fillStyle = "#ece0c4";
+  for (const [px, py] of coords[pips] ?? coords[1]) {
+    ctx.beginPath();
+    ctx.arc(size / 2 + px * step, size / 2 + py * step, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+};
+
 /** Disposes every BufferGeometry, Material, and Texture owned by an Object3D subtree. */
 export const disposeObject3D = (root: THREE.Object3D): void => {
   const geometries = new Set<THREE.BufferGeometry>();
@@ -354,7 +392,185 @@ const buildBottleRocket = (): THREE.Group => {
   return shadowOn(g);
 };
 
+/** Flip-top brass & crimson pub lighter (hinged open lid, steel chimney, flint wheel, unlit wick). Base at y = 0. */
+const buildLighter = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.lighter";
+  const brass = mat(0xc89a38, 0.36, 0.62);
+  const crimson = mat(0x9a201a, 0.68, 0.06);
+  const steel = mat(0xa2a09a, 0.32, 0.72);
+  const darkRecess = mat(0x201c1a, 0.82, 0.08);
+  const wick = mat(0xc4b598, 0.90, 0.0);
+
+  // Lower brass case + crimson enamel center stripe
+  addMesh(g, new THREE.BoxGeometry(0.036, 0.038, 0.016), brass, [0, 0.019, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.0368, 0.014, 0.0168), crimson, [0, 0.018, 0]);
+
+  // Hinged flip-top lid swung open to the left
+  const lidPivot = new THREE.Group();
+  lidPivot.position.set(-0.018, 0.038, 0);
+  lidPivot.rotation.z = 1.85;
+  addMesh(lidPivot, new THREE.BoxGeometry(0.036, 0.014, 0.016), brass, [0.018, 0.007, 0]);
+  g.add(lidPivot);
+
+  // Chimney windguard, flint wheel, and unlit cotton wick (zero emissive)
+  addMesh(g, new THREE.BoxGeometry(0.016, 0.017, 0.011), steel, [0.003, 0.0465, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.012, 0.003, 0.008), darkRecess, [0.003, 0.054, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.005, 0.005, 0.004, 12), steel, [-0.008, 0.047, 0], [Math.PI / 2, 0, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0018, 0.0018, 0.007, 8), wick, [0.004, 0.057, 0]);
+  return shadowOn(g);
+};
+
+/** Square-shouldered amber whiskey bottle (dark cork cap, brass collar, cream "OLD SAL / BOURBON" label). Base at y = 0. */
+const buildWhiskeyBottle = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.whiskey_bottle";
+  const amberGlass = mat(0x7e3714, 0.32, 0.05);
+  const brass = mat(0xc49436, 0.38, 0.55);
+  const darkCap = mat(0x281c15, 0.72, 0.05);
+
+  addMesh(g, new THREE.BoxGeometry(0.046, 0.068, 0.046), amberGlass, [0, 0.034, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.012, 0.025, 0.018, 16), amberGlass, [0, 0.077, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0105, 0.0115, 0.020, 16), amberGlass, [0, 0.095, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0118, 0.0118, 0.005, 16), brass, [0, 0.104, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0116, 0.0116, 0.014, 16), darkCap, [0, 0.112, 0]);
+
+  const whiskeyTex = labelTexture("#e6d5b2", "#5e2b14", ["OLD SAL", "BOURBON"], "#1f140d", "#9e3b18");
+  const lblMat = new THREE.MeshStandardMaterial({
+    color: whiskeyTex ? 0xffffff : 0xe6d5b2,
+    map: whiskeyTex,
+    roughness: 0.80,
+    metalness: 0,
+  });
+  addMesh(g, new THREE.PlaneGeometry(0.036, 0.044), lblMat, [0, 0.036, 0.0234]);
+  addMesh(g, new THREE.PlaneGeometry(0.036, 0.044), lblMat, [0, 0.036, -0.0234], [0, Math.PI, 0]);
+  return shadowOn(g);
+};
+
+/** Heavy-bottomed rocks whiskey tumbler with amber pour and two clay ice cubes. Base at y = 0. */
+const buildGlass = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.glass";
+  const glassBase = mat(0xcac0ae, 0.26, 0.06);
+  const glassWall = new THREE.MeshStandardMaterial({
+    color: 0xd6cab6,
+    roughness: 0.24,
+    metalness: 0.06,
+    transparent: true,
+    opacity: 0.42,
+    side: THREE.DoubleSide,
+  });
+  const amber = mat(0xc46c1c, 0.26, 0.04);
+  const ice = mat(0xdcd4c4, 0.32, 0.02);
+
+  addMesh(g, new THREE.CylinderGeometry(0.021, 0.020, 0.011, 20), glassBase, [0, 0.0055, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.026, 0.021, 0.050, 20, 1, true), glassWall, [0, 0.036, 0]);
+  addMesh(g, new THREE.TorusGeometry(0.0256, 0.0018, 10, 22), glassBase, [0, 0.061, 0], [Math.PI / 2, 0, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0226, 0.0196, 0.032, 20), amber, [0, 0.027, 0]);
+  addMesh(g, new THREE.BoxGeometry(0.013, 0.013, 0.013), ice, [-0.006, 0.043, 0.003], [0.22, 0.45, -0.18]);
+  addMesh(g, new THREE.BoxGeometry(0.012, 0.012, 0.012), ice, [0.007, 0.041, -0.005], [-0.18, -0.35, 0.25]);
+  return shadowOn(g);
+};
+
+/** Longneck brown pub beer bottle (gold neck foil, crown cap, curved cream "HOUSE / LAGER" label). Base at y = 0. */
+const buildBeer = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.beer";
+  const brownGlass = mat(0x5e2d12, 0.30, 0.06);
+  const goldFoil = mat(0xc89a38, 0.36, 0.62);
+
+  addMesh(g, new THREE.CylinderGeometry(0.019, 0.019, 0.062, 20), brownGlass, [0, 0.031, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0095, 0.019, 0.026, 20), brownGlass, [0, 0.075, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0082, 0.0095, 0.030, 16), brownGlass, [0, 0.103, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0090, 0.0096, 0.014, 16), goldFoil, [0, 0.106, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.0098, 0.0092, 0.006, 14), goldFoil, [0, 0.121, 0]);
+
+  const beerTex = labelTexture("#e8d8b8", "#8e1b18", ["HOUSE", "LAGER"], "#1f140d", "#c89632");
+  const lblMat = new THREE.MeshStandardMaterial({
+    color: beerTex ? 0xffffff : 0xe8d8b8,
+    map: beerTex,
+    roughness: 0.80,
+    metalness: 0,
+  });
+  addMesh(g, new THREE.CylinderGeometry(0.0196, 0.0196, 0.034, 16, 1, true, -0.85, 1.7), lblMat, [0, 0.034, 0]);
+  return shadowOn(g);
+};
+
+/** Pair of casino-crimson clay dice with crisp cream pips. Base at y = 0. */
+const buildDice = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.dice";
+
+  const makeDieMaterials = (faces: readonly [number, number, number, number, number, number]) =>
+    faces.map((pips) => {
+      const tex = dieFaceTexture(pips);
+      return new THREE.MeshStandardMaterial({
+        color: tex ? 0xffffff : 0x9c1e1a,
+        map: tex,
+        roughness: 0.62,
+        metalness: 0.02,
+      });
+    });
+
+  const die1 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.022, 0.022, 0.022),
+    makeDieMaterials([2, 5, 3, 4, 1, 6]),
+  );
+  die1.position.set(-0.016, 0.011, -0.005);
+  die1.rotation.y = 0.28;
+  g.add(die1);
+
+  const die2 = new THREE.Mesh(
+    new THREE.BoxGeometry(0.022, 0.022, 0.022),
+    makeDieMaterials([4, 3, 6, 1, 5, 2]),
+  );
+  die2.position.set(0.016, 0.011, 0.007);
+  die2.rotation.y = -0.34;
+  g.add(die2);
+
+  return shadowOn(g);
+};
+
+/** Warm pub snack bowl heaped with roasted tan peanut shells. Base at y = 0. */
+const buildPeanuts = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.prop.peanuts";
+  const bowlWood = mat(0x7d3f1e, 0.76, 0.02);
+  const moundBase = mat(0x9c7240, 0.86, 0.0);
+  const shellLight = mat(0xcfa362, 0.88, 0.0);
+  const shellWarm = mat(0xbd8e4e, 0.88, 0.0);
+
+  // Bowl foot, flared body, rim lip, and roasted base mound
+  addMesh(g, new THREE.CylinderGeometry(0.022, 0.020, 0.006, 20), bowlWood, [0, 0.003, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.038, 0.022, 0.026, 20), bowlWood, [0, 0.019, 0]);
+  addMesh(g, new THREE.TorusGeometry(0.037, 0.0028, 10, 22), bowlWood, [0, 0.032, 0], [Math.PI / 2, 0, 0]);
+  addMesh(g, new THREE.CylinderGeometry(0.033, 0.024, 0.008, 16), moundBase, [0, 0.027, 0]);
+
+  // Heaped peanut shells across the top of the bowl
+  const shells: readonly { pos: [number, number, number]; rot: [number, number, number]; warm: boolean }[] = [
+    { pos: [0.0, 0.038, 0.0], rot: [Math.PI / 2 - 0.15, 0.3, 0.4], warm: false },
+    { pos: [-0.016, 0.034, 0.008], rot: [Math.PI / 2 + 0.18, -0.4, 0.9], warm: true },
+    { pos: [0.016, 0.034, 0.006], rot: [Math.PI / 2 - 0.12, 0.5, -0.6], warm: false },
+    { pos: [-0.012, 0.035, -0.014], rot: [Math.PI / 2 + 0.10, 0.2, -0.8], warm: false },
+    { pos: [0.014, 0.035, -0.013], rot: [Math.PI / 2 - 0.20, -0.25, 0.7], warm: true },
+    { pos: [0.0, 0.033, 0.020], rot: [Math.PI / 2 + 0.25, 0.1, 1.2], warm: true },
+    { pos: [0.0, 0.033, -0.021], rot: [Math.PI / 2 - 0.22, -0.15, 0.2], warm: false },
+    { pos: [-0.023, 0.032, -0.004], rot: [Math.PI / 2 + 0.14, 0.35, 0.15], warm: true },
+    { pos: [0.023, 0.032, -0.002], rot: [Math.PI / 2 - 0.16, -0.30, -0.25], warm: false },
+  ];
+  for (const s of shells) {
+    addMesh(g, new THREE.CapsuleGeometry(0.0056, 0.0095, 4, 10), s.warm ? shellWarm : shellLight, s.pos, s.rot);
+  }
+  return shadowOn(g);
+};
+
 export const SHOWCASE_PROP_IDS: readonly ShopItemId[] = [
+  "lighter",
+  "whiskey_bottle",
+  "glass",
+  "beer",
+  "dice",
+  "peanuts",
   "tonic",
   "boombox",
   "extinguisher",
@@ -371,6 +587,18 @@ export const SHOWCASE_PROP_IDS: readonly ShopItemId[] = [
 
 export const buildShopPropMesh = (id: ShopItemId): THREE.Group => {
   switch (id) {
+    case "lighter":
+      return buildLighter();
+    case "whiskey_bottle":
+      return buildWhiskeyBottle();
+    case "glass":
+      return buildGlass();
+    case "beer":
+      return buildBeer();
+    case "dice":
+      return buildDice();
+    case "peanuts":
+      return buildPeanuts();
     case "tonic":
       return buildTonic();
     case "boombox":
@@ -395,12 +623,5 @@ export const buildShopPropMesh = (id: ShopItemId): THREE.Group => {
       return buildFirecrackers();
     case "bottle_rocket":
       return buildBottleRocket();
-    default: {
-      // Fallback clay cylinder for buy-it-again table replacements
-      const g = new THREE.Group();
-      g.name = `shop.prop.${id}`;
-      addMesh(g, new THREE.CylinderGeometry(0.018, 0.018, 0.05, 16), mat(0x9a6c48, 0.78, 0), [0, 0.025, 0]);
-      return shadowOn(g);
-    }
   }
 };

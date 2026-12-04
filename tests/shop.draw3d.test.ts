@@ -6,7 +6,7 @@ import { DRAWN } from "../src/hands/draw";
 import { restPose } from "../src/hands/poses";
 import { JOINT_NAMES, jointsOf } from "../src/hands/skeleton";
 import { PLACES, SEATS, TABLE } from "../src/scenes/table/layout";
-import type { ShopItemId } from "../src/shop/catalog";
+import { SHOP_ITEMS, type ShopItemId } from "../src/shop/catalog";
 import {
   ACTIVE_PROP_SLOTS,
   buildShopScene,
@@ -144,20 +144,32 @@ const makeWorldWithHouseCard = (heldBy: "left" | "right" | null = null): World =
 };
 
 describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
-  it("builds PBR MeshStandardMaterial geometry for all 12 showcase props and fallback items without WebGL", () => {
-    expect(SHOWCASE_PROP_IDS).toHaveLength(12);
-    const ids: ShopItemId[] = [...SHOWCASE_PROP_IDS, "lighter", "beer"];
+  it("builds distinct bespoke PBR MeshStandardMaterial geometry for all 18 catalog items with flush bases and bounded draw/tri counts", () => {
+    const catalogIds: ShopItemId[] = SHOP_ITEMS.map((item) => item.id);
+    expect(catalogIds).toHaveLength(18);
+    expect(SHOWCASE_PROP_IDS).toHaveLength(18);
+    expect(new Set(SHOWCASE_PROP_IDS)).toEqual(new Set(catalogIds));
 
-    for (const id of ids) {
+    const fingerprints = new Set<string>();
+    for (const id of catalogIds) {
       const prop = buildShopPropMesh(id);
       expect(prop).toBeInstanceOf(THREE.Group);
       expect(prop.name).toBe(`shop.prop.${id}`);
 
       const meshes: THREE.Mesh[] = [];
+      let totalTris = 0;
       prop.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) meshes.push(child as THREE.Mesh);
+        if ((child as THREE.Mesh).isMesh) {
+          const m = child as THREE.Mesh;
+          meshes.push(m);
+          const idx = m.geometry.index;
+          totalTris += idx ? idx.count / 3 : m.geometry.attributes.position.count / 3;
+        }
       });
-      expect(meshes.length).toBeGreaterThan(0);
+      expect(meshes.length, `${id} has no meshes`).toBeGreaterThan(0);
+      // Bounded draw & triangle counts per miniature prop
+      expect(meshes.length, `${id} mesh count too high`).toBeLessThanOrEqual(28);
+      expect(totalTris, `${id} triangle count too high`).toBeLessThanOrEqual(3500);
 
       for (const m of meshes) {
         expect(m.castShadow).toBe(true);
@@ -171,10 +183,23 @@ describe("Phase 6 3D shop props & house card (draw3d + props3d)", () => {
         }
       }
 
+      // Base sits flush on y = 0 so TABLE.feltY placement neither floats nor sinks
+      const box = new THREE.Box3().setFromObject(prop);
+      const size = new THREE.Vector3();
+      box.getSize(size);
+      expect(Math.abs(box.min.y), `${id} base min.y=${box.min.y}`).toBeLessThanOrEqual(0.002);
+      expect(size.y, `${id} height`).toBeGreaterThan(0.008);
+
+      // Distinct bespoke silhouette/geometry fingerprint across all 18 catalog items
+      const fp = `${meshes.length}:${Math.round(totalTris)}:${size.x.toFixed(3)}x${size.y.toFixed(3)}x${size.z.toFixed(3)}`;
+      fingerprints.add(fp);
+
       const geoSpy = vi.spyOn(meshes[0].geometry, "dispose");
       disposeObject3D(prop);
       expect(geoSpy).toHaveBeenCalledTimes(1);
     }
+
+    expect(fingerprints.size).toBe(18);
   });
 
   it("creates house card mesh with physical dimensions, PBR materials, bumped grid price ratio, and resting-hand clearance", () => {
