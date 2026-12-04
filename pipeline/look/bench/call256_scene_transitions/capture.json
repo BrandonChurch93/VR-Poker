@@ -1,0 +1,161 @@
+{
+  "capturedAt": "2026-12-04T05:14:25.853Z",
+  "elapsedSeconds": 113.93,
+  "shots": [
+    {
+      "id": "idle_rest",
+      "label": "idle-at-the-table.1 @ s0 (home rest)",
+      "action": "idle",
+      "variant": 0,
+      "step": 0,
+      "totalSteps": 44,
+      "befores": [],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/idle_rest.png"
+    },
+    {
+      "id": "deal_blend_mid",
+      "label": "idle -> deal.1 mid-blend (step 4/9)",
+      "action": "deal",
+      "variant": 0,
+      "step": 4,
+      "totalSteps": 63,
+      "befores": [
+        {
+          "action": "idle",
+          "variant": 0,
+          "prevSteps": 10
+        }
+      ],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/deal_blend_mid.png"
+    },
+    {
+      "id": "bet_to_win_mid",
+      "label": "push-a-bet.1 -> pull-in-the-pot.1 mid-blend (step 4/9)",
+      "action": "pull in the pot",
+      "variant": 0,
+      "step": 4,
+      "totalSteps": 34,
+      "befores": [
+        {
+          "action": "push a bet",
+          "variant": 0,
+          "prevSteps": 35
+        }
+      ],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/bet_to_win_mid.png"
+    },
+    {
+      "id": "sip_interrupt_glide",
+      "label": "sip.1 @ s25 -> fold.1 mid-clip interrupt (cigar glide, step 3/9)",
+      "action": "fold",
+      "variant": 0,
+      "step": 3,
+      "totalSteps": 33,
+      "befores": [
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 239.625,
+      "triangles": 494776.25,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/sip_interrupt_glide.png"
+    },
+    {
+      "id": "double_interrupt_glide",
+      "label": "sip@s25 -> fold@s3 -> idle.1 double interrupt (cigar glide, s2/9)",
+      "action": "idle",
+      "variant": 0,
+      "step": 2,
+      "totalSteps": 44,
+      "befores": [
+        {
+          "action": "fold",
+          "variant": 0,
+          "prevSteps": 3
+        },
+        {
+          "action": "sip",
+          "variant": 0,
+          "prevSteps": 25
+        }
+      ],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 239.125,
+      "triangles": 494648,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/double_interrupt_glide.png"
+    },
+    {
+      "id": "deal_speech_gaze",
+      "label": "deal.1 @ s20 + concurrent speech + gaze at user",
+      "action": "deal",
+      "variant": 0,
+      "step": 20,
+      "totalSteps": 63,
+      "befores": [],
+      "look": "user",
+      "speaking": true,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/deal_speech_gaze.png"
+    },
+    {
+      "id": "laugh_speech_gaze",
+      "label": "laugh.1 @ s18 + concurrent speech + gaze left",
+      "action": "laugh",
+      "variant": 0,
+      "step": 18,
+      "totalSteps": 43,
+      "befores": [],
+      "look": "left",
+      "speaking": true,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/laugh_speech_gaze.png"
+    },
+    {
+      "id": "post_seq_return_idle",
+      "label": "pull-in-the-pot.1 -> idle.1 post-blend return (step 10)",
+      "action": "idle",
+      "variant": 0,
+      "step": 10,
+      "totalSteps": 44,
+      "befores": [
+        {
+          "action": "pull in the pot",
+          "variant": 0,
+          "prevSteps": 34
+        }
+      ],
+      "look": "straight",
+      "speaking": false,
+      "tick": 4487,
+      "draws": 238,
+      "triangles": 494312,
+      "rawFile": "pipeline/look/bench/call256_scene_transitions/raw/post_seq_return_idle.png"
+    }
+  ]
+}

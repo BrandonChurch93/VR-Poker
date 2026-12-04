@@ -18,9 +18,16 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { SAL } from "../character";
 import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
-import { performanceAt, type CigarStepsRow, type Now } from "./played";
+import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, type CigarStepsRow, type Now } from "./played";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
+
+/**
+ * Puppet steps over which a transition from `world.men.Sal.before` (mid-clip interrupt or clip-to-clip handoff)
+ * eases into the current performance (0.6 s at 15 Hz, matching BEFORES_STEPS / CUT_MOVE_MOST_SECONDS).
+ * Pure function of `(world.men.Sal, tick)`: no cross-frame history, changes only on puppet steps.
+ */
+export const TRANSITION_BLEND_STEPS = 9;
 
 /**
  * Puff intensity (0..1) aligned to the body's own draw beats for Sal's built cigar-puff performances
@@ -168,6 +175,8 @@ export interface BuiltSal {
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
+  /** Disposes every geometry, material, and owned texture under `root` and detaches it from its parent. */
+  dispose(): void;
 }
 
 const _man = new THREE.Quaternion();
@@ -181,7 +190,14 @@ const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
 const _n = new THREE.Matrix4();
 const _h = new THREE.Matrix4();
+const _m1 = new THREE.Matrix4();
+const _m2 = new THREE.Matrix4();
 const _p0 = new THREE.Vector3();
+const _p1 = new THREE.Vector3();
+const _s0 = new THREE.Vector3();
+const _s1 = new THREE.Vector3();
+const _q0 = new THREE.Quaternion();
+const _q1 = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -259,7 +275,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   root.getWorldQuaternion(_man);
   body.head.getWorldQuaternion(headRest).premultiply(_man.invert());
 
-  const pose = (name: string, step: number): void => {
+  const fromPos = bones.map(() => new THREE.Vector3());
+  const fromQuat = bones.map(() => new THREE.Quaternion());
+  const fromScale = bones.map(() => new THREE.Vector3());
+
+  const poseRaw = (name: string, step: number): void => {
     for (let i = 0; i < bones.length; i++) {
       const o = bones[i]!;
       const r = rest[i]!;
@@ -275,7 +295,46 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
       else t.node[t.to].fromArray(t.values as number[], at * 3);
     }
+  };
+
+  const pose = (name: string, step: number): void => {
+    poseRaw(name, step);
     wristGuard.apply();
+  };
+
+  const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number }, atTick: number): Now => {
+    if (b.action === "idle") return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+    const prevName =
+      actFor({ action: b.action, actionSince: b.since, lineId: b.line, lineSince: b.lineSince, lastLineId: b.line }, k, names) ??
+      playedFor(b.action, b.variant, names).name;
+    if (prevName === null) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
+    const clip = clips.get(prevName);
+    const maxStep = clip ? Math.max(0, clip.steps - 1) : 0;
+    const step = Math.max(0, Math.min(maxStep, Math.floor((atTick - b.since) / k)));
+    return { name: prevName, step, as: "PLAYS" };
+  };
+
+  const smoothstep01 = (u: number): number => {
+    const t = Math.max(0, Math.min(1, u));
+    return t * t * (3 - 2 * t);
+  };
+
+  const posesMatch = (a: Now, b: Now): boolean => {
+    if (a.name === b.name && a.step === b.step) return true;
+    poseRaw(a.name, a.step);
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      fromPos[i]!.copy(o.position);
+      fromQuat[i]!.copy(o.quaternion);
+      fromScale[i]!.copy(o.scale);
+    }
+    poseRaw(b.name, b.step);
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      if (o.position.distanceToSquared(fromPos[i]!) > 1e-8) return false;
+      if (1 - Math.abs(o.quaternion.dot(fromQuat[i]!)) > 1e-7) return false;
+    }
+    return true;
   };
 
   /** A turn about the man's own up, laid on where the bone stands now (as applyBody lays the head's). */
@@ -368,8 +427,68 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // (worked out here, before the action's pose is written: the first call for a performance poses the bones)
     const inHandNow = own && want !== "head" && now.as === "PLAYS" && cigar[now.name] ? cigarInHand(now.name) : null;
     const handHome = riding > 0 && inHandNow ? _h.copy(inHandNow).multiply(_n.compose(_p0.set(own!.rest[0], own!.rest[1], own!.rest[2]), own!.restTurn, own!.restSize).invert()) : null;
-    // 1. The action writes every bone.
-    pose(now.name, now.step);
+    // Build stateless transition chain from `s.befores` / `s.before` when transitioning between clips or mid-clip cuts.
+    // Pure function of `(world.men.Sal, tick)`: changes only on puppet steps, zero cross-frame state.
+    const blendChain: { pose: Now; weight: number }[] = [];
+    let blendBase: Now | null = null;
+    let cigarGlide: { hand: "L" | "R"; mat: THREE.Matrix4; weight: number } | null = null;
+    if (!play) {
+      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+      if (history.length > 0) {
+        let curNow = now;
+        let curStart = s.actionSince;
+        let curTick = tick;
+        let carryWeight = 1;
+        for (let hi = 0; hi < history.length; hi++) {
+          const curCigar = cigar[curNow.name];
+          const blendSteps =
+            curNow.as === "PLAYS" && curCigar && clips.get(curNow.name)?.steps === curCigar.steps
+              ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
+              : TRANSITION_BLEND_STEPS;
+          const elapsed = Math.floor((curTick - curStart) / k);
+          if (elapsed < 0 || elapsed >= blendSteps) break;
+          const prev = beforeNowAt(history[hi]!, curStart - k);
+          if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) break;
+          const weight = smoothstep01((elapsed + 1) / (blendSteps + 1));
+          carryWeight *= 1 - weight;
+          blendChain.push({ pose: curNow, weight });
+          blendBase = prev;
+          if (!cigarGlide && own && want === "head") {
+            const prevHand = cigarWanted(prev);
+            if (prevHand !== "head" && cigar[prev.name]) {
+              cigarGlide = { hand: prevHand, mat: cigarInHand(prev.name), weight: 1 - carryWeight };
+            }
+          }
+          curNow = prev;
+          curTick = curStart - k;
+          curStart = history[hi]!.since;
+        }
+      }
+    }
+    // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
+    if (blendBase && blendChain.length > 0) {
+      poseRaw(blendBase.name, blendBase.step);
+      for (let bi = blendChain.length - 1; bi >= 0; bi--) {
+        const seg = blendChain[bi]!;
+        for (let i = 0; i < bones.length; i++) {
+          const o = bones[i]!;
+          fromPos[i]!.copy(o.position);
+          fromQuat[i]!.copy(o.quaternion);
+          fromScale[i]!.copy(o.scale);
+        }
+        poseRaw(seg.pose.name, seg.pose.step);
+        const w = seg.weight;
+        for (let i = 0; i < bones.length; i++) {
+          const o = bones[i]!;
+          o.position.lerpVectors(fromPos[i]!, o.position, w);
+          o.quaternion.slerpQuaternions(fromQuat[i]!, o.quaternion, w);
+          o.scale.lerpVectors(fromScale[i]!, o.scale, w);
+        }
+      }
+      wristGuard.apply();
+    } else {
+      pose(now.name, now.step);
+    }
     root.updateMatrixWorld(true);
     order.push("action");
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
@@ -428,6 +547,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // 3 and 4.
     applyFace(head, face);
+    if (own && own.heldBy === null) {
+      own.node.quaternion.copy(own.restTurn);
+      own.node.scale.copy(own.restSize);
+    }
     order.push("applyFace");
     // In his hand near the take and the return: the rest place plus this frame's ride, by the weight.
     if (handHome && own && own.rideM && own.heldBy !== null) {
@@ -446,10 +569,49 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
     root.updateMatrixWorld(true);
+    // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
+    if (cigarGlide && own && own.heldBy === null) {
+      _m1.copy(body.holds[cigarGlide.hand].matrixWorld).multiply(cigarGlide.mat);
+      _m1.decompose(_p0, _q0, _s0);
+      own.node.matrixWorld.decompose(_p1, _q1, _s1);
+      _p0.lerp(_p1, cigarGlide.weight);
+      _q0.slerp(_q1, cigarGlide.weight);
+      _s0.lerp(_s1, cigarGlide.weight);
+      _m1.compose(_p0, _q0, _s0);
+      _m2.copy(own.home.matrixWorld).invert().multiply(_m1);
+      _m2.decompose(own.node.position, own.node.quaternion, own.node.scale);
+      own.node.updateMatrixWorld(true);
+    }
     return { now, face, cigar: want, look, order };
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose };
+  const dispose = (): void => {
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    const textures = new Set<THREE.Texture>();
+    root.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      if (mesh.geometry) geometries.add(mesh.geometry);
+      const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+      for (const m of mats) {
+        materials.add(m);
+        for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+          if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) {
+            textures.add(value);
+          }
+        }
+      }
+    });
+    for (const g of geometries) g.dispose();
+    for (const t of textures) t.dispose();
+    for (const m of materials) m.dispose();
+    inHand.clear();
+    embers.length = 0;
+    root.parent?.remove(root);
+  };
+
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
   return man;
 };
 

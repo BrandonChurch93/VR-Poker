@@ -12,6 +12,7 @@ import { BUILT_FILES_ON_MAIN } from "./shipped";
 
 export interface Drawer {
   draw(world: Readonly<World>, frame: FrameInfo): void;
+  dispose?(): void;
 }
 export interface BuiltSalOptions {
   /** The site's address, ending in "/". Left out: the page's own (import.meta.env.BASE_URL). */
@@ -88,6 +89,15 @@ export const builtSal =
       draw(world, frame) {
         man.stepped = stepped;
         man.drawAt(world, frame.tick);
+      },
+      dispose() {
+        man.dispose();
+        if (state.man === man) {
+          state.man = null;
+          state.drawn = "not built yet";
+          state.why = "disposed";
+          liveCigarTip = null;
+        }
       },
     };
   };

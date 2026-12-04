@@ -151,6 +151,7 @@ const smokeMaterial = (name: string, uniforms: Record<string, THREE.IUniform>, v
 export interface Smoke {
   group: THREE.Group;
   set(now: LightsNow, frame: FrameInfo, tickHz: number, cigarTip?: readonly [number, number, number] | null): void;
+  dispose(): void;
 }
 
 export const buildSmoke = (
@@ -184,6 +185,7 @@ export const buildSmoke = (
   const sheetsGeometry = new THREE.InstancedBufferGeometry();
   sheetsGeometry.index = disc.index;
   sheetsGeometry.setAttribute("position", disc.getAttribute("position"));
+  disc.dispose();
   const each = new Float32Array(s.sheet.sheets * 3);
   for (let i = 0; i < s.sheet.sheets; i++) {
     const share = s.sheet.sheets > 1 ? i / (s.sheet.sheets - 1) : 0.5;
@@ -209,6 +211,7 @@ export const buildSmoke = (
   threadsGeometry.index = ribbon.index;
   threadsGeometry.setAttribute("position", ribbon.getAttribute("position"));
   threadsGeometry.setAttribute("uv", ribbon.getAttribute("uv"));
+  ribbon.dispose();
   const starts = new Float32Array(s.thread.starts.length * 4);
   const drifts = new Float32Array(s.thread.starts.length * 2);
   s.thread.starts.forEach((at, i) => {
@@ -259,5 +262,12 @@ export const buildSmoke = (
       }
     }
   };
-  return { group, set };
+  const dispose = (): void => {
+    sheetsGeometry.dispose();
+    threadsGeometry.dispose();
+    (sheets.material as THREE.Material).dispose();
+    (threads.material as THREE.Material).dispose();
+    group.parent?.remove(group);
+  };
+  return { group, set, dispose };
 };

@@ -55,6 +55,7 @@ export interface Wear {
 /** Changes the materials under `root` by name. `make` is the world's `worldMaterial`; a test may give its own. */
 export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: MaterialName, tier: Tier, options: { name: string }) => THREE.Material = worldMaterial): Wear => {
   const made = new Map<MaterialName, THREE.Material>();
+  const replaced = new Set<THREE.Material>();
   const out: Wear = { worn: {}, kept: [], neither: [] };
   const one = (m: THREE.Material): THREE.Material => {
     const how = wornAs(m.name);
@@ -72,6 +73,7 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
       world = make(how.world, tier, { name: `sal.built.${how.world}` });
       made.set(how.world, world);
     }
+    if (m !== world) replaced.add(m);
     return world;
   };
   root.traverse((o) => {
@@ -79,5 +81,6 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
     if (!mesh.isMesh || !mesh.material) return;
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(one) : one(mesh.material);
   });
+  for (const oldMat of replaced) oldMat.dispose();
   return out;
 };
