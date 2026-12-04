@@ -89,3 +89,66 @@ this branch it slides along the edge, the hand takes it on tick 25 while both mo
 tick 28 with its middle at radius 0.520 m, 3 mm past the felt's 0.517 m: it rests `on: rail`. Tick
 200: the hand steps 0.96 m in one tick to the card on the far rail; the push is the step times 60,
 clamped to `SIM.maxSpeed` 18: the card leaves at 17.84 m/s with nothing between the rail and the room.
+
+## Dec 4, 2026, 4:05 PM MT: (a) and (b) reported; main merged again; pass 19 measured
+
+(a) and (b) were sent to the lead and to the joiner at 4:00 PM MT. MEASURED on a scratch tree (the
+join `48677a8c` + this branch's `86e2c8b9` + Sal's hoist `557c995c`): `tests/hands.vr-and-perf.test.ts`
+5 passed of 5; the table's files 20 passed, 1 failed of 21 (157 tests passed, 1 failed, 111.92 s). The
+one failure is `tests/table.hands.test.ts` line 292: the hands' port `layout()` on the join returns
+`feltRadius` and `railRise` too, and the test expects the object without them. It passes on this
+branch. Not mended here: reported.
+
+`origin/main` `7f168897` merged (`f47d180c`): kit notes only, 4 files, 0 conflicts. `npx tsc --noEmit`
+exit 0, `npm run build` exit 0. The whole `npm test` was started on `f47d180c` at 3:59 PM MT.
+
+Pass 19, the differences measured on the film tier of the seat view (`room.v1` beside V1). Each is the
+mean of a small box on the same thing in each picture, CIE Lab, and dE2000 between the two means.
+
+| Thing | Build Lab | V1 Lab | dE2000 | What else |
+|---|---|---|---|---|
+| Rail, near left | 23.9, 13.7, 18.2 | 24.0, 21.4, 16.6 | 6.0 | spread of L 2.5 against 10.5 |
+| Rail, above the tape | 27.9, 15.0, 19.7 | 33.0, 25.6, 21.8 | 7.5 | spread of L 3.7 against 7.5 |
+| Rail, right | 29.2, 17.7, 19.6 | 21.0, 20.5, 15.1 | 7.3 | spread of L 3.7 against 6.4 |
+| Rail, far | 30.9, 12.2, 16.3 | 49.4, 32.8, 24.6 | 19.7 | V1's far rail carries a broad highlight |
+| The tape on the rail | 45.6, 8.1, 17.0 | 55.7, 8.8, 11.7 | 10.8 | spread of L 7.0 against 11.9; a woven band against flat grey tape |
+| Card back, the player's row | 44.8, 27.8, 19.8 | 62.3, 15.9, 4.7 | 19.7 | against the men's held fans in V1: 44.6 to 51.7, 20.4 to 25.1, 9.5 to 16.6 |
+| Whiskey in a glass | 31.1, 18.2, 26.5 | 42.2, 22.9, 40.8 | 11.0 | |
+| The ashtray (whole crop) | | | 19.84 | detail 0.44 of V1's |
+| The bottle and two glasses (whole crop) | | | 9.88 | detail 0.43 of V1's |
+| Bill paper on a banded stack | 82.7, 8.7, 27.9 | 72.0, 11.7, 21.9 | 8.9 | detail 0.48 of V1's; the pot is three banded stacks where V1 has two rolls on loose bills |
+| Felt, clear of things | 50.6, -16.6, 22.7 | 45.0, -10.9, 17.0 | 6.9 | spread of L 5.1 against 12.6 |
+| The lighter's body | 27.0, 9.1, 34.8 | 27.5, 1.2, 31.7 | 6.1 | about 100 px tall against about 210 px |
+| A die | 74.5, 7.7, 20.6 | 21.2, 35.9, 23.5 (a red one) | 55.3 | the build has two ivory dice; V1 two ivory and two red; kit/02 line 37 says two dice |
+
+The card back was ruled by the manager (M145 point 27, STATED): the back follows the men's held fans,
+no medallion. Against those fans the build's back is within dE 8; against V1's own cards on the felt
+it is 19.7 away. That is a ruling to ask of the lead, not a thing to mend unasked.
+
+The five largest, worst first: (1) the rail's leather and its tape; (2) the glass things (bottle,
+glasses, ashtray); (3) the money (paper, print, the pot's make-up); (4) the card backs, if V1's felt
+cards are the target; (5) the felt's evenness. Pass 20 takes the rail and the tape.
+
+## Dec 4, 2026, 4:20 PM MT: ruling B356 (a throw is the hand's last few ticks; the house card laid on the felt)
+
+The lead's ruling B356 (4:07 PM MT), two mends on the table's side.
+
+A release. Before, a thing let go left with the hand's velocity of the last tick alone, clamped only to
+`SIM.maxSpeed` 18 m/s. Now `throwOf` (`src/scenes/table/queries.ts`) keeps the hand's velocity of each of
+its last `HAND.throwTicks` (4) ticks in `world.things.handWas[side].moved` and a release leaves with
+their mean; ticks the record does not hold count as standing still. A tick faster than `HAND.jumpSpeed`
+(18 m/s, which is `SIM.maxSpeed`: a step of 0.30 m in one tick), or not a number, is a jump of the
+tracking: the record is emptied, the release has no speed and no spin. No line of the kit or of
+`config/showcase.json` gives a number for either; 4 ticks are 1/15 s. One line of `src/core/world.ts`
+changed: the things slice's `handWas` gains the optional `moved`.
+
+`layAt` (`src/scenes/table/things.ts`). A flat thing wider than the rail (the house card alone today)
+asked for on the rail, or nearer the rail than its own reach, is laid at the nearest place on the same
+line from the table's middle where the whole of it lies on the felt.
+
+Tests: `tests/table.hand-arrives.test.ts` now 17 (8 new). `tests/table.hands.test.ts` line 248: the
+real hand now moves at its speed for the four ticks before it lets go, where before the speed was set
+on the last tick alone; the numbers it expects are the same. MEASURED: the table's and the hands'
+files 30 passed of 30, 256 tests, 100.88 s; `npx tsc --noEmit` exit 0; the new file against the old
+code 6 failed, 11 passed (of the 8 new tests 6 fail on the old code; the two that pass there are the
+steady sweep and the coming back, which hold on both).

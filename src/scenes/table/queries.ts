@@ -41,6 +41,19 @@ export const HAND = {
    */
   easeTicks: 6,
   easeMostSpeed: 1,
+  /**
+   * What a hand lets go leaves with the hand's motion over its last throwTicks ticks (their mean), not
+   * with the last tick alone (the lead's ruling B356 of Dec 4, 2026, 4:07 PM MT). 4 ticks are 1/15 s at
+   * 60 ticks a second. No line of the kit or of config/showcase.json gives a number for this.
+   */
+  throwTicks: 4,
+  /**
+   * A hand that moved faster than this in one tick did not move: its tracking jumped. Such a tick is no
+   * part of a throw, and what came before it is forgotten, so a thing let go at a jump leaves with no
+   * speed. It is SIM.maxSpeed (things.ts: "No thing is thrown faster than this"), 18 m/s, a step of
+   * 0.30 m in one tick at 60 ticks a second.
+   */
+  jumpSpeed: SIM.maxSpeed,
 } as const;
 export const KNOCK = {
   /** The knuckles are on the felt when the grip point is this near the top, metres. */
@@ -253,6 +266,22 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return;
   dropFree(t, sv, sw);
+};
+
+/**
+ * The speed a hand lets a thing go with, and the hand's record to keep for the next tick.
+ * `was` is the record of the ticks before (newest last), `now` the hand's velocity of this tick. A tick
+ * faster than HAND.jumpSpeed, or not a number, is a jump of the tracking: the record is emptied and the
+ * speed is nothing. Otherwise the speed is the mean over HAND.throwTicks ticks; ticks the record does not
+ * hold (the first ticks of a night, the ticks after a jump) count as standing still.
+ */
+export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3; record: Vec3[] } => {
+  const speed = Math.hypot(now[0], now[1], now[2]);
+  if (!Number.isFinite(speed) || speed > HAND.jumpSpeed) return { v: [0, 0, 0], record: [] };
+  const record = [...(was ?? []), [now[0], now[1], now[2]] as Vec3].slice(-HAND.throwTicks);
+  const v: Vec3 = [0, 0, 0];
+  for (const r of record) for (let a = 0; a < 3; a++) v[a] += r[a] / HAND.throwTicks;
+  return { v, record };
 };
 
 // ---- a knock ----
