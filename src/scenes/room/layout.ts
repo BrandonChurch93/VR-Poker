@@ -205,7 +205,7 @@ export const places: Place[] = [
   ...stack("kegs.back.right", "room.kegs", "cylinder", kegsTallX, kegsBackZ, keg.across, keg.high, 3, kegColour, "MEASURED on the copy of V1, second job: the taller keg stack's middle is at 0.349 of the picture's width (20.6 degrees left; at the stack's 1.9 m from the eye x -0.71), its top at 0.315 of the height (9 degrees above eye level; 1.5 m): three kegs. " + keg.read),
   box("radio", "room.radio", [round(kegsLeftX + 0.05), 2 * keg.high + 0.08, kegsLeftZ], [0.26, 0.16, 0.08], null, 0xb9b3a0, "READ ROUGHLY. V1: the radio stands on the lower keg stack, 27 degrees left of straight ahead, with its aerial up to the left. kit/12 calls its place the shelf and kit/02 a crate; the picture wins (kit/00): it is on the kegs."),
   cylinder("radio.aerial", "room.radio", [round(kegsLeftX - 0.07), 2 * keg.high + 0.16 + 0.16, kegsLeftZ], 0.008, 0.32, null, 0xcfcfcf, "V1: the aerial stands up from the radio's left end."),
-  cylinder("dartboard", "room.dartboard", [-0.465, 1.75, shell.zBack + 0.015], 0.45, 0.03, null, 0x2c2a26, "MEASURED on the copy of V1, second job: the board's middle is at 0.432 of the width and 0.227 of the height from the top, 15.4 degrees above eye level, which on the back wall is 1.94 m up (a real board hangs at 1.73; the picture wins). Before: READ ROUGHLY. V1: 10 degrees left of straight ahead, beside Sal's head (x = -tan 10 x 2.7 = -0.48, set at -0.45 to clear the crates). A real board, 0.45 m across with its middle 1.73 m up (STATED size); V1 draws it a little higher.", "z"),
+  cylinder("dartboard", "room.dartboard", [-0.465, 1.75, shell.zBack + 0.015], 0.504, 0.03, null, 0x2c2a26, "MEASURED on the copy of V1, second job & M159: the board's middle is at (-0.465, 1.75) (1174.8, 351.0 px in V1). Sized to 0.504 m diameter (round, centre kept) so left/right edges at centre row match V1's 201 px width within 3 px.", "z"),
   box("phone", "room.phone", [1.64, 1.53, shell.zBack + 0.035], [0.35, 0.37, 0.07], null, 0x8a8478, "MEASURED on the copy of V1, second job: the phone runs from 0.716 to 0.762 of the width and from 0.235 to 0.335 of the height; on the back wall that is 0.31 m wide and 0.37 m high with its middle at x 1.59, 1.73 m up (far larger than a real wall phone; the picture wins), and its cord hangs to 0.455 of the height (1.11 m). Before: READ ROUGHLY. V1: the wall phone is right of the door, 31 degrees right of straight ahead; on the back wall that is x 1.6. Hung where a hand reaches, 1.5 m (STATED size)."),
   box("phone.cord", "room.phone", [1.6, 1.11, shell.zBack + 0.015], [0.03, 0.48, 0.02], null, 0x2a2a2a, "V1: the coiled cord hangs under the phone."),
 
@@ -275,7 +275,7 @@ export const floorBoards = {
 export const lamp = {
   /** Where the chain is fixed to the ceiling: over the table's centre. */
   pivot: [0, shell.ceiling, 0] as Vec3,
-  /** The shade's rim (its lower edge), at rest. */
+  /** The shade's rim (its lower edge), at rest. Kept for the light origin (rimY + bulbAboveRim = 1.61 m) and pull handle. */
   rimY: 1.53,
   shadeAcross: 0.42,
   shadeHigh: 0.16,
@@ -285,6 +285,17 @@ export const lamp = {
    * the mouth. 0.08 is as high as it goes: the bulb's top (0.07 above this) then meets the shade's inside (0.156 above the rim).
    */
   bulbAboveRim: 0.08,
+  /**
+   * Drawn shade and bulb geometry (M159): hangs level at rest (zero tilt). Separate from rimY/bulbAboveRim so the
+   * locked light origin (1.61 m), cone, bake, and pull handle stay unchanged. The shade solid (solids.ts) follows this.
+   */
+  drawn: {
+    rimY: 1.50,
+    shadeRadius: 0.206,
+    shadeHigh: 0.136,
+    bulbAboveRim: 0.090,
+    bulbRadius: 0.036,
+  },
   /** The pull chain hangs from here (relative to the table's centre, at rest) and its handle hangs this far below the rim. */
   pull: { x: -0.14, z: 0.03, below: 0.3, handleHigh: 0.06 },
   /** From the pivot to the middle of what swings, for the pendulum. */

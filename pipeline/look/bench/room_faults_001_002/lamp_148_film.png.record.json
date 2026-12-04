@@ -1,0 +1,50 @@
+{
+  "made": "Dec 3, 2026, 7:53 PM MT",
+  "agent": "lead",
+  "commit": "11aab654",
+  "configSha256": "750a2e1e2652662e1c975cb28768d3d79a6a9fdecdfd747fb312ec23ab7959b5",
+  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still",
+  "view": "room.v1",
+  "frame": 0,
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "query": {
+    "lampRimY": "1.48"
+  },
+  "takeSha256": "cbbf6133323f5cae9e5f2fab5a804db9d112968a2b2460e5f6607a87038825c1",
+  "loadSeconds": 5.670828075,
+  "drawSeconds": 42.341848759,
+  "stats": {
+    "calls": 3777,
+    "triangles": 6386530,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 108,
+    "textures": 19,
+    "programs": 21,
+    "perSample": {
+      "calls": 235,
+      "triangles": 399156
+    }
+  },
+  "standIns": 92
+}

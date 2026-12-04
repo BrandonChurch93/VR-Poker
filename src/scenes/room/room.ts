@@ -53,16 +53,38 @@ export const ticksOf = (seconds: number, tickHz: number) => Math.max(1, Math.rou
 /** Ticks one turn of the fan takes: a whole number, so its tick sounds are evenly spaced. */
 export const fanTurnTicks = (tickHz: number) => ticksOf(1 / fan.turnsPerSecond, tickHz);
 
+/** Minimum intervals (in seconds) between repeated interactive room sound triggers to prevent audio-log flooding. */
+export const SOUND_COOLDOWN_SECONDS = {
+  lampChain: 0.15,
+  lampSwing: 0.25,
+  beadsClick: 0.2,
+  neonBedSet: 0.15,
+} as const;
+
+const canEmitSound = (room: RoomSlice, key: string, tick: number, cooldownSeconds: number, hz: number): boolean => {
+  if (!room.soundLastAt) room.soundLastAt = {};
+  const last = room.soundLastAt[key];
+  const cooldownTicks = ticksOf(cooldownSeconds, hz);
+  if (last !== undefined && Number.isFinite(last) && tick >= last && tick - last < cooldownTicks) return false;
+  room.soundLastAt[key] = tick;
+  return true;
+};
+
 // ---- places that move ----
 const placeOf = (id: string) => {
   const row = places.find((p) => p.id === id);
   if (!row) throw new Error(`room: no place named ${id}`);
   return row;
 };
+const finiteOr = (v: number, fallback: number): number => (Number.isFinite(v) ? v : fallback);
+const isFiniteVec3 = (v: Readonly<Vec3>): boolean => Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+const clamp = (v: number, low: number, high: number, fallback = low): number => (Number.isNaN(v) ? fallback : Math.min(high, Math.max(low, v)));
+const safeTickOf = (tick: number): number => (Number.isFinite(tick) ? clamp(tick, -1e12, 1e12, 0) : 0);
+
 /** A point of the hanging lamp, given where it is under the pivot when the lamp hangs straight. */
 const swung = (room: Pick<RoomSlice, "lamp">, below: Vec3): Vec3 => {
-  const a = room.lamp.swing;
-  const b = room.lamp.swingZ;
+  const a = finiteOr(room.lamp.swing, 0);
+  const b = finiteOr(room.lamp.swingZ, 0);
   // Turn about z by a (toward +x), then about x by -b (toward +z): the same turn the drawn lamp gets.
   const x = below[0] * Math.cos(a) - below[1] * Math.sin(a);
   const y = below[0] * Math.sin(a) + below[1] * Math.cos(a);
@@ -98,7 +120,7 @@ export const lampPlaces = (room?: Pick<RoomSlice, "lamp">): LampPlaces => {
     rim: swung(r, restBelow.rim),
     pullTop,
     // The chain hangs straight down from its top whatever the shade does.
-    handle: [pullTop[0], pullTop[1] - lamp.pull.below - r.lamp.chainPull, pullTop[2]],
+    handle: [pullTop[0], pullTop[1] - lamp.pull.below - clamp(r.lamp.chainPull, 0, timing.lamp.maxPullM, 0), pullTop[2]],
   };
 };
 
@@ -106,8 +128,16 @@ export type LampLight = "on" | "dimming" | "off" | "brightening";
 /** The lamp as the light groups of Phase 3 read it: its light from 0 to 1, what it is doing, where the bulb is, whether it swings. */
 export const lampState = (room: Pick<RoomSlice, "lamp">) => {
   const l = room.lamp;
-  const light: LampLight = l.on ? (l.level >= 1 ? "on" : "brightening") : l.level <= 0 ? "off" : "dimming";
-  return { light, level: l.level, on: l.on, swinging: l.swing !== 0 || l.swingZ !== 0 || l.swingSpeed !== 0 || l.swingZSpeed !== 0, bulb: lampPlaces(room).bulb, pulls: l.pulls };
+  const level = clamp(l.level, 0, 1, l.on ? 1 : 0);
+  const light: LampLight = l.on ? (level >= 1 ? "on" : "brightening") : level <= 0 ? "off" : "dimming";
+  return {
+    light,
+    level,
+    on: l.on,
+    swinging: finiteOr(l.swing, 0) !== 0 || finiteOr(l.swingZ, 0) !== 0 || finiteOr(l.swingSpeed, 0) !== 0 || finiteOr(l.swingZSpeed, 0) !== 0,
+    bulb: lampPlaces(room).bulb,
+    pulls: l.pulls,
+  };
 };
 
 const radioRow = placeOf("radio");
@@ -155,7 +185,8 @@ export const soundPlace = (id: string, room?: Pick<RoomSlice, "lamp">): Vec3 | n
   }
 };
 /** How loud a bed is, 0 to 1, before the mix's own levels. The neon's hum is louder when the lamp is off (sound/sounds.json, bed.neon). */
-export const bedGain = (id: string, room: Pick<RoomSlice, "lamp">): number => (id === SOUND.neonBed ? 0.6 + 0.4 * (1 - room.lamp.level) : 1);
+export const bedGain = (id: string, room: Pick<RoomSlice, "lamp">): number =>
+  id === SOUND.neonBed ? 0.6 + 0.4 * (1 - clamp(room.lamp.level, 0, 1, room.lamp.on ? 1 : 0)) : 1;
 
 /** How far the radio is into its piece's file at a tick, in ticks; null in the gap of static. */
 export const radioPlaceInPiece = (room: Pick<RoomSlice, "radio">, tick: number): number | null => (room.radio.pieceId === null ? null : tick - room.radio.since);
@@ -191,17 +222,23 @@ export const initRoom = (world: World, ctx: Ctx): void => {
     radio: { pieceId: null, since: 0 },
     radioQueue: { order, index: -1, offsetTicks: Math.floor(pieceTicks(ctx, order[0]) * span(ctx, "room.radio", timing.radio.startShare)), endsAt: 0, nextAt: 0 },
     marks: [],
-    handsWas: { left: [...world.hands.left.wrist.p] as Vec3, right: [...world.hands.right.wrist.p] as Vec3 },
+    handsWas: {
+      left: isFiniteVec3(world.hands.left.wrist.p) ? ([...world.hands.left.wrist.p] as Vec3) : [0, 0, 0],
+      right: isFiniteVec3(world.hands.right.wrist.p) ? ([...world.hands.right.wrist.p] as Vec3) : [0, 0, 0],
+    },
+    soundLastAt: {},
   };
 };
 
 // ---- one tick ----
 const distance = (a: Readonly<Vec3>, b: Readonly<Vec3>) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-const clamp = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
 const pickTake = (ctx: Ctx, stream: string, id: string) => (takesOf(id) > 1 ? ctx.random.stream(stream).int(takesOf(id)) : 0);
 
 const stepFan = (world: World, ctx: Ctx, rows: RoomRows) => {
   const f = world.room.fan;
+  if (!Number.isFinite(f.phase) || f.phase < 0) f.phase = 0;
+  if (!Number.isFinite(f.turns) || f.turns < 0) f.turns = 0;
+  if (!Number.isFinite(f.angle)) f.angle = 0;
   if (!f.on) return;
   const turnTicks = fanTurnTicks(ctx.clock.tickHz);
   f.phase += 1;
@@ -215,32 +252,39 @@ const stepFan = (world: World, ctx: Ctx, rows: RoomRows) => {
 };
 
 /** One pull of the chain: the lamp is asked to go out, or to come on. The light follows over the ticks after. */
-const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
+const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows): boolean => {
+  const hz = ctx.clock.tickHz;
+  // Gate the switch itself on the lamp.chain cooldown so no pull changes the light without writing its click,
+  // and on the room-alone path the neon hum's last set always matches the lamp's last state (M163 1d).
+  if (!canEmitSound(world.room, SOUND.lampChain, tick, SOUND_COOLDOWN_SECONDS.lampChain, hz)) return false;
   const l = world.room.lamp;
   l.on = !l.on;
   l.pulls += 1;
   l.changedAt = tick;
-  const hz = ctx.clock.tickHz;
   addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
   // The neon's hum comes up as the lamp goes out, and back down as it comes on, over the same ticks as the light.
-  if (rows !== "all") return;
-  addSound(world, {
-    action: "set",
-    id: SOUND.neonBed,
-    key: SOUND.neonBed,
-    at: [...neonAt] as Vec3,
-    gain: bedGain(SOUND.neonBed, { lamp: { ...l, level: l.on ? 1 : 0 } }),
-    fadeTicks: ticksOf(l.on ? timing.lamp.brightenSeconds : timing.lamp.dimSeconds, hz),
-  });
+  if (rows === "all") {
+    addSound(world, {
+      action: "set",
+      id: SOUND.neonBed,
+      key: SOUND.neonBed,
+      at: [...neonAt] as Vec3,
+      gain: bedGain(SOUND.neonBed, { lamp: { ...l, level: l.on ? 1 : 0 } }),
+      fadeTicks: ticksOf(l.on ? timing.lamp.brightenSeconds : timing.lamp.dimSeconds, hz),
+    });
+  }
+  return true;
 };
-const chainLetGo = (world: World, ctx: Ctx) => {
+const chainLetGo = (world: World, tick: number, ctx: Ctx) => {
   const l = world.room.lamp;
   l.chainHeldBy = null;
   l.chainPull = 0;
   l.chainArmed = true;
   // After a pull the chain swings, and the lamp with it a little (sound/sounds.json, lamp.swing).
   l.swingSpeed += timing.lamp.pullKick * (ctx.random.stream("room.lamp").chance(0.5) ? 1 : -1);
-  addSound(world, { id: SOUND.lampSwing, at: lampPlaces(world.room).handle, gain: 0.6 });
+  if (canEmitSound(world.room, SOUND.lampSwing, tick, SOUND_COOLDOWN_SECONDS.lampSwing, ctx.clock.tickHz)) {
+    addSound(world, { id: SOUND.lampSwing, at: lampPlaces(world.room).handle, gain: 0.6 });
+  }
 };
 
 const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows) => {
@@ -250,13 +294,23 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
   const T = timing.lamp;
   const presses = [...inputs.presses, ...world.hands.presses];
 
+  if (!Number.isFinite(l.swing)) l.swing = 0;
+  if (!Number.isFinite(l.swingSpeed)) l.swingSpeed = 0;
+  if (!Number.isFinite(l.swingZ)) l.swingZ = 0;
+  if (!Number.isFinite(l.swingZSpeed)) l.swingZSpeed = 0;
+  if (!Number.isFinite(l.chainGrabY)) l.chainGrabY = 0;
+  l.chainPull = clamp(l.chainPull, 0, T.maxPullM, 0);
+  l.level = clamp(l.level, 0, 1, l.on ? 1 : 0);
+
   // The chain. A hand has hold of it when the hands system says so, or when it pinches at the handle.
   const holdsChain = (side: HandSide) => world.hands[side].holds === CHAIN_THING;
   if (l.chainHeldBy === null) {
     const handle = lampPlaces(room).handle;
     for (const side of HAND_SIDES) {
       const h = world.hands[side];
-      if (holdsChain(side) || (h.tracked && h.holds === null && h.pinch >= T.pinchOn && distance(h.wrist.p, handle) <= T.grabM)) {
+      if (!isFiniteVec3(h.wrist.p)) continue;
+      const pinchOk = Number.isFinite(h.pinch) && h.pinch >= T.pinchOn;
+      if (holdsChain(side) || (h.tracked && h.holds === null && pinchOk && distance(h.wrist.p, handle) <= T.grabM)) {
         l.chainHeldBy = side;
         l.chainGrabY = h.wrist.p[1];
         l.chainPull = 0;
@@ -265,19 +319,20 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
     }
   } else {
     const h = world.hands[l.chainHeldBy];
-    if (!holdsChain(l.chainHeldBy) && h.pinch < T.pinchOff) chainLetGo(world, ctx);
-    else {
-      l.chainPull = clamp(l.chainGrabY - h.wrist.p[1], 0, T.maxPullM);
+    if (!holdsChain(l.chainHeldBy) && (!Number.isFinite(h.pinch) || h.pinch < T.pinchOff)) chainLetGo(world, tick, ctx);
+    else if (isFiniteVec3(h.wrist.p)) {
+      l.chainPull = clamp(l.chainGrabY - h.wrist.p[1], 0, T.maxPullM, 0);
       if (l.chainArmed && l.chainPull >= T.pullM) {
-        l.chainArmed = false;
-        pullChain(world, tick, ctx, rows);
+        if (pullChain(world, tick, ctx, rows)) l.chainArmed = false;
       } else if (!l.chainArmed && l.chainPull <= T.rearmM) l.chainArmed = true;
     }
   }
   if (presses.includes(PRESS.chain)) {
     pullChain(world, tick, ctx, rows);
     l.swingSpeed += T.pullKick;
-    addSound(world, { id: SOUND.lampSwing, at: lampPlaces(room).handle, gain: 0.6 });
+    if (canEmitSound(room, SOUND.lampSwing, tick, SOUND_COOLDOWN_SECONDS.lampSwing, hz)) {
+      addSound(world, { id: SOUND.lampSwing, at: lampPlaces(room).handle, gain: 0.6 });
+    }
   }
 
   // Knocks: a hand or a thrown thing at the shade gives the lamp some of its sideways speed.
@@ -287,33 +342,41 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
   let pushZ = 0;
   for (const side of HAND_SIDES) {
     const p = world.hands[side].wrist.p;
-    if (distance(p, shade) > T.knockM) continue;
+    if (!isFiniteVec3(p) || !isFiniteVec3(room.handsWas[side]) || distance(p, shade) > T.knockM) continue;
     touching = true;
-    pushX += T.handPush * (p[0] - room.handsWas[side][0]) * hz;
-    pushZ += T.handPush * (p[2] - room.handsWas[side][2]) * hz;
+    const dx = T.handPush * (p[0] - room.handsWas[side][0]) * hz;
+    const dz = T.handPush * (p[2] - room.handsWas[side][2]) * hz;
+    if (Number.isFinite(dx)) pushX += dx;
+    if (Number.isFinite(dz)) pushZ += dz;
   }
   for (const thing of world.things.list) {
-    if (thing.heldBy !== null || thing.asleep || distance(thing.p, shade) > T.knockM) continue;
+    if (thing.heldBy !== null || thing.asleep || !isFiniteVec3(thing.p) || !isFiniteVec3(thing.v) || distance(thing.p, shade) > T.knockM) continue;
     touching = true;
-    pushX += T.thingPush * thing.v[0];
-    pushZ += T.thingPush * thing.v[2];
+    const vx = T.thingPush * thing.v[0];
+    const vz = T.thingPush * thing.v[2];
+    if (Number.isFinite(vx)) pushX += vx;
+    if (Number.isFinite(vz)) pushZ += vz;
   }
   if (presses.includes(PRESS.knock)) {
     touching = true;
     pushX += 0.5;
   }
-  l.swingSpeed += pushX / lamp.swingLength;
-  l.swingZSpeed += pushZ / lamp.swingLength;
+  if (Number.isFinite(pushX)) l.swingSpeed += pushX / lamp.swingLength;
+  if (Number.isFinite(pushZ)) l.swingZSpeed += pushZ / lamp.swingLength;
   const struck = Math.hypot(pushX, pushZ);
-  if (touching && !l.touched && struck > 0.02) addSound(world, { id: SOUND.lampSwing, at: shade, gain: clamp(0.3 + struck, 0, 1) });
+  if (touching && !l.touched && Number.isFinite(struck) && struck > 0.02 && canEmitSound(room, SOUND.lampSwing, tick, SOUND_COOLDOWN_SECONDS.lampSwing, hz)) {
+    addSound(world, { id: SOUND.lampSwing, at: shade, gain: clamp(0.3 + struck, 0, 1) });
+  }
   l.touched = touching;
 
   // The swing: a pendulum on its chain, dying away.
   const dt = 1 / hz;
   const w2 = gravity / lamp.swingLength;
   const swing = (angle: number, speed: number): [number, number] => {
+    if (!Number.isFinite(angle) || !Number.isFinite(speed)) return [0, 0];
     speed += (-w2 * Math.sin(angle) - T.damping * speed) * dt;
     angle += speed * dt;
+    if (!Number.isFinite(angle) || !Number.isFinite(speed)) return [0, 0];
     if (Math.abs(angle) > T.maxSwing) return [Math.sign(angle) * T.maxSwing, 0];
     if (Math.abs(angle) < T.restSwing && Math.abs(speed) < T.restSwing * Math.sqrt(w2)) return [0, 0];
     return [angle, speed];
@@ -326,6 +389,7 @@ const stepLamp = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: Ro
   else if (!l.on && l.level > 0) l.level -= 1 / ticksOf(T.dimSeconds, hz);
   if (l.level > 1 - 1e-9) l.level = 1;
   if (l.level < 1e-9) l.level = 0;
+  l.level = clamp(l.level, 0, 1, l.on ? 1 : 0);
 };
 
 const beadsHalfWide = door.width / 2 + 0.05;
@@ -333,35 +397,46 @@ const stepBeads = (world: World, inputs: Inputs, tick: number, ctx: Ctx) => {
   const b = world.room.beads;
   const hz = ctx.clock.tickHz;
   const T = timing.beads;
+  if (!Number.isFinite(b.swing)) b.swing = 0;
+  if (!Number.isFinite(b.swingSpeed)) b.swingSpeed = 0;
+  if (!Number.isFinite(b.nextStirAt)) b.nextStirAt = tick;
   // Something passes: a loose thing in the opening sways the strands the way it goes.
   let touching = false;
   let push = 0;
   for (const thing of world.things.list) {
-    if (thing.heldBy !== null || thing.asleep) continue;
+    if (thing.heldBy !== null || thing.asleep || !isFiniteVec3(thing.p) || !isFiniteVec3(thing.v)) continue;
     const [x, y, z] = thing.p;
     if (Math.abs(x - beadsAt[0]) > beadsHalfWide || y > door.height || y < 0 || Math.abs(z - beadsAt[2]) > 0.12) continue;
     touching = true;
-    push += T.thingPush * thing.v[2];
+    const vz = T.thingPush * thing.v[2];
+    if (Number.isFinite(vz)) push += vz;
   }
   if (inputs.presses.includes(PRESS.beads) || world.hands.presses.includes(PRESS.beads)) {
     touching = true;
     push -= 0.4;
   }
-  b.swingSpeed += push / beads.swingLength;
-  if (touching && !b.touched) addSound(world, { id: SOUND.beadsClick, at: [...beadsAt] as Vec3, take: pickTake(ctx, "room.beads", SOUND.beadsClick), gain: clamp(0.4 + Math.abs(push) * 2, 0, 1) });
+  if (Number.isFinite(push)) b.swingSpeed += push / beads.swingLength;
+  if (touching && !b.touched && canEmitSound(world.room, SOUND.beadsClick, tick, SOUND_COOLDOWN_SECONDS.beadsClick, hz)) {
+    addSound(world, { id: SOUND.beadsClick, at: [...beadsAt] as Vec3, take: pickTake(ctx, "room.beads", SOUND.beadsClick), gain: clamp(0.4 + Math.abs(push) * 2, 0, 1) });
+  }
   b.touched = touching;
   // A draught stirs them now and then.
   if (tick >= b.nextStirAt) {
     const s = ctx.random.stream("room.beads");
     b.swingSpeed += s.range(T.stirKick[0], T.stirKick[1]) * (s.chance(0.5) ? 1 : -1);
     b.nextStirAt = tick + ticksOf(s.range(T.stirEverySeconds[0], T.stirEverySeconds[1]), hz);
-    addSound(world, { id: SOUND.beadsClick, at: [...beadsAt] as Vec3, take: pickTake(ctx, "room.beads", SOUND.beadsClick), gain: 0.35 });
+    if (canEmitSound(world.room, SOUND.beadsClick, tick, SOUND_COOLDOWN_SECONDS.beadsClick, hz)) {
+      addSound(world, { id: SOUND.beadsClick, at: [...beadsAt] as Vec3, take: pickTake(ctx, "room.beads", SOUND.beadsClick), gain: 0.35 });
+    }
   }
   const dt = 1 / hz;
   const w2 = gravity / beads.swingLength;
   b.swingSpeed += (-w2 * Math.sin(b.swing) - T.damping * b.swingSpeed) * dt;
   b.swing += b.swingSpeed * dt;
-  if (Math.abs(b.swing) > T.maxSwing) {
+  if (!Number.isFinite(b.swing) || !Number.isFinite(b.swingSpeed)) {
+    b.swing = 0;
+    b.swingSpeed = 0;
+  } else if (Math.abs(b.swing) > T.maxSwing) {
     b.swing = Math.sign(b.swing) * T.maxSwing;
     b.swingSpeed = 0;
   } else if (Math.abs(b.swing) < T.restSwing && Math.abs(b.swingSpeed) < T.restSwing * Math.sqrt(w2)) {
@@ -375,6 +450,7 @@ const stepBeads = (world: World, inputs: Inputs, tick: number, ctx: Ctx) => {
  * timing.neon.dropEverySeconds, the first always, the rest by the seed. No state but the stutter's first tick.
  */
 export const neonStutter = (seed: number, from: number, tick: number, hz: number): boolean => {
+  if (!Number.isFinite(seed) || !Number.isFinite(from) || !Number.isFinite(tick) || !Number.isFinite(hz) || hz <= 0) return false;
   const T = timing.neon;
   const every = ticksOf(T.dropEverySeconds, hz);
   const since = tick - from;
@@ -388,8 +464,12 @@ const stepNeon = (world: World, tick: number, ctx: Ctx) => {
   const l = world.room.lamp;
   const hz = ctx.clock.tickHz;
   const T = timing.neon;
+  if (!Number.isFinite(n.flickerFrom)) n.flickerFrom = tick;
+  if (!Number.isFinite(n.flickerUntil)) n.flickerUntil = tick;
+  if (!Number.isFinite(n.nextFlickerAt)) n.nextFlickerAt = tick;
+  const lampLvl = clamp(l.level, 0, 1, l.on ? 1 : 0);
   // A stutter starts only under the full lamp: with the lamp out the neon lights the whole room, and nothing may flash the whole view (kit/02, Comfort).
-  if (n.on && tick >= n.nextFlickerAt && tick >= n.flickerUntil && l.on && l.level >= 1) {
+  if (n.on && tick >= n.nextFlickerAt && tick >= n.flickerUntil && l.on && lampLvl >= 1) {
     const s = ctx.random.stream("room.neon");
     n.flickerFrom = tick + 1;
     n.flickerUntil = tick + ticksOf(s.range(T.flickerSeconds[0], T.flickerSeconds[1]), hz);
@@ -397,7 +477,8 @@ const stepNeon = (world: World, tick: number, ctx: Ctx) => {
     addSound(world, { id: SOUND.neonFlicker, at: [...neonAt] as Vec3, take: pickTake(ctx, "room.neon", SOUND.neonFlicker) });
   }
   // If the lamp is pulled in the middle of a stutter, the stutter fades with the lamp's light.
-  n.level = !n.on ? 0 : tick + 1 < n.flickerUntil && neonStutter(world.seed, n.flickerFrom, tick + 1, hz) ? 1 - T.depth * l.level : 1;
+  const raw = !n.on ? 0 : tick + 1 < n.flickerUntil && neonStutter(world.seed, n.flickerFrom, tick + 1, hz) ? 1 - T.depth * lampLvl : 1;
+  n.level = clamp(raw, 0, 1, n.on ? 1 : 0);
 };
 
 const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
@@ -406,6 +487,11 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   const hz = ctx.clock.tickHz;
   const ids = ctx.config.music.radio.map((p) => p.id);
   if (ids.length === 0) return;
+  if (Number.isNaN(q.offsetTicks) || !Number.isFinite(q.offsetTicks) || q.offsetTicks < 0) q.offsetTicks = 0;
+  if (Number.isNaN(q.endsAt)) q.endsAt = tick;
+  if (Number.isNaN(q.nextAt)) q.nextAt = tick;
+  if (!Number.isFinite(q.index) || q.index < -1) q.index = -1;
+  if (!Number.isFinite(r.since)) r.since = tick;
   if (r.pieceId !== null && tick >= q.endsAt) {
     // The piece is over: a short gap of static (bed.radio_static sounds only in this gap, never under a piece: M57), then the next.
     if (rows === "all") addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3, source: RADIO_SOURCE, fadeTicks: ticksOf(timing.radio.stopFadeSeconds, hz) });
@@ -428,12 +514,37 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   }
 };
 
+const resetTransientOnNightStart = (world: World): void => {
+  const r = world.room;
+  const l = r.lamp;
+  l.swing = 0;
+  l.swingSpeed = 0;
+  l.swingZ = 0;
+  l.swingZSpeed = 0;
+  l.chainHeldBy = null;
+  l.chainGrabY = 0;
+  l.chainPull = 0;
+  l.chainArmed = true;
+  l.touched = false;
+  r.beads.swing = 0;
+  r.beads.swingSpeed = 0;
+  r.beads.touched = false;
+  r.soundLastAt = {};
+};
+
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */
 export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, rows: RoomRows = "seen"): void => {
+  const safeTick = safeTickOf(tick);
+  if (world.game?.happenings?.some((e) => e.kind === "night_started")) {
+    resetTransientOnNightStart(world);
+  }
   stepFan(world, ctx, rows);
-  stepLamp(world, inputs, tick, ctx, rows);
-  stepBeads(world, inputs, tick, ctx);
-  stepNeon(world, tick, ctx);
-  stepRadio(world, tick, ctx, rows);
-  world.room.handsWas = { left: [...world.hands.left.wrist.p] as Vec3, right: [...world.hands.right.wrist.p] as Vec3 };
+  stepLamp(world, inputs, safeTick, ctx, rows);
+  stepBeads(world, inputs, safeTick, ctx);
+  stepNeon(world, safeTick, ctx);
+  stepRadio(world, safeTick, ctx, rows);
+  world.room.handsWas = {
+    left: isFiniteVec3(world.hands.left.wrist.p) ? ([...world.hands.left.wrist.p] as Vec3) : world.room.handsWas.left,
+    right: isFiniteVec3(world.hands.right.wrist.p) ? ([...world.hands.right.wrist.p] as Vec3) : world.room.handsWas.right,
+  };
 };
