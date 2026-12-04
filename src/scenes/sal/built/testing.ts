@@ -16,19 +16,37 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..
 export const repoPath = (...p: string[]): string => join(repo, ...p);
 
 export type FileSet = "film" | "rough";
-/** Where the built files lie on this machine: FACES_BODY_DIR and FACES_HEAD_DIR name other folders (as tests/faces.*.test.ts read them). */
+/** Where the built files lie on this machine: FACES_BODY_DIR and FACES_HEAD_DIR override; otherwise out/work/ if present, falling back to public/assets/men/ in the tree. */
 export const builtPaths = (set: FileSet): { body: string; head: string; record: string } => {
-  const bodyDir = process.env.FACES_BODY_DIR ?? repoPath("out", "work", "sal");
-  const headDir = process.env.FACES_HEAD_DIR ?? repoPath("out", "work", "look", "ict_facekit");
-  return { body: join(bodyDir, `sal-body.${set}.glb`), head: join(headDir, `sal-head.${set}.glb`), record: join(bodyDir, `record.seated.${set}.json`) };
+  const workBody = repoPath("out", "work", "sal");
+  const workHead = repoPath("out", "work", "look", "ict_facekit");
+  const treeMen = repoPath("public", "assets", "men");
+  const bodyDir = process.env.FACES_BODY_DIR ?? (existsSync(join(workBody, `sal-body.${set}.glb`)) ? workBody : treeMen);
+  const headDir = process.env.FACES_HEAD_DIR ?? (existsSync(join(workHead, `sal-head.${set}.glb`)) ? workHead : treeMen);
+  const recInBody = join(bodyDir, `record.seated.${set}.json`);
+  const recFilmInBody = join(bodyDir, "record.seated.film.json");
+  const recInTree = repoPath("src", "scenes", "sal", "built", "record.seated.film.json");
+  const record = existsSync(recInBody) ? recInBody : existsSync(recFilmInBody) ? recFilmInBody : recInTree;
+  return { body: join(bodyDir, `sal-body.${set}.glb`), head: join(headDir, `sal-head.${set}.glb`), record };
 };
 export const builtOnDisk = (set: FileSet): boolean => existsSync(builtPaths(set).body) && existsSync(builtPaths(set).head);
 
-const parse = (file: string): Promise<{ scene: THREE.Group; animations: THREE.AnimationClip[] }> =>
-  new Promise((ok, no) => {
+const ensureNodeGlbEnv = (): void => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  if (typeof g.self === "undefined") g.self = globalThis;
+  if (typeof g.createImageBitmap === "undefined") {
+    g.createImageBitmap = async () => ({ width: 1, height: 1, close() {} });
+  }
+};
+
+export const parseGlb = (file: string): Promise<{ scene: THREE.Group; animations: THREE.AnimationClip[] }> => {
+  ensureNodeGlbEnv();
+  return new Promise((ok, no) => {
     const b = readFileSync(file);
     new GLTFLoader().parse(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, "", (g) => ok({ scene: g.scene, animations: g.animations }), no);
   });
+};
+const parse = parseGlb;
 
 /** The baked face file of a row (public/faces/<row>.json), or null. */
 export const lineOnDisk = (id: string): Performance | null => {

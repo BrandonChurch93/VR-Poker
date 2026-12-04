@@ -10,14 +10,16 @@ import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../src/scenes/sal/puppet/a
 import { ACT_OF_LINE, HOME_PERFORMANCE, PART_OF, performanceAt, playedFor } from "../src/scenes/sal/built/played";
 import { readInput } from "../src/scenes/sal/built/played.tool";
 import { gameRows, tableText } from "../src/scenes/sal/built/table";
+import { builtPaths } from "../src/scenes/sal/built/testing";
 import { emptyWorld } from "../src/core/world";
 import { config } from "../src/core/config";
 
 const TABLE = "src/scenes/sal/built/PLAYED.md";
 const CIGAR = "src/scenes/sal/built/cigar.json";
-const DIR = process.env.FACES_BODY_DIR ?? "out/work/sal";
-const BODY = `${DIR}/sal-body.film.glb`;
-const RECORD = `${DIR}/record.seated.film.json`;
+const PUFF = "src/scenes/sal/built/puff.json";
+const PATHS = builtPaths("film");
+const BODY = PATHS.body;
+const RECORD = PATHS.record;
 const built = existsSync(BODY);
 const table = readFileSync(TABLE, "utf8");
 const sectionA = table.slice(table.indexOf("## A."), table.indexOf("## B."));
@@ -88,18 +90,19 @@ describe("the table from the game to Sal's body file", () => {
     expect(playedFor("puff his cigar", 2, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.idle-at-the-table.5" });
   });
 
-  it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md and cigar.json are what the tool gives for this file`, () => {
-    const { input, cigarText, secondsText } = readInput(BODY, RECORD);
+  it.skipIf(!built)(`SKIPPED with no body file at ${BODY}. With it: each of the file's performances is a row once, and PLAYED.md, cigar.json, seconds.json, and puff.json are what the tool gives for this file`, () => {
+    const { input, cigarText, secondsText, puffText } = readInput(BODY, RECORD);
     const rows = firstCells(sectionB).map((c) => c.replace(/`/g, ""));
     expect(input.performances.length).toBeGreaterThan(0);
     for (const p of input.performances) expect(rows.filter((r) => r === p.name), p.name).toHaveLength(1);
     expect(rows.length).toBe(input.performances.length);
     // the line numbers the table names move when another owner's file gains a line: they are found again at each run and not compared here
     const noLines = (text: string): string => text.replace(/(\.(?:ts|md)):\d+/g, "$1:n");
-    expect(noLines(tableText(input)) === noLines(table), `${TABLE} is not what this body file gives: run npm run sal:played`).toBe(true);
+    expect(noLines(tableText(input)) === noLines(table), `${TABLE} is not what this body file gives: run npm run sal:built`).toBe(true);
     for (const [key, at] of Object.entries(input.where)) expect(at, `the line the table names for ${key}`).toMatch(/:\d+$/);
-    expect(readFileSync("src/scenes/sal/built/seconds.json", "utf8") === secondsText, "src/scenes/sal/built/seconds.json is not what this body file gives: run npm run sal:played").toBe(true);
-    expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:played`).toBe(true);
+    expect(readFileSync("src/scenes/sal/built/seconds.json", "utf8") === secondsText, "src/scenes/sal/built/seconds.json is not what this body file gives: run npm run sal:built").toBe(true);
+    expect(readFileSync(CIGAR, "utf8") === cigarText, `${CIGAR} is not what this body's record gives: run npm run sal:built`).toBe(true);
+    expect(readFileSync(PUFF, "utf8") === puffText, `${PUFF} is not what this body's record gives: run npm run sal:built`).toBe(true);
     const game = gameRows(input);
     const count = (k: string) => game.filter((r) => r.kind === k).length;
     console.log(`MEASURED ${input.performances.length} performances in the file; ${game.length} rows of the game: ${count("PLAYS")} PLAYS, ${count("UNKNOWN")} UNKNOWN, ${count("NONE")} NONE; ${Object.keys(input.cigar).length} performance(s) move the cigar`);

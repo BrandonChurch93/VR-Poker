@@ -24,6 +24,8 @@ export interface BuiltSalOptions {
   files?: BuiltFiles;
   /** The face in steps (true, and left out) or smooth (false). `setStepped` changes it later. */
   stepped?: boolean;
+  /** For a test: override BUILT_FILES_ON_MAIN when checking the unshipped stand-in fallback path. */
+  shipped?: boolean;
   /** For a test: the stand-in's builder, in place of src/scenes/sal/puppet/draw.ts. */
   standIn?: (ch: Character, stage: Stage, ctx: Ctx) => Drawer;
   /** For a test: the loader, in place of ./load. */
@@ -67,7 +69,8 @@ export const builtSal =
       return build(ch, stage, ctx);
     };
     const site = options.site ?? import.meta.env.BASE_URL;
-    const files = options.files ?? (BUILT_FILES_ON_MAIN ? shippedFiles(site) : null);
+    const isShipped = options.shipped ?? BUILT_FILES_ON_MAIN;
+    const files = options.files ?? (isShipped ? shippedFiles(site) : null);
     if (!files) return asBefore("the four built files are not on main (src/scenes/sal/built/shipped.ts): none was asked for");
     let man: BuiltSal;
     try {

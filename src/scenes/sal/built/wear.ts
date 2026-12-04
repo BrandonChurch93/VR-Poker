@@ -20,6 +20,7 @@ export const WORN: Readonly<Record<string, MaterialName>> = {
  */
 export const KEPT: readonly string[] = [
   "sal_clay_skin",
+  "sal_cloth_waistcoat",
   "sal_cloth_shirt",
   "sal_cloth_tie",
   "sal_cloth_square",
@@ -33,6 +34,7 @@ export const KEPT: readonly string[] = [
   "clay_cigar",
   "clay_band",
   "clay_ember",
+  "clay_ash",
 ];
 /** A file's material name without the ".001" Blender adds to a second copy. */
 export const plainName = (name: string): string => name.replace(/\.\d+$/, "");

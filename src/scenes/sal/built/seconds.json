@@ -1,5 +1,5 @@
 {
- "about": "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
+ "about": "Made by `npm run sal:built` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
  "stepHz": 15,
  "steps": {
   "sal.action.idle-at-the-table.1": 44,

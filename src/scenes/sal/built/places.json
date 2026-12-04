@@ -2,48 +2,48 @@
  "about": "Made by `npm run sal:places` from the built files. Do not edit by hand. Where the built Sal's points are in the room at rest, for code that must know them on a machine that does not hold the files (the engine; the lead, B205). eyes: midway between the two eyeballs' own points. mouth: midway between the middle of the upper lip and of the lower (a lip: the skin's points that mouthRollUpper or mouthRollLower moves more than half its greatest move), moved along his forward to the lips' foremost point. head: the middle of the box round the head file's skin (the mesh that carries the shapes) and the distance from it to the skin's farthest point. grip: the body file's hold points sal_hold_L and sal_hold_R. cigarTip: the cigar's far end, in his mouth. mount: where the head hangs on the body. tests/scene.sal.places.test.ts holds this file equal to the tool to 1 mm where the files are.",
  "pose": "step 0 of sal.action.idle-at-the-table.1 (the home pose), seated by config seat, the face player's face at tick 0 of an empty table with no turn of the head or the shoulders and no breath",
  "from": {
-  "body": "86759e216de8d6be8b7f2bc54cf71360c2941c9cc543c8c90f1ad1d140cf0c80",
-  "head": "ebd6fbda9f5a3e4de978c403edb010621c3bc3eddc0dfd089a4ca5aa2442979d"
+  "body": "68fc1b300fa71d1bc9b2076850518bb48e81b83602adc9962e24720171bb7ebc",
+  "head": "2b95c46ae26af4d7294f7dd34bb86e0740aca8867d20971f7a798fb879e8f2e6"
  },
  "eyes": [
   -0.0014,
-  1.277,
-  -0.6604
+  1.2809,
+  -0.6562
  ],
  "mouth": [
-  -0.0057,
-  1.1906,
-  -0.5964
+  -0.0085,
+  1.1632,
+  -0.6162
  ],
  "head": {
   "centre": [
-   -0.0014,
-   1.2456,
-   -0.7322
+   -0.0049,
+   1.2146,
+   -0.7761
   ],
-  "radiusM": 0.2155
+  "radiusM": 0.272
  },
  "grip": {
   "L": [
-   0.0989,
-   0.8571,
-   -0.5443
+   0.2739,
+   0.83,
+   -0.5196
   ],
   "R": [
-   -0.1528,
-   0.7884,
-   -0.4687
+   -0.2172,
+   0.7918,
+   -0.4869
   ]
  },
  "cigarTip": [
-  0.0649,
-  1.171,
-  -0.5173
+  0.1617,
+  1.1554,
+  -0.6025
  ],
  "mount": [
   -0.0013,
-  1.2756,
-  -0.6509
+  1.2798,
+  -0.6501
  ],
  "forward": [
   0.002,

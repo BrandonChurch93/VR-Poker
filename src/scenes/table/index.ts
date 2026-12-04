@@ -188,8 +188,12 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   things.waitingDeal = null;
 };
 
+/** Test toggle for proving `syncSalFan` leaves gameplay (hands dealt, bets, pots) identical (M194 3g). */
+export const syncSalFanForTest = { enabled: true };
+
 /** Keeps Sal's cards in a fan while his puppet holds them (e.g. "look at his cards"), and laid down while both hands work the deck or he lifts his left hand to sip. */
 const syncSalFan = (world: World, tick: number) => {
+  if (!syncSalFanForTest.enabled) return;
   const sal = world.men.Sal;
   if (!sal) return;
   const things = world.things;

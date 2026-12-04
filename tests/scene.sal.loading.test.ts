@@ -32,7 +32,7 @@ describe("loading the built Sal", () => {
     }
   });
 
-  it.skipIf(BUILT_FILES_ON_MAIN)("with no built file on main NOTHING CHANGES: no file is asked for, no loader runs, and the stand-in's own builder is called with the same three things and its drawer given back", async () => {
+  it("with no built file shipped NOTHING CHANGES: no file is asked for, no loader runs, and the stand-in's own builder is called with the same three things and its drawer given back", async () => {
     const fetched: string[] = [];
     vi.stubGlobal("fetch", (url: unknown) => {
       fetched.push(String(url));
@@ -41,6 +41,7 @@ describe("loading the built Sal", () => {
     const calls: unknown[][] = [];
     let loads = 0;
     const got = await builtSal({
+      shipped: false,
       standIn: (...a) => (calls.push(a), drawer),
       load: () => ((loads += 1), Promise.reject(new Error("never"))),
     })(SAL, stage, ctx);

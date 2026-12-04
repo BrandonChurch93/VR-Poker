@@ -64,6 +64,76 @@ export const cigarOf = (rows: readonly RecordRow[]): Record<string, CigarStepsRo
   return out;
 };
 
+export interface GlassStepsRow {
+  grab: number;
+  back: number;
+  steps: number;
+}
+export interface PuffStepsRow {
+  steps: number;
+  knots: [number, number][];
+}
+/**
+ * The sip-glass carry windows, read from the body's record (`glass_grab` beats) and optionally refined
+ * by the body GLB's `sal_hold_L` stationary hold (`lastHoldStep(name, first, next)` returns the last step
+ * before `next` where `sal_hold_L` stays within 0.5 mm of its position at `first`).
+ */
+export const glassOf = (
+  rows: readonly RecordRow[],
+  lastHoldStep?: (name: string, first: number, next: number) => number,
+): Record<string, GlassStepsRow> => {
+  const out: Record<string, GlassStepsRow> = {};
+  for (const r of rows) {
+    const names = r.heldNames ?? [];
+    const held = r.held ?? [];
+    const indices: number[] = [];
+    for (let i = 0; i < names.length; i++) {
+      if (names[i] === "glass_grab" && held[i] !== undefined) indices.push(i);
+    }
+    if (indices.length < 2) continue;
+    const firstIdx = indices[0]!;
+    const lastIdx = indices[indices.length - 1]!;
+    const first = held[firstIdx]!;
+    const next = held[firstIdx + 1] ?? held[lastIdx]!;
+    const back = held[lastIdx]!;
+    const grab = lastHoldStep ? lastHoldStep(r.name, first, next) : first;
+    out[r.name] = { grab, back, steps: r.steps };
+  }
+  return out;
+};
+/**
+ * Puff ember/cheek draw envelopes for built performances where Sal keeps the cigar in his mouth
+ * (`!r.cigar`) and plays `puff_*` beats. Derived purely from `record.seated.film.json` (`held`, `heldNames`):
+ * `home` / `puff_*_out` -> 0, `puff_*_chest` -> 1, `puff_*_in` -> 0.35 when between two `puff_*_chest` beats
+ * (mid-dip of a double puff), else 1.
+ */
+export const puffOf = (rows: readonly RecordRow[]): Record<string, PuffStepsRow> => {
+  const out: Record<string, PuffStepsRow> = {};
+  for (const r of rows) {
+    if (r.cigar) continue;
+    const names = r.heldNames ?? [];
+    const held = r.held ?? [];
+    const hasPuff = names.some((n) => n.startsWith("puff_") && n !== "puff_reach" && n !== "puff_away");
+    if (!hasPuff || names.length !== held.length) continue;
+    const knots: [number, number][] = [];
+    for (let i = 0; i < names.length; i++) {
+      const n = names[i]!;
+      const s = held[i]!;
+      let v = 0;
+      if (n.endsWith("_chest")) v = 1;
+      else if (n.endsWith("_out") || n === "home") v = 0;
+      else if (n.endsWith("_in")) {
+        const prev = names[i - 1] ?? "";
+        const next = names[i + 1] ?? "";
+        v = prev.endsWith("_chest") && next.endsWith("_chest") ? 0.35 : 1;
+      }
+      knots.push([s, v]);
+    }
+    if (knots.some(([, v]) => v > 0)) out[r.name] = { steps: r.steps, knots };
+  }
+  return out;
+};
+
 /** The lines the table names, found at each run: [file, the words looked for on the line]. */
 const WHERE: Record<string, [string, string]> = {
   puppetLook: ["src/scenes/sal/puppet/system.ts", "s.lookPoint = point;"],
@@ -87,7 +157,11 @@ export const whereNow = (): Record<string, string> => {
   return out;
 };
 
-export const readInput = (bodyFile: string, recordFile: string): { input: TableInput; cigarText: string; secondsText: string } => {
+export const readInput = (
+  bodyFile: string,
+  recordFile: string,
+  lastHoldStep?: (name: string, first: number, next: number) => number,
+): { input: TableInput; cigarText: string; secondsText: string; glassText: string; puffText: string } => {
   const gltf = glbJson(bodyFile);
   const stepHz = config.clock.puppetStepHz;
   const record = existsSync(recordFile) ? (JSON.parse(readFileSync(recordFile, "utf8")) as { actions: { performances: RecordRow[] } }) : null;
@@ -100,6 +174,8 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
   const parts = JSON.parse(readFileSync(join(repo, "parts", "PARTS.json"), "utf8")) as { rows: { id: string }[] };
   const ids = parts.rows.map((r) => r.id);
   const cigar = cigarOf(rows);
+  const glass = glassOf(rows, lastHoldStep);
+  const puff = puffOf(rows);
   const input: TableInput = {
     performances,
     acts: ids.filter((id) => id.startsWith("sal.act.")),
@@ -111,8 +187,24 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
   };
   const cigarText = `${JSON.stringify(
     {
-      about: "Made by `npm run sal:played` from the body's record (out/work/sal/record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record has the key `cigar` (`close.step` and `back.step`; an older record without the key: each performance that reaches the pose `puff_reach` twice); `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
+      about: "Made by `npm run sal:built` from the body's record (record.seated.film.json). Do not edit by hand. The step the cigar leaves his mouth for a hand (`out`) and the step it is back (`back`), for each performance whose record has the key `cigar` (`close.step` and `back.step`; an older record without the key: each performance that reaches the pose `puff_reach` twice); `steps` is the performance's length then: the player leaves the cigar in his mouth when the file's length is another.",
       performances: cigar,
+    },
+    null,
+    2,
+  )}\n`;
+  const glassText = `${JSON.stringify(
+    {
+      about: "Made by `npm run sal:built` from the body's built file and record (record.seated.film.json). Do not edit by hand. Step windows during which built Sal lifts and carries `glass.Sal` in his left hand (`sal_hold_L`), derived from `glass_grab` beats and the opening stationary hold of `sal_hold_L`.",
+      performances: glass,
+    },
+    null,
+    2,
+  )}\n`;
+  const puffText = `${JSON.stringify(
+    {
+      about: "Made by `npm run sal:built` from the body's record (record.seated.film.json). Do not edit by hand. Piecewise-linear puff draw envelopes `[step, strength]` for mouth-held cigar performances with `puff_*` beats.",
+      performances: puff,
     },
     null,
     2,
@@ -125,7 +217,7 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
   };
   const secondsText = `${JSON.stringify(
     {
-      about: "Made by `npm run sal:played` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
+      about: "Made by `npm run sal:built` from the body's file. Do not edit by hand. The puppet steps of every performance of Sal's body file, for code that must know a performance's length on a machine that does not hold the file (the engine). Seconds = steps / stepHz. tests/scene.sal.played.test.ts holds it equal to the file where the file is.",
       stepHz,
       steps: Object.fromEntries(performances.map((p) => [p.name, p.steps])),
       aboutDrawn: "The seconds of the performance that is drawn for each of the puppet's actions and each of its variants (played.ts says which performance), by the man's unit; null where no performance is drawn. src/scenes/sal/puppet/actions.ts reads it for the actions he picks on his own (the lead, B191).",
@@ -134,7 +226,7 @@ export const readInput = (bodyFile: string, recordFile: string): { input: TableI
     null,
     1,
   )}\n`;
-  return { input, cigarText, secondsText };
+  return { input, cigarText, secondsText, glassText, puffText };
 };
 
 const main = (): void => {
