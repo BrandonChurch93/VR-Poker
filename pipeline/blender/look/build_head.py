@@ -927,7 +927,7 @@ def make(levels):
             bv = _RETARGET_OBJ["brows_verts"].copy()
             bp = [tuple(int(x) for x in t) for t in _RETARGET_OBJ["brows_tris"]]
             bv, bdeltas = RETARGET.transfer_brows_blendshapes(
-                bv, H["verts"], H["polys"], H["part"], H["shapes"], skin_poly_end=e_p0, target_form=_RETARGET_OBJ,
+                bv, H["verts"], H["polys"], H["part"], H["shapes"], skin_poly_end=e_p0, target_form=_RETARGET_OBJ, brows_tris=bp,
             )
             brows_v0 = len(H["verts"])
             b_p0 = len(H["polys"])

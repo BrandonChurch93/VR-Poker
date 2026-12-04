@@ -845,6 +845,16 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False, H_p
                         dv = fade * np.mean(prev_nbs, axis=0)
                         disp_map[v] = dv
                         H_verts[v] += dv
+        # Iron out faint diagonal quad-strip creases on the back-side neck seam below the ear
+        back_seam = [v for v, h_d in dist_ring.items() if h_d >= 1 and H_verts[v, 1] > 0.040]
+        for _ in range(10):
+            upd = {}
+            for v in back_seam:
+                nbs = list(sk_adj.get(v, ()))
+                if nbs:
+                    upd[v] = 0.55 * H_verts[v] + 0.45 * H_verts[nbs].mean(axis=0)
+            for v, nv_p in upd.items():
+                H_verts[v] = nv_p
 
     for i in range(m_loop):
         p0 = ring_pos[0, i]
@@ -1128,6 +1138,9 @@ def load_target_form_from_glb(glb_path: str):
             sm = _gauss2d(img_f, sigma=2.5)
             img_f[hole] = sm[hole]
             skin_img = np.clip(np.round(img_f), 0, 255).astype(np.uint8)
+        # Subtle warm clay grade toward Pass 11 / F1 terracotta warmth
+        warm = skin_img.astype(np.float32) * np.array([1.03, 0.985, 0.94], dtype=np.float32)[None, None, :]
+        skin_img = np.clip(np.round(warm), 0, 255).astype(np.uint8)
 
     hair_img = _make_sal_alt_hair_texture()
     ear_img = _make_sal_alt_ear_texture()
@@ -1257,12 +1270,18 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         & (W[:, 2] < -0.042)
         & ((W[:, 1] > -0.015) | (N0[:, 1] > 0.10))
     )
+    nose_tip_overhang = (
+        (1.0 - _smooth(0.020, 0.032, np.abs(W[:, 0])))
+        * _smooth(-0.056, -0.046, W[:, 2])
+        * _smooth(-0.036, -0.044, W[:, 1])
+    )
     mouth_preserve = (
         skin.astype(np.float64)
         * (1.0 - _smooth(0.032, 0.062, np.abs(W[:, 0])))
         * _smooth(-0.104, -0.082, W[:, 2])
         * (1.0 - _smooth(-0.048, -0.028, W[:, 2]))
         * _smooth(0.025, -0.008, W[:, 1])
+        * (1.0 - nose_tip_overhang)
     )
     mouth_preserve = np.where(mouth_inner, 1.0, mouth_preserve)
 
@@ -1389,7 +1408,16 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     # Neck is now topologically stitched directly onto ICT's open bottom boundary loop in
     # build_sal_neck_mesh, so no artificial nape/side/chin rim tuck is needed!
 
-    delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core)
+    # Protect Pass 11's round hanging P1 nose bulb/tip (z = -0.025..-0.056) from Laplacian shrinkage
+    nose_protect = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * np.exp(-0.5 * (W_proj[:, 0] / 0.022) ** 2)
+        * np.exp(-0.5 * ((W_proj[:, 2] - (-0.042)) / 0.018) ** 2)
+        * _smooth(0.000, -0.025, W_proj[:, 1])
+    )
+
+    delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core) * (1.0 - 0.92 * nose_protect)
     delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
     # Restore exact 100% preservation on inner eyes and inner mouth so blink & lip roll stay crisp
     hard_eye = eye_preserve > 0.92
@@ -1533,8 +1561,9 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
 # ---------------------------------------------------------------------------
 # Transfer all 68 blendshapes from HeadHull skin onto external 3D brows_mesh
 # ---------------------------------------------------------------------------
-def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, skin_poly_end=None, target_form=None):
-    """Seat carried-over 3D brows cleanly onto HeadHull skin and transfer all 68 blendshapes."""
+def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, skin_poly_end=None, target_form=None, brows_tris=None):
+    """Seat carried-over 3D brows cleanly onto HeadHull skin, smooth rim, and transfer all 68 blendshapes."""
+    from collections import Counter
     from mathutils import Vector
     from mathutils.bvhtree import BVHTree
 
@@ -1552,24 +1581,64 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
 
     bvh = BVHTree.FromPolygons([tuple(v) for v in H_verts], sk_tris)
     bvh_ref = None
-    if target_form is not None and target_form.get("verts") is not None and target_form.get("tris") is not None:
-        rv = target_form["verts"]
-        rt = target_form["tris"]
+    if target_form is not None and target_form.get("head_verts") is not None and target_form.get("head_tris") is not None:
+        rv = target_form["head_verts"]
+        rt = target_form["head_tris"]
         rc = rv[rt].mean(axis=1)
-        rmask = (rc[:, 1] < 0.04) & (rc[:, 2] > 0.015) & (rc[:, 2] < 0.14)
+        rmask = (rc[:, 1] < 0.04) & (rc[:, 2] > 0.005) & (rc[:, 2] < 0.14)
         rt_sub = [tuple(int(x) for x in t) for t in rt[rmask]]
         if rt_sub:
             bvh_ref = BVHTree.FromPolygons([tuple(v) for v in rv], rt_sub)
 
     nb = len(brows_verts)
     bv_out = np.asarray(brows_verts, dtype=np.float64).copy()
+
+    # Build brow mesh adjacency & open boundary loop to eliminate staircase grid notches on the clay-brow rim
+    b_adj = [set() for _ in range(nb)]
+    bnd_adj = [set() for _ in range(nb)]
+    if brows_tris is not None:
+        ec = Counter()
+        for a, b, c in brows_tris:
+            ia, ib, ic = int(a), int(b), int(c)
+            for u, w in ((ia, ib), (ib, ic), (ic, ia)):
+                b_adj[u].add(w)
+                b_adj[w].add(u)
+                ec[(min(u, w), max(u, w))] += 1
+        for (u, w), cnt in ec.items():
+            if cnt == 1:
+                bnd_adj[u].add(w)
+                bnd_adj[w].add(u)
+        # 6 passes of boundary-loop smoothing turn grid-cut sawtooth rims into smooth rounded clay contours
+        for _ in range(6):
+            nxt = bv_out.copy()
+            for bi in range(nb):
+                nb_b = bnd_adj[bi]
+                if len(nb_b) >= 2:
+                    avg = bv_out[list(nb_b)].mean(axis=0)
+                    nxt[bi] = 0.45 * bv_out[bi] + 0.55 * avg
+            bv_out = nxt
+        # 2 gentle passes on 1-ring interior neighbors next to boundary so rim stays C1 smooth
+        near_bnd = {w for bi in range(nb) if bnd_adj[bi] for w in b_adj[bi] if not bnd_adj[w]}
+        for _ in range(2):
+            nxt = bv_out.copy()
+            for bi in near_bnd:
+                if b_adj[bi]:
+                    nxt[bi] = 0.65 * bv_out[bi] + 0.35 * bv_out[list(b_adj[bi])].mean(axis=0)
+            bv_out = nxt
+
+    # Slight upward lift (+1.6 mm) so lower brow rim sits cleanly above the upper-lid arch across all presets
+    bv_out[:, 2] += 0.0016
+
     tri_idx = np.zeros((nb, 3), dtype=np.int64)
     bary = np.zeros((nb, 3), dtype=np.float64)
     head_center = np.array([0.0, 0.06, 0.03], dtype=np.float64)
+    shifts = np.zeros(nb, dtype=np.float64)
+    normals = np.zeros((nb, 3), dtype=np.float64)
 
     for bi, p in enumerate(bv_out):
         loc, nrm, fi, _dist = bvh.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
         if loc is None or fi is None:
+            normals[bi] = np.array([0.0, -1.0, 0.0], dtype=np.float64)
             continue
         i0, i1, i2 = sk_tris[fi]
         a, b, c = H_verts[i0], H_verts[i1], H_verts[i2]
@@ -1582,18 +1651,17 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             n = np.array([0.0, -1.0, 0.0], dtype=np.float64)
         if float(np.dot(n, q - head_center)) < 0.0:
             n = -n
+        normals[bi] = n
 
-        # Match target GLB's exact proud brow elevation above skin + 2.2 mm clearance so zero forehead skin pokes through
         hull_h = float(np.dot(p - q, n))
         if bvh_ref is not None:
             rloc, _rnrm, _rfi, _rdist = bvh_ref.find_nearest(Vector((float(p[0]), float(p[1]), float(p[2]))))
             if rloc is not None:
                 qr = np.array([rloc.x, rloc.y, rloc.z], dtype=np.float64)
                 ref_h = float(np.dot(p - qr, n))
-                shift = (ref_h + 0.0022) - hull_h
-                bv_out[bi] = p + n * shift
-        elif hull_h < 0.0022:
-            bv_out[bi] = p + n * (0.0022 - hull_h)
+                shifts[bi] = (ref_h + 0.0014) - hull_h
+        elif hull_h < 0.0018:
+            shifts[bi] = 0.0018 - hull_h
 
         v0, v1, v2 = b - a, c - a, q - a
         d00 = float(np.dot(v0, v0))
@@ -1613,6 +1681,19 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
         tri_idx[bi] = (i0, i1, i2)
         bary[bi] = (bu, bv, bw)
 
+    # Smooth the normal clearance field across brow mesh edges so there is zero per-vertex wrinkling
+    if brows_tris is not None:
+        for _ in range(8):
+            nxt_s = shifts.copy()
+            for bi in range(nb):
+                if b_adj[bi]:
+                    nxt_s[bi] = 0.5 * shifts[bi] + 0.5 * float(shifts[list(b_adj[bi])].mean())
+            shifts = nxt_s
+    # Tuck open boundary rim gently (-0.8 mm) into the forehead skin so the clay brow seats flush with zero floating lip
+    for bi in range(nb):
+        tuck = -0.0008 if bnd_adj[bi] else 0.0
+        bv_out[bi] = bv_out[bi] + normals[bi] * (shifts[bi] + tuck)
+
     bdeltas = {}
     for k, sh in H_shapes.items():
         d = (
@@ -1620,6 +1701,14 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             + bary[:, 1:2] * sh[tri_idx[:, 1]]
             + bary[:, 2:3] * sh[tri_idx[:, 2]]
         )
+        # Smooth blendshape deltas gently across brow edges so extreme brow expressions never sawtooth the rim
+        if brows_tris is not None and ("brow" in k.lower()):
+            for _ in range(4):
+                nd = d.copy()
+                for bi in range(nb):
+                    if b_adj[bi]:
+                        nd[bi] = 0.5 * d[bi] + 0.5 * d[list(b_adj[bi])].mean(axis=0)
+                d = nd
         bdeltas[k] = d
     return bv_out, bdeltas
 
@@ -1845,6 +1934,21 @@ def assign_retargeted_uvs_and_bake_albedo(
         skin_sub = np.clip(np.round(_sample_image_bilinear(skin_img, u_sub, v_sub)), 0, 255).astype(np.uint8)
         skin_full = _resize_rgb(skin_sub, S, S).astype(np.float32) / 255.0
         albedo[skin_mask] = skin_full[skin_mask]
+
+        # Smooth lower back/side neck below the ear (z < -0.105) so bottom-edge UV clamping never shows diagonal streaks
+        neck_probe = (
+            skin_mask
+            & (pos_map[:, :, 2] > -0.118)
+            & (pos_map[:, :, 2] < -0.088)
+            & (pos_map[:, :, 1] > 0.035)
+        )
+        if neck_probe.any():
+            neck_rgb = np.median(albedo[neck_probe], axis=0).astype(np.float32)
+            neck_low = skin_mask & (pos_map[:, :, 2] < -0.102) & (pos_map[:, :, 1] > 0.015)
+            if neck_low.any():
+                tz = np.clip((-0.102 - pos_map[neck_low, 2]) / 0.032, 0.0, 1.0)
+                tz = (tz * tz * (3.0 - 2.0 * tz))[:, None].astype(np.float32)
+                albedo[neck_low] = albedo[neck_low] * (1.0 - 0.88 * tz) + neck_rgb[None, :] * (0.88 * tz)
 
     ear_mask = pid_map == 1
     if ear_mask.any():
