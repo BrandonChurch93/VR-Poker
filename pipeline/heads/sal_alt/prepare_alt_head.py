@@ -204,13 +204,13 @@ def build_profile_curves():
                 t_e = (r - 285.0) / (455.0 - 285.0)
                 target_cheek = 214.0 * (1.0 - t_e) + 225.0 * t_e + 3.0 * math.sin(math.pi * t_e)
                 arr_hw[i] = min(arr_hw[i], target_cheek)
-            if 485 < r <= 560:
-                # Gentle lower jowl fullness so jaw carries F1's heavy weight without bulging past F1
-                t_j = math.sin(math.pi * (r - 485.0) / 75.0)
-                arr_hw[i] += 1.4 * max(0.0, t_j)
-            if r > 565:
-                # Prevent F1's jacket shoulders/collar below row 565 from flaring the neck!
-                arr_hw[i] = min(arr_hw[i], jaw_cap + 1.0)
+            if 470 < r <= 585:
+                # Broad, heavy lower jaw & double chin matching F1's solid clay weight
+                t_j = math.sin(math.pi * (r - 470.0) / 115.0)
+                arr_hw[i] += 3.6 * max(0.0, t_j)
+            if r > 585:
+                # Prevent F1's jacket shoulders/collar below row 585 from flaring the neck!
+                arr_hw[i] = min(arr_hw[i], jaw_cap + 2.5)
     # Strong Gaussian smoothing removes integer-pixel staircase ripples that caused horizontal side-cheek banding!
     hw_l_px = gaussian_filter(hw_l_px, sigma=5.0)
     hw_r_px = gaussian_filter(hw_r_px, sigma=5.0)
@@ -324,9 +324,9 @@ def compute_head_verts():
         ct = np.cos(thetas)
         st = np.sin(thetas)
         # Pure smooth rounded ellipsoid on cranium/forehead (p_exp=2.00) -> ZERO boxy corner ridges!
-        # Subtle lower jowl fullness below cheekbones (z < -0.030) matching F1's heavy jaw without bulging
-        t_jowl = np.clip((-0.030 - z) / 0.060, 0.0, 1.0)
-        p_exp = 2.00 + 0.05 * t_jowl
+        # Broad heavy lower jowl fullness below cheekbones (z < -0.030) matching F1's solid jaw weight
+        t_jowl = np.clip((-0.030 - z) / 0.065, 0.0, 1.0)
+        p_exp = 2.00 + 0.14 * t_jowl
         rx_side = np.where(st < 0.0, rxl, rxr)
         x_base = rx_side * np.sign(st) * (np.abs(st) ** (2.0 / p_exp))
         y_base = np.where(
@@ -348,32 +348,57 @@ def compute_head_verts():
         w_z_top = 0.14 + 0.86 * np.clip((0.056 - z) / 0.032, 0.0, 1.0)
         w_z_bot = np.clip((z - (-0.142)) / 0.028, 0.0, 1.0)
         w_det = w_ang * w_z_top * w_z_bot
+        # Suppress MoGe-2's cast-shadow dip right below the cigar on viewer-right cheek/chin (NO pinched dent!)
+        cig_dent_m = (
+            np.exp(-0.5 * ((x_base - 0.038) / 0.024) ** 2)
+            * math.exp(-0.5 * ((z - (-0.102)) / 0.022) ** 2)
+        )
+        w_det = w_det * (1.0 - 0.90 * cig_dent_m)
 
         # Add crisp MoGe-2 local sculpture onto smooth anatomical hull (preserves 3D cranium & cheek curvature!)
         y_blended = y_base - 1.24 * det_val * w_det
+        # Add smooth fleshy lower-lip/chin cushion below cigar so viewer-right chin is plump & convex like F1!
+        cig_fill = (
+            np.exp(-0.5 * ((x_base - 0.035) / 0.023) ** 2)
+            * math.exp(-0.5 * ((z - (-0.103)) / 0.018) ** 2)
+            * np.clip((ct - 0.40) / 0.35, 0.0, 1.0)
+        )
+        y_blended = y_blended - 0.0046 * cig_fill
 
         # Pin smooth P1 profile along midline:
-        # 1) Big heavy rounded drooping P1 nose ball + full rounded nostril wings + smooth bridge (NO pointed triangle!)
-        if -0.058 <= z <= 0.024:
+        # 1) Big heavy rounded drooping P1 nose ball + full rounded nostril wings + sharp alar/nasolabial creases
+        if -0.068 <= z <= 0.024:
             nose_w = np.exp(-0.5 * (x_base / 0.022) ** 2) * np.clip((ct - 0.40) / 0.38, 0.0, 1.0)
             y_blended = y_blended * (1.0 - 0.94 * nose_w) + yf_p1_z[iz] * (0.94 * nose_w)
-            # Round out the nose tip into P1's broad, heavy, slightly drooping semicircular ball:
-            # gently blunt any sharp peak at z=-0.038 while filling upper & lower ball curvature + lateral bulb!
+            # Heavier, rounder P1 lower nose ball filling out the bulbous tip (z ~ -0.036..-0.052) + lateral bulb!
             ball_round = (
                 math.exp(-0.5 * ((z - (-0.0230)) / 0.0085) ** 2) * 0.0020
-                - math.exp(-0.5 * ((z - (-0.0375)) / 0.0048) ** 2) * 0.0018
-                + math.exp(-0.5 * ((z - (-0.0455)) / 0.0068) ** 2) * 0.0030
-            ) * np.exp(-0.5 * (x_base / 0.0215) ** 2)
+                + math.exp(-0.5 * ((z - (-0.0435)) / 0.0085) ** 2) * 0.0046
+                + math.exp(-0.5 * ((z - (-0.0500)) / 0.0065) ** 2) * 0.0038
+            ) * np.exp(-0.5 * (x_base / 0.0220) ** 2)
             ball_lat = (
-                math.exp(-0.5 * ((z - (-0.0365)) / 0.0125) ** 2)
+                math.exp(-0.5 * ((z - (-0.0375)) / 0.0125) ** 2)
                 * np.exp(-0.5 * ((np.abs(x_base) - 0.0135) / 0.0105) ** 2)
-                * 0.0044
+                * 0.0046
             )
             bridge_fill = math.exp(-0.5 * ((z - (-0.010)) / 0.0110) ** 2) * np.exp(-0.5 * (x_base / 0.0155) ** 2) * 0.0022
             ala_z = math.exp(-0.5 * ((z - (-0.0420)) / 0.0095) ** 2)
-            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0205) / 0.0090) ** 2) * 0.0056
+            ala_x = np.exp(-0.5 * ((np.abs(x_base) - 0.0205) / 0.0088) ** 2) * 0.0060
+            # Crisp nostril alar crease tucking neatly behind the alar wing
+            ala_crease = (
+                math.exp(-0.5 * ((z - (-0.0425)) / 0.0075) ** 2)
+                * np.exp(-0.5 * ((np.abs(x_base) - 0.0285) / 0.0036) ** 2)
+                * 0.0028
+            )
+            # Crisp nasolabial fold sweeping down from alar wing toward mouth corners
+            nl_x_center = 0.0295 + 0.42 * max(0.0, -0.040 - z)
+            nl_crease = (
+                math.exp(-0.5 * ((z - (-0.056)) / 0.016) ** 2)
+                * np.exp(-0.5 * ((np.abs(x_base) - nl_x_center) / 0.0034) ** 2)
+                * 0.0022
+            )
             n_front = np.clip((ct - 0.42) / 0.36, 0.0, 1.0)
-            y_blended = y_blended - (ball_round + ball_lat + bridge_fill + ala_z * ala_x) * n_front
+            y_blended = y_blended - (ball_round + ball_lat + bridge_fill + ala_z * ala_x) * n_front + (ala_crease + nl_crease) * n_front
 
         # 2) Subtle natural brow ridge (flush in side/3-4) + lateral crow's-feet/eye-bag folds
         if 0.008 <= z <= 0.044:
@@ -421,19 +446,41 @@ def compute_head_verts():
             y_recess = 0.0132 + 0.0023 * np.clip((ct - 0.72) / 0.22, 0.0, 1.0)
             y_blended = y_blended * (1.0 - in_open) + np.maximum(y_blended, y_recess) * in_open
 
-            # Thick overhanging upper lid hood + soft lower lid rim with smooth vertical transition
-            rim_band = np.exp(-0.5 * ((r_norm - 1.24) / 0.40) ** 2) * front_m * nose_clear
-            lid_push = -0.0072 * (1.0 - t_up) + (-0.0124) * t_up
+            # Thick overhanging upper lid hood + crisp supratarsal fold + puffy under-eye bag & infraorbital crease!
+            rim_band = np.exp(-0.5 * ((r_norm - 1.24) / 0.38) ** 2) * front_m * nose_clear
+            lid_push = -0.0080 * (1.0 - t_up) + (-0.0138) * t_up
             y_blended = y_blended + lid_push * rim_band
 
-        # 5) Crisp mouth line + tight, high-res, lip-wrapped viewer-right cigar pinch (~8% slimmer cigar!)
+            # Crisp upper-eyelid supratarsal fold crease tucked above upper lid hood
+            up_crease = (
+                np.exp(-0.5 * ((dx / 0.0195) ** 2))
+                * np.exp(-0.5 * (((dz - 0.0086) / 0.0018) ** 2))
+                * front_m * nose_clear
+            )
+            # Puffy F1 lower under-eye bag roll + crisp infraorbital bag crease right underneath!
+            bag_roll = (
+                np.exp(-0.5 * ((dx / 0.0205) ** 2))
+                * np.exp(-0.5 * (((dz + 0.0112) / 0.0038) ** 2))
+                * front_m * nose_clear
+            )
+            bag_crease = (
+                np.exp(-0.5 * ((dx / 0.0215) ** 2))
+                * np.exp(-0.5 * (((dz + 0.0172) / 0.0022) ** 2))
+                * front_m * nose_clear
+            )
+            y_blended = y_blended + (0.0028 * up_crease - 0.0040 * bag_roll + 0.0028 * bag_crease)
+
+        # 5) Crisp rolled lips + dark mouth crease + tight lip-wrapped viewer-right cigar pinch (~8% slimmer cigar!)
         if -0.098 <= z <= -0.046:
             front_m = np.clip((ct - 0.45) / 0.35, 0.0, 1.0)
-            # Closed mouth horizontal crease on viewer-left & center (x in [-0.034, +0.020]), aligned to F1 lip slit
-            mx_t = np.clip((x_base + 0.034) / 0.009, 0.0, 1.0) * np.clip((0.022 - x_base) / 0.009, 0.0, 1.0)
+            # Closed mouth horizontal crease on viewer-left & center (x in [-0.036, +0.022]), aligned to F1 lip slit
+            mx_t = np.clip((x_base + 0.036) / 0.008, 0.0, 1.0) * np.clip((0.023 - x_base) / 0.008, 0.0, 1.0)
             z_lip_seam = -0.0690 - 0.0020 * ((x_base + 0.004) / 0.030) ** 2
-            seam_d = np.exp(-0.5 * ((z - z_lip_seam) / 0.0015) ** 2)
-            y_blended = y_blended + 0.0052 * seam_d * mx_t * front_m
+            seam_d = np.exp(-0.5 * ((z - z_lip_seam) / 0.0014) ** 2)
+            # Crisply rolled upper & lower lips framing the closed mouth crease (matches F1's sculpted clay lips!)
+            upper_lip_roll = np.exp(-0.5 * ((z - (z_lip_seam + 0.0046)) / 0.0032) ** 2)
+            lower_lip_roll = np.exp(-0.5 * ((z - (z_lip_seam - 0.0052)) / 0.0038) ** 2)
+            y_blended = y_blended + (0.0064 * seam_d - 0.0028 * upper_lip_roll - 0.0034 * lower_lip_roll) * mx_t * front_m
 
             # Tight C2 organic mouth-corner recess snugly gripping the ~8% slimmer cigar barrel
             cx_cav, cz_cav = +0.0258, -0.0668
@@ -615,33 +662,33 @@ def compute_brow_fields(head_verts):
     u_f1, v_f1 = world_to_f1_px(wx, wy, wz)
 
     w_brow = np.zeros((n_z, n_t), dtype=np.float64)
-    # Viewer-left brow: u in [178..312], smooth F1 arch peaking around u=232, v=222, flush tapered ends
-    t_l = (u_f1 - 178.0) / (312.0 - 178.0)
+    # Viewer-left brow: u in [146..314], thick full F1 arch wrapping smoothly down past outer eye corner!
+    t_l = (u_f1 - 146.0) / (314.0 - 146.0)
     in_l = (t_l > 0.0) & (t_l < 1.0)
     tl_c = np.clip(t_l, 0.0, 1.0)
-    vc_l = 240.0 - 20.5 * np.sin(np.pi * (tl_c ** 0.88)) + 4.5 * (1.0 - tl_c)
-    hh_l = 11.4 * (np.sin(np.pi * tl_c) ** 0.52) + 2.2
-    # Long smooth taper at outer & inner tips so side/3-4 views show zero protruding shelf!
-    tip_l = np.clip(tl_c / 0.24, 0.0, 1.0) * np.clip((1.0 - tl_c) / 0.20, 0.0, 1.0)
+    vc_l = 236.0 - 20.5 * np.sin(np.pi * (tl_c ** 0.82)) + 19.5 * ((1.0 - tl_c) ** 1.5)
+    hh_l = 16.4 * (np.sin(np.pi * tl_c) ** 0.38) + 3.2
+    # Full medial head & clean long tapered outer tail (never stubby, stays flush on side/3-4!)
+    tip_l = np.clip(tl_c / 0.12, 0.0, 1.0) * np.clip((1.0 - tl_c) / 0.09, 0.0, 1.0)
     dv_l = np.abs(v_f1 - vc_l) / np.maximum(hh_l, 1.0)
-    wl = np.where(in_l, np.clip((1.0 - dv_l) / 0.48, 0.0, 1.0) * tip_l, 0.0)
+    wl = np.where(in_l, np.clip((1.0 - dv_l) / 0.42, 0.0, 1.0) * tip_l, 0.0)
 
-    # Viewer-right brow: u in [382..510], smooth F1 arch peaking around u=460, v=220, flush tapered ends
-    t_r = (u_f1 - 382.0) / (510.0 - 382.0)
+    # Viewer-right brow: u in [380..544], thick full F1 arch wrapping smoothly down past outer eye corner!
+    t_r = (u_f1 - 380.0) / (544.0 - 380.0)
     in_r = (t_r > 0.0) & (t_r < 1.0)
     tr_c = np.clip(t_r, 0.0, 1.0)
-    vc_r = 238.0 - 20.0 * np.sin(np.pi * ((1.0 - tr_c) ** 0.88)) + 4.5 * tr_c
-    hh_r = 11.2 * (np.sin(np.pi * tr_c) ** 0.52) + 2.2
-    tip_r = np.clip(tr_c / 0.20, 0.0, 1.0) * np.clip((1.0 - tr_c) / 0.24, 0.0, 1.0)
+    vc_r = 234.0 - 20.0 * np.sin(np.pi * ((1.0 - tr_c) ** 0.82)) + 19.5 * (tr_c ** 1.5)
+    hh_r = 16.2 * (np.sin(np.pi * tr_c) ** 0.38) + 3.2
+    tip_r = np.clip(tr_c / 0.09, 0.0, 1.0) * np.clip((1.0 - tr_c) / 0.12, 0.0, 1.0)
     dv_r = np.abs(v_f1 - vc_r) / np.maximum(hh_r, 1.0)
-    wr = np.where(in_r, np.clip((1.0 - dv_r) / 0.48, 0.0, 1.0) * tip_r, 0.0)
+    wr = np.where(in_r, np.clip((1.0 - dv_r) / 0.42, 0.0, 1.0) * tip_r, 0.0)
 
     w_brow = np.maximum(wl, wr)
     w_brow = w_brow * w_brow * (3.0 - 2.0 * w_brow)
-    w_brow *= np.clip((ct - 0.42) / 0.32, 0.0, 1.0)
+    w_brow *= np.clip((ct - 0.34) / 0.34, 0.0, 1.0)
 
-    # Flush sculpted 3D clay brow (~1.10 mm max thickness, seated -0.55 mm into skin -> ~0.55 mm flush ridge!)
-    brow_thick = 0.00110 * (w_brow ** 0.92)
+    # Flush sculpted 3D clay brow (~1.20 mm max thickness, seated -0.55 mm into skin -> ~0.65 mm flush ridge!)
+    brow_thick = 0.00120 * (w_brow ** 0.90)
     # Crisp diagonal combed ridges sweeping up-and-outward (matching F1's diagonal combed brows)
     diag = np.abs(wx) * 560.0 - wz * 360.0
     grooves = 0.62 * np.sin(diag) + 0.30 * np.sin(diag * 2.0 + 0.6)
@@ -715,7 +762,12 @@ def bake_multiview_skin_texture(verts):
 
     # Gently de-light F1's left-to-right shading so Cycles viewer-right key light gives natural F1 shading
     delight = 1.0 + 0.088 * np.clip((344.0 - xx1.astype(np.float32)) / 220.0, -0.5, 1.0)
-    f1_delit = np.clip(f1_clean * delight[:, :, None], 0, 255)
+    # Lift the dark baked cigar-cast shadow right under the cigar on viewer-right lower cheek/chin so it reads smooth & fleshy!
+    cig_shad_lift = (
+        np.exp(-0.5 * ((xx1.astype(np.float32) - 432.0) / 42.0) ** 2)
+        * np.exp(-0.5 * ((yy1.astype(np.float32) - 512.0) / 34.0) ** 2)
+    )
+    f1_delit = np.clip(f1_clean * (delight + 0.14 * cig_shad_lift)[:, :, None], 0, 255)
 
     # Sample smooth warm skin base calibrated to F1 forehead & P1 cheek
     tex_w, tex_h = 1024, 1024
@@ -739,7 +791,7 @@ def bake_multiview_skin_texture(verts):
         nx, ny, nz = -nx, -ny, -nz
 
     rng = np.random.default_rng(101)
-    pore = gaussian_filter(rng.normal(0.0, 1.0, (tex_h, tex_w)).astype(np.float32), sigma=1.8)
+    pore = gaussian_filter(rng.normal(0.0, 1.0, (tex_h, tex_w)).astype(np.float32), sigma=1.35)
     pore = pore / max(np.std(pore), 1e-5)
 
     dome_rgb = np.array([232.0, 184.0, 158.0], dtype=np.float32)
@@ -750,7 +802,7 @@ def bake_multiview_skin_texture(verts):
     t_low = np.clip((-0.09 - wz) / 0.08, 0.0, 1.0)[:, :, None]
     skin_base = dome_rgb * (1.0 - t_mid) + cheek_rgb * t_mid
     skin_base = skin_base * (1.0 - t_low) + neck_rgb * t_low
-    skin_base = np.clip(skin_base + 0.5 * pore[:, :, None], 0, 255)
+    skin_base = np.clip(skin_base + 1.4 * pore[:, :, None], 0, 255)
 
     # Sample F1 clean on front face only where surface faces forward (-ny > 0.52) so front paint NEVER smears
     # horizontally onto the side eye, brow, or temple in P1 side & ±50 deg views!
@@ -808,17 +860,37 @@ def bake_multiview_skin_texture(verts):
         lid_skin = np.array([204.0, 152.0, 128.0], dtype=np.float32)
         tex = tex * (1.0 - in_e[:, :, None]) + lid_skin[None, None, :] * in_e[:, :, None]
 
-        # Subtle warm upper-eyelid hood crease & lower orbital bag shading (reads cleanly in side & 3/4 views!)
-        r_hood = np.sqrt((dx / 0.0215) ** 2 + ((dz - 0.0075) / 0.0024) ** 2)
+        # Subtle warm upper-eyelid hood crease & lower orbital bag crease shading (reads cleanly in front, side & 3/4!)
+        r_hood = np.sqrt((dx / 0.0215) ** 2 + ((dz - 0.0080) / 0.0022) ** 2)
         in_hood = np.clip((1.0 - r_hood) / 0.45, 0.0, 1.0) * np.clip((-ny - 0.10) / 0.35, 0.0, 1.0)
-        hood_col = np.array([154.0, 102.0, 84.0], dtype=np.float32)
-        tex = tex * (1.0 - 0.34 * in_hood[:, :, None]) + hood_col[None, None, :] * (0.34 * in_hood[:, :, None])
+        hood_col = np.array([148.0, 96.0, 78.0], dtype=np.float32)
+        tex = tex * (1.0 - 0.38 * in_hood[:, :, None]) + hood_col[None, None, :] * (0.38 * in_hood[:, :, None])
+
+        r_bag = np.sqrt((dx / 0.0220) ** 2 + ((dz + 0.0170) / 0.0024) ** 2)
+        in_bag = np.clip((1.0 - r_bag) / 0.48, 0.0, 1.0) * np.clip((-ny - 0.25) / 0.35, 0.0, 1.0)
+        tex = tex * (1.0 - 0.30 * in_bag[:, :, None]) + hood_col[None, None, :] * (0.30 * in_bag[:, :, None])
 
         # Subtle dark lashline along upper eyelid margin (gives crisp F1 & P1 hooded eye definition)
         r_lash = np.sqrt((dx / 0.0172) ** 2 + ((dz - 0.0038) / 0.0014) ** 2)
         in_lash = np.clip((1.0 - r_lash) / 0.38, 0.0, 1.0) * np.clip((dz - 0.0012) / 0.0018, 0.0, 1.0) * np.clip((-ny - 0.18) / 0.32, 0.0, 1.0)
         lash_col = np.array([64.0, 42.0, 36.0], dtype=np.float32)
         tex = tex * (1.0 - 0.66 * in_lash[:, :, None]) + lash_col[None, None, :] * (0.66 * in_lash[:, :, None])
+
+    # Subtle warm clay crease shading along nostril alar grooves & nasolabial folds (crisp F1 nose-cheek contact!)
+    front_ao = np.clip((-ny - 0.35) / 0.35, 0.0, 1.0)
+    ala_ao = (
+        np.exp(-0.5 * ((wz - (-0.0425)) / 0.0068) ** 2)
+        * np.exp(-0.5 * ((np.abs(wx) - 0.0280) / 0.0032) ** 2)
+        * front_ao
+    )
+    nl_xc = 0.0295 + 0.42 * np.maximum(0.0, -0.040 - wz)
+    nl_ao = (
+        np.exp(-0.5 * ((wz - (-0.056)) / 0.015) ** 2)
+        * np.exp(-0.5 * ((np.abs(wx) - nl_xc) / 0.0032) ** 2)
+        * front_ao
+    )
+    fold_ao = np.clip(0.32 * ala_ao + 0.24 * nl_ao, 0.0, 0.42)
+    tex = tex * (1.0 - fold_ao[:, :, None]) + crease_col[None, None, :] * fold_ao[:, :, None]
 
     # Tightly shade the crisp lip pinch & recessed viewer-right mouth corner cavity gripping the ~8% slimmer cigar
     r_cav = np.sqrt(((wx - 0.0258) / 0.0124) ** 2 + ((wz - (-0.0668)) / 0.0070) ** 2)
@@ -828,14 +900,14 @@ def bake_multiview_skin_texture(verts):
     tex = tex * (1.0 - 0.92 * in_cav[:, :, None]) + cav_col[None, None, :] * (0.92 * in_cav[:, :, None])
 
     # Crisp dark horizontal closed-lip crease leading into the cigar pinch (aligned to F1's exact lip slit!)
-    mx_lip = np.clip((wx + 0.032) / 0.008, 0.0, 1.0) * np.clip((0.021 - wx) / 0.007, 0.0, 1.0)
+    mx_lip = np.clip((wx + 0.034) / 0.007, 0.0, 1.0) * np.clip((0.022 - wx) / 0.006, 0.0, 1.0)
     z_lip_seam = -0.0690 - 0.0020 * ((wx + 0.004) / 0.030) ** 2
     in_seam = np.exp(-0.5 * ((wz - z_lip_seam) / 0.0011) ** 2) * mx_lip * np.clip((-ny - 0.45) / 0.30, 0.0, 1.0)
-    seam_col = np.array([56.0, 28.0, 24.0], dtype=np.float32)
-    tex = tex * (1.0 - 0.40 * in_seam[:, :, None]) + seam_col[None, None, :] * (0.40 * in_seam[:, :, None])
+    seam_col = np.array([48.0, 22.0, 18.0], dtype=np.float32)
+    tex = tex * (1.0 - 0.58 * in_seam[:, :, None]) + seam_col[None, None, :] * (0.58 * in_seam[:, :, None])
 
-    # Gentle warm rosy clay grade matching F1's sunlit terracotta-peach studio clay warmth
-    tex = tex * np.array([1.022, 0.994, 0.970], dtype=np.float32)[None, None, :]
+    # Gentle warm rosy clay grade + subtle fine matte clay micro-texture across full head
+    tex = tex * np.array([1.022, 0.994, 0.970], dtype=np.float32)[None, None, :] + 0.9 * pore[:, :, None]
     tex_u8 = np.clip(tex, 0, 255).astype(np.uint8)
     Image.fromarray(tex_u8[::-1, :, :]).save(os.path.join(TEX_DIR, "sal_skin_multiview.png"))
 
@@ -869,9 +941,9 @@ def make_ear_texture():
     anti_hi = np.exp(-0.5 * ((r_anti - 0.86) / 0.14) ** 2) * np.clip((ly + 0.35) / 0.35, 0.0, 1.0) * np.clip((lz + 0.55) / 0.35, 0.0, 1.0)
 
     cav = np.clip(0.88 * concha + 0.52 * scapha + 0.50 * fossa - 0.35 * tragus - 0.22 * anti_hi, 0.0, 1.0)
-    skin_rgb = np.array([222.0, 170.0, 146.0], dtype=np.float32)
-    hi_rgb = np.array([236.0, 188.0, 166.0], dtype=np.float32)
-    cav_rgb = np.array([128.0, 74.0, 62.0], dtype=np.float32)
+    skin_rgb = np.array([228.0, 170.0, 142.0], dtype=np.float32)
+    hi_rgb = np.array([242.0, 188.0, 160.0], dtype=np.float32)
+    cav_rgb = np.array([134.0, 76.0, 62.0], dtype=np.float32)
     hi = np.clip(0.45 * anti_hi + 0.50 * tragus + 0.35 * crus_hel, 0.0, 1.0)
     rgb = skin_rgb[None, None, :] * (1.0 - cav[:, :, None]) + cav_rgb[None, None, :] * cav[:, :, None]
     rgb = rgb * (1.0 - 0.32 * hi[:, :, None]) + hi_rgb[None, None, :] * (0.32 * hi[:, :, None])
@@ -928,12 +1000,16 @@ def make_cigar_textures():
     v = vv / float(h)
 
     rng = np.random.default_rng(7)
-    grain = gaussian_filter(rng.normal(0.0, 1.0, (h, w)).astype(np.float32), sigma=(12.0, 2.0))
-    grain = grain / max(np.std(grain), 1e-5)
+    # Smooth hand-sculpted matte clay cigar barrel (isotropic fine clay micro-grain, ZERO wood-grain streaks!)
+    clay_fine = gaussian_filter(rng.normal(0.0, 1.0, (h, w)).astype(np.float32), sigma=(3.0, 3.0))
+    clay_fine = clay_fine / max(np.std(clay_fine), 1e-5)
+    clay_soft = gaussian_filter(rng.normal(0.0, 1.0, (h, w)).astype(np.float32), sigma=(14.0, 14.0))
+    clay_soft = clay_soft / max(np.std(clay_soft), 1e-5)
+    grain = 0.55 * clay_fine + 0.45 * clay_soft
     tob = np.zeros((h, w, 3), dtype=np.float32)
-    tob[:, :, 0] = 114.0 + 10.0 * grain
-    tob[:, :, 1] = 75.0 + 7.0 * grain
-    tob[:, :, 2] = 44.0 + 5.0 * grain
+    tob[:, :, 0] = 122.0 + 3.2 * grain
+    tob[:, :, 1] = 80.0 + 2.4 * grain
+    tob[:, :, 2] = 48.0 + 1.8 * grain
 
     # Gold band closer to mouth matching F1
     band_m = (v >= 0.56) & (v <= 0.72)

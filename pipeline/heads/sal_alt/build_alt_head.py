@@ -91,12 +91,22 @@ def create_head_mesh(verts):
     img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_skin_multiview.png"))
     img.pack()
     tex.image = img
-    bsdf.inputs["Roughness"].default_value = 0.58
+    bsdf.inputs["Roughness"].default_value = 0.66
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.35
+        bsdf.inputs["Specular IOR Level"].default_value = 0.28
     if "Subsurface Weight" in bsdf.inputs:
-        bsdf.inputs["Subsurface Weight"].default_value = 0.14
-        bsdf.inputs["Subsurface Scale"].default_value = 0.008
+        bsdf.inputs["Subsurface Weight"].default_value = 0.13
+        bsdf.inputs["Subsurface Scale"].default_value = 0.007
+    # Subtle tactile matte stop-motion clay micro-texture (zero shiny plastic look!)
+    noise_n = nt.nodes.new("ShaderNodeTexNoise")
+    noise_n.inputs["Scale"].default_value = 260.0
+    noise_n.inputs["Detail"].default_value = 4.0
+    noise_n.inputs["Roughness"].default_value = 0.55
+    bump_n = nt.nodes.new("ShaderNodeBump")
+    bump_n.inputs["Strength"].default_value = 0.14
+    bump_n.inputs["Distance"].default_value = 0.00028
+    nt.links.new(noise_n.outputs["Fac"], bump_n.inputs["Height"])
+    nt.links.new(bump_n.outputs["Normal"], bsdf.inputs["Normal"])
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
     mesh.materials.append(mat)
@@ -248,6 +258,9 @@ def create_ears():
                 vert_uv[v] = (u_e, v_e)
             else:
                 vert_uv[v] = (0.04, 0.96)
+
+        for _ in range(2):
+            bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=0.45, use_axis_x=True, use_axis_y=True, use_axis_z=True)
 
         for f in bm.faces:
             f.smooth = True
@@ -430,7 +443,9 @@ def create_cigar():
     img = bpy.data.images.load(os.path.join(TEX_DIR, "sal_cigar_barrel.png"))
     img.pack()
     tex.image = img
-    bsdf.inputs["Roughness"].default_value = 0.72
+    bsdf.inputs["Roughness"].default_value = 0.84
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.16
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
     nt.links.new(bsdf.outputs["BSDF"], out_n.inputs["Surface"])
 
@@ -444,14 +459,24 @@ def create_cigar():
     imge = bpy.data.images.load(os.path.join(TEX_DIR, "sal_cigar_ember.png"))
     imge.pack()
     texe.image = imge
-    bsdfe.inputs["Roughness"].default_value = 0.88
+    bsdfe.inputs["Roughness"].default_value = 0.92
+    # Chunky 3D ember/ash micro-relief on the glowing cigar tip (matching F1's chunky ash coals!)
+    ash_noise = nte.nodes.new("ShaderNodeTexNoise")
+    ash_noise.inputs["Scale"].default_value = 320.0
+    ash_noise.inputs["Detail"].default_value = 8.0
+    ash_noise.inputs["Roughness"].default_value = 0.72
+    ash_bump = nte.nodes.new("ShaderNodeBump")
+    ash_bump.inputs["Strength"].default_value = 0.65
+    ash_bump.inputs["Distance"].default_value = 0.0020
+    nte.links.new(ash_noise.outputs["Fac"], ash_bump.inputs["Height"])
+    nte.links.new(ash_bump.outputs["Normal"], bsdfe.inputs["Normal"])
     if "Emission Color" in bsdfe.inputs:
         tex_em = nte.nodes.new("ShaderNodeTexImage")
         img_em = bpy.data.images.load(os.path.join(TEX_DIR, "sal_cigar_ember_emit.png"))
         img_em.pack()
         tex_em.image = img_em
         nte.links.new(tex_em.outputs["Color"], bsdfe.inputs["Emission Color"])
-        bsdfe.inputs["Emission Strength"].default_value = 1.65
+        bsdfe.inputs["Emission Strength"].default_value = 2.15
     nte.links.new(texe.outputs["Color"], bsdfe.inputs["Base Color"])
     nte.links.new(bsdfe.outputs["BSDF"], oute.inputs["Surface"])
 
