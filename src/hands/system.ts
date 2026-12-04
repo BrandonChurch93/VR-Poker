@@ -209,7 +209,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const clay = st.wrist;
         const pinchAt = toRoom(clay, gp);
         const palmAt = toRoom(clay, palmPointLocal(side));
+        const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
+          if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
           const from = gripOf(side, s).name === "fist" ? palmAt : pinchAt;
           // a flat thing is reached in its own frame: across its face, and off it
@@ -334,7 +336,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const left = world.hands.left;
     const head = world.hands.head;
     const toEyes = sub(head.p, left.wrist.p);
-    w.up = len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
+    w.up = left.tracked && len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
     if (w.up && left.tracked && world.hands.right.tracked) {
