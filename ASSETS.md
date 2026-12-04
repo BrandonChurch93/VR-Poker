@@ -50,7 +50,7 @@ Filled in at Phase 0, one row per tool that makes a picture, a sound, a voice or
 
 | Tool | Terms | Read on | What they allow |
 | --- | --- | --- | --- |
-| none yet | | | |
+| Microsoft MoGe-2 ViT-Small Normal (`Ruicheng/moge-2-vits-normal-onnx`, `model.onnx`, 140,852,051 bytes; runs locally on CPU via `onnxruntime` to predict metric 3D points and surface normals from F1/P1; kept in `.tools/moge2/`, git-ignored) | [microsoft/MoGe LICENSE](https://github.com/microsoft/MoGe/blob/main/LICENSE) and [Ruicheng/moge-2-vits-normal](https://huggingface.co/Ruicheng/moge-2-vits-normal) | Dec 4, 2026 | MIT License (MEASURED: read `microsoft/MoGe/main/LICENSE`, Copyright Microsoft Corporation) with DINOv2-Small backbone under Apache 2.0. Allows commercial use in a public game and video with no external API calls; copyright and permission notice included in `CREDITS.md` if shipped |
 
 ## Generated sounds and voices
 
