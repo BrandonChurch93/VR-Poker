@@ -144,7 +144,7 @@ Where two units meet (passes on each unit's own commit, fails in the join; neith
 - `tests/table.audio-and-events.test.ts` line 355, `expected [ …(2) ] to deeply equal [ Array(1) ]` (MEASURED): the table's test allows one `new WeakMap` in `src/scenes/table/`; Sal's commit `3ec8ceb6` ("Call 253: wire Sal's whiskey glass into holds.L during sip.1..3") adds a second, `grabHoldCache` in `src/scenes/table/draw.ts` (line 810 in the join). The test file is on the table's branch only; the line is on Sal's branch only. Passes on the table's `c40998ad` and at the join's merge `3bdc10e4` (table and hands joined, Sal not yet).
 - `tests/hands.vr-and-perf.test.ts` line 404, `TypeError: Cannot read properties of null (reading 'p')` (MEASURED): passes on the hands' `d8744bc0`; fails at the join's merge `3bdc10e4` (table and hands, nothing else) and on. What happens, read tick by tick on both trees: the test moves the right hand from its rest to the house card in one tick; the card is pushed at 5.07 m/s on tick 1 on both trees. With main's table code (the hands' own commit) the card stays on the felt for all 1,000 ticks. With the table's code of `c40998ad` the card comes to rest on the rail (`on: rail`, tick 29), is pushed again on tick 201 at 17.8 m/s, leaves the table, hits the wall on tick 208 and the floor on tick 227, and at tick 400 is `where: "man"` on its way back; `tablePort.shape` gives `null` for a thing a man carries, and the test reads `.p` of it. So: the hands' test supposes the house card never leaves the table; the table's newer code lets a card that a one-tick hand jump pushes leave it. Which of the two gives way is not the join's to say.
 
-The three browser files (MEASURED, run alone on `25262a5e`, nothing else running, 920 s): all three fail alone too, the same way as in the whole run. `tests/page.seatpress.test.ts` line 61 and `tests/page.contextlost.test.ts` line 82: `Hook timed out in 120000ms` (the hook opens the page, waits for `vrPoker.ready`, presses Sit down and waits for `seated()`). `tests/engine.headset.test.ts` line 200: `Test timed out in 600000ms`; line 374: `page.click: Timeout 30000ms exceeded`. What the page was doing when each limit ran out: being measured next.
+The three browser files (MEASURED, run alone on `25262a5e`, nothing else running, 920 s): all three fail alone too, the same way as in the whole run. `tests/page.seatpress.test.ts` line 61 and `tests/page.contextlost.test.ts` line 82: `Hook timed out in 120000ms` (the hook opens the page, waits for `vrPoker.ready`, presses Sit down and waits for `seated()`). `tests/engine.headset.test.ts` line 200: `Test timed out in 600000ms`; line 374: `page.click: Timeout 30000ms exceeded`. What the page was doing when each limit ran out: see "Where the seconds go" below.
 
 ### `sal-head.film.glb` (the lead's mail of 2:35 PM MT)
 
@@ -157,3 +157,45 @@ The three browser files (MEASURED, run alone on `25262a5e`, nothing else running
 - `pipeline/look/bench/whole_game_join1/v1_film_at_25262a5e.png` with its `.record.json` beside it (MEASURED): view `room.v1`, take `hand.before-draw`, frame 33, seed 1987, film tier, 16 samples, 2720x1530, drawn from the clean commit `25262a5e542e5e58b71099203209e731fbec5795` (the record's `commit` has no `+changes`). 445.3 s to draw; 15.3 s to load. The record's `agent` field reads `lead` because `VRPOKER_AGENT` was not set for that run; the joiner made it.
 - What is in it (MEASURED by `vrPoker.drawn()`: built `["sal"]`, 54 stand-in names): Sal's built body and head; Vince's and Donnie's built bodies, each with its stand-in head (a plain egg); the built table things; the clay hands; the house card.
 - It is a still of the commit before the mends and before the shop's `57ee925d`; Stage 4's pictures are drawn again from the final commit.
+
+### Where the seconds go in the browser files (MEASURED 3:40 to 3:50 PM MT; more to come)
+
+The page opened the way `tests/page.seatpress.test.ts` opens it (vite's dev server, headless Chrome 1280x720, software WebGL, `?seed=2`, rough tier), alone on this machine (4 cores), by a script of the join that makes the same steps and reads the clock at each:
+
+| Mark | main `fc7c1554` | the join `25262a5e` |
+| --- | --- | --- |
+| The Sit down button is in the page | 1.3 s | 1.9 s |
+| `window.vrPoker` exists | 4.5 s | 8.0 s |
+| `vrPoker.ready` answers | 11.3 s | 29.2 s |
+| From the press of Sit down to `seated()` | 26.3 s, 17 page frames | about 99 s |
+| `seated()` (the hook's whole wait; its limit is 120 s) | 49.1 s | 128.2 s |
+| One page frame, seated | 1,627 ms | 6,088 ms |
+| 30 ticks stepped | 1.63 s | 6.07 s |
+| The frame: triangles, draws | 62,171, 242 | 609,322, 351 |
+| Asked for until ready | 220 files, 19.0 MB | 771 files, 53.3 MB (the dev server's files, not the build's) |
+
+So in `page.seatpress` and `page.contextlost` the hook's 120 s ran out while the page was drawing the frames between the press of Sit down and `seated()`: the load took 29 s of the 128 s; each drawn frame takes 6.1 s where main's takes 1.6 s.
+
+### What each unit costs to draw, rough tier, from the seat (MEASURED on `25262a5e`)
+
+Method: the page's own capture draws the take `hand.before-draw`, frame 33, view `room.v1`, at 1280x720, and the renderer's own count is read from `vrPoker.stats()`. A unit's shapes are left out of a drawing by their layer (`layers.mask = 0`), the way `npm run draws` does it, never by hiding them. "Alone" is the frame with only that unit's shapes; "share" is the whole frame minus the frame drawn without that unit. The two differ because a shape's cost hangs on others': the lamp's shadow pass draws every shadow-casting shape a second time, and one see-through material that bends light (three.js `transmission`) makes the renderer draw every solid shape a third time. The script is `pipeline/look/bench/whole_game_join1/units.mjs` (in the next code commit).
+
+The whole frame: 609,494 triangles in 437 draws (the 133 shapes drawn hold 222,352 triangles between them).
+
+| Unit | Triangles in its shapes | Alone: triangles | Alone: draws | Share: triangles | Share: draws |
+| --- | --- | --- | --- | --- | --- |
+| Clay hands | 97,224 | 194,448 | 22 | 291,672 | 33 |
+| Table things | 29,754 | 57,550 | 53 | 81,512 | 74 |
+| Sal body | 19,154 | 38,308 | 20 | 57,462 | 30 |
+| Sal head (head, eyes, cigar) | 10,774 | 18,862 | 10 | 29,636 | 19 |
+| Vince body (with his cards and glass) | 8,640 | 25,840 | 119 | 230,660 | 227 |
+| Donnie body (with his cards and glass) | 11,512 | 23,024 | 64 | 34,416 | 92 |
+| The two stand-in heads | 736 | 1,184 | 3 | 1,920 | 5 |
+| Room | 44,410 | 44,410 | 22 | 85,976 | 43 |
+| Smoke | 136 | 1,024 | 4 | 1,024 | 4 |
+| Shop things (the house card) | 12 | 24 | 12 | 36 | 18 |
+| In-world words | none drawn at this frame (5 flat cards of 2 triangles each, all hidden); a frame with a caption up is measured next | | | | |
+
+One shape carries most of Vince's share: `vince.prop.glassWall` (80 triangles, Vince's whiskey glass, the only shape in the frame whose material has `transmission`). The frame drawn without that one shape: 395,954 triangles in 288 draws, and 2,656 ms where the whole frame took 6,116 ms on this machine (one drawing each; times are being taken again three at a time). That is 213,540 triangles and 149 draws for one glass, because every solid shape of the scene is drawn once more for it.
+
+The film tier's two totals (MEASURED, the still `v1_film_at_25262a5e.png`, 2720x1530, 16 samples): 32,034,834 triangles in 7,009 draws for the whole frame; by the page's own sum for one sample, about 2,002,175 triangles in 437 draws. The per-unit rows for film come with Stage 4.
