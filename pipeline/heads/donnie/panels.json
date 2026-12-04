@@ -1,19 +1,116 @@
 {
  "note": "Where the faces sit on the model sheets, in the sheet's own pixels (MEASURED by measure_sheet.py and by eye on copies in /tmp). midX is the face's middle line (for the profile: the front of the eye), eyeY the eye line, mmPerPx the size of a sheet pixel on him.",
  "panels": {
-  "F3_rest": {"sheet": "F3.png", "mmPerPx": 0.594, "midX": 597.5, "eyeY": 362, "clip": [0, 0, 1196, 892]},
-  "P3_profile": {"sheet": "P3.png", "mmPerPx": 1.0595, "midX": 1110, "eyeY": 258, "centreMm": 132.4, "clip": [960, 0, 1500, 700]}
+  "F3_rest": {
+   "sheet": "F3.png",
+   "mmPerPx": 0.594,
+   "midX": 597.5,
+   "eyeY": 362,
+   "clip": [
+    0,
+    0,
+    1196,
+    892
+   ]
+  },
+  "P3_profile": {
+   "sheet": "P3.png",
+   "mmPerPx": 1.0595,
+   "midX": 1110,
+   "eyeY": 258,
+   "centreMm": 132.4,
+   "clip": [
+    960,
+    0,
+    1500,
+    700
+   ]
+  },
+  "F3_laugh": {
+   "sheet": "F3.png",
+   "mmPerPx": 0.598,
+   "midX": 1798,
+   "eyeY": 356,
+   "clip": [
+    1204,
+    0,
+    2400,
+    892
+   ]
+  },
+  "F3_scowl": {
+   "sheet": "F3.png",
+   "mmPerPx": 0.576,
+   "midX": 600,
+   "eyeY": 1258,
+   "clip": [
+    0,
+    900,
+    1196,
+    1792
+   ]
+  },
+  "F3_side_eye": {
+   "sheet": "F3.png",
+   "mmPerPx": 0.583,
+   "midX": 1797,
+   "eyeY": 1262,
+   "clip": [
+    1204,
+    900,
+    2400,
+    1792
+   ]
+  }
  },
  "layouts": {
   "front_vs_F3": "left: the render; right: the sheet's rest panel",
   "side_vs_P3": "left: the render; right: the sheet's profile",
   "threequarter": "the render alone",
-  "open_and_blink": "top: jawOpen at 1, front and three-quarter; bottom: both eyeBlink shapes at 1, front and side"
+  "open_and_blink": "top: jawOpen at 1, front and three-quarter; bottom: both eyeBlink shapes at 1, front and side",
+  "presets_vs_F3": "top row: four renders; bottom row: the sheet's four panels, each under its render"
  },
  "compose": {
-  "front_vs_F3": [["front", "panel:F3_rest@front"]],
-  "side_vs_P3": [["side", "panel:P3_profile@side"]],
-  "threequarter": [["threequarter"]],
-  "open_and_blink": [["open_front", "open_threequarter"], ["blink_front", "blink_side"]]
+  "front_vs_F3": [
+   [
+    "front",
+    "panel:F3_rest@front"
+   ]
+  ],
+  "side_vs_P3": [
+   [
+    "side",
+    "panel:P3_profile@side"
+   ]
+  ],
+  "threequarter": [
+   [
+    "threequarter"
+   ]
+  ],
+  "open_and_blink": [
+   [
+    "open_front",
+    "open_threequarter"
+   ],
+   [
+    "blink_front",
+    "blink_side"
+   ]
+  ],
+  "presets_vs_F3": [
+   [
+    "preset_neutral",
+    "preset_open_laugh",
+    "preset_scowl",
+    "preset_side_eye"
+   ],
+   [
+    "panel:F3_rest@preset_neutral",
+    "panel:F3_laugh@preset_open_laugh",
+    "panel:F3_scowl@preset_scowl",
+    "panel:F3_side_eye@preset_side_eye"
+   ]
+  ]
  }
 }

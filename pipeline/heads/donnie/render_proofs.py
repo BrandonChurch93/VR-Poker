@@ -26,6 +26,8 @@ def arg(name, default=None):
 
 
 SHOTS = json.load(open(arg("--shots", os.path.join(HERE, "shots.json"))))      # --shots: another list of pictures, for looking closely
+PRESETS = json.load(open(os.path.join(HERE, "donnie.json")))["presets"]
+TURN = json.load(open(os.path.join(HERE, "template.json")))["eyeTurnDegrees"]
 
 
 def commit():
@@ -149,15 +151,21 @@ def main():
     for name in views:
         v = SHOTS["views"][name]
         # shapes
+        mix = {k: x for k, x in (PRESETS[v["preset"]] if "preset" in v else v.get("shapes", {})).items()}
         for o in new:
             if o.type == "MESH" and o.data.shape_keys:
                 for kb in o.data.shape_keys.key_blocks[1:]:
-                    kb.value = float(v.get("shapes", {}).get(kb.name, 0.0))
-        for side, nm in (("L", "eyeball_L"), ("R", "eyeball_R")):
+                    kb.value = float(mix.get(kb.name, 0.0))
+        for side, nm in (("Left", "eyeball_L"), ("Right", "eyeball_R")):
             ob = next((o for o in new if o.name.split(".")[0] == nm), None)
             if ob is not None:
                 ob.rotation_mode = "XYZ"
-                yaw, pitch = v.get("eyes", [0, 0])
+                # as the page turns them: yaw to his left, pitch down, from the eyeLook shares
+                out_ = mix.get("eyeLookOut" + side, 0) * TURN["out"] - mix.get("eyeLookIn" + side, 0) * TURN["in"]
+                yaw = out_ if side == "Left" else -out_
+                pitch = mix.get("eyeLookDown" + side, 0) * TURN["down"] - mix.get("eyeLookUp" + side, 0) * TURN["up"]
+                if "eyes" in v:
+                    yaw, pitch = v["eyes"]
                 # the imported eyeball's own axes are the file's turned to z-up: x left, -y forward, z up
                 ob.rotation_euler = (math.radians(-pitch), 0, math.radians(yaw))
         az = math.radians(v["turnDeg"])       # 0 from the front, +90 from his left
@@ -185,7 +193,7 @@ def main():
         eye_row = scn.render.resolution_y / 2.0 + v["centreMm"][1] * px
         rec = dict(view=name, file=name + ".png", commit=head_sha, changes=dirty, commitLabel=head_sha + ("" if dirty == 0 else f"+{dirty}changes"),
                    head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=SHOTS["samples"], pxPerMm=px,
-                   eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=v.get("shapes", {}),
+                   eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
                    blender=bpy.app.version_string)
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
         print("RENDERED", name, rec["commitLabel"])

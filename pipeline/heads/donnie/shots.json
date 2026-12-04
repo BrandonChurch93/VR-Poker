@@ -1,5 +1,5 @@
 {
- "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side.",
+ "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side. A view with `preset` takes its shapes from donnie.json presets; the eyeballs are turned by its eyeLook shares as the page turns them.",
  "body": "public/assets/men/donnie-body.film.glb",
  "samples": 72,
  "pxPerMm": 2.0,
@@ -133,6 +133,54 @@
     "eyeBlinkLeft": 1,
     "eyeBlinkRight": 1
    }
+  },
+  "preset_neutral": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "preset": "neutral"
+  },
+  "preset_open_laugh": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "preset": "open laugh"
+  },
+  "preset_scowl": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "preset": "scowl"
+  },
+  "preset_side_eye": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "preset": "sceptical side-eye"
   }
  }
 }
