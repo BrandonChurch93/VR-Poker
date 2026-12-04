@@ -511,7 +511,33 @@ uniform vec4 uCrateRight1;
 uniform vec4 uCrateRight2;
 uniform vec4 uKegBackLeft; // cx, cz, radius, unused
 uniform vec4 uKegBackRight;
-uniform vec4 uKegRight;`,
+uniform vec4 uKegRight;
+float flHash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+float flNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(flHash21(i), flHash21(i + vec2(1.0, 0.0)), u.x),
+    mix(flHash21(i + vec2(0.0, 1.0)), flHash21(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+float flFbm(vec2 p) {
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * flNoise(p);
+    p = rot * p * 2.03 + vec2(13.7, 29.3);
+    a *= 0.5;
+  }
+  return v;
+}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -519,40 +545,86 @@ uniform vec4 uKegRight;`,
   float floorVarnishMask = 0.0;
   float floorContactAO = 0.0;
   {
-    // Wide planks running along z (parallel to left/right walls in V3/V2), ~0.285 m nominal width with slight organic warp
+    // Wide worn planks running along z (parallel to left/right walls in V3/V2), ~0.285 m nominal width
     float plankPitch = 0.285;
-    float warpedX = wRoom.x + 0.012 * sin(floor(wRoom.x / plankPitch) * 12.9898);
+    float roughIdx = floor(wRoom.x / plankPitch);
+    // Slight organic meander along z so longitudinal seams are worn & uneven rather than CAD-ruled
+    float seamWobble =
+      (flNoise(vec2(wRoom.z * 1.9, roughIdx * 3.7 + 1.3)) - 0.5) * 0.0070 +
+      (flNoise(vec2(wRoom.z * 9.5, roughIdx * 7.1 + 5.1)) - 0.5) * 0.0024;
+    float warpedX = wRoom.x + 0.012 * sin(roughIdx * 12.9898) + seamWobble;
     float plankIdx = floor(warpedX / plankPitch);
     float plankU = fract(warpedX / plankPitch);
     // Deterministic per-plank hashes
     float h1 = fract(sin(plankIdx * 127.1 + 31.7) * 43758.5453);
     float h2 = fract(sin(plankIdx * 269.5 + 183.3) * 43758.5453);
-    // Dark recessed longitudinal plank grooves along x edges (crisp ~5-8 mm seam on wide boards)
+    // Thin uneven longitudinal plank seams along x edges (varying ~2.5-6 mm along z)
     float edgeX = min(plankU, 1.0 - plankU);
-    float grooveX = 1.0 - smoothstep(0.008, 0.024, edgeX);
-    // Staggered cross-board end-joints along z (every ~1.45 m, offset per plank)
+    float seamVar = flNoise(vec2(wRoom.z * 3.2, plankIdx * 5.3 + 2.1));
+    float gxInner = mix(0.0024, 0.0056, seamVar);
+    float gxOuter = mix(0.0080, 0.0145, seamVar);
+    float grooveX = (1.0 - smoothstep(gxInner, gxOuter, edgeX)) * mix(0.68, 1.0, flNoise(vec2(wRoom.z * 6.4, plankIdx * 11.1)));
+    // Staggered cross-board end-joints along z (every ~1.45 m, offset per plank) as thin uneven cracks (~2-3 px in 1600 frame)
     float jointPitch = 1.45;
-    float zShift = wRoom.z + h1 * jointPitch;
+    float baseZShift = wRoom.z + h1 * jointPitch;
+    float roughSeg = floor(baseZShift / jointPitch);
+    float crackJag =
+      (flNoise(vec2(plankU * 14.0 + plankIdx * 3.1, roughSeg * 7.7)) - 0.5) * 0.0022 +
+      (flNoise(vec2(plankU * 42.0 + plankIdx * 9.3, roughSeg * 13.1)) - 0.5) * 0.0008;
+    float zShift = baseZShift + crackJag * jointPitch;
     float boardSeg = floor(zShift / jointPitch);
     float jointU = fract(zShift / jointPitch);
     float edgeZ = min(jointU, 1.0 - jointU);
-    float grooveZ = 1.0 - smoothstep(0.0025, 0.009, edgeZ);
+    float gzVar = flNoise(vec2(plankU * 8.5 + plankIdx * 4.1, boardSeg * 5.9));
+    float gzInner = mix(0.00032, 0.00070, gzVar);
+    float gzOuter = mix(0.00105, 0.00190, gzVar);
+    float grooveZ = (1.0 - smoothstep(gzInner, gzOuter, edgeZ)) * mix(0.75, 1.0, gzVar);
     floorGrooveMask = clamp(max(grooveX, grooveZ), 0.0, 1.0);
     // Per-board weathered dark wood tone variation (muted, no orange bias)
     float segHash = fract(sin((plankIdx * 19.3 + boardSeg * 73.1) * 12.9898) * 43758.5453);
     float plankTone = mix(0.84, 1.12, segHash);
     vec3 warmShift = mix(vec3(0.95, 0.96, 0.98), vec3(1.04, 1.02, 0.99), h2);
-    // Lengthwise wide-plank wood grain along z + subtle dusty edge wear
+    // Lengthwise wide-plank wood grain along z + subtle hairline checks & worn splinter edges
     float grainWave = sin((plankU * 28.0 + h1 * 11.0) + sin(wRoom.z * 2.4 + h2 * 6.28) * 1.9 + sin(wRoom.z * 0.9 - plankU * 6.0) * 0.9);
     float fineGrain = sin(plankU * 96.0 + wRoom.z * 4.8 + h2 * 15.0 + sin(wRoom.z * 1.7 + h1 * 5.0) * 1.2);
     float grain = 0.93 + 0.045 * grainWave + 0.022 * fineGrain;
-    float edgeWear = smoothstep(0.09, 0.025, edgeX) * (1.0 - grooveX);
-    // Subtle matte scuff variation across boards (keeps high roughness throughout)
-    float scuff = 0.5 + 0.5 * sin(wRoom.x * 4.4 + wRoom.z * 3.7) * cos(wRoom.z * 6.5 - wRoom.x * 2.9);
+    float woodCheck = smoothstep(0.82, 0.95, flNoise(vec2(plankU * 28.0 + plankIdx * 7.1, wRoom.z * 1.5)))
+                    * smoothstep(0.54, 0.80, flNoise(vec2(plankU * 5.5 + h1 * 9.0, wRoom.z * 0.75)));
+    float edgeWear = smoothstep(0.085, 0.018, edgeX) * (1.0 - grooveX);
+    float endWear = smoothstep(0.018, 0.002, edgeZ) * (1.0 - grooveZ);
+    // Organic matte scuffs, pale foot-wear streaks, and balanced dark grime patches (preserves V3 M163 box Lab)
+    float wearPatch = smoothstep(0.56, 0.80, flFbm(vec2(wRoom.x * 2.6 + h1 * 4.0, wRoom.z * 1.4 + h2 * 4.0)));
+    vec2 scUV = vec2(wRoom.x * 0.82 - wRoom.z * 0.57, wRoom.x * 0.57 + wRoom.z * 0.82);
+    float scrapeMask = smoothstep(0.67, 0.85, flFbm(vec2(scUV.x * 14.0, scUV.y * 2.8)))
+                     * smoothstep(0.52, 0.76, flNoise(wRoom.xz * 1.9 + vec2(3.1, 7.4)));
+    float grimePatch = smoothstep(0.54, 0.80, flFbm(vec2(wRoom.x * 2.1 - 5.3, wRoom.z * 1.7 + 2.9)));
+    float scuff = clamp(0.35 + 0.45 * wearPatch + 0.35 * scrapeMask - 0.25 * grimePatch, 0.0, 1.0);
     floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.25, 0.75, scuff);
     vec3 woodCol = diffuseColor.rgb * plankTone * warmShift * grain;
-    woodCol = mix(woodCol, woodCol * 1.08 + vec3(0.004, 0.004, 0.004), edgeWear * 0.16);
-    // Deepen recessed plank seams
+    woodCol *= (1.0 - 0.24 * woodCheck);
+    woodCol = mix(woodCol, woodCol * 1.12 + vec3(0.004, 0.004, 0.003), wearPatch * 0.28);
+    woodCol = mix(woodCol, woodCol * 1.32 + vec3(0.008, 0.007, 0.006), scrapeMask * 0.44);
+    woodCol *= mix(1.0, 0.84, grimePatch * 0.58);
+    woodCol = mix(woodCol, woodCol * 1.09 + vec3(0.004, 0.004, 0.004), edgeWear * 0.18);
+    woodCol *= mix(1.0, 0.86, endWear * 0.55);
+    // Small weathered face-nail marks near board ends (pairs ~3.4 cm from each end joint + occasional mid-joist pair)
+    float zDistM = edgeZ * jointPitch;
+    float zNailEnd = 0.034 + 0.010 * (h2 - 0.5);
+    float uN1 = 0.19 + 0.035 * (segHash - 0.5);
+    float uN2 = 0.81 - 0.035 * (h1 - 0.5);
+    float dN1 = length(vec2((plankU - uN1) * plankPitch, zDistM - zNailEnd));
+    float dN2 = length(vec2((plankU - uN2) * plankPitch, zDistM - zNailEnd));
+    float dNail = min(dN1, dN2);
+    if (segHash > 0.35) {
+      float zMidM = abs(jointU - 0.5) * jointPitch;
+      float dM1 = length(vec2((plankU - (uN1 + 0.02)) * plankPitch, zMidM));
+      float dM2 = length(vec2((plankU - (uN2 - 0.02)) * plankPitch, zMidM));
+      dNail = min(dNail, min(dM1, dM2));
+    }
+    float nailCore = (1.0 - smoothstep(0.0028, 0.0056, dNail)) * (1.0 - floorGrooveMask);
+    float nailHalo = (1.0 - smoothstep(0.0050, 0.0155, dNail)) * (1.0 - floorGrooveMask);
+    woodCol *= mix(1.0, 0.26, nailCore * 0.90) * mix(1.0, 0.74, nailHalo * 0.62);
+    // Deepen recessed plank seams and thin end-joint cracks
     diffuseColor.rgb = mix(woodCol, woodCol * 0.22, floorGrooveMask * 0.90);
     // Pass 9: Soft, strictly albedo-modulated floor contact AO along wall/baseboard perimeter & under standing crates/kegs
     float isFloorTop = smoothstep(0.5, 0.85, wNormal.y);
@@ -1323,24 +1395,46 @@ export const buildPhoneGeometry = (tier: Tier, source: THREE.BufferGeometry): TH
   geos.push(preparePhonePart(lowerBtn, frontUv));
   lowerBtn.dispose();
 
-  // 4. One thick dark coiled handset cord hanging in a tight U-loop on the left under the handset
-  const low = (cordRow ? cordRow.at[1] - cordRow.size[1] * 0.5 : 0.87) + 0.025;
-  const cordStart = new THREE.Vector3(hx, cy - h * 0.43, zFace + 0.022);
-  const cordEnd = new THREE.Vector3(cx - w * 0.03, cy - hh, zFace - 0.002);
-  const turns = tier === "rough" ? 18 : 30;
-  const per = tier === "rough" ? 5 : 8;
-  const totalSteps = turns * per;
-  const coilR = 0.0155;
-  const wireR = 0.0068;
-  const centerPts: THREE.Vector3[] = [];
-  for (let i = 0; i <= totalSteps; i++) {
-    const s = i / totalSteps;
-    const p = new THREE.Vector3().lerpVectors(cordStart, cordEnd, s);
-    const sag = Math.pow(Math.sin(Math.PI * s), 0.65);
-    p.y = cordStart.y + (cordEnd.y - cordStart.y) * s - (cordStart.y - low) * sag * 0.96;
-    p.z += 0.010 * Math.sin(Math.PI * s);
-    centerPts.push(p);
+  // 4. M168 Call 260(c): One continuous tightly-coiled handset cord in a long rounded U-loop
+  // hanging from the bottom of the handset down and back up into a single grommet under the base (matches V1).
+  const low = (cordRow ? cordRow.at[1] - cordRow.size[1] * 0.5 : 0.87) + 0.028;
+  const xLeft = hx - 0.002;
+  const xRight = cx - w * 0.095;
+  const yTopL = cy - h * 0.43;
+  const yTopR = cy - hh;
+  const uRadius = Math.max(0.022, 0.5 * ((xRight + 0.004) - (xLeft - 0.006)));
+  const xU = 0.5 * ((xLeft - 0.006) + (xRight + 0.004));
+  const yU = low + uRadius;
+  const guidePts: THREE.Vector3[] = [];
+  // Left descending leg from handset bottom
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6;
+    const x = xLeft - 0.006 * t - 0.004 * Math.sin(Math.PI * t);
+    const y = yTopL + (yU - yTopL) * t;
+    const z = zFace + 0.019 - 0.004 * t;
+    guidePts.push(new THREE.Vector3(x, y, z));
   }
+  // Smooth semicircular bottom U-turn
+  for (let i = 1; i <= 10; i++) {
+    const ang = Math.PI + (Math.PI * i) / 11;
+    guidePts.push(new THREE.Vector3(xU + uRadius * Math.cos(ang), yU + uRadius * Math.sin(ang), zFace + 0.015));
+  }
+  // Right ascending leg into single base grommet
+  for (let i = 0; i <= 6; i++) {
+    const t = i / 6;
+    const x = xRight + 0.004 * (1 - t);
+    const y = yU + (yTopR - yU) * t;
+    const z = zFace + 0.015 - 0.017 * t;
+    guidePts.push(new THREE.Vector3(x, y, z));
+  }
+  const centerCurve = new THREE.CatmullRomCurve3(guidePts);
+  const turns = tier === "rough" ? 22 : 52;
+  const per = tier === "rough" ? 5 : 7;
+  const totalSteps = turns * per;
+  const coilR = 0.0092;
+  const wireR = 0.0046;
+  // Uniform arc-length sampling keeps coil pitch even along both legs and around the rounded U-turn
+  const centerPts = centerCurve.getSpacedPoints(totalSteps);
   const helixPts: THREE.Vector3[] = [];
   const zAxis = new THREE.Vector3(0, 0, 1);
   const tan = new THREE.Vector3();
@@ -1355,9 +1449,9 @@ export const buildPhoneGeometry = (tier: Tier, source: THREE.BufferGeometry): TH
     else binorm.normalize();
     norm.crossVectors(binorm, tan).normalize();
     const s = i / totalSteps;
-    // Taper coil radius slightly at the very ends so cord enters handset and grommet cleanly
-    const endTaper = Math.min(1, s / 0.04, (1 - s) / 0.04);
-    const r = coilR * (0.35 + 0.65 * endTaper);
+    // Short clean end taper so tight coils start right below handset and end right at the single base grommet
+    const endTaper = Math.min(1, s / 0.025, (1 - s) / 0.025);
+    const r = coilR * (0.28 + 0.72 * endTaper);
     const ang = (i * Math.PI * 2) / per;
     const hp = centerPts[i]
       .clone()
@@ -1460,7 +1554,7 @@ uniform vec3 uPhoneSize;`,
       diffuseColor.rgb = bakelite * handleSheen * (1.0 + 0.22 * cupRim);
       phoneSpecMask = 0.88;
     } else if (isKeys) {
-      // Small round warm-ivory pushbuttons with dark cylindrical side recess
+      // Small round warm-ivory pushbuttons with dark cylindrical side recess (restored to c3a74d3d per M175)
       bool isKeyFace = wNormal.z > 0.65;
       if (isKeyFace) {
         diffuseColor.rgb = vec3(0.62, 0.59, 0.53);
@@ -1569,9 +1663,9 @@ export const buildPhoneCradleGeometry = (tier: Tier, frontUv: [number, number] =
       geos.push(tip);
     }
   }
-  // Small metallic cord grommet collar at bottom of phone housing (aligned with coiled cord end)
-  const grommet = new THREE.CylinderGeometry(0.009, 0.0075, 0.010, segs);
-  grommet.translate(-w * 0.03, -h * 0.5 - 0.003, d * 0.44);
+  // Single compact cord grommet collar at bottom of phone housing (aligned with right leg of the coiled cord U-loop)
+  const grommet = new THREE.CylinderGeometry(0.0068, 0.0058, 0.007, segs);
+  grommet.translate(-w * 0.095, -h * 0.5 - 0.002, d * 0.44);
   geos.push(grommet);
 
   const merged = mergeGeometries(geos, false);
