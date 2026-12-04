@@ -9,6 +9,9 @@
 //   v1, v2, v3   the three views from the seat (room.v1, room.v2, room.v3), take hand.before-draw, frame 33
 //   top          the table from above (table.top), same take and frame
 //   hands        the player's hands: the same take and frame, the free camera of capture close over them
+//   smoke_alone  the same take, frame and view as v1 with every shape but the room's smoke left out of the
+//                drawing by its layer (layers.mask = 0, as `npm run draws` does): the smoke over black, the
+//                lamp and every light as they are in v1
 //   caption      a frame with a caption up: take night.first, frame 300, room.v1
 //   menu         the buy menu open, the live way: the night hand.before-draw is started, the press
 //                "shop.card.pick" is scripted on tick 3 and the night is stepped 240 ticks; room.v1
@@ -61,7 +64,7 @@ try {
     return t.sha256;
   }, { preset, seed: SEED });
 
-  if (["v1", "v2", "v3", "top", "hands"].some(want)) {
+  if (["v1", "v2", "v3", "top", "hands", "smoke_alone"].some(want)) {
     const takeSha256 = await loadTake(HAND);
     for (const [name, view] of [["v1", "room.v1"], ["v2", "room.v2"], ["v3", "room.v3"], ["top", "table.top"]]) {
       if (!want(name)) continue;
@@ -71,6 +74,29 @@ try {
       await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), HANDS_CAM);
       await save("hands", { view: "free camera", camera: HANDS_CAM, preset: HAND, frame: FRAME, takeSha256 }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
       await page.evaluate(() => window.vrPoker.setCamera(null));
+    }
+    if (want("smoke_alone")) {
+      // Every drawn shape outside the group room.smoke-in-the-room is left out by its layer, then put back.
+      // The frame is drawn once first: some table things are only made into shapes by the first drawing.
+      const left = await page.evaluate(({ frame }) => {
+        window.vrPoker.still("room.v1", frame);
+        let scene = window.vrPokerWorld.lights.group;
+        while (scene.parent) scene = scene.parent;
+        const smoke = scene.getObjectByName("room.smoke-in-the-room");
+        const inSmoke = (o) => { for (let x = o; x; x = x.parent) if (x === smoke) return true; return false; };
+        const out = [];
+        const kept = [];
+        scene.traverse((o) => {
+          if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+          if (inSmoke(o)) { kept.push(o.name || o.type); return; }
+          out.push([o, o.layers.mask]);
+          o.layers.mask = 0;
+        });
+        window.__wgjLeftOut = out;
+        return { leftOut: out.length, kept };
+      }, { frame: FRAME });
+      await save("smoke_alone", { view: "room.v1", preset: HAND, frame: FRAME, takeSha256, shapesLeftOut: left.leftOut, shapesKept: left.kept }, () => page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: FRAME }));
+      await page.evaluate(() => { for (const [o, mask] of window.__wgjLeftOut) o.layers.mask = mask; delete window.__wgjLeftOut; });
     }
   }
   if (want("caption")) {
