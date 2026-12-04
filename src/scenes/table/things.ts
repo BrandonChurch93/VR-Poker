@@ -330,11 +330,20 @@ export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Qu
   const r = radiusOf(t);
   const rx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
   const rz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
-  const sx = Math.min(ROOM.x1 - r, Math.max(ROOM.x0 + r, rx));
-  const sz = Math.min(ROOM.z1 - r, Math.max(ROOM.z0 + r, rz));
+  let sx = Math.min(ROOM.x1 - r, Math.max(ROOM.x0 + r, rx));
+  let sz = Math.min(ROOM.z1 - r, Math.max(ROOM.z0 + r, rz));
+  t.q = qUnit(q);
+  // A thing too wide for the rail is never laid on it, nor half on it: asked for there, it is laid at the
+  // nearest place where the whole of it lies on the felt. So no sleeper rests on the rail (ruling B356;
+  // the house card "lies on the player's side of the table", kit/13-SHOP.md line 29).
+  const kind = hasKind(t.kind) ? kindOf(t.kind) : null;
+  const far = Math.hypot(sx, sz);
+  if (kind && tooWideForRail(kind) && far > 1e-9 && far <= TABLE.radius) {
+    const most = TABLE.feltRadius - reachAlong(t.q, kind, sx / far, sz / far) - 1e-6;
+    if (far > most) { sx *= Math.max(0, most) / far; sz *= Math.max(0, most) / far; }
+  }
   const ground = groundAt(sx, sz);
   t.p = [sx, 1e9, sz];
-  t.q = qUnit(q);
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   t.heldBy = null;
@@ -508,21 +517,29 @@ const isBadVec3 = (v: unknown): boolean =>
   !Array.isArray(v) || v.length < 3 || !Number.isFinite(v[0]) || !Number.isFinite(v[1]) || !Number.isFinite(v[2]);
 
 /**
+ * How far a flat thing reaches from its middle along a way on the table (nx, nz, of length one), as it
+ * is turned: half of its own rectangle's breadth that way.
+ */
+const reachAlong = (q: Quat, kind: Kind, nx: number, nz: number): number => {
+  const ax = qTurn(q, [1, 0, 0]);
+  const az = qTurn(q, [0, 0, 1]);
+  return (Math.abs(nx * ax[0] + nz * ax[2]) * kind.size[0] + Math.abs(nx * az[0] + nz * az[2]) * kind.size[2]) / 2;
+};
+/** A flat thing wider than the rail cannot lie on it: today the house card alone (0.19 x 0.125 m; the rail is 0.083 m). */
+const tooWideForRail = (kind: Kind): boolean => !!kind.flat && Math.min(kind.size[0], kind.size[2]) > TABLE.radius - TABLE.feltRadius;
+
+/**
  * The way toward the middle of the table for a flat thing that is wider than the rail and does not lie
  * wholly on the felt (its middle on the rail, or on the felt nearer the rail than its own reach that way);
  * null for every other thing and place.
  */
 export const slipOffRail = (t: Thing, kind: Kind): [number, number] | null => {
-  if (!kind.flat || Math.min(kind.size[0], kind.size[2]) <= TABLE.radius - TABLE.feltRadius) return null;
+  if (!tooWideForRail(kind)) return null;
   const d = Math.hypot(t.p[0], t.p[2]);
   if (!(d > 1e-9) || d > TABLE.radius) return null;
   const nx = -t.p[0] / d;
   const nz = -t.p[2] / d;
-  // How far the thing reaches from its middle toward the rail, as it is turned.
-  const ax = qTurn(t.q, [1, 0, 0]);
-  const az = qTurn(t.q, [0, 0, 1]);
-  const reach = (Math.abs(nx * ax[0] + nz * ax[2]) * kind.size[0] + Math.abs(nx * az[0] + nz * az[2]) * kind.size[2]) / 2;
-  return d > TABLE.feltRadius - reach ? [nx, nz] : null;
+  return d > TABLE.feltRadius - reachAlong(t.q, kind, nx, nz) ? [nx, nz] : null;
 };
 
 const stepOne = (things: ThingsSlice, t: Thing, h: number, tick?: number) => {

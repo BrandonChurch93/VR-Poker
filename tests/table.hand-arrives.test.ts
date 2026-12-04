@@ -229,8 +229,11 @@ describe("the house card and the hands' two one-tick steps", () => {
     const { world, things, step } = makeWorld();
     const t = thingById(things, "house_card")!;
     // Where the card lay at tick 199 of the hands' test on the join: on the rail by Sal, asleep.
+    // No rule lays it there any more (layAt keeps it on the felt, see below), so it is set there by hand.
     layAt(things, t, -0.341, -0.407, qLying(0.4, true));
-    expect(t.data.on).toBe("rail");
+    t.p = [-0.341, TABLE.feltY + TABLE.railRise + halfOf(t), -0.407];
+    t.data.on = "rail";
+    expect(t.asleep).toBe(true);
     const y = t.p[1] + halfOf(t) + 0.005;
     setHand(world, "left", [1.5, 1.2, 1.5]);
     setHand(world, "right", [0.239 - 0.07, y, 0.515 - 0.09]);
@@ -343,5 +346,169 @@ describe("where the house card rests", () => {
     step(60);
     expect(card.data.on).toBe("rail");
     expect([card.p[0], card.p[2]]).toEqual([0, 0.56]);
+  });
+});
+
+describe("laid by rule, the house card is laid on the felt (ruling B356)", () => {
+  it("layAt asked for the rail, or for the felt's edge, lays the whole of it on the felt, asleep; every sleeper of that kind is off the rail", () => {
+    const { things } = makeWorld();
+    const t = thingById(things, "house_card")!;
+    let moved = 0;
+    for (const radius of [0.3, 0.42, 0.46, 0.5, TABLE.feltRadius, 0.53, 0.56, TABLE.radius]) {
+      for (const angle of [0, 0.3, 1.2, 2.2, 3.6, 4.4, 5.5]) {
+        for (const yaw of [0, 0.4, 0.7, Math.PI / 2, 2.5]) {
+          const x = Math.cos(angle) * radius;
+          const z = Math.sin(angle) * radius;
+          layAt(things, t, x, z, qLying(yaw, true));
+          const label = `radius ${radius} angle ${angle} yaw ${yaw}`;
+          expect(t.asleep, label).toBe(true);
+          expect(t.where, label).toBe("table");
+          expect(t.data.on, label).toBe("felt");
+          // On the felt, or on what lies on the felt there.
+          expect(t.p[1], label).toBeGreaterThanOrEqual(TABLE.feltY + halfOf(t) - 1e-9);
+          const d = Math.hypot(t.p[0], t.p[2]);
+          expect(d + reachToRail(t), label).toBeLessThanOrEqual(TABLE.feltRadius);
+          expect(slipOffRail(t, kindOf("house_card")), label).toBeNull();
+          // Along the same line from the middle of the table, and no farther in than it must be.
+          expect(Math.abs(t.p[0] * z - t.p[2] * x), label).toBeLessThan(1e-9);
+          if (d < radius - 1e-9) { moved++; expect(d + reachToRail(t), label).toBeGreaterThan(TABLE.feltRadius - 1e-5); }
+          else expect([t.p[0], t.p[2]], label).toEqual([x, z]);
+        }
+      }
+    }
+    expect(moved).toBeGreaterThan(100);
+    // Off the table it is laid where it was asked for: the floor is not the rail.
+    layAt(things, t, 1.4, 0.2, qLying(0, true));
+    expect([t.p[0], t.p[2]]).toEqual([1.4, 0.2]);
+    expect(t.where).toBe("floor");
+  });
+
+  it("thrown to the floor it comes back to its own spot on the felt, and at no tick of the way does it sleep on the rail", () => {
+    const { things, step } = makeWorld();
+    const t = thingById(things, "house_card")!;
+    const home = placeOf("house_card");
+    t.p = [0.3, TABLE.feltY + 0.3, 0.5];
+    letFly(t, [2.5, 1, 3], [0, 3, 0]);
+    let left = false;
+    let back = -1;
+    for (let k = 0; k < 60 * 60 && back < 0; k++) {
+      step(1);
+      if (t.where === "floor" || t.where === "man") left = true;
+      if (t.asleep && t.where === "table") expect(t.data.on, `tick ${k}`).toBe("felt");
+      if (left && t.asleep && t.where === "table") back = k;
+    }
+    expect(left).toBe(true);
+    expect(back).toBeGreaterThan(0);
+    expect(far(t.p, [home.at[0], 0, home.at[1]])).toBeLessThan(1e-6);
+    expect(Math.hypot(t.p[0], t.p[2]) + reachToRail(t)).toBeLessThanOrEqual(TABLE.feltRadius);
+  });
+});
+
+describe("what a hand lets go (ruling B356): the hand's last few ticks, and a jump is no throw", () => {
+  const Y = TABLE.feltY + 0.35;
+  /** Takes the lighter in the right hand over the middle of the table and holds it still for ten ticks. */
+  const taken = (at: Vec3 = [0, Y, 0.1]) => {
+    const n = makeWorld();
+    const t = thingById(n.things, "lighter")!;
+    setHand(n.world, "left", [1.5, 1.2, 1.5]);
+    const put = (grip: Vec3, holds: string | null) => { setHand(n.world, "right", grip); n.world.hands.right.holds = holds; };
+    put(at, null);
+    n.step(1);
+    put(at, t.id);
+    n.step(10);
+    expect(t.heldBy).toBe("right");
+    return { ...n, t, at, put };
+  };
+  const speedOf = (t: Thing) => Math.hypot(t.v[0], t.v[1], t.v[2]);
+
+  it("states its numbers", () => {
+    expect(HAND.throwTicks).toBe(4);
+    expect(HAND.jumpSpeed).toBe(18);
+    expect(HAND.jumpSpeed).toBe(SIM.maxSpeed);
+    // A jump is a step of more than 0.30 m in one tick.
+    expect(HAND.jumpSpeed / clock.tickHz).toBeCloseTo(0.3, 9);
+  });
+
+  it("a steady sweep of four ticks or more leaves with the hand's own speed", () => {
+    // Toward the player's own side, where no man sits: from Sal's side of the table to the player's.
+    for (const speed of [0.5, 2, 4, 6]) {
+      const { t, at, put, step } = taken([0, Y, -0.25]);
+      const stepM = speed / clock.tickHz;
+      let z = at[2];
+      for (let k = 0; k < 4; k++) { z += stepM; put([0, Y, z], t.id); step(1); }
+      z += stepM;
+      put([0, Y, z], null);
+      step(1);
+      expect(t.heldBy, `${speed} m/s`).toBeNull();
+      // One tick of the air's drag is in it already.
+      expect(t.v[2], `${speed} m/s`).toBeGreaterThan(speed * 0.99);
+      expect(t.v[2], `${speed} m/s`).toBeLessThanOrEqual(speed + 1e-6);
+      expect(Math.abs(t.v[0]), `${speed} m/s`).toBeLessThan(1e-6);
+    }
+  });
+
+  it("one fast tick after a still hand is a quarter of a throw, not a whole one (it was the whole: 15 m/s)", () => {
+    const { t, at, put, step } = taken();
+    put([at[0] - 0.25, Y, at[2]], null);
+    step(1);
+    expect(t.heldBy).toBeNull();
+    expect(speedOf(t)).toBeGreaterThan(3.5);
+    expect(speedOf(t)).toBeLessThan(4);
+    expect(-t.v[0]).toBeCloseTo(15 / 4, 1);
+  });
+
+  it("a hand that jumps as it lets go gives no speed: 0.31 m, 0.96 m and 2.5 m in the tick (they gave 18 m/s)", () => {
+    for (const jump of [0.31, 0.96, 2.5]) {
+      const { t, at, put, step } = taken();
+      put([at[0] - jump * 0.6, Y + jump * 0.3, at[2] - jump * 0.742], null);
+      step(1);
+      expect(t.heldBy, `${jump} m`).toBeNull();
+      // Nothing but one tick of falling.
+      expect(Math.hypot(t.v[0], t.v[2]), `${jump} m`).toBe(0);
+      expect(Math.abs(t.v[1]), `${jump} m`).toBeLessThan(0.5);
+      expect(Math.hypot(t.w[0], t.w[1], t.w[2]), `${jump} m`).toBe(0);
+    }
+  });
+
+  it("a jump forgets what came before it, and the ticks after it count from standing still", () => {
+    const { t, at, put, step } = taken();
+    let x = at[0];
+    // A fast sweep, 6 m/s for six ticks ...
+    for (let k = 0; k < 6; k++) { x -= 0.1; put([x, Y, at[2]], t.id); step(1); }
+    // ... then the tracking jumps 0.5 m to the side, the thing still held ...
+    put([x, Y, at[2] + 0.5], t.id);
+    step(1);
+    // ... then two ticks at 1.2 m/s, and the hand lets go on the second.
+    put([x - 0.02, Y, at[2] + 0.5], t.id);
+    step(1);
+    put([x - 0.04, Y, at[2] + 0.5], null);
+    step(1);
+    expect(t.heldBy).toBeNull();
+    expect(-t.v[0]).toBeCloseTo((1.2 * 2) / 4, 2);
+    expect(Math.abs(t.v[2])).toBeLessThan(1e-6);
+  });
+
+  it("the hands unit's own word of the real hand's speed (world.hands.more) is read the same way", () => {
+    const { world, t, at, step } = taken();
+    world.hands.more.right.thing = { p: at, q: [0, 0, 0, 1] };
+    step(2);
+    // The real hand at 3 m/s for four ticks, then it lets go.
+    world.hands.more.right.v = [0, 0, -3];
+    step(3);
+    world.hands.right.holds = null;
+    world.hands.more.right.thing = null;
+    step(1);
+    expect(t.heldBy).toBeNull();
+    expect(t.v[2]).toBeCloseTo(-3, 2);
+    // And a reading no hand can make is a jump.
+    const again = taken();
+    again.world.hands.more.right.thing = { p: again.at, q: [0, 0, 0, 1] };
+    again.step(2);
+    again.world.hands.more.right.v = [0, 0, -57.6];
+    again.world.hands.right.holds = null;
+    again.world.hands.more.right.thing = null;
+    again.step(1);
+    expect(again.t.heldBy).toBeNull();
+    expect(Math.hypot(again.t.v[0], again.t.v[2])).toBe(0);
   });
 });

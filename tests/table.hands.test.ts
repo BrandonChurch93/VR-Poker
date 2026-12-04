@@ -245,10 +245,12 @@ describe("the hands unit's own word of what it holds (world.hands.more)", () => 
     expect(glass.heldBy).toBe("right");
     expect(glass.p).toEqual(at.p);
     expect(glass.q).toEqual(at.q);
-    // Let go: the wrist has not moved at all, but the real hand was moving.
+    // Let go: the wrist has not moved at all, but the real hand was moving, and had been for the four
+    // ticks a throw is read from (HAND.throwTicks, ruling B356: the last few ticks, not the last alone).
+    n.world.hands.more.right.v = [0.5, 1.5, -2];
+    n.step(HAND.throwTicks - 1);
     n.world.hands.right.holds = null;
     n.world.hands.more.right.thing = null;
-    n.world.hands.more.right.v = [0.5, 1.5, -2];
     n.step(1);
     expect(glass.heldBy).toBeNull();
     expect(glass.v[0]).toBeCloseTo(0.5, 1);

@@ -18,7 +18,7 @@ import { DEAL_GAP_SECONDS, cardId, cardsAt, cardsOf, dealCard, dealHands, discar
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt } from "./queries";
+import { FAN_ID, bringBackStrays, carry, heldPoseOf, gripPointOf, gripPoseOf, hold, pastTheLine, pushWith, readKnock, release, knockAt, throwOf } from "./queries";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
@@ -230,8 +230,11 @@ export const system: System = {
       const grip = held && hand.holds !== null ? heldPoseOf(things, hand.holds, held) : gripPoseOf(hand.wrist);
       const rawV: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
       const rawW: Vec3 = was.byGrip && more ? [more.w[0], more.w[1], more.w[2]] : [0, 0, 0];
-      const v = clampVelocity(rawV, SIM.maxSpeed);
-      const w = sanitizeSpin(rawW);
+      // What is let go leaves with the hand's motion over its last few ticks; a tick in which the hand
+      // jumped is no motion at all (queries.ts, throwOf).
+      const thrown = throwOf(was.moved, rawV);
+      const v = clampVelocity(thrown.v, SIM.maxSpeed);
+      const w = thrown.record.length > 0 ? sanitizeSpin(rawW) : ([0, 0, 0] as Vec3);
       if (was.holds !== hand.holds) {
         if (was.holds !== null) release(things, was.holds, v, w);
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
@@ -245,7 +248,7 @@ export const system: System = {
         if (free && (told ? knockAt(things, side, told.at, told.speed) : readKnock(things, side, was.p, now, null, clock.tickHz))) knockTick = safeTick;
         pushWith(things, was.p, now, null, clock.tickHz);
       }
-      things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}) };
+      things.handWas[side] = { p: now, holds: hand.holds, ...(byGrip ? { byGrip } : {}), ...(knockTick !== undefined ? { knockTick } : {}), ...(thrown.record.length > 0 ? { moved: thrown.record } : {}) };
     }
 
     // 3 and 4. Paths, then the free things.

@@ -157,7 +157,7 @@ export interface ThingsSlice {
   /** What happened to the loose things THIS tick, in order. Emptied at the start of the things system's step. (Added by table_builder.) */
   happened: ThingHappening[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
-  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number }>;
+  handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
    * A deal the game has named and the dealer's hands have not begun (rulings B112 and B133): the cards of
    * each seat dealt, the seats in the game's order, and the tick the table was told. Null when no deal

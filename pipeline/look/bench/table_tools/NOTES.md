@@ -128,3 +128,27 @@ it is 19.7 away. That is a ruling to ask of the lead, not a thing to mend unaske
 The five largest, worst first: (1) the rail's leather and its tape; (2) the glass things (bottle,
 glasses, ashtray); (3) the money (paper, print, the pot's make-up); (4) the card backs, if V1's felt
 cards are the target; (5) the felt's evenness. Pass 20 takes the rail and the tape.
+
+## Dec 4, 2026, 4:20 PM MT: ruling B356 (a throw is the hand's last few ticks; the house card laid on the felt)
+
+The lead's ruling B356 (4:07 PM MT), two mends on the table's side.
+
+A release. Before, a thing let go left with the hand's velocity of the last tick alone, clamped only to
+`SIM.maxSpeed` 18 m/s. Now `throwOf` (`src/scenes/table/queries.ts`) keeps the hand's velocity of each of
+its last `HAND.throwTicks` (4) ticks in `world.things.handWas[side].moved` and a release leaves with
+their mean; ticks the record does not hold count as standing still. A tick faster than `HAND.jumpSpeed`
+(18 m/s, which is `SIM.maxSpeed`: a step of 0.30 m in one tick), or not a number, is a jump of the
+tracking: the record is emptied, the release has no speed and no spin. No line of the kit or of
+`config/showcase.json` gives a number for either; 4 ticks are 1/15 s. One line of `src/core/world.ts`
+changed: the things slice's `handWas` gains the optional `moved`.
+
+`layAt` (`src/scenes/table/things.ts`). A flat thing wider than the rail (the house card alone today)
+asked for on the rail, or nearer the rail than its own reach, is laid at the nearest place on the same
+line from the table's middle where the whole of it lies on the felt.
+
+Tests: `tests/table.hand-arrives.test.ts` now 17 (8 new). `tests/table.hands.test.ts` line 248: the
+real hand now moves at its speed for the four ticks before it lets go, where before the speed was set
+on the last tick alone; the numbers it expects are the same. MEASURED: the table's and the hands'
+files 30 passed of 30, 256 tests, 100.88 s; `npx tsc --noEmit` exit 0; the new file against the old
+code 6 failed, 11 passed (of the 8 new tests 6 fail on the old code; the two that pass there are the
+steady sweep and the coming back, which hold on both).
