@@ -78,8 +78,8 @@ describe("loading the built Sal", () => {
     const source = readFileSync("src/scenes/sal/puppet/system.ts", "utf8");
     expect(source.match(/options\.drawer/g)).toHaveLength(2);
     expect(source).toContain("if (options.drawer) {");
-    // Vince and Donnie give no drawer
-    for (const man of ["vince", "donnie"]) expect(readFileSync(`src/scenes/${man}/index.ts`, "utf8")).not.toContain("drawer");
+    // Donnie gives no drawer yet (Vince now wires builtVince() with safe stand-in fallback)
+    for (const man of ["donnie"]) expect(readFileSync(`src/scenes/${man}/index.ts`, "utf8")).not.toContain("drawer");
   });
 });
 

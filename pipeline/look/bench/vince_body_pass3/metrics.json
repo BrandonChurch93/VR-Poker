@@ -1,0 +1,69 @@
+{
+  "code_commit": "a2af77118753bc47ca7596b83580b59cc9eca59a",
+  "film_glb": {
+    "size_bytes": 1857748,
+    "size_mb": 1.772,
+    "triangles": 26084,
+    "draws": 9,
+    "inward_lumps": 0,
+    "open_edges": 0,
+    "animations": 33,
+    "interpolation": "STEP",
+    "head_mount": "vince_head_mount",
+    "standin_head": "vince_standin_head",
+    "morph_targets": 0
+  },
+  "rough_glb": {
+    "size_bytes": 1192796,
+    "size_mb": 1.138,
+    "triangles": 8876,
+    "draws": 9,
+    "inward_lumps": 0,
+    "open_edges": 0,
+    "animations": 33,
+    "interpolation": "STEP",
+    "head_mount": "vince_head_mount",
+    "standin_head": "vince_standin_head",
+    "morph_targets": 0
+  },
+  "determinism": {
+    "first": "038fc079e5139281da29a794fc6b296387b0ee696678e9878d89bae90875578e",
+    "second": "038fc079e5139281da29a794fc6b296387b0ee696678e9878d89bae90875578e",
+    "match": true
+  },
+  "sip_hand_to_head_clearance": {
+    "action": "vince.action.sip.1",
+    "frame": 26,
+    "min_hand_to_head_clearance_m": 0.0323,
+    "min_hand_to_head_clearance_cm": 3.23,
+    "closest_hand_xyz": [
+      0.0171,
+      -0.1934,
+      1.2522
+    ],
+    "closest_head_xyz": [
+      0.0139,
+      -0.162,
+      1.2593
+    ]
+  },
+  "m186_clearances": {
+    "vinceStandingM": 1.8,
+    "fan_hub_xyz": [
+      -0.797,
+      1.916,
+      -0.9
+    ],
+    "fan_lowest_blade_sweep_y_m": 1.8841,
+    "fan_tassel_foot_y_m": 1.7245,
+    "vince_seat_xz": [
+      -0.859,
+      0.0
+    ],
+    "horizontal_distance_seat_to_tassel_m": 0.9021,
+    "vince_seated_crown_y_m": 1.525,
+    "seated_vertical_clearance_below_tassel_m": 0.1995,
+    "standing_vertical_clearance_below_blades_m": 0.0841,
+    "standing_delta_vs_tassel_foot_if_directly_under_m": -0.0755
+  }
+}
