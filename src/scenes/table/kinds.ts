@@ -91,13 +91,16 @@ export const qTurn = (q: Quat, v: Vec3): Vec3 => {
   return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
 };
 export const qUnit = (q: Quat): Quat => {
-  const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  if (!Number.isFinite(q[0]) || !Number.isFinite(q[1]) || !Number.isFinite(q[2]) || !Number.isFinite(q[3])) return [0, 0, 0, 1];
+  const n = Math.hypot(q[0], q[1], q[2], q[3]);
+  if (!Number.isFinite(n) || n < 1e-12) return [0, 0, 0, 1];
   return [q[0] / n, q[1] / n, q[2] / n, q[3] / n];
 };
 /** The turn about the upright axis that a rotation holds. */
 export const yawOf = (q: Quat): number => {
   const f = qTurn(q, [0, 0, 1]);
-  return Math.atan2(f[0], f[2]);
+  const y = Math.atan2(f[0], f[2]);
+  return Number.isFinite(y) ? y : 0;
 };
 /** Lying as it rests: turned about the upright axis, and for a card either face up or face down. */
 export const qLying = (yaw: number, faceUp = true): Quat => {

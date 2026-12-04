@@ -34,6 +34,8 @@ export const SIM = {
   bounceMin: 0.35,
   /** No thing is thrown faster than this, metres a second. */
   maxSpeed: 18,
+  /** Maximum angular speed accepted from external spin inputs, rad/s. */
+  maxSpin: 100,
   /** A knock from another thing faster than this puts a tall thing on its side. */
   tipSpeed: 0.45,
   /** A held thing dipped less than this into a top lies on the top; deeper, it is put outside the side. */
@@ -41,6 +43,31 @@ export const SIM = {
   /** How much of its speed a thing keeps off a wall, a man or the side of the table. */
   wallBounce: 0.25,
 } as const;
+
+/** Replaces non-finite velocity components with 0 and clamps magnitude to `maxSpeed` without overflow or Infinity*0 NaNs. */
+export const clampVelocity = (v: Vec3, maxSpeed: number = SIM.maxSpeed): Vec3 => {
+  const x = Number.isFinite(v[0]) ? v[0] : 0;
+  const y = Number.isFinite(v[1]) ? v[1] : 0;
+  const z = Number.isFinite(v[2]) ? v[2] : 0;
+  const speed = Math.hypot(x, y, z);
+  if (!Number.isFinite(speed)) {
+    const m = Math.max(Math.abs(x), Math.abs(y), Math.abs(z));
+    if (!Number.isFinite(m) || m === 0) return [0, 0, 0];
+    const nx = x / m;
+    const ny = y / m;
+    const nz = z / m;
+    const n = Math.hypot(nx, ny, nz) || 1;
+    return [(nx / n) * maxSpeed, (ny / n) * maxSpeed, (nz / n) * maxSpeed];
+  }
+  if (speed > maxSpeed) {
+    const keep = maxSpeed / speed;
+    return [x * keep, y * keep, z * keep];
+  }
+  return [x, y, z];
+};
+
+/** Replaces non-finite angular velocity components with 0 and caps spin magnitude to `SIM.maxSpin`. */
+export const sanitizeSpin = (w: Vec3): Vec3 => clampVelocity(w, SIM.maxSpin);
 
 export const isFlat = (t: Thing): boolean => kindOf(t.kind).flat;
 export const tipped = (t: Thing): boolean => t.data.tip === true;
@@ -151,10 +178,12 @@ export const supportOf = (list: readonly Thing[], t: Thing): number => groundAt(
  * out of every solid. Dipped a little into a top, it lies on the top; deeper, it is outside the nearest side.
  */
 export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
-  let [x, y, z] = p;
+  let x = Number.isFinite(p[0]) ? p[0] : (p[0] === Infinity ? ROOM.x1 - radius : p[0] === -Infinity ? ROOM.x0 + radius : 0);
+  let y = Number.isFinite(p[1]) ? p[1] : (p[1] === Infinity ? ROOM.ceiling - half : p[1] === -Infinity ? half : TABLE.feltY + half);
+  let z = Number.isFinite(p[2]) ? p[2] : (p[2] === Infinity ? ROOM.z1 - radius : p[2] === -Infinity ? ROOM.z0 + radius : 0);
   x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
   z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
-  y = Math.min(ROOM.ceiling - half, y);
+  y = Math.min(ROOM.ceiling - half, Math.max(half, y));
   for (const m of MEN_SOLIDS) {
     const d = Math.hypot(x - m.x, z - m.z);
     if (d < m.r + radius) {
@@ -164,6 +193,8 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       z = m.z + nz * (m.r + radius);
     }
   }
+  const cx = x;
+  const cz = z;
   const ground = groundAt(x, z);
   if (y - half < ground.y) {
     const deep = ground.y - (y - half);
@@ -175,7 +206,7 @@ export const keepOut = (p: Vec3, half: number, radius: number): Vec3 => {
       x = nx * (TABLE.radius + radius + 1e-6);
       z = nz * (TABLE.radius + radius + 1e-6);
       // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
-      if (insideASolid([x, y, z], half, radius) !== null) { x = p[0]; z = p[2]; y = ground.y + half; }
+      if (insideASolid([x, y, z], half, radius) !== null) { x = cx; z = cz; y = ground.y + half; }
     } else y = ground.y + half;
   }
   return [x, y, z];
@@ -213,9 +244,12 @@ export const thingById = (things: ThingsSlice, id: string): Thing | undefined =>
 
 /** Sets a thing down at rest at a place, by rule: on the top under it and on any flat things there. */
 export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
-  const ground = groundAt(x, z);
-  t.p = [x, 1e9, z];
-  t.q = q;
+  const r = radiusOf(t);
+  const sx = Number.isFinite(x) ? x : (x === Infinity ? ROOM.x1 - r : x === -Infinity ? ROOM.x0 + r : 0);
+  const sz = Number.isFinite(z) ? z : (z === Infinity ? ROOM.z1 - r : z === -Infinity ? ROOM.z0 + r : 0);
+  const ground = groundAt(sx, sz);
+  t.p = [sx, 1e9, sz];
+  t.q = qUnit(q);
   t.v = [0, 0, 0];
   t.w = [0, 0, 0];
   t.heldBy = null;
@@ -284,8 +318,9 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     } else if (was <= TABLE.feltRadius && now > TABLE.feltRadius) {
       const nx = -x / now;
       const nz = -z / now;
-      x = -nx * TABLE.feltRadius;
-      z = -nz * TABLE.feltRadius;
+      const inset = TABLE.feltRadius - SIM.eps;
+      x = -nx * inset;
+      z = -nz * inset;
       bounceOff(t, nx, nz, 0.1);
       touched = "rail";
     }
@@ -373,6 +408,18 @@ const settleTurn = (t: Thing, kind: Kind) => {
 const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
   const kind = kindOf(t.kind);
   const half = halfOf(t);
+  if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) {
+    t.p = keepOut(t.p, half, radiusOf(t));
+  }
+  if (!Number.isFinite(t.q[0]) || !Number.isFinite(t.q[1]) || !Number.isFinite(t.q[2]) || !Number.isFinite(t.q[3])) {
+    t.q = qUnit(t.q);
+  }
+  if (!Number.isFinite(t.v[0]) || !Number.isFinite(t.v[1]) || !Number.isFinite(t.v[2])) {
+    t.v = clampVelocity(t.v, SIM.maxSpeed);
+  }
+  if (!Number.isFinite(t.w[0]) || !Number.isFinite(t.w[1]) || !Number.isFinite(t.w[2])) {
+    t.w = sanitizeSpin(t.w);
+  }
   const top = supportOf(things.list, t);
   const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
   if (onSomething) {
@@ -400,16 +447,12 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number) => {
     const wn = Math.hypot(t.w[0], t.w[1], t.w[2]);
     if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
   }
-  const speed = Math.hypot(t.v[0], t.v[1], t.v[2]);
-  if (speed > SIM.maxSpeed) {
-    const keep = SIM.maxSpeed / speed;
-    t.v = [t.v[0] * keep, t.v[1] * keep, t.v[2] * keep];
-  }
+  t.v = clampVelocity(t.v, SIM.maxSpeed);
   const dx = t.v[0] * h;
   const dy = t.v[1] * h;
   const dz = t.v[2] * h;
   const far = Math.hypot(dx, dy, dz);
-  if (far === 0) return;
+  if (!Number.isFinite(far) || far === 0) return;
   const pieces = Math.max(1, Math.ceil(far / SIM.pieceM));
   for (let i = 0; i < pieces; i++) movePiece(things, t, t.v[0] * h / pieces, t.v[1] * h / pieces, t.v[2] * h / pieces, kind);
 };
@@ -595,9 +638,11 @@ export const letFly = (t: Thing, v: Vec3, w: Vec3 = [0, 0, 0]) => {
   t.heldBy = null;
   t.data.path = false;
   t.where = "air";
-  const speed = Math.hypot(v[0], v[1], v[2]);
-  const keep = speed > SIM.maxSpeed ? SIM.maxSpeed / speed : 1;
-  t.v = [v[0] * keep, v[1] * keep, v[2] * keep];
-  t.w = [w[0], w[1], w[2]];
+  if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) {
+    t.p = keepOut(t.p, halfOf(t), radiusOf(t));
+  }
+  t.q = qUnit(t.q);
+  t.v = clampVelocity(v, SIM.maxSpeed);
+  t.w = sanitizeSpin(w);
   wake(t);
 };
