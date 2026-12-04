@@ -1,0 +1,288 @@
+// THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
+// stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
+// Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import * as THREE from "three";
+import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
+import { faceAt } from "../../../faces/face";
+import { applyFace, type Head } from "../../../faces/head";
+import type { Face, FaceWorld, Performance } from "../../../faces/types";
+import { DONNIE } from "../character";
+import { frameOf, poseOf } from "../../sal/puppet/pose";
+import { performanceAt, type Now } from "./played";
+
+/** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
+export const BREATH_M = DONNIE.idle.breathM;
+/** The bone carrying both arms and the neck (receives shoulders yaw and chest breath). */
+export const CHEST = "chest";
+/** Name of the Phase 4 clean clay stand-in head mesh mounted on `donnie_head_mount`. */
+export const STANDIN_HEAD_NODE = "donnie_standin_head";
+
+interface Track {
+  node: THREE.Object3D;
+  to: "quaternion" | "position" | "scale";
+  times: ArrayLike<number>;
+  values: ArrayLike<number>;
+}
+
+export interface Clip {
+  name: string;
+  steps: number;
+  tracks: Track[];
+}
+
+export interface JoinDonnieOptions {
+  config: ShowcaseConfig;
+  body: THREE.Object3D;
+  animations: readonly THREE.AnimationClip[];
+  /** Optional Phase 5 finished head. Omitted in Phase 4 so `donnie_standin_head` stays on `donnie_head_mount`. */
+  head?: Head;
+  lines?: { get(id: string | null | undefined): Performance | null };
+  stepped?: boolean;
+}
+
+export interface DrawDonnieOptions {
+  play?: { name: string; step: number };
+  face?: Face;
+}
+
+export interface ShownDonnie {
+  now: Now;
+  face: Face;
+  order: string[];
+}
+
+export interface BuiltDonnie {
+  root: THREE.Group;
+  body: Body;
+  head: Head | null;
+  standInHead: THREE.Object3D | null;
+  names: ReadonlySet<string>;
+  clips: ReadonlyMap<string, Clip>;
+  bones: readonly THREE.Object3D[];
+  stepped: boolean;
+  drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawDonnieOptions): ShownDonnie;
+  pose(name: string, step: number): void;
+  dispose(): void;
+}
+
+const _man = new THREE.Quaternion();
+const _back = new THREE.Quaternion();
+const _about = new THREE.Quaternion();
+const _now = new THREE.Quaternion();
+const _parent = new THREE.Quaternion();
+const _want = new THREE.Quaternion();
+const _v = new THREE.Vector3();
+const _a = new THREE.Vector3();
+const _b = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0);
+
+const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
+  const clips = new Map<string, Clip>();
+  for (const a of animations) {
+    const tracks: Track[] = [];
+    let last = 0;
+    for (const t of a.tracks) {
+      const dot = t.name.lastIndexOf(".");
+      const node = root.getObjectByName(t.name.slice(0, dot));
+      const to = t.name.slice(dot + 1);
+      if (!node) throw new Error(`built Donnie: performance ${a.name} moves ${t.name}, not found in body file`);
+      if (to !== "quaternion" && to !== "position" && to !== "scale") {
+        throw new Error(`built Donnie: performance ${a.name} has unsupported channel ${t.name}`);
+      }
+      tracks.push({ node, to, times: t.times, values: t.values });
+      if (t.times.length > 0) last = Math.max(last, t.times[t.times.length - 1]!);
+    }
+    clips.set(a.name, { name: a.name, steps: Math.round(last * stepHz) + 1, tracks });
+  }
+  return clips;
+};
+
+const keyAt = (times: ArrayLike<number>, time: number): number => {
+  let lo = 0;
+  let hi = times.length - 1;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (times[mid]! <= time) lo = mid;
+    else hi = mid - 1;
+  }
+  return lo;
+};
+
+/** Joins Donnie's loaded body GLB (and optional Phase 5 head). Fails loudly if any contract bone/mount is missing. */
+export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
+  const c = options.config;
+  const clock = clockNumbers(c);
+  const k = clock.tickHz / clock.puppetStepHz;
+  const root = new THREE.Group();
+  root.name = "donnie.built";
+  root.add(options.body);
+
+  const body = bodyOf("Donnie", root, { config: c });
+  const chest = options.body.getObjectByName(CHEST);
+  if (!chest) throw new Error(`built Donnie: the body file holds no bone named ${CHEST}`);
+
+  const bones: THREE.Object3D[] = [];
+  options.body.traverse((o) => {
+    if ((o as THREE.Bone).isBone) bones.push(o);
+  });
+  const rest = bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
+  const names: ReadonlySet<string> = new Set(clips.keys());
+
+  const standInHead = options.body.getObjectByName(STANDIN_HEAD_NODE) ?? null;
+  const head = options.head ?? null;
+  if (head) {
+    if (standInHead) standInHead.visible = false;
+    mountHead(body, head);
+  }
+
+  const headRest = new THREE.Quaternion();
+  root.updateMatrixWorld(true);
+  root.getWorldQuaternion(_man);
+  body.head.getWorldQuaternion(headRest).premultiply(_man.invert());
+
+  const pose = (name: string, step: number): void => {
+    for (let i = 0; i < bones.length; i++) {
+      const o = bones[i]!;
+      const r = rest[i]!;
+      o.position.copy(r.p);
+      o.quaternion.copy(r.q);
+      o.scale.copy(r.s);
+    }
+    const clip = clips.get(name);
+    if (!clip) return;
+    const time = (Math.min(Math.max(step, 0), clip.steps - 1) + 0.25) / clock.puppetStepHz;
+    for (const t of clip.tracks) {
+      const at = keyAt(t.times, time);
+      if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
+      else t.node[t.to].fromArray(t.values as number[], at * 3);
+    }
+  };
+
+  const yawOnTop = (bone: THREE.Object3D, yaw: number): void => {
+    root.getWorldQuaternion(_man);
+    _back.copy(_man).invert();
+    _about.setFromAxisAngle(UP, yaw);
+    bone.getWorldQuaternion(_now);
+    _want.copy(_man).multiply(_about).multiply(_back).multiply(_now);
+    if (bone.parent) bone.parent.getWorldQuaternion(_parent);
+    else _parent.identity();
+    bone.quaternion.copy(_parent.invert()).multiply(_want);
+  };
+
+  const riseOnTop = (bone: THREE.Object3D, m: number): void => {
+    root.getWorldQuaternion(_man);
+    _v.copy(UP).applyQuaternion(_man);
+    if (bone.parent) {
+      bone.parent.getWorldQuaternion(_parent);
+      _v.applyQuaternion(_parent.invert());
+      bone.parent.getWorldScale(_a);
+      _v.divide(_a);
+    }
+    bone.position.addScaledVector(_v, m);
+  };
+
+  const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
+    const s = world.men.Donnie;
+    const order: string[] = [];
+    const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
+
+    // 1. Action pose resets every bone and writes the STEP performance frame.
+    pose(now.name, now.step);
+    root.updateMatrixWorld(true);
+    order.push("action");
+
+    // 2. Face / live look / breath calculation.
+    let face = o.face;
+    if (!face) {
+      if (head && head.eyes.left && head.eyes.right) {
+        _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
+      } else {
+        body.mount.getWorldPosition(_v);
+      }
+      body.head.getWorldQuaternion(_now);
+      root.getWorldQuaternion(_man);
+      _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
+      const forward = _a.set(0, 0, 1).applyQuaternion(_want);
+      const up = _b.set(0, 1, 0).applyQuaternion(_want);
+      const told = poseOf(s, tick, world.seed, DONNIE, c);
+      face = faceAt({
+        man: "Donnie",
+        world,
+        tick,
+        config: c,
+        performance: options.lines?.get(s.lineId) ?? null,
+        lastPerformance: options.lines?.get(s.lastLineId) ?? null,
+        seat: { eyes: [_v.x, _v.y, _v.z], forward: [forward.x, forward.y, forward.z], up: [up.x, up.y, up.z] },
+        body: { puff: told.puff, smile: told.smile, brow: told.brow },
+        stepped: man.stepped,
+        head: head?.numbers,
+      });
+    }
+    order.push("faceAt");
+
+    // 3. Apply face (when Phase 5 finished head is mounted) and body look (`neck` + `head`).
+    if (head) {
+      applyFace(head, face);
+      order.push("applyFace");
+    }
+    applyBody(body, face);
+    order.push("applyBody");
+
+    // 4. Shoulders turn and chest breath on top of the performance.
+    yawOnTop(chest, face.shoulders.yaw);
+    order.push("shoulders");
+    riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
+    order.push("breath");
+    root.updateMatrixWorld(true);
+    return { now, face, order };
+  };
+
+  const dispose = (): void => {
+    const mats = new Set<THREE.Material>();
+    root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry?.dispose();
+      if (Array.isArray(mesh.material)) {
+        for (const m of mesh.material) mats.add(m);
+      } else if (mesh.material) {
+        mats.add(mesh.material);
+      }
+    });
+    for (const m of mats) {
+      const rec = m as unknown as Record<string, unknown>;
+      for (const val of Object.values(rec)) {
+        if (val && typeof val === "object" && (val as THREE.Texture).isTexture) {
+          (val as THREE.Texture).dispose();
+        }
+      }
+      m.dispose();
+    }
+    root.parent?.remove(root);
+  };
+
+  const man: BuiltDonnie = {
+    root,
+    body,
+    head,
+    standInHead,
+    names,
+    clips,
+    bones,
+    stepped: options.stepped !== false,
+    drawAt,
+    pose,
+    dispose,
+  };
+  return man;
+};
+
+/** Places Donnie on his seat in the room: hips over (0, 0), floor at y=0, facing +Z in GLB local space. */
+export const seatDonnie = (man: Pick<BuiltDonnie, "root">, c: ShowcaseConfig): void => {
+  const fr = frameOf("Donnie", c);
+  man.root.position.set(fr.seat[0], fr.seat[1], fr.seat[2]);
+  man.root.rotation.set(0, Math.atan2(fr.f[0], fr.f[2]), 0);
+  man.root.updateMatrixWorld(true);
+};

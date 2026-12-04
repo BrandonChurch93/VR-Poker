@@ -1,0 +1,216 @@
+{
+  "about": "Donnie's seated table actions and scripted acts, solved at 15 Hz (config.clock.puppetStepHz) as STEP-keyed animations with zero keys on neck or head (left free for the live look layer per src/faces/CONTRACT.md).",
+  "grips": {
+    "rest":   {"thumb": 0.20, "index": 0.35, "middle": 0.42, "ring": 0.48, "pinky": 0.52},
+    "cards":  {"thumb": 0.55, "index": 0.45, "middle": 0.50, "ring": 0.58, "pinky": 0.62},
+    "pinch":  {"thumb": 0.65, "index": 0.72, "middle": 0.45, "ring": 0.55, "pinky": 0.60},
+    "push":   {"thumb": 0.25, "index": 0.15, "middle": 0.18, "ring": 0.22, "pinky": 0.26},
+    "knock":  {"thumb": 0.65, "index": 0.88, "middle": 0.90, "ring": 0.92, "pinky": 0.92},
+    "glass":  {"thumb": 0.60, "index": 0.75, "middle": 0.78, "ring": 0.78, "pinky": 0.75},
+    "open":   {"thumb": 0.12, "index": 0.10, "middle": 0.12, "ring": 0.15, "pinky": 0.18},
+    "two":    {"thumb": 0.75, "index": 0.08, "middle": 0.10, "ring": 0.88, "pinky": 0.90},
+    "sweep":  {"thumb": 0.35, "index": 0.40, "middle": 0.42, "ring": 0.45, "pinky": 0.48}
+  },
+  "poses": {
+    "home": {
+      "lean": 0.06, "side": 0.0, "twist": 0.0,
+      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
+    },
+    "chain_touch": {
+      "lean": 0.04, "side": -0.02, "twist": 0.04,
+      "L": {"at": [0.185, -0.335, 0.820], "grip": "cards", "roll": -0.30},
+      "R": {"at": [-0.015, -0.175, 1.020], "grip": "pinch", "roll": -0.45}
+    },
+    "drum_up": {
+      "lean": 0.08, "side": 0.02, "twist": -0.03,
+      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.205, -0.335, 0.820], "grip": "open",  "roll": 0.10}
+    },
+    "drum_down": {
+      "lean": 0.08, "side": 0.02, "twist": -0.03,
+      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.205, -0.335, 0.778], "grip": "rest",  "roll": 0.15}
+    },
+    "cards_up": {
+      "lean": 0.12, "side": 0.03, "twist": 0.04,
+      "L": {"at": [0.135, -0.340, 0.940], "grip": "cards", "roll": -0.55},
+      "R": {"at": [-0.065, -0.355, 0.910], "grip": "pinch", "roll": 0.45}
+    },
+    "cards_peek": {
+      "lean": 0.16, "side": -0.02, "twist": 0.06,
+      "L": {"at": [0.115, -0.315, 0.970], "grip": "cards", "roll": -0.60},
+      "R": {"at": [-0.195, -0.330, 0.790], "grip": "rest",  "roll": 0.15}
+    },
+    "money_reach": {
+      "lean": 0.14, "side": -0.03, "twist": 0.06,
+      "L": {"at": [0.205, -0.330, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.025, -0.455, 0.778], "grip": "pinch", "roll": 0.10}
+    },
+    "bet_push": {
+      "lean": 0.22, "side": -0.02, "twist": 0.08,
+      "L": {"at": [0.200, -0.320, 0.830], "grip": "cards", "roll": -0.30},
+      "R": {"at": [0.005, -0.545, 0.776], "grip": "push",  "roll": 0.05}
+    },
+    "raise_push": {
+      "lean": 0.28, "side": -0.04, "twist": 0.10,
+      "L": {"at": [0.195, -0.310, 0.825], "grip": "cards", "roll": -0.30},
+      "R": {"at": [0.015, -0.585, 0.775], "grip": "push",  "roll": 0.05}
+    },
+    "knock_up": {
+      "lean": 0.10, "side": -0.02, "twist": 0.03,
+      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.155, -0.395, 0.845], "grip": "knock", "roll": 0.05}
+    },
+    "knock_hit": {
+      "lean": 0.12, "side": -0.02, "twist": 0.04,
+      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.155, -0.395, 0.774], "grip": "knock", "roll": 0.05}
+    },
+    "fold_toss": {
+      "lean": 0.16, "side": 0.04, "twist": -0.08,
+      "L": {"at": [0.045, -0.515, 0.785], "grip": "open",  "roll": -0.15},
+      "R": {"at": [-0.220, -0.305, 0.785], "grip": "rest",  "roll": 0.15}
+    },
+    "fold_back": {
+      "lean": -0.10, "side": 0.02, "twist": -0.04,
+      "L": {"at": [0.225, -0.265, 0.790], "grip": "rest",  "roll": -0.10},
+      "R": {"at": [-0.225, -0.265, 0.790], "grip": "rest",  "roll": 0.10}
+    },
+    "ask_gesture": {
+      "lean": 0.12, "side": -0.04, "twist": -0.12,
+      "L": {"at": [0.180, -0.355, 0.855], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.175, -0.405, 0.945], "grip": "two",   "roll": 0.20}
+    },
+    "swap_scoop": {
+      "lean": 0.20, "side": 0.02, "twist": -0.05,
+      "L": {"at": [0.145, -0.455, 0.785], "grip": "pinch", "roll": -0.20},
+      "R": {"at": [-0.095, -0.495, 0.778], "grip": "pinch", "roll": 0.15}
+    },
+    "show_lay": {
+      "lean": 0.22, "side": 0.03, "twist": 0.05,
+      "L": {"at": [0.065, -0.510, 0.782], "grip": "open",  "roll": 0.35},
+      "R": {"at": [-0.135, -0.460, 0.782], "grip": "open",  "roll": -0.25}
+    },
+    "pot_reach": {
+      "lean": 0.30, "side": 0.0, "twist": 0.0,
+      "L": {"at": [0.115, -0.575, 0.780], "grip": "sweep", "roll": -0.20},
+      "R": {"at": [-0.115, -0.575, 0.780], "grip": "sweep", "roll": 0.20}
+    },
+    "pot_pull": {
+      "lean": 0.12, "side": 0.0, "twist": 0.0,
+      "L": {"at": [0.125, -0.425, 0.785], "grip": "sweep", "roll": -0.15},
+      "R": {"at": [-0.105, -0.425, 0.785], "grip": "sweep", "roll": 0.15}
+    },
+    "pocket_reach": {
+      "lean": -0.05, "side": 0.06, "twist": 0.08,
+      "L": {"at": [0.195, -0.330, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.215, -0.145, 0.625], "grip": "pinch", "roll": 0.30}
+    },
+    "glass_grab": {
+      "lean": 0.10, "side": -0.05, "twist": -0.08,
+      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.155, -0.455, 0.790], "grip": "glass", "roll": 0.25}
+    },
+    "glass_sip": {
+      "lean": -0.04, "side": -0.02, "twist": -0.04,
+      "L": {"at": [0.195, -0.330, 0.830], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.055, -0.225, 1.165], "grip": "glass", "roll": 0.55}
+    },
+    "lean_back": {
+      "lean": -0.16, "side": 0.03, "twist": 0.06,
+      "L": {"at": [0.220, -0.250, 0.810], "grip": "cards", "roll": -0.25},
+      "R": {"at": [-0.235, -0.240, 0.795], "grip": "rest",  "roll": 0.10}
+    },
+    "laugh_back": {
+      "lean": -0.14, "side": -0.04, "twist": 0.06,
+      "L": {"at": [0.215, -0.280, 0.860], "grip": "cards", "roll": -0.30},
+      "R": {"at": [-0.210, -0.320, 0.865], "grip": "open",  "roll": 0.15}
+    },
+    "laugh_slap": {
+      "lean": 0.14, "side": 0.03, "twist": -0.04,
+      "L": {"at": [0.195, -0.345, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.200, -0.355, 0.775], "grip": "open",  "roll": 0.10}
+    },
+    "lean_player": {
+      "lean": 0.18, "side": 0.08, "twist": 0.18,
+      "L": {"at": [0.215, -0.345, 0.840], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.145, -0.355, 0.790], "grip": "open",  "roll": 0.15}
+    },
+    "look_man": {
+      "lean": 0.08, "side": -0.05, "twist": -0.16,
+      "L": {"at": [0.195, -0.340, 0.835], "grip": "cards", "roll": -0.35},
+      "R": {"at": [-0.215, -0.320, 0.785], "grip": "rest",  "roll": 0.15}
+    },
+    "tell_eager": {
+      "lean": 0.20, "side": 0.02, "twist": 0.05,
+      "L": {"at": [0.155, -0.365, 0.910], "grip": "cards", "roll": -0.45},
+      "R": {"at": [-0.180, -0.355, 0.815], "grip": "rest",  "roll": 0.12}
+    }
+  },
+  "performances": [
+    {"id": "donnie.action.idle-at-the-table.1", "keys": [[0, "home"], [8, "home"], [16, "home"]]},
+    {"id": "donnie.action.idle-at-the-table.2", "keys": [[0, "home"], [6, "chain_touch"], [14, "chain_touch"], [20, "home"]]},
+    {"id": "donnie.action.idle-at-the-table.3", "keys": [[0, "home"], [4, "drum_up"], [7, "drum_down"], [10, "drum_up"], [13, "drum_down"], [18, "home"]]},
+
+    {"id": "donnie.action.look-at-his-cards.1", "keys": [[0, "home"], [6, "cards_up"], [18, "cards_up"], [24, "home"]]},
+    {"id": "donnie.action.look-at-his-cards.2", "keys": [[0, "home"], [5, "cards_peek"], [15, "cards_peek"], [21, "home"]]},
+    {"id": "donnie.action.look-at-his-cards.3", "keys": [[0, "home"], [6, "cards_up"], [12, "cards_peek"], [18, "cards_up"], [24, "home"]]},
+
+    {"id": "donnie.action.push-a-bet.1", "keys": [[0, "home"], [5, "money_reach"], [12, "bet_push"], [16, "bet_push"], [22, "home"]]},
+    {"id": "donnie.action.push-a-bet.2", "keys": [[0, "home"], [4, "money_reach"], [10, "bet_push"], [14, "bet_push"], [20, "home"]]},
+    {"id": "donnie.action.push-a-bet.3", "keys": [[0, "home"], [6, "money_reach"], [13, "raise_push"], [17, "bet_push"], [23, "home"]]},
+
+    {"id": "donnie.action.call.1", "keys": [[0, "home"], [5, "money_reach"], [11, "bet_push"], [15, "bet_push"], [20, "home"]]},
+    {"id": "donnie.action.call.2", "keys": [[0, "home"], [4, "money_reach"], [10, "bet_push"], [18, "home"]]},
+    {"id": "donnie.action.call.3", "keys": [[0, "home"], [6, "money_reach"], [12, "bet_push"], [16, "bet_push"], [22, "home"]]},
+
+    {"id": "donnie.action.raise.1", "keys": [[0, "home"], [5, "money_reach"], [12, "raise_push"], [17, "raise_push"], [24, "home"]]},
+    {"id": "donnie.action.raise.2", "keys": [[0, "home"], [5, "money_reach"], [11, "raise_push"], [16, "bet_push"], [22, "home"]]},
+    {"id": "donnie.action.raise.3", "keys": [[0, "home"], [4, "money_reach"], [10, "raise_push"], [15, "raise_push"], [21, "home"]]},
+
+    {"id": "donnie.action.check.1", "keys": [[0, "home"], [4, "knock_up"], [7, "knock_hit"], [10, "knock_up"], [13, "knock_hit"], [19, "home"]]},
+    {"id": "donnie.action.check.2", "keys": [[0, "home"], [4, "knock_up"], [7, "knock_hit"], [11, "knock_up"], [14, "knock_hit"], [20, "home"]]},
+    {"id": "donnie.action.check.3", "keys": [[0, "home"], [5, "knock_up"], [8, "knock_hit"], [14, "home"]]},
+
+    {"id": "donnie.action.fold.1", "keys": [[0, "home"], [6, "fold_toss"], [12, "fold_back"], [20, "home"]]},
+    {"id": "donnie.action.fold.2", "keys": [[0, "home"], [5, "fold_toss"], [13, "fold_back"], [22, "home"]]},
+    {"id": "donnie.action.fold.3", "keys": [[0, "home"], [7, "fold_toss"], [14, "lean_back"], [22, "home"]]},
+
+    {"id": "donnie.action.ask-for-cards.1", "keys": [[0, "home"], [6, "ask_gesture"], [15, "ask_gesture"], [22, "home"]]},
+    {"id": "donnie.action.ask-for-cards.2", "keys": [[0, "home"], [5, "fold_toss"], [11, "ask_gesture"], [18, "ask_gesture"], [24, "home"]]},
+    {"id": "donnie.action.ask-for-cards.3", "keys": [[0, "home"], [6, "ask_gesture"], [12, "swap_scoop"], [20, "home"]]},
+
+    {"id": "donnie.action.swap-cards.1", "keys": [[0, "home"], [6, "fold_toss"], [12, "swap_scoop"], [18, "cards_up"], [24, "home"]]},
+
+    {"id": "donnie.action.show-his-cards.1", "keys": [[0, "home"], [7, "show_lay"], [17, "show_lay"], [24, "home"]]},
+    {"id": "donnie.action.show-his-cards.2", "keys": [[0, "home"], [6, "show_lay"], [14, "lean_back"], [22, "home"]]},
+    {"id": "donnie.action.show-his-cards.3", "keys": [[0, "home"], [5, "cards_up"], [11, "show_lay"], [18, "show_lay"], [24, "home"]]},
+
+    {"id": "donnie.action.pull-in-the-pot.1", "keys": [[0, "home"], [7, "pot_reach"], [15, "pot_pull"], [22, "home"]]},
+    {"id": "donnie.action.pull-in-the-pot.2", "keys": [[0, "home"], [6, "pot_reach"], [14, "pot_pull"], [21, "home"]]},
+    {"id": "donnie.action.pull-in-the-pot.3", "keys": [[0, "home"], [7, "pot_reach"], [13, "pot_pull"], [18, "pot_pull"], [24, "home"]]},
+
+    {"id": "donnie.action.top-up-his-money.1", "keys": [[0, "home"], [6, "pocket_reach"], [13, "money_reach"], [20, "home"]]},
+
+    {"id": "donnie.action.sip.1", "keys": [[0, "home"], [6, "glass_grab"], [14, "glass_sip"], [22, "glass_sip"], [29, "glass_grab"], [35, "home"]]},
+    {"id": "donnie.action.sip.2", "keys": [[0, "home"], [5, "glass_grab"], [13, "glass_sip"], [20, "glass_sip"], [27, "glass_grab"], [33, "home"]]},
+    {"id": "donnie.action.sip.3", "keys": [[0, "home"], [6, "glass_grab"], [15, "glass_sip"], [24, "glass_sip"], [31, "glass_grab"], [37, "home"]]},
+
+    {"id": "donnie.action.lean-back.1", "keys": [[0, "home"], [8, "lean_back"], [20, "lean_back"], [28, "home"]]},
+    {"id": "donnie.action.lean-back.2", "keys": [[0, "home"], [7, "lean_back"], [16, "chain_touch"], [24, "home"]]},
+    {"id": "donnie.action.lean-back.3", "keys": [[0, "home"], [9, "lean_back"], [22, "lean_back"], [30, "home"]]},
+
+    {"id": "donnie.action.laugh.1", "keys": [[0, "home"], [5, "laugh_back"], [10, "laugh_slap"], [15, "laugh_back"], [20, "laugh_slap"], [26, "home"]]},
+    {"id": "donnie.action.laugh.2", "keys": [[0, "home"], [4, "laugh_back"], [9, "laugh_slap"], [15, "laugh_back"], [22, "home"]]},
+    {"id": "donnie.action.laugh.3", "keys": [[0, "home"], [6, "laugh_back"], [12, "laugh_slap"], [18, "laugh_back"], [24, "home"]]},
+
+    {"id": "donnie.action.look-at-the-player.1", "keys": [[0, "home"], [6, "lean_player"], [16, "lean_player"], [22, "home"]]},
+    {"id": "donnie.action.look-at-another-man.1", "keys": [[0, "home"], [6, "look_man"], [15, "look_man"], [21, "home"]]},
+    {"id": "donnie.action.his-tell.1", "keys": [[0, "home"], [5, "tell_eager"], [11, "drum_up"], [15, "tell_eager"], [22, "home"]]},
+
+    {"id": "donnie.act.B13.02.1", "keys": [[0, "home"], [5, "laugh_back"], [10, "laugh_slap"], [16, "laugh_back"], [22, "home"]]},
+    {"id": "donnie.act.C6.04.1",  "keys": [[0, "home"], [5, "laugh_back"], [11, "laugh_slap"], [17, "laugh_back"], [23, "home"]]},
+    {"id": "donnie.act.D2.78.1",  "keys": [[0, "home"], [5, "laugh_back"], [10, "laugh_slap"], [15, "laugh_back"], [21, "laugh_slap"], [27, "home"]]}
+  ]
+}
