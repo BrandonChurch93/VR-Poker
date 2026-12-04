@@ -2802,6 +2802,17 @@ def apply_pass19_step3_rest_sculpt(H):
         w_bulb_x = _sm(0.003, 0.009, ax) * (1.0 - _sm(0.014, 0.023, ax))
         Q[:, 0] += np.sign(x) * 0.0012 * w_bulb_x * w_cap_z * _sm(-0.036, -0.048, y)
 
+        # --- Step 3(c): Widen short mouth & extend corners smoothly back along cheek ---
+        w_mz = _sm(-0.092, -0.078, z) * (1.0 - _sm(-0.060, -0.048, z))
+        w_my = 1.0 - _sm(-0.016, 0.004, y)
+        w_mx = _sm(0.004, 0.026, ax) * (1.0 - _sm(0.042, 0.068, ax))
+        w_mouth = w_mz * w_my * w_mx
+        # Widen mouth ~5.5 mm per side (~11 mm total)
+        Q[:, 0] += np.sign(x) * 0.0055 * w_mouth
+        # Set outer corners gently back along the cheek contour (+Y = back) for P1 side profile
+        w_cor = _sm(0.020, 0.032, ax) * (1.0 - _sm(0.046, 0.068, ax)) * _sm(-0.084, -0.074, z) * (1.0 - _sm(-0.062, -0.052, z)) * w_my
+        Q[:, 1] += 0.0028 * w_cor
+
         return Q
 
     V = H["verts"].copy()
