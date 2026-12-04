@@ -1,7 +1,7 @@
 // Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
 // Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
 import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
-import type { Ctx, Inputs, System, World } from "../core/world";
+import type { Ctx, FrameInfo, Inputs, Stage, System, World } from "../core/world";
 import type { HookLine, ManName, TableView } from "../game/events";
 import type { NightTalk } from "../talk/adapter";
 import { MOMENT } from "../talk/data";
@@ -128,6 +128,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let soundCursor = 0;
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
+  let drawer: {
+    draw(
+      world: Readonly<World>,
+      frame: FrameInfo,
+      liveState: Readonly<ShopEngine["menu"]>,
+      liveNonPotDollars: number,
+    ): void;
+  } | null = null;
 
   const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
     if (eventCursor >= engine.raisedEvents.length) return;
@@ -231,6 +239,15 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
       soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    async build(stage: Stage, ctx: Ctx): Promise<void> {
+      const { buildShopScene } = await import("./draw3d");
+      drawer = buildShopScene(stage, ctx);
+    },
+    draw(world: Readonly<World>, frame: FrameInfo): void {
+      if (drawer) {
+        drawer.draw(world, frame, engine.menu, engine.availableDollars);
+      }
     },
   };
 };

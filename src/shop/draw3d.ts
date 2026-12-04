@@ -1,0 +1,771 @@
+// Live 3D house card & bench prop renderer for Phase 6 shop (browser-only, loaded by shopSystem.build).
+// Uses MeshStandardMaterial so the laminated house card and 3D miniature props receive Join 37's live
+// tungsten lamp, bounce, neon, fill (src/world/lights.ts) and G3 grade (src/world/look.ts).
+import * as THREE from "three";
+import type { ShowcaseConfig } from "../core/config";
+import type { Ctx, FrameInfo, Stage, World } from "../core/world";
+import { TABLE } from "../scenes/table/layout";
+import type { ShopCategory, ShopItemId } from "./catalog";
+import {
+  getExpandedDetailView,
+  getVisibleTiles,
+  type HouseCardState,
+} from "./menu";
+import { buildShopPropMesh } from "./props3d";
+
+// Exact physical dimensions of house_card from src/scenes/table/kinds.ts (0.19 m x 0.125 m).
+const CARD_WIDTH_M = 0.19;
+const CARD_HEIGHT_M = 0.125;
+const CARD_THICKNESS_M = 0.0016;
+
+// Repriced items get Sal's hand-corrected blue pen price next to the struck typewriter price (kit/13-SHOP.md §3).
+const OLD_PRICE: Partial<Record<ShopItemId, number>> = {
+  whiskey_bottle: 15,
+  beer: 8,
+  darts: 15,
+  camera: 35,
+  boombox: 45,
+  flare: 15,
+  extinguisher: 35,
+  tonic: 25,
+};
+
+// Calibrated for Join 37's overhead lamp + G3 [1.13, 0.93, 0.93] + ACES:
+// keeps red channel < 245 even when the card lies flat (N.L = 1.0) directly under the lamp.
+const PALETTE = {
+  cardBg: "#c4b28d",
+  tileBg: "#bca985",
+  tileBorder: "#8c7654",
+  crimson: "#841715",
+  crimsonDark: "#62100e",
+  ink: "#1c130d",
+  inkMuted: "#4e3c2c",
+  penBlue: "#0c2464",
+  struckFill: "#a59070",
+  struckBorder: "#705a3e",
+  struckText: "#443524",
+  backFill: "#bca985",
+  creamText: "#dbd0b6",
+  coffeeRing: "rgba(116, 76, 38, 0.16)",
+} as const;
+
+const roundRect = (
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+): void => {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+};
+
+const drawCoffeeRing = (ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number): void => {
+  ctx.save();
+  ctx.strokeStyle = PALETTE.coffeeRing;
+  ctx.lineWidth = r * 0.11;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = r * 0.04;
+  ctx.strokeStyle = "rgba(138, 92, 48, 0.09)";
+  ctx.beginPath();
+  ctx.arc(cx + r * 0.06, cy - r * 0.04, r * 0.92, 0.4, Math.PI * 1.7);
+  ctx.stroke();
+  ctx.restore();
+};
+
+/** Draws a crisp miniature clay-style illustration of a shop item centered in (cx, cy) with size s. */
+const drawItemIcon = (
+  ctx: CanvasRenderingContext2D,
+  id: ShopItemId,
+  cx: number,
+  cy: number,
+  s: number,
+): void => {
+  ctx.save();
+  ctx.translate(cx, cy);
+  const stroke = "#2b1c12";
+  ctx.lineWidth = Math.max(1.5, s * 0.025);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+
+  // Soft ground shadow oval
+  ctx.fillStyle = "rgba(60, 42, 24, 0.14)";
+  ctx.beginPath();
+  ctx.ellipse(0, s * 0.34, s * 0.28, s * 0.07, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  switch (id) {
+    case "lighter": {
+      ctx.fillStyle = "#c98b32";
+      roundRect(ctx, -s * 0.16, -s * 0.10, s * 0.32, s * 0.40, s * 0.04);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#9e251e";
+      ctx.fillRect(-s * 0.15, s * 0.04, s * 0.30, s * 0.12);
+      ctx.fillStyle = "#d9c298";
+      ctx.fillRect(-s * 0.16, -s * 0.24, s * 0.10, s * 0.14);
+      ctx.strokeRect(-s * 0.16, -s * 0.24, s * 0.10, s * 0.14);
+      // Flame
+      ctx.fillStyle = "#e67e22";
+      ctx.beginPath();
+      ctx.moveTo(s * 0.02, -s * 0.10);
+      ctx.quadraticCurveTo(s * 0.12, -s * 0.22, s * 0.02, -s * 0.34);
+      ctx.quadraticCurveTo(-s * 0.08, -s * 0.22, s * 0.02, -s * 0.10);
+      ctx.fill();
+      break;
+    }
+    case "whiskey_bottle": {
+      ctx.fillStyle = "#8c3f18";
+      roundRect(ctx, -s * 0.16, -s * 0.08, s * 0.32, s * 0.40, s * 0.04);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillRect(-s * 0.06, -s * 0.28, s * 0.12, s * 0.20);
+      ctx.strokeRect(-s * 0.06, -s * 0.28, s * 0.12, s * 0.20);
+      ctx.fillStyle = "#2c1e16";
+      ctx.fillRect(-s * 0.07, -s * 0.34, s * 0.14, s * 0.07);
+      ctx.fillStyle = "#efe0c4";
+      ctx.fillRect(-s * 0.12, s * 0.02, s * 0.24, s * 0.18);
+      ctx.strokeRect(-s * 0.12, s * 0.02, s * 0.24, s * 0.18);
+      break;
+    }
+    case "glass": {
+      ctx.fillStyle = "#d8c8ae";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.17, -s * 0.22);
+      ctx.lineTo(s * 0.17, -s * 0.22);
+      ctx.lineTo(s * 0.13, s * 0.30);
+      ctx.lineTo(-s * 0.13, s * 0.30);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#c87424";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.15, 0);
+      ctx.lineTo(s * 0.15, 0);
+      ctx.lineTo(s * 0.13, s * 0.28);
+      ctx.lineTo(-s * 0.13, s * 0.28);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#efe5d4";
+      ctx.fillRect(-s * 0.09, s * 0.05, s * 0.09, s * 0.09);
+      ctx.fillRect(s * 0.02, s * 0.10, s * 0.08, s * 0.08);
+      break;
+    }
+    case "beer": {
+      ctx.fillStyle = "#7a3b18";
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.05, -s * 0.34);
+      ctx.lineTo(s * 0.05, -s * 0.34);
+      ctx.lineTo(s * 0.07, -s * 0.12);
+      ctx.lineTo(s * 0.14, 0);
+      ctx.lineTo(s * 0.14, s * 0.32);
+      ctx.lineTo(-s * 0.14, s * 0.32);
+      ctx.lineTo(-s * 0.14, 0);
+      ctx.lineTo(-s * 0.07, -s * 0.12);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#e8d7b8";
+      ctx.fillRect(-s * 0.11, s * 0.05, s * 0.22, s * 0.16);
+      ctx.strokeRect(-s * 0.11, s * 0.05, s * 0.22, s * 0.16);
+      break;
+    }
+    case "dice": {
+      const drawDie = (dx: number, dy: number, pips: [number, number][]) => {
+        ctx.fillStyle = "#b52520";
+        roundRect(ctx, dx - s * 0.14, dy - s * 0.14, s * 0.28, s * 0.28, s * 0.04);
+        ctx.fill();
+        ctx.strokeStyle = stroke;
+        ctx.stroke();
+        ctx.fillStyle = "#f2e7d0";
+        for (const [px, py] of pips) {
+          ctx.beginPath();
+          ctx.arc(dx + px * s * 0.07, dy + py * s * 0.07, s * 0.026, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+      drawDie(-s * 0.14, -s * 0.02, [[-1, -1], [0, 0], [1, 1]]);
+      drawDie(s * 0.14, s * 0.08, [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]);
+      break;
+    }
+    case "peanuts": {
+      ctx.fillStyle = "#8a4822";
+      ctx.beginPath();
+      ctx.arc(0, s * 0.04, s * 0.26, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#d9ad68";
+      for (const [px, py] of [[-0.14, 0.0], [0, -0.04], [0.14, 0.0], [-0.07, -0.10], [0.08, -0.09]]) {
+        ctx.beginPath();
+        ctx.ellipse(px * s, py * s, s * 0.09, s * 0.045, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      break;
+    }
+    case "tonic": {
+      ctx.fillStyle = "#1f7a3e";
+      roundRect(ctx, -s * 0.18, -s * 0.10, s * 0.36, s * 0.42, s * 0.05);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillRect(-s * 0.06, -s * 0.24, s * 0.12, s * 0.14);
+      ctx.strokeRect(-s * 0.06, -s * 0.24, s * 0.12, s * 0.14);
+      ctx.fillStyle = "#c89a38";
+      ctx.fillRect(-s * 0.08, -s * 0.32, s * 0.16, s * 0.09);
+      ctx.strokeRect(-s * 0.08, -s * 0.32, s * 0.16, s * 0.09);
+      ctx.fillStyle = "#ead9b8";
+      ctx.fillRect(-s * 0.13, -s * 0.02, s * 0.26, s * 0.26);
+      ctx.strokeRect(-s * 0.13, -s * 0.02, s * 0.26, s * 0.26);
+      ctx.fillStyle = "#c98b2c";
+      ctx.fillRect(-s * 0.12, -s * 0.01, s * 0.24, s * 0.06);
+      ctx.fillStyle = stroke;
+      ctx.font = `bold ${Math.round(s * 0.085)}px 'Courier New', monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CROWN", 0, s * 0.11);
+      ctx.fillText("TONIC", 0, s * 0.19);
+      break;
+    }
+    case "boombox": {
+      ctx.strokeStyle = stroke;
+      // Handle
+      ctx.lineWidth = Math.max(2, s * 0.04);
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.22, -s * 0.14);
+      ctx.lineTo(-s * 0.22, -s * 0.26);
+      ctx.lineTo(s * 0.22, -s * 0.26);
+      ctx.lineTo(s * 0.22, -s * 0.14);
+      ctx.stroke();
+      ctx.lineWidth = Math.max(1.5, s * 0.025);
+      // Chassis
+      ctx.fillStyle = "#5c5650";
+      roundRect(ctx, -s * 0.34, -s * 0.14, s * 0.68, s * 0.42, s * 0.04);
+      ctx.fill();
+      ctx.stroke();
+      // Dial bar
+      ctx.fillStyle = "#221e1b";
+      ctx.fillRect(-s * 0.26, -s * 0.09, s * 0.52, s * 0.08);
+      // Dual speakers
+      for (const sx of [-s * 0.20, s * 0.20]) {
+        ctx.fillStyle = "#1c1917";
+        ctx.beginPath();
+        ctx.arc(sx, s * 0.12, s * 0.11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#8c867e";
+        ctx.beginPath();
+        ctx.arc(sx, s * 0.12, s * 0.04, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Cassette deck
+      ctx.fillStyle = "#d8a832";
+      ctx.fillRect(-s * 0.07, s * 0.04, s * 0.14, s * 0.15);
+      ctx.strokeRect(-s * 0.07, s * 0.04, s * 0.14, s * 0.15);
+      break;
+    }
+    case "extinguisher": {
+      ctx.fillStyle = "#b8221e";
+      roundRect(ctx, -s * 0.14, -s * 0.16, s * 0.28, s * 0.48, s * 0.08);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#c49535";
+      ctx.fillRect(-s * 0.04, -s * 0.28, s * 0.08, s * 0.12);
+      ctx.strokeRect(-s * 0.04, -s * 0.28, s * 0.08, s * 0.12);
+      ctx.fillStyle = "#e8dcc2";
+      ctx.fillRect(-s * 0.10, -s * 0.02, s * 0.20, s * 0.22);
+      ctx.strokeRect(-s * 0.10, -s * 0.02, s * 0.20, s * 0.22);
+      break;
+    }
+    case "camera": {
+      ctx.fillStyle = "#2b2623";
+      roundRect(ctx, -s * 0.26, -s * 0.20, s * 0.52, s * 0.38, s * 0.05);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      ctx.fillStyle = "#9a968e";
+      ctx.beginPath();
+      ctx.arc(0, -s * 0.02, s * 0.11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#182830";
+      ctx.beginPath();
+      ctx.arc(0, -s * 0.02, s * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#e3d6be";
+      ctx.fillRect(-s * 0.14, s * 0.18, s * 0.28, s * 0.16);
+      ctx.strokeRect(-s * 0.14, s * 0.18, s * 0.28, s * 0.16);
+      break;
+    }
+    case "ball": {
+      ctx.fillStyle = "#d97378";
+      ctx.beginPath();
+      ctx.arc(0, s * 0.02, s * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      break;
+    }
+    case "darts": {
+      for (const dx of [-0.14, 0, 0.14]) {
+        ctx.strokeStyle = stroke;
+        ctx.beginPath();
+        ctx.moveTo(dx * s, -s * 0.22);
+        ctx.lineTo(dx * s + s * 0.04, s * 0.28);
+        ctx.stroke();
+        ctx.fillStyle = "#b82420";
+        ctx.fillRect(dx * s - s * 0.05, -s * 0.26, s * 0.10, s * 0.12);
+        ctx.strokeRect(dx * s - s * 0.05, -s * 0.26, s * 0.10, s * 0.12);
+      }
+      break;
+    }
+    default: {
+      ctx.fillStyle = "#9c6d48";
+      roundRect(ctx, -s * 0.16, -s * 0.16, s * 0.32, s * 0.38, s * 0.05);
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+      break;
+    }
+  }
+  ctx.restore();
+};
+
+const drawPrice = (
+  ctx: CanvasRenderingContext2D,
+  itemId: ShopItemId,
+  price: number,
+  x: number,
+  y: number,
+  fontPx: number,
+  align: CanvasTextAlign = "right",
+): void => {
+  const oldP = OLD_PRICE[itemId];
+  ctx.save();
+  ctx.textBaseline = "middle";
+  if (oldP !== undefined) {
+    const newText = `$${price}`;
+    const oldText = `$${oldP}`;
+    ctx.font = `bold italic ${Math.round(fontPx * 1.04)}px Georgia, serif`;
+    const newW = ctx.measureText(newText).width;
+    ctx.font = `bold ${Math.round(fontPx * 0.88)}px 'Courier New', monospace`;
+    const oldW = ctx.measureText(oldText).width;
+    const gap = fontPx * 0.32;
+
+    const oldX = align === "right" ? x - newW - gap : x;
+    const newX = align === "right" ? x : x + oldW + gap;
+
+    ctx.textAlign = align === "right" ? "right" : "left";
+    ctx.fillStyle = PALETTE.inkMuted;
+    ctx.fillText(oldText, align === "right" ? x - newW - gap : oldX, y);
+    // Blue pen strike through old price
+    const strikeX0 = align === "right" ? oldX - oldW - 2 : oldX - 2;
+    const strikeX1 = align === "right" ? oldX + 2 : oldX + oldW + 2;
+    ctx.strokeStyle = PALETTE.penBlue;
+    ctx.lineWidth = Math.max(1.8, fontPx * 0.09);
+    ctx.beginPath();
+    ctx.moveTo(strikeX0, y + fontPx * 0.12);
+    ctx.lineTo(strikeX1, y - fontPx * 0.16);
+    ctx.stroke();
+
+    ctx.font = `bold italic ${Math.round(fontPx * 1.04)}px Georgia, serif`;
+    ctx.fillStyle = PALETTE.penBlue;
+    ctx.textAlign = align === "right" ? "right" : "left";
+    ctx.fillText(newText, newX, y - fontPx * 0.03);
+  } else {
+    ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
+    ctx.fillStyle = PALETTE.ink;
+    ctx.textAlign = align;
+    ctx.fillText(`$${price}`, x, y);
+  }
+  ctx.restore();
+};
+
+/** Renders the live house card UI onto a 2D canvas from HouseCardState + non-pot dollars. */
+export const renderHouseCardCanvas = (
+  canvas: HTMLCanvasElement,
+  state: Readonly<HouseCardState>,
+  playerNonPotDollars: number,
+  cfg: ShowcaseConfig,
+): void => {
+  const w = canvas.width;
+  const h = canvas.height;
+  const ctx = canvas.getContext("2d")!;
+
+  // Card stock background
+  ctx.fillStyle = PALETTE.cardBg;
+  ctx.fillRect(0, 0, w, h);
+
+  // Subtle paper grain speckles (deterministic)
+  ctx.fillStyle = "rgba(80, 56, 32, 0.035)";
+  for (let i = 0; i < 160; i++) {
+    const gx = ((i * 733) % 997) / 997 * w;
+    const gy = ((i * 419) % 991) / 991 * h;
+    ctx.fillRect(gx, gy, 2, 2);
+  }
+
+  // Double crimson diner border
+  const padOut = Math.round(w * 0.02);
+  const padIn = Math.round(w * 0.032);
+  ctx.strokeStyle = PALETTE.crimson;
+  ctx.lineWidth = Math.max(3, w * 0.0055);
+  roundRect(ctx, padOut, padOut, w - padOut * 2, h - padOut * 2, w * 0.018);
+  ctx.stroke();
+  ctx.lineWidth = Math.max(1.5, w * 0.0024);
+  roundRect(ctx, padIn, padIn, w - padIn * 2, h - padIn * 2, w * 0.012);
+  ctx.stroke();
+
+  if (state.view === "detail") {
+    const detail = getExpandedDetailView(state, playerNonPotDollars, cfg);
+    if (detail) {
+      drawCoffeeRing(ctx, w * 0.14, h * 0.80, w * 0.10);
+
+      // Left large item tile
+      const tileX = w * 0.06;
+      const tileY = h * 0.10;
+      const tileW = w * 0.36;
+      const tileH = h * 0.80;
+      ctx.fillStyle = PALETTE.tileBg;
+      roundRect(ctx, tileX, tileY, tileW, tileH, w * 0.018);
+      ctx.fill();
+      ctx.strokeStyle = PALETTE.tileBorder;
+      ctx.lineWidth = Math.max(2, w * 0.003);
+      ctx.stroke();
+      drawItemIcon(ctx, detail.id, tileX + tileW / 2, tileY + tileH / 2, Math.min(tileW, tileH) * 0.78);
+
+      // Right info column
+      const rx = w * 0.46;
+      const rw = w * 0.48;
+      ctx.fillStyle = PALETTE.ink;
+      ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(detail.name, rx, h * 0.20, rw);
+
+      // Thin divider
+      ctx.strokeStyle = PALETTE.tileBorder;
+      ctx.lineWidth = Math.max(1.5, w * 0.002);
+      ctx.beginPath();
+      ctx.moveTo(rx, h * 0.27);
+      ctx.lineTo(rx + rw, h * 0.27);
+      ctx.stroke();
+
+      // Price
+      drawPrice(ctx, detail.id, detail.price, rx, h * 0.37, Math.round(w * 0.044), "left");
+
+      // BUY button
+      const btnH = h * 0.17;
+      const buyY = h * 0.50;
+      if (detail.canBuy) {
+        ctx.fillStyle = PALETTE.crimson;
+        roundRect(ctx, rx, buyY, rw, btnH, w * 0.016);
+        ctx.fill();
+        ctx.strokeStyle = PALETTE.crimsonDark;
+        ctx.lineWidth = Math.max(2, w * 0.003);
+        ctx.stroke();
+        ctx.fillStyle = PALETTE.creamText;
+        ctx.font = `bold ${Math.round(w * 0.040)}px 'Courier New', monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("BUY", rx + rw / 2, buyY + btnH / 2);
+      } else {
+        ctx.fillStyle = PALETTE.struckFill;
+        roundRect(ctx, rx, buyY, rw, btnH, w * 0.016);
+        ctx.fill();
+        ctx.strokeStyle = PALETTE.struckBorder;
+        ctx.lineWidth = Math.max(2, w * 0.003);
+        ctx.stroke();
+        ctx.fillStyle = PALETTE.struckText;
+        ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("BUY", rx + rw / 2, buyY + btnH / 2);
+        // Clear crimson strikethrough across BUY button
+        ctx.strokeStyle = PALETTE.crimson;
+        ctx.lineWidth = Math.max(3, w * 0.006);
+        ctx.beginPath();
+        ctx.moveTo(rx + rw * 0.08, buyY + btnH * 0.54);
+        ctx.lineTo(rx + rw * 0.92, buyY + btnH * 0.46);
+        ctx.stroke();
+      }
+
+      // BACK button
+      const backY = h * 0.72;
+      ctx.fillStyle = PALETTE.backFill;
+      roundRect(ctx, rx, backY, rw, btnH, w * 0.016);
+      ctx.fill();
+      ctx.strokeStyle = PALETTE.ink;
+      ctx.lineWidth = Math.max(2, w * 0.0032);
+      ctx.stroke();
+      ctx.fillStyle = PALETTE.ink;
+      ctx.font = `bold ${Math.round(w * 0.038)}px 'Courier New', monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("BACK", rx + rw / 2, backY + btnH / 2);
+      return;
+    }
+  }
+
+  // ---- Grid view: 3 category tabs across top + 3x2 item tiles ----
+  drawCoffeeRing(ctx, w * 0.84, h * 0.34, w * 0.11);
+
+  const cats = cfg.shop.categories as readonly ShopCategory[];
+  const tabPadX = w * 0.055;
+  const tabGap = w * 0.02;
+  const tabW = (w - tabPadX * 2 - tabGap * (cats.length - 1)) / cats.length;
+  const tabY = h * 0.068;
+  const tabH = h * 0.115;
+
+  cats.forEach((cat, idx) => {
+    const tx = tabPadX + idx * (tabW + tabGap);
+    const active = cat === state.category;
+    ctx.fillStyle = active ? PALETTE.crimson : PALETTE.cardBg;
+    roundRect(ctx, tx, tabY, tabW, tabH, w * 0.014);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.crimson;
+    ctx.lineWidth = Math.max(2, w * 0.003);
+    ctx.stroke();
+    ctx.fillStyle = active ? PALETTE.creamText : PALETTE.ink;
+    ctx.font = `bold ${Math.round(w * 0.025)}px 'Courier New', monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(cat, tx + tabW / 2, tabY + tabH / 2, tabW * 0.92);
+  });
+
+  const tiles = getVisibleTiles(state, playerNonPotDollars, cfg);
+  const cols = 3;
+  const rows = 2;
+  const gridX = w * 0.055;
+  const gridY = h * 0.22;
+  const gridW = w - gridX * 2;
+  const gridH = h * 0.72;
+  const gapX = w * 0.022;
+  const gapY = h * 0.032;
+  const cellW = (gridW - gapX * (cols - 1)) / cols;
+  const cellH = (gridH - gapY * (rows - 1)) / rows;
+
+  tiles.slice(0, cols * rows).forEach((tile, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const x = gridX + col * (cellW + gapX);
+    const y = gridY + row * (cellH + gapY);
+
+    ctx.fillStyle = PALETTE.tileBg;
+    roundRect(ctx, x, y, cellW, cellH, w * 0.014);
+    ctx.fill();
+    ctx.strokeStyle = PALETTE.tileBorder;
+    ctx.lineWidth = Math.max(1.5, w * 0.0024);
+    ctx.stroke();
+
+    drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.42, Math.min(cellW, cellH) * 0.70);
+    drawPrice(ctx, tile.id, tile.price, x + cellW - w * 0.014, y + cellH - h * 0.036, Math.round(w * 0.026), "right");
+  });
+};
+
+export interface ShopBenchOverride {
+  cardState?: HouseCardState;
+  playerNonPotDollars?: number;
+  /** Optional custom world position [x, y, z] and Euler rotation [rx, ry, rz] for the house card. */
+  cardPose?: { p: [number, number, number]; rot: [number, number, number] } | null;
+  /** Show the 3D miniature shop props showcase on the table felt. */
+  showProps?: boolean;
+  /** Hide hands/stand-in clutter on the table for clean prop/card inspection. */
+  hideTableCards?: boolean;
+}
+
+export interface ShopSceneDrawer {
+  draw(
+    world: Readonly<World>,
+    frame: FrameInfo,
+    liveState: Readonly<HouseCardState>,
+    liveNonPotDollars: number,
+  ): void;
+}
+
+const isShopBenchQuery = (): boolean =>
+  typeof window !== "undefined" && new URLSearchParams(window.location.search).get("shopbench") === "1";
+
+/** Curated three-row tabletop layout of 12 3D miniature shop props on a lit PBR felt tray under Join 37's lamp. */
+const BENCH_MAT_Y = TABLE.feltY + 0.036;
+const BENCH_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; yaw: number }[] = [
+  // Back row (tall props)
+  { id: "extinguisher", x: -0.20, z: -0.075, yaw: 0.28 },
+  { id: "boombox", x: -0.04, z: -0.085, yaw: 0.08 },
+  { id: "tonic", x: 0.11, z: -0.075, yaw: -0.18 },
+  { id: "hairspray", x: 0.21, z: -0.065, yaw: 0.22 },
+  // Middle row (medium props)
+  { id: "flare", x: -0.18, z: 0.025, yaw: 0.18 },
+  { id: "ball", x: -0.07, z: 0.025, yaw: 0.0 },
+  { id: "camera", x: 0.04, z: 0.015, yaw: -0.14 },
+  { id: "firecrackers", x: 0.18, z: 0.005, yaw: -0.12 },
+  // Front row (small & low tabletop props)
+  { id: "bottle_rocket", x: -0.18, z: 0.115, yaw: -0.10 },
+  { id: "quarters", x: -0.05, z: 0.105, yaw: 0.10 },
+  { id: "clippers", x: 0.07, z: 0.105, yaw: 0.35 },
+  { id: "darts", x: 0.19, z: 0.125, yaw: -0.22 },
+];
+
+export const buildShopScene = (stage: Stage, ctx: Ctx): ShopSceneDrawer => {
+  const cfg = ctx.config;
+  const group = new THREE.Group();
+  group.name = "shop.scene";
+  stage.root.add(group);
+
+  // Offscreen canvas for the laminated house card face (1024x674 at film/preview, 512x337 at rough).
+  const pxW = stage.tier === "rough" ? 512 : 1024;
+  const pxH = Math.round(pxW * (CARD_HEIGHT_M / CARD_WIDTH_M));
+  const canvas = document.createElement("canvas");
+  canvas.width = pxW;
+  canvas.height = pxH;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = stage.tier === "rough" ? 2 : 8;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+
+  // Laminated card stock PBR material: responds genuinely to Join 37's lights & G3 grade.
+  const cardFaceMat = new THREE.MeshStandardMaterial({
+    map: tex,
+    roughness: 0.72,
+    metalness: 0.0,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  const cardEdgeMat = new THREE.MeshStandardMaterial({
+    color: 0xd8c8a8,
+    roughness: 0.72,
+    metalness: 0.0,
+  });
+
+  // Card mesh: top face (+Y) carries the printed menu texture; sides & bottom are card stock.
+  const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  const cardMesh = new THREE.Mesh(cardGeo, [
+    cardEdgeMat,
+    cardEdgeMat,
+    cardFaceMat,
+    cardEdgeMat,
+    cardEdgeMat,
+    cardEdgeMat,
+  ]);
+  cardMesh.name = "shop.house-card.lit";
+  cardMesh.castShadow = true;
+  cardMesh.receiveShadow = true;
+  cardMesh.visible = false;
+  group.add(cardMesh);
+
+  // Optional bench-only 3D miniature shop props showcase (only built if ?shopbench=1).
+  let benchOverride: ShopBenchOverride | null = null;
+  let propsGroup: THREE.Group | null = null;
+
+  if (isShopBenchQuery()) {
+    propsGroup = new THREE.Group();
+    propsGroup.name = "shop.bench.props";
+    propsGroup.visible = false;
+
+    // Lit PBR green-felt presentation tray with walnut trim (clears unlit stand-in ashtray/pot/dice and receives Join 37 shadows).
+    const trayWood = new THREE.Mesh(
+      new THREE.BoxGeometry(0.58, 0.034, 0.36),
+      new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 0.78, metalness: 0.0 }),
+    );
+    trayWood.position.set(0, TABLE.feltY + 0.017, 0.02);
+    trayWood.castShadow = true;
+    trayWood.receiveShadow = true;
+    propsGroup.add(trayWood);
+
+    const trayFelt = new THREE.Mesh(
+      new THREE.BoxGeometry(0.54, 0.003, 0.32),
+      new THREE.MeshStandardMaterial({ color: 0x1a4d31, roughness: 0.92, metalness: 0.0 }),
+    );
+    trayFelt.position.set(0, TABLE.feltY + 0.0345, 0.02);
+    trayFelt.receiveShadow = true;
+    propsGroup.add(trayFelt);
+
+    for (const entry of BENCH_PROP_LAYOUT) {
+      const prop = buildShopPropMesh(entry.id);
+      prop.position.set(entry.x, BENCH_MAT_Y, entry.z);
+      prop.rotation.y = entry.yaw;
+      propsGroup.add(prop);
+    }
+    group.add(propsGroup);
+
+    (window as unknown as { vrPokerShopBench?: unknown }).vrPokerShopBench = {
+      set(next: ShopBenchOverride | null) {
+        benchOverride = next;
+        lastKey = "";
+      },
+      getCardMesh: () => cardMesh,
+      getPropsGroup: () => propsGroup,
+      propCount: BENCH_PROP_LAYOUT.length,
+    };
+  }
+
+  let lastKey = "";
+
+  return {
+    draw(
+      world: Readonly<World>,
+      _frame: FrameInfo,
+      liveState: Readonly<HouseCardState>,
+      liveNonPotDollars: number,
+    ): void {
+      const state = benchOverride?.cardState ?? liveState;
+      const dollars = benchOverride?.playerNonPotDollars ?? liveNonPotDollars;
+      const key = `${state.view}|${state.category}|${state.selectedItemId ?? ""}|${dollars}`;
+      if (key !== lastKey) {
+        renderHouseCardCanvas(canvas, state, dollars, cfg);
+        tex.needsUpdate = true;
+        lastKey = key;
+      }
+
+      if (propsGroup) {
+        propsGroup.visible = Boolean(benchOverride?.showProps);
+      }
+
+      if (benchOverride?.cardPose) {
+        cardMesh.visible = true;
+        cardMesh.position.set(
+          benchOverride.cardPose.p[0],
+          benchOverride.cardPose.p[1],
+          benchOverride.cardPose.p[2],
+        );
+        cardMesh.rotation.set(
+          benchOverride.cardPose.rot[0],
+          benchOverride.cardPose.rot[1],
+          benchOverride.cardPose.rot[2],
+        );
+        return;
+      }
+
+      // Follow the live house_card thing from world.things.list
+      const hc = world.things.list.find((t) => t.kind === "house_card" && t.where !== "away");
+      if (!hc) {
+        cardMesh.visible = false;
+        return;
+      }
+      cardMesh.visible = true;
+      cardMesh.position.set(hc.p[0], hc.p[1] + 0.0009, hc.p[2]);
+      cardMesh.quaternion.set(hc.q[0], hc.q[1], hc.q[2], hc.q[3]);
+    },
+  };
+};
