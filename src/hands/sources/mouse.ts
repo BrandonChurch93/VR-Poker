@@ -281,13 +281,14 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...down, pinch: 0, curl: CURLS.open, p: add(down.p, [0, 0.04, 0.03]) }, ticks: ticks(0.2), lift: 0.006, then: "free" },
     ]);
   };
-  const knock = (side: HandSide) => {
+  const knock = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     const a = side === s.active ? aim() : ([side === "left" ? -0.12 : 0.22, feltY, 0.36] as Vec3);
-    // Keep the knock on the player's side of the felt (z > 0) and inside the table radius,
-    // even when the mouse pointer is aimed across the table toward the pot or the men.
-    const z = clamp(a[2], 0.08, 0.45);
-    const maxR = c.seat.tableDiameterM / 2 - 0.06;
+    // Keep the knock on the player's side of the felt (z > 0) and inside the felt radius
+    // (clear of the raised rail), even when the mouse pointer is aimed across the table.
+    const feltR = port.layout(world).feltRadius ?? c.seat.tableDiameterM / 2;
+    const z = clamp(a[2], 0.1, 0.44);
+    const maxR = Math.max(0.12, feltR - 0.05);
     const maxX = Math.sqrt(Math.max(0, maxR * maxR - z * z));
     const at: Vec3 = [clamp(a[0], -maxX, maxX), feltY, z];
     const over = knockPose(side, c, at, 0.06);
@@ -383,7 +384,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         s.active = other(side);
       } else if (what === "knock") {
         const free = h.holds === null && h.mode === "free" && h.line.length === 0 ? side : s[other(side)].holds === null && s[other(side)].mode === "free" && s[other(side)].line.length === 0 ? other(side) : null;
-        if (free) knock(free);
+        if (free) knock(world, free);
       } else if (what === "turn") turn(side, 1);
       else if (what === "lift") lift(side, N.wheelMetresPerNotch);
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
@@ -468,7 +469,33 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.pinch = tidy(lerp(h.pinch, to.pinch, 0.3));
     h.curl = h.curl.map((v, i) => tidy(lerp(v, to.curl[i], 0.3))) as FiveFingers;
   };
+  /** Releases a stale mouse hold or reach when the table/engine reclaimed or cleared the prop (e.g. hand_ended -> next deal). */
+  const clearStaleHold = (world: Readonly<World>, side: HandSide) => {
+    const h = s[side];
+    if (h.holds !== null) {
+      const gone = !port.shape(world, h.holds);
+      const dropped = h.line.length === 0 && (h.mode === "carry" || h.mode === "latched") && world.hands[side].holds !== h.holds;
+      if (gone || dropped) {
+        h.holds = null;
+        h.mode = "free";
+        h.stay = null;
+        h.lift = 0;
+        h.turn = 0;
+        h.upWaiting = false;
+        play(h, []);
+      }
+    } else if (h.mode === "reach") {
+      const target = h.line.find((p) => typeof p.holds === "string")?.holds;
+      if (target && !port.shape(world, target)) {
+        h.mode = "free";
+        h.upWaiting = false;
+        play(h, []);
+      }
+    }
+  };
   const stepOnce = (world: Readonly<World>) => {
+    clearStaleHold(world, "left");
+    clearStaleHold(world, "right");
     while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
     move(world, "left");
     move(world, "right");
