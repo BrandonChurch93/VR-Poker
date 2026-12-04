@@ -15,6 +15,8 @@ import { beads, door, fan, lamp, places, shelf, shell, wallRelief } from "./layo
  * Pass 7 adds gentle architectural corner AO along vertical wall-to-wall intersections
  * (xLeft/xRight meeting zBack/zOutside) and soft lower-wall scuff/age patina above the baseboard,
  * strictly modulated with surface albedo (zero self-emission under ?lamp=0).
+ * Pass 8 adds subtle, purely albedo-modulated contact AO behind the wall-mounted bottle shelf,
+ * wall calendar, and wall phone (+ coiled cord) so each prop sits grounded on the plaster walls.
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -34,9 +36,49 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   const detail = u.wDetail.value as THREE.Vector4;
   detail.z = 0.11;
 
+  const calRow = places.find((p) => p.id === "calendar");
+  const phoneRow = places.find((p) => p.id === "phone");
+  const cordRow = places.find((p) => p.id === "phone.cord");
+  const brk1Row = places.find((p) => p.id === "shelf.bracket.1");
+  const brk2Row = places.find((p) => p.id === "shelf.bracket.2");
+
   const extra = {
     uWallGeom: { value: new THREE.Vector4(wallRelief.baseboardHigh, shell.ceiling, shell.zBack, 0) },
     uWallBounds: { value: new THREE.Vector4(shell.xLeft, shell.xRight, shell.zBack, shell.zOutside) },
+    // Wall-mounted prop contact AO footprints (layout.ts room-space coordinates):
+    uShelfContact: { value: new THREE.Vector4(shelf.z, shelf.y, shelf.length * 0.5, 0.015) },
+    uShelfBrackets: {
+      value: new THREE.Vector4(
+        brk1Row ? brk1Row.at[2] : shelf.z - 0.25,
+        brk2Row ? brk2Row.at[2] : shelf.z + 0.25,
+        brk1Row ? brk1Row.at[1] : shelf.y - 0.08,
+        brk1Row ? brk1Row.size[1] * 0.5 : 0.07,
+      ),
+    },
+    uCalContact: {
+      value: new THREE.Vector4(
+        calRow ? calRow.at[2] : -0.33,
+        calRow ? calRow.at[1] : 1.15,
+        calRow ? calRow.size[2] * 0.5 : 0.13,
+        calRow ? calRow.size[1] * 0.5 : 0.21,
+      ),
+    },
+    uPhoneContact: {
+      value: new THREE.Vector4(
+        phoneRow ? phoneRow.at[0] : 1.64,
+        phoneRow ? phoneRow.at[1] : 1.53,
+        phoneRow ? phoneRow.size[0] * 0.5 : 0.175,
+        phoneRow ? phoneRow.size[1] * 0.5 : 0.185,
+      ),
+    },
+    uPhoneCordContact: {
+      value: new THREE.Vector4(
+        cordRow ? cordRow.at[0] : 1.6,
+        cordRow ? cordRow.at[1] : 1.11,
+        cordRow ? cordRow.size[0] * 0.5 : 0.015,
+        cordRow ? cordRow.size[1] * 0.5 : 0.24,
+      ),
+    },
   };
   Object.assign(u, extra);
 
@@ -49,7 +91,12 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
         "#include <common>",
         `#include <common>
 uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused
-uniform vec4 uWallBounds; // xLeft, xRight, zBack, zOutside`,
+uniform vec4 uWallBounds; // xLeft, xRight, zBack, zOutside
+uniform vec4 uShelfContact; // zCenter, yCenter, halfLenZ, halfThickY
+uniform vec4 uShelfBrackets; // brk1Z, brk2Z, brkY, brkHalfH
+uniform vec4 uCalContact; // zCenter, yCenter, halfW_Z, halfH_Y
+uniform vec4 uPhoneContact; // xCenter, yCenter, halfW_X, halfH_Y
+uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
@@ -108,6 +155,37 @@ uniform vec4 uWallBounds; // xLeft, xRight, zBack, zOutside`,
     // Architectural corner AO & soft lower-wall age patina (warm umber-ochre shadow undertone, pure albedo modulation)
     diffuseColor.rgb *= vec3(1.0 - cornerAO * 0.95, 1.0 - cornerAO * 1.00, 1.0 - cornerAO * 1.06);
     diffuseColor.rgb *= mix(vec3(1.0), vec3(0.89, 0.86, 0.81), lowerPatinaGrad);
+    // Pass 8: Soft, purely albedo-modulated contact AO behind wall-mounted shelf, calendar, and wall phone (+ cord)
+    float propAO = 0.0;
+    float isLeftWall = smoothstep(0.55, 0.85, wNormal.x) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.x - uWallBounds.x)));
+    if (isLeftWall > 0.001) {
+      vec2 dBoard = max(abs(vec2(wRoom.z - uShelfContact.x, wRoom.y - uShelfContact.y)) - uShelfContact.zw, 0.0);
+      float boardTight = exp(-pow(length(dBoard) / 0.038, 1.5)) * 0.24;
+      float underZ = 1.0 - smoothstep(uShelfContact.z - 0.02, uShelfContact.z + 0.06, abs(wRoom.z - uShelfContact.x));
+      float belowBoard = uShelfContact.y - uShelfContact.w - wRoom.y;
+      float boardUnder = underZ * smoothstep(-0.015, 0.012, belowBoard) * exp(-pow(max(belowBoard, 0.0) / 0.115, 1.45)) * 0.22;
+      vec2 dB1 = max(abs(vec2(wRoom.z - uShelfBrackets.x, wRoom.y - uShelfBrackets.z)) - vec2(0.018, uShelfBrackets.w), 0.0);
+      vec2 dB2 = max(abs(vec2(wRoom.z - uShelfBrackets.y, wRoom.y - uShelfBrackets.z)) - vec2(0.018, uShelfBrackets.w), 0.0);
+      float brkAO = (exp(-pow(length(dB1) / 0.042, 1.5)) + exp(-pow(length(dB2) / 0.042, 1.5))) * 0.18;
+      vec2 dBot = max(abs(vec2(wRoom.z - uShelfContact.x, wRoom.y - (uShelfContact.y + 0.135))) - vec2(uShelfContact.z - 0.04, 0.11), 0.0);
+      float bottlesAO = exp(-pow(length(dBot) / 0.075, 1.6)) * 0.085;
+      vec2 dCal = max(abs(vec2(wRoom.z - uCalContact.x, wRoom.y - uCalContact.y)) - uCalContact.zw, 0.0);
+      float calTight = exp(-pow(length(dCal) / 0.026, 1.6)) * 0.19;
+      vec2 dCalDrop = max(abs(vec2(wRoom.z - (uCalContact.x - 0.008), wRoom.y - (uCalContact.y - 0.016))) - uCalContact.zw, 0.0);
+      float calDrop = exp(-pow(length(dCalDrop) / 0.048, 1.5)) * 0.12;
+      propAO = max(propAO, isLeftWall * clamp(boardTight + boardUnder + brkAO + bottlesAO + calTight + calDrop, 0.0, 0.40));
+    }
+    float isBackWall = smoothstep(0.55, 0.85, wNormal.z) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.z - uWallBounds.z)));
+    if (isBackWall > 0.001) {
+      vec2 dPhone = max(abs(vec2(wRoom.x - uPhoneContact.x, wRoom.y - uPhoneContact.y)) - uPhoneContact.zw, 0.0);
+      float phoneTight = exp(-pow(length(dPhone) / 0.040, 1.5)) * 0.23;
+      vec2 dPhoneDrop = max(abs(vec2(wRoom.x - (uPhoneContact.x + 0.020), wRoom.y - (uPhoneContact.y - 0.022))) - uPhoneContact.zw, 0.0);
+      float phoneDrop = exp(-pow(length(dPhoneDrop) / 0.068, 1.5)) * 0.17;
+      vec2 dCord = max(abs(vec2(wRoom.x - (uPhoneCordContact.x + 0.010), wRoom.y - uPhoneCordContact.y)) - uPhoneCordContact.zw, 0.0);
+      float cordAO = exp(-pow(length(dCord) / 0.032, 1.5)) * 0.12;
+      propAO = max(propAO, isBackWall * clamp(phoneTight + phoneDrop + cordAO, 0.0, 0.40));
+    }
+    diffuseColor.rgb *= vec3(1.0 - propAO * 0.94, 1.0 - propAO * 1.00, 1.0 - propAO * 1.08);
     // Warm umber-ochre vertical age/damp streaking (neutral-centered around Pass 4/5 upper-wall mean luminance)
     diffuseColor.rgb *= mix(vec3(1.042, 1.038, 1.032), vec3(0.945, 0.925, 0.885), streakMask * 0.82);
     // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
@@ -184,7 +262,7 @@ uniform vec4 uWallBounds; // xLeft, xRight, zBack, zOutside`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.walls.baked.v5";
+  material.customProgramCacheKey = () => "world.room.walls.baked.v6";
   return material;
 };
 
