@@ -122,4 +122,4 @@ Settled by hand in a merge (both sides' lines are inside these ranges; the join 
 
 - `npx tsc --noEmit`: exit 0 (MEASURED).
 - `npm run build`: exit 1 (MEASURED). Its one failing line: "Build failed: the largest file, assets/men/sal-head.film.glb, is 13.62 MB, over budgets.site.largestFileMb (10)." `dist/` is written all the same: 1,630 files, 163,972,861 bytes (163.97 MB of the 400 MB the build allows); the page and the code it asks for at once, 1.87 MB of 25 MB (the build's own words).
-- `npm test`: started 2:17 PM MT, running. At 2:33 PM MT (16 minutes in) 720 test lines were written and 16 files had a failed test, most of them `tests/scene.sal.*`; each is to be run again alone and on its own unit's branch before it is called the join's or the unit's (see below when done).
+- `npm test`: started 2:17 PM MT, running. At 2:33 PM MT (16 minutes in) 720 test lines were written and 16 files had a failed test (18 files at 2:42 PM MT, the run still going), most of them `tests/scene.sal.*`; each is to be run again alone and on its own unit's branch before it is called the join's or the unit's (see below when done).
