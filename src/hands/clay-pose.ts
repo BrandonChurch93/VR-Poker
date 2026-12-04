@@ -16,7 +16,41 @@ export interface ClayHandRig {
   restQ: Record<string, THREE.Quaternion>;
 }
 
-/** Captures the rest-pose bone map and quaternions of a loaded clay-hand GLB root. */
+interface ClayScratch {
+  axis: THREE.Vector3;
+  qDeltaWorld: THREE.Quaternion;
+  qParentW: THREE.Quaternion;
+  qBoneW: THREE.Quaternion;
+  invRoot: THREE.Matrix4;
+  wp: THREE.Vector3;
+}
+
+const rigScratch = new WeakMap<ClayHandRig, ClayScratch>();
+
+const getScratch = (rig: ClayHandRig): ClayScratch => {
+  let s = rigScratch.get(rig);
+  if (!s) {
+    const V = rig.root.position.constructor as new () => THREE.Vector3;
+    const Q = rig.root.quaternion.constructor as new () => THREE.Quaternion;
+    const M = rig.root.matrixWorld.constructor as new () => THREE.Matrix4;
+    s = {
+      axis: new V(),
+      qDeltaWorld: new Q(),
+      qParentW: new Q(),
+      qBoneW: new Q(),
+      invRoot: new M(),
+      wp: new V(),
+    };
+    rigScratch.set(rig, s);
+  }
+  return s;
+};
+
+/**
+ * Captures the rest-pose bone map and quaternions of a loaded clay-hand GLB root,
+ * precomputes finite geometry bounds, and disables frustum culling on every SkinnedMesh
+ * so bone-deformed hands, cuffs, and the left wrist watch never falsely pop out in VR.
+ */
 export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
   const bones: Record<string, THREE.Bone> = {};
   const restQ: Record<string, THREE.Quaternion> = {};
@@ -26,6 +60,17 @@ export function captureClayHandRest(root: THREE.Object3D): ClayHandRig {
     if (bone.isBone) {
       bones[bone.name] = bone;
       restQ[bone.name] = bone.quaternion.clone();
+    }
+    const mesh = o as THREE.Mesh;
+    if (mesh.isMesh) {
+      const geo = mesh.geometry;
+      if (geo) {
+        if (!geo.boundingBox && typeof geo.computeBoundingBox === "function") geo.computeBoundingBox();
+        if (!geo.boundingSphere && typeof geo.computeBoundingSphere === "function") geo.computeBoundingSphere();
+      }
+      if ((o as THREE.SkinnedMesh).isSkinnedMesh) {
+        o.frustumCulled = false;
+      }
     }
   });
   return { root, bones, restQ };
@@ -58,22 +103,18 @@ export function poseClayHand(
   root.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
   root.updateMatrixWorld(true);
 
+  const scratch = getScratch(rig);
+
   const rotateBoneWristAxis = (boneName: string, wristAxis: Vec3, angleRad: number) => {
     const b = bones[boneName];
     if (!b || !b.parent || Math.abs(angleRad) < 1e-6) return;
-    const Q = b.quaternion.constructor as new () => THREE.Quaternion;
-    const V = b.position.constructor as new (x?: number, y?: number, z?: number) => THREE.Vector3;
-    const qDeltaWorld = new Q().setFromAxisAngle(
-      new V(wristAxis[0], wristAxis[1], wristAxis[2]).normalize().applyQuaternion(root.quaternion),
-      angleRad,
-    );
+    scratch.axis.set(wristAxis[0], wristAxis[1], wristAxis[2]).normalize().applyQuaternion(root.quaternion);
+    scratch.qDeltaWorld.setFromAxisAngle(scratch.axis, angleRad);
     b.parent.updateMatrixWorld(true);
-    const qParentW = new Q();
-    b.parent.getWorldQuaternion(qParentW);
-    const qBoneW = new Q();
-    b.getWorldQuaternion(qBoneW);
-    qBoneW.premultiply(qDeltaWorld);
-    b.quaternion.copy(qParentW.invert().multiply(qBoneW));
+    b.parent.getWorldQuaternion(scratch.qParentW);
+    b.getWorldQuaternion(scratch.qBoneW);
+    scratch.qBoneW.premultiply(scratch.qDeltaWorld);
+    b.quaternion.copy(scratch.qParentW.invert().multiply(scratch.qBoneW));
     b.updateMatrixWorld(true);
   };
 
@@ -101,16 +142,14 @@ export function poseClayHand(
 
   root.updateMatrixWorld(true);
 
-  const invRoot = root.matrixWorld.clone().invert();
-  const V = root.position.constructor as new () => THREE.Vector3;
+  scratch.invRoot.copy(root.matrixWorld).invert();
   const tipErrorsMm: Record<string, number> = {};
   const checkTip = (boneName: string, expectedLocal: Vec3) => {
     const b = bones[boneName];
     if (!b) return;
-    const wp = new V();
-    b.getWorldPosition(wp);
-    wp.applyMatrix4(invRoot);
-    const err = Math.hypot(wp.x - expectedLocal[0], wp.y - expectedLocal[1], wp.z - expectedLocal[2]) * 1000;
+    b.getWorldPosition(scratch.wp);
+    scratch.wp.applyMatrix4(scratch.invRoot);
+    const err = Math.hypot(scratch.wp.x - expectedLocal[0], scratch.wp.y - expectedLocal[1], scratch.wp.z - expectedLocal[2]) * 1000;
     tipErrorsMm[boneName] = Number(err.toFixed(2));
   };
   checkTip("thumb-tip", thumbChain(side, tc)[3]);
@@ -123,8 +162,9 @@ export function poseClayHand(
 const disposedClayRigs = new WeakSet<ClayHandRig>();
 
 /**
- * Cleanly disposes all unique geometries, materials, and textures owned by a clay-hand GLB rig,
- * removes `rig.root` from its parent, and clears cached bone references. Idempotent across repeat calls.
+ * Cleanly disposes all unique geometries, materials, textures, and SkinnedMesh skeletons (including
+ * GPU boneTextures) owned by a clay-hand GLB rig, removes `rig.root` from its parent, and clears
+ * cached bone references. Idempotent across repeat calls.
  */
 export function disposeClayHandRig(rig: ClayHandRig): void {
   if (disposedClayRigs.has(rig)) return;
@@ -133,8 +173,13 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
   const geometries = new Set<{ dispose(): void }>();
   const materials = new Set<Record<string, unknown> & { dispose(): void }>();
   const textures = new Set<{ dispose(): void }>();
+  const skeletons = new Set<{ dispose(): void }>();
 
   rig.root.traverse((o) => {
+    const skinned = o as THREE.SkinnedMesh;
+    if (skinned.isSkinnedMesh && skinned.skeleton && typeof skinned.skeleton.dispose === "function") {
+      skeletons.add(skinned.skeleton);
+    }
     const mesh = o as THREE.Mesh;
     if (mesh.geometry && typeof mesh.geometry.dispose === "function") {
       geometries.add(mesh.geometry);
@@ -153,11 +198,13 @@ export function disposeClayHandRig(rig: ClayHandRig): void {
     }
   });
 
+  for (const skel of skeletons) skel.dispose();
   for (const tex of textures) tex.dispose();
   for (const mat of materials) mat.dispose();
   for (const geo of geometries) geo.dispose();
 
   rig.root.parent?.remove(rig.root);
+  rigScratch.delete(rig);
   for (const key of Object.keys(rig.bones)) delete rig.bones[key];
   for (const key of Object.keys(rig.restQ)) delete rig.restQ[key];
 }

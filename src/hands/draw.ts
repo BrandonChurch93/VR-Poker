@@ -32,7 +32,11 @@ const makeHand = (side: HandSide): DrawnHand => {
   group.name = `hands.${side}-hand`;
   const material = new THREE.MeshBasicMaterial({ color: COLOUR[side] });
   const ball = new THREE.SphereGeometry(DRAWN.jointRadiusM, 10, 8);
+  ball.computeBoundingBox();
+  ball.computeBoundingSphere();
   const stick = new THREE.CylinderGeometry(DRAWN.boneRadiusM, DRAWN.boneRadiusM, 1, 8);
+  stick.computeBoundingBox();
+  stick.computeBoundingSphere();
   const joints = JOINT_NAMES.map((name) => {
     const m = new THREE.Mesh(ball, material);
     m.name = `${side}.${name}`;
@@ -45,12 +49,18 @@ const makeHand = (side: HandSide): DrawnHand => {
     group.add(m);
     return m;
   });
-  const palm = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.palmM[0], DRAWN.palmM[1], DRAWN.palmM[2]), material);
+  const palmGeo = new THREE.BoxGeometry(DRAWN.palmM[0], DRAWN.palmM[1], DRAWN.palmM[2]);
+  palmGeo.computeBoundingBox();
+  palmGeo.computeBoundingSphere();
+  const palm = new THREE.Mesh(palmGeo, material);
   palm.name = `${side}.palm`;
   group.add(palm);
   if (side === "left") {
     // the watch, on the back of the left wrist: a child of the palm so it turns with the wrist
-    const watch = new THREE.Mesh(new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]), new THREE.MeshBasicMaterial({ color: COLOUR.watch }));
+    const watchGeo = new THREE.BoxGeometry(DRAWN.watchM[0], DRAWN.watchM[1], DRAWN.watchM[2]);
+    watchGeo.computeBoundingBox();
+    watchGeo.computeBoundingSphere();
+    const watch = new THREE.Mesh(watchGeo, new THREE.MeshBasicMaterial({ color: COLOUR.watch }));
     watch.name = "left.watch";
     watch.position.set(DRAWN.watchAtM[0] - DRAWN.palmAtM[0], DRAWN.watchAtM[1] - DRAWN.palmAtM[1], DRAWN.watchAtM[2] - DRAWN.palmAtM[2]);
     palm.add(watch);
@@ -58,12 +68,15 @@ const makeHand = (side: HandSide): DrawnHand => {
   return { group, joints, bones, palm };
 };
 
-/** Disposes all unique geometries, materials, and textures under `root` and removes it from its parent. */
+/** Disposes all unique geometries, materials, textures, and SkinnedMesh skeletons under `root` and removes it from its parent. */
 export const disposeHandsObject = (root: THREE.Object3D): void => {
   const geometries = new Set<THREE.BufferGeometry>();
   const materials = new Set<THREE.Material>();
   const textures = new Set<THREE.Texture>();
+  const skeletons = new Set<THREE.Skeleton>();
   root.traverse((o) => {
+    const skinned = o as THREE.SkinnedMesh;
+    if (skinned.isSkinnedMesh && skinned.skeleton) skeletons.add(skinned.skeleton);
     const mesh = o as THREE.Mesh;
     if (mesh.geometry) geometries.add(mesh.geometry);
     const mat = mesh.material;
@@ -77,6 +90,7 @@ export const disposeHandsObject = (root: THREE.Object3D): void => {
       }
     }
   });
+  for (const skel of skeletons) skel.dispose();
   for (const tex of textures) tex.dispose();
   for (const mat of materials) mat.dispose();
   for (const geo of geometries) geo.dispose();
