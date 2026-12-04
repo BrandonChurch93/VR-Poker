@@ -10,6 +10,7 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
+import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
 export const BREATH_M = DONNIE.idle.breathM;
@@ -49,6 +50,7 @@ export interface DrawDonnieOptions {
 export interface ShownDonnie {
   now: Now;
   face: Face;
+  props: DonniePropState;
   order: string[];
 }
 
@@ -57,6 +59,7 @@ export interface BuiltDonnie {
   body: Body;
   head: Head | null;
   standInHead: THREE.Object3D | null;
+  props: DonnieProps;
   names: ReadonlySet<string>;
   clips: ReadonlyMap<string, Clip>;
   bones: readonly THREE.Object3D[];
@@ -136,6 +139,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (standInHead) standInHead.visible = false;
     mountHead(body, head);
   }
+
+  const holdL = options.body.getObjectByName("donnie_hold_L") ?? null;
+  const holdR = options.body.getObjectByName("donnie_hold_R") ?? null;
+  const props = attachDonnieProps(root, holdL, holdR);
 
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);
@@ -235,11 +242,16 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)));
     order.push("breath");
+
+    // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
+    const propState = props.apply(now, clips);
+    order.push("props");
     root.updateMatrixWorld(true);
-    return { now, face, order };
+    return { now, face, props: propState, order };
   };
 
   const dispose = (): void => {
+    props.dispose();
     const mats = new Set<THREE.Material>();
     root.traverse((obj) => {
       const mesh = obj as THREE.Mesh;
@@ -268,6 +280,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     body,
     head,
     standInHead,
+    props,
     names,
     clips,
     bones,

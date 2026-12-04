@@ -13,7 +13,7 @@ export const WORN: Readonly<Record<string, MaterialName>> = {
   donnie_clay_skin: "clay",
 };
 
-/** Kept as the file has them: no dedicated look.json entry or stand-in clay head blank. */
+/** Kept as the file has them: no dedicated look.json entry, stand-in clay head blank, or seat-side table props. */
 export const KEPT: readonly string[] = [
   "donnie_cloth_satin_black",
   "donnie_cloth_rib_black",
@@ -23,6 +23,13 @@ export const KEPT: readonly string[] = [
   "donnie_metal_chain",
   "donnie_metal_zipper",
   "donnie_clay_standin_head",
+  "donnie.prop.card_ivory",
+  "donnie.prop.card_back",
+  "donnie.prop.card_pattern",
+  "donnie.prop.whiskey_base",
+  "donnie.prop.whiskey_glass",
+  "donnie.prop.whiskey_amber",
+  "donnie.prop.whiskey_ice",
 ];
 
 /** A file's material name without the ".001" Blender adds to a second copy. */
