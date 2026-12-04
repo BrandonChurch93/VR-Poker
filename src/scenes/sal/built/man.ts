@@ -20,6 +20,7 @@ import { frameOf, poseOf } from "../puppet/pose";
 import cigarSteps from "./cigar.json";
 import { performanceAt, type CigarStepsRow, type Now } from "./played";
 import { plainName } from "./wear";
+import { makeWristGuard } from "./wrist";
 
 /**
  * Puff intensity (0..1) aligned to the body's own draw beats for Sal's built cigar-puff performances
@@ -252,6 +253,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   }
   const EMBER_HOT = new THREE.Color(1.0, 0.22, 0.02);
   const headRest = new THREE.Quaternion();
+  const wristGuard = makeWristGuard(options.body);
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -273,6 +275,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (t.to === "quaternion") t.node.quaternion.fromArray(t.values as number[], at * 4);
       else t.node[t.to].fromArray(t.values as number[], at * 3);
     }
+    wristGuard.apply();
   };
 
   /** A turn about the man's own up, laid on where the bone stands now (as applyBody lays the head's). */
