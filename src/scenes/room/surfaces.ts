@@ -8,10 +8,10 @@ import { beads, door, fan, lamp, places, shelf, shell, wallRelief } from "./layo
 
 /**
  * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
- * cool grey-olive lower dado band, and muted grey-stone peeled plaster patches without
- * peach bias or heavy brown blotches under Join 37's G3 working grade.
- * Pass 4 adds subtle multi-scale plaster patina, vertical age streaks, lower-wall scuffing,
- * and crisp light-rimmed peeled plaster edges at neutral mean luminance (zero room brightening).
+ * cool grey-olive lower dado band, and soft warm-ochre-taupe peeled plaster patches without
+ * peach bias or harsh dark gray blotches under Join 37's G3 working grade.
+ * Pass 6 softens peel-patch contrast with warmer ochre-taupe exposed plaster, feathered edges,
+ * and gentle multi-scale vertical age/damp streaking at neutral mean luminance (within +/- 1 L* of Pass 4/5).
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -20,16 +20,16 @@ export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysical
   // lands on V1's warm olive-ochre (Lab ~ 56.5, 8.5, 23.6) rather than peach (a ~ 18).
   material.color.set("#c8c0b5");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  // Subtle warm-grey exposed plaster under peel (not muddy brown or dark blotch).
-  (u.wColourB.value as THREE.Color).set("#9b988f");
+  // Soft warm ochre-taupe exposed plaster under peel (closer to wall luma, avoids dark gray blotches).
+  (u.wColourB.value as THREE.Color).set("#b8ac9a");
   // Grey-olive lower dado coat (replaces mauve-pink #938182).
   (u.wBand.value as THREE.Color).set("#7a8272");
   // Reduce blotchy low-frequency stain (0.25 -> 0.11) while keeping band height/softness.
   const stain = u.wStain.value as THREE.Vector4;
   stain.y = 0.11;
-  // Slightly gentler cavity darkening so peel edges read crisp rather than muddy brown.
+  // Gentler cavity darkening so recessed peel patches read soft & weathered rather than dark gray.
   const detail = u.wDetail.value as THREE.Vector4;
-  detail.z = 0.20;
+  detail.z = 0.11;
 
   const extra = {
     uWallGeom: { value: new THREE.Vector4(wallRelief.baseboardHigh, shell.ceiling, shell.zBack, 0) },
@@ -62,20 +62,33 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
     float mottle1 = sin(wallU * 4.7 + sin(wallV * 3.1) * 1.4) * cos(wallV * 5.3 - wallU * 2.2);
     float mottle2 = sin(wallU * 17.3 - wallV * 13.7) * cos(wallV * 19.1 + wallU * 11.3);
     float patina = 1.0 + 0.036 * mottle1 + 0.020 * mottle2;
-    // Subtle vertical water/smoke patina streaks descending gently on upper/mid walls
-    float streakWave = sin(wallU * 9.5 + sin(wallU * 2.7) * 2.1);
-    float streakMask = smoothstep(0.55, 0.96, streakWave) * smoothstep(0.55, 2.15, wallV);
+    float isVertWall = 1.0 - smoothstep(0.6, 0.9, abs(wNormal.y));
+    // Gentle multi-scale vertical age/damp/smoke streaking descending on upper/mid walls (matches V2 ref)
+    float streakBroad = 0.5 + 0.5 * sin(wallU * 3.1 + sin(wallU * 1.3) * 1.4 + wallV * 0.45);
+    float streakMed = sin(wallU * 8.4 + sin(wallU * 2.5) * 1.8 + wallV * 0.30);
+    float streakFine = sin(wallU * 16.5 - sin(wallU * 4.1) * 1.3 + wallV * 0.55);
+    float vertTaper = smoothstep(0.32, 1.85, wallV) * (1.0 - 0.25 * smoothstep(ceilY - 0.16, ceilY, wallV));
+    float streakMask = isVertWall * vertTaper * (
+      0.42 * smoothstep(0.38, 0.92, streakBroad)
+      + 0.38 * smoothstep(0.35, 0.95, streakMed)
+      + 0.20 * smoothstep(0.45, 0.96, streakFine)
+    );
     // Gentle lower-wall scuffing near dado/chair-rail & baseboard (y < 1.15 m)
     float scuffNoise = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
-    float lowerScuff = (1.0 - smoothstep(0.15, 1.15, wallV)) * smoothstep(0.55, 0.92, scuffNoise);
-    // Crisp light-chipped paint/plaster rim around existing exposed under-plaster patches
-    float peelEdge = exp(-pow((wTone - 0.50) / 0.10, 2.0)) * (1.0 - smoothstep(0.6, 0.9, abs(wNormal.y)));
-    float peelShadow = exp(-pow((wTone - 0.62) / 0.09, 2.0)) * (1.0 - smoothstep(0.6, 0.9, abs(wNormal.y)));
+    float lowerScuff = isVertWall * (1.0 - smoothstep(0.15, 1.15, wallV)) * smoothstep(0.55, 0.92, scuffNoise);
+    // Softly feathered plaster peel rim & subtle recessed edge (no harsh dark gray cutout)
+    float peelEdge = exp(-pow((wTone - 0.48) / 0.17, 2.0)) * isVertWall;
+    float peelShadow = exp(-pow((wTone - 0.64) / 0.17, 2.0)) * isVertWall;
+    float peelCore = smoothstep(0.22, 0.88, wTone) * isVertWall;
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)
     float aboveBbShadow = smoothstep(bbH - 0.002, bbH + 0.008, wallV) * (1.0 - smoothstep(bbH + 0.008, bbH + 0.042, wallV)) * step(zBack - 0.015, wRoom.z);
     float crownShadow = smoothstep(ceilY - 0.075, ceilY - 0.004, wallV) * (1.0 - smoothstep(0.50, 0.80, abs(wNormal.y)));
-    diffuseColor.rgb *= patina * (1.0 - 0.045 * streakMask - 0.055 * lowerScuff - 0.08 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.14 + vec3(0.018, 0.016, 0.012), peelEdge * 0.42);
+    diffuseColor.rgb *= patina * (1.0 - 0.055 * lowerScuff - 0.032 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
+    // Warm umber-ochre vertical age/damp streaking (softly darkens with warm undertone)
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.915, 0.895, 0.855), streakMask * 0.82);
+    // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 1.03, 0.97) + vec3(0.006, 0.005, 0.003), peelCore * 0.30);
+    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(0.011, 0.009, 0.006), peelEdge * 0.18);
 
     // Baseboard molding along back & side walls (weathered dark walnut trim with ogee cap & shoe molding)
     wallBaseboardMask = (1.0 - smoothstep(bbH - 0.002, bbH + 0.007, wallV)) * step(zBack - 0.015, wRoom.z);
@@ -147,7 +160,7 @@ uniform vec4 uWallGeom; // baseboardHigh, ceilingY, zBack, unused`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.walls.baked.v3";
+  material.customProgramCacheKey = () => "world.room.walls.baked.v4";
   return material;
 };
 
