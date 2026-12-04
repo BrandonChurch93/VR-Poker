@@ -50,6 +50,13 @@ const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): 
   }
 };
 
+/**
+ * Per-BuiltSal cache of `holds.L` pose at each sip clip's grab step. Keyed weakly by the `builtSal` object
+ * instance: when a scene is torn down and built again, the old `builtSal` becomes unreachable and GC frees
+ * its entry automatically. Made once, at module level (Sal's 557c995c; the lead's ruling B356).
+ */
+const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
+
 /** Teardown handle for the currently mounted table scene, if any. */
 let activeDispose: (() => void) | null = null;
 
@@ -825,7 +832,6 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const _holdL = new THREE.Vector3();
   const _holdLQ = new THREE.Quaternion();
   const _rootQ = new THREE.Quaternion();
-  const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
   const readHoldLPose = (holdNode: THREE.Object3D): Pose => {
     root.updateMatrixWorld(true);
     holdNode.getWorldPosition(_holdL);
