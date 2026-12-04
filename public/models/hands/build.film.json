@@ -6,16 +6,16 @@
       "side": "left",
       "level": "film",
       "file": "public/models/hands/left-hand.film.glb",
-      "bytes": 9491932,
-      "kb": 9269.5,
-      "totalTris": 146458,
+      "bytes": 9395740,
+      "kb": 9175.5,
+      "totalTris": 144108,
       "meshCount": 7,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand_clay": {
-          "verts": 68712,
-          "tris": 137420
+          "verts": 67537,
+          "tris": 135070
         },
         "left_hand_nails": {
           "verts": 990,
@@ -42,23 +42,23 @@
           "tris": 32
         }
       },
-      "seconds": 2.59,
+      "seconds": 2.76,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "film",
       "file": "public/models/hands/right-hand.film.glb",
-      "bytes": 9107908,
-      "kb": 8894.4,
-      "totalTris": 145264,
+      "bytes": 9011888,
+      "kb": 8800.7,
+      "totalTris": 142950,
       "meshCount": 4,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand_clay": {
-          "verts": 68521,
-          "tris": 137038
+          "verts": 67364,
+          "tris": 134724
         },
         "right_hand_nails": {
           "verts": 990,
@@ -73,7 +73,7 @@
           "tris": 612
         }
       },
-      "seconds": 2.33,
+      "seconds": 2.47,
       "blender": "5.3.0"
     }
   ]

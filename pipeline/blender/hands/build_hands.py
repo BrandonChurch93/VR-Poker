@@ -156,8 +156,8 @@ FINGER_RZ = [
 FINGER_FAN_X = [0.0024, 0.0007, -0.0008, -0.0026]
 
 # H3 clay wedge thumb radii (~31 mm halfway C->T, allowing clean deep thumb crotch ~30.5 mm below M-F web)
-THUMB_RX = (0.0168, 0.0160, 0.0145, 0.0128)
-THUMB_RZ = (0.0160, 0.0152, 0.0138, 0.0122)
+THUMB_RX = (0.0148, 0.0140, 0.0128, 0.0114)
+THUMB_RZ = (0.0142, 0.0135, 0.0124, 0.0110)
 
 
 def joint_positions_blender(side):
@@ -273,9 +273,10 @@ def generate_textures(level):
 
     # 1. Sculpted Matte Clay PBR maps (kit/03 line 73: subtle fine stipple + sparse
     #    hand-sculpted tool marks, NEVER uniform grainy noise laid evenly over everything).
-    #    Preserves Pass 1 mean linear clay color (do NOT tune against L3 yet; waits for Call 215).
-    clay_a = hex_to_linear_rgb("#c4866e")
-    clay_b = hex_to_linear_rgb("#8f523e")
+    #    Tuned for Join 37 main light rig + G3 working grade [1.13, 0.93, 0.93]
+    #    so lit clay matches H3/H5 warm peach-clay tone without dark terracotta shift.
+    clay_a = hex_to_linear_rgb("#d8ac9b")
+    clay_b = hex_to_linear_rgb("#ae7867")
     yy, xx = np.mgrid[0:res, 0:res] / float(res)
 
     # Broad, low-frequency organic clay warmth (no grainy speckle!)
@@ -342,9 +343,9 @@ def generate_textures(level):
     # UV: v=0 at cuticle base, v=1 at nail tip; u=0..1 across width
     v_n = 1.0 - nyy
     u_n = nxx
-    nail_mid = hex_to_linear_rgb("#cc967e")   # warm sculpted clay nail (gently lighter than #ae715a clay)
-    nail_cut = hex_to_linear_rgb("#8b523d")   # clear warm cuticle recess
-    nail_tip = hex_to_linear_rgb("#d9aa93")   # subtle warm pale nail tip edge
+    nail_mid = hex_to_linear_rgb("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
+    nail_cut = hex_to_linear_rgb("#a67160")   # clear warm cuticle recess
+    nail_tip = hex_to_linear_rgb("#ead0c3")   # subtle warm pale nail tip edge
     # Cuticle darkening at v < 0.22 and side edges (u near 0 or 1)
     edge_d = np.exp(-((u_n - 0.5) / 0.46) ** 6)
     cut_mask = np.clip((0.22 - v_n) / 0.22, 0.0, 1.0) ** 1.5
@@ -851,9 +852,9 @@ def build_clay_hand_mesh(side, joints, level):
     bm = bmesh.new()
 
     # 1. Smooth flush wrist stub extending cleanly inside the denim cuff
-    #    Matched to H3 wrist widths at 5, 10, 15 mm above cuff (70.3, 74.7, 81.7 mm)
-    add_ellipsoid_bm(bm, [t * -0.002, -0.024, -0.0010], (0.0348, 0.032, 0.0165), u_segs=22, v_segs=14)
-    add_ellipsoid_bm(bm, [t * -0.002, 0.004, -0.0012], (0.0365, 0.025, 0.0168), u_segs=24, v_segs=14)
+    #    Matched to H3 wrist widths at 5, 10, 15 mm above cuff (71.2, 75.6, 82.5 mm)
+    add_ellipsoid_bm(bm, [t * -0.002, -0.024, -0.0010], (0.0338, 0.032, 0.0165), u_segs=22, v_segs=14)
+    add_ellipsoid_bm(bm, [t * -0.002, 0.004, -0.0012], (0.0354, 0.025, 0.0168), u_segs=24, v_segs=14)
 
     # 2. Main sculpted H3 palm body (~90 mm under webs, ~88.6 mm at C's row, ~88 mm web-to-cuff)
     #    Tapers cleanly down into the narrower wrist while keeping upper palm full.
@@ -861,13 +862,13 @@ def build_clay_hand_mesh(side, joints, level):
     # Square upper palm / metacarpal row right under index-ring (radial edge trimmed cleanly so thumb crotch drops to ~30.5 mm!)
     add_ellipsoid_bm(bm, [t * -0.001, 0.062, -0.0014], (0.0392, 0.022, 0.0168), u_segs=26, v_segs=14)
     # Lower palm / heel tapering cleanly into the wrist above cuff lip
-    add_ellipsoid_bm(bm, [t * -0.003, 0.021, -0.0014], (0.0405, 0.022, 0.0170), u_segs=26, v_segs=14)
+    add_ellipsoid_bm(bm, [t * -0.003, 0.021, -0.0014], (0.0396, 0.022, 0.0170), u_segs=26, v_segs=14)
     # Smooth, flush thenar eminence (soft pad 1) flowing cleanly from heel into thumb wedge
-    add_ellipsoid_bm(bm, [t * 0.021, 0.028, -0.0032], (0.0232, 0.0225, 0.0172),
+    add_ellipsoid_bm(bm, [t * 0.021, 0.024, -0.0018], (0.0235, 0.0280, 0.0160),
                      rot_euler=(0.01, 0.0, -t * 0.22), u_segs=24, v_segs=14)
     # Smooth thenar-to-thumb wedge transition engulfing thumb-metacarpal (th0->th1) flush into heel
     # (lowered so thumb crotch drops to H3's ~30.5 mm below middle|fore web, with zero pinch fold!)
-    add_ellipsoid_bm(bm, [t * 0.028, 0.029, -0.0024], (0.0202, 0.0168, 0.0162),
+    add_ellipsoid_bm(bm, [t * 0.028, 0.028, -0.0016], (0.0202, 0.0180, 0.0154),
                      rot_euler=(0.01, 0.0, -t * 0.30), u_segs=24, v_segs=14)
     # Soft hypothenar pad (soft pad 2, tapering cleanly toward cuff)
     add_ellipsoid_bm(bm, [t * -0.032, 0.041, -0.0030], (0.0155, 0.032, 0.0168),
@@ -930,10 +931,10 @@ def build_clay_hand_mesh(side, joints, level):
         tip_ext=0.92,
         fan_x=0.0,
     )
-    # Smooth thumb-to-index web (purlicue) lowered to H3's ~30.5 mm below middle|fore web
-    # and blended flush with the thenar pad so zero concave dark speck forms at thumb root
-    web_th = 0.5 * (th1 + joints["index-finger-phalanx-proximal"]) + np.array([t * 0.0020, -0.0065, -0.0014])
-    add_ellipsoid_bm(bm, web_th, (0.0150, 0.0125, 0.0125), rot_euler=(0.0, 0.0, -t * 0.25), u_segs=22, v_segs=14)
+    # Smooth thumb-to-index web (purlicue) lowered to H3's ~31.1 mm below middle|fore web
+    # with a soft rounded U-curve into the radial palm edge so zero V-notch shadow forms at thumb root
+    web_th = 0.5 * (th1 + joints["index-finger-phalanx-proximal"]) + np.array([t * 0.0020, -0.0165, -0.0010])
+    add_ellipsoid_bm(bm, web_th, (0.0175, 0.0115, 0.0155), rot_euler=(0.0, 0.0, -t * 0.22), u_segs=22, v_segs=14)
 
     mesh = bpy.data.meshes.new(f"{side}_hand_clay_mesh")
     bm.to_mesh(mesh)
@@ -949,14 +950,14 @@ def build_clay_hand_mesh(side, joints, level):
     remesh = obj.modifiers.new("VoxelRemesh", "REMESH")
     remesh.mode = "VOXEL"
     remesh.voxel_size = 0.00095 if level == "film" else 0.00100
-    remesh.adaptivity = 0.00016 if level == "film" else 0.00028
+    remesh.adaptivity = 0.00016 if level == "film" else 0.00020
     remesh.use_smooth_shade = True
     bpy.ops.object.modifier_apply(modifier=remesh.name)
 
     # Organic clay smooth pass (eliminates all ellipsoid joins & seams!)
     sm = obj.modifiers.new("ClaySmooth", "SMOOTH")
     sm.factor = 0.5
-    sm.iterations = 20 if level == "film" else 15
+    sm.iterations = 20
     bpy.ops.object.modifier_apply(modifier=sm.name)
 
     # Deterministic anatomical clay sculpt pass directly on vertices:
@@ -994,22 +995,22 @@ def build_clay_hand_mesh(side, joints, level):
 
     # 1) H3 life line curving cleanly around the soft thenar pad
     life_d = np.sqrt(((hx - 0.032) / 0.032) ** 2 + ((co[:, 1] - 0.028) / 0.035) ** 2) - 1.0
-    life_fade_y = np.clip((co[:, 1] - 0.012) / 0.008, 0.0, 1.0) * np.clip((0.066 - co[:, 1]) / 0.010, 0.0, 1.0)
+    life_fade_y = np.clip((co[:, 1] - 0.012) / 0.008, 0.0, 1.0) * np.clip((0.064 - co[:, 1]) / 0.012, 0.0, 1.0)
     life_fade_x = np.clip((hx + 0.008) / 0.012, 0.0, 1.0)
     life_mask = np.where(is_palm, life_fade_y * life_fade_x, 0.0)
-    disp += crease_profile(life_d, 0.062, 0.00046) * life_mask
+    disp += crease_profile(life_d, 0.125, 0.00014) * life_mask
 
     # 2) H3 head line sweeping diagonally from radial edge (near life line) across mid-palm
     head_y = 0.052 + 0.14 * hx - 0.0012 * np.cos(hx * 32.0)
     head_fade = np.clip((hx + 0.034) / 0.010, 0.0, 1.0) * np.clip((0.026 - hx) / 0.010, 0.0, 1.0)
     head_mask = np.where(is_palm, head_fade, 0.0)
-    disp += crease_profile(co[:, 1] - head_y, 0.0019, 0.00062) * head_mask
+    disp += crease_profile(co[:, 1] - head_y, 0.0025, 0.00034) * head_mask
 
     # 3) H3 heart line sweeping across upper palm below the knuckles
     heart_y = 0.063 - 0.11 * hx + 0.0014 * np.sin(hx * 28.0)
     heart_fade = np.clip((hx + 0.036) / 0.010, 0.0, 1.0) * np.clip((0.020 - hx) / 0.010, 0.0, 1.0)
     heart_mask = np.where(is_palm, heart_fade, 0.0)
-    disp += crease_profile(co[:, 1] - heart_y, 0.0019, 0.00066) * heart_mask
+    disp += crease_profile(co[:, 1] - heart_y, 0.0025, 0.00036) * heart_mask
 
     # 4) Gentle H3 palmar flexion creases at finger base, PIP, and DIP
     #    Narrow (~1 mm) and shallow so they read as delicate creases, NEVER thick caterpillar bars
@@ -1028,12 +1029,12 @@ def build_clay_hand_mesh(side, joints, level):
         # Palmar finger-base crease at the web line
         base_y = float(p_mcp[1]) + (0.013 if i < 3 else 0.008)
         in_base = (co[:, 2] < p_mcp[2] - 0.0015) & (lat_taper > 0.0)
-        disp += crease_profile(co[:, 1] - base_y, 0.00095, 0.00028) * np.where(in_base, lat_taper * palmar_w, 0.0)
+        disp += crease_profile(co[:, 1] - base_y, 0.00110, 0.00020) * np.where(in_base, lat_taper * palmar_w, 0.0)
 
-        for jkey, depth_j in ((f"{fname}-phalanx-intermediate", 0.00032), (f"{fname}-phalanx-distal", 0.00026)):
+        for jkey, depth_j in ((f"{fname}-phalanx-intermediate", 0.00022), (f"{fname}-phalanx-distal", 0.00018)):
             jp = joints[jkey]
             in_f = (co[:, 2] < jp[2] - 0.0015) & (lat_taper > 0.0)
-            disp += crease_profile(co[:, 1] - jp[1], 0.00095, depth_j) * np.where(in_f, lat_taper * palmar_w, 0.0)
+            disp += crease_profile(co[:, 1] - jp[1], 0.00110, depth_j) * np.where(in_f, lat_taper * palmar_w, 0.0)
 
     # 5) Gentle thumb IP palmar flexion crease at th2
     th_ax = unit(th3 - th2)
@@ -1046,7 +1047,7 @@ def build_clay_hand_mesh(side, joints, level):
     th_u = np.sum(rel_th2 * th_dorsal[None, :], axis=1)
     th_lat = np.clip(1.0 - (th_r / (THUMB_RX[2] * 0.72)) ** 2, 0.0, 1.0) ** 1.5
     in_th_ip = (th_u < -0.0015) & (np.abs(th_s) < 0.006) & (th_lat > 0.0)
-    disp += crease_profile(th_s, 0.00095, 0.00032) * np.where(in_th_ip, th_lat, 0.0)
+    disp += crease_profile(th_s, 0.00110, 0.00022) * np.where(in_th_ip, th_lat, 0.0)
 
     # 6) Shallow recessed dorsal nail beds so the sculpted clay nails sit snugly flush
     def press_nail_bed(p_dist, p_tip, rx_d, up_hint, fan_x=0.0, is_thumb=False):
@@ -1093,8 +1094,8 @@ def build_clay_hand_mesh(side, joints, level):
 
     # Light post-sculpt clay smooth pass (keeps palm lines crisp and finger creases gentle)
     sm2 = obj.modifiers.new("ClayPressSmooth", "SMOOTH")
-    sm2.factor = 0.40
-    sm2.iterations = 2
+    sm2.factor = 0.42
+    sm2.iterations = 3
     bpy.ops.object.modifier_apply(modifier=sm2.name)
 
     # Clean up any degenerate/flipped micro-triangles on BOTH film and rough tiers

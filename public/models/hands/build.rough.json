@@ -6,16 +6,16 @@
       "side": "left",
       "level": "rough",
       "file": "public/models/hands/left-hand.rough.glb",
-      "bytes": 3032392,
-      "kb": 2961.3,
-      "totalTris": 49688,
+      "bytes": 3022060,
+      "kb": 2951.2,
+      "totalTris": 49358,
       "meshCount": 7,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "left_hand_clay": {
-          "verts": 23222,
-          "tris": 46440
+          "verts": 23057,
+          "tris": 46110
         },
         "left_hand_nails": {
           "verts": 420,
@@ -42,23 +42,23 @@
           "tris": 18
         }
       },
-      "seconds": 2.45,
+      "seconds": 2.43,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "rough",
       "file": "public/models/hands/right-hand.rough.glb",
-      "bytes": 2851200,
-      "kb": 2784.4,
-      "totalTris": 49238,
+      "bytes": 2846364,
+      "kb": 2779.7,
+      "totalTris": 48898,
       "meshCount": 4,
       "boneCount": 25,
       "skinningWarnings": 0,
       "perMesh": {
         "right_hand_clay": {
-          "verts": 23248,
-          "tris": 46492
+          "verts": 23078,
+          "tris": 46152
         },
         "right_hand_nails": {
           "verts": 420,
@@ -73,7 +73,7 @@
           "tris": 332
         }
       },
-      "seconds": 2.38,
+      "seconds": 2.39,
       "blender": "5.3.0"
     }
   ]
