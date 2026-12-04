@@ -854,15 +854,22 @@ def make(levels):
         H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
     if MAN == "Sal" and TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
-        # M185 5(a) Pass 4: heavy-lidded F1 rest eyes (~2.1mm lower upper lid + subtle lower-lid squint at rest),
-        # preserving exact full-blink closure (W + eyeBlink unchanged -> 0/288 eyeball leak)
-        lid_rest = 0.27
-        for bk in ("eyeBlinkLeft", "eyeBlinkRight"):
+        # M190 Point 5: Non-sleepy heavy-lidded F1 rest eyes — keep F1's heavy hooded outer upper lid
+        # while lifting/arching the lid margin over the pupils so Sal looks out alertly instead of sleepy/level.
+        # Subtract exact per-vertex delta from eyeBlinkLeft/Right so W + eyeBlink is unchanged -> 0/288 leak!
+        V_cur = H["verts"]
+        for bk, side, sgn in (("eyeBlinkLeft", "L", 1.0), ("eyeBlinkRight", "R", -1.0)):
             if bk in H["shapes"]:
-                d_lid = lid_rest * H["shapes"][bk]
+                ec = H["eyes"][side]["c"]
+                dx_out = sgn * (V_cur[:, 0] - ec[0])
+                t_lat = np.clip((dx_out - (-0.004)) / 0.018, 0.0, 1.0)
+                t_lat = t_lat * t_lat * (3.0 - 2.0 * t_lat)
+                # Alert arched lid: 0.05 over inner/center pupil, rising smoothly to 0.17 at outer hood
+                w_lid = (0.05 + 0.12 * t_lat)[:, None]
+                d_lid = w_lid * H["shapes"][bk]
                 H["verts"] = H["verts"] + d_lid
                 H["shapes"][bk] = H["shapes"][bk] - d_lid
-        squint_rest = 0.14
+        squint_rest = 0.06
         for sk in ("eyeSquintLeft", "eyeSquintRight"):
             if sk in H["shapes"]:
                 d_sq = squint_rest * H["shapes"][sk]
@@ -875,14 +882,19 @@ def make(levels):
         hv, hp, hc, hdeltas = SVL.build_volumes_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False, polys=H["polys"], ribbed=False)
         ev, ep, ec = SVL.build_volumes_ears_mesh(rough=False)
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
-            # M185 5(a) Pass 2: broaden P1 sculpted ear proportion (wider Y front-to-back, slightly taller Z)
+            # M185 5(a) Pass 2 + M190 Point 5: broaden P1 sculpted ear proportion & tuck anterior root
+            # cleanly into the cheek so zero ridge/arc shows beside the ear lobe.
             ev = ev.copy()
             for side_mask in (ev[:, 0] >= 0.0, ev[:, 0] < 0.0):
                 if side_mask.any():
                     c_e = ev[side_mask].mean(axis=0)
                     ev[side_mask, 0] = c_e[0] + (ev[side_mask, 0] - c_e[0]) * 1.06
-                    ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.18
+                    ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.16
                     ev[side_mask, 2] = c_e[2] + (ev[side_mask, 2] - c_e[2]) * 1.08
+                    # Tuck anterior cheek-adjacent root cleanly inward so zero ridge/arc shows beside the lobe
+                    ant_t = np.clip((c_e[1] - 0.002 - ev[side_mask, 1]) / 0.022, 0.0, 1.0)
+                    ant_t = ant_t * ant_t * (3.0 - 2.0 * ant_t)
+                    ev[side_mask, 0] -= np.sign(c_e[0]) * (0.0085 * ant_t)
             # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
             hv = hv.copy()
             tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
@@ -901,10 +913,31 @@ def make(levels):
         H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
         h_p1 = len(H["polys"])
         if TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
-            # M185 5(a) Pass 2: add watertight double-chin + sturdy P1 neck down to collar zone (z=-0.205)
-            nv, npolys, ndeltas = RETARGET.build_sal_neck_mesh(_RETARGET_OBJ, H["verts"], H["part"], H["shapes"], rough=(levels == 0))
+            # M190 Point 5: topologically stitched manifold neck extruded directly from ICT's open
+            # bottom boundary loop down to collar (z=-0.205) — zero mask edge, zero open-jaw ring!
+            nv, npolys_abs, ndeltas = RETARGET.build_sal_neck_mesh(
+                _RETARGET_OBJ, H["verts"], H["part"], H["shapes"],
+                rough=(levels == 0), H_polys=H["polys"], skin_poly_end=e_p0,
+            )
             n_p0 = len(H["polys"])
-            add_points(H, nv, npolys, "skin", ndeltas)
+            H["verts"] = np.vstack([H["verts"], nv])
+            H["polys"] += npolys_abs
+            if H["uvs"] is not None:
+                H["uvs"] += [tuple((0.0, 0.0) for _ in q) for q in npolys_abs]
+            H["part"] = np.concatenate([H["part"], np.array(["skin"] * len(nv), dtype=object)])
+            for k in H["shapes"]:
+                H["shapes"][k] = np.vstack([H["shapes"][k], ndeltas[k]])
+            if "rest0" in H:
+                H["rest0"] = np.vstack([H["rest0"], nv])
+            if "shapes0" in H:
+                z_pad0 = np.zeros((len(nv), 3), dtype=np.float64)
+                for k in H["shapes0"]:
+                    H["shapes0"][k] = np.vstack([H["shapes0"][k], ndeltas.get(k, z_pad0)])
+            if "speech_sets" in H:
+                z_pad = np.zeros((len(nv), 3), dtype=np.float64)
+                for sn, ss in H["speech_sets"].items():
+                    for k in ss:
+                        ss[k] = np.vstack([ss[k], ndeltas.get(k, z_pad)])
             H["colour"] = np.vstack([H["colour"], np.ones((len(nv), 3), dtype=np.float64)])
             n_p1 = len(H["polys"])
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")

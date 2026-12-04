@@ -693,101 +693,292 @@ def _make_sal_alt_hair_texture():
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
 
 
-def _make_sal_alt_ear_texture():
-    """Warm tanned clay ear texture with deep terracotta concha & scapha matching P1."""
+def _make_sal_alt_ear_texture(base_rgb=None):
+    """Warm tanned clay ear texture with smooth C2 concha & scapha shading (zero horizontal cutoff)."""
     sz = 256
     yy, xx = np.mgrid[0:sz, 0:sz]
     ly = (xx / float(sz - 1)) * 2.0 - 1.0
     lz = 1.0 - (yy / float(sz - 1)) * 2.0
     r_hel = np.sqrt((ly * 0.96) ** 2 + (lz * 0.92) ** 2)
-    hel_arc = 1.0 - 0.75 * np.exp(-0.5 * ((ly + 0.72) / 0.32) ** 2) * np.exp(-0.5 * ((lz + 0.12) / 0.45) ** 2)
-    scapha = np.exp(-0.5 * ((r_hel - 0.66) / 0.10) ** 2) * hel_arc * np.where(lz > -0.55, 1.0, 0.2)
-    d_concha = np.sqrt(((ly + 0.24) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
-    concha = np.maximum(0.0, 1.0 - d_concha * d_concha) ** 1.25
-    cav = np.clip(0.95 * concha + 0.58 * scapha, 0.0, 1.0)
-    skin_rgb = np.array([202.0, 140.0, 114.0], dtype=np.float64)
-    cav_rgb = np.array([108.0, 56.0, 44.0], dtype=np.float64)
+    hel_arc = 1.0 - 0.72 * np.exp(-0.5 * ((ly + 0.72) / 0.34) ** 2) * np.exp(-0.5 * ((lz + 0.12) / 0.48) ** 2)
+    # Smooth C2 fade into the plump lower lobe (replaces hard np.where(lz > -0.55) level line!)
+    lobe_fade = _smooth(-0.82, -0.18, lz)
+    perim_fade = 1.0 - _smooth(0.76, 0.96, r_hel)
+    scapha = np.exp(-0.5 * ((r_hel - 0.64) / 0.11) ** 2) * hel_arc * (0.18 + 0.82 * lobe_fade) * perim_fade
+    d_concha = np.sqrt(((ly + 0.22) / 0.38) ** 2 + ((lz + 0.08) / 0.36) ** 2)
+    concha = (np.maximum(0.0, 1.0 - d_concha * d_concha) ** 1.35) * perim_fade
+    cav = np.clip(0.82 * concha + 0.46 * scapha, 0.0, 1.0)
+    skin_rgb = np.array([202.0, 140.0, 114.0], dtype=np.float64) if base_rgb is None else np.asarray(base_rgb, dtype=np.float64)
+    cav_rgb = skin_rgb * np.array([0.56, 0.44, 0.42], dtype=np.float64)
     rgb = skin_rgb[None, None, :] * (1.0 - cav[:, :, None]) + cav_rgb[None, None, :] * cav[:, :, None]
     return np.clip(np.round(rgb), 0, 255).astype(np.uint8)
 
 
-def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
-    """Build a lean outward-wound sculpted double-chin + sturdy neck mesh matching Approved P1.
+def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False, H_polys=None, skin_poly_end=None):
+    """Build a topologically stitched, outward-wound neck directly from HeadHull's open bottom loop.
 
-    Tucks smoothly inside the lower jaw/nape from z=-0.095 down to the collar at z=-0.205,
-    eliminating the floating chin cutoff while staying clear of jawOpen and rough decimation.
+    Extrudes ICT-FaceKit's exact lower jaw/under-ear/nape boundary loop smoothly down to z=-0.205
+    while conforming to `target_form`'s neck surface via BVH ray-cast. Sharing the exact boundary
+    vertices eliminates both the front/side under-ear mask edge and the open-jaw under-chin ring.
+    Returns (V_new, P_abs, deltas_new, is_stitched).
     """
-    tbl = _load_table()
-    cp = _cam_params(tbl)
-    z_grid, y_front_p1, _y_front_nonose, y_back_p1, rxl_grid, rxr_grid, _z_top_p1 = _build_profile_curves(tbl, cp)
-    n_z = 5 if rough else 16
-    n_t = 16 if rough else 32
-    zs = np.linspace(-0.205, -0.102, n_z)
-    thetas = np.linspace(0.0, 2.0 * math.pi, n_t, endpoint=False)
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
 
-    verts = np.zeros((n_z, n_t, 3), dtype=np.float64)
-    for iz, z in enumerate(zs):
-        yf_raw = float(np.interp(z, z_grid, y_front_p1))
-        yb_raw = float(np.interp(z, z_grid, y_back_p1))
-        rxl_raw = float(np.interp(z, z_grid, rxl_grid))
-        rxr_raw = float(np.interp(z, z_grid, rxr_grid))
-        # Match HeadHull's back/side contour smoothly around z=-0.145..-0.105 so zero horizontal lip appears,
-        # while keeping the FRONT top ring cleanly below the mouth cavity (z <= -0.102) and tucked behind the chin!
-        front_tuck = float(_smooth(-0.172, -0.130, z))
-        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.024, -0.018) * front_tuck
-        # Keep back nape flush with ICT's lower nape rim (~0.202 at z=-0.105) and flow smoothly
-        # down along P1's sturdy collar contour (~0.208 at z=-0.205), tucking gently inward only on
-        # the top hidden ring so zero horizontal notch and zero fin appear at z ~ -0.105!
-        top_t = float(_smooth(-0.114, -0.102, z))
-        back_rise_z = float(_smooth(-0.150, -0.102, z))
-        t_down = float(np.clip((-0.102 - z) / 0.103, 0.0, 1.0))
-        yb_p1_neck = 0.204 + 0.014 * (t_down ** 1.15) - 0.002 * float(_smooth(-0.112, -0.102, z))
-        yb = max(yb_raw, yb_p1_neck)
-        # Hefty Sal double-chin fullness cleanly below the chin roll (z in [-0.184, -0.145])
-        dc = float(np.exp(-0.5 * ((z - (-0.164)) / 0.017) ** 2))
-        rx_bridge = 1.0 + 0.045 * float(_smooth(-0.175, -0.115, z))
-        for it, th in enumerate(thetas):
-            s = math.sin(th)
-            c = math.cos(th)
-            back_w = max(0.0, -c) ** 1.25
-            tuck = 1.0 - 0.14 * top_t * (1.0 - 0.78 * back_w)
-            rx = (rxl_raw if s >= 0.0 else rxr_raw) * tuck * rx_bridge
-            yc = 0.5 * (yf + yb)
-            ry_f = max(yc - yf, 0.020) * tuck
-            ry_b = max(yb - yc, 0.020) * (1.0 - 0.03 * top_t * back_w)
-            ry = ry_f if c >= 0.0 else ry_b
-            front_w = max(0.0, c) ** 1.4
-            x = rx * s * (1.0 + 0.03 * dc * front_w)
-            y = yc - ry * c - 0.0052 * dc * front_w
-            # Raise back half of top neck rim smoothly inside ICT's nape (front stays <= -0.102 below mouth!)
-            z_eff = z + 0.016 * back_rise_z * back_w
-            verts[iz, it] = (x, y, z_eff)
+    t_verts = [tuple(v) for v in target_form["head_verts"]]
+    t_tris = [tuple(int(x) for x in t) for t in target_form["head_tris"]]
+    bvh = BVHTree.FromPolygons(t_verts, t_tris)
+    tv = target_form["head_verts"]
+    yc_neck = float(0.5 * (tv[:, 1].min() + tv[:, 1].max()))
 
-    V = verts.reshape(n_z * n_t, 3)
-    polys = []
-    # Outward-wound side quads only (no high-valence pole fans -> zero rough-decimate flips!)
-    for iz in range(n_z - 1):
-        for it in range(n_t):
-            it1 = (it + 1) % n_t
-            a = iz * n_t + it
-            b = iz * n_t + it1
-            c = (iz + 1) * n_t + it
-            d = (iz + 1) * n_t + it1
-            polys.append((a, b, d, c))
+    # 1. Extract the directed open bottom boundary loop of HeadHull skin polygons
+    directed_edges = {}
+    edge_count = {}
+    p_limit = skin_poly_end if skin_poly_end is not None else (len(H_polys) if H_polys is not None else 0)
+    if H_polys is not None and p_limit > 0:
+        for pi in range(p_limit):
+            p = H_polys[pi]
+            if not all(H_part[vi] == "skin" for vi in p):
+                continue
+            m = len(p)
+            for j in range(m):
+                a, b = p[j], p[(j + 1) % m]
+                key = (a, b) if a < b else (b, a)
+                edge_count[key] = edge_count.get(key, 0) + 1
+                directed_edges[key] = (a, b)
 
-    # Smooth jawOpen / mouth-open follow on upper front double-chin so jawOpen stays 100% clean
-    deltas = {k: np.zeros((len(V), 3), dtype=np.float64) for k in H_shapes}
-    chin_sel = (H_part == "skin") & (np.abs(H_verts[:, 0]) < 0.035) & (H_verts[:, 2] < -0.118) & (H_verts[:, 1] < -0.020)
-    if chin_sel.any():
-        front_w = _smooth(0.025, -0.045, V[:, 1]) * (1.0 - _smooth(0.055, 0.088, np.abs(V[:, 0])))
-        z_follow = _smooth(-0.182, -0.125, V[:, 2])
-        w_follow = (front_w * z_follow)[:, None]
-        for k in ("jawOpen", "jawForward", "jawLeft", "jawRight", "viseme_aa", "viseme_O", "viseme_oh"):
-            if k in H_shapes:
-                c_disp = H_shapes[k][chin_sel].mean(axis=0)
-                deltas[k] = w_follow * (0.78 * c_disp[None, :])
+    bedges = [directed_edges[k] for k, c in edge_count.items() if c == 1]
+    next_map = {}
+    for a, b in bedges:
+        next_map[a] = b
 
-    return V, polys, deltas
+    visited = set()
+    best_loop = None
+    for start in next_map:
+        if start in visited:
+            continue
+        loop = []
+        cur = start
+        while cur not in visited and cur in next_map:
+            visited.add(cur)
+            loop.append(cur)
+            cur = next_map[cur]
+        if cur == start and len(loop) >= 32:
+            pts = H_verts[loop]
+            if float(pts[:, 2].min()) < -0.10 and float(pts[:, 0].max() - pts[:, 0].min()) > 0.10:
+                if best_loop is None or len(loop) > len(best_loop):
+                    best_loop = loop
+
+    if best_loop is None:
+        raise RuntimeError("Could not find ICT-FaceKit open neck/jaw bottom boundary loop")
+
+    m_loop = len(best_loop)
+    n_rings = 5 if rough else 10
+    z_collar = -0.205
+    z_tv_min = float(tv[:, 2].min()) + 0.005
+
+    # 2. Extrude each boundary vertex smoothly downward onto target_form's neck surface
+    ring_pos = np.zeros((n_rings + 1, m_loop, 3), dtype=np.float64)
+    ring_pos[0] = H_verts[best_loop]
+
+    # First relax ring 0 onto target_form's smooth outer surface!
+    # At the front under-chin (|th| < 1.35 rad), ICT's original boundary loop hooks UPWARD behind
+    # the chin to z=-0.146 while the chin hangs down to z=-0.169 — creating a folded chin fin and
+    # an open-jaw ring. By placing front ring 0 cleanly BELOW the chin at z=-0.172 on target_form's
+    # smooth throat surface, Z becomes strictly monotonic from chin -> throat -> collar (ZERO fold!).
+    ring0_target = ring_pos[0].copy()
+    front_arc_w = np.zeros(m_loop, dtype=np.float64)
+    for i in range(m_loop):
+        p0 = ring_pos[0, i]
+        th = math.atan2(float(p0[0]), -(float(p0[1]) - yc_neck))
+        # th = 0 at front throat (-Y), |th| = pi at back nape (+Y)
+        w_front = float(1.0 - _smooth(0.55, 1.35, abs(th)))
+        front_arc_w[i] = w_front
+        # Target Z for ring 0: monotonically below the chin tip on the front arc
+        zr0_target = float(p0[2])
+        if w_front > 0.0 and zr0_target > -0.172:
+            zr0_target = zr0_target * (1.0 - w_front) + (-0.172) * w_front
+        ring0_target[i, 2] = zr0_target
+        dx, dy = math.sin(th), -math.cos(th)
+        zr_ray = max(zr0_target, z_tv_min)
+        loc, _nrm, _fi, _dist = bvh.ray_cast(Vector((0.0, yc_neck, zr_ray)), Vector((dx, dy, 0.0)), 0.35)
+        if loc is not None:
+            ring0_target[i, 0] = float(loc.x)
+            ring0_target[i, 1] = float(loc.y)
+    # Smooth ring0_target tangentially to eliminate any per-vertex sawtooth along the ICT jaw rim
+    for _ in range(4):
+        ring0_target = 0.50 * ring0_target + 0.25 * np.roll(ring0_target, 1, axis=0) + 0.25 * np.roll(ring0_target, -1, axis=0)
+    # Apply relaxed ring 0 directly onto H_verts[best_loop] (and diffuse softly 4 rings up into HeadHull!)
+    d_ring0 = ring0_target - ring_pos[0]
+    ring_pos[0] = ring0_target
+    H_verts[best_loop] = ring0_target
+
+    # Build skin adjacency on HeadHull to smoothly diffuse d_ring0 3 rings upward (zero step at seam!)
+    if H_polys is not None and p_limit > 0:
+        sk_adj = {}
+        for pi in range(p_limit):
+            p = H_polys[pi]
+            if not all(H_part[vi] == "skin" for vi in p):
+                continue
+            m = len(p)
+            for j in range(m):
+                a, b = p[j], p[(j + 1) % m]
+                sk_adj.setdefault(a, set()).add(b)
+                sk_adj.setdefault(b, set()).add(a)
+        dist_ring = {v: 0 for v in best_loop}
+        frontier = list(best_loop)
+        for hop in range(1, 5):
+            nxt = []
+            for u in frontier:
+                for w in sk_adj.get(u, ()):
+                    if w not in dist_ring:
+                        dist_ring[w] = hop
+                        nxt.append(w)
+            frontier = nxt
+        disp_map = {v: d_ring0[i].copy() for i, v in enumerate(best_loop)}
+        for hop in range(1, 5):
+            fade = (1.0 - hop / 5.0) ** 1.4
+            for v, h_d in dist_ring.items():
+                if h_d == hop:
+                    prev_nbs = [disp_map[w] for w in sk_adj.get(v, ()) if w in disp_map and dist_ring.get(w, 99) < hop]
+                    if prev_nbs:
+                        dv = fade * np.mean(prev_nbs, axis=0)
+                        disp_map[v] = dv
+                        H_verts[v] += dv
+
+    for i in range(m_loop):
+        p0 = ring_pos[0, i]
+        w_front = float(front_arc_w[i])
+        th = math.atan2(float(p0[0]), -(float(p0[1]) - yc_neck))
+        dx, dy = math.sin(th), -math.cos(th)
+        for r in range(1, n_rings + 1):
+            t = r / float(n_rings)
+            zr = float(p0[2]) * (1.0 - t) + z_collar * t
+            zr_ray = max(zr, z_tv_min)
+            orig = Vector((0.0, yc_neck, zr_ray))
+            ray = Vector((dx, dy, 0.0))
+            loc, _nrm, _fi, _dist = bvh.ray_cast(orig, ray, 0.35)
+            if loc is not None:
+                qx, qy = float(loc.x), float(loc.y)
+            else:
+                qx, qy = float(p0[0]), float(p0[1])
+            w_t = float(_smooth(0.0, 0.45, t))
+            ring_pos[r, i, 0] = float(p0[0]) * (1.0 - w_t) + qx * w_t
+            ring_pos[r, i, 1] = float(p0[1]) * (1.0 - w_t) + qy * w_t
+            ring_pos[r, i, 2] = zr
+
+    # Smooth interior neck rings tangentially & vertically (keeping ring 0 exact!)
+    for _ in range(5):
+        sm = ring_pos.copy()
+        for r in range(1, n_rings + 1):
+            prev_i = np.roll(ring_pos[r], 1, axis=0)
+            next_i = np.roll(ring_pos[r], -1, axis=0)
+            if r < n_rings:
+                avg = 0.25 * (prev_i + next_i + ring_pos[r - 1] + ring_pos[r + 1])
+            else:
+                avg = 0.5 * (prev_i + next_i)
+            sm[r, :, 0] = 0.55 * ring_pos[r, :, 0] + 0.45 * avg[:, 0]
+            sm[r, :, 1] = 0.55 * ring_pos[r, :, 1] + 0.45 * avg[:, 1]
+        ring_pos = sm
+
+    # 3. Build new vertices (rings 1..n_rings) and absolute-index quads stitched to best_loop
+    n0 = len(H_verts)
+    V_new = ring_pos[1:].reshape(n_rings * m_loop, 3)
+
+    def _vidx(r, i):
+        if r == 0:
+            return best_loop[i]
+        return n0 + (r - 1) * m_loop + i
+
+    P_abs = []
+    for r in range(n_rings):
+        for i in range(m_loop):
+            i1 = (i + 1) % m_loop
+            a = _vidx(r, i)
+            b = _vidx(r, i1)
+            a_next = _vidx(r + 1, i)
+            b_next = _vidx(r + 1, i1)
+            # Head polygon traverses a -> b, so stitched neck quad traverses b -> a -> a_next -> b_next
+            P_abs.append((b, a, a_next, b_next))
+
+    # Post-stitch C2 relaxation across the under-chin / throat seam (HeadHull + stitched neck together!)
+    # so the chin flows smoothly down into the neck with ZERO fin/spike in side profile or open-jaw!
+    if H_polys is not None and p_limit > 0:
+        V_all = np.vstack([H_verts, V_new])
+        seam_adj = {}
+        for pi in range(p_limit):
+            p = H_polys[pi]
+            if not all(H_part[vi] == "skin" for vi in p):
+                continue
+            m = len(p)
+            for j in range(m):
+                a, b = p[j], p[(j + 1) % m]
+                seam_adj.setdefault(a, set()).add(b)
+                seam_adj.setdefault(b, set()).add(a)
+        for p in P_abs:
+            m = len(p)
+            for j in range(m):
+                a, b = p[j], p[(j + 1) % m]
+                seam_adj.setdefault(a, set()).add(b)
+                seam_adj.setdefault(b, set()).add(a)
+        # Smooth vertices on the lower chin & upper throat (z < -0.132, y < 0.055, above collar z > -0.198)
+        seam_w = (
+            _smooth(-0.128, -0.150, V_all[:, 2])
+            * _smooth(-0.202, -0.188, V_all[:, 2])
+            * _smooth(0.065, 0.015, V_all[:, 1])
+        )
+        seam_active = [vi for vi in np.where(seam_w > 1e-4)[0] if vi in seam_adj]
+        for _ in range(16):
+            Vn = V_all.copy()
+            for vi in seam_active:
+                nb = list(seam_adj[vi])
+                if nb:
+                    w = float(seam_w[vi]) * 0.45
+                    Vn[vi] = V_all[vi] * (1.0 - w) + V_all[nb].mean(axis=0) * w
+            V_all = Vn
+        H_verts[:] = V_all[:n0]
+        V_new = V_all[n0:]
+
+    # 4. Smoothly decay ALL 68 blendshape deltas from 1.0x at ring 0 down to 0.0x at collar.
+    #    For jaw-opening shapes, gently recede the front throat arc backward (+Y) and downward (-Z)
+    #    with the chin so the stationary throat NEVER pokes through the open jaw as a ring!
+    jaw_recede_scale = {
+        "jawOpen": 1.00,
+        "viseme_aa": 0.72,
+        "viseme_O": 0.55,
+        "viseme_oh": 0.55,
+    }
+    deltas_new = {}
+    for k, sh in H_shapes.items():
+        d0 = sh[best_loop].copy()  # (m_loop, 3)
+        j_sc = jaw_recede_scale.get(k, 0.0)
+        if j_sc > 0.0:
+            d0[:, 1] += j_sc * 0.026 * front_arc_w
+            d0[:, 2] -= j_sc * 0.014 * front_arc_w
+            sh[best_loop] = d0
+            # Also smoothly blend 2 hops up into under-chin so ring 0 has zero crease during jawOpen
+            if H_polys is not None and p_limit > 0:
+                extra_map = {v: np.array([0.0, j_sc * 0.026 * front_arc_w[i], -j_sc * 0.014 * front_arc_w[i]]) for i, v in enumerate(best_loop)}
+                for hop in (1, 2):
+                    fade = (1.0 - hop / 3.0) ** 1.3
+                    for v, h_d in dist_ring.items():
+                        if h_d == hop:
+                            prev_nbs = [extra_map[w] for w in sk_adj.get(v, ()) if w in extra_map and dist_ring.get(w, 99) < hop]
+                            if prev_nbs:
+                                dv = fade * np.mean(prev_nbs, axis=0)
+                                extra_map[v] = dv
+                                sh[v] += dv
+        d_rings = np.zeros((n_rings, m_loop, 3), dtype=np.float64)
+        if np.any(d0 != 0.0):
+            d_cur = d0.copy()
+            for r in range(1, n_rings + 1):
+                t = r / float(n_rings)
+                w = (1.0 - t) ** 1.05
+                d_cur = 0.60 * d_cur + 0.20 * np.roll(d_cur, 1, axis=0) + 0.20 * np.roll(d_cur, -1, axis=0)
+                d_rings[r - 1] = w * d_cur
+        deltas_new[k] = d_rings.reshape(n_rings * m_loop, 3)
+
+    return V_new, P_abs, deltas_new
 
 
 def _grid_to_tri_mesh(grid_verts):
@@ -908,11 +1099,35 @@ def load_target_form_from_glb(glb_path: str):
     _, hm = meshes[head_key]
     pr = hm["primitives"][0]
     V = to_blender(read_acc(pr["attributes"]["POSITION"]))
-    uvs = read_acc(pr["attributes"]["TEXCOORD_0"]).astype(np.float64) if "TEXCOORD_0" in pr["attributes"] else np.zeros((len(V), 2))
+    if "TEXCOORD_0" in pr["attributes"]:
+        uvs = read_acc(pr["attributes"]["TEXCOORD_0"]).astype(np.float64)
+        # glTF TEXCOORD_0 uses V=0 at top of image; Blender/_sample_image_bilinear uses V=0 at bottom!
+        uvs[:, 1] = 1.0 - uvs[:, 1]
+    else:
+        uvs = np.zeros((len(V), 2))
     idx = read_acc(pr["indices"]).astype(np.int32).reshape(-1, 3)
     skin_img = read_tex(pr.get("material"))
     if skin_img is None:
         skin_img = np.full((64, 64, 3), [218, 166, 142], dtype=np.uint8)
+    else:
+        # Clean any pitch-black cigar-hole mask oval painted on the lower face so no-cigar jawOpen stays clean
+        hole = (skin_img.max(axis=2) < 35)
+        if hole.any() and hole.sum() < 0.02 * hole.size:
+            img_f = skin_img.astype(np.float32)
+            valid = ~hole
+            for _ in range(36):
+                if valid.all():
+                    break
+                for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    sv = np.roll(valid, (dy, dx), axis=(0, 1))
+                    fill = (~valid) & sv
+                    if fill.any():
+                        img_f[fill] = np.roll(img_f, (dy, dx), axis=(0, 1))[fill]
+                        valid[fill] = True
+            # Lightly smooth the inpainted hole interior so there is zero hard border
+            sm = _gauss2d(img_f, sigma=2.5)
+            img_f[hole] = sm[hole]
+            skin_img = np.clip(np.round(img_f), 0, 255).astype(np.uint8)
 
     hair_img = _make_sal_alt_hair_texture()
     ear_img = _make_sal_alt_ear_texture()
@@ -1037,9 +1252,11 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         eye_preserve = np.maximum(eye_preserve, w_e)
 
     # Compute target head interior centerline (star-shaped ray origin for fold-proof projection!)
+    # Use zc_min = -0.060 (jaw-hinge height) so the lower chin/under-chin/throat uses SPHERICAL
+    # rays instead of horizontal cylindrical rays — mathematically preventing any under-chin accordion fold!
     tv = target_form["head_verts"]
     yc_target = float(0.5 * (tv[:, 1].min() + tv[:, 1].max()))
-    zc_min = float(tv[:, 2].min()) + 0.035
+    zc_min = -0.060
     zc_max = float(tv[:, 2].max()) - 0.035
 
     def _ray_target(p):
@@ -1143,34 +1360,8 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     )
     delta[:, 0] += np.sign(W_proj[:, 0]) * 0.0034 * temple_round
 
-    # M185 5(a) Pass 4-5: Smoothly tuck ICT's bottom-back nape AND sub-ear side rim gently onto the
-    # P1 neck contour so the nape-to-neck transition flows cleanly with zero horizontal notch or fin!
-    nape_tuck = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * _smooth(-0.088, -0.124, W_proj[:, 2])
-        * _smooth(0.015, 0.090, W_proj[:, 1])
-    )
-    delta[:, 1] -= 0.007 * nape_tuck
-    delta[:, 0] -= 0.08 * W_proj[:, 0] * nape_tuck
-    delta[:, 2] -= 0.006 * nape_tuck
-
-    side_rim_tuck = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * _smooth(-0.108, -0.140, W_proj[:, 2])
-        * _smooth(-0.010, 0.045, W_proj[:, 1])
-    )
-    delta[:, 0] -= 0.10 * W_proj[:, 0] * side_rim_tuck
-    delta[:, 1] -= 0.005 * side_rim_tuck
-
-    chin_rim = (
-        skin.astype(np.float64)
-        * (1.0 - keep_mask)
-        * _smooth(-0.136, -0.156, W_proj[:, 2])
-        * _smooth(0.035, -0.025, W_proj[:, 1])
-    )
-    delta[:, 1] += 0.0065 * chin_rim
+    # Neck is now topologically stitched directly onto ICT's open bottom boundary loop in
+    # build_sal_neck_mesh, so no artificial nape/side/chin rim tuck is needed!
 
     delta_sm_w = skin.astype(np.float64) * (1.0 - 0.85 * keep_mask) * (1.0 - 0.65 * brow_core)
     delta = _laplacian_smooth(delta, adj, delta_sm_w, iters=6, lam=0.35)
@@ -1180,6 +1371,44 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[hard_eye] = 0.0
     delta[hard_mouth] = mouth_shift
     W = W_old + delta
+
+    # M190 Point 2/5 FIX: Iron out ICT-FaceKit's folded under-chin spike (which creates a sharp chin fin
+    # in side profile and a horizontal ring under the open jaw) AND ICT's residual ear-root crease on HeadHull
+    # (which leaves a faint arc right in front of the ear lobe).
+    chin_fold_w = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(-0.125, -0.145, W[:, 2])
+        * _smooth(0.065, 0.015, W[:, 1])
+    )
+    W = _laplacian_smooth(W, adj, chin_fold_w, iters=18, lam=0.45)
+
+    ear_root_w = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(0.068, 0.082, np.abs(W[:, 0]))
+        * _smooth(0.045, 0.065, W[:, 1])
+        * (1.0 - _smooth(0.115, 0.135, W[:, 1]))
+        * _smooth(-0.080, -0.062, W[:, 2])
+        * (1.0 - _smooth(0.015, 0.032, W[:, 2]))
+    )
+    W = _laplacian_smooth(W, adj, ear_root_w, iters=12, lam=0.40)
+
+    # Also smooth jawOpen / jaw-opening deltas across the under-chin fold so the open chin
+    # never folds over the throat into a sharp ring!
+    jaw_chin_active = np.where(chin_fold_w > 1e-4)[0]
+    for jk in ("jawOpen", "viseme_aa", "viseme_O", "viseme_oh"):
+        if jk in shapes and len(jaw_chin_active) > 0:
+            jd = shapes[jk].copy()
+            for _ in range(14):
+                jdn = jd.copy()
+                for vi in jaw_chin_active:
+                    nb = adj[vi]
+                    if nb:
+                        w = float(chin_fold_w[vi]) * 0.42
+                        jdn[vi] = jd[vi] * (1.0 - w) + jd[nb].mean(axis=0) * w
+                jd = jdn
+            shapes[jk] = jd
 
     # Move mouth interior, teeth, gums, and tongue by the exact same coherent mouth_shift
     mouth_parts = np.isin(part, ("teeth_upper", "teeth_lower", "tongue", "gums", "mouth_interior"))
@@ -1337,17 +1566,11 @@ def assign_retargeted_uvs_and_bake_albedo(
     for pi, p in enumerate(polys):
         if e0 <= pi < e1:
             pid = 1
-            pts_e = V[list(p)]
-            fn_e = np.cross(pts_e[1] - pts_e[0], pts_e[2] - pts_e[0])
-            fn_e_len = float(np.linalg.norm(fn_e))
-            if fn_e_len > 1e-12:
-                fn_e = fn_e / fn_e_len
             is_left = V[p[0], 0] >= 0.0
-            is_back = float(fn_e[1]) > 0.25
             if is_left:
-                u_lo, u_hi = (0.742, 0.800) if not is_back else (0.806, 0.862)
+                u_lo, u_hi = 0.742, 0.862
             else:
-                u_lo, u_hi = (0.872, 0.930) if not is_back else (0.936, 0.992)
+                u_lo, u_hi = 0.872, 0.992
             uvp = []
             for vi in p:
                 ty = np.clip((V[vi, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
@@ -1462,7 +1685,21 @@ def assign_retargeted_uvs_and_bake_albedo(
 
     ear_mask = pid_map == 1
     if ear_mask.any():
-        e_img = target_form["ear_img"]
+        # Match ear base skin tone directly to the adjacent cheek/side-head skin so zero seam arc shows beside the lobe,
+        # and use the continuous C2 ear shading (no horizontal cutoff line / paler block!)
+        cheek_probe = (
+            skin_mask
+            & (np.abs(pos_map[:, :, 0]) > 0.072)
+            & (pos_map[:, :, 1] > 0.055)
+            & (pos_map[:, :, 1] < 0.115)
+            & (pos_map[:, :, 2] > -0.065)
+            & (pos_map[:, :, 2] < 0.015)
+        )
+        if cheek_probe.any():
+            cheek_rgb = np.median(albedo[cheek_probe], axis=0) * 255.0
+        else:
+            cheek_rgb = np.array([202.0, 140.0, 114.0], dtype=np.float64)
+        e_img = _make_sal_alt_ear_texture(base_rgb=cheek_rgb)
         pos_e = pos_map[ear_mask]
         u_e = np.clip((pos_e[:, 1] - ear_y0) / max(ear_y1 - ear_y0, 1e-5), 0.0, 1.0)
         v_e = np.clip((pos_e[:, 2] - ear_z0) / max(ear_z1 - ear_z0, 1e-5), 0.0, 1.0)

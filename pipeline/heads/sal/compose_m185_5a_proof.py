@@ -7,6 +7,7 @@ Usage:
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -158,19 +159,22 @@ def main():
     s3.save(os.path.join(out_dir, "03_turns_30_50.png"))
 
     # ------------------------------------------------------------------
-    # 04_jaw_open_corners.png: M177 5(c) Jaw Open (0.75) + zoomed viewer-left & viewer-right corners
+    # 04_jaw_open_corners.png: M177 5(c) + M190 Point 2 Jaw Open (0.75) + 3x corners + 6x viewer-right crop
     # ------------------------------------------------------------------
     # Mouth sits around x=240..460, y=420..570 in 700x740 front render
     # Viewer-left corner box: (225, 425, 345, 545) -> 120x120 zoomed 3x to 360x360
     # Viewer-right corner box: (355, 425, 475, 545) -> 120x120 zoomed 3x to 360x360
+    # Viewer-right 6x close-up box: (386, 466, 446, 526) -> 60x60 zoomed 6x to 360x360
     vl_crop = jaw_open.crop((225, 425, 345, 545)).resize((360, 360), Image.Resampling.LANCZOS)
     vr_crop = jaw_open.crop((355, 425, 475, 545)).resize((360, 360), Image.Resampling.LANCZOS)
+    vr_crop_6x = jaw_open.crop((386, 466, 446, 526)).resize((360, 360), Image.Resampling.LANCZOS)
     jaw_box = jaw_open.copy()
     dj = ImageDraw.Draw(jaw_box)
     dj.rectangle((225, 425, 345, 545), outline=(30, 160, 255), width=2)
     dj.rectangle((355, 425, 475, 545), outline=(255, 130, 30), width=2)
+    dj.rectangle((386, 466, 446, 526), outline=(220, 30, 45), width=2)
 
-    w4 = 700 + 360 + pad * 3
+    w4 = 700 + 360 * 2 + pad * 4
     h4 = 740 + hdr + pad * 2
     s4 = Image.new("RGB", (w4, h4), (242, 242, 242))
     d4 = ImageDraw.Draw(s4)
@@ -180,6 +184,8 @@ def main():
     s4.paste(vl_crop, (pad * 2 + 700, hdr))
     d4.text((pad * 2 + 700, hdr + 368), "Viewer-Right Corner (3x)", fill=(200, 90, 15), font=font_sm)
     s4.paste(vr_crop, (pad * 2 + 700, hdr + 394))
+    d4.text((pad * 3 + 1060, 10), "Viewer-Right Corner (6x Close-Up)", fill=(195, 25, 35), font=font_sm)
+    s4.paste(vr_crop_6x, (pad * 3 + 1060, hdr))
     s4.save(os.path.join(out_dir, "04_jaw_open_corners.png"))
 
     # ------------------------------------------------------------------
@@ -216,19 +222,50 @@ def main():
             back_errs.append(abs(int(xs_b[0]) - int(xs_p[0])))
             front_errs.append(abs(int(xs_b[-1]) - int(xs_p[-1])))
 
+    # Optional M190 Point 4(d) target_form_source metadata from CLI flags
+    target_branch = None
+    target_commit = None
+    target_glb = None
+    for arg in sys.argv[3:]:
+        if arg.startswith("--target-branch="):
+            target_branch = arg.split("=", 1)[1]
+        elif arg.startswith("--target-commit="):
+            target_commit = arg.split("=", 1)[1]
+        elif arg.startswith("--target-glb="):
+            target_glb = arg.split("=", 1)[1]
+
+    target_form_source = None
+    if target_glb and os.path.isfile(target_glb):
+        h = hashlib.sha256()
+        with open(target_glb, "rb") as tf:
+            for chunk in iter(lambda: tf.read(1 << 20), b""):
+                h.update(chunk)
+        target_form_source = dict(
+            mode="glb",
+            branch=target_branch,
+            commit=target_commit,
+            glb_path=target_glb,
+            bytes=os.path.getsize(target_glb),
+            sha256=h.hexdigest(),
+        )
+
+    sheets = [
+        "01_front_pair.png",
+        "02_side_profile.png",
+        "03_turns_30_50.png",
+        "04_jaw_open_corners.png",
+        "05_four_presets_vs_f1.png",
+    ]
     metrics = dict(
         commit=sha,
         clean_tree=clean_tree,
+        render_script="pipeline/heads/sal/render_m185_5a_proof.py + pipeline/heads/sal/compose_m185_5a_proof.py",
+        files_rendered=sheets,
+        target_form_source=target_form_source,
         p1_unstretched_size=list(p1_dims),
         side_front_mean_abs_px=round(float(np.mean(front_errs)), 2) if front_errs else None,
         side_back_mean_abs_px=round(float(np.mean(back_errs)), 2) if back_errs else None,
-        sheets=[
-            "01_front_pair.png",
-            "02_side_profile.png",
-            "03_turns_30_50.png",
-            "04_jaw_open_corners.png",
-            "05_four_presets_vs_f1.png",
-        ],
+        sheets=sheets,
     )
     with open(os.path.join(out_dir, "metrics.json"), "w", encoding="utf-8") as f:
         json.dump(metrics, f, indent=2)
