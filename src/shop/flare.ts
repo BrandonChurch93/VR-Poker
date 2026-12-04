@@ -10,6 +10,8 @@ import type { ShopFlare } from "../core/world";
 
 /** Seconds the smoke takes to clear after the flare goes out. world.shop.flare is kept that long. */
 export const FLARE_SMOKE_CLEAR_SECONDS = 10;
+/** Seconds the extinguisher's cloud takes to clear after the handle is let go. world.shop.blast is kept that long. */
+export const BLAST_CLOUD_CLEAR_SECONDS = 3;
 /** Seconds of burning after which the room holds all the smoke it will. */
 export const FLARE_SMOKE_FILL_SECONDS = 9;
 /** Seconds the light takes to come up when it is struck, and to die at the end. */

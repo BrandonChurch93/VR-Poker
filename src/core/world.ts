@@ -591,6 +591,37 @@ export interface ShopFlare {
   /** Which of tonight's bought things the flare is, from 0: where it lies follows from it. */
   slot: number;
 }
+/** What the shop's things have left on one man. Each is the tick it lasts until, or null when it is not on him.
+ *  A man's unit draws it; the shop only says so (kit/13-SHOP.md, section 7: "No one is hurt"). */
+export interface ShopManMarks {
+  /** Frosted white by the extinguisher, for shop.frostThawSeconds. */
+  frostUntil: number | null;
+  /** Sooted by the fire ball, for shop.sootFadeSeconds. */
+  sootUntil: number | null;
+  /** Wet from a drink, for shop.dryOffSeconds. */
+  wetUntil: number | null;
+}
+/** The men's hair tonight (kit/13-SHOP.md, section 5: the clippers and the tonic). It is whole again the next night. */
+export interface ShopHair {
+  salBald: boolean;
+  salSidesCut: boolean;
+  salNewHairCut: boolean;
+  donnieMulletCut: boolean;
+  donnieMustacheWhole: boolean;
+  vinceHairCut: boolean;
+}
+/** A print the camera made: taken at `tick`, its picture is there from `developedAt`; `subject` is the man in the middle of the frame, or null. */
+export interface ShopPrint {
+  id: string;
+  tick: number;
+  developedAt: number;
+  subject: ManName | null;
+}
+/** The extinguisher's blast: since the tick the handle was squeezed, until the tick it was let go (null while it is held). */
+export interface ShopBlast {
+  since: number;
+  until: number | null;
+}
 export interface ShopCardFace {
   view: "grid" | "detail";
   category: string;
@@ -619,6 +650,20 @@ export interface ShopSlice {
   serve: ShopServe | null;
   /** The struck flare, kept until its smoke has cleared, or null. */
   flare: ShopFlare | null;
+  /** What the things have left on each man: frost, soot, wet. */
+  marks: Record<ManName, ShopManMarks>;
+  /** The men's hair tonight. */
+  hair: ShopHair;
+  /** True while the lighter's flame is up. */
+  lighterLit: boolean;
+  /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
+  blast: ShopBlast | null;
+  /** The tick of the camera's last flash tonight, or null. */
+  flashTick: number | null;
+  /** The tick of the last bang tonight (firecrackers, the bottle rocket), or null. */
+  bangTick: number | null;
+  /** The camera's prints that are kept, oldest first (at most shop.printsKept). */
+  prints: ShopPrint[];
 }
 
 export interface World {
@@ -810,6 +855,17 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       boomboxPlaying: false,
       serve: null,
       flare: null,
+      marks: {
+        Sal: { frostUntil: null, sootUntil: null, wetUntil: null },
+        Vince: { frostUntil: null, sootUntil: null, wetUntil: null },
+        Donnie: { frostUntil: null, sootUntil: null, wetUntil: null },
+      },
+      hair: { salBald: true, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: true, vinceHairCut: false },
+      lighterLit: false,
+      blast: null,
+      flashTick: null,
+      bangTick: null,
+      prints: [],
     },
   };
 };
