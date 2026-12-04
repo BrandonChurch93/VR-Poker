@@ -92,6 +92,8 @@ export function poseClayHand(
   wrist: Pose,
   pinch: number,
   curl: FiveFingers,
+  /** 0 to 1: the thumb carried over into its hold round a thing across the palm (skeleton.ts, HAND.thumbAround). */
+  around = 0,
 ): Record<string, number> {
   if (disposedClayRigs.has(rig)) return {};
   const { root, bones, restQ } = rig;
@@ -136,7 +138,7 @@ export function poseClayHand(
   }
 
   const tc = c[0];
-  const ta = thumbJointAngles(tc);
+  const ta = thumbJointAngles(tc, around);
   rotateBoneWristAxis("thumb-metacarpal", [0, t, 0], ta.cmcY);
   rotateBoneWristAxis("thumb-metacarpal", [-1, 0, 0], ta.cmcX);
   rotateBoneWristAxis("thumb-phalanx-proximal", [0, t, 0], ta.mcpY);
@@ -156,7 +158,7 @@ export function poseClayHand(
     const err = Math.hypot(scratch.wp.x - expectedLocal[0], scratch.wp.y - expectedLocal[1], scratch.wp.z - expectedLocal[2]) * 1000;
     tipErrorsMm[boneName] = Number(err.toFixed(2));
   };
-  checkTip("thumb-tip", thumbChain(side, tc)[3]);
+  checkTip("thumb-tip", thumbChain(side, tc, around)[3]);
   for (let fi = 0; fi < 4; fi++) {
     checkTip(`${CLAY_FINGERS[fi]}-tip`, fingerChain(side, fi + 1, c[fi + 1])[3]);
   }

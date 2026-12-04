@@ -259,7 +259,7 @@ def main():
                 "backdropDeltaRgb": [round(x - y, 1) for x, y in zip(bh["cuffs"][0].get("backdropRgb", [0, 0, 0]), ah["cuffs"][0].get("backdropRgb", [0, 0, 0]))],
             }
         things = {}
-        for view in ("h3", "h4", "grips1_palm", "grips2_palm", "grips3_palm", "grips1_side", "grips2_side", "grips3_side", "seat", "fan"):
+        for view in ["h3", "h4"] + [f"grips{f}_{v}" for v in ("palm", "side") for f in range(1, 10)] + ["seat", "fan"]:
             rp = os.path.join(a.raw, f"{view}_{tier}.png.record.json")
             if not os.path.exists(rp):
                 continue
@@ -281,7 +281,7 @@ def main():
                 up = np.cross(right, look)
                 inplane = np.array([ax @ right, ax @ up])
                 rows.append({"thing": th["kind"], "axisToViewerDeg": round(math.degrees(math.asin(min(1, abs(ax @ look)))), 1),
-                             "tiltFromUprightInPictureDeg": round(math.degrees(math.atan2(inplane[0], inplane[1])), 1) if np.linalg.norm(inplane) > 0.2 else None})
+                             "tiltFromUprightInPictureDeg": round((math.degrees(math.atan2(inplane[0], inplane[1])) + 90) % 180 - 90, 1) if np.linalg.norm(inplane) > 0.2 else None})
             things[view] = rows
         t["views"] = things
         out["tiers"][tier] = t

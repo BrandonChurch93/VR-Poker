@@ -60,7 +60,7 @@ const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
 const holdOf = (thing: Pose, up: number): Pose => ({ p: add(thing.p, rot(thing.q, [0, 0, up])), q: qMul(thing.q, TO_HOLD) });
 
 interface DrawnThing { shape: "box" | "disc"; size: Vec3; colour: number; pose: Pose; kind: string }
-interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; grip?: string; gripName?: string }
+interface DrawnHand { side: HandSide; wrist: Pose; pinch: number; curl: FiveFingers; around?: number; grip?: string; gripName?: string }
 interface Cam { place: Vec3; aim: Vec3; fov: number }
 interface Shot { name: string; page: "studio" | "seat"; cam: Cam; hands: DrawnHand[]; things: DrawnThing[]; mmPerPx?: number; note?: string }
 
@@ -75,10 +75,11 @@ const shapeOfKind = (kind: string): ThingShape => {
 };
 
 /** A hand that holds a thing of a kind by the game's own grip, and the thing where that grip has it. */
-const holding = (side: HandSide, wrist: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
+const holding = (side: HandSide, wristIn: Pose, kind: string): { hand: DrawnHand; things: DrawnThing[] } => {
   const shape = shapeOfKind(kind);
   const grip = gripFor(side, shape);
-  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, grip: kind, gripName: gripNameFor(shape) };
+  const wrist = wristIn;
+  const hand: DrawnHand = { side, wrist, pinch: grip.pinch, curl: grip.curl, around: grip.around ?? 0, grip: kind, gripName: grip.core ?? gripNameFor(shape) };
   const held = composePose(wrist, grip.thingInHand);
   const card = KINDS.card!;
   if (kind === "fan") {
@@ -105,8 +106,8 @@ const fovFor = (pxHigh: number) => (2 * Math.atan((pxHigh * MM) / 2 / CAM_BACK) 
 const at = (px: number, py: number, z = STUDIO_Z): Vec3 => [(px - W / 2) * MM, STUDIO_Y - (py - H / 2) * MM, z];
 const studioCam = (centre: Vec3 = [0, STUDIO_Y, STUDIO_Z], zoom = 1): Cam => ({ place: [centre[0], centre[1], STUDIO_Z + CAM_BACK], aim: [centre[0], centre[1], STUDIO_Z], fov: fovFor(H / zoom) });
 const UP: Vec3 = [0, 1, 0];
-const palmToViewer = qFacing(UP, [0, 0, 1]);
 const thumbToViewer = qFacing(UP, norm([-1, 0, 0.25])); // a right hand seen from its thumb's side: the O of a pinch is seen through
+const palmToViewer = qFacing(UP, [0, 0, 1]);
 const O_CURL: FiveFingers = [0.35, 0.35, 0.14, 0.18, 0.22];
 
 // The wrists of H3's five hands: where the cuff's top edge meets the hand in the approved picture (pixels of H3).
@@ -154,29 +155,32 @@ const h4Hands = (): { hands: DrawnHand[]; things: DrawnThing[] } => {
   };
 };
 
-// Each core grip holding its thing, close: six to a frame at H3's scale, once palm to the viewer and once from the thumb's side.
-const CORE: [string, string][] = [
-  ["card fan", "fan"], ["single card", "card"], ["banded stack", "stack"], ["roll", "roll"], ["whiskey glass", "glass"], ["whiskey bottle", "whiskey_bottle"],
-  ["beer bottle", "beer_bottle"], ["bottle opener", "bottle_opener"], ["lighter", "lighter"], ["peanut", "peanut"], ["dice", "die"], ["car keys", "keys"],
-  ["lamp chain", "lamp_chain"], ["ranking card", "ranking_card"], ["cigar", "cigar"], ["cigar cutter", "cigar_cutter"], ["house card", "house_card"],
+// Each core grip holding its thing, close, at H3's scale, once palm to the viewer and once from the thumb's side.
+// A frame is a row of [core grip, kind, mm right of the frame's middle]. The two bottles are long and a whole-hand
+// grip has them across the palm, so they stand further apart than the rest; no thing crosses a neighbour's hand.
+const PITCH = 133;
+const rowOf = (names: [string, string][]): [string, string, number][] => names.map(([n, k], i) => [n, k, (i - (names.length - 1) / 2) * PITCH]);
+const GRIP_FRAMES: [string, string, number][][] = [
+  [["card fan", "fan", -290], ["single card", "card", -155], ["banded stack", "stack", -20], ["roll", "roll", 150], ["whiskey glass", "glass", 295]],
+  [["whiskey bottle", "whiskey_bottle", -258], ["beer bottle", "beer_bottle", 12], ["bottle opener", "bottle_opener", 235], ["lighter", "lighter", 345]],
+  rowOf([["peanut", "peanut"], ["dice", "die"], ["car keys", "keys"], ["lamp chain", "lamp_chain"], ["ranking card", "ranking_card"]]),
+  rowOf([["cigar", "cigar"], ["cigar cutter", "cigar_cutter"], ["house card", "house_card"]]),
 ];
+const CORE = GRIP_FRAMES.flat();
 const coreMissing = (cfg.hands.coreGrips as string[]).filter((g) => !CORE.some(([name]) => name === g));
 if (coreMissing.length > 0) throw new Error(`core grips with no frame: ${coreMissing.join(", ")}`);
-const GRIP_COLS = 6;
-const gripX = (i: number) => (i - (GRIP_COLS - 1) / 2) * (W / GRIP_COLS) * MM;
 const gripFrames = (): Shot[] => {
   const shots: Shot[] = [];
-  for (let f = 0; f < 3; f++) {
-    const row = CORE.slice(f * GRIP_COLS, (f + 1) * GRIP_COLS);
+  GRIP_FRAMES.forEach((row, f) => {
     for (const [view, q] of [["palm", palmToViewer], ["side", thumbToViewer]] as const) {
-      const made = row.map(([name, kind], i) => {
-        const h = holding("right", { p: [gripX(i), STUDIO_Y - 0.075, STUDIO_Z], q }, kind);
+      const made = row.map(([name, kind, x]) => {
+        const h = holding("right", { p: [x / 1000, STUDIO_Y - 0.075, STUDIO_Z], q }, kind);
         h.hand.grip = name;
         return h;
       });
       shots.push({ name: `grips${f + 1}_${view}`, page: "studio", cam: studioCam(), hands: made.map((m) => m.hand), things: made.flatMap((m) => m.things), mmPerPx: MM * 1000 });
     }
-  }
+  });
   return shots;
 };
 
@@ -328,7 +332,7 @@ const HELPER = `
       const rig = hb.rigs[h.side][used[h.side]++];
       if (!rig) throw new Error('not enough ' + h.side + ' hands loaded');
       rig.root.visible = true;
-      const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl);
+      const tipErrs = w.vrPokerClayPose.poseClayHand(rig, h.side, h.wrist, h.pinch, h.curl, h.around || 0);
       rig.root.updateMatrixWorld(true);
       const all = hb.bones(rig), joints = {};
       for (const k of ['wrist', 'thumb-tip', 'index-finger-tip', 'middle-finger-tip', 'ring-finger-tip', 'pinky-finger-tip', 'middle-finger-phalanx-proximal']) if (all[k]) joints[k] = all[k].map((x) => Number(x.toFixed(5)));
@@ -347,13 +351,23 @@ const HELPER = `
     const v = new V(), l = new V(), inv = new M();
     const n = clay.geometry.getAttribute('position').count;
     const world = new Float32Array(n * 3);
+    const rest = clay.geometry.getAttribute('position'), si = clay.geometry.getAttribute('skinIndex'), sw = clay.geometry.getAttribute('skinWeight');
+    const handInv = new M();
+    /** The bone with the most weight on a point of the clay. */
+    const boneOf = (i) => {
+      let best = 0, bw = -1;
+      for (let k = 0; k < 4; k++) { const wgt = sw.getComponent(i, k); if (wgt > bw) { bw = wgt; best = si.getComponent(i, k); } }
+      const b = clay.skeleton.bones[best];
+      return b ? b.name : String(best);
+    };
     for (let i = 0; i < n; i++) { clay.getVertexPosition(i, v); v.applyMatrix4(clay.matrixWorld); world[i * 3] = v.x; world[i * 3 + 1] = v.y; world[i * 3 + 2] = v.z; }
     for (const m of hb.things) {
       const t = m.userData.spec;
       if (t.kind === 'bench.slab') continue;
       m.updateMatrixWorld(true);
       inv.copy(m.matrixWorld).invert();
-      let deepest = 0, over1 = 0, near = 0;
+      let deepest = 0, over1 = 0, near = 0, deepestI = -1;
+      const byBone = {};
       for (let i = 0; i < n; i++) {
         l.set(world[i * 3], world[i * 3 + 1], world[i * 3 + 2]).applyMatrix4(inv);
         let d; // signed distance: negative inside
@@ -365,10 +379,21 @@ const HELPER = `
           d = qx > 0 || qy > 0 || qz > 0 ? Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) : Math.max(qx, qy, qz);
         }
         if (d < 0.02) near++;
-        if (-d > deepest) deepest = -d;
-        if (d < -0.001) over1++;
+        if (-d > deepest) { deepest = -d; deepestI = i; }
+        if (d < -0.001) { over1++; const b = boneOf(i); byBone[b] = (byBone[b] || 0) + 1; }
       }
-      if (near > 0) res.push({ thing: t.kind, deepestMm: Number((deepest * 1000).toFixed(2)), pointsOver1mm: over1, pointsWithin20mm: near });
+      const out = { thing: t.kind, deepestMm: Number((deepest * 1000).toFixed(2)), pointsOver1mm: over1, pointsWithin20mm: near };
+      if (deepestI >= 0 && deepest > 0.001) {
+        // where the deepest point is: in the hand's own frame now, where it lies in the model at rest, and the bone that carries it most
+        const mm = (x) => Number((x * 1000).toFixed(1));
+        handInv.copy(rig.root.matrixWorld).invert();
+        l.set(world[deepestI * 3], world[deepestI * 3 + 1], world[deepestI * 3 + 2]).applyMatrix4(handInv);
+        out.deepestInHandMm = [mm(l.x), mm(l.y), mm(l.z)];
+        out.deepestAtRestMm = [mm(rest.getX(deepestI)), mm(rest.getY(deepestI)), mm(rest.getZ(deepestI))];
+        out.deepestBone = boneOf(deepestI);
+        out.pointsOver1mmByBone = byBone;
+      }
+      if (near > 0) res.push(out);
     }
     return res;
   };

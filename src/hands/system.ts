@@ -7,7 +7,7 @@
 import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, gripFor, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, isWrapped, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -137,8 +137,9 @@ const handColliderOffsets = (
   curl: FiveFingers,
   heldShape: ThingShape | null,
   thingInHand: Pose | null,
+  around = 0,
 ): { d: Vec3; r: number }[] => {
-  const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl);
+  const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl, around);
   const offsets: { d: Vec3; r: number }[] = [
     { d: [0, 0, 0], r: HAND.wristRadius },
     { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
@@ -154,16 +155,23 @@ const handColliderOffsets = (
   return offsets;
 };
 
+/** A thing is taken in its whole-hand core grip when its own axis is within this of lying across the palm, radians. */
+const WRAP_WITHIN = Math.PI / 3;
+/** The thumb starts to get ready when the thing is this far from its place in the grip, and is ready at the second distance, metres. */
+const PRESHAPE_FROM = 0.14;
+const PRESHAPE_FULL = 0.04;
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
 export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
   const skipStill = options.skipStill !== false;
   let lastValidTick = 0;
   /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
   const grips = new Map<string, Grip>();
-  const gripOf = (side: HandSide, shape: ThingShape): Grip => {
-    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}`;
+  /** `wrapped` false: the generic grip, for a thing a whole-hand core grip cannot take the way the hand has come to it. */
+  const gripOf = (side: HandSide, shape: ThingShape, wrapped = true): Grip => {
+    const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}`;
     let g = grips.get(key);
-    if (!g) grips.set(key, (g = gripFor(side, shape)));
+    if (!g) grips.set(key, (g = wrapped ? gripFor(side, shape) : genericGripFor(side, shape)));
     return g;
   };
 
@@ -173,6 +181,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     st.holds = null;
     st.grip = null;
     st.gripBlend = 0;
+    // the thumb stays as it held until the hand next moves (below: the thumb gets ready)
+    m.wrapped = false;
     m.stage = 0;
     m.stageSince = tick;
     m.thing = null;
@@ -303,15 +313,34 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
           m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
           m.thingInHand = copyPose(m.thingFrom);
+          // a whole-hand core grip takes a thing whose own axis lies across the palm, or near enough to turn there
+          m.wrapped = isWrapped(hit) && wrapAxis(side, m.thingFrom.q).angle <= WRAP_WITHIN;
+          if (!m.wrapped) m.around = 0;
         }
       }
+    }
+
+    // ---- the thumb gets ready ----
+    // An empty hand that comes to a thing a whole-hand core grip can take, the thing's axis near enough across its
+    // palm, lays its thumb back to go round it: all the way by the time the thing is PRESHAPE_FULL from its place in
+    // the grip. It is set only on a tick the hand moved, from where hand and thing are, so a still hand keeps it.
+    if (st.holds === null && !samePose(nextReal, before)) {
+      let ready = 0;
+      for (const s of port.near(world, toRoom(nextReal, palmPointLocal(side)), PRESHAPE_FROM + 0.2, side)) {
+        if (!isWrapped(s) || !finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) continue;
+        const off = dist(toRoom(nextReal, gripOf(side, s).thingInHand.p), s.p);
+        if (off >= PRESHAPE_FROM || wrapAxis(side, qMul(qConj(nextReal.q), qSafe(s.q))).angle > WRAP_WITHIN) continue;
+        ready = Math.max(ready, 1 - smooth(clamp01((off - PRESHAPE_FULL) / (PRESHAPE_FROM - PRESHAPE_FULL))));
+      }
+      m.around = tidy(ready);
     }
 
     // ---- the fingers, and the thing in the grip ----
     const shown = shownCurls(inPinch, inCurl);
     const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
     if (st.holds !== null && heldShape && m.thingInHand) {
-      const grip = gripOf(side, heldShape);
+      const wrap = m.wrapped === true && isWrapped(heldShape);
+      const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
       const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
       // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
       st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
@@ -325,9 +354,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const k = smooth(st.gripBlend);
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
-      m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : from.q) };
+      // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
+      const turn = heldShape.flat ? qSlerp(from.q, grip.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      m.thingInHand = { p: tidy3(lerp3(from.p, grip.thingInHand.p, k)), q: tidyQ(turn) };
+      // the thumb goes on round the thing from wherever it had got ready
+      m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? closeLimits(side, m.thingInHand.p, heldShape) : grip.curl;
+      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : grip.curl;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
@@ -335,7 +368,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       st.pinch = tidy(inPinch);
     }
     // ---- the clay hand: solid, and catching up ----
-    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand);
+    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand, m.around ?? 0);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);

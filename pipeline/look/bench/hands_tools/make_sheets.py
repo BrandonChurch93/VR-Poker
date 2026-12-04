@@ -35,11 +35,6 @@ X3 = {
 # The seat's 3x frames beside 3x crops of H5 (2720x1530): centre pixel on H5.
 SEAT_X3 = {"seat_x3_right": (1770, 1270), "fan_close": (800, 1100)}
 # Each core grip's column in the three grip frames, and where the approved pictures show that grip (sheet, wrist pixel).
-GRIPS = [
-    ["card fan", "single card", "banded stack", "roll", "whiskey glass", "whiskey bottle"],
-    ["beer bottle", "bottle opener", "lighter", "peanut", "dice", "car keys"],
-    ["lamp chain", "ranking card", "cigar", "cigar cutter", "house card"],
-]
 GRIP_APPROVED = {
     "card fan": ("H3", 1360, 965),
     "whiskey glass": ("H3", 1870, 975),
@@ -103,8 +98,8 @@ def main():
     def keep_raw(name, tier, img, rec):
         """The raw picture goes into the pass's folder as a JPEG (the PNG is too heavy to keep), its record beside it."""
         p = os.path.join(a.out, "raw", f"{name}_{tier}.jpg")
-        img.save(p, quality=92, subsampling=0)
-        json.dump({**rec, "keptAs": "JPEG quality 92 of the runner's PNG"}, open(p + ".record.json", "w"), indent=2)
+        img.save(p, quality=86, subsampling=0)
+        json.dump({**rec, "keptAs": "JPEG quality 86 of the runner's PNG"}, open(p + ".record.json", "w"), indent=2)
 
     def save(name, tier, sheet, recs, what):
         p = os.path.join(a.out, f"hands_{name}_{tier}.jpg")
@@ -138,7 +133,7 @@ def main():
         if img is not None:
             keep_raw("fan", tier, img, rec)
             save("fan", tier, img, [rec], "the view hands.fan from the seat (no approved picture is beside it: kit/07-QUALITY-BAR.md)")
-        for f, names in enumerate(GRIPS):
+        for f in range(9):
             palm, prec = raw(f"grips{f + 1}_palm", tier)
             side, srec = raw(f"grips{f + 1}_side", tier)
             if palm is None or side is None:
@@ -149,12 +144,15 @@ def main():
             rows = [palm.crop((0, y0, W, y1)), side.crop((0, y0, W, y1))]
             third = Image.new("RGB", (W, y1 - y0), BLANK)
             cell = W // GRIP_COLS
-            for i, g in enumerate(names):
+            # the frame's own record says which grip each hand shows and where its wrist is (run_views.ts, GRIP_FRAMES)
+            names = [h.get("grip") for h in prec["hands"]]
+            for h in prec["hands"]:
+                g = h.get("grip")
                 if g not in GRIP_APPROVED:
                     continue
                 sheet_name, wx, wy = GRIP_APPROVED[g]
-                # the same scale; the approved wrist where the build's wrist is in its cell
-                cx = round((i + 0.5) * cell)
+                # the same scale; the approved wrist where the build's wrist is in the frame
+                cx = round(W / 2 + h["wrist"]["p"][0] / 0.000291)
                 box = (wx - cell // 2, wy - (GRIP_WRIST_PY - y0), wx - cell // 2 + cell - 4, wy - (GRIP_WRIST_PY - y0) + (y1 - y0))
                 third.paste(padded_crop(appr[sheet_name], box), (cx - cell // 2 + 2, 0))
             sheet = Image.new("RGB", (W, 3 * (y1 - y0) + 2 * GAP), PAPER)
