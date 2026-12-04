@@ -56,19 +56,19 @@ def _setup_scene(samples):
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.render.image_settings.file_format = "PNG"
-    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "None"
-    scene.view_settings.exposure = 0.0
+    scene.view_settings.exposure = -0.15
 
     world = bpy.data.worlds.new("Studio")
     scene.world = world
     world.use_nodes = True
     bg = world.node_tree.nodes.get("Background")
     if bg:
-        bg.inputs["Color"].default_value = (0.38, 0.38, 0.38, 1.0)
-        bg.inputs["Strength"].default_value = 0.65
+        bg.inputs["Color"].default_value = (0.76, 0.76, 0.77, 1.0)
+        bg.inputs["Strength"].default_value = 0.42
 
-    def add_area(name, loc, target, energy, size, color=(1.0, 0.99, 0.97)):
+    def add_area(name, loc, target, energy, size, color=(1.0, 0.98, 0.96)):
         ld = bpy.data.lights.new(name=name, type="AREA")
         ld.energy = energy
         ld.size = size
@@ -78,10 +78,14 @@ def _setup_scene(samples):
         lo.location = Vector(loc)
         d = Vector(target) - Vector(loc)
         lo.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+        lo.visible_glossy = False
+        return lo
 
-    add_area("Key", (0.35, -0.85, 0.45), (0.0, 0.0, -0.04), 52.0, 0.70, (1.0, 0.98, 0.95))
-    add_area("Fill", (-0.55, -0.75, 0.15), (0.0, 0.0, -0.04), 22.0, 0.90, (0.95, 0.97, 1.0))
-    add_area("Rim", (0.15, 0.75, 0.35), (0.0, 0.0, -0.04), 18.0, 0.60, (1.0, 1.0, 1.0))
+    tgt = (0.0, 0.03, -0.02)
+    add_area("Key", (0.55, -0.95, 0.48), tgt, 18.0, 0.85, (1.0, 0.96, 0.92))
+    add_area("Fill", (-0.65, -0.80, 0.25), tgt, 7.5, 1.05, (0.94, 0.96, 1.0))
+    add_area("Rim", (-0.25, 0.85, 0.55), tgt, 9.0, 0.85, (1.0, 0.99, 0.97))
+    add_area("Catch", (-0.24, -0.95, 0.30), tgt, 0.6, 0.06, (1.0, 0.99, 0.98))
 
     cam_d = bpy.data.cameras.new("Cam")
     cam_o = bpy.data.objects.new("Cam", cam_d)
@@ -270,10 +274,10 @@ def main():
         "mouthUpperUpLeft": 0.51, "mouthUpperUpRight": 0.51,
     }
 
-    front_loc, front_tgt = (0.0, -1.15, -0.030), (0.0, 0.0, -0.042)
-    seat_loc, seat_tgt = (0.04, -1.10, 0.055), (0.0, 0.0, -0.045)  # player's seat eye slightly elevated
-    side_loc, side_tgt = (1.15, 0.0, -0.036), (0.0, 0.0, -0.036)
-    q3_loc, q3_tgt = (0.66, -0.94, -0.015), (0.0, 0.0, -0.044)
+    front_loc, front_tgt = (0.0, -0.92, -0.025), (0.0, 0.0, -0.038)
+    seat_loc, seat_tgt = (0.04, -0.92, 0.055), (0.0, 0.0, -0.042)  # player's seat eye slightly elevated
+    side_loc, side_tgt = (-1.15, 0.04, -0.036), (0.0, 0.04, -0.036)  # right profile facing RIGHT (matches P1)
+    q3_loc, q3_tgt = (-0.56, -0.82, -0.015), (0.0, 0.0, -0.040)
 
     def render(fname):
         scene.render.filepath = os.path.join(raw_dir, fname)
@@ -327,7 +331,10 @@ def main():
         _apply_weights(head_o, cigar_o, cigar_rest_loc, ride_m, _scale_weights(laugh_w, fac, keep_cigar_clench=True))
         render(f"q3_laugh_{st}_cig.png")
 
-    _compose_sheets(raw_dir, out_dir, sha)
+    try:
+        _compose_sheets(raw_dir, out_dir, sha)
+    except ImportError:
+        print("PIL unavailable in Blender python; run system python3 to compose sheets from", raw_dir)
     print("DONE Step 2 proofs in", out_dir)
 
 
