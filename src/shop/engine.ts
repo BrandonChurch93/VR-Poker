@@ -704,7 +704,7 @@ const clampInRoom = (at: Vec3, fallback: Vec3): Vec3 => {
  * - Shop item sources (`"boombox"`, `"extinguisher"`, `"camera"`, etc.) -> live thing position if present,
  *   else the player's table spot (`seat:You`).
  */
-const resolveSoundPlacement = (
+export const resolveSoundPlacement = (
   source: string | undefined,
   world: Readonly<World>,
   c: ShowcaseConfig,
