@@ -1,0 +1,27 @@
+{
+ "file": "front_vs_F3__c86ab002.png",
+ "commit": "c86ab00231d3260071e167731804ee01eb57049d",
+ "changes": 0,
+ "renders": [
+  {
+   "view": "front",
+   "file": "front.png",
+   "commit": "c86ab00231d3260071e167731804ee01eb57049d",
+   "changes": 0,
+   "commitLabel": "c86ab00231d3260071e167731804ee01eb57049d",
+   "head": "public/assets/men/donnie-head.film",
+   "body": "public/assets/men/donnie-body.film.glb",
+   "engine": "CYCLES",
+   "samples": 12,
+   "pxPerMm": 2.0,
+   "eyeRow": 440.0,
+   "midColumn": 420.0,
+   "cameraM": 6.0,
+   "turnDeg": 0,
+   "shapes": {},
+   "preset": null,
+   "blender": "5.3.0"
+  }
+ ],
+ "layout": "left: the render; right: the sheet's rest panel"
+}
