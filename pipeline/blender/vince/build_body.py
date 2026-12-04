@@ -342,8 +342,8 @@ def build_trunk_clothes():
 
     # 1. Ribbed camel turtleneck sweater (closed tube from belt tuck up to collar base)
     tn = part('vince_turtleneck')
-    nj_t = max(10, int(round(20 * DENS)))
-    ni_t = nring(48)
+    nj_t = max(12, int(round(22 * DENS)))
+    ni_t = max(36, int(round(88 * DENS)))
     zs = np.linspace(T['hemZ'], T['topZ'], nj_t)
     P, W, C_list = [], [], []
     for z in zs:
@@ -436,10 +436,17 @@ def build_trunk_clothes():
         angs = np.linspace(a0, a1, ni_j)
         row_p, row_w = [], []
         for a in angs:
-            p_pt = trunk_pt(a, z, LAY['jacket'][0])
+            # Subtle organic leather drape creases along torso sides, waist, and back
+            z_norm = (z - J['hemZ']) / max(1e-4, J['topZ'] - J['hemZ'])
+            waist_bell = math.exp(-((z_norm - 0.38) / 0.26) ** 2)
+            fold = (
+                0.0022 * waist_bell * math.sin(6.0 * a + 4.5 * z_norm)
+                + 0.0014 * math.sin(11.0 * z_norm - 2.0 * a) * (0.35 + 0.65 * math.sin(math.pi * z_norm))
+            )
+            p_pt = trunk_pt(a, z, LAY['jacket'][0] + fold)
             # subtle center-back seam indent
             if abs(a - math.pi / 2) < 0.05:
-                p_pt = p_pt - np.array([0, 0.0018, 0])
+                p_pt = p_pt - np.array([0, 0.0020, 0])
             row_p.append(p_pt)
             row_w.append(trunk_w(z))
         P.append(row_p)
@@ -707,49 +714,101 @@ def build_arms():
 
     HANDJ.update(d=d, ts=ts, pn=pn, fingers={})
 
-    # 1. Leather blazer sleeve (rounded shoulder cap tucked into blazer, smooth elbow blend)
-    nj_sl = max(16, int(round(28 * DENS)))
-    ni_sl = nring(22)
+    # 1. Continuous skinned leather blazer sleeve (NO segmented shoulder/elbow gaps; sculpted leather folds)
+    nj_sl = max(24, int(round(40 * DENS)))
+    ni_sl = nring(26)
     sl_end = W_L - f_dir * ARM['sleeveEndsBeforeWristM']
-    sl_start = S_L + np.array([-0.030, 0.0, 0.020])
+    # Tuck sleeve root smoothly deep inside the blazer shoulder so shoulder->sleeve slopes seamlessly
+    sl_root = S_L + np.array([-0.076, 0.0, -0.004])
+    sl_sh = S_L + np.array([-0.004, 0.0, -0.006])
     r0, r1, r2 = ARM['sleeveR']
+
+    # Build smooth continuous centerline from sl_root -> sl_sh -> E_L -> sl_end
+    centers = []
+    for j in range(nj_sl):
+        u = j / (nj_sl - 1)
+        if u <= 0.18:
+            t = u / 0.18
+            # Quadratic Bezier curve curving smoothly out of shoulder pad into upper arm
+            p0 = sl_root
+            p1 = S_L + np.array([-0.014, 0.0, 0.002])
+            p2 = sl_sh + u_dir * 0.042
+            c = (1 - t) ** 2 * p0 + 2 * (1 - t) * t * p1 + t ** 2 * p2
+        elif u <= 0.54:
+            t = (u - 0.18) / 0.36
+            p_start = sl_sh + u_dir * 0.042
+            c = p_start * (1 - t) + E_L * t
+        else:
+            t = (u - 0.54) / 0.46
+            c = E_L * (1 - t) + sl_end * t
+        centers.append(c)
+
+    # Smooth centerline slightly around elbow (j near 0.54) for continuous tangent & zero kink
+    for _ in range(2):
+        sm = [centers[0]]
+        for j in range(1, nj_sl - 1):
+            sm.append(0.25 * centers[j - 1] + 0.50 * centers[j] + 0.25 * centers[j + 1])
+        sm.append(centers[-1])
+        centers = sm
+
+    # Parallel-transport frame along the continuous sleeve centerline so rings NEVER twist
+    tangs = []
+    for j in range(nj_sl):
+        if j == 0:
+            tg = nrm(centers[1] - centers[0])
+        elif j == nj_sl - 1:
+            tg = nrm(centers[-1] - centers[-2])
+        else:
+            tg = nrm(centers[j + 1] - centers[j - 1])
+        tangs.append(tg)
+
+    ua_cur = nrm(np.cross(tangs[0], np.array([0.0, -1.0, 0.0])))
+    va_cur = nrm(np.cross(tangs[0], ua_cur))
     P, W, C_list = [], [], []
     for j in range(nj_sl):
         u = j / (nj_sl - 1)
-        if u <= 0.52:
-            t = u / 0.52
-            c = sl_start * (1 - t) + E_L * t
+        c = centers[j]
+        tg = tangs[j]
+        # Parallel-transport (ua_cur, va_cur) smoothly to tg
+        ua_cur = nrm(ua_cur - np.dot(ua_cur, tg) * tg)
+        va_cur = nrm(np.cross(tg, ua_cur))
+
+        # Radius profile with slight elbow fullness so bent leather holds natural volume
+        if u <= 0.54:
+            t = u / 0.54
             r_base = r0 * (1 - t) + r1 * t
-            # Smooth rounded shoulder dome at top 22% so no sharp corner sticks out
-            cap_scale = math.sin(min(1.0, t / 0.22) * math.pi / 2) * 0.72 + 0.28 if t < 0.22 else 1.0
-            r = r_base * cap_scale
-            tang = nrm(E_L - sl_start)
-            if t < 0.28:
-                st = smooth(t / 0.28)
-                w = {'chest': 0.5 * (1 - st), 'shoulder_L': 0.5 * (1 - st), 'upper_arm_L': st}
-            elif t > 0.68:
-                et = smooth((t - 0.68) / 0.32)
-                w = {'upper_arm_L': 1.0 - 0.5 * et, 'forearm_L': 0.5 * et}
-            else:
-                w = {'upper_arm_L': 1.0}
+            # Gently taper deep inside chest so root sits neatly inside blazer
+            if u < 0.08:
+                r_base *= (0.82 + 0.18 * smooth(u / 0.08))
         else:
-            t = (u - 0.52) / 0.48
-            c = E_L * (1 - t) + sl_end * t
-            r = r1 * (1 - t) + r2 * t
-            tang = f_dir
-            if t < 0.32:
-                et = smooth(t / 0.32)
-                w = {'upper_arm_L': 0.5 * (1 - et), 'forearm_L': 0.5 + 0.5 * et}
-            else:
-                w = {'forearm_L': 1.0}
-        ref = np.array([0.0, 1.0, 0.0]) if abs(tang[1]) < 0.9 else np.array([1.0, 0.0, 0.0])
-        ua = nrm(np.cross(tang, ref))
-        va = nrm(np.cross(tang, ua))
+            t = (u - 0.54) / 0.46
+            r_base = r1 * (1 - t) + r2 * t
+        elbow_bell = math.exp(-((u - 0.54) / 0.14) ** 2)
+        r_base *= (1.0 + 0.075 * elbow_bell)
+
+        # Wide continuous weight transitions across shoulder AND elbow (NO rigid pipe segments!)
+        if u < 0.28:
+            st = smooth(u / 0.28)
+            w = {'chest': 0.55 * (1 - st), 'shoulder_L': 0.45 * (1 - st), 'upper_arm_L': st}
+        elif u < 0.36:
+            w = {'upper_arm_L': 1.0}
+        elif u <= 0.72:
+            et = smooth((u - 0.36) / 0.36)
+            w = {'upper_arm_L': 1.0 - et, 'forearm_L': et}
+        else:
+            w = {'forearm_L': 1.0}
+
         C_list.append(c)
         row_p, row_w = [], []
         for i in range(ni_sl):
             ang = 2 * math.pi * i / ni_sl
-            row_p.append(c + r * (math.cos(ang) * ua + math.sin(ang) * va))
+            dir_v = math.cos(ang) * ua_cur + math.sin(ang) * va_cur
+            # Sculpted organic leather sleeve creases peaking around inner elbow & upper arm
+            inner_bias = 0.55 + 0.45 * max(0.0, -dir_v[1])
+            elbow_fold = 0.0038 * elbow_bell * inner_bias * math.sin((u - 0.54) * 44.0 + 0.6 * math.cos(ang))
+            drape_fold = 0.0018 * math.sin(18.0 * u + 2.0 * ang) * math.sin(math.pi * u)
+            rad = r_base + elbow_fold + drape_fold
+            row_p.append(c + rad * dir_v)
             row_w.append(w)
         P.append(row_p)
         W.append(row_w)
@@ -849,12 +908,13 @@ def build_arms():
                     w = {f'{fname}_{seg}_L': 0.5 * (1 - bt), f'{fname}_{seg + 1}_L': 0.5 + 0.5 * bt}
                 else:
                     w = {f'{fname}_{seg + 1}_L': 1.0}
-            # Taper toward tip
+            # Taper toward tip with chunky stop-motion clay knuckle swells at joints 1 & 2
             t_all = max(0.0, u / 3.0)
-            rad = fr * (1.0 - 0.24 * t_all)
+            knuckle = 0.075 * (math.exp(-((u - 1.0) / 0.24) ** 2) + 0.75 * math.exp(-((u - 2.0) / 0.22) ** 2))
+            rad = fr * (1.0 - 0.20 * t_all + knuckle)
             if t_all > 0.88:
                 tip_t = (t_all - 0.88) / 0.12
-                rad *= max(0.28, math.cos(tip_t * math.pi * 0.44))
+                rad *= max(0.34, math.cos(tip_t * math.pi * 0.42))
             C_list.append(c)
             row_p, row_w = [], []
             for i in range(ni_fg):
@@ -979,27 +1039,121 @@ def make_material(slot, rgb):
     nt = m.node_tree
     bsdf = nt.nodes.get('Principled BSDF')
     bsdf.inputs['Base Color'].default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+
+    def add_tex_coord():
+        tc = nt.nodes.new('ShaderNodeTexCoord')
+        return tc
+
     if 'leather' in slot:
-        bsdf.inputs['Roughness'].default_value = 0.36 if 'jacket' in slot else 0.32
+        is_jacket = 'jacket' in slot
+        bsdf.inputs['Roughness'].default_value = 0.70 if is_jacket else 0.48
+        if 'Specular IOR Level' in bsdf.inputs:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.28 if is_jacket else 0.36
         if 'Coat Weight' in bsdf.inputs:
-            bsdf.inputs['Coat Weight'].default_value = 0.12
+            bsdf.inputs['Coat Weight'].default_value = 0.0
+        if is_jacket:
+            # Procedural matte pebbled leather grain + organic leather crease bump & roughness variation
+            tc = add_tex_coord()
+            grain = nt.nodes.new('ShaderNodeTexNoise')
+            grain.inputs['Scale'].default_value = 72.0
+            grain.inputs['Detail'].default_value = 6.0
+            grain.inputs['Roughness'].default_value = 0.65
+            nt.links.new(tc.outputs['Object'], grain.inputs['Vector'])
+
+            crease = nt.nodes.new('ShaderNodeTexNoise')
+            crease.inputs['Scale'].default_value = 11.5
+            crease.inputs['Detail'].default_value = 5.0
+            crease.inputs['Roughness'].default_value = 0.60
+            crease.inputs['Distortion'].default_value = 0.45
+            nt.links.new(tc.outputs['Object'], crease.inputs['Vector'])
+
+            mix_h = nt.nodes.new('ShaderNodeMath')
+            mix_h.operation = 'MULTIPLY_ADD'
+            mix_h.inputs[1].default_value = 0.35
+            nt.links.new(grain.outputs['Fac'], mix_h.inputs[0])
+            nt.links.new(crease.outputs['Fac'], mix_h.inputs[2])
+
+            bump = nt.nodes.new('ShaderNodeBump')
+            bump.inputs['Strength'].default_value = 0.24
+            bump.inputs['Distance'].default_value = 0.004
+            nt.links.new(mix_h.outputs['Value'], bump.inputs['Height'])
+            nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+
+            r_map = nt.nodes.new('ShaderNodeMapRange')
+            r_map.inputs['From Min'].default_value = 0.25
+            r_map.inputs['From Max'].default_value = 0.75
+            r_map.inputs['To Min'].default_value = 0.62
+            r_map.inputs['To Max'].default_value = 0.80
+            nt.links.new(crease.outputs['Fac'], r_map.inputs['Value'])
+            nt.links.new(r_map.outputs['Result'], bsdf.inputs['Roughness'])
     elif 'knit' in slot:
-        bsdf.inputs['Roughness'].default_value = 0.88
+        bsdf.inputs['Roughness'].default_value = 0.92
+        if 'Specular IOR Level' in bsdf.inputs:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.14
         if 'Sheen Weight' in bsdf.inputs:
-            bsdf.inputs['Sheen Weight'].default_value = 0.25
+            bsdf.inputs['Sheen Weight'].default_value = 0.35
+        tc = add_tex_coord()
+        wave = nt.nodes.new('ShaderNodeTexWave')
+        wave.wave_type = 'BANDS'
+        wave.bands_direction = 'X'
+        wave.inputs['Scale'].default_value = 55.0
+        wave.inputs['Distortion'].default_value = 0.4
+        wave.inputs['Detail'].default_value = 3.0
+        nt.links.new(tc.outputs['Object'], wave.inputs['Vector'])
+
+        wool = nt.nodes.new('ShaderNodeTexNoise')
+        wool.inputs['Scale'].default_value = 110.0
+        wool.inputs['Detail'].default_value = 6.0
+        nt.links.new(tc.outputs['Object'], wool.inputs['Vector'])
+
+        mix_k = nt.nodes.new('ShaderNodeMath')
+        mix_k.operation = 'MULTIPLY_ADD'
+        mix_k.inputs[1].default_value = 0.25
+        nt.links.new(wool.outputs['Fac'], mix_k.inputs[0])
+        nt.links.new(wave.outputs['Fac'], mix_k.inputs[2])
+
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = 0.20
+        bump.inputs['Distance'].default_value = 0.003
+        nt.links.new(mix_k.outputs['Value'], bump.inputs['Height'])
+        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     elif 'cloth' in slot:
-        bsdf.inputs['Roughness'].default_value = 0.86
+        bsdf.inputs['Roughness'].default_value = 0.90
+        if 'Specular IOR Level' in bsdf.inputs:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.14
+        tc = add_tex_coord()
+        twill = nt.nodes.new('ShaderNodeTexNoise')
+        twill.inputs['Scale'].default_value = 90.0
+        twill.inputs['Detail'].default_value = 5.0
+        nt.links.new(tc.outputs['Object'], twill.inputs['Vector'])
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = 0.08
+        bump.inputs['Distance'].default_value = 0.002
+        nt.links.new(twill.outputs['Fac'], bump.inputs['Height'])
+        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     elif 'metal' in slot:
         bsdf.inputs['Metallic'].default_value = 0.88
-        bsdf.inputs['Roughness'].default_value = 0.28
+        bsdf.inputs['Roughness'].default_value = 0.30
     elif 'button' in slot:
-        bsdf.inputs['Roughness'].default_value = 0.35
+        bsdf.inputs['Roughness'].default_value = 0.45
     elif 'clay' in slot:
-        bsdf.inputs['Roughness'].default_value = 0.68
+        bsdf.inputs['Roughness'].default_value = 0.78
+        if 'Specular IOR Level' in bsdf.inputs:
+            bsdf.inputs['Specular IOR Level'].default_value = 0.22
         if 'Subsurface Weight' in bsdf.inputs:
-            bsdf.inputs['Subsurface Weight'].default_value = 0.08
+            bsdf.inputs['Subsurface Weight'].default_value = 0.06
+        tc = add_tex_coord()
+        clay_n = nt.nodes.new('ShaderNodeTexNoise')
+        clay_n.inputs['Scale'].default_value = 48.0
+        clay_n.inputs['Detail'].default_value = 4.0
+        nt.links.new(tc.outputs['Object'], clay_n.inputs['Vector'])
+        bump = nt.nodes.new('ShaderNodeBump')
+        bump.inputs['Strength'].default_value = 0.06
+        bump.inputs['Distance'].default_value = 0.002
+        nt.links.new(clay_n.outputs['Fac'], bump.inputs['Height'])
+        nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
     else:
-        bsdf.inputs['Roughness'].default_value = 0.75
+        bsdf.inputs['Roughness'].default_value = 0.80
     MATS[slot] = m
     return m
 
@@ -1099,6 +1253,7 @@ def make_armature(objs):
         ob.parent = ao
         md = ob.modifiers.new('skeleton', 'ARMATURE')
         md.object = ao
+        md.use_deform_preserve_volume = True
 
     # Head mount socket (midway between the eyes, parented to head bone)
     hm = bpy.data.objects.new(B['headMount']['node'], None)

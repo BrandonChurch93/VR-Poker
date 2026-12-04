@@ -255,18 +255,20 @@ def solve(vec):
         reach_err = max(reach_err, err)
         min_hand_z = min(min_hand_z, float(p_wr[2]))
 
-        # Upper arm orientation
-        ua_rest_y = rest[ua_name]['tail'] - rest[ua_name]['head']
-        ua_rest_z = np.array(rest[ua_name]['mat3'] @ Vector((0, 0, 1)), float)
-        q_ua_w = _quat_from_bone_vecs(ua_rest_y, ua_rest_z, p_el - p_sh, np.cross(p_wr - p_el, p_el - p_sh) * sx)
+        # Upper arm orientation: pure minimum-twist swing from shoulder (zero shoulder candy-wrapper twist!)
+        ua_rest_y = Vector(rest[ua_name]['tail'] - rest[ua_name]['head']).normalized()
+        ua_parent_y = (world_q[sh_name] @ ua_rest_y).normalized()
+        ua_target_y = Vector(p_el - p_sh).normalized()
+        q_ua_w = ua_parent_y.rotation_difference(ua_target_y) @ world_q[sh_name]
         lq_ua = world_delta_to_local(ua_name, q_ua_w)
         Q[ua_name] = lq_ua
         set_bone_local(ua_name, lq_ua)
 
-        # Forearm orientation
-        fa_rest_y = rest[fa_name]['tail'] - rest[fa_name]['head']
-        fa_rest_z = np.array(rest[fa_name]['mat3'] @ Vector((0, 0, 1)), float)
-        q_fa_w = _quat_from_bone_vecs(fa_rest_y, fa_rest_z, p_wr - p_el, h_pn)
+        # Forearm orientation: pure minimum-twist hinge from upper arm (zero elbow candy-wrapper twist!)
+        fa_rest_y = Vector(rest[fa_name]['tail'] - rest[fa_name]['head']).normalized()
+        fa_parent_y = (world_q[ua_name] @ fa_rest_y).normalized()
+        fa_target_y = Vector(p_wr - p_el).normalized()
+        q_fa_w = fa_parent_y.rotation_difference(fa_target_y) @ world_q[ua_name]
         lq_fa = world_delta_to_local(fa_name, q_fa_w)
         Q[fa_name] = lq_fa
         set_bone_local(fa_name, lq_fa)
