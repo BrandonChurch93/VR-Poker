@@ -38,6 +38,12 @@ const COLOUR = {
  * where several are the same).
  */
 const plains = new Map<string, THREE.MeshBasicMaterial>();
+/**
+ * Per-BuiltSal cache of `holds.L` pose at each sip clip's grab step. Keyed weakly by the `builtSal` object
+ * instance: when a scene is torn down and built again, the old `builtSal` becomes unreachable and GC frees
+ * its entry automatically.
+ */
+const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
 const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
   const key = `${color}/${more.side ?? THREE.FrontSide}`;
   let m = plains.get(key);
@@ -300,7 +306,6 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
   const _holdL = new THREE.Vector3();
   const _holdLQ = new THREE.Quaternion();
   const _rootQ = new THREE.Quaternion();
-  const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
   const readHoldLPose = (holdNode: THREE.Object3D): Pose => {
     root.updateMatrixWorld(true);
     holdNode.getWorldPosition(_holdL);
