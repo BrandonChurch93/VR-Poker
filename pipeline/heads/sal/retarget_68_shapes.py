@@ -1512,15 +1512,15 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[hard_mouth] = mouth_shift
     W = W_old + delta
 
-    # In .glb mode (Pass 13/14), re-snap the cranium dome, rear skull, bulbous nose/alae, and
-    # protruding primary chin + submental double-chin roll back onto target_form's exact surface
-    # after delta smoothing so none of Pass 14's sculpted profile depth is ironed out!
+    # In .glb mode (Pass 13/14/15), re-snap the cranium dome, rear skull, bulbous potato nose +
+    # nasion bridge dip, and protruding primary chin + submental double-chin roll back onto
+    # target_form's exact surface after delta smoothing so none of Pass 15's profile depth is ironed out!
     if has_glb_target:
         nose_reproj_w = (
             skin.astype(np.float64)
             * (1.0 - keep_mask)
             * np.exp(-0.5 * (W[:, 0] / 0.025) ** 2)
-            * np.exp(-0.5 * ((W[:, 2] - (-0.032)) / 0.016) ** 2)
+            * np.exp(-0.5 * ((W[:, 2] - (-0.029)) / 0.019) ** 2)
             * _smooth(-0.047, -0.038, W[:, 2])
             * _smooth(0.005, -0.025, W[:, 1])
         )
@@ -1539,7 +1539,7 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
                 _smooth(0.115, 0.145, W[:, 1]) * _smooth(-0.085, -0.055, W[:, 2]),
             )
         )
-        reproj_w = np.maximum(dome_reproj_w, np.maximum(0.60 * nose_reproj_w, 0.75 * chin_reproj_w))
+        reproj_w = np.maximum(dome_reproj_w, np.maximum(0.78 * nose_reproj_w, 0.75 * chin_reproj_w))
         for i in np.where(reproj_w > 1e-3)[0]:
             q_d = _ray_target(W[i])
             if q_d is not None:
@@ -1753,8 +1753,9 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
                     nxt[bi] = 0.65 * bv_out[bi] + 0.35 * bv_out[list(b_adj[bi])].mean(axis=0)
             bv_out = nxt
 
-    # Slight upward lift (+1.6 mm) so lower brow rim sits cleanly above the upper-lid arch across all presets
-    bv_out[:, 2] += 0.0016
+    # Minimal upward lift (+0.4 mm) to preserve Pass 15's lower, heavier overhanging brows
+    # while keeping the lower brow rim clear of the upper-lid arch across all presets
+    bv_out[:, 2] += 0.0004
 
     tri_idx = np.zeros((nb, 3), dtype=np.int64)
     bary = np.zeros((nb, 3), dtype=np.float64)
@@ -1818,14 +1819,14 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
                 if b_adj[bi]:
                     nxt_s[bi] = 0.5 * shifts[bi] + 0.5 * float(shifts[list(b_adj[bi])].mean())
             shifts = nxt_s
-    # Enforce a minimum post-smooth clearance floor so forehead skin NEVER pokes through either brow
-    # (even over Pass 12's thicker brow ridge), then gently smooth the final shift field.
+    # Enforce a minimum post-smooth clearance floor so forehead/brow-ridge skin NEVER pokes through
+    # either brow (even over Pass 15's stronger overhanging supraorbital ridge in Scowl).
     s_arr = np.zeros(nb, dtype=np.float64)
     for bi in range(nb):
         if bnd_adj[bi]:
-            s_arr[bi] = max(shifts[bi] - 0.0004, 0.0012 - hull_hs[bi])
+            s_arr[bi] = max(shifts[bi] - 0.0002, 0.0018 - hull_hs[bi])
         else:
-            s_arr[bi] = max(shifts[bi], 0.0026 - hull_hs[bi])
+            s_arr[bi] = max(shifts[bi], 0.0030 - hull_hs[bi])
     if brows_tris is not None:
         for _ in range(2):
             nxt_s = s_arr.copy()
@@ -1844,7 +1845,7 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
         orig = Vector((float(p[0]), float(p[1]) - 0.030, float(p[2])))
         rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.060)
         if rloc is not None:
-            min_clear = 0.0008 if bnd_adj[bi] else 0.0020
+            min_clear = 0.0014 if bnd_adj[bi] else 0.0024
             need = (float(p[1]) - (float(rloc.y) - min_clear))
             if need > 0.0:
                 y_push[bi] = need
