@@ -5,7 +5,20 @@
 // config asks for (captions.textHeightDegrees). Nothing here needs a browser.
 import { config, type ShowcaseConfig, type Tier } from "../core/config";
 import { copy } from "../copy";
-import { drawBacking, drawBar, drawRound, drawText, linePitchPx, makePixels, measureText, type Pixels } from "./lettering/lettering";
+import {
+  drawBacking,
+  drawBar,
+  drawRound,
+  drawRoundedBox,
+  drawText,
+  drawTextShadowed,
+  linePitchPx,
+  makePixels,
+  measureText,
+  type Colour,
+  type Pixels,
+} from "./lettering/lettering";
+import { speakerPortrait } from "./portraits";
 import { ui, type BackingKind } from "./tuning";
 
 export interface WordCard {
@@ -59,7 +72,19 @@ export interface CaptionSpec {
   standIn?: boolean;
 }
 
-/** A caption: the speaker's round face picture and his words, on the soft backing. */
+const BRASS_RIM: Colour = [208, 170, 108];
+const GOLD_ACCENT: Colour = [242, 206, 138];
+const CRIMSON_SUIT: Colour = [160, 36, 30];
+const CHARCOAL_SUIT: Colour = [34, 26, 22];
+
+/** Subtle per-speaker medallion rim tint grounded in each man's wardrobe palette. */
+const speakerRim = (speaker: string): Colour =>
+  speaker === "Sal" ? [214, 174, 118]
+  : speaker === "Vince" ? [196, 174, 134]
+  : speaker === "Donnie" ? [220, 184, 116]
+  : BRASS_RIM;
+
+/** A caption: the speaker's warm-lit clay portrait medallion and his words, on the soft backing. */
 export const captionCard = (spec: CaptionSpec, c: ShowcaseConfig = config): WordCard => {
   const { capPx } = spec;
   const rows = spec.rows.slice(0, c.captions.maxLines);
@@ -75,14 +100,16 @@ export const captionCard = (spec: CaptionSpec, c: ShowcaseConfig = config): Word
   if (faceW) {
     const cx = edge + faceW / 2;
     const cy = edge + innerH / 2;
-    drawRound(pixels, cx, cy, faceW / 2, spec.face, soft.dim);
-    if (!spec.face) {
-      const letter = spec.speaker.slice(0, 1);
-      drawText(pixels, letter, cx - measureText(letter, capPx) / 2, cy + capPx / 2, capPx, soft.ground);
-    }
+    const portrait = spec.face ?? speakerPortrait(spec.speaker, faceW);
+    drawRound(pixels, cx, cy, faceW / 2, portrait, speakerRim(spec.speaker));
+    // Subtle vertical antique-brass separator rule between the portrait medallion and the words.
+    const ruleX = edge + faceW + Math.round(gap * 0.44);
+    const ruleH = Math.round(innerH * 0.72);
+    const ruleY = edge + Math.round((innerH - ruleH) / 2);
+    drawBar(pixels, ruleX, ruleY, Math.max(1, Math.round(capPx * 0.045)), ruleH, BRASS_RIM, 0.32);
   }
   const top = edge + Math.round((innerH - rows.length * pitch) / 2);
-  rows.forEach((row, r) => drawText(pixels, row, edge + faceW + gap, baselineOf(top, r, capPx), capPx, soft.ink));
+  rows.forEach((row, r) => drawTextShadowed(pixels, row, edge + faceW + gap, baselineOf(top, r, capPx), capPx, soft.ink));
   return finish(pixels, capPx);
 };
 
@@ -91,7 +118,7 @@ export const handNameCard = (name: string, capPx: number, standIn = false): Word
   const edge = edgePx("soft", capPx);
   const pixels = makePixels(edge * 2 + Math.ceil(measureText(name, capPx)), edge * 2 + linePitchPx(capPx));
   drawBacking(pixels, "soft", capPx, standIn);
-  drawText(pixels, name, edge, baselineOf(edge, 0, capPx), capPx, ui.backing.soft.ink);
+  drawTextShadowed(pixels, name, edge, baselineOf(edge, 0, capPx), capPx, ui.backing.soft.ink);
   return finish(pixels, capPx);
 };
 
@@ -140,41 +167,77 @@ export const helpCard = (spec: HelpSpec): WordCard => {
   const pixels = makePixels(edge * 2 + textW, height);
   drawBacking(pixels, "soft", capPx, spec.standIn ?? false);
   let y = edge;
-  drawText(pixels, h.title, edge, baselineOf(y, 0, capPx), capPx, soft.ink);
+  drawTextShadowed(pixels, h.title, edge, baselineOf(y, 0, capPx), capPx, GOLD_ACCENT);
   y += pitch;
-  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, Math.max(2, Math.round(capPx * 0.06)), soft.dim, 0.7);
+  const ruleThick = Math.max(2, Math.round(capPx * 0.06));
+  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, ruleThick, BRASS_RIM, 0.55);
   y += ruleH;
-  h.lines.forEach((line, r) => drawText(pixels, line, edge, baselineOf(y, r, capPx), capPx, soft.ink));
+  h.lines.forEach((line, r) => {
+    const baseY = baselineOf(y, r, capPx);
+    const colon = line.indexOf(":");
+    if (colon > 0) {
+      const head = line.slice(0, colon + 1);
+      const rest = line.slice(colon + 1);
+      drawTextShadowed(pixels, head, edge, baseY, capPx, GOLD_ACCENT);
+      drawTextShadowed(pixels, rest, edge + measureText(head + " ", capPx) - measureText(" ", capPx), baseY, capPx, soft.ink);
+    } else {
+      drawTextShadowed(pixels, line, edge, baseY, capPx, soft.ink);
+    }
+  });
   y += h.lines.length * pitch;
-  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, Math.max(2, Math.round(capPx * 0.06)), soft.dim, 0.7);
+  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, ruleThick, BRASS_RIM, 0.55);
   y += ruleH;
-  drawText(pixels, h.holdHint, edge, baselineOf(y, 0, capPx), capPx, soft.dim);
+  drawTextShadowed(pixels, h.holdHint, edge, baselineOf(y, 0, capPx), capPx, soft.dim);
   y += pitch;
   const spots: WordCard["spots"] = {};
   const boxTop = y + Math.round(capPx * 0.12);
   const boxH = itemH - Math.round(capPx * 0.24);
+  const boxR = Math.max(4, Math.round(capPx * 0.22));
+  const boxBorder = Math.max(1.5, capPx * 0.055);
   items.forEach(([id], i) => {
     const left = edge + i * (boxW + gap);
-    // The item's own field: a faint bar that fills from the left while it is held.
-    drawBar(pixels, left, boxTop, boxW, boxH, soft.dim, 0.22);
+    // Tactile recessed leather well with antique-brass bevel border.
+    drawRoundedBox(pixels, left, boxTop, boxW, boxH, boxR, [18, 12, 9], 0.62, BRASS_RIM, 0.62, boxBorder);
     const share = spec.hold && spec.hold.item === id ? Math.min(1, Math.max(0, spec.hold.share)) : 0;
-    if (share > 0) drawBar(pixels, left, boxTop, boxW * share, boxH, soft.ink, 0.42);
+    if (share > 0) {
+      const fillW = Math.max(2, Math.round(boxW * share));
+      drawRoundedBox(pixels, left, boxTop, fillW, boxH, boxR, [218, 162, 74], 0.48);
+      // Warm glowing leading edge of the hold progress bar.
+      drawBar(pixels, left + Math.max(0, fillW - Math.max(2, Math.round(capPx * 0.08))), boxTop + 2, Math.max(2, Math.round(capPx * 0.08)), boxH - 4, GOLD_ACCENT, 0.82);
+    }
     const rows = itemRows[i];
     const top = boxTop + Math.round((boxH - rows.length * pitch) / 2);
-    rows.forEach((row, r) => drawText(pixels, row, left + capPx / 2, baselineOf(top, r, capPx), capPx, soft.ink));
+    rows.forEach((row, r) => drawTextShadowed(pixels, row, left + capPx / 2, baselineOf(top, r, capPx), capPx, soft.ink));
     spots[id] = { x0: left / pixels.width, y0: boxTop / pixels.height, x1: (left + boxW) / pixels.width, y1: (boxTop + boxH) / pixels.height };
   });
+  // Small centered watch-hinge brass tab along the lower inner edge where the card meets the watch.
+  const tabW = Math.round(capPx * 2.8);
+  const tabH = Math.max(3, Math.round(capPx * 0.14));
+  drawRoundedBox(pixels, Math.round((pixels.width - tabW) / 2), pixels.height - edge + Math.round(capPx * 0.22), tabW, tabH, tabH / 2, BRASS_RIM, 0.55);
   return finish(pixels, capPx, spots);
 };
 
-/** The worn ranking card: the poker hands from best to worst, each with an example. */
+/** Draws a poker hand example with classic two-colour suits: crimson hearts/diamonds, charcoal spades/clubs. */
+const drawPokerExample = (target: Pixels, example: string, rightX: number, baselineY: number, capPx: number): void => {
+  const totalW = measureText(example, capPx);
+  let x = rightX - totalW;
+  const tokens = example.split(" ");
+  const spaceW = measureText("A A", capPx) - measureText("AA", capPx);
+  tokens.forEach((token, idx) => {
+    const isRed = token.includes("\u2665") || token.includes("\u2666");
+    const colour = isRed ? CRIMSON_SUIT : CHARCOAL_SUIT;
+    drawText(target, token, x, baselineY, capPx, colour);
+    x += measureText(token, capPx) + (idx + 1 < tokens.length ? spaceW : 0);
+  });
+};
+
+/** The worn ranking card: the poker hands from best to worst, each with a two-colour suit example. */
 export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const r = copy.world.ranking;
   const card = ui.backing.card;
   const edge = edgePx("card", capPx);
   const pitch = linePitchPx(capPx);
-  // The examples and the small print are told apart by their dimmer ink, not by smaller letters:
-  // every word on the card keeps the full text height (captions.textHeightDegrees).
+  // The examples and the small print keep the full text height (captions.textHeightDegrees).
   const small = capPx;
   const nameW = Math.max(...r.rows.map(([n]) => measureText(n, capPx)));
   const exampleW = Math.max(...r.rows.map(([, e]) => measureText(e, small)));
@@ -184,18 +247,160 @@ export const rankingCard = (capPx: number, standIn = false): WordCard => {
   const pixels = makePixels(edge * 2 + textW, edge * 2 + pitch * 2 + ruleH + r.rows.length * pitch + ruleH + pitch);
   drawBacking(pixels, "card", capPx, standIn);
   let y = edge;
-  drawText(pixels, r.title, edge, baselineOf(y, 0, capPx), capPx, card.ink);
+  drawText(pixels, r.title, edge, baselineOf(y, 0, capPx), capPx, [42, 28, 20]);
   drawText(pixels, r.sub, edge, baselineOf(y, 1, capPx) - Math.round(capPx * 0.25), small, card.dim);
   y += pitch * 2;
-  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, Math.max(2, Math.round(capPx * 0.07)), card.dim, 0.8);
+  const ruleThick = Math.max(2, Math.round(capPx * 0.07));
+  drawBar(pixels, edge, y + ruleH / 2 - ruleThick, textW, ruleThick, card.ink, 0.72);
+  drawBar(pixels, edge, y + ruleH / 2 + Math.max(1, Math.round(ruleThick * 0.6)), textW, Math.max(1, Math.round(ruleThick * 0.5)), CRIMSON_SUIT, 0.55);
   y += ruleH;
+  const rowPadX = Math.round(capPx * 0.18);
   r.rows.forEach(([name, example], i) => {
-    drawText(pixels, name, edge, baselineOf(y, i, capPx), capPx, card.ink);
-    drawText(pixels, example, edge + textW - measureText(example, small), baselineOf(y, i, capPx), small, card.dim);
+    // Subtle alternating warm sepia parchment band so eyes track cleanly from hand name to example.
+    if (i % 2 === 0) {
+      drawBar(pixels, edge - rowPadX, y + i * pitch + Math.round(pitch * 0.06), textW + rowPadX * 2, Math.round(pitch * 0.88), [148, 122, 86], 0.14);
+    }
+    const baseY = baselineOf(y, i, capPx);
+    drawText(pixels, name, edge, baseY, capPx, card.ink);
+    drawPokerExample(pixels, example, edge + textW, baseY, small);
   });
   y += r.rows.length * pitch;
-  drawBar(pixels, edge, y + ruleH / 2 - 1, textW, Math.max(2, Math.round(capPx * 0.07)), card.dim, 0.8);
+  drawBar(pixels, edge, y + ruleH / 2 - ruleThick, textW, ruleThick, card.ink, 0.72);
+  drawBar(pixels, edge, y + ruleH / 2 + Math.max(1, Math.round(ruleThick * 0.6)), textW, Math.max(1, Math.round(ruleThick * 0.5)), CRIMSON_SUIT, 0.55);
   y += ruleH;
   drawText(pixels, r.foot, edge, baselineOf(y, 0, capPx) - Math.round(capPx * 0.1), small, card.dim);
   return finish(pixels, capPx);
+};
+
+const clampB = (v: number): number => {
+  const r = Math.round(v);
+  return r < 1 ? 1 : r > 254 ? 254 : r;
+};
+
+/**
+ * Deterministic 1980s analog wristwatch dial texture (table.words.watch; kit/02-SUBJECT.md).
+ * Warm aged-ivory dial, antique brass chapter ring, 12/3/6/9 baton markers, and hour/minute hands
+ * driven deterministically from the game clock (starting at 10:10 on tick 0).
+ */
+export const watchFaceCard = (sizePx = 192, tick = 0, tickHz = 60): Pixels => {
+  const s = Math.max(64, Math.round(sizePx));
+  const pixels = makePixels(s, s);
+  const d = pixels.data;
+  const cx = s / 2;
+  const cy = s / 2;
+  const rDial = s * 0.46;
+
+  // Deterministic bar-night clock: 10:10 plus elapsed minutes from the game clock.
+  const elapsedSec = Math.max(0, tick / Math.max(1, tickHz));
+  const totalMinutes = 10 * 60 + 10 + elapsedSec / 60;
+  const minAngle = ((totalMinutes % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+  const hourAngle = (((totalMinutes / 60) % 12) / 12) * Math.PI * 2 - Math.PI / 2;
+  const secAngle = ((elapsedSec % 60) / 60) * Math.PI * 2 - Math.PI / 2;
+
+  const segDist = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
+    const pax = px - ax;
+    const pay = py - ay;
+    const bax = bx - ax;
+    const bay = by - ay;
+    const h = Math.min(1, Math.max(0, (pax * bax + pay * bay) / Math.max(1e-6, bax * bax + bay * bay)));
+    return Math.hypot(pax - bax * h, pay - bay * h);
+  };
+
+  for (let y = 0; y < s; y++) {
+    for (let x = 0; x < s; x++) {
+      const dx = x + 0.5 - cx;
+      const dy = y + 0.5 - cy;
+      const dist = Math.hypot(dx, dy);
+      const nr = dist / rDial;
+      const idx = (y * s + x) * 4;
+
+      // Outer dark gunmetal bezel ring outside the dial.
+      if (nr > 1.0) {
+        const light = (-dx * 0.6 - dy * 0.8) / Math.max(1, dist);
+        const m = 0.82 + light * 0.25;
+        d[idx] = clampB(58 * m);
+        d[idx + 1] = clampB(52 * m);
+        d[idx + 2] = clampB(44 * m);
+        d[idx + 3] = 255;
+        continue;
+      }
+
+      // Warm aged-ivory dial with gentle radial patina and overhead lamp gradient.
+      const patina = 1 - nr * nr * 0.14 - (dy / rDial) * 0.06;
+      let r = 228 * patina;
+      let g = 212 * patina;
+      let b = 178 * patina;
+
+      // Inner brass chapter ring at 0.94..1.0.
+      if (nr > 0.92) {
+        const ring = (nr - 0.92) / 0.08;
+        const sh = 0.72 + Math.sin(ring * Math.PI) * 0.28 + (-dx * 0.5 - dy * 0.7) / Math.max(1, dist) * 0.18;
+        r = 186 * sh;
+        g = 152 * sh;
+        b = 94 * sh;
+      } else {
+        // 12 hour batons and 60 minute ticks.
+        const ang = Math.atan2(dy, dx);
+        const deg = ((ang * 180) / Math.PI + 360) % 360;
+        const hourDist = Math.min(deg % 30, 30 - (deg % 30));
+        const minDist = Math.min(deg % 6, 6 - (deg % 6));
+        const major = Math.min(deg % 90, 90 - (deg % 90)) < 4;
+        if (nr > (major ? 0.68 : 0.76) && nr < 0.89 && hourDist < (major ? 2.4 : 1.3)) {
+          r = major ? 44 : 74;
+          g = major ? 34 : 58;
+          b = major ? 28 : 44;
+        } else if (nr > 0.83 && nr < 0.89 && minDist < 0.8) {
+          r = 96;
+          g = 78;
+          b = 58;
+        }
+
+        // Hour hand (thick dark steel with subtle luminous warm center).
+        const hLen = rDial * 0.5;
+        const dHour = segDist(dx, dy, -Math.cos(hourAngle) * rDial * 0.08, -Math.sin(hourAngle) * rDial * 0.08, Math.cos(hourAngle) * hLen, Math.sin(hourAngle) * hLen);
+        if (dHour < s * 0.028) {
+          r = 38;
+          g = 32;
+          b = 28;
+        }
+
+        // Minute hand (slimmer, longer dark steel).
+        const mLen = rDial * 0.74;
+        const dMin = segDist(dx, dy, -Math.cos(minAngle) * rDial * 0.1, -Math.sin(minAngle) * rDial * 0.1, Math.cos(minAngle) * mLen, Math.sin(minAngle) * mLen);
+        if (dMin < s * 0.019) {
+          r = 42;
+          g = 36;
+          b = 30;
+        }
+
+        // Thin crimson-brass second hand.
+        const sLen = rDial * 0.8;
+        const dSec = segDist(dx, dy, -Math.cos(secAngle) * rDial * 0.14, -Math.sin(secAngle) * rDial * 0.14, Math.cos(secAngle) * sLen, Math.sin(secAngle) * sLen);
+        if (dSec < s * 0.009) {
+          r = 166;
+          g = 52;
+          b = 38;
+        }
+
+        // Brass center pin.
+        if (nr < 0.075) {
+          r = 204;
+          g = 168;
+          b = 102;
+        }
+
+        // Soft domed crystal glass highlight in upper-left quadrant.
+        const gloss = Math.exp(-(((dx / rDial + 0.32) ** 2) * 5.2 + ((dy / rDial + 0.34) ** 2) * 7.5)) * 0.24;
+        r = r + (248 - r) * gloss;
+        g = g + (240 - g) * gloss;
+        b = b + (222 - b) * gloss;
+      }
+
+      d[idx] = clampB(r);
+      d[idx + 1] = clampB(g);
+      d[idx + 2] = clampB(b);
+      d[idx + 3] = 255;
+    }
+  }
+  return pixels;
 };

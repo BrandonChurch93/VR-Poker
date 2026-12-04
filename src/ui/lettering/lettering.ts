@@ -202,10 +202,36 @@ const mottleAt = (x: number, y: number, cell: number, salt: number): number => {
 };
 
 /**
+ * Draws one row of words with a subtle warm drop shadow behind the ink, giving light lettering
+ * on dark clay-world backings crisp depth and legibility at arm's length.
+ */
+export const drawTextShadowed = (
+  target: Pixels,
+  text: string,
+  x: number,
+  baselineY: number,
+  capPx: number,
+  colour: Colour,
+  strength = 1,
+  shadow: Colour = [12, 8, 6],
+  shadowStrength = 0.72,
+): void => {
+  const dx = Math.max(1, Math.round(capPx * 0.04));
+  const dy = Math.max(1, Math.round(capPx * 0.06));
+  drawText(target, text, x + dx, baselineY + dy, capPx, shadow, shadowStrength * strength);
+  drawText(target, text, x, baselineY, capPx, colour, strength);
+};
+
+const clampByte = (v: number): number => {
+  const r = Math.round(v);
+  return r < 1 ? 1 : r > 254 ? 254 : r;
+};
+
+/**
  * The backing, filling the whole picture: a rounded patch that fades out at its edge, a little
- * uneven like smoke-stained paper under the lamp. "soft" is the one soft backing of the captions,
- * the watch card and the hand's name; "card" is the same lettering's ground on worn card stock.
- * standIn lays the flat warning colour along the edge, the way a stand-in part flags itself.
+ * uneven like smoke-stained leather/paper under the lamp. "soft" is the one soft backing of the
+ * captions, the watch card and the hand's name; "card" is worn 1980s ivory card stock for the
+ * table's ranking card. standIn lays the flat warning colour along the edge when requested.
  */
 export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, standIn = false): void => {
   const b = ui.backing[kind];
@@ -218,8 +244,27 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
   const hy = height / 2;
   const flag = ui.backing.standIn;
   const flagWidth = Math.max(2, Math.round(capPx * 0.18));
+
+  // Soft backing: tactile antique-brass inset hairline border (kept well below the ink brightness
+  // threshold so capital ink measurements read only the letter strokes).
+  const softRimAt = feather + Math.max(2, capPx * 0.16);
+  const softRimW = Math.max(1.2, capPx * 0.055);
+  // Card backing: classic vintage poker-card double border (deep sepia outer + warm crimson inner).
+  const cardOuterAt = feather + Math.max(3, capPx * 0.24);
+  const cardOuterW = Math.max(1.4, capPx * 0.055);
+  const cardInnerAt = cardOuterAt + Math.max(3, capPx * 0.15);
+  const cardInnerW = Math.max(1.0, capPx * 0.032);
+  // Subtle deterministic coffee/whiskey ring stain on the lower-right of worn cardstock.
+  const stainCx = width * 0.82;
+  const stainCy = height * 0.78;
+  const stainR = Math.min(width, height) * 0.26;
+  const stainBand = Math.max(3, capPx * 0.22);
+
   for (let y = 0; y < height; y++) {
+    const ny = height > 1 ? y / (height - 1) : 0.5; // 0 top .. 1 bottom
+    const linenY = Math.sin(y * 1.45) * 0.012;
     for (let x = 0; x < width; x++) {
+      const nx = width > 1 ? x / (width - 1) : 0.5;
       // Distance inside a rounded box: 0 at the edge, growing inward.
       const qx = Math.abs(x + 0.5 - hx) - (hx - corner);
       const qy = Math.abs(y + 0.5 - hy) - (hy - corner);
@@ -230,45 +275,202 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       const edge = t * t * (3 - 2 * t);
       const m = (mottleAt(x, y, cell, salt) - 0.5) * 2 * b.mottle + (mottleAt(x, y, cell / 4, salt + 1) - 0.5) * b.mottle * 0.5;
-      // Worn card stock is darker toward its edge, where hands have held it.
-      const wear = kind === "card" ? 1 - 0.22 * (1 - Math.min(1, inside / (capPx * 1.6))) ** 2 : 1;
+
+      let r: number;
+      let g: number;
+      let bl: number;
+
+      if (kind === "soft") {
+        // Warm overhead table-lamp gradient: slightly warmer/brighter near top, deeper walnut below.
+        const lampGrad = 1.18 - ny * 0.26;
+        // Subtle fine leather/clay stipple.
+        const fine = (valueAt(salt + 7, x >> 1, y >> 1) - 0.5) * 0.04;
+        const mul = lampGrad * (1 + m + fine);
+        r = b.ground[0] * mul;
+        g = b.ground[1] * mul;
+        bl = b.ground[2] * mul;
+
+        // Warm antique-brass inset hairline border with subtle top-left lamp bevel.
+        const dRim = Math.abs(inside - softRimAt);
+        if (dRim < softRimW) {
+          const rimA = (1 - dRim / softRimW) * 0.55;
+          const bevel = 1.14 - ny * 0.28 - nx * 0.08;
+          const rr = 122 * bevel;
+          const rg = 96 * bevel;
+          const rb = 66 * bevel;
+          r = r + (rr - r) * rimA;
+          g = g + (rg - g) * rimA;
+          bl = bl + (rb - bl) * rimA;
+        }
+        // Subtle recessed inner shadow just inside the brass hairline.
+        if (inside > softRimAt && inside < softRimAt + softRimW * 2.2) {
+          const sh = (1 - (inside - softRimAt) / (softRimW * 2.2)) * 0.22;
+          r *= 1 - sh;
+          g *= 1 - sh;
+          bl *= 1 - sh;
+        }
+      } else {
+        // Worn 1980s ivory cardstock: linen weave, edge thumb-wear, faint speckles, whiskey ring stain.
+        const linen = linenY + Math.sin(x * 1.45) * 0.012;
+        const edgeWear = 1 - 0.22 * (1 - Math.min(1, inside / (capPx * 1.65))) ** 2;
+        // Slightly heavier thumb-darkening near the four corners.
+        const cornerDist = Math.hypot((nx - 0.5) * 2, (ny - 0.5) * 2);
+        const cornerWear = 1 - Math.max(0, cornerDist - 0.92) * 0.16;
+        // Overhead warm lamp falloff across the card.
+        const lampTone = 1.04 - ny * 0.07;
+        // Deterministic subtle age speckles.
+        const speck = valueAt(salt + 19, x >> 1, y >> 1) > 0.992 ? 0.86 : 1;
+        // Faint curved whiskey-glass ring stain on the lower-right corner.
+        const dStain = Math.abs(Math.hypot(x - stainCx, y - stainCy) - stainR);
+        const stain = dStain < stainBand ? 1 - (1 - dStain / stainBand) ** 2 * 0.11 : 1;
+        const mul = edgeWear * cornerWear * lampTone * speck * stain * (1 + m + linen);
+        r = b.ground[0] * mul;
+        g = b.ground[1] * mul * 0.995;
+        bl = b.ground[2] * mul * 0.985;
+
+        // Classic double-rule vintage border: dark sepia outer rule + warm crimson inner hairline.
+        const dOuter = Math.abs(inside - cardOuterAt);
+        if (dOuter < cardOuterW) {
+          const a = (1 - dOuter / cardOuterW) * 0.72;
+          r = r + (66 - r) * a;
+          g = g + (48 - g) * a;
+          bl = bl + (34 - bl) * a;
+        }
+        const dInner = Math.abs(inside - cardInnerAt);
+        if (dInner < cardInnerW) {
+          const a = (1 - dInner / cardInnerW) * 0.52;
+          r = r + (148 - r) * a;
+          g = g + (54 - g) * a;
+          bl = bl + (42 - bl) * a;
+        }
+      }
+
       const i = (y * width + x) * 4;
       const band = standIn && inside >= feather * 0.5 && inside < feather * 0.5 + flagWidth;
-      data[i] = band ? flag[0] : b.ground[0] * wear * (1 + m);
-      data[i + 1] = band ? flag[1] : b.ground[1] * wear * (1 + m);
-      data[i + 2] = band ? flag[2] : b.ground[2] * wear * (1 + m);
+      data[i] = band ? flag[0] : clampByte(r);
+      data[i + 1] = band ? flag[1] : clampByte(g);
+      data[i + 2] = band ? flag[2] : clampByte(bl);
       data[i + 3] = Math.round(255 * (band ? 1 : b.opacity * edge));
     }
   }
 };
 
-/** Lays a round picture (a face picture) over the target, inside a circle. A missing picture is a flagged stand-in disc. */
+/** Bilinear sample of a Pixels buffer at floating coordinates (u, v) in [0, 1]. */
+const samplePicture = (picture: Pixels, u: number, v: number): [number, number, number, number] => {
+  const fx = Math.min(picture.width - 1, Math.max(0, u * (picture.width - 1)));
+  const fy = Math.min(picture.height - 1, Math.max(0, v * (picture.height - 1)));
+  const x0 = Math.floor(fx);
+  const y0 = Math.floor(fy);
+  const x1 = Math.min(picture.width - 1, x0 + 1);
+  const y1 = Math.min(picture.height - 1, y0 + 1);
+  const tx = fx - x0;
+  const ty = fy - y0;
+  const d = picture.data;
+  const p00 = (y0 * picture.width + x0) * 4;
+  const p10 = (y0 * picture.width + x1) * 4;
+  const p01 = (y1 * picture.width + x0) * 4;
+  const p11 = (y1 * picture.width + x1) * 4;
+  const ch = (o: number) => {
+    const top = d[p00 + o] + (d[p10 + o] - d[p00 + o]) * tx;
+    const bot = d[p01 + o] + (d[p11 + o] - d[p01 + o]) * tx;
+    return top + (bot - top) * ty;
+  };
+  return [ch(0), ch(1), ch(2), ch(3) / 255];
+};
+
+/**
+ * Lays a round picture (a speaker face portrait) inside a warm bevelled antique-brass medallion frame.
+ * A null picture draws a flagged stand-in disc.
+ */
 export const drawRound = (target: Pixels, cx: number, cy: number, radius: number, picture: Pixels | null, rim: Colour): void => {
-  const x0 = Math.max(0, Math.floor(cx - radius - 1));
-  const x1 = Math.min(target.width - 1, Math.ceil(cx + radius + 1));
-  const y0 = Math.max(0, Math.floor(cy - radius - 1));
-  const y1 = Math.min(target.height - 1, Math.ceil(cy + radius + 1));
-  const rimWidth = Math.max(1.5, radius * 0.07);
+  const outer = radius + Math.max(2, radius * 0.06);
+  const x0 = Math.max(0, Math.floor(cx - outer - 1));
+  const x1 = Math.min(target.width - 1, Math.ceil(cx + outer + 1));
+  const y0 = Math.max(0, Math.floor(cy - outer - 1));
+  const y1 = Math.min(target.height - 1, Math.ceil(cy + outer + 1));
+  const rimWidth = Math.max(2.2, radius * 0.095);
+  const innerR = radius - rimWidth;
   for (let y = y0; y <= y1; y++) {
     for (let x = x0; x <= x1; x++) {
       const dx = x + 0.5 - cx;
       const dy = y + 0.5 - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
+      const i = (y * target.width + x) * 4;
+      // Soft recessed dark groove just outside the brass medallion bezel.
+      if (dist > radius && dist <= outer) {
+        const sh = (1 - (dist - radius) / (outer - radius)) * 0.55;
+        blend(target, i, [12, 8, 6], sh);
+        continue;
+      }
       const cover = Math.min(1, Math.max(0, radius + 0.5 - dist));
       if (cover <= 0) continue;
-      const i = (y * target.width + x) * 4;
-      if (dist > radius - rimWidth) {
-        blend(target, i, rim, cover);
+      if (dist > innerR) {
+        // Bevelled antique-brass medallion bezel: warm lamp specular at top-left, rich bronze at bottom-right.
+        const t = (dist - innerR) / rimWidth; // 0 inner edge .. 1 outer edge
+        const ridge = Math.sin(t * Math.PI); // raised rounded profile
+        const light = (-dx * 0.62 - dy * 0.78) / Math.max(1, dist); // -1 .. +1
+        const shade = 0.68 + ridge * 0.36 + light * 0.24;
+        const br: Colour = [
+          clampByte(rim[0] * shade),
+          clampByte(rim[1] * shade * 0.94),
+          clampByte(rim[2] * shade * 0.8),
+        ];
+        blend(target, i, br, cover);
         continue;
       }
       if (!picture) {
         blend(target, i, ui.backing.standIn, cover);
         continue;
       }
-      const u = Math.min(picture.width - 1, Math.max(0, Math.floor(((dx + radius) / (2 * radius)) * picture.width)));
-      const v = Math.min(picture.height - 1, Math.max(0, Math.floor(((dy + radius) / (2 * radius)) * picture.height)));
-      const p = (v * picture.width + u) * 4;
-      blend(target, i, [picture.data[p], picture.data[p + 1], picture.data[p + 2]], cover * (picture.data[p + 3] / 255));
+      const u = (dx + innerR) / (2 * innerR);
+      const v = (dy + innerR) / (2 * innerR);
+      const [pr, pg, pb, pa] = samplePicture(picture, u, v);
+      // Subtle inner shadow cast by the raised brass bezel onto the portrait edge.
+      const edgeDist = innerR - dist;
+      const innerShadow = edgeDist < rimWidth * 0.9 ? 1 - (1 - edgeDist / (rimWidth * 0.9)) * 0.28 : 1;
+      blend(target, i, [clampByte(pr * innerShadow), clampByte(pg * innerShadow), clampByte(pb * innerShadow)], cover * pa);
+    }
+  }
+};
+
+/** A rounded recessed well or highlighted button box with optional border, for tactile watch controls. */
+export const drawRoundedBox = (
+  target: Pixels,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  radius: number,
+  fill: Colour,
+  fillAlpha: number,
+  border?: Colour,
+  borderAlpha = 0.7,
+  borderPx = 1.5,
+): void => {
+  const x0 = Math.max(0, Math.floor(x));
+  const x1 = Math.min(target.width - 1, Math.ceil(x + w));
+  const y0 = Math.max(0, Math.floor(y));
+  const y1 = Math.min(target.height - 1, Math.ceil(y + h));
+  const hx = w / 2;
+  const hy = h / 2;
+  const cx = x + hx;
+  const cy = y + hy;
+  const r = Math.min(radius, hx, hy);
+  for (let yy = y0; yy <= y1; yy++) {
+    for (let xx = x0; xx <= x1; xx++) {
+      const qx = Math.abs(xx + 0.5 - cx) - (hx - r);
+      const qy = Math.abs(yy + 0.5 - cy) - (hy - r);
+      const ox = Math.max(qx, 0);
+      const oy = Math.max(qy, 0);
+      const inside = r - (Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0));
+      if (inside <= -0.5) continue;
+      const cov = Math.min(1, inside + 0.5);
+      const idx = (yy * target.width + xx) * 4;
+      if (fillAlpha > 0) blend(target, idx, fill, fillAlpha * cov);
+      if (border && inside < borderPx) {
+        const ba = Math.min(1, (borderPx - Math.max(0, inside)) / Math.max(1, borderPx * 0.6)) * borderAlpha * cov;
+        blend(target, idx, border, ba);
+      }
     }
   }
 };
