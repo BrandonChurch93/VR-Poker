@@ -115,6 +115,8 @@ def make_warp(T):
     part = T["part"]
     skin = np.where(part == "skin")[0]
     zmap = pchip([a[0] for a in D["heights"]], [a[1] for a in D["heights"]])
+    eh = D["ears"]
+    emap = pchip([a[0] for a in eh["heights"]], [a[1] for a in eh["heights"]])
     prof = D["profile"]
     pz = np.array([p[0] for p in prof][::-1])
     pd = np.array([p[1] for p in prof][::-1])
@@ -125,7 +127,8 @@ def make_warp(T):
         y = P[:, 1]
         P[:, 1] = np.where(y > 0, y * (1 - D["backSqueeze"] * smooth01(y / 90.0)), y)
         fade = 1 - smooth01((y - 45.0) / 60.0)          # heights are the face's; the ears and the back keep theirs
-        P[:, 2] = P[:, 2] + fade * (zmap(P[:, 2]) - P[:, 2])
+        back = smooth01((y - eh["fromDepthMm"]) / (eh["fullDepthMm"] - eh["fromDepthMm"])) * smooth01((np.abs(P[:, 0]) - eh["outsideMm"]) / 12.0)
+        P[:, 2] = P[:, 2] + fade * (zmap(P[:, 2]) - P[:, 2]) + back * (emap(P[:, 2]) - P[:, 2])
         return P
 
     # the outline from the front: how wide the template is at each height (ears left out), and how wide F3 is
@@ -230,13 +233,25 @@ def build_core(T):
     part_k[tongue] = "tongue"
     eyeC = np.array([[32 * S, 0, 0], [-32 * S, 0, 0]])
 
-    def off_eyes(Q, idx):
+    def off_eyes(Q, idx, rest=None):
+        """skin kept off the eyeballs. With `rest` given (a shape's end place), the end is set far enough out
+        that the straight line from rest to it, which is how a shape travels, never dips into the ball."""
+        need = R_EYE + D["lidClearMm"]
         for c in eyeC:
             v = Q[idx] - c
             r = np.linalg.norm(v, axis=1)
-            inside = r < R_EYE + D["lidClearMm"]
+            want = np.full(len(idx), need)
+            if rest is not None:
+                v0 = rest[idx] - c
+                r0 = np.linalg.norm(v0, axis=1)
+                near = (r < 1.6 * R_EYE) & (r0 < 1.6 * R_EYE)
+                cosh = np.sqrt(np.clip((1 + (v * v0).sum(1) / np.maximum(r * r0, 1e-9)) / 2, 0.25, 1.0))      # cos of half the angle swept
+                want = np.where(near, np.maximum(need, 2 * (need + 0.05) / cosh - r0), need)
+                inside = near & (r < want)
+            else:
+                inside = r < want
             if inside.any():
-                Q[idx[inside]] = c + v[inside] / r[inside, None] * (R_EYE + D["lidClearMm"])
+                Q[idx[inside]] = c + v[inside] / r[inside, None] * want[inside, None]
         return Q
     skin_i = np.where(part_k == "skin")[0]
     P = off_eyes(P, skin_i)
@@ -275,8 +290,12 @@ def build_core(T):
         if len(mv):
             Q = P.copy()
             Q[mv] = warp(Vk[mv] + dk[mv])
+            if name in D["lids"]["closeHarder"]:
+                # the upper lid comes a little further down than the template's, so no slit is left
+                down = (Q[mv, 2] - P[mv, 2]) < -D["lids"]["upperMovesOverMm"]
+                Q[mv[down]] = P[mv[down]] + (Q[mv[down]] - P[mv[down]]) * D["lids"]["closeHarder"][name]
             sk = mv[part_k[mv] == "skin"]
-            Q = off_eyes(Q, sk)
+            Q = off_eyes(Q, sk, rest=P)
             out[mv] = Q[mv] - P[mv]
         shapes[name] = out
     # tongue moves of our own (the template has none): out, tip up, back up
@@ -397,11 +416,33 @@ def lay_piece(skin, spec, nu, nv):
     return verts, outward(verts, faces, np.array([0, -1.0, 0])), binds
 
 
-def piece_shapes(binds, core, floor=0.02):
+def ride_line(skin, spec, V):
+    """A piece that must not stretch (the mustache) is not stuck point by point: it follows a short row of
+    places on the upper lip under its own middle line, each of its points taking a smooth mix of the places
+    beside it. Its ends, hanging past the corners of the mouth, go with the last places of the row."""
+    rl = spec["rideLine"]
+    line = np.array(spec["line"], float)
+    xs = np.linspace(-rl["halfSpanMm"], rl["halfSpanMm"], rl["places"])
+    zs = np.interp(xs, line[:, 0], line[:, 1]) + rl.get("liftMm", 0.0)
+    anchors = []
+    for x, z in zip(xs, zs):
+        hit, n, fi = skin.from_front(x, z)
+        anchors.append(skin.bind(hit, fi))
+    W = np.exp(-0.5 * ((V[:, 0][:, None] - xs[None, :]) / rl["sigmaMm"]) ** 2)
+    W /= W.sum(1, keepdims=True)
+    return anchors, W
+
+
+def piece_shapes(binds, core, floor=0.02, ride=None):
     out = {}
     tri = np.array([b[0] for b in binds]); w = np.array([b[1] for b in binds])
+    if ride is not None:
+        atri = np.array([b[0] for b in ride[0]]); aw = np.array([b[1] for b in ride[0]])
     for name, d in core["shapes"].items():
-        o = (d[tri] * w[:, :, None]).sum(1)
+        if ride is not None:
+            o = ride[1] @ (d[atri] * aw[:, :, None]).sum(1)
+        else:
+            o = (d[tri] * w[:, :, None]).sum(1)
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o
@@ -661,7 +702,7 @@ def build(tier, out_dir, core, record):
     for nm, spec in D["pieces"].items():
         nu, nv = tp["pieceGrid"][nm]
         V, F, binds = lay_piece(skin, spec, nu, nv)
-        sh = piece_shapes(binds, core)
+        sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
         made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
     hv, hf = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin)

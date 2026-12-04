@@ -315,9 +315,9 @@
    125
   ],
   "hair": [
-   86,
-   66,
-   62
+   64,
+   48,
+   45
   ],
   "mouth": [
    60,
@@ -568,7 +568,12 @@
    "strands": 5,
    "lean": 0.35,
    "endRound": 0.08,
-   "stuckToStill": true
+   "rideLine": {
+    "halfSpanMm": 34,
+    "places": 18,
+    "sigmaMm": 11,
+    "liftMm": 2.0
+   }
   }
  },
  "hair": {
@@ -1048,7 +1053,7 @@
   "fullToMm": 120,
   "noneFromMm": 190,
   "earFromMm": 112,
-  "earKeep": 0.6
+  "earKeep": 0.9
  },
  "neck": {
   "note": "the body's own neck is a column 71 mm in radius whose middle sits here (to the side, to the back) once the head is on its mount; the template's neck is drawn inside it",
@@ -1066,5 +1071,45 @@
   0
  ],
  "mountOffsetNote": "MEASURED: the body's stand-in head is an ovoid centred on the mount (124 mm in front of it and behind), so the mount is the middle of the head, not the eyes; on P3 the collar's front edge is about 55 mm behind the chin's front. The head file therefore carries its own step forward (Blender -Y) at its root, so the eyes stay at the mount's height.",
- "stillUnderMm": 1.2
+ "stillUnderMm": 1.2,
+ "ears": {
+  "note": "the ears' own heights [template's, Donnie's]: on F3 and P3 his ear runs from 11 above the eye line to 68 below; the template's (scaled) from about 0 to 90 below",
+  "heights": [
+   [
+    -220,
+    -220
+   ],
+   [
+    -150,
+    -150
+   ],
+   [
+    -90,
+    -68
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    70,
+    70
+   ],
+   [
+    170,
+    170
+   ]
+  ],
+  "fromDepthMm": 70,
+  "fullDepthMm": 105,
+  "outsideMm": 92
+ },
+ "lids": {
+  "closeHarder": {
+   "eyeBlinkLeft": 1.1,
+   "eyeBlinkRight": 1.1
+  },
+  "upperMovesOverMm": 3.0
+ },
+ "mouthLineMm": -86
 }

@@ -1,13 +1,13 @@
 {
  "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side.",
  "body": "public/assets/men/donnie-body.film.glb",
- "samples": 32,
+ "samples": 72,
  "pxPerMm": 2.0,
  "cameraM": 6.0,
  "lensMm": 85,
  "backdropGrey": 0.18,
- "skyStrength": 0.6,
- "light": {"sizeM": 2.4, "watts": 150, "distM": 2.6, "turnDeg": 28, "riseDeg": 32, "followsCamera": 1.0},
+ "skyStrength": 1.0,
+ "light": {"sizeM": 2.4, "watts": 120, "distM": 2.6, "turnDeg": 28, "riseDeg": 32, "followsCamera": 1.0},
  "clay": {
   "donnie_clay_face": {"roughness": 0.72, "specular": 0.35, "bumpMm": 0.5, "bumpScale": 90},
   "donnie_clay_hair": {"roughness": 0.68, "specular": 0.35, "bumpMm": 0.3, "bumpScale": 160},

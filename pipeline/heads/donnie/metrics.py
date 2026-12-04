@@ -69,12 +69,21 @@ def load(path):
             base = np.array([d.co[:] for d in me.shape_keys.key_blocks[0].data])
             for kb in me.shape_keys.key_blocks[1:]:
                 sh[kb.name] = (np.array([d.co[:] for d in kb.data]) - base) @ A.T * 1000.0
+        col = None
+        if me.color_attributes:
+            ca = me.color_attributes[0]
+            if ca.domain == "POINT":
+                col = np.array([c.color[:3] for c in ca.data])
+            else:
+                col = np.zeros((len(me.vertices), 3))
+                for l in me.loops:
+                    col[l.vertex_index] = ca.data[l.index].color[:3]
         tris = []
         for p in me.polygons:
             v = list(p.vertices)
             for k in range(1, len(v) - 1):
                 tris.append((v[0], v[k], v[k + 1]))
-        out[o.name] = dict(P=P * 1000.0, shapes=sh, tris=np.array(tris), centre=t * 1000.0)
+        out[o.name] = dict(P=P * 1000.0, shapes=sh, tris=np.array(tris), centre=t * 1000.0, col=col)
     return out          # millimetres, in the head's own frame as Blender reads it: x his left, -y forward, z up
 
 
@@ -83,12 +92,12 @@ def bvh_of(P, tris):
 
 
 def depth_inside(bvh, Q):
-    """how deep each point lies behind the surface (plus = inside the tissue), mm."""
-    out = np.zeros(len(Q))
+    """how deep each point lies behind the surface (plus = inside the tissue), mm, and which face it is behind."""
+    out = np.zeros(len(Q)); face = np.zeros(len(Q), int)
     for i, q in enumerate(Q):
         hit, n, fi, dist = bvh.find_nearest(Vector(q))
-        out[i] = -float((Vector(q) - hit).dot(n))
-    return out
+        out[i] = -float((Vector(q) - hit).dot(n)); face[i] = fi
+    return out, face
 
 
 def main():
@@ -118,7 +127,14 @@ def main():
     R = D["eyeballRadiusMm"]
     inner = [k for k in ("teeth_upper", "teeth_lower", "gums") if k in G]
     rest_bvh = bvh_of(HP, HT)
-    rest_depth = {k: depth_inside(rest_bvh, G[k]["P"]) for k in inner}
+    rest_depth = {k: depth_inside(rest_bvh, G[k]["P"])[0] for k in inner}
+    # which faces of the head are the mouth's dark lining (never seen from outside) and which are skin
+    dark = np.array(D["colours"]["mouth"]) / 255.0
+    lin = lambda c: np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    hc = head["col"]
+    is_lining_v = (np.abs(hc - lin(dark)).max(1) < 0.02) | (np.abs(hc - dark).max(1) < 0.02)
+    lining_f = is_lining_v[HT].all(1)
+    M["liningShareOfHeadFaces"] = round(float(lining_f.mean()), 3)
     M["atRest"] = dict(
         toothOrTonguePointsInsideTissue={k: int((rest_depth[k] > TOL).sum()) for k in inner},
         deepestMm={k: round(float(rest_depth[k].max()), 2) for k in inner},
@@ -136,12 +152,26 @@ def main():
         v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
         under.append((fi, (1 - v - w, v, w), dist))
     ufi = np.array([u[0] for u in under]); uw = np.array([u[1] for u in under])
-    jaw = np.linalg.norm(head["shapes"]["jawOpen"], axis=1)
-    on_lip = jaw[HT[ufi]].max(1) < D["stillUnderMm"]        # points whose skin beneath stays with the upper lip
+    # seen from the front, the skin straight behind each point of the mustache; the part lying on the upper lip is
+    # what is over skin above the line of the mouth and between its corners; the rest hangs past the lip
+    span = D["pieces"]["mustache"]["rideLine"]["halfSpanMm"]
+    on_lip = np.zeros(len(mu["P"]), bool)
+    for i, q in enumerate(mu["P"]):
+        h, n, fi, dist = rest_bvh.ray_cast(Vector((q[0], q[1] - 300.0, q[2])), Vector((0, 1, 0)))
+        if h is None:
+            continue
+        a, b, c = (HP[k] for k in HT[fi])
+        v0, v1, v2 = b - a, c - a, np.array(h) - a
+        d00, d01, d11, d20, d21 = v0 @ v0, v0 @ v1, v1 @ v1, v2 @ v0, v2 @ v1
+        den = d00 * d11 - d01 * d01
+        v = (d11 * d20 - d01 * d21) / den; w = (d00 * d21 - d01 * d20) / den
+        ufi[i] = fi; uw[i] = (1 - v - w, v, w)
+        on_lip[i] = abs(q[0]) <= span and h.z > D["mouthLineMm"] + 2.0
     M["mustache"] = dict(points=len(mu["P"]), pointsOverUpperLip=int(on_lip.sum()), pointsHangingPastTheLip=int((~on_lip).sum()))
 
     per = {}
     through = []
+    through_lining = []
     worst_slide = (None, 0.0); worst_hang = (None, 0.0)
     for name in want:
         d = head["shapes"].get(name)
@@ -153,11 +183,13 @@ def main():
         for k in inner:
             dk = G[k]["shapes"].get(name)
             Pk = G[k]["P"] + (dk if dk is not None else 0)
-            dep = depth_inside(bvh, Pk)
+            dep, fc = depth_inside(bvh, Pk)
             new = (dep > TOL) & (dep > rest_depth[k] + TOL)
-            if new.any():
-                row[k] = dict(points=int(new.sum()), deepestMm=round(float(dep[new].max()), 2))
-                through.append(dict(shape=name, part=k, into="lip, cheek or mouth lining", points=int(new.sum()), deepestMm=round(float(dep[new].max()), 2)))
+            for label, sel in (("skin (lip or cheek)", new & ~lining_f[fc]), ("the mouth's lining", new & lining_f[fc])):
+                if sel.any():
+                    case = dict(shape=name, part=k, into=label, points=int(sel.sum()), deepestMm=round(float(dep[sel].max()), 2))
+                    row[k + (" in skin" if label.startswith("skin") else " in lining")] = dict(points=case["points"], deepestMm=case["deepestMm"])
+                    (through if label.startswith("skin") else through_lining).append(case)
         for frac in (1.0, 0.5):
             Qe = HP[near_eye] + frac * d[near_eye]
             for side, c in eyes.items():
@@ -207,7 +239,9 @@ def main():
     M["mustache"].update(worstStretch=max(((n, v["worstStretch"]) for n, v in ms.items()), key=lambda e: e[1]),
                          worstSqueeze=min(((n, v["worstSqueeze"]) for n, v in ms.items()), key=lambda e: e[1]), stretchPerShape=ms)
     M["fit"] = rec["fitted"].get("fit")
-    M["passingThrough"] = dict(cases=len(through), list=through)
+    M["passingThrough"] = dict(note="cases where a tooth, the gums or tongue, or an eyeball is inside skin (lip, cheek, lid) that it was not inside at rest",
+                               cases=len(through), list=through)
+    M["insideTheMouthLining"] = dict(note="the same test against the dark lining of the mouth, which is behind the teeth and never seen from outside", cases=len(through_lining), list=through_lining)
     M["perShape"] = per
     json.dump(M, open(out_path, "w"), indent=1)
     print("METRICS", json.dumps(dict(files={k: (v["points"], v["bytes"], v["shapeNamesFound"]) for k, v in M["files"].items()}, rest=M["atRest"], lids=M["lids"],
