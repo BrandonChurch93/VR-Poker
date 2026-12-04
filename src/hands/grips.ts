@@ -3,10 +3,10 @@
 // how far each finger closes on it, and where the thumb's seat is. The fingers are closed onto the
 // stand-in shape by search, so no finger passes into the thing it holds.
 import { standIn } from "../core/parts";
-import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
-import { add, dist, len, lerp, norm, qAxis, scale, sub } from "./math";
+import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
+import { add, cross, dist, dot, len, lerp, norm, qAxis, scale, sub } from "./math";
 import type { ThingShape } from "./port";
-import { HAND, PINCH, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
+import { HAND, PINCH, THUMB_SIDE, fingerChain, palmPointLocal, pinchPointLocal, thumbChain } from "./skeleton";
 
 export type GripName = "pinch" | "fist";
 export interface Grip {
@@ -31,12 +31,28 @@ export const gripNameFor = (shape: ThingShape): GripName => (FIST_KINDS.has(shap
 export const depthInThing = (tipLocal: Vec3, centreLocal: Vec3, shape: Pick<ThingShape, "radius" | "halfHeight" | "flat">): number => {
   const d = sub(tipLocal, centreLocal);
   if (shape.flat) {
-    // a thin plate held between thumb and index: its face across the pinch, which in this hand is along y
-    const inPlane = Math.hypot(d[0], d[2]);
-    if (inPlane > shape.radius) return -1;
-    return shape.halfHeight + HAND.tipRadius - Math.abs(d[1]);
+    // a thin plate/disc held between thumb and index: signed distance to cylinder (radius, halfHeight)
+    const dr = Math.max(0, Math.hypot(d[0], d[2]) - shape.radius);
+    const dy = Math.max(0, Math.abs(d[1]) - shape.halfHeight);
+    if (dr === 0 && dy === 0) return shape.halfHeight + HAND.tipRadius - Math.abs(d[1]);
+    return HAND.tipRadius - Math.hypot(dr, dy);
   }
   return shape.radius + HAND.tipRadius - len(d);
+};
+
+/** Quaternion whose local +y aligns with `up` (used to seat a pinched disc squarely between thumb and index pads). */
+const qFromUp = (up: Vec3): Quat => {
+  const y = norm(up);
+  const ref: Vec3 = Math.abs(y[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+  const x = norm(cross(ref, y));
+  const z = cross(x, y);
+  const m00 = x[0], m01 = y[0], m02 = z[0], m10 = x[1], m11 = y[1], m12 = z[1], m20 = x[2], m21 = y[2], m22 = z[2];
+  const tr = m00 + m11 + m22;
+  if (tr > 0) { const s = Math.sqrt(tr + 1) * 2; return [(m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s, s / 4]; }
+  if (m00 > m11 && m00 > m22) { const s = Math.sqrt(1 + m00 - m11 - m22) * 2; return [s / 4, (m01 + m10) / s, (m02 + m20) / s, (m21 - m12) / s]; }
+  if (m11 > m22) { const s = Math.sqrt(1 + m11 - m00 - m22) * 2; return [(m01 + m10) / s, s / 4, (m12 + m21) / s, (m02 - m20) / s]; }
+  const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
+  return [(m02 + m20) / s, (m12 + m21) / s, s / 4, (m10 - m01) / s];
 };
 
 const closeOnto = (chainTip: (curl: number) => Vec3, from: number, to: number, centre: Vec3, shape: Pick<ThingShape, "radius" | "halfHeight" | "flat">): number => {
@@ -66,8 +82,63 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
   standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
   if (name === "pinch") {
-    const centre = pinchPointLocal(side);
+    const t = THUMB_SIDE(side);
     const body = gripBody(shape);
+    if (shape.kind === "fan") {
+      // Fan plate sits 50 mm below the cards' middles (table-port.ts FAN_PLATE_BELOW_MIDDLES_M),
+      // so place the plate near z = -92 mm, y = -56.2 mm: thumb pad presses the front face (-y)
+      // without cutting any card edge, while index/middle/ring support the back face (+y) with zero air gap.
+      const held: Vec3 = [t * 0.034, -0.042, -0.092];
+      const thumb = 0.46;
+      const index = 0.26;
+      const tip = thumbChain(side, thumb)[3];
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
+        curl: [thumb, index, 0.22, 0.28, 0.9],
+        pinch: 0,
+        thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
+      };
+    }
+    if (shape.kind === "card") {
+      // Single card held between opposing pads: thumb pad on front face (-y), index pad on back face (+y),
+      // kept within 20 mm of pinchPointLocal so pull-from-fan reaches cleanly within grabReachM.
+      const held: Vec3 = [t * 0.036, -0.0415, -0.103];
+      const thumb = 0.24;
+      const index = 0.64;
+      const tip = thumbChain(side, thumb)[3];
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qAxis([0, 0, 1], Math.PI) },
+        curl: [thumb, index, 0.9, 0.9, 0.9],
+        pinch: 0,
+        thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
+      };
+    }
+    if (shape.kind === "chip") {
+      // Poker chip pinched cleanly face-to-face between opposing thumb and index pads,
+      // extending palmar-outward (-y/-z) so all phalanges j0..j3 stay clear with zero interpenetration.
+      const thumb = 0.46;
+      const index = 0.52;
+      const thTip = thumbChain(side, thumb)[3];
+      const ixTip = fingerChain(side, 1, index)[3];
+      const axis = norm(sub(ixTip, thTip));
+      const mid = scale(add(thTip, ixTip), 0.5);
+      const want: Vec3 = [0, -1, -0.4];
+      const inPlaneOut = norm(sub(want, scale(axis, dot(want, axis))));
+      const held = add(mid, scale(inPlaneOut, body.radius * 0.55));
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q: qFromUp(axis) },
+        curl: [thumb, index, 0.9, 0.9, 0.9],
+        pinch: 0,
+        thumbSeat: add(thTip, scale(axis, HAND.tipRadius)),
+      };
+    }
+    const centre = pinchPointLocal(side);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
     const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);

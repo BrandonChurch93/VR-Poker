@@ -1,0 +1,56 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/vr-poker[39m
+
+ [32m✓[39m tests/hands.player.test.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 15046[2mms[22m[39m
+     [33m[2m✓[22m[39m is played to its end: ante, bets, the draw, the showdown or a fold, each read from what the hands did [33m 6257[2mms[22m[39m
+     [33m[2m✓[22m[39m the same seed gives the same hand: the same happenings on the same ticks and the same poses at every tick [33m 2103[2mms[22m[39m
+     [33m[2m✓[22m[39m the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way [33m 2159[2mms[22m[39m
+     [33m[2m✓[22m[39m too few: the stacks stay past the line and it stays his turn; the rest then makes the call [33m 1529[2mms[22m[39m
+     [33m[2m✓[22m[39m too many: stacks beyond what the round allows are slid back to him [33m 1713[2mms[22m[39m
+     [33m[2m✓[22m[39m all in: with less than the bet costs he pushes all he has, and it is not too few [33m 862[2mms[22m[39m
+ [32m✓[39m tests/hands.mouse-table.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 15639[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: ante, bet, three cards pinched out of the fan the other hand holds (the switch key), check by the knock key, show by the turn key: to hand_ended [33m 2365[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 4: check by the knock key, then a fold (the fan carried past the line and let go): to hand_ended [33m 1164[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 5: calls and a raise, the stacks gathered short of the line and slid over one after another: to hand_ended [33m 3292[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 7: four cards slid over are refused and stay where they lie; he takes one back by mouse and the three count: to hand_ended [33m 2234[2mms[22m[39m
+     [33m[2m✓[22m[39m seeds 3 and 8 reach hand_ended too [33m 3618[2mms[22m[39m
+     [33m[2m✓[22m[39m the same events at the same ticks give the same poses at every tick and the same hand [33m 2961[2mms[22m[39m
+ [32m✓[39m tests/hands.table.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 16041[2mms[22m[39m
+     [33m[2m✓[22m[39m the fan's plate lies below the cards' middles by the table's own number [33m 486[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: ante, bet, three cards swapped (the new ones picked up off his row), check by a knock, show: to hand_ended [33m 1866[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 4: check, then a fold (the whole fan laid past the line): to hand_ended [33m 1150[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 5: calls and a raise: to hand_ended [33m 2415[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 7: four cards slid over are refused and stay where they lie; he takes one back and the three count: to hand_ended [33m 2281[2mms[22m[39m
+     [33m[2m✓[22m[39m the same seed gives the same poses at every tick and the same hand [33m 2171[2mms[22m[39m
+     [33m[2m✓[22m[39m the same hand by emulated tracked hands (25 joints a hand, through the tracked-hand reader) ends the same way [33m 3098[2mms[22m[39m
+     [33m[2m✓[22m[39m with world.hands.autoplay on, autoplayHands plays the hand over any other source; off, the other source is passed through [33m 2217[2mms[22m[39m
+     [33m[2m✓[22m[39m seed 2: the reader hands each named move on once and tells no show of its own from the cards the table turned [33m 301[2mms[22m[39m
+ [32m✓[39m tests/hands.mouse.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 3572[2mms[22m[39m
+     [33m[2m✓[22m[39m ante: a press grabs a stack, moving carries it, a release past the line puts it down: push_stacks 1 after the commit wait [33m 318[2mms[22m[39m
+     [33m[2m✓[22m[39m bet, call, raise: stacks carried one after another are counted together; a roll counts as five [33m 502[2mms[22m[39m
+     [33m[2m✓[22m[39m draw: the switch key leaves the fan in one hand; the other pinches single cards out and slides them past the line [32m 300[2mms[22m[39m
+     [33m[2m✓[22m[39m the watch: W raises it, H presses it (the help), R and L held for a second are the two items [33m 677[2mms[22m[39m
+     [33m[2m✓[22m[39m the same events at the same ticks give the same poses at every tick [33m 348[2mms[22m[39m
+ [32m✓[39m tests/hands.moves.test.ts [2m([22m[2m36 tests[22m[2m)[22m[33m 5056[2mms[22m[39m
+     [33m[2m✓[22m[39m takes too long: hands at rest make no move, however long [33m 454[2mms[22m[39m
+     [33m[2m✓[22m[39m the watch: raising it shows it; a fingertip opens the help; the two items want a press held for a second [33m 629[2mms[22m[39m
+     [33m[2m✓[22m[39m takes too long: hands at rest make no move, however long [33m 408[2mms[22m[39m
+ [32m✓[39m tests/hands.draw.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 364[2mms[22m[39m
+     [33m[2m✓[22m[39m on every tick of a scripted reach, grab and put-down on the real table the balls are at the joints of the hands the world holds [33m 352[2mms[22m[39m
+ [32m✓[39m tests/hands.skip.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 5162[2mms[22m[39m
+     [33m[2m✓[22m[39m hands at rest: after the first two ticks both hands are skipped on every tick, and world.hands is the same tick for tick [33m 714[2mms[22m[39m
+     [33m[2m✓[22m[39m a whole hand by scripted hands on the real table: the same hands and the same things at every tick with the skip and without [33m 4446[2mms[22m[39m
+ [32m✓[39m tests/world.lights.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m tests/emulator.hands.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/hands.grips.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 563[2mms[22m[39m
+[90mstdout[2m | tests/hands.seatview.test.ts[2m > [22m[2mthe desktop view from the seat[2m > [22m[2mat rest on room.v1 the middle of each man's head box is inside the frame and Sal's box is whole
+[22m[39mhead box corners inside the frame at rest, 16:9: Sal 8, Vince 5, Donnie 5 of 8; middles across -0.02, -0.79, 0.82
+
+ [32m✓[39m tests/hands.seatview.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m tests/hands.watch.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m107 passed[39m[22m[90m (107)[39m
+[2m   Start at [22m 04:28:06
+[2m   Duration [22m 23.00s[2m (transform 1.63s, setup 0ms, import 3.90s, tests 61.62s, environment 1ms)[22m
+

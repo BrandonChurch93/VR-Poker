@@ -8,7 +8,7 @@ import { standIn } from "../core/parts";
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
 import { closeLimits, gripFor, type Grip } from "./grips";
-import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
+import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore } from "./state";
@@ -18,25 +18,46 @@ import { handsTuning as T } from "./tuning";
 export const moreOf = (world: Readonly<World>): HandsMore => world.hands.more;
 const ticksOf = (seconds: number, ctx: Ctx) => Math.max(1, Math.round(seconds * ctx.clock.tickHz));
 
+export interface TableRail {
+  feltRadius: number;
+  railRise: number;
+}
+
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
-export const keepOut = (wrist: Vec3, offsets: { d: Vec3; r: number }[], feltY: number, tableRadius: number, solids: Solid[]): { p: Vec3; moved: boolean } => {
+export const keepOut = (
+  wrist: Vec3,
+  offsets: { d: Vec3; r: number }[],
+  feltY: number,
+  tableRadius: number,
+  solids: Solid[],
+  rail?: TableRail,
+): { p: Vec3; moved: boolean } => {
+  if (!Number.isFinite(wrist[0]) || !Number.isFinite(wrist[1]) || !Number.isFinite(wrist[2])) {
+    return { p: [0, Number.isFinite(feltY) ? feltY + 0.15 : 0.9, 0.3], moved: true };
+  }
   let p = wrist;
   let moved = false;
-  for (let pass = 0; pass < 4; pass++) {
+  for (let pass = 0; pass < 8; pass++) {
     let push: Vec3 = [0, 0, 0];
     let deepest = 0;
     for (const o of offsets) {
+      if (!Number.isFinite(o.d[0]) || !Number.isFinite(o.d[1]) || !Number.isFinite(o.d[2]) || !Number.isFinite(o.r)) continue;
       const c = add(p, o.d);
-      // the table: a round slab under the felt
-      if (Math.hypot(c[0], c[2]) <= tableRadius && c[1] - o.r < feltY && c[1] > feltY - 0.04) {
-        const depth = feltY - (c[1] - o.r);
-        if (depth > deepest) {
-          deepest = depth;
-          push = [0, depth, 0];
+      const r = Math.hypot(c[0], c[2]);
+      // the table: a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)
+      if (r <= tableRadius) {
+        const surfaceY = rail && r > rail.feltRadius ? feltY + rail.railRise : feltY;
+        if (c[1] - o.r < surfaceY) {
+          const depth = surfaceY - (c[1] - o.r);
+          if (depth > deepest) {
+            deepest = depth;
+            push = [0, depth, 0];
+          }
         }
       }
       for (const s of solids) {
         if (s.kind === "ball") {
+          if (!Number.isFinite(s.c[0]) || !Number.isFinite(s.c[1]) || !Number.isFinite(s.c[2]) || !Number.isFinite(s.r)) continue;
           const away = sub(c, s.c);
           const depth = s.r + o.r - len(away);
           if (depth > deepest) {
@@ -45,6 +66,7 @@ export const keepOut = (wrist: Vec3, offsets: { d: Vec3; r: number }[], feltY: n
           }
         } else {
           for (let a = 0; a < 3; a++) {
+            if (!Number.isFinite(s.min[a]) || !Number.isFinite(s.max[a])) continue;
             const low = s.min[a] + o.r - c[a];
             const high = c[a] + o.r - s.max[a];
             if (low > deepest) {
@@ -90,9 +112,52 @@ export interface HandsOptions {
   onSkip?: (side: HandSide, tick: number) => void;
 }
 
+export interface HandsSystem extends System {
+  /** Disposes any built hand GPU resources and clears cached grips. Safe to call repeatedly. */
+  dispose(): void;
+}
+
+const MAX_VALID_TICK = 1e9;
+const MAX_HAND_SPEED = 50;
+const TELEPORT_STEP_M = 2.0;
+
+const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
+  Array.isArray(v) &&
+  Number.isFinite(v[0]) &&
+  Number.isFinite(v[1]) &&
+  Number.isFinite(v[2]) &&
+  Math.abs(v[0]) <= 1e6 &&
+  Math.abs(v[1]) <= 1e6 &&
+  Math.abs(v[2]) <= 1e6;
+
+const handColliderOffsets = (
+  side: HandSide,
+  q: Pose["q"],
+  pinch: number,
+  curl: FiveFingers,
+  heldShape: ThingShape | null,
+  thingInHand: Pose | null,
+): { d: Vec3; r: number }[] => {
+  const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl);
+  const offsets: { d: Vec3; r: number }[] = [
+    { d: [0, 0, 0], r: HAND.wristRadius },
+    { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
+    ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
+    ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
+  ];
+  if (side === "left") {
+    for (const wc of HAND.watchColliders) offsets.push({ d: rot(q, wc.at), r: wc.r });
+  }
+  if (heldShape && thingInHand) {
+    offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+  }
+  return offsets;
+};
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
-export const handsSystem = (port: TablePort, options: HandsOptions = {}): System => {
+export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
   const skipStill = options.skipStill !== false;
+  let lastValidTick = 0;
   /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
   const grips = new Map<string, Grip>();
   const gripOf = (side: HandSide, shape: ThingShape): Grip => {
@@ -102,18 +167,63 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     return g;
   };
 
+  const releaseHold = (st: HandState, m: HandMore, tick: number) => {
+    m.lastHeld = st.holds;
+    m.letGoAt = tick;
+    st.holds = null;
+    st.grip = null;
+    st.gripBlend = 0;
+    m.stage = 0;
+    m.stageSince = tick;
+    m.thing = null;
+    m.thingInHand = null;
+    m.thingFrom = null;
+    m.twoStage = false;
+  };
+
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
   const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
-    st.tracked = input.tracked;
-    if (!input.tracked) {
-      // The source lost the hand: the last pose stays and nothing is let go.
+    const validPos = Boolean(input?.wrist) && finiteBounded3(input.wrist.p);
+    st.tracked = Boolean(input?.tracked) && validPos;
+    if (!st.tracked) {
+      // The source lost the hand: zero velocity, release any held prop cleanly so nothing stays
+      // stuck in mid-air on tracking loss, keep the resting wrist clear of felt/rail/solids,
+      // and require a fresh close after tracking returns.
       m.v = [0, 0, 0];
       m.w = [0, 0, 0];
+      m.seen = undefined;
+      m.closedAt = -1;
+      m.wasClosed = true;
+      if (st.holds !== null) releaseHold(st, m, tick);
+      const layout = port.layout(world);
+      const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+      const safeQ: Pose["q"] = st.wrist?.q ? qSafe(st.wrist.q) : [0, 0, 0, 1];
+      const wristWasValid = finiteBounded3(st.wrist?.p);
+      const baseP: Vec3 = wristWasValid ? st.wrist.p : [side === "left" ? -0.22 : 0.22, layout.feltY + 0.12, layout.tableRadius * 0.6];
+      st.pinch = tidy(clamp01(st.pinch));
+      st.curl = [
+        tidy(clamp01(st.curl?.[0] ?? 0)),
+        tidy(clamp01(st.curl?.[1] ?? 0)),
+        tidy(clamp01(st.curl?.[2] ?? 0)),
+        tidy(clamp01(st.curl?.[3] ?? 0)),
+        tidy(clamp01(st.curl?.[4] ?? 0)),
+      ];
+      const offsets = handColliderOffsets(side, safeQ, st.pinch, st.curl, null, null);
+      const kept = keepOut(baseP, offsets, layout.feltY, layout.tableRadius, port.solids(world), rail);
+      if (kept.moved || !wristWasValid) st.wrist = { p: tidy3(kept.p), q: tidyQ(safeQ) };
       return false;
     }
+    const inPinch = clamp01(input.pinch);
+    const inCurl: FiveFingers = [
+      clamp01(input.curl?.[0] ?? 0),
+      clamp01(input.curl?.[1] ?? 0),
+      clamp01(input.curl?.[2] ?? 0),
+      clamp01(input.curl?.[3] ?? 0),
+      clamp01(input.curl?.[4] ?? 0),
+    ];
     const solids = port.solids(world);
     const solidsNow = solidsSum(solids);
     // An empty hand given exactly what its last whole step was given, with no solid moved, when that step
@@ -129,58 +239,54 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
       input.holds === seen.holds &&
       seen.settled &&
       samePose(input.wrist, m.real) &&
-      input.pinch === seen.pinch &&
-      input.curl.every((c, i) => c === seen.curl[i]) &&
+      inPinch === seen.pinch &&
+      inCurl.every((c, i) => c === seen.curl[i]) &&
       solidsNow === seen.solids
     ) {
       options.onSkip?.(side, tick);
       return true;
     }
     const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt };
-    const hz = ctx.clock.tickHz;
+    const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     const layout = port.layout(world);
-    const before = m.real;
-    m.real = copyPose(input.wrist);
+    const nextReal: Pose = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
+    // On the first tick after tracking loss there is no valid prior sample to differentiate: zero velocity and no false knock.
+    const before = wasTracked && finiteBounded3(m.real?.p) ? { p: m.real.p, q: qSafe(m.real.q) } : nextReal;
+    m.real = nextReal;
     const gp = pinchPointLocal(side);
-    m.v = tidy3(scale(sub(toRoom(m.real, gp), toRoom(before, gp)), hz));
+    const rawV = scale(sub(toRoom(m.real, gp), toRoom(before, gp)), hz);
+    const rawSpeed = len(rawV);
+    m.v = tidy3(rawSpeed > MAX_HAND_SPEED ? scale(rawV, MAX_HAND_SPEED / rawSpeed) : rawV);
     const turn = qMul(m.real.q, qConj(before.q));
     const angle = 2 * Math.acos(Math.min(1, Math.abs(turn[3])));
     const axis = norm([turn[0], turn[1], turn[2]]);
     m.w = tidy3(scale(axis, (turn[3] < 0 ? -angle : angle) * hz));
 
     // ---- what the hand holds ----
-    const closed = isClosed(input);
+    const closed = isClosed({ pinch: inPinch, curl: inCurl });
     if (closed && !m.wasClosed) m.closedAt = tick;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
     let letGo = false;
     if (st.holds !== null) {
-      if (input.holds === null || (input.holds === undefined && isOpen(input)) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
-      else if (!port.shape(world, st.holds)) letGo = true;
+      const existing = port.shape(world, st.holds);
+      if (input.holds === null || (input.holds === undefined && isOpen({ pinch: inPinch, curl: inCurl })) || (typeof input.holds === "string" && input.holds !== st.holds)) letGo = true;
+      else if (!existing || !finiteBounded3(existing.p) || !Number.isFinite(existing.radius) || !Number.isFinite(existing.halfHeight)) letGo = true;
     }
-    if (letGo) {
-      m.lastHeld = st.holds;
-      m.letGoAt = tick;
-      st.holds = null;
-      st.grip = null;
-      st.gripBlend = 0;
-      m.stage = 0;
-      m.stageSince = tick;
-      m.thing = null;
-      m.thingInHand = null;
-      m.thingFrom = null;
-      m.twoStage = false;
-    }
+    if (letGo) releaseHold(st, m, tick);
     if (st.holds === null && !letGo) {
       const wants = typeof input.holds === "string" ? input.holds : input.holds === undefined && closed && m.closedAt >= 0 && tick - m.closedAt <= ticksOf(T.closeWindowSeconds, ctx) ? "" : null;
       if (wants !== null) {
-        const clay = st.wrist;
+        const clay: Pose = { p: finiteBounded3(st.wrist?.p) ? st.wrist.p : nextReal.p, q: qSafe(st.wrist?.q ?? nextReal.q) };
         const pinchAt = toRoom(clay, gp);
         const palmAt = toRoom(clay, palmPointLocal(side));
+        const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
+          if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
+          if (otherHolds !== null && s.id === otherHolds) return false;
           if (wants !== "" && s.id !== wants) return false;
           const from = gripOf(side, s).name === "fist" ? palmAt : pinchAt;
           // a flat thing is reached in its own frame: across its face, and off it
-          const off = rot(qConj(s.q), sub(from, s.p));
+          const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
           return reach <= T.grabReachM;
         });
@@ -195,14 +301,14 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
           m.stage = m.twoStage ? 1 : 2;
           m.stageSince = tick;
           // where the thing is in the hand at the moment of the grab; it then moves into the grip
-          m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), hit.q) };
+          m.thingFrom = { p: toLocal(clay, hit.p), q: qMul(qConj(clay.q), qSafe(hit.q)) };
           m.thingInHand = copyPose(m.thingFrom);
         }
       }
     }
 
     // ---- the fingers, and the thing in the grip ----
-    const shown = shownCurls(input.pinch, input.curl);
+    const shown = shownCurls(inPinch, inCurl);
     const heldShape: ThingShape | null = st.holds !== null ? port.shape(world, st.holds) : null;
     if (st.holds !== null && heldShape && m.thingInHand) {
       const grip = gripOf(side, heldShape);
@@ -223,26 +329,20 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
       const limit = st.gripBlend < 1 ? closeLimits(side, m.thingInHand.p, heldShape) : grip.curl;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, grip.curl[i]), grip.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
-      st.pinch = tidy(lerp(Math.min(input.pinch, grip.pinch), grip.pinch, k));
+      st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
-      st.pinch = tidy(input.pinch);
+      st.pinch = tidy(inPinch);
     }
     // ---- the clay hand: solid, and catching up ----
-    const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, st.pinch, st.curl);
-    const offsets: { d: Vec3; r: number }[] = [
-      { d: [0, 0, 0], r: HAND.wristRadius },
-      ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
-      ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
-    ];
-    if (st.holds !== null) {
-      if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
-    }
+    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand);
     // toward the real hand, no faster than the catch-up speed once it has been held back
-    const gap = sub(m.real.p, st.wrist.p);
+    const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
+    const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
-    const toward = m.blocked || m.lag > most ? add(st.wrist.p, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
-    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids);
+    const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+    const kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
     m.blocked = kept.moved;
@@ -251,7 +351,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     m.wasClosed = closed;
 
     // ---- a knock: the real, empty hand meets the felt on the player's side ----
-    const realPoints = handPoints(side, m.real, input.pinch, input.curl);
+    const realPoints = handPoints(side, m.real, inPinch, inCurl);
     let lowest = Infinity;
     let lowestAt: Vec3 = m.real.p;
     for (const p of [...realPoints.tips.slice(1), ...realPoints.knuckles]) {
@@ -264,8 +364,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     const overTable = Math.hypot(lowestAt[0], lowestAt[2]) <= layout.tableRadius && lowestAt[2] > 0;
     // The strike is the hand's own, not a finger curling: the same point of the hand, carried by the wrist of the tick before.
     const heightBefore = toRoom(before, toLocal(m.real, lowestAt))[1] - HAND.tipRadius - layout.feltY;
-    const speed = (heightBefore - height) * hz;
-    if (st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
+    const teleported = dist(m.real.p, before.p) > TELEPORT_STEP_M;
+    const speed = Math.min((heightBefore - height) * hz, MAX_HAND_SPEED);
+    if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
     }
@@ -285,7 +386,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
       was.blocked === m.blocked &&
       was.height === m.heightBefore &&
       was.knockAt === m.knockAt;
-    m.seen = { pinch: input.pinch, curl: [...input.curl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
+    m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
     return false;
   };
 
@@ -295,11 +396,17 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
     const w = more.watch;
     const left = world.hands.left;
     const head = world.hands.head;
+    if (!finiteBounded3(head.p) || !finiteBounded3(left.wrist.p) || !finiteBounded3(world.hands.right.wrist.p)) {
+      w.up = false;
+      w.touching = null;
+      w.given = false;
+      return;
+    }
     const toEyes = sub(head.p, left.wrist.p);
-    w.up = len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
+    w.up = left.tracked && len(toEyes) <= T.watchWithinM && dot(rot(left.wrist.q, [0, 1, 0]), norm(toEyes)) >= T.watchFacing;
     const tip = handPoints("right", world.hands.right.wrist, world.hands.right.pinch, world.hands.right.curl).tips[1];
     let touching: string | null = null;
-    if (w.up) {
+    if (w.up && left.tracked && world.hands.right.tracked) {
       touching = touchedSpot(ctx.config, toLocal(left.wrist, tip), world.ui.helpOpen);
     }
     w.helpOpen = world.ui.helpOpen;
@@ -307,46 +414,68 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): System
       w.touching = touching;
       w.touchingSince = tick;
       w.given = false;
-      // the watch's own button answers at once; the help's two items want a hold
+      // the watch's own button answers at once (with tap debounce); the help's two items want a hold
       if (touching === "watch") {
-        world.hands.presses.push("watch.help");
+        if ((w.helpAt === undefined || w.helpAt < 0 || tick - w.helpAt >= ticksOf(T.watchTapAgainSeconds, ctx)) && !world.hands.presses.includes("watch.help")) {
+          world.hands.presses.push("watch.help");
+          w.helpAt = tick;
+        }
         w.given = true;
       }
     } else if (touching && touching !== "watch" && !w.given && tick - w.touchingSince >= ticksOf(T.watchHoldSeconds, ctx)) {
-      world.hands.presses.push(`watch.${touching}`);
+      const press = `watch.${touching}`;
+      if (!world.hands.presses.includes(press)) world.hands.presses.push(press);
       w.given = true;
     }
   };
 
-  let drawer: ((world: Readonly<World>, frame: FrameInfo) => void) | null = null;
+  let drawer: (((world: Readonly<World>, frame: FrameInfo) => void) & { dispose(): void }) | null = null;
+  let buildGen = 0;
   return {
     name: "hands",
     slot: "hands",
     init(world) {
       standIn("hands.left-hand");
       standIn("hands.right-hand");
+      lastValidTick = 0;
       world.hands.more = emptyHandsMore(world.hands.left.wrist, world.hands.right.wrist);
     },
     step(world, inputs: Inputs, tick, ctx) {
+      const safeTick = Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK ? tick : lastValidTick;
+      if (safeTick === tick) lastValidTick = tick;
       const more = moreOf(world);
       more.knocks = [];
-      world.hands.presses = inputs.presses.filter((name) => !name.startsWith("move:"));
-      const head: Pose = { p: tidy3(inputs.head.p), q: tidyQ(inputs.head.q) };
+      world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
+      const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
+        ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }
+        : { p: [0, ctx.config.seat.eyeHeightM, ctx.config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
+      const validHead = Boolean(inputs.head) && finiteBounded3(inputs.head.p);
+      const head: Pose = validHead ? { p: tidy3(inputs.head.p), q: tidyQ(qSafe(inputs.head.q)) } : fallbackHead;
       const headStill = samePose(head, world.hands.head);
       world.hands.head = head;
       let allSkipped = true;
-      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], tick, ctx)) allSkipped = false;
+      for (const side of HAND_SIDES) if (!stepHand(world, side, inputs.hands[side], safeTick, ctx)) allSkipped = false;
       // the watch reads the two hands, the head and whether the help is open; with none of them changed and no held press running, it stays as it is
       const w = more.watch;
-      if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, tick, ctx);
+      if (!(allSkipped && headStill && w.helpOpen === world.ui.helpOpen && (w.touching === null || w.given))) stepWatch(world, safeTick, ctx);
     },
     // Drawing, in a browser only: the stand-in hands of draw.ts (three.js is loaded there, not here).
     async build(stage) {
+      const gen = ++buildGen;
+      drawer?.dispose();
+      drawer = null;
       const { buildHands } = await import("./draw");
+      if (gen !== buildGen) return;
       drawer = buildHands(stage);
     },
     draw(world, frame) {
       drawer?.(world, frame);
+    },
+    dispose() {
+      buildGen++;
+      drawer?.dispose();
+      drawer = null;
+      grips.clear();
     },
   };
 };

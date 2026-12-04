@@ -1,0 +1,1924 @@
+#!/usr/bin/env python3
+"""
+Deterministic Blender 5.3.0 builder for VR Poker Phase 4 `hands` unit (Pass 2):
+sculpted stop-motion clay player hands (left & right), recessed fingernails,
+sculpted indigo denim cuffs with overlapping placket, frayed edge, fine double
+copper stitching, brass tack buttons, and 1980s wristwatch seated at the left
+cuff edge — rigged to the exact 25-joint WebXR skeleton in `src/hands/skeleton.ts`.
+
+Usage:
+  .tools/blender/blender --background --factory-startup --python pipeline/blender/hands/build_hands.py -- \
+      --level=film --side=both --out=public/models/hands
+"""
+import bpy
+import bmesh
+import json
+import math
+import os
+import struct
+import sys
+import time
+import zlib
+import numpy as np
+from mathutils import Vector, Matrix, Euler
+
+
+def save_png(arr, path):
+    """Write an HxW (L) or HxWx3 (RGB) uint8 NumPy array to a PNG file (zero external deps)."""
+    arr = np.ascontiguousarray(arr, dtype=np.uint8)
+    if arr.ndim == 2:
+        h, w = arr.shape
+        color_type = 0
+        raw = b"".join(b"\x00" + arr[y].tobytes() for y in range(h))
+    else:
+        h, w, c = arr.shape
+        color_type = 2 if c == 3 else 6
+        raw = b"".join(b"\x00" + arr[y].tobytes() for y in range(h))
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, color_type, 0, 0, 0)
+    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b"")
+    with open(path, "wb") as f:
+        f.write(png)
+
+
+# ---------------------------------------------------------------------------
+# CLI args
+# ---------------------------------------------------------------------------
+argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+OPT = {}
+for a in argv:
+    if a.startswith("--"):
+        k, _, v = a[2:].partition("=")
+        OPT[k] = v if v else True
+
+LEVEL = OPT.get("level", "film")  # "film" | "rough"
+SIDE_OPT = OPT.get("side", "both")  # "left" | "right" | "both"
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+OUT_DIR = os.path.abspath(os.path.join(ROOT, OPT.get("out", "public/models/hands")))
+TEX_DIR = os.path.abspath(os.path.join(ROOT, "out/work/hands_pass6/textures", LEVEL))
+os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(TEX_DIR, exist_ok=True)
+
+SHOWCASE = json.load(open(os.path.join(ROOT, "config/showcase.json")))
+LOOK = json.load(open(os.path.join(ROOT, "config/look.json")))
+SEED = int(SHOWCASE.get("seed", 1987))
+
+
+# ---------------------------------------------------------------------------
+# Explicit sRGB <-> Linear conversion (IEC 61966-2-1) — clean M129 path
+# ---------------------------------------------------------------------------
+def srgb_to_linear(c):
+    c = np.asarray(c, dtype=np.float64)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def linear_to_srgb(c):
+    c = np.clip(np.asarray(c, dtype=np.float64), 0.0, 1.0)
+    return np.where(c <= 0.0031308, c * 12.92, 1.055 * (c ** (1.0 / 2.4)) - 0.055)
+
+
+def hex_to_linear_rgb(h):
+    h = h.lstrip("#")
+    srgb = np.array([int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4)], dtype=np.float64)
+    return srgb_to_linear(srgb)
+
+
+def hex_to_linear_rgba(h, a=1.0):
+    rgb = hex_to_linear_rgb(h)
+    return (float(rgb[0]), float(rgb[1]), float(rgb[2]), float(a))
+
+
+# ---------------------------------------------------------------------------
+# Coordinate conversion: Three.js WebXR wrist frame <-> Blender Z-up
+# Three.js: +X right (left thumb +X, right thumb -X), +Y dorsal, -Z fingers, +Z forearm
+# Blender (export_yup=True): (x_b, y_b, z_b) -> glTF (x_b, z_b, -y_b)
+# Therefore: x_b = x_t, y_b = -z_t, z_b = y_t
+# ---------------------------------------------------------------------------
+def t2b(v):
+    return np.array([float(v[0]), float(-v[2]), float(v[1])], dtype=np.float64)
+
+
+def unit(v):
+    v = np.asarray(v, dtype=np.float64)
+    n = np.linalg.norm(v)
+    return v / n if n > 1e-12 else v
+
+
+# ---------------------------------------------------------------------------
+# Exact HAND constants from src/hands/skeleton.ts (0.00 mm tip error contract)
+# ---------------------------------------------------------------------------
+HAND = {
+    "knuckleX": [0.034, 0.009, -0.016, -0.0385],
+    "knuckleZ": -0.072,
+    "metacarpalZ": -0.024,
+    "bones": [
+        [0.028, 0.018, 0.016],   # index
+        [0.034, 0.021, 0.018],   # middle
+        [0.028, 0.018, 0.0155],  # ring (H3 drop ~11.6 mm)
+        [0.019, 0.012, 0.0095],  # pinky (H3 drop ~33.7 mm, visible ~39.5 mm)
+    ],
+    "thumbBase": [0.026, -0.012, -0.014],
+    "thumbStraight": [0.60, -0.18, -0.78],
+    "thumbClose": [-0.78, -0.62, -0.05],
+    "thumbBones": [0.030, 0.024, 0.017],
+    "tipRadius": 0.0095,
+    "knuckleRadius": 0.0115,
+    "wristRadius": 0.026,
+}
+
+# Watch seated right at the left cuff's edge (kit/02 line 133 & kit/03 line 117):
+# In Blender coords: y_b = -0.002 (right at the wrist crease / cuff lip), z_b = +0.0185 dorsal.
+# Cuff ends at y_b = -0.001 around the palm/sides and drapes over the proximal watch edge on the dorsal side.
+WATCH_CENTER_B = np.array([0.0, -0.002, 0.0185], dtype=np.float64)
+
+FINGER_NAMES = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"]
+
+# Stop-motion round H3 clay finger radii (base/MCP, PIP, DIP, tip) in metres.
+# Sized to match H3's 21.8 / 22.7 / 22.1 / 19.8 mm widths while preserving >= 2.2 mm gaps
+# so 0.95/1.10 mm voxel remesh NEVER fuses adjacent fingers (0 cross-finger triangles).
+FINGER_RX = [
+    (0.0108, 0.0115, 0.0110, 0.0098),  # index  (~22 mm)
+    (0.0110, 0.0118, 0.0113, 0.0101),  # middle (~23 mm)
+    (0.0102, 0.0109, 0.0107, 0.0099),  # ring   (~21.8 mm, matches H3 ring_w_over_vislen!)
+    (0.0084, 0.0096, 0.0095, 0.0086),  # pinky  (~19.1 mm mid, slim MCP base prevents ring-pinky bridge!)
+]
+FINGER_RZ = [
+    (0.0110, 0.0116, 0.0111, 0.0099),  # index  (round stop-motion clay cylinder)
+    (0.0112, 0.0119, 0.0114, 0.0102),  # middle
+    (0.0105, 0.0111, 0.0107, 0.0100),  # ring
+    (0.0088, 0.0098, 0.0096, 0.0088),  # pinky
+]
+# Gentle natural H3 rest-pose mesh fan (0 at MCP -> slight spread toward tip; bones stay 0.00 mm!)
+FINGER_FAN_X = [0.0024, 0.0007, -0.0008, -0.0026]
+
+# H3 clay wedge thumb radii (~31 mm halfway C->T, allowing clean deep thumb crotch ~30.5 mm below M-F web)
+THUMB_RX = (0.0148, 0.0140, 0.0128, 0.0114)
+THUMB_RZ = (0.0142, 0.0135, 0.0124, 0.0110)
+
+
+def joint_positions_blender(side):
+    """Return dict of all 25 joint head positions in Blender coords at rest."""
+    t = 1.0 if side == "left" else -1.0
+    joints = {}
+    joints["wrist"] = t2b([0.0, 0.0, 0.0])
+
+    # Thumb rest chain (curl = 0)
+    tb = np.array([t * HAND["thumbBase"][0], HAND["thumbBase"][1], HAND["thumbBase"][2]], dtype=np.float64)
+    d0 = unit([t * HAND["thumbStraight"][0], HAND["thumbStraight"][1], HAND["thumbStraight"][2]])
+    th0 = tb
+    th1 = th0 + d0 * HAND["thumbBones"][0]
+    th2 = th1 + d0 * HAND["thumbBones"][1]
+    th3 = th2 + d0 * HAND["thumbBones"][2]
+    joints["thumb-metacarpal"] = t2b(th0)
+    joints["thumb-phalanx-proximal"] = t2b(th1)
+    joints["thumb-phalanx-distal"] = t2b(th2)
+    joints["thumb-tip"] = t2b(th3)
+
+    # Four fingers rest chain (curl = 0)
+    for i, fname in enumerate(FINGER_NAMES):
+        b = HAND["bones"][i]
+        kx = t * HAND["knuckleX"][i]
+        meta = np.array([kx * 0.6, 0.0, HAND["metacarpalZ"]], dtype=np.float64)
+        k = np.array([kx, 0.0, HAND["knuckleZ"]], dtype=np.float64)
+        j1 = k + np.array([0.0, 0.0, -b[0]])
+        j2 = j1 + np.array([0.0, 0.0, -b[1]])
+        tip = j2 + np.array([0.0, 0.0, -b[2]])
+        joints[f"{fname}-metacarpal"] = t2b(meta)
+        joints[f"{fname}-phalanx-proximal"] = t2b(k)
+        joints[f"{fname}-phalanx-intermediate"] = t2b(j1)
+        joints[f"{fname}-phalanx-distal"] = t2b(j2)
+        joints[f"{fname}-tip"] = t2b(tip)
+
+    return joints
+
+
+# ---------------------------------------------------------------------------
+# Deterministic 2D/3D Value Noise (NumPy, no randomness)
+# ---------------------------------------------------------------------------
+def _hash3(ix, iy, iz, seed):
+    n = (ix * 374761393 + iy * 668265263 + iz * 2147483647 + seed * 1597334677) & 0xFFFFFFFF
+    n = (n ^ (n >> 13)) * 1274126177 & 0xFFFFFFFF
+    n = n ^ (n >> 16)
+    return (n & 0xFFFFFF) / float(0x1000000)
+
+
+def value_noise_3d(pts, freq, seed):
+    p = pts * freq
+    i0 = np.floor(p).astype(np.int64)
+    f = p - i0
+    u = f * f * (3.0 - 2.0 * f)
+    ix, iy, iz = i0[:, 0], i0[:, 1], i0[:, 2]
+    c000 = _hash3(ix, iy, iz, seed)
+    c100 = _hash3(ix + 1, iy, iz, seed)
+    c010 = _hash3(ix, iy + 1, iz, seed)
+    c110 = _hash3(ix + 1, iy + 1, iz, seed)
+    c001 = _hash3(ix, iy, iz + 1, seed)
+    c101 = _hash3(ix + 1, iy, iz + 1, seed)
+    c011 = _hash3(ix, iy + 1, iz + 1, seed)
+    c111 = _hash3(ix + 1, iy + 1, iz + 1, seed)
+    x00 = c000 + (c100 - c000) * u[:, 0]
+    x10 = c010 + (c110 - c010) * u[:, 0]
+    x01 = c001 + (c101 - c001) * u[:, 0]
+    x11 = c011 + (c111 - c011) * u[:, 0]
+    y0 = x00 + (x10 - x00) * u[:, 1]
+    y1 = x01 + (x11 - x01) * u[:, 1]
+    return y0 + (y1 - y0) * u[:, 2]
+
+
+def tileable_noise_2d(res, cells, seed):
+    rng = np.random.default_rng(seed)
+    grid = rng.random((cells, cells), dtype=np.float64)
+    u = np.linspace(0.0, cells, res, endpoint=False)
+    v = np.linspace(0.0, cells, res, endpoint=False)
+    uu, vv = np.meshgrid(u, v)
+    i0 = np.floor(uu).astype(np.int64) % cells
+    j0 = np.floor(vv).astype(np.int64) % cells
+    i1 = (i0 + 1) % cells
+    j1 = (j0 + 1) % cells
+    fu = uu - np.floor(uu)
+    fv = vv - np.floor(vv)
+    su = fu * fu * (3.0 - 2.0 * fu)
+    sv = fv * fv * (3.0 - 2.0 * fv)
+    c00 = grid[j0, i0]
+    c10 = grid[j0, i1]
+    c01 = grid[j1, i0]
+    c11 = grid[j1, i1]
+    return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
+
+
+def height_to_normal_png(height, strength, out_path):
+    """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color)."""
+    h = np.asarray(height, dtype=np.float64)
+    dx = (np.roll(h, -1, axis=1) - np.roll(h, 1, axis=1)) * 0.5 * strength
+    dy = (np.roll(h, -1, axis=0) - np.roll(h, 1, axis=0)) * 0.5 * strength
+    nx = -dx
+    ny = -dy
+    nz = np.ones_like(h)
+    inv = 1.0 / np.sqrt(nx * nx + ny * ny + nz * nz)
+    rgb = np.stack([(nx * inv) * 0.5 + 0.5, (ny * inv) * 0.5 + 0.5, (nz * inv) * 0.5 + 0.5], axis=-1)
+    save_png(np.clip(rgb * 255.0, 0, 255).astype(np.uint8), out_path)
+
+
+# ---------------------------------------------------------------------------
+# Procedural PBR Textures (computed in linear light, explicit sRGB conversion)
+# ---------------------------------------------------------------------------
+def generate_textures(level):
+    res = 1024 if level == "film" else 512
+    dial_res = 512 if level == "film" else 256
+    paths = {}
+
+    # 1. Sculpted Matte Clay PBR maps (kit/03 line 73: subtle fine stipple + sparse
+    #    hand-sculpted tool marks, NEVER uniform grainy noise laid evenly over everything).
+    #    Tuned for Join 37 main light rig + G3 working grade [1.13, 0.93, 0.93]
+    #    so lit clay matches H3/H5 warm peach-clay tone without dark terracotta shift.
+    clay_a = hex_to_linear_rgb("#d8ac9b")
+    clay_b = hex_to_linear_rgb("#ae7867")
+    yy, xx = np.mgrid[0:res, 0:res] / float(res)
+
+    # Broad, low-frequency organic clay warmth (no grainy speckle!)
+    broad_n = tileable_noise_2d(res, 5, SEED + 11)
+    fine_stipple = tileable_noise_2d(res, 220, SEED + 44)  # very fine pore-scale matte stipple
+
+    # Sparse localized hand-sculpted tool marks & gentle shallow spatula strokes
+    rng = np.random.default_rng(SEED + 55)
+    tool_h = np.zeros((res, res), dtype=np.float64)
+    # 22 sparse, tiny shallow thumb/clay dents (puppet scale)
+    for _ in range(22):
+        cx, cy = rng.random(), rng.random()
+        rx = rng.uniform(0.012, 0.028)
+        ry = rng.uniform(0.008, 0.018)
+        ang = rng.uniform(0.0, math.pi)
+        dx = xx - cx
+        dx = dx - np.round(dx)
+        dy = yy - cy
+        dy = dy - np.round(dy)
+        ca, sa = math.cos(ang), math.sin(ang)
+        u_rot = (dx * ca + dy * sa) / rx
+        v_rot = (-dx * sa + dy * ca) / ry
+        d2 = u_rot * u_rot + v_rot * v_rot
+        tool_h -= np.exp(-d2 * 2.8) * rng.uniform(0.06, 0.13)
+
+    # 18 subtle directional sculpting-wire / wooden-tool drag strokes
+    for _ in range(18):
+        cx, cy = rng.random(), rng.random()
+        slen = rng.uniform(0.025, 0.060)
+        swid = rng.uniform(0.003, 0.006)
+        ang = rng.uniform(0.0, math.pi)
+        dx = xx - cx
+        dx = dx - np.round(dx)
+        dy = yy - cy
+        dy = dy - np.round(dy)
+        ca, sa = math.cos(ang), math.sin(ang)
+        u_rot = (dx * ca + dy * sa) / slen
+        v_rot = (-dx * sa + dy * ca) / swid
+        stroke = np.exp(-u_rot * u_rot * 3.0) * np.exp(-v_rot * v_rot * 4.0)
+        tool_h -= stroke * rng.uniform(0.04, 0.09)
+
+    # Height field for subtle normal map: dominated by smooth clay with sparse tool marks + micro stipple
+    h_clay = np.clip(0.50 + 0.14 * (broad_n - 0.5) + 0.12 * (fine_stipple - 0.5) + tool_h, 0.0, 1.0)
+
+    # Clean, low-contrast matte clay albedo preserving exact Pass 1 mean (~0.43 mix)
+    t_albedo = np.clip(0.43 + 0.10 * (broad_n - 0.5) - 0.22 * tool_h, 0.30, 0.56)[..., None]
+    clay_lin = clay_a[None, None, :] * (1.0 - t_albedo) + clay_b[None, None, :] * t_albedo
+    clay_srgb = np.clip(linear_to_srgb(clay_lin) * 255.0, 0, 255).astype(np.uint8)
+    paths["clay_color"] = os.path.join(TEX_DIR, "clay_color.png")
+    save_png(clay_srgb, paths["clay_color"])
+
+    # Dead-matte stop-motion clay roughness [0.92, 0.965] (kit/03 l.73: zero plastic shine!)
+    clay_rough = np.clip(0.945 + 0.020 * (0.5 - broad_n) - 0.06 * tool_h, 0.92, 0.965)
+    paths["clay_rough"] = os.path.join(TEX_DIR, "clay_rough.png")
+    save_png((clay_rough * 255.0).astype(np.uint8), paths["clay_rough"])
+
+    paths["clay_normal"] = os.path.join(TEX_DIR, "clay_normal.png")
+    height_to_normal_png(h_clay, strength=0.95, out_path=paths["clay_normal"])
+
+    # 1b. Sculpted Clay Fingernail texture (warm clay-toned nail slightly lighter than skin with
+    #     clear warm cuticle groove so thumbnails & finger nails read cleanly on O-hand, cards, rest, seat)
+    n_res = 256 if level == "film" else 128
+    nyy, nxx = np.mgrid[0:n_res, 0:n_res] / float(n_res)
+    # UV: v=0 at cuticle base, v=1 at nail tip; u=0..1 across width
+    v_n = 1.0 - nyy
+    u_n = nxx
+    nail_mid = hex_to_linear_rgb("#dfb8a8")   # warm sculpted clay nail (gently lighter than clay skin)
+    nail_cut = hex_to_linear_rgb("#a67160")   # clear warm cuticle recess
+    nail_tip = hex_to_linear_rgb("#ead0c3")   # subtle warm pale nail tip edge
+    # Cuticle darkening at v < 0.22 and side edges (u near 0 or 1)
+    edge_d = np.exp(-((u_n - 0.5) / 0.46) ** 6)
+    cut_mask = np.clip((0.22 - v_n) / 0.22, 0.0, 1.0) ** 1.5
+    side_ao = 1.0 - edge_d
+    tip_mask = np.clip((v_n - 0.72) / 0.28, 0.0, 1.0) * 0.55
+    nail_lin = nail_mid[None, None, :] * (1.0 - tip_mask[..., None]) + nail_tip[None, None, :] * tip_mask[..., None]
+    ao_mix = np.clip(0.62 * cut_mask + 0.34 * side_ao, 0.0, 0.75)[..., None]
+    nail_lin = nail_lin * (1.0 - ao_mix) + nail_cut[None, None, :] * ao_mix
+    paths["nail_color"] = os.path.join(TEX_DIR, "nail_color.png")
+    save_png(np.clip(linear_to_srgb(nail_lin) * 255.0, 0, 255).astype(np.uint8), paths["nail_color"])
+
+    # 2. Mid-Blue Denim Cuff & Sleeve PBR maps (H3/H4/H5: crisp diagonal 3x1 twill weave
+    #    readable on BOTH film and rough, frayed pale cotton edge wear, TWO THIN rows of
+    #    thin orange-brown thread — NEVER wide pink bands!)
+    denim_warp = hex_to_linear_rgb("#203e68")   # rich mid-blue indigo warp
+    denim_weft = hex_to_linear_rgb("#88a5c8")   # crisp pale cotton weft for unmistakable twill
+    denim_fade = hex_to_linear_rgb("#4c6e98")   # natural worn indigo fade
+    fray_col   = hex_to_linear_rgb("#9fb5cf")   # subtle pale frayed cotton edge
+
+    u_grid = np.linspace(0.0, 1.0, res, endpoint=False)
+    v_grid = np.linspace(1.0, 0.0, res, endpoint=False)  # row 0 = v=1, bottom = v=0 (wrist edge)
+    uu, vv = np.meshgrid(u_grid, v_grid)
+
+    # Crisp 45-degree diagonal 3x1 twill weave sized to stay sharp in BOTH 1024px film & 512px rough
+    twill_u = 94.0
+    twill_v = 134.0
+    phase = (uu * twill_u + vv * twill_v) % 1.0
+    # Crisp anti-aliased twill rib profile (fine authentic vintage blue denim, crisp on film & rough)
+    twill_rib = np.clip((phase - 0.50) / 0.14, 0.0, 1.0) * np.clip((0.96 - phase) / 0.10, 0.0, 1.0)
+    warp_slub = tileable_noise_2d(res, 64, SEED + 104)
+    thread_u = 0.5 + 0.5 * np.sin(uu * twill_u * 2.0 * math.pi)
+    thread_v = 0.5 + 0.5 * np.sin(vv * twill_v * 2.0 * math.pi)
+    weave_h = 0.65 * twill_rib + 0.20 * thread_u + 0.15 * thread_v
+
+    dn1 = tileable_noise_2d(res, 8, SEED + 101)
+    dn2 = tileable_noise_2d(res, 28, SEED + 102)
+    fray_n = tileable_noise_2d(res, 96, SEED + 103)
+    wear = np.clip(0.32 * dn1 + 0.20 * dn2 + 0.12 * warp_slub, 0.0, 1.0)
+
+    # Base woven denim color: crisp indigo warp + pale cotton twill flecks
+    weft_mix = np.clip(0.06 + 0.24 * twill_rib + 0.07 * wear, 0.0, 0.42)[..., None]
+    denim_lin = denim_warp[None, None, :] * (1.0 - weft_mix) + denim_weft[None, None, :] * weft_mix
+
+    # Natural indigo fading along sleeve creases & cuff fold ridges
+    cuff_edge_fade = (
+        np.exp(-((vv - 0.012) / 0.010) ** 2) * 0.28
+        + np.exp(-((vv - 0.186) / 0.011) ** 2) * 0.36
+    )
+    fade_mix = np.clip(0.15 * wear + cuff_edge_fade, 0.0, 0.44)[..., None]
+    denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
+
+    # Subtle patchy frayed cotton edge right at wrist lip (v ~ 0.008) & cuff seam ridge (v ~ 0.189)
+    fray_patch = np.clip((fray_n - 0.35) / 0.65, 0.0, 1.0)
+    fray_mask = (
+        np.exp(-((vv - 0.008) / 0.0036) ** 2) * (0.20 + 0.80 * fray_patch)
+        + np.exp(-((vv - 0.189) / 0.0036) ** 2) * (0.22 + 0.78 * fray_patch)
+    )
+    fray_mask = np.clip(fray_mask * 0.44, 0.0, 0.48)[..., None]
+    denim_lin = denim_lin * (1.0 - fray_mask) + fray_col[None, None, :] * fray_mask
+
+    # Crisp dark seam tuck shadow at cuff-to-sleeve join (v = 0.194) and placket overlap edge (u = 0.465)
+    seam_groove = np.exp(-((vv - 0.194) / 0.0040) ** 2)
+    in_cuff_v = (vv >= 0.008) & (vv <= 0.192)
+    placket_groove = np.exp(-((uu - 0.465) / 0.0036) ** 2) * np.where(in_cuff_v, 1.0, 0.0)
+    groove_all = np.maximum(seam_groove, placket_groove * 0.85)
+    denim_lin *= (1.0 - 0.58 * groove_all[..., None])
+
+    # TWO THIN parallel rows of crisp orange-brown thread matching H3/H5 (rich ochre-brown #9e5218,
+    # thin ~0.8 mm thread with crisp edges + tiny dark needle trough so it NEVER reads as pink bands!)
+    stitch_col = hex_to_linear_rgb("#9e5218")
+    stitch_mask = np.zeros((res, res), dtype=np.float64)
+    stitch_trough = np.zeros((res, res), dtype=np.float64)
+    dash_u = np.clip(0.5 + 4.5 * (0.62 - ((uu * 136.0) % 1.0)), 0.0, 1.0)
+    # Two thin parallel rows near wrist edge (v=0.022, 0.036) & near cuff seam (v=0.162, 0.176)
+    for sv in (0.022, 0.036, 0.162, 0.176):
+        band = np.exp(-((vv - sv) / 0.00105) ** 4)
+        trough = np.exp(-((vv - sv) / 0.0020) ** 2) * (1.0 - band)
+        stitch_mask = np.maximum(stitch_mask, band * dash_u)
+        stitch_trough = np.maximum(stitch_trough, trough * 0.55)
+
+    # Fine vertical placket topstitching along the overlapping placket edge (u = 0.474 and 0.530)
+    dash_v = np.clip(0.5 + 4.5 * (0.62 - ((vv * 136.0) % 1.0)), 0.0, 1.0)
+    in_cuff_st = (vv >= 0.020) & (vv <= 0.179)
+    for su in (0.474, 0.530):
+        band = np.exp(-((uu - su) / 0.00105) ** 4)
+        trough = np.exp(-((uu - su) / 0.0020) ** 2) * (1.0 - band)
+        stitch_mask = np.maximum(stitch_mask, band * dash_v * in_cuff_st)
+        stitch_trough = np.maximum(stitch_trough, trough * 0.55 * in_cuff_st)
+
+    denim_lin *= (1.0 - 0.35 * stitch_trough[..., None])
+    denim_lin = denim_lin * (1.0 - stitch_mask[..., None]) + stitch_col[None, None, :] * stitch_mask[..., None]
+    denim_srgb = np.clip(linear_to_srgb(denim_lin) * 255.0, 0, 255).astype(np.uint8)
+    paths["denim_color"] = os.path.join(TEX_DIR, "denim_color.png")
+    save_png(denim_srgb, paths["denim_color"])
+
+    denim_rough = np.clip(0.90 + 0.05 * (1.0 - weave_h) - 0.10 * stitch_mask, 0.78, 0.96)
+    paths["denim_rough"] = os.path.join(TEX_DIR, "denim_rough.png")
+    save_png((denim_rough * 255.0).astype(np.uint8), paths["denim_rough"])
+
+    h_denim = np.clip(0.52 * weave_h + 0.14 * dn2 - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
+    paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
+    height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
+
+    # 3. Worn Brown Leather Strap texture (keep existing watch design — no fault)
+    l_res = 512 if level == "film" else 256
+    la = hex_to_linear_rgb("#2a1b12")
+    lb = hex_to_linear_rgb("#523624")
+    ln1 = tileable_noise_2d(l_res, 12, SEED + 201)
+    ln2 = tileable_noise_2d(l_res, 48, SEED + 202)
+    lh = 0.55 * ln1 + 0.45 * ln2
+    lt = np.clip(0.25 + 0.55 * lh, 0.0, 1.0)[..., None]
+    leather_lin = la[None, None, :] * (1.0 - lt) + lb[None, None, :] * lt
+    paths["leather_color"] = os.path.join(TEX_DIR, "leather_color.png")
+    save_png(np.clip(linear_to_srgb(leather_lin) * 255.0, 0, 255).astype(np.uint8), paths["leather_color"])
+
+    paths["leather_normal"] = os.path.join(TEX_DIR, "leather_normal.png")
+    height_to_normal_png(lh, strength=2.2, out_path=paths["leather_normal"])
+
+    # 4. 1980s Watch Dial texture (keep existing round cream dial — no fault, no brand text)
+    cx = cy = dial_res / 2.0
+    r = dial_res * 0.46
+    dyy, dxx = np.mgrid[0:dial_res, 0:dial_res].astype(np.float64)
+    dx_n = (dxx - cx) / r
+    dy_n = (dyy - cy) / r
+    rr = np.sqrt(dx_n * dx_n + dy_n * dy_n)
+
+    dial_base = hex_to_linear_rgb("#c8b38a")
+    dial_edge = hex_to_linear_rgb("#9a835c")
+    ink_lin = hex_to_linear_rgb("#14100c")
+    brass_lin = hex_to_linear_rgb("#8b6526")
+    date_bg_lin = hex_to_linear_rgb("#e0d6c2")
+
+    vt = np.clip((rr - 0.55) / 0.55, 0.0, 1.0)[..., None]
+    d_lin = dial_base[None, None, :] * (1.0 - vt) + dial_edge[None, None, :] * vt
+    aa = 1.6 / r
+
+    def paint_mask(img_lin, mask, col_lin):
+        m = np.clip(mask, 0.0, 1.0)[..., None]
+        return img_lin * (1.0 - m) + col_lin[None, None, :] * m
+
+    def seg_mask(x0, y0, x1, y1, half_w):
+        vx, vy = x1 - x0, y1 - y0
+        l2 = vx * vx + vy * vy + 1e-12
+        t_p = np.clip(((dx_n - x0) * vx + (dy_n - y0) * vy) / l2, 0.0, 1.0)
+        dist = np.sqrt((dx_n - (x0 + t_p * vx)) ** 2 + (dy_n - (y0 + t_p * vy)) ** 2)
+        return np.clip((half_w + aa - dist) / aa, 0.0, 1.0)
+
+    ring_m = np.clip((0.012 + aa - np.abs(rr - 0.93)) / aa, 0.0, 1.0)
+    d_lin = paint_mask(d_lin, ring_m, ink_lin)
+
+    for m in range(60):
+        ang = math.radians(m * 6.0 - 90.0)
+        is_hr = (m % 5 == 0)
+        is_card = (m % 15 == 0)
+        r0 = 0.72 if is_card else (0.78 if is_hr else 0.86)
+        r1 = 0.92
+        hw = 0.022 if is_card else (0.013 if is_hr else 0.0055)
+        tm = seg_mask(math.cos(ang) * r0, math.sin(ang) * r0, math.cos(ang) * r1, math.sin(ang) * r1, hw)
+        d_lin = paint_mask(d_lin, tm, ink_lin)
+
+    in_date = (np.abs(dx_n - 0.44) < 0.13) & (np.abs(dy_n) < 0.10)
+    d_lin = paint_mask(d_lin, in_date.astype(np.float64), date_bg_lin)
+    date_border = ((np.abs(dx_n - 0.44) < 0.145) & (np.abs(dy_n) < 0.115)) & (~in_date)
+    d_lin = paint_mask(d_lin, date_border.astype(np.float64), ink_lin)
+
+    for ang_deg, length, hw, col in [
+        (-145.0, 0.54, 0.032, ink_lin),
+        (-30.0, 0.76, 0.021, ink_lin),
+        (135.0, 0.82, 0.009, brass_lin),
+    ]:
+        ang = math.radians(ang_deg)
+        hm = seg_mask(-math.cos(ang) * 0.12, -math.sin(ang) * 0.12, math.cos(ang) * length, math.sin(ang) * length, hw)
+        d_lin = paint_mask(d_lin, hm, col)
+
+    pin_m = np.clip((0.058 + aa - rr) / aa, 0.0, 1.0)
+    d_lin = paint_mask(d_lin, pin_m, brass_lin)
+
+    paths["watch_dial"] = os.path.join(TEX_DIR, "watch_dial.png")
+    save_png(np.clip(linear_to_srgb(d_lin) * 255.0, 0, 255).astype(np.uint8), paths["watch_dial"])
+
+    return paths
+
+
+# ---------------------------------------------------------------------------
+# Blender Materials (Explicit sRGB-to-Linear & Non-Color)
+# ---------------------------------------------------------------------------
+def load_image(path, colorspace):
+    img = bpy.data.images.load(path, check_existing=True)
+    img.colorspace_settings.name = colorspace
+    img.pack()
+    return img
+
+
+def make_materials(tex_paths):
+    mats = {}
+
+    def make_pbr(name, color_path=None, rough_path=None, normal_path=None,
+                 base_hex=None, roughness=0.8, metallic=0.0, normal_strength=0.5,
+                 sheen=0.0, sheen_hex="#ffffff", uv_scale=(1.0, 1.0),
+                 ior=1.5, specular_ior_level=0.5):
+        mat = bpy.data.materials.new(name=name)
+        mat.use_nodes = True
+        nt = mat.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+        bsdf.inputs["Metallic"].default_value = metallic
+        bsdf.inputs["Roughness"].default_value = roughness
+        if "IOR" in bsdf.inputs:
+            bsdf.inputs["IOR"].default_value = ior
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = specular_ior_level
+        if sheen > 0.0 and "Sheen Weight" in bsdf.inputs:
+            bsdf.inputs["Sheen Weight"].default_value = sheen
+            if "Sheen Roughness" in bsdf.inputs:
+                bsdf.inputs["Sheen Roughness"].default_value = 0.90
+            if "Sheen Tint" in bsdf.inputs:
+                bsdf.inputs["Sheen Tint"].default_value = hex_to_linear_rgba(sheen_hex, 1.0)
+
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (uv_scale[0], uv_scale[1], 1.0)
+        nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+        if color_path:
+            tex = nt.nodes.new("ShaderNodeTexImage")
+            tex.image = load_image(color_path, "sRGB")
+            nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        elif base_hex:
+            bsdf.inputs["Base Color"].default_value = hex_to_linear_rgba(base_hex, 1.0)
+
+        if rough_path:
+            rtex = nt.nodes.new("ShaderNodeTexImage")
+            rtex.image = load_image(rough_path, "Non-Color")
+            nt.links.new(mp.outputs["Vector"], rtex.inputs["Vector"])
+            nt.links.new(rtex.outputs["Color"], bsdf.inputs["Roughness"])
+
+        if normal_path:
+            ntex = nt.nodes.new("ShaderNodeTexImage")
+            ntex.image = load_image(normal_path, "Non-Color")
+            nmap = nt.nodes.new("ShaderNodeNormalMap")
+            nmap.inputs["Strength"].default_value = normal_strength
+            nt.links.new(mp.outputs["Vector"], ntex.inputs["Vector"])
+            nt.links.new(ntex.outputs["Color"], nmap.inputs["Color"])
+            nt.links.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
+
+        return mat
+
+    mats["clay"] = make_pbr(
+        "hand_clay",
+        color_path=tex_paths["clay_color"],
+        rough_path=tex_paths["clay_rough"],
+        normal_path=tex_paths["clay_normal"],
+        metallic=0.0,
+        normal_strength=0.20,
+        sheen=0.0,
+        uv_scale=(1.4, 1.4),
+        ior=1.16,
+        specular_ior_level=0.08,
+    )
+    mats["nail"] = make_pbr(
+        "hand_nail",
+        color_path=tex_paths["nail_color"],
+        roughness=0.88,
+        metallic=0.0,
+        sheen=0.0,
+        uv_scale=(1.0, 1.0),
+        ior=1.22,
+        specular_ior_level=0.14,
+    )
+    mats["denim"] = make_pbr(
+        "hand_denim",
+        color_path=tex_paths["denim_color"],
+        rough_path=tex_paths["denim_rough"],
+        normal_path=tex_paths["denim_normal"],
+        metallic=0.0,
+        normal_strength=0.95,
+        sheen=0.06,
+        sheen_hex="#7d95b8",
+        uv_scale=(1.0, 1.0),
+        ior=1.35,
+        specular_ior_level=0.22,
+    )
+    mats["brass"] = make_pbr(
+        "hand_brass",
+        base_hex="#a6803d",
+        roughness=0.36,
+        metallic=0.84,
+    )
+    mats["watch_brass"] = make_pbr(
+        "watch_case_metal",
+        base_hex="#b5a07a",
+        roughness=0.28,
+        metallic=0.88,
+    )
+    mats["watch_leather"] = make_pbr(
+        "watch_leather",
+        color_path=tex_paths["leather_color"],
+        normal_path=tex_paths["leather_normal"],
+        roughness=0.62,
+        metallic=0.0,
+        normal_strength=0.65,
+        uv_scale=(2.0, 1.0),
+    )
+    mats["watch_dial"] = make_pbr(
+        "watch_dial",
+        color_path=tex_paths["watch_dial"],
+        roughness=0.22,
+        metallic=0.05,
+        uv_scale=(1.0, 1.0),
+    )
+    return mats
+
+
+# ---------------------------------------------------------------------------
+# Geometry Helpers
+# ---------------------------------------------------------------------------
+def add_capsule_bm(bm, p0, p1, r0, r1, segs=16, rings=6):
+    """Add a tapered capsule between p0 and p1 into a BMesh."""
+    p0 = np.asarray(p0, dtype=np.float64)
+    p1 = np.asarray(p1, dtype=np.float64)
+    axis = p1 - p0
+    length = np.linalg.norm(axis)
+    if length < 1e-6:
+        return
+    z_dir = axis / length
+    ref = np.array([0.0, 0.0, 1.0]) if abs(z_dir[2]) < 0.9 else np.array([1.0, 0.0, 0.0])
+    x_dir = unit(np.cross(ref, z_dir))
+    y_dir = np.cross(z_dir, x_dir)
+
+    slices = []
+    for k in range(4):
+        ang = -math.pi * 0.5 + (k / 4.0) * math.pi * 0.5
+        c = p0 + z_dir * (math.sin(ang) * r0)
+        rad = max(1e-5, math.cos(ang) * r0)
+        slices.append((c, rad))
+    for k in range(rings + 1):
+        u = k / float(rings)
+        c = p0 + axis * u
+        rad = r0 * (1.0 - u) + r1 * u
+        slices.append((c, rad))
+    for k in range(1, 5):
+        ang = (k / 4.0) * math.pi * 0.5
+        c = p1 + z_dir * (math.sin(ang) * r1)
+        rad = max(1e-5, math.cos(ang) * r1)
+        slices.append((c, rad))
+
+    ring_verts = []
+    for c, rad in slices:
+        rv = []
+        for s in range(segs):
+            th = (s / float(segs)) * 2.0 * math.pi
+            pt = c + (x_dir * math.cos(th) + y_dir * math.sin(th)) * rad
+            rv.append(bm.verts.new(Vector(pt)))
+        ring_verts.append(rv)
+
+    for i in range(len(ring_verts) - 1):
+        rA, rB = ring_verts[i], ring_verts[i + 1]
+        for s in range(segs):
+            sn = (s + 1) % segs
+            bm.faces.new((rA[s], rA[sn], rB[sn], rB[s]))
+
+
+def add_lofted_digit_bm(bm, pts, rx_list, rz_list, up_hint, segs=24, sub_steps=6, pad_boost=0.035, is_thumb=False, side_t=1.0, tip_ext=0.95, fan_x=0.0):
+    """
+    Build ONE continuous, smooth, round stop-motion clay finger or thumb along a 4-point chain
+    [p0, p1, p2, p3] with NO ringed joint steps, subtle organic pad fullness, and a full
+    hemispherical rounded clay fingertip (NEVER squared off!).
+    """
+    pts = [np.asarray(p, dtype=np.float64) for p in pts]
+    axis_all = unit(pts[-1] - pts[0])
+    right_dir = unit(np.cross(axis_all, up_hint))
+    up_dir = unit(np.cross(right_dir, axis_all))
+
+    rtx, rtz = rx_list[3], rz_list[3]
+    # Keep clay fingertip dome aligned with the skeleton's tipRadius (0.0095 m) so held cards/chips
+    # sit flush on the pad and closed pinch pads meet cleanly with zero air gap!
+    dome_pullback = rtx * 0.22 if not is_thumb else rtx * 0.28
+    pts_loft = list(pts)
+    if is_thumb:
+        # Dorsal tuck at thumb metacarpal & proximal base so the thumb wedge flows seamlessly into
+        # the smooth H3 heel (zero protruding ridge or dark shadow canyon!), while tip stays centered
+        # on th3 so thumb pad meets index pad cleanly in an O during pinch!
+        pts_loft[0] = pts[0] + np.array([0.0, 0.0, 0.0110])
+        pts_loft[1] = pts[1] + np.array([0.0, 0.0, 0.0095])
+        pts_loft[2] = pts[2] + np.array([0.0, 0.0, 0.0030])
+        pts_loft[3] = pts[3] - axis_all * dome_pullback
+    else:
+        pts_loft[3] = pts[3] - axis_all * dome_pullback
+
+    # Build smooth longitudinal stations (center, rx, rz, palm_bulge)
+    stations = []
+    # Start hemisphere cap tucked slightly behind p0
+    r0x, r0z = rx_list[0], rz_list[0]
+    for k in range(3):
+        ang = -math.pi * 0.5 + (k / 3.0) * math.pi * 0.5
+        c = pts_loft[0] + axis_all * (math.sin(ang) * r0x * 0.65)
+        sc = max(0.08, math.cos(ang))
+        stations.append((c, r0x * sc, r0z * sc, 0.0))
+
+    # Continuous segments across the 3 phalanges
+    for seg_i in range(3):
+        a, b = pts_loft[seg_i], pts_loft[seg_i + 1]
+        rxa, rxb = rx_list[seg_i], rx_list[seg_i + 1]
+        rza, rzb = rz_list[seg_i], rz_list[seg_i + 1]
+        for k in range(sub_steps + (1 if seg_i == 2 else 0)):
+            u = k / float(sub_steps)
+            c = a * (1.0 - u) + b * u
+            t_all = (seg_i + u) / 3.0
+            # Gentle natural rest-pose finger fan (zero at MCP, small spread toward tip)
+            if abs(fan_x) > 1e-6:
+                c = c + np.array([side_t * fan_x * (t_all ** 0.90), 0.0, 0.0])
+            # Organic clay finger/thumb silhouette: gentle swell mid-phalanx, subtle waist at joints
+            # (not straight tubes! H3 fingers narrow at PIP/DIP creases and swell gently between them;
+            #  thumb is a steeper wedge with a clear waist at its IP joint th2).
+            rx = rxa * (1.0 - u) + rxb * u
+            rz = rza * (1.0 - u) + rzb * u
+            if is_thumb:
+                # Subtle organic waist at th2 (seg_i=1 u=1 / seg_i=2 u=0) + gentle fleshy swell on distal pad
+                d_ip = abs((seg_i + u) - 2.0)
+                waist = math.exp(-((d_ip / 0.28) ** 2)) * 0.014
+                swell = math.sin(u * math.pi) * (0.018 if seg_i == 2 else 0.010)
+                rx *= (1.0 + swell - waist)
+                rz *= (1.0 + swell * 0.85 - waist * 0.90)
+            else:
+                # Very gentle organic waist at PIP/DIP (no segmented caterpillar bars; <= 1-2 px silhouette dip)
+                s_idx = seg_i + u
+                waist_pip = math.exp(-(((s_idx - 1.0) / 0.24) ** 2)) * 0.010
+                waist_dip = math.exp(-(((s_idx - 2.0) / 0.24) ** 2)) * 0.008
+                swell = math.sin(u * math.pi) * (0.014 if seg_i < 2 else 0.016)
+                rx *= (1.0 + swell - waist_pip - waist_dip)
+                rz *= (1.0 + swell * 0.90 - (waist_pip + waist_dip) * 0.85)
+            # Subtle fleshy palmar pad fullness
+            pad_amp = pad_boost * (1.15 if seg_i == 2 else 0.65)
+            pad = math.sin(u * math.pi) * pad_amp * rz
+            stations.append((c, rx, rz, pad))
+
+    # Full smooth hemispherical clay fingertip dome (8 rings -> round H3 tips, NEVER squared!)
+    tip_base = pts_loft[3] + (np.array([side_t * fan_x, 0.0, 0.0]) if abs(fan_x) > 1e-6 else np.zeros(3))
+    for k in range(1, 9):
+        ang = (k / 8.0) * math.pi * 0.5
+        c = tip_base + axis_all * (math.sin(ang) * rtx * tip_ext)
+        sc = max(0.04, math.cos(ang))
+        stations.append((c, rtx * sc, rtz * sc, 0.0))
+
+    ring_verts = []
+    for c, rx, rz, pad in stations:
+        rv = []
+        for s in range(segs):
+            th = (s / float(segs)) * 2.0 * math.pi
+            ct, st = math.cos(th), math.sin(th)
+            # Slightly fuller palmar cushion when st < 0 (toward -up_dir)
+            z_off = st * rz
+            if st < 0.0:
+                z_off -= (-st) * pad
+            pt = c + right_dir * (ct * rx) + up_dir * z_off
+            rv.append(bm.verts.new(Vector(pt)))
+        ring_verts.append(rv)
+
+    for i in range(len(ring_verts) - 1):
+        rA, rB = ring_verts[i], ring_verts[i + 1]
+        for s in range(segs):
+            sn = (s + 1) % segs
+            bm.faces.new((rA[s], rA[sn], rB[sn], rB[s]))
+
+
+def add_ellipsoid_bm(bm, center, radii, rot_euler=(0.0, 0.0, 0.0), u_segs=20, v_segs=14):
+    """Add a smooth ellipsoid into BMesh."""
+    R = Euler(rot_euler, "XYZ").to_matrix()
+    c = Vector(center)
+    rx, ry, rz = radii
+    rings = []
+    for iv in range(1, v_segs):
+        phi = math.pi * (iv / float(v_segs))
+        sp, cp = math.sin(phi), math.cos(phi)
+        rv = []
+        for iu in range(u_segs):
+            th = 2.0 * math.pi * (iu / float(u_segs))
+            local = Vector((rx * sp * math.cos(th), ry * sp * math.sin(th), rz * cp))
+            rv.append(bm.verts.new(c + R @ local))
+        rings.append(rv)
+    top = bm.verts.new(c + R @ Vector((0.0, 0.0, rz)))
+    bot = bm.verts.new(c + R @ Vector((0.0, 0.0, -rz)))
+
+    for iu in range(u_segs):
+        iun = (iu + 1) % u_segs
+        bm.faces.new((top, rings[0][iu], rings[0][iun]))
+        bm.faces.new((bot, rings[-1][iun], rings[-1][iu]))
+    for iv in range(len(rings) - 1):
+        rA, rB = rings[iv], rings[iv + 1]
+        for iu in range(u_segs):
+            iun = (iu + 1) % u_segs
+            bm.faces.new((rA[iu], rB[iu], rB[iun], rA[iun]))
+
+
+# ---------------------------------------------------------------------------
+# Build Sculpted Clay Hand Mesh
+# ---------------------------------------------------------------------------
+def build_clay_hand_mesh(side, joints, level):
+    t = 1.0 if side == "left" else -1.0
+    bm = bmesh.new()
+
+    # 1. Smooth flush wrist stub extending cleanly inside the denim cuff
+    #    Matched to H3 wrist widths at 5, 10, 15 mm above cuff (71.2, 75.6, 82.5 mm)
+    add_ellipsoid_bm(bm, [t * -0.002, -0.024, -0.0010], (0.0338, 0.034, 0.0165), u_segs=22, v_segs=14)
+    add_ellipsoid_bm(bm, [t * -0.002, 0.004, -0.0012], (0.0354, 0.036, 0.0166), u_segs=24, v_segs=14)
+
+    # 2. Main sculpted H3 palm body (~90 mm under webs, ~88.6 mm at C's row, ~88 mm web-to-cuff)
+    #    Tapers cleanly down into the narrower wrist while keeping upper palm full.
+    add_ellipsoid_bm(bm, [t * -0.004, 0.045, -0.0014], (0.0422, 0.044, 0.0176), u_segs=28, v_segs=16)
+    # Square upper palm / metacarpal row right under index-ring (radial edge trimmed cleanly so thumb crotch drops to ~30.5 mm!)
+    add_ellipsoid_bm(bm, [t * -0.001, 0.062, -0.0014], (0.0392, 0.022, 0.0168), u_segs=26, v_segs=14)
+    # Lower palm / heel tapering smoothly into the wrist above cuff lip (long ry eliminates horizontal ridge)
+    add_ellipsoid_bm(bm, [t * -0.003, 0.021, -0.0013], (0.0394, 0.034, 0.0164), u_segs=26, v_segs=14)
+    # Smooth, flush thenar eminence (soft pad 1) flowing cleanly from heel into thumb wedge
+    add_ellipsoid_bm(bm, [t * 0.021, 0.024, -0.0012], (0.0232, 0.0320, 0.0156),
+                     rot_euler=(0.01, 0.0, -t * 0.22), u_segs=24, v_segs=14)
+    # Smooth thenar-to-thumb wedge transition engulfing thumb-metacarpal (th0->th1) flush into heel
+    # (lowered so thumb crotch drops to H3's ~30.5 mm below middle|fore web, with zero pinch fold or base bulge!)
+    add_ellipsoid_bm(bm, [t * 0.028, 0.028, -0.0008], (0.0200, 0.0245, 0.0148),
+                     rot_euler=(0.01, 0.0, -t * 0.30), u_segs=24, v_segs=14)
+    # Soft hypothenar pad (soft pad 2, tapering cleanly toward cuff)
+    add_ellipsoid_bm(bm, [t * -0.032, 0.041, -0.0030], (0.0155, 0.032, 0.0168),
+                     rot_euler=(0.01, 0.0, t * 0.03), u_segs=22, v_segs=14)
+
+    # 3. Four thick, round H3 stop-motion clay fingers with rounded hemispherical tips
+    for i, fname in enumerate(FINGER_NAMES):
+        p_meta = joints[f"{fname}-metacarpal"]
+        p_prox = joints[f"{fname}-phalanx-proximal"]
+        p_mid = joints[f"{fname}-phalanx-intermediate"]
+        p_dist = joints[f"{fname}-phalanx-distal"]
+        p_tip = joints[f"{fname}-tip"]
+        rxs = FINGER_RX[i]
+        rzs = FINGER_RZ[i]
+
+        # Metacarpal bridge inside palm (blends smoothly into back of hand — NO ridge!)
+        add_capsule_bm(bm, p_meta + np.array([0, 0, -0.0012]), p_prox, rxs[0] * 1.10, rxs[0] * 1.00, segs=16, rings=3)
+        # Soft, gentle dorsal knuckle mound at MCP (matching H3/H5 soft knuckles)
+        add_ellipsoid_bm(bm, p_prox + np.array([0, 0.000, 0.0020]), (rxs[0] * 0.98, rxs[0] * 1.08, rzs[0] * 0.88), u_segs=16, v_segs=10)
+        # Continuous smooth round finger loft from MCP to full hemispherical rounded tip
+        add_lofted_digit_bm(
+            bm,
+            [p_prox, p_mid, p_dist, p_tip],
+            rxs,
+            rzs,
+            up_hint=np.array([0.0, 0.0, 1.0]),
+            segs=24,
+            sub_steps=6,
+            pad_boost=0.020,
+            is_thumb=False,
+            side_t=t,
+            tip_ext=0.95,
+            fan_x=FINGER_FAN_X[i],
+        )
+
+        # Raised interdigital web cushion (index-middle slightly higher, pinky-ring ~7 mm lower like H3)
+        if i < 3:
+            p_next = joints[f"{FINGER_NAMES[i + 1]}-phalanx-proximal"]
+            web_y_off = 0.0048 if i == 0 else (0.0024 if i == 1 else -0.0090)
+            web_c = 0.5 * (p_prox + p_next) + np.array([0.0, web_y_off, -0.0012])
+            add_ellipsoid_bm(bm, web_c, (0.0072 if i < 2 else 0.0058, 0.0085 if i < 2 else 0.0062, 0.0084), u_segs=14, v_segs=10)
+
+    # 4. Steeper wedge H3 thumb + smooth purlicue web flowing cleanly into heel (zero pinch fold!)
+    th0 = joints["thumb-metacarpal"]
+    th1 = joints["thumb-phalanx-proximal"]
+    th2 = joints["thumb-phalanx-distal"]
+    th3 = joints["thumb-tip"]
+    th_up = unit([t * 0.42, -0.18, 0.89])
+    add_lofted_digit_bm(
+        bm,
+        [th0, th1, th2, th3],
+        THUMB_RX,
+        THUMB_RZ,
+        up_hint=th_up,
+        segs=24,
+        sub_steps=6,
+        pad_boost=0.022,
+        is_thumb=True,
+        side_t=t,
+        tip_ext=0.92,
+        fan_x=0.0,
+    )
+    # Smooth thumb-to-index web (purlicue) lowered to H3's ~31.1 mm below middle|fore web
+    # with a soft rounded U-curve into the radial palm edge so zero V-notch shadow forms at thumb root
+    web_th = 0.5 * (th1 + joints["index-finger-phalanx-proximal"]) + np.array([t * 0.0020, -0.0165, -0.0010])
+    add_ellipsoid_bm(bm, web_th, (0.0175, 0.0115, 0.0155), rot_euler=(0.0, 0.0, -t * 0.22), u_segs=22, v_segs=14)
+
+    mesh = bpy.data.meshes.new(f"{side}_hand_clay_mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new(f"{side}_hand_clay", mesh)
+    bpy.context.collection.objects.link(obj)
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+
+    # Voxel remesh into one watertight organic clay sculpture.
+    # Pre-remesh finger gaps are >= 2.2 mm so 0.95/1.10 mm voxels NEVER fuse adjacent fingers!
+    remesh = obj.modifiers.new("VoxelRemesh", "REMESH")
+    remesh.mode = "VOXEL"
+    remesh.voxel_size = 0.00095 if level == "film" else 0.00100
+    remesh.adaptivity = 0.00016 if level == "film" else 0.00020
+    remesh.use_smooth_shade = True
+    bpy.ops.object.modifier_apply(modifier=remesh.name)
+
+    # Organic clay smooth pass (eliminates all ellipsoid joins & seams!)
+    sm = obj.modifiers.new("ClaySmooth", "SMOOTH")
+    sm.factor = 0.5
+    sm.iterations = 24
+    bpy.ops.object.modifier_apply(modifier=sm.name)
+
+    # Deterministic anatomical clay sculpt pass directly on vertices:
+    # - Gentle broad hand-sculpted irregularity (NO uniform high-freq grainy micro-noise!)
+    # - Soft, shallow pressed H3 palmar creases (life line + single soft upper-palm crease)
+    # - Soft, shallow pressed palmar finger flexion creases (tapered laterally so they NEVER cut across whole width!)
+    # - Soft pressed clay nail impressions at the tips only (NO carved 6-sided rings!)
+    # - Followed by a post-sculpt ClaySmooth pass so every line reads as softly pressed clay!
+    verts = obj.data.vertices
+    n_v = len(verts)
+    co = np.empty(n_v * 3, dtype=np.float64)
+    verts.foreach_get("co", co)
+    co = co.reshape((n_v, 3))
+    no = np.empty(n_v * 3, dtype=np.float64)
+    verts.foreach_get("normal", no)
+    no = no.reshape((n_v, 3))
+
+    # Gentle broad hand-sculpted clay undulation (no grainy micro-noise)
+    disp = (value_noise_3d(co, 34.0, SEED + 301) - 0.5) * 0.00024
+
+    # Palmar sculpt on -Z palmar face of palm (y_b in [0.010..0.084]):
+    # - Gentle central palm hollow between the two soft pads (thenar + hypothenar)
+    # - Three crisp H3 cut lines: life line, head line, heart line
+    is_palm = (co[:, 2] < -0.004) & (co[:, 1] > 0.010) & (co[:, 1] < 0.084) & (no[:, 2] < -0.35)
+    hx = co[:, 0] * t
+
+    def crease_profile(dist, half_w, depth):
+        """Crisp hand-cut stop-motion clay indentation (clean V/Gaussian cut, no raised lip)."""
+        x = dist / half_w
+        return -np.exp(-(x * x)) * depth
+
+    # Subtle central palm hollow between thenar and hypothenar pads so both pads read softly
+    hollow_r2 = ((hx + 0.004) / 0.022) ** 2 + ((co[:, 1] - 0.044) / 0.020) ** 2
+    disp += np.where(is_palm, -np.exp(-hollow_r2) * 0.0013, 0.0)
+
+    # 1) H3 life line curving cleanly around the soft thenar pad
+    life_d = np.sqrt(((hx - 0.032) / 0.032) ** 2 + ((co[:, 1] - 0.028) / 0.035) ** 2) - 1.0
+    life_fade_y = np.clip((co[:, 1] - 0.012) / 0.008, 0.0, 1.0) * np.clip((0.064 - co[:, 1]) / 0.012, 0.0, 1.0)
+    life_fade_x = np.clip((hx + 0.008) / 0.012, 0.0, 1.0)
+    life_mask = np.where(is_palm, life_fade_y * life_fade_x, 0.0)
+    disp += crease_profile(life_d, 0.095, 0.00009) * life_mask
+
+    # 2) H3 head line sweeping diagonally from radial edge (near life line) across mid-palm
+    head_y = 0.052 + 0.14 * hx - 0.0012 * np.cos(hx * 32.0)
+    head_fade = np.clip((hx + 0.034) / 0.010, 0.0, 1.0) * np.clip((0.026 - hx) / 0.010, 0.0, 1.0)
+    head_mask = np.where(is_palm, head_fade, 0.0)
+    disp += crease_profile(co[:, 1] - head_y, 0.0019, 0.00019) * head_mask
+
+    # 3) H3 heart line sweeping across upper palm below the knuckles
+    heart_y = 0.063 - 0.11 * hx + 0.0014 * np.sin(hx * 28.0)
+    heart_fade = np.clip((hx + 0.036) / 0.010, 0.0, 1.0) * np.clip((0.020 - hx) / 0.010, 0.0, 1.0)
+    heart_mask = np.where(is_palm, heart_fade, 0.0)
+    disp += crease_profile(co[:, 1] - heart_y, 0.0019, 0.00020) * heart_mask
+
+    # 4) Gentle H3 palmar flexion creases at finger base, PIP, and DIP
+    #    Narrow (~1 mm) and shallow so they read as delicate creases, NEVER thick caterpillar bars
+    #    or bright ledges, and tapered laterally so they stay off the finger silhouette.
+    for i, fname in enumerate(FINGER_NAMES):
+        rx_f = FINGER_RX[i][0]
+        p_mcp = joints[f"{fname}-phalanx-proximal"]
+        p_tip = joints[f"{fname}-tip"]
+        f_len = float(p_tip[1] - p_mcp[1])
+        u_f = np.clip((co[:, 1] - p_mcp[1]) / max(f_len, 1e-4), 0.0, 1.0)
+        cx_f = p_mcp[0] + t * FINGER_FAN_X[i] * (u_f ** 0.90)
+        dx_f = np.abs(co[:, 0] - cx_f)
+        lat_taper = np.clip(1.0 - (dx_f / (rx_f * 0.72)) ** 2, 0.0, 1.0) ** 1.5
+        palmar_w = np.clip((-no[:, 2] - 0.35) / 0.45, 0.0, 1.0)
+
+        # Palmar finger-base crease at the web line
+        base_y = float(p_mcp[1]) + (0.013 if i < 3 else 0.008)
+        in_base = (co[:, 2] < p_mcp[2] - 0.0015) & (lat_taper > 0.0)
+        disp += crease_profile(co[:, 1] - base_y, 0.00110, 0.00020) * np.where(in_base, lat_taper * palmar_w, 0.0)
+
+        for jkey, depth_j in ((f"{fname}-phalanx-intermediate", 0.00022), (f"{fname}-phalanx-distal", 0.00018)):
+            jp = joints[jkey]
+            in_f = (co[:, 2] < jp[2] - 0.0015) & (lat_taper > 0.0)
+            disp += crease_profile(co[:, 1] - jp[1], 0.00110, depth_j) * np.where(in_f, lat_taper * palmar_w, 0.0)
+
+    # 5) Gentle thumb IP palmar flexion crease at th2
+    th_ax = unit(th3 - th2)
+    th_right = unit(np.cross(th_ax, th_up))
+    th_dorsal = unit(np.cross(th_right, th_ax))
+    th2_loft = th2
+    rel_th2 = co - th2_loft[None, :]
+    th_s = np.sum(rel_th2 * th_ax[None, :], axis=1)
+    th_r = np.abs(np.sum(rel_th2 * th_right[None, :], axis=1))
+    th_u = np.sum(rel_th2 * th_dorsal[None, :], axis=1)
+    th_lat = np.clip(1.0 - (th_r / (THUMB_RX[2] * 0.72)) ** 2, 0.0, 1.0) ** 1.5
+    in_th_ip = (th_u < -0.0015) & (np.abs(th_s) < 0.006) & (th_lat > 0.0)
+    disp += crease_profile(th_s, 0.00110, 0.00022) * np.where(in_th_ip, th_lat, 0.0)
+
+    # 6) Shallow recessed dorsal nail beds so the sculpted clay nails sit snugly flush
+    def press_nail_bed(p_dist, p_tip, rx_d, up_hint, fan_x=0.0, is_thumb=False):
+        nonlocal disp
+        if is_thumb:
+            p_d = p_dist
+            p_t = p_tip
+        else:
+            p_d = p_dist + np.array([t * fan_x * 0.75, 0.0, 0.0])
+            p_t = p_tip + np.array([t * fan_x, 0.0, 0.0])
+        ax = unit(p_t - p_d)
+        rt = unit(np.cross(ax, up_hint))
+        up = unit(np.cross(rt, ax))
+        length = float(np.linalg.norm(p_t - p_d))
+        nail_center = p_d + ax * (length * 0.58)
+        half_l = length * 0.30
+        half_w = rx_d * 0.62
+        rel = co - nail_center[None, :]
+        s_a = np.sum(rel * ax[None, :], axis=1)
+        s_r = np.sum(rel * rt[None, :], axis=1)
+        s_u = np.sum(rel * up[None, :], axis=1)
+        up_dot = np.sum(no * up[None, :], axis=1)
+        on_top = (s_u > rx_d * 0.30) & (up_dot > 0.30)
+        q_a = s_a / half_l
+        q_r = s_r / half_w
+        rad2 = q_a * q_a + q_r * q_r
+        bed_mask = np.clip(1.0 - rad2, 0.0, 1.0) ** 0.7
+        disp += np.where(on_top & (rad2 < 1.15), -bed_mask * 0.00045, 0.0)
+
+    for i, fname in enumerate(FINGER_NAMES):
+        press_nail_bed(
+            joints[f"{fname}-phalanx-distal"],
+            joints[f"{fname}-tip"],
+            FINGER_RX[i][2],
+            np.array([0.0, 0.0, 1.0]),
+            fan_x=FINGER_FAN_X[i],
+            is_thumb=False,
+        )
+    press_nail_bed(th2, th3, THUMB_RX[2], th_up, fan_x=0.0, is_thumb=True)
+
+    co += no * disp[:, None]
+    verts.foreach_set("co", co.ravel())
+    obj.data.update()
+
+    # Light post-sculpt clay smooth pass (keeps palm lines crisp and finger creases gentle)
+    sm2 = obj.modifiers.new("ClayPressSmooth", "SMOOTH")
+    sm2.factor = 0.42
+    sm2.iterations = 3
+    bpy.ops.object.modifier_apply(modifier=sm2.name)
+
+    # Clean up any degenerate/flipped micro-triangles on BOTH film and rough tiers
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.dissolve_degenerate(threshold=0.0002)
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    # Decimate for rough tier + clean up any degenerate/flipped micro-triangles so rough has
+    # zero dark pinhole/slanting specks on thumb root or palm.
+    if level == "rough":
+        dec = obj.modifiers.new("RoughDecimate", "DECIMATE")
+        dec.ratio = 0.38
+        bpy.ops.object.modifier_apply(modifier=dec.name)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.mesh.dissolve_degenerate(threshold=0.0003)
+        bpy.ops.mesh.normals_make_consistent(inside=False)
+        bpy.ops.object.mode_set(mode="OBJECT")
+        sm_r = obj.modifiers.new("RoughCleanSmooth", "SMOOTH")
+        sm_r.factor = 0.30
+        sm_r.iterations = 1
+        bpy.ops.object.modifier_apply(modifier=sm_r.name)
+
+    # Clean Smart UV Project for uniform texel density
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66.0), island_margin=0.015)
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    for p in obj.data.polygons:
+        p.use_smooth = True
+
+    obj.select_set(False)
+    return obj
+
+
+# ---------------------------------------------------------------------------
+# Build Sculpted Fingernails (seated snugly in recessed nail beds, with UVs)
+# ---------------------------------------------------------------------------
+def build_fingernails(side, joints, level):
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+    seg_u = 10 if level == "film" else 6
+    seg_v = 8 if level == "film" else 5
+    nail_bone_tags = []  # (bone_name, vert_indices)
+
+    def add_nail(p_dist, p_tip, rx_d, rz_d, bone_name, up_dir=np.array([0.0, 0.0, 1.0]), fan_x=0.0):
+        t_s = 1.0 if side == "left" else -1.0
+        p_d = p_dist + np.array([t_s * fan_x * 0.75, 0.0, 0.0])
+        p_t = p_tip + np.array([t_s * fan_x, 0.0, 0.0])
+        axis = unit(p_t - p_d)
+        right = unit(np.cross(axis, up_dir))
+        up = unit(np.cross(right, axis))
+        length = float(np.linalg.norm(p_t - p_d))
+        nail_len = length * (0.64 if bone_name == "thumb-phalanx-distal" else 0.60)
+        nail_w = rx_d * (1.26 if bone_name == "thumb-phalanx-distal" else 1.22)
+        thick = 0.00085
+        start_c = p_d + axis * (length * 0.28)
+
+        grid_top = []
+        grid_bot = []
+        v_indices = []
+        for iv in range(seg_v + 1):
+            v = iv / float(seg_v)
+            # Rounded natural cuticle at v=0 and rounded tip at v=1
+            w_scale = math.sin(min(1.0, (0.14 + v * 0.86)) * math.pi * 0.88) * 0.90 + 0.14
+            if v > 0.70:
+                w_scale *= math.sqrt(max(0.04, 1.0 - ((v - 0.70) / 0.30) ** 2))
+            row_t = []
+            row_b = []
+            for iu in range(seg_u + 1):
+                u_norm = iu / float(seg_u)
+                u = u_norm * 2.0 - 1.0  # [-1..1]
+                ang = u * 0.66 * w_scale
+                # Follow the recessed dorsal nail bed cleanly with clearance so rough LOD never pokes through
+                r_surf = rz_d * (0.945 - 0.09 * max(0.0, v - 0.62))
+                dome = math.sin(min(1.0, v * 1.1) * math.pi * 0.9) * math.cos(u * math.pi * 0.45) * 0.00048
+                pt_base = (
+                    start_c
+                    + axis * (v * nail_len)
+                    + right * (math.sin(ang) * nail_w * 0.68)
+                    + up * (math.cos(ang) * r_surf - 0.00025 + dome)
+                )
+                vt = bm.verts.new(Vector(pt_base + up * thick))
+                vb = bm.verts.new(Vector(pt_base - up * (thick * 0.45)))
+                row_t.append((vt, u_norm, v))
+                row_b.append((vb, u_norm, v))
+            grid_top.append(row_t)
+            grid_bot.append(row_b)
+
+        for iv in range(seg_v):
+            for iu in range(seg_u):
+                a, ua, va = grid_top[iv][iu]
+                b, ub, vb = grid_top[iv][iu + 1]
+                c, uc, vc = grid_top[iv + 1][iu + 1]
+                d, ud, vd = grid_top[iv + 1][iu]
+                ft = bm.faces.new((a, b, c, d))
+                for lp, uv in zip(ft.loops, [(ua, va), (ub, vb), (uc, vc), (ud, vd)]):
+                    lp[uv_layer].uv = uv
+                ab, _, _ = grid_bot[iv][iu]
+                bb, _, _ = grid_bot[iv][iu + 1]
+                cb, _, _ = grid_bot[iv + 1][iu + 1]
+                db, _, _ = grid_bot[iv + 1][iu]
+                fb = bm.faces.new((ab, db, cb, bb))
+                for lp in fb.loops:
+                    lp[uv_layer].uv = (0.5, 0.05)
+
+        # Stitch outer border
+        for iu in range(seg_u):
+            f0 = bm.faces.new((grid_top[0][iu][0], grid_bot[0][iu][0], grid_bot[0][iu + 1][0], grid_top[0][iu + 1][0]))
+            f1 = bm.faces.new((grid_top[-1][iu + 1][0], grid_bot[-1][iu + 1][0], grid_bot[-1][iu][0], grid_top[-1][iu][0]))
+            for f in (f0, f1):
+                for lp in f.loops:
+                    lp[uv_layer].uv = (0.5, 0.1)
+        for iv in range(seg_v):
+            f2 = bm.faces.new((grid_top[iv + 1][0][0], grid_bot[iv + 1][0][0], grid_bot[iv][0][0], grid_top[iv][0][0]))
+            f3 = bm.faces.new((grid_top[iv][-1][0], grid_bot[iv][-1][0], grid_bot[iv + 1][-1][0], grid_top[iv + 1][-1][0]))
+            for f in (f2, f3):
+                for lp in f.loops:
+                    lp[uv_layer].uv = (0.1, 0.5)
+
+        bm.verts.index_update()
+        bm.verts.ensure_lookup_table()
+        for row in grid_top + grid_bot:
+            for vtx, _, _ in row:
+                v_indices.append(vtx.index)
+        nail_bone_tags.append((bone_name, v_indices))
+
+    for i, fname in enumerate(FINGER_NAMES):
+        add_nail(
+            joints[f"{fname}-phalanx-distal"],
+            joints[f"{fname}-tip"],
+            FINGER_RX[i][2],
+            FINGER_RZ[i][2],
+            f"{fname}-phalanx-distal",
+            fan_x=FINGER_FAN_X[i],
+        )
+    t = 1.0 if side == "left" else -1.0
+    th_up = unit([t * 0.42, -0.18, 0.89])
+    add_nail(
+        joints["thumb-phalanx-distal"],
+        joints["thumb-tip"],
+        THUMB_RX[2],
+        THUMB_RZ[2],
+        "thumb-phalanx-distal",
+        up_dir=th_up,
+        fan_x=0.0,
+    )
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(f"{side}_hand_nails_mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    obj = bpy.data.objects.new(f"{side}_hand_nails", mesh)
+    bpy.context.collection.objects.link(obj)
+    for p in obj.data.polygons:
+        p.use_smooth = True
+
+    for bname, idxs in nail_bone_tags:
+        vg = obj.vertex_groups.get(bname) or obj.vertex_groups.new(name=bname)
+        vg.add(idxs, 1.0, "REPLACE")
+
+    return obj
+
+
+# ---------------------------------------------------------------------------
+# Build Sculpted Denim Cuff, Overlapping Placket, Frayed Edge & Brass Button
+# ---------------------------------------------------------------------------
+def build_denim_cuff(side, level):
+    """
+    Both cuffs extend right up to the base of the palm (y_start = +0.004 m) to hide
+    the wrist join as in H3-H5 (kit/03 line 117).
+    On the left wrist, the dorsal cuff lip gently arches back (~-0.008 m) and lifts
+    slightly over the proximal watch case/strap so the watch sits right at the cuff's
+    edge (kit/02 line 133): covered/partially covered in H3-H5 poses, clearly readable
+    when the wrist is turned toward the face, with zero mesh clipping!
+    """
+    t = 1.0 if side == "left" else -1.0
+    y_start_base = -0.001  # right at base of palm -> web-to-cuff ~88 mm matching H3!
+    cuff_len = 0.048       # 48 mm tall denim jacket cuff band (matching H3/H4)
+    sleeve_end = -0.285
+
+    segs_u = 56 if level == "film" else 28
+    rings_cuff = 12 if level == "film" else 6
+    rings_sleeve = 30 if level == "film" else 14
+
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.new("UVMap")
+
+    # Profile stations: (dy_from_start, rx, rz, v_uv, region)
+    # region: "inner" | "lip" | "cuff" | "seam" | "sleeve"
+    profile = [
+        # 1. Inner cuff lining tucked 14 mm inside so opening has real thick cloth wall
+        (-0.015, 0.0330, 0.0210, 0.001, "inner"),
+        (-0.003, 0.0365, 0.0235, 0.004, "inner"),
+        # 2. Softly rolled / turned outer top cuff edge (H3 soft cloth edge, NOT hard cylinder!)
+        (0.0012, 0.0398, 0.0268, 0.007, "lip"),
+        (0.0002, 0.0422, 0.0288, 0.011, "lip"),
+        (-0.0022, 0.0434, 0.0298, 0.015, "lip"),
+    ]
+    # 3. Turned denim cuff band (soft pillowed band slightly flared toward the turned lower hem)
+    for k in range(1, rings_cuff + 1):
+        u = k / float(rings_cuff)
+        dy = -0.003 - u * (cuff_len - 0.003)
+        # Soft cloth fullness + gentle outward flare at the turned lower band edge (matching H3!)
+        bulge = math.sin(u * math.pi) * 0.0014 + (u ** 2.2) * 0.0022
+        rx = 0.0430 + bulge
+        rz = 0.0294 + bulge
+        v_uv = 0.016 + u * 0.170
+        profile.append((dy, rx, rz, v_uv, "cuff"))
+
+    # 4. Soft turned lower cuff edge overhanging the sleeve seam (real rolled denim lip + tuck!)
+    profile.append((-cuff_len - 0.0018, 0.0456, 0.0320, 0.188, "seam"))
+    profile.append((-cuff_len - 0.0038, 0.0442, 0.0306, 0.192, "seam"))
+    profile.append((-cuff_len - 0.0045, 0.0394, 0.0264, 0.196, "seam"))
+    profile.append((-cuff_len - 0.0075, 0.0408, 0.0280, 0.204, "sleeve"))
+
+    # 5. Main forearm sleeve with rich sculpted gathers & diagonal denim wrinkles (matching H3!)
+    y_seam_abs = abs(y_start_base - cuff_len - 0.0075)
+    sleeve_span = abs(sleeve_end) - y_seam_abs
+    for k in range(1, rings_sleeve + 1):
+        u = k / float(rings_sleeve)
+        dy = -cuff_len - 0.0075 - u * sleeve_span
+        rx = 0.0410 + 0.0150 * (u ** 0.85)
+        rz = 0.0282 + 0.0138 * (u ** 0.85)
+        v_uv = 0.206 + u * 0.794
+        profile.append((dy, rx, rz, v_uv, "sleeve"))
+
+    # Place u=0.50 placket & brass tack button on thumb-side front (angled 32 deg toward palm)
+    # so the brass cuff button sits clearly in view on Open Palm (H3 Pose 1) AND Rest (H5)!
+    th_placket = -math.radians(32.0) if t > 0 else (math.pi + math.radians(32.0))
+
+    ring_verts = []
+    for idx_r, (dy, rx, rz, v_uv, region) in enumerate(profile):
+        rv = []
+        for s in range(segs_u + 1):
+            u_frac = s / float(segs_u)
+            th = (u_frac - 0.5) * 2.0 * math.pi + th_placket
+            cx = math.cos(th)
+            cz = math.sin(th)
+
+            y_local = y_start_base + dy
+            rad_x = rx
+            rad_z = rz
+
+            # Left cuff: smoothly drape over the proximal watch strap/case on the dorsal side (cz > 0)
+            # without clipping the watch dial or bezel!
+            if side == "left" and cz > 0.0:
+                dorsal_w = cz ** 1.6  # peaks at top dorsal center (cz = +1)
+                # Arch dorsal lip slightly back (-11 mm at peak) so watch sits right at the cuff edge
+                cuff_fade_y = max(0.0, 1.0 - max(0.0, -dy) / 0.085)
+                y_local -= 0.0110 * dorsal_w * cuff_fade_y
+                # Lift cuff radially over the watch strap/back bezel (+4.2 mm at cuff lip)
+                if region in ("lip", "cuff", "seam"):
+                    rad_z += 0.0044 * dorsal_w
+                    rad_x += 0.0018 * dorsal_w
+                elif region == "inner":
+                    rad_z += 0.0038 * dorsal_w
+
+            # Real sculpted 3D geometry for the turned cuff band, soft edges, placket overlap & sleeve wrinkles
+            fold = 0.0
+            if region == "lip":
+                # Soft organic cloth undulation along the rolled top cuff edge
+                y_local += math.sin(th * 5.0 + 0.7) * 0.0011 + math.cos(th * 11.0) * 0.00045
+                fold += math.sin(th * 4.0 + 0.4) * 0.0009 + math.cos(th * 9.0) * 0.00045
+            if region in ("lip", "cuff", "seam"):
+                # Subtle organic cloth softness around the turned cuff band (breaks rigid cylinder look!)
+                fold += math.sin(th * 3.0 + dy * 28.0 + 0.6) * 0.0009 + math.cos(th * 5.0 - dy * 18.0) * 0.0005
+                if region == "seam":
+                    y_local += math.sin(th * 4.0 + 1.1) * 0.0010 + math.cos(th * 7.0) * 0.0005
+                # Asymmetric overlapping 3D cuff placket flap centered around u = 0.50 (outer wrist)
+                if 0.462 <= u_frac <= 0.548:
+                    if u_frac < 0.474:
+                        step = (u_frac - 0.462) / 0.012
+                        fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+                    elif u_frac <= 0.532:
+                        fold += 0.0028
+                    else:
+                        step = 1.0 - (u_frac - 0.532) / 0.016
+                        fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
+            elif region == "sleeve":
+                sl_t = max(0.0, (v_uv - 0.20) / 0.80)
+                # Pronounced H3 cloth gathers tucked into the cuff seam + strong diagonal denim sleeve wrinkles!
+                gather = math.exp(-sl_t / 0.22) * (math.sin(th * 5.0 + 0.5) * 0.0026 + math.cos(th * 8.0 - 0.3) * 0.0015)
+                diag1 = math.sin(th * 2.0 + sl_t * 14.0 + 0.4) * 0.0046 * (0.35 + 0.65 * sl_t)
+                diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032 * (0.30 + 0.70 * sl_t)
+                cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * (0.35 + 0.65 * math.sin(sl_t * math.pi))
+                fold += gather + diag1 + diag2 + cross_f
+
+            x = cx * (rad_x + fold)
+            z = cz * (rad_z + fold) - 0.002
+            rv.append((bm.verts.new(Vector((x, y_local, z))), u_frac, v_uv))
+        ring_verts.append(rv)
+
+    for i in range(len(ring_verts) - 1):
+        rA, rB = ring_verts[i], ring_verts[i + 1]
+        for s in range(segs_u):
+            v0, u0, va = rA[s]
+            v1, u1, _ = rA[s + 1]
+            v2, u2, vb = rB[s + 1]
+            v3, u3, _ = rB[s]
+            f = bm.faces.new((v0, v1, v2, v3))
+            uvs = [(u0, va), (u1, va), (u2, vb), (u3, vb)]
+            for loop, uv in zip(f.loops, uvs):
+                loop[uv_layer].uv = uv
+
+    # Cap back end of forearm sleeve cleanly (far off-camera)
+    back_ring = [v for v, _, _ in ring_verts[-1][:-1]]
+    bm.faces.new(list(reversed(back_ring)))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(f"{side}_denim_cuff_mesh")
+    bm.to_mesh(mesh)
+    bm.free()
+
+    cuff_obj = bpy.data.objects.new(f"{side}_denim_cuff", mesh)
+    bpy.context.collection.objects.link(cuff_obj)
+    for p in cuff_obj.data.polygons:
+        p.use_smooth = True
+
+    vg = cuff_obj.vertex_groups.new(name="wrist")
+    vg.add(list(range(len(cuff_obj.data.vertices))), 1.0, "REPLACE")
+
+    # Antique Brass Tack Button seated on the raised outer-wrist cuff placket (H3 & H4)
+    bm_btn = bmesh.new()
+    btn_r = 0.0060  # 12 mm denim jacket tack button
+    btn_h = 0.0028
+    btn_segs = 22 if level == "film" else 12
+    # Main flanged disc
+    bmesh.ops.create_cone(
+        bm_btn,
+        cap_ends=True,
+        cap_tris=False,
+        segments=btn_segs,
+        radius1=btn_r,
+        radius2=btn_r * 0.94,
+        depth=btn_h,
+    )
+    # Raised outer rim + slight center tack dimple (authentic denim button detail)
+    add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.42), (btn_r * 0.84, btn_r * 0.84, 0.0012), u_segs=btn_segs, v_segs=8)
+    add_ellipsoid_bm(bm_btn, (0.0, 0.0, btn_h * 0.56), (btn_r * 0.30, btn_r * 0.30, 0.0008), u_segs=btn_segs, v_segs=6)
+    cx_b, cz_b = math.cos(th_placket), math.sin(th_placket)
+    rx_b, rz_b = 0.0468, 0.0332
+    btn_pos = Vector((cx_b * rx_b, y_start_base - 0.024, cz_b * rz_b - 0.002))
+    btn_nrm = Vector((cx_b / rx_b, 0.0, cz_b / rz_b)).normalized()
+    M_btn = Matrix.Translation(btn_pos) @ btn_nrm.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    bmesh.ops.transform(bm_btn, matrix=M_btn, verts=bm_btn.verts)
+    bmesh.ops.recalc_face_normals(bm_btn, faces=bm_btn.faces)
+
+    btn_mesh = bpy.data.meshes.new(f"{side}_cuff_button_mesh")
+    bm_btn.to_mesh(btn_mesh)
+    bm_btn.free()
+    btn_obj = bpy.data.objects.new(f"{side}_cuff_button", btn_mesh)
+    bpy.context.collection.objects.link(btn_obj)
+    for p in btn_obj.data.polygons:
+        p.use_smooth = True
+    vg_b = btn_obj.vertex_groups.new(name="wrist")
+    vg_b.add(list(range(len(btn_obj.data.vertices))), 1.0, "REPLACE")
+
+    return cuff_obj, btn_obj
+
+
+# ---------------------------------------------------------------------------
+# Build 1980s Wristwatch Seated Right at the Left Cuff Edge
+# ---------------------------------------------------------------------------
+def build_wristwatch(level):
+    """
+    Keep the approved watch design (round cream dial, brass case, dark leather strap),
+    now seated right at the left cuff's edge (WATCH_CENTER_B = [0, 0.001, 0.0175]):
+    - Proximal lug/strap tucks cleanly under the lifted dorsal cuff lip (zero clipping);
+    - Covered/partially covered in H3-H5 poses, clearly readable when wrist is turned to face!
+    """
+    wc = WATCH_CENTER_B
+    segs = 32 if level == "film" else 18
+
+    # 1. Dark Leather Strap wrapping cleanly around the clay wrist at y_b = wc[1]
+    bm_s = bmesh.new()
+    uv_s = bm_s.loops.layers.uv.new("UVMap")
+    strap_w = 0.0175
+    strap_t = 0.0030
+    rx_in, rz_in = 0.0345, 0.0195
+    rx_out, rz_out = rx_in + strap_t, rz_in + strap_t
+    z_off = -0.002
+    s_segs = 36 if level == "film" else 20
+
+    rings = []
+    for k in range(s_segs + 1):
+        u = k / float(s_segs)
+        th = u * 2.0 * math.pi
+        ct, st = math.cos(th), math.sin(th)
+        pts = [
+            Vector((ct * rx_in, wc[1] - strap_w * 0.5, st * rz_in + z_off)),
+            Vector((ct * rx_out, wc[1] - strap_w * 0.5, st * rz_out + z_off)),
+            Vector((ct * rx_out, wc[1] + strap_w * 0.5, st * rz_out + z_off)),
+            Vector((ct * rx_in, wc[1] + strap_w * 0.5, st * rz_in + z_off)),
+        ]
+        rings.append(([bm_s.verts.new(p) for p in pts], u))
+
+    for k in range(s_segs):
+        rA, uA = rings[k]
+        rB, uB = rings[k + 1]
+        for j in range(4):
+            jn = (j + 1) % 4
+            f = bm_s.faces.new((rA[j], rA[jn], rB[jn], rB[j]))
+            v0, v1 = j * 0.25, (j + 1) * 0.25
+            for loop, uv in zip(f.loops, [(uA, v0), (uA, v1), (uB, v1), (uB, v0)]):
+                loop[uv_s].uv = uv
+    bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces)
+    strap_mesh = bpy.data.meshes.new("left_watch_strap_mesh")
+    bm_s.to_mesh(strap_mesh)
+    bm_s.free()
+    strap_obj = bpy.data.objects.new("left_watch_strap", strap_mesh)
+    bpy.context.collection.objects.link(strap_obj)
+    for p in strap_obj.data.polygons:
+        p.use_smooth = True
+    vg = strap_obj.vertex_groups.new(name="wrist")
+    vg.add(list(range(len(strap_obj.data.vertices))), 1.0, "REPLACE")
+
+    # 2. Round Brass Watch Case, Bezel, Lugs, Crown, and Buckle
+    bm_c = bmesh.new()
+    case_r = 0.0158  # 31.6 mm classic 1980s wristwatch diameter
+    case_h = 0.0072
+    bmesh.ops.create_cone(
+        bm_c,
+        cap_ends=True,
+        cap_tris=False,
+        segments=segs,
+        radius1=case_r * 0.96,
+        radius2=case_r,
+        depth=case_h,
+        matrix=Matrix.Translation(Vector((wc[0], wc[1], wc[2]))),
+    )
+    bezel_z = wc[2] + case_h * 0.5
+    bez_r_out = case_r * 0.99
+    bez_r_in = case_r * 0.84
+    bez_h = 0.0014
+    bez_rings = []
+    for k in range(segs):
+        th = (k / float(segs)) * 2.0 * math.pi
+        ct, st = math.cos(th), math.sin(th)
+        bez_rings.append([
+            bm_c.verts.new(Vector((wc[0] + ct * bez_r_out, wc[1] + st * bez_r_out, bezel_z - 0.0005))),
+            bm_c.verts.new(Vector((wc[0] + ct * bez_r_out, wc[1] + st * bez_r_out, bezel_z + bez_h * 0.7))),
+            bm_c.verts.new(Vector((wc[0] + ct * bez_r_in, wc[1] + st * bez_r_in, bezel_z + bez_h))),
+            bm_c.verts.new(Vector((wc[0] + ct * bez_r_in, wc[1] + st * bez_r_in, bezel_z - 0.0005))),
+        ])
+    for k in range(segs):
+        rA = bez_rings[k]
+        rB = bez_rings[(k + 1) % segs]
+        for j in range(4):
+            jn = (j + 1) % 4
+            bm_c.faces.new((rA[j], rB[j], rB[jn], rA[jn]))
+
+    # 4 watch lugs connecting case to leather strap along +/-X
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            M_lug = Matrix.Translation(Vector((wc[0] + sx * (case_r + 0.0020), wc[1] + sy * 0.0086, wc[2] - 0.0012)))
+            M_lug = M_lug @ Matrix.Diagonal((0.0060, 0.0030, 0.0044, 1.0))
+            bmesh.ops.create_cube(bm_c, size=1.0, matrix=M_lug)
+
+    # Crown on the +Y (finger-side) edge of the watch case
+    M_crown = Matrix.Translation(Vector((wc[0], wc[1] + case_r + 0.0018, wc[2]))) @ Euler((math.pi * 0.5, 0.0, 0.0), "XYZ").to_matrix().to_4x4()
+    bmesh.ops.create_cone(bm_c, cap_ends=True, cap_tris=False, segments=14, radius1=0.0024, radius2=0.0024, depth=0.0032, matrix=M_crown)
+
+    # Small brass buckle on underside of wrist (-Z, tucked inside cuff)
+    M_buck = Matrix.Translation(Vector((wc[0], wc[1], z_off - rz_out - 0.0010))) @ Matrix.Diagonal((0.011, strap_w + 0.003, 0.0028, 1.0))
+    bmesh.ops.create_cube(bm_c, size=1.0, matrix=M_buck)
+
+    bmesh.ops.recalc_face_normals(bm_c, faces=bm_c.faces)
+    case_mesh = bpy.data.meshes.new("left_watch_case_mesh")
+    bm_c.to_mesh(case_mesh)
+    bm_c.free()
+    case_obj = bpy.data.objects.new("left_watch_case", case_mesh)
+    bpy.context.collection.objects.link(case_obj)
+    for p in case_obj.data.polygons:
+        p.use_smooth = True
+    vg_c = case_obj.vertex_groups.new(name="wrist")
+    vg_c.add(list(range(len(case_obj.data.vertices))), 1.0, "REPLACE")
+
+    # 3. Round Cream Watch Dial Disc (12 o'clock oriented toward -X so upright when turned to face)
+    bm_d = bmesh.new()
+    uv_d = bm_d.loops.layers.uv.new("UVMap")
+    dial_r = case_r * 0.86
+    dial_z = bezel_z + 0.0003
+    v_center = bm_d.verts.new(Vector((wc[0], wc[1], dial_z + 0.0004)))
+    ring_d = []
+    for k in range(segs):
+        th = (k / float(segs)) * 2.0 * math.pi
+        ct, st = math.cos(th), math.sin(th)
+        ring_d.append((bm_d.verts.new(Vector((wc[0] + ct * dial_r, wc[1] + st * dial_r, dial_z))), ct, st))
+    for k in range(segs):
+        v1, c1, s1 = ring_d[k]
+        v2, c2, s2 = ring_d[(k + 1) % segs]
+        f = bm_d.faces.new((v_center, v1, v2))
+        uv_pts = [
+            (0.5, 0.5),
+            (0.5 + s1 * 0.48, 0.5 - c1 * 0.48),
+            (0.5 + s2 * 0.48, 0.5 - c2 * 0.48),
+        ]
+        for loop, uv in zip(f.loops, uv_pts):
+            loop[uv_d].uv = uv
+    bmesh.ops.recalc_face_normals(bm_d, faces=bm_d.faces)
+    dial_mesh = bpy.data.meshes.new("left_watch_dial_mesh")
+    bm_d.to_mesh(dial_mesh)
+    bm_d.free()
+    dial_obj = bpy.data.objects.new("left_watch_dial", dial_mesh)
+    bpy.context.collection.objects.link(dial_obj)
+    for p in dial_obj.data.polygons:
+        p.use_smooth = True
+    vg_d = dial_obj.vertex_groups.new(name="wrist")
+    vg_d.add(list(range(len(dial_obj.data.vertices))), 1.0, "REPLACE")
+
+    return strap_obj, case_obj, dial_obj
+
+
+# ---------------------------------------------------------------------------
+# Build 25-Joint Armature Matching src/hands/skeleton.ts
+# ---------------------------------------------------------------------------
+def build_armature(side, joints):
+    arm_data = bpy.data.armatures.new(f"{side}_hand_armature")
+    arm_obj = bpy.data.objects.new(f"{side}_hand_rig", arm_data)
+    bpy.context.collection.objects.link(arm_obj)
+    bpy.context.view_layer.objects.active = arm_obj
+    arm_obj.select_set(True)
+    bpy.ops.object.mode_set(mode="EDIT")
+    eb = arm_data.edit_bones
+
+    def add_bone(name, head, tail, parent_name=None, roll_ref=None):
+        b = eb.new(name)
+        b.head = Vector(head)
+        b.tail = Vector(tail)
+        if parent_name:
+            b.parent = eb[parent_name]
+            b.use_connect = False
+        if roll_ref is not None:
+            b.align_roll(Vector(roll_ref))
+        return b
+
+    add_bone("wrist", joints["wrist"], [0.0, 0.030, 0.0], None, roll_ref=(0.0, 0.0, 1.0))
+
+    t = 1.0 if side == "left" else -1.0
+    th_up = unit([t * 0.42, -0.18, 0.89])
+    th0, th1, th2, th3 = (
+        joints["thumb-metacarpal"],
+        joints["thumb-phalanx-proximal"],
+        joints["thumb-phalanx-distal"],
+        joints["thumb-tip"],
+    )
+    th_dir = unit(th3 - th2)
+    add_bone("thumb-metacarpal", th0, th1, "wrist", roll_ref=th_up)
+    add_bone("thumb-phalanx-proximal", th1, th2, "thumb-metacarpal", roll_ref=th_up)
+    add_bone("thumb-phalanx-distal", th2, th3, "thumb-phalanx-proximal", roll_ref=th_up)
+    add_bone("thumb-tip", th3, th3 + th_dir * 0.012, "thumb-phalanx-distal", roll_ref=th_up)
+
+    for fname in FINGER_NAMES:
+        p0 = joints[f"{fname}-metacarpal"]
+        p1 = joints[f"{fname}-phalanx-proximal"]
+        p2 = joints[f"{fname}-phalanx-intermediate"]
+        p3 = joints[f"{fname}-phalanx-distal"]
+        p4 = joints[f"{fname}-tip"]
+        add_bone(f"{fname}-metacarpal", p0, p1, "wrist", roll_ref=(0.0, 0.0, 1.0))
+        add_bone(f"{fname}-phalanx-proximal", p1, p2, f"{fname}-metacarpal", roll_ref=(0.0, 0.0, 1.0))
+        add_bone(f"{fname}-phalanx-intermediate", p2, p3, f"{fname}-phalanx-proximal", roll_ref=(0.0, 0.0, 1.0))
+        add_bone(f"{fname}-phalanx-distal", p3, p4, f"{fname}-phalanx-intermediate", roll_ref=(0.0, 0.0, 1.0))
+        add_bone(f"{fname}-tip", p4, p4 + np.array([0.0, 0.012, 0.0]), f"{fname}-phalanx-distal", roll_ref=(0.0, 0.0, 1.0))
+
+    bpy.ops.object.mode_set(mode="OBJECT")
+    arm_obj.select_set(False)
+    return arm_obj
+
+
+# ---------------------------------------------------------------------------
+# Smooth Voronoi-Separated Skin Weights (Zero Cross-Finger Bleeding)
+# ---------------------------------------------------------------------------
+def seg_closest(pts, a, b):
+    ab = b - a
+    l2 = float(np.dot(ab, ab))
+    if l2 < 1e-12:
+        return np.zeros(len(pts)), np.linalg.norm(pts - a, axis=1)
+    u = np.clip(np.sum((pts - a) * ab, axis=1) / l2, 0.0, 1.0)
+    proj = a + u[:, None] * ab
+    return u, np.linalg.norm(pts - proj, axis=1)
+
+
+def assign_clay_weights(clay_obj, side, joints):
+    t = 1.0 if side == "left" else -1.0
+    verts = clay_obj.data.vertices
+    n_v = len(verts)
+    co = np.empty(n_v * 3, dtype=np.float64)
+    verts.foreach_get("co", co)
+    co = co.reshape((n_v, 3))
+
+    vgs = {}
+    for bname in joints.keys():
+        vgs[bname] = clay_obj.vertex_groups.new(name=bname)
+
+    f_chains = []
+    for i, fname in enumerate(FINGER_NAMES):
+        f_chains.append((
+            fname,
+            joints[f"{fname}-metacarpal"],
+            joints[f"{fname}-phalanx-proximal"],
+            joints[f"{fname}-phalanx-intermediate"],
+            joints[f"{fname}-phalanx-distal"],
+            joints[f"{fname}-tip"],
+        ))
+    th0 = joints["thumb-metacarpal"]
+    th1 = joints["thumb-phalanx-proximal"]
+    th2 = joints["thumb-phalanx-distal"]
+    th3 = joints["thumb-tip"]
+
+    digit_dists = np.full((n_v, 5), 1e9, dtype=np.float64)
+    _, d_t0 = seg_closest(co, th0, th1)
+    _, d_t1 = seg_closest(co, th1, th2)
+    _, d_t2 = seg_closest(co, th2, th3)
+    digit_dists[:, 0] = np.minimum(d_t0, np.minimum(d_t1, d_t2))
+
+    for fi, (_, _, p1, p2, p3, p4) in enumerate(f_chains):
+        # Match fanned finger mesh centerlines so Voronoi boundary stays cleanly in the air gap
+        # between adjacent fingers (guarantees ZERO cross-finger triangles!)
+        fx = t * FINGER_FAN_X[fi]
+        q1 = p1
+        q2 = p2 + np.array([fx * (0.33 ** 0.90), 0.0, 0.0])
+        q3 = p3 + np.array([fx * (0.67 ** 0.90), 0.0, 0.0])
+        q4 = p4 + np.array([fx, 0.0, 0.0])
+        _, d1 = seg_closest(co, q1, q2)
+        _, d2 = seg_closest(co, q2, q3)
+        _, d3 = seg_closest(co, q3, q4)
+        digit_dists[:, fi + 1] = np.minimum(d1, np.minimum(d2, d3))
+
+    nearest_digit = np.argmin(digit_dists, axis=1)
+
+    def smoothstep(e0, e1, x):
+        s = max(0.0, min(1.0, (x - e0) / (e1 - e0)))
+        return s * s * (3.0 - 2.0 * s)
+
+    for vi in range(n_v):
+        p = co[vi]
+        y = p[1]
+        d_idx = int(nearest_digit[vi])
+
+        if y < 0.012:
+            vgs["wrist"].add([vi], 1.0, "REPLACE")
+            continue
+
+        if d_idx == 0 and (digit_dists[vi, 0] < 0.032) and (p[0] * t > 0.014):
+            ax = unit(th3 - th0)
+            s = float(np.dot(p - th0, ax))
+            l0 = float(np.linalg.norm(th1 - th0))
+            l1 = l0 + float(np.linalg.norm(th2 - th1))
+
+            w_wrist = 1.0 - smoothstep(-0.006, 0.022, s)
+            w_tmeta = (1.0 - w_wrist) * (1.0 - smoothstep(l0 - 0.009, l0 + 0.009, s))
+            w_tprox = smoothstep(l0 - 0.009, l0 + 0.009, s) * (1.0 - smoothstep(l1 - 0.008, l1 + 0.008, s))
+            w_tdist = smoothstep(l1 - 0.008, l1 + 0.008, s)
+            weights = [
+                ("wrist", w_wrist),
+                ("thumb-metacarpal", w_tmeta),
+                ("thumb-phalanx-proximal", w_tprox),
+                ("thumb-phalanx-distal", w_tdist),
+            ]
+        elif y > abs(HAND["knuckleZ"]) + 0.002 and d_idx >= 1:
+            fname, p0, p1, p2, p3, p4 = f_chains[d_idx - 1]
+            y_mcp = p1[1]
+            y_pip = p2[1]
+            y_dip = p3[1]
+            b0 = max(0.012, y_pip - y_mcp)
+            b1 = max(0.008, y_dip - y_pip)
+            mcp_s = y_mcp + min(0.011, b0 * 0.42)
+            mcp_e = y_mcp + min(0.025, b0 * 0.85)
+            r_pip = min(0.007, b0 * 0.32)
+            r_dip = min(0.006, b1 * 0.35)
+            w_wrist = 1.0 - smoothstep(mcp_s, mcp_e, y)
+            w_prox = smoothstep(mcp_s, mcp_e, y) * (1.0 - smoothstep(y_pip - r_pip, y_pip + r_pip, y))
+            w_mid = smoothstep(y_pip - r_pip, y_pip + r_pip, y) * (1.0 - smoothstep(y_dip - r_dip, y_dip + r_dip, y))
+            w_dist = smoothstep(y_dip - r_dip, y_dip + r_dip, y)
+            weights = [
+                ("wrist", w_wrist),
+                (f"{fname}-phalanx-proximal", w_prox),
+                (f"{fname}-phalanx-intermediate", w_mid),
+                (f"{fname}-phalanx-distal", w_dist),
+            ]
+        else:
+            if p[0] * t > 0.018 and digit_dists[vi, 0] < 0.024:
+                wt = 0.35 * (1.0 - smoothstep(0.012, 0.024, digit_dists[vi, 0]))
+                weights = [("wrist", 1.0 - wt), ("thumb-metacarpal", wt)]
+            else:
+                weights = [("wrist", 1.0)]
+
+        total = sum(w for _, w in weights if w > 1e-4)
+        if total <= 1e-6:
+            vgs["wrist"].add([vi], 1.0, "REPLACE")
+        else:
+            for bname, w in weights:
+                if w > 1e-4:
+                    vgs[bname].add([vi], w / total, "REPLACE")
+
+
+# ---------------------------------------------------------------------------
+# Skinning Verification (0 warnings guarantee)
+# ---------------------------------------------------------------------------
+def verify_skinning(mesh_objs, arm_obj):
+    bone_names = set(b.name for b in arm_obj.data.bones)
+    warnings = []
+    for obj in mesh_objs:
+        vg_names = {vg.index: vg.name for vg in obj.vertex_groups}
+        for v in obj.data.vertices:
+            if len(v.groups) == 0:
+                warnings.append(f"{obj.name}: vert {v.index} unweighted")
+                break
+            if len(v.groups) > 4:
+                warnings.append(f"{obj.name}: vert {v.index} has {len(v.groups)} > 4 weights")
+                break
+            wsum = 0.0
+            for g in v.groups:
+                if vg_names.get(g.group) not in bone_names:
+                    warnings.append(f"{obj.name}: unknown bone {vg_names.get(g.group)}")
+                    break
+                wsum += g.weight
+            if abs(wsum - 1.0) > 1e-3:
+                warnings.append(f"{obj.name}: vert {v.index} weight sum {wsum:.4f} != 1.0")
+                break
+    return warnings
+
+
+# ---------------------------------------------------------------------------
+# Assemble & Export One Hand GLB
+# ---------------------------------------------------------------------------
+def build_and_export_hand(side, level, tex_paths):
+    t0 = time.time()
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+    mats = make_materials(tex_paths)
+    joints = joint_positions_blender(side)
+    arm_obj = build_armature(side, joints)
+
+    clay_obj = build_clay_hand_mesh(side, joints, level)
+    clay_obj.data.materials.append(mats["clay"])
+    assign_clay_weights(clay_obj, side, joints)
+
+    nails_obj = build_fingernails(side, joints, level)
+    nails_obj.data.materials.append(mats["nail"])
+
+    cuff_obj, btn_obj = build_denim_cuff(side, level)
+    cuff_obj.data.materials.append(mats["denim"])
+    btn_obj.data.materials.append(mats["brass"])
+
+    mesh_objs = [clay_obj, nails_obj, cuff_obj, btn_obj]
+    if side == "left":
+        strap_obj, case_obj, dial_obj = build_wristwatch(level)
+        strap_obj.data.materials.append(mats["watch_leather"])
+        case_obj.data.materials.append(mats["watch_brass"])
+        dial_obj.data.materials.append(mats["watch_dial"])
+        mesh_objs.extend([strap_obj, case_obj, dial_obj])
+
+    skin_warnings = verify_skinning(mesh_objs, arm_obj)
+    if skin_warnings:
+        raise RuntimeError(f"Skinning warnings on {side}.{level}: {skin_warnings}")
+
+    for obj in mesh_objs:
+        obj.parent = arm_obj
+        mod = obj.modifiers.new("Armature", "ARMATURE")
+        mod.object = arm_obj
+
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    total_tris = 0
+    per_mesh = {}
+    for obj in mesh_objs:
+        ev = obj.evaluated_get(depsgraph)
+        m = ev.to_mesh()
+        m.calc_loop_triangles()
+        tris = len(m.loop_triangles)
+        total_tris += tris
+        per_mesh[obj.name] = {"verts": len(m.vertices), "tris": tris}
+        ev.to_mesh_clear()
+
+    out_glb = os.path.join(OUT_DIR, f"{side}-hand.{level}.glb")
+    bpy.ops.export_scene.gltf(
+        filepath=out_glb,
+        export_format="GLB",
+        export_yup=True,
+        export_skins=True,
+        export_all_influences=False,
+        export_materials="EXPORT",
+        export_image_format="AUTO",
+        export_texcoords=True,
+        export_normals=True,
+        export_animations=False,
+    )
+    size_bytes = os.path.getsize(out_glb)
+    elapsed = time.time() - t0
+    rec = {
+        "side": side,
+        "level": level,
+        "file": os.path.relpath(out_glb, ROOT),
+        "bytes": size_bytes,
+        "kb": round(size_bytes / 1024.0, 1),
+        "totalTris": total_tris,
+        "meshCount": len(mesh_objs),
+        "boneCount": len(arm_obj.data.bones),
+        "skinningWarnings": len(skin_warnings),
+        "perMesh": per_mesh,
+        "seconds": round(elapsed, 2),
+        "blender": bpy.app.version_string,
+    }
+    print(f"[hands] {side}.{level}: {total_tris} tris, {len(mesh_objs)} meshes, {len(arm_obj.data.bones)} bones, 0 skinning warnings, {rec['kb']} KB ({elapsed:.1f}s)")
+    return rec
+
+
+def main():
+    tex_paths = generate_textures(LEVEL)
+    sides = ["left", "right"] if SIDE_OPT == "both" else [SIDE_OPT]
+    records = []
+    for side in sides:
+        records.append(build_and_export_hand(side, LEVEL, tex_paths))
+    rec_path = os.path.join(OUT_DIR, f"build.{LEVEL}.json")
+    with open(rec_path, "w") as f:
+        json.dump({"level": LEVEL, "seed": SEED, "hands": records}, f, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

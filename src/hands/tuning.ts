@@ -28,6 +28,8 @@ export const handsTuning = {
   fanApproachMetresPerSecond: 0.15,
   /** kit/02-SUBJECT.md, Help: "two things to press and hold for a second". */
   watchHoldSeconds: 1,
+  /** Minimum gap between consecutive watch.help button taps, seconds (prevents fingertip tremble floods). */
+  watchTapAgainSeconds: 0.25,
   /** The fan faces a man when its faces point at his eyes this squarely (cosine). */
   facesMen: 0.5,
   /** A thing counts as laid down, not thrown, below this speed of the real hand, metres a second. */

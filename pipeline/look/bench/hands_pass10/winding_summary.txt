@@ -1,0 +1,24 @@
+public/models/hands/left-hand.film.glb :: left_cuff_button_mesh        tris=    612 signed_vol=+4.251696e-07 OUTWARD
+public/models/hands/left-hand.film.glb :: left_denim_cuff_mesh         tris=   5654 signed_vol=+1.488039e-03 OUTWARD
+public/models/hands/left-hand.film.glb :: left_hand_clay_mesh          tris= 133646 signed_vol=+3.671109e-04 OUTWARD
+public/models/hands/left-hand.film.glb :: left_hand_nails_mesh         tris=   1960 signed_vol=+5.321151e-07 OUTWARD
+public/models/hands/left-hand.film.glb :: left_watch_case_mesh         tris=    492 signed_vol=+6.753527e-06 OUTWARD
+public/models/hands/left-hand.film.glb :: left_watch_dial_mesh         tris=     32 signed_vol=+4.380063e-06 OUTWARD
+public/models/hands/left-hand.film.glb :: left_watch_strap_mesh        tris=    288 signed_vol=+9.353560e-06 OUTWARD
+public/models/hands/right-hand.film.glb :: right_cuff_button_mesh       tris=    612 signed_vol=+4.251696e-07 OUTWARD
+public/models/hands/right-hand.film.glb :: right_denim_cuff_mesh        tris=   5654 signed_vol=+1.484473e-03 OUTWARD
+public/models/hands/right-hand.film.glb :: right_hand_clay_mesh         tris= 133298 signed_vol=+3.667563e-04 OUTWARD
+public/models/hands/right-hand.film.glb :: right_hand_nails_mesh        tris=   1960 signed_vol=+5.321151e-07 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_cuff_button_mesh        tris=    332 signed_vol=+4.115794e-07 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_denim_cuff_mesh         tris=   1594 signed_vol=+1.476364e-03 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_hand_clay_mesh          tris=  45596 signed_vol=+3.665228e-04 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_hand_nails_mesh         tris=    820 signed_vol=+5.226566e-07 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_watch_case_mesh         tris=    324 signed_vol=+6.673840e-06 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_watch_dial_mesh         tris=     18 signed_vol=+4.319355e-06 OUTWARD
+public/models/hands/left-hand.rough.glb :: left_watch_strap_mesh        tris=    160 signed_vol=+9.247334e-06 OUTWARD
+public/models/hands/right-hand.rough.glb :: right_cuff_button_mesh       tris=    332 signed_vol=+4.115794e-07 OUTWARD
+public/models/hands/right-hand.rough.glb :: right_denim_cuff_mesh        tris=   1594 signed_vol=+1.472972e-03 OUTWARD
+public/models/hands/right-hand.rough.glb :: right_hand_clay_mesh         tris=  45634 signed_vol=+3.661943e-04 OUTWARD
+public/models/hands/right-hand.rough.glb :: right_hand_nails_mesh        tris=    820 signed_vol=+5.226566e-07 OUTWARD
+
+TOTAL: 22/22 meshes outward, negative signed-volume count = 0
