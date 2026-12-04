@@ -705,21 +705,27 @@
     230
    ],
    [
+    109,
+    114,
+    -8,
+    232
+   ],
+   [
     106,
     114.5,
-    -7.4,
+    -6.5,
     234
    ],
    [
-    101,
-    116.5,
-    -3,
-    238
+    104.5,
+    115.5,
+    56,
+    236.5
    ],
    [
     97,
     118.5,
-    55,
+    58,
     240
    ],
    [
@@ -849,22 +855,16 @@
     272
    ],
    [
-    -158,
-    128,
-    103,
-    271
-   ],
-   [
-    -168,
+    -156,
     118,
-    108,
-    266
+    112,
+    262
    ],
    [
-    -174,
+    -160,
     100,
-    125,
-    255
+    128,
+    250
    ]
   ],
   "squareTop": 2.5,
@@ -877,141 +877,180 @@
    "locks": [
     {
      "root": [
-      -34,
-      108
+      -33.3,
+      117
      ],
      "tip": [
-      -90,
-      82
+      -74,
+      85
      ],
-     "width": 15,
-     "bend": -5,
+     "width": 14,
+     "bend": -4,
      "layer": 0
     },
     {
      "root": [
-      -28,
-      110
-     ],
-     "tip": [
-      -80,
-      74
-     ],
-     "width": 16,
-     "bend": -5,
-     "layer": 1
-    },
-    {
-     "root": [
-      -21,
-      110
-     ],
-     "tip": [
-      -66,
-      77
-     ],
-     "width": 16,
-     "bend": -4,
-     "layer": 2
-    },
-    {
-     "root": [
-      -14,
-      110
+      -22.5,
+      117
      ],
      "tip": [
       -50,
+      82
+     ],
+     "width": 14,
+     "bend": -4,
+     "layer": 0
+    },
+    {
+     "root": [
+      -11.2,
+      117
+     ],
+     "tip": [
+      -25,
+      84
+     ],
+     "width": 14,
+     "bend": -4,
+     "layer": 0
+    },
+    {
+     "root": [
+      0.9,
+      117
+     ],
+     "tip": [
+      2,
+      81
+     ],
+     "width": 14,
+     "bend": 4,
+     "layer": 0
+    },
+    {
+     "root": [
+      12.2,
+      117
+     ],
+     "tip": [
+      27,
+      84
+     ],
+     "width": 14,
+     "bend": 4,
+     "layer": 0
+    },
+    {
+     "root": [
+      23.4,
+      117
+     ],
+     "tip": [
+      52,
+      83
+     ],
+     "width": 14,
+     "bend": 4,
+     "layer": 0
+    },
+    {
+     "root": [
+      34.2,
+      117
+     ],
+     "tip": [
+      76,
+      86
+     ],
+     "width": 14,
+     "bend": 4,
+     "layer": 0
+    },
+    {
+     "root": [
+      -32.7,
+      118
+     ],
+     "tip": [
+      -86,
+      80
+     ],
+     "width": 16,
+     "bend": -5,
+     "layer": 1
+    },
+    {
+     "root": [
+      -23.6,
+      118
+     ],
+     "tip": [
+      -62,
       72
      ],
      "width": 16,
-     "bend": -4,
+     "bend": -5,
+     "layer": 2
+    },
+    {
+     "root": [
+      -14.4,
+      118
+     ],
+     "tip": [
+      -38,
+      76
+     ],
+     "width": 16,
+     "bend": -5,
      "layer": 1
     },
     {
      "root": [
-      -8,
-      110
+      -4.6,
+      118
      ],
      "tip": [
-      -33,
-      75
-     ],
-     "width": 15,
-     "bend": -3,
-     "layer": 2
-    },
-    {
-     "root": [
-      -2,
-      110
-     ],
-     "tip": [
-      -10,
-      71
+      -12,
+      68
      ],
      "width": 16,
-     "bend": -2,
-     "layer": 3
-    },
-    {
-     "root": [
-      4,
-      110
-     ],
-     "tip": [
-      13,
-      76
-     ],
-     "width": 15,
-     "bend": 2,
+     "bend": -5,
      "layer": 2
     },
     {
      "root": [
-      10,
-      110
+      5.3,
+      118
      ],
      "tip": [
-      31,
+      14,
+      75
+     ],
+     "width": 16,
+     "bend": 5,
+     "layer": 1
+    },
+    {
+     "root": [
+      15.2,
+      118
+     ],
+     "tip": [
+      40,
       70
      ],
      "width": 16,
-     "bend": 3,
-     "layer": 3
-    },
-    {
-     "root": [
-      16,
-      110
-     ],
-     "tip": [
-      50,
-      74
-     ],
-     "width": 16,
-     "bend": 4,
-     "layer": 1
-    },
-    {
-     "root": [
-      22,
-      110
-     ],
-     "tip": [
-      66,
-      77
-     ],
-     "width": 16,
-     "bend": 4,
+     "bend": 5,
      "layer": 2
     },
     {
      "root": [
-      28,
-      110
+      24.3,
+      118
      ],
      "tip": [
-      81,
+      64,
       75
      ],
      "width": 16,
@@ -1020,25 +1059,25 @@
     },
     {
      "root": [
-      34,
-      108
+      33.4,
+      118
      ],
      "tip": [
-      92,
-      83
+      88,
+      81
      ],
-     "width": 15,
+     "width": 16,
      "bend": 5,
-     "layer": 0
+     "layer": 2
     }
    ],
    "liftRootMm": 9,
    "liftTipMm": 1.2,
-   "layerMm": 1.3,
-   "thick": 3.0,
-   "groove": 0.25,
+   "layerMm": 1.5,
+   "thick": 3.6,
+   "groove": 0.3,
    "strands": 2,
-   "pointed": 4.0,
+   "pointed": 2.6,
    "tileAcrossMm": 22
   },
   "ear": {
@@ -1067,7 +1106,7 @@
    "lowMm": -36,
    "growPerMm": 0.3
   },
-  "rollFromMm": 96,
+  "rollFromMm": 104,
   "dome": [
    [
     0.72,
@@ -1086,11 +1125,11 @@
   "hairline": [
    [
     62,
-    97
+    105
    ],
    [
     68,
-    90
+    98
    ],
    [
     66,
@@ -1226,7 +1265,36 @@
     ]
    ]
   },
-  "relaxAfterLayingRounds": 10
+  "relaxAfterLayingRounds": 10,
+  "tips": {
+   "note": "pointed locks at the lower edge of the mullet: count of them from one side of the neck round the back to the other (fromDeg is where the first sits, 0 = beside the neck, 90 = middle of the back); each starts sunkMm inside the lump at rootZ, hangs lengthMm (x0.75..1.15), kicks outward by flare at its point (more beside the neck than at the back), is widthMm wide and thickMm thick and narrows to a point late (pointed)",
+   "seed": 11,
+   "count": {
+    "film": 30,
+    "rough": 12
+   },
+   "grid": {
+    "film": [
+     8,
+     6
+    ],
+    "rough": [
+     4,
+     4
+    ]
+   },
+   "fromDeg": 8,
+   "rootZ": -128,
+   "lengthMm": 40,
+   "flareBackMm": 12,
+   "flareSideMm": 22,
+   "swayMm": 5,
+   "widthMm": 26,
+   "thickMm": 11,
+   "sunkMm": 6,
+   "pointed": 4.0,
+   "tileAcrossMm": 30
+  }
  },
  "eye": {
   "pupilDeg": 11,
@@ -1326,7 +1394,7 @@
    ],
    "eyeSegments": 12,
    "hairSkinMm": 8.5,
-   "hairPointsMost": 1500
+   "hairPointsMost": 1320
   }
  },
  "widen": {

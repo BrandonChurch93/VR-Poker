@@ -925,6 +925,22 @@ def build_hair(nth, nz, skin, voxel, most):
     for ob in [lump] + cutters:
         dm = ob.data; bpy.data.objects.remove(ob); bpy.data.meshes.remove(dm)
 
+    # crumbs the carving left loose are thrown away: only the one big lump stays
+    lab = np.arange(len(V))
+    ee = edges_of(faces)[0]
+    for _ in range(200):
+        m_ = np.minimum(lab[ee[:, 0]], lab[ee[:, 1]])
+        new_lab = lab.copy(); np.minimum.at(new_lab, ee[:, 0], m_); np.minimum.at(new_lab, ee[:, 1], m_)
+        if (new_lab == lab).all():
+            break
+        lab = new_lab
+    big_lab = np.bincount(lab).argmax()
+    keep_v = lab == big_lab
+    if not keep_v.all():
+        print("HAIR_CRUMBS dropped points", int((~keep_v).sum()))
+        remap0 = -np.ones(len(V), int); remap0[keep_v] = np.arange(int(keep_v.sum()))
+        faces = [tuple(int(remap0[i]) for i in fc) for fc in faces if keep_v[fc[0]]]
+        V = V[keep_v]
     nb = [[] for _ in range(len(V))]
     for e0, e1 in edges_of(faces)[0]:
         nb[int(e0)].append(int(e1)); nb[int(e1)].append(int(e0))
@@ -993,7 +1009,82 @@ def build_hair(nth, nz, skin, voxel, most):
         decimate(ob, most / len(V))
         V = np.array([v.co[:] for v in ob.data.vertices]); faces = [tuple(p_.vertices) for p_ in ob.data.polygons]
         dm = ob.data; bpy.data.objects.remove(ob); bpy.data.meshes.remove(dm)
-    return V, faces, flow.uv(on_lump(V), faces)
+    uv = flow.uv(on_lump(V), faces)
+    # the ends of the mullet: separate pointed locks that come out of the lump's lower edge all round the back,
+    # hang to different lengths and kick outward at the collar (F3, P3)
+    tp_ = hp["tips"]
+    rng = np.random.default_rng(tp_["seed"])
+
+    def outline(z):
+        a_ = float(np.interp(z, H[:, 0], H[:, 1])); f_ = float(np.interp(z, H[:, 0], H[:, 2])); b_ = float(np.interp(z, H[:, 0], H[:, 3]))
+        ym = f_ + 0.5 * (b_ - f_)
+        n_ = hp["squareMullet"]
+
+        def at(th):
+            c, s_ = math.cos(th), math.sin(th)
+            x = a_ * abs(c) ** (2 / n_) * (1 if c >= 0 else -1)
+            y = ym + (b_ - ym if s_ > 0 else ym - f_) * (1 if s_ > 0 else -1) * abs(s_) ** (2 / n_)
+            return np.array([x, y + off])
+        return at
+    at_root = outline(tp_["rootZ"])
+    ths = np.linspace(tp_["fromDeg"], 180 - tp_["fromDeg"], tp_["count"][tier_of(most)])
+    Vt, Ft, UVt = [], [], []
+    nu, nv = tp_["grid"][tier_of(most)]
+    for q, thd in enumerate(ths):
+        th = math.radians(thd + rng.uniform(-2.5, 2.5))
+        p0 = at_root(th); p1 = at_root(th + 0.02)
+        tg = (p1 - p0) / np.linalg.norm(p1 - p0); out = np.array([tg[1], -tg[0]])
+        if out @ (p0 - np.array([0.0, at_root(math.pi / 2)[1] - 60.0])) < 0:
+            out = -out
+        side = abs(math.cos(th))                                   # 1 at the side of the neck, 0 at the middle of the back
+        L = tp_["lengthMm"] * rng.uniform(0.75, 1.15)
+        flare = (tp_["flareBackMm"] + (tp_["flareSideMm"] - tp_["flareBackMm"]) * side) * rng.uniform(0.7, 1.2)
+        sway = rng.uniform(-1, 1) * tp_["swayMm"]
+        Wd = tp_["widthMm"] * rng.uniform(0.8, 1.2) / 2; Dk = tp_["thickMm"] / 2
+        base = len(Vt)
+        for i in range(nu):
+            u = i / (nu - 1)
+            cen2 = p0 + out * (-tp_["sunkMm"] * (1 - u) + flare * u * u) + tg * sway * u * u
+            z = tp_["rootZ"] - L * u
+            taper = (1 - u ** tp_["pointed"]) + 0.04
+            for j in range(nv):
+                an = 2 * math.pi * j / nv
+                q2 = cen2 + tg * Wd * taper * math.cos(an) + out * Dk * taper * math.sin(an)
+                Vt.append((q2[0], q2[1], z))
+                UVt.append((q * 0.37 + j / nv * (2 * Wd * 2.2) / tp_["tileAcrossMm"], u * L / 70.0))
+        for i in range(nu - 1):
+            for j in range(nv):
+                j1 = (j + 1) % nv
+                Ft.append((base + i * nv + j, base + i * nv + j1, base + (i + 1) * nv + j1, base + (i + 1) * nv + j))
+    Vt = np.array(Vt)
+    # each lock turned outward by itself
+    per = (nu - 1) * nv
+    fixed = []
+    for q in range(len(ths)):
+        fq = Ft[q * per:(q + 1) * per]
+        idx = np.unique(np.array(fq)); cen = Vt[idx].mean(0)
+        tot = 0.0
+        for fc in fq:
+            a3, b3, c3 = Vt[fc[0]], Vt[fc[1]], Vt[fc[2]]
+            tot += float(np.cross(b3 - a3, c3 - a3) @ ((a3 + b3 + c3) / 3 - cen))
+        fixed += [tuple(fc[::-1]) for fc in fq] if tot < 0 else fq
+    nb0 = len(V)
+    # the picture must not wrap wrongly across a lock's own seam: corners of the last column count on past 1
+    uvt = []
+    for fc in fixed:
+        us = [UVt[i_] for i_ in fc]
+        j_of = [(i_ % nv) for i_ in fc]
+        if max(j_of) == nv - 1 and min(j_of) == 0:
+            qk = fc[0] // (nu * nv)
+            us = [((u_ + (2 * tp_["widthMm"] * 1.1) / tp_["tileAcrossMm"]) if (i_ % nv) == 0 else u_, v_) for (u_, v_), i_ in zip(us, fc)]
+        uvt.append(us)
+    faces = list(faces) + [tuple(int(i_) + nb0 for i_ in fc) for fc in fixed]
+    V = np.vstack([V, Vt])
+    return V, faces, list(uv) + uvt
+
+
+def tier_of(most):
+    return "film" if most == D["tiers"]["film"]["hairPointsMost"] else "rough"
 
 
 def build_fringe(skin, nu, nv):
