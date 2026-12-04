@@ -944,14 +944,12 @@ def make(levels):
             hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
             hv[:, 1] -= 0.0022 * tw
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
-        ear_v0_all = len(H["verts"])
-        ear_v0 = ear_v0_all if use_glb_ears else None
+        ear_v0 = len(H["verts"]) if use_glb_ears else None
         e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(ev), 3), dtype=np.float64)])
         e_p1 = len(H["polys"])
-        hair_v0_all = len(H["verts"])
-        hair_v0 = hair_v0_all if use_glb_hair else None
+        hair_v0 = len(H["verts"]) if use_glb_hair else None
         h_p0 = len(H["polys"])
         add_points(H, hv, hp, "skin", hdeltas)
         H["colour"] = np.vstack([H["colour"], np.ones((len(hv), 3), dtype=np.float64)])
@@ -1038,17 +1036,6 @@ def make(levels):
                 H["verts"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
                 if "rest0" in H:
                     H["rest0"][hair_v0 : hair_v0 + len(hv)] = _hv_slice
-            # Pass 18 Step 2: ONE smooth row-wise C2 warp of the whole head + all 68 shape deltas
-            RETARGET.apply_rowwise_mass_warp(
-                H, ear_v0=ear_v0_all, ear_count=len(ev),
-            )
-            # Pass 18 Step 3: Sculpt features (a)-(h) + preauricular smoothing across all 68 shapes
-            RETARGET.apply_step3_feature_sculpt(
-                H,
-                ear_v0=ear_v0_all, ear_count=len(ev),
-                hair_v0=hair_v0_all, hair_count=len(hv),
-                brows_v0=brows_v0, brows_count=(len(bv) if use_glb_brows else 0),
-            )
             albedo_path = os.path.join(RETARGET.RETARGET_WORK, "sal_retarget_albedo.png")
             RETARGET.assign_retargeted_uvs_and_bake_albedo(
                 H, CLAY, _RETARGET_OBJ, albedo_path, tex_size=1536,
@@ -2434,23 +2421,8 @@ def yup(v):
 
 
 def export(H, names, path):
-    # Pass 18 hostcheck <= 10 MB: C0-continuous 0.25mm sparse morph deadband on non-blink shapes (preserves all 68 shapes)
-    # combined with JPEG q=88 texture compression so film GLB stays <= 10,000,000 bytes without dropping any shape.
-    sh_orig = H["shapes"]
-    sh_clean = {}
-    for k, d in sh_orig.items():
-        if k in ("eyeBlink_L", "eyeBlink_R"):
-            sh_clean[k] = d
-        else:
-            mag = np.linalg.norm(d, axis=1)
-            scale = np.clip((mag - 2.5e-4) / 2.5e-4, 0.0, 1.0)
-            sh_clean[k] = d * scale[:, None]
-    H["shapes"] = sh_clean
-    try:
-        objs = build_objects(H, names, one_material=True)
-        pose(H, objs, {})
-    finally:
-        H["shapes"] = sh_orig
+    objs = build_objects(H, names, one_material=True)
+    pose(H, objs, {})
     # what the face player reads from the file (src/faces/CONTRACT.md, sections 8 and 10), as extras on the nodes:
     head = objs["head"]
     head["eyeTurnDegrees"] = {k: float(v) for k, v in LOOK["eyeTurnDegrees"].items()}        # how far an eyeball turns at eyeLook* = 1
@@ -2467,7 +2439,6 @@ def export(H, names, path):
     t = time.perf_counter()
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=False, export_apply=False, export_yup=True,
                               export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
-                              export_image_format="JPEG", export_image_quality=88,
                               export_morph=True, export_morph_normal=False, export_morph_tangent=False,
                               export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
                               export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
