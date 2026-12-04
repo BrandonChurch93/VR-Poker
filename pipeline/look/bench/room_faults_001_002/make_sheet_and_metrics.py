@@ -192,11 +192,11 @@ def main():
         "all_records_clean": all(c is not None and "+changes" not in str(c) for c in record_commits.values()),
         "lamp": {
             "light_origin_y_m": 1.61,
-            "bulb_above_rim_m": 0.050,
+            "bulb_above_rim_m": 0.090,
             "bulb_below_light_origin_m": {
-                "rimY_1.48": 0.080,
-                "rimY_1.49": 0.070,
-                "rimY_1.50": 0.060,
+                "rimY_1.48": 0.040,
+                "rimY_1.49": 0.030,
+                "rimY_1.50": 0.020,
             },
             "pink_sliver_px_right_lip": {
                 "v1": count_pink_lip(v1),
@@ -301,7 +301,7 @@ def main():
     s1 = Image.new("RGB", (s1_w, s1_h), (18, 18, 22))
     d1 = ImageDraw.Draw(s1)
     d1.text((pad, 16),
-            f"M159 (Call 250) Room Comparison — Clean commit {record_commits.get('after_v1_film.png.record.json')} vs V1 | Outside windows diff: film={metrics['unchanged_outside_windows']['film']['outside_windows_px']} px, rough={metrics['unchanged_outside_windows']['rough']['outside_windows_px']} px",
+            f"M160/M161 Room Comparison (Join 37 light/G3) — Clean commit {record_commits.get('after_v1_film.png.record.json')} vs V1 | Outside windows diff: film={metrics['unchanged_outside_windows']['film']['outside_windows_px']} px, rough={metrics['unchanged_outside_windows']['rough']['outside_windows_px']} px",
             fill=(240, 240, 245), font=font_h)
 
     y_cur = header_h
@@ -326,13 +326,13 @@ def main():
           "box [960,0,1740,320] | scale 0.80x (sx==sy)"]),
         (draw_rulers(uniform_cut(lamp_148_img, h_box, h_scale), h_box, h_scale, step=100),
          ["LEVEL rimY = 1.48 m (film) | scale 0.80x",
-          "bulb 0.080 m under 1.61 m light | box [960,0,1740,320]"]),
+          "bulb 0.040 m under 1.61 m light | box [960,0,1740,320]"]),
         (draw_rulers(uniform_cut(after_film_img, h_box, h_scale), h_box, h_scale, step=100),
          ["LEVEL rimY = 1.49 m (film, default) | scale 0.80x",
-          "bulb 0.070 m under 1.61 m light | box [960,0,1740,320]"]),
+          "bulb 0.030 m under 1.61 m light | box [960,0,1740,320]"]),
         (draw_rulers(uniform_cut(lamp_150_img, h_box, h_scale), h_box, h_scale, step=100),
          ["LEVEL rimY = 1.50 m (film) | scale 0.80x",
-          "bulb 0.060 m under 1.61 m light | box [960,0,1740,320]"]),
+          "bulb 0.020 m under 1.61 m light | box [960,0,1740,320]"]),
     ]
 
     side_box = (0, 0, 1280, 960)
@@ -358,7 +358,7 @@ def main():
     s2 = Image.new("RGB", (s2_w, s2_h), (18, 18, 22))
     d2 = ImageDraw.Draw(s2)
     d2.text((pad, 16),
-            f"M159 (Call 250) Lamp Heights (2b: 1.48 / 1.49 / 1.50 m), Lamp Off, and Side Views (Rest vs Swing Stop) — Clean commit {record_commits.get('after_v1_film.png.record.json')}",
+            f"M160/M161 Lamp Heights (1.48 / 1.49 / 1.50 m), Lamp Off, and Side Views (Rest vs Swing Stop) — Clean commit {record_commits.get('after_v1_film.png.record.json')}",
             fill=(240, 240, 245), font=font_h)
 
     y_cur = header_h
