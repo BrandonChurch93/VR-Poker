@@ -19,10 +19,13 @@ import { FINGER_BEND_TOTAL, HAND, JOINT, boneAngle, jointPlace, jointTurn } from
 export const PINCH_GAP = { open: 0.066, closed: 0.02 } as const;
 const FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
 
+const finite3 = (v: readonly [number, number, number]): boolean => Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+const lostHand = (last: HandInput): HandInput => ({ tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null });
+
 /** One hand from its 25 joints (7 numbers each: place, then rotation, room space). Null joints: the hand is not tracked this tick. */
 export const trackedHand = (side: HandSide, joints: readonly number[] | null, last: HandInput): HandInput => {
-  if (!joints || joints.length < 25 * 7) return { ...last, tracked: false, joints: null };
-  for (let i = 0; i < 25 * 7; i++) if (!Number.isFinite(joints[i])) return { ...last, tracked: false, joints: null };
+  if (!joints || joints.length < 25 * 7) return lostHand(last);
+  for (let i = 0; i < 25 * 7; i++) if (!Number.isFinite(joints[i])) return lostHand(last);
   const at = (name: keyof typeof JOINT) => jointPlace(joints, JOINT[name]);
   const wrist: Pose = { p: at("wrist"), q: qSafe(jointTurn(joints, JOINT.wrist)) };
   const pinch = clamp01((PINCH_GAP.open - dist(at("thumb-tip"), at("index-finger-tip"))) / (PINCH_GAP.open - PINCH_GAP.closed));
@@ -45,7 +48,8 @@ export const trackedHands = (read: (tick: number, world: Readonly<World>) => Tra
     name: "tracked",
     at(tick, world) {
       const f = read(tick, world);
-      last = { tick, head: f.head, hands: { left: trackedHand("left", f.left, last.hands.left), right: trackedHand("right", f.right, last.hands.right) }, presses: [] };
+      const head: Pose = finite3(f.head.p) ? { p: [f.head.p[0], f.head.p[1], f.head.p[2]], q: qSafe(f.head.q) } : last.head;
+      last = { tick, head, hands: { left: trackedHand("left", f.left, last.hands.left), right: trackedHand("right", f.right, last.hands.right) }, presses: [] };
       return last;
     },
   };
@@ -71,6 +75,16 @@ export const jointsFromXR = (frame: XRFrameLike, hand: XRHandLike | null | undef
     const pose = space ? frame.getJointPose(space, base) : null;
     if (!pose) return null;
     const { position: p, orientation: q } = pose.transform;
+    if (
+      !Number.isFinite(p.x) ||
+      !Number.isFinite(p.y) ||
+      !Number.isFinite(p.z) ||
+      !Number.isFinite(q.x) ||
+      !Number.isFinite(q.y) ||
+      !Number.isFinite(q.z) ||
+      !Number.isFinite(q.w)
+    )
+      return null;
     out.push(p.x, p.y, p.z, q.x, q.y, q.z, q.w);
   }
   return out;
@@ -79,5 +93,6 @@ export const headFromXR = (frame: XRFrameLike, base: unknown): Pose | null => {
   const pose = frame.getViewerPose(base);
   if (!pose) return null;
   const { position: p, orientation: q } = pose.transform;
-  return { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] };
+  if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z)) return null;
+  return { p: [p.x, p.y, p.z], q: qSafe([q.x, q.y, q.z, q.w]) };
 };

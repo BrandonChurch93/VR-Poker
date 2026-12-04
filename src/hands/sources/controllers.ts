@@ -17,7 +17,7 @@ export interface ControllerState {
   squeeze: number;
 }
 export const controllerHand = (_side: HandSide, state: ControllerState, last: HandInput): HandInput => {
-  if (!state.grip || !finite3(state.grip.p)) return { ...last, tracked: false, joints: null };
+  if (!state.grip || !finite3(state.grip.p)) return { tracked: false, wrist: last.wrist, pinch: last.pinch, curl: last.curl, joints: null };
   const q = qSafe(state.grip.q);
   const trigger = clamp01(state.trigger);
   const squeeze = clamp01(state.squeeze);
@@ -36,7 +36,8 @@ export const controllerHands = (read: (tick: number, world: Readonly<World>) => 
     name: "controllers",
     at(tick, world) {
       const f = read(tick, world);
-      last = { tick, head: f.head, hands: { left: controllerHand("left", f.left, last.hands.left), right: controllerHand("right", f.right, last.hands.right) }, presses: [] };
+      const head: Pose = finite3(f.head.p) ? { p: [f.head.p[0], f.head.p[1], f.head.p[2]], q: qSafe(f.head.q) } : last.head;
+      last = { tick, head, hands: { left: controllerHand("left", f.left, last.hands.left), right: controllerHand("right", f.right, last.hands.right) }, presses: [] };
       return last;
     },
   };
