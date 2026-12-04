@@ -1,0 +1,311 @@
+{
+  "branch": "agent/room-m163-diag",
+  "diagnostic_only": true,
+  "point_3c_left_of_calendar": {
+    "box_v1": [
+      12,
+      610,
+      52,
+      690
+    ],
+    "v1_ref": {
+      "median_L": 50.67,
+      "mean_L": 44.24,
+      "std_L": 12.7,
+      "median_a": 8.95,
+      "median_b": 28.14,
+      "mean_rgb": [
+        132.2,
+        99.1,
+        65.3
+      ]
+    },
+    "pass7_v1": {
+      "median_L": 33.73,
+      "mean_L": 33.7,
+      "std_L": 5.41,
+      "median_a": 12.3,
+      "median_b": 18.34,
+      "mean_rgb": [
+        106.1,
+        71.7,
+        51.1
+      ]
+    },
+    "pass8_v1": {
+      "median_L": 29.55,
+      "mean_L": 29.42,
+      "std_L": 6.43,
+      "median_a": 11.83,
+      "median_b": 17.41,
+      "mean_rgb": [
+        94.3,
+        62.3,
+        43.3
+      ]
+    },
+    "main_v1_with_standins": {
+      "median_L": 29.55,
+      "mean_L": 29.42,
+      "std_L": 6.43,
+      "median_a": 11.83,
+      "median_b": 17.41,
+      "mean_rgb": [
+        94.3,
+        62.3,
+        43.3
+      ]
+    },
+    "main_v1_with_standins_no_cal_ao": {
+      "median_L": 33.71,
+      "mean_L": 33.64,
+      "std_L": 5.43,
+      "median_a": 12.3,
+      "median_b": 18.34,
+      "mean_rgb": [
+        105.9,
+        71.5,
+        51.0
+      ]
+    },
+    "main_v1_no_standins": {
+      "median_L": 29.7,
+      "mean_L": 29.61,
+      "std_L": 6.37,
+      "median_a": 11.86,
+      "median_b": 17.52,
+      "mean_rgb": [
+        94.8,
+        62.7,
+        43.6
+      ]
+    },
+    "main_v1_no_standins_no_cal_ao": {
+      "median_L": 33.85,
+      "mean_L": 33.87,
+      "std_L": 5.28,
+      "median_a": 12.31,
+      "median_b": 18.35,
+      "mean_rgb": [
+        106.5,
+        72.0,
+        51.4
+      ]
+    },
+    "left_wall_no_standins_near_cal": {
+      "median_L": 32.76,
+      "mean_L": 32.93,
+      "std_L": 5.11,
+      "median_a": 13.93,
+      "median_b": 18.13,
+      "mean_rgb": [
+        106.6,
+        68.6,
+        49.6
+      ]
+    },
+    "left_wall_no_standins_open_wall": {
+      "median_L": 36.71,
+      "mean_L": 37.91,
+      "std_L": 3.74,
+      "median_a": 17.02,
+      "median_b": 19.45,
+      "mean_rgb": [
+        124.2,
+        78.0,
+        58.2
+      ]
+    },
+    "left_wall_no_standins_no_cal_ao_near_cal": {
+      "median_L": 33.72,
+      "mean_L": 34.65,
+      "std_L": 4.31,
+      "median_a": 14.09,
+      "median_b": 18.35,
+      "mean_rgb": [
+        111.4,
+        72.4,
+        52.8
+      ]
+    },
+    "attribution_median_L": {
+      "standin_vince_delta_L": 0.15,
+      "pass8_cal_ao_delta_L": 4.15,
+      "remaining_bake_light_gap_vs_v1_ref_L": 16.82
+    },
+    "world_3d_center_of_box": [
+      -1.3,
+      1.123,
+      -0.173
+    ],
+    "shader_terms_at_center": {
+      "distZ_m": 1.827,
+      "cornerAO": 0.0,
+      "dCal_m": 0.027,
+      "calTight_plus_calDrop": 0.13,
+      "angle_from_bulb_down_deg": 69.6,
+      "bake_wide_side_weight": 0.009
+    },
+    "root_cause": "NOT the left stand-in (hiding all men changes box median L* by only +0.15, from 29.55 to 29.70; live spot world.light.lamp has liveAngleDegrees=38 and never reaches the left wall at 69.6 deg). Two room/light causes split the 21.12 L* gap vs V1 ref (50.67): (1) +4.15 L* is Pass 8 calendar contact AO (src/scenes/room/surfaces.ts:173-177, calTight + calDrop = 0.130 at center), which took Pass 7 (33.73) down to Pass 8 (29.55); (2) the remaining 16.82 L* (33.85 vs 50.67) is the baked room light (config/look.json bake.lamp.sides.left=0.0, leftPower=1.0; pipeline/blender/room/bake_light.py:343-352; public/models/room/room.film.light.png), which attenuates wideDirect to 0.9% at (-1.30, 1.12, -0.17) while the 72 deg cone is at its 69.6 deg outer skirt and Pass 7 cornerAO is 0.000."
+  },
+  "point_3d_wall_blotches_and_beads_blobs": {
+    "v2_right_wall_box": [
+      1600,
+      200,
+      2500,
+      900
+    ],
+    "v2_lamp0_default": {
+      "mean_L": 17.99,
+      "mean_a": 11.09,
+      "std_a": 2.03,
+      "mean_R_minus_G": 26.9,
+      "std_R_minus_G": 5.24,
+      "p95_minus_p05_R_minus_G": 15.0
+    },
+    "v2_lamp0_no_neon_bake": {
+      "mean_L": 16.87,
+      "mean_a": 7.92,
+      "std_a": 1.42,
+      "mean_R_minus_G": 20.89,
+      "std_R_minus_G": 4.12,
+      "p95_minus_p05_R_minus_G": 12.0
+    },
+    "cause_1_pink_red_wall_blotches": {
+      "files": [
+        "pipeline/blender/room/bake_light.py:44,142,167-184,389-399",
+        "public/models/room/room.film.light.png (green channel, top=5.460573, samples=48)",
+        "config/look.json:80-83 (lightGroups.neon.colour=#ff3d8c, baked=3.0)",
+        "src/world/materials.ts:193-206 (fromNeon = uNeonColour * neonLevel * uGain.y * value.g)",
+        "src/scenes/room/HAND-OVER.md:54 (known 48-sample neon grain blotches from gain >= 3)"
+      ],
+      "mechanism": "Cycles bakes the neon group at only 48 samples with OpenImageDenoise + SMOOTH_TEXELS=2.0 from a small recessed emissive tube behind the doorway. Sparse indirect rays hitting the main room walls produce low-frequency denoiser clouds in the green channel of room.film.light.png, amplified 3.0x by config/look.json lightGroups.neon.baked. Zeroing uGain.y removes 100% of the pink-red wall blotches in V2 ?lamp=0 (a* 11.09 std 2.03 -> 7.92 std 1.42)."
+    },
+    "cause_2_dark_blobs_behind_beads": {
+      "files": [
+        "config/look.json:318-325 (materials.plaster.layer.steps[1] kind='peel', cellsU=9, cellsV=9, octaves=4, level=0.73, amount=-0.6, tone=1)",
+        "src/world/textures.ts:136-156 (peel step writes height drop to B and wTone=1 to A of plaster DataTexture)",
+        "src/world/materials.ts:169-178 (diffuseColor mixes to wColourB via wTone and multiplies by cavity 1 - wDetail.z*(1 - wHeight))",
+        "src/scenes/room/surfaces.ts:27-38,149-155,193-194 (wallsMaterial applies plaster peel + wBand=#7a8272 across all room.walls including alcove)"
+      ],
+      "mechanism": "The alcove walls behind the beads share room.walls and tile the plaster peel layer (tileM=1.7m). Under intense neon bake inside the alcove, normal upper plaster (#c8c0b5) rolls onto the bright desaturated ACES shoulder, while recessed peel patches (wColourB=#b8ac9a + cavity darkening wDetail.z=0.11 + peelShadow) drop into saturated dark crimson/maroon blobs. The neon lightmap green channel on the alcove back wall itself is smooth."
+    }
+  },
+  "point_5_phone_rests_pink_pixels": {
+    "box_v1_lamp0": [
+      1971,
+      394,
+      1997,
+      471
+    ],
+    "default_max_rgb": [
+      255.0,
+      213.0,
+      235.0
+    ],
+    "default_pink_px_Rgt40_BgtG_RmGgt20": 148,
+    "default_hot_pink_px_Rgt220_RmGgt100": 35,
+    "default_diff_vs_no_cradle_Rgt15_px": 153,
+    "no_cradle_max_rgb": [
+      14.0,
+      5.0,
+      2.0
+    ],
+    "no_cradle_pink_px": 0,
+    "bottom_grommet_extra_pink_px": 8,
+    "files": [
+      "src/scenes/room/shapes.ts:500-506 (room.phone.cradle uses phoneCradleMaterial(stage.tier) without baked)",
+      "src/scenes/room/surfaces.ts:974-1012 (buildPhoneCradleGeometry: twin chrome cradle prongs + bottom cord grommet)",
+      "src/scenes/room/surfaces.ts:1014-1059 (phoneCradleMaterial calls worldMaterial('steel', tier, { space: 'object' }) with NO baked option -> W_BAKED undefined)",
+      "src/world/lights.ts:88-90 (world.light.neon PointLight at [1.27, 1.83, -2.77], #ff3d8c, 11.94 cd, reachM=6, castShadow=false)"
+    ],
+    "mechanism": "room.phone.cradle is unbaked (W_BAKED undefined), so Three.js evaluates live lights on its metallic prongs (metalness=0.60) at [1.64, 1.53, -1.965]. The unshadowed live neon PointLight (world.light.neon, 11.94 cd, #ff3d8c, 0.935 m away behind the z=-2.0 back wall) shines straight through the solid wall onto the cradle prongs and bottom grommet even at ?lamp=0. Hiding room.phone.cradle drops box maxRGB from [255, 213, 235] to [14, 5, 2] (0 pink pixels).",
+    "recommended_fix": "Pass bakedUniforms into phoneCradleMaterial(stage.tier, bakedUniforms) in src/scenes/room/shapes.ts:501 and src/scenes/room/surfaces.ts:1014-1015 (enabling W_BAKED so live world.light.neon is never evaluated on the cradle), and assign lightmap UVs from room.phone's front housing onto buildPhoneCradleGeometry (using baked lampLevel/uLampColour instead of uCradleLampLevel)."
+  },
+  "scene_inspection": {
+    "phoneCradleInfo": {
+      "name": "room.phone.cradle",
+      "pos": [
+        1.64,
+        1.53,
+        -1.965
+      ],
+      "materialName": "room.stand-in.plain",
+      "defines": {
+        "STANDARD": "",
+        "PHYSICAL": ""
+      },
+      "metalness": 0.6,
+      "roughness": 0.38,
+      "color": "94969a",
+      "hasBakedDefine": false
+    },
+    "neonLight": {
+      "name": "world.light.neon",
+      "pos": [
+        1.27,
+        1.83,
+        -2.7700000000000005
+      ],
+      "intensity": 11.94,
+      "distance": 6,
+      "decay": 2,
+      "castShadow": false,
+      "color": "ff3d8c"
+    },
+    "lampLight": {
+      "name": "world.light.lamp",
+      "pos": [
+        0.005232248157473443,
+        1.61,
+        -0.007286326797289907
+      ],
+      "target": [
+        0.005232248157473443,
+        0.6100000000000001,
+        -0.007286326797289907
+      ],
+      "intensity": 4.10736,
+      "angleDeg": 38,
+      "castShadow": true,
+      "shadowFocus": 0.95
+    },
+    "wallsUniforms": {
+      "uCalContact": [
+        -0.33,
+        1.15,
+        0.13,
+        0.21
+      ],
+      "uWallBounds": [
+        -1.3,
+        2.5,
+        -2,
+        2
+      ],
+      "uGain": [
+        2.4,
+        3,
+        1
+      ],
+      "uTops": [
+        0.687346,
+        5.460573,
+        0.99994
+      ],
+      "wStain": [
+        0.23255813953488372,
+        0.11,
+        1.05,
+        0.02
+      ],
+      "wDetail": [
+        0.5882352941176471,
+        0.7536927027423579,
+        0.11,
+        0.5882352941176471
+      ],
+      "receiveShadow": true
+    }
+  }
+}

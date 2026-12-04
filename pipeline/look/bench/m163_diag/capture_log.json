@@ -1,0 +1,451 @@
+{
+  "sceneInspection": {
+    "topChildren": [
+      {
+        "name": "the game",
+        "type": "Group",
+        "visible": true,
+        "children": [
+          "hands.left-hand(vis=true)",
+          "hands.right-hand(vis=true)",
+          "table (stand-ins)(vis=true)",
+          "sal.body(vis=true)",
+          "vince.body(vis=true)",
+          "donnie.body(vis=true)",
+          "room.walls(vis=true)",
+          "room.floor(vis=true)",
+          "room.door(vis=true)",
+          "room.kegs(vis=true)",
+          "room.crates(vis=true)",
+          "room.shelf(vis=true)",
+          "room.lamp(vis=true)",
+          "room.lamp-chain(vis=true)",
+          "room.fan(vis=true)",
+          "room.beads(vis=true)",
+          "room.neon-sign(vis=true)",
+          "room.dartboard(vis=true)",
+          "room.radio(vis=true)",
+          "room.phone(vis=true)",
+          "room.calendar(vis=true)",
+          "room.smoke-in-the-room(vis=true)",
+          "room.light-bake(vis=true)",
+          "ui.words(vis=true)",
+          "stand-in hand left(vis=false)",
+          "stand-in hand right(vis=false)"
+        ]
+      },
+      {
+        "name": "world.lights",
+        "type": "Group",
+        "visible": true,
+        "children": [
+          "world.light.man-top-sal(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.man-fill-sal(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.man-top-vince(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.man-fill-vince(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.man-top-donnie(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.man-fill-donnie(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.lamp(vis=true)",
+          "Object3D(vis=true)",
+          "world.light.neon(vis=true)",
+          "world.light.fill(vis=true)",
+          "world.light.lamp-bounce(vis=true)"
+        ]
+      }
+    ],
+    "shadowCasterCount": 54,
+    "shadowCastersSample": [
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": false
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": false
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": true
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": false
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": false
+      },
+      {
+        "path": "the game/sal.body",
+        "visible": false
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": false
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": false
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      },
+      {
+        "path": "the game/vince.body",
+        "visible": true
+      }
+    ],
+    "phoneCradleInfo": {
+      "name": "room.phone.cradle",
+      "pos": [
+        1.64,
+        1.53,
+        -1.965
+      ],
+      "materialName": "room.stand-in.plain",
+      "defines": {
+        "STANDARD": "",
+        "PHYSICAL": ""
+      },
+      "metalness": 0.6,
+      "roughness": 0.38,
+      "color": "94969a",
+      "hasBakedDefine": false
+    },
+    "wallsUniforms": {
+      "uCalContact": [
+        -0.33,
+        1.15,
+        0.13,
+        0.21
+      ],
+      "uWallBounds": [
+        -1.3,
+        2.5,
+        -2,
+        2
+      ],
+      "uGain": [
+        2.4,
+        3,
+        1
+      ],
+      "uTops": [
+        0.687346,
+        5.460573,
+        0.99994
+      ],
+      "wStain": [
+        0.23255813953488372,
+        0.11,
+        1.05,
+        0.02
+      ],
+      "wDetail": [
+        0.5882352941176471,
+        0.7536927027423579,
+        0.11,
+        0.5882352941176471
+      ],
+      "receiveShadow": true
+    },
+    "neonLight": {
+      "name": "world.light.neon",
+      "pos": [
+        1.27,
+        1.83,
+        -2.7700000000000005
+      ],
+      "intensity": 11.94,
+      "distance": 6,
+      "decay": 2,
+      "castShadow": false,
+      "color": "ff3d8c"
+    },
+    "lampLight": {
+      "name": "world.light.lamp",
+      "pos": [
+        0.005232248157473443,
+        1.61,
+        -0.007286326797289907
+      ],
+      "target": [
+        0.005232248157473443,
+        0.6100000000000001,
+        -0.007286326797289907
+      ],
+      "intensity": 4.10736,
+      "angleDeg": 38,
+      "castShadow": true,
+      "shadowFocus": 0.95
+    }
+  },
+  "point3cRaycast": null,
+  "timings": {
+    "openA": 8.075918139,
+    "v1_with_standins": 59.603667277,
+    "v1_with_standins_no_cal_ao": 56.262357288,
+    "v1_no_standins": 43.122347723,
+    "v1_no_standins_no_cal_ao": 42.810062442,
+    "v1_no_standins_flat_plaster": 43.596081654,
+    "openB": 6.444242506,
+    "v1_lamp0_film": 56.059552994,
+    "v1_lamp0_no_cradle": 52.298353225,
+    "v2_lamp0_film": 36.273623608,
+    "v2_lamp0_flat_plaster": 36.092831849,
+    "v2_lamp0_no_neon_bake": 35.611664653,
+    "left_wall_no_standins": 15.738252725,
+    "left_wall_no_standins_no_cal_ao": 14.500041395
+  },
+  "menToggleInfo": {
+    "toggledCount": 3,
+    "toggledSample": [
+      "sal.body",
+      "vince.body",
+      "donnie.body"
+    ],
+    "otherRoots": [
+      {
+        "name": "hands.left-hand",
+        "visible": true
+      },
+      {
+        "name": "hands.right-hand",
+        "visible": true
+      },
+      {
+        "name": "table (stand-ins)",
+        "visible": true
+      },
+      {
+        "name": "sal.body",
+        "visible": false
+      },
+      {
+        "name": "vince.body",
+        "visible": false
+      },
+      {
+        "name": "donnie.body",
+        "visible": false
+      },
+      {
+        "name": "ui.words",
+        "visible": true
+      },
+      {
+        "name": "stand-in hand left",
+        "visible": false
+      },
+      {
+        "name": "stand-in hand right",
+        "visible": false
+      }
+    ]
+  },
+  "hideAllNonRoom": {
+    "rootChildren": [
+      {
+        "name": "hands.left-hand",
+        "vis": false
+      },
+      {
+        "name": "hands.right-hand",
+        "vis": false
+      },
+      {
+        "name": "table (stand-ins)",
+        "vis": true
+      },
+      {
+        "name": "sal.body",
+        "vis": false
+      },
+      {
+        "name": "vince.body",
+        "vis": false
+      },
+      {
+        "name": "donnie.body",
+        "vis": false
+      },
+      {
+        "name": "room.walls",
+        "vis": true
+      },
+      {
+        "name": "room.floor",
+        "vis": true
+      },
+      {
+        "name": "room.door",
+        "vis": true
+      },
+      {
+        "name": "room.kegs",
+        "vis": true
+      },
+      {
+        "name": "room.crates",
+        "vis": true
+      },
+      {
+        "name": "room.shelf",
+        "vis": true
+      },
+      {
+        "name": "room.lamp",
+        "vis": true
+      },
+      {
+        "name": "room.lamp-chain",
+        "vis": true
+      },
+      {
+        "name": "room.fan",
+        "vis": true
+      },
+      {
+        "name": "room.beads",
+        "vis": true
+      },
+      {
+        "name": "room.neon-sign",
+        "vis": true
+      },
+      {
+        "name": "room.dartboard",
+        "vis": true
+      },
+      {
+        "name": "room.radio",
+        "vis": true
+      },
+      {
+        "name": "room.phone",
+        "vis": true
+      },
+      {
+        "name": "room.calendar",
+        "vis": true
+      },
+      {
+        "name": "room.smoke-in-the-room",
+        "vis": true
+      },
+      {
+        "name": "room.light-bake",
+        "vis": true
+      },
+      {
+        "name": "ui.words",
+        "vis": false
+      },
+      {
+        "name": "stand-in hand left",
+        "vis": false
+      },
+      {
+        "name": "stand-in hand right",
+        "vis": false
+      }
+    ],
+    "hidden": [
+      "hands.left-hand",
+      "hands.right-hand",
+      "sal.body",
+      "vince.body",
+      "donnie.body",
+      "ui.words",
+      "stand-in hand left",
+      "stand-in hand right"
+    ]
+  }
+}
