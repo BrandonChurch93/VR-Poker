@@ -1,0 +1,510 @@
+{
+  "pass": "p2",
+  "after_commit": "881974a6",
+  "all_records_clean": true,
+  "records": {
+    "before_v1_film.png.record.json": {
+      "commit": "11aab654",
+      "clean": true
+    },
+    "before_v2_film.png.record.json": {
+      "commit": "b96e0386",
+      "clean": true
+    },
+    "before_v3_film.png.record.json": {
+      "commit": "b96e0386",
+      "clean": true
+    },
+    "after_v1_film.png.record.json": {
+      "commit": "881974a6",
+      "clean": true
+    },
+    "after_v2_film.png.record.json": {
+      "commit": "881974a6",
+      "clean": true
+    },
+    "after_v3_film.png.record.json": {
+      "commit": "881974a6",
+      "clean": true
+    }
+  },
+  "m161_invariants": {
+    "lamp_dome_mean_abs_diff_rgb": 0.339,
+    "lamp_dome_max_abs_diff_rgb": 9.0,
+    "dartboard_right_half_mean_abs_diff_rgb": 2.713,
+    "dartboard_right_half_max_abs_diff_rgb": 17.0
+  },
+  "v1_regions": {
+    "room-006_wall_above_board": {
+      "box": [
+        1080,
+        195,
+        1180,
+        240
+      ],
+      "ref": {
+        "rgb": [
+          151.0,
+          108.0,
+          80.0
+        ],
+        "lab": [
+          49.41,
+          13.48,
+          22.63
+        ]
+      },
+      "before": {
+        "rgb": [
+          157.0,
+          105.0,
+          75.0
+        ],
+        "lab": [
+          49.23,
+          16.39,
+          25.1
+        ]
+      },
+      "after": {
+        "rgb": [
+          150.0,
+          113.0,
+          84.0
+        ],
+        "lab": [
+          50.61,
+          10.6,
+          21.44
+        ]
+      },
+      "dE_before": 3.82,
+      "dE_after": 3.34,
+      "dE_improvement": 0.48
+    },
+    "room-006_wall_right_of_door": {
+      "box": [
+        1920,
+        220,
+        2120,
+        340
+      ],
+      "ref": {
+        "rgb": [
+          164.0,
+          129.0,
+          95.0
+        ],
+        "lab": [
+          56.51,
+          8.45,
+          23.6
+        ]
+      },
+      "before": {
+        "rgb": [
+          175.0,
+          118.0,
+          84.0
+        ],
+        "lab": [
+          54.78,
+          18.27,
+          27.73
+        ]
+      },
+      "after": {
+        "rgb": [
+          168.0,
+          130.0,
+          99.0
+        ],
+        "lab": [
+          57.26,
+          10.58,
+          22.13
+        ]
+      },
+      "dE_before": 10.79,
+      "dE_after": 2.69,
+      "dE_improvement": 8.1
+    },
+    "room-007_door_jamb_left": {
+      "box": [
+        1465,
+        420,
+        1485,
+        580
+      ],
+      "ref": {
+        "rgb": [
+          120.0,
+          67.0,
+          62.0
+        ],
+        "lab": [
+          34.77,
+          20.53,
+          13.11
+        ]
+      },
+      "before": {
+        "rgb": [
+          137.0,
+          69.0,
+          34.0
+        ],
+        "lab": [
+          37.12,
+          25.78,
+          33.63
+        ]
+      },
+      "after": {
+        "rgb": [
+          71.0,
+          29.0,
+          17.0
+        ],
+        "lab": [
+          16.79,
+          19.08,
+          17.22
+        ]
+      },
+      "dE_before": 21.31,
+      "dE_after": 18.5,
+      "dE_improvement": 2.81
+    },
+    "room-007_door_jamb_right": {
+      "box": [
+        1838,
+        420,
+        1865,
+        580
+      ],
+      "ref": {
+        "rgb": [
+          114.0,
+          58.0,
+          61.0
+        ],
+        "lab": [
+          31.37,
+          25.84,
+          8.44
+        ]
+      },
+      "before": {
+        "rgb": [
+          129.0,
+          63.0,
+          29.0
+        ],
+        "lab": [
+          34.31,
+          25.2,
+          32.62
+        ]
+      },
+      "after": {
+        "rgb": [
+          65.0,
+          26.0,
+          15.0
+        ],
+        "lab": [
+          14.94,
+          18.45,
+          16.04
+        ]
+      },
+      "dE_before": 24.37,
+      "dE_after": 19.55,
+      "dE_improvement": 4.81
+    },
+    "room-007_door_head": {
+      "box": [
+        1560,
+        185,
+        1780,
+        215
+      ],
+      "ref": {
+        "rgb": [
+          121.0,
+          83.0,
+          78.0
+        ],
+        "lab": [
+          39.23,
+          15.48,
+          9.26
+        ]
+      },
+      "before": {
+        "rgb": [
+          124.0,
+          67.0,
+          36.0
+        ],
+        "lab": [
+          34.62,
+          21.75,
+          28.84
+        ]
+      },
+      "after": {
+        "rgb": [
+          72.0,
+          38.0,
+          24.0
+        ],
+        "lab": [
+          19.51,
+          14.62,
+          16.3
+        ]
+      },
+      "dE_before": 21.07,
+      "dE_after": 20.96,
+      "dE_improvement": 0.11
+    },
+    "room-008_phone_body": {
+      "box": [
+        2000,
+        385,
+        2060,
+        480
+      ],
+      "ref": {
+        "rgb": [
+          130.0,
+          97.0,
+          77.0
+        ],
+        "lab": [
+          44.15,
+          10.27,
+          16.49
+        ]
+      },
+      "before": {
+        "rgb": [
+          138.0,
+          102.0,
+          71.0
+        ],
+        "lab": [
+          46.13,
+          10.12,
+          23.13
+        ]
+      },
+      "after": {
+        "rgb": [
+          110.0,
+          81.0,
+          60.0
+        ],
+        "lab": [
+          37.08,
+          8.82,
+          17.28
+        ]
+      },
+      "dE_before": 6.93,
+      "dE_after": 7.26,
+      "dE_improvement": -0.33
+    },
+    "room-008_phone_handset": {
+      "box": [
+        1955,
+        390,
+        1985,
+        480
+      ],
+      "ref": {
+        "rgb": [
+          71.0,
+          47.0,
+          44.0
+        ],
+        "lab": [
+          22.08,
+          11.15,
+          5.83
+        ]
+      },
+      "before": {
+        "rgb": [
+          153.0,
+          116.0,
+          82.0
+        ],
+        "lab": [
+          51.69,
+          10.49,
+          24.03
+        ]
+      },
+      "after": {
+        "rgb": [
+          45.0,
+          30.0,
+          22.0
+        ],
+        "lab": [
+          12.89,
+          5.58,
+          8.83
+        ]
+      },
+      "dE_before": 34.76,
+      "dE_after": 11.16,
+      "dE_improvement": 23.61
+    },
+    "room-009_keg_steel_top": {
+      "box": [
+        920,
+        520,
+        1020,
+        560
+      ],
+      "ref": {
+        "rgb": [
+          152.0,
+          107.0,
+          95.0
+        ],
+        "lab": [
+          49.51,
+          16.17,
+          13.58
+        ]
+      },
+      "before": {
+        "rgb": [
+          55.0,
+          38.0,
+          27.0
+        ],
+        "lab": [
+          17.02,
+          6.31,
+          10.4
+        ]
+      },
+      "after": {
+        "rgb": [
+          120.0,
+          100.0,
+          90.0
+        ],
+        "lab": [
+          44.01,
+          6.56,
+          8.25
+        ]
+      },
+      "dE_before": 34.1,
+      "dE_after": 12.29,
+      "dE_improvement": 21.81
+    },
+    "room-009_keg_yellow_band": {
+      "box": [
+        920,
+        580,
+        1020,
+        625
+      ],
+      "ref": {
+        "rgb": [
+          142.0,
+          83.0,
+          34.0
+        ],
+        "lab": [
+          41.36,
+          19.13,
+          34.04
+        ]
+      },
+      "before": {
+        "rgb": [
+          80.0,
+          59.0,
+          43.0
+        ],
+        "lab": [
+          26.76,
+          7.27,
+          13.11
+        ]
+      },
+      "after": {
+        "rgb": [
+          122.0,
+          74.0,
+          24.0
+        ],
+        "lab": [
+          36.16,
+          16.03,
+          35.99
+        ]
+      },
+      "dE_before": 28.14,
+      "dE_after": 6.36,
+      "dE_improvement": 21.78
+    },
+    "room-005_fan_hub": {
+      "box": [
+        865,
+        95,
+        905,
+        130
+      ],
+      "ref": {
+        "rgb": [
+          83.0,
+          54.0,
+          49.0
+        ],
+        "lab": [
+          25.84,
+          12.64,
+          8.33
+        ]
+      },
+      "before": {
+        "rgb": [
+          66.0,
+          38.0,
+          24.0
+        ],
+        "lab": [
+          18.41,
+          11.07,
+          14.19
+        ]
+      },
+      "after": {
+        "rgb": [
+          87.0,
+          59.0,
+          46.0
+        ],
+        "lab": [
+          27.74,
+          10.91,
+          12.92
+        ]
+      },
+      "dE_before": 9.59,
+      "dE_after": 5.26,
+      "dE_improvement": 4.33
+    }
+  },
+  "room_003_status": "deferred per kit/FAULTS.md ('read when smoke stands') and room-002 dartboard freeze"
+}
