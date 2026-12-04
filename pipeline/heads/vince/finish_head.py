@@ -4,12 +4,14 @@ measurements (surface stretch per shape, eyeball through lid). System Python (nu
 
   python3 pipeline/heads/vince/finish_head.py <folder with warped.npz>
 
-Writes <folder>/head.npz and <folder>/geometry.json.
+Writes <folder>/head.npz, <folder>/geometry.json and the three pictures of maps.py.
 """
 import json, math, os, sys, time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import maps  # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = sys.argv[1]
 CFG = json.load(open(os.path.join(ROOT, "config", "showcase.json")))
@@ -280,10 +282,13 @@ def seg_dist(P2, pts):
 
 
 xz = V[face][:, [0, 2]]
+# where each point lies on the skin's pictures (maps.py): the front view as the sculpt sees it, kept through every later move
+UV_XZ = V[:, [0, 2]].copy()
+UV_BEHIND = np.ones(len(V), dtype=bool); UV_BEHIND[sk_i] = V[sk_i, 1] >= SC["maps"]["behindYM"]
 bed = np.zeros(len(V))                               # how deep in a groove's bed, for the colour
 for g in SC["grooves"]["lines"]:
     for sgn in ((1, -1) if g["both"] else (1,)):
-        pts = np.array(g["pts"], dtype=float) * 1e-3 * np.array([sgn, 1])
+        pts = maps.rounded(g["pts"]) * 1e-3 * np.array([sgn, 1])
         d = seg_dist(xz, pts)
         w = g["w"] * 1e-3
         disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - SC["grooves"]["ridge"] * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
@@ -449,10 +454,11 @@ colour[skin] *= (1.0 - SC["grooves"]["dark"] * bed[skin])[:, None]
 
 # ------------------------------------------------------------------ helpers to add a part bound to the skin
 stris = tris_of([p for p in polys if skin[p[0]]])
-ADD_V, ADD_P, ADD_PART, ADD_COL, ADD_BIND = [], [], [], [], []       # bind: (triangle, weights) or None
+ADD_V, ADD_P, ADD_PART, ADD_COL, ADD_BIND, ADD_UV = [], [], [], [], [], []       # bind: (triangle, weights) or None
 
 
-def add_part(Vn, Pn, name, rgb, bind=None):
+def add_part(Vn, Pn, name, rgb, bind=None, uv=None):
+    ADD_UV.append(np.asarray(uv) if uv is not None else np.full((len(Vn), 2), 0.004))
     off = len(V) + sum(len(a) for a in ADD_V)
     ADD_V.append(np.asarray(Vn)); ADD_P.extend(tuple(int(i) + off for i in p) for p in Pn)
     ADD_PART.extend([name] * len(Vn)); ADD_COL.append(np.asarray(rgb) if np.ndim(rgb) == 2 else np.repeat(np.asarray(rgb)[None], len(Vn), axis=0))
@@ -722,7 +728,8 @@ if np.cross(hv[q[1]] - hv[q[0]], hv[q[2]] - hv[q[0]]) @ (hv[q[0]] - Ch) < 0:
     hf = [f[::-1] for f in hf]
 # a comb mark's bed is darker and its crest lighter, as clay pressed with a tool is
 shade = np.where(col_of % Hh["columnsAStrand"] == 0, 1 - Hh["grooveDark"] * e * depth_j[col_of] / Hh["grooveDepthM"] / 1.5, 1 + Hh["crestLight"] * e)
-add_part(hv, hf, "hair", np.clip(np.asarray(COL["hair"])[None] * shade[used.reshape(-1), None], 0, 1), None)
+hair_uv = np.c_[gjj / (Hh["columnsAStrand"] * SC["maps"]["hair"]["tileStrands"]), gth / 40.0][used.reshape(-1)]      # across the strands, along them
+add_part(hv, hf, "hair", np.clip(np.asarray(COL["hair"])[None] * shade[used.reshape(-1), None], 0, 1), None, hair_uv)
 REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
                "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
@@ -735,6 +742,7 @@ nV0 = len(V)
 allV = np.vstack([V] + ADD_V)
 allpart = np.array(list(part) + ADD_PART, dtype=object)
 allcol = np.vstack([colour] + ADD_COL)
+alluv = np.vstack([maps.uv_skin(UV_XZ, UV_BEHIND, SC["maps"]["box"])] + ADD_UV)
 allpolys = polys + ADD_P
 allshapes = {}
 for k, d in shapes.items():
@@ -753,7 +761,7 @@ usedp = np.zeros(len(allV), dtype=bool)
 for p in allpolys:
     usedp[list(p)] = True
 keep = np.where(usedp)[0]; remap = -np.ones(len(allV), dtype=np.int64); remap[keep] = np.arange(len(keep))
-allV, allpart, allcol = allV[keep], allpart[keep], allcol[keep]
+allV, allpart, allcol, alluv = allV[keep], allpart[keep], allcol[keep], alluv[keep]
 allpolys = [tuple(int(remap[i]) for i in p) for p in allpolys]
 allshapes = {k: d[keep] for k, d in allshapes.items()}
 
@@ -852,7 +860,9 @@ REC["neckNote"] = "the middle of the lowest 20 mm of the neck, from the point be
 REC["points"] = {p: int((allpart == p).sum()) for p in sorted(set(allpart))}
 REC["points"]["all"] = int(len(allV))
 
-np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.astype(str), colour=allcol,
+REC["maps"] = maps.write(OUT, SC, lip_z)
+lap("maps")
+np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.astype(str), colour=allcol, uv=alluv.astype(np.float32),
                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
 GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},

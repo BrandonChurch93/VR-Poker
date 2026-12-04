@@ -34,7 +34,7 @@ def lap(s):
 
 def load():
     D = np.load(os.path.join(WORK, "head.npz"))
-    return dict(verts=D["verts"].astype(float), part=D["part"].astype(object), colour=D["colour"].astype(float),
+    return dict(verts=D["verts"].astype(float), part=D["part"].astype(object), colour=D["colour"].astype(float), uv=D["uv"].astype(float),
                 polys=[tuple(int(i) for i in p if i >= 0) for p in D["polys"]],
                 shapes={k[6:]: D[k].astype(float) for k in D.files if k.startswith("shape_")})
 
@@ -53,16 +53,34 @@ def new_object(name, verts, polys, mats=None, mat_of_poly=None):
     return ob
 
 
-def clay(name, rgb, vertex_colour=False, rough=0.78):
+def picture(name, colour_data):
+    im = bpy.data.images.load(os.path.join(WORK, name), check_existing=True)
+    im.colorspace_settings.name = "sRGB" if colour_data else "Non-Color"
+    return im
+
+
+def clay(name, rgb, vertex_colour=False, rough=0.78, normal=None, colour=None):
+    """normal, colour: file names of maps.py's pictures in the work folder (the head's own UVs)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*rgb, 1)
     b.inputs["Roughness"].default_value = rough
     if vertex_colour:
-        a = m.node_tree.nodes.new("ShaderNodeVertexColor")
+        a = nt.nodes.new("ShaderNodeVertexColor")
         a.layer_name = "Col"
-        m.node_tree.links.new(a.outputs["Color"], b.inputs["Base Color"])
+        if colour:
+            t = nt.nodes.new("ShaderNodeTexImage"); t.image = picture(colour, True)
+            mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.0
+            nt.links.new(a.outputs["Color"], mx.inputs[6]); nt.links.new(t.outputs["Color"], mx.inputs[7])
+            nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        else:
+            nt.links.new(a.outputs["Color"], b.inputs["Base Color"])
+    if normal:
+        t = nt.nodes.new("ShaderNodeTexImage"); t.image = picture(normal, False)
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.uv_map = "UVMap"
+        nt.links.new(t.outputs["Color"], nm.inputs["Color"]); nt.links.new(nm.outputs["Normal"], b.inputs["Normal"])
     return m
 
 
@@ -105,8 +123,12 @@ def pick_mesh():
 def build_objects(H, names, ball_rings=10):
     # the hair is the same clay worked smoother: its own material on the same mesh, so the comb marks catch the light
     hairy = H["part"] == "hair"
-    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True), clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH)],
+    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
+                                                       clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png")],
                       [1 if hairy[p[0]] else 0 for p in H["polys"]])
+    uvl = head.data.uv_layers.new(name="UVMap")
+    li = np.zeros(len(head.data.loops), dtype=np.int32); head.data.loops.foreach_get("vertex_index", li)
+    uvl.data.foreach_set("uv", H["uv"][li].astype(np.float32).ravel())
     head.data.name = "head"
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
@@ -197,7 +219,7 @@ def export(H, names, path, ball_rings):
                               export_texcoords=True, export_normals=True, export_tangents=False, export_materials="EXPORT",
                               export_morph=True, export_morph_normal=False, export_morph_tangent=False,
                               export_try_sparse_sk=True, export_try_omit_sparse_sk=False, export_animations=False, export_vertex_color="ACTIVE",
-                              export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
+                              export_image_format="JPEG", export_image_quality=88, export_jpeg_quality=88, export_skins=False, export_cameras=False, export_lights=False, export_extras=True, export_attributes=True)
     pts, found = glb_points(path)
     return dict(file=os.path.basename(path), bytes=os.path.getsize(path), mb=round(os.path.getsize(path) / 1e6, 3), points=pts,
                 points_all=int(sum(pts.values())), shapes_in_file=len(found), shapes_wanted=len(names), missing=[n for n in names if n not in found])
@@ -218,7 +240,7 @@ def reduce(H, keep_names, plan=None):
         want = {p: min(counts[p], plan.get(p, counts[p])) for p in counts}
         groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
                  [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
-    Vn, Pn, partn, coln = [], [], [], []
+    Vn, Pn, partn, coln, uvn = [], [], [], [], []
     Sn = {k: [] for k in keep_names}
     off = 0
     for grp in groups:
@@ -231,7 +253,7 @@ def reduce(H, keep_names, plan=None):
         if counts[p] <= want[p]:                               # kept point for point
             for k in keep_names:
                 Sn[k].append(H["shapes"][k][sel])
-            coln.append(H["colour"][sel]); Vn.append(H["verts"][sel])
+            coln.append(H["colour"][sel]); Vn.append(H["verts"][sel]); uvn.append(H["uv"][sel])
             Pn += [tuple(int(i) + off for i in q) for q in pp]
             partn += list(part[sel])
             off += len(sel)
@@ -278,11 +300,12 @@ def reduce(H, keep_names, plan=None):
             dd[np.linalg.norm(dd, axis=1) < LOOK["deltaFloorM"]] = 0.0
             Sn[k].append(dd)
         coln.append((H["colour"][sel][idx] * wts[:, :, None]).sum(1))
+        uvn.append((H["uv"][sel][idx] * wts[:, :, None]).sum(1))
         Vn.append(V)
         Pn += [tuple(int(i) + off for i in q) for q in polys]
         partn += list(part[sel][idx[np.arange(len(V)), wts.argmax(1)]])
         off += len(V)
-    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln))
+    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln), uv=np.vstack(uvn))
 
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh

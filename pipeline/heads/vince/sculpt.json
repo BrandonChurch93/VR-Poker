@@ -72,8 +72,30 @@
     "hairlineFrontNote": "the same edge as F2's rest panel shows it, as [distance from the middle, z] mm: the dip in the middle, the square corners, down the temples. The front of the head (y under frontUntilYM[0]) follows this, the back (y over frontUntilYM[1]) follows the profile's, between them a blend.",
     "frontUntilYM": [0.03, 0.085],
     "earBox": {"xOver": 0.116, "y": [0.095, 0.195], "z": [-0.1, 0.03]},
-    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 6, "frontRollDeg": [30, 63], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0046, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
+    "axisYZM": [0.143, -0.005], "sideFromZM": 0.03, "strandPitchM": 0.0064, "columnsAStrand": 2, "rowStepDeg": 5, "frontRollDeg": [30, 63], "rowStepFrontDeg": 3, "seed": 11, "grooveDepthM": 0.0046, "grooveDark": 0.6, "crestLight": 0.25, "wander": 0.35,
     "frontWiden": 1.06, "frontWidenNote": "MEASURED Dec 4: with the outline at F2's own width the hair in the proof (camera 2.57 m off, the hair 100 mm behind the eyes) stood 8 px inside F2's at the brows; the outline is widened by this so the picture matches", "thickMostM": 0.046, "thickSideM": 0.024, "thickLeastM": 0.005, "edgeM": 0.007, "lipM": 0.006, "tuckM": 0.0015
+  },
+  "maps": {
+    "note": "the fine tool work, as pictures written by maps.py: a normal map and a colour map for the skin (the face from the front over box, metres; a point behind behindYM is put on the flat margin), and a tiling normal map of comb lines for the hair. Every groove above also gets a sharp bed here (coreWideMm, coreDeepMm at a groove 4 mm deep or more); lines: more creases that are only in the pictures, [x, z] mm as the grooves, mirrored unless both is false.",
+    "size": 1024, "box": {"x": 0.120, "z": [-0.200, 0.125]}, "behindYM": 0.075,
+    "coreWideMm": 1.0, "coreDeepMm": 0.6, "normalStrength": 1.0, "notFor": ["cheekFold"],
+    "lines": [
+      {"name": "crow2", "pts": [[86, 5], [97, 6], [107, 3]], "w": 0.9, "depth": 0.5},
+      {"name": "crow3", "pts": [[85, -8], [95, -14], [103, -22]], "w": 0.9, "depth": 0.5},
+      {"name": "underEye", "pts": [[30, -19], [42, -27], [56, -30], [70, -27], [80, -21]], "w": 0.9, "depth": 0.45},
+      {"name": "underBag", "pts": [[40, -46], [55, -50], [70, -47]], "w": 0.9, "depth": 0.35},
+      {"name": "forehead3", "both": false, "pts": [[-42, 105], [-20, 102], [0, 100], [20, 102], [42, 105]], "w": 1.2, "depth": 0.5},
+      {"name": "philtrum", "pts": [[5, -82], [6.5, -99]], "w": 1.6, "depth": 0.35},
+      {"name": "lipCorner", "pts": [[49, -110], [56, -115]], "w": 1.0, "depth": 0.5}
+    ],
+    "strokes": {"count": 110, "seed": 5, "lengthMm": [5, 13], "wideMm": 0.6, "deepMm": 0.12},
+    "lips": {"note": "the lips' outline from his right corner to the middle [x, z] mm on a face whose lips meet at lineZMm (moved to where the built lips meet); mirrored", "lineZMm": -109.2,
+             "upper": [[-47, -110.5], [-30, -106], [-9, -103.5], [0, -104.5]], "lower": [[-47, -110.5], [-32, -116.5], [-14, -120], [0, -120.5]], "softMm": 2.5, "edgeHighMm": 0.4, "tint": [0.92, 0.78, 0.77]},
+    "colour": {"bed": [0.16, 0.26, 0.28], "spots": [
+      {"name": "cheek", "c": [62, -62], "r": 30, "tint": [1.0, 0.93, 0.91]},
+      {"name": "nose", "c": [0, -64], "r": 20, "tint": [1.0, 0.92, 0.90]},
+      {"name": "socket", "c": [55, -4], "r": 36, "tint": [0.96, 0.89, 0.87]}]},
+    "hair": {"size": 256, "seed": 3, "tileStrands": 4, "linesATile": 11, "tileWideMm": 25.6, "wideMm": 0.55, "deepMm": 0.45, "strength": 1.0, "strength_note": "tileWideMm = tileStrands x the hair's strandPitchM"}
   },
   "jaw": {
     "note": "edge: the under-edge of the jaw in profile [y, z] mm from the chin back to the lobe of the ear, then the line under the back of the skull. Skin under it is drawn in to the neck: a column neckRadiusM round a middle neckMiddleYM behind the eye line, complete blendM under the edge. P2 hides the neck in the turtleneck; the edge is read off the jaw's shadow line there and the ear's lobe.",
