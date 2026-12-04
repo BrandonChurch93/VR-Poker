@@ -858,11 +858,7 @@
   "squareTop": 2.5,
   "squareMullet": 3.2,
   "lockMm": 13,
-  "lockDeepMm": 1.3,
-  "sweepCentre": [
-   140,
-   -20
-  ],
+  "lockDeepMm": 1.0,
   "dropInsideMm": 4,
   "fringe": {
    "note": "each lock from its root under the roll to its tip on the forehead [x, height], read off F3; bend bows it sideways; layer lifts every other one so they overlap; a lock keeps most of its width to a blunt round tip",
@@ -1092,7 +1088,52 @@
     152,
     -200
    ]
-  ]
+  ],
+  "flow": {
+   "note": "the strands fan out from a point at the middle of the front hairline (poleHeightMm above the eyes, poleOutMm in front of the skin) round an axis that runs from there back and down; locksRound is how many grooves in the clay go round, tilesRound how many times the strand picture repeats round, tileAlongMm its length along a strand",
+   "poleHeightMm": 104,
+   "poleOutMm": 14,
+   "axis": [
+    0,
+    0.62,
+    -0.78
+   ],
+   "locksRound": 44,
+   "tilesRound": 10,
+   "tileAlongMm": 70
+  },
+  "strandPicture": {
+   "note": "layers are [strands across one repeat, depth in mm, sharpness of the groove]; tileAcrossMm is what one repeat spans on the side of the head",
+   "px": {
+    "film": 512,
+    "rough": 256
+   },
+   "layers": [
+    [
+     3,
+     1.3,
+     0.5
+    ],
+    [
+     8,
+     0.8,
+     0.6
+    ],
+    [
+     24,
+     0.3,
+     0.7
+    ],
+    [
+     64,
+     0.08,
+     0.8
+    ]
+   ],
+   "tileAcrossMm": 60,
+   "tileAlongMm": 70,
+   "strength": 1.0
+  }
  },
  "eye": {
   "pupilDeg": 11,

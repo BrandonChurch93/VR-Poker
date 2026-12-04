@@ -25,7 +25,7 @@
   "donnie_clay_hair": {
    "roughness": 0.68,
    "specular": 0.35,
-   "bumpMm": 0.3,
+   "bumpMm": 0,
    "bumpScale": 160
   },
   "donnie_clay_mouth": {
@@ -40,6 +40,12 @@
    "roughness": 0.1,
    "specular": 0.5,
    "coat": 1.0
+  },
+  "donnie_clay_hair_plain": {
+   "roughness": 0.68,
+   "specular": 0.35,
+   "bumpMm": 0,
+   "bumpScale": 160
   }
  },
  "views": {

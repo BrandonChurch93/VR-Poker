@@ -748,6 +748,73 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
 
 
 # ------------------------------------------------------------------------ hair
+class HairFlow:
+    """where a point of the hair sits in the flow of the strands: its angle round the fan's axis (which strand),
+    how far along the axis, how far out from it. The same numbers lay the strand picture on the hair."""
+
+    def __init__(self, skin):
+        f = D["hair"]["flow"]
+        hit, n, fi = skin.from_front(0.0, f["poleHeightMm"])
+        self.pole = np.array(hit) + np.array([0.0, -f["poleOutMm"], 0.0])
+        a = np.array(f["axis"], float); self.axis = a / np.linalg.norm(a)
+        self.e1 = np.array([1.0, 0.0, 0.0])
+        self.e2 = np.cross(self.axis, self.e1)
+        self.locks = f["locksRound"]
+        self.tiles = f["tilesRound"]; self.tile_mm = f["tileAlongMm"]
+
+    def at(self, V):
+        w = V - self.pole
+        t = w @ self.axis
+        perp = w - t[:, None] * self.axis[None]
+        return np.arctan2(perp @ self.e1, -(perp @ self.e2)), t, np.linalg.norm(perp, axis=1)
+
+    def uv(self, V, faces):
+        """one (u, v) for every corner of every face; a face that crosses the seam is unwrapped whole."""
+        phi, t, r = self.at(V)
+        out = []
+        for fc in faces:
+            ph = phi[list(fc)].copy()
+            ph = ph[0] + (ph - ph[0] + math.pi) % (2 * math.pi) - math.pi
+            out.append([(float(a) / (2 * math.pi) * self.tiles, float(t[i]) / self.tile_mm) for a, i in zip(ph, fc)])
+        return out
+
+
+def strand_picture(path, px=512):
+    """the strands as a normal map that repeats: 16 strands across, bundled 4 and 2 to a lock, finer hairs on top;
+    each wanders a little along its length. Written as a PNG and kept in the file."""
+    sp = D["hair"]["strandPicture"]
+    rng = np.random.default_rng(7)
+    u = (np.arange(px) + 0.5) / px; v = (np.arange(px) + 0.5) / px
+    U, Vv = np.meshgrid(u, v)
+    h = np.zeros((px, px))
+    for k, deep, sharp in sp["layers"]:
+        ps = sum(rng.uniform(0.15, 0.5) / j * np.sin(2 * math.pi * (j * Vv + rng.uniform())) for j in (1, 2, 3))
+        # a strand is not the same depth all round the head: a slow change across and along that still repeats
+        vary = 1 + 0.35 * np.sin(2 * math.pi * (U * rng.integers(1, 4) + Vv * rng.integers(1, 3) + rng.uniform()))
+        h += deep * vary * np.abs(np.cos(math.pi * k * U + ps)) ** sharp
+    mm_px = sp["tileAcrossMm"] / px, sp["tileAlongMm"] / px
+    du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * mm_px[0])
+    dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * mm_px[1])
+    n = np.stack([-du, -dv, np.ones_like(h)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    img = bpy.data.images.new("donnie_hair_strands", px, px, alpha=False, is_data=True)
+    rgba = np.ones((px, px, 4), np.float32); rgba[..., :3] = n * 0.5 + 0.5
+    img.pixels.foreach_set(rgba.ravel())
+    img.filepath_raw = path; img.file_format = "PNG"; img.save()
+    img.colorspace_settings.name = "Non-Color"
+    return img
+
+
+def lay_uv(ob, corners):
+    me = ob.data
+    layer = me.uv_layers.new(name="UVMap")
+    flat = np.zeros(len(me.loops) * 2)
+    for p in me.polygons:
+        for k, li in enumerate(p.loop_indices):
+            flat[2 * li], flat[2 * li + 1] = corners[p.index][k]
+    layer.data.foreach_set("uv", flat)
+
+
 def build_hair(nth, nz, skin, voxel, most):
     """The hair as one lump of clay, carved. First a closed lump: at each height the rounded outline measured on
     both sheets. Then the face is cut out of it along P3's hairline (temple, sideburn, behind the ear, the front
@@ -881,15 +948,14 @@ def build_hair(nth, nz, skin, voxel, most):
     me = bpy.data.meshes.new("tmp"); me.from_pydata([tuple(v) for v in V], [], faces); me.update()
     N = np.array([v.normal[:] for v in me.vertices])
     bpy.data.meshes.remove(me)
-    # strands: over the top and down the back they run front to back (stripes across x); on the sides they sweep
-    # back round a point behind the ear, then hang.
+    # strands: they leave the middle of the front hairline like a fan, go over the top and round the sides, and
+    # run down and back to the collar (F3, P3). A strand is a line of one angle round the axis of that fan.
     lam, amp = hp["lockMm"], hp["lockDeepMm"]
     dep, zz = V[:, 1] - off, V[:, 2]
-    sw = hp["sweepCentre"]
-    rho = np.where(zz > sw[1], np.hypot(dep - sw[0], zz - sw[1]), np.abs(dep - sw[0]))
-    wob = 0.5 * np.sin(zz / 31.0) + 0.4 * np.sin(dep / 23.0)
-    wside = np.clip(N[:, 0] ** 2 * 1.6, 0, 1)
-    g = (1 - wside) * np.cos(2 * math.pi * V[:, 0] / lam + wob) + wside * np.cos(2 * math.pi * rho / lam + wob)
+    flow = HairFlow(skin)
+    phi, along, rperp = flow.at(V)
+    wob = 0.35 * np.sin(along / 37.0) + 0.25 * np.sin(along / 17.0 + 1.1)
+    g = np.cos(phi * flow.locks + wob)
     big = hp["lumpMm"] * np.sin(V[:, 0] / 37.0 + 1.3) * np.sin(zz / 29.0) * np.cos(dep / 41.0)
     fade = np.clip((gap - 1.0) / 6.0, 0.0, 1.0) * smooth01((zs[0] + 4.0 - zz) / hp["topCalmMm"])
     V = V + N * ((amp * g + big) * fade)[:, None]
@@ -903,7 +969,7 @@ def build_hair(nth, nz, skin, voxel, most):
         decimate(ob, most / len(V))
         V = np.array([v.co[:] for v in ob.data.vertices]); faces = [tuple(p_.vertices) for p_ in ob.data.polygons]
         dm = ob.data; bpy.data.objects.remove(ob); bpy.data.meshes.remove(dm)
-    return V, faces
+    return V, faces, flow.uv(V, faces)
 
 
 def build_fringe(skin, nu, nv):
@@ -979,7 +1045,7 @@ def outward(V, F, direction):
 
 
 # --------------------------------------------------------------------- Blender
-def material(name, rough, sheen=0.0, coat=0.0):
+def material(name, rough, sheen=0.0, coat=0.0, relief=None, strength=1.0):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -987,6 +1053,11 @@ def material(name, rough, sheen=0.0, coat=0.0):
     vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "Col"
     nt.links.new(vc.outputs["Color"], bsdf.inputs["Base Color"])
     bsdf.inputs["Roughness"].default_value = rough
+    if relief is not None:                                           # a normal map that rides the surface
+        tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = relief
+        nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = strength
+        nt.links.new(tex.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     if coat:
         bsdf.inputs["Coat Weight"].default_value = coat
         bsdf.inputs["Coat Roughness"].default_value = 0.08
@@ -1073,7 +1144,9 @@ def build(tier, out_dir, core, record):
     P, part, polys = core["P"], core["part"], core["polys"]
     C = skin_colours(core)
     skin = Skin(core)
-    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72), mouth=material("donnie_clay_mouth", 0.6),
+    strands = strand_picture(os.path.join(out_dir, "donnie-hair-strands.png"), D["hair"]["strandPicture"]["px"][tier])
+    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]),
+                piece=material("donnie_clay_hair_plain", 0.72), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
@@ -1108,11 +1181,12 @@ def build(tier, out_dir, core, record):
         V, F, binds = lay_pieces(skin, spec, nu, nv)
         sh = piece_shapes(binds, core, ride=ride_line(skin, spec, V) if "rideLine" in spec else None)
         pieces[nm] = dict(V=V, F=F, shapes=sh, binds=binds)
-        made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["hair"], sh, root)
-    hv, hf = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
+        made[nm] = make_object(nm, V, F, np.tile(COL["hair"], (len(V), 1)), mats["piece"], sh, root)
+    hv, hf, huv = build_hair(tp["hairGrid"][0], tp["hairGrid"][1], skin, tp["hairSkinMm"], tp["hairPointsMost"])
     made["hair"] = make_object("hair", hv, hf, np.tile(COL["hair"], (len(hv), 1)), mats["hair"], None, root)
+    lay_uv(made["hair"], huv)
     fv, ff = build_fringe(skin, tp["fringeGrid"][0], tp["fringeGrid"][1])
-    made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["hair"], None, root)
+    made["fringe"] = make_object("fringe", fv, ff, np.tile(COL["hair"], (len(fv), 1)), mats["piece"], None, root)
     ev, ef, ec = build_eye(tp["eyeSegments"], D["eye"]["ringsDeg"][tier])
     for nm, c in (("eyeball_L", core["eyeC"][0]), ("eyeball_R", core["eyeC"][1])):
         made[nm] = make_object(nm, ev + c, ef, ec, mats["eye"], None, root, origin=c)
@@ -1120,7 +1194,7 @@ def build(tier, out_dir, core, record):
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", export_yup=True, export_apply=False, export_morph=True,
                               export_morph_normal=False, export_morph_tangent=False, export_try_sparse_sk=True, export_try_omit_sparse_sk=False,
                               export_vertex_color="ACTIVE", export_all_vertex_colors=False, export_extras=True, export_animations=False,
-                              export_texcoords=False, export_normals=True)
+                              export_texcoords=True, export_normals=True, export_image_format="AUTO")
     record[tier] = dict(file=path, bytes=os.path.getsize(path), blenderPoints={k: len(o.data.vertices) for k, o in made.items()})
     return skin, pieces
 

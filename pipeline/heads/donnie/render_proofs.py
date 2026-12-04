@@ -52,6 +52,8 @@ def clay(mat, spec):
         bsdf.inputs["Coat Roughness"].default_value = 0.08
     if "Specular IOR Level" in bsdf.inputs:
         bsdf.inputs["Specular IOR Level"].default_value = spec.get("specular", 0.5)
+    if bsdf.inputs["Normal"].is_linked:
+        return                                                       # the file's own normal map stays as it is
     if spec.get("bumpMm"):
         tex = nt.nodes.new("ShaderNodeTexNoise")
         tex.inputs["Scale"].default_value = spec["bumpScale"]
