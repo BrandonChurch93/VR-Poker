@@ -32,11 +32,13 @@ import {
   buildBeadsRailGeometry,
   buildNeonTubeGeometry,
   buildPhoneCradleGeometry,
+  buildPhoneGeometry,
   buildPullCordGeometry,
   calendarMaterial,
   cratesMaterial,
   disposeRoomSurfaceTextures,
   doorFrameMaterial,
+  extractPhoneFrontUv,
   floorMaterial,
   kegsMaterial,
   neonBackingMaterial,
@@ -422,9 +424,11 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
         ? scaleDartboardGeometry(from.geometry)
         : name === "room.door"
           ? reshapeDoorGeometry(from.geometry)
-          : name === "room.neon-sign.tube"
-            ? buildNeonTubeGeometry(stage.tier)
-            : from.geometry;
+          : name === "room.phone"
+            ? buildPhoneGeometry(stage.tier, from.geometry)
+            : name === "room.neon-sign.tube"
+              ? buildNeonTubeGeometry(stage.tier)
+              : from.geometry;
     const mesh = new THREE.Mesh(geom, material ?? (mapped ? bakedFor(name) : plain));
     // What stands still takes the shadow of what moves; its own shadows are in the bake.
     mesh.receiveShadow = mapped;
@@ -525,11 +529,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   pull.geometry = buildPullCordGeometry(stage.tier, lampRimY);
   parts["room.lamp-chain"].add(pull);
 
-  // Pass 5: Brushed-chrome wall-phone cradle hooks & bottom cord grommet.
+  // Pass 5 / M163 Point 5: Brushed-steel wall-phone cradle hooks & bottom cord grommet (baked lightmap UV blocks live neon at ?lamp=0).
   const phoneRow = places.find((p) => p.id === "phone");
-  const phoneCradleMat = phoneCradleMaterial(stage.tier);
+  const phoneSource = (shapes.meshes.get("room.phone") as THREE.Mesh | undefined)?.geometry;
+  const phoneFrontUv = phoneSource ? extractPhoneFrontUv(phoneSource) : ([0.5, 0.5] as [number, number]);
+  const phoneCradleMat = phoneCradleMaterial(stage.tier, bakedUniforms);
   const phoneCradleUniforms = (phoneCradleMat as unknown as { uniforms: { uCradleLampLevel: { value: number } } }).uniforms;
-  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier), phoneCradleMat);
+  const phoneCradle = new THREE.Mesh(buildPhoneCradleGeometry(stage.tier, phoneFrontUv), phoneCradleMat);
   phoneCradle.name = "room.phone.cradle";
   if (phoneRow) phoneCradle.position.set(phoneRow.at[0], phoneRow.at[1], phoneRow.at[2]);
   parts["room.phone"].add(phoneCradle);

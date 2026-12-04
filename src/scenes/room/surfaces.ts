@@ -8,34 +8,35 @@ import { lampDomeInsideY } from "./lamp";
 import { beads, door, lamp, neon, places, shelf, shell, wallRelief } from "./layout";
 
 /**
- * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
- * cool grey-olive lower dado band, and soft warm-ochre-taupe peeled plaster patches without
- * peach bias or harsh dark gray blotches under Join 37's G3 working grade.
- * Pass 6 softens peel-patch contrast with warmer ochre-taupe exposed plaster, feathered edges,
- * and gentle multi-scale vertical age/damp streaking at neutral mean luminance (within +/- 1 L* of Pass 4/5).
- * Pass 7 adds gentle architectural corner AO along vertical wall-to-wall intersections
- * (xLeft/xRight meeting zBack/zOutside) and soft lower-wall scuff/age patina above the baseboard,
- * strictly modulated with surface albedo (zero self-emission under ?lamp=0).
- * Pass 8 adds subtle, purely albedo-modulated contact AO behind the wall-mounted bottle shelf,
- * wall calendar, and wall phone (+ coiled cord) so each prop sits grounded on the plaster walls.
+ * room-006 / M163 Point 3: Olive-ochre mottled plaster walls (warm ochre near the lamp,
+ * grey-olive away from it), cool grey-olive lower dado band, soft vertical drips & varied damp stains,
+ * small (~30–60 px in V1) grey-lilac chipped-rim patches, short irregular cracks, fine speckle,
+ * and fine plaster weave/grain — strictly albedo-modulated (zero self-emission under ?lamp=0).
+ * M163 3(a): centerLift and 1.042 streak lift removed so mid-wall is not artificially brightened.
+ * M163 3(b): cornerAO kept on the right wall / back-right corner (V2) and removed from the left wall /
+ * back-left corner (V1 soft corner).
+ * M163 3(c): calendar contact AO tightened so it falls behind/right/under the calendar and does not
+ * darken the wall left of the calendar (12,610,52,690); the -16.82 L* baked-light gap is untouched.
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
   // Compensate for Join 37 G3 grade [1.13, 0.93, 0.93] + warm lamp #ffe6c2 so upper wall
-  // lands on V1's warm olive-ochre (Lab ~ 56.5, 8.5, 23.6) rather than peach (a ~ 18).
+  // lands on V1's warm olive-ochre (Lab ~ 51-58, 8-9, 20-24) rather than peach (a ~ 18).
   material.color.set("#c8c0b5");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  // Soft warm ochre-taupe exposed plaster under peel (closer to wall luma, avoids dark gray blotches).
-  (u.wColourB.value as THREE.Color).set("#b8ac9a");
+  // Match base wall color so wLayer's smooth tan peel islands and long thin stroke arcs do not paint over the wall;
+  // authentic small grey-lilac chipped patches, drips, cracks, speckle, and fine weave are generated procedurally below.
+  (u.wColourB.value as THREE.Color).set("#c8c0b5");
   // Grey-olive lower dado coat (replaces mauve-pink #938182).
   (u.wBand.value as THREE.Color).set("#7a8272");
-  // Reduce blotchy low-frequency stain (0.25 -> 0.11) while keeping band height/softness.
+  // Zero out wLayer's single large 380x210 slow stain blob while preserving dado band height/softness (z, w).
   const stain = u.wStain.value as THREE.Vector4;
-  stain.y = 0.11;
-  // Gentler cavity darkening so recessed peel patches read soft & weathered rather than dark gray.
+  stain.y = 0.0;
+  // Zero out wLayer's cavity and bump from clean-edged peel islands & long arcs; procedural relief replaces it below.
   const detail = u.wDetail.value as THREE.Vector4;
-  detail.z = 0.11;
+  detail.y = 0.0;
+  detail.z = 0.0;
 
   const calRow = places.find((p) => p.id === "calendar");
   const phoneRow = places.find((p) => p.id === "phone");
@@ -97,66 +98,223 @@ uniform vec4 uShelfContact; // zCenter, yCenter, halfLenZ, halfThickY
 uniform vec4 uShelfBrackets; // brk1Z, brk2Z, brkY, brkHalfH
 uniform vec4 uCalContact; // zCenter, yCenter, halfW_Z, halfH_Y
 uniform vec4 uPhoneContact; // xCenter, yCenter, halfW_X, halfH_Y
-uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
+uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y
+
+float wallHash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+vec2 wallHash22(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy);
+}
+float wallNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = wallHash21(i);
+  float b = wallHash21(i + vec2(1.0, 0.0));
+  float c = wallHash21(i + vec2(0.0, 1.0));
+  float d = wallHash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+float wallFbm3(vec2 p) {
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * wallNoise(p);
+    p = rot * p * 2.03 + vec2(17.1, 31.7);
+    a *= 0.5;
+  }
+  return v;
+}
+// Chipped grey-lilac plaster patch signed distance field (~8-15 cm = 30-58 px on V1 back wall).
+// Returns negative inside a patch, positive outside.
+float wallChipSdf(vec2 uv) {
+  float cellSize = 0.48;
+  vec2 g = uv / cellSize;
+  vec2 id = floor(g);
+  vec2 f = fract(g);
+  float best = 1.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 nid = id + vec2(float(i), float(j));
+      float keep = wallHash21(nid * 1.37 + 9.2);
+      if (keep < 0.60) continue;
+      vec2 h = wallHash22(nid * 2.13 + 4.7);
+      vec2 center = vec2(float(i), float(j)) + 0.20 + 0.60 * h;
+      vec2 d = (f - center) * cellSize;
+      // Anisotropic irregular flake: 0.030..0.064 m radius -> 6..13 cm across (~25-55 px in V1)
+      float ang = wallHash21(nid + 13.7) * 6.2831;
+      float ca = cos(ang), sa = sin(ang);
+      vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+      float asp = mix(0.55, 1.55, wallHash21(nid + 29.1));
+      dr.x *= asp;
+      float rad = mix(0.030, 0.064, wallHash21(nid + 41.3));
+      // Strong jagged chipped-plaster edge perturbation (angular flakes, not smooth discs)
+      float jag = (wallFbm3(uv * 16.0 + nid * 3.1) - 0.5) * 0.056
+                + (wallFbm3(uv * 38.0 + nid * 5.7) - 0.5) * 0.024
+                + (wallNoise(uv * 85.0 + nid * 7.3) - 0.5) * 0.010;
+      float sd = length(dr) - rad + jag;
+      best = min(best, sd);
+    }
+  }
+  return best;
+}
+// Short irregular hairline cracks (4-14 cm long, jagged, NOT long smooth arcs).
+float wallShortCrack(vec2 uv) {
+  float cellSize = 0.40;
+  vec2 g = uv / cellSize;
+  vec2 id = floor(g);
+  vec2 f = fract(g);
+  float crack = 0.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 nid = id + vec2(float(i), float(j));
+      float keep = wallHash21(nid * 3.17 + 19.4);
+      if (keep < 0.52) continue;
+      vec2 h = wallHash22(nid * 1.91 + 7.3);
+      vec2 center = vec2(float(i), float(j)) + 0.18 + 0.64 * h;
+      vec2 d = (f - center) * cellSize;
+      // Mostly vertical/diagonal short cracks (-35..+35 deg from vertical)
+      float ang = (wallHash21(nid + 5.7) - 0.5) * 1.25;
+      float ca = cos(ang), sa = sin(ang);
+      vec2 p = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+      float halfLen = mix(0.026, 0.072, wallHash21(nid + 11.3));
+      float kink = (wallFbm3(uv * 30.0 + nid * 5.1) - 0.5) * 0.018
+                 + (wallNoise(uv * 95.0 + nid * 2.3) - 0.5) * 0.005;
+      float along = abs(p.y) / halfLen;
+      float endTaper = 1.0 - smoothstep(0.55, 1.0, along);
+      float w = mix(0.0018, 0.0036, wallHash21(nid + 23.9)) * (0.45 + 0.55 * endTaper);
+      float line = (1.0 - smoothstep(w * 0.40, w * 1.50, abs(p.x + kink))) * endTaper;
+      // Slight broken/intermittent feel along the crack
+      float breakMask = smoothstep(0.18, 0.46, wallNoise(uv * 46.0 + nid * 9.7));
+      crack = max(crack, line * breakMask);
+    }
+  }
+  return crack;
+}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `  float wallBaseboardMask = 0.0;
   float wallBaseboardCap = 0.0;
   float wallCeilBeamMask = 0.0;
+  float wallPatchRough = 0.0;
   {
     float bbH = uWallGeom.x;
     float ceilY = uWallGeom.y;
     float zBack = uWallGeom.z;
-    // Wall-plane coordinates for organic plaster trowel patina & subtle vertical aging
-    float wallU = abs(wNormal.x) > 0.5 ? wRoom.z : wRoom.x;
+    // Wall-plane coordinates (metres) with a per-wall offset so walls do not mirror each other
+    float isSidePlane = step(0.5, abs(wNormal.x));
+    float wallSign = sign(wNormal.x + wNormal.z * 0.5);
+    float wallU = mix(wRoom.x, wRoom.z, isSidePlane) + wallSign * 0.73;
     float wallV = wRoom.y;
-    // Zero-mean multi-scale plaster micro-mottling (keeps average room luminance unchanged)
-    float mottle1 = sin(wallU * 4.7 + sin(wallV * 3.1) * 1.4) * cos(wallV * 5.3 - wallU * 2.2);
-    float mottle2 = sin(wallU * 17.3 - wallV * 13.7) * cos(wallV * 19.1 + wallU * 11.3);
-    float patina = 1.0 + 0.036 * mottle1 + 0.020 * mottle2;
+    vec2 wallUV = vec2(wallU, wallV);
     float isVertWall = 1.0 - smoothstep(0.6, 0.9, abs(wNormal.y));
     float inMainRoom = step(zBack - 0.03, wRoom.z);
-    // Architectural corner AO along vertical wall-to-wall intersections (xLeft/xRight meeting zBack/zOutside)
+
+    // M163 3(b): Keep cornerAO on the right wall & back-right corner (V2 bears it out);
+    // remove it from the left wall & back-left corner (V1 corner at x~870 is soft, not a hard dark line).
+    float isRightWall = smoothstep(0.35, 0.65, -wNormal.x);
+    float isBackWallFace = smoothstep(0.35, 0.65, wNormal.z);
     float distZ = min(abs(wRoom.z - uWallBounds.z), abs(wRoom.z - uWallBounds.w));
-    float distX = min(abs(wRoom.x - uWallBounds.x), abs(wRoom.x - uWallBounds.y));
-    float isSideWall = smoothstep(0.35, 0.65, abs(wNormal.x));
-    float cornerDist = mix(distX, distZ, isSideWall);
-    float cornerMask = isVertWall * inMainRoom;
-    float cornerTight = pow(1.0 - smoothstep(0.0, 0.22, cornerDist), 1.6);
-    float cornerBroadSide = pow(1.0 - smoothstep(0.0, 1.45, cornerDist), 1.35);
-    float cornerBroadBack = pow(1.0 - smoothstep(0.0, 0.85, cornerDist), 1.6);
-    float cornerAO = cornerMask * (0.19 * cornerTight + mix(0.045 * cornerBroadBack, 0.26 * cornerBroadSide, isSideWall));
-    // Gentle mid-wall tonal lift away from corners to preserve broad corner-to-center falloff & mean luminance
-    float centerLift = cornerMask * smoothstep(0.35, 1.45, cornerDist) * 0.042;
-    // Gentle multi-scale vertical age/damp/smoke streaking descending on upper/mid walls (matches V2 ref)
-    float streakBroad = 0.5 + 0.5 * sin(wallU * 3.1 + sin(wallU * 1.3) * 1.4 + wallV * 0.45);
-    float streakMed = sin(wallU * 8.4 + sin(wallU * 2.5) * 1.8 + wallV * 0.30);
-    float streakFine = sin(wallU * 16.5 - sin(wallU * 4.1) * 1.3 + wallV * 0.55);
-    float vertTaper = smoothstep(0.32, 1.85, wallV) * (1.0 - 0.25 * smoothstep(ceilY - 0.16, ceilY, wallV));
-    float streakMask = isVertWall * vertTaper * (
-      0.42 * smoothstep(0.38, 0.92, streakBroad)
-      + 0.38 * smoothstep(0.35, 0.95, streakMed)
-      + 0.20 * smoothstep(0.45, 0.96, streakFine)
+    float distRightX = abs(wRoom.x - uWallBounds.y);
+    float cornerDistRight = mix(distRightX, distZ, isRightWall);
+    float cornerMask = isVertWall * inMainRoom * clamp(isRightWall + isBackWallFace, 0.0, 1.0);
+    float cornerTight = pow(1.0 - smoothstep(0.0, 0.22, cornerDistRight), 1.6);
+    float cornerBroadSide = pow(1.0 - smoothstep(0.0, 1.45, cornerDistRight), 1.35);
+    float cornerBroadBack = pow(1.0 - smoothstep(0.0, 0.85, cornerDistRight), 1.6);
+    float cornerAO = cornerMask * (0.19 * cornerTight + mix(0.045 * cornerBroadBack, 0.26 * cornerBroadSide, isRightWall));
+
+    // --- Wall plaster form & texture (M163 Point 3: V1 mottled/drips/grey-lilac chips + V2 stains/short cracks/speckle/weave) ---
+    // 1. Broad multi-scale organic mottling (zero-mean around 1.0 so overall taken tone stays intact)
+    float mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
+    float mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
+    float patina = 1.0 + isVertWall * (0.22 * mottleBroad + 0.12 * mottleMed);
+
+    // 2. Soft vertical drips and varied damp stains (pure darkening from 1.0; NO 1.042 brightening lift)
+    float dripWarp = (wallFbm3(vec2(wallU * 2.2, wallV * 1.35) + vec2(5.4, 2.1)) - 0.5) * 0.22;
+    float dripColBroad = wallFbm3(vec2((wallU + dripWarp) * 3.6, wallV * 0.48 + 1.3));
+    float dripColFine = wallFbm3(vec2((wallU + dripWarp * 0.55) * 10.5, wallV * 1.05 - 2.7));
+    float stainEnv = smoothstep(0.42, 0.68, wallFbm3(vec2(wallU * 1.35 + 8.3, wallV * 0.78 + 2.4)));
+    float vertTaper = smoothstep(0.25, 1.45, wallV) * (1.0 - 0.12 * smoothstep(ceilY - 0.12, ceilY, wallV));
+    float dripStrength = isVertWall * vertTaper * (
+      0.62 * stainEnv * smoothstep(0.49, 0.70, dripColBroad)
+      + 0.38 * (0.30 + 0.70 * stainEnv) * smoothstep(0.51, 0.72, dripColFine)
     );
+    // Secondary soft water-wash stains (varied organic patches, NOT one giant 380x210 blob)
+    float washStain = isVertWall * smoothstep(0.52, 0.75, wallFbm3(wallUV * vec2(2.4, 1.8) + vec2(-6.1, 4.3)))
+                    * smoothstep(0.42, 0.70, wallNoise(wallUV * 1.35 + vec2(2.7, -3.9)));
+    float totalStain = clamp(dripStrength * 1.15 + washStain * 0.50, 0.0, 1.0);
+
+    // 3. Small (~30-60 px in V1) grey-lilac chipped-rim patches (Lab ~50.8, 8.8, 13.7 on ~51.4, 9.0, 20.4 wall)
+    float chipSdf = wallChipSdf(wallUV);
+    float chipSdfShift = wallChipSdf(wallUV + vec2(-0.0045, 0.0055));
+    float patchMask = isVertWall * inMainRoom * smoothstep(0.002, -0.003, chipSdf) * smoothstep(bbH + 0.05, bbH + 0.18, wallV);
+    // Chipped rim: thin dark recess shadow on upper-left inner edge, thin pale chalky lip on lower-right outer edge
+    float rimInnerDark = patchMask * smoothstep(-0.009, 0.001, chipSdf) * smoothstep(-0.001, 0.005, chipSdfShift - chipSdf);
+    float rimOuterLight = isVertWall * inMainRoom * (1.0 - patchMask) * (1.0 - smoothstep(0.0, 0.006, chipSdf))
+                        * smoothstep(-0.001, 0.005, chipSdf - chipSdfShift) * smoothstep(bbH + 0.05, bbH + 0.18, wallV);
+    float patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    wallPatchRough = patchMask;
+
+    // 4. Short irregular hairline cracks (NOT long thin arcs)
+    float shortCrack = isVertWall * inMainRoom * wallShortCrack(wallUV) * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+
+    // 5. Fine speckle, plaster pinholes & clustered dark flecks (matching V2 ref)
+    float speckFine = smoothstep(0.56, 0.82, wallNoise(wallUV * 155.0) * wallNoise(wallUV * 245.0 + vec2(17.3, 9.1)));
+    float speckCluster = smoothstep(0.38, 0.72, wallNoise(wallUV * 6.5 + vec2(3.4, -2.1)));
+    float speckMed = speckCluster * smoothstep(0.55, 0.80, wallNoise(wallUV * 54.0 + vec2(1.9, 6.3)) * wallNoise(wallUV * 98.0 + vec2(12.1, 4.7)));
+    float speckleDark = isVertWall * clamp(speckFine * 0.52 + speckMed * 0.68, 0.0, 0.86);
+
+    // 6. Fine weave & troweled plaster micro-grain (visible at 1x in V2 without aliasing)
+    float wWarp = wallNoise(wallUV * 9.5) * 3.2;
+    float weaveU = sin(wallU * 940.0 + wWarp);
+    float weaveV = sin(wallV * 910.0 + wallNoise(wallUV * 9.5 + vec2(27.3, 14.1)) * 3.2);
+    float weave = 0.5 * (0.5 * weaveU + 0.5 * weaveV) + 0.5 * (weaveU * weaveV);
+    float microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
+    float finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
+    float weaveFactor = 1.0 + isVertWall * (0.028 * weave + 0.068 * microGrain + 0.048 * finePore);
+
     // Soft lower-wall scuffing & warm age patina rising gently above baseboard molding (bbH..0.95 m)
-    float lowerZone = cornerMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
-    float scuffBroad = 0.5 + 0.5 * sin(wallU * 5.2 + sin(wallV * 6.5) * 1.1) * cos(wallU * 2.9 - wallV * 4.2);
-    float scuffFine = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
-    float lowerScuff = lowerZone * (0.48 * smoothstep(0.32, 0.88, scuffBroad) + 0.52 * smoothstep(0.50, 0.92, scuffFine));
-    float lowerPatinaGrad = cornerMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
-    // Softly feathered plaster peel rim & subtle recessed edge (no harsh dark gray cutout)
-    float peelEdge = exp(-pow((wTone - 0.48) / 0.17, 2.0)) * isVertWall;
-    float peelShadow = exp(-pow((wTone - 0.64) / 0.17, 2.0)) * isVertWall;
-    float peelCore = smoothstep(0.22, 0.88, wTone) * isVertWall;
+    float mainVertMask = isVertWall * inMainRoom;
+    float lowerZone = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
+    float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
+    float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
+    float lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    float lowerPatinaGrad = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
+
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)
     float aboveBbShadow = smoothstep(bbH - 0.002, bbH + 0.008, wallV) * (1.0 - smoothstep(bbH + 0.008, bbH + 0.042, wallV)) * step(zBack - 0.015, wRoom.z);
     float crownShadow = smoothstep(ceilY - 0.075, ceilY - 0.004, wallV) * (1.0 - smoothstep(0.50, 0.80, abs(wNormal.y)));
-    diffuseColor.rgb *= patina * (1.0 + centerLift - 0.085 * lowerScuff - 0.032 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
-    // Architectural corner AO & soft lower-wall age patina (warm umber-ochre shadow undertone, pure albedo modulation)
+
+    // Apply albedo modulations (strictly multiplicative, zero centerLift, zero self-emission at ?lamp=0)
+    diffuseColor.rgb *= patina * weaveFactor * (1.0 - 0.085 * lowerScuff - 0.14 * aboveBbShadow - 0.16 * crownShadow);
+    // Soft vertical drips & varied damp stains (darkens from 1.0 -> warm umber-grey, NO 1.042 lift)
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.46, 0.42, 0.36), totalStain * 0.92);
+    // Grey-lilac chipped-rim patches (shift b* down ~6.7 while keeping L*, a* near wall)
+    vec3 greyLilacPatch = diffuseColor.rgb * vec3(0.92, 0.97, 1.26) * patchInnerTex;
+    diffuseColor.rgb = mix(diffuseColor.rgb, greyLilacPatch, patchMask * 0.92);
+    diffuseColor.rgb *= (1.0 - 0.44 * rimInnerDark);
+    diffuseColor.rgb *= (1.0 + 0.10 * rimOuterLight);
+    // Short irregular hairline cracks & fine dark speckle
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.28, 0.23, 0.19), shortCrack * 0.90);
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.32, 0.27, 0.22), speckleDark * 0.82);
+
+    // Architectural corner AO (right wall / back-right corner only) & lower-wall patina
     diffuseColor.rgb *= vec3(1.0 - cornerAO * 0.95, 1.0 - cornerAO * 1.00, 1.0 - cornerAO * 1.06);
     diffuseColor.rgb *= mix(vec3(1.0), vec3(0.89, 0.86, 0.81), lowerPatinaGrad);
-    // Pass 8: Soft, purely albedo-modulated contact AO behind wall-mounted shelf, calendar, and wall phone (+ cord)
+
+    // Procedural plaster relief normal gradient (replaces wLayer's smooth peel/arc bump)
+    float procH = (0.0014 * mottleMed - 0.0028 * patchMask - 0.0016 * shortCrack + 0.0005 * weave) * isVertWall;
+    wDH += vec2(dFdx(procH), dFdy(procH));
+
+    // Pass 8 / M163 3(c): Soft, purely albedo-modulated contact AO behind shelf, calendar, and wall phone (+ cord).
+    // Calendar AO is gated to behind/right/under the calendar so it does not darken box (12,610,52,690) left of it.
     float propAO = 0.0;
     float isLeftWall = smoothstep(0.55, 0.85, wNormal.x) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.x - uWallBounds.x)));
     if (isLeftWall > 0.001) {
@@ -170,28 +328,37 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
       float brkAO = (exp(-pow(length(dB1) / 0.042, 1.5)) + exp(-pow(length(dB2) / 0.042, 1.5))) * 0.18;
       vec2 dBot = max(abs(vec2(wRoom.z - uShelfContact.x, wRoom.y - (uShelfContact.y + 0.135))) - vec2(uShelfContact.z - 0.04, 0.11), 0.0);
       float bottlesAO = exp(-pow(length(dBot) / 0.075, 1.6)) * 0.085;
+      float calNotLeft = 1.0 - smoothstep(uCalContact.x + uCalContact.z - 0.004, uCalContact.x + uCalContact.z + 0.002, wRoom.z);
       vec2 dCal = max(abs(vec2(wRoom.z - uCalContact.x, wRoom.y - uCalContact.y)) - uCalContact.zw, 0.0);
-      float calTight = exp(-pow(length(dCal) / 0.026, 1.6)) * 0.19;
-      vec2 dCalDrop = max(abs(vec2(wRoom.z - (uCalContact.x - 0.008), wRoom.y - (uCalContact.y - 0.016))) - uCalContact.zw, 0.0);
-      float calDrop = exp(-pow(length(dCalDrop) / 0.048, 1.5)) * 0.12;
+      float calTight = calNotLeft * exp(-pow(length(dCal) / 0.020, 1.6)) * 0.18;
+      vec2 dCalDrop = max(abs(vec2(wRoom.z - (uCalContact.x - 0.012), wRoom.y - (uCalContact.y - 0.016))) - uCalContact.zw, 0.0);
+      float calDrop = calNotLeft * exp(-pow(length(dCalDrop) / 0.036, 1.5)) * 0.11;
       propAO = max(propAO, isLeftWall * clamp(boardTight + boardUnder + brkAO + bottlesAO + calTight + calDrop, 0.0, 0.40));
     }
     float isBackWall = smoothstep(0.55, 0.85, wNormal.z) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.z - uWallBounds.z)));
     if (isBackWall > 0.001) {
-      vec2 dPhone = max(abs(vec2(wRoom.x - uPhoneContact.x, wRoom.y - uPhoneContact.y)) - uPhoneContact.zw, 0.0);
-      float phoneTight = exp(-pow(length(dPhone) / 0.040, 1.5)) * 0.23;
-      vec2 dPhoneDrop = max(abs(vec2(wRoom.x - (uPhoneContact.x + 0.020), wRoom.y - (uPhoneContact.y - 0.022))) - uPhoneContact.zw, 0.0);
-      float phoneDrop = exp(-pow(length(dPhoneDrop) / 0.068, 1.5)) * 0.17;
-      vec2 dCord = max(abs(vec2(wRoom.x - (uPhoneCordContact.x + 0.010), wRoom.y - uPhoneCordContact.y)) - uPhoneCordContact.zw, 0.0);
-      float cordAO = exp(-pow(length(dCord) / 0.032, 1.5)) * 0.12;
-      propAO = max(propAO, isBackWall * clamp(phoneTight + phoneDrop + cordAO, 0.0, 0.40));
+      // M163 Point 5: Directional drop shadow falling to the RIGHT (+x) and UNDER (-y) the phone
+      // (matching V1 where wall above and left of phone is unshadowed and under-phone drops to L* ~41.5).
+      float px = wRoom.x - uPhoneContact.x;
+      float py = wRoom.y - uPhoneContact.y;
+      float hw = uPhoneContact.z;
+      float hh = uPhoneContact.w;
+      float below = -hh - py;
+      float right = px - hw;
+      float underX = smoothstep(-hw - 0.004, -hw + 0.020, px) * (1.0 - smoothstep(hw + 0.016, hw + 0.105, px));
+      float underY = smoothstep(-0.010, 0.004, below) * exp(-pow(max(below - 0.026, 0.0) / 0.068, 1.45));
+      float phoneUnder = underX * underY * 0.76;
+      float rightY = (1.0 - smoothstep(hh - 0.024, hh + 0.006, py)) * smoothstep(-hh - 0.105, -hh - 0.012, py);
+      float rightX = smoothstep(-0.010, 0.004, right) * exp(-pow(max(right - 0.004, 0.0) / 0.058, 1.45));
+      float phoneRight = rightY * rightX * 0.38;
+      float phoneAO = max(phoneUnder, phoneRight) + 0.14 * min(phoneUnder, phoneRight);
+      float cordCx = uPhoneContact.x - hw * 0.34 + 0.018;
+      float cordCy = uPhoneCordContact.y + 0.04;
+      vec2 dCord = max(abs(vec2(wRoom.x - cordCx, wRoom.y - cordCy)) - vec2(0.042, 0.21), 0.0);
+      float cordAO = exp(-pow(length(dCord) / 0.036, 1.5)) * 0.20;
+      propAO = max(propAO, isBackWall * clamp(max(phoneAO, cordAO) + 0.18 * min(phoneAO, cordAO), 0.0, 0.78));
     }
     diffuseColor.rgb *= vec3(1.0 - propAO * 0.94, 1.0 - propAO * 1.00, 1.0 - propAO * 1.08);
-    // Warm umber-ochre vertical age/damp streaking (neutral-centered around Pass 4/5 upper-wall mean luminance)
-    diffuseColor.rgb *= mix(vec3(1.042, 1.038, 1.032), vec3(0.945, 0.925, 0.885), streakMask * 0.82);
-    // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 1.03, 0.97) + vec3(0.006, 0.005, 0.003), peelCore * 0.30);
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(0.011, 0.009, 0.006), peelEdge * 0.18);
 
     // Baseboard molding along back & side walls (weathered dark walnut trim with ogee cap & shoe molding)
     wallBaseboardMask = (1.0 - smoothstep(bbH - 0.002, bbH + 0.007, wallV)) * step(zBack - 0.015, wRoom.z);
@@ -242,6 +409,7 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
     }
   }
 #include <roughnessmap_fragment>
+  roughnessFactor = clamp(roughnessFactor + 0.05 * wallPatchRough, 0.0, 1.0);
   roughnessFactor = mix(roughnessFactor, 0.44, wallBaseboardMask);
   roughnessFactor = mix(roughnessFactor, 0.62, wallCeilBeamMask);`,
       )
@@ -268,10 +436,11 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
 };
 
 /**
- * Wooden floorboard planks running along z beside the left wall (V3/V2):
- * warm worn dark-oak varnish, uneven plank widths with dark recessed longitudinal grooves,
+ * Wide dark matte wooden floorboard planks running along z beside the left wall (V3/V2):
+ * desaturated dark weathered umber-brown timber (cool-neutral base compensating for the warm lamp
+ * and G3 working grade), wide planks (~0.285 m) with dark recessed longitudinal grooves,
  * staggered cross-board end-joints, per-plank tonal variation, lengthwise wood grain,
- * and subtle worn-varnish sheen strictly scaled by lampLevel (zero at ?lamp=0).
+ * and matte high-roughness finish (zero glossy varnish sheen; strictly zero at ?lamp=0).
  * Pass 9 folds soft, strictly albedo-modulated floor contact AO along the room wall/baseboard
  * perimeter and under the standing back-left/back-right crates and beer kegs (zero extra draw calls,
  * zero self-emission at ?lamp=0).
@@ -279,13 +448,15 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
 export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("floor", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Deepen overly-pale default floor to match V3 ref's warm worn dark floorboards without brightening the room.
-  material.color.set("#846246");
+  material.envMapIntensity = 0.06;
+  // Muted dark umber-taupe base compensates for warm lamp #ffe6c2 + G3 grade [1.13, 0.93, 0.93]
+  // so V3 floor lands on dark matte muted brown (Lab ~ 16.3, 9.5, 11.9) without orange cast.
+  material.color.set("#685d5a");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#583e2a");
-  (u.wRough.value as THREE.Vector2).set(0.38, 0.64);
-  (u.wStain.value as THREE.Vector4).y = 0.10;
-  (u.wDetail.value as THREE.Vector4).z = 0.24;
+  (u.wColourB.value as THREE.Color).set("#443c3a");
+  (u.wRough.value as THREE.Vector2).set(0.88, 0.96);
+  (u.wStain.value as THREE.Vector4).y = 0.08;
+  (u.wDetail.value as THREE.Vector4).z = 0.22;
 
   // M163 8(c): layout.ts is the sole source of truth for floor footprints; fail loudly if an id is missing.
   const crateFootprint = (id: string) => {
@@ -341,41 +512,41 @@ uniform vec4 uKegRight;`,
   float floorVarnishMask = 0.0;
   float floorContactAO = 0.0;
   {
-    // Planks run along z (parallel to left wall in V3), ~0.145 m nominal width with slight organic warp
-    float plankPitch = 0.145;
-    float warpedX = wRoom.x + 0.008 * sin(floor(wRoom.x / plankPitch) * 12.9898);
+    // Wide planks running along z (parallel to left/right walls in V3/V2), ~0.285 m nominal width with slight organic warp
+    float plankPitch = 0.285;
+    float warpedX = wRoom.x + 0.012 * sin(floor(wRoom.x / plankPitch) * 12.9898);
     float plankIdx = floor(warpedX / plankPitch);
     float plankU = fract(warpedX / plankPitch);
     // Deterministic per-plank hashes
     float h1 = fract(sin(plankIdx * 127.1 + 31.7) * 43758.5453);
     float h2 = fract(sin(plankIdx * 269.5 + 183.3) * 43758.5453);
-    // Dark recessed longitudinal plank grooves along x edges
+    // Dark recessed longitudinal plank grooves along x edges (crisp ~5-8 mm seam on wide boards)
     float edgeX = min(plankU, 1.0 - plankU);
-    float grooveX = 1.0 - smoothstep(0.014, 0.044, edgeX);
-    // Staggered cross-board end-joints along z (every ~1.35 m, offset per plank)
-    float jointPitch = 1.35;
+    float grooveX = 1.0 - smoothstep(0.008, 0.024, edgeX);
+    // Staggered cross-board end-joints along z (every ~1.45 m, offset per plank)
+    float jointPitch = 1.45;
     float zShift = wRoom.z + h1 * jointPitch;
     float boardSeg = floor(zShift / jointPitch);
     float jointU = fract(zShift / jointPitch);
     float edgeZ = min(jointU, 1.0 - jointU);
-    float grooveZ = 1.0 - smoothstep(0.003, 0.011, edgeZ);
+    float grooveZ = 1.0 - smoothstep(0.0025, 0.009, edgeZ);
     floorGrooveMask = clamp(max(grooveX, grooveZ), 0.0, 1.0);
-    // Per-board warm/dark wood tone variation
+    // Per-board weathered dark wood tone variation (muted, no orange bias)
     float segHash = fract(sin((plankIdx * 19.3 + boardSeg * 73.1) * 12.9898) * 43758.5453);
-    float plankTone = mix(0.82, 1.12, segHash);
-    vec3 warmShift = mix(vec3(0.95, 0.90, 0.84), vec3(1.06, 0.98, 0.88), h2);
-    // Lengthwise oak/pine grain along z + subtle plank-edge bevel wear
-    float grainWave = sin((plankU * 26.0 + h1 * 11.0) + sin(wRoom.z * 3.4 + h2 * 6.28) * 1.6);
-    float fineGrain = sin(plankU * 92.0 + wRoom.z * 6.5 + h2 * 15.0);
-    float grain = 0.90 + 0.075 * grainWave + 0.035 * fineGrain;
-    float edgeWear = smoothstep(0.12, 0.035, edgeX) * (1.0 - grooveX);
-    // Worn varnish scuff variation (smoother where boots polish the center of boards)
-    float scuff = 0.5 + 0.5 * sin(wRoom.x * 5.2 + wRoom.z * 4.1) * cos(wRoom.z * 7.8 - wRoom.x * 3.3);
-    floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.35, 0.95, scuff);
+    float plankTone = mix(0.84, 1.12, segHash);
+    vec3 warmShift = mix(vec3(0.95, 0.96, 0.98), vec3(1.04, 1.02, 0.99), h2);
+    // Lengthwise wide-plank wood grain along z + subtle dusty edge wear
+    float grainWave = sin((plankU * 28.0 + h1 * 11.0) + sin(wRoom.z * 2.4 + h2 * 6.28) * 1.9 + sin(wRoom.z * 0.9 - plankU * 6.0) * 0.9);
+    float fineGrain = sin(plankU * 96.0 + wRoom.z * 4.8 + h2 * 15.0 + sin(wRoom.z * 1.7 + h1 * 5.0) * 1.2);
+    float grain = 0.93 + 0.045 * grainWave + 0.022 * fineGrain;
+    float edgeWear = smoothstep(0.09, 0.025, edgeX) * (1.0 - grooveX);
+    // Subtle matte scuff variation across boards (keeps high roughness throughout)
+    float scuff = 0.5 + 0.5 * sin(wRoom.x * 4.4 + wRoom.z * 3.7) * cos(wRoom.z * 6.5 - wRoom.x * 2.9);
+    floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.25, 0.75, scuff);
     vec3 woodCol = diffuseColor.rgb * plankTone * warmShift * grain;
-    woodCol = mix(woodCol, woodCol * 1.12 + vec3(0.014, 0.009, 0.004), edgeWear * 0.28);
+    woodCol = mix(woodCol, woodCol * 1.08 + vec3(0.004, 0.004, 0.004), edgeWear * 0.16);
     // Deepen recessed plank seams
-    diffuseColor.rgb = mix(woodCol, woodCol * 0.24, floorGrooveMask * 0.88);
+    diffuseColor.rgb = mix(woodCol, woodCol * 0.22, floorGrooveMask * 0.90);
     // Pass 9: Soft, strictly albedo-modulated floor contact AO along wall/baseboard perimeter & under standing crates/kegs
     float isFloorTop = smoothstep(0.5, 0.85, wNormal.y);
     if (isFloorTop > 0.001) {
@@ -426,13 +597,13 @@ uniform vec4 uKegRight;`,
     floorVarnishMask *= (1.0 - floorContactAO * 0.85);
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = mix(clamp(roughnessFactor - 0.10 * floorVarnishMask + 0.12 * floorContactAO, 0.30, 0.82), 0.92, floorGrooveMask);`,
+  roughnessFactor = mix(clamp(roughnessFactor - 0.04 * floorVarnishMask + 0.05 * floorContactAO, 0.86, 0.96), 0.97, floorGrooveMask);`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Subtle warm worn-varnish floor sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  // Minimal matte dust-sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0; no glossy varnish).
   if (flagged < 0.5 && lampLevel > 0.001 && floorVarnishMask > 0.05) {
     vec3 nW = normalize(wNormal);
     vec3 toCamW = normalize(cameraPosition - wRoom);
@@ -440,9 +611,9 @@ uniform vec4 uKegRight;`,
     vec3 halfW = normalize(toLampW + toCamW);
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
-    float varnishSpec = pow(ndh, 18.0) * 0.09 + pow(ndh, 5.0) * 0.035;
-    float fresnel = pow(1.0 - ndv, 3.0) * 0.03;
-    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.76, 0.54, 0.34) * floorVarnishMask * (varnishSpec + fresnel);
+    float varnishSpec = pow(ndh, 6.0) * 0.003;
+    float fresnel = pow(1.0 - ndv, 3.0) * 0.002;
+    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.55, 0.55, 0.55) * floorVarnishMask * (varnishSpec + fresnel);
   }`,
       );
   };
@@ -818,8 +989,262 @@ export const kegsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalM
 };
 
 /**
- * room-008: Wall phone with dark weathered grey-taupe housing, black handset on the left,
- * dark coiled cord hanging below, and metallic keypad grid on the right.
+ * M163 Point 5: Extract the baked lightmap UV centroid of the largest front-facing triangle
+ * on the wall phone housing so procedural handset, round buttons, thick coiled cord, and
+ * chrome cradle prongs all sample the exact Cycles baked phone-front lighting (blocking
+ * unshadowed live neon through the solid back wall at ?lamp=0).
+ */
+export const extractPhoneFrontUv = (source: THREE.BufferGeometry): [number, number] => {
+  const row = places.find((p) => p.id === "phone");
+  const cx = row ? row.at[0] : 1.64;
+  const cy = row ? row.at[1] : 1.53;
+  const cz = row ? row.at[2] : -1.965;
+  const h = row ? row.size[1] : 0.37;
+  const d = row ? row.size[2] : 0.07;
+  const hh = h * 0.5;
+  const hd = d * 0.5;
+  const zFace = cz + hd;
+  const pos = source.getAttribute("position") as THREE.BufferAttribute | undefined;
+  const norm = source.getAttribute("normal") as THREE.BufferAttribute | undefined;
+  const uv = source.getAttribute("uv") as THREE.BufferAttribute | undefined;
+  if (!pos || !uv) return [0.5, 0.5];
+  const idx = source.getIndex();
+  const triCount = idx ? Math.floor(idx.count / 3) : Math.floor(pos.count / 3);
+  // Target upper-right unoccluded front-facing (+Z normal) body triangle (away from old keypad-plate shadow)
+  const targetX = cx + 0.11;
+  const targetY = cy + 0.13;
+  let bestDist = Infinity;
+  let bestUv: [number, number] = [0.5, 0.5];
+  for (let t = 0; t < triCount; t++) {
+    const a = idx ? idx.getX(t * 3) : t * 3;
+    const b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+    const c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+    const maxZ = Math.max(pos.getZ(a), pos.getZ(b), pos.getZ(c));
+    const minZ = Math.min(pos.getZ(a), pos.getZ(b), pos.getZ(c));
+    const minY = Math.min(pos.getY(a), pos.getY(b), pos.getY(c));
+    if (maxZ > zFace + 0.0018 || minZ < zFace - 0.003 || minY < cy - hh - 0.005) continue;
+    if (norm) {
+      const avgNz = (norm.getZ(a) + norm.getZ(b) + norm.getZ(c)) / 3;
+      if (avgNz < 0.92) continue;
+    }
+    const tx = (pos.getX(a) + pos.getX(b) + pos.getX(c)) / 3;
+    const ty = (pos.getY(a) + pos.getY(b) + pos.getY(c)) / 3;
+    const dist = Math.hypot(tx - targetX, ty - targetY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestUv = [
+        (uv.getX(a) + uv.getX(b) + uv.getX(c)) / 3,
+        (uv.getY(a) + uv.getY(b) + uv.getY(c)) / 3,
+      ];
+    }
+  }
+  return bestUv;
+};
+
+const preparePhonePart = (geom: THREE.BufferGeometry, uvPoint: [number, number]): THREE.BufferGeometry => {
+  const g = geom.index ? geom.toNonIndexed() : geom.clone();
+  if (!g.getAttribute("normal")) g.computeVertexNormals();
+  const count = g.getAttribute("position").count;
+  const uvs = new Float32Array(count * 2);
+  for (let i = 0; i < count; i++) {
+    uvs[i * 2] = uvPoint[0];
+    uvs[i * 2 + 1] = uvPoint[1];
+  }
+  g.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+  for (const key of Object.keys(g.attributes)) {
+    if (key !== "position" && key !== "normal" && key !== "uv") g.deleteAttribute(key);
+  }
+  return g;
+};
+
+/**
+ * M163 Point 5: Upgraded wall phone geometry matching V1's silhouette and details:
+ * - Preserves the Cycles lightmapped rounded housing body from shapes.glb
+ * - Chunky vintage handset (~24-27 px wide in V1 vs old 7-8 px stick) with sculpted ear/mouth cups
+ * - 3x4 grid of small round cylindrical pushbuttons directly on the housing face (no square tiles/plate)
+ * - One thick dark coiled handset cord hanging in a tight U-loop on the left under the handset
+ */
+export const buildPhoneGeometry = (tier: Tier, source: THREE.BufferGeometry): THREE.BufferGeometry => {
+  const row = places.find((p) => p.id === "phone");
+  const cordRow = places.find((p) => p.id === "phone.cord");
+  const cx = row ? row.at[0] : 1.64;
+  const cy = row ? row.at[1] : 1.53;
+  const cz = row ? row.at[2] : -1.965;
+  const w = row ? row.size[0] : 0.35;
+  const h = row ? row.size[1] : 0.37;
+  const d = row ? row.size[2] : 0.07;
+  const hh = h * 0.5;
+  const hd = d * 0.5;
+  const zFace = cz + hd;
+  const frontUv = extractPhoneFrontUv(source);
+
+  const geos: THREE.BufferGeometry[] = [];
+
+  // 1. Keep original lightmapped phone housing body triangles from shapes.glb
+  const srcPos = source.getAttribute("position") as THREE.BufferAttribute;
+  const srcNorm = source.getAttribute("normal") as THREE.BufferAttribute | undefined;
+  const srcUv = source.getAttribute("uv") as THREE.BufferAttribute | undefined;
+  const srcIdx = source.getIndex();
+  const triCount = srcIdx ? Math.floor(srcIdx.count / 3) : Math.floor(srcPos.count / 3);
+  const bodyPos: number[] = [];
+  const bodyNorm: number[] = [];
+  const bodyUv: number[] = [];
+  for (let t = 0; t < triCount; t++) {
+    const a = srcIdx ? srcIdx.getX(t * 3) : t * 3;
+    const b = srcIdx ? srcIdx.getX(t * 3 + 1) : t * 3 + 1;
+    const c = srcIdx ? srcIdx.getX(t * 3 + 2) : t * 3 + 2;
+    const maxZ = Math.max(srcPos.getZ(a), srcPos.getZ(b), srcPos.getZ(c));
+    const minY = Math.min(srcPos.getY(a), srcPos.getY(b), srcPos.getY(c));
+    if (maxZ > zFace + 0.0018 || minY < cy - hh - 0.005) continue;
+    for (const v of [a, b, c]) {
+      bodyPos.push(srcPos.getX(v), srcPos.getY(v), srcPos.getZ(v));
+      if (srcNorm) bodyNorm.push(srcNorm.getX(v), srcNorm.getY(v), srcNorm.getZ(v));
+      if (srcUv) bodyUv.push(srcUv.getX(v), srcUv.getY(v));
+      else bodyUv.push(frontUv[0], frontUv[1]);
+    }
+  }
+  const bodyGeo = new THREE.BufferGeometry();
+  bodyGeo.setAttribute("position", new THREE.Float32BufferAttribute(bodyPos, 3));
+  if (bodyNorm.length === bodyPos.length) {
+    bodyGeo.setAttribute("normal", new THREE.Float32BufferAttribute(bodyNorm, 3));
+  } else {
+    bodyGeo.computeVertexNormals();
+  }
+  bodyGeo.setAttribute("uv", new THREE.Float32BufferAttribute(bodyUv, 2));
+  geos.push(bodyGeo);
+
+  // Flush unoccluded front-face panel covering the old baked keypad-plate shadow rectangle
+  const frontPanel = new THREE.BoxGeometry(w - 0.022, h - 0.022, 0.0018);
+  frontPanel.translate(cx, cy, zFace + 0.0004);
+  geos.push(preparePhonePart(frontPanel, frontUv));
+  frontPanel.dispose();
+
+  // 2. Chunky vintage bakelite handset on the left (~0.070 m wide = ~25-27 px in V1 2720x1530)
+  const hx = cx - w * 0.295;
+  const radSegs = tier === "rough" ? 8 : 14;
+  const cupSegs = tier === "rough" ? 10 : 18;
+  const handleCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, h * 0.33, 0.026),
+    new THREE.Vector3(-0.002, h * 0.16, 0.040),
+    new THREE.Vector3(-0.003, 0, 0.044),
+    new THREE.Vector3(-0.002, -h * 0.16, 0.040),
+    new THREE.Vector3(0, -h * 0.33, 0.026),
+  ]);
+  const handleRaw = new THREE.TubeGeometry(handleCurve, tier === "rough" ? 12 : 20, 0.035, radSegs, false);
+  // Subtle oval grip profile (chunky ~0.070 m wide in X, sleek ~0.050 m deep in Z)
+  const hPos = handleRaw.getAttribute("position") as THREE.BufferAttribute;
+  for (let i = 0; i < hPos.count; i++) {
+    const z = hPos.getZ(i);
+    hPos.setZ(i, 0.036 + (z - 0.036) * 0.72);
+  }
+  handleRaw.computeVertexNormals();
+  handleRaw.translate(hx, cy, zFace);
+  geos.push(preparePhonePart(handleRaw, frontUv));
+  handleRaw.dispose();
+
+  // Sculpted rounded earpiece and mouthpiece bell cups at top and bottom of handset
+  const cupProfile = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.038, 0.0),
+    new THREE.Vector2(0.043, 0.008),
+    new THREE.Vector2(0.044, 0.022),
+    new THREE.Vector2(0.040, 0.036),
+    new THREE.Vector2(0.030, 0.046),
+    new THREE.Vector2(0.015, 0.052),
+    new THREE.Vector2(0.0, 0.054),
+  ];
+  for (const sy of [1, -1]) {
+    const cup = new THREE.LatheGeometry(cupProfile, cupSegs);
+    cup.rotateX(Math.PI / 2);
+    cup.translate(hx + 0.004, cy + sy * h * 0.325, zFace + 0.004);
+    geos.push(preparePhonePart(cup, frontUv));
+    cup.dispose();
+  }
+
+  // 3. 3x4 grid of small round pushbuttons directly on the housing front face (no square plate)
+  const btnSegs = tier === "rough" ? 8 : 14;
+  const kx0 = cx + w * 0.14;
+  const ky0 = cy - h * 0.035;
+  for (let r = 0; r < 4; r++) {
+    for (let c = 0; c < 3; c++) {
+      const btn = new THREE.CylinderGeometry(0.0108, 0.0120, 0.009, btnSegs);
+      btn.rotateX(Math.PI / 2);
+      btn.translate(kx0 + (c - 1) * 0.042, ky0 + (1.5 - r) * 0.034, zFace + 0.0045);
+      geos.push(preparePhonePart(btn, frontUv));
+      btn.dispose();
+    }
+  }
+  // Small horizontal lower accent bar/button beneath keypad (matches V1 ref)
+  const lowerBtn = new THREE.BoxGeometry(0.032, 0.009, 0.005);
+  lowerBtn.translate(kx0, ky0 - 0.102, zFace + 0.003);
+  geos.push(preparePhonePart(lowerBtn, frontUv));
+  lowerBtn.dispose();
+
+  // 4. One thick dark coiled handset cord hanging in a tight U-loop on the left under the handset
+  const low = (cordRow ? cordRow.at[1] - cordRow.size[1] * 0.5 : 0.87) + 0.025;
+  const cordStart = new THREE.Vector3(hx, cy - h * 0.43, zFace + 0.022);
+  const cordEnd = new THREE.Vector3(cx - w * 0.03, cy - hh, zFace - 0.002);
+  const turns = tier === "rough" ? 18 : 30;
+  const per = tier === "rough" ? 5 : 8;
+  const totalSteps = turns * per;
+  const coilR = 0.0155;
+  const wireR = 0.0068;
+  const centerPts: THREE.Vector3[] = [];
+  for (let i = 0; i <= totalSteps; i++) {
+    const s = i / totalSteps;
+    const p = new THREE.Vector3().lerpVectors(cordStart, cordEnd, s);
+    const sag = Math.pow(Math.sin(Math.PI * s), 0.65);
+    p.y = cordStart.y + (cordEnd.y - cordStart.y) * s - (cordStart.y - low) * sag * 0.96;
+    p.z += 0.010 * Math.sin(Math.PI * s);
+    centerPts.push(p);
+  }
+  const helixPts: THREE.Vector3[] = [];
+  const zAxis = new THREE.Vector3(0, 0, 1);
+  const tan = new THREE.Vector3();
+  const binorm = new THREE.Vector3();
+  const norm = new THREE.Vector3();
+  for (let i = 0; i <= totalSteps; i++) {
+    const prev = centerPts[Math.max(0, i - 1)];
+    const next = centerPts[Math.min(totalSteps, i + 1)];
+    tan.subVectors(next, prev).normalize();
+    binorm.crossVectors(tan, zAxis);
+    if (binorm.lengthSq() < 1e-6) binorm.set(1, 0, 0);
+    else binorm.normalize();
+    norm.crossVectors(binorm, tan).normalize();
+    const s = i / totalSteps;
+    // Taper coil radius slightly at the very ends so cord enters handset and grommet cleanly
+    const endTaper = Math.min(1, s / 0.04, (1 - s) / 0.04);
+    const r = coilR * (0.35 + 0.65 * endTaper);
+    const ang = (i * Math.PI * 2) / per;
+    const hp = centerPts[i]
+      .clone()
+      .addScaledVector(binorm, r * Math.cos(ang))
+      .addScaledVector(norm, r * Math.sin(ang));
+    helixPts.push(hp);
+  }
+  const cordCurve = new THREE.CatmullRomCurve3(helixPts);
+  const cordGeo = new THREE.TubeGeometry(cordCurve, totalSteps, wireR, tier === "rough" ? 4 : 6, false);
+  geos.push(preparePhonePart(cordGeo, frontUv));
+  cordGeo.dispose();
+
+  const merged = mergeGeometries(geos, false);
+  for (const g of geos) g.dispose();
+  if (!merged) throw new Error("room: failed to merge phone geometry");
+  if (source.getIndex()) {
+    const count = merged.getAttribute("position").count;
+    const indices = count > 65535 ? new Uint32Array(count) : new Uint16Array(count);
+    for (let i = 0; i < count; i++) indices[i] = i;
+    merged.setIndex(new THREE.BufferAttribute(indices, 1));
+  }
+  merged.computeBoundingBox();
+  merged.computeBoundingSphere();
+  return merged;
+};
+
+/**
+ * room-008 / M163 Point 5: Wall phone with dark weathered grey-taupe housing, chunky black
+ * bakelite handset on the left, one thick dark coiled cord hanging below, and small round
+ * pushbuttons on the right.
  */
 export const phoneMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plain", tier, { space: "room", baked, name: "room.stand-in.baked" });
@@ -867,58 +1292,39 @@ uniform vec3 uPhoneSize;`,
     float hd = uPhoneSize.z * 0.5;
     // Coiled cord hangs below body (y < -hh + 0.006)
     bool isCord = lp.y < -hh + 0.006;
-    // Handset & ear/mouthpiece cups protrude strictly in front of body face (z > hd + 0.003) on left side
-    bool isHandset = !isCord && lp.x < -0.042 && lp.z > hd + 0.003;
-    // Push-button keys protrude from keypad plate (z > hd + 0.0052) on right side
-    bool isKeys = !isCord && !isHandset && lp.x > 0.005 && lp.z > hd + 0.0052;
-    // Recessed metallic keypad bezel plate on right side (z > hd + 0.001)
-    bool isPlate = !isCord && !isHandset && !isKeys && lp.x > -0.015 && lp.z > hd + 0.001;
+    // Chunky handset & ear/mouthpiece cups protrude in front of body face (z > hd + 0.002) on left side
+    bool isHandset = !isCord && lp.x < -0.020 && lp.z > hd + 0.002;
+    // Small round push-buttons & lower accent bar protrude from front face (z > hd + 0.0022) on right side
+    bool isKeys = !isCord && !isHandset && lp.x > -0.015 && lp.z > hd + 0.0022;
 
     if (isCord) {
       // Matte dark rubber coiled cord with 3D helical crest/trough shading
-      float coilFacing = clamp(0.40 + 0.60 * wNormal.z, 0.14, 1.0);
-      float coilTop = clamp(0.62 + 0.38 * wNormal.y, 0.32, 1.0);
-      diffuseColor.rgb = vec3(0.082, 0.078, 0.078) * coilFacing * coilTop;
+      float coilFacing = clamp(0.34 + 0.66 * wNormal.z, 0.10, 1.0);
+      float coilTop = clamp(0.58 + 0.42 * wNormal.y, 0.28, 1.0);
+      diffuseColor.rgb = vec3(0.075, 0.072, 0.074) * coilFacing * coilTop;
       phoneCordMask = 1.0;
-      phoneSpecMask = 0.78;
+      phoneSpecMask = 0.72;
     } else if (isHandset) {
-      // Matte dark charcoal/bakelite handset with sculpted ear & mouthpiece cup rim/grille detail
-      vec3 bakelite = vec3(0.068, 0.065, 0.068);
+      // Chunky dark charcoal/bakelite handset with smooth rounded grip highlight and cup rim detail
+      vec3 bakelite = vec3(0.068, 0.064, 0.070);
       float cupDist = min(
-        length(vec2(lp.x + uPhoneSize.x * 0.27, lp.y - uPhoneSize.y * 0.36)),
-        length(vec2(lp.x + uPhoneSize.x * 0.27, lp.y + uPhoneSize.y * 0.36))
+        length(vec2(lp.x + uPhoneSize.x * 0.275, lp.y - uPhoneSize.y * 0.325)),
+        length(vec2(lp.x + uPhoneSize.x * 0.275, lp.y + uPhoneSize.y * 0.325))
       );
-      float cupRim = exp(-pow((cupDist - 0.020) / 0.0035, 2.0));
-      float grilleRings = smoothstep(0.017, 0.013, cupDist) * (0.5 + 0.5 * sin(cupDist * 620.0));
-      float handleSheen = 0.85 + 0.15 * clamp(wNormal.z, 0.0, 1.0);
-      diffuseColor.rgb = bakelite * handleSheen * (1.0 + 0.35 * cupRim - 0.30 * grilleRings);
-      phoneSpecMask = 0.85;
+      float cupRim = exp(-pow((cupDist - 0.036) / 0.0045, 2.0));
+      float handleSheen = 0.76 + 0.28 * pow(clamp(wNormal.z, 0.0, 1.0), 1.4);
+      diffuseColor.rgb = bakelite * handleSheen * (1.0 + 0.22 * cupRim);
+      phoneSpecMask = 0.88;
     } else if (isKeys) {
-      // Vintage warm-ivory beveled push-buttons with dark key-side recess & tiny digit center mark
+      // Small round warm-ivory pushbuttons with dark cylindrical side recess
       bool isKeyFace = wNormal.z > 0.65;
       if (isKeyFace) {
-        // Subtle per-key bevel + center tactile/digit contrast
-        float kx = fract((lp.x - (uPhoneSize.x * 0.2 - uPhoneSize.x * 0.21)) / (uPhoneSize.x * 0.14));
-        float ky = fract((lp.y - (-uPhoneSize.y * 0.08 - uPhoneSize.y * 0.22)) / (uPhoneSize.y * 0.11));
-        float kd = length(vec2(kx - 0.5, ky - 0.5));
-        float digitDot = 1.0 - smoothstep(0.06, 0.14, kd);
-        float keyBevel = 0.86 + 0.14 * smoothstep(0.45, 0.18, kd);
-        diffuseColor.rgb = vec3(0.56, 0.53, 0.47) * keyBevel * (1.0 - 0.36 * digitDot);
-        phoneSpecMask = 0.65;
+        diffuseColor.rgb = vec3(0.62, 0.59, 0.53);
+        phoneSpecMask = 0.70;
       } else {
-        diffuseColor.rgb = vec3(0.16, 0.15, 0.14);
+        diffuseColor.rgb = vec3(0.14, 0.13, 0.12);
         phoneSpecMask = 0.20;
       }
-    } else if (isPlate) {
-      // Recessed dark-pewter brushed metallic keypad bezel plate with crisp outer rim highlight
-      float px = abs(lp.x - uPhoneSize.x * 0.2) / (uPhoneSize.x * 0.23);
-      float py = abs(lp.y + uPhoneSize.y * 0.08) / (uPhoneSize.y * 0.25);
-      float pEdge = max(px, py);
-      float rimBevel = smoothstep(0.84, 0.96, pEdge);
-      float brush = 0.92 + 0.08 * sin(lp.y * 280.0 + lp.x * 40.0);
-      diffuseColor.rgb = mix(vec3(0.15, 0.145, 0.14), vec3(0.32, 0.31, 0.30), rimBevel * 0.72) * brush;
-      phoneMetalMask = 0.68;
-      phoneSpecMask = 0.75;
     } else {
       // Weathered dark-taupe matte vintage housing body
       float edgeX = abs(lp.x) / max(hw, 0.01);
@@ -926,26 +1332,27 @@ uniform vec3 uPhoneSize;`,
       float chamfer = smoothstep(0.82, 0.98, max(edgeX, edgeY));
       float topGrad = 0.90 + 0.10 * clamp(lp.y / max(hh, 0.01), -1.0, 1.0);
       vec3 bodyCol = diffuseColor.rgb * topGrad * (1.0 - 0.24 * chamfer);
-      // Recessed vertical handset cradle bay + cast shadow on left side of front face
-      if (lp.z > hd - 0.008 && lp.x < -0.025) {
-        float bayMask = smoothstep(-0.025, -0.048, lp.x) * (1.0 - smoothstep(0.88, 0.96, edgeY));
-        float bayGroove = exp(-pow((lp.x + 0.036) / 0.007, 2.0));
-        bodyCol *= mix(1.0, 0.56, bayMask) * (1.0 - 0.28 * bayGroove);
+      // Soft recessed cast shadow under the chunky handset on the left side of the front face
+      if (lp.z > hd - 0.008 && lp.x < -0.010) {
+        float bayMask = smoothstep(-0.010, -0.042, lp.x) * (1.0 - smoothstep(0.88, 0.96, edgeY));
+        bodyCol *= mix(1.0, 0.52, bayMask);
       }
-      // Upper vintage number-card / label plate above the keypad on the right upper face (matches V1 ref)
-      if (lp.z > hd - 0.008 && lp.x > -0.002 && lp.x < hw - 0.022 && lp.y > 0.082 && lp.y < 0.132) {
-        float lx = (lp.x - (-0.002)) / max((hw - 0.022) - (-0.002), 0.01);
-        float ly = (lp.y - 0.082) / (0.132 - 0.082);
+      // Upper vintage number-card / label plate above the round buttons on the right upper face (matches V1)
+      if (lp.z > hd - 0.008 && lp.x > -0.004 && lp.x < hw - 0.024 && lp.y > 0.068 && lp.y < 0.108) {
+        float lx = (lp.x - (-0.004)) / max((hw - 0.024) - (-0.004), 0.01);
+        float ly = (lp.y - 0.068) / (0.108 - 0.068);
         float lEdge = max(abs(lx - 0.5) * 2.0, abs(ly - 0.5) * 2.0);
-        if (lEdge > 0.80) {
-          // Brushed metallic label bezel frame
-          bodyCol = vec3(0.30, 0.29, 0.27);
-          phoneMetalMask = 0.75;
+        if (lEdge > 0.86) {
+          bodyCol = vec3(0.24, 0.23, 0.21);
+          phoneMetalMask = 0.55;
         } else {
-          // Aged off-white paper number card with faint printed text lines
-          float textLine = smoothstep(0.25, 0.75, sin(ly * 26.0)) * smoothstep(0.12, 0.24, lx) * (1.0 - smoothstep(0.76, 0.88, lx));
-          bodyCol = mix(vec3(0.58, 0.54, 0.46), vec3(0.24, 0.22, 0.20), textLine * 0.48);
+          float textLine = smoothstep(0.30, 0.75, sin(ly * 24.0)) * smoothstep(0.12, 0.24, lx) * (1.0 - smoothstep(0.76, 0.88, lx));
+          bodyCol = mix(vec3(0.60, 0.56, 0.48), vec3(0.28, 0.26, 0.24), textLine * 0.36);
         }
+      }
+      // Subtle top recessed speaker/logo slot above the number card (matches V1)
+      if (lp.z > hd - 0.008 && lp.x > 0.004 && lp.x < hw - 0.032 && lp.y > 0.132 && lp.y < 0.148) {
+        bodyCol *= 0.62;
       }
       // Subtle molded housing seam & corner mounting screw recesses
       float wallShadow = smoothstep(0.0, -hd, lp.z);
@@ -982,62 +1389,70 @@ uniform vec3 uPhoneSize;`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.phone.baked.v2";
+  material.customProgramCacheKey = () => "world.room.phone.baked.v3";
   return material;
 };
 
 /**
- * Pass 5: Procedural brushed-chrome wall-phone cradle brackets, twin switchhook prongs,
- * and bottom cord grommet collar (positioned at phone center in shapes.ts).
+ * Pass 5 / M163 Point 5: Procedural dark brushed-steel wall-phone cradle brackets, twin switchhook
+ * prongs, and bottom cord grommet collar (positioned at phone center in shapes.ts), with baked
+ * lightmap UVs from the phone front face so unshadowed live neon is completely blocked at ?lamp=0.
  */
-export const buildPhoneCradleGeometry = (tier: Tier): THREE.BufferGeometry => {
+export const buildPhoneCradleGeometry = (tier: Tier, frontUv: [number, number] = [0.5, 0.5]): THREE.BufferGeometry => {
   const row = places.find((p) => p.id === "phone");
   const w = row ? row.size[0] : 0.35;
   const h = row ? row.size[1] : 0.37;
   const d = row ? row.size[2] : 0.07;
-  const hx = -w * 0.27;
+  const hx = -w * 0.295;
   const zFace = d * 0.5;
   const segs = tier === "rough" ? 6 : 10;
   const geos: THREE.BufferGeometry[] = [];
 
   for (const sy of [1, -1]) {
-    const cy = sy * h * 0.22;
+    const cy = sy * h * 0.20;
     // Escutcheon backplate mounted flush to the phone cradle bay
-    const plate = new THREE.BoxGeometry(0.052, 0.026, 0.006);
+    const plate = new THREE.BoxGeometry(0.058, 0.024, 0.006);
     plate.translate(hx, cy, zFace + 0.002);
     geos.push(plate);
-    // Twin brushed-chrome cradle fork prongs hugging the handset shaft
+    // Twin dark-steel cradle fork prongs hugging the chunky handset shaft
     for (const sx of [-1, 1]) {
-      const arm = new THREE.BoxGeometry(0.0065, 0.011, 0.032);
-      arm.translate(hx + sx * 0.0185, cy, zFace + 0.018);
+      const arm = new THREE.BoxGeometry(0.007, 0.011, 0.028);
+      arm.translate(hx + sx * 0.035, cy, zFace + 0.016);
       geos.push(arm);
-      // Upward-hooked chrome tip at the front of each prong
-      const tip = new THREE.BoxGeometry(0.0065, 0.014, 0.006);
-      tip.translate(hx + sx * 0.0185, cy + sy * 0.005, zFace + 0.033);
+      // Upward-hooked tip at the front of each prong
+      const tip = new THREE.BoxGeometry(0.007, 0.013, 0.006);
+      tip.translate(hx + sx * 0.035, cy + sy * 0.004, zFace + 0.029);
       geos.push(tip);
     }
   }
-  // Small metallic cord grommet collar at bottom of phone housing
-  const grommet = new THREE.CylinderGeometry(0.008, 0.0065, 0.010, segs);
-  grommet.translate(w * 0.1, -h * 0.5 - 0.003, d * 0.32);
+  // Small metallic cord grommet collar at bottom of phone housing (aligned with coiled cord end)
+  const grommet = new THREE.CylinderGeometry(0.009, 0.0075, 0.010, segs);
+  grommet.translate(-w * 0.03, -h * 0.5 - 0.003, d * 0.44);
   geos.push(grommet);
 
   const merged = mergeGeometries(geos, false);
   for (const g of geos) g.dispose();
   if (!merged) throw new Error("room: failed to merge phone cradle geometry");
+  const count = merged.getAttribute("position").count;
+  const uvs = new Float32Array(count * 2);
+  for (let i = 0; i < count; i++) {
+    uvs[i * 2] = frontUv[0];
+    uvs[i * 2 + 1] = frontUv[1];
+  }
+  merged.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
   merged.computeBoundingBox();
   merged.computeBoundingSphere();
   return merged;
 };
 
-export const phoneCradleMaterial = (tier: Tier): THREE.MeshPhysicalMaterial => {
-  const material = worldMaterial("steel", tier, { space: "object", name: "room.stand-in.plain" });
+export const phoneCradleMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
+  const material = worldMaterial("steel", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  material.color.set("#94969a");
-  material.metalness = 0.60;
+  material.color.set("#5e6064");
+  material.metalness = 0.52;
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#64686e");
-  (u.wRough.value as THREE.Vector2).set(0.32, 0.44);
+  (u.wColourB.value as THREE.Color).set("#3e4044");
+  (u.wRough.value as THREE.Vector2).set(0.36, 0.48);
   (u.wStain.value as THREE.Vector4).y = 0.05;
 
   const extra = {
@@ -1059,7 +1474,7 @@ uniform float uCradleLampLevel;`,
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Brushed-chrome specular glint strictly scaled by uCradleLampLevel (zero at ?lamp=0).
+  // Brushed-steel specular glint strictly scaled by uCradleLampLevel (zero at ?lamp=0).
   if (flagged < 0.5 && uCradleLampLevel > 0.001) {
     vec3 nV = normalize(normal);
     if (!gl_FrontFacing) nV = -nV;
@@ -1068,12 +1483,12 @@ uniform float uCradleLampLevel;`,
     vec3 halfV = normalize(toLampV + toEyeV);
     float ndh = max(dot(nV, halfV), 0.0);
     float ndv = max(dot(nV, toEyeV), 0.0);
-    float chromeSpec = pow(ndh, 32.0) * 0.42 + pow(ndh, 8.0) * 0.10 + pow(1.0 - ndv, 3.0) * 0.08;
+    float chromeSpec = pow(ndh, 32.0) * 0.28 + pow(ndh, 8.0) * 0.07 + pow(1.0 - ndv, 3.0) * 0.06;
     reflectedLight.directSpecular += uCradleLampLevel * vec3(0.88, 0.84, 0.78) * chromeSpec;
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.phone.cradle.v1";
+  material.customProgramCacheKey = () => "world.room.phone.cradle.baked.v2";
   return material;
 };
 
