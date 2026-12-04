@@ -673,8 +673,8 @@ def make(levels):
     tints = []
     more = [r for r in MANCFG["sculpt"].get("reliefsByTemplate", {}).get(TEMPLATE, [])]     # what one template lacks (nostrils, say)
     for r in MANCFG["sculpt"]["reliefs"] + more:
-        if MAN == "Sal" and (r.get("clay") == "brow" or r.get("clay") == "shade" or r.get("clay") == "tint"):
-            # Call 232 pt 8: replaced flat brow slab, bright-red nostril slots, and flat lip spots with direct 3D forms & lip painting
+        if MAN == "Sal" and (r.get("clay", "hair") == "hair" or r.get("clay") == "brow" or r.get("clay") == "shade" or r.get("clay") == "tint"):
+            # Call 247 Pass 5 (M156): replaced flat painted hair, brow, nostril slots & lip spots with 3D sculpted masses & direct painting
             continue
         m = SC.relief_mask(P0, r) * skin
         groove = SC.strokes(P0, r["strokes"]) if "strokes" in r else None      # strokes in the strip: ridges and grooves
@@ -795,7 +795,10 @@ def make(levels):
         bv, bp, bc, bdeltas = SAL232.build_sal_brows_mesh(H["verts"], H["part"], H["shapes"], rough=False)
         add_points(H, bv, bp, "skin", bdeltas)
         H["colour"] = np.vstack([H["colour"], bc])
-        REC["notes"].append(f"call232: added 3D sculpted ears ({len(ev)} pts) and 3D sculpted brows ({len(bv)} pts) directly in Blender")
+        hv, hp, hc, hdeltas = SAL232.build_sal_hair_mesh(H["verts"], H["part"], H["shapes"], rough=False)
+        add_points(H, hv, hp, "skin", hdeltas)
+        H["colour"] = np.vstack([H["colour"], hc])
+        REC["notes"].append(f"call247: added 3D sculpted ears ({len(ev)} pts), brows ({len(bv)} pts), and combed hair mass ({len(hv)} pts) directly in Blender")
     for k in NAMES:
         if not (H["shapes"][k] != 0).any():
             raise SystemExit(f"FAIL: shape {k} moves nothing")
@@ -1369,7 +1372,7 @@ def build_objects(H, names, one_material=False, extra=None):
                     u = (th - pa) / max(ia - pa, 1e-6)
                     # M149 3(d): single uniform dark ring round a black pupil (NO top/bottom two-tone split!)
                     limbal = 1.0 - 0.35 * max(0.0, min(1.0, (u - 0.78) / 0.22))
-                    iris_base = (0.044, 0.041, 0.038) if MAN == "Sal" else CLAY["iris"]
+                    iris_base = (0.024, 0.022, 0.020) if MAN == "Sal" else CLAY["iris"]
                     C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
                     # M149 3(d): bright clean sclera whites peaking ~175-195 on row 288 like F1

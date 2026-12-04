@@ -1513,8 +1513,8 @@
       -0.71,
       -0.04
     ],
-    "radiusM": 0.0128,
-    "lengthM": 0.0915,
+    "radiusM": 0.0154,
+    "lengthM": 0.101,
     "insideM": 0.005,
     "endTaperM": 0.002,
     "insideNote": "2 December 2026, head_builder_six (B142; step 1 of builder five's road): the held end stops 5 mm inside the lips (it was 24 mm, through the upper tooth row), and its narrow first ring is 2 mm long (it was 6). The clench shape's window along the cigar hangs on insideM (build_head.py), so the lips are parted for a cigar 5 mm deep and no deeper",

@@ -112,7 +112,12 @@ def add_f1_soft_frontal_lights():
         return ob
 
     # Soft key brought toward front-upper-right (+X slightly, mostly -Y front, +Z above)
-    add_area("Key", (0.28, -1.24, 0.52), (0.0, 0.0, -0.02), energy=12.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
+    # Disable huge 1.1m glossy reflection streak on corneas; provide one small crisp catchlight disk instead (M156 3(d))
+    key = add_area("Key", (0.28, -1.24, 0.52), (0.0, 0.0, -0.02), energy=12.0, size=1.10, shape="DISK", color=(1.0, 0.988, 0.975))
+    key.visible_glossy = False
+    catch = add_area("Catchlight", (0.34, -1.15, 0.44), (0.0, 0.0, 0.0), energy=1.6, size=0.065, shape="DISK", color=(1.0, 1.0, 1.0))
+    catch.visible_diffuse = False
+    catch.visible_glossy = True
     # Soft frontal-left fill so viewer-left dome & chin read clearly without dark shadow crush (no glossy catchlight)
     fill = add_area("Fill", (-0.75, -1.05, 0.48), (0.0, 0.0, 0.02), energy=9.2, size=1.65, shape="DISK", color=(0.98, 0.985, 1.0))
     fill.visible_glossy = False

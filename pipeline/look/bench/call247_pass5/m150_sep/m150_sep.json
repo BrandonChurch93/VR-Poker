@@ -1,0 +1,28 @@
+{
+  "label": "M150_pass5_skin_unchanged_light",
+  "script": "pipeline/blender/look/m150_separation.py",
+  "image": "pipeline/look/bench/call247_pass5/m150_sep/m150_sep_unchanged_light_700x740.png",
+  "dome_44_200_ge250_px": 20029,
+  "dome_44_200_total_px": 23008,
+  "dome_44_200_pct": 87.052,
+  "dome_r_max": 255,
+  "dome_r_p99": 255.0,
+  "head_44_560_ge250_px": 89010,
+  "head_44_560_total_px": 163887,
+  "head_44_560_pct": 54.312,
+  "box_vl_dome_190_250_110_170_lab": [
+    84.5,
+    4.3,
+    4.2
+  ],
+  "box_chin_315_385_575_625_lab": [
+    72.6,
+    13.8,
+    17.7
+  ],
+  "box_vr_cheek_470_520_370_420_lab": [
+    99.4,
+    -3.8,
+    11.0
+  ]
+}
