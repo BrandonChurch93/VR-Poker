@@ -149,8 +149,8 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
     ux = (v[:, 0] - bmin[0]) / (bmax[0] - bmin[0]); uy = 1.0 - (v[:, 1] - bmin[1]) / (bmax[1] - bmin[1])      # 0..1 in the cut-out's box, y down
     inset = lambda t: 0.5 / half + t * (1 - 1.0 / half)
     uv_f = np.stack([inset(ux) * 0.5, uy], 1); uv_b = np.stack([0.5 + inset(1 - ux) * 0.5, uy], 1)
-    # --- caps on the three cut rims (dark, sunk 3 cm)
-    cap_v = []; cap_w = []; cap_j = []; cap_f = []; cap_n = 0; base_n = len(v); cap_rec = []
+    # --- caps on the three cut rims, sunk 3 cm: the collar's dark, a cuff's in the cuff rim's own colour at 0.6
+    cap_v = []; cap_w = []; cap_j = []; cap_f = []; cap_n = 0; base_n = len(v); cap_rec = []; cap_slot = [0]; cap_slots_used = []        # slot 0 = the dark patch
     rims = [("collar", np.array(fit["nape"]), None)] + [(a, np.array(fit[a]["cuff_end"]), np.array(fit[a]["axis"])) for a in ("arm_L", "arm_R")]
     nape = np.array(fit["nape"]); tline = np.array(fit["chin_notch"]) - nape; cn = unit(np.array([0.0, -tline[2], tline[1]])); cn = cn if cn[1] > 0 else -cn
     for lp in loops(f):
@@ -159,7 +159,13 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             nvec = cn if ax is None else ax
             if abs((c - pt) @ nvec) < 0.01 and np.abs((v[lp] - pt) @ nvec).max() < 0.02: kind = (nm, nvec)
         if kind is None: cap_rec.append(dict(rim="other (left open)", points=len(lp))); continue
-        nm, nvec = kind; k0 = base_n + cap_n
+        nm, nvec = kind; k0 = base_n + cap_n; slot = 1 + len(cap_slots_used)
+        if nm != "collar":        # inside of a cuff: the colour of the cut rim itself (the picture's cuff), 0.6 as bright; its own 12 px patch
+            px = np.array([atlas[min(tex - 1, int(uv_f[i, 1] * tex)), min(half - 1, int(uv_f[i, 0] * tex))] for i in lp], float)
+            atlas[-12:, 12 * slot:12 * slot + 12] = np.clip(np.median(px, 0) * 0.6, 0, 255).astype(np.uint8)
+        else: slot = 0
+        cap_slot += [slot if nm != "collar" else 0] * (len(lp) + 1)
+        if nm != "collar": cap_slots_used.append(slot)
         ring = [v[i] for i in lp]; cap_v += ring + [c - 0.03 * nvec]
         for i in lp: cap_j.append(top[i]); cap_w.append(tw[i])
         m = Wg[lp].mean(0); t4 = np.argsort(-m)[:4]; cap_j.append(t4); cap_w.append(m[t4] / m[t4].sum())
@@ -177,7 +183,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         chunks.append((rest[used], rn[used], uv[used], top[used], tw[used], remap[ff]))
     if cap_n:
         cv = np.array(cap_v); cj = np.array(cap_j); cw = np.array(cap_w); cf = np.array(cap_f) - base_n
-        cr = unpose(cv, cj, cw, B); duv = np.tile([[6.0 / tex, 1 - 6.0 / tex]], (len(cv), 1))
+        cr = unpose(cv, cj, cw, B); duv = np.stack([(12 * np.array(cap_slot[1:]) + 6.0) / tex, np.full(len(cv), 1 - 6.0 / tex)], 1)
         chunks.append((cr, vertex_normals(cr, cf), duv, cj, cw, cf))
     off = 0; Pn = []; Nn = []; UV = []; Jn = []; Wn = []; Fn = []
     for p, n, uv, j, wt, ff in chunks:

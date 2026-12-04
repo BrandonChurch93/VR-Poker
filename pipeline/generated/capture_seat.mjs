@@ -11,7 +11,9 @@
 // flow of Sal's Pass 26 capture); attachStandinFanInPage below is copied from that file unchanged.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path";
+import { execSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const flag = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const site = resolve(flag("site", "/tmp/wt-sal")); const men = resolve(flag("men")); const outDir = resolve(flag("out"));
@@ -24,9 +26,10 @@ const seed = Number(flag("seed", cfg.seed)); const preset = "hand.before-draw";
 const EYE = [0, 1.2, 0.9];
 const REST_FACE = { sal_cigarClench: 1.0, mouthFrownLeft: 0.4, mouthFrownRight: 0.4, mouthShrugLower: 0.6 };
 
-// the stills: seat = the player's eye (`room.v1`); side = a camera level with his chest, 1.9 m to his left
+// the stills: seat = the player's eye (`room.v1`); side = a camera 1.85 m to his left, 0.1 m over his chest joint, aimed 0.2 m in front of it, 44 degrees (2.3 m stands inside the wall: black picture, MEASURED)
 const MOMENTS = {
   rest: { clip: null, cards: true },
+  plate: { clip: null, hideSal: true }, // the same seat still with Sal switched off: the background plate the outline widths are measured against
   sip3: { clip: "sal.action.sip.3", action: "sip", variant: 2, step: 24 },
   ask2: { clip: "sal.action.ask-for-cards.2", action: "ask for cards", variant: 1, step: 10 },
   deal3: { clip: "sal.action.deal.3", action: "deal", variant: 2, step: 19 },
@@ -149,7 +152,10 @@ function attachStandinFanInPage(cardSpec) {
 const sha = (f) => createHash("sha256").update(readFileSync(f)).digest("hex");
 mkdirSync(outDir, { recursive: true });
 const started = now();
-const meta = { site, men, tier, size: [W, H], seed, preset, eye: EYE, restFace: REST_FACE,
+const git = (dir, a) => execSync(`git -C ${JSON.stringify(dir)} ${a}`, { encoding: "utf8" }).trim();
+const here = dirname(fileURLToPath(import.meta.url));
+const meta = { code: { commit: git(here, "rev-parse HEAD"), uncommittedChanges: git(here, "status --short") || "none" }, siteTree: { commit: git(site, "rev-parse HEAD"), changedTrackedFiles: git(site, "status --short --untracked-files=no") || "none" },
+  site, men, tier, size: [W, H], seed, preset, eye: EYE, restFace: REST_FACE,
   files: Object.fromEntries(["body", "head"].map((k) => [k, { path: `assets/men/sal-${k}.${tier}.glb`, sha256: sha(resolve(men, `assets/men/sal-${k}.${tier}.glb`)) }])), stills: {} };
 const { page, close, consoleLines } = await openSite(resolve(site, "dist"), { width: W, height: H, tier, seed, from: site, query: { preset, bench: "men", lamp: "1", sal: "built" }, beside: [men, resolve(site, "public")] });
 try {
@@ -181,13 +187,28 @@ try {
     }, { weights: REST_FACE, hooked });
     hooked = true;
     if (m.cards) await page.evaluate(attachStandinFanInPage, CARD_SPEC);
-    const c = info.chestWorld; const cam = side ? { place: [c[0] + 1.9, c[1] + 0.05, c[2] + 0.12], aim: [c[0], c[1] + 0.05, c[2] + 0.12], fov: 30 } : null;
-    const { dataUrl, stats } = await page.evaluate(async (cam) => {
+    const c = info.chestWorld; const cam = side ? { place: [c[0] + 1.85, c[1] + 0.1, c[2] + 0.2], aim: [c[0], c[1] + 0.1, c[2] + 0.2], fov: 44 } : null;
+    const { dataUrl, stats, hidden } = await page.evaluate(async ({ cam, hideSal }) => {
+      // side stills only: the stand-in man on Sal's left and the guide lines, which stand between the side camera and Sal,
+      // are switched off for this one still and on again after it; the names are recorded. Room, table and light stay.
+      let top = window.vrPokerWorld.bench.group; while (top.parent) top = top.parent; top.updateMatrixWorld(true);
+      const sal = top.getObjectByName("sal.built"); const off = [];
+      if (cam) top.traverse((o) => {
+        if (!o.isMesh || !o.visible || !o.geometry) return; let a = o; while (a) { if (a === sal) return; a = a.parent; }
+        if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+        const p = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld);
+        let b = o; while (b && !b.name) b = b.parent; const n = b ? b.name : "";
+        if (/^(donnie|vince|player)\b|reach line/i.test(n) && p.x > cam.aim[0] + 0.4 && p.x < cam.place[0] + 0.3 && Math.abs(p.z - cam.aim[2]) < 1.1) { o.visible = false; off.push(o); }
+      });
       window.vrPoker.setCamera(cam ? cam.place : null, cam ? cam.aim : undefined, cam ? cam.fov : undefined);
-      const dataUrl = await window.vrPoker.still("room.v1", 0); return { dataUrl, stats: window.vrPoker.stats() };
-    }, cam);
+      if (hideSal) sal.visible = false;
+      const dataUrl = await window.vrPoker.still("room.v1", 0); const stats = window.vrPoker.stats(); sal.visible = true;
+      const nameOf = (o) => { let a = o; while (a && !a.name) a = a.parent; return a ? a.name : "(no name)"; };
+      const hidden = {}; for (const o of off) { o.visible = true; const n = nameOf(o); hidden[n] = (hidden[n] ?? 0) + 1; }
+      return { dataUrl, stats, hidden };
+    }, { cam, hideSal: !!m.hideSal });
     const file = `${key}.${tier}.png`; writeFileSync(resolve(outDir, file), pngOf(dataUrl));
-    meta.stills[key] = { file, clip: m.clip, action: m.action ?? null, variant: m.variant ?? null, step: m.step ?? null, camera: cam ?? "room.v1 (the player's eye)", draws: stats.perSample.calls, triangles: stats.perSample.triangles ?? null, stats: stats.perSample, sceneInfo: info, seconds: Number(seconds(t0).toFixed(1)) };
+    meta.stills[key] = { file, clip: m.clip, action: m.action ?? null, variant: m.variant ?? null, step: m.step ?? null, camera: cam ?? "room.v1 (the player's eye)", draws: stats.perSample.calls, triangles: stats.perSample.triangles ?? null, stats: stats.perSample, sceneInfo: info, hiddenForThisStill: hidden, seconds: Number(seconds(t0).toFixed(1)) };
     console.log(`  ${file}: body ${info.bodyTris} tris, head ${info.headTris} tris, draws ${stats.perSample.calls} (${seconds(t0).toFixed(1)}s)`);
   }
   meta.pageErrors = consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(-6);

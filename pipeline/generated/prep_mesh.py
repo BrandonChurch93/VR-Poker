@@ -37,10 +37,10 @@ bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-5)
 
 def cut(point, normal, keep):
     """removes what lies on the normal's side of the plane, among the geometry whose every point passes keep()"""
-    vs = {v for v in bm.verts if keep(v.co)}
+    vl = [v for v in bm.verts if keep(v.co)]; vs = set(vl)        # the list keeps the mesh's own order (a set's order changes from run to run)
     es = [e for e in bm.edges if e.verts[0] in vs and e.verts[1] in vs]
     fs = [f for f in bm.faces if all(v in vs for v in f.verts)]
-    bmesh.ops.bisect_plane(bm, geom=list(vs) + es + fs, dist=1e-6, plane_co=G2B(point), plane_no=G2B(normal).normalized(), clear_outer=True, clear_inner=False)
+    bmesh.ops.bisect_plane(bm, geom=vl + es + fs, dist=1e-6, plane_co=G2B(point), plane_no=G2B(normal).normalized(), clear_outer=True, clear_inner=False)
 
 nape = np.array(fit["nape"]); notch = np.array(fit["chin_notch"]); t = notch - nape
 normal = np.array([0.0, -t[2], t[1]]); normal = normal if normal[1] > 0 else -normal          # square to the cut line, pointing up
@@ -70,6 +70,11 @@ for path, tris in outs:
     me = ob.data; me.calc_loop_triangles()
     nv = len(me.vertices); co = np.empty(nv * 3, np.float32); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
     nt = len(me.loop_triangles); f = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("vertices", f)
-    v = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1).astype(np.float64)
-    np.savez(path, v=v, f=f.reshape(-1, 3))
+    v = np.stack([co[:, 0], co[:, 2], -co[:, 1]], 1).astype(np.float64); f = f.reshape(-1, 3).astype(np.int64)
+    # one fixed order (Blender hands the same points back in a different order from run to run, MEASURED): points
+    # sorted by x, y, z; each triangle turned so its lowest point comes first; triangles sorted
+    order = np.lexsort((v[:, 2], v[:, 1], v[:, 0])); back = np.empty(nv, np.int64); back[order] = np.arange(nv); v = v[order]; f = back[f]
+    k = f.argmin(1); f = np.stack([np.take_along_axis(f, ((k + i) % 3)[:, None], 1)[:, 0] for i in range(3)], 1)
+    f = f[np.lexsort((f[:, 2], f[:, 1], f[:, 0]))]
+    np.savez(path, v=v, f=f.astype(np.int32))
     print("PREP", path, "points", nv, "triangles", nt, "asked", tris, "from", now)
