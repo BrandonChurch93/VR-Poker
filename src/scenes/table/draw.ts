@@ -6,9 +6,9 @@
 import * as THREE from "three";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, Vec3, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
-import { KINDS, kindOf } from "./kinds";
+import { KINDS, kindOf, qTurn } from "./kinds";
 import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from "./cards";
-import { holdsLiquid, liquidOf } from "./glass";
+import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { rankingCardTexture } from "../../ui/words3d";
@@ -298,6 +298,18 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     return face;
   };
   const _holdL = new THREE.Vector3();
+  const _holdLQ = new THREE.Quaternion();
+  const _rootQ = new THREE.Quaternion();
+  const grabHoldCache = new WeakMap<object, Map<string, Pose>>();
+  const readHoldLPose = (holdNode: THREE.Object3D): Pose => {
+    root.updateMatrixWorld(true);
+    holdNode.getWorldPosition(_holdL);
+    root.worldToLocal(_holdL);
+    holdNode.getWorldQuaternion(_holdLQ);
+    root.getWorldQuaternion(_rootQ).invert();
+    _holdLQ.premultiply(_rootQ);
+    return { p: [_holdL.x, _holdL.y, _holdL.z], q: [_holdLQ.x, _holdLQ.y, _holdLQ.z, _holdLQ.w] };
+  };
   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
     guides.visible = frame.diagnostic !== "none";
     for (const mesh of shapes.values()) mesh.visible = false;
@@ -306,29 +318,55 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       (m.mesh.userData.rows as string[]).length = 0;
     }
     const list = world.things.list;
-    const salFanPoses = new Map<string, Pose>();
+    const salPropPoses = new Map<string, Pose>();
     const builtSal = builtState().man;
     if (builtSal) {
       const salFan = list
         .filter((t) => t.kind === "card" && t.data.seat === "Sal" && spotOf(t) === "fan")
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
-      if (salFan.length > 0) {
-        if (salLaysCardsDown(world.men.Sal, frame.tick)) {
-          salFan.forEach((t) => salFanPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
-        } else {
-          builtSal.drawAt(world, frame.tick);
-          root.updateMatrixWorld(true);
-          builtSal.body.holds.L.getWorldPosition(_holdL);
-          root.worldToLocal(_holdL);
-          const hold = salFanHoldAt([_holdL.x, _holdL.y, _holdL.z]);
-          salFan.forEach((t, i) => salFanPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+      const salGlass = list.find((t) => t.id === "glass.Sal");
+      const salLaysDown = salLaysCardsDown(world.men.Sal, frame.tick);
+      const wantGlassSip =
+        salGlass !== undefined &&
+        salGlass.where === "table" &&
+        salGlass.data.on === "felt" &&
+        tiltOf(salGlass) < 0.25 &&
+        world.men.Sal?.action === "sip";
+      const wantFanHold = salFan.length > 0 && !salLaysDown;
+      if (salFan.length > 0 && salLaysDown) {
+        salFan.forEach((t) => salPropPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
+      }
+      if (wantFanHold || wantGlassSip) {
+        const shown = builtSal.drawAt(world, frame.tick);
+        const holdLNow = readHoldLPose(builtSal.body.holds.L);
+        if (wantFanHold) {
+          const hold = salFanHoldAt(holdLNow.p);
+          salFan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
+        }
+        if (wantGlassSip && salGlass) {
+          const clipSteps = builtSal.clips.get(shown.now.name)?.steps;
+          const sipRow = salSipGlassRow(shown.now, clipSteps);
+          if (sipRow && salHoldsGlassAt(shown.now, clipSteps)) {
+            let byClip = grabHoldCache.get(builtSal);
+            if (!byClip) grabHoldCache.set(builtSal, (byClip = new Map()));
+            let holdLAtGrab = byClip.get(shown.now.name);
+            if (!holdLAtGrab) {
+              builtSal.pose(shown.now.name, sipRow.grab);
+              builtSal.root.updateMatrixWorld(true);
+              holdLAtGrab = readHoldLPose(builtSal.body.holds.L);
+              byClip.set(shown.now.name, holdLAtGrab);
+              // Restore Sal's bones to the current frame's pose.
+              builtSal.drawAt(world, frame.tick);
+            }
+            salPropPoses.set(salGlass.id, salSipGlassPose(holdLNow, holdLAtGrab, { p: salGlass.p, q: salGlass.q }, TABLE.feltY));
+          }
         }
       }
     }
     const roomFor = (kindName: string) => () => list.reduce((n, t) => n + (t.kind === kindName ? 1 : 0), 0);
     for (const t of list) {
       if (t.where === "away") continue;
-      const override = salFanPoses.get(t.id);
+      const override = salPropPoses.get(t.id);
       const p = override ? override.p : t.p;
       const q = override ? override.q : t.q;
       if (ALONE.includes(t.kind)) {
@@ -343,14 +381,22 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
       }
       if (!holdsLiquid(t)) continue;
       // Level and tilt only: a level-topped column from the glass's lowest point up to the liquid's top, as wide as the glass leaves it.
-      const liquid = liquidOf(t);
+      const liquid = override ? liquidOf({ ...t, p, q }) : liquidOf(t);
       if (liquid.fill <= 0) continue;
       const kind = kindOf(t.kind);
-      const lean = Math.cos(liquid.tilt);
-      const bottomY = t.p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt);
-      const tall = Math.max(0.001, liquid.topY - bottomY);
       const m = manyOf("every liquid", () => list.reduce((n, x) => n + (holdsLiquid(x) ? 1 : 0), 0), () => liquidGeometry, () => liquidMaterial, "table.thing.liquid");
-      (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
+      if (override) {
+        // Keep the liquid column aligned inside Sal's tilted sipping glass so it never pokes through the glass wall.
+        const tall = Math.max(0.001, kind.size[1] * liquid.fill);
+        const axis = qTurn(q, [0, 1, 0]);
+        const shift = (tall - kind.size[1]) / 2;
+        (m.mesh.userData.rows as string[])[m.put([p[0] + axis[0] * shift, p[1] + axis[1] * shift, p[2] + axis[2] * shift], q, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
+      } else {
+        const lean = Math.cos(liquid.tilt);
+        const bottomY = p[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(liquid.tilt);
+        const tall = Math.max(0.001, liquid.topY - bottomY);
+        (m.mesh.userData.rows as string[])[m.put([p[0], bottomY + tall / 2, p[2]], UPRIGHT, [kind.size[0] * 0.42, tall, kind.size[0] * 0.42])] = `${t.id} liquid`;
+      }
     }
   });
 };
