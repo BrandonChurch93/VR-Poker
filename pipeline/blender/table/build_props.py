@@ -1454,16 +1454,54 @@ def build_cigar_cutter(detail: str, mat: bpy.types.Material) -> bpy.types.Object
 
 
 # =============================================================================
-# 16. table.thing.matchbook (matchbook — plain tan folded paper folder)
+# 16. table.thing.matchbook (matchbook — V2 folded cardboard cover with ajar flap & striker lip)
 # =============================================================================
 def build_matchbook(detail: str, mat: bpy.types.Material) -> bpy.types.Object:
+    """Watertight V2 folded-cardboard matchbook: base backing, folded spine, visible inner
+    match-stem comb, lower front striker lip with staple crease, and slightly ajar top cover flap."""
     w, h, d = 0.040, 0.005, 0.050
+    y_bot = -h * 0.5  # -0.0025: sits flush on side table top
     bm = bmesh.new()
     uv_layer = bm.loops.layers.uv.new("UVMap")
 
-    add_box(bm, uv_layer, (0.0, 0.0, 0.0), (w, h, d), (0.0, 0.0, 1.0, 1.0))
-    if detail == "film":
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=0.0007, segments=2, affect="EDGES", clamp_overlap=True)
+    # 1. Back cover cardboard base (full w x d footprint, resting flush at y = -0.0025)
+    base_t = 0.0011
+    add_box(bm, uv_layer, (0.0, y_bot + base_t * 0.5, 0.0), (w, base_t, d), (0.03, 0.42, 0.97, 0.96))
+
+    # 2. Folded spine at -Z (connects base to top cover flap)
+    spine_d = 0.0030
+    spine_h = 0.0048
+    add_box(bm, uv_layer, (0.0, y_bot + spine_h * 0.5, -d * 0.5 + spine_d * 0.5), (w, spine_h, spine_d), (0.03, 0.88, 0.97, 0.99))
+
+    # 3. Inner match-stem comb (two stepped layers recessed slightly inside cover width, visible from sides & gap)
+    inner_w = w - 0.0034
+    add_box(bm, uv_layer, (0.0, y_bot + base_t + 0.00065, -0.0035), (inner_w, 0.0013, 0.0355), (0.02, 0.01, 0.98, 0.15))
+    add_box(bm, uv_layer, (0.0, y_bot + base_t + 0.00175, -0.0055), (inner_w - 0.0012, 0.0011, 0.0315), (0.02, 0.01, 0.98, 0.15))
+
+    # 4. Folded lower front lip (+Z) with dark-brown grit striker strip & staple crease
+    lip_d = 0.0110
+    lip_h = 0.0020
+    lip_cz = d * 0.5 - lip_d * 0.5
+    lip_cy = y_bot + base_t + lip_h * 0.5
+    add_box(bm, uv_layer, (0.0, lip_cy, lip_cz), (w, lip_h, lip_d), (0.01, 0.165, 0.99, 0.375))
+
+    # Subtle proud staple bar centered on the lower front lip crease
+    staple_y = y_bot + base_t + lip_h + 0.00018
+    add_box(bm, uv_layer, (0.0, staple_y, lip_cz - 0.0006), (0.0076, 0.00036, 0.0012), (0.44, 0.245, 0.56, 0.270))
+
+    # 5. Slightly ajar top cover flap hinged at -Z spine, lifting ~3.2 mm at front (+Z) so the
+    #    dark-brown striker strip along the lower lip and dark inner shadow gap both read cleanly.
+    flap_t = 0.0011
+    flap_d = 0.0392
+    ajar_rad = -0.082  # negative rot_x lifts +Z front edge upward in add_box Y-up frame
+    hinge_z = -d * 0.5 + spine_d * 0.75
+    hinge_y = y_bot + spine_h - flap_t * 0.45
+    flap_cz = hinge_z + (flap_d * 0.5) * math.cos(ajar_rad)
+    flap_cy = hinge_y - (flap_d * 0.5) * math.sin(ajar_rad)
+    add_box(bm, uv_layer, (0.0, flap_cy, flap_cz), (w, flap_t, flap_d), (0.02, 0.39, 0.98, 0.98), rot_x=ajar_rad)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
     return finalize_mesh(bm, "table.thing.matchbook", "matchbook", "table.thing.matchbook", mat, smooth=False)
 
 

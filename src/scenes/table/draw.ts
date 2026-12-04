@@ -32,17 +32,30 @@ const COLOUR = {
   wood: 0x4a2f1c, felt: 0x1f5a3a, rail: 0x2a1a12, line: 0xf4e7b0, potDisc: 0x2a6b47, reach: 0xe23b2e,
   box: 0x6b5236, chair: 0x3a2a20, cardFace: 0xf3ead8, cardBack: 0x7a1f1f, cardEdge: 0xd8d2c4, liquid: 0xc8842a,
 } as const;
-/**
- * A plain unlit material of one colour. One material serves every shape that asks for the same colour and
- * the same sides: the chairs, the two boxes, the card's four edges (the lead's ruling B109: one material
- * where several are the same).
- */
-const plains = new Map<string, THREE.MeshBasicMaterial>();
-const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
-  const key = `${color}/${more.side ?? THREE.FrontSide}`;
-  let m = plains.get(key);
-  if (!m) plains.set(key, (m = new THREE.MeshBasicMaterial({ color, ...more })));
-  return m;
+const TEXTURE_SLOTS = [
+  "map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap", "aoMap", "alphaMap",
+  "bumpMap", "envMap", "lightMap", "specularMap", "clearcoatMap", "clearcoatNormalMap",
+  "clearcoatRoughnessMap", "sheenColorMap", "sheenRoughnessMap", "transmissionMap",
+  "thicknessMap", "iridescenceMap", "iridescenceThicknessMap", "specularColorMap",
+  "specularIntensityMap",
+] as const;
+
+const collectMaterialTextures = (mat: THREE.Material, out: Set<THREE.Texture>): void => {
+  const rec = mat as unknown as Record<string, unknown>;
+  for (const slot of TEXTURE_SLOTS) {
+    const tex = rec[slot];
+    if (tex instanceof THREE.Texture) out.add(tex);
+  }
+};
+
+/** Teardown handle for the currently mounted table scene, if any. */
+let activeDispose: (() => void) | null = null;
+
+/** Disposes all GPU resources (geometries, materials, textures, instanced meshes) owned by the active table mount. */
+export const disposeTable = (): void => {
+  const fn = activeDispose;
+  activeDispose = null;
+  fn?.();
 };
 
 /**
@@ -210,7 +223,9 @@ const configurePropMaterial = (kindName: string, raw: THREE.Material): THREE.Mat
       mat.depthWrite = true;
     } else if (kindName === "card") {
       if (mat.map) mat.map.anisotropy = 8;
-      return forGlbCardAtlas(mat);
+      const atlasMat = forGlbCardAtlas(mat);
+      mat.dispose();
+      return atlasMat;
     } else if (kindName === "stack" || kindName === "roll") {
       if (mat.map) mat.map.anisotropy = 8;
     }
@@ -252,6 +267,10 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
       if (obj.name && !byName.has(norm(obj.name))) byName.set(norm(obj.name), obj);
     });
     const props = new Map<string, LoadedGlbProp>();
+    const keptTextures = new Set<THREE.Texture>();
+    const trackKeptMat = (m: THREE.Material | THREE.Material[]) => {
+      for (const item of Array.isArray(m) ? m : [m]) collectMaterialTextures(item, keptTextures);
+    };
     for (const [kindName, glbName] of Object.entries(PROP_GLB_NAME)) {
       const node = byName.get(norm(glbName));
       if (!node) continue;
@@ -260,6 +279,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         const mat = Array.isArray(node.material)
           ? node.material.map((m) => configurePropMaterial(kindName, m))
           : configurePropMaterial(kindName, node.material);
+        trackKeptMat(mat);
         props.set(kindName, { geometry: geom, material: mat });
       } else {
         // Multi-material prop (e.g. beer_case: kraft carrier + 6 brown bottles; ashtray: glass + opaque ash/butts) kept as a Group.
@@ -269,10 +289,12 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         grp.scale.set(1, 1, 1);
         grp.traverse((c) => {
           if (c instanceof THREE.Mesh) {
+            c.geometry = c.geometry.clone();
             const configured = Array.isArray(c.material)
               ? c.material.map((m) => configurePropMaterial(kindName, m))
               : configurePropMaterial(kindName, c.material);
             c.material = configured;
+            trackKeptMat(configured);
             const isTransparent = Array.isArray(configured)
               ? configured.some((m) => m.transparent)
               : configured.transparent;
@@ -284,6 +306,19 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         props.set(kindName, { group: grp });
       }
     }
+    // Dispose temporary source geometries/materials (and any unreferenced textures) from propsGltf.scene.
+    propsGltf.scene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        obj.geometry.dispose();
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          const unused = new Set<THREE.Texture>();
+          collectMaterialTextures(m, unused);
+          for (const tex of unused) if (!keptTextures.has(tex)) tex.dispose();
+          m.dispose();
+        }
+      }
+    });
     return { tableScene: tableGltf.scene, props };
   } catch {
     return null;
@@ -296,14 +331,64 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
  * falls back to stand-ins in headless Node tests.
  */
 export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+  const glb = await loadTableGlbs(stage.tier);
+
+  // Tear down any previous table mount before installing the new one so re-mounts never leak GPU resources.
+  disposeTable();
+
   const root = new THREE.Group();
   root.name = "table";
   stage.root.add(root);
 
-  const glb = await loadTableGlbs(stage.tier);
+  const ownedGeometries = new Set<THREE.BufferGeometry>();
+  const ownedMaterials = new Set<THREE.Material>();
+  const ownedTextures = new Set<THREE.Texture>();
+  const ownedInstancedMeshes = new Set<THREE.InstancedMesh>();
+
+  const trackGeometry = <G extends THREE.BufferGeometry>(g: G): G => {
+    ownedGeometries.add(g);
+    return g;
+  };
+  const trackMaterial = <M extends THREE.Material | THREE.Material[]>(m: M): M => {
+    for (const item of Array.isArray(m) ? m : [m]) {
+      ownedMaterials.add(item);
+      collectMaterialTextures(item, ownedTextures);
+    }
+    return m;
+  };
+  const trackObject = (obj: THREE.Object3D): void => {
+    obj.traverse((c) => {
+      if (c instanceof THREE.InstancedMesh) ownedInstancedMeshes.add(c);
+      if (c instanceof THREE.Mesh) {
+        if (c.geometry) ownedGeometries.add(c.geometry);
+        if (c.material) trackMaterial(c.material);
+      }
+    });
+  };
+
+  /**
+   * A plain unlit material of one colour, scoped to this mount so teardown disposes it cleanly
+   * without leaving stale entries in a module-level cache.
+   */
+  const plains = new Map<string, THREE.MeshBasicMaterial>();
+  const plain = (color: number, more: { side?: THREE.Side } = {}): THREE.MeshBasicMaterial => {
+    const key = `${color}/${more.side ?? THREE.FrontSide}`;
+    let m = plains.get(key);
+    if (!m) {
+      m = trackMaterial(new THREE.MeshBasicMaterial({ color, ...more }));
+      plains.set(key, m);
+    }
+    return m;
+  };
 
   if (glb) {
     root.add(glb.tableScene);
+    trackObject(glb.tableScene);
+    for (const prop of glb.props.values()) {
+      if (prop.geometry) trackGeometry(prop.geometry);
+      if (prop.material) trackMaterial(prop.material);
+      if (prop.group) trackObject(prop.group);
+    }
   } else {
     root.name = "table (stand-ins)";
     // ---- what does not move (Node / fallback stand-ins) ----
@@ -376,7 +461,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   // The dashed line of the seated reach is T's own drawing, not a thing in the room: shown only in a diagnostic view.
   const guides = new THREE.Group();
   guides.name = "reach line of picture T (a guide, not a part)";
-  const dash = new THREE.CircleGeometry(0.012, 8);
+  const dash = trackGeometry(new THREE.CircleGeometry(0.012, 8));
   const reachMaterial = plain(COLOUR.reach);
   for (const at of REACH_LINE) {
     const m = new THREE.Mesh(dash, reachMaterial);
@@ -386,6 +471,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   }
   guides.visible = false;
   root.add(guides);
+  trackObject(root);
 
   // ---- the loose things: one shape for each, made when first seen, set from the world on each draw ----
   const geometries = new Map<string, THREE.BufferGeometry>();
@@ -402,11 +488,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const tall = Math.max(kind.size[1], 0.001);
         g = kind.shape === "disc" ? new THREE.CylinderGeometry(kind.size[0] / 2, kind.size[0] / 2, tall, 20) : kindName === "card" ? cardBox(kind.size[0], tall, kind.size[2]) : new THREE.BoxGeometry(kind.size[0], tall, kind.size[2]);
       }
+      trackGeometry(g);
       geometries.set(kindName, g);
     }
     return g;
   };
   const cardFaceMap = glb ? null : cardFaceAtlasTexture(stage.tier);
+  if (cardFaceMap) ownedTextures.add(cardFaceMap);
   const materialOf = (kindName: string): THREE.Material | THREE.Material[] => {
     let m = materials.get(kindName);
     if (!m) {
@@ -428,14 +516,15 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // All 52 distinct card faces share one 13x4 atlas and sample their cell via per-instance cardUvOffset (1 draw call).
         m = kindName === "card" ? [plain(COLOUR.cardEdge), new THREE.MeshBasicMaterial({ map: cardFaceMap! }), plain(COLOUR.cardBack)] : plain(KINDS[kindName].colour);
       }
+      trackMaterial(m);
       materials.set(kindName, m);
     }
     return m;
   };
   const shapes = new Map<string, THREE.Object3D>();
   const loadedLiquid = glb?.props.get("liquid");
-  const liquidGeometry = loadedLiquid?.geometry ?? new THREE.CylinderGeometry(1, 1, 1, 20);
-  const liquidMaterial = (loadedLiquid?.material as THREE.Material | undefined) ?? plain(COLOUR.liquid);
+  const liquidGeometry = trackGeometry(loadedLiquid?.geometry ?? new THREE.CylinderGeometry(1, 1, 1, 20));
+  const liquidMaterial = trackMaterial((loadedLiquid?.material as THREE.Material | undefined) ?? plain(COLOUR.liquid));
   /**
    * The things of one kind share a shape and never differ but in where they are: they are drawn together,
    * one draw for a kind, each at its own place (src/core/instances.ts). A kind is made at its first thing,
@@ -451,9 +540,18 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const mat = isLit
         ? given
         : Array.isArray(given)
-          ? given.map((item, idx) => (name === "every card" && idx === 1 ? forCardFaces(forInstances(item)) : forInstances(item)))
+          ? given.map((item, idx) => {
+              if (name === "every card" && idx === 1) {
+                const inst = forInstances(item);
+                const face = forCardFaces(inst);
+                inst.dispose();
+                return face;
+              }
+              return forInstances(item);
+            })
           : forInstances(given);
-      const geom = geometry();
+      trackMaterial(mat);
+      const geom = trackGeometry(geometry());
       const initialRoom = Math.max(1, room());
       if (name === "every card") {
         const uvAttr = new THREE.InstancedBufferAttribute(new Float32Array(Math.max(52, initialRoom) * 2), 2);
@@ -461,6 +559,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         geom.setAttribute(CARD_UV_OFFSET_ATTR, uvAttr);
       }
       m = instancesOf({ name, geometry: geom, material: mat, room: initialRoom, scene: stage.scene });
+      ownedInstancedMeshes.add(m.mesh);
       // Shadows and transparency draw order for lit props (M145 pt 4).
       if (isLit) {
         if (kindName === "liquid") {
@@ -528,18 +627,21 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    */
   const rankingFace = (): THREE.Mesh => {
     const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
+    ownedTextures.add(texture);
     const box = kindOf("ranking_card").size;
     const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const faceMaterial = glb
-      ? new THREE.MeshStandardMaterial({
-          map: texture,
-          roughness: 0.88,
-          metalness: 0.0,
-          emissive: 0x000000,
-          emissiveIntensity: 0,
-        })
-      : new THREE.MeshBasicMaterial({ map: texture });
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink), faceMaterial);
+    const faceMaterial = trackMaterial(
+      glb
+        ? new THREE.MeshStandardMaterial({
+            map: texture,
+            roughness: 0.88,
+            metalness: 0.0,
+            emissive: 0x000000,
+            emissiveIntensity: 0,
+          })
+        : new THREE.MeshBasicMaterial({ map: texture }),
+    );
+    const face = new THREE.Mesh(trackGeometry(new THREE.PlaneGeometry(widthM * shrink, heightM * shrink)), faceMaterial);
     if (glb) face.receiveShadow = true;
     face.name = "ranking_card face";
     face.rotation.x = -Math.PI / 2;
@@ -601,6 +703,32 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       (m.mesh.userData.rows as string[])[m.put([t.p[0], bottomY + tall / 2, t.p[2]], UPRIGHT, [rad, tall, rad])] = `${t.id} liquid`;
     }
   });
+
+  let disposed = false;
+  const disposeMount = (): void => {
+    if (disposed) return;
+    disposed = true;
+    if (activeDispose === disposeMount) {
+      activeDispose = null;
+      setDrawer(null);
+    }
+    root.removeFromParent();
+    for (const im of ownedInstancedMeshes) im.dispose();
+    for (const g of ownedGeometries) g.dispose();
+    for (const m of ownedMaterials) m.dispose();
+    for (const t of ownedTextures) t.dispose();
+    ownedInstancedMeshes.clear();
+    ownedGeometries.clear();
+    ownedMaterials.clear();
+    ownedTextures.clear();
+    geometries.clear();
+    materials.clear();
+    shapes.clear();
+    many.clear();
+    plains.clear();
+  };
+  root.userData.dispose = disposeMount;
+  activeDispose = disposeMount;
 };
 
 const UPRIGHT: readonly number[] = [0, 0, 0, 1];

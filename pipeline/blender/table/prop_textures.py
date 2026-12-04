@@ -1011,34 +1011,92 @@ def generate_steel_tool_textures(size: int, seed: int, dark: bool = False) -> di
 
 
 def generate_matchbook_textures(size: int) -> dict[str, np.ndarray]:
-    """Plain warm tan/manila paper matchbook with dark brown striker strip along bottom (V2, no red/diamond)."""
+    """V2 folded paper matchbook atlas:
+    - vv in [0.00, 0.16): inner paperboard match-stem comb with dark tips
+    - vv in [0.16, 0.38): lower front lip with dark-brown grit striker strip & staple crease
+    - vv in [0.38, 1.00]: warm aged cream cardstock cover with subtle edge wear & spine crease
+    """
     uu, vv = _grid(size)
     n = fbm(size, size, 10, 4, 3501) - 0.5
     fiber = fbm(size, size, 28, 3, 3503) - 0.5
+    grit = fbm(size, size, 36, 4, 3502)
 
     col = np.zeros((size, size, 3), dtype=np.float32)
-    col[:, :, 0] = 0.77 + n * 0.045 + fiber * 0.025
-    col[:, :, 1] = 0.68 + n * 0.040 + fiber * 0.020
-    col[:, :, 2] = 0.52 + n * 0.035 + fiber * 0.015
-    rough = np.full((size, size), 0.86, dtype=np.float32)
-    h = n * 0.16 + fiber * 0.10
+    rough = np.full((size, size), 0.87, dtype=np.float32)
+    h = n * 0.14 + fiber * 0.09
 
-    # Subtle fold crease near top & slight edge wear
-    crease = np.abs(vv - 0.86) < 0.012
-    col[crease] *= 0.90
-    h[crease] -= 0.12
+    # Region A (vv >= 0.38): Warm aged cream/manila cardstock cover
+    col[:, :, 0] = 0.80 + n * 0.048 + fiber * 0.024
+    col[:, :, 1] = 0.71 + n * 0.042 + fiber * 0.020
+    col[:, :, 2] = 0.55 + n * 0.036 + fiber * 0.016
 
-    # Gritty dark-brown striker strip along bottom edge
-    striker = vv < 0.18
-    grit = fbm(size, size, 32, 3, 3502)
-    col[striker] = np.array([0.26, 0.16, 0.11], dtype=np.float32) + grit[striker, None] * 0.07
+    # Subtle edge wear & darkened handling patina around cover perimeter
+    cover = vv >= 0.38
+    v_cov = np.clip((vv - 0.38) / 0.62, 0.0, 1.0)
+    edge_u = np.minimum(uu, 1.0 - uu)
+    edge_v = np.minimum(v_cov, 1.0 - v_cov)
+    edge_d = np.minimum(edge_u, edge_v)
+    edge_wear = np.clip(1.0 - edge_d / 0.09, 0.0, 1.0) ** 1.6
+    wear_mod = 0.65 + 0.70 * np.clip(n + 0.5, 0.0, 1.0)
+    ew = cover * edge_wear * wear_mod
+    col[:, :, 0] = col[:, :, 0] * (1.0 - 0.14 * ew) + 0.62 * (0.14 * ew)
+    col[:, :, 1] = col[:, :, 1] * (1.0 - 0.15 * ew) + 0.53 * (0.15 * ew)
+    col[:, :, 2] = col[:, :, 2] * (1.0 - 0.16 * ew) + 0.39 * (0.16 * ew)
+    rough = np.where(cover, np.clip(rough + 0.07 * ew, 0.82, 0.96), rough)
+
+    # Subtle fold crease along back spine (vv ~ 0.93) and front flap lip (vv ~ 0.41)
+    spine_crease = np.exp(-(((vv - 0.93) / 0.012) ** 2))
+    col *= 1.0 - 0.14 * spine_crease[:, :, None]
+    h -= 0.16 * spine_crease
+
+    # Region B (0.16 <= vv < 0.38): Lower front lip with dark-brown grit striker strip & staple crease
+    lip = (vv >= 0.16) & (vv < 0.38)
+    # Thin aged cream paper border above & below striker strip
+    col[lip, 0] = 0.73 + n[lip] * 0.04
+    col[lip, 1] = 0.64 + n[lip] * 0.035
+    col[lip, 2] = 0.49 + n[lip] * 0.03
+    # Horizontal staple crease at top of lower lip (vv ~ 0.345)
+    staple_crease = lip & (np.abs(vv - 0.345) < 0.012)
+    col[staple_crease] *= 0.72
+    h[staple_crease] -= 0.22
+    # Dark-brown gritty striker strip (vv in [0.185, 0.325])
+    striker = (vv >= 0.185) & (vv < 0.325) & (uu >= 0.02) & (uu <= 0.98)
+    # Subtle horizontal match-strike scuff streaks in middle of striker
+    strike_wear = np.exp(-(((vv - 0.255) / 0.035) ** 2)) * np.clip(fbm(size, size, 16, 3, 3509) - 0.35, 0.0, 1.0)
+    col[striker, 0] = 0.21 + grit[striker] * 0.085 + strike_wear[striker] * 0.07
+    col[striker, 1] = 0.12 + grit[striker] * 0.055 + strike_wear[striker] * 0.05
+    col[striker, 2] = 0.08 + grit[striker] * 0.038 + strike_wear[striker] * 0.04
     rough[striker] = 0.96
-    h[striker] = grit[striker] * 0.70
+    h[striker] = grit[striker] * 0.85
+    # Dull galvanized steel staple centered on lower lip (uu in [0.43, 0.57], vv in [0.24, 0.275])
+    staple = (uu >= 0.43) & (uu <= 0.57) & (vv >= 0.24) & (vv <= 0.275)
+    col[staple] = np.array([0.46, 0.44, 0.41], dtype=np.float32) + fiber[staple, None] * 0.05
+    rough[staple] = 0.52
+    h[staple] = 0.55
+
+    # Region C (vv < 0.16): Inner paperboard match-stem comb with dark tips
+    inner = vv < 0.16
+    # 12 individual paper match stems across width with crisp dark gaps between stems
+    stem_phase = np.mod(uu * 12.0, 1.0)
+    gap = (stem_phase < 0.11) | (stem_phase > 0.89)
+    col[inner, 0] = 0.72 + n[inner] * 0.04 + fiber[inner] * 0.02
+    col[inner, 1] = 0.62 + n[inner] * 0.035 + fiber[inner] * 0.02
+    col[inner, 2] = 0.46 + n[inner] * 0.03 + fiber[inner] * 0.015
+    # Dark muted crimson/brownish match-head tips along upper band (vv in [0.105, 0.16))
+    tips = inner & (vv >= 0.105) & (~gap)
+    col[tips, 0] = 0.36 + n[tips] * 0.04
+    col[tips, 1] = 0.15 + n[tips] * 0.03
+    col[tips, 2] = 0.12 + n[tips] * 0.025
+    # Deep shadow slits between individual match stems
+    slits = inner & gap
+    col[slits] = np.array([0.20, 0.14, 0.09], dtype=np.float32)
+    rough[inner] = 0.91
+    h[inner] = np.where(gap[inner], -0.45, 0.18 + fiber[inner] * 0.12)
 
     return {
         "albedo": np.clip(col, 0.0, 1.0),
         "roughness": rough,
-        "normal": height_to_normal(h, strength=2.0),
+        "normal": height_to_normal(h, strength=2.2),
     }
 
 

@@ -1,11 +1,11 @@
 {
   "file": "/home/user/workspace/repo/public/models/table/table_props.rough.glb",
-  "sizeBytes": 2418296,
-  "sizeMb": 2.306,
+  "sizeBytes": 2435928,
+  "sizeMb": 2.323,
   "propMeshCount": 20,
-  "uniqueTriangles": 11088,
+  "uniqueTriangles": 11160,
   "liveInstancedDrawsF33": 19,
-  "liveInstancedTrisF33": 20624,
+  "liveInstancedTrisF33": 20696,
   "parts": [
     {
       "name": "table.thing.cards",
@@ -470,11 +470,11 @@
       "name": "table.thing.matchbook",
       "kind": "matchbook",
       "partId": "table.thing.matchbook",
-      "triangles": 12,
-      "vertices": 8,
+      "triangles": 84,
+      "vertices": 56,
       "drawCalls": 1,
       "liveCountF33": 1,
-      "liveInstancedTris": 12,
+      "liveInstancedTris": 84,
       "boundsYUp": {
         "min": [
           -0.02,
@@ -483,12 +483,12 @@
         ],
         "max": [
           0.02,
-          0.0025,
+          0.00556,
           0.025
         ],
         "size": [
           0.04,
-          0.005,
+          0.00806,
           0.05
         ]
       }

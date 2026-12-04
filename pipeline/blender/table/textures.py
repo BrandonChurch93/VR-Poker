@@ -402,30 +402,45 @@ def generate_sidetable_wood_textures(size: int, layout: dict) -> dict[str, np.nd
     seam = np.exp(-((seam_v / 0.012) ** 2))
     albedo *= (1.0 - 0.55 * seam[:, :, None])
 
-    # Pale cloudy drink rings & water stains on tabletop (V2 side table)
-    c_ring = np.array([0.56, 0.46, 0.36], dtype=np.float32)
+    # Subtle matte pale-chalky glass water-ring stains on tabletop (V2 worn bar table)
+    ring_break = _fbm(size, size, [(12, 12, 0.55), (28, 28, 0.45)], seed + 77, tile_x=True, tile_y=True)
+    c_ring = np.array([0.74, 0.70, 0.64], dtype=np.float32)
     ring_specs = [
-        (0.24, 0.28, 0.082, 0.48),
-        (0.32, 0.22, 0.076, 0.34),
-        (0.72, 0.74, 0.088, 0.42),
-        (0.62, 0.30, 0.070, 0.30),
-        (0.20, 0.72, 0.068, 0.36),
+        (0.24, 0.28, 0.084, 0.46),
+        (0.32, 0.22, 0.078, 0.36),
+        (0.72, 0.76, 0.090, 0.44),
+        (0.60, 0.28, 0.072, 0.34),
+        (0.20, 0.72, 0.070, 0.38),
+        (0.46, 0.66, 0.064, 0.30),
     ]
     ring_mask = np.zeros((size, size), dtype=np.float32)
     for cx, cy, rad, st in ring_specs:
-        d = np.sqrt((uu - cx) ** 2 + (vv - cy) ** 2) + (wear - 0.5) * 0.008
-        band = np.exp(-(((d - rad) / 0.010) ** 2)) * st
-        inner = np.clip(1.0 - d / max(rad, 1e-4), 0.0, 1.0) * st * 0.25 * wear
-        ring_mask = np.maximum(ring_mask, np.clip(band + inner, 0.0, 0.65))
+        d = np.sqrt((uu - cx) ** 2 + (vv - cy) ** 2) + (wear - 0.5) * 0.009
+        # Organic broken-arc mineral ring + faint cloudy condensation smudge inside
+        arc_mod = np.clip(0.35 + 1.15 * ring_break, 0.15, 1.0)
+        band = np.exp(-(((d - rad) / 0.011) ** 2)) * st * arc_mod
+        inner = np.clip(1.0 - d / max(rad, 1e-4), 0.0, 1.0) * st * 0.26 * (0.5 + 0.5 * wear)
+        ring_mask = np.maximum(ring_mask, np.clip(band + inner, 0.0, 0.58))
     albedo = albedo * (1.0 - ring_mask[:, :, None]) + c_ring[None, None, :] * ring_mask[:, :, None]
 
-    h_map = 0.5 + (fibers - 0.5) * 0.32 + (rings - 0.5) * 0.16 - 0.30 * seam
-    roughness = 0.66 + (0.5 - grain) * 0.14 + (wear - 0.5) * 0.14 + 0.14 * ring_mask
+    # Light pale edge scuffs & worn-finish rub along tabletop perimeter & plank edges (V2)
+    scuff_n = _fbm(size, size, [(16, 16, 0.55), (40, 40, 0.45)], seed + 93, tile_x=True, tile_y=True)
+    edge_u = np.minimum(uu, 1.0 - uu)
+    edge_v = np.minimum(vv, 1.0 - vv)
+    edge_d = np.minimum(edge_u, edge_v)
+    edge_band = np.clip(1.0 - edge_d / 0.075, 0.0, 1.0) ** 1.5
+    plank_lip = np.exp(-((seam_v / 0.030) ** 2)) * np.clip(scuff_n - 0.38, 0.0, 1.0) * 0.55
+    scuff_mask = np.clip(edge_band * np.clip((scuff_n - 0.26) * 1.6, 0.0, 1.0) * 0.46 + plank_lip * 0.32, 0.0, 0.48)
+    c_scuff = np.array([0.66, 0.57, 0.46], dtype=np.float32)
+    albedo = albedo * (1.0 - scuff_mask[:, :, None]) + c_scuff[None, None, :] * scuff_mask[:, :, None]
+
+    h_map = 0.5 + (fibers - 0.5) * 0.32 + (rings - 0.5) * 0.16 - 0.30 * seam - 0.04 * scuff_mask
+    roughness = 0.65 + (0.5 - grain) * 0.14 + (wear - 0.5) * 0.14 + 0.24 * ring_mask + 0.18 * scuff_mask
     normal = _height_to_normal(h_map, strength=3.4, tile_x=True, tile_y=True)
     return {
         "albedo": np.clip(albedo, 0.0, 1.0),
         "normal": normal,
-        "roughness": np.clip(roughness, 0.46, 0.90),
+        "roughness": np.clip(roughness, 0.46, 0.95),
     }
 
 
