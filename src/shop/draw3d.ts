@@ -18,7 +18,9 @@ import {
   getVisibleTiles,
   type HouseCardState,
 } from "./menu";
-import { buildShopPropMesh, disposeObject3D } from "./props3d";
+import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
+
+export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
 
 export {
   applyHouseCardHoverHit,
@@ -1159,25 +1161,6 @@ const BENCH_ALL18_PROP_LAYOUT: readonly { id: ShopItemId; x: number; z: number; 
   { id: "quarters", x: 0.065, z: 0.135, yaw: 0.12 },
   { id: "clippers", x: 0.160, z: 0.135, yaw: 0.32 },
   { id: "darts", x: 0.260, z: 0.135, yaw: -0.22 },
-];
-
-/**
- * Collision-free tabletop felt slots for live bought props spawned from `world.shop.bought`.
- * Every slot sits inside `TABLE.feltRadius` (0.517 m) at `y = TABLE.feltY`, with >= 0.049 m
- * clearance from every table place and dealt card row in `src/scenes/table/layout.ts` (pot,
- * player & men's cards, glasses, whiskey bottle, money stacks/rolls, ashtray, dice, lighter,
- * keys, deck, discards, open/closed house card, and resting hands) and >= 0.140 m spacing
- * from neighboring prop slots.
- */
-export const ACTIVE_PROP_SLOTS: readonly { x: number; z: number; yaw: number }[] = [
-  { x: 0.22, z: 0.10, yaw: -0.35 },
-  { x: 0.32, z: -0.28, yaw: -0.45 },
-  { x: -0.14, z: -0.15, yaw: 0.25 },
-  { x: -0.20, z: 0.06, yaw: 0.25 },
-  { x: 0.10, z: -0.40, yaw: -0.10 },
-  { x: -0.38, z: -0.22, yaw: 0.55 },
-  { x: -0.28, z: 0.20, yaw: 0.35 },
-  { x: -0.12, z: -0.44, yaw: 0.15 },
 ];
 
 export const buildShopScene = (
