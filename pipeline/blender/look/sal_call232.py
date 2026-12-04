@@ -685,18 +685,19 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     fh_idx = skin_idx[fh_mask]
     Wfh = W[fh_idx]
 
-    nu = 32 if rough else 76
-    nv = 12 if rough else 22
+    nu = 32 if rough else 72
+    nv = 12 if rough else 26
 
     # Aligned to sal_table.json brow_center (z=+0.0178) & brow_arch (x=±0.047, z=+0.027)
+    # Stronger sculpted 3D clay bolster volume & F1 arched sweep (heavier inner head, curved arch peak, tapered tail)
     # Columns: (x, z, half_height_z, half_thick_y)
     ctrl = np.array([
-        [0.0145, 0.0170, 0.0074, 0.0026],
-        [0.0275, 0.0218, 0.0080, 0.0028],
-        [0.0430, 0.0238, 0.0082, 0.0028],
-        [0.0565, 0.0215, 0.0072, 0.0026],
-        [0.0665, 0.0165, 0.0058, 0.0024],
-        [0.0725, 0.0120, 0.0044, 0.0020],
+        [0.0145, 0.0160, 0.0076, 0.0038],
+        [0.0275, 0.0222, 0.0082, 0.0044],
+        [0.0435, 0.0252, 0.0080, 0.0044],
+        [0.0565, 0.0224, 0.0068, 0.0038],
+        [0.0665, 0.0168, 0.0052, 0.0030],
+        [0.0725, 0.0110, 0.0036, 0.0022],
     ], dtype=np.float64)
 
     ts_ctrl = np.linspace(0.0, 1.0, len(ctrl))
@@ -704,9 +705,9 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
     spine = np.column_stack([np.interp(ts, ts_ctrl, ctrl[:, k]) for k in range(4)])
 
     # Warm grey-brown combed clay brow colours matching F1's sculpted locks
-    crest_hi_rgb = np.array((0.375, 0.238, 0.185), dtype=np.float64)
+    crest_hi_rgb = np.array((0.390, 0.248, 0.192), dtype=np.float64)
     ridge_rgb = np.array((0.275, 0.168, 0.128), dtype=np.float64)
-    groove_rgb = np.array((0.065, 0.038, 0.028), dtype=np.float64)
+    groove_rgb = np.array((0.062, 0.036, 0.026), dtype=np.float64)
 
     z_lift = 0.0005
     V_all, P_all, C_all = [], [], []
@@ -727,9 +728,9 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
         for i in range(nu):
             u = ts[i]
             d_end = min(u, 1.0 - u)
-            end_taper = 1.0 if d_end >= 0.08 else math.sqrt(max(0.10, d_end / 0.08))
+            end_taper = 1.0 if d_end >= 0.08 else math.sqrt(max(0.12, d_end / 0.08))
             cx = side_sign * spine[i, 0]
-            # Lay brow flush on the actual skin surface (front stands ~2.6 mm proud, zero shelf in profile!)
+            # Lay brow flush on the actual skin surface (rounded sculpted 3D arch, zero shelf in profile!)
             cy = spine_y[i] - 0.0002
             cz = spine[i, 1] + z_lift
             hz = spine[i, 2] * end_taper
@@ -737,25 +738,29 @@ def build_sal_brows_mesh(W, part, shapes, rough=False):
             for j in range(nv):
                 ang = 2.0 * math.pi * j / nv
                 ca, sa = math.cos(ang), math.sin(ang)
-                z_off = hz * math.copysign(abs(sa) ** 0.85, sa)
+                z_off = hz * math.copysign(abs(sa) ** 0.88, sa)
                 # Sample actual skin Y at this exact (cx, cz + z_off) so brow hugs curved forehead with zero poke-through!
                 d2_v = (Wfh[:, 0] - cx) ** 2 + (Wfh[:, 2] - (cz + z_off)) ** 2
                 k_v = np.argsort(d2_v)[:6]
                 y_skin_v = float(np.min(Wfh[k_v, 1]))
-                # Crisp parallel diagonal combed clay ridges matching F1 (carved INWARD into +Y so ridges catch real light!)
-                strand_coord = spine[i, 0] * 0.72 - (sa * hz) * 0.69
-                strand_phase = strand_coord * (2.0 * math.pi / 0.0044)
-                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.55
-                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0088) + 0.5)) ** 1.25
+                # Clean sweeping clay hair grooves following the natural F1 brow arch (NO diagonal herringbone/plaid!)
+                # Inner brow hairs sweep gently upward-outward; arch & tail flow cleanly along the brow curve.
+                sweep_slope = 0.30 * (1.0 - 0.62 * u)
+                strand_coord = (sa * hz) - sweep_slope * (spine[i, 0] - 0.0145)
+                strand_phase = strand_coord * (2.0 * math.pi / 0.0036)
+                groove = (0.5 - 0.5 * math.cos(strand_phase)) ** 1.65
+                hi_strand = max(0.0, math.sin(strand_coord * (2.0 * math.pi / 0.0072) + 0.6)) ** 1.25
                 front_w = max(0.0, ca)
-                # Flat-fronted beveled slab cross-section with real 3D carved clay hair ridges (+Y carves dark grooves IN!)
-                ca_slab = math.copysign(abs(ca) ** 0.75, ca)
-                strand_disp = +0.0018 * groove * front_w * end_taper
-                y_off = (-hy * ca_slab + strand_disp) if ca >= 0.0 else (-hy * 1.15 * ca)
-                V_side.append((cx, y_skin_v - 0.0020 + y_off, cz + z_off))
-                base_strand = ridge_rgb * (1.0 - 0.48 * hi_strand) + crest_hi_rgb * (0.48 * hi_strand)
-                g_mix = min(1.0, 0.84 * groove * (0.30 + 0.70 * front_w))
-                rgb = base_strand * (1.0 - g_mix) + groove_rgb * g_mix
+                # Rounded 3D sculpted clay bolster cross-section (stronger crown relief + carved hair grooves!)
+                ca_dome = math.copysign(abs(ca) ** 0.92, ca)
+                strand_disp = +0.0014 * groove * front_w * end_taper
+                y_off = (-hy * ca_dome + strand_disp) if ca >= 0.0 else (-hy * 0.90 * ca)
+                V_side.append((cx, y_skin_v - 0.0018 + y_off, cz + z_off))
+                # Top-to-bottom 3D clay shading (subtle lighter upper crest, deeper lower brow underside)
+                vert_shade = 0.86 + 0.20 * max(0.0, sa) - 0.18 * max(0.0, -sa)
+                base_strand = (ridge_rgb * (1.0 - 0.46 * hi_strand) + crest_hi_rgb * (0.46 * hi_strand)) * vert_shade
+                g_mix = min(1.0, 0.78 * groove * (0.25 + 0.75 * front_w))
+                rgb = np.clip(base_strand * (1.0 - g_mix) + groove_rgb * g_mix, 0.02, 0.95)
                 C_side.append((float(rgb[0]), float(rgb[1]), float(rgb[2])))
 
         cap0 = len(V_side)
@@ -1051,11 +1056,11 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     # 3) Soft warm nostril underside shade (strictly downward-facing underside, never front-facing!)
     nostril_under = (
         _lobe3(wx, wy, wz, 0.0105, -0.040, -0.042, 0.0070, 0.0090, 0.0050)
-        * np.clip((-N[:, 2] - 0.52) / 0.38, 0.0, 1.0)
+        * np.clip((-N[:, 2] - 0.60) / 0.34, 0.0, 1.0)
         * skin
     )
-    nostril_rgb = np.array((0.125, 0.060, 0.046))
-    colour = colour * (1.0 - 0.54 * nostril_under[:, None]) + nostril_rgb[None] * (0.54 * nostril_under[:, None])
+    nostril_rgb = np.array((0.145, 0.070, 0.054))
+    colour = colour * (1.0 - 0.38 * nostril_under[:, None]) + nostril_rgb[None] * (0.38 * nostril_under[:, None])
 
     # 4) Clean upper-lid inner-socket crease (fade out at inner corner |X| < 0.028 for clean 6x closed lids)
     lid_occ = np.zeros(len(W))
@@ -1076,7 +1081,7 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     lid_occ = lid_occ * skin
     colour = colour * (1.0 - lid_occ[:, None]) + np.array((0.16, 0.095, 0.085))[None] * lid_occ[:, None]
 
-    # 5) Warm-pink/terracotta clay lip vermilion tinting aligned to true mouth slit (z ≈ -0.0718) + soft dark slit occlusion (F1)
+    # 5) Warm-pink/terracotta clay lip vermilion tinting aligned to plump rolled lips + soft labiomental roll shadow (F1)
     frown_drop = (
         0.0055 * np.clip((-x_raw - 0.010) / 0.034, 0.0, 1.0) ** 1.30
         + 0.0022 * np.clip((x_raw - 0.012) / 0.030, 0.0, 1.0) ** 1.30
@@ -1084,22 +1089,31 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
     z_rel = wz - (-0.0740 - frown_drop)
     m_mouth_x = (1.0 - _smooth(0.038, 0.048, -x_raw)) * (1.0 - _smooth(0.032, 0.044, x_raw))
     m_mouth_y = 1.0 - _smooth(-0.028, -0.012, wy)
-    m_ulip = _smooth(-0.0012, 0.0010, z_rel) * (1.0 - _smooth(0.0040, 0.0074, z_rel)) * m_mouth_x * m_mouth_y * skin
-    ulip_rgb = np.array((0.68, 0.275, 0.215))
-    colour = colour * (1.0 - 0.62 * m_ulip[:, None]) + ulip_rgb[None] * (0.62 * m_ulip[:, None])
+    m_ulip = _smooth(-0.0010, 0.0012, z_rel) * (1.0 - _smooth(0.0052, 0.0088, z_rel)) * m_mouth_x * m_mouth_y * skin
+    ulip_rgb = np.array((0.68, 0.285, 0.220))
+    colour = colour * (1.0 - 0.64 * m_ulip[:, None]) + ulip_rgb[None] * (0.64 * m_ulip[:, None])
 
-    m_llip = _smooth(-0.0132, -0.0068, z_rel) * (1.0 - _smooth(-0.0012, 0.0008, z_rel)) * m_mouth_x * m_mouth_y * skin
-    llip_rgb = np.array((0.75, 0.305, 0.235))
+    m_llip = _smooth(-0.0145, -0.0075, z_rel) * (1.0 - _smooth(-0.0010, 0.0010, z_rel)) * m_mouth_x * m_mouth_y * skin
+    llip_rgb = np.array((0.76, 0.320, 0.242))
     colour = colour * (1.0 - 0.78 * m_llip[:, None]) + llip_rgb[None] * (0.78 * m_llip[:, None])
+
+    # Soft warm labiomental roll shadow directly beneath the rolled lower lip pillow (gives F1 3D lower-lip read)
+    m_labio = (
+        np.exp(-((z_rel + 0.0148) / 0.0040) ** 2)
+        * (1.0 - _smooth(0.024, 0.042, wx))
+        * m_mouth_y
+        * skin
+    )
+    colour = colour * (1.0 - 0.34 * m_labio[:, None]) + np.array((0.28, 0.132, 0.095))[None] * (0.34 * m_labio[:, None])
 
     # Soft dark inner-mouth-slit occlusion along the lip parting seam
     m_part = (
-        np.exp(-(z_rel / 0.0019) ** 2)
+        np.exp(-(z_rel / 0.0018) ** 2)
         * m_mouth_x
         * m_mouth_y
-        * np.clip(1.08 - (-N[:, 1]), 0.35, 1.0)
+        * np.clip(1.05 - (-N[:, 1]), 0.30, 1.0)
         * skin
     )
-    colour = colour * (1.0 - 0.80 * m_part[:, None]) + np.array((0.08, 0.032, 0.024))[None] * (0.80 * m_part[:, None])
+    colour = colour * (1.0 - 0.76 * m_part[:, None]) + np.array((0.08, 0.032, 0.024))[None] * (0.76 * m_part[:, None])
 
     return colour

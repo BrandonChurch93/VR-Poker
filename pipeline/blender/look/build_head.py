@@ -301,7 +301,7 @@ def make_ash_texture(width=512, height=256):
 
 
 def make_iris_texture(size=256):
-    """F1 deep charcoal-slate iris with subtle radial fibre detail and dark outer limbal ring."""
+    """F1 mid-charcoal iris stroma (#3a3e42-#4d5258 rendered under lid shadow) with radial fibres & crisp dark limbal ring."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     u = (xx + 0.5) / size * 2.0 - 1.0
     v = (yy + 0.5) / size * 2.0 - 1.0
@@ -309,24 +309,24 @@ def make_iris_texture(size=256):
     ang = np.arctan2(v, u)
 
     # Multi-frequency radial stroma fibres (periodic in angle)
-    f1 = 0.5 + 0.5 * np.sin(ang * 24.0 + 0.45 * np.sin(ang * 7.0) + r * 3.5)
-    f2 = 0.5 + 0.5 * np.cos(ang * 43.0 - 0.35 * np.cos(ang * 11.0) - r * 5.0)
-    f3 = 0.5 + 0.5 * np.sin(ang * 71.0 + r * 7.0)
-    fibres = 0.45 * f1 + 0.35 * f2 + 0.20 * f3
+    f1 = 0.5 + 0.5 * np.sin(ang * 24.0 + 0.45 * np.sin(ang * 7.0) + r * 3.2)
+    f2 = 0.5 + 0.5 * np.cos(ang * 43.0 - 0.35 * np.cos(ang * 11.0) - r * 4.8)
+    f3 = 0.5 + 0.5 * np.sin(ang * 71.0 + r * 6.5)
+    fibres = 0.46 * f1 + 0.34 * f2 + 0.20 * f3
 
-    # Subtle radial brightness profile: darker inner collarette, mid-iris slate glow, dark outer limbal ring
-    mid_ring = np.exp(-((r - 0.62) / 0.26) ** 2)
-    limbal = 1.0 - 0.68 * np.clip((r - 0.80) / 0.20, 0.0, 1.0) ** 1.35
-    inner_ring = 1.0 - 0.25 * np.clip((0.46 - r) / 0.16, 0.0, 1.0)
+    # Distinct mid-iris charcoal stroma band separating cleanly from pitch-black pupil & dark outer limbal ring
+    mid_ring = np.exp(-((r - 0.60) / 0.25) ** 2)
+    limbal = 1.0 - 0.80 * np.clip((r - 0.78) / 0.22, 0.0, 1.0) ** 1.30
+    inner_ring = 1.0 - 0.22 * np.clip((0.44 - r) / 0.14, 0.0, 1.0)
     # Slightly darker top rim under upper lid shadow + slightly lighter lower-mid stroma like F1
-    vert_grad = 1.0 - 0.18 * np.clip(v, 0.0, 1.0) + 0.10 * np.clip(-v, 0.0, 1.0)
+    vert_grad = 1.0 - 0.14 * np.clip(v, 0.0, 1.0) + 0.12 * np.clip(-v, 0.0, 1.0)
 
-    lum = (0.66 + 0.48 * fibres * (0.52 + 0.48 * mid_ring)) * limbal * inner_ring * vert_grad
-    # Deep cool charcoal-slate sRGB palette matching F1 (renders medium-dark slate grey ring around black pupil under Filmic/AgX)
+    lum = (0.76 + 0.46 * fibres * (0.45 + 0.55 * mid_ring)) * limbal * inner_ring * vert_grad
+    # Mid-charcoal cool slate sRGB palette calibrated so rendered stroma under upper-lid shadow hits ~#3a3e42-#4d5258
     rgba = np.ones((size, size, 4), dtype=np.float32)
-    rgba[:, :, 0] = np.clip(0.47 * lum, 0.05, 0.72)
-    rgba[:, :, 1] = np.clip(0.51 * lum, 0.05, 0.76)
-    rgba[:, :, 2] = np.clip(0.53 * lum, 0.06, 0.78)
+    rgba[:, :, 0] = np.clip(0.70 * lum, 0.06, 0.84)
+    rgba[:, :, 1] = np.clip(0.74 * lum, 0.06, 0.87)
+    rgba[:, :, 2] = np.clip(0.77 * lum, 0.07, 0.90)
     return _pack_rgba_image("sal_iris_base", rgba, colorspace="sRGB")
 
 
@@ -1124,14 +1124,15 @@ def builder_shapes(H):
         T = max(1.05, min(cg["taperRadii"], 0.9 * in_from_corner / r))
         q = rho / r
         if MAN == "Sal":
-            # M160 / Try 1 P5: wrap viewer-right upper & lower lips snugly OVER and UNDER the cigar butt
-            # so the cigar visibly sits tucked inside the mouth while staying tight on the medial side (zero gap)!
+            # M160 / Try 1 P6: smooth continuous lip wrap OVER and UNDER the cigar butt with ZERO step-crease notch
+            # on the medial cigar entry corner (replaced hard q>0.82 step cliff with smooth transition!)
             hs_sign = (rel @ hz) * side
-            T_eff = np.where(hs_sign > 0.0, 1.005, T)
-            prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(T_eff * T_eff - 1.0))
-            prof = np.where((hs_sign > 0.0) & (q > 0.82), prof * 0.50, prof)
+            med_w = SC.smooth(-0.002, 0.004, hs_sign)
+            T_eff = T + (1.16 - T) * med_w
+            prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(np.maximum(T_eff * T_eff - 1.0, 1e-4)))
+            prof = prof * (1.0 - 0.35 * med_w * SC.smooth(0.76, 1.06, q))
             # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while wrapping cleanly over/under cigar barrel
-            cigar_side_w = SC.smooth(0.008, 0.020, side * V[:, 0])
+            cigar_side_w = SC.smooth(0.006, 0.019, side * V[:, 0])
             clearance_eff = cg["clearance"] + (0.92 - cg["clearance"]) * cigar_side_w
         else:
             prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
