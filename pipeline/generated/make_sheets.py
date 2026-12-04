@@ -18,7 +18,7 @@ os.makedirs(os.path.join(OUT, "blind"), exist_ok=True)
 F = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", s)
 FB = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
 NOTE = "Generated trial: Hunyuan3D-2mv mesh (Tencent Hunyuan 3D 2.0 Community License), stand-in, never shipped; made from a derived working input (lead, Dec 4, 3:00 PM MT); colour projected, not generated; hands and head are ours."
-GEN = "generated trial on our skeleton"; HAND = "hand-built (Sal Pass 26)"
+GEN = "generated trial"; HAND = "hand-built (Pass 26)"
 KEY = {"A": "generated", "B": "hand-built"} if int(hashlib.sha256(open(os.path.join(GS, "rest.film.png"), "rb").read()).hexdigest(), 16) % 2 else {"A": "hand-built", "B": "generated"}
 ROLE = {v: k for k, v in KEY.items()}
 op = lambda p: Image.open(p).convert("RGB")
@@ -48,8 +48,12 @@ def sheet(name, title, rows, note=NOTE):
         for r in rr:
             x = pad
             for label, kind, pic in r:
-                text = label if not blind else (ROLE[kind] + label[len(GEN if kind == "generated" else HAND):] if kind != "approved" else label)
-                d.text((x, y + 4), text, font=FB(20), fill=(255, 214, 120) if kind == "approved" else (235, 235, 235)); im.paste(pic, (x, y + lab)); x += pic.width + pad
+                tail = label[len(GEN if kind == "generated" else HAND):] if kind != "approved" else label
+                text = label if not blind else (ROLE[kind] + tail if kind != "approved" else label)
+                size = 20
+                while size > 11 and d.textlength(text, font=FB(size)) > pic.width: size -= 1        # a label never runs past its own picture
+                assert d.textlength(text, font=FB(size)) <= pic.width, text
+                d.text((x, y + 4), text, font=FB(size), fill=(255, 214, 120) if kind == "approved" else (235, 235, 235)); im.paste(pic, (x, y + lab)); x += pic.width + pad
             y += max(c[2].height for c in r) + lab + pad
         p = os.path.join(OUT, "blind", name) if blind else os.path.join(OUT, name); im.save(p, optimize=True)
         assert os.path.getsize(p) < 10_000_000, p
@@ -70,7 +74,7 @@ sheet("2_hands_2x_vs_V1.png", "Sal's two hands and cuffs, same seat stills, crop
 # 3 collar and tie close
 sheet("3_collar_tie_3x_vs_V1.png", "Sal's collar and tie, same seat stills, crop x 1230-1510, y 590-830 at 3x — generated trial | hand-built | approved V1", [three((1230, 590, 1510, 830), 3.0)])
 # 4 three playing moments
-mom = [("sip3", "sip (variant 3, step 24)"), ("deal3", "deal (variant 3, step 19)"), ("push3", "push the pot (variant 3, step 5)")]
+mom = [("sip3", "sip 3, step 24"), ("deal3", "deal 3, step 19"), ("push3", "push the pot 3, step 5")]
 box = (860, 330, 1860, 990)
 sheet("4_three_moments.png", "Sal in three playing moments, the player's eye, film, crop x 860-1860, y 330-990 at 0.62 — generated trial (top) / hand-built (middle) / approved V1 (the only approved seat picture; rest pose)",
       [[(GEN + ": " + t, "generated", crop(op(os.path.join(GS, f"{k}.film.png")), box, 0.62)) for k, t in mom],
@@ -78,11 +82,11 @@ sheet("4_three_moments.png", "Sal in three playing moments, the player's eye, fi
        [("approved V1 (copy), same crop", "approved", crop(v1, box, 0.62))]])
 # 5 from the side, beside P1
 sb = (360, 40, 1160, 765)
-pside = crop(p1, (1210, 40, 1680, 1500), 725 / 1460)
+pside = crop(p1, (980, 110, 1500, 1700), 725 / 1590)        # the side figure of P1 (the middle one of its three)
 sheet("5_side_rest_vs_P1.png", "Sal seated at rest from his left side (camera 1.85 m to his left, 44 degrees, 1360x765 frame, crop x 360-1160; the stand-in man beside him switched off) — generated trial | hand-built | approved P1 (standing; middle figure)",
-      [[(GEN, "generated", crop(op(os.path.join(GD, "side.rest.film.png")), sb)), (HAND, "hand-built", crop(op(os.path.join(HD, "side.rest.film.png")), sb)), ("approved P1 (copy), side figure", "approved", pside)]])
+      [[(GEN, "generated", crop(op(os.path.join(GD, "side.rest.film.png")), sb)), (HAND, "hand-built", crop(op(os.path.join(HD, "side.rest.film.png")), sb)), ("approved P1 (copy), side", "approved", pside)]])
 sheet("6_side_moments.png", "Sal in the same three playing moments from his left side (same side camera) — generated trial (top) / hand-built (bottom); approved P1 side figure at right",
-      [[(GEN + ": " + t, "generated", crop(op(os.path.join(GD, f"side.{k}.film.png")), sb, 0.7)) for k, t in mom] + [("approved P1 (copy)", "approved", crop(pside, (0, 0, pside.width, pside.height), 0.7))],
+      [[(GEN + ": " + t, "generated", crop(op(os.path.join(GD, f"side.{k}.film.png")), sb, 0.7)) for k, t in mom] + [("P1 (copy), side", "approved", crop(pside, (0, 0, pside.width, pside.height), 0.7))],
        [(HAND + ": " + t, "hand-built", crop(op(os.path.join(HD, f"side.{k}.film.png")), sb, 0.7)) for k, t in mom]])
 json.dump(dict(rule="A/B from the parity of the sha256 of the generated seat still", key=KEY), open(os.path.join(OUT, "blind_key.json"), "w"), indent=1)
 
