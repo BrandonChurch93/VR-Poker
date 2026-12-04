@@ -301,7 +301,7 @@ def make_ash_texture(width=512, height=256):
 
 
 def make_iris_texture(size=256):
-    """F1 mid-charcoal iris stroma (#3a3e42-#4d5258 rendered under lid shadow) with radial fibres & crisp dark limbal ring."""
+    """F1 dark charcoal-brown iris with subtle warm grey-olive radial stroma ring & crisp dark limbal ring."""
     yy, xx = np.mgrid[0:size, 0:size].astype(np.float32)
     u = (xx + 0.5) / size * 2.0 - 1.0
     v = (yy + 0.5) / size * 2.0 - 1.0
@@ -309,24 +309,28 @@ def make_iris_texture(size=256):
     ang = np.arctan2(v, u)
 
     # Multi-frequency radial stroma fibres (periodic in angle)
-    f1 = 0.5 + 0.5 * np.sin(ang * 24.0 + 0.45 * np.sin(ang * 7.0) + r * 3.2)
-    f2 = 0.5 + 0.5 * np.cos(ang * 43.0 - 0.35 * np.cos(ang * 11.0) - r * 4.8)
-    f3 = 0.5 + 0.5 * np.sin(ang * 71.0 + r * 6.5)
-    fibres = 0.46 * f1 + 0.34 * f2 + 0.20 * f3
+    f1 = 0.5 + 0.5 * np.sin(ang * 28.0 + 0.40 * np.sin(ang * 7.0) + r * 2.6)
+    f2 = 0.5 + 0.5 * np.cos(ang * 47.0 - 0.35 * np.cos(ang * 11.0) - r * 3.8)
+    f3 = 0.5 + 0.5 * np.sin(ang * 79.0 + r * 5.2)
+    fibres = 0.44 * f1 + 0.34 * f2 + 0.22 * f3
+    # Sharpen radial spoke contrast slightly so subtle stroma ring reads cleanly at 5x
+    spokes = np.clip((fibres - 0.18) / 0.78, 0.0, 1.0) ** 1.20
 
-    # Distinct mid-iris charcoal stroma band separating cleanly from pitch-black pupil & dark outer limbal ring
-    mid_ring = np.exp(-((r - 0.60) / 0.25) ** 2)
-    limbal = 1.0 - 0.80 * np.clip((r - 0.78) / 0.22, 0.0, 1.0) ** 1.30
-    inner_ring = 1.0 - 0.22 * np.clip((0.44 - r) / 0.14, 0.0, 1.0)
+    # Focused warm grey-olive mid-iris stroma ring (r ~ 0.52..0.74) inside dark charcoal-brown outer limbal ring
+    stroma_ring = np.exp(-((r - 0.61) / 0.15) ** 2)
+    limbal = 1.0 - 0.84 * np.clip((r - 0.76) / 0.24, 0.0, 1.0) ** 1.25
+    inner_ring = 1.0 - 0.30 * np.clip((0.46 - r) / 0.16, 0.0, 1.0)
     # Slightly darker top rim under upper lid shadow + slightly lighter lower-mid stroma like F1
     vert_grad = 1.0 - 0.14 * np.clip(v, 0.0, 1.0) + 0.12 * np.clip(-v, 0.0, 1.0)
 
-    lum = (0.76 + 0.46 * fibres * (0.45 + 0.55 * mid_ring)) * limbal * inner_ring * vert_grad
-    # Warm dark charcoal-brown / olive-grey sRGB palette matching F1's poker-table eyes while preserving crisp iris/pupil separation
+    lum_base = (0.58 + 0.26 * spokes) * limbal * inner_ring * vert_grad
+    ring_lift = stroma_ring * (0.24 + 0.58 * spokes) * limbal * vert_grad
+
+    # Dark charcoal-brown base + subtle warm grey-olive radial stroma ring matching F1 at 5x
     rgba = np.ones((size, size, 4), dtype=np.float32)
-    rgba[:, :, 0] = np.clip(0.72 * lum, 0.06, 0.84)
-    rgba[:, :, 1] = np.clip(0.67 * lum, 0.05, 0.79)
-    rgba[:, :, 2] = np.clip(0.58 * lum, 0.04, 0.70)
+    rgba[:, :, 0] = np.clip(0.60 * lum_base + 0.48 * ring_lift, 0.05, 0.86)
+    rgba[:, :, 1] = np.clip(0.55 * lum_base + 0.52 * ring_lift, 0.05, 0.86)
+    rgba[:, :, 2] = np.clip(0.46 * lum_base + 0.46 * ring_lift, 0.04, 0.80)
     return _pack_rgba_image("sal_iris_base", rgba, colorspace="sRGB")
 
 

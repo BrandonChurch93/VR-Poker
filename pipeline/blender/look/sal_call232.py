@@ -1040,9 +1040,9 @@ def paint_sal_call232_colours(W, N, part, eyes, colour, skin_base_rgb):
         * (1.0 - _smooth(-0.010, 0.035, wy))
     )
     fold_shade = np.maximum(fold_shade, 0.44 * m_chin_under)
-    # Viewer-left (-X) frowning mouth corner crease (softer & slightly lateral so zero dark notch at corner) & viewer-right (+X) cigar lower-lip fold
-    d_vlf = SC._seg_dist(-x_raw, wz, [[0.041, -0.072], [0.045, -0.079], [0.047, -0.090]])
-    fold_shade = np.maximum(fold_shade, 0.26 * np.exp(-(d_vlf / 0.0032) ** 2) * _smooth(-0.026, -0.038, x_raw))
+    # Viewer-left (-X) single soft downturned corner shadow (zero dark pocket) & viewer-right (+X) cigar lower-lip fold
+    d_vlf = SC._seg_dist(-x_raw, wz, [[0.038, -0.075], [0.043, -0.081], [0.046, -0.090]])
+    fold_shade = np.maximum(fold_shade, 0.24 * np.exp(-(d_vlf / 0.0034) ** 2) * _smooth(-0.026, -0.036, x_raw))
     d_vrl = SC._seg_dist(x_raw, wz, [[0.010, -0.082], [0.024, -0.086], [0.038, -0.092]])
     fold_shade = np.maximum(fold_shade, 0.28 * np.exp(-(d_vrl / 0.0034) ** 2) * _smooth(0.008, 0.018, x_raw))
     # Upper-lid arched hood crease shade (tracks lowered heavy-lidded F1 hood curve)
