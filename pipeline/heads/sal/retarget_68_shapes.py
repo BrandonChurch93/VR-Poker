@@ -497,16 +497,16 @@ def make_sal_alt_iris_texture(size=256):
     r = np.sqrt(u * u + v * v)
     ang = np.arctan2(v, u)
 
-    # Rich dark warm charcoal-brown iris matching Approved F1
+    # Rich warm dark-brown iris matching Approved F1
     fibers = (
         0.5
         + 0.25 * np.sin(ang * 28.0 + r * 6.0)
         + 0.15 * np.sin(ang * 47.0 - r * 4.0)
         + 0.10 * np.cos(ang * 13.0)
     )
-    inner_rgb = np.array([44.0, 36.0, 30.0], dtype=np.float64)
-    mid_rgb = np.array([26.0, 21.0, 17.0], dtype=np.float64)
-    limbal_rgb = np.array([10.0, 8.0, 7.0], dtype=np.float64)
+    inner_rgb = np.array([58.0, 40.0, 28.0], dtype=np.float64)
+    mid_rgb = np.array([32.0, 22.0, 15.0], dtype=np.float64)
+    limbal_rgb = np.array([10.0, 7.0, 6.0], dtype=np.float64)
 
     t_rad = np.clip((r - 0.42) / 0.42, 0.0, 1.0)
     iris = inner_rgb[None, None, :] * (1.0 - t_rad[:, :, None]) + mid_rgb[None, None, :] * t_rad[:, :, None]
@@ -524,10 +524,10 @@ def make_sal_alt_iris_texture(size=256):
     pupil_rgb = np.array([7.0, 6.0, 6.0], dtype=np.float64)
     rgb = rgb * (1.0 - pupil[:, :, None]) + pupil_rgb[None, None, :] * pupil[:, :, None]
 
-    # ONE small crisp pinpoint white catchlight at viewer's upper-right (-X, +Z), cleanly outside the pupil
-    d_catch = np.sqrt((u + 0.36) ** 2 + (v - 0.36) ** 2)
-    catch = 1.0 - _smooth(0.065, 0.105, d_catch)
-    rgb = rgb * (1.0 - catch[:, :, None]) + np.array([252.0, 250.0, 248.0])[None, None, :] * catch[:, :, None]
+    # ONE crisp specular white catchlight at viewer's upper-right (-X, +Z), cleanly outside the pupil
+    d_catch = np.sqrt((u + 0.35) ** 2 + (v - 0.35) ** 2)
+    catch = 1.0 - _smooth(0.075, 0.115, d_catch)
+    rgb = rgb * (1.0 - catch[:, :, None]) + np.array([255.0, 253.0, 250.0])[None, None, :] * catch[:, :, None]
 
     # Tiny secondary subtle glint at viewer's lower-left iris edge (+X, -Z)
     d_glint = np.sqrt((u - 0.42) ** 2 + (v + 0.36) ** 2)
@@ -1512,9 +1512,10 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[hard_mouth] = mouth_shift
     W = W_old + delta
 
-    # In .glb mode (Pass 13/14/15), re-snap the cranium dome, rear skull, bulbous potato nose +
-    # nasion bridge dip, and protruding primary chin + submental double-chin roll back onto
-    # target_form's exact surface after delta smoothing so none of Pass 15's profile depth is ironed out!
+    # In .glb mode (Pass 13/14/15/16), re-snap the cranium dome, rear skull + rounded nape fold,
+    # bulbous potato nose + nasion bridge dip, and wide heavy jaw + rounded double-chin roll +
+    # sub-mental crease back onto target_form's exact surface after delta smoothing so none of
+    # Pass 16's sculpted profile/jaw depth is ironed out!
     if has_glb_target:
         nose_reproj_w = (
             skin.astype(np.float64)
@@ -1527,19 +1528,19 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
         chin_reproj_w = (
             skin.astype(np.float64)
             * (1.0 - keep_mask)
-            * (1.0 - _smooth(0.055, 0.085, np.abs(W[:, 0])))
-            * (1.0 - _smooth(-0.108, -0.094, W[:, 2]))
-            * _smooth(0.045, -0.005, W[:, 1])
+            * (1.0 - _smooth(0.072, 0.098, np.abs(W[:, 0])))
+            * (1.0 - _smooth(-0.106, -0.090, W[:, 2]))
+            * _smooth(0.055, -0.005, W[:, 1])
         )
         dome_reproj_w = (
             skin.astype(np.float64)
             * (1.0 - keep_mask)
             * np.maximum(
                 _smooth(0.038, 0.062, W[:, 2]),
-                _smooth(0.115, 0.145, W[:, 1]) * _smooth(-0.085, -0.055, W[:, 2]),
+                _smooth(0.105, 0.135, W[:, 1]) * _smooth(-0.155, -0.130, W[:, 2]),
             )
         )
-        reproj_w = np.maximum(dome_reproj_w, np.maximum(0.78 * nose_reproj_w, 0.75 * chin_reproj_w))
+        reproj_w = np.maximum(dome_reproj_w, np.maximum(0.82 * nose_reproj_w, 0.90 * chin_reproj_w))
         for i in np.where(reproj_w > 1e-3)[0]:
             q_d = _ray_target(W[i])
             if q_d is not None:
@@ -2110,6 +2111,62 @@ def assign_retargeted_uvs_and_bake_albedo(
         skin_full = _resize_rgb(skin_sub, S, S).astype(np.float32) / 255.0
         albedo[skin_mask] = skin_full[skin_mask]
 
+        # Unified Pass 16: F1 stop-motion clay color-temperature zones & subtle warm crease AO
+        # (cooler/paler forehead crown, rosy warm nose/cheeks, peach-pink lips, subtle lid/glabella/alar/submental AO)
+        sp = pos_map[skin_mask]
+        sx, sy, sz = sp[:, 0], sp[:, 1], sp[:, 2]
+        sc = albedo[skin_mask].astype(np.float64)
+
+        # 1. Cooler/paler forehead & upper dome
+        fore_w = _smooth(0.030, 0.072, sz) * _smooth(0.060, -0.015, sy)
+        sc[:, 0] += 0.032 * fore_w
+        sc[:, 1] += 0.030 * fore_w
+        sc[:, 2] += 0.036 * fore_w
+
+        # 2. Rosy warm blush on nose bulb/tip & alae
+        nose_blush = (
+            np.exp(-0.5 * (sx / 0.020) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.030)) / 0.015) ** 2)
+            * _smooth(0.005, -0.022, sy)
+        )
+        sc[:, 0] += 0.044 * nose_blush
+        sc[:, 1] -= 0.014 * nose_blush
+        sc[:, 2] -= 0.018 * nose_blush
+
+        # 3. Soft rosy-peach cheek warmth
+        cheek_blush = (
+            np.exp(-0.5 * ((np.abs(sx) - 0.046) / 0.022) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.022)) / 0.022) ** 2)
+            * _smooth(0.025, -0.012, sy)
+        )
+        sc[:, 0] += 0.028 * cheek_blush
+        sc[:, 1] -= 0.008 * cheek_blush
+        sc[:, 2] -= 0.012 * cheek_blush
+
+        # 4. Warm peach-pink lips
+        lip_tint = (
+            np.exp(-0.5 * (sx / 0.028) ** 2)
+            * np.exp(-0.5 * ((sz - (-0.064)) / 0.010) ** 2)
+            * _smooth(0.000, -0.020, sy)
+        )
+        sc[:, 0] += 0.042 * lip_tint
+        sc[:, 1] -= 0.016 * lip_tint
+        sc[:, 2] -= 0.014 * lip_tint
+
+        # 5. Subtle warm crease AO: upper-lid hood/lashline, glabella frown, alar/under-nose, sub-mental roll
+        eye_r2 = ((np.abs(sx) - 0.033) / 0.019) ** 2 + ((sz - 0.004) / 0.010) ** 2
+        lid_ao = np.exp(-0.5 * ((np.sqrt(eye_r2) - 0.95) / 0.30) ** 2) * _smooth(-0.002, 0.008, sz) * _smooth(0.005, -0.018, sy)
+        glab_ao = np.exp(-0.5 * (sx / 0.007) ** 2) * np.exp(-0.5 * ((sz - 0.022) / 0.011) ** 2) * _smooth(0.005, -0.018, sy)
+        alar_ao = np.exp(-0.5 * (sx / 0.021) ** 2) * np.exp(-0.5 * ((sz - (-0.043)) / 0.0045) ** 2) * _smooth(0.005, -0.018, sy)
+        subm_ao = np.exp(-0.5 * (sx / 0.052) ** 2) * np.exp(-0.5 * ((sz - (-0.111)) / 0.0065) ** 2) * _smooth(0.025, -0.010, sy)
+
+        ao_k = np.clip(0.14 * lid_ao + 0.10 * glab_ao + 0.15 * alar_ao + 0.09 * subm_ao, 0.0, 0.24)
+        # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
+        sc[:, 0] *= (1.0 - 0.78 * ao_k)
+        sc[:, 1] *= (1.0 - 1.04 * ao_k)
+        sc[:, 2] *= (1.0 - 1.12 * ao_k)
+        albedo[skin_mask] = np.clip(sc, 0.0, 1.0).astype(np.float32)
+
         # Smooth lower back/side neck below the ear (z < -0.105) so bottom-edge UV clamping never shows diagonal streaks
         neck_probe = (
             skin_mask
@@ -2127,6 +2184,14 @@ def assign_retargeted_uvs_and_bake_albedo(
 
     if use_direct_ear_uv and target_form.get("ear_img") is not None:
         _blit_uv_box(albedo, pid_map, target_form["ear_img"], 0.742, 0.992, 0.285, 0.495, 1)
+        # Subtle rosy warm clay tint on ears matching F1's color-temperature zones
+        ear_m_dir = pid_map == 1
+        if ear_m_dir.any():
+            ec = albedo[ear_m_dir].astype(np.float64)
+            ec[:, 0] += 0.022
+            ec[:, 1] -= 0.008
+            ec[:, 2] -= 0.010
+            albedo[ear_m_dir] = np.clip(ec, 0.0, 1.0).astype(np.float32)
     else:
         ear_mask = pid_map == 1
         if ear_mask.any():

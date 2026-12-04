@@ -1441,14 +1441,14 @@ def cigar_mesh(c, axis):
                 leaf = 0.88 + 0.24 * (0.5 + 0.5 * math.sin(a + t * 90.0))
                 C.append((CLAY["cigar"][0] * leaf, CLAY["cigar"][1] * leaf, CLAY["cigar"][2] * leaf))
             elif kind == "band_gold":
-                C.append((0.76, 0.54, 0.11))
+                C.append((0.84, 0.46, 0.035))
             elif kind == "band_white":
-                # M177 pt 5(d): F1's band is gold all around with a cool grey label on the viewer-facing side
+                # M177 pt 5(d): F1's band is warm golden-yellow all around with a cool silver-grey label on front
                 rad_vec = x * math.cos(a) + y * math.sin(a)
                 if rad_vec[1] < -0.45:
-                    C.append((0.46, 0.46, 0.45))  # F1 grey front label
+                    C.append((0.48, 0.49, 0.50))  # F1 cool grey front label
                 else:
-                    C.append((0.76, 0.54, 0.11))  # gold band around sides/top/bottom
+                    C.append((0.84, 0.46, 0.035))  # rich golden-yellow band around sides/top/bottom
             elif kind == "char":
                 fleck = 0.5 + 0.5 * math.sin(11 * a + si * 3.1) * math.cos(7 * a - si * 1.7)
                 g = 0.024 + 0.042 * mottle + 0.045 * (fleck ** 3)
@@ -1554,9 +1554,10 @@ def build_objects(H, names, one_material=False, extra=None):
         try2_albedo.colorspace_settings.name = "sRGB"
         try2_albedo.pack()
     stipple_img = None if try2_albedo is not None else (make_clay_stipple_normal_image(512) if MAN == "Sal" else None)
-    skin_rough = 0.8
-    skin_coat = 0.0
-    skin_coat_rough = 0.05
+    # Unified Pass 16: satin stop-motion polymer clay sheen (not flat chalky 0.80 matte)
+    skin_rough = 0.56 if (MAN == "Sal" and try2_albedo is not None) else 0.8
+    skin_coat = 0.06 if (MAN == "Sal" and try2_albedo is not None) else 0.0
+    skin_coat_rough = 0.42 if (MAN == "Sal" and try2_albedo is not None) else 0.05
     if one_material:      # for export: one material makes the head one mesh in three.js, found by its name; parts keep their colour per point
         order = ["head"]
         mats = [clay("clay_head", CLAY["skin"], vertex_colour=(try2_albedo is None), rough=skin_rough, coat=skin_coat, coat_rough=skin_coat_rough,
@@ -1633,16 +1634,15 @@ def build_objects(H, names, one_material=False, extra=None):
                         iris_base = (0.044, 0.039, 0.032) if MAN == "Sal" else CLAY["iris"]
                         C.append((iris_base[0] * limbal, iris_base[1] * limbal, iris_base[2] * limbal))
                 else:
-                    # Warm shaded clay sclera matching F1 (never glaring stark pure white!)
-                    # Stronger warm ambient occlusion under the heavy upper lid & into inner/outer corners
-                    u_top = max(0.0, min(1.0, (zn + 0.04) / 0.36))
-                    top_k = 1.0 - 0.54 * (u_top ** 1.15)
-                    u_bot = max(0.0, min(1.0, (-zn - 0.10) / 0.42))
-                    bot_k = 1.0 - 0.24 * (u_bot ** 1.35)
-                    u_cor = max(0.0, min(1.0, (xn - 0.30) / 0.44))
-                    corner_k = 1.0 - 0.38 * (u_cor ** 1.30)
+                    # Warm shaded clay sclera matching F1 (rich lid-shadow & corner falloff, never glaring uniform white)
+                    u_top = max(0.0, min(1.0, (zn + 0.06) / 0.34))
+                    top_k = 1.0 - 0.62 * (u_top ** 1.05)
+                    u_bot = max(0.0, min(1.0, (-zn - 0.08) / 0.40))
+                    bot_k = 1.0 - 0.30 * (u_bot ** 1.25)
+                    u_cor = max(0.0, min(1.0, (xn - 0.28) / 0.42))
+                    corner_k = 1.0 - 0.44 * (u_cor ** 1.20)
                     k = top_k * bot_k * corner_k
-                    eye_white = (0.58, 0.52, 0.49) if MAN == "Sal" else CLAY["eye"]
+                    eye_white = (0.64, 0.59, 0.56) if MAN == "Sal" else CLAY["eye"]
                     # Slight warm tint shift in AO corners/upper shadow so sclera reads warm like F1, never stark grey
                     ao_amt = 1.0 - k
                     warm_r = 1.0 + 0.04 * ao_amt
