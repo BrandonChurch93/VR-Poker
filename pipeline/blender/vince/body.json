@@ -1,0 +1,282 @@
+{
+  "man": "Vince",
+  "note": "Vince from the neck down (plus clean clay stand-in head on headMount), by numbers. Frame: Blender, X is his own left, he faces -Y, Z is up, metres, origin on the floor under the middle of his hips. Heights (z) of the trunk are STANDING heights above the floor; seated, the whole trunk moves by DZ. Proportions measured from a read-only copy of P2 (hair top to sole = vinceStandingM = 1.80 m).",
+  "sources": {
+    "vinceStandingM": 1.8,
+    "seatHeightM": 0.45,
+    "seatPlaceRoom": [-0.859, 0.0],
+    "seatFacingRoom": [1.0, 0.0],
+    "seatPlaceNote": "src/scenes/table/layout.ts SEATS.Vince: at [-0.859, 0.0], facing [1, 0] (+X in room space). Local Blender X = -room_z, local Blender Y = -(room_x + 0.859).",
+    "railRiseM": 0.012,
+    "feltRadiusM": 0.517,
+    "lineRadiusM": 0.16,
+    "fanTasselRoom": [-0.797, 1.916, -0.9],
+    "fanTasselFootM": 1.7245,
+    "places": {
+      "glass.Vince": [-0.39, -0.112],
+      "money.Vince": [-0.36, 0.045],
+      "cards.Vince": [-0.26, -0.11],
+      "pot": [0.0, 0.0],
+      "discards": [0.141, -0.217],
+      "deck": [-0.027, -0.367]
+    }
+  },
+  "density": {
+    "film": 1.0,
+    "rough": 0.5
+  },
+  "hipAboveSeatM": 0.055,
+  "eyeForwardOfHipsM": 0.055,
+  "headMount": {
+    "node": "vince_head_mount",
+    "bone": "head",
+    "note": "The finished head will hang here after stop 1; for Phase 4 a clean clay stand-in head sits on this socket."
+  },
+  "standinHead": {
+    "eyeHeightStandingM": 1.60,
+    "topAboveEyeM": 0.195,
+    "chinBelowEyeM": 0.185,
+    "halfWidthM": 0.126,
+    "frontDepthM": 0.145,
+    "backDepthM": 0.148,
+    "jawHalfWidthM": 0.098,
+    "neckCutBelowEyesM": 0.175,
+    "neckRx": 0.068,
+    "neckRy": 0.066,
+    "neckCy": 0.010
+  },
+  "trunk": {
+    "note": "Outside of the leather blazer: [height, half width, depth to front, depth to back, middle front-to-back (y), squareness]",
+    "profile": [
+      [0.72, 0.168, 0.112, 0.118, 0.0, 2.2],
+      [0.78, 0.178, 0.126, 0.130, 0.0, 2.3],
+      [0.86, 0.170, 0.124, 0.126, 0.0, 2.3],
+      [0.94, 0.162, 0.122, 0.124, -0.004, 2.3],
+      [1.04, 0.176, 0.134, 0.132, -0.008, 2.4],
+      [1.14, 0.196, 0.138, 0.135, -0.012, 2.5],
+      [1.23, 0.214, 0.130, 0.134, -0.016, 2.7],
+      [1.29, 0.212, 0.114, 0.122, -0.018, 2.8],
+      [1.33, 0.162, 0.098, 0.104, -0.018, 2.4],
+      [1.36, 0.106, 0.086, 0.088, -0.016, 2.1]
+    ],
+    "bones": {
+      "hipsBelow": 0.84,
+      "spine_1Below": 0.98,
+      "spine_2Below": 1.14,
+      "blendM": 0.06,
+      "underSleeveDeeperM": 0.014,
+      "armholeClearM": 0.095,
+      "underSleeveWithinM": 0.11
+    },
+    "layers": {
+      "jacket": [0.0, 0.0045],
+      "turtleneck": [-0.008, 0.003],
+      "trousers": [-0.010, 0.0]
+    }
+  },
+  "jacket": {
+    "hemZ": 0.775,
+    "topZ": 1.345,
+    "openHalfM": 0.078,
+    "openHalfTopM": 0.068,
+    "openNarrowsFromZ": 1.14,
+    "cutawayFromZ": 0.83,
+    "cutawayM": 0.025,
+    "lapel": {
+      "breakZ": 1.05,
+      "topZ": 1.33,
+      "widthM": 0.068,
+      "notchAt": [0.78, 0.85],
+      "notchWidthM": 0.036,
+      "collarEndWidthM": 0.056,
+      "liftM": 0.0055
+    },
+    "collar": {
+      "fromZ": 1.315,
+      "toZ": 1.365,
+      "liftM": 0.006,
+      "frontX": 0.072
+    },
+    "flap": {
+      "x": [0.095, 0.175],
+      "z": [0.855, 0.895],
+      "liftM": 0.003,
+      "thickM": 0.004
+    },
+    "chestPocket": {
+      "x": [0.085, 0.155],
+      "z": [1.185, 1.198]
+    },
+    "frontButtonsZ": [1.01, 0.945],
+    "frontButtonX": 0.088,
+    "sleeveButtons": 3,
+    "seamM": [0.005, 0.0018]
+  },
+  "turtleneck": {
+    "hemZ": 0.885,
+    "topZ": 1.355,
+    "collarBaseZ": 1.345,
+    "collarTopZ": 1.425,
+    "collarRx": 0.084,
+    "collarRy": 0.082,
+    "collarFoldM": 0.008,
+    "ribCount": 36,
+    "ribDepthM": 0.0016,
+    "cuffRadiusM": 0.044,
+    "cuffShowsM": 0.015
+  },
+  "belt": {
+    "zCenter": 0.902,
+    "heightM": 0.034,
+    "thickM": 0.006,
+    "buckleW": 0.048,
+    "buckleH": 0.042,
+    "buckleThickM": 0.008
+  },
+  "trousers": {
+    "topZ": 0.925,
+    "crotchZ": 0.72,
+    "thighR": 0.088,
+    "kneeR": 0.077,
+    "hemR": 0.073,
+    "hemAboveAnkleM": 0.015
+  },
+  "legs": {
+    "hipHalfM": 0.090,
+    "hipZ": 0.78,
+    "kneeZ": 0.43,
+    "ankleZ": 0.095,
+    "standingKneeX": 0.098,
+    "standingAnkleX": 0.104,
+    "toeOutDeg": 15,
+    "seatedKneeX": 0.135,
+    "seatedThighDropM": 0.0,
+    "seatedShinForwardM": 0.025
+  },
+  "shoe": {
+    "note": "[along foot from ankle (+ is back), half width, height above sole]",
+    "stations": [
+      [0.082, 0.022, 0.028],
+      [0.062, 0.046, 0.062],
+      [0.015, 0.055, 0.078],
+      [-0.055, 0.060, 0.062],
+      [-0.135, 0.062, 0.046],
+      [-0.200, 0.052, 0.036],
+      [-0.232, 0.028, 0.020]
+    ],
+    "soleM": 0.020,
+    "soleWiderM": 0.004,
+    "sockR": 0.042,
+    "sockTopZ": 0.16
+  },
+  "arm": {
+    "shoulder": [0.205, -0.016, 1.268],
+    "upperM": 0.258,
+    "foreM": 0.242,
+    "upperDir": [0.21, -0.02, -0.977],
+    "foreDir": [0.06, -0.08, -0.995],
+    "sleeveR": [0.068, 0.060, 0.050],
+    "sleeveEndsBeforeWristM": 0.020,
+    "wristBendFromToM": [0.0, 0.038],
+    "collarBoneFromX": 0.038
+  },
+  "hand": {
+    "wristR": [0.038, 0.030],
+    "palm": [
+      [0.0, 0.038, 0.029],
+      [0.030, 0.052, 0.029],
+      [0.072, 0.060, 0.027],
+      [0.108, 0.058, 0.023]
+    ],
+    "fingerAcross": [0.043, 0.0145, -0.0145, -0.043],
+    "fingerSplayDeg": [6, 2, -2, -6],
+    "fingers": {
+      "index": [[0.039, 0.028, 0.024], 0.0145],
+      "middle": [[0.044, 0.031, 0.025], 0.0148],
+      "ring": [[0.040, 0.028, 0.024], 0.0142],
+      "little": [[0.033, 0.023, 0.021], 0.0128]
+    },
+    "thumb": {
+      "at": [0.035, 0.048, 0.008],
+      "dir": [0.58, 0.76, 0.18],
+      "lengths": [0.043, 0.035, 0.029],
+      "r": 0.0175
+    },
+    "thumbSide": [-0.58, -0.81, 0.0]
+  },
+  "neck": {
+    "plugShare": 0.94,
+    "plugBelowCutM": 0.055,
+    "plugAboveCutM": 0.012
+  },
+  "bones": {
+    "spine": ["hips", "spine_1", "spine_2", "chest", "neck", "head"],
+    "arm": ["shoulder", "upper_arm", "forearm", "hand"],
+    "fingers": ["thumb", "index", "middle", "ring", "little"],
+    "leg": ["thigh", "shin", "foot"]
+  },
+  "names": {
+    "vince_body": [
+      "vince_clay_skin",
+      "clay skin: hands, wrists, and neck inside turtleneck collar",
+      [0.64, 0.34, 0.23]
+    ],
+    "vince_standin_head": [
+      "vince_clay_standin_head",
+      "clean clay stand-in head on headMount socket (awaits stop 1 for finished head)",
+      [0.64, 0.34, 0.23]
+    ],
+    "vince_turtleneck": [
+      "vince_knit_turtleneck",
+      "camel tan ribbed knit turtleneck sweater: torso, rolled collar, peeking cuffs",
+      [0.36, 0.24, 0.13]
+    ],
+    "vince_jacket": [
+      "vince_leather_jacket",
+      "black leather sport coat / blazer: open shell, sleeves, notched lapels, collar, flaps, welt pocket, panel seams",
+      [0.015, 0.015, 0.018]
+    ],
+    "vince_belt": [
+      "vince_leather_belt",
+      "black leather belt at waist",
+      [0.010, 0.010, 0.012]
+    ],
+    "vince_buckle": [
+      "vince_metal_buckle",
+      "brushed steel rectangular belt buckle",
+      [0.58, 0.60, 0.64]
+    ],
+    "vince_trousers": [
+      "vince_cloth_trousers",
+      "charcoal grey tailored trousers: seat and two legs with hems",
+      [0.058, 0.062, 0.070]
+    ],
+    "vince_buttons": [
+      "vince_button",
+      "matte black blazer buttons: 2 front, 3 on each sleeve cuff",
+      [0.008, 0.008, 0.010]
+    ],
+    "vince_shoes": [
+      "vince_leather_shoe",
+      "black leather penny loafers with vamp strap, stacked heel, and dark socks",
+      [0.010, 0.010, 0.012]
+    ]
+  },
+  "stills": {
+    "samples": 32,
+    "sizePx": [640, 860],
+    "orthoM": 1.98,
+    "key": {
+      "at": [-1.6, -3.0, 3.2],
+      "watts": 280,
+      "sizeM": 2.0
+    },
+    "world": 0.34,
+    "cards": {
+      "sizeM": [0.063, 0.088],
+      "fanDeg": [-32, -14, 4],
+      "pivot": [-0.015, 0.0, 0.0],
+      "colour": [0.42, 0.40, 0.55]
+    }
+  }
+}
