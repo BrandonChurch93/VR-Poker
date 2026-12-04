@@ -34,7 +34,7 @@ export const keepOut = (
 ): { p: Vec3; moved: boolean } => {
   let p = wrist;
   let moved = false;
-  for (let pass = 0; pass < 4; pass++) {
+  for (let pass = 0; pass < 8; pass++) {
     let push: Vec3 = [0, 0, 0];
     let deepest = 0;
     for (const o of offsets) {
@@ -43,7 +43,7 @@ export const keepOut = (
       // the table: a round slab under the felt, plus the raised leather rail ring (feltRadius < r <= tableRadius)
       if (r <= tableRadius) {
         const surfaceY = rail && r > rail.feltRadius ? feltY + rail.railRise : feltY;
-        if (c[1] - o.r < surfaceY && c[1] > feltY - 0.08) {
+        if (c[1] - o.r < surfaceY) {
           const depth = surfaceY - (c[1] - o.r);
           if (depth > deepest) {
             deepest = depth;
@@ -111,6 +111,38 @@ export interface HandsSystem extends System {
   dispose(): void;
 }
 
+const finiteBounded3 = (v: Vec3): boolean =>
+  Number.isFinite(v[0]) &&
+  Number.isFinite(v[1]) &&
+  Number.isFinite(v[2]) &&
+  Math.abs(v[0]) <= 1e6 &&
+  Math.abs(v[1]) <= 1e6 &&
+  Math.abs(v[2]) <= 1e6;
+
+const handColliderOffsets = (
+  side: HandSide,
+  q: Pose["q"],
+  pinch: number,
+  curl: FiveFingers,
+  heldShape: ThingShape | null,
+  thingInHand: Pose | null,
+): { d: Vec3; r: number }[] => {
+  const local = handPoints(side, { p: [0, 0, 0], q }, pinch, curl);
+  const offsets: { d: Vec3; r: number }[] = [
+    { d: [0, 0, 0], r: HAND.wristRadius },
+    { d: rot(q, HAND.palmCollider), r: HAND.palmRadius },
+    ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
+    ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
+  ];
+  if (side === "left") {
+    for (const wc of HAND.watchColliders) offsets.push({ d: rot(q, wc.at), r: wc.r });
+  }
+  if (heldShape && thingInHand) {
+    offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+  }
+  return offsets;
+};
+
 /** The hands system over a table. `port` is how it reads the things (src/hands/port.ts). */
 export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsSystem => {
   const skipStill = options.skipStill !== false;
@@ -142,17 +174,24 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const st: HandState = world.hands[side];
     const m: HandMore = moreOf(world)[side];
     const wasTracked = st.tracked;
-    const validPos = Number.isFinite(input.wrist.p[0]) && Number.isFinite(input.wrist.p[1]) && Number.isFinite(input.wrist.p[2]);
+    const validPos = finiteBounded3(input.wrist.p);
     st.tracked = input.tracked && validPos;
     if (!st.tracked) {
       // The source lost the hand: zero velocity, release any held prop cleanly so nothing stays
-      // stuck in mid-air on tracking loss, and require a fresh close after tracking returns.
+      // stuck in mid-air on tracking loss, keep the resting wrist clear of felt/rail/solids,
+      // and require a fresh close after tracking returns.
       m.v = [0, 0, 0];
       m.w = [0, 0, 0];
       m.seen = undefined;
       m.closedAt = -1;
       m.wasClosed = true;
       if (st.holds !== null) releaseHold(st, m, tick);
+      const layout = port.layout(world);
+      const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
+      const safeQ = qSafe(st.wrist.q);
+      const offsets = handColliderOffsets(side, safeQ, st.pinch, st.curl, null, null);
+      const kept = keepOut(st.wrist.p, offsets, layout.feltY, layout.tableRadius, port.solids(world), rail);
+      if (kept.moved) st.wrist = { p: tidy3(kept.p), q: tidyQ(safeQ) };
       return false;
     }
     const inPinch = clamp01(input.pinch);
@@ -264,19 +303,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       st.pinch = tidy(inPinch);
     }
     // ---- the clay hand: solid, and catching up ----
-    const local = handPoints(side, { p: [0, 0, 0], q: m.real.q }, st.pinch, st.curl);
-    const offsets: { d: Vec3; r: number }[] = [
-      { d: [0, 0, 0], r: HAND.wristRadius },
-      { d: rot(m.real.q, HAND.palmCollider), r: HAND.palmRadius },
-      ...local.tips.map((d) => ({ d, r: HAND.tipRadius })),
-      ...local.knuckles.map((d) => ({ d, r: HAND.knuckleRadius })),
-    ];
-    if (side === "left") {
-      for (const wc of HAND.watchColliders) offsets.push({ d: rot(m.real.q, wc.at), r: wc.r });
-    }
-    if (st.holds !== null) {
-      if (heldShape && m.thingInHand) offsets.push({ d: rot(m.real.q, m.thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
-    }
+    const offsets = handColliderOffsets(side, m.real.q, st.pinch, st.curl, st.holds !== null ? heldShape : null, m.thingInHand);
     // toward the real hand, no faster than the catch-up speed once it has been held back
     const gap = sub(m.real.p, st.wrist.p);
     const most = T.catchUpMetresPerSecond / hz;
@@ -371,7 +398,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const more = moreOf(world);
       more.knocks = [];
       world.hands.presses = inputs.presses.filter((name) => !name.startsWith("move:"));
-      const validHead = Number.isFinite(inputs.head.p[0]) && Number.isFinite(inputs.head.p[1]) && Number.isFinite(inputs.head.p[2]);
+      const validHead = finiteBounded3(inputs.head.p);
       const head: Pose = validHead ? { p: tidy3(inputs.head.p), q: tidyQ(qSafe(inputs.head.q)) } : world.hands.head;
       const headStill = samePose(head, world.hands.head);
       world.hands.head = head;
