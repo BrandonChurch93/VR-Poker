@@ -1387,8 +1387,8 @@ def builder_shapes(H):
             prof = np.where(q < 1.0 / T_eff, np.sqrt(np.maximum(1.0 - q * q, 0.0)), np.maximum(T_eff - q, 0.0) / np.sqrt(np.maximum(T_eff * T_eff - 1.0, 1e-4)))
             prof = prof * (1.0 - 0.08 * med_w * SC.smooth(0.90, 1.35, q))
             # Keep medial mouth midline untouched (<= 0.30 mm rest_gap_mm) while hugging cigar barrel snugly
-            cigar_side_w = SC.smooth(0.006, 0.024, side * V[:, 0])
-            clearance_eff = cg["clearance"] + (0.93 - cg["clearance"]) * cigar_side_w
+            cigar_side_w = SC.smooth(0.002, 0.018, side * V[:, 0])
+            clearance_eff = cg["clearance"] + (0.98 - cg["clearance"]) * cigar_side_w
         else:
             prof = np.where(q < 1 / T, np.sqrt(np.maximum(1 - q * q, 0)), np.maximum(T - q, 0) / math.sqrt(T * T - 1))
             clearance_eff = cg["clearance"]
@@ -1432,7 +1432,7 @@ def builder_shapes(H):
             wrap_dir = np.array([0.0, -1.0, 0.0]) * 0.68 + ax * 0.32
             wrap_dir /= np.linalg.norm(wrap_dir)
             collar_w = win * fade * (1.0 - SC.smooth(0.0, taper * 1.45, rho)) * softp * cigar_side_w
-            lip_wrap_amt = 0.0074 * (1.0 - lower) + 0.0060 * lower
+            lip_wrap_amt = 0.0042 * (1.0 - lower) + 0.0056 * lower
             d += wrap_dir[None] * (lip_wrap_amt * collar_w)[:, None]
         else:
             d += np.array([0, -1.0, 0])[None] * (cg.get("poutM", 0.0) * win * fade * (1 - SC.smooth(0, taper, rho)) * softp)[:, None]
@@ -1533,16 +1533,15 @@ def cigar_mesh(c, axis):
     seg, r, L = 32, c["radiusM"] * 0.96, c["lengthM"]
     # Call 232 pt 5(h): wide gold + pale cream label band nearer the mouth, dense glowing ember inside dark wrinkled crust
     stations = [
-        (-c["insideM"], 0.45, "wrap", 0.0),
-        (-c["insideM"] + c.get("endTaperM", 0.006), 1.00, "wrap", 0.0),
-        (L * 0.24, 1.00, "wrap", 0.0),
-        (L * 0.24, 1.05, "band_gold", 0.0),
-        (L * 0.265, 1.05, "band_gold", 0.0),
-        (L * 0.265, 1.055, "band_white", 0.0),
-        (L * 0.325, 1.055, "band_white", 0.0),
-        (L * 0.325, 1.05, "band_gold", 0.0),
-        (L * 0.35, 1.05, "band_gold", 0.0),
-        (L * 0.35, 1.00, "wrap", 0.0),
+        (-c["insideM"], 1.00, "wrap", 0.0),
+        (L * 0.14, 1.00, "wrap", 0.0),
+        (L * 0.14, 1.05, "band_gold", 0.0),
+        (L * 0.165, 1.05, "band_gold", 0.0),
+        (L * 0.165, 1.055, "band_white", 0.0),
+        (L * 0.225, 1.055, "band_white", 0.0),
+        (L * 0.225, 1.05, "band_gold", 0.0),
+        (L * 0.25, 1.05, "band_gold", 0.0),
+        (L * 0.25, 1.00, "wrap", 0.0),
         (L - 0.0078, 1.00, "wrap", 0.0),
         (L - 0.0070, 0.992, "char", -0.01),
         (L - 0.0046, 0.972, "char_ash", -0.45),
