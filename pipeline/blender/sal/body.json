@@ -122,7 +122,7 @@
         0.236,
         0.185,
         -0.012,
-        3.2
+        2.65
       ],
       [
         1.04,
@@ -130,7 +130,7 @@
         0.214,
         0.19,
         -0.025,
-        3.4
+        2.35
       ],
       [
         1.12,
@@ -138,7 +138,7 @@
         0.168,
         0.18,
         -0.032,
-        3.0
+        2.25
       ],
       [
         1.17,
@@ -146,7 +146,7 @@
         0.15,
         0.162,
         -0.03,
-        2.35
+        2.2
       ],
       [
         1.21,
@@ -354,10 +354,10 @@
     "knotNote": "Call 252 (M162 pt 4): broad Windsor knot with 3D diagonal knot wrap, deep central dimple, and broad blade running down under lowered waistcoat V (~row 842).",
     "knotSquareness": 2.3,
     "neckband": {
-      "fromDeg": 12,
-      "toDeg": 42,
-      "heightM": 0.011,
-      "thickM": 0.0036
+      "fromDeg": 8,
+      "toDeg": 48,
+      "heightM": 0.018,
+      "thickM": 0.0056
     },
     "bodyColour": [
       0.42,
@@ -365,10 +365,10 @@
       0.27
     ],
     "dimple": {
-      "zMin": 1.02,
+      "zMin": 1.015,
       "zMax": 1.106,
-      "depthM": 0.012,
-      "halfWidthM": 0.01
+      "depthM": 0.0085,
+      "halfWidthM": 0.011
     },
     "stations": [
       [
