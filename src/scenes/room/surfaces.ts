@@ -871,6 +871,7 @@ ${crateBoxesGlsl}
       .replace(
         "#include <roughnessmap_fragment>",
         `  float crateSeamMask = 0.0;
+  vec3 crateBaseAlbedo = diffuseColor.rgb;
   if (isCrateInnerGap(wRoom) > 0.5) {
     // Recessed crate inner backing visible through the 8 mm slat gaps (M181 2b / M182):
     // soft dark shadow (~0.65-0.72 sRGB of the crate's own front plank) on every crate, never paler than planks.
@@ -941,9 +942,20 @@ ${crateBoxesGlsl}
   }
 #include <roughnessmap_fragment>
   roughnessFactor = mix(roughnessFactor, 0.88, crateSeamMask);`,
+      )
+      .replace(
+        "#include <lights_fragment_end>\n#endif",
+        `#include <lights_fragment_end>
+#endif
+  // M165 Point 6 / M186 Point 2(a): soft warm-wood bounce floor inside recessed plank gaps & keg-crate shadow slot
+  // (strictly scaled by lampLevel, zero at ?lamp=0; leaves lit right-crate 0.53 gaps unchanged).
+  if (flagged < 0.5 && lampLevel > 0.001) {
+    vec3 softGapFloor = crateBaseAlbedo * vec3(0.105, 0.070, 0.048) * lampLevel;
+    reflectedLight.indirectDiffuse = max(reflectedLight.indirectDiffuse, softGapFloor);
+  }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.crates.baked.v7";
+  material.customProgramCacheKey = () => "world.room.crates.baked.v8";
   return material;
 };
 
@@ -2153,12 +2165,13 @@ uniform float uBeadPitch;`,
     // Soft mauve translucency/rim scatter from the pink neon alcove directly behind the beads (zero when neon is off).
     float hProx = exp(-pow((wAt.y + 0.28) / 0.95, 2.0));
     float neonWrap = 0.26 + 0.74 * hProx;
-    vec3 beadScatter = mix(vec3(0.145, 0.044, 0.088), vec3(0.180, 0.060, 0.112), beadJointMask * 0.28);
+    // M186 Point 2(e): bring joint scatter part of the way back so strand texture is just seen at 2x (follows uNeonLevel).
+    vec3 beadScatter = mix(vec3(0.145, 0.044, 0.088), vec3(0.26, 0.10, 0.175), beadJointMask * 0.62);
     reflectedLight.indirectDiffuse += uNeonLevel * neonWrap * beadScatter;
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.beads.strand.v5";
+  material.customProgramCacheKey = () => "world.room.beads.strand.v6";
   return material;
 };
 
@@ -2986,7 +2999,6 @@ uniform float uShelfTopY;`,
         vec3 toCamW = normalize(cameraPosition - wRoom);
         float ndv = clamp(abs(dot(nW, toCamW)), 0.0, 1.0);
         float glassEdge = pow(1.0 - ndv, 2.0);
-        float thinEdge = pow(1.0 - ndv, 3.0);
 
         // Liquid fill below liquidFill with crisp meniscus rim & thick glass base punt
         float liqMask = 1.0 - smoothstep(liquidFill - 0.020, liquidFill + 0.018, yRel);
@@ -3004,15 +3016,15 @@ uniform float uShelfTopY;`,
           float footPool = (1.0 - smoothstep(0.035, 0.135, yRel)) * smoothstep(0.0, 0.028, yRel);
           bottleClearVioletRim = clamp(rightRim * lowerWeight + footPool * 0.48 * smoothstep(-0.25, -0.60, nW.z - 0.25), 0.0, 1.0);
 
-          vec3 clearCenter = vec3(0.11, 0.11, 0.10);
-          vec3 clearRimCol = vec3(0.32, 0.31, 0.34);
-          col = mix(clearCenter, clearRimCol, thinEdge * 0.82);
+          vec3 clearCenter = vec3(0.14, 0.14, 0.14);
+          vec3 clearRimCol = vec3(0.56, 0.56, 0.58);
+          col = mix(clearCenter, clearRimCol, glassEdge * 0.88);
           // Subtle violet liquid pool at foot resting on dark glass base (no bright white punt!)
           col = mix(col, vec3(0.24, 0.11, 0.36), footPool * 0.62);
           col = mix(col, vec3(0.46, 0.22, 0.68), clamp(rightRim * lowerWeight * 0.92, 0.0, 0.88));
           // Dark contact reflection at the very bottom where glass meets walnut shelf
           col *= (1.0 - 0.58 * baseShadow);
-          alpha = clamp(0.06 + 0.42 * thinEdge + 0.22 * footPool + 0.26 * baseShadow + 0.42 * rightRim * lowerWeight, 0.06, 0.78);
+          alpha = clamp(0.10 + 0.56 * glassEdge + 0.22 * footPool + 0.28 * baseShadow + 0.38 * rightRim * lowerWeight, 0.10, 0.84);
         } else {
           vec3 tintedEmpty = mix(glassCol * 0.78, glassCol * 1.55, glassEdge * 0.82);
           vec3 filledLiquid = liquidCol * mix(0.62, 1.24, ndv) * mix(0.82, 1.08, smoothstep(0.0, liquidFill, yRel));
@@ -3074,11 +3086,12 @@ uniform float uShelfTopY;`,
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
     if (bottleClearGlass > 0.5) {
-      // Clear glass: crisp tight shoulder/neck glint + very subtle thin rim + violet neon rim line (no frosted broad wash!)
-      float specCrisp = pow(ndh, 110.0);
-      float rimThin = pow(1.0 - ndv, 3.8);
-      reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.96, 0.96, 0.98) * (0.72 * specCrisp + 0.11 * rimThin);
-      reflectedLight.directSpecular += lampLevel * vec3(0.42, 0.16, 0.72) * bottleClearVioletRim * 0.58;
+      // M186 Point 2(d): Clear glass outline seen all round at 1x + one soft cohesive highlight + violet foot rim (all scaled by lampLevel).
+      float specCore = pow(ndh, 96.0);
+      float specSoft = pow(ndh, 28.0);
+      float rimAllRound = pow(1.0 - ndv, 2.3);
+      reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.96, 0.96, 0.98) * (0.52 * specCore + 0.22 * specSoft + 0.30 * rimAllRound);
+      reflectedLight.directSpecular += lampLevel * vec3(0.42, 0.16, 0.72) * bottleClearVioletRim * 0.55;
     } else {
       float specTight = pow(ndh, 72.0);
       float specBroad = pow(ndh, 16.0);
@@ -3088,7 +3101,7 @@ uniform float uShelfTopY;`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.shelf.bottles.v5";
+  material.customProgramCacheKey = () => "world.room.shelf.bottles.v6";
   return material;
 };
 
@@ -3575,16 +3588,17 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
       float brush = 0.96 + 0.04 * sin(ly * 280.0 + lx * 18.0);
       bool inDialBox = nx >= -0.84 && nx <= 0.84 && ny >= 0.34 && ny <= 0.78;
       bool inGrilleBox = nx >= -0.84 && nx <= 0.14 && ny >= -0.76 && ny <= 0.16;
-      vec2 ringOffset = vec2(lx - hw * 0.54, ly + hh * 0.30);
+      // M186 Point 2(b): Shift dial disc center right toward V1 (~x 846-848) without clipping right face edge.
+      vec2 ringOffset = vec2(lx - hw * 0.67, ly + hh * 0.30);
       float ringR = length(ringOffset);
-      float ringOuter = min(hw, hh) * 0.44;
+      float ringOuter = min(hw, hh) * 0.42;
 
       if (inDialBox) {
         float du = (nx + 0.84) / 1.68;
         float dv = (ny - 0.34) / 0.44;
         bool bezel = du < 0.025 || du > 0.975 || dv < 0.10 || dv > 0.90;
         if (bezel) {
-          diffuseColor.rgb = vec3(0.64, 0.60, 0.54) * brush;
+          diffuseColor.rgb = vec3(0.54, 0.42, 0.40) * brush;
           radioMetalMask = 0.18;
           radioRough = 0.44;
         } else {
@@ -3598,35 +3612,38 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
           radioRough = 0.36;
         }
       } else if (inGrilleBox) {
-        // M182 Point 3: ~12 fine low-contrast horizontal speaker grille lines that barely show (V1: 113.1..122.3)
+        // M182 Point 3 & M186 Point 2(c): 12 fine horizontal speaker grille lines in V1 warm rose-brown (~122 lum)
         float gv = (ny + 0.76) / 0.92;
         float slatPhase = fract(gv * 12.0);
         float slatBar = smoothstep(0.12, 0.30, slatPhase) * (1.0 - smoothstep(0.70, 0.88, slatPhase));
-        vec3 slotCol = vec3(0.70, 0.66, 0.60);
-        vec3 barCol = vec3(0.77, 0.73, 0.66) * brush;
+        vec3 slotCol = vec3(0.54, 0.42, 0.40);
+        vec3 barCol = vec3(0.66, 0.52, 0.50) * brush;
         diffuseColor.rgb = mix(slotCol, barCol, slatBar);
         radioMetalMask = 0.08;
         radioRough = mix(0.56, 0.48, slatBar);
       } else if (ringR < ringOuter) {
-        // M182 Point 3: Single dark round dial disc matching V1 ([79, 48, 47], brightness ~54.5) with subtle warm rim glint
-        if (ringR > ringOuter * 0.84) {
-          float glint = smoothstep(0.10, 0.88, (ringOffset.y * 0.70 + ringOffset.x * 0.72) / (ringR + 1e-4));
-          vec3 rimBase = vec3(0.09, 0.068, 0.062);
-          vec3 rimHi = vec3(0.54, 0.44, 0.38);
-          diffuseColor.rgb = mix(rimBase, rimHi, glint * 0.68);
+        // M186 Point 2(b): Round dial disc back to V1 tone (~56 lum) with upper-left & lower-right bevel glints
+        if (ringR > ringOuter * 0.78) {
+          vec2 rd = ringOffset / (ringR + 1e-4);
+          float glintUL = smoothstep(0.35, 0.96, dot(rd, normalize(vec2(-0.55, 0.84))));
+          float glintLR = smoothstep(0.45, 0.96, dot(rd, normalize(vec2(0.65, -0.76))));
+          float glint = clamp(glintUL + glintLR * 0.85, 0.0, 1.0);
+          vec3 rimBase = vec3(0.15, 0.115, 0.135);
+          vec3 rimHi = vec3(0.86, 0.72, 0.64);
+          diffuseColor.rgb = mix(rimBase, rimHi, glint * 0.88);
           radioMetalMask = mix(0.14, 0.38, glint);
-          radioRough = mix(0.50, 0.28, glint);
+          radioRough = mix(0.50, 0.26, glint);
         } else {
-          float radial = ringR / (ringOuter * 0.84);
-          float dome = 0.86 + 0.20 * (1.0 - radial * radial);
-          diffuseColor.rgb = vec3(0.085, 0.056, 0.054) * dome;
+          float radial = ringR / (ringOuter * 0.78);
+          float dome = 0.88 + 0.18 * (1.0 - radial * radial);
+          diffuseColor.rgb = vec3(0.215, 0.165, 0.195) * dome;
           radioMetalMask = 0.16;
           radioRough = 0.40;
         }
       } else {
         float edgeTrim = smoothstep(0.006, 0.0, min(hw - abs(lx), hh - abs(ly)));
-        vec3 faceCol = vec3(0.78, 0.74, 0.67) * brush;
-        diffuseColor.rgb = mix(faceCol, vec3(0.42, 0.37, 0.32), edgeTrim * 0.55);
+        vec3 faceCol = vec3(0.65, 0.51, 0.49) * brush;
+        diffuseColor.rgb = mix(faceCol, vec3(0.38, 0.31, 0.28), edgeTrim * 0.55);
         radioMetalMask = 0.12;
         radioRough = 0.50;
       }
@@ -3661,7 +3678,7 @@ uniform vec2 uRadioRot; // cos(yaw), sin(yaw)`,
   }`,
       );
   };
-  material.customProgramCacheKey = () => "world.room.radio.baked.v6";
+  material.customProgramCacheKey = () => "world.room.radio.baked.v7";
   return material;
 };
 
