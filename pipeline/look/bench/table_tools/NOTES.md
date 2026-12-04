@@ -6,7 +6,7 @@ A running log so the work can be picked up from the repo alone. Times are Mounta
 - 1:55 PM. On b95384a4: `npx tsc --noEmit` exit 0 (MEASURED); `npm run build` exit 0 (MEASURED); the whole `npm test` started.
 - 2:30 PM. The whole run is still going (browser files). One file has failed so far: `tests/page.contextlost.test.ts`, third test, at 240,008 ms (the test's own limit). The first two tests of that file took 181,921 ms and 183,005 ms. To be settled: whether the table's built models (drawn on this branch, not on `main`) make the page slow enough to cross that limit.
 
-## Dec 4, 2026, 3:08 PM MT: why `tests/page.contextlost.test.ts` test 3 times out on the merge (b95384a4)
+## Dec 4, 2026, 2:56 PM MT: why `tests/page.contextlost.test.ts` test 3 times out on the merge (b95384a4)
 
 All MEASURED on this machine (4 cores, headless Chrome drawing in software, 1280x720, rough tier), with a
 copy of test 3's own steps that prints the time of each step (not a test; `out/work/prof/t3.mjs`, git-ignored).
@@ -37,3 +37,18 @@ each within the noise (0.05 s).
 Next: draw the opaque table things on one side only (the models are closed solids; checked by counting
 open edges in the GLB files), order the draw so hidden parts are not shaded, then run the file again.
 The limit is not touched.
+
+## Dec 4, 2026, 3:20 PM MT: the table's solid materials drawn on the outer side only
+
+MEASURED, same machine and method as above. `src/scenes/table/draw.ts`, `outerSideOnly`.
+
+- One still of `room.v1` at 1280x720: 2.20 to 2.32 s before, 1.93 to 2.01 s after (`main`: 1.72 s).
+- The copy of test 3's steps: 259.6 s before, 230.5 s after (`main`: 191.3 s; the limit is 240 s).
+  That leaves under 10 s, so more is still to be found before the whole run is made again.
+- Pixels changed, of 921,600 in each still (rough tier, `hand.before-draw`, frame 33): `table.top` 35,
+  `room.v1` 21, `room.v2` 7, `room.v3` 21, `table.player` 32. Looked at: one-pixel lines, where an inner
+  face (a divider in the beer case) showed through a seam when both sides were drawn.
+- `still.mjs` says `table.side` and `table.crate` do not exist yet and draws `room.v1` in their place.
+- Each of these alone changed the still's time by 0.05 s or less (the noise): texture filtering 8 -> 1,
+  2 or 4; no normal maps; no shadows from the small things; the order the table is drawn in; drawing
+  the table before the room.
