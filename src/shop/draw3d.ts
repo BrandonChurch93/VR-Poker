@@ -19,7 +19,7 @@ import {
   getVisibleTiles,
   type HouseCardState,
 } from "./menu";
-import { sanitizeNonNegFinite, sanitizeShopBought } from "./memory";
+import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
 
 export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
@@ -634,6 +634,16 @@ const drawItemIcon = (
   ctx.restore();
 };
 
+/**
+ * Formats a non-negative dollar amount for house-card display (`$0`, `$5`, `$999`, `$99,999`).
+ * Clamps NaN, Infinity, and negative values to `$0` so displayed strings never emit NaN or `-`.
+ */
+export const formatShopDollars = (amount: number): string => {
+  const safe = Math.round(sanitizeNonNegFinite(amount, 0));
+  const grouped = String(safe).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return `$${grouped}`;
+};
+
 const drawPrice = (
   ctx: CanvasRenderingContext2D,
   itemId: ShopItemId,
@@ -642,50 +652,67 @@ const drawPrice = (
   y: number,
   fontPx: number,
   align: CanvasTextAlign = "right",
+  maxWidth?: number,
 ): void => {
   const oldP = OLD_PRICE[itemId];
   ctx.save();
   ctx.textBaseline = "middle";
+  const newText = formatShopDollars(price);
   if (oldP !== undefined) {
-    const newText = `$${price}`;
-    const oldText = `$${oldP}`;
-    ctx.font = `bold italic ${Math.round(fontPx * 1.04)}px Georgia, serif`;
-    const newW = ctx.measureText(newText).width;
-    ctx.font = `bold ${Math.round(fontPx * 0.88)}px 'Courier New', monospace`;
-    const oldW = ctx.measureText(oldText).width;
-    const gap = fontPx * 0.32;
+    const oldText = formatShopDollars(oldP);
+    let effFontPx = fontPx;
+    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
+    let newW = ctx.measureText(newText).width;
+    ctx.font = `bold ${Math.round(effFontPx * 0.88)}px 'Courier New', monospace`;
+    let oldW = ctx.measureText(oldText).width;
+    let gap = effFontPx * 0.32;
+    const totalW = oldW + gap + newW;
+    if (maxWidth !== undefined && maxWidth > 0 && totalW > maxWidth) {
+      const scale = maxWidth / totalW;
+      effFontPx = Math.max(8, effFontPx * scale);
+      ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
+      newW = ctx.measureText(newText).width;
+      ctx.font = `bold ${Math.round(effFontPx * 0.88)}px 'Courier New', monospace`;
+      oldW = ctx.measureText(oldText).width;
+      gap = effFontPx * 0.32;
+    }
 
     const oldX = align === "right" ? x - newW - gap : x;
     const newX = align === "right" ? x : x + oldW + gap;
 
     ctx.textAlign = align === "right" ? "right" : "left";
     ctx.fillStyle = PALETTE.inkMuted;
-    ctx.fillText(oldText, align === "right" ? x - newW - gap : oldX, y);
+    ctx.fillText(oldText, oldX, y);
     // Blue pen strike through old price
     const strikeX0 = align === "right" ? oldX - oldW - 2 : oldX - 2;
     const strikeX1 = align === "right" ? oldX + 2 : oldX + oldW + 2;
     ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = Math.max(1.8, fontPx * 0.09);
+    ctx.lineWidth = Math.max(1.8, effFontPx * 0.09);
     ctx.beginPath();
-    ctx.moveTo(strikeX0, y + fontPx * 0.12);
-    ctx.lineTo(strikeX1, y - fontPx * 0.16);
+    ctx.moveTo(strikeX0, y + effFontPx * 0.12);
+    ctx.lineTo(strikeX1, y - effFontPx * 0.16);
     ctx.stroke();
 
-    ctx.font = `bold italic ${Math.round(fontPx * 1.04)}px Georgia, serif`;
+    ctx.font = `bold italic ${Math.round(effFontPx * 1.04)}px Georgia, serif`;
     ctx.fillStyle = PALETTE.penBlue;
     ctx.strokeStyle = PALETTE.penBlue;
-    ctx.lineWidth = Math.max(0.8, fontPx * 0.032);
+    ctx.lineWidth = Math.max(0.8, effFontPx * 0.032);
     ctx.textAlign = align === "right" ? "right" : "left";
-    ctx.strokeText(newText, newX, y - fontPx * 0.03);
-    ctx.fillText(newText, newX, y - fontPx * 0.03);
+    ctx.strokeText(newText, newX, y - effFontPx * 0.03);
+    ctx.fillText(newText, newX, y - effFontPx * 0.03);
   } else {
     ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
     ctx.fillStyle = PALETTE.ink;
     ctx.strokeStyle = PALETTE.ink;
     ctx.lineWidth = Math.max(0.7, fontPx * 0.025);
     ctx.textAlign = align;
-    ctx.strokeText(`$${price}`, x, y);
-    ctx.fillText(`$${price}`, x, y);
+    if (maxWidth !== undefined && maxWidth > 0) {
+      ctx.strokeText(newText, x, y, maxWidth);
+      ctx.fillText(newText, x, y, maxWidth);
+    } else {
+      ctx.strokeText(newText, x, y);
+      ctx.fillText(newText, x, y);
+    }
   }
   ctx.restore();
 };
@@ -705,12 +732,15 @@ const drawCornerBadge = (
   fontPx: number,
   badgeH: number,
   radius: number,
+  maxWidth?: number,
 ): void => {
   ctx.save();
   ctx.font = `bold ${fontPx}px 'Courier New', monospace`;
-  const textW = ctx.measureText(label).width;
-  const padX = Math.max(6, fontPx * 0.42);
-  const badgeW = textW + padX * 2;
+  const rawTextW = ctx.measureText(label).width;
+  const padX = Math.max(3, fontPx * 0.42);
+  const uncappedW = rawTextW + padX * 2;
+  const badgeW = maxWidth !== undefined && maxWidth > 0 ? Math.min(uncappedW, maxWidth) : uncappedW;
+  const innerTextMaxW = Math.max(1, badgeW - padX * 2);
   const bx = align === "right" ? x - badgeW : x;
   ctx.fillStyle = bgColor;
   roundRect(ctx, bx, y, badgeW, badgeH, radius);
@@ -718,7 +748,11 @@ const drawCornerBadge = (
   ctx.fillStyle = PALETTE.creamText;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5);
+  if (rawTextW > innerTextMaxW) {
+    ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5, innerTextMaxW);
+  } else {
+    ctx.fillText(label, bx + badgeW / 2, y + badgeH / 2 + 0.5);
+  }
   ctx.restore();
 };
 
@@ -797,11 +831,14 @@ export const renderHouseCardCanvas = (
       ctx.lineTo(rx + rw, h * 0.27);
       ctx.stroke();
 
-      // Price
-      drawPrice(ctx, detail.id, detail.price, rx, h * 0.37, Math.round(w * 0.044), "left");
-
       // Owned badge in detail view when item was already bought tonight
-      const detailOwned = ownedCounts?.[detail.id] ?? 0;
+      const detailOwned = sanitizeNonNegInt(ownedCounts?.[detail.id], 0);
+      const priceMaxW = detailOwned > 0 ? rw * 0.54 : rw;
+      const badgeMaxW = rw * 0.42;
+
+      // Price
+      drawPrice(ctx, detail.id, detail.price, rx, h * 0.37, Math.round(w * 0.044), "left", priceMaxW);
+
       if (detailOwned > 0) {
         const badgeLabel = detailOwned > 1 ? `OWNED x${detailOwned}` : "OWNED";
         drawCornerBadge(
@@ -814,6 +851,7 @@ export const renderHouseCardCanvas = (
           Math.round(w * 0.020),
           h * 0.064,
           w * 0.008,
+          badgeMaxW,
         );
       }
 
@@ -946,7 +984,7 @@ export const renderHouseCardCanvas = (
     const { x, y, w: cellW, h: cellH } = uvBoxToCanvasRect(tileRegion.uv, w, h);
     const affordable = tile.affordable;
     const hovered = state.hoveredItemId === tile.id;
-    const ownedCount = ownedCounts?.[tile.id] ?? 0;
+    const ownedCount = sanitizeNonNegInt(ownedCounts?.[tile.id], 0);
 
     // Tile fill reflects hover/focus and low-bankroll affordability
     ctx.fillStyle = hovered
@@ -981,6 +1019,11 @@ export const renderHouseCardCanvas = (
     drawItemIcon(ctx, tile.id, x + cellW / 2, y + cellH * 0.41, Math.min(cellW, cellH) * 0.64);
     ctx.restore();
 
+    const innerBadgeSpan = Math.max(1, cellW - badgeInsetX * 2);
+    const badgeGap = Math.max(4, w * 0.004);
+    const shortMaxW = ownedCount > 0 ? Math.max(1, innerBadgeSpan * 0.42 - badgeGap * 0.5) : innerBadgeSpan;
+    const ownedMaxW = !affordable ? Math.max(1, innerBadgeSpan * 0.58 - badgeGap * 0.5) : innerBadgeSpan;
+
     if (!affordable) {
       drawCornerBadge(
         ctx,
@@ -992,6 +1035,7 @@ export const renderHouseCardCanvas = (
         badgeFontPx,
         badgeH,
         w * 0.006,
+        shortMaxW,
       );
     }
 
@@ -1007,17 +1051,20 @@ export const renderHouseCardCanvas = (
         badgeFontPx,
         badgeH,
         w * 0.006,
+        ownedMaxW,
       );
     }
 
+    const priceInsetX = w * 0.015;
     drawPrice(
       ctx,
       tile.id,
       tile.price,
-      x + cellW - w * 0.015,
+      x + cellW - priceInsetX,
       y + cellH - h * 0.042,
       Math.round(w * GRID_PRICE_FONT_RATIO),
       "right",
+      Math.max(1, cellW - priceInsetX * 2),
     );
   }
 };
@@ -1053,12 +1100,14 @@ export const buildHouseCardRenderKey = (
   playerNonPotDollars: number,
   ownedCounts: Readonly<Partial<Record<ShopItemId, number>>>,
 ): string => {
+  const safeDollars = sanitizeNonNegFinite(playerNonPotDollars, 0);
   const ownedKey = Object.entries(ownedCounts)
-    .filter(([, count]) => (count ?? 0) > 0)
+    .map(([k, count]) => [k, sanitizeNonNegInt(count, 0)] as const)
+    .filter(([, count]) => count > 0)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([k, v]) => `${k}:${v}`)
     .join(",");
-  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${playerNonPotDollars}|${ownedKey}`;
+  return `${state.open ? "open" : "closed"}|${state.view}|${state.category}|${state.selectedItemId ?? ""}|${state.hoveredItemId ?? ""}|${state.detailFocus ?? ""}|${safeDollars}|${ownedKey}`;
 };
 
 export interface ShopSceneDrawer {

@@ -6,7 +6,7 @@
 //   u in [0, 1]: left (0) -> right (1)   (canvas x = u * width)
 //   v in [0, 1]: bottom (0) -> top (1)   (canvas y = (1 - v) * height)
 import { config, type ShowcaseConfig } from "../core/config";
-import { itemsInCategory, type ShopCategory, type ShopItemId } from "./catalog";
+import { itemsInCategory, type ShopCategory, type ShopItem, type ShopItemId } from "./catalog";
 import type { HouseCardDetailFocus, HouseCardState } from "./menu";
 
 /** Normalized UV rectangle [u0, v0, u1, v1] with 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1. */
@@ -139,7 +139,12 @@ export const getHouseCardLayout = (
 ): HouseCardLayout => {
   const L = HOUSE_CARD_LAYOUT;
 
-  if (state.view === "detail" && state.selectedItemId) {
+  const hasValidSelectedItem =
+    state.view === "detail" &&
+    state.selectedItemId !== null &&
+    (c.shop.items as readonly ShopItem[]).some((it) => it.id === state.selectedItemId);
+
+  if (hasValidSelectedItem) {
     const buy: HouseCardButtonRegion & { readonly kind: "buy" } = {
       kind: "buy",
       press: "shop.buy",
