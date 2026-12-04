@@ -33,12 +33,12 @@
  "uv": "TEXCOORD_0",
  "groups": {
   "lamp": {
-   "seconds": 401.0,
+   "seconds": 636.0,
    "parts": {
-    "coneDirect": 81.6,
-    "coneBack": 110.0,
-    "wideDirect": 88.9,
-    "wideBack": 120.5
+    "coneDirect": 150.8,
+    "coneBack": 189.4,
+    "wideDirect": 133.4,
+    "wideBack": 162.4
    },
    "mix": {
     "cone": 1.0,
@@ -70,20 +70,20 @@
     "room.calendar": 0.3845,
     "bake.table": 0.1
    },
-   "top": 0.673149,
-   "mean": 0.06997
+   "top": 0.671754,
+   "mean": 0.069793
   },
   "neon": {
-   "seconds": 219.7,
-   "top": 4.745746,
-   "mean": 0.038234
+   "seconds": 221.3,
+   "top": 4.499004,
+   "mean": 0.036664
   },
   "fill": {
-   "seconds": 76.5,
+   "seconds": 76.9,
    "top": 1.0,
-   "mean": 0.428392
+   "mean": 0.428561
   }
  },
- "heldShare": 0.4639,
- "bytes": 1882474
+ "heldShare": 0.4618,
+ "bytes": 1884085
 }
