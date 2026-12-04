@@ -427,8 +427,16 @@ export const rowCardPose = (seat: SeatName, slot: number, faceUp = false): Pose 
   };
 };
 
-/** Actions during which Sal lays his own card fan face-down on the felt (two-handed deck work or lifting his left hand to sip). */
-export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set(["deal", "deal the draw", "dealer draws", "shuffle", "sip"]);
+/** Actions during which Sal lays his own card fan face-down on the felt (two-handed deck/pot work, folding, or lifting his left hand to sip). */
+export const SAL_FLAT_TABLE_ACTIONS: ReadonlySet<string> = new Set([
+  "deal",
+  "deal the draw",
+  "dealer draws",
+  "shuffle",
+  "sip",
+  "fold",
+  "push the pot",
+]);
 
 /** True when Sal's current action requires his card fan to lie face-down on the felt rather than stay attached to his left hand. */
 export const salLaysCardsDown = (
@@ -437,7 +445,11 @@ export const salLaysCardsDown = (
 ): boolean => {
   if (!sal) return false;
   if (tick !== undefined && (tick < sal.actionSince || tick >= sal.actionUntil)) return false;
-  return SAL_FLAT_TABLE_ACTIONS.has(sal.action) || (sal.action === "look at his cards" && sal.variant === 1);
+  return (
+    SAL_FLAT_TABLE_ACTIONS.has(sal.action) ||
+    (sal.action === "look at his cards" && sal.variant === 1) ||
+    (sal.action === "pull in the pot" && sal.variant !== 1)
+  );
 };
 
 /** Pose of Sal's upright card fan held at his left-hand grip point `holdL` (room space). */
