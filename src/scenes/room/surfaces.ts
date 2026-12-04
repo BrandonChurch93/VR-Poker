@@ -8,34 +8,35 @@ import { lampDomeInsideY } from "./lamp";
 import { beads, door, fan, lamp, neon, places, shelf, shell, wallRelief } from "./layout";
 
 /**
- * room-006: Olive-ochre plaster walls (warm ochre near the lamp, grey-olive away from it),
- * cool grey-olive lower dado band, and soft warm-ochre-taupe peeled plaster patches without
- * peach bias or harsh dark gray blotches under Join 37's G3 working grade.
- * Pass 6 softens peel-patch contrast with warmer ochre-taupe exposed plaster, feathered edges,
- * and gentle multi-scale vertical age/damp streaking at neutral mean luminance (within +/- 1 L* of Pass 4/5).
- * Pass 7 adds gentle architectural corner AO along vertical wall-to-wall intersections
- * (xLeft/xRight meeting zBack/zOutside) and soft lower-wall scuff/age patina above the baseboard,
- * strictly modulated with surface albedo (zero self-emission under ?lamp=0).
- * Pass 8 adds subtle, purely albedo-modulated contact AO behind the wall-mounted bottle shelf,
- * wall calendar, and wall phone (+ coiled cord) so each prop sits grounded on the plaster walls.
+ * room-006 / M163 Point 3: Olive-ochre mottled plaster walls (warm ochre near the lamp,
+ * grey-olive away from it), cool grey-olive lower dado band, soft vertical drips & varied damp stains,
+ * small (~30–60 px in V1) grey-lilac chipped-rim patches, short irregular cracks, fine speckle,
+ * and fine plaster weave/grain — strictly albedo-modulated (zero self-emission under ?lamp=0).
+ * M163 3(a): centerLift and 1.042 streak lift removed so mid-wall is not artificially brightened.
+ * M163 3(b): cornerAO kept on the right wall / back-right corner (V2) and removed from the left wall /
+ * back-left corner (V1 soft corner).
+ * M163 3(c): calendar contact AO tightened so it falls behind/right/under the calendar and does not
+ * darken the wall left of the calendar (12,610,52,690); the -16.82 L* baked-light gap is untouched.
  */
 export const wallsMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("plaster", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
   // Compensate for Join 37 G3 grade [1.13, 0.93, 0.93] + warm lamp #ffe6c2 so upper wall
-  // lands on V1's warm olive-ochre (Lab ~ 56.5, 8.5, 23.6) rather than peach (a ~ 18).
+  // lands on V1's warm olive-ochre (Lab ~ 51-58, 8-9, 20-24) rather than peach (a ~ 18).
   material.color.set("#c8c0b5");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  // Soft warm ochre-taupe exposed plaster under peel (closer to wall luma, avoids dark gray blotches).
-  (u.wColourB.value as THREE.Color).set("#b8ac9a");
+  // Match base wall color so wLayer's smooth tan peel islands and long thin stroke arcs do not paint over the wall;
+  // authentic small grey-lilac chipped patches, drips, cracks, speckle, and fine weave are generated procedurally below.
+  (u.wColourB.value as THREE.Color).set("#c8c0b5");
   // Grey-olive lower dado coat (replaces mauve-pink #938182).
   (u.wBand.value as THREE.Color).set("#7a8272");
-  // Reduce blotchy low-frequency stain (0.25 -> 0.11) while keeping band height/softness.
+  // Zero out wLayer's single large 380x210 slow stain blob while preserving dado band height/softness (z, w).
   const stain = u.wStain.value as THREE.Vector4;
-  stain.y = 0.11;
-  // Gentler cavity darkening so recessed peel patches read soft & weathered rather than dark gray.
+  stain.y = 0.0;
+  // Zero out wLayer's cavity and bump from clean-edged peel islands & long arcs; procedural relief replaces it below.
   const detail = u.wDetail.value as THREE.Vector4;
-  detail.z = 0.11;
+  detail.y = 0.0;
+  detail.z = 0.0;
 
   const calRow = places.find((p) => p.id === "calendar");
   const phoneRow = places.find((p) => p.id === "phone");
@@ -97,66 +98,223 @@ uniform vec4 uShelfContact; // zCenter, yCenter, halfLenZ, halfThickY
 uniform vec4 uShelfBrackets; // brk1Z, brk2Z, brkY, brkHalfH
 uniform vec4 uCalContact; // zCenter, yCenter, halfW_Z, halfH_Y
 uniform vec4 uPhoneContact; // xCenter, yCenter, halfW_X, halfH_Y
-uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
+uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y
+
+float wallHash21(vec2 p) {
+  p = fract(p * vec2(234.34, 435.345));
+  p += dot(p, p + 34.23);
+  return fract(p.x * p.y);
+}
+vec2 wallHash22(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.xx + p3.yz) * p3.zy);
+}
+float wallNoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = wallHash21(i);
+  float b = wallHash21(i + vec2(1.0, 0.0));
+  float c = wallHash21(i + vec2(0.0, 1.0));
+  float d = wallHash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+float wallFbm3(vec2 p) {
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  float v = 0.0;
+  float a = 0.5;
+  for (int i = 0; i < 3; i++) {
+    v += a * wallNoise(p);
+    p = rot * p * 2.03 + vec2(17.1, 31.7);
+    a *= 0.5;
+  }
+  return v;
+}
+// Chipped grey-lilac plaster patch signed distance field (~8-15 cm = 30-58 px on V1 back wall).
+// Returns negative inside a patch, positive outside.
+float wallChipSdf(vec2 uv) {
+  float cellSize = 0.48;
+  vec2 g = uv / cellSize;
+  vec2 id = floor(g);
+  vec2 f = fract(g);
+  float best = 1.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 nid = id + vec2(float(i), float(j));
+      float keep = wallHash21(nid * 1.37 + 9.2);
+      if (keep < 0.60) continue;
+      vec2 h = wallHash22(nid * 2.13 + 4.7);
+      vec2 center = vec2(float(i), float(j)) + 0.20 + 0.60 * h;
+      vec2 d = (f - center) * cellSize;
+      // Anisotropic irregular flake: 0.030..0.064 m radius -> 6..13 cm across (~25-55 px in V1)
+      float ang = wallHash21(nid + 13.7) * 6.2831;
+      float ca = cos(ang), sa = sin(ang);
+      vec2 dr = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+      float asp = mix(0.55, 1.55, wallHash21(nid + 29.1));
+      dr.x *= asp;
+      float rad = mix(0.030, 0.064, wallHash21(nid + 41.3));
+      // Strong jagged chipped-plaster edge perturbation (angular flakes, not smooth discs)
+      float jag = (wallFbm3(uv * 16.0 + nid * 3.1) - 0.5) * 0.056
+                + (wallFbm3(uv * 38.0 + nid * 5.7) - 0.5) * 0.024
+                + (wallNoise(uv * 85.0 + nid * 7.3) - 0.5) * 0.010;
+      float sd = length(dr) - rad + jag;
+      best = min(best, sd);
+    }
+  }
+  return best;
+}
+// Short irregular hairline cracks (4-14 cm long, jagged, NOT long smooth arcs).
+float wallShortCrack(vec2 uv) {
+  float cellSize = 0.40;
+  vec2 g = uv / cellSize;
+  vec2 id = floor(g);
+  vec2 f = fract(g);
+  float crack = 0.0;
+  for (int j = -1; j <= 1; j++) {
+    for (int i = -1; i <= 1; i++) {
+      vec2 nid = id + vec2(float(i), float(j));
+      float keep = wallHash21(nid * 3.17 + 19.4);
+      if (keep < 0.52) continue;
+      vec2 h = wallHash22(nid * 1.91 + 7.3);
+      vec2 center = vec2(float(i), float(j)) + 0.18 + 0.64 * h;
+      vec2 d = (f - center) * cellSize;
+      // Mostly vertical/diagonal short cracks (-35..+35 deg from vertical)
+      float ang = (wallHash21(nid + 5.7) - 0.5) * 1.25;
+      float ca = cos(ang), sa = sin(ang);
+      vec2 p = vec2(ca * d.x - sa * d.y, sa * d.x + ca * d.y);
+      float halfLen = mix(0.026, 0.072, wallHash21(nid + 11.3));
+      float kink = (wallFbm3(uv * 30.0 + nid * 5.1) - 0.5) * 0.018
+                 + (wallNoise(uv * 95.0 + nid * 2.3) - 0.5) * 0.005;
+      float along = abs(p.y) / halfLen;
+      float endTaper = 1.0 - smoothstep(0.55, 1.0, along);
+      float w = mix(0.0018, 0.0036, wallHash21(nid + 23.9)) * (0.45 + 0.55 * endTaper);
+      float line = (1.0 - smoothstep(w * 0.40, w * 1.50, abs(p.x + kink))) * endTaper;
+      // Slight broken/intermittent feel along the crack
+      float breakMask = smoothstep(0.18, 0.46, wallNoise(uv * 46.0 + nid * 9.7));
+      crack = max(crack, line * breakMask);
+    }
+  }
+  return crack;
+}`,
       )
       .replace(
         "#include <roughnessmap_fragment>",
         `  float wallBaseboardMask = 0.0;
   float wallBaseboardCap = 0.0;
   float wallCeilBeamMask = 0.0;
+  float wallPatchRough = 0.0;
   {
     float bbH = uWallGeom.x;
     float ceilY = uWallGeom.y;
     float zBack = uWallGeom.z;
-    // Wall-plane coordinates for organic plaster trowel patina & subtle vertical aging
-    float wallU = abs(wNormal.x) > 0.5 ? wRoom.z : wRoom.x;
+    // Wall-plane coordinates (metres) with a per-wall offset so walls do not mirror each other
+    float isSidePlane = step(0.5, abs(wNormal.x));
+    float wallSign = sign(wNormal.x + wNormal.z * 0.5);
+    float wallU = mix(wRoom.x, wRoom.z, isSidePlane) + wallSign * 0.73;
     float wallV = wRoom.y;
-    // Zero-mean multi-scale plaster micro-mottling (keeps average room luminance unchanged)
-    float mottle1 = sin(wallU * 4.7 + sin(wallV * 3.1) * 1.4) * cos(wallV * 5.3 - wallU * 2.2);
-    float mottle2 = sin(wallU * 17.3 - wallV * 13.7) * cos(wallV * 19.1 + wallU * 11.3);
-    float patina = 1.0 + 0.036 * mottle1 + 0.020 * mottle2;
+    vec2 wallUV = vec2(wallU, wallV);
     float isVertWall = 1.0 - smoothstep(0.6, 0.9, abs(wNormal.y));
     float inMainRoom = step(zBack - 0.03, wRoom.z);
-    // Architectural corner AO along vertical wall-to-wall intersections (xLeft/xRight meeting zBack/zOutside)
+
+    // M163 3(b): Keep cornerAO on the right wall & back-right corner (V2 bears it out);
+    // remove it from the left wall & back-left corner (V1 corner at x~870 is soft, not a hard dark line).
+    float isRightWall = smoothstep(0.35, 0.65, -wNormal.x);
+    float isBackWallFace = smoothstep(0.35, 0.65, wNormal.z);
     float distZ = min(abs(wRoom.z - uWallBounds.z), abs(wRoom.z - uWallBounds.w));
-    float distX = min(abs(wRoom.x - uWallBounds.x), abs(wRoom.x - uWallBounds.y));
-    float isSideWall = smoothstep(0.35, 0.65, abs(wNormal.x));
-    float cornerDist = mix(distX, distZ, isSideWall);
-    float cornerMask = isVertWall * inMainRoom;
-    float cornerTight = pow(1.0 - smoothstep(0.0, 0.22, cornerDist), 1.6);
-    float cornerBroadSide = pow(1.0 - smoothstep(0.0, 1.45, cornerDist), 1.35);
-    float cornerBroadBack = pow(1.0 - smoothstep(0.0, 0.85, cornerDist), 1.6);
-    float cornerAO = cornerMask * (0.19 * cornerTight + mix(0.045 * cornerBroadBack, 0.26 * cornerBroadSide, isSideWall));
-    // Gentle mid-wall tonal lift away from corners to preserve broad corner-to-center falloff & mean luminance
-    float centerLift = cornerMask * smoothstep(0.35, 1.45, cornerDist) * 0.042;
-    // Gentle multi-scale vertical age/damp/smoke streaking descending on upper/mid walls (matches V2 ref)
-    float streakBroad = 0.5 + 0.5 * sin(wallU * 3.1 + sin(wallU * 1.3) * 1.4 + wallV * 0.45);
-    float streakMed = sin(wallU * 8.4 + sin(wallU * 2.5) * 1.8 + wallV * 0.30);
-    float streakFine = sin(wallU * 16.5 - sin(wallU * 4.1) * 1.3 + wallV * 0.55);
-    float vertTaper = smoothstep(0.32, 1.85, wallV) * (1.0 - 0.25 * smoothstep(ceilY - 0.16, ceilY, wallV));
-    float streakMask = isVertWall * vertTaper * (
-      0.42 * smoothstep(0.38, 0.92, streakBroad)
-      + 0.38 * smoothstep(0.35, 0.95, streakMed)
-      + 0.20 * smoothstep(0.45, 0.96, streakFine)
+    float distRightX = abs(wRoom.x - uWallBounds.y);
+    float cornerDistRight = mix(distRightX, distZ, isRightWall);
+    float cornerMask = isVertWall * inMainRoom * clamp(isRightWall + isBackWallFace, 0.0, 1.0);
+    float cornerTight = pow(1.0 - smoothstep(0.0, 0.22, cornerDistRight), 1.6);
+    float cornerBroadSide = pow(1.0 - smoothstep(0.0, 1.45, cornerDistRight), 1.35);
+    float cornerBroadBack = pow(1.0 - smoothstep(0.0, 0.85, cornerDistRight), 1.6);
+    float cornerAO = cornerMask * (0.19 * cornerTight + mix(0.045 * cornerBroadBack, 0.26 * cornerBroadSide, isRightWall));
+
+    // --- Wall plaster form & texture (M163 Point 3: V1 mottled/drips/grey-lilac chips + V2 stains/short cracks/speckle/weave) ---
+    // 1. Broad multi-scale organic mottling (zero-mean around 1.0 so overall taken tone stays intact)
+    float mottleBroad = wallFbm3(wallUV * 1.45 + vec2(3.1, 1.7)) - 0.5;
+    float mottleMed = wallFbm3(wallUV * 4.8 + vec2(11.3, -5.2)) - 0.5;
+    float patina = 1.0 + isVertWall * (0.22 * mottleBroad + 0.12 * mottleMed);
+
+    // 2. Soft vertical drips and varied damp stains (pure darkening from 1.0; NO 1.042 brightening lift)
+    float dripWarp = (wallFbm3(vec2(wallU * 2.2, wallV * 1.35) + vec2(5.4, 2.1)) - 0.5) * 0.22;
+    float dripColBroad = wallFbm3(vec2((wallU + dripWarp) * 3.6, wallV * 0.48 + 1.3));
+    float dripColFine = wallFbm3(vec2((wallU + dripWarp * 0.55) * 10.5, wallV * 1.05 - 2.7));
+    float stainEnv = smoothstep(0.42, 0.68, wallFbm3(vec2(wallU * 1.35 + 8.3, wallV * 0.78 + 2.4)));
+    float vertTaper = smoothstep(0.25, 1.45, wallV) * (1.0 - 0.12 * smoothstep(ceilY - 0.12, ceilY, wallV));
+    float dripStrength = isVertWall * vertTaper * (
+      0.62 * stainEnv * smoothstep(0.49, 0.70, dripColBroad)
+      + 0.38 * (0.30 + 0.70 * stainEnv) * smoothstep(0.51, 0.72, dripColFine)
     );
+    // Secondary soft water-wash stains (varied organic patches, NOT one giant 380x210 blob)
+    float washStain = isVertWall * smoothstep(0.52, 0.75, wallFbm3(wallUV * vec2(2.4, 1.8) + vec2(-6.1, 4.3)))
+                    * smoothstep(0.42, 0.70, wallNoise(wallUV * 1.35 + vec2(2.7, -3.9)));
+    float totalStain = clamp(dripStrength * 1.15 + washStain * 0.50, 0.0, 1.0);
+
+    // 3. Small (~30-60 px in V1) grey-lilac chipped-rim patches (Lab ~50.8, 8.8, 13.7 on ~51.4, 9.0, 20.4 wall)
+    float chipSdf = wallChipSdf(wallUV);
+    float chipSdfShift = wallChipSdf(wallUV + vec2(-0.0045, 0.0055));
+    float patchMask = isVertWall * inMainRoom * smoothstep(0.002, -0.003, chipSdf) * smoothstep(bbH + 0.05, bbH + 0.18, wallV);
+    // Chipped rim: thin dark recess shadow on upper-left inner edge, thin pale chalky lip on lower-right outer edge
+    float rimInnerDark = patchMask * smoothstep(-0.009, 0.001, chipSdf) * smoothstep(-0.001, 0.005, chipSdfShift - chipSdf);
+    float rimOuterLight = isVertWall * inMainRoom * (1.0 - patchMask) * (1.0 - smoothstep(0.0, 0.006, chipSdf))
+                        * smoothstep(-0.001, 0.005, chipSdf - chipSdfShift) * smoothstep(bbH + 0.05, bbH + 0.18, wallV);
+    float patchInnerTex = 0.94 + 0.12 * wallFbm3(wallUV * 38.0 + vec2(4.2, 8.9));
+    wallPatchRough = patchMask;
+
+    // 4. Short irregular hairline cracks (NOT long thin arcs)
+    float shortCrack = isVertWall * inMainRoom * wallShortCrack(wallUV) * smoothstep(bbH + 0.04, bbH + 0.15, wallV);
+
+    // 5. Fine speckle, plaster pinholes & clustered dark flecks (matching V2 ref)
+    float speckFine = smoothstep(0.56, 0.82, wallNoise(wallUV * 155.0) * wallNoise(wallUV * 245.0 + vec2(17.3, 9.1)));
+    float speckCluster = smoothstep(0.38, 0.72, wallNoise(wallUV * 6.5 + vec2(3.4, -2.1)));
+    float speckMed = speckCluster * smoothstep(0.55, 0.80, wallNoise(wallUV * 54.0 + vec2(1.9, 6.3)) * wallNoise(wallUV * 98.0 + vec2(12.1, 4.7)));
+    float speckleDark = isVertWall * clamp(speckFine * 0.52 + speckMed * 0.68, 0.0, 0.86);
+
+    // 6. Fine weave & troweled plaster micro-grain (visible at 1x in V2 without aliasing)
+    float wWarp = wallNoise(wallUV * 9.5) * 3.2;
+    float weaveU = sin(wallU * 940.0 + wWarp);
+    float weaveV = sin(wallV * 910.0 + wallNoise(wallUV * 9.5 + vec2(27.3, 14.1)) * 3.2);
+    float weave = 0.5 * (0.5 * weaveU + 0.5 * weaveV) + 0.5 * (weaveU * weaveV);
+    float microGrain = (wallNoise(wallUV * 220.0 + vec2(5.1, 13.7)) - 0.5) * 2.0;
+    float finePore = (wallNoise(wallUV * 410.0 + vec2(19.3, 7.2)) - 0.5) * 2.0;
+    float weaveFactor = 1.0 + isVertWall * (0.028 * weave + 0.068 * microGrain + 0.048 * finePore);
+
     // Soft lower-wall scuffing & warm age patina rising gently above baseboard molding (bbH..0.95 m)
-    float lowerZone = cornerMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
-    float scuffBroad = 0.5 + 0.5 * sin(wallU * 5.2 + sin(wallV * 6.5) * 1.1) * cos(wallU * 2.9 - wallV * 4.2);
-    float scuffFine = 0.5 + 0.5 * sin(wallU * 23.0 + wallV * 14.0) * cos(wallU * 7.5 - wallV * 19.0);
-    float lowerScuff = lowerZone * (0.48 * smoothstep(0.32, 0.88, scuffBroad) + 0.52 * smoothstep(0.50, 0.92, scuffFine));
-    float lowerPatinaGrad = cornerMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
-    // Softly feathered plaster peel rim & subtle recessed edge (no harsh dark gray cutout)
-    float peelEdge = exp(-pow((wTone - 0.48) / 0.17, 2.0)) * isVertWall;
-    float peelShadow = exp(-pow((wTone - 0.64) / 0.17, 2.0)) * isVertWall;
-    float peelCore = smoothstep(0.22, 0.88, wTone) * isVertWall;
+    float mainVertMask = isVertWall * inMainRoom;
+    float lowerZone = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.018, wallV) * (1.0 - smoothstep(bbH + 0.06, 0.95, wallV));
+    float scuffBroad = wallFbm3(wallUV * vec2(4.2, 5.1) + vec2(2.3, 7.1));
+    float scuffFine = wallNoise(wallUV * vec2(24.0, 16.0) + vec2(9.1, 3.7));
+    float lowerScuff = lowerZone * (0.48 * smoothstep(0.35, 0.82, scuffBroad) + 0.52 * smoothstep(0.50, 0.88, scuffFine));
+    float lowerPatinaGrad = mainVertMask * smoothstep(bbH - 0.005, bbH + 0.015, wallV) * pow(1.0 - smoothstep(bbH, 0.72, wallV), 1.5);
+
     // Subtle contact shadow immediately above baseboard & crown shadow at ceiling junction (y > ceilY - 0.075)
     float aboveBbShadow = smoothstep(bbH - 0.002, bbH + 0.008, wallV) * (1.0 - smoothstep(bbH + 0.008, bbH + 0.042, wallV)) * step(zBack - 0.015, wRoom.z);
     float crownShadow = smoothstep(ceilY - 0.075, ceilY - 0.004, wallV) * (1.0 - smoothstep(0.50, 0.80, abs(wNormal.y)));
-    diffuseColor.rgb *= patina * (1.0 + centerLift - 0.085 * lowerScuff - 0.032 * peelShadow - 0.14 * aboveBbShadow - 0.16 * crownShadow);
-    // Architectural corner AO & soft lower-wall age patina (warm umber-ochre shadow undertone, pure albedo modulation)
+
+    // Apply albedo modulations (strictly multiplicative, zero centerLift, zero self-emission at ?lamp=0)
+    diffuseColor.rgb *= patina * weaveFactor * (1.0 - 0.085 * lowerScuff - 0.14 * aboveBbShadow - 0.16 * crownShadow);
+    // Soft vertical drips & varied damp stains (darkens from 1.0 -> warm umber-grey, NO 1.042 lift)
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.46, 0.42, 0.36), totalStain * 0.92);
+    // Grey-lilac chipped-rim patches (shift b* down ~6.7 while keeping L*, a* near wall)
+    vec3 greyLilacPatch = diffuseColor.rgb * vec3(0.92, 0.97, 1.26) * patchInnerTex;
+    diffuseColor.rgb = mix(diffuseColor.rgb, greyLilacPatch, patchMask * 0.92);
+    diffuseColor.rgb *= (1.0 - 0.44 * rimInnerDark);
+    diffuseColor.rgb *= (1.0 + 0.10 * rimOuterLight);
+    // Short irregular hairline cracks & fine dark speckle
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.28, 0.23, 0.19), shortCrack * 0.90);
+    diffuseColor.rgb *= mix(vec3(1.0), vec3(0.32, 0.27, 0.22), speckleDark * 0.82);
+
+    // Architectural corner AO (right wall / back-right corner only) & lower-wall patina
     diffuseColor.rgb *= vec3(1.0 - cornerAO * 0.95, 1.0 - cornerAO * 1.00, 1.0 - cornerAO * 1.06);
     diffuseColor.rgb *= mix(vec3(1.0), vec3(0.89, 0.86, 0.81), lowerPatinaGrad);
-    // Pass 8: Soft, purely albedo-modulated contact AO behind wall-mounted shelf, calendar, and wall phone (+ cord)
+
+    // Procedural plaster relief normal gradient (replaces wLayer's smooth peel/arc bump)
+    float procH = (0.0014 * mottleMed - 0.0028 * patchMask - 0.0016 * shortCrack + 0.0005 * weave) * isVertWall;
+    wDH += vec2(dFdx(procH), dFdy(procH));
+
+    // Pass 8 / M163 3(c): Soft, purely albedo-modulated contact AO behind shelf, calendar, and wall phone (+ cord).
+    // Calendar AO is gated to behind/right/under the calendar so it does not darken box (12,610,52,690) left of it.
     float propAO = 0.0;
     float isLeftWall = smoothstep(0.55, 0.85, wNormal.x) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.x - uWallBounds.x)));
     if (isLeftWall > 0.001) {
@@ -170,10 +328,11 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
       float brkAO = (exp(-pow(length(dB1) / 0.042, 1.5)) + exp(-pow(length(dB2) / 0.042, 1.5))) * 0.18;
       vec2 dBot = max(abs(vec2(wRoom.z - uShelfContact.x, wRoom.y - (uShelfContact.y + 0.135))) - vec2(uShelfContact.z - 0.04, 0.11), 0.0);
       float bottlesAO = exp(-pow(length(dBot) / 0.075, 1.6)) * 0.085;
+      float calNotLeft = 1.0 - smoothstep(uCalContact.x + uCalContact.z - 0.004, uCalContact.x + uCalContact.z + 0.002, wRoom.z);
       vec2 dCal = max(abs(vec2(wRoom.z - uCalContact.x, wRoom.y - uCalContact.y)) - uCalContact.zw, 0.0);
-      float calTight = exp(-pow(length(dCal) / 0.026, 1.6)) * 0.19;
-      vec2 dCalDrop = max(abs(vec2(wRoom.z - (uCalContact.x - 0.008), wRoom.y - (uCalContact.y - 0.016))) - uCalContact.zw, 0.0);
-      float calDrop = exp(-pow(length(dCalDrop) / 0.048, 1.5)) * 0.12;
+      float calTight = calNotLeft * exp(-pow(length(dCal) / 0.020, 1.6)) * 0.18;
+      vec2 dCalDrop = max(abs(vec2(wRoom.z - (uCalContact.x - 0.012), wRoom.y - (uCalContact.y - 0.016))) - uCalContact.zw, 0.0);
+      float calDrop = calNotLeft * exp(-pow(length(dCalDrop) / 0.036, 1.5)) * 0.11;
       propAO = max(propAO, isLeftWall * clamp(boardTight + boardUnder + brkAO + bottlesAO + calTight + calDrop, 0.0, 0.40));
     }
     float isBackWall = smoothstep(0.55, 0.85, wNormal.z) * (1.0 - smoothstep(0.03, 0.12, abs(wRoom.z - uWallBounds.z)));
@@ -200,11 +359,6 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
       propAO = max(propAO, isBackWall * clamp(max(phoneAO, cordAO) + 0.18 * min(phoneAO, cordAO), 0.0, 0.78));
     }
     diffuseColor.rgb *= vec3(1.0 - propAO * 0.94, 1.0 - propAO * 1.00, 1.0 - propAO * 1.08);
-    // Warm umber-ochre vertical age/damp streaking (neutral-centered around Pass 4/5 upper-wall mean luminance)
-    diffuseColor.rgb *= mix(vec3(1.042, 1.038, 1.032), vec3(0.945, 0.925, 0.885), streakMask * 0.82);
-    // Softly feather peel rim & warm the exposed under-plaster slightly toward ochre-taupe
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, 1.03, 0.97) + vec3(0.006, 0.005, 0.003), peelCore * 0.30);
-    diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * 1.07 + vec3(0.011, 0.009, 0.006), peelEdge * 0.18);
 
     // Baseboard molding along back & side walls (weathered dark walnut trim with ogee cap & shoe molding)
     wallBaseboardMask = (1.0 - smoothstep(bbH - 0.002, bbH + 0.007, wallV)) * step(zBack - 0.015, wRoom.z);
@@ -255,6 +409,7 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
     }
   }
 #include <roughnessmap_fragment>
+  roughnessFactor = clamp(roughnessFactor + 0.05 * wallPatchRough, 0.0, 1.0);
   roughnessFactor = mix(roughnessFactor, 0.44, wallBaseboardMask);
   roughnessFactor = mix(roughnessFactor, 0.62, wallCeilBeamMask);`,
       )
