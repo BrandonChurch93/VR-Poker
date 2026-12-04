@@ -134,7 +134,7 @@ Each is a call whose id is not a string or a name the tool can follow (a variabl
 - src/scenes/room/room.ts:513 `addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...ra`
 - src/scenes/room/room.ts:521 `addSound(world, { action: "stop", id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...ra`
 - src/scenes/room/room.ts:537 `addSound(world, { id: r.pieceId, kind: "music", key: RADIO_KEY, at: [...radioAt] as Vec3,`
-- src/shop/engine.ts:559 `addSound(world, {`
+- src/shop/engine.ts:567 `addSound(world, {`
 - src/sound/log.ts:160 `addSound(world, {`
 - src/sound/log.ts:185 `addSound(world, { id: o.id, kind: o.kind, action: "stop", key, gain: 0, fadeTicks: Math.ma`
 - src/sound/log.ts:202 `addSound(world, {`
