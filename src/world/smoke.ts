@@ -269,7 +269,10 @@ export const buildSmoke = (
       }
     }
   };
+  let disposed = false;
   const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
     sheetsGeometry.dispose();
     threadsGeometry.dispose();
     (sheets.material as THREE.Material).dispose();

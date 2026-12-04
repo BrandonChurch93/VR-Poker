@@ -111,11 +111,17 @@ export interface ManSystemOptions {
    * Draws the man in place of the stand-in's shapes (draw.ts). Left out: the stand-in, exactly as before.
    * The system still writes world.men.<man>; the drawer only draws from it (src/scenes/sal/built).
    */
-  drawer?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void } | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void }>;
+  drawer?: (
+    ch: Character,
+    stage: Stage,
+    ctx: Ctx,
+  ) =>
+    | { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }
+    | Promise<{ draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void }>;
   /** For a test: the timer of the limit a given drawer has to come within (limit.ts, ruling B208), in place of the wall's clock. */
   filesTimer?: Timer;
   /** For a test: the stand-in's builder, in place of draw.ts. */
-  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void };
+  standIn?: (ch: Character, stage: Stage, ctx: Ctx) => { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void };
 }
 
 export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): System => {
@@ -468,8 +474,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.
-  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void } | null = null;
+  let drawer: { draw(world: Readonly<World>, frame: FrameInfo): void; dispose?(): void } | null = null;
   const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+    drawer?.dispose?.();
+    drawer = null;
     if (options.drawer) {
       // Ruling B208, 3a: the men's built files of one page have one limit (limit.ts). A drawer that has not
       // come when it ends is left: the stand-in is drawn, the reason is kept, and whatever that drawer adds
@@ -483,13 +491,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           return typeof value === "function" ? (value as (...a: unknown[]) => unknown).bind(to) : value;
         },
       });
-      const given = await within(Promise.resolve(options.drawer(ch, { ...stage, root }, ctx)), limit);
+      const pending = Promise.resolve(options.drawer(ch, { ...stage, root }, ctx));
+      const given = await within(pending, limit);
       if (given) {
         drawer = given.value;
         noteDrawn(me, { drawn: "given", why: "" });
         return;
       }
       gate.open = false;
+      void pending.then((late) => late.dispose?.()).catch(() => {});
       noteDrawn(me, { drawn: "stand-in", why: lateWhy(limit.seconds) });
     } else noteDrawn(me, { drawn: "stand-in", why: "no built man is given for him" });
     const buildMan = options.standIn ?? (await import("./draw")).buildMan;

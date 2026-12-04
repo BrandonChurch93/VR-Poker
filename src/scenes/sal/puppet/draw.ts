@@ -11,7 +11,7 @@ import type { V3 } from "./vec";
 
 const UP = new THREE.Vector3(0, 1, 0);
 
-export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: Readonly<World>, frame: FrameInfo): void } => {
+export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: Readonly<World>, frame: FrameInfo): void; dispose(): void } => {
   // What a shape wears (kit/REQUESTS.md, row 5): one of the world's materials, lit by the room's lights and
   // throwing its shadow. The stand-in's old flat colour picks the nearest of them: skin is the clay, a man's
   // trunk and arms are his cloth, Sal's cigar is the wood, what else he holds is the plain one. Which cloth is whose is a stand-in choice
@@ -159,5 +159,32 @@ export const buildMan = (ch: Character, stage: Stage, ctx: Ctx): { draw(world: R
       if (c) mark.position.copy(v(c.at)).add(new THREE.Vector3(0, 0.03, 0));
     });
   };
-  return { draw };
+  let disposed = false;
+  const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
+    const geometries = new Set<THREE.BufferGeometry>();
+    const materials = new Set<THREE.Material>();
+    const textures = new Set<THREE.Texture>();
+    group.traverse((o) => {
+      const geom = (o as { geometry?: unknown }).geometry;
+      if (geom instanceof THREE.BufferGeometry) geometries.add(geom);
+      const rawMat = (o as { material?: unknown }).material;
+      if (!rawMat) return;
+      const mats = Array.isArray(rawMat) ? rawMat : [rawMat];
+      for (const m of mats) {
+        if (!(m instanceof THREE.Material)) continue;
+        materials.add(m);
+        for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+          if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) textures.add(value);
+        }
+      }
+    });
+    for (const g of geometries) g.dispose();
+    for (const t of textures) t.dispose();
+    for (const m of materials) m.dispose();
+    worn.clear();
+    group.parent?.remove(group);
+  };
+  return { draw, dispose };
 };

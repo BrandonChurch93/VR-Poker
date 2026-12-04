@@ -76,11 +76,32 @@ export const wearWorld = (root: THREE.Object3D, tier: Tier, make: (name: Materia
     if (m !== world) replaced.add(m);
     return world;
   };
+  const collectOwnedTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
+    for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+      if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) out.add(value);
+    }
+    const uniforms = (m as unknown as { uniforms?: Record<string, { value?: unknown }> }).uniforms;
+    if (uniforms && typeof uniforms === "object") {
+      for (const u of Object.values(uniforms)) {
+        if (u?.value instanceof THREE.Texture && !u.value.name.startsWith("world.layer.")) out.add(u.value);
+      }
+    }
+  };
+  const survivingTextures = new Set<THREE.Texture>();
   root.traverse((o) => {
     const mesh = o as THREE.Mesh;
     if (!mesh.isMesh || !mesh.material) return;
     mesh.material = Array.isArray(mesh.material) ? mesh.material.map(one) : one(mesh.material);
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const m of mats) collectOwnedTextures(m, survivingTextures);
   });
-  for (const oldMat of replaced) oldMat.dispose();
+  const orphanTextures = new Set<THREE.Texture>();
+  for (const oldMat of replaced) {
+    collectOwnedTextures(oldMat, orphanTextures);
+    oldMat.dispose();
+  }
+  for (const tex of orphanTextures) {
+    if (!survivingTextures.has(tex)) tex.dispose();
+  }
   return out;
 };

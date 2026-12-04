@@ -644,22 +644,45 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return { now, face, cigar: want, look, order };
   };
 
+  let disposed = false;
+  const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
+    for (const value of Object.values(m as unknown as Record<string, unknown>)) {
+      if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) {
+        out.add(value);
+      }
+    }
+    const uniforms = (m as unknown as { uniforms?: Record<string, { value?: unknown }> }).uniforms;
+    if (uniforms && typeof uniforms === "object") {
+      for (const u of Object.values(uniforms)) {
+        const val = u?.value;
+        if (val instanceof THREE.Texture && !val.name.startsWith("world.layer.")) {
+          out.add(val);
+        } else if (Array.isArray(val)) {
+          for (const item of val) {
+            if (item instanceof THREE.Texture && !item.name.startsWith("world.layer.")) {
+              out.add(item);
+            }
+          }
+        }
+      }
+    }
+  };
   const dispose = (): void => {
+    if (disposed) return;
+    disposed = true;
     const geometries = new Set<THREE.BufferGeometry>();
     const materials = new Set<THREE.Material>();
     const textures = new Set<THREE.Texture>();
     root.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      if (mesh.geometry) geometries.add(mesh.geometry);
-      const mats = Array.isArray(mesh.material) ? mesh.material : mesh.material ? [mesh.material] : [];
+      const geom = (o as { geometry?: unknown }).geometry;
+      if (geom instanceof THREE.BufferGeometry) geometries.add(geom);
+      const rawMat = (o as { material?: unknown }).material;
+      if (!rawMat) return;
+      const mats = Array.isArray(rawMat) ? rawMat : [rawMat];
       for (const m of mats) {
+        if (!(m instanceof THREE.Material)) continue;
         materials.add(m);
-        for (const value of Object.values(m as unknown as Record<string, unknown>)) {
-          if (value instanceof THREE.Texture && !value.name.startsWith("world.layer.")) {
-            textures.add(value);
-          }
-        }
+        collectMaterialTextures(m, textures);
       }
     });
     for (const g of geometries) g.dispose();
