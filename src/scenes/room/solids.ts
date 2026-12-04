@@ -22,7 +22,7 @@ const boxOf = (at: Readonly<Vec3>, size: Readonly<Vec3>): Pick<Solid, "min" | "m
 /** Every solid of the room, in the order of layout.ts, then the lamp's shade where it hangs at rest. */
 export const solids: readonly Solid[] = [
   ...places.filter((p) => p.solid !== null).map((p) => ({ id: p.id, kind: p.solid as SolidKind, part: p.part as string, ...boxOf(p.at, p.size) })),
-  { id: "lamp.shade", kind: "hanging" as const, part: "room.lamp", ...boxOf([lamp.pivot[0], lamp.rimY + lamp.shadeHigh / 2, lamp.pivot[2]], [lamp.shadeAcross, lamp.shadeHigh, lamp.shadeAcross]) },
+  { id: "lamp.shade", kind: "hanging" as const, part: "room.lamp", ...boxOf([lamp.pivot[0], lamp.drawn.rimY + lamp.drawn.shadeHigh / 2, lamp.pivot[2]], [lamp.drawn.shadeRadius * 2, lamp.drawn.shadeHigh, lamp.drawn.shadeRadius * 2]) },
 ];
 
 /** The kinds nothing passes through. The beads (`curtain`) let a thing through; the lamp (`hanging`) gives way. */

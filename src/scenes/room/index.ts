@@ -27,11 +27,19 @@ export { seenIn, middleOf, stillViews, VIEW_NAMES, type Seen } from "./views";
 
 interface Drawing {
   draw(world: Readonly<World>, frame: FrameInfo): void;
+  dispose(): void;
 }
 let drawing: Drawing | null = null;
 
+/** Tears down the currently mounted room drawing and releases all GPU resources. */
+export const disposeRoom = (): void => {
+  drawing?.dispose();
+  drawing = null;
+};
+
 const shown: Pick<System, "build" | "draw"> = {
   async build(stage: Stage, ctx) {
+    disposeRoom();
     // three.js is only ever loaded here (CONTRACT.md, C).
     // The shapes made in Blender (pipeline/blender/room/), in the one plain stand-in material; every part still flagged.
     // If the file is not there, the blockout's boxes are drawn instead, and the page says so.

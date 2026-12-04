@@ -15,7 +15,11 @@ export { buildBench, CLOTHS, type Bench } from "./bench";
 export { buildSmoke, smokeSeconds, smokeShift, type Smoke } from "./smoke";
 export { makeLayer, type Layer, type LayerRecipe, type LayerStep } from "./textures";
 
-/** What the page's address asks of the bench: `bench=ball,head,...` and `lamp=0..1`. Nothing outside a browser. */
+/**
+ * What the page's address asks of the bench: `bench=ball,head,...`, `lamp=0..1`, `neon=0..1`.
+ * Room bench stills (`src/scenes/room/shapes.ts`) also read `?fanAngle` (deg), `?lampSwing` (rad),
+ * `?lampSwingZ` (rad), and `?lampRimY` (m); play never sets any of these. Nothing outside a browser.
+ */
 export const benchAsk = (): { things: string[]; lamp: number | null; neon: number | null } => {
   const search = typeof location === "undefined" ? "" : location.search;
   const q = new URLSearchParams(search);

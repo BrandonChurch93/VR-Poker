@@ -455,6 +455,8 @@ export interface RoomSlice {
   marks: { kind: string; at: Vec3; size: number; tick: number }[];
   /** Where the player's wrists were a tick ago, to tell how fast a hand strikes the lamp. */
   handsWas: Record<HandSide, Vec3>;
+  /** Last tick each rate-limited interactive room sound fired, kept on world.room so copied worlds carry cooldown state. */
+  soundLastAt?: Record<string, number>;
 }
 
 /** One line being said or just said. */
@@ -754,6 +756,7 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       radioQueue: { order: [], index: -1, offsetTicks: 0, endsAt: 0, nextAt: 0 },
       marks: [],
       handsWas: { left: [...stillHand("left", y).wrist.p], right: [...stillHand("right", y).wrist.p] },
+      soundLastAt: {},
     },
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },

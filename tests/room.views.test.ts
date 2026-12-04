@@ -52,7 +52,24 @@ describe("the room's data file", () => {
     for (const id of ["floor", "ceiling", "wall.left", "wall.right", "wall.outside", "beads", "radio"]) expect(places.some((p) => p.id === id), id).toBe(true);
     expect(lamp.pivot[1]).toBe(shell.ceiling); // the lamp hangs from the ceiling
     expect(fan.hub[1]).toBeLessThan(shell.ceiling);
-    expect(fan.hub[1]).toBeGreaterThan(door.height); // nobody's head reaches the fan
+    // M171 pt 10: the lowest point of the blades' sweep, the wobbling blade counted, stands above the tallest man
+    // standing (seat.vinceStandingM = 1.8 m). The pull chain and tassel hang lower by design (~1.73 m at bottom).
+    const bladeReach = fan.across / 2;
+    const bladePitch = (7 * Math.PI) / 180;
+    const bladePeakHalfW = 0.045;
+    const bladeHalfT = 0.004;
+    const lowestBladeSweepY =
+      fan.hub[1] - bladeReach * Math.sin(fan.wobble) - bladePeakHalfW * Math.sin(bladePitch) - bladeHalfT * Math.cos(bladePitch);
+    const standingHeadMarginM = lowestBladeSweepY - seat.vinceStandingM;
+    const tasselBottomY = fan.hub[1] + fan.housing.tasselOffset[1] - fan.housing.tasselHigh / 2;
+    console.log(
+      `[room.views] lowestBladeSweepY=${lowestBladeSweepY.toFixed(4)} m vs seat.vinceStandingM=${seat.vinceStandingM.toFixed(2)} m (margin +${standingHeadMarginM.toFixed(4)} m); tasselBottomY=${tasselBottomY.toFixed(4)} m (lower by design)`,
+    );
+    expect(
+      lowestBladeSweepY,
+      `lowest blade sweep ${lowestBladeSweepY.toFixed(4)} m must clear seat.vinceStandingM ${seat.vinceStandingM} m (margin ${standingHeadMarginM.toFixed(4)} m)`,
+    ).toBeGreaterThan(seat.vinceStandingM);
+    // M179 pt 6: tasselBottomY < seat.vinceStandingM is a fact of the design (printed above), not a test gate.
   });
   it("keeps everything inside the shell, and the big things out of each other, the table and the seats", () => {
     const eps = 1e-6;
