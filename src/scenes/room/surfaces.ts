@@ -268,10 +268,11 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
 };
 
 /**
- * Wooden floorboard planks running along z beside the left wall (V3/V2):
- * warm worn dark-oak varnish, uneven plank widths with dark recessed longitudinal grooves,
+ * Wide dark matte wooden floorboard planks running along z beside the left wall (V3/V2):
+ * desaturated dark weathered umber-brown timber (cool-neutral base compensating for the warm lamp
+ * and G3 working grade), wide planks (~0.285 m) with dark recessed longitudinal grooves,
  * staggered cross-board end-joints, per-plank tonal variation, lengthwise wood grain,
- * and subtle worn-varnish sheen strictly scaled by lampLevel (zero at ?lamp=0).
+ * and matte high-roughness finish (zero glossy varnish sheen; strictly zero at ?lamp=0).
  * Pass 9 folds soft, strictly albedo-modulated floor contact AO along the room wall/baseboard
  * perimeter and under the standing back-left/back-right crates and beer kegs (zero extra draw calls,
  * zero self-emission at ?lamp=0).
@@ -279,13 +280,15 @@ uniform vec4 uPhoneCordContact; // xCenter, yCenter, halfW_X, halfH_Y`,
 export const floorMaterial = (tier: Tier, baked: BakedLight): THREE.MeshPhysicalMaterial => {
   const material = worldMaterial("floor", tier, { space: "room", baked, name: "room.stand-in.baked" });
   material.side = THREE.DoubleSide;
-  // Deepen overly-pale default floor to match V3 ref's warm worn dark floorboards without brightening the room.
-  material.color.set("#846246");
+  material.envMapIntensity = 0.06;
+  // Muted dark umber-taupe base compensates for warm lamp #ffe6c2 + G3 grade [1.13, 0.93, 0.93]
+  // so V3 floor lands on dark matte muted brown (Lab ~ 16.3, 9.5, 11.9) without orange cast.
+  material.color.set("#685d5a");
   const u = (material as unknown as { uniforms: Record<string, { value: unknown }> }).uniforms;
-  (u.wColourB.value as THREE.Color).set("#583e2a");
-  (u.wRough.value as THREE.Vector2).set(0.38, 0.64);
-  (u.wStain.value as THREE.Vector4).y = 0.10;
-  (u.wDetail.value as THREE.Vector4).z = 0.24;
+  (u.wColourB.value as THREE.Color).set("#443c3a");
+  (u.wRough.value as THREE.Vector2).set(0.88, 0.96);
+  (u.wStain.value as THREE.Vector4).y = 0.08;
+  (u.wDetail.value as THREE.Vector4).z = 0.22;
 
   // M163 8(c): layout.ts is the sole source of truth for floor footprints; fail loudly if an id is missing.
   const crateFootprint = (id: string) => {
@@ -341,41 +344,41 @@ uniform vec4 uKegRight;`,
   float floorVarnishMask = 0.0;
   float floorContactAO = 0.0;
   {
-    // Planks run along z (parallel to left wall in V3), ~0.145 m nominal width with slight organic warp
-    float plankPitch = 0.145;
-    float warpedX = wRoom.x + 0.008 * sin(floor(wRoom.x / plankPitch) * 12.9898);
+    // Wide planks running along z (parallel to left/right walls in V3/V2), ~0.285 m nominal width with slight organic warp
+    float plankPitch = 0.285;
+    float warpedX = wRoom.x + 0.012 * sin(floor(wRoom.x / plankPitch) * 12.9898);
     float plankIdx = floor(warpedX / plankPitch);
     float plankU = fract(warpedX / plankPitch);
     // Deterministic per-plank hashes
     float h1 = fract(sin(plankIdx * 127.1 + 31.7) * 43758.5453);
     float h2 = fract(sin(plankIdx * 269.5 + 183.3) * 43758.5453);
-    // Dark recessed longitudinal plank grooves along x edges
+    // Dark recessed longitudinal plank grooves along x edges (crisp ~5-8 mm seam on wide boards)
     float edgeX = min(plankU, 1.0 - plankU);
-    float grooveX = 1.0 - smoothstep(0.014, 0.044, edgeX);
-    // Staggered cross-board end-joints along z (every ~1.35 m, offset per plank)
-    float jointPitch = 1.35;
+    float grooveX = 1.0 - smoothstep(0.008, 0.024, edgeX);
+    // Staggered cross-board end-joints along z (every ~1.45 m, offset per plank)
+    float jointPitch = 1.45;
     float zShift = wRoom.z + h1 * jointPitch;
     float boardSeg = floor(zShift / jointPitch);
     float jointU = fract(zShift / jointPitch);
     float edgeZ = min(jointU, 1.0 - jointU);
-    float grooveZ = 1.0 - smoothstep(0.003, 0.011, edgeZ);
+    float grooveZ = 1.0 - smoothstep(0.0025, 0.009, edgeZ);
     floorGrooveMask = clamp(max(grooveX, grooveZ), 0.0, 1.0);
-    // Per-board warm/dark wood tone variation
+    // Per-board weathered dark wood tone variation (muted, no orange bias)
     float segHash = fract(sin((plankIdx * 19.3 + boardSeg * 73.1) * 12.9898) * 43758.5453);
-    float plankTone = mix(0.82, 1.12, segHash);
-    vec3 warmShift = mix(vec3(0.95, 0.90, 0.84), vec3(1.06, 0.98, 0.88), h2);
-    // Lengthwise oak/pine grain along z + subtle plank-edge bevel wear
-    float grainWave = sin((plankU * 26.0 + h1 * 11.0) + sin(wRoom.z * 3.4 + h2 * 6.28) * 1.6);
-    float fineGrain = sin(plankU * 92.0 + wRoom.z * 6.5 + h2 * 15.0);
-    float grain = 0.90 + 0.075 * grainWave + 0.035 * fineGrain;
-    float edgeWear = smoothstep(0.12, 0.035, edgeX) * (1.0 - grooveX);
-    // Worn varnish scuff variation (smoother where boots polish the center of boards)
-    float scuff = 0.5 + 0.5 * sin(wRoom.x * 5.2 + wRoom.z * 4.1) * cos(wRoom.z * 7.8 - wRoom.x * 3.3);
-    floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.35, 0.95, scuff);
+    float plankTone = mix(0.84, 1.12, segHash);
+    vec3 warmShift = mix(vec3(0.95, 0.96, 0.98), vec3(1.04, 1.02, 0.99), h2);
+    // Lengthwise wide-plank wood grain along z + subtle dusty edge wear
+    float grainWave = sin((plankU * 28.0 + h1 * 11.0) + sin(wRoom.z * 2.4 + h2 * 6.28) * 1.9 + sin(wRoom.z * 0.9 - plankU * 6.0) * 0.9);
+    float fineGrain = sin(plankU * 96.0 + wRoom.z * 4.8 + h2 * 15.0 + sin(wRoom.z * 1.7 + h1 * 5.0) * 1.2);
+    float grain = 0.93 + 0.045 * grainWave + 0.022 * fineGrain;
+    float edgeWear = smoothstep(0.09, 0.025, edgeX) * (1.0 - grooveX);
+    // Subtle matte scuff variation across boards (keeps high roughness throughout)
+    float scuff = 0.5 + 0.5 * sin(wRoom.x * 4.4 + wRoom.z * 3.7) * cos(wRoom.z * 6.5 - wRoom.x * 2.9);
+    floorVarnishMask = (1.0 - floorGrooveMask) * mix(0.25, 0.75, scuff);
     vec3 woodCol = diffuseColor.rgb * plankTone * warmShift * grain;
-    woodCol = mix(woodCol, woodCol * 1.12 + vec3(0.014, 0.009, 0.004), edgeWear * 0.28);
+    woodCol = mix(woodCol, woodCol * 1.08 + vec3(0.004, 0.004, 0.004), edgeWear * 0.16);
     // Deepen recessed plank seams
-    diffuseColor.rgb = mix(woodCol, woodCol * 0.24, floorGrooveMask * 0.88);
+    diffuseColor.rgb = mix(woodCol, woodCol * 0.22, floorGrooveMask * 0.90);
     // Pass 9: Soft, strictly albedo-modulated floor contact AO along wall/baseboard perimeter & under standing crates/kegs
     float isFloorTop = smoothstep(0.5, 0.85, wNormal.y);
     if (isFloorTop > 0.001) {
@@ -426,13 +429,13 @@ uniform vec4 uKegRight;`,
     floorVarnishMask *= (1.0 - floorContactAO * 0.85);
   }
 #include <roughnessmap_fragment>
-  roughnessFactor = mix(clamp(roughnessFactor - 0.10 * floorVarnishMask + 0.12 * floorContactAO, 0.30, 0.82), 0.92, floorGrooveMask);`,
+  roughnessFactor = mix(clamp(roughnessFactor - 0.04 * floorVarnishMask + 0.05 * floorContactAO, 0.86, 0.96), 0.97, floorGrooveMask);`,
       )
       .replace(
         "#include <lights_fragment_end>\n#endif",
         `#include <lights_fragment_end>
 #endif
-  // Subtle warm worn-varnish floor sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0).
+  // Minimal matte dust-sheen under lamp (strictly multiplied by lampLevel: zero at ?lamp=0; no glossy varnish).
   if (flagged < 0.5 && lampLevel > 0.001 && floorVarnishMask > 0.05) {
     vec3 nW = normalize(wNormal);
     vec3 toCamW = normalize(cameraPosition - wRoom);
@@ -440,9 +443,9 @@ uniform vec4 uKegRight;`,
     vec3 halfW = normalize(toLampW + toCamW);
     float ndh = max(dot(nW, halfW), 0.0);
     float ndv = max(dot(nW, toCamW), 0.0);
-    float varnishSpec = pow(ndh, 18.0) * 0.09 + pow(ndh, 5.0) * 0.035;
-    float fresnel = pow(1.0 - ndv, 3.0) * 0.03;
-    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.76, 0.54, 0.34) * floorVarnishMask * (varnishSpec + fresnel);
+    float varnishSpec = pow(ndh, 6.0) * 0.003;
+    float fresnel = pow(1.0 - ndv, 3.0) * 0.002;
+    reflectedLight.directSpecular += lampLevel * uLampColour * vec3(0.55, 0.55, 0.55) * floorVarnishMask * (varnishSpec + fresnel);
   }`,
       );
   };
