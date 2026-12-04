@@ -2764,3 +2764,61 @@ def apply_pass19_laugh_smile_shapes(H):
             p0 = ["skin"] * len(H["rest0"])
         _apply_to(H["rest0"], H["shapes0"], p0, log=False)
 
+
+def apply_pass19_step3_rest_sculpt(H):
+    """Pass 19 Step 3: Hand-sculpted rest-face corrections on Pass 17's base, carrying all 68 shapes.
+    Applied one fault per commit:
+      3b: blunt nose tip against P1's blunt 40 px vertical front.
+    """
+    def _sm(a, b, x):
+        t = np.clip((x - a) / (b - a), 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+
+    def _warp(P):
+        Q = P.copy()
+        x, y, z = P[:, 0], P[:, 1], P[:, 2]
+        ax = np.abs(x)
+
+        # --- Step 3(b): Blunt bulbous nose tip (P1 40 px blunt vertical front) ---
+        # Smoothly round the sharp pointed beak (54.5 mm at z=-38..-40 mm) into a tall,
+        # smooth, blunt vertical cushion (~51 mm across z=-28..-41 mm) with zero ridge.
+        w_nose_x = np.exp(-((ax / 0.016) ** 2))
+        # 1. Soft dome cap on forward protrusion (-y) over the nose tip (z=-44..-24 mm)
+        u_tip = (z - (-0.0345)) / 0.0115
+        w_cap_z = np.exp(-0.5 * (u_tip ** 2))
+        y_fwd = -y
+        # Target smooth rounded front curve peaking at 50.8 mm around z=-34.5 mm
+        y_target = 0.0508 - 0.0030 * np.clip(u_tip, -1.2, 1.2) ** 2
+        excess = np.maximum(0.0, y_fwd - y_target)
+        # Smoothly pull back excess pointed tip protrusion (+Y = back)
+        Q[:, 1] += 0.88 * excess * w_nose_x * _sm(-0.046, -0.040, z) * (1.0 - _sm(-0.026, -0.018, z))
+        # 2. Gently fill upper tip / supratip (z=-32..-24 mm) forward (-Y) so profile forms a tall blunt front
+        w_sup = w_nose_x * np.exp(-(((z - (-0.0295)) / 0.0065) ** 2)) * _sm(-0.036, -0.048, y)
+        Q[:, 1] -= 0.0016 * w_sup
+        # 3. Gently lift drooping underside of tip (+Z) so it does not overhang the upper lip
+        w_lift = w_nose_x * np.exp(-(((z - (-0.0415)) / 0.0048) ** 2)) * _sm(-0.036, -0.050, y)
+        Q[:, 2] += 0.0018 * w_lift
+        # 4. Subtle bulbous fullness across tip sides (X)
+        w_bulb_x = _sm(0.003, 0.009, ax) * (1.0 - _sm(0.014, 0.023, ax))
+        Q[:, 0] += np.sign(x) * 0.0012 * w_bulb_x * w_cap_z * _sm(-0.036, -0.048, y)
+
+        return Q
+
+    V = H["verts"].copy()
+    V_new = _warp(V)
+    H["verts"] = V_new
+    for k in list(H["shapes"].keys()):
+        H["shapes"][k] = _warp(V + H["shapes"][k]) - V_new
+    if "rest0" in H:
+        V0 = H["rest0"].copy()
+        V0_new = _warp(V0)
+        H["rest0"] = V0_new
+        if "shapes0" in H:
+            for k in list(H["shapes0"].keys()):
+                H["shapes0"][k] = _warp(V0 + H["shapes0"][k]) - V0_new
+    if "speech_sets" in H:
+        for sn, ss in H["speech_sets"].items():
+            for k in list(ss.keys()):
+                ss[k] = _warp(V + ss[k]) - V_new
+
+
