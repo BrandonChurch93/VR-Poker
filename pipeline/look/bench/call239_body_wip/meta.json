@@ -1,13 +1,13 @@
 {
   "siteDir": "/tmp/wt-site",
-  "siteCommit": "09cee5d8c7077d426278e325e7e2f5aa551d781c",
+  "siteCommit": "29e259cf88ee2f95c64db53b5f3385adfedbf292",
   "headFile": {
     "path": "assets/men/sal-head.film.glb",
     "sha256": "2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07"
   },
   "bodyFile": {
     "path": "assets/men/sal-body.film.glb",
-    "sha256": "cce9fde1b56c632e0f2a9afd2d7a78f155cccf04307faa47a3366544005e090e"
+    "sha256": "861e666dd3c78dd55f0d8e2f9f9fb6dcb1c564880a8eab095ef579ec0ba48958"
   },
   "table": {
     "layoutSource": "src/scenes/table/layout.ts",
@@ -26,7 +26,7 @@
       "draws": 246,
       "sceneInfo": {
         "headTris": 33780,
-        "bodyTris": 42108,
+        "bodyTris": 42652,
         "holdLWorld": [
           0.2739,
           0.8249,
@@ -74,5 +74,5 @@
       "file": "deal3_worst.film.png"
     }
   },
-  "totalSeconds": 321.4
+  "totalSeconds": 316.6
 }

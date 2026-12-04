@@ -462,7 +462,7 @@ def build_trunk_clothes():
         t = jt / nt
         z = L['breakZ'] + t * (L['topZ'] - L['breakZ'])
         if t < t_n0:
-            w = L['widthM'] * (0.18 + 0.82 * ((t / max(t_n0, 1e-4)) ** 0.78))
+            w = L['widthM'] * (0.16 + 0.84 * ((t / max(t_n0, 1e-4)) ** 1.12))
         elif t < t_nm:
             # crisp V-cut inward from peak width to notch throat
             u_n = (t - t_n0) / max(t_nm - t_n0, 1e-4)
@@ -524,10 +524,11 @@ def build_trunk_clothes():
         for i in range(nx_q):
             u = i / (nx_q - 1)
             x = Q['x'][0] + u * (Q['x'][1] - Q['x'][0])
-            z = Q['z'][0] + vz * (Q['z'][1] - Q['z'][0]) + 0.008 * u
-            row.append(front_pt(x, z, off + 0.0075))
+            z = Q['z'][0] + vz * (Q['z'][1] - Q['z'][0]) + 0.007 * u
+            # flush crisp welt embedded 0.5 mm into chest panel (thick=0.0050) so zero dark gap appears underneath
+            row.append(front_pt(x, z, off + 0.0045))
         P.append(row)
-    grid(jk, P, wgrid(P), thick=0.004, out=(0.3, -1, 0))
+    grid(jk, P, wgrid(P), thick=0.0050, out=(0.3, -1, 0))
     # ---- seams as raised welts: the middle of the back, the two sides (side seam ends below the armhole)
     sw, sh = J['seamM']
     for a_seam, mir, z_end in ((math.pi / 2, False, J['topZ'] - 0.03), (0.0, True, 1.12)):
@@ -538,27 +539,30 @@ def build_trunk_clothes():
             P.append([trunk_pt(a_seam - da, z, off + 0.0003), trunk_pt(a_seam, z, off + sh), trunk_pt(a_seam + da, z, off + 0.0003)])
         P = lap(P)
         grid(jk, P, wgrid(P), out=(math.cos(a_seam), math.sin(a_seam), 0), mirror=mir)
-    # ---- pocket square: soft folded triangle sitting cleanly inside the breast pocket welt
+    # ---- pocket square: crisp folded pink triangle seated cleanly inside the flush breast pocket welt
     sq = part('sal_pocket_square')
     S = J['square']
     nx = max(7, int(13 * DENS))
     P = []
-    for v in (0.0, 0.35, 0.7, 1.0):
+    for v in (0.0, 0.30, 0.65, 1.0):
         row = []
         for i in range(nx):
             u = i / (nx - 1)
             x = S['x'][0] + u * (S['x'][1] - S['x'][0])
-            tilt = 0.007 * u
+            tilt = 0.0065 * u
             if S['peaks'] == 1:
-                arch = math.sin(math.pi * u) ** 1.1
+                # crisp folded triangle with gentle off-center peak matching V1
+                u_s = (u / 0.46) if u < 0.46 else ((1.0 - u) / 0.54)
+                arch = (max(0.0, u_s) ** 0.85) * (math.sin(math.pi * u) ** 0.30)
             else:
                 arch = abs(math.sin(math.pi * S['peaks'] * u + 0.6))
             top = S['z'][1] + tilt + S['peakM'] * arch
             z = S['z'][0] + tilt + v * (top - (S['z'][0] + tilt))
-            # base (v=0) tucks cleanly inside the breast pocket behind the welt; upper arch curves softly outward
-            row.append(front_pt(x, z, off + 0.0042 + 0.0048 * math.sin(math.pi * 0.5 * v)))
+            # base (v=0) sits at off+0.0030 cleanly BEHIND the welt (off+0.0045); upper fold rises out of pocket slit
+            depth_off = off + 0.0030 + 0.0035 * (v ** 0.70)
+            row.append(front_pt(x, z, depth_off))
         P.append(row)
-    grid(sq, P, wgrid(P), thick=0.0028, out=(0.3, -1, 0))
+    grid(sq, P, wgrid(P), thick=0.0030, out=(0.3, -1, 0))
 
     # ---- waistcoat: two front panels that meet at the buttons, a V at the top, two points at the hem
     wc = part('sal_waistcoat')
@@ -812,14 +816,13 @@ def build_trunk_clothes():
             P.append(row)
             Wf.append(wrow)
         grid(sh_, P, Wf, thick=0.002, out=(0, 0, 1))
-    # ---- two collar leaves, folded softly with a plump upper roll and rounded spreading points tucked inside the lapels
+    # ---- two collar leaves: smooth, plump, softly rolled flaps with broad rounded downward points (no jagged tails)
     Lf = Sh['leaf']
     a_in = -math.pi / 2 + math.asin(min(Lf['innerTopX'] / crx, 1))
     a_out = -math.pi / 2 + math.radians(Lf['outerDeg'])
-    roll_m = Lf.get('rollM', 0.014)
-    leaf_thick = Lf.get('thickM', 0.004)
-    nu, nv = max(14, int(18 * DENS)), max(8, int(12 * DENS))
-    u_tip = 0.82
+    roll_m = Lf.get('rollM', 0.012)
+    leaf_thick = Lf.get('thickM', 0.0075)
+    nu, nv = max(16, int(20 * DENS)), max(10, int(14 * DENS))
     P = []
     for jv in range(nv + 1):
         v = jv / nv
@@ -827,27 +830,29 @@ def build_trunk_clothes():
         for iu in range(nu + 1):
             u = iu / nu
             a_u = a_in + (a_out - a_in) * u
-            cl = smooth((u - u_tip) / max(1.0 - u_tip, 1e-4))
-            # wrap leaf top cleanly over the collar band rim so no bare thin band rim peeks under the chin
-            top = collar_pt(a_u, rim_z(a_u) + 0.001 - 0.002 * cl, 0.001 * (1.0 - cl))
-            s_in = min(u / u_tip, 1.0)
-            tip_round = math.sin(0.5 * math.pi * s_in) ** 1.10
-            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (s_in ** 0.82)
-            bz = Lf['innerZ'] + (Lf['pointZ'] - Lf['innerZ']) * tip_round
-            # outer/lower collar points drape smoothly over the upper lapels while inner edge sits cleanly over the shirt
-            over_w = smooth((s_in - 0.25) / 0.45)
-            lo_u = (LAY['waistcoat'][0] + 0.007) * (1.0 - over_w) + (LAY['jacket'][0] + 0.0075) * over_w
-            bot_front = front_pt(bx, bz, lo_u)
-            bot_side = collar_pt(a_u, rim_z(a_u) - 0.009, 0.004 - 0.0035 * cl)
-            bot = bot_front * (1.0 - cl) + bot_side * cl
+            top = collar_pt(a_u, rim_z(a_u) + 0.0015, 0.0045)
+            # single continuous smooth bell curve for the lower edge: broad rounded point peaking around u=0.58,
+            # tapering gently back to the collar rim at u=1.0 without any sharp kink or splayed tail
+            w_belly = math.sin(math.pi * (u ** 0.85)) ** 1.35
+            w_end = smooth((u - 0.72) / 0.28)
+            bx = Lf['innerX'] + (Lf['pointX'] - Lf['innerX']) * (u ** 0.90)
+            bz = Lf['innerZ'] * (1.0 - w_belly) + Lf['pointZ'] * w_belly
+            # sit cleanly IN FRONT of the upper lapel (lapel surface ~ LAY['jacket'][0]+0.0052) so zero lapel poke-through notches appear
+            bot_front = front_pt(bx, bz, LAY['jacket'][0] + 0.0095)
+            bot_side = collar_pt(a_u, rim_z(a_u) - 0.012, 0.0085)
+            bot = bot_front * (1.0 - w_end) + bot_side * w_end
             q = np.array(top + (bot - top) * v, dtype=float)
-            # plump soft 3D rolled collar fold peaking in the upper third and tapering gently toward the rounded point
-            roll_prof = math.sin(math.pi * (v ** 0.65)) * (0.65 + 0.35 * math.sin(math.pi * min(u / 0.85, 1.0)))
-            q[1] -= roll_m * roll_prof * (1.0 - 0.85 * cl)
-            q[2] += 0.002 * math.sin(math.pi * min(v / 0.55, 1.0)) * (1.0 - 0.85 * cl)
+            # Drape smoothly OVER the convex upper chest/lapel surface at every (u,v) so no dark jacket/shirt
+            # triangles can ever poke through the collar leaf in jagged notches.
+            y_surf = front_pt(q[0], q[2] - DZ, LAY['jacket'][0] + 0.0085)[1]
+            q[1] = min(q[1], y_surf)
+            # plump, smooth rolled cushion peaking gently in the upper-middle of the leaf
+            roll_prof = math.sin(math.pi * (v ** 0.85)) * (0.50 + 0.50 * math.sin(math.pi * u))
+            q[1] -= roll_m * roll_prof * (1.0 - 0.65 * w_end)
+            q[2] += 0.0025 * math.sin(math.pi * v) * (1.0 - 0.65 * w_end)
             row.append(q)
         P.append(row)
-    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=leaf_thick, out=(0, -1, 0.3), mirror=True)
+    grid(sh_, P, [[{'chest': 1.0} for _ in r] for r in P], thick=leaf_thick, out=(0, -1, 0.25), mirror=True)
 
     # ---- tie: a large plump Windsor knot with sculpted central dimple, neckband under the leaves, and broad blade
     tie = part('sal_tie')
@@ -876,9 +881,12 @@ def build_trunk_clothes():
         fy = front_pt(0.0, z, LAY['shirt'][0])[1]
         cfront = NECK_C - cry * (1.0 + cwide * max(0.0, 1.0 - (z + DZ - cbase) / (ctop - cbase)))
         y0 = min(fy, cfront) if z + DZ >= cbase - 0.015 else fy
-        # tuck the lower blade smoothly behind the waistcoat V-opening so it disappears cleanly into the vest
-        tuck = smooth((B['waistcoat']['vFromZ'] + 0.055 - z) / 0.040)
-        c = np.array([0.0, y0 - ry * (1.0 - 0.95 * tuck) - 0.001 + 0.0085 * tuck, z + DZ])
+        # tuck the lower blade cleanly BEHIND the waistcoat V-opening (waistcoat inner skin at LAY['waistcoat'][0]-thick=-0.012)
+        tuck = smooth((B['waistcoat']['vFromZ'] + 0.068 - z) / 0.052)
+        wc_inner_y = front_pt(0.0, z, LAY['waistcoat'][0] - LAY['waistcoat'][1] - 0.0022)[1]
+        y_free = y0 - ry - 0.001
+        y_tucked = wc_inner_y + ry
+        c = np.array([0.0, y_free * (1.0 - tuck) + y_tucked * tuck, z + DZ])
         cen.append(c)
         e_st = knot_e if is_knot else 2.6
         tie_st.append((z_raw, c, rx, ry, e_st, is_knot))
@@ -1507,6 +1515,57 @@ def make_objects():
                     col_attr.data[li].color = p.vc[me.loops[li].vertex_index]
         for poly in me.polygons:
             poly.use_smooth = True
+        me.update()
+        # Split normals cleanly at sharp cloth folds/hems (>65 deg) and ensure every exported triangle's
+        # corner normals agree with its geometric normal (inverted=0 in check_body_winding.py).
+        import bmesh as _bm
+        bm_n = _bm.new()
+        bm_n.from_mesh(me)
+        bm_n.edges.ensure_lookup_table()
+        bm_n.faces.ensure_lookup_table()
+        sharp_cut = math.radians(65.0)
+        for e in bm_n.edges:
+            if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > sharp_cut:
+                e.smooth = False
+        bm_n.to_mesh(me)
+        bm_n.free()
+        me.update()
+        # Check actual exported corner_normals per triangle of every polygon; flatten any polygon whose
+        # triangle(s) oppose their smoothed corner normals (and triangulate any non-planar quad whose
+        # sub-triangles still oppose the quad normal).
+        for _pass in range(2):
+            me.calc_loop_triangles()
+            cn = me.corner_normals
+            bad_polys = set()
+            for lt in me.loop_triangles:
+                l0, l1, l2 = lt.loops
+                v0 = me.vertices[me.loops[l0].vertex_index].co
+                v1 = me.vertices[me.loops[l1].vertex_index].co
+                v2 = me.vertices[me.loops[l2].vertex_index].co
+                gn = (v1 - v0).cross(v2 - v0)
+                if gn.length < 1e-12:
+                    continue
+                an = cn[l0].vector + cn[l1].vector + cn[l2].vector
+                if an.length > 1e-12 and gn.dot(an) <= 0.0:
+                    bad_polys.add(lt.polygon_index)
+            if not bad_polys:
+                break
+            if _pass == 0:
+                for pi in bad_polys:
+                    me.polygons[pi].use_smooth = False
+                me.update()
+            else:
+                bm_t = _bm.new()
+                bm_t.from_mesh(me)
+                bm_t.faces.ensure_lookup_table()
+                to_tri = [bm_t.faces[pi] for pi in sorted(bad_polys) if pi < len(bm_t.faces) and len(bm_t.faces[pi].verts) > 3]
+                if to_tri:
+                    res = _bm.ops.triangulate(bm_t, faces=to_tri)
+                    for f in res.get('faces', []):
+                        f.smooth = False
+                bm_t.to_mesh(me)
+                bm_t.free()
+                me.update()
         if isinstance(colour, str):                                      # the skin: one number, the head's (the lead, Dec 2, 2026)
             colour = look_colour(colour)
         me.materials.append(make_material(slot, to_linear(colour), use_vcol=bool(p.vc)))      # body.json holds screen values

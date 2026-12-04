@@ -134,7 +134,7 @@
       ],
       [
         1.12,
-        0.294,
+        0.306,
         0.142,
         0.18,
         -0.035,
@@ -142,7 +142,7 @@
       ],
       [
         1.17,
-        0.283,
+        0.302,
         0.135,
         0.16,
         -0.032,
@@ -150,7 +150,7 @@
       ],
       [
         1.21,
-        0.226,
+        0.242,
         0.136,
         0.147,
         -0.022,
@@ -249,22 +249,22 @@
     },
     "chestPocket": {
       "x": [
-        0.162,
-        0.228
+        0.15,
+        0.204
       ],
       "z": [
-        0.99,
-        1.012
+        0.988,
+        1.008
       ]
     },
     "square": {
       "x": [
-        0.168,
-        0.222
+        0.155,
+        0.199
       ],
       "z": [
-        1.0,
-        1.01
+        0.994,
+        1.006
       ],
       "peakM": 0.048,
       "peaks": 1
@@ -334,18 +334,18 @@
       "note": "tenth builder (M112 / Call 199): opens the front throat of the shirt collar band cleanly at +-halfDeg (matching leaf.innerTopX) and dips the front chest panel by frontDipM so shaded neck skin shows in a V between the collar leaves as on P1, leaving sides and back untouched"
     },
     "leaf": {
-      "innerTopX": 0.036,
-      "outerDeg": 74,
-      "closeFromDeg": 58,
-      "outerNote": "Call 239 (M147 pt 9a) + Call 245 (M154 pt 4): soft rolled collar leaves with long rounded points lying cleanly over the upper lapels and no bare neck-band rim peeking under the chin sides.",
-      "pointX": 0.126,
-      "pointZ": 1.09,
-      "innerX": 0.066,
-      "innerZ": 1.126,
+      "innerTopX": 0.032,
+      "outerDeg": 66,
+      "closeFromDeg": 52,
+      "outerNote": "Call 239 (M147 pt 9a) + Call 245 (M154 pt 4): smooth, plump, softly rolled collar leaves with broad rounded downward points draping cleanly onto the chest/lapels and no jagged tails.",
+      "pointX": 0.094,
+      "pointZ": 1.076,
+      "innerX": 0.044,
+      "innerZ": 1.116,
       "overLapelM": 0.002,
-      "rollM": 0.022,
-      "thickM": 0.006,
-      "outerTopX": 0.112
+      "rollM": 0.012,
+      "thickM": 0.0075,
+      "outerTopX": 0.104
     },
     "cuffRadiusM": 0.049,
     "cuffShowsM": 0.014
@@ -399,33 +399,33 @@
       ],
       [
         1.08,
-        0.026,
+        0.025,
         0.011
       ],
       [
-        1.062,
-        0.034,
+        1.058,
+        0.032,
         0.01
       ],
       [
-        1.028,
-        0.038,
-        0.009
+        1.032,
+        0.035,
+        0.0085
       ],
       [
-        1.022,
-        0.045,
-        0.013
+        1.008,
+        0.027,
+        0.0055
       ],
       [
-        0.992,
-        0.034,
-        0.005
+        0.99,
+        0.018,
+        0.0035
       ],
       [
         0.968,
-        0.014,
-        0.0025
+        0.011,
+        0.002
       ]
     ]
   },
@@ -512,40 +512,40 @@
       -0.991
     ],
     "sleeveR": [
-      0.102,
+      0.098,
       0.096,
       0.06
     ],
     "sleeveCapPad": {
-      "note": "Call 239 (M147 pt 3) + Call 243 (M152): continuous downward shoulder slope from neck through deltoid with smooth sleeve-head blend and no step.",
-      "power": 1.45,
+      "note": "Call 239 (M147 pt 3) + Call 245 (M154): continuous downward shoulder slope from neck through deltoid with smooth sleeve-head blend and no bulbous ridge.",
+      "power": 1.65,
       "profile": [
         [
-          -0.045,
+          -0.03,
           0.0
         ],
         [
-          -0.015,
-          0.01
+          0.0,
+          0.008
         ],
         [
-          0.022,
-          0.024
+          0.035,
+          0.019
         ],
         [
-          0.062,
-          0.029
+          0.075,
+          0.025
         ],
         [
-          0.105,
-          0.023
+          0.115,
+          0.020
         ],
         [
-          0.145,
-          0.012
+          0.155,
+          0.009
         ],
         [
-          0.175,
+          0.185,
           0.0
         ]
       ]
