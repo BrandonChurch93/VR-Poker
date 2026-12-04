@@ -1,0 +1,40 @@
+{
+  "commit": "2cf34252",
+  "clean_tree": true,
+  "render_script": "pipeline/heads/sal/render_m185_5a_proof.py + pipeline/heads/sal/compose_m185_5a_proof.py",
+  "files_rendered": [
+    "01_front_pair.png",
+    "02_side_profile.png",
+    "03_turns_30_50.png",
+    "04_jaw_open_corners.png",
+    "05_four_presets_vs_f1.png",
+    "blind_front_pair.png",
+    "blind_side_pair.png"
+  ],
+  "target_form_source": {
+    "mode": "glb",
+    "branch": "origin/agent/blender-look-alt",
+    "commit": "9d046bcd",
+    "glb_path": "/tmp/wt_alt_pass16/out/work/sal_alt/sal-head.film.glb",
+    "bytes": 8688352,
+    "sha256": "a20cd26c5a70504a73debf8835c29ec591972e41461449462064cb5a1846076d"
+  },
+  "p1_unstretched_size": [
+    600,
+    584,
+    8
+  ],
+  "side_front_mean_abs_px": 7.6,
+  "side_back_mean_abs_px": 21.37,
+  "side_front_80_322_px": 4.81,
+  "side_back_80_400_px": 4.55,
+  "sheets": [
+    "01_front_pair.png",
+    "02_side_profile.png",
+    "03_turns_30_50.png",
+    "04_jaw_open_corners.png",
+    "05_four_presets_vs_f1.png",
+    "blind_front_pair.png",
+    "blind_side_pair.png"
+  ]
+}
