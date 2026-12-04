@@ -10,7 +10,7 @@ import { watchFaceCard } from "./cards";
 import { helpOnWrist } from "./help";
 
 /** Left-wrist local placement seated directly on the wrist cuff edge beneath the folded help card's paper crease. */
-const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.025, 0.006);
+const WATCH_LOCAL_POS = new THREE.Vector3(-0.002, 0.025, -0.008);
 
 /** Procedural shaded pebble-leather texture with cream saddle stitching along both edges (deterministic, no DOM). */
 const makeStitchedLeatherTexture = (): THREE.DataTexture => {

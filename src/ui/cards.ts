@@ -252,8 +252,8 @@ export const helpCard = (args: {
   const gapY = Math.round(capPx * 0.36);
   const rulePx = Math.max(2, Math.round(capPx * 0.065));
 
-  const preColonGap = Math.round(capPx * 0.12);
-  const postColonGap = Math.round(capPx * 0.42);
+  const preColonGap = Math.round(capPx * 0.14);
+  const postColonGap = Math.round(capPx * 0.58);
   const colonW = measureText(":", capPx);
   const measureHelpLine = (line: string): number => {
     const colon = line.indexOf(":");

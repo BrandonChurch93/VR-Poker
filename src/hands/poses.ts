@@ -82,9 +82,9 @@ export const knockPose = (side: HandSide, c: ShowcaseConfig, at: Vec3, above: nu
   const k = pts.knuckles[1];
   return { p: [at[0] - k[0], c.seat.tableHeightM + above + drop, at[2] - k[2]], q, pinch: 0, curl: CURLS.knock };
 };
-/** The left wrist raised to the reading pose (~27 cm from the eyes), card square to the eye, level with the room, clear of every man's head. */
+/** The left wrist raised to the reading pose (~28 cm from the eyes), card square to the eye, level with the room, clear of every man's head. */
 export const watchPose = (_c: ShowcaseConfig, eyes: Vec3): HandPose => {
-  const p: Vec3 = [eyes[0] - 0.08, eyes[1] - 0.145, eyes[2] - 0.25];
+  const p: Vec3 = [eyes[0] - 0.08, eyes[1] - 0.145, eyes[2] - 0.285];
   const toEyes = norm(sub(eyes, p));
   const rawRight = cross([0, 1, 0], toEyes);
   const right = Math.hypot(rawRight[0], rawRight[1], rawRight[2]) > 1e-6 ? norm(rawRight) : ([1, 0, 0] as Vec3);

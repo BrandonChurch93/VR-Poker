@@ -61,7 +61,7 @@ export const ui = {
     /** The help card folds out over this many seconds, on the game clock. */
     foldSeconds: 0.25,
     /** Where the card's lower edge sits from the wrist, in the wrist's own space, in metres: directly at the watch's upper edge, attached by its own paper fold crease. */
-    cardOffsetM: [-0.02, 0.031, 0.006],
+    cardOffsetM: [-0.02, 0.031, -0.008],
   },
   help: {
     /** The watch card is read at the wrist: this far from the eyes, in metres (25 to 30 cm reading pose). */
