@@ -12,9 +12,9 @@ H=pipeline/heads/donnie
 W=out/work/donnie_head/proofs_$(git rev-parse --short HEAD)
 mkdir -p "$W" "$OUT"
 HEAD_BASE=public/assets/men/donnie-head
-$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views front,side,threequarter,blink_side,preset_neutral,preset_open_laugh --threads 2 > "$W/render_a.log" 2>&1 &
+$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views front,side,threequarter,blink_side,preset_neutral,preset_open_laugh,tongue_front,tongue_threequarter,tongue_side,mouth_smile --threads 2 > "$W/render_a.log" 2>&1 &
 A=$!
-$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views open_front,open_threequarter,blink_front,preset_scowl,preset_side_eye --threads 2 > "$W/render_b.log" 2>&1 &
+$B --background --python $H/render_proofs.py -- --head $HEAD_BASE.film --out "$W" --views open_front,open_threequarter,blink_front,preset_scowl,preset_side_eye,mouth_funnel,mouth_pucker,mouth_upperup,mouth_left,mouth_jawopen --threads 2 > "$W/render_b.log" 2>&1 &
 C=$!
 wait $A; wait $C
 python3 $H/compose_proofs.py --renders "$W" --sheets "$SHEETS" --out "$OUT"

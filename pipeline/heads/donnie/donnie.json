@@ -363,6 +363,11 @@
    112,
    62,
    56
+  ],
+  "lipInside": [
+   86,
+   38,
+   36
   ]
  },
  "paint": [
@@ -628,11 +633,13 @@
     "slantMm": 3.0
    },
    "follow": {
-    "patches": 1,
-    "blend": 1.0,
-    "steerToU": 0.7,
+    "patches": 3,
+    "blend": 0.6,
+    "steerToU": 0.75,
     "steerHalfSpanMm": 34,
-    "steerAboveMouthMm": 2.0
+    "steerAboveMouthMm": 2.0,
+    "evenRounds": 0,
+    "evenPower": 4.0
    }
   }
  },
@@ -1930,5 +1937,222 @@
   "fullZ": -73,
   "frontOfY": -5,
   "backMm": 5.0
+ },
+ "faceRelief": {
+  "note": "The marks in the clay of the face, written into the file as a normal map that rides the skin (so they stay on the surface when the face moves). px is [across, up] per tier. The skin is unrolled round an upright axis at y = axisYMm; the turn within frontDeg each side of straight ahead takes frontShare of the picture's width; zSpanMm is the height the picture covers. grain is [size of a lump in mm, its height in mm (root mean square)]. thumbs are shallow oval dishes with a soft rim; tools are short straight grooves; both are scattered by `seed`. creases are lines on the front view [x, z] in mm (z from the eye line, x to his left), carried straight back onto the skin; fromEye measures the line from the middle of the eye; both does the other side too. Nothing here moves a point of the head: the forms themselves (lid, fold, chin) are `sculpt`.",
+  "px": {
+   "film": [
+    1024,
+    1024
+   ],
+   "rough": [
+    512,
+    512
+   ]
+  },
+  "axisYMm": 75.0,
+  "zSpanMm": [
+   -225.0,
+   160.0
+  ],
+  "frontDeg": 100.0,
+  "frontShare": 0.8,
+  "nominalRadiusMm": 115.0,
+  "strength": 1.0,
+  "jpegQuality": 85,
+  "seed": 11,
+  "grain": [
+   [
+    1.2,
+    0.048
+   ],
+   [
+    3.2,
+    0.02
+   ],
+   [
+    14.0,
+    0.05
+   ]
+  ],
+  "thumbs": {
+   "count": 44,
+   "sizeMm": [
+    11,
+    22
+   ],
+   "deepMm": 0.16,
+   "rimMm": 0.04
+  },
+  "tools": {
+   "count": 36,
+   "lengthMm": [
+    6,
+    24
+   ],
+   "widthMm": 0.8,
+   "deepMm": 0.12
+  },
+  "creases": [
+   {
+    "what": "fold of the upper lid",
+    "fromEye": true,
+    "both": true,
+    "line": [
+     [
+      -19,
+      7
+     ],
+     [
+      -12,
+      13.5
+     ],
+     [
+      -2,
+      16.5
+     ],
+     [
+      9,
+      15
+     ],
+     [
+      19,
+      9.5
+     ]
+    ],
+    "widthMm": 1.2,
+    "deepMm": 1.0
+   },
+   {
+    "what": "line under the lower lid",
+    "fromEye": true,
+    "both": true,
+    "line": [
+     [
+      -17,
+      -9
+     ],
+     [
+      -8,
+      -14
+     ],
+     [
+      2,
+      -15.5
+     ],
+     [
+      12,
+      -13.5
+     ],
+     [
+      19,
+      -9
+     ]
+    ],
+    "widthMm": 1.5,
+    "deepMm": 0.6
+   },
+   {
+    "what": "fold from the wing of the nose down past the corner of the mouth",
+    "both": true,
+    "line": [
+     [
+      33,
+      -40
+     ],
+     [
+      38,
+      -52
+     ],
+     [
+      46,
+      -68
+     ],
+     [
+      55,
+      -84
+     ],
+     [
+      60,
+      -97
+     ]
+    ],
+    "widthMm": 3.4,
+    "deepMm": 1.7,
+    "fadeEndsMm": 10
+   },
+   {
+    "what": "line of the second chin",
+    "line": [
+     [
+      -58,
+      -152
+     ],
+     [
+      -40,
+      -161
+     ],
+     [
+      -20,
+      -166
+     ],
+     [
+      0,
+      -168
+     ],
+     [
+      20,
+      -166
+     ],
+     [
+      40,
+      -161
+     ],
+     [
+      58,
+      -152
+     ]
+    ],
+    "widthMm": 2.8,
+    "deepMm": 1.5,
+    "fadeEndsMm": 14
+   },
+   {
+    "what": "dip under the lower lip",
+    "line": [
+     [
+      -16,
+      -112
+     ],
+     [
+      0,
+      -114
+     ],
+     [
+      16,
+      -112
+     ]
+    ],
+    "widthMm": 3.5,
+    "deepMm": 0.7,
+    "fadeEndsMm": 8
+   }
+  ]
+ },
+ "insideOfLips": {
+  "note": "skin of the lips that lies inside the mouth is painted `colour` (not the lining's own colour, so the measure that tells lining from skin still counts it as skin). A point is inside when a line from it straight out to the front meets skin within withinMm; the paint comes in over overMm of that skin's thickness from fromMm.",
+  "box": {
+   "xHalf": 70,
+   "z": [
+    -135,
+    -65
+   ],
+   "yBehind": 0
+  },
+  "colour": "lipInside",
+  "startMm": 0.4,
+  "withinMm": 45,
+  "fromMm": 0.6,
+  "overMm": 2.5
  }
 }

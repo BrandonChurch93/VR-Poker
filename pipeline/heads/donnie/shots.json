@@ -1,5 +1,5 @@
 {
- "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side. A view with `preset` takes its shapes from donnie.json presets; the eyeballs are turned by its eyeLook shares as the page turns them.",
+ "note": "The proof pictures: what is in them and how they are lit. Lengths in the names. frameMm is [width, height] of the picture at the eyes; centreMm [to the picture's right, up] is where the middle of the picture sits from the point between the eyes; turnDeg is where the camera stands, 0 in front of him, 90 at his left side. A view with `preset` takes its shapes from donnie.json presets; the eyeballs are turned by its eyeLook shares as the page turns them. The render adds nothing to the head that its file does not hold: no bump, no change of roughness. One lamp (`light`) and an even sky (`skyStrength`) light every view; the lamp turns with the camera (followsCamera 1) so each view is lit from the same side of the lens.",
  "body": "public/assets/men/donnie-body.film.glb",
  "samples": 72,
  "pxPerMm": 2.0,
@@ -14,33 +14,6 @@
   "turnDeg": 18,
   "riseDeg": 22,
   "followsCamera": 1.0
- },
- "clay": {
-  "donnie_clay_face": {
-   "roughness": 0.86,
-   "specular": 0.22,
-   "bumpMm": 0.7,
-   "bumpScale": 90
-  },
-  "donnie_clay_hair": {
-   "roughness": 0.68,
-   "specular": 0.35,
-   "bumpMm": 0,
-   "bumpScale": 160
-  },
-  "donnie_clay_mouth": {
-   "roughness": 0.6,
-   "specular": 0.3
-  },
-  "donnie_clay_teeth": {
-   "roughness": 0.45,
-   "specular": 0.4
-  },
-  "donnie_clay_eye": {
-   "roughness": 0.1,
-   "specular": 0.5,
-   "coat": 1.0
-  }
  },
  "views": {
   "front": {
@@ -181,6 +154,134 @@
     -45
    ],
    "preset": "sceptical side-eye"
+  },
+  "tongue_front": {
+   "turnDeg": 0,
+   "shapes": {
+    "tongueOut": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "tongue_threequarter": {
+   "turnDeg": 38,
+   "shapes": {
+    "tongueOut": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "tongue_side": {
+   "turnDeg": 90,
+   "shapes": {
+    "tongueOut": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    60,
+    -85
+   ]
+  },
+  "mouth_smile": {
+   "turnDeg": 20,
+   "shapes": {
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "mouth_funnel": {
+   "turnDeg": 20,
+   "shapes": {
+    "mouthFunnel": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "mouth_pucker": {
+   "turnDeg": 20,
+   "shapes": {
+    "mouthPucker": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "mouth_upperup": {
+   "turnDeg": 20,
+   "shapes": {
+    "mouthUpperUpLeft": 1,
+    "mouthUpperUpRight": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "mouth_left": {
+   "turnDeg": 0,
+   "shapes": {
+    "mouthLeft": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
+  },
+  "mouth_jawopen": {
+   "turnDeg": 20,
+   "shapes": {
+    "jawOpen": 1
+   },
+   "frameMm": [
+    230,
+    190
+   ],
+   "centreMm": [
+    0,
+    -85
+   ]
   }
  }
 }

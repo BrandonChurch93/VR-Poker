@@ -68,7 +68,9 @@
   "side_vs_P3": "left: the render; right: the sheet's profile",
   "threequarter": "the render alone",
   "open_and_blink": "top: jawOpen at 1, front and three-quarter; bottom: both eyeBlink shapes at 1, front and side",
-  "presets_vs_F3": "top row: four renders; bottom row: the sheet's four panels, each under its render"
+  "presets_vs_F3": "top row: four renders; bottom row: the sheet's four panels, each under its render",
+  "tongue_out": "tongueOut at 1: front, three-quarter, side",
+  "mouth_shapes": "top: mouthSmileLeft+Right at 1, mouthFunnel at 1, mouthPucker at 1; bottom: mouthUpperUpLeft+Right at 1, mouthLeft at 1, jawOpen at 1"
  },
  "compose": {
   "front_vs_F3": [
@@ -110,6 +112,25 @@
     "panel:F3_laugh@preset_open_laugh",
     "panel:F3_scowl@preset_scowl",
     "panel:F3_side_eye@preset_side_eye"
+   ]
+  ],
+  "tongue_out": [
+   [
+    "tongue_front",
+    "tongue_threequarter",
+    "tongue_side"
+   ]
+  ],
+  "mouth_shapes": [
+   [
+    "mouth_smile",
+    "mouth_funnel",
+    "mouth_pucker"
+   ],
+   [
+    "mouth_upperup",
+    "mouth_left",
+    "mouth_jawopen"
    ]
   ]
  }

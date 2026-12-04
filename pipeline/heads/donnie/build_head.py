@@ -657,6 +657,23 @@ def skin_colours(core):
             cc = c * np.array([sgn, 1, 1])
             w = np.exp(-0.5 * (((P[sk] - cc) / r) ** 2).sum(1)) * lobe["strength"]
             C[sk] = C[sk] * (1 - w[:, None]) + np.array(COL[lobe["colour"]])[None] * w[:, None]
+    # the skin of the lips runs on round into the mouth; with the jaw open that inner skin is a wall of the mouth and
+    # is as dark as the rest of it. A point of skin is inside if, looking straight out to the front from it, there is
+    # skin in the way (the lip itself).
+    ins = D["insideOfLips"]
+    bx = ins["box"]
+    tris = np.array([t for t in tris_of(core["polys"]) if part[t[0]] == "skin" and part[t[1]] == "skin" and part[t[2]] == "skin"])
+    bvh = BVHTree.FromPolygons([Vector(p) for p in P], [tuple(int(i) for i in t) for t in tris])
+    cand = sk[(np.abs(P[sk, 0]) < bx["xHalf"]) & (P[sk, 2] > bx["z"][0]) & (P[sk, 2] < bx["z"][1]) & (P[sk, 1] < bx["yBehind"])]
+    dark = np.array(COL[ins["colour"]])
+    n_in = 0
+    for i in cand:
+        hit, n, fi, dist = bvh.ray_cast(Vector((P[i, 0], P[i, 1] - ins["startMm"], P[i, 2])), Vector((0, -1, 0)), ins["withinMm"])
+        if hit is not None:
+            w = smooth01((dist - ins["fromMm"]) / ins["overMm"])
+            C[i] = C[i] * (1 - w) + dark * w
+            n_in += w > 0.5
+    core["fitted"]["skinPointsInsideTheLipsPaintedDark"] = int(n_in)
     return C
 
 
@@ -797,21 +814,21 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
 def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
     """A piece of clay stuck on skin that stretches under it (the mustache on the upper lip). Stuck point by
     point it would stretch with the lip; held as one stiff lump it would slide where the lip stretches. It is
-    cut, in thought, into `patches` overlapping lengths along each half; in every shape each length is moved as
+    cut, in thought, into `patches` overlapping lengths from one end to the other; in every shape each length is moved as
     a stiff body (a turn and a step, no change of size) to where the skin under it went, as nearly as a stiff
-    body can, and each point takes a smooth mix of the lengths beside it. One length a half = no stretch at all
-    and the most slide; many = less slide, more stretch. Only the points over the upper lip steer; the ends
+    body can, and each point takes a smooth mix of the lengths beside it. One length = no stretch at all and the
+    most slide; many = less slide, more stretch. Only the points over the upper lip steer; the ends
     that hang past the corners of the mouth go with the last length."""
     f = spec["follow"]
     tri = np.array([b[0] for b in binds]); w = np.array([b[1] for b in binds])
     under = (skin.P[tri] * w[:, :, None]).sum(1)
     steer = ((np.abs(under[:, 0]) <= f["steerHalfSpanMm"]) & (under[:, 2] > D["mouthLineMm"] + f["steerAboveMouthMm"])).astype(float) + 1e-4
     per = nu * nv
-    halves = len(V) // per
-    u = (np.arange(len(V)) % per) // nv / (nu - 1.0)            # 0 at the parting, 1 at the hanging end
-    half = np.arange(len(V)) // per
+    # where each point lies along the piece: 0 at the parting, +1 at the end of the first half, -1 at the end of its twin.
+    # The lengths run across the parting, so the two halves never come apart there.
+    u = (np.arange(len(V)) % per) // nv / (nu - 1.0) * np.where(np.arange(len(V)) // per == 0, 1.0, -1.0)
     K = f["patches"]
-    cen = np.linspace(0, f["steerToU"], K) if K > 1 else np.array([0.0])
+    cen = np.linspace(-f["steerToU"], f["steerToU"], K) if K > 1 else np.array([0.0])
     sig = f["blend"] * (cen[1] - cen[0]) if K > 1 else 1.0
     Wk = np.exp(-0.5 * ((u[:, None] - cen[None, :]) / sig) ** 2) if K > 1 else np.ones((len(V), 1))
     Wk /= Wk.sum(1, keepdims=True)
@@ -823,22 +840,15 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
             continue
         T = V + g
         X = np.zeros_like(V)
-        for h in range(halves):
-            m = half == h
-            for k in range(K):
-                w0 = steer[m] * Wfit[m, k]
-                ww = w0 / w0.sum()
-                for it in range(1 + f.get("evenRounds", 0)):         # then lean on the points left furthest behind, so the worst slide is the least it can be
-                    a, b = (V[m] * ww[:, None]).sum(0), (T[m] * ww[:, None]).sum(0)
-                    H = ((V[m] - a) * ww[:, None]).T @ (T[m] - b)
-                    U, S, Vt = np.linalg.svd(H)
-                    sgn = np.sign(np.linalg.det(Vt.T @ U.T))
-                    R = Vt.T @ np.diag([1, 1, sgn]) @ U.T
-                    Y = (V[m] - a) @ R.T + b
-                    res = np.linalg.norm(Y - T[m], axis=1)
-                    ww = w0 * (res + 1e-3 * (res.max() + 1e-9)) ** f.get("evenPower", 4.0)
-                    ww = ww / ww.sum()
-                X[m] += Wk[m, k][:, None] * Y
+        for k in range(K):
+            ww = steer * Wfit[:, k]
+            ww = ww / ww.sum()
+            a, b = (V * ww[:, None]).sum(0), (T * ww[:, None]).sum(0)
+            H = ((V - a) * ww[:, None]).T @ (T - b)
+            U, S, Vt = np.linalg.svd(H)
+            sgn = np.sign(np.linalg.det(Vt.T @ U.T))
+            R = Vt.T @ np.diag([1, 1, sgn]) @ U.T
+            X += Wk[:, k][:, None] * ((V - a) @ R.T + b)
         o = X - V
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
@@ -914,6 +924,112 @@ def strand_picture(path, px=512):
     img.filepath_raw = path; img.file_format = "PNG"; img.save()
     img.colorspace_settings.name = "Non-Color"
     return img
+
+
+class FaceRelief:
+    """The marks in the clay of the face, kept in the file as a normal map that rides the skin: the grain, the dents
+    of thumbs and the strokes of a tool, and the creases (lid fold, lower lid, nose to mouth, second chin). The skin
+    is unrolled round an upright axis through the head; the front half-and-more of the turn (the face and ears) gets
+    most of the picture's width, the back, which the hair covers, the rest."""
+
+    def __init__(self, skin, eyeC, path, tier):
+        fr = D["faceRelief"]
+        self.fr = fr
+        self.W, self.H = fr["px"][tier]
+        self.yc = fr["axisYMm"]; self.z0, self.z1 = fr["zSpanMm"]
+        self.front = math.radians(fr["frontDeg"]); self.share = fr["frontShare"]
+        self.mm_u = self.front * 2 * fr["nominalRadiusMm"] / (self.share * self.W)      # one picture point, in mm, on the face
+        self.mm_v = (self.z1 - self.z0) / self.H
+        h = self.height(skin, eyeC)
+        du = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * self.mm_u)
+        dv = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * self.mm_v)
+        n = np.stack([-du, -dv, np.ones_like(h)], -1)
+        n /= np.linalg.norm(n, axis=-1, keepdims=True)
+        img = bpy.data.images.new("donnie_face_marks", self.W, self.H, alpha=False, is_data=True)
+        rgba = np.ones((self.H, self.W, 4), np.float32); rgba[..., :3] = n * 0.5 + 0.5
+        img.pixels.foreach_set(rgba.ravel())
+        img.filepath_raw = path; img.file_format = "JPEG"; img.save(quality=fr["jpegQuality"])
+        img.colorspace_settings.name = "Non-Color"
+        self.image = img
+        self.steepest = float(np.degrees(np.arctan(np.hypot(du, dv).max())))
+
+    def uv(self, Pm):
+        th = np.arctan2(Pm[:, 0], -(Pm[:, 1] - self.yc))                 # 0 straight ahead, plus toward his left
+        a = np.abs(th)
+        f = np.where(a <= self.front, a / self.front * self.share / 2,
+                     self.share / 2 + (a - self.front) / (math.pi - self.front) * (1 - self.share) / 2)
+        return np.stack([0.5 + np.sign(th) * f, (Pm[:, 2] - self.z0) / (self.z1 - self.z0)], 1)
+
+    def height(self, skin, eyeC):
+        fr, W, H = self.fr, self.W, self.H
+        rng = np.random.default_rng(fr["seed"])
+        fu = np.fft.fftfreq(W, d=self.mm_u)[None, :]; fv = np.fft.fftfreq(H, d=self.mm_v)[:, None]
+        k = np.hypot(fu, fv)
+        h = np.zeros((H, W))
+        for size, rms in fr["grain"]:                                  # lumps of one size: noise kept in a band round 1/size
+            spec = np.fft.fft2(rng.standard_normal((H, W))) * np.exp(-0.5 * ((k - 1.0 / size) * size / 0.45) ** 2)
+            g = np.real(np.fft.ifft2(spec))
+            h += g / g.std() * rms
+        ys, xs = np.mgrid[0:H, 0:W]
+
+        def stamp(cu, cv, half_u, half_v, fn):
+            """fn(du_mm, dv_mm) -> height, laid on a window round (cu, cv) in picture points; wraps round the turn."""
+            a0, a1 = int(cu - half_u), int(cu + half_u) + 1; b0, b1 = max(int(cv - half_v), 0), min(int(cv + half_v) + 1, H)
+            if b1 <= b0:
+                return
+            xx = np.arange(a0, a1); yy = np.arange(b0, b1)
+            X, Y = np.meshgrid((xx - cu) * self.mm_u, (yy - cv) * self.mm_v)
+            return yy[:, None], (xx % W)[None, :], fn(X, Y)
+        th = fr["thumbs"]
+        for _ in range(th["count"]):                                   # a thumb pressed in: a shallow oval dish with a soft rim
+            cu = rng.uniform(0.5 - self.share / 2, 0.5 + self.share / 2) * W; cv = rng.uniform(0.05, 0.95) * H
+            a = rng.uniform(*th["sizeMm"]) / 2; b = a * rng.uniform(0.6, 0.9); ang = rng.uniform(0, math.pi)
+            def dish(X, Y, a=a, b=b, ang=ang):
+                xr = X * math.cos(ang) + Y * math.sin(ang); yr = -X * math.sin(ang) + Y * math.cos(ang)
+                r = np.sqrt((xr / a) ** 2 + (yr / b) ** 2)
+                return -th["deepMm"] * np.exp(-0.5 * (r / 0.55) ** 2) + th["rimMm"] * np.exp(-0.5 * ((r - 1.0) / 0.22) ** 2)
+            got = stamp(cu, cv, 1.6 * a / self.mm_u, 1.6 * a / self.mm_v, dish)
+            if got:
+                h[got[0], got[1]] += got[2]
+        tl = fr["tools"]
+        for _ in range(tl["count"]):                                   # the stroke of a tool: a short straight groove, deepest in its middle
+            cu = rng.uniform(0.5 - self.share / 2, 0.5 + self.share / 2) * W; cv = rng.uniform(0.05, 0.95) * H
+            L = rng.uniform(*tl["lengthMm"]) / 2; ang = rng.uniform(0, math.pi)
+            def stroke(X, Y, L=L, ang=ang):
+                xr = X * math.cos(ang) + Y * math.sin(ang); yr = -X * math.sin(ang) + Y * math.cos(ang)
+                return -tl["deepMm"] * np.exp(-0.5 * (yr / tl["widthMm"]) ** 2) * np.clip(1 - (xr / L) ** 2, 0, 1)
+            got = stamp(cu, cv, 1.1 * L / self.mm_u, 1.1 * L / self.mm_v, stroke)
+            if got:
+                h[got[0], got[1]] += got[2]
+        # creases, drawn on the front view and carried onto the skin: each a groove along a line, never deeper where two cross
+        groove = np.zeros((H, W))
+        self.creases = []
+        for cr in fr["creases"]:
+            for sgn in ((1, -1) if cr.get("both") else (1,)):
+                line = np.array(cr["line"], float)
+                if cr.get("fromEye"):
+                    line = line + np.array([eyeC[0][0], eyeC[0][2]])
+                line = line * np.array([sgn, 1])
+                seg = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+                tt = np.arange(0, seg[-1], 0.3)
+                lx, lz = np.interp(tt, seg, line[:, 0]), np.interp(tt, seg, line[:, 1])
+                ends = np.clip(np.minimum(tt, seg[-1] - tt) / cr.get("fadeEndsMm", 4.0), 0, 1)
+                laid = 0
+                for x, z, e in zip(lx, lz, ends):
+                    hit, n_, fi = skin.from_front(x, z)
+                    if hit is None:
+                        continue
+                    laid += 1
+                    c = self.uv(hit[None])[0]
+                    rr = max(math.hypot(hit[0], hit[1] - self.yc), 30.0)
+                    mmu = self.mm_u * rr / fr["nominalRadiusMm"]         # one picture point across, in mm, at this place
+                    wdt = cr["widthMm"]
+                    got = stamp(c[0] * W, c[1] * H, 3 * wdt / mmu, 3 * wdt / self.mm_v,
+                                lambda X, Y, k_=mmu / self.mm_u, wdt=wdt, e=e: cr["deepMm"] * e * np.exp(-0.5 * ((X * k_) ** 2 + Y ** 2) / wdt ** 2))
+                    if got:
+                        groove[got[0], got[1]] = np.maximum(groove[got[0], got[1]], got[2])
+                self.creases.append(dict(what=cr["what"], side=int(sgn), lengthMm=round(float(seg[-1]), 1), placesLaid=laid, deepMm=cr["deepMm"], widthMm=cr["widthMm"]))
+        return h - groove
 
 
 def lay_uv(ob, corners):
@@ -1377,7 +1493,8 @@ def build(tier, out_dir, core, record):
     C = skin_colours(core)
     skin = Skin(core)
     strands = strand_picture(os.path.join(out_dir, f"donnie-hair-strands.{tier}.png"), D["hair"]["strandPicture"]["px"][tier])
-    mats = dict(face=material("donnie_clay_face", 0.86), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
+    marks = FaceRelief(skin, core["eyeC"], os.path.join(out_dir, f"donnie-face-marks.{tier}.jpg"), tier)
+    mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"]), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"]), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", 0.12, coat=1.0))
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
@@ -1394,6 +1511,14 @@ def build(tier, out_dir, core, record):
     # the head: skin and the mouth's dark inside in one mesh; it carries all 67 names
     idx, f, sh = sub(["skin", "mouth_interior"])
     head = make_object("head", P[idx], f, C[idx], mats["face"], sh, root)
+    huv_pt = marks.uv(P[idx])
+    corners = []
+    for poly in f:                                              # a face that crosses the join at the back keeps to one side of it
+        c = huv_pt[list(poly)].copy()
+        if c[:, 0].max() - c[:, 0].min() > 0.5:
+            c[c[:, 0] < 0.5, 0] += 1.0
+        corners.append([tuple(q) for q in c])
+    lay_uv(head, corners)
     head["eyeTurnDegrees"] = TPL["eyeTurnDegrees"]
     head["blinkShutAt"] = {"left": 1.0, "right": 1.0}
     decimate(head, tp["skinRatio"])

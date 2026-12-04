@@ -36,35 +36,16 @@ def commit():
     return head, len(dirty)
 
 
-def clay(mat, spec):
-    """the page reads the colour from the points; here the same colour is wired in by hand, with the clay's own finish."""
-    mat.use_nodes = True
+def colour_from_points(mat):
+    """The page reads the colour from the points of the mesh; the importer here does not, so the same colour is
+    wired to the base colour by hand. Nothing else is touched: roughness, the normal map and every other number
+    of the material are the file's own, and nothing is added that the file does not hold."""
     nt = mat.node_tree
     bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
     for l in list(bsdf.inputs["Base Color"].links):
         nt.links.remove(l)
     att = nt.nodes.new("ShaderNodeVertexColor")
     nt.links.new(att.outputs["Color"], bsdf.inputs["Base Color"])
-    bsdf.inputs["Roughness"].default_value = spec["roughness"]
-    bsdf.inputs["Subsurface Weight"].default_value = 0.0
-    if "Coat Weight" in bsdf.inputs:
-        bsdf.inputs["Coat Weight"].default_value = spec.get("coat", 0.0)
-        bsdf.inputs["Coat Roughness"].default_value = 0.08
-    if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = spec.get("specular", 0.5)
-    if bsdf.inputs["Normal"].is_linked:
-        return                                                       # the file's own normal map stays as it is
-    if spec.get("bumpMm"):
-        tex = nt.nodes.new("ShaderNodeTexNoise")
-        tex.inputs["Scale"].default_value = spec["bumpScale"]
-        tex.inputs["Detail"].default_value = 3.0
-        co = nt.nodes.new("ShaderNodeTexCoord")
-        nt.links.new(co.outputs["Object"], tex.inputs["Vector"])
-        bump = nt.nodes.new("ShaderNodeBump")
-        bump.inputs["Strength"].default_value = 1.0
-        bump.inputs["Distance"].default_value = spec["bumpMm"] / 1000.0
-        nt.links.new(tex.outputs["Fac"], bump.inputs["Height"])
-        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
 
 def main():
@@ -89,10 +70,9 @@ def main():
     root.matrix_world = M @ root.matrix_local.copy()      # the file's own step forward is kept, as on the page
     M = root.matrix_world.copy()
     bpy.context.view_layer.update()
-    for mat in bpy.data.materials:
-        key = mat.name.split(".")[0]
-        if key in SHOTS["clay"]:
-            clay(mat, SHOTS["clay"][key])
+    head_mats = {m.material for o in new if o.type == "MESH" for m in o.material_slots if m.material}
+    for mat in head_mats:
+        colour_from_points(mat)
     for o in new:
         if o.type == "MESH":
             for p in o.data.polygons:
@@ -196,7 +176,9 @@ def main():
         rec = dict(view=name, file=name + ".png", commit=head_sha, changes=dirty, commitLabel=head_sha + ("" if dirty == 0 else f"+{dirty}changes"),
                    head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=scn.cycles.samples, pxPerMm=px,
                    eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
-                   blender=bpy.app.version_string)
+                   blender=bpy.app.version_string,
+                   light=dict(SHOTS["light"], kind="one soft round lamp", skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"]),
+                   addedAtRender="nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour, as the page reads it")
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
         print("RENDERED", name, rec["commitLabel"])
 
