@@ -327,20 +327,20 @@
     },
     "facingNote": "the shirt's cloth from the collar band out to the inside of the jacket's collar, round the sides and the back of the neck: it closes the ring between the two collars (HANDOVER A.3 point 9). belowRimM: its inner edge lies this far under the rim of the shirt's band; jacketBelowRimM: its outer edge this far under the rim of the jacket's collar; underTheJacketM: and this far inside that collar's inner skin",
     "collarOpen": {
-      "halfDeg": 20,
+      "halfDeg": 18,
       "dipM": 0.010,
       "frontDipM": 0.036,
-      "note": "M192 pass 25: snugly wraps the collar stand to +-20 deg so only V1's small shadowed throat V shows above the raised knot, and tucks the front shirt opening cleanly behind the raised knot with zero horizontal cream seam in rest, sip.3, or ask-for-cards.2."
+      "note": "M192 pass 26: snugly wraps the collar stand to +-18 deg so the raised four-in-hand knot meets the underside of the chin cleanly with zero open dark throat gap and zero horizontal cream seam."
     },
     "leaf": {
-      "innerTopX": 0.028,
+      "innerTopX": 0.027,
       "outerDeg": 72,
       "closeFromDeg": 62,
-      "outerNote": "M192 pass 25: soft, full, continuously folded dress-shirt collar leaves wrapping snugly from +-13 deg to 72 deg with clean vertical outer fall and C2-rounded triangular points resting softly on the chest/lapel edge.",
+      "outerNote": "M192 pass 26: softly folded dress-shirt collar leaves with rounded inner corners folding smoothly over the raised tie neckbands and C2-rounded triangular points resting on the chest/lapel edge.",
       "pointX": 0.118,
       "pointZ": 1.084,
-      "innerX": 0.080,
-      "innerZ": 1.102,
+      "innerX": 0.078,
+      "innerZ": 1.106,
       "overLapelM": 0.002,
       "rollM": 0.016,
       "thickM": 0.0072,
@@ -350,55 +350,65 @@
     "cuffShowsM": 0.018
   },
   "tie": {
-    "knotFromZ": 1.148,
-    "knotNote": "M192 pass 25: raised trapezoidal plum-silk Windsor knot tucked cleanly into the collar V at V1 height with pinched shadowed top (no flat cap in any pose), sculpted diagonal wrap, lower waist keeper, crisp center blade dimple, smooth V-angled neckbands tucked under the folded collar leaves, and subtle plum-silk sheen (roughness 0.46).",
-    "knotSquareness": 2.1,
+    "knotFromZ": 1.156,
+    "knotNote": "M192 pass 26: raised cool plum-aubergine four-in-hand silk knot tucked cleanly into the collar V to close the throat gap, tapered smoothly directly into the pleated blade dimple (no horizontal pinch ring), with tucked low-specular top and smooth V-angled neckbands.",
+    "knotSquareness": 1.80,
     "neckband": {
-      "fromDeg": 10,
+      "fromDeg": 9,
       "toDeg": 44,
       "heightM": 0.032,
-      "thickM": 0.0074
+      "thickM": 0.0070
     },
     "bodyColour": [
-      0.54,
-      0.21,
-      0.32
+      0.50,
+      0.24,
+      0.41
     ],
     "dimple": {
       "zMin": 0.940,
-      "zMax": 1.070,
-      "depthM": 0.016,
+      "zMax": 1.126,
+      "depthM": 0.0165,
       "halfWidthM": 0.0078
     },
     "stations": [
       [
-        1.196,
-        0.006,
+        1.213,
+        0.008,
         0.004
       ],
       [
-        1.190,
-        0.034,
+        1.207,
+        0.031,
+        0.015
+      ],
+      [
+        1.193,
+        0.031,
         0.019
       ],
       [
-        1.178,
-        0.031,
-        0.021
-      ],
-      [
-        1.164,
+        1.176,
         0.023,
-        0.018
+        0.017
       ],
       [
-        1.150,
-        0.016,
+        1.158,
+        0.0155,
+        0.0135
+      ],
+      [
+        1.124,
+        0.0165,
         0.014
       ],
       [
+        1.092,
+        0.021,
+        0.0145
+      ],
+      [
         1.064,
-        0.019,
+        0.026,
         0.015
       ],
       [
@@ -699,18 +709,18 @@
       "sal_cloth_shirt",
       "cream cotton shirt: front, collar band, two collar leaves, two cuffs",
       [
-        0.86,
-        0.8,
-        0.64
+        0.93,
+        0.87,
+        0.78
       ]
     ],
     "sal_tie": [
       "sal_cloth_tie",
-      "deep plum-burgundy silk tie: large knot with dimple and blade",
+      "deep plum-aubergine silk tie: four-in-hand knot with dimple and blade",
       [
-        0.52,
-        0.22,
-        0.34
+        0.46,
+        0.23,
+        0.39
       ]
     ],
     "sal_waistcoat": [
