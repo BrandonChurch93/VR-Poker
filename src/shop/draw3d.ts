@@ -78,6 +78,27 @@ export const houseCardUvToWorldPoint = (
   return houseCardUvToLocalPoint(u, v, target).applyMatrix4(cardMesh.matrixWorld);
 };
 
+const isFiniteVec3 = (v: THREE.Vector3): boolean =>
+  Number.isFinite(v.x) && Number.isFinite(v.y) && Number.isFinite(v.z);
+
+const isValidRaycaster = (raycaster: THREE.Raycaster): boolean => {
+  if (!raycaster || !raycaster.ray) return false;
+  const { origin, direction } = raycaster.ray;
+  if (!isFiniteVec3(origin) || !isFiniteVec3(direction)) return false;
+  if (direction.lengthSq() <= 1e-12) return false;
+  if (Number.isNaN(raycaster.near) || Number.isNaN(raycaster.far)) return false;
+  return true;
+};
+
+const isObjectChainVisible = (obj: THREE.Object3D): boolean => {
+  let cur: THREE.Object3D | null = obj;
+  while (cur) {
+    if (!cur.visible) return false;
+    cur = cur.parent;
+  }
+  return true;
+};
+
 /**
  * Raycasts a Three.js `Raycaster` against the 3D house card mesh in its current world pose
  * (felt-rest, open-on-felt, or held-in-hand) and resolves the hit UV via `hitTestHouseCardUv`.
@@ -88,16 +109,27 @@ export const raycastHouseCard = (
   state: Readonly<HouseCardState>,
   cfg: ShowcaseConfig = defaultConfig,
 ): HouseCardRaycastResult => {
-  if (!cardMesh.visible) {
+  if (
+    !cardMesh ||
+    !cardMesh.parent ||
+    !isObjectChainVisible(cardMesh) ||
+    !cardMesh.geometry?.attributes?.position ||
+    !isValidRaycaster(raycaster)
+  ) {
     return { kind: "none", hitMesh: false };
   }
   cardMesh.updateMatrixWorld(true);
   const hits = raycaster.intersectObject(cardMesh, false);
   const first = hits[0];
-  if (!first) {
+  if (!first || !Number.isFinite(first.distance) || !isFiniteVec3(first.point)) {
     return { kind: "none", hitMesh: false };
   }
-  if (first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX || !first.uv) {
+  if (
+    first.face?.materialIndex !== HOUSE_CARD_FACE_MATERIAL_INDEX ||
+    !first.uv ||
+    !Number.isFinite(first.uv.x) ||
+    !Number.isFinite(first.uv.y)
+  ) {
     return {
       kind: "none",
       hitMesh: true,
@@ -1239,6 +1271,8 @@ export const buildShopScene = (
 
   // Card mesh: top face (+Y) carries the printed menu texture; sides & bottom are card stock.
   const cardGeo = new THREE.BoxGeometry(CARD_WIDTH_M, CARD_THICKNESS_M, CARD_HEIGHT_M);
+  cardGeo.computeBoundingBox();
+  cardGeo.computeBoundingSphere();
   const cardMesh = new THREE.Mesh(cardGeo, [
     cardEdgeMat,
     cardEdgeMat,
@@ -1275,8 +1309,11 @@ export const buildShopScene = (
     propsGroup.visible = false;
 
     // Lit PBR green-felt presentation tray with walnut trim (clears unlit stand-in ashtray/pot/dice and receives Join 37 shadows).
+    const trayWoodGeo = new THREE.BoxGeometry(0.58, 0.034, 0.36);
+    trayWoodGeo.computeBoundingBox();
+    trayWoodGeo.computeBoundingSphere();
     trayWoodMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.58, 0.034, 0.36),
+      trayWoodGeo,
       new THREE.MeshStandardMaterial({ color: 0x3a2416, roughness: 0.78, metalness: 0.0 }),
     );
     trayWoodMesh.position.set(0, TABLE.feltY + 0.017, 0.02);
@@ -1284,8 +1321,11 @@ export const buildShopScene = (
     trayWoodMesh.receiveShadow = true;
     propsGroup.add(trayWoodMesh);
 
+    const trayFeltGeo = new THREE.BoxGeometry(0.54, 0.003, 0.32);
+    trayFeltGeo.computeBoundingBox();
+    trayFeltGeo.computeBoundingSphere();
     trayFeltMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(0.54, 0.003, 0.32),
+      trayFeltGeo,
       new THREE.MeshStandardMaterial({ color: 0x1a4d31, roughness: 0.92, metalness: 0.0 }),
     );
     trayFeltMesh.position.set(0, TABLE.feltY + 0.0345, 0.02);
@@ -1364,6 +1404,7 @@ export const buildShopScene = (
         mesh.position.set(slot.x, TABLE.feltY, slot.z);
         mesh.rotation.y = slot.yaw;
         activePropsGroup.add(mesh);
+        mesh.updateMatrixWorld(true);
         spawnedProps.set(propKey, mesh);
       }
     });
@@ -1385,9 +1426,16 @@ export const buildShopScene = (
       return redrawCount;
     },
     hitTestRay(raycaster: THREE.Raycaster, state: Readonly<HouseCardState>): HouseCardRaycastResult {
+      if (disposed || !cardMesh.parent || !group.parent) {
+        return { kind: "none", hitMesh: false };
+      }
       return raycastHouseCard(raycaster, cardMesh, state, cfg);
     },
     hoverFromRay(raycaster: THREE.Raycaster, state: HouseCardState): HouseCardRaycastResult {
+      if (disposed || !cardMesh.parent || !group.parent) {
+        applyHouseCardHoverHit(state, { kind: "none" });
+        return { kind: "none", hitMesh: false };
+      }
       const res = raycastHouseCard(raycaster, cardMesh, state, cfg);
       applyHouseCardHoverHit(state, res);
       return res;
@@ -1506,6 +1554,8 @@ export const buildShopScene = (
     dispose(): void {
       if (disposed) return;
       disposed = true;
+      cardMesh.visible = false;
+      activePropsGroup.visible = false;
       syncStandInCardVisibility(false);
       for (const mesh of spawnedProps.values()) {
         activePropsGroup.remove(mesh);

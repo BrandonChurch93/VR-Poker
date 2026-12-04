@@ -252,6 +252,11 @@ export const applyHouseCardHoverHit = (
   state: HouseCardState,
   hit: HouseCardHitResult,
 ): ShopItemId | undefined => {
+  if (!state.open) {
+    state.hoveredItemId = undefined;
+    state.detailFocus = null;
+    return undefined;
+  }
   if (state.view === "detail") {
     state.hoveredItemId = undefined;
     if (hit.kind === "buy" || hit.kind === "back") {
@@ -276,6 +281,7 @@ export const updateHouseCardHoverFromUv = (
 ): HouseCardHitResult => {
   if (u === null || v === null) {
     state.hoveredItemId = undefined;
+    if (!state.open) state.detailFocus = null;
     return { kind: "none" };
   }
   const hit = hitTestHouseCardUv(u, v, state, c);
