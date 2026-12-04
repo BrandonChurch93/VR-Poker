@@ -720,9 +720,9 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
     tbl = _load_table()
     cp = _cam_params(tbl)
     z_grid, y_front_p1, _y_front_nonose, y_back_p1, rxl_grid, rxr_grid, _z_top_p1 = _build_profile_curves(tbl, cp)
-    n_z = 5 if rough else 12
-    n_t = 16 if rough else 28
-    zs = np.linspace(-0.205, -0.095, n_z)
+    n_z = 5 if rough else 16
+    n_t = 16 if rough else 32
+    zs = np.linspace(-0.205, -0.102, n_z)
     thetas = np.linspace(0.0, 2.0 * math.pi, n_t, endpoint=False)
 
     verts = np.zeros((n_z, n_t, 3), dtype=np.float64)
@@ -731,18 +731,17 @@ def build_sal_neck_mesh(target_form, H_verts, H_part, H_shapes, rough=False):
         yb_raw = float(np.interp(z, z_grid, y_back_p1))
         rxl_raw = float(np.interp(z, z_grid, rxl_grid))
         rxr_raw = float(np.interp(z, z_grid, rxr_grid))
-        # Match HeadHull's back/side contour smoothly around z=-0.135..-0.105 so zero horizontal lip appears,
-        # while tucking the upper front cleanly BEHIND the chin underside (z > -0.165) to eliminate any
-        # coplanar grazing or dark interpenetration triangles under the chin!
-        front_tuck = float(_smooth(-0.172, -0.132, z))
-        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.024, -0.020) * front_tuck
+        # Match HeadHull's back/side contour smoothly around z=-0.145..-0.105 so zero horizontal lip appears,
+        # while keeping the top ring cleanly below the mouth cavity (z <= -0.102) and tucked behind the chin!
+        front_tuck = float(_smooth(-0.172, -0.130, z))
+        yf = yf_raw * (1.0 - front_tuck) + max(yf_raw + 0.024, -0.018) * front_tuck
         # Back nape bridges smoothly from HeadHull's tucked nape down to P1 collar (zero overhang lip!)
-        yb = yb_raw + 0.024 * float(_smooth(-0.180, -0.105, z))
-        # Gentle top rim tuck only at the very top ring (z > -0.106) inside the jaw interior
-        tuck = 1.0 - 0.12 * float(_smooth(-0.106, -0.095, z))
+        yb = yb_raw + 0.017 * float(_smooth(-0.185, -0.108, z))
+        # Gentle top rim tuck only above z=-0.114 inside the jaw interior
+        tuck = 1.0 - 0.14 * float(_smooth(-0.114, -0.102, z))
         # Hefty Sal double-chin fullness cleanly below the chin roll (z in [-0.184, -0.145])
         dc = float(np.exp(-0.5 * ((z - (-0.164)) / 0.017) ** 2))
-        rx_bridge = 1.0 + 0.04 * float(_smooth(-0.165, -0.115, z))
+        rx_bridge = 1.0 + 0.055 * float(_smooth(-0.175, -0.108, z))
         for it, th in enumerate(thetas):
             s = math.sin(th)
             c = math.cos(th)
@@ -1118,16 +1117,26 @@ def retarget_ict_onto_target_form(W, part, polys, eyes, shapes, target_form):
     delta[:, 1] += 0.0022 * nose_apex
     delta[:, 2] -= 0.0036 * nose_apex
 
-    # Smoothly tuck ICT's bottom-back nape overhang and very bottom chin rim so the head shell
-    # flows tangentially into the neck with zero overhang lip or grazing seam!
+    # M185 5(a) Pass 4: Smoothly tuck ICT's bottom-back nape AND sub-ear side rim radially inward
+    # into the continuous outer neck wall so zero horizontal step/overlap edge appears in side profile!
     nape_tuck = (
         skin.astype(np.float64)
         * (1.0 - keep_mask)
         * _smooth(-0.088, -0.125, W_proj[:, 2])
-        * _smooth(0.045, 0.135, W_proj[:, 1])
+        * _smooth(0.015, 0.095, W_proj[:, 1])
     )
-    delta[:, 1] -= 0.020 * nape_tuck
-    delta[:, 2] -= 0.009 * nape_tuck
+    delta[:, 1] -= 0.016 * nape_tuck
+    delta[:, 0] -= 0.11 * W_proj[:, 0] * nape_tuck
+    delta[:, 2] -= 0.008 * nape_tuck
+
+    side_rim_tuck = (
+        skin.astype(np.float64)
+        * (1.0 - keep_mask)
+        * _smooth(-0.108, -0.140, W_proj[:, 2])
+        * _smooth(-0.010, 0.045, W_proj[:, 1])
+    )
+    delta[:, 0] -= 0.10 * W_proj[:, 0] * side_rim_tuck
+    delta[:, 1] -= 0.005 * side_rim_tuck
 
     chin_rim = (
         skin.astype(np.float64)
@@ -1353,7 +1362,7 @@ def assign_retargeted_uvs_and_bake_albedo(
                 ths = [t + 2.0 * math.pi if t < 0.0 else t for t in ths]
             for vi, th in zip(p, ths):
                 tu = np.clip((th + math.pi) / (2.0 * math.pi), 0.0, 1.0)
-                tv = np.clip((V[vi, 2] - (-0.205)) / 0.105, 0.0, 1.0)
+                tv = np.clip((V[vi, 2] - (-0.205)) / 0.103, 0.0, 1.0)
                 uvp.append((float(0.750 + tu * 0.238), float(0.508 + tv * 0.095)))
             new_uvs.append(tuple(uvp))
             parts_poly.append(pid)

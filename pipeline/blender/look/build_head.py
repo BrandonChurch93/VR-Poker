@@ -853,6 +853,21 @@ def make(levels):
     for k, g in MANCFG.get("shapeGainByTemplate", {}).get(TEMPLATE, {}).items():
         H["shapes"][k] = H["shapes"][k] * g
     clear_eyes(H)
+    if MAN == "Sal" and TARGET_FORM != "try2" and _RETARGET_OBJ is not None:
+        # M185 5(a) Pass 4: heavy-lidded F1 rest eyes (~2.1mm lower upper lid + subtle lower-lid squint at rest),
+        # preserving exact full-blink closure (W + eyeBlink unchanged -> 0/288 eyeball leak)
+        lid_rest = 0.27
+        for bk in ("eyeBlinkLeft", "eyeBlinkRight"):
+            if bk in H["shapes"]:
+                d_lid = lid_rest * H["shapes"][bk]
+                H["verts"] = H["verts"] + d_lid
+                H["shapes"][bk] = H["shapes"][bk] - d_lid
+        squint_rest = 0.14
+        for sk in ("eyeSquintLeft", "eyeSquintRight"):
+            if sk in H["shapes"]:
+                d_sq = squint_rest * H["shapes"][sk]
+                H["verts"] = H["verts"] + d_sq
+                H["shapes"][sk] = H["shapes"][sk] - d_sq
     if MAN == "Sal":
         # M165 Try 2 Pass 1: attach Step (B) ears and smooth (non-ribbed) horseshoe hair,
         # skip procedural 3D brow slabs (brows come from F1 pixels on the depth surface),
@@ -868,6 +883,14 @@ def make(levels):
                     ev[side_mask, 0] = c_e[0] + (ev[side_mask, 0] - c_e[0]) * 1.06
                     ev[side_mask, 1] = c_e[1] + (ev[side_mask, 1] - c_e[1]) * 1.18
                     ev[side_mask, 2] = c_e[2] + (ev[side_mask, 2] - c_e[2]) * 1.08
+            # M185 5(a) Pass 4: widen front temple hair pads outward so side hair reads as solid clay pads in front view
+            hv = hv.copy()
+            tw_y = np.clip((0.108 - hv[:, 1]) / 0.075, 0.0, 1.0)
+            tw_x = np.clip((np.abs(hv[:, 0]) - 0.048) / 0.024, 0.0, 1.0)
+            tw = tw_y * tw_x
+            tw = tw * tw * (3.0 - 2.0 * tw)
+            hv[:, 0] += np.sign(hv[:, 0]) * (0.0076 * tw)
+            hv[:, 1] -= 0.0022 * tw
         edeltas = {k: np.zeros((len(ev), 3), dtype=np.float64) for k in H["shapes"]}
         e_p0 = len(H["polys"])
         add_points(H, ev, ep, "skin", edeltas)
