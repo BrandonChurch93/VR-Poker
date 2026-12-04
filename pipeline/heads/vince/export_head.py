@@ -22,6 +22,8 @@ GEO = json.load(open(os.path.join(WORK, "geometry.json")))
 NAMES = GEO["names"]
 PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5, "hair": 6, "brow": 7}
 SOFT = ("skin", "mouth_interior")
+FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 1300, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
+HAIR_ROUGH = 0.46
 ROUGH = {"budget": 7000, "parts": {"hair": 1300, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 260, "tongue": 120, "mouth_interior": 260}}
 T0 = time.time()
 
@@ -101,7 +103,10 @@ def pick_mesh():
 
 
 def build_objects(H, names, ball_rings=10):
-    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True)])
+    # the hair is the same clay worked smoother: its own material on the same mesh, so the comb marks catch the light
+    hairy = H["part"] == "hair"
+    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True), clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH)],
+                      [1 if hairy[p[0]] else 0 for p in H["polys"]])
     head.data.name = "head"
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
     col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
@@ -199,16 +204,23 @@ def export(H, names, path, ball_rings):
 
 
 # ---------------------------------------------------------------- fewer points
-def reduce(H, keep_names):
+def reduce(H, keep_names, plan=None):
+    """plan None: the rough head (every part to its ROUGH count, the skin to what is left of the budget).
+    plan given ({part: points}): only those parts are thinned, every other part is kept point for point."""
     part = H["part"]
     counts = {p: int((part == p).sum()) for p in sorted(set(part))}
-    want = {p: min(counts[p], ROUGH["parts"].get(p, counts[p])) for p in counts if p != "skin"}
-    want["skin"] = ROUGH["budget"] - sum(want.values())
+    if plan is None:
+        want = {p: min(counts[p], ROUGH["parts"].get(p, counts[p])) for p in counts if p != "skin"}
+        want["skin"] = ROUGH["budget"] - sum(want.values())
+        groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
+                 [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
+    else:
+        want = {p: min(counts[p], plan.get(p, counts[p])) for p in counts}
+        groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
+                 [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
     Vn, Pn, partn, coln = [], [], [], []
     Sn = {k: [] for k in keep_names}
     off = 0
-    groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
-             [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
     for grp in groups:
         p = "+".join(grp)
         counts[p], want[p] = sum(counts[q] for q in grp), sum(want[q] for q in grp)
@@ -216,6 +228,14 @@ def reduce(H, keep_names):
         remap = -np.ones(len(part), dtype=np.int64); remap[sel] = np.arange(len(sel))
         pp = [tuple(int(remap[i]) for i in q) for q in H["polys"] if remap[q[0]] >= 0]
         assert min(min(q) for q in pp) >= 0, p
+        if counts[p] <= want[p]:                               # kept point for point
+            for k in keep_names:
+                Sn[k].append(H["shapes"][k][sel])
+            coln.append(H["colour"][sel]); Vn.append(H["verts"][sel])
+            Pn += [tuple(int(i) + off for i in q) for q in pp]
+            partn += list(part[sel])
+            off += len(sel)
+            continue
         ob = new_object("tmp", H["verts"][sel], pp)
         md = ob.modifiers.new("d", "DECIMATE"); md.ratio = min(1.0, want[p] / counts[p])
         dg = bpy.context.evaluated_depsgraph_get()
@@ -358,7 +378,9 @@ def shoot(cam, path, centre, height, size, direction):
 
 
 def main():
-    H = load()
+    H = reduce(load(), NAMES, FILM)
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
     if MODE == "export":
         film, rough = ARGS[2], ARGS[3]
         rec = {"film": export(H, NAMES, film, 10)}

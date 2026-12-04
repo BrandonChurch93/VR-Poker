@@ -408,20 +408,23 @@ for nm, sgn in (("teeth_upper", 1.0), ("teeth_lower", -1.0)):
         far = (V[ii, 2] > lim) if sgn > 0 else (V[ii, 2] < lim)
         V[ii[far], 2] = lim
     # a crown that stands in a lip at rest: the row of teeth is set back until none does
-    back = 0.0
-    while (crossings(V[ii], soft_tr) % 2 == 1).any() and back < 0.006:
-        V[ii, 1] += 0.0005; back += 0.0005
-    if back > 0:                                            # and a step more, so the exporter's own test (another method) agrees
-        V[ii, 1] += 0.0005; back += 0.0005
-    # a point level with an edge of the soft surface (the line where the lips meet): a line to the front crosses a different
-    # number of times a tenth of a millimetre higher and lower. Such a point is moved into its own row by a hair.
-    lift, on_edge = SC["teeth"]["offAnEdgeM"], 0
-    for _ in range(3):
-        up, dn = V[ii] + [0, 0, 1e-4], V[ii] - [0, 0, 1e-4]
-        edge = crossings(up, soft_tr) != crossings(dn, soft_tr)
-        if not edge.any():
+    back, on_edge, lift = 0.0, 0, SC["teeth"]["offAnEdgeM"]
+    for _round in range(4):
+        moved = 0.0
+        while (crossings(V[ii], soft_tr) % 2 == 1).any() and back < 0.008:
+            V[ii, 1] += 0.0005; back += 0.0005; moved += 0.0005
+        if moved > 0:                                       # and a step more, so the exporter's own test (another method) agrees
+            V[ii, 1] += 0.0005; back += 0.0005
+        # a point level with an edge of the soft surface (the line where the lips meet): a line to the front crosses a
+        # different number of times a tenth of a millimetre higher and lower. Such a point is moved into its own row by a hair.
+        for _ in range(3):
+            up, dn = V[ii] + [0, 0, 1e-4], V[ii] - [0, 0, 1e-4]
+            edge = crossings(up, soft_tr) != crossings(dn, soft_tr)
+            if not edge.any():
+                break
+            V[ii[edge], 2] += sgn * lift; on_edge += int(edge.sum())
+        if not (crossings(V[ii], soft_tr) % 2 == 1).any():
             break
-        V[ii[edge], 2] += sgn * lift; on_edge += int(edge.sum())
     REC["teethRoots"][nm] = {"pointsMovedOffAnEdge": on_edge, "setBackM": round(back, 4), "throughBefore": first, "throughAfter": int((crossings(V[ii], soft_tr) % 2 == 1).sum()), "pressedFlatAtZM": float(lim) if first else None}
 lap("teeth roots " + json.dumps(REC["teethRoots"]))
 
@@ -452,7 +455,7 @@ ADD_V, ADD_P, ADD_PART, ADD_COL, ADD_BIND = [], [], [], [], []       # bind: (tr
 def add_part(Vn, Pn, name, rgb, bind=None):
     off = len(V) + sum(len(a) for a in ADD_V)
     ADD_V.append(np.asarray(Vn)); ADD_P.extend(tuple(int(i) + off for i in p) for p in Pn)
-    ADD_PART.extend([name] * len(Vn)); ADD_COL.append(np.repeat(np.asarray(rgb)[None], len(Vn), axis=0))
+    ADD_PART.extend([name] * len(Vn)); ADD_COL.append(np.asarray(rgb) if np.ndim(rgb) == 2 else np.repeat(np.asarray(rgb)[None], len(Vn), axis=0))
     ADD_BIND.append(bind)
 
 
@@ -587,7 +590,7 @@ th_o = np.where(th_o < -90, th_o + 360, th_o)
 r_o = np.hypot(OP[:, 1] - Ch[2], OP[:, 0] - Ch[1])
 o = np.argsort(th_o); th_o, r_o = th_o[o], r_o[o]
 FZ = D["hair_front_zw"].astype(float)
-fz, fw = FZ[::-1, 0], FZ[::-1, 1]                              # rising height
+fz, fw = FZ[::-1, 0], FZ[::-1, 1] * Hh["frontWiden"]                              # rising height
 crown_f = float(fz.max())
 z_e = Hh["sideFromZM"]
 w_side = float(np.interp(z_e, fz, fw))
@@ -630,6 +633,8 @@ for j in range(Mc):                                              # holes in the 
 # where it lies inside the hairline; a point just outside is slid along the grid to the hairline itself and tucked under the
 # skin there, so the hair's edge is the hairline and no strand ends in the open.
 th_r = np.arange(-90.0, 270.01, Hh["rowStepDeg"])
+fr = Hh["frontRollDeg"]                                          # the roll over the forehead turns tightly: finer steps there
+th_r = np.unique(np.round(np.r_[th_r[(th_r < fr[0]) | (th_r > fr[1])], np.arange(fr[0], fr[1] + 1e-6, Hh["rowStepFrontDeg"])], 4))
 nrow = len(th_r)
 tt = (th_r + 90.0) / 360.0
 rng_h = np.random.default_rng(Hh["seed"])
@@ -715,7 +720,9 @@ okc = used.any(0)
 q = hf[len(hf) // 2]
 if np.cross(hv[q[1]] - hv[q[0]], hv[q[2]] - hv[q[0]]) @ (hv[q[0]] - Ch) < 0:
     hf = [f[::-1] for f in hf]
-add_part(hv, hf, "hair", COL["hair"], None)
+# a comb mark's bed is darker and its crest lighter, as clay pressed with a tool is
+shade = np.where(col_of % Hh["columnsAStrand"] == 0, 1 - Hh["grooveDark"] * e * depth_j[col_of] / Hh["grooveDepthM"] / 1.5, 1 + Hh["crestLight"] * e)
+add_part(hv, hf, "hair", np.clip(np.asarray(COL["hair"])[None] * shade[used.reshape(-1), None], 0, 1), None)
 REC["hair"] = {"points": int(len(hv)), "faces": len(hf), "strands": int(okc.sum() // Hh["columnsAStrand"]), "rowsRoundTheTurn": nrow, "edgePointsSlidToTheHairline": slid, "pointsDrawnUpToTheLip": len(lipped),
                "widestM": float(np.abs(hv[:, 0]).max()), "topM": float(hv[:, 2].max()), "backM": float(hv[:, 1].max()), "sheetTopM": crown_f, "sheetSideHalfWidthM": w_side}
 # the scalp wholly under the hair is taken out of the skin (it is never seen and costs points)
