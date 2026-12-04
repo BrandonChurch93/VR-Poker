@@ -160,7 +160,7 @@ describe("room wallsMaterial shader & contact AO regression", () => {
         lightMap.dispose();
       }
     }
-    expect(cacheKeys[0]).toBe("world.room.walls.baked.v6");
+    expect(cacheKeys[0]).toBe("world.room.walls.baked.v7");
     expect(cacheKeys[0]).toBe(cacheKeys[1]);
   });
 
@@ -416,5 +416,23 @@ describe("room floorMaterial shader, contact AO & draw-call budget regression", 
     }
     // Rough and Film room mesh counts must stay strictly identical (no extra AO meshes).
     expect(totalRoomMeshCounts[0]).toBe(totalRoomMeshCounts[1]);
+  });
+
+  it("M176 Touch 5: wallsMaterial plaster/albedo fade uses fixed seat eye, never live cameraPosition", () => {
+    for (const tier of ["rough", "film"] as const) {
+      const { shader, material, lightMap } = compileWallsShader(tier);
+      const start = shader.fragmentShader.indexOf("#include <color_fragment>");
+      const end = shader.fragmentShader.indexOf("#include <roughnessmap_fragment>");
+      expect(start).toBeGreaterThanOrEqual(0);
+      expect(end).toBeGreaterThan(start);
+      // Strip single-line comments before asserting zero live cameraPosition reads in wall plaster/albedo
+      const albedoCode = shader.fragmentShader
+        .slice(start, end)
+        .replace(/\/\/[^\n]*/g, "");
+      expect(albedoCode).not.toContain("cameraPosition");
+      expect(albedoCode).toContain("length(vec3(0.0, 1.2, 0.9) - wRoom)");
+      material.dispose();
+      lightMap.dispose();
+    }
   });
 });
