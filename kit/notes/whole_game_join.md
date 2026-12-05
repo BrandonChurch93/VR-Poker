@@ -405,4 +405,25 @@ Written in a scratch tree while the whole test runs on `c5a3349e` (nothing is dr
 - Hands `112987f1` on `agent/blender-hands` (the lift rule, B376/B390; it holds `e82b68fe`): only after the hands unit sends its whole `npm test` and browser-project numbers on its tip; one more small hands commit follows it. STATED by the hands unit: a scratch merge of `f936b8f0` with `112987f1` has no conflict, tsc clean, hands tests 28 files / 260 tests, a wider unit set 93 files / 849 tests; the browser project and the whole run UNKNOWN.
 - Sal's serve (`agent/sal-serve-scratch`, `75f7c071`): not for a round yet.
 
-- 02:50 UTC: the whole test on `c5a3349e` has run 39 minutes; 264 files have reported, none failed so far (MEASURED from the log); the browser files are still running.
+- 02:50 UTC: the whole test on `c5a3349e` has run 39 minutes; 263 files have reported, none failed so far (MEASURED from the log); the browser files are still running.
+
+### Heartbeat asked by the lead (after 7:52 PM MT): the tip, what is in it, the rough frame against the shares
+
+The tip: code `c5a3349ef6fa4b283e86024de03a296b0cbdca38` (notes on top of it). In it: the ten first merges and the join's wiring; shop, table and Sal's merges of the second round; hands `911e1ee3` (with the two hands mends and `tests/join.hands.test.ts`), table `4bd04e4a`, Sal `d3022d36` (`places.json` by the tool); `drawlines.mjs`; the contextlost canvas (640x360). Not in it: the shares in the config and the two fans (prepared, see above), Sal `9f5af827`, shop `f4a8ab12`, the words `1b8f9ae1`, hands `112987f1` / `11724e88`.
+
+The rough frame by owner against the shares (seat view `room.v1`, `hand.before-draw` frame 33, both passes). MEASURED by `drawlines.mjs` on the tree of `6656f9c2`; nothing that is drawn has changed since (the two commits after it are `drawlines.mjs` itself and a test's address). The shares are STATED (ruling B373 and its corrections).
+
+| owner | draws | share | triangles | share | over by |
+|---|---|---|---|---|---|
+| room | 22 | 20 | 44,410 | 40,000 | 2 draws, 4,410 triangles |
+| table | 53 | 20 | 57,550 | 45,000 | 33 draws, 12,550 triangles |
+| Sal | 30 | 12 | 57,156 | 25,000 | 18 draws, 32,156 triangles |
+| Vince | 82 | 12 | 18,176 | 25,000 | 70 draws |
+| Donnie | 65 | 12 | 23,312 | 25,000 | 53 draws |
+| hands | 22 | 6 | 194,448 | 30,000 | 16 draws, 164,448 triangles |
+| shop | 12 | 10 | 24 | 8,000 | 2 draws |
+| smoke | 4 | 4 | 1,024 | 1,100 | within |
+| words in the world | 0 | 2 | 0 | none | within (no words are up in this frame) |
+| the whole frame | 290 | 100 | 396,100 | 200,000 | 190 draws, 196,100 triangles |
+
+With the two fans as one mesh each (prepared, not drawn yet): Vince's held cards 60 draws would be 2 and Donnie's 30 would be 2, so Vince 24 and Donnie 37, the whole frame 204. That is arithmetic from the lines above, not a count: UNKNOWN until `drawlines.mjs` has drawn it.
