@@ -50,6 +50,32 @@
    ],
    "measured": "Dec 5, 2026, 7:59:01 AM MT",
    "cutInWorkFolder": "out/work/sound/rest-cuts/rest.D2.m02.take1/D2.r02.wav"
+  },
+  {
+   "id": "C10.r01",
+   "unit": "rest.C10.m04",
+   "take": "rest.C10.m04.take1.remake",
+   "sentAs": "[a big open laugh] ...",
+   "seconds": 2.33,
+   "lengths": [
+    1.04,
+    0.11,
+    0.07,
+    0.27
+   ],
+   "gaps": [
+    0.15,
+    0.19,
+    0.47
+   ],
+   "by": [
+    "c"
+   ],
+   "why": [
+    "(c) a silence of 0.47 s beside a burst of 0.07 s, shorter than 0.6 s"
+   ],
+   "measured": "Dec 5, 2026, 8:29:20 AM MT",
+   "cutInWorkFolder": "out/work/sound/rest-cuts/rest.C10.m04.take1.remake/C10.r01.wav"
   }
  ]
 }
