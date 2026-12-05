@@ -1,0 +1,231 @@
+# The sound rows of parts/PARTS.json and their own files on this branch
+
+MADE BY A TOOL: `node pipeline/sound/partslist.mjs --write`. It reads `parts/PARTS.json` (unit `sound`) and `public/audio/manifest.json` and looks for every file on the disk. No call is made. "Own file" means: the manifest names the row and every file of every piece is there in both sets. It says nothing of how a file sounds.
+
+Rows: 783. Marked stand-in in parts/PARTS.json: 783. With their own file here: 207. Without: 576.
+
+| group | rows | own file | none |
+|---|---|---|---|
+| sound | 132 | 130 | 2 |
+| music | 5 | 5 | 0 |
+| voice | 645 | 72 | 573 |
+| mix | 1 | 0 | 1 |
+
+## Rows with their own file
+
+| part | pieces | files (first set; the second set holds the same names with its own extension) |
+|---|---|---|
+| sound.bed.room_tone | 1 | public/audio/opus/sfx/bed.room_tone.ogg |
+| sound.bed.fan_motor | 1 | public/audio/opus/sfx/bed.fan_motor.ogg |
+| sound.fan.tick | 3 | public/audio/opus/sfx/fan.tick.1.ogg public/audio/opus/sfx/fan.tick.2.ogg public/audio/opus/sfx/fan.tick.3.ogg |
+| sound.bed.neon | 1 | public/audio/opus/sfx/bed.neon.ogg |
+| sound.neon.flicker | 2 | public/audio/opus/sfx/neon.flicker.1.ogg public/audio/opus/sfx/neon.flicker.2.ogg |
+| sound.bed.street | 1 | public/audio/opus/sfx/bed.street.ogg |
+| sound.street.car_pass | 2 | public/audio/opus/sfx/street.car_pass.1.ogg public/audio/opus/sfx/street.car_pass.2.ogg |
+| sound.street.horn_far | 1 | public/audio/opus/sfx/street.horn_far.ogg |
+| sound.street.siren_pass | 1 | public/audio/opus/sfx/street.siren_pass.ogg |
+| sound.bed.radio_static | 1 | public/audio/opus/sfx/bed.radio_static.ogg |
+| sound.cards.riffle | 2 | public/audio/opus/sfx/cards.riffle.1.ogg public/audio/opus/sfx/cards.riffle.2.ogg |
+| sound.cards.overhand | 1 | public/audio/opus/sfx/cards.overhand.ogg |
+| sound.cards.deal | 5 | public/audio/opus/sfx/cards.deal.1.ogg public/audio/opus/sfx/cards.deal.2.ogg public/audio/opus/sfx/cards.deal.3.ogg public/audio/opus/sfx/cards.deal.4.ogg public/audio/opus/sfx/cards.deal.5.ogg |
+| sound.cards.toss | 3 | public/audio/opus/sfx/cards.toss.1.ogg public/audio/opus/sfx/cards.toss.2.ogg public/audio/opus/sfx/cards.toss.3.ogg |
+| sound.cards.flip | 4 | public/audio/opus/sfx/cards.flip.1.ogg public/audio/opus/sfx/cards.flip.2.ogg public/audio/opus/sfx/cards.flip.3.ogg public/audio/opus/sfx/cards.flip.4.ogg |
+| sound.cards.pickup | 3 | public/audio/opus/sfx/cards.pickup.1.ogg public/audio/opus/sfx/cards.pickup.2.ogg public/audio/opus/sfx/cards.pickup.3.ogg |
+| sound.cards.slide | 4 | public/audio/opus/sfx/cards.slide.1.ogg public/audio/opus/sfx/cards.slide.2.ogg public/audio/opus/sfx/cards.slide.3.ogg public/audio/opus/sfx/cards.slide.4.ogg |
+| sound.cards.floor | 1 | public/audio/opus/sfx/cards.floor.ogg |
+| sound.money.push | 4 | public/audio/opus/sfx/money.push.1.ogg public/audio/opus/sfx/money.push.2.ogg public/audio/opus/sfx/money.push.3.ogg public/audio/opus/sfx/money.push.4.ogg |
+| sound.money.drop | 4 | public/audio/opus/sfx/money.drop.1.ogg public/audio/opus/sfx/money.drop.2.ogg public/audio/opus/sfx/money.drop.3.ogg public/audio/opus/sfx/money.drop.4.ogg |
+| sound.money.rake | 2 | public/audio/opus/sfx/money.rake.1.ogg public/audio/opus/sfx/money.rake.2.ogg |
+| sound.money.roll | 3 | public/audio/opus/sfx/money.roll.1.ogg public/audio/opus/sfx/money.roll.2.ogg public/audio/opus/sfx/money.roll.3.ogg |
+| sound.money.handle | 3 | public/audio/opus/sfx/money.handle.1.ogg public/audio/opus/sfx/money.handle.2.ogg public/audio/opus/sfx/money.handle.3.ogg |
+| sound.money.jacket | 2 | public/audio/opus/sfx/money.jacket.1.ogg public/audio/opus/sfx/money.jacket.2.ogg |
+| sound.table.knock | 4 | public/audio/opus/sfx/table.knock.1.ogg public/audio/opus/sfx/table.knock.2.ogg public/audio/opus/sfx/table.knock.3.ogg public/audio/opus/sfx/table.knock.4.ogg |
+| sound.keys.drop | 2 | public/audio/opus/sfx/keys.drop.1.ogg public/audio/opus/sfx/keys.drop.2.ogg |
+| sound.keys.handle | 2 | public/audio/opus/sfx/keys.handle.1.ogg public/audio/opus/sfx/keys.handle.2.ogg |
+| sound.table.slap | 3 | public/audio/opus/sfx/table.slap.1.ogg public/audio/opus/sfx/table.slap.2.ogg public/audio/opus/sfx/table.slap.3.ogg |
+| sound.card.ranking | 2 | public/audio/opus/sfx/card.ranking.1.ogg public/audio/opus/sfx/card.ranking.2.ogg |
+| sound.glass.down_felt | 4 | public/audio/opus/sfx/glass.down_felt.1.ogg public/audio/opus/sfx/glass.down_felt.2.ogg public/audio/opus/sfx/glass.down_felt.3.ogg public/audio/opus/sfx/glass.down_felt.4.ogg |
+| sound.glass.down_wood | 3 | public/audio/opus/sfx/glass.down_wood.1.ogg public/audio/opus/sfx/glass.down_wood.2.ogg public/audio/opus/sfx/glass.down_wood.3.ogg |
+| sound.glass.clink | 3 | public/audio/opus/sfx/glass.clink.1.ogg public/audio/opus/sfx/glass.clink.2.ogg public/audio/opus/sfx/glass.clink.3.ogg |
+| sound.pour.short | 2 | public/audio/opus/sfx/pour.short.1.ogg public/audio/opus/sfx/pour.short.2.ogg |
+| sound.pour.stream | 1 | public/audio/opus/sfx/pour.stream.ogg |
+| sound.pour.glug | 4 | public/audio/opus/sfx/pour.glug.1.ogg public/audio/opus/sfx/pour.glug.2.ogg public/audio/opus/sfx/pour.glug.3.ogg public/audio/opus/sfx/pour.glug.4.ogg |
+| sound.pour.end | 2 | public/audio/opus/sfx/pour.end.1.ogg public/audio/opus/sfx/pour.end.2.ogg |
+| sound.pour.overflow | 1 | public/audio/opus/sfx/pour.overflow.ogg |
+| sound.glass.tip | 2 | public/audio/opus/sfx/glass.tip.1.ogg public/audio/opus/sfx/glass.tip.2.ogg |
+| sound.bottle.down | 3 | public/audio/opus/sfx/bottle.down.1.ogg public/audio/opus/sfx/bottle.down.2.ogg public/audio/opus/sfx/bottle.down.3.ogg |
+| sound.beer.cap | 1 | public/audio/opus/sfx/beer.cap.1.ogg |
+| sound.beer.crate | 2 | public/audio/opus/sfx/beer.crate.1.ogg public/audio/opus/sfx/beer.crate.2.ogg |
+| sound.beer.down | 3 | public/audio/opus/sfx/beer.down.1.ogg public/audio/opus/sfx/beer.down.2.ogg public/audio/opus/sfx/beer.down.3.ogg |
+| sound.bottle.smash | 2 | public/audio/opus/sfx/bottle.smash.1.ogg public/audio/opus/sfx/bottle.smash.2.ogg |
+| sound.glass.smash | 2 | public/audio/opus/sfx/glass.smash.1.ogg public/audio/opus/sfx/glass.smash.2.ogg |
+| sound.beer.smash | 1 | public/audio/opus/sfx/beer.smash.ogg |
+| sound.glass.bounce | 2 | public/audio/opus/sfx/glass.bounce.1.ogg public/audio/opus/sfx/glass.bounce.2.ogg |
+| sound.liquid.thrown | 2 | public/audio/opus/sfx/liquid.thrown.1.ogg public/audio/opus/sfx/liquid.thrown.2.ogg |
+| sound.liquid.poured | 1 | public/audio/opus/sfx/liquid.poured.ogg |
+| sound.lighter.open | 3 | public/audio/opus/sfx/lighter.open.1.ogg public/audio/opus/sfx/lighter.open.2.ogg public/audio/opus/sfx/lighter.open.3.ogg |
+| sound.lighter.strike | 3 | public/audio/opus/sfx/lighter.strike.1.ogg public/audio/opus/sfx/lighter.strike.2.ogg public/audio/opus/sfx/lighter.strike.3.ogg |
+| sound.lighter.miss | 2 | public/audio/opus/sfx/lighter.miss.1.ogg public/audio/opus/sfx/lighter.miss.2.ogg |
+| sound.lighter.flame | 1 | public/audio/opus/sfx/lighter.flame.ogg |
+| sound.lighter.close | 3 | public/audio/opus/sfx/lighter.close.1.ogg public/audio/opus/sfx/lighter.close.2.ogg public/audio/opus/sfx/lighter.close.3.ogg |
+| sound.cigar.draw | 3 | public/audio/opus/sfx/cigar.draw.1.ogg public/audio/opus/sfx/cigar.draw.2.ogg public/audio/opus/sfx/cigar.draw.3.ogg |
+| sound.cigar.ash | 3 | public/audio/opus/sfx/cigar.ash.1.ogg public/audio/opus/sfx/cigar.ash.2.ogg public/audio/opus/sfx/cigar.ash.3.ogg |
+| sound.cigar.cut | 2 | public/audio/opus/sfx/cigar.cut.1.ogg public/audio/opus/sfx/cigar.cut.2.ogg |
+| sound.cigar.light | 1 | public/audio/opus/sfx/cigar.light.ogg |
+| sound.peanut.crack | 4 | public/audio/opus/sfx/peanut.crack.1.ogg public/audio/opus/sfx/peanut.crack.2.ogg public/audio/opus/sfx/peanut.crack.3.ogg public/audio/opus/sfx/peanut.crack.4.ogg |
+| sound.peanut.bowl | 3 | public/audio/opus/sfx/peanut.bowl.1.ogg public/audio/opus/sfx/peanut.bowl.2.ogg public/audio/opus/sfx/peanut.bowl.3.ogg |
+| sound.peanut.crunch | 3 | public/audio/opus/sfx/peanut.crunch.1.ogg public/audio/opus/sfx/peanut.crunch.2.ogg public/audio/opus/sfx/peanut.crunch.3.ogg |
+| sound.peanut.head | 3 | public/audio/opus/sfx/peanut.head.1.ogg public/audio/opus/sfx/peanut.head.2.ogg public/audio/opus/sfx/peanut.head.3.ogg |
+| sound.peanut.leather | 3 | public/audio/opus/sfx/peanut.leather.1.ogg public/audio/opus/sfx/peanut.leather.2.ogg public/audio/opus/sfx/peanut.leather.3.ogg |
+| sound.peanut.plop | 2 | public/audio/opus/sfx/peanut.plop.1.ogg public/audio/opus/sfx/peanut.plop.2.ogg |
+| sound.peanut.ashtray | 2 | public/audio/opus/sfx/peanut.ashtray.1.ogg public/audio/opus/sfx/peanut.ashtray.2.ogg |
+| sound.peanut.land | 3 | public/audio/opus/sfx/peanut.land.1.ogg public/audio/opus/sfx/peanut.land.2.ogg public/audio/opus/sfx/peanut.land.3.ogg |
+| sound.dice.roll | 3 | public/audio/opus/sfx/dice.roll.1.ogg public/audio/opus/sfx/dice.roll.2.ogg public/audio/opus/sfx/dice.roll.3.ogg |
+| sound.dice.shake | 2 | public/audio/opus/sfx/dice.shake.1.ogg public/audio/opus/sfx/dice.shake.2.ogg |
+| sound.dice.floor | 2 | public/audio/opus/sfx/dice.floor.1.ogg public/audio/opus/sfx/dice.floor.2.ogg |
+| sound.lamp.chain | 3 | public/audio/opus/sfx/lamp.chain.1.ogg public/audio/opus/sfx/lamp.chain.2.ogg public/audio/opus/sfx/lamp.chain.3.ogg |
+| sound.lamp.swing | 1 | public/audio/opus/sfx/lamp.swing.ogg |
+| sound.watch.button | 3 | public/audio/opus/sfx/watch.button.1.ogg public/audio/opus/sfx/watch.button.2.ogg public/audio/opus/sfx/watch.button.3.ogg |
+| sound.chair.creak | 4 | public/audio/opus/sfx/chair.creak.1.ogg public/audio/opus/sfx/chair.creak.2.ogg public/audio/opus/sfx/chair.creak.3.ogg public/audio/opus/sfx/chair.creak.4.ogg |
+| sound.chair.scrape | 2 | public/audio/opus/sfx/chair.scrape.1.ogg public/audio/opus/sfx/chair.scrape.2.ogg |
+| sound.cloth.leather | 4 | public/audio/opus/sfx/cloth.leather.1.ogg public/audio/opus/sfx/cloth.leather.2.ogg public/audio/opus/sfx/cloth.leather.3.ogg public/audio/opus/sfx/cloth.leather.4.ogg |
+| sound.cloth.wool | 4 | public/audio/opus/sfx/cloth.wool.1.ogg public/audio/opus/sfx/cloth.wool.2.ogg public/audio/opus/sfx/cloth.wool.3.ogg public/audio/opus/sfx/cloth.wool.4.ogg |
+| sound.cloth.satin | 4 | public/audio/opus/sfx/cloth.satin.1.ogg public/audio/opus/sfx/cloth.satin.2.ogg public/audio/opus/sfx/cloth.satin.3.ogg public/audio/opus/sfx/cloth.satin.4.ogg |
+| sound.beads.click | 4 | public/audio/opus/sfx/beads.click.1.ogg public/audio/opus/sfx/beads.click.2.ogg public/audio/opus/sfx/beads.click.3.ogg public/audio/opus/sfx/beads.click.4.ogg |
+| sound.felt.brush | 3 | public/audio/opus/sfx/felt.brush.1.ogg public/audio/opus/sfx/felt.brush.2.ogg public/audio/opus/sfx/felt.brush.3.ogg |
+| sound.drop.felt | 3 | public/audio/opus/sfx/drop.felt.1.ogg public/audio/opus/sfx/drop.felt.2.ogg public/audio/opus/sfx/drop.felt.3.ogg |
+| sound.drop.metal_floor | 3 | public/audio/opus/sfx/drop.metal_floor.1.ogg public/audio/opus/sfx/drop.metal_floor.2.ogg public/audio/opus/sfx/drop.metal_floor.3.ogg |
+| sound.drop.plastic_floor | 2 | public/audio/opus/sfx/drop.plastic_floor.1.ogg public/audio/opus/sfx/drop.plastic_floor.2.ogg |
+| sound.drop.wall | 3 | public/audio/opus/sfx/drop.wall.1.ogg public/audio/opus/sfx/drop.wall.2.ogg public/audio/opus/sfx/drop.wall.3.ogg |
+| sound.hit.slap | 3 | public/audio/opus/sfx/hit.slap.1.ogg public/audio/opus/sfx/hit.slap.2.ogg public/audio/opus/sfx/hit.slap.3.ogg |
+| sound.hit.pat | 3 | public/audio/opus/sfx/hit.pat.1.ogg public/audio/opus/sfx/hit.pat.2.ogg public/audio/opus/sfx/hit.pat.3.ogg |
+| sound.hit.head_pat | 3 | public/audio/opus/sfx/hit.head_pat.1.ogg public/audio/opus/sfx/hit.head_pat.2.ogg public/audio/opus/sfx/hit.head_pat.3.ogg |
+| sound.hit.body | 3 | public/audio/opus/sfx/hit.body.1.ogg public/audio/opus/sfx/hit.body.2.ogg public/audio/opus/sfx/hit.body.3.ogg |
+| sound.hair.ruffle | 2 | public/audio/opus/sfx/hair.ruffle.1.ogg public/audio/opus/sfx/hair.ruffle.2.ogg |
+| sound.catch.palm | 2 | public/audio/opus/sfx/catch.palm.1.ogg public/audio/opus/sfx/catch.palm.2.ogg |
+| sound.menu.pick | 2 | public/audio/opus/sfx/menu.pick.1.ogg public/audio/opus/sfx/menu.pick.2.ogg |
+| sound.menu.tap | 4 | public/audio/opus/sfx/menu.tap.1.ogg public/audio/opus/sfx/menu.tap.2.ogg public/audio/opus/sfx/menu.tap.3.ogg public/audio/opus/sfx/menu.tap.4.ogg |
+| sound.shop.under | 2 | public/audio/opus/sfx/shop.under.1.ogg public/audio/opus/sfx/shop.under.2.ogg |
+| sound.shop.slide | 3 | public/audio/opus/sfx/shop.slide.1.ogg public/audio/opus/sfx/shop.slide.2.ogg public/audio/opus/sfx/shop.slide.3.ogg |
+| sound.darts.board | 4 | public/audio/opus/sfx/darts.board.1.ogg public/audio/opus/sfx/darts.board.2.ogg public/audio/opus/sfx/darts.board.3.ogg public/audio/opus/sfx/darts.board.4.ogg |
+| sound.darts.wall | 3 | public/audio/opus/sfx/darts.wall.1.ogg public/audio/opus/sfx/darts.wall.2.ogg public/audio/opus/sfx/darts.wall.3.ogg |
+| sound.darts.bounce | 2 | public/audio/opus/sfx/darts.bounce.1.ogg public/audio/opus/sfx/darts.bounce.2.ogg |
+| sound.ball.floor | 4 | public/audio/opus/sfx/ball.floor.1.ogg public/audio/opus/sfx/ball.floor.2.ogg public/audio/opus/sfx/ball.floor.3.ogg public/audio/opus/sfx/ball.floor.4.ogg |
+| sound.ball.table | 3 | public/audio/opus/sfx/ball.table.1.ogg public/audio/opus/sfx/ball.table.2.ogg public/audio/opus/sfx/ball.table.3.ogg |
+| sound.ball.wall | 3 | public/audio/opus/sfx/ball.wall.1.ogg public/audio/opus/sfx/ball.wall.2.ogg public/audio/opus/sfx/ball.wall.3.ogg |
+| sound.ball.head | 2 | public/audio/opus/sfx/ball.head.1.ogg public/audio/opus/sfx/ball.head.2.ogg |
+| sound.coins.break | 1 | public/audio/opus/sfx/coins.break.ogg |
+| sound.coins.scatter | 2 | public/audio/opus/sfx/coins.scatter.1.ogg public/audio/opus/sfx/coins.scatter.2.ogg |
+| sound.coins.single | 3 | public/audio/opus/sfx/coins.single.1.ogg public/audio/opus/sfx/coins.single.2.ogg public/audio/opus/sfx/coins.single.3.ogg |
+| sound.camera.shot | 2 | public/audio/opus/sfx/camera.shot.1.ogg public/audio/opus/sfx/camera.shot.2.ogg |
+| sound.camera.charge | 1 | public/audio/opus/sfx/camera.charge.ogg |
+| sound.camera.print | 2 | public/audio/opus/sfx/camera.print.1.ogg public/audio/opus/sfx/camera.print.2.ogg |
+| sound.tape.buttons | 4 | public/audio/opus/sfx/tape.buttons.1.ogg public/audio/opus/sfx/tape.buttons.2.ogg public/audio/opus/sfx/tape.buttons.3.ogg public/audio/opus/sfx/tape.buttons.4.ogg |
+| sound.tape.hiss | 1 | public/audio/opus/sfx/tape.hiss.ogg |
+| sound.spray.burst | 3 | public/audio/opus/sfx/spray.burst.1.ogg public/audio/opus/sfx/spray.burst.2.ogg public/audio/opus/sfx/spray.burst.3.ogg |
+| sound.spray.stream | 1 | public/audio/opus/sfx/spray.stream.ogg |
+| sound.spray.shake | 2 | public/audio/opus/sfx/spray.shake.1.ogg public/audio/opus/sfx/spray.shake.2.ogg |
+| sound.fire.ball | 2 | public/audio/opus/sfx/fire.ball.1.ogg public/audio/opus/sfx/fire.ball.2.ogg |
+| sound.flare.strike | 1 | public/audio/opus/sfx/flare.strike.ogg |
+| sound.flare.burn | 1 | public/audio/opus/sfx/flare.burn.ogg |
+| sound.crackers.fuse | 1 | public/audio/opus/sfx/crackers.fuse.ogg |
+| sound.crackers.string | 2 | public/audio/opus/sfx/crackers.string.1.ogg public/audio/opus/sfx/crackers.string.2.ogg |
+| sound.crackers.single | 3 | public/audio/opus/sfx/crackers.single.1.ogg public/audio/opus/sfx/crackers.single.2.ogg public/audio/opus/sfx/crackers.single.3.ogg |
+| sound.rocket.skitter | 1 | public/audio/opus/sfx/rocket.skitter.ogg |
+| sound.ext.pin | 2 | public/audio/opus/sfx/ext.pin.1.ogg public/audio/opus/sfx/ext.pin.2.ogg |
+| sound.ext.start | 1 | public/audio/opus/sfx/ext.start.ogg |
+| sound.ext.blast | 1 | public/audio/opus/sfx/ext.blast.ogg |
+| sound.ext.end | 1 | public/audio/opus/sfx/ext.end.ogg |
+| sound.ext.down | 2 | public/audio/opus/sfx/ext.down.1.ogg public/audio/opus/sfx/ext.down.2.ogg |
+| sound.clip.on | 1 | public/audio/opus/sfx/clip.on.ogg |
+| sound.clip.buzz | 1 | public/audio/opus/sfx/clip.buzz.ogg |
+| sound.clip.cut | 1 | public/audio/opus/sfx/clip.cut.ogg |
+| sound.clip.off | 1 | public/audio/opus/sfx/clip.off.ogg |
+| sound.tonic.open | 2 | public/audio/opus/sfx/tonic.open.1.ogg public/audio/opus/sfx/tonic.open.2.ogg |
+| sound.tonic.splash | 2 | public/audio/opus/sfx/tonic.splash.1.ogg public/audio/opus/sfx/tonic.splash.2.ogg |
+| sound.tonic.grow | 2 | public/audio/opus/sfx/tonic.grow.1.ogg public/audio/opus/sfx/tonic.grow.2.ogg |
+| sound.drop.can_floor | 2 | public/audio/opus/sfx/drop.can_floor.1.ogg public/audio/opus/sfx/drop.can_floor.2.ogg |
+| sound.radio.last_kiss_goodnight | 1 | public/audio/opus/music/radio.last_kiss_goodnight.ogg |
+| sound.radio.in_your_arms | 1 | public/audio/opus/music/radio.in_your_arms.ogg |
+| sound.radio.apero_hour | 1 | public/audio/opus/music/radio.apero_hour.ogg |
+| sound.radio.niles_blues | 1 | public/audio/opus/music/radio.niles_blues.ogg |
+| sound.tape.donnie | 1 | public/audio/opus/music/tape.donnie.ogg |
+| sound.voice.A1.02 | 1 | public/audio/opus/voice/A1.02.ogg |
+| sound.voice.A2.01 | 1 | public/audio/opus/voice/A2.01.ogg |
+| sound.voice.A3.07 | 1 | public/audio/opus/voice/A3.07.ogg |
+| sound.voice.A5.01 | 1 | public/audio/opus/voice/A5.01.ogg |
+| sound.voice.A5.07 | 1 | public/audio/opus/voice/A5.07.ogg |
+| sound.voice.A5.16 | 1 | public/audio/opus/voice/A5.16.ogg |
+| sound.voice.A5.20 | 1 | public/audio/opus/voice/A5.20.ogg |
+| sound.voice.A5.27 | 1 | public/audio/opus/voice/A5.27.ogg |
+| sound.voice.A5.33 | 1 | public/audio/opus/voice/A5.33.ogg |
+| sound.voice.A6.11 | 1 | public/audio/opus/voice/A6.11.ogg |
+| sound.voice.A6.22 | 1 | public/audio/opus/voice/A6.22.ogg |
+| sound.voice.A6.27 | 1 | public/audio/opus/voice/A6.27.ogg |
+| sound.voice.A6.34 | 1 | public/audio/opus/voice/A6.34.ogg |
+| sound.voice.A6.38 | 1 | public/audio/opus/voice/A6.38.ogg |
+| sound.voice.A6.43 | 1 | public/audio/opus/voice/A6.43.ogg |
+| sound.voice.A6.48 | 1 | public/audio/opus/voice/A6.48.ogg |
+| sound.voice.A6.66 | 1 | public/audio/opus/voice/A6.66.ogg |
+| sound.voice.A6.79 | 1 | public/audio/opus/voice/A6.79.ogg |
+| sound.voice.A7.01 | 1 | public/audio/opus/voice/A7.01.ogg |
+| sound.voice.A7.09 | 1 | public/audio/opus/voice/A7.09.ogg |
+| sound.voice.A9.16 | 1 | public/audio/opus/voice/A9.16.ogg |
+| sound.voice.A10.18 | 1 | public/audio/opus/voice/A10.18.ogg |
+| sound.voice.A10.41 | 1 | public/audio/opus/voice/A10.41.ogg |
+| sound.voice.C6.19 | 1 | public/audio/opus/voice/C6.19.ogg |
+| sound.voice.C6.20 | 1 | public/audio/opus/voice/C6.20.ogg |
+| sound.voice.C6.21 | 1 | public/audio/opus/voice/C6.21.ogg |
+| sound.voice.C6.22 | 1 | public/audio/opus/voice/C6.22.ogg |
+| sound.voice.C6.23 | 1 | public/audio/opus/voice/C6.23.ogg |
+| sound.voice.C6.24 | 1 | public/audio/opus/voice/C6.24.ogg |
+| sound.voice.C14.01 | 1 | public/audio/opus/voice/C14.01.ogg |
+| sound.voice.C14.02 | 1 | public/audio/opus/voice/C14.02.ogg |
+| sound.voice.C14.03 | 1 | public/audio/opus/voice/C14.03.ogg |
+| sound.voice.C14.04 | 1 | public/audio/opus/voice/C14.04.ogg |
+| sound.voice.D1.01 | 1 | public/audio/opus/voice/D1.01.ogg |
+| sound.voice.D1.02 | 1 | public/audio/opus/voice/D1.02.ogg |
+| sound.voice.D1.03 | 1 | public/audio/opus/voice/D1.03.ogg |
+| sound.voice.D1.04 | 1 | public/audio/opus/voice/D1.04.ogg |
+| sound.voice.D1.11 | 1 | public/audio/opus/voice/D1.11.ogg |
+| sound.voice.D1.12 | 1 | public/audio/opus/voice/D1.12.ogg |
+| sound.voice.D1.13 | 1 | public/audio/opus/voice/D1.13.ogg |
+| sound.voice.D1.14 | 1 | public/audio/opus/voice/D1.14.ogg |
+| sound.voice.D1.79 | 1 | public/audio/opus/voice/D1.79.ogg |
+| sound.voice.D1.80 | 1 | public/audio/opus/voice/D1.80.ogg |
+| sound.voice.D1.81 | 1 | public/audio/opus/voice/D1.81.ogg |
+| sound.voice.D1.82 | 1 | public/audio/opus/voice/D1.82.ogg |
+| sound.voice.D2.01 | 1 | public/audio/opus/voice/D2.01.ogg |
+| sound.voice.D2.02 | 1 | public/audio/opus/voice/D2.02.ogg |
+| sound.voice.D2.03 | 1 | public/audio/opus/voice/D2.03.ogg |
+| sound.voice.D2.04 | 1 | public/audio/opus/voice/D2.04.ogg |
+| sound.voice.D2.05 | 1 | public/audio/opus/voice/D2.05.ogg |
+| sound.voice.D2.06 | 1 | public/audio/opus/voice/D2.06.ogg |
+| sound.voice.D2.07 | 1 | public/audio/opus/voice/D2.07.ogg |
+| sound.voice.D2.08 | 1 | public/audio/opus/voice/D2.08.ogg |
+| sound.voice.D2.09 | 1 | public/audio/opus/voice/D2.09.ogg |
+| sound.voice.D2.10 | 1 | public/audio/opus/voice/D2.10.ogg |
+| sound.voice.D2.11 | 1 | public/audio/opus/voice/D2.11.ogg |
+| sound.voice.D2.12 | 1 | public/audio/opus/voice/D2.12.ogg |
+| sound.voice.D2.70 | 1 | public/audio/opus/voice/D2.70.ogg |
+| sound.voice.D2.71 | 1 | public/audio/opus/voice/D2.71.ogg |
+| sound.voice.D2.72 | 1 | public/audio/opus/voice/D2.72.ogg |
+| sound.voice.D2.73 | 1 | public/audio/opus/voice/D2.73.ogg |
+| sound.voice.D2.74 | 1 | public/audio/opus/voice/D2.74.ogg |
+| sound.voice.D2.75 | 1 | public/audio/opus/voice/D2.75.ogg |
+| sound.voice.D2.76 | 1 | public/audio/opus/voice/D2.76.ogg |
+| sound.voice.D2.77 | 1 | public/audio/opus/voice/D2.77.ogg |
+| sound.voice.D2.78 | 1 | public/audio/opus/voice/D2.78.ogg |
+| sound.voice.D2.79 | 1 | public/audio/opus/voice/D2.79.ogg |
+| sound.voice.D2.80 | 1 | public/audio/opus/voice/D2.80.ogg |
+| sound.voice.D2.81 | 1 | public/audio/opus/voice/D2.81.ogg |
+| sound.voice.D2.82 | 1 | public/audio/opus/voice/D2.82.ogg |
+| sound.voice.D2.83 | 1 | public/audio/opus/voice/D2.83.ogg |
+| sound.voice.D2.84 | 1 | public/audio/opus/voice/D2.84.ogg |
+
+## Rows without (the game treats them as stand-ins)
+
+- sound: tape.load rocket.launch
+- music: none
+- voice: A1.01 A1.06 A1.10 A1.11 A2.03 A2.07 A3.01 A3.02 A3.10 A3.13 A3.16 A3.19 A4.03 A4.07 A4.09 A5.05 A5.08 A5.09 A5.11 A5.13 A5.14 A5.15 A5.18 A5.21 A5.22 A5.24 A5.26 A5.28 A5.31 A5.32 A6.01 A6.04 A6.05 A6.07 A6.08 A6.12 A6.15 A6.16 A6.18 A6.23 A6.29 A6.33 A6.39 A6.45 A6.50 A6.53 A6.54 A6.56 A6.58 A6.60 A6.63 A6.64 A6.70 A6.73 A6.76 A6.82 A7.05 A7.06 A7.07 A7.08 A7.10 A7.11 A7.12 A7.13 A7.14 A7.19 A7.21 A8.01 A8.03 A8.05 A8.07 A8.09 A8.10 A8.11 A8.12 A8.13 A9.01 A9.03 A9.05 A9.07 A9.09 A9.11 A9.13 A9.17 A9.20 A9.22 A9.24 A9.25 A9.26 A9.27 A9.28 A9.29 A9.30 A9.31 A9.32 A9.33 A9.34 A9.35 A9.36 A10.01 A10.06 A10.08 A10.13 A10.20 A10.22 A10.22a A10.23 A10.27 A10.30 A10.34 A10.35 A10.37 A10.38 A10.39 A11.01 A11.04 A11.05 A11.07 A11.11 A12.02 A12.04 A12.09 A12.10 A13.01 A13.04 A13.06 A13.08 A13.08a A13.08b B1.01 B1.03 B1.04 B1.06 B1.07 B1.09 B1.10 B1.11 B1.13 B1.15 B2.01 B2.02 B2.03 B2.04 B2.12 B2.13 B2.14 B2.15 B3.01 B3.05 B3.07 B3.09 B4.01 B4.04 B4.07 B5.01 B5.02 B5.04 B5.07 B5.09 B6.01 B6.04 B6.06 B6.08 B7.01 B7.02 B7.03 B7.07 B7.11 B7.16 B7.17 B8.01 B8.03 B8.06 B8.10 B8.11 B9.01 B9.04 B9.05 B9.06 B9.07 B9.09 B9.11 B10.01 B11.02 B11.05 B12.04 B12.05 B12.06 B12.07 B12.08 B12.09 B12.10 B12.12 B12.13 B12.14 B12.15 B12.16 B12.17 B12.19 B12.22 B13.01 B13.02 B13.05 B13.06 C1.01 C1.03 C1.07 C2.01 C2.03 C2.04 C2.05 C2.09 C2.10 C2.12 C3.06 C3.07 C3.08 C3.09 C4.03 C4.04 C4.05 C5.02 C5.04 C5.05 C5.06 C6.01 C6.02 C6.03 C6.04 C6.07 C6.09 C6.10 C6.11 C7.02 C7.05 C7.09 C8.01 C8.02 C8.03 C8.04 C8.05 C8.07 C9.01 C9.03 C9.04 C10.01 C10.05 C10.06 C10.06a C10.07 C10.10 C10.11 C10.12 C10.13 C11.01 C11.04 C11.05 C11.06 C11.08 C11.10 C11.13 C11.14 C11.15 C12.01 C12.04 C12.05 C14.07 C15.03 C15.04 C15.05 D1.05 D1.06 D1.07 D1.08 D1.09 D1.10 D1.15 D1.16 D1.17 D1.18 D1.19 D1.20 D1.21 D1.22 D1.42 D1.43 D1.44 D1.45 D1.46 D1.47 D1.56 D1.57 D1.58 D1.59 D1.60 D1.99 D1.100 D1.105 D1.106 D1.107 D1.124 D1.125 D1.126 D1.127 D1.149 D1.150 D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 D1.164 D1.165 D1.166 D2.29 D2.30 D2.31 D2.32 D2.33 D2.34 D2.35 D2.36 D2.37 D2.38 D2.39 D2.40 D2.41 D2.57 D2.58 D2.59 D2.60 D2.61 D2.62 D2.63 D2.64 D2.65 D2.66 D2.67 D2.68 D2.69 D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 D2.109 D2.110 D2.111 D2.112 D2.113 D2.114 D3.01 D3.04 D3.07 D3.08 D3.09 D3.10 D3.14 D3.14a D3.23 D3.24 D3.27 D3.30 D4.02 D4.03 D4.05 D5.01 D5.05 D5.05a D5.08 D5.08a E1.01 E1.02 E1.03 E1.04 E1.05 E1.06 E1.07 E1.08 E1.09 E1.10 E1.11 E1.12 E1.13 E1.14 E1.19 E1.20 E1.21 E1.22 E1.23 E2.01 E2.02 E2.03 E2.04 E2.05 E3.02 E3.04 E3.07 E4.04 E4.05 E4.06 E4.07 E4.08 E4.09 E5.01 E5.02 E5.04 E5.08 E5.09 E8.01 E8.02 E8.05 E8.06 E8.07 E8.08 E9.01 E9.03 E9.04 E9.05 F1.01 F1.02 F1.03 F1.04 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.18 F1.19 F1.20 F1.21 F1.22 F1.23 F1.24 F1.25 F1.26 F1.27 F1.28 F1.29 F1.30 F1.31 F1.32 F1.33 F1.34 F1.35 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46 G1.01 G1.02 G1.03 G2.01 G2.02 G2.03 G2.04 G2.05 G2.06 G2.07 G2.08 G3.01 G3.02 G3.03 G3.04 G3.05 G3.06 G3.07 G3.08 G3.09 G3.10 G3.11 G3.12 G3.13 G3.14 G3.15 G3.16 G3.17 G3.18 G3.19 G3.20 G3.21 G3.22 G3.23 G4.01 G4.02 G4.03 G4.04 G4.05 G4.06 G4.07 G4.08 G4.09 G4.10 G4.11 G4.12 G4.13 G4.14 G4.15 G4.16 G4.17 G4.18 G4.19 G4.20 G4.21 G4.22 G4.23 G4.24 G5.01 G5.02 G5.03 G5.04 G5.05 G5.06 G5.07 G5.08 G5.09 G5.10 G5.11 G5.12 G5.13 G5.14 G5.15 G5.16 G5.17 H1.01 H1.02 H1.03 H1.04 H1.05 H1.06 H1.07 H1.08 H1.09 H1.10 H1.11 H1.12 H1.13 H1.14 H1.15 H1.16 H1.17 H2.01 H2.02 H2.03 H2.04 H2.05 H2.06 H2.07 H2.08
+- mix: mix

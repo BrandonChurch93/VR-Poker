@@ -1,0 +1,1820 @@
+{
+ "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
+ "total": 783,
+ "own": 207,
+ "groups": {
+  "sound": {
+   "rows": 132,
+   "own": 130
+  },
+  "music": {
+   "rows": 5,
+   "own": 5
+  },
+  "voice": {
+   "rows": 645,
+   "own": 72
+  },
+  "mix": {
+   "rows": 1,
+   "own": 0
+  }
+ },
+ "rows": [
+  {
+   "part": "sound.bed.room_tone",
+   "files": [
+    "public/audio/opus/sfx/bed.room_tone.ogg",
+    "public/audio/mp3/sfx/bed.room_tone.mp3"
+   ]
+  },
+  {
+   "part": "sound.bed.fan_motor",
+   "files": [
+    "public/audio/opus/sfx/bed.fan_motor.ogg",
+    "public/audio/mp3/sfx/bed.fan_motor.mp3"
+   ]
+  },
+  {
+   "part": "sound.fan.tick",
+   "files": [
+    "public/audio/opus/sfx/fan.tick.1.ogg",
+    "public/audio/mp3/sfx/fan.tick.1.mp3",
+    "public/audio/opus/sfx/fan.tick.2.ogg",
+    "public/audio/mp3/sfx/fan.tick.2.mp3",
+    "public/audio/opus/sfx/fan.tick.3.ogg",
+    "public/audio/mp3/sfx/fan.tick.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.bed.neon",
+   "files": [
+    "public/audio/opus/sfx/bed.neon.ogg",
+    "public/audio/mp3/sfx/bed.neon.mp3"
+   ]
+  },
+  {
+   "part": "sound.neon.flicker",
+   "files": [
+    "public/audio/opus/sfx/neon.flicker.1.ogg",
+    "public/audio/mp3/sfx/neon.flicker.1.mp3",
+    "public/audio/opus/sfx/neon.flicker.2.ogg",
+    "public/audio/mp3/sfx/neon.flicker.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.bed.street",
+   "files": [
+    "public/audio/opus/sfx/bed.street.ogg",
+    "public/audio/mp3/sfx/bed.street.mp3"
+   ]
+  },
+  {
+   "part": "sound.street.car_pass",
+   "files": [
+    "public/audio/opus/sfx/street.car_pass.1.ogg",
+    "public/audio/mp3/sfx/street.car_pass.1.mp3",
+    "public/audio/opus/sfx/street.car_pass.2.ogg",
+    "public/audio/mp3/sfx/street.car_pass.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.street.horn_far",
+   "files": [
+    "public/audio/opus/sfx/street.horn_far.ogg",
+    "public/audio/mp3/sfx/street.horn_far.mp3"
+   ]
+  },
+  {
+   "part": "sound.street.siren_pass",
+   "files": [
+    "public/audio/opus/sfx/street.siren_pass.ogg",
+    "public/audio/mp3/sfx/street.siren_pass.mp3"
+   ]
+  },
+  {
+   "part": "sound.bed.radio_static",
+   "files": [
+    "public/audio/opus/sfx/bed.radio_static.ogg",
+    "public/audio/mp3/sfx/bed.radio_static.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.riffle",
+   "files": [
+    "public/audio/opus/sfx/cards.riffle.1.ogg",
+    "public/audio/mp3/sfx/cards.riffle.1.mp3",
+    "public/audio/opus/sfx/cards.riffle.2.ogg",
+    "public/audio/mp3/sfx/cards.riffle.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.overhand",
+   "files": [
+    "public/audio/opus/sfx/cards.overhand.ogg",
+    "public/audio/mp3/sfx/cards.overhand.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.deal",
+   "files": [
+    "public/audio/opus/sfx/cards.deal.1.ogg",
+    "public/audio/mp3/sfx/cards.deal.1.mp3",
+    "public/audio/opus/sfx/cards.deal.2.ogg",
+    "public/audio/mp3/sfx/cards.deal.2.mp3",
+    "public/audio/opus/sfx/cards.deal.3.ogg",
+    "public/audio/mp3/sfx/cards.deal.3.mp3",
+    "public/audio/opus/sfx/cards.deal.4.ogg",
+    "public/audio/mp3/sfx/cards.deal.4.mp3",
+    "public/audio/opus/sfx/cards.deal.5.ogg",
+    "public/audio/mp3/sfx/cards.deal.5.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.toss",
+   "files": [
+    "public/audio/opus/sfx/cards.toss.1.ogg",
+    "public/audio/mp3/sfx/cards.toss.1.mp3",
+    "public/audio/opus/sfx/cards.toss.2.ogg",
+    "public/audio/mp3/sfx/cards.toss.2.mp3",
+    "public/audio/opus/sfx/cards.toss.3.ogg",
+    "public/audio/mp3/sfx/cards.toss.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.flip",
+   "files": [
+    "public/audio/opus/sfx/cards.flip.1.ogg",
+    "public/audio/mp3/sfx/cards.flip.1.mp3",
+    "public/audio/opus/sfx/cards.flip.2.ogg",
+    "public/audio/mp3/sfx/cards.flip.2.mp3",
+    "public/audio/opus/sfx/cards.flip.3.ogg",
+    "public/audio/mp3/sfx/cards.flip.3.mp3",
+    "public/audio/opus/sfx/cards.flip.4.ogg",
+    "public/audio/mp3/sfx/cards.flip.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.pickup",
+   "files": [
+    "public/audio/opus/sfx/cards.pickup.1.ogg",
+    "public/audio/mp3/sfx/cards.pickup.1.mp3",
+    "public/audio/opus/sfx/cards.pickup.2.ogg",
+    "public/audio/mp3/sfx/cards.pickup.2.mp3",
+    "public/audio/opus/sfx/cards.pickup.3.ogg",
+    "public/audio/mp3/sfx/cards.pickup.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.slide",
+   "files": [
+    "public/audio/opus/sfx/cards.slide.1.ogg",
+    "public/audio/mp3/sfx/cards.slide.1.mp3",
+    "public/audio/opus/sfx/cards.slide.2.ogg",
+    "public/audio/mp3/sfx/cards.slide.2.mp3",
+    "public/audio/opus/sfx/cards.slide.3.ogg",
+    "public/audio/mp3/sfx/cards.slide.3.mp3",
+    "public/audio/opus/sfx/cards.slide.4.ogg",
+    "public/audio/mp3/sfx/cards.slide.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.cards.floor",
+   "files": [
+    "public/audio/opus/sfx/cards.floor.ogg",
+    "public/audio/mp3/sfx/cards.floor.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.push",
+   "files": [
+    "public/audio/opus/sfx/money.push.1.ogg",
+    "public/audio/mp3/sfx/money.push.1.mp3",
+    "public/audio/opus/sfx/money.push.2.ogg",
+    "public/audio/mp3/sfx/money.push.2.mp3",
+    "public/audio/opus/sfx/money.push.3.ogg",
+    "public/audio/mp3/sfx/money.push.3.mp3",
+    "public/audio/opus/sfx/money.push.4.ogg",
+    "public/audio/mp3/sfx/money.push.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.drop",
+   "files": [
+    "public/audio/opus/sfx/money.drop.1.ogg",
+    "public/audio/mp3/sfx/money.drop.1.mp3",
+    "public/audio/opus/sfx/money.drop.2.ogg",
+    "public/audio/mp3/sfx/money.drop.2.mp3",
+    "public/audio/opus/sfx/money.drop.3.ogg",
+    "public/audio/mp3/sfx/money.drop.3.mp3",
+    "public/audio/opus/sfx/money.drop.4.ogg",
+    "public/audio/mp3/sfx/money.drop.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.rake",
+   "files": [
+    "public/audio/opus/sfx/money.rake.1.ogg",
+    "public/audio/mp3/sfx/money.rake.1.mp3",
+    "public/audio/opus/sfx/money.rake.2.ogg",
+    "public/audio/mp3/sfx/money.rake.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.roll",
+   "files": [
+    "public/audio/opus/sfx/money.roll.1.ogg",
+    "public/audio/mp3/sfx/money.roll.1.mp3",
+    "public/audio/opus/sfx/money.roll.2.ogg",
+    "public/audio/mp3/sfx/money.roll.2.mp3",
+    "public/audio/opus/sfx/money.roll.3.ogg",
+    "public/audio/mp3/sfx/money.roll.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.handle",
+   "files": [
+    "public/audio/opus/sfx/money.handle.1.ogg",
+    "public/audio/mp3/sfx/money.handle.1.mp3",
+    "public/audio/opus/sfx/money.handle.2.ogg",
+    "public/audio/mp3/sfx/money.handle.2.mp3",
+    "public/audio/opus/sfx/money.handle.3.ogg",
+    "public/audio/mp3/sfx/money.handle.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.money.jacket",
+   "files": [
+    "public/audio/opus/sfx/money.jacket.1.ogg",
+    "public/audio/mp3/sfx/money.jacket.1.mp3",
+    "public/audio/opus/sfx/money.jacket.2.ogg",
+    "public/audio/mp3/sfx/money.jacket.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.table.knock",
+   "files": [
+    "public/audio/opus/sfx/table.knock.1.ogg",
+    "public/audio/mp3/sfx/table.knock.1.mp3",
+    "public/audio/opus/sfx/table.knock.2.ogg",
+    "public/audio/mp3/sfx/table.knock.2.mp3",
+    "public/audio/opus/sfx/table.knock.3.ogg",
+    "public/audio/mp3/sfx/table.knock.3.mp3",
+    "public/audio/opus/sfx/table.knock.4.ogg",
+    "public/audio/mp3/sfx/table.knock.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.keys.drop",
+   "files": [
+    "public/audio/opus/sfx/keys.drop.1.ogg",
+    "public/audio/mp3/sfx/keys.drop.1.mp3",
+    "public/audio/opus/sfx/keys.drop.2.ogg",
+    "public/audio/mp3/sfx/keys.drop.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.keys.handle",
+   "files": [
+    "public/audio/opus/sfx/keys.handle.1.ogg",
+    "public/audio/mp3/sfx/keys.handle.1.mp3",
+    "public/audio/opus/sfx/keys.handle.2.ogg",
+    "public/audio/mp3/sfx/keys.handle.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.table.slap",
+   "files": [
+    "public/audio/opus/sfx/table.slap.1.ogg",
+    "public/audio/mp3/sfx/table.slap.1.mp3",
+    "public/audio/opus/sfx/table.slap.2.ogg",
+    "public/audio/mp3/sfx/table.slap.2.mp3",
+    "public/audio/opus/sfx/table.slap.3.ogg",
+    "public/audio/mp3/sfx/table.slap.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.card.ranking",
+   "files": [
+    "public/audio/opus/sfx/card.ranking.1.ogg",
+    "public/audio/mp3/sfx/card.ranking.1.mp3",
+    "public/audio/opus/sfx/card.ranking.2.ogg",
+    "public/audio/mp3/sfx/card.ranking.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.down_felt",
+   "files": [
+    "public/audio/opus/sfx/glass.down_felt.1.ogg",
+    "public/audio/mp3/sfx/glass.down_felt.1.mp3",
+    "public/audio/opus/sfx/glass.down_felt.2.ogg",
+    "public/audio/mp3/sfx/glass.down_felt.2.mp3",
+    "public/audio/opus/sfx/glass.down_felt.3.ogg",
+    "public/audio/mp3/sfx/glass.down_felt.3.mp3",
+    "public/audio/opus/sfx/glass.down_felt.4.ogg",
+    "public/audio/mp3/sfx/glass.down_felt.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.down_wood",
+   "files": [
+    "public/audio/opus/sfx/glass.down_wood.1.ogg",
+    "public/audio/mp3/sfx/glass.down_wood.1.mp3",
+    "public/audio/opus/sfx/glass.down_wood.2.ogg",
+    "public/audio/mp3/sfx/glass.down_wood.2.mp3",
+    "public/audio/opus/sfx/glass.down_wood.3.ogg",
+    "public/audio/mp3/sfx/glass.down_wood.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.clink",
+   "files": [
+    "public/audio/opus/sfx/glass.clink.1.ogg",
+    "public/audio/mp3/sfx/glass.clink.1.mp3",
+    "public/audio/opus/sfx/glass.clink.2.ogg",
+    "public/audio/mp3/sfx/glass.clink.2.mp3",
+    "public/audio/opus/sfx/glass.clink.3.ogg",
+    "public/audio/mp3/sfx/glass.clink.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.pour.short",
+   "files": [
+    "public/audio/opus/sfx/pour.short.1.ogg",
+    "public/audio/mp3/sfx/pour.short.1.mp3",
+    "public/audio/opus/sfx/pour.short.2.ogg",
+    "public/audio/mp3/sfx/pour.short.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.pour.stream",
+   "files": [
+    "public/audio/opus/sfx/pour.stream.ogg",
+    "public/audio/mp3/sfx/pour.stream.mp3"
+   ]
+  },
+  {
+   "part": "sound.pour.glug",
+   "files": [
+    "public/audio/opus/sfx/pour.glug.1.ogg",
+    "public/audio/mp3/sfx/pour.glug.1.mp3",
+    "public/audio/opus/sfx/pour.glug.2.ogg",
+    "public/audio/mp3/sfx/pour.glug.2.mp3",
+    "public/audio/opus/sfx/pour.glug.3.ogg",
+    "public/audio/mp3/sfx/pour.glug.3.mp3",
+    "public/audio/opus/sfx/pour.glug.4.ogg",
+    "public/audio/mp3/sfx/pour.glug.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.pour.end",
+   "files": [
+    "public/audio/opus/sfx/pour.end.1.ogg",
+    "public/audio/mp3/sfx/pour.end.1.mp3",
+    "public/audio/opus/sfx/pour.end.2.ogg",
+    "public/audio/mp3/sfx/pour.end.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.pour.overflow",
+   "files": [
+    "public/audio/opus/sfx/pour.overflow.ogg",
+    "public/audio/mp3/sfx/pour.overflow.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.tip",
+   "files": [
+    "public/audio/opus/sfx/glass.tip.1.ogg",
+    "public/audio/mp3/sfx/glass.tip.1.mp3",
+    "public/audio/opus/sfx/glass.tip.2.ogg",
+    "public/audio/mp3/sfx/glass.tip.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.bottle.down",
+   "files": [
+    "public/audio/opus/sfx/bottle.down.1.ogg",
+    "public/audio/mp3/sfx/bottle.down.1.mp3",
+    "public/audio/opus/sfx/bottle.down.2.ogg",
+    "public/audio/mp3/sfx/bottle.down.2.mp3",
+    "public/audio/opus/sfx/bottle.down.3.ogg",
+    "public/audio/mp3/sfx/bottle.down.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.beer.cap",
+   "files": [
+    "public/audio/opus/sfx/beer.cap.1.ogg",
+    "public/audio/mp3/sfx/beer.cap.1.mp3"
+   ]
+  },
+  {
+   "part": "sound.beer.crate",
+   "files": [
+    "public/audio/opus/sfx/beer.crate.1.ogg",
+    "public/audio/mp3/sfx/beer.crate.1.mp3",
+    "public/audio/opus/sfx/beer.crate.2.ogg",
+    "public/audio/mp3/sfx/beer.crate.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.beer.down",
+   "files": [
+    "public/audio/opus/sfx/beer.down.1.ogg",
+    "public/audio/mp3/sfx/beer.down.1.mp3",
+    "public/audio/opus/sfx/beer.down.2.ogg",
+    "public/audio/mp3/sfx/beer.down.2.mp3",
+    "public/audio/opus/sfx/beer.down.3.ogg",
+    "public/audio/mp3/sfx/beer.down.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.bottle.smash",
+   "files": [
+    "public/audio/opus/sfx/bottle.smash.1.ogg",
+    "public/audio/mp3/sfx/bottle.smash.1.mp3",
+    "public/audio/opus/sfx/bottle.smash.2.ogg",
+    "public/audio/mp3/sfx/bottle.smash.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.smash",
+   "files": [
+    "public/audio/opus/sfx/glass.smash.1.ogg",
+    "public/audio/mp3/sfx/glass.smash.1.mp3",
+    "public/audio/opus/sfx/glass.smash.2.ogg",
+    "public/audio/mp3/sfx/glass.smash.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.beer.smash",
+   "files": [
+    "public/audio/opus/sfx/beer.smash.ogg",
+    "public/audio/mp3/sfx/beer.smash.mp3"
+   ]
+  },
+  {
+   "part": "sound.glass.bounce",
+   "files": [
+    "public/audio/opus/sfx/glass.bounce.1.ogg",
+    "public/audio/mp3/sfx/glass.bounce.1.mp3",
+    "public/audio/opus/sfx/glass.bounce.2.ogg",
+    "public/audio/mp3/sfx/glass.bounce.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.liquid.thrown",
+   "files": [
+    "public/audio/opus/sfx/liquid.thrown.1.ogg",
+    "public/audio/mp3/sfx/liquid.thrown.1.mp3",
+    "public/audio/opus/sfx/liquid.thrown.2.ogg",
+    "public/audio/mp3/sfx/liquid.thrown.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.liquid.poured",
+   "files": [
+    "public/audio/opus/sfx/liquid.poured.ogg",
+    "public/audio/mp3/sfx/liquid.poured.mp3"
+   ]
+  },
+  {
+   "part": "sound.lighter.open",
+   "files": [
+    "public/audio/opus/sfx/lighter.open.1.ogg",
+    "public/audio/mp3/sfx/lighter.open.1.mp3",
+    "public/audio/opus/sfx/lighter.open.2.ogg",
+    "public/audio/mp3/sfx/lighter.open.2.mp3",
+    "public/audio/opus/sfx/lighter.open.3.ogg",
+    "public/audio/mp3/sfx/lighter.open.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.lighter.strike",
+   "files": [
+    "public/audio/opus/sfx/lighter.strike.1.ogg",
+    "public/audio/mp3/sfx/lighter.strike.1.mp3",
+    "public/audio/opus/sfx/lighter.strike.2.ogg",
+    "public/audio/mp3/sfx/lighter.strike.2.mp3",
+    "public/audio/opus/sfx/lighter.strike.3.ogg",
+    "public/audio/mp3/sfx/lighter.strike.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.lighter.miss",
+   "files": [
+    "public/audio/opus/sfx/lighter.miss.1.ogg",
+    "public/audio/mp3/sfx/lighter.miss.1.mp3",
+    "public/audio/opus/sfx/lighter.miss.2.ogg",
+    "public/audio/mp3/sfx/lighter.miss.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.lighter.flame",
+   "files": [
+    "public/audio/opus/sfx/lighter.flame.ogg",
+    "public/audio/mp3/sfx/lighter.flame.mp3"
+   ]
+  },
+  {
+   "part": "sound.lighter.close",
+   "files": [
+    "public/audio/opus/sfx/lighter.close.1.ogg",
+    "public/audio/mp3/sfx/lighter.close.1.mp3",
+    "public/audio/opus/sfx/lighter.close.2.ogg",
+    "public/audio/mp3/sfx/lighter.close.2.mp3",
+    "public/audio/opus/sfx/lighter.close.3.ogg",
+    "public/audio/mp3/sfx/lighter.close.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.cigar.draw",
+   "files": [
+    "public/audio/opus/sfx/cigar.draw.1.ogg",
+    "public/audio/mp3/sfx/cigar.draw.1.mp3",
+    "public/audio/opus/sfx/cigar.draw.2.ogg",
+    "public/audio/mp3/sfx/cigar.draw.2.mp3",
+    "public/audio/opus/sfx/cigar.draw.3.ogg",
+    "public/audio/mp3/sfx/cigar.draw.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.cigar.ash",
+   "files": [
+    "public/audio/opus/sfx/cigar.ash.1.ogg",
+    "public/audio/mp3/sfx/cigar.ash.1.mp3",
+    "public/audio/opus/sfx/cigar.ash.2.ogg",
+    "public/audio/mp3/sfx/cigar.ash.2.mp3",
+    "public/audio/opus/sfx/cigar.ash.3.ogg",
+    "public/audio/mp3/sfx/cigar.ash.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.cigar.cut",
+   "files": [
+    "public/audio/opus/sfx/cigar.cut.1.ogg",
+    "public/audio/mp3/sfx/cigar.cut.1.mp3",
+    "public/audio/opus/sfx/cigar.cut.2.ogg",
+    "public/audio/mp3/sfx/cigar.cut.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.cigar.light",
+   "files": [
+    "public/audio/opus/sfx/cigar.light.ogg",
+    "public/audio/mp3/sfx/cigar.light.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.crack",
+   "files": [
+    "public/audio/opus/sfx/peanut.crack.1.ogg",
+    "public/audio/mp3/sfx/peanut.crack.1.mp3",
+    "public/audio/opus/sfx/peanut.crack.2.ogg",
+    "public/audio/mp3/sfx/peanut.crack.2.mp3",
+    "public/audio/opus/sfx/peanut.crack.3.ogg",
+    "public/audio/mp3/sfx/peanut.crack.3.mp3",
+    "public/audio/opus/sfx/peanut.crack.4.ogg",
+    "public/audio/mp3/sfx/peanut.crack.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.bowl",
+   "files": [
+    "public/audio/opus/sfx/peanut.bowl.1.ogg",
+    "public/audio/mp3/sfx/peanut.bowl.1.mp3",
+    "public/audio/opus/sfx/peanut.bowl.2.ogg",
+    "public/audio/mp3/sfx/peanut.bowl.2.mp3",
+    "public/audio/opus/sfx/peanut.bowl.3.ogg",
+    "public/audio/mp3/sfx/peanut.bowl.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.crunch",
+   "files": [
+    "public/audio/opus/sfx/peanut.crunch.1.ogg",
+    "public/audio/mp3/sfx/peanut.crunch.1.mp3",
+    "public/audio/opus/sfx/peanut.crunch.2.ogg",
+    "public/audio/mp3/sfx/peanut.crunch.2.mp3",
+    "public/audio/opus/sfx/peanut.crunch.3.ogg",
+    "public/audio/mp3/sfx/peanut.crunch.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.head",
+   "files": [
+    "public/audio/opus/sfx/peanut.head.1.ogg",
+    "public/audio/mp3/sfx/peanut.head.1.mp3",
+    "public/audio/opus/sfx/peanut.head.2.ogg",
+    "public/audio/mp3/sfx/peanut.head.2.mp3",
+    "public/audio/opus/sfx/peanut.head.3.ogg",
+    "public/audio/mp3/sfx/peanut.head.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.leather",
+   "files": [
+    "public/audio/opus/sfx/peanut.leather.1.ogg",
+    "public/audio/mp3/sfx/peanut.leather.1.mp3",
+    "public/audio/opus/sfx/peanut.leather.2.ogg",
+    "public/audio/mp3/sfx/peanut.leather.2.mp3",
+    "public/audio/opus/sfx/peanut.leather.3.ogg",
+    "public/audio/mp3/sfx/peanut.leather.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.plop",
+   "files": [
+    "public/audio/opus/sfx/peanut.plop.1.ogg",
+    "public/audio/mp3/sfx/peanut.plop.1.mp3",
+    "public/audio/opus/sfx/peanut.plop.2.ogg",
+    "public/audio/mp3/sfx/peanut.plop.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.ashtray",
+   "files": [
+    "public/audio/opus/sfx/peanut.ashtray.1.ogg",
+    "public/audio/mp3/sfx/peanut.ashtray.1.mp3",
+    "public/audio/opus/sfx/peanut.ashtray.2.ogg",
+    "public/audio/mp3/sfx/peanut.ashtray.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.peanut.land",
+   "files": [
+    "public/audio/opus/sfx/peanut.land.1.ogg",
+    "public/audio/mp3/sfx/peanut.land.1.mp3",
+    "public/audio/opus/sfx/peanut.land.2.ogg",
+    "public/audio/mp3/sfx/peanut.land.2.mp3",
+    "public/audio/opus/sfx/peanut.land.3.ogg",
+    "public/audio/mp3/sfx/peanut.land.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.dice.roll",
+   "files": [
+    "public/audio/opus/sfx/dice.roll.1.ogg",
+    "public/audio/mp3/sfx/dice.roll.1.mp3",
+    "public/audio/opus/sfx/dice.roll.2.ogg",
+    "public/audio/mp3/sfx/dice.roll.2.mp3",
+    "public/audio/opus/sfx/dice.roll.3.ogg",
+    "public/audio/mp3/sfx/dice.roll.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.dice.shake",
+   "files": [
+    "public/audio/opus/sfx/dice.shake.1.ogg",
+    "public/audio/mp3/sfx/dice.shake.1.mp3",
+    "public/audio/opus/sfx/dice.shake.2.ogg",
+    "public/audio/mp3/sfx/dice.shake.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.dice.floor",
+   "files": [
+    "public/audio/opus/sfx/dice.floor.1.ogg",
+    "public/audio/mp3/sfx/dice.floor.1.mp3",
+    "public/audio/opus/sfx/dice.floor.2.ogg",
+    "public/audio/mp3/sfx/dice.floor.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.lamp.chain",
+   "files": [
+    "public/audio/opus/sfx/lamp.chain.1.ogg",
+    "public/audio/mp3/sfx/lamp.chain.1.mp3",
+    "public/audio/opus/sfx/lamp.chain.2.ogg",
+    "public/audio/mp3/sfx/lamp.chain.2.mp3",
+    "public/audio/opus/sfx/lamp.chain.3.ogg",
+    "public/audio/mp3/sfx/lamp.chain.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.lamp.swing",
+   "files": [
+    "public/audio/opus/sfx/lamp.swing.ogg",
+    "public/audio/mp3/sfx/lamp.swing.mp3"
+   ]
+  },
+  {
+   "part": "sound.watch.button",
+   "files": [
+    "public/audio/opus/sfx/watch.button.1.ogg",
+    "public/audio/mp3/sfx/watch.button.1.mp3",
+    "public/audio/opus/sfx/watch.button.2.ogg",
+    "public/audio/mp3/sfx/watch.button.2.mp3",
+    "public/audio/opus/sfx/watch.button.3.ogg",
+    "public/audio/mp3/sfx/watch.button.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.chair.creak",
+   "files": [
+    "public/audio/opus/sfx/chair.creak.1.ogg",
+    "public/audio/mp3/sfx/chair.creak.1.mp3",
+    "public/audio/opus/sfx/chair.creak.2.ogg",
+    "public/audio/mp3/sfx/chair.creak.2.mp3",
+    "public/audio/opus/sfx/chair.creak.3.ogg",
+    "public/audio/mp3/sfx/chair.creak.3.mp3",
+    "public/audio/opus/sfx/chair.creak.4.ogg",
+    "public/audio/mp3/sfx/chair.creak.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.chair.scrape",
+   "files": [
+    "public/audio/opus/sfx/chair.scrape.1.ogg",
+    "public/audio/mp3/sfx/chair.scrape.1.mp3",
+    "public/audio/opus/sfx/chair.scrape.2.ogg",
+    "public/audio/mp3/sfx/chair.scrape.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.cloth.leather",
+   "files": [
+    "public/audio/opus/sfx/cloth.leather.1.ogg",
+    "public/audio/mp3/sfx/cloth.leather.1.mp3",
+    "public/audio/opus/sfx/cloth.leather.2.ogg",
+    "public/audio/mp3/sfx/cloth.leather.2.mp3",
+    "public/audio/opus/sfx/cloth.leather.3.ogg",
+    "public/audio/mp3/sfx/cloth.leather.3.mp3",
+    "public/audio/opus/sfx/cloth.leather.4.ogg",
+    "public/audio/mp3/sfx/cloth.leather.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.cloth.wool",
+   "files": [
+    "public/audio/opus/sfx/cloth.wool.1.ogg",
+    "public/audio/mp3/sfx/cloth.wool.1.mp3",
+    "public/audio/opus/sfx/cloth.wool.2.ogg",
+    "public/audio/mp3/sfx/cloth.wool.2.mp3",
+    "public/audio/opus/sfx/cloth.wool.3.ogg",
+    "public/audio/mp3/sfx/cloth.wool.3.mp3",
+    "public/audio/opus/sfx/cloth.wool.4.ogg",
+    "public/audio/mp3/sfx/cloth.wool.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.cloth.satin",
+   "files": [
+    "public/audio/opus/sfx/cloth.satin.1.ogg",
+    "public/audio/mp3/sfx/cloth.satin.1.mp3",
+    "public/audio/opus/sfx/cloth.satin.2.ogg",
+    "public/audio/mp3/sfx/cloth.satin.2.mp3",
+    "public/audio/opus/sfx/cloth.satin.3.ogg",
+    "public/audio/mp3/sfx/cloth.satin.3.mp3",
+    "public/audio/opus/sfx/cloth.satin.4.ogg",
+    "public/audio/mp3/sfx/cloth.satin.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.beads.click",
+   "files": [
+    "public/audio/opus/sfx/beads.click.1.ogg",
+    "public/audio/mp3/sfx/beads.click.1.mp3",
+    "public/audio/opus/sfx/beads.click.2.ogg",
+    "public/audio/mp3/sfx/beads.click.2.mp3",
+    "public/audio/opus/sfx/beads.click.3.ogg",
+    "public/audio/mp3/sfx/beads.click.3.mp3",
+    "public/audio/opus/sfx/beads.click.4.ogg",
+    "public/audio/mp3/sfx/beads.click.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.felt.brush",
+   "files": [
+    "public/audio/opus/sfx/felt.brush.1.ogg",
+    "public/audio/mp3/sfx/felt.brush.1.mp3",
+    "public/audio/opus/sfx/felt.brush.2.ogg",
+    "public/audio/mp3/sfx/felt.brush.2.mp3",
+    "public/audio/opus/sfx/felt.brush.3.ogg",
+    "public/audio/mp3/sfx/felt.brush.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.drop.felt",
+   "files": [
+    "public/audio/opus/sfx/drop.felt.1.ogg",
+    "public/audio/mp3/sfx/drop.felt.1.mp3",
+    "public/audio/opus/sfx/drop.felt.2.ogg",
+    "public/audio/mp3/sfx/drop.felt.2.mp3",
+    "public/audio/opus/sfx/drop.felt.3.ogg",
+    "public/audio/mp3/sfx/drop.felt.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.drop.metal_floor",
+   "files": [
+    "public/audio/opus/sfx/drop.metal_floor.1.ogg",
+    "public/audio/mp3/sfx/drop.metal_floor.1.mp3",
+    "public/audio/opus/sfx/drop.metal_floor.2.ogg",
+    "public/audio/mp3/sfx/drop.metal_floor.2.mp3",
+    "public/audio/opus/sfx/drop.metal_floor.3.ogg",
+    "public/audio/mp3/sfx/drop.metal_floor.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.drop.plastic_floor",
+   "files": [
+    "public/audio/opus/sfx/drop.plastic_floor.1.ogg",
+    "public/audio/mp3/sfx/drop.plastic_floor.1.mp3",
+    "public/audio/opus/sfx/drop.plastic_floor.2.ogg",
+    "public/audio/mp3/sfx/drop.plastic_floor.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.drop.wall",
+   "files": [
+    "public/audio/opus/sfx/drop.wall.1.ogg",
+    "public/audio/mp3/sfx/drop.wall.1.mp3",
+    "public/audio/opus/sfx/drop.wall.2.ogg",
+    "public/audio/mp3/sfx/drop.wall.2.mp3",
+    "public/audio/opus/sfx/drop.wall.3.ogg",
+    "public/audio/mp3/sfx/drop.wall.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.hit.slap",
+   "files": [
+    "public/audio/opus/sfx/hit.slap.1.ogg",
+    "public/audio/mp3/sfx/hit.slap.1.mp3",
+    "public/audio/opus/sfx/hit.slap.2.ogg",
+    "public/audio/mp3/sfx/hit.slap.2.mp3",
+    "public/audio/opus/sfx/hit.slap.3.ogg",
+    "public/audio/mp3/sfx/hit.slap.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.hit.pat",
+   "files": [
+    "public/audio/opus/sfx/hit.pat.1.ogg",
+    "public/audio/mp3/sfx/hit.pat.1.mp3",
+    "public/audio/opus/sfx/hit.pat.2.ogg",
+    "public/audio/mp3/sfx/hit.pat.2.mp3",
+    "public/audio/opus/sfx/hit.pat.3.ogg",
+    "public/audio/mp3/sfx/hit.pat.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.hit.head_pat",
+   "files": [
+    "public/audio/opus/sfx/hit.head_pat.1.ogg",
+    "public/audio/mp3/sfx/hit.head_pat.1.mp3",
+    "public/audio/opus/sfx/hit.head_pat.2.ogg",
+    "public/audio/mp3/sfx/hit.head_pat.2.mp3",
+    "public/audio/opus/sfx/hit.head_pat.3.ogg",
+    "public/audio/mp3/sfx/hit.head_pat.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.hit.body",
+   "files": [
+    "public/audio/opus/sfx/hit.body.1.ogg",
+    "public/audio/mp3/sfx/hit.body.1.mp3",
+    "public/audio/opus/sfx/hit.body.2.ogg",
+    "public/audio/mp3/sfx/hit.body.2.mp3",
+    "public/audio/opus/sfx/hit.body.3.ogg",
+    "public/audio/mp3/sfx/hit.body.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.hair.ruffle",
+   "files": [
+    "public/audio/opus/sfx/hair.ruffle.1.ogg",
+    "public/audio/mp3/sfx/hair.ruffle.1.mp3",
+    "public/audio/opus/sfx/hair.ruffle.2.ogg",
+    "public/audio/mp3/sfx/hair.ruffle.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.catch.palm",
+   "files": [
+    "public/audio/opus/sfx/catch.palm.1.ogg",
+    "public/audio/mp3/sfx/catch.palm.1.mp3",
+    "public/audio/opus/sfx/catch.palm.2.ogg",
+    "public/audio/mp3/sfx/catch.palm.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.menu.pick",
+   "files": [
+    "public/audio/opus/sfx/menu.pick.1.ogg",
+    "public/audio/mp3/sfx/menu.pick.1.mp3",
+    "public/audio/opus/sfx/menu.pick.2.ogg",
+    "public/audio/mp3/sfx/menu.pick.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.menu.tap",
+   "files": [
+    "public/audio/opus/sfx/menu.tap.1.ogg",
+    "public/audio/mp3/sfx/menu.tap.1.mp3",
+    "public/audio/opus/sfx/menu.tap.2.ogg",
+    "public/audio/mp3/sfx/menu.tap.2.mp3",
+    "public/audio/opus/sfx/menu.tap.3.ogg",
+    "public/audio/mp3/sfx/menu.tap.3.mp3",
+    "public/audio/opus/sfx/menu.tap.4.ogg",
+    "public/audio/mp3/sfx/menu.tap.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.shop.under",
+   "files": [
+    "public/audio/opus/sfx/shop.under.1.ogg",
+    "public/audio/mp3/sfx/shop.under.1.mp3",
+    "public/audio/opus/sfx/shop.under.2.ogg",
+    "public/audio/mp3/sfx/shop.under.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.shop.slide",
+   "files": [
+    "public/audio/opus/sfx/shop.slide.1.ogg",
+    "public/audio/mp3/sfx/shop.slide.1.mp3",
+    "public/audio/opus/sfx/shop.slide.2.ogg",
+    "public/audio/mp3/sfx/shop.slide.2.mp3",
+    "public/audio/opus/sfx/shop.slide.3.ogg",
+    "public/audio/mp3/sfx/shop.slide.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.darts.board",
+   "files": [
+    "public/audio/opus/sfx/darts.board.1.ogg",
+    "public/audio/mp3/sfx/darts.board.1.mp3",
+    "public/audio/opus/sfx/darts.board.2.ogg",
+    "public/audio/mp3/sfx/darts.board.2.mp3",
+    "public/audio/opus/sfx/darts.board.3.ogg",
+    "public/audio/mp3/sfx/darts.board.3.mp3",
+    "public/audio/opus/sfx/darts.board.4.ogg",
+    "public/audio/mp3/sfx/darts.board.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.darts.wall",
+   "files": [
+    "public/audio/opus/sfx/darts.wall.1.ogg",
+    "public/audio/mp3/sfx/darts.wall.1.mp3",
+    "public/audio/opus/sfx/darts.wall.2.ogg",
+    "public/audio/mp3/sfx/darts.wall.2.mp3",
+    "public/audio/opus/sfx/darts.wall.3.ogg",
+    "public/audio/mp3/sfx/darts.wall.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.darts.bounce",
+   "files": [
+    "public/audio/opus/sfx/darts.bounce.1.ogg",
+    "public/audio/mp3/sfx/darts.bounce.1.mp3",
+    "public/audio/opus/sfx/darts.bounce.2.ogg",
+    "public/audio/mp3/sfx/darts.bounce.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.ball.floor",
+   "files": [
+    "public/audio/opus/sfx/ball.floor.1.ogg",
+    "public/audio/mp3/sfx/ball.floor.1.mp3",
+    "public/audio/opus/sfx/ball.floor.2.ogg",
+    "public/audio/mp3/sfx/ball.floor.2.mp3",
+    "public/audio/opus/sfx/ball.floor.3.ogg",
+    "public/audio/mp3/sfx/ball.floor.3.mp3",
+    "public/audio/opus/sfx/ball.floor.4.ogg",
+    "public/audio/mp3/sfx/ball.floor.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.ball.table",
+   "files": [
+    "public/audio/opus/sfx/ball.table.1.ogg",
+    "public/audio/mp3/sfx/ball.table.1.mp3",
+    "public/audio/opus/sfx/ball.table.2.ogg",
+    "public/audio/mp3/sfx/ball.table.2.mp3",
+    "public/audio/opus/sfx/ball.table.3.ogg",
+    "public/audio/mp3/sfx/ball.table.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.ball.wall",
+   "files": [
+    "public/audio/opus/sfx/ball.wall.1.ogg",
+    "public/audio/mp3/sfx/ball.wall.1.mp3",
+    "public/audio/opus/sfx/ball.wall.2.ogg",
+    "public/audio/mp3/sfx/ball.wall.2.mp3",
+    "public/audio/opus/sfx/ball.wall.3.ogg",
+    "public/audio/mp3/sfx/ball.wall.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.ball.head",
+   "files": [
+    "public/audio/opus/sfx/ball.head.1.ogg",
+    "public/audio/mp3/sfx/ball.head.1.mp3",
+    "public/audio/opus/sfx/ball.head.2.ogg",
+    "public/audio/mp3/sfx/ball.head.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.coins.break",
+   "files": [
+    "public/audio/opus/sfx/coins.break.ogg",
+    "public/audio/mp3/sfx/coins.break.mp3"
+   ]
+  },
+  {
+   "part": "sound.coins.scatter",
+   "files": [
+    "public/audio/opus/sfx/coins.scatter.1.ogg",
+    "public/audio/mp3/sfx/coins.scatter.1.mp3",
+    "public/audio/opus/sfx/coins.scatter.2.ogg",
+    "public/audio/mp3/sfx/coins.scatter.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.coins.single",
+   "files": [
+    "public/audio/opus/sfx/coins.single.1.ogg",
+    "public/audio/mp3/sfx/coins.single.1.mp3",
+    "public/audio/opus/sfx/coins.single.2.ogg",
+    "public/audio/mp3/sfx/coins.single.2.mp3",
+    "public/audio/opus/sfx/coins.single.3.ogg",
+    "public/audio/mp3/sfx/coins.single.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.camera.shot",
+   "files": [
+    "public/audio/opus/sfx/camera.shot.1.ogg",
+    "public/audio/mp3/sfx/camera.shot.1.mp3",
+    "public/audio/opus/sfx/camera.shot.2.ogg",
+    "public/audio/mp3/sfx/camera.shot.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.camera.charge",
+   "files": [
+    "public/audio/opus/sfx/camera.charge.ogg",
+    "public/audio/mp3/sfx/camera.charge.mp3"
+   ]
+  },
+  {
+   "part": "sound.camera.print",
+   "files": [
+    "public/audio/opus/sfx/camera.print.1.ogg",
+    "public/audio/mp3/sfx/camera.print.1.mp3",
+    "public/audio/opus/sfx/camera.print.2.ogg",
+    "public/audio/mp3/sfx/camera.print.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.tape.buttons",
+   "files": [
+    "public/audio/opus/sfx/tape.buttons.1.ogg",
+    "public/audio/mp3/sfx/tape.buttons.1.mp3",
+    "public/audio/opus/sfx/tape.buttons.2.ogg",
+    "public/audio/mp3/sfx/tape.buttons.2.mp3",
+    "public/audio/opus/sfx/tape.buttons.3.ogg",
+    "public/audio/mp3/sfx/tape.buttons.3.mp3",
+    "public/audio/opus/sfx/tape.buttons.4.ogg",
+    "public/audio/mp3/sfx/tape.buttons.4.mp3"
+   ]
+  },
+  {
+   "part": "sound.tape.hiss",
+   "files": [
+    "public/audio/opus/sfx/tape.hiss.ogg",
+    "public/audio/mp3/sfx/tape.hiss.mp3"
+   ]
+  },
+  {
+   "part": "sound.spray.burst",
+   "files": [
+    "public/audio/opus/sfx/spray.burst.1.ogg",
+    "public/audio/mp3/sfx/spray.burst.1.mp3",
+    "public/audio/opus/sfx/spray.burst.2.ogg",
+    "public/audio/mp3/sfx/spray.burst.2.mp3",
+    "public/audio/opus/sfx/spray.burst.3.ogg",
+    "public/audio/mp3/sfx/spray.burst.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.spray.stream",
+   "files": [
+    "public/audio/opus/sfx/spray.stream.ogg",
+    "public/audio/mp3/sfx/spray.stream.mp3"
+   ]
+  },
+  {
+   "part": "sound.spray.shake",
+   "files": [
+    "public/audio/opus/sfx/spray.shake.1.ogg",
+    "public/audio/mp3/sfx/spray.shake.1.mp3",
+    "public/audio/opus/sfx/spray.shake.2.ogg",
+    "public/audio/mp3/sfx/spray.shake.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.fire.ball",
+   "files": [
+    "public/audio/opus/sfx/fire.ball.1.ogg",
+    "public/audio/mp3/sfx/fire.ball.1.mp3",
+    "public/audio/opus/sfx/fire.ball.2.ogg",
+    "public/audio/mp3/sfx/fire.ball.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.flare.strike",
+   "files": [
+    "public/audio/opus/sfx/flare.strike.ogg",
+    "public/audio/mp3/sfx/flare.strike.mp3"
+   ]
+  },
+  {
+   "part": "sound.flare.burn",
+   "files": [
+    "public/audio/opus/sfx/flare.burn.ogg",
+    "public/audio/mp3/sfx/flare.burn.mp3"
+   ]
+  },
+  {
+   "part": "sound.crackers.fuse",
+   "files": [
+    "public/audio/opus/sfx/crackers.fuse.ogg",
+    "public/audio/mp3/sfx/crackers.fuse.mp3"
+   ]
+  },
+  {
+   "part": "sound.crackers.string",
+   "files": [
+    "public/audio/opus/sfx/crackers.string.1.ogg",
+    "public/audio/mp3/sfx/crackers.string.1.mp3",
+    "public/audio/opus/sfx/crackers.string.2.ogg",
+    "public/audio/mp3/sfx/crackers.string.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.crackers.single",
+   "files": [
+    "public/audio/opus/sfx/crackers.single.1.ogg",
+    "public/audio/mp3/sfx/crackers.single.1.mp3",
+    "public/audio/opus/sfx/crackers.single.2.ogg",
+    "public/audio/mp3/sfx/crackers.single.2.mp3",
+    "public/audio/opus/sfx/crackers.single.3.ogg",
+    "public/audio/mp3/sfx/crackers.single.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.rocket.skitter",
+   "files": [
+    "public/audio/opus/sfx/rocket.skitter.ogg",
+    "public/audio/mp3/sfx/rocket.skitter.mp3"
+   ]
+  },
+  {
+   "part": "sound.ext.pin",
+   "files": [
+    "public/audio/opus/sfx/ext.pin.1.ogg",
+    "public/audio/mp3/sfx/ext.pin.1.mp3",
+    "public/audio/opus/sfx/ext.pin.2.ogg",
+    "public/audio/mp3/sfx/ext.pin.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.ext.start",
+   "files": [
+    "public/audio/opus/sfx/ext.start.ogg",
+    "public/audio/mp3/sfx/ext.start.mp3"
+   ]
+  },
+  {
+   "part": "sound.ext.blast",
+   "files": [
+    "public/audio/opus/sfx/ext.blast.ogg",
+    "public/audio/mp3/sfx/ext.blast.mp3"
+   ]
+  },
+  {
+   "part": "sound.ext.end",
+   "files": [
+    "public/audio/opus/sfx/ext.end.ogg",
+    "public/audio/mp3/sfx/ext.end.mp3"
+   ]
+  },
+  {
+   "part": "sound.ext.down",
+   "files": [
+    "public/audio/opus/sfx/ext.down.1.ogg",
+    "public/audio/mp3/sfx/ext.down.1.mp3",
+    "public/audio/opus/sfx/ext.down.2.ogg",
+    "public/audio/mp3/sfx/ext.down.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.clip.on",
+   "files": [
+    "public/audio/opus/sfx/clip.on.ogg",
+    "public/audio/mp3/sfx/clip.on.mp3"
+   ]
+  },
+  {
+   "part": "sound.clip.buzz",
+   "files": [
+    "public/audio/opus/sfx/clip.buzz.ogg",
+    "public/audio/mp3/sfx/clip.buzz.mp3"
+   ]
+  },
+  {
+   "part": "sound.clip.cut",
+   "files": [
+    "public/audio/opus/sfx/clip.cut.ogg",
+    "public/audio/mp3/sfx/clip.cut.mp3"
+   ]
+  },
+  {
+   "part": "sound.clip.off",
+   "files": [
+    "public/audio/opus/sfx/clip.off.ogg",
+    "public/audio/mp3/sfx/clip.off.mp3"
+   ]
+  },
+  {
+   "part": "sound.tonic.open",
+   "files": [
+    "public/audio/opus/sfx/tonic.open.1.ogg",
+    "public/audio/mp3/sfx/tonic.open.1.mp3",
+    "public/audio/opus/sfx/tonic.open.2.ogg",
+    "public/audio/mp3/sfx/tonic.open.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.tonic.splash",
+   "files": [
+    "public/audio/opus/sfx/tonic.splash.1.ogg",
+    "public/audio/mp3/sfx/tonic.splash.1.mp3",
+    "public/audio/opus/sfx/tonic.splash.2.ogg",
+    "public/audio/mp3/sfx/tonic.splash.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.tonic.grow",
+   "files": [
+    "public/audio/opus/sfx/tonic.grow.1.ogg",
+    "public/audio/mp3/sfx/tonic.grow.1.mp3",
+    "public/audio/opus/sfx/tonic.grow.2.ogg",
+    "public/audio/mp3/sfx/tonic.grow.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.drop.can_floor",
+   "files": [
+    "public/audio/opus/sfx/drop.can_floor.1.ogg",
+    "public/audio/mp3/sfx/drop.can_floor.1.mp3",
+    "public/audio/opus/sfx/drop.can_floor.2.ogg",
+    "public/audio/mp3/sfx/drop.can_floor.2.mp3"
+   ]
+  },
+  {
+   "part": "sound.radio.last_kiss_goodnight",
+   "files": [
+    "public/audio/opus/music/radio.last_kiss_goodnight.ogg",
+    "public/audio/mp3/music/radio.last_kiss_goodnight.mp3"
+   ]
+  },
+  {
+   "part": "sound.radio.in_your_arms",
+   "files": [
+    "public/audio/opus/music/radio.in_your_arms.ogg",
+    "public/audio/mp3/music/radio.in_your_arms.mp3"
+   ]
+  },
+  {
+   "part": "sound.radio.apero_hour",
+   "files": [
+    "public/audio/opus/music/radio.apero_hour.ogg",
+    "public/audio/mp3/music/radio.apero_hour.mp3"
+   ]
+  },
+  {
+   "part": "sound.radio.niles_blues",
+   "files": [
+    "public/audio/opus/music/radio.niles_blues.ogg",
+    "public/audio/mp3/music/radio.niles_blues.mp3"
+   ]
+  },
+  {
+   "part": "sound.tape.donnie",
+   "files": [
+    "public/audio/opus/music/tape.donnie.ogg",
+    "public/audio/mp3/music/tape.donnie.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A1.02",
+   "files": [
+    "public/audio/opus/voice/A1.02.ogg",
+    "public/audio/mp3/voice/A1.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A2.01",
+   "files": [
+    "public/audio/opus/voice/A2.01.ogg",
+    "public/audio/mp3/voice/A2.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A3.07",
+   "files": [
+    "public/audio/opus/voice/A3.07.ogg",
+    "public/audio/mp3/voice/A3.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.01",
+   "files": [
+    "public/audio/opus/voice/A5.01.ogg",
+    "public/audio/mp3/voice/A5.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.07",
+   "files": [
+    "public/audio/opus/voice/A5.07.ogg",
+    "public/audio/mp3/voice/A5.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.16",
+   "files": [
+    "public/audio/opus/voice/A5.16.ogg",
+    "public/audio/mp3/voice/A5.16.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.20",
+   "files": [
+    "public/audio/opus/voice/A5.20.ogg",
+    "public/audio/mp3/voice/A5.20.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.27",
+   "files": [
+    "public/audio/opus/voice/A5.27.ogg",
+    "public/audio/mp3/voice/A5.27.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A5.33",
+   "files": [
+    "public/audio/opus/voice/A5.33.ogg",
+    "public/audio/mp3/voice/A5.33.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.11",
+   "files": [
+    "public/audio/opus/voice/A6.11.ogg",
+    "public/audio/mp3/voice/A6.11.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.22",
+   "files": [
+    "public/audio/opus/voice/A6.22.ogg",
+    "public/audio/mp3/voice/A6.22.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.27",
+   "files": [
+    "public/audio/opus/voice/A6.27.ogg",
+    "public/audio/mp3/voice/A6.27.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.34",
+   "files": [
+    "public/audio/opus/voice/A6.34.ogg",
+    "public/audio/mp3/voice/A6.34.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.38",
+   "files": [
+    "public/audio/opus/voice/A6.38.ogg",
+    "public/audio/mp3/voice/A6.38.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.43",
+   "files": [
+    "public/audio/opus/voice/A6.43.ogg",
+    "public/audio/mp3/voice/A6.43.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.48",
+   "files": [
+    "public/audio/opus/voice/A6.48.ogg",
+    "public/audio/mp3/voice/A6.48.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.66",
+   "files": [
+    "public/audio/opus/voice/A6.66.ogg",
+    "public/audio/mp3/voice/A6.66.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A6.79",
+   "files": [
+    "public/audio/opus/voice/A6.79.ogg",
+    "public/audio/mp3/voice/A6.79.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A7.01",
+   "files": [
+    "public/audio/opus/voice/A7.01.ogg",
+    "public/audio/mp3/voice/A7.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A7.09",
+   "files": [
+    "public/audio/opus/voice/A7.09.ogg",
+    "public/audio/mp3/voice/A7.09.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A9.16",
+   "files": [
+    "public/audio/opus/voice/A9.16.ogg",
+    "public/audio/mp3/voice/A9.16.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A10.18",
+   "files": [
+    "public/audio/opus/voice/A10.18.ogg",
+    "public/audio/mp3/voice/A10.18.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.A10.41",
+   "files": [
+    "public/audio/opus/voice/A10.41.ogg",
+    "public/audio/mp3/voice/A10.41.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.19",
+   "files": [
+    "public/audio/opus/voice/C6.19.ogg",
+    "public/audio/mp3/voice/C6.19.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.20",
+   "files": [
+    "public/audio/opus/voice/C6.20.ogg",
+    "public/audio/mp3/voice/C6.20.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.21",
+   "files": [
+    "public/audio/opus/voice/C6.21.ogg",
+    "public/audio/mp3/voice/C6.21.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.22",
+   "files": [
+    "public/audio/opus/voice/C6.22.ogg",
+    "public/audio/mp3/voice/C6.22.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.23",
+   "files": [
+    "public/audio/opus/voice/C6.23.ogg",
+    "public/audio/mp3/voice/C6.23.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C6.24",
+   "files": [
+    "public/audio/opus/voice/C6.24.ogg",
+    "public/audio/mp3/voice/C6.24.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C14.01",
+   "files": [
+    "public/audio/opus/voice/C14.01.ogg",
+    "public/audio/mp3/voice/C14.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C14.02",
+   "files": [
+    "public/audio/opus/voice/C14.02.ogg",
+    "public/audio/mp3/voice/C14.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C14.03",
+   "files": [
+    "public/audio/opus/voice/C14.03.ogg",
+    "public/audio/mp3/voice/C14.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.C14.04",
+   "files": [
+    "public/audio/opus/voice/C14.04.ogg",
+    "public/audio/mp3/voice/C14.04.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.01",
+   "files": [
+    "public/audio/opus/voice/D1.01.ogg",
+    "public/audio/mp3/voice/D1.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.02",
+   "files": [
+    "public/audio/opus/voice/D1.02.ogg",
+    "public/audio/mp3/voice/D1.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.03",
+   "files": [
+    "public/audio/opus/voice/D1.03.ogg",
+    "public/audio/mp3/voice/D1.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.04",
+   "files": [
+    "public/audio/opus/voice/D1.04.ogg",
+    "public/audio/mp3/voice/D1.04.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.11",
+   "files": [
+    "public/audio/opus/voice/D1.11.ogg",
+    "public/audio/mp3/voice/D1.11.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.12",
+   "files": [
+    "public/audio/opus/voice/D1.12.ogg",
+    "public/audio/mp3/voice/D1.12.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.13",
+   "files": [
+    "public/audio/opus/voice/D1.13.ogg",
+    "public/audio/mp3/voice/D1.13.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.14",
+   "files": [
+    "public/audio/opus/voice/D1.14.ogg",
+    "public/audio/mp3/voice/D1.14.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.79",
+   "files": [
+    "public/audio/opus/voice/D1.79.ogg",
+    "public/audio/mp3/voice/D1.79.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.80",
+   "files": [
+    "public/audio/opus/voice/D1.80.ogg",
+    "public/audio/mp3/voice/D1.80.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.81",
+   "files": [
+    "public/audio/opus/voice/D1.81.ogg",
+    "public/audio/mp3/voice/D1.81.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D1.82",
+   "files": [
+    "public/audio/opus/voice/D1.82.ogg",
+    "public/audio/mp3/voice/D1.82.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.01",
+   "files": [
+    "public/audio/opus/voice/D2.01.ogg",
+    "public/audio/mp3/voice/D2.01.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.02",
+   "files": [
+    "public/audio/opus/voice/D2.02.ogg",
+    "public/audio/mp3/voice/D2.02.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.03",
+   "files": [
+    "public/audio/opus/voice/D2.03.ogg",
+    "public/audio/mp3/voice/D2.03.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.04",
+   "files": [
+    "public/audio/opus/voice/D2.04.ogg",
+    "public/audio/mp3/voice/D2.04.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.05",
+   "files": [
+    "public/audio/opus/voice/D2.05.ogg",
+    "public/audio/mp3/voice/D2.05.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.06",
+   "files": [
+    "public/audio/opus/voice/D2.06.ogg",
+    "public/audio/mp3/voice/D2.06.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.07",
+   "files": [
+    "public/audio/opus/voice/D2.07.ogg",
+    "public/audio/mp3/voice/D2.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.08",
+   "files": [
+    "public/audio/opus/voice/D2.08.ogg",
+    "public/audio/mp3/voice/D2.08.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.09",
+   "files": [
+    "public/audio/opus/voice/D2.09.ogg",
+    "public/audio/mp3/voice/D2.09.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.10",
+   "files": [
+    "public/audio/opus/voice/D2.10.ogg",
+    "public/audio/mp3/voice/D2.10.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.11",
+   "files": [
+    "public/audio/opus/voice/D2.11.ogg",
+    "public/audio/mp3/voice/D2.11.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.12",
+   "files": [
+    "public/audio/opus/voice/D2.12.ogg",
+    "public/audio/mp3/voice/D2.12.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.70",
+   "files": [
+    "public/audio/opus/voice/D2.70.ogg",
+    "public/audio/mp3/voice/D2.70.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.71",
+   "files": [
+    "public/audio/opus/voice/D2.71.ogg",
+    "public/audio/mp3/voice/D2.71.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.72",
+   "files": [
+    "public/audio/opus/voice/D2.72.ogg",
+    "public/audio/mp3/voice/D2.72.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.73",
+   "files": [
+    "public/audio/opus/voice/D2.73.ogg",
+    "public/audio/mp3/voice/D2.73.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.74",
+   "files": [
+    "public/audio/opus/voice/D2.74.ogg",
+    "public/audio/mp3/voice/D2.74.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.75",
+   "files": [
+    "public/audio/opus/voice/D2.75.ogg",
+    "public/audio/mp3/voice/D2.75.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.76",
+   "files": [
+    "public/audio/opus/voice/D2.76.ogg",
+    "public/audio/mp3/voice/D2.76.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.77",
+   "files": [
+    "public/audio/opus/voice/D2.77.ogg",
+    "public/audio/mp3/voice/D2.77.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.78",
+   "files": [
+    "public/audio/opus/voice/D2.78.ogg",
+    "public/audio/mp3/voice/D2.78.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.79",
+   "files": [
+    "public/audio/opus/voice/D2.79.ogg",
+    "public/audio/mp3/voice/D2.79.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.80",
+   "files": [
+    "public/audio/opus/voice/D2.80.ogg",
+    "public/audio/mp3/voice/D2.80.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.81",
+   "files": [
+    "public/audio/opus/voice/D2.81.ogg",
+    "public/audio/mp3/voice/D2.81.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.82",
+   "files": [
+    "public/audio/opus/voice/D2.82.ogg",
+    "public/audio/mp3/voice/D2.82.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.83",
+   "files": [
+    "public/audio/opus/voice/D2.83.ogg",
+    "public/audio/mp3/voice/D2.83.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D2.84",
+   "files": [
+    "public/audio/opus/voice/D2.84.ogg",
+    "public/audio/mp3/voice/D2.84.mp3"
+   ]
+  }
+ ]
+}
