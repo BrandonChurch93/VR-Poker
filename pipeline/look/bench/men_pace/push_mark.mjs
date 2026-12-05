@@ -43,7 +43,9 @@ try {
     v.setAutoplay(true);
     let w = null;
     let at = 0;
-    while (at < tick) { w = v.step(Math.min(500, tick - at)); at = w.tick; if (w.game.over) break; }
+    // One tick a call, as the whole-night tests step it: the made-up player answers between calls, so larger
+    // steps play another night (MEASURED Dec 5: with steps of 500, Vince stands idle on seed 2's tick 29,732).
+    while (at < tick) { w = v.step(1); at = w.tick; if (w.game.over) break; }
     let scene = window.vrPokerWorld.lights.group;
     while (scene.parent) scene = scene.parent;
     const V3 = scene.position.constructor;
