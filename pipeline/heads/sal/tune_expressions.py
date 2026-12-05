@@ -475,7 +475,30 @@ def _tune_glb(glb_path: str, mode: str, apply_mends: bool = False):
         print("Tuned joyful laugh expression shapes + B1015 mends")
 
     elif mode == "smile":
+        # Tuck upper gums & upper mouth interior slightly back in jawOpen so upper teeth show cleanly on both tiers
+        if "jawOpen" in deltas:
+            d_jaw = deltas["jawOpen"].copy()
+            d_jaw[is_gums, 1] = +0.0240
+            d_jaw[is_gums, 2] = +0.0120
+            m_int_hi = is_m_int & (w_jaw_topo <= 0.25)
+            d_jaw[m_int_hi, 1] = +0.0160
+            deltas["jawOpen"] = d_jaw
+
         for side, sign, x_mc in (("Left", +1.0, x_mc_L), ("Right", -1.0, x_mc_R)):
+            if f"mouthDimple{side}" in deltas:
+                d = np.zeros((n, 3), dtype=np.float64)
+                w = (
+                    is_skin.astype(np.float64)
+                    * np.exp(-0.5 * (((x - x_mc) / 0.028) ** 2 + ((z - z_lip) / 0.022) ** 2))
+                    * below_nose
+                    * front_mask
+                )
+                d[:, 0] += sign * 0.0065 * w
+                d[:, 1] += 0.0055 * w
+                d[:, 2] += 0.0040 * w
+                d = _laplacian_smooth(d, adj, is_skin.astype(np.float64) * below_nose * front_mask, iters=12, lam=0.45)
+                deltas[f"mouthDimple{side}"] = d
+
             if f"eyeSquint{side}" in deltas:
                 d = np.zeros((n, 3), dtype=np.float64)
                 w = (
