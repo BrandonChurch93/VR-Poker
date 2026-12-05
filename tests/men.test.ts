@@ -2,7 +2,7 @@
 // keeps). The men are stepped on every tick as the engine steps them (src/scenes/sal/puppet/night.ts).
 // No test here waits on wall time: the night steps its own tick clock.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -23,6 +23,7 @@ import { frameOf, pointOf, poseOf, sizesOf, trunkAtRest, type ManPose } from "..
 import { EVENT_KINDS, respond, RESPONSES } from "../src/scenes/sal/puppet/respond";
 import { system as donnie } from "../src/scenes/donnie";
 import { DONNIE_FLAGGED } from "../src/scenes/donnie/parts";
+import { shippedFiles } from "../src/scenes/sal/built/index";
 import { SAL_FLAGGED } from "../src/scenes/sal/parts";
 import { VINCE_FLAGGED } from "../src/scenes/vince/parts";
 import { system as sal } from "../src/scenes/sal";
@@ -42,7 +43,9 @@ const EVERY_TICK_AFTER = 3 * K;
  * the dealer's smaller steps, a man taking back stacks the round does not allow, the good night, and the
  * nod, which is only ever the act of a line (its part is that line's act row).
  */
-const NO_PART_OF_ITS_OWN = ["take a fold", "call for the cards", "read a hand", "gather the cards", "slide stacks back", "break a roll", "offer the keys hand", "take the keys", "take the money", "nudge", "wave it back", "take stacks back", "good night", "nod"];
+// "gather the cards", "slide stacks back" and "take stacks back" left this list on Dec 5, 2026 (the lead's
+// ruling B775 (1)): Sal's commit 7ace8085 names them in SAL_FLAGGED (his givers' built performances).
+const NO_PART_OF_ITS_OWN = ["take a fold", "call for the cards", "read a hand", "break a roll", "offer the keys hand", "take the keys", "take the money", "nudge", "wave it back", "good night", "nod"];
 /** The actions that push stacks past the man's line. */
 const PUSHES = ["ante", "push a bet", "call", "raise", "match the keys"];
 
@@ -486,6 +489,18 @@ describe("the men: the table they act on, and the parts they stand in for", () =
     const flagged = new Set<string>();
     for (const unit of ["sal", "vince", "donnie"]) {
       const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : e.name.endsWith(".ts") ? [join(dir, e.name)] : []));
+      if (unit === "sal") {
+        // SAL IS BUILT (the lead's rulings B441 (3) and B757, Dec 5, 2026): his body, head, skeleton, clothes and
+        // face shapes are built, and commit a6c1f9df took every `standIn()` call out of src/scenes/sal/. So for
+        // Sal: no call of it stands in his folder, and the files loaded for his body and head are the built ones.
+        const calling = walk(join(root, unit)).filter((f) => /(?<![A-Za-z0-9_$])standIn\(/.test(readFileSync(f, "utf8")));
+        expect(calling, "files under src/scenes/sal/ that call standIn(").toEqual([]);
+        const files = shippedFiles("");
+        expect(files).toEqual({ body: "assets/men/sal-body", head: "assets/men/sal-head" });
+        for (const tier of ["film", "rough"]) for (const file of [files.body, files.head]) expect(existsSync(join(__dirname, "..", "public", `${file}.${tier}.glb`)), `public/${file}.${tier}.glb`).toBe(true);
+        expect(readFileSync(join(root, unit, "index.ts"), "utf8")).toContain("makeManSystem(SAL, { drawer: builtSal() })");
+        continue;
+      }
       for (const f of walk(join(root, unit))) {
         const text = readFileSync(f, "utf8");
         for (const m of text.matchAll(/(?<![A-Za-z0-9_$])standIn\(\s*(["'`])([^"'`]+)\1/g)) {

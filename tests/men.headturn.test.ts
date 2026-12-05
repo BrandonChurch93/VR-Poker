@@ -15,10 +15,12 @@
 // a drawn step and fail over it; Sal's number is reported and does not fail (his largest are his sips cut to
 // the idle by a line, his scene's own to mend). A drawn step is 4 ticks (60 ticks a second, 15 drawn steps).
 // MEASURED, seeds 2 / 1987 / 3, radians: on the commit that added this file (8d322b05) Sal 0.3650 / 0.5457 /
-// 0.5381, Vince 0.2548 / 0.2516 / 0.2518, Donnie 0.2461 / 0.2480 / 0.2629; on the merge of the join's tip
-// 5a52e082 into agent/rough-bodies: seed 2 the same three, seed 1987 Donnie 0.2581 and the others the same,
-// seed 3 Sal 0.3650 and the others the same. The numbers of a day are printed, not pinned: every merge that
-// moves the men's night moves them.
+// 0.5381, Vince 0.2548 / 0.2516 / 0.2518, Donnie 0.2461 / 0.2480 / 0.2629. The merge commit 0c520711 (the
+// join's tip 5a52e082 into agent/rough-bodies) moved Donnie's seed 1987 from 0.2480 to 0.2581 and Sal's seed
+// 3 to 0.3650: the join's laugh rows are said through the talk now, so the men's picks of the night fall
+// on other ticks; nothing in the men's files moved it. The commit of the sips' ease (the look eased out
+// over the reach, B706 (1)) moved Vince's seeds 2 and 1987 to 0.2658, on a sip's reach. TODAY pins the two
+// held men (the lead's ruling B734 (2)); the bar stays 0.30 rad.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -36,6 +38,11 @@ const MEN: readonly Man[] = ["Sal", "Vince", "Donnie"];
 /** The bar for each head, radians a drawn step (B698 (3)). Sal's is reported against 0.60 and does not fail. */
 const MOST_RAD: Record<Man, number> = { Sal: 0.6, Vince: 0.3, Donnie: 0.3 };
 const HELD: readonly Man[] = ["Vince", "Donnie"];
+/** What the two held men read today, radians, seeds 2 / 1987 / 3 (B734 (2)). */
+const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
+  Vince: { 2: 0.2658, 1987: 0.2658, 3: 0.2518 },
+  Donnie: { 2: 0.2461, 1987: 0.2581, 3: 0.2629 },
+};
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
 const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
@@ -90,6 +97,7 @@ describe("the built heads: the largest turn between two drawn steps over whole n
   it("Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail", async () => {
     const drawn = await men();
     const over: string[] = [];
+    const moved: string[] = [];
     for (const seed of SEEDS) {
       const most = night(seed, drawn);
       for (const m of MEN) {
@@ -97,8 +105,10 @@ describe("the built heads: the largest turn between two drawn steps over whole n
         const held = HELD.includes(m);
         console.log(`MEASURED seed ${seed} ${m}: largest head turn in one drawn step ${r.rad.toFixed(4)} rad at tick ${r.tick} (${r.action}${r.cut ? ", a cut" : ""}${r.line ? `, line ${r.line}` : ""}); ${held ? "bar" : "reported against"} ${MOST_RAD[m]}`);
         if (held && r.rad > MOST_RAD[m]) over.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}`);
+        if (held && Math.abs(r.rad - TODAY[m as "Vince" | "Donnie"][seed]!) > 0.00006) moved.push(`seed ${seed} ${m}: ${r.rad.toFixed(4)} rad at tick ${r.tick}, pinned ${TODAY[m as "Vince" | "Donnie"][seed]}`);
       }
     }
     expect(over).toEqual([]);
+    expect(moved).toEqual([]);
   }, 900_000);
 });
