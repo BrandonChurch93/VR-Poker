@@ -302,6 +302,36 @@
     "cheekSquintLeft": 0.4,
     "cheekSquintRight": 0.4
    }
+  },
+  "page_laugh": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "shapes": {
+    "jawOpen": 0.522,
+    "eyeSquintLeft": 0.645,
+    "eyeSquintRight": 0.645,
+    "cheekSquintLeft": 0.688,
+    "cheekSquintRight": 0.688,
+    "mouthSmileLeft": 0.765,
+    "mouthSmileRight": 0.765,
+    "mouthLowerDownLeft": 0.332,
+    "mouthLowerDownRight": 0.332,
+    "mouthUpperUpLeft": 0.19,
+    "mouthUpperUpRight": 0.19,
+    "browInnerUp": 0.135,
+    "browOuterUpLeft": 0.18,
+    "browOuterUpRight": 0.18,
+    "noseSneerLeft": 0.135,
+    "noseSneerRight": 0.135
+   },
+   "note": "the page's laugh at its peak as the faces' owner read it off the page on Dec 5, 2026 (mail B673 (1), STATED): the laugh's shapes with eyeSquint 0.645 on top. Not a preset of this head: the page's own recipe, copied here so a proof can be taken at it."
   }
  },
  "mirrorLamp": {

@@ -22,6 +22,7 @@ HALF = (600, 680)
 GAP = 12
 GAP_GREY = (120, 120, 120)
 PAIRS = [("rest_front", "preset_neutral", "F3_rest"), ("rest_side", "side", "P3_profile"), ("laugh", "preset_open_laugh", "F3_laugh"),
+         ("laugh_at_the_pages_peak", "page_laugh", "F3_laugh"),        # the page's own recipe at its peak (shots.json views.page_laugh), beside the same tile
          ("scowl", "preset_scowl", "F3_scowl"), ("side_eye", "preset_side_eye", "F3_side_eye"), ("three_quarter", "threequarter", None)]
 
 
