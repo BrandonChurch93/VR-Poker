@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 567 cut files heard; 536 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 568 cut files heard; 537 pass (32 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (536)
+## Passed (537)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -597,6 +597,7 @@ None.
 | `H1.08` | rest9 | We're not there yet. | We're not there yet. | not needed | passed |
 | `H1.09` | rest9 | Thanks, pal, I needed that. | Thanks, pal. I needed that. | not needed | passed |
 | `H1.11` | rest9 | You missed the glass. | You missed the glass. | not needed | passed |
+| `H1.12` | rest9 | Ahh! Cold! Okay, okay. I probably had that coming. | Ah! Cold! Okay, okay. I probably had that coming. | Pfft! Ahh! Cold! Okay, okay. I probably had that coming. | passed |
 | `H1.13` | rest9 | Hey, hey, hey! Do you know how long this takes? | Hey, hey, hey! Do you know how long this takes? | not needed | passed |
 | `H1.14` | rest9 | Wrong head. | WRONG HEAD | not needed | passed |
 | `H1.15` | rest9 | New rule. Nobody touches the hair. | New rule. Nobody touches the hair. | not needed | passed |

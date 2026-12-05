@@ -70367,6 +70367,266 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 3:27 PM MT",
    "file": "out/work/sound/rest-cuts/H1.12.take1/H1.12.wav"
+  },
+  "31f79e0e7549a8b77362b38c28047d2bade2109d9d36785477853f8c2eb99281:small.en": {
+   "text": "Ah! Cold! Okay, okay. I probably had that coming.",
+   "words": [
+    {
+     "w": "Ah!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.088
+    },
+    {
+     "w": "Cold!",
+     "start": 1.72,
+     "end": 1.9,
+     "p": 0.937
+    },
+    {
+     "w": "Okay,",
+     "start": 2.48,
+     "end": 2.78,
+     "p": 0.711
+    },
+    {
+     "w": "okay.",
+     "start": 3.02,
+     "end": 3.28,
+     "p": 0.964
+    },
+    {
+     "w": "I",
+     "start": 3.74,
+     "end": 3.96,
+     "p": 0.991
+    },
+    {
+     "w": "probably",
+     "start": 3.96,
+     "end": 4.3,
+     "p": 0.981
+    },
+    {
+     "w": "had",
+     "start": 4.3,
+     "end": 4.68,
+     "p": 0.992
+    },
+    {
+     "w": "that",
+     "start": 4.68,
+     "end": 4.84,
+     "p": 0.998
+    },
+    {
+     "w": "coming.",
+     "start": 4.84,
+     "end": 5.08,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:32 PM MT",
+   "file": "audio/voice/source/H1.12.take1.remake.wav"
+  },
+  "31f79e0e7549a8b77362b38c28047d2bade2109d9d36785477853f8c2eb99281:medium.en": {
+   "text": "Pfft! Ahh! Cold! Okay, okay. I probably had that coming.",
+   "words": [
+    {
+     "w": "Pfft!",
+     "start": 0,
+     "end": 0.68,
+     "p": 0.457
+    },
+    {
+     "w": "Ahh!",
+     "start": 0.96,
+     "end": 1.52,
+     "p": 0.39
+    },
+    {
+     "w": "Cold!",
+     "start": 1.64,
+     "end": 1.98,
+     "p": 0.967
+    },
+    {
+     "w": "Okay,",
+     "start": 2.52,
+     "end": 2.82,
+     "p": 0.756
+    },
+    {
+     "w": "okay.",
+     "start": 3.06,
+     "end": 3.32,
+     "p": 0.988
+    },
+    {
+     "w": "I",
+     "start": 3.8,
+     "end": 3.98,
+     "p": 0.996
+    },
+    {
+     "w": "probably",
+     "start": 3.98,
+     "end": 4.44,
+     "p": 0.991
+    },
+    {
+     "w": "had",
+     "start": 4.44,
+     "end": 4.7,
+     "p": 0.999
+    },
+    {
+     "w": "that",
+     "start": 4.7,
+     "end": 4.86,
+     "p": 1
+    },
+    {
+     "w": "coming.",
+     "start": 4.86,
+     "end": 5.16,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:32 PM MT",
+   "file": "audio/voice/source/H1.12.take1.remake.wav"
+  },
+  "421f4abbc3d582461e45712872df6636ece0b8a797584949d4728f6b2e808ec3:small.en": {
+   "text": "Ah! Cold! Okay, okay. I probably had that coming.",
+   "words": [
+    {
+     "w": "Ah!",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.088
+    },
+    {
+     "w": "Cold!",
+     "start": 1.74,
+     "end": 1.9,
+     "p": 0.937
+    },
+    {
+     "w": "Okay,",
+     "start": 2.5,
+     "end": 2.78,
+     "p": 0.711
+    },
+    {
+     "w": "okay.",
+     "start": 3.02,
+     "end": 3.28,
+     "p": 0.964
+    },
+    {
+     "w": "I",
+     "start": 3.74,
+     "end": 3.96,
+     "p": 0.991
+    },
+    {
+     "w": "probably",
+     "start": 3.96,
+     "end": 4.3,
+     "p": 0.982
+    },
+    {
+     "w": "had",
+     "start": 4.3,
+     "end": 4.68,
+     "p": 0.992
+    },
+    {
+     "w": "that",
+     "start": 4.68,
+     "end": 4.84,
+     "p": 0.998
+    },
+    {
+     "w": "coming.",
+     "start": 4.84,
+     "end": 5.08,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:32 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.12.take1.remake/H1.12.wav"
+  },
+  "421f4abbc3d582461e45712872df6636ece0b8a797584949d4728f6b2e808ec3:medium.en": {
+   "text": "Pfft! Ahh! Cold! Okay, okay. I probably had that coming.",
+   "words": [
+    {
+     "w": "Pfft!",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.441
+    },
+    {
+     "w": "Ahh!",
+     "start": 0.96,
+     "end": 1.52,
+     "p": 0.38
+    },
+    {
+     "w": "Cold!",
+     "start": 1.64,
+     "end": 1.98,
+     "p": 0.962
+    },
+    {
+     "w": "Okay,",
+     "start": 2.52,
+     "end": 2.82,
+     "p": 0.781
+    },
+    {
+     "w": "okay.",
+     "start": 3.06,
+     "end": 3.32,
+     "p": 0.987
+    },
+    {
+     "w": "I",
+     "start": 3.8,
+     "end": 3.98,
+     "p": 0.996
+    },
+    {
+     "w": "probably",
+     "start": 3.98,
+     "end": 4.44,
+     "p": 0.99
+    },
+    {
+     "w": "had",
+     "start": 4.44,
+     "end": 4.7,
+     "p": 0.999
+    },
+    {
+     "w": "that",
+     "start": 4.7,
+     "end": 4.86,
+     "p": 1
+    },
+    {
+     "w": "coming.",
+     "start": 4.86,
+     "end": 5.14,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 3:32 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.12.take1.remake/H1.12.wav"
   }
  },
  "rows": {
@@ -99007,6 +99267,97 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:26 PM MT"
+  },
+  "H1.12": {
+   "id": "H1.12",
+   "piece": "rest9",
+   "take": "H1.12.take1.remake",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Ahh! Cold! Okay, okay. I probably had that coming.",
+   "cut": {
+    "file": "audio/voice/source/H1.12.take1.remake.wav",
+    "start": 0,
+    "end": 5.41
+   },
+   "sha256": "421f4abbc3d58246",
+   "first": {
+    "model": "small.en",
+    "heard": "Ah! Cold! Okay, okay. I probably had that coming.",
+    "pass": false,
+    "want": [
+     "ahh",
+     "cold",
+     "okay",
+     "okay",
+     "i",
+     "probably",
+     "had",
+     "that",
+     "coming"
+    ],
+    "got": [
+     "ah",
+     "cold",
+     "okay",
+     "okay",
+     "i",
+     "probably",
+     "had",
+     "that",
+     "coming"
+    ],
+    "missing": [
+     "ahh"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "ah"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Pfft! Ahh! Cold! Okay, okay. I probably had that coming.",
+    "pass": true,
+    "want": [
+     "ahh",
+     "cold",
+     "okay",
+     "okay",
+     "i",
+     "probably",
+     "had",
+     "that",
+     "coming"
+    ],
+    "got": [
+     "ahh",
+     "cold",
+     "okay",
+     "okay",
+     "i",
+     "probably",
+     "had",
+     "that",
+     "coming"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "pfft"
+    ]
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 3:32 PM MT"
   }
  }
 }
