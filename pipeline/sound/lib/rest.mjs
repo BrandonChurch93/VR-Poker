@@ -71,7 +71,12 @@ export const REST9 = {
   // any of the 29 that a night speaks is bought, send me the list with a shorter tag proposed for each; spoken words
   // never change." The 33 rows not yet bought at that mail whose tag has more than four words (28, MEASURED) or a
   // verb by the ninth owner's word list (a rough rule). A unit that keeps one of them is held until the lead's word.
-  tagHeld: { rule: "the lead's mail B801 (3), Dec 5, 2026", ids: ["C15.04", "D1.157", "B9.01", "D1.08", "D1.10", "D1.05", "D1.06", "C4.03", "D1.15", "B5.09", "B12.15", "G3.02", "G5.13", "C5.05", "G3.17", "G4.05", "G4.06", "C6.03", "C6.04", "G3.01", "G5.04", "C5.04", "G3.08", "C9.03", "G5.01", "G1.03", "A3.19", "A11.01", "D3.23", "H2.06", "G5.15", "H2.02", "D1.165"] },
+  // The lead's mails B827 (3), 9:08 AM MT, and B846 (3), 9:17 AM MT: "The 33 shorter tags: yes ... by the road of B778's two;
+  // the spoken words stay; old and new tag in one commit of its own, one line each." "The 33 shorter tags written again
+  // from the old ones (four words or fewer, no verb): yes; the commit's list of old and new stands and I read it before
+  // any of the 29 held units is bought." The tags are changed in script/lines.json (old and new of each row:
+  // pipeline/sound/rest/shorter-tags.json); the units stay held here until the lead has read that list.
+  tagHeld: { rule: "the lead's mails B801 (3), B827 (3) and B846 (3), Dec 5, 2026", ids: ["C15.04", "D1.157", "B9.01", "D1.08", "D1.10", "D1.05", "D1.06", "C4.03", "D1.15", "B5.09", "B12.15", "G3.02", "G5.13", "C5.05", "G3.17", "G4.05", "G4.06", "C6.03", "C6.04", "G3.01", "G5.04", "C5.04", "G3.08", "C9.03", "G5.01", "G1.03", "A3.19", "A11.01", "D3.23", "H2.06", "G5.15", "H2.02", "D1.165"] },
   // The lead's mail B801 (1), Dec 5, 2026, 8:22 AM MT: "E2.03: yes, the pair 'in to' / 'into' goes on the config's list with its
   // log line (the same sounds in another spelling). The remake is then measured again with no call and ships if every
   // other check passes; it stays on the listen-first list with what was heard on both takes."
@@ -152,7 +157,7 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     // A scene left with only rows that have no word and that the stop-start check named in the scene's own take:
     // such a row is not kept and not bought twice in this pass (the lead's mails B597 and B612 (2)).
     const clause = keep.filter((id) => REST9.tagHeld.ids.includes(id));
-    if (clause.length) held.push(`${clause.join(" ")}: the tag holds a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; not bought before the lead has ruled a shorter tag for it (${REST9.tagHeld.rule})`);
+    if (clause.length) held.push(`${clause.join(" ")}: the tag held a clause (a verb, or more than four words), which a take may speak aloud as rest.D2.m05's first take did; its shorter tag is written (pipeline/sound/rest/shorter-tags.json); not bought before the lead has read the list of old and new (${REST9.tagHeld.rule})`);
     if (keep.every((id) => namedInScene.includes(id))) held.push(`its only rows without a voice (${keep.join(" ")}) have no word and were named stop-start in their scene's take: not kept, not bought twice in this pass (the lead's mails B597 and B612 (2), Dec 5, 2026)`);
     units.push({ key, how, moment: moment?.id ?? null, ids, keep, characters, credits, plays: playsKept, mostPlayed: most, place, perCredit: playsKept / credits, held, first: how === "line" && first.includes(key) ? first.indexOf(key) : null });
   };

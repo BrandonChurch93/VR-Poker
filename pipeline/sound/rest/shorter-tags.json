@@ -1,0 +1,237 @@
+{
+ "what": "The 33 rows whose tone tag held a clause (a verb by the ninth owner's word list, or more than four words) and got a shorter one: `tag` and `v4` of script/lines.json only; `spoken`, `how` and every other field stand as they were. A take may speak a clause aloud, as rest.D2.m05's first take did.",
+ "rule": "the lead's mails B827 (3) and B846 (3), Dec 5, 2026: his decision in the manager's place, told to Brandon; the tags written again from the old ones by the sound's ninth owner (four words or fewer, no verb), the lead to read this list before any unit that keeps one of them is bought",
+ "rows": [
+  {
+   "id": "C15.04",
+   "before": "[hopeful, knows the answer]",
+   "after": "[hopeful, resigned]",
+   "v4Before": "[hopeful, knows the answer] Can I have one?",
+   "v4After": "[hopeful, resigned] Can I have one?"
+  },
+  {
+   "id": "D1.157",
+   "before": "[quiet, perfect, to no one]",
+   "after": "[quiet, to himself]",
+   "v4Before": "[quiet, perfect, to no one] Jag älskar dig.",
+   "v4After": "[quiet, to himself] Jag älskar dig."
+  },
+  {
+   "id": "B9.01",
+   "before": "[sharp, louder the second \"hey\"]",
+   "after": "[sharp, louder]",
+   "v4Before": "[sharp, louder the second \"hey\"] Hey, hey! Hands out of the pot.",
+   "v4After": "[sharp, louder] Hey, hey! Hands out of the pot."
+  },
+  {
+   "id": "D1.08",
+   "before": "[plain, sizing you up out loud]",
+   "after": "[plain, appraising]",
+   "v4Before": "[plain, sizing you up out loud] Kid, your friend doesn't say much.",
+   "v4After": "[plain, appraising] Kid, your friend doesn't say much."
+  },
+  {
+   "id": "D1.10",
+   "before": "[dry, and he means it]",
+   "after": "[dry, serious]",
+   "v4Before": "[dry, and he means it] I like him already.",
+   "v4After": "[dry, serious] I like him already."
+  },
+  {
+   "id": "D1.05",
+   "before": "[grumbling, wants sympathy]",
+   "after": "[grumbling, self-pitying]",
+   "v4Before": "[grumbling, wants sympathy] [sighs] Doctor says I gotta quit the cigars.",
+   "v4After": "[grumbling, self-pitying] [sighs] Doctor says I gotta quit the cigars."
+  },
+  {
+   "id": "D1.06",
+   "before": "[flat, feeding him the line]",
+   "after": "[flat, deadpan]",
+   "v4Before": "[flat, feeding him the line] What'd you tell him?",
+   "v4After": "[flat, deadpan] What'd you tell him?"
+  },
+  {
+   "id": "C4.03",
+   "before": "[stern, then gives in]",
+   "after": "[stern, then soft]",
+   "v4Before": "[stern, then gives in] Those are for paying customers. [sighs] Go ahead.",
+   "v4After": "[stern, then soft] Those are for paying customers. [sighs] Go ahead."
+  },
+  {
+   "id": "D1.15",
+   "before": "[honestly curious, a little careful]",
+   "after": "[curious, careful]",
+   "v4Before": "[honestly curious, a little careful] Vince, what do you actually do?",
+   "v4After": "[curious, careful] Vince, what do you actually do?"
+  },
+  {
+   "id": "B5.09",
+   "before": "[outraged, then grudging, then a threat]",
+   "after": "[outraged, grudging, threatening]",
+   "v4Before": "[outraged, then grudging, then a threat] You're raising me? In my bar? Good, I respect it. I'll remember it.",
+   "v4After": "[outraged, grudging, threatening] You're raising me? In my bar? Good, I respect it. I'll remember it."
+  },
+  {
+   "id": "B12.15",
+   "before": "[gentle, final, a little kind]",
+   "after": "[gentle, final, kind]",
+   "v4Before": "[gentle, final, a little kind] Well, that's the car. Long walk, new guy. Take a peanut for the road.",
+   "v4After": "[gentle, final, kind] Well, that's the car. Long walk, new guy. Take a peanut for the road."
+  },
+  {
+   "id": "G3.02",
+   "before": "[flat, he means it]",
+   "after": "[flat, serious]",
+   "v4Before": "[flat, he means it] Not bad.",
+   "v4After": "[flat, serious] Not bad."
+  },
+  {
+   "id": "G5.13",
+   "before": "[a whisper, then a shout]",
+   "after": "[whispered, then loud]",
+   "v4Before": "[a whisper, then a shout] [inhales sharply] What is that? What's... is that hair? That's hair!",
+   "v4After": "[whispered, then loud] [inhales sharply] What is that? What's... is that hair? That's hair!"
+  },
+  {
+   "id": "C5.05",
+   "before": "[quiet, flat, not a request]",
+   "after": "[quiet, flat, firm]",
+   "v4Before": "[quiet, flat, not a request] [exhales] You'll pour me another.",
+   "v4After": "[quiet, flat, firm] [exhales] You'll pour me another."
+  },
+  {
+   "id": "G3.17",
+   "before": "[overjoyed, can't believe it]",
+   "after": "[overjoyed, disbelieving]",
+   "v4Before": "[overjoyed, can't believe it] That's my tape! Pal, you bought my tape!",
+   "v4After": "[overjoyed, disbelieving] That's my tape! Pal, you bought my tape!"
+  },
+  {
+   "id": "G4.05",
+   "before": "[real alarm, voice jumping up]",
+   "after": "[alarmed, high]",
+   "v4Before": "[real alarm, voice jumping up] Whoa, whoa! That's super dangerous! What are you doing, man?",
+   "v4After": "[alarmed, high] Whoa, whoa! That's super dangerous! What are you doing, man?"
+  },
+  {
+   "id": "G4.06",
+   "before": "[slow, stunned, counting it off]",
+   "after": "[slow, stunned]",
+   "v4Before": "[slow, stunned, counting it off] He made a flamethrower. At my table. Out of the kid's hairspray.",
+   "v4After": "[slow, stunned] He made a flamethrower. At my table. Out of the kid's hairspray."
+  },
+  {
+   "id": "C6.03",
+   "before": "[outraged, hunting, then finds you]",
+   "after": "[outraged, accusing]",
+   "v4Before": "[outraged, hunting, then finds you] Who threw that? Who threw... New guy!",
+   "v4After": "[outraged, accusing] Who threw that? Who threw... New guy!"
+  },
+  {
+   "id": "C6.04",
+   "before": "[laughing, can hardly say it]",
+   "after": "[laughing, breathless]",
+   "v4Before": "[laughing, can hardly say it] [laughing] Right off the head!",
+   "v4After": "[laughing, breathless] [laughing] Right off the head!"
+  },
+  {
+   "id": "G3.01",
+   "before": "[dry, a warning in it]",
+   "after": "[dry, warning]",
+   "v4Before": "[dry, a warning in it] Darts — the board's on the wall. I'm not the board.",
+   "v4After": "[dry, warning] Darts — the board's on the wall. I'm not the board."
+  },
+  {
+   "id": "G5.04",
+   "before": "[still laughing, short of breath]",
+   "after": "[laughing, winded]",
+   "v4Before": "[still laughing, short of breath] [wheezing] Kid, you're gonna want a hat.",
+   "v4After": "[laughing, winded] [wheezing] Kid, you're gonna want a hat."
+  },
+  {
+   "id": "C5.04",
+   "before": "[outraged, corrects himself, still outraged]",
+   "after": "[outraged]",
+   "v4Before": "[outraged, corrects himself, still outraged] My drink! That was a full... that was half a drink!",
+   "v4After": "[outraged] My drink! That was a full... that was half a drink!"
+  },
+  {
+   "id": "G3.08",
+   "before": "[thrilled, then working it out]",
+   "after": "[thrilled, then thoughtful]",
+   "v4Before": "[thrilled, then working it out] Got it! Go long, pal... go medium. You're in a chair.",
+   "v4After": "[thrilled, then thoughtful] Got it! Go long, pal... go medium. You're in a chair."
+  },
+  {
+   "id": "C9.03",
+   "before": "[pleased, then a dig at Donnie]",
+   "after": "[pleased, then teasing]",
+   "v4Before": "[pleased, then a dig at Donnie] [exhales] Now that's respect. Kid, take notes.",
+   "v4After": "[pleased, then teasing] [exhales] Now that's respect. Kid, take notes."
+  },
+  {
+   "id": "G5.01",
+   "before": "[dry, a shrug in it]",
+   "after": "[dry, offhand]",
+   "v4Before": "[dry, a shrug in it] Clippers — don't look at me, I got nothing left to cut.",
+   "v4After": "[dry, offhand] Clippers — don't look at me, I got nothing left to cut."
+  },
+  {
+   "id": "G1.03",
+   "before": "[curious, then thinks better of it]",
+   "after": "[curious, then hesitant]",
+   "v4Before": "[curious, then thinks better of it] Another one? What happened to the... no. Don't tell me.",
+   "v4After": "[curious, then hesitant] Another one? What happened to the... no. Don't tell me."
+  },
+  {
+   "id": "A3.19",
+   "before": "[a prompt, low and serious]",
+   "after": "[low, serious]",
+   "v4Before": "[a prompt, low and serious] Sixty to you.",
+   "v4After": "[low, serious] Sixty to you."
+  },
+  {
+   "id": "A11.01",
+   "before": "[gleeful, can't hold it in]",
+   "after": "[gleeful, bursting]",
+   "v4Before": "[gleeful, can't hold it in] Want to see? [laughs] Nothing, I had nothing!",
+   "v4After": "[gleeful, bursting] Want to see? [laughs] Nothing, I had nothing!"
+  },
+  {
+   "id": "D3.23",
+   "before": "[a little hurt, then selling it]",
+   "after": "[hurt, then upbeat]",
+   "v4Before": "[a little hurt, then selling it] Pal, you listening? This is the good part.",
+   "v4After": "[hurt, then upbeat] Pal, you listening? This is the good part."
+  },
+  {
+   "id": "H2.06",
+   "before": "[trying to be stern, failing]",
+   "after": "[mock stern]",
+   "v4Before": "[trying to be stern, failing] Okay, pal, now I'm getting mad. I'm serious. This is my serious face.",
+   "v4After": "[mock stern] Okay, pal, now I'm getting mad. I'm serious. This is my serious face."
+  },
+  {
+   "id": "G5.15",
+   "before": "[casual, then pleased with himself]",
+   "after": "[casual, then smug]",
+   "v4Before": "[casual, then pleased with himself] Whose deal is it... mine, it's always mine. I just wanted to do that.",
+   "v4After": "[casual, then smug] Whose deal is it... mine, it's always mine. I just wanted to do that."
+  },
+  {
+   "id": "H2.02",
+   "before": "[flat, then honest, then flat]",
+   "after": "[flat, honest, flat]",
+   "v4Before": "[flat, then honest, then flat] That's a fine, it's on the card... it's not on the card. It's still a fine.",
+   "v4After": "[flat, honest, flat] That's a fine, it's on the card... it's not on the card. It's still a fine."
+  },
+  {
+   "id": "D1.165",
+   "before": "[a breath out, forced casual]",
+   "after": "[forced casual]",
+   "v4Before": "[a breath out, forced casual] [exhales] Where were we?",
+   "v4After": "[forced casual] [exhales] Where were we?"
+  }
+ ]
+}

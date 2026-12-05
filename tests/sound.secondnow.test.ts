@@ -176,4 +176,27 @@ describe("the rows whose tag holds a clause wait for the lead's shorter tag (B80
     expect(restWalk([held, free], REST9.ceiling, 0).buy.map((u: { key: string }) => u.key)).toEqual(["B7.17"]);
     expect(rest9Guard([], held, [held, free], 20).ok).toBe(false);
   });
+
+  it("each of the 33 has its shorter tag in the script: four words or fewer, no verb of the word list, `tag` and `v4` only (B827 (3), B846 (3))", () => {
+    const shorter = JSON.parse(readFileSync("pipeline/sound/rest/shorter-tags.json", "utf8")) as { rule: string; rows: { id: string; before: string; after: string; v4Before: string; v4After: string }[] };
+    expect(shorter.rule).toContain("B827 (3)");
+    expect(shorter.rows.map((r) => r.id).sort()).toEqual([...REST9.tagHeld.ids].sort());
+    const all = JSON.parse(readFileSync("script/lines.json", "utf8")) as { id: string; tag: string; v4: string; spoken: string; how: string }[];
+    const VERB = /\b(is|was|are|were|be|been|has|have|had|do|does|did|will|would|can|could|should|won't|can't|don't|doesn't|didn't|isn't|wasn't|knows|means|wants|thinks|says|holds|gets|got|goes|went|makes|made|takes|took|gives|gave|sees|saw|loves|hates|needs|feels|likes|cares|wins|won|lost|loses)\b|\b\w+'(s|re|m|ll|d|ve)\b|n't\b/i;
+    const words = (t: string) => t.replace(/[\[\]]/g, "").split(/[^A-Za-z'-]+/).filter(Boolean);
+    for (const r of shorter.rows) {
+      const row = all.find((l) => l.id === r.id)!;
+      expect(row.tag, r.id).toBe(r.after);
+      expect(row.v4, r.id).toBe(r.v4After);
+      expect(/^\[[^\]]+\]$/.test(r.after), r.id).toBe(true);
+      expect(words(r.after).length, r.id).toBeLessThanOrEqual(4);
+      expect(VERB.test(r.after), r.id).toBe(false);
+      expect(words(r.before).length > 4 || VERB.test(r.before), r.id).toBe(true);
+      // Only the tag moved inside `v4`: what follows it is what followed the old one, and outside its brackets it is the row's spoken words.
+      expect(r.v4After.slice(r.after.length), r.id).toBe(r.v4Before.slice(r.before.length));
+      expect(r.v4After.replace(/\[[^\]]*\]\s*/g, "").trim(), r.id).toBe(row.spoken);
+      // `how` is the script's direction and stands as it was: the old tag was that direction in brackets.
+      expect(`[${row.how}]`, r.id).toBe(r.before);
+    }
+  });
 });
