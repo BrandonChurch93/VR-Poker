@@ -175,7 +175,7 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
     const checkNoRepeat = (man: ManName, customSeconds?: (id: string) => number | undefined) => {
       const { engine } = makeWorld({ lineSeconds: customSeconds });
       const picked: string[] = [];
-      for (let round = 0; round < 6; round++) {
+      for (let round = 0; round < 12 && picked.length < 6; round++) {
         advanceToCalm(engine);
         const w = engine.world;
         w.talk.speaking = [];
