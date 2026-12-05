@@ -1,0 +1,61 @@
+{
+ "renderedFrom": {
+  "commit": "d019636a8f19931cd82c7f7856b7010a9ea9c7dc",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte (sha256 starts 542023e7a336f94ce8bc), laid into a worktree of whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d; drawn by the game's page. The other half: the rough file of 8800f7be (the same file as at b694007b), byte for byte, drawn the same way in the same run"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "roughPointsTrianglesDraws": [
+  7522,
+  13952,
+  4
+ ],
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half",
+  "mmPerPixel": "about 0.36 at the head"
+ },
+ "face": "rest",
+ "tier": "top rough (file of d019636a), bottom film (file of 8800f7be, byte for byte the film file of d019636a, sha256 starts 1b53d4326aa5e68f)",
+ "crop": "(380, 340) to (700, 560) of each 960 frame, shown at 2x",
+ "measured": {
+  "fallOver4Pixels_median_worst": {
+   "roughOwnNormals": [
+    -0.26,
+    -0.52
+   ],
+   "roughNormalsFromFilm": [
+    -0.27,
+    -0.8
+   ],
+   "film": [
+    -0.27,
+    -0.64
+   ]
+  },
+  "litToShadeWidthMm": {
+   "rough": 6.5,
+   "film": 6.1
+  }
+ },
+ "seenStillDiffering": [
+  "the same line across the cheek on the film head as on the rough one",
+  "film: a patch of small saw-teeth beside the nose wing"
+ ],
+ "picture": "d019636a_cheek_under_his_right_eye_from_the_seat_x3_top_rough_of_d019636a_bottom_film.png",
+ "sha256": "0c930b664a1e38ba43d5fb8f27151ac0e04215a99508e0dc21d44b6e5fc5cb63"
+}

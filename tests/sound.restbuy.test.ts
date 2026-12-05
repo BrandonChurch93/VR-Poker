@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { REST9, isRest9Row, rest9Charged, restWalk } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
-import { restNow } from "../pipeline/sound/restplan.mjs";
+import { restNow, restPlan } from "../pipeline/sound/restplan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const run = (...args: string[]) => {
@@ -63,6 +63,19 @@ describe("scene --rest: the lines without a voice, before any call", () => {
       expect(no.out).toContain(`closed: the order's next unit is ${next.key}`);
     }
     expect(ledgerBytes()).toBe(before);
+  });
+
+  it("the plan's table counts what the ceiling still buys as the buyer's guard does: units never bought, from what is charged", () => {
+    // Until Dec 5, 2026, 7:42 AM MT the table walked every unit from 0 credits and read as if the whole ceiling were still to come.
+    const { text, out } = restPlan() as { text: string; out: { insideTheCeiling: { charged: number; units: number; creditsToCome: number; endsAt: number }; boughtOnceNotKept: { units: string[] } } };
+    const charged = rest9Charged(now.ledger);
+    const toCome = walk.buy.reduce((t: number, u: { credits: number }) => t + u.credits, 0);
+    expect(out.insideTheCeiling).toMatchObject({ charged, units: walk.buy.length, creditsToCome: toCome, endsAt: walk.credits });
+    expect(out.insideTheCeiling.endsAt).toBe(charged + toCome);
+    expect(out.insideTheCeiling.endsAt).toBeLessThanOrEqual(REST9.ceiling);
+    expect(text).toContain(`| the first takes still to come under the ceiling of ${REST9.ceiling} (${charged} charged so far) | ${walk.buy.length} |`);
+    expect(out.boughtOnceNotKept.units).toEqual(now.units.filter((u: { key: string }) => mine(u.key)).map((u: { key: string }) => u.key));
+    for (const key of out.boughtOnceNotKept.units) expect(walk.buy.some((u: { key: string }) => u.key === key)).toBe(false);
   });
 
   it("no unit of the order is planned over the job's ceiling, and every unit inside it is on eleven_v4's limit of characters", () => {

@@ -141,3 +141,84 @@ export const laughSoundAt = (sound: LaughSound, tSec: number): LaughSoundSample 
 
   return { jaw: clamp(jaw, 0, 1), hold: clamp(hold, 0, 1), shake: clamp(shake, -1, 1), level: norm, db };
 };
+
+/** A wordless sound heard before the first timed word of a line (B856 (6), mirrored from src/sound/manifest.ts). */
+export interface WordlessStart {
+  start: number;
+  end: number;
+  heard: string;
+}
+
+/** Explicit laugh words recognized in `wordlessStart.heard` (B856 (6)). */
+export const WORDLESS_LAUGH_WORDS = new Set([
+  "laugh", "laughs", "laughing", "laughter",
+  "chuckle", "chuckles", "chuckling",
+  "giggle", "giggles", "giggling",
+  "snicker", "snickers", "snickering",
+  "cackle", "cackles", "cackling",
+  "teehee",
+]);
+
+/** Laugh syllable pattern matching pipeline/sound/lib/laugh.mjs (`isLaughToken`). */
+const LAUGH_SYLLABLE_RE = /^(?:ha|hah|heh|hehe|hee|ho|hoh)$|^(?:a|ah|b|ba|bw|bwa|mw|mwa)?(?:h[aeo]+h?){2,}$|^(?:a|ba|bwa|mwa)(?:ha)+h?$/i;
+const AH_BEAT_RE = /^a+h+$/i;
+
+/**
+ * True when `heard` from `timing.wordlessStart` is on the laugh list (B856 (6)):
+ * - explicit laugh words (laughs, chuckle, giggle, snicker, cackle, ...)
+ * - laugh syllables ("Hahaha", "Ha, ha", "Heh, heh", "Ahaha", ...)
+ * - repeated "ah" laugh beats ("Ah, ah" as on C4.05; a lone "ah" sigh is NOT treated as a laugh).
+ */
+export const isWordlessLaughHeard = (heard: string): boolean => {
+  const tokens = String(heard ?? "")
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return false;
+  if (tokens.some((t) => WORDLESS_LAUGH_WORDS.has(t))) return true;
+  if (tokens.every((t) => LAUGH_SYLLABLE_RE.test(t))) return true;
+  if (tokens.length >= 2 && tokens.every((t) => AH_BEAT_RE.test(t) || LAUGH_SYLLABLE_RE.test(t))) return true;
+  return false;
+};
+
+/** Evaluates hold, jaw pulse, and head shake over a `wordlessStart` laugh span `[start, end]`. */
+export const wordlessLaughAt = (ws: WordlessStart, tSec: number): { hold: number; jaw: number; shake: number } | null => {
+  if (!isWordlessLaughHeard(ws.heard)) return null;
+  if (!(ws.end > ws.start) || tSec < ws.start || tSec >= ws.end) return null;
+  const dur = ws.end - ws.start;
+  const edge = Math.min(0.12, dur * 0.25);
+  const envIn = edge > 0 ? smoothstep((tSec - ws.start) / edge) : 1;
+  const envOut = edge > 0 ? smoothstep((ws.end - tSec) / edge) : 1;
+  const hold = clamp(envIn * envOut, 0, 1);
+  const phase = (tSec - ws.start) * 2 * Math.PI * 4.5;
+  const jaw = clamp(hold * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(phase))), 0, 1);
+  const shake = clamp(Math.sin(phase) * hold * 0.7, -1, 1);
+  return { hold, jaw, shake };
+};
+
+const wordlessStarts = new Map<string, WordlessStart>();
+
+/** Registers manifest `timing.wordlessStart` entries (same shape as `useWordTimes`). */
+export const useWordlessStarts = (list: unknown): { rows: number; kept: number } => {
+  wordlessStarts.clear();
+  if (!list || typeof list !== "object") return { rows: 0, kept: 0 };
+  const items = (list as { items?: Record<string, { timing?: { wordlessStart?: WordlessStart } }> }).items;
+  if (!items || typeof items !== "object") return { rows: 0, kept: 0 };
+  let rows = 0;
+  let kept = 0;
+  for (const [id, item] of Object.entries(items)) {
+    rows++;
+    const ws = item?.timing?.wordlessStart;
+    if (ws && typeof ws.start === "number" && typeof ws.end === "number" && ws.end > ws.start && typeof ws.heard === "string") {
+      wordlessStarts.set(id, { start: ws.start, end: ws.end, heard: ws.heard });
+      kept++;
+    }
+  }
+  return { rows, kept };
+};
+
+/** Returns the registered `wordlessStart` for a line id, or null. */
+export const wordlessStartOf = (lineId: string | null | undefined): WordlessStart | null =>
+  lineId ? (wordlessStarts.get(lineId) ?? null) : null;

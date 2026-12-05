@@ -1,0 +1,68 @@
+{
+ "renderedFrom": {
+  "commit": "2b25cbcca821a3ebe9b747a0d40a20d36233c489",
+  "changes": 0,
+  "how": "export_head.py render of the working files finish_head.py made from this tree, Cycles on CPU, 12 samples, film tier; a quick still, not a proof"
+ },
+ "filmBytes": 9152616,
+ "headMirrored": "false (vince.json proofs.headMirrored): a setting of the stills' light, nothing in the eye",
+ "light": "right panel: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only",
+ "chinFrontAndUnderEdge_P2_then_this": [
+  "chin front edge by height (y of the first head column):",
+  "  -140 P2 -48.8 mine -50.3 -1.5",
+  "  -146 P2 -49.3 mine -53.2 -3.9",
+  "  -152 P2 -51.7 mine -55.1 -3.4",
+  "  -158 P2 -53.2 mine -55.6 -2.4",
+  "  -164 P2 -53.2 mine -53.7 -0.5",
+  "  -170 P2 -53.2 mine -50.8 2.4",
+  "  -176 P2 -50.8 mine -45.9 4.9",
+  "  -182 P2 -46.4 mine -37.1 9.3",
+  "  -188 P2 -38.6 mine -12.8 25.8",
+  "under edge by y (z of the lowest head row in rows 700 to 880):",
+  "  -28 P2 -190.9 mine -184.6 6.3",
+  "  -22 P2 -191.4 mine -186.1 5.3",
+  "  -16 P2 -190.9 mine -187.0 3.9",
+  "  -10 P2 -190.0 mine -187.5 2.5",
+  "  -4 P2 -189.0 mine -186.6 2.4",
+  "  2 P2 -186.1 mine -184.1 2.0",
+  "  8 P2 -183.1 mine -181.2 1.9",
+  "  14 P2 -180.2 mine -179.2 1.0",
+  "  20 P2 -178.3 mine -177.3 1.0",
+  "  26 P2 -178.8 mine -175.4 3.4",
+  "  32 P2 -183.1 mine -173.4 9.7",
+  "  38 P2 None mine -171.9 None",
+  "  44 P2 None mine -171.9 None"
+ ],
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 12,
+  "lampWattsShare": 0.55
+ },
+ "picture": "0858utc_2b25cbcc_quick_rest_from_the_side_P2_left_this_commit_right.png"
+}

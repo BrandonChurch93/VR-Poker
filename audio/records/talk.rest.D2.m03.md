@@ -1,0 +1,76 @@
+# talk.rest.D2.m03: the exchange D2.m03, one scene (the lines without a voice)
+
+- Unit: `rest.D2.m03` of `pipeline/sound/restplan.mjs` (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)): 13 rows (D2.57, D2.58, D2.59, D2.60, D2.61, D2.62, D2.63, D2.64, D2.65, D2.66, D2.67, D2.68, D2.69), 772 characters, voiced as one scene (`kit/11-TALK.md`, section 7)
+- Voices: Sal `KYrdQDcRTyzpYpK3dMOX` (Sal - VR Poker); Vince `C9irrDLknTy8Zt3d9QPK` (Vince - VR Poker); Donnie `WnFy9dfFzwMz87nythQR` (Donnie - VR Poker)
+
+## Take 1 (bought Dec 5, 2026, 7:55:37 AM MT; measured Dec 5, 2026, 7:56:49 AM MT)
+
+- Why this call: the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3): take 1 of 1
+- Its place in the order when it was bought: 0.0100 plays in a night for each credit, by its most played row D2.57 (`pipeline/sound/rest/voice-plays-by-line.json`, the mean of the three kinds of night)
+- Tool: ElevenLabs Text to Dialogue with timestamps, `POST /v1/text-to-dialogue/with-timestamps`; settings: none sent (the service's own), output_format pcm_48000
+- Model: sent as `model_id` `eleven_v4`; named `eleven_v4` by the service's history item of the call (BXERh8nEHxRi4BjlSoab, found by the request id) (MEASURED)
+- Text as sent, one input a row:
+  - D2.57 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[grand, settling in to tell it] [clears throat] You know how I got this bar, new guy? Poker game, one hand."
+  - D2.58 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[dry, under his breath] [exhales through his nose] Here it comes."
+  - D2.59 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[hushed, then loud on "Threes!"] Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink."
+  - D2.60 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[happy whisper] I love this story."
+  - D2.61 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[slow, triumphant] He folds, just like that. I walk out owning a bar."
+  - D2.62 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, straight to you] He bought it."
+  - D2.63 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, unbothered, adds detail] Bank loan. I drove him there."
+  - D2.64 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[loud, wounded pride] I won it in spirit!"
+  - D2.65 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, finishing him off] His mother co-signed."
+  - D2.66 (Donnie, `WnFy9dfFzwMz87nythQR`, line): "[delighted, putting it together] [gasps] Wait, Grandma owns the bar?"
+  - D2.67 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[roaring, changing the subject] Deal the cards!"
+  - D2.68 (Vince, `C9irrDLknTy8Zt3d9QPK`, line): "[flat, a reminder] You're the dealer."
+  - D2.69 (Sal, `KYrdQDcRTyzpYpK3dMOX`, line): "[louder, no retreat] Then I'm dealing the cards!"
+- Credits: planned 340, charged 340 by the API's character-cost header (the ledger's row of Dec 5, 2026, 7:55:37 AM MT); running total 17613 of 25000; this job 6444 of 7500. The account read 77508 before and 77508 after (a drop of 0).
+- Answer headers kept: date: Sat, 05 Dec 2026 14:55:37 GMT; request-id: 6vhPHakkEjZH3zT7X6zn; history-item-id: BXERh8nEHxRi4BjlSoab; character-cost: 340; content-type: application/json; content-length: 4548851
+- Scene kept: `audio/voice/source/rest.D2.m03.take1.wav` (3386924 bytes, sha256 a36e607ecf6684c4); raw 16-bit PCM at 48000 Hz, read as 1 channel: 35.280 s that way, and the timing data's last moment is at 35.040 s (as two channels it would be 17.640 s); channel ratio 1.01 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1), which by itself says: UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it); the channel count of a scene is told from its timing data, not from the ratio. Timing data kept: `audio/voice/source/rest.D2.m03.take1.json`
+- Measured: 35.280 s, 48000 Hz, 1 channel; loudest sample -1.1 dB; true peak -1.1 dB; loudness -18.8 LUFS
+- Rows matched to the timing data by the answer's voice_segments over its alignment; each row's characters: letter for letter
+- The cuts (seconds in the scene): 
+  - D2.57 (Sal): cut 0.050 to 5.700 (5.650 s); words 1.200 to 5.920; then a silence of 0.320 s, cut at 5.740; file `audio/voice/cuts/D2.57.wav`
+  - D2.58 (Vince): cut 5.870 to 8.240 (2.370 s); words 7.270 to 8.485; then a silence of 0.430 s, cut at 8.335; file `audio/voice/cuts/D2.58.wav`
+  - D2.59 (Sal): cut 8.520 to 14.320 (5.800 s); words 8.560 to 14.480; then a silence of 0.220 s, cut at 14.320; file `audio/voice/cuts/D2.59.wav`
+  - D2.60 (Donnie): cut 14.400 to 16.110 (1.710 s); words 14.690 to 16.248; then a silence of 0.260 s, cut at 16.120; file `audio/voice/cuts/D2.60.wav`
+  - D2.61 (Sal): cut 16.220 to 21.200 (4.980 s); words 16.320 to 21.367; then a silence of 0.340 s, cut at 21.250; file `audio/voice/cuts/D2.61.wav`
+  - D2.62 (Vince): cut 21.390 to 22.220 (0.830 s); words 21.441 to 22.281; then a silence of 0.440 s, cut at 22.320; file `audio/voice/cuts/D2.62.wav`
+  - D2.63 (Vince): cut 22.510 to 24.380 (1.870 s); words 22.562 to 24.569; then a silence of 0.280 s, cut at 24.400; file `audio/voice/cuts/D2.63.wav`
+  - D2.64 (Sal): cut 24.510 to 26.360 (1.850 s); words 24.642 to 26.402; then a silence of 0.280 s, cut at 26.380; file `audio/voice/cuts/D2.64.wav`
+  - D2.65 (Vince): cut 26.490 to 27.975 (1.485 s); words 26.562 to 28.093; then a silence of 0.110 s, cut at 27.975; file `audio/voice/cuts/D2.65.wav`
+  - D2.66 (Donnie): cut 28.000 to 30.855 (2.855 s); words 28.562 to 30.739; then a silence of 0.190 s, cut at 30.855; file `audio/voice/cuts/D2.66.wav`
+  - D2.67 (Sal): cut 30.920 to 32.150 (1.230 s); words 30.945 to 32.090; then a silence of 0.220 s, cut at 32.150; file `audio/voice/cuts/D2.67.wav`
+  - D2.68 (Vince): cut 32.230 to 33.355 (1.125 s); words 32.162 to 32.974; then a silence of 0.190 s, cut at 33.355; file `audio/voice/cuts/D2.68.wav`
+  - D2.69 (Sal): cut 33.420 to 35.280 (1.860 s); words 33.110 to 35.040; file `audio/voice/cuts/D2.69.wav`
+- Checks that need no ears (`kit/11-TALK.md`, section 7; `kit/12-SOUND.md`, section 6):
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale
+  - PASS: not silent: the scene's loudest peak is -1.1 dB (not silent at or above -45 dB; kit/addenda/007, M13)
+  - PASS: every row has its own file with sound in it: 13 of 13 rows have a cut of 0.1 s or longer with sound in it (silent or empty: none)
+  - PASS: each cut is placed in silence: 12 of 12 cuts between two rows fall in a silence (more than 40 dB under the scene's own peak, in slices of 0.01 s); no silence was found: none; the shortest silence that was cut in is 0.110 s; a file that starts or ends on sound: none
+  - PASS: no word is clipped: kit/addenda/009, section 3: every cut starts and ends in measured silence and what the cuts leave out is silence; the words heard in each cut file decide the rest, and the service's letters no longer pass or fail a cut. by the timing data every word of 13 of 13 rows lies inside the row's own cut, from the start of its first letter to the end of its last (a letter or digit more than 0.02 s outside its cut: none; punctuation marks are not counted, because the timing data hands the silence after a word to its full stop); each cut is the wider of the two measures, sound by level and words by the timing data, and stops in the silence between its words and those of the rows beside it (rows whose words touch the next row's by the timing data, so that the boundary was placed by level alone: none); the loudest sound the cuts leave out is 49.5 dB under the scene's loudest slice and must be more than 40 dB under it (rows with louder left out: none); and no file starts or ends on sound (none)
+  - PASS: the timing data covers the words that are said: 321 of 321 spoken characters of the sent text carry a start and an end time (rows with one that has none: none); rows whose times run backwards: none; rows with a letter or digit timed outside the scene's 35.280 s: none; rows where only a punctuation mark is timed outside it, which is no failure because the timing data hands the silence after a word to its mark (Decision B30; kit/addenda/004, section 4): none; rows where the timing data holds characters that were not sent: none
+  - PASS: each row is in its own speaker's voice: the answer's segments name the voice that was asked for on 13 of 13 rows (another voice named: none)
+  - PASS: each boundary lies in a measured silence found by the words heard: 12 of 12 boundaries lie in a measured silence between the last heard word of one row and the first heard word of the next (no measured silence there, a fault of the scene: none); placed without proof by words, both rows to listen to first: none
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: A FLAG, it fails nothing by itself (kit/addenda/009, section 4): the words heard in each cut file say whether a direction is spoken; before its first word each line has this much sound, against what its direction would take read aloud at talk.silentCharactersPerSecond (15): D2.57 0.00 s against 2.07 s; D2.58 0.46 s against 1.53 s; D2.59 0.01 s against 2.13 s; D2.60 0.26 s against 1.00 s; D2.61 0.07 s against 1.20 s; D2.62 0.02 s against 1.53 s; D2.63 0.02 s against 2.07 s; D2.64 0.10 s against 1.40 s; D2.65 0.04 s against 1.67 s; D2.66 0.45 s against 2.13 s; D2.67 0.00 s against 2.07 s; D2.68 0.00 s against 1.20 s; D2.69 0.00 s against 1.33 s; read aloud by this measure: none; cannot be told by timing (the line opens with a wordless sound): none. This is a measure of time, not of words: the words are proven only by a speech-to-text check or by Brandon's ears
+  - PASS: each file written holds its cut: 13 of 13 files, read back from disk, have their cut's length and a loudest sample within 1 dB of the scene's over the same stretch, and none is under the silence line (-41.1 dB: 40 dB under the scene's peak) where the scene is not (D2.57 -1.8 dB against -1.8 dB; D2.58 -6.6 dB against -6.6 dB; D2.59 -1.6 dB against -1.6 dB; D2.60 -5.0 dB against -5.0 dB; D2.61 -1.1 dB against -1.1 dB; D2.62 -2.5 dB against -2.5 dB; D2.63 -1.6 dB against -1.6 dB; D2.64 -1.7 dB against -1.7 dB; D2.65 -3.1 dB against -3.1 dB; D2.66 -2.3 dB against -2.3 dB; D2.67 -2.2 dB against -2.2 dB; D2.68 -3.3 dB against -3.3 dB; D2.69 -2.8 dB against -2.8 dB); files that do not: none
+  - PASS: the words heard in each cut file are the row's own words (speech-to-text, two hearings): STATED by a tool (faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en); the scene's words were placed by medium.en, which heard 81 of the rows' 81 words in order. 11 of 13 cut files are heard as their row's words (or, a wordless row, with no word of a row beside it). A fault by both hearings: none. Not failed, to listen to first: D2.64: the row "I won it in spirit!"; small.en heard "I WANT IT IN SPIRIT!"; medium.en heard "I WANT IT IN SPIRIT!" (both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended) | D2.67: the row "Deal the cards!"; small.en heard "DEAL THE CODDS!"; medium.en heard "Steal the cards!" (the two hearings differ from the row and from each other: not a failed take, no remake unattended).
+- Rows that failed a check: none
+- KEPT under `audio/voice/cuts/` (16-bit WAV at the scene's own rate, a 5 ms fade at both ends placed in the silence): D2.57 (sha256 cb5d483c45a18d4c), D2.58 (sha256 2daa8a47e0fc3afb), D2.59 (sha256 3bab370d430270c5), D2.60 (sha256 6a292b871330a074), D2.61 (sha256 d04ab7ff19ddbbfe), D2.62 (sha256 565f07bbfe429407), D2.63 (sha256 7af4a584c997b537), D2.64 (sha256 cb4d7863d8cc4c5f), D2.65 (sha256 d738719265cba0d4), D2.66 (sha256 9ca6456a73e35f14), D2.67 (sha256 0a29d02cbadcf1b6), D2.68 (sha256 99ba4affccfe31dd), D2.69 (sha256 3853c697c627a22a)
+- How the cuts were placed: by the scene's measured silences, found by the words medium.en heard on the scene (`kit/addenda/009`, section 3, M22), with no hand; the join before a wordless sound by the rule M81. The scene as heard (STATED by a tool): "Ahem. You know how I got this bar, new guy? Poker game. One hand. Phew. Here it comes. Guy puts up the deed. I'm holding a pair of threes. Threes! And I don't blink. I love this story. He folds. Just like that. I walk out owning a bar. He bought it. Bank loan. I drove him there. I won it in spirit! His mother co-signed. Oh wait grandma owns the bar deal the cards. You're the dealer then I'm dealing the cards"
+  - after D2.57: the first measured silence after the last word of the row before (the next row opens with a wordless sound); silence 5.580 to 5.900
+  - after D2.58: the last measured silence before the next row's first word; silence 8.120 to 8.550
+  - after D2.59: the last measured silence before the next row's first word; silence 14.210 to 14.430
+  - after D2.60: the last measured silence before the next row's first word; silence 15.990 to 16.250
+  - after D2.61: the last measured silence before the next row's first word; silence 21.080 to 21.420
+  - after D2.62: the last measured silence before the next row's first word; silence 22.100 to 22.540
+  - after D2.63: the last measured silence before the next row's first word; silence 24.260 to 24.540
+  - after D2.64: the last measured silence before the next row's first word; silence 26.240 to 26.520
+  - after D2.65: the first measured silence after the last word of the row before (the next row opens with a wordless sound); silence 27.920 to 28.030
+  - after D2.66: the last measured silence before the next row's first word; silence 30.760 to 30.950
+  - after D2.67: the last measured silence before the next row's first word; silence 32.040 to 32.260
+  - after D2.68: the last measured silence before the next row's first word; silence 33.260 to 33.450
+- Wrong words by a speech-to-text check (`kit/addenda/009`, section 5, M24; faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en; a tool's word, not a hearing): no fault; a line voiced alone that both hearings hear with the same other word: none; to listen to first: 
+  - D2.64: the row "I won it in spirit!"; small.en heard "I WANT IT IN SPIRIT!"; medium.en heard "I WANT IT IN SPIRIT!" (both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended)
+  - D2.67: the row "Deal the cards!"; small.en heard "DEAL THE CODDS!"; medium.en heard "Steal the cards!" (the two hearings differ from the row and from each other: not a failed take, no remake unattended)
+- The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -1,0 +1,52 @@
+{
+ "made": "Dec 5, 2026, 01:13 UTC",
+ "agent": "vince_head_builder",
+ "commit": "d055244b29445d23fd1591ab828102a1c9ad6e0e",
+ "changes": "0",
+ "face": "sideEye",
+ "weights": {
+  "eyeLookInLeft": 0.9,
+  "eyeLookOutRight": 0.9,
+  "browOuterUpLeft": 0.85,
+  "browInnerUp": 0.25,
+  "browDownRight": 0.5,
+  "eyeSquintRight": 0.5,
+  "eyeBlinkRight": 0.25,
+  "eyeSquintLeft": 0.2,
+  "mouthDimpleLeft": 0.4,
+  "mouthPressLeft": 0.4,
+  "mouthSmileLeft": 0.2,
+  "mouthFrownRight": 0.35,
+  "mouthShrugLower": 0.25
+ },
+ "samples": 32,
+ "engine": "Cycles, CPU",
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "panel": "sceptical side-eye",
+ "panelNote": null,
+ "light": "one soft area light from his upper left front, a dim even fill from all round, plain mid-grey behind",
+ "what": "left: the film head on his body with this face, from the commit before. middle: the same from this commit. right: a copy of F2's panel. Same metres a pixel, eye lines on one row",
+ "before": {
+  "commit": "5ae6ecdd5384edcdf4b233391dcc325c249ce9fe",
+  "changes": "0",
+  "samples": 32,
+  "weights": {
+   "eyeLookInLeft": 0.9,
+   "eyeLookOutRight": 0.9,
+   "browOuterUpLeft": 0.85,
+   "browInnerUp": 0.25,
+   "browDownRight": 0.5,
+   "eyeSquintRight": 0.5,
+   "eyeBlinkRight": 0.25,
+   "eyeSquintLeft": 0.2,
+   "mouthDimpleLeft": 0.4,
+   "mouthPressLeft": 0.4,
+   "mouthSmileLeft": 0.2,
+   "mouthFrownRight": 0.35,
+   "mouthShrugLower": 0.25
+  },
+  "sha256": "f89345d7bfe31bbc33f176a753fa7f1f2ded8c6c4160788ee411231177b00a76"
+ },
+ "sha256": "31e8e4be7b0a2f325975e88fc79525105137e43a354a97b7ed8b521d4f141e6c"
+}

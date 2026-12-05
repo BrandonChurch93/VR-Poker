@@ -1,0 +1,113 @@
+{
+ "renderedFrom": {
+  "commit": "6db0c49309ca069e16bf6517731b7d61cd9fe74f",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "filmBytes": 9123748,
+ "headMirrored": "false (vince.json proofs.headMirrored): the head is left out of every mirror image in the stills, so the wet iris mirrors the small lamp only; a mend in the proof's light, not in the eye",
+ "middlePanel": "the same frame rendered from 7c707b95d5b68a7341ff65ad8d208109d8436022 with 0 changes (head and builder equal to 929f7b606a4ce9a07b5977414754c0383569508a), 16 samples, the front light setting, the head mirrored",
+ "light": "right panel: the side setting of the proof lamp (vince.json proofs.lampSide, the lamp at 0.55 of its watts; B415), for pairs against P2 only. Middle panel: the front setting.",
+ "lightSide": {
+  "P2": {
+   "forehead": [
+    205.0,
+    164.2,
+    143.9,
+    171.0
+   ],
+   "cheek": [
+    169.0,
+    118.3,
+    97.6,
+    128.3
+   ]
+  },
+  "render": {
+   "forehead": [
+    203.3,
+    156.7,
+    137.2,
+    165.8
+   ],
+   "cheek": [
+    170.1,
+    127.2,
+    110.4,
+    135.9
+   ]
+  },
+  "renderOverP2": {
+   "forehead": 0.97,
+   "cheek": 1.059
+  },
+  "renderOverP2RedGreenBlue": {
+   "forehead": [
+    0.992,
+    0.954,
+    0.953
+   ],
+   "cheek": [
+    1.007,
+    1.075,
+    1.131
+   ]
+  },
+  "cheekOverForehead": {
+   "P2": 0.75,
+   "render": 0.82
+  }
+ },
+ "sidePx": {
+  "P2": {
+   "eyeFrontBehindRoot": 54,
+   "openingLong": 57,
+   "openingHigh": 29,
+   "irisBand": 15
+  },
+  "render": {
+   "eyeFrontBehindRoot": 46,
+   "openingLong": 47,
+   "openingHigh": 27,
+   "irisBand": 9
+  },
+  "at929f7b60": {
+   "eyeFrontBehindRoot": 56,
+   "openingLong": 35,
+   "openingHigh": 20,
+   "irisBand": 0
+  }
+ },
+ "frame": {
+  "view": "side",
+  "centreM": [
+   0.0,
+   0.056333,
+   -0.004
+  ],
+  "heightM": 0.436211,
+  "direction": [
+   1,
+   0,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 439.78379270582354,
+  "samples": 32,
+  "lampWattsShare": 0.55
+ },
+ "picture": "0659utc_6db0c493_eye_from_the_side_P2_left_929f7b60_middle_this_commit_right_x2.png"
+}

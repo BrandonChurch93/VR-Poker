@@ -1,0 +1,181 @@
+{
+ "id": "D2.41",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[topping him, laughing] [wheezing] I'd like to hire her.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 34.96,
+  "end": 37.71
+ },
+ "seconds": 2.75,
+ "words": {
+  "start": 1.206,
+  "end": 2.646
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.686,
+   "end": 0.726
+  },
+  {
+   "c": " ",
+   "start": 1.166,
+   "end": 1.206
+  },
+  {
+   "c": "I",
+   "start": 1.206,
+   "end": 1.286
+  },
+  {
+   "c": "'",
+   "start": 1.286,
+   "end": 1.326
+  },
+  {
+   "c": "d",
+   "start": 1.326,
+   "end": 1.366
+  },
+  {
+   "c": " ",
+   "start": 1.366,
+   "end": 1.446
+  },
+  {
+   "c": "l",
+   "start": 1.446,
+   "end": 1.466
+  },
+  {
+   "c": "i",
+   "start": 1.466,
+   "end": 1.486
+  },
+  {
+   "c": "k",
+   "start": 1.486,
+   "end": 1.506
+  },
+  {
+   "c": "e",
+   "start": 1.506,
+   "end": 1.526
+  },
+  {
+   "c": " ",
+   "start": 1.526,
+   "end": 1.606
+  },
+  {
+   "c": "t",
+   "start": 1.606,
+   "end": 1.686
+  },
+  {
+   "c": "o",
+   "start": 1.686,
+   "end": 1.766
+  },
+  {
+   "c": " ",
+   "start": 1.766,
+   "end": 1.846
+  },
+  {
+   "c": "h",
+   "start": 1.846,
+   "end": 1.926
+  },
+  {
+   "c": "i",
+   "start": 1.926,
+   "end": 2.006
+  },
+  {
+   "c": "r",
+   "start": 2.006,
+   "end": 2.086
+  },
+  {
+   "c": "e",
+   "start": 2.086,
+   "end": 2.166
+  },
+  {
+   "c": " ",
+   "start": 2.166,
+   "end": 2.246
+  },
+  {
+   "c": "h",
+   "start": 2.246,
+   "end": 2.299
+  },
+  {
+   "c": "e",
+   "start": 2.299,
+   "end": 2.353
+  },
+  {
+   "c": "r",
+   "start": 2.353,
+   "end": 2.406
+  },
+  {
+   "c": ".",
+   "start": 2.406,
+   "end": 2.646
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'd",
+   "start": 1.206,
+   "end": 1.366
+  },
+  {
+   "w": "like",
+   "start": 1.446,
+   "end": 1.526
+  },
+  {
+   "w": "to",
+   "start": 1.606,
+   "end": 1.766
+  },
+  {
+   "w": "hire",
+   "start": 1.846,
+   "end": 2.166
+  },
+  {
+   "w": "her.",
+   "start": 2.246,
+   "end": 2.406
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"her.\" (score 0.001, at 2.589 to 2.64 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a521ef2853c4aa48",
+  "sound": {
+   "from": 0.02,
+   "to": 2.64
+  },
+  "firstWordAfterSound": 1.186
+ }
+}

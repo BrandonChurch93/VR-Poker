@@ -1,0 +1,40 @@
+{
+ "renderedFrom": {
+  "commit": "d019636a8f19931cd82c7f7856b7010a9ea9c7dc",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte (sha256 starts 542023e7a336f94ce8bc), laid into a worktree of whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d; drawn by the game's page. The other half: the rough file of 8800f7be (the same file as at b694007b), byte for byte, drawn the same way in the same run"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "roughPointsTrianglesDraws": [
+  7522,
+  13952,
+  4
+ ],
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half",
+  "mmPerPixel": "about 0.36 at the head"
+ },
+ "face": "rest",
+ "tier": "rough",
+ "crop": "(400, 720) to (560, 840) of each 960 frame, shown at 4x",
+ "seenStillDiffering": [
+  "bottom half: a dark smear on the neck under the jaw; top half: none"
+ ],
+ "picture": "d019636a_rough_neck_under_the_jaw_from_the_seat_x3_top_file_of_8800f7be_bottom_file_of_d019636a.png",
+ "sha256": "1636d115be764dc70c462a9de887b059ddd327da4f764e4012e6c245ecb2ade5"
+}

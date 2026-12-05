@@ -1,0 +1,45 @@
+{
+  "made": "Dec 5, 2026, 9:24 AM MT",
+  "agent": "shop_builder_thirtyone",
+  "commit": "b2d624da3c50e2dd485df48652db303a1cff62d9",
+  "configSha256": "2e6c4df8c176cc4f3e1379427e07ed577f3aeae12ab675ec19a2ecf077992929",
+  "lookSha256": "30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the cap on bought things, from the seat",
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "preset": "shop.lighter",
+  "takeSha256": "c76c2b6bde082b2ed087ef88329fa99fd6d00a60c6c3370b4202ef540aa191f7",
+  "script": "454 rows: buys glass, whiskey_bottle, peanuts, hairspray, beer, ball, quarters every 330 ticks from 300, camera at 2610, the head -35 degrees down, turned 170 degrees and level from tick 3029 to 3451",
+  "file": "s_3p.jpg",
+  "frame": 1517,
+  "tick": 3034,
+  "headYawDegrees": 48,
+  "thingFromStraightAheadDegrees": 77.7,
+  "view": "free camera",
+  "camera": {
+    "place": [
+      0,
+      1.2,
+      0.8999999999999999
+    ],
+    "aim": [
+      0.352,
+      0.14,
+      0.86
+    ],
+    "fov": 50
+  }
+}

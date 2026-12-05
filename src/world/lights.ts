@@ -202,6 +202,20 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   let headFeltTaggedCount = 0;
   let headFeltScanCalls = 0;
   const uHeadFeltLamp = { value: new THREE.Vector3(0, 0, 0) };
+  const uSalRimColor = { value: new THREE.Vector3(0, 0, 0) };
+  const trialQuery = typeof location === "undefined" ? null : new URLSearchParams(location.search);
+  const MEN_GRADE_OFF = trialQuery?.get("mengrade") === "0";
+  const SAL_RIM_OFF = trialQuery?.get("salrim") === "0";
+  const SAL_HAND_OFF = trialQuery?.get("salhand") === "0";
+  const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
+  const HEAD_WRAP_BY_MAT: Record<string, number> = {
+    donnie_clay_face: 0.05,
+  };
+  const uHeadWrapScale = { value: 0 };
+  const salHandSeen = new WeakSet<THREE.Material>();
+  let salHandTaggedCount = 0;
+  let salHandScanCalls = 0;
+  const uSalHandTint = { value: 0 };
   const HEAD_FELT_SPECS: Record<string, { strength: number; feltLo: number; feltHi: number; shadowHi: number; shadowLo: number; downCap: number; pitchFade: number }> = {
     "clay_head.004": { strength: 0.57, feltLo: -0.28, feltHi: 0.52, shadowHi: 0.34, shadowLo: 0.02, downCap: 0.22, pitchFade: 0.78 },
     clay_head: { strength: 0.28, feltLo: -0.24, feltHi: 0.52, shadowHi: 0.30, shadowLo: 0.02, downCap: 0.42, pitchFade: 0.85 },
@@ -444,30 +458,55 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
           if (!mat || headFeltSeen.has(mat) || !spec) continue;
           headFeltSeen.add(mat);
           headFeltTaggedCount++;
+          const gradeScale =
+            !MEN_GRADE_OFF && mat.name === "clay_head"
+              ? "vec3(0.965, 1.008, 1.205)"
+              : null;
+          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+          const wrapBase = !DONNIE_WRAP_OFF ? (HEAD_WRAP_BY_MAT[mat.name] ?? 0) : 0;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
-          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}`;
+          mat.customProgramCacheKey = () =>
+            `${prevKey ? prevKey() : ""}|headFeltV2:${mat.name}${gradeScale ? "|mg1" : ""}${salRimOn ? "|sr2" : ""}${wrapBase > 0 ? `|hw:${wrapBase}` : ""}`;
           mat.onBeforeCompile = (shader, renderer) => {
             prevCompile?.(shader, renderer);
             shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+            if (salRimOn) shader.uniforms.uSalRimColor = uSalRimColor;
+            if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
             shader.vertexShader = shader.vertexShader
               .replace(
                 "#include <common>",
-                "#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;",
+                "#include <common>\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;",
               )
               .replace(
                 "#include <worldpos_vertex>",
-                "#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));\n}",
+                "#include <worldpos_vertex>\n{\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ));\n}",
               );
-            shader.fragmentShader = shader.fragmentShader
+            const gradeSnippet = gradeScale
+              ? `\n  if (dot(uHeadFeltLamp, vec3(1.0)) > 0.0001) {\n    reflectedLight.directDiffuse *= ${gradeScale};\n    reflectedLight.indirectDiffuse *= ${gradeScale};\n  }`
+              : "";
+            const rimSnippet = salRimOn
+              ? `\n  {\n    float srDir = smoothstep(0.42, 0.85, dot(hfN, normalize(vec3(0.95, 0.04, 0.22))));\n    float srFres = pow(1.0 - clamp(abs(normal.z), 0.0, 1.0), 3.5);\n    float srUp = smoothstep(-0.45, 0.10, hfN.y);\n    float srSide = smoothstep(0.056, 0.086, vHeadFeltWorldPos.x - vHeadOriginWorldX);\n    reflectedLight.indirectDiffuse += uSalRimColor * (srDir * srFres * srUp * srSide * 2.55);\n  }`
+              : "";
+            let fs = shader.fragmentShader
               .replace(
                 "#include <common>",
-                "#include <common>\nuniform vec3 uHeadFeltLamp;\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;",
+                `#include <common>\nuniform vec3 uHeadFeltLamp;${salRimOn ? "\nuniform vec3 uSalRimColor;" : ""}${wrapBase > 0 ? `\nuniform float uHeadWrapScale;\nconst float HEAD_WRAP_W = ${wrapBase.toFixed(4)};` : ""}\nvarying vec3 vHeadFeltWorldPos;\nvarying vec3 vHeadFeltWorldNormal;\nvarying float vHeadFeltBackPitch;\nvarying float vHeadFeltObjNormalY;\nvarying float vHeadOriginWorldX;`,
               )
               .replace(
                 "#include <lights_fragment_end>",
-                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);\n}`,
+                `#include <lights_fragment_end>\n{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = smoothstep(${spec.feltLo.toFixed(3)}, ${spec.feltHi.toFixed(3)}, dot(hfN, hfToFelt));\n  float hfDownCap = 1.0 - ${spec.downCap.toFixed(3)} * smoothstep(-0.10, -0.70, hfN.y);\n  float hfPitchCap = 1.0 - ${spec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${spec.shadowHi.toFixed(3)}, ${spec.shadowLo.toFixed(3)}, hfDirectY);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${spec.strength.toFixed(3)}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap);${gradeSnippet}${rimSnippet}\n}`,
               );
+            if (wrapBase > 0) {
+              fs = fs.replace(
+                "#include <lights_physical_pars_fragment>",
+                THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+                  "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );",
+                  "float hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLight.color ) : irradiance ) * BRDF_Lambert( material.diffuseContribution );",
+                ),
+              );
+            }
+            shader.fragmentShader = fs;
           };
           mat.needsUpdate = true;
         }
@@ -480,9 +519,47 @@ if (vHandPart > 0.5 && vHandPart < 1.5 && dot(uHandFillColor, vec3(1.0)) > 0.000
     if (frame.tier === "rough" && now.lamp > 0) {
       const fs = Math.min(1, now.lamp);
       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+      uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
     } else {
       uHeadFeltLamp.value.set(0, 0, 0);
+      uHeadWrapScale.value = 0;
     }
+    if (frame.tier === "rough" && now.neon > 0) {
+      const ns = Math.min(1, now.neon);
+      uSalRimColor.value.set(0.24 * ns, 0.05 * ns, 1.0 * ns);
+    } else {
+      uSalRimColor.value.set(0, 0, 0);
+    }
+    if (!SAL_HAND_OFF && salHandTaggedCount < 2 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+      let rootObj: THREE.Object3D = parent;
+      while (rootObj.parent) rootObj = rootObj.parent;
+      rootObj.traverse((o) => {
+        if (!(o as THREE.Mesh).isMesh) return;
+        const m = o as THREE.Mesh;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || salHandSeen.has(mat) || mat.name !== "sal_clay_skin") continue;
+          salHandSeen.add(mat);
+          salHandTaggedCount++;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () => `${prevKey ? prevKey() : ""}|salHandV1`;
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uSalHandTint = uSalHandTint;
+            shader.fragmentShader = shader.fragmentShader
+              .replace("#include <common>", "#include <common>\nuniform float uSalHandTint;")
+              .replace(
+                "#include <lights_fragment_end>",
+                "#include <lights_fragment_end>\n{\n  if (uSalHandTint > 0.0001) {\n    vec3 shScale = mix(vec3(1.0), vec3(0.890, 1.020, 1.360), uSalHandTint);\n    reflectedLight.directDiffuse *= shScale;\n    reflectedLight.indirectDiffuse *= shScale;\n  }\n}",
+              );
+          };
+          mat.needsUpdate = true;
+        }
+      });
+    }
+    salHandScanCalls++;
+    uSalHandTint.value = !SAL_HAND_OFF && now.lamp > 0 ? Math.min(1, now.lamp) : 0;
   };
   return { group, lamp, wide, men, neon, eyePoint, set };
 };

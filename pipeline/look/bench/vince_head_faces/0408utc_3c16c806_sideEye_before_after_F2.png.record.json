@@ -1,0 +1,72 @@
+{
+ "made": "Dec 5, 2026, 04:08 UTC",
+ "agent": "vince_head_builder",
+ "commit": "3c16c8066d19e3d05f56a6844c96d0c33e90966f",
+ "changes": "0",
+ "face": "sideEye",
+ "weights": {
+  "eyeLookOutLeft": 0.9,
+  "eyeLookInRight": 0.9,
+  "browOuterUpLeft": 1.0,
+  "browInnerUp": 0.1,
+  "browDownRight": 1.0,
+  "eyeWideRight": 0.4,
+  "eyeSquintLeft": 0.2,
+  "mouthDimpleLeft": 0.4,
+  "mouthPressLeft": 0.4,
+  "mouthSmileLeft": 0.2,
+  "mouthFrownRight": 0.35,
+  "mouthShrugLower": 0.25
+ },
+ "samples": 16,
+ "engine": "Cycles, CPU",
+ "metresPerPixel": 0.0006086956521739131,
+ "eyeLineRow": 392.64285714285717,
+ "panel": "sceptical side-eye",
+ "panelNote": null,
+ "light": "the proof's one wide lamp and even sky (proofs.lamp), the rule of measure_light.py against F2's rest tile, accepted in B395. For the wet eyeballs alone that lamp is split in two (export_head.py studio): one that lights them and is not mirrored, a small one that is only mirrored; the sky is not mirrored in them either. Still open against F2's rest tile (B395 point 2, MEASURED at 7aed5d20): forehead right over left 1.180 against the tile's 1.042, which is the lamp on the forehead's roundness and not colour; cheeks 1.04 and 1.03, right jaw 0.96 of the tile's",
+ "lamp": {
+  "atM": [
+   0.6,
+   -2.0,
+   1.08
+  ],
+  "watts": 79.5,
+  "sizeM": 2.2,
+  "skyStrength": 0.45,
+  "mirrorSizeM": 0.35,
+  "mirrorAtM": [
+   0.68,
+   -2.0,
+   0.49
+  ],
+  "mirrorGain": 4.0
+ },
+ "ground": [
+  209,
+  205,
+  206
+ ],
+ "what": "left: the film head on his body with this face, from the commit before. middle: the same from this commit. right: a copy of F2's panel. Same metres a pixel, eye lines on one row",
+ "before": {
+  "commit": "d32d3e6153de0b99f9542ed079bfa9eaf4c45414",
+  "changes": "0",
+  "samples": 32,
+  "weights": {
+   "eyeLookOutLeft": 0.9,
+   "eyeLookInRight": 0.9,
+   "browOuterUpLeft": 1.0,
+   "browInnerUp": 0.1,
+   "browDownRight": 1.0,
+   "eyeWideRight": 0.4,
+   "eyeSquintLeft": 0.2,
+   "mouthDimpleLeft": 0.4,
+   "mouthPressLeft": 0.4,
+   "mouthSmileLeft": 0.2,
+   "mouthFrownRight": 0.35,
+   "mouthShrugLower": 0.25
+  },
+  "sha256": "2fe493f50436ff67d54b36020e5c1d17de2e7914552d682b22e77fd92d853313"
+ },
+ "sha256": "08ed9f47243692fe91f856ff4f768510b6440febf7094310a92525d05d106caa"
+}

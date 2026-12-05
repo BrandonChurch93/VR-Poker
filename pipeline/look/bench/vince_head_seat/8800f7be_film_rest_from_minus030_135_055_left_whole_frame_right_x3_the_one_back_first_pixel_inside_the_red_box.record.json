@@ -1,0 +1,131 @@
+{
+ "renderedFrom": {
+  "commit": "8800f7beb1ee13058f25c2d618054ef1c0c84c6d",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.film.glb of this commit, byte for byte (sha256 starts 1b53d4326aa5e68f), laid into a worktree of whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d; drawn by the game's page"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "tier": "film",
+ "camera": {
+  "placeM": [
+   -0.3,
+   1.3499999999999999,
+   0.55
+  ],
+  "aimM": [
+   -0.785,
+   1.2856,
+   0.0009
+  ],
+  "fovDeg": 42.77,
+  "measuredAtPixels": "1536 x 1536",
+  "pictureLeft": "the page's 960 x 960 frame, shown at 600",
+  "pictureRight": "the 200 x 200 pixels round the pixel, shown at 600; the red box is drawn by the tool round the pixel and is the only mark"
+ },
+ "face": "rest",
+ "measured": {
+  "backFirst": 3,
+  "backFirstWhenATieGoesToTheFront": 1,
+  "ofThoseNothingBehind": 0,
+  "thePixel": {
+   "x": 746,
+   "y": 654,
+   "mesh": "head_1/clay_head",
+   "its8NeighboursAreFronts": true,
+   "headAloneShowsAFrontThere": true,
+   "rayThroughItsMiddleNearestFirst": [
+    {
+     "mesh": "head_1/clay_head",
+     "d": 0.640242,
+     "tri": 9477,
+     "abc": [
+      1508,
+      1548,
+      1622
+     ],
+     "facesCamera": false,
+     "at": [
+      -0.72886,
+      1.33088,
+      0.075
+     ],
+     "local": [
+      -0.07302,
+      -0.00771,
+      0.01623
+     ]
+    },
+    {
+     "mesh": "head_1/clay_head",
+     "d": 0.640255,
+     "tri": 10632,
+     "abc": [
+      1623,
+      571,
+      1508
+     ],
+     "facesCamera": true,
+     "at": [
+      -0.72887,
+      1.33088,
+      0.07499
+     ],
+     "local": [
+      -0.07301,
+      -0.00771,
+      0.01622
+     ]
+    },
+    {
+     "mesh": "eyeball_R_1/clay_eye",
+     "d": 0.641027,
+     "tri": 171,
+     "abc": [
+      85,
+      110,
+      86
+     ],
+     "facesCamera": true,
+     "at": [
+      -0.72938,
+      1.33086,
+      0.07442
+     ],
+     "local": [
+      -0.0222,
+      -0.007,
+      0.01523
+     ]
+    },
+    {
+     "mesh": "eyeball_R_1/clay_eye",
+     "d": 0.693712,
+     "tri": 429,
+     "abc": [
+      214,
+      239,
+      215
+     ],
+     "facesCamera": false,
+     "at": [
+      -0.76467,
+      1.32928,
+      0.03533
+     ],
+     "local": [
+      0.01751,
+      -0.00944,
+      -0.0193
+     ]
+    }
+   ],
+   "read": "his right lower lid's edge beside the eyeball. The first triangle met is a back (points 1508, 1548, 1622); the next is a front that shares point 1508 with it, 13 micrometres farther along the ray; then the eyeball's front 0.77 mm farther. The tie rule sets a back 1e-6 of the depth's range farther, which at 0.64 m with near 0.05 and far 60 is about 16 micrometres by arithmetic; the count still has it as a back. No room shows: the eyeball is behind."
+  }
+ },
+ "picture": "8800f7be_film_rest_from_minus030_135_055_left_whole_frame_right_x3_the_one_back_first_pixel_inside_the_red_box.png",
+ "sha256": "4dd627c0ed05d6bf19076b6827e656f94b0755c88daa2e4744950dd2d99bac22"
+}

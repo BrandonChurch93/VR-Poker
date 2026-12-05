@@ -1,0 +1,34 @@
+{
+  "note": "What each shape does to the clay beyond the template's own move. Places are on F2's front view: [x, z] in mm from the middle of the eye line, x is HIS left (the picture's right), z is up; a move is [x, y, z] mm in the builder's frame (y is back). With pair true the entry makes the Left shape as written and the Right shape mirrored. Ops: amplify (the shape's own move times 1 + by, fading to nothing at r from c), push (a move, fading the same way), swell (out along the surface's own direction by h), groove (a line pressed in, w wide, depth deep). amplify, push and swell take pts (a line) in place of c: then r is counted from the line; with side true they fade out across the middle of the face, so the Left and Right shapes together make one whole move there. Weights in presets.json stay 0..1: the size of a face is built into its shape here. finish_head.py applies these before the lids are cleared off the eyeballs; export_head.py tucks teeth and tongue after.",
+  "shapes": {
+    "mouthSmile": {
+      "pair": true,
+      "why": "MEASURED Dec 5 on the laugh beside F2 (same metres a pixel, a 10 mm grid over both): my mouth corners at x -49 / +49, z -100 mm; the sheet's at about -57 / +53, z -92 to -95. The template's smile moves the corner (11.9, 15.0, 17.1) mm; it is made larger round the corner.",
+      "ops": [{"do": "amplify", "c": [43, -112], "r": 32, "by": 0.45},
+              {"do": "groove", "w": 5.0, "depth": 4.0, "pts": [[30.7, -49.2], [36, -57], [40, -75], [47.7, -90], [50, -109.6], [55, -123.4]],
+               "why": "the fold from the nose wing round the mouth corner. The sheet's laugh has it at (36,-42) (44,-50) (52,-62) (60,-78) (66,-92) (68,-108) mm; these are the rest places of the skin that the laugh carries there"},
+              {"do": "swell", "c": [57, -58], "r": 30, "h": 6.0,
+               "why": "the cheek outside that fold stands up as a ball in the sheet's laugh (its middle at about (62,-45)); mine was flat there"},
+              {"do": "amplify", "c": [50, -26], "r": 28, "by": -0.55,
+               "why": "MEASURED Dec 5: the crease under the eye bag (rest z -28.5 mm at x 50) stood at z -14.1 in my laugh, the sheet's at about -23; with the cheek squint at 0.4 it was still at -17.5, so it is the template's smile that carries the bag up. The smile's move is damped round the bag"}]
+    },
+    "browDown": {
+      "pair": true,
+      "why": "MEASURED Dec 5 on the scowl beside F2 (10 mm grid): the sheet's brows have their inner ends at x +-17 to 20 mm, lower edge z +17 to 20, upper edge +33, and climb to z +50 at x +-65; mine had the inner ends at x +-12 to 15, lower edge +28 to 30, upper +43 to 45, and ran nearly level. The template's browDown moves the middle of the brow most (10.6 mm) and the inner end least; the inner end is pushed down here, fading to nothing at the brow's peak.",
+      "ops": [{"do": "push", "c": [13, 36], "r": 52, "move": [3, 0, -11], "side": true}]
+    },
+    "eyeSquint": {
+      "pair": true,
+      "why": "MEASURED Dec 5 on the laugh beside F2: the sheet's lower lid edge is at about z -3 mm and the crease under the bag at about -23, 20 mm of bag standing out as a pouch between them; mine had 10 mm of bag (lid edge -4.0, crease -14.1) and it lay flat. The squint now lifts the lower lid farther, the bag stands out and the crease under it is deeper.",
+      "ops": [{"do": "amplify", "c": [52, -11], "r": 16, "by": 0.35},
+              {"do": "swell", "c": [52, -19], "r": 15, "h": 2.5},
+              {"do": "push", "pts": [[25, -18], [36, -25], [50, -28.5], [66, -27], [80, -21]], "r": 12, "move": [0, 0, -3.5], "why": "the template's squint lifts the crease under the bag 4.2 mm at 1; the sheet's crease rises about 5.5 mm in the whole laugh, so the squint leaves it nearly where it is"},
+              {"do": "groove", "w": 4.0, "depth": 2.2, "pts": [[19, -9], [25, -18], [36, -25], [50, -28.5], [66, -27], [80, -21], [91, -12]]}]
+    },
+    "mouthLowerDown": {
+      "pair": true,
+      "why": "MEASURED Dec 5 in the laugh's points at the middle: with the jaw at 0.5 the lower teeth's tops were at z -138.1 mm and the lower lip's top at -131.9, so no lower tooth showed; the sheet's lower teeth top is at about -125, its lower lip's top at about -131 and its chin about 10 mm higher than mine. The laugh now opens the jaw 0.3 (lower teeth top -126.8) and draws the lower lip down at 1; the template's move (lip top down 9.3 mm with both sides) is made larger here so the lip clears the teeth.",
+      "ops": [{"do": "amplify", "c": [12, -116], "r": 34, "by": 0.35}]
+    }
+  }
+}

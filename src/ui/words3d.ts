@@ -67,8 +67,8 @@ export const textureOf = (card: WordCard): THREE.DataTexture => {
 export const rankingCardTexture = (tier: Stage["tier"], c: ShowcaseConfig = config): { texture: THREE.DataTexture; card: WordCard; widthM: number; heightM: number } => {
   const [widthM, , heightM] = KINDS.ranking_card.size;
   const baseCap = capPxFor(tier, c);
-  // B761: rough ranking card face capped at <= 744x1030 (~3.87 MB vs 11.90 MB); film unchanged.
-  const capPx = tier === "rough" ? Math.max(24, Math.round(baseCap * (40 / 70))) : baseCap;
+  // B761: rough ranking card face capped at <= 744x1030 (~3.8 MB vs 11.90 MB); film unchanged.
+  const capPx = tier === "rough" ? Math.max(24, Math.round(baseCap * (46 / 70))) : baseCap;
   const card = rankingCard(capPx, false, widthM / heightM);
   const { data, width, height } = card.pixels;
   const turned = new Uint8ClampedArray(data.length);
@@ -169,9 +169,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           transparent: true,
           depthWrite: !overAll,
           depthTest: !overAll,
-          side: THREE.DoubleSide,
+          side: THREE.FrontSide,
         })
-      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.DoubleSide });
+      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
     const mesh = new THREE.Mesh(square, material);
     mesh.name = name;
     mesh.visible = false;

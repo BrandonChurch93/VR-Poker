@@ -487,11 +487,19 @@ describe("Shop Pass 17: 18-prop 3D material, geometry & draw-call audit", () => 
       // By tier (the lead's B605 and B656, Dec 5; the shapes and draws were "the same on both"): on the rough
       // tier the solid parts of a thing are one shape, so a thing there is never more shapes or draws than on the
       // film tier and never more than three (the joined solid parts, a label this test's stand-in canvas cannot
-      // be read from, a see-through part). Its triangles are the film tier's, every one.
+      // be read from, a see-through part). Its triangles are the film tier's, every one,
       expect(r.meshCount, `${item.id} meshCount rough vs film`).toBeLessThanOrEqual(f.meshCount);
       expect(r.meshCount, `${item.id} meshCount rough`).toBeLessThanOrEqual(3);
       expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBeLessThanOrEqual(f.drawCalls);
-      expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);
+      // But for the three kinds cut on the rough tier only (the lead's B851, 2), whose two counts are held by name.
+      const cut = ({ firecrackers: [704, 992], boombox: [716, 960], ball: [720, 816] } as Record<string, [number, number]>)[r.id];
+      expect(f.id, `${item.id}: one kind on both tiers`).toBe(r.id);
+      if (cut) {
+        expect(r.triangles, `${item.id} (${r.id}) triangles rough`).toBe(cut[0]);
+        expect(f.triangles, `${item.id} (${r.id}) triangles film`).toBe(cut[1]);
+      } else {
+        expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);
+      }
       expect(r.position.distanceTo(f.position), `${item.id} position rough vs film`).toBeLessThan(1e-6);
       expect(Math.abs(r.rotationY - f.rotationY), `${item.id} yaw rough vs film`).toBeLessThan(1e-6);
       // The box of the corners themselves: the loose box around each shape's own box is not the same for one

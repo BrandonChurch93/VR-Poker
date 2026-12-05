@@ -1,0 +1,267 @@
+{
+ "made": "Dec 5, 2026, 02:43 UTC",
+ "agent": "vince_head_builder",
+ "commit": "376d60f59b3971b9e8c42d655376501fc9aae37d",
+ "changes": "0",
+ "what": "the eye region (columns 400 to 800, rows 300 to 480 of the 1200 x 896 frame, three times the size) of the pair named in source, with what pipeline/heads/vince/eye_measure.py found painted on: left F2's rest tile, right the rest preset of the head as built at aebbd4a1efc411bcb943ecabaac94769024fdf44 under the lamp of 5a4af028bf1f3f1f2ab58aa7f62b617cf0904979. Blue: the white of the eye. Pink: the iris. Green line: the bag's lower edge. Yellow box: where the rim's mean colour is taken (less the opening and the brow)",
+ "source": "pipeline/look/bench/vince_head_light/0236utc_5a4af028_rest_front_tile_left_render_right.png",
+ "tile": {
+  "picture": "pipeline/look/bench/vince_head_light/0236utc_5a4af028_rest_front_tile_left_render_right.png",
+  "box": [
+   "0",
+   "0",
+   "1200",
+   "896"
+  ],
+  "pupilsApartPx": 166.64,
+  "eyes": [
+   {
+    "openingWide": 0.4186,
+    "openingHigh": 0.147,
+    "irisWide": 0.2085,
+    "bagUnderEyeLine": 0.258,
+    "rimMeanSrgb": [
+     180.3,
+     128.7,
+     111.6
+    ],
+    "px": {
+     "opening": [
+      474.5,
+      377.0,
+      544.25,
+      403.0
+     ],
+     "iris": [
+      499.25,
+      377.0,
+      534.0,
+      399.0
+     ],
+     "high": 24.5,
+     "bagRow": 433.0,
+     "rimPixels": 6041
+    },
+    "whiteOutsideIris": 0.1485,
+    "whiteInsideIris": 0.0615,
+    "whiteMeanSrgb": [
+     189.3,
+     168.1,
+     155.7
+    ],
+    "irisMeanSrgb": [
+     36.8,
+     22.7,
+     20.3
+    ]
+   },
+   {
+    "openingWide": 0.4231,
+    "openingHigh": 0.1575,
+    "irisWide": 0.204,
+    "bagUnderEyeLine": 0.222,
+    "rimMeanSrgb": [
+     198.3,
+     141.6,
+     120.3
+    ],
+    "px": {
+     "opening": [
+      650.5,
+      374.75,
+      721.0,
+      406.25
+     ],
+     "iris": [
+      666.25,
+      374.75,
+      700.25,
+      397.5
+     ],
+     "high": 26.25,
+     "bagRow": 427.5,
+     "rimPixels": 6190
+    },
+    "whiteOutsideIris": 0.1245,
+    "whiteInsideIris": 0.0945,
+    "whiteMeanSrgb": [
+     207.4,
+     186.3,
+     171.6
+    ],
+    "irisMeanSrgb": [
+     53.6,
+     37.4,
+     34.3
+    ]
+   }
+  ],
+  "foreheadMeanSrgb": [
+   223.5,
+   180.4,
+   159.4
+  ],
+  "mean": {
+   "openingWide": 0.4208,
+   "openingHigh": 0.1522,
+   "irisWide": 0.2062,
+   "bagUnderEyeLine": 0.24,
+   "whiteOutsideIris": 0.1365,
+   "whiteInsideIris": 0.078,
+   "rimMeanSrgb": [
+    189.3,
+    135.1,
+    115.9
+   ],
+   "whiteMeanSrgb": [
+    198.4,
+    177.2,
+    163.6
+   ],
+   "irisMeanSrgb": [
+    45.2,
+    30.0,
+    27.3
+   ],
+   "rimOverForehead": [
+    0.847,
+    0.7489,
+    0.7271
+   ]
+  }
+ },
+ "render": {
+  "picture": "pipeline/look/bench/vince_head_light/0236utc_5a4af028_rest_front_tile_left_render_right.png",
+  "box": [
+   "1200",
+   "0",
+   "2400",
+   "896"
+  ],
+  "pupilsApartPx": 166.88,
+  "eyes": [
+   {
+    "openingWide": 0.4659,
+    "openingHigh": 0.1513,
+    "irisWide": 0.2022,
+    "bagUnderEyeLine": 0.2584,
+    "rimMeanSrgb": [
+     200.6,
+     146.5,
+     126.0
+    ],
+    "px": {
+     "opening": [
+      469.75,
+      377.5,
+      547.5,
+      404.25
+     ],
+     "iris": [
+      499.25,
+      377.25,
+      533.0,
+      403.25
+     ],
+     "high": 25.25,
+     "bagRow": 434.0,
+     "rimPixels": 6211
+    },
+    "whiteOutsideIris": 0.1768,
+    "whiteInsideIris": 0.0869,
+    "whiteMeanSrgb": [
+     210.3,
+     197.0,
+     183.3
+    ],
+    "irisMeanSrgb": [
+     64.6,
+     56.7,
+     54.2
+    ]
+   },
+   {
+    "openingWide": 0.4704,
+    "openingHigh": 0.1528,
+    "irisWide": 0.2007,
+    "bagUnderEyeLine": 0.2562,
+    "rimMeanSrgb": [
+     226.6,
+     165.6,
+     142.6
+    ],
+    "px": {
+     "opening": [
+      652.0,
+      377.0,
+      730.5,
+      404.0
+     ],
+     "iris": [
+      666.25,
+      377.0,
+      699.75,
+      403.25
+     ],
+     "high": 25.5,
+     "bagRow": 433.25,
+     "rimPixels": 6184
+    },
+    "whiteOutsideIris": 0.1843,
+    "whiteInsideIris": 0.0854,
+    "whiteMeanSrgb": [
+     238.0,
+     222.6,
+     206.9
+    ],
+    "irisMeanSrgb": [
+     67.2,
+     58.4,
+     55.5
+    ]
+   }
+  ],
+  "foreheadMeanSrgb": [
+   250.1,
+   191.8,
+   167.3
+  ],
+  "mean": {
+   "openingWide": 0.4682,
+   "openingHigh": 0.152,
+   "irisWide": 0.2014,
+   "bagUnderEyeLine": 0.2573,
+   "whiteOutsideIris": 0.1805,
+   "whiteInsideIris": 0.0862,
+   "rimMeanSrgb": [
+    213.6,
+    156.1,
+    134.3
+   ],
+   "whiteMeanSrgb": [
+    224.2,
+    209.8,
+    195.1
+   ],
+   "irisMeanSrgb": [
+    65.9,
+    57.5,
+    54.9
+   ],
+   "rimOverForehead": [
+    0.8541,
+    0.8139,
+    0.8027
+   ]
+  }
+ },
+ "renderOverTilePercent": {
+  "openingWide": 11.3,
+  "openingHigh": -0.1,
+  "irisWide": -2.3,
+  "bagUnderEyeLine": 7.2,
+  "whiteOutsideIris": 32.2,
+  "whiteInsideIris": 10.5
+ },
+ "sha256": "c05fc419d826c7ea65f47b46a51e556e184e52e94e1ba2e970a729c920a870af"
+}

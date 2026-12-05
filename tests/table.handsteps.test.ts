@@ -5,6 +5,12 @@
 // Over hand.whole and the seeds 2, 5 and 9, for every move of chips or cards by a man's hand, as drawn:
 //   nothing leaves before the hand is at it; at the touch the thing is within 30 mm of the hold;
 //   no step is over 60 mm in a tick.
+// "Nothing leaves": before the touch the thing is never further from where the move starts than it was the
+// tick before. A stack, and a card that lay in a row, is at that place from the move's first tick, as this
+// test held from the start (0 further than 1e-9 m). A card that was in the man's own hand when the move was
+// said (a fold, a discard, a gather: it stood in his fan a tick before) comes down to that place over the
+// ticks before the touch (the lead's B850 (2): it is not drawn in the row at once), so it starts away from the
+// place and only nears it; at the touch it is there, by the line on the touch.
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
 import type { Thing, Vec3 } from "../src/core/world";
@@ -124,7 +130,7 @@ const readNight = (seed: number): Read => {
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
   const r: Read = { moves: 0, byKind: {}, leftEarly: 0, farAtTouch: 0, farthestAtTouchMm: 0, over60: 0, longestStepMm: 0, longestIs: "", overtaken: 0, overtakenOver60: 0, noSteps: {} };
   /** Per thing: the stamp it was last seen with, where it was drawn a tick ago, and whether that move had landed as drawn. */
-  const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; early: boolean; far: boolean; over: boolean }>();
+  const seen = new Map<string, { first: number; at: Vec3 | null; landed: boolean; early: boolean; far: boolean; over: boolean; fromMost: number }>();
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -141,7 +147,8 @@ const readNight = (seed: number): Read => {
           r.overtaken++;
           if (s.at && at && far(s.at, at) > STEPS.stepMostM + 1e-9) r.overtakenOver60++;
         }
-        s = { first, at: null, landed: false, early: false, far: false, over: false };
+        // How far from the move's start it may be before the touch: nothing, but for a card that comes down from his hand.
+        s = { first, at: null, landed: false, early: false, far: false, over: false, fromMost: t.kind === "card" && typeof t.data.fanDx === "number" ? Infinity : 0 };
         seen.set(t.id, s);
         r.moves++;
         const kind = `${t.data.mvSeat} ${t.data.mvKind} ${t.kind}`;
@@ -150,9 +157,13 @@ const readNight = (seed: number): Read => {
       if (on && !s.landed) {
         const from = on.move.from;
         // Nothing leaves before the hand is at it.
-        if (tick < on.steps.touch && at && far(at, from) > 1e-9 && !s.early) {
-          s.early = true;
-          r.leftEarly++;
+        if (tick < on.steps.touch && at) {
+          const d = far(at, from);
+          if (d > s.fromMost + 1e-9 && !s.early) {
+            s.early = true;
+            r.leftEarly++;
+          }
+          s.fromMost = Math.min(s.fromMost, d);
         }
         // At the touch the thing is within 30 mm of the hold.
         if (tick === on.steps.touch && at) {

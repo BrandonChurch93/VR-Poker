@@ -1,0 +1,336 @@
+{
+ "id": "E1.19",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a real warning] And don't touch the pot.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 4.49,
+  "end": 6.37
+ },
+ "seconds": 1.88,
+ "words": {
+  "start": 0.071,
+  "end": 1.999
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "A",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "n",
+   "start": 0.121,
+   "end": 0.162
+  },
+  {
+   "c": "d",
+   "start": 0.162,
+   "end": 0.182
+  },
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.384
+  },
+  {
+   "c": "d",
+   "start": 0.384,
+   "end": 0.505
+  },
+  {
+   "c": "o",
+   "start": 0.505,
+   "end": 0.546
+  },
+  {
+   "c": "n",
+   "start": 0.546,
+   "end": 0.606
+  },
+  {
+   "c": "'",
+   "start": 0.606,
+   "end": 0.647
+  },
+  {
+   "c": "t",
+   "start": 0.647,
+   "end": 0.667
+  },
+  {
+   "c": " ",
+   "start": 0.667,
+   "end": 0.849
+  },
+  {
+   "c": "t",
+   "start": 0.849,
+   "end": 0.95
+  },
+  {
+   "c": "o",
+   "start": 0.95,
+   "end": 0.97
+  },
+  {
+   "c": "u",
+   "start": 0.97,
+   "end": 1.031
+  },
+  {
+   "c": "c",
+   "start": 1.031,
+   "end": 1.071
+  },
+  {
+   "c": "h",
+   "start": 1.071,
+   "end": 1.092
+  },
+  {
+   "c": " ",
+   "start": 1.092,
+   "end": 1.213
+  },
+  {
+   "c": "t",
+   "start": 1.213,
+   "end": 1.233
+  },
+  {
+   "c": "h",
+   "start": 1.233,
+   "end": 1.274
+  },
+  {
+   "c": "e",
+   "start": 1.274,
+   "end": 1.294
+  },
+  {
+   "c": " ",
+   "start": 1.294,
+   "end": 1.395
+  },
+  {
+   "c": "p",
+   "start": 1.395,
+   "end": 1.597
+  },
+  {
+   "c": "o",
+   "start": 1.597,
+   "end": 1.698
+  },
+  {
+   "c": "t",
+   "start": 1.698,
+   "end": 1.718
+  },
+  {
+   "c": ".",
+   "start": 1.718,
+   "end": 1.718
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "And",
+   "start": 0.101,
+   "end": 0.182
+  },
+  {
+   "w": "don't",
+   "start": 0.384,
+   "end": 0.667
+  },
+  {
+   "w": "touch",
+   "start": 0.849,
+   "end": 1.092
+  },
+  {
+   "w": "the",
+   "start": 1.213,
+   "end": 1.294
+  },
+  {
+   "w": "pot.",
+   "start": 1.395,
+   "end": 1.718
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bf115b35604ff364",
+  "sound": {
+   "from": 0.03,
+   "to": 1.8
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "pot.",
+    "by": 0.276,
+    "timing": 1.671,
+    "tool": 1.395
+   },
+   "end": {
+    "w": "pot.",
+    "by": 0.273,
+    "timing": 1.991,
+    "tool": 1.718
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "pot."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.064,
+   "end": 0.071
+  },
+  {
+   "c": "A",
+   "start": 0.071,
+   "end": 0.151
+  },
+  {
+   "c": "n",
+   "start": 0.151,
+   "end": 0.231
+  },
+  {
+   "c": "d",
+   "start": 0.231,
+   "end": 0.311
+  },
+  {
+   "c": " ",
+   "start": 0.311,
+   "end": 0.391
+  },
+  {
+   "c": "d",
+   "start": 0.391,
+   "end": 0.444
+  },
+  {
+   "c": "o",
+   "start": 0.444,
+   "end": 0.498
+  },
+  {
+   "c": "n",
+   "start": 0.498,
+   "end": 0.551
+  },
+  {
+   "c": "'",
+   "start": 0.551,
+   "end": 0.671
+  },
+  {
+   "c": "t",
+   "start": 0.671,
+   "end": 0.791
+  },
+  {
+   "c": " ",
+   "start": 0.791,
+   "end": 0.871
+  },
+  {
+   "c": "t",
+   "start": 0.871,
+   "end": 0.919
+  },
+  {
+   "c": "o",
+   "start": 0.919,
+   "end": 0.967
+  },
+  {
+   "c": "u",
+   "start": 0.967,
+   "end": 1.015
+  },
+  {
+   "c": "c",
+   "start": 1.015,
+   "end": 1.063
+  },
+  {
+   "c": "h",
+   "start": 1.063,
+   "end": 1.111
+  },
+  {
+   "c": " ",
+   "start": 1.111,
+   "end": 1.191
+  },
+  {
+   "c": "t",
+   "start": 1.191,
+   "end": 1.244
+  },
+  {
+   "c": "h",
+   "start": 1.244,
+   "end": 1.298
+  },
+  {
+   "c": "e",
+   "start": 1.298,
+   "end": 1.351
+  },
+  {
+   "c": " ",
+   "start": 1.351,
+   "end": 1.671
+  },
+  {
+   "c": "p",
+   "start": 1.671,
+   "end": 1.778
+  },
+  {
+   "c": "o",
+   "start": 1.778,
+   "end": 1.884
+  },
+  {
+   "c": "t",
+   "start": 1.884,
+   "end": 1.991
+  },
+  {
+   "c": ".",
+   "start": 1.991,
+   "end": 1.999
+  }
+ ]
+}

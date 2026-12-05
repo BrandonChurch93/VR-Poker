@@ -20,6 +20,7 @@ import { wearWorld } from "../src/scenes/sal/built/wear";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import {
+  FAN_WAY_TICKS,
   SAL_TRANSITION_BLEND_STEPS,
   dealCard,
   holdPoseOf,
@@ -49,6 +50,66 @@ const withPublicMen = async <T>(fn: () => Promise<T>): Promise<T> => {
 
 const dist3 = (a: readonly number[], b: readonly number[]): number =>
   Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+
+const GLASS_WALL_RADIUS_M = 0.036;
+const FOLD_HAND_GLASS_MIN_CLEARANCE_M = 0.01;
+
+/** Signed distance (m) from world point v to the vertical cylinder wall of the whiskey glass. */
+const glassWallSignedDistM = (
+  v: THREE.Vector3,
+  cx: number,
+  cz: number,
+  yMin: number,
+  yMax: number,
+  r = GLASS_WALL_RADIUS_M,
+): number => {
+  const dr = Math.hypot(v.x - cx, v.z - cz) - r;
+  const dy = v.y < yMin ? yMin - v.y : v.y > yMax ? v.y - yMax : 0;
+  if (dr > 0 && dy > 0) return Math.hypot(dr, dy);
+  if (dr > 0) return dr;
+  if (dy > 0) return dy;
+  return Math.max(dr, -Math.min(v.y - yMin, yMax - v.y));
+};
+
+/** Minimum signed distance (m) from Sal's skinned left-hand & finger mesh vertices to the glass wall. */
+const minLeftHandMeshToGlassWallM = (
+  man: BuiltSal,
+  cx: number,
+  cz: number,
+  yMin: number,
+  yMax: number,
+  r = GLASS_WALL_RADIUS_M,
+): number => {
+  man.root.updateMatrixWorld(true);
+  let best = Infinity;
+  const v = new THREE.Vector3();
+  man.body.root.traverse((o) => {
+    if (!(o as THREE.SkinnedMesh).isSkinnedMesh) return;
+    const sm = o as THREE.SkinnedMesh;
+    const leftBones = new Set<number>();
+    sm.skeleton.bones.forEach((b, idx) => {
+      if (/^(hand|index|middle|ring|little|thumb).*_L$/i.test(b.name)) leftBones.add(idx);
+    });
+    if (leftBones.size === 0) return;
+    const pos = sm.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const si = sm.geometry.getAttribute("skinIndex") as THREE.BufferAttribute;
+    const sw = sm.geometry.getAttribute("skinWeight") as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let wL = 0;
+      if (sw.getX(i) > 0 && leftBones.has(si.getX(i))) wL += sw.getX(i);
+      if (sw.getY(i) > 0 && leftBones.has(si.getY(i))) wL += sw.getY(i);
+      if (sw.getZ(i) > 0 && leftBones.has(si.getZ(i))) wL += sw.getZ(i);
+      if (sw.getW(i) > 0 && leftBones.has(si.getW(i))) wL += sw.getW(i);
+      if (wL < 0.25) continue;
+      v.fromBufferAttribute(pos, i);
+      sm.applyBoneTransform(i, v);
+      v.applyMatrix4(sm.matrixWorld);
+      const d = glassWallSignedDistM(v, cx, cz, yMin, yMax, r);
+      if (d < best) best = d;
+    }
+  });
+  return best;
+};
 
 const tableTopAt = (x: number, z: number): number => {
   const r = Math.hypot(x, z);
@@ -950,8 +1011,13 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
 
             // Live rendered cards must stay flat on felt during B707 cut-sip carry-home + 9-step blend out of sip/fold.
             const card0 = readDrawnPose("every card", "card.0");
+            // Back in hand once the cards' way up from the row is gone: FAN_WAY_TICKS ticks from the tick the fan
+            // is taken up (the lead's B785 (4): no card goes the whole way in one tick). On the way it is off the felt.
+            const wayStepsUp = Math.ceil(FAN_WAY_TICKS / k);
             if (tc.nextAction === "fold" || st < flatSteps) {
               expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card flat on felt`).toBeLessThan(TABLE.feltY + 0.01);
+            } else if (st < flatSteps + wayStepsUp) {
+              expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card on its way up`).toBeGreaterThan(TABLE.feltY + 0.01);
             } else {
               expect(card0.p[1], `${tier} ${tc.label} s${st} drawn card back in hand`).toBeGreaterThan(TABLE.feltY + 0.08);
             }
@@ -967,6 +1033,19 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
                 dist3(pos, [vL.x, vL.y, vL.z]),
                 `${tier} ${tc.label} s${st} glass clears left hand`,
               ).toBeGreaterThan(0.15);
+            } else if (tc.nextAction === "fold" && tick >= sipTick + carrySteps * k) {
+              // B793 (2): during fold with glass on coaster, left hand's drawn mesh clears the 36 mm glass wall by >= 10 mm.
+              const handClearM = minLeftHandMeshToGlassWallM(
+                man,
+                gAt[0],
+                gAt[1],
+                TABLE.feltY,
+                TABLE.feltY + glassKind.size[1],
+              );
+              expect(
+                handClearM,
+                `${tier} ${tc.label} s${st} fold left-hand mesh clears 36 mm glass wall by >= 10 mm`,
+              ).toBeGreaterThanOrEqual(FOLD_HAND_GLASS_MIN_CLEARANCE_M);
             }
             expect(
               dist3(pos, [vR.x, vR.y, vR.z]),
@@ -979,6 +1058,24 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
               ).toBeGreaterThan(0.45);
             }
           }
+        }
+
+        // B793 (1)-(2): sweep every tick of sal.action.fold.1 on both tiers and require >= 10 mm
+        // from Sal's skinned left-hand & finger mesh vertices to the 36 mm glass wall at coaster rest.
+        const foldClip = man.clips.get("sal.action.fold.1")!;
+        for (let st = 0; st < foldClip.steps; st++) {
+          man.pose("sal.action.fold.1", st);
+          const handClearM = minLeftHandMeshToGlassWallM(
+            man,
+            gAt[0],
+            gAt[1],
+            TABLE.feltY,
+            TABLE.feltY + glassKind.size[1],
+          );
+          expect(
+            handClearM,
+            `${tier} sal.action.fold.1 s${st} left-hand mesh clears 36 mm glass wall by >= 10 mm`,
+          ).toBeGreaterThanOrEqual(FOLD_HAND_GLASS_MIN_CLEARANCE_M);
         }
 
         salDrawer.dispose?.();

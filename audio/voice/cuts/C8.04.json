@@ -1,0 +1,236 @@
+{
+ "id": "C8.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C8.m02",
+ "take": "rest.C8.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, slow] Kid — the hand.",
+ "scene": {
+  "file": "audio/voice/source/rest.C8.m02.take1.wav",
+  "start": 0.15,
+  "end": 2.4
+ },
+ "seconds": 2.25,
+ "words": {
+  "start": 0.09,
+  "end": 2.338
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "K",
+   "start": 0.1,
+   "end": 0.301
+  },
+  {
+   "c": "i",
+   "start": 0.301,
+   "end": 0.442
+  },
+  {
+   "c": "d",
+   "start": 0.442,
+   "end": 0.482
+  },
+  {
+   "c": " ",
+   "start": 0.482,
+   "end": 1.266
+  },
+  {
+   "c": "—",
+   "start": 0.482,
+   "end": 1.266
+  },
+  {
+   "c": " ",
+   "start": 0.482,
+   "end": 1.266
+  },
+  {
+   "c": "t",
+   "start": 1.266,
+   "end": 1.306
+  },
+  {
+   "c": "h",
+   "start": 1.306,
+   "end": 1.366
+  },
+  {
+   "c": "e",
+   "start": 1.366,
+   "end": 1.386
+  },
+  {
+   "c": " ",
+   "start": 1.386,
+   "end": 1.487
+  },
+  {
+   "c": "h",
+   "start": 1.487,
+   "end": 1.708
+  },
+  {
+   "c": "a",
+   "start": 1.708,
+   "end": 1.788
+  },
+  {
+   "c": "n",
+   "start": 1.788,
+   "end": 1.969
+  },
+  {
+   "c": "d",
+   "start": 1.969,
+   "end": 2.069
+  },
+  {
+   "c": ".",
+   "start": 2.069,
+   "end": 2.069
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid",
+   "start": 0.1,
+   "end": 0.482
+  },
+  {
+   "w": "the",
+   "start": 1.266,
+   "end": 1.386
+  },
+  {
+   "w": "hand.",
+   "start": 1.487,
+   "end": 2.069
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "63873b218cdcc71e",
+  "sound": {
+   "from": 0.03,
+   "to": 2.15
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "the",
+    "by": 0.051,
+    "timing": 1.317,
+    "tool": 1.266
+   },
+   "end": {
+    "w": "hand.",
+    "by": 0.261,
+    "timing": 2.33,
+    "tool": 2.069
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "hand."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.063,
+   "end": 0.09
+  },
+  {
+   "c": "K",
+   "start": 0.09,
+   "end": 0.25
+  },
+  {
+   "c": "i",
+   "start": 0.25,
+   "end": 0.41
+  },
+  {
+   "c": "d",
+   "start": 0.41,
+   "end": 0.57
+  },
+  {
+   "c": " ",
+   "start": 0.57,
+   "end": 1.21
+  },
+  {
+   "c": "—",
+   "start": 1.21,
+   "end": 1.263
+  },
+  {
+   "c": " ",
+   "start": 1.263,
+   "end": 1.317
+  },
+  {
+   "c": "t",
+   "start": 1.317,
+   "end": 1.334
+  },
+  {
+   "c": "h",
+   "start": 1.334,
+   "end": 1.352
+  },
+  {
+   "c": "e",
+   "start": 1.352,
+   "end": 1.37
+  },
+  {
+   "c": " ",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "c": "h",
+   "start": 1.45,
+   "end": 1.67
+  },
+  {
+   "c": "a",
+   "start": 1.67,
+   "end": 1.89
+  },
+  {
+   "c": "n",
+   "start": 1.89,
+   "end": 2.11
+  },
+  {
+   "c": "d",
+   "start": 2.11,
+   "end": 2.33
+  },
+  {
+   "c": ".",
+   "start": 2.33,
+   "end": 2.338
+  }
+ ]
+}

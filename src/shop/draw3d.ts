@@ -1536,7 +1536,7 @@ export const buildShopScene = (
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
     const row = KINDS[t.kind];
-    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour });
+    const model = buildShopKindMesh(t.kind, item, { shape: row.shape, size: row.size, colour: row.colour }, stage.tier === "rough");
     if (!model) return null;
     model.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);

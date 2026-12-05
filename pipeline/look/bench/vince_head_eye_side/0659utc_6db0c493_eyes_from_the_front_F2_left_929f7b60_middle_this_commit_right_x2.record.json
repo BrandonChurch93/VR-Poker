@@ -1,0 +1,278 @@
+{
+ "renderedFrom": {
+  "commit": "6db0c49309ca069e16bf6517731b7d61cd9fe74f",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "filmBytes": 9123748,
+ "headMirrored": "false (vince.json proofs.headMirrored): the head is left out of every mirror image in the stills, so the wet iris mirrors the small lamp only; a mend in the proof's light, not in the eye",
+ "middlePanel": "the same frame rendered from 7c707b95d5b68a7341ff65ad8d208109d8436022 with 0 changes (head and builder equal to 929f7b606a4ce9a07b5977414754c0383569508a), 16 samples, the front light setting, the head mirrored",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "lightFront": {
+  "tile": {
+   "foreheadLeft": [
+    214.2,
+    174.0,
+    156.0,
+    181.4
+   ],
+   "foreheadMiddle": [
+    224.8,
+    180.8,
+    156.8,
+    187.4
+   ],
+   "foreheadRight": [
+    225.3,
+    182.0,
+    160.1,
+    189.1
+   ],
+   "cheekLeft": [
+    169.9,
+    116.2,
+    99.0,
+    128.4
+   ],
+   "cheekRight": [
+    204.6,
+    148.5,
+    127.8,
+    160.3
+   ],
+   "jawLeft": [
+    167.1,
+    123.4,
+    106.0,
+    132.1
+   ],
+   "jawRight": [
+    213.8,
+    167.3,
+    144.7,
+    175.3
+   ]
+  },
+  "render": {
+   "foreheadLeft": [
+    207.9,
+    159.1,
+    138.6,
+    168.5
+   ],
+   "foreheadMiddle": [
+    250.2,
+    190.7,
+    166.5,
+    202.5
+   ],
+   "foreheadRight": [
+    244.7,
+    187.8,
+    163.8,
+    198.8
+   ],
+   "cheekLeft": [
+    173.1,
+    124.2,
+    106.8,
+    134.7
+   ],
+   "cheekRight": [
+    213.7,
+    153.7,
+    132.5,
+    166.6
+   ],
+   "jawLeft": [
+    170.1,
+    130.3,
+    113.4,
+    138.0
+   ],
+   "jawRight": [
+    207.6,
+    160.0,
+    139.4,
+    169.0
+   ]
+  },
+  "renderOverTile": {
+   "foreheadLeft": 0.929,
+   "foreheadMiddle": 1.081,
+   "foreheadRight": 1.051,
+   "cheekLeft": 1.049,
+   "cheekRight": 1.039,
+   "jawLeft": 1.045,
+   "jawRight": 0.964
+  },
+  "foreheadRightOverLeft": {
+   "tile": 1.042,
+   "render": 1.18
+  }
+ },
+ "frontNumbers": [
+  "ipd 166.64 166.5",
+  "forehead [223.5, 180.4, 159.4] [251.1, 192.8, 168.3]",
+  "openingWide 0.4208 0.4204 -0.1",
+  "openingHigh 0.1522 0.154 1.2",
+  "irisWide 0.2062 0.2102 1.9",
+  "bagUnderEyeLine 0.24 0.2368 -1.3",
+  "whiteOutsideIris 0.1365 0.1336 -2.1",
+  "whiteInsideIris 0.078 0.0766 -1.8",
+  "rimMeanSrgb [189.3, 135.1, 115.9] [209.4, 151.3, 129.8] ",
+  "whiteMeanSrgb [198.4, 177.2, 163.6] [195.8, 176.4, 162.3] ",
+  "irisMeanSrgb [45.2, 30.0, 27.3] [30.0, 19.9, 17.6] ",
+  "rimOverForehead [0.847, 0.7489, 0.7271] [0.8339, 0.7848, 0.7712] ",
+  "T {'openingWide': 0.4186, 'openingHigh': 0.147, 'irisWide': 0.2085, 'bagUnderEyeLine': 0.258, 'rimMeanSrgb': [180.3, 128.7, 111.6], 'whiteOutsideIris': 0.1485, 'whiteInsideIris': 0.0615, 'whiteMeanSrgb': [189.3, 168.1, 155.7], 'irisMeanSrgb': [36.8, 22.7, 20.3]} [474.5, 377.0, 544.25, 403.0]",
+  "R {'openingWide': 0.4144, 'openingHigh': 0.1532, 'irisWide': 0.2087, 'bagUnderEyeLine': 0.238, 'rimMeanSrgb': [191.8, 138.2, 118.3], 'whiteOutsideIris': 0.1306, 'whiteInsideIris': 0.0751, 'whiteMeanSrgb': [185.0, 166.8, 153.6], 'irisMeanSrgb': [30.2, 20.5, 18.3]} [477.25, 377.5, 546.25, 403.75]",
+  "T {'openingWide': 0.4231, 'openingHigh': 0.1575, 'irisWide': 0.204, 'bagUnderEyeLine': 0.222, 'rimMeanSrgb': [198.3, 141.6, 120.3], 'whiteOutsideIris': 0.1245, 'whiteInsideIris': 0.0945, 'whiteMeanSrgb': [207.4, 186.3, 171.6], 'irisMeanSrgb': [53.6, 37.4, 34.3]} [650.5, 374.75, 721.0, 406.25]",
+  "R {'openingWide': 0.4264, 'openingHigh': 0.1547, 'irisWide': 0.2117, 'bagUnderEyeLine': 0.2357, 'rimMeanSrgb': [226.9, 164.4, 141.2], 'whiteOutsideIris': 0.1366, 'whiteInsideIris': 0.0781, 'whiteMeanSrgb': [206.5, 185.9, 171.1], 'irisMeanSrgb': [29.8, 19.3, 16.9]} [652.25, 377.25, 723.25, 403.75]"
+ ],
+ "whiteUnderIris": {
+  "tile": {
+   "pd": 166.625,
+   "forehead": [
+    223.9,
+    180.7,
+    159.9
+   ],
+   "eyes": [
+    {
+     "irisWidePx": 34.75,
+     "irisHighPx": 22.0,
+     "chord2pxOverBottomShare": 0.489,
+     "chord2pxUnderTopShare": 0.777,
+     "whiteUnderIrisPx": 2.34,
+     "irisBox": [
+      499.25,
+      377.0,
+      534.0,
+      399.0
+     ],
+     "lidDomeOverForehead": [
+      0.872,
+      0.8,
+      0.783
+     ],
+     "bagOverForehead": [
+      0.8,
+      0.676,
+      0.646
+     ]
+    },
+    {
+     "irisWidePx": 34.0,
+     "irisHighPx": 22.75,
+     "chord2pxOverBottomShare": 0.515,
+     "chord2pxUnderTopShare": 0.647,
+     "whiteUnderIrisPx": 2.62,
+     "irisBox": [
+      666.25,
+      374.75,
+      700.25,
+      397.5
+     ],
+     "lidDomeOverForehead": [
+      0.976,
+      0.938,
+      0.921
+     ],
+     "bagOverForehead": [
+      0.796,
+      0.659,
+      0.628
+     ]
+    }
+   ]
+  },
+  "render": {
+   "pd": 166.5,
+   "forehead": [
+    249.5,
+    191.1,
+    166.7
+   ],
+   "eyes": [
+    {
+     "irisWidePx": 34.75,
+     "irisHighPx": 22.5,
+     "chord2pxOverBottomShare": 0.475,
+     "chord2pxUnderTopShare": 0.856,
+     "whiteUnderIrisPx": 3.25,
+     "irisBox": [
+      499.0,
+      377.5,
+      533.75,
+      400.0
+     ],
+     "lidDomeOverForehead": [
+      0.729,
+      0.666,
+      0.647
+     ],
+     "bagOverForehead": [
+      0.812,
+      0.7,
+      0.673
+     ]
+    },
+    {
+     "irisWidePx": 35.25,
+     "irisHighPx": 22.75,
+     "chord2pxOverBottomShare": 0.468,
+     "chord2pxUnderTopShare": 0.837,
+     "whiteUnderIrisPx": 3.15,
+     "irisBox": [
+      665.25,
+      377.25,
+      700.5,
+      400.0
+     ],
+     "lidDomeOverForehead": [
+      0.896,
+      0.836,
+      0.818
+     ],
+     "bagOverForehead": [
+      0.903,
+      0.778,
+      0.749
+     ]
+    }
+   ]
+  }
+ },
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0659utc_6db0c493_eyes_from_the_front_F2_left_929f7b60_middle_this_commit_right_x2.png"
+}

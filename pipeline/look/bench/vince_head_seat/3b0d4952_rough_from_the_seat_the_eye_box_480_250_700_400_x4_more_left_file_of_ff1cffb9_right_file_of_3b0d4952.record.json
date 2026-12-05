@@ -1,0 +1,40 @@
+{
+ "renderedFrom": {
+  "commit": "8800f7beb1ee13058f25c2d618054ef1c0c84c6d",
+  "changes": 0,
+  "how": "the eye's box (480, 250, 700, 400) of the two halves of the pair beside it, enlarged four times by one resampling; left ff1cffb9, right this commit; the files laid into; a sparse worktree of origin/agent/whole-game e6807c57feffa051b40fb7546dc18f705ad44f8d (never pushed), drawn by the game's own page; one added line in src/capture/api.ts hands the scene to the builder's measuring script (holes.mjs, kept outside the branch), which sets the camera, the face and the head's and neck's bones and reads the frame; preset hand.before-draw, frame 33, lamp 1"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2424284,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67
+ },
+ "face": {
+  "shapes": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  }
+ },
+ "picture": "3b0d4952_rough_from_the_seat_the_eye_box_480_250_700_400_x4_more_left_file_of_ff1cffb9_right_file_of_3b0d4952.png",
+ "sha256": "b729d459debb4de6fcd32234e3d220f8b257b1abe804d9ac20192abd84efbfea"
+}

@@ -1,0 +1,52 @@
+{
+ "renderedFrom": {
+  "commit": "2a01806db5f5df5f0c2d00ca11076ab402cafc81",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of c9f636dad680b3767288bb2cf0e23bfda5c0a630 drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "none: the picture is normals as colour (rgb = view-space normal / 2 + 0.5), each head's own normal picture applied",
+ "face": "rest",
+ "layout": "top: rough before; middle: rough after; bottom: film (unchanged, the file of c9f636da and of this commit are the same bytes)",
+ "angleToFilmsShadedNormalDeg": {
+  "before": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  },
+  "after": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  }
+ },
+ "barOfTheNormalPictureSaidAtF21fedf0": " rest median <= 1.0, 9 in 10 under 3.6; laugh's peak median <= 1.2, 9 in 10 under 4.5; 99 in 100 no larger than before",
+ "picture": "2a01806d_shaded_normals_from_the_seat_x3_rest_top_rough_of_c9f636da_middle_rough_of_2a01806d_bottom_film.png",
+ "sha256": "420f4bb4dc8ea869681971eb2a86ab7b41787b395005ec5c1f84fd7c92f34521"
+}

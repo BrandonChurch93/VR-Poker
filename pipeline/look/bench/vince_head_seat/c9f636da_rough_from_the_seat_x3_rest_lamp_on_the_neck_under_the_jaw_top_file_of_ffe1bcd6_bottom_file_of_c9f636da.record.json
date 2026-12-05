@@ -1,0 +1,59 @@
+{
+ "renderedFrom": {
+  "commit": "c9f636dad680b3767288bb2cf0e23bfda5c0a630",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of ffe1bcd69e1740fa4c68d38baa2409a93e66aaec drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2897540,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: before; bottom: after; the same cut of the frame (cutOfTheFrame: x0, y0, x1, y1), not resized",
+ "cutOfTheFrame": [
+  150,
+  440,
+  650,
+  720
+ ],
+ "raggednessInTheBoxX230To560Y640To760": {
+  "what": "lit level against its own 15 px mean (rms, p95, p99) and the level's step over 2 px along the rows (p99)",
+  "before": {
+   "rmsAgainstThe15PxMean": 2.91,
+   "p95": 5.27,
+   "p99": 14.0,
+   "stepOver2PxP99": 13.0
+  },
+  "after": {
+   "rmsAgainstThe15PxMean": 2.72,
+   "p95": 4.68,
+   "p99": 13.42,
+   "stepOver2PxP99": 10.9
+  },
+  "film": {
+   "rmsAgainstThe15PxMean": 2.76,
+   "p95": 4.99,
+   "p99": 13.4,
+   "stepOver2PxP99": 12.3
+  },
+  "barSaidBeforeTheBake": "laugh's peak: rms no more than 4.47 and step no more than 16.8 (the file of 555317b8's)"
+ },
+ "picture": "c9f636da_rough_from_the_seat_x3_rest_lamp_on_the_neck_under_the_jaw_top_file_of_ffe1bcd6_bottom_file_of_c9f636da.png",
+ "sha256": "d2bf3b4acf09b0c5cc1a049823f32f75302e4e0686fccc416cdd52ea2a4012a3"
+}

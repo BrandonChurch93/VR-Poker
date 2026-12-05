@@ -294,7 +294,8 @@ const slidePlacement = (
     from.p[1] + (to.p[1] - from.p[1]) * t,
     from.p[2] + (to.p[2] - from.p[2]) * t,
   ];
-  const q = turnedTo(p, eye);
+  // B872: turnedTo(eye, p) faces the plate toward the eyes (never mirrored from behind).
+  const q = turnedTo(eye, p);
   const widthM = from.widthM + (to.widthM - from.widthM) * t;
   const heightM = from.heightM + (to.heightM - from.heightM) * t;
   return { p, q, widthM, heightM, atEdge: to.atEdge, sinceTick: tick };

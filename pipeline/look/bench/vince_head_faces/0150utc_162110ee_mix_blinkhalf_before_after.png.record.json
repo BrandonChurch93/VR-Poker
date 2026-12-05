@@ -1,0 +1,46 @@
+{
+ "file": "0150utc_162110ee_mix_blinkhalf_before_after.png",
+ "sha256": "e86ce87c893fe03f5ca188bcb1523dbd62bb2749038ce2b649a0c8b23af50418",
+ "commit": "162110ee1ccef9b28652e843be09351f95833901",
+ "changes": "0",
+ "madeUtc": "2026-12-05T01:50:53Z",
+ "samples": 16,
+ "view": "front",
+ "weights": {
+  "eyeBlinkLeft": 0.5,
+  "eyeBlinkRight": 0.5
+ },
+ "left": "this commit built with VINCE_NO_MIX_CLEAR=1 (the mix clearing of finish_head.py switched off)",
+ "right": "this commit as built",
+ "eyeballThroughLidMixes": {
+  "left": {
+   "mixes": 434,
+   "before": {
+    "mixesWithPoints": 340,
+    "mostPoints": 89,
+    "deepestMm": 4.913
+   },
+   "after": {
+    "mixesWithPoints": 340,
+    "mostPoints": 89,
+    "deepestMm": 4.913
+   }
+  },
+  "right": {
+   "mixes": 434,
+   "before": {
+    "mixesWithPoints": 340,
+    "mostPoints": 89,
+    "deepestMm": 4.913
+   },
+   "rounds": 2,
+   "after": {
+    "mixesWithPoints": 0,
+    "mostPoints": 0,
+    "deepestMm": 0.0
+   }
+  }
+ },
+ "sheet": "none: the sheets hold no panel of this mix",
+ "written on the picture": "nothing"
+}

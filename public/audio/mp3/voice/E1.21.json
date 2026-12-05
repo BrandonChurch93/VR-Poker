@@ -1,0 +1,261 @@
+{
+ "id": "E1.21",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, shutting it down] We don't talk about the last guy.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 8.8,
+  "end": 10.84
+ },
+ "seconds": 2.04,
+ "words": {
+  "start": 0.15,
+  "end": 2.121
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "W",
+   "start": 0.04,
+   "end": 0.081
+  },
+  {
+   "c": "e",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.162
+  },
+  {
+   "c": "d",
+   "start": 0.162,
+   "end": 0.202
+  },
+  {
+   "c": "o",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "n",
+   "start": 0.222,
+   "end": 0.283
+  },
+  {
+   "c": "'",
+   "start": 0.283,
+   "end": 0.303
+  },
+  {
+   "c": "t",
+   "start": 0.303,
+   "end": 0.343
+  },
+  {
+   "c": " ",
+   "start": 0.343,
+   "end": 0.465
+  },
+  {
+   "c": "t",
+   "start": 0.465,
+   "end": 0.606
+  },
+  {
+   "c": "a",
+   "start": 0.606,
+   "end": 0.626
+  },
+  {
+   "c": "l",
+   "start": 0.626,
+   "end": 0.667
+  },
+  {
+   "c": "k",
+   "start": 0.667,
+   "end": 0.707
+  },
+  {
+   "c": " ",
+   "start": 0.707,
+   "end": 0.828
+  },
+  {
+   "c": "a",
+   "start": 0.828,
+   "end": 0.869
+  },
+  {
+   "c": "b",
+   "start": 0.869,
+   "end": 0.929
+  },
+  {
+   "c": "o",
+   "start": 0.929,
+   "end": 0.949
+  },
+  {
+   "c": "u",
+   "start": 0.949,
+   "end": 0.99
+  },
+  {
+   "c": "t",
+   "start": 0.99,
+   "end": 1.03
+  },
+  {
+   "c": " ",
+   "start": 1.03,
+   "end": 1.07
+  },
+  {
+   "c": "t",
+   "start": 1.07,
+   "end": 1.091
+  },
+  {
+   "c": "h",
+   "start": 1.091,
+   "end": 1.131
+  },
+  {
+   "c": "e",
+   "start": 1.131,
+   "end": 1.151
+  },
+  {
+   "c": " ",
+   "start": 1.151,
+   "end": 1.212
+  },
+  {
+   "c": "l",
+   "start": 1.212,
+   "end": 1.313
+  },
+  {
+   "c": "a",
+   "start": 1.313,
+   "end": 1.373
+  },
+  {
+   "c": "s",
+   "start": 1.373,
+   "end": 1.414
+  },
+  {
+   "c": "t",
+   "start": 1.414,
+   "end": 1.434
+  },
+  {
+   "c": " ",
+   "start": 1.434,
+   "end": 1.515
+  },
+  {
+   "c": "g",
+   "start": 1.515,
+   "end": 1.818
+  },
+  {
+   "c": "u",
+   "start": 1.818,
+   "end": 1.838
+  },
+  {
+   "c": "y",
+   "start": 1.838,
+   "end": 1.858
+  },
+  {
+   "c": ".",
+   "start": 1.858,
+   "end": 1.858
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "We",
+   "start": 0.04,
+   "end": 0.101
+  },
+  {
+   "w": "don't",
+   "start": 0.162,
+   "end": 0.343
+  },
+  {
+   "w": "talk",
+   "start": 0.465,
+   "end": 0.707
+  },
+  {
+   "w": "about",
+   "start": 0.828,
+   "end": 1.03
+  },
+  {
+   "w": "the",
+   "start": 1.07,
+   "end": 1.151
+  },
+  {
+   "w": "last",
+   "start": 1.212,
+   "end": 1.434
+  },
+  {
+   "w": "guy.",
+   "start": 1.515,
+   "end": 1.858
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "dcbf80f5a9cc2904",
+  "sound": {
+   "from": 0.03,
+   "to": 1.92
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "We",
+    "by": 0.11,
+    "timing": 0.15,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "don't",
+    "by": 0.138,
+    "timing": 0.481,
+    "tool": 0.343
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

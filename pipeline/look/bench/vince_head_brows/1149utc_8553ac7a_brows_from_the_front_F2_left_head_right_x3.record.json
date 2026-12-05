@@ -1,0 +1,299 @@
+{
+ "renderedFrom": {
+  "commit": "8553ac7aff7fdfd707e241fc05e7eef45e9b5347",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 16 samples; a working render made just before the commit from a tree whose tracked files are byte for byte the commit's (0 changes against it)"
+ },
+ "filmBytes": 9249740,
+ "roughBytes": 2400352,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye",
+ "tier": "film",
+ "kind": "a quick still with a heartbeat, not a proof",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "boxInTheFrontFrame": [
+  400,
+  250,
+  800,
+  400
+ ],
+ "browsByBrowMeasure": {
+  "R": {
+   "sheet": {
+    "cols": [
+     442,
+     565
+    ],
+    "longMm": 75.9,
+    "peakAtMm": -72.5,
+    "endsAtMm": [
+     -96.7,
+     -20.8
+    ],
+    "peakHighMm": 56.2,
+    "lowestMm": 25.0,
+    "pixels": 2607,
+    "meanSrgb": [
+     71.3,
+     60.1,
+     62.8
+    ],
+    "thickestMm": 14.7,
+    "thickMeanMm": 12.9
+   },
+   "this": {
+    "cols": [
+     442,
+     564
+    ],
+    "longMm": 75.3,
+    "peakAtMm": -73.1,
+    "endsAtMm": [
+     -96.7,
+     -21.4
+    ],
+    "peakHighMm": 55.6,
+    "lowestMm": 25.0,
+    "pixels": 2522,
+    "meanSrgb": [
+     71.6,
+     63.2,
+     65.6
+    ],
+    "thickestMm": 14.1,
+    "thickMeanMm": 12.5
+   },
+   "stationsAtColumns": [
+    454.3,
+    478.9,
+    503.5,
+    528.1,
+    552.7
+   ],
+   "stationsMm": [
+    -89.2,
+    -74.1,
+    -59.1,
+    -44.0,
+    -28.9
+   ],
+   "upperEdge_sheet_this_mm": [
+    [
+     43.3,
+     43.3
+    ],
+    [
+     55.6,
+     55.6
+    ],
+    [
+     52.5,
+     51.9
+    ],
+    [
+     48.9,
+     48.2
+    ],
+    [
+     45.8,
+     45.8
+    ]
+   ],
+   "lowerEdge_sheet_this_mm": [
+    [
+     33.6,
+     32.9
+    ],
+    [
+     42.1,
+     41.5
+    ],
+    [
+     38.5,
+     38.5
+    ],
+    [
+     35.4,
+     35.4
+    ],
+    [
+     31.7,
+     31.7
+    ]
+   ],
+   "upperEdge_thisLessSheet_mm": [
+    0.0,
+    0.0,
+    -0.6,
+    -0.7,
+    0.0
+   ],
+   "lowerEdge_thisLessSheet_mm": [
+    -0.7,
+    -0.6,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "peak_thisLessSheet_mm": [
+    -0.6,
+    -0.6
+   ],
+   "long_thisLessSheet_mm": -0.6
+  },
+  "L": {
+   "sheet": {
+    "cols": [
+     631,
+     750
+    ],
+    "longMm": 73.4,
+    "peakAtMm": 69.2,
+    "endsAtMm": [
+     19.0,
+     92.4
+    ],
+    "peakHighMm": 60.5,
+    "lowestMm": 33.6,
+    "pixels": 2497,
+    "meanSrgb": [
+     84.4,
+     73.0,
+     76.3
+    ],
+    "thickestMm": 14.7,
+    "thickMeanMm": 12.7
+   },
+   "this": {
+    "cols": [
+     631,
+     749
+    ],
+    "longMm": 72.8,
+    "peakAtMm": 68.8,
+    "endsAtMm": [
+     19.0,
+     91.8
+    ],
+    "peakHighMm": 59.9,
+    "lowestMm": 34.2,
+    "pixels": 2377,
+    "meanSrgb": [
+     79.1,
+     69.6,
+     72.4
+    ],
+    "thickestMm": 14.1,
+    "thickMeanMm": 12.2
+   },
+   "stationsAtColumns": [
+    642.9,
+    666.7,
+    690.5,
+    714.3,
+    738.1
+   ],
+   "stationsMm": [
+    26.3,
+    40.8,
+    55.4,
+    70.0,
+    84.5
+   ],
+   "upperEdge_sheet_this_mm": [
+    [
+     48.2,
+     48.9
+    ],
+    [
+     53.1,
+     52.5
+    ],
+    [
+     57.4,
+     56.8
+    ],
+    [
+     60.5,
+     59.9
+    ],
+    [
+     50.1,
+     49.5
+    ]
+   ],
+   "lowerEdge_sheet_this_mm": [
+    [
+     35.4,
+     35.4
+    ],
+    [
+     39.1,
+     39.7
+    ],
+    [
+     43.3,
+     43.3
+    ],
+    [
+     45.8,
+     45.8
+    ],
+    [
+     40.3,
+     39.7
+    ]
+   ],
+   "upperEdge_thisLessSheet_mm": [
+    0.7,
+    -0.6,
+    -0.6,
+    -0.6,
+    -0.6
+   ],
+   "lowerEdge_thisLessSheet_mm": [
+    0.0,
+    0.6,
+    0.0,
+    0.0,
+    -0.6
+   ],
+   "peak_thisLessSheet_mm": [
+    -0.4,
+    -0.6
+   ],
+   "long_thisLessSheet_mm": -0.6
+  }
+ },
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.0002,
+   -0.045,
+   -0.038666
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 384.8239481822956,
+  "samples": 16,
+  "lampWattsShare": 1.0
+ },
+ "picture": "1149utc_8553ac7a_brows_from_the_front_F2_left_head_right_x3.png"
+}

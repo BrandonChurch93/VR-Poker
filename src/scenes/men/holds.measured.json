@@ -2,9 +2,9 @@
   "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
   "files": {
     "vince-body.rough.glb": "5d3d070e6eeefb00282e72e1a0501cf81e1b176612e2e5e5226695c55599ff6b",
-    "vince-head.rough.glb": "dbeba425921aeac388700c88304013c18a667974a5d19a23796da244ef4473c9",
+    "vince-head.rough.glb": "bb1e0335c748d027358c2d90b6a6d9b25d2121973e5490e7da04703726987745",
     "vince-body.film.glb": "7beabd7b99b7c175ca3f68139f62f48d4c3fba694005b7cebc242a4235eb6c18",
-    "vince-head.film.glb": "fabb442c8a7ed04098baf5f20c82dade6a4500d0e829527eed6766adb2385b98",
+    "vince-head.film.glb": "1b53d4326aa5e68fb3bb9cd220327bb56af5b6a71bf05b794e197ff074781fb8",
     "donnie-body.rough.glb": "cb459396142f43980be0674c567dbdad37729bbc34ab3d66251ab2691d3e230c",
     "donnie-head.rough.glb": "69c4ddda0df23aca2839c1dedd5edbc79fcfeeee7eadd7e2960f8a61f101befa",
     "donnie-body.film.glb": "d99db701b803bbaa37424e26e8acff7692049f818f96cea64936fa6d54ef5386",
@@ -21,27 +21,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 64.6,
-          "index": 103.2,
+          "thumb": 66.7,
+          "index": 103.7,
           "middle": 83.5,
-          "ring": 89.3,
-          "little": 105.5
+          "ring": 88.4,
+          "little": 104.1
         },
-        "nearestPadLeastMm": 55.3,
-        "nearestPadMostMm": 96.1,
-        "handDeepestMm": 2.4,
+        "nearestPadLeastMm": 57.4,
+        "nearestPadMostMm": 98.2,
+        "handDeepestMm": 2.8,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.act.C6.21.1",
-          "step": 17,
-          "nearestPadMm": 64.6,
-          "handDeepestMm": 2.4
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 78,
+          "handDeepestMm": 2.8
         },
         "farthest": {
           "name": "vince.action.pull-in-the-pot.1",
           "step": 18,
-          "nearestPadMm": 96.1,
-          "handDeepestMm": 2.5
+          "nearestPadMm": 98.2,
+          "handDeepestMm": 3.4
         }
       },
       "film": {
@@ -53,27 +53,27 @@
           "step": 0
         },
         "padsMm": {
-          "thumb": 61.4,
-          "index": 101.8,
-          "middle": 83,
-          "ring": 89.6,
-          "little": 105.7
+          "thumb": 63.6,
+          "index": 102.5,
+          "middle": 82.8,
+          "ring": 88.7,
+          "little": 104.2
         },
-        "nearestPadLeastMm": 53.6,
-        "nearestPadMostMm": 89.4,
-        "handDeepestMm": 2.4,
+        "nearestPadLeastMm": 55.7,
+        "nearestPadMostMm": 91.6,
+        "handDeepestMm": 2.8,
         "heldStepsInBar": 0,
         "deepest": {
-          "name": "vince.act.C6.21.1",
-          "step": 17,
-          "nearestPadMm": 61.4,
-          "handDeepestMm": 2.4
+          "name": "vince.action.show-his-cards.1",
+          "step": 1,
+          "nearestPadMm": 73.5,
+          "handDeepestMm": 2.8
         },
         "farthest": {
-          "name": "vince.action.pull-in-the-pot.1",
-          "step": 18,
-          "nearestPadMm": 89.4,
-          "handDeepestMm": 2.5
+          "name": "vince.action.fold.1",
+          "step": 4,
+          "nearestPadMm": 91.6,
+          "handDeepestMm": 3.9
         }
       }
     },
@@ -168,7 +168,7 @@
         "handDeepestMm": -19.6,
         "heldStepsInBar": 0,
         "heldSteps": 16,
-        "rimToLipsLeastMm": 6.4,
+        "rimToLipsLeastMm": 5.9,
         "rimToLipsStep": 12,
         "tiltAtLipsDeg": 103.8,
         "tiltMostDeg": 103.8,
@@ -197,7 +197,7 @@
         "handDeepestMm": -19.6,
         "heldStepsInBar": 0,
         "heldSteps": 19,
-        "rimToLipsLeastMm": 6.4,
+        "rimToLipsLeastMm": 5.9,
         "rimToLipsStep": 12,
         "tiltAtLipsDeg": 103.8,
         "tiltMostDeg": 103.8,
@@ -228,7 +228,7 @@
         "handDeepestMm": -31.4,
         "heldStepsInBar": 0,
         "heldSteps": 16,
-        "rimToLipsLeastMm": 6.2,
+        "rimToLipsLeastMm": 6.1,
         "rimToLipsStep": 12,
         "tiltAtLipsDeg": 103.8,
         "tiltMostDeg": 103.8,
@@ -257,7 +257,7 @@
         "handDeepestMm": -31.4,
         "heldStepsInBar": 0,
         "heldSteps": 19,
-        "rimToLipsLeastMm": 6.2,
+        "rimToLipsLeastMm": 6.1,
         "rimToLipsStep": 12,
         "tiltAtLipsDeg": 103.8,
         "tiltMostDeg": 103.8,

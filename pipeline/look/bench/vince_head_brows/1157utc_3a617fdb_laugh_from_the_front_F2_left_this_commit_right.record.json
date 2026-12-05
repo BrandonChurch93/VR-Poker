@@ -1,0 +1,156 @@
+{
+ "renderedFrom": {
+  "commit": "3a617fdb6f606d27b835f3c0278c4e0003a3949f",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples"
+ },
+ "filmBytes": 9249684,
+ "roughBytes": 2400296,
+ "headMirrored": "false (vince.json proofs.headMirrored): in the stills the head is left out of every mirror image; a setting of the proof's light, nothing in the eye",
+ "bodyMirrored": "false (vince.json proofs.bodyMirrored, lead's B580 (2)): in the stills the body is left out of every mirror image; a setting of the proof's light, nothing in the eye and not a mend of it",
+ "light": "the front setting of the proof lamp (rule 41bbe44c, lamp 5a4af028)",
+ "lightFront": {
+  "tile": {
+   "foreheadLeft": [
+    214.2,
+    174.0,
+    156.0,
+    181.4
+   ],
+   "foreheadMiddle": [
+    224.8,
+    180.8,
+    156.8,
+    187.4
+   ],
+   "foreheadRight": [
+    225.3,
+    182.0,
+    160.1,
+    189.1
+   ],
+   "cheekLeft": [
+    169.9,
+    116.2,
+    99.0,
+    128.4
+   ],
+   "cheekRight": [
+    204.6,
+    148.5,
+    127.8,
+    160.3
+   ],
+   "jawLeft": [
+    167.1,
+    123.4,
+    106.0,
+    132.1
+   ],
+   "jawRight": [
+    213.8,
+    167.3,
+    144.7,
+    175.3
+   ]
+  },
+  "render": {
+   "foreheadLeft": [
+    206.0,
+    157.6,
+    137.2,
+    166.9
+   ],
+   "foreheadMiddle": [
+    250.0,
+    190.5,
+    166.2,
+    202.2
+   ],
+   "foreheadRight": [
+    243.4,
+    186.8,
+    162.9,
+    197.7
+   ],
+   "cheekLeft": [
+    173.2,
+    124.3,
+    106.9,
+    134.8
+   ],
+   "cheekRight": [
+    213.8,
+    153.8,
+    132.5,
+    166.7
+   ],
+   "jawLeft": [
+    171.0,
+    131.2,
+    114.2,
+    138.8
+   ],
+   "jawRight": [
+    208.3,
+    160.7,
+    140.2,
+    169.7
+   ]
+  },
+  "renderOverTile": {
+   "foreheadLeft": 0.92,
+   "foreheadMiddle": 1.079,
+   "foreheadRight": 1.045,
+   "cheekLeft": 1.05,
+   "cheekRight": 1.04,
+   "jawLeft": 1.051,
+   "jawRight": 0.968
+  },
+  "foreheadRightOverLeft": {
+   "tile": 1.042,
+   "render": 1.185
+  }
+ },
+ "tier": "film",
+ "frame": {
+  "view": "front",
+  "centreM": [
+   0.000304,
+   -0.045,
+   -0.040653
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0,
+   -1,
+   0
+  ],
+  "weights": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "jawOpen": 0.3,
+   "mouthUpperUpLeft": 0.35,
+   "mouthUpperUpRight": 0.35,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.9,
+   "eyeSquintRight": 0.9,
+   "eyeBlinkLeft": 0.15,
+   "eyeBlinkRight": 0.15,
+   "browInnerUp": 0.3,
+   "browOuterUpLeft": 0.3,
+   "browOuterUpRight": 0.3
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 381.57740561358463,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "1157utc_3a617fdb_laugh_from_the_front_F2_left_this_commit_right.png"
+}

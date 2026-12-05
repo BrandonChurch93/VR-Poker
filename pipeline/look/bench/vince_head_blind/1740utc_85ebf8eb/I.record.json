@@ -1,0 +1,33 @@
+{
+ "renderedFrom": {
+  "commit": "85ebf8ebc0c9bf4dd2e2971996619727fa7a07c6",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte (the file of 2a01806d, unchanged since; drawn when that commit was the clean tip), laid into a sparse worktree of origin/agent/whole-game e6807c57 (never pushed) and drawn by the game's own page; the builder's measuring script sets the camera and the face"
+ },
+ "roughSha256": "92a05200ba92e691de620e1fd4e37f301d15d41828b51c6fe27b734711d45649",
+ "roughBytes": 2899432,
+ "filmBytes": 9521172,
+ "tier": "rough",
+ "what": "the rough head on Vince's body in the game's scene from the seat, three times the seat's own size",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960"
+ },
+ "face": "the laugh's peak with the head back (the game's own face at that frame)",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "headMirrored": "false is a setting of the Blender proof stills only (A to G, J); this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only (A to G, J); this picture is the game's page, which has no such setting",
+ "fileFormat": "JPEG at quality 90 (B906 (7)); no number in this record is read from this file's pixels",
+ "picture": "I.jpg",
+ "sha256": "c4f0280c114e9985c75f5866b98eb97726d3af67fa1e0a927e0898023511f385"
+}

@@ -1,0 +1,102 @@
+{
+ "id": "A10.30",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A10.30",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A10.30.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[let down, mild] Aw, man.",
+ "scene": {
+  "file": "audio/voice/source/A10.30.take1.wav",
+  "start": 0.03,
+  "end": 1.6
+ },
+ "seconds": 1.57,
+ "words": {
+  "start": 0.13,
+  "end": 1.57
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.115,
+   "end": 0.13
+  },
+  {
+   "c": "A",
+   "start": 0.13,
+   "end": 0.29
+  },
+  {
+   "c": "w",
+   "start": 0.29,
+   "end": 0.45
+  },
+  {
+   "c": ",",
+   "start": 0.45,
+   "end": 0.61
+  },
+  {
+   "c": " ",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": "m",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": "a",
+   "start": 0.93,
+   "end": 1.09
+  },
+  {
+   "c": "n",
+   "start": 1.09,
+   "end": 1.25
+  },
+  {
+   "c": ".",
+   "start": 1.25,
+   "end": 1.57
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "A10.30: the row \"Aw, man.\"; small.en heard \"Oh, man.\"; medium.en heard \"Oh, man...\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Aw,",
+   "start": 0.13,
+   "end": 0.45
+  },
+  {
+   "w": "man.",
+   "start": 0.77,
+   "end": 1.25
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"Aw,\" (score 0.011, at 0.382 to 0.745 s), \"man.\" (score 0.001, at 1.228 to 1.288 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "16007bfb9565fad3",
+  "sound": {
+   "from": 0.03,
+   "to": 1.51
+  },
+  "firstWordAfterSound": 0.1
+ }
+}

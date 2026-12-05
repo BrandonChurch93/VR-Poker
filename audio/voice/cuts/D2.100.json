@@ -1,0 +1,272 @@
+{
+ "id": "D2.100",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[gentle, coaxing] What was his name?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 4.4,
+  "end": 5.53
+ },
+ "seconds": 1.13,
+ "words": {
+  "start": -0.24,
+  "end": 0.967
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.081,
+   "end": 0.081
+  },
+  {
+   "c": "W",
+   "start": 0.081,
+   "end": 0.101
+  },
+  {
+   "c": "h",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "a",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "t",
+   "start": 0.161,
+   "end": 0.182
+  },
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.242
+  },
+  {
+   "c": "w",
+   "start": 0.242,
+   "end": 0.282
+  },
+  {
+   "c": "a",
+   "start": 0.282,
+   "end": 0.303
+  },
+  {
+   "c": "s",
+   "start": 0.303,
+   "end": 0.323
+  },
+  {
+   "c": " ",
+   "start": 0.323,
+   "end": 0.404
+  },
+  {
+   "c": "h",
+   "start": 0.404,
+   "end": 0.464
+  },
+  {
+   "c": "i",
+   "start": 0.464,
+   "end": 0.484
+  },
+  {
+   "c": "s",
+   "start": 0.484,
+   "end": 0.525
+  },
+  {
+   "c": " ",
+   "start": 0.525,
+   "end": 0.605
+  },
+  {
+   "c": "n",
+   "start": 0.605,
+   "end": 0.747
+  },
+  {
+   "c": "a",
+   "start": 0.747,
+   "end": 0.807
+  },
+  {
+   "c": "m",
+   "start": 0.807,
+   "end": 0.827
+  },
+  {
+   "c": "e",
+   "start": 0.827,
+   "end": 0.868
+  },
+  {
+   "c": "?",
+   "start": 0.868,
+   "end": 0.868
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "What",
+   "start": 0.081,
+   "end": 0.182
+  },
+  {
+   "w": "was",
+   "start": 0.242,
+   "end": 0.323
+  },
+  {
+   "w": "his",
+   "start": 0.404,
+   "end": 0.525
+  },
+  {
+   "w": "name?",
+   "start": 0.605,
+   "end": 0.868
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6fc311b9f3f5cd83",
+  "sound": {
+   "from": 0.01,
+   "to": 1.03
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "his",
+    "by": 0.324,
+    "timing": 0.08,
+    "tool": 0.404
+   },
+   "end": {
+    "w": "What",
+    "by": 0.342,
+    "timing": -0.16,
+    "tool": 0.182
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "What",
+   "was"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": -0.255,
+   "end": -0.24
+  },
+  {
+   "c": "W",
+   "start": -0.24,
+   "end": -0.22
+  },
+  {
+   "c": "h",
+   "start": -0.22,
+   "end": -0.2
+  },
+  {
+   "c": "a",
+   "start": -0.2,
+   "end": -0.18
+  },
+  {
+   "c": "t",
+   "start": -0.18,
+   "end": -0.16
+  },
+  {
+   "c": " ",
+   "start": -0.16,
+   "end": -0.08
+  },
+  {
+   "c": "w",
+   "start": -0.08,
+   "end": -0.053
+  },
+  {
+   "c": "a",
+   "start": -0.053,
+   "end": -0.027
+  },
+  {
+   "c": "s",
+   "start": -0.027,
+   "end": 0
+  },
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "c": "i",
+   "start": 0.133,
+   "end": 0.187
+  },
+  {
+   "c": "s",
+   "start": 0.187,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.6
+  },
+  {
+   "c": "n",
+   "start": 0.6,
+   "end": 0.69
+  },
+  {
+   "c": "a",
+   "start": 0.69,
+   "end": 0.78
+  },
+  {
+   "c": "m",
+   "start": 0.78,
+   "end": 0.87
+  },
+  {
+   "c": "e",
+   "start": 0.87,
+   "end": 0.96
+  },
+  {
+   "c": "?",
+   "start": 0.96,
+   "end": 0.967
+  }
+ ]
+}

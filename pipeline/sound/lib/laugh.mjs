@@ -17,7 +17,23 @@ export const LAUGH9 = {
   before: "C6.20",
   row: "C6.21",
   stem: (n) => `peanut.note.laugh${n}`,
+  // The lead's mails B846 (1) and B874 (5), Dec 5, 2026: after Brandon faulted the shipped cut again, trial takes of
+  // the row made ALONE (one input, no row before it), kept beside the others under audio/trials/laugh9/ for his ear.
+  // A trial is never put in the game by this tool: its cut is written under `folder` and nowhere else. `ceiling` is
+  // the lead's sum for the trials; `calls` are the call numbers that may be one. B884 (3), 10:08 AM MT: "D: YES at 12
+  // credits, the string as you plan it, C6.21 alone, eleven_v4. No E. D is for Brandon's ear only and does not go
+  // into the game": one trial, call 4, 12 credits.
+  trials: {
+    rule: "the lead's mails B846 (1), B874 (5) and B884 (3), Dec 5, 2026",
+    calls: [4],
+    ceiling: 12,
+    folder: (n) => `audio/trials/laugh9/d-alone-call${n}`,
+  },
 };
+
+/** Is the call a trial take made alone on the lead's word? Its number is one of the trials' and it says so itself. */
+export const isLaughTrial = (call) => Boolean(call && call.trial === true && call.alone === true && LAUGH9.trials.calls.includes(call.n));
+export const isLaughTrialRow = (r) => isLaugh9Row(r) && String(r.note ?? "").includes(LAUGH9.trials.rule);
 
 /** The strings C6.21 was sent as before this job (the ledger's three rows on peanut.note and the scene's first take). Never sent again. */
 export const SENT_BEFORE = [
@@ -32,7 +48,9 @@ export const laugh9Charged = (ledger) => ledger.filter(isLaugh9Row).reduce((t, r
 
 /** The first words of a call's ledger note. They carry the words sent, so the ledger alone says what was sent. */
 export const laughWhy = (call) =>
-  `on Brandon's word, call ${call.n} of ${LAUGH9.maxCalls} for Vince's laugh, road ${call.road}: ${LAUGH9.reason}, ${LAUGH9.row} sent as "${call.v4}"${call.cutAway ? `, its words "${call.cutAway}" to be cut away and never shipped` : ""}${call.spelled && !call.cutAway ? `, the laugh written out in letters as "${call.spelled}", which is the row's sound and no word of the row` : ""}`;
+  isLaughTrial(call)
+    ? `on the lead's word (${LAUGH9.trials.rule}), call ${call.n} for Vince's laugh, a trial take of the row made alone, kept beside the others for Brandon's ear and not put in the game, road ${call.road}: ${LAUGH9.reason}, ${LAUGH9.row} sent as "${call.v4}"${call.spelled && !call.cutAway ? `, the laugh written out in letters as "${call.spelled}", which is the row's sound and no word of the row` : ""}`
+    : `on Brandon's word, call ${call.n} of ${LAUGH9.maxCalls} for Vince's laugh, road ${call.road}: ${LAUGH9.reason}, ${LAUGH9.row} sent as "${call.v4}"${call.cutAway ? `, its words "${call.cutAway}" to be cut away and never shipped` : ""}${call.spelled && !call.cutAway ? `, the laugh written out in letters as "${call.spelled}", which is the row's sound and no word of the row` : ""}`;
 
 /** The row as it is sent for a call: the script's row with the call's words. The script's file is not touched. */
 export const roadRow = (row, call) => {
@@ -65,12 +83,21 @@ export const laugh9Guard = (ledger, call, planned) => {
   if (call.spelled && !call.v4.includes(call.spelled)) return no(`the laugh written out ("${call.spelled}") is not in the words sent.`);
   if (call.spelled && !call.cutAway && !String(call.spelled).split(/\s+/).every(isLaughToken)) return no(`the laugh written out ("${call.spelled}") holds a word that is no laugh.`);
   if (!call.cutAway && !call.spelled && /[\p{L}\p{N}]/u.test(call.v4.replace(/\[[^\]]*\]/g, ""))) return no("the words sent hold letters outside the brackets that are named neither as words to cut away nor as a laugh written out.");
-  if (mine.length >= LAUGH9.maxCalls) return no(`Vince's laugh has had its ${LAUGH9.maxCalls} calls. No fifth call is made; the lead is told.`);
+  const trial = isLaughTrial(call);
+  if ((call.trial || call.alone) && !trial) return no(`a trial take made alone is call ${LAUGH9.trials.calls.join(" or ")} and says both \`trial\` and \`alone\` (${LAUGH9.trials.rule}).`);
+  if (trial && call.cutAway) return no("a trial take made alone has no words to cut away.");
+  if (trial && mine.length >= Math.max(...LAUGH9.trials.calls)) return no(`Vince's laugh has had its ${mine.length} calls, the trials among them. No further call is made; the lead is told.`);
+  if (!trial && mine.length >= LAUGH9.maxCalls) return no(`Vince's laugh has had its ${LAUGH9.maxCalls} calls. No fifth call is made; the lead is told.`);
   if (call.n !== mine.length + 1) return no(`call ${call.n} is not the next: ${mine.length} of ${LAUGH9.maxCalls} calls are in the ledger, so the next is call ${mine.length + 1}.`);
   const said = (r) => (/check not passed/.test(r.note) || /checks passed/.test(r.note) ? (r.note.lastIndexOf("check not passed") > r.note.lastIndexOf("checks passed") ? "not passed" : "passed") : null);
   const waiting = mine.find((r) => /\bkept [^\s;]+\.wav/.test(r.note) && said(r) === null);
   if (waiting) return no("the take before is kept and not measured yet: scene --piece peanut --note --laugh <n> --measure comes first.");
-  if (mine.some((r) => said(r) === "passed")) return no("a take has passed all five marks: the job stops at the first take that passes.");
+  // A trial on the lead's word is made after a take passed (the take Brandon then faulted); its own sum stops it.
+  if (!trial && mine.some((r) => said(r) === "passed")) return no("a take has passed all five marks: the job stops at the first take that passes.");
+  if (trial) {
+    const trials = mine.filter(isLaughTrialRow).reduce((t, r) => t + (num(r.credits_charged) ?? num(r.planned_credits) ?? 0), 0);
+    if (trials + planned > LAUGH9.trials.ceiling) return no(`${trials} credits are charged so far for the trial takes and this call is planned at ${planned}: the sum of ${trials + planned} would pass the ${LAUGH9.trials.ceiling} the lead gave for them (${LAUGH9.trials.rule}). The lead is told.`);
+  }
   const before = [...SENT_BEFORE, ...mine.map((r) => (/sent as "([^"]*)"/.exec(r.note) ?? [])[1]).filter(Boolean)];
   if (before.some((s) => squash(s) === squash(call.v4))) return no(`the words "${call.v4}" were sent for this row before: the same words are never sent twice for the same item.`);
   if (!(Number.isFinite(planned) && planned > 0)) return no(`the planned cost is not a number above 0 (${planned}).`);
@@ -264,6 +291,51 @@ export const laughPulses = (mono, rate, { smooth = PULSES.smoothSlices, dipDb = 
   }
   const loudest = Math.max(...out.map((p) => p.level));
   return out.map((p) => ({ ...p, underLoudest: Math.round((loudest - p.level) * 10) / 10 }));
+};
+
+/**
+ * THE LAUGH READ IN SYLLABLES: A DESCRIPTION, NOT A GATE (the lead's mails B874 (2) and B884 (1), Dec 5, 2026).
+ * Read on the pulses above (this owner's numbers; no ear has ruled them), with tops nearer than `joinSeconds` joined
+ * into one syllable (the LEAD's number, B874 (2)). The working range of B874 (3) is WITHDRAWN (B884 (1)): on these
+ * numbers the take Brandon faulted (A) and a row he did not fault (Sal's F1.03) stand on the same side, and "a
+ * measure that cannot part those two cannot rule on a laugh. Keep the reader and the table as a description. No file
+ * goes into the game or stays out of it on that table, and neither 'first top' nor 'highest top' is chosen." So this
+ * returns numbers only and no verdict. A joined syllable holds more than one top, so its step is given both from
+ * its first top and from its highest. Quiet: the time between the highest tops of two syllables in which the level
+ * is `quietDb` dB or more under the lower of the two, as a share of that time (this owner's number).
+ */
+export const LAUGH_SYLLABLES = { rule: "the lead's mails B874 (2) and B884 (1), Dec 5, 2026", joinSeconds: 0.16, firstSeconds: 2, quietDb: 12 };
+export const laughSyllables = (mono, rate, bar = LAUGH_SYLLABLES) => {
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const med = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return r2(s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2); };
+  const P = laughPulses(mono, rate);
+  const size = Math.max(1, Math.round(NOTE_MARKS.runSliceSeconds * rate));
+  const n = Math.floor(mono.length / size);
+  const dB = (x) => 20 * Math.log10(Math.max(x, 1e-12));
+  const E = Array.from({ length: n }, (_, i) => dB(rms(mono, i * size, (i + 1) * size)));
+  const at = (t) => Math.min(Math.max(0, Math.round((t * rate) / size)), Math.max(0, n - 1));
+  const S = [];
+  for (const p of P) { const last = S[S.length - 1]; if (last && p.peak - last.tops[last.tops.length - 1] < bar.joinSeconds) last.tops.push(p.peak); else S.push({ tops: [p.peak] }); }
+  for (const s of S) { s.first = s.tops[0]; s.high = s.tops.reduce((a, t) => (E[at(t)] > E[at(a)] ? t : a), s.tops[0]); }
+  const read = (key) => {
+    const t = S.map((s) => s[key]);
+    const steps = t.slice(1).map((x, i) => r2(x - t[i]));
+    const early = t.filter((x) => x - t[0] <= bar.firstSeconds);
+    const earlySteps = early.slice(1).map((x, i) => r2(x - early[i]));
+    const span = t.length ? Math.min(bar.firstSeconds, Math.max(mono.length / rate - t[0], 0.01)) : 0;
+    return { steps, median: med(steps), least: steps.length ? Math.min(...steps) : null, most: steps.length ? Math.max(...steps) : null, inFirst: early.length, aSecondInFirst: span ? r2(early.length / span) : null, mostInFirst: earlySteps.length ? Math.max(...earlySteps) : null };
+  };
+  let quiet = 0;
+  let span = 0;
+  for (let i = 1; i < S.length; i++) {
+    const a = at(S[i - 1].high);
+    const b = at(S[i].high);
+    const line = Math.min(E[a], E[b]) - bar.quietDb;
+    for (let k = a; k <= b && k < n; k++) if (E[k] <= line) quiet++;
+    span += b - a;
+  }
+  const quietShare = span ? Math.round((100 * quiet) / span) : null;
+  return { pulses: P.length, syllables: S.length, topsInEach: S.map((s) => s.tops.length), byFirstTop: read("first"), byHighestTop: read("high"), quietShare, by: bar.rule, note: "MEASURED from the file; a description, not a gate: nothing here calls a sound a laugh or keeps a file in or out of the game." };
 };
 
 /** The two fields a timing record of a laugh with no word carries: `pulses` and how they were measured. */

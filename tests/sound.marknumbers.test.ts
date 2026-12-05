@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { writePins, pinsLine, pinnedNight, lateOfList, wordTimesOfList, noWordStrangers, NO_WORD } from "../pipeline/sound/marknumbers.mjs";
+import { writePins, pinsLine, pinnedNight, pinnedSilentNight, lateOfList, wordTimesOfList, noWordStrangers, NO_WORD, sharedOutIn, sharedOutOf } from "../pipeline/sound/marknumbers.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const wordText = readFileSync(join(root, "tests/talk.wordtimes.test.ts"), "utf8");
@@ -34,8 +34,9 @@ describe("the pinned numbers of the list are written by a tool that changes numb
     expect(out.listText).toContain('expect(first(list)).toContain("ends in tick 71234");');
     expect(out.listText).toContain("seed 2: the list read ends in tick 71,234 with 2,001 sound rows;");
     expect(pinnedNight(out.listText)).toEqual({ endedAt: 71234, rows: 2001 });
-    // The silent lengths' pins are not the list's: they stay.
+    // The silent lengths' pins are not the list's: they stay where no night with silent lengths is handed in.
     expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67059");');
+    expect(pinnedSilentNight(out.listText)).toEqual(pinnedSilentNight(listText));
     // As many assertions after as before: none removed, none skipped, none turned into a range.
     const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
     for (const [a, b] of [[wordText, out.wordText], [listText, out.listText]]) {
@@ -43,6 +44,29 @@ describe("the pinned numbers of the list are written by a tool that changes numb
       expect(count(b, /\.toBe\(|\.toEqual\(/g)).toBe(count(a, /\.toBe\(|\.toEqual\(/g));
       expect(count(b, /\.skip|\.todo|toBeGreaterThan|toBeLessThan|toBeCloseTo/g)).toBe(count(a, /\.skip|\.todo|toBeGreaterThan|toBeLessThan|toBeCloseTo/g));
     }
+  });
+
+  it("the night with silent lengths is written where it is handed in: its tick and rows, in four places, and nothing else (the joiner's mail, Dec 5, 2026, 8:53 AM MT)", () => {
+    const out = writePins(wordText, listText, { ...pins, silent: { tick: 67123, rows: 1866 } });
+    expect(shape(out.listText)).toBe(shape(listText));
+    expect(out.wordText).toBe(writePins(wordText, listText, pins).wordText);
+    expect(out.listText).toContain("with `--silent-lengths` (tick 67,123)");
+    expect(out.listText).toContain("silent lengths in tick 67,123 with 1,866;");
+    expect(out.listText).toContain('expect(first(silent)).toContain("ends in tick 67123");');
+    expect(pinnedSilentNight(out.listText)).toEqual({ endedAt: 67123, rows: 1866 });
+    // The list read's own pins are the ones handed in, not the silent night's.
+    expect(pinnedNight(out.listText)).toEqual({ endedAt: 71234, rows: 2001 });
+    const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
+    expect(count(out.listText, /expect\(/g)).toBe(count(listText, /expect\(/g));
+    expect(() => writePins(wordText, listText.replace('linesTimed: "silent lengths", linesTimedFromList: 0', 'linesTimed: "silent lengths", linesTimedFromList: 1'), { ...pins, silent: { tick: 1, rows: 1 } })).toThrow(/with silent lengths/);
+    // The commit's line names it, with what moves it; a silent night that did not move is not named.
+    const a = { ...pins, silent: { tick: 67059, rows: 1869 } };
+    const line = pinsLine(a, { ...pins, silent: { tick: 67059, rows: 1866 } }, { moved: [], sum: 0 }, "the faces' merge");
+    expect(line).toContain("seed 2's sound rows with silent lengths 1,869 -> 1,866.");
+    expect(line).not.toContain("last tick with silent lengths");
+    expect(line).toContain("no sound file moves it, only the game's code.");
+    expect(pinsLine(a, a, { moved: [], sum: 0 }, "")).toBe("Pinned numbers (B565 (4)): none moved.");
+    expect(pinsLine(a, { ...a, tick: 71300 }, { moved: [], sum: 0 }, "")).not.toContain("silent lengths");
   });
 
   it("written twice with the same numbers, the texts do not move", () => {
@@ -81,5 +105,40 @@ describe("the pinned numbers of the list are written by a tool that changes numb
     const list = { items: { a: { timing: { passed: true, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, b: { timing: { passed: false, words: [{ w: "x", start: 0.3, end: 0.5 }], sound: { from: 0.1, to: 0.6 } } }, c: { timing: { passed: true, words: [], sound: { from: 0, to: 1 } } }, d: {} } };
     expect(lateOfList(list)).toEqual({ late: 2, latePassed: 1 });
     expect(wordTimesOfList(list)).toMatchObject({ rows: 3, passed: 2, kept: 1, notPassed: ["b"], passedWithNoWord: ["c"] });
+  });
+});
+
+describe("the rows the word test names as shared out by characters (the loop stopped itself on E1.14, Dec 5, 2026, 7:02 AM MT)", () => {
+  const timing = (passed: boolean, words: number) => ({ timing: { passed, words: Array.from({ length: words }, () => ({ w: "a", start: 0, end: 1 })) } });
+  const list = { items: { "A5.07": timing(false, 1), "C6.21": timing(true, 0), "D1.13": timing(false, 5), "E1.14": timing(true, 14) } };
+  const rows = [{ id: "A1.01", kind: "sound" }, { id: "A5.07", kind: "line" }, { id: "B9.01", kind: "line" }, { id: "D1.154", kind: "line" }, { id: "E2.03", kind: "line" }];
+
+  it("reads the ids the test names now", () => {
+    const named = sharedOutIn(wordText)!;
+    expect(named.length).toBeGreaterThanOrEqual(3);
+    expect(named).toContain("A5.07");
+    expect(named).toContain("C6.21");
+    expect(sharedOutIn("no such list")).toBeNull();
+  });
+
+  it("a line that got word times that passed leaves the list; a row not passed, a row with no word and a row with no timing stay", () => {
+    expect(sharedOutOf(["A5.07", "C6.21", "D1.13", "D1.154", "E1.14", "E2.03"], list, rows)).toEqual(["A5.07", "C6.21", "D1.13", "D1.154", "E2.03"]);
+  });
+
+  it("when no row with no timing is left in it, the script's first line with no timing joins, never a sound row", () => {
+    const all = { items: { ...list.items, "D1.154": timing(true, 3), "E2.03": timing(true, 2) } };
+    expect(sharedOutOf(["A5.07", "C6.21", "D1.13", "D1.154", "E2.03"], all, rows)).toEqual(["A5.07", "B9.01", "C6.21", "D1.13"]);
+  });
+
+  it("is written into the test's text in place, the assertion beside it untouched, and the commit's line names the change", () => {
+    const named: string[] = sharedOutIn(wordText)!;
+    const to = [...named.filter((id: string) => id !== named[named.length - 1]), "Z9.99"];
+    const out = writePins(wordText, listText, { ...pins, sharedOut: to });
+    expect(sharedOutIn(out.wordText)).toEqual(to);
+    expect(shape(out.wordText)).toBe(shape(wordText));
+    expect(out.wordText).toContain("expect(captionParts(id, 100, 700), id).toEqual(captionParts(id, 100, 700, config, null));");
+    const line = pinsLine({ ...pins, sharedOut: named }, { ...pins, sharedOut: to }, { moved: [], sum: 0 }, "");
+    expect(line).toContain(`the rows named as shared out by characters [${named.join(" ")}] -> [${to.join(" ")}]`);
+    expect(pinsLine({ ...pins, sharedOut: named }, { ...pins, sharedOut: named }, { moved: [], sum: 0 }, "")).toBe("Pinned numbers (B565 (4)): none moved.");
   });
 });

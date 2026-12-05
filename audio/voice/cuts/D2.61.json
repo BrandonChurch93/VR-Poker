@@ -1,0 +1,626 @@
+{
+ "id": "D2.61",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, triumphant] He folds, just like that. I walk out owning a bar.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 16.22,
+  "end": 21.2
+ },
+ "seconds": 4.98,
+ "words": {
+  "start": 0.1,
+  "end": 5.147
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "H",
+   "start": 0.08,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.422
+  },
+  {
+   "c": "f",
+   "start": 0.422,
+   "end": 0.602
+  },
+  {
+   "c": "o",
+   "start": 0.602,
+   "end": 0.643
+  },
+  {
+   "c": "l",
+   "start": 0.643,
+   "end": 0.763
+  },
+  {
+   "c": "d",
+   "start": 0.763,
+   "end": 0.884
+  },
+  {
+   "c": "s",
+   "start": 0.884,
+   "end": 0.904
+  },
+  {
+   "c": ",",
+   "start": 0.904,
+   "end": 0.904
+  },
+  {
+   "c": " ",
+   "start": 0.904,
+   "end": 1.426
+  },
+  {
+   "c": "j",
+   "start": 1.426,
+   "end": 1.566
+  },
+  {
+   "c": "u",
+   "start": 1.566,
+   "end": 1.606
+  },
+  {
+   "c": "s",
+   "start": 1.606,
+   "end": 1.647
+  },
+  {
+   "c": "t",
+   "start": 1.647,
+   "end": 1.667
+  },
+  {
+   "c": " ",
+   "start": 1.667,
+   "end": 1.787
+  },
+  {
+   "c": "l",
+   "start": 1.787,
+   "end": 1.868
+  },
+  {
+   "c": "i",
+   "start": 1.868,
+   "end": 1.908
+  },
+  {
+   "c": "k",
+   "start": 1.908,
+   "end": 1.968
+  },
+  {
+   "c": "e",
+   "start": 1.968,
+   "end": 1.988
+  },
+  {
+   "c": " ",
+   "start": 1.988,
+   "end": 2.068
+  },
+  {
+   "c": "t",
+   "start": 2.068,
+   "end": 2.108
+  },
+  {
+   "c": "h",
+   "start": 2.108,
+   "end": 2.229
+  },
+  {
+   "c": "a",
+   "start": 2.229,
+   "end": 2.269
+  },
+  {
+   "c": "t",
+   "start": 2.269,
+   "end": 2.309
+  },
+  {
+   "c": ".",
+   "start": 2.309,
+   "end": 2.309
+  },
+  {
+   "c": " ",
+   "start": 2.309,
+   "end": 2.992
+  },
+  {
+   "c": "I",
+   "start": 2.992,
+   "end": 3.012
+  },
+  {
+   "c": " ",
+   "start": 3.012,
+   "end": 3.113
+  },
+  {
+   "c": "w",
+   "start": 3.113,
+   "end": 3.233
+  },
+  {
+   "c": "a",
+   "start": 3.233,
+   "end": 3.253
+  },
+  {
+   "c": "l",
+   "start": 3.253,
+   "end": 3.313
+  },
+  {
+   "c": "k",
+   "start": 3.313,
+   "end": 3.333
+  },
+  {
+   "c": " ",
+   "start": 3.333,
+   "end": 3.534
+  },
+  {
+   "c": "o",
+   "start": 3.534,
+   "end": 3.554
+  },
+  {
+   "c": "u",
+   "start": 3.554,
+   "end": 3.615
+  },
+  {
+   "c": "t",
+   "start": 3.615,
+   "end": 3.635
+  },
+  {
+   "c": " ",
+   "start": 3.635,
+   "end": 3.936
+  },
+  {
+   "c": "o",
+   "start": 3.936,
+   "end": 3.956
+  },
+  {
+   "c": "w",
+   "start": 3.956,
+   "end": 4.016
+  },
+  {
+   "c": "n",
+   "start": 4.016,
+   "end": 4.096
+  },
+  {
+   "c": "i",
+   "start": 4.096,
+   "end": 4.117
+  },
+  {
+   "c": "n",
+   "start": 4.117,
+   "end": 4.137
+  },
+  {
+   "c": "g",
+   "start": 4.137,
+   "end": 4.177
+  },
+  {
+   "c": " ",
+   "start": 4.177,
+   "end": 4.277
+  },
+  {
+   "c": "a",
+   "start": 4.277,
+   "end": 4.297
+  },
+  {
+   "c": " ",
+   "start": 4.297,
+   "end": 4.398
+  },
+  {
+   "c": "b",
+   "start": 4.398,
+   "end": 4.619
+  },
+  {
+   "c": "a",
+   "start": 4.619,
+   "end": 4.759
+  },
+  {
+   "c": "r",
+   "start": 4.759,
+   "end": 4.819
+  },
+  {
+   "c": ".",
+   "start": 4.819,
+   "end": 4.819
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.08,
+   "end": 0.201
+  },
+  {
+   "w": "folds,",
+   "start": 0.422,
+   "end": 0.904
+  },
+  {
+   "w": "just",
+   "start": 1.426,
+   "end": 1.667
+  },
+  {
+   "w": "like",
+   "start": 1.787,
+   "end": 1.988
+  },
+  {
+   "w": "that.",
+   "start": 2.068,
+   "end": 2.309
+  },
+  {
+   "w": "I",
+   "start": 2.992,
+   "end": 3.012
+  },
+  {
+   "w": "walk",
+   "start": 3.113,
+   "end": 3.333
+  },
+  {
+   "w": "out",
+   "start": 3.534,
+   "end": 3.635
+  },
+  {
+   "w": "owning",
+   "start": 3.936,
+   "end": 4.177
+  },
+  {
+   "w": "a",
+   "start": 4.277,
+   "end": 4.297
+  },
+  {
+   "w": "bar.",
+   "start": 4.398,
+   "end": 4.819
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d04ab7ff19ddbbfe",
+  "sound": {
+   "from": 0.03,
+   "to": 4.86
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "owning",
+    "by": 0.076,
+    "timing": 3.86,
+    "tool": 3.936
+   },
+   "end": {
+    "w": "bar.",
+    "by": 0.321,
+    "timing": 5.14,
+    "tool": 4.819
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "bar."
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.092,
+   "end": 0.1
+  },
+  {
+   "c": "H",
+   "start": 0.1,
+   "end": 0.22
+  },
+  {
+   "c": "e",
+   "start": 0.22,
+   "end": 0.34
+  },
+  {
+   "c": " ",
+   "start": 0.34,
+   "end": 0.42
+  },
+  {
+   "c": "f",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": "o",
+   "start": 0.5,
+   "end": 0.64
+  },
+  {
+   "c": "l",
+   "start": 0.64,
+   "end": 0.78
+  },
+  {
+   "c": "d",
+   "start": 0.78,
+   "end": 0.92
+  },
+  {
+   "c": "s",
+   "start": 0.92,
+   "end": 1.06
+  },
+  {
+   "c": ",",
+   "start": 1.06,
+   "end": 1.26
+  },
+  {
+   "c": " ",
+   "start": 1.26,
+   "end": 1.46
+  },
+  {
+   "c": "j",
+   "start": 1.46,
+   "end": 1.52
+  },
+  {
+   "c": "u",
+   "start": 1.52,
+   "end": 1.58
+  },
+  {
+   "c": "s",
+   "start": 1.58,
+   "end": 1.64
+  },
+  {
+   "c": "t",
+   "start": 1.64,
+   "end": 1.7
+  },
+  {
+   "c": " ",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": "l",
+   "start": 1.78,
+   "end": 1.84
+  },
+  {
+   "c": "i",
+   "start": 1.84,
+   "end": 1.9
+  },
+  {
+   "c": "k",
+   "start": 1.9,
+   "end": 1.96
+  },
+  {
+   "c": "e",
+   "start": 1.96,
+   "end": 2.02
+  },
+  {
+   "c": " ",
+   "start": 2.02,
+   "end": 2.1
+  },
+  {
+   "c": "t",
+   "start": 2.1,
+   "end": 2.16
+  },
+  {
+   "c": "h",
+   "start": 2.16,
+   "end": 2.22
+  },
+  {
+   "c": "a",
+   "start": 2.22,
+   "end": 2.28
+  },
+  {
+   "c": "t",
+   "start": 2.28,
+   "end": 2.34
+  },
+  {
+   "c": ".",
+   "start": 2.34,
+   "end": 2.82
+  },
+  {
+   "c": " ",
+   "start": 2.82,
+   "end": 3.06
+  },
+  {
+   "c": "I",
+   "start": 3.06,
+   "end": 3.1
+  },
+  {
+   "c": " ",
+   "start": 3.1,
+   "end": 3.14
+  },
+  {
+   "c": "w",
+   "start": 3.14,
+   "end": 3.2
+  },
+  {
+   "c": "a",
+   "start": 3.2,
+   "end": 3.26
+  },
+  {
+   "c": "l",
+   "start": 3.26,
+   "end": 3.32
+  },
+  {
+   "c": "k",
+   "start": 3.32,
+   "end": 3.38
+  },
+  {
+   "c": " ",
+   "start": 3.38,
+   "end": 3.46
+  },
+  {
+   "c": "o",
+   "start": 3.46,
+   "end": 3.567
+  },
+  {
+   "c": "u",
+   "start": 3.567,
+   "end": 3.673
+  },
+  {
+   "c": "t",
+   "start": 3.673,
+   "end": 3.78
+  },
+  {
+   "c": " ",
+   "start": 3.78,
+   "end": 3.86
+  },
+  {
+   "c": "o",
+   "start": 3.86,
+   "end": 3.913
+  },
+  {
+   "c": "w",
+   "start": 3.913,
+   "end": 3.967
+  },
+  {
+   "c": "n",
+   "start": 3.967,
+   "end": 4.02
+  },
+  {
+   "c": "i",
+   "start": 4.02,
+   "end": 4.073
+  },
+  {
+   "c": "n",
+   "start": 4.073,
+   "end": 4.127
+  },
+  {
+   "c": "g",
+   "start": 4.127,
+   "end": 4.18
+  },
+  {
+   "c": " ",
+   "start": 4.18,
+   "end": 4.26
+  },
+  {
+   "c": "a",
+   "start": 4.26,
+   "end": 4.34
+  },
+  {
+   "c": " ",
+   "start": 4.34,
+   "end": 4.42
+  },
+  {
+   "c": "b",
+   "start": 4.42,
+   "end": 4.66
+  },
+  {
+   "c": "a",
+   "start": 4.66,
+   "end": 4.9
+  },
+  {
+   "c": "r",
+   "start": 4.9,
+   "end": 5.14
+  },
+  {
+   "c": ".",
+   "start": 5.14,
+   "end": 5.147
+  }
+ ]
+}

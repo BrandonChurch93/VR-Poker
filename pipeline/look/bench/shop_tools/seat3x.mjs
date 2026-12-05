@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // The shop from the seat, and at 3 times that view's size (the lead's B586).
 //   VRPOKER_AGENT=<name> node pipeline/look/bench/shop_tools/seat3x.mjs --tier rough|film --out <folder outside the repo>
-//     [--preset <take> --frame <n>] [--aim card|things] [--aim-at <x>,<y>,<z>] [--name <first word of the file names>] [--only seat|3x] [--size <w>x<h>]
+//     [--preset <take> --frame <n>] [--aim card|things] [--aim-at <x>,<y>,<z>] [--name <first word of the file names>] [--only seat|3x] [--size <w>x<h>] [--jpeg]
+// --jpeg writes each picture as a JPEG at quality 90 (<name>_..._<tier>.jpg), the page's own canvas after the
+// still is drawn, for a picture no pixel count is read from (the lead's B831, 3). --aim-from finds either kind.
 // --things a,b,c draws the takes shop.a, shop.b, shop.c one after another on ONE page (file names a_..., b_...),
 // instead of --preset and --name: the film tier's page takes minutes to open, and it opens once.
 // --aim-at gives the place the second picture is aimed at, in metres, instead of the middle this tool reads: for a
@@ -58,13 +60,15 @@ const UNCAST = a.has("see-through-no-shadow");
 const ONE_SHADOW = a.flag("one-shadow", "");
 if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("seat3x.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const AIM_FROM = a.flag("aim-from", "");
+const JPEG = a.has("jpeg");
 if (AIM_FROM && (ONLY !== "3x" || AIM_AT)) { console.error("seat3x.mjs: --aim-from goes with --only 3x and without --aim-at"); process.exit(2); }
 const aimFrom = (name) => {
   for (const t of ["rough", "film"]) {
-    const file = join(AIM_FROM, `${name}_3x_${t}.png.record.json`);
-    if (!existsSync(file)) continue;
+    const kind = ["png", "jpg"].find((k) => existsSync(join(AIM_FROM, `${name}_3x_${t}.${k}.record.json`)));
+    if (!kind) continue;
+    const file = join(AIM_FROM, `${name}_3x_${t}.${kind}.record.json`);
     const r = JSON.parse(readFileSync(file, "utf8"));
-    if (r && r.camera && Array.isArray(r.camera.aim) && r.camera.aim.length === 3 && r.camera.aim.every((n) => Number.isFinite(n)) && r.target) return { aim: r.camera.aim, target: r.target, record: `${name}_3x_${t}.png.record.json`, commit: r.commit };
+    if (r && r.camera && Array.isArray(r.camera.aim) && r.camera.aim.length === 3 && r.camera.aim.every((n) => Number.isFinite(n)) && r.target) return { aim: r.camera.aim, target: r.target, record: `${name}_3x_${t}.${kind}.record.json`, commit: r.commit };
   }
   return null;
 };
@@ -139,8 +143,13 @@ try {
     const drawSeconds = seconds(started);
     const stats = await page.evaluate(() => window.vrPoker.stats());
     const shop = await shopOf();
-    const out = join(outDir, `${NAME}_${name}_${tier}.png`);
-    writeFileSync(out, pngOf(dataUrl));
+    const out = join(outDir, `${NAME}_${name}_${tier}.${JPEG ? "jpg" : "png"}`);
+    if (JPEG) {
+      const jpegUrl = await page.evaluate(() => document.querySelector("canvas").toDataURL("image/jpeg", 0.9));
+      writeFileSync(out, Buffer.from(jpegUrl.split(",")[1], "base64"));
+    } else {
+      writeFileSync(out, pngOf(dataUrl));
+    }
     writeRecord(out, { commit: fullCommit(), what: `the shop from the seat: ${name}`, tier, samples: info.samples, format, seed: cfg.seed, preset: HAND, frame: FRAME, takeSha256, ...(ONE_SHADOW ? { oneShadowAsked: ONE_SHADOW } : {}), ...extra, ...(uncastNow === null ? {} : { seeThroughSetNotToCast: uncastNow }), drawSeconds, stats, shop });
     console.log(`${out}  ${drawSeconds.toFixed(1)} s  commit ${fullCommit()}`);
     return shop;

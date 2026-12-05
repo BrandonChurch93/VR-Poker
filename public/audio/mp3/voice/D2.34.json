@@ -1,0 +1,166 @@
+{
+ "id": "D2.34",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[hooked now, can't help it] So what happened?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 17.1,
+  "end": 18.94
+ },
+ "seconds": 1.84,
+ "words": {
+  "start": 2.101,
+  "end": 2.13
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.789,
+   "end": 0.789
+  },
+  {
+   "c": "S",
+   "start": 0.789,
+   "end": 0.91
+  },
+  {
+   "c": "o",
+   "start": 0.91,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 1.031
+  },
+  {
+   "c": "w",
+   "start": 1.031,
+   "end": 1.072
+  },
+  {
+   "c": "h",
+   "start": 1.072,
+   "end": 1.132
+  },
+  {
+   "c": "a",
+   "start": 1.132,
+   "end": 1.173
+  },
+  {
+   "c": "t",
+   "start": 1.173,
+   "end": 1.193
+  },
+  {
+   "c": " ",
+   "start": 1.193,
+   "end": 1.254
+  },
+  {
+   "c": "h",
+   "start": 1.254,
+   "end": 1.355
+  },
+  {
+   "c": "a",
+   "start": 1.355,
+   "end": 1.375
+  },
+  {
+   "c": "p",
+   "start": 1.375,
+   "end": 1.476
+  },
+  {
+   "c": "p",
+   "start": 1.476,
+   "end": 1.537
+  },
+  {
+   "c": "e",
+   "start": 1.537,
+   "end": 1.557
+  },
+  {
+   "c": "n",
+   "start": 1.557,
+   "end": 1.618
+  },
+  {
+   "c": "e",
+   "start": 1.618,
+   "end": 1.638
+  },
+  {
+   "c": "d",
+   "start": 1.638,
+   "end": 1.658
+  },
+  {
+   "c": "?",
+   "start": 1.658,
+   "end": 1.658
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "So",
+   "start": 0.789,
+   "end": 0.93
+  },
+  {
+   "w": "what",
+   "start": 1.031,
+   "end": 1.193
+  },
+  {
+   "w": "happened?",
+   "start": 1.254,
+   "end": 1.658
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 3 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bad492dc0ebd9084",
+  "sound": {
+   "from": 0.03,
+   "to": 1.72
+  },
+  "firstWordAfterSound": 0.759,
+  "movedBy": {
+   "start": {
+    "w": "So",
+    "by": 1.312,
+    "timing": 2.101,
+    "tool": 0.789
+   },
+   "end": {
+    "w": "So",
+    "by": 1.174,
+    "timing": 2.104,
+    "tool": 0.93
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "So",
+   "what",
+   "happened?"
+  ]
+ }
+}

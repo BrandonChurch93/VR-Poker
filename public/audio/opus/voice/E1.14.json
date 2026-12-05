@@ -1,0 +1,519 @@
+{
+ "id": "E1.14",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E1.m02",
+ "take": "rest.E1.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[brisk, he's said it before] Five-card draw, that's two hundred in front of you. Every stack is ten bucks.",
+ "scene": {
+  "file": "audio/voice/source/rest.E1.m02.take1.wav",
+  "start": 0.03,
+  "end": 4.405
+ },
+ "seconds": 4.375,
+ "words": {
+  "start": 0.051,
+  "end": 4.458
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "F",
+   "start": 0.04,
+   "end": 0.161
+  },
+  {
+   "c": "i",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "v",
+   "start": 0.221,
+   "end": 0.241
+  },
+  {
+   "c": "e",
+   "start": 0.241,
+   "end": 0.321
+  },
+  {
+   "c": "-",
+   "start": 0.321,
+   "end": 0.321
+  },
+  {
+   "c": "c",
+   "start": 0.321,
+   "end": 0.421
+  },
+  {
+   "c": "a",
+   "start": 0.421,
+   "end": 0.442
+  },
+  {
+   "c": "r",
+   "start": 0.442,
+   "end": 0.502
+  },
+  {
+   "c": "d",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 0.602
+  },
+  {
+   "c": "d",
+   "start": 0.602,
+   "end": 0.662
+  },
+  {
+   "c": "r",
+   "start": 0.662,
+   "end": 0.823
+  },
+  {
+   "c": "a",
+   "start": 0.823,
+   "end": 0.843
+  },
+  {
+   "c": "w",
+   "start": 0.843,
+   "end": 0.863
+  },
+  {
+   "c": ",",
+   "start": 0.863,
+   "end": 0.863
+  },
+  {
+   "c": " ",
+   "start": 0.863,
+   "end": 1.064
+  },
+  {
+   "c": "t",
+   "start": 1.064,
+   "end": 1.084
+  },
+  {
+   "c": "h",
+   "start": 1.084,
+   "end": 1.124
+  },
+  {
+   "c": "a",
+   "start": 1.124,
+   "end": 1.164
+  },
+  {
+   "c": "t",
+   "start": 1.164,
+   "end": 1.204
+  },
+  {
+   "c": "'",
+   "start": 1.204,
+   "end": 1.224
+  },
+  {
+   "c": "s",
+   "start": 1.224,
+   "end": 1.264
+  },
+  {
+   "c": " ",
+   "start": 1.264,
+   "end": 1.345
+  },
+  {
+   "c": "t",
+   "start": 1.345,
+   "end": 1.385
+  },
+  {
+   "c": "w",
+   "start": 1.385,
+   "end": 1.445
+  },
+  {
+   "c": "o",
+   "start": 1.445,
+   "end": 1.465
+  },
+  {
+   "c": " ",
+   "start": 1.465,
+   "end": 1.585
+  },
+  {
+   "c": "h",
+   "start": 1.585,
+   "end": 1.626
+  },
+  {
+   "c": "u",
+   "start": 1.626,
+   "end": 1.646
+  },
+  {
+   "c": "n",
+   "start": 1.646,
+   "end": 1.686
+  },
+  {
+   "c": "d",
+   "start": 1.686,
+   "end": 1.726
+  },
+  {
+   "c": "r",
+   "start": 1.726,
+   "end": 1.766
+  },
+  {
+   "c": "e",
+   "start": 1.766,
+   "end": 1.806
+  },
+  {
+   "c": "d",
+   "start": 1.806,
+   "end": 1.826
+  },
+  {
+   "c": " ",
+   "start": 1.826,
+   "end": 1.886
+  },
+  {
+   "c": "i",
+   "start": 1.886,
+   "end": 1.907
+  },
+  {
+   "c": "n",
+   "start": 1.907,
+   "end": 1.927
+  },
+  {
+   "c": " ",
+   "start": 1.927,
+   "end": 2.007
+  },
+  {
+   "c": "f",
+   "start": 2.007,
+   "end": 2.047
+  },
+  {
+   "c": "r",
+   "start": 2.047,
+   "end": 2.107
+  },
+  {
+   "c": "o",
+   "start": 2.107,
+   "end": 2.127
+  },
+  {
+   "c": "n",
+   "start": 2.127,
+   "end": 2.167
+  },
+  {
+   "c": "t",
+   "start": 2.167,
+   "end": 2.188
+  },
+  {
+   "c": " ",
+   "start": 2.188,
+   "end": 2.228
+  },
+  {
+   "c": "o",
+   "start": 2.228,
+   "end": 2.248
+  },
+  {
+   "c": "f",
+   "start": 2.248,
+   "end": 2.268
+  },
+  {
+   "c": " ",
+   "start": 2.268,
+   "end": 2.308
+  },
+  {
+   "c": "y",
+   "start": 2.308,
+   "end": 2.348
+  },
+  {
+   "c": "o",
+   "start": 2.348,
+   "end": 2.368
+  },
+  {
+   "c": "u",
+   "start": 2.368,
+   "end": 2.388
+  },
+  {
+   "c": ".",
+   "start": 2.388,
+   "end": 2.388
+  },
+  {
+   "c": " ",
+   "start": 2.388,
+   "end": 2.79
+  },
+  {
+   "c": "E",
+   "start": 2.79,
+   "end": 2.83
+  },
+  {
+   "c": "v",
+   "start": 2.83,
+   "end": 2.85
+  },
+  {
+   "c": "e",
+   "start": 2.85,
+   "end": 2.89
+  },
+  {
+   "c": "r",
+   "start": 2.89,
+   "end": 2.95
+  },
+  {
+   "c": "y",
+   "start": 2.95,
+   "end": 2.97
+  },
+  {
+   "c": " ",
+   "start": 2.97,
+   "end": 3.03
+  },
+  {
+   "c": "s",
+   "start": 3.03,
+   "end": 3.091
+  },
+  {
+   "c": "t",
+   "start": 3.091,
+   "end": 3.211
+  },
+  {
+   "c": "a",
+   "start": 3.211,
+   "end": 3.251
+  },
+  {
+   "c": "c",
+   "start": 3.251,
+   "end": 3.291
+  },
+  {
+   "c": "k",
+   "start": 3.291,
+   "end": 3.311
+  },
+  {
+   "c": " ",
+   "start": 3.311,
+   "end": 3.412
+  },
+  {
+   "c": "i",
+   "start": 3.412,
+   "end": 3.432
+  },
+  {
+   "c": "s",
+   "start": 3.432,
+   "end": 3.492
+  },
+  {
+   "c": " ",
+   "start": 3.492,
+   "end": 3.552
+  },
+  {
+   "c": "t",
+   "start": 3.552,
+   "end": 3.632
+  },
+  {
+   "c": "e",
+   "start": 3.632,
+   "end": 3.673
+  },
+  {
+   "c": "n",
+   "start": 3.673,
+   "end": 3.713
+  },
+  {
+   "c": " ",
+   "start": 3.713,
+   "end": 3.833
+  },
+  {
+   "c": "b",
+   "start": 3.833,
+   "end": 3.954
+  },
+  {
+   "c": "u",
+   "start": 3.954,
+   "end": 3.974
+  },
+  {
+   "c": "c",
+   "start": 3.974,
+   "end": 4.014
+  },
+  {
+   "c": "k",
+   "start": 4.014,
+   "end": 4.074
+  },
+  {
+   "c": "s",
+   "start": 4.074,
+   "end": 4.094
+  },
+  {
+   "c": ".",
+   "start": 4.094,
+   "end": 4.094
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Five-card",
+   "start": 0.04,
+   "end": 0.522
+  },
+  {
+   "w": "draw,",
+   "start": 0.602,
+   "end": 0.863
+  },
+  {
+   "w": "that's",
+   "start": 1.064,
+   "end": 1.264
+  },
+  {
+   "w": "two",
+   "start": 1.345,
+   "end": 1.465
+  },
+  {
+   "w": "hundred",
+   "start": 1.585,
+   "end": 1.826
+  },
+  {
+   "w": "in",
+   "start": 1.886,
+   "end": 1.927
+  },
+  {
+   "w": "front",
+   "start": 2.007,
+   "end": 2.188
+  },
+  {
+   "w": "of",
+   "start": 2.228,
+   "end": 2.268
+  },
+  {
+   "w": "you.",
+   "start": 2.308,
+   "end": 2.388
+  },
+  {
+   "w": "Every",
+   "start": 2.79,
+   "end": 2.97
+  },
+  {
+   "w": "stack",
+   "start": 3.03,
+   "end": 3.311
+  },
+  {
+   "w": "is",
+   "start": 3.412,
+   "end": 3.492
+  },
+  {
+   "w": "ten",
+   "start": 3.552,
+   "end": 3.713
+  },
+  {
+   "w": "bucks.",
+   "start": 3.833,
+   "end": 4.094
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c1a3c99d47d79fe3",
+  "sound": {
+   "from": 0.01,
+   "to": 4.26
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "stack",
+    "by": 0.141,
+    "timing": 3.171,
+    "tool": 3.03
+   },
+   "end": {
+    "w": "bucks.",
+    "by": 0.357,
+    "timing": 4.451,
+    "tool": 4.094
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "bucks."
+  ]
+ }
+}

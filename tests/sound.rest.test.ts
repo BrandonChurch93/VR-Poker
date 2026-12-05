@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { unitState } from "../pipeline/sound/lib/plan.mjs";
 // @ts-expect-error a plain module with no types
-import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay } from "../pipeline/sound/lib/rest.mjs";
+import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf, B626, shipOrStay, secondWhy, SECOND_WHY9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
 // @ts-expect-error a plain module with no types
@@ -19,7 +19,7 @@ import { restNow, tagsBilled } from "../pipeline/sound/restplan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 type L = Record<string, string>;
-type Unit = { key: string; how: string; ids: string[]; keep: string[]; characters: number; credits: number; plays: number; place: number; held: string[]; mostPlayed: string };
+type Unit = { key: string; how: string; ids: string[]; keep: string[]; characters: number; credits: number; plays: number; place: number; perCredit: number; held: string[]; mostPlayed: string };
 const line = (id: string, speaker: string, v4: string, part = id[0]) => ({ id, part, block: id.split(".")[0], speaker, kind: "line", text: v4, spoken: v4, v4 });
 const play = (id: string, n: number, kind = "line") => ({ id, kind, playsANight: { first: n, later: n, doing: n } });
 const moment = (id: string, playAs: string, ids: string[], reply_to: string | null = null) => ({ id, play: playAs, reply_to, entries: ids.map((x) => ({ id: x })) });
@@ -98,6 +98,9 @@ describe("the rows without a voice as units", () => {
     expect(u[1].place).toBeCloseTo(3 / 9, 9);
     expect(u[2].place).toBeCloseTo(2 / 8, 9);
     expect(u[2].plays).toBeCloseTo(6, 9);
+    // The lead's mail B766 (2): the order is the unit's own plays for each credit of its whole call.
+    for (let i = 1; i < u.length; i++) expect(u[i].perCredit).toBeLessThanOrEqual(u[i - 1].perCredit + 1e-12);
+    expect(u[2].perCredit).toBeCloseTo(6 / u[2].credits, 9);
   });
 
   it("plays in a night are the mean of the table's three kinds of night", () => {
@@ -168,7 +171,8 @@ describe("the job's guard", () => {
     expect(g.why).toContain("7 of its 30 charged");
     const held = make({ shop: new Set<string>() }).find((x) => x.key === "G1.01")!;
     expect(rest9Guard([], held, u, held.credits).why).toContain("is held");
-    expect(REST9.ceiling).toBe(7500);
+    expect(REST9.ceiling).toBe(11800); // the lead's mail B827 (2), Dec 5, 2026, 9:08 AM MT: it was 7,500
+    expect(REST9.ledgerMax).toBe(23000);
   });
 
   it("a second take: only for a unit that missed a check, only once, only after the whole first pass", () => {
@@ -232,7 +236,7 @@ describe("the plan on the real files", () => {
     expect(now.shop.size).toBe(122);
   });
 
-  it("every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take; none is over a request's characters", () => {
+  it("every row without a voice is in one unit and no row is in two; no unit is held but one left with only rows named in their scene's take or one that keeps a row whose tag holds a clause; none is over a request's characters", () => {
     const kept = units.flatMap((x) => x.keep);
     expect(new Set(kept).size).toBe(kept.length);
     const none = (now.lines as { id: string; kind: string }[]).filter((l) => !now.voiced.has(l.id)).map((l) => l.id);
@@ -241,17 +245,49 @@ describe("the plan on the real files", () => {
     // named inside its scene's take (pipeline/sound/rest/not-kept-in-scene.json; the lead's mails B597 and B612 (2)).
     const namedFile = join(root, "pipeline/sound/rest/not-kept-in-scene.json");
     const named: string[] = existsSync(namedFile) ? (JSON.parse(readFileSync(namedFile, "utf8")).rows as { id: string }[]).map((r) => r.id) : [];
+    // From Dec 5, 2026, 8:22 AM MT a second cause holds a unit (the lead's mail B801 (3)): it keeps a row whose tag
+    // holds a clause, which is not bought before the lead has ruled a shorter tag for it (REST9.tagHeld).
     for (const u of units.filter((x) => x.held.length)) {
-      expect(u.keep.every((id) => named.includes(id)), u.key).toBe(true);
+      const byName = u.keep.every((id) => named.includes(id));
+      // From 9:47 AM MT the second cause is gone (the lead's mail B869 (2): "THE 29 HELD UNITS ARE FREE TO BUY"): he
+      // read the 33 shorter tags, and no unit is held for its tag any more.
+      expect(byName, u.key).toBe(true);
       expect(u.held, u.key).toHaveLength(1);
-      expect(u.held[0]).toContain("not bought twice in this pass");
+      expect(u.held.some((h) => h.includes("not bought twice in this pass")), u.key).toBe(true);
+      expect(u.held.some((h) => h.includes("the tag held a clause")), u.key).toBe(false);
     }
+    expect(REST9.tagHeld.freed).toContain("B869 (2)");
+    expect(units.filter((x) => !x.held.length && x.keep.some((id) => REST9.tagHeld.ids.includes(id))).length).toBeGreaterThan(0);
     expect(Math.max(...units.map((x) => x.characters))).toBeLessThanOrEqual(now.config.elevenlabs.dialogueMaxCharacters);
   });
 
   it("the table of plays was made on this tree's script", () => {
     const { createHash } = require("node:crypto") as typeof import("node:crypto");
-    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(readFileSync(join(root, "script/lines.json"))).digest("hex"));
+    // The lead's mail B778 (1), Dec 5, 2026, 7:57 AM MT: the tags of D2.99 and D2.101 lost their clause ("[flat, that's
+    // the whole answer]" is "[flat, curt]", "[flat, that was the name]" is "[flat, matter-of-fact]"), and `v4` with
+    // them; `spoken`, `how` and every other field stand. No night reads a tag, so the joiner's table stands: it was
+    // made on this tree's script but for those four strings, which are put back here before the script is hashed.
+    const script = readFileSync(join(root, "script/lines.json"), "utf8");
+    const back: [string, string][] = [
+      ['  "tag": "[flat, curt]",', '  "tag": "[flat, that\'s the whole answer]",'],
+      ['  "v4": "[flat, curt] Big."', '  "v4": "[flat, that\'s the whole answer] Big."'],
+      ['  "tag": "[flat, matter-of-fact]",', '  "tag": "[flat, that was the name]",'],
+      ['  "v4": "[flat, matter-of-fact] Dog."', '  "v4": "[flat, that was the name] Dog."'],
+    ];
+    // The lead's mails B827 (3) and B846 (3), Dec 5, 2026: 33 rows more got a shorter tag, `tag` and `v4` only
+    // (pipeline/sound/rest/shorter-tags.json holds old and new of each). They are put back the same way.
+    const shorter = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/shorter-tags.json"), "utf8")) as { rows: { id: string; before: string; after: string; v4Before: string; v4After: string }[] };
+    expect(shorter.rows).toHaveLength(33);
+    for (const r of shorter.rows) {
+      back.push([`  "tag": ${JSON.stringify(r.after)},`, `  "tag": ${JSON.stringify(r.before)},`]);
+      back.push([`  "v4": ${JSON.stringify(r.v4After)}`, `  "v4": ${JSON.stringify(r.v4Before)}`]);
+    }
+    let before = script;
+    for (const [is, was] of back) {
+      expect(before.split(is).length - 1, is).toBe(1);
+      before = before.replace(is, () => was);
+    }
+    expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(before).digest("hex"));
     expect(now.table.rows).toHaveLength(now.lines.length);
   });
 
@@ -260,7 +296,8 @@ describe("the plan on the real files", () => {
     // head in his order; after them the order goes down by plays for each credit, as before.
     const head = units.filter((u) => (u as Unit & { first: number | null }).first !== null).length;
     expect(units.slice(head).every((u) => (u as Unit & { first: number | null }).first === null)).toBe(true);
-    for (let i = head + 1; i < units.length; i++) expect(units[i].place).toBeLessThanOrEqual(units[i - 1].place + 1e-12);
+    // The lead's mail B766 (2), Dec 5, 2026: by the unit's own plays a night for each credit of its call, not by its most played row's.
+    for (let i = head + 1; i < units.length; i++) expect(units[i].perCredit).toBeLessThanOrEqual(units[i - 1].perCredit + 1e-12);
     const w = restWalk(units, REST9.ceiling, 0);
     expect(w.credits).toBeLessThanOrEqual(REST9.ceiling);
     // Nothing that no night speaks is bought, but the rows the lead ordered first (the bodies laugh to them).
@@ -307,5 +344,37 @@ describe("a scene left with only rows that have no word and were named in its ta
     const two = make({ voiced: new Set(["D1.01"]), namedInScene: ["D1.03"] });
     expect(two.find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
     expect(make({ voiced: new Set(["D1.01", "D1.02"]) }).find((x) => x.key === "rest.D1.m01")!.held).toEqual([]);
+  });
+});
+
+describe("a second take's words and its one line of why stand in the plan's row (the lead's mail B676 (4))", () => {
+  const lines = [
+    { id: "C10.12", spoken: "You're closest to the floor; kid.", text: "You're closest to the floor; kid." },
+    { id: "C10.r01", spoken: "", text: "a snort" },
+  ];
+  const unit = { key: "rest.C10.m04", ids: ["C10.12", "C10.r01"] };
+  const why = secondWhy({ unit, missed: "the words heard in each cut file are the row's own words; check not passed", lines });
+
+  it("names the check missed, the rule, every row's words as they are sent, and says the words are not new", () => {
+    expect(why.startsWith("failed check, the words heard in each cut file are the row's own words")).toBe(true);
+    expect(why).toContain(SECOND_WHY9.rule);
+    expect(why).toContain("C10.12 You're closest to the floor, kid.");
+    expect(why).toContain("C10.r01 [a snort] ...");
+    expect(why).toContain("one more draw of the same words");
+  });
+
+  it("holds no phrase by which a tool reads a verdict off a note, no semicolon inside the words, and no double quote", () => {
+    expect(why).not.toMatch(/checks passed|check not passed/);
+    expect(why).not.toContain('"');
+    expect(why.split(";")).toHaveLength(1);
+  });
+
+  it("the guard puts it whole in the second take's ledger note, which still begins as every remake's does", () => {
+    const u = { key: "A1.01", how: "line", ids: ["A1.01"], keep: ["A1.01"], credits: 10, held: [], plays: 1, place: 1, first: null };
+    const row = { row_id: "A1.01", kind: "voice", credits_charged: "10", planned_credits: "10", note: `${REST9.reason}: take 1 of 1; check not passed: x` };
+    const g = rest9Guard([row], u as never, [u] as never, 10, { second: why });
+    expect(g.ok).toBe(true);
+    expect(g.note!.startsWith("remake of take 1 of 1: failed check, ")).toBe(true);
+    expect(g.note).toContain(why);
   });
 });

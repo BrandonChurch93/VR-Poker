@@ -1,0 +1,179 @@
+{
+ "id": "D2.38",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m02",
+ "take": "rest.D2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[laughing through it] [starts laughing] She threw you out?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m02.take1.wav",
+  "start": 26.54,
+  "end": 28.99
+ },
+ "seconds": 2.45,
+ "words": {
+  "start": 1.359,
+  "end": 2.513
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.205,
+   "end": 1.205
+  },
+  {
+   "c": " ",
+   "start": 1.205,
+   "end": 1.205
+  },
+  {
+   "c": "S",
+   "start": 1.205,
+   "end": 1.225
+  },
+  {
+   "c": "h",
+   "start": 1.225,
+   "end": 1.285
+  },
+  {
+   "c": "e",
+   "start": 1.285,
+   "end": 1.325
+  },
+  {
+   "c": " ",
+   "start": 1.325,
+   "end": 1.446
+  },
+  {
+   "c": "t",
+   "start": 1.446,
+   "end": 1.466
+  },
+  {
+   "c": "h",
+   "start": 1.466,
+   "end": 1.526
+  },
+  {
+   "c": "r",
+   "start": 1.526,
+   "end": 1.647
+  },
+  {
+   "c": "e",
+   "start": 1.647,
+   "end": 1.667
+  },
+  {
+   "c": "w",
+   "start": 1.667,
+   "end": 1.687
+  },
+  {
+   "c": " ",
+   "start": 1.687,
+   "end": 1.787
+  },
+  {
+   "c": "y",
+   "start": 1.787,
+   "end": 1.848
+  },
+  {
+   "c": "o",
+   "start": 1.848,
+   "end": 1.868
+  },
+  {
+   "c": "u",
+   "start": 1.868,
+   "end": 1.908
+  },
+  {
+   "c": " ",
+   "start": 1.908,
+   "end": 2.129
+  },
+  {
+   "c": "o",
+   "start": 2.129,
+   "end": 2.149
+  },
+  {
+   "c": "u",
+   "start": 2.149,
+   "end": 2.209
+  },
+  {
+   "c": "t",
+   "start": 2.209,
+   "end": 2.309
+  },
+  {
+   "c": "?",
+   "start": 2.309,
+   "end": 2.309
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "She",
+   "start": 1.205,
+   "end": 1.325
+  },
+  {
+   "w": "threw",
+   "start": 1.446,
+   "end": 1.687
+  },
+  {
+   "w": "you",
+   "start": 1.787,
+   "end": 1.908
+  },
+  {
+   "w": "out?",
+   "start": 2.129,
+   "end": 2.309
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0a4729da896784ca",
+  "sound": {
+   "from": 0.03,
+   "to": 2.39
+  },
+  "firstWordAfterSound": 1.175,
+  "movedBy": {
+   "start": {
+    "w": "She",
+    "by": 0.154,
+    "timing": 1.359,
+    "tool": 1.205
+   },
+   "end": {
+    "w": "out?",
+    "by": 0.197,
+    "timing": 2.506,
+    "tool": 2.309
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "out?"
+  ]
+ }
+}

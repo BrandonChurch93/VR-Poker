@@ -1,0 +1,118 @@
+{
+ "renderedFrom": {
+  "commit": "ffe1bcd69e1740fa4c68d38baa2409a93e66aaec",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of 555317b804293251a47a83b4367ba934de1fa1fe drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2889276,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: before; bottom: after; same camera, face and light",
+ "caption": "top: rough file of 555317b8, mean level of the whole half 74.99, of the head's pixels 79.57; bottom: rough file of ffe1bcd6, mean level of the whole half 75.72, of the head's pixels 80.64",
+ "meanLevels": {
+  "topWholeHalf": 74.99,
+  "bottomWholeHalf": 75.72,
+  "topHeadPixels": 79.57,
+  "bottomHeadPixels": 80.64
+ },
+ "angleToFilmsShadedNormalDeg": {
+  "before": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 1.9,
+   "mean": 3.33,
+   "p90": 7.15,
+   "p99": 24.22
+  },
+  "after": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.51,
+   "mean": 1.07,
+   "p90": 1.62,
+   "p99": 11.69
+  }
+ },
+ "outline": {
+  "roughBeforeVsAfterPixelsThatDiffer": 0,
+  "overlapWithFilmBefore": 0.99831,
+  "overlapWithFilmAfter": 0.99831,
+  "headPixelsBefore": 635627,
+  "headPixelsAfter": 635627
+ },
+ "roughNormalPicture": {
+  "size": 1024,
+  "texelsOfSkin": 452927,
+  "texelsBaked": 452881,
+  "texelsLeftFlat": {
+   "noFilmSkinWithin4Mm": 46,
+   "frameWithoutArea": 0,
+   "over84Degrees": 10
+  },
+  "found": {
+   "rayOutward": 258920,
+   "rayInward": 193951,
+   "nearestPlace": 10
+  },
+  "trianglesOfSkin": 7235,
+  "trianglesLeftOutAsSwept": 0,
+  "trianglesTheWrongWayRound": 1119,
+  "shareOfOutwardSkinAreaWhoseTexelsAnotherTriangleOwns": 0.053,
+  "turnFromRoughsOwnNormalDeg": {
+   "median": 1.28,
+   "p90": 6.12,
+   "p99": 20.13
+  },
+  "errorAfter8BitsDeg": {
+   "median": 0.153,
+   "p99": 0.304
+  },
+  "filmDetailPictureRead": true,
+  "settings": {
+   "file": "rough_skin_normal.png",
+   "flatFile": "rough_flat_normal.png",
+   "colourFile": "skin_colour_q88.jpg",
+   "uvMap": "UVMap2",
+   "size": 1024,
+   "centreM": [
+    0.0,
+    0.09,
+    0.0
+   ],
+   "linearToDeg": 130.0,
+   "linearShare": 0.44,
+   "rim": 0.49,
+   "flatUv": [
+    0.03,
+    0.03
+   ],
+   "reachMm": 4.0,
+   "minAgree": 0.2,
+   "longestEdgeUv": 0.2,
+   "borderPx": 8
+  },
+  "bakedOnTheFilesOwnPointsNormalsAndUnwrapping": true
+ },
+ "picture": "ffe1bcd6_rough_in_the_games_scene_from_the_seat_x3_rest_lamp_on_top_file_of_555317b8_bottom_file_of_ffe1bcd6.png",
+ "sha256": "52c586caa3e1a6e138d26082f6f0b6ed8aa5c83a0a9767a4dff6de17e1a8d34e"
+}

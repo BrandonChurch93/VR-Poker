@@ -1,0 +1,42 @@
+{
+ "renderedFrom": {
+  "commit": "058764165f096b344a9c5443a30605992d6c60f9",
+  "changes": 0,
+  "how": "finish_head.py then export_head.py render, Cycles on CPU, 32 samples, film tier"
+ },
+ "middlePanel": "none: one panel only, this commit",
+ "filmBytes": 9123748,
+ "light": "the accepted front proof light (rule 41bbe44c, lamp 5a4af028)",
+ "frame": {
+  "view": "threequarter",
+  "centreM": [
+   0.0,
+   0.02,
+   -0.045
+  ],
+  "heightM": 0.548384,
+  "direction": [
+   0.62,
+   -0.78,
+   0.06
+  ],
+  "weights": {
+   "eyeLookDownLeft": 0.12,
+   "eyeLookDownRight": 0.12,
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "mouthFrownLeft": 0.25,
+   "mouthFrownRight": 0.3,
+   "browOuterUpLeft": 0.25,
+   "vince_toothpickBite": 0.5
+  },
+  "size": [
+   1200,
+   896
+  ],
+  "eyeLineRow": 374.4748789169633,
+  "samples": 32,
+  "lampWattsShare": 1.0
+ },
+ "picture": "0651utc_05876416_eyes_from_three_quarters_this_commit_x2.png"
+}
