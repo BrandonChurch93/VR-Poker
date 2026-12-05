@@ -16846,6 +16846,39 @@
     ]
    }
   },
+  "D5.08a": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D5.08a",
+     "seconds": 1.17,
+     "loop": null,
+     "lufs": -24.4,
+     "peakDb": -11.1,
+     "index": 0,
+     "id": "D5.08a",
+     "take": 1,
+     "source": "audio/voice/cuts/D5.08a.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.05
+    },
+    "firstWordAfterSound": 0.273,
+    "words": [
+     {
+      "w": "Sorry.",
+      "start": 0.303,
+      "end": 0.726
+     }
+    ]
+   }
+  },
   "E1.01": {
    "kind": "line",
    "pieces": [
@@ -21712,6 +21745,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 0.83 s, the file sounds from 0.03 s, 0.8 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D5.08a",
+   "id": "D5.08a",
+   "piece": "D5.08a",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Sorry.\" starts at 0.303 s, the file sounds from 0.03 s, 0.273 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -67534,6 +67576,91 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Kid,\" starts at 0.83 s, the file sounds from 0.03 s, 0.8 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "D5.08a",
+    "piece": "D5.08a",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/D5.08a.wav",
+    "gainDb": 0,
+    "seconds": 1.17,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.05
+     },
+     "firstWordAfterSound": 0.273,
+     "movedBy": {
+      "start": {
+       "w": "Sorry.",
+       "by": 0.384,
+       "timing": 0.687,
+       "tool": 0.303
+      },
+      "end": {
+       "w": "Sorry.",
+       "by": 0.094,
+       "timing": 0.82,
+       "tool": 0.726
+      }
+     },
+     "words": [
+      {
+       "w": "Sorry.",
+       "start": 0.303,
+       "end": 0.726
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D5.08a.ogg",
+      "bytes": 9029,
+      "sha256": "96254cbbdf405c9c",
+      "seconds": 1.17,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -11.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.170 s on disk against 1.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -11.1 dB against -10.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.2 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      },
+      "lufs": -24.4,
+      "timing": "public/audio/opus/voice/D5.08a.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D5.08a.mp3",
+      "bytes": 9812,
+      "sha256": "ff2d4242ee8104d1",
+      "seconds": 1.17,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -10.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 56160 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.170 s on disk against 1.170 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -10.2 dB against -10.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -24.2,
+      "timing": "public/audio/mp3/voice/D5.08a.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Sorry.\" starts at 0.303 s, the file sounds from 0.03 s, 0.273 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

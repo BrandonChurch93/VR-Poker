@@ -39822,6 +39822,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:09 AM MT",
    "file": "out/work/sound/rest-cuts/rest.E9.m02.take1/E9.05.wav"
+  },
+  "56e221e19cc8577cd1cd6df5a4cda731ea45560d62c8d8621ae0695d0ca2d3f6:small.en": {
+   "text": "Sorry.",
+   "words": [
+    {
+     "w": "Sorry.",
+     "start": 0,
+     "end": 0.72,
+     "p": 0.824
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:10 AM MT",
+   "file": "audio/voice/source/D5.08a.take1.wav"
+  },
+  "3620c96da1da683b332fa26f11f76f551372dd4cb7c54b25c7ebf719f3ac3842:small.en": {
+   "text": "Sorry.",
+   "words": [
+    {
+     "w": "Sorry.",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.849
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:10 AM MT",
+   "file": "out/work/sound/rest-cuts/D5.08a.take1/D5.08a.wav"
   }
  },
  "rows": {
@@ -54757,6 +54785,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:09 AM MT"
+  },
+  "D5.08a": {
+   "id": "D5.08a",
+   "piece": "rest9",
+   "take": "D5.08a.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Sorry.",
+   "cut": {
+    "file": "audio/voice/source/D5.08a.take1.wav",
+    "start": 0.06,
+    "end": 1.23
+   },
+   "sha256": "3620c96da1da683b",
+   "first": {
+    "model": "small.en",
+    "heard": "Sorry.",
+    "pass": true,
+    "want": [
+     "sorry"
+    ],
+    "got": [
+     "sorry"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:10 AM MT"
   }
  }
 }
