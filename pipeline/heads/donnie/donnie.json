@@ -690,7 +690,14 @@
      "cornerInsetMm": 2,
      "turnOverColumns": 5,
      "tipTurnShare": 0.3,
-     "tipTurnOverColumns": 8
+     "tipTurnOverColumns": 8,
+     "stuck": {
+      "share": 1.0,
+      "noneUnderMouthLineMm": -6,
+      "wholeOverMouthLineMm": 2,
+      "endRowPower": 1.0,
+      "endShare": 0.6
+     }
     }
    },
    "roundCornersMm": 4.0,

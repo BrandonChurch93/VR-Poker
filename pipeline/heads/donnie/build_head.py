@@ -1463,6 +1463,19 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
             for c in range(nu):
                 hair_root[base + c * nv + np.arange(nv)] = base + c * nv + rrow if c <= c_last else base + c_last * nv + np.arange(nv)
             hair_cols.append((base, c_last))
+    stuck = None
+    if "hairs" in f and "stuck" in f["hairs"]:
+        st = f["hairs"]["stuck"]
+        # stuck: clay pressed on the lip goes with the skin under it, point by point, by `share`; the rest of the way
+        # it is the stiff hair. Over the lip (the columns that have their own roots) that holds for every row. In the
+        # columns of the end, past the last root, it holds, by `endShare`, only at the piece's lower edge (the side of the end
+        # next the mouth) and not at all from the root row up, so the end's outer side still hangs from the lip as one
+        # stiff length while its inner side keeps to the skin by the mouth's corner. Under the mouth's line the
+        # share dies away: there the end hangs free of the skin beneath it, which drops with the jaw.
+        low = smooth01((under[:, 2] - D["mouthLineMm"] - st["noneUnderMouthLineMm"]) / (st["wholeOverMouthLineMm"] - st["noneUnderMouthLineMm"]))
+        up_ = np.linspace(-1, 1, nv)[np.arange(len(V)) % nv] * np.where(np.arange(len(V)) // per == 0, 1.0, -1.0)
+        stuck = st["share"] * low
+        stuck_end = st.get("endShare", 1.0) * stuck * smooth01((f["hairs"]["rootUp"] - up_) / (f["hairs"]["rootUp"] + 1.0)) ** st.get("endRowPower", 1.0)
     out = {}
     for name, d in core["shapes"].items():
         g = (d[tri] * w[:, :, None]).sum(1)
@@ -1497,6 +1510,8 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
                     R = Vt.T @ np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]) @ U.T
                     k = base + c * nv + np.arange(nv)
                     o[k] = g[hair_root[k]] + (V[k] - V[hair_root[k]]) @ R.T - (V[k] - V[hair_root[k]])
+                    if stuck is not None:
+                        o[k] = o[k] + stuck[k][:, None] * (g[k] - o[k])
                 k = base + np.arange((c_last + 1) * nv, per)
                 if "tipTurnShare" in f["hairs"]:
                     # the end that hangs past the corner: it goes with the root of the last column on the lip and takes
@@ -1512,6 +1527,8 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
                         o[k[m_]] = g[r0] + rel[m_] @ turn_of(rv * s_).T - rel[m_]
                 else:
                     o[k] = o[hair_root[k]] + so[k] - so[hair_root[k]]
+                if stuck is not None:
+                    o[k] = o[k] + stuck_end[k][:, None] * (g[k] - o[k])
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o
