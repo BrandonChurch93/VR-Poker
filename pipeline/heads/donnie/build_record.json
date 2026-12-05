@@ -177,17 +177,23 @@
     "shareKept": 1.0
    }
   },
-  "skinPointsInsideTheLipsPaintedDark": 485
+  "mouthDrawnInFrontOfTheBodysNeck": {
+   "backWallWasAtYMm": 101.1,
+   "backWallNowAtYMm": 18.9,
+   "neckFrontAtYMm": 22
+  },
+  "skinPointsInsideTheLipsPaintedDark": 485,
+  "gumPointsPaintedAsTheDarkSocket": 694
  },
  "names": 67,
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 8927884,
+  "bytes": 8933340,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
    "teeth_lower": 792,
-   "gums": 1141,
+   "gums": 1186,
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
@@ -1275,12 +1281,12 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2829632,
+  "bytes": 2822236,
   "blenderPoints": {
    "head": 4789,
    "teeth_upper": 293,
    "teeth_lower": 292,
-   "gums": 594,
+   "gums": 642,
    "brow_R": 60,
    "brow_L": 60,
    "mustache": 160,

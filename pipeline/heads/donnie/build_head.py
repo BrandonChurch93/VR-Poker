@@ -641,6 +641,26 @@ def build_core(T):
     names = templates.shape_names(CFG, "Donnie")
     shapes = {n: shapes[n] for n in names}
     fitted["lipsCarriedOffTeeth"] = lips.report
+    # the body's neck (not this file's) stands up inside the head as a column whose front is nb["neckFrontAtYMm"]
+    # behind the eye line's origin at the height of the mouth; anything of the mouth behind that would show the
+    # neck's skin through the open lips. Everything inside the mouth is therefore drawn in, in depth only, so its
+    # back wall ends in front of the column: y' = from + reach * (1 - exp(-(y - from) / reach)) behind `from`.
+    nb = D["mouthDepth"]
+    inn = np.isin(part_k, ["teeth_upper", "teeth_lower", "gums", "tongue", "mouth_interior"])
+    def drawn_in(Q):
+        Q = Q.copy()
+        y = Q[inn, 1]
+        b = y > nb["fromYMm"]
+        y[b] = nb["fromYMm"] + nb["reachMm"] * (1 - np.exp(-(y[b] - nb["fromYMm"]) / nb["reachMm"]))
+        Q[inn, 1] = y
+        return Q
+    P0 = P
+    P = drawn_in(P0)
+    for nm in list(shapes):
+        if np.abs(shapes[nm][inn]).max() > 0:
+            shapes[nm] = (drawn_in(P0 + shapes[nm]) - P).astype(shapes[nm].dtype)
+    fitted["mouthDrawnInFrontOfTheBodysNeck"] = dict(backWallWasAtYMm=round(float(P0[inn, 1].max()), 1), backWallNowAtYMm=round(float(P[inn, 1].max()), 1),
+                                                     neckFrontAtYMm=nb["neckFrontAtYMm"])
     return dict(P=P, polys=polys, part=part_k, shapes=shapes, eyeC=eyeC, fitted=fitted, names=names)
 
 
@@ -674,6 +694,15 @@ def skin_colours(core):
             C[i] = C[i] * (1 - w) + dark * w
             n_in += w > 0.5
     core["fitted"]["skinPointsInsideTheLipsPaintedDark"] = int(n_in)
+    # the template's gums carry the whole socket of the mouth (roof, back wall, sides). Only the band that holds the
+    # teeth is gum; the rest is the dark inside of the mouth.
+    so = D["mouthSocket"]
+    gm = np.where(part == "gums")[0]
+    th = P[np.isin(part, ["teeth_upper", "teeth_lower"])]
+    dist = np.sqrt(((P[gm][:, None, :] - th[None, ::so["everyNthToothPoint"], :]) ** 2).sum(2)).min(1)
+    w = smooth01((dist - so["gumBandMm"]) / so["fadeMm"])
+    C[gm] = C[gm] * (1 - w[:, None]) + np.array(COL[so["colour"]])[None] * w[:, None]
+    core["fitted"]["gumPointsPaintedAsTheDarkSocket"] = int((w > 0.5).sum())
     return C
 
 

@@ -2154,5 +2154,18 @@
   "withinMm": 45,
   "fromMm": 0.6,
   "overMm": 2.5
+ },
+ "mouthSocket": {
+  "note": "points of the gums part farther than gumBandMm from any tooth are the socket of the mouth and are painted `colour` over fadeMm; the tongue keeps its own colour",
+  "colour": "mouth",
+  "gumBandMm": 5.0,
+  "fadeMm": 6.0,
+  "everyNthToothPoint": 3
+ },
+ "mouthDepth": {
+  "note": "MEASURED on public/assets/men/donnie-body.film.glb (donnie_skin), in the head's frame with the head's own step applied: the neck is a column x -78..78 mm whose front stands at y +22 mm from 75 to 150 mm under the eye line and +11 mm below that; its top is 75 mm under the eye line, 16 mm above the mouth line. The mouth's own back wall stood at y +101 mm, so the neck's front showed through the open lips as a skin-coloured wall. The mouth (teeth, gums, tongue, lining) is drawn in to end in front of it; the body is not touched.",
+  "neckFrontAtYMm": 22,
+  "fromYMm": 0.0,
+  "reachMm": 19.0
  }
 }
