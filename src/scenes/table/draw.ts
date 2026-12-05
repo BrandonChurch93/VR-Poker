@@ -757,7 +757,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     (() => {
       const pw = rankingTex.widthM * rankingShrink;
       const ph = rankingTex.heightM * rankingShrink;
-      const geo = new THREE.PlaneGeometry(pw, ph, 8, 10);
+      // The words unit (6c47a435, B431 4): the rough tier's face is 2 by 2 (8 triangles, the mark is 16); the film tier keeps the 8 by 10 dog-ear mesh.
+      const geo = new THREE.PlaneGeometry(pw, ph, stage.tier === "rough" ? 2 : 8, stage.tier === "rough" ? 2 : 10);
       // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
       const pos = geo.getAttribute("position");
       const hw = pw / 2;

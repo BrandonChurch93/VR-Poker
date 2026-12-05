@@ -236,6 +236,7 @@ export class RoughUnlitWordsBatch {
       depthTest: false,
       toneMapped: false,
       side: THREE.DoubleSide,
+      forceSinglePass: true,
     });
     const mesh = new THREE.Mesh(this.geometry, this.material);
     mesh.name = "ui.words.rough.unlit";
