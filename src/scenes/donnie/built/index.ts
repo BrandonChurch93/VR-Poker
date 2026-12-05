@@ -79,8 +79,13 @@ export const builtDonnie =
       console.error(why);
       return asBefore(why);
     }
-    const { seatDonnie } = await import("./man");
+    const { seatDonnie, reachDonnie } = await import("./man");
     seatDonnie(man, ctx.config);
+    // His right hand's reach to his stacks, and its steps given to the table (the lead's B795 (1)): a stack of
+    // his goes to the pot from the tick his hand is at it, with the hand.
+    const reach = reachDonnie(man, ctx.config);
+    const { registerReach } = await import("../../men/reach");
+    const unregister = reach ? registerReach(reach) : null;
     stage.root.add(man.root);
     state.drawn = "built";
     state.why = `body ${files.body}${files.head ? `, head ${files.head}` : " (stand-in head)"}`;
@@ -91,6 +96,7 @@ export const builtDonnie =
         man.drawAt(world, frame.tick);
       },
       dispose() {
+        unregister?.();
         man.dispose();
         if (state.man === man) {
           state.man = null;
