@@ -549,22 +549,24 @@ def body(P):
     return g0 - np.log(np.exp(-KJ * (G - g0)).sum(0)) / KJ
 
 
+def body_grad(P, eps=1e-4):
+    return np.c_[body(P + [eps, 0, 0]) - body(P - [eps, 0, 0]), body(P + [0, eps, 0]) - body(P - [0, eps, 0]), body(P + [0, 0, eps]) - body(P - [0, 0, eps])] / (2 * eps)
+
+
 def onto_body(idx, pull):
     """idx: points. A point inside the body goes out on to it (by its back_gate: the cheek takes over at the box's back
-    edge, which without it cut the wing off square); a point outside comes in by its share pull (0..1). Each moves along
-    the line from the balls' middles, the nearest ball's counting most. Returns how many went out, how many came in."""
-    P = V[idx]; G = gauges(P)
-    w = np.exp(-KJ * (G - G.min(0))); w /= w.sum(0)
-    C = sum(w[i][:, None] * BALLS[i][0][None, :] for i in range(len(BALLS)))
-    D = P - C
-    lo = np.full(len(idx), 1e-3); hi = np.full(len(idx), 60.0)
-    for _ in range(40):
-        t = 0.5 * (lo + hi)
-        inside = body(C + D * t[:, None]) < 1.0
-        lo = np.where(inside, t, lo); hi = np.where(inside, hi, t)
-    t = 0.5 * (lo + hi)
-    V[idx] = C + D * (1.0 + (t - 1.0) * np.where(t > 1.0, back_gate(idx), pull))[:, None]
-    return int((t > 1.0).sum()), int(((t < 1.0) & (pull > 0.5)).sum())
+    edge, which without it cut the wing off square); a point outside comes in by its share pull (0..1). Each moves the
+    way the body's gauge climbs fastest, step by step. (Moved along a line from the balls' middles instead, the points
+    at a seam crossed each other: MEASURED Dec 5, a flap either side of the tip.) Returns how many went out, how many in."""
+    P0 = V[idx].copy(); P = P0.copy()
+    h0 = body(P0)
+    for _ in range(NZ["bodySteps"]):
+        g = body_grad(P)
+        step = (1.0 - body(P))[:, None] * g / np.maximum((g * g).sum(1), 1e-12)[:, None]
+        ln = np.linalg.norm(step, axis=1)
+        P += step * np.minimum(1.0, 0.004 / np.maximum(ln, 1e-12))[:, None]      # no step longer than 4 mm
+    V[idx] = P0 + (P - P0) * np.where(h0 < 1.0, back_gate(idx), pull)[:, None]
+    return int((h0 < 1.0).sum()), int(((h0 > 1.0) & (pull > 0.5)).sum())
 
 
 # what is drawn in on to the body: the template's wing wall, which stands 2 to 4 mm outside the ball from the cheek
