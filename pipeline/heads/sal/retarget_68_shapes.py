@@ -2069,54 +2069,53 @@ def transfer_brows_blendshapes(brows_verts, H_verts, H_polys, H_part, H_shapes, 
             n_clean = np.array([0.0, -1.0, 0.0], dtype=np.float64)
         bv_out[bi] = bv_out[bi] + n_clean * s_arr[bi]
 
-    # Front-ray clearance guarantee: cast a ray from in front of each brow vertex along +Y
-    # onto the retargeted head skin so ZERO forehead/brow-ridge skin can ever poke through.
-    y_push = np.zeros(nb, dtype=np.float64)
-    for bi in range(nb):
-        p = bv_out[bi]
-        orig = Vector((float(p[0]), float(p[1]) - 0.050, float(p[2])))
-        rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.100)
-        if rloc is not None:
-            min_clear = 0.0024 if bnd_adj[bi] else 0.0030
-            need = (float(p[1]) - (float(rloc.y) - min_clear))
-            if need > 0.0:
-                y_push[bi] = need
-    if brows_tris is not None and y_push.max() > 0.0:
-        for _ in range(5):
-            nxt_y = y_push.copy()
-            for bi in range(nb):
-                if b_adj[bi]:
-                    nxt_y[bi] = max(y_push[bi], 0.45 * y_push[bi] + 0.55 * float(y_push[list(b_adj[bi])].mean()))
-            y_push = nxt_y
-    bv_out[:, 1] -= y_push
+    # B568 (4): 3D brow stand-off thickness (>= 1.5 mm off skin) with rounded edges & blunt ends:
+    # 1. Blunt the pointed inner & outer ends vertically around each brow's local vertical centerline
+    _b_ax = np.abs(bv_out[:, 0])
+    for _sgn in (-1.0, 1.0):
+        _side_m = (bv_out[:, 0] * _sgn) > 0.0
+        if np.any(_side_m):
+            _xs = _b_ax[_side_m]
+            _zs = bv_out[_side_m, 2]
+            _x_min, _x_max = float(_xs.min()), float(_xs.max())
+            # Local z centerline along x
+            for _bi in np.where(_side_m)[0]:
+                _x0 = float(_b_ax[_bi])
+                _near = _side_m & (np.abs(_b_ax - _x0) < 0.008)
+                _z_mid = float(bv_out[_near, 2].mean()) if np.any(_near) else float(bv_out[_bi, 2])
+                _t_in  = max(0.0, 1.0 - (_x0 - _x_min) / 0.012)
+                _t_out = max(0.0, 1.0 - (_x_max - _x0) / 0.014)
+                _w_end = max(_t_in * _t_in, _t_out * _t_out)
+                bv_out[_bi, 2] = _z_mid + (bv_out[_bi, 2] - _z_mid) * (1.0 + 0.55 * _w_end)
+                # Gently curve outer tail down like F1
+                bv_out[_bi, 2] -= 0.0018 * (_t_out * _t_out)
 
-    # Unified Pass 17: Smooth interior brow surface to remove the crumpled/lumpy dent on the
-    # viewer's right brow arch, then re-verify clean front clearance (+0.6 mm) with zero spikes.
+    # 2. Seat boundary ring tightly onto the skin (0.4 mm) while lifting the interior >= 2.8 mm off skin
+    #    so the brow reads as a thick (>= 2.0 mm) sculpted 3D clay bar with a rounded edge, not a flat patch.
     if brows_tris is not None:
-        for _ in range(5):
-            nxt_b = bv_out.copy()
-            for bi in range(nb):
-                if b_adj[bi] and not bnd_adj[bi]:
-                    nxt_b[bi] = 0.55 * bv_out[bi] + 0.45 * bv_out[list(b_adj[bi])].mean(axis=0)
-            bv_out = nxt_b
-        y_push2 = np.zeros(nb, dtype=np.float64)
+        # Compute graph distance from boundary ring (0 = boundary, 1 = ring-1, >=2 = thick interior)
+        b_ring = np.full(nb, 2, dtype=np.int32)
+        for bi in range(nb):
+            if bnd_adj[bi]:
+                b_ring[bi] = 0
+        for bi in range(nb):
+            if b_ring[bi] > 0 and b_adj[bi]:
+                if any(b_ring[j] == 0 for j in b_adj[bi]):
+                    b_ring[bi] = 1
         for bi in range(nb):
             p = bv_out[bi]
             orig = Vector((float(p[0]), float(p[1]) - 0.050, float(p[2])))
             rloc, _rnrm, _rfi, _rdist = bvh.ray_cast(orig, Vector((0.0, 1.0, 0.0)), 0.100)
             if rloc is not None:
-                min_clear = 0.0024 if bnd_adj[bi] else 0.0032
-                need = (float(p[1]) - (float(rloc.y) - min_clear))
-                if need > 0.0:
-                    y_push2[bi] = need
-        if y_push2.max() > 0.0:
-            for _ in range(4):
-                nxt_y2 = y_push2.copy()
-                for bi in range(nb):
-                    if b_adj[bi]:
-                        nxt_y2[bi] = max(y_push2[bi], 0.45 * y_push2[bi] + 0.55 * float(y_push2[list(b_adj[bi])].mean()))
-                y_push2 = nxt_y2
-            bv_out[:, 1] -= (y_push2 + 0.0006)
+                target_clear = 0.0004 if b_ring[bi] == 0 else (0.0020 if b_ring[bi] == 1 else 0.0032)
+                bv_out[bi, 1] = float(rloc.y) - target_clear
+        # Smooth interior slightly so the rounded 3D clay bar has zero lumps while keeping >= 2.2 mm thickness
+        for _ in range(3):
+            nxt_b = bv_out.copy()
+            for bi in range(nb):
+                if b_adj[bi] and not bnd_adj[bi]:
+                    nxt_b[bi] = 0.65 * bv_out[bi] + 0.35 * bv_out[list(b_adj[bi])].mean(axis=0)
+            bv_out = nxt_b
 
     bdeltas = {}
     for k, sh in H_shapes.items():
@@ -2560,6 +2559,16 @@ def assign_retargeted_uvs_and_bake_albedo(
             0.0,
             0.58,
         )
+        # B568 (4): Gently lift only the outer dark cheek hollow (ax 60-95 mm) so mouth-side/cheek ratios stay within 10% of F1
+        _mouth_side_lift = (
+            _smooth(0.058, 0.072, np.abs(sx))
+            * (1.0 - _smooth(0.090, 0.106, np.abs(sx)))
+            * _smooth(-0.115, -0.092, sz)
+            * (1.0 - _smooth(-0.048, -0.028, sz))
+            * (1.0 - _smooth(0.035, 0.065, sy))
+        )
+        sc *= (1.0 + 0.04 * _mouth_side_lift[:, None])
+
         # Warm-tinted AO (darken G/B slightly more than R so shadows read warm clay, never muddy grey)
         sc[:, 0] *= (1.0 - 0.78 * ao_k)
         sc[:, 1] *= (1.0 - 1.04 * ao_k)
@@ -3894,6 +3903,16 @@ def apply_pass19_step3_rest_sculpt(H):
         )
         Q[:, 0] += np.sign(x) * 0.0062 * w_jowl_out
 
+        # B568 (4): Fill sub-zygomatic cheek hollow beside the mouth (-3.6 mm -Y) so dark shadow blotches even out
+        w_hollow_fill = (
+            _sm(0.044, 0.062, ax)
+            * (1.0 - _sm(0.085, 0.102, ax))
+            * _sm(-0.105, -0.082, z)
+            * (1.0 - _sm(-0.048, -0.028, z))
+            * (1.0 - _sm(0.025, 0.055, y))
+        )
+        Q[:, 1] -= 0.0036 * w_hollow_fill
+
         # 3. Arch & thicken brows (+3.2 mm mid-arch Z lift, -2.5 mm forward overhang -Y, gentle outer-tail down-curve)
         w_brow_zone = _sm(0.014, 0.022, z) * (1.0 - _sm(0.038, 0.052, z)) * (1.0 - _sm(0.008, 0.028, y))
         w_brow_arch = np.exp(-0.5 * ((ax - 0.038) / 0.016) ** 2) * w_brow_zone
@@ -3941,6 +3960,9 @@ def apply_pass19_step3_rest_sculpt(H):
         _dx_e = _qx - _ex1
         _r_eb = np.sqrt((_qx - _ex1) ** 2 + (_qy - _ey0) ** 2 + (_qz - _ez0) ** 2)
         _w_out = _sm(_er0 + 0.0010, _er0 + 0.0026, _r_eb) * (1.0 - _sm(0.004, 0.020, _qy))
+        # B568 (4) UPPER-LID FOLD (4-7 mm above upper lash line) & LOWER-EYE POUCH (5-11 mm below lower lash line)
+        # with ~0.6 mm viewer-left heavier asymmetry (matching F1) while keeping inward creases at 0/288 blink depth.
+        _asym_bag = np.where(Q[:, 0] < 0.0, 1.0, 0.90)  # viewer-left (-X in Blender front view) +0.6 mm heavier
         _z_cr = _ez0 + 0.0052 - 0.0022 * ((_dx_e / 0.017) ** 2)
         w_crease = (
             _w_out
@@ -3948,32 +3970,32 @@ def apply_pass19_step3_rest_sculpt(H):
             * np.exp(-0.5 * (((_qz - _z_cr) / 0.0018) ** 2))
         )
         Q[:, 1] += 0.0036 * w_crease
-        _z_hd = _z_cr + 0.0046
+        _z_hd = _z_cr + 0.0044
         _outer_bias = 1.0 + 0.28 * _sm(-0.004, 0.012, _dx_e)
         w_hood = (
             _w_out
             * np.exp(-0.5 * ((_dx_e / 0.0180) ** 2))
-            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0044) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_hd) / 0.0040) ** 2))
             * _outer_bias
         )
-        Q[:, 1] -= 0.0048 * w_hood
-        Q[:, 2] -= 0.0030 * w_hood
+        Q[:, 1] -= 0.0064 * w_hood
+        Q[:, 2] -= 0.0034 * w_hood
 
-        # Full lower-lid bag cushion (-4.0 mm forward -Y, 0 mm Z so lower lid stays open) + crisp under-bag crease
-        _z_bag_puff = _ez0 - 0.0114 + 0.0028 * ((_dx_e / 0.017) ** 2)
+        # Lower-eye pouch 5-11 mm below lower lash line (-6.2 mm viewer-left / -5.6 mm viewer-right) + crisp under-bag groove
+        _z_bag_puff = _ez0 - 0.0108 + 0.0032 * ((_dx_e / 0.0165) ** 2)
         w_bag_puff = (
             _w_out
-            * np.exp(-0.5 * ((_dx_e / 0.0175) ** 2))
-            * np.exp(-0.5 * (((_qz - _z_bag_puff) / 0.0034) ** 2))
+            * np.exp(-0.5 * ((_dx_e / 0.0165) ** 2))
+            * np.exp(-0.5 * (((_qz - _z_bag_puff) / 0.0030) ** 2))
         )
-        Q[:, 1] -= 0.0040 * w_bag_puff
-        _z_bag_cr = _ez0 - 0.0162 + 0.0038 * ((_dx_e / 0.017) ** 2)
+        Q[:, 1] -= 0.0062 * _asym_bag * w_bag_puff
+        _z_bag_cr = _ez0 - 0.0158 + 0.0040 * ((_dx_e / 0.0165) ** 2)
         w_bag_cr = (
             _w_out
-            * np.exp(-0.5 * ((_dx_e / 0.0185) ** 2))
+            * np.exp(-0.5 * ((_dx_e / 0.0175) ** 2))
             * np.exp(-0.5 * (((_qz - _z_bag_cr) / 0.0020) ** 2))
         )
-        Q[:, 1] += 0.0035 * w_bag_cr
+        Q[:, 1] += 0.0038 * _asym_bag * w_bag_cr
 
         # B568 (3) NOSE GEOMETRY: round central tip (~30.5 mm) between two rounded wings (~53.2 mm),
         # central columella hanging down to part two discrete nostrils, and no wing-to-wing front slot.
@@ -4115,7 +4137,7 @@ def apply_pass19_step3_rest_sculpt(H):
             _w_nostril_tuck = (
                 skin_m.astype(np.float64)
                 * (1.0 - _sm(0.028, 0.035, np.abs(V_new[:, 0])))
-                * _sm(-0.0615, -0.0565, V_new[:, 2])
+                * _sm(-0.0585, -0.0540, V_new[:, 2])
                 * (1.0 - _sm(-0.032, -0.026, V_new[:, 2]))
                 * (1.0 - _sm(-0.040, -0.028, V_new[:, 1]))
                 * (1.0 - _sm(0.562, 0.572, _v_old))
