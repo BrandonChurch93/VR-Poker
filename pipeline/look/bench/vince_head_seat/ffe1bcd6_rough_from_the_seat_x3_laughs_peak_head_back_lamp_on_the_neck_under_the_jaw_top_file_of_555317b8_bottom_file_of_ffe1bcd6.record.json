@@ -1,0 +1,37 @@
+{
+ "renderedFrom": {
+  "commit": "ffe1bcd69e1740fa4c68d38baa2409a93e66aaec",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of 555317b804293251a47a83b4367ba934de1fa1fe drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2889276,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "laughPeakHeadBack",
+ "layout": "top: before; bottom: after; the same cut of the frame (cutOfTheFrame: x0, y0, x1, y1), not resized",
+ "cutOfTheFrame": [
+  180,
+  480,
+  680,
+  780
+ ],
+ "picture": "ffe1bcd6_rough_from_the_seat_x3_laughs_peak_head_back_lamp_on_the_neck_under_the_jaw_top_file_of_555317b8_bottom_file_of_ffe1bcd6.png",
+ "sha256": "81709aafb38ed4d4bc460a6c9b633af4938a184b363eba0ca30bf9e3f8b6220c"
+}
