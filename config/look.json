@@ -20,7 +20,7 @@
       "candelaPerBaked": 3.98,
       "reachM": 7,
       "sourceRadiusM": 0.03,
-      "shadowBias": -0.002,
+      "shadowBias": -0.0002,
       "shadowRadius": 1.5,
       "bounce": {
         "sky": "#ffe6c2",
