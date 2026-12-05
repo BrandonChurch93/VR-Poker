@@ -21,7 +21,13 @@ import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
 import { makeManSystem } from "../src/scenes/sal/puppet/system";
 import { servePoseAt, serveWayOf, stepBought } from "../src/scenes/table/bought";
 import { salLaysCardsDown, stepPaths } from "../src/scenes/table/cards";
-import { BOUGHT } from "../src/scenes/table/kinds";
+import { makeThing } from "../src/scenes/table/things";
+import { BOUGHT, kindOf, qTurn } from "../src/scenes/table/kinds";
+import { buildTable, disposeTable } from "../src/scenes/table/draw";
+import { system as tableSystem } from "../src/scenes/table/index";
+import { buildShopScene } from "../src/shop/draw3d";
+import { createHouseCardState } from "../src/shop/menu";
+import type { Stage } from "../src/core/world";
 import { TABLE } from "../src/scenes/table/layout";
 import { setTable } from "../src/scenes/table/setup";
 
@@ -459,4 +465,166 @@ describe.skipIf(!builtOnDisk("film"))("Sal's serve (B368 / B385 / B388)", () => 
     expect(sawThingInLastThird).toBe(true);
     expect(sawReturnToYou).toBe(true);
   });
+
+  it("7. through the whole serve, exactly 1 copy of the bought thing is drawn (shop's model at world.things pose) across all 18 kinds and both tiers (B408 #2)", async () => {
+    const items = Object.keys(BOUGHT);
+    expect(items.length).toBe(18);
+
+    const makeStage = (tier: "film" | "rough"): Stage => {
+      const scene = new THREE.Scene();
+      const root = new THREE.Group();
+      root.name = "test.stage";
+      scene.add(root);
+      const dummy = {
+        scene,
+        root,
+        tier,
+        lights: { group: new THREE.Group() },
+        standIn: (_part: string, o: THREE.Object3D) => o,
+      };
+      return dummy as unknown as Stage;
+    };
+
+    const countDrawnCopies = (stageRoot: THREE.Group, uid: string): { shop: number; table: number; shopPos: THREE.Vector3 | null } => {
+      let shop = 0;
+      let shopPos: THREE.Vector3 | null = null;
+      const shopGroup = stageRoot.getObjectByName("shop.scene");
+      if (shopGroup) {
+        const active = shopGroup.getObjectByName("shop.active.props");
+        if (active && active.visible) {
+          for (const child of active.children) {
+            if (!child.visible) continue;
+            if (child.userData?.boughtUid === uid || child.userData?.item) {
+              shop += 1;
+              shopPos = child.position.clone();
+            }
+          }
+        }
+        const legacySlide = shopGroup.getObjectByName("shop.serve.sliding");
+        if (legacySlide && legacySlide.visible) shop += 1;
+      }
+
+      let table = 0;
+      const tableGroup =
+        stageRoot.getObjectByName("table") ?? stageRoot.getObjectByName("table (stand-ins)");
+      expect(tableGroup, "table root must be mounted on stage").toBeDefined();
+      if (tableGroup) {
+        tableGroup.traverse((o) => {
+          if (!o.visible) return;
+          if (o instanceof THREE.InstancedMesh) {
+            const rows = o.userData?.rows as string[] | undefined;
+            if (Array.isArray(rows)) {
+              for (let i = 0; i < o.count; i++) {
+                const id = rows[i];
+                if (typeof id === "string" && (id === uid || id.startsWith(`${uid}.`) || id === `${uid} liquid`)) {
+                  table += 1;
+                }
+              }
+            }
+          } else if (o.name === uid || o.name.startsWith(`${uid}.`)) {
+            table += 1;
+          }
+        });
+      }
+      return { shop, table, shopPos };
+    };
+
+    let worstPoseErrM = 0;
+    let totalFramesChecked = 0;
+
+    for (const tier of ["film", "rough"] as const) {
+      const stage = makeStage(tier);
+      const { ctx: baseCtx } = makeServeWorld("glass", 71);
+      await buildTable(stage, baseCtx);
+      const shopDrawer = buildShopScene(stage, baseCtx, {
+        createCanvas: () => null,
+      });
+      const cardState = createHouseCardState();
+
+      for (let idx = 0; idx < items.length; idx++) {
+        const item = items[idx];
+        const { world, ctx, salSys } = makeServeWorld(item, 700 + idx);
+        // Lead correction to B408 #2: place non-bought table things sharing bought kinds (lighter, glass,
+        // whiskey_bottle, die) alongside the bought serve and assert they stay drawn by the table in every frame.
+        makeThing(world.things, "lighter", [-0.18, TABLE.feltY + 0.035, 0.25], { id: "table.own.lighter", owner: "You" });
+        makeThing(world.things, "die", [-0.12, TABLE.feltY + 0.008, 0.25], { id: "table.own.die", owner: "You" });
+        const ownBottle = world.things.list.find((t) => t && t.kind === "whiskey_bottle" && !t.data?.bought && t.where !== "away");
+        if (!ownBottle) {
+          makeThing(world.things, "whiskey_bottle", [-0.26, TABLE.feltY + 0.14, 0.22], { id: "table.own.bottle", owner: "You" });
+        }
+        const ownIds = [
+          "glass.Sal",
+          ownBottle ? ownBottle.id : "table.own.bottle",
+          "table.own.lighter",
+          "table.own.die",
+        ];
+        expect(ownIds.length).toBe(4);
+
+        const uid = `bought.${tier}.${item}`;
+        const slideStart = 20;
+        const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * ctx.clock.tickHz));
+        const serve: ShopServe = { uid, item, phase: "sliding", since: slideStart };
+
+        let sawVisibleFrame = false;
+        for (let tick = slideStart; tick <= slideStart + slideTicks + 5; tick++) {
+          const isPostRest = tick > slideStart + slideTicks;
+          const activeServe = isPostRest ? null : serve;
+          if (isPostRest && world.shop.bought.length === 0) {
+            world.shop.bought = [{ uid, item, tick: slideStart + slideTicks }];
+          }
+          stepServeTick(world, ctx, salSys, tick, activeServe);
+          const frame = {
+            tick,
+            next: world,
+            shutter: 0,
+            frame: tick,
+            seed: 700 + idx,
+            tier,
+            diagnostic: "none" as const,
+            captions: false,
+          };
+          tableSystem.draw?.(world, frame);
+          shopDrawer.draw(world, frame, cardState, 500);
+
+          // Non-bought table things (glass, bottle, lighter, die) must still be drawn by table in the same frame.
+          for (const ownId of ownIds) {
+            const ownCounts = countDrawnCopies(stage.root, ownId);
+            expect(ownCounts.table, `${tier}/${item} tick=${tick} non-bought ${ownId}`).toBeGreaterThanOrEqual(1);
+          }
+
+          const primary = world.things.list.find((t) => t && t.id === uid);
+          const visibleInWorld = Boolean(primary && primary.where !== "away");
+          const counts = countDrawnCopies(stage.root, uid);
+
+          if (visibleInWorld && primary) {
+            sawVisibleFrame = true;
+            totalFramesChecked += 1;
+            expect(counts.table, `${tier}/${item} tick=${tick} table copies`).toBe(0);
+            expect(counts.shop, `${tier}/${item} tick=${tick} shop copies`).toBe(1);
+            expect(counts.shop + counts.table, `${tier}/${item} tick=${tick} total copies`).toBe(1);
+            const halfH = kindOf(primary.kind).size[1] / 2;
+            const bottom = qTurn(primary.q, [0, -halfH, 0]);
+            const expectedPos = new THREE.Vector3(
+              primary.p[0] + bottom[0],
+              primary.p[1] + bottom[1],
+              primary.p[2] + bottom[2],
+            );
+            const err = counts.shopPos ? counts.shopPos.distanceTo(expectedPos) : 999;
+            worstPoseErrM = Math.max(worstPoseErrM, err);
+            expect(err, `${tier}/${item} tick=${tick} pose match`).toBeLessThanOrEqual(0.0005);
+          } else {
+            expect(counts.shop + counts.table, `${tier}/${item} tick=${tick} away copies`).toBe(0);
+          }
+        }
+        expect(sawVisibleFrame, `${tier}/${item} must be drawn during serve`).toBe(true);
+      }
+
+      shopDrawer.dispose();
+      disposeTable();
+    }
+
+    console.log(
+      `MEASURED B408 #2 single-copy serve: 18 kinds x 2 tiers, ${totalFramesChecked} visible frames checked, 1 copy on every frame, worst pose err = ${(worstPoseErrM * 1000).toFixed(4)} mm`,
+    );
+  }, 60000);
 });

@@ -6,6 +6,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Stage, World } from "../core/world";
 import { shell as roomShell } from "../scenes/room/index";
 import { SEATS, TABLE } from "../scenes/table/layout";
+import { hasKind, kindOf, qTurn } from "../scenes/table/kinds";
 import {
   applyHouseCardHoverHit,
   CARD_PALETTE,
@@ -23,7 +24,6 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { ACTIVE_PROP_SLOTS, buildShopPropMesh, disposeObject3D, type ActivePropSlot } from "./props3d";
 import { buildFlareFx } from "./flare3d";
-import { servePoseAt } from "./serve";
 
 export { ACTIVE_PROP_SLOTS, type ActivePropSlot };
 
@@ -1491,13 +1491,67 @@ export const buildShopScene = (
   };
 
   const syncActiveProps = (
+    world: Readonly<World>,
     safeBought: readonly { item: ShopItemId; tick: number }[],
     hideForBench: boolean,
+    useBenchSlots: boolean,
   ): void => {
     activePropsGroup.visible = !hideForBench;
     const activeKeys = new Set<string>();
     let spawnedAny = false;
+
+    // B408 #2: a bought thing is drawn once, by the shop's drawer, as the shop's model, at the pose of its
+    // entry in `world.things` (Sal's `servePoseAt` while the hand carries it, resting/moved pose after).
+    const worldBoughtByItem: Record<string, number> = Object.create(null);
+    const list = world.things?.list;
+    if (!useBenchSlots && Array.isArray(list)) {
+      const orders = new Map<string, { thing: (typeof list)[number]; item: ShopItemId }>();
+      const seenOrderUids = new Set<string>();
+      for (const t of list) {
+        if (!t || typeof t !== "object") continue;
+        const uid = typeof t.data?.bought === "string" && t.data.bought.length > 0 ? t.data.bought : null;
+        const item = typeof t.data?.item === "string" && t.data.item.length > 0 ? (t.data.item as ShopItemId) : null;
+        if (!uid || !item) continue;
+        if (!seenOrderUids.has(uid)) {
+          seenOrderUids.add(uid);
+          worldBoughtByItem[item] = (worldBoughtByItem[item] ?? 0) + 1;
+        }
+        if (t.where === "away") continue;
+        const prev = orders.get(uid);
+        if (!prev || t.id === uid) {
+          orders.set(uid, { thing: t, item });
+        }
+      }
+      for (const [uid, { thing: t, item }] of orders.entries()) {
+        const propKey = `world:${uid}:${item}`;
+        activeKeys.add(propKey);
+        let mesh = spawnedProps.get(propKey);
+        if (!mesh) {
+          mesh = buildShopPropMesh(item);
+          if (!mesh) continue;
+          mesh.userData.boughtUid = uid;
+          mesh.userData.item = item;
+          mesh.userData.thingId = t.id;
+          activePropsGroup.add(mesh);
+          spawnedProps.set(propKey, mesh);
+          spawnedAny = true;
+        }
+        const safeP = clampInRoomTuple3(t.p, [0, TABLE.feltY, 0]);
+        const safeQ = sanitizeQuaternionTuple4(t.q);
+        const halfH = hasKind(t.kind) ? kindOf(t.kind).size[1] / 2 : 0;
+        const bottom = qTurn(safeQ, [0, -halfH, 0]);
+        mesh.position.set(safeP[0] + bottom[0], safeP[1] + bottom[1], safeP[2] + bottom[2]);
+        mesh.quaternion.set(safeQ[0], safeQ[1], safeQ[2], safeQ[3]);
+        mesh.updateMatrixWorld(true);
+      }
+    }
+
+    // Fallback for shop-only tests / bench overrides where `world.things` does not hold the bought order.
     safeBought.slice(0, ACTIVE_PROP_SLOTS.length).forEach((entry, idx) => {
+      if (!useBenchSlots && (worldBoughtByItem[entry.item] ?? 0) > 0) {
+        worldBoughtByItem[entry.item] -= 1;
+        return;
+      }
       const propKey = `${entry.item}:${entry.tick}:${idx}`;
       activeKeys.add(propKey);
       if (!spawnedProps.has(propKey)) {
@@ -1525,38 +1579,6 @@ export const buildShopScene = (
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
   const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
-
-  // The thing Sal is sliding across the felt (world.shop.serve): one mesh, made when a slide of that thing is first
-  // drawn, placed from the world and the frame alone.
-  let serveMesh: THREE.Group | null = null;
-  let serveMeshItem: string | null = null;
-  const syncServe = (world: Readonly<World>, frame: FrameInfo | undefined, hideForBench: boolean): void => {
-    const serve = hideForBench ? null : world.shop?.serve;
-    const shutter = Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0;
-    const pose = servePoseAt(serve, Array.isArray(world.shop?.bought) ? world.shop.bought.length : 0, (Number.isFinite(world.tick) ? world.tick : 0) + shutter, cfg);
-    if (!pose || !serve) {
-      if (serveMesh) serveMesh.visible = false;
-      return;
-    }
-    if (serveMeshItem !== serve.item || !serveMesh) {
-      if (serveMesh) {
-        group.remove(serveMesh);
-        disposeObject3D(serveMesh);
-      }
-      serveMesh = buildShopPropMesh(serve.item as ShopItemId);
-      serveMeshItem = serve.item;
-      if (serveMesh) {
-        serveMesh.name = "shop.serve.sliding";
-        serveMesh.userData.item = serve.item;
-        group.add(serveMesh);
-      }
-    }
-    if (!serveMesh) return;
-    serveMesh.visible = true;
-    serveMesh.position.set(pose.x, TABLE.feltY, pose.z);
-    serveMesh.rotation.set(0, pose.yaw, 0);
-    serveMesh.updateMatrixWorld(true);
-  };
 
   return {
     group,
@@ -1604,8 +1626,7 @@ export const buildShopScene = (
         if (all18PropsItems) all18PropsItems.visible = isAll18;
         if (showBenchProps) propsGroup.updateMatrixWorld(true);
       }
-      syncActiveProps(activeBought, showBenchProps);
-      syncServe(world, _frame, showBenchProps);
+      syncActiveProps(world, activeBought, showBenchProps, Boolean(benchOverride?.bought));
       flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
 
       const hc = benchOverride?.cardPose
@@ -1728,8 +1749,6 @@ export const buildShopScene = (
         disposeObject3D(mesh);
       }
       spawnedProps.clear();
-      serveMesh = null;
-      serveMeshItem = null;
       flareFx.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

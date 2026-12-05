@@ -917,9 +917,12 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         }
       }
     }
+    const hasShopDrawer = stage.root.getObjectByName("shop.scene") !== undefined;
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
+      // B408 #2: when the shop's drawer is among the systems, it draws every bought thing once using its own model.
+      if (hasShopDrawer && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
       const override = salPropPoses.get(t.id);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
       const quat = sanitizeDrawQuat(override ? override.q : t.q);
