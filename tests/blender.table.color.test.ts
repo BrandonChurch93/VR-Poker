@@ -43,18 +43,18 @@ const PATCHES: PatchSpec[] = [
     authoredRgb: [56, 90, 71],
   },
   {
-    name: "table.film rail (#473a31)",
+    name: "table.film rail (#503836)",
     glb: "public/models/table/table.film.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [71, 58, 49],
+    authoredRgb: [80, 56, 54],
   },
   {
-    name: "table.rough rail (#473a31)",
+    name: "table.rough rail (#503836)",
     glb: "public/models/table/table.rough.glb",
     material: "table.rail.mat",
     uv: [0.10, 0.10, 0.90, 0.20],
-    authoredRgb: [71, 58, 49],
+    authoredRgb: [80, 56, 54],
   },
   // Props (film + rough)
   {
