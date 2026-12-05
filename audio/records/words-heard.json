@@ -65587,6 +65587,370 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 2:25 PM MT",
    "file": "out/work/sound/rest-cuts/B5.01.take1/B5.01.wav"
+  },
+  "e02871f452f8ab4389bf3d59b843865a7e57ae93180af46173edb9e1c2ec9a67:small.en": {
+   "text": "Halt through that! Halt through- No guy! Heh heh heh heh! Right off the head!",
+   "words": [
+    {
+     "w": "Halt",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.302
+    },
+    {
+     "w": "through",
+     "start": 0.28,
+     "end": 0.54,
+     "p": 0.85
+    },
+    {
+     "w": "that!",
+     "start": 0.54,
+     "end": 0.86,
+     "p": 0.973
+    },
+    {
+     "w": "Halt",
+     "start": 1.38,
+     "end": 1.44,
+     "p": 0.928
+    },
+    {
+     "w": "through",
+     "start": 1.44,
+     "end": 1.62,
+     "p": 0.793
+    },
+    {
+     "w": "-",
+     "start": 1.62,
+     "end": 2,
+     "p": 0.278
+    },
+    {
+     "w": "No",
+     "start": 2,
+     "end": 2.44,
+     "p": 0.408
+    },
+    {
+     "w": "guy!",
+     "start": 2.44,
+     "end": 2.82,
+     "p": 0.55
+    },
+    {
+     "w": "Heh",
+     "start": 3.42,
+     "end": 3.5,
+     "p": 0.357
+    },
+    {
+     "w": "heh",
+     "start": 3.5,
+     "end": 4.16,
+     "p": 0.77
+    },
+    {
+     "w": "heh",
+     "start": 4.16,
+     "end": 4.86,
+     "p": 0.87
+    },
+    {
+     "w": "heh!",
+     "start": 4.86,
+     "end": 4.98,
+     "p": 0.711
+    },
+    {
+     "w": "Right",
+     "start": 5.38,
+     "end": 5.54,
+     "p": 0.894
+    },
+    {
+     "w": "off",
+     "start": 5.54,
+     "end": 5.82,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 5.82,
+     "end": 6.06,
+     "p": 0.993
+    },
+    {
+     "w": "head!",
+     "start": 6.06,
+     "end": 6.36,
+     "p": 0.935
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:26 PM MT",
+   "file": "audio/voice/source/rest.C6.m02.take1.wav"
+  },
+  "e02871f452f8ab4389bf3d59b843865a7e57ae93180af46173edb9e1c2ec9a67:medium.en": {
+   "text": "Who threw that? Who threw- New guy! Heh, heh, heh, heh, heh! Right off the head!",
+   "words": [
+    {
+     "w": "Who",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.848
+    },
+    {
+     "w": "threw",
+     "start": 0.24,
+     "end": 0.56,
+     "p": 0.98
+    },
+    {
+     "w": "that?",
+     "start": 0.56,
+     "end": 0.88,
+     "p": 0.997
+    },
+    {
+     "w": "Who",
+     "start": 1.28,
+     "end": 1.4,
+     "p": 0.887
+    },
+    {
+     "w": "threw",
+     "start": 1.4,
+     "end": 1.62,
+     "p": 0.878
+    },
+    {
+     "w": "-",
+     "start": 1.62,
+     "end": 2.1,
+     "p": 0.373
+    },
+    {
+     "w": "New",
+     "start": 2.1,
+     "end": 2.46,
+     "p": 0.289
+    },
+    {
+     "w": "guy!",
+     "start": 2.46,
+     "end": 2.92,
+     "p": 0.769
+    },
+    {
+     "w": "Heh,",
+     "start": 3.32,
+     "end": 3.64,
+     "p": 0.566
+    },
+    {
+     "w": "heh,",
+     "start": 3.94,
+     "end": 4.22,
+     "p": 0.941
+    },
+    {
+     "w": "heh,",
+     "start": 4.26,
+     "end": 4.68,
+     "p": 0.968
+    },
+    {
+     "w": "heh,",
+     "start": 4.68,
+     "end": 4.8,
+     "p": 0.904
+    },
+    {
+     "w": "heh!",
+     "start": 4.8,
+     "end": 5.34,
+     "p": 0.91
+    },
+    {
+     "w": "Right",
+     "start": 5.34,
+     "end": 5.56,
+     "p": 0.873
+    },
+    {
+     "w": "off",
+     "start": 5.56,
+     "end": 5.84,
+     "p": 0.975
+    },
+    {
+     "w": "the",
+     "start": 5.84,
+     "end": 6.08,
+     "p": 0.998
+    },
+    {
+     "w": "head!",
+     "start": 6.08,
+     "end": 6.4,
+     "p": 0.959
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:26 PM MT",
+   "file": "audio/voice/source/rest.C6.m02.take1.wav"
+  },
+  "a2c642bb5e88d9a98c979471aeb7c3a309548b65cab78c426a697f06cb0080b6:small.en": {
+   "text": "Halt through that! Halt through- NO GUY!",
+   "words": [
+    {
+     "w": "Halt",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.286
+    },
+    {
+     "w": "through",
+     "start": 0.28,
+     "end": 0.54,
+     "p": 0.868
+    },
+    {
+     "w": "that!",
+     "start": 0.54,
+     "end": 0.84,
+     "p": 0.976
+    },
+    {
+     "w": "Halt",
+     "start": 1.36,
+     "end": 1.42,
+     "p": 0.921
+    },
+    {
+     "w": "through",
+     "start": 1.42,
+     "end": 1.62,
+     "p": 0.687
+    },
+    {
+     "w": "-",
+     "start": 1.62,
+     "end": 1.98,
+     "p": 0.298
+    },
+    {
+     "w": "NO",
+     "start": 1.98,
+     "end": 2.44,
+     "p": 0.121
+    },
+    {
+     "w": "GUY!",
+     "start": 2.44,
+     "end": 2.82,
+     "p": 0.938
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:27 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C6.m02.take1/C6.03.wav"
+  },
+  "603def0915bb69365cc3147ec752aa33689edbb1f3e1d6ee414710618c557c57:small.en": {
+   "text": "Hahaha! Right off the head!",
+   "words": [
+    {
+     "w": "Hahaha!",
+     "start": 1.26,
+     "end": 1.82,
+     "p": 0.454
+    },
+    {
+     "w": "Right",
+     "start": 2.02,
+     "end": 2.46,
+     "p": 0.863
+    },
+    {
+     "w": "off",
+     "start": 2.46,
+     "end": 2.74,
+     "p": 0.986
+    },
+    {
+     "w": "the",
+     "start": 2.74,
+     "end": 2.98,
+     "p": 0.994
+    },
+    {
+     "w": "head!",
+     "start": 2.98,
+     "end": 3.28,
+     "p": 0.898
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:27 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C6.m02.take1/C6.04.wav"
+  },
+  "a2c642bb5e88d9a98c979471aeb7c3a309548b65cab78c426a697f06cb0080b6:medium.en": {
+   "text": "Who threw that? Who threw- New guy!",
+   "words": [
+    {
+     "w": "Who",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.829
+    },
+    {
+     "w": "threw",
+     "start": 0.24,
+     "end": 0.54,
+     "p": 0.967
+    },
+    {
+     "w": "that?",
+     "start": 0.54,
+     "end": 0.9,
+     "p": 0.996
+    },
+    {
+     "w": "Who",
+     "start": 1.32,
+     "end": 1.4,
+     "p": 0.866
+    },
+    {
+     "w": "threw",
+     "start": 1.4,
+     "end": 1.62,
+     "p": 0.896
+    },
+    {
+     "w": "-",
+     "start": 1.62,
+     "end": 2.12,
+     "p": 0.331
+    },
+    {
+     "w": "New",
+     "start": 2.12,
+     "end": 2.44,
+     "p": 0.39
+    },
+    {
+     "w": "guy!",
+     "start": 2.44,
+     "end": 2.8,
+     "p": 0.847
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:27 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.C6.m02.take1/C6.03.wav"
   }
  },
  "rows": {
@@ -92507,6 +92871,141 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:25 PM MT"
+  },
+  "C6.03": {
+   "id": "C6.03",
+   "piece": "rest.C6.m02",
+   "take": "rest.C6.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Who threw that? Who threw... New guy!",
+   "cut": {
+    "file": "audio/voice/source/rest.C6.m02.take1.wav",
+    "start": 0.01,
+    "end": 3.03
+   },
+   "sha256": "a2c642bb5e88d9a9",
+   "first": {
+    "model": "small.en",
+    "heard": "Halt through that! Halt through- NO GUY!",
+    "pass": false,
+    "want": [
+     "who",
+     "threw",
+     "that",
+     "who",
+     "threw",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "halt",
+     "through",
+     "that",
+     "halt",
+     "through",
+     "no",
+     "guy"
+    ],
+    "missing": [
+     "who",
+     "threw",
+     "who",
+     "threw",
+     "new"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "halt",
+     "through",
+     "halt",
+     "through",
+     "no"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Who threw that? Who threw- New guy!",
+    "pass": true,
+    "want": [
+     "who",
+     "threw",
+     "that",
+     "who",
+     "threw",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "who",
+     "threw",
+     "that",
+     "who",
+     "threw",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 2:27 PM MT"
+  },
+  "C6.04": {
+   "id": "C6.04",
+   "piece": "rest.C6.m02",
+   "take": "rest.C6.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Right off the head!",
+   "cut": {
+    "file": "audio/voice/source/rest.C6.m02.take1.wav",
+    "start": 3.08,
+    "end": 6.66
+   },
+   "sha256": "603def0915bb6936",
+   "first": {
+    "model": "small.en",
+    "heard": "Hahaha! Right off the head!",
+    "pass": true,
+    "want": [
+     "right",
+     "off",
+     "the",
+     "head"
+    ],
+    "got": [
+     "right",
+     "off",
+     "the",
+     "head"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "hahaha"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:27 PM MT"
   }
  }
 }

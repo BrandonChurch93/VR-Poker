@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 537 cut files heard; 507 pass (28 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 539 cut files heard; 509 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -70,7 +70,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (507)
+## Passed (509)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -182,6 +182,8 @@ None.
 | `C3.09` | rest.C3.m02 | The game. | The Game. | not needed | passed |
 | `C6.01` | rest.C6.m01 | You're eating those? On purpose? | You're eating those on purpose? | not needed | passed |
 | `C6.02` | rest.C6.m01 | They're fine, a peanut can't go bad. It's got a shell. | They're fine! A peanut can't go bad! It's got a shell! | not needed | passed |
+| `C6.03` | rest.C6.m02 | Who threw that? Who threw... New guy! | Halt through that! Halt through- NO GUY! | Who threw that? Who threw- New guy! | passed |
+| `C6.04` | rest.C6.m02 | Right off the head! | Hahaha! Right off the head! | not needed | passed |
 | `C8.01` | rest.C8.m01 | Hey! Who turned out the... pal! | Hey! Who turned out the... Pal?! | not needed | passed |
 | `C8.02` | rest.C8.m01 | Nobody touch the pot! Nobody touch the pot! | Nobody touch the pot! Nobody touch the pot! | not needed | passed |
 | `C8.03` | rest.C8.m01 | I can still see your cards, kid. | I can still see your cards, kid. | not needed | passed |
