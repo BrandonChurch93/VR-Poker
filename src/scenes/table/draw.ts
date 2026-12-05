@@ -419,9 +419,15 @@ interface GlassLook {
   edgeLight: number;
   /** The bright line that runs just inside the dark edge, where a round wall gathers the lamp: its cover, 0 to 1. */
   streak: number;
+  /**
+   * How far the light on thick glass (the base, the lip, a painted point) is taken as the light on a level top,
+   * 0 to 1: thick glass gathers the lamp from above and is lit on the side turned from it too (V1's tumbler: the
+   * base toward the seat is its brightest part). 0 or left out: lit as its skin lies.
+   */
+  through?: number;
 }
 export const GLASS_LOOK: Readonly<Record<string, GlassLook>> = {
-  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4 },
+  glass: { body: 0.3, thick: 0.5, least: 0.06, tint: [1, 0.92, 0.84], edge: 0.85, edgePower: 3, edgeLight: 0.02, streak: 0.4, through: 0.75 },
   whiskey_bottle: { body: 0.4, thick: 0.7, least: 0.22, tint: [0.85, 0.45, 0.26], edge: 0.9, edgePower: 2, edgeLight: 0.015, streak: 0.45 },
   ashtray: { body: 0.16, thick: 0.32, least: 0.18, tint: [0.85, 0.84, 0.8], edge: 0.8, edgePower: 2.5, edgeLight: 0.02, streak: 0.5 },
 };
@@ -430,13 +436,21 @@ const vec3Of = (v: readonly number[]): string => `vec3( ${v.map(glsl).join(", ")
 const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: string): M => {
   const look = GLASS_LOOK[kindName];
   if (!look) return mat;
+  const through = look.through ?? 0;
   mat.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <normal_fragment_maps>",
+        `#include <normal_fragment_maps>
+        vec3 gSkin = normal;
+        normal = normalize( mix( normal, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ), ${glsl(through)} * smoothstep( 0.14, 0.30, diffuseColor.a ) ) );`,
+      )
+      .replace(
       "#include <opaque_fragment>",
       `{
         float gClear = 1.0 - smoothstep( 0.80, 0.95, diffuseColor.a );
         float gA = mix( diffuseColor.a, max( diffuseColor.a, ${glsl(look.least)} ), gClear );
-        float gTurn = 1.0 - abs( dot( normal, normalize( vViewPosition ) ) );
+        float gTurn = 1.0 - abs( dot( gSkin, normalize( vViewPosition ) ) );
         float gEdge = pow( gTurn, ${glsl(look.edgePower)} ) * ${glsl(look.edge)} * gClear;
         float gThick = smoothstep( 0.14, 0.30, diffuseColor.a ) * gClear;
         vec3 gShine = max( outgoingLight - totalDiffuse - totalEmissiveRadiance, vec3( 0.0 ) );
@@ -453,7 +467,7 @@ const asClearGlass = <M extends THREE.MeshStandardMaterial>(mat: M, kindName: st
       #include <opaque_fragment>`,
     );
   };
-  mat.customProgramCacheKey = () => `table/clear-glass-v5/${kindName}`;
+  mat.customProgramCacheKey = () => `table/clear-glass-v6/${kindName}`;
   return mat;
 };
 
@@ -472,10 +486,10 @@ export const WHISKEY_LOOK = {
   /** How far the light on the column's side is taken as the light on a level top, 0 to 1. */
   through: 0.8,
   foot: [1.25, 1.5, 0.9],
-  top: [0.7, 0.45, 0.06],
-  line: [1.0, 1.1, 0.7],
+  top: [1.8, 2.6, 0.05],
+  line: [3.2, 4.5, 1.2],
   /** The bright bent streaks on the whiskey's top (the approved seat view's: gold on amber): how much brighter than the top, red, green, blue. */
-  streak: [1.7, 2.0, 1.6],
+  streak: [1.6, 1.0, 0.3],
   /** How much of the room's mirrored picture the whiskey keeps (the props file gives 1). */
   mirror: 0.1,
   /** How much of what is behind the whiskey it covers, through its middle and at its two sides. */
@@ -494,7 +508,7 @@ export const WHISKEY_LOOK = {
  * bottle's shoulder): the whiskey is drawn no higher, so a full bottle reads as filled to its shoulder.
  */
 export const WHISKEY_FIT = {
-  glass: { inset: 0.0006, bottom: 0.003, heel: 0.0035, heelScale: 1, floor: 0.0155, top: 0.0795, round: { footR: 0.034, rimR: 0.039, footH: 0.0025, rimH: 0.0825 } },
+  glass: { inset: 0.0006, bottom: 0.003, heel: 0.0035, heelScale: 1, floor: 0.0155, top: 0.0795, round: { footR: 0.0316, rimR: 0.039, footH: 0.0025, rimH: 0.083 } },
   whiskey_bottle: { inset: 0.0012, bottom: 0.002, heel: 0.008, heelScale: 0.9, floor: 0.012, top: 0.176, square: { half: 0.046 * 0.98, power: 3.3 } },
 } as const;
 export interface WhiskeyFit {
@@ -623,7 +637,7 @@ const asWhiskey = <M extends THREE.MeshStandardMaterial>(mat: M): M => {
         #include <emissivemap_fragment>`,
       );
   };
-  mat.customProgramCacheKey = () => "table/whiskey-v4";
+  mat.customProgramCacheKey = () => "table/whiskey-v5";
   return mat;
 };
 
@@ -1414,7 +1428,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const kind = kindOf(t.kind);
       // With the models: the whiskey is fitted to its vessel (WHISKEY_FIT). Without them the plain column of before.
       const fit = glb ? whiskeyFitOf(t.kind) : null;
-      const plainRad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.41;
+      // The plain column of a glass that leans: 0.39 of the glass's width (it was 0.41), inside the narrower foot of B598 (2).
+      const plainRad = t.kind === "whiskey_bottle" ? kind.size[0] * 0.44 : kind.size[0] * 0.39;
       const plainLift = glb ? (t.kind === "glass" ? 0.0155 : t.kind === "whiskey_bottle" ? 0.012 : 0) : 0;
       if (override) {
         // A glass a man carries (carryGlass; B651, 3): the inside of the glass cut by a level plane, so the top of

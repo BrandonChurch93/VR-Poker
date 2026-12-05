@@ -482,10 +482,32 @@ def generate_whiskey_glass_textures(size: int) -> dict[str, np.ndarray]:
     # The glancing edge and the lamp's glint are added by the drawing (src/scenes/table/draw.ts, asClearGlass).
     streak = 0.5 + 0.5 * np.sin(uu * np.pi * 2.0 * 9.0 + ripple * 6.0)
     alpha = np.full((size, size), 0.06, dtype=np.float32)
-    alpha = np.where(vv < 0.20, 0.26 + 0.22 * streak ** 2, alpha)
+    alpha = np.where(vv < 0.20, 0.12 + 0.34 * streak ** 2, alpha)
     alpha = np.where((vv >= 0.20) & (vv < 0.24), 0.16, alpha)
-    alpha = np.where(vv > 0.93, 0.34, alpha)
-    rgba[:, :, 3] = np.clip(alpha + ripple * 0.006, 0.05, 0.50)
+    alpha = np.where(vv > 0.93, 0.20, alpha)
+    alpha = np.clip(alpha + ripple * 0.006, 0.05, 0.56)
+
+    # The thick base gathers the lamp warm (V1's base reads (164,108,73) with a tenth of it near white): its
+    # paint is warm there, and round the heel runs a row of bright points, a second sparser row under the inner
+    # floor (the lead's B598, 2). The outer wall of the base is v 0.05 to 0.18. A point is solid paint (cover 1).
+    base = (vv >= 0.045) & (vv < 0.185)
+    rgba[:, :, 0] = np.where(base, 0.92, rgba[:, :, 0])
+    rgba[:, :, 1] = np.where(base, 0.58 + 0.10 * streak, rgba[:, :, 1])
+    rgba[:, :, 2] = np.where(base, 0.26 + 0.10 * streak, rgba[:, :, 2])
+    rng = np.random.default_rng(2302)
+    points = np.zeros((size, size), dtype=np.float32)
+    for row_v, count, wide, tall in ((0.078, 22, 0.0085, 0.011), (0.150, 13, 0.0065, 0.007)):
+        for i in range(count):
+            pu = (i + rng.uniform(0.15, 0.85)) / count
+            pv = row_v + rng.uniform(-0.012, 0.012)
+            grow = rng.uniform(0.6, 1.5)
+            du = np.minimum(np.abs(uu - pu), 1.0 - np.abs(uu - pu)) / (wide * grow)
+            dv = (vv - pv) / (tall * grow)
+            points = np.maximum(points, np.clip(1.6 - 1.6 * np.sqrt(du * du + dv * dv), 0.0, 1.0))
+    points = np.where(base, points, 0.0)
+    for c, bright in enumerate((1.0, 0.95, 0.80)):
+        rgba[:, :, c] = rgba[:, :, c] * (1.0 - points) + bright * points
+    rgba[:, :, 3] = np.maximum(alpha, points)
 
     rough = np.clip(0.05 + np.abs(ripple) * 0.02, 0.04, 0.09).astype(np.float32)
     h = ripple * 0.04
