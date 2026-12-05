@@ -547,8 +547,10 @@ describe("Pass 16: Wrist watch ergonomics (watch.up, watch.help, watch.seat, wat
     const bench = handsBench({ seed: 1630 });
     const raised = watchPose(config, headAt);
     const rightJ = restJoints("right");
-    // Tilt left wrist 45 deg away from eyes (cos(45 deg) = 0.707 < watchFacing = 0.85)
-    const tiltedQ = qMul(qAxis([0, 0, 1], Math.PI / 4), raised.q);
+    // Tilt left wrist 45 deg away from eyes (cos(45 deg) = 0.707 < watchFacing = 0.85).
+    // The turn is about the room's x axis, an axis across the line of sight: with the raised pose square to the
+    // eyes, a turn about the room's z axis is a roll about that line and never turns the face away.
+    const tiltedQ = qMul(qAxis([1, 0, 0], Math.PI / 4), raised.q);
     // Push left wrist > watchWithinM (0.6 m) away from eyes while still facing eyes
     const toWrist = norm(sub(raised.p, headAt));
     const tooFarP = add(headAt, scale(toWrist, T.watchWithinM + 0.08));
