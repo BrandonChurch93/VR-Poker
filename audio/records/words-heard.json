@@ -30436,6 +30436,174 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 4:03 AM MT",
    "file": "out/work/sound/rest-cuts/F1.05.take1/F1.05.wav"
+  },
+  "c9269ca5642176932ef9cea1030d6f24d8a8d29b5e85a9d9fe6c9db0473906b8:small.en": {
+   "text": "Three's the limit, new guy. Take some back.",
+   "words": [
+    {
+     "w": "Three's",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.731
+    },
+    {
+     "w": "the",
+     "start": 0.46,
+     "end": 0.6,
+     "p": 0.993
+    },
+    {
+     "w": "limit,",
+     "start": 0.6,
+     "end": 0.9,
+     "p": 0.995
+    },
+    {
+     "w": "new",
+     "start": 1.08,
+     "end": 1.16,
+     "p": 0.968
+    },
+    {
+     "w": "guy.",
+     "start": 1.16,
+     "end": 1.46,
+     "p": 0.998
+    },
+    {
+     "w": "Take",
+     "start": 1.94,
+     "end": 2.06,
+     "p": 0.977
+    },
+    {
+     "w": "some",
+     "start": 2.06,
+     "end": 2.3,
+     "p": 0.994
+    },
+    {
+     "w": "back.",
+     "start": 2.3,
+     "end": 2.62,
+     "p": 0.988
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:07 AM MT",
+   "file": "audio/voice/source/A5.32.take1.wav"
+  },
+  "ced89273556c0d03f93b5de8e57371459b0f5d37598ccad48b5af05426037e51:small.en": {
+   "text": "3's the limit, new guy. Take some back.",
+   "words": [
+    {
+     "w": "3's",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.599
+    },
+    {
+     "w": "the",
+     "start": 0.42,
+     "end": 0.6,
+     "p": 0.982
+    },
+    {
+     "w": "limit,",
+     "start": 0.6,
+     "end": 0.88,
+     "p": 0.995
+    },
+    {
+     "w": "new",
+     "start": 1.06,
+     "end": 1.14,
+     "p": 0.956
+    },
+    {
+     "w": "guy.",
+     "start": 1.14,
+     "end": 1.44,
+     "p": 0.998
+    },
+    {
+     "w": "Take",
+     "start": 1.92,
+     "end": 2.04,
+     "p": 0.966
+    },
+    {
+     "w": "some",
+     "start": 2.04,
+     "end": 2.28,
+     "p": 0.993
+    },
+    {
+     "w": "back.",
+     "start": 2.28,
+     "end": 2.6,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:07 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.32.take1/A5.32.wav"
+  },
+  "ced89273556c0d03f93b5de8e57371459b0f5d37598ccad48b5af05426037e51:medium.en": {
+   "text": "Three's the limit, new guy. Take some back.",
+   "words": [
+    {
+     "w": "Three's",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.756
+    },
+    {
+     "w": "the",
+     "start": 0.46,
+     "end": 0.62,
+     "p": 0.996
+    },
+    {
+     "w": "limit,",
+     "start": 0.62,
+     "end": 0.92,
+     "p": 0.993
+    },
+    {
+     "w": "new",
+     "start": 1.08,
+     "end": 1.16,
+     "p": 0.98
+    },
+    {
+     "w": "guy.",
+     "start": 1.16,
+     "end": 1.48,
+     "p": 0.998
+    },
+    {
+     "w": "Take",
+     "start": 1.96,
+     "end": 2.08,
+     "p": 0.927
+    },
+    {
+     "w": "some",
+     "start": 2.08,
+     "end": 2.3,
+     "p": 0.992
+    },
+    {
+     "w": "back.",
+     "start": 2.3,
+     "end": 2.6,
+     "p": 0.999
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 4:07 AM MT",
+   "file": "out/work/sound/rest-cuts/A5.32.take1/A5.32.wav"
   }
  },
  "rows": {
@@ -39838,6 +40006,91 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 4:03 AM MT"
+  },
+  "A5.32": {
+   "id": "A5.32",
+   "piece": "rest9",
+   "take": "A5.32.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Three's the limit, new guy. Take some back.",
+   "cut": {
+    "file": "audio/voice/source/A5.32.take1.wav",
+    "start": 0.02,
+    "end": 2.88
+   },
+   "sha256": "ced89273556c0d03",
+   "first": {
+    "model": "small.en",
+    "heard": "3's the limit, new guy. Take some back.",
+    "pass": false,
+    "want": [
+     "threes",
+     "the",
+     "limit",
+     "new",
+     "guy",
+     "take",
+     "some",
+     "back"
+    ],
+    "got": [
+     "3s",
+     "the",
+     "limit",
+     "new",
+     "guy",
+     "take",
+     "some",
+     "back"
+    ],
+    "missing": [
+     "threes"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "3s"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Three's the limit, new guy. Take some back.",
+    "pass": true,
+    "want": [
+     "threes",
+     "the",
+     "limit",
+     "new",
+     "guy",
+     "take",
+     "some",
+     "back"
+    ],
+    "got": [
+     "threes",
+     "the",
+     "limit",
+     "new",
+     "guy",
+     "take",
+     "some",
+     "back"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 4:07 AM MT"
   }
  }
 }

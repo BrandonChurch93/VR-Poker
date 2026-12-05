@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 193 cut files heard; 179 pass (12 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
+Counts: 194 cut files heard; 180 pass (13 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 21 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -50,7 +50,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (179)
+## Passed (180)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -158,6 +158,7 @@ None.
 | `A5.26` | rest9 | One for the new guy. | One for the new guy. | not needed | passed |
 | `A5.28` | rest9 | Three for the new guy. | Three for the new guy. | not needed | passed |
 | `A5.31` | rest9 | New guy stands pat. Somebody likes his cards. | New guy stands pat. Somebody likes his cards. | not needed | passed |
+| `A5.32` | rest9 | Three's the limit, new guy. Take some back. | 3's the limit, new guy. Take some back. | Three's the limit, new guy. Take some back. | passed |
 | `A6.01` | rest9 | Check. | Check. | not needed | passed |
 | `A6.04` | rest9 | I'll check — for now. | I'll check, for now. | not needed | passed |
 | `A6.05` | rest9 | Check. | Check. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |

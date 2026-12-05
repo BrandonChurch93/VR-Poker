@@ -5273,6 +5273,74 @@
     ]
    }
   },
+  "A5.32": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A5.32",
+     "seconds": 2.86,
+     "loop": null,
+     "lufs": -18.9,
+     "peakDb": -3,
+     "index": 0,
+     "id": "A5.32",
+     "take": 1,
+     "source": "audio/voice/cuts/A5.32.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.75
+    },
+    "firstWordAfterSound": 0.03,
+    "words": [
+     {
+      "w": "Three's",
+      "start": 0.06,
+      "end": 0.38
+     },
+     {
+      "w": "the",
+      "start": 0.46,
+      "end": 0.54
+     },
+     {
+      "w": "limit,",
+      "start": 0.62,
+      "end": 0.94
+     },
+     {
+      "w": "new",
+      "start": 1.02,
+      "end": 1.1
+     },
+     {
+      "w": "guy.",
+      "start": 1.18,
+      "end": 1.5
+     },
+     {
+      "w": "Take",
+      "start": 1.9,
+      "end": 2.06
+     },
+     {
+      "w": "some",
+      "start": 2.14,
+      "end": 2.3
+     },
+     {
+      "w": "back.",
+      "start": 2.38,
+      "end": 2.7
+     }
+    ]
+   }
+  },
   "A5.33": {
    "kind": "line",
    "pieces": [
@@ -38867,6 +38935,109 @@
       },
       "lufs": -20.8,
       "timing": "public/audio/mp3/voice/A5.31.json"
+     }
+    }
+   },
+   {
+    "id": "A5.32",
+    "piece": "A5.32",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A5.32.wav",
+    "gainDb": 0,
+    "seconds": 2.86,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.75
+     },
+     "firstWordAfterSound": 0.03,
+     "words": [
+      {
+       "w": "Three's",
+       "start": 0.06,
+       "end": 0.38
+      },
+      {
+       "w": "the",
+       "start": 0.46,
+       "end": 0.54
+      },
+      {
+       "w": "limit,",
+       "start": 0.62,
+       "end": 0.94
+      },
+      {
+       "w": "new",
+       "start": 1.02,
+       "end": 1.1
+      },
+      {
+       "w": "guy.",
+       "start": 1.18,
+       "end": 1.5
+      },
+      {
+       "w": "Take",
+       "start": 1.9,
+       "end": 2.06
+      },
+      {
+       "w": "some",
+       "start": 2.14,
+       "end": 2.3
+      },
+      {
+       "w": "back.",
+       "start": 2.38,
+       "end": 2.7
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A5.32.ogg",
+      "bytes": 26520,
+      "sha256": "6c39f20deeebf4b3",
+      "seconds": 2.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 137280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.860 s on disk against 2.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.0 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.9,
+      "timing": "public/audio/opus/voice/A5.32.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A5.32.mp3",
+      "bytes": 23444,
+      "sha256": "d6a11c556fa759cc",
+      "seconds": 2.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 137280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.860 s on disk against 2.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.4 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/A5.32.json"
      }
     }
    },
