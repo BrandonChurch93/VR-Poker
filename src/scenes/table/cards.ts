@@ -11,7 +11,7 @@ import { valueAt } from "../../core/random";
 import { MAN_HOLD, ROWS, SEATS, TABLE, eyesOf, placeOf, rowPlace } from "./layout";
 import { cross, hasKind, kindOf, qAxis, qFromAxes, qLying, qMul, qTurn, qUnit, unit, yawOf } from "./kinds";
 import glassSteps from "../sal/built/glass.json";
-import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileUnder, thingById, wake } from "./things";
+import { clampInRoom, groundAt, halfOf, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 
 export const CARD_COUNT = 52;
@@ -189,11 +189,17 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     return { p: waitP, q: qUnit(t.q), done: false };
   }
   const restY = (x: number, z: number) => groundAt(x, z).y + half;
+  // What lies under its place now (the stacks of a pile, the cards of the deck): it lands on their top, as
+  // `layAt` lays it on the tick it arrives. Before, the way ran at the height of the felt to the end and the
+  // pile's height was added on that one tick: a stack rose 60 mm and more in a tick (MEASURED Dec 5, 2026, the
+  // joiner's probe on seeds 2, 5, 9: 466 such steps, to 234 mm). The pile is read from the world each tick.
+  const pile = Math.min(pileAt(list, t, to[0], to[1]), 1);
+  const topY = restY(to[0], to[1]) + pile;
   if (fly > 0 && n < fly) {
     const s = n / fly;
     const x = from[0] + (land[0] - from[0]) * s;
     const z = from[2] + (land[1] - from[2]) * s;
-    const endY = restY(land[0], land[1]);
+    const endY = pile > 0 ? Math.max(restY(land[0], land[1]), topY) : restY(land[0], land[1]);
     // An arc that starts where the thing was and comes down onto the top at its landing place, never under
     // the top below it on the way: the height is lifted to the top under it if the straight sum is lower.
     const y = Math.max(restY(x, z), from[1] + (endY - from[1]) * s + fin(t.data.arc, 0) * 4 * s * (1 - s));
@@ -207,10 +213,12 @@ export const pathAt = (list: readonly Thing[], t: Thing, tick: number): { p: Vec
     const x = start[0] + (to[0] - start[0]) * e;
     const z = start[1] + (to[1] - start[1]) * e;
     const yaw = fly === 0 ? fromYaw + (rawToYaw - fromYaw) * e : toYaw;
-    return { p: [x, restY(x, z), z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
+    // After a flight it has landed on the pile's top and slides on at that height; a thing that only slides
+    // climbs onto the pile over the second half of its way.
+    const y = pile > 0 ? Math.max(restY(x, z), fly > 0 ? topY : restY(x, z) + pile * Math.max(0, (e - 0.5) / 0.5)) : restY(x, z);
+    return { p: [x, y, z], q: t.kind === "card" ? qLying(yaw, faceUp) : qLying(yaw, true), done: false };
   }
-  void list;
-  return { p: [to[0], restY(to[0], to[1]), to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
+  return { p: [to[0], topY, to[1]], q: t.kind === "card" ? qLying(rawToYaw, faceUp) : qLying(rawToYaw, true), done: true };
 };
 
 /** Moves every thing that is on a path to where it is at this tick, and lays it to rest when it arrives. */
