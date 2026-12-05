@@ -215,7 +215,19 @@ describe("the kit's remake right after a miss (the lead's mail B827 (2)), and a 
     expect(kitRemakeOf([...old, row("B8.10", note("checks passed"))], unit("B8.10")).ok).toBe(false);
     expect(kitRemakeOf([...old, row("B8.10", missed), row("B8.10", `remake of take 1 of 1: x; ${missed}`)], unit("B8.10")).ok).toBe(false);
     for (const cue of REST9.kitRemake.none) expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).why).toContain("no remake");
-    expect(REST9.kitRemake.none).toEqual(["B2.r01", "D2.r02", "C10.r01"]);
+    expect(REST9.kitRemake.none).toEqual(["C10.r01"]);
+    // The lead's mail B937 (3): the two cues bought alone that missed have one second take each, and no third.
+    expect(REST9.kitRemake.cuesOnWord.ids).toEqual(["B2.r01", "D2.r02"]);
+    for (const cue of REST9.kitRemake.cuesOnWord.ids) {
+      expect(kitRemakeOf([...old, row(cue, missed)], unit(cue)).ok).toBe(true);
+      expect(kitRemakeOf([...old, row(cue, note("checks passed"))], unit(cue)).ok).toBe(false);
+      expect(kitRemakeOf([...old, row(cue, missed), row(cue, `remake of take 1 of 1: x; ${missed}`)], unit(cue)).ok).toBe(false);
+      const why = secondWhyKitNow({ unit: { ...unit(cue), first: 0 }, missed: "check not passed: stop-start" }) as string;
+      expect(why).toContain("B937 (3)");
+      expect(why).toContain("nothing is changed in what is sent");
+      expect(why).not.toMatch(/;|checks? (not )?passed/);
+    }
+    expect(secondWhyKitNow({ unit: { ...unit("F1.18"), first: 0 }, missed: "x" })).not.toContain("B937 (3)");
     // The guard takes it as a second take while first takes are still to come.
     const u = unit("B8.10");
     const g = rest9Guard([...old, row("B8.10", missed)], u, [u, unit("B9.01")], 10, { second: "failed check" });
