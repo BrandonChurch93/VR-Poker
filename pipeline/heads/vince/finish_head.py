@@ -436,11 +436,113 @@ xz = V[face][:, [0, 2]]
 UV_XZ = V[:, [0, 2]].copy()
 UV_BEHIND = np.ones(len(V), dtype=bool); UV_BEHIND[sk_i] = V[sk_i, 1] >= SC["maps"]["behindYM"]
 bed = np.zeros(len(V))                               # how deep in a groove's bed, for the colour
+
+
+# a fold: where one skin lies over another (the hood over the upper lid). A Gaussian groove is a soft V, lit to its bed
+# from the front; F2's crease is a dark line with the hood's skin coming flat to it and the lid coming out from under it.
+# 1 (fold_row). A lip needs an edge to stand on, and the skin's edges do not run along the drawn line (MEASURED Dec 5:
+#   the points nearest the line gathered to it gave a scalloped lip). Every skin edge that crosses the line in the front
+#   view has its nearer end slid along the edge on to the line; a four-sided face left with the line as its diagonal is
+#   cut in two along it. After that a row of points and edges lies on the line and no face crosses it.
+# 2 (fold_move). s is a point's distance from the line in the front view, positive on the far side from 'mid' (the hood),
+#   negative on the near side (the lid). The row on the line is the hood's lip: it and the hood's skin are drawn overMm
+#   past the line, level. On the lid's side the clay goes back deepMm at the line and comes forward again over riseMm,
+#   and the wall's foot is tucked underMm back under the lip. The skin either side is stretched or pressed evenly out
+#   to outMm and inMm. All of it dies out over endFadeMm at the line's two ends.
+def fold_field(xz, pts, mid):
+    """signed distance from the line (metres; + on the far side from mid), the unit way of growing s, the place along the line"""
+    best = np.full(len(xz), np.inf); S = np.zeros(len(xz)); Dir = np.zeros((len(xz), 2)); Al = np.zeros(len(xz))
+    run = np.r_[0.0, np.cumsum(np.linalg.norm(pts[1:] - pts[:-1], axis=1))]
+    for i, (a, b) in enumerate(zip(pts[:-1], pts[1:])):
+        ab = b - a
+        t = np.clip(((xz - a) @ ab) / (ab @ ab), 0, 1)
+        r = xz - (a + t[:, None] * ab); d = np.linalg.norm(r, axis=1)
+        nrm = np.array([-ab[1], ab[0]]) / np.linalg.norm(ab)
+        if (0.5 * (a + b) - mid) @ nrm < 0:
+            nrm = -nrm
+        sg = np.where(r @ nrm >= 0, 1.0, -1.0)
+        e = np.where((d > 1e-6)[:, None], r / np.maximum(d, 1e-6)[:, None] * sg[:, None], nrm[None])
+        k = d < best
+        best[k] = d[k]; S[k] = (sg * d)[k]; Dir[k] = e[k]; Al[k] = (run[i] + t * (run[i + 1] - run[i]))[k]
+    return S, Dir, Al, run[-1]
+
+
+def _cross(p0, p1, pts):
+    """where the front-view stretch p0..p1 meets the line: the share of the way from p0, or None"""
+    for a, b in zip(pts[:-1], pts[1:]):
+        r, q = p1 - p0, b - a
+        den = r[0] * q[1] - r[1] * q[0]
+        if abs(den) < 1e-18:
+            continue
+        t = ((a[0] - p0[0]) * q[1] - (a[1] - p0[1]) * q[0]) / den
+        u = ((a[0] - p0[0]) * r[1] - (a[1] - p0[1]) * r[0]) / den
+        if 0.0 <= t <= 1.0 and 0.0 <= u <= 1.0:
+            return t
+    return None
+
+
+def fold_row(pts, mid, ok):
+    """lay a row of the skin's points on the line. ok: the points that may be slid. Returns the points now on the line."""
+    global polys
+    idx = np.where(ok)[0]
+    S, _, Al, total = fold_field(V[idx][:, [0, 2]], pts, mid)
+    Sd = dict(zip(idx.tolist(), S.tolist())); inner = dict(zip(idx.tolist(), ((Al > 1e-6) & (Al < total - 1e-6)).tolist()))
+    edges = set()
+    for p in polys:
+        if all(i in Sd for i in p):
+            for k in range(len(p)):
+                a, b = p[k], p[(k + 1) % len(p)]
+                edges.add((a, b) if a < b else (b, a))
+    cand = sorted((min(abs(Sd[a]), abs(Sd[b])), a, b) for a, b in edges if Sd[a] * Sd[b] < 0 and inner[a] and inner[b] and max(abs(Sd[a]), abs(Sd[b])) < 0.006)
+    on = set(); most = 0.0
+    for _, a, b in cand:
+        if Sd[a] * Sd[b] >= 0:
+            continue
+        t = _cross(V[a][[0, 2]], V[b][[0, 2]], pts)
+        if t is None:
+            continue
+        v = a if abs(Sd[a]) <= abs(Sd[b]) else b
+        new = V[a] + t * (V[b] - V[a])
+        most = max(most, float(np.linalg.norm(new - V[v])))
+        V[v] = new; UV_XZ[v] = new[[0, 2]]; Sd[v] = 0.0; on.add(v)
+    cut = 0; out = []
+    for p in polys:
+        if len(p) == 4 and all(i in Sd for i in p):
+            for k in (0, 1):
+                if p[k] in on and p[k + 2] in on and Sd[p[k + 1]] * Sd[p[(k + 3) % 4]] < 0:
+                    out += [(p[k], p[k + 1], p[k + 2]), (p[k + 2], p[(k + 3) % 4], p[k])]; cut += 1
+                    break
+            else:
+                out.append(p)
+        else:
+            out.append(p)
+    polys = out
+    return np.array(sorted(on), dtype=np.int64), cut, most
+
+
+def fold_move(xz, pts, F, lip):
+    """lip: True for the points on the line. Returns the move in the front view (metres, x and z), the move back, and s."""
+    m = np.array(F["mid"], dtype=float) * 1e-3
+    S, Dir, Al, total = fold_field(xz, pts, m)
+    S = np.where(lip, 0.0, S)
+    o_, so, si = F["overMm"] * 1e-3, F["outMm"] * 1e-3, -F["inMm"] * 1e-3
+    D_, L2, u_ = F["deepMm"] * 1e-3, F["riseMm"] * 1e-3, F["underMm"] * 1e-3
+    under = np.where(S < 0, np.exp(-(S / L2) ** 2), 0.0)                 # 1 at the wall's foot, 0 on the lip and the hood
+    s2 = np.where(S >= 0, np.interp(S, [0.0, so], [-o_, so]), np.interp(S, [si, 0.0], [si, -o_]) + u_ * under)
+    s2 = np.where((S > so) | (S < si), S, s2)
+    ends = smooth(0.0, F["endFadeMm"] * 1e-3, np.minimum(Al, total - Al))
+    return Dir * ((s2 - S) * ends)[:, None], D_ * under * ends, S
+
+
+fold_xz = np.zeros((len(V), 2)); fold_y = np.zeros(len(V)); FOLDS = []
 for g in SC["grooves"]["lines"]:
     for sgn in ((1, -1) if g["both"] else (1,)):
         pts = maps.rounded(g["pts"]) * 1e-3 * np.array([sgn, 1])
         d = seg_dist(xz, pts)
         w = g["w"] * 1e-3
+        if "fold" in g:
+            FOLDS.append((g, pts))
+            continue
         disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - g.get("ridge", SC["grooves"]["ridge"]) * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
         bed[face] = np.maximum(bed[face], np.exp(-(d / (0.8 * w)) ** 2) * min(1.0, g["depth"] / 3.0))
 for sp in SC["swells"]["spots"]:
@@ -492,7 +594,24 @@ _gs = SC["swells"].get("eyeGuard", [0.85, 1.3])
 for s, e in eyes.items():
     guard_sw *= smooth(_gs[0], _gs[1], np.hypot((V[:, 0] - e["c"][0]) / E["noSculptHalfWideM"], (V[:, 2] - e["c"][2]) / E["noSculptHalfHighM"]))
 guard_sw *= lip_guard
-V[:, 1] += disp * guard + disp_sw * guard_sw
+# the folds: only the skin's outer face takes one (a lid's lining lies behind the crease in the front view)
+if FOLDS:
+    _vn = vnormals(V, tris_of([p for p in polys if skin[p[0]]]))
+    _ok = np.zeros(len(V), dtype=bool); _ok[face] = True
+    _ok &= (_vn[:, 1] < -0.2) & (guard > 0.02)
+    for g, pts in FOLDS:
+        F_ = g["fold"]
+        row, cut, most = fold_row(pts, np.array(F_["mid"], dtype=float) * 1e-3, _ok)
+        lipm = np.zeros(len(V), dtype=bool); lipm[row] = True
+        fi = np.where(_ok)[0]
+        mv, bk, S_ = fold_move(V[fi][:, [0, 2]], pts, F_, lipm[fi])
+        fold_xz[fi] += mv; fold_y[fi] += bk
+        # the clay is darkest on the fold's floor, which lies on the lid's side of the line
+        bed[fi] = np.maximum(bed[fi], np.exp(-((S_ + 1.2e-3) / (0.8 * g["w"] * 1e-3)) ** 2) * min(1.0, g["depth"] / 3.0))
+        REC.setdefault("folds", {})[g["name"]] = {"pointsLaidOnTheLine": int(len(row)), "slidAtMostMm": round(most * 1e3, 2), "fourSidedFacesCutAlongIt": cut,
+                                                 "pointsSetBack": int((bk > 1e-5).sum())}
+V[:, 1] += disp * guard + disp_sw * guard_sw + fold_y * guard
+V[:, 0] += fold_xz[:, 0] * guard; V[:, 2] += fold_xz[:, 1] * guard
 bed *= guard
 for sp in SC["pushes"]["spots"]:
     for sgn in (1, -1):
