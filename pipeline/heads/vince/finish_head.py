@@ -1122,8 +1122,9 @@ def add_part(Vn, Pn, name, rgb, bind=None, uv=None):
 
 # ------------------------------------------------------------------ brows: a roll of dark clay stood on the skin, bound to it
 # Each brow's edges are F2's own (sculpt.json brows.sheet). A point of the roll stands a height h off the skin along the
-# skin's normal; h is a wall straight off the skin at the edge, a quarter-round rim over it and a low crown, by the point's
-# distance from the brow's outline. The foot of each point is found so that the STANDING point, with the rest face's shapes
+# skin's normal; h is a wall straight off the skin at the edge and half an ellipse over it (domeMm high at the brow's
+# middle line), by the point's distance from the brow's outline; rimRadiusMm only places the points near the edge.
+# The foot of each point is found so that the STANDING point, with the rest face's shapes
 # on, lies where the proof's front camera shows it on F2.
 B = SC["brows"]
 Nb = vnormals(V, stris)
@@ -1157,9 +1158,9 @@ for side in ("left", "right"):
         zs = np.r_[lo[i] + e, lo[i] + wide[i] * np.array([0.35, 0.5, 0.65]), (hi[i] - e)[::-1]]
         dd = seg_dist(np.c_[np.full(na, al[i]), zs], ring)
         dd[[0, 1, na - 2, na - 1]] = 0.0
-        h = f[i] * B["wallMm"] + np.sqrt(np.maximum(rim[i] ** 2 - (rim[i] - np.minimum(dd, rim[i])) ** 2, 0.0))
+        # the section is half an ellipse on the wall: upright at the edge, level at the middle, no line between a rim and a crown
+        h = f[i] * B["wallMm"] + f[i] * B["domeMm"] * np.sqrt(np.maximum(1.0 - (1.0 - np.minimum(dd / (wide[i] / 2), 1.0)) ** 2, 0.0))
         up = np.clip((dd - rim[i]) / max(wide[i] / 2 - rim[i], 1e-6), 0.0, 1.0)
-        h += f[i] * B["crownMm"] * np.sin(0.5 * math.pi * up)
         # combed hairs: grooves across the crown that lean outward as they climb
         run = al[i] * 1e-3 - B["hairsLean"] * (zs - (lo[i] + hi[i]) / 2) * 1e-3
         h -= f[i] * B["hairsDepthM"] * 1e3 * (0.5 - 0.5 * np.cos(2 * math.pi * run / B["hairsPitchM"])) * up
