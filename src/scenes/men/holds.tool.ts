@@ -206,7 +206,10 @@ const handPointsOf = (man: Joined, side: Side = "R"): HandPoints[] => {
  * a lip is the points a lip's shape (`mouthRollUpper`, `mouthRollLower`) moves more than half as far as the point
  * it moves the most; here over every skin of the head that carries the shape (a head may be cut into several).
  */
-const mouthOf = (head: Head): THREE.Vector3 => {
+const mouthOf = (head: Head): THREE.Vector3 => lipsOf(head).mouth;
+
+/** The lips' points (both lips, as above), the head's own forward, right and up in the room, and the point between the lips at their front. */
+const lipsOf = (head: Head): { mouth: THREE.Vector3; points: THREE.Vector3[]; forward: THREE.Vector3; right: THREE.Vector3; up: THREE.Vector3 } => {
   const lip = (shape: string): THREE.Vector3[] => {
     const all: { at: THREE.Vector3; far: number }[] = [];
     const d = new THREE.Vector3();
@@ -230,7 +233,45 @@ const mouthOf = (head: Head): THREE.Vector3 => {
   const forward = new THREE.Vector3(0, 0, 1).transformDirection(head.root.matrixWorld);
   const mouth = mean(upper).add(mean(lower)).multiplyScalar(0.5);
   const front = Math.max(...[...upper, ...lower].map((v) => v.dot(forward)));
-  return mouth.addScaledVector(forward, front - mouth.dot(forward));
+  return {
+    mouth: mouth.addScaledVector(forward, front - mouth.dot(forward)),
+    points: [...upper, ...lower],
+    forward,
+    right: new THREE.Vector3(1, 0, 0).transformDirection(head.root.matrixWorld),
+    up: new THREE.Vector3(0, 1, 0).transformDirection(head.root.matrixWorld),
+  };
+};
+
+/**
+ * How far a thing's points stand THROUGH the lips (the lead's B954 (4)): of the points that lie within the
+ * lips' own width and height as the head faces, the most any stands behind the lip point nearest it across
+ * the face, along the head's forward (mm). Over 0: through the lips by that; under 0: in front of them by
+ * that; null: no point comes within the lips' width and height.
+ */
+export const throughLipsMm = (lips: { points: THREE.Vector3[]; forward: THREE.Vector3; right: THREE.Vector3; up: THREE.Vector3 }, points: readonly THREE.Vector3[]): number | null => {
+  const flat = lips.points.map((p) => ({ r: p.dot(lips.right), u: p.dot(lips.up), f: p.dot(lips.forward) }));
+  const r0 = Math.min(...flat.map((p) => p.r));
+  const r1x = Math.max(...flat.map((p) => p.r));
+  const u0 = Math.min(...flat.map((p) => p.u));
+  const u1 = Math.max(...flat.map((p) => p.u));
+  let most: number | null = null;
+  for (const p of points) {
+    const r = p.dot(lips.right);
+    const u = p.dot(lips.up);
+    if (r < r0 || r > r1x || u < u0 || u > u1) continue;
+    let nearest = flat[0]!;
+    let least = Infinity;
+    for (const q of flat) {
+      const d = (q.r - r) ** 2 + (q.u - u) ** 2;
+      if (d < least) {
+        least = d;
+        nearest = q;
+      }
+    }
+    const past = (nearest.f - p.dot(lips.forward)) * 1000;
+    if (most === null || past > most) most = past;
+  }
+  return most;
 };
 
 const r1 = (v: number): number => Math.round(v * 10) / 10;
@@ -260,6 +301,16 @@ export interface SipMeasure {
   /** The rim's nearest point to between the lips: the least over the held steps, and its step. Null with no head joined. */
   rimToLipsLeastMm: number | null;
   rimToLipsStep: number | null;
+  /**
+   * The rim against the lips with its sign (the lead's B954 (4)). `rimThroughLipsMostMm`: over the held steps, the
+   * most a point of the rim within the lips' width and height stands behind the lip point nearest it across the
+   * face (`throughLipsMm`; over 0 the rim is through the lips by that, under 0 in front of them; null: the rim
+   * never comes within the lips' width and height, or no head is joined), and its step. `rimToLipsSignedMm`: the
+   * least distance above where the rim is never through the lips, and less than 0, by how far through, where it is.
+   */
+  rimThroughLipsMostMm: number | null;
+  rimThroughLipsStep: number | null;
+  rimToLipsSignedMm: number | null;
   /** The glass's axis from upright at that step, and its most over the sip, degrees. */
   tiltAtLipsDeg: number | null;
   tiltMostDeg: number;
@@ -292,6 +343,8 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
       const dy = Math.abs(x.y) - halfH;
       return dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
     };
+    /** The rim in the glass's own frame: 360 points of the circle of its radius at its top. */
+    const rimPoints = Array.from({ length: 360 }, (_, k) => new THREE.Vector3(radius * Math.cos((k * Math.PI) / 180), halfH, radius * Math.sin((k * Math.PI) / 180)));
     const setGlass = (pose: Pose): void => {
       m.compose(new THREE.Vector3(...pose.p), new THREE.Quaternion(...pose.q), new THREE.Vector3(1, 1, 1));
       inv.copy(m).invert();
@@ -345,6 +398,9 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
         heldSteps: 0,
         rimToLipsLeastMm: null,
         rimToLipsStep: null,
+        rimThroughLipsMostMm: null,
+        rimThroughLipsStep: null,
+        rimToLipsSignedMm: null,
         tiltAtLipsDeg: null,
         tiltMostDeg: 0,
         tiltMostStep: null,
@@ -369,7 +425,13 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
         sip.liftMostMm = Math.max(sip.liftMostMm, (pose.p[1] - rest.p[1]) * 1000);
         if (man.head) {
           // The rim: the circle of the glass's radius at its top. Its nearest point to between the lips.
-          const mouth = mouthOf(man.head).applyMatrix4(inv);
+          const lips = lipsOf(man.head);
+          const through = throughLipsMm(lips, rimPoints.map((p) => p.clone().applyMatrix4(m)));
+          if (through !== null && (sip.rimThroughLipsMostMm === null || through > sip.rimThroughLipsMostMm)) {
+            sip.rimThroughLipsMostMm = r1(through);
+            sip.rimThroughLipsStep = s;
+          }
+          const mouth = lips.mouth.applyMatrix4(inv);
           const out2 = Math.hypot(mouth.x, mouth.z);
           const rim = Math.hypot(out2 - radius, mouth.y - halfH) * 1000;
           if (rim < rimLeast) {
@@ -380,6 +442,7 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
           }
         }
       }
+      if (sip.rimToLipsLeastMm !== null) sip.rimToLipsSignedMm = sip.rimThroughLipsMostMm !== null && sip.rimThroughLipsMostMm > 0 ? -sip.rimThroughLipsMostMm : sip.rimToLipsLeastMm;
       sip.nearestPadLeastMm = r1(sip.nearestPadLeastMm);
       sip.nearestPadMostMm = r1(sip.nearestPadMostMm);
       sip.handDeepestMm = r1(sip.handDeepestMm);
@@ -575,7 +638,7 @@ const main = async (): Promise<void> => {
               `    hold to the glass's axis at grab ${m.holdToGlassAxisAtGrabMm} mm (its middle ${m.holdToGlassMiddleAtGrabMm})\n` +
               `    pads to the wall at grab, mm (under 0 is inside): ${Object.entries(m.padsAtGrabMm).map(([f, v]) => `${f} ${v}`).join(", ")}\n` +
               `    over the ${m.heldSteps} held steps: nearest pad ${m.nearestPadLeastMm} to ${m.nearestPadMostMm} mm, the hand's deepest point ${m.handDeepestMm} mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at ${m.heldStepsInBar} of ${m.heldSteps}: ${inBar ? "MEETS" : "MISSES"}\n` +
-              `    rim to lips at its nearest ${m.rimToLipsLeastMm} mm (step ${m.rimToLipsStep}); tilt there ${m.tiltAtLipsDeg} degrees, most ${m.tiltMostDeg}; lifted ${m.liftMostMm} mm\n` +
+              `    rim to lips at its nearest ${m.rimToLipsLeastMm} mm (step ${m.rimToLipsStep}); through the lips at the most ${m.rimThroughLipsMostMm} mm (step ${m.rimThroughLipsStep}; under 0: in front of them; null: never within their width and height), signed ${m.rimToLipsSignedMm} mm; tilt there ${m.tiltAtLipsDeg} degrees, most ${m.tiltMostDeg}; lifted ${m.liftMostMm} mm\n` +
               `    back at its rest: the hold at back from its pose at grab ${m.backFromGrabMm} mm, ${m.backFromGrabDeg} degrees; with breath the glass is ${m.carriedFromRestAtGrabMm} mm from its rest at grab, ${m.carriedFromRestAtBackMm} at back`,
           );
         }
