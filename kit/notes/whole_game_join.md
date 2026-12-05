@@ -427,3 +427,39 @@ The rough frame by owner against the shares (seat view `room.v1`, `hand.before-d
 | the whole frame | 290 | 100 | 396,100 | 200,000 | 190 draws, 196,100 triangles |
 
 With the two fans as one mesh each (prepared, not drawn yet): Vince's held cards 60 draws would be 2 and Donnie's 30 would be 2, so Vince 24 and Donnie 37, the whole frame 204. That is arithmetic from the lines above, not a count: UNKNOWN until `drawlines.mjs` has drawn it.
+
+### The whole test on `c5a3349e` (accepted by the lead, B402)
+
+MEASURED, one run, alone on the machine: exit 0, 2,803.70 s. Test files 272 passed, 0 failed, 5 skipped (277). Tests 2,525 passed, 0 failed, 44 skipped (2,569). `tests/page.contextlost.test.ts` in it: 80.6 s, 80.3 s, 127.6 s. The ten slowest files: engine.headset 678.4 s; page.settier 384.3; page.contextlost 322.9; engine 267.9; talk.siren 251.9; men 187.5; men.cuts 175.0; men.rowswhole 164.6; page.seatpress 154.4; men.lookstand 92.1.
+
+### 4 (a) and 4 (b) on the branch
+
+| commit | what | checks after it, MEASURED |
+|---|---|---|
+| `4c2a068f` | `budgets.rough.shares` in `config/showcase.json`; `drawlines.mjs` prints each owner and the whole frame against its share, exit 1 when one is over (the limits inside a man are printed only: accepted, B402) | tsc exit 0; `tests/config.test.ts` 19 of 19 |
+| `378ddd00` | Vince's held cards: one mesh `vince.prop.cards`, one material, an atlas of three texels (edge, face, back) and one of roughness; `tests/join.fans.test.ts` | tsc exit 0; the men's tests whole (`tests/join. tests/men. tests/scene.vince tests/scene.donnie`, unit): 20 files, 98 passed, 1 skipped (it was skipped before), 0 failed, 249.77 s |
+| `e5575f45` | Donnie's held cards: one mesh `donnie_cards`, one material, the same kind of atlas (ivory, back, inset) | tsc exit 0; the same set: 20 files, 99 passed, 1 skipped, 0 failed, 247.65 s |
+
+Join-written code, added to the list: `tests/join.fans.test.ts`; the two `buildCardFan` and the two `dispose` in `src/scenes/vince/puppet/props.ts` and `src/scenes/donnie/built/props.ts`; one line each in the two `wear.ts`.
+
+The fans from the seat, rough, 1280x720, `hand.before-draw` frame 33, each still drawn from a clean commit (records beside them). MEASURED:
+
+- Vince (`room.v3`): before `c5a3349e` 250 draws, after `378ddd00` 192 draws; 377,000 triangles both. Of the still's 921,600 pixels 0 differ. Pair: `fan_vince_rough_before_after.png` (before left, after right; crop 200x120 at 940,240, 5x).
+- Donnie (`room.v2`): before `c5a3349e` 238 draws, after `e5575f45` 181 draws; 374,128 triangles both. Of 921,600 pixels 61 differ, all inside the fan (x 364 to 423, y 369 to 408); 10 of them by more than 2 of 255, on the line where a card's back meets its inset (dark red before, the inset's tan after). The back and the inset lie 0.03 mm apart; which of the two a pixel on that line shows changed for those 10. Pair: `fan_donnie_rough_before_after.png` (crop 130x90 at 330,340, 8x).
+
+The rough frame by owner against the shares on `e5575f45` (`drawlines.mjs`, clean commit, `drawlines_rough.json`). MEASURED; exit 1.
+
+| owner | draws | share | triangles | share | still over its share by |
+|---|---|---|---|---|---|
+| room | 22 | 20 | 44,410 | 40,000 | 2 draws, 4,410 triangles |
+| table | 53 | 20 | 57,550 | 45,000 | 33 draws, 12,550 triangles |
+| Sal | 30 | 12 | 57,156 | 25,000 | 18 draws, 32,156 triangles (head group 10 draws of 4 and 18,848 of 14,000; body 10 and 10 of 2 and 1, 38,308 of 10,000) |
+| Vince | 24 | 12 | 18,176 | 25,000 | 12 draws (body 8 and 8 of 2 and 1, 16,856 triangles of 10,000; glass 2 and 2 of 1 and 0; held cards 1 and 1: within) |
+| Donnie | 37 | 12 | 23,312 | 25,000 | 25 draws (body 12 and 12 of 2 and 1, 22,496 triangles of 10,000; glass 5 and 5 of 1 and 0; held cards 1 and 1: within) |
+| hands | 22 | 6 | 194,448 | 30,000 | 16 draws, 164,448 triangles |
+| shop | 12 | 10 | 24 | 8,000 | 2 draws (the house card: 6 and 6 in the shadow pass) |
+| smoke | 4 | 4 | 1,024 | 1,100 | within |
+| words in the world | 0 | 2 | 0 | none | within (none up in this frame; a frame with a caption up and the help open is to be counted once `1b8f9ae1` is in, B402) |
+| the whole frame | 204 | 100 | 396,100 | 200,000 | 104 draws, 196,100 triangles |
+
+Drawn in the shadow pass against the ruling: the shop's house card (6 draws), Donnie's glass (5), Vince's glass (2).
