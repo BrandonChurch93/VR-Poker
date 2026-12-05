@@ -477,6 +477,55 @@ V, n_rest = clear_balls(V)
 moved_rest = np.linalg.norm(V - V0, axis=1)
 REC["eyes"]["lidPointsMovedOutAtRest"] = n_rest
 REC["eyes"]["farthestLidMoveAtRestM"] = float(moved_rest.max())
+# ------------------------------------------------------------------ the faces, as forms in the points
+# faces.json: what each shape does to the clay beyond the template's own move, given on F2's front view ([x, z] in mm from
+# the middle of the eye line; x is his left). A weight stays 0..1, so the size of a face is built into its shape here.
+FA = json.load(open(os.path.join(HERE, "faces.json")))
+soft_i = np.where(skin | (part == "mouth_interior"))[0]
+front_i = sk_i[V0[sk_i, 1] < 0.03]
+
+
+def front_point(x, z):
+    """the front skin's point at a place on the sheet (rest form)"""
+    d = np.hypot(V0[front_i, 0] - x, V0[front_i, 2] - z)
+    near = front_i[d < d.min() + 0.003]
+    return V0[near[V0[near, 1].argmin()]]
+
+
+def near_w(c, r):
+    return 1.0 - smooth(0.0, r, np.linalg.norm(V0[soft_i] - c, axis=1))
+
+
+REC["faces"] = {}
+for nm, spec in FA["shapes"].items():
+    for key, sx in (((nm + "Left", 1.0), (nm + "Right", -1.0)) if spec.get("pair") else ((nm, 1.0),)):
+        d = shapes[key].copy()
+        before = float(np.linalg.norm(d, axis=1).max())
+        for op in spec["ops"]:
+            kind = op["do"]
+            if kind == "groove":
+                pts = [front_point(sx * p[0] / 1000, p[1] / 1000) for p in op["pts"]]
+                dist = np.full(len(soft_i), 9.0)
+                for a, b in zip(pts[:-1], pts[1:]):
+                    ab = b - a
+                    t = np.clip(((V0[soft_i] - a) @ ab) / (ab @ ab), 0, 1)
+                    dist = np.minimum(dist, np.linalg.norm(V0[soft_i] - (a + t[:, None] * ab), axis=1))
+                w = np.exp(-(dist / (op["w"] / 1000)) ** 2)
+                d[soft_i] -= N0[soft_i] * (w * op["depth"] / 1000)[:, None]
+                continue
+            c = front_point(sx * op["c"][0] / 1000, op["c"][1] / 1000)
+            w = near_w(c, op["r"] / 1000)
+            if kind == "amplify":
+                d[soft_i] *= (1.0 + op["by"] * w)[:, None]
+            elif kind == "push":
+                d[soft_i] += w[:, None] * (np.array(op["move"]) * [sx, 1, 1] / 1000)
+            elif kind == "swell":
+                d[soft_i] += N0[soft_i] * (w * op["h"] / 1000)[:, None]
+            else:
+                raise SystemExit("faces.json: unknown op " + kind)
+        shapes[key] = d
+        REC["faces"][key] = {"ops": len(spec["ops"]), "farthestBeforeMm": round(before * 1000, 2), "farthestAfterMm": round(float(np.linalg.norm(d, axis=1).max()) * 1000, 2)}
+lap("faces " + json.dumps(REC["faces"]))
 for k in list(shapes):
     d = shapes[k]
     if not np.abs(d[sk_i]).any():

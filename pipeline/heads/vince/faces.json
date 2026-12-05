@@ -1,0 +1,10 @@
+{
+  "note": "What each shape does to the clay beyond the template's own move. Places are on F2's front view: [x, z] in mm from the middle of the eye line, x is HIS left (the picture's right), z is up; a move is [x, y, z] mm in the builder's frame (y is back). With pair true the entry makes the Left shape as written and the Right shape mirrored. Ops: amplify (the shape's own move times 1 + by, fading to nothing at r from c), push (a move, fading the same way), swell (out along the surface's own direction by h), groove (a line pressed in, w wide, depth deep). Weights in presets.json stay 0..1: the size of a face is built into its shape here. finish_head.py applies these before the lids are cleared off the eyeballs; export_head.py tucks teeth and tongue after.",
+  "shapes": {
+    "mouthSmile": {
+      "pair": true,
+      "why": "MEASURED Dec 5 on the laugh beside F2 (same metres a pixel, a 10 mm grid over both): my mouth corners at x -49 / +49, z -100 mm; the sheet's at about -57 / +53, z -92 to -95. The template's smile moves the corner (11.9, 15.0, 17.1) mm; it is made larger round the corner.",
+      "ops": [{"do": "amplify", "c": [43, -112], "r": 32, "by": 0.45}]
+    }
+  }
+}
