@@ -1641,3 +1641,13 @@ All MEASURED from its log (`/tmp/whole10.txt` on the joiner's machine) unless ma
 - **The table's `3e2120eb`** (named 2:25 PM MT in B446's form; one test file; B1050 (2)): merged as `474ca190`, tsc 0. The hands' `f20d60ed` (named 2:25 PM MT) and the sound's `c1409ab9` and `38077e52` wait for the next batch.
 - **The unit project on `474ca190a8d3dbd6b18370d379cbc49bc7ccceb7`** began 2:26:34 PM MT, nothing beside it, the probe of B733 (2) in it as a file of the run.
 - The list for the eleventh, named to the lead at 2:27 PM MT: none expected.
+
+## Dec 5, 2:47 to 2:55 PM MT: `men.cuts` falls in the unit project on `474ca190`
+
+- MEASURED in the unit project on `474ca190`: `tests/men.cuts.test.ts` 4 of 5. "a cut on the exact puppet step the cut action's own release key fires does not spuriously carry the released thing (CONTRACT.md section K, seed 26 Sal tick 1260)", line 275: `expected 'glass' to be null`.
+- MEASURED by that one test alone on the join's own merges (5 s each): passes on `ad6669fb` and on `656f5a01` (Sal's `f4ddd9d4`); fails on `c9e85acb` (Sal's `b5a45067`), `a6053796`, `7e7cf896`, `129f4152`. The first merge that moves it is Sal's `b5a45067`.
+- STATED by Sal's builder (2:50 PM MT, B700): `b5a45067` moved `sal.action.sip.2` in `src/scenes/sal/built/glass.json` from `grab: 12, back: 57` to `grab: 14, back: 58`, and in `cigar.json` from `out: 12, back: 58` to `out: 14, back: 59`.
+- The pin is the men's builder's. STATED by him at 2:49 PM MT: the case found by a search inside the test, named in B446's form by 3:30 PM MT. Whether what the test guards holds on the new sip: UNKNOWN until then.
+- The joiner's miss: on `b5a45067` the smoke's file was run and the men's files were not. Asked of Sal's builder from now: `men.cuts`, `men.test` and `men.rowswhole` on his merge with the join's tip beside B446's three.
+- Told to the lead at 2:51 PM MT. No tip is pushed with this failing without the owner's time (B510, B750).
+- The hands' three for the next batch, named 2:50 PM MT in form: `f20d60ed`, `60bba314`, `0d434522` (STATED by the hands' builder: hands on the card 30.40 MB to 15.37 MB on rough).
