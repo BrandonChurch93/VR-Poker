@@ -2559,7 +2559,8 @@ def export(H, names, path, is_film=False):
                 sh_exp[k] = d * scale
         H_exp["shapes"] = sh_exp
     is_rough = path.endswith(".rough.glb")
-    objs = build_objects(H_exp, names, one_material=True, single_prim_parts=is_rough)
+    # B508 (2): rough carries the same cigar & eye parts and material names (clay_cigar, clay_band, clay_ember, clay_ash, clay_eye, clay_iris) as film
+    objs = build_objects(H_exp, names, one_material=True, single_prim_parts=False)
     pose(H_exp, objs, {})
     # what the face player reads from the file (src/faces/CONTRACT.md, sections 8 and 10), as extras on the nodes:
     head = objs["head"]
