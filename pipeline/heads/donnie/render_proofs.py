@@ -132,8 +132,24 @@ def main():
     light_d.shape = "DISK"
     light_d.size = SHOTS["light"]["sizeM"]
     light_d.energy = SHOTS["light"]["watts"]
+    light_d.specular_factor = SHOTS["light"].get("mirrorShare", 1.0)   # how much of the wide lamp a mirror (the wet eye) shows
     light = bpy.data.objects.new("soft", light_d)
     scn.collection.objects.link(light)
+    if light_d.specular_factor == 0.0:
+        # a mirror's own rays find neither the wide lamp nor the even sky nor the ground: the sky alone lies over a wet
+        # eye as a grey veil that lifts the pupil from 10 of 255 to about 60
+        light.visible_glossy = False
+        world.cycles_visibility.glossy = False
+        ground.visible_glossy = False
+    # the wide lamp, about 70 degrees across from the head, lies in a wet eye as a grey patch over the whole iris. What
+    # the surfaces mirror is a small lamp instead (mirrorLamp): it gives no light to the clay's colour, only the gleam.
+    ML = SHOTS.get("mirrorLamp")
+    mirror = None
+    if ML:
+        md = bpy.data.lights.new("mirror", "AREA"); md.shape = "DISK"; md.size = ML["sizeM"]; md.energy = ML["watts"]
+        md.diffuse_factor = 0.0; md.specular_factor = 1.0
+        mirror = bpy.data.objects.new("mirror", md)
+        scn.collection.objects.link(mirror)
     cam_d = bpy.data.cameras.new("cam")
     cam = bpy.data.objects.new("cam", cam_d)
     scn.collection.objects.link(cam)
@@ -187,6 +203,10 @@ def main():
         le = math.radians(SHOTS["light"]["riseDeg"])
         ldir = (fwd * math.cos(la) + left * math.sin(la)) * math.cos(le) + up * math.sin(le)
         look(light, eye + ldir * SHOTS["light"]["distM"], eye, up)
+        if mirror is not None:
+            ma = math.radians(ML["turnDeg"]) + az * SHOTS["light"].get("followsCamera", 1.0)
+            me = math.radians(ML["riseDeg"])
+            look(mirror, eye + ((fwd * math.cos(ma) + left * math.sin(ma)) * math.cos(me) + up * math.sin(me)) * ML["distM"], eye, up)
         scn.render.filepath = os.path.join(out, name + ".png")
         bpy.context.view_layer.update()
         bpy.ops.render.render(write_still=True)
@@ -196,7 +216,7 @@ def main():
                    head=os.path.relpath(head_base, ROOT), body=SHOTS["body"], engine="CYCLES", samples=scn.cycles.samples, pxPerMm=px,
                    eyeRow=eye_row, midColumn=scn.render.resolution_x / 2.0 - v["centreMm"][0] * px, cameraM=dist, turnDeg=v["turnDeg"], shapes=mix, preset=v.get("preset"),
                    blender=bpy.app.version_string,
-                   light=dict(SHOTS["light"], kind="one soft round lamp", skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"], groundSeenGrey=SHOTS.get("groundSeenGrey"), bodyShown=SHOTS.get("bodyShown", True)),
+                   light=dict(SHOTS["light"], kind="one soft round lamp" + (" for the clay's colour; a small lamp (mirrorLamp) gives only the gleam" if ML else ""), mirrorLamp=ML, skyStrength=SHOTS["skyStrength"], backdropGrey=SHOTS["backdropGrey"], groundSeenGrey=SHOTS.get("groundSeenGrey"), bodyShown=SHOTS.get("bodyShown", True)),
                    addedAtRender="nothing: every material number and the normal maps are the file's own; only the colour of the points is wired to the base colour, as the page reads it")
         json.dump(rec, open(os.path.join(out, name + ".json"), "w"), indent=1)
         print("RENDERED", name, rec["commitLabel"])

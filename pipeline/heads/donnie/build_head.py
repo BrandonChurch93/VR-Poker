@@ -241,6 +241,18 @@ def make_warp(T):
                 for way, key in ((1.0, "outer"), (-1.0, "inner")):
                     gc = np.maximum(gc, smooth01((way * nxs / abs(CORNER[sgn][key][0]) - cc["fromShare"]) / (1.0 - cc["fromShare"])))
                 h = h - np.clip(h, 0.0, cc["byMm"]) * gc * (1 - smooth01(h / cc["overMm"]))
+            co = e.get("cornersOut")
+            if co and sgn in CORNER:
+                # F3's opening is longer toward the nose than the two radii's share gives: what lies toward a corner is
+                # turned about the ball's upright line by up to <key>Mm on the ball's surface (minus: toward the pupil),
+                # full at the corner, none before fromShare of the way to it, dying away over pastShare beyond it.
+                nxs = n[:, 0] * sgn
+                th = np.zeros(len(P))
+                for way, key in ((1.0, "outer"), (-1.0, "inner")):
+                    us = way * nxs / abs(CORNER[sgn][key][0])
+                    th += sgn * way * (co[key + "Mm"] / R_EYE) * smooth01((us - co["fromShare"]) / (1.0 - co["fromShare"])) * (1 - smooth01((us - 1.0) / co["pastShare"]))
+                cs, sn = np.cos(th), np.sin(th)
+                n2 = np.stack([n2[:, 0] * cs - n2[:, 1] * sn, n2[:, 0] * sn + n2[:, 1] * cs, n2[:, 2]], axis=1)
             tgt = c2 + n2 * (R_EYE + h)[:, None]
             w = (1 - smooth01((r - R_T - e["fullWithinMm"]) / e["fadeOverMm"])) * smooth01((-u[:, 1] + e["frontFadeMm"]) / e["frontFadeMm"])
             out += w[:, None] * (tgt - P)
