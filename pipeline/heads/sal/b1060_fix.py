@@ -410,6 +410,34 @@ def process_glb(in_path, out_path, laugh_vec):
             tiny = np.linalg.norm(d, axis=1) < 2.5e-4
             d[tiny] = 0.0
 
+    # B1113 (1): on rough, close the right mouth-corner slit at laugh by tapering the
+    # vertical lip-opening split cleanly to 0 toward Sal's right corner (x <= -18 mm)
+    # and gently bringing the upper-lip right corner down to meet the lower lip.
+    if n < 15000:
+        r_corner = (
+            (part == 0)
+            & (co0[:, 0] <= -0.015) & (co0[:, 0] >= -0.032)
+            & (co0[:, 1] <= -0.048)
+            & (co0[:, 2] >= -0.056) & (co0[:, 2] <= -0.034)
+        )
+        rc_idx = np.flatnonzero(r_corner)
+        if len(rc_idx):
+            # Weight ramps 0 at x=-15mm -> 1 at x=-22mm
+            wx = np.clip((-0.015 - co0[rc_idx, 0]) / 0.007, 0.0, 1.0)
+            # Taper vertical jawOpen / mouthLowerDownRight / mouthUpperUpRight opening at the corner
+            for kname in ("jawOpen", "mouthLowerDownRight", "mouthUpperUpRight"):
+                if kname in deltas:
+                    deltas[kname][rc_idx, 2] *= (1.0 - 0.85 * wx)
+                    sync_coincident(deltas[kname], coinc_groups)
+            # Gently lower the upper-lip right corner slightly in mouthSmileRight so the upper
+            # overhang meets the lower lip cleanly without a dark corner notch
+            if "mouthSmileRight" in deltas:
+                upper_rc = rc_idx[co0[rc_idx, 2] > -0.0465]
+                if len(upper_rc):
+                    wx_u = np.clip((-0.016 - co0[upper_rc, 0]) / 0.006, 0.0, 1.0)
+                    deltas["mouthSmileRight"][upper_rc, 2] -= 0.0022 * wx_u
+                    sync_coincident(deltas["mouthSmileRight"], coinc_groups)
+
     # Final exact safety pass after zeroing tiny deltas (accumulated rigidification ONLY!)
     for it2 in range(120):
         any_bad = False
@@ -442,10 +470,45 @@ def process_glb(in_path, out_path, laugh_vec):
 
     # Write Basis and all deltas back to Blender shape keys
     kb["Basis"].data.foreach_set("co", co0.ravel())
+    mesh.vertices.foreach_set("co", co0.ravel())
     for k in kb:
         if k.name == "Basis":
             continue
         k.data.foreach_set("co", (co0 + deltas[k.name]).ravel())
+
+    # B1113 (1): enable backface culling (doubleSided: false) on head material so
+    # backward-facing inner lip walls never draw black over the lower teeth in Three.js.
+    for mat in mesh.materials:
+        if mat is not None:
+            mat.use_backface_culling = True
+
+    # B1113 (1): on rough, blend backward/steep-downward custom normals on the right
+    # mouth-corner skin crease toward forward-outward (-0.35, -0.88, -0.30) so the corner
+    # shades smoothly like film with 0 black pixels (without touching teeth normals).
+    if n < 15000:
+        n_loops = len(mesh.loops)
+        l_nrm = np.empty(n_loops * 3, dtype=np.float32)
+        mesh.corner_normals.foreach_get("vector", l_nrm)
+        l_nrm = l_nrm.reshape(-1, 3)
+        l_vi = np.empty(n_loops, dtype=np.int32)
+        mesh.loops.foreach_get("vertex_index", l_vi)
+        vpos = co0[l_vi]
+        vpart = part[l_vi]
+        rc_loop = (
+            (vpart == 0)
+            & (vpos[:, 0] >= -0.032) & (vpos[:, 0] <= -0.008)
+            & (vpos[:, 1] >= -0.072) & (vpos[:, 1] <= -0.045)
+            & (vpos[:, 2] >= -0.056) & (vpos[:, 2] <= -0.034)
+            & ((l_nrm[:, 1] > -0.25) | (l_nrm[:, 2] < -0.55))
+        )
+        if np.any(rc_loop):
+            tgt = np.array([-0.35, -0.88, -0.32], dtype=np.float32)
+            tgt /= np.linalg.norm(tgt)
+            blended = 0.20 * l_nrm[rc_loop] + 0.80 * tgt
+            blended /= np.maximum(np.linalg.norm(blended, axis=1, keepdims=True), 1e-8)
+            l_nrm[rc_loop] = blended
+            mesh.normals_split_custom_set(l_nrm.tolist())
+            mesh.update()
 
     bpy.ops.export_scene.gltf(
         filepath=out_path,
