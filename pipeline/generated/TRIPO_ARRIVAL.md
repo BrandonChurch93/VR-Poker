@@ -94,6 +94,23 @@ One command runs all of it: `bash pipeline/generated/test_carry.sh`. Its numbers
    too low while the same mesh with y up read right, by a rounding of 0.00000007 m. Now every triangle with an edge
    over 8 mm gets sample points no more than 4 mm apart for the fit's readings (`fit.json` `longTriangles`). The
    stand-in has no such triangle (longest edge 6.87 mm) and its two files are the same bytes as Pass 2's record.
+5. The rough body's draws (lead, B373 and B392: 2 draws in the main pass, 1 in the lamp's shadow pass, at most
+   10,000 triangles). On the rough tier `build_body.sh` sets `GEN_JOIN=cloth` for a man whose row in `men.json` has
+   `roughJoin`: the hand-built shirt and tie that show are thinned piece by piece (`thin_ours.py`, Blender's
+   Decimate; a piece left more than `roughJoinWorstMm` from the hand-built surface is asked again for twice the
+   triangles) and go, with the ring as it is, into the generated mesh: one mesh `<man>_gen_cloth`, one material,
+   one base colour page. A joined part keeps its look without a page of its own: its flat colour times its vertex
+   colours is written as the mesh's vertex colours (the generated cloth's are 1, 1, 1), all its points sit on one
+   white 16-pixel patch in the page's bottom strip, and its roughness and metal are that patch on the roughness
+   page (a delivered file's own page, or a 128 x 128 PNG made here when the file has none, as the stand-in). The
+   skin mesh stays as it is, with its own material. Its node carries `extras.castShadow = false` (three.js:
+   `userData.castShadow`); the game's loader (`src/scenes/sal/built/load.ts`, not this unit's file) sets
+   `castShadow = true` on every mesh as it stands, so the shadow pass draws 2 until one line there reads it.
+   `capture_seat.mjs --cast-as-file --lines` applies it after loading and counts the body alone by the method of
+   `drawlines.mjs`. The hand-built pieces that the jacket hid are read at points 3 mm apart for this build
+   (`under_ours(fine=True)`): read the old way, the rough file's large triangles leave the shirt's whole front panel
+   in, over the generated suit (so it is in the five-mesh rough files of Passes 2 to 4, which `GEN_JOIN=0` still
+   builds to the same bytes). The film tier is not joined and its bytes are unchanged.
 
 ## What is not built yet (said before the file comes)
 

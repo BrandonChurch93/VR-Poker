@@ -65,7 +65,7 @@ def measure(body_path, head_path, man, table_z, out_path, every=1):
         if "skin" not in n: continue                                         # a stand-in head hung on a bone is not cloth
         if n["name"] in MEN[man]["keep"] and n["name"] != MEN[man]["skin"]: continue
         d = skin if n["name"] == MEN[man]["skin"] else cloth
-        d["f"].append(f + sum(len(x) for x in d["v"])); d["v"].append(p); d["j"].append(jn); d["w"].append(wt / wt.sum(1, keepdims=True)); d["gen"].append(np.full(len(p), n["name"] == f"{man}_gen_suit"))
+        d["f"].append(f + sum(len(x) for x in d["v"])); d["v"].append(p); d["j"].append(jn); d["w"].append(wt / wt.sum(1, keepdims=True)); d["gen"].append(np.full(len(p), n["name"] in (f"{man}_gen_suit", f"{man}_gen_cloth")))        # _gen_cloth: a rough tier's joined mesh, the hand-built shirt, tie and ring in it counted with the generated cloth
     for d in (cloth, skin):
         for k in d: d[k] = np.concatenate(d[k])
         dense = np.zeros((len(d["v"]), nb)); np.add.at(dense, (np.repeat(np.arange(len(d["v"])), 4), d["j"].ravel()), d["w"].ravel())

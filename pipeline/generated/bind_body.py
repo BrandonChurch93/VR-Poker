@@ -6,6 +6,8 @@
 The skeleton, its bone names, its rest pose, the named points and every performance are the base file's, byte for
 byte (two digests are compared at the end). Taken out of the base file: its cloth meshes. Kept: <man>_body (our
 rigged hands, wrists and neck) and <man>_ring. Added: one skinned mesh <man>_gen_suit.
+With GEN_JOIN=cloth (the rough tier; lead, B373 and B392): the hand-built shirt and tie that show, thinned, and the
+ring go into the generated mesh, which is then named <man>_gen_cloth: 2 meshes, 2 materials (see joined_parts).
 
   weights  the base body's cloth is posed into the generated mesh's stance (linear blend); each generated point
            takes the weights of the nearest posed base points (place and facing), smoothed over the mesh, 4 bones.
@@ -42,6 +44,11 @@ SET = {k: type(v)(os.environ.get("GEN_" + k, v)) for k, v in SET.items()}
 # other maps' pages, and the largest side of another map's page (0: the page size asked for). For a file that runs
 # over 10,000,000 bytes: GEN_Q_MAPS=80, or GEN_MAP_PX=1024, or fewer maps with GEN_MAPS.
 IMG = dict(Q_COLOUR=int(os.environ.get("GEN_Q_COLOUR", 88)), Q_MAPS=int(os.environ.get("GEN_Q_MAPS", 90)), MAP_PX=int(os.environ.get("GEN_MAP_PX", 0)))
+
+# GEN_JOIN=cloth (the rough tier, set by build_body.sh; lead, B373 and B392): the hand-built cloth that stays (men.json
+# `roughJoin`: thinned to the triangles named there) and the ring go into the generated mesh, which becomes
+# <man>_gen_cloth: one mesh, one material, one atlas. The skin mesh stays as it is. 0: every mesh stays its own.
+JOIN = os.environ.get("GEN_JOIN", "0"); SLOT0 = 48; SLOT = 16        # the joined parts' patches in the page's strip: 16 px each, from column 48 (the caps' three end at 36)
 
 def unit(v): return v / np.linalg.norm(v)
 
@@ -445,7 +452,7 @@ def ease(rest, stance, f, lo, hi, rounds):
     return x, dict(lo=lo, hi=hi, rounds=rounds, edges=int(len(e)), edgesOutsideBefore=out0, edgesOutsideAfterBy5pct=int(((l < 0.95 * lo * ls) | (l > 1.05 * hi * ls)).sum()),
                    movedM=dict(mean=round(float(mvd.mean()), 4), most=round(float(mvd.max()), 4), pointsOver5mm=int((mvd > 0.005).sum())))
 
-def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None):
+def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None, fine=False):
     """OUR shirt (collar, cuffs) and tie stay in the file where the hand-built body shows them. `seen` = the cells
     (6 mm x 2 degrees round the trunk's line) on the front where they are the outermost hand-built cloth. Then:
       1. a whole piece of ours on the trunk's front that the hand-built jacket and waistcoat hid over more than half of
@@ -455,10 +462,16 @@ def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None):
       3. where a piece that stays is seen (grown by one cell), the generated cloth is pressed in under it, DEPTH under
          the deepest of ours there. No generated triangle is taken out.
     Every edge that shows is then an edge the hand-built piece already had, or a cut across the tie where the
-    hand-built waistcoat crossed it (ragged by the tie's own triangles there). Returns the generated points, a keep mask over the hand-built triangles, the record."""
+    hand-built waistcoat crossed it (ragged by the tie's own triangles there). Returns the generated points, a keep mask over the hand-built triangles, the record.
+    `fine` (the rough tier's joined body): the hand-built surfaces are read at points no more than 3 mm apart, and a
+    piece's hidden share is the share of those points, not of its triangles. The rough file's triangles are large
+    (its shirt front: 332 over 2,872 cm2): read at a triangle's corners and edge middles only, cells the jacket covers
+    get no point of the jacket, the shirt front under it counts as seen and stays (MEASURED, Pass 5: hidden share
+    0.238 by the old reading, and the panel shows over the generated suit from the seat)."""
     tb = Tube([0.0, R["hips"][1] - 0.12, R["chest"][2]], [0.0, R["upper_arm_L"][1] + 0.16, R["chest"][2]], 0.0, 1.0, 137, 180)        # cells 6 mm x 2 degrees
     cell = lambda P: (lambda t, th, r, rad: (np.floor(t * tb.nt).astype(int), np.floor((th + np.pi) / (2 * np.pi) * tb.nth).astype(int) % tb.nth, r, rad))(*tb.coords(P))
-    Pf, _, Of = finer(base_P, base_P, ours[:, None].astype(np.float32), base_F, 2); mine = Of[:, 0] > 0.5
+    if fine: Pf, Tf = surface_samples(base_P, base_F, 0.003); mine = ours[base_F[Tf]].all(1)
+    else: Pf, _, Of = finer(base_P, base_P, ours[:, None].astype(np.float32), base_F, 2); mine = Of[:, 0] > 0.5
     ti, hi, r, _ = cell(Pf); ok = (ti >= 0) & (ti < tb.nt)
     Ro = np.zeros((tb.nt, tb.nth)); Rn = np.zeros((tb.nt, tb.nth))
     np.maximum.at(Ro, (ti[ok & mine], hi[ok & mine]), r[ok & mine]); np.maximum.at(Rn, (ti[ok & ~mine], hi[ok & ~mine]), r[ok & ~mine])
@@ -471,15 +484,21 @@ def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None):
     tri = base_P[base_F[of]]; hid = np.ones(len(of), bool); onfront = trunk0[base_F[of]].all(1)
     for q in (tri[:, 0], tri[:, 1], tri[:, 2], tri.mean(1)):
         ti, hi, r, _ = cell(q); ok = (ti >= 0) & (ti < tb.nt); inn = np.zeros(len(q), bool); inn[ok] = near[ti[ok], hi[ok]]; hid &= ok & front[hi] & ~inn; onfront &= ok & front[hi]
+    if fine:        # every point of a triangle, 3 mm apart: the triangle is hidden when all of them are; hid_n and front_n count them for the piece's share
+        S, T = surface_samples(base_P, base_F[of], 0.003); ti, hi, r, _ = cell(S); ok = (ti >= 0) & (ti < tb.nt); inn = np.zeros(len(S), bool); inn[ok] = near[ti[ok], hi[ok]]
+        h_s = ok & front[hi] & ~inn; f_s = ok & front[hi]; n_s = np.bincount(T, minlength=len(of)); hid_n = np.bincount(T, weights=h_s, minlength=len(of)); front_n = np.bincount(T, weights=f_s, minlength=len(of))
+        hid = hid_n == n_s; onfront = front_n == n_s
     pieces = []
     for pc in np.unique(lab[base_F[of][:, 0]]):
         m = lab[base_F[of][:, 0]] == pc; share = float(hid[m].mean()); whole = bool(onfront[m].mean() > 0.5 and share > 0.5)
+        if fine: share = float(hid_n[m].sum() / n_s[m].sum()); whole = bool(front_n[m].sum() / n_s[m].sum() > 0.5 and share > 0.5)
         part = (hid[m] & onfront[m]) if (cut is not None and cut[base_F[of[m]][:, 0]].all()) else np.zeros(int(m.sum()), bool)
         keep_f[of[m]] = ~(np.ones(int(m.sum()), bool) if whole else part)
         pieces.append(dict(triangles=int(m.sum()), hiddenShare=round(share, 3), onTrunkFrontShare=round(float(onfront[m].mean()), 3), takenOut=("whole" if whole else int(part.sum()))))
     # the deepest of ours that is left, a cell
     kept_pts = np.zeros(len(base_P), bool); kept_pts[base_F[keep_f & ours[base_F].all(1)].ravel()] = True
-    Pk, _, Kf = finer(base_P, base_P, kept_pts[:, None].astype(np.float32), base_F[keep_f], 2); kk = Kf[:, 0] > 0.5
+    if fine: Pk, Tk = surface_samples(base_P, base_F[keep_f], 0.003); kk = kept_pts[base_F[keep_f][Tk]].all(1)
+    else: Pk, _, Kf = finer(base_P, base_P, kept_pts[:, None].astype(np.float32), base_F[keep_f], 2); kk = Kf[:, 0] > 0.5
     ti, hi, r, _ = cell(Pk); ok = (ti >= 0) & (ti < tb.nt) & kk
     Rlow = np.full((tb.nt, tb.nth), 9.0); np.minimum.at(Rlow, (ti[ok], hi[ok]), r[ok])
     win = ndimage.binary_dilation(seen & (Rlow < 9.0), np.ones((3, 3)))
@@ -488,8 +507,89 @@ def under_ours(rest, Wd, base_P, base_F, base_W, ours, names, R, cut=None):
     ti, hi, r, rad = cell(rest); ok = (ti >= 0) & (ti < tb.nt); trunk = part_weights(Wd, names)["trunk"] > 0.5
     need = np.zeros(len(rest)); inw = np.zeros(len(rest), bool); inw[ok] = win[ti[ok], hi[ok]]; need[ok] = low[ti[ok], hi[ok]] - SET["DEPTH"]
     m = inw & (need > 0.02) & (r > need) & (r < need + 0.06) & trunk; out = rest.copy(); out[m] += (need[m] / r[m] - 1.0)[:, None] * rad[m]
-    return out, keep_f, dict(cells=[tb.nt, tb.nth], cellsUnderOurs=int(win.sum()), pointsPressedUnder=int(m.sum()), deepestM=round(float((r[m] - need[m]).max()) if m.any() else 0.0, 4), depthUnderOursM=SET["DEPTH"],
+    return out, keep_f, dict(readAt="points no more than 3 mm apart; a piece's hidden share by points" if fine else "corners and edge middles, twice; a piece's hidden share by triangles", cells=[tb.nt, tb.nth], cellsUnderOurs=int(win.sum()), pointsPressedUnder=int(m.sum()), deepestM=round(float((r[m] - need[m]).max()) if m.any() else 0.0, 4), depthUnderOursM=SET["DEPTH"],
                              piecesOfOurs=sorted(pieces, key=lambda d: -d["triangles"])[:24], piecesOfOursCount=len(pieces), trianglesOfOursTakenOut=int((~keep_f).sum()), trianglesOfOursKept=int((keep_f & ours[base_F].all(1)).sum()))
+
+def nearest_on(P, F, Q, long_edge=0.004):
+    """for points Q: the nearest triangle of (P, F), the three shares of its corners there, the distance"""
+    S, T = surface_samples(P, F, long_edge); _, idx = cKDTree(S).query(Q, k=min(8, len(S))); idx = idx.reshape(len(Q), -1); cand = T[idx]
+    w, dd = closest_on_triangles(Q[:, None, :], P[F[cand][:, :, 0]], P[F[cand][:, :, 1]], P[F[cand][:, :, 2]])
+    k = np.argmin(dd, 1); r = np.arange(len(Q)); return cand[r, k], w[r, k], dd[r, k]
+
+def joined_parts(g, man, keep_of, nb, work):
+    """The hand-built meshes that go into the generated mesh on the rough tier (men.json `roughJoin`, and `joinWhole`
+    as they are). A mesh named in `roughJoin` is thinned piece by piece (thin_ours.py, Blender): one density of
+    triangles a square metre for all its pieces, a piece never asked for more than it has. Bone weights and vertex
+    colours are read off the hand-built surface at the nearest place of the same piece; a part's flat colour is
+    multiplied into its vertex colours, so the page needs only a white patch for it. Returns the parts and the record."""
+    import subprocess
+    row = MEN[man]; want = row["roughJoin"]; whole = row.get("joinWhole", []); parts = []; jobs = {}; n_job = 0
+    for i, n in g.mesh_nodes():
+        short = n["name"][len(man) + 1:]
+        if short not in want and short not in whole: continue
+        prims = g.j["meshes"][n["mesh"]]["primitives"]; assert len(prims) == 1, n["name"]
+        P, N, F, J, W, _ = g.mesh_arrays(i); W = W / W.sum(1, keepdims=True); a = prims[0]["attributes"]
+        C = g.acc(a["COLOR_0"]).astype(float)[:, :3] if "COLOR_0" in a else np.ones((len(P), 3))
+        mt = g.j["materials"][prims[0]["material"]]; pbr = mt.get("pbrMetallicRoughness", {}); fac = np.array(pbr.get("baseColorFactor", [1, 1, 1, 1]), float)[:3]
+        if keep_of.get(i) is not None: F = F[keep_of[i]]
+        part = dict(name=n["name"], P=P, N=N, F=F, J=J, W=W, C=C * fac, rough=float(pbr.get("roughnessFactor", 1.0)), metal=float(pbr.get("metallicFactor", 1.0)),
+                    rec=dict(mesh=n["name"], material=mt.get("name"), flatColourLinear=[round(float(x), 6) for x in fac], roughness=round(float(pbr.get("roughnessFactor", 1.0)), 4), metal=round(float(pbr.get("metallicFactor", 1.0)), 4),
+                             hadVertexColours="COLOR_0" in a, trianglesBefore=int(len(F)), pointsBefore=int(len(np.unique(F)))))
+        if short in want and want[short] < len(F):
+            _, place = np.unique(np.round(P / 2e-5).astype(np.int64), axis=0, return_inverse=True); place = place.ravel()        # the file repeats a point at every seam: pieces and the thinning go by place
+            e = place[np.concatenate([F[:, [0, 1]], F[:, [1, 2]]])]; _, lab = csgraph.connected_components(sparse.coo_matrix((np.ones(len(e), np.int8), (e[:, 0], e[:, 1])), shape=(int(place.max()) + 1,) * 2), directed=False)
+            fl = lab[place[F[:, 0]]]; ids = np.unique(fl); tri = P[F]; area = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1) / 2
+            ar = np.array([area[fl == k].sum() for k in ids]); nt = np.array([int((fl == k).sum()) for k in ids]); lo, hi = 0.0, float((nt / ar).max())
+            for _ in range(60):        # the one density at which the pieces' triangles add up to what is asked
+                mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.minimum(nt, mid * ar).sum() < want[short] else (lo, mid)
+            ask = np.minimum(nt, np.floor(lo * ar)).astype(int); part["pieces"] = []
+            for k, t in zip(ids, ask):
+                Fk = F[fl == k]; pl, inv = np.unique(place[Fk], return_inverse=True); first = np.zeros(len(pl), np.int64); first[inv.ravel()] = Fk.ravel()
+                jobs[f"P{n_job}"] = P[first]; jobs[f"F{n_job}"] = inv.reshape(-1, 3); jobs[f"T{n_job}"] = int(t); part["pieces"].append([n_job, Fk, int(t), 0]); n_job += 1
+            part["rec"]["trianglesPerSquareMetreAsked"] = round(lo)
+        parts.append(part)
+    thin = None
+    if n_job:
+        os.makedirs(work, exist_ok=True); a_in = os.path.join(work, "thin_in.npz"); a_out = os.path.join(work, "thin_out.npz"); np.savez(a_in, count=n_job, **jobs)
+        here = os.path.dirname(os.path.abspath(__file__)); blender = os.environ.get("BLENDER", os.path.join(here, "..", "..", ".tools", "blender", "blender"))
+        r = subprocess.run([blender, "--background", "--python", os.path.join(here, "thin_ours.py"), "--", a_in, a_out], capture_output=True, text=True)
+        assert r.returncode == 0 and os.path.exists(a_out), "thin_ours.py failed: " + r.stdout[-800:] + r.stderr[-800:]
+        thin = dict(np.load(a_out)); tol = float(row.get("roughJoinWorstMm", 5.0)) / 1000; rounds = 0
+        while rounds < 5:        # a piece that left the hand-built surface by more than the row's roughJoinWorstMm is asked again for twice the triangles, never more than it has
+            again = []
+            for part in parts:
+                for pc in part.get("pieces", []):
+                    job, Fk, asked = pc[:3]; p2 = thin[f"P{job}"]; f2 = thin[f"F{job}"].astype(np.int64); full = len(Fk)
+                    far = np.inf if not len(f2) else nearest_on(p2, f2, part["P"][np.unique(Fk)])[2].max()
+                    if far > tol and asked < full: pc[2] = min(full, max(asked * 2, 8)); pc[3] += 1; jobs[f"T{job}"] = pc[2]; again.append(job)
+            if not again: break
+            rounds += 1; np.savez(a_in, count=n_job, **jobs)
+            r = subprocess.run([blender, "--background", "--python", os.path.join(here, "thin_ours.py"), "--", a_in, a_out], capture_output=True, text=True)
+            assert r.returncode == 0, "thin_ours.py failed: " + r.stdout[-800:] + r.stderr[-800:]
+            thin = dict(np.load(a_out))
+    out = []
+    for part in parts:
+        P, F, W, C = part["P"], part["F"], part["W"], part["C"]; rec = part["rec"]
+        dense = np.zeros((len(P), nb)); np.add.at(dense, (np.repeat(np.arange(len(P)), 4), part["J"].ravel()), W.ravel())
+        if "pieces" not in part:
+            used = np.unique(F); remap = -np.ones(len(P), np.int64); remap[used] = np.arange(len(used)); top, tw = top4(dense[used])
+            out.append(dict(name=part["name"], P=P[used], N=part["N"][used], C=C[used], J=top, W=tw, F=remap[F], rough=part["rough"], metal=part["metal"], rec=dict(rec, thinned=False, triangles=int(len(F)), points=int(len(used))))); continue
+        Ps = []; Ns = []; Cs = []; Ws = []; Fs = []; off = 0; d_new = []; d_old = []; pcs = []
+        for job, Fk, asked, doubled in part["pieces"]:
+            p2 = thin[f"P{job}"]; f2 = thin[f"F{job}"].astype(np.int64); n2 = thin[f"N{job}"]
+            key = np.concatenate([f2.reshape(-1, 1), np.round(n2.reshape(-1, 3) * 2000).astype(np.int64)], 1); uq, inv = np.unique(key, axis=0, return_inverse=True); vi = uq[:, 0]        # a point is split where its corners carry different normals
+            nn = np.zeros((len(uq), 3)); np.add.at(nn, inv.ravel(), n2.reshape(-1, 3)); nn /= np.maximum(np.linalg.norm(nn, axis=1, keepdims=True), 1e-12)
+            t, w, dd = nearest_on(P, Fk, p2[vi]); d_new.append(dd)
+            Ws.append(np.einsum("nk,nkb->nb", w, dense[Fk[t]])); Cs.append(np.einsum("nk,nkc->nc", w, C[Fk[t]])); Ps.append(p2[vi]); Ns.append(nn); Fs.append(inv.reshape(-1, 3) + off); off += len(vi)
+            far = nearest_on(p2, f2, P[np.unique(Fk)])[2]; d_old.append(far)
+            pcs.append(dict(trianglesBefore=int(len(Fk)), asked=asked, askDoubledTimes=doubled, triangles=int(len(f2)), handBuiltPointsToItWorstMm=round(float(far.max()) * 1000, 3), itsPointsToTheHandBuiltWorstMm=round(float(dd.max()) * 1000, 3)))
+        d_new = np.concatenate(d_new); d_old = np.concatenate(d_old); top, tw = top4(np.concatenate(Ws))
+        mm = lambda x: dict(median=round(float(np.median(x)) * 1000, 3), p99=round(float(np.percentile(x, 99)) * 1000, 3), worst=round(float(x.max()) * 1000, 3))
+        out.append(dict(name=part["name"], P=np.concatenate(Ps), N=np.concatenate(Ns), C=np.concatenate(Cs), J=top, W=tw, F=np.concatenate(Fs), rough=part["rough"], metal=part["metal"],
+                        rec=dict(rec, thinned=True, triangles=int(sum(len(x) for x in Fs)), points=int(off), pieces=sorted(pcs, key=lambda q: -q["trianglesBefore"]), sharpEdgeDeg=60.0, askedAgainOverMm=float(row.get("roughJoinWorstMm", 5.0)),
+                                 thinnedPointsToTheHandBuiltSurfaceMm=mm(d_new), handBuiltPointsToTheThinnedSurfaceMm=mm(d_old),
+                                 weightsAndColours="read off the hand-built surface at the nearest place of the same piece, 4 bones a point")))
+    return out
 
 def finer(P, N, W, F, times):
     """each triangle into 4, `times` times; a new point takes the mean place, facing and weights of its edge's two ends"""
@@ -633,7 +733,7 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             cd = np.zeros((len(cv), nb)); np.add.at(cd, (np.repeat(np.arange(len(cv)), 4), cj.ravel()), cw.ravel()); cr = move(cr, cd, tell=move.told)
         if SET["REST_W"]: Wg = rest_weights(rest, f, P0, N0, dense, Wg, names, rounds=SET["REST_W"], mu=SET["MU"], base_F=F0, times=SET["FINER"]); top, tw = top4(Wg)
         if O0.any() and SET["WINDOW"]:
-            pressed, ours_keep, env_rec["underOurs"] = under_ours(rest, Wg, P0, F0, dense, O0, names, Rj, C0)
+            pressed, ours_keep, env_rec["underOurs"] = under_ours(rest, Wg, P0, F0, dense, O0, names, Rj, C0, fine=JOIN == "cloth")
             if cap_n:
                 o = 0
                 for lp in cap_loops: cr[o:o + len(lp)] = pressed[lp]; cr[o + len(lp)] += (pressed[lp] - rest[lp]).mean(0); o += len(lp) + 1
@@ -664,11 +764,37 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
         Pn.append(p); Nn.append(n); UV.append(uv); Jn.append(j); Wn.append(wt); Fn.append(ff + off); off += len(p)
     Pn = np.concatenate(Pn).astype(np.float32); Nn = np.concatenate(Nn).astype(np.float32); UV = np.concatenate(UV).astype(np.float32)
     Jn = np.concatenate(Jn).astype(np.uint8); Wn = np.concatenate(Wn).astype(np.float32); Fn = np.concatenate(Fn).astype(np.uint32)
+    # --- the rough tier's one cloth mesh: the hand-built cloth that stays and the ring join the generated mesh
+    join_rec = None; Cn = None; orm_new = None; slots = []
+    if JOIN == "cloth":
+        keep_of = {i: (ours_keep[a0:a0 + n0] if ours_keep is not None else None) for i, a0, n0 in F0_span}
+        parts = joined_parts(g, man, keep_of, nb, os.path.join(os.path.dirname(os.path.abspath(out_path)), "join_" + os.path.basename(out_path)))
+        lo_uv = UV[:len(UV) - cap_n] * tex if cap_n else UV * tex        # the generated mesh's own layout must stay clear of the parts' patches
+        x1 = SLOT0 + SLOT * len(parts); near = (lo_uv[:, 1] > tex - STRIP - 1) & (lo_uv[:, 0] > SLOT0 - 2) & (lo_uv[:, 0] < x1 + 2)
+        assert not near.any(), f"{int(near.sum())} points of the generated layout lie on the joined parts' patches"
+        fa = own_rec["factors"] if own is not None and "metallicRoughness" in extra else None
+        rf = (fa["roughness"][0] if len(fa["roughness"]) == 1 else 1.0) if fa else 1.0; mf = (fa["metallic"][0] if len(fa["metallic"]) == 1 else 1.0) if fa else 1.0
+        if fa is None:        # no roughness page of the file's: a small one is made, the generated cloth's flat values on it and each part's on its patch
+            side = max(64, tex // 8); orm_new = np.zeros((side, side, 3), np.uint8); orm_new[:] = (255, int(round(255 * 0.85)), 0)
+        Cn = [np.ones((len(Pn), 3), np.float32)]; Pj = [Pn]; Nj = [Nn]; UVj = [UV]; Jj = [Jn]; Wj = [Wn]; Fj = [Fn]; off = len(Pn); prs = []
+        for k, pt in enumerate(parts):
+            c0 = SLOT0 + SLOT * k; uvk = np.array([(c0 + SLOT / 2) / tex, 1 - STRIP / 2 / tex]); atlas[tex - STRIP:, c0:c0 + SLOT] = 255
+            orm = (255, int(np.clip(round(255 * pt["rough"] / rf), 0, 255)), int(np.clip(round(255 * pt["metal"] / mf), 0, 255)) if mf > 0 else 0)
+            pages_ = ([(orm_new, orm)] if orm_new is not None else []) + ([(extra[kd], (128, 128, 255) if kd == "normal" else orm) for kd in extra] if own is not None else [])
+            for pg, val in pages_:
+                q = pg.shape[0] / tex; pg[int(round((tex - STRIP) * q)):, int(round(c0 * q)):int(round((c0 + SLOT) * q))] = val
+            Pj.append(pt["P"].astype(np.float32)); Nj.append(pt["N"].astype(np.float32)); UVj.append(np.tile(uvk, (len(pt["P"]), 1)).astype(np.float32)); Jj.append(pt["J"].astype(np.uint8)); Wj.append(pt["W"].astype(np.float32))
+            Cn.append(pt["C"].astype(np.float32)); Fj.append((pt["F"] + off).astype(np.uint32)); off += len(pt["P"])
+            slots.append(dict(part=pt["name"], uv=[float(uvk[0]), float(uvk[1])], wanted=dict(baseColor=[255, 255, 255], roughness=orm[1] / 255 * rf, metal=orm[2] / 255 * mf), asked=dict(roughness=pt["rough"], metal=pt["metal"])))
+            prs.append(pt["rec"])
+        Pn = np.concatenate(Pj); Nn = np.concatenate(Nj); UV = np.concatenate(UVj); Jn = np.concatenate(Jj); Wn = np.concatenate(Wj); Fn = np.concatenate(Fj); Cn = np.concatenate(Cn)
+        join_rec = dict(mode=JOIN, parts=prs, factorsOfTheMaterial=dict(roughness=rf, metallic=mf), roughnessPage=("made here, PNG, %d x %d: the generated cloth's flat 0.85 and 0, a part's values on its patch" % (orm_new.shape[1], orm_new.shape[0])) if orm_new is not None else "the file's own, a part's values on its patch",
+                        colour="a part's flat colour times its vertex colours, as vertex colours of the one mesh (the generated cloth's are 1, 1, 1); its patch on the page is white")
     # --- the file
-    g.remove_mesh_nodes({f"{man}_{c}" for c in MEN[man]["cloth"]} | ({f"{man}_{c}" for c in MEN[man].get("ours", [])} if mode == "pass1" else set()))
+    g.remove_mesh_nodes(({p_["name"] for p_ in parts} if JOIN == "cloth" else set()) | {f"{man}_{c}" for c in MEN[man]["cloth"]} | ({f"{man}_{c}" for c in MEN[man].get("ours", [])} if mode == "pass1" else set()))
     if ours_keep is not None:
         for i, a0, n0 in F0_span:
-            if not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])
+            if "mesh" in g.j["nodes"][i] and not ours_keep[a0:a0 + n0].all(): g.keep_faces(i, ours_keep[a0:a0 + n0])        # a joined part is gone already: its cut went into the join
     buf = io.BytesIO(); Image.fromarray(atlas).save(buf, "JPEG", quality=IMG["Q_COLOUR"], optimize=False, subsampling=0); jpg = buf.getvalue()
     mat = f"{man}_gen_projected" if own is None else f"{man}_gen_baked" if baker else f"{man}_gen_own"
     t = g.add_image(jpg, "image/jpeg", mat); more = {}; pages = {}
@@ -687,11 +813,20 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
             m_["pbrMetallicRoughness"]["metallicRoughnessTexture"] = {"index": more["metallicRoughness"]}
             m_["pbrMetallicRoughness"]["metallicFactor"] = fa["metallic"][0] if len(fa["metallic"]) == 1 else 1.0; m_["pbrMetallicRoughness"]["roughnessFactor"] = fa["roughness"][0] if len(fa["roughness"]) == 1 else 1.0
         if "occlusion" in more: m_["occlusionTexture"] = {"index": more["occlusion"], "strength": own_rec["occlusion"]["strength"]}
+    if orm_new is not None:
+        b3 = io.BytesIO(); Image.fromarray(orm_new).save(b3, "PNG", optimize=False); m_ = g.j["materials"][-1]
+        m_["pbrMetallicRoughness"]["metallicRoughnessTexture"] = {"index": g.add_image(b3.getvalue(), "image/png", f"{mat}_joinedRoughness")}; m_["pbrMetallicRoughness"]["metallicFactor"] = 1.0; m_["pbrMetallicRoughness"]["roughnessFactor"] = 1.0
+        join_rec["roughnessPageBytes"] = len(b3.getvalue())
     prim = {"attributes": {"POSITION": g.add_accessor(Pn, 5126, "VEC3", 34962, minmax=True), "NORMAL": g.add_accessor(Nn, 5126, "VEC3", 34962),
                            "TEXCOORD_0": g.add_accessor(UV, 5126, "VEC2", 34962), "JOINTS_0": g.add_accessor(Jn, 5121, "VEC4", 34962), "WEIGHTS_0": g.add_accessor(Wn, 5126, "VEC4", 34962)},
             "indices": g.add_accessor(Fn.ravel(), 5125, "SCALAR", 34963), "material": len(g.j["materials"]) - 1}
-    g.j["meshes"].append({"name": f"{man}_gen_suit", "primitives": [prim]})
-    g.j["nodes"].append({"name": f"{man}_gen_suit", "mesh": len(g.j["meshes"]) - 1, "skin": 0})
+    gen_name = f"{man}_gen_cloth" if join_rec else f"{man}_gen_suit"
+    if join_rec:
+        prim["attributes"]["COLOR_0"] = g.add_accessor(Cn, 5126, "VEC3", 34962)
+        for nd in g.j["nodes"]:        # the lamp's shadow comes from the cloth mesh only (lead, B392): said in the file, for the loader to read
+            if nd.get("name") in MEN[man]["keep"] and "mesh" in nd and nd["name"] not in {p_["name"] for p_ in parts}: nd["extras"] = dict(nd.get("extras", {}), castShadow=False)
+    g.j["meshes"].append({"name": gen_name, "primitives": [prim]})
+    g.j["nodes"].append({"name": gen_name, "mesh": len(g.j["meshes"]) - 1, "skin": 0})
     holder = next(n for n in g.j["nodes"] if n.get("name") == f"{man}_skeleton"); holder["children"].append(len(g.j["nodes"]) - 1)
     g.compact(); sha = g.save(out_path)
     g2 = Glb(out_path); dig1 = (g2.skeleton_digest(), g2.animation_digest(), len(g2.j.get("animations", [])))
@@ -710,6 +845,22 @@ def build(fit_path, prep_path, base_path, front_png, back_png, out_path, tex, re
                weights=dict(source="nearest 6 posed base cloth points, place + 0.05 x facing", smoothingRounds=12, bonesPerPoint=4) if mode == "pass1" else
                        dict(forUnposing="nearest 6 posed base cloth points, place + 0.05 x facing, 12 smoothing rounds", inTheFile="nearest 6 points of the hand-built cloth (made finer) in our rest pose, place + 0.05 x facing + MU x part, REST_W smoothing rounds", bonesPerPoint=4),
                restBounds=[Pn.min(0).round(4).tolist(), Pn.max(0).round(4).tolist()])
+    nodes = g2.mesh_nodes(); rec["meshes"] = len(nodes); rec["materials"] = len(g2.j["materials"]); rec["imagesInTheFile"] = len(g2.j.get("images", []))
+    if join_rec:        # what the saved file's images give at each part's patch, read as the page reads them (between texels)
+        mt = g2.j["materials"][g2.j["meshes"][next(n for _, n in nodes if n["name"] == gen_name)["mesh"]]["primitives"][0]["material"]]; pbr = mt["pbrMetallicRoughness"]
+        def img(ti):
+            im = g2.j["images"][g2.j["textures"][ti]["source"]]; bv = g2.j["bufferViews"][im["bufferView"]]; o = bv.get("byteOffset", 0)
+            return np.asarray(Image.open(io.BytesIO(bytes(g2.bin[o:o + bv["byteLength"]]))).convert("RGB")).astype(float)
+        A = img(pbr["baseColorTexture"]["index"]); M = img(pbr["metallicRoughnessTexture"]["index"]); Nm = img(mt["normalTexture"]["index"]) if "normalTexture" in mt else None
+        for sl in slots:
+            u = np.array([sl["uv"]]); mr = bilinear(M, u)[0]
+            sl["read"] = dict(baseColor=[round(float(x), 2) for x in bilinear(A, u)[0]], roughness=round(float(mr[1]) / 255 * pbr.get("roughnessFactor", 1.0), 4), metal=round(float(mr[2]) / 255 * pbr.get("metallicFactor", 1.0), 4))
+            if Nm is not None: sl["read"]["normal"] = [round(float(x), 2) for x in bilinear(Nm, u)[0]]
+        skin_shadow = [n["name"] for _, n in nodes if n.get("extras", {}).get("castShadow") is False]
+        join_rec.update(patches=slots, mesh=gen_name, noShadowAskedOf=skin_shadow,
+                        draws=dict(mainPass=len(nodes), lampShadowPass=len(nodes) - len(skin_shadow), rule="one draw a mesh primitive; the shadow count holds once the loader reads the node's extras.castShadow (false on the skin mesh); the loader as it stands lets every mesh cast"),
+                        budget=dict(triangles=MEN[man].get("roughBudget"), within=bool(sum(tris.values()) <= MEN[man]["roughBudget"]) if MEN[man].get("roughBudget") else None))
+        rec["join"] = join_rec
     json.dump(rec, open(rec_path, "w"), indent=1)
     print("BIND", out_path, sha[:16], rec["bytes"], "bytes", rec["trianglesTotal"], "triangles", "caps", cap_rec)
     return rec

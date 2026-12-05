@@ -2,7 +2,16 @@
 // Seat and side stills of Sal in the real game scene, film or rough tier, with a body file of our choice.
 //
 //   node pipeline/generated/capture_seat.mjs --site <tree of the site> --men <folder holding assets/men/*.glb> --out <folder>
-//        [--shots rest,sip3,...] [--tier film] [--size 2720x1530]
+//        [--shots rest,sip3,...] [--tier film] [--size 2720x1530] [--cast-as-file] [--lines]
+//
+// --cast-as-file: a mesh whose node in the file carries extras.castShadow = false (three.js: userData.castShadow) is
+//   taken out of the lamp's shadow pass HERE, after the page has loaded it. The game's loader as it stands lets every
+//   mesh cast (src/scenes/sal/built/load.ts, not this unit's file); this flag shows what one line there would give.
+//   The names are in capture.json (castOffAsTheFileAsks). Without the flag nothing is touched.
+// --lines: after each still, the draws of Sal's body alone, by the method of the joiner's
+//   pipeline/look/bench/whole_game_join1/drawlines.mjs (agent/whole-game): every other shape's layers.mask = 0, one
+//   still as it stands and one with castShadow off on the body's meshes; main pass = the second, shadow pass = the
+//   first minus the second. One sample's count from vrPoker.stats().
 //
 // The page is the built site of <site> (its dist/), served with <men> in front of <site>/public, so the body and
 // head files the page asks for (assets/men/sal-body.<tier>.glb, sal-head.<tier>.glb) are the ones in <men>. No line
@@ -17,6 +26,7 @@ import { fileURLToPath } from "node:url";
 
 const flag = (k, d) => { const i = process.argv.indexOf("--" + k); return i > 0 ? process.argv[i + 1] : d; };
 const site = resolve(flag("site", "/tmp/wt-sal")); const men = resolve(flag("men")); const outDir = resolve(flag("out"));
+const castAsFile = process.argv.includes("--cast-as-file"); const wantLines = process.argv.includes("--lines");
 const tier = flag("tier", "film"); const [W, H] = flag("size", "2720x1530").split("x").map(Number);
 const { pngOf, now, seconds } = await import(resolve(site, "tools/lib/page.mjs"));
 const { openSite } = await import(resolve(site, "tools/lib/frozen.mjs"));
@@ -155,7 +165,7 @@ const started = now();
 const git = (dir, a) => execSync(`git -C ${JSON.stringify(dir)} ${a}`, { encoding: "utf8" }).trim();
 const here = dirname(fileURLToPath(import.meta.url));
 const meta = { code: { commit: git(here, "rev-parse HEAD"), uncommittedChanges: git(here, "status --short") || "none" }, siteTree: { commit: git(site, "rev-parse HEAD"), changedTrackedFiles: git(site, "status --short --untracked-files=no") || "none" },
-  site, men, tier, size: [W, H], seed, preset, eye: EYE, restFace: REST_FACE,
+  site, men, tier, castAsFile, size: [W, H], seed, preset, eye: EYE, restFace: REST_FACE,
   files: Object.fromEntries(["body", "head"].map((k) => [k, { path: `assets/men/sal-${k}.${tier}.glb`, sha256: sha(resolve(men, `assets/men/sal-${k}.${tier}.glb`)) }])), stills: {} };
 const { page, close, consoleLines } = await openSite(resolve(site, "dist"), { width: W, height: H, tier, seed, from: site, query: { preset, bench: "men", lamp: "1", sal: "built" }, beside: [men, resolve(site, "public")] });
 try {
@@ -166,12 +176,13 @@ try {
     await page.evaluate(() => { let top = window.vrPokerWorld.bench.group; while (top.parent) top = top.parent; const old = top.getObjectByName("call239_standin_cards"); if (old && old.parent) old.parent.remove(old); });
     await page.evaluate((text) => window.vrPoker.loadTake(text), patchSalLookAtPlayer(baseText, m));
     await page.evaluate(() => window.vrPoker.still("room.v1", 0));
-    const info = await page.evaluate(({ weights, hooked }) => {
+    const info = await page.evaluate(({ weights, hooked, castAsFile }) => {
       let top = window.vrPokerWorld.bench.group; while (top.parent) top = top.parent; top.updateMatrixWorld(true);
       const sal = top.getObjectByName("sal.built"); if (!sal) throw new Error("sal.built not found in scene");
-      let headMesh = null, headTris = 0, bodyTris = 0; const meshes = {};
+      let headMesh = null, headTris = 0, bodyTris = 0; const meshes = {}; const castOff = []; const askedOff = [];
       sal.traverse((o) => {
-        if (!o.isMesh) return; const g = o.geometry; const tris = (g.index ? g.index.count : g.getAttribute("position").count) / 3;
+        if (!o.isMesh) return;
+        if (o.userData && o.userData.castShadow === false) { askedOff.push(o.name); if (castAsFile) { o.castShadow = false; castOff.push(o.name); } } const g = o.geometry; const tris = (g.index ? g.index.count : g.getAttribute("position").count) / 3;
         if (o.morphTargetDictionary && o.morphTargetInfluences) { headMesh = o; headTris += tris; } else {
           // which images the page bound to this mesh (not what the file names: what the page's own material holds when the still is drawn)
           const mt = o.material || {}; const bound = {};
@@ -191,8 +202,8 @@ try {
         };
       }
       const P = (n) => { const o = sal.getObjectByName(n); return o ? o.getWorldPosition(sal.position.clone()).toArray().map((x) => Number(x.toFixed(4))) : null; };
-      return { headTris, bodyTris, meshes, holdLWorld: P("sal_hold_L"), holdRWorld: P("sal_hold_R"), chestWorld: P("chest"), headMountWorld: P("sal_head_mount"), salWorld: sal.getWorldPosition(sal.position.clone()).toArray() };
-    }, { weights: REST_FACE, hooked });
+      return { headTris, bodyTris, meshes, fileAsksNoShadowOf: askedOff, castOffAsTheFileAsks: castOff, holdLWorld: P("sal_hold_L"), holdRWorld: P("sal_hold_R"), chestWorld: P("chest"), headMountWorld: P("sal_head_mount"), salWorld: sal.getWorldPosition(sal.position.clone()).toArray() };
+    }, { weights: REST_FACE, hooked, castAsFile });
     hooked = true;
     if (m.cards) await page.evaluate(attachStandinFanInPage, CARD_SPEC);
     const c = info.chestWorld; const cam = side ? { place: [c[0] + 1.85, c[1] + 0.1, c[2] + 0.2], aim: [c[0], c[1] + 0.1, c[2] + 0.2], fov: 44 } : null;
@@ -216,7 +227,27 @@ try {
       return { dataUrl, stats, hidden };
     }, { cam, hideSal: !!m.hideSal });
     const file = `${key}.${tier}.png`; writeFileSync(resolve(outDir, file), pngOf(dataUrl));
-    meta.stills[key] = { file, clip: m.clip, action: m.action ?? null, variant: m.variant ?? null, step: m.step ?? null, camera: cam ?? "room.v1 (the player's eye)", draws: stats.perSample.calls, triangles: stats.perSample.triangles ?? null, stats: stats.perSample, sceneInfo: info, hiddenForThisStill: hidden, seconds: Number(seconds(t0).toFixed(1)) };
+    const bodyLine = !wantLines ? null : await page.evaluate(async () => {
+      let top = window.vrPokerWorld.bench.group; while (top.parent) top = top.parent;
+      const sal = top.getObjectByName("sal.built"); const all = []; const mine = [];
+      top.traverse((o) => { if (o.isMesh || o.isPoints || o.isLine || o.isSprite) all.push(o); });
+      sal.traverse((o) => { if (o.isSkinnedMesh && !(o.morphTargetDictionary && o.morphTargetInfluences)) mine.push(o); });
+      const masks = all.map((o) => o.layers.mask); const casts = mine.map((o) => o.castShadow);
+      const count = async () => { await window.vrPoker.still("room.v1", 0); const st = window.vrPoker.stats().perSample; return { draws: Math.round(st.calls), triangles: Math.round(st.triangles) }; };
+      const whole = await count();
+      all.forEach((o) => { if (!mine.includes(o)) o.layers.mask = 0; });
+      const alone = await count();
+      mine.forEach((o) => { o.castShadow = false; });
+      const noShadow = await count();
+      mine.forEach((o, i) => { o.castShadow = casts[i]; }); all.forEach((o, i) => { o.layers.mask = masks[i]; });
+      await window.vrPoker.still("room.v1", 0);
+      const tris = (o) => (o.geometry.index ? o.geometry.index.count : o.geometry.getAttribute("position").count) / 3;
+      return { method: "as drawlines.mjs on agent/whole-game: the body's skinned meshes drawn alone by layers (every other shape's mask 0), once as they stand and once with castShadow off; one sample",
+        meshes: mine.map((o, i) => ({ name: o.name, triangles: tris(o), castsShadow: casts[i] })), wholeFrame: whole,
+        draws: alone.draws, inMainPass: noShadow.draws, inShadowPass: alone.draws - noShadow.draws, trianglesDrawnAlone: alone.triangles, trianglesInMainPass: noShadow.triangles, trianglesInItsMeshes: mine.reduce((n, o) => n + tris(o), 0) };
+    });
+    meta.stills[key] = { file, clip: m.clip, action: m.action ?? null, variant: m.variant ?? null, step: m.step ?? null, camera: cam ?? "room.v1 (the player's eye)", draws: stats.perSample.calls, triangles: stats.perSample.triangles ?? null, stats: stats.perSample, sceneInfo: info, bodyLine, hiddenForThisStill: hidden, seconds: Number(seconds(t0).toFixed(1)) };
+    if (bodyLine) console.log(`  body alone: ${bodyLine.draws} draws = ${bodyLine.inMainPass} in the main pass + ${bodyLine.inShadowPass} in the lamp's shadow pass; ${bodyLine.trianglesInItsMeshes} triangles in ${bodyLine.meshes.length} meshes${info.castOffAsTheFileAsks.length ? `; castShadow switched off here as the file asks on: ${info.castOffAsTheFileAsks.join(", ")}` : info.fileAsksNoShadowOf.length ? `; the file asks no shadow of ${info.fileAsksNoShadowOf.join(", ")}, not applied` : ""}`);
     console.log(`  ${file}: body ${info.bodyTris} tris, head ${info.headTris} tris, draws ${stats.perSample.calls} (${seconds(t0).toFixed(1)}s)`);
   }
   meta.pageErrors = consoleLines.filter((l) => /^(error|pageerror)/.test(l)).slice(-6);

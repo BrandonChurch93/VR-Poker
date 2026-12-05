@@ -22,7 +22,7 @@ from glbio import Glb
 
 built, from_npz, fit_path, test_json, out_path = sys.argv[1:6]; man = sys.argv[6] if len(sys.argv) > 6 else "sal"
 fit = json.load(open(fit_path)); T = json.load(open(test_json)); d = np.load(from_npz); came = d["came_from"]; v = d["v"]
-g = Glb(built); node = next(i for i, n in g.mesh_nodes() if n["name"] == f"{man}_gen_suit")
+g = Glb(built); node = next(i for i, n in g.mesh_nodes() if n["name"] in (f"{man}_gen_suit", f"{man}_gen_cloth"))        # _gen_cloth: the rough tier's joined mesh; the generated surface's points come first in it
 P, _, F, _, _, UV = g.mesh_arrays(node); n = len(came); assert n <= len(UV)
 prim = g.j["meshes"][g.j["nodes"][node]["mesh"]]["primitives"][0]; mat = g.j["materials"][prim["material"]]
 def image(ti):
@@ -54,7 +54,7 @@ maps = {k: None for k in ("baseColor", "normal", "metallicRoughness", "occlusion
 for k, ref in (("baseColor", mat["pbrMetallicRoughness"].get("baseColorTexture")), ("normal", mat.get("normalTexture")), ("metallicRoughness", mat["pbrMetallicRoughness"].get("metallicRoughnessTexture")), ("occlusion", mat.get("occlusionTexture"))):
     if ref: im2, nb, mm_ = image(ref["index"]); maps[k] = dict(px=list(im2.size), bytes=int(nb), mime=mm_, image=int(g.j["textures"][ref["index"]]["source"]))
 rec = dict(built=os.path.basename(built), bytes=os.path.getsize(built), testFile=T["file"], standing=T["standing"], material=mat["name"], imagesInTheBuiltFile=len(g.j.get("images", [])), maps=maps,
-           generatedMesh=dict(points=int(n), triangles=int(main.sum()), capPoints=int(len(UV) - n)),
+           generatedMesh=dict(points=int(n), triangles=int(main.sum()), meshName=g.j["nodes"][node]["name"], otherPoints=int(len(UV) - n), otherPointsAre="shoulder and collar caps; in a joined mesh also the hand-built shirt, tie and ring, which sit on flat patches and are not measured here"),
            rule="distance along the surface that the colour under a point's UV is off by, from the code of place (largest of 3 channels)",
            points=pts, trianglesMiddle=mid, pointsOnSeams=on, pointsOffSeams=off, ifTheLayoutWereLost=lost,
            seams="a point is on a seam where the built file holds it more than once (the seams of the layout the built file uses: the made layout for a baked build, the file's own for a carried one)",

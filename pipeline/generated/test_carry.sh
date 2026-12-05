@@ -21,16 +21,19 @@ SRC=/tmp/gen/sal_body_apose_fb.hy2mv.shape.glb; mkdir -p "$OUT"
 echo "code commit $(git -C "$REPO" rev-parse HEAD); uncommitted changes: $(git -C "$REPO" status --short | wc -l) lines; $(TZ=America/Boise date '+%b %-d, %-I:%M %p MT')"
 echo "== 1 the stand-in, built again"
 OUT="$OUT/standin" bash "$HERE/build_body.sh" sal > "$OUT/standin.log" 2>&1; echo "exit $?" >> "$OUT/standin.log"; grep "^film\|^rough\|^exit" "$OUT/standin.log" | cut -c1-140
-for t in film:541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8 rough:d16fffc85316f11b8fc3c0e8cf4e76b84f1dd602124221db79f647f14297ff60; do
-  s=$(sha256sum < "$OUT/standin/sal-body.gen.${t%%:*}.glb" | cut -d' ' -f1); echo "  ${t%%:*} against Pass 2's record: $([ "$s" = "${t##*:}" ] && echo SAME || echo DIFFERENT)"
+grep "^rough body" "$OUT/standin.log" | cut -c1-400
+# the rough tier is the joined body since Pass 5 (2 meshes); the five-mesh rough file of Pass 2 is built beside it with GEN_JOIN=0 and held to that record
+GEN_JOIN=0 OUT="$OUT/standin_unjoined" bash "$HERE/build_body.sh" sal > "$OUT/standin_unjoined.log" 2>&1; echo "exit $?" >> "$OUT/standin_unjoined.log"
+for t in film:standin:541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8 film:standin_unjoined:541a8d2977945d9fafcebaacbfa66c3f972be28b528abf5101215468afc939c8 rough:standin_unjoined:d16fffc85316f11b8fc3c0e8cf4e76b84f1dd602124221db79f647f14297ff60; do
+  IFS=: read -r tier dir want <<< "$t"; s=$(sha256sum < "$OUT/$dir/sal-body.gen.$tier.glb" | cut -d' ' -f1); echo "  $tier ($dir$([ "$dir" = standin ] || echo ", GEN_JOIN=0")) against Pass 2's record: $([ "$s" = "$want" ] && echo SAME || echo DIFFERENT)"
 done
-for v in y: x: z: y:rig; do
+for v in ${TESTS:-y: x: z: y:rig}; do
   u=${v%%:*}; r=${v##*:}; n=test_$u$r; f="$OUT/$n.glb"
   echo "== 2-5 test file $n (up $u${r:+, with a rig of its own})"
   [ -f "$f" ] || "$BLENDER" --background --factory-startup --python "$HERE/make_uv_test.py" -- "$SRC" "$f" 150000 2048 $u $r > "$OUT/make_$n.log" 2>&1
   python3 "$HERE/check_arrival.py" sal "$f" --json "$OUT/arrival.$n.json" > "$OUT/arrival.$n.txt"; grep "bytes / sha256\|own rig\|up axis\|NOTE\|STOP" "$OUT/arrival.$n.txt" | cut -c1-240
   RAW="$f" OUT="$OUT/b_$n" GEN_FROM=1 bash "$HERE/build_body.sh" sal > "$OUT/build.$n.log" 2>&1; echo "exit $?" >> "$OUT/build.$n.log"
-  grep "^film\|^rough\|^  film\|^  rough\|^exit" "$OUT/build.$n.log" | cut -c1-330; grep -h "PREP dropped\|PREP turned" "$OUT/b_$n/prep.log" | head -2
+  grep "^film\|^rough\|^  film\|^  rough\|^exit" "$OUT/build.$n.log" | cut -c1-400; grep -h "PREP dropped\|PREP turned" "$OUT/b_$n/prep.log" | head -2
   for t in film rough; do
     python3 "$HERE/check_colour_carry.py" "$OUT/b_$n/sal-body.gen.$t.glb" "$OUT/b_$n/sal-body.gen.$t.glb.from.npz" "$OUT/b_$n/fit.json" "$f.json" "$OUT/carry.$n.$t.json" sal > "$OUT/carry.$n.$t.txt" 2>&1 || tail -3 "$OUT/carry.$n.$t.txt"
     python3 - "$OUT/carry.$n.$t.json" "$t" <<'P'
