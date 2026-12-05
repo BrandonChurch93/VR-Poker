@@ -219,13 +219,122 @@ export interface ManHolds<M extends HeldBody = HeldBody> {
   holdsGlass(now: Readonly<HeldNow>, clipSteps?: number): boolean;
 }
 
+// SCRATCH, NOT FOR THE BRANCH (the lead's B1161 (4)): THE GLASS EASED BACK IN THE HAND TO POUR.
+// A glass tilted past where its whiskey's level top meets the rim's lowest point is drawn with the top over the
+// rim (Donnie: 65.6 degrees at the lips' step with half a glass). Here the hold the table reads for the glass is
+// turned back, about the level line through the rim's lowest point (so that point stays where the clip put it,
+// at the lips), by what the tilt is past the tilt at which the level top stands POUR_UNDER_M under the rim's
+// lowest point. At the grab and at the set-down the glass is upright, so nothing is eased there. The hand's bones
+// are not touched: the glass turns in the grip.
+/** The men whose glass is eased (scratch). */
+export const POUR_MEN: Readonly<Record<HeldMan, boolean>> = { Vince: false, Donnie: true };
+/** The level top is kept this far under the rim's lowest point (the bar: 0 to 2 mm under it). */
+export const POUR_UNDER_M = 0.001;
+/** The whiskey's column as the page draws it in a carried glass (draw.ts `whiskeyFitOf("glass").rad`: 0.0316 + 0.0919 * 0.001 - 0.0006). */
+export const POUR_COLUMN_RADIUS_M = 0.03109;
+const POUR_GLASS = { tall: 0.085, rimRadius: 0.039 } as const;
+/** The tilt (radians) at which the level top of `fill` stands POUR_UNDER_M under the rim's lowest point (level.ts' own sum). */
+export const pourMeetTilt = (fill: number, radius = POUR_COLUMN_RADIUS_M, under = POUR_UNDER_M): number => {
+  const a = POUR_GLASS.tall * (1 - Math.max(0, Math.min(1, fill)));
+  const r = Math.hypot(a, radius);
+  return Math.acos(Math.max(-1, Math.min(1, under / r))) - Math.atan2(radius, a);
+};
+interface PourV { x: number; y: number; z: number; set(x: number, y: number, z: number): PourV }
+interface PourQ { x: number; y: number; z: number; w: number; set(x: number, y: number, z: number, w: number): PourQ }
+interface PourNode { position: { clone(): PourV }; quaternion: { clone(): PourQ }; getWorldPosition(v: PourV): PourV; getWorldQuaternion(q: PourQ): PourQ }
+interface PourBody {
+  root: { updateMatrixWorld(force?: boolean): void };
+  body: { holds: { L: unknown; R: unknown } };
+  clips: ReadonlyMap<string, { steps: number }>;
+  names: ReadonlySet<string>;
+  drawAt(world: never, tick: number): { now: HeldNow };
+  pose(name: string, step: number): void;
+}
+const pourMen = new WeakMap<object, PourBody>();
+/** What the glass was eased by at the last `drawAt` of each man (degrees; 0 with none): for the measuring tools. */
+export const pourEasedDeg: Record<HeldMan, number> = { Vince: 0, Donnie: 0 };
+const pourManOf = (name: HeldMan, man: PourBody): PourBody => {
+  const made = pourMen.get(man);
+  if (made) return made;
+  const real = man.body.holds.R as PourNode;
+  const v = real.position.clone();
+  const q4 = real.quaternion.clone();
+  const read = (): Pose => {
+    man.root.updateMatrixWorld(true);
+    real.getWorldPosition(v);
+    real.getWorldQuaternion(q4);
+    return { p: [v.x, v.y, v.z], q: [q4.x, q4.y, q4.z, q4.w] };
+  };
+  let eased: Pose | null = null;
+  const hold = {
+    getWorldPosition: (out: PourV): PourV => (eased ? out.set(eased.p[0], eased.p[1], eased.p[2]) : real.getWorldPosition(out)),
+    getWorldQuaternion: (out: PourQ): PourQ => (eased ? out.set(eased.q[0], eased.q[1], eased.q[2], eased.q[3]) : real.getWorldQuaternion(out)),
+  };
+  const grabs = new Map<string, Pose>();
+  const out: PourBody = {
+    root: man.root,
+    body: { ...man.body, holds: { L: man.body.holds.L, R: hold } },
+    clips: man.clips,
+    names: man.names,
+    pose: (clip: string, step: number): void => {
+      eased = null;
+      man.pose(clip, step);
+    },
+    drawAt: (world: never, tick: number): { now: HeldNow } => {
+      eased = null;
+      pourEasedDeg[name] = 0;
+      const shown = man.drawAt(world, tick);
+      const now = shown.now;
+      const row = glassRowOf(name, now, man.clips.get(now.name)?.steps);
+      const list = (world as unknown as { things?: { list?: { id: string; p: Vec3; q: Quat; data?: { fill?: number } }[] } })?.things?.list;
+      const glass = Array.isArray(list) ? list.find((t) => t && t.id === `glass.${name}`) : undefined;
+      if (!row || !glass || now.step <= row.grab || now.step >= row.back) return shown;
+      let g = grabs.get(now.name);
+      if (!g) {
+        man.pose(now.name, row.grab);
+        g = read();
+        grabs.set(now.name, g);
+        man.drawAt(world, tick);
+      }
+      const h = read();
+      const dq = qUnit(qMul(h.q, [-g.q[0], -g.q[1], -g.q[2], g.q[3]]));
+      const q = qUnit(qMul(dq, glass.q));
+      const p = add(h.p, qTurn(dq, [glass.p[0] - g.p[0], glass.p[1] - g.p[1], glass.p[2] - g.p[2]]));
+      const up = qTurn(q, [0, 1, 0]);
+      const tilt = Math.acos(Math.max(-1, Math.min(1, up[1])));
+      const fill = Number.isFinite(Number(glass.data?.fill)) ? Number(glass.data?.fill) : 0;
+      const over = tilt - pourMeetTilt(fill);
+      const flat = Math.hypot(up[0], up[2]);
+      if (!(over > 0) || !(fill > 0) || flat < 1e-6) return shown;
+      // The level line the glass leans over: about it, by `over`, the glass's axis comes back toward upright.
+      const axis: Vec3 = [-up[2] / flat, 0, up[0] / flat];
+      const s = Math.sin(over / 2);
+      const turn: Quat = [axis[0] * s, 0, axis[2] * s, Math.cos(over / 2)];
+      // The rim's lowest point: the rim's middle and, in the rim's plane, straight downhill.
+      const downhill: Vec3 = [up[0] * up[1], up[1] * up[1] - 1, up[2] * up[1]];
+      const dl = Math.hypot(downhill[0], downhill[1], downhill[2]) || 1;
+      const low: Vec3 = [
+        p[0] + up[0] * (POUR_GLASS.tall / 2) + (downhill[0] / dl) * POUR_GLASS.rimRadius,
+        p[1] + up[1] * (POUR_GLASS.tall / 2) + (downhill[1] / dl) * POUR_GLASS.rimRadius,
+        p[2] + up[2] * (POUR_GLASS.tall / 2) + (downhill[2] / dl) * POUR_GLASS.rimRadius,
+      ];
+      eased = { p: add(low, qTurn(turn, [h.p[0] - low[0], h.p[1] - low[1], h.p[2] - low[2]])), q: qUnit(qMul(turn, h.q)) };
+      pourEasedDeg[name] = (over * 180) / Math.PI;
+      return shown;
+    },
+  };
+  pourMen.set(man, out);
+  return out;
+};
+
 /**
  * What the table asks of one built man, or null while his stand-in is drawn (no built files, or one missing):
  * the table then keeps the cards and the glass where its own rules put them.
  */
 export const heldBy = (name: HeldMan) => {
-  const man = name === "Vince" ? builtVinceState().man : builtDonnieState().man;
-  if (!man) return null;
+  const built = name === "Vince" ? builtVinceState().man : builtDonnieState().man;
+  if (!built) return null;
+  const man = POUR_MEN[name] ? (pourManOf(name, built as unknown as PourBody) as unknown as typeof built) : built;
   return {
     name,
     man,
