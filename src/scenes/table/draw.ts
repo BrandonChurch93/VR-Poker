@@ -328,6 +328,19 @@ export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "table
 /** Whether a solid shape of the table is drawn into the lamp's shadow picture on a tier. */
 export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
 
+/**
+ * Whether a shape of the table's own file is drawn into the lamp's shadow picture (the lead's B657 3 and B704 1).
+ * A packed rough file (`pipeline/table/pack_rough.mjs --merge-table`) joins the table's eight shapes into two,
+ * `table.cast` and `table.flat`, and says on each which it is: `castShadow` in the node's extras, which three hands
+ * on as the mesh's `userData`. Where that word is there it decides on the rough tier; where it is not (today's
+ * files, one shape a part) the shape's name decides as before. On the film tier every shape casts.
+ */
+export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown } | undefined, tier: Stage["tier"]): boolean => {
+  if (tier === "film") return true;
+  if (typeof userData?.castShadow === "boolean") return userData.castShadow;
+  return castsOnTier(shape, tier);
+};
+
 /** The depth material of a thin shadow: three.js's own, less the points the pattern leaves out. */
 export const thinShadowMaterial = (cover: number): THREE.MeshDepthMaterial => {
   const m = new THREE.MeshDepthMaterial();
@@ -688,7 +701,7 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
         ensureBounds(obj.geometry);
-        obj.castShadow = castsOnTier(obj.name, tier);
+        obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
         obj.receiveShadow = true;
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         for (const m of mats) {
