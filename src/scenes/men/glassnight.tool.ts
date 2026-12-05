@@ -51,6 +51,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
+import { readTheList, silentLengths } from "../../sound/testing/listread";
 import { clockNumbers, config } from "../../core/config";
 import { markStandIn } from "../../core/parts";
 import { createRandom } from "../../core/random";
@@ -100,6 +101,15 @@ const only = flag("man", "");
 const listMost = Number(flag("list", "12"));
 /** --reach: also measure the pads of each man's hands against the money the table draws (the lead's B840, 2). */
 const reach = process.argv.includes("--reach");
+/**
+ * --lines list: the sound's list is read before the nights (src/sound/testing/listread.ts), so every line with a voice
+ * file lasts its file's length: THE PAGE'S NIGHT, tick for tick (the page reads the list before a night). Left out, or
+ * --lines silent: Node's night, every line its silent length. They are two nights of one seed with other ticks (MEASURED
+ * Dec 5, 2026, seed 9: they part at tick 524, where Sal's own line cuts his first sip, 548 on the page); a tick this
+ * tool names can be drawn by the page only from a run with --lines list. Every run prints which it walked.
+ */
+const linesBy = flag("lines", "silent");
+if (linesBy !== "list" && linesBy !== "silent") throw new Error("--lines is list or silent");
 /** The bar the lead proposes (B840, 2): no pad more than this far inside a stack, a bill or a roll. */
 export const REACH_INSIDE_MM = 2;
 /** The lead's ruling B892: at a sip's lips' step the level top stands within this of the rim's lowest point, never over it (mm). */
@@ -264,6 +274,8 @@ interface PerMan {
 const range = (a: readonly number[], d = 2): string => (a.length ? `${Math.min(...a).toFixed(d)} to ${Math.max(...a).toFixed(d)}` : "none");
 const median = (a: readonly number[]): number => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
 
+const linesRead = linesBy === "list" ? await readTheList() : silentLengths();
+console.log(`the nights' lines: ${linesRead.said}`);
 const scene = await sceneOf();
 const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", nearTicks: 0, eyeTicks: 0, backTicks: 0, nearLeast: 180, nearLeastAt: "", planeLeast: Infinity, planeLeastAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
 const times: number[] = [];
@@ -279,9 +291,15 @@ const restPlaces = new Map<string, RestPlace[]>();
 const movePlaces = new Map<string, RestPlace[]>();
 /** A run of ticks at rest with the hold moving: from one move of STILL_MM or more to the last with no more than RUN_GAP ticks between two moves (rough bodies are posed anew every fourth tick). `ticks` is its whole length, `moves` the ticks that moved. */
 const RUN_GAP = 8;
-interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string> }
+interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string>; before: string }
 const moveRunOpen = new Map<string, MoveRun>();
 const moveRuns = new Map<string, { count: number; ticks: number; longest: MoveRun[]; doing: Map<string, number> }>();
+/** What a man was doing before the action he is doing, and whether that was cut (the world's `before` and `cutOf`). */
+const beforeOf = (s: { before: { action: string; variant: number; since: number } | null; cut: boolean; cutOf: { action: string; variant: number; since: number } | null; actionSince: number }): string => {
+  const b = s.cut && s.cutOf ? s.cutOf : s.before;
+  if (!b) return "nothing (his first start)";
+  return `"${b.action}" variant ${b.variant} begun at tick ${b.since}, ${s.cut ? `CUT ${s.actionSince - b.since} ticks in` : `left ${s.actionSince - b.since} ticks in, not marked a cut`}`;
+};
 const closeRun = (holdKey: string, key: string): void => {
   const run = moveRunOpen.get(holdKey);
   if (!run) return;
@@ -293,7 +311,7 @@ const closeRun = (holdKey: string, key: string): void => {
   all.ticks += run.ticks;
   all.longest.push(run);
   all.longest.sort((a, b) => b.ticks - a.ticks);
-  all.longest.length = Math.min(3, all.longest.length);
+  all.longest.length = Math.min(Math.max(3, listMost), all.longest.length);
 };
 /** A pad against the table's own solid (the lead's B954 (3)): the table is a drum about the world's middle line, TABLE.radius out, its top the felt to TABLE.feltRadius and the rail's top (TABLE.railRise higher) beyond. */
 interface WoodPad { mm: number; x: number; z: number; overFeltMm: number; fromCentreMm: number; finger: string; seed: number; tick: number; name: string; step: number }
@@ -548,7 +566,7 @@ try {
             closeRun(holdKey, `${m} ${side}`);
             run = undefined;
           }
-          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set() }));
+          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set(), before: beforeOf(world.men[m]) }));
           run.last = world.tick;
           run.moves += 1;
           run.pathMm += movedMm!;
@@ -1032,7 +1050,7 @@ if (reach) {
       const runs = moveRuns.get(`${m} ${side}`);
       if (runs && runs.count > 0) {
         console.log(`      runs of ticks at rest with his ${side} hold moving (every tick, money near or not; a run goes on while the hold moves again within ${RUN_GAP} ticks): ${runs.count}, ${runs.ticks} ticks in all; the ${runs.longest.length} longest:`);
-        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
+        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began, which followed ${r.before}; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
         console.log(`        what he is doing in the ticks that moved: ${[...runs.doing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${k} at ${n}`).join("; ")}`);
       }
       const wood = woodRows.get(`${m} ${side}`);
