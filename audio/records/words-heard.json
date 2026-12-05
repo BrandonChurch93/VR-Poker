@@ -35800,6 +35800,134 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:53 AM MT",
    "file": "out/work/sound/rest-cuts/E2.02.take1/E2.02.wav"
+  },
+  "ea5420a22dc2a020a5d41c89d43b96043f41ffaf5716732d727cdeb113ebac65:small.en": {
+   "text": "To the game. To the game! The game.",
+   "words": [
+    {
+     "w": "To",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.753
+    },
+    {
+     "w": "the",
+     "start": 0.26,
+     "end": 0.44,
+     "p": 0.88
+    },
+    {
+     "w": "game.",
+     "start": 0.44,
+     "end": 0.86,
+     "p": 0.856
+    },
+    {
+     "w": "To",
+     "start": 1.38,
+     "end": 1.54,
+     "p": 0.779
+    },
+    {
+     "w": "the",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.989
+    },
+    {
+     "w": "game!",
+     "start": 1.68,
+     "end": 2.04,
+     "p": 0.889
+    },
+    {
+     "w": "The",
+     "start": 2.58,
+     "end": 2.84,
+     "p": 0.901
+    },
+    {
+     "w": "game.",
+     "start": 2.84,
+     "end": 3.22,
+     "p": 0.864
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:54 AM MT",
+   "file": "audio/voice/source/rest.C3.m02.take1.wav"
+  },
+  "38d07871cdb407907333f09ba3d4a662217c125a49e9cfb7820379a54df904e7:small.en": {
+   "text": "to the game.",
+   "words": [
+    {
+     "w": "to",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.389
+    },
+    {
+     "w": "the",
+     "start": 0.22,
+     "end": 0.4,
+     "p": 0.825
+    },
+    {
+     "w": "game.",
+     "start": 0.4,
+     "end": 0.74,
+     "p": 0.906
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:54 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C3.m02.take1/C3.07.wav"
+  },
+  "f17bc63efd2d6129c280e993178cabf2df67975b5b987f93091a6a1e18b9397a:small.en": {
+   "text": "To the game!",
+   "words": [
+    {
+     "w": "To",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.489
+    },
+    {
+     "w": "the",
+     "start": 0.18,
+     "end": 0.3,
+     "p": 0.858
+    },
+    {
+     "w": "game!",
+     "start": 0.3,
+     "end": 0.76,
+     "p": 0.683
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:54 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C3.m02.take1/C3.08.wav"
+  },
+  "3e18bb2d878791d2b737cbb15d752221d33173678a36299d6626f668d9c481e1:small.en": {
+   "text": "The Game.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.24,
+     "p": 0.525
+    },
+    {
+     "w": "Game.",
+     "start": 0.24,
+     "end": 0.62,
+     "p": 0.495
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:54 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C3.m02.take1/C3.09.wav"
   }
  },
  "rows": {
@@ -48750,6 +48878,130 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:53 AM MT"
+  },
+  "C3.07": {
+   "id": "C3.07",
+   "piece": "rest.C3.m02",
+   "take": "rest.C3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "To the game.",
+   "cut": {
+    "file": "audio/voice/source/rest.C3.m02.take1.wav",
+    "start": 0.05,
+    "end": 1.295
+   },
+   "sha256": "38d07871cdb40790",
+   "first": {
+    "model": "small.en",
+    "heard": "to the game.",
+    "pass": true,
+    "want": [
+     "to",
+     "the",
+     "game"
+    ],
+    "got": [
+     "to",
+     "the",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:54 AM MT"
+  },
+  "C3.08": {
+   "id": "C3.08",
+   "piece": "rest.C3.m02",
+   "take": "rest.C3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "To the game!",
+   "cut": {
+    "file": "audio/voice/source/rest.C3.m02.take1.wav",
+    "start": 1.37,
+    "end": 2.51
+   },
+   "sha256": "f17bc63efd2d6129",
+   "first": {
+    "model": "small.en",
+    "heard": "To the game!",
+    "pass": true,
+    "want": [
+     "to",
+     "the",
+     "game"
+    ],
+    "got": [
+     "to",
+     "the",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:54 AM MT"
+  },
+  "C3.09": {
+   "id": "C3.09",
+   "piece": "rest.C3.m02",
+   "take": "rest.C3.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The game.",
+   "cut": {
+    "file": "audio/voice/source/rest.C3.m02.take1.wav",
+    "start": 2.61,
+    "end": 3.69
+   },
+   "sha256": "3e18bb2d878791d2",
+   "first": {
+    "model": "small.en",
+    "heard": "The Game.",
+    "pass": true,
+    "want": [
+     "the",
+     "game"
+    ],
+    "got": [
+     "the",
+     "game"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:54 AM MT"
   }
  }
 }

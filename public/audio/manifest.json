@@ -10760,6 +10760,130 @@
     ]
    }
   },
+  "C3.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C3.07",
+     "seconds": 1.245,
+     "loop": null,
+     "lufs": -18.8,
+     "peakDb": -1.8,
+     "index": 0,
+     "id": "C3.07",
+     "take": 1,
+     "source": "audio/voice/cuts/C3.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.14
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "To",
+      "start": 0.03,
+      "end": 0.19
+     },
+     {
+      "w": "the",
+      "start": 0.27,
+      "end": 0.35
+     },
+     {
+      "w": "game.",
+      "start": 0.43,
+      "end": 0.91
+     }
+    ]
+   }
+  },
+  "C3.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C3.08",
+     "seconds": 1.14,
+     "loop": null,
+     "lufs": -16.2,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "C3.08",
+     "take": 1,
+     "source": "audio/voice/cuts/C3.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.02
+    },
+    "firstWordAfterSound": 0.011,
+    "words": [
+     {
+      "w": "To",
+      "start": 0.041,
+      "end": 0.122
+     },
+     {
+      "w": "the",
+      "start": 0.224,
+      "end": 0.305
+     },
+     {
+      "w": "game!",
+      "start": 0.346,
+      "end": 0.875
+     }
+    ]
+   }
+  },
+  "C3.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C3.09",
+     "seconds": 1.08,
+     "loop": null,
+     "lufs": -18.3,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "C3.09",
+     "take": 1,
+     "source": "audio/voice/cuts/C3.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 0.98
+    },
+    "firstWordAfterSound": 0.113,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.143,
+      "end": 0.245
+     },
+     {
+      "w": "game.",
+      "start": 0.326,
+      "end": 0.815
+     }
+    ]
+   }
+  },
   "C6.19": {
    "kind": "line",
    "pieces": [
@@ -18918,6 +19042,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Obliged.\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C3.09",
+   "id": "C3.09",
+   "piece": "rest.C3.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -53439,6 +53572,266 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Obliged.\" starts at 0.14 s, the file sounds from 0.03 s, 0.11 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C3.07",
+    "piece": "rest.C3.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C3.07.wav",
+    "gainDb": 0,
+    "seconds": 1.245,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.14
+     },
+     "firstWordAfterSound": 0,
+     "words": [
+      {
+       "w": "To",
+       "start": 0.03,
+       "end": 0.19
+      },
+      {
+       "w": "the",
+       "start": 0.27,
+       "end": 0.35
+      },
+      {
+       "w": "game.",
+       "start": 0.43,
+       "end": 0.91
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C3.07.ogg",
+      "bytes": 11038,
+      "sha256": "7ce3905620b633c7",
+      "seconds": 1.245,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.245 s on disk against 1.245 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.8 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.8,
+      "timing": "public/audio/opus/voice/C3.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C3.07.mp3",
+      "bytes": 10388,
+      "sha256": "6842c7c05414f890",
+      "seconds": 1.245,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 59760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.245 s on disk against 1.245 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -19.1,
+      "timing": "public/audio/mp3/voice/C3.07.json"
+     }
+    }
+   },
+   {
+    "id": "C3.08",
+    "piece": "rest.C3.m02",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C3.08.wav",
+    "gainDb": 0,
+    "seconds": 1.14,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.02
+     },
+     "firstWordAfterSound": 0.011,
+     "movedBy": {
+      "start": {
+       "w": "the",
+       "by": 0.234,
+       "timing": -0.01,
+       "tool": 0.224
+      },
+      "end": {
+       "w": "the",
+       "by": 0.235,
+       "timing": 0.07,
+       "tool": 0.305
+      }
+     },
+     "words": [
+      {
+       "w": "To",
+       "start": 0.041,
+       "end": 0.122
+      },
+      {
+       "w": "the",
+       "start": 0.224,
+       "end": 0.305
+      },
+      {
+       "w": "game!",
+       "start": 0.346,
+       "end": 0.875
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C3.08.ogg",
+      "bytes": 11256,
+      "sha256": "0beeb860c51297c8",
+      "seconds": 1.14,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 54720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.140 s on disk against 1.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -16.2,
+      "timing": "public/audio/opus/voice/C3.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C3.08.mp3",
+      "bytes": 9620,
+      "sha256": "c885ae8b6a544a11",
+      "seconds": 1.14,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 54720 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.140 s on disk against 1.140 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.0 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -16.5,
+      "timing": "public/audio/mp3/voice/C3.08.json"
+     }
+    }
+   },
+   {
+    "id": "C3.09",
+    "piece": "rest.C3.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C3.09.wav",
+    "gainDb": 0,
+    "seconds": 1.08,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.98
+     },
+     "firstWordAfterSound": 0.113,
+     "movedBy": {
+      "start": {
+       "w": "The",
+       "by": 0.273,
+       "timing": -0.13,
+       "tool": 0.143
+      },
+      "end": {
+       "w": "The",
+       "by": 0.295,
+       "timing": -0.05,
+       "tool": 0.245
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.143,
+       "end": 0.245
+      },
+      {
+       "w": "game.",
+       "start": 0.326,
+       "end": 0.815
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C3.09.ogg",
+      "bytes": 10334,
+      "sha256": "99d6c7860927215c",
+      "seconds": 1.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.080 s on disk against 1.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/opus/voice/C3.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C3.09.mp3",
+      "bytes": 9044,
+      "sha256": "02d1d48f4c78f6dc",
+      "seconds": 1.08,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51840 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.080 s on disk against 1.080 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.7,
+      "timing": "public/audio/mp3/voice/C3.09.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"The\" starts at 0.143 s, the file sounds from 0.03 s, 0.113 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
