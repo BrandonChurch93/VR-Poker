@@ -93,8 +93,15 @@ const fanUp = (side: HandSide, grip: Grip, plateAt: Vec3, faces: Vec3, leanDeg: 
   return { p: wristFor(q, five.thingInHand.p, plateAt), q, ...closedFor(grip) };
 };
 /** The fan's plate held up to look and turned to the men: out from the middle, above the felt, from the table's middle, metres. */
-const FAN_UP = {
+export const FAN_UP = {
   look: { out: 0.25, above: 0.24, z: 0.52 },
+  /**
+   * While the other hand draws a card from it the fan is held nearer: this share of the way out from the seat's eyes
+   * along the line of sight to its place at the look, so it stands at the same place in the seat's picture, and the
+   * other hand's wrist comes to any of its cards within 0.50 m of its own shoulder (ruling B732, 2: at 1 the pinch
+   * point is 0.654 m from that shoulder and the hand is 0.09 m long from the wrist to the pinch).
+   */
+  lookNear: 0.76,
   /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
   lookBackDeg: { left: 30, right: 25 },
   lookLeanDeg: { left: 25, right: 14 },
@@ -108,7 +115,7 @@ const FAN_UP = {
  * behind, the faces to the player's eyes and tipped back a little, the forearm coming in from the lower corner. Any
  * other thing: fingers up, the palm (and the thing's face) to his eyes.
  */
-export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string): HandPose => {
+export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Vec3, kind?: string, near = false): HandPose => {
   if (kind === "ranking_card") {
     // B397 (a): Held lower under the overhead lamp cone and tilted 47 deg upward so the card face
     // catches the overhead lamp directly (~10 deg off square to the eye, 0 self-light).
@@ -120,7 +127,8 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
     return { p, q: qFacing(fingers, palm), ...closedFor(grip) };
   }
   if (grip.up) {
-    const at: Vec3 = [sideX(side) * FAN_UP.look.out, c.seat.tableHeightM + FAN_UP.look.above, FAN_UP.look.z];
+    const held: Vec3 = [sideX(side) * FAN_UP.look.out, c.seat.tableHeightM + FAN_UP.look.above, FAN_UP.look.z];
+    const at: Vec3 = near ? add(eyes, scale(sub(held, eyes), FAN_UP.lookNear)) : held;
     // from the line to his eyes the faces are turned a little away from the table's middle, about the upright, so that
     // the man across on the other side has no sight of them (the table's fanShownTo: backs to the men)
     const toEyes = rot(qAxis([0, 1, 0], (sideX(side) * FAN_UP.lookAwayDeg * Math.PI) / 180), norm(sub(eyes, at)));
@@ -146,14 +154,19 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
 export const PULL = {
   /** The pinch: this far inside the card's top edge, on the card's own middle line, metres. */
   inFromTopM: 0.01,
-  /** The fingers: this far up from the level in the faces' plane, and this far out of that plane away from the player, degrees. */
-  riseDeg: 5,
-  awayDeg: 30,
-  /** The palm: turned this far about the fingers from square to the card's face (the little finger's side toward the player), degrees. */
-  rollDeg: 45,
+  /**
+   * The fingers: this far up from the level in the faces' plane, and this far out of that plane away from the player,
+   * degrees; and the palm turned this far about the fingers from square to the card's face. By the hand that pulls:
+   * the two held fans are not mirror images of each other (FAN_UP's lean and tip). Chosen by measure over 3,520 poses
+   * a hand (ruling B732, 2): the wrist at the card and with the card drawn out within 0.49 m of its own shoulder,
+   * the thumb's tip behind the card, and of those the least bend at the wrist.
+   */
+  riseDeg: { left: 40, right: 25 },
+  awayDeg: { left: 15, right: 25 },
+  rollDeg: { left: 35, right: 40 },
   /** The card is drawn out this far up its own length and this far back to the hand's own side, metres. */
-  outM: 0.08,
-  asideM: 0.035,
+  outM: 0.07,
+  asideM: 0.07,
   /** The wrist is never higher than the card's top edge plus this, metres (the ruling's number). */
   wristOverTopMaxM: 0.06,
 } as const;
@@ -167,13 +180,13 @@ export const pullPose = (side: HandSide, card: ThingShape): { pose: HandPose; cl
   // level across the faces, to the right of one who looks at them; a card lying flat has no such line: the room's own
   let across = cross([0, 1, 0], face);
   across = len(across) < 1e-6 ? [1, 0, 0] : norm(across);
-  const rise = (PULL.riseDeg * Math.PI) / 180;
-  const out = (PULL.awayDeg * Math.PI) / 180;
+  const rise = (PULL.riseDeg[side] * Math.PI) / 180;
+  const out = (PULL.awayDeg[side] * Math.PI) / 180;
   // from the hand's own side toward the card, in the faces' plane; then turned out of it, away from the player
   const inPlane = norm(add(scale(across, -sideX(side) * Math.cos(rise)), scale(cross(face, across), Math.sin(rise))));
   const fingers = norm(add(scale(inPlane, Math.cos(out)), scale(face, -Math.sin(out))));
   const square = norm(sub(face, scale(fingers, dot(face, fingers))));
-  const roll = (PULL.rollDeg * Math.PI) / 180;
+  const roll = (PULL.rollDeg[side] * Math.PI) / 180;
   const q = qFacing(fingers, add(scale(square, Math.cos(roll)), scale(cross(fingers, square), Math.sin(roll))));
   // on the card's own middle line: a tracked hand's pinch takes the card whose middle is nearest, and at a corner
   // that is the next card's
