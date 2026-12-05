@@ -18836,6 +18836,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:52 AM MT",
    "file": "out/work/sound/rest-cuts/A3.16.take1/A3.16.wav"
+  },
+  "4ee3d6f8e5f648211504c63aa61855c1d861799478da919ee9377aa1d87340e0:small.en": {
+   "text": "On you, new guy.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.399
+    },
+    {
+     "w": "you,",
+     "start": 0.38,
+     "end": 0.68,
+     "p": 0.889
+    },
+    {
+     "w": "new",
+     "start": 1,
+     "end": 1.08,
+     "p": 0.936
+    },
+    {
+     "w": "guy.",
+     "start": 1.08,
+     "end": 1.32,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:53 AM MT",
+   "file": "audio/voice/source/B6.01.take1.wav"
+  },
+  "4f7943a3ea6c2f6cb205b93728dcbc28c52b6101c2dcc54ac2c4c27706a9c2b7:small.en": {
+   "text": "On you, new guy.",
+   "words": [
+    {
+     "w": "On",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.439
+    },
+    {
+     "w": "you,",
+     "start": 0.22,
+     "end": 0.52,
+     "p": 0.842
+    },
+    {
+     "w": "new",
+     "start": 0.84,
+     "end": 0.92,
+     "p": 0.928
+    },
+    {
+     "w": "guy.",
+     "start": 0.92,
+     "end": 1.16,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:53 AM MT",
+   "file": "out/work/sound/rest-cuts/B6.01.take1/B6.01.wav"
   }
  },
  "rows": {
@@ -25225,6 +25289,50 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:52 AM MT"
+  },
+  "B6.01": {
+   "id": "B6.01",
+   "piece": "rest9",
+   "take": "B6.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "On you, new guy.",
+   "cut": {
+    "file": "audio/voice/source/B6.01.take1.wav",
+    "start": 0.16,
+    "end": 1.55
+   },
+   "sha256": "4f7943a3ea6c2f6c",
+   "first": {
+    "model": "small.en",
+    "heard": "On you, new guy.",
+    "pass": true,
+    "want": [
+     "on",
+     "you",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "on",
+     "you",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:53 AM MT"
   }
  }
 }
