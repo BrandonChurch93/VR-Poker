@@ -32092,6 +32092,48 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:22 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D1.m11.take1/D1.107.wav"
+  },
+  "6f8405cb8849c7da944fdaf8cc55ddcee3fda9586537f4be82c667aee1cba2fd:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.397
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:23 AM MT",
+   "file": "audio/voice/source/A10.27.take1.wav"
+  },
+  "6f8405cb8849c7da944fdaf8cc55ddcee3fda9586537f4be82c667aee1cba2fd:medium.en": {
+   "text": "Hmm.",
+   "words": [
+    {
+     "w": "Hmm.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.564
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:23 AM MT",
+   "file": "audio/voice/source/A10.27.take1.wav"
+  },
+  "e38c0eaa3d1ce8d5c45bc0401dd97c06acbcf56c25bd2cb8a45e41b87e861931:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.491
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:23 AM MT",
+   "file": "out/work/sound/rest-cuts/A10.27.take1/A10.27.wav"
   }
  },
  "rows": {
@@ -42952,6 +42994,45 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:22 AM MT"
+  },
+  "A10.27": {
+   "id": "A10.27",
+   "piece": "rest9",
+   "take": "A10.27.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Hm.",
+   "cut": {
+    "file": "audio/voice/source/A10.27.take1.wav",
+    "start": 0.05,
+    "end": 0.96
+   },
+   "sha256": "e38c0eaa3d1ce8d5",
+   "first": {
+    "model": "small.en",
+    "heard": "Hmm",
+    "pass": true,
+    "want": [
+     "hm"
+    ],
+    "got": [
+     "hmm"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [],
+    "laugh": 1
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:23 AM MT"
   }
  }
 }
