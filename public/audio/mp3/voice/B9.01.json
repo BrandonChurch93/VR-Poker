@@ -1,0 +1,238 @@
+{
+ "id": "B9.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B9.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B9.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sharp, louder] Hey, hey! Hands out of the pot.",
+ "scene": {
+  "file": "audio/voice/source/B9.01.take1.wav",
+  "start": 0.03,
+  "end": 2.27
+ },
+ "seconds": 2.24,
+ "words": {
+  "start": 0.05,
+  "end": 2.37
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.042,
+   "end": 0.05
+  },
+  {
+   "c": "H",
+   "start": 0.05,
+   "end": 0.13
+  },
+  {
+   "c": "e",
+   "start": 0.13,
+   "end": 0.21
+  },
+  {
+   "c": "y",
+   "start": 0.21,
+   "end": 0.29
+  },
+  {
+   "c": ",",
+   "start": 0.29,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.37
+  },
+  {
+   "c": "h",
+   "start": 0.37,
+   "end": 0.45
+  },
+  {
+   "c": "e",
+   "start": 0.45,
+   "end": 0.53
+  },
+  {
+   "c": "y",
+   "start": 0.53,
+   "end": 0.61
+  },
+  {
+   "c": "!",
+   "start": 0.61,
+   "end": 0.77
+  },
+  {
+   "c": " ",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": "H",
+   "start": 0.93,
+   "end": 0.994
+  },
+  {
+   "c": "a",
+   "start": 0.994,
+   "end": 1.058
+  },
+  {
+   "c": "n",
+   "start": 1.058,
+   "end": 1.122
+  },
+  {
+   "c": "d",
+   "start": 1.122,
+   "end": 1.186
+  },
+  {
+   "c": "s",
+   "start": 1.186,
+   "end": 1.25
+  },
+  {
+   "c": " ",
+   "start": 1.25,
+   "end": 1.33
+  },
+  {
+   "c": "o",
+   "start": 1.33,
+   "end": 1.357
+  },
+  {
+   "c": "u",
+   "start": 1.357,
+   "end": 1.383
+  },
+  {
+   "c": "t",
+   "start": 1.383,
+   "end": 1.41
+  },
+  {
+   "c": " ",
+   "start": 1.41,
+   "end": 1.45
+  },
+  {
+   "c": "o",
+   "start": 1.45,
+   "end": 1.47
+  },
+  {
+   "c": "f",
+   "start": 1.47,
+   "end": 1.49
+  },
+  {
+   "c": " ",
+   "start": 1.49,
+   "end": 1.57
+  },
+  {
+   "c": "t",
+   "start": 1.57,
+   "end": 1.597
+  },
+  {
+   "c": "h",
+   "start": 1.597,
+   "end": 1.623
+  },
+  {
+   "c": "e",
+   "start": 1.623,
+   "end": 1.65
+  },
+  {
+   "c": " ",
+   "start": 1.65,
+   "end": 1.73
+  },
+  {
+   "c": "p",
+   "start": 1.73,
+   "end": 1.837
+  },
+  {
+   "c": "o",
+   "start": 1.837,
+   "end": 1.943
+  },
+  {
+   "c": "t",
+   "start": 1.943,
+   "end": 2.05
+  },
+  {
+   "c": ".",
+   "start": 2.05,
+   "end": 2.37
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Hey,",
+   "start": 0.05,
+   "end": 0.29
+  },
+  {
+   "w": "hey!",
+   "start": 0.37,
+   "end": 0.61
+  },
+  {
+   "w": "Hands",
+   "start": 0.93,
+   "end": 1.25
+  },
+  {
+   "w": "out",
+   "start": 1.33,
+   "end": 1.41
+  },
+  {
+   "w": "of",
+   "start": 1.45,
+   "end": 1.49
+  },
+  {
+   "w": "the",
+   "start": 1.57,
+   "end": 1.65
+  },
+  {
+   "w": "pot.",
+   "start": 1.73,
+   "end": 2.05
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e6a37b826896f363",
+  "sound": {
+   "from": 0.03,
+   "to": 2.12
+  },
+  "firstWordAfterSound": 0.02
+ }
+}

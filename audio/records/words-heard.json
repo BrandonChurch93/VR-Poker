@@ -51959,6 +51959,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:12 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C15.m01.take1/C15.05.wav"
+  },
+  "2fefd1bd1ce0333ffb1ab187e82165d80223d2aa8a472b200a7632d77510fa26:small.en": {
+   "text": "Hey, hey! Hands out of the pot!",
+   "words": [
+    {
+     "w": "Hey,",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.871
+    },
+    {
+     "w": "hey!",
+     "start": 0.54,
+     "end": 0.6,
+     "p": 0.885
+    },
+    {
+     "w": "Hands",
+     "start": 1.02,
+     "end": 1.22,
+     "p": 0.961
+    },
+    {
+     "w": "out",
+     "start": 1.22,
+     "end": 1.46,
+     "p": 0.993
+    },
+    {
+     "w": "of",
+     "start": 1.46,
+     "end": 1.56,
+     "p": 0.71
+    },
+    {
+     "w": "the",
+     "start": 1.56,
+     "end": 1.68,
+     "p": 0.997
+    },
+    {
+     "w": "pot!",
+     "start": 1.68,
+     "end": 1.98,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:13 AM MT",
+   "file": "audio/voice/source/B9.01.take1.wav"
+  },
+  "e6a37b826896f3632b4eeb0f30f888a29ffa577c48996ab0ab67667996d13521:small.en": {
+   "text": "Hey, hey, hands out of the pot!",
+   "words": [
+    {
+     "w": "Hey,",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.87
+    },
+    {
+     "w": "hey,",
+     "start": 0.5,
+     "end": 0.58,
+     "p": 0.882
+    },
+    {
+     "w": "hands",
+     "start": 1,
+     "end": 1.18,
+     "p": 0.967
+    },
+    {
+     "w": "out",
+     "start": 1.18,
+     "end": 1.44,
+     "p": 0.997
+    },
+    {
+     "w": "of",
+     "start": 1.44,
+     "end": 1.54,
+     "p": 0.899
+    },
+    {
+     "w": "the",
+     "start": 1.54,
+     "end": 1.64,
+     "p": 0.999
+    },
+    {
+     "w": "pot!",
+     "start": 1.64,
+     "end": 1.96,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:13 AM MT",
+   "file": "out/work/sound/rest-cuts/B9.01.take1/B9.01.wav"
   }
  },
  "rows": {
@@ -72113,6 +72213,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:12 AM MT"
+  },
+  "B9.01": {
+   "id": "B9.01",
+   "piece": "rest9",
+   "take": "B9.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Hey, hey! Hands out of the pot.",
+   "cut": {
+    "file": "audio/voice/source/B9.01.take1.wav",
+    "start": 0.03,
+    "end": 2.27
+   },
+   "sha256": "e6a37b826896f363",
+   "first": {
+    "model": "small.en",
+    "heard": "Hey, hey, hands out of the pot!",
+    "pass": true,
+    "want": [
+     "hey",
+     "hey",
+     "hands",
+     "out",
+     "of",
+     "the",
+     "pot"
+    ],
+    "got": [
+     "hey",
+     "hey",
+     "hands",
+     "out",
+     "of",
+     "the",
+     "pot"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:13 AM MT"
   }
  }
 }
