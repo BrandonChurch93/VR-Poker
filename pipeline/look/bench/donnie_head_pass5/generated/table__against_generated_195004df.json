@@ -1,0 +1,546 @@
+{
+ "placing": {
+  "modelsPictureFoundInF3sTile": {
+   "match": 0.986,
+   "pxPerMm": 1.6,
+   "pointBetweenThePupilsPx": [
+    506.0,
+    435.0
+   ]
+  }
+ },
+ "headHeightMm": 341.4,
+ "within2PercentMeansMm": 6.83,
+ "lowestMm": -140.0,
+ "generated": {
+  "donnie_front.seed42.glb": {
+   "sha256": "02700f5bb01e6724de66425ac7e6806c1efc7e33a25c7a1991e62efb49ad1b9b",
+   "facing": "+z",
+   "outlineOnTheModelsPictureIoU": 0.9375,
+   "mmForOneUnitOfTheFile": 272.71
+  },
+  "donnie_front.seed7.glb": {
+   "sha256": "92cf640c12ae922b58a4b7d74448bc4709ad40dd39545bf8b620d4f075abade1",
+   "facing": "+z",
+   "outlineOnTheModelsPictureIoU": 0.9475,
+   "mmForOneUnitOfTheFile": 278.05
+  }
+ },
+ "theBetterTry": {
+  "file": "donnie_front.seed7.glb",
+  "rule": "the one whose front outline covers the model's own picture more (IoU)"
+ },
+ "projector": {
+  "front": {
+   "size": 0.9971,
+   "stepPx": [
+    0.6,
+    0.7
+   ],
+   "builtOutlineOnItsOwnRenderIoU": 0.9963
+  },
+  "side": {
+   "size": 0.999,
+   "stepPx": [
+    0.3,
+    -0.3
+   ],
+   "builtOutlineOnItsOwnRenderIoU": 0.9946
+  }
+ },
+ "a_outlineAgainstTheSheet": {
+  "rule": "for each outline point of the sheet's tile (head only), the distance to the nearest outline point of the head as the proof camera sees it; meanSignedMm + = the head reaches beyond the sheet there; from the side the mouth's region (in front, 62 to 112 mm under the eye line) is left out; the side of the generated shape is the model's guess (it never saw P3)",
+  "front": {
+   "generated": {
+    "outlinePoints": 1061,
+    "shareWithin2Percent": 0.83,
+    "meanMm": 3.8,
+    "p95Mm": 8.5,
+    "standsOffMost": [
+     {
+      "place": "crown",
+      "points": 156,
+      "meanMm": 7.1,
+      "worstMm": 10.5,
+      "meanSignedMm": -7.1,
+      "shareWithin2Percent": 0.481
+     },
+     {
+      "place": "hair beside the forehead, the picture's left",
+      "points": 140,
+      "meanMm": 7.1,
+      "worstMm": 9.2,
+      "meanSignedMm": -7.1,
+      "shareWithin2Percent": 0.464
+     },
+     {
+      "place": "ear and hair beside it, the picture's left",
+      "points": 140,
+      "meanMm": 4.8,
+      "worstMm": 8.6,
+      "meanSignedMm": -4.8,
+      "shareWithin2Percent": 0.843
+     }
+    ],
+    "byPlace": {
+     "below the ear to the jaw (hair's ends), the picture's left": {
+      "points": 173,
+      "meanMm": 1.1,
+      "worstMm": 2.8,
+      "meanSignedMm": -1.1,
+      "shareWithin2Percent": 1.0
+     },
+     "below the ear to the jaw (hair's ends), the picture's right": {
+      "points": 172,
+      "meanMm": 0.7,
+      "worstMm": 2.0,
+      "meanSignedMm": 0.2,
+      "shareWithin2Percent": 1.0
+     },
+     "crown": {
+      "points": 156,
+      "meanMm": 7.1,
+      "worstMm": 10.5,
+      "meanSignedMm": -7.1,
+      "shareWithin2Percent": 0.481
+     },
+     "ear and hair beside it, the picture's left": {
+      "points": 140,
+      "meanMm": 4.8,
+      "worstMm": 8.6,
+      "meanSignedMm": -4.8,
+      "shareWithin2Percent": 0.843
+     },
+     "ear and hair beside it, the picture's right": {
+      "points": 140,
+      "meanMm": 2.8,
+      "worstMm": 6.5,
+      "meanSignedMm": -2.4,
+      "shareWithin2Percent": 1.0
+     },
+     "hair beside the forehead, the picture's left": {
+      "points": 140,
+      "meanMm": 7.1,
+      "worstMm": 9.2,
+      "meanSignedMm": -7.1,
+      "shareWithin2Percent": 0.464
+     },
+     "hair beside the forehead, the picture's right": {
+      "points": 140,
+      "meanMm": 3.9,
+      "worstMm": 7.0,
+      "meanSignedMm": -3.9,
+      "shareWithin2Percent": 0.986
+     }
+    }
+   },
+   "built": {
+    "outlinePoints": 1061,
+    "shareWithin2Percent": 0.858,
+    "meanMm": 4.2,
+    "p95Mm": 11.0,
+    "standsOffMost": [
+     {
+      "place": "below the ear to the jaw (hair's ends), the picture's right",
+      "points": 172,
+      "meanMm": 7.9,
+      "worstMm": 14.5,
+      "meanSignedMm": -7.9,
+      "shareWithin2Percent": 0.535
+     },
+     {
+      "place": "below the ear to the jaw (hair's ends), the picture's left",
+      "points": 173,
+      "meanMm": 6.5,
+      "worstMm": 12.0,
+      "meanSignedMm": -6.5,
+      "shareWithin2Percent": 0.601
+     },
+     {
+      "place": "crown",
+      "points": 156,
+      "meanMm": 3.4,
+      "worstMm": 5.3,
+      "meanSignedMm": -3.4,
+      "shareWithin2Percent": 1.0
+     }
+    ],
+    "byPlace": {
+     "below the ear to the jaw (hair's ends), the picture's left": {
+      "points": 173,
+      "meanMm": 6.5,
+      "worstMm": 12.0,
+      "meanSignedMm": -6.5,
+      "shareWithin2Percent": 0.601
+     },
+     "below the ear to the jaw (hair's ends), the picture's right": {
+      "points": 172,
+      "meanMm": 7.9,
+      "worstMm": 14.5,
+      "meanSignedMm": -7.9,
+      "shareWithin2Percent": 0.535
+     },
+     "crown": {
+      "points": 156,
+      "meanMm": 3.4,
+      "worstMm": 5.3,
+      "meanSignedMm": -3.4,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's left": {
+      "points": 140,
+      "meanMm": 2.7,
+      "worstMm": 6.7,
+      "meanSignedMm": -2.7,
+      "shareWithin2Percent": 1.0
+     },
+     "ear and hair beside it, the picture's right": {
+      "points": 140,
+      "meanMm": 3.1,
+      "worstMm": 7.1,
+      "meanSignedMm": -3.1,
+      "shareWithin2Percent": 0.986
+     },
+     "hair beside the forehead, the picture's left": {
+      "points": 140,
+      "meanMm": 2.6,
+      "worstMm": 4.0,
+      "meanSignedMm": -2.6,
+      "shareWithin2Percent": 1.0
+     },
+     "hair beside the forehead, the picture's right": {
+      "points": 140,
+      "meanMm": 2.0,
+      "worstMm": 5.0,
+      "meanSignedMm": -2.0,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   }
+  },
+  "side": {
+   "generated": {
+    "outlinePoints": 1031,
+    "shareWithin2Percent": 0.362,
+    "meanMm": 13.52,
+    "p95Mm": 33.3,
+    "standsOffMost": [
+     {
+      "place": "back of the head",
+      "points": 176,
+      "meanMm": 29.7,
+      "worstMm": 35.2,
+      "meanSignedMm": 29.7,
+      "shareWithin2Percent": 0.0
+     },
+     {
+      "place": "nape and the hair's ends",
+      "points": 131,
+      "meanMm": 26.4,
+      "worstMm": 33.6,
+      "meanSignedMm": 26.4,
+      "shareWithin2Percent": 0.0
+     },
+     {
+      "place": "crown, back half",
+      "points": 298,
+      "meanMm": 10.0,
+      "worstMm": 24.4,
+      "meanSignedMm": 10.0,
+      "shareWithin2Percent": 0.285
+     }
+    ],
+    "byPlace": {
+     "back of the head": {
+      "points": 176,
+      "meanMm": 29.7,
+      "worstMm": 35.2,
+      "meanSignedMm": 29.7,
+      "shareWithin2Percent": 0.0
+     },
+     "brow, nose": {
+      "points": 132,
+      "meanMm": 4.4,
+      "worstMm": 10.7,
+      "meanSignedMm": -4.2,
+      "shareWithin2Percent": 0.811
+     },
+     "chin and under it": {
+      "points": 58,
+      "meanMm": 8.3,
+      "worstMm": 14.8,
+      "meanSignedMm": -0.6,
+      "shareWithin2Percent": 0.414
+     },
+     "crown, back half": {
+      "points": 298,
+      "meanMm": 10.0,
+      "worstMm": 24.4,
+      "meanSignedMm": 10.0,
+      "shareWithin2Percent": 0.285
+     },
+     "crown, front half": {
+      "points": 118,
+      "meanMm": 5.5,
+      "worstMm": 12.3,
+      "meanSignedMm": -1.5,
+      "shareWithin2Percent": 0.636
+     },
+     "fringe and forehead": {
+      "points": 118,
+      "meanMm": 4.8,
+      "worstMm": 8.9,
+      "meanSignedMm": -0.1,
+      "shareWithin2Percent": 0.695
+     },
+     "nape and the hair's ends": {
+      "points": 131,
+      "meanMm": 26.4,
+      "worstMm": 33.6,
+      "meanSignedMm": 26.4,
+      "shareWithin2Percent": 0.0
+     }
+    }
+   },
+   "built": {
+    "outlinePoints": 1031,
+    "shareWithin2Percent": 0.87,
+    "meanMm": 4.16,
+    "p95Mm": 10.7,
+    "standsOffMost": [
+     {
+      "place": "fringe and forehead",
+      "points": 118,
+      "meanMm": 8.0,
+      "worstMm": 15.8,
+      "meanSignedMm": -8.0,
+      "shareWithin2Percent": 0.475
+     },
+     {
+      "place": "chin and under it",
+      "points": 58,
+      "meanMm": 4.9,
+      "worstMm": 10.9,
+      "meanSignedMm": 2.7,
+      "shareWithin2Percent": 0.638
+     },
+     {
+      "place": "nape and the hair's ends",
+      "points": 131,
+      "meanMm": 4.3,
+      "worstMm": 5.6,
+      "meanSignedMm": 4.3,
+      "shareWithin2Percent": 1.0
+     }
+    ],
+    "byPlace": {
+     "back of the head": {
+      "points": 176,
+      "meanMm": 4.1,
+      "worstMm": 6.1,
+      "meanSignedMm": 4.1,
+      "shareWithin2Percent": 1.0
+     },
+     "brow, nose": {
+      "points": 132,
+      "meanMm": 2.7,
+      "worstMm": 8.4,
+      "meanSignedMm": -2.6,
+      "shareWithin2Percent": 0.947
+     },
+     "chin and under it": {
+      "points": 58,
+      "meanMm": 4.9,
+      "worstMm": 10.9,
+      "meanSignedMm": 2.7,
+      "shareWithin2Percent": 0.638
+     },
+     "crown, back half": {
+      "points": 298,
+      "meanMm": 4.0,
+      "worstMm": 10.7,
+      "meanSignedMm": 3.9,
+      "shareWithin2Percent": 0.852
+     },
+     "crown, front half": {
+      "points": 118,
+      "meanMm": 1.9,
+      "worstMm": 4.8,
+      "meanSignedMm": -1.7,
+      "shareWithin2Percent": 1.0
+     },
+     "fringe and forehead": {
+      "points": 118,
+      "meanMm": 8.0,
+      "worstMm": 15.8,
+      "meanSignedMm": -8.0,
+      "shareWithin2Percent": 0.475
+     },
+     "nape and the hair's ends": {
+      "points": 131,
+      "meanMm": 4.3,
+      "worstMm": 5.6,
+      "meanSignedMm": 4.3,
+      "shareWithin2Percent": 1.0
+     }
+    }
+   }
+  }
+ },
+ "b_builtHeadAgainstTheGeneratedSurface": {
+  "rule": "distance from each point of the built head in the region to the nearest of 179996 points on the generated surface (its corners and the middle of each triangle); meanSignedMm + = the built head lies outside the generated surface",
+  "skull (the hair's surface above the brows, top and back)": {
+   "points": 5119,
+   "meanMm": 6.4,
+   "p95Mm": 16.4,
+   "meanSignedMm": 0.6,
+   "shareWhereTheBuiltHeadIsOutside": 0.61
+  },
+  "the hair's outline (hair points on the built head's front or side outline)": {
+   "points": 3682,
+   "meanMm": 7.9,
+   "p95Mm": 24.2,
+   "meanSignedMm": -0.2,
+   "shareWhereTheBuiltHeadIsOutside": 0.6
+  },
+  "ears (skin beyond 0.9 of the skin's half-width, 60 mm under to 30 mm over the eye line)": {
+   "points": 270,
+   "meanMm": 4.8,
+   "p95Mm": 11.4,
+   "meanSignedMm": 1.8,
+   "shareWhereTheBuiltHeadIsOutside": 0.56
+  },
+  "nape (skin and hair behind the ears, more than 90 mm under the eye line)": {
+   "points": 3801,
+   "meanMm": 12.5,
+   "p95Mm": 32.9,
+   "meanSignedMm": 1.6,
+   "shareWhereTheBuiltHeadIsOutside": 0.63
+  },
+  "jaw (skin 100 to 150 mm under the eye line, in front of the ears)": {
+   "points": 1271,
+   "meanMm": 13.3,
+   "p95Mm": 46.1,
+   "meanSignedMm": -9.0,
+   "shareWhereTheBuiltHeadIsOutside": 0.4
+  },
+  "brow ridge (skin 8 to 30 mm over the eye line, within 70 mm of the middle, front)": {
+   "points": 553,
+   "meanMm": 7.6,
+   "p95Mm": 22.2,
+   "meanSignedMm": 1.0,
+   "shareWhereTheBuiltHeadIsOutside": 0.72
+  }
+ },
+ "b_halfWidthOfTheFaceInFrontOfTheEars": {
+  "rule": "at each height under the eye line, the widest point (mm from the middle, [his right, his left]) of each surface among its points less than 50 mm behind the eyes; the generated surface is skin and hair in one, so where hair lies in front of the ear it is counted",
+  "-20 mm": {
+   "generated": [
+    102.1,
+    105.3
+   ],
+   "built": [
+    104.1,
+    104.1
+   ],
+   "builtLessGenerated": [
+    2.0,
+    -1.2
+   ]
+  },
+  "-40 mm": {
+   "generated": [
+    103.1,
+    106.5
+   ],
+   "built": [
+    105.1,
+    105.1
+   ],
+   "builtLessGenerated": [
+    2.0,
+    -1.4
+   ]
+  },
+  "-60 mm": {
+   "generated": [
+    101.5,
+    105.0
+   ],
+   "built": [
+    100.8,
+    100.8
+   ],
+   "builtLessGenerated": [
+    -0.7,
+    -4.2
+   ]
+  },
+  "-80 mm": {
+   "generated": [
+    100.4,
+    103.5
+   ],
+   "built": [
+    102.4,
+    102.5
+   ],
+   "builtLessGenerated": [
+    2.0,
+    -1.0
+   ]
+  },
+  "-100 mm": {
+   "generated": [
+    98.3,
+    101.8
+   ],
+   "built": [
+    99.9,
+    100.0
+   ],
+   "builtLessGenerated": [
+    1.6,
+    -1.8
+   ]
+  },
+  "-120 mm": {
+   "generated": [
+    95.2,
+    98.5
+   ],
+   "built": [
+    95.9,
+    96.0
+   ],
+   "builtLessGenerated": [
+    0.7,
+    -2.5
+   ]
+  },
+  "-140 mm": {
+   "generated": [
+    87.1,
+    89.7
+   ],
+   "built": [
+    74.3,
+    74.4
+   ],
+   "builtLessGenerated": [
+    -12.8,
+    -15.3
+   ]
+  }
+ },
+ "commit": "195004df1a7e28f98a469ac90cc4129ca68fcff4",
+ "changes": 0,
+ "builtHead": {
+  "file": "public/assets/men/donnie-head.film.glb",
+  "sha256": "b4db3a27a8232fe633c49e9e5ae39927e6e383f86576808d2b74e682cbfc75fb"
+ },
+ "pairsRead": {
+  "front": "rest_front__mustache_after_2ac1791d.png",
+  "side": "rest_side__mustache_after_2ac1791d.png"
+ }
+}
