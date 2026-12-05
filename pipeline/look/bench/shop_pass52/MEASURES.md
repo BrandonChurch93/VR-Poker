@@ -74,7 +74,7 @@ Commits: `9e1383b3` the badge as it was before 74ef2676 (74ef2676 undone whole, 
 envMapIntensity 0.0 against 0.72, 0.0, not set).
 
 **The badge** (`e43bdec6/owned/`: `p_rough_<on|off>_x<1|3>.jpg`, left `9e1383b3`, right `e43bdec6`; `<commit>_rough_<on|off>_badge.png` is the
-badge's part of the 3x still, 43 by 30 px, and its record's numbers are read from that file):
+badge's part of the 3x still, 43 by 29 px, and its record's numbers are read from that file):
 
 | lamp | commit | pixels darker than 0.8 of the paper | their box, px | their mean RGB | the darkest RGB |
 |---|---|---|---|---|---|
