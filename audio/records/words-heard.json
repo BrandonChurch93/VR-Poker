@@ -17298,6 +17298,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:31 AM MT",
    "file": "out/work/sound/rest-cuts/B1.11.take1/B1.11.wav"
+  },
+  "a6ac1faca553dcbc9ce2c61b7492f422be2178867b65cf6614f8433ffccdad97:small.en": {
+   "text": "Raise",
+   "words": [
+    {
+     "w": "Raise",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.483
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:31 AM MT",
+   "file": "audio/voice/source/A6.50.take1.wav"
+  },
+  "cc45600e7519a7f173dfaa652a9359002a474a6488e0355028c516d3c96a27a4:small.en": {
+   "text": "Raise.",
+   "words": [
+    {
+     "w": "Raise.",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.385
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:31 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.50.take1/A6.50.wav"
   }
  },
  "rows": {
@@ -22810,6 +22838,44 @@
      "the",
      "new",
      "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:31 AM MT"
+  },
+  "A6.50": {
+   "id": "A6.50",
+   "piece": "rest9",
+   "take": "A6.50.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise.",
+   "cut": {
+    "file": "audio/voice/source/A6.50.take1.wav",
+    "start": 0.15,
+    "end": 1.15
+   },
+   "sha256": "cc45600e7519a7f1",
+   "first": {
+    "model": "small.en",
+    "heard": "Raise.",
+    "pass": true,
+    "want": [
+     "raise"
+    ],
+    "got": [
+     "raise"
     ],
     "missing": [],
     "twice": [],
