@@ -310,7 +310,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // The caller says whose action it is and which variant was picked (the lead, B191): an action he picks on
     // his own then takes the seconds of the performance drawn for it (the scene's seconds.json), where he has one.
     const engineTicks = Math.max(k, Math.floor((ticks ?? ticksOf(def.seconds(args, { unit: ch.unit, variant: v }), ctx)) / k) * k);
-    s.actionUntil = T + engineTicks;
+    const variantSeconds = def.seconds(args, { unit: ch.unit, variant: v });
+    const baseSeconds = def.seconds(args);
+    const holdTicks = variantSeconds > baseSeconds ? Math.max(engineTicks, Math.floor(ticksOf(variantSeconds, ctx) / k) * k) : engineTicks;
+    s.actionUntil = T + holdTicks;
+    let busyTicks = engineTicks;
     if (ctx.config.game.orderedRowsWhole === true) {
       // THE ROWS WHOLE (the lead's ruling of Dec 2, 2026, 3:38 PM MT, his item 116; the manager's M78): an
       // action the game orders of a man who has a built row lasts the row's own length where that is longer
@@ -320,9 +324,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.engineUntil = T + engineTicks;
       const draw = name === "deal the draw" || name === "dealer draws" ? (() => { const pc = placeAndCount(args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
       const built = def.kind === "game" && gatesByRows ? rowSeconds(ch.unit, name, v, args, me, draw) : null;
-      if (built !== null) s.actionUntil = T + Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+      if (built !== null) {
+        const builtTicks = Math.max(engineTicks, Math.max(k, Math.floor(ticksOf(built, ctx) / k) * k));
+        busyTicks = builtTicks;
+        s.actionUntil = T + Math.max(holdTicks, builtTicks);
+      }
     }
-    s.busyUntil = def.kind === "game" ? s.actionUntil : null;
+    s.busyUntil = def.kind === "game" ? T + busyTicks : null;
     if (def.look) {
       const target = def.look === "arg0" ? String(args.find((a) => typeof a === "string") ?? "pot") : def.look;
       look(s, target === me ? "cards" : target, T, s.actionUntil - T, world, ctx, k);

@@ -55,6 +55,8 @@ const TRACKED_PREFIXES = [
   "sal.action.raise.",
   "sal.action.fold.",
   "sal.action.top-up-his-money.",
+  "sal.action.ask-for-cards.",
+  "sal.action.swap-cards.",
 ] as const;
 
 const isTrackedClip = (name: string): boolean => TRACKED_PREFIXES.some((p) => name.startsWith(p));
@@ -262,6 +264,29 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       const letGoStep = heldStepOf(keys, (p) => p === "chips_grab");
       if (touchStep < 0 || letGoStep < touchStep) return null;
       return makeSteps(track, "R", move, touchStep, letGoStep);
+    }
+
+    // 7. DISCARD ("dealer draws", "ask for cards", "swap cards") — B720 / B735 (2)
+    if (move.kind === "discard") {
+      if (clipName.startsWith("sal.action.deal-the-draw.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "deck_pick");
+        const letGoStep = heldStepOf(keys, (p) => p === "deck_hold");
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "L", move, touchStep, letGoStep);
+      }
+      if (clipName.startsWith("sal.action.ask-for-cards.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "cards_low");
+        const letGoStep = heldStepOf(keys, (p) => p.startsWith("ask_"));
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "L", move, touchStep, letGoStep);
+      }
+      if (clipName.startsWith("sal.action.swap-cards.")) {
+        const touchStep = heldStepOf(keys, (p) => p === "swap_pick");
+        const letGoStep = heldStepOf(keys, (p) => p === "swap_lay");
+        if (touchStep < 0 || letGoStep < touchStep) return null;
+        return makeSteps(track, "R", move, touchStep, letGoStep);
+      }
+      return null;
     }
 
     return null;
