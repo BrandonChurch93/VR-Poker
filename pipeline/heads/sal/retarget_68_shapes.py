@@ -2946,6 +2946,50 @@ def apply_pass19_laugh_smile_shapes(H):
                 mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
                 print(f"[pass19_step2] {k} max delta edit: {mx:.2f} mm")
 
+        # 5. Step 4(e): browOuterUpLeft / browOuterUpRight — brows rise and arch high at their outer ends (F1)
+        for k in ("browOuterUpLeft", "browOuterUpRight"):
+            if k not in shapes_dict:
+                continue
+            D0 = shapes_dict[k].copy()
+            D = D0.copy()
+            sgn = 1.0 if k.endswith("Left") else -1.0
+            ax = sgn * x
+            # Damp inner-brow lift so browOuterUp creates a true outer arch rather than a flat block shift
+            w_inner = (
+                is_skin.astype(np.float64)
+                * _sm(-0.005, 0.006, ax) * (1.0 - _sm(0.022, 0.034, ax))
+                * _sm(0.008, 0.016, z) * (1.0 - _sm(0.038, 0.056, z))
+                * (1.0 - _sm(0.004, 0.024, y))
+            )
+            D[:, 2] = np.where(D[:, 2] > 0.0, D[:, 2] * (1.0 - 0.45 * w_inner), D[:, 2])
+
+            # Strong outer-brow arch lift peaking over the mid-to-outer brow (ax=38..66 mm, z=12..44 mm)
+            w_outer_arch = (
+                is_skin.astype(np.float64)
+                * _sm(0.024, 0.044, ax) * (1.0 - _sm(0.068, 0.088, ax))
+                * _sm(0.006, 0.016, z) * (1.0 - _sm(0.044, 0.068, z))
+                * (1.0 - _sm(0.008, 0.034, y))
+            )
+            # Peak arch right around ax=52 mm, z=26 mm
+            arch_peak = np.exp(-(((ax - 0.052) / 0.020) ** 2)) * np.exp(-(((z - 0.027) / 0.018) ** 2))
+            D[:, 2] += 0.0110 * w_outer_arch * (0.45 + 0.55 * arch_peak)
+            D[:, 0] += sgn * 0.0018 * w_outer_arch * arch_peak
+            D[:, 1] -= 0.0012 * w_outer_arch * arch_peak
+
+            # Two gentle forehead expression creases above the raised outer brow
+            w_fh = (
+                is_skin.astype(np.float64)
+                * _sm(0.016, 0.032, ax) * (1.0 - _sm(0.064, 0.082, ax))
+                * (1.0 - _sm(0.006, 0.028, y))
+            )
+            fh_cr = np.exp(-(((z - 0.045) / 0.0032) ** 2)) + 0.75 * np.exp(-(((z - 0.055) / 0.0032) ** 2))
+            D[:, 1] += 0.0011 * w_fh * fh_cr
+
+            shapes_dict[k] = D
+            if log:
+                mx = float(np.linalg.norm(D - D0, axis=1).max() * 1000.0)
+                print(f"[pass19_step4e] {k} max delta edit: {mx:.2f} mm")
+
     _apply_to(H["verts"], H["shapes"], H["part"], log=True)
     if "rest0" in H and "shapes0" in H:
         p0 = H.get("part0", H["part"])
