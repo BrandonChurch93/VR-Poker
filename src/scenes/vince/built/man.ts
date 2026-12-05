@@ -257,7 +257,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // 1. Apply action pose cleanly from rest to every bone.
     // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
     // A push whose first touch comes later than its clip's (src/scenes/men/reach.ts, rule (a)): the clip's step for this step of the performance.
-    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world, s, now) : now;
+    const drawn: Now = man.reach && !o.play ? man.reach.drawnOf(world, s, now, () => enteredOf(s, k, names)) : now;
     poseDrawn(drawn);
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
