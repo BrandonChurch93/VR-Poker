@@ -306,7 +306,17 @@ export const system: System = {
 
     // 3 and 4. Paths, then the free things.
     stepPaths(things, safeTick);
-    stepFanWays(things);
+    // A man's body steps on the ticks that are whole puppet steps from his action's start (src/scenes/men/drawn.ts).
+    // This step makes the state of `safeTick + 1`, which is the tick it is drawn at.
+    const perStep = clock.tickHz / clock.puppetStepHz;
+    stepFanWays(
+      things,
+      (seat) => {
+        const man = world.men?.[seat as ManName];
+        return man && Number.isFinite(man.actionSince) ? (((safeTick + 1 - man.actionSince) % perStep) + perStep) % perStep === 0 : null;
+      },
+      perStep,
+    );
     stepFreeThings(things, clock, safeTick);
 
     // 5. Liquids and strays.
