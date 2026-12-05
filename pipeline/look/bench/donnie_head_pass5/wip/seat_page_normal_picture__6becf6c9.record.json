@@ -1,0 +1,278 @@
+{
+ "files": [
+  "angle_to_film_white_is_20_degrees_rough_laughs_peak_before_left_after_right__6becf6c9.png",
+  "angle_to_film_white_is_20_degrees_rough_rest_before_left_after_right__6becf6c9.png",
+  "face_box_seat_at_3x_games_light_lamp_on_rough_laughs_peak_before_left_after_right__6becf6c9.png",
+  "face_box_seat_at_3x_games_light_lamp_on_rough_rest_before_left_after_right__6becf6c9.png",
+  "seat_at_3x_games_light_lamp_on_laughs_peak_rough_left_film_right__6becf6c9.png",
+  "seat_at_3x_games_light_lamp_on_rest_rough_left_film_right__6becf6c9.png",
+  "seat_at_3x_games_light_lamp_on_rough_laughs_peak_before_left_after_right__6becf6c9.png",
+  "seat_at_3x_games_light_lamp_on_rough_rest_before_left_after_right__6becf6c9.png"
+ ],
+ "commit": "6becf6c998bdb840b6f7e2672110045347b4349a",
+ "changes": 0,
+ "whatWasDrawn": "the page of the join's code (agent/whole-game at 4a1e7ed3 with one line added in src/capture/api.ts that hands the scene to the measuring script) with this commit's head files copied into its public/assets/men/; the files drawn are byte for byte this commit's",
+ "headFilesSha256": {
+  "after: public/assets/men/donnie-head.rough.glb of this commit": "f9c3bf5ab6d7c7b97117e9d4fa9fee5f27fb027eddcd2c3e1ed9c5528043a18c",
+  "film: public/assets/men/donnie-head.film.glb of this commit": "cdfa5dfcec20216431d3df7108581e635cdc408575837cf9c2958b815e7dec0f",
+  "before: donnie-head.rough.glb of 44bee5978e85f4057d3b56237f5332f3784f9b63": "fa947db0cfceff01f6d2fce8c99657e6649f2afc5fe8c3558caa9105fcfcb383"
+ },
+ "tool": "pipeline/heads/donnie/seat_page_measure.mjs, read by angle_to_film.py",
+ "preset": "hand.before-draw",
+ "lamp": 1,
+ "still": 33,
+ "cameraM": {
+  "place": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   0.827,
+   1.26,
+   0.0
+  ],
+  "fovDeg": 17,
+  "px": [
+   960,
+   960
+  ]
+ },
+ "light": "the game's own, lamp on (config/look.json as the join's code has it); not the proof light of this folder's other pictures; the rough and the film tier are lit by the page each in its own way",
+ "faces": {
+  "rest": {
+   "shapes": {}
+  },
+  "laughPeak": {
+   "shapes": {
+    "jawOpen": 0.5,
+    "mouthSmileLeft": 1.0,
+    "mouthSmileRight": 1.0,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1.0,
+    "mouthLowerDownRight": 1.0
+   }
+  }
+ },
+ "pictures": {
+  "seat_at_3x_games_light_lamp_on_rough_*": "the game's finished picture, whole frame, 960 px a side, the face held while it draws",
+  "face_box_*": "the same two pictures cut to columns 100 to 720 and rows 320 to 940",
+  "*_rough_left_film_right": "this commit's rough beside this commit's film",
+  "angle_to_film_*": "the angle between the rough skin's shaded normal and film's at each skin pixel; white is 20 degrees or more, blue is not skin in both"
+ },
+ "angleToFilm": {
+  "before": {
+   "rest": {
+    "skinPixelsInBoth": 332005,
+    "roughSkinPixels": 337244,
+    "filmSkinPixels": 333316,
+    "angleToFilmDeg": {
+     "middle": 3.52,
+     "mean": 4.18,
+     "nineInTen": 7.72,
+     "ninetyNineIn100": 14.47
+    },
+    "outline": {
+     "headPixelsRough": 667451,
+     "headPixelsFilm": 668453,
+     "roughAgainstFilmPixelsThatDiffer": 1768,
+     "overlapWithFilm": 0.99736
+    }
+   },
+   "laughPeak": {
+    "skinPixelsInBoth": 324065,
+    "roughSkinPixels": 329999,
+    "filmSkinPixels": 327119,
+    "angleToFilmDeg": {
+     "middle": 3.51,
+     "mean": 4.3,
+     "nineInTen": 7.86,
+     "ninetyNineIn100": 17.04
+    },
+    "outline": {
+     "headPixelsRough": 664590,
+     "headPixelsFilm": 665809,
+     "roughAgainstFilmPixelsThatDiffer": 2129,
+     "overlapWithFilm": 0.9968
+    }
+   }
+  },
+  "after": {
+   "rest": {
+    "skinPixelsInBoth": 332005,
+    "roughSkinPixels": 337244,
+    "filmSkinPixels": 333316,
+    "angleToFilmDeg": {
+     "middle": 1.0,
+     "mean": 1.51,
+     "nineInTen": 3.15,
+     "ninetyNineIn100": 8.29
+    },
+    "outline": {
+     "headPixelsRough": 667451,
+     "headPixelsFilm": 668453,
+     "roughAgainstFilmPixelsThatDiffer": 1768,
+     "overlapWithFilm": 0.99736,
+     "roughAgainstTheRoughBeforePixelsThatDiffer": 0
+    }
+   },
+   "laughPeak": {
+    "skinPixelsInBoth": 324065,
+    "roughSkinPixels": 329999,
+    "filmSkinPixels": 327119,
+    "angleToFilmDeg": {
+     "middle": 1.42,
+     "mean": 2.32,
+     "nineInTen": 4.82,
+     "ninetyNineIn100": 14.5
+    },
+    "outline": {
+     "headPixelsRough": 664590,
+     "headPixelsFilm": 665809,
+     "roughAgainstFilmPixelsThatDiffer": 2129,
+     "overlapWithFilm": 0.9968,
+     "roughAgainstTheRoughBeforePixelsThatDiffer": 0
+    }
+   }
+  }
+ },
+ "normalPicture": {
+  "tool": "bake_normal.py",
+  "film": "donnie-head.film.glb",
+  "rough": "donnie-head.rough.glb",
+  "picture": {
+   "wasPx": [
+    512,
+    592
+   ],
+   "isPx": [
+    886,
+    1024
+   ],
+   "bytes": 1309003,
+   "format": "PNG",
+   "wasBytes": 41686,
+   "onTheCardMB": 4.84,
+   "onTheCardWasMB": 1.62
+  },
+  "fileBytes": {
+   "was": 2576656,
+   "is": 3844032
+  },
+  "normalScaleOfTheMaterial": {
+   "rough": 1.0,
+   "film": 1.0
+  },
+  "unwrapping": "TEXCOORD_0",
+  "trianglesOfSkin": 8081,
+  "trianglesLeftOutAsSweptAcrossTheSeam": 5,
+  "trianglesTheWrongWayRound": 1068,
+  "texelsOfSkin": 754706,
+  "texelsBaked": 754692,
+  "texelsTwoSkinsOver3MmApartShare": {
+   "texels": 25024,
+   "baked": "for the outer skin"
+  },
+  "texelsLeftFlat": {
+   "noFilmSkinWithin4Mm": 14,
+   "frameWithoutArea": 0,
+   "over84DegreesOffTheRoughNormal": 0
+  },
+  "found": {
+   "rayOutward": 445422,
+   "rayInward": 309269,
+   "nearestPlace": 1
+  },
+  "turnFromRoughsOwnNormalDeg": {
+   "median": 2.9,
+   "p90": 6.75,
+   "p99": 12.7
+  },
+  "errorAfter8BitsDeg": {
+   "median": 0.15,
+   "p99": 0.281
+  },
+  "filmDetailPictureRead": true,
+  "settings": {
+   "material": "donnie_clay_face",
+   "skinPart": 0,
+   "size": 1024,
+   "reachMm": 4.0,
+   "minAgree": 0.2,
+   "longestEdgeUv": 0.2,
+   "contestedMm": 3.0,
+   "sharedBakedForTheOuter": true,
+   "borderPx": 6,
+   "filmDetail": true,
+   "grow": true
+  }
+ },
+ "outlineFromTheSeat": {
+  "file": "donnie-head.rough.glb",
+  "view": {
+   "turnToHisLeftDeg": 43.7,
+   "underTheEyeLineDeg": 5.4,
+   "pxPerMm": 2.34,
+   "perspective": false
+  },
+  "skinTriangles": 8081,
+  "allTrianglesOfTheMesh": 11618,
+  "eyeLineYMm": 0.0,
+  "wholeSkinOutline": {
+   "outlineEdges": 71,
+   "ofThemTheSkinsOwnOpenBorder": 19,
+   "lengthPx": 1299.6,
+   "lengthMm": 555.4,
+   "edgePx": {
+    "middle": 16.2,
+    "longest": 47.3
+   },
+   "turnAtACornerDeg": {
+    "corners": 57,
+    "middle": 4.6,
+    "nineInTen": 166.0,
+    "most": 178.0,
+    "over10": 16,
+    "over20": 9
+   },
+   "halvingTheStep": {
+    "pointsMore": 71,
+    "trianglesMore": 123,
+    "note": "one point more on every outline edge of this one view; an edge with two triangles splits both, a border edge one"
+   }
+  },
+  "jawAndCollar": {
+   "rule": "outline edges of skin whose middle is more than 55 mm under the eye line",
+   "outlineEdges": 49,
+   "ofThemTheSkinsOwnOpenBorder": 19,
+   "lengthPx": 1037.6,
+   "lengthMm": 443.4,
+   "edgePx": {
+    "middle": 21.3,
+    "longest": 47.3
+   },
+   "turnAtACornerDeg": {
+    "corners": 37,
+    "middle": 3.7,
+    "nineInTen": 137.8,
+    "most": 178.0,
+    "over10": 7,
+    "over20": 5
+   },
+   "halvingTheStep": {
+    "pointsMore": 49,
+    "trianglesMore": 79,
+    "note": "one point more on every outline edge of this one view; an edge with two triangles splits both, a border edge one"
+   }
+  },
+  "bandUnderTheLine": {
+   "skinTriangles": 2170,
+   "halvingEveryEdgeOfIt": {
+    "trianglesMore": 6510,
+    "note": "each triangle becomes four"
+   }
+  },
+  "note": "turnAtACornerDeg is not sound (it mixes the border with folded edges) and is not used"
+ }
+}
