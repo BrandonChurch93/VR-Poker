@@ -32246,6 +32246,580 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:25 AM MT",
    "file": "out/work/sound/rest-cuts/rest.D3.m02.take1/D3.09.wav"
+  },
+  "35f2570494ee06a7b06a4cae977e1363203eb2dc9ee3ca571adc431518e3817b:small.en": {
+   "text": "That's it? You're tapped? Tell you what, those keys, put them in the middle. I deal you one more. Pal, don't do it. No, don't. What's he drive? It's nice. It's... it runs.",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.909
+    },
+    {
+     "w": "it?",
+     "start": 0.46,
+     "end": 0.62,
+     "p": 0.991
+    },
+    {
+     "w": "You're",
+     "start": 1.02,
+     "end": 1.24,
+     "p": 0.732
+    },
+    {
+     "w": "tapped?",
+     "start": 1.24,
+     "end": 1.52,
+     "p": 0.706
+    },
+    {
+     "w": "Tell",
+     "start": 2.24,
+     "end": 2.36,
+     "p": 0.973
+    },
+    {
+     "w": "you",
+     "start": 2.36,
+     "end": 2.54,
+     "p": 0.85
+    },
+    {
+     "w": "what,",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.998
+    },
+    {
+     "w": "those",
+     "start": 3.1,
+     "end": 3.36,
+     "p": 0.982
+    },
+    {
+     "w": "keys,",
+     "start": 3.36,
+     "end": 3.7,
+     "p": 0.997
+    },
+    {
+     "w": "put",
+     "start": 4.32,
+     "end": 4.48,
+     "p": 0.978
+    },
+    {
+     "w": "them",
+     "start": 4.48,
+     "end": 4.6,
+     "p": 0.456
+    },
+    {
+     "w": "in",
+     "start": 4.6,
+     "end": 4.72,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 4.72,
+     "end": 4.84,
+     "p": 0.998
+    },
+    {
+     "w": "middle.",
+     "start": 4.84,
+     "end": 5.12,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 5.58,
+     "end": 5.6,
+     "p": 0.993
+    },
+    {
+     "w": "deal",
+     "start": 5.6,
+     "end": 5.84,
+     "p": 0.425
+    },
+    {
+     "w": "you",
+     "start": 5.84,
+     "end": 6.08,
+     "p": 0.992
+    },
+    {
+     "w": "one",
+     "start": 6.08,
+     "end": 6.3,
+     "p": 0.99
+    },
+    {
+     "w": "more.",
+     "start": 6.3,
+     "end": 6.66,
+     "p": 0.999
+    },
+    {
+     "w": "Pal,",
+     "start": 7.2,
+     "end": 7.26,
+     "p": 0.618
+    },
+    {
+     "w": "don't",
+     "start": 7.78,
+     "end": 8.28,
+     "p": 0.994
+    },
+    {
+     "w": "do",
+     "start": 8.28,
+     "end": 9,
+     "p": 0.74
+    },
+    {
+     "w": "it.",
+     "start": 9,
+     "end": 9.26,
+     "p": 0.999
+    },
+    {
+     "w": "No,",
+     "start": 9.68,
+     "end": 10,
+     "p": 0.988
+    },
+    {
+     "w": "don't.",
+     "start": 10.32,
+     "end": 10.9,
+     "p": 0.995
+    },
+    {
+     "w": "What's",
+     "start": 11.2,
+     "end": 11.52,
+     "p": 0.937
+    },
+    {
+     "w": "he",
+     "start": 11.52,
+     "end": 11.64,
+     "p": 0.977
+    },
+    {
+     "w": "drive?",
+     "start": 11.64,
+     "end": 12,
+     "p": 0.993
+    },
+    {
+     "w": "It's",
+     "start": 12.56,
+     "end": 12.76,
+     "p": 0.996
+    },
+    {
+     "w": "nice.",
+     "start": 12.76,
+     "end": 13.06,
+     "p": 0.997
+    },
+    {
+     "w": "It's...",
+     "start": 13.54,
+     "end": 14.14,
+     "p": 0.702
+    },
+    {
+     "w": "it",
+     "start": 14.14,
+     "end": 14.26,
+     "p": 0.499
+    },
+    {
+     "w": "runs.",
+     "start": 14.26,
+     "end": 14.52,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "audio/voice/source/rest.B12.m01.take1.wav"
+  },
+  "213b277a8691766b3b3a7bb32867e996bda43673cb767c2959a915f5efb00456:small.en": {
+   "text": "That's it? You're tagged?",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.881
+    },
+    {
+     "w": "it?",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.991
+    },
+    {
+     "w": "You're",
+     "start": 0.92,
+     "end": 1.16,
+     "p": 0.833
+    },
+    {
+     "w": "tagged?",
+     "start": 1.16,
+     "end": 1.38,
+     "p": 0.647
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.04.wav"
+  },
+  "a1b6b6e437f18050ea02b5ea719003264ede3505d8347c9515767c7cb3cb9b2c:small.en": {
+   "text": "Tell you what, those keys? Put them in the middle. I'd deal you one more.",
+   "words": [
+    {
+     "w": "Tell",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.841
+    },
+    {
+     "w": "you",
+     "start": 0.18,
+     "end": 0.36,
+     "p": 0.856
+    },
+    {
+     "w": "what,",
+     "start": 0.36,
+     "end": 0.62,
+     "p": 0.996
+    },
+    {
+     "w": "those",
+     "start": 0.94,
+     "end": 1.16,
+     "p": 0.962
+    },
+    {
+     "w": "keys?",
+     "start": 1.16,
+     "end": 1.54,
+     "p": 0.99
+    },
+    {
+     "w": "Put",
+     "start": 2.2,
+     "end": 2.3,
+     "p": 0.992
+    },
+    {
+     "w": "them",
+     "start": 2.3,
+     "end": 2.42,
+     "p": 0.456
+    },
+    {
+     "w": "in",
+     "start": 2.42,
+     "end": 2.54,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 2.54,
+     "end": 2.68,
+     "p": 0.998
+    },
+    {
+     "w": "middle.",
+     "start": 2.68,
+     "end": 2.94,
+     "p": 0.997
+    },
+    {
+     "w": "I'd",
+     "start": 3.4,
+     "end": 3.52,
+     "p": 0.842
+    },
+    {
+     "w": "deal",
+     "start": 3.52,
+     "end": 3.68,
+     "p": 0.995
+    },
+    {
+     "w": "you",
+     "start": 3.68,
+     "end": 3.9,
+     "p": 0.991
+    },
+    {
+     "w": "one",
+     "start": 3.9,
+     "end": 4.1,
+     "p": 0.992
+    },
+    {
+     "w": "more.",
+     "start": 4.1,
+     "end": 4.42,
+     "p": 0.999
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.05.wav"
+  },
+  "6ede3bb599e4c30915eed210854137db16d7ded5a5b52a9e485d4ecbc3aec8d6:small.en": {
+   "text": "Pal, don't do it. No, don't.",
+   "words": [
+    {
+     "w": "Pal,",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.341
+    },
+    {
+     "w": "don't",
+     "start": 1.02,
+     "end": 1.38,
+     "p": 0.974
+    },
+    {
+     "w": "do",
+     "start": 1.38,
+     "end": 2.1,
+     "p": 0.661
+    },
+    {
+     "w": "it.",
+     "start": 2.1,
+     "end": 2.38,
+     "p": 0.998
+    },
+    {
+     "w": "No,",
+     "start": 2.82,
+     "end": 3.1,
+     "p": 0.967
+    },
+    {
+     "w": "don't.",
+     "start": 3.44,
+     "end": 3.9,
+     "p": 0.984
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.06.wav"
+  },
+  "4eb7a5da730708cea7fdd7f531cf2d3b2c5b35db7f9c49b46341d9ee1b4ce6ad:small.en": {
+   "text": "What's he drive?",
+   "words": [
+    {
+     "w": "What's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.741
+    },
+    {
+     "w": "he",
+     "start": 0.34,
+     "end": 0.44,
+     "p": 0.951
+    },
+    {
+     "w": "drive?",
+     "start": 0.44,
+     "end": 0.82,
+     "p": 0.951
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.07.wav"
+  },
+  "1bbea9265950b4e17ba6843086de105f6bfc7dea9d6a791668e41060af1c6e23:small.en": {
+   "text": "It's nice. It's... it runs.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.943
+    },
+    {
+     "w": "nice.",
+     "start": 0.26,
+     "end": 0.54,
+     "p": 0.995
+    },
+    {
+     "w": "It's...",
+     "start": 1.04,
+     "end": 1.6,
+     "p": 0.663
+    },
+    {
+     "w": "it",
+     "start": 1.6,
+     "end": 1.72,
+     "p": 0.461
+    },
+    {
+     "w": "runs.",
+     "start": 1.72,
+     "end": 1.98,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.08.wav"
+  },
+  "213b277a8691766b3b3a7bb32867e996bda43673cb767c2959a915f5efb00456:medium.en": {
+   "text": "That's it? You're tapped?",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.892
+    },
+    {
+     "w": "it?",
+     "start": 0.38,
+     "end": 0.56,
+     "p": 0.992
+    },
+    {
+     "w": "You're",
+     "start": 0.94,
+     "end": 1.16,
+     "p": 0.818
+    },
+    {
+     "w": "tapped?",
+     "start": 1.16,
+     "end": 1.42,
+     "p": 0.67
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.04.wav"
+  },
+  "a1b6b6e437f18050ea02b5ea719003264ede3505d8347c9515767c7cb3cb9b2c:medium.en": {
+   "text": "Tell you what, those keys? Put them in the middle. I deal you one more.",
+   "words": [
+    {
+     "w": "Tell",
+     "start": 0,
+     "end": 0.18,
+     "p": 0.869
+    },
+    {
+     "w": "you",
+     "start": 0.18,
+     "end": 0.4,
+     "p": 0.797
+    },
+    {
+     "w": "what,",
+     "start": 0.4,
+     "end": 0.64,
+     "p": 0.998
+    },
+    {
+     "w": "those",
+     "start": 1.02,
+     "end": 1.2,
+     "p": 0.966
+    },
+    {
+     "w": "keys?",
+     "start": 1.2,
+     "end": 1.62,
+     "p": 0.996
+    },
+    {
+     "w": "Put",
+     "start": 2.2,
+     "end": 2.32,
+     "p": 0.989
+    },
+    {
+     "w": "them",
+     "start": 2.32,
+     "end": 2.42,
+     "p": 0.42
+    },
+    {
+     "w": "in",
+     "start": 2.42,
+     "end": 2.56,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 2.56,
+     "end": 2.68,
+     "p": 0.999
+    },
+    {
+     "w": "middle.",
+     "start": 2.68,
+     "end": 2.96,
+     "p": 0.998
+    },
+    {
+     "w": "I",
+     "start": 3.36,
+     "end": 3.44,
+     "p": 0.988
+    },
+    {
+     "w": "deal",
+     "start": 3.44,
+     "end": 3.7,
+     "p": 0.759
+    },
+    {
+     "w": "you",
+     "start": 3.7,
+     "end": 3.9,
+     "p": 0.961
+    },
+    {
+     "w": "one",
+     "start": 3.9,
+     "end": 4.14,
+     "p": 0.996
+    },
+    {
+     "w": "more.",
+     "start": 4.14,
+     "end": 4.42,
+     "p": 1
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:26 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.B12.m01.take1/B12.05.wav"
   }
  },
  "rows": {
@@ -43265,6 +43839,324 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:25 AM MT"
+  },
+  "B12.04": {
+   "id": "B12.04",
+   "piece": "rest.B12.m01",
+   "take": "rest.B12.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "That's it? You're tapped?",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m01.take1.wav",
+    "start": 0.12,
+    "end": 1.83
+   },
+   "sha256": "213b277a8691766b",
+   "first": {
+    "model": "small.en",
+    "heard": "That's it? You're tagged?",
+    "pass": false,
+    "want": [
+     "thats",
+     "it",
+     "youre",
+     "tapped"
+    ],
+    "got": [
+     "thats",
+     "it",
+     "youre",
+     "tagged"
+    ],
+    "missing": [
+     "tapped"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "tagged"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "That's it? You're tapped?",
+    "pass": true,
+    "want": [
+     "thats",
+     "it",
+     "youre",
+     "tapped"
+    ],
+    "got": [
+     "thats",
+     "it",
+     "youre",
+     "tapped"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 5:26 AM MT"
+  },
+  "B12.05": {
+   "id": "B12.05",
+   "piece": "rest.B12.m01",
+   "take": "rest.B12.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Tell you what, those keys — put 'em in the middle, I deal you one more.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m01.take1.wav",
+    "start": 2.18,
+    "end": 6.81
+   },
+   "sha256": "a1b6b6e437f18050",
+   "first": {
+    "model": "small.en",
+    "heard": "Tell you what, those keys? Put them in the middle. I'd deal you one more.",
+    "pass": false,
+    "want": [
+     "tell",
+     "you",
+     "what",
+     "those",
+     "keys",
+     "put",
+     "them",
+     "in",
+     "the",
+     "middle",
+     "i",
+     "deal",
+     "you",
+     "one",
+     "more"
+    ],
+    "got": [
+     "tell",
+     "you",
+     "what",
+     "those",
+     "keys",
+     "put",
+     "them",
+     "in",
+     "the",
+     "middle",
+     "id",
+     "deal",
+     "you",
+     "one",
+     "more"
+    ],
+    "missing": [
+     "i"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "id"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "Tell you what, those keys? Put them in the middle. I deal you one more.",
+    "pass": true,
+    "want": [
+     "tell",
+     "you",
+     "what",
+     "those",
+     "keys",
+     "put",
+     "them",
+     "in",
+     "the",
+     "middle",
+     "i",
+     "deal",
+     "you",
+     "one",
+     "more"
+    ],
+    "got": [
+     "tell",
+     "you",
+     "what",
+     "those",
+     "keys",
+     "put",
+     "them",
+     "in",
+     "the",
+     "middle",
+     "i",
+     "deal",
+     "you",
+     "one",
+     "more"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 5:26 AM MT"
+  },
+  "B12.06": {
+   "id": "B12.06",
+   "piece": "rest.B12.m01",
+   "take": "rest.B12.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Pal, don't... do it. No, don't.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m01.take1.wav",
+    "start": 6.91,
+    "end": 11.04
+   },
+   "sha256": "6ede3bb599e4c309",
+   "first": {
+    "model": "small.en",
+    "heard": "Pal, don't do it. No, don't.",
+    "pass": true,
+    "want": [
+     "pal",
+     "dont",
+     "do",
+     "it",
+     "no",
+     "dont"
+    ],
+    "got": [
+     "pal",
+     "dont",
+     "do",
+     "it",
+     "no",
+     "dont"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:26 AM MT"
+  },
+  "B12.07": {
+   "id": "B12.07",
+   "piece": "rest.B12.m01",
+   "take": "rest.B12.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What's he drive?",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m01.take1.wav",
+    "start": 11.19,
+    "end": 12.44
+   },
+   "sha256": "4eb7a5da730708ce",
+   "first": {
+    "model": "small.en",
+    "heard": "What's he drive?",
+    "pass": true,
+    "want": [
+     "whats",
+     "he",
+     "drive"
+    ],
+    "got": [
+     "whats",
+     "he",
+     "drive"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:26 AM MT"
+  },
+  "B12.08": {
+   "id": "B12.08",
+   "piece": "rest.B12.m01",
+   "take": "rest.B12.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "It's nice! It's... it runs.",
+   "cut": {
+    "file": "audio/voice/source/rest.B12.m01.take1.wav",
+    "start": 12.52,
+    "end": 14.97
+   },
+   "sha256": "1bbea9265950b4e1",
+   "first": {
+    "model": "small.en",
+    "heard": "It's nice. It's... it runs.",
+    "pass": true,
+    "want": [
+     "its",
+     "nice",
+     "its",
+     "it",
+     "runs"
+    ],
+    "got": [
+     "its",
+     "nice",
+     "its",
+     "it",
+     "runs"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:26 AM MT"
   }
  }
 }
