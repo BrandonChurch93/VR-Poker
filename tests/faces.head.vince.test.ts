@@ -8,7 +8,16 @@
 // What the rule cannot see, said here so nobody reads more into a 0: a point that has gone right through the lip and
 // out into the open has no surface in front of it and is not counted.
 // VINCE_HEAD_DIR names another folder of head files (the test was broken on purpose once with the files of 7aed5d20).
+//
+// AND WHAT THE FILES COST TO DRAW AND WHICH OF THEIR MESHES CAST A SHADOW (lead's rulings B383 (5), B460 (2), B496 (4)):
+// the rough file is 4 draws (the skin with the hair, the teeth and the tongue as one; each eyeball one; the pick one)
+// and under 14,000 triangles; on both tiers the eyeballs' and the pick's glTF meshes say "castShadow": false in their
+// extras, beside targetNames, and the head's meshes do not, so the head alone casts. Counted after loading with
+// three's own loader (the pictures are left out: no picture can be read here, and none is asked about).
+// This count was broken on purpose once too, with the files of c625b268 (7 draws, 14,648 triangles, no such word).
 import { existsSync, readFileSync } from "node:fs";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
 import { posed, readGlb } from "../src/faces/glb";
 import type { GlbPrimitive } from "../src/faces/glb";
@@ -181,5 +190,74 @@ for (const tier of ["film", "rough"] as const) {
       }
       expect(deep).toEqual(Object.fromEntries(Object.keys(FACES).map((n) => [n, 0])));
     });
+  });
+}
+
+/** The file loaded by three's loader, its pictures left out (a picture cannot be read without a page). */
+const loaded = async (file: string): Promise<THREE.Mesh[]> => {
+  const bytes = readFileSync(file);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const jsonLength = view.getUint32(12, true);
+  const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength)));
+  delete json.images;
+  delete json.textures;
+  delete json.samplers;
+  for (const m of json.materials ?? []) {
+    delete m.normalTexture;
+    delete m.pbrMetallicRoughness?.baseColorTexture;
+  }
+  let text = JSON.stringify(json);
+  while (text.length % 4) text += " ";
+  const head = new TextEncoder().encode(text);
+  const rest = bytes.subarray(20 + jsonLength);
+  const out = new Uint8Array(20 + head.length + rest.length);
+  const o = new DataView(out.buffer);
+  o.setUint32(0, 0x46546c67, true);
+  o.setUint32(4, 2, true);
+  o.setUint32(8, out.length, true);
+  o.setUint32(12, head.length, true);
+  o.setUint32(16, 0x4e4f534a, true);
+  out.set(head, 20);
+  out.set(rest, 20 + head.length);
+  const gltf = await new GLTFLoader().parseAsync(out.buffer, "");
+  const meshes: THREE.Mesh[] = [];
+  gltf.scene.traverse((o3) => {
+    if ((o3 as THREE.Mesh).isMesh) meshes.push(o3 as THREE.Mesh);
+  });
+  return meshes;
+};
+
+/** Which node of the file a mesh belongs to: its own name, or its parent's when the node has more than one primitive. */
+const nodeOf = (m: THREE.Mesh): string => (["head", "eyeball_L", "eyeball_R", "toothpick"].includes(m.name) ? m.name : (m.parent?.name ?? m.name));
+const trianglesOf = (m: THREE.Mesh): number => (m.geometry.index ? m.geometry.index.count : m.geometry.getAttribute("position").count) / 3;
+
+for (const tier of ["film", "rough"] as const) {
+  const file = `${DIR}/vince-head.${tier}.glb`;
+  describe(`Vince's ${tier} head after loading (${file}): draws, triangles and which meshes cast`, () => {
+    const there = existsSync(file);
+
+    it.skipIf(!there)("the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes", async () => {
+      const meshes = await loaded(file);
+      const says = (m: THREE.Mesh) => m.userData.castShadow === false;
+      const notCasting = meshes.filter(says);
+      const casting = meshes.filter((m) => !says(m));
+      const triangles = meshes.reduce((n, m) => n + trianglesOf(m), 0);
+      console.log(
+        `faces: Vince's ${tier} head after loading: ${meshes.length} draws, ${triangles} triangles; cast (${casting.length}): ${casting.map((m) => `${nodeOf(m)} ${trianglesOf(m)}`).join(", ")}; ` +
+          `say castShadow false (${notCasting.length}): ${notCasting.map((m) => `${nodeOf(m)} ${trianglesOf(m)}`).join(", ")}`,
+      );
+      expect([...new Set(notCasting.map(nodeOf))].sort()).toEqual(["eyeball_L", "eyeball_R", "toothpick"]);
+      expect([...new Set(casting.map(nodeOf))]).toEqual(["head"]);
+      for (const m of casting) expect(Object.keys(m.morphTargetDictionary ?? {}).length, nodeOf(m)).toBe(68);
+      for (const m of notCasting) expect(m.userData.castShadow, nodeOf(m)).toBe(false);
+    });
+
+    if (tier === "rough")
+      it.skipIf(!there)("the rough file is 4 draws, 1 of them casting, and under 14,000 triangles", async () => {
+        const meshes = await loaded(file);
+        expect(meshes.map(nodeOf).sort()).toEqual(["eyeball_L", "eyeball_R", "head", "toothpick"]);
+        expect(meshes.filter((m) => m.userData.castShadow !== false).length).toBe(1);
+        expect(meshes.reduce((n, m) => n + trianglesOf(m), 0)).toBeLessThan(14000);
+      });
   });
 }

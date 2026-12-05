@@ -24,7 +24,41 @@ PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums
 SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
-ROUGH = {"budget": 7000, "parts": {"hair": 1300, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 260, "tongue": 120, "mouth_interior": 260}}
+ROUGH = {"budget": 6600, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
+# The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
+# teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
+# rough head the hair has the skin's roughness and no comb-line picture: its points lie on the flat margin of the skin's
+# pictures (maps.py) and carry their own colour over the picture's value there; the white and the iris of an eyeball are
+# one material with the two colours on the faces' corners.
+_MARGIN = {}
+
+
+def margin():
+    """The middle of the largest square that is flat in both of the skin's pictures (their unpainted margin), as a UV of
+    the head, with the square's side in pixels and the colour picture's value there as a linear number: the rough head's
+    hair lies on it, so no picture's mark and no neighbour in a smaller copy of the picture reaches it."""
+    if _MARGIN:
+        return _MARGIN
+    flat = None
+    for name, colour_data in (("skin_colour.png", True), ("skin_normal.png", False)):
+        im = picture(name, colour_data)
+        w, h = im.size
+        px = np.empty(w * h * 4, dtype=np.float32); im.pixels.foreach_get(px)
+        px = px.reshape(h, w, 4)[:, :, :3]                     # row 0 is the picture's bottom row, as v runs
+        f = np.abs(px - px[0, 0]).max(axis=2) < 0.25 / 255
+        flat = f if flat is None else flat & f
+        if colour_data:
+            c = float(px[0, 0, 0])
+            value = c if im.colorspace_settings.name != "sRGB" or c > 1.0 else (c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    h, w = flat.shape
+    I = np.zeros((h + 1, w + 1), dtype=np.int64); I[1:, 1:] = flat.cumsum(0).cumsum(1)
+    for side in range(min(h, w) // 2, 7, -8):
+        full = (I[side:, side:] - I[:-side, side:] - I[side:, :-side] + I[:-side, :-side]) == side * side
+        ys, xs = np.nonzero(full)
+        if len(ys):
+            _MARGIN.update({"uv": [round((float(xs[0]) + side / 2) / w, 5), round((float(ys[0]) + side / 2) / h, 5)], "squarePx": int(side), "pictureLinear": round(value, 5)})
+            return _MARGIN
+    raise SystemExit("the skin's pictures have no flat margin for the rough head's hair")
 T0 = time.time()
 
 
@@ -132,18 +166,26 @@ def pick_mesh():
     return V, P
 
 
-def build_objects(H, names, ball_rings=10):
+def build_objects(H, names, ball_rings=10, one_draw=False):
+    """one_draw: the rough file's way (see ROUGH): the head one primitive, each eyeball one."""
     # the hair is the same clay worked smoother: its own material on the same mesh, so the comb marks catch the light
     hairy = H["part"] == "hair"
-    head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
-                                                       clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png")],
-                      [1 if hairy[p[0]] else 0 for p in H["polys"]])
+    uv, colour = H["uv"].copy(), H["colour"].copy()
+    if one_draw:
+        mg = margin()
+        uv[hairy] = mg["uv"]
+        colour[hairy] /= mg["pictureLinear"]
+        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png")])
+    else:
+        head = new_object("head", H["verts"], H["polys"], [clay("clay_head", GEO["colours"]["skin"], vertex_colour=True, normal="skin_normal.png", colour="skin_colour.png"),
+                                                           clay("clay_hair", GEO["colours"]["hair"], vertex_colour=True, rough=HAIR_ROUGH, normal="hair_normal.png")],
+                          [1 if hairy[p[0]] else 0 for p in H["polys"]])
     uvl = head.data.uv_layers.new(name="UVMap")
     li = np.zeros(len(head.data.loops), dtype=np.int32); head.data.loops.foreach_get("vertex_index", li)
-    uvl.data.foreach_set("uv", H["uv"][li].astype(np.float32).ravel())
+    uvl.data.foreach_set("uv", uv[li].astype(np.float32).ravel())
     head.data.name = "head"
     col = head.data.color_attributes.new("Col", "FLOAT_COLOR", "POINT")
-    col.data.foreach_set("color", np.c_[H["colour"], np.ones(len(H["colour"]))].astype(np.float32).ravel())
+    col.data.foreach_set("color", np.c_[colour, np.ones(len(colour))].astype(np.float32).ravel())
     head.shape_key_add(name="Basis", from_mix=False)
     for k in names:
         kb = head.shape_key_add(name=k, from_mix=False)
@@ -152,16 +194,25 @@ def build_objects(H, names, ball_rings=10):
     # the eyeball is wet, as Sal's is (pipeline/blender/look/build_head.py on agent/scene-sal-body): a smooth ball under a
     # clear coat. Nothing is painted on it; its highlight is the lamp's own mirror image.
     wet = GEO["eye"]["wet"]
-    em = [clay("clay_eye", GEO["colours"]["eye"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
-          clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
+    if one_draw:
+        em = [clay("clay_eye", (1.0, 1.0, 1.0), vertex_colour=True, rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
+    else:
+        em = [clay("clay_eye", GEO["colours"]["eye"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"]),
+              clay("clay_iris", GEO["colours"]["iris"], rough=wet["roughness"], coat=wet["coat"], coat_rough=wet["coatRoughness"])]
     for side, e in GEO["eyes"].items():
         V, P, M = ball(e["r"], ball_rings, out_sign=1.0 if side == "L" else -1.0)
-        ob = new_object("eyeball_" + side, V, P, em, M)
+        ob = new_object("eyeball_" + side, V, P, em, None if one_draw else M)
+        if one_draw:                                        # the two colours on the faces' corners, so the iris keeps its edge
+            ca = ob.data.color_attributes.new("Col", "FLOAT_COLOR", "CORNER")
+            per = np.array([(*GEO["colours"]["iris" if M[pl.index] else "eye"], 1.0) for pl in ob.data.polygons for _ in pl.loop_indices], dtype=np.float32)
+            ca.data.foreach_set("color", per.ravel())
         ob.location = e["c"]; ob.parent = head
+        ob.data["castShadow"] = False                       # the head alone casts (lead's B460 (2)): read off the glTF mesh's extras
         objs["eyeball_" + side] = ob
     V, P = pick_mesh()
     ob = new_object("toothpick", V, P, [clay("clay_toothpick", GEO["colours"]["toothpick"], rough=0.6)])
     ob.location = GEO["toothpick"]["a0"]; ob.parent = head
+    ob.data["castShadow"] = False
     objs["toothpick"] = ob
     return objs
 
@@ -206,7 +257,26 @@ def glb_points(path):
     return out, names
 
 
-def export(H, names, path, ball_rings):
+def glb_draws(path):
+    """What the written file costs to draw, read back from it: a draw a primitive, its triangles, and which meshes say
+    they cast no shadow (the head alone casts, lead's B460 (2))."""
+    import struct
+    with open(path, "rb") as f:
+        f.read(12)
+        n, _ = struct.unpack("<II", f.read(8))
+        g = json.loads(f.read(n))
+    out = {"draws": 0, "triangles": 0, "casting": [], "sayCastShadowFalse": [], "byNode": {}}
+    for node in g["nodes"]:
+        if "mesh" not in node:
+            continue
+        m = g["meshes"][node["mesh"]]
+        tris = [g["accessors"][p["indices"]]["count"] // 3 for p in m["primitives"]]
+        out["draws"] += len(tris); out["triangles"] += sum(tris); out["byNode"][node["name"]] = tris
+        out["sayCastShadowFalse" if m.get("extras", {}).get("castShadow") is False else "casting"].append(node["name"])
+    return out
+
+
+def export(H, names, path, ball_rings, one_draw=False):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     for m in list(bpy.data.meshes):
@@ -214,7 +284,7 @@ def export(H, names, path, ball_rings):
             bpy.data.meshes.remove(m)
     for m in list(bpy.data.materials):
         bpy.data.materials.remove(m)
-    objs = build_objects(H, names, ball_rings)
+    objs = build_objects(H, names, ball_rings, one_draw)
     pose(H, objs, {})
     head = objs["head"]
     # the root carries the head's own step from the body's mount (see sculpt.json "mount")
@@ -688,7 +758,12 @@ def main():
         rec["throughFacesRough"] = through_faces(R)
         lap("rough: drawn out and counted")
         # the toothpick rides the same lip place on the rough head
-        rec["rough"] = export(R, NAMES, rough, 5)
+        rec["rough"] = export(R, NAMES, rough, 5, one_draw=True)
+        rec["roughHairOnTheSkinsMargin"] = dict(margin())
+        rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
+        d = rec["draws"]["rough"]
+        if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
+            raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
         lap("rough written: " + json.dumps(rec["rough"]))
         json.dump(rec, open(os.path.join(WORK, "export.json"), "w"), indent=1)
         return
@@ -697,7 +772,13 @@ def main():
     os.makedirs(out, exist_ok=True)
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
-    objs = build_objects(H, NAMES)
+    if os.environ.get("VINCE_STILL_OF") == "rough":      # stills of the rough head as the rough file is built
+        H = reduce(H, NAMES); tuck(H, NAMES); tuck_faces(H)
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o)
+        objs = build_objects(H, NAMES, 5, one_draw=True)
+    else:
+        objs = build_objects(H, NAMES)
     # The wet dome over the iris mirrors the lit skin beside it as a brown patch on the iris (MEASURED by eye at 05876416).
     # The page's coat mirrors lamps and the room's map only, never the head. So in the stills the head is left out of
     # every mirror image (vince.json proofs.headMirrored false); it is lit and seen as before.
