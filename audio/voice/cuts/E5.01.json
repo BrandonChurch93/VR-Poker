@@ -1,0 +1,383 @@
+{
+ "id": "E5.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E5.m01",
+ "take": "rest.E5.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, wary] Careful, I've seen your work.",
+ "scene": {
+  "file": "audio/voice/source/rest.E5.m01.take1.wav",
+  "start": 0.05,
+  "end": 2.32
+ },
+ "seconds": 2.27,
+ "words": {
+  "start": 0.03,
+  "end": 2.045
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "C",
+   "start": 0.06,
+   "end": 0.221
+  },
+  {
+   "c": "a",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "r",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "c": "e",
+   "start": 0.301,
+   "end": 0.362
+  },
+  {
+   "c": "f",
+   "start": 0.362,
+   "end": 0.442
+  },
+  {
+   "c": "u",
+   "start": 0.442,
+   "end": 0.502
+  },
+  {
+   "c": "l",
+   "start": 0.502,
+   "end": 0.522
+  },
+  {
+   "c": ",",
+   "start": 0.522,
+   "end": 0.522
+  },
+  {
+   "c": " ",
+   "start": 0.522,
+   "end": 1.025
+  },
+  {
+   "c": "I",
+   "start": 1.025,
+   "end": 1.105
+  },
+  {
+   "c": "'",
+   "start": 1.105,
+   "end": 1.125
+  },
+  {
+   "c": "v",
+   "start": 1.125,
+   "end": 1.145
+  },
+  {
+   "c": "e",
+   "start": 1.145,
+   "end": 1.185
+  },
+  {
+   "c": " ",
+   "start": 1.185,
+   "end": 1.266
+  },
+  {
+   "c": "s",
+   "start": 1.266,
+   "end": 1.306
+  },
+  {
+   "c": "e",
+   "start": 1.306,
+   "end": 1.386
+  },
+  {
+   "c": "e",
+   "start": 1.386,
+   "end": 1.426
+  },
+  {
+   "c": "n",
+   "start": 1.426,
+   "end": 1.446
+  },
+  {
+   "c": " ",
+   "start": 1.446,
+   "end": 1.507
+  },
+  {
+   "c": "y",
+   "start": 1.507,
+   "end": 1.567
+  },
+  {
+   "c": "o",
+   "start": 1.567,
+   "end": 1.587
+  },
+  {
+   "c": "u",
+   "start": 1.587,
+   "end": 1.627
+  },
+  {
+   "c": "r",
+   "start": 1.627,
+   "end": 1.667
+  },
+  {
+   "c": " ",
+   "start": 1.667,
+   "end": 1.748
+  },
+  {
+   "c": "w",
+   "start": 1.748,
+   "end": 1.848
+  },
+  {
+   "c": "o",
+   "start": 1.848,
+   "end": 1.888
+  },
+  {
+   "c": "r",
+   "start": 1.888,
+   "end": 1.949
+  },
+  {
+   "c": "k",
+   "start": 1.949,
+   "end": 1.969
+  },
+  {
+   "c": ".",
+   "start": 1.969,
+   "end": 1.969
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Careful,",
+   "start": 0.06,
+   "end": 0.522
+  },
+  {
+   "w": "I've",
+   "start": 1.025,
+   "end": 1.185
+  },
+  {
+   "w": "seen",
+   "start": 1.266,
+   "end": 1.446
+  },
+  {
+   "w": "your",
+   "start": 1.507,
+   "end": 1.667
+  },
+  {
+   "w": "work.",
+   "start": 1.748,
+   "end": 1.969
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "38388a9d86725258",
+  "sound": {
+   "from": 0.03,
+   "to": 2.15
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "work.",
+    "by": 0.122,
+    "timing": 1.87,
+    "tool": 1.748
+   },
+   "end": {
+    "w": "Careful,",
+    "by": 0.068,
+    "timing": 0.59,
+    "tool": 0.522
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.021,
+   "end": 0.03
+  },
+  {
+   "c": "C",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "c": "a",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": "r",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "e",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "c": "f",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "u",
+   "start": 0.43,
+   "end": 0.51
+  },
+  {
+   "c": "l",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "c": ",",
+   "start": 0.59,
+   "end": 0.79
+  },
+  {
+   "c": " ",
+   "start": 0.79,
+   "end": 0.99
+  },
+  {
+   "c": "I",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": "'",
+   "start": 1.07,
+   "end": 1.123
+  },
+  {
+   "c": "v",
+   "start": 1.123,
+   "end": 1.177
+  },
+  {
+   "c": "e",
+   "start": 1.177,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.35
+  },
+  {
+   "c": "s",
+   "start": 1.35,
+   "end": 1.38
+  },
+  {
+   "c": "e",
+   "start": 1.38,
+   "end": 1.41
+  },
+  {
+   "c": "e",
+   "start": 1.41,
+   "end": 1.44
+  },
+  {
+   "c": "n",
+   "start": 1.44,
+   "end": 1.47
+  },
+  {
+   "c": " ",
+   "start": 1.47,
+   "end": 1.59
+  },
+  {
+   "c": "y",
+   "start": 1.59,
+   "end": 1.62
+  },
+  {
+   "c": "o",
+   "start": 1.62,
+   "end": 1.65
+  },
+  {
+   "c": "u",
+   "start": 1.65,
+   "end": 1.68
+  },
+  {
+   "c": "r",
+   "start": 1.68,
+   "end": 1.71
+  },
+  {
+   "c": " ",
+   "start": 1.71,
+   "end": 1.87
+  },
+  {
+   "c": "w",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": "o",
+   "start": 1.91,
+   "end": 1.95
+  },
+  {
+   "c": "r",
+   "start": 1.95,
+   "end": 1.99
+  },
+  {
+   "c": "k",
+   "start": 1.99,
+   "end": 2.03
+  },
+  {
+   "c": ".",
+   "start": 2.03,
+   "end": 2.045
+  }
+ ]
+}

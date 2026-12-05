@@ -60469,6 +60469,162 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:40 PM MT",
    "file": "out/work/sound/rest-cuts/G4.15.take1/G4.15.wav"
+  },
+  "ac39469d849f6409a15bcc0d249ddc9c40860386fa2363bd67112027a87cd7aa:small.en": {
+   "text": "Careful, I've seen your work. Everybody lift your cards! He's pouring!",
+   "words": [
+    {
+     "w": "Careful,",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.941
+    },
+    {
+     "w": "I've",
+     "start": 0.92,
+     "end": 1.24,
+     "p": 0.979
+    },
+    {
+     "w": "seen",
+     "start": 1.24,
+     "end": 1.46,
+     "p": 0.996
+    },
+    {
+     "w": "your",
+     "start": 1.46,
+     "end": 1.68,
+     "p": 0.994
+    },
+    {
+     "w": "work.",
+     "start": 1.68,
+     "end": 2.06,
+     "p": 0.999
+    },
+    {
+     "w": "Everybody",
+     "start": 2.6,
+     "end": 2.92,
+     "p": 0.96
+    },
+    {
+     "w": "lift",
+     "start": 2.92,
+     "end": 3.26,
+     "p": 0.976
+    },
+    {
+     "w": "your",
+     "start": 3.26,
+     "end": 3.48,
+     "p": 0.989
+    },
+    {
+     "w": "cards!",
+     "start": 3.48,
+     "end": 3.96,
+     "p": 0.984
+    },
+    {
+     "w": "He's",
+     "start": 4.32,
+     "end": 4.66,
+     "p": 0.989
+    },
+    {
+     "w": "pouring!",
+     "start": 4.66,
+     "end": 5.02,
+     "p": 0.919
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:41 PM MT",
+   "file": "audio/voice/source/rest.E5.m01.take1.wav"
+  },
+  "38388a9d867252585b460d8e2cabfec985b2e796b5a9729df321699ea2707af1:small.en": {
+   "text": "Careful, I've seen your work.",
+   "words": [
+    {
+     "w": "Careful,",
+     "start": 0,
+     "end": 0.62,
+     "p": 0.791
+    },
+    {
+     "w": "I've",
+     "start": 0.88,
+     "end": 1.2,
+     "p": 0.973
+    },
+    {
+     "w": "seen",
+     "start": 1.2,
+     "end": 1.4,
+     "p": 0.995
+    },
+    {
+     "w": "your",
+     "start": 1.4,
+     "end": 1.64,
+     "p": 0.993
+    },
+    {
+     "w": "work.",
+     "start": 1.64,
+     "end": 1.96,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:41 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m01.take1/E5.01.wav"
+  },
+  "6ba99932f2e8764ee82c29415770458c0468248ff7e6fe7aa35993004522d753:small.en": {
+   "text": "Everybody lift your cards, he's pouring!",
+   "words": [
+    {
+     "w": "Everybody",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.835
+    },
+    {
+     "w": "lift",
+     "start": 0.5,
+     "end": 0.8,
+     "p": 0.963
+    },
+    {
+     "w": "your",
+     "start": 0.8,
+     "end": 1.02,
+     "p": 0.987
+    },
+    {
+     "w": "cards,",
+     "start": 1.02,
+     "end": 1.5,
+     "p": 0.977
+    },
+    {
+     "w": "he's",
+     "start": 1.88,
+     "end": 2.22,
+     "p": 0.98
+    },
+    {
+     "w": "pouring!",
+     "start": 2.22,
+     "end": 2.58,
+     "p": 0.893
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:41 PM MT",
+   "file": "out/work/sound/rest-cuts/rest.E5.m01.take1/E5.02.wav"
   }
  },
  "rows": {
@@ -85110,6 +85266,100 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:40 PM MT"
+  },
+  "E5.01": {
+   "id": "E5.01",
+   "piece": "rest.E5.m01",
+   "take": "rest.E5.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Careful, I've seen your work.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m01.take1.wav",
+    "start": 0.05,
+    "end": 2.32
+   },
+   "sha256": "38388a9d86725258",
+   "first": {
+    "model": "small.en",
+    "heard": "Careful, I've seen your work.",
+    "pass": true,
+    "want": [
+     "careful",
+     "ive",
+     "seen",
+     "your",
+     "work"
+    ],
+    "got": [
+     "careful",
+     "ive",
+     "seen",
+     "your",
+     "work"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:41 PM MT"
+  },
+  "E5.02": {
+   "id": "E5.02",
+   "piece": "rest.E5.m01",
+   "take": "rest.E5.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Everybody lift your cards, he's pouring.",
+   "cut": {
+    "file": "audio/voice/source/rest.E5.m01.take1.wav",
+    "start": 2.46,
+    "end": 5.58
+   },
+   "sha256": "6ba99932f2e8764e",
+   "first": {
+    "model": "small.en",
+    "heard": "Everybody lift your cards, he's pouring!",
+    "pass": true,
+    "want": [
+     "everybody",
+     "lift",
+     "your",
+     "cards",
+     "hes",
+     "pouring"
+    ],
+    "got": [
+     "everybody",
+     "lift",
+     "your",
+     "cards",
+     "hes",
+     "pouring"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:41 PM MT"
   }
  }
 }
