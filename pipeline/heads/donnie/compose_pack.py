@@ -51,22 +51,35 @@ def main():
         out = Image.new("RGB", (HALF[0] * 2 + GAP, HALF[1]), GAP_GREY)
         out.paste(left, (0, 0)); out.paste(right, (HALF[0] + GAP, 0))
         out.save(os.path.join(a.out, name + ".png"))
-        # the check: the tile cut straight from the sheet by its own numbers, with no helper of the composer
-        p = PAN["panels"][pn]
-        sheet = Image.open(os.path.join(a.sheets, p["sheet"])).convert("RGB")
-        mm = p["mmPerPx"]
-        w_mm = v["frameMm"][1] * HALF[0] / HALF[1]
-        cx = p["midX"] + p.get("centreMm", 0) / mm
-        top = p["eyeY"] - (v["frameMm"][1] / 2 + v["centreMm"][1]) / mm
-        box = (cx - w_mm / 2 / mm, top, cx + w_mm / 2 / mm, top + v["frameMm"][1] / mm)
-        inside = box[0] >= p["clip"][0] and box[1] >= p["clip"][1] and box[2] <= p["clip"][2] and box[3] <= p["clip"][3]
-        again = sheet.resize(HALF, Image.LANCZOS, box=box)
+        # the check: every tile of the sheets cut straight from the sheet by its own numbers, with no helper of the
+        # composer, and compared at a quarter size with the left half that was written: the tile it claims to be
+        # must be the nearest by far
         wrote = Image.open(os.path.join(a.out, name + ".png")).convert("RGB").crop((0, 0) + HALF)
-        diff = float(np.abs(np.asarray(again, float) - np.asarray(wrote, float)).mean())
-        key["pictures"].append(dict(file=name + ".png", target="%s, tile %s (pixels %s of the sheet)" % (p["sheet"], pn, [int(round(b)) for b in box]),
+        small = (HALF[0] // 4, HALF[1] // 4)
+        wrote_s = np.asarray(wrote.resize(small, Image.BOX), float)
+        diffs = {}
+        for qn, p in PAN["panels"].items():
+            sheet = Image.open(os.path.join(a.sheets, p["sheet"])).convert("RGB")
+            mm = p["mmPerPx"]
+            w_mm = v["frameMm"][1] * HALF[0] / HALF[1]
+            cx = p["midX"] + p.get("centreMm", 0) / mm
+            top = p["eyeY"] - (v["frameMm"][1] / 2 + v["centreMm"][1]) / mm
+            box = (cx - w_mm / 2 / mm, top, cx + w_mm / 2 / mm, top + v["frameMm"][1] / mm)
+            if box[0] < 0 or box[1] < 0 or box[2] > sheet.width or box[3] > sheet.height:
+                continue                                     # this frame does not fit on that tile's sheet at all
+            diffs[qn] = round(float(np.abs(np.asarray(sheet.resize(small, Image.BOX, box=box), float) - wrote_s).mean()), 2)
+            if qn == pn:
+                own_box = box
+                inside = box[0] >= p["clip"][0] and box[1] >= p["clip"][1] and box[2] <= p["clip"][2] and box[3] <= p["clip"][3]
+        diff = diffs[pn]
+        others = min(d_ for q_, d_ in diffs.items() if q_ != pn)
+        p = PAN["panels"][pn]
+        key["pictures"].append(dict(file=name + ".png", target="%s, tile %s (pixels %s of the sheet)" % (p["sheet"], pn, [int(round(b)) for b in own_box]),
                                     view=view, preset=v.get("preset"), commit=rec["commitLabel"], changes=rec["changes"], light=rec.get("light"),
-                                    targetHalfIsTheTileItClaims=dict(wholeFrameInsideTheTile=bool(inside), meanDifferenceOf255=round(diff, 2), same=bool(inside and diff < 3.0))))
-        print(name, pn, "inside", inside, "diff", round(diff, 2))
+                                    targetHalfIsTheTileItClaims=dict(wholeFrameInsideTheTile=bool(inside), meanDifferenceOf255=diff, nearestOtherTileDiffers=others,
+                                                                     same=bool(inside and diff < 2.0 and others > 5 * diff))))
+        print(name, pn, "inside", inside, "diff", diff, "nearest other tile", others)
+        assert key["pictures"][-1]["targetHalfIsTheTileItClaims"]["same"], name
     assert len({p["commit"] for p in key["pictures"]}) == 1, "renders from different commits"
     json.dump(key, open(os.path.join(a.out, "KEY.json"), "w"), indent=1)
 
