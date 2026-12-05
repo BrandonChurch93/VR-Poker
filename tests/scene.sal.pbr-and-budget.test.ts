@@ -262,7 +262,10 @@ const assertNonEmissiveDiscipline = (
         expect(mesh.name, `${label} ember material only on cigar_3`).toBe("cigar_3");
         expect(std.emissive.getHex(), `${label} ember must have non-zero emissive`).not.toBe(0);
         expect(std.emissiveIntensity, `${label} ember must have emissiveIntensity > 0`).toBeGreaterThan(0);
-        expect(std.emissiveMap, `${label} ember emissiveMap`).toBeNull();
+        // Ruling B356 (Dec 4, 4:17 PM MT): Pass 19 head clay_ember.001 carries emissiveTexture (cigar_ember_emit)
+        // and emissiveStrength 2.4; the scene keeps its map rather than stripping it.
+        expect(std.emissiveMap, `${label} ember preserves head-file emissiveMap`).not.toBeNull();
+        expect(std.emissiveMap!.colorSpace, `${label} ember emissiveMap colorSpace`).toBe(THREE.SRGBColorSpace);
         if (!emberMats.includes(std)) emberMats.push(std);
       } else {
         nonEmissiveMeshes++;
@@ -302,8 +305,9 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.raw(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          expect(rawMeshCount).toBe(20);
-          expect(rawMats.size).toBe(15);
+          // Ruling (c): Pass 24 body (43427b1f) + Pass 19 Step 1 head (efec0f75) have 19 meshes, 16 materials.
+          expect(rawMeshCount).toBe(19);
+          expect(rawMats.size).toBe(16);
 
           // 2. Apply wearWorld and re-audit every material
           const wear = wearWorld(man.root, tier);
@@ -326,7 +330,7 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               assertPbrMaterialBounds(m, `BuiltSal.worn(${tier}).${mesh.name}/${m.name}`);
             }
           });
-          expect(wornMats.size).toBe(15);
+          expect(wornMats.size).toBe(16);
 
           // 3. Stand-in buildMan()
           const standInRoot = new THREE.Group();
@@ -410,8 +414,8 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
               }
             }
           });
-          // wool is worn on jacket, trousers, waistcoat (3 meshes sharing world.layer.wool.<px>)
-          expect(checkedUniformData).toBeGreaterThanOrEqual(3);
+          // Ruling (c): Pass 24 body (43427b1f) carries wool on 2 meshes sharing world.layer.wool.<px>
+          expect(checkedUniformData).toBeGreaterThanOrEqual(2);
 
           // Stand-in buildMan() procedural world layers
           const standInRoot = new THREE.Group();
@@ -516,20 +520,20 @@ describe("Call 262: Sal Scene PBR Material Bounds, Texture ColorSpace, ?lamp=0 E
           seatSal(man, config);
           const world = emptyWorld(config, 2);
 
-          // 1. At rest
+          // 1. At rest (Ruling (c) + B356: 18 non-ember meshes + 1 ember mesh carrying file base emissiveStrength 2.4)
           man.drawAt(world, 0, { play: { name: HOME_PERFORMANCE, step: 0 } });
           const restAudit = assertNonEmissiveDiscipline(man, `BuiltSal.rest(${tier})`);
-          expect(restAudit.nonEmissiveMeshes).toBe(19);
+          expect(restAudit.nonEmissiveMeshes).toBe(18);
           const ember = restAudit.emberMats[0]!;
           const restEmissiveHex = ember.emissive.getHex();
           const restIntensity = ember.emissiveIntensity;
           expect(restEmissiveHex).not.toBe(0);
-          expect(restIntensity).toBeCloseTo(1.0, 5);
+          expect(restIntensity).toBeCloseTo(2.4, 4);
 
           // 2. At peak puff draw (sal.action.idle-at-the-table.1 step 12 -> builtPuffAt = 1)
           man.drawAt(world, 60, { play: { name: "sal.action.idle-at-the-table.1", step: 12 } });
           const puffAudit = assertNonEmissiveDiscipline(man, `BuiltSal.puff(${tier})`);
-          expect(puffAudit.nonEmissiveMeshes).toBe(19);
+          expect(puffAudit.nonEmissiveMeshes).toBe(18);
           expect(ember.emissiveIntensity).toBeGreaterThan(restIntensity + 5.0);
           expect(Number.isFinite(ember.emissiveIntensity)).toBe(true);
 

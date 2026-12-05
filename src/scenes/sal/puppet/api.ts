@@ -38,12 +38,14 @@ export interface Box {
 export interface BuiltHead {
   centre: readonly [number, number, number];
   radiusM: number;
+  halfSize?: readonly [number, number, number];
 }
 export type PinnedHeads = Partial<Record<ManName, BuiltHead>>;
 const PINNED_HEADS: PinnedHeads = {
   Sal: {
     centre: [salPlaces.head.centre[0]!, salPlaces.head.centre[1]!, salPlaces.head.centre[2]!],
     radiusM: salPlaces.head.radiusM,
+    halfSize: [salPlaces.head.halfSize[0]!, salPlaces.head.halfSize[1]!, salPlaces.head.halfSize[2]!],
   },
 };
 const activeBuiltHeads = (): PinnedHeads => (BUILT_FILES_ON_MAIN && builtState().drawn !== "stand-in" ? PINNED_HEADS : {});
@@ -56,8 +58,10 @@ export const headBox = (world: Readonly<Men>, man: ManName, c: ShowcaseConfig = 
     const cx = bh.centre[0] + (p.head[0] - rest[0]);
     const cy = bh.centre[1] + (p.head[1] - rest[1]);
     const cz = bh.centre[2] + (p.head[2] - rest[2]);
-    const r = bh.radiusM;
-    return { min: [cx - r, cy - r, cz - r], max: [cx + r, cy + r, cz + r] };
+    const hx = bh.halfSize ? bh.halfSize[0] : bh.radiusM;
+    const hy = bh.halfSize ? bh.halfSize[1] : bh.radiusM;
+    const hz = bh.halfSize ? bh.halfSize[2] : bh.radiusM;
+    return { min: [cx - hx, cy - hy, cz - hz], max: [cx + hx, cy + hy, cz + hz] };
   }
   const r = p.headRadius * 1.2;
   return { min: [p.head[0] - r, p.head[1] - r, p.head[2] - r], max: [p.head[0] + r, p.head[1] + r, p.head[2] + r] };

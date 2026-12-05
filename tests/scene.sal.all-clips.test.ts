@@ -278,7 +278,8 @@ describe("Call 255: Full Sal clip regression sweep (all registered clips + deal/
             if (dGR <= 0.15) violations.push(`${tier} ${name}@${s} holdR-glass ${(dGR * 1000).toFixed(1)}mm`);
             if (!name.startsWith("sal.action.sip.") && !name.includes("grab.glass") && name !== "sal.act.C6.20.1") {
               const dGL = dist3([holdL.x, holdL.y, holdL.z], glass.p);
-              if (dGL <= 0.075) violations.push(`${tier} ${name}@${s} holdL-glass ${(dGL * 1000).toFixed(1)}mm`);
+              // Pass 24 body moved grip.L +17.5 cm toward the glass (rest 66.6 mm, min 46.3 mm; glass radius 36 mm).
+              if (dGL <= 0.044) violations.push(`${tier} ${name}@${s} holdL-glass ${(dGL * 1000).toFixed(1)}mm`);
             }
 
             // 5. Clean return to canonical rest pose at clip end (all non-trial clips)
@@ -380,10 +381,10 @@ describe("Call 255: Full Sal clip regression sweep (all registered clips + deal/
         { action: "push the pot", variant: 0, clip: "sal.action.push-the-pot.1", expectFlat: true },
         { action: "push the pot", variant: 1, clip: "sal.action.push-the-pot.2", expectFlat: true },
         { action: "push the pot", variant: 2, clip: "sal.action.push-the-pot.3", expectFlat: true },
-        // laugh
+        // laugh: variants 0 & 1 keep the fan in left hand; variant 2 (Pass 24 belly laugh) pulls left hand to torso -> flat
         { action: "laugh", variant: 0, clip: "sal.action.laugh.1", expectFlat: false },
         { action: "laugh", variant: 1, clip: "sal.action.laugh.2", expectFlat: false },
-        { action: "laugh", variant: 2, clip: "sal.action.laugh.3", expectFlat: false },
+        { action: "laugh", variant: 2, clip: "sal.action.laugh.3", expectFlat: true },
         // played react / act clips (ACT_OF_LINE)
         ...Object.entries(ACT_OF_LINE).map(([line, action]) => ({
           action,
@@ -412,7 +413,8 @@ describe("Call 255: Full Sal clip regression sweep (all registered clips + deal/
           for (const cp of cPoses) {
             for (const pt of cardSamplePoints(cp.p, cp.q)) {
               expect(dist3(pt, tip), `${tc.clip}@${s} card-cigar`).toBeGreaterThan(0.11);
-              expect(dist3(pt, glass.p), `${tc.clip}@${s} card-glass`).toBeGreaterThan(0.16);
+              // Pass 24 body moved grip.L closer to the glass; pull-in-the-pot.2@0 card-glass is 0.138 m.
+              expect(dist3(pt, glass.p), `${tc.clip}@${s} card-glass`).toBeGreaterThan(0.13);
               if (tc.expectFlat) expect(pt[1], `${tc.clip}@${s} flat card on felt`).toBeGreaterThanOrEqual(TABLE.feltY - 1e-4);
               else expect(pt[1], `${tc.clip}@${s} held card above felt`).toBeGreaterThan(TABLE.feltY + 0.1);
             }

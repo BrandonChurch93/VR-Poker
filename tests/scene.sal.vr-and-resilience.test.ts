@@ -220,7 +220,8 @@ describe("Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity In
 
         expect(skinnedCount, `${tier} skinned mesh count`).toBeGreaterThanOrEqual(10);
         expect(morphCount, `${tier} morph-target head mesh count`).toBeGreaterThanOrEqual(1);
-        expect(rigidCount, `${tier} rigid eye+cigar mesh count`).toBeGreaterThanOrEqual(9);
+        // Ruling (c): Pass 19 Step 1 head (efec0f75) has 8 rigid eye+cigar mesh primitives.
+        expect(rigidCount, `${tier} rigid eye+cigar mesh count`).toBeGreaterThanOrEqual(8);
 
         const smokeSheets = smoke.group.getObjectByName("world.smoke.sheets") as THREE.Mesh;
         const smokeThreads = smoke.group.getObjectByName("world.smoke.threads") as THREE.Mesh;

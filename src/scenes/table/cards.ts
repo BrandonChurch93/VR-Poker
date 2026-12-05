@@ -465,7 +465,8 @@ const DEFAULT_TICKS_PER_STEP = 4;
 export const salActionLaysCardsDown = (action: string, variant: number): boolean =>
   SAL_FLAT_TABLE_ACTIONS.has(action) ||
   (action === "look at his cards" && variant === 1) ||
-  (action === "pull in the pot" && variant !== 1);
+  (action === "pull in the pot" && variant !== 1) ||
+  (action === "laugh" && variant === 2);
 
 export type SalCardActionState = Readonly<{
   action: string;

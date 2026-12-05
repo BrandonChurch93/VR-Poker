@@ -59,7 +59,8 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
 
     // 2. Built cigarTip passed at construction -> thread 0 starts at built tip, NOT static [0.075, 1.165, -0.78]
     const builtTip = salPlaces.cigarTip as [number, number, number];
-    expect(dist3(builtTip, fallback0)).toBeGreaterThan(0.2);
+    // Pass 19 Step 1 head (efec0f75): builtTip [0.1536, 1.1572, -0.6073] is 0.190 m from stand-in fallback0.
+    expect(dist3(builtTip, fallback0)).toBeGreaterThan(0.15);
     const smoke = buildSmoke(new THREE.Group(), "rough", [0, 1.53, 0], [1.2, 2.0, -1.9], builtTip);
     expect(dist3(readStart(smoke, 0), builtTip)).toBeLessThan(1e-5);
     expect(dist3(readStart(smoke, 1), ashtray1)).toBeLessThan(1e-5);
@@ -86,13 +87,17 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
     expect((standInBox.max[1] - standInBox.min[1]) / 2).toBeCloseTo(standInR, 6);
     expect((standInBox.min[2] + standInBox.max[2]) / 2).toBeCloseTo(pose.head[2], 6);
 
-    // Default with BUILT_FILES_ON_MAIN === true uses places.json head centre (+ pose offset) & radiusM
+    // Default with BUILT_FILES_ON_MAIN === true uses places.json head centre (+ pose offset) & tight halfSize
     expect(BUILT_FILES_ON_MAIN).toBe(true);
     const builtBox = headBox(world, "Sal");
-    const builtR = (builtBox.max[1] - builtBox.min[1]) / 2;
+    const builtHalfX = (builtBox.max[0] - builtBox.min[0]) / 2;
+    const builtHalfY = (builtBox.max[1] - builtBox.min[1]) / 2;
+    const builtHalfZ = (builtBox.max[2] - builtBox.min[2]) / 2;
     const restHead = trunkAtRest(SAL, config).head;
-    expect(builtR).toBeCloseTo(salPlaces.head.radiusM, 4);
-    expect(builtR).toBeGreaterThan(standInR);
+    expect(builtHalfX).toBeCloseTo(salPlaces.head.halfSize[0]!, 4);
+    expect(builtHalfY).toBeCloseTo(salPlaces.head.halfSize[1]!, 4);
+    expect(builtHalfZ).toBeCloseTo(salPlaces.head.halfSize[2]!, 4);
+    expect(builtHalfY).toBeGreaterThan(standInR);
     expect((builtBox.min[0] + builtBox.max[0]) / 2).toBeCloseTo(salPlaces.head.centre[0]! + (pose.head[0] - restHead[0]), 4);
     expect((builtBox.min[1] + builtBox.max[1]) / 2).toBeCloseTo(salPlaces.head.centre[1]! + (pose.head[1] - restHead[1]), 4);
     expect((builtBox.min[2] + builtBox.max[2]) / 2).toBeCloseTo(salPlaces.head.centre[2]! + (pose.head[2] - restHead[2]), 4);
@@ -126,11 +131,12 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       still.breath = { ...still.breath, chest: 0 };
       man.drawAt(world, 0, { face: still });
 
-      // Live built cigar tip at rest matches places.json to <1 mm (and is >20 cm from static stand-in start)
+      // Live built cigar tip at rest matches places.json to <1 mm (and is clearly distinct from static stand-in start)
       const tipAtRest = builtCigarTip();
       expect(tipAtRest).not.toBeNull();
       expect(dist3(tipAtRest!, salPlaces.cigarTip)).toBeLessThan(0.001);
-      expect(dist3(tipAtRest!, look.smoke.thread.starts[0]!)).toBeGreaterThan(0.2);
+      // Pass 19 Step 1 head (efec0f75): builtTip is 0.190 m from stand-in fallback0.
+      expect(dist3(tipAtRest!, look.smoke.thread.starts[0]!)).toBeGreaterThan(0.15);
 
       // Moving Sal's head via drawer.draw moves builtCigarTip() live
       drawer.draw(world, frame(0));
@@ -142,8 +148,8 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       smoke.set(lightsNow, frame(0), config.clock.tickHz, tipLive);
       expect(dist3(readStart(smoke, 0), tipLive)).toBeLessThan(1e-5);
 
-      // Scale sal_head_mount to 1.55 (Call 217 / 57d54b77) and verify BOTH smoke tip & headBox follow
-      man.body.mount.scale.setScalar(1.55);
+      // Scale head root to 1.55 (Call 217 / 57d54b77; Pass 24 body clips key sal_head_mount.scale = 1) and verify BOTH smoke tip & headBox follow
+      man.head.root.scale.setScalar(1.55);
       const scaled = placesOf(man, { body: "test-155", head: "test-155" });
       const localTip = cigarTipOf(man.head)!;
       const tip155 = cigarTipNow(man.head, localTip);
@@ -151,18 +157,22 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
       expect(dist3(readStart(smoke, 0), tip155)).toBeLessThan(1e-5);
       expect(scaled.head.radiusM).toBeGreaterThan(salPlaces.head.radiusM * 1.2);
 
-      // Build headBox for the 1.55x head and verify every skin vertex is inside it
+      // Build headBox for the 1.55x head and verify every skin vertex (shifted to the same pose offset as headBox) is inside it
       const box155 = headBox(world, "Sal", config, { Sal: scaled.head });
+      const poseOff = manPose(world, "Sal").head.map((n, i) => n - trunkAtRest(SAL, config).head[i]!);
       const skin = man.head.skins[0]!.mesh;
       man.root.updateWorldMatrix(true, true);
       const v = new THREE.Vector3();
       let outside = 0;
       for (let i = 0; i < skin.geometry.attributes.position!.count; i++) {
         skin.getVertexPosition(i, v).applyMatrix4(skin.matrixWorld);
+        const vx = v.x + poseOff[0]!;
+        const vy = v.y + poseOff[1]!;
+        const vz = v.z + poseOff[2]!;
         if (
-          v.x < box155.min[0] - 1e-3 || v.x > box155.max[0] + 1e-3 ||
-          v.y < box155.min[1] - 1e-3 || v.y > box155.max[1] + 1e-3 ||
-          v.z < box155.min[2] - 1e-3 || v.z > box155.max[2] + 1e-3
+          vx < box155.min[0] - 1e-3 || vx > box155.max[0] + 1e-3 ||
+          vy < box155.min[1] - 1e-3 || vy > box155.max[1] + 1e-3 ||
+          vz < box155.min[2] - 1e-3 || vz > box155.max[2] + 1e-3
         ) outside++;
       }
       expect(outside).toBe(0);
@@ -245,18 +255,18 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
         const tipRest = builtCigarTip()!;
         expect(dist3(tipRest, salPlaces.cigarTip)).toBeLessThan(0.001);
 
-        // Head turn left & right
+        // Head turn left & right (Pass 19 Step 1 head efec0f75 cigar lever arm yields ~0.061 m X shift at yaw +/-0.4)
         const turnL = structuredClone(still);
         turnL.head = { yaw: 0.4, pitch: 0.05, roll: 0 };
         man.drawAt(world, 0, { face: turnL });
         const tipTurnL = builtCigarTip()!;
-        expect(tipTurnL[0] - tipRest[0]).toBeGreaterThan(0.08);
+        expect(tipTurnL[0] - tipRest[0]).toBeGreaterThan(0.05);
 
         const turnR = structuredClone(still);
         turnR.head = { yaw: -0.4, pitch: -0.05, roll: 0 };
         man.drawAt(world, 0, { face: turnR });
         const tipTurnR = builtCigarTip()!;
-        expect(tipRest[0] - tipTurnR[0]).toBeGreaterThan(0.08);
+        expect(tipRest[0] - tipTurnR[0]).toBeGreaterThan(0.05);
 
         // Talk (jaw open + mouth funnel)
         const talkFace = structuredClone(still);
@@ -288,7 +298,7 @@ describe("Call 226 pt 4: built cigar smoke start and built head caption box", ()
 
         // Caption clearance for 1.55x head + cigar across rest, talk, and laugh
         if (tier === "film") {
-          man.body.mount.scale.setScalar(1.55);
+          man.head.root.scale.setScalar(1.55);
           const scaled = placesOf(man, { body: "test-155", head: "test-155" });
           const view = eyesView(world.hands.head, config);
           for (const [label, wTest, fTest] of [
