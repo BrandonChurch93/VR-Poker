@@ -1,0 +1,249 @@
+// The house card under the player's fingers (kit/13-SHOP.md, section 3: "The player picks it up in one hand and
+// taps it with a fingertip of the other, or taps it where it lies").
+//
+// Two things are worked out here from the world alone, with no drawing:
+//   1. where the card is: in the hand that holds it (the thing's own place, which the table's system keeps in
+//      the grip), tilted up on the felt when it is open and not held, or lying where it was left;
+//   2. what an index fingertip does to it: the spot of the printed face it is over, and the press a tap there
+//      gives (`shop.tile:<id>`, `shop.category:<name>`, `shop.buy`, `shop.back`, or `shop.card.pick` on a card
+//      that is not open).
+// The drawing (src/shop/draw3d.ts) places the card by the same `cardPoseOfWorld`, so the finger and the picture agree.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
+import { qConj, qMul, qNorm, rot, sub } from "../hands/math";
+import { HAND, handPoints } from "../hands/skeleton";
+import { hitTestHouseCardUv, type HouseCardHitResult } from "./card";
+import { SHOP_CATEGORIES, SHOP_ITEM_BY_ID, type ShopCategory, type ShopItemId } from "./catalog";
+import type { HouseCardState } from "./menu";
+
+/** The house card's state as `world.shop` holds it (the face the engine mirrored on its last step). */
+export const cardStateOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): HouseCardState => {
+  const face = world.shop?.card;
+  const isCategory = (cat: unknown): cat is ShopCategory => typeof cat === "string" && (SHOP_CATEGORIES as readonly string[]).includes(cat);
+  const category = face && isCategory(face.category) ? face.category : (c.shop.categories[0] as ShopCategory);
+  const idOf = (id: unknown): ShopItemId | null => (typeof id === "string" && SHOP_ITEM_BY_ID.has(id as ShopItemId) ? (id as ShopItemId) : null);
+  const selected = idOf(face?.selected);
+  return {
+    open: world.shop?.cardOpen === true,
+    pickedUpTonight: world.shop?.cardOpen === true,
+    category,
+    view: face?.view === "detail" && selected ? "detail" : "grid",
+    selectedItemId: selected,
+    hoveredItemId: idOf(face?.hovered),
+    detailFocus: face?.focus === "buy" || face?.focus === "back" ? face.focus : null,
+  };
+};
+
+export const CARD_WIDTH_M = 0.19;
+export const CARD_HEIGHT_M = 0.125;
+export const CARD_THICKNESS_M = 0.0016;
+
+/** How the card is placed: in a hand, open on the felt, or lying where it was left. */
+export type CardHow = "held" | "open on the felt" | "lying";
+export interface CardPose extends Pose {
+  scale: number;
+  how: CardHow;
+  /** The hand that holds it, or null. */
+  heldBy: HandSide | null;
+}
+
+const finite = (v: readonly number[] | undefined, n: number): boolean => Array.isArray(v) && v.length === n && v.every((x) => typeof x === "number" && Number.isFinite(x));
+
+/** The turn of three.js's Euler angles in the order XYZ, as a quaternion. */
+export const quatOfEulerXYZ = (rx: number, ry: number, rz: number): Quat => {
+  const qx: Quat = [Math.sin(rx / 2), 0, 0, Math.cos(rx / 2)];
+  const qy: Quat = [0, Math.sin(ry / 2), 0, Math.cos(ry / 2)];
+  const qz: Quat = [0, 0, Math.sin(rz / 2), Math.cos(rz / 2)];
+  return qNorm(qMul(qMul(qx, qy), qz));
+};
+
+/** The open card on the felt, when no hand holds it: between the resting hands, tilted toward the seat. */
+export const openCardFeltPose = (c: ShowcaseConfig = defaultConfig): { p: Vec3; rot: Vec3; scale: number } => ({
+  p: [0.0, c.seat.tableHeightM + 0.026, 0.24],
+  rot: [0.36, 0, 0],
+  scale: 0.86,
+});
+
+/** Where the house card is in this world, or null when it is not in the room. */
+export const cardPoseOfWorld = (world: Readonly<World>, c: ShowcaseConfig = defaultConfig): CardPose | null => {
+  const hc = world.things?.list?.find((t) => t.kind === "house_card" && t.where !== "away") ?? null;
+  if (!hc || !finite(hc.p, 3)) return null;
+  const q: Quat = finite(hc.q, 4) && hc.q.some((x) => x !== 0) ? qNorm([hc.q[0], hc.q[1], hc.q[2], hc.q[3]]) : [0, 0, 0, 1];
+  // Held: the hands say the hand holds it and the table has put it in the grip.
+  if ((hc.heldBy === "left" || hc.heldBy === "right") && world.hands?.[hc.heldBy]?.holds === hc.id) return { p: [hc.p[0], hc.p[1], hc.p[2]], q, scale: 1, how: "held", heldBy: hc.heldBy };
+  if (world.shop?.cardOpen) {
+    const open = openCardFeltPose(c);
+    return { p: open.p, q: quatOfEulerXYZ(open.rot[0], open.rot[1], open.rot[2]), scale: open.scale, how: "open on the felt", heldBy: null };
+  }
+  // Lying: a hair above the thing's own place, so the printed face is not in the felt.
+  return { p: [hc.p[0], hc.p[1] + 0.0009, hc.p[2]], q, scale: 1, how: "lying", heldBy: null };
+};
+
+/** A point of the room in the card's own frame, in metres of the card as it is printed (the scale taken out). */
+export const cardLocal = (pose: CardPose, room: Vec3): Vec3 => {
+  const l = rot(qConj(pose.q), sub(room, pose.p));
+  return [l[0] / pose.scale, l[1] / pose.scale, l[2] / pose.scale];
+};
+/** The point of the printed face with the texture's (u, v), in the room. */
+export const cardPointOfUv = (pose: CardPose, u: number, v: number, lift = 0): Vec3 => {
+  const local: Vec3 = [(u - 0.5) * CARD_WIDTH_M * pose.scale, (CARD_THICKNESS_M * 0.5) * pose.scale + lift, (0.5 - v) * CARD_HEIGHT_M * pose.scale];
+  const r = rot(pose.q, local);
+  return [pose.p[0] + r[0], pose.p[1] + r[1], pose.p[2] + r[2]];
+};
+
+/** The numbers of a touch, metres. A fingertip is a ball of the hand's own radius (src/hands/skeleton.ts). */
+export const TOUCH = {
+  /** The skin of the fingertip is this near the face, or nearer: it touches. */
+  touchM: 0.004,
+  /** It may be pushed this far through the face and still be read as a touch (a card has no body to stop a tracked finger). */
+  throughM: 0.03,
+  /** Nearer than this over a tile: the tile is pointed at. */
+  hoverM: 0.045,
+  /** A fingertip has to have been this far off the face before its next touch is a tap. */
+  armM: 0.012,
+  /** Seconds between two taps of one hand. */
+  againSeconds: 0.2,
+  /** A tap is the finger's doing: the fingertip itself comes at the face at least this fast, metres a second... */
+  tipTowardMetresPerSecond: 0.03,
+  /** ...and the card is not being swung into it: the card's middle moves no faster than this. A touch that is not a tap has to leave the face before the next one counts. */
+  cardStillMetresPerSecond: 0.3,
+} as const;
+
+export interface FingerOnCard {
+  side: HandSide;
+  /** The texture's u and v under the fingertip (0 to 1 on the face), or null when it is not over the face. */
+  uv: [number, number] | null;
+  /** Metres from the fingertip's skin to the face, along the face's own normal; under 0 when it is through it. */
+  gapM: number;
+  touching: boolean;
+  /** What is printed there. */
+  hit: HouseCardHitResult;
+  /** The middle of the fingertip, room space; null when the hand gives none. */
+  tip: Vec3 | null;
+}
+
+/** Where the index fingertip of one hand is against the card. */
+export const fingerOnCard = (world: Readonly<World>, side: HandSide, pose: CardPose, state: Readonly<HouseCardState>, c: ShowcaseConfig = defaultConfig): FingerOnCard => {
+  const none: FingerOnCard = { side, uv: null, gapM: Infinity, touching: false, hit: { kind: "none" }, tip: null };
+  const hand = world.hands?.[side];
+  if (!hand || !hand.wrist || !finite(hand.wrist.p, 3) || !finite(hand.wrist.q, 4) || !finite(hand.curl, 5) || !Number.isFinite(hand.pinch)) return none;
+  const tip = handPoints(side, hand.wrist, hand.pinch, hand.curl).tips[1];
+  if (!finite(tip, 3)) return none;
+  const l = cardLocal(pose, tip);
+  const u = l[0] / CARD_WIDTH_M + 0.5;
+  const v = 0.5 - l[2] / CARD_HEIGHT_M;
+  const gapM = (l[1] - CARD_THICKNESS_M * 0.5) * pose.scale - HAND.tipRadius;
+  if (u < 0 || u > 1 || v < 0 || v > 1) return { ...none, gapM, tip };
+  const touching = gapM <= TOUCH.touchM && gapM >= -TOUCH.throughM;
+  return { side, uv: [u, v], gapM, touching, hit: hitTestHouseCardUv(u, v, state, c), tip };
+};
+
+/** What the reading remembers of one hand between ticks. */
+interface FingerLatch {
+  /** The fingertip has been off the face since its last touch. */
+  armed: boolean;
+  lastTapTick: number;
+  /** Where the fingertip was on the tick before, room space. */
+  tipBefore: Vec3 | null;
+}
+export interface CardTouchReader {
+  /**
+   * The presses the player's fingers give the card on this tick, in order. `state` is the card as it is before
+   * them. A hand that holds the card does not tap it.
+   */
+  read(world: Readonly<World>, tick: number, state: Readonly<HouseCardState>): string[];
+  /** What was read last: for tests and proof tools. */
+  last(): { pose: CardPose | null; fingers: FingerOnCard[]; presses: string[] };
+  reset(): void;
+}
+
+export const createCardTouchReader = (c: ShowcaseConfig = defaultConfig): CardTouchReader => {
+  const fresh = (): Record<HandSide, FingerLatch> => ({ left: { armed: false, lastTapTick: -Infinity, tipBefore: null }, right: { armed: false, lastTapTick: -Infinity, tipBefore: null } });
+  let cardBefore: Vec3 | null = null;
+  let latch = fresh();
+  let heldBefore: HandSide | null = null;
+  let hovered: string | null = null;
+  let seen: { pose: CardPose | null; fingers: FingerOnCard[]; presses: string[] } = { pose: null, fingers: [], presses: [] };
+  const again = Math.max(1, Math.round(TOUCH.againSeconds * c.clock.tickHz));
+
+  return {
+    read(world, tick, state) {
+      const presses: string[] = [];
+      const pose = cardPoseOfWorld(world, c);
+      if (!pose) {
+        seen = { pose: null, fingers: [], presses };
+        heldBefore = null;
+        cardBefore = null;
+        latch = fresh();
+        return presses;
+      }
+      const hz = c.clock.tickHz;
+      const cardSpeed = cardBefore ? Math.hypot(pose.p[0] - cardBefore[0], pose.p[1] - cardBefore[1], pose.p[2] - cardBefore[2]) * hz : 0;
+      cardBefore = [pose.p[0], pose.p[1], pose.p[2]];
+      const normal = rot(pose.q, [0, 1, 0]);
+      // Taking the card up opens it; putting it down closes it.
+      let open = state.open;
+      if (pose.heldBy && !heldBefore && !open) {
+        presses.push("shop.card.pick");
+        open = true;
+      } else if (!pose.heldBy && heldBefore && open) {
+        presses.push("shop.card.put");
+        open = false;
+      }
+      heldBefore = pose.heldBy;
+
+      const fingers: FingerOnCard[] = [];
+      let pointedAt: string | null = null;
+      let overFace = false;
+      for (const side of ["left", "right"] as const) {
+        const l = latch[side];
+        if (pose.heldBy === side) {
+          // the hand that holds the card does not tap it, and after letting go it has to come off the face first
+          l.armed = false;
+          l.tipBefore = null;
+          continue;
+        }
+        const f = fingerOnCard(world, side, pose, state, c);
+        fingers.push(f);
+        // how fast the fingertip itself comes at the face, room space
+        const toward = f.tip && l.tipBefore ? -((f.tip[0] - l.tipBefore[0]) * normal[0] + (f.tip[1] - l.tipBefore[1]) * normal[1] + (f.tip[2] - l.tipBefore[2]) * normal[2]) * hz : 0;
+        l.tipBefore = f.tip;
+        if (f.gapM >= TOUCH.armM) l.armed = true;
+        const cardStill = cardSpeed <= TOUCH.cardStillMetresPerSecond;
+        if (f.uv && f.gapM <= TOUCH.hoverM && f.gapM >= -TOUCH.throughM && cardStill) {
+          overFace = true;
+          if (f.hit.kind === "tile" && f.hit.id) pointedAt = f.hit.id;
+        }
+        if (!f.touching || !l.armed) continue;
+        // a touch: the finger has to leave the face before the next one counts, tap or not
+        l.armed = false;
+        // a hand with something in it does not tap
+        if (world.hands?.[side]?.holds) continue;
+        if (tick - l.lastTapTick < again || toward < TOUCH.tipTowardMetresPerSecond || !cardStill) continue;
+        l.lastTapTick = tick;
+        // One tap a tick: a second finger landing on the same tick is not read.
+        if (presses.some((p) => p !== "shop.card.put")) continue;
+        if (!open) presses.push("shop.card.pick");
+        else if (f.hit.kind !== "none" && f.hit.press) presses.push(f.hit.press);
+      }
+      // What the finger points at, told only when it changes.
+      if (open && state.view === "grid") {
+        const now = overFace ? pointedAt : null;
+        if (now !== hovered) {
+          presses.push(now ? `shop.hover:${now}` : "shop.hover:none");
+          hovered = now;
+        }
+      } else hovered = null;
+      seen = { pose, fingers, presses };
+      return presses;
+    },
+    last: () => seen,
+    reset() {
+      latch = fresh();
+      cardBefore = null;
+      heldBefore = null;
+      hovered = null;
+      seen = { pose: null, fingers: [], presses: [] };
+    },
+  };
+};

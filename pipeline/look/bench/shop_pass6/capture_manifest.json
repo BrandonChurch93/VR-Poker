@@ -1,0 +1,265 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "rough": {
+      "tier": "rough",
+      "samples": 1,
+      "loadSeconds": 4.51,
+      "shots": [
+        {
+          "name": "card_fun_and_games",
+          "label": "House Card Grid — Fun and games (5 Tiles, Bespoke Icons & Struck Prices)",
+          "file": "raw/card_fun_and_games_rough.png",
+          "drawSeconds": 2.23,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "card_bad_ideas",
+          "label": "House Card Grid — Bad ideas (7 Tiles in 4x2 Grid, All Bespoke Icons)",
+          "file": "raw/card_bad_ideas_rough.png",
+          "drawSeconds": 0.53,
+          "stats": {
+            "calls": 173,
+            "triangles": 46744,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171,
+              "triangles": 46740
+            }
+          }
+        },
+        {
+          "name": "held_right_seat",
+          "label": "Held-in-Hand Pose (Right Hand, hc.heldBy='right') — Player Seat View",
+          "file": "raw/held_right_seat_rough.png",
+          "drawSeconds": 0.86,
+          "stats": {
+            "calls": 234,
+            "triangles": 51358,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232,
+              "triangles": 51354
+            }
+          }
+        },
+        {
+          "name": "held_left_seat",
+          "label": "Held-in-Hand Pose (Left Hand, hc.heldBy='left') — Player Seat View",
+          "file": "raw/held_left_seat_rough.png",
+          "drawSeconds": 0.64,
+          "stats": {
+            "calls": 231,
+            "triangles": 51322,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 95,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229,
+              "triangles": 51318
+            }
+          }
+        },
+        {
+          "name": "active_props_seat",
+          "label": "Live Bought Props on Real Poker Table (5 Items) — Player Seat View",
+          "file": "raw/active_props_seat_rough.png",
+          "drawSeconds": 0.83,
+          "stats": {
+            "calls": 335,
+            "triangles": 57146,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 333,
+              "triangles": 57142
+            }
+          }
+        },
+        {
+          "name": "active_props_table",
+          "label": "Live Bought Props on Real Poker Table — Elevated Clearance Check",
+          "file": "raw/active_props_table_rough.png",
+          "drawSeconds": 0.87,
+          "stats": {
+            "calls": 314,
+            "triangles": 55294,
+            "points": 0,
+            "lines": 0,
+            "samples": 1,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 312,
+              "triangles": 55290
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    },
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 5.33,
+      "shots": [
+        {
+          "name": "card_fun_and_games",
+          "label": "House Card Grid — Fun and games (5 Tiles, Bespoke Icons & Struck Prices)",
+          "file": "raw/card_fun_and_games_film.png",
+          "drawSeconds": 8.28,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "card_bad_ideas",
+          "label": "House Card Grid — Bad ideas (7 Tiles in 4x2 Grid, All Bespoke Icons)",
+          "file": "raw/card_bad_ideas_film.png",
+          "drawSeconds": 6.21,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "held_right_seat",
+          "label": "Held-in-Hand Pose (Right Hand, hc.heldBy='right') — Player Seat View",
+          "file": "raw/held_right_seat_film.png",
+          "drawSeconds": 11.9,
+          "stats": {
+            "calls": 3736,
+            "triangles": 6096374,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 232.4375,
+              "triangles": 381021.25
+            }
+          }
+        },
+        {
+          "name": "held_left_seat",
+          "label": "Held-in-Hand Pose (Left Hand, hc.heldBy='left') — Player Seat View",
+          "file": "raw/held_left_seat_film.png",
+          "drawSeconds": 11.31,
+          "stats": {
+            "calls": 3687,
+            "triangles": 6095786,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 96,
+            "textures": 18,
+            "programs": 20,
+            "perSample": {
+              "calls": 229.375,
+              "triangles": 380984.5
+            }
+          }
+        },
+        {
+          "name": "active_props_seat",
+          "label": "Live Bought Props on Real Poker Table (5 Items) — Player Seat View",
+          "file": "raw/active_props_seat_film.png",
+          "drawSeconds": 11.44,
+          "stats": {
+            "calls": 5345,
+            "triangles": 6206562,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 333,
+              "triangles": 387908
+            }
+          }
+        },
+        {
+          "name": "active_props_table",
+          "label": "Live Bought Props on Real Poker Table — Elevated Clearance Check",
+          "file": "raw/active_props_table_film.png",
+          "drawSeconds": 10.85,
+          "stats": {
+            "calls": 5008,
+            "triangles": 6159254,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 148,
+            "textures": 20,
+            "programs": 20,
+            "perSample": {
+              "calls": 311.9375,
+              "triangles": 384951.25
+            }
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  }
+}

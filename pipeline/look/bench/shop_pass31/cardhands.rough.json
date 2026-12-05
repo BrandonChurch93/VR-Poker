@@ -1,0 +1,84 @@
+{
+  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+    "width": 1280,
+    "height": 720
+  },
+  "seed": 1987,
+  "loadSeconds": 4.37,
+  "plays": [
+    {
+      "play": "in-hand",
+      "preset": "shop.card.in-hand",
+      "ticks": 960,
+      "changes": [
+        "79 taken-up",
+        "228 tag",
+        "314 tile",
+        "406 buy",
+        "498 back",
+        "633 laid-down"
+      ],
+      "boughtAtTheEnd": [
+        "flare"
+      ],
+      "cardAtTheEnd": {
+        "open": false,
+        "view": "grid",
+        "category": "Bad ideas",
+        "selected": null,
+        "dollars": 180,
+        "heldBy": null
+      }
+    },
+    {
+      "play": "where-it-lies",
+      "preset": "shop.card.where-it-lies",
+      "ticks": 720,
+      "changes": [
+        "63 opened",
+        "155 tile",
+        "247 buy",
+        "339 back"
+      ],
+      "boughtAtTheEnd": [
+        "lighter"
+      ],
+      "cardAtTheEnd": {
+        "open": true,
+        "view": "grid",
+        "category": "Buy it again",
+        "selected": null,
+        "dollars": 190,
+        "heldBy": null
+      }
+    }
+  ],
+  "errors": [],
+  "files": [
+    "cardhands.in-hand.01.in-the-fingers.eyes.rough.png",
+    "cardhands.in-hand.01.in-the-fingers.read.rough.png",
+    "cardhands.in-hand.02.taken-up.eyes.rough.png",
+    "cardhands.in-hand.02.taken-up.read.rough.png",
+    "cardhands.in-hand.03.tag.eyes.rough.png",
+    "cardhands.in-hand.03.tag.read.rough.png",
+    "cardhands.in-hand.04.tile.eyes.rough.png",
+    "cardhands.in-hand.04.tile.read.rough.png",
+    "cardhands.in-hand.05.buy.eyes.rough.png",
+    "cardhands.in-hand.05.buy.read.rough.png",
+    "cardhands.in-hand.06.back.eyes.rough.png",
+    "cardhands.in-hand.06.back.read.rough.png",
+    "cardhands.in-hand.07.laid-down.eyes.rough.png",
+    "cardhands.in-hand.07.laid-down.read.rough.png",
+    "cardhands.where-it-lies.01.opened.eyes.rough.png",
+    "cardhands.where-it-lies.01.opened.read.rough.png",
+    "cardhands.where-it-lies.02.tile.eyes.rough.png",
+    "cardhands.where-it-lies.02.tile.read.rough.png",
+    "cardhands.where-it-lies.03.buy.eyes.rough.png",
+    "cardhands.where-it-lies.03.buy.read.rough.png",
+    "cardhands.where-it-lies.04.back.eyes.rough.png",
+    "cardhands.where-it-lies.04.back.read.rough.png"
+  ]
+}

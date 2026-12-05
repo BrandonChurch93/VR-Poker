@@ -1,0 +1,589 @@
+// Live System wrapper for ShopEngine (slot "shop", right before "talk" in SYSTEM_ORDER).
+// Bridges inputs.presses, world.game.happenings, ServeGate, TalkJoin, and world.shop / world.men[man].temper.
+import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
+import type { Ctx, FrameInfo, Inputs, Stage, System, World } from "../core/world";
+import type { HookLine, ManName, TableView } from "../game/events";
+import type { NightTalk } from "../talk/adapter";
+import { MOMENT } from "../talk/data";
+import type { PlayerWallet, ServeGate } from "./buying";
+import {
+  itemsInCategory,
+  SHOP_CATEGORIES,
+  SHOP_ITEM_BY_ID,
+  type RaisedShopEvent,
+  type ShopCategory,
+  type ShopItemId,
+} from "./catalog";
+import {
+  HOUSE_CARD_NAV_DIRECTIONS,
+  navigateHouseCard,
+  type HouseCardHitResult,
+  type HouseCardNavDirection,
+  type HouseCardNavResult,
+} from "./card";
+import { createShopEngine, type ShopEngine } from "./engine";
+import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
+import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
+import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
+
+export interface DispatchedShopEvent {
+  readonly event: string;
+  readonly man: ManName | null;
+  readonly moment: string | null;
+  readonly raisedTick: number;
+  readonly dispatchedTick: number;
+  readonly lines: readonly HookLine[];
+}
+
+export interface ShopSystemOptions {
+  readonly config?: ShowcaseConfig;
+  /** Supplies the live night's NightTalk adapter so raised shop events flow into Talk. */
+  readonly getTalk?: () => NightTalk | null;
+  /** Optional observer called each time a shop event is dispatched to Talk. */
+  readonly onEventDispatched?: (record: DispatchedShopEvent) => void;
+}
+
+/** A press of the shop that did nothing, and why: a use of a thing not served tonight, a press that names no known use. */
+export interface RefusedShopPress {
+  readonly press: string;
+  readonly tick: number;
+  readonly why: "not a use" | "not a hand on a man" | "not served tonight";
+}
+
+export interface ShopSystem extends System {
+  /** The active night's ShopEngine (created in init, and pre-initialized for condition callbacks). */
+  engine(): ShopEngine;
+  /**
+   * Starts a gag (src/shop/gags.ts) on the next tick: its presses are given to the shop in order, each after
+   * its wait. False when the name is no gag. One gag runs at a time; a new one takes the place of the old.
+   */
+  playGag(name: string): boolean;
+  /** The gag that is running or has run this night, and how many of its steps are done; null with none. */
+  gag(): { readonly name: string; readonly done: number; readonly steps: number } | null;
+  /** Presses of the shop that did nothing this night, with the reason. */
+  refusedPresses(): readonly RefusedShopPress[];
+  /** What the card's touch reader read on its last step: where the card is, each free index fingertip against it, the presses it gave. */
+  cardTouch(): ReturnType<CardTouchReader["last"]>;
+  /** Every shop event dispatched to Talk during this night, with its returned HookLines. */
+  dispatchedEvents(): readonly DispatchedShopEvent[];
+  /** Releases any live 3D shop drawer GPU resources (idempotent). */
+  dispose(): void;
+}
+
+const isShopItemId = (id: string): id is ShopItemId => SHOP_ITEM_BY_ID.has(id as ShopItemId);
+const isShopCategory = (cat: string): cat is ShopCategory =>
+  (SHOP_CATEGORIES as readonly string[]).includes(cat);
+const isHouseCardNavDirection = (dir: string): dir is HouseCardNavDirection =>
+  (HOUSE_CARD_NAV_DIRECTIONS as readonly string[]).includes(dir);
+
+const hasCorruptBankrollField = (view: TableView): boolean => {
+  const maybe = view as unknown as Record<string, unknown>;
+  if (!Object.prototype.hasOwnProperty.call(maybe, "bankroll") || maybe.bankroll === undefined) {
+    return false;
+  }
+  const b = maybe.bankroll;
+  return typeof b !== "number" || !Number.isFinite(b) || b < 0 || b > Number.MAX_SAFE_INTEGER;
+};
+
+const walletFromView = (view: TableView | null, c: ShowcaseConfig): Partial<PlayerWallet> => {
+  if (!view) {
+    return {
+      looseStacks: c.game.startStacks,
+      rolls: c.game.startRolls,
+      potDollars: 0,
+    };
+  }
+  if (hasCorruptBankrollField(view)) {
+    return {
+      looseStacks: 0,
+      rolls: 0,
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+    };
+  }
+  if (view.player) {
+    return {
+      looseStacks: sanitizeWalletCount(view.player.looseStacks, 0),
+      rolls: sanitizeWalletCount(view.player.rolls, 0),
+      potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+    };
+  }
+  const youDollars = sanitizeSafeDollars(view.seats?.You?.dollars, 0);
+  const rollVal = c.game.rollValue;
+  const stackVal = c.game.stackValue;
+  const rolls = sanitizeWalletCount(Math.min(c.game.startRolls, Math.floor(youDollars / rollVal)), 0);
+  const rem = Math.max(0, youDollars - rolls * rollVal);
+  const looseStacks = sanitizeWalletCount(Math.floor(rem / stackVal), 0);
+  return {
+    looseStacks,
+    rolls,
+    potDollars: sanitizeNonNegFinite(view.potDollars, 0),
+  };
+};
+
+const computeServeGate = (world: Readonly<World>): ServeGate => {
+  const salDealing =
+    world.men.Sal.action === "deal" || world.game.view?.stage === "deal";
+  const level1TalkActive = world.talk.speaking.some(
+    (line) => line.momentId !== null && MOMENT.get(line.momentId)?.level === 1,
+  );
+  const gameMoneySpent: { readonly to: string; readonly stacks: number; readonly what: string }[] = [];
+  let gameSpendRefused = false;
+  for (const h of world.game.happenings) {
+    if (h.kind === "money_spent") {
+      gameMoneySpent.push({ to: h.to, stacks: h.stacks, what: h.what });
+    } else if (h.kind === "move_refused" && h.tried === "spend") {
+      gameSpendRefused = true;
+    }
+  }
+  return {
+    level1TalkActive,
+    salDealing,
+    nightOver: world.game.over,
+    deferSpendToGame: true,
+    gameMoneySpent,
+    gameSpendRefused,
+  };
+};
+
+/** True when the thing can be used now: it was in the room from the start, or one served tonight is loose and Vince has not taken it. */
+const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
+  IN_THE_ROOM_FROM_THE_START.includes(item) || engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true);
+
+const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
+  if (press.startsWith(USE_PRESS)) {
+    // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
+    const action = useOfPress(press);
+    if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
+    else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    else {
+      const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
+      engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+    }
+    return;
+  }
+  if (press.startsWith(HANDS_PRESS)) {
+    const action = handsOfPress(press);
+    if (!action) refused?.push({ press, tick: engine.tick, why: "not a hand on a man" });
+    else engine.handOnMan(action);
+    return;
+  }
+  if (press === "shop.card.pick") {
+    engine.pickUpCard();
+    return;
+  }
+  if (press === "shop.card.put") {
+    engine.putDownCard();
+    return;
+  }
+  if (press === "shop.back") {
+    engine.tapBack();
+    return;
+  }
+  if (press === "shop.buy") {
+    engine.tapBuy();
+    return;
+  }
+  if (press.startsWith("shop.buy:")) {
+    const id = press.slice("shop.buy:".length);
+    if (isShopItemId(id)) engine.buyDirect(id);
+    return;
+  }
+  if (press.startsWith("shop.tile:")) {
+    const id = press.slice("shop.tile:".length);
+    if (isShopItemId(id)) engine.tapTile(id);
+    return;
+  }
+  if (press.startsWith("shop.category:")) {
+    const cat = press.slice("shop.category:".length);
+    if (isShopCategory(cat)) engine.tapCategory(cat);
+    return;
+  }
+  if (press === "shop.hover:none") {
+    engine.hoverTile(undefined);
+    return;
+  }
+  if (press.startsWith("shop.hover:")) {
+    const id = press.slice("shop.hover:".length);
+    if (isShopItemId(id)) engine.hoverTile(id);
+    return;
+  }
+  if (press.startsWith("shop.nav:")) {
+    const dir = press.slice("shop.nav:".length);
+    if (isHouseCardNavDirection(dir)) applyHouseCardNav(engine, dir);
+  }
+};
+
+/** Dispatches a house-card UV/raycast click hit result into the live ShopEngine. */
+export const applyHouseCardHit = (engine: ShopEngine, hit: HouseCardHitResult): boolean => {
+  if (hit.kind === "none" || !hit.press) return false;
+  handlePress(engine, hit.press);
+  return true;
+};
+
+/**
+ * Dispatches a keyboard / VR-controller directional navigation input into the live ShopEngine,
+ * keeping full parity with 3D raycast pointer input (`menu.pick` / `menu.tap`, `buy.card` /
+ * `buy.short`, `SHORT`/bankroll gating, and `hoveredItemId` highlight ring).
+ */
+export const applyHouseCardNav = (
+  engine: ShopEngine,
+  dir: HouseCardNavDirection,
+): HouseCardNavResult => {
+  const menu = engine.menu;
+  const c = engine.config;
+
+  if (dir === "left" || dir === "right" || dir === "up" || dir === "down") {
+    return navigateHouseCard(menu, dir, c);
+  }
+
+  if (dir === "nextTab" || dir === "prevTab") {
+    const cats = c.shop.categories as readonly ShopCategory[];
+    if (cats.length === 0) {
+      return {
+        changed: false,
+        focusedItemId: menu.hoveredItemId ?? null,
+        detailFocus: menu.detailFocus ?? null,
+        category: menu.category,
+        view: menu.view,
+        open: menu.open,
+      };
+    }
+    const curIdx = Math.max(0, cats.indexOf(menu.category));
+    const delta = dir === "nextTab" ? 1 : -1;
+    const nextCat = cats[(curIdx + delta + cats.length) % cats.length];
+    const nextFirst = itemsInCategory(nextCat, c)[0]?.id ?? null;
+    const changed =
+      !menu.open ||
+      menu.category !== nextCat ||
+      menu.view !== "grid" ||
+      menu.selectedItemId !== null ||
+      (menu.hoveredItemId ?? null) !== nextFirst ||
+      (menu.detailFocus ?? null) !== null;
+    engine.tapCategory(nextCat);
+    engine.hoverTile(nextFirst);
+    return {
+      changed,
+      press: `shop.category:${nextCat}`,
+      focusedItemId: nextFirst,
+      detailFocus: null,
+      category: nextCat,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+
+  if (dir === "back") {
+    if (!menu.open) {
+      engine.hoverTile(null);
+      menu.detailFocus = null;
+      return {
+        changed: false,
+        focusedItemId: null,
+        detailFocus: null,
+        category: menu.category,
+        view: menu.view,
+        open: false,
+      };
+    }
+    if (menu.view === "detail") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    engine.putDownCard();
+    return {
+      changed: true,
+      press: "shop.card.put",
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: false,
+    };
+  }
+
+  // dir === "confirm"
+  if (!menu.open) {
+    const firstId = itemsInCategory(menu.category, c)[0]?.id ?? null;
+    engine.pickUpCard();
+    menu.view = "grid";
+    menu.selectedItemId = null;
+    engine.hoverTile(firstId);
+    menu.detailFocus = null;
+    return {
+      changed: true,
+      press: "shop.card.pick",
+      focusedItemId: firstId,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: true,
+    };
+  }
+
+  if (menu.view === "detail" && menu.selectedItemId) {
+    const focus = menu.detailFocus ?? "buy";
+    if (focus === "back") {
+      const prevSelected = menu.selectedItemId;
+      const catItems = itemsInCategory(menu.category, c);
+      const restoredHover =
+        prevSelected && catItems.some((it) => it.id === prevSelected)
+          ? prevSelected
+          : (catItems[0]?.id ?? null);
+      engine.tapBack();
+      engine.hoverTile(restoredHover);
+      return {
+        changed: true,
+        press: "shop.back",
+        focusedItemId: restoredHover,
+        detailFocus: null,
+        category: menu.category,
+        view: "grid",
+        open: menu.open,
+      };
+    }
+    menu.detailFocus = "buy";
+    engine.tapBuy();
+    return {
+      changed: true,
+      press: "shop.buy",
+      focusedItemId: null,
+      detailFocus: "buy",
+      category: menu.category,
+      view: "detail",
+      open: menu.open,
+    };
+  }
+
+  const catItems = itemsInCategory(menu.category, c);
+  const targetId =
+    menu.hoveredItemId && catItems.some((it) => it.id === menu.hoveredItemId)
+      ? menu.hoveredItemId
+      : (catItems[0]?.id ?? null);
+  if (!targetId) {
+    return {
+      changed: false,
+      focusedItemId: null,
+      detailFocus: null,
+      category: menu.category,
+      view: "grid",
+      open: menu.open,
+    };
+  }
+  engine.tapTile(targetId);
+  menu.detailFocus = "buy";
+  return {
+    changed: true,
+    press: `shop.tile:${targetId}`,
+    focusedItemId: null,
+    detailFocus: "buy",
+    category: menu.category,
+    view: "detail",
+    open: menu.open,
+  };
+};
+
+export { cardStateOfWorld };
+
+export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
+  const baseConfig = options.config ?? defaultConfig;
+  let engine: ShopEngine = createShopEngine({ config: baseConfig, startTick: 0 });
+  let soundCursor = 0;
+  let eventCursor = 0;
+  let dispatched: DispatchedShopEvent[] = [];
+  let refused: RefusedShopPress[] = [];
+  // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
+  let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
+  let touch: CardTouchReader = createCardTouchReader(baseConfig);
+  const gagPresses = (world: Readonly<World>, tick: number, hz: number): string[] => {
+    const out: string[] = [];
+    while (gag && gag.next < gag.steps.length) {
+      const step = gag.steps[gag.next];
+      if (step.needs && !world.shop.bought.some((b) => b.item === step.needs)) {
+        gag.readyAt = null;
+        break;
+      }
+      if (gag.readyAt === null) gag.readyAt = tick + Math.max(0, Math.round(step.wait * hz));
+      if (tick < gag.readyAt) break;
+      out.push(step.press);
+      gag.next += 1;
+      gag.readyAt = null;
+      // One step a tick: the next step's wait starts on the tick after this one was given.
+      break;
+    }
+    return out;
+  };
+  let buildGen = 0;
+  let drawer: {
+    draw(
+      world: Readonly<World>,
+      frame: FrameInfo,
+      liveState: Readonly<ShopEngine["menu"]>,
+      liveNonPotDollars: number,
+    ): void;
+    dispose(): void;
+  } | null = null;
+
+  const dispatchNewEvents = (world: Readonly<World>, tick: number): void => {
+    if (eventCursor >= engine.raisedEvents.length) return;
+    const nightTalk = options.getTalk?.() ?? null;
+    const view = world.game.view;
+    const hand = view?.handNumber ?? 0;
+
+    while (eventCursor < engine.raisedEvents.length) {
+      const ev: RaisedShopEvent = engine.raisedEvents[eventCursor++];
+      let lines: readonly HookLine[] = [];
+      if (nightTalk && view) {
+        const res = nightTalk.tell(
+          {
+            kind: "thing_done",
+            tick,
+            hand,
+            name: ev.event,
+            man: ev.man,
+          },
+          view,
+        );
+        if (res) lines = res;
+      }
+      const record: DispatchedShopEvent = {
+        event: ev.event,
+        man: ev.man,
+        moment: ev.moment,
+        raisedTick: ev.tick,
+        dispatchedTick: tick,
+        lines,
+      };
+      dispatched.push(record);
+      options.onEventDispatched?.(record);
+    }
+  };
+
+  return {
+    name: "shop",
+    slot: "shop",
+    engine: () => engine,
+    dispatchedEvents: () => dispatched,
+    playGag(name: string): boolean {
+      if (!Object.prototype.hasOwnProperty.call(SHOP_GAGS, name)) return false;
+      gag = { name, steps: SHOP_GAGS[name].steps, next: 0, readyAt: null };
+      return true;
+    },
+    gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
+    refusedPresses: () => refused,
+    cardTouch: () => touch.last(),
+    init(world: World, ctx: Ctx): void {
+      engine = createShopEngine({
+        config: ctx.config,
+        startTick: world.tick,
+        wallet: walletFromView(world.game.view, ctx.config),
+      });
+      soundCursor = 0;
+      eventCursor = 0;
+      dispatched = [];
+      refused = [];
+      gag = null;
+      touch = createCardTouchReader(ctx.config);
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    step(world: World, inputs: Inputs, tick: number): void {
+      // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
+      if (world.game.view) {
+        const synced = walletFromView(world.game.view, engine.config);
+        engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
+        engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
+        engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
+      }
+
+      // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
+      // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
+      const safeTick = isValidTick(tick) ? Math.floor(tick) : engine.tick;
+      engine.tick = safeTick;
+
+      // React to poker hand / night lifecycle happenings from this tick.
+      for (const h of world.game.happenings) {
+        if (h.kind === "night_started" && safeTick > 0) {
+          engine.onNewNight();
+        } else if (h.kind === "shuffle_started") {
+          engine.onShuffleStart();
+        } else if (h.kind === "hand_ended") {
+          engine.onHandEnd();
+        }
+      }
+
+      // Settle any pending `taking_payment` order against this tick's `game.happenings` BEFORE
+      // processing new shop presses so `netAvailableDollars` never double-deducts an order
+      // that `game` already took money for on this tick.
+      const gate = computeServeGate(world);
+      engine.settlePendingPayment(gate);
+
+      // Process any scripted or hand-read shop presses for this tick (ignored once the night is over).
+      const inputPresses = Array.isArray(inputs?.presses) ? inputs.presses : [];
+      const handPresses = Array.isArray(world.hands?.presses) ? world.hands.presses : [];
+      // The presses of the gag being played (src/shop/gags.ts) come after the script's and the hands' own.
+      const ownPresses = gate.nightOver ? [] : gagPresses(world, safeTick, engine.config.clock.tickHz);
+      // What the player's fingers do to the card itself (src/shop/touch.ts): taking it up, laying it down, and a
+      // fingertip on a tag, a tile, Buy or Back. Read from world.hands and world.things as they stand this tick.
+      const touchPresses = gate.nightOver ? [] : touch.read(world, safeTick, engine.menu);
+      if (!gate.nightOver && (inputPresses.length > 0 || handPresses.length > 0 || ownPresses.length > 0 || touchPresses.length > 0)) {
+        const seen = new Set<string>();
+        for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
+          if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
+            seen.add(p);
+            handlePress(engine, p, refused);
+          }
+        }
+      }
+
+      // Where tonight's bought things are and whether the head sees them (the table's things, the hands' head).
+      engine.readWorld(world);
+
+      // Step serve queue and recovery aligned with engine tick.
+      engine.step(gate);
+
+      // Dispatch any shop events raised before or during this tick into Talk (which steps next).
+      dispatchNewEvents(world, safeTick);
+
+      // Mirror world.shop (including temper, vinceDodging, boomboxPlaying, spends) and new sound hooks.
+      soundCursor = engine.syncWorld(world, soundCursor);
+    },
+    async build(stage: Stage, ctx: Ctx): Promise<void> {
+      const gen = ++buildGen;
+      drawer?.dispose();
+      drawer = null;
+      const { buildShopScene } = await import("./draw3d");
+      const next = buildShopScene(stage, ctx);
+      if (gen !== buildGen) {
+        next.dispose();
+        return;
+      }
+      drawer = next;
+    },
+    draw(world: Readonly<World>, frame: FrameInfo): void {
+      if (drawer) {
+        // The card is drawn from the world alone: a take is played back by another night's systems, whose
+        // own engine never saw the take's presses (src/capture/worldtake.ts holds the world's slices only).
+        drawer.draw(world, frame, cardStateOfWorld(world, baseConfig), sanitizeNonNegFinite(world.shop?.card?.dollars, 0));
+      }
+    },
+    dispose(): void {
+      buildGen += 1;
+      drawer?.dispose();
+      drawer = null;
+    },
+  };
+};

@@ -1,0 +1,544 @@
+import * as THREE from "three";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Ctx, type FrameInfo, type Inputs, type Stage, type World } from "../src/core/world";
+import { TABLE } from "../src/scenes/table/layout";
+import {
+  createShopEngine,
+  REACH_UNDER_SECONDS,
+  secondsToTicks,
+  SHOP_ITEMS,
+  shopSystem,
+  SLIDE_ACROSS_SECONDS,
+} from "../src/shop";
+import { ACTIVE_PROP_SLOTS, buildShopScene } from "../src/shop/draw3d";
+import { buildShopPropMesh, disposeObject3D } from "../src/shop/props3d";
+
+const makeMockCanvas = (width = 256, height = 160): HTMLCanvasElement => {
+  const ctx2d = {
+    fillStyle: "",
+    strokeStyle: "",
+    globalAlpha: 1,
+    lineWidth: 1,
+    lineJoin: "round",
+    lineCap: "round",
+    font: "",
+    textAlign: "left",
+    textBaseline: "middle",
+    save: vi.fn(),
+    restore: vi.fn(),
+    translate: vi.fn(),
+    rotate: vi.fn(),
+    beginPath: vi.fn(),
+    closePath: vi.fn(),
+    moveTo: vi.fn(),
+    lineTo: vi.fn(),
+    quadraticCurveTo: vi.fn(),
+    arc: vi.fn(),
+    ellipse: vi.fn(),
+    fill: vi.fn(),
+    stroke: vi.fn(),
+    fillRect: vi.fn(),
+    strokeRect: vi.fn(),
+    fillText: vi.fn(),
+    strokeText: vi.fn(),
+    measureText: vi.fn((text: string) => ({ width: text.length * 14 })),
+  };
+
+  return {
+    width,
+    height,
+    getContext: (kind: string) => (kind === "2d" ? ctx2d : null),
+  } as unknown as HTMLCanvasElement;
+};
+
+const makeStage = (tier: Stage["tier"] = "film"): Stage => {
+  const scene = new THREE.Scene();
+  const root = new THREE.Group();
+  scene.add(root);
+  return {
+    scene,
+    root,
+    tier,
+    standIn: vi.fn(),
+  } as unknown as Stage;
+};
+
+const makeCtx = (): Ctx =>
+  ({
+    config,
+  }) as unknown as Ctx;
+
+const makeFrame = (): FrameInfo =>
+  ({
+    frame: 0,
+    dt: 1 / 60,
+    t: 0,
+    diagnostic: "none",
+  }) as unknown as FrameInfo;
+
+const emptyInputs = (presses: string[] = []): Inputs =>
+  ({
+    presses,
+  }) as unknown as Inputs;
+
+interface ResourceSnapshot {
+  geometries: Set<THREE.BufferGeometry>;
+  materials: Set<THREE.Material>;
+  textures: Set<THREE.Texture>;
+}
+
+const collectResources = (root: THREE.Object3D): ResourceSnapshot => {
+  const geometries = new Set<THREE.BufferGeometry>();
+  const materials = new Set<THREE.Material>();
+  const textures = new Set<THREE.Texture>();
+
+  root.traverse((obj) => {
+    const r = obj as THREE.Object3D & {
+      geometry?: THREE.BufferGeometry;
+      material?: THREE.Material | THREE.Material[];
+    };
+    if (r.geometry) geometries.add(r.geometry);
+    if (!r.material) return;
+    const mats = Array.isArray(r.material) ? r.material : [r.material];
+    for (const m of mats) {
+      if (!m) continue;
+      materials.add(m);
+      for (const value of Object.values(m)) {
+        if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+          textures.add(value as THREE.Texture);
+        }
+      }
+    }
+  });
+
+  return { geometries, materials, textures };
+};
+
+interface DisposeTracker {
+  geoCounts: Map<THREE.BufferGeometry, number>;
+  matCounts: Map<THREE.Material, number>;
+  texCounts: Map<THREE.Texture, number>;
+  restore(): void;
+}
+
+const trackDisposals = (): DisposeTracker => {
+  const geoCounts = new Map<THREE.BufferGeometry, number>();
+  const matCounts = new Map<THREE.Material, number>();
+  const texCounts = new Map<THREE.Texture, number>();
+
+  const origGeo = THREE.BufferGeometry.prototype.dispose;
+  const origMat = THREE.Material.prototype.dispose;
+  const origTex = THREE.Texture.prototype.dispose;
+
+  const geoSpy = vi.spyOn(THREE.BufferGeometry.prototype, "dispose").mockImplementation(function (
+    this: THREE.BufferGeometry,
+  ) {
+    geoCounts.set(this, (geoCounts.get(this) ?? 0) + 1);
+    return origGeo.call(this);
+  });
+  const matSpy = vi.spyOn(THREE.Material.prototype, "dispose").mockImplementation(function (
+    this: THREE.Material,
+  ) {
+    matCounts.set(this, (matCounts.get(this) ?? 0) + 1);
+    return origMat.call(this);
+  });
+  const texSpy = vi.spyOn(THREE.Texture.prototype, "dispose").mockImplementation(function (
+    this: THREE.Texture,
+  ) {
+    texCounts.set(this, (texCounts.get(this) ?? 0) + 1);
+    return origTex.call(this);
+  });
+
+  return {
+    geoCounts,
+    matCounts,
+    texCounts,
+    restore() {
+      geoSpy.mockRestore();
+      matSpy.mockRestore();
+      texSpy.mockRestore();
+    },
+  };
+};
+
+const assertAllDisposedOnce = (
+  snap: ResourceSnapshot,
+  tracker: DisposeTracker,
+  label: string,
+): void => {
+  for (const g of snap.geometries) {
+    expect(tracker.geoCounts.get(g) ?? 0, `${label}: BufferGeometry dispose count`).toBe(1);
+  }
+  for (const m of snap.materials) {
+    expect(tracker.matCounts.get(m) ?? 0, `${label}: Material dispose count`).toBe(1);
+  }
+  for (const t of snap.textures) {
+    expect(tracker.texCounts.get(t) ?? 0, `${label}: Texture dispose count`).toBe(1);
+  }
+};
+
+const makeWorldWithHouseCard = (): World => {
+  const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+  world.things.list.push({
+    id: "house_card.0",
+    kind: "house_card",
+    where: "table",
+    heldBy: null,
+    p: [0.055, TABLE.feltY, 0.29],
+    q: [0, 0, 0, 1],
+    v: [0, 0, 0],
+    w: [0, 0, 0],
+    asleep: true,
+    owner: "You",
+    data: {},
+  });
+  return world;
+};
+
+describe("Shop Pass 15: GPU resource disposal audit", () => {
+  const originalDocument = globalThis.document;
+  let tracker: DisposeTracker;
+
+  beforeEach(() => {
+    // Provide a lightweight mock document so all 5 textured props (tonic, extinguisher,
+    // whiskey_bottle, beer, dice) and the house card construct real THREE.CanvasTextures.
+    (globalThis as unknown as { document: unknown }).document = {
+      createElement: (tag: string) => (tag === "canvas" ? makeMockCanvas() : {}),
+    };
+    tracker = trackDisposals();
+  });
+
+  afterEach(() => {
+    tracker.restore();
+    (globalThis as unknown as { document: unknown }).document = originalDocument;
+  });
+
+  it("releases 100% of BufferGeometries, Materials, and CanvasTextures/DataTextures for all 18 3D props", () => {
+    const texturedPropIds = new Set(["tonic", "extinguisher", "whiskey_bottle", "beer", "dice"]);
+
+    for (const item of SHOP_ITEMS) {
+      const prop = buildShopPropMesh(item.id);
+      expect(prop.name).toBe(`shop.prop.${item.id}`);
+
+      const snap = collectResources(prop);
+      expect(snap.geometries.size, `${item.id} geometries`).toBeGreaterThan(0);
+      expect(snap.materials.size, `${item.id} materials`).toBeGreaterThan(0);
+      if (texturedPropIds.has(item.id)) {
+        expect(snap.textures.size, `${item.id} CanvasTexture`).toBeGreaterThan(0);
+      }
+
+      disposeObject3D(prop);
+      assertAllDisposedOnce(snap, tracker, item.id);
+    }
+
+    // Also verify DataTexture + non-map texture slots (e.g. normalMap/roughnessMap) are disposed.
+    const dataTex = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+    const roughTex = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1);
+    const mat = new THREE.MeshStandardMaterial({ normalMap: dataTex, roughnessMap: roughTex });
+    const geo = new THREE.BoxGeometry(0.01, 0.01, 0.01);
+    const mesh = new THREE.Mesh(geo, mat);
+    const snap = collectResources(mesh);
+    expect(snap.textures.size).toBe(2);
+    disposeObject3D(mesh);
+    assertAllDisposedOnce(snap, tracker, "DataTexture slots");
+  });
+
+  it("idempotently disposes 100% of house card and active prop GPU resources on teardown", () => {
+    const stage = makeStage("film");
+    const standIn = new THREE.Group();
+    standIn.name = "every house_card";
+    stage.root.add(standIn);
+
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h),
+    });
+    const engine = createShopEngine({ config });
+    const world = makeWorldWithHouseCard();
+    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 10 + i }));
+
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(standIn.visible).toBe(false);
+
+    const snap = collectResources(drawer.group);
+    // House card has 1 BoxGeometry, 2 Materials (edge + face), 1 CanvasTexture;
+    // plus all 18 props' geometries, materials, and 5 CanvasTextures.
+    expect(snap.geometries.size).toBeGreaterThanOrEqual(19);
+    expect(snap.materials.size).toBeGreaterThanOrEqual(20);
+    expect(snap.textures.size).toBeGreaterThanOrEqual(6);
+
+    drawer.dispose();
+    assertAllDisposedOnce(snap, tracker, "teardown");
+    expect(stage.root.children).not.toContain(drawer.group);
+    expect(drawer.group.children.length).toBe(0);
+    expect(standIn.visible).toBe(true);
+
+    // Second and third dispose() calls + post-dispose draw() must be strictly idempotent no-ops.
+    drawer.dispose();
+    drawer.dispose();
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    assertAllDisposedOnce(snap, tracker, "idempotent teardown");
+    expect(drawer.activePropsGroup.children.length).toBe(0);
+  });
+
+  it("releases 100% of removed prop GPU resources on prop toggle, removal, and re-mount", () => {
+    const stage = makeStage("film");
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h),
+    });
+    const engine = createShopEngine({ config });
+    const world = makeWorldWithHouseCard();
+
+    // Mount all 18 props.
+    const allBought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 100 + i }));
+    world.shop.bought = [...allBought];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(18);
+
+    const keptMeshes = drawer.activePropsGroup.children.slice(0, 9);
+    const removedMeshes = drawer.activePropsGroup.children.slice(9);
+    const keptSnaps = keptMeshes.map((m) => collectResources(m));
+    const removedSnaps = removedMeshes.map((m) => collectResources(m));
+
+    // Remove the last 9 props.
+    world.shop.bought = allBought.slice(0, 9);
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(9);
+
+    // Every removed prop's resources must be disposed exactly once; kept props untouched.
+    removedSnaps.forEach((s, i) => assertAllDisposedOnce(s, tracker, `removed[${i}]`));
+    for (const s of keptSnaps) {
+      for (const g of s.geometries) expect(tracker.geoCounts.get(g) ?? 0).toBe(0);
+      for (const m of s.materials) expect(tracker.matCounts.get(m) ?? 0).toBe(0);
+      for (const t of s.textures) expect(tracker.texCounts.get(t) ?? 0).toBe(0);
+    }
+    expect(drawer.activePropsGroup.children).toEqual(keptMeshes);
+
+    // Clear all remaining props (e.g. new night).
+    world.shop.bought = [];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(0);
+    keptSnaps.forEach((s, i) => assertAllDisposedOnce(s, tracker, `cleared[${i}]`));
+
+    // Re-mount all 18 props cleanly and then dispose the entire drawer.
+    world.shop.bought = [...allBought];
+    drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(18);
+    const remountSnap = collectResources(drawer.group);
+
+    drawer.dispose();
+    assertAllDisposedOnce(remountSnap, tracker, "remount teardown");
+  });
+
+  it("releases 100% of GPU resources across consecutive rough <-> film rebuilds", async () => {
+    const sys = shopSystem({ config });
+    const ctx = makeCtx();
+    const world = makeWorldWithHouseCard();
+    sys.init(world, ctx);
+    world.shop.bought = SHOP_ITEMS.map((item, i) => ({ uid: `bought.${i + 1}`, item: item.id, tick: 200 + i }));
+
+    const tiers: Stage["tier"][] = ["rough", "film", "rough", "film"];
+    const stage = makeStage("rough");
+    let prevSnap: ResourceSnapshot | null = null;
+
+    for (let i = 0; i < tiers.length; i++) {
+      (stage as { tier: Stage["tier"] }).tier = tiers[i];
+      await sys.build!(stage, ctx);
+
+      // Previous build's GPU resources must be 100% disposed before the new tier draws.
+      if (prevSnap) {
+        assertAllDisposedOnce(prevSnap, tracker, `rebuild before ${tiers[i]}#${i}`);
+      }
+
+      // Only one shop.scene group may exist on stage.root at any time.
+      const shopGroups = stage.root.children.filter((c) => c.name === "shop.scene");
+      expect(shopGroups.length).toBe(1);
+
+      sys.draw!(world, makeFrame());
+      const curGroup = shopGroups[0];
+      const activeProps = curGroup.getObjectByName("shop.active.props") as THREE.Group;
+      expect(activeProps.children.length).toBe(18);
+
+      prevSnap = collectResources(curGroup);
+      expect(prevSnap.textures.size).toBeGreaterThanOrEqual(6);
+    }
+
+    // Final teardown via shopSystem.dispose() (idempotent).
+    sys.dispose();
+    sys.dispose();
+    expect(prevSnap).not.toBeNull();
+    assertAllDisposedOnce(prevSnap!, tracker, "final film teardown");
+    expect(stage.root.children.filter((c) => c.name === "shop.scene").length).toBe(0);
+  });
+});
+
+describe("Shop Pass 15: 18-item purchase-to-felt-to-persist round-trip", () => {
+  const originalDocument = globalThis.document;
+  let tracker: DisposeTracker;
+
+  beforeEach(() => {
+    (globalThis as unknown as { document: unknown }).document = {
+      createElement: (tag: string) => (tag === "canvas" ? makeMockCanvas() : {}),
+    };
+    tracker = trackDisposals();
+  });
+
+  afterEach(() => {
+    tracker.restore();
+    (globalThis as unknown as { document: unknown }).document = originalDocument;
+  });
+
+  it("rejects short, pot-only, non-detail, and duplicate same-tick purchases cleanly", () => {
+    // 1) Short bankroll + pot-only money: potDollars must NEVER be spendable.
+    const shortEngine = createShopEngine({
+      config,
+      wallet: { looseStacks: 0, rolls: 0, potDollars: 250 },
+    });
+    const notDetail = shortEngine.tapBuy();
+    expect(notDetail.menu.blockedReason).toBe("not_in_detail_view");
+    expect(notDetail.order).toBeNull();
+
+    shortEngine.tapTile("lighter");
+    const shortBuy = shortEngine.tapBuy();
+    expect(shortBuy.menu.blockedReason).toBe("insufficient_funds");
+    expect(shortBuy.payment).toBeNull();
+    expect(shortBuy.order).toBeNull();
+    expect(shortEngine.wallet.potDollars).toBe(250);
+    expect(shortEngine.raisedEvents.some((e) => e.event === "buy.short")).toBe(true);
+
+    // 2) Duplicate buy press when bankroll covers only 1 unit: second tap is rejected immediately.
+    const oneItemEngine = createShopEngine({
+      config,
+      wallet: { looseStacks: 1, rolls: 0, potDollars: 100 }, // $10 non-pot
+    });
+    const first = oneItemEngine.buyDirect("lighter"); // $10
+    expect(first.order).not.toBeNull();
+    expect(oneItemEngine.availableDollars).toBe(0);
+
+    const second = oneItemEngine.tapBuy();
+    expect(second.menu.blockedReason).toBe("insufficient_funds");
+    expect(second.order).toBeNull();
+    expect(oneItemEngine.buying.queue.length).toBe(1);
+
+    // 3) Duplicate shop.buy:<id> press in the same tick via shopSystem.step is deduplicated.
+    const sys = shopSystem({ config });
+    const world = makeWorldWithHouseCard();
+    sys.init(world, makeCtx());
+    world.hands.presses = ["shop.buy:lighter"];
+    sys.step(world, emptyInputs(["shop.buy:lighter", "shop.buy:lighter"]), 1, makeCtx());
+    expect(sys.engine().buying.queue.length).toBe(1);
+    sys.dispose();
+  });
+
+  it("buys all 18 items, decrements bankroll accurately, mounts exact 3D props on ACTIVE_PROP_SLOTS, and survives serialize/deserialize without duplicating meshes or shifting slots", () => {
+    const totalPrice = SHOP_ITEMS.reduce((sum, item) => sum + item.price, 0);
+    expect(totalPrice).toBe(390);
+
+    // Start with $400 non-pot (15 loose stacks + 5 rolls) and $120 potDollars (untouchable).
+    const initialNonPot = 400;
+    const initialPot = 120;
+    const engine = createShopEngine({
+      config,
+      wallet: { looseStacks: 15, rolls: 5, potDollars: initialPot },
+    });
+    expect(engine.availableDollars).toBe(initialNonPot);
+
+    const world = makeWorldWithHouseCard();
+    const stage = makeStage("film");
+    const drawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h),
+    });
+
+    const serveTicks =
+      secondsToTicks(REACH_UNDER_SECONDS, config) +
+      secondsToTicks(SLIDE_ACROSS_SECONDS, config) +
+      2;
+
+    let expectedBankroll = initialNonPot;
+
+    SHOP_ITEMS.forEach((item, idx) => {
+      engine.tapCategory(item.category);
+      engine.tapTile(item.id);
+      const outcome = engine.tapBuy();
+      expect(outcome.order, `order for ${item.id}`).not.toBeNull();
+      expect(outcome.payment?.ok, `payment for ${item.id}`).toBe(true);
+
+      expectedBankroll -= item.price;
+      // Available dollars reflects unpaid order immediately, with zero double-deduction after payment.
+      expect(engine.availableDollars, `availableDollars queued for ${item.id}`).toBe(expectedBankroll);
+
+      const { delivered } = engine.advanceTicks(serveTicks);
+      expect(delivered.length, `delivered for ${item.id}`).toBe(1);
+      expect(delivered[0].itemId).toBe(item.id);
+      expect(engine.availableDollars, `availableDollars delivered for ${item.id}`).toBe(expectedBankroll);
+      expect(engine.wallet.potDollars).toBe(initialPot);
+
+      engine.syncWorld(world);
+      expect(world.shop.bought.length).toBe(idx + 1);
+      expect(world.shop.bought[idx].item).toBe(item.id);
+
+      drawer.draw(world, makeFrame(), engine.menu, engine.availableDollars);
+      expect(drawer.activePropsGroup.children.length).toBe(idx + 1);
+
+      const mounted = drawer.activePropsGroup.children[idx];
+      const slot = ACTIVE_PROP_SLOTS[idx];
+      expect(mounted.name).toBe(`shop.prop.${item.id}`);
+      expect(mounted.position.x).toBeCloseTo(slot.x, 6);
+      expect(mounted.position.y).toBeCloseTo(TABLE.feltY, 6);
+      expect(mounted.position.z).toBeCloseTo(slot.z, 6);
+      expect(mounted.rotation.y).toBeCloseTo(slot.yaw, 6);
+    });
+
+    expect(expectedBankroll).toBe(initialNonPot - totalPrice); // $10 remaining
+    expect(engine.availableDollars).toBe(10);
+    expect(world.shop.bought.length).toBe(18);
+
+    // Snapshot all 18 mounted meshes and their exact slot transforms prior to serialize/deserialize.
+    const preRefs = [...drawer.activePropsGroup.children];
+    const prePoseSnapshot = preRefs.map((m) => ({
+      name: m.name,
+      x: m.position.x,
+      y: m.position.y,
+      z: m.position.z,
+      yaw: m.rotation.y,
+    }));
+
+    // Round-trip World state through JSON.stringify -> JSON.parse.
+    const serialized = JSON.stringify(world);
+    const restoredWorld = JSON.parse(serialized) as World;
+    expect(restoredWorld.shop.bought).toEqual(world.shop.bought);
+
+    // 1) Drawing restored state on the live drawer must NOT duplicate meshes, rebuild, or shift slots.
+    const preDisposeCount = tracker.geoCounts.size + tracker.matCounts.size + tracker.texCounts.size;
+    drawer.draw(restoredWorld, makeFrame(), engine.menu, engine.availableDollars);
+    expect(drawer.activePropsGroup.children.length).toBe(18);
+    expect(drawer.activePropsGroup.children).toEqual(preRefs);
+    expect(tracker.geoCounts.size + tracker.matCounts.size + tracker.texCounts.size).toBe(preDisposeCount);
+
+    // 2) Rebuilding a fresh drawer from the deserialized World must mount the exact same 18 props
+    //    on the exact same ACTIVE_PROP_SLOTS with zero duplicates and zero slot drift.
+    const firstDrawerSnap = collectResources(drawer.group);
+    drawer.dispose();
+    assertAllDisposedOnce(firstDrawerSnap, tracker, "pre-reload drawer");
+
+    const reloadedDrawer = buildShopScene(stage, makeCtx(), {
+      createCanvas: (w, h) => makeMockCanvas(w, h),
+    });
+    reloadedDrawer.draw(restoredWorld, makeFrame(), engine.menu, engine.availableDollars);
+    expect(reloadedDrawer.activePropsGroup.children.length).toBe(18);
+
+    const postPoseSnapshot = reloadedDrawer.activePropsGroup.children.map((m) => ({
+      name: m.name,
+      x: m.position.x,
+      y: m.position.y,
+      z: m.position.z,
+      yaw: m.rotation.y,
+    }));
+    expect(postPoseSnapshot).toEqual(prePoseSnapshot);
+
+    const reloadedSnap = collectResources(reloadedDrawer.group);
+    reloadedDrawer.dispose();
+    assertAllDisposedOnce(reloadedSnap, tracker, "reloaded drawer");
+  });
+});

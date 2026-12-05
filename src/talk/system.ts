@@ -28,6 +28,10 @@ export interface TalkJoinOptions {
    * reads how long the siren sounds from it (kit/addenda/014, section 3.5). Left out: no siren starts.
    */
   soundingSpan?: TalkOptions["soundingSpan"];
+  /** Talk condition `sal=bald` from the live ShopEngine (Phase 6). */
+  salBald?: () => boolean;
+  /** Talk condition `donnie_mustache=whole` from the live ShopEngine (Phase 6). */
+  donnieMustacheWhole?: () => boolean;
 }
 
 export interface TalkJoin {
@@ -104,6 +108,8 @@ export const talkJoin = (options: TalkJoinOptions = {}): TalkJoin => {
         // The picked rows of a review piece are for a take alone: a live night never has them.
         picks: world.mode === "capture" ? options.picks : undefined,
         soundingSpan: options.soundingSpan,
+        salBald: options.salBald,
+        donnieMustacheWhole: options.donnieMustacheWhole,
       });
       return talk;
     },

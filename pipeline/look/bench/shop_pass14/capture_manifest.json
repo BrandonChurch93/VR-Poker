@@ -1,0 +1,117 @@
+{
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 33,
+  "width": 1280,
+  "height": 720,
+  "tiers": {
+    "film": {
+      "tier": "film",
+      "samples": 16,
+      "loadSeconds": 7.14,
+      "errors": [],
+      "shots": [
+        {
+          "name": "detail_afford_buy",
+          "label": "1. Detail View Affordable ($100) — detailFocus: \"buy\"",
+          "file": "raw/detail_afford_buy_film.png",
+          "drawSeconds": 8.94,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "detail_afford_back",
+          "label": "2. Detail View Affordable ($100) — detailFocus: \"back\"",
+          "file": "raw/detail_afford_back_film.png",
+          "drawSeconds": 6.56,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "detail_short_buy",
+          "label": "3. Detail View SHORT ($20) — detailFocus: \"buy\"",
+          "file": "raw/detail_short_buy_film.png",
+          "drawSeconds": 6.59,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "detail_short_back",
+          "label": "4. Detail View SHORT ($20) — detailFocus: \"back\"",
+          "file": "raw/detail_short_back_film.png",
+          "drawSeconds": 6.52,
+          "stats": {
+            "calls": 2757,
+            "triangles": 5950450,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 71,
+            "textures": 15,
+            "programs": 18,
+            "perSample": {
+              "calls": 171.25,
+              "triangles": 371901
+            }
+          }
+        },
+        {
+          "name": "room_v1_active_props",
+          "label": "5. room.v1 — All 18 Active 3D Props Seated on Felt (ACTIVE_PROP_SLOTS)",
+          "file": "raw/room_v1_active_props_film.png",
+          "drawSeconds": 13.61,
+          "stats": {
+            "calls": 5625,
+            "triangles": 6394434,
+            "points": 0,
+            "lines": 0,
+            "samples": 16,
+            "geometries": 150,
+            "textures": 23,
+            "programs": 23,
+            "perSample": {
+              "calls": 350.5,
+              "triangles": 399650
+            }
+          }
+        }
+      ]
+    }
+  }
+}

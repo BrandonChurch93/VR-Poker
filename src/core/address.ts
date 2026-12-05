@@ -151,7 +151,7 @@ export const readAddress = (search: string, known: Known): Address => {
   const gagGiven = params.get("gag");
   if (gagGiven !== null) {
     const used = nearestName(gagGiven, known.gags, "");
-    if (used === "") notes.push(`VR Poker: gag=${gagGiven} is not usable (the gags come in Phase 6); no gag is played.`);
+    if (used === "") notes.push(`VR Poker: gag=${gagGiven} is no gag of the shop; no gag is played.`);
     else {
       if (used !== gagGiven) repaired("gag", gagGiven, used);
       gag = used;

@@ -560,11 +560,130 @@ export interface UiSlice {
   hold: { item: "setSeat" | "leave"; fromTick: number } | null;
 }
 
-/** world.shop, owned by src/shop (Phase 6; empty until then). */
+/** One spend emitted by the shop for the game's `spend` input (src/game/game.ts:1112; kit/13-SHOP.md:39-40). */
+export interface ShopSpend {
+  stacks: number;
+  to: "house" | ManName;
+  what: string;
+}
+
+/**
+ * The face of the house card as it is drawn. A drawing reads the world alone (a take holds nothing else), so
+ * everything the card shows is here: the tab, the grid or one thing's big view, what is pointed at, and the
+ * money that can be spent (what the prices are checked against).
+ */
+/**
+ * The thing Sal is serving now (kit/13-SHOP.md, section 4): he takes the price, reaches under his side, slides it
+ * across. The one active serve (the lead's ruling B357). The table's system reads it: nothing is on the felt while
+ * he reaches under; at `sliding` the table makes the thing under the id `uid` and carries it to a clear place over
+ * shop.slideAcrossSeconds. Sal's scene keys his arm on the same row.
+ */
+export interface ShopServe {
+  /** The order's name, `bought.<n>`: the same in `orders` before and in `bought` after, and the id of the thing made. */
+  uid: string;
+  item: string;
+  phase: "taking_payment" | "reaching_under" | "sliding";
+  /** The tick the phase began. */
+  since: number;
+}
+/** An order that waits for Sal: Buy was pressed at `tick` and he has not begun to serve it. */
+export interface ShopOrder {
+  uid: string;
+  item: string;
+  tick: number;
+}
+/** A thing bought tonight: its order's name, what it is and the tick its slide ended. */
+export interface ShopBought {
+  uid: string;
+  item: string;
+  tick: number;
+}
+/** The flare that burns, or whose smoke still hangs (kit/13-SHOP.md, section 5: "Red light and smoke fill the room"). */
+export interface ShopFlare {
+  /** The tick of the first state in which it burns. */
+  since: number;
+  /** The tick it goes out: burnt down after shop.flareBurnSeconds, or put out before. */
+  until: number;
+  /** Which of tonight's bought things the flare is, from 0: where it lies follows from it. */
+  slot: number;
+}
+/** What the shop's things have left on one man. Each is the tick it lasts until, or null when it is not on him.
+ *  A man's unit draws it; the shop only says so (kit/13-SHOP.md, section 7: "No one is hurt"). */
+export interface ShopManMarks {
+  /** Frosted white by the extinguisher, for shop.frostThawSeconds. */
+  frostUntil: number | null;
+  /** Sooted by the fire ball, for shop.sootFadeSeconds. */
+  sootUntil: number | null;
+  /** Wet from a drink, for shop.dryOffSeconds. */
+  wetUntil: number | null;
+}
+/** The men's hair tonight (kit/13-SHOP.md, section 5: the clippers and the tonic). It is whole again the next night. */
+export interface ShopHair {
+  salBald: boolean;
+  salSidesCut: boolean;
+  salNewHairCut: boolean;
+  donnieMulletCut: boolean;
+  donnieMustacheWhole: boolean;
+  vinceHairCut: boolean;
+}
+/** A print the camera made: taken at `tick`, its picture is there from `developedAt`; `subject` is the man in the middle of the frame, or null. */
+export interface ShopPrint {
+  id: string;
+  tick: number;
+  developedAt: number;
+  subject: ManName | null;
+}
+/** The extinguisher's blast: since the tick the handle was squeezed, until the tick it was let go (null while it is held). */
+export interface ShopBlast {
+  since: number;
+  until: number | null;
+}
+export interface ShopCardFace {
+  view: "grid" | "detail";
+  category: string;
+  selected: string | null;
+  hovered: string | null;
+  focus: "buy" | "back" | null;
+  /** The player's money on the table that is not in the pot, less orders not yet paid for, in dollars. */
+  dollars: number;
+}
+
+/** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
   cardOpen: boolean;
-  /** Item ids bought this night, in order, each with the tick. */
-  bought: { item: string; tick: number }[];
+  card: ShopCardFace;
+  /** The things bought this night, in order: each with its order's name and the tick its slide ended. */
+  bought: ShopBought[];
+  /** The orders that wait for Sal, oldest first. With `serve` and `bought` a take holds every order of the night. */
+  orders: ShopOrder[];
+  /** The ids of the things the shop's rule shop.maxLooseOfAKind sends away THIS tick; the table takes them away. Emptied every tick. */
+  gone: string[];
+  /** Spends raised by the shop on this tick, consumed by src/game on the next tick. */
+  spends: ShopSpend[];
+  /** Current temper step for each man, read by each man's scene to update world.men.<man>.temper (CONTRACT.md:18). */
+  temper: Record<ManName, number>;
+  /** True while Vince is dodging/blocking every reach toward him for the rest of this hand (kit/13-SHOP.md:104). */
+  vinceDodging: boolean;
+  /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */
+  boomboxPlaying: boolean;
+  /** The one serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
+  serve: ShopServe | null;
+  /** The struck flare, kept until its smoke has cleared, or null. */
+  flare: ShopFlare | null;
+  /** What the things have left on each man: frost, soot, wet. */
+  marks: Record<ManName, ShopManMarks>;
+  /** The men's hair tonight. */
+  hair: ShopHair;
+  /** True while the lighter's flame is up. */
+  lighterLit: boolean;
+  /** The extinguisher's blast, kept three seconds past its end while the cloud clears, or null. */
+  blast: ShopBlast | null;
+  /** The tick of the camera's last flash tonight, or null. */
+  flashTick: number | null;
+  /** The tick of the last bang tonight (firecrackers, the bottle rocket), or null. */
+  bangTick: number | null;
+  /** The camera's prints that are kept, oldest first (at most shop.printsKept). */
+  prints: ShopPrint[];
 }
 
 export interface World {
@@ -599,7 +718,7 @@ export const SLICE_OWNER: Record<SliceName, string> = {
 
 // ---- (c) a system ----
 /** The fixed order systems step in, every tick. A slot may hold several systems; inside a slot they step in the order they were registered. */
-export const SYSTEM_ORDER = ["inputs", "hands", "things", "moves", "game", "men", "room", "talk", "sound", "ui"] as const;
+export const SYSTEM_ORDER = ["inputs", "hands", "things", "moves", "game", "men", "room", "shop", "talk", "sound", "ui"] as const;
 export type SystemSlot = (typeof SYSTEM_ORDER)[number];
 
 /** Everything a system is given besides the world and the inputs. Nothing else may be read: no wall clock, no Math.random, no storage. */
@@ -746,7 +865,30 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
     talk: { started: [], speaking: [], coming: [], said: 0, memory: { nightsPlayed: 0, lastNightBust: false, heard: [] } },
     sound: { events: [] },
     ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
-    shop: { cardOpen: false, bought: [] },
+    shop: {
+      cardOpen: false,
+      card: { view: "grid", category: String(c.shop.categories[0] ?? ""), selected: null, hovered: null, focus: null, dollars: 0 },
+      bought: [],
+      orders: [],
+      gone: [],
+      spends: [],
+      temper: { Sal: 0, Vince: 0, Donnie: 0 },
+      vinceDodging: false,
+      boomboxPlaying: false,
+      serve: null,
+      flare: null,
+      marks: {
+        Sal: { frostUntil: null, sootUntil: null, wetUntil: null },
+        Vince: { frostUntil: null, sootUntil: null, wetUntil: null },
+        Donnie: { frostUntil: null, sootUntil: null, wetUntil: null },
+      },
+      hair: { salBald: true, salSidesCut: false, salNewHairCut: false, donnieMulletCut: false, donnieMustacheWhole: true, vinceHairCut: false },
+      lighterLit: false,
+      blast: null,
+      flashTick: null,
+      bangTick: null,
+      prints: [],
+    },
   };
 };
 
