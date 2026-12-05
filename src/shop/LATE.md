@@ -203,6 +203,32 @@ than one cause; every line with its times is in `late.md`.
 Not ruled, and not changed by this builder: whether `buy.short` and the `temper.*` events go ahead, and whether a
 man's own answer may start before the rest of the general exchange of the same use.
 
+## MEASURED after the shop's events went through the game (B381, point 3; B407): what moved
+
+From the clean commit `7511cb53a53ba9d6ba34844601a983fc3bf4c8f3` (0 changed files), by the same tool; the table of
+all 98 is `pipeline/look/bench/shop_pass37/late.md`. Beside `f4a8ab12` (`shop_pass36`), row by row:
+
+| | `f4a8ab12` | `7511cb53` |
+|---|---|---|
+| answered | 98 of 98 | 98 of 98 |
+| median | 2.00 s | 2.00 s |
+| longest | 17.02 s | 17.02 s |
+| within 2 s | 62 | 58 |
+| within 5 s | 91 | 91 |
+| over 10 s | 4 | 4 |
+
+- The tick the shop raises each event on: the same in all 98.
+- 86 answers start on the same tick as before.
+- 9 start one tick later (0.02 s, or 0.01 s as rounded): `use.tonic.grow.vince`, `hands.pat.vince`,
+  `hands.hair.vince`, `hands.cards.sal`, `hands.cards.vince`, `hands.cards.donnie`, `temper.sal.2`,
+  `temper.vince.2`, `temper.sal.3`. The talk hears the event one tick after the press. `temper.vince.2` goes
+  from 2.00 s to 2.02 s and so leaves the count "within 2 s".
+- 3 start 90 ticks (1.50 s) later, 2.00 s to 3.50 s: `hands.drink.sal`, `hands.drink.vince`,
+  `hands.peanut.vince`. In each, G1.01 (Sal's line on the card, level 2) is being said until tick 470; before, the
+  answer started on tick 470; now Sal's call A1.01 (level 1) starts on tick 470 and is said to tick 542, and the
+  answer starts at tick 560. Why the call is now in front on that tick: UNKNOWN to this builder, not traced.
+- No answer's first line changed, and no answer starts earlier.
+
 ## A first line that lands "cuts in", outside the shop's moments (B369, point 5): MEASURED, nothing changed
 
 The same is seen outside the shop. One example, with the talk's bench (`createBench`, seed 3, a second night,
