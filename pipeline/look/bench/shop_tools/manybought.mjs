@@ -43,6 +43,11 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // (two dice, three darts: 21 things with the take's own) on the felt, at places of the tool's own, by writing them
 // into the take's rows of things. They are not placed by the table: for the draws' count of 21 things, all of them
 // in the seat's view. The count is then taken a third way too: by a camera that looks at the ceiling (no thing in view).
+// --one-still off|on: the page is opened with `?shopOneStill=<word>`, the one shape in the frame for the resting plain
+// bought things (src/shop/roughthing.ts, B930 point 7). Without it the page reads the setting of that file. The one
+// shape is counted with the bought things (it is theirs), and written as `oneStillShape`.
+const ONE_STILL = a.flag("one-still", "");
+if (ONE_STILL && !["off", "on"].includes(ONE_STILL)) { console.error("manybought.mjs: --one-still is off or on"); process.exit(2); }
 const ONE_SHADOW = a.flag("one-shadow", "");
 if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const LAMP_OUT = a.has("lamp-out");
@@ -67,7 +72,7 @@ const SIZE = Object.fromEntries([...kindsText.matchAll(/^  (\w+): k\("[^"]*", "[
 const FELT_Y = cfg.seat.tableHeightM;
 if (ONE_OF_EACH && (Object.keys(BOUGHT).length !== 18 || Object.values(BOUGHT).some((b) => !SIZE[b.kind]))) { console.error("manybought.mjs: could not read the eighteen and their sizes from src/scenes/table/kinds.ts"); process.exit(2); }
 
-const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: ONE_SHADOW ? { preset, shopOneShadow: ONE_SHADOW } : { preset } });
+const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset, ...(ONE_SHADOW ? { shopOneShadow: ONE_SHADOW } : {}), ...(ONE_STILL ? { shopOneStill: ONE_STILL } : {}) } });
 let code = 0;
 try {
   const made = await page.evaluate(async ({ preset, seed, script, ticks, FRAME, stand }) => {
@@ -130,7 +135,7 @@ try {
           if (!thing && q.userData && typeof q.userData.thing === "string") thing = q.userData.thing;
           if (!item && q.userData && typeof q.userData.item === "string") item = q.userData.item;
         }
-        shapes.push({ o, mask: o.layers.mask, shop: p[0].startsWith("shop."), underThings: p.includes("shop.active.props"), name: o.name, thing, item, tris, casts: !!o.castShadow, seeThrough: [o.material].flat().some((x) => x && x.transparent) });
+        shapes.push({ o, mask: o.layers.mask, shop: p[0].startsWith("shop."), underThings: p.includes("shop.active.props") || o.name === "shop.things.still", name: o.name, thing, item, tris, casts: !!o.castShadow, seeThrough: [o.material].flat().some((x) => x && x.transparent) });
       }
       for (const c of o.children) walk(c, p, here);
     };
@@ -170,12 +175,15 @@ try {
     v.still("room.v1", FRAME);
     const one = mine.find((s) => s.name === "shop.things.shadow");
     const oneShadowShape = one ? { things: one.o.userData.things, triangles: one.o.userData.triangles, made: one.o.userData.made, layersMask: one.mask, visible: one.o.visible } : null;
+    const still = mine.find((s) => s.name === "shop.things.still");
+    const oneStillShape = still ? { things: still.o.userData.things, corners: still.o.geometry.attributes.position?.count ?? 0, triangles: still.o.userData.triangles, made: still.o.userData.made, casts: still.casts, visible: still.o.visible } : null;
     const castingByThemselves = mine.filter((s) => s.underThings && s.casts).length;
     const models = [...new Set(mine.filter((s) => s.underThings).map((s) => s.thing))];
     return {
       wholeFrame: whole,
       shopWithNoThingInView: shopUp,
       oneShadowShape,
+      oneStillShape,
       shapesOfBoughtThingsCastingByThemselves: castingByThemselves,
       shop: { draws: shopAlone.draws, triangles: shopAlone.triangles, inShadowPass: shopAlone.draws - shopNoShadow.draws, withoutShadow: shopNoShadow.draws },
       boughtThingsAlone: thingsAlone,
@@ -188,7 +196,7 @@ try {
   const refused = await page.evaluate(() => (window.vrPokerWorld?.shop?.refusedPresses ? window.vrPokerWorld.shop.refusedPresses() : null)).catch(() => null);
   const png = join(outDir, `${NAME}_seat_${tier}.png`);
   writeFileSync(png, pngOf(dataUrl));
-  const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, tick: made.tick, takeSha256, asked: things, refused, oneShadowAsked: ONE_SHADOW || "(the flag of src/shop/roughthing.ts)", lamp: made.lamp, stoodByTheTool: made.stood, ...counted };
+  const record = { commit: fullCommit(), what: "several bought things in the room at once, from the seat", tier, format, seed: cfg.seed, preset, script, frame: FRAME, tick: made.tick, takeSha256, asked: things, refused, oneShadowAsked: ONE_SHADOW || "(the flag of src/shop/roughthing.ts)", oneStillAsked: ONE_STILL || "(the flag of src/shop/roughthing.ts)", lamp: made.lamp, stoodByTheTool: made.stood, ...counted };
   writeRecord(png, record);
   if (AIM_AT) {
     const camera = { place: EYE, aim: AIM_AT, fov: AIM_FOV };
@@ -205,7 +213,7 @@ try {
   writeRecord(json, { commit: record.commit, what: record.what, tier, preset, frame: FRAME, takeSha256 });
   console.log(`${png}  commit ${record.commit}`);
   console.log(`asked ${things.length} buys (${things.join(", ")}); frame ${FRAME}; things of the shop seen: ${counted.thingsSeen} (${counted.things.map((t) => t.item).join(", ")})`);
-  console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles; lamp ${JSON.stringify(made.lamp)}; stood by the tool ${made.stood.length}; one shadow shape ${JSON.stringify(counted.oneShadowShape)}; shapes of bought things casting by themselves ${counted.shapesOfBoughtThingsCastingByThemselves}; the shop with no thing in view ${counted.shopWithNoThingInView.draws} draws`);
+  console.log(`whole frame ${counted.wholeFrame.draws} draws, ${counted.wholeFrame.triangles} triangles; lamp ${JSON.stringify(made.lamp)}; stood by the tool ${made.stood.length}; one shadow shape ${JSON.stringify(counted.oneShadowShape)}; one still shape ${JSON.stringify(counted.oneStillShape)}; shapes of bought things casting by themselves ${counted.shapesOfBoughtThingsCastingByThemselves}; the shop with no thing in view ${counted.shopWithNoThingInView.draws} draws`);
   console.log(`the shop alone ${counted.shop.draws} draws (${counted.shop.inShadowPass} of them in the lamp's shadow pass; ${counted.shop.withoutShadow} without), ${counted.shop.triangles} triangles; its bought things alone ${counted.boughtThingsAlone.draws} draws`);
   for (const t of counted.things) console.log(`  ${t.item} (${t.thing}): shapes ${t.shapes}, casting ${t.casting}, see-through ${t.seeThrough}, triangles ${t.triangles}; alone ${t.draws} draws (main pass ${t.mainPass}, shadow pass ${t.inShadowPass}); at ${t.at.join(", ")}`);
 } catch (e) {
