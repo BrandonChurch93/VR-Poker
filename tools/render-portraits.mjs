@@ -272,12 +272,12 @@ window.renderMan = async (name) => {
     renderAt();
   }
   let sil = measureHeadSilhouette();
-  if (sil.headFrac > 0.05 && sil.headFrac < 0.56) {
-    dist *= sil.headFrac / 0.57;
-    renderAt();
-    sil = measureHeadSilhouette();
-  }
-  for (let iter = 0; iter < 2; iter++) {
+  for (let iter = 0; iter < 3; iter++) {
+    if (sil.headFrac > 0.05 && sil.headFrac < 0.57) {
+      dist *= sil.headFrac / 0.585;
+      renderAt();
+      sil = measureHeadSilhouette();
+    }
     const viewH = 2 * dist * Math.tan(halfFovRad);
     const wantTopY = 44;
     lookY += ((wantTopY - sil.topY) / 512) * viewH;
