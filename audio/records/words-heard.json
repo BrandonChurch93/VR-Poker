@@ -15700,6 +15700,110 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:23 AM MT",
    "file": "out/work/sound/rest-cuts/A9.09.take1/A9.09.wav"
+  },
+  "5a055ad2450e935a2f41fbf1e4df8cfd685c0314d1b64323f5efca2d6f353477:small.en": {
+   "text": "New guide checks!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.863
+    },
+    {
+     "w": "guide",
+     "start": 0.42,
+     "end": 0.66,
+     "p": 0.535
+    },
+    {
+     "w": "checks!",
+     "start": 0.66,
+     "end": 1.12,
+     "p": 0.952
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "audio/voice/source/B1.01.take1.wav"
+  },
+  "5a055ad2450e935a2f41fbf1e4df8cfd685c0314d1b64323f5efca2d6f353477:medium.en": {
+   "text": "New Guy Checks.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.734
+    },
+    {
+     "w": "Guy",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.573
+    },
+    {
+     "w": "Checks.",
+     "start": 0.68,
+     "end": 1.06,
+     "p": 0.756
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "audio/voice/source/B1.01.take1.wav"
+  },
+  "874862dc4570a73e390332e27f7320bc9a80dc951669947018ad723bee8d80e8:small.en": {
+   "text": "New guide checks.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.838
+    },
+    {
+     "w": "guide",
+     "start": 0.22,
+     "end": 0.46,
+     "p": 0.507
+    },
+    {
+     "w": "checks.",
+     "start": 0.46,
+     "end": 0.9,
+     "p": 0.946
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:23 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.01.take1/B1.01.wav"
+  },
+  "874862dc4570a73e390332e27f7320bc9a80dc951669947018ad723bee8d80e8:medium.en": {
+   "text": "New Guy Checks!",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.801
+    },
+    {
+     "w": "Guy",
+     "start": 0.22,
+     "end": 0.48,
+     "p": 0.663
+    },
+    {
+     "w": "Checks!",
+     "start": 0.48,
+     "end": 0.84,
+     "p": 0.813
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 1:24 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.01.take1/B1.01.wav"
   }
  },
  "rows": {
@@ -20429,6 +20533,71 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 1:23 AM MT"
+  },
+  "B1.01": {
+   "id": "B1.01",
+   "piece": "rest9",
+   "take": "B1.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy checks.",
+   "cut": {
+    "file": "audio/voice/source/B1.01.take1.wav",
+    "start": 0.2,
+    "end": 1.5
+   },
+   "sha256": "874862dc4570a73e",
+   "first": {
+    "model": "small.en",
+    "heard": "New guide checks.",
+    "pass": false,
+    "want": [
+     "new",
+     "guy",
+     "checks"
+    ],
+    "got": [
+     "new",
+     "guide",
+     "checks"
+    ],
+    "missing": [
+     "guy"
+    ],
+    "twice": [],
+    "neighbour": [],
+    "other": [
+     "guide"
+    ],
+    "syllablesLeftOut": []
+   },
+   "second": {
+    "model": "medium.en",
+    "heard": "New Guy Checks!",
+    "pass": true,
+    "want": [
+     "new",
+     "guy",
+     "checks"
+    ],
+    "got": [
+     "new",
+     "guy",
+     "checks"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the second hearing",
+   "when": "Dec 5, 2026, 1:24 AM MT"
   }
  }
 }
