@@ -286,11 +286,13 @@ export const buildTable = (stage: Stage, ctx: Ctx): void => {
     const { texture, widthM, heightM } = rankingCardTexture(stage.tier, ctx.config);
     const box = kindOf("ranking_card").size;
     const shrink = Math.min(box[0] / widthM, box[2] / heightM);
-    const geo = new THREE.PlaneGeometry(box[0], box[2], 8, 10);
+    const pw = widthM * shrink;
+    const ph = heightM * shrink;
+    const geo = new THREE.PlaneGeometry(pw, ph, 8, 10);
     // Subtle physical dog-ear lift on the lower-right corner (+x, -y in PlaneGeometry before -PI/2 X rotation).
     const pos = geo.getAttribute("position");
-    const hw = box[0] / 2;
-    const hh = box[2] / 2;
+    const hw = pw / 2;
+    const hh = ph / 2;
     for (let i = 0; i < pos.count; i++) {
       const vx = pos.getX(i);
       const vy = pos.getY(i);
