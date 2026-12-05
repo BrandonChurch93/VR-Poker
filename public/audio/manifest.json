@@ -7439,6 +7439,69 @@
     ]
    }
   },
+  "A8.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A8.09",
+     "seconds": 2.47,
+     "loop": null,
+     "lufs": -18.1,
+     "peakDb": -2.1,
+     "index": 0,
+     "id": "A8.09",
+     "take": 1,
+     "source": "audio/voice/cuts/A8.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.35
+    },
+    "firstWordAfterSound": 0.05,
+    "words": [
+     {
+      "w": "That's",
+      "start": 0.08,
+      "end": 0.261
+     },
+     {
+      "w": "a",
+      "start": 0.361,
+      "end": 0.382
+     },
+     {
+      "w": "straight.",
+      "start": 0.462,
+      "end": 0.884
+     },
+     {
+      "w": "He's",
+      "start": 1.386,
+      "end": 1.546
+     },
+     {
+      "w": "got",
+      "start": 1.586,
+      "end": 1.707
+     },
+     {
+      "w": "a",
+      "start": 1.767,
+      "end": 1.787
+     },
+     {
+      "w": "straight.",
+      "start": 1.847,
+      "end": 2.269
+     }
+    ]
+   }
+  },
   "A8.11": {
    "kind": "line",
    "pieces": [
@@ -49964,6 +50027,118 @@
       },
       "lufs": -19.1,
       "timing": "public/audio/mp3/voice/A8.07.json"
+     }
+    }
+   },
+   {
+    "id": "A8.09",
+    "piece": "A8.09",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A8.09.wav",
+    "gainDb": 0,
+    "seconds": 2.47,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.35
+     },
+     "firstWordAfterSound": 0.05,
+     "movedBy": {
+      "start": {
+       "w": "straight.",
+       "by": 0.213,
+       "timing": 2.06,
+       "tool": 1.847
+      },
+      "end": {
+       "w": "straight.",
+       "by": 0.056,
+       "timing": 0.94,
+       "tool": 0.884
+      }
+     },
+     "words": [
+      {
+       "w": "That's",
+       "start": 0.08,
+       "end": 0.261
+      },
+      {
+       "w": "a",
+       "start": 0.361,
+       "end": 0.382
+      },
+      {
+       "w": "straight.",
+       "start": 0.462,
+       "end": 0.884
+      },
+      {
+       "w": "He's",
+       "start": 1.386,
+       "end": 1.546
+      },
+      {
+       "w": "got",
+       "start": 1.586,
+       "end": 1.707
+      },
+      {
+       "w": "a",
+       "start": 1.767,
+       "end": 1.787
+      },
+      {
+       "w": "straight.",
+       "start": 1.847,
+       "end": 2.269
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A8.09.ogg",
+      "bytes": 20503,
+      "sha256": "e552fe902cbfee21",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/opus/voice/A8.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A8.09.mp3",
+      "bytes": 20180,
+      "sha256": "f56e09c5538f7eb8",
+      "seconds": 2.47,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 118560 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.470 s on disk against 2.470 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.1 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.3,
+      "timing": "public/audio/mp3/voice/A8.09.json"
      }
     }
    },

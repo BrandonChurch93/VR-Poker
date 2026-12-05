@@ -41062,6 +41062,106 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:17 AM MT",
    "file": "out/work/sound/rest-cuts/A6.15.take1/A6.15.wav"
+  },
+  "ba2779eaf93fd128368f8194e9cbebf1d9f29f2ed61104a52b8d023001144958:small.en": {
+   "text": "That's a straight! He's got a straight!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.897
+    },
+    {
+     "w": "a",
+     "start": 0.44,
+     "end": 0.58,
+     "p": 0.985
+    },
+    {
+     "w": "straight!",
+     "start": 0.58,
+     "end": 0.92,
+     "p": 0.955
+    },
+    {
+     "w": "He's",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.99
+    },
+    {
+     "w": "got",
+     "start": 1.66,
+     "end": 1.8,
+     "p": 0.996
+    },
+    {
+     "w": "a",
+     "start": 1.8,
+     "end": 1.92,
+     "p": 0.989
+    },
+    {
+     "w": "straight!",
+     "start": 1.92,
+     "end": 2.28,
+     "p": 0.989
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:18 AM MT",
+   "file": "audio/voice/source/A8.09.take1.wav"
+  },
+  "58b52158a959028c4e3b24f6a1d21bf60af4b0d35bcd494383fbc8fb2ceaea14:small.en": {
+   "text": "That's a straight! He's got a straight!",
+   "words": [
+    {
+     "w": "That's",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.889
+    },
+    {
+     "w": "a",
+     "start": 0.34,
+     "end": 0.46,
+     "p": 0.988
+    },
+    {
+     "w": "straight!",
+     "start": 0.46,
+     "end": 0.84,
+     "p": 0.938
+    },
+    {
+     "w": "He's",
+     "start": 1.38,
+     "end": 1.56,
+     "p": 0.985
+    },
+    {
+     "w": "got",
+     "start": 1.56,
+     "end": 1.7,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 1.7,
+     "end": 1.84,
+     "p": 0.986
+    },
+    {
+     "w": "straight!",
+     "start": 1.84,
+     "end": 2.16,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:18 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.09.take1/A8.09.wav"
   }
  },
  "rows": {
@@ -56397,6 +56497,56 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:17 AM MT"
+  },
+  "A8.09": {
+   "id": "A8.09",
+   "piece": "rest9",
+   "take": "A8.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "That's a straight. He's got a straight.",
+   "cut": {
+    "file": "audio/voice/source/A8.09.take1.wav",
+    "start": 0.1,
+    "end": 2.57
+   },
+   "sha256": "58b52158a959028c",
+   "first": {
+    "model": "small.en",
+    "heard": "That's a straight! He's got a straight!",
+    "pass": true,
+    "want": [
+     "thats",
+     "a",
+     "straight",
+     "hes",
+     "got",
+     "a",
+     "straight"
+    ],
+    "got": [
+     "thats",
+     "a",
+     "straight",
+     "hes",
+     "got",
+     "a",
+     "straight"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:18 AM MT"
   }
  }
 }
