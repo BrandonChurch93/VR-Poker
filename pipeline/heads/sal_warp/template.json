@@ -1,0 +1,155 @@
+{
+ "note": "Numbers of the ICT-FaceKit template that Donnie's head reads. The block 'templates.ict_facekit' is copied from pipeline/blender/look/look.json on agent/blender-look (Sal's builder) so the same reader (templates.py) works here. Frame: Blender, X is the man's own left, Z is up, he faces -Y, metres, origin midway between the eyeball centres.",
+ "eyeDistanceM": 0.064,
+ "deltaFloorM": 2e-05,
+ "neckCutBelowEyesM": 0.155,
+ "templates": {
+  "ict_facekit": {
+   "repo": "https://github.com/USC-ICT/ICT-FaceKit",
+   "commit": "da5f95a607f5e6b37755b38d3385d7f2853732e5",
+   "folder": "ICT-FaceKit",
+   "neutral": "FaceXModel/generic_neutral_mesh.obj",
+   "shapeFolder": "FaceXModel",
+   "licenceFile": "LICENSE",
+   "ranges": {
+    "note": "vertex index ranges, first and last, from the README table 'Face Model Topology' and 'Teeth Details'",
+    "skin": [
+     [
+      0,
+      11247
+     ],
+     [
+      13294,
+      14061
+     ]
+    ],
+    "mouth_interior": [
+     [
+      11248,
+      13293
+     ]
+    ],
+    "gums_tongue": [
+     [
+      14062,
+      17038
+     ]
+    ],
+    "teeth_upper": [
+     [
+      17039,
+      19246
+     ]
+    ],
+    "teeth_lower": [
+     [
+      19247,
+      21450
+     ]
+    ],
+    "eye_L": [
+     [
+      21451,
+      23020
+     ]
+    ],
+    "eye_R": [
+     [
+      23021,
+      24590
+     ]
+    ],
+    "dropped": [
+     [
+      24591,
+      26718
+     ]
+    ]
+   },
+   "sides": {
+    "Left": "_L",
+    "Right": "_R"
+   },
+   "sumOfSides": [
+    "browInnerUp",
+    "cheekPuff"
+   ]
+  }
+ },
+ "landmarks68": [
+  1225,
+  1888,
+  1052,
+  367,
+  1719,
+  1722,
+  2199,
+  1447,
+  966,
+  3661,
+  4390,
+  3927,
+  3924,
+  2608,
+  3272,
+  4088,
+  3443,
+  268,
+  493,
+  1914,
+  2044,
+  1401,
+  3615,
+  4240,
+  4114,
+  2734,
+  2509,
+  978,
+  4527,
+  4942,
+  4857,
+  1140,
+  2075,
+  1147,
+  4269,
+  3360,
+  1507,
+  1542,
+  1537,
+  1528,
+  1518,
+  1511,
+  3742,
+  3751,
+  3756,
+  3721,
+  3725,
+  3732,
+  5708,
+  5695,
+  2081,
+  0,
+  4275,
+  6200,
+  6213,
+  6346,
+  6461,
+  5518,
+  5957,
+  5841,
+  5702,
+  5711,
+  5533,
+  6216,
+  6207,
+  6470,
+  5517,
+  5966
+ ],
+ "eyeTurnDegrees": {
+  "in": 30,
+  "out": 32,
+  "up": 22,
+  "down": 26
+ }
+}
