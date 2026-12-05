@@ -22276,6 +22276,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 3:29 AM MT",
    "file": "out/work/sound/rest-cuts/rest.A13.m03.take1/A13.08b.wav"
+  },
+  "8c7dd3bddebcb87492f3f8122086056dfa453b6a082290a0dcfa49334c449129:small.en": {
+   "text": "Today, new guy.",
+   "words": [
+    {
+     "w": "Today,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.655
+    },
+    {
+     "w": "new",
+     "start": 1.06,
+     "end": 1.16,
+     "p": 0.782
+    },
+    {
+     "w": "guy.",
+     "start": 1.16,
+     "end": 1.48,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:30 AM MT",
+   "file": "audio/voice/source/B6.04.take1.wav"
+  },
+  "a8865dc2c20b9a843e0c86a226c4fb75951734cfdc6d2384bebe7308c4a569c0:small.en": {
+   "text": "Today, new guy.",
+   "words": [
+    {
+     "w": "Today,",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.697
+    },
+    {
+     "w": "new",
+     "start": 1,
+     "end": 1.1,
+     "p": 0.797
+    },
+    {
+     "w": "guy.",
+     "start": 1.1,
+     "end": 1.42,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 3:30 AM MT",
+   "file": "out/work/sound/rest-cuts/B6.04.take1/B6.04.wav"
   }
  },
  "rows": {
@@ -30687,6 +30739,48 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 3:29 AM MT"
+  },
+  "B6.04": {
+   "id": "B6.04",
+   "piece": "rest9",
+   "take": "B6.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Today, new guy.",
+   "cut": {
+    "file": "audio/voice/source/B6.04.take1.wav",
+    "start": 0.06,
+    "end": 1.92
+   },
+   "sha256": "a8865dc2c20b9a84",
+   "first": {
+    "model": "small.en",
+    "heard": "Today, new guy.",
+    "pass": true,
+    "want": [
+     "today",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "today",
+     "new",
+     "guy"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 3:30 AM MT"
   }
  }
 }
