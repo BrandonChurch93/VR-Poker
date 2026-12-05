@@ -536,3 +536,23 @@ Code `6678d435de8f94d1b08429cb40594b8c9a45a782`. Proofs in `pipeline/look/bench/
   stills from before read 162 and 42). Lamp lit: the ashtray's close view 0, the bottle's close view 0. Lamp
   out: 214 and 64 (left, as told). The rail's patch (the seat's view, x 739 to 808, y 430 to 450): (81,47,34)
   with the neon, (72,45,30) without; before the light's mend (104,49,45) and (72,45,30).
+
+## Pass 31 (Dec 5, 2026): the tumbler's foot as one pale band (B714, 2)
+
+Code `5f6729c78c7607cc2feb136c0af30db92ef36884`. Proofs in `pipeline/look/bench/table_pass31/`: the seat's stills and pairs as in
+pass 30, and one more view, the player's glass from nearer than the seat (eye 0.33,1.1,0.75, aim 0.33,0.80,0.3,
+fov 30, 1280x720), because from the seat the player's hand hides most of that glass's foot and a note stack most
+of the left glass's.
+
+- What changed: the glass's own picture only. The base's outer wall was orange paint in nine upright streaks
+  with white points. Now its lower part is solid pale gold with 9 white patches, its upper part thick clear glass
+  in grey-violet with 12 small gold points along the inner floor.
+- MEASURED from the seat at 2720x1530 on the pixels of the player's glass that the commit changed (784 film, 664
+  rough), pass 30 -> pass 31: film mean (145,87,45) -> (169,114,74), brightest tenth (207,160,124) ->
+  (236,199,170); rough mean (172,103,53) -> (195,136,94), brightest tenth (227,182,147) -> (247,215,194), every
+  channel over 200: 1.7 -> 3.9 in 100. V1's foot (x 1912 to 2062, y 1470 to 1503): mean (140,97,64), brightest
+  tenth (250,221,176), over 200: 2.2 in 100. The whiskey's wall over the foot: mine film (92,58,29), rough
+  (105,69,34); V1 (105,47,13).
+- Still differs from V1: my foot is two even stripes, V1's is broken into patches with one dark patch a quarter of
+  its width (mine has a dark patch in the picture; none shows from these views); my foot's mean is 29 (film) and
+  55 (rough) levels over V1's in red and 10 to 30 over in blue (pinker); the film tier has no pixel over 200.
