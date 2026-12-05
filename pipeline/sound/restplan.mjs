@@ -214,7 +214,7 @@ const run = () => {
   L.push("");
   L.push("## The order, and what the ceiling buys");
   L.push("");
-  L.push(`The order: a unit stands at the place of its most played row without a voice, by that row's plays in a night for each credit of that row alone; the most first. \"Plays in a night\" is the mean of the table's three kinds of night, each counted alike. That weighting is this owner's choice: the table gives three nights and the brief names one number. The shop's rows are spoken only in the \`doing\` night.`);
+  L.push(`The order (the lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT): a unit stands by its own plays in a night for each credit of its whole call, the plays of the rows it gives a voice over the call's credits; the most first. Before that mail a unit stood at the place of its most played row, by that row alone. \"Plays in a night\" is the mean of the table's three kinds of night, each counted alike. That weighting is this owner's choice: the table gives three nights and the brief names one number. The shop's rows are spoken only in the \`doing\` night.`);
   L.push("");
   L.push(`| | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |`);
   L.push("| --- | --- | --- | --- | --- | --- | --- |");
@@ -239,9 +239,9 @@ const run = () => {
   L.push("");
   L.push("## The first 40 units of the order");
   L.push("");
-  L.push("| # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit at its place |");
+  L.push("| # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit of the unit |");
   L.push("| --- | --- | --- | --- | --- | --- | --- | --- |");
-  units.filter((u) => !u.held.length).slice(0, 40).forEach((u, i) => L.push(`| ${i + 1} | ${u.key} | ${u.how}${u.how === "scene" ? ` of ${u.ids.length}` : ""} | ${u.keep.join(" ")} | ${u.characters} | ${u.credits} | ${f(u.plays, 3)} | ${f(u.place, 4)} |`));
+  units.filter((u) => !u.held.length).slice(0, 40).forEach((u, i) => L.push(`| ${i + 1} | ${u.key} | ${u.how}${u.how === "scene" ? ` of ${u.ids.length}` : ""} | ${u.keep.join(" ")} | ${u.characters} | ${u.credits} | ${f(u.plays, 3)} | ${f(u.perCredit, 4)} |`));
   L.push("");
   const text = L.join("\n");
   const out = {

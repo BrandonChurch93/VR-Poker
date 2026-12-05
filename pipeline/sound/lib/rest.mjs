@@ -116,9 +116,13 @@ export const restUnits = ({ lines, moments, plays, voiced, shop, price, maxChara
     add(l.id, "line", [l.id], inMoment.get(l.id) ?? null);
   }
   // The most plays in a night for each credit first; among equals the cheaper, then the script's order.
+  // The lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT: "ordered by plays a night for each credit, highest first, not
+  // by the plan's old order". The old order stood a unit at the place of its most played row, by that row alone
+  // (`place`, still recorded on every unit). The order now is the unit's own: the plays of the rows it gives a voice
+  // over the credits of its whole call (`perCredit`).
   const order = new Map(lines.map((l, i) => [l.id, i]));
   const head = (u) => (u.first === null ? Infinity : u.first);
-  return units.sort((a, b) => (head(a) !== head(b) ? head(a) - head(b) : b.place - a.place || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0])));
+  return units.sort((a, b) => (head(a) !== head(b) ? head(a) - head(b) : b.perCredit - a.perCredit || a.credits - b.credits || order.get(a.keep[0]) - order.get(b.keep[0])));
 };
 
 /**

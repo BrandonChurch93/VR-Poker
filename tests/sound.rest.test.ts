@@ -19,7 +19,7 @@ import { restNow, tagsBilled } from "../pipeline/sound/restplan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 type L = Record<string, string>;
-type Unit = { key: string; how: string; ids: string[]; keep: string[]; characters: number; credits: number; plays: number; place: number; held: string[]; mostPlayed: string };
+type Unit = { key: string; how: string; ids: string[]; keep: string[]; characters: number; credits: number; plays: number; place: number; perCredit: number; held: string[]; mostPlayed: string };
 const line = (id: string, speaker: string, v4: string, part = id[0]) => ({ id, part, block: id.split(".")[0], speaker, kind: "line", text: v4, spoken: v4, v4 });
 const play = (id: string, n: number, kind = "line") => ({ id, kind, playsANight: { first: n, later: n, doing: n } });
 const moment = (id: string, playAs: string, ids: string[], reply_to: string | null = null) => ({ id, play: playAs, reply_to, entries: ids.map((x) => ({ id: x })) });
@@ -98,6 +98,9 @@ describe("the rows without a voice as units", () => {
     expect(u[1].place).toBeCloseTo(3 / 9, 9);
     expect(u[2].place).toBeCloseTo(2 / 8, 9);
     expect(u[2].plays).toBeCloseTo(6, 9);
+    // The lead's mail B766 (2): the order is the unit's own plays for each credit of its whole call.
+    for (let i = 1; i < u.length; i++) expect(u[i].perCredit).toBeLessThanOrEqual(u[i - 1].perCredit + 1e-12);
+    expect(u[2].perCredit).toBeCloseTo(6 / u[2].credits, 9);
   });
 
   it("plays in a night are the mean of the table's three kinds of night", () => {
@@ -260,7 +263,8 @@ describe("the plan on the real files", () => {
     // head in his order; after them the order goes down by plays for each credit, as before.
     const head = units.filter((u) => (u as Unit & { first: number | null }).first !== null).length;
     expect(units.slice(head).every((u) => (u as Unit & { first: number | null }).first === null)).toBe(true);
-    for (let i = head + 1; i < units.length; i++) expect(units[i].place).toBeLessThanOrEqual(units[i - 1].place + 1e-12);
+    // The lead's mail B766 (2), Dec 5, 2026: by the unit's own plays a night for each credit of its call, not by its most played row's.
+    for (let i = head + 1; i < units.length; i++) expect(units[i].perCredit).toBeLessThanOrEqual(units[i - 1].perCredit + 1e-12);
     const w = restWalk(units, REST9.ceiling, 0);
     expect(w.credits).toBeLessThanOrEqual(REST9.ceiling);
     // Nothing that no night speaks is bought, but the rows the lead ordered first (the bodies laugh to them).

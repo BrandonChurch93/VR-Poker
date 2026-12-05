@@ -1,6 +1,6 @@
 # The lines without a voice: the plan, with no call made
 
-Written Dec 5, 2026, 7:43:34 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+Written Dec 5, 2026, 7:51:59 AM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
 
 ## What it is counted from
 
@@ -89,18 +89,18 @@ Rows without a voice that no night of the table speaks (0 plays in all three kin
 
 ## The order, and what the ceiling buys
 
-The order: a unit stands at the place of its most played row without a voice, by that row's plays in a night for each credit of that row alone; the most first. "Plays in a night" is the mean of the table's three kinds of night, each counted alike. That weighting is this owner's choice: the table gives three nights and the brief names one number. The shop's rows are spoken only in the `doing` night.
+The order (the lead's mail B766 (2), Dec 5, 2026, 7:43 AM MT): a unit stands by its own plays in a night for each credit of its whole call, the plays of the rows it gives a voice over the call's credits; the most first. Before that mail a unit stood at the place of its most played row, by that row alone. "Plays in a night" is the mean of the table's three kinds of night, each counted alike. That weighting is this owner's choice: the table gives three nights and the brief names one number. The shop's rows are spoken only in the `doing` night.
 
 | | units | rows given a voice | credits planned | share of a night's spoken rows with a voice: first | later | doing |
 | --- | --- | --- | --- | --- | --- | --- |
 | today | | 334 | | 89.3 in 100 | 88.7 in 100 | 81.9 in 100 |
-| the first takes still to come under the ceiling of 7500 (6104 charged so far) | 18 | 53 | 1395, ending at 7499 | 92.0 in 100 | 91.7 in 100 | 86.0 in 100 |
-| first takes a night speaks that do not fit under the ceiling | 141 | 185 | 4891 | | | |
+| the first takes still to come under the ceiling of 7500 (6104 charged so far) | 16 | 55 | 1390, ending at 7494 | 92.2 in 100 | 92.0 in 100 | 85.7 in 100 |
+| first takes a night speaks that do not fit under the ceiling | 143 | 183 | 4896 | | | |
 | bought once and not kept: one more take of each, if every one passed (outside the ceiling unless the lead rules) | 19 | 34 | 758 | 96.2 in 100 | 95.4 in 100 | 88.9 in 100 |
-| both of the two rows above that buy | 37 | 87 | 2153 | 98.9 in 100 | 98.4 in 100 | 93.0 in 100 |
+| both of the two rows above that buy | 35 | 89 | 2148 | 99.0 in 100 | 98.7 in 100 | 92.7 in 100 |
 | every unit bought | 227 | 323 | 7962 | 100.0 in 100 | 100.0 in 100 | 100.0 in 100 |
 
-A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 6 scenes and 12 lines alone; 0 units hold a row of the lead's shop list (0 of its 118 rows). Already charged to this job: 6104 credits. Bought once and not kept: F1.05 19; A9.07 14; B1.04 17; A3.01 22; A8.03 21; A2.03 19; A5.24 19; rest.B2.m03 95; A10.30 11; A6.60 14; A6.53 16; rest.D2.m05 216; rest.B3.m02 55; A9.29 13; A10.34 11; rest.C10.m04 81; E2.05 43; E2.03 49; C4.05 23. A unit that no night of the table speaks (49 units, 918 credits) is not bought inside a ceiling.
+A share is the plays of rows with a voice over all plays of a night, by the table, over its voice rows (kinds `line` and `sound`), as the joiner's own sums count it; cues are left out. It is a plan: a take that misses a check ships nothing and lowers it. Still to come inside the ceiling: 7 scenes and 9 lines alone; 1 units hold a row of the lead's shop list (1 of its 118 rows). Already charged to this job: 6104 credits. Bought once and not kept: F1.05 19; A9.07 14; B1.04 17; A3.01 22; A8.03 21; A2.03 19; A5.24 19; A10.30 11; A6.60 14; A6.53 16; rest.D2.m05 216; A9.29 13; A10.34 11; rest.B3.m02 55; rest.C10.m04 81; E2.05 43; E2.03 49; C4.05 23; rest.B2.m03 95. A unit that no night of the table speaks (49 units, 918 credits) is not bought inside a ceiling.
 
 ## The rows with no word that go first
 
@@ -121,7 +121,7 @@ All 8: 482 characters, **217 credits planned** (each call rounded up alone), ins
 
 ## The first 40 units of the order
 
-| # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit at its place |
+| # | unit | made as | rows kept | characters | credits | plays a night (mean) | plays for each credit of the unit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | F1.05 | line | F1.05 | 41 | 19 | 0.000 | 0.0000 |
 | 2 | A9.07 | line | A9.07 | 30 | 14 | 5.211 | 0.3722 |
@@ -133,34 +133,34 @@ All 8: 482 characters, **217 credits planned** (each call rounded up alone), ins
 | 8 | A10.30 | line | A10.30 | 25 | 11 | 0.371 | 0.0337 |
 | 9 | A6.60 | line | A6.60 | 31 | 14 | 0.415 | 0.0296 |
 | 10 | A6.53 | line | A6.53 | 36 | 16 | 0.469 | 0.0293 |
-| 11 | rest.D2.m05 | scene of 12 | D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 | 489 | 216 | 5.803 | 0.0271 |
-| 12 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0270 |
-| 13 | A9.29 | line | A9.29 | 29 | 13 | 0.337 | 0.0260 |
-| 14 | A10.34 | line | A10.34 | 24 | 11 | 0.230 | 0.0209 |
-| 15 | rest.C10.m04 | scene of 5 | C10.10 C10.11 C10.12 C10.13 C10.r01 | 184 | 81 | 1.404 | 0.0156 |
-| 16 | E2.05 | line | E2.05 | 97 | 43 | 0.667 | 0.0155 |
-| 17 | E2.03 | line | E2.03 | 110 | 49 | 0.667 | 0.0136 |
-| 18 | C4.05 | line | C4.05 | 52 | 23 | 0.275 | 0.0120 |
-| 19 | B7.17 | line | B7.17 | 34 | 15 | 0.152 | 0.0101 |
-| 20 | B8.10 | line | B8.10 | 67 | 30 | 0.302 | 0.0101 |
-| 21 | rest.D2.m02 | scene of 14 | D2.29 D2.30 D2.31 D2.32 D2.33 D2.r02 D2.34 D2.35 D2.36 D2.37 D2.38 D2.39 D2.40 D2.41 | 905 | 399 | 6.744 | 0.0100 |
-| 22 | rest.D2.m03 | scene of 13 | D2.57 D2.58 D2.59 D2.60 D2.61 D2.62 D2.63 D2.64 D2.65 D2.66 D2.67 D2.68 D2.69 | 772 | 340 | 6.188 | 0.0100 |
-| 23 | B9.01 | line | B9.01 | 64 | 29 | 0.287 | 0.0099 |
-| 24 | A9.36 | line | A9.36 | 67 | 30 | 0.294 | 0.0098 |
-| 25 | rest.D1.m14 | scene of 6 | D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 | 331 | 146 | 1.573 | 0.0098 |
-| 26 | C1.01 | line | C1.01 | 67 | 30 | 0.289 | 0.0096 |
-| 27 | C11.04 | line | C11.04 | 73 | 33 | 0.313 | 0.0095 |
-| 28 | rest.E5.m01 | scene of 2 | E5.01 E5.02 | 104 | 46 | 0.238 | 0.0093 |
-| 29 | rest.C2.m02 | scene of 3 | C2.03 C2.04 C2.05 | 171 | 76 | 0.831 | 0.0093 |
+| 11 | rest.D2.m05 | scene of 12 | D2.97 D2.98 D2.99 D2.100 D2.101 D2.102 D2.103 D2.104 D2.105 D2.106 D2.107 D2.108 | 489 | 216 | 5.803 | 0.0269 |
+| 12 | A9.29 | line | A9.29 | 29 | 13 | 0.337 | 0.0260 |
+| 13 | A10.34 | line | A10.34 | 24 | 11 | 0.230 | 0.0209 |
+| 14 | rest.D2.m03 | scene of 13 | D2.57 D2.58 D2.59 D2.60 D2.61 D2.62 D2.63 D2.64 D2.65 D2.66 D2.67 D2.68 D2.69 | 772 | 340 | 6.188 | 0.0182 |
+| 15 | rest.B3.m02 | scene of 2 | B3.05 | 123 | 55 | 1.000 | 0.0182 |
+| 16 | rest.C10.m04 | scene of 5 | C10.10 C10.11 C10.12 C10.13 C10.r01 | 184 | 81 | 1.404 | 0.0173 |
+| 17 | rest.D2.m02 | scene of 14 | D2.29 D2.30 D2.31 D2.32 D2.33 D2.r02 D2.34 D2.35 D2.36 D2.37 D2.38 D2.39 D2.40 D2.41 | 905 | 399 | 6.744 | 0.0169 |
+| 18 | E2.05 | line | E2.05 | 97 | 43 | 0.667 | 0.0155 |
+| 19 | rest.C15.m01 | scene of 3 | C15.03 C15.04 C15.05 | 134 | 59 | 0.818 | 0.0139 |
+| 20 | E2.03 | line | E2.03 | 110 | 49 | 0.667 | 0.0136 |
+| 21 | C4.05 | line | C4.05 | 52 | 23 | 0.275 | 0.0120 |
+| 22 | rest.C2.m02 | scene of 3 | C2.03 C2.04 C2.05 | 171 | 76 | 0.831 | 0.0109 |
+| 23 | rest.D1.m14 | scene of 6 | D1.154 D1.155 D1.156 D1.157 D1.158 D1.159 | 331 | 146 | 1.573 | 0.0108 |
+| 24 | B7.17 | line | B7.17 | 34 | 15 | 0.152 | 0.0101 |
+| 25 | B8.10 | line | B8.10 | 67 | 30 | 0.302 | 0.0101 |
+| 26 | B9.01 | line | B9.01 | 64 | 29 | 0.287 | 0.0099 |
+| 27 | A9.36 | line | A9.36 | 67 | 30 | 0.294 | 0.0098 |
+| 28 | C1.01 | line | C1.01 | 67 | 30 | 0.289 | 0.0096 |
+| 29 | C11.04 | line | C11.04 | 73 | 33 | 0.313 | 0.0095 |
 | 30 | B11.02 | line | B11.02 | 67 | 30 | 0.275 | 0.0092 |
 | 31 | C5.02 | line | C5.02 | 32 | 15 | 0.134 | 0.0089 |
-| 32 | A9.25 | line | A9.25 | 63 | 28 | 0.246 | 0.0088 |
-| 33 | C4.03 | line | C4.03 | 72 | 32 | 0.275 | 0.0086 |
-| 34 | A10.37 | line | A10.37 | 55 | 25 | 0.214 | 0.0086 |
-| 35 | C1.07 | line | C1.07 | 72 | 32 | 0.273 | 0.0085 |
-| 36 | rest.C15.m01 | scene of 3 | C15.03 C15.04 C15.05 | 134 | 59 | 0.818 | 0.0085 |
-| 37 | C8.07 | line | C8.07 | 46 | 21 | 0.177 | 0.0085 |
-| 38 | G5.12 | line | G5.12 | 25 | 11 | 0.093 | 0.0084 |
-| 39 | H1.05 | line | H1.05 | 23 | 11 | 0.091 | 0.0083 |
-| 40 | C11.10 | line | C11.10 | 89 | 40 | 0.330 | 0.0083 |
+| 32 | rest.D1.m03 | scene of 3 | D1.08 D1.09 D1.10 | 143 | 63 | 0.561 | 0.0089 |
+| 33 | rest.D1.m02 | scene of 4 | D1.05 D1.06 D1.07 D1.r02 | 190 | 84 | 0.743 | 0.0088 |
+| 34 | rest.E5.m03 | scene of 2 | E5.08 E5.09 | 119 | 53 | 0.466 | 0.0088 |
+| 35 | A9.25 | line | A9.25 | 63 | 28 | 0.246 | 0.0088 |
+| 36 | rest.D1.m06 | scene of 4 | D1.19 D1.20 D1.21 D1.22 | 188 | 83 | 0.724 | 0.0087 |
+| 37 | C4.03 | line | C4.03 | 72 | 32 | 0.275 | 0.0086 |
+| 38 | A10.37 | line | A10.37 | 55 | 25 | 0.214 | 0.0086 |
+| 39 | C1.07 | line | C1.07 | 72 | 32 | 0.273 | 0.0085 |
+| 40 | C8.07 | line | C8.07 | 46 | 21 | 0.177 | 0.0085 |
 
