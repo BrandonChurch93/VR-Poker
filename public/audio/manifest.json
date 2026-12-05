@@ -11421,6 +11421,39 @@
     ]
    }
   },
+  "C11.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C11.05",
+     "seconds": 1.7,
+     "loop": null,
+     "lufs": -25.1,
+     "peakDb": -8.8,
+     "index": 0,
+     "id": "C11.05",
+     "take": 1,
+     "source": "audio/voice/cuts/C11.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.58
+    },
+    "firstWordAfterSound": 0.962,
+    "words": [
+     {
+      "w": "Damn.",
+      "start": 0.992,
+      "end": 1.356
+     }
+    ]
+   }
+  },
   "C11.06": {
    "kind": "line",
    "pieces": [
@@ -20243,6 +20276,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"What?\" starts at 0.404 s, the file sounds from 0.03 s, 0.374 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C11.05",
+   "id": "C11.05",
+   "piece": "C11.05",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Damn.\" starts at 0.992 s, the file sounds from 0.03 s, 0.962 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -56107,6 +56149,91 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"What?\" starts at 0.404 s, the file sounds from 0.03 s, 0.374 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C11.05",
+    "piece": "C11.05",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C11.05.wav",
+    "gainDb": 0,
+    "seconds": 1.7,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.58
+     },
+     "firstWordAfterSound": 0.962,
+     "movedBy": {
+      "start": {
+       "w": "Damn.",
+       "by": 0.012,
+       "timing": 0.98,
+       "tool": 0.992
+      },
+      "end": {
+       "w": "Damn.",
+       "by": 0.104,
+       "timing": 1.46,
+       "tool": 1.356
+      }
+     },
+     "words": [
+      {
+       "w": "Damn.",
+       "start": 0.992,
+       "end": 1.356
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C11.05.ogg",
+      "bytes": 13504,
+      "sha256": "f5cdf8445ab4c6b7",
+      "seconds": 1.7,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.700 s on disk against 1.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -25.1,
+      "timing": "public/audio/opus/voice/C11.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C11.05.mp3",
+      "bytes": 14036,
+      "sha256": "422a9f745ecddcf5",
+      "seconds": 1.7,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 81600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.700 s on disk against 1.700 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -25.5,
+      "timing": "public/audio/mp3/voice/C11.05.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Damn.\" starts at 0.992 s, the file sounds from 0.03 s, 0.962 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

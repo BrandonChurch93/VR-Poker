@@ -38156,6 +38156,34 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 6:55 AM MT",
    "file": "out/work/sound/rest-cuts/A9.35.take1/A9.35.wav"
+  },
+  "1215cb3f2b95d3c2c4c7927a4c9d383b4ade49d9865701e9f8d9a9a6fa0b81e1:small.en": {
+   "text": "Damn.",
+   "words": [
+    {
+     "w": "Damn.",
+     "start": 0,
+     "end": 1.3,
+     "p": 0.758
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:55 AM MT",
+   "file": "audio/voice/source/C11.05.take1.wav"
+  },
+  "58b9c82f8599fc2b6ccd1eaa5ebb8a7b205427b784e5944d0e1fc0fdd42341c0:small.en": {
+   "text": "Damn.",
+   "words": [
+    {
+     "w": "Damn.",
+     "start": 0,
+     "end": 1.24,
+     "p": 0.766
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 6:55 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.05.take1/C11.05.wav"
   }
  },
  "rows": {
@@ -52184,6 +52212,44 @@
      "to",
      "like",
      "this"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 6:55 AM MT"
+  },
+  "C11.05": {
+   "id": "C11.05",
+   "piece": "rest9",
+   "take": "C11.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Damn.",
+   "cut": {
+    "file": "audio/voice/source/C11.05.take1.wav",
+    "start": 0.06,
+    "end": 1.76
+   },
+   "sha256": "58b9c82f8599fc2b",
+   "first": {
+    "model": "small.en",
+    "heard": "Damn.",
+    "pass": true,
+    "want": [
+     "damn"
+    ],
+    "got": [
+     "damn"
     ],
     "missing": [],
     "twice": [],
