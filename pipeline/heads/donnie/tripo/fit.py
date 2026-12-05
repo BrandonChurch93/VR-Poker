@@ -20,7 +20,8 @@ ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', typ
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.3, rough=0.05), atlasPx=dict(film=2048, rough=1024))
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), atlasPx=dict(film=2048, rough=1024),
+         pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, mainTall=dict(film=0.95, rough=0.62)))
 if a.settings: S.update(json.load(open(a.settings)))
 tier = a.tier
 J, B = glbio.load(a.old)
@@ -239,13 +240,18 @@ import unwrap
 centre = np.array(S['unwrapCentreMm'], float)
 med = np.median(Cw[ext, :3], axis=0)
 Cs = np.ones((n, 4)); Cs[~ext, :3] = np.clip(Cw[~ext, :3] / med, 0, 1)
+# how much of the picture each point of the skin asks for: the face 1; the back of the head, the neck's lower end, skin
+# under his hair and the linings of the sockets, nostrils and mouth a share of it
+imp = np.ones(n); ang_ = np.degrees(np.abs(np.arctan2(X[:, 0] - centre[0], X[:, 2] - centre[2]))); Wt = S['pictureShare']
+imp[ang_ > Wt['behindDeg']] = Wt['behind']; low_ = X[:, 1] < Wt['lowUnderMm']; imp[low_] = np.minimum(imp[low_], Wt['low']); imp[under_hair] = Wt['underHair']; imp[~ext] = Wt['lining']
 if tier == 'rough':
-    (o_s, o_h), at = unwrap.unwrap([(X, Tw), (Vh, Fh)], centre, S['atlasPx'][tier])
+    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']))], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
 else:
-    (o_s,), at = unwrap.unwrap([(X, Tw)], centre, S['atlasPx'][tier]); (o_h,), at2 = unwrap.unwrap([(Vh, Fh)], centre, 1024); info['hairCharts'] = int(at2.chart_count)
+    (o_s,), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    (o_h,), at2 = unwrap.unwrap([dict(X=Vh, T=Fh, imp=np.ones(len(Vh)))], centre, 1024); info['hairPieces'] = at2['pieces']
 vm, Fs, uv = o_s; vm2, F2, uv2 = o_h
 skin = dict(P=X[vm] / mm, N=N1[vm], UV=uv, C=Cs[vm], T=Fs, S=Sn[:, vm] / mm, names=names)
-info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['skin']['charts'] = int(at.chart_count)
+info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['unwrapping'] = dict(at, pictureShare=Wt)
 hair = dict(P=Vh[vm2] / mm, N=Nhh[vm2], UV=uv2, T=F2)
 info['hair'] = dict(points=int(len(hair['P'])), triangles=int(len(hair['T'])), pointsBeforeTheSeams=int(len(Vh)))
 
