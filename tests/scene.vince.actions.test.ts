@@ -119,15 +119,16 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           expect(b1).toEqual(b2);
         }
 
-        // Card fan in left hand during look-at-his-cards
+        // The cards are in his left hand during look-at-his-cards. In the game he has no fan of his own (the
+        // lead's rulings B505 and B651, 4: the table's cards are his hand) and no glass of his own (B510: the
+        // table's is the one at his place); his left hold, where the table puts its cards, is over the felt.
         man.drawAt(world, 40, { play: { name: "vince.action.look-at-his-cards.1", step: 10 } });
-        expect(man.props.cardFan.visible).toBe(true);
-        expect(man.props.cardFan.parent).toBe(man.body.holds.L);
-        // In the game he has no glass of his own (the lead's ruling B510: the table's is the one at his place).
+        expect(man.props.cardFan).toBeNull();
+        expect(man.props.state.showCards).toBe(true);
         expect(man.props.whiskeyGlass).toBeNull();
         expect(man.props.state.glassMode).toBe("table");
         const cardPos = new THREE.Vector3();
-        man.props.cardFan.getWorldPosition(cardPos);
+        man.body.holds.L.getWorldPosition(cardPos);
         expect(cardPos.y).toBeGreaterThan(tblY - 0.02);
 
         // Whiskey glass lifted in right hand during sip drink (f26), clear of table rail and head
@@ -137,13 +138,18 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
       } finally {
         man.dispose();
       }
-      // His own glass, as a bench with no table asks for it (`ownGlass`; never in the game, B510): the same
-      // measures as before B510, on the same two steps.
-      const bench = await joinFromDisk("film", { ownGlass: true });
+      // His own glass and his own fan, as a bench with no table asks for them (`ownGlass`, `ownFan`; never in the
+      // game: B510, B505): the same measures as before those rulings, on the same two steps.
+      const bench = await joinFromDisk("film", { ownGlass: true, ownFan: true });
       try {
         seatVince(bench, config);
         const world = makeWorld(true);
         bench.drawAt(world, 40, { play: { name: "vince.action.look-at-his-cards.1", step: 10 } });
+        expect(bench.props.cardFan!.visible).toBe(true);
+        expect(bench.props.cardFan!.parent).toBe(bench.body.holds.L);
+        const fanPos = new THREE.Vector3();
+        bench.props.cardFan!.getWorldPosition(fanPos);
+        expect(fanPos.y).toBeGreaterThan(TABLE.feltY - 0.02);
         expect(bench.props.whiskeyGlass!.parent).toBe(bench.props.tableAnchor);
         bench.drawAt(world, 104, { play: { name: "vince.action.sip.1", step: 26 } });
         expect(bench.props.whiskeyGlass!.parent).toBe(bench.props.handGlassAnchor);

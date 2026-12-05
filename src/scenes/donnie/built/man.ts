@@ -42,6 +42,8 @@ export interface JoinDonnieOptions {
   stepped?: boolean;
   /** True: his own glass is built (a bench with no table). Left out, as in the game: no glass of his; the table's is the one (B510). */
   ownGlass?: boolean;
+  /** True: his own fan of five is built (a bench with no table). Left out, as in the game: no fan of his; the table's cards are his hand (B505). */
+  ownFan?: boolean;
 }
 
 export interface DrawDonnieOptions {
@@ -150,7 +152,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const holdL = options.body.getObjectByName("donnie_hold_L") ?? null;
   const holdR = options.body.getObjectByName("donnie_hold_R") ?? null;
-  const props = attachDonnieProps(root, holdL, holdR, options.ownGlass === true);
+  const props = attachDonnieProps(root, holdL, holdR, options.ownGlass === true, options.ownFan === true);
 
   const headRest = new THREE.Quaternion();
   root.updateMatrixWorld(true);

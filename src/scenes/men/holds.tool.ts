@@ -4,7 +4,9 @@
 // (`grab`, `back`, `steps` of every sip, and the hand that lifts: "R"), and beside this file
 // holds.measured.json: what the table's one glass does in his hand by those rows (the finger pads to its wall
 // at every held step, its rim to his lips, its tilt), with the sha256 of the body and head files it was
-// measured on. `npm run men:holds -- --check` writes nothing and fails where a file differs.
+// measured on; and under `fans` what the table's fan of five does in his left hand (rulings B505 and B651, 4:
+// the pads of the left hand to the nearest card at every step of every performance with the cards in the hand).
+// `npm run men:holds -- --check` writes nothing and fails where a file differs.
 // `npm run men:holds -- --print [--dir <folder>]` writes nothing and prints the rows and the measures of the
 // files in <folder> (named as in public/assets/men/: <man>-body.<tier>.glb, <man>-head.<tier>.glb), one line a
 // sip, with the bars of B621 beside them: for whoever poses the sips, to measure as he poses.
@@ -30,11 +32,13 @@ import { emptyWorld } from "../../core/world";
 import { headOf, type Head } from "../../faces/head";
 import { joinDonnie, seatDonnie } from "../donnie/built/man";
 import { parseGlb } from "../sal/built/testing";
+import { fanCardPose } from "../table/cards";
 import { salSipGlassPose } from "../table/glass";
 import { kindOf, qTurn } from "../table/kinds";
 import { TABLE } from "../table/layout";
 import { setTable } from "../table/setup";
 import { joinVince, seatVince } from "../vince/built/man";
+import { fanDownAt, fanHoldOf } from "./holds";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 export const HELD_MEN = ["Vince", "Donnie"] as const;
@@ -157,20 +161,22 @@ export const rowsOf = (man: Joined, who: HeldManName): RowsOf => {
 };
 
 const FINGERS = ["thumb", "index", "middle", "ring", "little"] as const;
-/** The last bone of each finger of the right hand; Donnie's little finger is named `pinky`. */
-const tipBone = (finger: (typeof FINGERS)[number]): RegExp => (finger === "little" ? /^(little|pinky)_3_R$/ : new RegExp(`^${finger}_3_R$`));
-const HAND_BONE = /^(hand|thumb_\d|index_\d|middle_\d|ring_\d|little_\d|pinky_\d)_R$/;
+type Side = "L" | "R";
+/** The last bone of each finger of a hand; Donnie's little finger is named `pinky`. */
+const tipBone = (finger: (typeof FINGERS)[number], side: Side = "R"): RegExp => (finger === "little" ? new RegExp(`^(little|pinky)_3_${side}$`) : new RegExp(`^${finger}_3_${side}$`));
+const handBone = (side: Side): RegExp => new RegExp(`^(hand|thumb_\\d|index_\\d|middle_\\d|ring_\\d|little_\\d|pinky_\\d)_${side}$`);
 
 interface HandPoints {
   mesh: THREE.SkinnedMesh;
   /** Vertices of the skin that the last bone of each finger carries most of. */
   pads: Record<(typeof FINGERS)[number], number[]>;
-  /** Every vertex the right hand's bones carry most of. */
+  /** Every vertex the hand's bones carry most of. */
   hand: number[];
 }
 
-/** The right hand's points in every skinned mesh of the body: by the bone that carries most of each vertex. */
-const handPointsOf = (man: Joined): HandPoints[] => {
+/** A hand's points (the right, unless the left is asked for) in every skinned mesh of the body: by the bone that carries most of each vertex. */
+const handPointsOf = (man: Joined, side: Side = "R"): HandPoints[] => {
+  const HAND_BONE = handBone(side);
   const out: HandPoints[] = [];
   man.root.traverse((o) => {
     const mesh = o as THREE.SkinnedMesh;
@@ -187,11 +193,11 @@ const handPointsOf = (man: Joined): HandPoints[] => {
       const bone = names[index.getComponent(i, most)] ?? "";
       if (!HAND_BONE.test(bone)) continue;
       hand.push(i);
-      for (const f of FINGERS) if (tipBone(f).test(bone)) pads[f].push(i);
+      for (const f of FINGERS) if (tipBone(f, side).test(bone)) pads[f].push(i);
     }
     if (hand.length > 0) out.push({ mesh, pads, hand });
   });
-  if (out.length === 0) throw new Error("men:holds: no skinned mesh carries the right hand");
+  if (out.length === 0) throw new Error(`men:holds: no skinned mesh carries the ${side === "R" ? "right" : "left"} hand`);
   return out;
 };
 
@@ -257,6 +263,8 @@ export interface SipMeasure {
   /** The glass's axis from upright at that step, and its most over the sip, degrees. */
   tiltAtLipsDeg: number | null;
   tiltMostDeg: number;
+  /** The first step of that most tilt. Null where the glass never tilts. */
+  tiltMostStep: number | null;
   /** The glass's middle above its rest at its highest, mm. */
   liftMostMm: number;
 }
@@ -339,6 +347,7 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
         rimToLipsStep: null,
         tiltAtLipsDeg: null,
         tiltMostDeg: 0,
+        tiltMostStep: null,
         liftMostMm: 0,
       };
       sip.carriedFromRestAtBackMm = r1(dist(carried(drawn(row.back)).p, rest.p) * 1000);
@@ -355,6 +364,7 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
         if (nearest >= 0 && nearest <= 3 && deepest >= -1) sip.heldStepsInBar += 1;
         const axis = qTurn(pose.q, [0, 1, 0]);
         const tilt = (Math.acos(Math.max(-1, Math.min(1, axis[1]))) * 180) / Math.PI;
+        if (tilt > sip.tiltMostDeg) sip.tiltMostStep = s;
         sip.tiltMostDeg = Math.max(sip.tiltMostDeg, tilt);
         sip.liftMostMm = Math.max(sip.liftMostMm, (pose.p[1] - rest.p[1]) * 1000);
         if (man.head) {
@@ -377,6 +387,127 @@ export const measureMan = async (who: HeldManName, set: FileSet, rows: Record<st
       sip.liftMostMm = r1(sip.liftMostMm);
       out[name] = sip;
     }
+    return out;
+  } finally {
+    man.dispose();
+  }
+};
+
+export interface FanStep {
+  name: string;
+  step: number;
+  nearestPadMm: number;
+  handDeepestMm: number;
+}
+
+export interface FanMeasure {
+  /** The performances of his file, and their steps: those with the fan in the hand, those with it laid down (`fanDownAt`). */
+  performances: number;
+  heldSteps: number;
+  downSteps: number;
+  /** Each finger's pad to the nearest card's face or edge at step 0 of his first performance, mm; under 0 is inside a card. */
+  at: { name: string; step: number };
+  padsMm: Record<string, number>;
+  /** Over the held steps: the nearest pad at its least and its most, and the hand's deepest point in a card. */
+  nearestPadLeastMm: number;
+  nearestPadMostMm: number;
+  handDeepestMm: number;
+  /** Held steps in the bar: the nearest pad 0 to 3 mm off a card and no point of the hand over 1 mm inside one. */
+  heldStepsInBar: number;
+  /** The step with the hand deepest in a card, and the step with the nearest pad farthest off. */
+  deepest: FanStep;
+  farthest: FanStep;
+}
+
+/**
+ * What the table's fan of five does in a man's left hand (rulings B505 and B651, 4): at every step of every
+ * performance of his file where his cards are in his hand, the table's cards are fanned at his left hold as the
+ * table fans them (`fanHoldOf`, `fanCardPose`), and the left hand's points are measured against the five cards
+ * (each a box of the card's size).
+ */
+export const measureFan = async (who: HeldManName, set: FileSet): Promise<FanMeasure> => {
+  const man = await joinHeld(who, set);
+  try {
+    const world = emptyWorld(config, 2);
+    const size = kindOf("card").size;
+    const half = [size[0] / 2, size[1] / 2, size[2] / 2] as const;
+    const hands = handPointsOf(man, "L");
+    const v = new THREE.Vector3();
+    const x = new THREE.Vector3();
+    const invs = [0, 1, 2, 3, 4].map(() => new THREE.Matrix4());
+    const m = new THREE.Matrix4();
+    /** How far a room point is outside the nearest of the five cards (under 0: inside one). */
+    const outside = (point: THREE.Vector3): number => {
+      let least = Infinity;
+      for (const inv of invs) {
+        x.copy(point).applyMatrix4(inv);
+        const dx = Math.abs(x.x) - half[0];
+        const dy = Math.abs(x.y) - half[1];
+        const dz = Math.abs(x.z) - half[2];
+        const d = Math.hypot(Math.max(dx, 0), Math.max(dy, 0), Math.max(dz, 0)) + Math.min(Math.max(dx, dy, dz), 0);
+        if (d < least) least = d;
+      }
+      return least;
+    };
+    const padsNow = (): Record<string, number> => {
+      const out: Record<string, number> = {};
+      for (const f of FINGERS) {
+        let least = Infinity;
+        for (const h of hands) for (const i of h.pads[f]) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+        out[f] = least;
+      }
+      return out;
+    };
+    const handDeepestNow = (): number => {
+      let least = Infinity;
+      for (const h of hands) for (const i of h.hand) least = Math.min(least, outside(h.mesh.getVertexPosition(i, v).applyMatrix4(h.mesh.matrixWorld)));
+      return least;
+    };
+    const names = [...man.clips.keys()];
+    const out: FanMeasure = {
+      performances: names.length,
+      heldSteps: 0,
+      downSteps: 0,
+      at: { name: names[0] ?? "", step: 0 },
+      padsMm: {},
+      nearestPadLeastMm: Infinity,
+      nearestPadMostMm: -Infinity,
+      handDeepestMm: Infinity,
+      heldStepsInBar: 0,
+      deepest: { name: "", step: 0, nearestPadMm: 0, handDeepestMm: Infinity },
+      farthest: { name: "", step: 0, nearestPadMm: -Infinity, handDeepestMm: 0 },
+    };
+    for (const name of names) {
+      const steps = man.clips.get(name)!.steps;
+      for (let s = 0; s < steps; s++) {
+        if (fanDownAt(who, { name, step: s, as: "PLAYS" }, man.clips)) {
+          out.downSteps += 1;
+          continue;
+        }
+        man.drawAt(world as never, s * 4, { play: { name, step: s } });
+        man.root.updateMatrixWorld(true);
+        const hold = fanHoldOf(who, poseOf(man.body.holds.L));
+        for (let i = 0; i < 5; i++) {
+          const card = fanCardPose(hold, i, 5);
+          m.compose(new THREE.Vector3(...card.p), new THREE.Quaternion(...card.q), new THREE.Vector3(1, 1, 1));
+          invs[i]!.copy(m).invert();
+        }
+        const pads = padsNow();
+        const nearest = Math.min(...Object.values(pads)) * 1000;
+        const deepest = handDeepestNow() * 1000;
+        if (name === out.at.name && s === 0) out.padsMm = Object.fromEntries(Object.entries(pads).map(([f, d]) => [f, r1(d * 1000)]));
+        out.heldSteps += 1;
+        out.nearestPadLeastMm = Math.min(out.nearestPadLeastMm, nearest);
+        out.nearestPadMostMm = Math.max(out.nearestPadMostMm, nearest);
+        out.handDeepestMm = Math.min(out.handDeepestMm, deepest);
+        if (nearest >= 0 && nearest <= 3 && deepest >= -1) out.heldStepsInBar += 1;
+        if (deepest < out.deepest.handDeepestMm) out.deepest = { name, step: s, nearestPadMm: r1(nearest), handDeepestMm: r1(deepest) };
+        if (nearest > out.farthest.nearestPadMm) out.farthest = { name, step: s, nearestPadMm: r1(nearest), handDeepestMm: r1(deepest) };
+      }
+    }
+    out.nearestPadLeastMm = r1(out.nearestPadLeastMm);
+    out.nearestPadMostMm = r1(out.nearestPadMostMm);
+    out.handDeepestMm = r1(out.handDeepestMm);
     return out;
   } finally {
     man.dispose();
@@ -425,6 +556,7 @@ const main = async (): Promise<void> => {
     about:
       "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidly from its rest by the hold's turn and move since `grab`). Distances in mm, with breath (tick = step x 4). A pad: the skin's points that the last bone of a finger carries most of; its distance is from the wall of the glass's solid (radius 39 mm, 85 mm tall), under 0 inside it. The bar (B621): the nearest pad 0 to 3 mm from the wall and the hand nowhere more than 1 mm inside.",
     files: {},
+    fans: {},
   };
   for (const who of HELD_MEN) {
     const { file } = await holdFileOf(who);
@@ -450,6 +582,19 @@ const main = async (): Promise<void> => {
       }
     }
     measured[who] = sets;
+    const fans: Record<string, FanMeasure> = {};
+    for (const set of SETS) {
+      const f = (fans[set] = await measureFan(who, set));
+      if (print) {
+        console.log(
+          `${who} ${set}, the table's fan of five in his left hand (B505): ${f.performances} performances, ${f.heldSteps} steps with the fan in the hand, ${f.downSteps} with it laid down\n` +
+            `    pads to the nearest card at ${f.at.name} step ${f.at.step}, mm (under 0 is inside): ${Object.entries(f.padsMm).map(([k, x]) => `${k} ${x}`).join(", ")}\n` +
+            `    over the held steps: nearest pad ${f.nearestPadLeastMm} to ${f.nearestPadMostMm} mm, the hand's deepest point ${f.handDeepestMm} mm; in the bar (nearest pad 0 to 3 mm, nothing over 1 mm inside) at ${f.heldStepsInBar} of ${f.heldSteps}\n` +
+            `    deepest at ${f.deepest.name} step ${f.deepest.step} (${f.deepest.handDeepestMm} mm, nearest pad ${f.deepest.nearestPadMm}); nearest pad farthest at ${f.farthest.name} step ${f.farthest.step} (${f.farthest.nearestPadMm} mm)`,
+        );
+      }
+    }
+    (measured.fans as Record<string, unknown>)[who] = fans;
   }
   files[MEASURED_FILE] = text(measured);
   if (print) return;
