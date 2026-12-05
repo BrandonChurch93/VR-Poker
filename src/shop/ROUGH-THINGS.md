@@ -1,6 +1,6 @@
 # The bought things on the rough tier: what each costs now and what it would cost merged (a proposal, B605 2)
 
-Nothing here is built. Written Dec 5, 2026, 4:25 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
+Nothing here is built. Written Dec 5, 2026, 4:21 AM MT, by the shop's builder. Every number is MEASURED on this machine unless it says STATED or UNKNOWN.
 
 ## The three nights
 
@@ -44,8 +44,8 @@ MEASURED with the joiner's own count, `drawlines.mjs --tier rough --preset shop.
 
 - Every mesh is one material (the models are already merged by material) and every one casts a shadow, so a thing costs two draws a mesh.
 - Over the shop's share of 10 with the card and ONE buy: the lighter (11), the darts (13), the camera (15). The boombox would be 11 on a frame that sees it.
-- The whole frame at these frames is 121 to 132 draws against 100. Seven of the frames also have one caption up (1 draw of the words).
-- No thing moves a part of its model, none glows, and all eighteen are `MeshStandardMaterial`.
+- The whole frame at these frames is 121 to 132 draws against 100. Eleven of the eighteen frames also have one caption up.
+- All 67 materials are `MeshStandardMaterial` and none glows (MEASURED by `thingcost.ts`). No part of a model is moved by the shop's drawer (read in `src/shop/draw3d.ts`: it sets a thing's place and turn only).
 
 ## What merging to one draw needs
 
