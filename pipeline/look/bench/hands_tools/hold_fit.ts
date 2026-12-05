@@ -12,6 +12,8 @@
 // reckoned, for a fan of one to five cards. The top card stays where the five's top card is under the thumb's pad
 // (the cards behind it fan out from there), and each finger is curled until its skin is 0.25 mm in the back of the
 // cards, taken as the mean of the two tiers; a finger that never comes to a card takes --rest's curl.
+// With --refit 1 (after the hand's clay has changed): the plate of five of src/hands/grips.ts is moved along the way
+// its faces look until the thumb's pad is 0.25 mm in the top card, and the table is reckoned from there.
 // It measures and prints; it changes no file.
 import fs from "node:fs";
 import path from "node:path";
@@ -19,7 +21,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../../../../src/core/world";
 import { captureClayHandRest, poseClayHand, type ClayHandRig } from "../../../../src/hands/clay-pose";
-import { gripFor } from "../../../../src/hands/grips";
+import { fanHold, gripFor } from "../../../../src/hands/grips";
 import { qAxis, qMul, rot } from "../../../../src/hands/math";
 import type { ThingShape } from "../../../../src/hands/port";
 import { FAN, FAN_PLATE_BELOW_MIDDLES_M, fanCardPose, kindOf } from "../../../../src/scenes/table/index";
@@ -175,6 +177,21 @@ const main = async () => {
   const flag = (name: string, d: string) => { const i = process.argv.indexOf(`--${name}`); return i >= 0 ? process.argv[i + 1]! : d; };
   const side = flag("side", "left") as HandSide, tier = flag("tier", "rough") as "rough" | "film", n = Number(flag("cards", "5"));
   const nums = (s: string) => s.split(",").map(Number);
+  if (flag("refit", "0") === "1") {
+    // the hand's clay has changed: the plate of five as src/hands/grips.ts has it now is moved along the way its faces
+    // look until the thumb's pad is 0.25 mm in the top card's face (the mean of the two tiers), and the rows are solved
+    const clays = [await loadClay(side, "rough"), await loadClay(side, "film")];
+    const thumb = Number(flag("thumb", String(fanHold(side, 5).curl[0])));
+    const row5 = fanHold(side, 5);
+    const faces = rot(row5.q, [0, 1, 0]);
+    const at = (d: number): Pose => ({ p: [row5.p[0] + faces[0] * d, row5.p[1] + faces[1] * d, row5.p[2] + faces[2] * d], q: row5.q });
+    const pad = (d: number) => clays.reduce((a, c) => a + measure(c, row5.curl.map((x, k) => (k === 0 ? thumb : x)) as FiveFingers, 0, 0, cardsAt(at(d), 5)).top["thumb pad"], 0) / clays.length;
+    let lo = -0.012, hi = 0.012; // the pad goes deeper as the plate comes toward the thumb (+)
+    for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (pad(mid) > 0.00025) hi = mid; else lo = mid; }
+    console.log(`  // ${side}: the plate of five moved ${(lo * 1000).toFixed(2)} mm along its faces' way; the pad was ${(pad(0) * 1000).toFixed(2)} mm in, is ${(pad(lo) * 1000).toFixed(2)}`);
+    await solve(side, at(lo), thumb, Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")));
+    return;
+  }
   if (flag("solve", "0") === "1") {
     await solve(side, plateOf(side, nums(flag("p", "")) as Vec3, Number(flag("turn", "0")), Number(flag("tilt", "0")), Number(flag("roll", "0"))), Number(flag("thumb", "0.3")), Number(flag("around", "0")), nums(flag("rest", "0.6,0.7,0.75,0.8")));
     return;

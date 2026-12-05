@@ -73,3 +73,47 @@ All numbers MEASURED, with the watch raised for eyes at 1.10, 1.20 and 1.32 m.
   (24.5 mm from the face). Made from a changed file, never a proof; the file was put back.
 - Open: the watch's two stand-in balls against the table do not follow the seat (the first is at the old place, 22.5 mm
   up the arm). They follow in the sleeve's commit (B561 4), with the five test files that place them themselves.
+
+## size/: the hand over the card it holds, on H5 and on the build (B541 3)
+
+A measure the lens cannot move: a length of the hand over a side of the card it holds, both read off the same picture
+(H5) or the same files (the build). All numbers MEASURED unless marked.
+
+How: `hands_tools/size_measure.py` on a /tmp copy of H5 fits the front card's edges (three of four found by their own
+steps of brightness, 0.3 to 0.6 px spread; corner 89.96 degrees; long over short 1.495) and reads the left thumb that
+lies on that card's face. `hands_tools/size_build.py` and `tests/hands.size.test.ts` read the built files at rest and
+the game's card (63.5 x 89.0 mm, long over short 1.402).
+
+| measure | H5 | the hand before | the hand now (four files) | now over H5 |
+|---|---|---|---|---|
+| thumb, tip to end joint, over the card's long side | 0.367 (0.340 to 0.395: the end joint is the middle of two crease lines) | 0.270 to 0.271 (24.1 mm) | 0.352 to 0.354 (31.3 to 31.5 mm) | 0.959 to 0.963 |
+| thumb's breadth over the card's short side | 0.309 | 0.360 to 0.374 (22.9 to 23.8 mm) | 0.312 to 0.322 (19.8 to 20.5 mm) | 1.010 to 1.042 |
+| knuckle row over the card's short side | UNKNOWN: behind the cards on H5 | 1.45 (92 mm) | 1.45 (92 mm), not changed | UNKNOWN |
+| thumb's whole length over the card's long side | UNKNOWN: the base joint is not to be found on H5 (the next crease, 0.504 of the long side from the tip, is one faint line) | bones 30 + 24 + 17 mm | bones 30 + 24 + 25.5 mm | UNKNOWN |
+
+What changed: the thumb's end bone 17.0 to 25.5 mm in `src/hands/skeleton.ts` and `build_hands.py`; the thumb's clay
+radii at its two outer rings and its tip 14.0, 12.8, 11.4 to 13.2, 11.0, 9.6 mm (across) and 13.5, 12.4, 11.0 to 12.8,
+10.6, 9.3 mm (thick); the four hand files rebuilt. What had to follow, and is said plainly:
+
+- The pinch's own numbers moved with the bone: the pads meet at index curl 0.69 (0.68), 19.499 mm apart (19.165). The
+  test that pinned the old two numbers (`tests/hands.transitions-and-disposal.test.ts`, "Pass 10 endpoint invariants")
+  now pins the new two; its other pins and every bar of that file are as they were.
+- `shownCurls` (skeleton.ts): where thumb and index pads would pass through each other the index now goes to the
+  nearest clear curl, tucked or opened, where before it was always opened. With the longer bone the old rule threw the
+  index 0.13 of its curl in one step on the way from open to fist (9.68 degrees in one of 100 steps against the bar
+  of 4.5: `broken/size_2_index_thrown_by_the_old_pull_back.txt`). Now, over the seven tested ways and back: 3.19
+  degrees at most in one of 100 steps, 0.63 in one of 1,000, the pads never nearer than 19.000 mm.
+- The card fan's rows (`FAN_HOLD`, grips.ts) were reckoned again by `hold_fit.ts --refit 1` with the thumb's curl 0.24
+  (0.30): the pad stood 2.3 to 2.7 mm in the top card with the longer thumb; now 0.22 to 0.28 mm, index and middle
+  0.21 to 0.28 mm, both hands, both tiers, one to five cards (`tests/hands.fan-hold.test.ts`, bar 0 to 0.5 mm).
+- `tests/hands.size.test.ts` (3 tests) is new; on the hand as it was, 2 of 3 fail: `broken/size_1_the_hand_before.txt`.
+
+Files: `h5_measured.png` (the crop of H5 with the fitted card edges, the thumb's line, its tip and the crease lines the
+script found), `h5.json`, `build_<side>_<tier>.json`, `fan_close_rough.png` and `h3_rough.png` (the hand now), and
+`pair_thumb_on_card.png` (H5's thumb on its card beside the build's, the card's long side the same length in both).
+
+Still differs from H5, measured or seen: the build's picture cannot yet be read by `size_measure.py` (its cards are
+blank sheets in the bench's fan, so no edge between them is found): the build's half is from the files. SEEN, not
+measured: H5's thumb has a nail with a pale rim, two crease lines at the end joint and a flattened pad; the build's
+thumb is a smooth round rod. The whole thumb's length and the knuckle row are UNKNOWN on H5.
+

@@ -47,6 +47,13 @@ Not kept on the rough tier: the denim's sheen (one material cannot carry it for 
   - `thumb-metacarpal`, `thumb-phalanx-proximal`, `thumb-phalanx-distal`, `thumb-tip`
   - `{index,middle,ring,pinky}-finger-{metacarpal,phalanx-proximal,phalanx-intermediate,phalanx-distal,tip}`
 - The watch: see "The watch's seat" below. (The stand-in box's `DRAWN.watchAtM = [0, 0.018, 0.035]` is an older number in the wrist's frame; it is not where the built watch sits.)
+- The thumb's size (ruling B541 (3), `tests/hands.size.test.ts`): bones 30.0, 24.0, 25.5 mm (`HAND.thumbBones`, the same
+  three numbers in `build_hands.py`); the clay ends about 6 mm beyond the tip joint, so tip to end joint is 31.3 to
+  31.5 mm, 0.352 to 0.354 of the game's card's long side (H5: 0.367); 19.8 to 20.5 mm across, 0.312 to 0.322 of the
+  card's short side (H5: 0.309). Change a bone's length in both files, rebuild, then
+  `npx tsx pipeline/look/bench/hands_tools/hold_fit.ts --refit 1 --side left` (and `right`) gives the card fan's rows
+  for `src/hands/grips.ts` again. The knuckle row (92 mm, 1.45 of the card's short side) has no bar: H5's is behind
+  its cards.
 - No rings on either hand (settled rule S9). No real brands or logos on the watch dial.
 - All procedural PBR textures use explicit IEC 61966-2-1 sRGB-to-linear conversion before linear mixing and encode back to sRGB for albedo maps (roughness/normal maps are linear `Non-Color`).
 
