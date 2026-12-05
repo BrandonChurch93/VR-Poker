@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 564 cut files heard; 533 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 565 cut files heard; 534 pass (31 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (533)
+## Passed (534)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -566,6 +566,7 @@ None.
 | `F1.34` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
 | `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `G1.02` | rest9 | With what? I don't do credit. Ask the kid. | With what? I don't do credit. As the kid. | With what? I don't do credit. Ask the kid. | passed |
+| `G2.06` | rest9 | Those are the honest ones. The other ones aren't on the card. | Those are the honest ones. The other ones aren't on the card. | not needed | passed |
 | `G3.01` | rest9 | Darts — the board's on the wall. I'm not the board. | Darts the board's on the wall. I'm not the board | not needed | passed |
 | `G3.05` | rest9 | Like that. | Like that. | not needed | passed |
 | `G3.07` | rest9 | A pinky ball! Pal — over here! I'm open! | A pinkie ball! Pal! Over here! I'm open! | A pinky ball! Pal! Over here! I'm open! | passed |

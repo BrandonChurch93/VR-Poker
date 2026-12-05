@@ -1,0 +1,413 @@
+{
+ "id": "G2.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G2.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G2.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, offhand] Those are the honest ones. The other ones aren't on the card.",
+ "scene": {
+  "file": "audio/voice/source/G2.06.take1.wav",
+  "start": 0.16,
+  "end": 3.56
+ },
+ "seconds": 3.4,
+ "words": {
+  "start": 0.08,
+  "end": 3.52
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.057,
+   "end": 0.08
+  },
+  {
+   "c": "T",
+   "start": 0.08,
+   "end": 0.112
+  },
+  {
+   "c": "h",
+   "start": 0.112,
+   "end": 0.144
+  },
+  {
+   "c": "o",
+   "start": 0.144,
+   "end": 0.176
+  },
+  {
+   "c": "s",
+   "start": 0.176,
+   "end": 0.208
+  },
+  {
+   "c": "e",
+   "start": 0.208,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.28
+  },
+  {
+   "c": "a",
+   "start": 0.28,
+   "end": 0.293
+  },
+  {
+   "c": "r",
+   "start": 0.293,
+   "end": 0.307
+  },
+  {
+   "c": "e",
+   "start": 0.307,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "t",
+   "start": 0.4,
+   "end": 0.427
+  },
+  {
+   "c": "h",
+   "start": 0.427,
+   "end": 0.453
+  },
+  {
+   "c": "e",
+   "start": 0.453,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "h",
+   "start": 0.56,
+   "end": 0.72
+  },
+  {
+   "c": "o",
+   "start": 0.72,
+   "end": 0.752
+  },
+  {
+   "c": "n",
+   "start": 0.752,
+   "end": 0.784
+  },
+  {
+   "c": "e",
+   "start": 0.784,
+   "end": 0.816
+  },
+  {
+   "c": "s",
+   "start": 0.816,
+   "end": 0.848
+  },
+  {
+   "c": "t",
+   "start": 0.848,
+   "end": 0.88
+  },
+  {
+   "c": " ",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": "o",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "n",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "c": "e",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "s",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "c": ".",
+   "start": 1.28,
+   "end": 1.76
+  },
+  {
+   "c": " ",
+   "start": 1.76,
+   "end": 1.84
+  },
+  {
+   "c": "T",
+   "start": 1.84,
+   "end": 1.853
+  },
+  {
+   "c": "h",
+   "start": 1.853,
+   "end": 1.867
+  },
+  {
+   "c": "e",
+   "start": 1.867,
+   "end": 1.88
+  },
+  {
+   "c": " ",
+   "start": 1.88,
+   "end": 1.92
+  },
+  {
+   "c": "o",
+   "start": 1.92,
+   "end": 1.952
+  },
+  {
+   "c": "t",
+   "start": 1.952,
+   "end": 1.984
+  },
+  {
+   "c": "h",
+   "start": 1.984,
+   "end": 2.016
+  },
+  {
+   "c": "e",
+   "start": 2.016,
+   "end": 2.048
+  },
+  {
+   "c": "r",
+   "start": 2.048,
+   "end": 2.08
+  },
+  {
+   "c": " ",
+   "start": 2.08,
+   "end": 2.16
+  },
+  {
+   "c": "o",
+   "start": 2.16,
+   "end": 2.2
+  },
+  {
+   "c": "n",
+   "start": 2.2,
+   "end": 2.24
+  },
+  {
+   "c": "e",
+   "start": 2.24,
+   "end": 2.28
+  },
+  {
+   "c": "s",
+   "start": 2.28,
+   "end": 2.32
+  },
+  {
+   "c": " ",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "c": "a",
+   "start": 2.4,
+   "end": 2.42
+  },
+  {
+   "c": "r",
+   "start": 2.42,
+   "end": 2.44
+  },
+  {
+   "c": "e",
+   "start": 2.44,
+   "end": 2.46
+  },
+  {
+   "c": "n",
+   "start": 2.46,
+   "end": 2.48
+  },
+  {
+   "c": "'",
+   "start": 2.48,
+   "end": 2.52
+  },
+  {
+   "c": "t",
+   "start": 2.52,
+   "end": 2.56
+  },
+  {
+   "c": " ",
+   "start": 2.56,
+   "end": 2.6
+  },
+  {
+   "c": "o",
+   "start": 2.6,
+   "end": 2.62
+  },
+  {
+   "c": "n",
+   "start": 2.62,
+   "end": 2.64
+  },
+  {
+   "c": " ",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "c": "t",
+   "start": 2.72,
+   "end": 2.747
+  },
+  {
+   "c": "h",
+   "start": 2.747,
+   "end": 2.773
+  },
+  {
+   "c": "e",
+   "start": 2.773,
+   "end": 2.8
+  },
+  {
+   "c": " ",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "c": "c",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "c": "a",
+   "start": 2.96,
+   "end": 3.04
+  },
+  {
+   "c": "r",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "c": "d",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "c": ".",
+   "start": 3.2,
+   "end": 3.52
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Those",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "w": "are",
+   "start": 0.28,
+   "end": 0.32
+  },
+  {
+   "w": "the",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "w": "honest",
+   "start": 0.56,
+   "end": 0.88
+  },
+  {
+   "w": "ones.",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "w": "The",
+   "start": 1.84,
+   "end": 1.88
+  },
+  {
+   "w": "other",
+   "start": 1.92,
+   "end": 2.08
+  },
+  {
+   "w": "ones",
+   "start": 2.16,
+   "end": 2.32
+  },
+  {
+   "w": "aren't",
+   "start": 2.4,
+   "end": 2.56
+  },
+  {
+   "w": "on",
+   "start": 2.6,
+   "end": 2.64
+  },
+  {
+   "w": "the",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "w": "card.",
+   "start": 2.88,
+   "end": 3.2
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "0a9df491b6834df2",
+  "sound": {
+   "from": 0.03,
+   "to": 3.28
+  },
+  "firstWordAfterSound": 0.05
+ }
+}
