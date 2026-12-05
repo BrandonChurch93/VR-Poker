@@ -181,9 +181,9 @@ describe("B569 + B594 (2): words' watch has no strap, seats on hands' WATCH_SEAT
     const tabClosestToDialCenterM = Math.abs(tabCenterX + tabHalfH);
     expect(tabClosestToDialCenterM * 1000, "help stub clear of watch dial radius").toBeGreaterThan(WATCH_SEAT.dialDiameterMm / 2);
 
-    // Film reading focus narrows aperture to keep watch numerals and help card sharp.
+    // Film reading focus pulls focusM while leaving rest radiusM untouched (B725 1).
     const lens = lensForEyes({ ui: { focus: { blend: 1, nearM: 0.34 } } } as never, { radiusM: 0.014, focusM: 1.25 });
     expect(lens.focusM).toBeCloseTo(0.34, 3);
-    expect(lens.radiusM).toBeLessThanOrEqual(0.003);
+    expect(lens.radiusM).toBeCloseTo(0.014, 6);
   });
 });
