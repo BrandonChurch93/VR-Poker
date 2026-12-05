@@ -2694,6 +2694,10 @@ def main():
         e["budget"] = film_b
         REC["exports"].append(e)
         lap("export_film")
+        # B670: capture film's exact final cigar rideM so rough carries the identical ride (0.000 mm diff across all shapes)
+        film_cigar_ride = None
+        if H_film.get("cigar") is not None:
+            film_cigar_ride = {k: np.array(ride_vec(H_film, k), dtype=np.float64) for k in NAMES}
         # B512 (2): rough carries all 68 shape names (21 talk-line files + places.tool.ts use shapes outside the 53)
         rn = list(NAMES)
         if H0 is not H:
@@ -2711,6 +2715,8 @@ def main():
                 how = "template layout decimated (collapse), shapes carried over by nearest place on the old surface"
             if HR is not H or "lids" not in HR:
                 HR["lids"] = fit_blink(HR, "rough")
+            if film_cigar_ride is not None and HR.get("cigar") is not None:
+                HR["cigar"] = dict(HR["cigar"], hold_ride=film_cigar_ride)
             e = export(HR, rn, base + ".rough.glb")
             if e["head_points"] <= rough_b:
                 break

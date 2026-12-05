@@ -136,3 +136,30 @@ for (const tier of ["film", "rough"] as const) {
     });
   });
 }
+
+describe("Sal's rough head against film head", () => {
+  const filmFile = `${DIR}/sal-head.film.glb`;
+  const roughFile = `${DIR}/sal-head.rough.glb`;
+  const bothThere = existsSync(filmFile) && existsSync(roughFile);
+
+  it.skipIf(!bothThere)("cigar rideM matches between rough and film within 0.001 mm for every shape", () => {
+    const film = readGlb(new Uint8Array(readFileSync(filmFile)));
+    const rough = readGlb(new Uint8Array(readFileSync(roughFile)));
+    const filmRide = (film.parts.get("cigar")!.extras as { rideM?: Record<string, number[]> }).rideM ?? {};
+    const roughRide = (rough.parts.get("cigar")!.extras as { rideM?: Record<string, number[]> }).rideM ?? {};
+    const names = new Set([...Object.keys(filmRide), ...Object.keys(roughRide)]);
+    let worstMm = 0;
+    let worstName = "";
+    for (const k of names) {
+      const a = filmRide[k] ?? [0, 0, 0];
+      const b = roughRide[k] ?? [0, 0, 0];
+      const dMm = Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
+      if (dMm > worstMm) {
+        worstMm = dMm;
+        worstName = k;
+      }
+    }
+    console.log(`faces: rough vs film cigar rideM across ${names.size} shapes: max diff ${worstMm.toFixed(4)} mm${worstName ? ` (${worstName})` : ""}`);
+    expect(worstMm).toBeLessThanOrEqual(0.001);
+  });
+});
