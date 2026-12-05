@@ -36924,6 +36924,34 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 5:56 AM MT",
    "file": "out/work/sound/rest-cuts/rest.E1.m01.take1/E1.06.wav"
+  },
+  "f51543e0f4463b4cba477fc8f625c907ca4ebe392fe789ee062b0aa6f9ce5603:small.en": {
+   "text": "private",
+   "words": [
+    {
+     "w": "private",
+     "start": 0,
+     "end": 0.42,
+     "p": 0.366
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:57 AM MT",
+   "file": "audio/voice/source/B8.01.take1.wav"
+  },
+  "0dd775cd3f7fe83eef0ec52e031fffd56407b8ce456f472302b807eebe327d3b:small.en": {
+   "text": "Private.",
+   "words": [
+    {
+     "w": "Private.",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.704
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:57 AM MT",
+   "file": "out/work/sound/rest-cuts/B8.01.take1/B8.01.wav"
   }
  },
  "rows": {
@@ -50637,6 +50665,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 5:56 AM MT"
+  },
+  "B8.01": {
+   "id": "B8.01",
+   "piece": "rest9",
+   "take": "B8.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Private.",
+   "cut": {
+    "file": "audio/voice/source/B8.01.take1.wav",
+    "start": 0.11,
+    "end": 0.81
+   },
+   "sha256": "0dd775cd3f7fe83e",
+   "first": {
+    "model": "small.en",
+    "heard": "Private.",
+    "pass": true,
+    "want": [
+     "private"
+    ],
+    "got": [
+     "private"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 5:57 AM MT"
   }
  }
 }
