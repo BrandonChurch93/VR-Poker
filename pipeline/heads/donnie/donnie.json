@@ -3261,8 +3261,8 @@
   "narrow": [
    {
     "shape": "mouthLowerDown",
-    "fullWithinMm": 22,
-    "noneBeyondMm": 46,
+    "fullWithinMm": 30,
+    "noneBeyondMm": 50,
     "what": "the lower lip comes down in the middle only, so the lower front teeth show and the side teeth stay behind the lip (F3 laugh)"
    }
   ]
@@ -3488,8 +3488,8 @@
    "rough": {"fineTeeth": 5, "rings": [-0.9, -0.6, 0.0, 0.6, 0.9], "round": 8, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6}
   },
   "lower": {
-   "insideTheUpperRowMm": 3.8, "edgeZMm": -92.5, "leanMmPerMm": 0.12, "cornerPower": 4.0, "roundPower": 3.0, "widerBy": 0.06,
-   "teeth": [[6.0, 9.0, 0.0, 1.5, 5.5], [6.5, 9.0, 0.0, 1.5, 5.5], [7.5, 9.5, 0.0, 2.2, 6.5], [7.5, 8.0, -1.4, 4.5, 7.0], [7.5, 8.0, -1.4, 5.0, 7.5], [10.5, 7.5, -1.4, 7.0, 9.0]],
+   "insideTheUpperRowMm": 3.8, "edgeZMm": -91.5, "leanMmPerMm": 0.12, "cornerPower": 4.0, "roundPower": 3.0, "widerBy": 0.06,
+   "teeth": [[6.0, 9.0, 0.0, 1.5, 5.5], [6.5, 9.0, 0.5, 1.5, 5.5], [7.5, 9.5, 1.5, 2.2, 6.5], [7.5, 8.0, 0.5, 4.5, 7.0], [7.5, 8.0, -1.4, 5.0, 7.5], [10.5, 7.5, -1.4, 7.0, 9.0]],
    "film": {"fineTeeth": 5, "rings": [-0.95, -0.7, 0.0, 0.7, 0.95], "round": 8, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6},
    "rough": {"fineTeeth": 5, "rings": [-0.8, 0.0, 0.8], "round": 6, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 5}
   },
