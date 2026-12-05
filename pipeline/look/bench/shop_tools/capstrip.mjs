@@ -100,7 +100,12 @@ if (PLATES.length === 0) for (let t = turnAt; t <= backAt + turnTicks; t++) scri
 script.sort((x, y) => x.tick - y.tick);
 const preset = `shop.${things[0]}`;
 
+// How long each part of a run takes, on stderr (a film take's time was not known: B1029, 4).
+const T0 = Date.now();
+const stage = (said) => console.error(`[${((Date.now() - T0) / 1000).toFixed(1)} s] ${said}`);
+stage(`opening the page, tier ${tier}, ${format.width} by ${format.height}`);
 const { page, close } = await openPage({ width: format.width, height: format.height, tier, seed: cfg.seed, query: { preset } });
+stage("the page is open; making the take (the world stepped, nothing asked to be drawn by this tool)");
 let code = 0;
 try {
   const made = await page.evaluate(async ({ preset, seed, script, ticks, lampOff }) => {
@@ -127,6 +132,7 @@ try {
     const shopRows = (take.slices.shop ?? []).map(([at, part]) => ({ tick: at, orders: part?.orders ?? null, full: part?.full ?? null, cardDollars: part?.card?.dollars ?? null, bought: (part?.bought ?? []).map((b) => `${b.uid}:${b.item ?? b.itemId ?? ""}`), serve: part?.serve ? { uid: part.serve.uid ?? null, phase: part.serve.phase ?? null } : null }));
     return { sha256: t.sha256, ticksPerFrame: info.tickHz / info.captureFps, went, before, most, end: last, rowsOfThings: take.slices.things.length, shopRows, lampRows };
   }, { preset, seed: cfg.seed, script, ticks: lastTick + 4, lampOff: LAMP === "off" });
+  stage(`the take is made and loaded: ${lastTick + 4} ticks`);
   if (LAMP === "off" && !(made.lampRows > 0)) { console.error("capstrip.mjs: --lamp off found no row of the room with a lamp in the take"); process.exit(1); }
   const lampSaid = LAMP === "off" ? `off: lamp.on false and lamp.level 0 set by this tool in ${made.lampRows} rows of the take's room after the take was made (no chain pulled; takeSha256 is the take's before that)` : "on, as the take has it";
   if (PLATES.length > 0) {
@@ -135,6 +141,7 @@ try {
     const ext = JPEG ? "jpg" : "png";
     const frameOf = (n) => Math.floor((buyNinth + n) / per);
     await page.evaluate(({ frame }) => window.vrPoker.still("room.v1", frame), { frame: frameOf(PLATES[0]) });
+    stage("the first still is drawn");
     const cardAt = await page.evaluate((cardName) => {
       let scene = window.vrPokerWorld.lights.group;
       while (scene.parent) scene = scene.parent;
@@ -194,6 +201,7 @@ try {
         writeRecord(plateFile, { commit: fullCommit(), what: "the plate's part of the drawn frame of the house card at 3x from the seat, pixel for pixel; the ground's RGB is read from the patch named, in this file's pixels", tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, file: plateName, of: name, frameIndex: frame, tick: frame * per, ticksAfterTheNinthsPress: frame * per - buyNinth, lamp: lampSaid, shop: shopOn(frame * per), camera, ground });
       }
       pictures.push(row);
+      stage(`${name} is drawn and read`);
       writeRecord(file, { commit: fullCommit(), what: `the house card at ${times}x, from the seat`, tier, format, seed: cfg.seed, preset, takeSha256: made.sha256, script: said, ...row });
     }
     const out = { commit: fullCommit(), what: "the house card at 3x, from the seat", tier, preset, seed: cfg.seed, takeSha256: made.sha256, lamp: lampSaid, bought: [...things, NINTH], ninthBoughtAtTick: buyNinth, againAtTick: AGAIN > 0 ? buyNinth + AGAIN : null, lastTick, mostStandingOnAnyTick: made.most, ticksPerFrame: per, times: TIMES, fovDegrees: TIMES.map(fovOf), pictures };

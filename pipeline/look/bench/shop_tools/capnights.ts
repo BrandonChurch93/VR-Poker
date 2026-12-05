@@ -111,7 +111,9 @@ const sweepYaw = (tick: number): number => {
 };
 
 interface OrderRow { orderId: string; left: null | { tick: number; from: string; playerDollars: number; priceDollars: number; nightOver: boolean; events: string[] }; uid: string; item: string; pressedTick: number; waitTicks: number; servedTick: number | null; byFloor: boolean; stillWaiting: boolean; dropped: boolean; lastPhase: string; lastTick: number; heldTicks: number; firstTicks: number; paidWaitTicks: number; reachTick: number | null; byGuard: boolean }
-interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] }; line: LineRow }
+interface NightRow { seed: number; ticks: number; over: boolean; presses: number; orders: OrderRow[]; mostStanding: number; mostByFloor: number; headYawMoved: number; refusedSpends: number; named: number; namedThings: number; nearestNamedDegrees: number | null; leftInPicture: string[]; leftInCapView: string[]; cameWithNoServe: string[]; takeOff: { named: number; done: number; takenByPlayer: number; gaveUp: number; orderLeft: number; each: string[] }; line: LineRow; leaving: LeavingRow[] }
+/** A thing of an order named to go, read on every tick from its naming to its end (the lead's B993, 2). */
+interface LeavingRow { seed: number; thing: string; kind: string; namedTick: number; endTick: number | null; atNamingDegrees: number; nearestDegrees: number; nearestTick: number }
 /** What a line costs the player on one night (the lead's B1029, 2 and 3). */
 interface LineRow {
   /** The most orders in the queue at once. */
@@ -148,6 +150,7 @@ for (const seed of NIGHTS.seeds) {
   const seenThings = new Set<string>();
   let presses = 0;
   let pending: { item: string; at: number; line: number; dollars: number } | null = null;
+  const leaving = new Map<string, LeavingRow>();
   const line: LineRow = { mostInLine: 0, longestPressToEndTicks: 0, longestPressToEndOf: "none", over5400: [], struckWithALine: 0, struckWithALineDollarsCovered: 0, struckWithNoLine: 0, heldDollarsMost: 0, heldDollarsMostTick: 0, lineTicks: 0, noPlateTicks: 0, noPlateFirst: [], takenOffForUnserved: [], mostTakenOffForOneOrder: 0, mostTakenOffFor: "none", ordersByThingsTakenOff: {} };
   const struck = (p: { item: string; at: number; line: number; dollars: number }): void => {
     const price = SHOP_ITEMS.find((i) => i.id === p.item)?.price ?? 0;
@@ -230,12 +233,21 @@ for (const seed of NIGHTS.seeds) {
     }
     for (const t of standing) if (t.data.on === "floor" || t.where === "floor") { const row = servedByUid.get(t.data.bought as string); if (row) row.byFloor = true; }
     mostStanding = Math.max(mostStanding, standing.length);
+    // B993, 2: a thing named to go, on every tick from its naming to its end (the tick it stands in the room no more)
+    for (const row of leaving.values()) {
+      if (row.endTick !== null) continue;
+      const t = standing.find((x) => x.id === row.thing);
+      if (!t) { row.endTick = tick; continue; }
+      const off = degreesOff(world.hands.head, t.p);
+      if (off < row.nearestDegrees) { row.nearestDegrees = off; row.nearestTick = tick; }
+    }
     // an order named to go on this tick (world.shop.gone): how far each of its things is from straight ahead of the head
     for (const uid of world.shop.gone) {
       named += 1;
       for (const t of standing) if (t.data.bought === uid) {
         namedThings += 1;
         const off = degreesOff(world.hands.head, t.p);
+        if (!leaving.has(t.id)) leaving.set(t.id, { seed, thing: t.id, kind: t.kind, namedTick: tick, endTick: null, atNamingDegrees: off, nearestDegrees: off, nearestTick: tick });
         nearestNamed = nearestNamed === null ? off : Math.min(nearestNamed, off);
         if (off <= IN_PICTURE_DEGREES) leftInPicture.push(`seed ${seed} ${t.kind} (${t.id}) on tick ${tick}, ${off.toFixed(1)} degrees`);
         if (off <= SHOP_CAP_VIEW_DEGREES) leftInCapView.push(`seed ${seed} ${t.kind} (${t.id}) on tick ${tick}, ${off.toFixed(1)} degrees`);
@@ -272,7 +284,7 @@ for (const seed of NIGHTS.seeds) {
     line.takenOffForUnserved.push(`seed ${seed} ${l.thing} taken off by tick ${l.tick} for ${row ? `${row.item} (in the queue from tick ${row.pressedTick})` : `order ${l.orderId}`}: ${!row ? "no such order seen" : row.left === null ? `still in the queue ("${row.lastPhase}") on the night's last tick ${tick}` : row.byGuard ? `dropped by the guard on tick ${row.left.tick}` : `gone from "${row.left.from}" on tick ${row.left.tick}${row.left.nightOver ? ", the night over" : ""}`}`);
   }
   const takeOff = { named: log.filter((l) => l.did === "named").length, done: log.filter((l) => l.did === "done").length, takenByPlayer: log.filter((l) => l.did === "taken_by_player").length, gaveUp: log.filter((l) => l.did === "gave_up").length, orderLeft: log.filter((l) => l.did === "order_left").length, each: log.map((l) => `seed ${seed} ${l.did} ${l.thing} on tick ${l.tick - night.startTick} for ${l.orderId}`) };
-  nights.push({ line, leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
+  nights.push({ leaving: [...leaving.values()], line, leftInPicture, leftInCapView, cameWithNoServe, takeOff, seed, ticks: tick, over: world.game.over, presses, orders: [...orders.values()], mostStanding, mostByFloor, headYawMoved: +headYawMoved.toFixed(1), refusedSpends, named, namedThings, nearestNamedDegrees: nearestNamed === null ? null : +(nearestNamed as number).toFixed(1) });
 }
 
 const pct = (sorted: number[], p: number): number => (sorted.length === 0 ? 0 : sorted[Math.min(sorted.length - 1, Math.ceil(p * sorted.length) - 1)]);
@@ -294,6 +306,17 @@ const summary = {
     named: nights.reduce((a, n) => a + n.takeOff.named, 0), done: nights.reduce((a, n) => a + n.takeOff.done, 0), takenByPlayer: nights.reduce((a, n) => a + n.takeOff.takenByPlayer, 0),
     gaveUp: nights.reduce((a, n) => a + n.takeOff.gaveUp, 0), orderLeft: nights.reduce((a, n) => a + n.takeOff.orderLeft, 0), aNight: nights.map((n) => n.takeOff.named),
   },
+  leaving: ((rows: LeavingRow[]) => ({
+    what: "every thing of an order named to go, its angle from straight ahead of the head read on every tick from the naming to the tick it stands in the room no more (B993, 2)",
+    things: rows.length,
+    [`within${IN_PICTURE_DEGREES}AtTheNaming`]: rows.filter((r) => r.atNamingDegrees <= IN_PICTURE_DEGREES).length,
+    [`within${SHOP_CAP_VIEW_DEGREES}AtTheNaming`]: rows.filter((r) => r.atNamingDegrees <= SHOP_CAP_VIEW_DEGREES).length,
+    [`within${IN_PICTURE_DEGREES}OverTheLeaving`]: rows.filter((r) => r.nearestDegrees <= IN_PICTURE_DEGREES).length,
+    [`within${SHOP_CAP_VIEW_DEGREES}OverTheLeaving`]: rows.filter((r) => r.nearestDegrees <= SHOP_CAP_VIEW_DEGREES).length,
+    longestLeavingTicks: Math.max(0, ...rows.map((r) => (r.endTick ?? r.namedTick) - r.namedTick)),
+    neverEnded: rows.filter((r) => r.endTick === null).length,
+    nearestByThing: [...rows].sort((x, y) => x.nearestDegrees - y.nearestDegrees).map((r) => `seed ${r.seed} ${r.kind} (${r.thing}): ${r.atNamingDegrees.toFixed(1)} degrees on tick ${r.namedTick} (the naming), nearest ${r.nearestDegrees.toFixed(1)} on tick ${r.nearestTick}, ${r.endTick === null ? "still standing on the last tick" : `gone on tick ${r.endTick}`}`),
+  }))(nights.flatMap((n) => n.leaving)),
   line: {
     mostInLineANight: nights.map((n) => n.line.mostInLine),
     longestPressToEndTicksANight: nights.map((n) => n.line.longestPressToEndTicks),
@@ -345,6 +368,7 @@ const md = [
   `Things that left with no hand on them (every thing of an order named to go): ${summary.noHand.thingsNamedToGo}. Of them within ${IN_PICTURE_DEGREES} degrees of straight ahead of the head on that tick (the headset's picture to its corners): ${summary.noHand.leftInThePicture.length} (${summary.noHand.leftInThePicture.join("; ") || "none"}); within the cap's ${SHOP_CAP_VIEW_DEGREES} degrees: ${summary.noHand.leftInTheCapsView.length} (${summary.noHand.leftInTheCapsView.join("; ") || "none"}). Bought things that came into the room of an order not served and not being served: ${summary.noHand.cameWithNoServe.length} (${summary.noHand.cameWithNoServe.join("; ") || "none"}).`,
   `The take-off: ${takeOffKind === "standin" ? "a STAND-IN for the table in this tool alone (mayTakeOff yes for every thing; the named thing away 196 ticks after its naming)" : "the engine as built, with no mayTakeOff: nothing can be named"}. Things named ${summary.takeOffs.named} (a night: ${summary.takeOffs.aNight.join(", ")}), taken off ${summary.takeOffs.done}, taken by the player before the touch ${summary.takeOffs.takenByPlayer}, given up ${summary.takeOffs.gaveUp}, ended because the order left ${summary.takeOffs.orderLeft}.`,
   `Orders named to go for room: ${summary.ordersNamedToGo}; the nearest of their things to straight ahead of the head on the tick it was named: ${summary.nearestNamedDegrees ?? "none"} degrees (a thing within ${SHOP_CAP_VIEW_DEGREES} degrees is not named, but for an order paid for and past the guard's limit).`,
+  `Every thing of an order named to go, read on every tick from its naming to the tick it stands no more (B993, 2): ${summary.leaving.things} things. Within ${IN_PICTURE_DEGREES} degrees of straight ahead: ${summary.leaving[`within${IN_PICTURE_DEGREES}AtTheNaming`]} at the naming, ${summary.leaving[`within${IN_PICTURE_DEGREES}OverTheLeaving`]} on some tick of the leaving. Within ${SHOP_CAP_VIEW_DEGREES}: ${summary.leaving[`within${SHOP_CAP_VIEW_DEGREES}AtTheNaming`]} at the naming, ${summary.leaving[`within${SHOP_CAP_VIEW_DEGREES}OverTheLeaving`]} over the leaving. The longest leaving ${summary.leaving.longestLeavingTicks} ticks. The five nearest: ${summary.leaving.nearestByThing.slice(0, 5).join("; ") || "none"}.`,
   `The line (B1029, 2), a night in the seeds' order. Most orders in the queue at once: ${summary.line.mostInLineANight.join(", ")}. Longest from a press to that order's end, ticks: ${summary.line.longestPressToEndTicksANight.join(", ")} (the longest: ${summary.line.longestPressToEnd.of}). Orders over 5,400 ticks from press to end: ${summary.line.over5400.join("; ") || "none"}.`,
   `Presses that made no order while an order stood in the queue: ${summary.line.struckWithALineANight.join(", ")}; of them with the player's dollars at or over the price on that tick: ${summary.line.struckWithALineDollarsCoveredANight.join(", ")}. Presses that made no order with the queue empty: ${summary.line.struckWithNoLineANight.join(", ")}. Most dollars of unpaid orders in the queue on one tick: ${summary.line.heldDollarsMostANight.join(", ")}.`,
   `The plate: ticks with an order in the queue ${summary.line.lineTicks}; of them ticks on which the thing of an order in the queue shows neither ORDERED nor TABLE'S FULL (plateFromWorld of src/shop/plate.ts, read after the tick): ${summary.line.noPlateTicks}${summary.line.noPlateFirst.length ? ` (the first: ${summary.line.noPlateFirst.join("; ")})` : ""}.`,
