@@ -113,8 +113,14 @@ const nightOf = (seed: number): Read => {
  * on seeds 2 / 3 / 1987 where 17 / 33 / 33 stood (seed 2 up 2, seed 3 down 3, seed 1987 up 3); wrong=0 and
  * big<=bigOld on all three. The faces' owner MEASURED 27 / 27 on seeds 3 / 1987 on its own merge, which has not
  * the leans; the joiner 28 / 28 on 191904fc. The count moves with any change that moves the men's night.
+ * COUNTED BY HAND BY THE JOINER (the lead's B835 (5)) on the join's batch at d4af5470, MEASURED Dec 5, 2026,
+ * 10:45 AM MT: 15 / 31 / 38 on seeds 2 / 3 / 1987 where 19 / 30 / 36 stood (seed 2 down 4, seed 3 up 1, seed
+ * 1987 up 2); wrong=0 and big===bigOld on all three. The mover is the faces' 1fb310a0 (19 / 30 / 36 on the merge
+ * before it, 4e82cd12; 15 / 31 / 38 on its merge, 07021917: MEASURED). Its reason, STATED by the faces' owner: Sal's
+ * pendingLaugh is queued after a pot push (src/scenes/sal/puppet/system.ts), which moves the men's night. The
+ * standing chains are unmoved: tests/men.rowswhole.test.ts 3 of 3 on d4af5470 (MEASURED).
  */
-const PINNED: Record<number, number> = { 2: 19, 3: 30, 1987: 36 };
+const PINNED: Record<number, number> = { 2: 15, 3: 31, 1987: 38 };
 
 describe("the men: a new look and the stand-in's own from-point (lookFromStand)", () => {
   for (const seed of [2, 3, 1987]) {
