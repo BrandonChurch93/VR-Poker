@@ -1,0 +1,37 @@
+{
+ "commit": "377fe5fecb161296eeae3fe59afb7bb5586dc20c+changes",
+ "twoPasses": {
+  "draws": 110,
+  "triangles": 203291
+ },
+ "onePass": {
+  "draws": 106,
+  "triangles": 199535
+ },
+ "materialsSet": [
+  {
+   "shape": "every glass",
+   "material": "prop.glass.mat",
+   "visible": true,
+   "depthWrite": false
+  },
+  {
+   "shape": "every whiskey_bottle",
+   "material": "prop.wbottle.mat",
+   "visible": true,
+   "depthWrite": false
+  },
+  {
+   "shape": "every liquid",
+   "material": "prop.liquid.mat",
+   "visible": true,
+   "depthWrite": true
+  },
+  {
+   "shape": "tablethingashtray_1",
+   "material": "prop.ashtray.mat",
+   "visible": true,
+   "depthWrite": false
+  }
+ ]
+}
