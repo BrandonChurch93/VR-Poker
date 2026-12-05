@@ -1,0 +1,158 @@
+{
+ "id": "A6.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, barely a word] Nothing from me.",
+ "scene": {
+  "file": "audio/voice/source/A6.07.take1.wav",
+  "start": 0.14,
+  "end": 1.66
+ },
+ "seconds": 1.52,
+ "words": {
+  "start": 0.34,
+  "end": 1.54
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.345,
+   "end": 0.345
+  },
+  {
+   "c": "N",
+   "start": 0.345,
+   "end": 0.426
+  },
+  {
+   "c": "o",
+   "start": 0.426,
+   "end": 0.507
+  },
+  {
+   "c": "t",
+   "start": 0.507,
+   "end": 0.527
+  },
+  {
+   "c": "h",
+   "start": 0.527,
+   "end": 0.567
+  },
+  {
+   "c": "i",
+   "start": 0.567,
+   "end": 0.588
+  },
+  {
+   "c": "n",
+   "start": 0.588,
+   "end": 0.628
+  },
+  {
+   "c": "g",
+   "start": 0.628,
+   "end": 0.649
+  },
+  {
+   "c": " ",
+   "start": 0.649,
+   "end": 0.75
+  },
+  {
+   "c": "f",
+   "start": 0.75,
+   "end": 0.77
+  },
+  {
+   "c": "r",
+   "start": 0.77,
+   "end": 0.831
+  },
+  {
+   "c": "o",
+   "start": 0.831,
+   "end": 0.851
+  },
+  {
+   "c": "m",
+   "start": 0.851,
+   "end": 0.871
+  },
+  {
+   "c": " ",
+   "start": 0.871,
+   "end": 0.953
+  },
+  {
+   "c": "m",
+   "start": 0.953,
+   "end": 1.034
+  },
+  {
+   "c": "e",
+   "start": 1.034,
+   "end": 1.074
+  },
+  {
+   "c": ".",
+   "start": 1.074,
+   "end": 1.074
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nothing",
+   "start": 0.345,
+   "end": 0.649
+  },
+  {
+   "w": "from",
+   "start": 0.75,
+   "end": 0.871
+  },
+  {
+   "w": "me.",
+   "start": 0.953,
+   "end": 1.074
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2fbefcbbea64ff68",
+  "sound": {
+   "from": 0.03,
+   "to": 1.4
+  },
+  "firstWordAfterSound": 0.315,
+  "movedBy": {
+   "start": {
+    "w": "me.",
+    "by": 0.107,
+    "timing": 1.06,
+    "tool": 0.953
+   },
+   "end": {
+    "w": "me.",
+    "by": 0.146,
+    "timing": 1.22,
+    "tool": 1.074
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

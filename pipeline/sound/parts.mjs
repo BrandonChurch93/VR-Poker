@@ -7,8 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readLedger, measuredPrice } from "./lib/ledger.mjs";
-import { wavHeader } from "./lib/files.mjs";
-import { PART_ROWS, PART_ROW_IDS, partsPlan, partsMayBuy, joinParts, pitchRise, partLength } from "./lib/parts.mjs";
+import { wavHeader, loudness } from "./lib/files.mjs";
+import { PART_ROWS, PART_ROW_IDS, partsPlan, partsMayBuy, joinParts, pitchRise, partLength, MIXER_MEASURE } from "./lib/parts.mjs";
 import { checkSound, peak, db } from "../../tools/lib/audiochecks.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -45,7 +45,31 @@ const glide = (seconds, fromHz, toHz, level) => {
     return Math.sin(phase) * level * Math.min(1, i / 480, (n - i) / 480);
   });
 };
+// M80, the true peak of a float sum by ffmpeg's ebur128 (`loudness` in lib/files.mjs, the measure a kept take is
+// read with): the samples go to it as 32-bit float, so a sum over full scale is read as it is, not clipped.
+const ffmpegTruePeak = (samples) => {
+  const file = path.join(root, "out/work/sound/parts-dry", "sum.float.wav");
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  // A WAV of 32-bit float samples (format 3), one channel: the header by hand, the samples as they stand.
+  const data = Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength);
+  const h = Buffer.alloc(44);
+  h.write("RIFF", 0); h.writeUInt32LE(36 + data.length, 4); h.write("WAVE", 8); h.write("fmt ", 12);
+  h.writeUInt32LE(16, 16); h.writeUInt16LE(3, 20); h.writeUInt16LE(1, 22); h.writeUInt32LE(rate, 24);
+  h.writeUInt32LE(rate * 4, 28); h.writeUInt16LE(4, 32); h.writeUInt16LE(32, 34); h.write("data", 36); h.writeUInt32LE(data.length, 40);
+  fs.writeFileSync(file, Buffer.concat([h, data]));
+  const got = loudness(file).truePeak;
+  fs.rmSync(file, { force: true });
+  if (!Number.isFinite(got)) throw new Error("ffmpeg did not read the sum's true peak. Nothing was joined.");
+  return got;
+};
+/** Both of the repo's true-peak measures; holdJoined sets the gain by the higher reading and records which gave it (M80 / Call 195). */
+const FFMPEG_MEASURE = Object.freeze({ read: ffmpegTruePeak, by: "ffmpeg's ebur128" });
+const BOTH_MEASURES = [MIXER_MEASURE, FFMPEG_MEASURE];
+const twoReadings = (samples) => `mixer ${f(MIXER_MEASURE.read(samples))} dB, ffmpeg ${f(ffmpegTruePeak(samples), 1)} dB`;
+
+// M80: a joined file is never clipped at full scale. A sample over full scale stops the write; it is not cut off.
 const writeWav = (file, samples) => {
+  if (peak(samples) > 1) throw new Error(`${path.basename(file)}: a sample stands over full scale (${f(db(peak(samples)))} dB). It is not clipped and not written (M80).`);
   const bytes = Buffer.alloc(samples.length * 2);
   for (let i = 0; i < samples.length; i++) bytes.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(samples[i] * 32767))), i * 2);
   fs.writeFileSync(file, Buffer.concat([wavHeader(bytes.length, rate, 1), bytes]));
@@ -82,8 +106,13 @@ const dry = () => {
         ok = ok && r.pass === true && flat.pass === false && none.pass === null;
       }
     });
-    const j = joinParts(id, parts, { rowSeconds: row.seconds });
+    const j = joinParts(id, parts, { rowSeconds: row.seconds, truePeakMaxDb: config.mix.truePeakMaxDb, measure: BOTH_MEASURES });
     for (const l of j.lines) console.log(`  ${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
+    // M80, the record: the parts' peaks as laid (before the sum and before the gain), the sum's true peak, the one gain, the peak after it.
+    const c = j.ceiling;
+    console.log(`  M80, the record: parts as laid ${j.inJoined.map((q) => `${q.key} ${f(q.joinedDb)} dB`).join(", ")}; the sum's true peak ${f(c.sumTruePeakDb)} dB; one gain ${f(c.gainDb)} dB; the true peak after it ${f(c.afterTruePeakDb)} dB (limit ${f(c.limitDb, 1)} dB, margin ${c.marginDb} dB; read by ${c.by})`);
+    console.log(`  the two readings: the sum ${twoReadings(j.sum)}; after the gain ${twoReadings(j.samples)}`);
+    ok = ok && c.held;
     // M66 (a): "For the joined file only M50's own line holds: no longer than the row's 3 s." The kit's 10% length
     // check is not asked of the joined file; every other check of the row is.
     const checks = checkSound(j.samples, j.rate, row, E.checks).filter((l) => l.name !== "length");
@@ -91,10 +120,14 @@ const dry = () => {
     for (const l of checks) console.log(`  ${l.pass ? "PASS" : "FAIL"}: the row's own check, ${l.name}: ${String(l.detail).slice(0, 200)}`);
     const file = path.join(out, `${id}.joined.wav`);
     writeWav(file, j.samples);
-    console.log(`  written ${path.relative(root, file)}: ${f(j.seconds, 3)} s, peak ${f(db(peak(j.samples)), 1)} dB`);
+    // A second reading of the file as written, by the measure the ship's rule reads a file with (ffmpeg's ebur128).
+    const read = loudness(file);
+    console.log(`  the written file read back by ffmpeg: true peak ${Number.isFinite(read.truePeak) ? f(read.truePeak, 1) : "not read"} dB (limit ${f(config.mix.truePeakMaxDb, 1)} dB)`);
+    ok = ok && (!Number.isFinite(read.truePeak) || read.truePeak <= config.mix.truePeakMaxDb);
+    console.log(`  written ${path.relative(root, file)}: ${f(j.seconds, 3)} s, loudest sample ${f(db(peak(j.samples)), 2)} dB (the float sum before the gain: ${f(db(peak(j.sum)), 2)} dB)`);
     ok = ok && j.pass;
   }
-  console.log(ok ? "The dry run ran to its end: the join, the levels, M66's lengths and mark and R2's measure answer as written. No call was made." : "The dry run did NOT answer as written. No call was made.");
+  console.log(ok ? "The dry run ran to its end: the join, the levels, M66's lengths and mark, M80's ceiling and R2's measure answer as written. No call was made." : "The dry run did NOT answer as written. No call was made.");
   process.exit(ok ? 0 : 3);
 };
 

@@ -239,6 +239,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
         const told = poseOf(s, tick, world.seed, VINCE, c);
         let eyeHalfM: number | undefined;
+        // The body's laugh goes to the face (the lead's B552 (1); src/faces reads `body.laugh` from the faces'
+        // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file
+        // compiles before and after the face's type names it.
+        const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
         const read = (): Face =>
           faceAt({
             man: "Vince",
@@ -248,7 +252,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             performance: options.lines?.get(s.lineId) ?? null,
             lastPerformance: options.lines?.get(s.lastLineId) ?? null,
             seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
-            body: { puff: told.puff, smile: told.smile, brow: told.brow },
+            body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) },
             stepped: man.stepped,
             head: head.numbers,
           });

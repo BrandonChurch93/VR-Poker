@@ -26,7 +26,9 @@ const dataFile = path.join(root, "audio/records/words-heard.json");
 const listFile = path.join(root, "audio/records/WORDS-HEARD.md");
 // Decision B39: the list lives in config/showcase.json under elevenlabs.checks.sameWords.
 /** A cut whose text was sent with no word in it: a cue, or a line sent as a bracket and the filler (by the cut's own record of the text sent). */
-export const sentNoWord = (c) => sendsNoWord({ kind: c.kind }, c.kind === "line" ? c.text_sent ?? "x" : "");
+// A cut whose words were cut away (`wordsCutAway` in its record: Vince's laugh, C6.21, sent with words after the
+// laugh that never ship; the ninth owner's brief, Job 1) holds no word either.
+export const sentNoWord = (c) => Boolean(c.wordsCutAway) || Boolean(c.laughWrittenOut) || sendsNoWord({ kind: c.kind }, c.kind === "line" ? c.text_sent ?? "x" : "");
 export const sameWords = () => readSameWords(JSON.parse(fs.readFileSync(path.join(root, "config/showcase.json"), "utf8")));
 const python = () => process.env.SOUND_STT_PYTHON || path.join(root, "out/work/stt/venv/bin/python");
 const shaOf = (file) => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
@@ -86,7 +88,7 @@ export const hearCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), only =
     const noWord = sentNoWord(c);
     const spoken = !noWord ? row.spoken ?? row.text ?? "" : "";
     const asksWordless = noWord || Boolean(row.sound_lead || row.sound_mid || row.tag);
-    return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", direction: row.tag ?? "", same, syllables: wordless.syllables });
+    return hearing({ spoken, heard: h.text, wordless: asksWordless, before: i > 0 ? rowOf(list[i - 1].id).spoken ?? "" : "", after: [i + 1 < list.length ? rowOf(list[i + 1].id).spoken ?? "" : "", c.wordsCutAway?.words ?? ""].join(" ").trim(), direction: row.tag ?? "", same, syllables: wordless.syllables });
   };
   const first = hearFiles(cuts.map(fileOf), MODELS[0], data);
   const firstOf = new Map(cuts.map((c) => [c.id, one(c, first.get(fileOf(c)))]));

@@ -356,6 +356,18 @@ export const renderTake = async (takeUrl: string | MadeUpTake, manifestUrl: stri
       void ctx.resume();
     });
   }
+  // THE TAIL IS READ TOO (Dec 5, 2026). The render runs `tailSeconds` on after the take's last tick and no
+  // tick comes there, so the guard's count (M37), read at a tick, read no frame of it: a one-shot still
+  // sounding over the take's end was in the render and in no count. At every tick's time in the tail the
+  // player's stats are asked for, which takes a reading and nothing else: no row is played, nothing is
+  // moved, the tick does not go on. The stats asked for below, once the render is whole, read its last frames.
+  // After `standUpAtTick` the player does not run and reads nothing, as on the page.
+  for (let t = take.ticks + 1; (t / clock.tickHz) * rate + 128 < Math.round(seconds * rate); t++) {
+    void ctx.suspend(t / clock.tickHz).then(() => {
+      player.stats();
+      void ctx.resume();
+    });
+  }
   const out = await ctx.startRendering();
   last = [out.getChannelData(0), out.getChannelData(1)];
   tapped = options.tap ? [out.getChannelData(2), out.getChannelData(3)] : [];
