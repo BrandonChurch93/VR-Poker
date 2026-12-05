@@ -220,6 +220,25 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     m.twoStage = false;
   };
 
+  /**
+   * How far the nearest thing this hand could take lies from any of these points of it, metres beyond the thing's
+   * surface (measured as the grab measures its reach), and which thing. 9 and null when none is within 0.2 m.
+   */
+  const nearestTakeable = (world: World, side: HandSide, points: Vec3[]): { m: number; id: string | null } => {
+    const otherHolds = world.hands[side === "left" ? "right" : "left"].holds;
+    let best: { m: number; id: string | null } = { m: 9, id: null };
+    for (const from of points) {
+      for (const s of port.near(world, from, 0.2, side)) {
+        if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) continue;
+        if (otherHolds !== null && s.id === otherHolds) continue;
+        const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
+        const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
+        if (reach < best.m) best = { m: reach, id: s.id };
+      }
+    }
+    return best;
+  };
+
   /** Steps one hand. Returns true when nothing of it changed this tick and the step was skipped. */
   const stepHand = (world: World, side: HandSide, input: HandInput, tick: number, ctx: Ctx): boolean => {
     const st: HandState = world.hands[side];
@@ -236,6 +255,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.seen = undefined;
       m.closedAt = -1;
       m.wasClosed = true;
+      if (m.tapAt >= 0 && m.strike) m.strike = { ...m.strike, move: "closed after" };
+      m.tapAt = -1;
       if (st.holds !== null) releaseHold(st, m, tick);
       const layout = port.layout(world);
       const rail = layout.feltRadius !== undefined && layout.railRise !== undefined ? { feltRadius: layout.feltRadius, railRise: layout.railRise } : undefined;
@@ -285,7 +306,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       options.onSkip?.(side, tick);
       return true;
     }
-    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt };
+    const was = { holds: st.holds, wrist: st.wrist, pinch: st.pinch, curl: st.curl, real: m.real, lag: m.lag, blocked: m.blocked, height: m.heightBefore, closed: m.wasClosed, knockAt: m.knockAt, tapAt: m.tapAt };
     const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
     const layout = port.layout(world);
     const nextReal: Pose = { p: [input.wrist.p[0], input.wrist.p[1], input.wrist.p[2]], q: qSafe(input.wrist.q) };
@@ -327,6 +348,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // closes on a thing, or that closed and then comes to rest at one, takes it as before.
     const striking = closed && isFist({ curl: inCurl }) && !teleported && overTable && height <= STRIKE_FROM_M && speed >= T.knockMetresPerSecond;
     if (striking && height <= 0 && heightBefore > 0) m.closedAt = -1;
+    // How fast the real palm is going over the table, sideways (a hand being carried, not one coming down on a thing).
+    const palmNow = toRoom(nextReal, palmPointLocal(side));
+    const palmWas = toRoom(before, palmPointLocal(side));
+    const carried = !teleported && Math.hypot(palmNow[0] - palmWas[0], palmNow[2] - palmWas[2]) * hz > T.carryMetresPerSecond;
     const blendTicks = ticksOf(ctx.config.hands.checks.blendInSeconds, ctx);
     let letGo = false;
     if (st.holds !== null) {
@@ -351,6 +376,8 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           // A thing the whole hand takes is taken by the palm: it has to lie where the palm faces, not beside the
           // knuckles or behind the back of the hand (a fist made beside the player's glass is not a hand on the glass).
           if (wants === "" && whole && !palmFacesThing(side, clay, s)) return false;
+          // nor is a closed hand that is being carried past it
+          if (wants === "" && whole && carried) return false;
           // a flat thing is reached in its own frame: across its face, and off it
           const off = rot(qConj(qSafe(s.q)), sub(from, s.p));
           const reach = s.flat ? Math.max(Math.hypot(off[0], off[2]) - s.radius, Math.abs(off[1]) - s.halfHeight) : dist(from, s.p) - Math.max(s.radius, s.halfHeight);
@@ -443,6 +470,24 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (!teleported && st.holds === null && !letGo && overTable && height <= 0 && heightBefore > 0 && speed >= T.knockMetresPerSecond && (m.knockAt < 0 || tick - m.knockAt >= ticksOf(T.knockAgainSeconds, ctx)) && (m.letGoAt < 0 || tick - m.letGoAt >= ticksOf(T.knockAgainSeconds, ctx))) {
       m.knockAt = tick;
       moreOf(world).knocks.push({ side, at: tidy3([lowestAt[0], layout.feltY, lowestAt[2]]), speed: tidy(speed) });
+      // Is the strike the player's knock (his check)? A fist's is, at once. An open hand's is only on bare felt:
+      // with a thing it could take within reach of its palm or fingertips it is a hand reaching for that thing.
+      const fist = closed && isFist({ curl: inCurl });
+      const near = fist ? { m: 9, id: null } : nearestTakeable(world, side, [toRoom(m.real, palmPointLocal(side)), toRoom(m.real, gp), ...realPoints.tips]);
+      const bare = near.m > T.grabReachM + T.tapClearM;
+      m.strike = { tick, fist, nearM: tidy(near.m), near: near.id, move: fist ? "sent" : bare ? "waits" : "beside a thing" };
+      m.tapAt = !fist && bare ? tick : -1;
+      if (fist) moreOf(world).knockMoves.push({ side, struckAt: tick });
+    } else if (m.tapAt >= 0) {
+      // An open hand struck bare felt: the move waits. A hand that then closes, or takes a thing, was reaching.
+      if (st.holds !== null || (closed && !was.closed)) {
+        if (m.strike) m.strike = { ...m.strike, move: "closed after" };
+        m.tapAt = -1;
+      } else if (tick - m.tapAt >= ticksOf(T.tapWaitSeconds, ctx)) {
+        moreOf(world).knockMoves.push({ side, struckAt: m.tapAt });
+        if (m.strike) m.strike = { ...m.strike, move: "sent" };
+        m.tapAt = -1;
+      }
     }
     m.heightBefore = tidy(height);
     const settled =
@@ -459,7 +504,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       was.lag === m.lag &&
       was.blocked === m.blocked &&
       was.height === m.heightBefore &&
-      was.knockAt === m.knockAt;
+      was.knockAt === m.knockAt &&
+      was.tapAt < 0 &&
+      m.tapAt < 0;
     m.seen = { pinch: inPinch, curl: [...inCurl] as FiveFingers, holds: input.holds, solids: solidsNow, settled };
     return false;
   };
@@ -519,6 +566,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       if (safeTick === tick) lastValidTick = tick;
       const more = moreOf(world);
       more.knocks = [];
+      more.knockMoves = [];
       world.hands.presses = Array.isArray(inputs.presses) ? inputs.presses.filter((name) => !name.startsWith("move:")) : [];
       const fallbackHead: Pose = finiteBounded3(world.hands.head?.p)
         ? { p: world.hands.head.p, q: qSafe(world.hands.head.q) }

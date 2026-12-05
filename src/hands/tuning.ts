@@ -16,6 +16,22 @@ export const handsTuning = {
   /** A knock: the real hand meets the felt at least this fast, and not again inside the second number. */
   knockMetresPerSecond: 0.3,
   knockAgainSeconds: 0.3,
+  /**
+   * An open hand that strikes the felt is the player's knock only on bare felt: no thing it could take within the
+   * grab reach and this much more of its palm or fingertips (a hand reaching for his chips or his cards is not a
+   * check), metres. And only if it has not closed or taken a thing this long after the strike, seconds: the move
+   * goes out that much late. A fist's knock goes out on the strike. (Ruling B360; both measured over the grid of
+   * pipeline/look/bench/hands_tools/knock_grid.ts.)
+   */
+  tapClearM: 0.02,
+  tapWaitSeconds: 0.25,
+  /**
+   * A closed hand carried sideways over the table faster than this takes no whole-hand thing it was not told to take
+   * by name: a fist made before the reach and carried past the player's glass is on its way somewhere, not a hand on
+   * the glass. Measured over the same grid: a carried fist took the glass at 0.79, 0.86 and 1.03 m/s; every take on
+   * purpose (936 of them) was made at 0 m/s sideways. (Ruling B360, 2 ii.)
+   */
+  carryMetresPerSecond: 0.4,
   /** The watch shows when the back of the left wrist faces the eyes this squarely (cosine) and within this distance. */
   watchFacing: 0.85,
   watchWithinM: 0.6,

@@ -43,6 +43,17 @@ export interface HandMore {
   heightBefore: number;
   /** The tick of this hand's last knock, -1 before any. */
   knockAt: number;
+  /**
+   * The tick an open hand struck bare felt and its knock move is waiting (-1: none waits). The move goes out
+   * `tuning.tapWaitSeconds` later unless the hand has closed or taken a thing by then (a reach, not a knock).
+   */
+  tapAt: number;
+  /**
+   * The hand's last strike on the felt, for measures and tests: the tick, whether the hand was a fist, how far the
+   * nearest takeable thing was from the palm or the fingertips (metres beyond its surface; 9 when none was near) and
+   * which, and what became of the move ("sent", "waits", "beside a thing", "closed after").
+   */
+  strike: { tick: number; fist: boolean; nearM: number; near: string | null; move: "sent" | "waits" | "beside a thing" | "closed after" } | null;
   /** What the last whole step of this hand was given (the wrist is `real`): and whether that step left the hand exactly as it found it (`settled`). A tick that gives a settled, empty hand the same again changes nothing and is skipped. */
   seen?: { pinch: number; curl: FiveFingers; holds?: string | null; solids: number; settled: boolean };
 }
@@ -93,8 +104,14 @@ export interface HandsMore {
   right: HandMore;
   watch: WatchMore;
   reader: ReaderMore;
-  /** Knocks that landed THIS tick, for the reader and for the sound. Emptied each tick. */
+  /** Strikes on the felt that landed THIS tick, for the table's event and the sound. Emptied each tick. */
   knocks: { side: HandSide; at: Vec3; speed: number }[];
+  /**
+   * The knocks that are the player's move (src/core/CONTRACT.md, the move reader), told THIS tick. A fist's strike is
+   * one on its own tick. An open hand's strike is one only on bare felt and when the hand did not then close: it is
+   * told `tuning.tapWaitSeconds` after the strike. `struckAt` is the tick of the strike. Emptied each tick.
+   */
+  knockMoves: { side: HandSide; struckAt: number }[];
 }
 
 const hand = (wrist: Pose): HandMore => ({
@@ -116,6 +133,8 @@ const hand = (wrist: Pose): HandMore => ({
   wasClosed: false,
   heightBefore: 1,
   knockAt: -1,
+  tapAt: -1,
+  strike: null,
 });
 export const emptyReader = (): ReaderMore => ({
   toldStacks: 0,
@@ -142,4 +161,5 @@ export const emptyHandsMore = (left: Pose, right: Pose): HandsMore => ({
   watch: { up: false, touching: null, touchingSince: 0, given: false, helpAt: -1 },
   reader: emptyReader(),
   knocks: [],
+  knockMoves: [],
 });
