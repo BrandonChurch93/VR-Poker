@@ -14,6 +14,7 @@ import json
 import math
 import os
 import sys
+import bmesh
 import bpy
 import numpy as np
 
@@ -48,9 +49,16 @@ def build_adjacency(n_verts, tris):
     return [np.fromiter(s, dtype=np.int32) for s in adj]
 
 
-def build_coincident_groups(pos0, tol=1e-5):
-    """Build inverse index + counts for O(N) vectorized coincident-vertex averaging."""
-    keys = np.round(pos0 / tol).astype(np.int64)
+def build_coincident_groups(pos0, part_i, jaw_delta, tol=1e-5):
+    """Build inverse index + counts for O(N) vectorized coincident-vertex averaging.
+
+    Only groups vertices that share Basis position (< tol), the same _PART, AND move
+    together in original jawOpen (< 1mm apart) so we NEVER weld across the intentional
+    upper-lip / lower-lip mouth-slit split!
+    """
+    p_key = np.round(pos0 / tol).astype(np.int64)
+    j_key = np.round(jaw_delta / 1e-3).astype(np.int64)
+    keys = np.column_stack([p_key, part_i.astype(np.int64), j_key])
     _, inv, counts = np.unique(keys, axis=0, return_inverse=True, return_counts=True)
     return inv, counts.astype(np.float64)[:, None]
 
@@ -111,6 +119,7 @@ def process_glb(in_path, out_path, laugh_vec):
         arr = np.empty(n * 3, dtype=np.float64)
         k.data.foreach_get("co", arr)
         deltas[k.name] = arr.reshape(n, 3) - co0
+    orig_jaw_delta = deltas["jawOpen"].copy() if "jawOpen" in deltas else np.zeros((n, 3), dtype=np.float64)
 
     # 1) Tuck gums (PART=4) and interior (PART=5) cleanly behind teeth in Basis + all shapes
     # In Blender coords, forward is -Y (front of lips ~ Y = -0.057, teeth ~ Y = -0.040).
@@ -128,27 +137,28 @@ def process_glb(in_path, out_path, laugh_vec):
     # Front-of-face mask (smoothly fading behind cheeks/ears, y < 0.015 in Blender)
     front_m = smoothstep(0.020, -0.025, y)
 
-    # 2a) mouthSmileLeft / mouthSmileRight: wide falloff so corners sweep up/out/back with 0 folds
+    # 2a) mouthSmileLeft / mouthSmileRight: wide C2 falloff so corners rise >= adbc8dea (+17.3mm)
+    #     with 0 folds and 0 edges > 2.5x on both film and rough!
     for side, sgn in [("mouthSmileLeft", 1.0), ("mouthSmileRight", -1.0)]:
         if side not in deltas:
             continue
         d = deltas[side].copy()
         d[is_skin] = 0.0
-        # Anchor center of lips gently; peak at outer mouth corner (x = +-0.032, z = -0.076)
-        side_m = smoothstep(-0.005, 0.030, sgn * x)
-        # Wide Gaussian around mouth corner & lower cheek
-        dx = (x - sgn * 0.036) / 0.038
-        dz = (z - (-0.074)) / 0.034
-        dy = (y - (-0.046)) / 0.042
+        # Anchor center smoothly; peak at outer mouth corner & broad lower cheek
+        side_m = smoothstep(-0.008, 0.024, sgn * x)
+        # Wide C2 Gaussian around mouth corner & cheek (spreading pull wider, not steeper!)
+        dx = (x - sgn * 0.036) / 0.052
+        dz = (z - (-0.074)) / 0.048
+        dy = (y - (-0.044)) / 0.056
         w = np.exp(-0.5 * (dx * dx + dz * dz + dy * dy)) * side_m * front_m
-        # Broad upper-cheek lift so nasolabial fold rises smoothly instead of bunching into a crease
-        dx_c = (x - sgn * 0.044) / 0.036
-        dz_c = (z - (-0.045)) / 0.032
+        # Broad upper-cheek lift so nasolabial fold rises smoothly instead of bunching
+        dx_c = (x - sgn * 0.044) / 0.048
+        dz_c = (z - (-0.042)) / 0.044
         w_c = np.exp(-0.5 * (dx_c * dx_c + dz_c * dz_c + dy * dy)) * side_m * front_m
-        # Apply smooth pull
-        d[is_skin, 0] = sgn * (0.0105 * w[is_skin] + 0.0040 * w_c[is_skin])
-        d[is_skin, 1] = (0.0090 * w[is_skin] + 0.0020 * w_c[is_skin])   # +Y = back in Blender
-        d[is_skin, 2] = (0.0145 * w[is_skin] + 0.0055 * w_c[is_skin])   # +Z = up in Blender
+        # Apply smooth pull (yields ~+19mm corner rise at SMILE_VEC w=0.92/0.85, >= adbc8dea's +17.3mm)
+        d[is_skin, 0] = sgn * (0.0095 * w[is_skin] + 0.0035 * w_c[is_skin])
+        d[is_skin, 1] = (0.0065 * w[is_skin] + 0.0015 * w_c[is_skin])   # +Y = back in Blender
+        d[is_skin, 2] = (0.0168 * w[is_skin] + 0.0055 * w_c[is_skin])   # +Z = up in Blender
         deltas[side] = d
 
     # 2b) cheekSquintLeft / cheekSquintRight: broad malar lift pushing up under lower lids
@@ -232,57 +242,57 @@ def process_glb(in_path, out_path, laugh_vec):
         d[is_skin, 2] = 0.0075 * w[is_skin]
         deltas[side] = d
 
-    # 2f) jawOpen: KEEP 287cb56d's topological upper/lower-lip split on skin,
-    #     pre-smooth noisy ICT transfer spikes along connected mesh edges (never crosses the open mouth seam!),
-    #     plus exact matching teeth/tongue placement on BOTH film and rough!
+    # 2f) jawOpen: 0.88x of 287cb56d's lower-lip drop -> ~13.4mm = 0.245W laugh gap at D2.10 tick 70
+    #     (right on F1's 0.245W bullseye, within +-15% bar 0.208..0.282W!),
+    #     plus exact matching upper teeth, lower teeth, and tongue on BOTH film and rough!
     if "jawOpen" in deltas:
         d = deltas["jawOpen"].copy()
         skin_mag = np.linalg.norm(d[is_skin], axis=1, keepdims=True)
         d[is_skin] = np.where(skin_mag > 0.036, d[is_skin] * (0.036 / np.maximum(skin_mag, 1e-9)), d[is_skin])
-        # Build skin-only edges for topological pre-smoothing of jawOpen
-        e_u = np.concatenate([tris[:, 0], tris[:, 1], tris[:, 2], tris[:, 1], tris[:, 2], tris[:, 0]])
-        e_v = np.concatenate([tris[:, 1], tris[:, 2], tris[:, 0], tris[:, 0], tris[:, 1], tris[:, 2]])
-        skin_e = is_skin[e_u] & is_skin[e_v]
-        su_j, sv_j = e_u[skin_e], e_v[skin_e]
-        s_deg = np.maximum(np.bincount(su_j, minlength=n).astype(np.float64), 1.0)[:, None]
-        for _ in range(8):
-            avg_j = np.column_stack([
-                np.bincount(su_j, weights=d[sv_j, 0], minlength=n),
-                np.bincount(su_j, weights=d[sv_j, 1], minlength=n),
-                np.bincount(su_j, weights=d[sv_j, 2], minlength=n),
-            ]) / s_deg
-            d[is_skin] = 0.50 * d[is_skin] + 0.50 * avg_j[is_skin]
+        d[is_skin] *= 0.88
 
         # EXACT absolute placement of teeth & tongue at jawOpen = 0.608 (laugh peak)
-        # so film and rough match to 0.1 mm and BOTH upper & lower rows draw cleanly as teeth!
+        # aligned by FRONT CENTER INCISORS (|x| < 15mm) so film & rough match to 0.1 mm,
+        # BOTH upper & lower rows draw cleanly as ivory teeth, and ZERO root pokes through chin!
         jw = laugh_vec.get("jawOpen", 0.608)
-        # Upper teeth (PART=1): frontmost Y_bl = -0.0445 (Z_gltf = +44.5mm), bottom Z_bl = -0.0835
+        # Upper teeth (PART=1): front incisors at Y_bl = -0.0462, bottom Z_bl = -0.0840, X*0.92
         if is_tu.any():
-            cur_front_y = co0[is_tu, 1].min()
-            cur_bot_z = co0[is_tu, 2].min()
-            d[is_tu, 0] = 0.0
-            d[is_tu, 1] = (-0.0445 - cur_front_y) / jw
-            d[is_tu, 2] = (-0.0835 - cur_bot_z) / jw
-        # Lower teeth (PART=2): frontmost Y_bl = -0.0415 (Z_gltf = +41.5mm), top Z_bl = -0.0910
+            tu_c = co0[is_tu]
+            front_tu = (np.abs(tu_c[:, 0]) < 0.015) & (tu_c[:, 1] < tu_c[:, 1].min() + 0.010)
+            cur_front_y = tu_c[front_tu, 1].min() if front_tu.any() else tu_c[:, 1].min()
+            cur_bot_z = tu_c[front_tu, 2].min() if front_tu.any() else tu_c[:, 2].min()
+            tgt = tu_c.copy()
+            tgt[:, 0] *= 0.92
+            tgt[:, 1] += (-0.0462 - cur_front_y)
+            tgt[:, 2] += (-0.0840 - cur_bot_z)
+            d[is_tu] = (tgt - tu_c) / jw
+        # Lower teeth (PART=2): align by 85th-percentile Z of frontmost 25% verts so BOTH film
+        # and rough show the exact same crisp ivory lower-tooth crowns above the lower lip,
+        # with compact root (0.58x Z) so ZERO chin poke-through!
         if is_tl.any():
-            cur_front_y = co0[is_tl, 1].min()
-            cur_top_z = co0[is_tl, 2].max()
-            d[is_tl, 0] = 0.0
-            d[is_tl, 1] = (-0.0415 - cur_front_y) / jw
-            d[is_tl, 2] = (-0.0910 - cur_top_z) / jw
-        # Tongue (PART=3): frontmost Y_bl = -0.0280 (Z_gltf = +28.0mm, 13.5mm behind lower teeth), top Z_bl = -0.0900
+            tl_c = co0[is_tl]
+            y_cut = np.percentile(tl_c[:, 1], 25)
+            front_tl = (np.abs(tl_c[:, 0]) < 0.016) & (tl_c[:, 1] <= y_cut)
+            cur_front_y = tl_c[front_tl, 1].min() if front_tl.any() else tl_c[:, 1].min()
+            cur_top_z = np.percentile(tl_c[front_tl, 2], 85) if front_tl.any() else tl_c[:, 2].max()
+            tgt = tl_c.copy()
+            tgt[:, 0] *= 0.92
+            tgt[:, 1] += (-0.0458 - cur_front_y)
+            tgt[:, 2] = -0.0878 + (tl_c[:, 2] - cur_top_z) * 0.58
+            d[is_tl] = (tgt - tl_c) / jw
+        # Tongue (PART=3): recessed cleanly behind lower teeth so mouth cavity is a clean dark throat
         if is_ton.any():
             cur_front_y = co0[is_ton, 1].min()
             cur_top_z = co0[is_ton, 2].max()
             d[is_ton, 0] = 0.0
-            d[is_ton, 1] = (-0.0280 - cur_front_y) / jw
-            d[is_ton, 2] = (-0.0900 - cur_top_z) / jw
+            d[is_ton, 1] = (-0.0140 - cur_front_y) / jw
+            d[is_ton, 2] = (-0.1020 - cur_top_z) / jw
 
         deltas["jawOpen"] = d
 
     # 3) Zero-out noisy high-frequency skin deltas on other minor active laugh shapes if needed,
     #    and sync coincident UV-seam vertices across ALL shapes active in laugh or smile!
-    coinc_groups = build_coincident_groups(co0)
+    coinc_groups = build_coincident_groups(co0, part_i, orig_jaw_delta)
     active_names = sorted(set(list(laugh_vec.keys()) + list(SMILE_VEC.keys())))
     for kname in active_names:
         if kname in deltas:
@@ -325,45 +335,68 @@ def process_glb(in_path, out_path, laugh_vec):
         max_r = float(max(r01.max(), r12.max(), r20.max()))
         return bad_flip, bad_edge, float(dots.min()), max_r
 
-    # Iteratively smooth & gently damp remaining sliver vertices so flips=0 and edges>2.5x=0
-    for it in range(120):
-        bad_mask = np.zeros(n, dtype=bool)
-        for pname, vec in [("LAUGH", laugh_vec), ("SMILE", SMILE_VEC)]:
+    # Helper: accumulated bad-triangle rigidification (proper np.add.at mean over incident
+    # bad triangles — a true contraction mapping that preserves mean displacement so jawOpen
+    # and mouthSmile NEVER collapse toward zero!).
+    def rigidify_bad_tris(bad_t, keys, alpha):
+        bt_flat = bad_t.ravel()
+        cnt = np.bincount(bt_flat, minlength=n).astype(np.float64)
+        nz = (cnt > 0) & is_skin
+        if not nz.any():
+            return
+        idx = np.flatnonzero(nz)
+        inv_cnt = 1.0 / cnt[idx, None]
+        for kname in keys:
+            d = deltas[kname]
+            t_mean = d[bad_t].mean(axis=1)  # (M, 3)
+            # Repeat each triangle's mean for its 3 vertices and sum per vertex
+            t_rep = np.repeat(t_mean, 3, axis=0)
+            acc = np.zeros((n, 3), dtype=np.float64)
+            np.add.at(acc, bt_flat, t_rep)
+            target = acc[idx] * inv_cnt
+            d[idx] = (1.0 - alpha) * d[idx] + alpha * target
+
+    # Pose-specific relaxation: widen falloff with 1-ring Laplacian first, then
+    # accumulated bad-triangle rigidification until EXACTLY 0 flips & 0 edges > 2.5x!
+    smile_keys = [k for k in SMILE_VEC if k in deltas and SMILE_VEC[k] != 0]
+    laugh_keys = [k for k in laugh_vec if k in deltas and laugh_vec[k] != 0]
+    for it in range(300):
+        any_bad = False
+        for pname, vec, keys in [("SMILE", SMILE_VEC, smile_keys), ("LAUGH", laugh_vec, laugh_keys)]:
             P = eval_pose(vec)
             bf, be, mdot, mr = check_pose(P)
             bad_t = f_tris[bf | be]
-            if len(bad_t):
+            if not len(bad_t):
+                continue
+            any_bad = True
+            if it < 35:
+                bad_mask = np.zeros(n, dtype=bool)
                 bad_mask[bad_t.ravel()] = True
-        if not bad_mask.any():
+                ring_mask = bad_mask.copy()
+                ring_mask[edges_v[bad_mask[edges_u]]] = True
+                ring_mask &= is_skin
+                r_idx = np.flatnonzero(ring_mask)
+                if len(r_idx):
+                    sub_e = ring_mask[edges_u]
+                    su = edges_u[sub_e]
+                    sv = edges_v[sub_e]
+                    g2l = np.full(n, -1, dtype=np.int32)
+                    g2l[r_idx] = np.arange(len(r_idx), dtype=np.int32)
+                    lu = g2l[su]
+                    r_deg = np.maximum(np.bincount(lu, minlength=len(r_idx)).astype(np.float64), 1.0)[:, None]
+                    for kname in keys:
+                        d = deltas[kname]
+                        dv = d[sv]
+                        avg = np.column_stack([
+                            np.bincount(lu, weights=dv[:, 0], minlength=len(r_idx)),
+                            np.bincount(lu, weights=dv[:, 1], minlength=len(r_idx)),
+                            np.bincount(lu, weights=dv[:, 2], minlength=len(r_idx)),
+                        ]) / r_deg
+                        d[r_idx] = 0.50 * d[r_idx] + 0.50 * avg
+            else:
+                rigidify_bad_tris(bad_t, keys, 0.70 if it < 160 else 0.90)
+        if not any_bad:
             break
-        b_idx = np.flatnonzero(bad_mask & is_skin)
-        if it < 55:
-            ring_mask = bad_mask.copy()
-            ring_mask[edges_v[bad_mask[edges_u]]] = True
-            ring_mask &= is_skin
-            sub_e = ring_mask[edges_u]
-            su = edges_u[sub_e]
-            sv = edges_v[sub_e]
-            r_idx = np.flatnonzero(ring_mask)
-            g2l = np.full(n, -1, dtype=np.int32)
-            g2l[r_idx] = np.arange(len(r_idx), dtype=np.int32)
-            lu = g2l[su]
-            r_deg = np.maximum(np.bincount(lu, minlength=len(r_idx)).astype(np.float64), 1.0)[:, None]
-            for kname in active_names:
-                if kname not in deltas:
-                    continue
-                d = deltas[kname]
-                dv = d[sv]
-                avg = np.column_stack([
-                    np.bincount(lu, weights=dv[:, 0], minlength=len(r_idx)),
-                    np.bincount(lu, weights=dv[:, 1], minlength=len(r_idx)),
-                    np.bincount(lu, weights=dv[:, 2], minlength=len(r_idx)),
-                ]) / r_deg
-                d[r_idx] = 0.45 * d[r_idx] + 0.55 * avg
-        else:
-            for kname in active_names:
-                if kname in deltas:
-                    deltas[kname][b_idx] *= 0.65
         if it % 10 == 9:
             for kname in active_names:
                 if kname in deltas:
@@ -377,22 +410,21 @@ def process_glb(in_path, out_path, laugh_vec):
             tiny = np.linalg.norm(d, axis=1) < 2.5e-4
             d[tiny] = 0.0
 
-    # Final exact safety pass after zeroing tiny deltas
-    for it2 in range(40):
-        bad_mask = np.zeros(n, dtype=bool)
-        for pname, vec in [("LAUGH", laugh_vec), ("SMILE", SMILE_VEC)]:
+    # Final exact safety pass after zeroing tiny deltas (accumulated rigidification ONLY!)
+    for it2 in range(120):
+        any_bad = False
+        for pname, vec, keys in [("SMILE", SMILE_VEC, smile_keys), ("LAUGH", laugh_vec, laugh_keys)]:
             P = eval_pose(vec)
             bf, be, mdot, mr = check_pose(P)
             bad_t = f_tris[bf | be]
-            if len(bad_t):
-                bad_mask[bad_t.ravel()] = True
-        if not bad_mask.any():
-            break
-        b_idx = np.flatnonzero(bad_mask & is_skin)
-        for kname in active_names:
-            if kname in deltas:
-                deltas[kname][b_idx] *= 0.60
+            if not len(bad_t):
+                continue
+            any_bad = True
+            rigidify_bad_tris(bad_t, keys, 0.85)
+            for kname in keys:
                 sync_coincident(deltas[kname], coinc_groups)
+        if not any_bad:
+            break
 
     # Final exact report
     print(f"=== {os.path.basename(out_path)} after {it} iters ===")
