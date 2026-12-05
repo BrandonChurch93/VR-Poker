@@ -97,6 +97,31 @@ def raster(uv, tris, key, size):
     return own, W, cover
 
 
+def under_the_jaw(want, hp, Nf, FP, FN, FT, S):
+    """Below the jaw's line the film head's triangles are 6 to 10 mm long and its normal turns up to 30 degrees across
+    one edge: read straight, that normal is a fan of flat pieces and the dark's edge under the jaw is a fringe of
+    streaks. There the picture takes the film points' normals through a round weight of sigmaMm instead (each point by
+    its share of area, only points that face the same way), faded in over softMm at the line. The line is the jaw's
+    lower edge as file z (front) against file y (up)."""
+    line = np.array(S["line"]); sig = S["sigmaMm"] / 1000.0; soft = S["softMm"] / 1000.0
+    yl = np.interp(hp[:, 2], line[:, 0], line[:, 1])
+    x = np.clip((yl + soft / 2 - hp[:, 1]) / soft, 0, 1); m = x * x * (3 - 2 * x)
+    sel = np.nonzero(m > 0)[0]
+    area = np.zeros(len(FP)); a3 = 0.5 * np.linalg.norm(np.cross(FP[FT[:, 1]] - FP[FT[:, 0]], FP[FT[:, 2]] - FP[FT[:, 0]]), axis=1)
+    for k in range(3):
+        np.add.at(area, FT[:, k], a3 / 3)
+    near = np.nonzero((area > 0) & (FP[:, 1] < line[:, 1].max() + soft + 3 * sig))[0]
+    Q = FP[near]; QN = FN[near] * area[near][:, None]
+    out = want.copy()
+    for a in range(0, len(sel), 1500):
+        i = sel[a:a + 1500]
+        d2 = ((hp[i][:, None, :] - Q[None, :, :]) ** 2).sum(2)
+        wgt = np.exp(-d2 / (2 * sig * sig)) * np.maximum(Nf[i] @ FN[near].T, 0.0)
+        sm = unit(wgt @ QN)
+        out[i] = unit(want[i] * (1 - m[i])[:, None] + sm * m[i][:, None])
+    return out, m, int(len(sel))
+
+
 def bake(film_path, rough_path, detail, S):
     """detail: the film skin's own normal picture as rows from the top, values 0..1 (h, w, 3), or None.
     Returns the picture as rows from the top (size, size, 3) in 0..1 and what was counted."""
@@ -166,6 +191,11 @@ def bake(film_path, rough_path, detail, S):
     else:
         want = Nf
 
+    smooth = S.get("smoothUnderTheJaw")
+    under = np.zeros(len(hp)); n_smooth = 0
+    if smooth:
+        want, under, n_smooth = under_the_jaw(want, hp, Nf, FP, FN, FT, smooth)
+
     # backwards through the rough head's own frame
     tt = t[ok]; No = Nt[ok]
     Tr, Br = frame(e1[tt], e2[tt], d1[tt], d2[tt], No)
@@ -202,5 +232,6 @@ def bake(film_path, rough_path, detail, S):
         "turnFromRoughsOwnNormalDeg": {"median": round(float(np.median(turn)), 2), "p90": round(float(np.percentile(turn, 90)), 2), "p99": round(float(np.percentile(turn, 99)), 2)},
         "errorAfter8BitsDeg": {"median": round(float(np.median(err)), 3), "p99": round(float(np.percentile(err, 99)), 3)},
         "filmDetailPictureRead": detail is not None,
+        "texelsSmoothedUnderTheJaw": {"texels": n_smooth, "ofThoseWholly": int((under >= 1).sum()), "sigmaMm": smooth["sigmaMm"], "softMm": smooth["softMm"]} if smooth else None,
     }
     return pic, info

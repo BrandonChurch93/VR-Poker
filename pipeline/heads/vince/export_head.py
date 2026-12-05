@@ -76,7 +76,10 @@ T0 = time.time()
 # each picture in its source's format, and the skin's colour picture is handed over as the JPEG at 88 it was before.
 ROUGH_NORMAL = {"file": "rough_skin_normal.png", "flatFile": "rough_flat_normal.png", "colourFile": "skin_colour_q88.jpg", "uvMap": "UVMap2", "size": 1024,
                 "centreM": [0.0, 0.09, 0.0], "linearToDeg": 130.0, "linearShare": 0.44, "rim": 0.49, "flatUv": [0.03, 0.03],
-                "reachMm": 4.0, "minAgree": 0.2, "longestEdgeUv": 0.2, "borderPx": 8}
+                "reachMm": 4.0, "minAgree": 0.2, "longestEdgeUv": 0.2, "borderPx": 8,
+                # the jaw's lower edge in the file's axes, [z front, y up] in metres; see bake_normal.under_the_jaw
+                "smoothUnderTheJaw": {"sigmaMm": 6.0, "softMm": 16.0,
+                                      "line": [[-0.10, -0.105], [-0.08, -0.115], [-0.04, -0.135], [0.0, -0.150], [0.03, -0.172]]}}
 ROUGH_NORMAL_NOW = {"file": ROUGH_NORMAL["file"]}
 
 
