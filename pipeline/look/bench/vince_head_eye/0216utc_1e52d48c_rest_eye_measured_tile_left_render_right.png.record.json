@@ -1,0 +1,193 @@
+{
+ "made": "Dec 5, 2026, 02:16 UTC",
+ "agent": "vince_head_builder",
+ "commit": "1e52d48c605f8fde164311d4bc4ceca812aafd8f",
+ "changes": "0",
+ "what": "the eye region (columns 400 to 800, rows 300 to 480 of the 1200 x 896 frame, three times the size) of blind pack A with what pipeline/heads/vince/eye_measure.py found painted on: left F2's rest tile, right the rest preset rendered from da36d9934c019835ed45f5f51586c9c4c7ce1c07. Blue: the white of the eye. Pink: the iris. Green line: the bag's lower edge. Yellow box: where the rim's mean colour is taken (less the opening and the brow)",
+ "source": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/A.png",
+ "tile": {
+  "picture": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/A.png",
+  "box": [
+   "0",
+   "0",
+   "1200",
+   "896"
+  ],
+  "pupilsApartPx": 166.64,
+  "eyes": [
+   {
+    "openingWide": 0.4036,
+    "openingHigh": 0.15,
+    "irisWide": 0.2085,
+    "bagUnderEyeLine": 0.2595,
+    "rimMeanSrgb": [
+     180.1,
+     128.7,
+     111.5
+    ],
+    "px": {
+     "opening": [
+      475.25,
+      377.0,
+      542.5,
+      403.0
+     ],
+     "iris": [
+      499.25,
+      377.0,
+      534.0,
+      399.0
+     ],
+     "tallestColumn": 25.0,
+     "bagRow": 433.25,
+     "rimPixels": 6115
+    }
+   },
+   {
+    "openingWide": 0.4096,
+    "openingHigh": 0.1755,
+    "irisWide": 0.204,
+    "bagUnderEyeLine": 0.2235,
+    "rimMeanSrgb": [
+     198.4,
+     142.1,
+     120.9
+    ],
+    "px": {
+     "opening": [
+      652.25,
+      374.75,
+      720.5,
+      406.25
+     ],
+     "iris": [
+      666.25,
+      374.75,
+      700.25,
+      397.5
+     ],
+     "tallestColumn": 29.25,
+     "bagRow": 427.75,
+     "rimPixels": 6357
+    }
+   }
+  ],
+  "foreheadMeanSrgb": [
+   223.5,
+   180.4,
+   159.4
+  ],
+  "mean": {
+   "openingWide": 0.4066,
+   "openingHigh": 0.1628,
+   "irisWide": 0.2062,
+   "bagUnderEyeLine": 0.2415,
+   "rimMeanSrgb": [
+    189.2,
+    135.4,
+    116.2
+   ],
+   "rimOverForehead": [
+    0.8465,
+    0.7506,
+    0.729
+   ]
+  }
+ },
+ "render": {
+  "picture": "pipeline/look/bench/vince_head_blind/0157utc_da36d993/A.png",
+  "box": [
+   "1200",
+   "0",
+   "2400",
+   "896"
+  ],
+  "pupilsApartPx": 166.75,
+  "eyes": [
+   {
+    "openingWide": 0.4603,
+    "openingHigh": 0.1574,
+    "irisWide": 0.2024,
+    "bagUnderEyeLine": 0.2624,
+    "rimMeanSrgb": [
+     175.5,
+     127.9,
+     110.0
+    ],
+    "px": {
+     "opening": [
+      470.0,
+      377.5,
+      546.75,
+      404.0
+     ],
+     "iris": [
+      499.25,
+      377.25,
+      533.0,
+      403.5
+     ],
+     "tallestColumn": 26.25,
+     "bagRow": 434.5,
+     "rimPixels": 6196
+    }
+   },
+   {
+    "openingWide": 0.4648,
+    "openingHigh": 0.1574,
+    "irisWide": 0.2024,
+    "bagUnderEyeLine": 0.2564,
+    "rimMeanSrgb": [
+     223.9,
+     163.3,
+     140.6
+    ],
+    "px": {
+     "opening": [
+      652.5,
+      377.0,
+      730.0,
+      404.0
+     ],
+     "iris": [
+      666.0,
+      377.0,
+      699.75,
+      403.0
+     ],
+     "tallestColumn": 26.25,
+     "bagRow": 433.25,
+     "rimPixels": 6222
+    }
+   }
+  ],
+  "foreheadMeanSrgb": [
+   238.2,
+   182.5,
+   159.3
+  ],
+  "mean": {
+   "openingWide": 0.4626,
+   "openingHigh": 0.1574,
+   "irisWide": 0.2024,
+   "bagUnderEyeLine": 0.2594,
+   "rimMeanSrgb": [
+    199.7,
+    145.6,
+    125.3
+   ],
+   "rimOverForehead": [
+    0.8384,
+    0.7978,
+    0.7866
+   ]
+  }
+ },
+ "renderOverTilePercent": {
+  "openingWide": 13.8,
+  "openingHigh": -3.3,
+  "irisWide": -1.8,
+  "bagUnderEyeLine": 7.4
+ },
+ "sha256": "d7bcd29c7208d9243e3164c9c7390212ae3e8c1ac254cfd15e9b9ed8ca4291fb"
+}
