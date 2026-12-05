@@ -8560,6 +8560,84 @@
     ]
    }
   },
+  "A9.33": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A9.33",
+     "seconds": 4.32,
+     "loop": null,
+     "lufs": -16.3,
+     "peakDb": -1.5,
+     "index": 0,
+     "id": "A9.33",
+     "take": 1,
+     "source": "audio/voice/cuts/A9.33.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.02,
+     "to": 4.2
+    },
+    "firstWordAfterSound": 0.221,
+    "words": [
+     {
+      "w": "Full",
+      "start": 0.241,
+      "end": 0.502
+     },
+     {
+      "w": "house!",
+      "start": 0.663,
+      "end": 1.085
+     },
+     {
+      "w": "I",
+      "start": 1.607,
+      "end": 1.628
+     },
+     {
+      "w": "love",
+      "start": 1.849,
+      "end": 2.049
+     },
+     {
+      "w": "this",
+      "start": 2.11,
+      "end": 2.271
+     },
+     {
+      "w": "game,",
+      "start": 2.351,
+      "end": 2.632
+     },
+     {
+      "w": "I",
+      "start": 2.913,
+      "end": 2.934
+     },
+     {
+      "w": "love",
+      "start": 3.054,
+      "end": 3.275
+     },
+     {
+      "w": "you",
+      "start": 3.356,
+      "end": 3.476
+     },
+     {
+      "w": "guys!",
+      "start": 3.617,
+      "end": 4.099
+     }
+    ]
+   }
+  },
   "A9.34": {
    "kind": "line",
    "pieces": [
@@ -23235,6 +23313,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.16 s, the file sounds from 0.03 s, 0.13 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A9.33",
+   "id": "A9.33",
+   "piece": "A9.33",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.241 s, the file sounds from 0.02 s, 0.221 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -53834,6 +53921,136 @@
       "timing": "public/audio/mp3/voice/A9.32.json"
      }
     }
+   },
+   {
+    "id": "A9.33",
+    "piece": "A9.33",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/A9.33.wav",
+    "gainDb": 0,
+    "seconds": 4.32,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 4.2
+     },
+     "firstWordAfterSound": 0.221,
+     "movedBy": {
+      "start": {
+       "w": "love",
+       "by": 0.106,
+       "timing": 3.16,
+       "tool": 3.054
+      },
+      "end": {
+       "w": "house!",
+       "by": 0.115,
+       "timing": 1.2,
+       "tool": 1.085
+      }
+     },
+     "words": [
+      {
+       "w": "Full",
+       "start": 0.241,
+       "end": 0.502
+      },
+      {
+       "w": "house!",
+       "start": 0.663,
+       "end": 1.085
+      },
+      {
+       "w": "I",
+       "start": 1.607,
+       "end": 1.628
+      },
+      {
+       "w": "love",
+       "start": 1.849,
+       "end": 2.049
+      },
+      {
+       "w": "this",
+       "start": 2.11,
+       "end": 2.271
+      },
+      {
+       "w": "game,",
+       "start": 2.351,
+       "end": 2.632
+      },
+      {
+       "w": "I",
+       "start": 2.913,
+       "end": 2.934
+      },
+      {
+       "w": "love",
+       "start": 3.054,
+       "end": 3.275
+      },
+      {
+       "w": "you",
+       "start": 3.356,
+       "end": 3.476
+      },
+      {
+       "w": "guys!",
+       "start": 3.617,
+       "end": 4.099
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A9.33.ogg",
+      "bytes": 38673,
+      "sha256": "9a6686d99af3024f",
+      "seconds": 4.32,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 207360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.320 s on disk against 4.320 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.5 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.3,
+      "timing": "public/audio/opus/voice/A9.33.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A9.33.mp3",
+      "bytes": 34964,
+      "sha256": "e832525060eecccf",
+      "seconds": 4.32,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 207360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 4.320 s on disk against 4.320 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.1 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -16.5,
+      "timing": "public/audio/mp3/voice/A9.33.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Full\" starts at 0.241 s, the file sounds from 0.02 s, 0.221 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
    },
    {
     "id": "A9.34",

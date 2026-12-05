@@ -43628,6 +43628,142 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:40 AM MT",
    "file": "out/work/sound/rest-cuts/G4.23.take1/G4.23.wav"
+  },
+  "12ec962ea3e6acd1b053bbea3251752299ca37b781119803ac915101288c7cdf:small.en": {
+   "text": "Full House! I love this game! I love you guys!",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.712
+    },
+    {
+     "w": "House!",
+     "start": 0.52,
+     "end": 0.92,
+     "p": 0.736
+    },
+    {
+     "w": "I",
+     "start": 1.42,
+     "end": 1.68,
+     "p": 0.986
+    },
+    {
+     "w": "love",
+     "start": 1.68,
+     "end": 1.98,
+     "p": 0.972
+    },
+    {
+     "w": "this",
+     "start": 1.98,
+     "end": 2.3,
+     "p": 0.998
+    },
+    {
+     "w": "game!",
+     "start": 2.3,
+     "end": 2.58,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.92,
+     "end": 2.98,
+     "p": 0.991
+    },
+    {
+     "w": "love",
+     "start": 2.98,
+     "end": 3.22,
+     "p": 0.985
+    },
+    {
+     "w": "you",
+     "start": 3.22,
+     "end": 3.52,
+     "p": 0.985
+    },
+    {
+     "w": "guys!",
+     "start": 3.52,
+     "end": 3.9,
+     "p": 0.982
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:41 AM MT",
+   "file": "audio/voice/source/A9.33.take1.wav"
+  },
+  "3c6638fb986173b10c951b1c0c9225e6316928a4d95c1e09c31dbe43dcf0871e:small.en": {
+   "text": "Full House! I love this game! I love you guys!",
+   "words": [
+    {
+     "w": "Full",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.727
+    },
+    {
+     "w": "House!",
+     "start": 0.52,
+     "end": 0.92,
+     "p": 0.721
+    },
+    {
+     "w": "I",
+     "start": 1.42,
+     "end": 1.68,
+     "p": 0.985
+    },
+    {
+     "w": "love",
+     "start": 1.68,
+     "end": 1.98,
+     "p": 0.976
+    },
+    {
+     "w": "this",
+     "start": 1.98,
+     "end": 2.3,
+     "p": 0.998
+    },
+    {
+     "w": "game!",
+     "start": 2.3,
+     "end": 2.58,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.9,
+     "end": 2.96,
+     "p": 0.992
+    },
+    {
+     "w": "love",
+     "start": 2.96,
+     "end": 3.22,
+     "p": 0.985
+    },
+    {
+     "w": "you",
+     "start": 3.22,
+     "end": 3.52,
+     "p": 0.983
+    },
+    {
+     "w": "guys!",
+     "start": 3.52,
+     "end": 3.9,
+     "p": 0.983
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:41 AM MT",
+   "file": "out/work/sound/rest-cuts/A9.33.take1/A9.33.wav"
   }
  },
  "rows": {
@@ -60309,6 +60445,62 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:40 AM MT"
+  },
+  "A9.33": {
+   "id": "A9.33",
+   "piece": "rest9",
+   "take": "A9.33.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Full house! I love this game, I love you guys!",
+   "cut": {
+    "file": "audio/voice/source/A9.33.take1.wav",
+    "start": 0,
+    "end": 4.32
+   },
+   "sha256": "3c6638fb986173b1",
+   "first": {
+    "model": "small.en",
+    "heard": "Full House! I love this game! I love you guys!",
+    "pass": true,
+    "want": [
+     "full",
+     "house",
+     "i",
+     "love",
+     "this",
+     "game",
+     "i",
+     "love",
+     "you",
+     "guys"
+    ],
+    "got": [
+     "full",
+     "house",
+     "i",
+     "love",
+     "this",
+     "game",
+     "i",
+     "love",
+     "you",
+     "guys"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:41 AM MT"
   }
  }
 }
