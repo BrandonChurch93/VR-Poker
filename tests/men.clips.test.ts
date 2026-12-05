@@ -25,10 +25,10 @@ const MEN: readonly Built[] = ["Vince", "Donnie"];
 const samePose = (a: Drawn, b: Drawn): boolean => a.name === b.name && a.step === b.step;
 
 describe("an action of a built man lasts as long as its clip (B520 (2))", () => {
-  it("each man's table of steps is what his body's file gives (made by the tool, not typed by hand)", () => {
+  it("each man's table of steps and of his sips' rows is what his body's file gives (made by the tool, not typed by hand)", async () => {
     for (const man of MEN_WITH_TABLES) {
       expect(existsSync(bodyFile(man, "rough")), `${man}: the rough body file`).toBe(true);
-      expect(readFileSync(tableFile(man), "utf8"), `${man}: src/scenes/${man}/built/seconds.json against npx tsx src/scenes/men/clipsteps.tool.ts`).toBe(tableText(man));
+      expect(readFileSync(tableFile(man), "utf8"), `${man}: src/scenes/${man}/built/seconds.json against npx tsx src/scenes/men/clipsteps.tool.ts`).toBe(await tableText(man));
     }
     // A step is 1/15 s; no performance of either file is shorter than the going-over.
     for (const man of MEN) for (const [name, steps] of Object.entries(BUILT[man].CLIP_STEPS)) expect(steps, name).toBeGreaterThan(BLEND_STEPS);

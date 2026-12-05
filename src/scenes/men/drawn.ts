@@ -3,6 +3,7 @@
 // action begins first, the scene goes over in a blend of 0.2 s or more, never a cut to the home pose."
 // No three.js here: Node tools and tests read it. Vince's and Donnie's played.ts give their own book.
 import type { ManState } from "../../core/world";
+import { longestWayHome, wayHomeOf, type SipRow } from "./sip";
 
 /**
  * Puppet steps a change of performance is mixed over. STARTING NUMBER: 4 steps at 15 a second. The step the
@@ -38,6 +39,8 @@ export interface Book {
   nameOf(start: Readonly<StartOf>, k: number, names: ReadonlySet<string>): string | null;
   /** The puppet steps of a performance, from the file's table; null where the table does not hold it. */
   stepsOf(name: string): number | null;
+  /** A sip's row (the step the hand is at the glass, the step the glass is back, the steps at the lips), from the file's table; null for a performance that is no sip. */
+  sipOf?(name: string): SipRow | null;
 }
 
 /** The action he is doing, in the shape of a start. The line is the one that stood on the action's first tick. */
@@ -68,6 +71,12 @@ export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: n
  * What is drawn of him on a tick: a function of his slice and the tick alone (the puppet's `before` and
  * `befores` say what he was doing; nothing is kept between frames). For BLEND_STEPS puppet steps after a
  * start the pose he was in on the step before it (itself going over, if it was) is mixed into the new one.
+ *
+ * A SIP CUT WITH THE GLASS IN THE HAND (the lead's ruling B706 (3)): where the pose he was in is a sip between
+ * its `grab` and its `back`, the sip's own steps home are drawn first (src/scenes/men/sip.ts, `wayHomeOf`: no
+ * mix, the glass is in the hand and goes down as the clip takes it), and the going-over starts from the step
+ * the glass stands at its place again. What cut it (his line, his next action) begins on its own tick: its
+ * sound and his face are on time, his body joins it that many steps in.
  */
 export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Drawn => {
   const history: readonly Readonly<StartOf>[] = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
@@ -75,13 +84,34 @@ export const drawnAt = (book: Book, s: Readonly<ManState>, tick: number, k: numb
     const plain = plainAt(book, start, t, k, names, until);
     const elapsed = Math.floor((t - start.since) / k);
     const prev = history[i];
-    if (!prev || !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= BLEND_STEPS) return plain;
-    const from = at(prev, i + 1, start.since - k);
+    if (!prev || !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= BLEND_STEPS + MOST_HOME(book, names)) return plain;
+    let from = at(prev, i + 1, start.since - k);
+    let mixed = elapsed;
+    const row = !from.from && from.as === "PLAYS" ? (book.sipOf?.(from.name) ?? null) : null;
+    const home = row ? wayHomeOf(row, from.step) : null;
+    if (home && home.length > 0) {
+      if (elapsed < home.length) return { name: from.name, step: home[elapsed]!, as: "PLAYS" };
+      from = { name: from.name, step: home[home.length - 1]!, as: "PLAYS" };
+      mixed = elapsed - home.length;
+    }
+    if (mixed >= BLEND_STEPS) return plain;
     // The same pose on both sides (home to home, or a performance begun again on the step it stood on): nothing to mix.
     if (!from.from && from.name === plain.name && from.step === plain.step) return plain;
-    return { ...plain, from, mix: (elapsed + 1) / (BLEND_STEPS + 1) };
+    return { ...plain, from, mix: (mixed + 1) / (BLEND_STEPS + 1) };
   };
   return at(startOf(s), 0, tick, s.actionUntil);
+};
+
+const mostHome = new WeakMap<Book, number>();
+/** The most drawn steps any sip of the book takes home (0 for a book with no sips): how long after a start the pose before it can still be drawn. */
+const MOST_HOME = (book: Book, names: ReadonlySet<string>): number => {
+  let most = mostHome.get(book);
+  if (most === undefined) {
+    most = 0;
+    if (book.sipOf) for (const name of names) { const row = book.sipOf(name); if (row) most = Math.max(most, longestWayHome(row)); }
+    mostHome.set(book, most);
+  }
+  return most;
 };
 
 /** The puppet steps of the performance drawn for the action that has just been written on his slice; null where none is drawn (the puppet's `clipSteps`). */

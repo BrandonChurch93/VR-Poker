@@ -36,6 +36,7 @@ const makeFakeMan = (): BuiltDonnie => {
     standInHead: null,
     props: {} as BuiltDonnie["props"],
     names: new Set(["donnie.action.idle-at-the-table.1"]),
+    sips: new Map(),
     clips: new Map(),
     bones: [],
     stepped: true,

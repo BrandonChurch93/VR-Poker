@@ -3,6 +3,7 @@
 import type { ManState } from "../../../core/world";
 import { ACTIONS, LOOK_ACTIONS, LOOK_VARIANTS } from "../../sal/puppet/actions";
 import { clipStepsOf, drawnAt, type Book, type Drawn } from "../../men/drawn";
+import type { SipRow } from "../../men/sip";
 import table from "./seconds.json";
 
 /** The puppet's action -> the part id, matching src/scenes/vince/parts.ts (verified by tests/scene.vince.body.test.ts). */
@@ -119,6 +120,9 @@ export const CLIP_STEPS: Readonly<Record<string, number>> = table.steps;
 /** The names of the table's performances: what the puppet's side reads where the file itself is not loaded. */
 export const CLIP_NAMES: ReadonlySet<string> = new Set(Object.keys(CLIP_STEPS));
 
+/** His sips' rows (seconds.json, `sips`): the step his hand is at the glass, the step the glass is back, the steps at the lips (src/scenes/men/sip.ts). */
+export const SIPS: Readonly<Record<string, SipRow>> = (table as { sips?: Record<string, SipRow> }).sips ?? {};
+
 /** What the scene knows of his file, for what is drawn of him (src/scenes/men/drawn.ts). */
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
@@ -126,6 +130,7 @@ export const BOOK: Book = {
     actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
     playedFor(start.action, start.variant, names).name,
   stepsOf: (name) => CLIP_STEPS[name] ?? null,
+  sipOf: (name) => SIPS[name] ?? null,
 };
 
 /** What is drawn: a performance at a step, and for the first steps after a change the pose he was in, mixed under it (`from`, `mix`). */
