@@ -44,6 +44,7 @@ const MAN_REFS = {
 
 const SUPPORTED_EXTS = new Set([".glb", ".gltf", ".obj", ".ply", ".fbx"]);
 const MAX_GLB_BYTES = 10 * 1024 * 1024;
+const PUBLIC_MAX_GLB_BYTES = Math.floor(9.5 * 1024 * 1024);
 
 function fail(msg) {
   console.error(`Cannot take this input: ${msg}`);
@@ -111,13 +112,15 @@ function verifyHeadGlb(glbPath, expectedMinShapes) {
   const pointCount = posAcc?.count || 0;
   const checks = {
     bytes,
+    mb: Number((bytes / (1024 * 1024)).toFixed(2)),
     under_10mb: bytes <= MAX_GLB_BYTES,
+    under_9_5mb_public_cap: bytes <= PUBLIC_MAX_GLB_BYTES,
     point_count: pointCount,
     has_uv: hasUv,
     shape_count: targetNames.length,
     shapes_ok: targetNames.length >= expectedMinShapes,
   };
-  checks.pass = checks.under_10mb && checks.has_uv && checks.shapes_ok && checks.point_count > 0;
+  checks.pass = checks.under_9_5mb_public_cap && checks.has_uv && checks.shapes_ok && checks.point_count > 0;
   return checks;
 }
 
@@ -206,7 +209,7 @@ function main() {
   const composePy = `
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
-ref_f, ref_p, raw_dir, out_sheet = sys.argv[1:5]
+ref_f, ref_p, raw_dir, out_sheet, size_line = sys.argv[1:6]
 def fit_cover(im, w, h):
     im = im.convert("RGB")
     s = max(w / im.width, h / im.height)
@@ -219,9 +222,11 @@ f_rest = rf.crop((int(fw * 0.065), int(fh * 0.015), int(fw * 0.405), int(fh * 0.
 p_side = rp.crop((int(pw * 0.425), int(ph * 0.080), int(pw * 0.635), int(ph * 0.320)))
 try:
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 16)
+    font_sm = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 14)
 except Exception:
     font = ImageFont.load_default()
-tw, th, pad, hdr = 290, 306, 12, 26
+    font_sm = font
+tw, th, pad, hdr, ftr = 290, 306, 12, 26, 26
 row1 = [
     ("Target Front", f_rest),
     ("Rest Front", Image.open(os.path.join(raw_dir, "front_rest.png"))),
@@ -235,7 +240,7 @@ row2 = [
     ("Laugh", Image.open(os.path.join(raw_dir, "front_laugh.png"))),
     ("Scowl", Image.open(os.path.join(raw_dir, "front_scowl.png"))),
 ]
-W, H = 5 * tw + 6 * pad, 2 * (th + hdr) + 3 * pad
+W, H = 5 * tw + 6 * pad, 2 * (th + hdr) + 3 * pad + ftr
 canvas = Image.new("RGB", (W, H), (242, 242, 242))
 draw = ImageDraw.Draw(canvas)
 for i, (lbl, im) in enumerate(row1):
@@ -247,9 +252,11 @@ for i, (lbl, im) in enumerate(row2):
     x = pad + i * (tw + pad)
     draw.text((x + 4, y2), lbl, fill=(25, 25, 25), font=font)
     canvas.paste(fit_cover(im, tw, th), (x, y2 + hdr))
+draw.text((pad + 4, H - ftr), size_line, fill=(50, 50, 50), font=font_sm)
 canvas.save(out_sheet, optimize=True)
 `;
-  execFileSync("python3", ["-c", composePy, refF, refP, rawDir, proofSheet], {
+  const sizeLine = `${opts.man}: film ${filmCheck.mb.toFixed(2)} MB (${filmCheck.shape_count} shapes, ${filmCheck.point_count} verts) | rough ${roughCheck.mb.toFixed(2)} MB (${roughCheck.shape_count} shapes, ${roughCheck.point_count} verts) | public cap 9.50 MB`;
+  execFileSync("python3", ["-c", composePy, refF, refP, rawDir, proofSheet, sizeLine], {
     cwd: REPO,
     stdio: "inherit",
   });
