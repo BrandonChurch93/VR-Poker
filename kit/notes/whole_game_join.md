@@ -404,3 +404,5 @@ Written in a scratch tree while the whole test runs on `c5a3349e` (nothing is dr
 - Sal `9f5af827` on `agent/scene-sal-body` (the card-to-glass rule; accepted, B385): to be merged with the shares and the fans, before the final whole test.
 - Hands `112987f1` on `agent/blender-hands` (the lift rule, B376/B390; it holds `e82b68fe`): only after the hands unit sends its whole `npm test` and browser-project numbers on its tip; one more small hands commit follows it. STATED by the hands unit: a scratch merge of `f936b8f0` with `112987f1` has no conflict, tsc clean, hands tests 28 files / 260 tests, a wider unit set 93 files / 849 tests; the browser project and the whole run UNKNOWN.
 - Sal's serve (`agent/sal-serve-scratch`, `75f7c071`): not for a round yet.
+
+- 02:50 UTC: the whole test on `c5a3349e` has run 39 minutes; 264 files have reported, none failed so far (MEASURED from the log); the browser files are still running.
