@@ -29,13 +29,25 @@ numbers are read.
    hand standing in the pose of 3. The four largest weights are kept. (Tried and taken out: giving a point whose
    bones stand apart from its neighbours' their mean. On the fatter stand-in it left more points standing off, 84
    against 69 in the wrapped grip.)
+4b. The web between the palm and the thumb's root (ruling B1088, 2; `web.py`): where the thumb's summed weight
+   steps by over 0.5 across one edge, a band of 12 mm of surface on each side of the step is taken and each of its
+   points is given the mean of its neighbours' weights (by one over the edge's length), the band's border keeping
+   its own. A glass wrapped then pulls no edge out by over 30 mm (it was 48 to 53 mm on the built hand, and the web
+   opened in dark slits). The built files were mended by the same code (`web.py --in public/models/hands --out
+   public/models/hands`); `pipeline/blender/hands/build_hands.py` does not hold the mend: a rebuild by it gives the
+   old weights, and `web.py` is run after it. `tests/hands.web.test.ts` holds the bars on the built files.
 5. Back to the bind pose: each point is carried back by the inverse of its own blended matrix. The built skeleton,
    posed as in 3, then draws the file's shape exactly; at rest it draws it with the fingers as the bones lie.
 6. Writes the film file (the built file with its clay mesh replaced; the file's own colour, normal and roughness
    pictures and UVs go with it; the mesh's and the material's names stay) and the rough file (the one-mesh hand's
    clay and the shadow hand's clay replaced, each taken down to the built one's triangles; the points and normals
    are the fine surface's own; the file's pictures are laid into the clay's place on the rough sheet). Then the
-   same for the other side, mirrored in x with the winding turned.
+   same for the other side, mirrored in x with the winding turned. ONE SET OF SHEETS (ruling B1043, 3): the first
+   side's rough file paints the three sheets; the other side's rough file is given the same bytes and its clay is
+   laid on the same place of the sheet, so the page holds one set for both hands (`src/hands/built.ts`). The tool
+   says PASS or MISS on it. A TRIAL, OFF (ruling B1088, 3, not yet ruled): with `SKIN_ATTR=<weight>` in the
+   environment the simplifier holds the skin's weights as attributes beside the UVs, so the rough hand keeps points
+   where the weights change (across the fingers' joints) at the same count of triangles.
 7. Measures against the bars of B1033 (3e) and prints PASS or MISS with each number. `prove.mts` poses the old and
    the new file by the page's own loader and poser (the bones as they lie, the fan of five, a glass wrapped, a chip
    pinched) and prints how far the new skin is from the old and how far each grip's gap moved.

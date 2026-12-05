@@ -63,10 +63,14 @@ for (const grip of ["fan", "glass", "chip"]) for (const side of ["left", "right"
   poseClayHand(rig, side, h.wrist, h.pinch, h.curl, h.around ?? 0, h.forearm);
   settle();
   const posed = where(clay);
+  // On the rough tier the rig folds the shadow pass's hand into the same geometry, after the drawn one
+  // (geometry.userData.shadowHand.main: where the drawn hand's index ends). Only the drawn hand is read here: its
+  // edges, and its triangles as what hides an edge. (Before this the shadow hand's 4,965 edges were counted in.)
+  const mainEnd = Math.min(ix.count, (clay.geometry.userData.shadowHand as { main: number } | undefined)?.main ?? ix.count);
   // the clay's edges, once each
   const seen = new Set<number>(); const edges: { a: number; b: number; bindMm: number; posedMm: number; longerMm: number }[] = [];
   const n = si.count; const len = (p: Float64Array, a: number, b: number) => Math.hypot(p[a * 3]! - p[b * 3]!, p[a * 3 + 1]! - p[b * 3 + 1]!, p[a * 3 + 2]! - p[b * 3 + 2]!);
-  for (let t = 0; t < ix.count; t += 3) {
+  for (let t = 0; t < mainEnd; t += 3) {
     const tri = [ix.getX(t), ix.getX(t + 1), ix.getX(t + 2)]; if (!tri.every(isClay)) continue;
     for (let e = 0; e < 3; e++) { const a = Math.min(tri[e]!, tri[(e + 1) % 3]!), b = Math.max(tri[e]!, tri[(e + 1) % 3]!), key = a * n + b; if (seen.has(key)) continue; seen.add(key);
       const was = len(bind, a, b), now = len(posed, a, b); edges.push({ a, b, bindMm: was * 1000, posedMm: now * 1000, longerMm: (now - was) * 1000 }); }
@@ -74,8 +78,8 @@ for (const grip of ["fan", "glass", "chip"]) for (const side of ["left", "right"
   edges.sort((p, q) => q.longerMm - p.longerMm);
   // what can hide an edge from the eye: every drawn triangle of the file as posed, and the held things
   const tris: Float64Array[] = drawn.filter((m) => m.visible && (m.parent?.visible ?? true)).map((m) => {
-    const p = m === clay ? posed : where(m), index = m.geometry.index!; const t = new Float64Array(index.count * 3);
-    for (let i = 0; i < index.count; i++) { const k = index.getX(i); t[i * 3] = p[k * 3]!; t[i * 3 + 1] = p[k * 3 + 1]!; t[i * 3 + 2] = p[k * 3 + 2]!; }
+    const p = m === clay ? posed : where(m), index = m.geometry.index!, end = m === clay ? mainEnd : index.count; const t = new Float64Array(end * 3);
+    for (let i = 0; i < end; i++) { const k = index.getX(i); t[i * 3] = p[k * 3]!; t[i * 3 + 1] = p[k * 3 + 1]!; t[i * 3 + 2] = p[k * 3 + 2]!; }
     return t;
   });
   const eye = rec.camera.place;

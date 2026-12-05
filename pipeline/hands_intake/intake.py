@@ -31,6 +31,7 @@ from scipy.sparse.csgraph import connected_components
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glb import Glb, write_glb
 from rig import Rig, FINGERS, BACK, blend, apply, dense, top4, mesh_of
+import web
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 say = lambda *a: print("[intake]", *a, flush=True)
@@ -441,9 +442,15 @@ def paint_sheet(j, blobs, src_g, src_mat, lo, hi):
     return rep
 
 
-def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat):
+SHEETS = ("rough_sheet_colour", "rough_sheet_normal", "rough_sheet_orm")
+
+
+def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat, shared=None):
     """The built rough file with the clay of its one-mesh hand and of its shadow hand replaced, each taken down to the
-    triangles the built one has; the points and their normals are the fine surface's own (the simplifier keeps points)."""
+    triangles the built one has; the points and their normals are the fine surface's own (the simplifier keeps points).
+    ONE SET OF SHEETS FOR BOTH HANDS (ruling B1043, 3): the first side's file paints the three sheets; the other side
+    is given them as `shared` (the clay's place on the sheet and the three pictures' bytes) and carries the same
+    bytes, its clay laid on the same place. The page then holds one set on the card (src/hands/built.ts)."""
     g, j, arrays, blobs = template(template_path)
     rep = {"uvOutside01": int(((UV < 0) | (UV > 1)).any(axis=1).sum())}
     lo = hi = None
@@ -451,10 +458,10 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
         old = mesh_of(g, mesh_name)
         fpart = old["PART"][old["F"]].max(axis=1)
         budget = int((fpart == 0).sum())
-        Fs = simplify(P, UV, F, budget) if len(F) > budget else F
+        Fs = simplify(P, UV, F, budget, skin=(J, W)) if len(F) > budget else F
         Fs, Ps, Ns, UVs, Js, Ws = compact(Fs, P, N, UV, J, W)
         clay_uv = old["UV"][old["PART"] == 0]
-        lo, hi = clay_uv.min(axis=0), clay_uv.max(axis=0)
+        lo, hi = (np.array(shared["lo"]), np.array(shared["hi"])) if shared else (clay_uv.min(axis=0), clay_uv.max(axis=0))
         others = old["UV"][old["PART"] != 0]
         if int(((others > lo) & (others < hi)).all(axis=1).sum()) > 0:
             raise SystemExit("intake: another part's UVs lie in the clay's place on the rough sheet")
@@ -478,7 +485,14 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
             "indices": add_accessor(j, arrays, allF.astype(np.uint32 if len(allP) > 65535 else np.uint16).reshape(-1), "SCALAR", 34963), "material": mesh["primitives"][0]["material"]}
         mesh["primitives"] = [prim]
         rep[mesh_name] = {"clayTriangles": int(len(Fs)), "builtClayTriangles": budget, "triangles": int(len(allF)), "points": int(len(allP))}
-    rep["sheet"] = paint_sheet(j, blobs, src_g, src_mat, lo, hi)
+    if shared:
+        for im in j["images"]:
+            if im.get("name") in shared["pictures"]:
+                blobs[im["_blob"]], im["mimeType"] = shared["pictures"][im["name"]]
+        rep["sheet"] = {"sharedWith": shared["side"], "pictures": sorted(shared["pictures"])}
+    else:
+        rep["sheet"] = paint_sheet(j, blobs, src_g, src_mat, lo, hi)
+        rep["_shared"] = {"side": side, "lo": lo.tolist(), "hi": hi.tolist(), "pictures": {im["name"]: (blobs[im["_blob"]], im["mimeType"]) for im in j["images"] if im.get("name") in SHEETS}}
     rep["sheet"]["clayPlaceUv"] = [lo.round(4).tolist(), hi.round(4).tolist()]
     prune(j)
     for a in j["accessors"]:
@@ -489,10 +503,14 @@ def write_rough(template_path, side, out_path, P, N, UV, F, J, W, src_g, src_mat
     return rep
 
 
-def simplify(P, UV, F, target_tris):
+def simplify(P, UV, F, target_tris, skin=None):
     """meshoptimizer's simplifier (node_modules), the UVs held as attributes. Returns the kept triangles."""
     with tempfile.TemporaryDirectory() as d:
         P.astype(np.float32).tofile(d + "/p.bin"); UV.astype(np.float32).tofile(d + "/uv.bin"); F.astype(np.uint32).tofile(d + "/f.bin")
+        if skin is not None and float(os.environ.get("SKIN_ATTR", "0")) > 0:
+            used = np.unique(skin[0][skin[1] > 0.02]); wd = dense(skin[0], skin[1], int(skin[0].max()) + 1)[:, used]
+            if wd.shape[1] > 30: raise SystemExit("intake: more than 30 bones carry weight")
+            wd.astype(np.float32).tofile(d + "/w.bin")
         subprocess.run(["node", os.path.join(HERE, "simplify.mjs"), d, str(int(target_tris))], check=True)
         return np.fromfile(d + "/out.bin", dtype=np.uint32).reshape(-1, 3).astype(np.int64)
 
@@ -636,6 +654,9 @@ def main():
     say(f"fit: scale {tr[0]:.6f}; mean {rep['fit']['meanMm']} mm, 95th {rep['fit']['p95Mm']} mm, most {rep['fit']['maxMm']} mm")
 
     w, rep["weights"] = carry_weights(X, XN, posed_ref, posed_refn, wd)
+    # the web between the thumb and the palm (ruling B1088, 2): no jump of the weights across one edge is left there
+    w, rep["web"] = web.mend(X, F, w, [k for k, nm in enumerate(rig.names) if nm.startswith("thumb")])
+    say(f"the thumb's web: {rep['web']}")
     J4, W4 = top4(w)
     wd_new = dense(J4, W4, len(rig.names))
     m_pose = blend(J4, W4, rig.skin(world))
@@ -665,10 +686,12 @@ def main():
         say(f"wrote {path}: {size} bytes, {len(g2.json['meshes'])} meshes; {out[side]['cost']['MB']} MB, {out[side]['cost']['draws']} draws, {out[side]['cost']['triangles']} triangles")
     rep["out"] = out
     rep["rough"] = {}
+    shared = None
     for side, sx in ((a.side, 1.0), (other, -1.0)):
         path = os.path.join(a.out_dir, f"{side}-hand.rough.glb")
         mirror = np.array([sx, 1.0, 1.0])
-        rep["rough"][side] = write_rough(f"{a.models}/{side}-hand.rough.glb", side, path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat)
+        rep["rough"][side] = write_rough(f"{a.models}/{side}-hand.rough.glb", side, path, P0 * mirror, N0 * mirror, UV, F if sx > 0 else F[:, ::-1], J4, W4, src_g, src_mat, shared)
+        shared = shared or rep["rough"][side].pop("_shared")
         rep["rough"][side]["file"] = path
         rep["rough"][side]["builtBytes"] = os.path.getsize(f"{a.models}/{side}-hand.rough.glb")
         rep["rough"][side]["cost"] = cost_of(path)
@@ -699,6 +722,16 @@ def main():
         was = len(Glb(f"{a.models}/{side}-hand.rough.glb").json["meshes"])
         bar(f"no more draws than today's ({side} rough: {was} meshes)", r["meshes"] <= was, r["meshes"])
         bar(f"the {side} rough hand's clay no more triangles than the built one's ({r[side + '_hand_mesh']['builtClayTriangles']})", r[side + "_hand_mesh"]["clayTriangles"] <= r[side + "_hand_mesh"]["builtClayTriangles"], r[side + "_hand_mesh"]["clayTriangles"])
+    # one set of sheets for both hands (ruling B1043, 3): every picture the other side's rough file carries is, byte
+    # for byte, the first side's picture of that name
+    import hashlib
+    def pictures(path):
+        g3 = Glb(path)
+        return {im.get("name"): hashlib.sha256(bytes(g3.view(im["bufferView"]))).hexdigest() for im in g3.json.get("images", [])}
+    first, second = pictures(rep["rough"][a.side]["file"]), pictures(rep["rough"][other]["file"])
+    same = sorted(n for n, h in second.items() if first.get(n) == h)
+    rep["oneSetOfSheets"] = {"picturesOfTheOtherSide": len(second), "theSameBytesAsTheFirstSide": same, "sha256": {n: second[n][:16] for n in sorted(second)}}
+    bar(f"one set of sheets: each of the {other} rough file's {len(second)} pictures is the {a.side}'s bytes", len(same) == len(second), len(same))
     rep["bars"] = bars
     rep["notMeasuredHere"] = "the three grips' gaps within 2 mm of today's: prove.mts, by the page's own poser"
     if a.report:
