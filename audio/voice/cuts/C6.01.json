@@ -1,0 +1,416 @@
+{
+ "id": "C6.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C6.m01",
+ "take": "rest.C6.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[amazed, a little worried] You're eating those? On purpose?",
+ "scene": {
+  "file": "audio/voice/source/rest.C6.m01.take1.wav",
+  "start": 0.07,
+  "end": 2.67
+ },
+ "seconds": 2.6,
+ "words": {
+  "start": 0.09,
+  "end": 2.655
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "Y",
+   "start": 0.101,
+   "end": 0.141
+  },
+  {
+   "c": "o",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "u",
+   "start": 0.161,
+   "end": 0.242
+  },
+  {
+   "c": "'",
+   "start": 0.242,
+   "end": 0.262
+  },
+  {
+   "c": "r",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "e",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.484
+  },
+  {
+   "c": "e",
+   "start": 0.484,
+   "end": 0.524
+  },
+  {
+   "c": "a",
+   "start": 0.524,
+   "end": 0.564
+  },
+  {
+   "c": "t",
+   "start": 0.564,
+   "end": 0.625
+  },
+  {
+   "c": "i",
+   "start": 0.625,
+   "end": 0.645
+  },
+  {
+   "c": "n",
+   "start": 0.645,
+   "end": 0.685
+  },
+  {
+   "c": "g",
+   "start": 0.685,
+   "end": 0.705
+  },
+  {
+   "c": " ",
+   "start": 0.705,
+   "end": 0.766
+  },
+  {
+   "c": "t",
+   "start": 0.766,
+   "end": 0.786
+  },
+  {
+   "c": "h",
+   "start": 0.786,
+   "end": 0.907
+  },
+  {
+   "c": "o",
+   "start": 0.907,
+   "end": 0.967
+  },
+  {
+   "c": "s",
+   "start": 0.967,
+   "end": 0.988
+  },
+  {
+   "c": "e",
+   "start": 0.988,
+   "end": 1.028
+  },
+  {
+   "c": "?",
+   "start": 1.028,
+   "end": 1.028
+  },
+  {
+   "c": " ",
+   "start": 1.028,
+   "end": 1.592
+  },
+  {
+   "c": "O",
+   "start": 1.592,
+   "end": 1.633
+  },
+  {
+   "c": "n",
+   "start": 1.633,
+   "end": 1.653
+  },
+  {
+   "c": " ",
+   "start": 1.653,
+   "end": 1.854
+  },
+  {
+   "c": "p",
+   "start": 1.854,
+   "end": 1.975
+  },
+  {
+   "c": "u",
+   "start": 1.975,
+   "end": 2.016
+  },
+  {
+   "c": "r",
+   "start": 2.016,
+   "end": 2.096
+  },
+  {
+   "c": "p",
+   "start": 2.096,
+   "end": 2.217
+  },
+  {
+   "c": "o",
+   "start": 2.217,
+   "end": 2.257
+  },
+  {
+   "c": "s",
+   "start": 2.257,
+   "end": 2.298
+  },
+  {
+   "c": "e",
+   "start": 2.298,
+   "end": 2.318
+  },
+  {
+   "c": "?",
+   "start": 2.318,
+   "end": 2.318
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.101,
+   "end": 0.322
+  },
+  {
+   "w": "eating",
+   "start": 0.484,
+   "end": 0.705
+  },
+  {
+   "w": "those?",
+   "start": 0.766,
+   "end": 1.028
+  },
+  {
+   "w": "On",
+   "start": 1.592,
+   "end": 1.653
+  },
+  {
+   "w": "purpose?",
+   "start": 1.854,
+   "end": 2.318
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "784e968726364f2c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.5
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "those?",
+    "by": 0.164,
+    "timing": 0.93,
+    "tool": 0.766
+   },
+   "end": {
+    "w": "purpose?",
+    "by": 0.332,
+    "timing": 2.65,
+    "tool": 2.318
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "purpose?"
+  ]
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.079,
+   "end": 0.09
+  },
+  {
+   "c": "Y",
+   "start": 0.09,
+   "end": 0.117
+  },
+  {
+   "c": "o",
+   "start": 0.117,
+   "end": 0.143
+  },
+  {
+   "c": "u",
+   "start": 0.143,
+   "end": 0.17
+  },
+  {
+   "c": "'",
+   "start": 0.17,
+   "end": 0.223
+  },
+  {
+   "c": "r",
+   "start": 0.223,
+   "end": 0.277
+  },
+  {
+   "c": "e",
+   "start": 0.277,
+   "end": 0.33
+  },
+  {
+   "c": " ",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "e",
+   "start": 0.41,
+   "end": 0.463
+  },
+  {
+   "c": "a",
+   "start": 0.463,
+   "end": 0.517
+  },
+  {
+   "c": "t",
+   "start": 0.517,
+   "end": 0.57
+  },
+  {
+   "c": "i",
+   "start": 0.57,
+   "end": 0.623
+  },
+  {
+   "c": "n",
+   "start": 0.623,
+   "end": 0.677
+  },
+  {
+   "c": "g",
+   "start": 0.677,
+   "end": 0.73
+  },
+  {
+   "c": " ",
+   "start": 0.73,
+   "end": 0.93
+  },
+  {
+   "c": "t",
+   "start": 0.93,
+   "end": 0.97
+  },
+  {
+   "c": "h",
+   "start": 0.97,
+   "end": 1.01
+  },
+  {
+   "c": "o",
+   "start": 1.01,
+   "end": 1.05
+  },
+  {
+   "c": "s",
+   "start": 1.05,
+   "end": 1.09
+  },
+  {
+   "c": "e",
+   "start": 1.09,
+   "end": 1.13
+  },
+  {
+   "c": "?",
+   "start": 1.13,
+   "end": 1.33
+  },
+  {
+   "c": " ",
+   "start": 1.33,
+   "end": 1.53
+  },
+  {
+   "c": "O",
+   "start": 1.53,
+   "end": 1.61
+  },
+  {
+   "c": "n",
+   "start": 1.61,
+   "end": 1.69
+  },
+  {
+   "c": " ",
+   "start": 1.69,
+   "end": 1.85
+  },
+  {
+   "c": "p",
+   "start": 1.85,
+   "end": 1.964
+  },
+  {
+   "c": "u",
+   "start": 1.964,
+   "end": 2.079
+  },
+  {
+   "c": "r",
+   "start": 2.079,
+   "end": 2.193
+  },
+  {
+   "c": "p",
+   "start": 2.193,
+   "end": 2.307
+  },
+  {
+   "c": "o",
+   "start": 2.307,
+   "end": 2.421
+  },
+  {
+   "c": "s",
+   "start": 2.421,
+   "end": 2.536
+  },
+  {
+   "c": "e",
+   "start": 2.536,
+   "end": 2.65
+  },
+  {
+   "c": "?",
+   "start": 2.65,
+   "end": 2.655
+  }
+ ]
+}

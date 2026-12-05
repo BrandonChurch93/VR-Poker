@@ -12144,6 +12144,142 @@
     ]
    }
   },
+  "C6.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.01",
+     "seconds": 2.6,
+     "loop": null,
+     "lufs": -18.5,
+     "peakDb": -2.8,
+     "index": 0,
+     "id": "C6.01",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.5
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "You're",
+      "start": 0.101,
+      "end": 0.322
+     },
+     {
+      "w": "eating",
+      "start": 0.484,
+      "end": 0.705
+     },
+     {
+      "w": "those?",
+      "start": 0.766,
+      "end": 1.028
+     },
+     {
+      "w": "On",
+      "start": 1.592,
+      "end": 1.653
+     },
+     {
+      "w": "purpose?",
+      "start": 1.854,
+      "end": 2.318
+     }
+    ]
+   }
+  },
+  "C6.02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C6.02",
+     "seconds": 3.84,
+     "loop": null,
+     "lufs": -18.2,
+     "peakDb": -1.2,
+     "index": 0,
+     "id": "C6.02",
+     "take": 1,
+     "source": "audio/voice/cuts/C6.02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.72
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "They're",
+      "start": 0.03,
+      "end": 0.241
+     },
+     {
+      "w": "fine,",
+      "start": 0.362,
+      "end": 0.824
+     },
+     {
+      "w": "a",
+      "start": 1.166,
+      "end": 1.186
+     },
+     {
+      "w": "peanut",
+      "start": 1.267,
+      "end": 1.608
+     },
+     {
+      "w": "can't",
+      "start": 1.669,
+      "end": 1.89
+     },
+     {
+      "w": "go",
+      "start": 1.95,
+      "end": 2.051
+     },
+     {
+      "w": "bad.",
+      "start": 2.212,
+      "end": 2.513
+     },
+     {
+      "w": "It's",
+      "start": 2.915,
+      "end": 3.036
+     },
+     {
+      "w": "got",
+      "start": 3.056,
+      "end": 3.197
+     },
+     {
+      "w": "a",
+      "start": 3.257,
+      "end": 3.277
+     },
+     {
+      "w": "shell.",
+      "start": 3.357,
+      "end": 3.679
+     }
+    ]
+   }
+  },
   "C6.19": {
    "kind": "line",
    "pieces": [
@@ -60257,6 +60393,240 @@
       },
       "lufs": -18.3,
       "timing": "public/audio/mp3/voice/C4.04.json"
+     }
+    }
+   },
+   {
+    "id": "C6.01",
+    "piece": "rest.C6.m01",
+    "speaker": "Donnie",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.01.wav",
+    "gainDb": 0,
+    "seconds": 2.6,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.5
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "those?",
+       "by": 0.164,
+       "timing": 0.93,
+       "tool": 0.766
+      },
+      "end": {
+       "w": "purpose?",
+       "by": 0.332,
+       "timing": 2.65,
+       "tool": 2.318
+      }
+     },
+     "words": [
+      {
+       "w": "You're",
+       "start": 0.101,
+       "end": 0.322
+      },
+      {
+       "w": "eating",
+       "start": 0.484,
+       "end": 0.705
+      },
+      {
+       "w": "those?",
+       "start": 0.766,
+       "end": 1.028
+      },
+      {
+       "w": "On",
+       "start": 1.592,
+       "end": 1.653
+      },
+      {
+       "w": "purpose?",
+       "start": 1.854,
+       "end": 2.318
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.01.ogg",
+      "bytes": 22756,
+      "sha256": "3d9a4354003c3c8c",
+      "seconds": 2.6,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 124800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.600 s on disk against 2.600 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/opus/voice/C6.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.01.mp3",
+      "bytes": 21332,
+      "sha256": "de85ce353f49bb6c",
+      "seconds": 2.6,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 124800 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.600 s on disk against 2.600 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.9 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/C6.01.json"
+     }
+    }
+   },
+   {
+    "id": "C6.02",
+    "piece": "rest.C6.m01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C6.02.wav",
+    "gainDb": 0,
+    "seconds": 3.84,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 1 word lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.72
+     },
+     "firstWordAfterSound": 0,
+     "movedBy": {
+      "start": {
+       "w": "can't",
+       "by": 0.072,
+       "timing": 1.741,
+       "tool": 1.669
+      },
+      "end": {
+       "w": "go",
+       "by": 0.09,
+       "timing": 2.141,
+       "tool": 2.051
+      }
+     },
+     "words": [
+      {
+       "w": "They're",
+       "start": 0.03,
+       "end": 0.241
+      },
+      {
+       "w": "fine,",
+       "start": 0.362,
+       "end": 0.824
+      },
+      {
+       "w": "a",
+       "start": 1.166,
+       "end": 1.186
+      },
+      {
+       "w": "peanut",
+       "start": 1.267,
+       "end": 1.608
+      },
+      {
+       "w": "can't",
+       "start": 1.669,
+       "end": 1.89
+      },
+      {
+       "w": "go",
+       "start": 1.95,
+       "end": 2.051
+      },
+      {
+       "w": "bad.",
+       "start": 2.212,
+       "end": 2.513
+      },
+      {
+       "w": "It's",
+       "start": 2.915,
+       "end": 3.036
+      },
+      {
+       "w": "got",
+       "start": 3.056,
+       "end": 3.197
+      },
+      {
+       "w": "a",
+       "start": 3.257,
+       "end": 3.277
+      },
+      {
+       "w": "shell.",
+       "start": 3.357,
+       "end": 3.679
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C6.02.ogg",
+      "bytes": 36159,
+      "sha256": "aeee9bba9bef6823",
+      "seconds": 3.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 184320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.840 s on disk against 3.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.2 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/opus/voice/C6.02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C6.02.mp3",
+      "bytes": 31124,
+      "sha256": "314ac7807432a6b3",
+      "seconds": 3.84,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 184320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.840 s on disk against 3.840 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.7 dB against -1.5 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.5,
+      "timing": "public/audio/mp3/voice/C6.02.json"
      }
     }
    },

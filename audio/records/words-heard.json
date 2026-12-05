@@ -42928,6 +42928,222 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 7:31 AM MT",
    "file": "out/work/sound/rest-cuts/rest.C8.m02.take1/C8.r01.wav"
+  },
+  "142c0664c3b3e21fb2a7875223ac44520322d87508d48cb97909e88e37e11e9e:small.en": {
+   "text": "You're eating those? On purpose? They're fine. A peanut can't go bad. It's got a shell.",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.886
+    },
+    {
+     "w": "eating",
+     "start": 0.44,
+     "end": 0.7,
+     "p": 0.997
+    },
+    {
+     "w": "those?",
+     "start": 0.7,
+     "end": 1.12,
+     "p": 0.996
+    },
+    {
+     "w": "On",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.99
+    },
+    {
+     "w": "purpose?",
+     "start": 1.76,
+     "end": 2.12,
+     "p": 0.99
+    },
+    {
+     "w": "They're",
+     "start": 2.76,
+     "end": 3.12,
+     "p": 0.961
+    },
+    {
+     "w": "fine.",
+     "start": 3.12,
+     "end": 3.48,
+     "p": 0.994
+    },
+    {
+     "w": "A",
+     "start": 3.9,
+     "end": 3.96,
+     "p": 0.986
+    },
+    {
+     "w": "peanut",
+     "start": 3.96,
+     "end": 4.26,
+     "p": 0.959
+    },
+    {
+     "w": "can't",
+     "start": 4.26,
+     "end": 4.68,
+     "p": 0.998
+    },
+    {
+     "w": "go",
+     "start": 4.68,
+     "end": 4.8,
+     "p": 0.998
+    },
+    {
+     "w": "bad.",
+     "start": 4.8,
+     "end": 5.22,
+     "p": 0.998
+    },
+    {
+     "w": "It's",
+     "start": 5.62,
+     "end": 5.76,
+     "p": 0.99
+    },
+    {
+     "w": "got",
+     "start": 5.76,
+     "end": 5.9,
+     "p": 0.983
+    },
+    {
+     "w": "a",
+     "start": 5.9,
+     "end": 6.02,
+     "p": 0.988
+    },
+    {
+     "w": "shell.",
+     "start": 6.02,
+     "end": 6.34,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:32 AM MT",
+   "file": "audio/voice/source/rest.C6.m01.take1.wav"
+  },
+  "784e968726364f2c665df229fc8ce5695746e6c97a21a632e9e819241646e4f7:small.en": {
+   "text": "You're eating those on purpose?",
+   "words": [
+    {
+     "w": "You're",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.84
+    },
+    {
+     "w": "eating",
+     "start": 0.38,
+     "end": 0.64,
+     "p": 0.997
+    },
+    {
+     "w": "those",
+     "start": 0.64,
+     "end": 1.06,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 1.06,
+     "end": 1.68,
+     "p": 0.362
+    },
+    {
+     "w": "purpose?",
+     "start": 1.68,
+     "end": 2.08,
+     "p": 0.995
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:32 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C6.m01.take1/C6.01.wav"
+  },
+  "0d5aa74c518159b557a75f4cd7c1b67f9621aaa7034da60162e38e7310362b4c:small.en": {
+   "text": "They're fine! A peanut can't go bad! It's got a shell!",
+   "words": [
+    {
+     "w": "They're",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.894
+    },
+    {
+     "w": "fine!",
+     "start": 0.4,
+     "end": 0.74,
+     "p": 0.982
+    },
+    {
+     "w": "A",
+     "start": 1.06,
+     "end": 1.22,
+     "p": 0.98
+    },
+    {
+     "w": "peanut",
+     "start": 1.22,
+     "end": 1.52,
+     "p": 0.902
+    },
+    {
+     "w": "can't",
+     "start": 1.52,
+     "end": 1.92,
+     "p": 0.996
+    },
+    {
+     "w": "go",
+     "start": 1.92,
+     "end": 2.06,
+     "p": 0.997
+    },
+    {
+     "w": "bad!",
+     "start": 2.06,
+     "end": 2.46,
+     "p": 0.996
+    },
+    {
+     "w": "It's",
+     "start": 2.88,
+     "end": 3.02,
+     "p": 0.984
+    },
+    {
+     "w": "got",
+     "start": 3.02,
+     "end": 3.16,
+     "p": 0.982
+    },
+    {
+     "w": "a",
+     "start": 3.16,
+     "end": 3.28,
+     "p": 0.995
+    },
+    {
+     "w": "shell!",
+     "start": 3.28,
+     "end": 3.6,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 7:32 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C6.m01.take1/C6.02.wav"
   }
  },
  "rows": {
@@ -59263,6 +59479,110 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 7:31 AM MT"
+  },
+  "C6.01": {
+   "id": "C6.01",
+   "piece": "rest.C6.m01",
+   "take": "rest.C6.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "You're eating those? On purpose?",
+   "cut": {
+    "file": "audio/voice/source/rest.C6.m01.take1.wav",
+    "start": 0.07,
+    "end": 2.67
+   },
+   "sha256": "784e968726364f2c",
+   "first": {
+    "model": "small.en",
+    "heard": "You're eating those on purpose?",
+    "pass": true,
+    "want": [
+     "youre",
+     "eating",
+     "those",
+     "on",
+     "purpose"
+    ],
+    "got": [
+     "youre",
+     "eating",
+     "those",
+     "on",
+     "purpose"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:32 AM MT"
+  },
+  "C6.02": {
+   "id": "C6.02",
+   "piece": "rest.C6.m01",
+   "take": "rest.C6.m01.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "They're fine, a peanut can't go bad. It's got a shell.",
+   "cut": {
+    "file": "audio/voice/source/rest.C6.m01.take1.wav",
+    "start": 2.74,
+    "end": 6.58
+   },
+   "sha256": "0d5aa74c518159b5",
+   "first": {
+    "model": "small.en",
+    "heard": "They're fine! A peanut can't go bad! It's got a shell!",
+    "pass": true,
+    "want": [
+     "theyre",
+     "fine",
+     "a",
+     "peanut",
+     "cant",
+     "go",
+     "bad",
+     "its",
+     "got",
+     "a",
+     "shell"
+    ],
+    "got": [
+     "theyre",
+     "fine",
+     "a",
+     "peanut",
+     "cant",
+     "go",
+     "bad",
+     "its",
+     "got",
+     "a",
+     "shell"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 7:32 AM MT"
   }
  }
 }
