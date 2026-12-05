@@ -13,6 +13,11 @@ export const REST9 = {
   reason: "the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)",
   ceiling: 7500,
   firstReportAt: 1500,
+  // What a line made alone says it is of, in its cut's record and its ledger row (a review piece's key stands there otherwise).
+  of: "rest9",
+  // The lead's mail B514 (5), Dec 5, 2026, 12:43 AM MT: "One thing stops the buying: a charge more than 10 in 100
+  // over the plan's number for that call."
+  chargeOverPlanStops: 0.1,
   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
   runs: ["first", "later", "doing"],
 };
@@ -126,23 +131,36 @@ export const shareVoiced = (plays, voicedIds, run) => {
  * The job's guard. `unit`: the unit asked for; `units`: the order as it stands now; `rows`: the ledger; `planned`:
  * this call's planned credits. Refuses: a unit that is held; a unit whose take is already in the ledger (one take
  * of every line before any second take); a unit that is not the next one of the order that fits; a call that would
- * take the job over its ceiling. `second`: a reason, for the one second take of a unit that missed a check, allowed
- * only when no unit of the first pass that fits is left.
+ * take the job over its ceiling; any call after a charge more than 10 in 100 over its plan (B514).
+ * `second`: a reason, for the one second take of a unit that missed a check, allowed only when no unit of the first
+ * pass that fits is left. `retry`: a reason, for the one call again of a unit whose only call failed and kept nothing.
+ * The note of a second take begins as the note of every remake does ("remake of take 1 of 1"), so that the rules
+ * that read the ledger (lib/plan.mjs, `unitState`, `keptTake`) know it.
  */
-export const rest9Guard = (rows, unit, units, planned, { second = null, ceiling = REST9.ceiling } = {}) => {
+export const rest9Guard = (rows, unit, units, planned, { second = null, retry = null, ceiling = REST9.ceiling, paidRetries = 1 } = {}) => {
   const charged = rest9Charged(rows);
   const mine = rows.filter((r) => isRest9Row(r) && r.row_id === unit.key);
-  const good = mine.filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away/i.test(r.note));
+  const bad = (r) => /failed call|refused|thrown away|cut off/i.test(r.note);
+  const good = mine.filter((r) => (num(r.credits_charged) ?? 0) > 0 && !bad(r));
   const bought = (key) => rows.some((r) => isRest9Row(r) && r.row_id === key);
+  const dear = rows.find((r) => isRest9Row(r) && (num(r.credits_charged) ?? 0) > (num(r.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops));
+  if (dear) return { ok: false, charged, why: `${dear.row_id} was charged ${dear.credits_charged} credits against ${dear.planned_credits} planned, more than ${Math.round(REST9.chargeOverPlanStops * 100)} in 100 over: the buying stops and the lead is told (B514).` };
   if (unit.held.length) return { ok: false, charged, why: `${unit.key} is held: ${unit.held.join("; ")}.` };
   if (charged + planned > ceiling) return { ok: false, charged, why: `${unit.key} is planned at ${planned} credits; the job has ${charged} of its ${ceiling} charged, and this call would make ${charged + planned}.` };
   const walk = restWalk(units.filter((u) => !bought(u.key)), ceiling, charged);
+  if (second && retry) return { ok: false, charged, why: "a call is a second take or a retry, not both." };
+  if (retry) {
+    if (!mine.length) return { ok: false, charged, why: `${unit.key} has no failed call to make again.` };
+    if (good.length) return { ok: false, charged, why: `${unit.key} has its take.` };
+    if (mine.filter((r) => /retry of take 1\b/.test(r.note)).length >= paidRetries) return { ok: false, charged, why: `${unit.key} has had its ${paidRetries} retry.` };
+    return { ok: true, charged, sum: charged + planned, note: `retry of take 1 of 1: ${retry}; ${REST9.reason}` };
+  }
   if (second) {
     if (!good.length) return { ok: false, charged, why: `${unit.key} has no take to make again.` };
-    if (mine.length > 1) return { ok: false, charged, why: `${unit.key} has had its one second take.` };
-    if (!/check not passed/.test(good[0].note)) return { ok: false, charged, why: `${unit.key} missed no check: a second take is only for a line that misses a check.` };
+    if (good.length > 1 || mine.some((r) => /^remake of take 1\b/.test(r.note))) return { ok: false, charged, why: `${unit.key} has had its one second take.` };
+    if (!(good[0].note.lastIndexOf("check not passed") > good[0].note.lastIndexOf("checks passed"))) return { ok: false, charged, why: `${unit.key} missed no check: a second take is only for a line that misses a check.` };
     if (walk.buy.length) return { ok: false, charged, why: `the first pass is not over: ${walk.buy.length} units that fit the ceiling have no take yet (next: ${walk.buy[0].key}). A second take comes only after the whole first pass.` };
-    return { ok: true, charged, sum: charged + planned, note: `${REST9.reason}: second take of ${unit.key}, once, after the whole first pass: ${second}` };
+    return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, after the whole first pass` };
   }
   if (mine.length) return { ok: false, charged, why: `${unit.key} has its take in the ledger: one take of every line before any second take.` };
   const next = walk.buy[0];

@@ -9,6 +9,8 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
+import { unitState } from "../pipeline/sound/lib/plan.mjs";
+// @ts-expect-error a plain module with no types
 import { REST9, isRest9Row, rest9Charged, restUnits, restWalk, shareVoiced, rest9Guard, playsOf } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
 import { planRow, closeRow } from "../pipeline/sound/lib/ledger.mjs";
@@ -178,11 +180,34 @@ describe("the job's guard", () => {
     for (const x of u.slice(1, 5)) rows = bought(rows, x.key, x.credits, x.credits);
     const ok = rest9Guard(rows, first, u, 8, { second: "words heard" });
     expect(ok.ok).toBe(true);
-    expect(ok.note).toContain("second take of A1.01, once");
+    // Its note begins as every remake's does, so that the rules that read the ledger know it for one.
+    expect(ok.note).toMatch(/^remake of take 1 of 1: words heard; /);
+    expect(isRest9Row({ note: ok.note })).toBe(true);
+    expect(unitState(bought(rows, "A1.01", 8, 7, "kept x2.wav; checks passed", ok.note), "A1.01", "voice", 1).state).toBe("bought");
     const twice = bought(rows, "A1.01", 8, 7, "kept x2.wav; checks passed", ok.note);
     expect(rest9Guard(twice, first, u, 8, { second: "again" }).why).toContain("has had its one second take");
     // A unit that missed nothing has no second take.
     expect(rest9Guard(rows, u[1], u, u[1].credits, { second: "a wish" }).why).toContain("missed no check");
+  });
+
+  it("a failed call that kept nothing has one retry, and a unit with its take has none", () => {
+    const failed = bought([], "A1.01", 8, 0, "failed call: HTTP 500, no answer");
+    expect(rest9Guard(failed, first, u, 8).why).toContain("has its take in the ledger");
+    const ok = rest9Guard(failed, first, u, 8, { retry: "HTTP 500" });
+    expect(ok.ok).toBe(true);
+    expect(ok.note).toMatch(/^retry of take 1 of 1: HTTP 500; /);
+    expect(isRest9Row({ note: ok.note })).toBe(true);
+    const again = bought(failed, "A1.01", 8, 0, "failed call: HTTP 500, no answer", ok.note);
+    expect(rest9Guard(again, first, u, 8, { retry: "once more" }).why).toContain("has had its 1 retry");
+    expect(rest9Guard(bought([], "A1.01", 8, 7), first, u, 8, { retry: "a wish" }).why).toContain("has its take");
+    expect(rest9Guard([], first, u, 8, { retry: "a wish" }).why).toContain("no failed call");
+  });
+
+  it("B514: a charge more than 10 in 100 over the plan's number stops every further call", () => {
+    const dear = bought([], "A1.01", 10, 12);
+    expect(rest9Guard(dear, u[1], u, u[1].credits).why).toContain("more than 10 in 100 over");
+    const near = bought([], "A1.01", 10, 11);
+    expect(rest9Guard(near, u[1], u, u[1].credits).ok).toBe(true);
   });
 });
 
