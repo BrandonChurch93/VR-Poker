@@ -31760,6 +31760,66 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 5:15 AM MT",
    "file": "out/work/sound/rest-cuts/F1.05.take1.remake/F1.05.wav"
+  },
+  "ff17359917ba5ee3a5c40edffe6924512464caef4dc4b986a1e3d064f15ca63a:small.en": {
+   "text": "Bet. Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.312
+    },
+    {
+     "w": "Bet.",
+     "start": 1.22,
+     "end": 1.5,
+     "p": 0.974
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:16 AM MT",
+   "file": "audio/voice/source/A6.18.take1.remake.wav"
+  },
+  "0070c82bc9e134dc65fc05364232993df5bd18356d8c581af8d563527496547f:small.en": {
+   "text": "That. That.",
+   "words": [
+    {
+     "w": "That.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.18
+    },
+    {
+     "w": "That.",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.917
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 5:16 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.18.take1.remake/A6.18.wav"
+  },
+  "0070c82bc9e134dc65fc05364232993df5bd18356d8c581af8d563527496547f:medium.en": {
+   "text": "Bet. Bet.",
+   "words": [
+    {
+     "w": "Bet.",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.52
+    },
+    {
+     "w": "Bet.",
+     "start": 1.1,
+     "end": 1.46,
+     "p": 0.983
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 5:17 AM MT",
+   "file": "out/work/sound/rest-cuts/A6.18.take1.remake/A6.18.wav"
   }
  },
  "rows": {
