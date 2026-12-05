@@ -1,0 +1,188 @@
+{
+ "id": "B1.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, enjoying it] Raise from the new guy!",
+ "scene": {
+  "file": "audio/voice/source/B1.11.take1.wav",
+  "start": 0.02,
+  "end": 2.27
+ },
+ "seconds": 2.25,
+ "words": {
+  "start": 0.22,
+  "end": 2.3
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.204,
+   "end": 0.22
+  },
+  {
+   "c": "R",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "a",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "i",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "s",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "e",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": " ",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "c": "f",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": "r",
+   "start": 0.74,
+   "end": 0.78
+  },
+  {
+   "c": "o",
+   "start": 0.78,
+   "end": 0.82
+  },
+  {
+   "c": "m",
+   "start": 0.82,
+   "end": 0.86
+  },
+  {
+   "c": " ",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "t",
+   "start": 0.94,
+   "end": 0.967
+  },
+  {
+   "c": "h",
+   "start": 0.967,
+   "end": 0.993
+  },
+  {
+   "c": "e",
+   "start": 0.993,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.18
+  },
+  {
+   "c": "n",
+   "start": 1.18,
+   "end": 1.233
+  },
+  {
+   "c": "e",
+   "start": 1.233,
+   "end": 1.287
+  },
+  {
+   "c": "w",
+   "start": 1.287,
+   "end": 1.34
+  },
+  {
+   "c": " ",
+   "start": 1.34,
+   "end": 1.42
+  },
+  {
+   "c": "g",
+   "start": 1.42,
+   "end": 1.5
+  },
+  {
+   "c": "u",
+   "start": 1.5,
+   "end": 1.74
+  },
+  {
+   "c": "y",
+   "start": 1.74,
+   "end": 1.98
+  },
+  {
+   "c": "!",
+   "start": 1.98,
+   "end": 2.3
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Raise",
+   "start": 0.22,
+   "end": 0.62
+  },
+  {
+   "w": "from",
+   "start": 0.7,
+   "end": 0.86
+  },
+  {
+   "w": "the",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "w": "new",
+   "start": 1.18,
+   "end": 1.34
+  },
+  {
+   "w": "guy!",
+   "start": 1.42,
+   "end": 1.98
+  }
+ ],
+ "timing": {
+  "passed": false,
+  "state": "not timed: the tool could not place the words",
+  "by": "the service's letter times as they came",
+  "why": "the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b0f2fc872f1ad032",
+  "sound": {
+   "from": 0.03,
+   "to": 2.13
+  },
+  "firstWordAfterSound": 0.19
+ }
+}

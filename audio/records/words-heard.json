@@ -17222,6 +17222,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:31 AM MT",
    "file": "out/work/sound/rest-cuts/A9.17.take1/A9.17.wav"
+  },
+  "037f6db0f5ddf81b2041dd121d4cb2d89b6e146cadcc67545748234c19064837:small.en": {
+   "text": "RAISE FROM THE NEW GUY!",
+   "words": [
+    {
+     "w": "RAISE",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.635
+    },
+    {
+     "w": "FROM",
+     "start": 0.66,
+     "end": 0.88,
+     "p": 0.961
+    },
+    {
+     "w": "THE",
+     "start": 0.88,
+     "end": 1.08,
+     "p": 0.997
+    },
+    {
+     "w": "NEW",
+     "start": 1.08,
+     "end": 1.4,
+     "p": 0.99
+    },
+    {
+     "w": "GUY!",
+     "start": 1.4,
+     "end": 2.04,
+     "p": 0.958
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:31 AM MT",
+   "file": "audio/voice/source/B1.11.take1.wav"
+  },
+  "b0f2fc872f1ad0328d7698a1bb2fd9f866035ac1768e21e2f8bf2ad5c3ea2399:small.en": {
+   "text": "RAISE FROM THE NEW GUY!",
+   "words": [
+    {
+     "w": "RAISE",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.626
+    },
+    {
+     "w": "FROM",
+     "start": 0.64,
+     "end": 0.86,
+     "p": 0.964
+    },
+    {
+     "w": "THE",
+     "start": 0.86,
+     "end": 1.06,
+     "p": 0.997
+    },
+    {
+     "w": "NEW",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.989
+    },
+    {
+     "w": "GUY!",
+     "start": 1.36,
+     "end": 1.98,
+     "p": 0.958
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:31 AM MT",
+   "file": "out/work/sound/rest-cuts/B1.11.take1/B1.11.wav"
   }
  },
  "rows": {
@@ -22688,6 +22764,52 @@
      "two",
      "pair",
      "baby"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:31 AM MT"
+  },
+  "B1.11": {
+   "id": "B1.11",
+   "piece": "rest9",
+   "take": "B1.11.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Raise from the new guy!",
+   "cut": {
+    "file": "audio/voice/source/B1.11.take1.wav",
+    "start": 0.02,
+    "end": 2.27
+   },
+   "sha256": "b0f2fc872f1ad032",
+   "first": {
+    "model": "small.en",
+    "heard": "RAISE FROM THE NEW GUY!",
+    "pass": true,
+    "want": [
+     "raise",
+     "from",
+     "the",
+     "new",
+     "guy"
+    ],
+    "got": [
+     "raise",
+     "from",
+     "the",
+     "new",
+     "guy"
     ],
     "missing": [],
     "twice": [],

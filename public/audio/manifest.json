@@ -6218,6 +6218,59 @@
     ]
    }
   },
+  "B1.11": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B1.11",
+     "seconds": 2.25,
+     "loop": null,
+     "lufs": -16.8,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "B1.11",
+     "take": 1,
+     "source": "audio/voice/cuts/B1.11.wav"
+    }
+   ],
+   "timing": {
+    "passed": false,
+    "state": "not timed: the tool could not place the words",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 2.13
+    },
+    "firstWordAfterSound": 0.19,
+    "words": [
+     {
+      "w": "Raise",
+      "start": 0.22,
+      "end": 0.62
+     },
+     {
+      "w": "from",
+      "start": 0.7,
+      "end": 0.86
+     },
+     {
+      "w": "the",
+      "start": 0.94,
+      "end": 1.02
+     },
+     {
+      "w": "new",
+      "start": 1.18,
+      "end": 1.34
+     },
+     {
+      "w": "guy!",
+      "start": 1.42,
+      "end": 1.98
+     }
+    ]
+   }
+  },
   "B1.13": {
    "kind": "line",
    "pieces": [
@@ -11050,6 +11103,16 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.182 s, the file sounds from 0.03 s, 0.152 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "B1.11",
+   "id": "B1.11",
+   "piece": "B1.11",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+    "the first word starts late after the file's first sound (Decision B48): \"Raise\" starts at 0.22 s, the file sounds from 0.03 s, 0.19 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -36641,6 +36704,98 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"New\" starts at 0.182 s, the file sounds from 0.03 s, 0.152 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "B1.11",
+    "piece": "B1.11",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B1.11.wav",
+    "gainDb": 0,
+    "seconds": 2.25,
+    "timing": {
+     "passed": false,
+     "state": "not timed: the tool could not place the words",
+     "by": "the service's letter times as they came",
+     "why": "the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.13
+     },
+     "firstWordAfterSound": 0.19,
+     "words": [
+      {
+       "w": "Raise",
+       "start": 0.22,
+       "end": 0.62
+      },
+      {
+       "w": "from",
+       "start": 0.7,
+       "end": 0.86
+      },
+      {
+       "w": "the",
+       "start": 0.94,
+       "end": 1.02
+      },
+      {
+       "w": "new",
+       "start": 1.18,
+       "end": 1.34
+      },
+      {
+       "w": "guy!",
+       "start": 1.42,
+       "end": 1.98
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B1.11.ogg",
+      "bytes": 20230,
+      "sha256": "6a868629ed353c6a",
+      "seconds": 2.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.250 s on disk against 2.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -16.8,
+      "timing": "public/audio/opus/voice/B1.11.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B1.11.mp3",
+      "bytes": 18452,
+      "sha256": "2003cf74896c2636",
+      "seconds": 2.25,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 108000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.250 s on disk against 2.250 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/mp3/voice/B1.11.json"
+     }
+    },
+    "listenFirst": [
+     "the timing that ships did not pass the check (kit/addenda/009, section 4): not timed: the tool could not place the words; the tool is not sure of \"guy!\" (score 0, at 1.989 to 2.049 s): its own score for the word is under 0.1. The file ships with the service's times as they came, marked `timing.passed: false`; the take is not failed and not made again (Decision B48)",
+     "the first word starts late after the file's first sound (Decision B48): \"Raise\" starts at 0.22 s, the file sounds from 0.03 s, 0.19 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
