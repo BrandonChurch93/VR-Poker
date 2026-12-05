@@ -19030,6 +19030,70 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:55 AM MT",
    "file": "out/work/sound/rest-cuts/A6.07.take1/A6.07.wav"
+  },
+  "6e5bc3c7e4f8e95cff37be526d16520fca7826b41f78e98bfa10d2a8c49d0cab:small.en": {
+   "text": "New guy's got nothing.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.685
+    },
+    {
+     "w": "guy's",
+     "start": 0.34,
+     "end": 0.74,
+     "p": 0.817
+    },
+    {
+     "w": "got",
+     "start": 0.74,
+     "end": 0.92,
+     "p": 0.99
+    },
+    {
+     "w": "nothing.",
+     "start": 0.92,
+     "end": 1.34,
+     "p": 0.716
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:55 AM MT",
+   "file": "audio/voice/source/A8.01.take1.wav"
+  },
+  "7351676bdfbed14f297bba65906d613d32618cae9e75a94804a4056057222b1d:small.en": {
+   "text": "New guy's got nothing.",
+   "words": [
+    {
+     "w": "New",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.504
+    },
+    {
+     "w": "guy's",
+     "start": 0.2,
+     "end": 0.6,
+     "p": 0.731
+    },
+    {
+     "w": "got",
+     "start": 0.6,
+     "end": 0.78,
+     "p": 0.992
+    },
+    {
+     "w": "nothing.",
+     "start": 0.78,
+     "end": 1.12,
+     "p": 0.722
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:55 AM MT",
+   "file": "out/work/sound/rest-cuts/A8.01.take1/A8.01.wav"
   }
  },
  "rows": {
@@ -25490,6 +25554,50 @@
      "nothing",
      "from",
      "me"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:55 AM MT"
+  },
+  "A8.01": {
+   "id": "A8.01",
+   "piece": "rest9",
+   "take": "A8.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "New guy's got nothing.",
+   "cut": {
+    "file": "audio/voice/source/A8.01.take1.wav",
+    "start": 0.14,
+    "end": 1.67
+   },
+   "sha256": "7351676bdfbed14f",
+   "first": {
+    "model": "small.en",
+    "heard": "New guy's got nothing.",
+    "pass": true,
+    "want": [
+     "new",
+     "guys",
+     "got",
+     "nothing"
+    ],
+    "got": [
+     "new",
+     "guys",
+     "got",
+     "nothing"
     ],
     "missing": [],
     "twice": [],

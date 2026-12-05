@@ -6304,6 +6304,54 @@
     ]
    }
   },
+  "A8.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A8.01",
+     "seconds": 1.53,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -2,
+     "index": 0,
+     "id": "A8.01",
+     "take": 1,
+     "source": "audio/voice/cuts/A8.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.41
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "New",
+      "start": 0.1,
+      "end": 0.18
+     },
+     {
+      "w": "guy's",
+      "start": 0.26,
+      "end": 0.58
+     },
+     {
+      "w": "got",
+      "start": 0.7,
+      "end": 0.82
+     },
+     {
+      "w": "nothing.",
+      "start": 0.98,
+      "end": 1.38
+     }
+    ]
+   }
+  },
   "A8.05": {
    "kind": "line",
    "pieces": [
@@ -37873,6 +37921,89 @@
       },
       "lufs": -22.3,
       "timing": "public/audio/mp3/voice/A7.12.json"
+     }
+    }
+   },
+   {
+    "id": "A8.01",
+    "piece": "A8.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A8.01.wav",
+    "gainDb": 0,
+    "seconds": 1.53,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.41
+     },
+     "firstWordAfterSound": 0.07,
+     "words": [
+      {
+       "w": "New",
+       "start": 0.1,
+       "end": 0.18
+      },
+      {
+       "w": "guy's",
+       "start": 0.26,
+       "end": 0.58
+      },
+      {
+       "w": "got",
+       "start": 0.7,
+       "end": 0.82
+      },
+      {
+       "w": "nothing.",
+       "start": 0.98,
+       "end": 1.38
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A8.01.ogg",
+      "bytes": 14083,
+      "sha256": "b338038a561e5da7",
+      "seconds": 1.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 73440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.530 s on disk against 1.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.0 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/A8.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A8.01.mp3",
+      "bytes": 12692,
+      "sha256": "b08de5bd28febe6b",
+      "seconds": 1.53,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 73440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.530 s on disk against 1.530 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -1.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/A8.01.json"
      }
     }
    },
