@@ -256,3 +256,55 @@ Material `sal_clay_hair`, roughness 0.6637 (the mean of his file's roughness pic
 `sal.hair.views.jpg`: rows front, side, back; columns the sheet (copies of F1 and P1), his file's hair cut out, film, rough. The sheet's profile faces right, so the side view is drawn from his right (`--sideFaces right`). The sheet's panel numbers are in `sal.hair.panels.json`, MEASURED by the hair's builder from the eye marks, the profile's eye column by eye. STATED from the picture: the three hair columns show the same outline and the same strands in all three views; his file's hair is rose-brown where the sheet's is grey-brown; in the front view of the rough tier a thin dark line runs across the opening from one side tuft to the other, and fainter bits of the same in the film tier (the turned-in rim of the band's upper edge seen from in front with no head inside).
 
 UNKNOWN: how either tier draws in the game; how it sits on his reduced head.
+
+## B1017 and B1021: the three pieces again, the head builders' rooms, the dots, the pages (run 1:37 to 1:45 PM MT; this takes the place of the three runs above)
+
+What changed in the tools:
+
+- `tripo_hair_reduce.py`, the test for a folded triangle is stricter. Before, a triangle counted as folded when its own normal stood against his file's normal at the nearest place to its middle. Now it also counts when its own normal, dotted with the mean of his file's normals at its middle and at its three corners, is under 0.1. Cause, MEASURED on Vince's rough tier of 1:26: triangle 833 at the back (middle -0.098, 0.684, -0.337; y 0.652 to 0.708; area 0.000138 square units) had its own normal (-0.71, -0.34, +0.62) facing the front while the normals at its three points faced back (z -0.78, -0.30, -0.96); it lay folded inside a groove, and the old test let it by because the nearest place to its middle was the groove's wall (dot +0.53). Seen from the front with no head inside it drew as the dark speck at px 178 to 183, 230 to 239 of the rough front view. In the new rough front view that place holds background only (MEASURED: every pixel of the 22 x 26 px box about it is within one level of the background, least 41, middle 42, the same as in the still of his file).
+- `tripo_hair_pack.py --foot <texels>` and the tenth word of `tripo_hair_all.sh`: the kept normal of a texel is the mean of the rays over foot x foot texels about its middle, not over its own texel alone. Used for Donnie's rough tier only (2 texels). The ninth word of `tripo_hair_all.sh` is the least edge on the rough cut's edge (0.014 units unless said).
+- `tripo_hair_page.py`: writes `<man>.hair.PAGE.md` (B1017 (5)) and copies the cut's loop of each tier beside it as `<man>.hair.<tier>.edge.npy`.
+
+The runs:
+
+```
+sh tripo_hair_all.sh /tmp/tripo vince  /tmp/tripo/out/hair 10600 2500 -1e9 0.46 477
+sh tripo_hair_all.sh /tmp/tripo donnie /tmp/tripo/out/hair 20300 2500 0.212 0.275 529.262 0.02 2
+sh tripo_hair_all.sh /tmp/tripo sal    /tmp/tripo/out/hair 10000 1600 -1e9 -1e9 535
+```
+
+MEASURED, from each man's `.film.json`, `.rough.json`, `.check.json`, `.reduce.json` beside this record:
+
+| | Vince film | Vince rough | Donnie film | Donnie rough | Sal film | Sal rough |
+|---|---|---|---|---|---|---|
+| points in the file | 5,578 | 1,385 | 10,882 | 1,531 | 5,294 | 934 |
+| triangles (of them the rim) | 10,973 (362) | 2,678 (180) | 21,258 (1,016) | 2,861 (398) | 10,390 (392) | 1,776 (180) |
+| the head builder's room, STATED by him | 5,578 fits | 1,500 points, 2,750 triangles | 11,000 points | 1,600 points, 3,800 triangles | fits | fits |
+| charts; loops of the cut (points) | 1; 181 | 1; 90 | 1; 499, 5, 4 | 1; 199 | 1; 196 | 1; 90 |
+| GLB bytes | 839,476 | 61,580 | 1,193,540 | 67,352 | 587,280 | 41,728 |
+| points to his surface, mean / most, mm | 0.19 / 0.60 | 0.39 / 1.71 | 0.19 / 1.37 | 0.51 / 4.47 | 0.12 / 0.83 | 0.24 / 1.01 |
+| stretch by area, 5th / middle / 95th | 0.74 / 0.96 / 1.43 | 0.55 / 0.81 / 1.99 | 0.38 / 0.73 / 2.65 | 0.46 / 0.77 / 2.50 | 0.88 / 0.98 / 1.17 | 0.85 / 0.99 / 1.21 |
+| folded triangles found / left after the mend | 21 / 3 | 19 / 5 | 89 / 14 | 102 / 22 | 28 / 3 | 13 / 1 |
+| dots in the normals, in 100 (see below) | 0.04 | 0.57 | 1.19 | 0.20 | 0.10 | 1.70 |
+
+The sha256 of every file are in each man's `PAGE.md` and `SHA256SUMS.txt`.
+
+What the longer edge costs Donnie (B1021 (2)): the cut at the collar line and behind the under-turned strip made the rough tier's edge 199 points where the first piece's was 121, so the rim is 398 triangles where it was 242. In his head builder's room of 1,600 points that is 78 points more spent on the rim's second ring, which is about 156 of the hair's own triangles (a point holds about two), and 156 triangles more of rim. The rough tier's own hair is 2,463 triangles in this cut. On film the edge is 508 points where the first piece's was 364: 144 points, about 288 of the hair's own triangles.
+
+Donnie's film tier, the two small loops: the cut walks as three loops, the edge itself (499 points) and two small ones at the lower edge, of 5 points at about (0.169, 0.240, -0.176), 0.5 mm across, and of 4 points at about (-0.188, 0.257, -0.103), 3 mm across. The hole-filling step (holes of at most 8 edges) did not close them. UNKNOWN whether they are holes or places where the edge touches itself at a point; they carry 18 of the 1,016 rim triangles. Not mended in this run.
+
+The dots on the crown of Donnie's rough tier (B1021 (4)). The count used here is `lone()` in `tripo_hair_pack.py`: for each kept texel whose 3 x 3 lies inside the chart, the angle of its normal against the per-channel middle of its eight neighbours; the share over 30 degrees. This is the hair's builder's count; the head builder's own tool was asked for at 1:44 PM MT and not yet run on these pictures, so the two numbers are not yet one. MEASURED by this count on the rough piece of the 1:36 probe (same cut, old fold test, 1,601 points):
+
+| the rough normal picture | all | crown (y over 0.74) | the rest |
+|---|---|---|---|
+| 512 px, one texel's rays a texel (as before) | 3.67 | 12.83 | 2.73 |
+| 1024 px, one texel's rays a texel | 2.04 | 9.70 | 1.26 |
+| 512 px, rays of 1.5 x 1.5 texels | 0.99 | 3.32 | 0.75 |
+| 512 px, rays of 2 x 2 texels | 0.10 | 0.15 | 0.10 |
+| 512 px, rays of 3 x 3 texels | 0.01 | | |
+
+Texels to a mm (5th / middle / 95th hundredth over the triangles): Donnie rough 0.44 / 0.68 / 1.86 over all and 0.43 / 0.50 / 0.69 over the top fifth by height; Donnie film 1.14 / 1.57 / 3.01; Vince rough 0.87 / 1.02 / 1.40. The cause as measured: one chart with no seam gives the crown about half a texel to a mm at 512 px, the strands' ridges there are narrower than a texel, so neighbouring texels take their normals from opposite walls of a ridge. A wider footprint takes them out by this count; a larger picture takes out only part. The piece of this run is drawn with 2 x 2 texels and reads 0.20 in 100 over all (the bar: under 5). The cost: softer strands on the rough tier. STATED from `donnie.hair.views.jpg` and a 1.5 times crop of the crown: no lone light or dark texels seen on the rough crown in front or back view; the strands there are broader and softer than the film tier's. If the head builder draws the rough normals again from his own surface into his own atlas, this mend is not in his picture and has to be made in his bake.
+
+STATED from the three `views.jpg`: each still holds the three hair columns with the same outline in every view. Vince: the dark speck is not seen in the rough front view. Donnie: the upright dark line is not seen; the thin wavy dark line at the lower back edge, seen from in front with no head inside, is in both tiers (B1021 (1): judged on the head, not cut here). Sal: the thin line across the opening in the rough front view is as before.
+
+UNKNOWN: how any tier draws in the game or on its reduced head; whether the sideburns' tips pass B1017 (4)'s count (it is read on the head builder's still from the seat, not here); what the head builder's dots count reads on these pictures.

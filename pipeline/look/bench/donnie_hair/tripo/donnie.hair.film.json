@@ -4,14 +4,15 @@
  "chartsAskedFor": 1,
  "charts": 1,
  "seamEdges": 0,
- "pointsBeforeSeamsAndRim": 10968,
- "pointsOfTheRim": 518,
- "points": 11490,
- "triangles": 22462,
- "trianglesOfTheRim": 1040,
+ "pointsBeforeSeamsAndRim": 10370,
+ "pointsOfTheRim": 505,
+ "points": 10882,
+ "triangles": 21258,
+ "trianglesOfTheRim": 1016,
  "rimInward": 0.003,
  "loopsOfTheCut": [
-  516,
+  499,
+  5,
   4
  ],
  "loopsOfTheCutThatDoNotClose": 0,
@@ -19,7 +20,7 @@
  "raysReach": 0.03,
  "tangents": "Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
  "cornersTangentsPartFromThePoints_deg_mean_p99": [
-  0.02,
+  0.03,
   0.03
  ],
  "pointsWithCornersOfBothSigns": 7,
@@ -85,35 +86,36 @@
    "area": 0.8611
   }
  },
- "raysInsideTheChartsThatFoundNoHair": 0.00262,
- "raysOutsideTheChartsThatFoundHair": 0.00021,
- "keptTexelsWithHair": 0.7815,
+ "raysInsideTheChartsThatFoundNoHair": 0.00263,
+ "raysOutsideTheChartsThatFoundHair": 0.0002,
+ "keptTexelsWithHair": 0.7813,
  "mostTiltKeptDeg": 70.0,
- "raysThatMetASideTurnedAway": 0.00804,
- "keptTexelsHeldToTheMostTilt": 0.00067,
+ "normalsFootprintInTexels": 1.0,
+ "raysThatMetASideTurnedAway": 0.00748,
+ "keptTexelsHeldToTheMostTilt": 0.00072,
  "dotsInTheNormals": {
   "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
   "meanOfTheRays": [
-   0.0121,
-   2.21
+   0.01194,
+   2.23
   ],
   "oneRayATexel": [
-   0.02635,
-   2.38
+   0.02621,
+   2.39
   ]
  },
  "normalJpegAgainstPng_degrees_mean_p99": [
   1.82,
-  6.9
+  6.94
  ],
  "file": {
   "glb": "donnie_hair.film.glb",
-  "bytes": 1224340,
-  "bytesOfPointsAndTriangles": 686296,
+  "bytes": 1193540,
+  "bytesOfPointsAndTriangles": 649889,
   "picturesInside": true,
-  "colourJpgBytes": 66982,
-  "normalJpgBytes": 469358,
-  "normalPngBytes": 1424402,
+  "colourJpgBytes": 67309,
+  "normalJpgBytes": 474638,
+  "normalPngBytes": 1432998,
   "material": "donnie_clay_hair",
   "roughnessFactor": 0.638,
   "metallicFactor": 0.0,
@@ -122,8 +124,12 @@
  },
  "loopsOfTheCut_points_and_length": [
   [
-   516,
-   4.2775
+   499,
+   4.2711
+  ],
+  [
+   5,
+   0.0027
   ],
   [
    4,

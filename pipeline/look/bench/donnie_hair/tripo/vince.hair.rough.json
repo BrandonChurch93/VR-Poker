@@ -4,14 +4,14 @@
  "chartsAskedFor": 1,
  "charts": 1,
  "seamEdges": 0,
- "pointsBeforeSeamsAndRim": 1773,
- "pointsOfTheRim": 94,
- "points": 1867,
- "triangles": 3638,
- "trianglesOfTheRim": 188,
+ "pointsBeforeSeamsAndRim": 1294,
+ "pointsOfTheRim": 90,
+ "points": 1385,
+ "triangles": 2678,
+ "trianglesOfTheRim": 180,
  "rimInward": 0.003,
  "loopsOfTheCut": [
-  94
+  90
  ],
  "loopsOfTheCutThatDoNotClose": 0,
  "cage": 0.02,
@@ -26,14 +26,14 @@
  "pictureKeptAt": 512,
  "box": [
   [
-   -0.26214998960494995,
+   -0.2621600031852722,
    0.36406001448631287,
-   -0.35503000020980835
+   -0.35387998819351196
   ],
   [
-   0.26118001341819763,
-   0.9997400045394897,
-   0.2204200029373169
+   0.25999000668525696,
+   1.0015499591827393,
+   0.22208000719547272
   ]
  ],
  "hisFile": {
@@ -84,35 +84,36 @@
    "area": 0.78858
   }
  },
- "raysInsideTheChartsThatFoundNoHair": 0.0042,
- "raysOutsideTheChartsThatFoundHair": 0.00031,
- "keptTexelsWithHair": 0.7931,
+ "raysInsideTheChartsThatFoundNoHair": 0.00466,
+ "raysOutsideTheChartsThatFoundHair": 0.0003,
+ "keptTexelsWithHair": 0.8086,
  "mostTiltKeptDeg": 70.0,
- "raysThatMetASideTurnedAway": 0.0002,
- "keptTexelsHeldToTheMostTilt": 0.00076,
+ "normalsFootprintInTexels": 1.0,
+ "raysThatMetASideTurnedAway": 0.00019,
+ "keptTexelsHeldToTheMostTilt": 0.00102,
  "dotsInTheNormals": {
   "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
   "meanOfTheRays": [
-   0.00482,
-   4.04
+   0.00571,
+   3.84
   ],
   "oneRayATexel": [
-   0.01693,
-   4.46
+   0.01994,
+   4.2
   ]
  },
  "normalJpegAgainstPng_degrees_mean_p99": [
-  2.65,
-  8.06
+  2.6,
+  8.09
  ],
  "file": {
   "glb": "vince_hair.rough.glb",
-  "bytes": 82764,
-  "bytesOfPointsAndTriangles": 81572,
+  "bytes": 61580,
+  "bytesOfPointsAndTriangles": 60388,
   "picturesInside": false,
-  "colourJpgBytes": 15278,
-  "normalJpgBytes": 154922,
-  "normalPngBytes": 454869,
+  "colourJpgBytes": 15730,
+  "normalJpgBytes": 156480,
+  "normalPngBytes": 456870,
   "material": "vince_clay_hair",
   "roughnessFactor": 0.4183,
   "metallicFactor": 0.0,
@@ -121,8 +122,8 @@
  },
  "loopsOfTheCut_points_and_length": [
   [
-   94,
-   2.5776
+   90,
+   2.6015
   ]
  ]
 }

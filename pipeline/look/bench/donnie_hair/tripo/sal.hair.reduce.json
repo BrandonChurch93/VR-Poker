@@ -8,8 +8,8 @@
   "pieces": 1,
   "eulerNumber": 1,
   "foldedOverByTheReducer": {
-   "foldedOver": 22,
-   "mendedByTurningAnEdge": 17,
+   "foldedOver": 28,
+   "mendedByTurningAnEdge": 23,
    "takenOutAndFilled": 5,
    "trianglesOfTheFilling": 3,
    "trianglesFillingSmallHoles": 0,
@@ -34,15 +34,15 @@
   "pieces": 1,
   "eulerNumber": 1,
   "foldedOverByTheReducer": {
-   "foldedOver": 11,
-   "mendedByTurningAnEdge": 8,
-   "takenOutAndFilled": 3,
-   "trianglesOfTheFilling": 0,
+   "foldedOver": 13,
+   "mendedByTurningAnEdge": 9,
+   "takenOutAndFilled": 4,
+   "trianglesOfTheFilling": 1,
    "trianglesFillingSmallHoles": 0,
    "trianglesTakenAtEdgesOfMoreThanTwo": 0,
    "trianglesHangingByAPointDropped": 0,
    "groupsHangingByAPoint": 0,
-   "foldedOverAfter": 0
+   "foldedOverAfter": 1
   },
   "scrapPointsDropped": 0,
   "edgesOnTheCutBeforeAndAfterEvening": [

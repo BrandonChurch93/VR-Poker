@@ -19,7 +19,7 @@
  "tangents": "Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
  "cornersTangentsPartFromThePoints_deg_mean_p99": [
   0.01,
-  0.03
+  0.02
  ],
  "pointsWithCornersOfBothSigns": 0,
  "pictureDrawnAt": 2048,
@@ -84,35 +84,36 @@
    "area": 0.14344
   }
  },
- "raysInsideTheChartsThatFoundNoHair": 0.00849,
- "raysOutsideTheChartsThatFoundHair": 0.00125,
- "keptTexelsWithHair": 0.1766,
+ "raysInsideTheChartsThatFoundNoHair": 0.00836,
+ "raysOutsideTheChartsThatFoundHair": 0.0011,
+ "keptTexelsWithHair": 0.179,
  "mostTiltKeptDeg": 70.0,
+ "normalsFootprintInTexels": 1.0,
  "raysThatMetASideTurnedAway": 1e-05,
- "keptTexelsHeldToTheMostTilt": 0.00065,
+ "keptTexelsHeldToTheMostTilt": 0.00062,
  "dotsInTheNormals": {
   "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
   "meanOfTheRays": [
-   0.01726,
-   6.26
+   0.01701,
+   6.25
   ],
   "oneRayATexel": [
-   0.0455,
+   0.04391,
    6.82
   ]
  },
  "normalJpegAgainstPng_degrees_mean_p99": [
-  2.62,
-  7.67
+  2.63,
+  7.69
  ],
  "file": {
   "glb": "sal_hair.rough.glb",
   "bytes": 41728,
   "bytesOfPointsAndTriangles": 40544,
   "picturesInside": false,
-  "colourJpgBytes": 21650,
-  "normalJpgBytes": 75232,
-  "normalPngBytes": 116709,
+  "colourJpgBytes": 21242,
+  "normalJpgBytes": 74871,
+  "normalPngBytes": 118762,
   "material": "sal_clay_hair",
   "roughnessFactor": 0.6637,
   "metallicFactor": 0.0,

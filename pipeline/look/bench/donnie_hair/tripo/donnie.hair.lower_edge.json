@@ -1,16 +1,12 @@
 {
+ "what": "front-facing triangles (normal z over 0.2) behind z -0.05 and below y 0.26: of the rim, of the hair",
+ "clock": "1:44 PM MT",
  "film": {
-  "what": "triangles behind the head's middle (z < -0.05), below y 0.26, whose own normal faces the front (z part over 0.2): seen from in front through the opening when no head stands inside",
-  "ofTheRim": 315,
-  "ofTheRimArea": 0.00336,
-  "ofTheHair": 228,
-  "ofTheHairArea": 0.00683
+  "rim": 309,
+  "hair": 224
  },
  "rough": {
-  "what": "triangles behind the head's middle (z < -0.05), below y 0.26, whose own normal faces the front (z part over 0.2): seen from in front through the opening when no head stands inside",
-  "ofTheRim": 178,
-  "ofTheRimArea": 0.00294,
-  "ofTheHair": 71,
-  "ofTheHairArea": 0.00591
+  "rim": 142,
+  "hair": 57
  }
 }

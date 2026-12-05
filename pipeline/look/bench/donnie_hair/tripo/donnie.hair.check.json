@@ -1,16 +1,16 @@
 {
  "mmToAUnit": 529.262,
  "film": {
-  "points": 11490,
-  "triangles": 22462,
-  "trianglesBeforeTheRim": 21422,
+  "points": 10882,
+  "triangles": 21258,
+  "trianglesBeforeTheRim": 20242,
   "unwrapping": {
-   "sumOfTheTrianglesAreasInTheSquare": 0.7807,
-   "drawnShareOfTheSquare": 0.781,
+   "sumOfTheTrianglesAreasInTheSquare": 0.7805,
+   "drawnShareOfTheSquare": 0.7809,
    "stretchByArea_5_50_95": [
     0.38,
-    0.72,
-    2.67
+    0.73,
+    2.65
    ],
    "box": [
     [
@@ -18,17 +18,17 @@
      0.0010000000474974513
     ],
     [
-     0.996999979019165,
+     0.9959999918937683,
      0.9990000128746033
     ]
    ],
-   "hairAreaInUnits2": 0.86011
+   "hairAreaInUnits2": 0.85972
   },
   "toHisNearestPoint_mean_p99_most": {
    "points": {
     "units": [
-     0.00035,
-     0.00086,
+     0.00036,
+     0.00087,
      0.00258
     ],
     "mm": [
@@ -40,23 +40,31 @@
    "trianglesMiddles": {
     "units": [
      0.00047,
-     0.00104,
+     0.00105,
      0.00192
     ],
     "mm": [
      0.25,
-     0.55,
+     0.56,
      1.02
     ]
    }
   },
   "loopsOfTheCut": [
    {
-    "points": 516,
+    "points": 499,
     "middle": [
-     0.012000000104308128,
-     0.39500001072883606,
-     -0.04500000178813934
+     0.00800000037997961,
+     0.3959999978542328,
+     -0.0430000014603138
+    ]
+   },
+   {
+    "points": 5,
+    "middle": [
+     0.16899999976158142,
+     0.23999999463558197,
+     -0.17599999904632568
     ]
    },
    {
@@ -70,16 +78,16 @@
   ]
  },
  "rough": {
-  "points": 2011,
-  "triangles": 3770,
-  "trianglesBeforeTheRim": 3262,
+  "points": 1531,
+  "triangles": 2861,
+  "trianglesBeforeTheRim": 2463,
   "unwrapping": {
-   "sumOfTheTrianglesAreasInTheSquare": 0.7889,
-   "drawnShareOfTheSquare": 0.7893,
+   "sumOfTheTrianglesAreasInTheSquare": 0.7319,
+   "drawnShareOfTheSquare": 0.7323,
    "stretchByArea_5_50_95": [
-    0.21,
-    0.51,
-    3.81
+    0.46,
+    0.77,
+    2.5
    ],
    "box": [
     [
@@ -87,45 +95,45 @@
      0.0010000000474974513
     ],
     [
-     0.9959999918937683,
+     0.9860000014305115,
      0.9990000128746033
     ]
    ],
-   "hairAreaInUnits2": 0.81148
+   "hairAreaInUnits2": 0.78807
   },
   "toHisNearestPoint_mean_p99_most": {
    "points": {
     "units": [
-     0.00083,
-     0.00297,
-     0.00691
+     0.00097,
+     0.00338,
+     0.00844
     ],
     "mm": [
-     0.44,
-     1.57,
-     3.66
+     0.51,
+     1.79,
+     4.47
     ]
    },
    "trianglesMiddles": {
     "units": [
-     0.00114,
-     0.00332,
-     0.00589
+     0.00137,
+     0.00432,
+     0.00837
     ],
     "mm": [
-     0.61,
-     1.76,
-     3.12
+     0.72,
+     2.29,
+     4.43
     ]
    }
   },
   "loopsOfTheCut": [
    {
-    "points": 254,
+    "points": 199,
     "middle": [
-     0.028999999165534973,
-     0.33899998664855957,
-     -0.08799999952316284
+     0.029999999329447746,
+     0.3540000021457672,
+     -0.0729999989271164
     ]
    }
   ]

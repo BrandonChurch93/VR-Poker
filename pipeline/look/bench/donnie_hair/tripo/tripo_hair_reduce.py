@@ -79,7 +79,16 @@ def unfold(ob, bvh):
     left is taken out and its hole filled."""
     bm = bmesh.new(); bm.from_mesh(ob.data); bm.normal_update()
     def bad(f):
-        loc, n, i, d = bvh.find_nearest(f.calc_center_median()); return n is not None and f.normal.dot(n) < 0
+        # against his nearest normal at the triangle's middle, or (a fold inside a groove, where the nearest normal is the groove's wall)
+        # against the mean of his normals at the middle and the three corners
+        loc, n, i, d = bvh.find_nearest(f.calc_center_median())
+        if n is None: return False
+        if f.normal.dot(n) < 0: return True
+        s = n.copy()
+        for v in f.verts:
+            l2, n2, i2, d2 = bvh.find_nearest(v.co)
+            if n2 is not None: s += n2
+        return s.length > 1e-9 and f.normal.dot(s.normalized()) < 0.1
     n0 = sum(1 for f in bm.faces if bad(f)); turned = 0
     for _ in range(3):
         todo = [f for f in bm.faces if bad(f)]

@@ -31,7 +31,7 @@ def uv_mask(uv, tri, S):
 TILT = 70.0   # degrees: the most a kept normal may lean from the reduced surface's own
 
 
-def reduce(raw, found, over, normal):
+def reduce(raw, found, over, normal, foot=1.0):
     """raw: the rays' picture; found: where a ray found his hair. Returns the kept picture, where it holds hair, and (normals) two shares."""
     S = raw.shape[0] // over; v = raw[..., :3].astype(np.float32) / 255.0; share = {}
     if normal:
@@ -41,6 +41,12 @@ def reduce(raw, found, over, normal):
         v = s2l(v)
     a = found[..., None].astype(np.float32); box = lambda x: x.reshape(S, over, S, over, -1).mean((1, 3))
     w = box(a); m = box(v * a) / np.maximum(w, 1e-6); got = w[..., 0] > 0
+    if normal and foot > 1:
+        # a wider footprint: each kept texel is the mean of the rays of foot x foot texels about its middle. For a tier whose texels are
+        # about as wide as the strands' ridges, where one-texel means put neighbouring texels on opposite walls of a ridge (dots)
+        k = int(round(over * foot)); c = over // 2
+        num = ndimage.uniform_filter(v * a, size=(k, k, 1), mode="nearest")[c::over, c::over]; den = ndimage.uniform_filter(a, size=(k, k, 1), mode="nearest")[c::over, c::over]
+        m = np.where(got[..., None], num / np.maximum(den, 1e-6), m)
     # a texel with no ray of its own takes its nearest neighbour that lies two texels inside the hair (so the cut's edge does not smear outward)
     src = ndimage.binary_erosion(got, iterations=2) if not normal else got
     idx = ndimage.distance_transform_edt(~src, return_distances=False, return_indices=True); m = np.where(got[..., None], m, m[idx[0], idx[1]])
@@ -97,19 +103,19 @@ def glb(path, P, N, UV, I, mat_name, rough, metal, colour_factor, pics, TA=None)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", required=True); ap.add_argument("--name", required=True); ap.add_argument("--tier", required=True)
-    ap.add_argument("--out", required=True); ap.add_argument("--pictures", type=int, default=1); ap.add_argument("--cq", type=int, default=88); ap.add_argument("--nq", type=int, default=90); ap.add_argument("--tangents", type=int, default=1)
+    ap.add_argument("--out", required=True); ap.add_argument("--pictures", type=int, default=1); ap.add_argument("--cq", type=int, default=88); ap.add_argument("--nq", type=int, default=90); ap.add_argument("--tangents", type=int, default=1); ap.add_argument("--foot", type=float, default=1.0)
     a = ap.parse_args(); D = os.path.join(a.work, a.name) + "/"; os.makedirs(a.out, exist_ok=True); base = os.path.join(a.out, "%s_hair.%s" % (a.name, a.tier))
     z = np.load(D + "hair_%s.npz" % a.tier); said = json.loads(str(z["said"])); hi = json.loads(str(np.load(D + "hair_hi.npz")["said"]))
     P, N, UV, I, nf = z["co"], z["no"], z["uv"], z["tri"], int(z["nfHair"]); over = said["pictureDrawnAt"] // said["pictureKeptAt"]
     rc = np.array(Image.open(D + "hair_%s.colour.raw.png" % a.tier).convert("RGBA")); rn = np.array(Image.open(D + "hair_%s.normal.raw.png" % a.tier).convert("RGBA"))
     found = rc[..., 3] > 0   # the colour's alpha says where a ray found his hair (the normals' picture comes filled everywhere)
-    col, got, _ = reduce(rc, found, over, False); nor, gotn, shares = reduce(rn, found, over, True)
+    col, got, _ = reduce(rc, found, over, False); nor, gotn, shares = reduce(rn, found, over, True, a.foot)
     Sr = rc.shape[0]; inchart = uv_mask(UV, I[:nf], Sr)   # the file's v runs down the picture, as the picture's rows do
     one = rn[over // 2::over, over // 2::over]; one_got = found[over // 2::over, over // 2::over]   # what one ray a texel would have kept
     m = dict(said, hisFile=dict(sha256=open(D + "sha256.txt").read().split()[0] if os.path.exists(D + "sha256.txt") else None, hair=hi),
              raysInsideTheChartsThatFoundNoHair=round(float((inchart & ~found).sum() / max(inchart.sum(), 1)), 5),
              raysOutsideTheChartsThatFoundHair=round(float((~inchart & found).sum() / max(found.sum(), 1)), 5),
-             keptTexelsWithHair=round(float(got.mean()), 4), mostTiltKeptDeg=TILT, **shares,
+             keptTexelsWithHair=round(float(got.mean()), 4), mostTiltKeptDeg=TILT, normalsFootprintInTexels=a.foot, **shares,
              dotsInTheNormals=dict(what="share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
                                    meanOfTheRays=lone(nor, gotn), oneRayATexel=lone(one[..., :3], one_got)))
     Image.fromarray(col).save(base + ".colour.jpg", quality=a.cq, subsampling=0, optimize=True)

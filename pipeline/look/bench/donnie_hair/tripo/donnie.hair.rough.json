@@ -4,36 +4,36 @@
  "chartsAskedFor": 1,
  "charts": 1,
  "seamEdges": 0,
- "pointsBeforeSeamsAndRim": 1755,
- "pointsOfTheRim": 253,
- "points": 2011,
- "triangles": 3770,
- "trianglesOfTheRim": 508,
+ "pointsBeforeSeamsAndRim": 1330,
+ "pointsOfTheRim": 199,
+ "points": 1531,
+ "triangles": 2861,
+ "trianglesOfTheRim": 398,
  "rimInward": 0.003,
  "loopsOfTheCut": [
-  254
+  199
  ],
  "loopsOfTheCutThatDoNotClose": 0,
  "cage": 0.02,
  "raysReach": 0.05,
  "tangents": "Blender's (MikkTSpace) at the corners, one a point; xyz in the file's frame, w the bitangent's sign as glTF's TANGENT",
  "cornersTangentsPartFromThePoints_deg_mean_p99": [
-  0.14,
+  0.01,
   0.03
  ],
- "pointsWithCornersOfBothSigns": 8,
+ "pointsWithCornersOfBothSigns": 0,
  "pictureDrawnAt": 2048,
  "pictureKeptAt": 512,
  "box": [
   [
-   -0.2432900071144104,
-   0.21086999773979187,
-   -0.2804900109767914
+   -0.2421099990606308,
+   0.20814000070095062,
+   -0.2807599902153015
   ],
   [
    0.24153000116348267,
    0.8532299995422363,
-   0.24121999740600586
+   0.2413100004196167
   ]
  ],
  "hisFile": {
@@ -84,35 +84,36 @@
    "area": 0.8611
   }
  },
- "raysInsideTheChartsThatFoundNoHair": 0.00822,
- "raysOutsideTheChartsThatFoundHair": 0.00037,
- "keptTexelsWithHair": 0.7891,
+ "raysInsideTheChartsThatFoundNoHair": 0.0108,
+ "raysOutsideTheChartsThatFoundHair": 0.00039,
+ "keptTexelsWithHair": 0.7303,
  "mostTiltKeptDeg": 70.0,
- "raysThatMetASideTurnedAway": 0.0021,
- "keptTexelsHeldToTheMostTilt": 0.00301,
+ "normalsFootprintInTexels": 2.0,
+ "raysThatMetASideTurnedAway": 0.00154,
+ "keptTexelsHeldToTheMostTilt": 0.00113,
  "dotsInTheNormals": {
   "what": "share of kept texels inside the charts whose normal stands more than 30 degrees off the middle one of its eight neighbours; and the middle such angle",
   "meanOfTheRays": [
-   0.03591,
-   3.3
+   0.00202,
+   3.41
   ],
   "oneRayATexel": [
-   0.08644,
-   3.72
+   0.09809,
+   5.48
   ]
  },
  "normalJpegAgainstPng_degrees_mean_p99": [
-  2.34,
-  7.87
+  1.96,
+  6.1
  ],
  "file": {
   "glb": "donnie_hair.rough.glb",
-  "bytes": 88164,
-  "bytesOfPointsAndTriangles": 86972,
+  "bytes": 67352,
+  "bytesOfPointsAndTriangles": 66160,
   "picturesInside": false,
-  "colourJpgBytes": 19153,
-  "normalJpgBytes": 168355,
-  "normalPngBytes": 426176,
+  "colourJpgBytes": 19323,
+  "normalJpgBytes": 137144,
+  "normalPngBytes": 361502,
   "material": "donnie_clay_hair",
   "roughnessFactor": 0.638,
   "metallicFactor": 0.0,
@@ -121,8 +122,8 @@
  },
  "loopsOfTheCut_points_and_length": [
   [
-   254,
-   4.1856
+   199,
+   3.7311
   ]
  ]
 }

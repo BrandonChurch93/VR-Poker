@@ -8,8 +8,8 @@
   "pieces": 1,
   "eulerNumber": 1,
   "foldedOverByTheReducer": {
-   "foldedOver": 18,
-   "mendedByTurningAnEdge": 17,
+   "foldedOver": 21,
+   "mendedByTurningAnEdge": 20,
    "takenOutAndFilled": 1,
    "trianglesOfTheFilling": 1,
    "trianglesFillingSmallHoles": 11,
@@ -26,23 +26,23 @@
   "leastEdgeOnTheCut": 0.006
  },
  "hair_rough": {
-  "points": 1773,
-  "edges": 5222,
-  "triangles": 3450,
-  "edgesOnTheCut": 94,
+  "points": 1294,
+  "edges": 3792,
+  "triangles": 2498,
+  "edgesOnTheCut": 90,
   "edgesOfMoreThanTwo": 0,
   "pieces": 1,
-  "eulerNumber": 1,
+  "eulerNumber": 0,
   "foldedOverByTheReducer": {
    "foldedOver": 19,
-   "mendedByTurningAnEdge": 14,
-   "takenOutAndFilled": 5,
+   "mendedByTurningAnEdge": 13,
+   "takenOutAndFilled": 6,
    "trianglesOfTheFilling": 1,
-   "trianglesFillingSmallHoles": 6,
+   "trianglesFillingSmallHoles": 5,
    "trianglesTakenAtEdgesOfMoreThanTwo": 2,
    "trianglesHangingByAPointDropped": 0,
    "groupsHangingByAPoint": 0,
-   "foldedOverAfter": 3
+   "foldedOverAfter": 5
   },
   "scrapPointsDropped": 0,
   "edgesOnTheCutBeforeAndAfterEvening": [

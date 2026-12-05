@@ -22,7 +22,7 @@
      0.9990000128746033
     ]
    ],
-   "hairAreaInUnits2": 0.79029
+   "hairAreaInUnits2": 0.79025
   },
   "toHisNearestPoint_mean_p99_most": {
    "points": {
@@ -62,16 +62,16 @@
   ]
  },
  "rough": {
-  "points": 1867,
-  "triangles": 3638,
-  "trianglesBeforeTheRim": 3450,
+  "points": 1385,
+  "triangles": 2678,
+  "trianglesBeforeTheRim": 2498,
   "unwrapping": {
-   "sumOfTheTrianglesAreasInTheSquare": 0.7919,
-   "drawnShareOfTheSquare": 0.7923,
+   "sumOfTheTrianglesAreasInTheSquare": 0.8079,
+   "drawnShareOfTheSquare": 0.8083,
    "stretchByArea_5_50_95": [
-    0.65,
-    0.9,
-    1.67
+    0.55,
+    0.81,
+    1.99
    ],
    "box": [
     [
@@ -79,44 +79,44 @@
      0.0010000000474974513
     ],
     [
-     0.9919999837875366,
+     0.9900000095367432,
      0.9990000128746033
     ]
    ],
-   "hairAreaInUnits2": 0.78019
+   "hairAreaInUnits2": 0.77199
   },
   "toHisNearestPoint_mean_p99_most": {
    "points": {
     "units": [
-     0.00069,
-     0.00201,
+     0.00082,
+     0.00233,
      0.00357
     ],
     "mm": [
-     0.33,
-     0.96,
+     0.39,
+     1.11,
      1.71
     ]
    },
    "trianglesMiddles": {
     "units": [
-     0.00088,
-     0.00244,
-     0.0036
+     0.00107,
+     0.00298,
+     0.00428
     ],
     "mm": [
-     0.42,
-     1.16,
-     1.72
+     0.51,
+     1.42,
+     2.04
     ]
    }
   },
   "loopsOfTheCut": [
    {
-    "points": 94,
+    "points": 90,
     "middle": [
-     -0.010999999940395355,
-     0.6330000162124634,
+     -0.019999999552965164,
+     0.6349999904632568,
      -0.03099999949336052
     ]
    }

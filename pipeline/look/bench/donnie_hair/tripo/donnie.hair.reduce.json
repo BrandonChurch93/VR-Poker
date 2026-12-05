@@ -1,22 +1,22 @@
 {
  "hair_film": {
-  "points": 10968,
-  "edges": 32393,
-  "triangles": 21422,
-  "edgesOnTheCut": 520,
+  "points": 10370,
+  "edges": 30617,
+  "triangles": 20242,
+  "edgesOnTheCut": 508,
   "edgesOfMoreThanTwo": 0,
   "pieces": 1,
-  "eulerNumber": -3,
+  "eulerNumber": -5,
   "foldedOverByTheReducer": {
-   "foldedOver": 69,
-   "mendedByTurningAnEdge": 43,
+   "foldedOver": 89,
+   "mendedByTurningAnEdge": 63,
    "takenOutAndFilled": 26,
-   "trianglesOfTheFilling": 2,
-   "trianglesFillingSmallHoles": 55,
-   "trianglesTakenAtEdgesOfMoreThanTwo": 2,
-   "trianglesHangingByAPointDropped": 106,
-   "groupsHangingByAPoint": 5,
-   "foldedOverAfter": 6
+   "trianglesOfTheFilling": 5,
+   "trianglesFillingSmallHoles": 58,
+   "trianglesTakenAtEdgesOfMoreThanTwo": 0,
+   "trianglesHangingByAPointDropped": 95,
+   "groupsHangingByAPoint": 4,
+   "foldedOverAfter": 14
   },
   "scrapPointsDropped": 0,
   "edgesOnTheCutBeforeAndAfterEvening": [
@@ -26,29 +26,29 @@
   "leastEdgeOnTheCut": 0.006
  },
  "hair_rough": {
-  "points": 1755,
-  "edges": 5020,
-  "triangles": 3262,
-  "edgesOnTheCut": 254,
+  "points": 1330,
+  "edges": 3794,
+  "triangles": 2463,
+  "edgesOnTheCut": 199,
   "edgesOfMoreThanTwo": 0,
   "pieces": 1,
-  "eulerNumber": -3,
+  "eulerNumber": -1,
   "foldedOverByTheReducer": {
-   "foldedOver": 76,
-   "mendedByTurningAnEdge": 54,
-   "takenOutAndFilled": 21,
-   "trianglesOfTheFilling": 5,
-   "trianglesFillingSmallHoles": 43,
-   "trianglesTakenAtEdgesOfMoreThanTwo": 2,
-   "trianglesHangingByAPointDropped": 12,
-   "groupsHangingByAPoint": 7,
+   "foldedOver": 102,
+   "mendedByTurningAnEdge": 58,
+   "takenOutAndFilled": 42,
+   "trianglesOfTheFilling": 7,
+   "trianglesFillingSmallHoles": 39,
+   "trianglesTakenAtEdgesOfMoreThanTwo": 0,
+   "trianglesHangingByAPointDropped": 41,
+   "groupsHangingByAPoint": 9,
    "foldedOverAfter": 22
   },
   "scrapPointsDropped": 0,
   "edgesOnTheCutBeforeAndAfterEvening": [
    7195,
-   546
+   475
   ],
-  "leastEdgeOnTheCut": 0.014
+  "leastEdgeOnTheCut": 0.02
  }
 }

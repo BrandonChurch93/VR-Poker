@@ -1,2 +1,2 @@
-b68a89e2f498eed01def00267a051557ce835e79cb7fc424896fabd2a4d3c3ce  sal_hair.film.glb
-6b53c21663a529bfd3512bc559f52766cf88e2872da87d98788b7bb12ee0ba58  sal_hair.rough.glb
+6aa9ceba92eef053238c7635bb1444075eeeb715b4b67706898764d4eadb8da1  sal_hair.film.glb
+08cace836a68e3e32d87c39d54ec866d728c0d2fa2972d16fa0782d5bb7e6def  sal_hair.rough.glb
