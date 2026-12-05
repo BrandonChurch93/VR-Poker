@@ -14589,6 +14589,79 @@
     ]
    }
   },
+  "C11.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C11.04",
+     "seconds": 3.59,
+     "loop": null,
+     "lufs": -23.1,
+     "peakDb": -5.3,
+     "index": 0,
+     "id": "C11.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C11.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.47
+    },
+    "firstWordAfterSound": 0.01,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.04,
+      "end": 0.12
+     },
+     {
+      "w": "want",
+      "start": 0.181,
+      "end": 0.321
+     },
+     {
+      "w": "a",
+      "start": 0.361,
+      "end": 0.381
+     },
+     {
+      "w": "staring",
+      "start": 0.481,
+      "end": 0.862
+     },
+     {
+      "w": "contest?",
+      "start": 0.943,
+      "end": 1.444
+     },
+     {
+      "w": "I",
+      "start": 2.146,
+      "end": 2.166
+     },
+     {
+      "w": "blink",
+      "start": 2.326,
+      "end": 2.507
+     },
+     {
+      "w": "for",
+      "start": 2.607,
+      "end": 2.708
+     },
+     {
+      "w": "nobody.",
+      "start": 2.888,
+      "end": 3.45
+     }
+    ]
+   }
+  },
   "C11.05": {
    "kind": "line",
    "pieces": [
@@ -70255,6 +70328,128 @@
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"What?\" starts at 0.404 s, the file sounds from 0.03 s, 0.374 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
+   },
+   {
+    "id": "C11.04",
+    "piece": "C11.04",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C11.04.wav",
+    "gainDb": 0,
+    "seconds": 3.59,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.47
+     },
+     "firstWordAfterSound": 0.01,
+     "movedBy": {
+      "start": {
+       "w": "blink",
+       "by": 0.084,
+       "timing": 2.41,
+       "tool": 2.326
+      },
+      "end": {
+       "w": "for",
+       "by": 0.102,
+       "timing": 2.81,
+       "tool": 2.708
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.04,
+       "end": 0.12
+      },
+      {
+       "w": "want",
+       "start": 0.181,
+       "end": 0.321
+      },
+      {
+       "w": "a",
+       "start": 0.361,
+       "end": 0.381
+      },
+      {
+       "w": "staring",
+       "start": 0.481,
+       "end": 0.862
+      },
+      {
+       "w": "contest?",
+       "start": 0.943,
+       "end": 1.444
+      },
+      {
+       "w": "I",
+       "start": 2.146,
+       "end": 2.166
+      },
+      {
+       "w": "blink",
+       "start": 2.326,
+       "end": 2.507
+      },
+      {
+       "w": "for",
+       "start": 2.607,
+       "end": 2.708
+      },
+      {
+       "w": "nobody.",
+       "start": 2.888,
+       "end": 3.45
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C11.04.ogg",
+      "bytes": 32703,
+      "sha256": "cc29e519362be5da",
+      "seconds": 3.59,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 172320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.590 s on disk against 3.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.3 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.1,
+      "timing": "public/audio/opus/voice/C11.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C11.04.mp3",
+      "bytes": 29204,
+      "sha256": "3cf851e255e64daf",
+      "seconds": 3.59,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 172320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.590 s on disk against 3.590 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -5.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.2,
+      "timing": "public/audio/mp3/voice/C11.04.json"
+     }
+    }
    },
    {
     "id": "C11.05",

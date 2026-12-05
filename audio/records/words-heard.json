@@ -53815,6 +53815,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 11:21 AM MT",
    "file": "out/work/sound/rest-cuts/C1.01.take1/C1.01.wav"
+  },
+  "21e4571e06e64b0d665b7db9f0158863522231f4791917e14ae91c6812c3ae8e:small.en": {
+   "text": "You want a staring contest? I blink for nobody.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.28,
+     "p": 0.849
+    },
+    {
+     "w": "want",
+     "start": 0.28,
+     "end": 0.46,
+     "p": 0.824
+    },
+    {
+     "w": "a",
+     "start": 0.46,
+     "end": 0.58,
+     "p": 0.99
+    },
+    {
+     "w": "staring",
+     "start": 0.58,
+     "end": 0.94,
+     "p": 0.966
+    },
+    {
+     "w": "contest?",
+     "start": 0.94,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.18,
+     "end": 2.36,
+     "p": 0.995
+    },
+    {
+     "w": "blink",
+     "start": 2.36,
+     "end": 2.62,
+     "p": 0.968
+    },
+    {
+     "w": "for",
+     "start": 2.62,
+     "end": 2.88,
+     "p": 0.99
+    },
+    {
+     "w": "nobody.",
+     "start": 2.88,
+     "end": 3.28,
+     "p": 0.953
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:22 AM MT",
+   "file": "audio/voice/source/C11.04.take1.wav"
+  },
+  "d10aaafffdce36e3017dcd3a2c43badebd69293a69d7fe3b6265f2e3f679e218:small.en": {
+   "text": "You want a staring contest? I blink for nobody.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.88
+    },
+    {
+     "w": "want",
+     "start": 0.14,
+     "end": 0.3,
+     "p": 0.85
+    },
+    {
+     "w": "a",
+     "start": 0.3,
+     "end": 0.42,
+     "p": 0.994
+    },
+    {
+     "w": "staring",
+     "start": 0.42,
+     "end": 0.8,
+     "p": 0.968
+    },
+    {
+     "w": "contest?",
+     "start": 0.8,
+     "end": 1.34,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 2.04,
+     "end": 2.2,
+     "p": 0.997
+    },
+    {
+     "w": "blink",
+     "start": 2.2,
+     "end": 2.46,
+     "p": 0.974
+    },
+    {
+     "w": "for",
+     "start": 2.46,
+     "end": 2.72,
+     "p": 0.995
+    },
+    {
+     "w": "nobody.",
+     "start": 2.72,
+     "end": 3.12,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 11:22 AM MT",
+   "file": "out/work/sound/rest-cuts/C11.04.take1/C11.04.wav"
   }
  },
  "rows": {
@@ -74853,6 +74977,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 11:21 AM MT"
+  },
+  "C11.04": {
+   "id": "C11.04",
+   "piece": "rest9",
+   "take": "C11.04.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You want a staring contest? I blink for nobody.",
+   "cut": {
+    "file": "audio/voice/source/C11.04.take1.wav",
+    "start": 0.15,
+    "end": 3.74
+   },
+   "sha256": "d10aaafffdce36e3",
+   "first": {
+    "model": "small.en",
+    "heard": "You want a staring contest? I blink for nobody.",
+    "pass": true,
+    "want": [
+     "you",
+     "want",
+     "a",
+     "staring",
+     "contest",
+     "i",
+     "blink",
+     "for",
+     "nobody"
+    ],
+    "got": [
+     "you",
+     "want",
+     "a",
+     "staring",
+     "contest",
+     "i",
+     "blink",
+     "for",
+     "nobody"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 11:22 AM MT"
   }
  }
 }
