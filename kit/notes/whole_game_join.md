@@ -362,3 +362,15 @@ By owner: Vince 82 draws (41 of them in the shadow pass), 18,176 triangles; Donn
 - The clay hands are 22 draws and 194,448 triangles: 49 % of the frame's triangles on 8 % of its draws.
 - The room's 22 draws are all in the main pass: no shape of the room is drawn in the shadow pass.
 - Nothing was cut.
+
+### `tests/page.contextlost.test.ts`: where the seconds go (B366, item 2), on the tree of `11940994`
+
+The test's own steps, run one by one with a clock by a script outside the repo (`out/work/wgj_tools/ctxtime.mjs`; no expectation in it), the page as the test opens it (vite's dev server, window 1280x720, canvas 1280x720, the page's own tier here is rough), alone on the machine. MEASURED.
+
+- One page frame: 2.57 s (20 frames in 51.4 s). On `25262a5e` it was 6.09 s, on `main` `fc7c1554` 1.63 s.
+- The hook: 61.8 s of 120 (load 1.7, until `vrPoker.ready` answers 18.4, Sit down until `seated()` 41.7).
+- Test 1: 192.3 s of 240. 70 drawn frames 189.2 s; the loss 2.6 s; 30 frames while lost 0.5 s.
+- Test 2: 200.0 s of 240. 60 drawn frames 162.5 s (20 of them standing, 58.5 s); the Sit down after the restore 34.4 s.
+- Test 3: 295.7 s, over its 240. Opening the page again 24.2 s; Sit down 40.7 s; until a pot 4.9 s; 70 drawn frames 189.1 s (20 standing 60.3 s); the second Sit down 34.0 s. When the limit ran out in the whole run the page was drawing the last 30 frames after the second Sit down.
+- Against `25262a5e` no step is slower on this tree. Against `main` one frame is 0.94 s slower.
+- A window of 640x360 is no mend: under 820 px wide the page is the phone's page (`ui.page.phoneMaxWidthPx`, `src/ui/tuning.ts` line 87) and Sit down does not seat; the canvas does not follow the window (MEASURED: canvas 1280x720 in a 640x360 window). The canvas is named in the address (`?width=640&height=360`, `src/main.ts` line 137), the window stays 1280x720. That is the mend being measured (accepted by the lead, B373, item 2: no limit touched, what the three tests assert stays word for word).
