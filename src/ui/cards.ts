@@ -773,9 +773,9 @@ export const watchFaceCard = (sizePx: number, tick: number, tickHz: number): Pix
   const cy = (s - 1) / 2;
   const r = s * 0.485;
 
-  // Game clock starting at classic 10:09:22 (visually balanced V-hands) + elapsed game time.
+  // Game clock starting at 10:10:00 (B401 (5): no start hour in script/kit) + elapsed game time.
   const sec = Math.max(0, tick) / Math.max(1, tickHz);
-  const totalSec = 10 * 3600 + 9 * 60 + 22 + sec;
+  const totalSec = 10 * 3600 + 10 * 60 + sec;
   const secAngle = ((totalSec % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const minAngle = (((totalSec / 60) % 60) / 60) * Math.PI * 2 - Math.PI / 2;
   const hrAngle = (((totalSec / 3600) % 12) / 12) * Math.PI * 2 - Math.PI / 2;

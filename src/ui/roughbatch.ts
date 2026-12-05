@@ -637,7 +637,7 @@ export class RoughLitWordsBatch {
 
     if (u.watchVisible) {
       if (u.dialSecond !== this.lastDialSecond) {
-        this.atlas.blit(watchFaceCard(192, u.dialSecond, 60), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
+        this.atlas.blit(watchFaceCard(192, u.dialSecond, 1), DIAL_SLOT.x, DIAL_SLOT.y, DIAL_SLOT.maxW, DIAL_SLOT.maxH);
         this.lastDialSecond = u.dialSecond;
       }
       const next = this.appendPart(this.watchPart, u.watchMatrixWorld, vOff, iOff);
