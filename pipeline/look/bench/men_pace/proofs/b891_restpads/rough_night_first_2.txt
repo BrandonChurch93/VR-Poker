@@ -1,0 +1,8 @@
+tier rough, night.first seed 2 to the night's end (tick 70864, over true), the sound's list read; felt's top y 0.74, felt's radius 0.517, table's outer radius 0.6
+Vince: 70864 ticks, at rest (no clip playing, no going-over) on 60011, not playing but in a going-over on 1792 (not in the boxes); drawn at rest as: HOLD vince.action.idle-at-the-table.1 step 0 (60011)
+Donnie: 70864 ticks, at rest (no clip playing, no going-over) on 49827, not playing but in a going-over on 2872 (not in the boxes); drawn at rest as: HOLD donnie.action.idle-at-the-table.1 step 0 (49827)
+man | hand | pad | x_min | x_max | z_min | z_max | x_mean | z_mean | lowest_mm_over_felt | vertex_readings | share_inside_felt_radius
+Donnie | L | all five | 0.3930 | 0.5084 | 0.0302 | 0.1983 | 0.4326 | 0.0985 | 32.6 | 12107961 | 0.997
+Donnie | R | all five | 0.4080 | 0.5294 | -0.2122 | -0.0417 | 0.4532 | -0.1213 | -32.5 | 12058134 | 0.897
+Vince | L | all five | -0.5255 | -0.3632 | -0.1257 | 0.0456 | -0.4224 | -0.0222 | 83.0 | 13742519 | 0.970
+Vince | R | all five | -0.4980 | -0.3397 | -0.0027 | 0.2699 | -0.3915 | 0.1332 | -38.4 | 13742519 | 1.000
