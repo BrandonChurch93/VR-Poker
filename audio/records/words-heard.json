@@ -16448,6 +16448,58 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:27 AM MT",
    "file": "out/work/sound/rest-cuts/A6.73.take1/A6.73.wav"
+  },
+  "8ad7bf8684022c03777f55ebc07d117c54a3c3dec63c5f5d5a45c352c25cab1a:small.en": {
+   "text": "Kid takes it.",
+   "words": [
+    {
+     "w": "Kid",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.802
+    },
+    {
+     "w": "takes",
+     "start": 0.38,
+     "end": 0.7,
+     "p": 0.868
+    },
+    {
+     "w": "it.",
+     "start": 0.7,
+     "end": 0.98,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "audio/voice/source/A7.06.take1.wav"
+  },
+  "4b28edf7a4d2ed968c67c1b7bac180f6130f917ad9edf352a6bd747fecfc0ab7:small.en": {
+   "text": "Kid takes it.",
+   "words": [
+    {
+     "w": "Kid",
+     "start": 0,
+     "end": 0.2,
+     "p": 0.809
+    },
+    {
+     "w": "takes",
+     "start": 0.2,
+     "end": 0.52,
+     "p": 0.82
+    },
+    {
+     "w": "it.",
+     "start": 0.52,
+     "end": 0.78,
+     "p": 0.998
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:27 AM MT",
+   "file": "out/work/sound/rest-cuts/A7.06.take1/A7.06.wav"
   }
  },
  "rows": {
@@ -21425,6 +21477,48 @@
      "not",
      "this",
      "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:27 AM MT"
+  },
+  "A7.06": {
+   "id": "A7.06",
+   "piece": "rest9",
+   "take": "A7.06.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Kid takes it.",
+   "cut": {
+    "file": "audio/voice/source/A7.06.take1.wav",
+    "start": 0.18,
+    "end": 1.23
+   },
+   "sha256": "4b28edf7a4d2ed96",
+   "first": {
+    "model": "small.en",
+    "heard": "Kid takes it.",
+    "pass": true,
+    "want": [
+     "kid",
+     "takes",
+     "it"
+    ],
+    "got": [
+     "kid",
+     "takes",
+     "it"
     ],
     "missing": [],
     "twice": [],
