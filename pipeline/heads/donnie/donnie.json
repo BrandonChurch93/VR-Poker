@@ -3449,6 +3449,7 @@
   "upright": true,
   "uprightNotWithinMmOfTheMiddle": 1.0,
   "middleTeethApartMm": 0.1,
+  "standsIn": {"fromAlongMm": 9.0, "fullAlongMm": 17.0, "mm": 1.0, "note": "MEASURED at 9784e870 without it: lipsOffTeeth held mouthSmileLeft to 0.85 of its travel (the narrower teeth bring the thick corner teeth forward along the face, into the smile's lip)"},
   "evenWidth": {"crownMm": 12.0, "bandMm": 3.0, "most": 1.8},
   "gumWholeWithinMm": 1.5,
   "gumNoneBeyondMm": 9.0

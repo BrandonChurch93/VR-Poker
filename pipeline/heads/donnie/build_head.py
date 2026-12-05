@@ -763,6 +763,9 @@ def teeth_arch(P, part_k, aw, polys):
                 if np.abs(Q[k_, 0]).min() <= aw["uprightNotWithinMmOfTheMiddle"]:              # the two middle teeth meet on the middle line
                     s[k_] = s[k_] - (s[k_].min() - aw["middleTeethApartMm"] * 0.5 / aw["alongShare"])
         s = aw["alongShare"] * np.maximum(s, 0.0)
+        si = aw.get("standsIn")
+        if si:                                      # beside the front teeth the row stands that much further in (the smile's lip lies on it there)
+            n = n - si["mm"] * smooth01((s - si["fromAlongMm"]) / (si["fullAlongMm"] - si["fromAlongMm"]))
         bx, by = np.interp(s, s_new, line[:, 0]), np.interp(s, s_new, line[:, 1])
         nx, ny = np.interp(s, s_new, nor[:, 0]), np.interp(s, s_new, nor[:, 1])
         out = Q.copy()
