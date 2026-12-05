@@ -30604,6 +30604,178 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 4:07 AM MT",
    "file": "out/work/sound/rest-cuts/A5.32.take1/A5.32.wav"
+  },
+  "37dbe75f810a74ad441775b3a3976cda48cea68c91ada4f8e97aa1ee9bfe18ce:small.en": {
+   "text": "Vince, you ever been in love? Once. What happened? She testified.",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 1.06,
+     "p": 0.588
+    },
+    {
+     "w": "you",
+     "start": 1.62,
+     "end": 2.06,
+     "p": 0.938
+    },
+    {
+     "w": "ever",
+     "start": 2.06,
+     "end": 2.24,
+     "p": 0.86
+    },
+    {
+     "w": "been",
+     "start": 2.24,
+     "end": 2.44,
+     "p": 0.997
+    },
+    {
+     "w": "in",
+     "start": 2.44,
+     "end": 2.6,
+     "p": 0.998
+    },
+    {
+     "w": "love?",
+     "start": 2.6,
+     "end": 2.86,
+     "p": 0.996
+    },
+    {
+     "w": "Once.",
+     "start": 4.8,
+     "end": 4.92,
+     "p": 0.853
+    },
+    {
+     "w": "What",
+     "start": 5.66,
+     "end": 5.88,
+     "p": 0.95
+    },
+    {
+     "w": "happened?",
+     "start": 5.88,
+     "end": 6.26,
+     "p": 0.996
+    },
+    {
+     "w": "She",
+     "start": 6.86,
+     "end": 7.1,
+     "p": 0.989
+    },
+    {
+     "w": "testified.",
+     "start": 7.1,
+     "end": 7.66,
+     "p": 0.987
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:08 AM MT",
+   "file": "audio/voice/source/rest.D1.m12.take1.wav"
+  },
+  "ecbb723fcd6498a2bfd68451cfa775a78710e9d4be1d2fb89dedd453e1faa4de:small.en": {
+   "text": "Vince, you ever been in love?",
+   "words": [
+    {
+     "w": "Vince,",
+     "start": 0,
+     "end": 0.92,
+     "p": 0.429
+    },
+    {
+     "w": "you",
+     "start": 1.52,
+     "end": 1.9,
+     "p": 0.938
+    },
+    {
+     "w": "ever",
+     "start": 1.9,
+     "end": 2.1,
+     "p": 0.731
+    },
+    {
+     "w": "been",
+     "start": 2.1,
+     "end": 2.3,
+     "p": 0.999
+    },
+    {
+     "w": "in",
+     "start": 2.3,
+     "end": 2.42,
+     "p": 0.999
+    },
+    {
+     "w": "love?",
+     "start": 2.42,
+     "end": 2.72,
+     "p": 0.997
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:08 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m12.take1/D1.124.wav"
+  },
+  "ad48fa571c322346e858b2216af662dc21c73d9d32f02d949d6ef5b1a5ae2b73:small.en": {
+   "text": "once.",
+   "words": [
+    {
+     "w": "once.",
+     "start": 0,
+     "end": 0.32,
+     "p": 0.522
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:08 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m12.take1/D1.125.wav"
+  },
+  "c66bdf44c6cd1311d9912732cddf36ec41592eeab9c2f4f60e7db5f9f6d98080:small.en": {
+   "text": "What happened?",
+   "words": [
+    {
+     "w": "What",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.871
+    },
+    {
+     "w": "happened?",
+     "start": 0.16,
+     "end": 0.5,
+     "p": 0.977
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:08 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m12.take1/D1.126.wav"
+  },
+  "4a7d5da88b269bc2e1328ca702a8d3b8f170b1c4498da2df6cfcdde11feed05c:small.en": {
+   "text": "She testified.",
+   "words": [
+    {
+     "w": "She",
+     "start": 0,
+     "end": 0.26,
+     "p": 0.667
+    },
+    {
+     "w": "testified.",
+     "start": 0.26,
+     "end": 0.72,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 4:08 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.D1.m12.take1/D1.127.wav"
   }
  },
  "rows": {
@@ -40091,6 +40263,172 @@
    "listenFirst": false,
    "by": "the second hearing",
    "when": "Dec 5, 2026, 4:07 AM MT"
+  },
+  "D1.124": {
+   "id": "D1.124",
+   "piece": "rest.D1.m12",
+   "take": "rest.D1.m12.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Vince, you ever been in love?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m12.take1.wav",
+    "start": 0.15,
+    "end": 4.2
+   },
+   "sha256": "ecbb723fcd6498a2",
+   "first": {
+    "model": "small.en",
+    "heard": "Vince, you ever been in love?",
+    "pass": true,
+    "want": [
+     "vince",
+     "you",
+     "ever",
+     "been",
+     "in",
+     "love"
+    ],
+    "got": [
+     "vince",
+     "you",
+     "ever",
+     "been",
+     "in",
+     "love"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:08 AM MT"
+  },
+  "D1.125": {
+   "id": "D1.125",
+   "piece": "rest.D1.m12",
+   "take": "rest.D1.m12.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Once.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m12.take1.wav",
+    "start": 4.61,
+    "end": 5.39
+   },
+   "sha256": "ad48fa571c322346",
+   "first": {
+    "model": "small.en",
+    "heard": "once.",
+    "pass": true,
+    "want": [
+     "once"
+    ],
+    "got": [
+     "once"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:08 AM MT"
+  },
+  "D1.126": {
+   "id": "D1.126",
+   "piece": "rest.D1.m12",
+   "take": "rest.D1.m12.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "What happened?",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m12.take1.wav",
+    "start": 5.73,
+    "end": 6.58
+   },
+   "sha256": "c66bdf44c6cd1311",
+   "first": {
+    "model": "small.en",
+    "heard": "What happened?",
+    "pass": true,
+    "want": [
+     "what",
+     "happened"
+    ],
+    "got": [
+     "what",
+     "happened"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:08 AM MT"
+  },
+  "D1.127": {
+   "id": "D1.127",
+   "piece": "rest.D1.m12",
+   "take": "rest.D1.m12.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "She testified.",
+   "cut": {
+    "file": "audio/voice/source/rest.D1.m12.take1.wav",
+    "start": 6.85,
+    "end": 8.17
+   },
+   "sha256": "4a7d5da88b269bc2",
+   "first": {
+    "model": "small.en",
+    "heard": "She testified.",
+    "pass": true,
+    "want": [
+     "she",
+     "testified"
+    ],
+    "got": [
+     "she",
+     "testified"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 4:08 AM MT"
   }
  }
 }
