@@ -7665,6 +7665,74 @@
     ]
    }
   },
+  "A10.13": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/A10.13",
+     "seconds": 3.91,
+     "loop": null,
+     "lufs": -20.4,
+     "peakDb": -2.8,
+     "index": 0,
+     "id": "A10.13",
+     "take": 1,
+     "source": "audio/voice/cuts/A10.13.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.82
+    },
+    "firstWordAfterSound": 0.832,
+    "words": [
+     {
+      "w": "Look",
+      "start": 0.862,
+      "end": 1.063
+     },
+     {
+      "w": "at",
+      "start": 1.163,
+      "end": 1.203
+     },
+     {
+      "w": "that",
+      "start": 1.303,
+      "end": 1.524
+     },
+     {
+      "w": "pile.",
+      "start": 1.644,
+      "end": 2.005
+     },
+     {
+      "w": "That's",
+      "start": 2.446,
+      "end": 2.687
+     },
+     {
+      "w": "a",
+      "start": 2.787,
+      "end": 2.807
+     },
+     {
+      "w": "boat",
+      "start": 3.008,
+      "end": 3.248
+     },
+     {
+      "w": "payment.",
+      "start": 3.349,
+      "end": 3.75
+     }
+    ]
+   }
+  },
   "A10.18": {
    "kind": "line",
    "pieces": [
@@ -15623,6 +15691,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Yes!\" starts at 0.285 s, the file sounds from 0 s, 0.285 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "A10.13",
+   "id": "A10.13",
+   "piece": "A10.13",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"Look\" starts at 0.862 s, the file sounds from 0.03 s, 0.832 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -44232,6 +44309,126 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Yes!\" starts at 0.285 s, the file sounds from 0 s, 0.285 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "A10.13",
+    "piece": "A10.13",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/A10.13.wav",
+    "gainDb": 0,
+    "seconds": 3.91,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.82
+     },
+     "firstWordAfterSound": 0.832,
+     "movedBy": {
+      "start": {
+       "w": "pile.",
+       "by": 0.346,
+       "timing": 1.99,
+       "tool": 1.644
+      },
+      "end": {
+       "w": "pile.",
+       "by": 0.385,
+       "timing": 2.39,
+       "tool": 2.005
+      }
+     },
+     "words": [
+      {
+       "w": "Look",
+       "start": 0.862,
+       "end": 1.063
+      },
+      {
+       "w": "at",
+       "start": 1.163,
+       "end": 1.203
+      },
+      {
+       "w": "that",
+       "start": 1.303,
+       "end": 1.524
+      },
+      {
+       "w": "pile.",
+       "start": 1.644,
+       "end": 2.005
+      },
+      {
+       "w": "That's",
+       "start": 2.446,
+       "end": 2.687
+      },
+      {
+       "w": "a",
+       "start": 2.787,
+       "end": 2.807
+      },
+      {
+       "w": "boat",
+       "start": 3.008,
+       "end": 3.248
+      },
+      {
+       "w": "payment.",
+       "start": 3.349,
+       "end": 3.75
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/A10.13.ogg",
+      "bytes": 35773,
+      "sha256": "ac681be086a4d3d4",
+      "seconds": 3.91,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.8,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.8 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.4,
+      "timing": "public/audio/opus/voice/A10.13.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/A10.13.mp3",
+      "bytes": 31700,
+      "sha256": "ed645d06aa7687fc",
+      "seconds": 3.91,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 187680 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.910 s on disk against 3.910 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.9 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/mp3/voice/A10.13.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"Look\" starts at 0.862 s, the file sounds from 0.03 s, 0.832 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {
