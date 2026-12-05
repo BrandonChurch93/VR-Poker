@@ -174,6 +174,26 @@ def _seg_dist(P2, pts):
     return best
 
 
+def dome_rho2(xz, dm, sgn):
+    """a dome's gauge at front-view points xz (metres): the square of the share of the way from its middle to its rim, and
+    the rim's distance from the middle on each point's ray (metres). A dome is an ellipse (c, halfWide, halfHigh;
+    mirrored), or, with 'rim', an outline drawn for each eye by itself: points [x, z] mm round its middle 'mid', corners
+    cut round, the rim's distance read by the angle round the middle."""
+    if "rim" in dm:
+        side = "L" if sgn > 0 else "R"
+        m = np.array(dm["mid"][side], dtype=float) * 1e-3
+        q = np.array(dm["rim"][side], dtype=float) * 1e-3
+        for _ in range(2):
+            q = np.array([w_ for a_, b_ in zip(q, np.roll(q, -1, axis=0)) for w_ in (0.75 * a_ + 0.25 * b_, 0.25 * a_ + 0.75 * b_)])
+        ang = np.arctan2(q[:, 1] - m[1], q[:, 0] - m[0]); rad = np.hypot(q[:, 0] - m[0], q[:, 1] - m[1])
+        o = np.argsort(ang); ang, rad = ang[o], rad[o]
+        th = np.arctan2(xz[:, 1] - m[1], xz[:, 0] - m[0])
+        R = np.interp(th, np.r_[ang[-1] - 2 * np.pi, ang, ang[0] + 2 * np.pi], np.r_[rad[-1], rad, rad[0]])
+        return (np.hypot(xz[:, 0] - m[0], xz[:, 1] - m[1]) / R) ** 2, R
+    c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
+    return ((xz[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2, np.full(len(xz), dm["halfHigh"] * 1e-3)
+
+
 RF = SC["finer"]
 near = np.full(len(V), np.inf)
 xz_all = V[:, [0, 2]]
@@ -186,9 +206,8 @@ for dm in SC["domes"]["spots"] + SC["lobes"]["spots"]:
     if not dm.get("finer", True):                    # a soft rim needs no finer skin
         continue
     for sgn in (1, -1):
-        c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
-        rho = np.sqrt(((xz_all[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz_all[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2)
-        near = np.minimum(near, np.abs(rho - 1) * dm["halfHigh"] * 1e-3)
+        rho2_, R_ = dome_rho2(xz_all, dm, sgn)
+        near = np.minimum(near, np.abs(np.sqrt(rho2_) - 1) * R_)
 want = skin & (near < RF["bandM"]) & (V[:, 1] < RF["frontOfYM"])
 n0 = len(V)
 edge_pt, new_par = {}, []
@@ -400,6 +419,7 @@ lap(f"nostrils closed: {int(pocket.sum())} points")
 # ------------------------------------------------------------------ the clay sculpt, on the rest only (marks stay as the face moves)
 face = sk_i[V[sk_i, 1] < 0.07]
 disp = np.zeros(len(V))
+disp_sw = np.zeros(len(V))                           # the swells' share: broad, so it dies out toward the lid edges over a wider band
 
 
 def seg_dist(P2, pts):
@@ -421,24 +441,23 @@ for g in SC["grooves"]["lines"]:
         pts = maps.rounded(g["pts"]) * 1e-3 * np.array([sgn, 1])
         d = seg_dist(xz, pts)
         w = g["w"] * 1e-3
-        disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - SC["grooves"]["ridge"] * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
+        disp[face] += g["depth"] * 1e-3 * np.exp(-(d / w) ** 2) - g.get("ridge", SC["grooves"]["ridge"]) * g["depth"] * 1e-3 * np.exp(-((d - 2.2 * w) / (1.3 * w)) ** 2)
         bed[face] = np.maximum(bed[face], np.exp(-(d / (0.8 * w)) ** 2) * min(1.0, g["depth"] / 3.0))
 for sp in SC["swells"]["spots"]:
     for sgn in (1, -1):
         c = np.array(sp["c"]) * 1e-3 * np.array([sgn, 1])
-        disp[face] -= sp["h"] * 1e-3 * np.exp(-(np.linalg.norm(xz - c, axis=1) / (sp["r"] * 1e-3)) ** 2)
+        disp_sw[face] -= sp["h"] * 1e-3 * np.exp(-(np.linalg.norm(xz - c, axis=1) / (sp["r"] * 1e-3)) ** 2)
         if sp["c"][0] == 0:
             break
 # domes: whole mounds with a steep rim (the ball of the eye under its lids and bag). They move the lids too, and the eyeball
 # goes forward with the mound's middle, so the lids still lie on it and still shut.
 for dm in SC["domes"]["spots"]:
     for sgn in (1, -1):
-        c = np.array(dm["c"]) * 1e-3 * np.array([sgn, 1])
-        rho2 = ((xz[:, 0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((xz[:, 1] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2
+        rho2 = dome_rho2(xz, dm, sgn)[0]
         V[face, 1] -= dm["h"] * 1e-3 * np.maximum(1 - rho2, 0.0) ** dm["steep"]
         if dm.get("carriesEye"):
             e = eyes["L" if sgn > 0 else "R"]
-            r2e = ((e["c"][0] - c[0]) / (dm["halfWide"] * 1e-3)) ** 2 + ((e["c"][2] - c[1]) / (dm["halfHigh"] * 1e-3)) ** 2
+            r2e = float(dome_rho2(np.array([[e["c"][0], e["c"][2]]]), dm, sgn)[0][0])
             e["c"][1] -= dm["h"] * 1e-3 * max(1 - r2e, 0.0) ** dm["steep"]
 # the brows' band set back: P2 shows the brow lying well behind the nose's root, on skin about as deep as the eye, where the
 # template has a ridge running out from the root over the eye. The skin is moved back by a table over |x| in a band that
@@ -463,8 +482,17 @@ lip_z = float(S_xz[[13, 14], 1].mean())
 guard = np.ones(len(V))
 for s, e in eyes.items():
     guard *= smooth(0.85, 1.3, np.hypot((V[:, 0] - e["c"][0]) / E["noSculptHalfWideM"], (V[:, 2] - e["c"][2]) / E["noSculptHalfHighM"]))
-guard *= np.maximum(smooth(0.003, 0.008, np.abs(V[:, 2] - lip_z)), smooth(0.046, 0.052, np.abs(V[:, 0])))
-V[:, 1] += disp * guard
+lip_guard = np.maximum(smooth(0.003, 0.008, np.abs(V[:, 2] - lip_z)), smooth(0.046, 0.052, np.abs(V[:, 0])))
+guard *= lip_guard
+# a swell is broad: cut off over the grooves' narrow band it left a step round the eye, seen as a fold across the lid's dome
+# and a roll under the lower lid (MEASURED Dec 5 on a still at 4 times the size). It dies out over swells.eyeGuard instead
+# (shares of the no-sculpt ellipse: none inside the first, whole outside the second).
+guard_sw = np.ones(len(V))
+_gs = SC["swells"].get("eyeGuard", [0.85, 1.3])
+for s, e in eyes.items():
+    guard_sw *= smooth(_gs[0], _gs[1], np.hypot((V[:, 0] - e["c"][0]) / E["noSculptHalfWideM"], (V[:, 2] - e["c"][2]) / E["noSculptHalfHighM"]))
+guard_sw *= lip_guard
+V[:, 1] += disp * guard + disp_sw * guard_sw
 bed *= guard
 for sp in SC["pushes"]["spots"]:
     for sgn in (1, -1):

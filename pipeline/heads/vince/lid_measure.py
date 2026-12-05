@@ -41,7 +41,7 @@ def folds(im):
             rs = np.arange(NEAR, FAR, 0.3)
             rgb = np.array([sample(im, mx + r * ca, mz + r * sa) for r in rs])
             Y = (lin(rgb) * [0.2126, 0.7152, 0.0722]).sum(1)
-            ok = rs < (FAR_UP if a < 180 else FAR)
+            ok = (rs < (FAR_UP if a < 180 else FAR)) & (rs >= NEAR + 1.5) & (rs <= FAR - 1.5)
             k = int(np.argmin(np.where(ok, Y, np.inf)))
             o = Y[(rs > rs[k]) & (rs <= rs[k] + BESIDE)].max(); i = Y[(rs < rs[k]) & (rs >= rs[k] - BESIDE)].max()
             rows.append({"deg": a, "atMm": [round(float(mx + rs[k] * ca), 1), round(float(mz + rs[k] * sa), 1)], "outMm": round(float(rs[k]), 1),
