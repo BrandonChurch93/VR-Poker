@@ -35,14 +35,14 @@ type ClipSchedule = {
 const SCHEDULES: Record<string, ClipSchedule> = {
   "sal.action.sip.1": {
     origSteps: 60,
-    steps: 63, // +3 steps (+0.200 s <= 0.30 s)
+    steps: 63, // +3 steps (+0.200 s <= 0.30 s; B893 cost = +0.000 s)
     segments: [
       [0, 11, 0, 10, "reach_in"], // 11 steps home -> glass_grab (46.9 mm/step)
       [11, 12, 10, 10, "hold"], // stationary at glass_grab: cigar out=12, glass grab=12
-      [12, 22, 12, 21, "path"], // 10 steps along original arc glass_grab -> glass_tilt (clears cigar, <= 53 mm/step!)
-      [22, 30, 21, 21, "hold"], // hold glass_tilt (s22 lifted > 0.22 m; s22..30 stationary!)
-      [30, 35, 21, 33, "slerp"], // 5 steps glass_tilt -> glass_chest
-      [35, 37, 33, 33, "hold"], // hold glass_chest
+      [12, 24, 12, 21, "slerp"], // 12 steps smooth torso/head glide glass_grab -> glass_tilt (zero s21->s22 head snap!)
+      [24, 31, 21, 21, "hold"], // hold glass_tilt at lips
+      [31, 36, 21, 33, "slerp"], // 5 steps glass_tilt -> glass_chest
+      [36, 37, 33, 33, "hold"], // hold glass_chest
       [37, 45, 33, 42, "slerp"], // 8 steps glass_chest -> glass_grab (arrives at 45)
       [45, 46, 42, 42, "hold"], // stationary at glass_grab: glass back=45, cigar back=46
       [46, 58, 43, 55, "slerp"], // 12 steps glass_grab -> home
@@ -51,7 +51,7 @@ const SCHEDULES: Record<string, ClipSchedule> = {
     recordPatch: {
       steps: 63,
       cigar: { close: 12, away: 18, back: 46, leaves: 52 },
-      held: [0, 4, 11, 18, 21, 35, 45, 52, 58],
+      held: [0, 4, 11, 18, 24, 36, 45, 52, 58],
     },
   },
   "sal.action.sip.2": {
@@ -78,19 +78,20 @@ const SCHEDULES: Record<string, ClipSchedule> = {
   },
   "sal.action.sip.3": {
     origSteps: 42,
-    steps: 46, // +4 steps (+0.267 s <= 0.30 s)
+    steps: 58, // B798: 42->46 (+0.267 s); B893 lips-and-tilt carry: 46->58 (+12 steps / +0.800 s) so 15-step lift + 2-step hold + 15-step return stay <= 60 mm/tick across all fills (0.80..0.20)
     segments: [
       [0, 12, 0, 10, "reach_in"], // 12 steps home -> glass_grab (43.0 mm/step, <= 59 mm even under blend!)
       [12, 13, 10, 10, "hold"], // stationary at glass_grab: cigar out=13, glass grab=13
-      [13, 23, 10, 17, "path"], // 10 steps along original arc glass_grab -> glass_toss (clears cigar, <= 57 mm/step!)
-      [23, 32, 17, 25, "path"], // 9 steps along original arc glass_toss -> glass_grab (clears cigar, <= 57 mm/step!)
-      [32, 33, 25, 25, "hold"], // stationary at glass_grab: glass back=32, cigar back=33
-      [33, 45, 26, 38, "reach_in"], // 12 steps glass_grab -> home (tucked elbow keeps R <= 45 mm/step!)
+      [13, 28, 10, 17, "slerp"], // 15 steps smooth torso/head glide glass_grab -> glass_toss at lips
+      [28, 29, 17, 17, "hold"], // hold glass_toss at lips (2 steps: s28..29)
+      [29, 44, 17, 25, "slerp"], // 15 steps smooth glass_toss -> glass_grab (arrives at 44)
+      [44, 45, 25, 25, "hold"], // stationary at glass_grab: glass back=44, cigar back=45
+      [45, 57, 26, 38, "reach_in"], // 12 steps glass_grab -> home (tucked elbow keeps R <= 45 mm/step!)
     ],
     recordPatch: {
-      steps: 46,
-      cigar: { close: 13, away: 17, back: 33, leaves: 38 },
-      held: [0, 4, 12, 17, 23, 32, 38, 45],
+      steps: 58,
+      cigar: { close: 13, away: 17, back: 45, leaves: 50 },
+      held: [0, 4, 12, 17, 28, 44, 50, 57],
     },
   },
   "sal.action.look-at-his-cards.1": {

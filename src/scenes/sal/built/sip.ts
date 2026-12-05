@@ -1,0 +1,323 @@
+// SAL'S SIP (ruling B893 & B891): pure, stateless 2-bone left-arm IK + wrist tilt so `glass.Sal`'s
+// rim's lowest point reaches Sal's lips at the exact tilt angle asked by `glass.Sal.data.fill` via
+// `levelLiquidOf` (src/scenes/table/level.ts), preserving 0.00 mm hand-through-glass clearance (B621)
+// because `carryGlass` attaches the glass rigidly to `holds.L` relative to `row.grab`.
+import * as THREE from "three";
+import type { Thing } from "../../../core/world";
+import type { Body } from "../../../faces/body";
+import type { Head } from "../../../faces/head";
+import type { FaceWorld } from "../../../faces/types";
+import { salSipGlassRow } from "../../table/glass";
+import { kindOf } from "../../table/kinds";
+import { TABLE } from "../../table/layout";
+import { START_FILL } from "../../table/setup";
+import type { Clip } from "./man";
+
+export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
+
+/** Per-variant sip-at-lips blending windows (steps, inclusive endpoints, 15 Hz puppet steps). */
+interface SipWindow {
+  /** First step where IK weight starts ramping up from 0 (> row.grab). */
+  liftStart: number;
+  /** First step at full lips contact & fill-angle tilt (weight = 1). */
+  holdStart: number;
+  /** Last step at full lips contact & fill-angle tilt (weight = 1). */
+  holdEnd: number;
+  /** First step where IK weight returns to 0 (< row.back). */
+  lowerEnd: number;
+}
+
+export const SIP_LIPS_WINDOWS: Readonly<Record<string, SipWindow>> = {
+  "sal.action.sip.1": { liftStart: 12, holdStart: 25, holdEnd: 31, lowerEnd: 45 },
+  "sal.action.sip.2": { liftStart: 26, holdStart: 38, holdEnd: 41, lowerEnd: 58 },
+  "sal.action.sip.3": { liftStart: 13, holdStart: 28, holdEnd: 29, lowerEnd: 44 },
+};
+
+const GLASS_KIND = kindOf("glass");
+const GLASS_TALL = GLASS_KIND.size[1]; // 0.085 m
+const GLASS_OUTER_R = GLASS_KIND.size[0] / 2; // 0.039 m
+const GLASS_PLAIN_RAD = GLASS_OUTER_R * 0.78; // 0.03042 m (matches src/scenes/table/draw.ts levelLiquidOf)
+
+/** Exact tilt angle (radians from upright) where `levelLiquidOf` brings the whiskey to the rim's lowest point without spilling. */
+export const sipTiltForFill = (fill: number): number => {
+  const f = Math.max(0.05, Math.min(0.98, Number.isFinite(fill) ? fill : START_FILL.glass));
+  // Solve nominalTopY === rimLowY: tan(theta) = tall * (1 - fill) / plainRad.
+  // Subtract 0.002 rad (~0.11 deg) so levelLiquidOf reports crossesRim === false with ~0.1 mm margin.
+  return Math.max(0.05, Math.atan2(GLASS_TALL * (1 - f), GLASS_PLAIN_RAD) - 0.002);
+};
+
+const softRamp01 = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t);
+
+/** 0..1 weight of the B893 lips-and-tilt target at `(name, step)`. */
+export const sipLipsWeight = (name: string, step: number): number => {
+  const w = SIP_LIPS_WINDOWS[name];
+  if (!w) return 0;
+  if (step <= w.liftStart || step >= w.lowerEnd) return 0;
+  if (step >= w.holdStart && step <= w.holdEnd) return 1;
+  if (step < w.holdStart) return softRamp01((step - w.liftStart) / (w.holdStart - w.liftStart));
+  return 1 - softRamp01((step - w.holdEnd) / (w.lowerEnd - w.holdEnd));
+};
+
+// Scratch math objects (zero-alloc hot path).
+const _pSh = new THREE.Vector3();
+const _pEl = new THREE.Vector3();
+const _pWr = new THREE.Vector3();
+const _pHold = new THREE.Vector3();
+const _qHold = new THREE.Quaternion();
+const _pHand = new THREE.Vector3();
+const _qHand = new THREE.Quaternion();
+const _qParent = new THREE.Quaternion();
+const _qDelta = new THREE.Quaternion();
+const _vA = new THREE.Vector3();
+const _vB = new THREE.Vector3();
+const _vPole = new THREE.Vector3();
+const _vWantEl = new THREE.Vector3();
+const _vLips = new THREE.Vector3();
+const _vFwd = new THREE.Vector3();
+const _vTiltAxis = new THREE.Vector3();
+const _vU = new THREE.Vector3();
+const _vHoriz = new THREE.Vector3();
+const _vTargetGlassP = new THREE.Vector3();
+const _qTargetGlassQ = new THREE.Quaternion();
+const _qRestQ = new THREE.Quaternion();
+const _qRestQInv = new THREE.Quaternion();
+const _qDq = new THREE.Quaternion();
+const _vRelGrab = new THREE.Vector3();
+const _vTargetHoldP = new THREE.Vector3();
+const _qTargetHoldQ = new THREE.Quaternion();
+const _vBlendHoldP = new THREE.Vector3();
+const _qBlendHoldQ = new THREE.Quaternion();
+const _vLocalHoldP = new THREE.Vector3();
+const _qLocalHoldQ = new THREE.Quaternion();
+const _qLocalHoldQInv = new THREE.Quaternion();
+const _vTargetHandP = new THREE.Vector3();
+const _qTargetHandQ = new THREE.Quaternion();
+const _vUp = new THREE.Vector3(0, 1, 0);
+const _qHeadBack = new THREE.Quaternion();
+const _vHeadX = new THREE.Vector3(1, 0, 0);
+
+interface GrabCache {
+  holdP: THREE.Vector3;
+  holdQ: THREE.Quaternion;
+  liftStartP: THREE.Vector3;
+  liftStartQ: THREE.Quaternion;
+  localHoldP: THREE.Vector3;
+  localHoldQ: THREE.Quaternion;
+}
+
+export interface SipRig {
+  /** Applies B893 lips-and-fill-tilt left-arm IK when `now` is inside a sip carry window. Returns true if applied. */
+  apply(world: SipWorld, now: { name: string; step: number; as: string }): boolean;
+}
+
+/** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
+export const makeSipRig = (
+  root: THREE.Object3D,
+  body: Body,
+  head: Head,
+  clips: ReadonlyMap<string, Clip>,
+  poseClip: (name: string, step: number) => void,
+): SipRig => {
+  const upper = root.getObjectByName("upper_arm_L") ?? null;
+  const fore = root.getObjectByName("forearm_L") ?? null;
+  const hand = root.getObjectByName("hand_L") ?? null;
+  const holdL = body.holds.L;
+
+  // Memoize grab-step hold pose, lift-start hold pose, and rigid hand_L -> sal_hold_L offset per sip clip.
+  const grabCache = new Map<string, GrabCache>();
+  const getGrabCache = (name: string, grabStep: number, liftStartStep: number): GrabCache => {
+    const cached = grabCache.get(name);
+    if (cached) return cached;
+    const saved: { o: THREE.Object3D; p: THREE.Vector3; q: THREE.Quaternion }[] = [];
+    root.traverse((o) => {
+      if ((o as THREE.Bone).isBone) saved.push({ o, p: o.position.clone(), q: o.quaternion.clone() });
+    });
+    poseClip(name, grabStep);
+    root.updateMatrixWorld(true);
+    const holdP = new THREE.Vector3();
+    const holdQ = new THREE.Quaternion();
+    holdL.getWorldPosition(holdP);
+    holdL.getWorldQuaternion(holdQ);
+    const handP = new THREE.Vector3();
+    const handQ = new THREE.Quaternion();
+    hand!.getWorldPosition(handP);
+    hand!.getWorldQuaternion(handQ);
+    const handQInv = handQ.clone().invert();
+    const localHoldP = holdP.clone().sub(handP).applyQuaternion(handQInv);
+    const localHoldQ = handQInv.clone().multiply(holdQ);
+
+    let liftStartP = holdP.clone();
+    let liftStartQ = holdQ.clone();
+    if (liftStartStep !== grabStep) {
+      poseClip(name, liftStartStep);
+      root.updateMatrixWorld(true);
+      holdL.getWorldPosition(liftStartP);
+      holdL.getWorldQuaternion(liftStartQ);
+    }
+
+    for (const s of saved) {
+      s.o.position.copy(s.p);
+      s.o.quaternion.copy(s.q);
+    }
+    root.updateMatrixWorld(true);
+    const entry: GrabCache = { holdP, holdQ, liftStartP, liftStartQ, localHoldP, localHoldQ };
+    grabCache.set(name, entry);
+    return entry;
+  };
+
+  /** Analytical 2-bone IK: rotates `upper` and `fore` so `hand` reaches `targetHandP`. */
+  const solveLeftArm = (targetHandP: THREE.Vector3): void => {
+    if (!upper || !fore || !hand) return;
+    upper.getWorldPosition(_pSh);
+    fore.getWorldPosition(_pEl);
+    hand.getWorldPosition(_pWr);
+    const l1 = _pSh.distanceTo(_pEl);
+    const l2 = _pEl.distanceTo(_pWr);
+    if (l1 < 1e-4 || l2 < 1e-4) return;
+
+    _vA.subVectors(targetHandP, _pSh);
+    let dist = _vA.length();
+    const maxR = (l1 + l2) * 0.996;
+    const minR = Math.abs(l1 - l2) + 0.01;
+    if (dist > maxR) {
+      _vA.multiplyScalar(maxR / dist);
+      dist = maxR;
+    } else if (dist < minR && dist > 1e-6) {
+      _vA.multiplyScalar(minR / dist);
+      dist = minR;
+    }
+    const dir = _vA.clone().normalize();
+    const cosA = Math.max(-1, Math.min(1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist)));
+    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+
+    // Pole vector: keep elbow naturally down and slightly out to Sal's left (+X in Sal's world frame, facing +Z).
+    _vPole.set(0.55, -0.82, 0.15).normalize();
+    // Make pole orthogonal to `dir`.
+    _vPole.addScaledVector(dir, -_vPole.dot(dir));
+    if (_vPole.lengthSq() < 1e-6) _vPole.set(1, 0, 0).addScaledVector(dir, -dir.x);
+    _vPole.normalize();
+
+    _vWantEl.copy(_pSh).addScaledVector(dir, l1 * cosA).addScaledVector(_vPole, l1 * sinA);
+
+    // 1. Rotate upper_arm_L so upper->fore points to _vWantEl.
+    _vA.subVectors(_pEl, _pSh).normalize();
+    _vB.subVectors(_vWantEl, _pSh).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    upper.parent!.getWorldQuaternion(_qParent);
+    upper.getWorldQuaternion(_qHand);
+    upper.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    upper.updateMatrixWorld(true);
+
+    // 2. Rotate forearm_L so fore->hand points to targetHandP.
+    fore.getWorldPosition(_pEl);
+    hand.getWorldPosition(_pWr);
+    _vA.subVectors(_pWr, _pEl).normalize();
+    _vB.subVectors(targetHandP, _pEl).normalize();
+    _qDelta.setFromUnitVectors(_vA, _vB);
+    fore.parent!.getWorldQuaternion(_qParent);
+    fore.getWorldQuaternion(_qHand);
+    fore.quaternion.copy(_qParent).invert().multiply(_qDelta).multiply(_qHand);
+    fore.updateMatrixWorld(true);
+  };
+
+  return {
+    apply(world, now) {
+      if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
+      const w = sipLipsWeight(now.name, now.step);
+      if (w <= 0) return false;
+      const clip = clips.get(now.name);
+      const row = salSipGlassRow(now, clip?.steps);
+      if (!row || now.step <= row.grab || now.step >= row.back) return false;
+
+      // Read glass.Sal rest pose and fill from world.things.
+      const glass = world.things?.list?.find((t) => t && t.id === "glass.Sal");
+      if (!glass || glass.where !== "table" || glass.data.on !== "felt") return false;
+      const rawFill = Number(glass.data?.fill);
+      const fill = Number.isFinite(rawFill) ? rawFill : START_FILL.glass;
+      const theta = sipTiltForFill(fill);
+
+      // Gentle natural head tilt-back for low fills (theta > 40 deg) so the nose clears the upper rim.
+      const headBack = Math.max(0, (theta - 0.70) * 0.45) * w;
+      if (headBack > 1e-4) {
+        body.head.quaternion.multiply(_qHeadBack.setFromAxisAngle(_vHeadX, -headBack));
+        root.updateMatrixWorld(true);
+      }
+
+      const win = SIP_LIPS_WINDOWS[now.name]!;
+      const gc = getGrabCache(now.name, row.grab, win.liftStart);
+
+      // Current posed holdL world pose (from the clip).
+      holdL.getWorldPosition(_pHold);
+      holdL.getWorldQuaternion(_qHold);
+
+      // Sal's lips target in world space: front of lower lip (~2 mm clear of lip skin) at x=0 of head.own.home.
+      const own = head.own;
+      if (!own) return false;
+      _vLips.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
+
+      // Horizontal forward direction of Sal's head (+Z in head local -> world, projected horizontal).
+      _vFwd.set(0, 0, 1).transformDirection(own.home.matrixWorld);
+      _vFwd.y = 0;
+      if (_vFwd.lengthSq() < 1e-6) _vFwd.set(0, 0, 1);
+      else _vFwd.normalize();
+
+      // Tilt axis such that rotating +Y by +theta leans the glass's top toward Sal's mouth (-_vFwd).
+      // cross(+Y, -_vFwd) = cross((0,1,0), (0,0,-1)) = (-1, 0, 0); rotating (0,1,0) by +theta around (-1,0,0) -> (0, cos, -sin).
+      _vTiltAxis.set(-_vFwd.z, 0, _vFwd.x).normalize();
+      _qRestQ.set(glass.q[0], glass.q[1], glass.q[2], glass.q[3]);
+      _qRestQInv.copy(_qRestQ).invert();
+      _qTargetGlassQ.setFromAxisAngle(_vTiltAxis, theta).multiply(_qRestQ);
+
+      // Glass axis u and rim's lowest outer point offset.
+      _vU.copy(_vUp).applyQuaternion(_qTargetGlassQ).normalize();
+      _vHoriz.set(0, -1, 0).addScaledVector(_vU, _vU.y);
+      if (_vHoriz.lengthSq() > 1e-10) _vHoriz.normalize();
+      else _vHoriz.copy(_vFwd).negate();
+
+      // Position glass center so rim's lowest outer point lands at _vLips.
+      _vTargetGlassP
+        .copy(_vLips)
+        .addScaledVector(_vU, -GLASS_TALL / 2)
+        .addScaledVector(_vHoriz, -GLASS_OUTER_R);
+      // Safety floor above felt.
+      const minY = TABLE.feltY + GLASS_TALL / 2;
+      if (_vTargetGlassP.y < minY) _vTargetGlassP.y = minY;
+
+      // Invert carryGlass: find exact target holdL world pose that puts glass.Sal at (_vTargetGlassP, _qTargetGlassQ).
+      _qDq.copy(_qTargetGlassQ).multiply(_qRestQInv);
+      _qTargetHoldQ.copy(_qDq).multiply(gc.holdQ);
+      _vRelGrab.set(glass.p[0], glass.p[1], glass.p[2]).sub(gc.holdP).applyQuaternion(_qDq);
+      _vTargetHoldP.copy(_vTargetGlassP).sub(_vRelGrab);
+
+      // Interpolate directly between fixed start/end anchors (liftStart on lift, grab on return) and lips target
+      // so clip velocity never double-counts on top of the IK ramp.
+      if (now.step <= win.holdEnd) {
+        _vBlendHoldP.lerpVectors(gc.liftStartP, _vTargetHoldP, w);
+        _qBlendHoldQ.slerpQuaternions(gc.liftStartQ, _qTargetHoldQ, w);
+      } else {
+        _vBlendHoldP.lerpVectors(gc.holdP, _vTargetHoldP, w);
+        _qBlendHoldQ.slerpQuaternions(gc.holdQ, _qTargetHoldQ, w);
+      }
+      // Gentle outward arc (+2.5 cm to Sal's left at mid-carry, zero value & zero slope at grab/lips/back)
+      // keeps the glass rim well clear of the right-hand cigar without adding end-step velocity.
+      if (w > 0 && w < 1) {
+        const s = Math.sin(Math.PI * w);
+        _vBlendHoldP.x += 0.025 * s * s;
+      }
+
+      // Convert blended holdL pose -> hand_L world pose via rigid localHold offset.
+      _qLocalHoldQ.copy(gc.localHoldQ);
+      _qLocalHoldQInv.copy(_qLocalHoldQ).invert();
+      _qTargetHandQ.copy(_qBlendHoldQ).multiply(_qLocalHoldQInv);
+      _vLocalHoldP.copy(gc.localHoldP).applyQuaternion(_qTargetHandQ);
+      _vTargetHandP.copy(_vBlendHoldP).sub(_vLocalHoldP);
+
+      // Solve 2-bone left-arm IK and set exact hand_L orientation.
+      solveLeftArm(_vTargetHandP);
+      hand.parent!.getWorldQuaternion(_qParent);
+      hand.quaternion.copy(_qParent).invert().multiply(_qTargetHandQ);
+      root.updateMatrixWorld(true);
+      return true;
+    },
+  };
+};

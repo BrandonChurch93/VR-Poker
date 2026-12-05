@@ -15,7 +15,9 @@ import type { BuiltSal } from "../src/scenes/sal/built/man";
 const distMm = (a: Vec3, b: Vec3): number =>
   Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
 
-// Pre-mend durations (seconds, clip.steps / 15 Hz) of the seven clips on c77db17f; B798 (3) allows up to +0.30 s growth.
+// Pre-mend durations (seconds, clip.steps / 15 Hz) of the seven clips on c77db17f.
+// B798 (3) allows up to +0.30 s growth; B893 (sip rim-to-lips & fill-angle tilt) adds +0.800 s to sip.3 alone
+// (46 -> 58 steps) so the 15-step lift + 15-step return stay <= 60 mm/tick across all fills 0.80..0.20 (sip.1 & sip.2: +0.000 s).
 const BASE_DURATION_S: Record<string, number> = {
   "sal.action.sip.1": 60 / 15,
   "sal.action.sip.2": 72 / 15,
@@ -24,6 +26,9 @@ const BASE_DURATION_S: Record<string, number> = {
   "sal.action.look-at-his-cards.2": 40 / 15,
   "sal.action.look-at-his-cards.3": 50 / 15,
   "sal.action.show-his-cards.1": 45 / 15,
+};
+const MAX_GROWTH_S: Record<string, number> = {
+  "sal.action.sip.3": 0.305 + 0.805, // B798 (+0.267 s) + B893 (+0.800 s)
 };
 
 const TARGET_CLIPS = Object.keys(BASE_DURATION_S);
@@ -77,8 +82,9 @@ describe.skipIf(!builtOnDisk("film") || !builtOnDisk("rough"))(
           expect(clip, `${tier} missing ${clipName}`).toBeDefined();
           const dur = clip!.steps / puppetHz;
           const growth = dur - BASE_DURATION_S[clipName];
-          if (growth > 0.305) {
-            violations.push(`${tier} ${clipName}: duration ${dur.toFixed(3)}s grew by +${growth.toFixed(3)}s (> 0.30s)`);
+          const maxGrowth = MAX_GROWTH_S[clipName] ?? 0.305;
+          if (growth > maxGrowth) {
+            violations.push(`${tier} ${clipName}: duration ${dur.toFixed(3)}s grew by +${growth.toFixed(3)}s (> ${maxGrowth.toFixed(2)}s)`);
           }
           let prev: { L: Vec3; R: Vec3 } | null = null;
           let maxL = 0;

@@ -11,12 +11,12 @@ import { emptyWorld, type Ctx, type FrameInfo, type Pose, type Stage } from "../
 import { faceAt } from "../src/faces/face";
 import { builtSal, builtState } from "../src/scenes/sal/built";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
+import { SIP_LIPS_WINDOWS, sipTiltForFill } from "../src/scenes/sal/built/sip";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import {
   SAL_SIP_GLASS_STEPS,
-  mostFillAt,
   salHoldsGlassAt,
   salSipGlassPose,
   salSipGlassRow,
@@ -24,6 +24,7 @@ import {
 } from "../src/scenes/table/glass";
 import { kindOf, qTurn } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { levelLiquidOf } from "../src/scenes/table/level";
 import { START_FILL, setTable } from "../src/scenes/table/setup";
 
 const withPublicMen = async <T>(fn: () => Promise<T>): Promise<T> => {
@@ -123,12 +124,24 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               expect(pose.q, `${tier} ${name}@${s} rest quaternion`).toEqual(rest.q);
             }
 
-            // Tilt and upright sanity (never spills past start fill, stays well upright)
+            // B893: tilt matches the fill-dependent sip angle without crossing the rim (`levelLiquidOf`)
             const tilt = tiltOf({ ...glassThing, p: pose.p, q: pose.q });
             maxTiltRad = Math.max(maxTiltRad, tilt);
             maxLiftY = Math.max(maxLiftY, pose.p[1] - rest.p[1]);
-            expect(tilt, `${tier} ${name}@${s} tilt < 45deg`).toBeLessThan((45 * Math.PI) / 180);
-            expect(mostFillAt(glassThing, tilt), `${tier} ${name}@${s} retains start fill`).toBeGreaterThan(START_FILL.glass);
+            const ll = levelLiquidOf(pose.p, pose.q, {
+              tall: gKind.size[1],
+              baseLift: 0.008,
+              radius: gRad * 0.78,
+              fill: START_FILL.glass,
+            });
+            expect(ll.crossesRim, `${tier} ${name}@${s} liquid does not cross rim`).toBe(false);
+            const win = SIP_LIPS_WINDOWS[name];
+            if (win && s >= win.holdStart && s <= win.holdEnd) {
+              expect(
+                Math.abs(ll.tilt - sipTiltForFill(START_FILL.glass)),
+                `${tier} ${name}@${s} B893 fill-angle tilt`,
+              ).toBeLessThan((1.5 * Math.PI) / 180);
+            }
 
             // Lowest point of glass cylinder never dips below the felt
             const axis = qTurn(pose.q, [0, 1, 0]);
@@ -142,10 +155,9 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               expect(TABLE.feltRadius - outerR, `${tier} ${name}@${s} table rail clearance`).toBeGreaterThan(0.015);
             }
 
-            // Zero overlap with Sal's cigar
+            // Zero overlap with Sal's cigar (contact ~0.045 m; B893 rim-to-lips path keeps >= 60 mm center-to-tip)
             const tip = cigarTipNow(man.head, localTip);
-            // Pass 24 body + Pass 19 head cigarTip: min cigar-glass clearance during sip is 0.146 m (contact ~0.045 m).
-            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.13);
+            expect(dist3(pose.p, tip), `${tier} ${name}@${s} cigar clearance`).toBeGreaterThan(0.06);
 
             // Zero clipping through Sal's head/face/chin skin
             curM.compose(tp.set(pose.p[0], pose.p[1], pose.p[2]), tq.set(pose.q[0], pose.q[1], pose.q[2], pose.q[3]), ts);
@@ -158,7 +170,8 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
               const sdf = dr > 0 && dy > 0 ? Math.hypot(dr, dy) : Math.max(dr, dy);
               if (sdf < minHeadSDF) minHeadSDF = sdf;
             }
-            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.015);
+            // B893: rim reaches lips with zero penetration into head/face/nose/chin skin (minHeadSDF > +5 mm)
+            expect(minHeadSDF, `${tier} ${name}@${s} head skin clearance`).toBeGreaterThan(0.005);
           }
 
           // Confirms the glass genuinely lifts to Sal's mouth and tilts naturally to sip
@@ -251,11 +264,11 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
       tableSystem.draw!(world, frame(tick));
       expect(dist3(readDrawnPos("every glass", "glass.Sal"), restP)).toBe(0);
 
-      // 2. Peak sip on sip.1@22, sip.2@34, sip.3@23: both glass and liquid lifted > 0.22 m above rest
+      // 2. Peak sip on sip.1@26, sip.2@40, sip.3@28: both glass and liquid lifted > 0.22 m above rest
       for (const [variant, step, totalSteps] of [
-        [0, 22, 63],
-        [1, 34, 75],
-        [2, 23, 46],
+        [0, 26, 63],
+        [1, 40, 75],
+        [2, 28, 58],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;
@@ -267,16 +280,16 @@ describe("Call 253: Sal whiskey glass carried in holds.L during sip.1..3", () =>
         // (its top stays level in the room; src/scenes/table/level.ts), not a row of `every liquid`: its middle
         // is read there, and the row of `every liquid` is gone while the glass is carried.
         const liquidP = readCarriedLiquid("glass.Sal liquid");
-        // Pass 24 body + Pass 19 head (mouth 4 cm lower): sip lifts the glass +0.243..0.255 m.
+        // Pass 24 body + Pass 19 head + B893 rim-to-lips: sip lifts the glass well above rest.
         expect(glassP[1] - restP[1], `sip.${variant + 1}@${step} glass lifted`).toBeGreaterThan(0.22);
         expect(dist3(glassP, liquidP), `sip.${variant + 1}@${step} liquid inside glass`).toBeLessThan(0.03);
       }
 
-      // 3. Return to table on sip.1@45, sip.2@58, sip.3@32: glass back at exact table rest (0.00 mm)
+      // 3. Return to table on sip.1@45, sip.2@58, sip.3@44: glass back at exact table rest (0.00 mm)
       for (const [variant, backStep, totalSteps] of [
         [0, 45, 63],
         [1, 58, 75],
-        [2, 32, 46],
+        [2, 44, 58],
       ] as const) {
         world.men.Sal.action = "sip";
         world.men.Sal.variant = variant;
