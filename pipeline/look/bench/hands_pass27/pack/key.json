@@ -1,0 +1,252 @@
+{
+ "note": "left: a tile cut from a copy of the approved picture; right: the build at the same size. Nothing is written on a picture.",
+ "pictures": [
+  {
+   "file": "1.png",
+   "what": "at rest: the right hand where the game rests it (restPose), from the seat's place at 1.5x; the target is H5's right hand, which rests on a banded stack",
+   "left": {
+    "copyOf": "H5",
+    "box": [
+     1390,
+     1050,
+     2720,
+     1530
+    ],
+    "knuckles": [
+     1790,
+     1240
+    ]
+   },
+   "right": {
+    "frame": "pack_rest_film.png",
+    "tier": "film",
+    "box": [
+     1372,
+     575,
+     2702,
+     1055
+    ],
+    "camera": {
+     "place": [
+      0,
+      1.2,
+      0.9
+     ],
+     "aim": [
+      0,
+      0.8421380476513518,
+      0.44963547064806103
+     ],
+     "fov": 46.666666666666664
+    },
+    "knuckles": [
+     1772,
+     765
+    ],
+    "frameSha256": "217338fb6c70c601ce24c6eedf2fccf1f025f4e43e77d7cd6db70cd160943a0a",
+    "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+   },
+   "sha256": "eee2411524558d888f9cc03af87bc4d0dac3ab0e706f354b3ab98c4521980f5d"
+  },
+  {
+   "file": "2.png",
+   "what": "holding the two cards: the left hand in the card fan's grip with two cards, turned as H5's left hand is, from the seat's place at 1.5x; the cards are the bench's plain plates, not the table's printed cards; the target is H5's left hand, which holds five",
+   "left": {
+    "copyOf": "H5",
+    "box": [
+     0,
+     800,
+     1200,
+     1530
+    ],
+    "knuckles": [
+     660,
+     1140
+    ]
+   },
+   "right": {
+    "frame": "pack_play_film.png",
+    "tier": "film",
+    "box": [
+     167,
+     253,
+     1367,
+     983
+    ],
+    "camera": {
+     "place": [
+      0,
+      1.2,
+      0.9
+     ],
+     "aim": [
+      -0.03660629684958374,
+      0.8906728307478402,
+      0.4372406269442316
+     ],
+     "fov": 46.666666666666664
+    },
+    "knuckles": [
+     827,
+     593
+    ],
+    "frameSha256": "21258463169d22117834c2b01399cb29744fd454ec45f0a14d5d1107300fcb8f",
+    "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+   },
+   "sha256": "cbe0d4879c77b695b49bf0b313aa923a00bb3088d134298a29a979310b917898"
+  },
+  {
+   "file": "3.png",
+   "what": "a small disc between finger and thumb: the game's pinch holding the table's bottle cap (the table has no chip), where H3's pinch stands; the target is H3's pinch, which holds nothing",
+   "left": {
+    "copyOf": "H3",
+    "box": [
+     630,
+     380,
+     1050,
+     1240
+    ]
+   },
+   "right": {
+    "frame": "pack_studio_film.png",
+    "tier": "film",
+    "box": [
+     630,
+     380,
+     1050,
+     1240
+    ],
+    "camera": {
+     "place": [
+      0,
+      1.12,
+      1.2999999999999998
+     ],
+     "aim": [
+      0,
+      1.12,
+      -0.6
+     ],
+     "fov": 13.417210106897317
+    },
+    "knuckles": null,
+    "frameSha256": "f9d3dbbd6657d81029cee74f902766573ddb205f2068c0a761c2641d1e99a4e8",
+    "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+   },
+   "sha256": "d56ad13d8ebb75b26568c3035688d42559f383f216e9b7d27914e843a1cc9e0b"
+  },
+  {
+   "file": "4.png",
+   "what": "the fist on the felt: the right hand's knock (knockPose, knuckles on the felt), from the seat's place at 1.5x; no approved picture has a fist, the target is H5's right hand on the felt",
+   "left": {
+    "copyOf": "H5",
+    "box": [
+     1390,
+     1050,
+     2720,
+     1530
+    ],
+    "knuckles": [
+     1790,
+     1240
+    ]
+   },
+   "right": {
+    "frame": "pack_play_film.png",
+    "tier": "film",
+    "box": [
+     1382,
+     711,
+     2712,
+     1191
+    ],
+    "camera": {
+     "place": [
+      0,
+      1.2,
+      0.9
+     ],
+     "aim": [
+      -0.03660629684958374,
+      0.8906728307478402,
+      0.4372406269442316
+     ],
+     "fov": 46.666666666666664
+    },
+    "knuckles": [
+     1782,
+     901
+    ],
+    "frameSha256": "21258463169d22117834c2b01399cb29744fd454ec45f0a14d5d1107300fcb8f",
+    "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+   },
+   "sha256": "14da20f3831ca652f1bc222d2eab74a492f087aa1d224217b6f6266099cc850f"
+  },
+  {
+   "file": "5.png",
+   "what": "the open hand flat: palm to the viewer where H3 has it; the target is H3's open hand",
+   "left": {
+    "copyOf": "H3",
+    "box": [
+     90,
+     380,
+     650,
+     1240
+    ]
+   },
+   "right": {
+    "frame": "pack_studio_film.png",
+    "tier": "film",
+    "box": [
+     90,
+     380,
+     650,
+     1240
+    ],
+    "camera": {
+     "place": [
+      0,
+      1.12,
+      1.2999999999999998
+     ],
+     "aim": [
+      0,
+      1.12,
+      -0.6
+     ],
+     "fov": 13.417210106897317
+    },
+    "knuckles": null,
+    "frameSha256": "f9d3dbbd6657d81029cee74f902766573ddb205f2068c0a761c2641d1e99a4e8",
+    "commit": "3d639befd08368e54d3ccccd5fe5fb9dc2ee4b62"
+   },
+   "sha256": "fd56906e036c8d048d9a1605b8c94001579f640cc99ff561cca2d3e6eb2b5eb8"
+  },
+  {
+   "file": "6.png",
+   "what": "the rough tier from the seat: the whole frame (the fan held, the right hand on the banded stack) beside the whole of H5, both at half size",
+   "left": {
+    "copyOf": "H5",
+    "box": [
+     0,
+     0,
+     2720,
+     1530
+    ],
+    "scale": 0.5
+   },
+   "right": {
+    "frame": "seat_rough.png",
+    "tier": "rough",
+    "frameSize": [
+     2720,
+     1530
+    ],
+    "scale": 0.5,
+    "frameSha256": "f13f780a104057664981e21a922882c274b07091d2ca02bf7243f16629a8887e",
+    "commit": "a1e937b86d30b7fb771b882d979fd4fdb6071faf"
+   },
+   "sha256": "f35236d91c7cb1edc1be92aaf6aedce66ac08299b28a32400373a5f4fc435a00"
+  }
+ ]
+}
