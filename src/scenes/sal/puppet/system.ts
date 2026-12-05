@@ -10,6 +10,7 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { LINE } from "../../../talk/data";
+import { hasLineFile, sayLine } from "../../../talk/system";
 import { cardsOf, handOf } from "../../table/cards";
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
@@ -19,6 +20,56 @@ import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { respond, type Response } from "./respond";
 import { tidy3 } from "./vec";
+
+/** Reactive laugh rows a man may speak (one line per row so removing a row is a one-line change; B595). A row without a file on the join is never chosen. */
+export const REACTIVE_LAUGH_ROWS: Readonly<Record<ManName, readonly string[]>> = {
+  Sal: [
+    "F1.01", // shipped via D1.r01
+    "F1.02", // shipped via D1.r03
+    "F1.03",
+    "F1.04",
+    "F1.05",
+  ],
+  Vince: [
+    "F1.17", // shipped via D2.r04
+  ],
+  Donnie: [
+    "F1.31",
+    "F1.32",
+    "F1.33",
+    "F1.34",
+    "F1.35",
+  ],
+};
+
+const CUES_FOR_LAUGH_SOUND = (() => {
+  const out = new Map<string, string[]>();
+  for (const [id, row] of LINE) {
+    const soundId = (row as { sound_id?: string }).sound_id;
+    if (!soundId || row.kind !== "cue") continue;
+    const key = `${row.speaker}:${soundId}`;
+    const list = out.get(key) ?? [];
+    list.push(id);
+    out.set(key, list);
+  }
+  return out;
+})();
+
+/** Laugh rows for `man` that have a shipped voice file on this join vs those only planned. */
+export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; plannedOnly: string[] } => {
+  const shipped: string[] = [];
+  const plannedOnly: string[] = [];
+  for (const f1 of REACTIVE_LAUGH_ROWS[man]) {
+    if (hasLineFile(world, f1)) {
+      shipped.push(f1);
+      continue;
+    }
+    const cue = CUES_FOR_LAUGH_SOUND.get(`${man}:${f1}`)?.find((id) => hasLineFile(world, id));
+    if (cue) shipped.push(cue);
+    else plannedOnly.push(f1);
+  }
+  return { shipped, plannedOnly };
+};
 
 /** STAND-IN numbers of the men's own: how far the player's head or a hand goes in one puppet step before a man sees it move (metres), and how long that keeps his eyes (seconds). */
 const PLAYER_MOVES_M = 0.02;
@@ -279,7 +330,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.handR = tidy3(pose.handR);
   };
 
+  let lastLaughRow: string | null = null;
   const init = (world: World, ctx: Ctx): void => {
+    lastLaughRow = null;
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
@@ -423,8 +476,25 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
       if (cards) s.cards = cards;
     } else if (free && may?.action) {
-      start(s, may.action, may.args ?? [], T, world, ctx, k);
-      if (act && may.action === act.action) act.flag();
+      const fromAct = Boolean(act && may.action === act.action);
+      if (may.action === "laugh" && !fromAct) {
+        const lockout = ticksOf(ctx.config.talk.betweenCausesSeconds, ctx);
+        const lineBusy =
+          world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
+          world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
+        const pool = laughRowsFor(world, me).shipped;
+        const choices = pool.length >= 2 && lastLaughRow ? pool.filter((id) => id !== lastLaughRow) : pool;
+        const rowId = !lineBusy && choices.length > 0 ? choices[ctx.random.stream(`${ch.unit}.laugh`).int(choices.length)] : null;
+        if (rowId && sayLine(world, rowId)) {
+          lastLaughRow = rowId;
+          start(s, "laugh", may.args ?? [], T, world, ctx, k);
+        } else {
+          start(s, "lean back", ["pleased"], T, world, ctx, k);
+        }
+      } else {
+        start(s, may.action, may.args ?? [], T, world, ctx, k);
+        if (fromAct && act) act.flag();
+      }
       if (cards) s.cards = cards;
       if (may.look) look(s, may.look, T, s.actionUntil - T, world, ctx, k);
     } else if (cards && cards !== s.cards) {
