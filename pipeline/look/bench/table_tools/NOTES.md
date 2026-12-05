@@ -505,3 +505,33 @@ Code `b66c5249c1d1eb3fcba954e6415af59d948ccb9b`. Proofs in `pipeline/look/bench/
 - Still differs from V1: of my base only the right quarter shows beside the player's hand; the film tier's points
   stay under 200 (the brightest tenth 50 levels under V1's in red, 84 in green, 99 in blue); V1's base has one
   white patch about 20 px wide at the seat's size, mine separate points of 3 to 10 px.
+
+## Pass 30 (Dec 5, 2026): the bottle's glass over the whiskey, its heel and streaks (B598, 2); B617 (3) checked
+
+Code `6678d435de8f94d1b08429cb40594b8c9a45a782`. Proofs in `pipeline/look/bench/table_pass30/` (same views and boxes as pass 29).
+
+- What changed: the bottle's thin wall was a brown film (tint 0.85, 0.45, 0.26 at cover 0.4, never under 0.22);
+  it is the tumbler's kind of glass now (tint 1, 0.93, 0.86, cover 0.3, least 0.08), and its painted and thick
+  parts take 0.33 of a level top's light. The bottle's picture: a thick heel to 9 mm up (it was a grey band to
+  30 mm), 26 bent orange streaks and 9 white points round it, four soft upright streaks at the body's corners
+  and one on the neck. No shape, draw or triangle count changed.
+- A CORRECTION to the code commit's message: it says the heel band is "to 8 mm up (was a grey band to 21 mm)".
+  The picture's rows give 9 mm and 30 mm.
+- MEASURED at 2720x1530 from the seat, pass 29 -> pass 30, then V1: the label film (121,86,48) is not read
+  again; rough (123,87,48) -> (216,174,127), film now (214,172,125); V1 (214,163,113). The glass over the
+  whiskey with the hand behind it: rough (141,87,54) -> (144,97,65), film now (140,92,63); V1's, with the suit
+  behind it, (134,81,82): not the same thing behind, so no number of the film's going is read from it. The
+  heel's strip: mean rough (101,63,33) -> (114,73,38), film (90,56,29) -> (104,65,35), V1 (140,66,28);
+  brightest tenth rough (134,119,83) -> (179,121,80), film (135,116,82) -> (175,121,83), V1 (216,157,107);
+  pixels with red over 200 and green over 120: rough 0.3 -> 1.2 in 100, film 0.0 -> 1.0, V1 5.7; pixels with
+  every channel over 200: 0 in mine on both tiers, V1 0.7 in 100.
+- Still differs from V1: the heel's streaks are a fifth of V1's count of bright pixels and none reaches white;
+  my label is 9 to 14 levels paler in green and blue; the band under the cap reads (66,50,36) film where the
+  lead's reader read V1's as (58,27,41); the bottle's shape, cap, fill and label's slant are B598 (3), not
+  touched here.
+- B617 (3), MEASURED on a scratch merge (never pushed) of the join's `c655b79c` with my `b66c5249`, film tier,
+  1280x720, hand.before-draw frame 33. A pink point is a pixel with red over 200, red over green by more than
+  100 and blue over green by more than 10 (my earlier 177 and 41 were by another reading; by this one the kept
+  stills from before read 162 and 42). Lamp lit: the ashtray's close view 0, the bottle's close view 0. Lamp
+  out: 214 and 64 (left, as told). The rail's patch (the seat's view, x 739 to 808, y 430 to 450): (81,47,34)
+  with the neon, (72,45,30) without; before the light's mend (104,49,45) and (72,45,30).
