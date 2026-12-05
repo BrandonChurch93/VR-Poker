@@ -272,11 +272,21 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
     # 3. Bottom neck collar fade (keep clean neck rim below z = -152 mm)
     w_neck = _smooth01((S[:, 2] - (-165.0)) / 18.0)
 
-    # 4. Ear canal gentle blend (keep template ear geometry from collapsing)
-    in_ear = (np.abs(S[:, 0]) > 82.0) & (S[:, 1] > 55.0) & (S[:, 1] < 135.0) & (S[:, 2] > -55.0) & (S[:, 2] < 15.0)
-    w_ear = np.where(in_ear, 0.35, 1.0)
+    # 4. Ear shell protection: keep template's clean ear geometry (0 inside ear box, smooth 15 mm ramp outside)
+    dx_e = np.maximum(0.0, 82.0 - np.abs(S[:, 0]))
+    dy_e = np.maximum(0.0, np.maximum(52.0 - S[:, 1], S[:, 1] - 132.0))
+    dz_e = np.maximum(0.0, np.maximum(-55.0 - S[:, 2], S[:, 2] - 14.0))
+    d_ear = np.sqrt(dx_e * dx_e + dy_e * dy_e + dz_e * dz_e)
+    w_ear = _smooth01((d_ear - 4.0) / 16.0)
 
-    w_proj = w_eye * w_mouth * w_neck * w_ear
+    # 5. Nostril cavity protection: avoid snapping inner nostril roof/rim across concave cavities
+    dx_n = np.maximum(0.0, np.abs(S[:, 0]) - 15.0)
+    dz_n = np.maximum(0.0, np.abs(S[:, 2] - (-46.0)) - 5.5)
+    dy_n = np.maximum(0.0, S[:, 1] - (-34.0))
+    d_nostril = np.sqrt(dx_n * dx_n + dz_n * dz_n + dy_n * dy_n)
+    w_nostril = 0.15 + 0.85 * _smooth01((d_nostril - 2.0) / 8.0)
+
+    w_proj = w_eye * w_mouth * w_neck * w_ear * w_nostril
 
     P_new = P.copy()
     moves = np.zeros(len(skin_i), dtype=np.float64)
@@ -289,17 +299,17 @@ def fit_skin_to_target(P, polys, part_k, eyeC, target_mesh_path, landmarks_path=
         nrm = vn[vi]
         pv = Vector((float(p[0]), float(p[1]), float(p[2])))
         nv = Vector((float(nrm[0]), float(nrm[1]), float(nrm[2])))
-        # Raycast along +normal and -normal first for clean surface intersection without jumping across folds
+        # Raycast along +normal and -normal, rejecting back-facing interior walls (dot(hit_n, nrm) <= 0.25)
         best_hit = None
         best_dist = max_step_mm + 1.0
         for sgn in (1.0, -1.0):
-            loc, _n, _idx, dist = bvh.ray_cast(pv, nv * sgn, max_step_mm)
-            if loc is not None and dist < best_dist:
+            loc, hn, _idx, dist = bvh.ray_cast(pv, nv * sgn, max_step_mm)
+            if loc is not None and hn is not None and hn.dot(nv) > 0.25 and dist < best_dist:
                 best_dist = dist
                 best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
         if best_hit is None:
-            loc, _n, _idx, dist = bvh.find_nearest(pv, max_step_mm)
-            if loc is not None:
+            loc, hn, _idx, dist = bvh.find_nearest(pv, max_step_mm)
+            if loc is not None and (hn is None or hn.dot(nv) > 0.15):
                 best_hit = np.array([loc.x, loc.y, loc.z], dtype=np.float64)
         if best_hit is not None:
             delta = best_hit - p
