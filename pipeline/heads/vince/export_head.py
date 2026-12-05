@@ -562,7 +562,8 @@ def through_faces(H):
 
 # ---------------------------------------------------------------- pictures
 GROUND = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["groundRgb"]
-LAMP = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]["lamp"]
+PROOFS = json.load(open(os.path.join(HERE, "vince.json")))["proofs"]
+LAMP = PROOFS["lamp"]
 # for a pair against P2 only (B415): the lamp's share of its watts in a view from the side, set by measure_light_side.py
 LAMP_SIDE = json.load(open(os.path.join(HERE, "vince.json")))["proofs"].get("lampSide", {"wattsShare": 1.0})
 
@@ -697,6 +698,11 @@ def main():
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     objs = build_objects(H, NAMES)
+    # The wet dome over the iris mirrors the lit skin beside it as a brown patch on the iris (MEASURED by eye at 05876416).
+    # The page's coat mirrors lamps and the room's map only, never the head. So in the stills the head is left out of
+    # every mirror image (vince.json proofs.headMirrored false); it is lit and seen as before.
+    if not PROOFS.get("headMirrored", True):
+        objs["head"].visible_glossy = False
     bpy.ops.import_scene.gltf(filepath=body)
     mount = bpy.data.objects["vince_head_mount"]
     arm = bpy.data.objects["Armature"]
