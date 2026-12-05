@@ -1,0 +1,293 @@
+{
+ "id": "C2.05",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C2.m02",
+ "take": "rest.C2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[honest, then stern again] The felt was ruined in '74 — still.",
+ "scene": {
+  "file": "audio/voice/source/rest.C2.m02.take1.wav",
+  "start": 5.45,
+  "end": 8.75
+ },
+ "seconds": 3.3,
+ "words": {
+  "start": -0.81,
+  "end": 2.55
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.047
+  },
+  {
+   "c": "h",
+   "start": 0.047,
+   "end": 0.093
+  },
+  {
+   "c": "e",
+   "start": 0.093,
+   "end": 0.14
+  },
+  {
+   "c": " ",
+   "start": 0.14,
+   "end": 0.14
+  },
+  {
+   "c": "f",
+   "start": 0.14,
+   "end": 0.215
+  },
+  {
+   "c": "e",
+   "start": 0.215,
+   "end": 0.29
+  },
+  {
+   "c": "l",
+   "start": 0.29,
+   "end": 0.365
+  },
+  {
+   "c": "t",
+   "start": 0.365,
+   "end": 0.44
+  },
+  {
+   "c": " ",
+   "start": 0.44,
+   "end": 0.44
+  },
+  {
+   "c": "w",
+   "start": 0.44,
+   "end": 0.52
+  },
+  {
+   "c": "a",
+   "start": 0.52,
+   "end": 0.6
+  },
+  {
+   "c": "s",
+   "start": 0.6,
+   "end": 0.68
+  },
+  {
+   "c": " ",
+   "start": 0.68,
+   "end": 0.68
+  },
+  {
+   "c": "r",
+   "start": 0.68,
+   "end": 0.74
+  },
+  {
+   "c": "u",
+   "start": 0.74,
+   "end": 0.8
+  },
+  {
+   "c": "i",
+   "start": 0.8,
+   "end": 0.86
+  },
+  {
+   "c": "n",
+   "start": 0.86,
+   "end": 0.92
+  },
+  {
+   "c": "e",
+   "start": 0.92,
+   "end": 0.98
+  },
+  {
+   "c": "d",
+   "start": 0.98,
+   "end": 1.04
+  },
+  {
+   "c": " ",
+   "start": 1.04,
+   "end": 1.04
+  },
+  {
+   "c": "i",
+   "start": 1.04,
+   "end": 1.14
+  },
+  {
+   "c": "n",
+   "start": 1.14,
+   "end": 1.24
+  },
+  {
+   "c": " ",
+   "start": 1.24,
+   "end": 1.24
+  },
+  {
+   "c": "'",
+   "start": 1.24,
+   "end": 1.24
+  },
+  {
+   "c": "7",
+   "start": 1.24,
+   "end": 1.65
+  },
+  {
+   "c": "4",
+   "start": 1.65,
+   "end": 2.06
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.62
+  },
+  {
+   "c": "—",
+   "start": 2.06,
+   "end": 2.62
+  },
+  {
+   "c": " ",
+   "start": 2.06,
+   "end": 2.62
+  },
+  {
+   "c": "s",
+   "start": 2.62,
+   "end": 2.7
+  },
+  {
+   "c": "t",
+   "start": 2.7,
+   "end": 2.78
+  },
+  {
+   "c": "i",
+   "start": 2.78,
+   "end": 2.86
+  },
+  {
+   "c": "l",
+   "start": 2.86,
+   "end": 2.94
+  },
+  {
+   "c": "l",
+   "start": 2.94,
+   "end": 3.02
+  },
+  {
+   "c": ".",
+   "start": 3.02,
+   "end": 3.02
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.03,
+   "end": 0.14
+  },
+  {
+   "w": "felt",
+   "start": 0.14,
+   "end": 0.44
+  },
+  {
+   "w": "was",
+   "start": 0.44,
+   "end": 0.68
+  },
+  {
+   "w": "ruined",
+   "start": 0.68,
+   "end": 1.04
+  },
+  {
+   "w": "in",
+   "start": 1.04,
+   "end": 1.24
+  },
+  {
+   "w": "'74",
+   "start": 1.24,
+   "end": 2.06
+  },
+  {
+   "w": "still.",
+   "start": 2.62,
+   "end": 3.02
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "a04652eca3c600cf",
+  "sound": {
+   "from": 0.03,
+   "to": 3.18
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "The",
+    "by": 0.84,
+    "timing": -0.81,
+    "tool": 0.03
+   },
+   "end": {
+    "w": "felt",
+    "by": 0.85,
+    "timing": -0.41,
+    "tool": 0.44
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The",
+   "felt",
+   "was",
+   "ruined"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "The",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

@@ -49862,6 +49862,254 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 8:32 AM MT",
    "file": "out/work/sound/rest-cuts/A10.30.take1.remake/A10.30.wav"
+  },
+  "03a3de38ae35bb5f769b74d3add0dde99af7f2dbdb09352676eacb665580329f:small.en": {
+   "text": "Whoa, whoa! That's a table, not a bathtub! The felt's ruined. The felt was ruined in 74. Still.",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.63
+    },
+    {
+     "w": "whoa!",
+     "start": 0.66,
+     "end": 1.16,
+     "p": 0.884
+    },
+    {
+     "w": "That's",
+     "start": 1.3,
+     "end": 1.62,
+     "p": 0.987
+    },
+    {
+     "w": "a",
+     "start": 1.62,
+     "end": 1.8,
+     "p": 0.997
+    },
+    {
+     "w": "table,",
+     "start": 1.8,
+     "end": 2.18,
+     "p": 0.99
+    },
+    {
+     "w": "not",
+     "start": 2.32,
+     "end": 2.5,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 2.5,
+     "end": 2.7,
+     "p": 0.993
+    },
+    {
+     "w": "bathtub!",
+     "start": 2.7,
+     "end": 3.32,
+     "p": 0.987
+    },
+    {
+     "w": "The",
+     "start": 3.78,
+     "end": 3.94,
+     "p": 0.87
+    },
+    {
+     "w": "felt's",
+     "start": 3.94,
+     "end": 4.48,
+     "p": 0.697
+    },
+    {
+     "w": "ruined.",
+     "start": 4.48,
+     "end": 4.84,
+     "p": 0.999
+    },
+    {
+     "w": "The",
+     "start": 5.36,
+     "end": 5.58,
+     "p": 0.984
+    },
+    {
+     "w": "felt",
+     "start": 5.58,
+     "end": 5.92,
+     "p": 0.988
+    },
+    {
+     "w": "was",
+     "start": 5.92,
+     "end": 6.12,
+     "p": 0.996
+    },
+    {
+     "w": "ruined",
+     "start": 6.12,
+     "end": 6.48,
+     "p": 0.997
+    },
+    {
+     "w": "in",
+     "start": 6.48,
+     "end": 6.7,
+     "p": 0.996
+    },
+    {
+     "w": "74.",
+     "start": 6.7,
+     "end": 7.36,
+     "p": 0.207
+    },
+    {
+     "w": "Still.",
+     "start": 8.08,
+     "end": 8.48,
+     "p": 0.963
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:46 AM MT",
+   "file": "audio/voice/source/rest.C2.m02.take1.wav"
+  },
+  "c703ded7736d6300a76db91169eedfab94b7da0b7fdeb8a913d54f229b92ad7e:small.en": {
+   "text": "Whoa, whoa! That's a table, not a bathtub!",
+   "words": [
+    {
+     "w": "Whoa,",
+     "start": 0,
+     "end": 0.58,
+     "p": 0.681
+    },
+    {
+     "w": "whoa!",
+     "start": 0.64,
+     "end": 1.16,
+     "p": 0.908
+    },
+    {
+     "w": "That's",
+     "start": 1.32,
+     "end": 1.58,
+     "p": 0.989
+    },
+    {
+     "w": "a",
+     "start": 1.58,
+     "end": 1.8,
+     "p": 0.996
+    },
+    {
+     "w": "table,",
+     "start": 1.8,
+     "end": 2.2,
+     "p": 0.991
+    },
+    {
+     "w": "not",
+     "start": 2.32,
+     "end": 2.5,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 2.5,
+     "end": 2.68,
+     "p": 0.997
+    },
+    {
+     "w": "bathtub!",
+     "start": 2.68,
+     "end": 3.26,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:46 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C2.m02.take1/C2.03.wav"
+  },
+  "a8b1ecda2dc06f2e1d6f8f7afcbad06538d0c226584bb8b79048fef0a263d970:small.en": {
+   "text": "The felt's ruined.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.16,
+     "p": 0.819
+    },
+    {
+     "w": "felt's",
+     "start": 0.16,
+     "end": 0.76,
+     "p": 0.637
+    },
+    {
+     "w": "ruined.",
+     "start": 0.76,
+     "end": 1.04,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:46 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C2.m02.take1/C2.04.wav"
+  },
+  "a04652eca3c600cf429293da9acc5c7dcb23866cd22aebd4fd88d79e1ea146d4:small.en": {
+   "text": "The felt was ruined in 74, still.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.14,
+     "p": 0.905
+    },
+    {
+     "w": "felt",
+     "start": 0.14,
+     "end": 0.44,
+     "p": 0.548
+    },
+    {
+     "w": "was",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.997
+    },
+    {
+     "w": "ruined",
+     "start": 0.68,
+     "end": 1.04,
+     "p": 0.995
+    },
+    {
+     "w": "in",
+     "start": 1.04,
+     "end": 1.24,
+     "p": 0.992
+    },
+    {
+     "w": "74,",
+     "start": 1.24,
+     "end": 2.06,
+     "p": 0.309
+    },
+    {
+     "w": "still.",
+     "start": 2.62,
+     "end": 3.02,
+     "p": 0.939
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 8:46 AM MT",
+   "file": "out/work/sound/rest-cuts/rest.C2.m02.take1/C2.05.wav"
   }
  },
  "rows": {
@@ -69353,6 +69601,152 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 8:32 AM MT"
+  },
+  "C2.03": {
+   "id": "C2.03",
+   "piece": "rest.C2.m02",
+   "take": "rest.C2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "Whoa, whoa! That's a table, not a bathtub!",
+   "cut": {
+    "file": "audio/voice/source/rest.C2.m02.take1.wav",
+    "start": 0.01,
+    "end": 3.56
+   },
+   "sha256": "c703ded7736d6300",
+   "first": {
+    "model": "small.en",
+    "heard": "Whoa, whoa! That's a table, not a bathtub!",
+    "pass": true,
+    "want": [
+     "whoa",
+     "whoa",
+     "thats",
+     "a",
+     "table",
+     "not",
+     "a",
+     "bathtub"
+    ],
+    "got": [
+     "whoa",
+     "whoa",
+     "thats",
+     "a",
+     "table",
+     "not",
+     "a",
+     "bathtub"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:46 AM MT"
+  },
+  "C2.04": {
+   "id": "C2.04",
+   "piece": "rest.C2.m02",
+   "take": "rest.C2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The felt's ruined.",
+   "cut": {
+    "file": "audio/voice/source/rest.C2.m02.take1.wav",
+    "start": 3.77,
+    "end": 5.25
+   },
+   "sha256": "a8b1ecda2dc06f2e",
+   "first": {
+    "model": "small.en",
+    "heard": "The felt's ruined.",
+    "pass": true,
+    "want": [
+     "the",
+     "felts",
+     "ruined"
+    ],
+    "got": [
+     "the",
+     "felts",
+     "ruined"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:46 AM MT"
+  },
+  "C2.05": {
+   "id": "C2.05",
+   "piece": "rest.C2.m02",
+   "take": "rest.C2.m02.take1",
+   "kind": "line",
+   "alone": false,
+   "spoken": "The felt was ruined in '74 — still.",
+   "cut": {
+    "file": "audio/voice/source/rest.C2.m02.take1.wav",
+    "start": 5.45,
+    "end": 8.75
+   },
+   "sha256": "a04652eca3c600cf",
+   "first": {
+    "model": "small.en",
+    "heard": "The felt was ruined in 74, still.",
+    "pass": true,
+    "want": [
+     "the",
+     "felt",
+     "was",
+     "ruined",
+     "in",
+     "seventy",
+     "four",
+     "still"
+    ],
+    "got": [
+     "the",
+     "felt",
+     "was",
+     "ruined",
+     "in",
+     "seventy",
+     "four",
+     "still"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 8:46 AM MT"
   }
  }
 }

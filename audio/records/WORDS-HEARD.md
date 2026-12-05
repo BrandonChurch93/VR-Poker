@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 389 cut files heard; 366 pass (18 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
+Counts: 392 cut files heard; 369 pass (18 of them by the second hearing only); 0 a fault by both hearings; 4 a line voiced alone that both hear with the same other word; 25 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -61,7 +61,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (366)
+## Passed (369)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -157,6 +157,9 @@ None.
 | `C10.13` | rest.C10.m04 | That's you, Sal. | That's you, Sal. | not needed | passed |
 | `C12.04` | rest.C12.m02 | Don't worry about what's back there. | Don't worry about what's back there. | not needed | passed |
 | `C12.05` | rest.C12.m02 | I've never been back there. I've asked. | I've never been back there. I've asked. | not needed | passed |
+| `C2.03` | rest.C2.m02 | Whoa, whoa! That's a table, not a bathtub! | Whoa, whoa! That's a table, not a bathtub! | not needed | passed |
+| `C2.04` | rest.C2.m02 | The felt's ruined. | The felt's ruined. | not needed | passed |
+| `C2.05` | rest.C2.m02 | The felt was ruined in '74 — still. | The felt was ruined in 74, still. | not needed | passed |
 | `C3.07` | rest.C3.m02 | To the game. | to the game. | not needed | passed |
 | `C3.08` | rest.C3.m02 | To the game! | To the game! | not needed | passed |
 | `C3.09` | rest.C3.m02 | The game. | The Game. | not needed | passed |

@@ -12525,6 +12525,180 @@
     ]
    }
   },
+  "C2.03": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.03",
+     "seconds": 3.55,
+     "loop": null,
+     "lufs": -17.2,
+     "peakDb": -2.3,
+     "index": 0,
+     "id": "C2.03",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.03.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 3.43
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "Whoa,",
+      "start": 0.1,
+      "end": 0.381
+     },
+     {
+      "w": "whoa!",
+      "start": 0.602,
+      "end": 0.923
+     },
+     {
+      "w": "That's",
+      "start": 1.364,
+      "end": 1.544
+     },
+     {
+      "w": "a",
+      "start": 1.645,
+      "end": 1.665
+     },
+     {
+      "w": "table,",
+      "start": 1.785,
+      "end": 2.246
+     },
+     {
+      "w": "not",
+      "start": 2.367,
+      "end": 2.507
+     },
+     {
+      "w": "a",
+      "start": 2.587,
+      "end": 2.607
+     },
+     {
+      "w": "bathtub!",
+      "start": 2.728,
+      "end": 3.41
+     }
+    ]
+   }
+  },
+  "C2.04": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.04",
+     "seconds": 1.48,
+     "loop": null,
+     "lufs": -19.2,
+     "peakDb": -4.9,
+     "index": 0,
+     "id": "C2.04",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.04.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 1.36
+    },
+    "firstWordAfterSound": 0.031,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.061,
+      "end": 0.142
+     },
+     {
+      "w": "felt's",
+      "start": 0.304,
+      "end": 0.608
+     },
+     {
+      "w": "ruined.",
+      "start": 0.77,
+      "end": 1.257
+     }
+    ]
+   }
+  },
+  "C2.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C2.05",
+     "seconds": 3.3,
+     "loop": null,
+     "lufs": -18.2,
+     "peakDb": -2.5,
+     "index": 0,
+     "id": "C2.05",
+     "take": 1,
+     "source": "audio/voice/cuts/C2.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "placed by a second way: the word times of a hearing",
+    "by": "the word times of a speech-to-text hearing of the file (small.en)",
+    "sound": {
+     "from": 0.03,
+     "to": 3.18
+    },
+    "firstWordAfterSound": 0,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.03,
+      "end": 0.14
+     },
+     {
+      "w": "felt",
+      "start": 0.14,
+      "end": 0.44
+     },
+     {
+      "w": "was",
+      "start": 0.44,
+      "end": 0.68
+     },
+     {
+      "w": "ruined",
+      "start": 0.68,
+      "end": 1.04
+     },
+     {
+      "w": "in",
+      "start": 1.04,
+      "end": 1.24
+     },
+     {
+      "w": "'74",
+      "start": 1.24,
+      "end": 2.06
+     },
+     {
+      "w": "still.",
+      "start": 2.62,
+      "end": 3.02
+     }
+    ]
+   }
+  },
   "C2.10": {
    "kind": "line",
    "pieces": [
@@ -26498,6 +26672,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"You\" starts at 0.904 s, the file sounds from 0.03 s, 0.874 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C2.05",
+   "id": "C2.05",
+   "piece": "rest.C2.m02",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
    ]
   },
   {
@@ -64605,6 +64788,334 @@
       "timing": "public/audio/mp3/voice/B13.06.json"
      }
     }
+   },
+   {
+    "id": "C2.03",
+    "piece": "rest.C2.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.03.wav",
+    "gainDb": 0,
+    "seconds": 3.55,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.43
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "table,",
+       "by": 0.205,
+       "timing": 1.99,
+       "tool": 1.785
+      },
+      "end": {
+       "w": "whoa!",
+       "by": 0.107,
+       "timing": 1.03,
+       "tool": 0.923
+      }
+     },
+     "words": [
+      {
+       "w": "Whoa,",
+       "start": 0.1,
+       "end": 0.381
+      },
+      {
+       "w": "whoa!",
+       "start": 0.602,
+       "end": 0.923
+      },
+      {
+       "w": "That's",
+       "start": 1.364,
+       "end": 1.544
+      },
+      {
+       "w": "a",
+       "start": 1.645,
+       "end": 1.665
+      },
+      {
+       "w": "table,",
+       "start": 1.785,
+       "end": 2.246
+      },
+      {
+       "w": "not",
+       "start": 2.367,
+       "end": 2.507
+      },
+      {
+       "w": "a",
+       "start": 2.587,
+       "end": 2.607
+      },
+      {
+       "w": "bathtub!",
+       "start": 2.728,
+       "end": 3.41
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.03.ogg",
+      "bytes": 32474,
+      "sha256": "11e1fe8c294fe9a4",
+      "seconds": 3.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.550 s on disk against 3.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.3 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.2,
+      "timing": "public/audio/opus/voice/C2.03.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.03.mp3",
+      "bytes": 28820,
+      "sha256": "4d9f52b994bed6fb",
+      "seconds": 3.55,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 170400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.550 s on disk against 3.550 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -17.6,
+      "timing": "public/audio/mp3/voice/C2.03.json"
+     }
+    }
+   },
+   {
+    "id": "C2.04",
+    "piece": "rest.C2.m02",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.04.wav",
+    "gainDb": 0,
+    "seconds": 1.48,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came 2 words lay outside the file's sound",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.36
+     },
+     "firstWordAfterSound": 0.031,
+     "movedBy": {
+      "start": {
+       "w": "felt's",
+       "by": 0.394,
+       "timing": -0.09,
+       "tool": 0.304
+      },
+      "end": {
+       "w": "ruined.",
+       "by": 0.467,
+       "timing": 0.79,
+       "tool": 1.257
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.061,
+       "end": 0.142
+      },
+      {
+       "w": "felt's",
+       "start": 0.304,
+       "end": 0.608
+      },
+      {
+       "w": "ruined.",
+       "start": 0.77,
+       "end": 1.257
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.04.ogg",
+      "bytes": 13154,
+      "sha256": "c5586128fcc310f4",
+      "seconds": 1.48,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.9 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -19.2,
+      "timing": "public/audio/opus/voice/C2.04.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.04.mp3",
+      "bytes": 12308,
+      "sha256": "242bf2089e6198b7",
+      "seconds": 1.48,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 71040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.480 s on disk against 1.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.1 dB against -4.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -19.5,
+      "timing": "public/audio/mp3/voice/C2.04.json"
+     }
+    }
+   },
+   {
+    "id": "C2.05",
+    "piece": "rest.C2.m02",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/C2.05.wav",
+    "gainDb": 0,
+    "seconds": 3.3,
+    "timing": {
+     "passed": true,
+     "state": "placed by a second way: the word times of a hearing",
+     "by": "the word times of a speech-to-text hearing of the file (small.en)",
+     "why": "the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 3.18
+     },
+     "firstWordAfterSound": 0,
+     "secondWay": {
+      "model": "small.en",
+      "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT"
+     },
+     "movedBy": {
+      "start": {
+       "w": "The",
+       "by": 0.84,
+       "timing": -0.81,
+       "tool": 0.03
+      },
+      "end": {
+       "w": "felt",
+       "by": 0.85,
+       "timing": -0.41,
+       "tool": 0.44
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.03,
+       "end": 0.14
+      },
+      {
+       "w": "felt",
+       "start": 0.14,
+       "end": 0.44
+      },
+      {
+       "w": "was",
+       "start": 0.44,
+       "end": 0.68
+      },
+      {
+       "w": "ruined",
+       "start": 0.68,
+       "end": 1.04
+      },
+      {
+       "w": "in",
+       "start": 1.04,
+       "end": 1.24
+      },
+      {
+       "w": "'74",
+       "start": 1.24,
+       "end": 2.06
+      },
+      {
+       "w": "still.",
+       "start": 2.62,
+       "end": 3.02
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C2.05.ogg",
+      "bytes": 28927,
+      "sha256": "8a197d2dead6fd66",
+      "seconds": 3.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 158400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.300 s on disk against 3.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.5 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/opus/voice/C2.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C2.05.mp3",
+      "bytes": 26900,
+      "sha256": "77ef4e6d5cf18da9",
+      "seconds": 3.3,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 158400 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.300 s on disk against 3.300 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.2 dB against -2.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.4,
+      "timing": "public/audio/mp3/voice/C2.05.json"
+     }
+    },
+    "listenFirst": [
+     "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool placed 6 of 7 words; its 7 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
+    ]
    },
    {
     "id": "C2.10",
