@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 509 cut files heard; 480 pass (25 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
+Counts: 510 cut files heard; 481 pass (25 of them by the second hearing only); 0 a fault by both hearings; 5 a line voiced alone that both hear with the same other word; 32 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -69,7 +69,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (480)
+## Passed (481)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -529,6 +529,7 @@ None.
 | `F1.34` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
 | `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `G3.05` | rest9 | Like that. | Like that. | not needed | passed |
+| `G3.09` | rest9 | The head is not a backboard. | The head is not a backboard. | not needed | passed |
 | `G3.10` | rest9 | Recess is over. | Recess is over. | not needed | passed |
 | `G3.15` | rest9 | I'll hold on to that. | Oh, hold on to that. | I'll hold on to that. | passed |
 | `G4.09` | rest9 | I said I quit. | I said I quit. | not needed | passed |

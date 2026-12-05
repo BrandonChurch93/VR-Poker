@@ -62151,6 +62151,94 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:54 PM MT",
    "file": "out/work/sound/rest-cuts/B7.16.take1/B7.16.wav"
+  },
+  "bb6865f3b04609af6748129c11556eb7a898af8b14adb5fb19f482016028e1b2:small.en": {
+   "text": "The head is not a backboard.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.3,
+     "p": 0.804
+    },
+    {
+     "w": "head",
+     "start": 0.3,
+     "end": 0.68,
+     "p": 0.93
+    },
+    {
+     "w": "is",
+     "start": 0.68,
+     "end": 1.24,
+     "p": 0.98
+    },
+    {
+     "w": "not",
+     "start": 1.24,
+     "end": 1.66,
+     "p": 0.969
+    },
+    {
+     "w": "a",
+     "start": 1.66,
+     "end": 2,
+     "p": 0.999
+    },
+    {
+     "w": "backboard.",
+     "start": 2,
+     "end": 2.62,
+     "p": 0.883
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:56 PM MT",
+   "file": "audio/voice/source/G3.09.take1.wav"
+  },
+  "83f3f84b8738b94ee9c19d371bf166de59e58e43951a4ac0de6485c5c8de2728:small.en": {
+   "text": "The head is not a backboard.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.815
+    },
+    {
+     "w": "head",
+     "start": 0.22,
+     "end": 0.58,
+     "p": 0.959
+    },
+    {
+     "w": "is",
+     "start": 0.58,
+     "end": 1.16,
+     "p": 0.978
+    },
+    {
+     "w": "not",
+     "start": 1.16,
+     "end": 1.58,
+     "p": 0.971
+    },
+    {
+     "w": "a",
+     "start": 1.58,
+     "end": 1.92,
+     "p": 0.999
+    },
+    {
+     "w": "backboard.",
+     "start": 1.92,
+     "end": 2.54,
+     "p": 0.912
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:56 PM MT",
+   "file": "out/work/sound/rest-cuts/G3.09.take1/G3.09.wav"
   }
  },
  "rows": {
@@ -87590,6 +87678,54 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:54 PM MT"
+  },
+  "G3.09": {
+   "id": "G3.09",
+   "piece": "rest9",
+   "take": "G3.09.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "The head is not a backboard.",
+   "cut": {
+    "file": "audio/voice/source/G3.09.take1.wav",
+    "start": 0.08,
+    "end": 2.96
+   },
+   "sha256": "83f3f84b8738b94e",
+   "first": {
+    "model": "small.en",
+    "heard": "The head is not a backboard.",
+    "pass": true,
+    "want": [
+     "the",
+     "head",
+     "is",
+     "not",
+     "a",
+     "backboard"
+    ],
+    "got": [
+     "the",
+     "head",
+     "is",
+     "not",
+     "a",
+     "backboard"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:56 PM MT"
   }
  }
 }

@@ -1,0 +1,233 @@
+{
+ "id": "G3.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G3.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, dignified] The head is not a backboard.",
+ "scene": {
+  "file": "audio/voice/source/G3.09.take1.wav",
+  "start": 0.08,
+  "end": 2.96
+ },
+ "seconds": 2.88,
+ "words": {
+  "start": 0.08,
+  "end": 2.96
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "T",
+   "start": 0.101,
+   "end": 0.121
+  },
+  {
+   "c": "h",
+   "start": 0.121,
+   "end": 0.181
+  },
+  {
+   "c": "e",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.322
+  },
+  {
+   "c": "h",
+   "start": 0.322,
+   "end": 0.463
+  },
+  {
+   "c": "e",
+   "start": 0.463,
+   "end": 0.483
+  },
+  {
+   "c": "a",
+   "start": 0.483,
+   "end": 0.564
+  },
+  {
+   "c": "d",
+   "start": 0.564,
+   "end": 0.584
+  },
+  {
+   "c": " ",
+   "start": 0.584,
+   "end": 1.108
+  },
+  {
+   "c": "i",
+   "start": 1.108,
+   "end": 1.128
+  },
+  {
+   "c": "s",
+   "start": 1.128,
+   "end": 1.168
+  },
+  {
+   "c": " ",
+   "start": 1.168,
+   "end": 1.37
+  },
+  {
+   "c": "n",
+   "start": 1.37,
+   "end": 1.51
+  },
+  {
+   "c": "o",
+   "start": 1.51,
+   "end": 1.591
+  },
+  {
+   "c": "t",
+   "start": 1.591,
+   "end": 1.611
+  },
+  {
+   "c": " ",
+   "start": 1.611,
+   "end": 1.873
+  },
+  {
+   "c": "a",
+   "start": 1.873,
+   "end": 1.893
+  },
+  {
+   "c": " ",
+   "start": 1.893,
+   "end": 1.994
+  },
+  {
+   "c": "b",
+   "start": 1.994,
+   "end": 2.095
+  },
+  {
+   "c": "a",
+   "start": 2.095,
+   "end": 2.135
+  },
+  {
+   "c": "c",
+   "start": 2.135,
+   "end": 2.195
+  },
+  {
+   "c": "k",
+   "start": 2.195,
+   "end": 2.316
+  },
+  {
+   "c": "b",
+   "start": 2.316,
+   "end": 2.457
+  },
+  {
+   "c": "o",
+   "start": 2.457,
+   "end": 2.477
+  },
+  {
+   "c": "a",
+   "start": 2.477,
+   "end": 2.517
+  },
+  {
+   "c": "r",
+   "start": 2.517,
+   "end": 2.578
+  },
+  {
+   "c": "d",
+   "start": 2.578,
+   "end": 2.719
+  },
+  {
+   "c": ".",
+   "start": 2.719,
+   "end": 2.719
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.101,
+   "end": 0.201
+  },
+  {
+   "w": "head",
+   "start": 0.322,
+   "end": 0.584
+  },
+  {
+   "w": "is",
+   "start": 1.108,
+   "end": 1.168
+  },
+  {
+   "w": "not",
+   "start": 1.37,
+   "end": 1.611
+  },
+  {
+   "w": "a",
+   "start": 1.873,
+   "end": 1.893
+  },
+  {
+   "w": "backboard.",
+   "start": 1.994,
+   "end": 2.719
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "83f3f84b8738b94e",
+  "sound": {
+   "from": 0.03,
+   "to": 2.77
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "is",
+    "by": 0.068,
+    "timing": 1.04,
+    "tool": 1.108
+   },
+   "end": {
+    "w": "not",
+    "by": 0.149,
+    "timing": 1.76,
+    "tool": 1.611
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

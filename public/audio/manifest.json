@@ -29449,6 +29449,64 @@
     ]
    }
   },
+  "G3.09": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/G3.09",
+     "seconds": 2.88,
+     "loop": null,
+     "lufs": -21.1,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "G3.09",
+     "take": 1,
+     "source": "audio/voice/cuts/G3.09.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.77
+    },
+    "firstWordAfterSound": 0.071,
+    "words": [
+     {
+      "w": "The",
+      "start": 0.101,
+      "end": 0.201
+     },
+     {
+      "w": "head",
+      "start": 0.322,
+      "end": 0.584
+     },
+     {
+      "w": "is",
+      "start": 1.108,
+      "end": 1.168
+     },
+     {
+      "w": "not",
+      "start": 1.37,
+      "end": 1.611
+     },
+     {
+      "w": "a",
+      "start": 1.873,
+      "end": 1.893
+     },
+     {
+      "w": "backboard.",
+      "start": 1.994,
+      "end": 2.719
+     }
+    ]
+   }
+  },
   "G3.10": {
    "kind": "line",
    "pieces": [
@@ -103278,6 +103336,113 @@
       },
       "lufs": -21.2,
       "timing": "public/audio/mp3/voice/G3.05.json"
+     }
+    }
+   },
+   {
+    "id": "G3.09",
+    "piece": "G3.09",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/G3.09.wav",
+    "gainDb": 0,
+    "seconds": 2.88,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.77
+     },
+     "firstWordAfterSound": 0.071,
+     "movedBy": {
+      "start": {
+       "w": "is",
+       "by": 0.068,
+       "timing": 1.04,
+       "tool": 1.108
+      },
+      "end": {
+       "w": "not",
+       "by": 0.149,
+       "timing": 1.76,
+       "tool": 1.611
+      }
+     },
+     "words": [
+      {
+       "w": "The",
+       "start": 0.101,
+       "end": 0.201
+      },
+      {
+       "w": "head",
+       "start": 0.322,
+       "end": 0.584
+      },
+      {
+       "w": "is",
+       "start": 1.108,
+       "end": 1.168
+      },
+      {
+       "w": "not",
+       "start": 1.37,
+       "end": 1.611
+      },
+      {
+       "w": "a",
+       "start": 1.873,
+       "end": 1.893
+      },
+      {
+       "w": "backboard.",
+       "start": 1.994,
+       "end": 2.719
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/G3.09.ogg",
+      "bytes": 27070,
+      "sha256": "057245939116d64a",
+      "seconds": 2.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 138240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.880 s on disk against 2.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -21.1,
+      "timing": "public/audio/opus/voice/G3.09.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/G3.09.mp3",
+      "bytes": 23444,
+      "sha256": "6f330e6c1d62c91d",
+      "seconds": 2.88,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.3,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 138240 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.880 s on disk against 2.880 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.3 dB against -2.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -21.5,
+      "timing": "public/audio/mp3/voice/G3.09.json"
      }
     }
    },
