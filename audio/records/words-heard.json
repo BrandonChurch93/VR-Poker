@@ -58233,6 +58233,82 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 12:38 PM MT",
    "file": "out/work/sound/rest-cuts/H1.08.take1/H1.08.wav"
+  },
+  "7de11aa9910db9b011be17b64f7cddc4d7b7886a91159e82b6a5dbdf884b32eb:small.en": {
+   "text": "Look who found some money!",
+   "words": [
+    {
+     "w": "Look",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.827
+    },
+    {
+     "w": "who",
+     "start": 0.38,
+     "end": 0.66,
+     "p": 0.959
+    },
+    {
+     "w": "found",
+     "start": 0.66,
+     "end": 1.02,
+     "p": 0.989
+    },
+    {
+     "w": "some",
+     "start": 1.02,
+     "end": 1.34,
+     "p": 0.989
+    },
+    {
+     "w": "money!",
+     "start": 1.34,
+     "end": 1.7,
+     "p": 0.976
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:39 PM MT",
+   "file": "audio/voice/source/B12.22.take1.wav"
+  },
+  "2712d878545f8c64cc948dbbcce84982ca400ff6750845fb2bf6acf9a7f392b1:small.en": {
+   "text": "Look who found some money!",
+   "words": [
+    {
+     "w": "Look",
+     "start": 0,
+     "end": 0.34,
+     "p": 0.857
+    },
+    {
+     "w": "who",
+     "start": 0.34,
+     "end": 0.62,
+     "p": 0.972
+    },
+    {
+     "w": "found",
+     "start": 0.62,
+     "end": 1,
+     "p": 0.993
+    },
+    {
+     "w": "some",
+     "start": 1,
+     "end": 1.3,
+     "p": 0.992
+    },
+    {
+     "w": "money!",
+     "start": 1.3,
+     "end": 1.68,
+     "p": 0.985
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 12:40 PM MT",
+   "file": "out/work/sound/rest-cuts/B12.22.take1/B12.22.wav"
   }
  },
  "rows": {
@@ -81702,6 +81778,52 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 12:38 PM MT"
+  },
+  "B12.22": {
+   "id": "B12.22",
+   "piece": "rest9",
+   "take": "B12.22.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Look who found some money.",
+   "cut": {
+    "file": "audio/voice/source/B12.22.take1.wav",
+    "start": 0.03,
+    "end": 2.12
+   },
+   "sha256": "2712d878545f8c64",
+   "first": {
+    "model": "small.en",
+    "heard": "Look who found some money!",
+    "pass": true,
+    "want": [
+     "look",
+     "who",
+     "found",
+     "some",
+     "money"
+    ],
+    "got": [
+     "look",
+     "who",
+     "found",
+     "some",
+     "money"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 12:40 PM MT"
   }
  }
 }

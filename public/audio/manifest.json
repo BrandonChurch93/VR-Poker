@@ -13522,6 +13522,59 @@
     ]
    }
   },
+  "B12.22": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/B12.22",
+     "seconds": 2.09,
+     "loop": null,
+     "lufs": -17.8,
+     "peakDb": -2.6,
+     "index": 0,
+     "id": "B12.22",
+     "take": 1,
+     "source": "audio/voice/cuts/B12.22.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "within the tolerance as it came",
+    "by": "the service's letter times as they came",
+    "sound": {
+     "from": 0.03,
+     "to": 1.97
+    },
+    "firstWordAfterSound": 0.1,
+    "words": [
+     {
+      "w": "Look",
+      "start": 0.13,
+      "end": 0.37
+     },
+     {
+      "w": "who",
+      "start": 0.45,
+      "end": 0.61
+     },
+     {
+      "w": "found",
+      "start": 0.77,
+      "end": 1.01
+     },
+     {
+      "w": "some",
+      "start": 1.09,
+      "end": 1.33
+     },
+     {
+      "w": "money.",
+      "start": 1.41,
+      "end": 1.89
+     }
+    ]
+   }
+  },
   "B13.05": {
    "kind": "line",
    "pieces": [
@@ -71091,6 +71144,94 @@
     "listenFirst": [
      "the words were placed by a second way, a hearing's word times (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT): the tool is not sure of \"guy.\" (score 0.001, at 2.539 to 2.599 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT). The words are the hearing's, not the forced aligner's; each word's letters are spread evenly over the word. UNKNOWN to the build whether a mouth or a caption moved by these times lies on the words"
     ]
+   },
+   {
+    "id": "B12.22",
+    "piece": "B12.22",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/B12.22.wav",
+    "gainDb": 0,
+    "seconds": 2.09,
+    "timing": {
+     "passed": true,
+     "state": "within the tolerance as it came",
+     "by": "the service's letter times as they came",
+     "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.97
+     },
+     "firstWordAfterSound": 0.1,
+     "words": [
+      {
+       "w": "Look",
+       "start": 0.13,
+       "end": 0.37
+      },
+      {
+       "w": "who",
+       "start": 0.45,
+       "end": 0.61
+      },
+      {
+       "w": "found",
+       "start": 0.77,
+       "end": 1.01
+      },
+      {
+       "w": "some",
+       "start": 1.09,
+       "end": 1.33
+      },
+      {
+       "w": "money.",
+       "start": 1.41,
+       "end": 1.89
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/B12.22.ogg",
+      "bytes": 18948,
+      "sha256": "ab6ea2cd2da08d63",
+      "seconds": 2.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 100320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.090 s on disk against 2.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -17.8,
+      "timing": "public/audio/opus/voice/B12.22.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/B12.22.mp3",
+      "bytes": 17300,
+      "sha256": "7301bc526e42cd7a",
+      "seconds": 2.09,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 100320 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.090 s on disk against 2.090 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.4 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.4 dB)"
+       ]
+      },
+      "lufs": -18.1,
+      "timing": "public/audio/mp3/voice/B12.22.json"
+     }
+    }
    },
    {
     "id": "B13.05",
