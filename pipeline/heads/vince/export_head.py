@@ -181,6 +181,43 @@ def pick_mesh():
     return V, P
 
 
+# The lower lid's lip (lead's B731 (2)). The lid is a sheet with a front and a lining and a narrow lip between them that faces
+# up. A smooth normal at the lid's edge is the mean of the front's and the lip's, so the edge is shaded as a little floor:
+# under a lamp from above it is the lightest thing on the face, a light rim under the eye (MEASURED Dec 5 in the game's
+# scene from the seat at 3x: the rim stays with the eyeball made black, so it is the lid and not the white). F2's lower lid
+# has no such floor: its skin rolls to the eye and ends in a soft dark line. So the points of the lip and of the edge are
+# given the normal the lid's FRONT has there, which is the way straight out from the eyeball's middle; the points
+# themselves do not move, and no shape changes. A point is turned by how far its own normal is from that way.
+# The lining (the side that faces the eyeball, never seen from outside) is left as it is, and so is the inner corner, where the
+# sheet turns on itself: turned there, the corner's small triangles drew as light jags on the white in the front still.
+LIP = {"withinMm": 5.5, "belowMm": [2.0, 22.0], "acrossMm": 31.0, "fromShare": 0.2, "toShare": 0.8, "liningShare": [-0.9, -0.4], "noseSideMm": [15.0, 19.0]}
+LIP_TURNED = {}
+
+
+def lid_lip_normals(head, H):
+    me = head.data
+    n0 = np.zeros(len(me.vertices) * 3, dtype=np.float32); me.vertices.foreach_get("normal", n0); n0 = n0.reshape(-1, 3).astype(float)
+    P = np.asarray(H["verts"], float); n1 = n0.copy(); out = {}
+    for side, e in GEO["eyes"].items():
+        v = P - np.array(e["c"]); d = np.linalg.norm(v, axis=1); rad = v / np.maximum(d, 1e-9)[:, None]
+        zone = (H["part"] == "skin") & (d < e["r"] + LIP["withinMm"] * 1e-3) & (v[:, 2] < -LIP["belowMm"][0] * 1e-3) & (v[:, 2] > -LIP["belowMm"][1] * 1e-3) \
+            & (v[:, 1] < 0) & (np.abs(v[:, 0]) < LIP["acrossMm"] * 1e-3)
+        t = np.clip(((n0 * rad).sum(1) - LIP["fromShare"]) / (LIP["toShare"] - LIP["fromShare"]), 0, 1)
+        dot = (n0 * rad).sum(1)
+        u = np.clip((dot - LIP["liningShare"][0]) / (LIP["liningShare"][1] - LIP["liningShare"][0]), 0, 1)
+        nose = -np.sign(e["c"][0]) * v[:, 0] * 1e3
+        q = np.clip((nose - LIP["noseSideMm"][0]) / (LIP["noseSideMm"][1] - LIP["noseSideMm"][0]), 0, 1)
+        w = np.where(zone, (1 - t * t * (3 - 2 * t)) * (u * u * (3 - 2 * u)) * (1 - q * q * (3 - 2 * q)), 0.0)
+        m = n1 * (1 - w)[:, None] + rad * w[:, None]
+        n1 = m / np.maximum(np.linalg.norm(m, axis=1), 1e-9)[:, None]
+        k = w > 0.02
+        ang = np.degrees(np.arccos(np.clip((n1[k] * n0[k]).sum(1), -1, 1)))
+        out[side] = {"pointsTurned": int(k.sum()), "medianDeg": round(float(np.median(ang)), 1) if k.any() else 0.0, "mostDeg": round(float(ang.max()), 1) if k.any() else 0.0,
+                     "upShareBefore": round(float(n0[k, 2].mean()), 3) if k.any() else 0.0, "upShareAfter": round(float(n1[k, 2].mean()), 3) if k.any() else 0.0}
+    me.normals_split_custom_set_from_vertices([tuple(float(x) for x in n) for n in n1])
+    return out
+
+
 # The neck's lower end is an open ring (74 edges on the film head, 67 on the rough one). With the skin one-sided the
 # collar must cover it from every place, and it does not: MEASURED in the game's scene (whole-game e6807c57) with the head
 # and the neck's bones turned back 14 + 8 degrees at the laugh, from [-0.3, 1.05, 1.0] the ring's front edge stands clear
@@ -238,6 +275,7 @@ def build_objects(H, names, ball_rings=10, one_draw=False):
                           [1 if hairy[p[0]] else 2 if browy[p[0]] else 0 for p in H["polys"]])
         # the brow's own material has no colour picture, so its points drop the headroom the skin's colour picture carries
         colour[browy] /= json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sculpt.json")))["maps"]["colour"].get("headroom", 1.0)
+    LIP_TURNED.clear(); LIP_TURNED.update(lid_lip_normals(head, H))
     uvl = head.data.uv_layers.new(name="UVMap")
     li = np.zeros(len(head.data.loops), dtype=np.int32); head.data.loops.foreach_get("vertex_index", li)
     uvl.data.foreach_set("uv", uv[li].astype(np.float32).ravel())
@@ -843,7 +881,9 @@ def main():
         rec["throughFacesRough"] = through_faces(R)
         lap("rough: drawn out and counted")
         # the toothpick rides the same lip place on the rough head
+        rec["lowerLidLipNormals"] = {"film": dict(LIP_TURNED), "settings": LIP}
         rec["rough"] = export(R, NAMES, rough, 5, one_draw=True)
+        rec["lowerLidLipNormals"]["rough"] = dict(LIP_TURNED)
         rec["roughHairOnTheSkinsMargin"] = dict(margin())
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
         rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
