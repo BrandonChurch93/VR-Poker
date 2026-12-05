@@ -74,8 +74,12 @@ export const lateOfList = (list) => {
 
 const commas = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const quoted = (ids) => `[${ids.map((i) => `"${i}"`).join(", ")}]`;
-// The passed rows with no word that tests/talk.wordtimes.test.ts names: a fifth one is not a number to write again.
-const NO_WORD = ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04"];
+// The passed rows with no word that tests/talk.wordtimes.test.ts names. The five of before the rows of F1 were made
+// alone; a row of pipeline/sound/rest/first.json that is kept (a wordless sound of the script, the lead's mails B582
+// and B591) joins them by its id. Any other row with no word is not a number to write again.
+export const NO_WORD = ["C6.21", "D1.r01", "D1.r03", "D2.r01", "D2.r04"];
+/** The passed rows with no word that may not be written: neither one of the five nor a row of `first` (ids). Pure. */
+export const noWordStrangers = (passedWithNoWord, first = []) => [...passedWithNoWord.filter((id) => !NO_WORD.includes(id) && !first.includes(id)), ...NO_WORD.filter((id) => !passedWithNoWord.includes(id)).map((id) => `${id} (gone)`)];
 
 /**
  * The pinned numbers written into the text of the two tests: each pattern must stand exactly once, and only its
@@ -91,7 +95,8 @@ export const writePins = (wordText, listText, n) => {
   const np = n.notPassed;
   let w = wordText;
   w = once(w, /reads the timing of the \d+ voice rows and keeps the \d+ spoken lines that passed; \d+ did not pass/, `reads the timing of the ${n.rows} voice rows and keeps the ${n.kept} spoken lines that passed; ${np.length} did not pass`, "the title");
-  w = once(w, /\/\/ \d+ rows passed\. Five of them/, `// ${n.passed} rows passed. Five of them`, "the comment of the rows passed");
+  w = once(w, /\/\/ \d+ rows passed\. \d+ of them have no word to time:/, `// ${n.passed} rows passed. ${(n.passedWithNoWord ?? NO_WORD).length} of them have no word to time:`, "the comment of the rows passed");
+  if (n.noWordKinds) w = once(w, /(\.map\(\(\[id\]\) => `\$\{id\} \$\{LINE\.get\(id\)!\.kind\}`\)\.sort\(\)\)\.toEqual\()\[[^\]]*\](\);)/, `$1${quoted(n.noWordKinds)}$2`, "the passed rows with no word");
   w = once(w, /\(its caption is shared out by characters\)\. \d+ are kept\./, `(its caption is shared out by characters). ${n.kept} are kept.`, "the comment of the rows kept");
   w = once(w, /expect\(passed\.length\)\.toBe\(\d+\);/, `expect(passed.length).toBe(${n.passed});`, "passed");
   w = once(w, /expect\(read\)\.toEqual\(\{ rows: \d+, kept: \d+ \}\);/, `expect(read).toEqual({ rows: ${n.rows}, kept: ${n.kept} });`, "rows and kept");
@@ -121,6 +126,7 @@ export const pinsLine = (a, b, lengths, cause) => {
   num("passed", a.passed, b.passed);
   num("kept", a.kept, b.kept);
   if (a.notPassed.join(" ") !== b.notPassed.join(" ")) moved.push(`not passed [${a.notPassed.join(" ")}] -> [${b.notPassed.join(" ")}]`);
+  if (a.passedWithNoWord && b.passedWithNoWord && a.passedWithNoWord.join(" ") !== b.passedWithNoWord.join(" ")) moved.push(`passed with no word [${a.passedWithNoWord.join(" ")}] -> [${b.passedWithNoWord.join(" ")}]`);
   num("late first words", a.late, b.late);
   num("late among the passed", a.latePassed, b.latePassed);
   num("seed 2's last tick", a.tick, b.tick);
@@ -149,7 +155,11 @@ if (isMain) {
     if (nightNow.fault) { console.error(nightNow.fault); process.exit(3); }
     const a = pinsOf(listBefore, nightBefore);
     const b = pinsOf(listNow, nightNow);
-    if (b.passedWithNoWord.join(" ") !== NO_WORD.join(" ")) { console.error(`The passed rows with no word are not the five the test names (${b.passedWithNoWord.join(" ")}): that is not a number to write again. Nothing written.`); process.exit(4); }
+    const firstIds = read("pipeline/sound/rest/first.json").rows.map((r) => r.id);
+    const strangers = noWordStrangers(b.passedWithNoWord, firstIds);
+    if (strangers.length) { console.error(`The passed rows with no word are not the five the test names and rows of pipeline/sound/rest/first.json (${strangers.join(" ")}): that is not a number to write again. Nothing written.`); process.exit(4); }
+    const kindOf = new Map(lines.map((l) => [l.id, l.kind]));
+    b.noWordKinds = b.passedWithNoWord.map((id) => `${id} ${kindOf.get(id)}`).sort();
     let texts;
     try { texts = writePins(fs.readFileSync(path.join(root, WORD_TEST), "utf8"), fs.readFileSync(path.join(root, LIST_TEST), "utf8"), b); } catch (e) { console.error(`${e.message}. Nothing written.`); process.exit(5); }
     fs.writeFileSync(path.join(root, WORD_TEST), texts.wordText);

@@ -1,0 +1,292 @@
+{
+ "id": "F1.33",
+ "speaker": "Donnie",
+ "kind": "sound",
+ "piece": "F1.33",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "F1.33.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!",
+ "scene": {
+  "file": "audio/voice/source/F1.33.take1.wav",
+  "start": 0,
+  "end": 7.93
+ },
+ "seconds": 7.93,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 5.19,
+   "end": 5.2
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "noWord": {
+  "rule": "the lead's mails B582 (1) and B591, Dec 5, 2026",
+  "bursts": {
+   "count": 2,
+   "lengths": [
+    7.32,
+    0.06
+   ],
+   "gaps": [
+    0.18
+   ],
+   "widest": 0.18,
+   "apart": false
+  },
+  "listenFirst": "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 2 bursts of 7.32, 0.06 s, gaps of 0.18 s (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
+ },
+ "pulses": [
+  {
+   "start": 0.23,
+   "peak": 0.26,
+   "end": 0.29,
+   "level": -30.5,
+   "underLoudest": 22
+  },
+  {
+   "start": 0.32,
+   "peak": 0.39,
+   "end": 0.44,
+   "level": -10.8,
+   "underLoudest": 2.3
+  },
+  {
+   "start": 0.51,
+   "peak": 0.57,
+   "end": 0.64,
+   "level": -10.9,
+   "underLoudest": 2.4
+  },
+  {
+   "start": 0.74,
+   "peak": 0.82,
+   "end": 0.86,
+   "level": -12,
+   "underLoudest": 3.5
+  },
+  {
+   "start": 0.96,
+   "peak": 1.05,
+   "end": 1.08,
+   "level": -14.9,
+   "underLoudest": 6.4
+  },
+  {
+   "start": 1.18,
+   "peak": 1.36,
+   "end": 1.4,
+   "level": -18.5,
+   "underLoudest": 10
+  },
+  {
+   "start": 1.42,
+   "peak": 1.56,
+   "end": 1.71,
+   "level": -9.4,
+   "underLoudest": 0.9
+  },
+  {
+   "start": 1.71,
+   "peak": 1.76,
+   "end": 1.94,
+   "level": -12.1,
+   "underLoudest": 3.6
+  },
+  {
+   "start": 1.97,
+   "peak": 2.03,
+   "end": 2.11,
+   "level": -12.2,
+   "underLoudest": 3.7
+  },
+  {
+   "start": 2.21,
+   "peak": 2.3,
+   "end": 2.34,
+   "level": -11.1,
+   "underLoudest": 2.6
+  },
+  {
+   "start": 2.41,
+   "peak": 2.55,
+   "end": 2.58,
+   "level": -20.8,
+   "underLoudest": 12.3
+  },
+  {
+   "start": 2.59,
+   "peak": 2.7,
+   "end": 2.89,
+   "level": -9,
+   "underLoudest": 0.5
+  },
+  {
+   "start": 2.89,
+   "peak": 2.95,
+   "end": 3.08,
+   "level": -8.5,
+   "underLoudest": 0
+  },
+  {
+   "start": 3.16,
+   "peak": 3.26,
+   "end": 3.31,
+   "level": -12.5,
+   "underLoudest": 4
+  },
+  {
+   "start": 3.4,
+   "peak": 3.52,
+   "end": 3.55,
+   "level": -13.3,
+   "underLoudest": 4.8
+  },
+  {
+   "start": 3.63,
+   "peak": 3.82,
+   "end": 3.84,
+   "level": -21.7,
+   "underLoudest": 13.2
+  },
+  {
+   "start": 3.86,
+   "peak": 4.03,
+   "end": 4.12,
+   "level": -9.3,
+   "underLoudest": 0.8
+  },
+  {
+   "start": 4.12,
+   "peak": 4.24,
+   "end": 4.42,
+   "level": -10.1,
+   "underLoudest": 1.6
+  },
+  {
+   "start": 4.43,
+   "peak": 4.49,
+   "end": 4.58,
+   "level": -11.9,
+   "underLoudest": 3.4
+  },
+  {
+   "start": 4.68,
+   "peak": 4.79,
+   "end": 4.83,
+   "level": -16,
+   "underLoudest": 7.5
+  },
+  {
+   "start": 4.9,
+   "peak": 5.08,
+   "end": 5.11,
+   "level": -22.7,
+   "underLoudest": 14.2
+  },
+  {
+   "start": 5.13,
+   "peak": 5.3,
+   "end": 5.45,
+   "level": -9.4,
+   "underLoudest": 0.9
+  },
+  {
+   "start": 5.45,
+   "peak": 5.51,
+   "end": 5.69,
+   "level": -9.9,
+   "underLoudest": 1.4
+  },
+  {
+   "start": 5.71,
+   "peak": 5.76,
+   "end": 5.86,
+   "level": -10,
+   "underLoudest": 1.5
+  },
+  {
+   "start": 5.95,
+   "peak": 6.06,
+   "end": 6.1,
+   "level": -12.3,
+   "underLoudest": 3.8
+  },
+  {
+   "start": 6.19,
+   "peak": 6.3,
+   "end": 6.34,
+   "level": -13.7,
+   "underLoudest": 5.2
+  },
+  {
+   "start": 6.43,
+   "peak": 6.55,
+   "end": 6.58,
+   "level": -13.8,
+   "underLoudest": 5.3
+  },
+  {
+   "start": 6.68,
+   "peak": 6.79,
+   "end": 6.83,
+   "level": -14.1,
+   "underLoudest": 5.6
+  },
+  {
+   "start": 6.93,
+   "peak": 7.05,
+   "end": 7.08,
+   "level": -15.4,
+   "underLoudest": 6.9
+  },
+  {
+   "start": 7.2,
+   "peak": 7.3,
+   "end": 7.32,
+   "level": -17.9,
+   "underLoudest": 9.4
+  },
+  {
+   "start": 7.47,
+   "peak": 7.53,
+   "end": 7.56,
+   "level": -19.3,
+   "underLoudest": 10.8
+  },
+  {
+   "start": 7.74,
+   "peak": 7.78,
+   "end": 7.8,
+   "level": -23.5,
+   "underLoudest": 15
+  }
+ ],
+ "pulsesBy": {
+  "how": "slices of 10 ms by RMS, evened over 3 slices; a slice sounds within 25 dB of the loudest; two tops are two pulses where the level between them falls 6 dB or more under the lower top (pipeline/sound/lib/laugh.mjs, laughPulses)",
+  "times": "seconds from the start of this file, to 10 ms: where the pulse starts, where it is loudest (peak), where it ends",
+  "level": "the pulse's loudest evened slice, RMS, in dB against full scale, read on the cut before the ship's level (the shipped file is lower by the ship's gain, the same for every pulse); underLoudest is how far that is under the loudest pulse of this file, and holds at any gain",
+  "note": "MEASURED from the cut. The row has no word, so this is what a face can wear (the lead's mail B511, Dec 5, 2026). Whether each pulse is heard as a beat of the laugh is UNKNOWN: nobody has heard it."
+ },
+ "wordTimes": [],
+ "timing": {
+  "passed": true,
+  "state": "no words",
+  "by": "nothing to time",
+  "why": "the row has no spoken word",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": null,
+  "cut": "ff4c45fc4483e329",
+  "sound": {
+   "from": 0,
+   "to": 7.81
+  },
+  "firstWordAfterSound": null
+ }
+}
