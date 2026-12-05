@@ -12,6 +12,7 @@ import { fanCardPose, rowCardPose, salFanHoldAt, salLaysCardsDown, spotOf } from
 import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
+import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
@@ -1142,51 +1143,51 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       return;
     }
     // Whole-game join: the table's draw loop (blender-table) and Sal's prop poses (scene-sal-body) meet here; both kept.
-    // Built Sal places his own fan of cards and his glass while he sips; the table draws them, and everything else, its own way.
+    // Built Sal places his own fan of cards; the table draws it, and everything else, its own way.
     const salPropPoses = new Map<string, Pose>();
     const builtSal = builtState().man;
     if (builtSal && world.men?.Sal && frame && Number.isFinite(frame.tick)) {
       const salFan = list
         .filter((t) => t && t.kind === "card" && t.data?.seat === "Sal" && spotOf(t) === "fan")
         .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
-      const salGlass = list.find((t) => t && t.id === "glass.Sal");
       const salLaysDown = salLaysCardsDown(world.men.Sal, frame.tick);
-      const wantGlassSip =
-        salGlass !== undefined &&
-        salGlass.where === "table" &&
-        salGlass.data.on === "felt" &&
-        tiltOf(salGlass) < 0.25 &&
-        world.men.Sal?.action === "sip";
-      const wantFanHold = salFan.length > 0 && !salLaysDown;
       if (salFan.length > 0 && salLaysDown) {
         salFan.forEach((t) => salPropPoses.set(t.id, rowCardPose("Sal", Number(t.data.slot), false)));
       }
-      if (wantFanHold || wantGlassSip) {
-        const shown = builtSal.drawAt(world, frame.tick);
-        const holdLNow = readHoldLPose(builtSal.body.holds.L);
-        if (wantFanHold) {
-          const hold = salFanHoldAt(holdLNow.p);
-          salFan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
-        }
-        if (wantGlassSip && salGlass) {
-          const clipSteps = builtSal.clips.get(shown.now.name)?.steps;
-          const sipRow = salSipGlassRow(shown.now, clipSteps);
-          if (sipRow && salHoldsGlassAt(shown.now, clipSteps)) {
-            let byClip = grabHoldCache.get(builtSal);
-            if (!byClip) grabHoldCache.set(builtSal, (byClip = new Map()));
-            let holdLAtGrab = byClip.get(shown.now.name);
-            if (!holdLAtGrab) {
-              builtSal.pose(shown.now.name, sipRow.grab);
-              builtSal.root.updateMatrixWorld(true);
-              holdLAtGrab = readHoldLPose(builtSal.body.holds.L);
-              byClip.set(shown.now.name, holdLAtGrab);
-              // Restore Sal's bones to the current frame's pose.
-              builtSal.drawAt(world, frame.tick);
-            }
-            salPropPoses.set(salGlass.id, salSipGlassPose(holdLNow, holdLAtGrab, { p: salGlass.p, q: salGlass.q }, TABLE.feltY));
-          }
-        }
+      if (salFan.length > 0 && !salLaysDown) {
+        builtSal.drawAt(world, frame.tick);
+        const hold = salFanHoldAt(readHoldLPose(builtSal.body.holds.L).p);
+        salFan.forEach((t, i) => salPropPoses.set(t.id, fanCardPose(hold, i, salFan.length)));
       }
+    }
+    // The men's glasses (B510: one glass at each place, the table's). One reading for the three men: while a man
+    // sips, his glass is carried from its rest by the turn and the move, since the step `grab`, of the hold of the
+    // hand that lifts it; each man's steps and hand are in his built/glass.json (Sal's own; src/scenes/men/holds.ts).
+    const carryGlass = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, hand: "L" | "R", rowOf: (now: HeldNow, clipSteps?: number) => GlassRow | null): void => {
+      const glass = list.find((t) => t && t.id === `glass.${name}`);
+      if (!man || !glass || !frame || !Number.isFinite(frame.tick) || world.men?.[name]?.action !== "sip") return;
+      if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
+      const now = man.drawAt(world as never, frame.tick).now;
+      const row = rowOf(now, man.clips.get(now.name)?.steps);
+      if (!row || now.step <= row.grab || now.step >= row.back) return;
+      const holdNow = readHoldLPose(man.body.holds[hand] as THREE.Object3D);
+      let byClip = grabHoldCache.get(man);
+      if (!byClip) grabHoldCache.set(man, (byClip = new Map()));
+      let holdAtGrab = byClip.get(now.name);
+      if (!holdAtGrab) {
+        man.pose(now.name, row.grab);
+        man.root.updateMatrixWorld(true);
+        holdAtGrab = readHoldLPose(man.body.holds[hand] as THREE.Object3D);
+        byClip.set(now.name, holdAtGrab);
+        // Put the man's bones back in this frame's pose.
+        man.drawAt(world as never, frame.tick);
+      }
+      salPropPoses.set(glass.id, salSipGlassPose(holdNow, holdAtGrab, { p: glass.p, q: glass.q }, TABLE.feltY));
+    };
+    carryGlass("Sal", builtSal as HeldBody | null, "L", salSipGlassRow);
+    for (const name of ["Vince", "Donnie"] as const) {
+      const held = heldBy(name);
+      if (held) carryGlass(name, held.man as unknown as HeldBody, held.glassHand, held.glassRow);
     }
     const roomFor = (kindName: string) => () => Math.max(defaultRoomFor(kindName), list.reduce((n, t) => n + (t?.kind === kindName ? 1 : 0), 0));
     // One copy of a bought thing (rulings B408 and B421, point 3): while the shop's scene is up it draws its
