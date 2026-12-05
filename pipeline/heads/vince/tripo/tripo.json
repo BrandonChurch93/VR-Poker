@@ -179,7 +179,19 @@
    920
   ],
   "lensMm": 110,
-  "sensorMm": 24
+  "sensorMm": 24,
+  "hair": {
+   "closePx": 2,
+   "v1Box": [
+    415,
+    405,
+    525,
+    437
+   ],
+   "v1BoxNote": "a box wholly on Vince's hair in a copy of V1 (2720 x 1530), picked by eye",
+   "v1Scale": 0.38,
+   "v1ScaleNote": "by eye: brow to chin 235 px in V1, about 624 px in the seat picture at 3x"
+  }
  },
  "fit": {
   "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
@@ -310,7 +322,8 @@
     "smallChart": 80,
     "smallChartRounds": 6,
     "normalFormat": "JPEG",
-    "normalJpegQuality": 95
+    "normalJpegQuality": 95,
+    "roughnessPicture": 512
    },
    "rough": {
     "picture": 1024,
@@ -321,7 +334,8 @@
     "unwrapSmoothings": 80,
     "smallChart": 80,
     "smallChartRounds": 6,
-    "normalFormat": "PNG"
+    "normalFormat": "PNG",
+    "roughnessPicture": 512
    }
   },
   "eyeFitKeepPercent": 90,
@@ -333,6 +347,21 @@
    0.0008
   ],
   "pressEvenings": 6,
-  "leastMoveStoredM": 0.0001
+  "leastMoveStoredM": 0.0001,
+  "hairRoughness": 0.4183,
+  "hairPiece": {
+   "note": "the hair builder's piece of Vince's hair (agent/head-donnie-hair; the set he sent at 1:43 PM MT, Dec 5: film 5,578 points / 10,973 triangles, rough 1,385 / 2,678, rims included), in the file's frame and units; never in git",
+   "film": {
+    "file": "vince_hair.film.npz",
+    "sha256": "a0e285b7308f4b8988e03d017f29aff192f8f0a58e5b6dd55385b156ac68314e"
+   },
+   "rough": {
+    "file": "vince_hair.rough.npz",
+    "sha256": "2b1628d17797ca3b752d4ae10c19813b05db0bfff3d02b7d3a7158976a2057ca"
+   },
+   "skinWithinM": 0.006,
+   "skinUnderAtTheEdgeM": 0.0005,
+   "deepFromM": 0.01
+  }
  }
 }

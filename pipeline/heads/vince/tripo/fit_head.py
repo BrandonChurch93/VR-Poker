@@ -8,7 +8,9 @@ the bend and their neighbours, the shapes carried as offsets through the bend's 
 his colour unchanged and a normal picture drawn by nearest places of his surface. The brow's own piece of the old
 head is left out (his brows are on his skin); the seams' copies come after the old points, whose order is kept.
 
-usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder]
+usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder] [--piece <folder>]
+With --piece the old head's hair shell is left out and the hair builder's piece of his hair (tripo.json fit.hairPiece,
+never in git) stands in its place, inside the head's one primitive and one atlas (lead's B1018).
 System Python: numpy, scipy, Pillow, xatlas. No Blender, no paid call. The file is never in git.
 """
 import hashlib, json, os, struct, sys, time, io
@@ -30,6 +32,9 @@ if os.environ.get("FIT_TRY"):                                           # a tria
             K[k__].update(v__)
         else:
             K[k__] = v__
+PIECE = None                                                            # the hair builder's piece, a folder outside the tree
+if "--piece" in sys.argv:
+    i__ = sys.argv.index("--piece"); PIECE = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
 SRC, OLD_FILM, OLD_ROUGH, STILL, OUT = sys.argv[1:6]
 CACHE = sys.argv[6] if len(sys.argv) > 6 else None
 os.makedirs(OUT, exist_ok=True)
@@ -255,6 +260,7 @@ REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to
 A_P = np.vstack([H_, neck_P]); A_N = np.vstack([Nh, neck_N]); A_C = np.vstack([C_all, neck_C]); A_K = np.r_[Kh, np.ones(len(neck_P), dtype=np.int8)]
 tree_A = cKDTree(A_P)
 not_eye = np.where(A_K != 5)[0]; tree_ne = cKDTree(A_P[not_eye])
+hair_places = np.where(A_K == 2)[0]; tree_hair = cKDTree(A_P[hair_places])
 lap(f"the neck: {len(neck_P)} places under the cut; " + REC["neck"]["how"])
 
 # ---- the eyeballs: by the lids' openings (the eye kind's patch), each in the middle of its own opening
@@ -466,6 +472,53 @@ def lay(Hd, name):
     return Y, J, out_kind, tg, rec
 
 
+def put_piece(Hd, Y, out_kind, tg, name):
+    """the hair builder's piece of his hair in the place of the old head's hair shell: the shell's points go, the piece's
+    come after the rest (no shape moves them); the skin is under his hair, or shows, by his surface's kind where it lies."""
+    HP = K["hairPiece"]; f = os.path.join(PIECE, HP[name]["file"])
+    assert sha(f) == HP[name]["sha256"], "not the piece named in tripo.json"
+    z = np.load(f); F = T["frame"]; s = F["metresAUnit"]
+    origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s])
+    co = (z["co"].astype(np.float64) - origin) * s; no = unit(z["no"].astype(np.float64)); ptri = z["tri"].astype(np.int64); puv = z["uv"].astype(np.float64)
+    part, st, tri = Hd["part"], Hd["st"].copy(), Hd["tri"]
+    Y = Y.copy(); out_kind = out_kind.copy()
+    sk = np.where((part == 0) & np.isin(st, (0, 3)))[0]
+    d, nb = tree_A.query(Y[sk]); n_ = A_N[nb]
+    on = Y[sk] + ((A_P[nb] - Y[sk]) * n_).sum(1)[:, None] * n_
+    near = d < HP["skinWithinM"]
+    under = (A_K[nb] == 2) & near
+    not_hair = np.where(A_K != 2)[0]
+    dd, _ = cKDTree(A_P[not_hair]).query(on[under])
+    dip = HP["skinUnderAtTheEdgeM"] + K["underHairDipM"] * np.clip(dd / K["underHairDipOverM"], 0, 1)
+    Y[sk[under]] = on[under] - n_[under] * dip[:, None]
+    shows_now = (st[sk] == 3) & ~under & near
+    Y[sk[shows_now]] = on[shows_now]
+    st[sk[under]] = 3; st[sk[shows_now]] = 0
+    out_kind[sk[near]] = A_K[nb[near]]
+    # skin deep under his hair (hairPiece.deepFromM in from the hair's edge; the piece's rim turns in 1.4 mm) is never seen under the piece: left out
+    deep = np.zeros(len(part), dtype=bool); deep[sk[under]] = dd >= HP["deepFromM"]
+    keep = part != 6
+    keep_t = keep[tri].all(1) & ~deep[tri].all(1)
+    usedp = np.zeros(len(part), dtype=bool); usedp[tri[keep_t]] = True
+    keep &= ~deep | usedp
+    re = -np.ones(len(part), dtype=np.int64); re[keep] = np.arange(int(keep.sum())); n0 = int(keep.sum())
+    tri2 = re[tri[keep_t]]
+    H2 = dict(Hd)
+    H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([Hd["N"][keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
+    H2["tri"] = np.vstack([tri2, ptri + n0]); H2["part"] = np.r_[part[keep], np.full(len(co), 6, dtype=part.dtype)]; H2["st"] = np.r_[st[keep], np.zeros(len(co), dtype=st.dtype)]
+    white = np.zeros((len(co), Hd["col"].shape[1]), dtype=Hd["col"].dtype); white[:] = np.iinfo(white.dtype).max if white.dtype.kind == "u" else 1.0
+    H2["col"] = np.vstack([Hd["col"][keep], white])
+    H2["pieceUV"] = np.vstack([np.full((n0, 2), np.nan), puv])
+    tg2 = []
+    for ix, d_ in tg:
+        m = re[ix] >= 0
+        tg2.append((re[ix][m], d_[m]))
+    rec = {"file": HP[name]["file"], "sha256": HP[name]["sha256"], "points": int(len(co)), "triangles": int(len(ptri)), "shellPointsLeftOut": int((part == 6).sum()), "shellTrianglesLeftOut": int((part[tri] == 6).any(1).sum()),
+           "skinPointsDeepUnderHisHairLeftOut": int((deep & ~keep).sum()), "skinTrianglesDeepUnderHisHairLeftOut": int((deep[tri].all(1)).sum()),
+           "skinPointsUnderHisHair": int(under.sum()), "skinPointsTheShellHidThatShowNow": int(shows_now.sum())}
+    return H2, np.vstack([Y[keep], co]), np.r_[out_kind[keep], np.full(len(co), 2, dtype=out_kind.dtype)], tg2, rec
+
+
 def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     spec = K["tiers"][name]
     part, st, tri = Hd["part"], Hd["st"], Hd["tri"]
@@ -495,6 +548,11 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     UA = np.array([[0, 0, -1], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [-1, 0, 0]], dtype=float)
     VA = np.array([[0, -1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, -1, 0]], dtype=float)
     label = np.argmax(fnS @ AX.T, axis=1)
+    # the hair's piece comes with its own flat laying: one chart of its own, never joined to another
+    pu = Hd.get("pieceUV")
+    piece_t = ~np.isnan(pu[used[Fc[:, 0]], 0]) if pu is not None else np.zeros(len(Fc), dtype=bool)
+    label[piece_t] = 6
+    UA = np.vstack([UA, [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0]])
     # which triangles meet at an edge
     ek = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1); et = np.tile(np.arange(len(Fw)), 3)
     o_ = np.lexsort((ek[:, 1], ek[:, 0])); ek, et = ek[o_], et[o_]
@@ -507,10 +565,10 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         return connected_components(g, directed=False)[1]
     for _ in range(spec["smallChartRounds"]):
         comp = charts_of(label); size = np.bincount(comp)
-        small = size[comp] < spec["smallChart"]
+        small = (size[comp] < spec["smallChart"]) & ~piece_t
         if not small.any():
             break
-        votes = np.zeros((len(Fw), 6))
+        votes = np.zeros((len(Fw), 7))
         for x_, y_ in ((ta, tb2), (tb2, ta)):
             np.add.at(votes, (x_, label[y_]), np.where(small[y_], 0.25, 1.0))
         votes[np.arange(len(Fw)), label] *= 0.5
@@ -524,6 +582,11 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     uv_in = np.c_[(Vs[px_] * UA[lab_c[cx]]).sum(1), (Vs[px_] * VA[lab_c[cx]]).sum(1)]
     # the old point each corner is: the chart's point takes the old point of the first corner that uses it
     old_of = np.zeros(len(uk), dtype=np.int64); old_of[Fx.reshape(-1)[::-1]] = Fc.reshape(-1)[::-1]
+    if piece_t.any():
+        pm = lab_c[cx] == 6; uvp = pu[used[old_of[pm]]]
+        a3 = 0.5 * np.linalg.norm(np.cross(Vs[Fw[piece_t][:, 1]] - Vs[Fw[piece_t][:, 0]], Vs[Fw[piece_t][:, 2]] - Vs[Fw[piece_t][:, 0]]), axis=1).sum()
+        q = pu[used[Fc[piece_t]]]; a2 = 0.5 * np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1])).sum()
+        uv_in[pm] = uvp * np.sqrt(a3 / a2)
     atlas = xatlas.Atlas(); atlas.add_mesh(Vs[px_].astype(np.float32), Fx.astype(np.uint32), uvs=uv_in.astype(np.float32))
     co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
     po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
@@ -589,11 +652,22 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     eye_t = (A_K[near] == 5).any(1) | hidden
     d2, n2 = tree_ne.query(place[eye_t], k=3, workers=-1)
     near[eye_t] = not_eye[n2]; dist[eye_t] = d2
+    if pu is not None:                                                  # the piece's texels take his hair's places only
+        ptx = ~np.isnan(pu[src_of[tv[:, 0]], 0])
+        d3, n3 = tree_hair.query(place[ptx], k=3, workers=-1)
+        near[ptx] = hair_places[n3]; dist[ptx] = d3
     wt = 1.0 / np.maximum(dist, 1e-7); wt /= wt.sum(1, keepdims=True)
     pic = np.zeros((S, S, 3), dtype=np.float32); done = np.zeros((S, S), dtype=bool)
+    # the roughness picture: his hair's own number where a texel lies on his hair, the clay's elsewhere
+    S3 = spec["roughnessPicture"]
+    rpic = np.full((S, S), T["roughness"], dtype=np.float32); rpic[ys, xs] = np.where(A_K[near[:, 0]] == 2, K["hairRoughness"], T["roughness"])
     pic[ys, xs] = (A_C[near] * wt[:, :, None]).sum(1); done[ys, xs] = True
     _, (iy, ix) = ndimage.distance_transform_edt(~done, return_indices=True)
     pic = pic[iy, ix]
+    rpic = rpic[iy, ix]; rpic[S - pa:, S - pa:] = T["roughness"]
+    k3 = S // S3; rsmall = rpic.reshape(S3, k3, S3, k3).mean(axis=(1, 3))
+    r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255; r8[:, :, 1] = np.clip(rsmall * 255 + 0.5, 0, 255).astype(np.uint8)
+    rb_ = io.BytesIO(); Image.fromarray(r8).save(rb_, format="PNG", optimize=True)
     pic[S - pa:, S - pa:] = 255.0                                       # the mouth's parts carry their own colours over white
     # the normal picture, in the frame the page builds at each pixel (no tangents in the file; the picture's green flipped)
     sc = S2 / S
@@ -651,12 +725,12 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     nopic = np.isin(part[src_of], (0, 6)) & ~np.isin(np.arange(len(src_of)), slot)
     lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
     col[nopic, :3] = (lin * full).astype(col.dtype) if col.dtype.kind == "u" else lin
-    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()),
+    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()), "hairTexels": int((A_K[near[:, 0]] == 2).sum()),
            "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
            "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
            "farthestHisSurfaceFromATexelMm": round(float(dist[:, 0].max() * 1e3), 2)}
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
-    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "src_of": src_of}, rec
+    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "src_of": src_of}, rec
 
 
 # ------------------------------------------------------------------ writing
@@ -691,7 +765,7 @@ def write(Hd, G, name, toothpick_t, ride):
             keep_m[i] = len(new_mats); new_mats.append(mats[i])
         return keep_m[i]
     # the head's own material: his colour, the normal picture
-    head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": T["roughness"]}, "normalTexture": {"index": 1}}
+    head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
     new_mats.append(head_m)
     meshes, nodes = [], []
     for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
@@ -731,8 +805,8 @@ def write(Hd, G, name, toothpick_t, ride):
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
     g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
-         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}],
+         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}, {"source": 2, "sampler": 0}], "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}, {"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}],
          "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
     for k_ in ("extensionsUsed", "extensionsRequired"):
         if k_ in j:
@@ -758,7 +832,10 @@ for name, Hd in (("film", film), ("rough", rough)):
         np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
     if os.environ.get("ONLY_LAY"):
         continue
-    G, rec2 = unwrap_and_draw(Hd, Y, out_kind, tg, name)
+    Hd_u, Y_u, kind_u, tg_u, rec3 = put_piece(Hd, Y, out_kind, tg, name) if PIECE else (Hd, Y, out_kind, tg, None)
+    G, rec2 = unwrap_and_draw(Hd_u, Y_u, kind_u, tg_u, name)
+    if rec3:
+        rec2["hairPiece"] = rec3
     # the toothpick: carried with the lips' corner it is bitten at; its rides through the bend's frame there
     t_old = np.array(Hd["node"]["toothpick"]["translation"])
     st_ok = np.where(Hd["st"] == 0)[0]
@@ -767,7 +844,7 @@ for name, Hd in (("film", film), ("rough", rough)):
     t_new = t_old + ((Y[st_ok[nb]] - Hd["P"][st_ok[nb]]) * wt[:, None]).sum(0)
     Jt = jacobian(t_old[None])[0]
     ride = {k_: [round(float(x), 6) for x in Jt @ np.array(v)] for k_, v in Hd["node"]["toothpick"]["extras"]["rideM"].items()}
-    w = write(Hd, G, name, t_new, ride)
+    w = write(Hd_u, G, name, t_new, ride)
     REC["tiers"][name] = {"written": w, "laid": rec, "drawn": rec2, "toothpickM": [round(float(x), 5) for x in t_new]}
     lap(f"{name} written: " + json.dumps(w))
 json.dump(REC, open(os.path.join(OUT, "fit_head.json"), "w"), indent=1)
