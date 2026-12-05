@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 546 cut files heard; 515 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 548 cut files heard; 517 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (515)
+## Passed (517)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -315,6 +315,8 @@ None.
 | `E9.03` | rest.E9.m02 | Tell nobody about this place. Tell them it's a laundromat. | Tell nobody about this place. Tell them it's a laundromat. | not needed | passed |
 | `E9.04` | rest.E9.m02 | Later, pal! Call me! ...You don't have my number. I'll call you. | Later pal, call me. You don't have my number. I'll call you. | not needed | passed |
 | `E9.05` | rest.E9.m02 | Next week, pal. | next week, pal. | not needed | passed |
+| `G2.07` | rest.G2.m06 | A new bowl! When did we ever get a new bowl? | A new bowl! When did we ever get a new bowl? | not needed | passed |
+| `G2.08` | rest.G2.m06 | When somebody paid for one. | when somebody paid for one. | not needed | passed |
 | `G3.02` | rest.G3.m02 | Not bad. | Not bad. | not needed | passed |
 | `G3.03` | rest.G3.m02 | From Vince, pal, that's a trophy. | From Vince, pal. That's a trophy. | not needed | passed |
 | `G3.17` | rest.G3.m16 | That's my tape! Pal, you bought my tape! | That's my tape! Pal, you bought my tape! | not needed | passed |
