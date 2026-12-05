@@ -15,9 +15,11 @@ import { cardOf } from "../src/game/cards";
 import { builtCigarTip, builtSal, builtState } from "../src/scenes/sal/built";
 import { builtPuffAt } from "../src/scenes/sal/built/man";
 import { cigarTipNow, cigarTipOf } from "../src/scenes/sal/built/measure";
+import { ACT_OF_LINE, playedFor } from "../src/scenes/sal/built/played";
 import salPlaces from "../src/scenes/sal/built/places.json";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
+import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { system as tableSystem } from "../src/scenes/table";
 import {
   dealCard,
@@ -26,6 +28,7 @@ import {
   makeDeck,
   pickUpRow,
   rowCardPose,
+  salActionLaysCardsDown,
   salFanHoldAt,
   salLaysCardsDown,
 } from "../src/scenes/table/cards";
@@ -570,6 +573,108 @@ describe("Call 254: Sal prop-interaction audit (puff, tap-ash, look-at-his-cards
       // Post-action rest (tick >= actionUntil): cleanly back in Sal's left hand fan
       tableSystem.draw!(world, frame(40 * 4, "film"));
       for (const y of readSalCardYs()) expect(y).toBeGreaterThan(TABLE.feltY + 0.12);
+    });
+  });
+
+  it("enforces >= 3 cm surface-to-surface air between Sal's card fan and his glass at every tick of every played clip", async () => {
+    await withPublicMen(async () => {
+      const LEAST_AIR_M = 0.03; // 3 cm rule (lead ruling Dec 4, 6:19 PM MT)
+      const glassKind = kindOf("glass");
+      const cardKind = kindOf("card");
+      const glassR = Math.max(glassKind.size[0], glassKind.size[2]) / 2;
+      const glassHalfH = glassKind.size[1] / 2;
+      const cardHalfW = cardKind.size[0] / 2;
+      const cardHalfT = cardKind.size[1] / 2;
+      const cardHalfL = cardKind.size[2] / 2;
+
+      const surfaceAirToGlass = (pt: THREE.Vector3, g: readonly [number, number, number]): number => {
+        const rad = Math.hypot(pt.x - g[0], pt.z - g[2]) - glassR;
+        const ver = Math.abs(pt.y - g[1]) - glassHalfH;
+        if (rad <= 0 && ver <= 0) return Math.max(rad, ver);
+        return Math.hypot(Math.max(0, rad), Math.max(0, ver));
+      };
+
+      const holdL = new THREE.Vector3();
+      const q = new THREE.Quaternion();
+      const v = new THREE.Vector3();
+
+      for (const tier of ["film", "rough"] as const) {
+        const root = new THREE.Group();
+        await builtSal({
+          site: "/",
+          files: { body: "public/assets/men/sal-body", head: "public/assets/men/sal-head" },
+          load: () => joinFromDisk(tier),
+        })(SAL, { tier, root } as never, { config } as never);
+
+        const man = builtState().man!;
+        const world = emptyWorld(config, 2);
+        setTable(world.things);
+        const glass = world.things.list.find((t) => t.id === "glass.Sal")!;
+        expect(glass).toBeTruthy();
+
+        const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
+        still.head = { yaw: 0, pitch: 0, roll: 0 };
+        still.shoulders = { yaw: 0 };
+        still.breath = { ...still.breath, chest: 0 };
+
+        const clipNames = new Set(man.clips.keys());
+        const played: { clip: string; action: string; variant: number }[] = [];
+        for (const [action, spec] of Object.entries(ACTIONS)) {
+          for (let variant = 0; variant < spec.variants; variant++) {
+            const p = playedFor(action, variant, clipNames);
+            if (p.name && clipNames.has(p.name)) played.push({ clip: p.name, action, variant });
+          }
+        }
+        for (const [line, action] of Object.entries(ACT_OF_LINE)) {
+          const clipName = `sal.act.${line}.1`;
+          if (clipNames.has(clipName)) played.push({ clip: clipName, action, variant: 0 });
+        }
+
+        const seen = new Set<string>();
+        let smallestAirM = Infinity;
+        let worstAt = "";
+        let totalSteps = 0;
+
+        for (const item of played) {
+          const key = `${item.clip}|${item.action}|${item.variant}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+
+          const clip = man.clips.get(item.clip)!;
+          const laysDown = salActionLaysCardsDown(item.action, item.variant);
+          for (let s = 0; s < clip.steps; s++) {
+            man.drawAt(world, s * 4, { play: { name: item.clip, step: s }, face: still });
+            man.body.holds.L.getWorldPosition(holdL);
+            const fanHold = salFanHoldAt([holdL.x, holdL.y, holdL.z]);
+            for (let i = 0; i < 5; i++) {
+              const cp = laysDown ? rowCardPose("Sal", i, false) : fanCardPose(fanHold, i, 5);
+              q.set(cp.q[0], cp.q[1], cp.q[2], cp.q[3]);
+              for (const u of [-1, -0.5, 0, 0.5, 1]) {
+                for (const wv of [-1, -0.5, 0, 0.5, 1]) {
+                  for (const t of [-1, 1]) {
+                    v.set(u * cardHalfW, t * cardHalfT, wv * cardHalfL).applyQuaternion(q);
+                    v.x += cp.p[0];
+                    v.y += cp.p[1];
+                    v.z += cp.p[2];
+                    const air = surfaceAirToGlass(v, glass.p);
+                    if (air < smallestAirM) {
+                      smallestAirM = air;
+                      worstAt = `${tier} ${item.clip}@${s} (${item.action}#${item.variant}, laysDown=${laysDown}, card#${i})`;
+                    }
+                  }
+                }
+              }
+            }
+            totalSteps++;
+          }
+        }
+
+        console.log(
+          `MEASURED card-to-glass surface air (${tier}, ${seen.size} played clips, ${totalSteps} steps): smallestAir=${(smallestAirM * 1000).toFixed(2)} mm >= ${(LEAST_AIR_M * 1000).toFixed(0)} mm at ${worstAt}`,
+        );
+        expect(seen.size, `${tier} played clip count`).toBeGreaterThanOrEqual(50);
+        expect(smallestAirM, `card-to-glass surface air at ${worstAt}`).toBeGreaterThanOrEqual(LEAST_AIR_M);
+      }
     });
   });
 });
