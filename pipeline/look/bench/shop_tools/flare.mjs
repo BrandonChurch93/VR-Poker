@@ -56,6 +56,16 @@ const MOMENTS = {
 const moments = flag("moments", Object.keys(MOMENTS).join(",")).split(",").filter((m) => m in MOMENTS);
 const lenses = flag("lens", "eyes,room,near").split(",").filter((l) => ["eyes", "room", "near"].includes(l));
 
+// Said beside every picture (the lead's ruling B359, point 3): the flare's red lights nothing in the room yet.
+// The shop's scene holds no light; the room, the men, the hands and the loose things take no red from the flare
+// until the world's light reads world.shop.flare. `flareAsDrawn.light` is the level the shop publishes for that
+// light (0 to 1), not a light that was drawn. The red in the picture is the shop's glare around the burning end,
+// its glow, its sparks and the tint of its own smoke: flat pieces that face the lens.
+const ROOM_LIGHT = {
+  theFlareLightsTheRoom: false,
+  said: "The flare's red lights nothing in the room yet: no light is drawn for it. flareAsDrawn.light is the level published for the world's light, which does not read it yet. The red in this picture is a glare, a glow, sparks and tinted smoke that face the lens.",
+};
+
 const written = [];
 const errors = [];
 const rows = [];
@@ -132,6 +142,7 @@ try {
         tickOfTheTake: tick,
         flareInTheWorld: inWorld,
         flareAsDrawn: drawn,
+        roomLight: ROOM_LIGHT,
         drawSeconds: +seconds(t0).toFixed(2),
       });
       rows.push({ name, moment: m, lens: l, tick, flareInTheWorld: inWorld, flareAsDrawn: drawn });
@@ -149,7 +160,7 @@ try {
 } finally {
   await o.close();
 }
-writeFileSync(join(outDir, `flare.${tier}.json`), JSON.stringify({ commit: fullCommit, changes: changes.length, tier, format: { width: WIDTH, height: HEIGHT }, seed: SEED, loadSeconds, ticks, rows, errors, files: written }, null, 2) + "\n");
+writeFileSync(join(outDir, `flare.${tier}.json`), JSON.stringify({ commit: fullCommit, changes: changes.length, roomLight: ROOM_LIGHT, tier, format: { width: WIDTH, height: HEIGHT }, seed: SEED, loadSeconds, ticks, rows, errors, files: written }, null, 2) + "\n");
 console.log(`[${tier}] ${written.length} pictures in ${outDir}; ${errors.length} error(s)`);
 if (errors.length) console.error(errors.join("\n"));
 process.exit(0);
