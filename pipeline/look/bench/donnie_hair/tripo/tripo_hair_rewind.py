@@ -6,7 +6,8 @@ A triangle is OPPOSED when the normal its winding gives (the cross of its two si
 the mean of its three points' normals. The body is the triangles before `trianglesBeforeTheRim`; the rim is the strip turned in under the
 cut edge. Body triangles that are opposed get their second and third points changed over; the rim is counted apart and left as it is.
 --cutRimBehind z (a trial, B1081 (2)): the rim's triangles whose middle lies behind z (the file's frame, units) are left out of the
-triangle list; their points stay in the file, unused, so that no point's number changes.
+triangle list; their points stay in the file, unused, so that no point's number changes. The body's triangles keep their numbers (the rim's
+come after them); the .rewind.json lists the numbers and points of the ones left out.
 Writes <name>_hair.<tier><suffix>.npz (same keys), .glb (the same file with only its index bytes changed when no triangle is left out;
 otherwise the same views packed again) and .rewind.json. Needs numpy only.
 """
@@ -76,7 +77,8 @@ if __name__ == "__main__":
                after=dict(opposedInTheBody=int(opp1[:r].sum()), opposedInTheRim=int(opp1[r:].sum()), trianglesOfTheRim=int(len(new) - r), edgesRunTheSameWayByTwoTriangles=against_neighbours(co, new)),
                rewound=[dict(triangle=int(t), was=[int(v) for v in tri[t]], now=[int(v) for v in new[t]] if cut is None else [int(v) for v in tri[t][[0, 2, 1]]], middle=[round(float(v), 4) for v in np.asarray(co, float)[tri[t]].mean(0)],
                              **({"mm2": round(float(area[t]) * mm * mm, 2)} if mm else {})) for t in body],
-               rimTrianglesLeftOut=None if cut is None else dict(behindZ=float(arg["--cutRimBehind"]), triangles=int(len(cut)), pointsLeftUnused=int(len(np.setdiff1d(np.arange(len(co)), new.ravel())))),
+               rimTrianglesLeftOut=None if cut is None else dict(behindZ=float(arg["--cutRimBehind"]), triangles=int(len(cut)), pointsLeftUnused=int(len(np.setdiff1d(np.arange(len(co)), new.ravel()))),
+                                                                         numbersInTheListBefore=[int(v) for v in cut], theirPoints=[[int(v) for v in tri[t]] for t in cut]),
                readBack=dict(glbTrianglesAreTheNpz=bool(np.array_equal(got, zb["tri"].reshape(-1, 3))), everyOtherKeyOfTheNpzUnchanged=bool(same_points), everyOtherViewOfTheGlbUnchanged=bool(views_same),
                              sameTrianglesAsSetsOfPoints=bool(np.array_equal(np.sort(np.sort(kept, 1), 0), np.sort(np.sort(new, 1), 0)))),
                sha256=dict(before=dict(glb=sha(src + ".glb"), npz=sha(src + ".npz")), after=dict(glb=sha(dst + ".glb"), npz=sha(dst + ".npz"))))

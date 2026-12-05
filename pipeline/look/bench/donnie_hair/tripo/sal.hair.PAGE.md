@@ -2,16 +2,18 @@
 
 Written 2:12 PM MT by the hair's builder. Every number below is MEASURED from the files named, unless it is marked STATED. The files themselves never go into git; they are in `/tmp/tripo/out/hair/`.
 
+CHANGED 3:10 PM MT (B1081 (1), B1093 (1) and (3)), MEASURED: the body triangles whose winding opposed their points' normals are re-wound, and the rim's triangles whose middle lies behind z -0.02 of the file's frame are left out of the triangle list. No point is moved, added or taken away and no point's number changes; the points of the rim left out stay in the file unused. film: 1 body triangles re-wound, 220 of the rim's 392 triangles left out, 10170 triangles now, 108 points unused; rough: 0 body triangles re-wound, 96 of the rim's 180 triangles left out, 1680 triangles now, 45 points unused. The numbers and points of every triangle changed or left out are in `sal.hair.<tier>.rewind.json`. The tables below that count triangles are of 1:45 PM, before this; the sha256 and bytes of the four changed files are of now.
+
 Made by: `sh tripo_hair_all.sh /tmp/tripo sal /tmp/tripo/out/hair 10000 1600 -1e9 -1e9 535`
 
 ## The files and their sha256
 
 | file | bytes | sha256 |
 |---|---|---|
-| `sal_hair.film.glb` | 587,280 | 4b1fde0dab2c6089fc6074fea82c047b86594bb01f07a332eaa2593bf416ad51 |
-| `sal_hair.rough.glb` | 41,728 | 08cace836a68e3e32d87c39d54ec866d728c0d2fa2972d16fa0782d5bb7e6def |
-| `sal_hair.film.npz` | 382,872 | 84464105ea90c4276dea176fd5892f14cf580f6b933a67b7e1d944b83dcda5da |
-| `sal_hair.rough.npz` | 68,952 | 88e5de0af4d4f73ce3f08ce87f9dcf161631ed1a0e54e6a6772e6558018fcb81 |
+| `sal_hair.film.glb` | 585,960 | 185a0e818dca5a655d661035a48c884eff16768e746302fd19a484a75248055f |
+| `sal_hair.rough.glb` | 41,152 | 72ed62bbf6862632652cbd12e8e82e260b2fe375638ccee82ca48da56e1ce44b |
+| `sal_hair.film.npz` | 380,232 | 3b7a3646c488dfc82ad2210553a151a6947d9ede98b99efd1c47bd32a3f81361 |
+| `sal_hair.rough.npz` | 67,800 | ff936c7ce57ede66602f497054d26617316b545174838ba84db6943273d9884f |
 | `sal_hair.film.edge.npy` | 2,480 | d3b74ddb1bf2605c6a94b33e208ace82db4e95aa27ec6cc2241f65461672edab |
 | `sal_hair.rough.edge.npy` | 1,208 | e195f75f7104c643d9a3f24475754c69e68f1f41585e6d5bf8ba51223ec041ac |
 | `sal_hair.rough.colour.jpg` | 21,242 | 34ffa14a089f7db046be5a16ad019581155c4350d5a4bb1d85a7bde39c375a70 |

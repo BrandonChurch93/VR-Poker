@@ -5,61 +5,61 @@
   "donnie.film": {
    "trianglesOfTheBody": 20242,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 1016,
-   "opposedInTheRim_notChanged": 508,
+   "trianglesOfTheRim": 334,
+   "opposedInTheRim_notChanged": 167,
    "sha256": {
-    "glb": "9effe3866000f531238010ebb70556d58186975977740209b9b6c56ec0c4c43b",
-    "npz": "fe4f02c84e40120695386aec6ef59b95c1b74b2b4b4dc9aaf0c528304d040bbd"
+    "glb": "5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8",
+    "npz": "f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51"
    }
   },
   "donnie.rough": {
    "trianglesOfTheBody": 2463,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 398,
-   "opposedInTheRim_notChanged": 199,
+   "trianglesOfTheRim": 90,
+   "opposedInTheRim_notChanged": 45,
    "sha256": {
-    "glb": "f1b127424586995b183c9007d97800698da89fb9a251a18964f3b1bf603c0bb2",
-    "npz": "f268fed7d8f3818d25deda5e1528f566cca8f3f43012edffe4a9666445770cc6"
+    "glb": "abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe",
+    "npz": "32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824"
    }
   },
   "vince.film": {
    "trianglesOfTheBody": 10611,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 362,
-   "opposedInTheRim_notChanged": 181,
+   "trianglesOfTheRim": 176,
+   "opposedInTheRim_notChanged": 89,
    "sha256": {
-    "glb": "6fbcc53b56aef25f45f964995a6edb3e014c4388607874328ab5aa17cc2151be",
-    "npz": "63179225e22974519920631dc6518fa62704bff1c03b7d4eea3bda5a3b4b6498"
+    "glb": "eddd02bb0b78be3eb225ae001a94c36424dbb1c6a6eefdf7338d6d2819328aa3",
+    "npz": "2a8c3c1e8a09852c6955699d5b3f5c75bb2fca2c9d157627758bf238a04082ad"
    }
   },
   "vince.rough": {
    "trianglesOfTheBody": 2498,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 180,
-   "opposedInTheRim_notChanged": 90,
+   "trianglesOfTheRim": 84,
+   "opposedInTheRim_notChanged": 42,
    "sha256": {
-    "glb": "63172c7d79379e236741d3984c257f1abe6eeb82f75045c189964b28c85cf229",
-    "npz": "20846835cdce447ac0329122540a8bfd38c770eddfe7cb2287d49d0fb83afd45"
+    "glb": "7602635f500d58f41f0b1eca1671468f4b528f7321634ece6c504fb7f5b24a67",
+    "npz": "27292921a5b3df4a566219efbf2bff808657b90e07781cd2b01505d3ab39ad14"
    }
   },
   "sal.film": {
    "trianglesOfTheBody": 9998,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 392,
-   "opposedInTheRim_notChanged": 196,
+   "trianglesOfTheRim": 172,
+   "opposedInTheRim_notChanged": 86,
    "sha256": {
-    "glb": "4b1fde0dab2c6089fc6074fea82c047b86594bb01f07a332eaa2593bf416ad51",
-    "npz": "84464105ea90c4276dea176fd5892f14cf580f6b933a67b7e1d944b83dcda5da"
+    "glb": "185a0e818dca5a655d661035a48c884eff16768e746302fd19a484a75248055f",
+    "npz": "3b7a3646c488dfc82ad2210553a151a6947d9ede98b99efd1c47bd32a3f81361"
    }
   },
   "sal.rough": {
    "trianglesOfTheBody": 1596,
    "opposedInTheBody": 0,
-   "trianglesOfTheRim": 180,
-   "opposedInTheRim_notChanged": 90,
+   "trianglesOfTheRim": 84,
+   "opposedInTheRim_notChanged": 42,
    "sha256": {
-    "glb": "08cace836a68e3e32d87c39d54ec866d728c0d2fa2972d16fa0782d5bb7e6def",
-    "npz": "88e5de0af4d4f73ce3f08ce87f9dcf161631ed1a0e54e6a6772e6558018fcb81"
+    "glb": "72ed62bbf6862632652cbd12e8e82e260b2fe375638ccee82ca48da56e1ce44b",
+    "npz": "ff936c7ce57ede66602f497054d26617316b545174838ba84db6943273d9884f"
    }
   }
  }

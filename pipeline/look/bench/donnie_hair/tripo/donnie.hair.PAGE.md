@@ -2,16 +2,18 @@
 
 Written 1:45 PM MT by the hair's builder. Every number below is MEASURED from the files named, unless it is marked STATED. The files themselves never go into git; they are in `/tmp/tripo/out/hair/`.
 
+CHANGED 3:10 PM MT (B1081 (1), B1093 (1) and (3)), MEASURED: the body triangles whose winding opposed their points' normals are re-wound, and the rim's triangles whose middle lies behind z -0.02 of the file's frame are left out of the triangle list. No point is moved, added or taken away and no point's number changes; the points of the rim left out stay in the file unused. film: 11 body triangles re-wound, 682 of the rim's 1016 triangles left out, 20576 triangles now, 340 points unused; rough: 10 body triangles re-wound, 308 of the rim's 398 triangles left out, 2553 triangles now, 153 points unused. The numbers and points of every triangle changed or left out are in `donnie.hair.<tier>.rewind.json`. The tables below that count triangles are of 1:45 PM, before this; the sha256 and bytes of the four changed files are of now.
+
 Made by: `sh tripo_hair_all.sh /tmp/tripo donnie /tmp/tripo/out/hair 20300 2500 0.212 0.275 529.262 0.02 2`
 
 ## The files and their sha256
 
 | file | bytes | sha256 |
 |---|---|---|
-| `donnie_hair.film.glb` | 1,193,540 | 9effe3866000f531238010ebb70556d58186975977740209b9b6c56ec0c4c43b |
-| `donnie_hair.rough.glb` | 67,352 | f1b127424586995b183c9007d97800698da89fb9a251a18964f3b1bf603c0bb2 |
-| `donnie_hair.film.npz` | 785,740 | fe4f02c84e40120695386aec6ef59b95c1b74b2b4b4dc9aaf0c528304d040bbd |
-| `donnie_hair.rough.npz` | 111,936 | f268fed7d8f3818d25deda5e1528f566cca8f3f43012edffe4a9666445770cc6 |
+| `donnie_hair.film.glb` | 1,189,448 | 5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8 |
+| `donnie_hair.rough.glb` | 65,504 | abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe |
+| `donnie_hair.film.npz` | 777,556 | f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51 |
+| `donnie_hair.rough.npz` | 108,240 | 32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824 |
 | `donnie_hair.film.edge.npy` | 6,116 | ba56196917e5a8af5c97868625e874f2b4ed94ba69bdeeaeeefb76df5960b159 |
 | `donnie_hair.rough.edge.npy` | 2,516 | 7d2bd17d0e9e71ee7b7ae7d3a4ff84117170c24186c36c8ac2d3d3e7bbd4c450 |
 | `donnie_hair.rough.colour.jpg` | 19,323 | e589897538f63ad81570c5a9a9c6da5f3c64ed48efc0073d78c22c4fcb08e81d |

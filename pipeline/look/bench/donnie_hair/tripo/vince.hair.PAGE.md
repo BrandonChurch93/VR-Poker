@@ -2,16 +2,18 @@
 
 Written 1:45 PM MT by the hair's builder. Every number below is MEASURED from the files named, unless it is marked STATED. The files themselves never go into git; they are in `/tmp/tripo/out/hair/`.
 
+CHANGED 3:10 PM MT (B1081 (1), B1093 (1) and (3)), MEASURED: the body triangles whose winding opposed their points' normals are re-wound, and the rim's triangles whose middle lies behind z -0.02 of the file's frame are left out of the triangle list. No point is moved, added or taken away and no point's number changes; the points of the rim left out stay in the file unused. film: 3 body triangles re-wound, 186 of the rim's 362 triangles left out, 10787 triangles now, 92 points unused; rough: 4 body triangles re-wound, 96 of the rim's 180 triangles left out, 2582 triangles now, 47 points unused. The numbers and points of every triangle changed or left out are in `vince.hair.<tier>.rewind.json`. The tables below that count triangles are of 1:45 PM, before this; the sha256 and bytes of the four changed files are of now.
+
 Made by: `sh tripo_hair_all.sh /tmp/tripo vince /tmp/tripo/out/hair 10600 2500 -1e9 0.46 477`
 
 ## The files and their sha256
 
 | file | bytes | sha256 |
 |---|---|---|
-| `vince_hair.film.glb` | 839,476 | 6fbcc53b56aef25f45f964995a6edb3e014c4388607874328ab5aa17cc2151be |
-| `vince_hair.rough.glb` | 61,580 | 63172c7d79379e236741d3984c257f1abe6eeb82f75045c189964b28c85cf229 |
-| `vince_hair.film.npz` | 403,320 | 63179225e22974519920631dc6518fa62704bff1c03b7d4eea3bda5a3b4b6498 |
-| `vince_hair.rough.npz` | 101,424 | 20846835cdce447ac0329122540a8bfd38c770eddfe7cb2287d49d0fb83afd45 |
+| `vince_hair.film.glb` | 838,360 | eddd02bb0b78be3eb225ae001a94c36424dbb1c6a6eefdf7338d6d2819328aa3 |
+| `vince_hair.rough.glb` | 61,004 | 7602635f500d58f41f0b1eca1671468f4b528f7321634ece6c504fb7f5b24a67 |
+| `vince_hair.film.npz` | 401,088 | 2a8c3c1e8a09852c6955699d5b3f5c75bb2fca2c9d157627758bf238a04082ad |
+| `vince_hair.rough.npz` | 100,272 | 27292921a5b3df4a566219efbf2bff808657b90e07781cd2b01505d3ab39ad14 |
 | `vince_hair.film.edge.npy` | 2,300 | baacd1cc90f69812a665d3b993f9b941cc222b20465cd08c63bd0912c665cccc |
 | `vince_hair.rough.edge.npy` | 1,208 | 351fddc5fa138fb5850dea58a103bc16c6d507761fc1b116da17fcde6c1dfe88 |
 | `vince_hair.rough.colour.jpg` | 15,730 | 168506e541266080eee52778af1ed147a56dbd60fa7fe6c8021c07490eda359c |

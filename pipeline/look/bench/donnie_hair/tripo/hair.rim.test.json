@@ -1,0 +1,39 @@
+{
+ "what": "B1093 (1): the rim seen from the front through the open inside, each piece as it stands in --pieces",
+ "behindZ": -0.02,
+ "failures": [],
+ "pieces": {
+  "donnie.film": {
+   "trianglesOfTheRim": 334,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 338,
+   "pixelsOfAnyRimFacingTheCameraInTheBand149to163": 0
+  },
+  "donnie.rough": {
+   "trianglesOfTheRim": 90,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 538,
+   "pixelsOfAnyRimFacingTheCameraInTheBand149to163": 0
+  },
+  "vince.film": {
+   "trianglesOfTheRim": 176,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 385
+  },
+  "vince.rough": {
+   "trianglesOfTheRim": 84,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 474
+  },
+  "sal.film": {
+   "trianglesOfTheRim": 172,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 513
+  },
+  "sal.rough": {
+   "trianglesOfTheRim": 84,
+   "pixelsOfTheRimSeenThroughTheOpenInside": 0,
+   "pixelsOfTheRimInFrontOfThatZ_notTested": 481
+  }
+ }
+}

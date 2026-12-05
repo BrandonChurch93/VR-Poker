@@ -1,0 +1,180 @@
+{
+ "what": "B1093 (1) and (3): the rim behind z -0.02 left out of all six pieces; front camera of tripo_hair_views.py, counted by tripo_hair_seen.py; Donnie's counts are in donnie.hair.rim.trial.json",
+ "clock": "3:10 PM MT",
+ "pieces": {
+  "donnie.film": {
+   "rimTrianglesBefore": 1016,
+   "leftOut": 682,
+   "pointsLeftUnused": 340,
+   "sha256": {
+    "glb": "5239e81ca58ef9037992cc3f9ffb663a9ed24bc4ca3755fa93f80c02b84fb0f8",
+    "npz": "f5ff074216e61c301e6bbb13bb9392367f19deddaf2005fc7cf86814aa805b51"
+   }
+  },
+  "donnie.rough": {
+   "rimTrianglesBefore": 398,
+   "leftOut": 308,
+   "pointsLeftUnused": 153,
+   "sha256": {
+    "glb": "abb21c82dafa77f17ad545d70ef992d58ea2f7dbc1dc7c1883a012d5c0f2dbbe",
+    "npz": "32c7e10f84560dfafc40f45c0bbb031a426add1917a112ae4681fb0626b17824"
+   }
+  },
+  "vince.film": {
+   "rimTrianglesBefore": 362,
+   "leftOut": 186,
+   "pointsLeftUnused": 92,
+   "sha256": {
+    "glb": "eddd02bb0b78be3eb225ae001a94c36424dbb1c6a6eefdf7338d6d2819328aa3",
+    "npz": "2a8c3c1e8a09852c6955699d5b3f5c75bb2fca2c9d157627758bf238a04082ad"
+   },
+   "front": {
+    "before": {
+     "rimFacingTheCamera": 1280,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 895,
+      "pixelsOfTheBand": 0,
+      "triangles": 108,
+      "rowsMmUnderTheEyeLine_5_50_95": [
+       21.1,
+       97.3,
+       115.3
+      ],
+      "pixelsOnTheFullestRow": 137,
+      "rowsWithAny": 176
+     }
+    },
+    "after": {
+     "rimFacingTheCamera": 385,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 0,
+      "pixelsOfTheBand": 0,
+      "triangles": 0,
+      "rowsMmUnderTheEyeLine_5_50_95": null,
+      "pixelsOnTheFullestRow": 0,
+      "rowsWithAny": 0
+     }
+    }
+   }
+  },
+  "vince.rough": {
+   "rimTrianglesBefore": 180,
+   "leftOut": 96,
+   "pointsLeftUnused": 47,
+   "sha256": {
+    "glb": "7602635f500d58f41f0b1eca1671468f4b528f7321634ece6c504fb7f5b24a67",
+    "npz": "27292921a5b3df4a566219efbf2bff808657b90e07781cd2b01505d3ab39ad14"
+   },
+   "front": {
+    "before": {
+     "rimFacingTheCamera": 1394,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 920,
+      "pixelsOfTheBand": 0,
+      "triangles": 45,
+      "rowsMmUnderTheEyeLine_5_50_95": [
+       21.3,
+       95.3,
+       115.3
+      ],
+      "pixelsOnTheFullestRow": 125,
+      "rowsWithAny": 170
+     }
+    },
+    "after": {
+     "rimFacingTheCamera": 474,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 0,
+      "pixelsOfTheBand": 0,
+      "triangles": 0,
+      "rowsMmUnderTheEyeLine_5_50_95": null,
+      "pixelsOnTheFullestRow": 0,
+      "rowsWithAny": 0
+     }
+    }
+   }
+  },
+  "sal.film": {
+   "rimTrianglesBefore": 392,
+   "leftOut": 220,
+   "pointsLeftUnused": 108,
+   "sha256": {
+    "glb": "185a0e818dca5a655d661035a48c884eff16768e746302fd19a484a75248055f",
+    "npz": "3b7a3646c488dfc82ad2210553a151a6947d9ede98b99efd1c47bd32a3f81361"
+   },
+   "front": {
+    "before": {
+     "rimFacingTheCamera": 1210,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 697,
+      "pixelsOfTheBand": 0,
+      "triangles": 154,
+      "rowsMmUnderTheEyeLine_5_50_95": [
+       -34.0,
+       47.3,
+       54.0
+      ],
+      "pixelsOnTheFullestRow": 54,
+      "rowsWithAny": 93
+     }
+    },
+    "after": {
+     "rimFacingTheCamera": 513,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 0,
+      "pixelsOfTheBand": 0,
+      "triangles": 0,
+      "rowsMmUnderTheEyeLine_5_50_95": null,
+      "pixelsOnTheFullestRow": 0,
+      "rowsWithAny": 0
+     }
+    }
+   }
+  },
+  "sal.rough": {
+   "rimTrianglesBefore": 180,
+   "leftOut": 96,
+   "pointsLeftUnused": 45,
+   "sha256": {
+    "glb": "72ed62bbf6862632652cbd12e8e82e260b2fe375638ccee82ca48da56e1ce44b",
+    "npz": "ff936c7ce57ede66602f497054d26617316b545174838ba84db6943273d9884f"
+   },
+   "front": {
+    "before": {
+     "rimFacingTheCamera": 1432,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 951,
+      "pixelsOfTheBand": 0,
+      "triangles": 90,
+      "rowsMmUnderTheEyeLine_5_50_95": [
+       -48.0,
+       31.3,
+       54.0
+      ],
+      "pixelsOnTheFullestRow": 77,
+      "rowsWithAny": 125
+     }
+    },
+    "after": {
+     "rimFacingTheCamera": 481,
+     "throughTheOpenInside": {
+      "z": -0.02,
+      "pixelsOfTheWholePicture": 0,
+      "pixelsOfTheBand": 0,
+      "triangles": 0,
+      "rowsMmUnderTheEyeLine_5_50_95": null,
+      "pixelsOnTheFullestRow": 0,
+      "rowsWithAny": 0
+     }
+    }
+   }
+  }
+ }
+}

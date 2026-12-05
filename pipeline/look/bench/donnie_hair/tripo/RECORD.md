@@ -493,3 +493,43 @@ Over the whole front picture, pixels whose nearest triangle is of the rim and fa
 What stays on the line: 17 pixels (rough) and 9 (film) of body triangles facing the camera, which is what the reducer left of the under-turn.
 
 The cost, MEASURED on the stills, pixels that differ by more than 8 of 255 between re-wound and trial: rough front 1,147, side 161, back 21; film 1,442, 235, 28. UNKNOWN: how the back's lower edge reads with no turn-in from behind and below at the seat, and whether any of this is seen at all once the head and neck stand inside (my stills hold the hair alone; on the page the material is double-sided, so the inside of the back hair is drawn there whatever the rim does).
+
+## B1093: the rim behind z -0.02 left out of the delivered pieces (3:07 to 3:11 PM MT)
+
+STATED by the lead (B1093 (1)), having looked at the two trial pictures (not blind, no score): from the front the wavy line is gone in the trial on both tiers but for a few scraps; side and back read the same in his eye. The trial's cut becomes the delivered Donnie piece on both tiers. (3): the same count on Vince's and Sal's pieces, cut the same way only where the count shows a line. (4): the 17 and 9 pixels of body triangles on Donnie's line stay.
+
+`tripo_hair_seen.py` now holds the z-buffer as `seen()` and counts apart the rim's triangles that face the front camera with their middle behind z -0.02 of the file's frame: the rim seen through the open inside. `tripo_hair_rim_test.py` (new, beside the winding's): a made-up piece first, then on the six pieces 0 such pixels in the whole front picture, and on Donnie 0 pixels of any rim triangle facing the camera in the band 149 to 163 mm under his eye line. `tripo_hair_rewind.py --cutRimBehind` now lists the numbers and the points of the triangles it leaves out.
+
+MEASURED before the cut (front camera, 510 x 600, 1.5 px a mm; `hair.rim.cut.json`, `donnie.hair.rim.trial.json`). In Donnie's band of rows the other two men read 0, because their lower edges stand higher, so the count is over the whole picture:
+
+| piece | pixels with a rim triangle facing the camera nearest, its middle behind z -0.02 | their rows, mm under the eye line (5th, middle, 95th hundredth) | the fullest row, px | after the cut |
+|---|---|---|---|---|
+| Donnie rough | 1,194 (688 of them in his band) | -6.7, 151.3, 160.7 | 48 | 0 |
+| Donnie film | 1,566 (982 in his band) | -3.8, 152.0, 161.3 | 65 | 0 |
+| Vince rough | 920 | 21.3, 95.3, 115.3 | 125 | 0 |
+| Vince film | 895 | 21.1, 97.3, 115.3 | 137 | 0 |
+| Sal rough | 951 | -48.0, 31.3, 54.0 | 77 | 0 |
+| Sal film | 697 | -34.0, 47.3, 54.0 | 54 | 0 |
+
+STATED from the stills of 1:45 PM: Vince's front views show a dark line running round under the hair where the back's lower edge is, on both tiers; Sal's show a line across the top of the opening (plain on rough, faint on film) and a fainter one under it. So the count shows a line on all four, and all four are cut the same way. On Vince and Sal the edge runs on round the head past z -0.02, so the rim simply ends where the edge crosses that z on each side.
+
+MEASURED, the pieces as they now stand in `/tmp/tripo/out/hair/` (both tests PASSED on them: `hair.winding.test.json`, `hair.rim.test.json`):
+
+| piece | rim triangles left out | of | triangles now | points (not changed) | points left unused | lowest unused point's number |
+|---|---|---|---|---|---|---|
+| Donnie film | 682 | 1,016 | 20,576 | 10,882 | 340 | 10,374 |
+| Donnie rough | 308 | 398 | 2,553 | 1,531 | 153 | 1,332 |
+| Vince film | 186 | 362 | 10,787 | 5,578 | 92 | 5,397 |
+| Vince rough | 96 | 180 | 2,582 | 1,385 | 47 | 1,295 |
+| Sal film | 220 | 392 | 10,170 | 5,294 | 108 | 5,110 |
+| Sal rough | 96 | 180 | 1,680 | 934 | 45 | 855 |
+
+In every piece the body's triangles keep their numbers and are the same sets of points as before; every unused point is a point of the rim's second ring, numbered after every point of the body; the unwrapping's box over the points in use is what it was. The npz and glb of each hold the same points, normals, uv, tangents (film) and triangles (read back), and Blender's glTF importer opens all six.
+
+A thing a builder must know, MEASURED: Blender's glTF importer does not bring in the unused points (Donnie film 10,542 of 10,882 points arrive, rough 1,378 of 1,531). Read that way the kept points of the rim's second ring get new numbers; the body's points keep theirs. The npz holds all the points.
+
+What is left of the rim facing the front camera, in front of z -0.02 (the front hairline's own, seen from outside; counted, not tested): Donnie rough 538 px, film 338; Vince rough 474, film 385; Sal rough 481, film 513.
+
+The cost on the stills (pixels differing by more than 8 of 255, before the cut against after; `vince_sal.hair.rim.cut.jpg` the four front views side by side): Vince rough front 791, side 195, back 232; Vince film 802, 309, 235; Sal rough front 600, back 0; Sal film 470, back 82. Sal's side is not compared: the 1:45 PM side still was drawn with other side arguments (the file's own column differs between the two runs). STATED: on Vince's back and side stills, before and after side by side, I see no difference at this size. UNKNOWN for all three men: how the back's lower edge reads from behind and below at the seat with the head and neck inside; it is the head builders' to draw (B1093 (2)).
+
+Sal: B1042 (3) had his piece not kept and no more work on it; this cut is on B1093 (3)'s word. The pieces before this are at `/tmp/tripo/out/hair_b1093_before/` (re-wound, rim whole) and `/tmp/tripo/out/hair_b1081_before/` (as of 1:45 PM). The unsent fitted pieces of 2:21 PM are of neither.
