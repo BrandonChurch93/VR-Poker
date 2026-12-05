@@ -23,21 +23,22 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 export const ROUGH_THINGS_CAST_SHADOW = true;
 
 /**
- * A TRIAL, off until the lead reads its numbers (B719, point 2): one shape that is drawn for the lamp's shadow
- * only, for all the bought things that rest, in place of one shadow draw for each of them.
- *   - "off": every bought thing is drawn in the lamp's shadow pass by its own shapes (as before the trial).
+ * One shape that is drawn for the lamp's shadow only, for all the bought things that rest, in place of one shadow
+ * draw for each of them (B719, point 2; "range" taken as the setting by the lead, B803).
+ *   - "off": every bought thing is drawn in the lamp's shadow pass by its own shapes.
  *   - "shape": the shapes of a bought thing at rest are not drawn in the shadow pass; their corners, where the
  *     things stand, are in one shape that writes no colour and no depth in the frame and is drawn in the shadow
  *     pass. A thing that is held, moves or is on a path is drawn in the shadow pass by its own shapes.
- *   - "layer": as "shape", and the one shape is on a layer the frame's camera does not draw (tried once, B719).
  *   - "range": as "shape", and the one shape has no triangles to draw but while the shadow pass draws it.
- * Rough tier only. The page reads `?shopOneShadow=shape|layer|range` over this, for a trial without a build.
+ * A layer the frame's camera does not draw was tried once and is not a setting: three's shadow pass tests a shape
+ * against the frame camera's layers, so such a shape casts nothing (pipeline/look/bench/shop_pass44/MEASURES.md).
+ * Rough tier only. The page reads `?shopOneShadow=off|shape|range` over this, so the bench can draw each.
  */
-export type OneShadowShape = "off" | "shape" | "layer" | "range";
-export const ROUGH_THINGS_ONE_SHADOW_SHAPE: OneShadowShape = "off";
-const ONE_SHADOW_WORDS: readonly OneShadowShape[] = ["off", "shape", "layer", "range"];
+export type OneShadowShape = "off" | "shape" | "range";
+export const ROUGH_THINGS_ONE_SHADOW_SHAPE: OneShadowShape = "range";
+const ONE_SHADOW_WORDS: readonly OneShadowShape[] = ["off", "shape", "range"];
 
-/** What the trial is set to here: the page's `?shopOneShadow=` when it is one of the four words, else the flag. */
+/** What is asked for here: the page's `?shopOneShadow=` when it is one of the three words, else the setting above. */
 export const oneShadowShapeAsked = (): OneShadowShape => {
   if (typeof window !== "undefined" && window.location && typeof window.location.search === "string") {
     const said = new URLSearchParams(window.location.search).get("shopOneShadow");
@@ -436,7 +437,7 @@ export const castersOf = (model: THREE.Object3D): Casters | null => {
   return { position, index, meshes };
 };
 
-/** The one shape of the trial: drawn for the lamp's shadow, and nothing of it seen in the frame. */
+/** The one shape: drawn for the lamp's shadow, and nothing of it seen in the frame. */
 export interface ShadowShape {
   readonly mesh: THREE.Mesh;
   /** Puts these things in the shape, each where its matrix (in the space of the shape's parent) stands it. */
@@ -449,8 +450,6 @@ export interface ShadowShape {
 }
 
 export const SHADOW_SHAPE_NAME = "shop.things.shadow";
-/** The layer of the "layer" trial: one the frame's camera does not draw. */
-export const SHADOW_SHAPE_LAYER = 1;
 
 export const makeShadowShape = (how: Exclude<OneShadowShape, "off">): ShadowShape => {
   const material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false });
@@ -461,7 +460,6 @@ export const makeShadowShape = (how: Exclude<OneShadowShape, "off">): ShadowShap
   mesh.receiveShadow = false;
   mesh.visible = false;
   mesh.matrixAutoUpdate = false;
-  if (how === "layer") mesh.layers.set(SHADOW_SHAPE_LAYER);
   let things = 0;
   let corners = 0;
   let triangles = 0;

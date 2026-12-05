@@ -54,9 +54,9 @@ const AIM_AT_FLAG = a.flag("aim-at", "");
 const AIM_AT = AIM_AT_FLAG ? AIM_AT_FLAG.split(",").map(Number) : null;
 if (AIM_AT && (AIM_AT.length !== 3 || AIM_AT.some((n) => !Number.isFinite(n)))) { console.error("seat3x.mjs: --aim-at is <x>,<y>,<z> in metres"); process.exit(2); }
 const UNCAST = a.has("see-through-no-shadow");
-// --one-shadow shape|layer|range: the page is opened with `?shopOneShadow=<word>` (the trial of src/shop/roughthing.ts, B719).
+// --one-shadow off|shape|range: the page is opened with `?shopOneShadow=<word>` (src/shop/roughthing.ts, B719; the game is set to "range", B803).
 const ONE_SHADOW = a.flag("one-shadow", "");
-if (ONE_SHADOW && !["off", "shape", "layer", "range"].includes(ONE_SHADOW)) { console.error("seat3x.mjs: --one-shadow is off, shape, layer or range"); process.exit(2); }
+if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("seat3x.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const AIM_FROM = a.flag("aim-from", "");
 if (AIM_FROM && (ONLY !== "3x" || AIM_AT)) { console.error("seat3x.mjs: --aim-from goes with --only 3x and without --aim-at"); process.exit(2); }
 const aimFrom = (name) => {

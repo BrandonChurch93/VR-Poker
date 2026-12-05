@@ -1197,7 +1197,7 @@ export interface ShopBenchOverride {
 export interface ShopSceneOptions {
   /** Optional canvas factory (for headless Node unit tests without a DOM). */
   createCanvas?: (width: number, height: number) => HTMLCanvasElement | null;
-  /** The trial of one shadow-only shape for the resting bought things (src/shop/roughthing.ts, B719): given here, it is used in place of the flag and the page's query. Rough tier only. */
+  /** The one shadow-only shape for the resting bought things (src/shop/roughthing.ts, B719, B803): given here, it is used in place of the setting and the page's query. Rough tier only. */
   oneShadowShape?: OneShadowShape;
 }
 
@@ -1531,7 +1531,7 @@ export const buildShopScene = (
    */
   // The rough tier's small picture of roughness and metalness, one for all the bought things (src/shop/roughthing.ts).
   const roughTable = makeRoughTable();
-  // The trial of one shadow-only shape (B719, point 2; src/shop/roughthing.ts). Off: none of this runs.
+  // The one shadow-only shape (B719, point 2; B803; src/shop/roughthing.ts). Off: none of this runs.
   const oneShadow: OneShadowShape = stage.tier === "rough" && ROUGH_THINGS_CAST_SHADOW ? (options.oneShadowShape ?? oneShadowShapeAsked()) : "off";
   const buildThingModel = (t: Thing): THREE.Group | null => {
     const item = (SHOP_MODEL_OF_KIND[t.kind] as ShopItemId | undefined) ?? null;
@@ -1587,7 +1587,7 @@ export const buildShopScene = (
   };
   const scratchMiddle = new THREE.Vector3();
 
-  // The trial of one shadow-only shape: what puts a resting thing in it and takes it out.
+  // The one shadow-only shape: what puts a resting thing in it and takes it out.
   let shadowShape: ShadowShape | null = null;
   const scratchInv = new THREE.Matrix4();
   /** A thing rests when the table says so (asleep, in no hand, on no path, on the table or the floor) and it is where it was at the last draw. */

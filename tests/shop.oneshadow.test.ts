@@ -1,7 +1,7 @@
-// The trial of one shadow-only shape for the bought things that rest (the lead's B719, point 2; src/shop/roughthing.ts).
-// Off by default: with the flag as it stands nothing of it is built and every bought thing casts by its own shapes.
-// Asked for (here by the scene's option, on the page by `?shopOneShadow=`), the resting things' own shapes leave the
-// lamp's shadow pass and one shape holds their corners where they stand; a thing that is held or moves casts by itself.
+// One shadow-only shape for the bought things that rest (the lead's B719, point 2; src/shop/roughthing.ts).
+// The setting is "range" (the lead's B803): the resting things' own shapes leave the lamp's shadow pass and one shape
+// holds their corners where they stand; a thing that is held or moves casts by itself. Asked "off" (here by the scene's
+// option, on the page by `?shopOneShadow=`), nothing of it is built and every bought thing casts by its own shapes.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
@@ -9,7 +9,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type Thing, type Worl
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { castersOf, makeShadowShape, oneShadowShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_LAYER, SHADOW_SHAPE_NAME, type OneShadowShape } from "../src/shop/roughthing";
+import { castersOf, makeShadowShape, oneShadowShapeAsked, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME, type OneShadowShape } from "../src/shop/roughthing";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -52,11 +52,22 @@ const sidesInShadow = (m: THREE.Mesh): number => {
 };
 const model = (drawer: ShopSceneDrawer, id: string): THREE.Object3D => drawer.activePropsGroup.children.find((m) => m.userData.thing === id) as THREE.Object3D;
 
-describe("the trial of one shadow-only shape for the resting bought things (B719, 2)", () => {
-  it("is off as it stands: the flag says off, nothing of the shape is built, and the things cast by their own shapes", () => {
-    expect(ROUGH_THINGS_ONE_SHADOW_SHAPE).toBe("off");
-    expect(oneShadowShapeAsked()).toBe("off");
+describe("one shadow-only shape for the resting bought things (B719, 2; B803)", () => {
+  it("is \"range\" as it stands: with nothing asked the shape is built and the resting things do not cast by their own shapes", () => {
+    expect(ROUGH_THINGS_ONE_SHADOW_SHAPE).toBe("range");
+    expect(oneShadowShapeAsked()).toBe("range");
     const { stage, drawer } = built(undefined);
+    expect(drawer.activePropsGroup.children).toHaveLength(21);
+    const shape = shapeOf(stage) as THREE.Mesh;
+    expect(shape).toBeDefined();
+    expect(shape.userData.things).toBe(21);
+    expect(shape.onBeforeShadow).not.toBe(THREE.Object3D.prototype.onBeforeShadow);
+    for (const m of drawer.activePropsGroup.children) expect(meshesOf(m).some((x) => x.castShadow), m.name).toBe(false);
+    drawer.dispose();
+  });
+
+  it("asked off, nothing of the shape is built, and the things cast by their own shapes", () => {
+    const { stage, drawer } = built("off");
     expect(drawer.activePropsGroup.children).toHaveLength(21);
     expect(shapeOf(stage)).toBeUndefined();
     for (const m of drawer.activePropsGroup.children) expect(meshesOf(m).some((x) => x.castShadow), m.name).toBe(ROUGH_THINGS_CAST_SHADOW);
@@ -198,14 +209,11 @@ describe("the trial of one shadow-only shape for the resting bought things (B719
     drawer.dispose();
   });
 
-  it("the layer trial puts the shape on a layer of its own; the range trial leaves it nothing to draw but inside the shadow pass", () => {
-    const layer = built("layer");
-    const onLayer = shapeOf(layer.stage) as THREE.Mesh;
-    expect(onLayer.layers.mask).toBe(1 << SHADOW_SHAPE_LAYER);
-    expect(new THREE.Layers().test(onLayer.layers)).toBe(false);
-    layer.drawer.dispose();
+  it("\"range\" leaves the shape nothing to draw but inside the shadow pass, and the shape is on the layer the frame's camera draws", () => {
     const range = built("range");
     const ranged = shapeOf(range.stage) as THREE.Mesh;
+    // three's shadow pass tests a shape against the frame camera's layers: on another layer it would cast nothing
+    expect(new THREE.Layers().test(ranged.layers)).toBe(true);
     const places = (ranged.geometry.index as THREE.BufferAttribute).count;
     // as three's renderBufferDirect reckons it: the end is cut to the count, the start is not
     const drawCount = (): number => Math.min(ranged.geometry.drawRange.start + ranged.geometry.drawRange.count, places) - Math.max(ranged.geometry.drawRange.start, 0);

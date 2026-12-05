@@ -15,7 +15,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type World } from "..
 import { BOUGHT } from "../src/scenes/table/kinds";
 import { buildShopScene } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { ROUGH_TABLE_WIDTH, ROUGH_THINGS_CAST_SHADOW, flatTexelOf, makeRoughTable, mergeThingForRough } from "../src/shop/roughthing";
+import { ROUGH_TABLE_WIDTH, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_SHADOW_SHAPE, SHADOW_SHAPE_NAME, flatTexelOf, makeRoughTable, mergeThingForRough } from "../src/shop/roughthing";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film"): Stage => {
@@ -90,14 +90,14 @@ const boxOf = (model: THREE.Object3D): THREE.Box3 => {
   return box;
 };
 
-const drawn = (tier: "rough" | "film") => {
+const drawn = (tier: "rough" | "film", oneShadowShape?: "off") => {
   const stage = makeStage(tier);
-  const shop = buildShopScene(stage, ctx, { createCanvas: () => null });
+  const shop = buildShopScene(stage, ctx, oneShadowShape ? { createCanvas: () => null, oneShadowShape } : { createCanvas: () => null });
   const world = worldWithAll();
   shop.draw(world, frame(1), closed, 500);
   const byThing = new Map<string, THREE.Object3D>();
   for (const model of shop.activePropsGroup.children) byThing.set(model.userData.thing as string, model);
-  return { shop, world, byThing };
+  return { shop, world, byThing, stage };
 };
 
 describe("a bought thing on the rough tier: one shape, one material, the film tier's numbers", () => {
@@ -246,8 +246,8 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
     rough.shop.dispose();
   });
 
-  it("the lamp's shadow pass on the rough tier is read from the one flag, for every shape of every bought thing; on the film tier every shape casts", () => {
-    const rough = drawn("rough");
+  it("the lamp's shadow pass on the rough tier is read from the one flag, for every shape of every bought thing (by the one shape for the things at rest, by its own shapes with the one shape off); on the film tier every shape casts", () => {
+    const rough = drawn("rough", "off");
     const film = drawn("film");
     expect(typeof ROUGH_THINGS_CAST_SHADOW).toBe("boolean");
     let n = 0;
@@ -258,6 +258,27 @@ describe("a bought thing on the rough tier: one shape, one material, the film ti
         n += 1;
       }
     expect(n).toBe(22);
+    expect(rough.stage.scene.getObjectByName(SHADOW_SHAPE_NAME), "asked off: no one shape").toBeUndefined();
+    // As the game is set (the lead's B803): the 21 at rest cast by the shop's one shape, none by its own shapes, and
+    // each still takes shadow.
+    const set = drawn("rough");
+    const oneShape = set.stage.scene.getObjectByName(SHADOW_SHAPE_NAME) as THREE.Mesh | undefined;
+    const byOneShape = ROUGH_THINGS_CAST_SHADOW && ROUGH_THINGS_ONE_SHADOW_SHAPE !== "off";
+    let m = 0;
+    for (const [thing, model] of set.byThing)
+      for (const mesh of meshesOf(model)) {
+        expect(mesh.castShadow, `${thing}: rough, as set`).toBe(ROUGH_THINGS_CAST_SHADOW && !byOneShape);
+        expect(mesh.receiveShadow, `${thing}: rough, as set, takes shadow`).toBe(true);
+        m += 1;
+      }
+    expect(m).toBe(22);
+    if (byOneShape) {
+      expect(oneShape?.castShadow).toBe(true);
+      expect(oneShape?.visible).toBe(true);
+      expect(oneShape?.userData.things).toBe(set.byThing.size);
+      expect(set.byThing.size).toBe(21);
+    } else expect(oneShape).toBeUndefined();
+    set.shop.dispose();
     for (const [thing, model] of film.byThing)
       for (const mesh of meshesOf(model)) {
         expect(mesh.castShadow, `${thing}: film`).toBe(true);

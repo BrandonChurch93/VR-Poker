@@ -36,15 +36,15 @@ const START = Number(a.flag("start", "300")); // the tick of the second thing's 
 // --aim-at x,y,z [--fov <upright degrees, 50>] [--from x,y,z]: a second picture, `<name>_aimed_<tier>.png`, on the same
 // frame by the free camera of capture at the seat's own eye place (or --from), aimed at that place: for things the
 // seat's view straight ahead does not see (those that come by the floor, beside the chair).
-// --one-shadow shape|layer|range: the page is opened with `?shopOneShadow=<word>`, the trial of one shadow-only shape
-// for the resting bought things (src/shop/roughthing.ts, B719). Without it the page reads the flag of that file.
+// --one-shadow off|shape|range: the page is opened with `?shopOneShadow=<word>`, the one shadow-only shape
+// for the resting bought things (src/shop/roughthing.ts, B719). Without it the page reads the setting of that file ("range", B803).
 // --lamp-out: the lamp's chain is pulled once at tick 30 (the room's own press); the lamp's state on the frame is written.
 // --one-of-each: after the take is made, the tool STANDS one buy of each of the eighteen that the take has not served
 // (two dice, three darts: 21 things with the take's own) on the felt, at places of the tool's own, by writing them
 // into the take's rows of things. They are not placed by the table: for the draws' count of 21 things, all of them
 // in the seat's view. The count is then taken a third way too: by a camera that looks at the ceiling (no thing in view).
 const ONE_SHADOW = a.flag("one-shadow", "");
-if (ONE_SHADOW && !["off", "shape", "layer", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape, layer or range"); process.exit(2); }
+if (ONE_SHADOW && !["off", "shape", "range"].includes(ONE_SHADOW)) { console.error("manybought.mjs: --one-shadow is off, shape or range"); process.exit(2); }
 const LAMP_OUT = a.has("lamp-out");
 const ONE_OF_EACH = a.has("one-of-each");
 const aimFlag = a.flag("aim-at", "");
