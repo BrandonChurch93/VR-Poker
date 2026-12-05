@@ -1,0 +1,18 @@
+{
+  "heads": {
+    "vince": {
+      "file": "portrait-vince.png",
+      "commit": "10b77bb2",
+      "renderedAt": "2026-12-05T06:42:52.275Z"
+    },
+    "donnie": {
+      "file": "portrait-donnie.png",
+      "commit": "2ac1791d66357ff098aae368eafa89f1926fa523",
+      "renderedAt": "2026-12-05T06:43:35.115Z"
+    },
+    "sal": {
+      "file": "portrait-sal.png",
+      "commit": "pending-lead-trial"
+    }
+  }
+}

@@ -3,10 +3,10 @@
 // the help is open, the name of the player's hand, and which screen the page is on.
 // init and step run with no browser; the drawing is in words3d.ts, loaded only by build.
 import type { ManName } from "../game/events";
-import { standIn } from "../core/parts";
 import type { ShowcaseConfig } from "../core/config";
 import type { Caption, Ctx, FrameInfo, Inputs, Quat, Stage, System, Vec3, World } from "../core/world";
 import { CHARACTERS, headBox, manPose } from "../scenes/sal/puppet/api";
+import { KINDS } from "../scenes/table/kinds";
 import { captionParts, type CaptionPart } from "../talk/captions";
 import { LINE } from "../talk/data";
 import { captionSize } from "./cards";
@@ -54,13 +54,39 @@ const menFacesAndObstacles = (world: Readonly<World>, c: ShowcaseConfig): { face
     }
   }
   for (const thing of world.things.list) {
-    if (thing.kind !== "card" || thing.owner === "You" || thing.where === "away") continue;
+    if (thing.where === "away") continue;
     const spot = thing.data.spot;
-    if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
-    const pad = 0.055;
+    if (thing.kind === "card") {
+      if (thing.owner === "You") continue;
+      if (spot !== "fan" && thing.where !== "hand" && thing.where !== "man") continue;
+      const pad = 0.055;
+      obstacles.push({
+        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      });
+      continue;
+    }
+    if (thing.where !== "table") continue;
+    // B420 (2): keep captions clear of the lying ranking card, pot stacks/bills/rolls, and served order items in orderLandings.
+    const isRankingCard = thing.kind === "ranking_card";
+    const isPotMoney =
+      (thing.kind === "stack" || thing.kind === "bill" || thing.kind === "roll") &&
+      (spot === "pot" || thing.owner === "pot" || Math.hypot(thing.p[0], thing.p[2]) < 0.28);
+    const inOrderLanding =
+      thing.p[0] >= -0.51 && thing.p[0] <= 0.51 && thing.p[2] >= -0.101 && thing.p[2] <= 0.29;
+    const isServedOrder =
+      thing.kind === "house_card" ||
+      thing.data.order != null ||
+      thing.data.served != null ||
+      (inOrderLanding && thing.kind !== "stack" && thing.kind !== "bill" && thing.kind !== "roll");
+    if (!isRankingCard && !isPotMoney && !isServedOrder) continue;
+    const sz = KINDS[thing.kind]?.size ?? [0.08, 0.08, 0.08];
+    const hx = Math.max(0.025, sz[0] * 0.5 + 0.008);
+    const hy = Math.max(0.012, sz[1] * 0.5 + 0.008);
+    const hz = Math.max(0.025, sz[2] * 0.5 + 0.008);
     obstacles.push({
-      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
-      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+      min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
+      max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
     });
   }
   return { faces, obstacles };
@@ -87,15 +113,29 @@ export const playerCardsBox = (world: Readonly<World>): Box | null => {
   return box;
 };
 
-/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
-const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => {
+/** Angle in degrees between the left watch dial's face normal (+y in wrist space) and the eye. */
+export const watchAngleDeg = (world: Readonly<World>, eye: Vec3): number => {
   const wrist = world.hands.left.wrist;
   const out = turn([0, 1, 0], wrist.q);
   const to: Vec3 = [eye[0] - wrist.p[0], eye[1] - wrist.p[1], eye[2] - wrist.p[2]];
   const l = Math.hypot(to[0], to[1], to[2]);
-  if (l <= 0) return false;
-  const cos = (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l;
-  return cos >= Math.cos((ui.watch.upWithinDegrees * Math.PI) / 180);
+  if (l <= 0) return 180;
+  const cos = Math.max(-1, Math.min(1, (out[0] * to[0] + out[1] * to[1] + out[2] * to[2]) / l));
+  return (Math.acos(cos) * 180) / Math.PI;
+};
+
+/** Is the watch's face turned to the eyes? The watch sits on the back of the left wrist, whose own y axis points out of it. */
+const watchIsUp = (world: Readonly<World>, eye: Vec3): boolean => watchAngleDeg(world, eye) <= ui.watch.upWithinDegrees;
+
+/** Per-world help-card forearm-fold state (Fault 6, B401 4a), kept internal to the UI unit without changing UiSlice. */
+const helpFoldMap = new WeakMap<object, { foldedDown: boolean; foldSince: number }>();
+export const helpFoldStateOf = (world: Readonly<World>): { foldedDown: boolean; foldSince: number } => {
+  let st = helpFoldMap.get(world);
+  if (!st) {
+    st = { foldedDown: false, foldSince: 0 };
+    helpFoldMap.set(world, st);
+  }
+  return st;
 };
 
 /** The rows of a caption, parted from its text. */
@@ -134,19 +174,20 @@ const getLineInfo = (lineId: string, startTick: number, endTick: number, c: Show
 
 /** Per-world caption placement state: active slide targets and last full pose-check signature so steady captions don't re-solve poses every tick. */
 interface WorldUiCache {
-  slideTargets: Map<string, Placement>;
+  slideTargets: Map<string, { target: Placement; startedTick: number }>;
   lastCheckTick: number;
   headP: Vec3;
   headQ: Quat;
   actionsKey: string;
   linesKey: string;
   cardsSig: string;
+  rankingOpenLinear: number;
 }
 const uiCacheMap = new WeakMap<object, WorldUiCache>();
 const uiCacheOf = (world: Readonly<World>): WorldUiCache => {
   let c = uiCacheMap.get(world);
   if (!c) {
-    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" };
+    c = { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 };
     uiCacheMap.set(world, c);
   }
   return c;
@@ -156,7 +197,9 @@ const init = (world: World, ctx: Ctx): void => {
   // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
   const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
   world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
-  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "" });
+  (world.ui as { rankingOpen?: number }).rankingOpen = 0;
+  uiCacheMap.set(world, { slideTargets: new Map(), lastCheckTick: -999, headP: [0, 0, 0], headQ: [0, 0, 0, 1], actionsKey: "", linesKey: "", cardsSig: "", rankingOpenLinear: 0 });
+  helpFoldMap.set(world, { foldedDown: false, foldSince: 0 });
 };
 
 const MAX_SLIDE_DEG_PER_TICK = 0.75; // <= 45 deg/s; never jumps (> 1 deg in one tick), B405 item 4
@@ -200,9 +243,29 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
 
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
+  const foldSt = helpFoldStateOf(world);
   if (presses.includes(PRESS_HELP)) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
+    if (u.helpOpen) {
+      const ang = watchAngleDeg(world, inputs.head.p);
+      foldSt.foldedDown = ang > 40;
+      foldSt.foldSince = tick;
+    } else {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
+  } else if (u.helpOpen) {
+    // Fault 6 (B401 4a): outside the reading pose (> 40 deg off the eye) the card folds flat along the forearm;
+    // inside 30 deg it stands again (0.25 s each way). helpOpen and handName do not change.
+    const ang = watchAngleDeg(world, inputs.head.p);
+    if (!foldSt.foldedDown && ang > 40) {
+      foldSt.foldedDown = true;
+      foldSt.foldSince = tick;
+    } else if (foldSt.foldedDown && ang < 30) {
+      foldSt.foldedDown = false;
+      foldSt.foldSince = tick;
+    }
   }
   // The hands say what a fingertip rests on and since when (world.hands.more.watch); the ui only shows it.
   const watch = world.hands.more ? world.hands.more.watch : null;
@@ -214,11 +277,20 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   // The name of his hand shows under the fan while the help is open (kit/02-SUBJECT.md, Help). The game names it.
   u.handName = u.helpOpen && view ? view.seats.You.handName : null;
 
+  // B485 (2, 3): Folded ranking card hinge (0 closed on table, 1 open in hand), eased 0.25 s each way.
+  // Written to world.ui.rankingOpen (our own slice per src/core/CONTRACT.md); table/draw.ts reads it.
+  const rkThing = world.things.list.find((t) => t.kind === "ranking_card");
+  const rkHeld = rkThing ? rkThing.where === "hand" : false;
+  const rkRate = 1 / Math.max(1, Math.round(0.25 * c.clock.tickHz));
+  const cache = uiCacheOf(world);
+  cache.rankingOpenLinear = Math.max(0, Math.min(1, cache.rankingOpenLinear + (rkHeld ? rkRate : -rkRate)));
+  const s = cache.rankingOpenLinear;
+  (u as { rankingOpen?: number }).rankingOpen = s * s * (3 - 2 * s);
+
   // Captions: every spoken line being said shows the part of its words that is due now.
   const before = u.captions;
   const now: Caption[] = [];
   if (u.captionsOn && world.talk.speaking.length) {
-    standIn("table.words.captions");
     const cache = uiCacheOf(world);
     const slideTargets = cache.slideTargets;
     // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
@@ -330,16 +402,24 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
             // Reuse an in-flight slide target if it is still clear of all faces/obstacles/taken boxes;
             // only re-run `placeCaption` when the caption first comes up or its target is no longer clear.
             let found: Placement;
-            if (cached && !cached.forced && stillGood({ ...d.input, taken }, cached)) {
-              found = cached;
+            let slideSince = cached ? cached.startedTick : tick;
+            if (cached && !cached.target.forced && stillGood({ ...d.input, taken }, cached.target)) {
+              found = cached.target;
             } else {
               found = placeCaption({ ...d.input, taken }, c);
-              if (!found.forced) slideTargets.set(d.caption.lineId, found);
+              if (!found.forced) slideTargets.set(d.caption.lineId, { target: found, startedTick: slideSince });
               else slideTargets.delete(d.caption.lineId);
             }
             if (found.forced && old && stillInView(d.input.view, old)) d.caption.place = old;
-            else if (old) d.caption.place = slidePlacement(d.input.view.eye, old, found, tick);
-            else d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            else if (old && stillInView(d.input.view, old)) {
+              const stepped = slidePlacement(d.input.view.eye, old, found, slideSince);
+              d.caption.place = stillInView(d.input.view, stepped)
+                ? stepped
+                : { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: slideSince };
+            } else {
+              slideTargets.delete(d.caption.lineId);
+              d.caption.place = { p: found.p, q: found.q, widthM: found.widthM, heightM: found.heightM, atEdge: found.atEdge, sinceTick: tick };
+            }
             taken.push(boxOfPlacement(d.caption.place));
           }
           now.push(d.caption);

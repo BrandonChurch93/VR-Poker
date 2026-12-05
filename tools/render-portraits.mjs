@@ -15,11 +15,15 @@ const flag = (k, def) => {
   return i >= 0 && argv[i + 1] ? argv[i + 1] : def;
 };
 
-const HEADS = [
-  { name: "sal", path: resolve(flag("sal", "/tmp/pass6-heads/sal.glb")) },
-  { name: "vince", path: resolve(flag("vince", "/tmp/pass6-heads/vince.glb")) },
-  { name: "donnie", path: resolve(flag("donnie", "/tmp/pass6-heads/donnie.glb")) },
+const onlyFlag = flag("only", "");
+const onlySet = onlyFlag ? new Set(onlyFlag.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)) : null;
+
+const ALL_HEADS = [
+  { name: "sal", path: resolve(flag("sal", "/tmp/pass6-heads/sal.glb")), commit: flag("sal-commit", "") },
+  { name: "vince", path: resolve(flag("vince", "/tmp/pass6-heads/vince.glb")), commit: flag("vince-commit", "") },
+  { name: "donnie", path: resolve(flag("donnie", "/tmp/pass6-heads/donnie.glb")), commit: flag("donnie-commit", "") },
 ];
+const HEADS = onlySet ? ALL_HEADS.filter((h) => onlySet.has(h.name)) : ALL_HEADS;
 const OUT_DIR = resolve(flag("out", "/home/user/workspace/repo/public/assets/ui"));
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -187,13 +191,28 @@ try {
   await page.goto(`${baseUrl}/__portrait_studio.html`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 30000 });
 
+  const manifestPath = resolve(OUT_DIR, "portraits.json");
+  const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : { heads: {} };
+  if (!manifest.heads) manifest.heads = {};
   for (const h of HEADS) {
     const b64 = readFileSync(h.path).toString("base64");
     const res = await page.evaluate(({ b64, name }) => window.renderHead(b64, name), { b64, name: h.name });
     const outPath = resolve(OUT_DIR, `portrait-${h.name}.png`);
     writeFileSync(outPath, Buffer.from(res.dataUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
+    manifest.heads[h.name] = {
+      file: `portrait-${h.name}.png`,
+      commit: h.commit || manifest.heads[h.name]?.commit || "unknown",
+      renderedAt: new Date().toISOString(),
+    };
     console.log(`Rendered ${h.name} -> ${outPath} (bbox: ${res.size.map((v) => v.toFixed(3)).join(" x ")})`);
   }
+  for (const h of ALL_HEADS) {
+    if (h.commit && !manifest.heads[h.name]) {
+      manifest.heads[h.name] = { file: `portrait-${h.name}.png`, commit: h.commit };
+    }
+  }
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`Wrote head commits manifest -> ${manifestPath}`);
 } finally {
   await browser.close();
   await server.close();

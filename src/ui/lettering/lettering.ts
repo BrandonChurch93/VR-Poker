@@ -232,8 +232,9 @@ const clampByte = (v: number): number => {
  * film-caption strip (no glossy pill chrome or gold hairline border); "card" is worn 1980s cream
  * card stock with uneven organic scuffing and asymmetric thumb-wear ("nothing is evenly dirty").
  */
-export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, standIn = false): void => {
+export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, standIn = false, groundOverride?: Colour): void => {
   const b = ui.backing[kind];
+  const ground = groundOverride ?? b.ground;
   const { width, height, data } = target;
   const feather = Math.max(1, b.feather * capPx);
   const corner = Math.min(b.corner * capPx + feather, width / 2, height / 2);
@@ -274,9 +275,9 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
         const edgeN = 0.7 + mottleAt(x, y, cell * 1.1, salt + 3) * 0.6;
         const edgeWear = 1 - 0.08 * edgeN * (1 - Math.min(1, inside / (capPx * 0.45))) ** 2;
         const mul = edgeWear * (1.01 - ny * 0.02) * (1 + m * 0.55 + weave + fine);
-        r = b.ground[0] * mul;
-        g = b.ground[1] * mul;
-        bl = b.ground[2] * mul;
+        r = ground[0] * mul;
+        g = ground[1] * mul;
+        bl = ground[2] * mul;
       } else {
         // Worn 1980s cardstock: weathered edges & subtle perimeter thumb-wear, keeping the word interior clean & even.
         const fiber = fiberY + Math.sin(x * 1.35) * 0.008;
@@ -294,9 +295,9 @@ export const drawBacking = (target: Pixels, kind: BackingKind, capPx: number, st
         const dryPatch = scuff < 0.24 ? 1 - (0.24 - scuff) * 0.18 * perim : 1;
         const speck = valueAt(salt + 19, x >> 1, y >> 1) > 0.996 ? 0.93 : 1;
         const mul = edgeWear * thumbWear * dryPatch * speck * (1 + m * 0.55 + fiber);
-        r = b.ground[0] * mul;
-        g = b.ground[1] * mul * 0.992;
-        bl = b.ground[2] * mul * 0.978;
+        r = ground[0] * mul;
+        g = ground[1] * mul * 0.992;
+        bl = ground[2] * mul * 0.978;
 
         // Single understated printed sepia border hairline (slightly weathered by edge noise).
         const dBorder = Math.abs(inside - cardBorderAt);
