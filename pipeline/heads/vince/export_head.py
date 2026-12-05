@@ -104,6 +104,10 @@ def ball(r, rings, cols=24):
             else:
                 P.append((i * cols + j, (i + 1) * cols + j, (i + 1) * cols + (j + 1) % cols, i * cols + (j + 1) % cols))
             M.append(1 if th_all[i + 1] <= ia + 1e-9 else 0)       # the iris is one dark disc, as on F2: no ring round a pupil
+    # at rest he looks up a little under his lids (eyes.restUpDeg): the ball is a ball, so turning it moves nothing but
+    # the iris. It is built turned, so the node's own turn at rest stays nought and the page's turns (src/faces) add to it.
+    up = math.radians(GEO["eye"].get("restUpDeg", 0.0))
+    V = [(x, y * math.cos(up) + z * math.sin(up), -y * math.sin(up) + z * math.cos(up)) for x, y, z in V]
     return V, P, M
 
 

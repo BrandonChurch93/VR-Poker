@@ -1489,7 +1489,7 @@ np.savez_compressed(os.path.join(OUT, "head.npz"), verts=allV, part=allpart.asty
                     polys=np.array([tuple(p) + (-1,) * (4 - len(p)) for p in allpolys]),
                     **{"shape_" + k: v.astype(np.float32) for k, v in allshapes.items()})
 GEO = {"names": NAMES, "eyes": {s: {"c": [float(x) for x in e["c"]], "r": e["r"]} for s, e in eyes.items()},
-       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "wet")},
+       "eye": {k: E[k] for k in ("irisHalfAngleDeg", "pupilHalfAngleDeg", "corneaBulgeM", "corneaPastIrisDeg", "restUpDeg", "wet")},
        "colours": {k: [float(x) for x in v] for k, v in COL.items()},
        "toothpick": {"a0": [float(x) for x in a0], "axis": [float(x) for x in axis], "lengthM": TP["lengthM"], "insideM": TP["insideM"], "radiusM": TP["radiusM"], "sides": TP["sides"],
                      "ride": {k: [float(x) for x in v] for k, v in ride.items() if np.linalg.norm(v) > 1e-5}},
