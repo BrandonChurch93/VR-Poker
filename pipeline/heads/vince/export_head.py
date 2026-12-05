@@ -793,7 +793,14 @@ def main():
     # every mirror image (vince.json proofs.headMirrored false); it is lit and seen as before.
     if not PROOFS.get("headMirrored", True):
         objs["head"].visible_glossy = False
+    before_body = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=body)
+    # the body too may be left out of the stills' mirror images (lead's B580 (2); vince.json proofs.bodyMirrored false):
+    # it is lit and seen as before. A setting of the proof's light, nothing in the eye.
+    if not PROOFS.get("bodyMirrored", True):
+        for o in bpy.data.objects:
+            if o not in before_body and o.type == "MESH":
+                o.visible_glossy = False
     mount = bpy.data.objects["vince_head_mount"]
     arm = bpy.data.objects["Armature"]
     bpy.context.view_layer.update()
