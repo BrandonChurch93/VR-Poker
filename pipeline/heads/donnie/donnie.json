@@ -3475,5 +3475,33 @@
    24
   ],
   "toothByTooth": true
+ },
+ "mouth": {
+  "note": "B897 (2b). The inside of the mouth is built from these numbers by mouth.py; the template's teeth, gums and tongue are dropped (teethArch, lowerTeethUnderTheBite and gumTopLeansBack above worked on them and are not run). The dark space behind is the head's own lining. MEASURED on b7c5ae89's build before this: the template's upper row stood with its front at y -34.5 and its biting edge 94.5 mm under the eye line at the middle; the lower row's tops 92.5 under. F3's laugh shows about ten upper teeth, seen 14, 9.8, 6.7, 4.7 and 3 mm wide from the middle out: teeth 14, 10.5, 9.5, 8.5 and 8.5 mm wide on a round row about 39 mm in half width are seen 13.7, 9.2, 6.7, 4.6 and 2.8 mm wide from the front. A tooth is [its place along the row mm, its height end to end mm, its biting edge above (upper) or below (lower, minus) the row's edge mm, its thickness at the edge mm, at the neck mm], from the middle out, the same both sides.",
+  "arch": {"halfWidthMm": 39.5, "depthMm": 37.0, "frontYMm": -34.5},
+  "upper": {
+   "edgeZMm": -94.5, "leanMmPerMm": 0.2, "cornerPower": 4.0, "roundPower": 3.0, "widerBy": 0.06,
+   "teeth": [[14.0, 12.0, 0.0, 1.8, 6.5], [10.5, 11.0, 0.6, 1.8, 6.0], [9.5, 11.5, 0.3, 2.6, 7.0], [8.5, 9.5, 1.2, 5.0, 8.0], [8.5, 9.0, 1.5, 5.5, 8.5], [10.5, 8.5, 1.8, 7.0, 9.5]],
+   "film": {"fineTeeth": 5, "rings": [-0.97, -0.85, -0.55, 0.0, 0.55, 0.85, 0.97], "round": 10, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6},
+   "rough": {"fineTeeth": 5, "rings": [-0.9, -0.6, 0.0, 0.6, 0.9], "round": 8, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6}
+  },
+  "lower": {
+   "insideTheUpperRowMm": 3.8, "edgeZMm": -92.5, "leanMmPerMm": 0.12, "cornerPower": 4.0, "roundPower": 3.0, "widerBy": 0.06,
+   "teeth": [[6.0, 9.0, 0.0, 1.5, 5.5], [6.5, 9.0, 0.0, 1.5, 5.5], [7.5, 9.5, 0.0, 2.2, 6.5], [7.5, 8.0, -1.4, 4.5, 7.0], [7.5, 8.0, -1.4, 5.0, 7.5], [10.5, 7.5, -1.4, 7.0, 9.0]],
+   "film": {"fineTeeth": 5, "rings": [-0.95, -0.7, 0.0, 0.7, 0.95], "round": 8, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 6},
+   "rough": {"fineTeeth": 5, "rings": [-0.8, 0.0, 0.8], "round": 6, "ringsBehind": [-0.8, 0.0, 0.8], "roundBehind": 5}
+  },
+  "gums": {
+   "heightMm": 9.0, "crownShownShare": 0.8, "pastLastToothMm": 1.0,
+   "film": {"stations": 41, "loop": [[0.0, 0.4, 0.0], [0.0, 1.0, 0.35], [0.1, 0.6, 1.0], [0.9, -0.6, 1.0], [1.0, -1.0, 0.35], [1.0, -0.4, 0.0]]},
+   "rough": {"stations": 15, "loop": [[0.0, 0.5, 0.0], [0.05, 0.8, 1.0], [0.95, -0.8, 1.0], [1.0, -0.5, 0.0]]}
+  },
+  "tongue": {
+   "tipYMm": -25.5, "widestYMm": -4.0, "backYMm": 34.0, "halfWidthMm": 22.0, "floorZMm": -105.0,
+   "topLine": [[-25.5, -96.5], [-18.0, -94.0], [-8.0, -91.0], [4.0, -88.5], [12.0, -88.5], [22.0, -91.0], [34.0, -96.0]],
+   "tipRoundPower": 0.6, "tipNarrows": 0.25, "domePower": 2.4, "tipReachMm": 30.0, "footStaysOverMm": 5.0, "backStaysOverMm": 15.0,
+   "film": {"rings": [0.2, 0.4, 0.58, 0.74, 0.86, 0.94, 0.985, 1.0], "round": 20},
+   "rough": {"rings": [0.4, 0.75, 0.95, 1.0], "round": 10}
+  }
  }
 }

@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 sys.path.insert(0, HERE)
 import templates  # noqa: E402
+import mouth as mouth_built  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "config/showcase.json")))
 TPL = json.load(open(os.path.join(HERE, "template.json")))
@@ -1573,14 +1574,15 @@ def build_core(T):
         P = P2
     if D.get("lipsMeet"):
         fitted["lipsMeetAtRest"] = lips_meet(P, shapes["jawOpen"], skin_i)
-    if D.get("teethArch"):
+    MOUTH = D.get("mouth")           # the mouth's inside built from numbers (mouth.py): the template's teeth, gums and tongue are not kept
+    if D.get("teethArch") and not MOUTH:
         fitted["teethArch"] = teeth_arch(P, part_k, D["teethArch"], polys)
     # the lower side teeth under the bite: the template carried onto Donnie leaves the tops of the lower side teeth
     # above the lower edge of the upper row (they stand in among the upper teeth), and an open mouth shows them as
     # blocks high beside the tongue. Each column of the lower row is set down until its top is clearMm under the
     # upper row's lower edge; the gum that holds it goes with it, less the further it is from a tooth.
     ub = D.get("lowerTeethUnderTheBite")
-    if ub:
+    if ub and not MOUTH:
         lt_ = np.where(part_k == "teeth_lower")[0]; ut_ = np.where(part_k == "teeth_upper")[0]
         xs_ = np.arange(0.0, ub["toXMm"] + 0.01, ub["binMm"])
         in_bin = lambda idx, x: idx[np.abs(np.abs(P[idx, 0]) - x) < ub["binMm"]]
@@ -1603,11 +1605,62 @@ def build_core(T):
             P[lt_, 2] -= fall(lt_)
         fitted["lowerTeethSetUnderTheBite"] = dict(upperRowsLowerEdgeMm=round(bite, 2), setDownByMmAtX={str(int(x)): round(float(v), 2) for x, v in zip(xs_, drop)},
                                                    gumPointsMoved=int((wg * fall(lg_) > 0.05).sum()))
-    fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
+    only = np.array([""] * len(P), dtype=object)        # a point that is in one tier's file only names the tier
+    if MOUTH:
+        # how the lower jaw carries what stands on it, shape by shape: read from the template's lower teeth as they
+        # stand on Donnie (move = [x, y, z, 1] . X, fitted over all their points), then used for the teeth, the gum
+        # and the tongue built here
+        lt_ = np.where(part_k == "teeth_lower")[0]
+        A_ = np.c_[P[lt_], np.ones(len(lt_))]
+        jaw_fit, misfit = {}, {}
+        for nm, d in shapes.items():
+            if np.abs(d[lt_]).max() < 0.02:
+                continue
+            X_ = np.linalg.lstsq(A_, d[lt_].astype(float), rcond=None)[0]
+            jaw_fit[nm] = X_
+            misfit[nm] = round(float(np.linalg.norm(A_ @ X_ - d[lt_], axis=1).max()), 3)
+        head_n = int(np.isin(part_k, ["skin", "mouth_interior"]).sum())
+        assert np.isin(part_k[:head_n], ["skin", "mouth_interior"]).all(), "the head's points are expected first"
+        made_, said_ = mouth_built.build(MOUTH)
+        newV = np.vstack([m_["V"] for m_ in made_])
+        new_part = np.concatenate([[m_["part"]] * len(m_["V"]) for m_ in made_])
+        new_only = np.concatenate([[m_["tier"]] * len(m_["V"]) for m_ in made_])
+        new_jaw = np.concatenate([[m_["jaw"]] * len(m_["V"]) for m_ in made_])
+        new_front = np.concatenate([m_.get("front", np.zeros(len(m_["V"]))) for m_ in made_])
+        new_stays = np.concatenate([m_.get("stays", np.zeros(len(m_["V"]))) for m_ in made_])
+        new_polys, at_ = [], head_n
+        for m_ in made_:
+            new_polys += [tuple(int(i) + at_ for i in f_) for f_ in m_["F"]]
+            at_ += len(m_["V"])
+        polys = [p_ for p in polys for p_ in [tuple(p)] if max(p_) < head_n] + new_polys
+        P = np.vstack([P[:head_n], newV])
+        part_k = np.concatenate([part_k[:head_n], new_part])
+        only = np.concatenate([only[:head_n], new_only]).astype(object)
+        Aj = np.c_[newV[new_jaw], np.ones(int(new_jaw.sum()))]
+        for nm in list(shapes):
+            add = np.zeros_like(newV)
+            if nm in jaw_fit:
+                add[new_jaw] = Aj @ jaw_fit[nm]
+            shapes[nm] = np.vstack([shapes[nm][:head_n], add]).astype(shapes[nm].dtype)
+        tongue = part_k == "tongue"
+        # at rest: is any of it inside the head's tissue? (nothing is moved for it: the numbers are set so that none is)
+        tris_, lining_ = head_tris(polys, part_k)
+        bvh_ = BVHTree.FromPolygons([Vector(v) for v in P], tris_)
+        deep_ = {}
+        for i in range(head_n, len(P)):
+            hit, n, fi, dist = bvh_.find_nearest(Vector(P[i]))
+            dep = -float((Vector(P[i]) - hit).dot(n))
+            k_ = str(part_k[i]) + (" in the lining" if lining_[fi] else " in skin")
+            if dep > 0:
+                deep_[k_] = dict(points=deep_.get(k_, dict(points=0))["points"] + 1, deepestMm=round(max(deep_.get(k_, dict(deepestMm=0.0))["deepestMm"], dep), 2))
+        fitted["mouth"] = dict(built=said_, theLowerJawsMoveReadFromTheTemplatesLowerTeeth=dict(shapes=len(jaw_fit), worstMisfitMm=max(misfit.items(), key=lambda e: e[1]) if misfit else None),
+                               templatePointsDropped=int(len(Vk) - head_n), pointsInsideTissueAtRest=deep_)
+    else:
+        fitted["teethBroughtOutOfTissueAtRest"] = out_of_lining(P, polys, part_k, D["lipsOffTeeth"]["restClearMm"])
     # the top of the upper gum and the roots of the upper teeth, which no face ever shows, lean back out of the way of
     # the fold of the upper lip: a grin with the lip raised lifts that fold up over them
     gt = D["gumTopLeansBack"]
-    up = np.isin(part_k, ["gums", "teeth_upper"]) & (P[:, 2] > gt["fromZ"]) & (P[:, 1] < gt["frontOfY"])
+    up = np.isin(part_k, ["gums", "teeth_upper"]) & (P[:, 2] > gt["fromZ"]) & (P[:, 1] < gt["frontOfY"]) & (not MOUTH)
     P[up, 1] += gt["backMm"] * smooth01((P[up, 2] - gt["fromZ"]) / (gt["fullZ"] - gt["fromZ"]))
     lips = LipsOffTeeth(P, polys, part_k)
     for nm in list(shapes):
@@ -1615,13 +1668,13 @@ def build_core(T):
     # tongue moves of our own (the template has none): out, tip up, back up
     ti = np.where(tongue)[0]
     tb = SPEECH["tongue"]
-    front = smooth01((b["yFront"] + 0.03 - Vk[ti, 1]) / 0.03)       # 1 at the tip, 0 well back
+    front = new_front[ti - head_n] if MOUTH else smooth01((b["yFront"] + 0.03 - Vk[ti, 1]) / 0.03)       # 1 at the tip, 0 well back
     own = {}
     # the tongue is the part of the mouth's inside within a box; the floor of that box and its back end are the floor
     # of the mouth and the throat, which stay where they are when the tongue comes out (carried forward with it,
     # they came out through the skin under the chin)
     to = D["tongueOut"]
-    stays = smooth01((Vk[ti, 2] - b["zLow"]) / to["floorStaysOverM"]) * smooth01((b["yBack"] - Vk[ti, 1]) / to["backStaysOverM"])
+    stays = new_stays[ti - head_n] if MOUTH else smooth01((Vk[ti, 2] - b["zLow"]) / to["floorStaysOverM"]) * smooth01((b["yBack"] - Vk[ti, 1]) / to["backStaysOverM"])
     wt_out = (0.35 + 0.65 * front) * stays
     for nm, mv, wt in (("tongueOut", tb["outM"], wt_out), ("tongueTip", tb["tipLiftM"], front), ("tongueBack", tb["backLiftM"], 1 - front)):
         o = np.zeros_like(P)
@@ -1791,7 +1844,7 @@ def build_core(T):
             shapes[nm] = (drawn_in(P0 + shapes[nm]) - P).astype(shapes[nm].dtype)
     fitted["mouthDrawnInFrontOfTheBodysNeck"] = dict(backWallWasAtYMm=round(float(P0[inn, 1].max()), 1), backWallNowAtYMm=round(float(P[inn, 1].max()), 1),
                                                      neckFrontAtYMm=nb["neckFrontAtYMm"])
-    return dict(P=P, polys=polys, part=part_k, shapes=shapes, eyeC=eyeC, fitted=fitted, names=names)
+    return dict(P=P, polys=polys, part=part_k, shapes=shapes, eyeC=eyeC, fitted=fitted, names=names, only=only)
 
 
 # -------------------------------------------------------------------- colours
@@ -1871,7 +1924,7 @@ def skin_colours(core):
     w = smooth01((dist - so["gumBandMm"]) / so["fadeMm"])
     C[gm] = C[gm] * (1 - w[:, None]) + np.array(COL[so["colour"]])[None] * w[:, None]
     core["fitted"]["gumPointsPaintedAsTheDarkSocket"] = int((w > 0.5).sum())
-    tb = dk.get("tongueBody") if dk else None
+    tb = dk.get("tongueBody") if dk and not D.get("mouth") else None
     if tb:      # the tongue's piece ends at the template's box; the tongue's back and top run on in the gums' part. They take the tongue's colour at their place, so no edge is drawn round the tongue
         r_ = dk["parts"]["tongue"]
         w_ = inside_dark(P[gm], r_)
@@ -3456,7 +3509,7 @@ def build(tier, out_dir, core, record):
     root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
 
     def sub(parts):
-        sel = np.isin(part, parts)
+        sel = np.isin(part, parts) & np.isin(core["only"], ["", tier])
         idx = np.where(sel)[0]
         remap = -np.ones(len(P), int); remap[idx] = np.arange(len(idx))
         f = [tuple(int(remap[i]) for i in p) for p in polys if all(sel[i] for i in p)]
@@ -3499,7 +3552,9 @@ def build(tier, out_dir, core, record):
         sh = {n: d for n, d in sh.items() if np.abs(d).max() > 0.02}
         ob = make_object(nm, P[idx], f, C[idx], mats[mat], sh, root)
         comes_out = None
-        if nm == "gums":            # the points that come out with the tongue: what tongueOut moves beyond its share of the jaw's opening
+        if D.get("mouth"):          # built for this tier as it is: nothing is thinned
+            ratio = 1.0
+        elif nm == "gums":            # the points that come out with the tongue: what tongueOut moves beyond its share of the jaw's opening
             own_move = core["shapes"]["tongueOut"][idx] - core["fitted"]["tongueOutOpensJawBy"] * core["shapes"]["jawOpen"][idx]
             comes_out = np.linalg.norm(own_move, axis=1) > D["tongueOut"]["thinnedApartOverMm"]
         decimate(ob, ratio, apart=comes_out, apart_ratio=tp.get("tongueRatio"))
@@ -3613,7 +3668,7 @@ def main():
             record["mustacheStretch"] = stretch_of(m["V"], mt, full, st["stretchedOver"], st["squeezedUnder"])
             np.savez_compressed(os.path.join(out_dir, "core.npz"), P=core["P"], part=core["part"].astype(str), tris=skin.tris,
                                 names=np.array(core["names"]), shapes=np.stack([core["shapes"][n] for n in core["names"]]).astype(np.float32),
-                                eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]), mustShapes=np.stack([full[n] for n in core["names"]]).astype(np.float32),
+                                only=core["only"].astype(str), eyeC=core["eyeC"], mustV=m["V"], mustTri=np.array([b[0] for b in m["binds"]]), mustW=np.array([b[1] for b in m["binds"]]), mustShapes=np.stack([full[n] for n in core["names"]]).astype(np.float32),
                                 polys=np.array([p + (-1,) * (4 - len(p)) for p in core["polys"]]))
     record["hairBuiltBy"] = "hair_build.py and hair.json (the hair builder's)" if hb else "build_head.py (--own-hair)"
     if hb:
