@@ -6,7 +6,7 @@ def summ(path):
     for man in ('Vince','Donnie'):
         T=[t for t in d['turns'] if t['man']==man]
         o={}
-        for kind in ('begins','ends','cut'):
+        for kind in ('begins','ends','cut','over'):
             xs=sorted(T,key=lambda t:-t['deg']); xs=[t for t in xs if t['kind']==kind]
             if not xs: o[kind]=None; continue
             degs=[t['deg'] for t in xs]

@@ -57,7 +57,7 @@ const vince = await loadBuiltVince({ files: files("vince"), tier, config });
 const donnie = await loadBuiltDonnie({ files: files("donnie"), tier, config });
 seatVince(vince, config);
 seatDonnie(donnie, config);
-interface Now { name: string; step: number; as: string; from?: { name: string; step: number }; mix?: number }
+interface Now { name: string; step: number; as: string; from?: Now; mix?: number }
 interface Unit {
   bones: readonly THREE.Object3D[];
   clips: ReadonlyMap<string, { steps: number }>;
@@ -117,7 +117,7 @@ for (const man of MEN) {
   }
 }
 
-interface Turn { seed: number; tick: number; man: Man; from: string; to: string; fromAction: string; toAction: string; deg: number; bone: string; kind: "begins" | "ends" | "cut" }
+interface Turn { seed: number; tick: number; man: Man; from: string; to: string; fromAction: string; toAction: string; deg: number; bone: string; kind: "begins" | "ends" | "cut" | "over" }
 interface Reach {
   seed: number; man: Man; action: string; variant: number; since: number; until: number; performance: string; hand: "L" | "R";
   stepsShown: number; reachStep: number; reachTick: number; reachM: number;
@@ -234,13 +234,17 @@ for (const seed of seeds) {
       const s = world.men[man] as ManState;
       const now = u.at(s, tick, k);
       const was = last[man];
-      if (was && !sameNow(was.now, now) || (was && was.since !== s.actionSince && now.as === "PLAYS")) {
+      const changed = (was && !sameNow(was.now, now)) || (was && was.since !== s.actionSince && now.as === "PLAYS");
+      // A scene that goes over from one performance to the next (`from`, `mix`) is measured on every step of
+      // the going-over too, not only on the tick the name changes: kind "over".
+      const over = !changed && was && (was.now.from !== undefined || now.from !== undefined) && JSON.stringify(was.now) !== JSON.stringify(now);
+      if (changed || over) {
         u.show(was!.now);
         const a = quats(u);
         u.show(now);
         const b = quats(u);
         const gr = greatest(u, a, b);
-        const kind: Turn["kind"] = now.as === "HOLD" ? "ends" : was!.now.as === "HOLD" ? "begins" : "cut";
+        const kind: Turn["kind"] = over ? "over" : now.as === "HOLD" ? "ends" : was!.now.as === "HOLD" ? "begins" : "cut";
         turns.push({ seed, tick, man, from: keyNow(was!.now), to: keyNow(now), fromAction: was!.action, toAction: s.action, deg: gr.deg, bone: gr.bone, kind });
       }
       last[man] = { now, action: tick >= s.actionUntil ? "idle" : s.action, since: s.actionSince, until: s.actionUntil };

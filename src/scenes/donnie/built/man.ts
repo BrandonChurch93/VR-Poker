@@ -10,6 +10,7 @@ import type { Face, FaceWorld, Performance } from "../../../faces/types";
 import { DONNIE } from "../character";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
+import { makePoser } from "../../men/mix";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -66,6 +67,8 @@ export interface BuiltDonnie {
   stepped: boolean;
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawDonnieOptions): ShownDonnie;
   pose(name: string, step: number): void;
+  /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
+  showNow(now: Readonly<Now>): void;
   dispose(): void;
 }
 
@@ -196,13 +199,16 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     bone.position.addScaledVector(_v, m);
   };
 
+  const poseDrawn = makePoser(bones, pose);
+
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
     // 1. Action pose resets every bone and writes the STEP performance frame.
-    pose(now.name, now.step);
+    // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
+    poseDrawn(now);
     root.updateMatrixWorld(true);
     order.push("action");
 
@@ -328,6 +334,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     stepped: options.stepped !== false,
     drawAt,
     pose,
+    showNow: poseDrawn,
     dispose,
   };
   return man;

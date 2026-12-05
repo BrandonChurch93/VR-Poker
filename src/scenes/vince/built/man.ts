@@ -13,6 +13,7 @@ import { VINCE } from "../character";
 import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
 import { frameOf, poseOf } from "../../sal/puppet/pose";
 import { performanceAt, type Now } from "./played";
+import { makePoser } from "../../men/mix";
 
 export const BREATH_M = VINCE.idle.breathM;
 export const CHEST = "chest";
@@ -82,6 +83,8 @@ export interface BuiltVince {
   drawAt(world: Readonly<World>, tick: number, options?: DrawOptions): Shown;
   /** Apply one performance's STEP pose to every bone from rest. */
   pose(name: string, step: number): void;
+  /** Poses the bones for what `performanceAt` answers: a performance's step, or the going-over from the pose he was in (src/scenes/men/drawn.ts). The face and the breath are not laid on. */
+  showNow(now: Readonly<Now>): void;
   /** Disposes every geometry and material under root. */
   dispose(): void;
 }
@@ -209,13 +212,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     bone.position.addScaledVector(_v, m);
   };
 
+  const poseDrawn = makePoser(bones, pose);
+
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
     // 1. Apply action pose cleanly from rest to every bone.
-    pose(now.name, now.step);
+    // (the going-over from the pose he was in, for the first steps after a change: src/scenes/men/drawn.ts)
+    poseDrawn(now);
     root.updateMatrixWorld(true);
     order.push("action");
 
@@ -239,6 +245,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const up = _b.set(0, 1, 0).applyQuaternion(_want).toArray();
         const told = poseOf(s, tick, world.seed, VINCE, c);
         let eyeHalfM: number | undefined;
+        // The body's laugh goes to the face (the lead's B552 (1); src/faces reads `body.laugh` from the faces'
+        // commit 0179ee56 on, as Sal's and Donnie's man.ts pass it there). Laid in by a spread so that this file
+        // compiles before and after the face's type names it.
+        const laugh = s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen } : undefined;
         const read = (): Face =>
           faceAt({
             man: "Vince",
@@ -248,7 +258,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             performance: options.lines?.get(s.lineId) ?? null,
             lastPerformance: options.lines?.get(s.lastLineId) ?? null,
             seat: { eyes: [_v.x, _v.y, _v.z], forward, up, eyeHalfM },
-            body: { puff: told.puff, smile: told.smile, brow: told.brow },
+            body: { puff: told.puff, smile: told.smile, brow: told.brow, ...(laugh ? { laugh } : {}) },
             stepped: man.stepped,
             head: head.numbers,
           });
@@ -323,7 +333,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     for (const m of mats) m.dispose();
   };
 
-  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, dispose };
+  const man: BuiltVince = { root, body, head, standinHead, stepped: options.stepped !== false, props, names, clips, bones, drawAt, pose, showNow: poseDrawn, dispose };
   return man;
 };
 
