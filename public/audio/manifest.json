@@ -11687,6 +11687,72 @@
     ]
    }
   },
+  "D3.07": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D3.07",
+     "seconds": 1.03,
+     "loop": null,
+     "lufs": -20.1,
+     "peakDb": -3.5,
+     "index": 0,
+     "id": "D3.07",
+     "take": 1,
+     "source": "audio/voice/cuts/D3.07.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.15,
+     "to": 0.9
+    },
+    "firstWordAfterSound": 0.173,
+    "words": [
+     {
+      "w": "Anyway.",
+      "start": 0.323,
+      "end": 0.727
+     }
+    ]
+   }
+  },
+  "E4.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/E4.08",
+     "seconds": 0.86,
+     "loop": null,
+     "lufs": -20.7,
+     "peakDb": -5.4,
+     "index": 0,
+     "id": "E4.08",
+     "take": 1,
+     "source": "audio/voice/cuts/E4.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.13,
+     "to": 0.71
+    },
+    "firstWordAfterSound": 0.054,
+    "words": [
+     {
+      "w": "Here.",
+      "start": 0.184,
+      "end": 0.41
+     }
+    ]
+   }
+  },
   "radio.last_kiss_goodnight": {
    "kind": "music",
    "pieces": [
@@ -12298,6 +12364,25 @@
    "why": [
     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Allergies!\"; small.en heard \"Oooooooh, heh, allergies!\"; medium.en heard \"Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww\": the two hearings differ from the row and from each other: not a failed take, no remake unattended",
     "the first word starts late after the file's first sound (Decision B48): \"Allergies!\" starts at 2.494 s, the file sounds from 0.02 s, 2.474 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "D3.07",
+   "id": "D3.07",
+   "piece": "D3.07",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Anyway.\"; small.en heard \"...anyway.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+    "the first word starts late after the file's first sound (Decision B48): \"Anyway.\" starts at 0.323 s, the file sounds from 0.15 s, 0.173 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "E4.08",
+   "id": "E4.08",
+   "piece": "E4.08",
+   "order": "a voice row not failed, heard with another word by the speech-to-text check (kit/addenda/009, section 5, M24)",
+   "why": [
+    "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Here.\"; small.en heard \"Here.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
    ]
   },
   {
@@ -49584,6 +49669,177 @@
       "timing": "public/audio/mp3/voice/D3.04.json"
      }
     }
+   },
+   {
+    "id": "D3.07",
+    "piece": "D3.07",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/D3.07.wav",
+    "gainDb": 0,
+    "seconds": 1.03,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.15,
+      "to": 0.9
+     },
+     "firstWordAfterSound": 0.173,
+     "movedBy": {
+      "start": {
+       "w": "Anyway.",
+       "by": 0.173,
+       "timing": 0.15,
+       "tool": 0.323
+      },
+      "end": {
+       "w": "Anyway.",
+       "by": 0.063,
+       "timing": 0.79,
+       "tool": 0.727
+      }
+     },
+     "words": [
+      {
+       "w": "Anyway.",
+       "start": 0.323,
+       "end": 0.727
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D3.07.ogg",
+      "bytes": 9525,
+      "sha256": "7e8f0001ad10fa48",
+      "seconds": 1.03,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 49440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.030 s on disk against 1.030 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -20.1,
+      "timing": "public/audio/opus/voice/D3.07.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D3.07.mp3",
+      "bytes": 8660,
+      "sha256": "51f43e28a032d386",
+      "seconds": 1.03,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 49440 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.030 s on disk against 1.030 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.1 dB against -3.6 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.5,
+      "timing": "public/audio/mp3/voice/D3.07.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Anyway.\"; small.en heard \"...anyway.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+     "the first word starts late after the file's first sound (Decision B48): \"Anyway.\" starts at 0.323 s, the file sounds from 0.15 s, 0.173 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "E4.08",
+    "piece": "E4.08",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/E4.08.wav",
+    "gainDb": 0,
+    "seconds": 0.86,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.13,
+      "to": 0.71
+     },
+     "firstWordAfterSound": 0.054,
+     "movedBy": {
+      "start": {
+       "w": "Here.",
+       "by": 0.054,
+       "timing": 0.13,
+       "tool": 0.184
+      },
+      "end": {
+       "w": "Here.",
+       "by": 0.3,
+       "timing": 0.71,
+       "tool": 0.41
+      }
+     },
+     "words": [
+      {
+       "w": "Here.",
+       "start": 0.184,
+       "end": 0.41
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/E4.08.ogg",
+      "bytes": 6931,
+      "sha256": "6040a1d76f6ef1b1",
+      "seconds": 0.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.7,
+      "timing": "public/audio/opus/voice/E4.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/E4.08.mp3",
+      "bytes": 7316,
+      "sha256": "8626e892637fd563",
+      "seconds": 0.86,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 41280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.860 s on disk against 0.860 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.4 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.6 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.6 dB)"
+       ]
+      },
+      "lufs": -21.1,
+      "timing": "public/audio/mp3/voice/E4.08.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row heard with another word: speech-to-text (STATED by a tool, not a hearing; two hearings): the row \"Here.\"; small.en heard \"Here.\": passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first"
+    ]
    }
   ],
   "music": [

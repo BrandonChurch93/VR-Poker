@@ -21210,6 +21210,130 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:17 AM MT",
    "file": "out/work/halves/A6.18.take1.second.wav"
+  },
+  "0af844db07e1bd8e84a4b93df833abf99acea10815485f140b1bd3543ab2e649:small.en": {
+   "text": "Here.",
+   "words": [
+    {
+     "w": "Here.",
+     "start": 0,
+     "end": 0.4,
+     "p": 0.582
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:26 AM MT",
+   "file": "out/work/halves/E4.08.take1.first.wav"
+  },
+  "0af844db07e1bd8e84a4b93df833abf99acea10815485f140b1bd3543ab2e649:medium.en": {
+   "text": "Here.",
+   "words": [
+    {
+     "w": "Here.",
+     "start": 0,
+     "end": 0.38,
+     "p": 0.495
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:26 AM MT",
+   "file": "out/work/halves/E4.08.take1.first.wav"
+  },
+  "6c5fd63450f2459f04384253555242cc5a00b535dbf2f6fd95031513c0e51c94:small.en": {
+   "text": "Here. Here.",
+   "words": [
+    {
+     "w": "Here.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.645
+    },
+    {
+     "w": "Here.",
+     "start": 1.2,
+     "end": 1.36,
+     "p": 0.973
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:26 AM MT",
+   "file": "out/work/halves/E4.08.take1.second.wav"
+  },
+  "6c5fd63450f2459f04384253555242cc5a00b535dbf2f6fd95031513c0e51c94:medium.en": {
+   "text": "Here. Here.",
+   "words": [
+    {
+     "w": "Here.",
+     "start": 0,
+     "end": 0.5,
+     "p": 0.778
+    },
+    {
+     "w": "Here.",
+     "start": 1.06,
+     "end": 1.36,
+     "p": 0.96
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:27 AM MT",
+   "file": "out/work/halves/E4.08.take1.second.wav"
+  },
+  "5289ee8dcccbe5390abe937608ec4a379e243cf92b5b163ed64ed65362c57e5c:small.en": {
+   "text": "Anyway...",
+   "words": [
+    {
+     "w": "Anyway...",
+     "start": 0,
+     "end": 1.3,
+     "p": 0.629
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:27 AM MT",
+   "file": "out/work/halves/D3.07.take1.first.wav"
+  },
+  "5289ee8dcccbe5390abe937608ec4a379e243cf92b5b163ed64ed65362c57e5c:medium.en": {
+   "text": "Anyway...",
+   "words": [
+    {
+     "w": "Anyway...",
+     "start": 0,
+     "end": 1.3,
+     "p": 0.706
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:28 AM MT",
+   "file": "out/work/halves/D3.07.take1.first.wav"
+  },
+  "5b3862477d8ba861be3e7dd66d566a218ff0b95c9146f91af0a8d15aaff1277a:small.en": {
+   "text": "...anyway.",
+   "words": [
+    {
+     "w": "...anyway.",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.517
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:28 AM MT",
+   "file": "out/work/halves/D3.07.take1.second.wav"
+  },
+  "5b3862477d8ba861be3e7dd66d566a218ff0b95c9146f91af0a8d15aaff1277a:medium.en": {
+   "text": "Anyway…",
+   "words": [
+    {
+     "w": "Anyway…",
+     "start": 0,
+     "end": 1,
+     "p": 0.61
+    }
+   ],
+   "model": "medium.en",
+   "when": "Dec 5, 2026, 2:28 AM MT",
+   "file": "out/work/halves/D3.07.take1.second.wav"
   }
  },
  "rows": {
@@ -28919,6 +29043,82 @@
    "listenFirst": true,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 2:18 AM MT"
+  },
+  "E4.08": {
+   "id": "E4.08",
+   "piece": "rest9",
+   "take": "E4.08.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Here.",
+   "cut": {
+    "file": "audio/voice/source/E4.08.take1.wav",
+    "start": 0,
+    "end": 0.86
+   },
+   "sha256": "0af844db07e1bd8e",
+   "first": {
+    "model": "small.en",
+    "heard": "Here.",
+    "pass": true,
+    "want": [
+     "here"
+    ],
+    "got": [
+     "here"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:29 AM MT"
+  },
+  "D3.07": {
+   "id": "D3.07",
+   "piece": "rest9",
+   "take": "D3.07.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Anyway.",
+   "cut": {
+    "file": "audio/voice/source/D3.07.take1.wav",
+    "start": 1.61,
+    "end": 2.64
+   },
+   "sha256": "5b3862477d8ba861",
+   "first": {
+    "model": "small.en",
+    "heard": "...anyway.",
+    "pass": true,
+    "want": [
+     "anyway"
+    ],
+    "got": [
+     "anyway"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": true,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:29 AM MT"
   }
  }
 }

@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 160 cut files heard; 148 pass (10 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 16 not failed and named to listen to first.
+Counts: 162 cut files heard; 150 pass (10 of them by the second hearing only); 0 a fault by both hearings; 0 a line voiced alone that both hear with the same other word; 18 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -17,7 +17,7 @@ None.
 
 None.
 
-## Not failed, to listen to first, with what was heard (16)
+## Not failed, to listen to first, with what was heard (18)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,8 @@ None.
 | `A9.03` | rest9 | Nothing. | Nothing. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `A9.22` | rest9 | Trips. | Trips. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `B5.04` | rest9 | Brave. | BOOF! | Ralph. | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
+| `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.02` | weather | Oh, here we go. | Ah, here we go. | Ah, here we go. | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.04` | weather | A signal for what? | The signal for what? | The signal for what? | both hearings hear the same other word in a word's place, inside a scene: not a failed take, no remake unattended |
 | `D2.10` | weather | Allergies! | Oooooooh, heh, allergies! | Owwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww | the two hearings differ from the row and from each other: not a failed take, no remake unattended |
@@ -45,7 +47,7 @@ None.
 | `A6.66` | hand | Damn, fold. | Ah, damn, fold. | Damn. Fold. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `A7.09` | hand | Vince, again. | Ah, Vince, again. | Ah, Vince again. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (148)
+## Passed (150)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -187,6 +189,8 @@ None.
 | `B10.01` | rest9 | Not your turn, new guy. | Not your turn, new guy. | not needed | passed |
 | `D3.01` | rest9 | Anyway. | Anyway... | not needed | passed |
 | `D3.04` | rest9 | Where was I? | Where was I? | not needed | passed |
+| `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
+| `E4.08` | rest9 | Here. | Here. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the first stretch kept (kit/addenda/009, M27); named among those to listen to first |
 | `D2.01` | weather | Did I ever tell you guys I dated the weather girl? Channel nine. | Did I ever tell you guys I dated the Weather Girl? Channel 9! | not needed | passed |
 | `D2.03` | weather | True story, six weeks. And when she pointed at the map on TV? That was a signal — for me. | True story six weeks and when she pointed at the map on TV, that was a signal for me | not needed | passed |
 | `D2.05` | weather | Like if she pointed at the coast, that meant she was thinking about me. | Like if she pointed at the coast, that meant she was thinking about me. | not needed | passed |

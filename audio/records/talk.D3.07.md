@@ -37,3 +37,27 @@
 - Wrong words by a speech-to-text check (`kit/addenda/009`, section 5, M24; faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; small.en then medium.en; a tool's word, not a hearing): a fault by both hearings: D3.07; a line voiced alone that both hearings hear with the same other word: none; to listen to first: none
 - The timing that ships: checked against each file's own sound when the row is shipped (`kit/addenda/009`, section 4; `audio/records/TIMING.md`)
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+## Cut at the silence between its two halves (Dec 5, 2026, 2:28:56 AM MT)
+
+- Rule: `kit/addenda/009`, section 6 (M27). No call was made and no credits were spent: `node pipeline/sound/halves.mjs --line D3.07`
+- The row's words: "Anyway.". Sent: "[flat, taking his time] Anyway."
+- Take `audio/voice/source/D3.07.take1.wav` (sha256 26f0c18b6390023b): sounding runs 0.170 to 1.200, 1.760 to 2.510 s; the silence between the halves 1.200 to 1.760 s (0.560 s; silence is 40 dB under the take's own peak, in slices of 10 ms, MEASURED); the service's letters lie at 1.760 to 2.400 s, in the second stretch
+  - D3.07.take1, first stretch, 0.020 to 1.350 s: small.en heard "Anyway..."; medium.en heard "Anyway..." (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+  - D3.07.take1, second stretch, 1.610 to 2.640 s: small.en heard "...anyway."; medium.en heard "Anyway…" (STATED by a tool, faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz; not a hearing by a person)
+- Measured on each stretch (the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT; the pitch by autocorrelation, frames of 0.04 s every 0.005 s, the sound owner's numbers):
+  - D3.07.take1, first stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.150 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 41.3 dB under the take's peak; the pitch over its last voiced 150 ms falls: -5.17 semitones, 76 to 57 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -19.4 dB against -25.9 to -16.9 dB over Vince's 39 other kept lines (PASS); both hearings hear the row's words once (PASS)
+  - D3.07.take1, second stretch: 1 sound in it (PASS: one only); quiet kept 0.150 s before and 0.130 s after its sound (PASS: 0.04 s or more each side); both ends of the cut in a slice under the silence line (PASS); the loudest sample outside its sound 41.3 dB under the take's peak; the pitch over its last voiced 150 ms falls: -4.99 semitones, 88 to 66 Hz by the line through 30 frames (PASS: falls, or holds within 1 semitone); level of its sound -19.6 dB against -25.9 to -16.9 dB over Vince's 39 other kept lines (PASS); both hearings hear the row's words once (PASS)
+- Both stretches are kept in the work folder (not in git): `out/work/halves/D3.07.take1.first.wav`, `out/work/halves/D3.07.take1.second.wav`
+- Kept: the second stretch of `D3.07.take1`, 1.610 to 2.640 s (1.030 s), the one in which the service's letters lie: `audio/voice/cuts/D3.07.wav` (sha256 5b3862477d8ba861)
+- The other stretch, kept for Brandon and not shipped: `audio/voice/cuts/other/D3.07.wav` (0.020 to 1.350 s). The whole takes stay in `audio/voice/source/`
+- Timing data of the file: the service's times, moved to the file's start; letters 0.150 to 0.790 s
+- Checks that need no ears, on the file written:
+  - PASS: no clipping: 0 samples at full scale
+  - PASS: not silent: the file's loudest sample is -3.6 dB
+  - PASS: the file holds its cut: 1.030 s on disk against 1.030 s cut
+  - PASS: the file holds the row's words once: no second silence between two sounds: 1 sounding run, no silence of 0.2 s or longer between two
+  - PASS: no bracketed direction is spoken aloud, as far as timing can tell: the file's first sound is at 0.150 s and its first letter at 0.150 s
+  - PASS: the timing data starts with the sound (kit/addenda/009, section 4, M23: 0.1 s): 0.000 s apart
+- The row ships named among those to listen to first (M27).
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)

@@ -1,7 +1,7 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 291,
+ "own": 293,
  "groups": {
   "sound": {
    "rows": 132,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 156
+   "own": 158
   },
   "mix": {
    "rows": 1,
@@ -2402,6 +2402,20 @@
    "files": [
     "public/audio/opus/voice/D3.04.ogg",
     "public/audio/mp3/voice/D3.04.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.D3.07",
+   "files": [
+    "public/audio/opus/voice/D3.07.ogg",
+    "public/audio/mp3/voice/D3.07.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.E4.08",
+   "files": [
+    "public/audio/opus/voice/E4.08.ogg",
+    "public/audio/mp3/voice/E4.08.mp3"
    ]
   }
  ]
