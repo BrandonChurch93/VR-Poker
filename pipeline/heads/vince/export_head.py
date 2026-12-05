@@ -25,7 +25,7 @@ SOFT = ("skin", "mouth_interior")
 FILM = {"teeth_upper": 1250, "teeth_lower": 1250, "gums": 900, "tongue": 420}     # the film head's hidden parts are thinned; skin, hair and brows keep every point
 HAIR_ROUGH = 0.46
 BROW_ROUGH = 0.5        # the brow is the hair's clay, worked as smooth: its strands catch the light as F2's do
-ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
+ROUGH = {"budget": 6600, "browRimSinkMm": 0.8, "normalsFromFilm": True, "normalsKeepOwnUnder": 0.0, "parts": {"hair": 1200, "brow": 160, "teeth_upper": 420, "teeth_lower": 420, "gums": 240, "tongue": 120, "mouth_interior": 220}}
 # The rough file is drawn in 4 draws and under 14,000 triangles (lead's B383 (5), B496 (4)): the skin with the hair, the
 # teeth and the tongue as ONE primitive under the skin's material, each eyeball one primitive, the pick one. So on the
 # rough head the hair has the skin's roughness and no comb-line picture: its points lie on the flat margin of the skin's
@@ -198,6 +198,10 @@ def lid_lip_normals(head, H):
     me = head.data
     n0 = np.zeros(len(me.vertices) * 3, dtype=np.float32); me.vertices.foreach_get("normal", n0); n0 = n0.reshape(-1, 3).astype(float)
     P = np.asarray(H["verts"], float); n1 = n0.copy(); out = {}
+    given = H.get("normals")
+    if given is not None:                               # the rough head: the film surface's normals where reduce() carried them over
+        has = ~np.isnan(given[:, 0])
+        n1[has] = given[has]
     for side, e in GEO["eyes"].items():
         v = P - np.array(e["c"]); d = np.linalg.norm(v, axis=1); rad = v / np.maximum(d, 1e-9)[:, None]
         zone = (H["part"] == "skin") & (d < e["r"] + LIP["withinMm"] * 1e-3) & (v[:, 2] < -LIP["belowMm"][0] * 1e-3) & (v[:, 2] > -LIP["belowMm"][1] * 1e-3) \
@@ -248,6 +252,8 @@ def cap_neck(H):
     for k in ("colour", "uv"):
         out[k] = np.vstack([H[k], H[k][take], H[k][take].mean(0)[None]])
     out["shapes"] = {k: np.vstack([d, d[take], d[take].mean(0)[None]]) for k, d in H["shapes"].items()}
+    if H.get("normals") is not None:
+        out["normals"] = np.vstack([H["normals"], np.full((len(pts) + 1, 3), np.nan)])     # the cap keeps its own
     n = np.zeros(3)
     for (a, b) in ring:
         n += np.cross(V[a] - V[b], out["verts"][mid] - V[b])
@@ -410,6 +416,9 @@ def export(H, names, path, ball_rings, one_draw=False):
 
 
 # ---------------------------------------------------------------- fewer points
+CARRIED = {}
+
+
 def reduce(H, keep_names, plan=None):
     """plan None: the rough head (every part to its ROUGH count, the skin to what is left of the budget).
     plan given ({part: points}): only those parts are thinned, every other part is kept point for point."""
@@ -424,7 +433,7 @@ def reduce(H, keep_names, plan=None):
         want = {p: min(counts[p], plan.get(p, counts[p])) for p in counts}
         groups = [[q for q in g if q in counts] for g in (("skin", "mouth_interior"), ("gums", "tongue"))] + \
                  [[q] for q in counts if q not in ("skin", "mouth_interior", "gums", "tongue")]
-    Vn, Pn, partn, coln, uvn = [], [], [], [], []
+    Vn, Pn, partn, coln, uvn, Nn = [], [], [], [], [], []
     Sn = {k: [] for k in keep_names}
     off = 0
     for grp in groups:
@@ -437,7 +446,7 @@ def reduce(H, keep_names, plan=None):
         if counts[p] <= want[p]:                               # kept point for point
             for k in keep_names:
                 Sn[k].append(H["shapes"][k][sel])
-            coln.append(H["colour"][sel]); Vn.append(H["verts"][sel]); uvn.append(H["uv"][sel])
+            coln.append(H["colour"][sel]); Vn.append(H["verts"][sel]); uvn.append(H["uv"][sel]); Nn.append(np.full((len(sel), 3), np.nan))
             Pn += [tuple(int(i) + off for i in q) for q in pp]
             partn += list(part[sel])
             off += len(sel)
@@ -510,11 +519,36 @@ def reduce(H, keep_names, plan=None):
             Sn[k].append(dd)
         coln.append((H["colour"][sel][idx] * wts[:, :, None]).sum(1))
         uvn.append((H["uv"][sel][idx] * wts[:, :, None]).sum(1))
+        # The rough head's normals (lead's B816 (4)). A thinned point's own normal is the mean of a few large triangles',
+        # so across a ridge two neighbours' normals stand far apart and the light's edge falls as one hard line along the
+        # triangles' edges (MEASURED on the rough cheek of 8800f7be: neighbours within 6 mm 17 degrees apart at the
+        # median, 73 at the most). Each thinned point takes the normal the film head's surface has at the place it lies
+        # nearest to, the same place its colour and its shapes are read from. No point moves, no triangle changes. Where
+        # the film's normal there looks away from the point's own (a fold the thinning closed), the own one is kept.
+        if plan is None and ROUGH.get("normalsFromFilm", True):
+            n_old = np.zeros_like(old)
+            fn = np.cross(old[tris[:, 1]] - old[tris[:, 0]], old[tris[:, 2]] - old[tris[:, 0]])
+            for c in range(3):
+                np.add.at(n_old, tris[:, c], fn)
+            n_old /= np.maximum(np.linalg.norm(n_old, axis=1), 1e-12)[:, None]
+            nn = (n_old[idx] * wts[:, :, None]).sum(1)
+            ln = np.linalg.norm(nn, axis=1)
+            nn = nn / np.maximum(ln, 1e-12)[:, None]
+            own = (ln < 0.3) | ((nn * n_new).sum(1) < ROUGH.get("normalsKeepOwnUnder", 0.0))
+            nn[own] = np.nan
+            ang = np.degrees(np.arccos(np.clip((nn[~own] * n_new[~own]).sum(1), -1, 1)))
+            CARRIED[p] = {"points": int(len(V)), "taken": int((~own).sum()), "ownKept": int(own.sum()), "turnedMedianDeg": round(float(np.median(ang)), 1),
+                          "turned90thDeg": round(float(np.percentile(ang, 90)), 1), "turnedMostDeg": round(float(ang.max()), 1)}
+            lap("normals from the film's surface, " + p + ": " + json.dumps(CARRIED[p]))
+            Nn.append(nn)
+        else:
+            Nn.append(np.full((len(V), 3), np.nan))
         Vn.append(V)
         Pn += [tuple(int(i) + off for i in q) for q in polys]
         partn += list(part[sel][idx[np.arange(len(V)), wts.argmax(1)]])
         off += len(V)
-    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln), uv=np.vstack(uvn))
+    return dict(verts=np.vstack(Vn), polys=Pn, part=np.array(partn, dtype=object), shapes={k: np.vstack(v) for k, v in Sn.items()}, colour=np.vstack(coln), uv=np.vstack(uvn),
+                normals=np.vstack(Nn))
 
 
 # ---------------------------------------------------------------- teeth and tongue through the flesh
@@ -888,6 +922,7 @@ def main():
         rec["draws"] = {"film": glb_draws(film), "rough": glb_draws(rough)}
         rec["neckCap"] = {"film": CAPPED.get(False), "rough": CAPPED.get(True)}
         rec["roughBrowRim"] = dict(BROW_RIM)
+        rec["roughNormalsFromFilm"] = dict(CARRIED)
         d = rec["draws"]["rough"]
         if d["draws"] > 4 or d["triangles"] >= 14000 or d["casting"] != ["head"] or rec["draws"]["film"]["casting"] != ["head"]:
             raise SystemExit("the rough head is over its share (4 draws, under 14,000 triangles, the head alone casting): " + json.dumps(rec["draws"]))
