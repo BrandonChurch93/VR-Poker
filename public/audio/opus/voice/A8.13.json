@@ -1,0 +1,378 @@
+{
+ "id": "A8.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A8.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A8.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[hushed, disbelieving, then loud] Straight flush, in my bar. Somebody check his sleeves!",
+ "scene": {
+  "file": "audio/voice/source/A8.13.take1.wav",
+  "start": 0.03,
+  "end": 4.4
+ },
+ "seconds": 4.37,
+ "words": {
+  "start": 0.29,
+  "end": 4.45
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.281
+  },
+  {
+   "c": "S",
+   "start": 0.281,
+   "end": 0.381
+  },
+  {
+   "c": "t",
+   "start": 0.381,
+   "end": 0.421
+  },
+  {
+   "c": "r",
+   "start": 0.421,
+   "end": 0.521
+  },
+  {
+   "c": "a",
+   "start": 0.521,
+   "end": 0.541
+  },
+  {
+   "c": "i",
+   "start": 0.541,
+   "end": 0.581
+  },
+  {
+   "c": "g",
+   "start": 0.581,
+   "end": 0.621
+  },
+  {
+   "c": "h",
+   "start": 0.621,
+   "end": 0.641
+  },
+  {
+   "c": "t",
+   "start": 0.641,
+   "end": 0.682
+  },
+  {
+   "c": " ",
+   "start": 0.682,
+   "end": 0.862
+  },
+  {
+   "c": "f",
+   "start": 0.862,
+   "end": 0.942
+  },
+  {
+   "c": "l",
+   "start": 0.942,
+   "end": 1.103
+  },
+  {
+   "c": "u",
+   "start": 1.103,
+   "end": 1.163
+  },
+  {
+   "c": "s",
+   "start": 1.163,
+   "end": 1.183
+  },
+  {
+   "c": "h",
+   "start": 1.183,
+   "end": 1.223
+  },
+  {
+   "c": ",",
+   "start": 1.223,
+   "end": 1.223
+  },
+  {
+   "c": " ",
+   "start": 1.223,
+   "end": 1.624
+  },
+  {
+   "c": "i",
+   "start": 1.624,
+   "end": 1.644
+  },
+  {
+   "c": "n",
+   "start": 1.644,
+   "end": 1.664
+  },
+  {
+   "c": " ",
+   "start": 1.664,
+   "end": 1.784
+  },
+  {
+   "c": "m",
+   "start": 1.784,
+   "end": 1.904
+  },
+  {
+   "c": "y",
+   "start": 1.904,
+   "end": 1.924
+  },
+  {
+   "c": " ",
+   "start": 1.924,
+   "end": 2.065
+  },
+  {
+   "c": "b",
+   "start": 2.065,
+   "end": 2.305
+  },
+  {
+   "c": "a",
+   "start": 2.305,
+   "end": 2.345
+  },
+  {
+   "c": "r",
+   "start": 2.345,
+   "end": 2.365
+  },
+  {
+   "c": ".",
+   "start": 2.365,
+   "end": 2.365
+  },
+  {
+   "c": " ",
+   "start": 2.365,
+   "end": 2.927
+  },
+  {
+   "c": "S",
+   "start": 2.927,
+   "end": 2.987
+  },
+  {
+   "c": "o",
+   "start": 2.987,
+   "end": 3.007
+  },
+  {
+   "c": "m",
+   "start": 3.007,
+   "end": 3.047
+  },
+  {
+   "c": "e",
+   "start": 3.047,
+   "end": 3.087
+  },
+  {
+   "c": "b",
+   "start": 3.087,
+   "end": 3.147
+  },
+  {
+   "c": "o",
+   "start": 3.147,
+   "end": 3.167
+  },
+  {
+   "c": "d",
+   "start": 3.167,
+   "end": 3.227
+  },
+  {
+   "c": "y",
+   "start": 3.227,
+   "end": 3.247
+  },
+  {
+   "c": " ",
+   "start": 3.247,
+   "end": 3.328
+  },
+  {
+   "c": "c",
+   "start": 3.328,
+   "end": 3.368
+  },
+  {
+   "c": "h",
+   "start": 3.368,
+   "end": 3.428
+  },
+  {
+   "c": "e",
+   "start": 3.428,
+   "end": 3.448
+  },
+  {
+   "c": "c",
+   "start": 3.448,
+   "end": 3.488
+  },
+  {
+   "c": "k",
+   "start": 3.488,
+   "end": 3.508
+  },
+  {
+   "c": " ",
+   "start": 3.508,
+   "end": 3.588
+  },
+  {
+   "c": "h",
+   "start": 3.588,
+   "end": 3.608
+  },
+  {
+   "c": "i",
+   "start": 3.608,
+   "end": 3.648
+  },
+  {
+   "c": "s",
+   "start": 3.648,
+   "end": 3.668
+  },
+  {
+   "c": " ",
+   "start": 3.668,
+   "end": 3.729
+  },
+  {
+   "c": "s",
+   "start": 3.729,
+   "end": 3.829
+  },
+  {
+   "c": "l",
+   "start": 3.829,
+   "end": 3.889
+  },
+  {
+   "c": "e",
+   "start": 3.889,
+   "end": 3.989
+  },
+  {
+   "c": "e",
+   "start": 3.989,
+   "end": 4.049
+  },
+  {
+   "c": "v",
+   "start": 4.049,
+   "end": 4.089
+  },
+  {
+   "c": "e",
+   "start": 4.089,
+   "end": 4.129
+  },
+  {
+   "c": "s",
+   "start": 4.129,
+   "end": 4.149
+  },
+  {
+   "c": "!",
+   "start": 4.149,
+   "end": 4.149
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Straight",
+   "start": 0.281,
+   "end": 0.682
+  },
+  {
+   "w": "flush,",
+   "start": 0.862,
+   "end": 1.223
+  },
+  {
+   "w": "in",
+   "start": 1.624,
+   "end": 1.664
+  },
+  {
+   "w": "my",
+   "start": 1.784,
+   "end": 1.924
+  },
+  {
+   "w": "bar.",
+   "start": 2.065,
+   "end": 2.365
+  },
+  {
+   "w": "Somebody",
+   "start": 2.927,
+   "end": 3.247
+  },
+  {
+   "w": "check",
+   "start": 3.328,
+   "end": 3.508
+  },
+  {
+   "w": "his",
+   "start": 3.588,
+   "end": 3.668
+  },
+  {
+   "w": "sleeves!",
+   "start": 3.729,
+   "end": 4.149
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "12dcd96b5c73fa55",
+  "sound": {
+   "from": 0.03,
+   "to": 4.3
+  },
+  "firstWordAfterSound": 0.251,
+  "movedBy": {
+   "start": {
+    "w": "bar.",
+    "by": 0.185,
+    "timing": 2.25,
+    "tool": 2.065
+   },
+   "end": {
+    "w": "my",
+    "by": 0.126,
+    "timing": 2.05,
+    "tool": 1.924
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

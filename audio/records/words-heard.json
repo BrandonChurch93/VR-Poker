@@ -61021,6 +61021,130 @@
    "model": "small.en",
    "when": "Dec 5, 2026, 1:45 PM MT",
    "file": "out/work/sound/rest-cuts/rest.G3.m17.take1/G3.21.wav"
+  },
+  "36ffc309b415dd13c0c7bd508e1d93d2f9bf4afb846b2f4d1ac937506063646a:small.en": {
+   "text": "Straight flush, in my bar! Somebody check his sleeves!",
+   "words": [
+    {
+     "w": "Straight",
+     "start": 0,
+     "end": 0.66,
+     "p": 0.544
+    },
+    {
+     "w": "flush,",
+     "start": 0.66,
+     "end": 1.2,
+     "p": 0.677
+    },
+    {
+     "w": "in",
+     "start": 1.66,
+     "end": 1.72,
+     "p": 0.932
+    },
+    {
+     "w": "my",
+     "start": 1.72,
+     "end": 2,
+     "p": 0.955
+    },
+    {
+     "w": "bar!",
+     "start": 2,
+     "end": 2.46,
+     "p": 0.981
+    },
+    {
+     "w": "Somebody",
+     "start": 3.02,
+     "end": 3.18,
+     "p": 0.952
+    },
+    {
+     "w": "check",
+     "start": 3.18,
+     "end": 3.5,
+     "p": 0.985
+    },
+    {
+     "w": "his",
+     "start": 3.5,
+     "end": 3.7,
+     "p": 0.993
+    },
+    {
+     "w": "sleeves!",
+     "start": 3.7,
+     "end": 4.04,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:46 PM MT",
+   "file": "audio/voice/source/A8.13.take1.wav"
+  },
+  "12dcd96b5c73fa55c0580988ee53715218f8f8948f9d227ef8cb167a7fd15fef:small.en": {
+   "text": "Straight flush, in my bar, somebody check his sleeves!",
+   "words": [
+    {
+     "w": "Straight",
+     "start": 0,
+     "end": 0.64,
+     "p": 0.598
+    },
+    {
+     "w": "flush,",
+     "start": 0.64,
+     "end": 1.16,
+     "p": 0.775
+    },
+    {
+     "w": "in",
+     "start": 1.58,
+     "end": 1.7,
+     "p": 0.943
+    },
+    {
+     "w": "my",
+     "start": 1.7,
+     "end": 1.96,
+     "p": 0.96
+    },
+    {
+     "w": "bar,",
+     "start": 1.96,
+     "end": 2.44,
+     "p": 0.985
+    },
+    {
+     "w": "somebody",
+     "start": 2.98,
+     "end": 3.16,
+     "p": 0.913
+    },
+    {
+     "w": "check",
+     "start": 3.16,
+     "end": 3.48,
+     "p": 0.993
+    },
+    {
+     "w": "his",
+     "start": 3.48,
+     "end": 3.66,
+     "p": 0.994
+    },
+    {
+     "w": "sleeves!",
+     "start": 3.66,
+     "end": 4.06,
+     "p": 0.986
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:46 PM MT",
+   "file": "out/work/sound/rest-cuts/A8.13.take1/A8.13.wav"
   }
  },
  "rows": {
@@ -86026,6 +86150,60 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 5, 2026, 1:45 PM MT"
+  },
+  "A8.13": {
+   "id": "A8.13",
+   "piece": "rest9",
+   "take": "A8.13.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "Straight flush, in my bar. Somebody check his sleeves!",
+   "cut": {
+    "file": "audio/voice/source/A8.13.take1.wav",
+    "start": 0.03,
+    "end": 4.4
+   },
+   "sha256": "12dcd96b5c73fa55",
+   "first": {
+    "model": "small.en",
+    "heard": "Straight flush, in my bar, somebody check his sleeves!",
+    "pass": true,
+    "want": [
+     "straight",
+     "flush",
+     "in",
+     "my",
+     "bar",
+     "somebody",
+     "check",
+     "his",
+     "sleeves"
+    ],
+    "got": [
+     "straight",
+     "flush",
+     "in",
+     "my",
+     "bar",
+     "somebody",
+     "check",
+     "his",
+     "sleeves"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:46 PM MT"
   }
  }
 }
