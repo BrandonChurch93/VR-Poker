@@ -343,3 +343,55 @@ Donnie's rough piece (1,531 points, 2,861 triangles; npz 38900209..., glb 990caa
 The 2 x 2 run gave the same bytes as the picture sent at 1:44 (the run repeats). Read plainly: each step of the dots' mend costs relief; the one-texel picture is a fifth under the file's reading, the 2 x 2 picture a third under. Against the bar "under 5 in 100" over the rough hair, the one-texel picture passes by 0.12 and has the most relief, but its crown, where the dots were seen, reads 11.93; the 1.5 picture is the first that is under 5 on the crown too. All three pictures went to Donnie's head builder at 2:16 PM MT as attachments.
 
 UNKNOWN: what his own count reads on any of the three; how any of them draws on his head.
+
+## B1055 (1) and B1057: Vince's second trial, the file's strands drawn into HIS unwrapping (2:19 to 2:27 PM MT)
+
+Vince's builder did not keep the 1:43 piece (his reading: the mean step of luma in the hair under his own shell's at 6 of 6; skin patches of 5 and 4 px on the rough head against a 2 px bar). The lead ruled a second trial: no new cut; the Tripo file's normal strands drawn into his own hair's place and atlas, one picture a tier.
+
+What he sent (2:19): `vince_head_hair_place.film.npz` (sha256 b4fdcdb8..., 5,989 points, 10,779 triangles) and `.rough.npz` (0f3ddd5c..., 1,438 points, 2,314 triangles); keys `co`, `no`, `uv`, `tri`, atlas 1024 x 1024; his frame, to the file's by co / 0.477 + (0, 0.6083, 0.1558). STATED by him: his file has no TANGENT; three.js makes the frame at each pixel from the surface's and the uv's slopes and the interpolated normal, tangent along +u, bitangent toward the picture's top; not MikkTSpace.
+
+The tool: `tripo_hair_redraw.py` (new). In Blender, 16 rays a texel from his surface along his normals to the file's full hair, the hit's normal kept in the file's frame; in plain python each ray's normal is written in the frame above by the triangle it lies in, meaned to the texel, the lean held to 85 degrees in the picture's own numbers, alpha 255 on the texels his hair triangles cover and on a ring of 4 px filled from the nearest drawn texel. `--frame mikk` writes Blender's tangent frame instead. `tripo_hair_redraw_back.py` reads a picture back as the page would; `tripo_hair_step.py` is the luma reading used since Report 21, now a file.
+
+MEASURED (jsons `vince.hair.redraw.film.json`, `.rough.json`; sheet `vince.hair.redraw.views.jpg`: the file, his film mesh, his rough mesh; front, side, back):
+
+| | film | rough |
+|---|---|---|
+| picture's sha256 | 38936e42ce87e2f9803e89929c570e293ab22b4e4300cca9d48f4c8ddd29f617 | d65ec3b45b37c5c29bddad176dcaa2ce730f959cd52d4d5e7d9b45ad53853500 |
+| texels his hair triangles cover / with a ray of their own / ring | 239,264 / 235,756 / 20,481 | 156,639 / 153,677 / 18,457 |
+| share of his atlas | 22.8 in 100 | 14.9 in 100 |
+| texels a mm, 5th / middle / 95th by area | 0.44 / 1.13 / 1.64 | 0.29 / 0.81 / 1.52 |
+| read back against the rays, degrees: middle / 95th / 99th; over 10 degrees | 0.22 / 2.92 / 8.80; 0.81 in 100 | 0.27 / 7.73 / 20.75; 3.45 in 100 |
+| dots, on the normals read back in the file's frame | 0.72 in 100 | 1.05 in 100 |
+| dots counted on the picture's own numbers (takes the frame's jump between triangles for a dot; not offered as the count) | 1.93 | 5.54 |
+| held to the most lean | 0.10 in 100 | 0.40 in 100 |
+| his triangles whose winding opposes their normals (rays in them) | 28 (2,146) | 13 (13,520) |
+| mean step of luma, front / side / back (the file: 2.945 / 7.789 / 4.451) | 3.890 / 7.174 / 4.630 | 4.416 / 6.190 / 4.649 |
+
+Limits, said to him: the luma reading is from Blender stills drawn with a twin picture of the same rays in Blender's own tangent frame; the pictures sent, in three.js's frame, have not been seen on a page by me. The first pack held the lean to 70 degrees as the pieces' own pictures do; in three.js's frame the two slopes are neither square nor of one length, so that held 4.98 in 100 of the rough texels (read back: 4.80 in 100 over 10 degrees); at 85 it is 0.40 (3.45). Where the rough tier's remaining texels over 10 degrees lie: UNKNOWN, not looked at (a texel that straddles two triangles holds a mean of two frames). The front reading stands over the file's on both tiers; why: UNKNOWN (his place reaches to 14.85 / 12.91 mm from the file's hair at the sideburns' tails, which my stills of the file do not hold).
+
+Sent to him at 2:27 with the sheet. His skin without hair came at 2:24 (film c8cccc30..., rough e884831c...; open under the crown, STATED by him); by B1057 (4) the fit is run only if his second pair shows skin over 2 px through the piece. Not run.
+
+## The fit on Donnie's real scalp (B1055 (4)), 2:21 PM MT
+
+Donnie's builder sent his skin with no hair attached in the file's frame (`donnie_head_skin_no_hair.film.npz` 13,424 points / 26,772 triangles, 1,221 marked under the hair; `.rough.npz` 4,078 / 8,081, 599 marked). STATED by him: under the file's hair his skin is sunk 0.8 mm for each mm from the hair's edge, less 0.5, up to 5.0 mm; gap 1.5 mm; he does not wait for a fitted piece and takes one only if his 42-degree stills show skin through.
+
+`tripo_hair_fit.py --mm 529.262 --gap 1.5 --freeBelow 0.28`, MEASURED (jsons `donnie.hair.fit.film.json`, `.rough.json`):
+
+| | film before | film after | rough before | rough after |
+|---|---|---|---|---|
+| piece points under his skin | 95 | 0 | 25 | 0 |
+| piece points nearer than the gap | 65 | 0 | 5 | 0 |
+| edge points laid on his skin, of the edge's | - | 247 of 508 | - | 72 of 199 |
+| laid edge to his skin, mm, 5th / middle / 95th | -2.06 / 0.37 / 5.12 | 0.00 at most | -2.84 / 0.54 / 5.80 | 0.00 at most |
+| points moved, mm, 5th / middle / 95th / most | - | 0.13 / 0.49 / 2.25 / 7.29 | - | 0.18 / 0.61 / 2.37 / 7.52 |
+| triangles turned over by the move | - | 7 | - | 0 |
+| his under-hair skin points against the piece, mm, 5th / middle / 95th (my reading, nearest point) | -5.51 / -4.64 / -0.61 | -5.69 / -4.49 / -0.49 | -8.33 / -5.38 / -0.55 | -8.42 / -5.03 / -0.14 |
+| of them outside the piece / by over 1 mm / most | 34 / 2 / 1.70 mm | 29 / 4 / 1.78 mm | 20 / 3 / 3.72 mm | 27 / 7 / 3.29 mm |
+
+Read plainly: his skin under the hair already lies about 5 mm inside the unfitted piece (my reading agrees with his -5.51 / -4.65 on film), so the fit's work is at the edge: the piece's points that lay under his skin or inside the gap, and the edge laid down. The fitted film piece has 7 triangles turned over by the move, which is a fault of the fit as it stands; the fitted files are not sent unless he asks. The count of his skin points outside the piece by my nearest-point reading does not fall with the fit (it is taken against the rim's normals at the edge and is coarse there). The tool's own "skin points outside the piece" (250 before, 306 after, to 24.9 mm) takes in skin not marked under the hair (ears, brow, neck) and is not a count of skin showing through.
+
+## What the builders answered on Donnie's rough pictures (2:21 PM MT) and the lead's word (B1057)
+
+- STATED by Donnie's builder: his dots tool was a /tmp script never committed; my `lone()` count stands as the one count (the lead: B1057 (2)). He does not redraw rough normals: his `hair_in.py` lays my colour and normal pictures into his rough atlas unturned, my square at side 0.385224 of his 1024, that is 394 px for my 512. What that smaller drawing does to dots and relief: UNKNOWN, not measured.
+- The lead's word (B1057 (1)): the bar is read on the crown as well as over all the rough hair; the 1.5 x 1.5 picture is the one (1.59 over all, 4.31 on the crown; relief 2.587 / 2.493 / 2.715 against the file's 3.609 / 3.095 / 3.631); the relief's cost stays open as a difference.
+- B1057 (3), the crown given about twice its texels inside the same 512 chart: not started (see Report 22).

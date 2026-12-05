@@ -1,0 +1,56 @@
+{
+ "mesh": "vince_head_hair_place.film.npz",
+ "points": 5989,
+ "pointsUsed": 5989,
+ "triangles": 10779,
+ "normals": "his, as given",
+ "undo": "0,0.6083,0.1558,0.477",
+ "atlas": [
+  1024,
+  1024
+ ],
+ "boxOfTheHair_x0_y0_w_h": [
+  0,
+  0,
+  1015,
+  1015
+ ],
+ "raysATexelEachWay": 4,
+ "cage": 0.016,
+ "raysReach": 0.04,
+ "frame": "three",
+ "tangents": "Blender's (MikkTSpace) for his normals and his uv (in the mesh npz as `ta`; the picture is drawn in them only with --frame mikk)",
+ "cornersTangentsPartFromThePoints_deg_mean_p99": [
+  0.04,
+  0.03
+ ],
+ "pointsWithCornersOfBothSigns": 0,
+ "normalsFootprintInTexels": 1.0,
+ "ringOfFillInTexels": 4,
+ "texelsOfTheRing": 20481,
+ "raysInTrianglesWhoseWindingOpposesTheNormals": 2146,
+ "raysFoundHairOutsideEveryTriangle": 9632,
+ "texelsAHairTriangleCovers": 239264,
+ "ofThemWithARayOfTheirOwn": 235756,
+ "shareOfTheAtlas": 0.2282,
+ "raysThatMetASideTurnedAway": 0.00011,
+ "keptTexelsHeldToTheMostTilt": 0.00102,
+ "mostTiltKeptDeg": 85.0,
+ "dotsInTheNormals": [
+  0.01928,
+  3.57
+ ],
+ "texelsToAMm_5_50_95_byArea": [
+  0.44,
+  1.13,
+  1.64
+ ],
+ "files": {
+  "vince_film.normal.png": {
+   "bytes": 568603
+  },
+  "vince_film.colour.png": {
+   "bytes": 169504
+  }
+ }
+}
