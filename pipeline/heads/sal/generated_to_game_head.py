@@ -590,12 +590,17 @@ def _bake_target_texture(
     img_node.image = reloaded_bc
     print(f"Baked diffuse color ({bake_size}px, inpainted {hole_pct:.1f}% missed-ray texels) -> {out_img_path}")
 
-    # Wire baked color image into Base Color
+    # Wire baked color image into Base Color and remove any stale Emission Color texture link
     bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
     if bsdf is not None:
         for lk in list(bsdf.inputs["Base Color"].links):
             nt.links.remove(lk)
         nt.links.new(img_node.outputs["Color"], bsdf.inputs["Base Color"])
+        if "Emission Color" in bsdf.inputs:
+            for lk in list(bsdf.inputs["Emission Color"].links):
+                nt.links.remove(lk)
+        if "Emission Strength" in bsdf.inputs:
+            bsdf.inputs["Emission Strength"].default_value = 0.0
 
     # Optional tangent-space NORMAL map bake from target -> src_head UVMap
     baked_normal_saved = None
@@ -1763,9 +1768,16 @@ def main():
                 if mat and mat.use_nodes:
                     nt_r = mat.node_tree
                     bsdf_r = next((n for n in nt_r.nodes if n.type == "BSDF_PRINCIPLED"), None)
-                    for nd in list(nt_r.nodes):
-                        if nd.type == "TEX_IMAGE":
-                            nd.image = img
+                    for lk in list(bsdf_r.inputs["Base Color"].links):
+                        nt_r.links.remove(lk)
+                    bc_tex = nt_r.nodes.new("ShaderNodeTexImage")
+                    bc_tex.image = img
+                    nt_r.links.new(bc_tex.outputs["Color"], bsdf_r.inputs["Base Color"])
+                    if "Emission Color" in bsdf_r.inputs:
+                        for lk in list(bsdf_r.inputs["Emission Color"].links):
+                            nt_r.links.remove(lk)
+                    if "Emission Strength" in bsdf_r.inputs:
+                        bsdf_r.inputs["Emission Strength"].default_value = 0.0
                     if norm_img_r is not None and bsdf_r is not None:
                         n_tex = nt_r.nodes.new("ShaderNodeTexImage")
                         n_tex.image = norm_img_r
