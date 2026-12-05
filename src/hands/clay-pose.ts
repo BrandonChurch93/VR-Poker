@@ -20,6 +20,11 @@ export interface ClayHandRig {
    * joints, so it is kept out of `bones`. Absent on a root with no wrist bone or no skinned mesh.
    */
   forearm?: { bone: THREE.Bone; restQ: THREE.Quaternion; restP: THREE.Vector3 };
+  /**
+   * The hand's own watch case and face (the left hand's; absent on a hand with none): the meshes that are only that,
+   * and the one-mesh hands whose case is the last triangles of what the main pass draws (showClayWatch).
+   */
+  watch?: { meshes: THREE.Object3D[]; folded: THREE.BufferGeometry[]; shown: boolean };
 }
 
 interface ClayScratch {
@@ -150,7 +155,8 @@ function foldShadowHand(root: THREE.Object3D): boolean {
     mg.boundingBox = null;
     mg.boundingSphere = null;
     main.onBeforeShadow = () => mg.setDrawRange(range.main, range.shadow);
-    main.onAfterShadow = () => mg.setDrawRange(0, range.main);
+    // (the main pass's range is shorter while the hand's own watch case is left out: showClayWatch)
+    main.onAfterShadow = () => mg.setDrawRange(0, (mg.userData.mainShown as number | undefined) ?? range.main);
     done();
     folded = true;
   }
@@ -203,7 +209,75 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   });
   const rig: ClayHandRig = { root, bones, restQ };
   splitForearm(rig);
+  const watch = gatherWatch(root);
+  if (watch) rig.watch = watch;
   return rig;
+}
+
+/** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
+const WATCH_CASE = /watch_(case|dial)/i;
+
+/**
+ * Finds the hand's own watch case and face, so that they can be left out while the page draws the one watch the
+ * player reads (showClayWatch). On the film tier they are meshes of their own. On the rough tier the face is a mesh
+ * and the case is vertices of the one-mesh hand (`_part` 5, HAND_PART.case): its triangles are put last in the range
+ * the main pass draws, in their own order, so that a shorter range leaves them out. Still one draw; nothing a frame
+ * shows changes until the range is shortened. Null where the hand has no watch.
+ */
+function gatherWatch(root: THREE.Object3D): ClayHandRig["watch"] | null {
+  const meshes: THREE.Object3D[] = [];
+  const folded: THREE.BufferGeometry[] = [];
+  root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || SHADOW_HAND.test(m.name)) return;
+    if (WATCH_CASE.test(m.name)) {
+      meshes.push(m);
+      return;
+    }
+    const geo = m.geometry;
+    const part = geo?.getAttribute?.("_part") as THREE.BufferAttribute | undefined;
+    const index = geo?.getIndex?.();
+    if (!part || !index) return;
+    if (typeof geo.userData.watchCase === "number") {
+      if (geo.userData.watchCase > 0) folded.push(geo);
+      return;
+    }
+    const main = Math.min(index.count, (geo.userData.shadowHand as { main: number } | undefined)?.main ?? index.count);
+    const isCase = (i: number): boolean => Math.round(part.getX(index.getX(i))) === HAND_PART.case;
+    const keep: number[] = [];
+    const last: number[] = [];
+    for (let t = 0; t + 2 < main; t += 3) {
+      const to = isCase(t) && isCase(t + 1) && isCase(t + 2) ? last : keep;
+      to.push(index.getX(t), index.getX(t + 1), index.getX(t + 2));
+    }
+    geo.userData.watchCase = last.length;
+    if (last.length === 0) return;
+    const all = keep.concat(last);
+    for (let i = 0; i < all.length; i++) index.setX(i, all[i]!);
+    index.needsUpdate = true;
+    folded.push(geo);
+  });
+  return meshes.length + folded.length > 0 ? { meshes, folded, shown: true } : null;
+}
+
+/**
+ * Draws or leaves out the hand's own watch case and face (the strap is always drawn). One watch only (ruling B561,
+ * 3): src/hands/built.ts leaves them out while the page draws its watch (watch-seat.ts, pageWatchDrawn). A hand with
+ * no watch is left as it is.
+ */
+export function showClayWatch(rig: ClayHandRig, shown: boolean): void {
+  const w = rig.watch;
+  if (!w || w.shown === shown || disposedClayRigs.has(rig)) return;
+  w.shown = shown;
+  for (const m of w.meshes) m.visible = shown;
+  for (const geo of w.folded) {
+    const index = geo.getIndex();
+    if (!index) continue;
+    const main = Math.min(index.count, (geo.userData.shadowHand as { main: number } | undefined)?.main ?? index.count);
+    const drawn = main - (shown ? 0 : (geo.userData.watchCase as number));
+    geo.userData.mainShown = drawn;
+    geo.setDrawRange(0, drawn);
+  }
 }
 
 /** The name of the bone the sleeve follows. */

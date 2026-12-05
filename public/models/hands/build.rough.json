@@ -5,7 +5,7 @@
     {
       "side": "left",
       "level": "rough",
-      "file": "../../../../tmp/sl/build/left-hand.rough.glb",
+      "file": "public/models/hands/left-hand.rough.glb",
       "bytes": 1945124,
       "kb": 1899.5,
       "totalTris": 15160,
@@ -36,13 +36,13 @@
         "shadow clay": 3002,
         "shadow cuff": 1650
       },
-      "seconds": 7.78,
+      "seconds": 5.61,
       "blender": "5.3.0"
     },
     {
       "side": "right",
       "level": "rough",
-      "file": "../../../../tmp/sl/build/right-hand.rough.glb",
+      "file": "public/models/hands/right-hand.rough.glb",
       "bytes": 1903616,
       "kb": 1859.0,
       "totalTris": 14666,
@@ -67,7 +67,7 @@
         "shadow clay": 3004,
         "shadow cuff": 1650
       },
-      "seconds": 7.17,
+      "seconds": 5.48,
       "blender": "5.3.0"
     }
   ]

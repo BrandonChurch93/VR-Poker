@@ -1,0 +1,8 @@
+[watch-under-cuff] rough: least gap rim to strap -7.22 mm (-180: rim -0.4 strap 6.8; -165: rim 0.2 strap 6.8; 
+[watch-under-cuff] rough: buckle edge 8.2 mm, rim -0.5 mm; buckle's lowest -26.9 mm, cloth's highest -22.9 mm
+[watch-under-cuff] film: least gap rim to strap -7.22 mm (-180: rim 0.0 strap 6.8; -165: rim 0.2 strap 6.8; -1
+[watch-under-cuff] film: buckle edge 8.2 mm, rim -0.5 mm; buckle's lowest -26.9 mm, cloth's highest -22.9 mm
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+     98|       console.log(`[watch-under-cuff] ${tier}: least gap rim to strap …
+     98|       console.log(`[watch-under-cuff] ${tier}: least gap rim to strap …
+      Tests  6 failed | 4 passed (10)
