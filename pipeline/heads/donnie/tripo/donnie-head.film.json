@@ -1,7 +1,7 @@
 {
  "file": "donnie-head.film.glb",
- "bytes": 9505636,
- "sha256": "8e44e8d68ea02f0d3b98088a8be913736868ccb63c46fcf1d29091ad2c39f407",
+ "bytes": 9590964,
+ "sha256": "5bb99a78322e50d4cfe3570f32be62468f107df57436e458293e8d24593ad667",
  "fit": {
   "tool": "fit.py",
   "tier": "film",
@@ -14,7 +14,7 @@
    "onHisFace": 7055,
    "underHisHair": 1221,
    "ringPoints": 74,
-   "pointsWithTheNewSeams": 16105
+   "pointsWithTheNewSeams": 16285
   },
   "marks": {
    "used": 69,
@@ -133,6 +133,13 @@
     "film": 0.1,
     "rough": 0.05
    },
+   "noseLiningBoxMm": [
+    42,
+    30,
+    14
+   ],
+   "noseLiningBackMm": 25.0,
+   "noseLiningBehindMm": 0.8,
    "atlasPx": {
     "film": 2048,
     "rough": 1024
@@ -154,7 +161,7 @@
   "shapes": {
    "floorMm": 0.1,
    "pointsWhollyUnderHisHairWithNoMove": 580,
-   "movesKept": 331250
+   "movesKept": 331183
   },
   "lids": {
    "rimPoints": 146,
@@ -204,14 +211,20 @@
    ]
   },
   "hairPieces": 421,
+  "noseLinings": {
+   "liningPointsOfTheNose": 941,
+   "takenBackBehindTheSkin": 139,
+   "farthestThroughMm": 19.14,
+   "behindMm": 0.8
+  },
   "unwrapping": {
-   "pieces": 548,
-   "filledShare": 0.805,
+   "pieces": 598,
+   "filledShare": 0.785,
    "mainPiece": {
-    "wideOverTallBefore": 2.181,
+    "wideOverTallBefore": 2.173,
     "tallStretchedBy": 1.9,
-    "points": 9748,
-    "triangles": 18281
+    "points": 9463,
+    "triangles": 17805
    },
    "longPiecesMadeSmaller": 0,
    "pictureShare": {
@@ -233,9 +246,9 @@
    "triangles": 13711,
    "pointsBeforeTheSeams": 7026
   },
-  "fileBytesBeforeThePictures": 7038656,
+  "fileBytesBeforeThePictures": 7148464,
   "file": {
-   "points": 27566,
+   "points": 27746,
    "triangles": 45859,
    "draws": 7
   }
@@ -254,7 +267,7 @@
      2048,
      2048
     ],
-    "bytes": 3107414,
+    "bytes": 2952740,
     "format": "PNG",
     "wasBytes": 73,
     "onTheCardMB": 22.37,
@@ -262,7 +275,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 11489124
+    "is": 11354776
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -271,31 +284,31 @@
    "unwrapping": "TEXCOORD_0",
    "trianglesOfSkin": 26772,
    "trianglesLeftOutAsSweptAcrossTheSeam": 4,
-   "trianglesTheWrongWayRound": 2614,
-   "texelsOfSkin": 2985079,
-   "texelsBaked": 2224453,
+   "trianglesTheWrongWayRound": 1610,
+   "texelsOfSkin": 2848821,
+   "texelsBaked": 2065649,
    "texelsTwoSkinsOver3MmApartShare": {
-    "texels": 11933,
+    "texels": 9756,
     "baked": "for the outer skin"
    },
    "texelsLeftFlat": {
-    "noFilmSkinWithin6Mm": 760626,
+    "noFilmSkinWithin6Mm": 783172,
     "frameWithoutArea": 0,
-    "over84DegreesOffTheRoughNormal": 16677
+    "over84DegreesOffTheRoughNormal": 1985
    },
    "found": {
-    "rayOutward": 1352730,
-    "rayInward": 606386,
-    "nearestPlace": 265337
+    "rayOutward": 1322683,
+    "rayInward": 577884,
+    "nearestPlace": 165082
    },
    "turnFromRoughsOwnNormalDeg": {
-    "median": 3.54,
-    "p90": 38.1,
-    "p99": 78.74
+    "median": 3.39,
+    "p90": 34.24,
+    "p99": 63.18
    },
    "errorAfter8BitsDeg": {
-    "median": 0.156,
-    "p99": 1.117
+    "median": 0.154,
+    "p99": 0.564
    },
    "filmDetailPictureRead": true,
    "settings": {
@@ -314,24 +327,26 @@
     "colour": true,
     "filmFirst": "/tmp/tripo/w2/source.skin.npy",
     "filmSecond": "/tmp/tripo/w2/source.hair.npy",
-    "secondNotBelow": -0.196,
+    "secondNotBelow": -0.1,
     "colourFill": [
      0.7803921568627451,
      0.5019607843137255,
      0.47843137254901963
-    ]
+    ],
+    "colourFillFirst": true,
+    "nearestAlong": 0.7
    },
    "colourPicture": {
     "isPx": [
      2048,
      2048
     ],
-    "bytesAsPng": 1343087,
-    "texelsDrawn": 2224453,
+    "bytesAsPng": 1253606,
+    "texelsDrawn": 2065649,
     "meanOfTheDrawn": [
-     0.7149,
-     0.4606,
-     0.444
+     0.7166,
+     0.462,
+     0.4451
     ]
    }
   },
@@ -348,7 +363,7 @@
      1024,
      1024
     ],
-    "bytes": 486321,
+    "bytes": 485311,
     "format": "PNG",
     "wasBytes": 73,
     "onTheCardMB": 5.59,
@@ -356,7 +371,7 @@
    },
    "fileBytes": {
     "was": null,
-    "is": 12196172
+    "is": 12059164
    },
    "normalScaleOfTheMaterial": {
     "rough": 1.0,
@@ -367,29 +382,29 @@
    "trianglesLeftOutAsSweptAcrossTheSeam": 23,
    "trianglesTheWrongWayRound": 725,
    "texelsOfSkin": 144848,
-   "texelsBaked": 144691,
+   "texelsBaked": 144342,
    "texelsTwoSkinsOver3MmApartShare": {
     "texels": 1383,
     "baked": "for the outer skin"
    },
    "texelsLeftFlat": {
-    "noFilmSkinWithin6Mm": 157,
+    "noFilmSkinWithin6Mm": 506,
     "frameWithoutArea": 0,
     "over84DegreesOffTheRoughNormal": 5
    },
    "found": {
     "rayOutward": 88872,
     "rayInward": 55162,
-    "nearestPlace": 657
+    "nearestPlace": 308
    },
    "turnFromRoughsOwnNormalDeg": {
-    "median": 14.51,
-    "p90": 38.17,
+    "median": 14.5,
+    "p90": 38.16,
     "p99": 62.22
    },
    "errorAfter8BitsDeg": {
     "median": 0.162,
-    "p99": 1.258
+    "p99": 1.26
    },
    "filmDetailPictureRead": true,
    "settings": {
@@ -411,19 +426,21 @@
      0.28627450980392155,
      0.14901960784313725,
      0.16470588235294117
-    ]
+    ],
+    "colourFillFirst": true,
+    "nearestAlong": 0.7
    },
    "colourPicture": {
     "isPx": [
      1024,
      1024
     ],
-    "bytesAsPng": 220851,
-    "texelsDrawn": 144691,
+    "bytesAsPng": 219206,
+    "texelsDrawn": 144342,
     "meanOfTheDrawn": [
-     0.2855,
-     0.1483,
-     0.166
+     0.285,
+     0.1479,
+     0.1656
     ]
    }
   }
@@ -431,7 +448,7 @@
  "pictures": {
   "tool": "pictures.py",
   "file": "film.final.glb",
-  "bytes": 9505636,
+  "bytes": 9590964,
   "pictures": [
    {
     "material": "donnie_clay_face",
@@ -445,8 +462,8 @@
      2048
     ],
     "format": "jpeg90",
-    "wasBytes": 1343087,
-    "bytes": 372363
+    "wasBytes": 1253606,
+    "bytes": 453438
    },
    {
     "material": "donnie_clay_face",
@@ -460,8 +477,8 @@
      2048
     ],
     "format": "jpeg95",
-    "wasBytes": 3107414,
-    "bytes": 1630202
+    "wasBytes": 2952740,
+    "bytes": 1525697
    },
    {
     "material": "donnie_clay_hair",
@@ -475,8 +492,8 @@
      1024
     ],
     "format": "jpeg90",
-    "wasBytes": 220851,
-    "bytes": 62000
+    "wasBytes": 219206,
+    "bytes": 60720
    },
    {
     "material": "donnie_clay_hair",
@@ -490,8 +507,8 @@
      1024
     ],
     "format": "jpeg92",
-    "wasBytes": 486321,
-    "bytes": 402687
+    "wasBytes": 485311,
+    "bytes": 402914
    }
   ]
  }

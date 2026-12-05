@@ -43,25 +43,29 @@ def pieces(F, n):
     return lab
 
 def unwrap(meshes, centre, res, grid=512, main_tall=0.72, most_stretch=1.9):
-    """meshes: [dict(X, T, imp (a share for each point), main (bool))] welded; returns [(row of the welded point for each
+    """meshes: [dict(X, T, imp (a share for each point), main (bool) | uv (its own unwrapping), most)] welded; returns [(row of the welded point for each
     new point, triangles, uv with v down the picture)], facts. The main piece is made `main_tall` as tall as it is wide
     (no more than `most_stretch` times off its true shape) so that it and the rest fill the square."""
     co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True; co.max_cost = 30.0; co.normal_deviation_weight = 0.5; co.max_iterations = 2
-    at = xatlas.Atlas(); Vs = []
-    for m in meshes:
+    at = xatlas.Atlas(); Vs = []; mine = [m for m in meshes if 'uv' not in m]
+    for m in mine:
         V, T2, uv = round_the_head(m['X'], m['T'], centre); Vs.append(V)
         at.add_mesh(m['X'][V].astype(np.float32), T2.astype(np.uint32), None, uv.astype(np.float32))
     po = xatlas.PackOptions(); po.padding = 2; po.bilinear = True; po.resolution = res
     at.generate(co, po)
     main_facts = None
-    out = []; ch = []                                          # ch: every piece: dict(mesh, rows, uv (local px), F (local rows))
-    for i, (m, V) in enumerate(zip(meshes, Vs)):
-        vm, F, uvn = at[i]; F = F.astype(np.int64); uv = uvn.astype(np.float64) * np.array([at.width, at.height])
+    out = [None] * len(meshes); ch = []                        # ch: every piece: dict(mesh, rows, uv (local px), F (local rows))
+    px2 = 0.0; mm2 = 0.0
+    for i, m in enumerate(meshes):
+        if 'uv' in m: continue
+        k_ = [id(x) for x in mine].index(id(m)); V = Vs[k_]
+        vm, F, uvn = at[k_]; F = F.astype(np.int64); uv = uvn.astype(np.float64) * np.array([at.width, at.height])
+        d1_ = uv[F[:, 1]] - uv[F[:, 0]]; d2_ = uv[F[:, 2]] - uv[F[:, 0]]; px2 += float(0.5 * np.abs(d1_[:, 0] * d2_[:, 1] - d1_[:, 1] * d2_[:, 0]).sum())
         w = V[vm]; X = m['X'][w]; imp = np.asarray(m['imp'], float)[w]
         lab = pieces(F, len(vm)); tl = lab[F[:, 0]]
         a3 = 0.5 * np.linalg.norm(np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]), axis=1); ti = imp[F].mean(1)
         area = np.bincount(tl, weights=a3); biggest = int(np.argmax(area))
-        out.append([w, F, np.zeros((len(vm), 2))])
+        out[i] = [w, F, np.zeros((len(vm), 2))]; mm2 += float(a3.sum())
         for c in range(lab.max() + 1):
             rows = np.nonzero(lab == c)[0]; ft = tl == c; q = uv[rows].copy()
             if m.get('main') and c == biggest:
@@ -76,21 +80,31 @@ def unwrap(meshes, centre, res, grid=512, main_tall=0.72, most_stretch=1.9):
             q = (q - q.min(0)) * s
             loc = np.full(len(vm), -1); loc[rows] = np.arange(len(rows))
             ch.append(dict(mesh=i, rows=rows, q=q, F=loc[F[ft]], main=bool(m.get('main') and c == biggest)))
+    # a mesh that brings its own unwrapping (`uv`, one piece, v down): laid in as it is, not turned, at the others' texels a mm
+    # times the root of its share, and no wider than `most` of the main piece's width
+    for i, m in enumerate(meshes):
+        if 'uv' not in m: continue
+        X = m['X']; F = np.asarray(m['T'], np.int64); uv = np.asarray(m['uv'], float)
+        a3 = 0.5 * np.linalg.norm(np.cross(X[F[:, 1]] - X[F[:, 0]], X[F[:, 2]] - X[F[:, 0]]), axis=1).sum()
+        d1_ = uv[F[:, 1]] - uv[F[:, 0]]; d2_ = uv[F[:, 2]] - uv[F[:, 0]]; au = 0.5 * np.abs(d1_[:, 0] * d2_[:, 1] - d1_[:, 1] * d2_[:, 0]).sum()
+        K = float(np.sqrt(px2 / mm2) * np.sqrt(a3 / au) * np.sqrt(np.mean(m['imp'])))
+        out[i] = [np.arange(len(X)), F, np.zeros((len(X), 2))]
+        ch.append(dict(mesh=i, rows=np.arange(len(X)), q=(uv - uv.min(0)) * K, F=F, main=False, given=True, most=float(m.get('most', 0.5))))
     # no long thin piece sets the scale of all: a piece longer than half the main piece's width (or, with no main piece,
     # than the side of a square of all the pieces' boxes) is made smaller to that
     mains = [c for c in ch if c['main']]
     ref = 0.5 * max(c['q'][:, 0].max() for c in mains) if mains else float(np.sqrt(sum(np.prod(c['q'].max(0) + 1.0) for c in ch)))
     shrunk = 0
     for c in ch:
-        e = float(c['q'].max())
-        if not c['main'] and e > ref: c['q'] *= ref / e; shrunk += 1
+        e = float(c['q'].max()); r_ = ref * c['most'] / 0.5 if c.get('given') and mains else ref
+        if not c['main'] and e > r_: c['q'] *= r_ / e; shrunk += 1
     # packing by outlines on a grid, largest first; the scale found by halving
     def try_pack(g, N):
         occ = np.zeros((N, N), np.float32); place = []
         order = sorted(range(len(ch)), key=lambda k: -np.prod(ch[k]['q'].max(0) + 1e-9))
         for k in order:
             best = None
-            for rot in (0, 1):
+            for rot in ((0,) if ch[k].get('given') else (0, 1)):
                 q = ch[k]['q'] * g
                 if rot: q = np.c_[q[:, 1].max() - q[:, 1], q[:, 0]]
                 w_, h_ = int(np.ceil(q[:, 0].max())) + 3, int(np.ceil(q[:, 1].max())) + 3
@@ -121,10 +135,14 @@ def unwrap(meshes, centre, res, grid=512, main_tall=0.72, most_stretch=1.9):
         else: lo_ = mid
     g = lo_ * (grid / N) * 0.985; res_ = try_pack(g, grid)
     while res_ is None: g *= 0.97; res_ = try_pack(g, grid)
-    place, fill = res_
+    place, fill = res_; given = []
     for k, q in place:
         out[ch[k]['mesh']][2][ch[k]['rows']] = q / grid
-    return [tuple(o) for o in out], dict(pieces=len(ch), filledShare=round(fill, 3), mainPiece=main_facts, longPiecesMadeSmaller=shrunk)
+        if ch[k].get('given'):                                  # where its own unit square lies in this picture (for its pictures to be laid in)
+            m = meshes[ch[k]['mesh']]; uv = np.asarray(m['uv'], float); i0 = int(np.argmin(uv[:, 0])); i1 = int(np.argmax(uv[:, 0]))
+            sc = float((q[i1, 0] - q[i0, 0]) / (uv[i1, 0] - uv[i0, 0]) / grid); off = q[i0] / grid - uv[i0] * sc
+            given.append(dict(mesh=ch[k]['mesh'], squareSide=round(sc, 6), squareCorner=[round(float(v), 6) for v in off]))
+    return [tuple(o) for o in out], dict(pieces=len(ch), filledShare=round(fill, 3), mainPiece=main_facts, longPiecesMadeSmaller=shrunk, given=given)
 
 def axis_map(mid, w, a3, bins=48, lo=0.3):
     """old places and new places along one axis of the main piece (for np.interp)"""

@@ -5,7 +5,7 @@
 
 The skin's points keep their order (a seam of the new unwrapping doubles a point; each double carries its shapes).
 """
-import argparse, json, sys, os
+import argparse, json, sys, os, hashlib
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix, diags, identity
@@ -16,12 +16,13 @@ import glbio
 ap = argparse.ArgumentParser()
 for k in ('tier', 'old', 'src', 'marks-old', 'marks-new', 'out'):
     ap.add_argument('--' + k, required=True)
-ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', type=int, default=0); ap.add_argument('--settings', default='')
+ap.add_argument('--report', default=''); ap.add_argument('--hair-triangles', type=int, default=0); ap.add_argument('--settings', default=''); ap.add_argument('--hair-piece', default=''); ap.add_argument('--hair-glb', default='')
 a = ap.parse_args()
 S = dict(pxPerMm=2.0, eyeRow=440.0, midCol=420.0, marksFrom=33, sinkMm=5.0, sinkSlope=0.8, neckFreeUnderMm=-196.0,
          alphas=[30, 10, 4, 1.5, 0.6, 0.25, 0.1, 0.05], reachMm=[25, 20, 15, 12, 10, 8, 8, 8], hairDropUnderMm=-162.4,
-         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), atlasPx=dict(film=2048, rough=1024),
-         pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, mainTall=dict(film=0.95, rough=0.62)))
+         hairTriangles=dict(film=14000, rough=2250), unwrapCentreMm=[0, -30, -80], lidClearMm=0.35, rimMarkApartMm=6.0, darkDiscUnder=200, shapeFloorMm=dict(film=0.1, rough=0.05), noseLiningBoxMm=[42, 30, 14], noseLiningBackMm=25.0, noseLiningBehindMm=0.8, atlasPx=dict(film=2048, rough=1024),
+         pictureShare=dict(behindDeg=105.0, behind=0.12, lowUnderMm=-150.0, low=0.35, underHair=0.08, lining=0.25, hairRough=0.5, hairMost=0.4, mainTall=dict(film=0.95, rough=0.62)),
+         fileFrame=dict(mmAUnit=529.262, origin=[-0.0012, 0.51888, 0.2155], rollDeg=-0.089, yawDeg=-0.041, irisFrontMm=6.0))
 if a.settings: S.update(json.load(open(a.settings)))
 tier = a.tier
 J, B = glbio.load(a.old)
@@ -171,6 +172,25 @@ for nm in ('eyeball_L', 'eyeball_R'):
     push.append(dict(eye=nm, ballRadiusMm=round(eye_c[nm]['r'], 3), middleWasMm=[round(float(v), 2) for v in eye_c[nm]['was']], middleIsMm=[round(float(v), 2) for v in c_],
                      ballOffHisPaintedEyeMm=dict(middle=round(eye_c[nm]['offHisEyeMmMiddle'], 3), most=round(eye_c[nm]['offHisEyeMmMost'], 3)),
                      pointsPushedOut=int(m_.sum()), mostMm=round(float((r_ball - dd[m_]).max()) if m_.any() else 0.0, 3)))
+# no lining of a nostril out through the skin beside it: a lining point of the nose that a ray forward, sideways or upward
+# from it finds no outer skin in front of is taken back along that ray to behind the outer skin it passed through
+def rays(O, D, A, B, C):
+    """nearest hit along each ray (inf where none): origins [n,3], one direction, triangles A,B,C [m,3]"""
+    e1 = B - A; e2 = C - A; pv = np.cross(D, e2); det = (e1 * pv).sum(1); ok = np.abs(det) > 1e-12; inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
+    tv = O[:, None, :] - A[None]; u = (tv * pv[None]).sum(2) * inv; qv = np.cross(tv, e1[None]); v = (qv * D).sum(2) * inv; t = (qv * e2[None]).sum(2) * inv
+    hit = ok[None] & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (t > 0.05)
+    return np.where(hit, t, np.inf).min(1)
+tip = X[ext][np.argmax(X[ext, 2] - 0.02 * np.abs(X[ext, 0]) * 50)]; Bx = S['noseLiningBoxMm']
+nose_l = np.nonzero(~ext & (np.abs(X[:, 0] - tip[0]) < Bx[0]) & (X[:, 1] > tip[1] - Bx[1]) & (X[:, 1] < tip[1] + Bx[2]))[0]
+te = Tw[ext[Tw].all(1)]; ce = X[te].mean(1); te = te[(np.abs(ce[:, 0] - tip[0]) < Bx[0] + 40) & (ce[:, 1] > tip[1] - Bx[1] - 40) & (ce[:, 1] < tip[1] + Bx[2] + 40)]
+lin_moved = np.zeros(n, bool); lin_most = 0.0
+for _ in range(3):
+    for d_ in ((0, 0, 1), (0.7, 0, 0.7), (-0.7, 0, 0.7), (0.92, 0.1, 0.38), (-0.92, 0.1, 0.38), (0, 0.5, 0.86), (0.5, 0.4, 0.77), (-0.5, 0.4, 0.77), (0.35, -0.25, 0.9), (-0.35, -0.25, 0.9)):
+        d_ = np.array(d_, float); d_ /= np.linalg.norm(d_); A_, B_, C_ = X[te[:, 0]], X[te[:, 1]], X[te[:, 2]]
+        bare = np.isinf(rays(X[nose_l], d_, A_, B_, C_)); back = rays(X[nose_l], -d_, A_, B_, C_); mv = bare & (back < S['noseLiningBackMm'])
+        X[nose_l[mv]] -= d_ * (back[mv] + S['noseLiningBehindMm'])[:, None]; lin_moved[nose_l[mv]] = True
+        if mv.any(): lin_most = max(lin_most, float(back[mv].max()))
+info_nose = dict(liningPointsOfTheNose=int(len(nose_l)), takenBackBehindTheSkin=int(lin_moved.sum()), farthestThroughMm=round(lin_most, 2), behindMm=S['noseLiningBehindMm'])
 under_hair = has & (sinkt[j] > 0.5)
 on_face = has & ~under_hair
 
@@ -211,29 +231,42 @@ info = dict(tool='fit.py', tier=tier, skin=dict(points=int(len(P0)), welded=int(
 np.savez(a.out + '.fit.npz', X0=X0, X=X, Tw=Tw, ext=ext, under_hair=under_hair, on_face=on_face, Mo=Mo, Mn=Mn)
 
 # ---- his hair as a still piece of its own
-import fast_simplification, xatlas
-# the whole surface reduced, then its triangles that lie on his hair (so the reducer has a closed surface to work on)
-_, f2, w2 = np.unique(np.round(P, 4), axis=0, return_index=True, return_inverse=True); w2 = w2.ravel(); Pw_ = P[f2]; Tw_ = w2[Th]
-Tw_ = Tw_[(Tw_[:, 0] != Tw_[:, 1]) & (Tw_[:, 1] != Tw_[:, 2]) & (Tw_[:, 0] != Tw_[:, 2])]
-nh = a.hair_triangles or S['hairTriangles'][tier]
-tree_all = cKDTree(P)
-target = int(nh * 1.25)
-def reduce(V_, F_, count):
-    """in steps: the reducer stops short of a small count in one go on a surface this fine"""
-    V_ = V_.astype(np.float32); F_ = F_.astype(np.int32)
-    for agg in (5, 7, 8, 9):
-        if len(F_) <= count * 1.02: break
-        V_, F_ = fast_simplification.simplify(V_, F_, target_count=int(count), agg=agg)
-        F_ = F_[(F_[:, 0] != F_[:, 1]) & (F_[:, 1] != F_[:, 2]) & (F_[:, 0] != F_[:, 2])]
-    return V_.astype(np.float64), F_
-Vmid, Fmid = reduce(Pw_, Tw_, 120000)
-for _ in range(4):
-    Va, Fa = reduce(Vmid, Fmid, target)
-    cen = Va[Fa].mean(1); is_hair = (kp[tree_all.query(cen)[1]] == 2) & (cen[:, 1] > S['hairDropUnderMm'])
-    if abs(is_hair.sum() - nh) < 0.05 * nh and is_hair.sum() <= nh * 1.01: break
-    target = int(target * nh * 0.98 / max(1, is_hair.sum()))
-Fh = Fa[is_hair]; usedh = np.unique(Fh); rmh = np.full(len(Va), -1); rmh[usedh] = np.arange(len(usedh)); Vh = Va[usedh]; Fh = rmh[Fh]
-Nhh = normals(Vh, Fh)
+hair_given = None
+if a.hair_piece:
+    # the hair builder's piece (pipeline/look/bench/donnie_hair/tripo on agent/head-donnie-hair): points, normals, tangents, its own
+    # unwrapping in one piece (v down) and triangles, in the file's own units; brought into this head's frame, nothing else changed
+    hp = np.load(a.hair_piece); fr = S['fileFrame']
+    ro, ya = np.radians(fr['rollDeg']), np.radians(fr['yawDeg'])    # the same turn, size and move tripo_cut.py gave his surface (cut.json)
+    Rz_ = np.array([[np.cos(-ro), -np.sin(-ro), 0], [np.sin(-ro), np.cos(-ro), 0], [0, 0, 1]]); Ry_ = np.array([[np.cos(ya), 0, np.sin(ya)], [0, 1, 0], [-np.sin(ya), 0, np.cos(ya)]]); Rf = Ry_ @ Rz_
+    Vh = ((hp['co'].astype(np.float64) - np.array(fr['origin'])) @ Rf.T) * fr['mmAUnit']; Vh[:, 2] += fr['irisFrontMm']
+    Fh = hp['tri'].astype(np.int64); Nhh = hp['no'].astype(np.float64) @ Rf.T
+    ta_ = hp['ta'].astype(np.float64); ta_ = np.c_[ta_[:, :3] @ Rf.T, ta_[:, 3]]
+    hair_given = dict(uv=hp['uv'].astype(np.float64), ta=ta_)
+    d_h = cKDTree(P[kp == 2]).query(Vh)[0]; hair_given['off'] = dict(toHisHairPointsMmMean=round(float(d_h.mean()), 3), most=round(float(d_h.max()), 3))
+else:
+    import fast_simplification, xatlas
+    # the whole surface reduced, then its triangles that lie on his hair (so the reducer has a closed surface to work on)
+    _, f2, w2 = np.unique(np.round(P, 4), axis=0, return_index=True, return_inverse=True); w2 = w2.ravel(); Pw_ = P[f2]; Tw_ = w2[Th]
+    Tw_ = Tw_[(Tw_[:, 0] != Tw_[:, 1]) & (Tw_[:, 1] != Tw_[:, 2]) & (Tw_[:, 0] != Tw_[:, 2])]
+    nh = a.hair_triangles or S['hairTriangles'][tier]
+    tree_all = cKDTree(P)
+    target = int(nh * 1.25)
+    def reduce(V_, F_, count):
+        """in steps: the reducer stops short of a small count in one go on a surface this fine"""
+        V_ = V_.astype(np.float32); F_ = F_.astype(np.int32)
+        for agg in (5, 7, 8, 9):
+            if len(F_) <= count * 1.02: break
+            V_, F_ = fast_simplification.simplify(V_, F_, target_count=int(count), agg=agg)
+            F_ = F_[(F_[:, 0] != F_[:, 1]) & (F_[:, 1] != F_[:, 2]) & (F_[:, 0] != F_[:, 2])]
+        return V_.astype(np.float64), F_
+    Vmid, Fmid = reduce(Pw_, Tw_, 120000)
+    for _ in range(4):
+        Va, Fa = reduce(Vmid, Fmid, target)
+        cen = Va[Fa].mean(1); is_hair = (kp[tree_all.query(cen)[1]] == 2) & (cen[:, 1] > S['hairDropUnderMm'])
+        if abs(is_hair.sum() - nh) < 0.05 * nh and is_hair.sum() <= nh * 1.01: break
+        target = int(target * nh * 0.98 / max(1, is_hair.sum()))
+    Fh = Fa[is_hair]; usedh = np.unique(Fh); rmh = np.full(len(Va), -1); rmh[usedh] = np.arange(len(usedh)); Vh = Va[usedh]; Fh = rmh[Fh]
+    Nhh = normals(Vh, Fh)
 
 # ---- the new unwrapping
 import unwrap
@@ -244,15 +277,22 @@ Cs = np.ones((n, 4)); Cs[~ext, :3] = np.clip(Cw[~ext, :3] / med, 0, 1)
 # under his hair and the linings of the sockets, nostrils and mouth a share of it
 imp = np.ones(n); ang_ = np.degrees(np.abs(np.arctan2(X[:, 0] - centre[0], X[:, 2] - centre[2]))); Wt = S['pictureShare']
 imp[ang_ > Wt['behindDeg']] = Wt['behind']; low_ = X[:, 1] < Wt['lowUnderMm']; imp[low_] = np.minimum(imp[low_], Wt['low']); imp[under_hair] = Wt['underHair']; imp[~ext] = Wt['lining']
-if tier == 'rough':
+if hair_given and tier == 'rough':
+    (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']), uv=hair_given['uv'], most=Wt['hairMost'])], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+elif hair_given:
+    (o_s,), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
+    o_h = (np.arange(len(Vh)), Fh, hair_given['uv'])
+elif tier == 'rough':
     (o_s, o_h), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True), dict(X=Vh, T=Fh, imp=np.full(len(Vh), Wt['hairRough']))], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
 else:
     (o_s,), at = unwrap.unwrap([dict(X=X, T=Tw, imp=imp, main=True)], centre, S['atlasPx'][tier], main_tall=Wt['mainTall'][tier])
     (o_h,), at2 = unwrap.unwrap([dict(X=Vh, T=Fh, imp=np.ones(len(Vh)))], centre, 1024); info['hairPieces'] = at2['pieces']
 vm, Fs, uv = o_s; vm2, F2, uv2 = o_h
 skin = dict(P=X[vm] / mm, N=N1[vm], UV=uv, C=Cs[vm], T=Fs, S=Sn[:, vm] / mm, names=names)
-info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['unwrapping'] = dict(at, pictureShare=Wt)
+info['noseLinings'] = info_nose; info['skin']['pointsWithTheNewSeams'] = int(len(vm)); info['unwrapping'] = dict(at, pictureShare=Wt)
 hair = dict(P=Vh[vm2] / mm, N=Nhh[vm2], UV=uv2, T=F2)
+if hair_given and tier == 'film': hair['TAN'] = hair_given['ta'][vm2]
+if hair_given: info['hairPiece'] = dict(file=os.path.basename(a.hair_piece), sha256=hashlib.sha256(open(a.hair_piece, 'rb').read()).hexdigest(), frame=S['fileFrame'], **hair_given['off'])
 info['hair'] = dict(points=int(len(hair['P'])), triangles=int(len(hair['T'])), pointsBeforeTheSeams=int(len(Vh)))
 
 # ---- the file
@@ -260,8 +300,17 @@ W = glbio.Writer()
 import bake_png
 blank_n = bake_png.png(np.tile(np.array([128, 128, 255], np.uint8), (4, 4, 1))); blank_c = bake_png.png(np.tile(np.array([200, 130, 125], np.uint8), (4, 4, 1)))
 mats = []; mat_i = {}; images = []; textures = []
-def tex(name, raw):
-    images.append(dict(bufferView=W.view(raw), mimeType='image/png', name=name)); textures.append(dict(source=len(images) - 1, sampler=0)); return len(textures) - 1
+def tex(name, raw, mime='image/png'):
+    images.append(dict(bufferView=W.view(raw), mimeType=mime, name=name)); textures.append(dict(source=len(images) - 1, sampler=0)); return len(textures) - 1
+hair_pics = None
+if a.hair_glb and tier == 'film':
+    Jh, Bh = glbio.load(a.hair_glb); mh = next(m for m in Jh['materials'] if m['name'] == 'donnie_clay_hair')
+    def pic_of(ti):
+        im = Jh['images'][Jh['textures'][ti]['source']]; v = Jh['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0)
+        return bytes(Bh[o:o + v['byteLength']]), im['mimeType']
+    hair_pics = dict(colour=pic_of(mh['pbrMetallicRoughness']['baseColorTexture']['index']), normal=pic_of(mh['normalTexture']['index']), material=mh)
+    info['hairPiece']['picturesFrom'] = dict(file=os.path.basename(a.hair_glb), sha256=hashlib.sha256(open(a.hair_glb, 'rb').read()).hexdigest(), roughness=mh['pbrMetallicRoughness'].get('roughnessFactor'),
+                                             colourBytes=len(hair_pics['colour'][0]), normalBytes=len(hair_pics['normal'][0]))
 def mat(name):
     if name in mat_i: return mat_i[name]
     m = json.loads(json.dumps(next(m for m in J['materials'] if m['name'] == name)))
@@ -269,6 +318,11 @@ def mat(name):
     if name in ('donnie_clay_face', 'donnie_clay_hair'):
         m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=tex(name + '-colour.' + tier, blank_c)); m['normalTexture'] = dict(index=tex(name + '-normal.' + tier, blank_n))
         m['pbrMetallicRoughness']['roughnessFactor'] = 0.72
+    if name == 'donnie_clay_hair' and hair_pics:                # the piece's own pictures and its own roughness, as its builder made them
+        textures.pop(); textures.pop(); images.pop(); images.pop()
+        m['pbrMetallicRoughness']['baseColorTexture'] = dict(index=tex(name + '-colour.' + tier, *hair_pics['colour'])); m['normalTexture'] = dict(index=tex(name + '-normal.' + tier, *hair_pics['normal']))
+        if 'scale' in hair_pics['material'].get('normalTexture', {}): m['normalTexture']['scale'] = hair_pics['material']['normalTexture']['scale']
+        m['pbrMetallicRoughness']['roughnessFactor'] = hair_pics['material']['pbrMetallicRoughness'].get('roughnessFactor', 0.72)
     mats.append(m); mat_i[name] = len(mats) - 1; return mat_i[name]
 def moved(m, shapes_too=True):
     """a part of the mouth: the lips' one turn, size and move"""

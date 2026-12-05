@@ -82,6 +82,7 @@ class Writer:
         n = len(m['P']); at = dict(POSITION=self.acc(m['P'], 5126, 'VEC3', 34962, True), NORMAL=self.acc(m['N'], 5126, 'VEC3', 34962))
         if 'UV' in m: at['TEXCOORD_0'] = self.acc(m['UV'], 5126, 'VEC2', 34962)
         if 'C' in m: at['COLOR_0'] = self.acc(np.clip(np.round(m['C'] * 65535), 0, 65535), 5123, 'VEC4', 34962, normalized=True)
+        if 'TAN' in m: at['TANGENT'] = self.acc(m['TAN'], 5126, 'VEC4', 34962)
         if 'part' in m: at['_PART'] = self.acc(m['part'].reshape(-1), 5126, 'SCALAR', 34962)
         p = dict(attributes=at, indices=self.acc(m['T'].reshape(-1), 5123 if n < 65536 else 5125, 'SCALAR', 34963), material=material)
         if len(m.get('S', [])): p['targets'] = [dict(POSITION=self.sparse(d)) for d in m['S']]

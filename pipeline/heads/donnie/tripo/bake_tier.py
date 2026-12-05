@@ -8,7 +8,8 @@
 painted eyes are in neither, so no texel is drawn from them). The skin's texels are drawn from his skin and, where none of it
 is within reach, from his hair (the skin that lies sunk under his hair); under --neck-under-mm never from his hair. The hair's
 texels are drawn from his hair alone. A texel with nothing in reach (the neck below his cut, the linings) takes --fill, the
-middle colour of his neck skin as the picture's bytes; a hair texel takes --hair-fill, the middle colour of his hair. The
+middle colour of his neck skin as the picture's bytes, before the border is grown (so no drawn colour runs into it), and the
+nearest place of a set counts only where it lies along the texel's normal (its edge's colour is not drawn out sideways); a hair texel takes --hair-fill, the middle colour of his hair. The
 colour goes across unchanged. On the film tier the hair is its own material (donnie_clay_hair) with its own pictures; on the
 rough tier it is the part of the head's one primitive whose _PART is 6. Pictures are written as PNG at --size; pictures.py
 makes them smaller afterwards.
@@ -24,8 +25,8 @@ names = [m["name"] for m in J["materials"]]
 fill = [int(v) / 255.0 for v in opt.get("fill", "199,128,122").split(",")]
 hair_fill = [int(v) / 255.0 for v in opt.get("hair-fill", "75,40,44").split(",")]
 size = int(opt.get("size", 1024)); reach = float(opt.get("reach-mm", 6.0)); under = float(opt.get("neck-under-mm", -196.0)) * 0.001
-skin = dict(filmFirst=opt["skin"], filmSecond=opt["hair"], secondNotBelow=under, colourFill=fill)
-hair = dict(filmKeep=opt["hair"], colourFill=hair_fill)
+skin = dict(filmFirst=opt["skin"], filmSecond=opt["hair"], secondNotBelow=under, colourFill=fill, colourFillFirst=True, nearestAlong=0.7)
+hair = dict(filmKeep=opt["hair"], colourFill=hair_fill, colourFillFirst=True, nearestAlong=0.7)
 passes = []
 if "donnie_clay_hair" in names:
     passes = [("skin", "donnie_clay_face", None, size, skin), ("hair", "donnie_clay_hair", None, int(opt.get("hair-size", 1024)), hair)]

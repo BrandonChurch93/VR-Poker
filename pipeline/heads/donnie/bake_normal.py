@@ -277,7 +277,11 @@ def bake(film_path, rough_path, out_path, S):
             if bestd is None:
                 loc, _nrm, fi, dist = tree.find_nearest(p, reach)
                 if fi is not None and float(np.dot(fface[rows[fi]], Nt[i])) > S["minAgree"]:
-                    hit_t[i] = rows[fi]; hit_p[i] = loc; how[i] = 3
+                    # `nearestAlong`: the nearest place counts only if it lies along the texel's normal (or right at it); a
+                    # place off to the side is the edge of the set, and its one colour would be drawn out in a stripe
+                    along = S.get("nearestAlong")
+                    if along is None or dist < 0.25 * mm or abs(float((loc - p).normalized().dot(n))) > along:
+                        hit_t[i] = rows[fi]; hit_p[i] = loc; how[i] = 3
             if hit_t[i] >= 0:
                 from_second += which
                 break
@@ -348,6 +352,8 @@ def bake(film_path, rough_path, out_path, S):
                 keep_old = np.ones((h, w), dtype=bool); keep_old[ys, xs] = False
                 cpic[keep_old] = cold[keep_old]; cfill[keep_old] = True
         cval = bilinear(fcol, (fuv[ft] * fw[:, :, None]).sum(1))
+        if S.get("colourFillFirst") and S.get("colourFill") is not None:   # the part's own texels with nothing in reach take the fill
+            cpic[ys, xs] = np.array(S["colourFill"], dtype=float); cfill[ys, xs] = True   # before the border grows, so no drawn colour runs into them
         cpic[yy, xx] = cval; cfill[yy, xx] = True
         mean = cval.mean(0)
         for _ in range(int(S.get("colourBorderPx", 12))):
