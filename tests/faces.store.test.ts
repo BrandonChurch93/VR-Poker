@@ -12,6 +12,9 @@ import { clearManifestCache, loadFaceIndex, loadPerformance, loadPerformances } 
 import { readManifest } from "../src/sound/manifest";
 import { readTheList } from "../src/sound/testing/listread";
 
+type ScriptLine = { id: string; kind?: string; words?: string };
+const SCRIPT_LINES = JSON.parse(readFileSync(join(resolve(__dirname, ".."), "script/lines.json"), "utf8")) as ScriptLine[];
+
 const ROOT = resolve(__dirname, "..");
 const PUBLIC_DIR = join(ROOT, "public");
 
@@ -45,12 +48,17 @@ describe("src/faces/store.ts sidecar loading (B920 (2))", () => {
 
   it("asks only for manifest-held wordless ids and only in the active set (first vs second)", async () => {
     const manifest = readManifest(JSON.parse(readFileSync(join(PUBLIC_DIR, "audio/manifest.json"), "utf8"))).manifest;
+    const unshippedWordless = SCRIPT_LINES
+      .filter((l) => (l.words === "" || l.kind === "cue") && !(l.id in manifest.items))
+      .slice(0, 3)
+      .map((l) => l.id);
+    const unshippedIds = unshippedWordless.length > 0 ? unshippedWordless : ["Z9.unshipped"];
     const disk = installDiskFetch();
     try {
-      // Shipped wordless row (F1.03) + unshipped wordless rows (D1.r02, B2.r01, F1.01) on set "first" (opus)
+      // Shipped wordless rows (F1.03, C6.21) + manifest-absent ids on set "first" (opus)
       const first = await loadPerformances({
         url: "/faces",
-        ids: ["F1.03", "C6.21", "D1.r02", "B2.r01", "F1.01"],
+        ids: ["F1.03", "C6.21", ...unshippedIds],
         manifest,
         set: "first",
       });
@@ -59,9 +67,9 @@ describe("src/faces/store.ts sidecar loading (B920 (2))", () => {
       expect(disk.asked.some((r) => r.url === "/audio/opus/voice/F1.03.json")).toBe(true);
       expect(disk.asked.some((r) => r.url === "/audio/opus/voice/C6.21.json")).toBe(true);
       expect(disk.asked.some((r) => r.url.includes("/audio/mp3/"))).toBe(false);
-      expect(disk.asked.some((r) => r.url.includes("D1.r02.json") && r.url.includes("/audio/"))).toBe(false);
-      expect(disk.asked.some((r) => r.url.includes("B2.r01.json") && r.url.includes("/audio/"))).toBe(false);
-      expect(disk.asked.some((r) => r.url.includes("F1.01.json") && r.url.includes("/audio/"))).toBe(false);
+      for (const id of unshippedIds) {
+        expect(disk.asked.some((r) => r.url.includes(`${id}.json`) && r.url.includes("/audio/"))).toBe(false);
+      }
       expect(first.get("F1.03")?.sound?.bursts.length).toBeGreaterThan(0);
       expect(first.get("C6.21")?.sound?.bursts.length).toBeGreaterThan(0);
 
