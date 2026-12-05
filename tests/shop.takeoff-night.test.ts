@@ -5,11 +5,19 @@
 // whole menu, the head looks round every 704 ticks, and a stand-in for the table takes the named thing out of the
 // room 196 ticks after its naming. The sound's list is read first (the lead's B813), so it is the page's night.
 //
-// On that night a lighter is ordered on tick 15,631 and is first in line from tick 16,347. The player's dollars
-// are 0 against its $10 when it has waited 600 ticks for room (tick 16,948, the gate open). Up to 9b6be548 a thing
-// (bought.13) was named for it there and was away by tick 17,176; the order then left the line unserved, the
-// player's dollars still 0. Now nothing is named for an order whose price the player's dollars do not cover on
-// that tick, and nothing leaves the felt for it.
+// What the test holds, on whatever night seed 2 is on the tree it runs on (the night's ticks move with other
+// units' commits, so no tick of the night is written here):
+//   (a) on every tick a thing is newly named to go, the order it is named for is paid or the player's dollars are
+//       at or over its price on that tick;
+//   (b) no thing taken off by hand was taken off for an order that then left the line unserved.
+//
+// MEASURED on agent/shop-unit alone at 9b6be548 (the tool's rows): a lighter pressed on tick 15,631 was first in
+// line from 16,347; it had waited 600 ticks for room on tick 16,948 with the player's dollars 0 against its $10, a
+// thing (bought.13) was named for it there and was away by tick 17,176, and the order left unserved. On that tree
+// this test fails on 9b6be548's src/shop at (a) and passes from the naming line on. MEASURED on the scratch merge
+// with origin/agent/whole-game at 2b9aa60e: the same lighter waits 474 ticks and leaves on tick 17,501 before any
+// naming is due, so there (a) and (b) hold with 9b6be548's src/shop as well; the case itself is held on every tree
+// by the two "the price" tests of tests/shop.takeoff.test.ts.
 //
 // This file stands alone because the list once read cannot be unread in the same process.
 import { beforeAll, describe, expect, it } from "vitest";
@@ -40,9 +48,7 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-/** The night's ticks this test names. If the night itself changes (another unit's commit), they are found anew. */
-const PRESSED = 15_631;
-const WOULD_BE_NAMED = 16_948;
+/** The night is played to here: past the last take-off of seed 2's first evening on both trees measured. */
 const TO = 17_700;
 
 describe("the take-off and the price on seed 2's night, the head looking round (B1077, 1)", () => {
@@ -51,7 +57,7 @@ describe("the take-off and the price on seed 2's night, the head looking round (
     said = (await readTheList()).said;
   });
 
-  it(`the lighter ordered on tick ${PRESSED}: on tick ${WOULD_BE_NAMED} it has waited ${TAKE_OFF.waitTicks} ticks for room with the player's dollars at 0 against its price; nothing is named for it on that tick or any other, nothing leaves the felt for it, and it leaves the line unserved. Over the night to tick ${TO}: no thing is taken off for an order that is then not served`, () => {
+  it(`over the night to tick ${TO}: on every tick a thing is newly named to go, the order it is named for is paid or the player's dollars cover its price; and no thing taken off by hand was taken off for an order that then left the line unserved`, () => {
     expect(said, "list read").toMatch(/THE LIST READ/);
     const items = SHOP_ITEMS.map((i) => i.id);
     const night = startNight({ preset: "night.later", seed: SEED, autoplay: true });
@@ -73,9 +79,8 @@ describe("the take-off and the price on seed 2's night, the head looking round (
     interface Row { orderId: string; item: string; price: number; from: number; lastPhase: string; left: number | null; served: boolean }
     const orders = new Map<string, Row>();
     let tick = 0;
-    let dollarsThen = -1;
-    let fieldThen: unknown = "not read";
-    let firstThen = "";
+    const namings: { tick: number; thing: string; order: string; item: string; paid: boolean; dollars: number; price: number }[] = [];
+    let named = "";
     while (tick < TO && !world.game.over) {
       night.engine.step(1);
       tick = world.tick - night.startTick;
@@ -92,30 +97,26 @@ describe("the take-off and the price on seed 2's night, the head looking round (
         const t = world.things.list.find((x) => x && x.id === off.thing);
         if (t && t.where !== "away") { t.where = "away"; t.heldBy = null; t.v = [0, 0, 0]; t.w = [0, 0, 0]; }
       }
-      if (tick === WOULD_BE_NAMED) {
-        dollarsThen = world.game.view?.seats.You.dollars ?? -1;
-        fieldThen = world.shop.takeOff;
+      // a naming: the field holds a thing it did not hold on the tick before; it is for the first order in line
+      const now = world.shop.takeOff ? `${world.shop.takeOff.thing}@${world.shop.takeOff.since}` : "";
+      if (now && now !== named) {
         const first = shop.buying.queue[0];
-        firstThen = first ? `${first.itemId}:${first.phase}:${first.paid}:${tick - first.phaseSinceTick}` : "none";
+        namings.push({ tick, thing: world.shop.takeOff!.thing, order: first?.orderId ?? "none", item: first?.itemId ?? "none", paid: first?.paid ?? false, dollars: world.game.view?.seats.You.dollars ?? -1, price: first?.paidDollars ?? -1 });
       }
+      named = now;
     }
     expect(tick, "the night runs past the order's end").toBe(TO);
-    const lighter = [...orders.values()].find((o) => o.from === PRESSED);
-    expect(lighter?.item, `the order in the line from tick ${PRESSED}`).toBe("lighter");
-    // the case: first in line, waiting for room for the take-off's wait, the gate open, and no dollars
-    expect(firstThen, `tick ${WOULD_BE_NAMED}: the first order, its phase, paid or not, ticks waited`).toBe(`lighter:waiting:false:${TAKE_OFF.waitTicks}`);
-    expect(dollarsThen, `tick ${WOULD_BE_NAMED}: the player's dollars`).toBe(0);
-    expect(lighter!.price).toBe(10);
-    // nothing is named for it, then or later
-    expect(fieldThen, `tick ${WOULD_BE_NAMED}: world.shop.takeOff`).toBeNull();
-    expect(shop.takeOffLog.filter((l) => l.orderId === lighter!.orderId)).toEqual([]);
-    // it leaves the line unserved, and not by the guard
-    expect(lighter!.left, "it has left the line").not.toBeNull();
-    expect(lighter!.served).toBe(false);
-    expect(shop.fullOrders.some((f) => f.orderId === lighter!.orderId), "not dropped by the guard").toBe(false);
-    // the night's bar: every thing taken off by hand was taken off for an order that was served
+    expect(namings.length, "things named to go on this night up to here").toBeGreaterThan(0);
+    // (a) nothing is named for an order whose price the player's dollars do not cover on that tick
+    for (const n of namings) expect(n.paid || n.dollars >= n.price, `tick ${n.tick}: ${n.thing} named for ${n.order} (${n.item}, $${n.price}, paid ${n.paid}) with the player's dollars at ${n.dollars}`).toBe(true);
+    // (b) no thing taken off by hand was taken off for an order that then left the line unserved
     const done = shop.takeOffLog.filter((l) => l.did === "done");
     expect(done.length, "things taken off by hand on this night up to here").toBeGreaterThan(0);
-    for (const l of done) expect(orders.get(String(l.orderId))?.served, `${l.thing}, taken off by tick ${l.tick - night.startTick} for ${l.orderId}`).toBe(true);
+    for (const l of done) {
+      const o = orders.get(String(l.orderId));
+      expect(o !== undefined && !(o.left !== null && !o.served), `${l.thing}, taken off by tick ${l.tick - night.startTick} for ${l.orderId} (${o?.item}), which left the line on tick ${o?.left} served ${o?.served}`).toBe(true);
+    }
+    const unserved = [...orders.values()].filter((o) => o.left !== null && !o.served);
+    console.log(`MEASURED seed 2's night to tick ${TO}, the head looking round, a stand-in table: ${orders.size} orders in the line; things named to go ${namings.length} (${namings.map((n) => `tick ${n.tick} ${n.thing} for ${n.item} at $${n.dollars} against $${n.price}`).join("; ")}); taken off by hand ${done.length}; orders that left unserved ${unserved.length} (${unserved.map((o) => `${o.item} in line from ${o.from}, left on ${o.left} from ${o.lastPhase}`).join("; ") || "none"})`);
   }, 60_000);
 });
