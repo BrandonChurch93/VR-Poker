@@ -285,6 +285,23 @@
     0,
     -85
    ]
+  },
+  "smile_front": {
+   "turnDeg": 0,
+   "frameMm": [
+    300,
+    340
+   ],
+   "centreMm": [
+    0,
+    -45
+   ],
+   "shapes": {
+    "mouthSmileLeft": 0.7,
+    "mouthSmileRight": 0.7,
+    "cheekSquintLeft": 0.4,
+    "cheekSquintRight": 0.4
+   }
   }
  },
  "mirrorLamp": {

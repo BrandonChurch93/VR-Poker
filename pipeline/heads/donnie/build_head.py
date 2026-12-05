@@ -1221,6 +1221,24 @@ def piece_shapes(binds, core, floor=0.02, ride=None):
     return out
 
 
+def rot_vec(R):
+    """a turn as an axis times its angle"""
+    ang = math.acos(max(-1.0, min(1.0, (np.trace(R) - 1) / 2)))
+    if ang < 1e-9:
+        return np.zeros(3)
+    ax = np.array([R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]]) / (2 * math.sin(ang))
+    return ax * ang
+
+
+def turn_of(rv):
+    ang = float(np.linalg.norm(rv))
+    if ang < 1e-9:
+        return np.eye(3)
+    x, y, z = rv / ang
+    K = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return np.eye(3) + math.sin(ang) * K + (1 - math.cos(ang)) * K @ K
+
+
 def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
     """A piece of clay stuck on skin that stretches under it (the mustache on the upper lip). Stuck point by
     point it would stretch with the lip; held as one stiff lump it would slide where the lip stretches. It is
@@ -1310,7 +1328,20 @@ def stiff_ride(skin, V, binds, core, spec, nu, nv, floor=0.02):
                     k = base + c * nv + np.arange(nv)
                     o[k] = g[hair_root[k]] + (V[k] - V[hair_root[k]]) @ R.T - (V[k] - V[hair_root[k]])
                 k = base + np.arange((c_last + 1) * nv, per)
-                o[k] = o[hair_root[k]] + so[k] - so[hair_root[k]]
+                if "tipTurnShare" in f["hairs"]:
+                    # the end that hangs past the corner: it goes with the root of the last column on the lip and takes
+                    # only a share of that column's turn, the share falling from all of it at the corner to `tipTurnShare`
+                    # over `tipTurnOverColumns`, so the end hangs down beside the mouth and does not swing out with it
+                    r0 = int(hair_root[base + c_last * nv])
+                    rv = rot_vec(R)
+                    cs = (colno[k] - c_last) / float(f["hairs"].get("tipTurnOverColumns", 6))
+                    share = 1 - (1 - f["hairs"]["tipTurnShare"]) * smooth01(cs)
+                    rel = V[k] - V[r0]
+                    for s_ in np.unique(np.round(share, 3)):
+                        m_ = np.round(share, 3) == s_
+                        o[k[m_]] = g[r0] + rel[m_] @ turn_of(rv * s_).T - rel[m_]
+                else:
+                    o[k] = o[hair_root[k]] + so[k] - so[hair_root[k]]
         o[np.linalg.norm(o, axis=1) < floor] = 0
         if np.abs(o).max() > 0:
             out[name] = o
@@ -1356,6 +1387,9 @@ def out_of_skin(skin, V, faces, sh, core, ks):
             for _ in range(ks.get("spreadRounds", 2)):
                 avg = np.zeros(len(V)); np.add.at(avg, ii, need[jj]); avg /= cnt
                 need = np.maximum(need, ks.get("spread", 0.7) * avg)
+            for _ in range(ks.get("evenWayRounds", 0)):         # one way out for neighbours: a point on the piece's edge and
+                avn = np.zeros_like(V); np.add.at(avn, ii, N[jj])  # one in its middle find different normals on the skin
+                N = N + avn / cnt[:, None]; N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
             o = o + N * need[:, None]; total += need
         if first and first[0]:
             sh[name] = o
@@ -1500,6 +1534,42 @@ def strand_picture(path, px=512):
     rgba = np.ones((px, px, 4), np.float32); rgba[..., :3] = enc[..., None]
     tint.pixels.foreach_set(rgba.ravel())
     tint.filepath_raw = path[:-4] + "-colour.jpg"; tint.file_format = "JPEG"; tint.save(quality=sc["jpegQuality"])
+    return img, tint
+
+
+def rod_picture(name, path, hr, px=256):
+    """a piece's own strands: `rods` rolls of clay side by side across one repeat (`tileMm`), each a round crown with
+    a sharp groove between it and the next, straight along their length. The repeat's width in mm is known, so the
+    normal map holds the rolls' true slopes. With it a grey picture the points' colour is multiplied by (1 on the
+    crown, `grooveTimes` in the groove). Both are a few rows tall and are kept in the file."""
+    rd = hr["rods"]
+    k = int(rd["across"]); rng = np.random.default_rng(rd.get("seed", 5))
+    wd = 1 + rd.get("unevenShare", 0.0) * rng.uniform(-1, 1, k); wd = wd / wd.sum()            # each roll's share of the repeat
+    edge = np.concatenate([[0.0], np.cumsum(wd)])
+    u = (np.arange(px) + 0.5) / px
+    i = np.clip(np.searchsorted(edge, u) - 1, 0, k - 1)
+    t = (u - edge[i]) / wd[i] * 2 - 1                                                         # -1 .. 1 across its roll
+    high = rd["deepMm"] * (1 + rd.get("unevenDeep", 0.0) * rng.uniform(-1, 1, k))[i]
+    h = high * (1 - np.abs(t) ** rd["round"])
+    mm_px = hr["tileMm"] / px
+    du = (np.roll(h, -1) - np.roll(h, 1)) / (2 * mm_px)
+    n = np.stack([-du, np.zeros(px), np.ones(px)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    rows = 8
+    img = bpy.data.images.new(f"donnie_{name}_rods", px, rows, alpha=False, is_data=True)
+    rgba = np.ones((rows, px, 4), np.float32); rgba[..., :3] = (n * 0.5 + 0.5)[None]
+    img.pixels.foreach_set(rgba.ravel())
+    img.filepath_raw = path; img.file_format = "PNG"; img.save()
+    img.colorspace_settings.name = "Non-Color"
+    m = rd["grooveTimes"] + (1 - rd["grooveTimes"]) * (h / h.max()) ** rd.get("gamma", 1.0)
+    m = m * (1 + rd.get("unevenColour", 0.0) * rng.uniform(-1, 1, k))[i]
+    m = m / np.median(m)
+    STRAND_GAIN[name] = float(m.max())
+    m = m / m.max()
+    enc = np.where(m <= 0.0031308, m * 12.92, 1.055 * m ** (1 / 2.4) - 0.055)
+    tint = bpy.data.images.new(f"donnie_{name}_rod_colour", px, rows, alpha=False)
+    rgba = np.ones((rows, px, 4), np.float32); rgba[..., :3] = enc[None, :, None]
+    tint.pixels.foreach_set(rgba.ravel())
+    tint.filepath_raw = path[:-4] + "-colour.png"; tint.file_format = "PNG"; tint.save()
     return img, tint
 
 
@@ -2282,7 +2352,7 @@ def hair_colour(name):
     times what the lightest strand is of the middle one, since the strands' colour picture is 1 on the lightest strand
     and less on the others (so `colours.hair`, `.brow`, `.mustache` are the colour of the middle strand)"""
     c = np.array(COL.get(name, COL["hair"]))
-    return tuple(np.minimum(c * STRAND_GAIN.get("times", 1.0), 1.0))
+    return tuple(np.minimum(c * STRAND_GAIN.get(name, STRAND_GAIN.get("times", 1.0)), 1.0))
 
 
 def build(tier, out_dir, core, record):
@@ -2298,9 +2368,10 @@ def build(tier, out_dir, core, record):
         record.setdefault("lipsPicture", {})[tier] = lips_rec
     mats = dict(face=material("donnie_clay_face", 0.86, relief=marks.image, strength=D["faceRelief"]["strength"], tint=lips_tint), hair=material("donnie_clay_hair", 0.72, relief=strands, strength=D["hair"]["strandPicture"]["strength"], tint=strand_tint), mouth=material("donnie_clay_mouth", 0.6),
                 teeth=material("donnie_clay_teeth", 0.45), eye=material("donnie_clay_eye", D["eye"]["roughness"], coat=D["eye"]["coat"], coat_rough=D["eye"]["coatRoughness"], ior=D["eye"].get("ior"), spec=D["eye"].get("specularLevel")))
-    for nm, spec in D["pieces"].items():       # a piece whose strands stand deeper than the hair's: the same two pictures, its own depth
-        if "reliefStrength" in spec.get("hairs", {}):
-            mats[nm] = material(f"donnie_clay_{nm}", 0.72, relief=strands, strength=spec["hairs"]["reliefStrength"], tint=strand_tint)
+    for nm, spec in D["pieces"].items():       # a piece with strands of its own (rolls of clay side by side): its own two small pictures
+        if "rods" in spec.get("hairs", {}):
+            rods, rod_tint = rod_picture(nm, os.path.join(out_dir, f"donnie-{nm}-rods.{tier}.png"), spec["hairs"], spec["hairs"]["rods"]["px"][tier])
+            mats[nm] = material(f"donnie_clay_{nm}", 0.72, relief=rods, strength=1.0, tint=rod_tint)
     root = bpy.data.objects.new("donnie_head", None)
     bpy.context.scene.collection.objects.link(root)
     root.location = tuple(np.array(D["mountOffsetMm"]) / 1000.0)
