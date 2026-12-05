@@ -66735,6 +66735,106 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 2:31 PM MT",
    "file": "out/work/sound/rest-cuts/rest.B12.m03.take1/B12.14.wav"
+  },
+  "a07a2275715050bc08817a8a0722f6256e05e346c08a8bde452ad7643481a635:small.en": {
+   "text": "You get one. That was the one.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.36,
+     "p": 0.651
+    },
+    {
+     "w": "get",
+     "start": 0.36,
+     "end": 0.6,
+     "p": 0.977
+    },
+    {
+     "w": "one.",
+     "start": 0.6,
+     "end": 0.94,
+     "p": 0.974
+    },
+    {
+     "w": "That",
+     "start": 1.78,
+     "end": 2.04,
+     "p": 0.983
+    },
+    {
+     "w": "was",
+     "start": 2.04,
+     "end": 2.22,
+     "p": 0.994
+    },
+    {
+     "w": "the",
+     "start": 2.22,
+     "end": 2.4,
+     "p": 0.966
+    },
+    {
+     "w": "one.",
+     "start": 2.4,
+     "end": 2.64,
+     "p": 0.978
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:32 PM MT",
+   "file": "audio/voice/source/H1.01.take1.wav"
+  },
+  "4d9ff39b275730d309f6a754922568a13aaa5b82d1aefcf937c7a74baa917f8e:small.en": {
+   "text": "You get one, that was the one.",
+   "words": [
+    {
+     "w": "You",
+     "start": 0,
+     "end": 0.22,
+     "p": 0.728
+    },
+    {
+     "w": "get",
+     "start": 0.22,
+     "end": 0.44,
+     "p": 0.975
+    },
+    {
+     "w": "one,",
+     "start": 0.44,
+     "end": 0.78,
+     "p": 0.971
+    },
+    {
+     "w": "that",
+     "start": 1.36,
+     "end": 1.88,
+     "p": 0.978
+    },
+    {
+     "w": "was",
+     "start": 1.88,
+     "end": 2.06,
+     "p": 0.993
+    },
+    {
+     "w": "the",
+     "start": 2.06,
+     "end": 2.26,
+     "p": 0.983
+    },
+    {
+     "w": "one.",
+     "start": 2.26,
+     "end": 2.48,
+     "p": 0.99
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 2:32 PM MT",
+   "file": "out/work/sound/rest-cuts/H1.01.take1/H1.01.wav"
   }
  },
  "rows": {
@@ -94127,6 +94227,56 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 2:31 PM MT"
+  },
+  "H1.01": {
+   "id": "H1.01",
+   "piece": "rest9",
+   "take": "H1.01.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You get one. That was the one.",
+   "cut": {
+    "file": "audio/voice/source/H1.01.take1.wav",
+    "start": 0.15,
+    "end": 2.9
+   },
+   "sha256": "4d9ff39b275730d3",
+   "first": {
+    "model": "small.en",
+    "heard": "You get one, that was the one.",
+    "pass": true,
+    "want": [
+     "you",
+     "get",
+     "one",
+     "that",
+     "was",
+     "the",
+     "one"
+    ],
+    "got": [
+     "you",
+     "get",
+     "one",
+     "that",
+     "was",
+     "the",
+     "one"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 2:32 PM MT"
   }
  }
 }

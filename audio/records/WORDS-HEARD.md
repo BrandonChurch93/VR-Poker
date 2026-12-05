@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 545 cut files heard; 514 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
+Counts: 546 cut files heard; 515 pass (29 of them by the second hearing only); 0 a fault by both hearings; 6 a line voiced alone that both hear with the same other word; 33 not failed and named to listen to first.
 
 ## A fault by both hearings (0)
 
@@ -71,7 +71,7 @@ None.
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (514)
+## Passed (515)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -572,6 +572,7 @@ None.
 | `G5.08` | rest9 | There's nothing there! What are you mowing? | There's nothing there! What are you mowing? | not needed | passed |
 | `G5.12` | rest9 | We're even. | We're even. | not needed | passed |
 | `G5.17` | rest9 | I have hair. | I have hair. | not needed | passed |
+| `H1.01` | rest9 | You get one. That was the one. | You get one, that was the one. | not needed | passed |
 | `H1.02` | rest9 | Feel better? | Feel better? | not needed | passed |
 | `H1.05` | rest9 | Slow. | Slow | not needed | passed |
 | `H1.08` | rest9 | We're not there yet. | We're not there yet. | not needed | passed |

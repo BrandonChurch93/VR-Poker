@@ -32263,6 +32263,69 @@
     "words": []
    }
   },
+  "H1.01": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/H1.01",
+     "seconds": 2.75,
+     "loop": null,
+     "lufs": -24.9,
+     "peakDb": -4.5,
+     "index": 0,
+     "id": "H1.01",
+     "take": 1,
+     "source": "audio/voice/cuts/H1.01.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.63
+    },
+    "firstWordAfterSound": 0.07,
+    "words": [
+     {
+      "w": "You",
+      "start": 0.1,
+      "end": 0.201
+     },
+     {
+      "w": "get",
+      "start": 0.281,
+      "end": 0.462
+     },
+     {
+      "w": "one.",
+      "start": 0.703,
+      "end": 0.783
+     },
+     {
+      "w": "That",
+      "start": 1.746,
+      "end": 1.907
+     },
+     {
+      "w": "was",
+      "start": 1.967,
+      "end": 2.088
+     },
+     {
+      "w": "the",
+      "start": 2.168,
+      "end": 2.248
+     },
+     {
+      "w": "one.",
+      "start": 2.429,
+      "end": 2.609
+     }
+    ]
+   }
+  },
   "H1.02": {
    "kind": "line",
    "pieces": [
@@ -33172,6 +33235,15 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -26.7 LUFS with its loudest sample at -7.6 dB. To reach mix.voiceLufs (-19) it would be turned up 7.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 6.6 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"I\" starts at 1.25 s, the file sounds from 0.03 s, 1.22 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "H1.01",
+   "id": "H1.01",
+   "piece": "H1.01",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -4.5 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.5 dB. It plays 2.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -110832,6 +110904,121 @@
       "timing": "public/audio/mp3/voice/G5.r02.json"
      }
     }
+   },
+   {
+    "id": "H1.01",
+    "piece": "H1.01",
+    "speaker": "Sal",
+    "kind": "line",
+    "source": "audio/voice/cuts/H1.01.wav",
+    "gainDb": 0,
+    "seconds": 2.75,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.63
+     },
+     "firstWordAfterSound": 0.07,
+     "movedBy": {
+      "start": {
+       "w": "one.",
+       "by": 0.099,
+       "timing": 2.33,
+       "tool": 2.429
+      },
+      "end": {
+       "w": "one.",
+       "by": 0.107,
+       "timing": 0.89,
+       "tool": 0.783
+      }
+     },
+     "words": [
+      {
+       "w": "You",
+       "start": 0.1,
+       "end": 0.201
+      },
+      {
+       "w": "get",
+       "start": 0.281,
+       "end": 0.462
+      },
+      {
+       "w": "one.",
+       "start": 0.703,
+       "end": 0.783
+      },
+      {
+       "w": "That",
+       "start": 1.746,
+       "end": 1.907
+      },
+      {
+       "w": "was",
+       "start": 1.967,
+       "end": 2.088
+      },
+      {
+       "w": "the",
+       "start": 2.168,
+       "end": 2.248
+      },
+      {
+       "w": "one.",
+       "start": 2.429,
+       "end": 2.609
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/H1.01.ogg",
+      "bytes": 21787,
+      "sha256": "d3a8f80e7c55a356",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -4.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -4.5 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -24.9,
+      "timing": "public/audio/opus/voice/H1.01.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/H1.01.mp3",
+      "bytes": 22484,
+      "sha256": "9378b6aac0eb73d8",
+      "seconds": 2.75,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 132000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.750 s on disk against 2.750 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -25,
+      "timing": "public/audio/mp3/voice/H1.01.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -24.9 LUFS with its loudest sample at -4.5 dB. To reach mix.voiceLufs (-19) it would be turned up 5.9 dB; mix.truePeakMaxDb (-1) lets it be turned up 3.5 dB. It plays 2.4 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
    },
    {
     "id": "H1.02",
