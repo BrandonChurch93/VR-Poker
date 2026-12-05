@@ -1,0 +1,80 @@
+{
+ "renderedFrom": {
+  "commit": "2a01806db5f5df5f0c2d00ca11076ab402cafc81",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of c9f636dad680b3767288bb2cf0e23bfda5c0a630 drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2899432,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "laughPeakHeadBack",
+ "layout": "top: rough before; middle: rough after; bottom: film; the same cut of the frame (cutOfTheFrame), not resized",
+ "cutOfTheFrame": [
+  46,
+  0,
+  897,
+  300
+ ],
+ "hairPixels": {
+  "before": {
+   "hairPixels": 60891,
+   "inner": 51935,
+   "angleToFilmDeg": {
+    "median": 12.36,
+    "p90": 28.21
+   },
+   "rough": {
+    "levelMean": 22.2,
+    "brightest1In100": 70.0,
+    "levelRmsAgainst15PxMean": 4.59,
+    "normalRmsAgainst15PxMeanDeg": 3.78
+   },
+   "film": {
+    "levelMean": 23.5,
+    "brightest1In100": 152.6,
+    "levelRmsAgainst15PxMean": 14.06,
+    "normalRmsAgainst15PxMeanDeg": 12.74
+   }
+  },
+  "after": {
+   "hairPixels": 60891,
+   "inner": 51935,
+   "angleToFilmDeg": {
+    "median": 12.69,
+    "p90": 31.15
+   },
+   "rough": {
+    "levelMean": 23.7,
+    "brightest1In100": 72.7,
+    "levelRmsAgainst15PxMean": 11.36,
+    "normalRmsAgainst15PxMeanDeg": 11.13
+   },
+   "film": {
+    "levelMean": 23.5,
+    "brightest1In100": 152.6,
+    "levelRmsAgainst15PxMean": 14.06,
+    "normalRmsAgainst15PxMeanDeg": 12.74
+   }
+  }
+ },
+ "barSaidBeforeTheBakeAt85fa55d0": "rough's normal against its own 15 px mean no less than 9.6 degrees rms; the lit level's no less than 7.8 at rest and 10.5 at the laugh's peak; outline 0 pixels differ; the skin's angle to film no more than 0.05 degrees over c9f636da's medians",
+ "picture": "2a01806d_hair_from_the_seat_x3_laughs_peak_head_back_lamp_on_top_rough_of_c9f636da_middle_rough_of_2a01806d_bottom_film.png",
+ "sha256": "02440f987473a95c4bcd6ba4531af7da553b1babeb06c00e20d692fbd4214fc6"
+}

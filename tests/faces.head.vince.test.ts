@@ -205,6 +205,7 @@ const loaded = async (file: string): Promise<THREE.Mesh[]> => {
   for (const m of json.materials ?? []) {
     delete m.normalTexture;
     delete m.pbrMetallicRoughness?.baseColorTexture;
+    delete m.pbrMetallicRoughness?.metallicRoughnessTexture;
   }
   let text = JSON.stringify(json);
   while (text.length % 4) text += " ";
@@ -251,6 +252,26 @@ for (const tier of ["film", "rough"] as const) {
       for (const m of casting) expect(Object.keys(m.morphTargetDictionary ?? {}).length, nodeOf(m)).toBe(68);
       for (const m of notCasting) expect(m.userData.castShadow, nodeOf(m)).toBe(false);
     });
+
+    if (tier === "rough")
+      it.skipIf(!there)("the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal", () => {
+        const bytes = readFileSync(file);
+        const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+        const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as {
+          materials: { name: string; pbrMetallicRoughness?: { metallicFactor?: number; roughnessFactor?: number; metallicRoughnessTexture?: { index: number; texCoord?: number } } }[];
+          textures: { source: number }[];
+          images: { bufferView: number }[];
+          bufferViews: { byteLength: number }[];
+        };
+        const heads = json.materials.filter((m) => m.name === "clay_head");
+        expect(heads.length).toBe(1);
+        const pbr = heads[0]!.pbrMetallicRoughness!;
+        expect(pbr.metallicFactor).toBe(0);
+        expect(pbr.roughnessFactor ?? 1).toBe(1);
+        expect(pbr.metallicRoughnessTexture?.texCoord).toBe(1);
+        const picture = json.images[json.textures[pbr.metallicRoughnessTexture!.index]!.source]!;
+        expect(json.bufferViews[picture.bufferView]!.byteLength).toBeLessThan(4096);
+      });
 
     if (tier === "rough")
       it.skipIf(!there)("the rough file is 4 draws, 1 of them casting, and under 14,000 triangles", async () => {
