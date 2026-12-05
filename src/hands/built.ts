@@ -45,6 +45,49 @@ export const builtHandPose = (world: Readonly<World>, side: HandSide): { wrist: 
 };
 
 /**
+ * ONE SET OF SHEETS FOR BOTH HANDS (ruling B1043, 3). The rough tier's two files each carry the same sheets (colour,
+ * normal, rough/metal and the two of the shine: the same bytes, held by tests/hands.sheets.test.ts), and a card sent
+ * both held six pictures of 5.00 MB where three do. Before anything is drawn, each picture of `to` that `from` has
+ * under the same material's name, in the same slot, by the same picture's name and size and with the same settings,
+ * is dropped, and `from`'s is used in its place. A picture with no name, or one that differs in any of these, stays.
+ * Returns how many were shared. The rough tier only: the film files' pictures are not the same bytes.
+ */
+export const shareHandSheets = (from: ClayHandRig["root"], to: ClayHandRig["root"]): number => {
+  type Tex = { isTexture?: boolean; name?: string; image?: { width?: number; height?: number; close?: () => void } | null; dispose?: () => void } & Record<string, unknown>;
+  type Mat = Record<string, unknown> & { name?: string };
+  const SETTINGS = ["flipY", "colorSpace", "wrapS", "wrapT", "magFilter", "minFilter", "channel", "generateMipmaps", "premultiplyAlpha", "format", "type", "anisotropy"];
+  const pair = (v: unknown): string => { const o = v as { x?: number; y?: number } | undefined; return o ? `${o.x},${o.y}` : ""; };
+  const isTex = (v: unknown): v is Tex => !!v && typeof v === "object" && (v as Tex).isTexture === true;
+  const materialsOf = (root: ClayHandRig["root"]): Mat[] => {
+    const out = new Set<Mat>();
+    root.traverse((o) => { const m = (o as { material?: unknown }).material; for (const one of Array.isArray(m) ? m : m ? [m] : []) out.add(one as Mat); });
+    return [...out];
+  };
+  const have = new Map<string, Mat>();
+  for (const m of materialsOf(from)) if (m.name && !have.has(m.name)) have.set(m.name, m);
+  const mine = materialsOf(to);
+  const dropped = new Set<Tex>();
+  let shared = 0;
+  for (const m of mine) {
+    const theirs = m.name ? have.get(m.name) : undefined;
+    if (!theirs) continue;
+    for (const slot of Object.keys(m)) {
+      const a = m[slot], b = theirs[slot];
+      if (!isTex(a) || !isTex(b) || a === b || !a.name || a.name !== b.name) continue;
+      if (!a.image || !b.image || a.image.width !== b.image.width || a.image.height !== b.image.height) continue;
+      if (SETTINGS.some((k) => a[k] !== b[k]) || pair(a.offset) !== pair(b.offset) || pair(a.repeat) !== pair(b.repeat) || a.rotation !== b.rotation) continue;
+      m[slot] = b;
+      dropped.add(a);
+      shared++;
+    }
+  }
+  // a dropped picture still held by another slot of `to` is kept; the rest are let go before the card ever sees them
+  for (const m of mine) for (const v of Object.values(m)) if (isTex(v)) dropped.delete(v);
+  for (const t of dropped) { t.dispose?.(); t.image?.close?.(); }
+  return shared;
+};
+
+/**
  * Loads both built hands under the stage's root. With no browser (a test) there is nothing to load: null. In a
  * browser a file that does not load is an error thrown by name: no stand-in is drawn in the hands' place.
  * `load` is the loader's own call, named so that a test can stand in for the network.
@@ -67,6 +110,8 @@ export const loadBuiltHands = async (
       }
     }),
   );
+  // the rough tier: one set of sheets on the card for both hands (ruling B1043, 3), before the first draw
+  if (stage.tier !== "film") shareHandSheets(scenes[HAND_SIDES.indexOf("left")]!, scenes[HAND_SIDES.indexOf("right")]!);
   const rigs = Object.fromEntries(HAND_SIDES.map((side, i) => [side, captureClayHandRest(scenes[i]!)])) as Record<HandSide, ClayHandRig>;
   stage.root.add(rigs.left.root, rigs.right.root);
   let disposed = false;
