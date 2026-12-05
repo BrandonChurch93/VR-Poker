@@ -371,7 +371,6 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
         const s = captionSheets[i];
         if (!s || !caption.place) return;
         const face = faces.get(caption.speaker) ?? null;
-        if (!face) standIn("table.words.caption-face-pictures");
         const rows = captionRows(caption);
         const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
         const faceTag = face ? "f" : "s";
