@@ -2534,6 +2534,7 @@
   ]
  },
  "lipsOffTeeth": {
+  "againAtTheEnd": {"shapes": ["tongueOut"], "mostMm": 1.5, "clearMm": 0.3, "note": "MEASURED at 1a0f4bfa on film: tongueOut left the two front corners of the tongue's piece 0.55 and 0.58 mm inside the lip (the one case of the passing-through count). At the end of the build such a point, no deeper than mostMm, is brought out along the lip's face by its depth and clearMm."},
   "box": {
    "xHalf": 75,
    "zLow": -150,

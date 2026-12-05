@@ -1745,6 +1745,31 @@ def build_core(T):
             shapes[n] = d
         fitted["neckRing"]["movesStilled"] = dict(points=int(len(low)), shapes=len(took), mostTakenMm=max(took.items(), key=lambda e: e[1]) if took else None,
                                                    edgeMostMoveMm=round(max(float(np.linalg.norm(shapes[n][NECK_RING["edge"]], axis=1).max()) for n in names), 3))
+    # the lips were settled on each shape as it stood then; the shapes named here are looked at once more as they are
+    # written, and a point of the tongue or gums that still lies a little inside a lip is brought out of it along the
+    # lip's own face (the lip is not moved again: MEASURED, pushing it once more carried it 5.4 mm)
+    again = {}
+    lo_ = D["lipsOffTeeth"]
+    for nm in lo_.get("againAtTheEnd", {}).get("shapes", []):
+        d = shapes[nm].astype(float).copy(); took = 0; most = 0.0; left = 0
+        for rnd in range(3):
+            Q = P + d
+            bv = BVHTree.FromPolygons([Vector(v) for v in Q], lips.tris); left = 0
+            for i in lips.inner:
+                hit, n, fi, dist = bv.find_nearest(Vector(Q[i]))
+                dep = -float((Vector(Q[i]) - hit).dot(n))
+                if dep > lo_["tolMm"] and not lips.lining[fi]:
+                    if dep <= lo_["againAtTheEnd"]["mostMm"]:
+                        d[i] += np.array(n) * (dep + lo_["againAtTheEnd"]["clearMm"]); took += 1; most = max(most, dep)
+                    else:
+                        left += 1
+            if not took:
+                break
+        again[nm] = dict(pointsBroughtOut=took, deepestMm=round(most, 2), pointsLeftDeeperThanMostMm=left)
+        if took:
+            shapes[nm] = d.astype(shapes[nm].dtype)
+    if again:
+        fitted["tongueAndGumsBroughtOutOfTheLipAtTheEnd"] = again
     fitted["lipsCarriedOffTeeth"] = lips.report
     # the body's neck (not this file's) stands up inside the head as a column whose front is nb["neckFrontAtYMm"]
     # behind the eye line's origin at the height of the mouth; anything of the mouth behind that would show the

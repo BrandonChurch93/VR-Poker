@@ -1098,6 +1098,13 @@
     8.11
    ]
   },
+  "tongueAndGumsBroughtOutOfTheLipAtTheEnd": {
+   "tongueOut": {
+    "pointsBroughtOut": 2,
+    "deepestMm": 0.58,
+    "pointsLeftDeeperThanMostMm": 0
+   }
+  },
   "lipsCarriedOffTeeth": {
    "jawOpen": {
     "pushedMm": 1.59,
@@ -1460,7 +1467,7 @@
  },
  "film": {
   "file": "out/work/donnie_head/donnie-head.film.glb",
-  "bytes": 9107548,
+  "bytes": 9130112,
   "blenderPoints": {
    "head": 13424,
    "teeth_upper": 793,
@@ -1469,7 +1476,7 @@
    "brow_R": 270,
    "brow_L": 270,
    "mustache": 1152,
-   "hair": 9951,
+   "hair": 9942,
    "fringe": 704,
    "eyeball_L": 434,
    "eyeball_R": 434
@@ -1482,12 +1489,12 @@
    "brow_R": 464,
    "brow_L": 464,
    "mustache": 2016,
-   "hair": 19280,
+   "hair": 19262,
    "fringe": 1280,
    "eyeball_L": 864,
    "eyeball_R": 864
   },
-  "triangles": 57273
+  "triangles": 57255
  },
  "stretch": {
   "eyeBlinkLeft": {
@@ -2637,7 +2644,7 @@
  },
  "rough": {
   "file": "out/work/donnie_head/donnie-head.rough.glb",
-  "bytes": 2656200,
+  "bytes": 2656908,
   "blenderPoints": {
    "head": 4507,
    "teeth_upper": 249,
@@ -2691,18 +2698,18 @@
  "hairRecord": {
   "strandPicture": {
    "512": {
-    "strandsAcrossOneRepeat": 40,
+    "strandsAcrossOneRepeat": 44,
     "repeatAcrossMm": 45.0,
-    "meanStrandMm": 1.125,
-    "locksAcrossOneRepeat": 7,
-    "lightestOverMiddle": 1.3648742612826998
+    "meanStrandMm": 1.0227272727272727,
+    "locksAcrossOneRepeat": 12,
+    "lightestOverMiddle": 1.9781594760527301
    },
    "256": {
-    "strandsAcrossOneRepeat": 40,
+    "strandsAcrossOneRepeat": 44,
     "repeatAcrossMm": 45.0,
-    "meanStrandMm": 1.125,
-    "locksAcrossOneRepeat": 7,
-    "lightestOverMiddle": 1.3585220257340331
+    "meanStrandMm": 1.0227272727272727,
+    "locksAcrossOneRepeat": 12,
+    "lightestOverMiddle": 1.8624452087857035
    }
   },
   "brows": {
@@ -2725,13 +2732,13 @@
   },
   "flow": {
    "filmDense": {
-    "points": 8511,
-    "edges": 16890,
-    "roundsU": 341,
-    "roundsV": 381,
+    "points": 8502,
+    "edges": 16872,
+    "roundsU": 340,
+    "roundsV": 388,
     "strandWidthAgainstAsked": {
-     "p05": 0.8664783257226434,
-     "median": 1.5636903343991015,
+     "p05": 0.8408661620963304,
+     "median": 1.554010407672936,
      "p95": 1000000.0
     },
     "note": "edges whose asked step across is over 0.02 of a repeat; 1.0 = the strand is as wide as hair.json asks"
@@ -2739,11 +2746,11 @@
    "roughDense": {
     "points": 4564,
     "edges": 9027,
-    "roundsU": 257,
-    "roundsV": 261,
+    "roundsU": 263,
+    "roundsV": 259,
     "strandWidthAgainstAsked": {
-     "p05": 0.8297713209804481,
-     "median": 1.5707560491051997,
+     "p05": 0.7990083542627952,
+     "median": 1.5624876479427063,
      "p95": 1000000.0
     },
     "note": "edges whose asked step across is over 0.02 of a repeat; 1.0 = the strand is as wide as hair.json asks"
@@ -2751,7 +2758,7 @@
   },
   "hair": {
    "film": {
-    "lumpPoints": 8511,
+    "lumpPoints": 8502,
     "tipPoints": 1440
    },
    "rough": {
