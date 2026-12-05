@@ -15405,6 +15405,54 @@
     ]
    }
   },
+  "C5.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/C5.05",
+     "seconds": 2.2,
+     "loop": null,
+     "lufs": -23.1,
+     "peakDb": -6.2,
+     "index": 0,
+     "id": "C5.05",
+     "take": 1,
+     "source": "audio/voice/cuts/C5.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "timed again",
+    "by": "the forced aligner",
+    "sound": {
+     "from": 0.03,
+     "to": 2.08
+    },
+    "firstWordAfterSound": 0.818,
+    "words": [
+     {
+      "w": "You'll",
+      "start": 0.848,
+      "end": 1.09
+     },
+     {
+      "w": "pour",
+      "start": 1.13,
+      "end": 1.312
+     },
+     {
+      "w": "me",
+      "start": 1.413,
+      "end": 1.473
+     },
+     {
+      "w": "another.",
+      "start": 1.594,
+      "end": 1.978
+     }
+    ]
+   }
+  },
   "C6.01": {
    "kind": "line",
    "pieces": [
@@ -33127,6 +33175,15 @@
    "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
    "why": [
     "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "C5.05",
+   "id": "C5.05",
+   "piece": "C5.05",
+   "order": "a voice row named by the timing check alone: not failed, not made again (kit/addenda/009, section 4; Decision B48)",
+   "why": [
+    "the first word starts late after the file's first sound (Decision B48): \"You'll\" starts at 0.848 s, the file sounds from 0.03 s, 0.818 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
    ]
   },
   {
@@ -76621,6 +76678,106 @@
     },
     "listenFirst": [
      "the first word starts late after the file's first sound (Decision B48): \"Ohh!\" starts at 0.262 s, the file sounds from 0.03 s, 0.232 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+    ]
+   },
+   {
+    "id": "C5.05",
+    "piece": "C5.05",
+    "speaker": "Vince",
+    "kind": "line",
+    "source": "audio/voice/cuts/C5.05.wav",
+    "gainDb": 0,
+    "seconds": 2.2,
+    "timing": {
+     "passed": true,
+     "state": "timed again",
+     "by": "the forced aligner",
+     "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 2.08
+     },
+     "firstWordAfterSound": 0.818,
+     "movedBy": {
+      "start": {
+       "w": "another.",
+       "by": 0.126,
+       "timing": 1.72,
+       "tool": 1.594
+      },
+      "end": {
+       "w": "another.",
+       "by": 0.018,
+       "timing": 1.96,
+       "tool": 1.978
+      }
+     },
+     "words": [
+      {
+       "w": "You'll",
+       "start": 0.848,
+       "end": 1.09
+      },
+      {
+       "w": "pour",
+       "start": 1.13,
+       "end": 1.312
+      },
+      {
+       "w": "me",
+       "start": 1.413,
+       "end": 1.473
+      },
+      {
+       "w": "another.",
+       "start": 1.594,
+       "end": 1.978
+      }
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/C5.05.ogg",
+      "bytes": 18834,
+      "sha256": "bc2c86f5fee6e2a0",
+      "seconds": 2.2,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 105600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.200 s on disk against 2.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      },
+      "lufs": -23.1,
+      "timing": "public/audio/opus/voice/C5.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/C5.05.mp3",
+      "bytes": 18068,
+      "sha256": "546a0bc7c3cc85ba",
+      "seconds": 2.2,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 105600 samples at 48000 Hz",
+        "PASS: the shipped file's length: 2.200 s on disk against 2.200 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.6,
+      "timing": "public/audio/mp3/voice/C5.05.json"
+     }
+    },
+    "listenFirst": [
+     "the first word starts late after the file's first sound (Decision B48): \"You'll\" starts at 0.848 s, the file sounds from 0.03 s, 0.818 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
     ]
    },
    {

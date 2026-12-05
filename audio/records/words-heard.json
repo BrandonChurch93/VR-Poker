@@ -61987,6 +61987,70 @@
    "model": "medium.en",
    "when": "Dec 5, 2026, 1:52 PM MT",
    "file": "out/work/sound/rest-cuts/B5.02.take1.remake/B5.02.wav"
+  },
+  "610c56b252a3ff1cbd240db57cad5047bc9c63225f9811b6716ac6f452a08ec5:small.en": {
+   "text": "You'll pour me another.",
+   "words": [
+    {
+     "w": "You'll",
+     "start": 0.62,
+     "end": 1.14,
+     "p": 0.75
+    },
+    {
+     "w": "pour",
+     "start": 1.14,
+     "end": 1.34,
+     "p": 0.913
+    },
+    {
+     "w": "me",
+     "start": 1.34,
+     "end": 1.54,
+     "p": 0.999
+    },
+    {
+     "w": "another.",
+     "start": 1.54,
+     "end": 1.8,
+     "p": 0.992
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:53 PM MT",
+   "file": "audio/voice/source/C5.05.take1.wav"
+  },
+  "c54a646f6ce13075d3041695bee80aba717004a7cd2951369172ce202ff2c99a:small.en": {
+   "text": "You'll pour me another.",
+   "words": [
+    {
+     "w": "You'll",
+     "start": 0.58,
+     "end": 1.1,
+     "p": 0.784
+    },
+    {
+     "w": "pour",
+     "start": 1.1,
+     "end": 1.3,
+     "p": 0.914
+    },
+    {
+     "w": "me",
+     "start": 1.3,
+     "end": 1.5,
+     "p": 0.999
+    },
+    {
+     "w": "another.",
+     "start": 1.5,
+     "end": 1.76,
+     "p": 0.993
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 5, 2026, 1:53 PM MT",
+   "file": "out/work/sound/rest-cuts/C5.05.take1/C5.05.wav"
   }
  },
  "rows": {
@@ -87332,6 +87396,50 @@
    "listenFirst": true,
    "by": "both hearings",
    "when": "Dec 5, 2026, 1:52 PM MT"
+  },
+  "C5.05": {
+   "id": "C5.05",
+   "piece": "rest9",
+   "take": "C5.05.take1",
+   "kind": "line",
+   "alone": true,
+   "spoken": "You'll pour me another.",
+   "cut": {
+    "file": "audio/voice/source/C5.05.take1.wav",
+    "start": 0.04,
+    "end": 2.24
+   },
+   "sha256": "c54a646f6ce13075",
+   "first": {
+    "model": "small.en",
+    "heard": "You'll pour me another.",
+    "pass": true,
+    "want": [
+     "youll",
+     "pour",
+     "me",
+     "another"
+    ],
+    "got": [
+     "youll",
+     "pour",
+     "me",
+     "another"
+    ],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": []
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 5, 2026, 1:53 PM MT"
   }
  }
 }

@@ -1,0 +1,330 @@
+{
+ "id": "C5.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C5.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C5.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[quiet, flat, firm] [exhales] You'll pour me another.",
+ "scene": {
+  "file": "audio/voice/source/C5.05.take1.wav",
+  "start": 0.04,
+  "end": 2.24
+ },
+ "seconds": 2.2,
+ "words": {
+  "start": 0.84,
+  "end": 2.28
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.848,
+   "end": 0.848
+  },
+  {
+   "c": " ",
+   "start": 0.848,
+   "end": 0.848
+  },
+  {
+   "c": "Y",
+   "start": 0.848,
+   "end": 0.888
+  },
+  {
+   "c": "o",
+   "start": 0.888,
+   "end": 0.908
+  },
+  {
+   "c": "u",
+   "start": 0.908,
+   "end": 0.969
+  },
+  {
+   "c": "'",
+   "start": 0.969,
+   "end": 0.989
+  },
+  {
+   "c": "l",
+   "start": 0.989,
+   "end": 1.07
+  },
+  {
+   "c": "l",
+   "start": 1.07,
+   "end": 1.09
+  },
+  {
+   "c": " ",
+   "start": 1.09,
+   "end": 1.13
+  },
+  {
+   "c": "p",
+   "start": 1.13,
+   "end": 1.231
+  },
+  {
+   "c": "o",
+   "start": 1.231,
+   "end": 1.251
+  },
+  {
+   "c": "u",
+   "start": 1.251,
+   "end": 1.292
+  },
+  {
+   "c": "r",
+   "start": 1.292,
+   "end": 1.312
+  },
+  {
+   "c": " ",
+   "start": 1.312,
+   "end": 1.413
+  },
+  {
+   "c": "m",
+   "start": 1.413,
+   "end": 1.453
+  },
+  {
+   "c": "e",
+   "start": 1.453,
+   "end": 1.473
+  },
+  {
+   "c": " ",
+   "start": 1.473,
+   "end": 1.594
+  },
+  {
+   "c": "a",
+   "start": 1.594,
+   "end": 1.635
+  },
+  {
+   "c": "n",
+   "start": 1.635,
+   "end": 1.716
+  },
+  {
+   "c": "o",
+   "start": 1.716,
+   "end": 1.776
+  },
+  {
+   "c": "t",
+   "start": 1.776,
+   "end": 1.817
+  },
+  {
+   "c": "h",
+   "start": 1.817,
+   "end": 1.877
+  },
+  {
+   "c": "e",
+   "start": 1.877,
+   "end": 1.938
+  },
+  {
+   "c": "r",
+   "start": 1.938,
+   "end": 1.978
+  },
+  {
+   "c": ".",
+   "start": 1.978,
+   "end": 1.978
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You'll",
+   "start": 0.848,
+   "end": 1.09
+  },
+  {
+   "w": "pour",
+   "start": 1.13,
+   "end": 1.312
+  },
+  {
+   "w": "me",
+   "start": 1.413,
+   "end": 1.473
+  },
+  {
+   "w": "another.",
+   "start": 1.594,
+   "end": 1.978
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c54a646f6ce13075",
+  "sound": {
+   "from": 0.03,
+   "to": 2.08
+  },
+  "firstWordAfterSound": 0.818,
+  "movedBy": {
+   "start": {
+    "w": "another.",
+    "by": 0.126,
+    "timing": 1.72,
+    "tool": 1.594
+   },
+   "end": {
+    "w": "another.",
+    "by": 0.018,
+    "timing": 1.96,
+    "tool": 1.978
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ },
+ "charactersAsCame": [
+  {
+   "c": " ",
+   "start": 0.111,
+   "end": 0.12
+  },
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.84
+  },
+  {
+   "c": "Y",
+   "start": 0.84,
+   "end": 0.867
+  },
+  {
+   "c": "o",
+   "start": 0.867,
+   "end": 0.893
+  },
+  {
+   "c": "u",
+   "start": 0.893,
+   "end": 0.92
+  },
+  {
+   "c": "'",
+   "start": 0.92,
+   "end": 0.973
+  },
+  {
+   "c": "l",
+   "start": 0.973,
+   "end": 1.027
+  },
+  {
+   "c": "l",
+   "start": 1.027,
+   "end": 1.08
+  },
+  {
+   "c": " ",
+   "start": 1.08,
+   "end": 1.2
+  },
+  {
+   "c": "p",
+   "start": 1.2,
+   "end": 1.23
+  },
+  {
+   "c": "o",
+   "start": 1.23,
+   "end": 1.26
+  },
+  {
+   "c": "u",
+   "start": 1.26,
+   "end": 1.29
+  },
+  {
+   "c": "r",
+   "start": 1.29,
+   "end": 1.32
+  },
+  {
+   "c": " ",
+   "start": 1.32,
+   "end": 1.4
+  },
+  {
+   "c": "m",
+   "start": 1.4,
+   "end": 1.44
+  },
+  {
+   "c": "e",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "c": " ",
+   "start": 1.48,
+   "end": 1.72
+  },
+  {
+   "c": "a",
+   "start": 1.72,
+   "end": 1.754
+  },
+  {
+   "c": "n",
+   "start": 1.754,
+   "end": 1.789
+  },
+  {
+   "c": "o",
+   "start": 1.789,
+   "end": 1.823
+  },
+  {
+   "c": "t",
+   "start": 1.823,
+   "end": 1.857
+  },
+  {
+   "c": "h",
+   "start": 1.857,
+   "end": 1.891
+  },
+  {
+   "c": "e",
+   "start": 1.891,
+   "end": 1.926
+  },
+  {
+   "c": "r",
+   "start": 1.926,
+   "end": 1.96
+  },
+  {
+   "c": ".",
+   "start": 1.96,
+   "end": 2.28
+  }
+ ]
+}
