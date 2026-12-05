@@ -51,6 +51,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
+import { readTheList, silentLengths } from "../../sound/testing/listread";
 import { clockNumbers, config } from "../../core/config";
 import { markStandIn } from "../../core/parts";
 import { createRandom } from "../../core/random";
@@ -100,6 +101,22 @@ const only = flag("man", "");
 const listMost = Number(flag("list", "12"));
 /** --reach: also measure the pads of each man's hands against the money the table draws (the lead's B840, 2). */
 const reach = process.argv.includes("--reach");
+/**
+ * --lines list: the sound's list is read before the nights (src/sound/testing/listread.ts), so every line with a voice
+ * file lasts its file's length: THE PAGE'S NIGHT, tick for tick (the page reads the list before a night). Left out, or
+ * --lines silent: Node's night, every line its silent length. They are two nights of one seed with other ticks (MEASURED
+ * Dec 5, 2026, seed 9: they part at tick 524, where Sal's own line cuts his first sip, 548 on the page); a tick this
+ * tool names can be drawn by the page only from a run with --lines list. Every run prints which it walked.
+ */
+const linesBy = flag("lines", "silent");
+/**
+ * --hands-glass: also measure every point of each man's hands against every glass the table draws (the lead's B1104 (2)):
+ * a measuring tool, NO BAR. The mark a count is taken at is HANDS_GLASS_MM.
+ */
+const handsGlass = process.argv.includes("--hands-glass");
+export const HANDS_GLASS_MM = 2;
+const HANDS_GLASS_NEAR_M = 0.25;
+if (linesBy !== "list" && linesBy !== "silent") throw new Error("--lines is list or silent");
 /** The bar the lead proposes (B840, 2): no pad more than this far inside a stack, a bill or a roll. */
 export const REACH_INSIDE_MM = 2;
 /** The lead's ruling B892: at a sip's lips' step the level top stands within this of the rim's lowest point, never over it (mm). */
@@ -264,6 +281,8 @@ interface PerMan {
 const range = (a: readonly number[], d = 2): string => (a.length ? `${Math.min(...a).toFixed(d)} to ${Math.max(...a).toFixed(d)}` : "none");
 const median = (a: readonly number[]): number => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)] : NaN);
 
+const linesRead = linesBy === "list" ? await readTheList() : silentLengths();
+console.log(`the nights' lines: ${linesRead.said}`);
 const scene = await sceneOf();
 const all = Object.fromEntries(MEN.map((m) => [m, { fanTicks: 0, faceTicks: 0, faceMost: 0, faceMostAt: "", nearTicks: 0, eyeTicks: 0, backTicks: 0, nearLeast: 180, nearLeastAt: "", planeLeast: Infinity, planeLeastAt: "", begun: 0, sips: [], leave: [], back: [] } as PerMan])) as Record<Man, PerMan>;
 const times: number[] = [];
@@ -279,9 +298,20 @@ const restPlaces = new Map<string, RestPlace[]>();
 const movePlaces = new Map<string, RestPlace[]>();
 /** A run of ticks at rest with the hold moving: from one move of STILL_MM or more to the last with no more than RUN_GAP ticks between two moves (rough bodies are posed anew every fourth tick). `ticks` is its whole length, `moves` the ticks that moved. */
 const RUN_GAP = 8;
-interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string> }
+interface MoveRun { seed: number; first: number; last: number; ticks: number; moves: number; pathMm: number; sinceAction: number; names: Set<string>; actions: Set<string>; before: string }
 const moveRunOpen = new Map<string, MoveRun>();
 const moveRuns = new Map<string, { count: number; ticks: number; longest: MoveRun[]; doing: Map<string, number> }>();
+/** What a man was doing before the action he is doing, and whether that was cut (the world's `before` and `cutOf`). */
+const beforeOf = (s: { before: { action: string; variant: number; since: number } | null; cut: boolean; cutOf: { action: string; variant: number; since: number } | null; actionSince: number }): string => {
+  const b = s.cut && s.cutOf ? s.cutOf : s.before;
+  if (!b) return "nothing (his first start)";
+  return `"${b.action}" variant ${b.variant} begun at tick ${b.since}, ${s.cut ? `CUT ${s.actionSince - b.since} ticks in` : `left ${s.actionSince - b.since} ticks in, not marked a cut`}`;
+};
+/** --hands-glass: a hand against a glass, over the nights. `ticks`: the hand's hold within HANDS_GLASS_NEAR_M of the glass's middle. */
+interface HandGlassRow { ticks: number; inside: number; over: number; worst: { mm: number; bone: string; seed: number; tick: number; name: string; step: number; action: string } | null }
+const hgRows = new Map<string, HandGlassRow>();
+const hgPoints = new Map<string, { points: number; bones: string[] }>();
+const hgDrawn = { said: "" };
 const closeRun = (holdKey: string, key: string): void => {
   const run = moveRunOpen.get(holdKey);
   if (!run) return;
@@ -293,7 +323,7 @@ const closeRun = (holdKey: string, key: string): void => {
   all.ticks += run.ticks;
   all.longest.push(run);
   all.longest.sort((a, b) => b.ticks - a.ticks);
-  all.longest.length = Math.min(3, all.longest.length);
+  all.longest.length = Math.min(Math.max(3, listMost), all.longest.length);
 };
 /** A pad against the table's own solid (the lead's B954 (3)): the table is a drum about the world's middle line, TABLE.radius out, its top the felt to TABLE.feltRadius and the rail's top (TABLE.railRise higher) beyond. */
 interface WoodPad { mm: number; x: number; z: number; overFeltMm: number; fromCentreMm: number; finger: string; seed: number; tick: number; name: string; step: number }
@@ -548,7 +578,7 @@ try {
             closeRun(holdKey, `${m} ${side}`);
             run = undefined;
           }
-          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set() }));
+          if (!run) moveRunOpen.set(holdKey, (run = { seed, first: world.tick, last: world.tick, ticks: 0, moves: 0, pathMm: 0, sinceAction: world.tick - world.men[m].actionSince, names: new Set(), actions: new Set(), before: beforeOf(world.men[m]) }));
           run.last = world.tick;
           run.moves += 1;
           run.pathMm += movedMm!;
@@ -721,6 +751,136 @@ try {
       }
     }
   };
+  // HANDS AGAINST GLASSES (--hands-glass). The hand: every vertex of a man's skinned meshes whose heaviest bone is a
+  // bone of that hand (a name with thumb, index, middle, ring, little, pinky, hand or palm, ending _L or _R), as
+  // drawn at the tick. The glass: every row of the table's `every glass` as drawn at the tick, read as the rules'
+  // glass (kindOf("glass").size: a round bar of that width and height about the row's own middle, THE HOLLOW COUNTED
+  // AS GLASS). How deep: of a point inside, the least way out through the side, the top or the bottom. Read only
+  // where the hand's hold is within HANDS_GLASS_NEAR_M of the glass's middle. CARRIED: the man's own glass, the hand
+  // his glass.json names (Sal: L), while the glass is off its place; those ticks are counted apart, for a hand
+  // that carries a glass closes on it.
+  interface HandPts { mesh: THREE.SkinnedMesh; verts: number[]; bones: string[] }
+  const handPtsOf = (m: Man, side: "L" | "R"): HandPts[] => {
+    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+    const out: HandPts[] = [];
+    const is = new RegExp(`(thumb|index|middle|ring|little|pinky|hand|palm).*_${side}$`, "i");
+    root?.traverse((o) => {
+      const mesh = o as THREE.SkinnedMesh;
+      if (!mesh.isSkinnedMesh) return;
+      const index = mesh.geometry.getAttribute("skinIndex");
+      const weight = mesh.geometry.getAttribute("skinWeight");
+      if (!index || !weight) return;
+      const names = mesh.skeleton.bones.map((b) => b.name);
+      const verts: number[] = [];
+      const bones: string[] = [];
+      for (let i = 0; i < index.count; i++) {
+        let most = 0;
+        for (let k = 1; k < 4; k++) if (weight.getComponent(i, k) > weight.getComponent(i, most)) most = k;
+        const bone = names[index.getComponent(i, most)] ?? "";
+        if (is.test(bone)) {
+          verts.push(i);
+          bones.push(bone);
+        }
+      }
+      if (verts.length > 0) out.push({ mesh, verts, bones });
+    });
+    return out;
+  };
+  const handPts = handsGlass ? (Object.fromEntries(MEN.map((m) => [m, { L: handPtsOf(m, "L"), R: handPtsOf(m, "R") }])) as Record<Man, Record<"L" | "R", HandPts[]>>) : null;
+  if (handPts)
+    for (const m of MEN)
+      for (const side of ["L", "R"] as const) {
+        const bones = new Map<string, number>();
+        for (const h of handPts[m][side]) for (const b of h.bones) bones.set(b, (bones.get(b) ?? 0) + 1);
+        hgPoints.set(`${m} ${side}`, { points: [...bones.values()].reduce((a, n) => a + n, 0), bones: [...bones.keys()].sort() });
+      }
+  const hgKind = kindOf("glass");
+  const hgR = hgKind.size[0] / 2;
+  const hgH = hgKind.size[1] / 2;
+  if (handsGlass) {
+    if (!every.geometry.boundingBox) every.geometry.computeBoundingBox();
+    const bb = every.geometry.boundingBox!;
+    hgDrawn.said = `the rules' glass ${(hgR * 2000).toFixed(1)} mm wide and ${(hgH * 2000).toFixed(1)} mm high about its middle; the drawn mesh's own bounds x ${(bb.min.x * 1000).toFixed(1)} to ${(bb.max.x * 1000).toFixed(1)}, y ${(bb.min.y * 1000).toFixed(1)} to ${(bb.max.y * 1000).toFixed(1)}, z ${(bb.min.z * 1000).toFixed(1)} to ${(bb.max.z * 1000).toFixed(1)} mm`;
+  }
+  const hgM = new THREE.Matrix4();
+  const hgI = new THREE.Matrix4();
+  const hgP = new THREE.Vector3();
+  const hgQ = new THREE.Quaternion();
+  const hgS = new THREE.Vector3();
+  const hgC = new THREE.Vector3();
+  const hgV = new THREE.Vector3();
+  const hgHold = new THREE.Vector3();
+  const hgUp = new THREE.Vector3();
+  const hgRestY = new Map<string, number>();
+  /** The last read of a hand against a glass and what it was read from: a hand and a glass that stand as they stood are not read again. */
+  const hgLast = new Map<string, { sig: string; mm: number; bone: string }>();
+  const measureHandsGlass = (world: Readonly<World>, seed: number): void => {
+    if (!handPts) return;
+    const rows = every.userData.rows as string[];
+    every.updateWorldMatrix(true, false);
+    const nowOf: Partial<Record<Man, { name: string; step: number }>> = {};
+    for (let r = 0; r < every.count; r++) {
+      const id = rows[r] ?? `glass ${r}`;
+      const thing = world.things.list.find((t) => t.id === id);
+      every.getMatrixAt(r, hgM);
+      hgM.premultiply(every.matrixWorld);
+      hgM.decompose(hgP, hgQ, hgS);
+      if (hgS.x < 1e-6) continue;
+      hgC.copy(hgP);
+      const restKey = `${seed}:${id}`;
+      if (!hgRestY.has(restKey)) hgRestY.set(restKey, hgP.y);
+      hgUp.set(0, 1, 0).applyQuaternion(hgQ);
+      const off = thing ? Math.hypot(hgP.x - thing.p[0], hgP.z - thing.p[2]) > 1e-4 || hgUp.y < Math.cos((0.01 * Math.PI) / 180) || Math.abs(hgP.y - hgRestY.get(restKey)!) > 1e-4 : false;
+      let inverted = false;
+      const gSig = Array.from(hgM.elements, (v) => v.toFixed(5)).join(",");
+      for (const m of men) {
+        for (const side of ["L", "R"] as const) {
+          const hands = handPts[m][side];
+          if (hands.length === 0) continue;
+          const holdOf = scene.man[m].body.holds[side];
+          if (!holdOf) continue;
+          holdOf.updateWorldMatrix(true, false);
+          hgHold.setFromMatrixPosition(holdOf.matrixWorld);
+          if (hgHold.distanceTo(hgC) > HANDS_GLASS_NEAR_M) continue;
+          const now = (nowOf[m] ??= scene.man[m].drawAt(world as never, world.tick).now);
+          const carried = off && id === `glass.${m}` && side === GLASS[m].hand;
+          const key = `${m} ${side} against ${id}${carried ? ", CARRIED by that hand" : ""}`;
+          const lastKey = `${seed}:${m}:${side}:${id}`;
+          const sig = `${now.name}:${now.step}:${Array.from(holdOf.matrixWorld.elements, (v) => v.toFixed(5)).join(",")}|${gSig}`;
+          let read = hgLast.get(lastKey);
+          if (!read || read.sig !== sig) {
+            if (!inverted) {
+              hgI.copy(hgM).invert();
+              inverted = true;
+            }
+            let mm = 0;
+            let bone = "";
+            for (const h of hands) {
+              for (let k = 0; k < h.verts.length; k++) {
+                h.mesh.getVertexPosition(h.verts[k]!, hgV).applyMatrix4(h.mesh.matrixWorld).applyMatrix4(hgI);
+                const rad = Math.hypot(hgV.x, hgV.z);
+                if (rad >= hgR || Math.abs(hgV.y) >= hgH) continue;
+                const deep = Math.min(hgR - rad, hgH - Math.abs(hgV.y)) * hgS.x * 1000;
+                if (deep > mm) {
+                  mm = deep;
+                  bone = h.bones[k]!;
+                }
+              }
+            }
+            hgLast.set(lastKey, (read = { sig, mm, bone }));
+          }
+          for (const k of [key, `${key} | ${now.name}`]) {
+            let row = hgRows.get(k);
+            if (!row) hgRows.set(k, (row = { ticks: 0, inside: 0, over: 0, worst: null }));
+            row.ticks += 1;
+            if (read.mm > 0) row.inside += 1;
+            if (read.mm > HANDS_GLASS_MM) row.over += 1;
+            if (read.mm > 0 && (!row.worst || read.mm > row.worst.mm)) row.worst = { mm: read.mm, bone: read.bone, seed, tick: world.tick, name: now.name, step: now.step, action: world.men[m].action };
+          }
+        }
+      }
+    }
+  };
   for (const seed of seeds) {
     const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
     const world = night.engine.world;
@@ -736,6 +896,7 @@ try {
       const dt = performance.now() - t0;
       if (seed === seeds[0] && fanBoth && times.length < 300) times.push(dt);
       if (reach) measureReach(world, seed);
+      if (handsGlass) measureHandsGlass(world, seed);
       if (seed === seeds[0]) {
         nightMs += dt;
         nightTicks += 1;
@@ -975,6 +1136,21 @@ for (const m of men) {
     if (offNear.length > 0) failures.push(`${m}: at the tick the rim is nearest his lips the level top is not within 0 to ${LIPS_UNDER_MM} mm under the rim's lowest point in ${offNear.length} of ${whole.length} whole sips`);
   }
 }
+if (handsGlass) {
+  console.log(`HANDS AGAINST GLASSES (a measure, no bar; the nights' lines: ${linesRead.timed}): every point of a hand against every glass as drawn, ${hgDrawn.said}; the hollow counted as glass; read where the hand's hold is within ${HANDS_GLASS_NEAR_M * 1000} mm of the glass's middle`);
+  for (const m of men) for (const side of ["L", "R"] as const) console.log(`  ${m} ${side}: ${hgPoints.get(`${m} ${side}`)?.points ?? 0} points, of the bones ${(hgPoints.get(`${m} ${side}`)?.bones ?? []).join(", ") || "none"}`);
+  const said = (key: string, r: HandGlassRow): string =>
+    `${key}: ${r.ticks} ticks near; a point of the hand inside the glass at ${r.inside}, more than ${HANDS_GLASS_MM} mm inside at ${r.over}` +
+    (r.worst ? `; deepest ${r.worst.mm.toFixed(1)} mm (${r.worst.bone}, seed ${r.worst.seed} tick ${r.worst.tick}, ${r.worst.name} step ${r.worst.step}, action "${r.worst.action}")` : "");
+  const tops = [...hgRows].filter(([k]) => !k.includes(" | ")).sort(([x], [y]) => x.localeCompare(y));
+  if (tops.length === 0) console.log("  no hand's hold came within that of a glass");
+  for (const [key, r] of tops) {
+    console.log(`  ${said(key, r)}`);
+    const by = [...hgRows].filter(([k, x]) => k.startsWith(`${key} | `) && x.inside > 0).sort((x, y) => (y[1].worst?.mm ?? 0) - (x[1].worst?.mm ?? 0) || y[1].over - x[1].over);
+    for (const [k, x] of by.slice(0, listMost)) console.log(`      ${said(k.slice(key.length + 3), x)}`);
+    if (by.length > listMost) console.log(`      and ${by.length - listMost} more performances with a point inside`);
+  }
+}
 if (reach) {
   const line = (key: string, r: ReachRow): string =>
     `${key}: ${r.ticks} ticks with money within ${REACH_NEAR_M * 1000} mm of the hold; a pad inside a stack, bill or roll at ${r.inside}, more than ${REACH_INSIDE_MM} mm inside the pile at ${r.over} (in a pile of stacks at ${r.overStack})` +
@@ -1032,7 +1208,7 @@ if (reach) {
       const runs = moveRuns.get(`${m} ${side}`);
       if (runs && runs.count > 0) {
         console.log(`      runs of ticks at rest with his ${side} hold moving (every tick, money near or not; a run goes on while the hold moves again within ${RUN_GAP} ticks): ${runs.count}, ${runs.ticks} ticks in all; the ${runs.longest.length} longest:`);
-        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
+        for (const r of runs.longest) console.log(`        seed ${r.seed}, from tick ${r.first}, ${r.ticks} ticks (${r.moves} of them moved), the hold's path ${r.pathMm.toFixed(1)} mm; it began ${r.sinceAction} ticks after his action began, which followed ${r.before}; the world's action ${[...r.actions].map((a) => `"${a}"`).join(", ")}; drawn as ${[...r.names].join(", ")}`);
         console.log(`        what he is doing in the ticks that moved: ${[...runs.doing.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([k, n]) => `${k} at ${n}`).join("; ")}`);
       }
       const wood = woodRows.get(`${m} ${side}`);
