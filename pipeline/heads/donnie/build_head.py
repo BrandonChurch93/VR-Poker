@@ -1717,6 +1717,7 @@ def ride_line(skin, spec, V):
     line = np.array(spec["line"], float)
     if spec.get("mirror"):
         line = np.vstack([line[::-1] * np.array([-1, 1]), line])
+        line = line[np.argsort(line[:, 0], kind="stable")]         # (a half that starts across the middle line, so the two meet in a groove)
     xs = np.linspace(-rl["halfSpanMm"], rl["halfSpanMm"], rl["places"])
     zs = np.interp(xs, line[:, 0], line[:, 1]) + rl.get("liftMm", 0.0)
     anchors = []
