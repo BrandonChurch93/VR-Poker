@@ -420,3 +420,19 @@ Pass 25 (Dec 5, 2026): two dark shapes at the ashtray, and the three short lists
   extinguisher 17 -> 0, boombox 60 -> 60 (no place on the felt, as ruled). What stood in the way: a card of
   Donnie's row lies under the last stretch to the first place of each list, and no thing is lifted over a
   card (`arcOver`).
+
+## Pass 26 (Dec 5, 2026): the whiskey fitted to its vessel (B598, 1)
+
+- Code `43e504805cf51b0112d89848adee9cd245d6760c`; proofs in `pipeline/look/bench/table_pass26/`, drawn from it clean
+  (the seat's view `room.v1`, `hand.before-draw` frame 33, lamp on, 2720x1530, film and rough). Pairs at 3x, the
+  build left and the approved V1 right: the player's glass (build box [1659,1180,220,250], V1 [1870,1280,220,250]),
+  the glass at the left seat (build [850,873,220,250], the same V1 box), the bottle (build [1679,829,420,460],
+  V1 [1500,690,420,460]).
+- MEASURED on the pairs as drawn (film; rough within 3 of it unless said): the whiskey of the left seat's glass
+  spans 207 px of the glass's 225 at row 450 (0.92; the reader's 0.77); the bottle's whiskey starts 5 px inside the
+  body's left edge and ends 10 px inside its right at row 1200 of 420 x 3 (the reader's inset 0.11 of the body); under
+  the player's whiskey at column 420 the felt beside the glass starts 4 px below the whiskey (no clear band).
+  The player's whiskey: top (89,43,27) where V1's same region reads (140,73,33); side (116,53,23) film and
+  (138,64,28) rough where V1's reads (106,47,13). The bottle's whiskey low (123,54,27).
+- Not the table's: at the left seat Vince's own glass stands beside the table's with an orange block narrower than
+  its vessel; at Donnie's place his own glass (a pink puck with pale squares on film) stands inside the table's.
